@@ -1,6 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=public1";
-import { project, publishable } from "./config.js?v=public1";
+import { access, signedIn } from "./account.js?v=auth2";
+import { project, publishable } from "./config.js?v=auth2";
 
 const endpoint = project + "/functions/v1/academy-public";
 const el = (id) => document.getElementById(id);

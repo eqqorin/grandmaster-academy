@@ -50,3 +50,7 @@ Passed python3 tests/ranked.py in Chromium and WEBKIT=1 python3 tests/ranked.py 
 ## Casual matchmaking launch
 
 Guest casual queue enabled. Hosted academy-public rejected unauthenticated rated queue requests. CASUAL=1 LOCAL_GUEST=1 python3 tests/guest.py passed with two independent Chromium clients against the hosted backend, including automatic pairing, reconnect, mate, rematch, draw and review. Local public handler, multiplayer database and ranked Chromium tests passed. Registration controls are hidden pending SMTP.
+
+## Sign-in update
+
+Chromium tests/ranked.py passed with simulated Auth. tests/oauth.py verified both simulated provider redirects, proof key exchange, callback URL cleanup and rejection of replay. Live email delivery is owner-tested separately. Google and Apple require provider setup and real sign-in tests.

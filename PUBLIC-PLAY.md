@@ -2,7 +2,15 @@
 
 Guest users can join the unrated queue or play by private invitation. Automatic matching pairs two people on the same clock. There is no bot fallback. The public leaderboard displays up to 25 rated players. Verified accounts with a username are required for rated games. The academy-public function keeps existing guest keys compatible. Leave academy-guest running for earlier clients.
 
-The website hides email registration and codes via registrationEnabled in config.js. This UI flag does not change Supabase Auth settings. Keep it off until delivery and recovery work with an external mailbox. When enabling it, update versioned imports and the service worker cache.
+Email registration is enabled for delivery testing. Use https://eqqorin.github.io/grandmaster-academy/?account=1 to open the form. Default Supabase email is restricted to team addresses. Recovery codes require the Magic Link template below.
+
+## Google and Apple
+
+In Supabase Authentication → Providers, configure each provider separately. The website checks public Auth settings when Account opens and displays only enabled providers. Allow the exact redirect https://eqqorin.github.io/grandmaster-academy/ in Supabase. Both providers return to https://oernkxmknkwxsiibtqbn.supabase.co/auth/v1/callback before Supabase returns to the site.
+
+- Google Cloud Console → Google Auth Platform → Clients. Create a web application client with the callback above as its authorized redirect URI. Configure consent and test users. Put the client ID and secret in Supabase Google settings and enable Google.
+- Apple Developer → Identifiers. Use a Sign in with Apple enabled primary App ID and Services ID. Configure web authentication with domain oernkxmknkwxsiibtqbn.supabase.co and the callback above. Generate the Apple client secret with your team ID, key ID and signing key. Enter the Services ID and client secret in Supabase Apple settings. Renew the secret before expiry. Use an existing eligible membership only.
+- Keep all private keys outside the website and repository. Verify both flows with real provider accounts before announcing availability.
 
 ## Authentication setup
 

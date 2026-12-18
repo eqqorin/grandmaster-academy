@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=public1" />
+  ><link rel="stylesheet" href="academy.css?v=auth2" />
   <script src="pieces.js"></script>
   <header>
     <div>
@@ -1240,34 +1240,25 @@
         ><button id="exportData">Download my data</button>
         <p id="cloudInfo" role="status"></p>
         <div id="cloud" hidden>
-          <p id="registrationNotice" hidden>New registrations and email codes are paused until email delivery is verified. Existing players can sign in with a password. Guests can play casual matches.</p>
-          <div id="emailOptions">
-          <p>
-            Challenge a friend with a private link. No account needed.
-            Use an email code or sign up with a password and confirm your email.
-            Forgot your password? Sign in with an email code and choose a new password below. After refreshing, sign in again to resume your game.
-          </p>
-          </div>
-          <label
-            >Email <input type="email" id="email" autocomplete="email" /></label
-          ><span id="codeOptions"><button id="sendCode">Email code</button
-          ><label
-            >Code
-            <input
-              id="code"
-              autocomplete="one-time-code"
-              inputmode="numeric" /></label
-          ><button id="signIn">Verify</button></span>
-          <div class="controls">
-            <label
-              >Password
-              <input
-                id="playerPassword"
-                type="password"
-                minlength="12"
-                autocomplete="current-password" /></label
-            ><button id="registerPlayer">Create account</button
-            ><button id="passwordLogin">Sign in</button>
+          <div id="credentials">
+            <h3>Player sign-in</h3>
+            <p>Use your email and password. New players need at least 12 characters and must confirm their email. Email delivery is being tested.</p>
+            <form id="loginForm" class="controls">
+              <label>Email <input id="email" type="email" required autocomplete="username" inputmode="email"></label>
+              <label>Password <input id="playerPassword" type="password" required autocomplete="current-password"></label>
+              <button class="primary" type="submit" id="passwordLogin">Sign in</button>
+              <button type="button" id="registerPlayer">Create account</button>
+            </form>
+            <details><summary>Forgot password?</summary>
+              <p>Enter your email above and request a code. After verifying it, select Change password.</p>
+              <button id="sendCode">Send recovery code</button>
+              <label>Code <input id="code" autocomplete="one-time-code" inputmode="numeric"></label>
+              <button id="signIn">Verify code</button>
+            </details>
+            <div class="controls">
+              <button hidden id="google">Continue with Google</button>
+              <button hidden id="apple">Continue with Apple</button>
+            </div>
           </div>
           <div id="sync" hidden>
             <button data-go="online">Play online</button>
@@ -1290,14 +1281,14 @@
   <footer>
     Grandmaster Academy · Independent chess training · Review refinement
   </footer>
-  <script src="openings.js?v=public1"></script>
-  <script type="module" src="arena.js?v=public1"></script>
+  <script src="openings.js?v=auth2"></script>
+  <script type="module" src="arena.js?v=auth2"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=public1"></script>
+  <script src="review.js?v=auth2"></script>
   <script src="navigation.js"></script>
   <script type="module" src="academy.js"></script>
-  <script type="module" src="account.js?v=public1"></script>
-  <script type="module" src="online.js?v=public1"></script>
+  <script type="module" src="account.js?v=auth2"></script>
+  <script type="module" src="online.js?v=auth2"></script>
 </html>
