@@ -1,0 +1,539 @@
+import { Chess } from "./assets/chess.mjs";
+import { courses } from "./courses.js";
+import "./repertoire.js";
+const el = (id) => document.getElementById(id);
+const node = (tag, text, click) => {
+  let n = document.createElement(tag);
+  n.textContent = text;
+  if (click) n.onclick = click;
+  return n;
+};
+const day = (offset = 0) => {
+  let d = new Date();
+  d.setDate(d.getDate() - offset);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
+};
+const state = { wins: {}, tries: {}, days: {}, rating: 1000 };
+try {
+  Object.assign(state, JSON.parse(localStorage.getItem("gm-study")));
+} catch {}
+const persist = () => {
+  try {
+    localStorage.setItem("gm-study", JSON.stringify(state));
+  } catch {
+    el("outcome").textContent =
+      "Browser storage full or disabled. Export your data.";
+  }
+};
+// Freeze prior earned credit once, without treating migration as training today.
+if (!state.migrated) {
+  try {
+    const read = (k) =>
+      Object.entries(JSON.parse(localStorage.getItem(k) || "{}"));
+    let bonus = 0;
+    for (const [id, r] of read("gm-academy-v1"))
+      if (r.level > 0) {
+        state.wins["opening-" + id] = "legacy";
+        bonus += 15;
+      }
+    for (const [id, r] of read("gm-tactics-v3"))
+      if (r.clean) {
+        state.wins["basic-" + id] = "legacy";
+        bonus += 20;
+      }
+    for (const [id, r] of read("gm-catalog-progress"))
+      if (r.level > 0) {
+        state.wins["line-" + id.split("|").at(-1)] = "legacy";
+        bonus += 15;
+      }
+    if (
+      JSON.parse(localStorage.getItem("gm-coach-v1") || "{}").assessment?.length
+    ) {
+      state.wins.assessment = "legacy";
+      bonus += 40;
+    }
+    state.bonus = bonus;
+    state.migrated = true;
+    persist();
+  } catch {}
+}
+const xp = () => Object.keys(state.wins).length * 10 + (state.bonus || 0);
+const rank = () =>
+  xp() >= 1500
+    ? "Strategist"
+    : xp() >= 750
+      ? "Knight"
+      : xp() >= 250
+        ? "Scholar"
+        : "Apprentice";
+window.academyScore = () => ({ xp: xp(), rank: rank() });
+function unlock() {
+  for (const [id, value, label, threshold] of [
+    ["themeChoice", "aurora", "Aurora", 30],
+    ["pieceChoice", "etched", "Gilded relief", 80],
+  ]) {
+    const menu = el(id);
+    if (xp() >= threshold && !menu.querySelector('[value="' + value + '"]')) {
+      menu.add(new Option(label, value));
+      try {
+        if (
+          Object.values(
+            JSON.parse(localStorage.getItem("gm-appearance") || "{}"),
+          ).includes(value)
+        )
+          menu.value = value;
+      } catch {}
+    }
+  }
+}
+window.reward = (id) => {
+  if (!state.wins[id]) {
+    state.wins[id] = day();
+    state.days[day()] = (state.days[day()] || 0) + 1;
+    persist();
+    unlock();
+  }
+};
+unlock();
+const tips = {
+  fork: "One piece attacks two targets. Look for checks that also hit valuable material.",
+  pin: "Line up a defender with a more valuable target behind it. Can the defender legally move?",
+  skewer:
+    "Force the front target away with a threat, exposing the piece behind it.",
+  discoveredAttack:
+    "Move a blocker with tempo to open a line for a second attacker.",
+  sacrifice: "Calculate the forcing continuation before offering material.",
+  rookEndgame:
+    "Compare active rook checks with pushing the passer. Watch for a cut-off king.",
+  pawnEndgame:
+    "Count pawn races and king moves. A spare pawn tempo can change the opposition.",
+  mateIn1: "Cover the escape squares and give check.",
+  mateIn2: "Force a reply and mate on your next turn.",
+  mateIn3: "Calculate three checks or threats and the two best replies.",
+};
+const title = (t) =>
+  t.replace(/([A-Z0-9])/g, " $1").replace(/^./, (s) => s.toUpperCase());
+for (const k in tips) el("motif").add(new Option(title(k), k));
+let exam = [],
+  pool = [],
+  item,
+  game,
+  step,
+  selected,
+  assisted,
+  flipped,
+  finished,
+  chapter = -1;
+const key = () => item[0];
+const attempts = () => Object.entries(state.tries);
+function stats() {
+  const data = Object.create(null);
+  for (const [, r] of attempts()) {
+    const s = (data[r.theme] ??= { miss: 0, total: 0, passed: 0 });
+    s.miss += r.errors;
+    s.total += r.total;
+    s.passed += r.clean;
+  }
+  return Object.entries(data).sort((a, b) => b[1].miss - a[1].miss);
+}
+function progress() {
+  let streak = 0;
+  const start = state.days[day()] ? 0 : 1;
+  while (state.days[day(start + streak)]) streak++;
+  const box = el("metrics");
+  box.replaceChildren(
+    node("h3", rank() + " · " + xp() + " XP · " + streak + " day streak"),
+    node(
+      "p",
+      "Daily challenge · " +
+        (state.days[day()] || 0) +
+        " / 3 new clean solves. Each unique clean exercise earns 10 XP once. Beta XP is carried forward.",
+    ),
+  );
+  for (const [n, t] of [
+    [10, "First clean solve"],
+    [30, "Aurora board"],
+    [80, "Gilded relief pieces"],
+    [250, "Scholar"],
+    [1500, "Strategist"],
+  ])
+    box.append(node("p", (xp() >= n ? "✓ " : "○ ") + t + " · " + n + " XP"));
+  box.append(
+    node("button", "Choose appearance", () => page("settings")),
+    node("h3", "Training history · new clean solves"),
+  );
+  for (let i = 0; i < 7; i++)
+    box.append(node("p", day(i) + "  ·  " + (state.days[day(i)] || 0)));
+  for (const [k, s] of stats())
+    box.append(
+      node(
+        "p",
+        title(k) +
+          " · " +
+          s.passed +
+          " clean / " +
+          s.total +
+          " completed · " +
+          s.miss +
+          " wrong moves",
+      ),
+    );
+}
+function plan() {
+  const target =
+    stats().find(([t, s]) => tips[t] && s.miss > s.passed)?.[0] ||
+    Object.keys(tips)[new Date().getDate() % Object.keys(tips).length];
+  const i = courses.findIndex((_, i) => !state.wins["unit" + i]);
+  el("focusPlan").replaceChildren(
+    node("h3", "Today’s practice"),
+    node(
+      "p",
+      "Start with " +
+        title(target) +
+        ". " +
+        tips[target] +
+        " Finish with a course exam and review your misses.",
+    ),
+    node("button", "Train " + title(target), () => {
+      el("motif").value = target;
+      next();
+      page("lab");
+    }),
+    node("button", courses[Math.max(0, i)][1], () => unit(Math.max(0, i))),
+  );
+}
+function syllabus() {
+  const b = el("syllabus");
+  b.replaceChildren();
+  for (const tier of ["Beginner", "Intermediate", "Advanced"]) {
+    let list = node("div", "");
+    list.className = "library";
+    let count = 0;
+    courses.forEach(([t, name, idea], i) => {
+      if (t !== tier) return;
+      let passed = !!state.wins["unit" + i];
+      if (passed) count++;
+      let button = node("button", "", () => unit(i));
+      button.className = "lesson";
+      button.append(
+        node("small", passed ? "✓ Mastered" : "Exercise " + (i + 1)),
+        node("b", name),
+        node("span", idea.split(". ")[0] + "."),
+      );
+      list.append(button);
+    });
+    const target = { Beginner: 850, Intermediate: 1450, Advanced: 2100 }[tier];
+    const topics = [
+      "mateIn1",
+      "fork",
+      "pin",
+      "skewer",
+      "pawnEndgame",
+      "rookEndgame",
+      "discoveredAttack",
+      "sacrifice",
+      "mateIn2",
+      "mateIn3",
+    ];
+    const exams = topics.flatMap((t) =>
+      pool
+        .filter((r) => r[4] === t)
+        .sort((x, y) => Math.abs(x[3] - target) - Math.abs(y[3] - target))
+        .slice(0, 3),
+    );
+    const remaining = exams.filter((r) => !state.wins[r[0]]);
+    b.append(
+      node(
+        "h3",
+        tier + " · " + count + " / " + list.children.length + " lessons",
+      ),
+      list,
+    );
+    if (exams.length) {
+      const locked = count !== list.children.length;
+      const start = node(
+        "button",
+        (locked ? "Pass lessons to unlock · " : "") +
+          "Practical exam · " +
+          (exams.length - remaining.length) +
+          " / " +
+          exams.length,
+        () => {
+          exam = remaining.length ? remaining : exams;
+          chapter = -1;
+          item = exam[0];
+          restart();
+          page("lab");
+        },
+      );
+      start.disabled = locked;
+      b.append(start);
+      if (!locked && !remaining.length)
+        b.append(node("p", "✓ " + tier + " course mastered"));
+    }
+  }
+}
+function unit(i) {
+  const [tier, name, idea, fen, line] = courses[i],
+    g = new Chess(fen || undefined);
+  exam = [];
+  chapter = i;
+  item = [
+    "unit" + i,
+    g.fen(),
+    line.split(" ").map((s) => g.move(s).lan),
+    tier,
+    name,
+    idea,
+  ];
+  restart();
+  page("lab");
+}
+function next(review = false) {
+  exam = [];
+  const candidates = pool.filter(([id, , , , t]) =>
+    review
+      ? state.tries[id]?.errors && !state.wins[id]
+      : !el("motif").value || t === el("motif").value,
+  );
+  if (!candidates.length) {
+    el("outcome").textContent = review
+      ? "No unresolved mistakes."
+      : "Puzzle data unavailable. Reload to retry.";
+    return;
+  }
+  const cost = ([id, , , rating]) =>
+    Math.abs(rating - state.rating) +
+    (state.wins[id] ? 4000 : 0) +
+    (item?.[0] === id ? 8000 : 0);
+  candidates.sort((a, b) => cost(a) - cost(b));
+  chapter = -1;
+  item = candidates[0];
+  restart();
+}
+function restart() {
+  if (!item) return;
+  game = new Chess(item[1]);
+  flipped = game.turn() === "b";
+  assisted = finished = false;
+  selected = "";
+  step = 0;
+  el("level").textContent =
+    chapter >= 0
+      ? item[3] + " · Course exam"
+      : "Puzzle " +
+        key() +
+        " · Difficulty " +
+        item[3] +
+        " · Training estimate " +
+        state.rating;
+  el("topic").textContent = exam.length
+    ? "Practical exam · " + exam.length + " remaining"
+    : chapter >= 0
+      ? item[4]
+      : title(item[4]);
+  el("idea").textContent = exam.length
+    ? "Calculate the best line. Solve without hints or errors to pass."
+    : item[5] || tips[item[4]];
+  el("outcome").textContent = "";
+  el("continue").hidden = true;
+  draw();
+}
+function draw() {
+  const board = el("studyBoard"),
+    last = game.history({ verbose: true }).at(-1),
+    legal = selected ? game.moves({ square: selected, verbose: true }) : [];
+  board.replaceChildren();
+  el("promote").replaceChildren();
+  el("toMove").textContent = finished
+    ? "Complete"
+    : game.turn() === "w"
+      ? "White to move"
+      : "Black to move";
+  el("scoreSheet").textContent = game.history().join("  ");
+  for (let i = 0; i < 64; i++) {
+    let j = flipped ? 63 - i : i,
+      s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
+      p = game.get(s),
+      b = node(
+        "button",
+        p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
+        () => tap(s),
+      );
+    b.className =
+      "sq " +
+      (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
+      (p?.color === "w" ? " white" : " black");
+    if (last && [last.from, last.to].includes(s)) b.classList.add("last");
+    if (s === selected) b.classList.add("selected");
+    if (legal.some((m) => m.to === s)) b.classList.add("legal");
+    b.setAttribute(
+      "aria-label",
+      s +
+        (p
+          ? " " +
+            (p.color === "w" ? "white " : "black ") +
+            {
+              p: "pawn",
+              r: "rook",
+              k: "king",
+              n: "knight",
+              b: "bishop",
+              q: "queen",
+            }[p.type]
+          : ""),
+    );
+    let c = node("span", s);
+    c.className = "coord";
+    b.append(c);
+    board.append(b);
+  }
+}
+function tap(s) {
+  if (finished) return;
+  if (game.get(s)?.color === game.turn()) {
+    selected = s;
+    draw();
+    return;
+  }
+  if (!selected) return;
+  const moves = game
+    .moves({ square: selected, verbose: true })
+    .filter((m) => m.to === s);
+  el("promote").replaceChildren();
+  if (moves.length > 1)
+    for (const m of moves)
+      el("promote").append(node("button", m.san, () => submit(m)));
+  else if (moves.length) submit(moves[0]);
+  else el("outcome").textContent = "Illegal move. Choose a marked square.";
+}
+function submit(m) {
+  const r = (state.tries[key()] ??= {
+    theme: chapter >= 0 ? "courses" : item[4],
+    total: 0,
+    errors: 0,
+    clean: 0,
+  });
+  selected = "";
+  game.move(m);
+  if (m.lan !== item[2][step] && !(chapter < 0 && game.isCheckmate())) {
+    game.undo();
+    r.errors++;
+    assisted = true;
+    persist();
+    el("outcome").textContent =
+      "Legal, but outside the study line. " + el("idea").textContent;
+    draw();
+    return;
+  }
+  step++;
+  if (step < item[2].length && !game.isGameOver()) {
+    let reply = game.move(item[2][step++]);
+    el("outcome").textContent =
+      "Opponent played " + reply.san + ". Find the continuation.";
+  } else {
+    finished = true;
+    r.total++;
+    if (chapter < 0)
+      state.rating = Math.max(
+        400,
+        Math.min(2600, state.rating + (assisted ? -60 : 40)),
+      );
+    if (!assisted) {
+      r.clean++;
+      window.reward(key());
+    }
+    const line = game.history({ verbose: true }),
+      last = line.at(-1);
+    let fact = last.captured
+      ? " The line ends by taking a " +
+        { q: "queen", n: "knight", b: "bishop", p: "pawn", r: "rook" }[
+          last.captured
+        ] +
+        " on " +
+        last.to +
+        "."
+      : "";
+    if (last.promotion) fact += " The pawn promotes on " + last.to + ".";
+    if (chapter < 0 && !game.isCheckmate()) {
+      const balance = line.reduce((sum, m) => {
+        const v = { q: 9, r: 5, n: 3, b: 3, p: 1 };
+        return (
+          sum +
+          (m.color === line[0].color ? 1 : -1) *
+            ((v[m.captured] || 0) + (m.promotion ? v[m.promotion] - 1 : 0))
+        );
+      }, 0);
+      if (balance > 0)
+        fact +=
+          " Approximate material gain over this sequence: " + balance + ".";
+    }
+    if (exam.length) el("idea").textContent = tips[item[4]];
+    persist();
+    el("outcome").textContent =
+      (assisted
+        ? "Solved with help. Retry unaided for mastery."
+        : "Clean solve. " + xp() + " XP total. ") +
+      (game.isCheckmate() ? "Checkmate. " : "") +
+      el("idea").textContent +
+      fact;
+    el("continue").hidden = false;
+  }
+  draw();
+}
+el("continue").onclick = () => {
+  if (exam.length) {
+    if (!assisted) exam.shift();
+    if (!exam.length) {
+      page("paths");
+      return;
+    }
+    item = exam[0];
+    restart();
+    return;
+  }
+  if (chapter < 0) next();
+  else if (chapter + 1 < courses.length) unit(chapter + 1);
+  else page("paths");
+};
+el("tip").onclick = () => {
+  if (game && !finished) {
+    assisted = true;
+    el("outcome").textContent =
+      "Try " + new Chess(game.fen()).move(item[2][step]).san;
+  }
+};
+el("spar").onclick = () => {
+  if (item) window.practiceFen(item[1]);
+};
+el("rotate").onclick = () => {
+  if (game) {
+    flipped = !flipped;
+    draw();
+  }
+};
+el("again").onclick = restart;
+el("motif").onchange = el("another").onclick = () => next();
+el("retryMiss").onclick = () => next(true);
+window.addEventListener("visit", ({ detail }) => {
+  if (detail === "paths") syllabus();
+  if (detail === "progress") progress();
+  if (detail === "coach") plan();
+  if (detail === "lab" && !item) next();
+});
+if ("serviceWorker" in navigator)
+  navigator.serviceWorker
+    .register("./sw.js")
+    .catch(() => el("cloudInfo").append(" Offline cache unavailable."));
+fetch("./assets/problems.json")
+  .then((r) => r.json())
+  .then((data) => {
+    pool = data;
+    if (!item) next();
+    if (!el("paths").classList.contains("hidden")) syllabus();
+  })
+  .catch(
+    () =>
+      (el("outcome").textContent =
+        "Puzzle file unavailable. Courses remain accessible."),
+  );

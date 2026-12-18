@@ -1,0 +1,650 @@
+const el = (x) => document.getElementById(x);
+try {
+  const { Chess } = await import("./assets/chess.mjs");
+  window.AcademyRules = Chess;
+  let worker = null,
+    request = 0;
+  function stopEngine() {
+    request++;
+    if (worker) {
+      worker.terminate();
+      worker = null;
+    }
+  }
+  function engineSearch(fen, playMove) {
+    stopEngine();
+    let token = request;
+    el("engineinfo").textContent = "Loading Stockfish…";
+    try {
+      worker = new Worker("./assets/stockfish.js");
+      let w = worker,
+        ready = false;
+      let timeout = setTimeout(() => {
+        if (token === request && !ready) {
+          stopEngine();
+          el("engineinfo").textContent =
+            "Stockfish unavailable. Select another opponent.";
+        }
+      }, 15000);
+      w.onerror = () => {
+        clearTimeout(timeout);
+        if (token === request) {
+          stopEngine();
+          el("engineinfo").textContent =
+            "Stockfish failed to load. Select another opponent.";
+        }
+      };
+      w.onmessage = (e) => {
+        if (token !== request) return;
+        let line = String(e.data);
+        if (line === "uciok") {
+          w.postMessage(
+            "setoption name Skill Level value " +
+              (playMove ? el("strength").value : 20),
+          );
+          w.postMessage("isready");
+        }
+        if (line === "readyok") {
+          ready = true;
+          clearTimeout(timeout);
+          w.postMessage("position fen " + fen);
+          w.postMessage("go movetime " + (playMove ? 700 : 1800));
+        }
+        let score = line.match(/score (cp|mate) (-?\d+)/);
+        if (score) {
+          let v = Number(score[2]) * (fen.split(" ")[1] === "w" ? 1 : -1);
+          el("engineinfo").textContent =
+            score[1] === "mate"
+              ? "Mate score (White perspective): " + v
+              : "White evaluation: " + (v / 100).toFixed(2);
+          el("enginebar").firstElementChild.style.width =
+            (score[1] === "mate"
+              ? v > 0
+                ? 100
+                : 0
+              : 50 + 45 * Math.tanh(v / 400)) + "%";
+        }
+        if (line.startsWith("bestmove ")) {
+          let m = line.split(" ")[1];
+          let best = g
+            .moves({ verbose: true })
+            .find((x) => x.from + x.to + (x.promotion || "") === m);
+          el("engineinfo").textContent += " · Best move: " + (best?.san || m);
+          if (best && !playMove) {
+            for (const b of el("aboard").children)
+              if ([best.from, best.to].includes(b.getAttribute("aria-label")))
+                b.style.boxShadow = "inset 0 0 0 4px #e7c47b";
+          }
+          stopEngine();
+          if (playMove && g.fen() === fen) {
+            let legal = g
+              .moves({ verbose: true })
+              .find((x) => x.from + x.to + (x.promotion || "") === m);
+            if (legal) play(legal);
+          }
+        }
+      };
+      w.postMessage("uci");
+    } catch (e) {
+      stopEngine();
+      el("engineinfo").textContent = "Engine unavailable: " + e.message;
+    }
+  }
+  let g = new Chess(),
+    sel = "",
+    flip = false,
+    pending = [],
+    timer;
+  const bot = () =>
+    el("amode").value !== "free" && g.turn() !== el("aside").value;
+  function draw() {
+    const last = g.history({ verbose: true }).at(-1);
+    let targets = sel ? g.moves({ square: sel, verbose: true }) : [];
+    el("aboard").replaceChildren();
+    for (let i = 0; i < 64; i++) {
+      let j = flip ? 63 - i : i,
+        s = "abcdefgh"[j % 8] + (8 - Math.floor(j / 8)),
+        p = g.get(s),
+        b = document.createElement("button");
+      b.className =
+        "sq " +
+        ((Math.floor(j / 8) + (j % 8)) % 2 ? "dark" : "light") +
+        " " +
+        (p?.color === "w" ? "white" : "black") +
+        (sel === s ? " selected" : "");
+      b.textContent = p
+        ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
+        : "";
+      if (targets.some((m) => m.to === s))
+        b.style.boxShadow = "inset 0 0 0 4px #409c65";
+      let c = document.createElement("span");
+      c.className = "coord";
+      c.textContent = s;
+      b.append(c);
+      if (last && [last.from, last.to].includes(s)) b.classList.add("last");
+      b.onclick = () => tap(s);
+      b.setAttribute("aria-label", s);
+      el("aboard").append(b);
+    }
+    el("astatus").textContent = g.isCheckmate()
+      ? (g.turn() === "w" ? "Black" : "White") + " wins by checkmate"
+      : g.isDraw()
+        ? "Draw"
+        : (g.turn() === "w" ? "White" : "Black") +
+          " to move" +
+          (g.isCheck() ? " · Check" : "") +
+          (bot() ? " · Computer" : "");
+    el("ahistory").textContent = g
+      .history()
+      .map((m, i) => (i % 2 === 0 ? Math.floor(i / 2) + 1 + ". " : "") + m)
+      .join(" ");
+    el("apromo").replaceChildren();
+    for (let m of pending) {
+      let b = document.createElement("button");
+      b.textContent = { q: "Queen", r: "Rook", b: "Bishop", n: "Knight" }[
+        m.promotion
+      ];
+      b.onclick = () => play(m);
+      el("apromo").append(b);
+    }
+  }
+  function play(m) {
+    stopEngine();
+    g.move(m);
+    sel = "";
+    pending = [];
+    draw();
+    schedule();
+    if (!bot() && !g.isGameOver() && el("amode").value === "engine")
+      engineSearch(g.fen(), false);
+    else if (g.isGameOver()) el("engineinfo").textContent = "Game finished.";
+  }
+  window.practiceFen = (fen) => {
+    stopEngine();
+    clearTimeout(timer);
+    g = new Chess(fen);
+    sel = "";
+    pending = [];
+    flip = g.turn() === "b";
+    let opt = el("apos").querySelector("[data-study]");
+    if (!opt) {
+      opt = new Option("Study position", fen);
+      opt.dataset.study = "1";
+      el("apos").add(opt);
+    }
+    opt.value = fen;
+    el("apos").value = fen;
+    el("aside").value = g.turn();
+    el("amode").value = "engine";
+    page("arena");
+    draw();
+    el("engineinfo").textContent = "Play this position against Stockfish.";
+  };
+  function tap(s) {
+    if (g.isGameOver() || bot() || pending.length) return;
+    if (g.get(s)?.color === g.turn()) {
+      sel = s;
+      draw();
+      return;
+    }
+    if (!sel) return;
+    let m = g.moves({ square: sel, verbose: true }).filter((x) => x.to === s);
+    if (m.length > 1) {
+      pending = m;
+      draw();
+    } else if (m.length) play(m[0]);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!bot() || g.isGameOver()) return;
+    if (el("amode").value === "engine") {
+      engineSearch(g.fen(), true);
+      return;
+    }
+    timer = setTimeout(() => {
+      let ms = g.moves({ verbose: true });
+      if (!ms.length) return;
+      let m = ms[Math.floor(Math.random() * ms.length)];
+      if (el("amode").value === "basic") {
+        let v = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+        let scores = ms.map((x) => {
+          g.move(x);
+          let n = g.isCheckmate()
+            ? 100
+            : (v[x.captured] || 0) +
+              (x.promotion ? 8 : 0) -
+              Math.max(
+                0,
+                ...g.moves({ verbose: true }).map((y) => v[y.captured] || 0),
+              ) +
+              0.1 * Math.random();
+          g.undo();
+          return [n, x];
+        });
+        scores.sort((a, b) => b[0] - a[0]);
+        m = scores[0][1];
+      }
+      play(m);
+    }, 350);
+  }
+  function reset() {
+    stopEngine();
+    clearTimeout(timer);
+    g =
+      el("apos").value === "start" ? new Chess() : new Chess(el("apos").value);
+    sel = "";
+    pending = [];
+    flip = el("aside").value === "b";
+    draw();
+    schedule();
+  }
+  for (let id of ["apos", "amode", "aside"]) el(id).onchange = reset;
+  el("areset").onclick = reset;
+  el("aflip").onclick = () => {
+    flip = !flip;
+    draw();
+  };
+  el("aundo").onclick = () => {
+    stopEngine();
+    clearTimeout(timer);
+    g.undo();
+    if (bot() && g.history().length) g.undo();
+    sel = "";
+    pending = [];
+    draw();
+    schedule();
+  };
+  el("analyze").onclick = () => {
+    if (bot() || g.isGameOver()) {
+      el("engineinfo").textContent = "Analyze a position in free play.";
+      return;
+    }
+    engineSearch(g.fen(), false);
+  };
+  el("pgnout").onclick = () => (el("pgnbox").value = g.pgn());
+  el("pgnin").onclick = () => {
+    try {
+      let n = new Chess();
+      n.loadPgn(el("pgnbox").value);
+      stopEngine();
+      clearTimeout(timer);
+      g = n;
+      el("amode").value = "free";
+      sel = "";
+      pending = [];
+      draw();
+    } catch (e) {
+      el("engineinfo").textContent = "Invalid PGN: " + e.message;
+    }
+  };
+  reset();
+
+  let ct,
+    ctline = [],
+    ctgame,
+    cti = 0,
+    ctsel = "",
+    ctwrong = 0,
+    cthints = 0,
+    ctdone = false,
+    cttimer,
+    ctall = [],
+    ctrecords = {};
+  try {
+    ctrecords = JSON.parse(localStorage.getItem("gm-catalog-progress") || "{}");
+  } catch {}
+  const ctkey = (x) => x.eco + "|" + x.name + "|" + x.pgn;
+  function ctNote(m) {
+    if (m.san.includes("O-O"))
+      return "Castle to improve king safety and connect the rooks.";
+    if (m.captured)
+      return (
+        "Capture " +
+        m.captured.toUpperCase() +
+        "; consider the resulting material and pawn structure."
+      );
+    if (m.piece === "n" || m.piece === "b")
+      return "Consider development, active squares and central control.";
+    if (m.piece === "p")
+      return "Consider the pawn structure, space and squares controlled.";
+    return "Consider piece activity, threats and king safety.";
+  }
+  window.catalogTrain = (x, all) => {
+    try {
+      let c = new Chess();
+      c.loadPgn(x.pgn);
+      ctline = c.history({ verbose: true });
+      if (!ctline.length) throw Error("Empty line");
+      if (ctline.length === 1 && el("ctside").value === "b")
+        el("ctside").value = "w";
+      el("ctside").options[1].disabled = ctline.length === 1;
+      ct = x;
+      el("ctside").disabled = !!x.side;
+      if (x.side) el("ctside").value = x.side;
+      ctall = all;
+      ctReset();
+      page("catalogtrain");
+      window.scrollTo(0, 0);
+    } catch (e) {
+      el("catstatus").textContent = "Cannot train this line: " + e.message;
+    }
+  };
+  function ctReset() {
+    clearTimeout(cttimer);
+    ctgame = new Chess();
+    cti = 0;
+    ctsel = "";
+    ctwrong = 0;
+    cthints = 0;
+    ctdone = false;
+    ctDraw();
+    ctAuto();
+  }
+  function ctAuto() {
+    clearTimeout(cttimer);
+    if (
+      !ctdone &&
+      el("ctmode").value !== "learn" &&
+      ctgame.turn() !== el("ctside").value
+    )
+      cttimer = setTimeout(ctAdvance, 300);
+  }
+  function ctAdvance() {
+    if (ctdone) return;
+    let m = ctline[cti];
+    ctgame.move({ from: m.from, to: m.to, promotion: m.promotion });
+    cti++;
+    ctsel = "";
+    if (cti === ctline.length) {
+      ctdone = true;
+      if (el("ctmode").value === "exam") {
+        let k = ctkey(ct),
+          r = ctrecords[k] || { level: 0 };
+        let level = ctwrong || cthints ? 0 : Math.min(7, r.level + 1);
+        if (level) window.reward?.("line-" + ct.pgn);
+        ctrecords[k] = {
+          level,
+          due: Date.now() + [0, 1, 3, 7, 14, 30, 60, 90][level] * 86400000,
+        };
+        try {
+          localStorage.setItem(
+            "gm-catalog-progress",
+            JSON.stringify(ctrecords),
+          );
+        } catch {}
+      }
+    }
+    ctDraw();
+    ctAuto();
+  }
+  function ctDraw() {
+    let m = ctline[cti],
+      mode = el("ctmode").value,
+      side = el("ctside").value,
+      rec = ctrecords[ctkey(ct)];
+    el("ctname").textContent = ct.eco + " · " + ct.name;
+    el("ctmaster").textContent =
+      "Recall mastery: " + Math.round(((rec?.level || 0) / 7) * 100) + "%";
+    el("ctturn").textContent = ctdone
+      ? "Line complete"
+      : ctgame.turn() === "w"
+        ? "White to move"
+        : "Black to move";
+    el("ctfeedback").textContent = ctdone
+      ? "Line complete. " +
+        (mode === "exam"
+          ? ctwrong || cthints
+            ? "Repeat for clean recall."
+            : "Clean exam recorded."
+          : "Try a recall exam next.")
+      : mode === "exam"
+        ? cthints
+          ? "Hint: " + m.san
+          : "Recall the next move."
+        : m.san + " · " + ctNote(m);
+    el("ctmoves").textContent = ctgame
+      .history()
+      .map((v, i) => (i % 2 === 0 ? Math.floor(i / 2) + 1 + ". " : "") + v)
+      .join(" ");
+    el("cterrors").textContent = ctwrong + " mistakes · " + cthints + " hints";
+    el("ctnext").disabled = ctdone || mode !== "learn";
+    el("cthint").disabled = ctdone || mode === "exam";
+    const last = ctgame.history({ verbose: true }).at(-1),
+      targets = ctsel
+        ? ctgame.moves({ square: ctsel, verbose: true }).map((x) => x.to)
+        : [];
+    el("ctboard").replaceChildren();
+    for (let i = 0; i < 64; i++) {
+      let j = side === "b" ? 63 - i : i,
+        s = "abcdefgh"[j % 8] + (8 - Math.floor(j / 8)),
+        p = ctgame.get(s),
+        b = document.createElement("button");
+      b.className =
+        "sq " +
+        ((Math.floor(j / 8) + (j % 8)) % 2 ? "dark" : "light") +
+        " " +
+        (p?.color === "w" ? "white" : "black") +
+        (s === ctsel ? " selected" : "");
+      b.textContent = p
+        ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
+        : "";
+      b.setAttribute("aria-label", s + (p ? " " + p.color + p.type : ""));
+      if (targets.includes(s)) b.classList.add("legal");
+      if (last && [last.from, last.to].includes(s)) b.classList.add("last");
+      if (m && mode !== "exam" && [m.from, m.to].includes(s))
+        b.style.boxShadow = "inset 0 0 0 3px #409c65";
+      let c = document.createElement("span");
+      c.className = "coord";
+      c.textContent = s;
+      b.append(c);
+      b.onclick = () => {
+        if (ctdone || (mode !== "learn" && ctgame.turn() !== side)) return;
+        if (ctgame.get(s)?.color === ctgame.turn()) {
+          ctsel = s;
+          ctDraw();
+          return;
+        }
+        if (!ctsel) return;
+        if (ctsel === m.from && s === m.to) {
+          if (
+            m.promotion &&
+            !confirm(
+              "Promote to " + m.promotion.toUpperCase() + " as in this line?",
+            )
+          )
+            return;
+          ctAdvance();
+        } else {
+          ctwrong++;
+          ctsel = "";
+          ctDraw();
+          el("ctfeedback").textContent =
+            "Not the move in this line. Try again.";
+        }
+      };
+      el("ctboard").append(b);
+    }
+  }
+  el("ctnext").onclick = ctAdvance;
+  el("ctreset").onclick = ctReset;
+  el("ctmode").onchange = ctReset;
+  el("ctside").onchange = ctReset;
+  el("cthint").onclick = () => {
+    cthints++;
+    ctDraw();
+  };
+  el("ctvariation").onclick = () => {
+    let family = ct.name.split(":")[0],
+      a = ctall.filter(
+        (x) => x.name.split(":")[0] === family && ctkey(x) !== ctkey(ct),
+      );
+    if (a.length)
+      window.catalogTrain(a[Math.floor(Math.random() * a.length)], ctall);
+    else el("ctfeedback").textContent = "No related variations found.";
+  };
+  el("ctreview").onclick = () => {
+    let a = ctall.filter((x) => ctrecords[ctkey(x)]?.due <= Date.now());
+    if (a.length) {
+      el("ctmode").value = "exam";
+      window.catalogTrain(a[0], ctall);
+    } else el("ctfeedback").textContent = "No recorded catalog reviews due.";
+  };
+
+  const puzzles = [
+    {
+      n: "Back rank mate",
+      fen: "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+      task: "White to move: deliver checkmate in one.",
+      mate: true,
+      h: "Use the open e-file.",
+    },
+    {
+      n: "Queen and king",
+      fen: "7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",
+      task: "White to move: deliver checkmate in one.",
+      mate: true,
+      h: "Move the queen to the eighth rank or next to the king.",
+    },
+    {
+      n: "Knight fork",
+      fen: "4k3/8/8/3N4/8/8/8/4K1q1 w - - 0 1",
+      task: "White to move: fork the king and queen with your knight.",
+      target: "d5f6",
+      h: "Look for a knight check on f6.",
+    },
+    {
+      n: "Capture the queen",
+      fen: "4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1",
+      task: "White to move: win the undefended queen.",
+      target: "e4d5",
+      h: "Your pawn captures diagonally.",
+    },
+    {
+      n: "Black back rank",
+      fen: "4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+      task: "Black to move: deliver checkmate in one.",
+      mate: true,
+      h: "Use the open e-file.",
+    },
+    {
+      n: "Rook skewer",
+      fen: "8/8/8/8/8/4q3/4k3/R6K w - - 0 1",
+      task: "White to move: check along the e-file, skewering the queen.",
+      target: "a1e1",
+      h: "Place your rook on e1.",
+    },
+  ];
+  // Correct fork geometry: queen on h5, knight f6 attacks h5 and e8.
+  puzzles[2].fen = "4k3/8/8/3N3q/8/8/8/4K3 w - - 0 1";
+  puzzles[5].fen = "8/8/8/4q3/4k3/8/8/R5K1 w - - 0 1";
+  let ti = 0,
+    tg,
+    ts = "",
+    wrong = 0,
+    used = false,
+    done = false,
+    records = {};
+  try {
+    records = JSON.parse(localStorage.getItem("gm-tactics-v3") || "{}");
+  } catch {}
+  function tdraw() {
+    let pz = puzzles[ti];
+    el("ttitle").textContent = pz.n;
+    el("ttask").textContent = pz.task;
+    el("tturn").textContent = done
+      ? "Solved"
+      : tg.turn() === "w"
+        ? "White to move"
+        : "Black to move";
+    el("tstats").textContent =
+      Object.values(records).filter((x) => x.clean).length +
+      "/" +
+      puzzles.length +
+      " clean solves · " +
+      wrong +
+      " mistakes this attempt";
+    el("tboard").replaceChildren();
+    let targets = ts ? tg.moves({ square: ts, verbose: true }) : [];
+    for (let i = 0; i < 64; i++) {
+      let j = pz.fen.split(" ")[1] === "b" ? 63 - i : i,
+        s = "abcdefgh"[j % 8] + (8 - Math.floor(j / 8)),
+        p = tg.get(s),
+        b = document.createElement("button");
+      b.className =
+        "sq " +
+        ((Math.floor(j / 8) + (j % 8)) % 2 ? "dark" : "light") +
+        " " +
+        (p?.color === "w" ? "white" : "black") +
+        (s === ts ? " selected" : "");
+      b.textContent = p
+        ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
+        : "";
+      if (targets.some((m) => m.to === s))
+        b.style.boxShadow = "inset 0 0 0 3px #409c65";
+      let c = document.createElement("span");
+      c.className = "coord";
+      c.textContent = s;
+      b.append(c);
+      b.setAttribute("aria-label", s);
+      b.onclick = () => ttap(s);
+      el("tboard").append(b);
+    }
+  }
+  function ttap(s) {
+    if (done) return;
+    if (tg.get(s)?.color === tg.turn()) {
+      ts = s;
+      tdraw();
+      return;
+    }
+    let m =
+      ts && tg.moves({ square: ts, verbose: true }).find((x) => x.to === s);
+    if (!m) return;
+    let pz = puzzles[ti];
+    tg.move(m);
+    let ok = pz.mate ? tg.isCheckmate() : m.from + m.to === pz.target;
+    if (ok) {
+      done = true;
+      if (!wrong && !used) window.reward?.("basic-" + ti);
+      records[ti] = { clean: (!wrong && !used) || !!records[ti]?.clean };
+      try {
+        localStorage.setItem("gm-tactics-v3", JSON.stringify(records));
+      } catch {}
+      el("tfeedback").textContent =
+        "Correct! " +
+        m.san +
+        (wrong || used ? " — retry for a clean solve." : " — clean solve.");
+    } else {
+      tg.undo();
+      wrong++;
+      el("tfeedback").textContent =
+        "Legal move, but not the solution. Try again.";
+    }
+    ts = "";
+    tdraw();
+  }
+  function tstart() {
+    tg = new Chess(puzzles[ti].fen);
+    ts = "";
+    wrong = 0;
+    used = false;
+    done = false;
+    el("tfeedback").textContent = "";
+    tdraw();
+  }
+  el("thint").onclick = () => {
+    if (!done) {
+      used = true;
+      el("tfeedback").textContent = puzzles[ti].h;
+    }
+  };
+  el("tretry").onclick = tstart;
+  el("tnext").onclick = () => {
+    ti = (ti + 1) % puzzles.length;
+    tstart();
+  };
+  tstart();
+} catch (e) {
+  el("astatus").textContent =
+    "Chess rules could not load. Check internet and refresh.";
+}

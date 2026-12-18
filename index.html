@@ -1,63 +1,1129 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101114"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grandmaster Academy</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101114;color:#eee;font:15px system-ui}header{padding:24px 5%;border-bottom:1px solid #34302a;display:flex;justify-content:space-between;align-items:center}h1,h2,h3,p{margin:0 0 12px}h1{font-size:23px;color:#e7c47b}small,.muted{color:#a5a5ad}main{max-width:1250px;margin:auto;padding:24px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}button,input,select{font:inherit;border:1px solid #3c3d43;border-radius:8px;padding:10px 14px;background:#24262b;color:#eee}button{cursor:pointer}button:hover,button.active{border-color:#e7c47b;color:#e7c47b}button.primary{background:#e7c47b;color:#161616;font-weight:700}button:disabled{opacity:.4;cursor:default}.panel{background:#1a1c20;border:1px solid #303137;border-radius:14px;padding:20px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat strong{display:block;font-size:28px;color:#e7c47b}.layout{display:grid;grid-template-columns:minmax(260px,560px) 1fr;gap:20px}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;overflow:hidden;border-radius:5px}.sq{border:0;border-radius:0;padding:0;position:relative;font-family:'Segoe UI Symbol','DejaVu Sans',serif;font-size:clamp(23px,6vw,56px);line-height:1;display:grid;place-items:center;aspect-ratio:1}.light{background:#e7d5b1}.dark{background:#91734f}.white{color:#fff9e9;text-shadow:0 1px 2px #000,1px 0 #333,-1px 0 #333}.black{color:#17191d}.selected{box-shadow:inset 0 0 0 5px #e6ba4e}.coord{position:absolute;bottom:2px;left:3px;font:10px system-ui;color:#302a21}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.library{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.lesson{text-align:left;padding:18px;min-height:110px}.lesson b{display:block;color:#e7c47b;margin-bottom:8px}.progress{height:8px;background:#34353b;border-radius:8px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:#e7c47b}.hidden{display:none}.moves{line-height:2;word-spacing:8px}.good{color:#8fdaa4}.bad{color:#ff9a91}@media(max-width:720px){main{padding:12px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:16px}.panel{padding:14px}.sq{font-size:clamp(24px,9vw,54px)}}
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
+  /><meta name="referrer" content="no-referrer" /><meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+  /><meta name="theme-color" content="#101114" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    name="description"
+    content="Free independent chess training with guided lessons, tactics, endgames and local Stockfish game analysis."
+  /><link rel="manifest" href="app.webmanifest" /><link
+    rel="apple-touch-icon"
+    href="assets/192.png"
+  /><title>Grandmaster Academy</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101114;
+      color: #eee;
+      font: 15px system-ui;
+    }
+    header {
+      padding: 24px 5%;
+      border-bottom: 1px solid #34302a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 23px;
+      color: #e7c47b;
+    }
+    small,
+    .muted {
+      color: #a5a5ad;
+    }
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 24px;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #3c3d43;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #24262b;
+      color: #eee;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      border-color: #e7c47b;
+      color: #e7c47b;
+    }
+    button.primary {
+      background: #e7c47b;
+      color: #161616;
+      font-weight: 700;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .panel {
+      background: #1a1c20;
+      border: 1px solid #303137;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: #e7c47b;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 560px) 1fr;
+      gap: 20px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+    .sq {
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      position: relative;
+      font-family: "Segoe UI Symbol", "DejaVu Sans", serif;
+      font-size: clamp(23px, 6vw, 56px);
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+    }
+    .light {
+      background: #e7d5b1;
+    }
+    .dark {
+      background: #91734f;
+    }
+    .white {
+      color: #fff9e9;
+      text-shadow:
+        0 1px 2px #000,
+        1px 0 #333,
+        -1px 0 #333;
+    }
+    .black {
+      color: #17191d;
+    }
+    .selected {
+      box-shadow: inset 0 0 0 5px #e6ba4e;
+    }
+    .coord {
+      position: absolute;
+      bottom: 2px;
+      left: 3px;
+      font: 10px system-ui;
+      color: #302a21;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .library {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .lesson {
+      text-align: left;
+      padding: 18px;
+      min-height: 110px;
+    }
+    .lesson b {
+      display: block;
+      color: #e7c47b;
+      margin-bottom: 8px;
+    }
+    .progress {
+      height: 8px;
+      background: #34353b;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress i {
+      display: block;
+      height: 100%;
+      background: #e7c47b;
+    }
+    .hidden {
+      display: none;
+    }
+    .moves {
+      line-height: 2;
+      word-spacing: 8px;
+    }
+    .good {
+      color: #8fdaa4;
+    }
+    .bad {
+      color: #ff9a91;
+    }
+    @media (max-width: 720px) {
+      main {
+        padding: 12px;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      header {
+        padding: 16px;
+      }
+      .panel {
+        padding: 14px;
+      }
+      .sq {
+        font-size: clamp(24px, 9vw, 54px);
+      }
+    }
 
-.sq:hover,.sq:active,.sq:focus{color:inherit}.sq.white{color:#fff9e9}.sq.black{color:#17191d}.sq .coord{font-size:9px;text-shadow:none;pointer-events:none}.sq:not(:nth-child(8n+1)):not(:nth-child(n+57)) .coord{display:none}.sq{font-size:clamp(22px,7vw,48px)}.sq.selected{box-shadow:inset 0 0 0 4px #e6ba4e}.sq.white,.sq.black{font-family:Arial,'DejaVu Sans',serif}.sq .piece{pointer-events:none}nav button{flex:1;white-space:nowrap}#tfeedback{min-height:44px}.lesson{min-height:85px}@media(max-width:720px){header h1{font-size:18px}nav{gap:6px}nav button{padding:9px;font-size:13px}.panel{padding:12px}.sq{font-size:clamp(22px,8vw,46px)}}
+    .sq:hover,
+    .sq:active,
+    .sq:focus {
+      color: inherit;
+    }
+    .sq.white {
+      color: #fff9e9;
+    }
+    .sq.black {
+      color: #17191d;
+    }
+    .sq .coord {
+      font-size: 9px;
+      text-shadow: none;
+      pointer-events: none;
+    }
+    .sq:not(:nth-child(8n + 1)):not(:nth-child(n + 57)) .coord {
+      display: none;
+    }
+    .sq {
+      font-size: clamp(22px, 7vw, 48px);
+    }
+    .sq.selected {
+      box-shadow: inset 0 0 0 4px #e6ba4e;
+    }
+    .sq.white,
+    .sq.black {
+      font-family: Arial, "DejaVu Sans", serif;
+    }
+    .sq .piece {
+      pointer-events: none;
+    }
+    nav button {
+      flex: 1;
+      white-space: nowrap;
+    }
+    #tfeedback {
+      min-height: 44px;
+    }
+    .lesson {
+      min-height: 85px;
+    }
+    @media (max-width: 720px) {
+      header h1 {
+        font-size: 18px;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button {
+        padding: 9px;
+        font-size: 13px;
+      }
+      .panel {
+        padding: 12px;
+      }
+      .sq {
+        font-size: clamp(22px, 8vw, 46px);
+      }
+    }
 
-.sq:hover,.sq:focus{color:inherit}.sq.white,.sq.white:hover{color:#fff9e9}.sq.black,.sq.black:hover{color:#17191d}.coord{text-shadow:none!important;font-size:9px}.sq img{width:82%;height:82%;pointer-events:none;object-fit:contain}.sq:focus-visible{outline:3px solid #e7c47b;outline-offset:-3px}textarea{width:100%;background:#101114;color:#eee;border:1px solid #555;border-radius:8px;padding:10px;font:inherit}#enginebar{height:12px;background:#17191d;border:1px solid #777;border-radius:8px;overflow:hidden}#enginebar i{display:block;height:100%;background:#eee;width:50%;transition:width .2s}a{color:#e7c47b}
+    .sq:hover,
+    .sq:focus {
+      color: inherit;
+    }
+    .sq.white,
+    .sq.white:hover {
+      color: #fff9e9;
+    }
+    .sq.black,
+    .sq.black:hover {
+      color: #17191d;
+    }
+    .coord {
+      text-shadow: none !important;
+      font-size: 9px;
+    }
+    .sq img {
+      width: 82%;
+      height: 82%;
+      pointer-events: none;
+      object-fit: contain;
+    }
+    .sq:focus-visible {
+      outline: 3px solid #e7c47b;
+      outline-offset: -3px;
+    }
+    textarea {
+      width: 100%;
+      background: #101114;
+      color: #eee;
+      border: 1px solid #555;
+      border-radius: 8px;
+      padding: 10px;
+      font: inherit;
+    }
+    #enginebar {
+      height: 12px;
+      background: #17191d;
+      border: 1px solid #777;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    #enginebar i {
+      display: block;
+      height: 100%;
+      background: #eee;
+      width: 50%;
+      transition: width 0.2s;
+    }
+    a {
+      color: #e7c47b;
+    }
 
-:root{--light:#e7d5b1;--dark:#91734f;--piecefont:Georgia,serif;--whitepiece:#fff9e9;--blackpiece:#17191d}body{background:radial-gradient(ellipse at top,#222329 0,#101114 55%);line-height:1.55}header{max-width:1250px;margin:auto;padding:22px 24px;gap:12px}header h1{letter-spacing:.09em;font-size:19px}header small{font-size:11px;letter-spacing:.06em}nav{position:relative;z-index:1;background:#101114f5;padding:10px 0;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav button{flex:0 0 auto;border-color:transparent;background:transparent;font-size:13px}nav button.active{background:#29251e;border-color:#665536} .panel{background:#191b20;border-color:#303239;box-shadow:0 6px 20px #0002}h2{letter-spacing:-.025em}button,input,select{min-height:42px}button.primary{background:#e7c47b}.board{border:1px solid #ffffff22;border-radius:9px;box-shadow:0 8px 22px #0004}.sq{min-height:0!important;min-width:0;line-height:1;font-family:var(--piecefont)!important}.sq.light{background:var(--light)}.sq.dark{background:var(--dark)}.sq.white,.sq.white:hover{color:var(--whitepiece)}.sq.black,.sq.black:hover{color:var(--blackpiece)}.sq .coord{display:none!important}body[data-coords=on] .sq:nth-child(8n+1) .coord,body[data-coords=on] .sq:nth-child(n+57) .coord{display:block!important;font-size:9px;opacity:.8}.sq .piece-custom{pointer-events:none;width:100%;height:100%;display:grid;place-items:center}.sq .piece-custom img{width:85%;height:85%;object-fit:contain}.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.settings-grid label{display:grid;gap:6px}.settings-grid select{width:100%}.preview-board{max-width:340px;margin:16px auto}.settings-note{font-size:13px;color:#a5a5ad}footer{max-width:1250px;margin:auto;padding:20px 24px;color:#a5a5ad;font-size:12px;border-top:1px solid #303239} @media(max-width:720px){header{padding:16px 12px}header h1{font-size:15px}main{padding:12px}nav{margin-bottom:12px}nav button{padding:9px 12px}.layout{gap:10px}.panel{border-radius:12px}.sq{font-size:clamp(22px,8vw,46px)}}
-</style><style>.mobile-menu{display:none}body[data-ui=light]{background:#f4f2ed;color:#25272c}body[data-ui=light] .panel,body[data-ui=light] header,body[data-ui=light] nav{background:#fff;color:#25272c;border-color:#d5d1c7}body[data-ui=light] button:not(.sq),body[data-ui=light] select,body[data-ui=light] input,body[data-ui=light] textarea{background:#f5f3ef;color:#25272c;border-color:#ccc}body[data-ui=light] .muted,body[data-ui=light] small,body[data-ui=light] footer{color:#5b6068}body[data-ui=light] h1,body[data-ui=light] .lesson b,body[data-ui=light] .stat strong{color:#806022}body[data-ui=light] button.active{background:#eadab6!important} .piece-custom svg{width:88%;height:88%;overflow:visible;pointer-events:none} .beta-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.mobile-menu select{width:100%}@media(max-width:720px){.mobile-menu{display:grid;gap:5px;margin-bottom:12px}#nav{display:none}header>small{max-width:110px;text-align:right}.beta-tools button{font-size:13px}} </style><script>window.academyPiece=(ix,minimal)=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 48 48');const paths=[ 'M24 5v12 M18 11h12 M15 21Q9 14 17 14Q24 14 24 22Q24 14 31 14Q39 14 33 21L29 32H19Z','M9 13L17 22L24 10L31 22L39 13L32 32H16Z M9 9h.1 M24 5h.1 M39 9h.1','M12 9H18V15H21V9H27V15H30V9H36V20L31 24V32H17V24L12 20Z','M24 6Q37 17 30 24L27 32H21L18 24Q11 17 24 6Z M26 12L21 20','M14 32Q15 25 24 20L17 23L10 19L20 9L22 5L27 10Q38 15 35 32Z M20 15h.1','M24 7A7 7 0 1 1 24 21A7 7 0 1 1 24 7Z M20 22H28L32 32H16Z'];let p=document.createElementNS(ns,'path');p.setAttribute('d',paths[ix%6]+' M15 33H33L37 39V42H11V39Z');p.setAttribute('fill',ix<6?'var(--whitepiece)':'var(--blackpiece)');p.setAttribute('stroke',ix<6?'#292929':'#b9a98a');p.setAttribute('stroke-width',minimal?'1':'1.7');p.setAttribute('stroke-linejoin','round');p.setAttribute('stroke-linecap','round');svg.append(p);return svg};</script><header><div><h1>♞ GRANDMASTER ACADEMY</h1><small>THE ROAD TO MASTERY</small></div><small>v1.0 Beta · Preview</small></header><main><div class="mobile-menu"><label for="navChoice">Navigate academy</label><select id="navChoice"></select></div><nav id="nav"><button data-page="home" class="active">Dashboard</button><button data-page="library">Opening academy</button><button data-page="train">Training board</button><button data-page="review">Daily reviews</button><button data-page="arena">Practice arena</button><button data-page="tactics">Tactics</button><button data-page="course">Study plan</button><button data-page="catalog">Opening catalog</button><button data-page="settings">Appearance</button><button data-page="coach">My coach</button><button data-page="gameReview">Game review</button></nav><section id="home"></section><section id="library" class="hidden"><div class="panel"><h2>Opening encyclopedia</h2><p class="muted">Learn the main line, then recall it without hints.</p><input id="search" placeholder="Search opening or ECO code" style="width:100%"></div><div id="cards" class="library"></div></section><section id="train" class="hidden"><div class="layout"><div class="panel"><div id="turn"></div><div id="board" class="board"></div><div class="controls"><button id="back">Back</button><button id="next">Next move</button><button id="hint">Hint</button><button id="restart">Restart</button></div></div><div class="panel"><small id="eco"></small><h2 id="name"></h2><p id="desc" class="muted"></p><div class="controls"><button id="learn">Learn</button><button id="drill">Recall drill</button><select id="color"><option value="w">Train White</option><option value="b">Train Black</option></select></div><div class="progress"><i id="bar"></i></div><p id="feedback" aria-live="polite"></p><p id="instruction"></p><h3>Move history</h3><div id="moves" class="moves"></div><p id="errors" class="muted"></p></div></div></section><section id="review" class="hidden"></section><section id="arena" class="hidden"><div class="layout"><div class="panel"><p id="astatus">Loading chess rules…</p><div class="board" id="aboard"></div><div class="controls"><button id="areset">Restart</button><button id="aundo">Undo</button><button id="aflip">Flip</button></div></div><div class="panel"><h2>Practice arena</h2><label>Opponent <select id="amode"><option value="free">Free play</option><option value="random">Random bot</option><option value="basic">Basic tactical bot</option><option value="engine">Stockfish (online library)</option></select></label><div class="controls"><label>Play as <select id="aside"><option value="w">White</option><option value="b">Black</option></select></label></div><label>Position <select id="apos"><option value="start">Standard game</option><option value="8/8/8/4k3/8/3K4/8/Q7 w - - 0 1">Queen mate</option><option value="8/8/8/4k3/8/3K4/8/R7 w - - 0 1">Rook mate</option><option value="8/4k3/8/4P3/4K3/8/8/8 w - - 0 1">Pawn endgame</option></select></label><div class="controls" id="apromo" hidden></div><div class="controls"><label>Engine strength <select id="strength"><option value="0">Low</option><option value="5">Medium</option><option value="12">High</option><option value="20">Maximum</option></select></label><button id="analyze">Analyze position</button></div><div id="enginebar"><i></i></div><p id="engineinfo" aria-live="polite">Engine not started.</p><h3>Move history</h3><textarea id="pgnbox" rows="4" placeholder="Paste PGN here"></textarea><div class="controls"><button id="pgnin">Import PGN</button><button id="pgnout">Export PGN</button><button id="reviewCurrent">Review current game</button></div><p id="ahistory"></p><p class="muted">Bots are not Elo rated. Internet required for chess rules.</p></div></div></section><section id="tactics" class="hidden"><div class="layout"><div class="panel"><p id="tturn">Loading chess rules…</p><div class="board" id="tboard"></div><div class="controls"><button id="thint">Hint</button><button id="tretry">Retry</button><button id="tnext">Next puzzle</button></div></div><div class="panel"><small>TACTICAL ACADEMY · FOUNDATION</small><h2 id="ttitle"></h2><p id="ttask"></p><p id="tfeedback" aria-live="polite"></p><p id="tstats"></p><p class="muted">Find the required move. Clean solves count toward mastery; hints and mistakes are tracked separately.</p></div></div></section><section id="course" class="hidden"><div class="panel"><h2>Daily training plan</h2><p>Build tactical accuracy before deep opening memorization.</p><div id="dailyplan"></div><button id="planreset">Reset today’s checklist</button></div><div class="panel"><h2>Curriculum</h2><p><b>Foundation:</b> safe moves, mate in one, Italian Game, basic king and pawn endings.</p><p><b>Club player:</b> forks, pins, calculation, a repertoire for both colors, rook endings.</p><p><b>Advanced:</b> candidate moves, pawn structures, annotated master games, tournament analysis.</p><p>Advance when you consistently solve exercises without hints and apply them in real games. Academy progress is not a FIDE rating.</p></div><div class="panel"><h2>Progress backup</h2><p>Copy your backup to Notes or transfer it to another device. Restoring replaces local academy progress.</p><textarea id="backup" rows="5"></textarea><div class="controls"><button id="backupout">Create backup</button><button id="backupin">Restore backup</button></div><p id="backupstatus"></p></div></section><section id="catalog" class="hidden"><div class="panel"><h2>Opening reference catalog</h2><p>Search named variations from the Lichess chess-openings dataset. Choose any line to learn, practice or take a recall exam.</p><input id="catquery" placeholder="Opening name or ECO" style="width:100%"><div class="controls"><button id="catload">Load opening catalog</button></div><p id="catstatus"></p><div id="catresults"></div></div></section><section id="catalogtrain" class="hidden"><div class="layout"><div class="panel"><p id="ctturn"></p><div class="board" id="ctboard"></div><div class="controls"><button id="ctnext">Next move</button><button id="cthint">Hint</button><button id="ctreset">Restart</button></div></div><div class="panel"><h2 id="ctname"></h2><p id="ctmaster"></p><div class="controls"><select id="ctmode"><option value="learn">Learn</option><option value="practice">Guided practice</option><option value="exam">Recall exam</option></select><select id="ctside"><option value="w">White</option><option value="b">Black</option></select></div><p id="ctfeedback" aria-live="polite"></p><p id="ctmoves"></p><p id="cterrors"></p><button id="ctvariation">Random related variation</button> <button id="ctreview">Due review</button> <button onclick="page('catalog')">Back to catalog</button><p class="muted">Mastery measures recall of this line, not playing strength. Move notes describe general principles, not engine-verified opening theory.</p></div></div></section><section id="settings" class="hidden"><div class="panel"><small>PERSONALIZE YOUR EXPERIENCE</small><h2>Board &amp; pieces</h2><p class="muted">Choose your preferred appearance. Changes apply across the academy and save on this device.</p><div class="settings-grid"><label>Board theme<select id="themeChoice"><option value="classic">Classic walnut</option><option value="forest">Forest green</option><option value="ocean">Ocean blue</option><option value="slate">Slate gray</option><option value="royal">Royal purple</option><option value="custom">Custom colors</option></select></label><label>Piece style<select id="pieceChoice"><option value="vector">Academy vector</option><option value="vector2">Academy minimal</option><option value="classic">Classic symbols</option><option value="solid">Solid tournament</option><option value="outline">Outline</option><option value="letters">Letter notation</option></select></label><label>Light squares<input type="color" id="lightChoice" value="#e7d5b1"></label><label>Dark squares<input type="color" id="darkChoice" value="#91734f"></label><label>Coordinates<select id="coordChoice"><option value="on">Show</option><option value="off">Hide</option></select></label><label>Piece palette<select id="paletteChoice"><option value="standard">Ivory and charcoal</option><option value="gold">Gold and charcoal</option><option value="contrast">White and black</option></select></label></div><div id="appearancePreview" class="board preview-board" aria-label="Board appearance preview"></div><button id="appearanceReset">Restore defaults</button><p id="appearanceStatus" class="settings-note" role="status"></p></div><div class="panel"><h2>About the academy</h2><p>Independent chess study software. Training progress is not an official rating or title. No affiliation with FIDE or Lichess is implied.</p><p class="settings-note">Opening reference data: Lichess chess-openings. Chess rules: chess.js. Analysis: Stockfish. Internet access is required for external libraries.</p><p class="settings-note">Progress and appearance are stored locally. Use Study plan to back up training progress.</p></div></section><section id="coach" class="hidden"><div class="panel"><small>PERSONAL TRAINING</small><h2>My academy coach</h2><p>Build your skills through measured practice.</p><p id="coachNotice" class="muted"></p></div><div class="stats" id="coachStats"></div><div class="panel"><h2>Daily missions</h2><div id="coachMission"></div></div><div class="panel"><h2>Concept assessment</h2><p class="muted">Ten introductory knowledge questions. This is not an Elo placement test.</p><button id="coachStart" class="primary">Start assessment</button><div id="coachQuiz" style="margin-top:16px"></div></div><div class="panel"><h2>Skill profile</h2><div id="coachSkills"></div></div></section><section id="gameReview" class="hidden"><div class="panel"><small>ACADEMY · GAME ANALYSIS</small><h2>Game review</h2><p>Review a completed game using Stockfish. Paste PGN or import the current arena game.</p><textarea id="reviewPGN" rows="5" placeholder="Paste PGN here"></textarea><div class="controls"><button class="primary" id="reviewStart">Analyze game</button><button id="reviewStop" disabled>Stop</button></div><p id="reviewStatus" aria-live="polite">Ready.</p><p class="muted">Matched-depth engine searches from the same position. Estimates are not official ratings. Internet required.</p></div><div class="panel"><h3>Review summary</h3><p id="reviewSummary">No game reviewed yet.</p></div><div class="panel"><h3>Position explorer</h3><p id="reviewPosition">Select a reviewed move below.</p><div id="reviewBoard" class="board" style="max-width:480px"></div><div class="controls"><button id="reviewPrev">Previous</button><button id="reviewNext">Next</button><button id="reviewAlternative">Show engine move</button></div><svg id="reviewGraph" viewBox="0 0 320 100" style="width:100%;max-width:640px" aria-label="Evaluation graph"></svg></div><div id="reviewRows"></div></section></main><footer>Grandmaster Academy · Independent chess training · Review refinement</footer><script>
-const lessons=[
-['C50','Italian Game','e2e4 e7e5 g1f3 b8c6 f1c4','Develop rapidly and pressure f7.'],['C60','Ruy Lopez','e2e4 e7e5 g1f3 b8c6 f1b5','Pressure the knight defending e5.'],['C45','Scotch Game','e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4','Open the center early.'],['C25','Vienna Game','e2e4 e7e5 b1c3 g8f6','Develop the queenside knight and retain flexibility.'],['C30',"King’s Gambit",'e2e4 e7e5 f2f4 e5f4','Sacrifice a pawn for central activity.'],['B20','Sicilian Defense','e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4','Create an asymmetric center.'],['B90','Sicilian Najdorf','e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6','Control b5 and prepare queenside expansion.'],['C02','French Advance','e2e4 e7e6 d2d4 d7d5 e4e5 c7c5','Challenge the advanced pawn chain.'],['B12','Caro-Kann Advance','e2e4 c7c6 d2d4 d7d5 e4e5 c8f5','Develop the bishop before playing e6.'],['B01','Scandinavian Defense','e2e4 d7d5 e4d5 d8d5 b1c3 d5a5','Challenge the center immediately.'],['B07','Pirc Defense','e2e4 d7d6 d2d4 g8f6 b1c3 g7g6','Allow a center and prepare to undermine it.'],['B02','Alekhine Defense','e2e4 g8f6 e4e5 f6d5','Invite pawn advances and attack the center later.'],['D06',"Queen’s Gambit",'d2d4 d7d5 c2c4','Offer a flank pawn to challenge d5.'],['D35',"Queen’s Gambit Declined",'d2d4 d7d5 c2c4 e7e6 b1c3 g8f6','Maintain a solid central pawn structure.'],['D10','Slav Defense','d2d4 d7d5 c2c4 c7c6','Support d5 while keeping the bishop free.'],['D02','London System','d2d4 d7d5 g1f3 g8f6 c1f4','Develop the bishop outside the pawn chain.'],['E60',"King’s Indian Defense",'d2d4 g8f6 c2c4 g7g6 b1c3 f8g7','Fianchetto the bishop and prepare central counterplay.'],['E20','Nimzo-Indian Defense','d2d4 g8f6 c2c4 e7e6 b1c3 f8b4','Pin the knight and contest e4.'],['E15',"Queen’s Indian Defense",'d2d4 g8f6 c2c4 e7e6 g1f3 b7b6','Prepare a queenside fianchetto.'],['D80','Grünfeld Defense','d2d4 g8f6 c2c4 g7g6 b1c3 d7d5','Challenge White’s center with active pieces.'],['A10','English Opening','c2c4 e7e5 b1c3 g8f6','Control d5 from the flank.'],['A05','Réti Opening','g1f3 d7d5 c2c4','Challenge the center indirectly.'],['A80','Dutch Defense','d2d4 f7f5 g2g3 g8f6','Control e4 and seek kingside activity.'],['A02','Bird Opening','f2f4 d7d5 g1f3','Control e5 with a flank pawn.'],['A01','Larsen Opening','b2b3 e7e5 c1b2','Develop the bishop on the long diagonal.']].map((x,i)=>({id:i,eco:x[0],name:x[1],line:x[2].split(' '),desc:x[3]}));
-lessons.push(...[["C54", "Italian: Giuoco Piano", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4"], ["C55", "Italian: Two Knights", "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3"], ["C51", "Evans Gambit", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3"], ["C65", "Berlin Defense", "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6"], ["B33", "Sveshnikov", "e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e5"], ["B70", "Sicilian Dragon", "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6"], ["B23", "Closed Sicilian", "e2e4 c7c5 b1c3 b8c6 g2g3"], ["C01", "French Exchange", "e2e4 e7e6 d2d4 d7d5 e4d5 e6d5"], ["C03", "French Tarrasch", "e2e4 e7e6 d2d4 d7d5 b1d2"], ["B13", "Caro-Kann Exchange", "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5"], ["B18", "Caro-Kann Classical", "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5"], ["D20", "Queens Gambit Accepted", "d2d4 d7d5 c2c4 d5c4 g1f3"], ["D43", "Semi-Slav", "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 e7e6"], ["E90", "Kings Indian Classical", "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3"], ["A57", "Benko Gambit", "d2d4 g8f6 c2c4 c7c5 d4d5 b7b5"]].map((x,i)=>({id:25+i,eco:x[0],name:x[1],line:x[2].split(" "),desc:"Study this variation, then recall the move order."})));
-const $=id=>document.getElementById(id);let saved={};try{saved=JSON.parse(localStorage.getItem('gm-academy-v1')||'{}')}catch{};let storageOK=true;function save(){try{localStorage.setItem('gm-academy-v1',JSON.stringify(saved))}catch{storageOK=false}}const today=()=>new Date().toLocaleDateString('en-CA');const due=x=>!saved[x.id]||saved[x.id].due<=Date.now();const glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};const files='abcdefgh';let lesson=lessons[0],mode='learn',color='w',step=0,selected='',mistakes=0,hints=0,finished=false,feedback='',hinted=false,timer=null;function initial(){let b={};for(let i=0;i<8;i++){b[files[i]+'8']='rnbqkbnr'[i];b[files[i]+'7']='p';b[files[i]+'2']='P';b[files[i]+'1']='RNBQKBNR'[i]}return b}function position(){let b=initial();for(let i=0;i<step;i++){let m=lesson.line[i],f=m.slice(0,2),t=m.slice(2,4);b[t]=b[f];delete b[f]}return b}function page(p){document.querySelectorAll('main>section').forEach(e=>e.classList.toggle('hidden',e.id!==p));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('active',e.dataset.page===p));if(p==='home')dashboard();if(p==='library')library();if(p==='review')reviews()};document.querySelectorAll('nav button').forEach(e=>e.onclick=()=>page(e.dataset.page));function dashboard(){let records=Object.values(saved),passed=records.filter(r=>r.level>0).length,attempts=records.reduce((s,r)=>s+(r.attempts||0),0),daily=records.reduce((s,r)=>s+(r.day===today()?r.daily||0:0),0);$('home').innerHTML=`<div class="panel"><small>YOUR PERSONAL TRAINING CAMP</small><h2 style="font-size:30px;margin-top:8px">Build mastery, one move at a time.</h2><p class="muted">Opening foundations · Apprentice curriculum</p><button class="primary" onclick="openLesson(${(lessons.find(due)||lessons[0]).id})">Start training</button></div><div class="stats">${[[passed+'/'+lessons.length,'Lines recalled'],[attempts,'Drills completed'],[lessons.filter(due).length,'Lines due / new'],[daily+'/5','Daily drill goal']].map(x=>`<div class="panel stat"><strong>${x[0]}</strong><small>${x[1]}</small></div>`).join('')}</div><div class="panel"><h3>Daily mission</h3><p>Complete five recall drills. Repeat difficult lines before adding new ones.</p><div class="progress"><i style="width:${Math.min(100,daily*20)}%"></i></div><button onclick="page('review')">Open review queue</button></div><div class="panel"><h3>Academy roadmap</h3><p>Opening foundations — available now</p><p class="muted">Tactical foundations and endgame practice — available now. Stockfish and full ECO encyclopedia — future modules.</p><small>${storageOK?'Progress is stored in this browser.':'Browser storage is unavailable; progress will not persist.'}</small></div>`}function library(){let q=$('search').value.toLowerCase();$('cards').innerHTML=lessons.filter(x=>(x.name+' '+x.eco).toLowerCase().includes(q)).map(x=>`<button class="lesson" onclick="openLesson(${x.id})"><small>${x.eco} · ${saved[x.id]?.level?'Recall level '+saved[x.id].level:'New'}</small><b>${x.name}</b>${x.desc}</button>`).join('')} $('search').oninput=library;function reviews(){$('review').innerHTML='<div class="panel"><h2>Review queue</h2><p class="muted">New lines and scheduled repetitions.</p></div><div class="library">'+lessons.filter(due).map(x=>`<button class="lesson" onclick="openLesson(${x.id},true)"><b>${x.name}</b>${saved[x.id]?'Review due':'New lesson'}</button>`).join('')+'</div>';if(!lessons.some(due))$('review').innerHTML+='<p>All caught up!</p>'}function openLesson(id,drill=false){lesson=lessons[id];mode=drill?'drill':'learn';reset();page('train')}function reset(){clearTimeout(timer);step=0;selected='';mistakes=0;hints=0;finished=false;hinted=false;feedback='';render();auto()}function turn(){return step%2?'b':'w'}function auto(){clearTimeout(timer);if(mode==='drill'&&step<lesson.line.length&&turn()!==color)timer=setTimeout(()=>advance(),350)}function advance(){if(step>=lesson.line.length)return;step++;selected='';hinted=false;feedback='';if(step===lesson.line.length){finished=true;if(mode==='drill'){let r=saved[lesson.id]||{level:0,attempts:0};let clean=!mistakes&&!hints;let level=clean?Math.min(7,r.level+1):0;let days=[0,1,3,7,14,30,60,90][level];saved[lesson.id]={level,attempts:r.attempts+1,due:Date.now()+days*86400000,day:today(),daily:(r.day===today()?r.daily||0:0)+1};save();feedback=clean?'Perfect recall! Next review in '+days+' day(s).':'Drill complete. Repeat this line for clean recall.'}else feedback='Lesson complete. Try a recall drill.'}render();auto()}function trainingSquareTap(s){if(finished||mode==='drill'&&turn()!==color)return;let b=position(),p=b[s],own=p&&(p===p.toUpperCase())===(turn()==='w');if(own){selected=s;render();return}if(!selected)return;let m=selected+s;if(m===lesson.line[step])advance();else{if(mode==='drill')mistakes++;feedback='Not the move in this training line. Try again.';selected='';render()}}function render(){let b=position(),expected=lesson.line[step]||'';$('board').innerHTML=Array.from({length:64},(_,i)=>{let f=files[i%8],r=8-Math.floor(i/8),s=f+r,p=b[s]||'',show=(mode==='learn'||hinted)&&expected.slice(0,2)===s;return `<button aria-label="${s} ${p}" class="sq ${(Math.floor(i/8)+i%8)%2?'dark':'light'} ${p&&p===p.toUpperCase()?'white':'black'} ${selected===s||show?'selected':''}" data-square="${s}">${glyph[p]||''}<span class="coord">${s}</span></button>`}).join('');$('board').querySelectorAll('[data-square]').forEach(b=>{b.onclick=()=>trainingSquareTap(b.dataset.square)});$('name').textContent=lesson.name;$('eco').textContent=lesson.eco;$('desc').textContent=lesson.desc;$('turn').textContent=finished?'Line complete':turn()==='w'?'White to move':'Black to move';$('instruction').textContent=finished?'':mode==='learn'||hinted?'Play '+expected.slice(0,2)+' → '+expected.slice(2,4):turn()===color?'Recall the next move.':'Opponent responding…';$('feedback').textContent=feedback;$('bar').style.width=step/lesson.line.length*100+'%';$('moves').textContent=lesson.line.slice(0,step).map((m,i)=>(i%2===0?Math.floor(i/2)+1+'. ':'')+m.slice(0,2)+'–'+m.slice(2)).join(' ');$('errors').textContent='Mistakes: '+mistakes+' · Hints: '+hints;$('next').disabled=mode==='drill'||finished;$('back').disabled=mode==='drill'||step===0;$('hint').disabled=finished||mode==='drill'&&turn()!==color;$('learn').classList.toggle('active',mode==='learn');$('drill').classList.toggle('active',mode==='drill')};$('next').onclick=advance;$('back').onclick=()=>{if(step){step--;finished=false;feedback='';selected='';render()}};$('hint').onclick=()=>{if(!hinted&&mode==='drill')hints++;hinted=true;render()};$('restart').onclick=reset;$('learn').onclick=()=>{mode='learn';reset()};$('drill').onclick=()=>{mode='drill';reset()};$('color').onchange=e=>{color=e.target.value;reset()};dashboard();render();
-</script><script type="module">
-const el=x=>document.getElementById(x);
-try {
-const {Chess}=await import('https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm');
-let worker=null,request=0;function stopEngine(){request++;if(worker){worker.terminate();worker=null}}function engineSearch(fen,playMove){stopEngine();let token=request;el('engineinfo').textContent='Loading Stockfish…';try{let url=URL.createObjectURL(new Blob(["importScripts('https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js');"],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);let w=worker,ready=false;let timeout=setTimeout(()=>{if(token===request&&!ready){stopEngine();el('engineinfo').textContent='Stockfish unavailable. Select another opponent.'}},15000);w.onerror=()=>{clearTimeout(timeout);if(token===request){stopEngine();el('engineinfo').textContent='Stockfish failed to load. Select another opponent.'}};w.onmessage=e=>{if(token!==request)return;let line=String(e.data);if(line==='uciok'){w.postMessage('setoption name Skill Level value '+(playMove?el('strength').value:20));w.postMessage('isready')}if(line==='readyok'){ready=true;clearTimeout(timeout);w.postMessage('position fen '+fen);w.postMessage('go movetime '+(playMove?700:1800))}let score=line.match(/score (cp|mate) (-?\d+)/);if(score){let v=Number(score[2])*(fen.split(' ')[1]==='w'?1:-1);el('engineinfo').textContent=score[1]==='mate'?'Mate score (White perspective): '+v:'White evaluation: '+(v/100).toFixed(2);el('enginebar').firstElementChild.style.width=(score[1]==='mate'?(v>0?100:0):50+45*Math.tanh(v/400))+'%'}if(line.startsWith('bestmove ')){let m=line.split(' ')[1];let best=g.moves({verbose:true}).find(x=>x.from+x.to+(x.promotion||'')===m);el('engineinfo').textContent+=' · Best move: '+(best?.san||m);if(best&&!playMove){for(const b of el('aboard').children)if([best.from,best.to].includes(b.getAttribute('aria-label')))b.style.boxShadow='inset 0 0 0 4px #e7c47b';}stopEngine();if(playMove&&g.fen()===fen){let legal=g.moves({verbose:true}).find(x=>x.from+x.to+(x.promotion||'')===m);if(legal)play(legal)}}};w.postMessage('uci')}catch(e){stopEngine();el('engineinfo').textContent='Engine unavailable: '+e.message}}
-let g=new Chess(),sel='',flip=false,pending=[],timer;
-const bot=()=>el('amode').value!=='free'&&g.turn()!==el('aside').value;
-function draw(){let targets=sel?g.moves({square:sel,verbose:true}):[];el('aboard').replaceChildren();for(let i=0;i<64;i++){let j=flip?63-i:i,s='abcdefgh'[j%8]+(8-Math.floor(j/8)),p=g.get(s),b=document.createElement('button');b.className='sq '+((Math.floor(j/8)+j%8)%2?'dark':'light')+' '+(p?.color==='w'?'white':'black')+(sel===s?' selected':'');b.textContent=p?glyph[p.color==='w'?p.type.toUpperCase():p.type]:'';if(targets.some(m=>m.to===s))b.style.boxShadow='inset 0 0 0 4px #409c65';let c=document.createElement('span');c.className='coord';c.textContent=s;b.append(c);b.onclick=()=>tap(s);b.setAttribute('aria-label',s);el('aboard').append(b)}el('astatus').textContent=g.isCheckmate()?(g.turn()==='w'?'Black':'White')+' wins by checkmate':g.isDraw()?'Draw':(g.turn()==='w'?'White':'Black')+' to move'+(g.isCheck()?' · Check':'')+(bot()?' · Computer':'');el('ahistory').textContent=g.history().map((m,i)=>(i%2===0?Math.floor(i/2)+1+'. ':'')+m).join(' ');el('apromo').replaceChildren();for(let m of pending){let b=document.createElement('button');b.textContent=({q:'Queen',r:'Rook',b:'Bishop',n:'Knight'})[m.promotion];b.onclick=()=>play(m);el('apromo').append(b)}}
-function play(m){stopEngine();g.move(m);sel='';pending=[];draw();schedule();if(!bot()&&!g.isGameOver()&&el('amode').value==='engine')engineSearch(g.fen(),false);else if(g.isGameOver())el('engineinfo').textContent='Game finished.'}
-function tap(s){if(g.isGameOver()||bot()||pending.length)return;if(g.get(s)?.color===g.turn()){sel=s;draw();return}if(!sel)return;let m=g.moves({square:sel,verbose:true}).filter(x=>x.to===s);if(m.length>1){pending=m;draw()}else if(m.length)play(m[0])}
-function schedule(){clearTimeout(timer);if(!bot()||g.isGameOver())return;if(el("amode").value==="engine"){engineSearch(g.fen(),true);return;}timer=setTimeout(()=>{let ms=g.moves({verbose:true});if(!ms.length)return;let m=ms[Math.floor(Math.random()*ms.length)];if(el('amode').value==='basic'){let v={p:1,n:3,b:3,r:5,q:9,k:0};let scores=ms.map(x=>{g.move(x);let n=g.isCheckmate()?100:(v[x.captured]||0)+(x.promotion?8:0)-Math.max(0,...g.moves({verbose:true}).map(y=>v[y.captured]||0))+.1*Math.random();g.undo();return [n,x]});scores.sort((a,b)=>b[0]-a[0]);m=scores[0][1]}play(m)},350)}
-function reset(){stopEngine();clearTimeout(timer);g=el('apos').value==='start'?new Chess():new Chess(el('apos').value);sel='';pending=[];flip=el('aside').value==='b';draw();schedule()}
-for(let id of ['apos','amode','aside'])el(id).onchange=reset;el('areset').onclick=reset;el('aflip').onclick=()=>{flip=!flip;draw()};el('aundo').onclick=()=>{stopEngine();clearTimeout(timer);g.undo();if(bot()&&g.history().length)g.undo();sel='';pending=[];draw();schedule()};el('analyze').onclick=()=>{if(bot()||g.isGameOver()){el('engineinfo').textContent='Analyze a position in free play.';return}engineSearch(g.fen(),false)};el('pgnout').onclick=()=>el('pgnbox').value=g.pgn();el('pgnin').onclick=()=>{try{let n=new Chess();n.loadPgn(el('pgnbox').value);stopEngine();clearTimeout(timer);g=n;el('amode').value='free';sel='';pending=[];draw()}catch(e){el('engineinfo').textContent='Invalid PGN: '+e.message}};reset();
-
-let ct,ctline=[],ctgame,cti=0,ctsel='',ctwrong=0,cthints=0,ctdone=false,cttimer,ctall=[],ctrecords={};try{ctrecords=JSON.parse(localStorage.getItem('gm-catalog-progress')||'{}')}catch{};
-const ctkey=x=>x.eco+'|'+x.name+'|'+x.pgn;
-function ctNote(m){if(m.san.includes('O-O'))return 'Castle to improve king safety and connect the rooks.';if(m.captured)return 'Capture '+m.captured.toUpperCase()+'; consider the resulting material and pawn structure.';if(m.piece==='n'||m.piece==='b')return 'Consider development, active squares and central control.';if(m.piece==='p')return 'Consider the pawn structure, space and squares controlled.';return 'Consider piece activity, threats and king safety.'}
-window.catalogTrain=(x,all)=>{try{let c=new Chess();c.loadPgn(x.pgn);ctline=c.history({verbose:true});if(!ctline.length)throw Error('Empty line');ct=x;ctall=all;ctReset();page('catalogtrain');window.scrollTo(0,0)}catch(e){el('catstatus').textContent='Cannot train this line: '+e.message}};
-function ctReset(){clearTimeout(cttimer);ctgame=new Chess();cti=0;ctsel='';ctwrong=0;cthints=0;ctdone=false;ctDraw();ctAuto()}
-function ctAuto(){clearTimeout(cttimer);if(!ctdone&&el('ctmode').value!=='learn'&&ctgame.turn()!==el('ctside').value)cttimer=setTimeout(ctAdvance,300)}
-function ctAdvance(){if(ctdone)return;let m=ctline[cti];ctgame.move({from:m.from,to:m.to,promotion:m.promotion});cti++;ctsel='';if(cti===ctline.length){ctdone=true;if(el('ctmode').value==='exam'){let k=ctkey(ct),r=ctrecords[k]||{level:0};let level=ctwrong||cthints?0:Math.min(7,r.level+1);ctrecords[k]={level,due:Date.now()+[0,1,3,7,14,30,60,90][level]*86400000};try{localStorage.setItem('gm-catalog-progress',JSON.stringify(ctrecords))}catch{}}}ctDraw();ctAuto()}
-function ctDraw(){let m=ctline[cti],mode=el('ctmode').value,side=el('ctside').value,rec=ctrecords[ctkey(ct)];el('ctname').textContent=ct.eco+' · '+ct.name;el('ctmaster').textContent='Recall mastery: '+Math.round((rec?.level||0)/7*100)+'%';el('ctturn').textContent=ctdone?'Line complete':ctgame.turn()==='w'?'White to move':'Black to move';el('ctfeedback').textContent=ctdone?'Line complete. '+(mode==='exam'?(ctwrong||cthints?'Repeat for clean recall.':'Clean exam recorded.'):'Try a recall exam next.'):mode==='exam'?'Recall the next move.':m.san+' · '+ctNote(m);el('ctmoves').textContent=ctgame.history().map((v,i)=>(i%2===0?Math.floor(i/2)+1+'. ':'')+v).join(' ');el('cterrors').textContent=ctwrong+' mistakes · '+cthints+' hints';el('ctnext').disabled=ctdone||mode!=='learn';el('cthint').disabled=ctdone||mode==='exam';el('ctboard').replaceChildren();for(let i=0;i<64;i++){let j=side==='b'?63-i:i,s='abcdefgh'[j%8]+(8-Math.floor(j/8)),p=ctgame.get(s),b=document.createElement('button');b.className='sq '+((Math.floor(j/8)+j%8)%2?'dark':'light')+' '+(p?.color==='w'?'white':'black')+(s===ctsel?' selected':'');b.textContent=p?glyph[p.color==='w'?p.type.toUpperCase():p.type]:'';if(m&&mode!=='exam'&&[m.from,m.to].includes(s))b.style.boxShadow='inset 0 0 0 3px #409c65';let c=document.createElement('span');c.className='coord';c.textContent=s;b.append(c);b.onclick=()=>{if(ctdone||mode!=='learn'&&ctgame.turn()!==side)return;if(ctgame.get(s)?.color===ctgame.turn()){ctsel=s;ctDraw();return}if(!ctsel)return;if(ctsel===m.from&&s===m.to){if(m.promotion&&!confirm('Promote to '+m.promotion.toUpperCase()+' as in this line?'))return;ctAdvance()}else{ctwrong++;ctsel='';ctDraw();el('ctfeedback').textContent='Not the move in this line. Try again.'}};el('ctboard').append(b)}}
-el('ctnext').onclick=ctAdvance;el('ctreset').onclick=ctReset;el('ctmode').onchange=ctReset;el('ctside').onchange=ctReset;el('cthint').onclick=()=>{cthints++;ctDraw()};el('ctvariation').onclick=()=>{let family=ct.name.split(':')[0],a=ctall.filter(x=>x.name.split(':')[0]===family&&ctkey(x)!==ctkey(ct));if(a.length)window.catalogTrain(a[Math.floor(Math.random()*a.length)],ctall);else el('ctfeedback').textContent='No related variations found.'};el('ctreview').onclick=()=>{let a=ctall.filter(x=>ctrecords[ctkey(x)]?.due<=Date.now());if(a.length){el('ctmode').value='exam';window.catalogTrain(a[0],ctall)}else el('ctfeedback').textContent='No recorded catalog reviews due.'};
-
-const puzzles=[
-{n:'Back rank mate',fen:'6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1',task:'White to move: deliver checkmate in one.',mate:true,h:'Use the open e-file.'},
-{n:'Queen and king',fen:'7k/5K2/8/6Q1/8/8/8/8 w - - 0 1',task:'White to move: deliver checkmate in one.',mate:true,h:'Move the queen to the eighth rank or next to the king.'},
-{n:'Knight fork',fen:'4k3/8/8/3N4/8/8/8/4K1q1 w - - 0 1',task:'White to move: fork the king and queen with your knight.',target:'d5f6',h:'Look for a knight check on f6.'},
-{n:'Capture the queen',fen:'4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1',task:'White to move: win the undefended queen.',target:'e4d5',h:'Your pawn captures diagonally.'},
-{n:'Black back rank',fen:'4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1',task:'Black to move: deliver checkmate in one.',mate:true,h:'Use the open e-file.'},
-{n:'Rook skewer',fen:'8/8/8/8/8/4q3/4k3/R6K w - - 0 1',task:'White to move: check along the e-file, skewering the queen.',target:'a1e1',h:'Place your rook on e1.'}
-];
-// Correct fork geometry: queen on h5, knight f6 attacks h5 and e8.
-puzzles[2].fen='4k3/8/8/3N3q/8/8/8/4K3 w - - 0 1';puzzles[5].fen='8/8/8/4q3/4k3/8/8/R6K w - - 0 1';
-let ti=0,tg,ts='',wrong=0,used=false,done=false,records={};try{records=JSON.parse(localStorage.getItem('gm-tactics-v3')||'{}')}catch{}
-function tdraw(){let pz=puzzles[ti];el('ttitle').textContent=pz.n;el('ttask').textContent=pz.task;el('tturn').textContent=done?'Solved':tg.turn()==='w'?'White to move':'Black to move';el('tstats').textContent=Object.values(records).filter(x=>x.clean).length+'/'+puzzles.length+' clean solves · '+wrong+' mistakes this attempt';el('tboard').replaceChildren();let targets=ts?tg.moves({square:ts,verbose:true}):[];for(let i=0;i<64;i++){let j=pz.fen.split(' ')[1]==='b'?63-i:i,s='abcdefgh'[j%8]+(8-Math.floor(j/8)),p=tg.get(s),b=document.createElement('button');b.className='sq '+((Math.floor(j/8)+j%8)%2?'dark':'light')+' '+(p?.color==='w'?'white':'black')+(s===ts?' selected':'');b.textContent=p?glyph[p.color==='w'?p.type.toUpperCase():p.type]:'';if(targets.some(m=>m.to===s))b.style.boxShadow='inset 0 0 0 3px #409c65';let c=document.createElement('span');c.className='coord';c.textContent=s;b.append(c);b.setAttribute('aria-label',s);b.onclick=()=>ttap(s);el('tboard').append(b)}}
-function ttap(s){if(done)return;if(tg.get(s)?.color===tg.turn()){ts=s;tdraw();return}let m=ts&&tg.moves({square:ts,verbose:true}).find(x=>x.to===s);if(!m)return;let pz=puzzles[ti];tg.move(m);let ok=pz.mate?tg.isCheckmate():m.from+m.to===pz.target;if(ok){done=true;records[ti]={clean:(!wrong&&!used)||!!records[ti]?.clean};try{localStorage.setItem('gm-tactics-v3',JSON.stringify(records))}catch{}el('tfeedback').textContent='Correct! '+m.san+(wrong||used?' — retry for a clean solve.':' — clean solve.')}else{tg.undo();wrong++;el('tfeedback').textContent='Legal move, but not the solution. Try again.'}ts='';tdraw()}
-function tstart(){tg=new Chess(puzzles[ti].fen);ts='';wrong=0;used=false;done=false;el('tfeedback').textContent='';tdraw()}
-el('thint').onclick=()=>{if(!done){used=true;el('tfeedback').textContent=puzzles[ti].h}};el('tretry').onclick=tstart;el('tnext').onclick=()=>{ti=(ti+1)%puzzles.length;tstart()};tstart();
-}catch(e){el('astatus').textContent='Chess rules could not load. Check internet and refresh.'}
-</script><script>
-(()=>{const E=id=>document.getElementById(id),keys=['gm-academy-v1','gm-tactics-v3','gm-daily-plan','gm-catalog-progress','gm-coach-v1'];const tasks=['10 min opening recall','15 min tactics','10 min endgame practice','20 min slow game','5 min review mistakes'];let d={};try{d=JSON.parse(localStorage.getItem(keys[2])||'{}')}catch{}function plan(){let day=new Date().toLocaleDateString();if(d.day!==day)d={day,done:[]};E('dailyplan').replaceChildren();tasks.forEach((t,i)=>{let l=document.createElement('label');l.style.display='block';l.style.padding='12px 0';let c=document.createElement('input');c.type='checkbox';c.checked=!!d.done[i];c.onchange=()=>{d.done[i]=c.checked;localStorage.setItem(keys[2],JSON.stringify(d))};l.append(c,' '+t);E('dailyplan').append(l)})}plan();E('planreset').onclick=()=>{d.done=[];localStorage.setItem(keys[2],JSON.stringify(d));plan()};E('backupout').onclick=()=>{E('backup').value=JSON.stringify(Object.fromEntries(keys.map(k=>[k,JSON.parse(localStorage.getItem(k)||'{}')])));E('backupstatus').textContent='Backup ready to copy.'};E('backupin').onclick=()=>{try{let x=JSON.parse(E('backup').value);x['gm-catalog-progress']??={};if(!keys.every(k=>x[k]&&typeof x[k]==='object'&&!Array.isArray(x[k])))throw Error('Invalid backup');if(!confirm('Replace local academy progress?'))return;keys.forEach(k=>localStorage.setItem(k,JSON.stringify(x[k])));location.reload()}catch(e){E('backupstatus').textContent=e.message}};let catalog=[];function show(){let q=E('catquery').value.toLowerCase();let hits=catalog.filter(x=>(x.eco+' '+x.name).toLowerCase().includes(q));E('catstatus').textContent=hits.length+' matching lines · '+new Set(catalog.map(x=>x.eco)).size+' ECO codes loaded';E('catresults').replaceChildren();hits.slice(0,80).forEach(x=>{let p=document.createElement('div');p.className='panel';let b=document.createElement('b');b.textContent=x.eco+' · '+x.name;let m=document.createElement('p');m.textContent=x.pgn;let train=document.createElement('button');train.textContent='Train this opening';const launch=()=>{if(typeof window.catalogTrain!=="function"){E("catstatus").textContent="Chess trainer is not ready. Check your internet connection and reload the page.";E("catstatus").scrollIntoView({block:"center"});return;}window.catalogTrain(x,catalog)};train.onclick=e=>{e.stopPropagation();launch()};p.onclick=launch;p.style.cursor="pointer";p.tabIndex=0;p.setAttribute("role","button");p.onkeydown=e=>{if(e.target===p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();launch()}};p.append(b,m,train);E('catresults').append(p)});if(hits.length>80)E('catstatus').textContent+=' · refine search to see more'}E('catquery').oninput=show;E('catload').onclick=async()=>{E('catstatus').textContent='Loading reference data…';try{let chunks=await Promise.all('abcde'.split('').map(async c=>{let r=await fetch('https://raw.githubusercontent.com/lichess-org/chess-openings/master/'+c+'.tsv');if(!r.ok)throw Error('Dataset unavailable');return r.text()}));catalog=chunks.flatMap(t=>t.trim().split(/\r?\n/).slice(1).map(l=>{let [eco,name,pgn]=l.split('\t');return {eco,name,pgn}}));show()}catch(e){E('catstatus').textContent='Catalog unavailable. Check internet and retry.'}};
-})();</script><script>
-(()=>{const E=id=>document.getElementById(id),key='gm-appearance',themes={classic:['#e7d5b1','#91734f'],forest:['#eeeed2','#769656'],ocean:['#dce8ef','#547a99'],slate:['#d9dce1','#737c8b'],royal:['#e9ddf4','#82649e']},defaults={theme:'classic',piece:'vector',light:'#e7d5b1',dark:'#91734f',coords:'on',palette:'standard'};let cfg={...defaults};try{Object.assign(cfg,JSON.parse(localStorage.getItem(key)||'{}'))}catch{};const chars='♔♕♖♗♘♙♚♛♜♝♞♟',solid='♚♛♜♝♞♟',outline='♔♕♖♗♘♙',letters='KQRBNP';function paint(b){let span=b.querySelector('.piece-custom');if(!span){let node=[...b.childNodes].find(n=>n.nodeType===3&&chars.includes(n.textContent.trim().replace(/\uFE0E/g,''))&&n.textContent.trim());if(!node)return;let ix=chars.indexOf(node.textContent.trim().replace(/\uFE0E/g,''));if(ix<0)return;span=document.createElement('span');span.className='piece-custom';span.dataset.original=String(ix);node.replaceWith(span)}let ix=Number(span.dataset.original);if(cfg.piece==='vector'||cfg.piece==='vector2'){let key=cfg.piece+ix;if(span.dataset.vector!==key){span.dataset.vector=key;span.replaceChildren(window.academyPiece(ix,cfg.piece==='vector2'))}return}delete span.dataset.vector;let v=cfg.piece==='solid'?solid[ix%6]:cfg.piece==='outline'?outline[ix%6]:cfg.piece==='letters'?letters[ix%6]:chars[ix];v=v.replace(/♟/g,"♟\uFE0E");if(span.textContent!==v)span.textContent=v;span.style.fontWeight=cfg.piece==='letters'?'700':'400'}function all(){document.querySelectorAll('.board .sq').forEach(paint)}function apply(){let colors=themes[cfg.theme]||[cfg.light,cfg.dark];document.documentElement.style.setProperty('--light',colors[0]);document.documentElement.style.setProperty('--dark',colors[1]);let pal=cfg.palette==='gold'?['#f5ce75','#202124']:cfg.palette==='contrast'?['#ffffff','#000000']:['#fff9e9','#17191d'];document.documentElement.style.setProperty('--whitepiece',pal[0]);document.documentElement.style.setProperty('--blackpiece',pal[1]);document.body.dataset.coords=cfg.coords;E('themeChoice').value=cfg.theme;E('pieceChoice').value=cfg.piece;E('lightChoice').value=colors[0];E('darkChoice').value=colors[1];E('coordChoice').value=cfg.coords;E('paletteChoice').value=cfg.palette;all();try{localStorage.setItem(key,JSON.stringify(cfg));E('appearanceStatus').textContent='Appearance saved on this device.'}catch{E('appearanceStatus').textContent='Appearance applied; browser storage unavailable.'}}let p=E('appearancePreview');let rows=['♜♞♝♛♚♝♞♜','♟♟♟♟♟♟♟♟','','','','','♙♙♙♙♙♙♙♙','♖♘♗♕♔♗♘♖'];for(let i=0;i<64;i++){let r=i>>3,c=i%8,b=document.createElement('div');b.className='sq '+((r+c)%2?'dark':'light')+' '+(r<2?'black':'white');b.textContent=rows[r][c]||'';let label=document.createElement('span');label.className='coord';label.textContent='abcdefgh'[c]+(8-r);b.append(label);p.append(b)}for(let [id,k] of [['themeChoice','theme'],['pieceChoice','piece'],['coordChoice','coords'],['paletteChoice','palette']])E(id).onchange=()=>{cfg[k]=E(id).value;apply()};for(let [id,k] of [['lightChoice','light'],['darkChoice','dark']])E(id).oninput=()=>{let colors=themes[cfg.theme]||[cfg.light,cfg.dark];cfg.light=colors[0];cfg.dark=colors[1];cfg.theme='custom';cfg[k]=E(id).value;apply()};E('appearanceReset').onclick=()=>{cfg={...defaults};apply()};for(let b of document.querySelectorAll('.board'))new MutationObserver(()=>{b.querySelectorAll('.sq').forEach(paint)}).observe(b,{childList:true,subtree:true});apply()})();
-</script><script>(()=>{const E=id=>document.getElementById(id),key='gm-coach-v1';const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{return {}}};let s=read(key);const day=()=>new Date().toLocaleDateString('en-CA');const skills=['Opening principles','Tactical awareness','Calculation','Endgame technique','Positional understanding'];const questions=[
-[0,'Which opening goal is usually most useful?',['Move the same knight repeatedly','Develop pieces and contest the center','Push every flank pawn'],1,'Development and central control help your pieces cooperate.'],[0,'Why castle early in many open positions?',['King safety and rook activation','To gain a pawn automatically','To prevent all checks'],0,'Castling often improves king safety and connects your pieces.'],[1,'A knight attacks the king and queen simultaneously. What is this?',['Pin','Fork','Skewer'],1,'A fork attacks multiple targets at once.'],[1,'Before capturing a free-looking pawn, what should you check?',['Only your own next attack','The opponent’s checks, captures and threats','Whether the pawn is on a dark square'],1,'Look for forcing replies before committing.'],[2,'You see a promising check. What comes next?',['Play it immediately','Calculate the opponent’s strongest legal reply','Assume the opponent retreats'],1,'Calculate against the strongest defense, not the reply you hope for.'],[2,'Which sequence is a useful calculation habit?',['Candidate moves, replies, resulting position','Move randomly, then review','Count only your own threats'],0,'Compare candidate moves and their consequences.'],[3,'Can a lone king and bishop force mate against a lone king?',['Yes','No','Only with White'],1,'King and bishop alone cannot force checkmate.'],[3,'What is stalemate?',['King in check with no legal moves','No legal move while not in check','Any repeated position'],1,'Stalemate is a draw.'],[4,'What is an open file?',['A file with no pawns','A file with only white pawns','A file with a king'],0,'Open files are often useful for rooks.'],[4,'What generally makes a passed pawn valuable?',['No enemy pawn can stop it from the same or adjacent file','It cannot be captured','It always promotes next move'],0,'A passed pawn can advance without an opposing pawn blocking or capturing it from ahead.']];
-let i=0,answers=[],locked=false;const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{E('coachNotice').textContent='Storage unavailable; progress may not persist.'}};const node=(tag,t)=>{let n=document.createElement(tag);n.textContent=t;return n};function metrics(){let a=Object.values(read('gm-academy-v1')),b=Object.values(read('gm-catalog-progress')),t=Object.values(read('gm-tactics-v3'));return {open:a.filter(x=>x.level>0).length+b.filter(x=>x.level>0).length,tac:t.filter(x=>x.clean).length,attempt:a.reduce((n,x)=>n+(x.attempts||0),0)}}function render(){let m=metrics(),score=s.assessment||[],xp=m.open*25+m.tac*30+(score.length?50:0),rank=xp>=1500?'Strategist':xp>=750?'Knight':xp>=250?'Scholar':'Apprentice';E('coachStats').replaceChildren();for(let [v,l] of [[rank,'Academy rank'],[xp,'Achievement XP'],[m.open,'Lines recalled'],[m.tac,'Clean tactical solves']]){let d=node('div','');d.className='panel stat';d.append(node('strong',v),node('small',l));E('coachStats').append(d)}E('coachSkills').replaceChildren();skills.forEach((name,j)=>{let p=node('p',name+' — '+(score.length?score[j]+'/2 concept questions correct':'Not assessed'));E('coachSkills').append(p)});if(s.daily?.day!==day()){let weakest=score.length?score.indexOf(Math.min(...score)):0;s.daily={day:day(),base:m,weakest};save()}let d=s.daily;E('coachMission').replaceChildren();let items=[['Recall a new opening line',m.open>d.base.open,'review'],['Solve a new tactical puzzle cleanly',m.tac>d.base.tac,'tactics'],['Practice your focus: '+skills[d.weakest],false,['library','tactics','arena','arena','course'][d.weakest]]];for(let [label,done,target] of items){let b=node('button',(done?'✓ ':'')+label);b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0';b.onclick=()=>page(target);E('coachMission').append(b)}E('coachNotice').textContent='XP reflects recorded achievements, not Elo. Daily goals use new clean solves and recalled lines.'}function quiz(){let q=questions[i];E('coachQuiz').replaceChildren(node('small',`Question ${i+1} of ${questions.length}`),node('h3',q[1]));q[2].forEach((a,j)=>{let b=node('button',a);b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0';b.onclick=()=>{if(locked)return;locked=true;answers.push(j===q[3]);E('coachQuiz').querySelectorAll('button').forEach(x=>x.disabled=true);E('coachQuiz').append(node('p',(j===q[3]?'Correct. ':'Incorrect. ')+q[4]));let n=node('button',i===questions.length-1?'See results':'Next question');n.onclick=()=>{i++;locked=false;if(i<questions.length)quiz();else{s.assessment=skills.map((_,k)=>answers.filter((a,j)=>a&&questions[j][0]===k).length);delete s.daily;save();E('coachQuiz').replaceChildren(node('p','Assessment complete. Your daily focus has been updated.'));render()}};E('coachQuiz').append(n)};E('coachQuiz').append(b)})}E('coachStart').onclick=()=>{i=0;answers=[];locked=false;quiz()};document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='coach')render()}));render();})();
-</script><script>(()=>{const E=id=>document.getElementById(id);let worker,run=0,rows=[],ChessRules,chosen=0;const status=s=>E('reviewStatus').textContent=s;function stop(){run++;if(worker){worker.terminate();worker=null}E('reviewStart').disabled=false;E('reviewStop').disabled=true}E('reviewStop').onclick=()=>{stop();status('Review stopped. Partial results retained.')};E('reviewCurrent').onclick=()=>{E('pgnout').click();E('reviewPGN').value=E('pgnbox').value;page('gameReview')};function explore(i,alternative=false){if(!rows.length||!ChessRules)return;chosen=Math.max(0,Math.min(rows.length-1,i));let r=rows[chosen],g=new ChessRules(r.fen),m=alternative?r.bestU:r.played;try{g.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]})}catch{}E('reviewPosition').textContent=r.number+' '+(alternative?r.best:r.san)+' · '+(alternative?'Engine alternative':r.label);let b=E('reviewBoard');b.replaceChildren();for(let j=0;j<64;j++){let sq='abcdefgh'[j%8]+(8-(j>>3)),p=g.get(sq),d=document.createElement('div');d.className='sq '+(((j>>3)+j%8)%2?'dark':'light')+' '+(p?.color==='w'?'white':'black');d.textContent=p?glyph[p.color==='w'?p.type.toUpperCase():p.type]:'';if(sq===m.slice(0,2)||sq===m.slice(2,4))d.style.boxShadow='inset 0 0 0 4px #e7c47b';b.append(d)}}E('reviewPrev').onclick=()=>explore(chosen-1);E('reviewNext').onclick=()=>explore(chosen+1);E('reviewAlternative').onclick=()=>explore(chosen,true);function display(){E('reviewRows').replaceChildren();let counts={Blunder:0,Mistake:0,Inaccuracy:0};for(const [i,r] of rows.entries()){if(r.label in counts)counts[r.label]++;let d=document.createElement('details');d.className='panel';let s=document.createElement('summary');s.textContent=`${r.number} ${r.san} · ${r.label} · ${r.loss.toFixed(2)} estimated loss`;d.append(s);d.addEventListener('toggle',()=>{if(d.open)explore(i)});let b=document.createElement('button');b.textContent='Show position';b.onclick=()=>{explore(i);E('reviewBoard').scrollIntoView({block:'center'})};d.append(b);for(const t of [`Engine alternative: ${r.best}`,`White evaluation: ${r.before.toFixed(2)} → ${r.after.toFixed(2)}`,r.note]){let p=document.createElement('p');p.textContent=t;d.append(p)}E('reviewRows').append(d)}E('reviewSummary').textContent=`${rows.length} half-move${rows.length===1?'':'s'} reviewed · ${counts.Blunder} blunders · ${counts.Mistake} mistakes · ${counts.Inaccuracy} inaccuracies`;let svg=E('reviewGraph');svg.replaceChildren();if(rows.length){let ns='http://www.w3.org/2000/svg',line=document.createElementNS(ns,'polyline'),vals=[rows[0].before,...rows.map(r=>r.after)];line.setAttribute('points',vals.map((v,i)=>`${10+300*i/(vals.length-1)},${50-40*Math.tanh(v/4)}`).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#e7c47b');line.setAttribute('stroke-width','2');svg.append(line)}}
-E('reviewStart').onclick=async()=>{stop();let token=run;rows=[];display();E('reviewStart').disabled=true;E('reviewStop').disabled=false;try{status('Loading chess rules and engine…');const {Chess}=await import('https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm');if(token!==run)return;ChessRules=Chess;let game=new Chess();game.loadPgn(E('reviewPGN').value);let moves=game.history({verbose:true});if(!moves.length)throw Error('Paste a PGN containing moves first.');if(moves.length>240)throw Error('Review supports up to 240 plies.');let url=URL.createObjectURL(new Blob(["importScripts('https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js');"],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);let w=worker;function wait(command,match,ms=20000){return new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('Engine timed out.')),ms);w.onerror=()=>{clearTimeout(timer);reject(Error('Engine could not load.'))};w.onmessage=e=>{let line=String(e.data);if(match(line)){clearTimeout(timer);resolve(line)}};w.postMessage(command)})}await wait('uci',s=>s==='uciok');w.postMessage('setoption name Skill Level value 20');await wait('isready',s=>s==='readyok');async function evaluate(fen,forced=''){let b=new Chess(fen),score=null;w.postMessage('setoption name Clear Hash');w.postMessage('position fen '+fen);let line=await wait('go depth 12'+(forced?' searchmoves '+forced:''),s=>{let m=s.match(/score (cp|mate) (-?\d+)/);if(m&&!/lowerbound|upperbound/.test(s)){let n=Number(m[2]);score=(m[1]==='mate'?Math.sign(n)*100:n/100)}return s.startsWith('bestmove ')},60000);if(score===null)throw Error('No engine score returned.');let u=line.split(' ')[1],best=b.moves({verbose:true}).find(m=>m.from+m.to+(m.promotion||'')===u)?.san||u;return {score,best,u}}for(let i=0;i<moves.length;i++){if(token!==run)return;let m=moves[i],played=m.from+m.to+(m.promotion||'');status(`Analyzing move ${i+1} of ${moves.length}…`);let prev=await evaluate(m.before);if(token!==run)return;let next=played===prev.u?prev:await evaluate(m.before,played);if(token!==run)return;let loss=Math.max(0,prev.score-next.score),book=i===0&&m.before===new Chess().fen()&&['e4','d4','c4','Nf3'].includes(m.san);let label=book?'Established opening':played===prev.u?'Best move':loss>=2.5?'Blunder':loss>=1.25?'Mistake':loss>=.65?'Inaccuracy':'Good move';let note=book?'A recognized mainstream opening move. Small engine differences are not a reason to avoid it.':label==='Best move'?'Matches the engine recommendation.':'Compare the two moves on the board. Engine estimates alone do not establish a tactical explanation.';let sign=m.color==='w'?1:-1;rows.push({number:Math.floor(i/2)+1+(m.color==='w'?'.':'…'),san:m.san,label,loss,best:prev.best,bestU:prev.u,played,fen:m.before,before:prev.score*sign,after:next.score*sign,note});display()}explore(0);stop();status('Review complete. Select any move to explore its position.')}catch(e){if(token===run){stop();status(e.message)}}};})();
-</script><script>(()=>{const nav=document.getElementById('nav'),choice=document.getElementById('navChoice');for(const b of nav.querySelectorAll('button')){let o=document.createElement('option');o.value=b.dataset.page;o.textContent=b.textContent;choice.append(o)}choice.onchange=()=>nav.querySelector('[data-page="'+choice.value+'"]').click();new MutationObserver(()=>{let b=nav.querySelector('.active');if(b)choice.value=b.dataset.page}).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});let tools=document.createElement('div');tools.className='beta-tools';let theme=document.createElement('button');function set(v){document.body.dataset.ui=v;theme.textContent=v==='light'?'Dark mode':'Light mode';try{localStorage.setItem('gm-ui-mode',v)}catch{}}let v='dark';try{v=localStorage.getItem('gm-ui-mode')||v}catch{}set(v);theme.onclick=()=>set(document.body.dataset.ui==='light'?'dark':'light');let install=document.createElement('button');install.textContent='Add to home screen';install.onclick=()=>alert('On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On Android or desktop, use your browser install or shortcut menu if available. Internet is required for engine and catalog features.');tools.append(theme,install);nav.after(tools)})();</script></html>
+    :root {
+      --light: #e7d5b1;
+      --dark: #91734f;
+      --piecefont: Georgia, serif;
+      --whitepiece: #fff9e9;
+      --blackpiece: #17191d;
+    }
+    body {
+      background: radial-gradient(ellipse at top, #222329 0, #101114 55%);
+      line-height: 1.55;
+    }
+    header {
+      max-width: 1250px;
+      margin: auto;
+      padding: 22px 24px;
+      gap: 12px;
+    }
+    header h1 {
+      letter-spacing: 0.09em;
+      font-size: 19px;
+    }
+    header small {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+    nav {
+      position: relative;
+      z-index: 1;
+      background: #101114f5;
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    nav button {
+      flex: 0 0 auto;
+      border-color: transparent;
+      background: transparent;
+      font-size: 13px;
+    }
+    nav button.active {
+      background: #29251e;
+      border-color: #665536;
+    }
+    .panel {
+      background: #191b20;
+      border-color: #303239;
+      box-shadow: 0 6px 20px #0002;
+    }
+    h2 {
+      letter-spacing: -0.025em;
+    }
+    button,
+    input,
+    select {
+      min-height: 42px;
+    }
+    button.primary {
+      background: #e7c47b;
+    }
+    .board {
+      border: 1px solid #ffffff22;
+      border-radius: 9px;
+      box-shadow: 0 8px 22px #0004;
+    }
+    .sq {
+      min-height: 0 !important;
+      min-width: 0;
+      line-height: 1;
+      font-family: var(--piecefont) !important;
+    }
+    .sq.light {
+      background: var(--light);
+    }
+    .sq.dark {
+      background: var(--dark);
+    }
+    .sq.white,
+    .sq.white:hover {
+      color: var(--whitepiece);
+    }
+    .sq.black,
+    .sq.black:hover {
+      color: var(--blackpiece);
+    }
+    .sq .coord {
+      display: none !important;
+    }
+    body[data-coords="on"] .sq:nth-child(8n + 1) .coord,
+    body[data-coords="on"] .sq:nth-child(n + 57) .coord {
+      display: block !important;
+      font-size: 9px;
+      opacity: 0.8;
+    }
+    .sq .piece-custom {
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .sq .piece-custom img {
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .settings-grid label {
+      display: grid;
+      gap: 6px;
+    }
+    .settings-grid select {
+      width: 100%;
+    }
+    .preview-board {
+      max-width: 340px;
+      margin: 16px auto;
+    }
+    .settings-note {
+      font-size: 13px;
+      color: #a5a5ad;
+    }
+    footer {
+      max-width: 1250px;
+      margin: auto;
+      padding: 20px 24px;
+      color: #a5a5ad;
+      font-size: 12px;
+      border-top: 1px solid #303239;
+    }
+    @media (max-width: 720px) {
+      header {
+        padding: 16px 12px;
+      }
+      header h1 {
+        font-size: 15px;
+      }
+      main {
+        padding: 12px;
+      }
+      nav {
+        margin-bottom: 12px;
+      }
+      nav button {
+        padding: 9px 12px;
+      }
+      .layout {
+        gap: 10px;
+      }
+      .panel {
+        border-radius: 12px;
+      }
+      .sq {
+        font-size: clamp(22px, 8vw, 46px);
+      }
+    }</style
+  ><style>
+    .mobile-menu {
+      display: none;
+    }
+    body[data-ui="light"] {
+      background: #f4f2ed;
+      color: #25272c;
+    }
+    body[data-ui="light"] .panel,
+    body[data-ui="light"] header,
+    body[data-ui="light"] nav {
+      background: #fff;
+      color: #25272c;
+      border-color: #d5d1c7;
+    }
+    body[data-ui="light"] button:not(.sq),
+    body[data-ui="light"] select,
+    body[data-ui="light"] input,
+    body[data-ui="light"] textarea {
+      background: #f5f3ef;
+      color: #25272c;
+      border-color: #ccc;
+    }
+    body[data-ui="light"] .muted,
+    body[data-ui="light"] small,
+    body[data-ui="light"] footer {
+      color: #5b6068;
+    }
+    body[data-ui="light"] h1,
+    body[data-ui="light"] .lesson b,
+    body[data-ui="light"] .stat strong {
+      color: #806022;
+    }
+    body[data-ui="light"] button.active {
+      background: #eadab6 !important;
+    }
+    .piece-custom svg {
+      width: 88%;
+      height: 88%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .beta-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 14px;
+    }
+    .mobile-menu select {
+      width: 100%;
+    }
+    @media (max-width: 720px) {
+      .mobile-menu {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 12px;
+      }
+      #nav {
+        display: none;
+      }
+      header > small {
+        max-width: 110px;
+        text-align: right;
+      }
+      .beta-tools button {
+        font-size: 13px;
+      }
+    }</style
+  ><link rel="stylesheet" href="academy.css" />
+  <script src="pieces.js"></script>
+  <header>
+    <div>
+      <h1>♞ GRANDMASTER ACADEMY</h1>
+      <small>THE ROAD TO MASTERY</small>
+    </div>
+    <small>Free edition · 1.0</small>
+  </header>
+  <main>
+    <div class="mobile-menu">
+      <label for="navChoice">Navigate academy</label
+      ><select id="navChoice"></select>
+    </div>
+    <nav id="nav">
+      <button data-page="home" class="active">Dashboard</button
+      ><button data-page="library">Opening academy</button
+      ><button data-page="train">Training board</button
+      ><button data-page="review">Daily reviews</button
+      ><button data-page="arena">Practice arena</button
+      ><button data-page="tactics">Tactics</button
+      ><button data-page="course">Study plan</button
+      ><button data-page="catalog">Opening catalog</button
+      ><button data-page="settings">Appearance</button
+      ><button data-page="coach">My coach</button
+      ><button data-page="gameReview">Game review</button
+      ><button data-page="paths">Courses</button
+      ><button data-page="lab">Puzzle lab</button
+      ><button data-page="book">Repertoire</button
+      ><button data-page="progress">Progress</button
+      ><button data-page="account">Account</button>
+    </nav>
+    <section id="home"></section>
+    <section id="library" class="hidden">
+      <div class="panel">
+        <h2>Opening encyclopedia</h2>
+        <p class="muted">Learn the main line, then recall it without hints.</p>
+        <input
+          id="search"
+          aria-label="Find an opening"
+          placeholder="Search opening or ECO code"
+          style="width: 100%"
+        />
+      </div>
+      <div id="cards" class="library"></div>
+    </section>
+    <section id="train" class="hidden">
+      <div class="layout">
+        <div class="panel">
+          <div id="turn"></div>
+          <div id="board" class="board"></div>
+          <div class="controls">
+            <button id="back">Back</button><button id="next">Next move</button
+            ><button id="hint">Hint</button
+            ><button id="restart">Restart</button>
+          </div>
+        </div>
+        <div class="panel">
+          <small id="eco"></small>
+          <h2 id="name"></h2>
+          <p id="desc" class="muted"></p>
+          <div class="controls">
+            <button id="learn">Learn</button
+            ><button id="drill">Recall drill</button
+            ><select id="color" aria-label="Training color">
+              <option value="w">Train White</option>
+              <option value="b">Train Black</option>
+            </select>
+          </div>
+          <div class="progress"><i id="bar"></i></div>
+          <p id="feedback" aria-live="polite"></p>
+          <p id="instruction"></p>
+          <h3>Move history</h3>
+          <div id="moves" class="moves"></div>
+          <p id="errors" class="muted"></p>
+        </div>
+      </div>
+    </section>
+    <section id="review" class="hidden"></section>
+    <section id="arena" class="hidden">
+      <div class="layout">
+        <div class="panel">
+          <p id="astatus">Loading chess rules…</p>
+          <div class="board" id="aboard"></div>
+          <div class="controls">
+            <button id="areset">Restart</button><button id="aundo">Undo</button
+            ><button id="aflip">Flip</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Practice arena</h2>
+          <label
+            >Opponent
+            <select id="amode">
+              <option value="free">Free play</option>
+              <option value="random">Random bot</option>
+              <option value="basic">Basic tactical bot</option>
+              <option value="engine">Stockfish</option>
+            </select></label
+          >
+          <div class="controls">
+            <label
+              >Play as
+              <select id="aside" aria-label="Your side">
+                <option value="w">White</option>
+                <option value="b">Black</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Position
+            <select id="apos" aria-label="Starting position">
+              <option value="start">Standard game</option>
+              <option value="8/8/8/4k3/8/3K4/8/1Q6 w - - 0 1">
+                Queen mate
+              </option>
+              <option value="8/8/8/4k3/8/3K4/8/R7 w - - 0 1">Rook mate</option>
+              <option value="8/4k3/8/4P3/4K3/8/8/8 w - - 0 1">
+                Pawn endgame
+              </option>
+            </select></label
+          >
+          <div class="controls" id="apromo"></div>
+          <div class="controls">
+            <label
+              >Engine strength
+              <select id="strength" aria-label="Engine strength">
+                <option value="0">Low</option>
+                <option value="5">Medium</option>
+                <option value="12">High</option>
+                <option value="20">Maximum</option>
+              </select></label
+            ><button id="analyze">Analyze position</button>
+          </div>
+          <div id="enginebar"><i></i></div>
+          <p id="engineinfo" aria-live="polite">Engine not started.</p>
+          <h3>Move history</h3>
+          <textarea
+            id="pgnbox"
+            aria-label="Arena PGN"
+            rows="4"
+            placeholder="Paste PGN here"
+          ></textarea>
+          <div class="controls">
+            <button id="pgnin">Import PGN</button
+            ><button id="pgnout">Export PGN</button
+            ><button id="reviewCurrent">Review current game</button>
+          </div>
+          <p id="ahistory"></p>
+          <p class="muted">Bots are not Elo rated.</p>
+        </div>
+      </div>
+    </section>
+    <section id="tactics" class="hidden">
+      <button class="primary" data-go="lab">Multi-move puzzle lab →</button>
+      <div class="layout">
+        <div class="panel">
+          <p id="tturn">Loading chess rules…</p>
+          <div class="board" id="tboard"></div>
+          <div class="controls">
+            <button id="thint">Hint</button><button id="tretry">Retry</button
+            ><button id="tnext">Next puzzle</button>
+          </div>
+        </div>
+        <div class="panel">
+          <small>TACTICAL ACADEMY · FOUNDATION</small>
+          <h2 id="ttitle"></h2>
+          <p id="ttask"></p>
+          <p id="tfeedback" aria-live="polite"></p>
+          <p id="tstats"></p>
+          <p class="muted">
+            Find the required move. Clean solves count toward mastery; hints and
+            mistakes are tracked separately.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="course" class="hidden">
+      <div class="panel">
+        <h2>Daily training plan</h2>
+        <p>Build tactical accuracy before deep opening memorization.</p>
+        <div id="dailyplan"></div>
+        <button id="planreset">Reset today’s checklist</button>
+      </div>
+      <div class="panel">
+        <h2>Curriculum</h2>
+        <p>
+          <b>Foundation:</b> safe moves, mate in one, Italian Game, basic king
+          and pawn endings.
+        </p>
+        <p>
+          <b>Club player:</b> forks, pins, calculation, a repertoire for both
+          colors, rook endings.
+        </p>
+        <p>
+          <b>Advanced:</b> candidate moves, pawn structures, annotated master
+          games, tournament analysis.
+        </p>
+        <p>
+          Advance when you consistently solve exercises without hints and apply
+          them in real games. Academy progress is not a FIDE rating.
+        </p>
+      </div>
+      <div class="panel">
+        <h2>Progress backup</h2>
+        <p>
+          Copy your backup to Notes or transfer it to another device. Restoring
+          replaces local academy progress.
+        </p>
+        <textarea id="backup" aria-label="Backup JSON" rows="5"></textarea>
+        <div class="controls">
+          <button id="backupout">Create backup</button
+          ><button id="backupin">Restore backup</button>
+        </div>
+        <p id="backupstatus"></p>
+      </div>
+    </section>
+    <section id="catalog" class="hidden">
+      <div class="panel">
+        <h2>Opening reference catalog</h2>
+        <p>
+          Search named variations from the Lichess chess-openings dataset.
+          Choose any line to learn, practice or take a recall exam.
+        </p>
+        <input
+          aria-label="Search opening catalog"
+          id="catquery"
+          placeholder="Opening name or ECO"
+          style="width: 100%"
+        />
+        <div class="controls">
+          <button id="catload">Load opening catalog</button>
+        </div>
+        <p id="catstatus"></p>
+        <div id="catresults"></div>
+      </div>
+    </section>
+    <section id="catalogtrain" class="hidden">
+      <div class="layout">
+        <div class="panel">
+          <p id="ctturn"></p>
+          <div class="board" id="ctboard"></div>
+          <div class="controls">
+            <button id="ctnext">Next move</button
+            ><button id="cthint">Hint</button
+            ><button id="ctreset">Restart</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 id="ctname"></h2>
+          <p id="ctmaster"></p>
+          <div class="controls">
+            <select id="ctmode" aria-label="Catalog training mode">
+              <option value="learn">Learn</option>
+              <option value="practice">Guided practice</option>
+              <option value="exam">Recall exam</option></select
+            ><select id="ctside" aria-label="Catalog training color">
+              <option value="w">White</option>
+              <option value="b">Black</option>
+            </select>
+          </div>
+          <p id="ctfeedback" aria-live="polite"></p>
+          <p id="ctmoves"></p>
+          <p id="cterrors"></p>
+          <button id="ctvariation">Random related variation</button>
+          <button id="ctreview">Due review</button>
+          <button data-go="catalog">Back to catalog</button>
+          <p class="muted">
+            Mastery measures recall of this line, not playing strength. Move
+            notes describe general principles, not engine-verified opening
+            theory.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="settings" class="hidden">
+      <div class="panel">
+        <small>PERSONALIZE YOUR EXPERIENCE</small>
+        <h2>Board &amp; pieces</h2>
+        <p class="muted">
+          Choose your preferred appearance. Changes apply across the academy and
+          save on this device.
+        </p>
+        <div class="settings-grid">
+          <label
+            >Board theme<select id="themeChoice">
+              <option value="classic">Classic walnut</option>
+              <option value="forest">Forest green</option>
+              <option value="ocean">Ocean blue</option>
+              <option value="slate">Slate gray</option>
+              <option value="royal">Royal purple</option>
+              <option value="custom">Custom colors</option>
+            </select></label
+          ><label
+            >Piece style<select id="pieceChoice">
+              <option value="vector">Academy vector</option>
+              <option value="vector2">Academy minimal</option>
+              <option value="classic">Classic symbols</option>
+              <option value="solid">Solid tournament</option>
+              <option value="outline">Outline</option>
+              <option value="letters">Letter notation</option>
+            </select></label
+          ><label
+            >Light squares<input
+              type="color"
+              id="lightChoice"
+              value="#e7d5b1" /></label
+          ><label
+            >Dark squares<input
+              type="color"
+              id="darkChoice"
+              value="#91734f" /></label
+          ><label
+            >Coordinates<select id="coordChoice">
+              <option value="on">Show</option>
+              <option value="off">Hide</option>
+            </select></label
+          ><label
+            >Piece palette<select id="paletteChoice">
+              <option value="standard">Ivory and charcoal</option>
+              <option value="gold">Gold and charcoal</option>
+              <option value="contrast">White and black</option>
+            </select></label
+          >
+        </div>
+        <div
+          id="appearancePreview"
+          class="board preview-board"
+          aria-label="Board appearance preview"
+        ></div>
+        <button id="appearanceReset">Restore defaults</button>
+        <p id="appearanceStatus" class="settings-note" role="status"></p>
+      </div>
+      <div class="panel">
+        <h2>About the academy</h2>
+        <p>
+          Independent chess study software. Training progress is not an official
+          rating or title. No affiliation with FIDE or Lichess is implied.
+        </p>
+        <p class="settings-note">
+          Opening reference data: Lichess chess-openings. Chess rules: chess.js.
+          Analysis: Stockfish. See the
+          <a href="LICENSES.md">license notices</a>.
+        </p>
+        <p class="settings-note">
+          Progress and appearance are stored locally. Use Study plan to back up
+          training progress.
+        </p>
+      </div>
+    </section>
+    <section id="coach" class="hidden">
+      <div class="panel">
+        <small>PERSONAL TRAINING</small>
+        <h2>My academy coach</h2>
+        <p>Build your skills through measured practice.</p>
+        <p id="coachNotice" class="muted"></p>
+      </div>
+      <div class="stats" id="coachStats"></div>
+      <div class="panel">
+        <h2>Daily missions</h2>
+        <div id="focusPlan"></div>
+        <div id="coachMission"></div>
+      </div>
+      <div class="panel">
+        <h2>Concept assessment</h2>
+        <p class="muted">
+          Ten introductory knowledge questions. This is not an Elo placement
+          test.
+        </p>
+        <button id="coachStart" class="primary">Start assessment</button>
+        <div id="coachQuiz" style="margin-top: 16px"></div>
+      </div>
+      <div class="panel">
+        <h2>Skill profile</h2>
+        <div id="coachSkills"></div>
+      </div>
+    </section>
+    <section id="gameReview" class="hidden">
+      <div class="panel">
+        <small>ACADEMY · GAME ANALYSIS</small>
+        <h2>Game review</h2>
+        <p>
+          Review a completed game using Stockfish. Paste PGN or import the
+          current arena game.
+        </p>
+        <label
+          >Engine depth
+          <select id="depth">
+            <option>8</option>
+            <option selected>12</option>
+            <option>16</option>
+          </select></label
+        ><textarea
+          id="reviewPGN"
+          aria-label="Game review PGN"
+          rows="5"
+          placeholder="Paste PGN here"
+        ></textarea>
+        <div class="controls">
+          <button class="primary" id="reviewStart">Analyze game</button
+          ><button id="reviewStop" disabled>Stop</button>
+        </div>
+        <p id="reviewStatus" aria-live="polite">Ready.</p>
+        <p class="muted">
+          Matched-depth engine estimates from the same position. The graph shows
+          White’s evaluation. Mate scores use ±100 for plotting and loss
+          calculations. Estimates are not official ratings.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>Review summary</h3>
+        <p id="reviewSummary">No game reviewed yet.</p>
+      </div>
+      <div class="panel">
+        <h3>Position explorer</h3>
+        <p id="reviewPosition">Select a reviewed move below.</p>
+        <div id="reviewBoard" class="board" style="max-width: 480px"></div>
+        <div class="controls">
+          <button id="reviewPrev">Previous</button
+          ><button id="reviewNext">Next</button
+          ><button id="reviewAlternative">Show engine move</button>
+        </div>
+        <svg
+          id="reviewGraph"
+          viewBox="0 0 320 100"
+          style="width: 100%; max-width: 640px"
+          aria-label="Evaluation graph"
+        ></svg>
+      </div>
+      <div id="reviewRows"></div>
+    </section>
+    <section class="hidden" id="paths">
+      <h2>Courses & endgame academy</h2>
+      <p>
+        Study the idea, then play the line without help. Pass the lessons to
+        unlock each 30-position practical exam. Clean solves in the lab count
+        too. Revisit any chapter at your own pace.
+      </p>
+      <div id="syllabus"></div>
+    </section>
+    <section class="hidden" id="lab">
+      <div class="controls">
+        <label
+          >Practice focus
+          <select id="motif">
+            <option value="">Adaptive mix</option>
+          </select></label
+        ><button id="another">Next puzzle</button
+        ><button id="retryMiss">Review mistakes</button
+        ><button data-go="paths">Courses</button>
+      </div>
+      <div class="layout">
+        <div>
+          <div class="board" id="studyBoard"></div>
+          <div id="promote" class="controls"></div>
+        </div>
+        <div class="panel">
+          <small id="level"></small>
+          <h2 id="topic"></h2>
+          <p id="idea"></p>
+          <h3 id="toMove"></h3>
+          <p id="outcome" role="status"></p>
+          <p id="scoreSheet"></p>
+          <div class="controls">
+            <button id="tip">Hint</button><button id="again">Retry</button
+            ><button id="rotate">Flip</button
+            ><button id="spar">Play against Stockfish</button
+            ><button id="continue" class="primary" hidden>Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="hidden" id="book">
+      <h2>My repertoire</h2>
+      <div class="layout">
+        <div class="panel">
+          <label>Variation name <input id="lineName" maxlength="70" /></label
+          ><label>
+            Side
+            <select id="lineSide">
+              <option value="w">White</option>
+              <option value="b">Black</option>
+            </select></label
+          >
+          <p>
+            Enter one main line per entry. Import side variations separately.
+          </p>
+          <textarea
+            id="notation"
+            rows="7"
+            aria-label="PGN moves"
+            placeholder="1. e4 e5 2. Nf3 Nc6"
+          ></textarea>
+          <div class="controls">
+            <button id="saveLine" class="primary">Save line</button
+            ><button id="clearLine">New</button
+            ><button id="fromArena">Use arena game</button
+            ><input
+              type="file"
+              id="importFile"
+              accept=".pgn,.txt"
+              aria-label="Load PGN"
+            />
+          </div>
+          <p id="bookMsg" role="status"></p>
+        </div>
+        <div>
+          <p id="gaps"></p>
+          <div id="entries"></div>
+        </div>
+      </div>
+    </section>
+    <section class="hidden" id="progress">
+      <h2>Training record</h2>
+      <div id="metrics"></div>
+    </section>
+    <section class="hidden" id="account">
+      <div class="panel">
+        <h2>Account & backups</h2>
+        <p>
+          Guest training saves to this browser. On a shared device, use a
+          separate browser profile. Signing out leaves local progress here.
+        </p>
+        <button data-go="course">Backup &amp; restore</button
+        ><button id="exportData">Download my data</button>
+        <p id="cloudInfo" role="status"></p>
+        <div id="cloud" hidden>
+          <p>
+            Optional email sign-in. Enter the code from your email. Sessions end
+            when you reload. Sync manually to choose which version to keep.
+          </p>
+          <label
+            >Email <input type="email" id="email" autocomplete="email" /></label
+          ><button id="sendCode">Email code</button
+          ><label
+            >Code
+            <input
+              id="code"
+              autocomplete="one-time-code"
+              inputmode="numeric" /></label
+          ><button id="signIn">Verify</button>
+          <div id="sync" hidden>
+            <p id="revision"></p>
+            <button id="pushData">Upload device progress</button
+            ><button id="pullData">Restore cloud copy</button
+            ><button id="logout">Sign out</button
+            ><button id="erase">Delete cloud account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Grandmaster Academy · Independent chess training · Review refinement
+  </footer>
+  <script src="openings.js"></script>
+  <script type="module" src="arena.js"></script>
+  <script src="catalog.js"></script>
+  <script src="appearance.js"></script>
+  <script src="coach.js"></script>
+  <script src="review.js"></script>
+  <script src="navigation.js"></script>
+  <script type="module" src="academy.js"></script>
+  <script type="module" src="account.js"></script>
+</html>
