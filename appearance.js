@@ -46,12 +46,19 @@
     const draw=()=>{
       const ctx=canvas.getContext("2d"), W=royalSheet.naturalWidth,H=royalSheet.naturalHeight;
       if(!W||!H)return;
-      const edges=[0,350,670,925,1225,1500,1774],col=[0,1,4,2,3,5][ix%6];
-      const x=edges[col]*W/1774,w=(edges[col+1]-edges[col])*W/1774;
+      const edges=[0,.195,.378,.52,.69,.845,1],col=[0,1,4,2,3,5][ix%6];
+      const x=edges[col]*W,w=(edges[col+1]-edges[col])*W;
       const y=ix<6?H*.505:0,h=ix<6?H*.495:H*.505;
+      const crop=document.createElement("canvas");crop.width=Math.ceil(w);crop.height=Math.ceil(h);
+      const c=crop.getContext("2d");c.drawImage(royalSheet,x,y,w,h,0,0,crop.width,crop.height);
+      const pixels=c.getImageData(0,0,crop.width,crop.height),a=pixels.data,C=crop.width,R=crop.height,seen=new Uint8Array(C*R);let largest=[];
+      for(let i=0;i<C*R;i++){if(seen[i]||a[i*4+3]<80)continue;const q=[i];seen[i]=1;for(let j=0;j<q.length;j++){const p=q[j],u=p%C;for(const n of [u?p-1:-1,u<C-1?p+1:-1,p-C,p+C])if(n>=0&&n<C*R&&!seen[n]&&a[n*4+3]>=80){seen[n]=1;q.push(n);}}if(q.length>largest.length)largest=q;}
+      const keep=new Uint8Array(C*R);for(const p of largest)keep[p]=1;
+      for(let i=0;i<C*R;i++)if(!keep[i])a[i*4+3]=0;
+      c.putImageData(pixels,0,0);
       const scale=Math.min(150/w,150/h);
       ctx.clearRect(0,0,160,160);
-      ctx.drawImage(royalSheet,x,y,w,h,(160-w*scale)/2,155-h*scale,w*scale,h*scale);
+      ctx.drawImage(crop,0,0,crop.width,crop.height,(160-w*scale)/2,155-h*scale,w*scale,h*scale);
     };
     if(royalSheet.complete&&royalSheet.naturalWidth)draw();else royalSheet.addEventListener("load",draw,{once:true});
     return canvas;
