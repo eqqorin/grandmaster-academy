@@ -43,4 +43,16 @@
     );
   tools.append(theme, install);
   nav.after(tools);
+  const toggle=document.createElement("button");
+  toggle.className="royal-menu-toggle";toggle.type="button";toggle.setAttribute("aria-controls","nav");toggle.setAttribute("aria-expanded","false");toggle.textContent="♜  Academy menu";
+  nav.before(toggle);
+  const close=()=>{nav.classList.remove("royal-open");toggle.setAttribute("aria-expanded","false");};
+  toggle.onclick=()=>{const open=nav.classList.toggle("royal-open");toggle.setAttribute("aria-expanded",String(open));};
+  const icons={home:"♛",hall:"♔",online:"♞",library:"♗",train:"♟",review:"↻",arena:"♜",tactics:"✦",course:"◇",catalog:"▤",settings:"⚙",coach:"♙",gameReview:"◎",paths:"▣",lab:"✧",book:"▥",progress:"★",account:"◉"};
+  for(const b of nav.querySelectorAll("button[data-page]")){const icon=document.createElement("span");icon.className="royal-nav-icon";icon.setAttribute("aria-hidden","true");icon.textContent=icons[b.dataset.page]||"◇";b.prepend(icon);b.addEventListener("click",close);}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+  const score=document.createElement("div");score.className="royal-score panel";score.innerHTML='<div><small>ACADEMY EXPERIENCE</small><strong id="royalXP">—</strong></div><div><small>TRAINING RANK</small><strong id="royalRank">—</strong></div><progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress><small id="royalLevel"></small>';
+  document.getElementById("legacyHero").after(score);
+  function refreshScore(){const data=window.academyScore?.();if(!data||!Number.isFinite(data.xp))return;document.getElementById("royalXP").textContent=data.xp.toLocaleString()+" XP";document.getElementById("royalRank").textContent=data.rank;document.getElementById("royalXPBar").value=data.xp%100;document.getElementById("royalLevel").textContent="Level "+(Math.floor(data.xp/100)+1)+" · "+(100-data.xp%100)+" XP to next level";}
+  window.addEventListener("load",refreshScore);document.addEventListener("visibilitychange",refreshScore);nav.addEventListener("click",()=>queueMicrotask(refreshScore));document.addEventListener("click",()=>queueMicrotask(refreshScore));refreshScore();
 })();
