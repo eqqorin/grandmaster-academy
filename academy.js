@@ -141,7 +141,20 @@ function progress() {
   const start = state.days[day()] ? 0 : 1;
   while (state.days[day(start + streak)]) streak++;
   const box = el("metrics");
+  const career = node("article", "");
+  career.className = "panel";
+  const level = 1 + Math.floor(xp() / 100);
+  const tiers = [[100,"Ascended"],[75,"Legend"],[50,"Grandmaster Scholar"],[40,"Mastermind"],[30,"Elite"],[20,"Strategist"],[10,"Apprentice"],[1,"Novice"]];
+  const careerRank = tiers.find(([min]) => level >= min)[1];
+  const meter = node("progress", "");
+  meter.max = 100;
+  meter.value = xp() % 100;
+  meter.setAttribute("aria-label", "Experience toward next career level");
+  meter.style.width = "100%";
+  career.append(node("small","ROAD TO GRANDMASTER"),node("h2","Level " + level + " · " + careerRank),meter,node("p",(xp() % 100) + " / 100 XP toward next level"),node("p","Career rank is training progression, not Elo or an official chess title."));
+
   box.replaceChildren(
+    career,
     node("h3", rank() + " · " + xp() + " XP · " + streak + " day streak"),
     node(
       "p",
