@@ -13,7 +13,7 @@
     },
     defaults = {
       theme: "classic",
-      piece: "vector",
+      piece: "royalStaunton",
       light: "#e7d5b1",
       dark: "#91734f",
       coords: "on",
@@ -27,6 +27,15 @@
     solid = "♚♛♜♝♞♟",
     outline = "♔♕♖♗♘♙",
     letters = "KQRBNP";
+  let royalSerial=0;
+  function royalPiece(ix){
+    const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg"), id="royalMetal"+(++royalSerial), black=ix>=6;
+    svg.setAttribute("viewBox","0 0 48 52");svg.setAttribute("aria-hidden","true");svg.style.width="100%";svg.style.height="100%";
+    const colors=black?["#9696a0","#303039","#08090e","#52525e"]:["#fff3bf","#d9a94d","#80501c","#f8d78a"];
+    const shapes=["M22 9h4v7h7v4h-7v7h-4v-7h-7v-4h7z M14 27Q24 21 34 27L30 39H18Z","M9 19l8 7 7-14 7 14 8-7-6 20H15Z","M10 13h7v7h4v-7h6v7h4v-7h7v14l-6 5v7H16v-7l-6-5Z","M24 8Q39 22 30 30L29 39H19l-1-9Q9 22 24 8Z","M14 39Q13 30 23 23l-10 3-5-5 15-13 3 6Q39 18 34 39Z","M24 11a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M19 28h10l4 11H15Z"];
+    svg.innerHTML='<defs><linearGradient id="'+id+'"><stop stop-color="'+colors[2]+'"/><stop offset=".24" stop-color="'+colors[0]+'"/><stop offset=".46" stop-color="'+colors[1]+'"/><stop offset=".8" stop-color="'+colors[2]+'"/><stop offset="1" stop-color="'+colors[3]+'"/></linearGradient></defs><ellipse cx="24" cy="48" rx="19" ry="3" fill="#000" opacity=".35"/><g fill="url(#'+id+')" stroke="'+(black?'#a5a5ad':'#654018')+'" stroke-width=".85" stroke-linejoin="round"><path d="'+shapes[ix%6]+'"/><path d="M15 36h18l3 5H12Z"/><path d="M12 41h24l5 5v3H7v-3Z"/></g><path d="M12 45h24" stroke="'+colors[0]+'" opacity=".7" stroke-linecap="round"/>'+(ix%6===3?'<path d="M26 13l-7 11" stroke="'+colors[2]+'" stroke-width="2.5"/>':ix%6===4?'<circle cx="24" cy="19" r="1.5" fill="'+colors[2]+'"/>':'');
+    return svg;
+  }
   function paint(b) {
     let span = b.querySelector(".piece-custom");
     if (!span) {
@@ -45,6 +54,7 @@
       node.replaceWith(span);
     }
     let ix = Number(span.dataset.original);
+    if(cfg.piece==="royalStaunton"){if(span.dataset.vector!=="royal"+ix){span.dataset.vector="royal"+ix;span.style.filter="none";span.replaceChildren(royalPiece(ix));}return;}
     if (
       cfg.piece === "etched" ||
       cfg.piece === "vector" ||
@@ -104,6 +114,7 @@
         "Appearance applied; browser storage unavailable.";
     }
   }
+  E("pieceChoice").add(new Option("Royal Staunton — Gold & Obsidian","royalStaunton"));
   let p = E("appearancePreview");
   let rows = ["♜♞♝♛♚♝♞♜", "♟♟♟♟♟♟♟♟", "", "", "", "", "♙♙♙♙♙♙♙♙", "♖♘♗♕♔♗♘♖"];
   for (let i = 0; i < 64; i++) {
