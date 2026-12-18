@@ -1,5 +1,5 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "1";
+const cacheName = prefix + "3";
 const files = [
   "./",
   "index.html",

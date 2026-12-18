@@ -22,3 +22,7 @@ Use a disposable development environment. Run `node tests/validate.mjs`. For dat
 These tests establish legal moves and selected behaviors. They do not certify best play, uniqueness of every answer, a particular rating outcome or exhaustive pedagogical quality. The trainer expects the selected line and can reject equivalent alternatives. Endgame play uses Stockfish without tablebases. Coaching uses local rules, assessment and recorded mistakes. Repertoire gaps cover common early moves. PGN repertoire import supports one standard-start main line of up to 100 plies per entry. Review is capped at 240 plies. Depth 12 and 16, long games, memory pressure and low-power devices need further testing. Mate scores are approximated for display.
 
 Physical iPhone Safari and Android touch, screen-reader testing, installation and update eviction, long-term due scheduling, live SMTP, real Supabase identities, actual cross-device conflicts, capacity, backup disaster recovery and production rollback remain unverified. A browser cache can be evicted. Local study data is unencrypted and editable. No independent security audit, production penetration test, load test or legal opinion was performed.
+
+## Elo simulator update
+
+Ran tests/simulation.py on Chromium and WebKit at 390 CSS pixels. Both passed the 12 level controls, reply selection, suggestions, undo during analysis, Black play, PGN continuation, mate in one and restart. Reran tests/browser.py on Chromium successfully. These checks do not measure human playing strength.

@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
+  <meta charset="utf-8" /><link
+    rel="icon"
+    type="image/png"
+    href="assets/192.png"
+  /><meta
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
   /><meta name="referrer" content="no-referrer" /><meta
@@ -646,8 +650,38 @@
         <div class="panel">
           <p id="astatus">Loading chess rules…</p>
           <div class="board" id="aboard"></div>
+          <div id="simulation" hidden>
+            <div class="controls">
+              <label
+                >Simulated Elo
+                <select id="elo">
+                  <option>400</option>
+                  <option>600</option>
+                  <option>800</option>
+                  <option>1000</option>
+                  <option selected>1200</option>
+                  <option>1400</option>
+                  <option>1600</option>
+                  <option>1800</option>
+                  <option>2000</option>
+                  <option>2200</option>
+                  <option>2400</option>
+                  <option>2600</option>
+                </select>
+              </label>
+              <button id="resample" hidden>Explore another reply</button>
+            </div>
+            <p id="simStatus" role="status"></p>
+            <div id="responses"></div>
+            <small
+              >Approximate difficulty. Lower levels choose weaker moves more
+              often. These are engine estimates, not predictions of human
+              play.</small
+            >
+          </div>
           <div class="controls">
-            <button id="areset">Restart</button><button id="aundo">Undo</button
+            <button id="startSim" class="primary">Elo simulator</button
+            ><button id="areset">Restart</button><button id="aundo">Undo</button
             ><button id="aflip">Flip</button>
           </div>
         </div>
@@ -657,6 +691,7 @@
             >Opponent
             <select id="amode">
               <option value="free">Free play</option>
+              <option value="sim">Elo simulator</option>
               <option value="random">Random bot</option>
               <option value="basic">Basic tactical bot</option>
               <option value="engine">Stockfish</option>

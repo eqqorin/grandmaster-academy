@@ -15,3 +15,9 @@ Use Study plan to copy and restore backup JSON or Account to save a file. Paste 
 The beta single file was separated into scripts for opening practice, arena, coaching, catalog, review, appearance, navigation and artwork. The new modules cover training, courses, repertoire and account management. Bundled dependencies replace remote scripts and the mutable catalog URL. The release includes 40 foundation lessons, 3,865 catalog lines, six introductory puzzles, 1,395 adaptive problems, 18 guided exercises, three practical exams and an offline app shell. The arena queen-mate starting position was corrected, promotion controls made visible, and the board now marks the last move. Game review uses selectable depths, principal variations and rule-based observations. Backups include appearance, interface mode, personal lines and new activity.
 
 Read RELEASE-CHECKLIST.md for acceptance status, TESTING.md for evidence and limits, OPERATIONS.md for setup and rollback, and LICENSES.md for distribution terms. No account or public deployment has been provisioned.
+
+## Elo simulator update
+
+In Practice arena select Elo simulator before or after making a move. Choose 400–2600 in 200-point steps. When the opponent is on move, change levels to compare responses from the same position. Choose a reply card to play it and highlight your suggested counter. Explore another reply samples a different candidate. Undo takes you back to reconsider your move. Selecting Black starts with a simulated White opening.
+
+Stockfish searches up to ten candidates for at most depth 11 or roughly 2.5 seconds. The simulator samples by rank and evaluation loss, with stronger settings favoring top moves. These levels are illustrative and have no calibration against human ratings. Suggested counters come from the engine continuation and can vary by device. The original v1.0 ZIP predates this branch update.
