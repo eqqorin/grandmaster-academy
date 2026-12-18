@@ -1,0 +1,48 @@
+const prefix = "gm-academy:" + self.registration.scope + ":";
+const cacheName = prefix + "1";
+const files = [
+  "./",
+  "index.html",
+  "academy.css",
+  "app.webmanifest",
+  ..."academy account appearance arena catalog coach config courses navigation openings pieces repertoire review"
+    .split(" ")
+    .map((x) => x + ".js"),
+  ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
+    .split(" ")
+    .map((x) => "assets/" + x),
+];
+const urls = new Set(
+  files.map((x) => new URL(x, self.registration.scope).href),
+);
+self.addEventListener("install", (event) =>
+  event.waitUntil(
+    caches
+      .open(cacheName)
+      .then((cache) =>
+        cache.addAll(
+          [...urls].map((url) => new Request(url, { cache: "reload" })),
+        ),
+      ),
+  ),
+);
+self.addEventListener("activate", (event) =>
+  event.waitUntil(
+    (async () => {
+      for (const name of await caches.keys())
+        if (name.startsWith(prefix) && name !== cacheName)
+          await caches.delete(name);
+      await self.clients.claim();
+    })(),
+  ),
+);
+self.addEventListener("fetch", (event) => {
+  if (event.request.method === "GET" && urls.has(event.request.url))
+    event.respondWith(
+      caches
+        .open(cacheName)
+        .then(
+          async (c) => (await c.match(event.request)) || fetch(event.request),
+        ),
+    );
+});

@@ -1,0 +1,298 @@
+import { project, publishable } from "./config.js";
+import { normalize } from "./repertoire.js";
+const el = (id) => document.getElementById(id);
+const keys = [
+  "gm-academy-v1",
+  "gm-tactics-v3",
+  "gm-daily-plan",
+  "gm-catalog-progress",
+  "gm-coach-v1",
+  "gm-appearance",
+  "gm-ui-mode",
+  "gm-study",
+  "gm-lines",
+];
+const snapshot = () =>
+  Object.fromEntries(
+    keys.map((k) => [
+      k,
+      k === "gm-ui-mode"
+        ? localStorage.getItem(k) || "dark"
+        : JSON.parse(
+            localStorage.getItem(k) || (k === "gm-lines" ? "[]" : "{}"),
+          ),
+    ]),
+  );
+const obj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+function check(ok) {
+  if (!ok) throw Error("Invalid or unsupported backup. No changes made.");
+}
+function validate(data) {
+  check(obj(data));
+  const raw = JSON.stringify(data);
+  check(
+    raw.length <= 1000000 &&
+      !/"(?:__proto__|prototype|constructor)"\s*:/.test(raw),
+  );
+  for (const k of keys.slice(0, 3)) check(obj(data[k]));
+  for (const k of keys.slice(0, 6)) if (k in data) check(obj(data[k]));
+  for (const k of [keys[0], keys[1], keys[3]])
+    for (const v of Object.values(data[k] || {})) {
+      check(obj(v));
+      for (const prop of ["level", "daily", "attempts", "due"])
+        if (prop in v) check(Number.isFinite(v[prop]) && v[prop] >= 0);
+    }
+  const daily = data[keys[2]],
+    coach = data[keys[4]] || {};
+  if ("done" in daily) check(Array.isArray(daily.done));
+  if (coach.daily)
+    check(
+      obj(coach.daily.base) &&
+        Number.isInteger(coach.daily.weakest) &&
+        coach.daily.weakest >= 0 &&
+        coach.daily.weakest < 5,
+    );
+  if (coach.assessment)
+    check(
+      Array.isArray(coach.assessment) &&
+        coach.assessment.every(Number.isFinite),
+    );
+  if (keys[6] in data) check(["light", "dark"].includes(data[keys[6]]));
+  for (const v of Object.values(data[keys[5]] || {}))
+    check(typeof v === "string" && /^#?[a-zA-Z0-9_-]{1,32}$/.test(v));
+  if (keys[8] in data) {
+    check(Array.isArray(data[keys[8]]));
+    for (const x of data[keys[8]])
+      check(
+        obj(x) &&
+          typeof x.name === "string" &&
+          ["w", "b"].includes(x.side) &&
+          typeof x.pgn === "string" &&
+          normalize(x.pgn, x.side) === x.pgn,
+      );
+  }
+  const s = data["gm-study"];
+  if ("gm-study" in data) check(obj(s));
+  if (s && Object.keys(s).length) {
+    check(
+      Number.isSafeInteger(s.bonus ?? 0) &&
+        Object.values(s.wins || {}).every((v) => typeof v === "string"),
+    );
+    check(
+      obj(s.wins) && obj(s.tries) && obj(s.days) && Number.isFinite(s.rating),
+    );
+    for (const r of Object.values(s.tries))
+      check(
+        obj(r) &&
+          typeof r.theme === "string" &&
+          /^[a-zA-Z0-9]+$/.test(r.theme) &&
+          [r.errors, r.total, r.clean].every(Number.isFinite),
+      );
+    check(Object.values(s.days).every(Number.isFinite));
+  }
+  return data;
+}
+function restore(data) {
+  validate(data);
+  if (
+    !confirm(
+      "Replace included records on this device? A recovery copy will be saved first.",
+    )
+  )
+    return;
+  const before = snapshot();
+  localStorage.setItem("gm-recovery", JSON.stringify(before));
+  const old = keys.map((k) => localStorage.getItem(k));
+  try {
+    for (const k of keys)
+      if (k in data)
+        localStorage.setItem(
+          k,
+          k === keys[6] ? data[k] : JSON.stringify(data[k]),
+        );
+  } catch (e) {
+    keys.forEach((k, i) => {
+      if (k in data) localStorage.removeItem(k);
+    });
+    keys.forEach((k, i) => {
+      if (old[i] !== null) localStorage.setItem(k, old[i]);
+    });
+    throw e;
+  }
+  location.reload();
+}
+function action(id, fn, out = "cloudInfo") {
+  const button = el(id);
+  button.onclick = async () => {
+    const controls = button.closest("#cloud")
+      ? document.querySelectorAll("#cloud button")
+      : [button];
+    controls.forEach((b) => (b.disabled = true));
+    try {
+      await fn();
+    } catch (e) {
+      el(out).textContent = e.message;
+    } finally {
+      controls.forEach((b) => (b.disabled = false));
+    }
+  };
+}
+action(
+  "backupout",
+  () => {
+    el("backup").value = JSON.stringify(snapshot());
+    el("backupstatus").textContent = "Copy this backup somewhere private.";
+  },
+  "backupstatus",
+);
+action(
+  "backupin",
+  () => restore(JSON.parse(el("backup").value)),
+  "backupstatus",
+);
+const recover = document.createElement("button");
+recover.id = "recover";
+recover.textContent = "Undo last restore";
+el("backupin").after(recover);
+action(
+  "recover",
+  () => {
+    let data = localStorage.getItem("gm-recovery");
+    if (!data) throw Error("No recovery copy.");
+    restore(JSON.parse(data));
+  },
+  "backupstatus",
+);
+action("exportData", () => {
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(snapshot())], { type: "application/json" }),
+  );
+  a.download = "academy-backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+let session, remote;
+const info = (s) => (el("cloudInfo").textContent = s);
+async function api(path, body) {
+  const r = await fetch(project + path, {
+    method: body ? "POST" : "GET",
+    cache: "no-store",
+    redirect: "error",
+    headers: {
+      apikey: publishable,
+      "Content-Type": "application/json",
+      ...(session ? { Authorization: "Bearer " + session.access_token } : {}),
+    },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok)
+    throw Error(
+      r.status === 401
+        ? "Session expired. Sign in again."
+        : "Request failed. Check the code, connection and project configuration or sign in again.",
+    );
+  const text = await r.text();
+  return text ? JSON.parse(text) : null;
+}
+async function refresh() {
+  remote = undefined;
+  const rows = await api(
+    "/rest/v1/academy_progress?select=revision,modified,payload",
+  );
+  remote = rows[0] || null;
+  el("revision").textContent = remote
+    ? "Cloud revision " +
+      remote.revision +
+      " · " +
+      new Date(remote.modified).toLocaleString()
+    : "No cloud copy yet.";
+}
+function clear() {
+  session = null;
+  remote = undefined;
+  el("sync").hidden = true;
+  el("revision").textContent = "";
+  el("email").value = el("code").value = "";
+  info("Guest mode.");
+}
+if (
+  /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(project) &&
+  publishable.startsWith("sb_publishable_")
+) {
+  el("cloud").hidden = false;
+  action("sendCode", async () => {
+    await api("/auth/v1/otp", {
+      email: el("email").value.trim(),
+      create_user: true,
+    });
+    info("Check your inbox for the sign-in code.");
+  });
+  action("signIn", async () => {
+    if (session) throw Error("Sign out before changing accounts.");
+    session = await api("/auth/v1/verify", {
+      email: el("email").value.trim(),
+      token: el("code").value.trim(),
+      type: "email",
+    });
+    el("code").value = "";
+    info("Signed in as " + session.user.email);
+    el("sync").hidden = false;
+    await refresh();
+  });
+  action("pushData", async () => {
+    if (remote === undefined) {
+      await refresh();
+      return;
+    }
+    if (!session) throw Error("Sign in first.");
+    if (
+      !confirm(
+        "Upload local training data to " +
+          session.user.email +
+          "? This replaces the displayed cloud revision.",
+      )
+    )
+      return;
+    const expected = remote?.revision || 0;
+    try {
+      await api("/rest/v1/rpc/save_academy", {
+        expected,
+        snapshot: validate(snapshot()),
+      });
+    } catch {
+      await refresh();
+      throw Error(
+        "Upload could not be confirmed. Check the refreshed revision. Export local data before choosing a copy.",
+      );
+    }
+    await refresh();
+    info("Cloud copy saved.");
+  });
+  action("pullData", async () => {
+    await refresh();
+    if (!remote) throw Error("No cloud copy.");
+    restore(remote.payload);
+  });
+  action("logout", async () => {
+    try {
+      await api("/auth/v1/logout?scope=local", {});
+    } finally {
+      clear();
+    }
+  });
+  action("erase", async () => {
+    if (
+      prompt(
+        "Permanently delete cloud progress and account? Enter your email to confirm.",
+      ) === session.user.email
+    ) {
+      await api("/rest/v1/rpc/delete_academy_account", {});
+      clear();
+      info("Cloud account deleted. Local data retained.");
+    }
+  });
+} else
+  info(
+    "Guest mode · Cloud sync is not configured. Local training and backups are available.",
+  );

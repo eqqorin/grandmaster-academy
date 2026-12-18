@@ -1,0 +1,133 @@
+// Each line starts on the student's turn. Replies are examples, not forced unless specified.
+export const courses = [
+  [
+    "Beginner",
+    "First steps",
+    "White moves first. Files run a to h, ranks 1 to 8. Tap a piece and a marked destination. Pawns advance straight, capture diagonally and may advance two squares on their first move. Occupy e4, then capture the pawn that challenges you on d5.",
+    null,
+    "e4 d5 exd5",
+  ],
+  [
+    "Beginner",
+    "Develop with purpose",
+    "Knights jump in an L. Attack e5 with the king knight. Bishops travel diagonally. Aim the light bishop at f7, the pawn protected only by the king. Castle short by moving the king two squares toward its rook. Neither may have moved and the king cannot cross check.",
+    null,
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O",
+  ],
+  [
+    "Beginner",
+    "Meet a mating threat",
+    "Play Black. A queen moves on ranks, files and diagonals. White threatens mate on f7 with queen and bishop. Here the queen on h5 attacks f7 along a diagonal. Block it with the knight from g8. Count the attackers before chasing the queen.",
+    "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 4 3",
+    "Nf6",
+  ],
+  [
+    "Beginner",
+    "Box in the king",
+    "Checkmate means the king is attacked with no legal escape. Your king protects g7. Place the queen there. Avoid a quiet move that takes away every escape without check, which would be stalemate.",
+    "7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",
+    "Qg7#",
+  ],
+  [
+    "Beginner",
+    "Rook and king",
+    "Rooks move horizontally or vertically. Your king controls all three escape squares on rank seven. Deliver check along rank eight.",
+    "4k3/8/4K3/8/8/8/8/R7 w - - 0 1",
+    "Ra8#",
+  ],
+  [
+    "Beginner",
+    "Promote with check",
+    "Pawns on the last rank become a queen, rook, bishop or knight. Promote to a queen here to give check along the rank.",
+    "7k/P7/1K6/8/8/8/8/8 w - - 0 1",
+    "a8=Q+",
+  ],
+  [
+    "Intermediate",
+    "Take the opposition",
+    "Place your king on e5, two ranks from the other king. With one square between you, Black must yield ground. When the king steps left, outflank it to the right.",
+    "8/4k3/8/8/4K3/4P3/8/8 w - - 0 1",
+    "Ke5 Kd7 Kf6",
+  ],
+  [
+    "Intermediate",
+    "Légal’s trap",
+    "Black has pinned the knight to your queen. Test the apparent pin by taking e5. If Black grabs the queen, check on f7 and bring the second knight to d5 for mate. Black could instead decline the bait by taking the knight on e5.",
+    "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
+    "Nxe5 Bxd1 Bxf7+ Ke7 Nd5#",
+  ],
+  [
+    "Intermediate",
+    "Create counterplay",
+    "As Black in the Sicilian, trade the flank pawn for White’s central d-pawn. Develop with tempo against e4, then prepare a queenside expansion with a6.",
+    "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "cxd4 Nxd4 Nf6 Nc3 a6",
+  ],
+  [
+    "Advanced",
+    "Cut off the king",
+    "Cut off the king on the g-file with Rg1+, then advance the a-pawn. After the king steps away from the back rank, promote. Compare the defensive choices in the arena.",
+    "6k1/8/P7/1K6/8/8/7r/R7 w - - 0 1",
+    "Rg1+ Kh8 a7 Kh7 a8=Q",
+  ],
+  [
+    "Advanced",
+    "Avoid stalemate",
+    "A queen on c8 covers a6 and b7, while your king covers b6 and b8. Black on a7 would have no legal move. Underpromote to a rook to leave a6 free, then mate on the file.",
+    "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+    "c8=R Ka6 Ra8#",
+  ],
+  [
+    "Advanced",
+    "Calculate a forcing finish",
+    "White can sacrifice the queen on g8. The rook must recapture. A knight on f7 then attacks the king through its own shield of pieces.",
+    "5r1k/6pp/7N/3Q4/8/8/8/K7 w - - 0 1",
+    "Qg8+ Rxg8 Nf7#",
+  ],
+];
+courses.push(
+  [
+    "Beginner",
+    "Escape check",
+    "A king moves one square and cannot enter check. When attacked, capture the attacker, block the attack or move the king. Here capture the undefended rook with your king.",
+    "7k/8/8/8/8/8/4r3/4K3 w - - 0 1",
+    "Kxe2",
+  ],
+  [
+    "Beginner",
+    "En passant",
+    "A pawn that moves two squares can be captured as if it had moved one. The capture must be immediate. Black has just played d7 to d5. Capture on d6 with the e-pawn.",
+    "7k/8/8/3pP3/8/8/8/K7 w - d6 0 2",
+    "exd6",
+  ],
+  [
+    "Intermediate",
+    "A pawn race",
+    "Count moves before chasing a distant pawn. Both sides can promote in two moves, but the white queen arrives with check. Push the b-pawn all the way.",
+    "7k/8/1P6/8/8/6p1/8/K7 w - - 0 1",
+    "b7 g2 b8=Q+",
+  ],
+  [
+    "Intermediate",
+    "The square of the pawn",
+    "Can the black king catch the runner? Move diagonally toward the promotion square, keeping pace with the pawn. Finish by capturing the pawn before it promotes.",
+    "8/8/8/4k3/P7/8/8/7K b - - 0 1",
+    "Kd5 a5 Kc6 a6 Kb6 a7 Kxa7",
+  ],
+  [
+    "Advanced",
+    "Philidor defense",
+    "Defend with Black. Keep your rook on the sixth rank to bar the king. Once the pawn advances, switch to rear checks. Slide from a6 to b6, drop to b1 when the pawn reaches e6, then check along the f-file.",
+    "4k3/8/r7/4PK2/8/8/7R/8 b - - 0 1",
+    "Rb6 e6 Rb1 Kf6 Rf1+",
+  ],
+  [
+    "Advanced",
+    "Break a blockade",
+    "White has a space advantage with three pawns against three. Sacrifice the middle pawn, then divert Black’s remaining central defender with the c-pawn. Race the a-pawn through.",
+    "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+    "b6 axb6 c6 bxc6 a6",
+  ],
+);
+const tiers = ["Beginner", "Intermediate", "Advanced"];
+courses.sort((a, b) => tiers.indexOf(a[0]) - tiers.indexOf(b[0]));
