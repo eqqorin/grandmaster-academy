@@ -318,31 +318,48 @@ body[data-ui="light"] main .hero small {
 #warmStatus { font-size:.9rem; font-weight:600; }
 
 
-/* v1.0 visual foundation: preserve existing board and interaction styles. */
-body:not([data-ui="light"]) { background:#101318; color:#edf0f5; }
-body:not([data-ui="light"]) .panel { background:#1a1e26; border-color:#303641; box-shadow:none; }
-body:not([data-ui="light"]) #nav { background:transparent; }
-header { border-bottom:1px solid #8883; }
-main { max-width:1200px; }
-#nav { gap:6px; margin-bottom:20px; padding-block:12px; }
-#nav button { border-radius:8px; font-weight:600; }
-body:not([data-ui="light"]) #nav button.active { background:#30291e; color:#f0cd87; border-color:#665536; }
-main .hero { background:linear-gradient(120deg,#1c2029,#25231f); border-radius:16px; padding:clamp(24px,4vw,52px); }
-main .hero h2 { font:650 clamp(30px,4vw,52px)/1.12 system-ui,sans-serif !important; letter-spacing:-.04em; }
-main .hero p { color:#d0d4dc; }
-main .hero:after { opacity:.45; }
-body[data-ui="light"] main .hero { background:#f0e9da; }
-body[data-ui="light"] main .hero p,body[data-ui="light"] main .hero h2,body[data-ui="light"] main .hero small { color:#30291e; }
-.panel { border-radius:12px; }
-.stat strong { font-variant-numeric:tabular-nums; }
-.lesson { transition:border-color .15s,background-color .15s; }
-button:not(.sq):focus-visible { outline:2px solid #d8b675; outline-offset:3px; }
+
+/* Academy interface: neutral surfaces, emerald actions, responsive navigation. */
+body { --ui-bg:#101714; --ui-panel:#19231e; --ui-line:#34443a; --ui-text:#edf4ef; --ui-muted:#a9bcb0; --ui-accent:#83d5a3; --ui-action:#a3e5b9; --ui-ink:#10291b; background:var(--ui-bg); color:var(--ui-text); }
+body[data-ui="light"] { --ui-bg:#f3f6f3; --ui-panel:#fff; --ui-line:#d5dfd7; --ui-text:#203329; --ui-muted:#52675a; --ui-accent:#246b44; --ui-action:#246b44; --ui-ink:#fff; background:var(--ui-bg); color:var(--ui-text); }
+body header,body[data-ui="light"] header { background:transparent; border-color:var(--ui-line); padding:20px 24px; }
+body header h1,body[data-ui="light"] header h1 { color:var(--ui-text); font-size:20px; letter-spacing:-.035em; margin-bottom:3px; }
+body small,body .muted,body[data-ui="light"] small,body[data-ui="light"] .muted { color:var(--ui-muted); }
+body main { max-width:1200px; padding:24px; }
+body .panel,body[data-ui="light"] .panel { background:var(--ui-panel); color:var(--ui-text); border:1px solid var(--ui-line); border-radius:14px; box-shadow:none; padding:20px; }
+body h2 { font-size:clamp(24px,3vw,34px); line-height:1.2; letter-spacing:-.035em; }
+body h3 { font-size:18px; letter-spacing:-.02em; }
+body #nav,body[data-ui="light"] #nav { background:transparent; gap:5px; padding:0 0 14px; margin-bottom:22px; border-bottom:1px solid var(--ui-line); }
+body button:not(.sq),body select,body input,body textarea,body[data-ui="light"] button:not(.sq),body[data-ui="light"] select,body[data-ui="light"] input,body[data-ui="light"] textarea { background:var(--ui-panel); color:var(--ui-text); border-color:var(--ui-line); border-radius:9px; }
+body #nav button { flex:0 0 auto; font-size:13px; border-color:transparent; padding:8px 12px; }
+body #nav button.active,body[data-ui="light"] #nav button.active { background:var(--ui-action)!important; color:var(--ui-ink); border-color:transparent; }
+body button.primary,body[data-ui="light"] button.primary { background:var(--ui-action); color:var(--ui-ink); border-color:transparent; font-weight:700; }
+body button:not(.sq):not(:disabled):hover { border-color:var(--ui-accent); }
+body .lesson b,body .stat strong,body[data-ui="light"] .lesson b,body[data-ui="light"] .stat strong { color:var(--ui-accent); }
+body .progress { background:var(--ui-line); } body .progress i { background:var(--ui-accent); }
+body main .hero,body[data-ui="light"] main .hero { background:var(--ui-panel); border:1px solid var(--ui-line); border-radius:16px; padding:clamp(24px,4vw,48px); color:var(--ui-text); }
+body main .hero h2,body[data-ui="light"] main .hero h2 { font:700 clamp(32px,4.5vw,56px)/1.08 system-ui,sans-serif!important; color:var(--ui-text); letter-spacing:-.045em; }
+body main .hero p,body[data-ui="light"] main .hero p { color:var(--ui-muted); }
+body main .hero small,body[data-ui="light"] main .hero small { color:var(--ui-accent); }
+body main .hero:after { opacity:.22; pointer-events:none; }
+body .library { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px; }
+body .lesson { padding:18px; min-height:100px; }
+body .stats { gap:10px; } body .stat strong { font-size:clamp(22px,3vw,30px); }
+body .matchHeader h2 { font:700 30px/1.2 system-ui,sans-serif; }
+body .matchStart { border-top:3px solid var(--ui-accent); }
+body a { color:var(--ui-accent); }
+body footer { color:var(--ui-muted); border-color:var(--ui-line); }
+body button:not(.sq):focus-visible { outline:2px solid var(--ui-accent); outline-offset:3px; }
 @media(max-width:720px) {
- header { flex-wrap:nowrap; align-items:center; }
- header h1 { font-size:clamp(12px,3.7vw,17px); letter-spacing:.045em; }
- main .hero:after { opacity:.12; }
- main .hero p { max-width:100%; }
- .mobile-menu { margin-bottom:18px; }
- .panel { padding:16px; }
+ body header,body[data-ui="light"] header { padding:16px; flex-wrap:wrap; gap:4px 12px; }
+ body header h1 { font-size:18px; }
+ body main { padding:14px; }
+ body #nav { display:none; }
+ body .mobile-menu { margin-bottom:18px; gap:6px; }
+ body .mobile-menu select { min-height:48px; font-weight:600; }
+ body .panel,body[data-ui="light"] .panel { padding:14px; }
+ body main .hero:after { opacity:.08; }
+ body main .hero p { max-width:100%; }
+ body .layout { gap:12px; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
