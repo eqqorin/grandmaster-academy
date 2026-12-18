@@ -229,6 +229,18 @@ function progress() {
     bosses.append(button);
   }
   box.append(bosses);
+  const hall=node("article","");
+  hall.className="panel";
+  hall.append(node("h3","Achievement Collection"),node("p","Earn permanent milestones through training. No purchases required."));
+  const cleanCount=Object.keys(state.wins).length;
+  const courseCount=courses.filter((_,i)=>state.wins["unit"+i]).length;
+  const recovered=pool.filter(([id])=>state.tries[id]?.errors && state.wins[id]).length;
+  const achievements=[["First Steps",cleanCount,1],["Tactical Journey",cleanCount,25],["Century Club",cleanCount,100],["Dedicated Scholar",courseCount,5],["Comeback Artist",recovered,5],["Rising Legend",xp(),1000]];
+  for(const [name,value,target] of achievements){
+    const entry=node("p",(value>=target?"◆ Unlocked · ":"◇ Locked · ")+name+" · "+Math.min(value,target)+" / "+target);
+    hall.append(entry);
+  }
+  box.append(hall);
   box.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
