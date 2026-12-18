@@ -302,15 +302,28 @@ function dashboard() {
         "",
       )}</div><div class="panel"><h3>Daily mission</h3><p>Complete five recall drills. Repeat difficult lines before adding new ones.</p><div class="progress"><i style="width:${Math.min(100, daily * 20)}%"></i></div><button data-go="review">Open review queue</button></div><div class="panel"><h3>Choose a focus</h3><div class="library"><button class="lesson" data-go="catalog"><b>Prepare an opening</b>Explore 500 ECO codes and rehearse both colors.</button><button class="lesson" data-go="lab"><b>Sharpen your tactics</b>Work through 1,395 puzzles at your pace.</button><button class="lesson" data-go="gameReview"><b>Review a game</b>Compare your moves with local Stockfish analysis.</button></div><small>${storageOK ? "Progress is stored in this browser." : "Browser storage is unavailable; progress will not persist."}</small></div>`;
 }
+// Editorial recommendations: teaching value, not a statistical win-rate ranking.
+const recommendedOpenings = [
+  [0, "White · Start here", "Learn development, central control and king safety."],
+  [15, "White · Beginner", "Build a repeatable setup with clear plans."],
+  [12, "White · Next step", "Learn central pawn tension and positional play."],
+  [8, "Black vs 1.e4 · Beginner", "Practice solid development and pawn structure."],
+  [13, "Black vs 1.d4 · Beginner", "Learn a reliable central defense."],
+  [1, "White · Intermediate", "Explore long-term pressure and strategic plans."],
+  [5, "Black vs 1.e4 · Intermediate", "Learn active counterplay in asymmetric positions."],
+  [17, "Black vs 1.d4 · Advanced", "Study piece activity and flexible pawn structures."]
+];
 function library() {
-  let q = $("search").value.toLowerCase();
-  $("cards").innerHTML = lessons
-    .filter((x) => (x.name + " " + x.eco).toLowerCase().includes(q))
-    .map(
-      (x) =>
-        `<button class="lesson" data-lesson="${x.id}"><small>${x.eco} · ${saved[x.id]?.level ? "Recall level " + Number(saved[x.id].level) : "New"}</small><b>${x.name}</b>${x.desc}</button>`,
-    )
-    .join("");
+  const q = $("search").value.trim().toLowerCase();
+  const matches = lessons.filter(x => (x.name + " " + x.eco).toLowerCase().includes(q));
+  const card = (x, recommendation) =>
+    `<button class="lesson" data-lesson="${x.id}"><small>${x.eco} · ${saved[x.id]?.level ? "Recall level " + Number(saved[x.id].level) : "New"}</small><b>${x.name}</b>${recommendation ? '<small style="display:block;color:inherit;margin-bottom:6px">' + recommendation[1] + '</small>' + recommendation[2] : x.desc}</button>`;
+  const featured = recommendedOpenings.filter(r => matches.some(x => x.id === r[0]));
+  const remaining = matches.filter(x => !featured.some(r => r[0] === x.id));
+  $("cards").style.display = "block";
+  $("cards").innerHTML = (featured.length ? '<div class="panel"><h3>Recommended openings</h3><p class="muted">Curated for learning value, not guaranteed wins. Start with one White opening and a defense against each of 1.e4 and 1.d4.</p><div class="library">' + featured.map(r => card(lessons[r[0]],r)).join("") + '</div></div>' : "") +
+    (remaining.length ? '<h3>Explore more openings</h3><div class="library">' + remaining.map(x => card(x)).join("") + '</div>' : "") +
+    (!matches.length ? '<p>No matching openings.</p>' : "");
 }
 $("search").oninput = library;
 function reviews() {
