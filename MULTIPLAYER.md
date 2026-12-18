@@ -1,12 +1,16 @@
-# Online multiplayer · 1.1 development build
+# Guest multiplayer release
 
-This branch extends the 1.0 training site. The existing 1.0 ZIP is a historical release. The 1.1 development function requires a separate server-side access key. Opening this branch on an ordinary static server will load the training UI but cannot start a network match.
+The public site supports invitation-only guest games. Email accounts, queues and ratings remain disabled. Apply migrations 001 through 004 in order. Deploy academy-guest with its shared rules.js and gateway JWT verification off. The function verifies guest keys and restricts commands and browser origins. Keep the service credential in Supabase. The development instructions below describe the separate release/v1.1 build.
 
 ## Using Play online
 
 Select **Play online** from the dashboard or navigation menu. Choose a time control and **Challenge a friend**. Share the invitation privately. A second player opens the link in a different browser profile or device and selects **Join game**. The link grants the open seat to the first person who accepts. Both players see colors and clocks once paired. Return to Play online on the same device to recover a guest game. Two tabs in one browser profile share guest identity. Do not clear site data during a game.
 
-Guests can play private games. For public matchmaking, sign in under Account with a verified email and password or a configured email code. Choose a unique public username beginning with a letter and containing 3–20 letters, numbers or underscores. Choose Casual match or Rated match. The queue searches for the same mode and clock, starting within 200 points and widening by five points per waiting second. The queue expires after two minutes. Private invitations expire after 30 minutes. Return to the lobby or reconnect to see a rematch request. Rematches are casual and reverse colors.
+Private invitations expire after 30 minutes. If a rematch invitation arrives after returning to the lobby, select Reconnect.
+
+## Development only (release/v1.1)
+
+For public matchmaking, sign in under Account with a verified email and password or a configured email code. Choose a unique public username beginning with a letter and containing 3–20 letters, numbers or underscores. Choose Casual match or Rated match. The queue searches for the same mode and clock, starting within 200 points and widening by five points per waiting second. The queue expires after two minutes. Private invitations expire after 30 minutes. Return to the lobby or reconnect to see a rematch request. Rematches are casual and reverse colors.
 
 The clocks are 1+0, 3+2, 5+0, 10+0, 15+10 and 30+0. The second number adds seconds after each move. Clocks continue through disconnects. The server checks expiry on the next read or action. Displayed time uses a local countdown with a round-trip estimate. Automatic draws apply to stalemate, insufficient material, threefold repetition, fifty moves and the 600-ply safety limit. A timeout loses regardless of mating material. These are academy rules. Use the draw controls or resign to end a game by consent or concession. Recent games retains access to the last 20 results. Choose Review game after play for Stockfish analysis or Save PGN for a file.
 

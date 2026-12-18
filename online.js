@@ -1,11 +1,7 @@
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js";
-import { project, publishable } from "./config.js";
-
-const endpoint =
-  location.hostname === "127.0.0.1" && location.pathname === "/development/"
-    ? "/api/match"
-    : project + "/functions/v1/academy-play-dev";
+import { project, publishable } from "./config.js?v=guest1";
+const signedIn = () => false;
+const endpoint = project + "/functions/v1/academy-guest";
 const el = (id) => document.getElementById(id);
 const status = (text) => (el("netState").textContent = text);
 const sideName = (s) => (s === "w" ? "White" : "Black");
@@ -52,9 +48,8 @@ function button(parent, text, fn) {
   return b;
 }
 async function request(op, args = {}) {
-  const token = await access(),
-    headers = { apikey: publishable, "Content-Type": "application/json" };
-  if (token) headers.Authorization = "Bearer " + token;
+  const headers = { apikey: publishable, "Content-Type": "application/json" };
+
   const controller = new AbortController(),
     timer = setTimeout(() => controller.abort(), 14000);
   try {
@@ -67,7 +62,7 @@ async function request(op, args = {}) {
       body: JSON.stringify({
         op,
         ...args,
-        ...(!token ? { guest: guestKey() } : {}),
+        guest: guestKey(),
       }),
     });
     const data = await result.json();
@@ -221,7 +216,7 @@ function showLobby(data) {
     " losses";
   el("setHandle").hidden = !signedIn();
   el("handle").value = name || "";
-  el("loginOnline").hidden = signedIn();
+  el("loginOnline").hidden = true;
   el("rated").disabled = el("casual").disabled = !name;
   el("leaders").replaceChildren();
   for (const row of data.leaders) {
@@ -344,7 +339,7 @@ function showGame(next, latency) {
     if (game.kind === "friend") {
       el("sharing").hidden = false;
       el("shareUrl").value =
-        location.origin + location.pathname + "#play=" + game.id;
+        location.origin + location.pathname + "?play=guest#play=" + game.id;
     }
     if (game.invited) button(actions, "Accept rematch", () => act("join"));
     button(actions, "Cancel", () => act("cancel"));
@@ -536,7 +531,7 @@ function invitation() {
     el("roomCode").value = idFrom(location.hash);
     history.replaceState(null, "", location.pathname + location.search);
     page("online");
-  }
+  } else if (location.search === "?play=guest" && !location.hash) page("online");
 }
 window.addEventListener("hashchange", invitation);
 invitation();

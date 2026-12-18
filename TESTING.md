@@ -36,3 +36,7 @@ Ran tests/simulation.py on Chromium and WebKit at 390 CSS pixels. Both passed th
 - Checked hosted SQL privileges. Anonymous and authenticated roles cannot execute the game mutation RPC. Supabase security advisors returned no findings after hardening. This does not establish abuse resistance, capacity, timing precision or absence of security defects.
 
 Use the dependencies from the preceding reproduction section. From the repo root run `node tests/multiplayer.mjs` and `python3 tests/ranked.py`. The optional `python3 tests/online.py` requires DEVELOPMENT_KEY and creates casual guest records in the protected project. Use a disposable browser environment. Tests do not grant release approval.
+
+## Guest launch
+
+Passed node tests/limits.mjs and tests/multiplayer.mjs. Hosted guest endpoint rejected a missing key (401) and queue access (403). Supabase security advisor returned no lints. LOCAL_GUEST=1 python3 tests/guest.py passed with isolated 390px Chromium contexts and live backend after synchronizing the rematch test on server confirmation. Reconnect refreshes a lobby opened before a rematch request. Real iPhone Safari and load testing remain outstanding.

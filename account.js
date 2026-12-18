@@ -1,4 +1,5 @@
-import { project, publishable } from "./config.js";
+// Cloud accounts remain disabled for guest launch.
+const project = "", publishable = "";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
 const keys = [
