@@ -223,6 +223,18 @@ function showLobby(data) {
   el("rated").disabled = !name;
   el("casual").disabled = signedIn() && !name;
   el("period").value = data.period || "all";
+  let community=document.getElementById("communityCounts");
+  if(!community){
+    community=document.createElement("p");
+    community.id="communityCounts";
+    community.setAttribute("aria-live","polite");
+    el("leaders").before(community);
+  }
+  community.textContent="Loading community statistics…";
+  request("community").then(c=>{
+    if(!["profiles","completed","unfinished"].every(k=>Number.isSafeInteger(c[k])&&c[k]>=0)) throw Error("Invalid counts");
+    community.textContent=c.profiles+" player profiles · "+c.completed+" completed games · "+c.unfinished+" unfinished paired matches";
+  }).catch(()=>{community.textContent="Community statistics temporarily unavailable.";});
   el("leaders").replaceChildren();
   for (const row of data.leaders) {
     const li = document.createElement("li");
