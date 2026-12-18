@@ -42,14 +42,20 @@
       "On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On Android or desktop, use your browser install or shortcut menu if available. Load once online to cache training tools for offline use.",
     );
   tools.append(theme, install);
-  nav.after(tools);
+  document.getElementById('settings').append(tools);
   const toggle=document.createElement("button");
-  toggle.className="royal-menu-toggle";toggle.type="button";toggle.setAttribute("aria-controls","nav");toggle.setAttribute("aria-expanded","false");toggle.textContent="♜  Academy menu";
+  toggle.className="royal-menu-toggle";toggle.type="button";toggle.setAttribute("aria-controls","nav");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰  Academy menu";
   nav.before(toggle);
   const close=()=>{nav.classList.remove("royal-open");toggle.setAttribute("aria-expanded","false");};
   toggle.onclick=()=>{const open=nav.classList.toggle("royal-open");toggle.setAttribute("aria-expanded",String(open));};
   const icons={home:"♛",hall:"♔",online:"♞",library:"♗",train:"♟",review:"↻",arena:"♜",tactics:"✦",course:"◇",catalog:"▤",settings:"⚙",coach:"♙",gameReview:"◎",paths:"▣",lab:"✧",book:"▥",progress:"★",account:"◉"};
   for(const b of nav.querySelectorAll("button[data-page]")){const icon=document.createElement("span");icon.className="royal-nav-icon";icon.setAttribute("aria-hidden","true");icon.textContent=icons[b.dataset.page]||"◇";b.prepend(icon);b.addEventListener("click",close);}
+  const bottom=document.createElement("nav");bottom.className="royal-bottom";bottom.setAttribute("aria-label","Quick navigation");
+  const destinations=[["home","Home","♛"],["online","Play","♞"],["paths","Learn","♜"],["hall","Rank","♔"],["account","Profile","♙"]];
+  for(const [page,label,glyph] of destinations){const b=document.createElement("button");b.type="button";b.dataset.destination=page;const mark=document.createElement("span");mark.className="royal-bottom-icon";mark.setAttribute("aria-hidden","true");mark.textContent=glyph;b.append(mark,document.createTextNode(label));b.onclick=()=>nav.querySelector('[data-page="'+page+'"]').click();bottom.append(b);}
+  document.body.append(bottom);
+  const sync=()=>{for(const b of bottom.querySelectorAll("button")){const active=nav.querySelector(".active")?.dataset.page===b.dataset.destination;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}};
+  new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});sync();
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
   const score=document.createElement("div");score.className="royal-score panel";score.innerHTML='<div><small>ACADEMY EXPERIENCE</small><strong id="royalXP">—</strong></div><div><small>TRAINING RANK</small><strong id="royalRank">—</strong></div><progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress><small id="royalLevel"></small>';
   document.getElementById("legacyHero").after(score);
