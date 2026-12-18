@@ -1,5 +1,5 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "17";
+const cacheName = prefix + "18";
 const files = [
   "./",
   "./?play=guest",
