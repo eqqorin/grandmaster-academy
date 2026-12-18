@@ -1,10 +1,10 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "8";
+const cacheName = prefix + "9";
 const files = [
   "./",
   "./?play=guest",
   "index.html",
-  "academy.css?v=warm1",
+  "academy.css?v=legacy3",
   "app.webmanifest",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
@@ -20,7 +20,7 @@ const files = [
           "openings",
           "review",
         ].includes(x)
-          ? "?v=warm1"
+          ? (["online","openings"].includes(x) ? "?v=legacy3" : "?v=warm1")
           : ""),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
@@ -37,7 +37,7 @@ self.addEventListener("install", (event) =>
       .then((cache) =>
         cache.addAll(
           [...urls].map((url) => new Request(url, { cache: "reload" })),
-        ),
+        ).then(() => self.skipWaiting()),
       ),
   ),
 );
