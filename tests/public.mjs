@@ -73,6 +73,17 @@ async function play(token, op, args = {}, status = 200, site = origin) {
 }
 try {
   await play(null, "queue", {}, 403);
+  await play(null, "queue", { rated: true }, 403);
+  const casual = { seconds: 180, inc: 2, rated: false };
+  const waiting = await play(null, "queue", casual);
+  const paired = await play(null, "queue", {
+    ...casual,
+    guest: "a".repeat(64),
+  });
+  assert.equal(paired.id, waiting.id);
+  assert.equal(paired.rated, false);
+  assert.equal(paired.waiting, false);
+  await play(null, "resign", { id: paired.id, version: paired.version });
   await play("pending", "queue", {}, 403);
   await play("invalid", "lobby", {}, 401);
   await play(

@@ -46,3 +46,7 @@ Passed node tests/limits.mjs and tests/multiplayer.mjs. Hosted guest endpoint re
 Passed node tests/public.mjs, multiplayer.mjs, policies.mjs and limits.mjs under tests/ with Node 24. The public handler test substitutes Auth and uses PGlite for database calls. Verified casual and rated pairing, guest standings, origin checks, invalid sessions and unverified account rejection.
 
 Passed python3 tests/ranked.py in Chromium and WEBKIT=1 python3 tests/ranked.py in WebKit 26.5 with iPhone 13 emulation. Simulated signup, login and password change responses. Real local database rules. WebKit tapped e2 and e4 and both clients received the move. No actual iOS device, external email delivery, hosted academy-public function or load test. See PUBLIC-PLAY.md.
+
+## Casual matchmaking launch
+
+Guest casual queue enabled. Hosted academy-public rejected unauthenticated rated queue requests. CASUAL=1 LOCAL_GUEST=1 python3 tests/guest.py passed with two independent Chromium clients against the hosted backend, including automatic pairing, reconnect, mate, rematch, draw and review. Local public handler, multiplayer database and ranked Chromium tests passed. Registration controls are hidden pending SMTP.

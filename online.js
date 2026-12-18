@@ -208,7 +208,7 @@ function showLobby(data) {
       ? name + " · " + rating + " Elo"
       : signedIn()
         ? "Choose your player name"
-        : "Guest · Private games only") +
+        : "Guest · Unrated") +
     " · " +
     stats.wins +
     " wins · " +
@@ -219,7 +219,8 @@ function showLobby(data) {
   el("setHandle").hidden = !signedIn();
   el("handle").value = name || "";
   el("loginOnline").hidden = signedIn();
-  el("rated").disabled = el("casual").disabled = !name;
+  el("rated").disabled = !name;
+  el("casual").disabled = signedIn() && !name;
   el("period").value = data.period || "all";
   el("leaders").replaceChildren();
   for (const row of data.leaders) {
@@ -333,7 +334,9 @@ function showGame(next, latency) {
   } else if (game.waiting) {
     el("gameStatus").textContent =
       game.kind === "queue"
-        ? "Finding a similar rating…"
+        ? game.rated
+          ? "Finding a similar rating…"
+          : "Searching for a player on this clock… Up to 2 minutes."
         : game.kind === "friend"
           ? "Send your friend this link"
           : game.invited

@@ -18,6 +18,9 @@ export async function start() {
   await db.exec(
     readFileSync("supabase/migrations/202610010003_fair_play.sql", "utf8"),
   );
+  await db.exec(
+    readFileSync("supabase/migrations/202610010005_casual_queue.sql", "utf8"),
+  );
   return db;
 }
 export const call =

@@ -612,7 +612,7 @@
         <div>
           <article class="panel matchStart">
             <h3>Find a game</h3>
-            <p id="identity">Guest · Private games only</p>
+            <p id="identity">Guest · Unrated</p>
             <div class="controls" id="setHandle" hidden>
               <label
                 >Public username · visible in games and standings
@@ -623,7 +623,7 @@
               ><button id="saveHandle">Save name</button>
             </div>
             <button id="loginOnline" data-go="account">
-              Sign in for matchmaking
+              Sign in for rated play
             </button>
             <label class="timeLabel"
               >Time per player
@@ -642,7 +642,7 @@
               ><button id="rated" disabled>Rated match</button>
             </div>
             <p class="muted">
-              For automatic pairing, sign in, save a username and choose Casual match or Rated match. Both players need the same clock and mode. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
+              Choose Casual match to play another person without an account. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
               without engines or outside help.
             </p>
             <div class="controls">
@@ -1240,21 +1240,24 @@
         ><button id="exportData">Download my data</button>
         <p id="cloudInfo" role="status"></p>
         <div id="cloud" hidden>
+          <p id="registrationNotice" hidden>New registrations and email codes are paused until email delivery is verified. Existing players can sign in with a password. Guests can play casual matches.</p>
+          <div id="emailOptions">
           <p>
             Challenge a friend with a private link. No account needed.
             Use an email code or sign up with a password and confirm your email.
             Forgot your password? Sign in with an email code and choose a new password below. After refreshing, sign in again to resume your game.
           </p>
+          </div>
           <label
             >Email <input type="email" id="email" autocomplete="email" /></label
-          ><button id="sendCode">Email code</button
+          ><span id="codeOptions"><button id="sendCode">Email code</button
           ><label
             >Code
             <input
               id="code"
               autocomplete="one-time-code"
               inputmode="numeric" /></label
-          ><button id="signIn">Verify</button>
+          ><button id="signIn">Verify</button></span>
           <div class="controls">
             <label
               >Password

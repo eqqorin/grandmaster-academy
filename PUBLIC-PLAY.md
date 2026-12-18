@@ -1,13 +1,15 @@
-# Public play candidate
+# Public play
 
-This branch is for staging. The deployed site uses academy-guest. Keep that endpoint running for existing clients. The original guest keys remain compatible. The candidate uses academy-public for guests and verified users. Any visitor can view the top 25 rated players. Only confirmed accounts with a username can queue. No bots fill an empty queue.
+Guest users can join the unrated queue or play by private invitation. Automatic matching pairs two people on the same clock. There is no bot fallback. The public leaderboard displays up to 25 rated players. Verified accounts with a username are required for rated games. The academy-public function keeps existing guest keys compatible. Leave academy-guest running for earlier clients.
+
+The website hides email registration and codes via registrationEnabled in config.js. This UI flag does not change Supabase Auth settings. Keep it off until delivery and recovery work with an external mailbox. When enabling it, update versioned imports and the service worker cache.
 
 ## Authentication setup
 
 1. In Supabase Authentication → URL Configuration set Site URL to https://eqqorin.github.io/grandmaster-academy/ and allow only trusted redirect destinations. Enable email and password and require confirmation.
 2. In Authentication → Emails → SMTP Settings enable a verified free sender. Enter its sender address, sender name, SMTP host, port, username and password in the dashboard only. Verify the sender domain with the provider. Keep rate limits within the free allowance. Do not publish credentials. See https://supabase.com/docs/guides/auth/auth-smtp .
 3. In Email Templates use a confirmation link ({{ .ConfirmationURL }}) and a numeric code ({{ .Token }}) for Confirm signup. Use {{ .Token }} in Magic Link. Test both from an address outside the organization. Confirm sign-in with the code and change the password under Account. Sign out and verify the new password.
-4. Confirm schema.sql and migrations 001–004 are installed. Do not repeat them on the existing project. From a linked Supabase CLI checkout, deploy only after release approval with `supabase functions deploy academy-public --no-verify-jwt`. The handler validates supplied tokens via Auth and independently enforces guest access. Keep the service role in Supabase. Do not deploy academy-play-dev as a replacement.
+4. Confirm schema.sql and migrations 001–005 are installed. Do not repeat them on the existing project. From a linked Supabase CLI checkout, deploy only after release approval with `supabase functions deploy academy-public --no-verify-jwt`. The handler validates supplied tokens via Auth and independently enforces guest access. Keep the service role in Supabase. Do not deploy academy-play-dev as a replacement.
 5. Before publication, test the function and live Auth with isolated test users on a staging origin. Set the exact allowed origin in the handler for that environment. Check quotas, account deletion, abuse monitoring and concurrent games. Copy the changed static files only after approval. Roll back the website by reverting the publishing commit and restoring the guest service worker with a fresh cache version. Preserve the database.
 
 ## Physical iPhone Safari acceptance

@@ -1,4 +1,8 @@
-import { project, publishable } from "./config.js?v=public1";
+import {
+  project,
+  publishable,
+  registrationEnabled,
+} from "./config.js?v=public1";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
 const keys = [
@@ -260,6 +264,9 @@ if (
   publishable.startsWith("sb_publishable_")
 ) {
   el("cloud").hidden = false;
+  el("registrationNotice").hidden = registrationEnabled;
+  for (const id of ["emailOptions", "codeOptions", "registerPlayer"])
+    el(id).hidden = !registrationEnabled;
   action("sendCode", async () => {
     await api("/auth/v1/otp", {
       email: el("email").value.trim(),

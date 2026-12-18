@@ -85,7 +85,10 @@ Deno.serve(async (req) => {
         return reply({ error: "Verify your email" }, 403);
       actor = "u:" + user.id;
     } else {
-      if (["profile", "queue"].includes(input.op))
+      if (
+        input.op === "profile" ||
+        (input.op === "queue" && input.rated !== false)
+      )
         return reply({ error: "Sign in to match" }, 403);
       if (
         typeof input.guest !== "string" ||

@@ -40,12 +40,19 @@ with sync_playwright() as p:
         )
 
     ready(a)
-    a.click("#invite")
-    a.wait_for_selector("#shareUrl")
-    link = a.input_value("#shareUrl")
-    c.goto(link)
-    ready(c)
-    c.click("#join")
+    if os.getenv("CASUAL"):
+        c.goto(url+"?play=guest")
+        ready(c)
+        for player in (a,c):
+            player.select_option("#pace","1800+0")
+            player.click("#casual")
+    else:
+        a.click("#invite")
+        a.wait_for_selector("#shareUrl")
+        link = a.input_value("#shareUrl")
+        c.goto(link)
+        ready(c)
+        c.click("#join")
     for x in [c, a]:
         x.wait_for_selector('button:text-is("Resign")')
         assert x.evaluate("document.documentElement.scrollWidth") <= 390

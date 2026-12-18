@@ -73,6 +73,7 @@ with sync_playwright() as p:
         a.route("https://*.supabase.co/**", route)
         a.route_web_socket("wss://**", lambda ws: ws.close())
         a.set_default_timeout(12000)
+        a.route("**/config.js*", lambda r: r.fulfill(content_type="text/javascript", body=open("config.js").read().replace("registrationEnabled = false", "registrationEnabled = true")))
         a.goto(url)
         a.select_option("#navChoice", "account")
         a.fill("#email", str(n) + "@example.invalid")

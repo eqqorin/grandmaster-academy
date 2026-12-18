@@ -20,7 +20,10 @@ export async function command(Chess, rpc, actor, input) {
     ].includes(op)
   )
     throw Error("Unknown action");
-  if (["profile", "queue"].includes(op) && actor.startsWith("g:"))
+  if (
+    (op === "profile" || (op === "queue" && rated !== false)) &&
+    actor.startsWith("g:")
+  )
     throw Error("Sign in to match");
   const args = {};
   if (op === "profile") args.name = String(name || "").trim();
