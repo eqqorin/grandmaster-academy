@@ -193,6 +193,15 @@ function progress() {
     dna.append(bar,node("p",score+"% clean solves · "+total+" completed exercises"));
   }
   box.append(dna);
+  const resurrection = node("article","");
+  resurrection.className = "panel";
+  const unresolved = pool.filter(([id]) => state.tries[id]?.errors && !state.wins[id]).length;
+  resurrection.append(node("h3","Mistake Resurrection"),node("p",unresolved+" unresolved training puzzles. Turn previous errors into clean solves."));
+  const retry = node("button","Challenge your mistakes",()=>{next(true);page("lab");});
+  retry.className="primary";
+  retry.disabled=unresolved===0;
+  resurrection.append(retry);
+  box.append(resurrection);
   box.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
