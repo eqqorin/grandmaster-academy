@@ -234,6 +234,13 @@ function showLobby(data) {
       row.points +
       " pts / " +
       row.played;
+    const rank = el("leaders").children.length + 1;
+    if (rank <= 10) {
+      const title = document.createElement("strong");
+      title.textContent = " · " + (["♛ The Immortal", "♜ Grand Elite", "♞ Royal Master"][rank - 1] || "✦ Ascendant");
+      title.style.color = ["#d4a84f", "#aab9ce", "#c58b62"][rank - 1] || "#a78bfa";
+      li.append(title);
+    }
     el("leaders").append(li);
   }
   if (!data.leaders.length)
