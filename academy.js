@@ -241,6 +241,16 @@ function progress() {
     hall.append(entry);
   }
   box.append(hall);
+  const profile=node("article","");
+  profile.className="panel";
+  profile.append(node("h3","Your career profile"),node("p","Level "+level+" · "+careerRank),node("p",xp()+" lifetime training XP · "+streak+" day streak"),node("p",cleanCount+" unique mastered exercises · "+courseCount+" completed course exercises"),node("p",recovered+" recovered puzzle mistakes"),node("p","Personal training estimate: "+state.rating+" (not competitive Elo)"));
+  const share=node("button","Copy career summary",async()=>{
+    const summary=["Grandmaster Academy", "Level "+level+" · "+careerRank,xp()+" training XP",cleanCount+" mastered exercises",courseCount+" course exercises",streak+" day streak"].join("\n");
+    try { await navigator.clipboard.writeText(summary); share.textContent="Summary copied"; }
+    catch { share.textContent="Clipboard unavailable"; }
+  });
+  profile.append(share);
+  box.prepend(profile);
   box.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
