@@ -1,5 +1,5 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "16";
+const cacheName = prefix + "17";
 const files = [
   "./",
   "./?play=guest",
@@ -22,7 +22,7 @@ const files = [
           "review",
         ].includes(x)
           ? (["online","openings"].includes(x) ? "?v=legacy3" : "?v=warm1")
-          : (x === "navigation" ? "?v=legacy4" : "")),
+          : (x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=legacy4" : "")),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")
