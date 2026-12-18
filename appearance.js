@@ -2,6 +2,8 @@
   const E = (id) => document.getElementById(id),
     key = "gm-appearance",
     themes = {
+      obsidian: ["#d5c8df","#393044"],
+      imperial: ["#f3db9e","#80603a"],
       aurora: ["#dcf6ed", "#37706b"],
       classic: ["#e7d5b1", "#91734f"],
       forest: ["#eeeed2", "#769656"],
