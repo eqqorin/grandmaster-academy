@@ -470,3 +470,6 @@ body .royal-bottom button.active{color:#ffe0a1;background:#49305d!important;}
 }
 
 #metrics [data-frame="gold"]{border:2px solid #e7bd69;box-shadow:inset 0 0 18px #d9a64a44;}#metrics [data-frame="violet"]{border:2px solid #b58bea;box-shadow:inset 0 0 18px #a46eea55;}
+
+body[data-piece-style="royal3d"] .board{outline:2px solid #c6a35e;box-shadow:0 0 0 4px #49351e,0 6px 20px #0006;}
+body[data-piece-style="royal3d"] .sq.dark .coord{color:#f1e4c6!important;}body[data-piece-style="royal3d"] .sq.light .coord{color:#493452!important;}
