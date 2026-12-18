@@ -216,6 +216,19 @@ function progress() {
     if(pending!==undefined) mastery.append(node("button","Continue "+tier,()=>unit(pending)));
   }
   box.append(mastery);
+  const bosses=node("article","");
+  bosses.className="panel";
+  bosses.append(node("h3","Boss Trials"),node("p","Defeat themed tactical challenges with three clean solves. These are puzzle trials, not full opponent games."));
+  for(const [name,theme,target] of [["The Forkmaster","fork",900],["The Iron Rook","rookEndgame",1300],["The Shadow King","mateIn2",1700],["The Immortal","mateIn3",2100]]) {
+    const trial=pool.filter(r=>r[4]===theme).sort((a,b)=>Math.abs(a[3]-target)-Math.abs(b[3]-target)).slice(0,3);
+    const remaining=trial.filter(r=>!state.wins[r[0]]);
+    const button=node("button",name+" · "+(trial.length-remaining.length)+" / "+trial.length,()=>{
+      exam=(remaining.length?remaining:trial).slice(); chapter=-1; item=exam[0]; restart(); page("lab");
+    });
+    button.disabled=trial.length!==3;
+    bosses.append(button);
+  }
+  box.append(bosses);
   box.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
