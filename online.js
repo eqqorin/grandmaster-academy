@@ -1,6 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=auth2";
-import { project, publishable } from "./config.js?v=auth2";
+import { access, signedIn } from "./account.js?v=warm1";
+import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
 const el = (id) => document.getElementById(id);
@@ -197,6 +197,7 @@ async function run(op, args = {}) {
   }
 }
 function showLobby(data) {
+  stopPractice();
   disconnect();
   game = board = null;
   window.inMatch = false;
@@ -262,7 +263,15 @@ function showLobby(data) {
 function showGame(next, latency) {
   const switched = next.id !== game?.id,
     changed = switched || game.version !== next.version;
+  const paired = game?.waiting && !next.waiting && !next.result;
+  if (switched || !next.waiting || next.result) stopPractice();
   game = next;
+  el("warmControls").hidden = !(
+    game.kind === "queue" &&
+    game.waiting &&
+    !game.result
+  );
+  if (paired) el("match").scrollIntoView({ block: "start" });
   displayedAt = performance.now() - latency;
   el("match").hidden = false;
   el("lobby").hidden = true;
@@ -420,22 +429,105 @@ function tick() {
 }
 let lastFlag = 0;
 setInterval(tick, 200);
+// This board never enters the network, game history or rating pipeline.
+let practice = null,
+  botTimer;
+function stopPractice() {
+  clearTimeout(botTimer);
+  practice = null;
+  selected = "";
+  el("warmStatus").textContent = "";
+  el("practiceToggle").textContent = "Practice while waiting";
+  el("liveBoard").setAttribute("aria-label", "Online chess");
+}
+el("practiceToggle").onclick = () => {
+  if (!game?.waiting || game.result || game.kind !== "queue") return;
+  const start = !practice || practice.isGameOver();
+  stopPractice();
+  if (start) {
+    practice = new Chess();
+    el("liveBoard").setAttribute(
+      "aria-label",
+      "Unrated practice against computer",
+    );
+    el("practiceToggle").textContent = "Stop practice";
+    el("match").scrollIntoView({ block: "start" });
+  }
+  paint();
+};
+function practiceMove(move) {
+  const position = practice;
+  if (!position || position.isGameOver()) return;
+  position.move(move);
+  selected = "";
+  paint();
+  if (position.turn() === "b" && !position.isGameOver()) {
+    botTimer = setTimeout(() => {
+      if (practice !== position || !game?.waiting || game.result) return;
+      const value = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+      let best,
+        score = -Infinity;
+      for (const m of position.moves({ verbose: true })) {
+        position.move(m);
+        const loss = Math.max(
+          0,
+          ...position
+            .moves({ verbose: true })
+            .map((x) => value[x.captured] || 0),
+        );
+        const points = position.isCheckmate()
+          ? 100
+          : (value[m.captured] || 0) +
+            (m.promotion ? value[m.promotion] - 1 : 0) -
+            loss +
+            Math.random();
+        position.undo();
+        if (points > score) {
+          score = points;
+          best = m;
+        }
+      }
+      practiceMove(best);
+    }, 320);
+  }
+}
 function paint() {
+  const position = practice || board;
+  if (practice) {
+    const done = position.isGameOver();
+    const message = position.isCheckmate()
+      ? position.turn() === "b"
+        ? "You won"
+        : "Computer won"
+      : done
+        ? "Draw"
+        : position.turn() === "w"
+          ? "Your move"
+          : "Computer thinking…";
+    el("warmStatus").textContent =
+      "Unrated · " + message + " · Still searching";
+    if (done) el("practiceToggle").textContent = "Practice again";
+  }
+
   const root = el("liveBoard"),
-    last = game.moves.at(-1);
+    last = practice
+      ? practice.history({ verbose: true }).at(-1)?.lan
+      : game.moves.at(-1);
   root.replaceChildren();
   el("upgrade").replaceChildren();
   const targets = selected
-    ? board.moves({ verbose: true, square: selected })
+    ? position.moves({ verbose: true, square: selected })
     : [];
   for (let i = 0; i < 64; i++) {
-    const j = game.side === "b" ? 63 - i : i,
+    const j = !practice && game.side === "b" ? 63 - i : i,
       s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
-      p = board.get(s);
+      p = position.get(s);
     const b = button(
       root,
       p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
-      () => tap(s),
+      () => {
+        if (position === (practice || board)) tap(s);
+      },
     );
     b.className =
       "sq " +
@@ -457,6 +549,28 @@ function paint() {
   }
 }
 function tap(square) {
+  if (practice) {
+    const current = practice;
+    if (current.turn() !== "w" || current.isGameOver()) return;
+    if (current.get(square)?.color === "w") {
+      selected = square;
+      paint();
+      return;
+    }
+    if (!selected) return;
+    const choices = current
+      .moves({ square: selected, verbose: true })
+      .filter((m) => m.to === square);
+    if (choices.length === 1) practiceMove(choices[0]);
+    else if (choices.length) {
+      el("upgrade").replaceChildren();
+      for (const m of choices)
+        button(el("upgrade"), piece[m.promotion], () => {
+          if (practice === current) practiceMove(m);
+        });
+    }
+    return;
+  }
   if (!live() || board.turn() !== game.side || (busy && runningOp !== "read"))
     return;
   if (board.get(square)?.color === game.side) {
@@ -510,6 +624,7 @@ el("reconnect").onclick = () =>
   game && !game.result ? run("read", { id: game.id }) : run("lobby");
 window.addEventListener("identityChanged", () => {
   epoch++;
+  stopPractice();
   disconnect();
   game = board = null;
   window.inMatch = false;
@@ -522,6 +637,7 @@ window.addEventListener("visit", ({ detail }) => {
     if (game && !game.result) run("read", { id: game.id });
     else run("lobby");
   } else if (!window.inMatch) {
+    stopPractice();
     disconnect();
     game = null;
   }

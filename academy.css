@@ -309,3 +309,10 @@ body[data-ui="light"] main .hero small {
   max-width: 530px;
   margin: auto;
 }
+.passwordField { min-width: 0; max-width:100%; }
+.passwordRow { display:flex; align-items:center; gap:6px; max-width:100%; }
+#account .passwordRow input { flex:1; min-width:0; width: 12rem; }
+.eyeToggle { display:grid; place-items:center; padding:0; min-width:44px; min-height:44px; }
+.passwordRow input[type=password] + button .slash { display:none; }
+#warmControls { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 0; }
+#warmStatus { font-size:.9rem; font-weight:600; }

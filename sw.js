@@ -1,10 +1,10 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "7";
+const cacheName = prefix + "8";
 const files = [
   "./",
   "./?play=guest",
   "index.html",
-  "academy.css?v=auth2",
+  "academy.css?v=warm1",
   "app.webmanifest",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
@@ -20,7 +20,7 @@ const files = [
           "openings",
           "review",
         ].includes(x)
-          ? "?v=auth2"
+          ? "?v=warm1"
           : ""),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
