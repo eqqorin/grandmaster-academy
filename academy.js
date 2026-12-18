@@ -194,6 +194,9 @@ function progress() {
     bar.setAttribute("aria-label",label+" clean solve percentage");
     dna.append(bar,node("p",score+"% clean solves · "+total+" completed exercises"));
   }
+  const assessed=evidence.filter(([theme,v])=>tips[theme]&&v.total>=5).sort((a,b)=>a[1].passed/a[1].total-b[1].passed/b[1].total);
+  if(assessed.length){const [weak]=assessed[0], [strong]=assessed.at(-1);dna.append(node("h3","Personal training prescription"),node("p","Priority: "+title(weak)+". "+tips[weak]),node("p","Strongest measured motif: "+title(strong)),node("button","Train your weakest skill",()=>{el("motif").value=weak;next();page("lab");}));}
+  else dna.append(node("p","Complete at least five exercises in one motif to unlock a personalized recommendation."));
   box.append(dna);
   const resurrection = node("article","");
   resurrection.className = "panel";
