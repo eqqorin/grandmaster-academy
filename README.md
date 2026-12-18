@@ -1,6 +1,10 @@
-# Grandmaster Academy v1.0 — Free Launch Edition
+# Grandmaster Academy v1.1 — Online multiplayer
 
-Development candidate for owner review. Production remains on the beta. No rating or title is promised. Independent of FIDE, Chess.com and Lichess.
+**Development branch.** See [the multiplayer guide](MULTIPLAYER.md) for private matches, verified accounts, ranked games, testing and launch requirements. The live site remains on v1.0 with Elo Simulator.
+
+## v1.0 training foundation
+
+No rating or title is promised. Independent of FIDE, Chess.com and Lichess.
 
 ## Try it locally
 
@@ -14,7 +18,7 @@ Use Study plan to copy and restore backup JSON or Account to save a file. Paste 
 
 The beta single file was separated into scripts for opening practice, arena, coaching, catalog, review, appearance, navigation and artwork. The new modules cover training, courses, repertoire and account management. Bundled dependencies replace remote scripts and the mutable catalog URL. The release includes 40 foundation lessons, 3,865 catalog lines, six introductory puzzles, 1,395 adaptive problems, 18 guided exercises, three practical exams and an offline app shell. The arena queen-mate starting position was corrected, promotion controls made visible, and the board now marks the last move. Game review uses selectable depths, principal variations and rule-based observations. Backups include appearance, interface mode, personal lines and new activity.
 
-Read RELEASE-CHECKLIST.md for acceptance status, TESTING.md for evidence and limits, OPERATIONS.md for setup and rollback, and LICENSES.md for distribution terms. No account or public deployment has been provisioned.
+Read RELEASE-CHECKLIST.md for acceptance status, TESTING.md for evidence and limits, OPERATIONS.md for setup and rollback, and LICENSES.md for distribution terms. The multiplayer backend is restricted to development testing.
 
 ## Elo simulator update
 

@@ -259,6 +259,12 @@ function position() {
   return b;
 }
 function page(p) {
+  if (window.inMatch && p !== "online") {
+    $("navChoice").value = "online";
+    $("netState").textContent =
+      "Finish or resign your live game before switching to training.";
+    return;
+  }
   window.dispatchEvent(new CustomEvent("visit", { detail: p }));
   document
     .querySelectorAll("main>section")
@@ -282,7 +288,7 @@ function dashboard() {
       0,
     );
   $("home").innerHTML =
-    `<div class="panel hero"><small>FREE LAUNCH EDITION   /   INDEPENDENT CHESS EDUCATION</small><h2 style="font-size:30px;margin-top:8px">Find your next move.</h2><p class="muted">Learn the rules, build a repertoire and review your games. Start as a guest, with no ads or fees.</p><button class="primary" data-go="paths">Explore courses</button> <button data-lesson="${(lessons.find(due) || lessons[0]).id}">Start training</button></div><div class="stats">${[
+    `<div class="panel hero"><small>FREE LAUNCH EDITION   /   INDEPENDENT CHESS EDUCATION</small><h2 style="font-size:30px;margin-top:8px">Find your next move.</h2><p class="muted">Learn the rules, build a repertoire and review your games. Start as a guest, with no ads or fees.</p><button class="primary" data-go="paths">Explore courses</button> <button data-go="online">Play online</button> <button data-lesson="${(lessons.find(due) || lessons[0]).id}">Start training</button></div><div class="stats">${[
       [passed + "/" + lessons.length, "Lines recalled"],
       [attempts, "Drills completed"],
       [lessons.filter(due).length, "Lines due / new"],

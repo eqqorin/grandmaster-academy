@@ -26,3 +26,13 @@ Physical iPhone Safari and Android touch, screen-reader testing, installation an
 ## Elo simulator update
 
 Ran tests/simulation.py on Chromium and WebKit at 390 CSS pixels. Both passed the 12 level controls, reply selection, suggestions, undo during analysis, Black play, PGN continuation, mate in one and restart. Reran tests/browser.py on Chromium successfully. These checks do not measure human playing strength.
+
+## v1.1 multiplayer verification
+
+- tests/online.py passed twice in isolated Chromium contexts against the actual restricted Supabase development endpoint. Two guest clients joined via private link, played both colors, recovered after reload, completed Fool’s Mate, reversed colors, agreed to a draw and opened the correct PGN in review. The development key was injected only into requests to the designated function. Cloud Chromium needed a test-only certificate exception for the environment proxy. Direct HTTPS checks also succeeded with standard certificate verification. A request missing the access key returned 403.
+- tests/multiplayer.mjs passed with PGlite 0.6.3 and the shared server chess rules. Checked client role denial, third-party access, guest ranking restriction, duplicate seating, illegal moves, wrong turns, fake outcomes, stale writes, increment, checkmate, scoring, no duplicate result, rematch restriction, draw, cancellation, timeout, manual review flags, account deletion and access after deletion.
+- tests/ranked.py passed using two disposable local identities, mock Supabase Auth and actual game SQL in PGlite. Verified names, matching, navigation lock, resignation, ratings 1184 and 1216, and leaderboard. No external test email was sent. Real signup and authenticated matchmaking against hosted Auth remain unverified.
+- Ran the existing data validator, backup and mock sync regression, and Chromium and WebKit training suites again. They passed. The protected local runner was checked against the hosted guest service at 390 and 1280 pixels. The general training suite stubs the online lobby. WebKit multiplayer and physical-device tests remain open.
+- Checked hosted SQL privileges. Anonymous and authenticated roles cannot execute the game mutation RPC. Supabase security advisors returned no findings after hardening. This does not establish abuse resistance, capacity, timing precision or absence of security defects.
+
+Use the dependencies from the preceding reproduction section. From the repo root run `node tests/multiplayer.mjs` and `python3 tests/ranked.py`. The optional `python3 tests/online.py` requires DEVELOPMENT_KEY and creates casual guest records in the protected project. Use a disposable browser environment. Tests do not grant release approval.

@@ -20,3 +20,12 @@
 - [ ] Configure a dedicated free project and approved SMTP if enabling accounts. Verify live auth, isolation, device synchronization, rate limits and account deletion.
 - [ ] Complete physical device, accessibility, long review, update and rollback checks described in TESTING.md.
 - [ ] Owner approval for merge and production deployment. No automatic publishing.
+
+## v1.1 addendum
+
+- [x] Protected development database and game API, private guest invitation and two-browser match
+- [x] Local verified-identity fixtures for casual and ranked infrastructure, stats and standings
+- [x] Server move validation, time controls, resume, result recording, rematch, draws, fair-play review and post-game analysis
+- [ ] Real delivery and verified-account hosted matches, recovery, privacy review and abuse controls
+- [ ] Physical devices and network/load checks
+- [ ] Explicit approval to release multiplayer to production

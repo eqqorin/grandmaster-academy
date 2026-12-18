@@ -20,6 +20,21 @@ with sync_playwright() as p:
         )
     )
     a = b.new_page()
+    a.route(
+        "https://*.supabase.co/**",
+        lambda route: route.fulfill(
+            status=200,
+            headers={
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Headers": "*",
+            },
+            json={
+                "stats": {"wins": 0, "draws": 0, "games": 0},
+                "leaders": [],
+                "history": [],
+            },
+        ),
+    )
     errors = []
     a.on("pageerror", lambda e: errors.append(str(e)))
     a.on("dialog", lambda d: d.accept())

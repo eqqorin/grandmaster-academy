@@ -6,6 +6,7 @@
     ChessRules,
     chosen = 0;
   const status = (s) => (E("reviewStatus").textContent = s);
+  window.addEventListener("liveStart", stop);
   function stop() {
     run++;
     if (worker) {

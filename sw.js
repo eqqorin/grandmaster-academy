@@ -1,11 +1,11 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "3";
+const cacheName = prefix + "4";
 const files = [
   "./",
   "index.html",
   "academy.css",
   "app.webmanifest",
-  ..."academy account appearance arena catalog coach config courses navigation openings pieces repertoire review"
+  ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
     .map((x) => x + ".js"),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
