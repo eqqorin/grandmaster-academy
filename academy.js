@@ -71,6 +71,8 @@ function unlock() {
   for (const [id, value, label, threshold] of [
     ["themeChoice", "aurora", "Aurora", 30],
     ["pieceChoice", "etched", "Gilded relief", 80],
+    ["themeChoice","obsidian","Obsidian palace",250],
+    ["themeChoice","imperial","Imperial gold",500],
   ]) {
     const menu = el(id);
     if (xp() >= threshold && !menu.querySelector('[value="' + value + '"]')) {
@@ -250,7 +252,29 @@ function progress() {
     catch { share.textContent="Clipboard unavailable"; }
   });
   profile.append(share);
-  box.prepend(profile);
+  const cosmetics=[["frame","none","Classic frame",0],["frame","gold","Royal gold frame",100],["frame","violet","Ascendant violet frame",500],["title","Apprentice","Apprentice",0],["title","Royal Scholar","Royal Scholar",250],["title","Palace Champion","Palace Champion",1000]];
+  state.cosmetics ||= {};
+  profile.dataset.frame=state.cosmetics.frame||"none";
+  profile.prepend(node("small",state.cosmetics.title||"Apprentice"));
+  const vault=node("article","");vault.className="panel";
+  vault.append(node("h3","The Vault"),node("p","Earn cosmetics through lifetime training XP. No purchases or gameplay advantages."));
+  for(const [kind,value,label,threshold] of cosmetics){
+    const b=node("button",label+" · "+(xp()>=threshold?(state.cosmetics[kind]===value?"Equipped":"Equip"):threshold+" XP"),()=>{if(xp()<threshold)return;state.cosmetics[kind]=value;persist();progress();});
+    b.disabled=xp()<threshold;vault.append(b);
+  }
+  for(const [label,threshold] of [["Aurora board",30],["Gilded relief pieces",80],["Obsidian palace board",250],["Imperial gold board",500]]){
+    const b=node("button",label+" · "+(xp()>=threshold?"Customize":threshold+" XP"),()=>page("settings"));b.disabled=xp()<threshold;vault.append(b);
+  }
+  const quests=node("article","");quests.className="panel";
+  quests.append(node("h3","Daily Quests"),node("p","New objectives reset at local midnight. Rewards are local training XP."));
+  const today=day(), wins=Object.entries(state.wins).filter(([,d])=>d===today);
+  state.questClaims ||= {};
+  for(const [id,label,count,target,reward] of [["practice","Master new exercises",wins.length,3,20],["course","Complete a new course exercise",wins.filter(([id])=>/^unit\d+$/.test(id)).length,1,20],["challenge","Master five new exercises",wins.length,5,30]]){
+    const key=today+":"+id, claimed=!!state.questClaims[key];
+    const b=node("button",claimed?"Claimed": "Claim "+reward+" XP",()=>{if(state.questClaims[key]||count<target)return;state.questClaims[key]=true;state.bonus=(state.bonus||0)+reward;persist();unlock();progress();});
+    b.disabled=claimed||count<target;quests.append(node("p",label+" · "+Math.min(count,target)+"/"+target),b);
+  }
+  box.prepend(profile,quests,vault);
   box.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
