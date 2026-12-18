@@ -1,8 +1,4 @@
-import {
-  project,
-  publishable,
-  registrationEnabled,
-} from "./config.js?v=public1";
+import { project, publishable, registrationEnabled } from "./config.js?v=auth2";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
 const keys = [
@@ -127,7 +123,8 @@ function restore(data) {
 }
 function action(id, fn, out = "cloudInfo") {
   const button = el(id);
-  button.onclick = async () => {
+  button.onclick = async (event) => {
+    event?.preventDefault();
     const controls = button.closest("#cloud")
       ? document.querySelectorAll("#cloud button")
       : [button];
@@ -199,6 +196,7 @@ async function connected(value) {
   session = value;
   el("code").value = el("playerPassword").value = "";
   info("Signed in as " + session.user.email);
+  el("credentials").hidden = true;
   el("sync").hidden = false;
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
@@ -224,6 +222,19 @@ async function api(path, body, method = body ? "POST" : "GET") {
     },
     body: JSON.stringify(body),
   });
+  if (!r.ok && path.startsWith("/auth/v1/")) {
+    const { code } = await r.json().catch(() => ({}));
+    if (r.status === 429)
+      throw Error("Too many requests. Wait before trying again.");
+    if (code === "email_not_confirmed")
+      throw Error("Confirm your email before signing in.");
+    if (code === "invalid_credentials")
+      throw Error("Check your email and password.");
+    if (path.startsWith("/auth/v1/signup"))
+      throw Error(
+        "Registration failed. Email delivery may be restricted. Check the address and try again later.",
+      );
+  }
   if (!r.ok)
     throw Error(
       r.status === 401
@@ -250,6 +261,7 @@ function clear() {
   session = null;
   window.dispatchEvent(new Event("identityChanged"));
   remote = undefined;
+  el("credentials").hidden = false;
   el("sync").hidden = true;
   el("revision").textContent = "";
   el("email").value =
@@ -264,13 +276,83 @@ if (
   publishable.startsWith("sb_publishable_")
 ) {
   el("cloud").hidden = false;
-  el("registrationNotice").hidden = registrationEnabled;
-  for (const id of ["emailOptions", "codeOptions", "registerPlayer"])
-    el(id).hidden = !registrationEnabled;
+  el("registerPlayer").hidden = !registrationEnabled;
+  el("loginForm").onsubmit = (e) => e.preventDefault();
+  const callback = location.origin + location.pathname;
+  const key = "academy.oauth." + location.pathname;
+  const query = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const code = query.get("code");
+  if (
+    query.has("account") ||
+    code ||
+    fragment.has("access_token") ||
+    fragment.has("error") ||
+    query.has("error")
+  ) {
+    history.replaceState(null, "", location.pathname + "?account=1");
+    page("account");
+    if (code) {
+      // The verifier stays in this tab and is consumed only once.
+      (async () => {
+        const saved = JSON.parse(sessionStorage.getItem(key) || "null");
+        sessionStorage.removeItem(key);
+        if (!saved || Date.now() > saved.until) throw Error();
+        await connected(
+          await api("/auth/v1/token?grant_type=pkce", {
+            auth_code: code,
+            code_verifier: saved.verifier,
+          }),
+        );
+      })().catch(() =>
+        info("Could not complete sign-in. Try again in the same tab."),
+      );
+    } else if (fragment.has("error") || query.has("error")) {
+      info("The link expired or sign-in was cancelled. Please try again.");
+    } else if (fragment.has("access_token")) {
+      info("Email link opened. Sign in with your password.");
+    }
+  }
+  const encode = (bytes) =>
+    btoa(String.fromCharCode(...bytes))
+      .replaceAll("+", "-")
+      .replaceAll("/", "_")
+      .replace(/=+$/, "");
+  async function providers() {
+    const { external } = await api("/auth/v1/settings");
+    for (const provider of ["google", "apple"]) {
+      if (external?.[provider] !== true) continue;
+      el(provider).hidden = false;
+      action(provider, async () => {
+        if (session) throw Error("Please sign out first.");
+        const verifier = encode(crypto.getRandomValues(new Uint8Array(48)));
+        const digest = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(verifier),
+        );
+        sessionStorage.setItem(
+          key,
+          JSON.stringify({ verifier, until: Date.now() + 600000 }),
+        );
+        const params = new URLSearchParams({
+          provider,
+          redirect_to: callback,
+          code_challenge: encode(new Uint8Array(digest)),
+          code_challenge_method: "s256",
+        });
+        location.assign(project + "/auth/v1/authorize?" + params);
+      });
+    }
+  }
+  const loadProviders = () => providers().catch(() => {});
+  if (!el("account").classList.contains("hidden")) loadProviders();
+  window.addEventListener("visit", ({ detail }) => {
+    if (detail === "account" && !session) loadProviders();
+  });
   action("sendCode", async () => {
     await api("/auth/v1/otp", {
       email: el("email").value.trim(),
-      create_user: true,
+      create_user: false,
     });
     info("Check your inbox for the sign-in code.");
   });
@@ -302,7 +384,9 @@ if (
           "Use your email and a password of at least 12 characters for signup.",
         );
       const data = await api(
-        register ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password",
+        register
+          ? "/auth/v1/signup?redirect_to=" + encodeURIComponent(callback)
+          : "/auth/v1/token?grant_type=password",
         { email, password },
       );
       el("playerPassword").value = "";
