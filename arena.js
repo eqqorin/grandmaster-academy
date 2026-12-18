@@ -97,7 +97,189 @@ try {
     timer;
   const bot = () =>
     el("amode").value !== "free" && g.turn() !== el("aside").value;
+  const sim = () => el("amode").value === "sim";
+  let variations = [],
+    replyFen = "",
+    suggestion = null;
+  function clearComparison() {
+    variations = [];
+    replyFen = "";
+    suggestion = null;
+    el("responses").replaceChildren();
+    el("resample").hidden = true;
+    el("simStatus").textContent = "Make a move to compare counters.";
+    el("engineinfo").textContent = "Engine not started.";
+    el("enginebar").firstElementChild.style.width = "50%";
+  }
+  function compare(exclude = null) {
+    if (!sim() || replyFen !== g.fen() || !variations.length) return;
+    const rating = Number(el("elo").value);
+    // Sample by engine rank and score loss. The scale is illustrative, not fitted to games.
+    const strength = (rating - 400) / 2200;
+    const best = variations[0];
+    const weights = variations.map(({ score }, i) =>
+      variations[i] === exclude
+        ? 0
+        : Math.exp(
+            -i * (0.08 + 4 * strength ** 3) -
+              Math.max(0, best.score - score) /
+                (12 + 450 * (1 - strength) ** 3),
+          ),
+    );
+    let roll = Math.random() * weights.reduce((sum, n) => sum + n, 0);
+    const sample = variations.find((_, i) => (roll -= weights[i]) <= 0) || best;
+    const side = g.turn() === "w" ? "White" : "Black";
+    el("responses").replaceChildren();
+    el("resample").hidden = variations.length < 2;
+    el("resample").onclick = () => compare(sample);
+    el("simStatus").textContent =
+      side +
+      " to move. " +
+      (variations.length === 1
+        ? "One reply evaluated. "
+        : sample === best
+          ? "The simulation picked the engine’s top move. "
+          : "") +
+      "Select a reply to play it.";
+    for (const choice of new Set([sample, best])) {
+      const [move, answer, ...rest] = choice.moves;
+      const button = document.createElement("button");
+      const label =
+        choice === sample
+          ? (exclude ? "Alternative" : rating + " Elo") +
+            (choice === best ? " · Stockfish best" : "")
+          : "Stockfish best";
+      const heading = document.createElement("strong");
+      heading.textContent =
+        label + " · " + move.san + " (" + move.from + " → " + move.to + ")";
+      const line = document.createElement("span");
+      line.textContent = answer
+        ? "Your counter: " +
+          answer.san +
+          (rest.length ? " · Then " + rest.map((m) => m.san).join(" ") : "")
+        : move.san.endsWith("#")
+          ? "Checkmate"
+          : "No continuation available";
+      const evaluation = document.createElement("span");
+      evaluation.textContent = side + " evaluation · " + choice.display;
+      button.append(heading, line, evaluation);
+      const position = replyFen;
+      button.onclick = () => {
+        if (!sim() || position !== g.fen() || !bot()) return;
+        play(move);
+        if (!g.isGameOver()) {
+          suggestion = answer;
+          el("simStatus").textContent =
+            side +
+            " played " +
+            move.san +
+            ". " +
+            (answer
+              ? "Suggested counter: " +
+                answer.san +
+                " (" +
+                answer.from +
+                " → " +
+                answer.to +
+                ")."
+              : "Your move.");
+          draw();
+        }
+      };
+      el("responses").append(button);
+    }
+  }
+  function simulate() {
+    stopEngine();
+    clearComparison();
+    const token = request,
+      fen = g.fen(),
+      lines = new Map();
+    el("simStatus").textContent = "Stockfish is comparing replies…";
+    function fail() {
+      if (token !== request) return;
+      stopEngine();
+      el("simStatus").textContent =
+        "Analysis unavailable. Retry or undo your move.";
+      const retry = document.createElement("button");
+      retry.textContent = "Retry analysis";
+      retry.onclick = simulate;
+      el("responses").replaceChildren(retry);
+    }
+    try {
+      const w = (worker = new Worker("./assets/stockfish.js"));
+      const deadline = setTimeout(fail, 20000);
+      w.onerror = fail;
+      w.onmessage = ({ data }) => {
+        if (token !== request || g.fen() !== fen || !sim()) return;
+        const s = String(data);
+        if (s === "uciok") {
+          w.postMessage("setoption name MultiPV value 10");
+          w.postMessage("setoption name Skill Level value 20");
+          w.postMessage("isready");
+        } else if (s === "readyok") {
+          w.postMessage("position fen " + fen);
+          w.postMessage("go depth 11 movetime 2500");
+        }
+        const match = s.match(
+          /multipv (\d+).*score (cp|mate) (-?\d+).* pv (.+)/,
+        );
+        if (match && !/lowerbound|upperbound/.test(s)) {
+          const [, rank, type, num, pv] = match,
+            n = Number(num);
+          lines.set(+rank, {
+            pv,
+            score: type === "mate" ? Math.sign(n) * (100000 - Math.abs(n)) : n,
+            display:
+              type === "mate"
+                ? (n > 0 ? "Mate in " : "Faces mate in ") + Math.abs(n)
+                : (n > 0 ? "+" : "") + (n / 100).toFixed(2),
+          });
+        }
+        if (!s.startsWith("bestmove ")) return;
+        clearTimeout(deadline);
+        const primary = s.split(" ")[1],
+          seen = new Set();
+        for (const entry of [...lines.values()].sort(
+          (a, b) =>
+            Number(b.pv.startsWith(primary)) - Number(a.pv.startsWith(primary)),
+        )) {
+          const board = new Chess(fen),
+            moves = [];
+          for (const u of entry.pv.trim().split(/\s+/).slice(0, 4)) {
+            try {
+              moves.push(board.move(u));
+            } catch {
+              break;
+            }
+            if (board.isGameOver()) break;
+          }
+          if (!moves.length || seen.has(moves[0].lan)) continue;
+          seen.add(moves[0].lan);
+          variations.push({ ...entry, moves });
+        }
+        if (variations[0]?.moves[0].lan !== primary) {
+          fail();
+          return;
+        }
+        stopEngine();
+        replyFen = fen;
+        compare();
+      };
+      w.postMessage("uci");
+    } catch {
+      fail();
+    }
+  }
+  el("elo").onchange = () => compare();
   function draw() {
+    el("simulation").hidden = !sim();
+    el("startSim").hidden = sim();
+    el("strength").parentElement.hidden = sim();
+    el("analyze").hidden =
+      el("engineinfo").hidden =
+      el("enginebar").hidden =
+        sim();
     const last = g.history({ verbose: true }).at(-1);
     let targets = sel ? g.moves({ square: sel, verbose: true }) : [];
     el("aboard").replaceChildren();
@@ -122,6 +304,13 @@ try {
       c.textContent = s;
       b.append(c);
       if (last && [last.from, last.to].includes(s)) b.classList.add("last");
+      if (
+        sim() &&
+        !sel &&
+        suggestion &&
+        [suggestion.from, suggestion.to].includes(s)
+      )
+        b.style.boxShadow = "inset 0 0 0 4px #18a99e";
       b.onclick = () => tap(s);
       b.setAttribute("aria-label", s);
       el("aboard").append(b);
@@ -195,8 +384,14 @@ try {
     } else if (m.length) play(m[0]);
   }
   function schedule() {
+    clearComparison();
+    if (g.isGameOver()) el("simStatus").textContent = el("astatus").textContent;
     clearTimeout(timer);
     if (!bot() || g.isGameOver()) return;
+    if (sim()) {
+      simulate();
+      return;
+    }
     if (el("amode").value === "engine") {
       engineSearch(g.fen(), true);
       return;
@@ -238,7 +433,20 @@ try {
     draw();
     schedule();
   }
-  for (let id of ["apos", "amode", "aside"]) el(id).onchange = reset;
+  el("startSim").onclick = () => {
+    el("amode").value = "sim";
+    el("amode").onchange();
+  };
+  el("amode").onchange = () => {
+    if (!sim()) return reset();
+    stopEngine();
+    clearTimeout(timer);
+    sel = "";
+    pending = [];
+    draw();
+    schedule();
+  };
+  for (let id of ["apos", "aside"]) el(id).onchange = reset;
   el("areset").onclick = reset;
   el("aflip").onclick = () => {
     flip = !flip;

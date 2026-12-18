@@ -174,3 +174,34 @@ body[data-ui="light"] main .hero small {
     padding-inline: 10px;
   }
 }
+#simulation {
+  margin-top: 14px;
+  border-top: 1px solid #99845365;
+  padding-top: 8px;
+}
+#simulation .controls {
+  margin-top: 6px;
+}
+#responses {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#responses button {
+  text-align: left;
+  white-space: normal;
+  line-height: 1.5;
+  padding: 12px;
+  border-left: 3px solid #d0ad64;
+}
+#responses span {
+  display: block;
+  font-size: 14px;
+}
+#responses button:first-child {
+  border-left-color: #62bda9;
+}
+#simulation small {
+  display: block;
+  line-height: 1.4;
+}
