@@ -98,6 +98,10 @@ try {
     timer;
   const bot = () =>
     el("amode").value !== "free" && g.turn() !== el("aside").value;
+  const bosses={raider:["The Raider","Aggressive checks and captures"],guardian:["The Guardian","King safety and defensive exchanges"],strategist:["The Strategist","Central control and development"],trickster:["The Trickster","Knight activity and tactical threats"]};
+  for(const [id,[name,desc]] of Object.entries(bosses))el("amode").add(new Option(name+" — "+desc,"boss-"+id));
+  const boss=()=>bosses[el("amode").value.slice(5)] && el("amode").value.startsWith("boss-") ? el("amode").value.slice(5):null;
+  let bossEligible=false;
   const sim = () => el("amode").value === "sim";
   let variations = [],
     replyFen = "",
@@ -341,6 +345,7 @@ try {
   function play(m) {
     stopEngine();
     g.move(m);
+    if(boss() && bossEligible && g.isCheckmate() && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     sel = "";
     pending = [];
     draw();
@@ -350,6 +355,7 @@ try {
     else if (g.isGameOver()) el("engineinfo").textContent = "Game finished.";
   }
   window.practiceFen = (fen) => {
+    bossEligible=false;
     stopEngine();
     clearTimeout(timer);
     g = new Chess(fen);
@@ -401,7 +407,7 @@ try {
       let ms = g.moves({ verbose: true });
       if (!ms.length) return;
       let m = ms[Math.floor(Math.random() * ms.length)];
-      if (el("amode").value === "basic") {
+      if (el("amode").value === "basic" || boss()) {
         let v = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
         let scores = ms.map((x) => {
           g.move(x);
@@ -414,6 +420,9 @@ try {
                 ...g.moves({ verbose: true }).map((y) => v[y.captured] || 0),
               ) +
               0.1 * Math.random();
+          const style=boss();
+          const center=3.5-Math.abs("abcdefgh".indexOf(x.to[0])-3.5)+3.5-Math.abs(Number(x.to[1])-4.5);
+          if(!g.isCheckmate()) {if(style==="raider")n+= (g.isCheck()?1.8:0)+(v[x.captured]||0)*.4; if(style==="guardian")n+=(x.san.includes("O-O")?2:0)+(x.captured?0.4:0);if(style==="strategist")n+=center*.12+((x.piece==="n"||x.piece==="b")?.35:0);if(style==="trickster")n+=(x.piece==="n"?.6:0)+(g.isCheck()?1:0);}
           g.undo();
           return [n, x];
         });
@@ -431,6 +440,7 @@ try {
     sel = "";
     pending = [];
     flip = el("aside").value === "b";
+    bossEligible=!!boss() && el("apos").value==="start";
     draw();
     schedule();
   }
@@ -454,6 +464,7 @@ try {
     draw();
   };
   el("aundo").onclick = () => {
+    bossEligible=false;
     stopEngine();
     clearTimeout(timer);
     g.undo();
