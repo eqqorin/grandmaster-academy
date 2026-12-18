@@ -6,7 +6,7 @@
     href="assets/192.png"
   /><meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
+    content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
   /><meta name="referrer" content="no-referrer" /><meta
     name="apple-mobile-web-app-capable"
     content="yes"
@@ -566,14 +566,14 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css" />
+  ><link rel="stylesheet" href="academy.css?v=guest1" />
   <script src="pieces.js"></script>
   <header>
     <div>
       <h1>♞ GRANDMASTER ACADEMY</h1>
       <small>THE ROAD TO MASTERY</small>
     </div>
-    <small>Free edition · 1.0</small>
+    <small>Free edition · 1.1</small>
   </header>
   <main>
     <div class="mobile-menu">
@@ -582,6 +582,7 @@
     </div>
     <nav id="nav">
       <button data-page="home" class="active">Dashboard</button
+      ><button data-page="online">Play online</button
       ><button data-page="library">Opening academy</button
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
@@ -598,6 +599,109 @@
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
     </nav>
+    <section id="online" class="hidden">
+      <div class="matchHeader">
+        <div>
+          <small>GRANDMASTER ACADEMY · LIVE CHESS</small>
+          <h2>Play online</h2>
+        </div>
+        <button id="reconnect">Reconnect</button>
+      </div>
+      <p role="status" id="netState">Connect to play a friend.</p>
+      <div id="lobby" class="layout">
+        <div>
+          <article class="panel matchStart">
+            <h3>Play a friend</h3>
+            <p id="identity">Guest · Private games only</p>
+            <div class="controls" id="setHandle" hidden>
+              <label
+                >Public username
+                <input
+                  id="handle"
+                  maxlength="20"
+                  placeholder="3–20 letters, digits or _" /></label
+              ><button id="saveHandle">Save name</button>
+            </div>
+            <button hidden id="loginOnline" data-go="account">
+              Sign in for matchmaking
+            </button>
+            <label class="timeLabel"
+              >Time per player
+              <select id="pace">
+                <option value="60+0">Bullet · 1 min</option>
+                <option value="180+2">Blitz · 3 min + 2 sec</option>
+                <option value="300+0">Blitz · 5 min</option>
+                <option value="600+0" selected>Rapid · 10 min</option>
+                <option value="900+10">Rapid · 15 min + 10 sec</option>
+                <option value="1800+0">Classical · 30 min</option>
+              </select>
+            </label>
+            <div class="controls">
+              <button class="primary" id="invite">Challenge a friend</button
+              ><button hidden id="casual" disabled>Casual match</button
+              ><button hidden id="rated" disabled>Rated match</button>
+            </div>
+            <p class="muted">
+              Friend games are casual. Colors are assigned when you join. Play
+              without engines or outside help.
+            </p>
+            <div class="controls">
+              <label
+                >Friend’s invitation
+                <input
+                  id="roomCode"
+                  autocomplete="off"
+                  placeholder="Paste a link or code" /></label
+              ><button id="join">Join game</button>
+            </div>
+            <small
+              >Guests reconnect in the same browser. Keep your browser data and
+              invitation private. Invitations expire in
+              30 minutes.</small
+            >
+          </article>
+          <article class="panel">
+            <h3>Recent games</h3>
+            <div id="gamesList"></div>
+          </article>
+        </div>
+        <article class="panel">
+          <h3>Invite a friend</h3>
+          <p>Pick a clock and select Challenge a friend. Send the link privately. The first person to join takes the other seat and starts the clock.</p>
+          <p>Received a link? Open it and select Join game. Stay in the same browser to reconnect. Your clock keeps running if you leave.</p>
+          <p class="muted">This browser stores your guest key. Supabase stores game moves, results and hashed guest identifiers. Clearing browser data removes your access.</p>
+          <select hidden id="period"><option value="all">All time</option></select>
+          <ol hidden id="leaders"></ol>
+        </article>
+      </div>
+      <div id="match" class="layout" hidden>
+        <div class="panel">
+          <div class="playerStrip">
+            <strong id="opName"></strong><output id="opTime"></output>
+          </div>
+          <div id="liveBoard" class="board" aria-label="Online chess"></div>
+          <div class="playerStrip">
+            <strong id="myName"></strong><output id="myTime"></output>
+          </div>
+          <div id="upgrade" class="controls"></div>
+        </div>
+        <div class="panel">
+          <small id="rules"></small>
+          <h3 id="gameStatus" aria-live="polite"></h3>
+          <div id="sharing" hidden>
+            <label>Invite link <input id="shareUrl" readonly /></label
+            ><button id="copyInvite">Copy link</button>
+          </div>
+          <div class="controls" id="gameActions"></div>
+          <p id="liveMoves"></p>
+          <small
+            >Server clocks keep running during disconnections. Threefold
+            repetition and the fifty-move rule trigger automatic draws. A flag
+            loses on time. Games are drawn at 600 plies.</small
+          >
+        </div>
+      </div>
+    </section>
     <section id="home"></section>
     <section id="library" class="hidden">
       <div class="panel">
@@ -1125,8 +1229,9 @@
         <p id="cloudInfo" role="status"></p>
         <div id="cloud" hidden>
           <p>
-            Optional email sign-in. Enter the code from your email. Sessions end
-            when you reload. Sync manually to choose which version to keep.
+            Challenge a friend with a private link. No account needed.
+            Use an email code or sign up with a password and confirm your email.
+            Sessions stay in this tab. Keep backups on shared devices.
           </p>
           <label
             >Email <input type="email" id="email" autocomplete="email" /></label
@@ -1138,7 +1243,19 @@
               autocomplete="one-time-code"
               inputmode="numeric" /></label
           ><button id="signIn">Verify</button>
+          <div class="controls">
+            <label
+              >Password
+              <input
+                id="playerPassword"
+                type="password"
+                minlength="12"
+                autocomplete="current-password" /></label
+            ><button id="registerPlayer">Create account</button
+            ><button id="passwordLogin">Sign in</button>
+          </div>
           <div id="sync" hidden>
+            <button data-go="online">Play online</button>
             <p id="revision"></p>
             <button id="pushData">Upload device progress</button
             ><button id="pullData">Restore cloud copy</button
@@ -1152,13 +1269,14 @@
   <footer>
     Grandmaster Academy · Independent chess training · Review refinement
   </footer>
-  <script src="openings.js"></script>
-  <script type="module" src="arena.js"></script>
+  <script src="openings.js?v=guest1"></script>
+  <script type="module" src="arena.js?v=guest1"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js"></script>
   <script src="coach.js"></script>
-  <script src="review.js"></script>
+  <script src="review.js?v=guest1"></script>
   <script src="navigation.js"></script>
   <script type="module" src="academy.js"></script>
-  <script type="module" src="account.js"></script>
+  <script type="module" src="account.js?v=guest1"></script>
+  <script type="module" src="online.js?v=guest1"></script>
 </html>

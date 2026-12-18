@@ -4,6 +4,7 @@ try {
   window.AcademyRules = Chess;
   let worker = null,
     request = 0;
+  window.addEventListener("liveStart", stopEngine);
   function stopEngine() {
     request++;
     if (worker) {

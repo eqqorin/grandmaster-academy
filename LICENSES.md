@@ -14,3 +14,5 @@ The application and beta materials remain subject to their owners’ rights. Thi
 Dependency licenses were checked against the distributed files. The original repository contains no explicit license or chain of title for inherited custom artwork and lessons. Obtain owner confirmation of rights to those beta materials before public redistribution. No relationship with the data or software authors is implied.
 
 The tests use development-only tools outside the site bundle. PGlite 0.6.3 runs PostgreSQL locally. Playwright Python 1.62.0 drives the browser tests. No Supabase client SDK is distributed.
+
+The v1.1 server imports chess.js 1.4.0 from npm under the same BSD-2-Clause notice in assets/BSD.txt. The browser uses standard fetch and WebSocket APIs. No additional client library is bundled.

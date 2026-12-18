@@ -205,3 +205,107 @@ body[data-ui="light"] main .hero small {
   display: block;
   line-height: 1.4;
 }
+.matchHeader,
+.playerStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.matchHeader h2 {
+  margin: 2px 0;
+  font:
+    36px Georgia,
+    serif;
+}
+.matchHeader small,
+#rules {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+#online .panel {
+  margin-bottom: 14px;
+  min-width: 0;
+}
+#online input,
+#playerPassword {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px;
+  border-radius: 7px;
+  border: 1px solid #96825f88;
+}
+#online .controls {
+  margin: 14px 0;
+  gap: 8px;
+}
+#online .controls label {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+#online input {
+  display: block;
+  width: 100%;
+}
+#online .timeLabel {
+  display: grid;
+  gap: 5px;
+  margin-top: 18px;
+}
+.matchStart {
+  border-top: 3px solid #cbad73;
+}
+.playerStrip {
+  padding: 10px 0;
+}
+.playerStrip strong {
+  overflow-wrap: anywhere;
+}
+.playerStrip output {
+  font:
+    600 24px ui-monospace,
+    monospace;
+  background: #34373a;
+  color: #f4efde;
+  padding: 6px 12px;
+  border-radius: 7px;
+}
+.playerStrip output.running {
+  background: #9be4c1;
+  color: #102a21;
+}
+.playerStrip output.low {
+  background: #fcc1b5;
+  color: #581d13;
+}
+#gamesList button {
+  display: block;
+  margin: 6px 0;
+  text-align: left;
+  width: 100%;
+}
+#liveMoves {
+  line-height: 2;
+  word-spacing: 6px;
+  max-height: 260px;
+  overflow: auto;
+}
+#leaders li {
+  padding: 10px 0;
+  border-bottom: 1px solid #9994;
+}
+#online button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+#online .sq:disabled {
+  opacity: 1;
+}
+#netState {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+#online .board {
+  max-width: 530px;
+  margin: auto;
+}

@@ -1,4 +1,5 @@
-import { project, publishable } from "./config.js";
+// Cloud accounts remain disabled for guest launch.
+const project = "", publishable = "";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
 const keys = [
@@ -172,9 +173,41 @@ action("exportData", () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
-let session, remote;
+let session, remote, renewing;
+export function signedIn() {
+  return !!session;
+}
+export async function access() {
+  if (!session) return null;
+  if (session.expires_at && session.expires_at < Date.now() / 1000 + 90) {
+    const old = session;
+    renewing ??= api("/auth/v1/token?grant_type=refresh_token", {
+      refresh_token: session.refresh_token,
+    })
+      .then((next) => {
+        if (session === old) session = next;
+      })
+      .finally(() => (renewing = null));
+    await renewing;
+  }
+  return session?.access_token;
+}
+async function connected(value) {
+  session = value;
+  el("code").value = el("playerPassword").value = "";
+  info("Signed in as " + session.user.email);
+  el("sync").hidden = false;
+  window.dispatchEvent(new Event("identityChanged"));
+  await refresh();
+}
 const info = (s) => (el("cloudInfo").textContent = s);
 async function api(path, body) {
+  if (
+    session &&
+    !path.startsWith("/auth/v1/token") &&
+    !path.includes("/logout")
+  )
+    await access();
   const r = await fetch(project + path, {
     method: body ? "POST" : "GET",
     cache: "no-store",
@@ -182,7 +215,9 @@ async function api(path, body) {
     headers: {
       apikey: publishable,
       "Content-Type": "application/json",
-      ...(session ? { Authorization: "Bearer " + session.access_token } : {}),
+      ...(session && !path.startsWith("/auth/v1/token")
+        ? { Authorization: "Bearer " + session.access_token }
+        : {}),
     },
     body: JSON.stringify(body),
   });
@@ -210,6 +245,7 @@ async function refresh() {
 }
 function clear() {
   session = null;
+  window.dispatchEvent(new Event("identityChanged"));
   remote = undefined;
   el("sync").hidden = true;
   el("revision").textContent = "";
@@ -230,16 +266,43 @@ if (
   });
   action("signIn", async () => {
     if (session) throw Error("Sign out before changing accounts.");
-    session = await api("/auth/v1/verify", {
-      email: el("email").value.trim(),
-      token: el("code").value.trim(),
-      type: "email",
-    });
-    el("code").value = "";
-    info("Signed in as " + session.user.email);
-    el("sync").hidden = false;
-    await refresh();
+    await connected(
+      await api("/auth/v1/verify", {
+        email: el("email").value.trim(),
+        token: el("code").value.trim(),
+        type: "email",
+      }),
+    );
   });
+  for (const [id, register] of [
+    ["registerPlayer", true],
+    ["passwordLogin", false],
+  ]) {
+    action(id, async () => {
+      if (session) throw Error("Sign out before changing accounts.");
+      const email = el("email").value.trim(),
+        password = el("playerPassword").value;
+      if (
+        !el("email").checkValidity() ||
+        !email ||
+        !password ||
+        (register && password.length < 12)
+      )
+        throw Error(
+          "Use your email and a password of at least 12 characters for signup.",
+        );
+      const data = await api(
+        register ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password",
+        { email, password },
+      );
+      el("playerPassword").value = "";
+      if (data.access_token) await connected(data);
+      else
+        info(
+          "Check your inbox to confirm registration, then return here to sign in.",
+        );
+    });
+  }
   action("pushData", async () => {
     if (remote === undefined) {
       await refresh();
