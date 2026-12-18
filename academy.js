@@ -202,6 +202,20 @@ function progress() {
   retry.disabled=unresolved===0;
   resurrection.append(retry);
   box.append(resurrection);
+  const mastery = node("article","");
+  mastery.className="panel";
+  mastery.append(node("h3","Mastery Tree"),node("p","Master course exercises to unlock your next milestone."));
+  for (const tier of ["Beginner","Intermediate","Advanced"]) {
+    const ids=courses.map((c,i)=>c[0]===tier?i:-1).filter(i=>i>=0);
+    const done=ids.filter(i=>state.wins["unit"+i]).length;
+    const meter=node("progress","");
+    meter.max=Math.max(1,ids.length); meter.value=done; meter.style.width="100%";
+    meter.setAttribute("aria-label",tier+" course mastery");
+    mastery.append(node("h3",tier+" · "+done+" / "+ids.length),meter);
+    const pending=ids.find(i=>!state.wins["unit"+i]);
+    if(pending!==undefined) mastery.append(node("button","Continue "+tier,()=>unit(pending)));
+  }
+  box.append(mastery);
   box.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
