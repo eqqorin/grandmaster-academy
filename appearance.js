@@ -37,11 +37,24 @@
     svg.innerHTML='<defs><linearGradient id="'+id+'"><stop stop-color="'+colors[2]+'"/><stop offset=".24" stop-color="'+colors[0]+'"/><stop offset=".46" stop-color="'+colors[1]+'"/><stop offset=".8" stop-color="'+colors[2]+'"/><stop offset="1" stop-color="'+colors[3]+'"/></linearGradient></defs><ellipse cx="24" cy="48" rx="19" ry="3" fill="#000" opacity=".35"/><g fill="url(#'+id+')" stroke="'+(black?'#a5a5ad':'#654018')+'" stroke-width=".85" stroke-linejoin="round"><path d="'+shapes[ix%6]+'"/><path d="M15 36h18l3 5H12Z"/><path d="M12 41h24l5 5v3H7v-3Z"/></g><path d="M12 45h24" stroke="'+colors[0]+'" opacity=".7" stroke-linecap="round"/>'+(ix%6===3?'<path d="M26 13l-7 11" stroke="'+colors[2]+'" stroke-width="2.5"/>':ix%6===4?'<circle cx="24" cy="19" r="1.5" fill="'+colors[2]+'"/>':'');
     return svg;
   }
+  const royalSheet=new Image();
+  royalSheet.src="assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png";
   function renderedPiece(ix){
-    const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),img=document.createElementNS(ns,"image");
-    const bounds=[0,350,670,925,1225,1500,1774],col=[0,1,4,2,3,5][ix%6],x=bounds[col],w=bounds[col+1]-x,y=ix<6?449:0,h=ix<6?438:449;
-    svg.setAttribute("viewBox",x+" "+y+" "+w+" "+h);svg.setAttribute("aria-hidden","true");svg.style.cssText="position:absolute;inset:6%;width:88%;height:88%;display:block;overflow:hidden;pointer-events:none";
-    img.setAttribute("href","assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png");img.setAttribute("width","1774");img.setAttribute("height","887");svg.append(img);return svg;
+    const canvas=document.createElement("canvas");canvas.width=160;canvas.height=160;
+    canvas.setAttribute("aria-hidden","true");
+    canvas.style.cssText="position:absolute;left:5%;top:5%;width:90%;height:90%;max-width:90%;max-height:90%;display:block;pointer-events:none";
+    const draw=()=>{
+      const ctx=canvas.getContext("2d"), W=royalSheet.naturalWidth,H=royalSheet.naturalHeight;
+      if(!W||!H)return;
+      const edges=[0,350,670,925,1225,1500,1774],col=[0,1,4,2,3,5][ix%6];
+      const x=edges[col]*W/1774,w=(edges[col+1]-edges[col])*W/1774;
+      const y=ix<6?H*.505:0,h=ix<6?H*.495:H*.505;
+      const scale=Math.min(150/w,150/h);
+      ctx.clearRect(0,0,160,160);
+      ctx.drawImage(royalSheet,x,y,w,h,(160-w*scale)/2,155-h*scale,w*scale,h*scale);
+    };
+    if(royalSheet.complete&&royalSheet.naturalWidth)draw();else royalSheet.addEventListener("load",draw,{once:true});
+    return canvas;
   }
   function paint(b) {
     let span = b.querySelector(".piece-custom");
