@@ -42,7 +42,7 @@
   function renderedPiece(ix){
     const canvas=document.createElement("canvas");canvas.width=160;canvas.height=160;
     canvas.setAttribute("aria-hidden","true");
-    canvas.style.cssText="position:absolute;left:5%;top:5%;width:90%;height:90%;max-width:90%;max-height:90%;display:block;pointer-events:none";
+    canvas.style.cssText="position:absolute;left:2%;top:2%;width:96%;height:96%;max-width:96%;max-height:96%;display:block;pointer-events:none";
     const draw=()=>{
       const ctx=canvas.getContext("2d"), W=royalSheet.naturalWidth,H=royalSheet.naturalHeight;
       if(!W||!H)return;
@@ -54,11 +54,11 @@
       const pixels=c.getImageData(0,0,crop.width,crop.height),a=pixels.data,C=crop.width,R=crop.height,seen=new Uint8Array(C*R);let largest=[];
       for(let i=0;i<C*R;i++){if(seen[i]||a[i*4+3]<80)continue;const q=[i];seen[i]=1;for(let j=0;j<q.length;j++){const p=q[j],u=p%C;for(const n of [u?p-1:-1,u<C-1?p+1:-1,p-C,p+C])if(n>=0&&n<C*R&&!seen[n]&&a[n*4+3]>=80){seen[n]=1;q.push(n);}}if(q.length>largest.length)largest=q;}
       const keep=new Uint8Array(C*R);for(const p of largest)keep[p]=1;
-      for(let i=0;i<C*R;i++)if(!keep[i])a[i*4+3]=0;
+      for(let i=0;i<C*R;i++)if(!keep[i] || (ix<6 && ix%6!==0 && Math.floor(i/C)<R*.045))a[i*4+3]=0;
       c.putImageData(pixels,0,0);
-      const scale=Math.min(150/w,150/h);
+      const scale=Math.min(158/w,158/h);
       ctx.clearRect(0,0,160,160);
-      ctx.drawImage(crop,0,0,crop.width,crop.height,(160-w*scale)/2,155-h*scale,w*scale,h*scale);
+      ctx.drawImage(crop,0,0,crop.width,crop.height,(160-w*scale)/2,158-h*scale,w*scale,h*scale);
     };
     if(royalSheet.complete&&royalSheet.naturalWidth)draw();else royalSheet.addEventListener("load",draw,{once:true});
     return canvas;
@@ -128,6 +128,7 @@
     document.documentElement.style.setProperty("--whitepiece", pal[0]);
     document.documentElement.style.setProperty("--blackpiece", pal[1]);
     document.body.dataset.coords = cfg.coords;
+    document.body.dataset.pieceStyle=cfg.piece;
     E("themeChoice").value = cfg.theme;
     E("pieceChoice").value = cfg.piece;
     E("lightChoice").value = colors[0];
