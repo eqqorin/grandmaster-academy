@@ -171,6 +171,28 @@ function progress() {
     [1500, "Strategist"],
   ])
     box.append(node("p", (xp() >= n ? "✓ " : "○ ") + t + " · " + n + " XP"));
+  const dna = node("article", "");
+  dna.className = "panel";
+  dna.append(node("h3","Chess DNA · Training profile"),node("p","Based on completed training exercises, not competitive Elo. Skills without enough evidence remain unassessed."));
+  const evidence = stats();
+  for (const [label, themes] of [
+    ["Tactical awareness",["fork","pin","skewer","discoveredAttack"]],
+    ["Calculation",["mateIn2","mateIn3","sacrifice"]],
+    ["Checkmating",["mateIn1","mateIn2","mateIn3"]],
+    ["Endgame technique",["pawnEndgame","rookEndgame"]]
+  ]) {
+    const records = evidence.filter(([theme]) => themes.includes(theme));
+    const total = records.reduce((n,[,v])=>n+v.total,0);
+    const clean = records.reduce((n,[,v])=>n+v.passed,0);
+    dna.append(node("h3",label));
+    if (total < 5) { dna.append(node("p","Unassessed · " + total + " / 5 completed exercises")); continue; }
+    const score = Math.max(0,Math.min(100,Math.round(100*clean/total)));
+    const bar = node("progress","");
+    bar.max=100; bar.value=score; bar.style.width="100%";
+    bar.setAttribute("aria-label",label+" clean solve percentage");
+    dna.append(bar,node("p",score+"% clean solves · "+total+" completed exercises"));
+  }
+  box.append(dna);
   box.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
