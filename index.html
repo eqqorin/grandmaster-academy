@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=guest1" />
+  ><link rel="stylesheet" href="academy.css?v=public1" />
   <script src="pieces.js"></script>
   <header>
     <div>
@@ -611,19 +611,19 @@
       <div id="lobby" class="layout">
         <div>
           <article class="panel matchStart">
-            <h3>Play a friend</h3>
-            <p id="identity">Guest · Private games only</p>
+            <h3>Find a game</h3>
+            <p id="identity">Guest · Unrated</p>
             <div class="controls" id="setHandle" hidden>
               <label
-                >Public username
+                >Public username · visible in games and standings
                 <input
                   id="handle"
                   maxlength="20"
                   placeholder="3–20 letters, digits or _" /></label
               ><button id="saveHandle">Save name</button>
             </div>
-            <button hidden id="loginOnline" data-go="account">
-              Sign in for matchmaking
+            <button id="loginOnline" data-go="account">
+              Sign in for rated play
             </button>
             <label class="timeLabel"
               >Time per player
@@ -638,11 +638,11 @@
             </label>
             <div class="controls">
               <button class="primary" id="invite">Challenge a friend</button
-              ><button hidden id="casual" disabled>Casual match</button
-              ><button hidden id="rated" disabled>Rated match</button>
+              ><button id="casual" disabled>Casual match</button
+              ><button id="rated" disabled>Rated match</button>
             </div>
             <p class="muted">
-              Friend games are casual. Colors are assigned when you join. Play
+              Choose Casual match to play another person without an account. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
               without engines or outside help.
             </p>
             <div class="controls">
@@ -670,8 +670,20 @@
           <p>Pick a clock and select Challenge a friend. Send the link privately. The first person to join takes the other seat and starts the clock.</p>
           <p>Received a link? Open it and select Join game. Stay in the same browser to reconnect. Your clock keeps running if you leave.</p>
           <p class="muted">This browser stores your guest key. Supabase stores game moves, results and hashed guest identifiers. Clearing browser data removes your access.</p>
-          <select hidden id="period"><option value="all">All time</option></select>
-          <ol hidden id="leaders"></ol>
+          <hr><h3>Academy leaderboard</h3>
+          <label
+            >Period
+            <select id="period">
+              <option value="all">All time</option>
+              <option value="week">This week</option>
+              <option value="day">Today</option>
+            </select></label
+          >
+          <p class="muted">
+            Ranked games only. All time uses academy rating. Daily and weekly
+            standings use points since midnight UTC or Monday UTC.
+          </p>
+          <ol id="leaders"></ol>
         </article>
       </div>
       <div id="match" class="layout" hidden>
@@ -1228,21 +1240,24 @@
         ><button id="exportData">Download my data</button>
         <p id="cloudInfo" role="status"></p>
         <div id="cloud" hidden>
+          <p id="registrationNotice" hidden>New registrations and email codes are paused until email delivery is verified. Existing players can sign in with a password. Guests can play casual matches.</p>
+          <div id="emailOptions">
           <p>
             Challenge a friend with a private link. No account needed.
             Use an email code or sign up with a password and confirm your email.
-            Sessions stay in this tab. Keep backups on shared devices.
+            Forgot your password? Sign in with an email code and choose a new password below. After refreshing, sign in again to resume your game.
           </p>
+          </div>
           <label
             >Email <input type="email" id="email" autocomplete="email" /></label
-          ><button id="sendCode">Email code</button
+          ><span id="codeOptions"><button id="sendCode">Email code</button
           ><label
             >Code
             <input
               id="code"
               autocomplete="one-time-code"
               inputmode="numeric" /></label
-          ><button id="signIn">Verify</button>
+          ><button id="signIn">Verify</button></span>
           <div class="controls">
             <label
               >Password
@@ -1256,6 +1271,12 @@
           </div>
           <div id="sync" hidden>
             <button data-go="online">Play online</button>
+            <details><summary>Change password</summary>
+              <label>New password (12 or more characters)
+                <input id="newPassword" type="password" minlength="12" autocomplete="new-password">
+              </label>
+              <button id="changePassword">Update password</button>
+            </details>
             <p id="revision"></p>
             <button id="pushData">Upload device progress</button
             ><button id="pullData">Restore cloud copy</button
@@ -1269,14 +1290,14 @@
   <footer>
     Grandmaster Academy · Independent chess training · Review refinement
   </footer>
-  <script src="openings.js?v=guest1"></script>
-  <script type="module" src="arena.js?v=guest1"></script>
+  <script src="openings.js?v=public1"></script>
+  <script type="module" src="arena.js?v=public1"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=guest1"></script>
+  <script src="review.js?v=public1"></script>
   <script src="navigation.js"></script>
   <script type="module" src="academy.js"></script>
-  <script type="module" src="account.js?v=guest1"></script>
-  <script type="module" src="online.js?v=guest1"></script>
+  <script type="module" src="account.js?v=public1"></script>
+  <script type="module" src="online.js?v=public1"></script>
 </html>

@@ -1,7 +1,8 @@
 import { Chess } from "./assets/chess.mjs";
-import { project, publishable } from "./config.js?v=guest1";
-const signedIn = () => false;
-const endpoint = project + "/functions/v1/academy-guest";
+import { access, signedIn } from "./account.js?v=public1";
+import { project, publishable } from "./config.js?v=public1";
+
+const endpoint = project + "/functions/v1/academy-public";
 const el = (id) => document.getElementById(id);
 const status = (text) => (el("netState").textContent = text);
 const sideName = (s) => (s === "w" ? "White" : "Black");
@@ -48,8 +49,9 @@ function button(parent, text, fn) {
   return b;
 }
 async function request(op, args = {}) {
-  const headers = { apikey: publishable, "Content-Type": "application/json" };
-
+  const token = await access(),
+    headers = { apikey: publishable, "Content-Type": "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
   const controller = new AbortController(),
     timer = setTimeout(() => controller.abort(), 14000);
   try {
@@ -62,7 +64,7 @@ async function request(op, args = {}) {
       body: JSON.stringify({
         op,
         ...args,
-        guest: guestKey(),
+        ...(!token ? { guest: guestKey() } : {}),
       }),
     });
     const data = await result.json();
@@ -167,7 +169,7 @@ async function run(op, args = {}) {
       if (data.active && op !== "leaders") {
         const current = await request("read", { id: data.active });
         if (seq === epoch && visible) showGame(current, 0);
-      } else showLobby(data);
+      } else showLobby({ ...data, period: args.period });
     } else showGame(data, Math.min(1500, (performance.now() - start) / 2));
   } catch (err) {
     if (seq !== epoch) return;
@@ -206,7 +208,7 @@ function showLobby(data) {
       ? name + " · " + rating + " Elo"
       : signedIn()
         ? "Choose your player name"
-        : "Guest · Private games only") +
+        : "Guest · Unrated") +
     " · " +
     stats.wins +
     " wins · " +
@@ -216,8 +218,10 @@ function showLobby(data) {
     " losses";
   el("setHandle").hidden = !signedIn();
   el("handle").value = name || "";
-  el("loginOnline").hidden = true;
-  el("rated").disabled = el("casual").disabled = !name;
+  el("loginOnline").hidden = signedIn();
+  el("rated").disabled = !name;
+  el("casual").disabled = signedIn() && !name;
+  el("period").value = data.period || "all";
   el("leaders").replaceChildren();
   for (const row of data.leaders) {
     const li = document.createElement("li");
@@ -330,7 +334,9 @@ function showGame(next, latency) {
   } else if (game.waiting) {
     el("gameStatus").textContent =
       game.kind === "queue"
-        ? "Finding a similar rating…"
+        ? game.rated
+          ? "Finding a similar rating…"
+          : "Searching for a player on this clock… Up to 2 minutes."
         : game.kind === "friend"
           ? "Send your friend this link"
           : game.invited
@@ -531,7 +537,8 @@ function invitation() {
     el("roomCode").value = idFrom(location.hash);
     history.replaceState(null, "", location.pathname + location.search);
     page("online");
-  } else if (location.search === "?play=guest" && !location.hash) page("online");
+  } else if (location.search === "?play=guest" && !location.hash)
+    page("online");
 }
 window.addEventListener("hashchange", invitation);
 invitation();
