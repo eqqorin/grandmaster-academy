@@ -1,3 +1,5 @@
+> For the release/public-play candidate follow [PUBLIC-PLAY.md](PUBLIC-PLAY.md). The notes below describe previous builds.
+
 # Guest multiplayer release
 
 The public site supports invitation-only guest games. Email accounts, queues and ratings remain disabled. Apply migrations 001 through 004 in order. Deploy academy-guest with its shared rules.js and gateway JWT verification off. The function verifies guest keys and restricts commands and browser origins. Keep the service credential in Supabase. The development instructions below describe the separate release/v1.1 build.

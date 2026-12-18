@@ -40,3 +40,9 @@ Use the dependencies from the preceding reproduction section. From the repo root
 ## Guest launch
 
 Passed node tests/limits.mjs and tests/multiplayer.mjs. Hosted guest endpoint rejected a missing key (401) and queue access (403). Supabase security advisor returned no lints. LOCAL_GUEST=1 python3 tests/guest.py passed with isolated 390px Chromium contexts and live backend after synchronizing the rematch test on server confirmation. Reconnect refreshes a lobby opened before a rematch request. Real iPhone Safari and load testing remain outstanding.
+
+## Public play candidate
+
+Passed node tests/public.mjs, multiplayer.mjs, policies.mjs and limits.mjs under tests/ with Node 24. The public handler test substitutes Auth and uses PGlite for database calls. Verified casual and rated pairing, guest standings, origin checks, invalid sessions and unverified account rejection.
+
+Passed python3 tests/ranked.py in Chromium and WEBKIT=1 python3 tests/ranked.py in WebKit 26.5 with iPhone 13 emulation. Simulated signup, login and password change responses. Real local database rules. WebKit tapped e2 and e4 and both clients received the move. No actual iOS device, external email delivery, hosted academy-public function or load test. See PUBLIC-PLAY.md.

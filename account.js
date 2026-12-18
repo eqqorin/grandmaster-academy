@@ -1,5 +1,4 @@
-// Cloud accounts remain disabled for guest launch.
-const project = "", publishable = "";
+import { project, publishable } from "./config.js?v=public1";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
 const keys = [
@@ -201,7 +200,7 @@ async function connected(value) {
   await refresh();
 }
 const info = (s) => (el("cloudInfo").textContent = s);
-async function api(path, body) {
+async function api(path, body, method = body ? "POST" : "GET") {
   if (
     session &&
     !path.startsWith("/auth/v1/token") &&
@@ -209,7 +208,7 @@ async function api(path, body) {
   )
     await access();
   const r = await fetch(project + path, {
-    method: body ? "POST" : "GET",
+    method,
     cache: "no-store",
     redirect: "error",
     headers: {
@@ -249,7 +248,11 @@ function clear() {
   remote = undefined;
   el("sync").hidden = true;
   el("revision").textContent = "";
-  el("email").value = el("code").value = "";
+  el("email").value =
+    el("code").value =
+    el("newPassword").value =
+    el("playerPassword").value =
+      "";
   info("Guest mode.");
 }
 if (
@@ -303,6 +306,14 @@ if (
         );
     });
   }
+  action("changePassword", async () => {
+    if (!session) throw Error("Sign in with an email code first.");
+    const password = el("newPassword").value;
+    if (password.length < 12) throw Error("Use at least 12 characters.");
+    await api("/auth/v1/user", { password }, "PUT");
+    el("newPassword").value = "";
+    info("Password updated.");
+  });
   action("pushData", async () => {
     if (remote === undefined) {
       await refresh();
