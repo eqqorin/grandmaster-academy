@@ -316,3 +316,33 @@ body[data-ui="light"] main .hero small {
 .passwordRow input[type=password] + button .slash { display:none; }
 #warmControls { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 0; }
 #warmStatus { font-size:.9rem; font-weight:600; }
+
+
+/* v1.0 visual foundation: preserve existing board and interaction styles. */
+body:not([data-ui="light"]) { background:#101318; color:#edf0f5; }
+body:not([data-ui="light"]) .panel { background:#1a1e26; border-color:#303641; box-shadow:none; }
+body:not([data-ui="light"]) #nav { background:transparent; }
+header { border-bottom:1px solid #8883; }
+main { max-width:1200px; }
+#nav { gap:6px; margin-bottom:20px; padding-block:12px; }
+#nav button { border-radius:8px; font-weight:600; }
+body:not([data-ui="light"]) #nav button.active { background:#30291e; color:#f0cd87; border-color:#665536; }
+main .hero { background:linear-gradient(120deg,#1c2029,#25231f); border-radius:16px; padding:clamp(24px,4vw,52px); }
+main .hero h2 { font:650 clamp(30px,4vw,52px)/1.12 system-ui,sans-serif !important; letter-spacing:-.04em; }
+main .hero p { color:#d0d4dc; }
+main .hero:after { opacity:.45; }
+body[data-ui="light"] main .hero { background:#f0e9da; }
+body[data-ui="light"] main .hero p,body[data-ui="light"] main .hero h2,body[data-ui="light"] main .hero small { color:#30291e; }
+.panel { border-radius:12px; }
+.stat strong { font-variant-numeric:tabular-nums; }
+.lesson { transition:border-color .15s,background-color .15s; }
+button:not(.sq):focus-visible { outline:2px solid #d8b675; outline-offset:3px; }
+@media(max-width:720px) {
+ header { flex-wrap:nowrap; align-items:center; }
+ header h1 { font-size:clamp(12px,3.7vw,17px); letter-spacing:.045em; }
+ main .hero:after { opacity:.12; }
+ main .hero p { max-width:100%; }
+ .mobile-menu { margin-bottom:18px; }
+ .panel { padding:16px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
