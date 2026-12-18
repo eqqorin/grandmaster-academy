@@ -680,3 +680,37 @@ function invitation() {
 }
 window.addEventListener("hashchange", invitation);
 invitation();
+
+ // Independent read-only rankings; never changes the current match.
+let hallSequence = 0;
+async function loadHall() {
+  const seq = ++hallSequence;
+  const list = el("hallLeaders"), msg = el("hallStatus");
+  if (!list || !msg) return;
+  msg.textContent = "Loading rankings…";
+  list.replaceChildren();
+  try {
+    const period = el("hallPeriod").value;
+    const data = await request("leaders", {period});
+    if (seq !== hallSequence) return;
+    if (!Array.isArray(data.leaders)) throw Error("Invalid standings");
+    data.leaders.forEach((row,i)=>{
+      const li=document.createElement("li");
+      const name=document.createElement("strong");
+      name.textContent=String(row.handle);
+      const title=document.createElement("span");
+      title.textContent=["The Immortal","Grand Elite","Royal Master"][i] || (i<10?"Ascendant":"");
+      title.className="hall-title";
+      const score=document.createElement("small");
+      score.textContent=period==="all"?row.rating+" Elo":row.points+" points";
+      li.append(name,title,score);
+      list.append(li);
+    });
+    msg.textContent=data.leaders.length?"":"No rated results in this period.";
+  } catch {
+    if(seq===hallSequence) msg.textContent="Rankings unavailable. Select Refresh rankings to retry.";
+  }
+}
+el("hallRefresh")?.addEventListener("click",loadHall);
+el("hallPeriod")?.addEventListener("change",loadHall);
+window.addEventListener("visit",e=>{if(e.detail==="hall")loadHall();});
