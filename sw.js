@@ -5,7 +5,7 @@ const files = [
   "./?play=guest",
   "index.html",
   "academy.css?v=royal1",
-  "app.webmanifest", "cinematic.js",
+  "app.webmanifest", "cinematic.js","assets/royal-palace.svg",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
     .map(
