@@ -9,11 +9,11 @@
       forest: ["#eeeed2", "#769656"],
       ocean: ["#dce8ef", "#547a99"],
       slate: ["#d9dce1", "#737c8b"],
-      royal: ["#e9ddf4", "#82649e"],
+      royal: ["#e9ddf4", "#48215f"],
     },
     defaults = {
-      theme: "classic",
-      piece: "royalStaunton",
+      theme: "royal",
+      piece: "royal3d",
       light: "#e7d5b1",
       dark: "#91734f",
       coords: "on",
@@ -23,6 +23,7 @@
   try {
     Object.assign(cfg, JSON.parse(localStorage.getItem(key) || "{}"));
   } catch {}
+  if(cfg.piece==="royalStaunton")cfg.piece="royal3d";
   const chars = "♔♕♖♗♘♙♚♛♜♝♞♟",
     solid = "♚♛♜♝♞♟",
     outline = "♔♕♖♗♘♙",
@@ -35,6 +36,12 @@
     const shapes=["M22 9h4v7h7v4h-7v7h-4v-7h-7v-4h7z M14 27Q24 21 34 27L30 39H18Z","M9 19l8 7 7-14 7 14 8-7-6 20H15Z","M10 13h7v7h4v-7h6v7h4v-7h7v14l-6 5v7H16v-7l-6-5Z","M24 8Q39 22 30 30L29 39H19l-1-9Q9 22 24 8Z","M14 39Q13 30 23 23l-10 3-5-5 15-13 3 6Q39 18 34 39Z","M24 11a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M19 28h10l4 11H15Z"];
     svg.innerHTML='<defs><linearGradient id="'+id+'"><stop stop-color="'+colors[2]+'"/><stop offset=".24" stop-color="'+colors[0]+'"/><stop offset=".46" stop-color="'+colors[1]+'"/><stop offset=".8" stop-color="'+colors[2]+'"/><stop offset="1" stop-color="'+colors[3]+'"/></linearGradient></defs><ellipse cx="24" cy="48" rx="19" ry="3" fill="#000" opacity=".35"/><g fill="url(#'+id+')" stroke="'+(black?'#a5a5ad':'#654018')+'" stroke-width=".85" stroke-linejoin="round"><path d="'+shapes[ix%6]+'"/><path d="M15 36h18l3 5H12Z"/><path d="M12 41h24l5 5v3H7v-3Z"/></g><path d="M12 45h24" stroke="'+colors[0]+'" opacity=".7" stroke-linecap="round"/>'+(ix%6===3?'<path d="M26 13l-7 11" stroke="'+colors[2]+'" stroke-width="2.5"/>':ix%6===4?'<circle cx="24" cy="19" r="1.5" fill="'+colors[2]+'"/>':'');
     return svg;
+  }
+  function renderedPiece(ix){
+    const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),img=document.createElementNS(ns,"image");
+    const bounds=[0,350,670,925,1225,1500,1774],col=[0,1,4,2,3,5][ix%6],x=bounds[col],w=bounds[col+1]-x,y=ix<6?447:0,h=ix<6?440:447;
+    svg.setAttribute("viewBox",x+" "+y+" "+w+" "+h);svg.setAttribute("aria-hidden","true");svg.style.width="88%";svg.style.height="88%";svg.style.overflow="hidden";
+    img.setAttribute("href","assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png");img.setAttribute("width","1774");img.setAttribute("height","887");svg.append(img);return svg;
   }
   function paint(b) {
     let span = b.querySelector(".piece-custom");
@@ -54,6 +61,7 @@
       node.replaceWith(span);
     }
     let ix = Number(span.dataset.original);
+    if(cfg.piece==="royal3d"){if(span.dataset.vector!=="rendered"+ix){span.dataset.vector="rendered"+ix;span.style.filter="none";span.replaceChildren(renderedPiece(ix));}return;}
     if(cfg.piece==="royalStaunton"){if(span.dataset.vector!=="royal"+ix){span.dataset.vector="royal"+ix;span.style.filter="none";span.replaceChildren(royalPiece(ix));}return;}
     if (
       cfg.piece === "etched" ||
@@ -114,6 +122,7 @@
         "Appearance applied; browser storage unavailable.";
     }
   }
+  E("pieceChoice").add(new Option("Royal Staunton 3D","royal3d"));
   E("pieceChoice").add(new Option("Royal Staunton — Gold & Obsidian","royalStaunton"));
   let p = E("appearancePreview");
   let rows = ["♜♞♝♛♚♝♞♜", "♟♟♟♟♟♟♟♟", "", "", "", "", "♙♙♙♙♙♙♙♙", "♖♘♗♕♔♗♘♖"];
