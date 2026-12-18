@@ -39,8 +39,8 @@
   }
   function renderedPiece(ix){
     const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),img=document.createElementNS(ns,"image");
-    const bounds=[0,350,670,925,1225,1500,1774],col=[0,1,4,2,3,5][ix%6],x=bounds[col],w=bounds[col+1]-x,y=ix<6?447:0,h=ix<6?440:447;
-    svg.setAttribute("viewBox",x+" "+y+" "+w+" "+h);svg.setAttribute("aria-hidden","true");svg.style.width="88%";svg.style.height="88%";svg.style.overflow="hidden";
+    const bounds=[0,350,670,925,1225,1500,1774],col=[0,1,4,2,3,5][ix%6],x=bounds[col],w=bounds[col+1]-x,y=ix<6?449:0,h=ix<6?438:449;
+    svg.setAttribute("viewBox",x+" "+y+" "+w+" "+h);svg.setAttribute("aria-hidden","true");svg.style.cssText="position:absolute;inset:6%;width:88%;height:88%;display:block;overflow:hidden;pointer-events:none";
     img.setAttribute("href","assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png");img.setAttribute("width","1774");img.setAttribute("height","887");svg.append(img);return svg;
   }
   function paint(b) {
@@ -61,7 +61,8 @@
       node.replaceWith(span);
     }
     let ix = Number(span.dataset.original);
-    if(cfg.piece==="royal3d"){if(span.dataset.vector!=="rendered"+ix){span.dataset.vector="rendered"+ix;span.style.filter="none";span.replaceChildren(renderedPiece(ix));}return;}
+    if(cfg.piece==="royal3d"){if(span.dataset.vector!=="rendered"+ix){span.dataset.vector="rendered"+ix;span.style.filter="none";span.style.position="absolute";span.style.inset="0";span.style.width="100%";span.style.height="100%";span.style.pointerEvents="none";span.replaceChildren(renderedPiece(ix));}return;}
+    span.style.position="";span.style.inset="";span.style.width="";span.style.height="";span.style.pointerEvents="";
     if(cfg.piece==="royalStaunton"){if(span.dataset.vector!=="royal"+ix){span.dataset.vector="royal"+ix;span.style.filter="none";span.replaceChildren(royalPiece(ix));}return;}
     if (
       cfg.piece === "etched" ||
