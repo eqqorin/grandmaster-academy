@@ -79,13 +79,22 @@ with sync_playwright() as p:
         a.select_option("#navChoice", "account")
         a.fill("#email", str(n) + "@example.invalid")
         a.fill("#playerPassword", "local-fixture-only")
+        eye=a.locator('[aria-controls="playerPassword"]')
+        eye.click()
+        expect(a.locator("#playerPassword")).to_have_attribute("type","text")
+        eye.click()
+        expect(a.locator("#playerPassword")).to_have_attribute("type","password")
+        eye.click()
         a.click("#registerPlayer")
+        expect(a.locator("#playerPassword")).to_have_attribute("type","password")
         expect(a.locator("#cloudInfo")).to_contain_text("confirm registration")
         a.fill("#playerPassword", "local-fixture-only")
         a.click("#passwordLogin")
         a.wait_for_selector("#sync")
         a.click("#sync summary")
         a.fill("#newPassword", "test-recovery-only")
+        a.click('[aria-controls="newPassword"]')
+        expect(a.locator("#newPassword")).to_have_attribute("type","text")
         a.click("#changePassword")
         expect(a.locator("#cloudInfo")).to_contain_text("Password updated")
         assert not a.input_value("#newPassword")
@@ -102,10 +111,19 @@ with sync_playwright() as p:
         return a
 
     a = player(1)
+    a.click("#practiceToggle")
+    for sq in ("e2","e4"):
+        a.click('#liveBoard [data-square="'+sq+'"]')
+    expect(a.locator("#warmStatus")).to_contain_text("Your move")
+    expect(a.locator("#liveBoard .last")).to_have_count(2)
+    expect(a.locator("#liveMoves")).to_be_empty()
     b2 = player(2)
     for x in (a, b2):
         x.wait_for_selector('button:text-is("Resign")')
         assert x.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        expect(x.locator("#practiceToggle")).to_be_hidden()
+        expect(x.locator("#liveMoves")).to_be_empty()
+        expect(x.locator("#liveBoard .last")).to_have_count(0)
     if mobile:
         white = a if "White" in a.inner_text("#myName") else b2
         for square in ["e2","e4"]:

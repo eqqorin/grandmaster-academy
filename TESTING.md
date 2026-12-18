@@ -54,3 +54,7 @@ Guest casual queue enabled. Hosted academy-public rejected unauthenticated rated
 ## Sign-in update
 
 Chromium tests/ranked.py passed with simulated Auth. tests/oauth.py verified both simulated provider redirects, proof key exchange, callback URL cleanup and rejection of replay. Live email delivery is owner-tested separately. Google and Apple require provider setup and real sign-in tests.
+
+## Queue practice and password controls
+
+Chromium and iPhone 13 emulation in WebKit passed tests/ranked.py with simulated Auth and disposable PostgreSQL. Verified reveal, masking on signup, password change, computer reply, empty live history, practice dismissal on pairing and rated results. tests/multiplayer.mjs passed clock, checkmate, draw and leaderboard checks. No production test accounts or public results created.

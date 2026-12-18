@@ -1,4 +1,4 @@
-import { project, publishable, registrationEnabled } from "./config.js?v=auth2";
+import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
 const keys = [
@@ -461,3 +461,23 @@ if (
   info(
     "Guest mode · Cloud sync is not configured. Local training and backups are available.",
   );
+
+for (const button of document.querySelectorAll(".eyeToggle")) {
+  const field = el(button.getAttribute("aria-controls"));
+  function reveal(show) {
+    field.type = show ? "text" : "password";
+    button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  }
+  button.onclick = () => reveal(field.type === "password");
+  const mask = () => reveal(false);
+  document.addEventListener("visibilitychange", mask);
+  window.addEventListener("visit", mask);
+  window.addEventListener("pagehide", mask);
+  el("cloud").addEventListener(
+    "click",
+    (event) => {
+      if (event.target.closest("button:not(.eyeToggle)")) mask();
+    },
+    true,
+  );
+}

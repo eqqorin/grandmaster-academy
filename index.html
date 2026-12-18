@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=auth2" />
+  ><link rel="stylesheet" href="academy.css?v=warm1" />
   <script src="pieces.js"></script>
   <header>
     <div>
@@ -690,6 +690,10 @@
         <div class="panel">
           <div class="playerStrip">
             <strong id="opName"></strong><output id="opTime"></output>
+          </div>
+          <div id="warmControls" hidden>
+            <button id="practiceToggle">Practice while waiting</button>
+            <span id="warmStatus" role="status"></span>
           </div>
           <div id="liveBoard" class="board" aria-label="Online chess"></div>
           <div class="playerStrip">
@@ -1245,7 +1249,11 @@
             <p>Use your email and password. New players need at least 12 characters and must confirm their email. Email delivery is being tested.</p>
             <form id="loginForm" class="controls">
               <label>Email <input id="email" type="email" required autocomplete="username" inputmode="email"></label>
-              <label>Password <input id="playerPassword" type="password" required autocomplete="current-password"></label>
+              <div class="passwordField"><label for="playerPassword">Password</label>
+ <div class="passwordRow"><input id="playerPassword" type="password" required autocomplete="current-password">
+ <button type="button" aria-controls="playerPassword" aria-label="Show password" class="eyeToggle">
+ <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+ <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div></div>
               <button class="primary" type="submit" id="passwordLogin">Sign in</button>
               <button type="button" id="registerPlayer">Create account</button>
             </form>
@@ -1263,9 +1271,11 @@
           <div id="sync" hidden>
             <button data-go="online">Play online</button>
             <details><summary>Change password</summary>
-              <label>New password (12 or more characters)
-                <input id="newPassword" type="password" minlength="12" autocomplete="new-password">
-              </label>
+              <div class="passwordField"><label for="newPassword">New password (12 or more characters)</label>
+ <div class="passwordRow"><input id="newPassword" type="password" minlength="12" autocomplete="new-password">
+ <button type="button" aria-controls="newPassword" aria-label="Show password" class="eyeToggle">
+ <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+ <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div></div>
               <button id="changePassword">Update password</button>
             </details>
             <p id="revision"></p>
@@ -1281,14 +1291,14 @@
   <footer>
     Grandmaster Academy · Independent chess training · Review refinement
   </footer>
-  <script src="openings.js?v=auth2"></script>
-  <script type="module" src="arena.js?v=auth2"></script>
+  <script src="openings.js?v=warm1"></script>
+  <script type="module" src="arena.js?v=warm1"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=auth2"></script>
+  <script src="review.js?v=warm1"></script>
   <script src="navigation.js"></script>
   <script type="module" src="academy.js"></script>
-  <script type="module" src="account.js?v=auth2"></script>
-  <script type="module" src="online.js?v=auth2"></script>
+  <script type="module" src="account.js?v=warm1"></script>
+  <script type="module" src="online.js?v=warm1"></script>
 </html>
