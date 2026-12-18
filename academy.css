@@ -423,3 +423,8 @@ body[data-ui="light"] .legacy-copy h2 {text-shadow:none;}
 .royal-shortcuts span {font-size:30px;color:#e9bf72;}
 @media(max-width:720px){.royal-hero{min-height:480px;padding:22px 12px;}.royal-hero .cinematic-stage{height:190px;}.royal-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));}}
 body[data-ui="light"] .royal-hero{background:radial-gradient(ellipse at 50% 45%,#67428a,#21152e 50%,#08090e 85%);}
+
+/* Palace artwork, served locally once the asset is uploaded. */
+.royal-hero {background-image:linear-gradient(180deg,#080610b8 0%,transparent 38%,transparent 65%,#080610e8 100%),url("assets/royal-palace.webp"),radial-gradient(ellipse,#67428a,#08090e);background-size:cover;background-position:center;min-height: min(780px, 85vh);}
+.royal-hero:has(.royal-heading) .cinematic-stage {visibility:hidden;}
+@media(max-width:720px){.royal-hero{min-height:620px;background-position:center;}.royal-heading h2{font-size:clamp(32px,9vw,58px);}}
