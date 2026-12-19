@@ -598,8 +598,8 @@ body .quickPath button.realmGate{min-height:58px;font:600 18px Georgia,serif}
 #kingdomCampaign .kingdom-card .controls{gap:8px;}
 #kingdomCampaign .kingdom-card button{min-height:44px;padding:9px 12px;}
 #kingdomCampaign .kingdom-card button:disabled{opacity:.65;}
-#kingdomCampaign progress,#syllabus progress{appearance:none;-webkit-appearance:none;height:10px;border:1px solid #98733f;border-radius:10px;background:#100b19;overflow:hidden;}
-#kingdomCampaign progress::-webkit-progress-bar,#syllabus progress::-webkit-progress-bar{background:#100b19;border-radius:10px;}
-#kingdomCampaign progress::-webkit-progress-value,#syllabus progress::-webkit-progress-value{background:linear-gradient(90deg,#b78a43,#ffe4a2);border-radius:10px;}
-#kingdomCampaign progress::-moz-progress-bar,#syllabus progress::-moz-progress-bar{background:#e9c37e;border-radius:10px;}
+body progress{appearance:none;-webkit-appearance:none;height:10px;border:1px solid #98733f;border-radius:10px;background:#100b19;overflow:hidden;}
+body progress::-webkit-progress-bar{background:#100b19;border-radius:10px;}
+body progress::-webkit-progress-value{background:linear-gradient(90deg,#b78a43,#ffe4a2);border-radius:10px;}
+body progress::-moz-progress-bar{background:#e9c37e;border-radius:10px;}
 @media(max-width:900px){body main{padding-bottom:calc(110px + env(safe-area-inset-bottom));}#kingdomCampaign .kingdom-card{padding:14px;}#kingdomCampaign .kingdom-card .controls{display:flex;flex-wrap:wrap;}}
