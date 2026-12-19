@@ -1,12 +1,12 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "41e";
+const cacheName = prefix + "41f";
 const files = [
   "./",
   "./?play=guest",
   "realms.js?v=36",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "index.html",
-  "academy.css?v=realm36",
+  "academy.css?v=kingdom41f",
   "app.webmanifest", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
@@ -24,7 +24,7 @@ const files = [
           "review",
         ].includes(x)
           ? (x === "account" ? "?v=cloud10" : x === "online" ? "?v=perf41b" : x === "openings" ? "?v=legacy3" : "?v=warm1")
-          : (x === "academy" ? "?v=learn41e" : x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=learn41e" : "")),
+          : (x === "academy" ? "?v=kingdom41f" : x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=learn41e" : "")),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")
