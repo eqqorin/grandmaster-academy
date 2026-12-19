@@ -1235,18 +1235,13 @@
     </section>
     <section class="hidden" id="account">
       <div class="panel">
-        <h2>Account & backups</h2>
-        <p>
-          Guest training saves to this browser. On a shared device, use a
-          separate browser profile. Signing out leaves local progress here.
-        </p>
-        <button data-go="course">Backup &amp; restore</button
-        ><button id="exportData">Download my data</button>
+        <h2>My Account</h2>
+        <p>Sign in to save your training progress automatically.</p>
         <p id="cloudInfo" role="status"></p>
         <div id="cloud" hidden>
           <div id="credentials">
-            <h3>Player sign-in</h3>
-            <p>Use your email and password. New players need at least 12 characters and must confirm their email. Email delivery is being tested.</p>
+            <h3>Player sign-in</h3><div class="controls"><button hidden id="google" type="button">Continue with Google</button></div>
+            <p>Use your email and password. New players need at least 12 characters and must confirm their email. </p>
             <form id="loginForm" class="controls">
               <label>Email <input id="email" type="email" required autocomplete="username" inputmode="email"></label>
               <div class="passwordField"><label for="playerPassword">Password</label>
@@ -1263,10 +1258,7 @@
               <label>Code <input id="code" autocomplete="one-time-code" inputmode="numeric"></label>
               <button id="signIn">Verify code</button>
             </details>
-            <div class="controls">
-              <button hidden id="google">Continue with Google</button>
-              <button hidden id="apple">Continue with Apple</button>
-            </div>
+            
           </div>
           <div id="sync" hidden>
             <button data-go="online">Play online</button>
@@ -1278,11 +1270,10 @@
  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div></div>
               <button id="changePassword">Update password</button>
             </details>
-            <p id="revision"></p>
+            <div id="cloudRecovery" hidden><p id="revision"></p>
             <button id="pushData">Upload device progress</button
-            ><button id="pullData">Restore cloud copy</button
-            ><button id="logout">Sign out</button
-            ><button id="erase">Delete cloud account</button>
+            ><button id="pullData">Restore cloud copy</button></div><button id="logout">Sign out</button
+            ><details><summary>Privacy &amp; account management</summary><button id="exportData">Download my data</button><button id="erase">Delete cloud account</button></details>
           </div>
         </div>
       </div>
@@ -1299,6 +1290,6 @@
   <script src="review.js?v=warm1"></script>
   <script src="navigation.js?v=legacy4"></script>
   <script type="module" src="academy.js"></script>
-  <script type="module" src="account.js?v=cloud8"></script>
-  <script type="module" src="online.js?v=fast8"></script>
+  <script type="module" src="account.js?v=cloud9"></script>
+  <script type="module" src="online.js?v=fast9"></script>
 </html>
