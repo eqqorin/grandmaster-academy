@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=warm1";
+import { access, signedIn } from "./account.js?v=cloud2";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
