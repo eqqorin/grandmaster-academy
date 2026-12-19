@@ -83,8 +83,13 @@
   }
   install.onclick = homeInstall.onclick = installApp;
   homeInstall.className = "royal-install";
-  document.body.prepend(homeInstall);
-  Object.assign(homeInstall.style, {display:"block", margin:"12px auto", minHeight:"44px", padding:"10px 24px", background:"#e9c37e", color:"#201329", fontWeight:"700", borderRadius:"10px"});
+  const installBar = document.createElement("div");
+  installBar.className = "academy-install-bar";
+  const brand = document.createElement("strong"); brand.textContent = "♞ Grandmaster Academy";
+  installBar.append(brand, homeInstall);
+  document.body.prepend(installBar);
+  Object.assign(installBar.style,{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"8px",padding:"8px 12px",borderBottom:"1px solid #8b6c39"});
+  Object.assign(homeInstall.style, {display:"block", margin:"0", minHeight:"44px", padding:"10px 14px", background:"#e9c37e", color:"#201329", fontWeight:"700", borderRadius:"10px"});
   homeInstall.style.setProperty("display", installed() ? "none" : "block");
   refreshInstall();
   tools.append(theme, install);
