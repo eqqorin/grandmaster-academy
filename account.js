@@ -92,10 +92,10 @@ function validate(data) {
   }
   return data;
 }
-function restore(data, owner = null) {
+function restore(data, owner = null, freshDevice = false) {
   validate(data);
   if (
-    !confirm(
+    !freshDevice && !confirm(
       "Replace included records on this device? A recovery copy will be saved first.",
     )
   )
@@ -204,7 +204,8 @@ async function connected(value) {
   await refresh();
   if (remote && !localStorage.getItem("gm-sync-owner") &&
       keys.every(k => k === "gm-ui-mode" || localStorage.getItem(k) === null)) {
-    info("Cloud progress available. Download to restore this account on this device.");
+    restore(remote.payload, session.user.id, true);
+    return;
   }
   await enableAutoSync();
 }
