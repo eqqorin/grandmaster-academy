@@ -401,7 +401,7 @@ function campaign() {
     const bossRemaining = guardian.filter(r=>!state.wins[r[0]]);
     const ready = trial.length===themes.length*3 && guardian.length===(i<5?3:5) && lessons.length>0;
     const complete = ready && lessonDone===lessons.length && !remaining.length && !bossRemaining.length;
-    const card = node("article",""); card.className="panel kingdom-card";
+    const card = node("article",""); card.className="panel kingdom-card"; card.dataset.kingdom=String(i+1); card.dataset.locked=String(!unlocked);
     card.append(node("small","KINGDOM "+(i+1)+" · "+(unlocked?(complete?"CONQUERED":"AVAILABLE"):"LOCKED")),
       node("h3",name),node("p",i<5?"Target skill · "+band+" Elo":"Expert challenge · five guardian positions"));
     const total=lessons.length+trial.length+guardian.length;
@@ -416,7 +416,8 @@ function campaign() {
     final.disabled=!unlocked||!ready||lessonDone!==lessons.length||remaining.length>0;
     const actions=node("div","");actions.className="controls";actions.append(lesson,challenge,final);card.append(actions);
     if(!ready)card.append(node("p","Puzzle trials loading or unavailable."));
-    if(!unlocked)card.append(node("p","Conquer the previous kingdom to unlock."));
+    if(!unlocked)card.append(node("p","Unlock by conquering "+kingdoms[i-1][0]+"."));
+    else if(!complete && ready)card.append(node("p",lessonDone!==lessons.length?"Next: finish the remaining lessons.":remaining.length?"Next: complete the mastery trial.":"Next: defeat "+boss+"."));
     root.append(card);
     unlocked=unlocked&&complete;
   });
