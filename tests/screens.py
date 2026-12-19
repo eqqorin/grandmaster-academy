@@ -1,0 +1,32 @@
+import os
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+ b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ a=b.new_page(service_workers='block')
+ a.set_default_timeout(5000)
+ errors=[]
+ a.on("pageerror",lambda e:errors.append(str(e)))
+ def route(r):
+  data={'online':4,'profiles':12,'completed':20,'members':3,'active':1,'stats':{'wins':0,'games':0,'draws':0},'history':[],'awards':[{'month':'2026-01','place':2}],'leaders':[{'place':i,'handle':'TestUser'+str(i),'played':i,'mine':i==2,'medals':1,'points':20-i,'rating':200} for i in range(1,12)]}
+  r.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
+ a.route('https://*.supabase.co/**',route)
+ a.goto('http://127.0.0.1:8105/')
+ for width in [390,1280,768,320]:
+  a.set_viewport_size(dict(width=width,height=844))
+  for k in ['home','hall','paths','progress','arena','online','account','lab','gameReview','library','settings','coach','review','tactics','train','book','catalog','course']:
+   a.evaluate("k=>page(k)",k)
+   if k in ('home','hall','paths','progress') and width in [390,1280]:
+    a.wait_for_timeout(500)
+    a.screenshot(path=f'../scratch/{k}{width}.jpg')
+   if a.evaluate('document.documentElement.scrollWidth>innerWidth'):print('Overflow',k,width,flush=True)
+   if k=='hall':
+    expect(a.locator('#hall .currentRank')).to_have_count(1)
+    for period in ['day','week','all','season']:
+     a.select_option('#hallPeriod',period)
+     expect(a.locator('#royalPodium article')).to_have_count(3)
+ print('errors',errors,flush=True)
+ a.evaluate("page('paths')")
+ a.click('.guardian button')
+ expect(a.locator('#battleBanner')).to_be_visible()
+ assert not errors
+ print('PASS')

@@ -7,11 +7,15 @@
     o.textContent = b.textContent;
     choice.append(o);
   }
+  const menuLabel=new Option("All tools","",true,true);
+  menuLabel.disabled=true;
+  choice.prepend(menuLabel);
+  choice.setAttribute("aria-label","All academy tools");
   choice.onchange = () =>
     nav.querySelector('[data-page="' + choice.value + '"]').click();
   new MutationObserver(() => {
     let b = nav.querySelector(".active");
-    if (b) choice.value = b.dataset.page;
+    if (b) choice.value = ["home","online","paths","hall","account"].includes(b.dataset.page)?"":b.dataset.page;
     else choice.selectedIndex = -1;
   }).observe(nav, {
     subtree: true,

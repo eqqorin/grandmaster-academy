@@ -55,7 +55,7 @@ async function request(op, args = {}) {
   const controller = new AbortController(),
     timer = setTimeout(() => controller.abort(), 14000);
   try {
-    const result = await fetch(endpoint, {
+    const result = await fetch(op==="kingdom"?project+"/functions/v1/academy-kingdom":endpoint, {
       method: "POST",
       cache: "no-store",
       redirect: "error",
@@ -64,7 +64,7 @@ async function request(op, args = {}) {
       body: JSON.stringify({
         op,
         ...args,
-        ...(!token ? { guest: guestKey() } : {}),
+        ...(!token || op==="kingdom" ? { guest: guestKey() } : {}),
       }),
     });
     const data = await result.json();
@@ -230,11 +230,7 @@ function showLobby(data) {
     community.setAttribute("aria-live","polite");
     el("leaders").before(community);
   }
-  community.textContent="Loading community statistics…";
-  request("community").then(c=>{
-    if(!["profiles","completed","unfinished"].every(k=>Number.isSafeInteger(c[k])&&c[k]>=0)) throw Error("Invalid counts");
-    community.textContent=c.profiles+" player profiles · "+c.completed+" completed games · "+c.unfinished+" unfinished paired matches";
-  }).catch(()=>{community.textContent="Community statistics temporarily unavailable.";});
+  community.textContent=el("royalOnline").textContent==="—"?el("royalCountStatus").textContent:el("royalOnline").textContent+" online · "+el("royalMatches").textContent+" live games · "+el("royalGames").textContent+" completed";
   el("leaders").replaceChildren();
   for (const row of data.leaders) {
     const li = document.createElement("li");
@@ -696,23 +692,43 @@ async function loadHall() {
   list.replaceChildren(); el("royalPodium")?.replaceChildren();
   try {
     const period = el("hallPeriod").value;
-    const data = await request("leaders", {period});
+    el("periodNote").textContent=period==="all"?"Ranked by competitive Elo. New players start at 200.":period==="season"?"Monthly titles · #1 The Immortal · #2 Grand Elite · #3 Royal Master · #4–10 Ascendant":"One point per win, half a point per draw. Resets at midnight UTC "+(period==="week"?"on Monday.":"each day.");
+    el("seasonRules").hidden=period!=="season";
+    el("medalCase").replaceChildren();
+    const data = await request("kingdom", {period});
     if (seq !== hallSequence) return;
     if (!Array.isArray(data.leaders)) throw Error("Invalid standings");
     const podium=el("royalPodium"); podium?.replaceChildren();
-    data.leaders.forEach((row,i)=>{
+    for(const award of data.awards){
+      const badge=document.createElement("span");
+      badge.className="medal";
+      badge.textContent="♛ "+award.month.slice(0,7)+" · #"+award.place+" · "+honor(award.place);
+      el("medalCase").append(badge);
+    }
+    if(!data.leaders.length){
+      for(let i=0;i<3;i++){
+        const card=document.createElement("article");card.className="royal-podium rank-"+(i+1);
+        const mark=document.createElement("div");mark.className="podium-crown";mark.textContent=["♛","♜","♞"][i];
+        const title=document.createElement("span");title.className="hall-title";title.textContent=honor(i+1);
+        const caption=document.createElement("small");caption.textContent="#"+(i+1)+" · Unclaimed";
+        card.append(mark,title,caption);podium.append(card);
+      }
+    }
+    data.leaders.forEach(row=>{
+      const i=row.place-1;
       const li=document.createElement("li");
       const name=document.createElement("strong");
-      name.textContent=String(row.handle);
+      name.textContent=row.handle+(row.mine?" · You":"");li.value=row.place;li.classList.toggle("currentRank",row.mine);
       const title=document.createElement("span");
-      title.textContent=["The Immortal","Grand Elite","Royal Master"][i] || (i<10?"Ascendant":"");
+      title.textContent=honor(row.place);
       title.className="hall-title";
       const score=document.createElement("small");
-      score.textContent=period==="all"?row.rating+" Elo":row.points+" points";
+      score.textContent=(period==="all"?row.rating+" Elo":row.points+" pts · "+row.rating+" Elo")+" · "+row.played+" games"+(row.medals?" · "+row.medals+" medals":"");
       li.append(name,title,score);
-      if(i<3 && podium){ const card=document.createElement("article"); card.className="royal-podium rank-"+(i+1); const crown=document.createElement("div"); crown.className="podium-crown"; crown.textContent=["♛","♜","♞"][i]; const rank=document.createElement("small");rank.textContent="#"+(i+1);card.append(crown,rank,name.cloneNode(true),title.cloneNode(true),score.cloneNode(true));podium.append(card); } else list.append(li);
+      if(i<3 && podium){ const card=document.createElement("article"); card.className="royal-podium rank-"+(i+1); card.classList.toggle("currentRank",row.mine); const crown=document.createElement("div"); crown.className="podium-crown"; crown.textContent=["♛","♜","♞"][i]; const rank=document.createElement("small");rank.textContent="#"+(i+1);card.append(crown,rank,name.cloneNode(true),title.cloneNode(true),score.cloneNode(true));podium.append(card); } else list.append(li);
     });
-    msg.textContent=data.leaders.length?"":"No rated results in this period.";
+    const me=data.leaders.find(r=>r.mine),cut=data.leaders.find(r=>r.place===10);
+    msg.textContent=data.leaders.length?(me?"Your place · #"+me.place+(period==="season"&&me.place>10&&cut?" · "+(cut.points-me.points+1)+" more points to pass the current top ten cutoff":""):"Top players this period"):"No qualifying games yet. Play a rated match to open the standings.";
   } catch {
     if(seq===hallSequence) msg.textContent="Rankings unavailable. Select Refresh rankings to retry.";
   }
@@ -721,5 +737,26 @@ el("hallRefresh")?.addEventListener("click",loadHall);
 el("hallPeriod")?.addEventListener("change",loadHall);
 window.addEventListener("visit",e=>{if(e.detail==="hall")loadHall();});
 
-async function royalCounts(){if(document.hidden)return;try{const d=await request("community");for(const [key,id] of [["profiles","royalMembers"],["completed","royalGames"],["unfinished","royalMatches"]]){if(!Number.isSafeInteger(d[key])||d[key]<0)throw Error("counts");el(id).textContent=d[key].toLocaleString();}el("royalCountStatus").textContent="Updated "+new Date().toLocaleTimeString();}catch{el("royalCountStatus").textContent="Community counts temporarily unavailable";}}
-royalCounts();setInterval(royalCounts,60000);
+function honor(place){
+ return ["The Immortal","Grand Elite","Royal Master"][place-1] || (place<=10?"Ascendant":"");
+}
+const counters={online:"royalOnline",members:"royalSigned",profiles:"royalMembers",completed:"royalGames",active:"royalMatches"};
+let checking=false;
+async function royalCounts(){
+ if(document.hidden||checking)return;
+ checking=true;
+ try{
+ const d=await request("kingdom",{period:"pulse"});
+ if(!Object.keys(counters).every(k=>Number.isSafeInteger(d[k])&&d[k]>=0))throw Error();
+ for(const [key,id] of Object.entries(counters))el(id).textContent=d[key].toLocaleString();
+ el("royalCountStatus").textContent="Active in the last 90 seconds · Updated "+new Date().toLocaleTimeString();
+ if(el("communityCounts"))el("communityCounts").textContent=d.online+" online · "+d.active+" live games · "+d.completed+" completed";
+ }catch{
+ for(const id of Object.values(counters))el(id).textContent="—";
+ el("royalCountStatus").textContent="Live counts unavailable. Retrying automatically.";
+ if(el("communityCounts"))el("communityCounts").textContent="Live counts unavailable.";
+ }finally{checking=false;}
+}
+royalCounts();setInterval(royalCounts,45000);
+window.addEventListener("identityChanged",royalCounts);
+document.addEventListener("visibilitychange",royalCounts);

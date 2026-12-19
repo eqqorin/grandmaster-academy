@@ -566,14 +566,14 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=royal34" />
+  ><link rel="stylesheet" href="academy.css?v=living35" />
   <script src="pieces.js"></script>
   <header>
     <div>
       <h1>♞ GRANDMASTER ACADEMY</h1>
       <small>THE ROAD TO MASTERY</small>
     </div>
-    <small>ROYAL ASCENSION</small>
+    <small>LIVING KINGDOM</small>
   </header>
   <main>
     <div class="mobile-menu">
@@ -718,8 +718,19 @@
         </div>
       </div>
     </section>
-    <div class="legacy-hero royal-hero" id="legacyHero"><div class="royal-heading"><small>THE ROAD TO MASTERY</small><h2>Grandmaster<br>Academy</h2><p>Every legend starts somewhere.</p></div><div class="legacy-mark cinematic-stage" aria-hidden="true"><canvas id="cinematicScene" width="640" height="480"></canvas><span class="cinematic-fallback">♚</span></div><div class="royal-community"><div><strong id="royalMembers">—</strong><small>Player profiles</small></div><div><strong id="royalGames">—</strong><small>Completed online games</small></div><div><strong id="royalMatches">—</strong><small>Unfinished matches</small></div><small id="royalCountStatus" role="status">Loading community totals…</small></div><div class="royal-actions"><button class="primary" data-go="paths">Begin training</button><div class="royal-shortcuts"><button data-go="review"><span aria-hidden="true">♜</span>Daily review</button><button data-go="online"><span aria-hidden="true">♞</span>Play online</button><button data-go="gameReview"><span aria-hidden="true">♝</span>Analyze game</button><button data-go="settings"><span aria-hidden="true">♛</span>Customize</button></div></div></div><section id="home"></section>
-    <section id="hall" class="hidden"><div class="panel legacy-hall"><small>THE LEGACY COLLECTION / COMPETE</small><h2>Hall of Legends</h2><p>Earn your place among the academy’s finest.</p><div class="controls"><button data-go="online" class="primary">Enter the arena</button><button id="hallRefresh">Refresh rankings</button></div></div><div class="panel"><label>Ranking period <select id="hallPeriod"><option value="all">All time · Elo</option><option value="week">This week · Points</option><option value="day">Today · Points</option></select></label><p id="hallStatus" role="status">Loading rankings…</p><div id="royalPodium" class="royal-podium-grid"></div><ol id="hallLeaders" start="4"></ol><small>Rated games only. Titles reflect the selected period, not official chess titles.</small></div></section><section id="library" class="hidden">
+    <div class="legacy-hero royal-hero" id="legacyHero">
+ <div class="royal-heading"><small>THE LIVING KINGDOM</small><h2>Grandmaster<br>Academy</h2>
+ <div class="controls"><button class="primary" data-go="online">Play online</button><button data-go="paths">Enter campaign</button></div></div>
+ <div class="royal-community">
+ <div><strong id="royalOnline">—</strong><small>Online now</small></div>
+ <div><strong id="royalSigned">—</strong><small>Signed in now</small></div>
+ <div><strong id="royalMatches">—</strong><small>Live games</small></div>
+ <div><strong id="royalGames">—</strong><small>Games played</small></div>
+ <div><strong id="royalMembers">—</strong><small>Profiles</small></div>
+ <small id="royalCountStatus">Connecting to the kingdom…</small></div></div>
+ <div class="quickPath"><button data-go="review">Daily review</button><button data-go="gameReview">Analyze game</button><button data-go="hall">Hall of Legends</button><button data-go="progress">Quests &amp; rewards</button></div>
+ <section id="home"></section>
+    <section id="hall" class="hidden"><div class="panel legacy-hall"><small>MONTHLY COMPETITION</small><h2>Hall of Legends</h2><p>Win ranked games to earn your place on the podium.</p><div class="controls"><button data-go="online" class="primary">Enter the arena</button><button id="hallRefresh">Refresh rankings</button></div></div><div class="panel"><label>Ranking period <select id="hallPeriod"><option value="season">Season · This month</option><option value="all">All time · Elo</option><option value="week">This week · Points</option><option value="day">Today · Points</option></select></label><p id="periodNote"></p><p id="seasonRules">Each UTC month, earn 3 points for a win and 1 for a draw. Only the first three qualifying games per opponent each UTC day count. Play six moves per side or finish by checkmate. Ties favor more opponents, then earlier finishes. The top ten keep a permanent medal.</p><div id="medalCase"></div><p id="hallStatus" role="status">Loading rankings…</p><div id="royalPodium" class="royal-podium-grid"></div><ol id="hallLeaders" start="4"></ol><small>Rated games only. Titles reflect the selected period, not official chess titles.</small></div></section><section id="library" class="hidden">
       <div class="panel">
         <h2>Opening encyclopedia</h2>
         <p class="muted">Learn the main line, then recall it without hints.</p>
@@ -1157,7 +1168,7 @@
       </p>
       <div id="syllabus"></div>
     </section>
-    <section class="hidden" id="lab">
+    <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
       <div class="controls">
         <label
           >Practice focus
@@ -1288,8 +1299,8 @@
   <script src="appearance.js?v=royal17"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=legacy4"></script>
-  <script type="module" src="academy.js?v=kingdom1"></script>
+  <script src="navigation.js?v=living35"></script>
+  <script type="module" src="academy.js?v=living35"></script>
   <script type="module" src="account.js?v=cloud10"></script>
-  <script type="module" src="online.js?v=fast11"></script>
+  <script type="module" src="online.js?v=living35"></script>
 </html>
