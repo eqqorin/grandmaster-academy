@@ -212,11 +212,12 @@ async function connected(value) {
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
   if (remote && !localStorage.getItem("gm-sync-owner") &&
-      keys.every(k => k === "gm-ui-mode" || localStorage.getItem(k) === null)) {
+      pristine(validate(snapshot()))) {
     restore(remote.payload, session.user.id, true);
     return;
   }
   await enableAutoSync();
+  await autoSave();
 }
 const info = (s) => (el("cloudInfo").textContent = s);
 // Automatic saves use the existing revision-checked RPC. Never overwrite
@@ -231,13 +232,27 @@ function canonical(value) {
 const syncJSON = value => JSON.stringify(canonical(value));
 
 function resetAutoSync() { syncBase = null; syncOwner = null; }
+function pristine(data) {
+  const emptyObject = v => obj(v) && Object.keys(v).length === 0;
+  return keys.every(k => {
+    const v = data[k];
+    if (k === "gm-ui-mode" || k === "gm-appearance") return true;
+    if (k === "gm-lines") return Array.isArray(v) && !v.length;
+    if (emptyObject(v)) return true;
+    if (k === "gm-study") return obj(v) && Object.entries(v).every(([key, value]) =>
+      (["wins","tries","days","cosmetics","questClaims"].includes(key) && emptyObject(value)) ||
+      (key === "rating" && value === 1000) || (key === "bonus" && value === 0));
+    if (k === "gm-daily-plan") return obj(v) && Object.keys(v).every(key => ["day","done"].includes(key)) && Array.isArray(v.done) && !v.done.length;
+    if (k === "gm-coach-v1") return obj(v) && Object.keys(v).every(key => key === "daily") &&
+      obj(v.daily) && Object.keys(v.daily).every(key => ["day","base","weakest"].includes(key));
+    return false;
+  });
+}
 async function enableAutoSync() {
   const owner = session?.user?.id;
   if (!owner || remote === undefined) return;
   const local = validate(snapshot());
-  const empty = keys.every(k => k === "gm-ui-mode" || k === "gm-appearance" ||
-    (k === "gm-lines" ? Array.isArray(local[k]) && local[k].length === 0 :
-      obj(local[k]) && Object.keys(local[k]).length === 0));
+  const empty = pristine(local);
   if (!remote && empty && !localStorage.getItem("gm-sync-owner")) {
     localStorage.setItem("gm-sync-owner", owner);
   }
