@@ -70,6 +70,8 @@
     const dialog = document.createElement("dialog");
     Object.assign(dialog.style,{width:"min(90vw,420px)",maxWidth:"90vw",padding:"24px",border:"1px solid #b99257",borderRadius:"16px",background:"#201329",color:"#fff5e6",boxSizing:"border-box"});
     const heading=document.createElement("h2"); heading.textContent="Install Grandmaster Academy";
+    heading.id="installTitle";
+    dialog.setAttribute("aria-labelledby",heading.id);
     const intro=document.createElement("p"); intro.textContent="Free access from your home screen.";
     const steps=document.createElement("ol");
     for(const step of ios ? ["Open this website in Safari.","Tap the Share button (square with an upward arrow).","Choose Add to Home Screen. If needed, scroll down or tap More.","Tap Add to finish."] : ["Open your browser menu.","Choose Install app or Add to Home screen, if available.","Confirm installation."]){
@@ -79,7 +81,11 @@
     close.onclick=()=>dialog.close();
     dialog.append(heading,intro,steps,close);document.body.append(dialog);
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
-    dialog.showModal();
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else {
+      dialog.remove();
+      alert([...steps.children].map(step=>step.textContent).join("\n"));
+    }
   }
   install.onclick = homeInstall.onclick = installApp;
   homeInstall.className = "royal-install";
@@ -107,9 +113,9 @@
   document.body.append(bottom);
   const sync=()=>{for(const b of bottom.querySelectorAll("button")){const active=nav.querySelector(".active")?.dataset.page===b.dataset.destination;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}};
   new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});sync();
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape" && nav.classList.contains("royal-open")){close();toggle.focus();}});
   const score=document.createElement("div");score.className="royal-score panel";score.innerHTML='<div><small>ACADEMY EXPERIENCE</small><strong id="royalXP">—</strong></div><div><small>TRAINING RANK</small><strong id="royalRank">—</strong></div><progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress><small id="royalLevel"></small>';
   document.getElementById("legacyHero").after(score);
   function refreshScore(){const data=window.academyScore?.();if(!data||!Number.isFinite(data.xp))return;document.getElementById("royalXP").textContent=data.xp.toLocaleString()+" XP";document.getElementById("royalRank").textContent=data.rank;document.getElementById("royalXPBar").value=data.xp%100;document.getElementById("royalLevel").textContent="Level "+(Math.floor(data.xp/100)+1)+" · "+(100-data.xp%100)+" XP to next level";}
-  window.addEventListener("load",refreshScore);document.addEventListener("visibilitychange",refreshScore);nav.addEventListener("click",()=>queueMicrotask(refreshScore));document.addEventListener("click",()=>queueMicrotask(refreshScore));refreshScore();
+  window.addEventListener("load",refreshScore);document.addEventListener("visibilitychange",refreshScore);document.addEventListener("click",()=>queueMicrotask(refreshScore));refreshScore();
 })();

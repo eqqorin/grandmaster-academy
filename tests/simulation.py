@@ -14,7 +14,7 @@ with sync_playwright() as p:
         p.webkit.launch()
         if os.getenv("WEBKIT")
         else p.chromium.launch(
-            executable_path="/usr/bin/chromium", args=["--no-sandbox"]
+             args=["--no-sandbox"]
         )
     )
     a = b.new_page(viewport=dict(width=390, height=850))
@@ -29,7 +29,7 @@ with sync_playwright() as p:
 
     def move(u):
         for s in [u[:2], u[2:]]:
-            a.click('#aboard [aria-label="' + s + '"]')
+            a.click('#aboard [data-square="' + s + '"]')
 
     def wait():
         a.wait_for_selector("#responses strong")

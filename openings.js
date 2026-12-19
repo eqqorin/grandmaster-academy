@@ -213,6 +213,7 @@ const glyph = {
   p: "♟︎",
 };
 const files = "abcdefgh";
+const openingPieceNames = {k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn"};
 let lesson = lessons[0],
   mode = "learn",
   color = "w",
@@ -436,7 +437,7 @@ function render() {
       s = f + r,
       p = b[s] || "",
       show = (mode === "learn" || hinted) && expected.slice(0, 2) === s;
-    return `<button aria-label="${s} ${p}" class="sq ${targets.includes(s) ? "legal" : ""} ${last && [last.from, last.to].includes(s) ? "last" : ""} ${(Math.floor(i / 8) + (i % 8)) % 2 ? "dark" : "light"} ${p && p === p.toUpperCase() ? "white" : "black"} ${selected === s || show ? "selected" : ""}" data-square="${s}">${glyph[p] || ""}<span class="coord">${s}</span></button>`;
+    return `<button aria-label="${s} ${p ? (p === p.toUpperCase() ? "White " : "Black ") + openingPieceNames[p.toLowerCase()] : "empty"}" class="sq ${targets.includes(s) ? "legal" : ""} ${last && [last.from, last.to].includes(s) ? "last" : ""} ${(Math.floor(i / 8) + (i % 8)) % 2 ? "dark" : "light"} ${p && p === p.toUpperCase() ? "white" : "black"} ${selected === s || show ? "selected" : ""}" data-square="${s}">${glyph[p] || ""}<span class="coord">${s}</span></button>`;
   }).join("");
   $("board")
     .querySelectorAll("[data-square]")

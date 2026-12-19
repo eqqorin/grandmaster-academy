@@ -1,0 +1,40 @@
+name: v42 isolated regression
+on:
+  push:
+    branches: [dev/v42-global-rc]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-save --ignore-scripts @electric-sql/pglite@0.6.3
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium webkit
+      - run: |
+          node tests/validate.mjs
+          node tests/v42.mjs
+          node tests/kingdom.mjs
+          node tests/realms.mjs
+      - if: always()
+        run: |
+          mkdir -p ../scratch
+          python -m http.server 8105 --bind 127.0.0.1 >/tmp/web.log 2>&1 &
+          trap 'kill $!' EXIT
+          failed=0
+          for browser in chromium webkit; do
+            if [ "$browser" = webkit ]; then export WEBKIT=1; fi
+            for suite in screens realms simulation guardian upgrade; do
+              timeout 100 python tests/$suite.py || failed=1
+            done
+          done
+          exit $failed

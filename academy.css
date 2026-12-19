@@ -603,3 +603,11 @@ body progress::-webkit-progress-bar{background:#100b19;border-radius:10px;}
 body progress::-webkit-progress-value{background:linear-gradient(90deg,#b78a43,#ffe4a2);border-radius:10px;}
 body progress::-moz-progress-bar{background:#e9c37e;border-radius:10px;}
 @media(max-width:900px){body main{padding-bottom:calc(110px + env(safe-area-inset-bottom));}#kingdomCampaign .kingdom-card{padding:14px;}#kingdomCampaign .kingdom-card .controls{display:flex;flex-wrap:wrap;}}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #ffda83 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #15101f !important;
+  position: relative;
+  z-index: 2;
+}
