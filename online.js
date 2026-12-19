@@ -132,7 +132,7 @@ function watch(id) {
       packet.payload.event === "changed" &&
       packet.payload.payload?.v > game.version
     )
-      schedule(100);
+      { if (busy) refreshDue = true; else schedule(100); }
   };
   ws.onclose = () => {
     if (ws === socket) {
@@ -282,7 +282,7 @@ function showGame(next, latency) {
   const switched = next.id !== game?.id,
     changed = switched || game.version !== next.version;
   const paired = game?.waiting && !next.waiting && !next.result;
-  if (switched || !next.waiting || next.result) stopPractice();
+  if (switched || practice && (!next.waiting || next.result)) stopPractice();
   game = next;
   el("warmControls").hidden = !(
     game.kind === "queue" &&
