@@ -152,6 +152,10 @@ export function initRealms(request, signedIn, honor) {
       );
       action(box, "Play online", () => page("online"));
     }
+    const names=[];
+    window.academyFlags?.(report.rivals.map(r=>r.handle)).then(flags=>{
+      for(const [n,handle] of names)n.textContent=window.academyFlag(flags[handle])+handle;
+    });
     for (const r of report.rivals) {
       const card = panel(content, "rival");
       add(
@@ -159,7 +163,7 @@ export function initRealms(request, signedIn, honor) {
         "small",
         r.played >= 5 ? "ARCHRIVAL" : r.played >= 2 ? "RIVAL" : "FIRST MEETING",
       );
-      add(card, "h3", r.handle);
+      names.push([add(card, "h3", r.handle),r.handle]);
       add(
         card,
         "p",
@@ -200,7 +204,10 @@ export function initRealms(request, signedIn, honor) {
       return;
     }
     add(card, "small", p.mine ? "YOUR RATED CAREER" : "RATED CAREER");
-    add(card, "h2", p.handle);
+    const heading=add(card, "h2", p.handle);
+    window.academyFlags?.([p.handle]).then(flags=>{
+      heading.textContent=window.academyFlag(flags[p.handle])+p.handle;
+    });
     const best = Math.min(...p.medals.map((x) => x.place));
     add(
       card,
