@@ -1,5 +1,5 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "48";
+const cacheName = prefix + "49";
 const files = [
   "realms.js?v=44", "gallery.js?v=46", "players.js?v=46", "campaign-clock.js", "sprint.js?v=46",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
@@ -53,13 +53,18 @@ self.addEventListener("activate", (event) =>
   ),
 );
 self.addEventListener("fetch", (event) => {
-  // Resolve app launches with account or invite parameters offline.
+  // Prefer the deployed HTML when online; retain the installed shell offline.
   const url = new URL(event.request.url);
   if (event.request.mode === "navigate" && event.request.method === "GET" &&
-      !urls.has(url.href) &&
       ["./", "index.html"].some(path => new URL(path, self.registration.scope).href === url.origin + url.pathname)) {
-    event.respondWith(caches.open(cacheName).then(async cache =>
-      (await cache.match(new URL("index.html", self.registration.scope).href)) || fetch(event.request)));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request, {cache: "no-store"});
+        if (response.ok) return response;
+      } catch {}
+      return (await caches.open(cacheName)).match(new URL("index.html", self.registration.scope).href)
+        .then(response => response || Response.error());
+    })());
     return;
   }
   if (event.request.method === "GET" && urls.has(event.request.url))
