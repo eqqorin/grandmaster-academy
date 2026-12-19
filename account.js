@@ -261,7 +261,12 @@ async function enableAutoSync() {
     return;
   }
   if (localStorage.getItem("gm-sync-owner") !== owner) {
-    info("Confirm ownership using Upload or Download to enable automatic saves on this device.");
+    const blockers = keys.filter(k => !pristine(Object.fromEntries(keys.map(key => [key, key === k ? local[key] : key === "gm-lines" ? [] : {}]))));
+    info("Cloud setup needs confirmation · build cloud6 · " +
+      (localStorage.getItem("gm-sync-owner") ? "Existing ownership marker" : "No ownership marker") +
+      " · " + (blockers.length ? "Non-default records: " + blockers.join(", ") : "No non-default records") +
+      " · " + (remote ? "Cloud copy exists" : "No cloud copy"));
+
     return;
   }
   syncOwner = owner;
