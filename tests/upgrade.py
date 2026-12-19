@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  a.evaluate("localStorage.setItem('gm-ui-mode','light')")
  old=None
  a.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
- a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':42'))")
+ a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':42a'))")
  a.reload()
  assert a.evaluate("localStorage.getItem('gm-ui-mode')")=='light'
  for i in (1,2,1):
@@ -33,5 +33,5 @@ with sync_playwright() as pw:
     val=a.evaluate("localStorage.getItem('gm-ui-mode')")
     assert val in (None,'dark',str(i)),val
     a.evaluate("n=>localStorage.setItem('gm-ui-mode',String(n))",i)
- print('PASS 41h → 42 cache migration and separate profile namespaces')
+ print('PASS 41h → 42a cache migration and separate profile namespaces')
 server.shutdown()

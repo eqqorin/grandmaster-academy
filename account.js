@@ -101,7 +101,8 @@ function restore(data, owner = null, freshDevice = false) {
   )
     return;
   const before = snapshot();
-  localStorage.setItem("gm-recovery", JSON.stringify(before));
+  if (!freshDevice || !localStorage.getItem("gm-recovery"))
+    localStorage.setItem("gm-recovery", JSON.stringify(before));
   const old = keys.map((k) => localStorage.getItem(k));
   try {
     for (const k of keys)
@@ -215,10 +216,16 @@ async function connected(value) {
   el("sync").hidden = false;
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
-  if (remote && !localStorage.getItem("gm-sync-owner") &&
-      pristine(validate(snapshot()))) {
-    restore(remote.payload, session.user.id, true);
-    return;
+  if (session?.user?.id !== value.user.id) return;
+  const owner = localStorage.getItem("gm-sync-owner");
+  if (remote && (!owner || owner === value.user.id) && pristine(validate(snapshot()))) {
+    const cloud = validate(remote.payload);
+    // A prior login can leave an ownership marker on an unused profile.
+    // Require durable training data before restoring again to avoid reload loops.
+    if (!owner || Object.keys(cloud["gm-study"]?.wins || {}).length > 0) {
+      restore(cloud, value.user.id, true);
+      return;
+    }
   }
   await enableAutoSync();
   await autoSave();
@@ -256,6 +263,13 @@ function pristine(data) {
     return false;
   });
 }
+function progressLabel(data) {
+  const study = data["gm-study"];
+  if (!study?.wins) return "XP unavailable";
+  const wins = Object.keys(study.wins);
+  const lessons = wins.filter(k => /^unit[0-9]+$/.test(k)).length;
+  return (wins.length * 10 + (study.bonus || 0)) + " XP, " + lessons + " course lessons";
+}
 async function enableAutoSync() {
   const owner = session?.user?.id;
   if (!owner || remote === undefined) return;
@@ -265,7 +279,9 @@ async function enableAutoSync() {
     localStorage.setItem("gm-sync-owner", owner);
   }
   if (remote && syncJSON(validate(remote.payload)) !== syncJSON(local)) {
-    info("Cloud and device copies differ. Choose Restore cloud copy or Upload device progress before automatic saving begins.");
+    info("Automatic saving paused. This device has " + progressLabel(local) +
+      ". Your cloud copy has " + progressLabel(remote.payload) +
+      ". Export a backup before choosing which copy to keep.");
     return;
   }
   if (localStorage.getItem("gm-sync-owner") !== owner) {
