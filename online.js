@@ -247,9 +247,7 @@ function showLobby(data) {
       const title = document.createElement("strong");
       title.textContent = " · " + (["♛ The Immortal", "♜ Grand Elite", "♞ Royal Master"][rank - 1] || "✦ Ascendant");
       title.style.color = ["#d4a84f", "#aab9ce", "#c58b62"][rank - 1] || "#a78bfa";
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && typeof title.animate === "function") {
-        title.animate([{ opacity: 0.8, textShadow: "0 0 2px currentColor" }, { opacity: 1, textShadow: "0 0 9px currentColor" }, { opacity: 0.8, textShadow: "0 0 2px currentColor" }], { duration: 3200 + rank * 180, iterations: Infinity });
-      }
+      title.style.textShadow = "none";
       li.append(title);
     }
     el("leaders").append(li);
