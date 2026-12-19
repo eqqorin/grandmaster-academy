@@ -142,7 +142,7 @@ function watch(id) {
     }
   };
 }
-function schedule(delay = online ? 12000 : 2300) {
+function schedule(delay = online ? 4000 : 1200) {
   clearTimeout(poll);
   if (!visible || !game || game.result) return;
   poll = setTimeout(() => {
@@ -531,7 +531,11 @@ function paint() {
     last = practice
       ? practice.history({ verbose: true }).at(-1)?.lan
       : game.moves.at(-1);
-  root.replaceChildren();
+  const flipped = !practice && game.side === "b";
+  if (root.dataset.orientation !== String(flipped) || root.children.length !== 64) {
+    root.replaceChildren();
+    root.dataset.orientation = String(flipped);
+  }
   el("upgrade").replaceChildren();
   const targets = selected
     ? position.moves({ verbose: true, square: selected })
@@ -540,13 +544,16 @@ function paint() {
     const j = !practice && game.side === "b" ? 63 - i : i,
       s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
       p = position.get(s);
-    const b = button(
-      root,
-      p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
-      () => {
-        if (position === (practice || board)) tap(s);
-      },
-    );
+    const signature = p ? p.color + p.type : "-";
+    const b = root.children[i] || button(root, "", () => tap(s));
+    if (b.dataset.pieceSignature !== signature) {
+      b.textContent = p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "";
+      b.dataset.pieceSignature = signature;
+      const label = document.createElement("span");
+      label.className = "coord";
+      label.textContent = s;
+      b.append(label);
+    }
     b.className =
       "sq " +
       (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
@@ -560,10 +567,6 @@ function paint() {
       "aria-label",
       s + (p ? " " + sideName(p.color) + " " + piece[p.type] : ""),
     );
-    const label = document.createElement("span");
-    label.className = "coord";
-    label.textContent = s;
-    b.append(label);
   }
 }
 function tap(square) {
