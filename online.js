@@ -597,7 +597,12 @@ function tap(square) {
     return;
   if (board.get(square)?.color === game.side) {
     selected = square;
-    paint();
+    const targets = new Set(board.moves({square:selected,verbose:true}).map(m=>m.to));
+    for (const b of el("liveBoard").querySelectorAll(".sq")) {
+      b.classList.toggle("selected",b.dataset.square===selected);
+      b.classList.toggle("legal",targets.has(b.dataset.square));
+    }
+    el("upgrade").replaceChildren();
     return;
   }
   if (!selected) return;
