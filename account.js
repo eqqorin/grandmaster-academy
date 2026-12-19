@@ -29,7 +29,7 @@ function check(ok) {
 }
 function validate(data) {
   check(obj(data));
-  const raw = JSON.stringify(data);
+  const raw = syncJSON(data);
   check(
     raw.length <= 1000000 &&
       !/"(?:__proto__|prototype|constructor)"\s*:/.test(raw),
@@ -222,12 +222,20 @@ const info = (s) => (el("cloudInfo").textContent = s);
 // Automatic saves use the existing revision-checked RPC. Never overwrite
 // a remote revision that this device has not explicitly loaded.
 let syncBase = null, syncOwner = null, syncing = false;
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value !== null && typeof value === "object")
+    return Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical(value[k])]));
+  return value;
+}
+const syncJSON = value => JSON.stringify(canonical(value));
+
 function resetAutoSync() { syncBase = null; syncOwner = null; }
 async function enableAutoSync() {
   const owner = session?.user?.id;
   if (!owner || remote === undefined) return;
   const local = validate(snapshot());
-  if (remote && JSON.stringify(validate(remote.payload)) !== JSON.stringify(local)) {
+  if (remote && syncJSON(validate(remote.payload)) !== syncJSON(local)) {
     info("Cloud and device copies differ. Choose Download or Upload before automatic saving begins.");
     return;
   }
@@ -236,7 +244,7 @@ async function enableAutoSync() {
     return;
   }
   syncOwner = owner;
-  syncBase = remote ? JSON.stringify(local) : "";
+  syncBase = remote ? syncJSON(local) : "";
 }
 async function autoSave() {
   if (syncing || !navigator.onLine || !session || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
@@ -250,7 +258,7 @@ async function autoSave() {
     if (session?.user?.id !== owner) return;
     await refresh();
     if (session?.user?.id !== owner) return;
-    if (JSON.stringify(remote?.payload) !== raw) {
+    if (syncJSON(remote?.payload) !== raw) {
       resetAutoSync();
       info("Cloud copy changed. Choose a copy before resuming automatic saves.");
       return;
@@ -511,7 +519,7 @@ if (
     await refresh();
     localStorage.setItem("gm-sync-owner", session.user.id);
     await enableAutoSync();
-    info("Cloud copy saved.");
+    if (syncBase !== null) info("Cloud copy saved. Automatic saving enabled.");
   });
   action("pullData", async () => {
     if (syncing) throw Error("Automatic save in progress. Try again.");
