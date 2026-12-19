@@ -92,10 +92,10 @@ function validate(data) {
   }
   return data;
 }
-function restore(data) {
+function restore(data, owner = null, freshDevice = false) {
   validate(data);
   if (
-    !confirm(
+    !freshDevice && !confirm(
       "Replace included records on this device? A recovery copy will be saved first.",
     )
   )
@@ -119,6 +119,8 @@ function restore(data) {
     });
     throw e;
   }
+  if (owner) localStorage.setItem("gm-sync-owner", owner);
+  else localStorage.removeItem("gm-sync-owner");
   location.reload();
 }
 function action(id, fn, out = "cloudInfo") {
@@ -174,6 +176,14 @@ action("exportData", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 let session, remote, renewing;
+const sessionKey = "gm-auth-tab-v1";
+function cacheSession(value) {
+  try {
+    if (value) sessionStorage.setItem(sessionKey, JSON.stringify(value));
+    else sessionStorage.removeItem(sessionKey);
+  } catch {}
+}
+
 export function signedIn() {
   return !!session;
 }
@@ -185,7 +195,7 @@ export async function access() {
       refresh_token: session.refresh_token,
     })
       .then((next) => {
-        if (session === old) session = next;
+        if (session === old) { session = next; cacheSession(next); }
       })
       .finally(() => (renewing = null));
     await renewing;
@@ -194,12 +204,18 @@ export async function access() {
 }
 async function connected(value) {
   session = value;
+  cacheSession(value);
   el("code").value = el("playerPassword").value = "";
   info("Signed in as " + session.user.email);
   el("credentials").hidden = true;
   el("sync").hidden = false;
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
+  if (remote && !localStorage.getItem("gm-sync-owner") &&
+      keys.every(k => k === "gm-ui-mode" || localStorage.getItem(k) === null)) {
+    restore(remote.payload, session.user.id, true);
+    return;
+  }
   await enableAutoSync();
 }
 const info = (s) => (el("cloudInfo").textContent = s);
@@ -307,6 +323,7 @@ async function refresh() {
 function clear() {
   resetAutoSync();
   session = null;
+  cacheSession(null);
   window.dispatchEvent(new Event("identityChanged"));
   remote = undefined;
   el("credentials").hidden = false;
@@ -331,6 +348,16 @@ if (
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const code = query.get("code");
+  if (!code && !fragment.has("access_token") && !fragment.has("error") && !query.has("error")) {
+    (async () => {
+      const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
+      if (!saved?.access_token || !saved?.refresh_token) return;
+      session = saved;
+      await access();
+      const user = await api("/auth/v1/user");
+      await connected({...session, user});
+    })().catch(() => { clear(); info("Session could not be restored. Sign in again."); });
+  }
   if (
     query.has("account") ||
     code ||
@@ -491,7 +518,7 @@ if (
     resetAutoSync();
     await refresh();
     if (!remote) throw Error("No cloud copy.");
-    restore(remote.payload);
+    restore(remote.payload, session.user.id);
   });
   action("logout", async () => {
     try {
