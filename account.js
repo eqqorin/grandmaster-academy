@@ -101,7 +101,8 @@ function restore(data, owner = null, freshDevice = false) {
   )
     return;
   const before = snapshot();
-  localStorage.setItem("gm-recovery", JSON.stringify(before));
+  if (!freshDevice || !localStorage.getItem("gm-recovery"))
+    localStorage.setItem("gm-recovery", JSON.stringify(before));
   const old = keys.map((k) => localStorage.getItem(k));
   try {
     for (const k of keys)
@@ -215,10 +216,16 @@ async function connected(value) {
   el("sync").hidden = false;
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
-  if (remote && !localStorage.getItem("gm-sync-owner") &&
-      pristine(validate(snapshot()))) {
-    restore(remote.payload, session.user.id, true);
-    return;
+  if (session?.user?.id !== value.user.id) return;
+  const owner = localStorage.getItem("gm-sync-owner");
+  if (remote && (!owner || owner === value.user.id) && pristine(validate(snapshot()))) {
+    const cloud = validate(remote.payload);
+    // A prior login can leave an ownership marker on an unused profile.
+    // Require durable training data before restoring again to avoid reload loops.
+    if (!owner || (!pristine(cloud) && Object.keys(cloud["gm-study"]?.wins || {}).length > 0)) {
+      restore(cloud, value.user.id, true);
+      return;
+    }
   }
   await enableAutoSync();
   await autoSave();
@@ -256,26 +263,81 @@ function pristine(data) {
     return false;
   });
 }
+function progressLabel(data) {
+  const study = data["gm-study"];
+  if (!study?.wins) return "XP unavailable";
+  const wins = Object.keys(study.wins);
+  const lessons = wins.filter(k => /^unit[0-9]+$/.test(k)).length;
+  return (wins.length * 10 + (study.bonus || 0)) + " XP, " + lessons + " course lessons";
+}
+// This field is re-created on page load even when no training occurred.
+function comparable(data) {
+  const coach = {...data["gm-coach-v1"]};
+  delete coach.daily;
+  return syncJSON({...data, "gm-coach-v1":coach});
+}
+function baselineKey(owner) {
+  return "gm-profile-v1:" + owner + ":sync-baseline";
+}
+function remember(owner, row) {
+  try {
+    localStorage.setItem(baselineKey(owner), JSON.stringify({
+      revision:row.revision, content:comparable(row.payload)
+    }));
+  } catch {
+    // Storage pressure must never cause an unverified cloud write.
+    localStorage.removeItem(baselineKey(owner));
+  }
+}
+function prior(owner) {
+  try {
+    const last = JSON.parse(localStorage.getItem(baselineKey(owner)));
+    if (Number.isSafeInteger(last?.revision) && last.revision > 0 &&
+        typeof last.content === "string") return last;
+  } catch {}
+  return null;
+}
+function conflict(local, cloud) {
+  resetAutoSync();
+  info("Automatic saving paused. This device has " + progressLabel(local) +
+    ". Your cloud copy has " + progressLabel(cloud) +
+    ". Export a backup before choosing which copy to keep.");
+}
 async function enableAutoSync() {
   const owner = session?.user?.id;
-  if (!owner || remote === undefined) return;
+  if (!owner || window.academyLocalProfile !== owner || remote === undefined) return;
   const local = validate(snapshot());
-  const empty = pristine(local);
-  if (!remote && empty && !localStorage.getItem("gm-sync-owner")) {
+  if (!remote && pristine(local) && !localStorage.getItem("gm-sync-owner")) {
     localStorage.setItem("gm-sync-owner", owner);
   }
-  if (remote && syncJSON(validate(remote.payload)) !== syncJSON(local)) {
-    info("Cloud and device copies differ. Choose Restore cloud copy or Upload device progress before automatic saving begins.");
-    return;
-  }
   if (localStorage.getItem("gm-sync-owner") !== owner) {
+    resetAutoSync();
     info("Cloud setup needs confirmation. Export a backup, then choose Upload to keep this device’s progress" +
       (remote ? " or Restore cloud copy to use your cloud progress." : "."));
     return;
   }
+  if (remote) {
+    const cloud = validate(remote.payload);
+    const last = prior(owner);
+    if (comparable(cloud) !== comparable(local)) {
+      if (last && remote.revision > last.revision && last.content === comparable(local) &&
+          keys.every(k => k in cloud) && !pristine(cloud)) {
+        resetAutoSync();
+        restore(cloud, owner, true);
+        return;
+      }
+      // Only upload local edits when the exact previously confirmed revision remains.
+      if (!last || last.revision !== remote.revision || last.content !== comparable(cloud) ||
+          pristine(local)) return conflict(local, cloud);
+      syncOwner = owner;
+      syncBase = syncJSON(cloud);
+      return;
+    }
+    remember(owner, remote);
+    info("Progress synced to cloud.");
+  }
   syncOwner = owner;
   syncBase = remote ? syncJSON(local) : "";
-  if (remote) info("Progress synced to cloud.");
 }
 async function autoSave() {
   if (syncing || !navigator.onLine || !session || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
@@ -284,6 +346,8 @@ async function autoSave() {
   try {
     const data = validate(snapshot()), raw = syncJSON(data);
     if (raw === syncBase) return;
+    if (remote && pristine(data) && !pristine(validate(remote.payload)))
+      return conflict(data, remote.payload);
     const expected = remote?.revision || 0;
     await api("/rest/v1/rpc/save_academy", {expected, snapshot:data});
     if (session?.user?.id !== owner) return;
@@ -294,6 +358,7 @@ async function autoSave() {
       info("Cloud copy changed. Choose a copy before resuming automatic saves.");
       return;
     }
+    remember(owner, remote);
     syncBase = raw;
     info("Progress automatically saved.");
   } catch {
@@ -301,6 +366,33 @@ async function autoSave() {
     info("Automatic save paused. Local progress retained. Check cloud revision before uploading.");
   } finally { syncing = false; }
 }
+// Recheck on return to the dashboard. Avoid reloading an active game or lesson.
+async function checkDashboard() {
+  if (syncing || !syncOwner || !remote || !navigator.onLine || document.hidden ||
+      el("home")?.classList?.contains("hidden")) return;
+  const owner = syncOwner;
+  const old = remote;
+  syncing = true;
+  try {
+    await refresh();
+    if (session?.user?.id !== owner || owner !== syncOwner) return;
+    if (!remote || el("home")?.classList?.contains("hidden")) {
+      remote = old;
+      return;
+    }
+    if (old.revision !== remote.revision) {
+      if (syncJSON(validate(snapshot())) !== syncBase)
+        return conflict(snapshot(), validate(remote.payload));
+      await enableAutoSync();
+    }
+  } catch {
+    if (session?.user?.id === owner) remote = old;
+  } finally { syncing = false; }
+}
+document.addEventListener?.("visibilitychange", checkDashboard);
+window.addEventListener("visit", ({detail}) => {
+  if (detail === "home") queueMicrotask(checkDashboard);
+});
 setInterval(autoSave, 15000);
 window.addEventListener("online", autoSave);
 
@@ -541,6 +633,8 @@ if (
       return;
     }
     if (!session) throw Error("Sign in first.");
+    if (remote && pristine(validate(snapshot())) && !pristine(validate(remote.payload)))
+      throw Error("Upload stopped. This device is empty and the cloud contains progress. Export a backup before restoring.");
     if (
       !confirm(
         "Upload local training data to " +

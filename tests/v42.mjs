@@ -21,7 +21,7 @@ console.log("PASS move generation and special rules");
 const scope="https://example.org/academy/", events={}, removed=[];
 const cache={match:async url=>url};
 const context={URL,Request,self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
- clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":41h","gm-academy:"+scope+":42"],delete:n=>removed.push(n)}};
+ clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":41h","gm-academy:"+scope+":42a"],delete:n=>removed.push(n)}};
 const urls=vm.runInNewContext(read("sw.js")+";urls",context);
 let bytes=0;
 for(const u of urls){
@@ -82,11 +82,20 @@ async function account(mode) {
  values.set("gm-auth-tab-v1",saved);
  const storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
  const ui=k=>fields[k]??={closest:()=>null,after(){},append(){},before(){}};
- let tick;
+ let tick, reloads=0;
+ const study={wins:{unit1:"2026-12-17"},tries:{},days:{},rating:1020,bonus:20,migrated:true};
+ const cloud={"gm-study":study,"gm-academy-v1":{},"gm-tactics-v3":{},"gm-daily-plan":{}};
+ const existing=["returning","fresh","diverged","foreign"].includes(mode);
+ if(existing){
+   if(mode==="returning")values.set("gm-recovery","previous backup");
+   if(mode!=="fresh") values.set("gm-sync-owner",mode==="foreign"?"another":id);
+   values.set("gm-study",JSON.stringify(mode==="diverged"?{...study,bonus:40}:
+     {wins:{},tries:{},days:{},rating:1000,bonus:0,migrated:true}));
+ }
  const ctx={project:"https://example.supabase.co",publishable:"sb_publishable_test",registrationEnabled:true,
   document:{getElementById:ui,createElement:ui,querySelectorAll:()=>[]},window:{academyLocalProfile:id,dispatchEvent(){},addEventListener(){}},
   setInterval:f=>{tick=f},sessionStorage:storage,localStorage:storage,Event,URLSearchParams,
-  navigator:{onLine:true},location:{hash:"",search:"",origin:"https://example.org",pathname:"/",replace(){}},confirm:()=>false,
+  navigator:{onLine:true},location:{hash:"",search:"",origin:"https://example.org",pathname:"/",replace(){},reload(){reloads++}},confirm:()=>false,
   fetch:async(url,opts)=>{
    if(mode==="offline")throw Error("offline");
    if(mode==="expired")return new Response("{}",{status:401});
@@ -95,11 +104,29 @@ async function account(mode) {
     if(writes.length>1)return new Response("{}",{status:409});
     return Response.json(1);
    }
+   if(existing && url.includes("academy_progress"))return Response.json([{revision:3,payload:cloud}]);
    if(url.includes("academy_progress"))return Response.json(writes.length?[{revision:1,payload:writes[0].snapshot}]:[]);
    return Response.json({id});
   }};
  vm.runInNewContext(read("account.js").replace(/^import .*$/gm,"").replace(/^export /gm,""),ctx);
  await new Promise(resolve=>setImmediate(resolve));
+ if(existing){
+    await tick();
+    assert.equal(writes.length,0);
+    const loaded=JSON.parse(values.get("gm-study"));
+    if(mode==="returning"||mode==="fresh"){
+      assert.equal(reloads,1,mode);
+      assert.deepEqual(loaded,study);
+      assert.equal(values.get("gm-sync-owner"),id);
+      assert(values.has("gm-recovery"));
+      if(mode==="returning")assert.equal(values.get("gm-recovery"),"previous backup");
+    }else{
+      assert.equal(reloads,0);
+      assert.equal(loaded.bonus,mode==="diverged"?40:0);
+      assert.equal(ui("cloudRecovery").hidden,false);
+    }
+    return;
+ }
  if(mode==="offline"){
    assert.equal(storage.getItem("gm-auth-tab-v1"),saved);
    assert.match(ui("cloudInfo").textContent,/paused/);
@@ -116,7 +143,7 @@ async function account(mode) {
    assert.equal(writes.length,2);
  }
 }
-for(const mode of ["offline","expired","conflict"])await account(mode);
+for(const mode of ["offline","expired","conflict","returning","fresh","diverged","foreign"])await account(mode);
 console.log("PASS mocked session restoration, canceled upload and revision conflict");
 const lines=[];
 const engine={postMessage:s=>lines.push(s),importScripts(){},self:{location:{href:scope+"assets/stockfish.js"}},performance,setTimeout,clearTimeout,console};
