@@ -537,10 +537,21 @@ function next(review = false) {
       : "Puzzle data unavailable. Reload to retry.";
     return;
   }
-  const cost = ([id, , , rating]) =>
-    Math.abs(rating - state.rating) +
-    (state.wins[id] ? 4000 : 0) +
-    (item?.[0] === id ? 8000 : 0);
+  const weakness = new Map();
+  for (const record of Object.values(state.tries)) {
+    if (!record?.theme) continue;
+    const gap = Math.max(0, (record.errors || 0) - (record.clean || 0));
+    weakness.set(record.theme, Math.min(180, (weakness.get(record.theme) || 0) + gap * 15));
+  }
+  const cost = ([id, , , rating, theme]) => {
+    const record = state.tries[id];
+    const weak = weakness.get(theme) || 0;
+    return Math.abs(rating - state.rating) +
+      (state.wins[id] ? 4000 : 0) +
+      (item?.[0] === id ? 8000 : 0) -
+      (record?.errors && !state.wins[id] ? 120 : 0) -
+      (review ? 0 : weak);
+  };
   candidates.sort((a, b) => cost(a) - cost(b));
   chapter = -1;
   item = candidates[0];
@@ -672,7 +683,7 @@ function submit(m) {
   } else {
     finished = true;
     r.total++;
-    if (chapter < 0)
+    if (chapter < 0 && !exam.length && !state.wins[key()])
       state.rating = Math.max(
         400,
         Math.min(2600, state.rating + (assisted ? -60 : 40)),
