@@ -473,3 +473,17 @@ body .royal-bottom button.active{color:#ffe0a1;background:#49305d!important;}
 
 body[data-piece-style="royal3d"] .board{outline:2px solid #c6a35e;box-shadow:0 0 0 4px #49351e,0 6px 20px #0006;}
 body[data-piece-style="royal3d"] .sq.dark .coord{color:#f1e4c6!important;}body[data-piece-style="royal3d"] .sq.light .coord{color:#493452!important;}
+
+/* Living Kingdom */
+.royal-community{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;max-width:650px}
+.royal-community>div{padding:14px 8px;background:linear-gradient(145deg,#2c203c,#14111b);border:1px solid #8e7043;border-radius:12px;text-align:center;box-shadow:0 5px 18px #0005}
+.royal-community strong{display:block;font-size:clamp(1.3rem,3vw,2rem);color:#f5d68c;font-variant-numeric:tabular-nums}
+.royal-community small{display:block;color:#ddd1e6;font-size:.78rem}
+#royalCountStatus{grid-column:1/-1}
+.royal-podium-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;margin:24px 0}
+.royal-podium{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 8px;min-height:170px;border:1px solid #b7b6c9;border-radius:14px;background:radial-gradient(ellipse at top,#414052,#18131f 75%);color:#f5efff;text-align:center;overflow-wrap:anywhere}
+.royal-podium.rank-1{order:2;min-height:230px;border-color:#e8bd65;background:radial-gradient(ellipse at top,#72502b,#201525 75%);box-shadow:0 0 28px #d8a64935}
+.royal-podium.rank-2{order:1}.royal-podium.rank-3{order:3;border-color:#b17c55;background:radial-gradient(ellipse at top,#573326,#18131f 75%)}
+.podium-crown{font-size:3rem;color:#e7c67d;text-shadow:0 0 18px #e9b95277}
+#hallLeaders li{padding:14px 12px;margin:8px 0;border:1px solid #655039;border-radius:10px;background:linear-gradient(100deg,#251b32,#17151d)}
+@media(max-width:520px){.royal-podium-grid{gap:5px}.royal-podium{padding:12px 4px;font-size:.8rem;min-height:140px}.royal-podium.rank-1{min-height:180px}.podium-crown{font-size:2rem}}
