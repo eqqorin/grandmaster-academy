@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=meters45" />
+  ><link rel="stylesheet" href="academy.css?v=meters46" />
   <script src="pieces.js"></script>
   <header>
     <div>
@@ -593,7 +593,7 @@
       ><button data-page="settings">Appearance</button
       ><button data-page="coach">My coach</button
       ><button data-page="gameReview">Game review</button
-      ><button data-page="paths">Courses</button
+      ><button data-page="sprint">Campaign sprint</button><button data-page="paths">Courses</button
       ><button data-page="lab">Puzzle lab</button
       ><button data-page="book">Repertoire</button
       ><button data-page="progress">Progress</button
@@ -792,7 +792,7 @@
  <div class="controls"><button id="realmRefresh">Refresh</button><span role="status" id="realmMessage"></span></div>
  <div id="realmContent"></div>
 </section>
-<section id="hall" class="hidden"><div class="panel legacy-hall"><small>MONTHLY COMPETITION</small><h2>Hall of Legends</h2><p>Win ranked games to earn your place on the podium.</p><div class="controls"><button data-go="online" class="primary">Enter the arena</button><button data-go="realm">Kingdom Wars</button><button id="hallRefresh">Refresh rankings</button></div></div><div class="panel"><label>Ranking period <select id="hallPeriod"><option value="season">Season · This month</option><option value="all">All time · Elo</option><option value="week">This week · Points</option><option value="day">Today · Points</option></select></label><p id="periodNote"></p><p id="seasonRules">Each UTC month, earn 3 points for a win and 1 for a draw. Only the first three qualifying games per opponent each UTC day count. Play six moves per side or finish by checkmate. Ties favor more opponents, then earlier finishes. The top ten keep a permanent medal.</p><div id="medalCase"></div><p id="hallStatus" role="status">Loading rankings…</p><div id="royalPodium" class="royal-podium-grid"></div><ol id="hallLeaders" start="4"></ol><small>Rated games only. Titles reflect the selected period, not official chess titles.</small></div></section><section id="library" class="hidden">
+<section id="hall" class="hidden"><div class="panel legacy-hall"><small>MONTHLY COMPETITION</small><h2>Hall of Legends</h2><p>Win ranked games to earn your place on the podium.</p><div class="controls"><button data-go="online" class="primary">Enter the arena</button><button data-go="realm">Kingdom Wars</button><button data-go="sprint">Puzzle rankings</button><button id="hallRefresh">Refresh rankings</button></div></div><div class="panel"><label>Ranking period <select id="hallPeriod"><option value="season">Season · This month</option><option value="all">All time · Elo</option><option value="week">This week · Points</option><option value="day">Today · Points</option></select></label><p id="periodNote"></p><p id="seasonRules">Each UTC month, earn 3 points for a win and 1 for a draw. Only the first three qualifying games per opponent each UTC day count. Play six moves per side or finish by checkmate. Ties favor more opponents, then earlier finishes. The top ten keep a permanent medal.</p><div id="medalCase"></div><p id="hallStatus" role="status">Loading rankings…</p><div id="royalPodium" class="royal-podium-grid"></div><ol id="hallLeaders" start="4"></ol><small>Rated games only. Titles reflect the selected period, not official chess titles.</small></div></section><section id="library" class="hidden">
       <div class="panel">
         <h2>Opening encyclopedia</h2>
         <p class="muted">Learn the main line, then recall it without hints.</p>
@@ -1221,7 +1221,47 @@
       </div>
       <div id="reviewRows"></div>
     </section>
-    <section class="hidden" id="paths"><div id="kingdomCampaign" aria-label="Kingdom campaign"></div>
+    <section class="hidden" id="sprint">
+      <div class="panel galleryHeader">
+        <small>RANKED CAMPAIGN · MATE IN ONE</small>
+        <h2>Royal Sprint</h2>
+        <p>Five shared positions each day. Find checkmate in one move. Each board has a 30-second server clock.</p>
+        <div class="controls"><button data-go="paths">Back to campaign</button>
+          <button id="sprintRefresh">Refresh results</button></div>
+      </div>
+      <div class="sprintColumns">
+        <div class="panel">
+          <h3 id="sprintDay">Today’s challenge</h3>
+          <p>One scored move per puzzle. The clock keeps running if you leave, and includes network time. Games reset at midnight UTC.</p>
+          <div id="sprintTrack" aria-label="Daily results"></div>
+          <p role="status" id="sprintStatus"></p>
+          <button id="sprintStart" class="primary" disabled>Loading…</button>
+          <div id="sprintPlay" hidden>
+            <div class="sprintBar"><strong id="sprintTurn"></strong><time role="timer" id="sprintClock"></time></div>
+            <div class="board" id="sprintBoard" role="group" aria-label="Timed puzzle"></div>
+            <p id="sprintPrompt"></p>
+          </div>
+          <small>Only Royal Sprint results count here. Your training XP and multiplayer Elo stay separate. Unusually fast solves are held out of the standings.</small>
+        </div>
+        <div class="panel">
+          <h3>Global puzzle rankings</h3>
+          <label>Period <select id="sprintPeriod">
+            <option value="day">Today</option><option value="week">This week</option><option value="all">All time</option>
+          </select></label>
+          <p>Most solves wins. Lower total time breaks ties. Weeks start Monday at 00:00 UTC.</p>
+          <div id="sprintMine"></div>
+          <p id="sprintCount"></p>
+          <div id="sprintLeaders"></div>
+          <h4>Podium frames</h4>
+          <p>Finish a UTC day in the top three with at least three solves to earn a permanent gold, silver or bronze frame. Your best frame appears on your profile and in sprint rankings.</p>
+        </div>
+      </div>
+    </section>
+    <section class="hidden" id="paths">
+      <div class="panel sprintInvite"><div><small>DAILY COMPETITION</small><h2>Royal Sprint</h2>
+      <p>Five mates in one · 30 seconds each · Global rankings</p></div>
+      <button data-go="sprint" class="primary">Play or view rankings</button></div>
+      <div id="kingdomCampaign" aria-label="Kingdom campaign"></div>
       <h2>Courses & endgame academy</h2>
       <p>
         Study the idea, then play the line without help. Pass the lessons to
@@ -1247,7 +1287,7 @@
             <time role="timer" aria-label="Campaign time remaining">0:30</time>
             <span role="status"></span>
             <progress max="30" value="30" aria-label="Seconds remaining"></progress>
-            <small id="timeRule" class="timeRule"><strong>Leaderboard eligibility</strong> Only your first completion time for each puzzle in an event is eligible. Replays can’t replace it.</small>
+            <small id="timeRule" class="timeRule"><strong>Leaderboard eligibility</strong> Only the first move on each Royal Sprint puzzle counts for global rankings. Practice times stay on your training record.</small>
           </div>
           <div class="board" id="studyBoard"></div>
           <div id="promote" class="controls"></div>
@@ -1373,7 +1413,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v45
+    Grandmaster Academy · Independent chess training · v46
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=legacy42"></script>
   <script type="module" src="arena.js?v=42"></script>
@@ -1385,6 +1425,7 @@
   <script type="module" src="academy.js?v=adaptive45"></script>
   <script type="module" src="account.js?v=cloud42a"></script>
   <script type="module" src="online.js?v=perf44"></script>
-  <script type="module" src="gallery.js?v=44"></script>
-  <script type="module" src="players.js?v=44"></script>
+  <script type="module" src="gallery.js?v=46"></script>
+  <script type="module" src="players.js?v=46"></script>
+  <script type="module" src="sprint.js?v=46"></script>
 </html>

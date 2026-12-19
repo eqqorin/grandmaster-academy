@@ -13,7 +13,7 @@ const row={opponent:"Bravo",white:false,reason:"Checkmate",result:"0-1",outcome:
   date:"2026-12-19",moves:["f2f3","e7e5","g2g4","d8h4"],seconds:180,inc:2,change:16,rated:true};
 let board,flipped,target,query;
 const ctx={Chess,document:{getElementById:el,createElement:make},flag:()=>"",
-  window:{addEventListener:(n,f)=>hooks[n]=f},page:p=>{target=p;hooks.visit({detail:p})},
+  CustomEvent,window:{dispatchEvent(){},addEventListener:(n,f)=>hooks[n]=f},page:p=>{target=p;hooks.visit({detail:p})},
   renderBoard:(root,b,last,f)=>{board=b;flipped=f},
   rpc:async(name,params)=>{
     assert.equal(name,"academy_players");query=params;
