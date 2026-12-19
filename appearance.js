@@ -12,10 +12,10 @@
       royal: ["#e9ddf4", "#48215f"],
     },
     defaults = {
-      theme: "royal",
-      piece: "royal3d",
-      light: "#e7d5b1",
-      dark: "#91734f",
+      theme: "forest",
+      piece: "vector",
+      light: "#eeeed2",
+      dark: "#769656",
       coords: "on",
       palette: "standard",
     };
