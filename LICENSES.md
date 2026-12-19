@@ -16,3 +16,15 @@ Dependency licenses were checked against the distributed files. The original rep
 The tests use development-only tools outside the site bundle. PGlite 0.6.3 runs PostgreSQL locally. Playwright Python 1.62.0 drives the browser tests. No Supabase client SDK is distributed.
 
 The v1.1 server imports chess.js 1.4.0 from npm under the same BSD-2-Clause notice in assets/BSD.txt. The browser uses standard fetch and WebSocket APIs. No additional client library is bundled.
+
+## Living Kingdom artwork
+
+The five originals from owner upload 2032739 are archived in assets/kingdom/source. WebP derivatives in assets/kingdom use the same basenames. Permission for this integration comes from the project owner's explicit request. No separate artist attribution, third-party license or independent proof of authorship was supplied. Do not assume redistribution rights beyond this project.
+
+Original filename → destination basename
+
+- 165E5D40-CE44-493F-887C-525B3478796A.png podium
+- 5FBDAB51-8DEE-4A0C-B44C-3E95B1E60867.png badges
+- C0AF1C67-0982-4F1C-B3EC-B89B3FEC8441.png kingdom
+- CD8092FD-4443-4782-9DD7-36636932A570.png palace
+- E8C2515E-9FCD-4FAC-8288-CAD75729FC23.png guardian

@@ -487,3 +487,68 @@ body[data-piece-style="royal3d"] .sq.dark .coord{color:#f1e4c6!important;}body[d
 .podium-crown{font-size:3rem;color:#e7c67d;text-shadow:0 0 18px #e9b95277}
 #hallLeaders li{padding:14px 12px;margin:8px 0;border:1px solid #655039;border-radius:10px;background:linear-gradient(100deg,#251b32,#17151d)}
 @media(max-width:520px){.royal-podium-grid{gap:5px}.royal-podium{padding:12px 4px;font-size:.8rem;min-height:140px}.royal-podium.rank-1{min-height:180px}.podium-crown{font-size:2rem}}
+
+/* Living Kingdom */
+body:not([data-ui=light]){background:radial-gradient(ellipse at 50% 0,#261438 0,transparent 740px),#09080e;color:#f4effa}
+body:not([data-ui=light]) .panel{background-color:#16121e;border-color:#40334c}
+body header{max-width:1240px;margin:auto;padding:16px 26px;border-color:#b7975b44}
+body main{padding-top:14px}
+body header h1{font:600 20px Georgia,serif;letter-spacing:.06em;margin:0}
+body header div small{display:none}
+body #legacyHero{background:linear-gradient(90deg,#090511ed,transparent 78%),linear-gradient(0deg,#0d0716 1%,transparent 48%),url(assets/kingdom/palace.webp) center 44%/cover;color:#ffefce;min-height:440px;border-radius:22px;border:1px solid #92663f;padding:clamp(20px,4vw,54px);margin:0 0 14px;text-align:left;align-items:flex-start;justify-content:space-between;gap:44px}
+main:has(#home.hidden) #legacyHero,main:has(#home.hidden) .quickPath{display:none}
+#legacyHero .royal-heading h2{font:normal clamp(42px,6vw,78px)/.96 Georgia,serif;color:#ffedc4;text-transform:none;letter-spacing:-.04em;margin:15px 0 24px}
+#legacyHero .royal-heading small{color:#ffdc90;font-weight:600}
+body #legacyHero button.primary,body #hall button.primary{background:linear-gradient(115deg,#ffdea2,#e3ae54)!important;color:#24132a!important;border-color:#f5d483}
+#legacyHero .controls{justify-content:flex-start;gap:10px}
+#legacyHero .royal-community{width:100%;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;gap:4px;border:1px solid #e4c99144;background:#0c0818db;border-radius:16px;padding:12px 0}
+#legacyHero .royal-community>div{background:none;box-shadow:none;border:0;border-radius:0;padding:4px;font-size:14px}
+#legacyHero .royal-community small{color:#e7dfed;letter-spacing:0}
+#legacyHero #royalCountStatus{grid-column:1/-1;text-align:center;font-size:11px;color:#c2b6cd}
+.quickPath{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+body .legacy-hall,#kingdomCampaign>h2,.guardian{border-radius:16px;background:linear-gradient(90deg,#0b0716ef,transparent),url(assets/kingdom/podium.webp) center 58%/cover!important;padding:clamp(22px,4vw,48px);color:#fff2d6!important;text-shadow:0 2px 8px #000}
+body .legacy-hall h2,#kingdomCampaign>h2,.guardian h3{font:normal clamp(28px,4vw,50px)/1 Georgia,serif;color:#ffe4a2!important}
+body .legacy-hall p,body .legacy-hall small,body .guardian p,body .guardian small{color:#fff2d6!important}
+#kingdomCampaign>h2{background-image:linear-gradient(90deg,#0b0716e3,transparent),url(assets/kingdom/kingdom.webp)!important;padding-block:74px}
+body .guardian{background-image:linear-gradient(90deg,#10091b 12%,#170c28b8 57%,transparent),url(assets/kingdom/guardian.webp)!important;background-size:cover,auto 210%!important;background-position:center,right 22%!important;background-repeat:no-repeat!important;background-color:#0b0811!important}
+#battleBanner{padding:18px 25% 18px 16px}
+.guardian button{margin:4px 6px 0 0}
+.royal-podium strong,.hall-title,#hallLeaders strong{overflow-wrap:anywhere}
+#hall .hall-title,.medal{font:small-caps 600 1.1rem Georgia,serif;letter-spacing:.05em;color:#ffd077}
+#hall .rank-2 .hall-title,#hall .rank-2 .podium-crown{color:#d5e6ff}
+#hall .rank-3 .hall-title,#hall .rank-3 .podium-crown{color:#ffae79}
+#hall .royal-podium,#hall #hallLeaders li,.medal{color:#fff4df;text-align:center}
+#hall .royal-podium small,#hallLeaders li small{color:#e2d8e9}
+#hall .currentRank{outline:2px solid #bb94ff;outline-offset:2px}
+#hallLeaders li>*{margin:0 8px}
+.medal{display:inline-block;padding:12px;background:#281838;border:1px solid #d9b472;border-radius:8px;margin:6px}
+.insignia{display:inline-block;vertical-align:middle;width:60px;height:60px;background:url(assets/kingdom/badges.webp) 0 0/300% 200%;border-radius:50%;margin-right:12px}
+.unearned .insignia{filter:grayscale(1);opacity:.55}
+[data-frame=eclipse]{box-shadow:inset 0 0 0 3px #b685ff,inset 0 0 30px #8953d071}
+[data-frame=dawn]{box-shadow:inset 0 0 0 3px #ffcd7c,inset 0 0 32px #ff9d6359}
+@media(min-width:721px){
+body main .mobile-menu{display:flex;float:right;align-items:center;gap:8px}
+.mobile-menu label{display:none}
+body #nav{display:flex;gap:5px;min-height:50px;margin-bottom:12px}
+body #nav button:not([data-page=home],[data-page=online],[data-page=paths],[data-page=hall],[data-page=account]){display:none}
+body #navChoice{max-width:180px}
+body main>section,body #legacyHero{clear:both}
+}
+@media(max-width:1000px){body #nav button .royal-nav-icon{display:none}}
+@media(max-width:720px){
+body #legacyHero{min-height:0;padding:20px 14px;gap:86px;background-position:center}
+#legacyHero .controls button,.quickPath button{font-size:14px;padding:10px 8px;min-height:44px}
+#legacyHero .royal-community{grid-template-columns:repeat(6,1fr);padding:9px 0}
+#legacyHero .royal-community>div{grid-column:span 2}
+#legacyHero .royal-community>div:nth-child(n+4){grid-column:span 3}
+.quickPath{grid-template-columns:1fr 1fr}
+body .royal-podium-grid{display:flex;flex-direction:column;align-items:stretch}
+#hall .royal-podium{order:0;min-height:0;padding:12px;gap:6px}
+#hall .podium-crown{font-size:26px}
+}
+@media(prefers-reduced-motion:no-preference){
+#legacyHero .royal-heading,.royal-podium,.guardian{animation:kingdomRise .45s ease-out}
+.quickPath button,.royal-podium{transition:transform .2s,box-shadow .2s}
+.quickPath button:hover,.royal-podium:hover{transform:translateY(-2px);box-shadow:0 8px 26px #bb83ff24}
+@keyframes kingdomRise{from{opacity:.25;transform:translateY(8px)}}
+}

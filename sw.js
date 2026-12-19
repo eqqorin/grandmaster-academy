@@ -1,10 +1,11 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "34";
+const cacheName = prefix + "35";
 const files = [
   "./",
   "./?play=guest",
+  ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "index.html",
-  "academy.css?v=royal34",
+  "academy.css?v=living35",
   "app.webmanifest", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
@@ -21,8 +22,8 @@ const files = [
           "openings",
           "review",
         ].includes(x)
-          ? (x === "account" ? "?v=cloud10" : x === "online" ? "?v=fast11" : x === "openings" ? "?v=legacy3" : "?v=warm1")
-          : (x === "academy" ? "?v=kingdom1" : x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=legacy4" : "")),
+          ? (x === "account" ? "?v=cloud10" : x === "online" ? "?v=living35" : x === "openings" ? "?v=legacy3" : "?v=warm1")
+          : (x === "academy" ? "?v=living35" : x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=living35" : "")),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")
