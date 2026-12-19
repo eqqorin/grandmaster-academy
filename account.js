@@ -92,7 +92,7 @@ function validate(data) {
   }
   return data;
 }
-function restore(data) {
+function restore(data, owner = null) {
   validate(data);
   if (
     !confirm(
@@ -119,6 +119,8 @@ function restore(data) {
     });
     throw e;
   }
+  if (owner) localStorage.setItem("gm-sync-owner", owner);
+  else localStorage.removeItem("gm-sync-owner");
   location.reload();
 }
 function action(id, fn, out = "cloudInfo") {
@@ -200,6 +202,10 @@ async function connected(value) {
   el("sync").hidden = false;
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
+  if (remote && !localStorage.getItem("gm-sync-owner") &&
+      keys.every(k => k === "gm-ui-mode" || localStorage.getItem(k) === null)) {
+    info("Cloud progress available. Download to restore this account on this device.");
+  }
   await enableAutoSync();
 }
 const info = (s) => (el("cloudInfo").textContent = s);
@@ -491,7 +497,7 @@ if (
     resetAutoSync();
     await refresh();
     if (!remote) throw Error("No cloud copy.");
-    restore(remote.payload);
+    restore(remote.payload, session.user.id);
   });
   action("logout", async () => {
     try {
