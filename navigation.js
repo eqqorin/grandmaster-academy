@@ -39,12 +39,38 @@
   set(v);
   theme.onclick = () =>
     set(document.body.dataset.ui === "light" ? "dark" : "light");
-  let install = document.createElement("button");
-  install.textContent = "Add to home screen";
-  install.onclick = () =>
-    alert(
-      "On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On Android or desktop, use your browser install or shortcut menu if available. Load once online to cache training tools for offline use.",
-    );
+  let deferredInstall;
+  const install = document.createElement("button");
+  const homeInstall = document.createElement("button");
+  const installed = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  function refreshInstall() {
+    for (const b of [install, homeInstall]) {
+      b.textContent = "Install App";
+      b.hidden = installed();
+    }
+  }
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstall = event;
+    refreshInstall();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstall = null;
+    for (const b of [install, homeInstall]) b.hidden = true;
+  });
+  async function installApp() {
+    if (deferredInstall) {
+      const prompt = deferredInstall;
+      deferredInstall = null;
+      try { await prompt.prompt(); await prompt.userChoice; return; } catch {}
+    }
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    alert(ios ? "Open in Safari, tap Share, choose Add to Home Screen, then tap Add." : "Open your browser menu and choose Install app or Add to Home screen, if available.");
+  }
+  install.onclick = homeInstall.onclick = installApp;
+  homeInstall.className = "royal-install";
+  document.getElementById("home")?.prepend(homeInstall);
+  refreshInstall();
   tools.append(theme, install);
   document.getElementById('settings').append(tools);
   const toggle=document.createElement("button");
