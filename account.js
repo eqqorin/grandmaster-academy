@@ -235,6 +235,12 @@ async function enableAutoSync() {
   const owner = session?.user?.id;
   if (!owner || remote === undefined) return;
   const local = validate(snapshot());
+  const empty = keys.every(k => k === "gm-ui-mode" || k === "gm-appearance" ||
+    (k === "gm-lines" ? Array.isArray(local[k]) && local[k].length === 0 :
+      obj(local[k]) && Object.keys(local[k]).length === 0));
+  if (!remote && empty && !localStorage.getItem("gm-sync-owner")) {
+    localStorage.setItem("gm-sync-owner", owner);
+  }
   if (remote && syncJSON(validate(remote.payload)) !== syncJSON(local)) {
     info("Cloud and device copies differ. Choose Download or Upload before automatic saving begins.");
     return;
