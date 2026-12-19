@@ -130,7 +130,7 @@ let exam = [],
   chapter = -1;
 const key = () => item[0];
 const speed = campaignClock(el("campaignClock"), state);
-let timed = false, inLab = false;
+let timedEvent = null, inLab = false;
 document.addEventListener("visibilitychange", () => speed.visibility(inLab && !document.hidden));
 const attempts = () => Object.entries(state.tries);
 function stats() {
@@ -380,15 +380,15 @@ function campaign() {
     rows.forEach(r=>used.add(r[0]));
     return rows;
   };
-  const launch = (rows,title="",weekly=false) => {
+  const launch = (rows,eventId,title="",weekly=false) => {
     battle=title?{title,weekly,week:weekStart(),rows}:null;
-    exam = rows.slice(); chapter = -1; item = exam[0]; restart(true); page("lab");
+    exam = rows.slice(); chapter = -1; item = exam[0]; restart(eventId); page("lab");
   };
-  root.append(node("h2","The Road to Mastery"),node("p","Seven kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Solve a full campaign puzzle in under 30 seconds without mistakes or hints for +5 XP once per puzzle. After time runs out, a clean solve still earns mastery."));
-  const trialRows=weeklyTrial();
+  root.append(node("h2","The Road to Mastery"),node("p","Seven kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Your first finish locks the time for each event and puzzle. Solve in under 30 seconds without mistakes or hints for +5 XP. Replays can earn mastery but never improve your time."));
+  const eventWeek=weekStart(), trialRows=weeklyTrial();
   const pending=trialRows.filter(r=>!state.questClaims?.[weekStart()+":guard:"+r[0]]);
   const guard=node("article","");guard.className="guardian panel";
-  const fight=node("button",pending.length?"Face the guardian":"Replay guardian",()=>launch(pending.length?pending:trialRows,"The Sapphire Sentinel",true));
+  const fight=node("button",pending.length?"Face the guardian":"Replay guardian",()=>eventWeek!==weekStart()?campaign():launch(pending.length?pending:trialRows,"weekly:"+eventWeek,"The Sapphire Sentinel",true));
   fight.disabled=!trialRows.length;
   guard.append(node("small","WEEKLY GUARDIAN"),node("h3","The Sapphire Sentinel"),node("p",trialRows.length?5-pending.length+" / 5 clean solves · Claim 100 XP in Quests":"Loading positions…"),fight,node("button","Quests",()=>page("progress")));
   root.append(guard);
@@ -409,11 +409,11 @@ function campaign() {
     const done=lessonDone+trial.length-remaining.length+guardian.length-bossRemaining.length;
     const meter=node("progress","");meter.max=Math.max(1,total);meter.value=done;meter.style.width="100%";meter.setAttribute("aria-label",name+" mastery");
     card.append(meter,node("p",done+" / "+total+" mastery objectives · "+(complete?"Kingdom crest earned":"Kingdom crest locked")));
-    const lesson=node("button","Lessons · "+lessonDone+" / "+lessons.length,()=>unit(lessons.find(j=>!state.wins["unit"+j])??lessons[0],true));
+    const lesson=node("button","Lessons · "+lessonDone+" / "+lessons.length,()=>unit(lessons.find(j=>!state.wins["unit"+j])??lessons[0],"lesson:"+i));
     lesson.disabled=!unlocked||!lessons.length;
-    const challenge=node("button","Mastery trial · "+(trial.length-remaining.length)+" / "+trial.length,()=>launch(remaining.length?remaining:trial));
+    const challenge=node("button","Mastery trial · "+(trial.length-remaining.length)+" / "+trial.length,()=>launch(remaining.length?remaining:trial,"trial:"+i));
     challenge.disabled=!unlocked||!ready||lessonDone!==lessons.length;
-    const final=node("button",boss+" · "+(guardian.length-bossRemaining.length)+" / "+guardian.length,()=>launch(bossRemaining.length?bossRemaining:guardian,boss));
+    const final=node("button",boss+" · "+(guardian.length-bossRemaining.length)+" / "+guardian.length,()=>launch(bossRemaining.length?bossRemaining:guardian,"guardian:"+i,boss));
     final.disabled=!unlocked||!ready||lessonDone!==lessons.length||remaining.length>0;
     const actions=node("div","");actions.className="controls";actions.append(lesson,challenge,final);card.append(actions);
     if(!ready)card.append(node("p","Puzzle trials loading or unavailable."));
@@ -509,7 +509,7 @@ function syllabus() {
     }
   }
 }
-function unit(i, campaignLesson = false) {
+function unit(i, campaignLesson = null) {
   const [tier, name, idea, fen, line] = courses[i],
     g = new Chess(fen || undefined);
   exam = [];
@@ -558,9 +558,9 @@ function next(review = false) {
   item = candidates[0];
   restart();
 }
-function restart(challenge = false) {
+function restart(challenge = null) {
   if (!item) return;
-  timed = challenge === true;
+  timedEvent = challenge;
   if(!exam.length || !battle?.rows.includes(item)) battle=null;
   const banner=el("battleBanner"); banner.hidden=!battle;
   if(battle) banner.textContent=battle.title+" · "+exam.length+" remaining · Solve without hints";
@@ -589,9 +589,10 @@ function restart(challenge = false) {
   el("outcome").textContent = "";
   el("continue").hidden = true;
   draw();
-  speed.begin(timed ? key() : null);
-  if (timed) requestAnimationFrame(() => {
-    if (inLab && timed) el("campaignClock").scrollIntoView({block:"start"});
+  speed.begin(timedEvent, key());
+  el("again").textContent = timedEvent && el("campaignClock").dataset.done === "true" ? "Practice again" : "Retry";
+  if (timedEvent) requestAnimationFrame(() => {
+    if (inLab && timedEvent) el("campaignClock").scrollIntoView({block:"start"});
   });
 }
 function draw() {
@@ -690,6 +691,7 @@ function submit(m) {
   } else {
     finished = true;
     const fast = speed.finish(assisted);
+    if (timedEvent) el("again").textContent = "Practice again";
     r.total++;
     if (chapter < 0 && !exam.length && !state.wins[key()])
       state.rating = Math.max(
@@ -757,11 +759,11 @@ el("continue").onclick = () => {
       return;
     }
     item = exam[0];
-    restart(timed);
+    restart(timedEvent);
     return;
   }
   if (chapter < 0) next();
-  else if (chapter + 1 < courses.length) unit(chapter + 1, timed);
+  else if (chapter + 1 < courses.length && (!timedEvent || courses[chapter+1][0] === courses[chapter][0])) unit(chapter + 1, timedEvent);
   else page("paths");
 };
 el("tip").onclick = () => {
@@ -781,7 +783,7 @@ el("rotate").onclick = () => {
     draw();
   }
 };
-el("again").onclick = () => restart(timed);
+el("again").onclick = () => restart(timedEvent);
 el("motif").onchange = el("another").onclick = () => next();
 el("retryMiss").onclick = () => next(true);
 window.addEventListener("visit", ({ detail }) => {
