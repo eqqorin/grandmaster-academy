@@ -1,5 +1,5 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "41c";
+const cacheName = prefix + "41d";
 const files = [
   "./",
   "./?play=guest",
@@ -24,7 +24,7 @@ const files = [
           "review",
         ].includes(x)
           ? (x === "account" ? "?v=cloud10" : x === "online" ? "?v=perf41b" : x === "openings" ? "?v=legacy3" : "?v=warm1")
-          : (x === "academy" ? "?v=realm36" : x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=install41c" : "")),
+          : (x === "academy" ? "?v=realm36" : x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=install41d" : "")),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")
