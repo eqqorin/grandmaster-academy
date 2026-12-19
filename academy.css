@@ -463,7 +463,7 @@ body .royal-menu-toggle{width:auto;margin:0 0 8px;padding:8px 14px;}
 body #nav.royal-open{position:fixed;inset:0 auto 0 0;width:min(85vw,340px);z-index:1000;display:flex;flex-direction:column;flex-wrap:nowrap;overflow:auto;background:linear-gradient(145deg,#21162c,#0d0a12);border-right:1px solid #c6a15e;padding:16px 12px calc(90px + env(safe-area-inset-bottom));box-shadow:12px 0 40px #000b;margin:0;}
 body #nav.royal-open button{flex:none;color:#f5e9d8;min-height:44px;}
 body .royal-hero{margin-inline:-12px;border-radius:0;border-inline:0;min-height:510px;background-position:center;}
-body .royal-bottom{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;bottom:0;left:0;right:0;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#130e1bf5;border-top:1px solid #b38c51;z-index:900;box-shadow:0 -6px 24px #0008;}
+body .royal-bottom{position:fixed;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;bottom:0;left:0;right:0;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#130e1bf5;border-top:1px solid #b38c51;z-index:900;box-shadow:0 -6px 24px #0008;}
 body .royal-bottom button{display:grid;justify-items:center;gap:2px;min-width:0;padding:4px 0;border:0;border-radius:6px;background:transparent!important;color:#cbbcd7;font-size:11px;}
 body .royal-bottom button.active{color:#ffe0a1;background:#49305d!important;}
 .royal-bottom-icon{font-size:23px;line-height:1.1;}
@@ -530,7 +530,7 @@ body .guardian{background-image:linear-gradient(90deg,#10091b 12%,#170c28b8 57%,
 body main .mobile-menu{display:flex;float:right;align-items:center;gap:8px}
 .mobile-menu label{display:none}
 body #nav{display:flex;gap:5px;min-height:50px;margin-bottom:12px}
-body #nav button:not([data-page=home],[data-page=online],[data-page=paths],[data-page=hall],[data-page=account]){display:none}
+body #nav button:not([data-page=home],[data-page=online],[data-page=watch],[data-page=paths],[data-page=hall],[data-page=account]){display:none}
 body #navChoice{max-width:180px}
 body main>section,body #legacyHero{clear:both}
 }
@@ -611,3 +611,26 @@ body progress::-moz-progress-bar{background:#e9c37e;border-radius:10px;}
   position: relative;
   z-index: 2;
 }
+
+/* Public match gallery and private account metrics */
+#legacyHero .royal-community{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+#legacyHero .royal-community>div{grid-column:auto}
+body #legacyHero .watchLink{background:#422556!important;border:1px solid #cda15d;border-radius:10px;min-height:64px;padding:5px 2px;min-width:0}
+#watch [hidden],#adminPanel[hidden]{display:none!important}
+body .galleryHeader{background:linear-gradient(90deg,#130c21f5,#130c21b0),url(assets/kingdom/palace.webp) center 40%/cover;color:#f5e8da}
+.galleryHeader h2{color:#f4d190!important;font:normal clamp(30px,5vw,48px) Georgia,serif;margin:12px 0}
+.galleryHeader small,.galleryHeader p{color:#f3e7d8!important}
+#watchList,.adminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0}
+body #watchList button,.adminMetric,.playerStrip{display:grid;gap:7px;min-width:0;text-align:left;color:#fcf4e7!important;background:linear-gradient(135deg,#30203f,#160e24)!important;border:1px solid #87663c;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+#watchList button small,.adminMetric strong,.playerStrip span{color:#ffdc95!important;font-variant-numeric:tabular-nums}
+#watchList button:hover{border-color:#ffdc95}
+#watchMatch{width:min(100%,580px);margin:0 auto}
+.playerStrip{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:12px 0;padding:10px 14px}
+.playerStrip span{font:bold 1.2rem monospace}
+.playerStrip.turn{border-color:#f3c170;box-shadow:inset 4px 0 #f3c170}
+#watchBoard .sq.last{box-shadow:inset 0 0 0 4px #e4a522}
+#watchHistory{max-height:10rem;overflow:auto;line-height:1.8}
+#adminPanel{margin:14px 0;padding:14px;border:1px solid #ba9153;border-radius:14px}
+#adminPanel summary{font:600 1.3rem Georgia,serif;cursor:pointer}
+.adminGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+.adminMetric strong{font:normal 1.9rem Georgia,serif}

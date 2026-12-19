@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=meters42" />
+  ><link rel="stylesheet" href="academy.css?v=meters43" />
   <script src="pieces.js"></script>
   <header>
     <div>
@@ -583,7 +583,7 @@
     <nav id="nav">
       <button data-page="home" class="active">Dashboard</button
       ><button data-page="realm">Kingdom Wars &amp; rivals</button><button data-page="hall">Hall of Legends</button><button data-page="online">Play online</button
-      ><button data-page="library">Opening academy</button
+      ><button data-page="watch">Live Games</button><button data-page="library">Opening academy</button
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
       ><button data-page="arena">Practice arena</button
@@ -599,6 +599,25 @@
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
     </nav>
+    <section id="watch" class="hidden">
+      <div class="panel galleryHeader">
+        <small>GRANDMASTER ACADEMY · SPECTATOR GALLERY</small>
+        <h2>Live Games</h2>
+        <div class="controls"><button id="watchBack" hidden>All live games</button>
+        <button id="watchFlip" hidden>Flip board</button><button id="watchRefresh">Refresh</button></div>
+        <p id="watchStatus" role="status"></p>
+      </div>
+      <div id="watchList"></div>
+      <div class="controls" id="watchPages" hidden><button id="watchPrev">Previous</button><span id="watchPage"></span><button id="watchNext">Next</button></div>
+      <div id="watchMatch" hidden>
+        <div class="playerStrip"><strong id="watchTop"></strong><span id="watchTopTime"></span></div>
+        <div id="watchBoard" class="board" role="img" aria-label="Spectator board"></div>
+        <div class="playerStrip"><strong id="watchBottom"></strong><span id="watchBottomTime"></span></div>
+        <details open><summary>Move history</summary><p id="watchHistory"></p></details>
+      </div>
+      <p>Public matchmaking only. Friend matches and rematches stay private.</p>
+      <button data-go="online">Play online</button>
+    </section>
     <section id="online" class="hidden">
       <div class="matchHeader">
         <div>
@@ -642,7 +661,7 @@
               ><button id="rated" disabled>Rated match</button>
             </div>
             <p class="muted">
-              Choose Casual match to play another person without an account. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
+              Spectators can watch casual and rated matchmaking games. Friend challenges and rematches are private. Casual matches allow guests. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
               without engines or outside help.
             </p>
             <div class="controls">
@@ -712,8 +731,7 @@
           <p id="liveMoves"></p>
           <small
             >Server clocks keep running during disconnections. Threefold
-            repetition and the fifty-move rule trigger automatic draws. A flag
-            loses on time. Games are drawn at 600 plies.</small
+            repetition and the fifty-move rule trigger automatic draws. A timeout is a draw if the opponent has only a king. Games are drawn at 600 plies.</small
           >
         </div>
       </div>
@@ -723,12 +741,10 @@
  <div class="controls"><button class="primary" data-go="online">Play online</button><button data-go="paths">Enter campaign</button></div></div>
  <div class="royal-community">
  <div><strong id="royalOnline">—</strong><small>Online now</small></div>
- <div><strong id="royalSigned">—</strong><small>Signed in now</small></div>
- <div><strong id="royalMatches">—</strong><small>Live games</small></div>
+ <button data-go="watch" class="watchLink"><strong id="royalMatches">—</strong><small>Live Games ↗</small></button>
  <div><strong id="royalGames">—</strong><small>Games played</small></div>
- <div><strong id="royalMembers">—</strong><small>Profiles</small></div>
  <small id="royalCountStatus">Connecting to the kingdom…</small></div></div>
- <div class="quickPath"><button class="realmGate" data-go="realm">♜ Kingdom Wars · Rivals · Profiles</button><button data-go="review">Daily review</button><button data-go="gameReview">Analyze game</button><button data-go="hall">Hall of Legends</button><button data-go="progress">Quests &amp; rewards</button></div>
+ <div class="quickPath"><button class="realmGate" data-go="realm">♜ Kingdom Wars · Rivals</button><button data-go="review">Daily review</button><button data-go="gameReview">Analyze game</button><button data-go="hall">Hall of Legends</button><button data-go="progress">Quests &amp; rewards</button></div>
  <section id="home"></section>
     <section id="realm" class="hidden">
  <div class="panel realmHero"><small>THE THREE BANNERS</small><h2>Kingdom Wars</h2>
@@ -1277,7 +1293,14 @@
             </details>
             
           </div>
-          <div id="sync" hidden><button data-go="realm">Kingdom Wars &amp; rivals</button>
+          <div id="sync" hidden>
+          <details id="adminPanel" hidden>
+            <summary>Admin dashboard</summary>
+            <p id="adminStatus" role="status"></p>
+            <button id="adminRefresh">Refresh stats</button>
+            <div id="adminStats"></div>
+            <small>Online counts cover the last 90 seconds. Live totals include private matches. Only public matchmaking appears in Live Games.</small>
+          </details><button data-go="realm">Kingdom Wars &amp; rivals</button>
             <button data-go="online">Play online</button>
             <details><summary>Change password</summary>
               <div class="passwordField"><label for="newPassword">New password (12 or more characters)</label>
@@ -1297,7 +1320,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v42
+    Grandmaster Academy · Independent chess training · v43
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=legacy42"></script>
   <script type="module" src="arena.js?v=42"></script>
@@ -1305,8 +1328,9 @@
   <script src="appearance.js?v=royal42"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=learn42"></script>
+  <script src="navigation.js?v=learn43"></script>
   <script type="module" src="academy.js?v=adaptive42"></script>
   <script type="module" src="account.js?v=cloud42a"></script>
-  <script type="module" src="online.js?v=perf42a"></script>
+  <script type="module" src="online.js?v=perf43"></script>
+  <script type="module" src="gallery.js?v=43"></script>
 </html>

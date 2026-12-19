@@ -753,7 +753,7 @@ window.addEventListener("visit",e=>{if(e.detail==="hall")loadHall();});
 function honor(place){
  return ["The Immortal","Grand Elite","Royal Master"][place-1] || (place<=10?"Ascendant":"");
 }
-const counters={online:"royalOnline",members:"royalSigned",profiles:"royalMembers",completed:"royalGames",active:"royalMatches"};
+const counters={online:"royalOnline",completed:"royalGames",active:"royalMatches"};
 let checking=false;
 async function royalCounts(){
  if(document.hidden||checking)return;
