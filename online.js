@@ -693,12 +693,13 @@ async function loadHall() {
   const list = el("hallLeaders"), msg = el("hallStatus");
   if (!list || !msg) return;
   msg.textContent = "Loading rankings…";
-  list.replaceChildren();
+  list.replaceChildren(); el("royalPodium")?.replaceChildren();
   try {
     const period = el("hallPeriod").value;
     const data = await request("leaders", {period});
     if (seq !== hallSequence) return;
     if (!Array.isArray(data.leaders)) throw Error("Invalid standings");
+    const podium=el("royalPodium"); podium?.replaceChildren();
     data.leaders.forEach((row,i)=>{
       const li=document.createElement("li");
       const name=document.createElement("strong");
@@ -709,7 +710,7 @@ async function loadHall() {
       const score=document.createElement("small");
       score.textContent=period==="all"?row.rating+" Elo":row.points+" points";
       li.append(name,title,score);
-      list.append(li);
+      if(i<3 && podium){ const card=document.createElement("article"); card.className="royal-podium rank-"+(i+1); const crown=document.createElement("div"); crown.className="podium-crown"; crown.textContent=["♛","♜","♞"][i]; const rank=document.createElement("small");rank.textContent="#"+(i+1);card.append(crown,rank,name.cloneNode(true),title.cloneNode(true),score.cloneNode(true));podium.append(card); } else list.append(li);
     });
     msg.textContent=data.leaders.length?"":"No rated results in this period.";
   } catch {
@@ -719,3 +720,6 @@ async function loadHall() {
 el("hallRefresh")?.addEventListener("click",loadHall);
 el("hallPeriod")?.addEventListener("change",loadHall);
 window.addEventListener("visit",e=>{if(e.detail==="hall")loadHall();});
+
+async function royalCounts(){if(document.hidden)return;try{const d=await request("community");for(const [key,id] of [["profiles","royalMembers"],["completed","royalGames"],["unfinished","royalMatches"]]){if(!Number.isSafeInteger(d[key])||d[key]<0)throw Error("counts");el(id).textContent=d[key].toLocaleString();}el("royalCountStatus").textContent="Updated "+new Date().toLocaleTimeString();}catch{el("royalCountStatus").textContent="Community counts temporarily unavailable";}}
+royalCounts();setInterval(royalCounts,60000);
