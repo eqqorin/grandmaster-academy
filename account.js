@@ -200,8 +200,55 @@ async function connected(value) {
   el("sync").hidden = false;
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
+  await enableAutoSync();
 }
 const info = (s) => (el("cloudInfo").textContent = s);
+// Automatic saves use the existing revision-checked RPC. Never overwrite
+// a remote revision that this device has not explicitly loaded.
+let syncBase = null, syncOwner = null, syncing = false;
+function resetAutoSync() { syncBase = null; syncOwner = null; }
+async function enableAutoSync() {
+  const owner = session?.user?.id;
+  if (!owner || remote === undefined) return;
+  const local = validate(snapshot());
+  if (remote && JSON.stringify(validate(remote.payload)) !== JSON.stringify(local)) {
+    info("Cloud and device copies differ. Choose Download or Upload before automatic saving begins.");
+    return;
+  }
+  if (localStorage.getItem("gm-sync-owner") !== owner) {
+    info("Confirm ownership using Upload or Download to enable automatic saves on this device.");
+    return;
+  }
+  syncOwner = owner;
+  syncBase = remote ? JSON.stringify(local) : "";
+}
+async function autoSave() {
+  if (syncing || !navigator.onLine || !session || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
+  const owner = syncOwner;
+  syncing = true;
+  try {
+    const data = validate(snapshot()), raw = JSON.stringify(data);
+    if (raw === syncBase) return;
+    const expected = remote?.revision || 0;
+    await api("/rest/v1/rpc/save_academy", {expected, snapshot:data});
+    if (session?.user?.id !== owner) return;
+    await refresh();
+    if (session?.user?.id !== owner) return;
+    if (JSON.stringify(remote?.payload) !== raw) {
+      resetAutoSync();
+      info("Cloud copy changed. Choose a copy before resuming automatic saves.");
+      return;
+    }
+    syncBase = raw;
+    info("Progress automatically saved.");
+  } catch {
+    resetAutoSync();
+    info("Automatic save paused. Local progress retained. Check cloud revision before uploading.");
+  } finally { syncing = false; }
+}
+setInterval(autoSave, 15000);
+window.addEventListener("online", autoSave);
+
 async function api(path, body, method = body ? "POST" : "GET") {
   if (
     session &&
@@ -258,6 +305,7 @@ async function refresh() {
     : "No cloud copy yet.";
 }
 function clear() {
+  resetAutoSync();
   session = null;
   window.dispatchEvent(new Event("identityChanged"));
   remote = undefined;
@@ -406,6 +454,8 @@ if (
     info("Password updated.");
   });
   action("pushData", async () => {
+    if (syncing) throw Error("Automatic save in progress. Try again.");
+    resetAutoSync();
     if (remote === undefined) {
       await refresh();
       return;
@@ -432,9 +482,13 @@ if (
       );
     }
     await refresh();
+    localStorage.setItem("gm-sync-owner", session.user.id);
+    await enableAutoSync();
     info("Cloud copy saved.");
   });
   action("pullData", async () => {
+    if (syncing) throw Error("Automatic save in progress. Try again.");
+    resetAutoSync();
     await refresh();
     if (!remote) throw Error("No cloud copy.");
     restore(remote.payload);
