@@ -205,6 +205,10 @@ export async function access() {
 async function connected(value) {
   session = value;
   cacheSession(value);
+  if (window.academyLocalProfile !== value.user.id) {
+    location.replace(location.pathname + "?account=1");
+    return;
+  }
   el("code").value = el("playerPassword").value = "";
   info("Signed in as " + session.user.email);
   el("credentials").hidden = true;
@@ -266,7 +270,7 @@ async function enableAutoSync() {
   }
   if (localStorage.getItem("gm-sync-owner") !== owner) {
     const blockers = keys.filter(k => !pristine(Object.fromEntries(keys.map(key => [key, key === k ? local[key] : key === "gm-lines" ? [] : {}]))));
-    info("Cloud setup needs confirmation · build cloud8 · " +
+    info("Cloud setup needs confirmation · build cloud10 · " +
       (localStorage.getItem("gm-sync-owner") ? "Existing ownership marker" : "No ownership marker") +
       " · " + (blockers.length ? "Non-default records: " + blockers.join(", ") : "No non-default records") +
       " · " + (remote ? "Cloud copy exists" : "No cloud copy"));
@@ -363,6 +367,10 @@ function clear() {
   resetAutoSync();
   session = null;
   cacheSession(null);
+  if (window.academyLocalProfile !== "guest") {
+    location.replace(location.pathname + "?account=1");
+    return;
+  }
   window.dispatchEvent(new Event("identityChanged"));
   remote = undefined;
   el("credentials").hidden = false;
@@ -560,6 +568,8 @@ if (
     restore(remote.payload, session.user.id);
   });
   action("logout", async () => {
+    if (syncing) throw Error("Saving progress. Try signing out again in a moment.");
+    await autoSave();
     try {
       await api("/auth/v1/logout?scope=local", {});
     } finally {
