@@ -1,5 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
-import {rpc,renderBoard,flag} from "./gallery.js?v=44";
+import {rpc,renderBoard,flag} from "./gallery.js?v=46";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};
@@ -54,6 +54,8 @@ function profile(p){
   const head=add(content,"div","","panel playerSummary");
   add(head,"h2",player(p.handle,p.region));
   add(head,"strong",p.rating+" Elo · Current rated strength");
+  const racing=add(head,"div","","playerSprint");
+  window.dispatchEvent(new CustomEvent("sprintProfile",{detail:{handle:p.handle,root:racing}}));
   button(head,"Career & medals",()=>window.openRatedCareer(p.handle));
   const filters=add(head,"div","","controls");
   for(const [id,label] of [["all","All games"],["rated","Rated"],["casual","Casual"]]){

@@ -193,6 +193,19 @@ async function admin(){
       group("Regions · self-reported",Object.fromEntries(Object.entries(d.regions).sort((a,b)=>b[1]-a[1]).map(([code,n])=>[country(code),n])));
     el("adminStatus").textContent="Updated "+new Date().toLocaleTimeString();
     el("adminPanel").hidden=false;
+    const review=node("div","");
+    root.append(review);
+    try {
+      const entries=await rpc("sprint_flags",{},token);
+      if(ticket!==adminTicket || !Array.isArray(entries))return;
+      review.append(node("h3","Sprint review · Recent flags"),
+        node("p","Sub-0.5-second solves are excluded from rankings. A flag alone does not establish cheating."));
+      if(!entries.length)review.append(node("p","No flagged solves."));
+      for(const entry of entries)review.append(node("p",entry.event_day+" · "+entry.handle+
+        " · Puzzle "+entry.slot+" · "+entry.elapsed+" ms"));
+    } catch {
+      if(ticket===adminTicket)review.textContent="Sprint review unavailable.";
+    }
   }catch{ if(ticket===adminTicket)clearAdmin(); }
 }
 el("adminRefresh").onclick=admin;

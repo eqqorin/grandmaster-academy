@@ -688,3 +688,33 @@ body #players .playerTile,.recordMetric{display:grid;text-align:left;gap:6px;pad
 .timeRule strong{display:block;color:#ffda8b}
 #kingdomCampaign .timeRule{padding:10px 14px;margin-bottom:16px;background:#241631;color:#fff3de;border-left:3px solid #d4a954;border-radius:6px}
 #campaignClock .timeRule{grid-column:1/-1;color:#fff3de}
+
+/* Royal Sprint */
+.sprintInvite,.sprintBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+body .sprintInvite{padding:22px;background:linear-gradient(100deg,#160d23f5,#281235c4),url(assets/kingdom/podium.webp) center 43%/cover;border:1px solid #ba9153}
+.sprintInvite h2,.sprintInvite small,.sprintInvite p{color:#ffdfa2!important;margin:6px 0}
+.sprintInvite h2{font:normal 2rem Georgia,serif}
+.sprintColumns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.sprintColumns>*{min-width:0}
+#sprintTrack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.sprintCell{padding:10px 2px;display:grid;text-align:center;gap:4px;background:#23172f;color:#fff1d9;border:1px solid #684888;border-radius:9px;font-size:clamp(.72rem,1.4vw,.9rem);overflow-wrap:anywhere}
+#sprintTrack small{color:#edcb87!important}
+.sprintCell[data-result=solved]{border-color:#91dabc;color:#adffdb}
+.sprintCell[data-result=miss],.sprintCell[data-result=expired]{border-color:#ee9188}
+#sprintStart{margin-bottom:12px;width:100%;min-height:48px}
+.sprintBar{background:#261630;color:#ffe4ab;padding:8px 14px;margin-bottom:10px;border-radius:10px}
+#sprintClock{font:bold 1.55rem monospace}
+#sprintClock[data-urgent=true]{color:#ffa09a}
+#sprintBoard{max-width:min(100%,62vh);margin:auto}
+#sprintBoard .sq.selected{outline:3px solid #ffd376;outline-offset:-4px}
+#sprintPlay{scroll-margin:10px}
+#sprintMine,.sprintRow,.playerSprint:not(:empty){display:grid;text-align:left;width:100%;gap:6px;padding:12px;border-radius:12px;margin:9px 0;overflow-wrap:anywhere;box-sizing:border-box}
+#sprintMine,body button.sprintSelf{background:#352044!important;color:#ffe39e!important;border:1px solid #c9a368}
+#sprintLeaders{max-height:55vh;overflow:auto;padding:5px}
+#sprintLeaders button{min-height:50px}
+[data-podium="1"]{--rim:#f7ca66}
+[data-podium="2"]{--rim:#d4dff7}
+[data-podium="3"]{--rim:#e69972}
+body [data-podium]{box-shadow:inset 0 0 0 2px var(--rim), inset 0 0 0 5px #231332!important;color:#fff3d3!important;background:linear-gradient(115deg,#351f46,#171021)!important}
+body [data-podium] .sprintMedal{color:var(--rim)!important;font-weight:700}
+@media(max-width:780px){.sprintColumns{grid-template-columns:minmax(0,1fr)}#sprintTrack{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}}

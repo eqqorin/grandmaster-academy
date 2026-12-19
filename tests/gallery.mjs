@@ -27,6 +27,7 @@ const ctx={window:{addEventListener:(n,f)=>hooks[n]=f},document:doc,Chess,AbortC
   fetch:async(url,opts)=>{
     calls.push(url);
     if(url.endsWith("academy_region"))return Response.json({code:JSON.parse(opts.body).selection??"US"});
+    if(url.endsWith("sprint_flags")){assert(authorized);return Response.json([]);}
     if(url.endsWith("academy_admin_summary")){
       assert.equal(opts.headers.Authorization,"Bearer test");
       return Response.json(authorized?stats:null);
@@ -67,7 +68,7 @@ assert.equal(ctx.window.academyFlag("US"),"🇺🇸 ");
 assert.equal(ctx.window.academyFlag("ZZ"),"");
 authorized=true;hooks.identityChanged();await flush();
 assert(!el("adminPanel").hidden);
-assert.equal(el("adminStats").children.length,10);
+assert.equal(el("adminStats").children.length,11);
 signed=false;hooks.identityChanged();await flush();
 assert(el("adminPanel").hidden && !el("adminStats").children.length);
 console.log("PASS gallery list, board, SAN, flip, completed match, guest, member, admin and logout");
