@@ -125,7 +125,7 @@ function watch(id) {
     if (packet?.topic !== channel || !packet.payload) return;
     if (packet.event === "phx_reply" && packet.payload.status === "ok") {
       online = true;
-      schedule(150);
+      if (busy) refreshDue = true; else schedule(150);
     }
     if (
       packet.event === "broadcast" &&
@@ -427,8 +427,8 @@ function tick() {
       (color === "w" ? game.white_ms : game.black_ms) -
       (running ? performance.now() - displayedAt : 0);
     const time = Math.max(0, Math.ceil(ms / 1000));
-    clock.textContent =
-      Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
+    const clockText = Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
+    if (clock.textContent !== clockText) clock.textContent = clockText;
     clock.classList.toggle("running", !!running);
     clock.classList.toggle("low", !!running && time <= 10);
     if (
@@ -552,15 +552,10 @@ function paint() {
       label.textContent = s;
       b.append(label);
     }
-    b.className =
-      "sq " +
-      (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
-      (p?.color === "w" ? " white" : " black");
+    const squareClass = "sq " + (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") + (p?.color === "w" ? " white" : " black") + (last && [last.slice(0, 2), last.slice(2, 4)].includes(s) ? " last" : "") + (selected === s ? " selected" : "") + (targets.some(m => m.to === s) ? " legal" : "");
+    if (b.className !== squareClass) b.className = squareClass;
     b.dataset.square = s;
-    if (last && [last.slice(0, 2), last.slice(2, 4)].includes(s))
-      b.classList.add("last");
-    if (selected === s) b.classList.add("selected");
-    if (targets.some((m) => m.to === s)) b.classList.add("legal");
+
     b.setAttribute(
       "aria-label",
       s + (p ? " " + sideName(p.color) + " " + piece[p.type] : ""),
