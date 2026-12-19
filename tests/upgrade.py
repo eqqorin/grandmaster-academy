@@ -27,7 +27,7 @@ with sync_playwright() as pw:
  a.reload()
  assert a.evaluate("localStorage.getItem('gm-ui-mode')")=='light'
  for i in (1,2,1):
-    a.evaluate("""n=>sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'local',user:{id:'00000000-0000-0000-0000-00000000000'+n}}))""",i)
+    a.evaluate("""n=>sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'local',refresh_token:'fixture',user:{id:'00000000-0000-0000-0000-00000000000'+n}}))""",i)
     a.reload()
     assert a.evaluate("academyLocalProfile").endswith(str(i))
     val=a.evaluate("localStorage.getItem('gm-ui-mode')")

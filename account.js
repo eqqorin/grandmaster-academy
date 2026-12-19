@@ -265,16 +265,12 @@ async function enableAutoSync() {
     localStorage.setItem("gm-sync-owner", owner);
   }
   if (remote && syncJSON(validate(remote.payload)) !== syncJSON(local)) {
-    info("Cloud and device copies differ. Choose Download or Upload before automatic saving begins.");
+    info("Cloud and device copies differ. Choose Restore cloud copy or Upload device progress before automatic saving begins.");
     return;
   }
   if (localStorage.getItem("gm-sync-owner") !== owner) {
-    const blockers = keys.filter(k => !pristine(Object.fromEntries(keys.map(key => [key, key === k ? local[key] : key === "gm-lines" ? [] : {}]))));
-    info("Cloud setup needs confirmation · build cloud10 · " +
-      (localStorage.getItem("gm-sync-owner") ? "Existing ownership marker" : "No ownership marker") +
-      " · " + (blockers.length ? "Non-default records: " + blockers.join(", ") : "No non-default records") +
-      " · " + (remote ? "Cloud copy exists" : "No cloud copy"));
-
+    info("Cloud setup needs confirmation. Export a backup, then choose Upload to keep this device’s progress" +
+      (remote ? " or Restore cloud copy to use your cloud progress." : "."));
     return;
   }
   syncOwner = owner;
@@ -400,13 +396,18 @@ if (
   if (!code && !fragment.has("access_token") && !fragment.has("error") && !query.has("error")) {
     (async () => {
       const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
-      if (!saved?.access_token || !saved?.refresh_token) return;
+      if (!saved?.access_token || !saved?.refresh_token) {
+        if (window.academyLocalProfile !== "guest") clear();
+        return;
+      }
       session = saved;
       await access();
       const user = await api("/auth/v1/user");
       await connected({...session, user});
     })().catch(error => {
-      if (error.expired || error instanceof SyntaxError && !session) return clear();
+      if (error.expired || (error instanceof SyntaxError && !session)) return clear();
+      el("credentials").hidden = true;
+      el("sync").hidden = false;
       resetAutoSync();
       info("Cloud sync paused. Local progress retained. Reload when connected to retry.");
     });

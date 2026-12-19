@@ -1,8 +1,6 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
 const cacheName = prefix + "42";
 const files = [
-  "./",
-  "./?play=guest",
   "realms.js?v=36",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "index.html", "LICENSES.md",
@@ -23,8 +21,8 @@ const files = [
           "openings",
           "review",
         ].includes(x)
-          ? (x === "arena" ? "?v=42" : x === "account" ? "?v=cloud42" : x === "online" ? "?v=perf42" : x === "openings" ? "?v=legacy3" : "?v=warm1")
-          : (x === "academy" ? "?v=adaptive42" : x === "appearance" ? "?v=royal17" : x === "navigation" ? "?v=learn42" : "")),
+          ? (x === "arena" ? "?v=42" : x === "account" ? "?v=cloud42" : x === "online" ? "?v=perf42" : x === "openings" ? "?v=legacy42" : "?v=warm1")
+          : (x === "academy" ? "?v=adaptive42" : x === "appearance" ? "?v=royal42" : x === "navigation" ? "?v=learn42" : "")),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")
@@ -58,7 +56,7 @@ self.addEventListener("fetch", (event) => {
   // Resolve app launches with account or invite parameters offline.
   const url = new URL(event.request.url);
   if (event.request.mode === "navigate" && event.request.method === "GET" &&
-      url.search && !urls.has(url.href) &&
+      !urls.has(url.href) &&
       ["./", "index.html"].some(path => new URL(path, self.registration.scope).href === url.origin + url.pathname)) {
     event.respondWith(caches.open(cacheName).then(async cache =>
       (await cache.match(new URL("index.html", self.registration.scope).href)) || fetch(event.request)));

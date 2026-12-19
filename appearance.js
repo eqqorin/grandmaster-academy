@@ -39,13 +39,16 @@
   }
   const royalSheet=new Image();
   royalSheet.src="assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png";
+  // Process each piece once. Keep detached tiles, never live board nodes.
+  const tiles = new Map();
   function renderedPiece(ix){
     const canvas=document.createElement("canvas");canvas.width=160;canvas.height=160;
     canvas.setAttribute("aria-hidden","true");
     canvas.style.cssText="position:absolute;left:2%;top:2%;width:96%;height:96%;max-width:96%;max-height:96%;display:block;pointer-events:none";
     const draw=()=>{
       const ctx=canvas.getContext("2d"), W=royalSheet.naturalWidth,H=royalSheet.naturalHeight;
-      if(!W||!H)return;
+      if(!ctx || !W || !H) throw Error("Piece unavailable");
+      if(tiles.has(ix)) return ctx.drawImage(tiles.get(ix),0,0);
       const edges=[0,.195,.378,.52,.69,.845,1],col=[0,1,4,2,3,5][ix%6];
       const x=edges[col]*W,w=(edges[col+1]-edges[col])*W;
       const y=ix<6?H*.505:0,h=ix<6?H*.495:H*.505;
@@ -57,10 +60,23 @@
       for(let i=0;i<C*R;i++)if(!keep[i] || (ix<6 && ix%6!==0 && Math.floor(i/C)<R*.045))a[i*4+3]=0;
       c.putImageData(pixels,0,0);
       const scale=Math.min(158/w,158/h);
-      ctx.clearRect(0,0,160,160);
-      ctx.drawImage(crop,0,0,crop.width,crop.height,(160-w*scale)/2,158-h*scale,w*scale,h*scale);
+      const tile=document.createElement("canvas");
+      tile.width=tile.height=160;
+      tile.getContext("2d").drawImage(crop,0,0,crop.width,crop.height,(160-w*scale)/2,158-h*scale,w*scale,h*scale);
+      tiles.set(ix,tile);
+      ctx.drawImage(tile,0,0);
     };
-    if(royalSheet.complete&&royalSheet.naturalWidth)draw();else royalSheet.addEventListener("load",draw,{once:true});
+    const fallback=()=>canvas.replaceWith(royalPiece(ix));
+    const paintTile=()=>{
+      try { draw(); } catch { fallback(); }
+    };
+    if(royalSheet.complete && !royalSheet.naturalWidth) return royalPiece(ix);
+    if(royalSheet.complete) {
+      try { draw(); } catch { return royalPiece(ix); }
+    } else {
+      royalSheet.addEventListener("load",()=>{royalSheet.removeEventListener("error",fallback);paintTile();},{once:true});
+      royalSheet.addEventListener("error",fallback,{once:true});
+    }
     return canvas;
   }
   function paint(b) {
