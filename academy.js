@@ -425,6 +425,20 @@ function syllabus() {
   campaign();
   const b = el("syllabus");
   b.replaceChildren();
+  const completed = courses.filter((_, i) => state.wins["unit" + i]).length;
+  const nextUnit = courses.findIndex((_, i) => !state.wins["unit" + i]);
+  const overview = node("article", "");
+  overview.className = "panel";
+  overview.append(node("h3", "Your learning journey"), node("p", completed + " of " + courses.length + " lessons mastered"));
+  const meter = document.createElement("progress");
+  meter.max = Math.max(1, courses.length);
+  meter.value = completed;
+  meter.setAttribute("aria-label", "Course completion");
+  meter.style.width = "100%";
+  overview.append(meter);
+  if (nextUnit >= 0) overview.append(node("button", "Continue learning · " + courses[nextUnit][1], () => unit(nextUnit)));
+  else overview.append(node("p", "All lessons mastered. Challenge yourself with the practical exams."));
+  b.append(overview);
   for (const tier of ["Beginner", "Intermediate", "Advanced"]) {
     let list = node("div", "");
     list.className = "library";
