@@ -384,7 +384,10 @@ function campaign() {
     battle=title?{title,weekly,week:weekStart(),rows}:null;
     exam = rows.slice(); chapter = -1; item = exam[0]; restart(eventId); page("lab");
   };
-  root.append(node("h2","The Road to Mastery"),node("p","Seven kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Your first finish locks the time for each event and puzzle. Solve in under 30 seconds without mistakes or hints for +5 XP. Replays can earn mastery but never improve your time."));
+  root.append(node("h2","The Road to Mastery"),node("p","Seven kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Solve in under 30 seconds without mistakes or hints for +5 XP. Replays can still earn mastery."));
+  const rule = el("timeRule").cloneNode(true);
+  rule.removeAttribute("id");
+  root.append(rule);
   const eventWeek=weekStart(), trialRows=weeklyTrial();
   const pending=trialRows.filter(r=>!state.questClaims?.[weekStart()+":guard:"+r[0]]);
   const guard=node("article","");guard.className="guardian panel";

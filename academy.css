@@ -684,3 +684,7 @@ body #players .playerTile,.recordMetric{display:grid;text-align:left;gap:6px;pad
 #campaignClock progress::-moz-progress-bar{background:var(--clock-ink)!important}
 #campaignClock[data-urgent=true]{--clock-ink:#ff9985;border-color:#ff9985}
 #campaignClock[data-done=true]{--clock-ink:#abedcd}
+.timeRule{display:block;line-height:1.45;font-size:.88rem}
+.timeRule strong{display:block;color:#ffda8b}
+#kingdomCampaign .timeRule{padding:10px 14px;margin-bottom:16px;background:#241631;color:#fff3de;border-left:3px solid #d4a954;border-radius:6px}
+#campaignClock .timeRule{grid-column:1/-1;color:#fff3de}
