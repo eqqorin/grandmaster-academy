@@ -12,12 +12,13 @@ with sync_playwright() as p:
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function('navigator.serviceWorker.controller!==null')
  keys=a.evaluate("caches.keys()")
- assert any(k.endswith(':44') for k in keys),keys
+ assert any(k.endswith(':45') for k in keys),keys
  a.context.set_offline(True)
  a.reload()
  a.evaluate("page('paths')")
  expect(a.locator('.kingdom-card')).to_have_count(7)
  a.click('.guardian button')
+ expect(a.locator("#campaignClock")).to_be_visible()
  for j in range(5):
   key=a.inner_text("#level").split()[1]
   moves=next(row[2] for row in pool if row[0]==key)
@@ -35,6 +36,7 @@ with sync_playwright() as p:
  expect(a.locator('button:text-is("Claim 100 XP")')).to_have_count(0)
  assert a.evaluate("academyScore().xp")==xp
  a.click('button:has-text("Play the daily trio")')
+ expect(a.locator("#campaignClock")).to_be_hidden()
  for j in range(3):
   key=a.inner_text("#level").split()[1]
   moves=next(row[2] for row in pool if row[0]==key)

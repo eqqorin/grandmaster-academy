@@ -1,7 +1,7 @@
 """Serve the previous worker first, then upgrade without clearing the browser."""
 import os,subprocess,http.server,threading
 from playwright.sync_api import sync_playwright
-old=subprocess.check_output(['git','show','113ba9a901d2c3717dfbc197184c9f4e9761ea4c:sw.js'])
+old=subprocess.check_output(['git','show','dbb5fa2666dbbaac84470a83cb68fc6341151f85:sw.js'])
 class Server(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
@@ -19,11 +19,11 @@ with sync_playwright() as pw:
  a.route('https://*.supabase.co/**',lambda r:r.abort())
  a.goto('http://127.0.0.1:'+str(server.server_port)+'/')
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
- assert a.evaluate("caches.keys().then(k=>k.some(x=>x.endsWith(':43')))")
+ assert a.evaluate("caches.keys().then(k=>k.some(x=>x.endsWith(':44')))")
  a.evaluate("localStorage.setItem('gm-ui-mode','light')")
  old=None
  a.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
- a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':44'))")
+ a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':45'))")
  a.reload()
  assert a.evaluate("localStorage.getItem('gm-ui-mode')")=='light'
  for i in (1,2,1):
@@ -33,5 +33,5 @@ with sync_playwright() as pw:
     val=a.evaluate("localStorage.getItem('gm-ui-mode')")
     assert val in (None,'dark',str(i)),val
     a.evaluate("n=>localStorage.setItem('gm-ui-mode',String(n))",i)
- print('PASS 43 → 44 cache migration and separate profile namespaces')
+ print('PASS 44 → 45 cache migration and separate profile namespaces')
 server.shutdown()
