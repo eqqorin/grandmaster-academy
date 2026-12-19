@@ -322,7 +322,60 @@ function plan() {
     node("button", courses[Math.max(0, i)][1], () => unit(Math.max(0, i))),
   );
 }
+function campaign() {
+  const root = el("kingdomCampaign");
+  if (!root) return;
+  root.replaceChildren();
+  const kingdoms = [
+    ["Novice Village","Below 600","Beginner",650,["mateIn1","fork"],"The Village Guardian","mateIn1"],
+    ["Knight's Keep","600–1000","Beginner",950,["fork","pin","skewer"],"The Forkmaster","fork"],
+    ["Royal Citadel","1000–1400","Intermediate",1250,["pawnEndgame","rookEndgame","discoveredAttack"],"The Iron Rook","rookEndgame"],
+    ["Shadow Kingdom","1400–1800","Advanced",1650,["mateIn2","sacrifice","discoveredAttack"],"The Shadow King","mateIn2"],
+    ["Imperial Palace","1800–2200+","Advanced",2050,["mateIn3","sacrifice","rookEndgame"],"The Immortal","mateIn3"]
+  ];
+  const used = new Set();
+  const select = (theme,target,count) => {
+    const rows = pool.filter(r=>r[4]===theme && !used.has(r[0]))
+      .sort((a,b)=>Math.abs(a[3]-target)-Math.abs(b[3]-target)||String(a[0]).localeCompare(String(b[0]))).slice(0,count);
+    rows.forEach(r=>used.add(r[0]));
+    return rows;
+  };
+  const launch = rows => {
+    exam = rows.slice(); chapter = -1; item = exam[0]; restart(); page("lab");
+  };
+  root.append(node("h2","The Road to Mastery"),node("p","Five kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Target skill bands are illustrative, not measured Elo."));
+  let unlocked = true;
+  kingdoms.forEach(([name,band,tier,target,themes,boss,bossTheme],i)=>{
+    const lessons = courses.map((c,j)=>c[0]===tier?j:-1).filter(j=>j>=0);
+    const trial = themes.flatMap(t=>select(t,target,3));
+    const guardian = select(bossTheme,target+100,3);
+    const lessonDone = lessons.filter(j=>state.wins["unit"+j]).length;
+    const remaining = trial.filter(r=>!state.wins[r[0]]);
+    const bossRemaining = guardian.filter(r=>!state.wins[r[0]]);
+    const ready = trial.length===themes.length*3 && guardian.length===3 && lessons.length>0;
+    const complete = ready && lessonDone===lessons.length && !remaining.length && !bossRemaining.length;
+    const card = node("article",""); card.className="panel kingdom-card";
+    card.append(node("small","KINGDOM "+(i+1)+" · "+(unlocked?(complete?"CONQUERED":"AVAILABLE"):"LOCKED")),
+      node("h3",name),node("p","Target skill: "+band+" Elo"));
+    const total=lessons.length+trial.length+guardian.length;
+    const done=lessonDone+trial.length-remaining.length+guardian.length-bossRemaining.length;
+    const meter=node("progress","");meter.max=Math.max(1,total);meter.value=done;meter.style.width="100%";meter.setAttribute("aria-label",name+" mastery");
+    card.append(meter,node("p",done+" / "+total+" mastery objectives · "+(complete?"Kingdom crest earned":"Kingdom crest locked")));
+    const lesson=node("button","Lessons · "+lessonDone+" / "+lessons.length,()=>unit(lessons.find(j=>!state.wins["unit"+j])??lessons[0]));
+    lesson.disabled=!unlocked||!lessons.length;
+    const challenge=node("button","Mastery trial · "+(trial.length-remaining.length)+" / "+trial.length,()=>launch(remaining.length?remaining:trial));
+    challenge.disabled=!unlocked||!ready||lessonDone!==lessons.length;
+    const final=node("button",boss+" · "+(guardian.length-bossRemaining.length)+" / "+guardian.length,()=>launch(bossRemaining.length?bossRemaining:guardian));
+    final.disabled=!unlocked||!ready||lessonDone!==lessons.length||remaining.length>0;
+    const actions=node("div","");actions.className="controls";actions.append(lesson,challenge,final);card.append(actions);
+    if(!ready)card.append(node("p","Puzzle trials loading or unavailable."));
+    if(!unlocked)card.append(node("p","Conquer the previous kingdom to unlock."));
+    root.append(card);
+    unlocked=unlocked&&complete;
+  });
+}
 function syllabus() {
+  campaign();
   const b = el("syllabus");
   b.replaceChildren();
   for (const tier of ["Beginner", "Intermediate", "Advanced"]) {
