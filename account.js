@@ -219,7 +219,11 @@ async function connected(value) {
   await enableAutoSync();
   await autoSave();
 }
-const info = (s) => (el("cloudInfo").textContent = s);
+const info = (s) => {
+  el("cloudInfo").textContent = s;
+  const recovery = /choose|confirmation|paused|could not be confirmed/i.test(s);
+  el("cloudRecovery").hidden = !recovery;
+};
 // Automatic saves use the existing revision-checked RPC. Never overwrite
 // a remote revision that this device has not explicitly loaded.
 let syncBase = null, syncOwner = null, syncing = false;
@@ -271,6 +275,7 @@ async function enableAutoSync() {
   }
   syncOwner = owner;
   syncBase = remote ? syncJSON(local) : "";
+  if (remote) info("Progress synced to cloud.");
 }
 async function autoSave() {
   if (syncing || !navigator.onLine || !session || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
@@ -429,7 +434,7 @@ if (
       .replace(/=+$/, "");
   async function providers() {
     const { external } = await api("/auth/v1/settings");
-    for (const provider of ["google", "apple"]) {
+    for (const provider of ["google"]) {
       if (external?.[provider] !== true) continue;
       el(provider).hidden = false;
       action(provider, async () => {
@@ -454,7 +459,7 @@ if (
     }
   }
   const loadProviders = () => providers().catch(() => {});
-  if (!el("account").classList.contains("hidden")) loadProviders();
+  loadProviders();
   window.addEventListener("visit", ({ detail }) => {
     if (detail === "account" && !session) loadProviders();
   });
