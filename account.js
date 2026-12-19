@@ -262,7 +262,7 @@ async function enableAutoSync() {
   }
   if (localStorage.getItem("gm-sync-owner") !== owner) {
     const blockers = keys.filter(k => !pristine(Object.fromEntries(keys.map(key => [key, key === k ? local[key] : key === "gm-lines" ? [] : {}]))));
-    info("Cloud setup needs confirmation · build cloud7 · " +
+    info("Cloud setup needs confirmation · build cloud8 · " +
       (localStorage.getItem("gm-sync-owner") ? "Existing ownership marker" : "No ownership marker") +
       " · " + (blockers.length ? "Non-default records: " + blockers.join(", ") : "No non-default records") +
       " · " + (remote ? "Cloud copy exists" : "No cloud copy"));
@@ -273,11 +273,11 @@ async function enableAutoSync() {
   syncBase = remote ? syncJSON(local) : "";
 }
 async function autoSave() {
-  if (syncing || !navigator.onLine || !session || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
+  if (syncing || !navigator.onLine || !session || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
   const owner = syncOwner;
   syncing = true;
   try {
-    const data = validate(snapshot()), raw = JSON.stringify(data);
+    const data = validate(snapshot()), raw = syncJSON(data);
     if (raw === syncBase) return;
     const expected = remote?.revision || 0;
     await api("/rest/v1/rpc/save_academy", {expected, snapshot:data});
