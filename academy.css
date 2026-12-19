@@ -588,3 +588,18 @@ body .quickPath button.realmGate{min-height:58px;font:600 18px Georgia,serif}
  .realmTitle{animation:bannerLight 4s ease-in-out infinite alternate}
  @keyframes bannerLight{from{text-shadow:0 0 3px transparent}to{text-shadow:0 0 14px var(--banner,#e6aa4e)}}
 }
+
+/* Kingdom campaign polish */
+#kingdomCampaign .kingdom-card{position:relative;overflow:hidden;padding:18px;border-color:#8b6c395c;background:linear-gradient(120deg,#1b1127f5,#100b19e8),url(assets/kingdom/kingdom.webp) center/cover;}
+#kingdomCampaign .kingdom-card[data-kingdom="2"],#kingdomCampaign .kingdom-card[data-kingdom="5"]{background-position:right center, right center;}
+#kingdomCampaign .kingdom-card[data-locked="true"]{border-color:#76678066;}
+#kingdomCampaign .kingdom-card h3{color:#ffe4a2;margin:5px 0 8px;}
+#kingdomCampaign .kingdom-card p{margin:8px 0;font-size:.92rem;}
+#kingdomCampaign .kingdom-card .controls{gap:8px;}
+#kingdomCampaign .kingdom-card button{min-height:44px;padding:9px 12px;}
+#kingdomCampaign .kingdom-card button:disabled{opacity:.65;}
+#kingdomCampaign progress,#syllabus progress{appearance:none;-webkit-appearance:none;height:10px;border:1px solid #98733f;border-radius:10px;background:#100b19;overflow:hidden;}
+#kingdomCampaign progress::-webkit-progress-bar,#syllabus progress::-webkit-progress-bar{background:#100b19;border-radius:10px;}
+#kingdomCampaign progress::-webkit-progress-value,#syllabus progress::-webkit-progress-value{background:linear-gradient(90deg,#b78a43,#ffe4a2);border-radius:10px;}
+#kingdomCampaign progress::-moz-progress-bar,#syllabus progress::-moz-progress-bar{background:#e9c37e;border-radius:10px;}
+@media(max-width:900px){body main{padding-bottom:calc(110px + env(safe-area-inset-bottom));}#kingdomCampaign .kingdom-card{padding:14px;}#kingdomCampaign .kingdom-card .controls{display:flex;flex-wrap:wrap;}}
