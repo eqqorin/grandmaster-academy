@@ -241,7 +241,7 @@ function pristine(data) {
     if (emptyObject(v)) return true;
     if (k === "gm-study") return obj(v) && Object.entries(v).every(([key, value]) =>
       (["wins","tries","days","cosmetics","questClaims"].includes(key) && emptyObject(value)) ||
-      (key === "rating" && value === 1000) || (key === "bonus" && value === 0));
+      (key === "rating" && value === 1000) || (key === "bonus" && value === 0) || (key === "migrated" && value === true));
     if (k === "gm-daily-plan") return obj(v) && Object.keys(v).every(key => ["day","done"].includes(key)) && Array.isArray(v.done) && !v.done.length;
     if (k === "gm-coach-v1") return obj(v) && Object.keys(v).every(key => key === "daily") &&
       obj(v.daily) && Object.keys(v.daily).every(key => ["day","base","weakest"].includes(key));
@@ -262,7 +262,7 @@ async function enableAutoSync() {
   }
   if (localStorage.getItem("gm-sync-owner") !== owner) {
     const blockers = keys.filter(k => !pristine(Object.fromEntries(keys.map(key => [key, key === k ? local[key] : key === "gm-lines" ? [] : {}]))));
-    info("Cloud setup needs confirmation · build cloud6 · " +
+    info("Cloud setup needs confirmation · build cloud7 · " +
       (localStorage.getItem("gm-sync-owner") ? "Existing ownership marker" : "No ownership marker") +
       " · " + (blockers.length ? "Non-default records: " + blockers.join(", ") : "No non-default records") +
       " · " + (remote ? "Cloud copy exists" : "No cloud copy"));
