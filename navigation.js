@@ -47,6 +47,7 @@
     for (const b of [install, homeInstall]) {
       b.textContent = "Install App";
       b.hidden = installed();
+      if (b === homeInstall) b.style.display = installed() ? "none" : "block";
     }
   }
   window.addEventListener("beforeinstallprompt", event => {
@@ -57,6 +58,7 @@
   window.addEventListener("appinstalled", () => {
     deferredInstall = null;
     for (const b of [install, homeInstall]) b.hidden = true;
+    homeInstall.style.display = "none";
   });
   async function installApp() {
     if (deferredInstall) {
@@ -69,7 +71,9 @@
   }
   install.onclick = homeInstall.onclick = installApp;
   homeInstall.className = "royal-install";
-  document.getElementById("home")?.prepend(homeInstall);
+  document.body.prepend(homeInstall);
+  Object.assign(homeInstall.style, {display:"block", margin:"12px auto", minHeight:"44px", padding:"10px 24px", background:"#e9c37e", color:"#201329", fontWeight:"700", borderRadius:"10px"});
+  homeInstall.style.setProperty("display", installed() ? "none" : "block");
   refreshInstall();
   tools.append(theme, install);
   document.getElementById('settings').append(tools);
