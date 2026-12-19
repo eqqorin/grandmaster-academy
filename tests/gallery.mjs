@@ -36,7 +36,7 @@ const ctx={window:{addEventListener:(n,f)=>hooks[n]=f},document:doc,Chess,AbortC
     const {board_key}=JSON.parse(opts.body);
     return Response.json({count:finished?0:1,games:finished?[]:[{...game,moves:board_key?game.moves:null}]});
   }};
-vm.runInNewContext(readFileSync("gallery.js","utf8").replace(/^import .*$/gm,""),ctx);
+vm.runInNewContext(readFileSync("gallery.js","utf8").replace(/^(import|export) .*$/gm,""),ctx);
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 hooks.visit({detail:"watch"});await flush();
 assert.equal(el("watchList").children.length,1);
