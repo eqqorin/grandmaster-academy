@@ -616,7 +616,7 @@
         <details open><summary>Move history</summary><p id="watchHistory"></p></details>
       </div>
       <p>Public matchmaking only. Friend matches and rematches stay private.</p>
-      <button data-go="online">Play online</button>
+      <button data-go="online">Play online</button> <button id="galleryAI">Play Stockfish · Unrated</button>
     </section>
     <section id="online" class="hidden">
       <div class="matchHeader">
@@ -660,6 +660,10 @@
               ><button id="casual" disabled>Casual match</button
               ><button id="rated" disabled>Rated match</button>
             </div>
+            <label><input type="checkbox" id="autoWarm" checked /> Start an AI warm-up after 8 seconds in the casual queue</label>
+            <p class="muted">A human match replaces the warm-up as soon as someone joins.</p>
+            <div class="controls"><button id="instantAI">Play Stockfish now · Unrated</button></div>
+            <small>Play a full computer game without joining the queue. No rating changes.</small>
             <p class="muted">
               Spectators can watch casual and rated matchmaking games. Friend challenges and rematches are private. Casual matches allow guests. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
               without engines or outside help.
@@ -711,7 +715,7 @@
             <strong id="opName"></strong><output id="opTime"></output>
           </div>
           <div id="warmControls" hidden>
-            <button id="practiceToggle">Practice while waiting</button>
+            <button id="practiceToggle">Play AI while waiting</button>
             <span id="warmStatus" role="status"></span>
           </div>
           <div id="liveBoard" class="board" aria-label="Online chess"></div>
@@ -748,7 +752,7 @@
  <section id="home"></section>
     <section id="realm" class="hidden">
  <div class="panel realmHero"><small>THE THREE BANNERS</small><h2>Kingdom Wars</h2>
- <div class="controls" id="realmTabs"><button data-panel="wars">Territories</button><button data-panel="rivals">My rivals</button><button data-panel="career">Player profiles</button></div></div>
+ <div class="controls" id="realmTabs"><button data-panel="wars">Territories</button><button data-panel="rivals">My rivals</button><button data-panel="career">Find a player</button></div></div>
  <div class="controls"><button id="realmRefresh">Refresh</button><span role="status" id="realmMessage"></span></div>
  <div id="realmContent"></div>
 </section>
@@ -1294,7 +1298,14 @@
             
           </div>
           <div id="sync" hidden>
-          <details id="adminPanel" hidden>
+          <div class="panel">
+              <label for="playerRegion">Country or region · optional</label>
+              <div class="controls"><select id="playerRegion" disabled><option value="">No flag</option></select>
+              <button id="saveRegion" disabled>Save flag</button></div>
+              <small>Visible beside your player name. Choose No flag to remove it.</small>
+              <p id="regionStatus" role="status"></p>
+            </div>
+            <details id="adminPanel" hidden>
             <summary>Admin dashboard</summary>
             <p id="adminStatus" role="status"></p>
             <button id="adminRefresh">Refresh stats</button>

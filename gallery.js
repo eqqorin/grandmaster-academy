@@ -26,6 +26,13 @@ async function rpc(name, body, token) {
 
 const glyphs = {w:"♔♕♖♗♘♙", b:"♚♛♜♝♞♟"};
 const names = ["king","queen","rook","bishop","knight","pawn"];
+const codes = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+const labels = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"],{type:"region"}) : null;
+function flag(code){
+  return codes.includes(code) ? String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0)))+" " : "";
+}
+const country = code => flag(code)+(labels?.of(code)||code);
+const playerName = (g,side) => flag(g[side+"Region"])+g[side];
 let tab="", key=null, pageIndex=0, generation=0, timer, clock, current, seenAt, flip=false;
 const title = g => (g.rated ? "Rated" : "Casual") + " · " + g.seconds/60 + " min + " + g.inc + " sec";
 function time(ms) {
@@ -40,7 +47,7 @@ function tick() {
     const moving = white === (current.ply%2===0);
     const label = el("watch"+slot);
     label.parentElement.classList.toggle("turn",moving);
-    label.textContent = white ? "White · "+current.white : "Black · "+current.black;
+    label.textContent = white ? "White · "+playerName(current,"white") : "Black · "+playerName(current,"black");
     el("watch"+slot+"Time").textContent = time((white ? current.whiteMs : current.blackMs)-(moving?elapsed:0));
   }
 }
@@ -75,7 +82,7 @@ function list(data) {
   const cards=data.games.map(g=>{
     const b=node("button","");
     b.dataset.board=g.key;
-    b.append(node("small",title(g)),node("strong",g.white+" vs "+g.black),
+    b.append(node("small",title(g)),node("strong",playerName(g,"white")+" vs "+playerName(g,"black")),
       node("span","Move "+(Math.floor(g.ply/2)+1)+" · "+(g.ply%2?"Black":"White")+" to move"),
       node("small","Watch game →"));
     b.onclick=()=>openBoard(g.key);
@@ -179,6 +186,8 @@ async function admin(){
     group("Community",{"Verified accounts":d.accounts,"Player profiles":d.profiles,"Cloud saves":d.saved});
     group("Last 24 hours",{"New verified accounts":d.newAccounts,"Accounts synced":d.synced,"Games completed":d.results.today});
     group("Completed games",{"All games":d.results.total,"Rated":d.results.rated,"Draws":d.results.draws,"Checkmates":d.results.mates,"Timeouts":d.results.timeouts});
+    if(Object.keys(d.regions||{}).length)
+      group("Regions · self-reported",Object.fromEntries(Object.entries(d.regions).sort((a,b)=>b[1]-a[1]).map(([code,n])=>[country(code),n])));
     el("adminStatus").textContent="Updated "+new Date().toLocaleTimeString();
     el("adminPanel").hidden=false;
   }catch{ if(ticket===adminTicket)clearAdmin(); }
@@ -186,11 +195,12 @@ async function admin(){
 el("adminRefresh").onclick=admin;
 window.addEventListener("visit",({detail})=>{
   tab=detail;
+  region();
   stop();clearAdmin();
   if(tab==="watch"){pageIndex=0;openBoard(null);}
   if(tab==="account")admin();
 });
-window.addEventListener("identityChanged",()=>{clearAdmin();if(tab==="account")admin();});
+window.addEventListener("identityChanged",()=>{region();clearAdmin();if(tab==="account")admin();});
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden){stop();clearAdmin();}
   else if(tab==="watch")poll();
@@ -198,3 +208,39 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",()=>{stop();clearAdmin();});
 if(!el("account").classList.contains("hidden")){tab="account";admin();}
+
+// Only fetch flags for public names already shown in the current view.
+window.academyFlags = async handles => {
+  if(!handles.length)return {};
+  try {return await rpc("academy_flags",{handles:handles.slice(0,50)});} catch {return {};}
+};
+window.academyFlag = flag;
+const picker=el("playerRegion"), save=el("saveRegion");
+for(const code of codes.sort((a,b)=>(labels?.of(a)||a).localeCompare(labels?.of(b)||b))){
+  const option=node("option",country(code));
+  option.value=code;
+  picker.append(option);
+}
+let regionTicket=0;
+async function region(write=false){
+  const ticket=++regionTicket, selection=write?picker.value:null;
+  picker.disabled=save.disabled=true;
+  if(!write){picker.value="";el("regionStatus").textContent="";}
+  if(tab!=="account"||!signedIn())return;
+  try{
+    const token=await access();
+    if(!token||ticket!==regionTicket)return;
+    const result=await rpc("academy_region",{selection},token);
+    if(ticket!==regionTicket)return;
+    picker.value=result.code||"";
+    el("regionStatus").textContent=write?(result.code?"Flag saved.":"Flag removed."):"";
+  }catch{
+    if(ticket===regionTicket)el("regionStatus").textContent="Could not confirm your flag. Try again.";
+  }finally{
+    if(ticket===regionTicket)picker.disabled=save.disabled=false;
+  }
+}
+save.onclick=()=>region(true);
+
+
+if(tab==="account")region();

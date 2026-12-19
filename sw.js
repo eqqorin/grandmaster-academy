@@ -1,7 +1,7 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
 const cacheName = prefix + "43";
 const files = [
-  "realms.js?v=36", "gallery.js?v=43",
+  "realms.js?v=43", "gallery.js?v=43",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "index.html", "LICENSES.md",
   "academy.css?v=meters43",

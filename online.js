@@ -169,9 +169,15 @@ async function run(op, args = {}) {
     if (["profile", "leaders", "lobby"].includes(op)) {
       if (data.active && op !== "leaders") {
         const current = await request("read", { id: data.active });
-        if (seq === epoch && visible) showGame(current, 0);
+        if (seq === epoch && visible) { showGame(current, 0); if(!current.waiting)loadMatchFlags(current); }
       } else showLobby({ ...data, period: args.period });
-    } else showGame(data, Math.min(1500, (performance.now() - start) / 2));
+    } else {
+      const first = data.id !== game?.id;
+      const joined = game?.waiting && !data.waiting;
+      showGame(data, Math.min(1500, (performance.now() - start) / 2));
+      if (first && op === "queue") scheduleWarmup(data);
+      if ((first || joined) && !data.waiting) loadMatchFlags(data);
+    }
   } catch (err) {
     if (seq !== epoch) return;
     retry = true;
@@ -197,6 +203,16 @@ async function run(op, args = {}) {
     schedule(refreshDue ? 100 : retry ? 3500 : undefined);
     refreshDue = false;
   }
+}
+let gameFlags = {}, flagsFor = null;
+async function loadMatchFlags(data) {
+  const match = flagsFor = data.id;
+  gameFlags = {};
+  const flags = await window.academyFlags?.([data.white,data.black]) || {};
+  if (match !== game?.id || flagsFor !== match || data.waiting) return;
+  gameFlags = flags;
+  const name = data.side === "w" ? data.black : data.white;
+  el("opName").textContent = (window.academyFlag?.(flags[name])||"") + name + " · " + sideName(data.side==="w"?"b":"w");
 }
 function showLobby(data) {
   stopPractice();
@@ -235,6 +251,10 @@ function showLobby(data) {
   }
   community.textContent=el("royalOnline").textContent==="—"?el("royalCountStatus").textContent:el("royalOnline").textContent+" online · "+el("royalMatches").textContent+" live games · "+el("royalGames").textContent+" completed";
   el("leaders").replaceChildren();
+  const labels=[];
+  window.academyFlags?.(data.leaders.map(r=>r.handle)).then(flags=>{
+    for(const [li,name] of labels)if(flags[name]) li.prepend(window.academyFlag(flags[name]));
+  });
   for (const row of data.leaders) {
     const li = document.createElement("li");
     li.textContent =
@@ -253,6 +273,7 @@ function showLobby(data) {
       title.style.textShadow = "none";
       li.append(title);
     }
+    labels.push([li,row.handle]);
     el("leaders").append(li);
   }
   if (!data.leaders.length)
@@ -322,7 +343,9 @@ function showGame(next, latency) {
   el("myName").textContent = "You · " + sideName(myColor);
   el("opName").textContent = game.waiting
     ? "Waiting for opponent"
-    : (myColor === "w" ? game.black : game.white) +
+    : (typeof flagsFor !== "undefined" && flagsFor===game.id ?
+          (window.academyFlag?.(gameFlags[myColor === "w" ? game.black : game.white])||"") : "") +
+        (myColor === "w" ? game.black : game.white) +
       " · " +
       sideName(myColor === "w" ? "b" : "w");
   if (game.waiting) el("myName").textContent = "Colors assigned at start";
@@ -452,13 +475,34 @@ let lastFlag = 0;
 setInterval(tick, 200);
 // This board never enters the network, game history or rating pipeline.
 let practice = null,
-  botTimer;
+  botTimer, warmTimer;
+function scheduleWarmup(next) {
+  clearTimeout(warmTimer);
+  if (!next.waiting || next.rated || next.kind!=="queue" || !el("autoWarm").checked) return;
+  const id=next.id;
+  warmTimer=setTimeout(()=>{
+    if (visible && game?.id===id && game.waiting && !game.rated &&
+        !game.result && !practice && el("autoWarm").checked) el("practiceToggle").click();
+  },8000);
+}
+function playComputer(){
+  if (window.inMatch || game?.waiting || busy) return;
+  if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;
+  el("apos").value="start";
+  el("aside").value="w";
+  el("amode").value="engine";
+  page("arena");
+  el("areset").click();
+  el("arena").scrollIntoView({block:"start"});
+}
+el("instantAI").onclick=el("galleryAI").onclick=playComputer;
 function stopPractice() {
+  clearTimeout(warmTimer);
   clearTimeout(botTimer);
   practice = null;
   selected = "";
   el("warmStatus").textContent = "";
-  el("practiceToggle").textContent = "Practice while waiting";
+  el("practiceToggle").textContent = "Play AI while waiting";
   el("liveBoard").setAttribute("aria-label", "Online chess");
 }
 el("practiceToggle").onclick = () => {
@@ -526,7 +570,7 @@ function paint() {
           ? "Your move"
           : "Computer thinking…";
     el("warmStatus").textContent =
-      "Unrated · " + message + " · Still searching";
+      "AI warm-up · Unrated · " + message + " · Still searching";
     if (done) el("practiceToggle").textContent = "Practice again";
   }
 
@@ -725,11 +769,13 @@ async function loadHall() {
         card.append(mark,title,caption);podium.append(card);
       }
     }
+    const flags=await window.academyFlags?.(data.leaders.map(r=>r.handle))||{};
+    if(seq!==hallSequence)return;
     data.leaders.forEach(row=>{
       const i=row.place-1;
       const li=document.createElement("li");
       const name=document.createElement("strong");
-      name.textContent=row.handle+(row.mine?" · You":"");li.value=row.place;li.classList.toggle("currentRank",row.mine);
+      name.textContent=(window.academyFlag?.(flags[row.handle])||"")+row.handle+(row.mine?" · You":"");li.value=row.place;li.classList.toggle("currentRank",row.mine);
       const title=document.createElement("span");
       title.textContent=honor(row.place);
       title.className="hall-title";
@@ -774,5 +820,5 @@ royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",royalCounts);
 document.addEventListener("visibilitychange",royalCounts);
 
-import {initRealms} from "./realms.js?v=36";
+import {initRealms} from "./realms.js?v=43";
 const seePlayer=initRealms(request,signedIn,honor);

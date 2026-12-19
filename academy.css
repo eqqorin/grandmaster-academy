@@ -634,3 +634,6 @@ body #watchList button,.adminMetric,.playerStrip{display:grid;gap:7px;min-width:
 #adminPanel summary{font:600 1.3rem Georgia,serif;cursor:pointer}
 .adminGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
 .adminMetric strong{font:normal 1.9rem Georgia,serif}
+#playerRegion{max-width:100%;min-width:0;flex:1 1 200px;min-height:44px}
+#autoWarm{width:auto;min-height:0;accent-color:#a67d37}
+#instantAI,#galleryAI{border-color:#b59258;min-height:44px}

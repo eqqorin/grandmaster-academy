@@ -17,8 +17,8 @@ function el(id){
   return elements[id]??=make("div");
 }
 let signed=false,authorized=false,finished=false;
-const game={key:"abc",white:"Alpha",black:"Bravo",ply:2,moves:["e2e4","e7e5"],seconds:180,inc:2,rated:true,whiteMs:160000,blackMs:130000};
-const stats={online:4,members:2,profiles:6,accounts:9,playing:1,waiting:0,newAccounts:2,saved:5,synced:3,
+const game={whiteRegion:"US",key:"abc",white:"Alpha",black:"Bravo",ply:2,moves:["e2e4","e7e5"],seconds:180,inc:2,rated:true,whiteMs:160000,blackMs:130000};
+const stats={regions:{US:1},online:4,members:2,profiles:6,accounts:9,playing:1,waiting:0,newAccounts:2,saved:5,synced:3,
  results:{total:3,rated:2,today:1,draws:1,mates:1,timeouts:1}};
 const doc={getElementById:el,createElement:make,addEventListener:(n,f)=>docHooks[n]=f};
 const ctx={window:{addEventListener:(n,f)=>hooks[n]=f},document:doc,Chess,AbortController,performance,
@@ -26,6 +26,7 @@ const ctx={window:{addEventListener:(n,f)=>hooks[n]=f},document:doc,Chess,AbortC
   project:"https://example.invalid",publishable:"fixture",
   fetch:async(url,opts)=>{
     calls.push(url);
+    if(url.endsWith("academy_region"))return Response.json({code:JSON.parse(opts.body).selection??"US"});
     if(url.endsWith("academy_admin_summary")){
       assert.equal(opts.headers.Authorization,"Bearer test");
       return Response.json(authorized?stats:null);
@@ -43,7 +44,7 @@ el("watchList").children[0].onclick();await flush();
 assert.equal(el("watchBoard").children.length,64);
 assert.equal(el("watchMatch").hidden,false);
 assert.equal(el("watchHistory").textContent,"1. e4 e5");
-assert.equal(el("watchBottom").textContent,"White · Alpha");
+assert.equal(el("watchBottom").textContent,"White · 🇺🇸 Alpha");
 assert(el("watchBoard").children.every(s=>s.tag==="div"&&!s.onclick));
 el("watchFlip").onclick();
 assert.equal(el("watchBottom").textContent,"Black · Bravo");
@@ -55,9 +56,18 @@ assert(el("adminPanel").hidden);
 assert(!calls.some(x=>x.endsWith("admin_summary")));
 signed=true;hooks.identityChanged();await flush();
 assert(el("adminPanel").hidden);
+assert.equal(el("playerRegion").value,"US");
+el("playerRegion").value="CA";
+await el("saveRegion").onclick();
+assert.equal(el("playerRegion").value,"CA");
+el("playerRegion").value="";
+await el("saveRegion").onclick();
+assert.equal(el("playerRegion").value,"");
+assert.equal(ctx.window.academyFlag("US"),"🇺🇸 ");
+assert.equal(ctx.window.academyFlag("ZZ"),"");
 authorized=true;hooks.identityChanged();await flush();
 assert(!el("adminPanel").hidden);
-assert.equal(el("adminStats").children.length,8);
+assert.equal(el("adminStats").children.length,10);
 signed=false;hooks.identityChanged();await flush();
 assert(el("adminPanel").hidden && !el("adminStats").children.length);
 console.log("PASS gallery list, board, SAN, flip, completed match, guest, member, admin and logout");
