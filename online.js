@@ -55,7 +55,7 @@ async function request(op, args = {}) {
   const controller = new AbortController(),
     timer = setTimeout(() => controller.abort(), 14000);
   try {
-    const result = await fetch(op==="kingdom"?project+"/functions/v1/academy-kingdom":endpoint, {
+    const result = await fetch(["realm","kingdom"].includes(op)?project+"/functions/v1/academy-kingdom":endpoint, {
       method: "POST",
       cache: "no-store",
       redirect: "error",
@@ -64,7 +64,7 @@ async function request(op, args = {}) {
       body: JSON.stringify({
         op,
         ...args,
-        ...(!token || op==="kingdom" ? { guest: guestKey() } : {}),
+        ...(!token || ["realm","kingdom"].includes(op) ? { guest: guestKey() } : {}),
       }),
     });
     const data = await result.json();
@@ -724,8 +724,10 @@ async function loadHall() {
       title.className="hall-title";
       const score=document.createElement("small");
       score.textContent=(period==="all"?row.rating+" Elo":row.points+" pts · "+row.rating+" Elo")+" · "+row.played+" games"+(row.medals?" · "+row.medals+" medals":"");
+      const view=()=>seePlayer(row.handle);
       li.append(name,title,score);
-      if(i<3 && podium){ const card=document.createElement("article"); card.className="royal-podium rank-"+(i+1); card.classList.toggle("currentRank",row.mine); const crown=document.createElement("div"); crown.className="podium-crown"; crown.textContent=["♛","♜","♞"][i]; const rank=document.createElement("small");rank.textContent="#"+(i+1);card.append(crown,rank,name.cloneNode(true),title.cloneNode(true),score.cloneNode(true));podium.append(card); } else list.append(li);
+      if(i>=3)button(li,"View profile",view);
+      if(i<3 && podium){ const card=document.createElement("article"); card.className="royal-podium rank-"+(i+1); card.classList.toggle("currentRank",row.mine); const crown=document.createElement("div"); crown.className="podium-crown"; crown.textContent=["♛","♜","♞"][i]; const rank=document.createElement("small");rank.textContent="#"+(i+1);card.append(crown,rank,name.cloneNode(true),title.cloneNode(true),score.cloneNode(true));button(card,"View profile",view);podium.append(card); } else list.append(li);
     });
     const me=data.leaders.find(r=>r.mine),cut=data.leaders.find(r=>r.place===10);
     msg.textContent=data.leaders.length?(me?"Your place · #"+me.place+(period==="season"&&me.place>10&&cut?" · "+(cut.points-me.points+1)+" more points to pass the current top ten cutoff":""):"Top players this period"):"No qualifying games yet. Play a rated match to open the standings.";
@@ -760,3 +762,6 @@ async function royalCounts(){
 royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",royalCounts);
 document.addEventListener("visibilitychange",royalCounts);
+
+import {initRealms} from "./realms.js?v=36";
+const seePlayer=initRealms(request,signedIn,honor);

@@ -20,3 +20,13 @@ Node 24 with PGlite 0.6.3, Python Playwright, Chromium and Linux WebKit. Serve t
 - tests/validate.mjs checked 40 opening lessons, 18 courses, 1,395 puzzles, 3,865 opening entries covering 500 codes, six warmups and arena positions. tests/simulation.py passed. Stockfish and chess.js matched the installed packages byte for byte.
 - STAGE=1 tests/hosted.py exercised the candidate with live statistics, empty Hall, private invitation and cancellation, Google button and actual Stockfish PGN review. Without STAGE the script uses the public website and creates no game.
 - No physical iPhone, actual Google sign-in, paid services, long-running load test or real month boundary test. No live user saves changed in testing. Security advisor reports existing leaked-password protection disabled. See LICENSES.md for provenance limitations.
+
+## Kingdom Wars, rivals and profiles · cache 36
+
+Open Kingdom Wars from the dashboard or Hall. A verified account with a player handle may select one banner per Monday UTC week. Golden Dawn, Frostguard and Violet Veil compete for bullet, blitz and rapid/classical territories. Ties are contested. First three eligible ranked meetings per pair each UTC day score 3/1/0. Both players need different banners by game finish and at least 12 plies or checkmate. Refresh standings to see new results. Current and previous weeks are computed from game records and existing memberships. Account deletion can remove a contribution. Joining does not change Elo or pairing.
+
+My rivals is private to the signed-in player and shows the 25 most frequent named opponents, including casual games. Profile lookup takes an exact public name. The public view uses rated results, join date, season honors and earned milestones. After five games the playstyle description uses mate wins, games lasting at least 80 plies and time controls in priority order. It is a descriptive summary. No training payloads, account IDs or email addresses appear in reports.
+
+Apply only migration 007 after 006. Update academy-kingdom with its existing gateway configuration. For rollback revert the merge with mainline parent 1, increment the old worker suffix beyond 36 and republish. Keep membership records. The previous site ignores the additional operation.
+
+Tests include PGlite fixtures (tests/realms.mjs and kingdom.mjs), mocked two-player histories at four widths in Chromium and WebKit (tests/realms.py), offline cache 35 to 36 with separate profile storage, and candidate tests against the hosted service (tests/hosted.py). Guest pledges returned HTTP 403. Anonymous and authenticated clients have no direct function permission. No actual player was enrolled for testing. Real-device Safari and a live weekly turnover remain untested.

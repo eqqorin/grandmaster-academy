@@ -11,7 +11,7 @@ with sync_playwright() as p:
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function('navigator.serviceWorker.controller!==null')
  keys=a.evaluate("caches.keys()")
- assert any(k.endswith(':35') for k in keys),keys
+ assert any(k.endswith(':36') for k in keys),keys
  a.context.set_offline(True)
  a.reload()
  a.evaluate("page('paths')")

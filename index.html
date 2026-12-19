@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=living35" />
+  ><link rel="stylesheet" href="academy.css?v=realm36" />
   <script src="pieces.js"></script>
   <header>
     <div>
@@ -582,7 +582,7 @@
     </div>
     <nav id="nav">
       <button data-page="home" class="active">Dashboard</button
-      ><button data-page="hall">Hall of Legends</button><button data-page="online">Play online</button
+      ><button data-page="realm">Kingdom Wars &amp; rivals</button><button data-page="hall">Hall of Legends</button><button data-page="online">Play online</button
       ><button data-page="library">Opening academy</button
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
@@ -728,9 +728,15 @@
  <div><strong id="royalGames">—</strong><small>Games played</small></div>
  <div><strong id="royalMembers">—</strong><small>Profiles</small></div>
  <small id="royalCountStatus">Connecting to the kingdom…</small></div></div>
- <div class="quickPath"><button data-go="review">Daily review</button><button data-go="gameReview">Analyze game</button><button data-go="hall">Hall of Legends</button><button data-go="progress">Quests &amp; rewards</button></div>
+ <div class="quickPath"><button class="realmGate" data-go="realm">♜ Kingdom Wars · Rivals · Profiles</button><button data-go="review">Daily review</button><button data-go="gameReview">Analyze game</button><button data-go="hall">Hall of Legends</button><button data-go="progress">Quests &amp; rewards</button></div>
  <section id="home"></section>
-    <section id="hall" class="hidden"><div class="panel legacy-hall"><small>MONTHLY COMPETITION</small><h2>Hall of Legends</h2><p>Win ranked games to earn your place on the podium.</p><div class="controls"><button data-go="online" class="primary">Enter the arena</button><button id="hallRefresh">Refresh rankings</button></div></div><div class="panel"><label>Ranking period <select id="hallPeriod"><option value="season">Season · This month</option><option value="all">All time · Elo</option><option value="week">This week · Points</option><option value="day">Today · Points</option></select></label><p id="periodNote"></p><p id="seasonRules">Each UTC month, earn 3 points for a win and 1 for a draw. Only the first three qualifying games per opponent each UTC day count. Play six moves per side or finish by checkmate. Ties favor more opponents, then earlier finishes. The top ten keep a permanent medal.</p><div id="medalCase"></div><p id="hallStatus" role="status">Loading rankings…</p><div id="royalPodium" class="royal-podium-grid"></div><ol id="hallLeaders" start="4"></ol><small>Rated games only. Titles reflect the selected period, not official chess titles.</small></div></section><section id="library" class="hidden">
+    <section id="realm" class="hidden">
+ <div class="panel realmHero"><small>THE THREE BANNERS</small><h2>Kingdom Wars</h2>
+ <div class="controls" id="realmTabs"><button data-panel="wars">Territories</button><button data-panel="rivals">My rivals</button><button data-panel="career">Player profiles</button></div></div>
+ <div class="controls"><button id="realmRefresh">Refresh</button><span role="status" id="realmMessage"></span></div>
+ <div id="realmContent"></div>
+</section>
+<section id="hall" class="hidden"><div class="panel legacy-hall"><small>MONTHLY COMPETITION</small><h2>Hall of Legends</h2><p>Win ranked games to earn your place on the podium.</p><div class="controls"><button data-go="online" class="primary">Enter the arena</button><button data-go="realm">Kingdom Wars</button><button id="hallRefresh">Refresh rankings</button></div></div><div class="panel"><label>Ranking period <select id="hallPeriod"><option value="season">Season · This month</option><option value="all">All time · Elo</option><option value="week">This week · Points</option><option value="day">Today · Points</option></select></label><p id="periodNote"></p><p id="seasonRules">Each UTC month, earn 3 points for a win and 1 for a draw. Only the first three qualifying games per opponent each UTC day count. Play six moves per side or finish by checkmate. Ties favor more opponents, then earlier finishes. The top ten keep a permanent medal.</p><div id="medalCase"></div><p id="hallStatus" role="status">Loading rankings…</p><div id="royalPodium" class="royal-podium-grid"></div><ol id="hallLeaders" start="4"></ol><small>Rated games only. Titles reflect the selected period, not official chess titles.</small></div></section><section id="library" class="hidden">
       <div class="panel">
         <h2>Opening encyclopedia</h2>
         <p class="muted">Learn the main line, then recall it without hints.</p>
@@ -1271,7 +1277,7 @@
             </details>
             
           </div>
-          <div id="sync" hidden>
+          <div id="sync" hidden><button data-go="realm">Kingdom Wars &amp; rivals</button>
             <button data-go="online">Play online</button>
             <details><summary>Change password</summary>
               <div class="passwordField"><label for="newPassword">New password (12 or more characters)</label>
@@ -1299,8 +1305,8 @@
   <script src="appearance.js?v=royal17"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=living35"></script>
-  <script type="module" src="academy.js?v=living35"></script>
+  <script src="navigation.js?v=realm36"></script>
+  <script type="module" src="academy.js?v=realm36"></script>
   <script type="module" src="account.js?v=cloud10"></script>
-  <script type="module" src="online.js?v=living35"></script>
+  <script type="module" src="online.js?v=realm36"></script>
 </html>

@@ -36,7 +36,7 @@ async function call(name: string, body: object) {
     );
   return value;
 }
-const allowed = new Set(["kingdom"]);
+const allowed = new Set(["kingdom", "realm"]);
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin") || "";
   const trusted = origins.has(origin);
@@ -93,6 +93,23 @@ Deno.serve(async (req) => {
         { error: "Play limit reached. Please try again later." },
         429,
       );
+    if (input.op === "realm") {
+      const { pledge = null, handle = null } = input;
+      if (
+        pledge !== null &&
+        (!token || !["dawn", "frost", "veil"].includes(pledge))
+      )
+        return reply({ error: "Sign in and choose a kingdom." }, 403);
+      if (
+        handle !== null &&
+        (typeof handle !== "string" ||
+          !/^[a-zA-Z][a-zA-Z0-9_]{2,19}$/.test(handle))
+      )
+        return reply({ error: "Enter a valid player name." }, 400);
+      return reply(
+        await call("realm_report", { actor, pledge, lookup_name: handle }),
+      );
+    }
     if (input.op === "kingdom") {
       if (
         typeof input.guest !== "string" ||
