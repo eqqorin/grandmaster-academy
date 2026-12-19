@@ -668,3 +668,19 @@ body #players .playerTile,.recordMetric{display:grid;text-align:left;gap:6px;pad
  #archiveMoves{max-height:180px}
  body .royal-bottom button{font-size:clamp(10px,2.8vw,11px)}
 }
+
+/* Campaign speed bonus */
+#campaignClock:not([hidden]){
+  --clock-ink:#ffda8b;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+  gap:6px 14px;margin:0 0 12px;padding:10px 14px;scroll-margin-top:12px;
+  color:#fff3de;background:linear-gradient(110deg,#342044,#140e20);
+  border:1px solid #b18b51;border-radius:12px;
+}
+#campaignClock time{font:bold 1.45rem ui-monospace,monospace;color:var(--clock-ink)}
+#campaignClock span{text-align:right;font-size:.9rem}
+#campaignClock progress{grid-column:1/-1;width:100%;height:7px;margin:0;accent-color:var(--clock-ink)}
+#campaignClock progress::-webkit-progress-value{background:var(--clock-ink)!important}
+#campaignClock progress::-moz-progress-bar{background:var(--clock-ink)!important}
+#campaignClock[data-urgent=true]{--clock-ink:#ff9985;border-color:#ff9985}
+#campaignClock[data-done=true]{--clock-ink:#abedcd}

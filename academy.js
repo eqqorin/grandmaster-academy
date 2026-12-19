@@ -1,3 +1,4 @@
+import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";
 import { courses } from "./courses.js";
 import "./repertoire.js";
@@ -128,6 +129,9 @@ let exam = [],
   finished,
   chapter = -1;
 const key = () => item[0];
+const speed = campaignClock(el("campaignClock"), state);
+let timed = false, inLab = false;
+document.addEventListener("visibilitychange", () => speed.visibility(inLab && !document.hidden));
 const attempts = () => Object.entries(state.tries);
 function stats() {
   const data = Object.create(null);
@@ -378,9 +382,9 @@ function campaign() {
   };
   const launch = (rows,title="",weekly=false) => {
     battle=title?{title,weekly,week:weekStart(),rows}:null;
-    exam = rows.slice(); chapter = -1; item = exam[0]; restart(); page("lab");
+    exam = rows.slice(); chapter = -1; item = exam[0]; restart(true); page("lab");
   };
-  root.append(node("h2","The Road to Mastery"),node("p","Seven kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Target skill bands are illustrative, not measured Elo."));
+  root.append(node("h2","The Road to Mastery"),node("p","Seven kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Solve a full campaign puzzle in under 30 seconds without mistakes or hints for +5 XP once per puzzle. After time runs out, a clean solve still earns mastery."));
   const trialRows=weeklyTrial();
   const pending=trialRows.filter(r=>!state.questClaims?.[weekStart()+":guard:"+r[0]]);
   const guard=node("article","");guard.className="guardian panel";
@@ -405,7 +409,7 @@ function campaign() {
     const done=lessonDone+trial.length-remaining.length+guardian.length-bossRemaining.length;
     const meter=node("progress","");meter.max=Math.max(1,total);meter.value=done;meter.style.width="100%";meter.setAttribute("aria-label",name+" mastery");
     card.append(meter,node("p",done+" / "+total+" mastery objectives · "+(complete?"Kingdom crest earned":"Kingdom crest locked")));
-    const lesson=node("button","Lessons · "+lessonDone+" / "+lessons.length,()=>unit(lessons.find(j=>!state.wins["unit"+j])??lessons[0]));
+    const lesson=node("button","Lessons · "+lessonDone+" / "+lessons.length,()=>unit(lessons.find(j=>!state.wins["unit"+j])??lessons[0],true));
     lesson.disabled=!unlocked||!lessons.length;
     const challenge=node("button","Mastery trial · "+(trial.length-remaining.length)+" / "+trial.length,()=>launch(remaining.length?remaining:trial));
     challenge.disabled=!unlocked||!ready||lessonDone!==lessons.length;
@@ -505,7 +509,7 @@ function syllabus() {
     }
   }
 }
-function unit(i) {
+function unit(i, campaignLesson = false) {
   const [tier, name, idea, fen, line] = courses[i],
     g = new Chess(fen || undefined);
   exam = [];
@@ -518,7 +522,7 @@ function unit(i) {
     name,
     idea,
   ];
-  restart();
+  restart(campaignLesson);
   page("lab");
 }
 function next(review = false) {
@@ -554,8 +558,9 @@ function next(review = false) {
   item = candidates[0];
   restart();
 }
-function restart() {
+function restart(challenge = false) {
   if (!item) return;
+  timed = challenge === true;
   if(!exam.length || !battle?.rows.includes(item)) battle=null;
   const banner=el("battleBanner"); banner.hidden=!battle;
   if(battle) banner.textContent=battle.title+" · "+exam.length+" remaining · Solve without hints";
@@ -584,6 +589,10 @@ function restart() {
   el("outcome").textContent = "";
   el("continue").hidden = true;
   draw();
+  speed.begin(timed ? key() : null);
+  if (timed) requestAnimationFrame(() => {
+    if (inLab && timed) el("campaignClock").scrollIntoView({block:"start"});
+  });
 }
 function draw() {
   const board = el("studyBoard"),
@@ -666,6 +675,7 @@ function submit(m) {
     game.undo();
     r.errors++;
     assisted = true;
+    speed.invalidate();
     persist();
     el("outcome").textContent =
       "Legal, but outside the study line. " + el("idea").textContent;
@@ -679,6 +689,7 @@ function submit(m) {
       "Opponent played " + reply.san + ". Find the continuation.";
   } else {
     finished = true;
+    const fast = speed.finish(assisted);
     r.total++;
     if (chapter < 0 && !exam.length && !state.wins[key()])
       state.rating = Math.max(
@@ -698,6 +709,7 @@ function submit(m) {
         persist();
       }
       window.reward(key());
+      if (fast) unlock();
     }
     const line = game.history({ verbose: true }),
       last = line.at(-1);
@@ -729,7 +741,7 @@ function submit(m) {
     el("outcome").textContent =
       (assisted
         ? "Solved with help. Retry unaided for mastery."
-        : "Clean solve. " + xp() + " XP total. ") +
+        : (fast ? "Clean solve. +5 speed XP! " : "Clean solve. ") + xp() + " XP total. ") +
       (game.isCheckmate() ? "Checkmate. " : "") +
       el("idea").textContent +
       fact;
@@ -745,16 +757,17 @@ el("continue").onclick = () => {
       return;
     }
     item = exam[0];
-    restart();
+    restart(timed);
     return;
   }
   if (chapter < 0) next();
-  else if (chapter + 1 < courses.length) unit(chapter + 1);
+  else if (chapter + 1 < courses.length) unit(chapter + 1, timed);
   else page("paths");
 };
 el("tip").onclick = () => {
   if (game && !finished) {
     assisted = true;
+    speed.invalidate();
     el("outcome").textContent =
       "Try " + new Chess(game.fen()).move(item[2][step]).san;
   }
@@ -768,10 +781,12 @@ el("rotate").onclick = () => {
     draw();
   }
 };
-el("again").onclick = restart;
+el("again").onclick = () => restart(timed);
 el("motif").onchange = el("another").onclick = () => next();
 el("retryMiss").onclick = () => next(true);
 window.addEventListener("visit", ({ detail }) => {
+  inLab = detail === "lab";
+  speed.visibility(inLab && !document.hidden);
   if (detail === "paths") syllabus();
   if (detail === "progress") progress();
   if (detail === "coach") plan();

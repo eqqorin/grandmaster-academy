@@ -1,10 +1,10 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "44";
+const cacheName = prefix + "45";
 const files = [
-  "realms.js?v=44", "gallery.js?v=44", "players.js?v=44",
+  "realms.js?v=44", "gallery.js?v=44", "players.js?v=44", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "index.html", "LICENSES.md",
-  "academy.css?v=meters44",
+  "academy.css?v=meters45",
   "app.webmanifest", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
@@ -22,7 +22,7 @@ const files = [
           "review",
         ].includes(x)
           ? (x === "arena" ? "?v=42" : x === "account" ? "?v=cloud42a" : x === "online" ? "?v=perf44" : x === "openings" ? "?v=legacy42" : "?v=warm1")
-          : (x === "academy" ? "?v=adaptive42" : x === "appearance" ? "?v=royal42" : x === "navigation" ? "?v=learn44" : "")),
+          : (x === "academy" ? "?v=adaptive45" : x === "appearance" ? "?v=royal42" : x === "navigation" ? "?v=learn44" : "")),
     ),
   ..."192.png 512.png crest.svg chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")
