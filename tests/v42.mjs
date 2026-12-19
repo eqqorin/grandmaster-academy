@@ -21,7 +21,7 @@ console.log("PASS move generation and special rules");
 const scope="https://example.org/academy/", events={}, removed=[];
 const cache={match:async url=>url};
 const context={URL,Request,self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
- clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":42a","gm-academy:"+scope+":43"],delete:n=>removed.push(n)}};
+ clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":43","gm-academy:"+scope+":44"],delete:n=>removed.push(n)}};
 const urls=vm.runInNewContext(read("sw.js")+";urls",context);
 let bytes=0;
 for(const u of urls){
@@ -37,7 +37,7 @@ let response;
 events.fetch({request:{method:"GET",mode:"navigate",url:scope+"?account=1"},respondWith:p=>response=p});
 assert.equal(await response,scope+"index.html");
 await new Promise(resolve=>events.activate({waitUntil:resolve}));
-assert.deepEqual(removed,["gm-academy:"+scope+":42a"]);
+assert.deepEqual(removed,["gm-academy:"+scope+":43"]);
 console.log("PASS offline shell, icons, scoped upgrade",urls.size,bytes);
 const data=new Map([["gm-academy-v1",'{"xp":93}']]);
 function tab(id){

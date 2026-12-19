@@ -55,6 +55,12 @@ function draw(g) {
   const chess = new Chess();
   for (const u of g.moves) chess.move(u);
   const history=chess.history({verbose:true}), last=history.at(-1);
+  renderBoard(el("watchBoard"),chess,last,flip,"Spectator board");
+  const moves=el("watchHistory");
+  moves.textContent=history.map((m,i)=>(i%2?"":(1+i/2)+". ")+m.san).join(" ")||"Waiting for the first move.";
+  moves.scrollTop=moves.scrollHeight;
+}
+function renderBoard(root,chess,last,flip,label) {
   const squares=[], description=[];
   for (let i=0;i<64;i++) {
     const j=flip?63-i:i, file=j%8, row=Math.floor(j/8);
@@ -70,11 +76,8 @@ function draw(g) {
     sq.append(node("span",coord,"coord"));
     squares.push(sq);
   }
-  el("watchBoard").replaceChildren(...squares);
-  el("watchBoard").setAttribute("aria-label","Spectator board. "+description.join(", "));
-  const moves=el("watchHistory");
-  moves.textContent=history.map((m,i)=>(i%2?"":(1+i/2)+". ")+m.san).join(" ")||"Waiting for the first move.";
-  moves.scrollTop=moves.scrollHeight;
+  root.replaceChildren(...squares);
+  root.setAttribute("aria-label",label+". "+description.join(", "));
 }
 function list(data) {
   const root=el("watchList");
@@ -244,3 +247,5 @@ save.onclick=()=>region(true);
 
 
 if(tab==="account")region();
+
+export {rpc,renderBoard,flag};

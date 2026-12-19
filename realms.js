@@ -208,6 +208,7 @@ export function initRealms(request, signedIn, honor) {
     window.academyFlags?.([p.handle]).then(flags=>{
       heading.textContent=window.academyFlag(flags[p.handle])+p.handle;
     });
+    action(card, "Game history", () => window.openAcademyPlayer(p.handle));
     const best = Math.min(...p.medals.map((x) => x.place));
     add(
       card,

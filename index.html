@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=meters43" />
+  ><link rel="stylesheet" href="academy.css?v=meters44" />
   <script src="pieces.js"></script>
   <header>
     <div>
@@ -583,7 +583,7 @@
     <nav id="nav">
       <button data-page="home" class="active">Dashboard</button
       ><button data-page="realm">Kingdom Wars &amp; rivals</button><button data-page="hall">Hall of Legends</button><button data-page="online">Play online</button
-      ><button data-page="watch">Live Games</button><button data-page="library">Opening academy</button
+      ><button data-page="watch">Live Games</button><button data-page="players">Players</button><button data-page="library">Opening academy</button
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
       ><button data-page="arena">Practice arena</button
@@ -599,6 +599,42 @@
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
     </nav>
+    <section id="players" class="hidden">
+      <div class="panel galleryHeader">
+        <small>GRANDMASTER ACADEMY · PUBLIC RECORDS</small>
+        <h2>Players</h2>
+        <form id="playerSearch" class="controls" role="search">
+          <input id="playerQuery" aria-label="Search public player names" placeholder="Enter a player name" maxlength="20" autocomplete="off">
+          <button class="primary" type="submit">Search</button>
+          <button type="button" id="allPlayers">Browse all</button>
+        </form>
+        <p id="playersStatus" role="status"></p>
+      </div>
+      <div id="playerContent"></div>
+      <div id="playerPages" class="controls" hidden>
+        <button id="playersPrev">Previous</button><span id="playerPage"></span><button id="playersNext">Next</button>
+      </div>
+      <section id="gameArchive" class="panel" hidden>
+        <div class="controls"><button id="closeArchive">Back to games</button><button id="flipArchive">Flip board</button></div>
+        <h3 id="archiveTitle" tabindex="-1"></h3>
+        <p id="archiveResult"></p>
+        <div class="archiveLayout">
+          <div>
+            <div id="archiveBoard" class="board" role="img" aria-label="Replay board"></div>
+            <div id="archiveControls" class="controls">
+              <button id="archiveStart">Start</button><button id="archivePrev">Previous</button>
+              <button id="archiveNext">Next</button><button id="archiveEnd">End</button>
+            </div>
+            <p id="archiveTurn" role="status"></p>
+          </div>
+          <div>
+            <h4>Move history</h4><div id="archiveMoves"></div>
+            <button id="archiveReview">Open in Game Review</button>
+          </div>
+        </div>
+      </section>
+      <p>Only completed public matchmaking games appear here. Friend games and rematches stay private.</p>
+    </section>
     <section id="watch" class="hidden">
       <div class="panel galleryHeader">
         <small>GRANDMASTER ACADEMY · SPECTATOR GALLERY</small>
@@ -665,7 +701,7 @@
             <div class="controls"><button id="instantAI">Play Stockfish now · Unrated</button></div>
             <small>Play a full computer game without joining the queue. No rating changes.</small>
             <p class="muted">
-              Spectators can watch casual and rated matchmaking games. Friend challenges and rematches are private. Casual matches allow guests. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
+              Casual and rated matchmaking games are public. Others can spectate and replay them. Friend challenges and rematches are private. Casual matches allow guests. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
               without engines or outside help.
             </p>
             <div class="controls">
@@ -1331,7 +1367,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v43
+    Grandmaster Academy · Independent chess training · v44
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=legacy42"></script>
   <script type="module" src="arena.js?v=42"></script>
@@ -1339,9 +1375,10 @@
   <script src="appearance.js?v=royal42"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=learn43"></script>
+  <script src="navigation.js?v=learn44"></script>
   <script type="module" src="academy.js?v=adaptive42"></script>
   <script type="module" src="account.js?v=cloud42a"></script>
-  <script type="module" src="online.js?v=perf43"></script>
-  <script type="module" src="gallery.js?v=43"></script>
+  <script type="module" src="online.js?v=perf44"></script>
+  <script type="module" src="gallery.js?v=44"></script>
+  <script type="module" src="players.js?v=44"></script>
 </html>
