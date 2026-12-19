@@ -779,7 +779,7 @@ window.addEventListener("visit", ({ detail }) => {
 });
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
-    .register("./sw.js")
+    .register("./sw.js", { updateViaCache: "none" })
     .catch(() => el("cloudInfo").append(" Offline cache unavailable."));
 fetch("./assets/problems.json")
   .then((r) => r.json())

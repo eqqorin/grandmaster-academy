@@ -1,3 +1,7 @@
+function squareLabel(s, p) {
+  const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
+  return s + (p ? " " + (p.color === "w" ? "White " : "Black ") + names[p.type] : " empty");
+}
 const el = (x) => document.getElementById(x);
 try {
   const { Chess } = await import("./assets/chess.mjs");
@@ -73,7 +77,7 @@ try {
           el("engineinfo").textContent += " · Best move: " + (best?.san || m);
           if (best && !playMove) {
             for (const b of el("aboard").children)
-              if ([best.from, best.to].includes(b.getAttribute("aria-label")))
+              if ([best.from, best.to].includes(b.dataset.square))
                 b.style.boxShadow = "inset 0 0 0 4px #e7c47b";
           }
           stopEngine();
@@ -317,7 +321,8 @@ try {
       )
         b.style.boxShadow = "inset 0 0 0 4px #18a99e";
       b.onclick = () => tap(s);
-      b.setAttribute("aria-label", s);
+      b.dataset.square = s;
+      b.setAttribute("aria-label", squareLabel(s, p));
       el("aboard").append(b);
     }
     el("astatus").textContent = g.isCheckmate()
@@ -648,7 +653,7 @@ try {
       b.textContent = p
         ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
         : "";
-      b.setAttribute("aria-label", s + (p ? " " + p.color + p.type : ""));
+      b.setAttribute("aria-label", squareLabel(s, p));
       if (targets.includes(s)) b.classList.add("legal");
       if (last && [last.from, last.to].includes(s)) b.classList.add("last");
       if (m && mode !== "exam" && [m.from, m.to].includes(s))
@@ -805,7 +810,8 @@ try {
       c.className = "coord";
       c.textContent = s;
       b.append(c);
-      b.setAttribute("aria-label", s);
+      b.dataset.square = s;
+      b.setAttribute("aria-label", squareLabel(s, p));
       b.onclick = () => ttap(s);
       el("tboard").append(b);
     }

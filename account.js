@@ -328,6 +328,8 @@ async function api(path, body, method = body ? "POST" : "GET") {
     },
     body: JSON.stringify(body),
   });
+  if (r.status === 401 || (r.status === 400 && path.includes("grant_type=refresh_token")))
+    throw Object.assign(Error("Session expired. Sign in again."), { expired: true });
   if (!r.ok && path.startsWith("/auth/v1/")) {
     const { code } = await r.json().catch(() => ({}));
     if (r.status === 429)
@@ -403,7 +405,11 @@ if (
       await access();
       const user = await api("/auth/v1/user");
       await connected({...session, user});
-    })().catch(() => { clear(); info("Session could not be restored. Sign in again."); });
+    })().catch(error => {
+      if (error.expired || error instanceof SyntaxError && !session) return clear();
+      resetAutoSync();
+      info("Cloud sync paused. Local progress retained. Reload when connected to retry.");
+    });
   }
   if (
     query.has("account") ||
@@ -529,7 +535,6 @@ if (
   });
   action("pushData", async () => {
     if (syncing) throw Error("Automatic save in progress. Try again.");
-    resetAutoSync();
     if (remote === undefined) {
       await refresh();
       return;
@@ -543,6 +548,7 @@ if (
       )
     )
       return;
+    resetAutoSync();
     const expected = remote?.revision || 0;
     try {
       await api("/rest/v1/rpc/save_academy", {

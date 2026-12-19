@@ -1,7 +1,7 @@
 import os
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
- b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(args=['--no-sandbox'])
  a=b.new_page(service_workers='block')
  a.set_default_timeout(5000)
  errors=[]
@@ -18,7 +18,7 @@ with sync_playwright() as p:
    if k in ('home','hall','paths','progress') and width in [390,1280]:
     a.wait_for_timeout(500)
     a.screenshot(path=f'../scratch/{k}{width}.jpg')
-   if a.evaluate('document.documentElement.scrollWidth>innerWidth'):print('Overflow',k,width,flush=True)
+   assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'), (k,width)
    if k=='hall':
     expect(a.locator('#hall .currentRank')).to_have_count(1)
     for period in ['day','week','all','season']:

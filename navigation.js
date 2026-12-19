@@ -111,5 +111,5 @@
   const score=document.createElement("div");score.className="royal-score panel";score.innerHTML='<div><small>ACADEMY EXPERIENCE</small><strong id="royalXP">—</strong></div><div><small>TRAINING RANK</small><strong id="royalRank">—</strong></div><progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress><small id="royalLevel"></small>';
   document.getElementById("legacyHero").after(score);
   function refreshScore(){const data=window.academyScore?.();if(!data||!Number.isFinite(data.xp))return;document.getElementById("royalXP").textContent=data.xp.toLocaleString()+" XP";document.getElementById("royalRank").textContent=data.rank;document.getElementById("royalXPBar").value=data.xp%100;document.getElementById("royalLevel").textContent="Level "+(Math.floor(data.xp/100)+1)+" · "+(100-data.xp%100)+" XP to next level";}
-  window.addEventListener("load",refreshScore);document.addEventListener("visibilitychange",refreshScore);nav.addEventListener("click",()=>queueMicrotask(refreshScore));document.addEventListener("click",()=>queueMicrotask(refreshScore));refreshScore();
+  window.addEventListener("load",refreshScore);document.addEventListener("visibilitychange",refreshScore);document.addEventListener("click",()=>queueMicrotask(refreshScore));refreshScore();
 })();

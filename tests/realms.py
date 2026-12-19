@@ -1,7 +1,7 @@
 import os
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
- b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(args=['--no-sandbox'])
  a=b.new_page(service_workers='block')
  a.set_default_timeout(6500)
  errors=[]

@@ -1,8 +1,9 @@
+import os
 import json
 from playwright.sync_api import sync_playwright,expect
 pool=json.load(open("assets/problems.json"))
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(args=['--no-sandbox'])
  a=b.new_page(viewport={'width':390,'height':844})
  a.on('pageerror',lambda e:print('error',e))
  a.set_default_timeout(9000)
@@ -11,7 +12,7 @@ with sync_playwright() as p:
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function('navigator.serviceWorker.controller!==null')
  keys=a.evaluate("caches.keys()")
- assert any(k.endswith(':36') for k in keys),keys
+ assert any(k.endswith(':42') for k in keys),keys
  a.context.set_offline(True)
  a.reload()
  a.evaluate("page('paths')")
