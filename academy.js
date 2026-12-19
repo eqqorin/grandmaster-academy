@@ -328,27 +328,24 @@ function progress() {
     );
 }
 function plan() {
-  const target =
-    stats().find(([t, s]) => tips[t] && s.miss > s.passed)?.[0] ||
-    Object.keys(tips)[new Date().getDate() % Object.keys(tips).length];
+  const weak = stats().filter(([t,s]) => tips[t] && s.miss > s.passed);
+  const target = weak[0]?.[0] || Object.keys(tips)[new Date().getDate() % Object.keys(tips).length];
   const i = courses.findIndex((_, i) => !state.wins["unit" + i]);
-  el("focusPlan").replaceChildren(
-    node("h3", "Today’s practice"),
-    node(
-      "p",
-      "Start with " +
-        title(target) +
-        ". " +
-        tips[target] +
-        " Finish with a course exam and review your misses.",
-    ),
+  const misses = pool.filter(r => state.tries[r[0]]?.errors && !state.wins[r[0]]).length;
+  const root = el("focusPlan");
+  root.replaceChildren(
+    node("h3", "Your personalized practice"),
+    node("p", weak.length ? "Priority: " + title(target) + " — based on your recorded mistakes." : "Today's focus: " + title(target)),
+    node("p", tips[target]),
     node("button", "Train " + title(target), () => {
       el("motif").value = target;
       next();
       page("lab");
-    }),
-    node("button", courses[Math.max(0, i)][1], () => unit(Math.max(0, i))),
+    })
   );
+  if (misses) root.append(node("button", "Recover mistakes · " + misses, () => { next(true); page("lab"); }));
+  if (i >= 0) root.append(node("button", "Continue lesson · " + courses[i][1], () => unit(i)));
+  else root.append(node("button", "Review practical exams", () => page("paths")));
 }
 function dailyTrial(){
  const seed=day().split("-").reduce((v,n)=>v*100+Number(n),0);
@@ -537,10 +534,21 @@ function next(review = false) {
       : "Puzzle data unavailable. Reload to retry.";
     return;
   }
-  const cost = ([id, , , rating]) =>
-    Math.abs(rating - state.rating) +
-    (state.wins[id] ? 4000 : 0) +
-    (item?.[0] === id ? 8000 : 0);
+  const weakness = new Map();
+  for (const record of Object.values(state.tries)) {
+    if (!record?.theme) continue;
+    const gap = Math.max(0, (record.errors || 0) - (record.clean || 0));
+    weakness.set(record.theme, Math.min(180, (weakness.get(record.theme) || 0) + gap * 15));
+  }
+  const cost = ([id, , , rating, theme]) => {
+    const record = state.tries[id];
+    const weak = weakness.get(theme) || 0;
+    return Math.abs(rating - state.rating) +
+      (state.wins[id] ? 4000 : 0) +
+      (item?.[0] === id ? 8000 : 0) -
+      (record?.errors && !state.wins[id] ? 120 : 0) -
+      (review ? 0 : weak);
+  };
   candidates.sort((a, b) => cost(a) - cost(b));
   chapter = -1;
   item = candidates[0];
@@ -672,7 +680,7 @@ function submit(m) {
   } else {
     finished = true;
     r.total++;
-    if (chapter < 0)
+    if (chapter < 0 && !exam.length && !state.wins[key()])
       state.rating = Math.max(
         400,
         Math.min(2600, state.rating + (assisted ? -60 : 40)),
