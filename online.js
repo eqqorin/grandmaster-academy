@@ -20,6 +20,7 @@ let runningOp,
   game,
   board,
   selected = "",
+  preview = null,
   displayedAt = 0,
   poll,
   heartbeat,
@@ -179,6 +180,7 @@ async function run(op, args = {}) {
         ? "Connection interrupted. Reconnect to check the position."
         : err.message,
     );
+    preview = null;
     if (board) paint();
   } finally {
     busy = false;
@@ -199,6 +201,7 @@ async function run(op, args = {}) {
 function showLobby(data) {
   stopPractice();
   disconnect();
+  preview = null;
   game = board = null;
   window.inMatch = false;
   el("match").hidden = true;
@@ -277,6 +280,8 @@ function showLobby(data) {
   );
 }
 function showGame(next, latency) {
+  const hadPreview = !!preview;
+  preview = null;
   const switched = next.id !== game?.id,
     changed = switched || game.version !== next.version;
   const paired = game?.waiting && !next.waiting && !next.result;
@@ -303,7 +308,7 @@ function showGame(next, latency) {
     }
   }
   const myColor = game.side;
-  if (changed) {
+  if (changed || hadPreview) {
     selected = "";
     board = new Chess();
     for (const move of game.moves) board.move(move);
@@ -508,7 +513,7 @@ function practiceMove(move) {
   }
 }
 function paint() {
-  const position = practice || board;
+  const position = practice || preview || board;
   if (practice) {
     const done = position.isGameOver();
     const message = position.isCheckmate()
@@ -528,7 +533,7 @@ function paint() {
   const root = el("liveBoard"),
     last = practice
       ? practice.history({ verbose: true }).at(-1)?.lan
-      : game.moves.at(-1);
+      : preview ? preview.history({verbose:true}).at(-1)?.lan : game.moves.at(-1);
   const flipped = !practice && game.side === "b";
   if (root.dataset.orientation !== String(flipped) || root.children.length !== 64) {
     root.replaceChildren();
@@ -585,7 +590,7 @@ function tap(square) {
     }
     return;
   }
-  if (!live() || board.turn() !== game.side || (busy && runningOp !== "read"))
+  if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read"))
     return;
   if (board.get(square)?.color === game.side) {
     selected = square;
@@ -601,8 +606,17 @@ function tap(square) {
   const moves = board
     .moves({ square: selected, verbose: true })
     .filter((m) => m.to === square);
-  const send = (m) =>
+  const send = (m) => {
+    if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read")) return;
+    if (!busy) {
+      const candidate = new Chess(board.fen());
+      candidate.move(m.lan);
+      preview = candidate;
+      selected = "";
+      paint();
+    }
     run("move", { id: game.id, version: game.version, move: m.lan });
+  };
   if (moves.length === 1) send(moves[0]);
   else if (moves.length > 1) {
     el("upgrade").replaceChildren();
@@ -645,6 +659,7 @@ window.addEventListener("identityChanged", () => {
   epoch++;
   stopPractice();
   disconnect();
+  preview = null;
   game = board = null;
   window.inMatch = false;
   if (visible) run("lobby");
