@@ -67,7 +67,19 @@
       try { await prompt.prompt(); await prompt.userChoice; return; } catch {}
     }
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    alert(ios ? "Open in Safari, tap Share, choose Add to Home Screen, then tap Add." : "Open your browser menu and choose Install app or Add to Home screen, if available.");
+    const dialog = document.createElement("dialog");
+    Object.assign(dialog.style,{width:"min(90vw,420px)",maxWidth:"90vw",padding:"24px",border:"1px solid #b99257",borderRadius:"16px",background:"#201329",color:"#fff5e6",boxSizing:"border-box"});
+    const heading=document.createElement("h2"); heading.textContent="Install Grandmaster Academy";
+    const intro=document.createElement("p"); intro.textContent="Free access from your home screen.";
+    const steps=document.createElement("ol");
+    for(const step of ios ? ["Open this website in Safari.","Tap the Share button (square with an upward arrow).","Choose Add to Home Screen. If needed, scroll down or tap More.","Tap Add to finish."] : ["Open your browser menu.","Choose Install app or Add to Home screen, if available.","Confirm installation."]){
+      const li=document.createElement("li");li.textContent=step;li.style.marginBottom="12px";steps.append(li);
+    }
+    const close=document.createElement("button");close.textContent="Got it";close.style.cssText="width:100%;min-height:44px;background:#e9c37e;color:#201329;font-weight:700;border-radius:10px";
+    close.onclick=()=>dialog.close();
+    dialog.append(heading,intro,steps,close);document.body.append(dialog);
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+    dialog.showModal();
   }
   install.onclick = homeInstall.onclick = installApp;
   homeInstall.className = "royal-install";
