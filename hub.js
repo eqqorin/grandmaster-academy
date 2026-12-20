@@ -3,17 +3,13 @@ import {
   add,
   panel,
   nav,
-  controls,
   button,
   root,
-  read,
   progress,
-  events,
-} from "./ui68.js?v=82";
-import { banner, exhibition, stopExhibition } from "./match.js?v=82";
-import { openRescue, practice, stopPractice } from "./practice.js?v=82";
-import { historyData, pieceNames } from "./profile68.js?v=82";
-import { lessons, leaveLessons } from "./lessons68.js?v=82";
+} from "./ui68.js?v=83";
+import { openRescue, practice, stopPractice } from "./practice.js?v=83";
+import { historyData, pieceNames } from "./profile68.js?v=83";
+import { lessons, leaveLessons } from "./lessons68.js?v=83";
 import { drills } from "./training.js?v=80";
 let ticket = 0,
   view = "home",
@@ -159,110 +155,11 @@ function road(r, d) {
   steps.forEach(([name, id], i) => nav(plan, i + 1 + ". " + name, id, i === 0));
   if (!d.named) nav(plan, "Account", "account");
 }
-function season(r, s) {
-  const box = heading(
-    r,
-    "MONTHLY SEASON · " + s.month.slice(0, 7),
-    "Academy Championships",
-    "Win 3 points for a victory or 1 for a draw. The first three eligible games per opponent each UTC day count. Play at least six moves each or finish by checkmate in rated matchmaking.",
-  );
-  if (s.standing)
-    add(
-      box,
-      "strong",
-      "You · #" + s.standing.place + " · " + s.standing.points + " pts",
-      "gold68",
-    );
-  nav(box, "Play online", "online", true);
-  const top = panel(r);
-  add(top, "h3", "Championship standings");
-  if (!s.leaders.length) add(top, "p", "No scoring games yet this month.");
-  for (const t of s.leaders) {
-    const row = add(top, "div", "", "row68");
-    button(
-      row,
-      "#" + t.place + "  " + t.player + (t.mine ? " · You" : ""),
-      () => window.openAcademyPlayer(t.player),
-    );
-    add(row, "strong", t.points + " pts");
-  }
-  const awards = heading(
-    r,
-    "TROPHY CABINET",
-    "Past champions",
-    "Season results are sealed at the start of each UTC month. The top ten earn permanent medals. The top three and your own awards appear here.",
-  );
-  for (const t of s.trophies) {
-    const row = add(awards, "div", "", "row68");
-    add(
-      row,
-      "strong",
-      (t.place === 1 ? "♛ " : t.place === 2 ? "♜ " : "♞ ") +
-        t.handle +
-        (t.mine ? " · You" : ""),
-      t.place <= 3 ? "gold68" : "",
-    );
-    add(
-      row,
-      "small",
-      t.month.slice(0, 7) + " · #" + t.place + " · " + t.points + " pts",
-    );
-  }
-  if (!s.trophies.length) add(awards, "p", "No completed season trophies yet.");
-}
-function teamBoss(r, s) {
-  const week = Math.floor(Date.parse(s.week) / 604800000),
-    name = [
-      "The Iron Regent",
-      "The Night Marshal",
-      "The Ivory Sentinel",
-      "The Obsidian Queen",
-    ][week % 4];
-  const win = s.damage >= s.target;
-  const box = heading(
-    r,
-    "WEEK OF " + s.week + " · COOPERATIVE",
-    name,
-    win
-      ? "Defeated by the Academy"
-      : Math.max(0, s.target - s.damage) + " more verified solves to win",
-  );
-  progress(box, s.damage, s.target);
-  add(
-    box,
-    "strong",
-    s.damage + " / " + s.target + " damage · " + s.players + " contributors",
-  );
-  if (s.named) add(box, "p", "Your contribution · " + s.mine);
-  add(
-    box,
-    "p",
-    "Each clean Royal Sprint solve by a named, verified player deals one damage. Only the first attempt on each puzzle counts. Practice and flagged solves do not count.",
-  );
-  add(
-    box,
-    "small",
-    "The boss changes every Monday at 00:00 UTC. Target strength is five times last week’s contributing players, between 10 and 150.",
-  );
-  nav(box, "Play Royal Sprint", "sprint", true);
-  button(box, "Refresh progress", () => render("teamBoss"));
-  if (!s.named) nav(box, "Account", "account");
-}
-async function render(id, skip = 0) {
+async function render(id) {
   const t = ++ticket;
   view = id;
   stopPractice();
-  stopExhibition();
   leaveLessons();
-  if (id === "home") {
-    banner();
-    return;
-  }
-  if (id === "showmatch") {
-    const target = deep;
-    deep = null;
-    return exhibition(target);
-  }
   if (id === "creator") {
     const target = deep;
     deep = null;
@@ -270,8 +167,6 @@ async function render(id, skip = 0) {
   }
   if (["ghost", "rescueGame"].includes(id)) return practice(id);
   const draw = {
-    championship: season,
-    teamBoss,
     chessDNA: dnaView,
     road,
   }[id];
@@ -279,33 +174,25 @@ async function render(id, skip = 0) {
   const r = root(id);
   r.textContent = "Loading…";
   try {
-    const task = {
-      championship: "season",
-      teamBoss: "boss",
-    }[id];
-    const data = task
-      ? await events(task, { offset: skip })
-      : await historyData();
+    const data = await historyData();
     if (t !== ticket) return;
     r.replaceChildren();
-    draw(r, data, skip);
+    draw(r, data);
   } catch {
     if (t !== ticket) return;
     r.replaceChildren();
     const box = panel(r);
     add(box, "p", "This feature needs an online connection.");
-    button(box, "Retry", () => render(id, skip));
+    button(box, "Retry", () => render(id));
     nav(box, "Home", "home");
   }
 }
 window.addEventListener("visit", (e) => render(e.detail));
 window.addEventListener("identityChanged", () => {
   if (el(view)?.classList.contains("hub68")) render(view);
-  else banner();
 });
 window.addEventListener("liveStart", () => {
   stopPractice();
-  stopExhibition();
 });
 // Open the existing reader without unloading the player's review or study draft.
 const isTarget = (id) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id || "");
@@ -315,14 +202,14 @@ export function openPublishedLesson(id) {
   page("creator");
 }
 const params = new URLSearchParams(location.search),
-  target = params.get("exhibition") || params.get("lesson");
+  target = params.get("lesson");
 if (
   !location.hash &&
   params.size === 1 &&
   isTarget(target)
 ) {
   deep = target;
-  page(params.has("lesson") ? "creator" : "showmatch");
+  page("creator");
 } else if (location.hash.startsWith("#rescue=") && !params.has("code")) {
   try {
     openRescue(decodeURIComponent(location.hash.slice(8)));
@@ -335,7 +222,7 @@ if (
       "This rescue link contains an invalid or finished position. Ask for a new link.",
     );
   }
-} else if (!location.search && !location.hash) banner();
+}
 window.addEventListener("hashchange", () => {
   if (!window.inMatch && location.hash.startsWith("#rescue=")) {
     try {

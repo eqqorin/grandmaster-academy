@@ -1,7 +1,7 @@
 import { puzzles } from "./library-data.js?v=76";
 import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";
-import { courses } from "./courses.js";
+import { courses, sections, examPositions } from "./courses.js?v=83";
 import "./repertoire.js";
 const el = (id) => document.getElementById(id);
 const node = (tag, text, click) => {
@@ -226,7 +226,7 @@ function progress() {
   mastery.className="panel";
   mastery.append(node("h3","Mastery Tree"),node("p","Master course exercises to unlock your next milestone."));
   for (const tier of ["Beginner","Intermediate","Advanced"]) {
-    const ids=courses.map((c,i)=>c[0]===tier?i:-1).filter(i=>i>=0);
+    const ids=trackOrder.filter(i=>courses[i][0]===tier);
     const done=ids.filter(i=>state.wins["unit"+i]).length;
     const meter=node("progress","");
     meter.max=Math.max(1,ids.length); meter.value=done; meter.style.width="100%";
@@ -356,7 +356,7 @@ function progress() {
 function plan() {
   const weak = stats().filter(([t,s]) => tips[t] && s.miss > s.passed);
   const target = weak[0]?.[0] || Object.keys(tips)[new Date().getDate() % Object.keys(tips).length];
-  const i = courses.findIndex((_, i) => !state.wins["unit" + i]);
+  const i = nextCourse();
   const misses = pool.filter(r => state.tries[r[0]]?.errors && !state.wins[r[0]]).length;
   const root = el("focusPlan");
   root.replaceChildren(
@@ -390,87 +390,96 @@ function weeklyFive() {
   battle={title:"Weekly five",weekly:true,week,rows};
   chapter=-1; item=exam[0]; restart("weekly:"+week); page("lab");
 }
-function syllabus() {
-  const b = el("syllabus");
-  b.replaceChildren();
-  const completed = courses.filter((_, i) => state.wins["unit" + i]).length;
-  const nextUnit = courses.findIndex((_, i) => !state.wins["unit" + i]);
-  const overview = node("article", "");
-  overview.className = "panel";
-  overview.append(node("h2", "Lessons"), node("p", completed + " of " + courses.length + " lessons mastered"));
-  const meter = document.createElement("progress");
-  meter.max = Math.max(1, courses.length);
-  meter.value = completed;
-  meter.setAttribute("aria-label", "Course completion");
-  meter.style.width = "100%";
-  overview.append(meter);
-  if (nextUnit >= 0) overview.append(node("button", "Continue learning · " + courses[nextUnit][1], () => unit(nextUnit)));
-  else overview.append(node("p", "All lessons mastered. Challenge yourself with the practical exams."));
-  b.append(overview);
-  for (const tier of ["Beginner", "Intermediate", "Advanced"]) {
-    let list = node("div", "");
-    list.className = "library";
-    let count = 0;
-    courses.forEach(([t, name, idea], i) => {
-      if (t !== tier) return;
-      let passed = !!state.wins["unit" + i];
-      if (passed) count++;
-      let button = node("button", "", () => unit(i));
-      button.className = "lesson";
-      button.append(
-        node("small", passed ? "✓ Mastered" : "Exercise " + (i + 1)),
-        node("b", name),
-        node("span", idea.split(". ")[0] + "."),
-      );
-      list.append(button);
-    });
-    const target = { Beginner: 850, Intermediate: 1450, Advanced: 2100 }[tier];
-    const topics = [
-      "mateIn1",
-      "fork",
-      "pin",
-      "skewer",
-      "pawnEndgame",
-      "rookEndgame",
-      "discoveredAttack",
-      "sacrifice",
-      "mateIn2",
-      "mateIn3",
-    ];
-    const exams = topics.flatMap((t) =>
-      pool
-        .filter((r) => r[4] === t)
-        .sort((x, y) => Math.abs(x[3] - target) - Math.abs(y[3] - target))
-        .slice(0, 3),
-    );
-    const remaining = exams.filter((r) => !state.wins[r[0]]);
-    const group = fold(b, tier+" · "+count+" / "+list.children.length, courses[nextUnit]?.[0] === tier);
-    group.append(list);
-    if (exams.length) {
-      const locked = count !== list.children.length;
-      const start = node(
-        "button",
-        (locked ? "Pass lessons to unlock · " : "") +
-          "Practical exam · " +
-          (exams.length - remaining.length) +
-          " / " +
-          exams.length,
-        () => {
-          exam = remaining.length ? remaining : exams;
-          chapter = -1;
-          item = exam[0];
-          restart();
-          page("lab");
-        },
-      );
-      start.disabled = locked;
-      group.append(start);
-      if (!locked && !remaining.length)
-        group.append(node("p", "✓ " + tier + " course mastered"));
+const trackOrder=sections.flatMap(({groups})=>groups.flatMap(([,ids])=>ids));
+const mastered=id=>!!state.wins["unit"+id];
+const nextCourse=()=>trackOrder.find(id=>!mastered(id))??-1;
+let currentTier=null;
+function syllabus(){
+  const b=el("syllabus");
+  const overview=node("article","");
+  overview.className="panel";
+  const total=trackOrder.filter(mastered).length;
+  const meter=node("progress","");
+  meter.max=courses.length;
+  meter.value=total;
+  meter.setAttribute("aria-label","Course completion");
+  overview.append(node("h2","Lessons"),node("p",total+" of "+courses.length+" lessons mastered"),meter);
+  const levels=node("div","");
+  levels.className="levels83";
+  levels.role="group";
+  levels.setAttribute("aria-label","Lesson difficulty");
+  const area=node("div","");
+  area.className="topics83";
+  const intro=node("p","");
+  intro.className="levelNote83";
+  b.replaceChildren(overview,levels,intro,area);
+  const next=nextCourse();
+  currentTier??=courses[next]?.[0]||"Beginner";
+  function show(section){
+    const {tier,blurb,groups}=section;
+    currentTier=tier;
+    const ids=groups.flatMap(([,rows])=>rows);
+    const pending=ids.find(i=>!mastered(i));
+    for(const tab of levels.children)tab.setAttribute("aria-pressed",String(tab.dataset.tier===tier));
+    overview.querySelector("button")?.remove();
+    if(pending!==undefined){
+      overview.append(node("button","Continue · "+courses[pending][1],()=>unit(pending)));
     }
+    intro.textContent=blurb;
+    area.replaceChildren();
+    for(const [name,rows] of groups){
+      const count=rows.filter(mastered).length;
+      const part=fold(area,name,rows.includes(pending));
+      part.setAttribute("name","lesson-topic");
+      const summary=part.querySelector("summary");
+      part.ontoggle=()=>{
+        if(part.open && part.isConnected && summary.getBoundingClientRect().top<0)
+          summary.scrollIntoView({block:"center"});
+      };
+      summary.append(node("small",count+" / "+rows.length));
+      const list=node("div","");
+      list.className="library";
+      for(const id of rows){
+        const [,title,,fen,line,meta]=courses[id];
+        const steps=(line.split(" ").length+1)/2;
+        const button=node("button","",()=>unit(id));
+        button.className="lesson";
+        button.dataset.unit=id;
+        const side=fen?.split(" ")[1]==="b"?"Black":"White";
+        button.append(node("small",mastered(id)?"✓ Mastered":side+" to move"),
+          node("b",title),node("span",steps+(steps===1?" move":" moves")+(meta?.rating?" · Difficulty "+meta.rating:"")));
+        list.append(button);
+      }
+      part.append(list);
+    }
+    const exams=examPositions(pool,tier);
+    if(!exams.length)return;
+    const remaining=exams.filter(r=>!state.wins[r[0]]);
+    const start=node("button",tier+" exam · "+(exams.length-remaining.length)+" / "+exams.length,()=>{
+      exam=remaining.length?remaining:exams;
+      chapter=-1;
+      item=exam[0];
+      restart();
+      page("lab");
+    });
+    start.className="exam83";
+    start.disabled=pending!==undefined;
+    area.append(start);
+    const note=pending!==undefined?"Master the lessons in this level to unlock its exam.":
+      remaining.length?"Solve without hints or mistakes.":"✓ Level complete · Replay the exam anytime.";
+    area.append(node("small",note));
   }
+  for(const section of sections){
+    const ids=section.groups.flatMap(([,rows])=>rows);
+    const tab=node("button",section.tier,()=>show(section));
+    tab.append(node("small",ids.filter(mastered).length+" / "+ids.length));
+    tab.dataset.tier=section.tier;
+    levels.append(tab);
+  }
+  show(sections.find(row=>row.tier===currentTier));
 }
 function unit(i) {
+  currentTier=courses[i][0];
   const [tier, name, idea, fen, line] = courses[i],
     g = new Chess(fen || undefined);
   exam = [];
@@ -482,6 +491,8 @@ function unit(i) {
     tier,
     name,
     idea,
+    courses[i][5]?.explanation,
+    courses[i][5]?.coaching,
   ];
   restart();
   page("lab");
@@ -548,7 +559,7 @@ function restart(challenge = null) {
   step = 0;
   el("level").textContent =
     chapter >= 0
-      ? item[3] + " · Course exam"
+      ? item[3] + " · Lesson · " + ((item[2].length+1)/2) + (item[2].length===1?" move":" moves")
       : "Puzzle " +
         key() +
         " · Difficulty " +
@@ -564,6 +575,9 @@ function restart(challenge = null) {
     ? "Calculate the best line. Solve without hints or errors to pass."
     : item[5] || tips[item[4]];
   el("outcome").textContent = "";
+  el("another").hidden=chapter>=0||exam.length>0;
+  el("lessonIndex83").hidden=chapter<0&&!exam.length;
+  el("continue").textContent=chapter<0?"Continue":"Next lesson";
   el("continue").hidden = true;
   draw();
   speed.begin(timedEvent, key());
@@ -593,6 +607,7 @@ function draw() {
         p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
         () => tap(s),
       );
+    b.dataset.square=s;
     b.className =
       "sq " +
       (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
@@ -649,7 +664,7 @@ function submit(m) {
   });
   selected = "";
   game.move(m);
-  if (m.lan !== item[2][step] && !(chapter < 0 && game.isCheckmate())) {
+  if (m.lan !== item[2][step] && !game.isCheckmate()) {
     game.undo();
     window.academySound?.play("incorrect");
     r.errors++;
@@ -657,7 +672,7 @@ function submit(m) {
     speed.invalidate();
     persist();
     el("outcome").textContent =
-      "Legal, but outside the study line. " + el("idea").textContent;
+      "That move is legal. Try a different line, or use Hint for the next move.";
     draw();
     return;
   }
@@ -666,7 +681,7 @@ function submit(m) {
   if (step < item[2].length && !game.isGameOver()) {
     let reply = game.move(item[2][step++]);
     el("outcome").textContent =
-      "Opponent played " + reply.san + ". Find the continuation.";
+      "Opponent played " + reply.san + ". " + (item[7]?.[step/2-1]||"Find the continuation.");
   } else {
     finished = true;
     const fast = speed.finish(assisted);
@@ -718,17 +733,25 @@ function submit(m) {
           " Approximate material gain over this sequence: " + balance + ".";
     }
     if (exam.length) el("idea").textContent = tips[item[4]];
+    if(chapter>=0){
+      if(item[6])el("idea").textContent=item[6];
+      el("continue").textContent=followingLesson()===undefined?"Back to lessons":"Next lesson";
+    }
     persist();
     el("outcome").textContent =
       (assisted
         ? "Solved with help. Retry unaided for mastery."
         : (fast ? "Clean solve. +5 speed XP! " : "Clean solve. ") + xp() + " XP total. ") +
       (game.isCheckmate() ? "Checkmate. " : "") +
-      el("idea").textContent +
+      (chapter>=0?"":el("idea").textContent) +
       fact;
     el("continue").hidden = false;
   }
   draw();
+}
+function followingLesson(){
+  const nextId=trackOrder[trackOrder.indexOf(chapter)+1];
+  if(courses[nextId]?.[0]===courses[chapter]?.[0])return nextId;
 }
 el("continue").onclick = () => {
   if (exam.length) {
@@ -743,7 +766,7 @@ el("continue").onclick = () => {
     return;
   }
   if (chapter < 0) next();
-  else if (chapter + 1 < courses.length && (!timedEvent || courses[chapter+1][0] === courses[chapter][0])) unit(chapter + 1, timedEvent);
+  else if (followingLesson()!==undefined) unit(followingLesson());
   else page("paths");
 };
 el("tip").onclick = () => {
@@ -794,7 +817,7 @@ puzzles()
 
 // Home opens exactly the position pictured, without starting a timed event.
 export function nextLesson() {
-  const index = courses.findIndex((_, i) => !state.wins["unit" + i]);
+  const index = nextCourse();
   const [, name, , fen] = courses[Math.max(0, index)];
   return {name, fen: fen || new Chess().fen(), done:index < 0,
     open: () => { if (!window.inMatch) unit(Math.max(0, index)); }};

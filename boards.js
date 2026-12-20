@@ -1,6 +1,6 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
-import { request } from "./online.js?v=82";
+import { request } from "./online.js?v=83";
 import { startScanner } from "./scan.js?v=66";
 import { mountClock } from "./desk.js?v=66";
 import { nextDrills, record, complete, initTraining } from "./training.js?v=80";

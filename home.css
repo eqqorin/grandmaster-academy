@@ -60,9 +60,6 @@ body[data-ui] .academy-install-bar {
   body .academy-install-bar .railItem77[data-icon=search] {margin:0}
   body .academy-install-bar .railActions77 .railItem77.join77 {padding-inline:12px;max-width:115px}
 }
-@media(min-width:721px) and (max-width:825px) {
-  body .academy-install-bar button[data-icon=year] {display:none!important}
-}
 @media(max-width:720px) {
   body .academy-install-bar .homeLink77 {flex:1}
   body .academy-install-bar .homeLink77 strong {white-space:normal;font-size:clamp(14px,3.95vw,18px);gap:7px}

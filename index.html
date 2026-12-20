@@ -578,9 +578,9 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout77" />
-  <link rel="stylesheet" href="home.css?v=81" />
-  <link rel="stylesheet" href="views.css?v=81" />
+  ><link rel="stylesheet" href="academy.css?v=83" />
+  <link rel="stylesheet" href="home.css?v=83" />
+  <link rel="stylesheet" href="views.css?v=83" />
   <link rel="stylesheet" href="lobby.css?v=80" />
   <link rel="stylesheet" href="coach80.css?v=80" />
   <link rel="stylesheet" href="members81.css?v=81" />
@@ -597,22 +597,13 @@
       ><button data-page="review">Daily reviews</button
       ><button data-page="arena">Practice arena</button
       ><button data-page="tactics">Puzzles</button
-      ><button data-page="course">Study plan</button
       ><button data-page="settings">Appearance</button
       ><button data-page="coach">My coach</button
       ><button data-page="gameReview">Game review</button
-      ><button data-page="sprint">Royal Sprint</button><button data-page="paths">Learn</button
+      ><button data-page="paths">Learn</button
       ><button data-page="lab">Puzzle lab</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
-      <button data-page="showmatch">Eqqorin vs. The Academy</button>
-      <button data-page="championship">Academy Championships</button>
-      <button data-page="teamBoss">Community Boss Battles</button>
-      <button data-page="rescueGame">Rescue My Game</button>
-      <button data-page="chessDNA">Chess DNA</button>
-      <button data-page="ghost">Ghost Battles</button>
-      <button data-page="road">Road to 1000</button>
-      <button data-page="creator">Creator Academy</button>
       <button data-page="dailyThree">Your Daily Three</button>
       <button data-page="importGame">Import PGN</button>
       <button data-page="analysisBoard">Analysis board</button>
@@ -620,19 +611,12 @@
       <button data-page="scanner">Scan a board</button>
       <button data-page="chessClock">Chess clock</button>
       <button data-page="endings">Endgame tablebase</button>
-      <button data-page="retryGames">Second chance · Train my mistakes</button>
       <button data-page="circle">Friends</button>
       <button data-page="activity66">Streaks & missions</button>
       <button data-page="study">Study library</button>
-      <button data-page="vision">Vision Trainer</button>
       <button data-page="captures">Capture Drill</button>
-      <button data-page="variants">Chess variants</button>
-      <button data-page="year">Year in Chess</button>
       <button data-page="support">Feedback &amp; support</button>
     </nav>
-    <section id="showmatch" class="hidden hub68"><h2>Eqqorin vs. The Academy</h2><div class="body68"></div><div id="showmatchBoard" class="board" aria-label="Eqqorin vs. The Academy position" hidden></div></section>
-    <section id="championship" class="hidden hub68"><h2>Academy Championships</h2><div class="body68"></div></section>
-    <section id="teamBoss" class="hidden hub68"><h2>Community Boss Battles</h2><div class="body68"></div></section>
     <section id="rescueGame" class="hidden hub68"><h2>Rescue My Game</h2><div class="body68"></div><div id="rescueGameBoard" class="board" aria-label="Rescue My Game position" hidden></div></section>
     <section id="chessDNA" class="hidden hub68"><h2>Chess DNA</h2><div class="body68"></div></section>
     <section id="ghost" class="hidden hub68"><h2>Ghost Battles</h2><div class="body68"></div><div id="ghostBoard" class="board" aria-label="Ghost Battles position" hidden></div></section>
@@ -932,7 +916,6 @@
             <span class="caption78"><span class="face78">Game review</span><b id="versus78">Morphy · 1858</b></span>
           </button>
         </div>
-        <button id="banner68" data-go="showmatch" hidden></button>
         <div class="lower78">
           <div class="stack78">
             <article class="block78" id="recommend78">
@@ -988,7 +971,6 @@
     <section id="vision" class="hidden extra78"></section>
     <section id="captures" class="hidden extra78"></section>
     <section id="variants" class="hidden extra78"></section>
-    <section id="year" class="hidden extra78"></section>
     <section id="career" class="hidden">
  <h2>Player career</h2>
  <div class="controls"><button id="realmRefresh">Refresh</button><span role="status" id="realmMessage"></span></div>
@@ -1474,43 +1456,6 @@
         </div>
       </div>
     </section>
-    <section class="hidden" id="sprint">
-      <div class="panel galleryHeader">
-
-        <h2>Royal Sprint</h2>
-        <p>Five mates in one · 30 seconds per puzzle.</p>
-        <div class="controls"><button data-go="paths">Back to lessons</button>
-          <button id="sprintRefresh">Refresh results</button></div>
-      </div>
-      <div class="sprintColumns">
-        <div class="panel">
-          <h3 id="sprintDay">Today’s challenge</h3>
-          <p>Only the first move counts. The clock runs while away and includes network time. Resets at midnight UTC.</p>
-          <div id="sprintTrack" aria-label="Daily results"></div>
-          <p role="status" id="sprintStatus"></p>
-          <button id="sprintStart" class="primary" disabled>Loading…</button>
-          <a id="sprintGuest" class="puzzleLink" href="puzzle/">Play a free practice puzzle</a>
-          <div id="sprintPlay" hidden>
-            <div class="sprintBar"><strong id="sprintTurn"></strong><time role="timer" id="sprintClock"></time></div>
-            <div class="board" id="sprintBoard" role="group" aria-label="Timed puzzle"></div>
-            <p id="sprintPrompt"></p>
-          </div>
-          <small>Only Royal Sprint results count here. Your training XP and multiplayer Elo stay separate. Unusually fast solves are held out of the standings.</small>
-        </div>
-        <div class="panel">
-          <h3>Global puzzle rankings</h3>
-          <label>Period <select id="sprintPeriod">
-            <option value="day">Today</option><option value="week">This week</option><option value="all">All time</option>
-          </select></label>
-          <p>Most solves wins. Lower total time breaks ties. Weeks start Monday at 00:00 UTC.</p>
-          <div id="sprintMine"></div>
-          <p id="sprintCount"></p>
-          <div id="sprintLeaders"></div>
-          <details class="fold78"><summary>Podium rewards</summary>
-          <p>Finish a UTC day in the top three with at least three solves to earn a permanent gold, silver or bronze frame. Your best frame appears on your profile and in sprint rankings.</p></details>
-        </div>
-      </div>
-    </section>
     <section class="hidden" id="paths">
       <div class="switch78" aria-label="Learning options" role="group">
         <button data-go="coach">My coach</button>
@@ -1540,7 +1485,7 @@
             <time role="timer" aria-label="Challenge time remaining">0:30</time>
             <span role="status"></span>
             <progress max="30" value="30" aria-label="Seconds remaining"></progress>
-            <small id="timeRule" class="timeRule"><strong>Leaderboard eligibility</strong> Only the first move on each Royal Sprint puzzle counts for global rankings. Practice times stay on your training record.</small>
+            <small id="timeRule" class="timeRule">Solve without hints or mistakes for mastery.</small>
           </div>
           <div class="board" id="studyBoard"></div>
           <div id="promote" class="controls"></div>
@@ -1555,7 +1500,7 @@
           <div class="controls">
             <button id="continue" class="primary" hidden>Continue</button>
             <button id="tip">Hint</button><button id="again">Retry</button>
-            <button id="another">Next puzzle</button><button id="rotate">Flip</button>
+            <button id="another">Next puzzle</button><button id="lessonIndex83" hidden data-go="paths">Lessons</button><button id="rotate">Flip</button>
           </div>
           <details class="fold78"><summary>Practice settings</summary>
       <div class="controls">
@@ -1787,7 +1732,7 @@
             </div>
             <details id="adminPanel" hidden>
             <summary>Admin dashboard</summary>
-            <div class="controls"><button data-go="showmatch">Host exhibition</button><button id="moderation68">Review creator lessons</button></div>
+            <div class="controls"><button id="moderation68">Review creator lessons</button></div>
             <p id="adminStatus" role="status"></p>
             <button id="adminRefresh">Refresh stats</button>
             <details id="ticketPanel"><summary>Support inbox</summary>
@@ -1879,32 +1824,31 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v82 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v83 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <template id="app81">
-  <script defer src="mate.js?v=78"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
+  <script defer src="mate.js?v=83"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=78"></script>
-  <script type="module" src="arena.js?v=78"></script>
+  <script type="module" src="arena.js?v=83"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=80"></script>
   <script defer src="coach.js?v=80"></script>
-  <script defer src="review.js?v=76"></script>
-  <script defer src="navigation.js?v=82"></script>
-  <script type="module" src="academy.js?v=80"></script>
-  <script type="module" src="online.js?v=82"></script>
+  <script defer src="review.js?v=83"></script>
+  <script defer src="navigation.js?v=83"></script>
+  <script type="module" src="academy.js?v=83"></script>
+  <script type="module" src="online.js?v=83"></script>
   <script type="module" src="gallery.js?v=81"></script>
-  <script type="module" src="players.js?v=82"></script>
-  <script type="module" src="sprint.js?v=82"></script>
+  <script type="module" src="players.js?v=83"></script>
 <script type="module" src="rush.js?v=81"></script>
 <script type="module" src="discord-admin.js?v=81"></script>
-<script type="module" src="study.js?v=82"></script>
-<script type="module" src="boards.js?v=82"></script>
-<script type="module" src="community.js?v=82"></script>
-<script type="module" src="daily.js?v=82"></script>
-<script type="module" src="hub.js?v=82"></script>
-<script type="module" src="dashboard.js?v=82"></script>
-<script type="module" src="mentor80.js?v=81"></script>
-<script type="module" src="entry.js?v=81"></script>
+<script type="module" src="study.js?v=83"></script>
+<script type="module" src="boards.js?v=83"></script>
+<script type="module" src="community.js?v=83"></script>
+<script type="module" src="daily.js?v=83"></script>
+<script type="module" src="hub.js?v=83"></script>
+<script type="module" src="dashboard.js?v=83"></script>
+<script type="module" src="mentor80.js?v=83"></script>
+<script type="module" src="entry.js?v=83"></script>
   </template>
 </body>
 </html>

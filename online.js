@@ -60,6 +60,8 @@ let runningOp,
   lastHintRead = -Infinity,
   previewAt = 0,
   notation = [],
+  confirmedMoves = [],
+  lastBrilliant = "",
   lastPlayed = null,
   busy = false,
   visible = false,
@@ -448,6 +450,13 @@ function showLobby(data) {
 }
 // Keep the real history for repetition checks, PGN and review. Extend it only from
 // authorized snapshots. Reloads and corrections rebuild from the server's full list.
+function recordMove(uci){
+  lastPlayed=board.move(uci);
+  const i=notation.length;
+  confirmedMoves.push(lastPlayed);
+  lastBrilliant=window.academyBrilliance(confirmedMoves);
+  notation.push((i%2?"":1+i/2+". ")+lastPlayed.san+(lastBrilliant?"!!":""));
+}
 function syncBoard(next) {
   const append = board && game?.id === next.id &&
     game.moves.length <= next.moves.length && game.moves.every((m, i) => m === next.moves[i]);
@@ -455,21 +464,22 @@ function syncBoard(next) {
     board = new Chess();
     lastPlayed = null;
     notation = [];
+    confirmedMoves = [];
+    lastBrilliant = "";
   }
   try {
     for (let i = notation.length; i < next.moves.length; i++) {
-      lastPlayed = board.move(next.moves[i]);
-      notation.push((i % 2 ? "" : 1 + i / 2 + ". ") + lastPlayed.san);
+      recordMove(next.moves[i]);
     }
   } catch (err) {
     // Never use a partially applied suffix for play.
     board = new Chess();
     notation = [];
+    confirmedMoves = [];
+    lastBrilliant = "";
     lastPlayed = null;
     for (const uci of game?.moves || []) {
-      lastPlayed = board.move(uci);
-      const i = notation.length;
-      notation.push((i % 2 ? "" : 1 + i / 2 + ". ") + lastPlayed.san);
+      recordMove(uci);
     }
     throw err;
   }
@@ -726,6 +736,7 @@ function paint() {
     const squareClass = "sq " + (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") + (p?.color === "w" ? " white" : " black") + (last && [last.slice(0, 2), last.slice(2, 4)].includes(s) ? " last" : "") + (selected === s ? " selected" : "") + (targets.some(m => m.to === s) ? " legal" : "");
     if (b.className !== squareClass) b.className = squareClass;
   }
+  window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
   if(!live() || position.isGameOver())pre.waiting(false);
   else if(position.turn()!==game.side)pre.waiting(true);
 }

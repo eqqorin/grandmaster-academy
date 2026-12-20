@@ -59,8 +59,6 @@ function profile(p){
   player(add(head,"h2",p.handle),p.region);
   showCard(head,p.handle);
   add(head,"strong",p.rating+" Elo · Current rated strength");
-  const racing=add(head,"div","","playerSprint");
-  window.dispatchEvent(new CustomEvent("sprintProfile",{detail:{handle:p.handle,root:racing}}));
   button(head,"Career & medals",()=>window.openRatedCareer(p.handle));
   window.dispatchEvent(new CustomEvent("friendProfile66",{detail:{handle:p.handle,head}}));
   const filters=add(head,"div","","controls");

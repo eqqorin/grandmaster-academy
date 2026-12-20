@@ -1,7 +1,7 @@
 (() => {
   const E = (id) => document.getElementById(id);
   const status = (s) => (E("reviewStatus").textContent = s);
-  const symbols = { Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
+  const symbols = { Brilliant: "!!", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
   const filters = [...E("reviewSummary").querySelectorAll("button")];
   const list = E("reviewRows"),
     input = E("reviewPGN"),
@@ -528,7 +528,7 @@
       const advice = add(
         annotation,
         "button",
-        r.label + ". " + r.best + " was best.",
+        r.label === "Brilliant" ? "Brilliant. " + r.reason : r.label + ". " + r.best + " was best.",
         "advice70",
       );
       advice.setAttribute(
@@ -747,6 +747,23 @@
           )
             note +=
               " The moved piece is attacked and has no direct defender. Check whether tactics justify leaving it there.";
+        }
+        // Review can also recognize a sacrifice on the move it was offered.
+        // Require the engine's top choice and a positive evaluation.
+        let highlight=window.academyBrilliance(moves,i);
+        if(!highlight && played===prev.u && prev.score>0 && m.san.endsWith("+")){
+          const values={q:9,r:5,b:3,n:3,p:1};
+          const reply=moves[i+1];
+          if(reply?.to===m.to && reply.captured===m.piece &&
+            values[m.piece]>(values[m.captured]||0) &&
+            (prev.mate>0 || (prev.score>=1.5 && variation[1]===reply.san))) {
+            highlight="A checking sacrifice that matches Stockfish’s top move";
+          }
+        }
+        if(highlight && (label==="Best move" || after.isCheckmate())){
+          reason=highlight+".";
+          note="";
+          label="Brilliant";
         }
         let sign = m.color === "w" ? 1 : -1;
         const turn = m.before.split(" ")[5];

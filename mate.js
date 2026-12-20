@@ -1,3 +1,49 @@
+// Live recognition uses only moves already played. Never search the active
+// position for continuations or call an engine on the opponent's turn.
+window.academyBrilliance = (moves, i = moves.length - 1) => {
+  const m=moves[i], start=moves[i-2], reply=moves[i-1];
+  if (!m) return "";
+  if (m.piece==="n" && m.captured==="q" && start?.piece==="n" &&
+      start.to===m.from && start.san.endsWith("+") && reply.piece==="k" &&
+      !reply.captured) return "Knight fork wins the queen";
+  if (!m.san.endsWith("#")) return "";
+  if (m.promotion && m.promotion!=="q") return "Checkmate by underpromotion";
+  const value={p:1,n:3,b:3,r:5,q:9};
+  for(const depth of [2,4]){
+    const offer=moves[i-depth], taken=moves[i-depth+1];
+    if(!offer || !(value[taken.captured]>(value[offer.captured]||0)))continue;
+    const forcing=depth===2||start.san.endsWith("+");
+    if(!forcing || !["n","b","r","q"].includes(taken.captured))continue;
+    if(taken.to===offer.to && offer.san.endsWith("+") ||
+       taken.captured==="q" && offer.captured && depth===4){
+      return ({q:"Queen",r:"Rook",n:"Knight",b:"Bishop"})[taken.captured]+" sacrifice leads to mate";
+    }
+  }
+  if(m.piece==="n"){
+    // A smothered king is enclosed entirely by pieces of its own color.
+    const squares=m.after.split(" ")[0].replaceAll("/","").replace(/[1-8]/g,n=>".".repeat(+n));
+    const king=squares.indexOf(m.color==="w"?"k":"K");
+    const adjacent=[...squares].filter((_,j)=>j!==king&&Math.abs(j%8-king%8)<=1&&Math.abs((j>>3)-(king>>3))<=1);
+    if(adjacent.every(p=>m.color==="w"?/[a-z]/.test(p):/[A-Z]/.test(p)))return "Smothered mate";
+  }
+  return "";
+};
+window.academyMark = (board, move, reason) => {
+  const old=board.querySelector(".spark83");
+  if(old && reason && old.parentElement.dataset.square===move.to && old.title===reason)return;
+  old?.remove();
+  if(!move || !reason)return;
+  const tile=board.querySelector('[data-square="'+move.to+'"]');
+  if(!tile)return;
+  const mark=document.createElement("span");
+  mark.className="spark83";
+  mark.title=reason;
+  mark.setAttribute("role","img");
+  mark.setAttribute("aria-label","Brilliant move. "+reason);
+  mark.textContent="!!";
+  tile.append(mark);
+};
+
 // Only local practice derives a result here. Match outcomes come from the server.
 window.academyOutcome = (position) => {
   if (position.isCheckmate()) {
@@ -51,6 +97,12 @@ window.academyResult = ({
   const cause = reason === "Time" ? "Time expired" :
     reason === "Fifty moves" ? "Fifty-move rule" :
     reason === "Agreement" ? "Draw by agreement" : reason;
+  dialog.dataset.outcome=!winner?"draw":side&&winner!==side?"loss":"win";
+  const seal=add("div","");
+  seal.className="seal83";
+  seal.setAttribute("aria-hidden","true");
+  if(winner)seal.append(window.academyPiece((side||winner)==="w"?0:6));
+  else seal.textContent="½";
   add("strong", score + (extra ? "  ·  " + extra : "")).className = "gameScore";
   add("h2", title).id = "mateHeading";
   add("p", cause + (winner && side ? " · " + winningSide : "")).id = "mateReason";
@@ -61,7 +113,14 @@ window.academyResult = ({
     "Threefold repetition": "The same position occurred three times with the same player to move.",
     "Fifty moves": "Each side played 50 moves without a pawn move or capture.",
   }[reason];
-  if (tip) add("p", tip).className = "resultTip";
+  const special=board.querySelector(".spark83");
+  if(special && reason==="Checkmate"){
+    const highlight=add("p","");
+    highlight.className="finish83";
+    const symbol=document.createElement("b");
+    symbol.textContent="!!";
+    highlight.append(symbol,special.title);
+  }else if (tip) add("p", tip).className = "resultTip";
   if (!review && reviewNotice) add("p", reviewNotice).className = "resultTip";
   function action(label, run, style) {
     const b = add("button", label);

@@ -37,7 +37,7 @@ body main>section:not(#home) :is(.controls,.rushControls,.switch78) button:not(.
 body main>section:not(#home) summary {cursor:pointer}
 body main>section:not(#home) button[hidden],body main>section:not(#home) [hidden] {display:none!important}
 body main :is(#players,#watch,#library,#review,#sprint,#progress,#catalog,#paths,#settings,#coach,#study:has(#studyChooser:not([hidden])),#realm,#support) {max-width:990px;margin-inline:auto}
-body main :is(#course,#creator,#chessDNA,#road,#rivalry,#ghost,#groups66,#circle,#year,#account,#teamBoss,#championship,#retryGames,#activity66,#adventure) {max-width:760px;margin-inline:auto}
+body main :is(#course,#creator,#chessDNA,#road,#rivalry,#ghost,#groups66,#circle,#account,#retryGames,#activity66,#adventure) {max-width:760px;margin-inline:auto}
 body main :is(#scanner,#importGame,#gameReview:has(#reviewWorkspace[hidden])) {max-width:680px;margin-inline:auto}
 body main :is(.feature66,.hub68)>h2 {max-width:780px;margin-inline:auto!important}
 body main :is(#sprint,#watch,#players) .galleryHeader {padding:0 0 10px!important;margin-bottom:6px;background:none!important}
@@ -160,10 +160,6 @@ body #vision .board:not(.blind78) .coord {display:block!important;font-weight:70
 #vision .miss78 {box-shadow:inset 0 0 0 80px #dc513ba8}
 .extra78 .prompt78 {display:block;padding-bottom:9px;font-size:20px}
 #variants .sq.hill78,.extra78 #variantGrid78 :is([data-square=d4],[data-square=d5],[data-square=e4],[data-square=e5]) {outline:3px solid #f8b733;outline-offset:-3px}
-body #year .stats {margin-block:24px;gap:10px}
-#year .stat {padding:14px;background:var(--control78);border-radius:10px}
-body #year .stat strong {display:block}
-body #year .stat span {font-size:14px}
 body .extra78 .controls :is(button,select) {min-height:44px}
 body #tools62 .toolsHead62 {box-shadow:none}
 @media(max-width:1000px) {
@@ -240,4 +236,25 @@ body main #retryGames #compare79 button[aria-pressed=true] {color:var(--ui-ink);
   #retryGames #workbench66:has(#compare79) #board66 {width:min(100%,44svh)}
   #retryGames #workbench66:has(#compare79) #board66 .sq {font-size:min(10vw,5svh)}
   #retryGames #workbench66:has(#compare79) {gap:8px}
+}
+
+/* Keep a single difficulty visible while preserving each course's progress. */
+#syllabus>article progress {width:100%}
+#syllabus .levels83 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
+body #syllabus .levels83 button {min-width:0;padding:12px 2px;font-size:clamp(12px,3.2vw,16px);font-weight:700;line-height:1.35;color:var(--ui-text);background:var(--ui-panel);border:1px solid var(--ui-line)}
+#syllabus .levels83 small {display:block;font-size:12px;color:var(--ui-muted);margin-top:3px}
+body #syllabus .levels83 button[aria-pressed=true] {color:var(--ui-accent);border-color:var(--ui-accent);background:var(--control78);box-shadow:inset 0 -2px var(--ui-accent)}
+#syllabus .levelNote83 {font-size:15px;color:var(--ui-muted);line-height:1.48;margin:16px 2px}
+#syllabus .topics83 details {background:var(--ui-panel);margin-bottom:9px;padding:0 16px;border-radius:10px}
+#syllabus .topics83 summary {position:relative;padding-right:60px}
+#syllabus .topics83 summary small {position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--ui-accent)}
+#syllabus .topics83 button.lesson {min-height:88px;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px}
+#syllabus .topics83 button.lesson span {font-size:13px}
+body #syllabus .exam83 {margin-top:10px;padding-inline:18px;min-height:46px;width:100%}
+body #syllabus .exam83+small {display:block;text-align:center;color:var(--ui-muted);margin:6px auto 0}
+#syllabus>article button {max-width:350px;white-space:normal}
+@media(max-width:720px){
+  #syllabus>article button {max-width:none}
+  #syllabus .topics83 details {padding-inline:12px}
+  body main #syllabus .topics83 button.lesson {min-height:74px;padding:9px 12px}
 }

@@ -9,6 +9,15 @@ with sync_playwright() as p:
  errors=[]
  a.on("pageerror",lambda e:errors.append(str(e)))
  member_open(a,'http://127.0.0.1:8105/')
+ def compact():
+    assert not a.locator('#tools62 [data-group="Events"]').count()
+    assert a.locator('#tools62 [data-group="Learn"] button').all_text_contents()==['My coach','Learn','Study library']
+    assert a.locator('#tools62 [data-group="Games & review"] button').all_text_contents()==['Live Games','Game review','Analysis board','Daily reviews']
+    assert a.locator('#tools62 [data-group="Play"] button').all_text_contents()==['Play online','Practice arena']
+    assert a.locator('#tools62 [data-group="Puzzles"] button').all_text_contents()==['Puzzles','Your Daily Three','Puzzle Rush','Puzzle lab','Capture Drill']
+    for term in ['Royal Sprint','Chess DNA','Second chance','community boss','My year']:
+        a.fill('#tools62 input',term)
+        expect(a.locator('#nav button:visible')).to_have_count(0)
  for width in (390,1280,320,768):
   a.set_viewport_size(dict(width=width,height=844))
   a.wait_for_timeout(300)
@@ -17,6 +26,7 @@ with sync_playwright() as p:
   if width<721:
    a.click('[data-destination=more]')
    if os.getenv("SHOTS"):a.screenshot(path=f'../scratch/menu{width}.jpg')
+   compact()
    a.fill('#tools62 input','rush')
    expect(a.locator('#nav button:visible')).to_have_count(1)
    a.click('#nav [data-page=rush]')
@@ -28,6 +38,7 @@ with sync_playwright() as p:
   else:
    a.click('[data-icon=search]')
    expect(a.locator('#tools62 input')).to_be_focused()
+   compact()
    a.fill('#tools62 input','rush')
    a.click('#nav [data-page=rush]')
    expect(a.locator('#rush')).to_be_visible()
@@ -37,8 +48,8 @@ with sync_playwright() as p:
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
  pages=a.locator('#nav [data-page]:not([data-page=home])').evaluate_all('items=>items.map(item=>item.dataset.page)')
- assert len(pages)==len(set(pages))==42
- assert not set(pages).intersection({"streams","adventure","rivalry","realm","groups66"})
+ assert len(pages)==len(set(pages))==28
+ assert not set(pages).intersection({"sprint","variants","ghost","rescueGame","course","road","creator","vision","year","chessDNA","retryGames","showmatch","championship","teamBoss","streams","adventure","rivalry","realm","groups66"})
  assert 'hall' not in pages and not a.locator('#hall,[data-page=hall]').count()
  for target in pages:
   a.click('[data-destination=more]')

@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-import { add, button, controls, paint, sideName } from "./ui68.js?v=82";
+import { add, button, controls, paint, sideName } from "./ui68.js?v=83";
 import { record } from "./training.js?v=80";
 
 const cell = i => "abcdefgh"[i % 8]+(8-(i>>3));
@@ -235,30 +235,8 @@ function variants(root){
   reset();
   cleanup=()=>clearTimeout(timer);
 }
-function year(root){
-  const year=new Date().getFullYear();
-  let data={};
-  try {data=JSON.parse(localStorage.getItem("gm-study"))||{};} catch {}
-  const days=Object.entries(data.days||{}).filter(([date])=>date.startsWith(year+"-"));
-  const wins=Object.entries(data.wins||{}).filter(([,date])=>String(date).startsWith(year+"-"));
-  const lessons=wins.filter(([id])=>/^unit\d+$/.test(id));
-  const openings=wins.filter(([id])=>id.startsWith("opening-")||id.startsWith("line-"));
-  const panel=add(root,"div","","panel");
-  add(panel,"h2",year+" · Your Year in Chess");
-  add(panel,"p","First-time mastery recorded in your Academy training profile.");
-  const grid=add(panel,"div","","stats");
-  for(const [name,value] of [["Active days",days.length],["Exercises",wins.length],["Lessons",lessons.length],["Opening lines",openings.length]]){
-    const box=add(grid,"div","","stat");
-    add(box,"strong",value);add(box,"span",name);
-  }
-  const peak=days.sort((a,b)=>b[1]-a[1])[0];
-  if(peak)add(panel,"p","Best practice day · "+peak[0]+" · "+peak[1]+" new exercises");
-  else add(panel,"p","Solve an exercise without hints to start your record.");
-  const bar=controls(panel);
-  button(bar,"Lessons",()=>page("paths"),true);button(bar,"Training record",()=>page("progress"));
-}
 export function show(id) {
   const root=document.getElementById(id);
   root.replaceChildren();
-  ({vision,captures,variants,year})[id](root);
+  ({vision,captures,variants})[id](root);
 }

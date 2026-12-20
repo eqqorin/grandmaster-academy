@@ -1,15 +1,14 @@
 (() => {
   const nav = document.getElementById("nav");
   const groups = [
-    ["Play", ["online","arena","variants","ghost","rescueGame"]],
-    ["Puzzles", ["tactics","dailyThree","rush","sprint","lab","captures"]],
-    ["Learn", ["study","paths","course","coach","road","creator","vision"]],
-    ["Games & review", ["watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
+    ["Play", ["online","arena"]],
+    ["Puzzles", ["tactics","dailyThree","rush","lab","captures"]],
+    ["Learn", ["coach","paths","study"]],
+    ["Games & review", ["watch","gameReview","analysisBoard","review"]],
     ["Community", ["players","circle"]],
     ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
-    ["Events", ["showmatch","championship","teamBoss"]],
     ["Openings", ["library","train"]],
-    ["Account & help", ["account","progress","year","activity66","settings","support"]],
+    ["Account & help", ["account","progress","activity66","settings","support"]],
   ];
   const rush = document.createElement("button");
   rush.dataset.page = "rush";
@@ -194,12 +193,11 @@
     endings:"M5 3h14v4l-3 3v6l3 3v2H5v-2l3-3v-6L5 7zM8 10h8M8 16h8",
     circle:"M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 4q4 0 4 5",
     study:"M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
-    retryGames:"M3 10a9 9 0 1 1 1 7M3 4v6h6M12 8v5l3 2",
     gameReview:"M3 4v16h18M6 15l4-5 4 2 6-8",
     support:"M5 18H3V4h18v14H10l-5 4zM8 9h8M8 13h4",
     settings:"M2 6h7m4 0h9M9 3v6M2 17h12m4 0h4M15 14v6"
   };
-  const groupIcons=["endings","study","study","gameReview","circle","explorer","endings","study","settings"];
+  const groupIcons=["endings","study","study","gameReview","circle","explorer","study","settings"];
   const ns="http://www.w3.org/2000/svg";
   for(const button of buttons){
     const id=button.dataset.page;
@@ -303,7 +301,6 @@
     play: "M5 21h14l-1-3H6l4-4 2-5-5 4-3-3 5-6V2l4 2q6 2 5 14M10 7h.1",
     puzzle: "M12 2 21 12 12 22 3 12zM12 8l3 4-3 4-3-4z",
     learn: "M12 6q-5-3-10-2v14q5-1 10 2 5-3 10-2V4q-5-1-10 2v14",
-    year: "M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 7h8m-8 4h4",
     train: "M3 8v8M6 5v14m12-14v14m3-11v8M6 12h12",
     watch: "M3 5h18v13H3zM10 9l5 3-5 3zm-2 12h8",
     community: "M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 4q4 0 4 5",
@@ -315,7 +312,6 @@
   function railButton(label, icon, action) {
     const b = element("button", "railItem77");
     b.type = "button";
-    if (icon === "year") b.title = label;
     if (icon) {
       const svg = document.createElementNS(ns, "svg");
       svg.setAttribute("viewBox", "0 0 24 24");
@@ -345,7 +341,6 @@
     ["Puzzles", "puzzle", "tactics"],
     ["Learn", "learn", "paths"],
     ["Live Games", "watch", "watch"],
-    ["My year", "year", "year"],
   ];
   for (const [label, icon, id] of routes) {
     const btn = railButton(label, icon, () => page(id));
@@ -384,7 +379,7 @@
     const route = ({
       variants:"online",vision:"paths",captures:"tactics",
       arena:"online", ghost:"online", rescueGame:"online",
-      lab:"tactics", rush:"tactics", sprint:"tactics", coach:"paths", library:"paths",
+      lab:"tactics", rush:"tactics", coach:"paths", library:"paths",
       course:"paths", study:"paths", circle:"players", career:"players",
     })[id] || id;
     for (const b of rail.querySelectorAll("[data-route]")) {

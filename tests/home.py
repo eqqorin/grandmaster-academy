@@ -49,7 +49,8 @@ with sync_playwright() as pw:
             assert a.evaluate("document.querySelector('.academy-install-bar').scrollWidth<=innerWidth")
         assert a.evaluate("!document.querySelector('#home .training62,#home .lesson62,#navChoice')")
     print('PASS ten screen sizes, five legal board previews, desktop and mobile play layout')
-    for key,id in [('play','online'),('puzzle','tactics'),('learn','paths'),('year','year'),
+    assert not a.locator('#year,[data-icon=year],[data-page=year]').count()
+    for key,id in [('play','online'),('puzzle','tactics'),('learn','paths'),
                    ('watch','watch'),('community','circle'),('help','support'),('settings','settings')]:
         a.click('[data-icon='+key+']')
         expect(a.locator('#'+id)).to_be_visible()

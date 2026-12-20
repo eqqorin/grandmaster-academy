@@ -1,7 +1,7 @@
 // Only accept public, non-mutating destinations. Account callbacks and invites take precedence.
 const routes = new Set([
-  "showmatch","championship","teamBoss","rescueGame","chessDNA","ghost","road","creator","coach",
-  "dailyThree", "watch", "year", "vision", "captures", "variants",
+  "rescueGame","chessDNA","ghost","road","creator","coach",
+  "dailyThree", "watch", "vision", "captures", "variants",
   "rush",
   "analysisBoard",
   "gameReview",
@@ -19,7 +19,6 @@ const routes = new Set([
   "support",
   "paths",
   "tactics",
-  "sprint",
 ]);
 const params = new URLSearchParams(location.search);
 const destination = params.get("go");
