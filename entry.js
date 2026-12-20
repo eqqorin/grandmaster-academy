@@ -4,6 +4,7 @@ const routes = new Set([
   "dailyThree",
   "rush",
   "analysisBoard",
+  "gameReview",
   "retryGames",
   "explorer",
   "chessClock",
