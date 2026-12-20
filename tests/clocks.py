@@ -7,9 +7,11 @@ def call(obj):
     db.stdin.write(json.dumps(obj)+'\n')
     db.stdin.flush()
     return json.loads(db.stdout.readline())
+requests=[]
 def route(r):
     if not r.request.url.split('?')[0].endswith('academy-public'):return r.abort()
-    result=call(r.request.post_data_json)
+    requests.append(r.request.post_data_json)
+    result=call(requests[-1])
     r.fulfill(json=result,status=400 if 'error' in result else 200,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
 try:
  with sync_playwright() as p:
@@ -23,6 +25,21 @@ try:
     Object.defineProperty(navigator,"share",{value:async data=>{window.shared=data}});
     sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"local",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
     a.goto('http://127.0.0.1:8105/')
+    expect(a.locator('#user78')).to_have_text("One")
+    assert not any(r['op'] in ('queue','friend') for r in requests)
+    for seconds,action,op in [(300,'#start78','queue'),(600,'#friend78','friend')]:
+        a.click('[data-seconds="'+str(seconds)+'"]')
+        a.click(action)
+        expect(a.locator('#gameActions button:text-is("Cancel")')).to_be_visible()
+        queued=[r for r in requests if r['op']==op]
+        assert len(queued)==1 and queued[0]['seconds']==seconds and not queued[0].get('rated')
+        if op=='friend': expect(a.locator('#shareUrl')).to_be_visible()
+        a.click('#gameActions button:text-is("Cancel")')
+        expect(a.locator('#gameStatus')).to_contain_text('Cancelled')
+        a.click('#gameActions button:text-is("Back to lobby")')
+        expect(a.locator('#netState')).to_contain_text('Ready')
+        a.click('[data-destination=home]')
+    print("PASS profile, explicit 5 minute search and private 10 minute link")
     a.click('[data-destination=online]')
     expect(a.locator('#rated')).to_be_enabled()
     a.click('#pace')

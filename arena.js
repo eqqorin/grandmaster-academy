@@ -336,6 +336,18 @@ try {
     el("aboard").querySelectorAll(".coachSquare").forEach(b => b.classList.remove("coachSquare"));
     drawCoach(window.academyOutcome(g));
   };
+  el("bots78").onclick = () => {
+    if (window.inMatch) return;
+    page("arena");
+    if (!g.isGameOver() && g.history().length) {
+      if (el("amode").value === "free" || coach.open) el("amode").focus();
+      return;
+    }
+    coach.open = false;
+    el("apos").value = "start";
+    el("amode").value = "boss-raider";
+    reset();
+  };
   el("learnPlay").onclick = () => {
     if (window.inMatch) return;
     coach.open = true;
@@ -402,6 +414,13 @@ try {
     const user = el("aside").value;
     if (outcome) {
       g.setHeader("Result", outcome.result);
+      if (!announced && last && !window.inMatch) {
+        const opponent = boss() ? bosses[boss()][0] : el("amode").selectedOptions[0].textContent;
+        window.dispatchEvent(new CustomEvent("practiceFinished", { detail: {
+          fen: g.fen(), pgn: g.pgn(), side: user, stamp: Date.now(), result: outcome.result,
+          name: el("amode").value === "free" ? "Practice" : "vs " + opponent,
+        }}));
+      }
       window.academyResult({
         position: g, board: el("aboard"), ...outcome,
         side: el("amode").value === "free" ? null : user,

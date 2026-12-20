@@ -16,7 +16,7 @@ window.academyOutcome = (position) => {
 
 window.academyResult = ({
   position, board, side, result, reason, announce, replay, review,
-  alternate, extra = "", rematch = false,
+  alternate, extra = "", rematch = false, reviewNotice = "No moves to review.",
 }) => {
   const winner = result === "1-0" ? "w" : result === "0-1" ? "b" : null;
   if (!winner && result !== "1/2-1/2") return;
@@ -62,7 +62,7 @@ window.academyResult = ({
     "Fifty moves": "Each side played 50 moves without a pawn move or capture.",
   }[reason];
   if (tip) add("p", tip).className = "resultTip";
-  if (!review) add("p", "No moves to review.").className = "resultTip";
+  if (!review && reviewNotice) add("p", reviewNotice).className = "resultTip";
   function action(label, run, style) {
     const b = add("button", label);
     b.type = "button";

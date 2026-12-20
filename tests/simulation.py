@@ -24,6 +24,7 @@ with sync_playwright() as p:
     a.on("pageerror", lambda e: errors.append(str(e)))
     a.goto(f"http://127.0.0.1:{server.server_port}/")
     a.click("[data-destination=more]")
+    a.click('#nav details:has([data-page="arena"]) summary')
     a.click('#nav [data-page="arena"]')
     a.click("#startSim")
 

@@ -144,11 +144,20 @@ function stats() {
   }
   return Object.entries(data).sort((a, b) => b[1].miss - a[1].miss);
 }
+function fold(parent,label,open=false) {
+  const group = node("details","");
+  group.className = "fold78";
+  group.append(node("summary",label));
+  group.open = open;
+  parent.append(group);
+  return group;
+}
 function progress() {
   let streak = 0;
   const start = state.days[day()] ? 0 : 1;
   while (state.days[day(start + streak)]) streak++;
   const box = el("metrics");
+  const expanded = new Set([...box.querySelectorAll("details[open]")].map(b=>b.firstChild.textContent));
   const career = node("article", "");
   career.className = "panel";
   const level = 1 + Math.floor(xp() / 100);
@@ -309,16 +318,24 @@ function progress() {
   }
   const missing=pool.filter(r=>state.tries[r[0]]?.errors&&!state.wins[r[0]]);
   profile.append(node("p",Object.keys(state.days).length+" training days · "+(100-xp()%100)+" XP to your next level"),
-    node("button",missing.length?"Recover a missed puzzle · "+missing.length+" left":"Challenge the weekly guardian",()=>{if(!missing.length)return page("paths");exam=[];chapter=-1;item=missing[0];restart();page("lab")}));
-  box.prepend(profile,quests,vault);
-  box.append(
+    node("button",missing.length?"Recover a missed puzzle · "+missing.length+" left":"Challenge the weekly guardian",()=>{if(!missing.length){learningTab(true);return page("paths");}exam=[];chapter=-1;item=missing[0];restart();page("lab")}));
+  const milestones = [...box.children].filter(element=>!element.matches("article"));
+  box.replaceChildren(quests);
+  for (const [label, cards] of [
+    ["Practice and mistakes",[resurrection,mastery,bosses]],
+    ["Training strengths",[dna]],
+    ["Achievements and rewards",[hall,vault]],
+    ["Career and milestones",[profile,career,...milestones]]
+  ]) fold(box,label,expanded.has(label)).append(...cards);
+  const log = fold(box,"Training history",expanded.has("Training history"));
+  log.append(
     node("button", "Choose appearance", () => page("settings")),
     node("h3", "Training history · new clean solves"),
   );
   for (let i = 0; i < 7; i++)
-    box.append(node("p", day(i) + "  ·  " + (state.days[day(i)] || 0)));
+    log.append(node("p", day(i) + "  ·  " + (state.days[day(i)] || 0)));
   for (const [k, s] of stats())
-    box.append(
+    log.append(
       node(
         "p",
         title(k) +
@@ -388,7 +405,7 @@ function campaign() {
   root.append(node("h2","The Road to Mastery"),node("p","Complete lessons and defeat guardians to advance through seven kingdoms. Clean solves under 30 seconds earn +5 XP. Replays can earn mastery."));
   const rule = el("timeRule").cloneNode(true);
   rule.removeAttribute("id");
-  root.append(rule);
+  fold(root,"Scoring rules").append(rule);
   const eventWeek=weekStart(), trialRows=weeklyTrial();
   const pending=trialRows.filter(r=>!state.questClaims?.[weekStart()+":guard:"+r[0]]);
   const guard=node("article","");guard.className="guardian panel";
@@ -423,10 +440,19 @@ function campaign() {
     if(!ready)card.append(node("p","Puzzle trials loading or unavailable."));
     if(!unlocked)card.append(node("p","Unlock by conquering "+kingdoms[i-1][0]+"."));
     else if(!complete && ready)card.append(node("p",lessonDone!==lessons.length?"Next: finish the remaining lessons.":remaining.length?"Next: complete the mastery trial.":"Next: defeat "+boss+"."));
-    root.append(card);
+    if (unlocked && !complete) root.append(card);
+    else fold(root,name + (complete?" · Completed":" · Locked")).append(card);
     unlocked=unlocked&&complete;
   });
 }
+function learningTab(campaign) {
+  el("syllabus").hidden=campaign;
+  el("journey78").hidden=!campaign;
+  el("courses78").setAttribute("aria-pressed",String(!campaign));
+  el("campaign78").setAttribute("aria-pressed",String(campaign));
+}
+el("courses78").onclick=()=>learningTab(false);
+el("campaign78").onclick=()=>learningTab(true);
 function syllabus() {
   campaign();
   const b = el("syllabus");
@@ -435,7 +461,7 @@ function syllabus() {
   const nextUnit = courses.findIndex((_, i) => !state.wins["unit" + i]);
   const overview = node("article", "");
   overview.className = "panel";
-  overview.append(node("h3", "Your learning journey"), node("p", completed + " of " + courses.length + " lessons mastered"));
+  overview.append(node("h2", "Lessons"), node("p", completed + " of " + courses.length + " lessons mastered"));
   const meter = document.createElement("progress");
   meter.max = Math.max(1, courses.length);
   meter.value = completed;
@@ -482,13 +508,8 @@ function syllabus() {
         .slice(0, 3),
     );
     const remaining = exams.filter((r) => !state.wins[r[0]]);
-    b.append(
-      node(
-        "h3",
-        tier + " · " + count + " / " + list.children.length + " lessons",
-      ),
-      list,
-    );
+    const group = fold(b, tier+" · "+count+" / "+list.children.length, courses[nextUnit]?.[0] === tier);
+    group.append(list);
     if (exams.length) {
       const locked = count !== list.children.length;
       const start = node(
@@ -507,9 +528,9 @@ function syllabus() {
         },
       );
       start.disabled = locked;
-      b.append(start);
+      group.append(start);
       if (!locked && !remaining.length)
-        b.append(node("p", "✓ " + tier + " course mastered"));
+        group.append(node("p", "✓ " + tier + " course mastered"));
     }
   }
 }
@@ -833,3 +854,31 @@ puzzles()
       (el("outcome").textContent =
         "Puzzle file unavailable. Courses remain accessible."),
   );
+
+// Home opens exactly the position pictured, without starting a timed event.
+export function nextLesson() {
+  const index = courses.findIndex((_, i) => !state.wins["unit" + i]);
+  const [, name, , fen] = courses[Math.max(0, index)];
+  return {name, fen: fen || new Chess().fen(), done:index < 0,
+    open: () => { if (!window.inMatch) unit(Math.max(0, index)); }};
+}
+export function homePuzzle() {
+  const won = pool.filter(row => state.wins[row[0]]).length;
+  let chosen = null, distance = Infinity;
+  for (const row of pool) {
+    if (won < pool.length && state.wins[row[0]]) continue;
+    const cost = Math.abs(row[3] - state.rating);
+    if (cost < distance) { chosen = row; distance = cost; }
+  }
+  if (!chosen) return null;
+  return {fen:chosen[1], won, total:pool.length, open() {
+    if (window.inMatch) return;
+    exam = [];
+    chapter = -1;
+    item = chosen;
+    el("motif").value = "";
+    el("labDifficulty").value = "";
+    restart();
+    page("lab");
+  }};
+}
