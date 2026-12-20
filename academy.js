@@ -528,6 +528,7 @@ function unit(i, campaignLesson = null) {
   restart(campaignLesson);
   page("lab");
 }
+const recentMix = [];
 function next(review = false) {
   exam = [];
   const candidates = pool.filter(([id, , , , t]) =>
@@ -556,9 +557,23 @@ function next(review = false) {
       (record?.errors && !state.wins[id] ? 120 : 0) -
       (review ? 0 : weak);
   };
+  const mixed = !review && !el("motif").value;
   candidates.sort((a, b) => cost(a) - cost(b));
+  let chosen = candidates[0];
+  if (mixed) {
+    const fresh = candidates.filter(r => !state.wins[r[0]] && r[0] !== item?.[0]);
+    const available = fresh.length ? fresh : candidates.filter(r => r[0] !== item?.[0]);
+    const bestByTheme = new Map();
+    for (const r of available) if (!bestByTheme.has(r[4])) bestByTheme.set(r[4], r);
+    const options = [...bestByTheme.values()];
+    const varied = options.filter(r => !recentMix.includes(r[4]) && r[4] !== item?.[4]);
+    const different = options.filter(r => r[4] !== item?.[4]);
+    chosen = varied[0] || different[0] || options[0] || chosen;
+    recentMix.push(chosen[4]);
+    if (recentMix.length > 4) recentMix.shift();
+  }
   chapter = -1;
-  item = candidates[0];
+  item = chosen;
   restart();
 }
 function restart(challenge = null) {
