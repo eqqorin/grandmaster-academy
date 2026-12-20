@@ -128,7 +128,7 @@ with sync_playwright() as p:
     a.tap("#drawer71")
     expect(a.locator("#tools62")).to_be_visible()
     assert a.evaluate("getComputedStyle(nav).gridTemplateColumns.split(' ').length===1")
-    expect(a.locator('#nav details:not([open])')).to_have_count(9)
+    expect(a.locator('#nav details:not([open])')).to_have_count(8)
     photo("Menu")
     a.touchscreen.tap(435,450)
     expect(a.locator("#tools62")).to_be_hidden()

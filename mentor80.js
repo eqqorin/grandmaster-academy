@@ -1,5 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
-import {homePuzzle,nextLesson} from "./academy.js?v=80";
+import {homePuzzle,nextLesson} from "./academy.js?v=83";
 import {puzzles} from "./library-data.js?v=76";
 import {renderBoard} from "./gallery.js?v=81";
 import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=80";

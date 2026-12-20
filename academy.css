@@ -1108,7 +1108,6 @@ body #exit67 {color:var(--ui-accent)!important;font-size:15px;background:none!im
 .posters67 p {overflow-wrap:anywhere}
 
 /* Community matches and practice paths */
-body #banner68:not([hidden]){width:100%;display:block;margin-top:12px;background:var(--ui-panel)!important;border:1px solid var(--ui-line);color:var(--ui-accent)!important;font-size:15px;text-align:left;min-height:48px;font-weight:650}
 .hub68{max-width:1060px;margin:auto;scroll-margin:12px;overflow-wrap:anywhere}
 .hub68 h2{font-size:24px;line-height:1.2;letter-spacing:-.025em}
 .hub68 .body68{display:grid;gap:12px;align-items:start}
@@ -1508,3 +1507,33 @@ body #studyChooser #moreStudies71{width:100%}
   #arena .arenaSetup select {padding:8px;font-size:16px}
   #mateResult {padding:20px 14px 12px}
 }
+
+/* Resolved tactics. Always keep the entire tile available to tap or drag. */
+:is(#liveBoard,#aboard) .sq>.spark83,#mateResult .finish83 b{
+  display:inline-grid;place-items:center;
+  border-radius:50%;color:#fff!important;background:#007e70;
+  box-shadow:0 0 0 1.5px #bffff1,0 2px 5px #080e1880;
+  font:900 14px/1 system-ui,sans-serif!important;letter-spacing:-.04em;
+  text-shadow:none!important;pointer-events:none;user-select:none
+}
+:is(#liveBoard,#aboard) .sq>.spark83{
+  position:absolute;z-index:5;right:4%;top:4%;width:36%;height:36%;
+  min-width:16px;min-height:16px;max-width:27px;max-height:27px;
+  font-size:clamp(11px,2.65vw,16px)!important;transform:rotate(9deg)
+}
+#gameReview [data-grade=Brilliant]{--mark:#5ae2cf;--signal:#007e70}
+body[data-ui=light] #gameReview [data-grade=Brilliant]{--mark:#006556}
+#mateResult .seal83{
+  display:grid;place-items:center;margin:0 auto 14px;width:64px;height:64px;
+  background:radial-gradient(ellipse at top,#6d573b,#2b2330);
+  border:1px solid #eac582ad;border-radius:50%;color:#eac582;font:700 32px Georgia,serif
+}
+#mateResult[data-outcome=loss] .seal83 {background:radial-gradient(ellipse at top,#684651,#332935);border-color:#c6828b}
+#mateResult[data-outcome=loss] .seal83 svg {transform:rotate(60deg)}
+#mateResult .seal83 svg{height:46px;width:46px}
+#mateResult .finish83 {display:flex;justify-content:center;gap:10px;align-items:center;font-size:14px;line-height:1.35;font-weight:650;margin:14px 0 20px}
+#mateResult .finish83 b {width:23px;height:23px;flex-shrink:0}
+#mateResult button.primary{background:#edca85!important;color:#251b15!important;border-color:transparent!important}
+#mateResult .reviewAction {color:var(--ui-text)!important;background:var(--control78)!important;border:1px solid var(--ui-line)!important}
+#mateResult small {color:var(--ui-muted)}
+@media(max-height:600px){#mateResult .seal83{display:none}}

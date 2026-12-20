@@ -14,7 +14,7 @@ with sync_playwright() as p:
  member_open(a,'http://127.0.0.1:8105/')
  for width in [390,1280,768,320]:
   a.set_viewport_size(dict(width=width,height=844))
-  for k in ['home','paths','sprint','progress','watch','players','arena','online','account','lab','gameReview','library','settings','coach','review','tactics','train','book','catalog','course']:
+  for k in ['home','paths','progress','watch','players','arena','online','account','lab','gameReview','library','settings','coach','review','tactics','train','book','catalog','course']:
    a.evaluate("k=>page(k)",k)
    if k in ('home','paths','progress') and width in [390,1280]:
     a.wait_for_timeout(500)

@@ -11,7 +11,10 @@ def route(who):
  def handle(r):
     if not r.request.url.split('?')[0].endswith('academy-public'):return r.abort()
     data=r.request.post_data_json
-    if data['op'] not in ['events','exhibition']:return r.abort()
+    if data['op']=='exhibition' or (data['op']=='events' and data.get('task') in ('season','boss')):
+        errors.append('retired event request')
+        return r.abort()
+    if data['op']!='events':return r.abort()
     reply=call(who,data)
     r.fulfill(json=reply,status=400 if 'error' in reply else 200,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
  return handle
@@ -40,28 +43,11 @@ try:
         if os.getenv('SHOTS'):
             a.evaluate('window.scrollTo(0,0)');a.wait_for_timeout(150);a.screenshot(path='/tmp/GMA-'+name+'.png')
     owner=seat(0);one=seat(1);guest=seat(4)
-    visit(owner,'showmatch');owner.click('button:text-is("Start exhibition")')
-    expect(owner.locator('#showmatch')).to_contain_text("Academy vote")
-    visit(one,'showmatch');expect(one.locator('#showmatchBoard button')).to_have_count(64)
-    widths(one);move(one,'showmatch','e2e4')
-    shot(one,'Vote')
-    one.click('button:text-is("Confirm vote")')
-    expect(one.locator('#showmatch')).to_contain_text('Your vote')
-    one.click('button:text-is("Share match")')
-    member_open(guest,one.evaluate('shared.url'))
-    expect(guest.locator('#showmatch')).to_contain_text('Sign in with a verified email')
-    expect(guest.locator('#showmatch')).not_to_contain_text('e4')
-    call(0,{'op':'test-time'});owner.click('button:text-is("Refresh game")')
-    expect(owner.locator('#showmatch')).to_contain_text('Academy played e4')
-    move(owner,'showmatch','e7e5')
-    owner.fill('#showmatch textarea','Challenging the center.')
-    owner.click('button:text-is("Play move")')
-    expect(owner.locator('#showmatch')).to_contain_text('Challenging the center.')
-    member_reload(guest)
-    expect(guest.locator('#showmatch')).to_contain_text('Challenging the center.')
-    guest.click('#showmatch button:text-is("Back")')
-    expect(guest.locator('#showmatch')).to_contain_text('Academy played e4')
-    print('PASS hidden ballots, shared archive link, voting and owner reply with commentary',flush=True)
+    for url in ['?go=showmatch','?go=championship','?go=teamBoss','?exhibition=12345678-1234-1234-1234-123456789012']:
+        member_open(guest,base+url)
+        expect(guest.locator('#home')).to_be_visible()
+        assert not guest.locator('#showmatch,#teamBoss,#championship,#banner68,[data-go="showmatch"]').count()
+    print("PASS retired event links fall back to Home without event requests")
     visit(one,'creator');one.click('#creator summary:text-is("Create a free lesson")')
     one.fill('[aria-label="Lesson title"]','The Italian Game')
     one.fill('[aria-label="PGN main line"]','1. e4 e5 2. Nf3 Nc6 3. Bc4')
@@ -103,7 +89,9 @@ try:
     expect(guest.locator('#rescueGame')).to_contain_text('Survive six moves')
     move(guest,'rescueGame','e2e4')
     expect(guest.locator('#rescueGame')).to_contain_text('Stockfish ·')
-    visit(one,'chessDNA');expect(one.locator('#chessDNA')).to_contain_text('2 moves')
+    visit(one,'ghost')
+    one.click('#ghost button:text-is("See Chess DNA")')
+    expect(one.locator('#chessDNA')).to_contain_text('2 moves')
     one.click('button:text-is("Face my ghost")');one.click('button:text-is("Play my ghost")')
     expect(one.locator('#ghost .line68')).to_contain_text('f3')
     move(one,'ghost','e7e5');expect(one.locator('#ghost .line68')).to_contain_text('g4')
@@ -113,8 +101,8 @@ try:
     one.click('#mateResult button:text-is("View board")')
     assert not one.locator('#adventure,#rivalry').count()
     print('PASS rescue link, local engine, DNA and ghost replay',flush=True)
-    for key,phrase in [('championship','Championship standings'),('teamBoss','contributors'),('road','rated games'),('chessDNA','move'),('ghost','simulation'),('rescueGame','position')]:
+    for key,phrase in [('road','rated games'),('chessDNA','move'),('ghost','simulation'),('rescueGame','position')]:
         visit(one,key);expect(one.locator('#'+key)).to_contain_text(phrase);widths(one)
     assert not errors,errors
-    print('PASS remaining event and practice screens at mobile and desktop sizes')
+    print('PASS remaining practice screens at mobile and desktop sizes')
 finally:db.terminate()

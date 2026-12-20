@@ -2,9 +2,9 @@ import {historyRow,showMyFlag} from "./history80.js?v=81";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=80";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=81";
-import { quickStart, request, prepareSearch } from "./online.js?v=82";
+import { quickStart, request, prepareSearch } from "./online.js?v=83";
 import { formatClock, pool } from "./clocks.js?v=79";
-import { homePuzzle, nextLesson } from "./academy.js?v=80";
+import { homePuzzle, nextLesson } from "./academy.js?v=83";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
@@ -312,11 +312,11 @@ document.addEventListener("visibilitychange",()=>{ if (!document.hidden) reloadH
 window.addEventListener("pageshow",()=>reloadHome());
 window.addEventListener("academyReady",()=>reloadHome());
 setInterval(()=>{if (homeVisible() && !document.hidden) training();},60000);
-for (const view of ["vision","captures","variants","year"]) {
+for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=82");
+      const {show} = await import("./games78.js?v=83");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

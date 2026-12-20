@@ -367,7 +367,7 @@ try {
       el("engineinfo").hidden =
       el("enginebar").hidden =
         sim();
-    const last = g.history({ verbose: true }).at(-1);
+    const played = g.history({ verbose: true }), last = played.at(-1);
     let targets = sel ? g.moves({ square: sel, verbose: true }) : [];
     el("aboard").replaceChildren();
     el("aboard").dataset.orientation = String(flip);
@@ -409,6 +409,7 @@ try {
       b.setAttribute("aria-label", squareLabel(s, p));
       el("aboard").append(b);
     }
+    window.academyMark(el("aboard"),last,window.academyBrilliance(played));
     const outcome = window.academyOutcome(g);
     pre.waiting(bot() && !outcome);
     const user = el("aside").value;
@@ -447,9 +448,8 @@ try {
     el("startSim").disabled = !!outcome;
     el("arenaMoves").hidden = !last;
     el("aundo").disabled = !last;
-    el("ahistory").textContent = g
-      .history()
-      .map((m, i) => (i % 2 === 0 ? Math.floor(i / 2) + 1 + ". " : "") + m)
+    el("ahistory").textContent = played
+      .map((m, i) => (i % 2 === 0 ? Math.floor(i / 2) + 1 + ". " : "") + m.san + (window.academyBrilliance(played,i)?"!!":""))
       .join(" ");
     el("ahistory").scrollTop = el("ahistory").scrollHeight;
     el("apromo").replaceChildren();
