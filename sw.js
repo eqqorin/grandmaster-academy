@@ -1,9 +1,9 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "49";
+const cacheName = prefix + "50";
 const files = [
   "realms.js?v=44", "gallery.js?v=46", "players.js?v=46", "campaign-clock.js", "sprint.js?v=46",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "index.html", "LICENSES.md",
+  "index.html", "LICENSES.md", "sound.js?v=50",
   "academy.css?v=visual47",
   "app.webmanifest", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
