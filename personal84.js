@@ -1,7 +1,7 @@
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
-import {guide84,startPlan84} from "./academy.js?v=84";
+import {guide84,startPlan84} from "./academy.js?v=85";
 import {puzzles} from "./library-data.js?v=76";
-import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=84";
+import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=85";
 
 const goals=["All-around play","Tactics","King safety","Endgames","Openings"];
 const prefs={layout:"auto",goal:"0",eco:false,assist:false,blind:false,depth:"8",pv:"1"};
@@ -36,11 +36,17 @@ function focus(view){
   else b.dataset.focus84=view;
   el("exit84").hidden=!!old;
   const board=el(old==="arena"||view==="arena"?"aboard":"liveBoard");
+  if(!old&&document.fullscreenEnabled && !document.fullscreenElement){
+    document.documentElement.requestFullscreen?.().catch(()=>{});
+  }else if(old&&document.fullscreenElement===document.documentElement){
+    document.exitFullscreen().catch(()=>{});
+  }
   if(!old)el("exit84").focus({preventScroll:true});
   else if(active(old))board.querySelector("button")?.focus({preventScroll:true});
 }
 const leave=()=>{if(document.body.dataset.focus84)focus();};
 el("exit84").onclick=leave;
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)leave();});
 el("focusArena84").onclick=()=>focus("arena");
 el("focusOnline84").onclick=()=>focus("online");
 for(const event of ["result84","identityChanged","offline"])window.addEventListener(event,leave);
@@ -117,6 +123,8 @@ function tier(){
 function insight(){
   const counts=new Map();
   const games=week("played");
+  const focus=window.coachFocus85?.();
+  if(focus)return focus;
   for(const t of week("reviews").flatMap(x=>x.themes))counts.set(t,(counts.get(t)||0)+1);
   const [topic,n]=[...counts].sort((a,b)=>b[1]-a[1])[0]||[];
   if(topic)return [topic,n+" position"+(n===1?"":"s")+" to revisit from your reviews in the last seven days."];
@@ -183,7 +191,7 @@ home();
 
 const target={
   "Prevent checkmate":"mateIn1","Missed checkmate":"mateIn2","Knight fork":"fork",
-  "Protect your pieces":"pin","Promotion":"pawnEndgame","King safety":"mateIn1",
+  "Protect your pieces":"pin","Piece safety":"pin","Promotion":"pawnEndgame","King safety":"mateIn1",
   "Find the capture":"skewer","Find a forcing check":"mateIn2","Endgame technique":"rookEndgame",
   "Endgames":"pawnEndgame","Tactics":"fork","Openings":"discoveredAttack"
 };
@@ -225,7 +233,7 @@ function report(){
   add(r,"p",topic+" · "+why);
   add(r,"strong",lines.length?Math.round(100*recovered/lines.length)+"% wins against previous mistakes":"Your first retry will start your recovery record.");
   add(r,"p",recovered+" of "+lines.length+" saved mistakes solved without help on the first completed retry. Includes earlier weeks.");
-  add(r,"small","Review stats follow your selected color. Reports and training sessions stay on this device.");
+  add(r,"small","Review stats follow your selected color. Recent reviews and training sync with your account.");
   const rewards=add(r,"button","Profile rewards");
   rewards.onclick=()=>{page("account");el("custom82").open=true;el("custom82").scrollIntoView({block:"center"});};
 }
@@ -268,12 +276,12 @@ window.addEventListener("visit",({detail})=>{
   leave();
   if(detail==="coach")workout();
   if(detail==="rush" && !el("rushStart").onclick){
-    import("./rush.js?v=84").then(()=>{
+    import("./rush.js?v=85").then(()=>{
       el("rushStart").disabled=false;
     }).catch(()=>{el("rushStatus").textContent="Puzzle Rush unavailable. Reconnect and reopen this page.";});
   }
   if(detail==="home")home();
-  if(detail==="journal84")import("./journal84.js?v=84").then(m=>m.show()).catch(()=>{
+  if(detail==="journal84")import("./journal84.js?v=85").then(m=>m.show()).catch(()=>{
     el("journalStatus84").textContent="Game history unavailable. Reconnect and try again.";
   });
 });

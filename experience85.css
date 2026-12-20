@@ -1,0 +1,51 @@
+/* Keep analysis and training next to the current position. */
+#coachTurn85,#coach #plan84,#duel85 {padding:clamp(14px,2vw,22px);margin:12px 0;border-radius:15px}
+body #coach #coachTurn85,#duel85 {background:linear-gradient(125deg,color-mix(in srgb,var(--ui-accent) 9%,var(--ui-panel)),var(--ui-panel))!important;border:1px solid var(--ui-line)!important}
+#coachTurn85 small,#duel85,#coach #comparison85 th:first-child {color:var(--ui-accent)}
+#coach #coachTurn85 h3 {font:700 clamp(21px,2vw,30px)/1.17 Georgia,serif;margin:6px 0}
+#coachTurn85 p {max-width:67ch;margin:8px 0 15px}
+#coach :is(#progress85,#recoveries85),#searches85,#saved85 {margin:12px 0}
+#comparison85 table {border-collapse:collapse;width:100%;margin:10px 0;font-variant-numeric:tabular-nums;font-size:.96rem}
+#comparison85 th,#comparison85 td {text-align:right;padding:12px 4px;border-bottom:1px solid var(--ui-line)}
+#comparison85 th:first-child {text-align:left}
+#comparison85 .better85 {color:#7bd9ac}
+#comparison85 .lower85 {color:#f59685}
+body[data-ui=light] #comparison85 .better85 {color:#186038}
+body[data-ui=light] #comparison85 .lower85 {color:#9c2b19}
+#comparison85 small,#offer85,#wait85,#searchRange85 {display:block;color:var(--ui-muted);font-size:.89rem;margin-block:8px}
+#queue85,#people85,#record85,#saved85>div {display:grid;gap:7px;margin:10px 0}
+#queue85 button,#people85 button,#record85 button,#saved85 button {text-align:start;overflow-wrap:anywhere;min-height:43px}
+#people85 button {color:var(--ui-accent)}
+body #coachTurn85 .line84 button:first-child,body #turn85 button:nth-child(2) {background:var(--ui-action)!important;color:var(--ui-ink)!important}
+#consequence85,#turn85 {display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px 9px}
+#consequence85 {font-size:.92rem;color:var(--ui-muted)}
+#turn85 {border-top:1px solid var(--ui-line)}
+#turn85 button,#consequence85 button {min-height:40px;flex:1 0 auto;font-size:.89rem;padding:6px 10px}
+#turn85 p {flex-basis:100%;margin:0;font-size:.94rem}
+#meter70 {cursor:pointer;touch-action:manipulation}
+#meter70:focus-visible {outline:2px solid var(--ui-accent);outline-offset:1px}
+#arrow70 #threat85 {fill:#dc4139;stroke:#ffe9dd;stroke-width:1.5}
+.taken85 {font-size:1.22rem;letter-spacing:1px;line-height:1.15;min-width:0;overflow-wrap:anywhere;color:var(--ui-muted)}
+.taken85 b {margin-left:6px;vertical-align:middle;font:700 .88rem/1 system-ui;color:var(--ui-accent)}
+body.blind84 #arena .taken85,body[data-focus84] .taken85 {display:none!important}
+body #match output.warning85 {background:#523426!important;color:#ffce93!important;box-shadow:inset 0 0 0 1px #db9c5a}
+body #match output.warning85.low {color:#ffbdbb!important;background:#571e26!important}
+body #liveBoard,body #aboard {touch-action:none}
+#aboard .piece-custom,#liveBoard .piece-custom {transition:none!important}
+body #arena.challenge85 :is(#arenaEngine,#enginebar,#engineinfo,#startSim,#aundo,.arenaSetup,#learnPanel) {display:none!important}
+@media (max-width:700px){
+  body:not([data-focus84]) :is(#boardPanel,#arena .panel:has(#aboard)) {padding:6px!important;margin-inline:0!important}
+  body:not([data-focus84]) :is(#liveBoard,#aboard) {width:min(100%,95vw)!important;max-width:100%!important;margin-inline:auto;aspect-ratio:1}
+  #comparison85 :is(th,td){font-size:.83rem;padding:10px 3px}
+  #turn85 button,#consequence85 button {font-size:.82rem;padding-inline:6px}
+  #coachTurn85 .line84 button {flex:1 1 125px}
+  .taken85 {font-size:1.05rem}
+}
+#arrow70:has(#threat85) path:first-child {fill:#d7a448}
+body :is(#liveBoard,#aboard) .sq.moving85 {overflow:visible!important;z-index:8;pointer-events:auto}
+body #coachTurn85 .line84 {align-items:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+body #coachTurn85 .line84 button {min-height:44px}
+#coachTurn85 .line84 button:nth-child(3) {grid-column:auto}
+@media(max-width:510px){body #coachTurn85 .line84 button:nth-child(3){grid-column:1/-1}}
+body main :is(#boardPanel,#arena) .taken85 {height:23px;white-space:nowrap;overflow:hidden;font-size:clamp(14px,4vw,19px);line-height:23px;letter-spacing:0}
+body #arena .taken85 {margin:0}

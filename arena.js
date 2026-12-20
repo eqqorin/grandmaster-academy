@@ -1,4 +1,4 @@
-import { liveInput } from "./live-input.js?v=75";
+import { liveInput } from "./live-input.js?v=85";
 import { ideaFor } from "./move-coach.js?v=75";
 import {premoves} from "./premove.js?v=84";
 function squareLabel(s, p) {
@@ -99,6 +99,30 @@ try {
     }
   }
   const pre=premoves(el("aboard"));
+  let comeback=null;
+  function clearChallenge(){
+    comeback=null;
+    el("duel85").hidden=true;
+    el("arena").classList.remove("challenge85");
+    for(const id of ["amode","aside","apos","strength","pgnin"])el(id).disabled=false;
+  }
+  window.arena85=(fen,side,challenge=null)=>{
+    if(window.inMatch)return;
+    const pos=new Chess(fen);
+    if(pos.turn()!==side||pos.isGameOver())return;
+    if(!g.isGameOver()&&g.history().length&&!confirm("Replace the current practice position?"))return;
+    window.practiceFen(fen);
+    if(challenge){
+      comeback={fen,side,theme:challenge.theme};
+      el("strength").value="5";
+      el("duel85").hidden=false;
+      el("duel85").textContent="Comeback Challenge · Win or draw against Stockfish · Medium";
+      el("arena").classList.add("challenge85");
+      for(const id of ["amode","aside","apos","strength","pgnin"])el(id).disabled=true;
+      el("learnPanel").open=false;
+      draw();
+    }
+  };
   let g = new Chess(),
     sel = "",
     flip = false,
@@ -302,7 +326,7 @@ try {
   arrangePractice();
   let prompt, coachedFen = "", revealed = false;
   function drawCoach(outcome) {
-    coach.hidden = !!outcome || sim() || !!pending.length || !!window.inMatch;
+    coach.hidden = !!comeback || !!outcome || sim() || !!pending.length || !!window.inMatch;
     const fen = g.fen();
     if (coachedFen !== fen || coach.hidden || !coach.open) {
       coachedFen = fen;
@@ -413,7 +437,16 @@ try {
     const outcome = window.academyOutcome(g);
     pre.waiting(bot() && !outcome);
     const user = el("aside").value;
+    window.material85?.("practice",played,flip?"b":"w",g);
     if (outcome) {
+      const challenge=comeback;
+      let feedback="";
+      if(challenge&&!announced&&last){
+        const saved=outcome.result==="1/2-1/2"||outcome.result===(user==="w"?"1-0":"0-1");
+        window.saveRecovery85(challenge,saved);
+        feedback=saved?"Position recovered · Comeback Challenge":"Comeback Challenge · Try a different defense";
+        clearChallenge();
+      }
       g.setHeader("Result", outcome.result);
       if (!announced && last && !window.inMatch) {
         const opponent = boss() ? bosses[boss()][0] : el("amode").selectedOptions[0].textContent;
@@ -425,7 +458,7 @@ try {
       window.academyResult({
         position: g, board: el("aboard"), ...outcome,
         side: el("amode").value === "free" ? null : user,
-        announce: !announced, replay: reset,
+        extra:feedback,announce: !announced, replay: challenge?()=>window.arena85(challenge.fen,challenge.side,challenge):reset,
         alternate: ["New game", () => {
           el("apos").value = "start";
           el("amode").value = "free";
@@ -444,10 +477,10 @@ try {
         " to move" + (g.isCheck() ? " · Check" : "") +
         (bot() ? " · Computer" : "");
     drawCoach(outcome);
-    el("analyze").disabled = !!outcome || bot();
-    el("startSim").disabled = !!outcome;
+    el("analyze").disabled = !!comeback || !!outcome || bot();
+    el("startSim").disabled = !!comeback || !!outcome;
     el("arenaMoves").hidden = !last;
-    el("aundo").disabled = !last;
+    el("aundo").disabled = !!comeback || !last;
     el("ahistory").textContent = played
       .map((m, i) => (i % 2 === 0 ? Math.floor(i / 2) + 1 + ". " : "") + m.san + (window.academyBrilliance(played,i)?"!!":""))
       .join(" ");
@@ -466,6 +499,7 @@ try {
     stopEngine();
     const wasBot=bot();
     const confirmed=g.move(m);
+    window.motion85?.("aboard",confirmed);
     const reply=wasBot && pre.take(g,el("aside").value,g.history().length,confirmed);
     window.academySound?.play(g.isCheckmate() ? (g.turn()!==el("aside").value ? "win" : "loss") : m.san?.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : m.captured ? "capture" : "move");
     if(boss() && bossEligible && g.isCheckmate() && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
@@ -474,11 +508,12 @@ try {
     if(reply){play(reply);return true;}
     draw();
     schedule();
-    if (!bot() && !g.isGameOver() && el("amode").value === "engine")
+    if (!comeback && !bot() && !g.isGameOver() && el("amode").value === "engine")
       engineSearch(g.fen(), false);
     else if (g.isGameOver()) el("engineinfo").textContent = "Game finished.";
   }
   window.practiceFen = (fen) => {
+    clearChallenge();
     pre.clear();
     bossEligible=false;
     stopEngine();
@@ -601,6 +636,7 @@ try {
     }, 350);
   }
   function reset() {
+    clearChallenge();
     revealed = false;
     pre.clear();
     stopEngine();
@@ -629,7 +665,14 @@ try {
     schedule();
   };
   for (let id of ["apos", "aside"]) el(id).onchange = reset;
-  el("areset").onclick = reset;
+  el("areset").onclick = ()=>{
+    if(comeback){
+      if(!confirm("End this attempt and return to practice?"))return;
+      if(g.history().length)window.saveRecovery85(comeback,false);
+      el("apos").value="start";
+    }
+    reset();
+  };
   el("aflip").onclick = () => {
     flip = !flip;
     draw();

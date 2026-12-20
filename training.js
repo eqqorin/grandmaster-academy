@@ -177,7 +177,7 @@ function update() {
   }
   data.cards = [...old.values()].slice(-100);
   save();
-  window.dispatchEvent(new CustomEvent("reviewCardsChanged", {detail:{source,rows,cards}}));
+  window.dispatchEvent(new CustomEvent("reviewCardsChanged", {detail:{source,rows,cards,all:recent}}));
   const counts = {};
   for (const c of cards) counts[c.theme] = (counts[c.theme] || 0) + 1;
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
@@ -269,7 +269,7 @@ function missions() {
   node("p", data.visits + " consecutive days visiting the Academy");
   node(
     "small",
-    "Review games, import a game, complete a study challenge or solve a new mistake drill to extend your training streak. Weekly missions reset on Monday at 00:00 UTC. Progress stays on this device.",
+    "Review games, import a game, complete a study challenge or solve a new mistake drill to extend your training streak. Weekly missions reset on Monday at 00:00 UTC. Training history is included in account sync.",
   );
   let done = 0;
   for (const [text, k, goal, id] of [

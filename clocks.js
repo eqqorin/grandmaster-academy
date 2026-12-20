@@ -100,6 +100,7 @@ export function setupClocks(open, refresh) {
     expand(false);
     draw();
     if (focus) pace.focus({preventScroll:true});
+    window.estimates85?.();
   }
   pace.onclick = more.onclick = () => {
     expand(menu.hidden);

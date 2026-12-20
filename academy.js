@@ -478,7 +478,28 @@ function syllabus(){
   }
   show(sections.find(row=>row.tier===currentTier));
 }
+function bookmark85(clear=false){
+  if(chapter<0 || !window.academyLocalProfile)return;
+  const storage="gm84:"+window.academyLocalProfile+":bookmark";
+  window.dispatchEvent(new Event("lessonStep85"));
+  try{
+    if(clear)localStorage.setItem(storage,JSON.stringify({id:-1,ply:0,assisted:false}));
+    else localStorage.setItem(storage,JSON.stringify({id:chapter,ply:step,assisted:!!assisted}));
+  }catch{}
+}
+window.resumeLesson85=(bookmark)=>{
+  if(window.inMatch||!courses[bookmark?.id])return;
+  unit(bookmark.id);
+  if(bookmark.ply<0 || bookmark.ply>=item[2].length || bookmark.ply%2!==0)return;
+  for(const m of item[2].slice(0,bookmark.ply))game.move(m);
+  step=bookmark.ply;
+  assisted=bookmark.assisted;
+  if(assisted)speed.invalidate();
+  if(step)el("outcome").textContent="Resumed · "+(item[7]?.[step/2-1]||"Find the continuation.");
+  bookmark85();draw();
+};
 function unit(i) {
+  if(window.inMatch)return;
   currentTier=courses[i][0];
   const [tier, name, idea, fen, line] = courses[i],
     g = new Chess(fen || undefined);
@@ -581,6 +602,7 @@ function restart(challenge = null) {
   el("continue").hidden = true;
   draw();
   speed.begin(timedEvent, key());
+  bookmark85();
   el("again").textContent = timedEvent && el("campaignClock").dataset.done === "true" ? "Practice again" : "Retry";
   if (timedEvent) requestAnimationFrame(() => {
     if (inLab && timedEvent) el("campaignClock").scrollIntoView({block:"start"});
@@ -669,6 +691,7 @@ function submit(m) {
     window.academySound?.play("incorrect");
     r.errors++;
     assisted = true;
+    bookmark85();
     speed.invalidate();
     persist();
     el("outcome").textContent =
@@ -680,10 +703,12 @@ function submit(m) {
   step++;
   if (step < item[2].length && !game.isGameOver()) {
     let reply = game.move(item[2][step++]);
+    bookmark85();
     el("outcome").textContent =
       "Opponent played " + reply.san + ". " + (item[7]?.[step/2-1]||"Find the continuation.");
   } else {
     finished = true;
+    bookmark85(true);
     const fast = speed.finish(assisted);
     if (timedEvent) el("again").textContent = "Practice again";
     r.total++;
@@ -777,6 +802,7 @@ el("continue").onclick = () => {
 el("tip").onclick = () => {
   if (game && !finished) {
     assisted = true;
+    bookmark85();
     speed.invalidate();
     el("outcome").textContent =
       "Try " + new Chess(game.fen()).move(item[2][step]).san;
@@ -858,9 +884,9 @@ export function homePuzzle(level,theme="") {
 }
 
 // Use the same legal move checks, one-time rewards and hint rules as the lab.
-export function startPlan84(rows,onPass,onDone){
+export function startPlan84(rows,onPass,onDone,title="Today’s training"){
   if(window.inMatch || !rows.length)return;
-  battle={title:"Today’s training",rows,onPass,onDone};
+  battle={title,rows,onPass,onDone};
   exam=rows.slice(); chapter=-1; item=exam[0]; restart(); page("lab");
 }
 export function guide84(tier,goal){

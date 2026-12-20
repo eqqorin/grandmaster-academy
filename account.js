@@ -13,8 +13,17 @@ const keys = [
   "gm-study",
   "gm-lines",
 ];
-const snapshot = () =>
-  Object.fromEntries(
+// Use the existing revision-checked backup. Never include credentials, match
+// seats, pending moves or notification permissions. Local keys follow the
+// current signed-in player, even when importing another device's backup.
+const profileKeys85=()=>{
+  const id=window.academyLocalProfile;
+  return {drills:"gm-drills66:"+id,patterns:"gm-coach80:"+id,...Object.fromEntries(
+    ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","cache",
+      "goal","layout","depth","pv","assist","keys","motion"].map(k=>[k,"gm84:"+id+":"+k]))};
+};
+function snapshot(){
+  const base=Object.fromEntries(
     keys.map((k) => [
       k,
       k === "gm-ui-mode"
@@ -24,7 +33,25 @@ const snapshot = () =>
           ),
     ]),
   );
+  const extra={};
+  for(const [name,key] of Object.entries(profileKeys85())){
+    const value=JSON.parse(localStorage.getItem(key)||"null");
+    if(value==null)continue;
+    if(name==="drills" && !value.trained && !value.cards?.length)continue;
+    if(name==="cache"){
+      // The engine cache is disposable. A saved game and its metrics survive
+      // even when there is no space left in the cloud for its detailed lines.
+      const room=850000-JSON.stringify({base,extra}).length*1.3;
+      while(value.length && JSON.stringify(value).length>Math.min(room,250000))value.pop();
+      if(!value.length)continue;
+    }
+    extra[name]=value;
+  }
+  if(Object.keys(extra).length)base.training85=extra;
+  return base;
+}
 const obj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
 function check(ok) {
   if (!ok) throw Error("Invalid or unsupported backup. No changes made.");
 }
@@ -91,6 +118,29 @@ function validate(data) {
       );
     check(Object.values(s.days).every(Number.isFinite));
   }
+  const extra=data.training85;
+  if(extra!==undefined){
+    check(obj(extra));
+    for(const [k,v] of Object.entries(extra)){
+      check(Object.hasOwn(profileKeys85(),k));
+      if(["reviews","played","patterns","memory85","recoveries85","cache"].includes(k))
+        check(Array.isArray(v)&&v.length<=120&&v.every(obj));
+      if(k==="drills")check(obj(v)&&(!v.cards||Array.isArray(v.cards)&&v.cards.every(c=>obj(c)&&typeof c.fen==="string"&&typeof c.bestU==="string")));
+      if(k==="memory85")check(v.every(e=>typeof e.start==="string"&&typeof e.moves==="string"&&Number.isInteger(e.day)&&e.day>0&&e.day<100000&&
+          Array.isArray(e.themes)&&obj(e.all)&&obj(e.opening)&&obj(e.endgame)&&["w","b"].includes(e.side)&&(!e.turn||typeof e.turn.fen==="string")));
+      if(k==="session")check(obj(v)&&Array.isArray(v.ids)&&Array.isArray(v.done));
+      if(k==="reviews")check(v.every(e=>Array.isArray(e.themes)));
+      if(k==="ratings85")check(obj(v));
+      if(k==="bookmark")check(obj(v)&&Number.isInteger(v.id)&&Number.isInteger(v.ply)&&typeof v.assisted==="boolean");
+      if(k==="keys")check(Array.isArray(v)&&v.length===5&&v.every(key=>typeof key==="string"&&/^[a-z0-9]?$/.test(key)));
+      if(k==="motion")check(["0","80","180","300"].includes(v));
+      if(k==="goal")check(["0","1","2","3","4"].includes(v));
+      if(k==="layout")check(["auto","Beginner","Intermediate","Advanced"].includes(v));
+      if(k==="depth")check(["8","12","16","18"].includes(v));
+      if(k==="pv")check(["1","2","3"].includes(v));
+      if(k==="assist")check(typeof v==="boolean");
+    }
+  }
   return data;
 }
 function restore(data, owner = null, freshDevice = false) {
@@ -104,7 +154,9 @@ function restore(data, owner = null, freshDevice = false) {
   const before = snapshot();
   if (!freshDevice || !localStorage.getItem("gm-recovery"))
     localStorage.setItem("gm-recovery", JSON.stringify(before));
-  const old = keys.map((k) => localStorage.getItem(k));
+  const companion=data.training85?Object.entries(profileKeys85()):[];
+  const allKeys=keys.concat(companion.map(([,key])=>key));
+  const old = allKeys.map((k) => localStorage.getItem(k));
   try {
     for (const k of keys)
       if (k in data)
@@ -112,11 +164,15 @@ function restore(data, owner = null, freshDevice = false) {
           k,
           k === keys[6] ? data[k] : JSON.stringify(data[k]),
         );
+    for(const [name,k] of companion){
+      if(Object.hasOwn(data.training85,name))localStorage.setItem(k,JSON.stringify(data.training85[name]));
+      else localStorage.removeItem(k);
+    }
   } catch (e) {
-    keys.forEach((k, i) => {
-      if (k in data) localStorage.removeItem(k);
+    allKeys.forEach((k, i) => {
+      if (k in data||!keys.includes(k)) localStorage.removeItem(k);
     });
-    keys.forEach((k, i) => {
+    allKeys.forEach((k, i) => {
       if (old[i] !== null) localStorage.setItem(k, old[i]);
     });
     throw e;
@@ -260,6 +316,7 @@ const syncJSON = value => JSON.stringify(canonical(value));
 
 function resetAutoSync() { syncBase = null; syncOwner = null; }
 function pristine(data) {
+  if(data.training85 && Object.keys(data.training85).some(k=>!["ratings85"].includes(k)))return false;
   const emptyObject = v => obj(v) && Object.keys(v).length === 0;
   return keys.every(k => {
     const v = data[k];
@@ -284,6 +341,15 @@ function progressLabel(data) {
 }
 // This field is re-created on page load even when no training occurred.
 function comparable(data) {
+  // Visits alone on another device do not count as an unsaved training edit.
+  if(data.training85){
+    const extra={...data.training85};
+    if(extra.drills){
+      extra.drills={...extra.drills};delete extra.drills.last;delete extra.drills.visits;
+      if(extra.drills.actions){extra.drills.actions={...extra.drills.actions};delete extra.drills.actions.visit;}
+    }
+    data={...data,training85:extra};
+  }
   const coach = {...data["gm-coach-v1"]};
   delete coach.daily;
   return syncJSON({...data, "gm-coach-v1":coach});
@@ -352,12 +418,12 @@ async function enableAutoSync() {
   syncBase = remote ? syncJSON(local) : "";
 }
 async function autoSave() {
-  if (syncing || !navigator.onLine || !session || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
+  if (window.inMatch || syncing || !navigator.onLine || !session || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
   const owner = syncOwner;
   syncing = true;
   try {
     const data = validate(snapshot()), raw = syncJSON(data);
-    if (raw === syncBase) return;
+    if (raw === syncBase || (remote && comparable(data)===comparable(remote.payload))) return;
     if (remote && pristine(data) && !pristine(validate(remote.payload)))
       return conflict(data, remote.payload);
     const expected = remote?.revision || 0;
@@ -393,7 +459,7 @@ async function checkDashboard() {
       return;
     }
     if (old.revision !== remote.revision) {
-      if (syncJSON(validate(snapshot())) !== syncBase)
+      if (comparable(validate(snapshot())) !== comparable(old.payload))
         return conflict(snapshot(), validate(remote.payload));
       await enableAutoSync();
     }
@@ -406,6 +472,13 @@ window.addEventListener("visit", ({detail}) => {
   if (detail === "home") queueMicrotask(checkDashboard);
 });
 setInterval(autoSave, 15000);
+let pendingSync85;
+function soon85(){
+  clearTimeout(pendingSync85);
+  pendingSync85=setTimeout(autoSave,1800);
+}
+for(const event of ["reviewCardsChanged","recallChanged","lessonStep85","save85"])
+  window.addEventListener(event,soon85);
 window.addEventListener("online", autoSave);
 
 async function api(path, body, method = body ? "POST" : "GET") {

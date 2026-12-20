@@ -70,6 +70,7 @@ export function liveInput(root, { press, release, cancel }) {
       top:rect.top - (flip ? 7-row : row) * rect.height, size:rect.width,
     };
     try { root.setPointerCapture(e.pointerId); } catch { abort(); }
+    held?.piece?.getAnimations?.().forEach(a=>a.cancel());
   });
   root.addEventListener("pointermove", move);
   root.addEventListener("pointerup", e => {
@@ -81,7 +82,9 @@ export function liveInput(root, { press, release, cancel }) {
     const drag = g.dragging || travelled(g,e);
     clear();
     if (!hit || (!g.context.own && drag && hit !== g.tile)) return cancel();
-    release(g.context, (drag ? hit : g.tile).dataset.square);
+    if(drag)root.dataset.dragRelease="1";
+    try{release(g.context, (drag ? hit : g.tile).dataset.square);}
+    finally{delete root.dataset.dragRelease;}
   });
   for (const name of ["pointercancel","lostpointercapture"])
     root.addEventListener(name,e=>{ if (held?.id === e.pointerId) abort(); });
