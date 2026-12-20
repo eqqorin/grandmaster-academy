@@ -10,7 +10,8 @@ with sync_playwright() as pw:
     a.on('pageerror',lambda e:errors.append(str(e)))
     member_open(a,'http://127.0.0.1:8105/')
     targets=a.locator('#nav button').evaluate_all('items=>items.map(i=>i.dataset.page)')
-    assert len(targets)==46
+    assert len(targets)==43
+    targets += ["catalog","explorer","book"]
     for t in targets:
         a.evaluate('t=>page(t)',t)
         a.wait_for_timeout(85)

@@ -6,22 +6,22 @@
   <meta name="theme-color" content="#17191c">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>Daily Chess Puzzle | Mate in One · Grandmaster Academy</title>
-  <meta name="description" content="Find checkmate in one move. Solve a free chess puzzle every day, get a hint, and share the same board with a friend. A free account is required.">
+  <title>Daily Chess Puzzle · Grandmaster Academy</title>
+  <meta name="description" content="Build your challenge rating with puzzles matched to your level. Solve a free chess puzzle every day, get a hint, and share the same board with a friend. A free account is required.">
   <link rel="canonical" href="https://gmacademy.app/puzzle/">
   <link rel="icon" href="../assets/64.png">
   <link rel="apple-touch-icon" href="../assets/180.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Grandmaster Academy">
-  <meta property="og:title" content="Can you find checkmate in one move?">
+  <meta property="og:title" content="Can you find the winning line?">
   <meta property="og:description" content="Play this free chess puzzle and challenge a friend. Sign in to play.">
   <meta property="og:image" content="https://gmacademy.app/assets/512.png">
   <meta property="og:image:alt" content="Grandmaster Academy crowned knight">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="puzzle.css?v=65">
+  <link rel="stylesheet" href="puzzle.css?v=82">
   <script src="../profile-storage.js?v=81" defer></script>
   <script src="../pieces.js?v=80" defer></script>
-  <script src="member.js?v=81" type="module"></script>
+  <script src="member.js?v=82" type="module"></script>
 </head>
 <body hidden>
   <header>
@@ -32,7 +32,7 @@
     <div class="intro">
       <div>
         <p id="edition">Free daily chess puzzle</p>
-        <h1>Mate in one</h1>
+        <h1>Daily puzzle</h1>
       </div>
       <span id="side" hidden></span>
     </div>
@@ -40,21 +40,23 @@
     <div class="play">
       <div id="board" role="group" aria-label="Chess puzzle"></div>
       <div class="actions">
+        <div id="rating82" hidden></div>
+        <button id="reconnect82" hidden>Reload challenge</button>
         <div id="promotion" hidden>
           <strong>Promote to</strong>
           <div class="row"></div>
         </div>
-        <div id="feedback" role="status" aria-live="polite">Tap a piece, then its destination.</div>
+        <div id="feedback" role="status" aria-live="polite">Loading your position…</div>
         <noscript>Turn on JavaScript to play this puzzle.</noscript>
-        <div class="row" id="help">
-          <button id="hint">Hint</button>
+        <div class="row" id="help" hidden>
+          <button id="hint">Hint · Practice</button>
           <button id="answer">Show solution</button>
         </div>
         <div class="row" id="finish" hidden>
           <button id="retry">Try again</button>
-          <a id="next" class="button" href="./">Next puzzle</a>
+          <button class="gold" id="next">Next puzzle</button>
         </div>
-        <button id="share" class="gold">Challenge a friend</button>
+        <button id="share" hidden>Challenge a friend</button>
         <div id="manual" hidden><label>Puzzle link<input readonly id="link"></label></div>
         <p id="message" role="status"></p>
         <div class="stat">
@@ -62,7 +64,7 @@
           <small id="reset">A new board every day at 00:00 UTC</small>
         </div>
         <a class="more" href="../?go=rush">Play Puzzle Rush <span aria-hidden="true">→</span></a>
-        <a class="more" id="today" href="./" hidden>Today's puzzle <span aria-hidden="true">→</span></a>
+        <a class="more" id="today" href="./" hidden>My daily puzzle <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <footer>Grandmaster Academy · <a href="../">Explore the academy</a> · <a href="../LICENSES.md">Credits</a></footer>

@@ -14,6 +14,7 @@ def install(tab):
         if(target.hostname.endsWith('.supabase.co')){
           const session=JSON.parse(sessionStorage.getItem(key));
           const path=target.pathname;
+          if(path==='/rest/v1/rpc/academy_challenge'&&!window.useChallengeDB)return Response.json({id:'0000H',fen:'r4rk1/pp3ppp/8/2bqp2Q/3N4/P2Bn2P/1PPN1P2/R1B2RK1 b - - 0 15',rating:800,path:[],ticket:'sample',ordinal:1,difficulty:916,streak:0,solved:0});
           if(path==='/auth/v1/settings')return Response.json({external:{google:true}});
           if(path==='/auth/v1/user')return Response.json({...session.user,email:'fixture@example.invalid',email_confirmed_at:'yes'});
           if(path==='/rest/v1/rpc/academy_membership')return Response.json({verified:true,handle:'Member'});

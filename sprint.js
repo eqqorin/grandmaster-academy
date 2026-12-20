@@ -62,8 +62,8 @@ function overview(data,message){
     start.hidden=true;status.textContent="Today's positions are not ready. Check back shortly.";
   } else if(!data.account||!data.named){
     status.textContent="A verified account and public player name are required for ranked puzzles.";
-    start.textContent=data.account?"Choose player name":"Sign in";
-    start.onclick=()=>page(data.account?"online":"account");
+    start.textContent=data.account?"My account":"Sign in";
+    start.onclick=()=>page("account");
   } else if(slot>5){
     start.hidden=true;
     status.textContent=(message||"")+" Daily set finished. Return at midnight UTC.";

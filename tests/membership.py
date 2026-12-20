@@ -79,6 +79,7 @@ with sync_playwright() as pw:
  a.click('#profile81 [type=submit]')
  expect(a.locator('body')).not_to_have_class('locked81')
  a.wait_for_selector('#watch')
+ assert "username is permanent" in a.locator('#profile81').text_content()
  assert profiles[-1]==dict(player_name='PlayerSample',starting_rating=1200)
  assert not errors,errors
  print('PASS member-only deep links, signup before placement, mandatory first login, collision, starting Elo and spectating')

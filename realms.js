@@ -25,11 +25,11 @@ export function initRealms(request, signedIn, honor) {
       root,
       "p",
       signedIn()
-        ? "Choose a public name in Play online to join."
-        : "Sign in and choose a public player name to join.",
+        ? "Finish setting up your account to join."
+        : "Sign in to join.",
     );
-    action(root, signedIn() ? "Choose name" : "Sign in", () =>
-      page(signedIn() ? "online" : "account"),
+    action(root, signedIn() ? "My account" : "Sign in", () =>
+      page("account"),
     );
   }
   function career() {

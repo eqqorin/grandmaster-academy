@@ -1,0 +1,34 @@
+#custom82 {margin-block:12px}
+#custom82 summary {font-weight:700;cursor:pointer;min-height:44px;display:list-item;line-height:44px}
+#custom82[open] summary {border-bottom:1px solid var(--ui-line)}
+#notice82:empty {display:none}
+#notice82,.progress82 {font-size:14px;color:var(--ui-accent)}
+#custom82 fieldset {display:grid;min-width:0;padding:0;border:0;margin:16px 0 0;gap:12px}
+#custom82 :is(label,select,textarea,input) {width:100%;min-width:0;box-sizing:border-box}
+#custom82 label {margin:0;font-weight:650}
+#custom82 small {line-height:1.45;color:var(--ui-muted);font-size:13px;font-weight:400}
+#count82 {float:right}
+#custom82 select {margin-top:6px}
+#edit82 textarea {font:inherit;resize:vertical;padding:10px;border-radius:9px;min-height:92px}
+#custom82 .controls {margin:0;display:flex;gap:8px;flex-wrap:wrap}
+#custom82 .controls button {flex:1}
+#custom82 .choices82 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+#crop82:not([hidden]) {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:13px}
+#crop82 input {margin:0;padding:0;accent-color:var(--ui-accent)}
+#crop82 label {min-width:0}
+.progress82 progress {display:block;width:100%;margin-top:6px;height:8px;accent-color:var(--ui-accent)}
+.sample82 {display:flex;gap:16px;align-items:center;font-size:20px}
+.sample82 div {min-width:0;overflow-wrap:anywhere}
+.portrait82 {width:78px;height:78px;display:inline-grid;vertical-align:middle;place-items:center;background:#34293f;
+  border-radius:50%;flex:none;outline:2px solid var(--ui-accent);outline-offset:2px;overflow:hidden}
+.portrait82 svg {width:76%;height:76%}
+#dashboard62 #me78 img.photo82,#avatar79 img.photo82,.portrait82 img.photo82 {border-radius:50%;display:block;object-fit:cover;width:100%;height:100%}
+.title82:not(:empty) {display:block;font:bold 14px/1.5 Georgia,serif;letter-spacing:.025em;color:var(--ui-accent);margin-top:3px}
+#players .portrait82 {width:48px;height:48px;margin-right:14px}
+#players .bio82 {white-space:pre-wrap;overflow-wrap:anywhere;margin-block:8px}
+#players .cardActions82 {margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+body main :is(#players,#account,#home,#online) [data-face82="book"] {font-family:Georgia,"Times New Roman",serif!important}
+body main :is(#players,#account,#home,#online) [data-face82="mono"] {font-family:ui-monospace,Consolas,"Courier New",monospace!important}
+body main :is(#players,#account,#home,#online) [data-face82="rounded"] {font-family:ui-rounded,"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif!important;letter-spacing:.04em!important}
+body main :is(#players,#account,#home,#online) [data-face82="display"] {font-family:"Palatino Linotype",Palatino,Georgia,serif!important;font-variant:small-caps;letter-spacing:.075em!important}
+#openingTools82 {margin:12px 0}

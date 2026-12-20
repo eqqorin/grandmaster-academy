@@ -1,3 +1,4 @@
+import {showCard} from "./custom82.js?v=82";
 import {Chess} from "./assets/chess.mjs";
 import {rpc,renderBoard,flag} from "./gallery.js?v=81";
 
@@ -56,6 +57,7 @@ function profile(p){
   status("Public record · Joined "+p.joined);
   const head=add(content,"div","","panel playerSummary");
   player(add(head,"h2",p.handle),p.region);
+  showCard(head,p.handle);
   add(head,"strong",p.rating+" Elo · Current rated strength");
   const racing=add(head,"div","","playerSprint");
   window.dispatchEvent(new CustomEvent("sprintProfile",{detail:{handle:p.handle,root:racing}}));

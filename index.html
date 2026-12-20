@@ -7,7 +7,7 @@
     href="assets/64.png"
   /><meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; frame-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
+    content="default-src 'self'; img-src 'self' data:; frame-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
   />
   <link rel="modulepreload" href="assets/chess.mjs" />
   <link rel="modulepreload" href="library-data.js?v=76" />
@@ -584,6 +584,7 @@
   <link rel="stylesheet" href="lobby.css?v=80" />
   <link rel="stylesheet" href="coach80.css?v=80" />
   <link rel="stylesheet" href="members81.css?v=81" />
+  <link rel="stylesheet" href="custom82.css?v=82" />
   <script type="module" src="account.js?v=81"></script>
   </head>
   <body class="locked81">
@@ -591,19 +592,17 @@
     <nav id="nav">
       <button data-page="home" class="active">Home</button
       ><button data-page="online">Play online</button
-      ><button data-page="watch">Live Games</button><button data-page="players">Players</button><button data-page="library">Opening academy</button
+      ><button data-page="watch">Live Games</button><button data-page="players">Players</button><button data-page="library">Openings</button
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
       ><button data-page="arena">Practice arena</button
       ><button data-page="tactics">Puzzles</button
       ><button data-page="course">Study plan</button
-      ><button data-page="catalog">Opening catalog</button
       ><button data-page="settings">Appearance</button
       ><button data-page="coach">My coach</button
       ><button data-page="gameReview">Game review</button
       ><button data-page="sprint">Royal Sprint</button><button data-page="paths">Learn</button
       ><button data-page="lab">Puzzle lab</button
-      ><button data-page="book">Repertoire</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
       <button data-page="showmatch">Eqqorin vs. The Academy</button>
@@ -617,7 +616,6 @@
       <button data-page="dailyThree">Your Daily Three</button>
       <button data-page="importGame">Import PGN</button>
       <button data-page="analysisBoard">Analysis board</button>
-      <button data-page="explorer">Opening explorer</button>
       <button data-page="editor">Board editor</button>
       <button data-page="scanner">Scan a board</button>
       <button data-page="chessClock">Chess clock</button>
@@ -777,15 +775,6 @@
               <h3>Time control</h3>
               <button id="pace" aria-expanded="false" aria-controls="clockOptions">Rapid · 10 min</button>
             </div>
-            <details id="nameOptions78" hidden><summary>Player name</summary><div class="controls" id="setHandle" hidden>
-              <label
-                >Public username
-                <input
-                  id="handle"
-                  maxlength="20"
-                  placeholder="3–20 letters, digits or _" /></label
-              ><button id="saveHandle">Save name</button>
-            </div></details>
             <div class="timeLabel">
               <div id="quick79" aria-label="Popular time controls" role="group"></div>
               <div id="clockOptions" hidden>
@@ -977,7 +966,7 @@
           <div class="stack78">
             <article class="block78" id="daily78">
               <h2>Daily puzzle</h2>
-              <a href="puzzle/"><span class="wood78" id="dailyBoard78" aria-hidden="true"></span><b id="dailySide78">Mate in One</b></a>
+              <a href="puzzle/"><span class="wood78" id="dailyBoard78" aria-hidden="true"></span><b id="dailySide78">Open your challenge</b></a>
             </article>
             <div class="block78 extras78">
               <h2>Practice</h2>
@@ -1016,6 +1005,9 @@
           style="width: 100%"
         />
       </div>
+      <details class="fold78" id="openingTools82"><summary>Opening tools</summary>
+        <div class="controls"><button data-go="catalog">Catalog</button><button data-go="explorer">Explorer</button><button data-go="book">Repertoire</button></div>
+      </details>
       <div id="cards" class="library"></div>
     </section>
     <section id="train" class="hidden">
@@ -1752,6 +1744,40 @@
             
           </div>
           <div id="sync" hidden>
+            <details class="panel" id="custom82">
+              <summary>Customize profile</summary>
+              <p role="status" id="notice82"></p>
+              <button id="load82" hidden>Reload profile</button>
+              <form id="edit82" hidden>
+                <fieldset>
+                  <div class="sample82">
+                    <span id="portrait82" class="portrait82"></span>
+                    <div><strong id="nickname82"></strong><span id="title82" class="title82"></span></div>
+                  </div>
+                  <small>Your username is permanent. Other members can see your picture, bio and title.</small>
+                  <div class="controls">
+                    <button id="choose82" type="button">Choose photo</button>
+                    <input id="file82" hidden type="file" accept="image/jpeg,image/png,image/webp">
+                    <button id="remove82" type="button">Remove photo</button>
+                  </div>
+                  <div id="crop82" hidden>
+                    <label>Zoom<input type="range" id="zoom82" value="100" min="100" max="300"></label>
+                    <label>Horizontal<input type="range" id="pan82" value="50" min="0" max="100"></label>
+                    <label>Vertical<input type="range" id="tilt82" value="50" min="0" max="100"></label>
+                  </div>
+                  <label for="bio82">Bio <small id="count82"></small></label>
+                  <textarea id="bio82" rows="3" maxlength="240" placeholder="Your chess story, favorite opening or next goal"></textarea>
+                  <div class="choices82">
+                    <label>Name font<select id="font82"></select></label>
+                    <label>Academy title<select id="badge82"></select></label>
+                  </div>
+                  <div class="progress82"><label id="reward82" for="earned82"></label><progress id="earned82"></progress></div>
+                  <small>Finish challenges on your first try without help to unlock styles. Academy titles are in-app achievements.</small>
+                  <div class="controls"><button class="primary" id="save82">Save profile</button>
+                    <button type="button" id="cancel82">Cancel</button></div>
+                </fieldset>
+              </form>
+            </details>
           <div class="panel">
               <label for="playerRegion">Country or region · optional</label>
               <div class="controls"><span id="regionFlag80"></span><select id="playerRegion" disabled><option value="">No flag</option></select>
@@ -1797,7 +1823,7 @@
       <p>Choose your starting Elo. Each time control gets its own rating as you play.</p>
       <label for="name81">Public username</label>
       <input id="name81" maxlength="20" minlength="3" pattern="[a-zA-Z][a-zA-Z0-9_]{2,19}" placeholder="Your chess name" autocomplete="nickname" required>
-      <small>Start with a letter. Use 3–20 letters, digits or underscores.</small>
+      <small>Your username is permanent. Start with a letter and use 3–20 letters, digits or underscores.</small>
       <fieldset>
         <legend>Starting level</legend>
         <label><input type="radio" name="skill" value="400" required> Beginner <b>400</b></label>
@@ -1853,7 +1879,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v81 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v82 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <template id="app81">
   <script defer src="mate.js?v=78"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
@@ -1863,20 +1889,20 @@
   <script defer src="appearance.js?v=80"></script>
   <script defer src="coach.js?v=80"></script>
   <script defer src="review.js?v=76"></script>
-  <script defer src="navigation.js?v=81"></script>
+  <script defer src="navigation.js?v=82"></script>
   <script type="module" src="academy.js?v=80"></script>
-  <script type="module" src="online.js?v=81"></script>
+  <script type="module" src="online.js?v=82"></script>
   <script type="module" src="gallery.js?v=81"></script>
-  <script type="module" src="players.js?v=81"></script>
-  <script type="module" src="sprint.js?v=81"></script>
+  <script type="module" src="players.js?v=82"></script>
+  <script type="module" src="sprint.js?v=82"></script>
 <script type="module" src="rush.js?v=81"></script>
 <script type="module" src="discord-admin.js?v=81"></script>
-<script type="module" src="study.js?v=81"></script>
-<script type="module" src="boards.js?v=81"></script>
-<script type="module" src="community.js?v=81"></script>
-<script type="module" src="daily.js?v=81"></script>
-<script type="module" src="hub.js?v=81"></script>
-<script type="module" src="dashboard.js?v=81"></script>
+<script type="module" src="study.js?v=82"></script>
+<script type="module" src="boards.js?v=82"></script>
+<script type="module" src="community.js?v=82"></script>
+<script type="module" src="daily.js?v=82"></script>
+<script type="module" src="hub.js?v=82"></script>
+<script type="module" src="dashboard.js?v=82"></script>
 <script type="module" src="mentor80.js?v=81"></script>
 <script type="module" src="entry.js?v=81"></script>
   </template>
