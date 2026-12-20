@@ -40,6 +40,7 @@ async function call(name: string, body: object) {
 }
 const allowed = new Set([
   "community",
+  "social",
   "contact",
   "leaders",
   "queue",
@@ -72,7 +73,7 @@ Deno.serve(async (req) => {
     const raw = await req.text();
     if (raw.length > 8192) return reply({ error: "Request too large" }, 413);
     const input = JSON.parse(raw);
-    if (input.op !== "contact" && raw.length>1500) return reply({error:"Request too large"},413);
+    if (!["contact","social"].includes(input.op) && raw.length>1500) return reply({error:"Request too large"},413);
     if (!allowed.has(input.op))
       return reply({ error: "Unknown operation" }, 403);
 
@@ -118,6 +119,18 @@ Deno.serve(async (req) => {
         { error: "Play limit reached. Please try again later." },
         429,
       );
+    if (input.op === "social") {
+      const { task, id, name, body, nonce, moves } = input;
+      if(typeof task !== "string" || task.length>20 ||
+         [id, nonce].some(v => v!==undefined && (typeof v!=="string" || !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(v))) ||
+         (name!==undefined && (typeof name!=="string" || name.length>28)) ||
+         (body!==undefined && (typeof body!=="string" || body.length>700)) ||
+         (moves!==undefined && (!Array.isArray(moves)||moves.length>30||moves.some((m:unknown)=>typeof m!=="string" || !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(m)))))
+        return reply({error:"Invalid message"},400);
+      if(!token && task!=="clubs" && task!=="openings")
+        return reply({error:"Sign in to use this feature"},403);
+      return reply(await call("academy_social",{actor,task,payload:{id,name,body,nonce,moves}}));
+    }
     if (input.op === "contact") {
       const {task,id,nonce,body,topic}=input;
       if(typeof task !== "string" || task.length>24 ||
@@ -140,7 +153,7 @@ Deno.serve(async (req) => {
     return reply(
       {
         error: [
-          "Invalid player name",
+          "Invalid player name", "Invalid club name", "Already in a club", "Club full", "Club unavailable", "Player unavailable", "Follow limit reached",
           "Name already taken",
           "Choose a player name",
           "Verify your email",

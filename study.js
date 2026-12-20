@@ -217,6 +217,7 @@ function play(m) {
     return;
   }
   if (m.san === moves[at]) {
+    if (chapter) window.dispatchEvent(new Event("studySolved66"));
     if (chapter) saved.done[book.key + ":" + at] = true;
     jump(at + 1);
     feedback = "Correct · " + m.san;

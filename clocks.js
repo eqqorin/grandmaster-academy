@@ -136,7 +136,7 @@ export function setupClocks(open, refresh) {
         name = document.createElement("strong"),
         info = document.createElement("small");
       const state = d.invited
-        ? "Rematch invite"
+        ? d.kind==="friend"?"Friend challenge":"Rematch invite"
         : d.waiting
           ? "Waiting"
           : d.mine

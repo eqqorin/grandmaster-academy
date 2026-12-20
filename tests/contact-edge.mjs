@@ -34,7 +34,9 @@ async function fetch(url, options) {
   assert.equal(options.headers.Authorization, "Bearer fixture-only");
   const data = JSON.parse(options.body);
   if (url.endsWith("/rpc/guest_budget")) return Response.json(budget);
-  assert(url.endsWith("/rpc/academy_contact"));
+  assert(
+    url.endsWith("/rpc/academy_contact") || url.endsWith("/rpc/academy_social"),
+  );
   calls.push(data);
   return Response.json({ state: "off", items: [] });
 }
@@ -103,3 +105,20 @@ assert.equal(calls.length, 2);
 console.log(
   "PASS contact handler validation, auth, network budget, server-derived identity and payload filtering",
 );
+await post({ ...input, op: "social", task: "friends", guest }, 403);
+await post(
+  { ...input, op: "social", task: "openings", guest, moves: ["1.e4"] },
+  400,
+);
+await post(
+  { ...input, op: "social", task: "openings", guest, moves: ["e2e4"] },
+  200,
+);
+await post(
+  { ...input, op: "social", task: "follow", name: "Opponent", guest },
+  200,
+  true,
+);
+assert.equal(calls[3].actor, "u:" + id);
+assert.deepEqual(calls[3].payload, { id: input.id, name: "Opponent" });
+console.log("PASS social guest gates and authenticated actor isolation");

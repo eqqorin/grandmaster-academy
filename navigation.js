@@ -2,12 +2,13 @@
   const nav = document.getElementById("nav"),
     choice = document.getElementById("navChoice");
   const groups = [
-    ["Play", ["online", "arena", "watch"]],
-    ["Puzzles", ["tactics", "rush", "lab", "sprint"]],
-    ["Study", ["paths", "study", "course", "coach", "gameReview", "train", "review"]],
-    ["Openings", ["library", "catalog", "book"]],
-    ["Community", ["players", "hall", "realm"]],
-    ["Personal", ["progress", "account", "settings", "support"]],
+    ["Tools", ["importGame","analysisBoard","explorer","editor","scanner","chessClock","endings"]],
+    ["Training", ["retryGames","gameReview","study","paths","course","coach","train","review","library","catalog","book"]],
+    ["Play", ["online","arena","watch","tactics","rush","lab","sprint"]],
+    ["Community", ["circle","players","groups66","hall","realm"]],
+    ["Account", ["account","progress","activity66"]],
+    ["Settings", ["settings"]],
+    ["Support", ["support"]],
   ];
   const rush = document.createElement("button");
   rush.dataset.page = "rush";
@@ -207,6 +208,34 @@
   const anchor = document.createComment("desktop navigation");
   nav.before(anchor);
   const buttons = [...nav.querySelectorAll("button[data-page]")];
+  const marks = {
+    importGame:"M12 2v13m-5-5 5 5 5-5M4 14v6h16v-6",
+    analysisBoard:"M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18",
+    explorer:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-6 2-2 6 6-2z",
+    editor:"M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4",
+    scanner:"M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 7h10v10H7zM3 12h18",
+    chessClock:"M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 2h6M12 5V2m0 7v5l3 2",
+    endings:"M5 3h14v4l-3 3v6l3 3v2H5v-2l3-3v-6L5 7zM8 10h8M8 16h8",
+    circle:"M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 4q4 0 4 5",
+    study:"M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
+    retryGames:"M3 10a9 9 0 1 1 1 7M3 4v6h6M12 8v5l3 2",
+    gameReview:"M3 4v16h18M6 15l4-5 4 2 6-8",
+    support:"M5 18H3V4h18v14H10l-5 4zM8 9h8M8 13h4",
+    settings:"M2 6h7m4 0h9M9 3v6M2 17h12m4 0h4M15 14v6"
+  };
+  const groupIcons=["explorer","study","endings","circle","gameReview","settings","support"];
+  const ns="http://www.w3.org/2000/svg";
+  for(const button of buttons){
+    const id=button.dataset.page;
+    if(id==="home")continue;
+    const icon=document.createElementNS(ns,"svg");
+    icon.setAttribute("viewBox","0 0 24 24");
+    icon.setAttribute("aria-hidden","true");
+    const path=document.createElementNS(ns,"path");
+    path.setAttribute("d",marks[id]||marks[groupIcons[groups.findIndex(([,ids])=>ids.includes(id))]]);
+    icon.append(path);
+    button.prepend(icon);
+  }
   const empty = document.createElement("p");
   empty.textContent = "No matching tools";
   const filter = () => {
@@ -246,14 +275,17 @@
       const heading = document.createElement("h3");
       heading.textContent = label;
       section.append(heading);
-      for (const id of ids)
-        section.append(buttons.find((b) => b.dataset.page === id));
+      const list=document.createElement("div");
+      list.className="toolRows66";
+      for (const id of ids) list.append(buttons.find((b)=>b.dataset.page===id));
+      section.append(list);
       sections.push(section);
       nav.append(section);
     }
     nav.append(empty);
     filter();
     document.body.classList.add("toolsOpen62");
+    dismiss.autofocus=true;
     drawer.showModal();
     drawer.scrollTop = 0;
   }

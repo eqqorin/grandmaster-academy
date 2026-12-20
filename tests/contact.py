@@ -9,6 +9,9 @@ headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}
 errors=[]
 def backend(who):
  def route(r):
+    if r.request.url.endswith('academy-discord'):
+        assert who==2 and r.request.post_data_json=={'action':'status'}
+        return r.fulfill(json=dict(channels=['announcements','tournaments']),headers=headers)
     if r.request.url.endswith('academy_admin_summary') and who==2:
         return r.fulfill(json=dict(online=2,accounts=2,profiles=2,saved=0,members=2,playing=1,waiting=0,newAccounts=2,synced=1,active=2,results=dict(today=0,total=0,rated=0,draws=0,mates=0,timeouts=0)),headers=headers)
     if not r.request.url.endswith('academy-public'):return r.abort()
@@ -85,6 +88,9 @@ try:
     owner=seat(2)
     owner.evaluate("page('account')")
     owner.click('#adminPanel > summary')
+    expect(owner.locator('#discord-channel option')).to_have_count(2)
+    expect(owner.locator('#discord-send')).to_be_enabled()
+    expect(one.locator('#discord-send')).to_be_hidden()
     owner.click('#ticketPanel summary')
     expect(owner.locator('#ticketInbox')).to_contain_text('<b>Hello!</b>')
     row=owner.locator('#ticketInbox article').filter(has_text="The display needs help.")

@@ -24,6 +24,7 @@
   E("reviewCurrent").onclick = () => {
     E("pgnout").click();
     E("reviewPGN").value = E("pgnbox").value;
+    E("trainingSide").value=E("aside").value;
     page("gameReview");
   };
   function explore(i, alternative = false) {
@@ -124,6 +125,7 @@
   E("reviewStart").onclick = async () => {
     stop();
     let token = run;
+    E("trainSummary").hidden = true;
     rows = [];
     display();
     E("depth").disabled = true;
@@ -264,6 +266,7 @@
         });
         display();
       }
+      window.dispatchEvent(new CustomEvent("review66",{detail:rows}));
       explore(0);
       stop();
       status("Review complete. Select any move to explore its position.");

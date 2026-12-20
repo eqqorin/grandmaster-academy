@@ -1,0 +1,732 @@
+import { Chess } from "./assets/chess.mjs";
+import { request } from "./online.js?v=66";
+import { startScanner } from "./scan.js?v=66";
+import { mountClock } from "./desk.js?v=66";
+import { drills, record, complete, initTraining } from "./training.js?v=66";
+const el = (id) => document.getElementById(id);
+const info = el("insight66"),
+  bridge = el("bridge66"),
+  work = el("workbench66");
+const glyphs = "♔♕♖♗♘♙♚♛♜♝♞♟",
+  types = "KQRBNPkqrbnp",
+  start = new Chess().fen();
+const message = (t) => (el("message66").textContent = t);
+function add(root, tag, text, cb) {
+  const n = document.createElement(tag);
+  n.textContent = text;
+  root.append(n);
+  if (cb) {
+    n.type = "button";
+    n.onclick = cb;
+  }
+  return n;
+}
+const button = (root, text, cb) => add(root, "button", text, cb);
+const square = (i) => "abcdefgh"[i % 8] + (8 - (i >> 3));
+const expand = (fen) =>
+  fen
+    .split(" ")[0]
+    .replaceAll("/", "")
+    .replace(/[1-8]/g, (n) => ".".repeat(+n))
+    .split("");
+const pack = (a) =>
+  a
+    .join("")
+    .match(/.{8}/g)
+    .map((line) => line.replace(/\.+/g, (m) => m.length))
+    .join("/");
+let active = "",
+  game = new Chess(),
+  base = start,
+  flipped = false,
+  selection = "",
+  revision = 0,
+  engine,
+  table,
+  editor = expand(start),
+  ink = "K",
+  queue = [],
+  quiz = 0,
+  solved = false,
+  opened = 0;
+let tree = { next: [] },
+  cursor = tree;
+const sessions = new Map();
+const snapshot = () => ({ base, flipped, game, tree, cursor });
+function restore(s) {
+  ({ base, flipped, game, tree, cursor } = s);
+}
+function init(fen = start) {
+  base = fen;
+  game = new Chess(base);
+  flipped = game.turn() === "b";
+  tree = { next: [] };
+  cursor = tree;
+}
+function setPath(node) {
+  const moves = [];
+  for (let x = node; x.parent; x = x.parent) moves.unshift(x.move);
+  game = new Chess(base);
+  moves.forEach((m) => game.move(m));
+  cursor = node;
+  render();
+}
+function checked(fen) {
+  const fields = fen.trim().split(/\s+/);
+  if (
+    fields.length !== 6 ||
+    fields[0].split("/").length !== 8 ||
+    !/^(-|K?Q?k?q?)$/.test(fields[2])
+  )
+    throw Error("Use a six-field FEN position.");
+  const g = new Chess(fields.join(" ")),
+    list = expand(fields[0]);
+  for (const side of ["w", "b"]) {
+    const kings = side === "w" ? "K" : "k",
+      mine = list.filter(
+        (m) => m !== "." && (m === m.toUpperCase()) === (side === "w"),
+      );
+    if (
+      mine.length > 16 ||
+      mine.filter((m) => m.toLowerCase() === "p").length > 8
+    )
+      throw Error("Too many pieces for one side.");
+    if (
+      side !== g.turn() &&
+      g.isAttacked(square(list.indexOf(kings)), g.turn())
+    )
+      throw Error("The side that just moved cannot be in check.");
+  }
+  for (const [ch, a, b] of [
+    ["K", 60, 63],
+    ["Q", 60, 56],
+    ["k", 4, 7],
+    ["q", 4, 0],
+  ])
+    if (
+      fields[2].includes(ch) &&
+      (list[a] !== (a === 60 ? "K" : "k") || list[b] !== (a === 60 ? "R" : "r"))
+    )
+      throw Error("Remove castling rights for missing kings or rooks.");
+  if (fields[3] !== "-") {
+    const ep = fields[3],
+      dir = g.turn() === "w" ? -1 : 1;
+    if (
+      g.get(ep) ||
+      g.get(ep[0] + (+ep[1] + dir))?.type !== "p" ||
+      g.get(ep[0] + (+ep[1] + dir)).color === g.turn() ||
+      g.get(ep[0] + (+ep[1] - dir))
+    )
+      throw Error("Check the en passant square.");
+  }
+  return g.fen();
+}
+function edited() {
+  return (
+    pack(editor) +
+    " " +
+    el("color66").value +
+    " " +
+    ([...el("castle66").querySelectorAll("input:checked")]
+      .map((n) => n.value)
+      .join("") || "-") +
+    " - 0 1"
+  );
+}
+function fillEditor(fen) {
+  editor = expand(fen);
+  el("color66").value = fen.split(" ")[1];
+  for (const n of el("castle66").querySelectorAll("input"))
+    n.checked = fen.split(" ")[2].includes(n.value);
+}
+function setTool(tool, fen) {
+  try {
+    if (fen) fen = checked(fen);
+    if (window.inMatch) return;
+    if (fen) sessions.delete(tool);
+    page(tool);
+    if (fen) {
+      if (tool === "editor") fillEditor(fen);
+      else init(fen);
+      render();
+    }
+    el(tool).scrollIntoView({ block: "start" });
+  } catch (e) {
+    message(e.message);
+  }
+}
+function visit(id) {
+  if (["analysisBoard", "explorer", "endings"].includes(active))
+    sessions.set(active, snapshot());
+  active = id;
+  revision++;
+  engine?.terminate();
+  engine = null;
+  if (
+    !["analysisBoard", "explorer", "editor", "retryGames", "endings"].includes(
+      id,
+    )
+  )
+    return;
+  el(id).append(work);
+  if (id === "retryGames") {
+    queue = drills();
+    quiz = 0;
+    return loadQuiz();
+  }
+  if (sessions.has(id)) restore(sessions.get(id));
+  else init(id === "endings" ? "7k/8/5K2/8/8/8/8/R7 w - - 0 1" : start);
+  render();
+}
+function loadQuiz() {
+  solved = false;
+  if (!queue.length) {
+    work.hidden = true;
+    let msg = el("emptyDrills66");
+    if (!msg) {
+      msg = add(el("retryGames"), "div", "");
+      msg.id = "emptyDrills66";
+      msg.className = "panel";
+      add(
+        msg,
+        "p",
+        "Review a completed game and choose your side. Positions where a better move was available will appear here.",
+      );
+      button(msg, "Review a game", () => page("gameReview")).className =
+        "primary";
+    }
+    msg.hidden = false;
+    return;
+  }
+  if (el("emptyDrills66")) el("emptyDrills66").hidden = true;
+  init(queue[quiz].fen);
+  render();
+}
+function draw() {
+  const root = el("board66"),
+    edit = active === "editor",
+    pieces = edit ? editor : expand(game.fen());
+  root.replaceChildren();
+  el("promo66").replaceChildren();
+  const targets = selection
+    ? game.moves({ square: selection, verbose: true })
+    : [];
+  const last = cursor.move;
+  for (let k = 0; k < 64; k++) {
+    const i = flipped ? 63 - k : k,
+      s = square(i),
+      ch = pieces[i],
+      n = types.indexOf(ch);
+    const b = button(root, n >= 0 ? glyphs[n] : "", () => tap(i, targets));
+    b.className =
+      "sq " +
+      (((i % 8) + (i >> 3)) % 2 ? "dark" : "light") +
+      (n >= 0 && n < 6 ? " white" : " black");
+    b.dataset.square = s;
+    b.setAttribute(
+      "aria-label",
+      s +
+        (n < 0
+          ? " empty"
+          : (n < 6 ? " white " : " black ") +
+            ["king", "queen", "rook", "bishop", "knight", "pawn"][n % 6]),
+    );
+    b.classList.toggle("selected", s === selection);
+    b.classList.toggle(
+      "legal",
+      targets.some((m) => m.to === s),
+    );
+    b.classList.toggle(
+      "last",
+      !edit && !!last && (last.startsWith(s) || last.slice(2, 4) === s),
+    );
+    if (k % 8 === 0 || k >= 56) add(b, "span", s).className = "coord";
+  }
+}
+function tap(i, targets) {
+  if (active === "editor") {
+    editor[i] = editor[i] === ink ? "." : ink;
+    for (const [ch, a, b] of [
+      ["K", 60, 63],
+      ["Q", 60, 56],
+      ["k", 4, 7],
+      ["q", 4, 0],
+    ])
+      if (i === a || i === b)
+        el("castle66").querySelector('[value="' + ch + '"]').checked = false;
+    render();
+    return;
+  }
+  if (solved && active === "retryGames") return;
+  const s = square(i);
+  if (game.get(s)?.color === game.turn()) {
+    selection = s === selection ? "" : s;
+    draw();
+    return;
+  }
+  const choices = targets.filter((m) => m.to === s);
+  if (choices.length === 1) play(choices[0]);
+  else if (choices.length > 1) {
+    el("promo66").replaceChildren();
+    for (const m of choices) button(el("promo66"), m.san, () => play(m));
+  } else message("Choose a piece and a highlighted destination.");
+}
+function play(m) {
+  if (active === "retryGames") {
+    const card = queue[quiz];
+    if (
+      card.bestU !== m.lan &&
+      !(m.san.endsWith("#") && card.best.endsWith("#"))
+    ) {
+      selection = "";
+      draw();
+      message(m.san + " is legal. Try the engine’s preferred move.");
+      return;
+    }
+    solved = true;
+    complete(card);
+  }
+  if (game.history().length >= 400) {
+    message("Start a new analysis after 400 half-moves.");
+    return;
+  }
+  game.move(m.lan);
+  let child = cursor.next.find((n) => n.move === m.lan);
+  if (!child) {
+    child = { parent: cursor, move: m.lan, san: m.san, next: [] };
+    cursor.next.push(child);
+  }
+  cursor = child;
+  render();
+  if (active === "retryGames") message("Correct · " + m.san);
+}
+function render() {
+  const rev = ++revision;
+  work.hidden = false;
+  engine?.terminate();
+  engine = null;
+  const edit = active === "editor",
+    train = active === "retryGames",
+    fen = edit ? edited() : game.fen();
+  info.replaceChildren();
+  bridge.replaceChildren();
+  message("");
+  selection = "";
+  el("edit66").hidden = !edit;
+  el("fenGroup66").hidden = train || active === "explorer";
+  el("fen66").value = fen;
+  const label = fen.split(" ")[1] === "w" ? "White" : "Black";
+  el("turn66").textContent = edit
+    ? "Place pieces · " + label + " to move"
+    : game.isCheckmate()
+      ? "Checkmate"
+      : game.isStalemate()
+        ? "Stalemate"
+        : game.isDraw()
+          ? "Draw"
+          : label + " to move" + (game.isCheck() ? " · Check" : "");
+  el("prev66").disabled = !cursor.parent;
+  el("next66").disabled = !cursor.next.length;
+  for (const id of ["prev66", "next66", "reset66"])
+    el(id).hidden = edit || train;
+  const line = el("moves66");
+  line.replaceChildren();
+  if (!edit && !train) {
+    const path = [];
+    for (let cur = cursor; cur.parent; cur = cur.parent) path.unshift(cur);
+    for (const node of path) button(line, node.san, () => setPath(node));
+    if (cursor.next.length) {
+      add(line, "small", "Continue");
+      for (const node of cursor.next)
+        button(line, node.san, () => setPath(node)).className = "branch66";
+    }
+    line.scrollTop = line.scrollHeight;
+  }
+  draw();
+  if (train) {
+    const c = queue[quiz];
+    add(
+      info,
+      "small",
+      "From your games · " + (quiz + 1) + " of " + queue.length,
+    );
+    add(info, "h3", c.theme);
+    add(
+      info,
+      "p",
+      solved
+        ? "In the game you played " +
+            c.san +
+            ". Compare the two positions to see what changed."
+        : "You played " + c.san + ". Find a stronger move.",
+    );
+    if (!solved) {
+      button(info, "Hint", () =>
+        message("Consider moving the piece on " + c.bestU.slice(0, 2) + "."),
+      );
+      button(info, "Show move", () =>
+        message("Stockfish suggests " + c.best + "."),
+      );
+    }
+    if (queue.length > 1)
+      button(
+        info,
+        quiz === queue.length - 1 ? "Back to first" : "Next position",
+        () => {
+          quiz = (quiz + 1) % queue.length;
+          loadQuiz();
+        },
+      );
+    button(info, "Analyze position", () => setTool("analysisBoard", c.fen));
+    return;
+  }
+  if (active === "explorer") explore(rev);
+  if (active === "analysisBoard") analyze(rev);
+  if (active === "endings") probe(rev);
+  for (const [id, title] of [
+    ["analysisBoard", "Analyze"],
+    ["editor", "Edit board"],
+    ["endings", "Tablebase"],
+  ]) {
+    if (active !== id)
+      button(bridge, title, () => setTool(id, fen)).className =
+        edit && id === "analysisBoard" ? "primary" : "";
+  }
+  if (!edit && !game.isGameOver())
+    button(bridge, "Play vs Stockfish", () => {
+      if (
+        !el("ahistory").textContent.trim() ||
+        confirm("Replace your current practice position?")
+      )
+        window.practiceFen(fen);
+    });
+  if (active === "analysisBoard") {
+    button(bridge, "New board", () => {
+      init();
+      render();
+    });
+    if (game.history().length)
+      button(bridge, "Review this line", () => {
+        el("reviewPGN").value = game.pgn();
+        page("gameReview");
+      });
+  }
+}
+function analyze(rev) {
+  add(info, "h3", "Stockfish");
+  const out = add(info, "p", "");
+  if (game.isGameOver()) {
+    out.textContent = "Game over";
+    return;
+  }
+  if (window.inMatch) return;
+  out.textContent = "Evaluating…";
+  const w = (engine = new Worker("./assets/stockfish.js"));
+  w.onerror = () => {
+    out.textContent = "Analysis unavailable. Retry after reloading.";
+    w.terminate();
+  };
+  w.onmessage = (e) => {
+    if (rev !== revision) return;
+    const s = String(e.data),
+      m = s.match(/score (cp|mate) (-?\d+).*? pv (.+)/);
+    if (m) {
+      const g = new Chess(game.fen()),
+        san = [];
+      for (const u of m[3].split(" ").slice(0, 6))
+        try {
+          san.push(g.move(u).san);
+        } catch {
+          break;
+        }
+      const score = Number(m[2]) * (game.turn() === "w" ? 1 : -1);
+      out.textContent =
+        (m[1] === "mate"
+          ? (score > 0 ? "White" : "Black") + " mates in " + Math.abs(score)
+          : "White evaluation " +
+            (score > 0 ? "+" : "") +
+            (score / 100).toFixed(2)) +
+        " · " +
+        san.join(" ");
+    }
+    if (s.startsWith("bestmove")) {
+      const best = game
+        .moves({ verbose: true })
+        .find((m) => m.lan === s.split(" ")[1]);
+      if (best)
+        button(info, "Play " + best.san, () => play(best)).className =
+          "primary";
+      w.terminate();
+    }
+  };
+  for (const cmd of [
+    "uci",
+    "setoption name Skill Level value 20",
+    "position fen " + game.fen(),
+    "go depth 11",
+  ])
+    w.postMessage(cmd);
+  add(
+    info,
+    "small",
+    "Depth 11 estimate. Go back and play a different move to keep both continuations.",
+  );
+}
+let catalog;
+async function explore(rev) {
+  const history = game.history({ verbose: true });
+  const title = add(info, "h3", "Opening lines"),
+    box = add(info, "div", "Loading lines…"),
+    foot = add(info, "small", "");
+  let lines;
+  try {
+    catalog ??= Promise.all(
+      [..."abcde"].map(async (c) => {
+        const r = await fetch("./assets/" + c + ".tsv");
+        if (!r.ok) throw Error();
+        return (await r.text())
+          .trim()
+          .split(/\r?\n/)
+          .slice(1)
+          .map((s) => {
+            const [eco, name, pgn] = s.split("\t");
+            return {
+              eco,
+              name,
+              moves: pgn
+                .replace(/\d+\.+/g, "")
+                .trim()
+                .split(/\s+/),
+            };
+          });
+      }),
+    ).then((v) => v.flat());
+    lines = await catalog;
+  } catch {
+    catalog = null;
+    lines = [];
+  }
+  if (rev !== revision) return;
+  const matched = lines.filter((row) =>
+    history.every((m, i) => row.moves[i] === m.san),
+  );
+  const named = matched.find((x) => x.moves.length === history.length);
+  if (named) title.textContent = named.eco + " · " + named.name;
+  const counts = new Map();
+  for (const row of matched) {
+    let m = row.moves[history.length];
+    if (m) counts.set(m, (counts.get(m) || 0) + 1);
+  }
+  const legal = game.moves({ verbose: true });
+  function show(stats = []) {
+    box.replaceChildren();
+    const entries = legal
+      .map((m) => ({
+        m,
+        count: counts.get(m.san) || 0,
+        record: stats.find((x) => x.move === m.lan),
+      }))
+      .filter((r) => r.count || r.record)
+      .sort(
+        (a, b) =>
+          (b.record?.total || 0) - (a.record?.total || 0) || b.count - a.count,
+      );
+    if (!entries.length)
+      box.textContent =
+        "No matching continuations. Try another move or go back.";
+    for (const { m, count, record: r } of entries) {
+      const b = button(box, "", () => play(m));
+      b.className = "line66";
+      add(b, "strong", m.san);
+      add(b, "span", count + " line" + (count === 1 ? "" : "s"));
+      if (r) add(b, "small", r.w + " W · " + r.d + " D · " + r.b + " B");
+    }
+  }
+  show();
+  foot.textContent =
+    "Counts are catalog lines. Checking completed public games…";
+  if (history.length > 30) {
+    foot.textContent = "Only catalog lines are shown beyond 30 half-moves.";
+    return;
+  }
+  try {
+    const stats = await request("social", {
+      task: "openings",
+      moves: history.map((m) => m.lan),
+    });
+    if (rev !== revision) return;
+    if (!Array.isArray(stats)) throw Error();
+    show(stats);
+    foot.textContent = stats.length
+      ? "Lines come from the opening catalog. W, D and B count White wins, draws and Black wins in the latest 10,000 completed public Academy games, or all if fewer."
+      : "Catalog lines only. No completed public games with another move here.";
+  } catch {
+    if (rev === revision)
+      foot.textContent =
+        "Catalog lines only. Public game counts are unavailable.";
+  }
+}
+function probe(rev) {
+  add(info, "h3", "Three-piece endings");
+  const desc = add(
+    info,
+    "p",
+    "Two kings and one pawn, rook, queen, bishop or knight. Results assume perfect play and ignore the move counter and repetition.",
+  );
+  const pieces = game.board().flat().filter(Boolean);
+  if (pieces.length > 3 || game.fen().split(" ")[2] !== "-") {
+    add(
+      info,
+      "strong",
+      "Use the board editor to set up a three-piece ending without castling rights.",
+    );
+    return;
+  }
+  const choices = game.moves({ verbose: true });
+  const status = add(info, "strong", "Calculating locally…");
+  table ??= new Worker("./table.js?v=66", { type: "module" });
+  table.onerror = () => {
+    status.textContent = "Could not load the tablebase.";
+    table?.terminate();
+    table = null;
+  };
+  table.onmessage = (e) => {
+    if (rev !== revision || e.data.fen !== game.fen()) return;
+    const desc = (s) =>
+      s
+        ? (s.winner === "w" ? "White" : "Black") +
+          (s.plies ? " mates in " + Math.ceil(s.plies / 2) : " wins")
+        : "Draw";
+    status.textContent = desc(e.data.score);
+    const sorted = e.data.choices.sort(([, a], [, b]) => {
+      const value = (s) =>
+        !s ? 0 : (s.winner === game.turn() ? 1 : -1) * (100 - s.plies);
+      return value(b) - value(a);
+    });
+    const list = add(info, "div", "");
+    list.className = "tbMoves66";
+    for (const [i, s] of sorted) {
+      const m = choices[i];
+      button(list, m.san + " · " + desc(s), () => play(m)).className = "line66";
+    }
+  };
+  table.postMessage({
+    fen: game.fen(),
+    choices: choices.map((m, i) => [i, m.after]),
+  });
+}
+for (let i = 0; i < 12; i++) {
+  const b = button(el("box66"), "", () => {
+    ink = types[i];
+    for (const n of el("box66").children)
+      n.setAttribute("aria-pressed", String(n === b));
+  });
+  b.append(window.academyPiece(i));
+  b.dataset.piece = types[i];
+  b.setAttribute(
+    "aria-label",
+    (i < 6 ? "White " : "Black ") +
+      ["king", "queen", "rook", "bishop", "knight", "pawn"][i % 6],
+  );
+  b.setAttribute("aria-pressed", String(i === 0));
+}
+for (const key of "KQkq") {
+  const l = add(el("castle66"), "label", ""),
+    cb = add(l, "input", "");
+  cb.type = "checkbox";
+  cb.value = key;
+  cb.checked = true;
+  cb.onchange = render;
+  l.append(
+    { K: "White O-O", Q: "White O-O-O", k: "Black O-O", q: "Black O-O-O" }[key],
+  );
+}
+el("erase66").onclick = () => {
+  ink = ".";
+  for (const n of el("box66").children) n.setAttribute("aria-pressed", "false");
+};
+el("initial66").onclick = () => {
+  fillEditor(start);
+  render();
+};
+el("clear66").onclick = () => {
+  fillEditor("8/8/8/8/8/8/8/8 w - - 0 1");
+  render();
+};
+el("color66").onchange = render;
+el("prev66").onclick = () => setPath(cursor.parent);
+el("next66").onclick = () => setPath(cursor.next[0]);
+el("reset66").onclick = () => setPath(tree);
+el("flip66").onclick = () => {
+  flipped = !flipped;
+  draw();
+};
+el("copy66").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el("fen66").value);
+    message("Position copied.");
+  } catch {
+    el("fen66").select();
+    message("Copy the selected position.");
+  }
+};
+el("load66").onclick = () => {
+  try {
+    const pos = checked(el("fen66").value);
+    if (active === "editor") fillEditor(pos);
+    else init(pos);
+    render();
+  } catch (e) {
+    message("Invalid position. " + e.message);
+  }
+};
+el("importGame").insertAdjacentHTML(
+  "beforeend",
+  '<form class="panel stack66" id="paste66"><label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label><label>Or paste one game<textarea id="text66" required maxlength="32000" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label><small>Up to 240 half-moves. The main line is imported without comments or variations.</small><button class="primary">Open in analysis</button><p id="error66" role="status"></p></form>',
+);
+el("file66").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.size > 32000) {
+    el("error66").textContent = "File too large. Choose a game under 32 KB.";
+    return;
+  }
+  el("text66").value = await f.text();
+  el("error66").textContent = "";
+};
+el("paste66").onsubmit = (e) => {
+  e.preventDefault();
+  try {
+    const g = new Chess();
+    g.loadPgn(el("text66").value);
+    const history = g.history({ verbose: true });
+    if (!history.length || history.length > 240) throw Error();
+    const fen = checked(history[0].before);
+    setTool("analysisBoard", fen);
+    for (const m of history) {
+      game.move(m.lan);
+      const item = { parent: cursor, move: m.lan, san: m.san, next: [] };
+      cursor.next.push(item);
+      cursor = item;
+    }
+    render();
+    record("import");
+  } catch {
+    el("error66").textContent =
+      "Check the PGN. Use one legal game with 1 to 240 half-moves.";
+  }
+};
+startScanner(el("scanner"), (a) => {
+  fillEditor(pack(a) + " w - - 0 1");
+  setTool("editor");
+  message("Review each piece and set the side to move before analysis.");
+});
+mountClock(el("chessClock"));
+initTraining();
+window.addEventListener("visit", (e) => visit(e.detail));
+window.addEventListener("liveStart", () => {
+  revision++;
+  engine?.terminate();
+  table?.terminate();
+  table = null;
+});

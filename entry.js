@@ -1,6 +1,17 @@
 // Only accept public, non-mutating destinations. Account callbacks and invites take precedence.
 const routes = new Set([
   "rush",
+  "analysisBoard",
+  "retryGames",
+  "explorer",
+  "chessClock",
+  "groups66",
+  "circle",
+  "activity66",
+  "editor",
+  "scanner",
+  "endings",
+  "importGame",
   "online",
   "study",
   "support",

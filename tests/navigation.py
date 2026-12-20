@@ -33,7 +33,7 @@ with sync_playwright() as p:
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
  pages=a.locator('#navChoice optgroup option').evaluate_all('items=>items.map(item=>item.value)')
- assert len(pages)==len(set(pages))==24
+ assert len(pages)==len(set(pages))==35
  for target in pages:
   a.click('[data-destination=more]')
   a.click('#nav [data-page="'+target+'"]')

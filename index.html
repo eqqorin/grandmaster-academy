@@ -575,7 +575,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout65" />
+  ><link rel="stylesheet" href="academy.css?v=layout66" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   </head>
   <body>
@@ -602,9 +602,57 @@
       ><button data-page="book">Repertoire</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
+      <button data-page="importGame">Import PGN</button>
+      <button data-page="analysisBoard">Analysis board</button>
+      <button data-page="explorer">Opening explorer</button>
+      <button data-page="editor">Board editor</button>
+      <button data-page="scanner">Scan a board</button>
+      <button data-page="chessClock">Chess clock</button>
+      <button data-page="endings">Endgame tablebase</button>
+      <button data-page="retryGames">Train my mistakes</button>
+      <button data-page="circle">Friends</button>
+      <button data-page="groups66">Clubs & tournaments</button>
+      <button data-page="activity66">Streaks & missions</button>
       <button data-page="study">Study library</button>
       <button data-page="support">Feedback &amp; support</button>
     </nav>
+    <section class="hidden feature66" id="importGame"><h2>Import PGN</h2></section>
+    <section class="hidden feature66" id="analysisBoard"><h2>Analysis board</h2><div id="workbench66" class="layout">
+ <div class="panel">
+  <div id="turn66" class="bar66"></div>
+  <div class="board" id="board66" role="group" aria-label="Interactive chess position"></div>
+  <div id="promo66" class="controls"></div>
+  <div class="controls" id="steps66">
+   <button id="reset66">Start</button><button id="prev66">Back</button><button id="next66">Next</button><button id="flip66">Flip</button>
+  </div>
+  <div id="message66" role="status"></div>
+  <div id="moves66" class="moves66"></div>
+ </div>
+ <div class="panel stack66">
+  <div id="edit66" hidden>
+   <h3>Set up a position</h3><p>Choose a piece, then tap squares to place it. Tap the same piece again to remove it.</p>
+   <div id="box66"></div>
+   <div class="controls"><button id="erase66">Erase</button><button id="clear66">Clear board</button><button id="initial66">Starting position</button></div>
+   <label>Side to move<select id="color66"><option value="w">White</option><option value="b">Black</option></select></label>
+   <details><summary>Castling rights</summary><div id="castle66" class="controls"></div></details>
+  </div>
+  <div id="insight66" class="stack66"></div>
+  <div id="fenGroup66"><label>Position (FEN)<textarea id="fen66" rows="2" maxlength="110" spellcheck="false"></textarea></label>
+   <div class="controls"><button id="load66">Load FEN</button><button id="copy66">Copy</button></div>
+  </div>
+  <div id="bridge66" class="controls"></div>
+ </div>
+</div>
+</section>
+    <section class="hidden feature66" id="explorer"><h2>Opening explorer</h2></section>
+    <section class="hidden feature66" id="editor"><h2>Board editor</h2></section>
+    <section class="hidden feature66" id="scanner"><h2>Scan a board</h2></section>
+    <section class="hidden feature66" id="chessClock"><h2>Chess clock</h2></section>
+    <section class="hidden feature66" id="endings"><h2>Endgame tablebase</h2></section>
+    <section class="hidden feature66" id="retryGames"><h2>Train my mistakes</h2></section>
+    <section class="hidden feature66" id="circle"><h2>Friends</h2></section>
+    <section class="hidden feature66" id="groups66"><h2>Clubs & tournaments</h2></section>
+    <section class="hidden feature66" id="activity66"><h2>Streaks & missions</h2></section>
     <section id="players" class="hidden">
       <div class="panel galleryHeader">
         <small>GRANDMASTER ACADEMY · PUBLIC RECORDS</small>
@@ -1207,6 +1255,7 @@
           Review a completed game using Stockfish. Paste PGN or import the
           current arena game.
         </p>
+        <label>My side <select id="trainingSide"><option value="w">White</option><option value="b">Black</option></select></label>
         <label
           >Engine depth
           <select id="depth">
@@ -1233,6 +1282,9 @@
       </div>
       <div class="panel">
         <h3>Review summary</h3>
+        <div id="trainSummary" hidden>
+
+        <p id="accuracy66"></p><button id="retryReview" class="primary">Train my mistakes</button></div>
         <p id="reviewSummary">No game reviewed yet.</p>
       </div>
       <div class="panel">
@@ -1538,24 +1590,26 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · v65 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v66 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=62"></script>
   <script type="module" src="arena.js?v=61"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=nav65"></script>
+  <script src="review.js?v=66"></script>
+  <script src="navigation.js?v=nav66"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=65"></script>
+  <script type="module" src="online.js?v=66"></script>
   <script type="module" src="gallery.js?v=64"></script>
-  <script type="module" src="players.js?v=64"></script>
+  <script type="module" src="players.js?v=66"></script>
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=64"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
-<script type="module" src="study.js?v=65"></script>
-<script type="module" src="entry.js?v=65"></script>
+<script type="module" src="study.js?v=66"></script>
+<script type="module" src="boards.js?v=66"></script>
+<script type="module" src="community.js?v=66"></script>
+<script type="module" src="entry.js?v=66"></script>
 </body>
 </html>

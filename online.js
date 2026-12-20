@@ -1,5 +1,6 @@
+import {shareCard} from "./training.js?v=66";
 import {setupContact} from "./contact.js?v=65";
-import {setupClocks,formatClock} from "./clocks.js?v=65";
+import {setupClocks,formatClock} from "./clocks.js?v=66";
 import {premoves} from "./premove.js?v=61";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
@@ -56,7 +57,7 @@ function button(parent, text, fn) {
   parent.append(b);
   return b;
 }
-async function request(op, args = {}) {
+export async function request(op, args = {}) {
   const token = await access(),
     headers = { apikey: publishable, "Content-Type": "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
@@ -388,7 +389,7 @@ function showGame(next, latency) {
   actions.replaceChildren();
   if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
   const act = (op) => run(op, { id: game.id, version: game.version });
-  if (!game.waiting || game.result || game.kind !== "friend") {
+  if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
     el("sharing").hidden = true;
     el("shareUrl").value = "";
   }
@@ -407,6 +408,7 @@ function showGame(next, latency) {
       button(actions, "Offer rematch", () => act("rematch"));
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
+      button(actions,"Share result",()=>shareCard(game.result==="1/2-1/2"?"Draw":game.result==="1-0"?"White wins":"Black wins",game.reason+" · "+formatClock(game.seconds,game.inc),new URL('./?go=online',location.href).href,el("netState")));
     }
   } else if (game.waiting) {
     el("gameStatus").textContent =
@@ -415,11 +417,11 @@ function showGame(next, latency) {
           ? "Looking for a rated opponent… Up to 2 minutes."
           : "Looking for a casual opponent… Up to 2 minutes."
         : game.kind === "friend"
-          ? "Send your friend this link"
+          ? game.invited ? game.white+" challenged you" : "Send your friend this link"
           : game.invited
             ? "Rematch requested"
             : "Waiting for rematch";
-    if (game.kind === "friend") {
+    if (game.kind === "friend" && !game.invited) {
       el("sharing").hidden = false;
       el("shareInvite").hidden = typeof navigator.share !== "function";
       el("invitePrivacy").textContent = game.seconds >= 86400
@@ -428,7 +430,8 @@ function showGame(next, latency) {
       el("shareUrl").value =
         location.origin + location.pathname + "?play=guest#play=" + game.id;
     }
-    if (game.invited) button(actions, "Accept rematch", () => act("join"));
+    if (game.invited) button(actions, game.kind==="friend"?"Accept challenge":"Accept rematch", () => act("join"));
+    window.dispatchEvent(new CustomEvent("waiting66",{detail:game}));
     button(actions, "Cancel", () => act("cancel"));
   } else {
     el("gameStatus").textContent =
@@ -462,6 +465,7 @@ function pgn() {
   return board.pgn();
 }
 function review() {
+  el("trainingSide").value=game.side;
   el("reviewPGN").value = pgn();
   page("gameReview");
 }
