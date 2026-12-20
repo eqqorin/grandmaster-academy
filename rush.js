@@ -52,14 +52,16 @@ function finish(reason) {
 function tick() {
   if (!active) return;
   const left = deadline ? Math.max(0, deadline - Date.now()) : 0;
-  el("rushStats").textContent =
+  const seconds = Math.ceil(left / 1000);
+  const display =
     score +
     " solved · " +
     misses +
     "/3 mistakes" +
     (deadline && mode !== "survival"
-      ? " · " + Math.ceil(left / 1000) + "s"
+      ? " · " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0")
       : "");
+  if (el("rushStats").textContent !== display) el("rushStats").textContent = display;
   if (deadline && !left) {
     if (ranked) {
       if (!busy) server("resume");
@@ -200,9 +202,10 @@ function commitMove(m) {
   draw();
 }
 const start = el("rushStart"),
-  kind = el("rushKind"),
-  phase = el("rushPhase"),
-  choice = el("rushMode"),
+  setup = el("rushSetup88"),
+  kind = setup.elements.namedItem("kind"),
+  phase = setup.elements.namedItem("phase"),
+  choice = setup.elements.namedItem("mode"),
   resume = el("rushResume"),
   span = el("rushSpan"),
   list = el("rushLeaders");
@@ -214,7 +217,8 @@ let ranked = false,
   visible = false;
 function controls() {
   start.disabled = busy;
-  phase.disabled = choice.disabled = kind.disabled = active || busy;
+  for(const field of setup.querySelectorAll("fieldset"))field.disabled=active||busy;
+  el("rush").classList.toggle("running88",active);
   start.textContent = active ? "End run" : "Start run";
   resume.hidden = active || busy || kind.value !== "ranked";
 }
@@ -229,6 +233,7 @@ function reset() {
 }
 async function leaders() {
   const ticket = ++request;
+  if(!visible || active || !el("rushRanks88").open)return;
   list.textContent = "Loading standings…";
   try {
     const rows = await rpc(
@@ -243,7 +248,9 @@ async function leaders() {
     for (const r of rows) {
       const b = document.createElement("button"),
         points = document.createElement("strong");
-      b.append("#"+r.place+"  ",flag(r.code),r.handle+(r.mine?" · You":""));
+      const player = document.createElement("span");
+      player.append(flag(r.code), r.handle + (r.mine ? " · You" : ""));
+      b.append("#" + r.place, player);
       points.textContent = r.score + " solved";
       if (r.mine)
         points.textContent +=
@@ -389,21 +396,22 @@ start.onclick = async () => {
   }
 };
 resume.onclick = () => server("resume");
-phase.onchange = choice.onchange = () => {
-  el("rushStats").textContent = "";
-  leaders();
-};
-kind.onchange = () => {
-  controls();
-  status.textContent =
-    kind.value === "ranked"
-      ? "Verified account required. Starting restores any open ranked run."
-      : "Practice · Device best " + bestForChoice();
-};
-function bestForChoice() {
-  mode = choice.value;
-  return best();
+function describe(){
+  mode=choice.value;
+  const high=best();
+  el("rushStats").textContent="";
+  status.textContent=kind.value==="ranked"
+    ? "Compete on the leaderboard. Chess Elo and XP stay unchanged."
+    : (high?"Device best · "+high+" solved":"Practice scores stay on this device.")+" Elo and XP stay unchanged.";
 }
+setup.onchange=event=>{
+  controls();
+  describe();
+  if(event.target.name!=="kind")leaders();
+};
+el("rushRanks88").ontoggle=leaders;
+controls();
+describe();
 span.onchange = el("rushRefresh").onclick = leaders;
 function visitRush({detail}){
   visible = detail === "rush";
@@ -413,6 +421,7 @@ function visitRush({detail}){
   } else if (active && !ranked) finish("Run ended");
   else if (active || busy) {
     reset();
+    el("rushStats").textContent = "";
     status.textContent = "Resume ranked to continue.";
   }
 }

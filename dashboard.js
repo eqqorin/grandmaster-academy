@@ -1,10 +1,10 @@
-import {historyRow,showMyFlag} from "./history80.js?v=87";
+import {historyRow,showMyFlag} from "./history80.js?v=88";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=85";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=87";
-import { quickStart, request, prepareSearch } from "./online.js?v=87";
+import { quickStart, request, prepareSearch } from "./online.js?v=88";
 import { formatClock, pool } from "./clocks.js?v=85";
-import { homePuzzle, nextLesson } from "./academy.js?v=85";
+import { homePuzzle, nextLesson } from "./academy.js?v=88";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
@@ -220,7 +220,7 @@ function renderArchive() {
   }
   for (const row of items.slice(0,expanded?items.length:5)) {
     const game = row.id ? gameCache.get(row.id) : row;
-    const btn = historyRow(row,player,game);
+    const group = historyRow(row,player,game), btn=group.querySelector(".historyOpen88");
     btn.onclick = async () => {
       btn.disabled = true;
       try {
@@ -229,7 +229,7 @@ function renderArchive() {
       } catch { el("historyNote78").textContent = "No moves available. Open Play Online to check the result."; }
       finally { btn.disabled=false; }
     };
-    list.append(btn);
+    list.append(group);
   }
   if (items.length>5) {
     const toggle = document.createElement("button");
@@ -319,7 +319,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=87");
+      const {show} = await import("./games78.js?v=88");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

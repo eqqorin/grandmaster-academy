@@ -14,7 +14,7 @@ with sync_playwright() as p:
     assert a.locator('#tools62 [data-group="Learn"] button').all_text_contents()==['My coach','Learn','Study library']
     assert a.locator('#tools62 [data-group="Games & review"] button').all_text_contents()==['Live Games','Game review','Analysis board','Daily reviews']
     assert a.locator('#tools62 [data-group="Play"] button').all_text_contents()==['Play online','Practice arena']
-    assert a.locator('#tools62 [data-group="Puzzles"] button').all_text_contents()==['Puzzles','Your Daily Three','Puzzle Rush','Puzzle lab','Capture Drill']
+    assert a.locator('#tools62 [data-group="Puzzles"] button').all_text_contents()==['Puzzles','Your Daily Three','Guess the Elo','Puzzle Rush','Puzzle lab','Capture Drill']
     for term in ['Royal Sprint','Chess DNA','Second chance','community boss','My year']:
         a.fill('#tools62 input',term)
         expect(a.locator('#nav button:visible')).to_have_count(0)
@@ -48,7 +48,7 @@ with sync_playwright() as p:
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
  pages=a.locator('#nav [data-page]:not([data-page=home])').evaluate_all('items=>items.map(item=>item.dataset.page)')
- assert len(pages)==len(set(pages))==28
+ assert len(pages)==len(set(pages))==29
  assert not set(pages).intersection({"sprint","variants","ghost","rescueGame","course","road","creator","vision","year","chessDNA","retryGames","showmatch","championship","teamBoss","streams","adventure","rivalry","realm","groups66"})
  assert 'hall' not in pages and not a.locator('#hall,[data-page=hall]').count()
  for target in pages:

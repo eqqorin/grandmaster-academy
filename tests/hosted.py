@@ -12,7 +12,7 @@ with sync_playwright() as p:
  errors=[];calls=[]
  a.on("pageerror",lambda e:errors.append(str(e)))
  a.on('request',lambda r:calls.append(urlsplit(r.url)))
- for path in ['','?go=online','?go=watch','?go=coach','puzzle/?id=03SLJ']:
+ for path in ['','?go=online','?go=watch','?go=coach','?go=guessElo','puzzle/?id=03SLJ']:
     a.goto('https://gmacademy.app/'+path,timeout=60000)
     if not path:
         expect(a.locator('#landing86')).to_be_visible()
@@ -35,7 +35,7 @@ with sync_playwright() as p:
     assert a.evaluate("typeof page==='undefined'")
     assert not a.locator('main>section:visible:not(#account),#signupLevel,#streams,[data-page=streams]').count()
     assert not a.locator("#showmatch,#teamBoss,#championship,#banner68,#year,#sprint,[data-page=ghost],[data-page=variants],[data-page=rescueGame],[data-page=vision],[data-page=creator],[data-page=road],[data-page=course],[data-page=chessDNA],[data-page=retryGames]").count()
-    assert a.locator('footer').text_content().find('v87')>=0
+    assert a.locator('footer').text_content().find('v88')>=0
  for w in (320,390,768,1366):
     a.set_viewport_size(dict(width=w,height=844))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),w

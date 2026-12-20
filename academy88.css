@@ -1,0 +1,235 @@
+/* Daily game, training and player records. Use the selected Academy colors. */
+#guessElo,#rush,#paths {width:min(100%,980px);margin-inline:auto}
+#guessElo {width:min(100%,1030px)}
+.over88 {display:block;font-size:11px!important;font-weight:740;text-transform:uppercase;letter-spacing:.16em;color:var(--ui-accent);line-height:1.45}
+body main :is(#rush,#paths,#guessElo) .over88 + h2 {font:600 clamp(31px,3vw,42px)/1.08 Georgia,serif!important;letter-spacing:-.04em!important;margin:6px 0 10px}
+.line88,.guessHead88 {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.guessHead88 {margin-bottom:14px}
+#guessStatus88:empty,#problem88:empty,#rushStats:empty {display:none}
+#guessStage88 {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(335px,1fr);gap:clamp(18px,3vw,42px);align-items:start}
+.film88 {min-width:0;width:min(100%,max(410px,calc(100svh - 340px)));margin-inline:auto}
+.film88 .line88 {color:var(--ui-muted);font-size:14px;margin-bottom:10px}
+.film88 .line88 strong {color:var(--ui-text)}
+#board88 {width:100%;max-width:none;margin:0;container-type:inline-size}
+#board88 .sq {font-size:10.3cqw;cursor:default}
+#board88 .sq.last {box-shadow:inset 0 0 0 4px #e4ad3caa}
+#board88 .coord {font-size:2.1cqw}
+#guessElo input[type=range] {accent-color:var(--ui-accent);margin:0;padding:0;display:block;min-height:30px;width:100%;cursor:pointer}
+.replayKeys88 {display:grid;grid-template-columns:1fr 1fr 1.65fr 1fr 1fr 1fr;gap:5px}
+body #guessElo .replayKeys88 button {display:grid;place-items:center;padding:0;font-size:14px;min-width:0}
+.replayKeys88 svg {width:21px;height:21px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.timeline88 {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:9px}
+#moves88 {display:flex;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ui-line) transparent}
+body #moves88 button {border:none;min-width:max-content;padding-inline:10px;font-size:14px;min-height:44px;background:none}
+body #moves88 [aria-current] {background:var(--control78);color:var(--ui-accent)}
+body #guessElo #speed88 {padding-inline:8px}
+body main #guessElo .panel {padding:clamp(16px,2vw,26px);margin:0 0 14px;border:1px solid var(--ui-line)!important;border-radius:16px!important}
+body main #guessElo .guessSide88 h3 {font:600 26px/1.16 Georgia,serif;margin:8px 0 0}
+.guessSide88 p {margin:10px 0 20px;font-size:15px;color:var(--ui-muted)}
+.guessSide88 small {color:var(--ui-muted);font-size:13px;display:block}
+.guessSide88 .over88 {color:var(--ui-accent)}
+.guessSide88 .primary {width:100%;margin:18px 0 12px;font-size:16px;min-height:50px!important}
+.estimate88 {display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.estimate88 b {display:flex;gap:9px;align-items:center}
+#guessElo .estimate88 input {width:108px;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}
+.whiteDisc88,.blackDisc88 {display:inline-block;width:15px;height:15px;border-radius:50%;border:1px solid #a9a4ad;background:#fffbec}
+.blackDisc88 {background:#19161f}
+#guessElo #record88 {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:18px 6px}
+#record88>div+div {border-left:1px solid var(--ui-line)}
+#record88 strong {font-size:21px;font-variant-numeric:tabular-nums}
+#guessElo .source88 {text-align:center;font-size:13px;line-height:1.6}
+#score88 strong {color:var(--ui-accent);font-size:44px}
+#score88 small {display:inline;font:500 16px system-ui}
+.actual88 {display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:4px 9px;padding-block:18px;border-bottom:1px solid var(--ui-line)}
+.actual88 strong {font-size:23px;grid-area:1/3/3/4}
+.actual88 small {grid-column:2}
+#copy88 {width:100%;min-height:112px;font-size:16px}
+@media(max-width:800px){
+ #guessStage88 {grid-template-columns:minmax(0,1fr);gap:14px}
+ #guessElo {max-width:510px}
+ #guessElo .guessHead88 {margin-bottom:6px}
+ #guessElo .guessHead88 button {padding:7px;font-size:14px}
+ #guessElo .guessSide88 h3 {font-size:22px}
+ #guessElo .film88 {width:100%}
+ #guessElo .estimate88 {margin:6px 0 0}
+ .guessSide88 p {margin-bottom:10px;font-size:14px}
+}
+/* Rush */
+#rush {max-width:770px}
+#rush .rushWrap88,#paths #syllabus>article {border:1px solid var(--ui-line)!important;border-radius:20px!important;overflow:hidden;background:var(--ui-panel)!important}
+#rush .rushHead88,#paths #syllabus>article {background:radial-gradient(ellipse at 90% 25%,#9461bd2b,transparent 70%),var(--ui-panel)!important}
+.rushHead88 {padding:30px 30% 25px 30px;border-bottom:1px solid var(--ui-line);position:relative}
+.rushHead88:after {content:"";position:absolute;inset:5px 1% 5px auto;width:28%;background:url(assets/knight-study.svg) no-repeat center/contain;pointer-events:none}
+#rush .rushHead88 p {max-width:365px;color:var(--ui-muted);font-size:16px}
+#rushSetup88 {padding:24px 30px 0;display:grid;grid-template-columns:1.65fr 1fr;gap:24px}
+#rushSetup88 fieldset {min-width:0;padding:0;margin:0;border:0}
+#rushSetup88 legend {padding:0;margin-bottom:10px;font-weight:660;font-size:15px}
+#rushMode {grid-column:1/-1}
+#rushSetup88 label {display:block;position:relative;flex:1;cursor:pointer}
+#rushSetup88 input {position:absolute;width:1px;height:1px;opacity:0;min-height:0}
+#rushSetup88 label>span {display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid transparent;border-radius:9px;color:var(--ui-muted);font-weight:620;line-height:1.3}
+#rushSetup88 label:hover>span {color:var(--ui-text);background:var(--control78)}
+#rushSetup88 input:focus-visible + span {outline:3px solid var(--ui-accent);outline-offset:2px}
+#rushSetup88 input:checked + span {background:color-mix(in srgb,var(--ui-accent) 11%,var(--ui-panel));border-color:var(--ui-accent);color:var(--ui-accent)}
+.cards88 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#rushSetup88 .cards88 span {flex-direction:column;gap:4px;background:var(--control78);border:1px solid var(--ui-line);padding:21px 2px 16px;border-radius:14px;color:var(--ui-text)}
+.cards88 svg {width:34px;height:34px;stroke:var(--ui-accent);stroke-width:2.3;fill:none;stroke-linejoin:round;stroke-linecap:round;overflow:visible;margin-bottom:8px}
+.cards88 b {font-size:18px}
+.cards88 small {font-size:13px;font-weight:500;color:var(--ui-muted)}
+#rushSetup88 .cards88 input:checked + span:after {content:"✓";position:absolute;top:9px;right:11px;color:var(--ui-accent);font-size:14px}
+.options88 {display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--ui-bg);font-size:14px}
+#rushSetup88 #rushPhase label:nth-child(3) {flex:1.32}
+#rush #rushStats,#rush #rushStatus {margin:16px 30px 0;color:var(--ui-muted);line-height:1.45;font-size:14px}
+#rush #rushStats {color:var(--ui-accent);font-size:17px}
+#rushActions88 {display:flex;gap:12px;margin:20px 30px 24px}
+#rush #rushActions88 button {min-height:52px;font-size:16px;font-weight:700}
+#rush #rushStart {flex:1;background:var(--ui-action);color:var(--ui-ink);border:none}
+#rush #rushRanks88 {padding:0 30px}
+#rushRanks88 summary {font-size:16px;padding:18px 0}
+#rush #rushRanks88[open]{padding-bottom:22px}
+#rushLeaders button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+#rushLeaders button span {overflow-wrap:anywhere;text-align:left}
+#rushLeaders button strong {max-width:36vw;text-align:right}
+#rush.running88 :is(.rushHead88,#rushSetup88,#rushRanks88) {display:none}
+#rush.running88 .rushWrap88 {padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#rush.running88 :is(#rushStats,#rushStatus) {margin:2px 0}
+#rush.running88 #rushActions88 {grid-column:2;grid-row:1/3;margin:0}
+#rush.running88 #rushStart {background:var(--control78);color:var(--ui-text);font-size:14px;min-height:44px}
+#rush.running88 #rushBoard {grid-column:1/-1;margin:10px auto 0}
+@media(max-width:760px) {
+ #rushSetup88 {grid-template-columns:1fr;gap:17px;padding:18px 15px 0}
+ #rush .rushHead88 {padding:20px 26% 15px 16px}
+ #rush .rushHead88 p {font-size:14px}
+ .cards88 {gap:7px}
+ #rushSetup88 .cards88 span {padding:16px 0 12px}
+ .cards88 b {font-size:clamp(13px,3.8vw,16px)}
+ .cards88 small {font-size:12px}
+ .cards88 svg {width:27px;height:27px}
+ #rushSetup88 .cards88 input:checked + span:after {top:4px;right:6px;font-size:12px}
+ .options88 {font-size:clamp(12px,3.3vw,14px);gap:2px}
+ #rush #rushStats,#rush #rushStatus {margin-inline:15px}
+ #rushActions88 {gap:8px;margin:16px 15px}
+ #rush #rushActions88 button {font-size:14px;padding-inline:10px}
+ #rush #rushRanks88 {padding-inline:15px}
+ #rush.running88 #rushStats {font-size:14px}
+ #rush.running88 #rushStatus {font-size:12px}
+}
+@media(max-width:375px) {
+ #rushSetup88 #rushPhase .options88 {display:grid;grid-template-columns:1fr 1fr}
+}
+/* Lessons */
+#paths .switch78 {max-width:320px;background:none;margin-right:0!important;margin-bottom:4px}
+body main #paths .switch78 button {color:var(--ui-accent)!important;font-size:14px}
+body main #paths #syllabus>article {display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,36%);gap:0 36px;padding:28px 32px 28px 155px;position:relative;min-height:154px;align-content:center}
+#syllabus>article::before {content:"";position:absolute;inset:11px auto 11px 14px;width:122px;background:url(assets/lessons77.svg) no-repeat center/contain}
+body main #syllabus>article .over88 {grid-column:1}
+body main #paths #syllabus>article h2 {margin:4px 0 8px}
+body main #syllabus>article p {font-size:14px;color:var(--ui-muted);margin:0}
+body main #syllabus>article progress {display:block;height:7px;margin-top:12px;accent-color:var(--ui-accent)}
+body main #paths #syllabus>article button {grid-row:1/5;grid-column:2;width:100%;min-height:72px;margin:0;padding:14px 36px 14px 18px;text-align:left;position:relative;line-height:1.3}
+body main #paths #syllabus>article button small {color:#574022!important;display:block;text-transform:uppercase;font-size:10px;letter-spacing:.11em;margin-bottom:4px}
+#syllabus>article button strong {font-size:16px}
+#syllabus>article button:after {content:"›";font:27px Georgia,serif;position:absolute;right:16px;top:50%;transform:translateY(-55%)}
+#paths .levels83 {gap:12px;margin:18px 0}
+body #paths .levels83 button {display:grid;grid-template-columns:42px auto 1fr;align-items:center;gap:10px;text-align:left;padding:16px;border-radius:13px}
+#paths .levels83 small {justify-self:end;margin:0;font-size:14px}
+#paths .levels83 svg {width:36px;opacity:.86}
+#paths .levels83 svg g {fill:#c0baca}
+#paths .levels83 [aria-pressed=true] svg g {fill:#f4cf89}
+body #paths .levels83 [aria-pressed=true] {box-shadow:none;background:color-mix(in srgb,var(--ui-accent) 9%,var(--ui-panel))}
+#paths .levelNote83 {margin:19px 0}
+#paths .topics83 details {border-radius:14px;padding:0 20px;margin-bottom:11px}
+#paths .topics83 details[open] {padding-bottom:18px!important}
+#paths .topics83 summary {display:flex;gap:12px;align-items:center;font-size:16px;min-height:65px;list-style:none;line-height:1.3}
+#paths summary::-webkit-details-marker {display:none}
+#paths .topics83 summary i {font:600 13px system-ui;display:grid;place-items:center;background:var(--control78);border-radius:9px;flex:none;width:34px;height:34px;color:var(--ui-accent)}
+#paths .topics83 summary small {right:30px}
+#paths .topics83 summary:after {content:"";width:8px;height:8px;border-right:2px solid var(--ui-muted);border-bottom:2px solid var(--ui-muted);transform:rotate(45deg);position:absolute;right:4px;top:42%}
+#paths details[open] summary:after {transform:rotate(225deg);top:48%}
+body #paths .topics83 .library {gap:10px;margin:0}
+body main #paths #syllabus .topics83 button.lesson {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 13px;align-items:center;align-content:center;padding:16px;border-radius:12px;min-height:84px;border:1px solid transparent!important}
+body main #paths #syllabus .topics83 button.lesson:hover {border-color:var(--ui-line)!important}
+#paths .lesson i {grid-row:1/3;display:grid;place-items:center;font:600 14px system-ui;border-radius:50%;height:36px;width:36px;color:var(--ui-muted);border:1px solid var(--ui-line);background:var(--ui-bg)}
+#paths .lesson b {grid-area:1/2;margin:0!important;line-height:1.3}
+#paths .lesson span {grid-area:2/2;line-height:1.3;color:var(--ui-muted)}
+#paths .lesson small {grid-area:1/3/3/4;font-size:12px;font-weight:650}
+#paths .lesson[data-status=done] :is(small,i),#paths .done88 summary i {color:#83d8ac!important}
+body[data-ui=light] #paths .lesson[data-status=done] :is(small,i),body[data-ui=light] #paths .done88 summary i {color:#197348!important}
+#paths .lesson[data-status=done] i {background:#56b38b22;border:none}
+#paths .lesson[data-status=next] i {background:var(--ui-action);color:var(--ui-ink);border:none}
+#paths .lesson[data-status=next] i::before {content:"";width:0;height:0;border-block:6px solid transparent;border-left:9px solid #241c11;margin-left:2px}
+body main #paths #syllabus .topics83 button[data-status=next] {border-color:var(--ui-accent)!important;background:color-mix(in srgb,var(--ui-accent) 8%,var(--ui-panel))}
+body #paths .exam83 {min-height:52px;border:1px solid var(--ui-line);font-weight:650;border-radius:12px}
+body #paths .exam83:disabled {opacity:1;background:transparent;color:var(--ui-muted);border:1px dashed var(--ui-line)}
+body #paths .exam83:enabled {background:var(--ui-action);color:var(--ui-ink)}
+@media(max-width:920px) {
+ body #paths .levels83 button {gap:4px;grid-template-columns:36px 1fr;padding:10px;font-size:15px}
+ #paths .levels83 svg {grid-row:1/3;width:30px}
+ #paths .levels83 small {justify-self:start;font-size:13px}
+ body main #paths #syllabus>article {padding-inline:120px 18px;gap:0 16px}
+ #syllabus>article::before {width:94px;left:10px}
+ #paths .topics83 details {padding-inline:12px}
+ #paths .topics83 summary {min-height:56px;font-size:15px;gap:8px;padding-right:72px}
+ #paths .topics83 .lesson small {font-size:11px}
+ body main #paths #syllabus .topics83 button.lesson {padding:11px;gap:4px 10px;min-height:74px}
+ #paths .topics83 button.lesson b {font-size:14px!important}
+ #paths .topics83 button.lesson span {font-size:12px}
+}
+@media(max-width:720px) {
+ #paths .switch78 {max-width:none}
+ body main #paths #syllabus>article {grid-template-columns:1fr;padding:18px}
+ #syllabus>article::before {inset:9px 8px auto auto;width:26%;height:96px}
+ body main #paths #syllabus>article p {max-width:75%;font-size:13px}
+ body main #paths #syllabus>article button {grid-row:auto;grid-column:1;min-height:56px;margin-top:16px;padding-block:10px}
+ #paths .levels83 {gap:5px;margin:13px 0}
+ body #paths .levels83 button {display:flex;flex-direction:column;align-items:center;padding:9px 0;font-size:clamp(12px,3.45vw,15px)}
+ #paths .levels83 svg {width:26px}
+ #paths .levels83 small {font-size:12px}
+ #paths .levelNote83 {margin:13px 0;font-size:14px}
+ #paths .topics83 summary i {height:28px;width:28px;font-size:12px}
+}
+@media(max-width:380px) {
+ #paths .topics83 .lesson small {grid-area:3/2}
+ #paths .topics83 .lesson i {grid-row:1/-1}
+}
+/* A record stays over the game. Never move a player out of a running match. */
+#opponent88 {padding:clamp(16px,4vw,25px);background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);width:min(430px,94vw);max-height:92svh;overflow:auto;border-radius:18px;margin:auto}
+#opponent88::backdrop {background:#07060cd1}
+#playerName88 {margin:0;font:600 24px/1.2 Georgia,serif!important;overflow-wrap:anywhere}
+#opponent88 .line88 button {width:44px;flex:none}
+#opponent88 .time88 {display:block;color:var(--ui-accent);font-weight:650;margin-block:6px}
+.filters88 {display:flex;gap:4px;margin:15px 0}
+#opponent88 .filters88 button {flex:1;padding-inline:3px;font-size:14px}
+#opponent88 [aria-pressed=true] {color:var(--ui-accent);border-color:var(--ui-accent)}
+.meta88 {color:var(--ui-muted);font-size:14px}
+.chart88 {--won88:#54c696;--draw88:#a9a6bb;--lost88:#ec776d;display:flex;align-items:center;gap:clamp(14px,4vw,26px);max-width:440px;margin-block:20px}
+.donut88 {display:grid;place-items:center;width:34%;max-width:144px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--won88) 0 var(--won),var(--draw88) var(--won) var(--held),var(--lost88) var(--held) 100%)}
+.donut88>div {width:76%;height:76%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--ui-panel)}
+.donut88 strong {font-size:clamp(16px,4vw,23px);font-variant-numeric:tabular-nums}
+.chart88 small,.recordBody88>small {color:var(--ui-muted);font-size:13px}
+.legend88 {flex:1;display:grid;gap:12px}
+.legend88>div {display:grid;grid-template-columns:1fr auto 52px;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.legend88 small {text-align:right}
+.legend88 span:before {content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--tone88);border-radius:50%}
+.form88 {display:flex;gap:4px;margin-top:7px}
+.form88 b {display:grid;place-items:center;background:var(--tone88);color:#14141a;height:28px;flex:0 1 32px;min-width:0;border-radius:5px;font-size:13px}
+.win88 {--tone88:#54c696}.draw88 {--tone88:#a9a6bb}.loss88 {--tone88:#ec776d}
+body main #online #boardPanel #opName {max-width:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 0;min-height:38px;background:none;border:none;text-align:left;font-size:16px;font-weight:700;color:var(--ui-accent);opacity:1}
+#opName:enabled:after {content:" ›";font-size:18px}
+body #matches84 .journalRow88 {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+body #matches84 button[data-opponent88]{display:block;max-width:125px;text-align:center;overflow-wrap:anywhere;color:var(--ui-accent);font-size:14px}
+.history80 {display:grid;position:relative;grid-template-columns:3.6em minmax(0,1fr) auto 10px;align-items:center;gap:10px;border-bottom:1px solid var(--ui-line);padding:11px 0;font-size:15px}
+.history80 i {font:22px Georgia;color:var(--ui-accent)}
+body :is(#dashboard62 #recent78,#online #lobby #gamesList) .history80 button {border:none!important;min-height:0;box-shadow:none!important;padding:0!important;background:none!important;width:100%;text-align:left}
+body :is(#dashboard62 #recent78,#online #lobby #gamesList) button.historyOpen88 {position:absolute;inset:0;height:100%;z-index:1}
+body :is(#dashboard62 #recent78,#online #lobby #gamesList) .history80 button:after {content:none}
+body :is(#dashboard62 #recent78,#online #lobby #gamesList) button.seat80 {display:block!important;position:relative;z-index:2;width:fit-content;line-height:1.65;font:inherit;color:var(--ui-accent)!important;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+.history80:hover {background:color-mix(in srgb,var(--ui-accent) 5%,transparent)}
+@media(max-width:560px) {
+ .history80 {font-size:14px;grid-template-columns:3.4em minmax(0,1fr) 10px;gap:6px 9px}
+ body #matches84 button[data-opponent88]{max-width:100px;padding-inline:8px}
+}
+@media(max-width:375px) {
+ .legend88>div {grid-template-columns:1fr auto 43px;gap:5px;font-size:12px}
+ .legend88 small {font-size:11px}
+}

@@ -588,6 +588,7 @@
   <link rel="stylesheet" href="coach84.css?v=84" />
   <link rel="stylesheet" href="experience85.css?v=85" />
   <link rel="stylesheet" href="landing86.css?v=86" />
+  <link rel="stylesheet" href="academy88.css?v=88" />
   <script defer src="pieces.js?v=80"></script>
   <script defer src="landing86.js?v=87"></script>
   <script type="module" src="account.js?v=87"></script>
@@ -706,6 +707,7 @@
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
       <button data-page="dailyThree">Your Daily Three</button>
+      <button data-page="guessElo">Guess the Elo</button>
       <button data-page="importGame">Import PGN</button>
       <button data-page="analysisBoard">Analysis board</button>
       <button data-page="editor">Board editor</button>
@@ -723,6 +725,55 @@
     <section id="ghost" class="hidden hub68"><h2>Ghost Battles</h2><div class="body68"></div><div id="ghostBoard" class="board" aria-label="Ghost Battles position" hidden></div></section>
     <section id="road" class="hidden hub68"><h2>Road to 1000</h2><div class="body68"></div></section>
     <section id="creator" class="hidden hub68"><h2>Creator Academy</h2><div class="body68"></div><div id="creatorBoard" class="board" aria-label="Creator Academy position" hidden></div></section>
+    <section class="hidden" id="guessElo">
+      <div class="guessHead88">
+        <div><small class="over88">Daily challenge</small><h2>Guess the Elo</h2></div>
+        <button data-go="tactics">‹ Puzzles</button>
+      </div>
+      <p id="guessStatus88" role="status">Loading today’s game…</p>
+      <button id="guessRetry88" hidden>Try again</button>
+      <div id="guessStage88" hidden>
+        <div class="film88">
+          <div class="line88"><strong id="clock88"></strong><span id="move88"></span></div>
+          <div class="board" id="board88" role="img" aria-label="Game replay"></div>
+          <input type="range" id="seek88" aria-label="Replay position" min="0" max="1" value="0">
+          <div class="replayKeys88" role="group" aria-label="Replay controls">
+            <button id="first88" aria-label="Starting position"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5l-10 7 10 7Z"/></svg></button>
+            <button id="prev88" aria-label="Previous move"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button id="play88" class="primary">Play</button>
+            <button id="next88" aria-label="Next move"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+            <button id="end88" aria-label="Final position"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+            <button id="flip88" aria-label="Flip board"><svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg></button>
+          </div>
+          <div class="timeline88">
+            <div id="moves88" role="group" aria-label="Game moves"></div>
+            <select id="speed88" aria-label="Playback speed"><option value="1400">½×</option><option value="700" selected>1×</option><option value="350">2×</option><option value="175">4×</option></select>
+          </div>
+        </div>
+        <div class="guessSide88">
+          <article class="panel">
+            <small class="over88" id="day88"></small>
+            <form id="estimates88">
+              <h3>Rate the players</h3>
+              <p>Watch the game and guess each rating from 400 to 3,000. One try per day.</p>
+              <div id="fields88"></div>
+              <button class="primary" id="lock88" type="submit">Reveal ratings</button>
+              <small>Start with 1,000 points. Your average distance from the two ratings comes off your score.</small>
+            </form>
+            <div id="reveal88" hidden>
+              <h3 id="score88" tabindex="-1"></h3>
+              <div id="differences88"></div>
+              <button class="primary" id="share88">Share score</button>
+              <textarea readonly hidden id="copy88" aria-label="Share your score"></textarea>
+              <small id="shared88" role="status"></small>
+            </div>
+            <p id="problem88" role="alert"></p>
+          </article>
+          <div id="record88" class="panel"></div>
+          <p class="source88">Real Lichess games · Glicko-2 ratings<br>New game at midnight UTC. Your Academy Elo stays the same.</p>
+        </div>
+      </div>
+    </section>
     <section class="hidden" id="dailyThree">
       <div class="top67"><button id="exit67" aria-label="Exit to home">‹ Home</button><strong id="title67">Your Daily Three</strong><span id="step67"></span></div>
       <div class="trail67" id="trail67" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -933,7 +984,7 @@
       <div id="match" class="layout" hidden>
         <div class="panel" id="boardPanel">
           <div class="playerStrip">
-            <strong id="opName"></strong><output id="opTime"></output>
+            <button type="button" id="opName" disabled></button><output id="opTime"></output>
           </div>
           <div class="taken85" id="liveTop85" hidden></div>
           <div id="liveBoard" class="board" aria-label="Online chess"></div>
@@ -1265,7 +1316,7 @@
       </div>
     </section>
     <section id="tactics" class="hidden">
-      <div class="switch78"><button data-go="lab">Puzzle Lab</button><button data-go="rush">Puzzle Rush</button><a href="puzzle/">Daily puzzle</a></div>
+      <div class="switch78"><button data-go="lab">Puzzle Lab</button><button data-go="rush">Puzzle Rush</button><a href="puzzle/">Daily puzzle</a><button data-go="guessElo">Guess the Elo</button></div>
       <div class="layout">
         <div class="panel">
           <p id="tturn">Loading chess rules…</p>
@@ -1649,22 +1700,55 @@
       </div>
       <div id="syllabus"></div>
     </section>
-    <section class="hidden" id="rush"><div class="panel"><h2>Puzzle Rush</h2><p>Three strikes end your run. Elo and XP stay unchanged.</p>
-  <div class="rushControls setup78">
-    <label>Phase <select id="rushPhase"><option value="mixed">Mixed</option><option value="opening">Opening</option><option value="middle">Middlegame</option><option value="end">Endgame</option></select></label>
-    <label>Mode <select id="rushMode"><option value="survival">Survival</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label>
-    <label>Play <select id="rushKind"><option value="practice">Practice</option><option value="ranked">Ranked</option></select></label>
-    <button id="rushStart" class="primary" disabled>Start run</button>
-    <button id="rushResume" hidden>Resume ranked</button>
-  </div>
-  <p id="rushStats"></p><p id="rushStatus" role="status">Choose practice or a ranked run.</p>
-  <div id="rushBoard" class="board"></div>
-  <details class="fold78"><summary>Leaderboard</summary><div class="rushControls">
-    <select id="rushSpan" aria-label="Ranking period"><option value="day">Daily</option><option value="week">Weekly</option><option value="all">All time</option></select>
-    <button id="rushRefresh">Refresh</button></div>
-  <small>Best score per player for this phase and mode · UTC · Weeks start Monday</small>
-  <div id="rushLeaders" aria-live="polite"></div>
-  <small>Ranked clocks keep running offline. Survival sessions expire after 24 hours. Practice bests stay on this device.</small></details></div></section><section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
+    <section class="hidden" id="rush">
+      <div class="rushWrap88">
+        <div class="rushHead88">
+          <small class="over88">Tactics challenge</small>
+          <h2>Puzzle Rush</h2>
+          <p>Solve harder puzzles as you go. Three strikes end the run.</p>
+        </div>
+        <form id="rushSetup88">
+          <fieldset id="rushMode" disabled>
+            <legend>Choose a mode</legend>
+            <div class="cards88">
+              <label><input type="radio" name="mode" value="survival" checked><span><svg viewBox="0 0 32 32"><path d="M16 16C11 9 10 9 7 9a7 7 0 0 0 0 14c7 0 11-14 18-14a7 7 0 0 1 0 14c-3 0-5-1-9-7Z"/></svg><b>Survival</b><small>Untimed</small></span></label>
+              <label><input type="radio" name="mode" value="3"><span><svg viewBox="0 0 32 32"><path d="M19 2 5 19h10l-2 11 14-18H17Z"/></svg><b>3 minutes</b><small>Fast pace</small></span></label>
+              <label><input type="radio" name="mode" value="5"><span><svg viewBox="0 0 32 32"><path d="M13 2h6m-3 0v5m9 3 3-3M16 12v6l5 3"/><circle cx="16" cy="18" r="11"/></svg><b>5 minutes</b><small>More time</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset id="rushPhase" disabled>
+            <legend>Game phase</legend>
+            <div class="options88">
+              <label><input type="radio" name="phase" value="mixed" checked><span>Mixed</span></label>
+              <label><input type="radio" name="phase" value="opening"><span>Opening</span></label>
+              <label><input type="radio" name="phase" value="middle"><span>Middlegame</span></label>
+              <label><input type="radio" name="phase" value="end"><span>Endgame</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="rushKind" disabled>
+            <legend>Play</legend>
+            <div class="options88">
+              <label><input type="radio" name="kind" value="practice" checked><span>Practice</span></label>
+              <label><input type="radio" name="kind" value="ranked"><span>Ranked</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <p id="rushStats"></p><p id="rushStatus" role="status">Loading Puzzle Rush…</p>
+        <div id="rushActions88">
+          <button id="rushStart" class="primary" disabled>Start run</button>
+          <button id="rushResume" hidden>Resume ranked</button>
+        </div>
+        <div id="rushBoard" class="board"></div>
+        <details id="rushRanks88" class="fold78"><summary>Leaderboard</summary><div class="rushControls">
+          <select id="rushSpan" aria-label="Ranking period"><option value="day">Daily</option><option value="week">Weekly</option><option value="all">All time</option></select>
+          <button id="rushRefresh">Refresh</button></div>
+          <small>Best score per player for this phase and mode · UTC · Weeks start Monday</small>
+          <div id="rushLeaders" aria-live="polite"></div>
+          <small>Ranked clocks keep running offline. Ranked Survival expires after 24 hours.</small>
+        </details>
+      </div>
+    </section>
+    <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
       <div class="layout">
         <div>
           <div id="campaignClock" hidden>
@@ -2016,33 +2100,33 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v87 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v88 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
-  <script defer src="mate.js?v=85"></script><script defer src="sound.js?v=81"></script>
+  <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=84"></script>
   <script type="module" src="arena.js?v=85"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=80"></script>
   <script defer src="coach.js?v=80"></script>
   <script defer src="review.js?v=85"></script>
-  <script defer src="navigation.js?v=83"></script>
-  <script type="module" src="academy.js?v=85"></script>
-  <script type="module" src="online.js?v=87"></script>
+  <script defer src="navigation.js?v=88"></script>
+  <script type="module" src="academy.js?v=88"></script>
+  <script type="module" src="online.js?v=88"></script>
   <script type="module" src="gallery.js?v=87"></script>
-  <script type="module" src="players.js?v=87"></script>
+  <script type="module" src="players.js?v=88"></script>
 <script type="module" src="discord-admin.js?v=87"></script>
-<script type="module" src="study.js?v=87"></script>
-<script type="module" src="boards.js?v=87"></script>
-<script type="module" src="community.js?v=87"></script>
-<script type="module" src="daily.js?v=87"></script>
-<script type="module" src="hub.js?v=87"></script>
-<script type="module" src="dashboard.js?v=87"></script>
-<script type="module" src="mentor80.js?v=87"></script>
-<script type="module" src="personal84.js?v=87"></script>
-<script type="module" src="experience85.js?v=87"></script>
-<script type="module" src="entry.js?v=83"></script>
+<script type="module" src="study.js?v=88"></script>
+<script type="module" src="boards.js?v=88"></script>
+<script type="module" src="community.js?v=88"></script>
+<script type="module" src="daily.js?v=88"></script>
+<script type="module" src="hub.js?v=88"></script>
+<script type="module" src="dashboard.js?v=88"></script>
+<script type="module" src="mentor80.js?v=88"></script>
+<script type="module" src="personal84.js?v=88"></script>
+<script type="module" src="experience85.js?v=88"></script>
+<script type="module" src="entry.js?v=88"></script>
   </template>
 </body>
 </html>

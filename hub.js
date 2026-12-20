@@ -6,10 +6,10 @@ import {
   button,
   root,
   progress,
-} from "./ui68.js?v=87";
-import { openRescue, practice, stopPractice } from "./practice.js?v=87";
-import { historyData, pieceNames } from "./profile68.js?v=87";
-import { lessons, leaveLessons } from "./lessons68.js?v=87";
+} from "./ui68.js?v=88";
+import { openRescue, practice, stopPractice } from "./practice.js?v=88";
+import { historyData, pieceNames } from "./profile68.js?v=88";
+import { lessons, leaveLessons } from "./lessons68.js?v=88";
 import { drills } from "./training.js?v=85";
 let ticket = 0,
   view = "home",

@@ -403,7 +403,9 @@ function syllabus(){
   meter.max=courses.length;
   meter.value=total;
   meter.setAttribute("aria-label","Course completion");
-  overview.append(node("h2","Lessons"),node("p",total+" of "+courses.length+" lessons mastered"),meter);
+  const eyebrow=node("small","Learning path");
+  eyebrow.className="over88";
+  overview.append(eyebrow,node("h2","Lessons"),node("p",total+" of "+courses.length+" lessons mastered"),meter);
   const levels=node("div","");
   levels.className="levels83";
   levels.role="group";
@@ -423,7 +425,9 @@ function syllabus(){
     for(const tab of levels.children)tab.setAttribute("aria-pressed",String(tab.dataset.tier===tier));
     overview.querySelector("button")?.remove();
     if(pending!==undefined){
-      overview.append(node("button","Continue · "+courses[pending][1],()=>unit(pending)));
+      const resume=node("button","",()=>unit(pending));
+      resume.append(node("small",total?"Continue learning":"Start learning"),node("strong",courses[pending][1]));
+      overview.append(resume);
     }
     intro.textContent=blurb;
     area.replaceChildren();
@@ -436,6 +440,10 @@ function syllabus(){
         if(part.open && part.isConnected && summary.getBoundingClientRect().top<0)
           summary.scrollIntoView({block:"center"});
       };
+      const order=node("i",String(groups.findIndex(g=>g[0]===name)+1).padStart(2,"0"));
+      order.setAttribute("aria-hidden","true");
+      summary.prepend(order);
+      part.classList.toggle("done88",count===rows.length);
       summary.append(node("small",count+" / "+rows.length));
       const list=node("div","");
       list.className="library";
@@ -446,8 +454,13 @@ function syllabus(){
         button.className="lesson";
         button.dataset.unit=id;
         const side=fen?.split(" ")[1]==="b"?"Black":"White";
-        button.append(node("small",mastered(id)?"✓ Mastered":side+" to move"),
-          node("b",title),node("span",steps+(steps===1?" move":" moves")+(meta?.rating?" · Difficulty "+meta.rating:"")));
+        const done=mastered(id);
+        button.dataset.status=done?"done":id===pending?"next":"ready";
+        const emblem=node("i",done?"✓":id===pending?"":String(ids.indexOf(id)+1));
+        emblem.setAttribute("aria-hidden","true");
+        const metaLine=steps+(steps===1?" move":" moves")+(meta?.rating?" · "+meta.rating:"");
+        button.append(emblem,node("b",title),node("span",side+" to move · "+metaLine));
+        if(done||id===pending)button.append(node("small",done?"Mastered":"Up next"));
         list.append(button);
       }
       part.append(list);
@@ -472,6 +485,8 @@ function syllabus(){
   for(const section of sections){
     const ids=section.groups.flatMap(([,rows])=>rows);
     const tab=node("button",section.tier,()=>show(section));
+    const icon=window.academyPiece(({Beginner:5,Intermediate:4,Advanced:1})[section.tier]);
+    tab.prepend(icon);
     tab.append(node("small",ids.filter(mastered).length+" / "+ids.length));
     tab.dataset.tier=section.tier;
     levels.append(tab);

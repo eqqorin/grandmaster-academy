@@ -1,4 +1,4 @@
-import {historyRow,showMyFlag} from "./history80.js?v=87";
+import {historyRow,showMyFlag} from "./history80.js?v=88";
 // A position preview in the lobby is independent of the match and its move handlers.
 import { Chess } from "./assets/chess.mjs";
 const el = id => document.getElementById(id);
@@ -93,7 +93,7 @@ export function showHistory(history, open, player) {
   list.replaceChildren();
   for (const game of history) {
     const row=historyRow(game,player);
-    row.onclick = () => open(game.id);
+    row.querySelector(".historyOpen88").onclick = () => open(game.id);
     list.append(row);
   }
   if (!history.length) list.append(node("p","Your online results will appear here.","empty79"));
@@ -101,7 +101,7 @@ export function showHistory(history, open, player) {
   function expand(full) {
     more.setAttribute("aria-expanded",String(full));
     more.textContent=full?"Show fewer":"Show all";
-    for (const row of list.querySelectorAll("button:nth-child(n+6)")) row.hidden=!full;
+    for (const row of list.querySelectorAll(".history80:nth-child(n+6)")) row.hidden=!full;
   }
   more.onclick=()=>expand(more.getAttribute("aria-expanded")!=="true");
   expand(false);

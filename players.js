@@ -1,3 +1,4 @@
+import {outcomeChart} from "./opponent88.js?v=88";
 import {showCard} from "./custom82.js?v=87";
 import {Chess} from "./assets/chess.mjs";
 import {rpc,renderBoard,flag} from "./gallery.js?v=87";
@@ -67,6 +68,7 @@ function profile(p){
     b.setAttribute("aria-pressed",String(mode===id));
   }
   const stats=add(head,"div","","recordGrid");
+  head.append(outcomeChart(p));
   const rate=p.games?(100*p.wins/p.games).toFixed(1)+"%":"—";
   for(const [label,value] of [["Games",p.games],["Wins",p.wins],["Draws",p.draws],["Losses",p.losses],["Win rate",rate],["Mate wins",p.mates]]){
     const metric=add(stats,"div","","recordMetric");

@@ -22,9 +22,9 @@ with sync_playwright() as pw:
     expect(a.locator('#reconnect')).to_be_hidden()
     expect(a.locator('#record79')).to_contain_text('1 draw')
     assert '1 draws' not in a.inner_text('#record79')
-    expect(a.locator('#gamesList button:visible')).to_have_count(5)
+    expect(a.locator('#gamesList .history80:visible')).to_have_count(5)
     expect(a.locator('#gamesList .Draw')).to_have_count(1)
-    row=a.locator('#gamesList button').first
+    row=a.locator('#gamesList .history80').first
     expect(row).to_contain_text('3 min + 2 sec')
     expect(row.locator('time')).to_contain_text(':23')
     expect(row.locator('.white80')).to_contain_text('Member')
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     expect(row.locator('svg')).to_have_attribute('aria-label','United States')
     a.wait_for_function("document.querySelector('#gamesList .flag80 use').getBBox().width > 0")
     a.click('#history79')
-    expect(a.locator('#gamesList button:visible')).to_have_count(6)
+    expect(a.locator('#gamesList .history80:visible')).to_have_count(6)
     a.click('#flip79')
     expect(a.locator('#preview79 .sq').first).to_have_attribute('data-square','h1')
     expect(a.locator('#preview79 .piece-custom')).to_have_count(32)
