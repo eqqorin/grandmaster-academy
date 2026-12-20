@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout62" />
+  ><link rel="stylesheet" href="academy.css?v=layout63" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   <main>
     <div class="mobile-menu">
@@ -650,7 +650,7 @@
     <section id="online" class="hidden">
       <div class="matchHeader">
         <div>
-          <small>GRANDMASTER ACADEMY · LIVE CHESS</small>
+
           <h2>Play online</h2>
         </div>
         <button id="reconnect">Reconnect</button>
@@ -659,7 +659,7 @@
       <div id="lobby" class="layout">
         <div>
           <article class="panel matchStart">
-            <h3>Find a game</h3>
+
             <p id="identity">Guest · Unrated</p>
             <div class="controls" id="setHandle" hidden>
               <label
@@ -686,14 +686,16 @@
                 <option value="1800+0">Classical · 30 min</option>
               </select>
             </label>
-            <div class="controls">
-              <button class="primary" id="invite">Challenge a friend</button
-              ><button id="casual" disabled>Casual match</button
-              ><button id="rated" disabled>Rated match</button>
+            <div class="matchChoices">
+              <button class="primary" id="casual" disabled>Casual match</button>
+              <button id="rated" disabled>Rated match</button>
+              <button id="instantAI">Stockfish · Unrated</button>
+              <button id="invite">Challenge a friend</button>
             </div>
-            <label><input type="checkbox" id="autoWarm" checked /> Warm up against AI while waiting</label>
-            <p class="muted">Starts after 8 seconds in casual play and ends when your opponent joins.</p>
-            <div class="controls"><button id="instantAI">Play Stockfish · Unrated</button></div>
+            <label class="warmOption">
+              <input type="checkbox" id="autoWarm" checked aria-describedby="warmHelp">
+              <span>AI warm-up <small id="warmHelp">Starts after 8 seconds in the casual queue and ends when a player joins.</small></span>
+            </label>
             <p class="muted">Matchmaking games are public. Friend games and rematches are private.</p>
             <div class="controls">
               <label
@@ -1428,7 +1430,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v62
+    Grandmaster Academy · Independent chess training · v63
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=62"></script>
   <script type="module" src="arena.js?v=61"></script>
