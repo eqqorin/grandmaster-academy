@@ -1,3 +1,4 @@
+import { request } from "./online.js?v=69";
 import { Chess } from "./assets/chess.mjs";
 import { books } from "./books.js?v=65";
 const el = (id) => document.getElementById(id);
@@ -35,28 +36,338 @@ function add(parent, tag, text) {
   parent.append(node);
   return node;
 }
-function shelf() {
-  const root = el("studyShelf");
-  root.replaceChildren();
-  for (const b of [...books, ...saved.own]) {
-    const card = add(root, "button", "");
-    card.type = "button";
-    add(card, "small", b.theme || "My study");
-    add(card, "strong", b.title);
-    add(card, "span", b.players || "Saved on this device");
-    if (b.chapters) {
-      const count = b.chapters.filter(
-        ([ply]) => saved.done[b.key + ":" + ply],
-      ).length;
-      add(
-        card,
-        "small",
-        b.event + " · " + count + "/" + b.chapters.length + " moves found",
-      );
-    }
-    card.onclick = () => openBook(b);
+// Reuse the Academy's legal opening lines. The final move is a recall checkpoint.
+const openings = lessons.map(({ id, eco, name, line, desc }) => ({
+  key: "opening-" + id,
+  title: name,
+  theme: "Opening",
+  players: "Opening academy",
+  event: eco,
+  line: line.join(" "),
+  result: "*",
+  opening: true,
+  chapters: [
+    [
+      line.length - 1,
+      "Recall the next move",
+      "Finish the " + name + " line.",
+      desc,
+      "This is the " + name + " (" + eco + "). " + desc,
+    ],
+  ],
+}));
+saved.stars ??= {};
+saved.recent ??= {};
+let tab = "all",
+  topic = "Any",
+  limit = 12,
+  remote = [],
+  pageOffset = 0,
+  fetchId = 0,
+  active = false;
+const search = el("findStudy71"),
+  order = el("sortStudy71"),
+  compact = el("compact71"),
+  composer = el("composer71");
+const iconFor = {
+  Opening: "♞",
+  Middlegame: "♝",
+  Endgame: "♜",
+  Community: "♟",
+  Personal: "♛",
+};
+const normalize = (text) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[’']/g, "")
+    .replace(/[\u0300-\u036f]/g, "");
+const category = (b) => b.theme || "Personal";
+const star = (b) => Boolean(saved.stars[b.key]);
+function makeButton(root, label, cls, act) {
+  const button = add(root, "button", label);
+  button.className = cls;
+  button.type = "button";
+  button.onclick = act;
+  return button;
+}
+function prepareStudy(pgn = "", title = "") {
+  if (pgn.length > 30000) {
+    notice("Use a PGN under 30,000 characters.");
+    return;
+  }
+  if (
+    pgn &&
+    (el("studyPGN").value || el("studyTitle").value) &&
+    !confirm("Replace the current unsaved study draft?")
+  )
+    return;
+  if (pgn) {
+    el("studyPGN").value = pgn;
+    el("studyTitle").value = title.slice(0, 80);
+  }
+  el("studyReader").hidden = true;
+  el("studyChooser").hidden = false;
+  composer.open = true;
+  el("studyTitle").focus();
+  composer.scrollIntoView({ block: "center" });
+}
+el("fromReview71").onclick = () => {
+  if (window.inMatch) return;
+  const g = new Chess();
+  try {
+    g.loadPgn(el("reviewPGN").value);
+  } catch {
+    return;
+  }
+  const head = g.getHeaders();
+  const title =
+    [head.White, head.Black].filter((v) => v && v !== "?").join(" vs. ") ||
+    "My game review";
+  g.deleteComments();
+  page("study");
+  prepareStudy(g.pgn(), title);
+};
+el("newStudy71").onclick = () => prepareStudy();
+el("authors71").onclick = () => page("creator");
+function resetList() {
+  limit = 12;
+  shelf();
+}
+for (const b of document.querySelectorAll("[data-shelf]"))
+  b.onclick = () => {
+    tab = b.dataset.shelf;
+    topic = "Any";
+    resetList();
+  };
+search.oninput = order.onchange = resetList;
+compact.onclick = () => {
+  saved.compact = !saved.compact;
+  save();
+  shelf();
+};
+el("moreStudies71").onclick = () => {
+  limit += 12;
+  shelf();
+};
+function preview(b, card) {
+  if (b.link) {
+    add(card, "p", b.prompt);
+    return;
+  }
+  if (!b.chapters) {
+    const line = b.line.split(" ").slice(0, 8).join(" ");
+    add(
+      card,
+      "p",
+      line + (b.line.split(" ").length > 8 ? " …" : "") || "Starting position",
+    );
+    return;
+  }
+  const box = add(card, "div", "");
+  box.className = "chapters71";
+  for (const [i, label] of b.chapters.slice(0, 3)) {
+    const btn = makeButton(
+      box,
+      (saved.done[b.key + ":" + i] ? "✓ " : "○ ") + label,
+      "chapter71",
+      () => openBook(b, i),
+    );
+    btn.setAttribute("aria-label", b.title + " · " + label);
+  }
+  if (b.chapters.length > 3) {
+    const expand = makeButton(
+      box,
+      "+" + (b.chapters.length - 3) + " more",
+      "chapter71 more71",
+      () => {
+        expand.remove();
+        for (const [i, label] of b.chapters.slice(3))
+          makeButton(
+            box,
+            (saved.done[b.key + ":" + i] ? "✓ " : "○ ") + label,
+            "chapter71",
+            () => openBook(b, i),
+          );
+      },
+    );
   }
 }
+function shelf() {
+  const root = el("studyShelf"),
+    topics = el("topics71");
+  const all = [...books, ...remote, ...saved.own, ...openings];
+  const query = normalize(search.value.trim()).split(/\s+/);
+  const entries = all.filter((b) => {
+    if (tab === "mine" && category(b) !== "Personal") return false;
+    if (tab === "saved" && !star(b)) return false;
+    if (tab === "picks" && !books.includes(b)) return false;
+    const hay = normalize(
+      [
+        b.title,
+        b.players,
+        category(b),
+        b.event,
+        b.prompt,
+        ...(b.chapters || []).map((c) => c[1]),
+      ].join(" "),
+    );
+    return query.every((word) => hay.includes(word));
+  });
+  topics.hidden = tab !== "topics";
+  topics.replaceChildren();
+  if (!topics.hidden) {
+    for (const group of ["Any", ...Object.keys(iconFor)]) {
+      const n = entries.filter(
+        (b) => group === "Any" || category(b) === group,
+      ).length;
+      const b = makeButton(topics, group + " · " + n, "topic71", () => {
+        topic = group;
+        resetList();
+      });
+      b.setAttribute("aria-pressed", String(group === topic));
+    }
+  }
+  for (const b of document.querySelectorAll("[data-shelf]"))
+    b.setAttribute("aria-pressed", String(b.dataset.shelf === tab));
+  const items = entries.filter((b) => topic === "Any" || category(b) === topic);
+  if (order.value === "az")
+    items.sort((a, b) => a.title.localeCompare(b.title));
+  if (order.value === "recent")
+    items.sort(
+      (a, b) =>
+        (saved.recent[b.key] || b.time || 0) -
+        (saved.recent[a.key] || a.time || 0),
+    );
+  if (order.value === "chapters")
+    items.sort((a, b) => (b.chapters?.length || 0) - (a.chapters?.length || 0));
+  compact.setAttribute("aria-pressed", String(!!saved.compact));
+  root.classList.toggle("compact71", !!saved.compact);
+  root.replaceChildren();
+  el("studyCount71").textContent =
+    items.length + " free " + (items.length === 1 ? "study" : "studies");
+  if (!items.length)
+    add(
+      root,
+      "p",
+      tab === "saved" && !search.value
+        ? "Star a study to save it here."
+        : tab === "mine" && !search.value
+          ? "Create your first study or import a PGN."
+          : "No matching studies.",
+    );
+  el("moreStudies71").hidden = limit >= items.length;
+  for (const b of items.slice(0, limit)) {
+    const row = add(root, "article", ""),
+      mark = add(row, "span", iconFor[category(b)] || "♟");
+    mark.className = "badge71";
+    mark.setAttribute("aria-hidden", "true");
+    const body = add(row, "div", "");
+    const open = async () => {
+      if (b.link) {
+        saved.recent[b.key] = Date.now();
+        save();
+        try {
+          const { openPublishedLesson } = await import("./hub.js?v=71");
+          openPublishedLesson(b.link);
+        } catch {
+          notice("Could not open this community lesson. Reconnect and try again.");
+        }
+      } else openBook(b);
+    };
+    makeButton(body, b.title, "title71", open);
+    const found = b.chapters?.filter(
+      ([i]) => saved.done[b.key + ":" + i],
+    ).length;
+    const info = b.chapters
+      ? [category(b), b.event, found + "/" + b.chapters.length + " solved"]
+      : b.link
+        ? ["Community", b.players]
+        : ["Personal", "This device"];
+    add(body, "small", info.join(" · "));
+    if (b.players && !b.link && !b.opening) add(body, "p", b.players);
+    if (!saved.compact) preview(b, body);
+    const fav = makeButton(row, star(b) ? "★" : "☆", "star71", () => {
+      if (star(b)) delete saved.stars[b.key];
+      else saved.stars[b.key] = true;
+      save();
+      if (tab === "saved") shelf();
+      else updateStar();
+    });
+    function updateStar() {
+      fav.textContent = star(b) ? "★" : "☆";
+      fav.setAttribute("aria-pressed", String(star(b)));
+      fav.setAttribute("aria-label", "Save study · " + b.title);
+    }
+    updateStar();
+  }
+}
+async function community(more = false) {
+  const ticket = ++fetchId,
+    msg = el("community71"),
+    next = el("moreLessons71");
+  if (!more) {
+    remote = [];
+    pageOffset = 0;
+    shelf();
+  }
+  next.hidden = true;
+  msg.textContent = "";
+  if (!navigator.onLine) {
+    msg.textContent = "Offline · Community lessons need a connection.";
+    return;
+  }
+  try {
+    const data = await request("events", {
+      task: "library",
+      offset: pageOffset,
+    });
+    if (ticket !== fetchId || !active) return;
+    if (!Array.isArray(data.items)) throw Error();
+    for (const item of data.items.slice(0, 12)) {
+      if (
+        item.status !== "published" ||
+        !/^([a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$/.test(item.id) ||
+        remote.some((b) => b.link === item.id)
+      )
+        continue;
+      remote.push({
+        link: item.id,
+        key: "creator-" + item.id,
+        theme: "Community",
+        title: item.title,
+        players: item.handle,
+        prompt: item.prompt,
+        time: Date.parse(item.submitted),
+      });
+    }
+    next.hidden = data.items.length <= 12;
+    if (!next.hidden) pageOffset += 12;
+    if (data.items.length) shelf();
+  } catch {
+    if (ticket !== fetchId || !active) return;
+    msg.textContent = "Community lessons are unavailable.";
+    makeButton(msg, "Retry", "", () => community(more));
+  }
+}
+el("moreLessons71").onclick = () => community(true);
+window.addEventListener("visit", ({ detail }) => {
+  active = detail === "study";
+  if (active) community();
+  else {
+    fetchId++;
+    remote = [];
+  }
+});
+window.addEventListener("identityChanged", () => {
+  remote = [];
+  fetchId++;
+  if (active) community();
+  else shelf();
+});
+window.addEventListener("online", () => {
+  if (active) community();
+});
 function jump(ply, prompt = false) {
   at = ply;
   from = "";
@@ -68,7 +379,9 @@ function jump(ply, prompt = false) {
   save();
   render();
 }
-function openBook(b) {
+function openBook(b, start) {
+  saved.recent[b.key] = Date.now();
+  notice("");
   book = b;
   initial = b.initial;
   editing = !b.chapters;
@@ -93,8 +406,8 @@ function openBook(b) {
     chapters.add(new Option(label, String(ply)));
   chapters.add(new Option("Full game", "-1"));
   const first = b.chapters?.[0][0] ?? 0;
-  const position = saved.last[b.key] ?? first;
-  flip = b.key === "century";
+  const position = start ?? saved.last[b.key] ?? first;
+  flip = b.key === "century" || (b.opening && first % 2 === 1);
   jump(Math.min(position, moves.length), true);
   el("readerTitle").scrollIntoView({ block: "start" });
 }
@@ -275,6 +588,8 @@ el("removeStudy").onclick = () => {
     return;
   saved.own = saved.own.filter((b) => b.key !== book.key);
   delete saved.last[book.key];
+  delete saved.stars[book.key];
+  delete saved.recent[book.key];
   for (const k of Object.keys(saved.notes))
     if (k.startsWith(book.key + ":")) delete saved.notes[k];
   save();
@@ -303,6 +618,7 @@ el("createStudy").onsubmit = (e) => {
       return;
     }
     e.target.reset();
+    composer.open = false;
     notice("");
     openBook(b);
   } catch {
