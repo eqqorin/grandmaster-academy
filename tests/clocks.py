@@ -8,7 +8,7 @@ def call(obj):
     db.stdin.flush()
     return json.loads(db.stdout.readline())
 def route(r):
-    if not r.request.url.endswith('academy-public'):return r.abort()
+    if not r.request.url.split('?')[0].endswith('academy-public'):return r.abort()
     result=call(r.request.post_data_json)
     r.fulfill(json=result,status=400 if 'error' in result else 200,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
 try:

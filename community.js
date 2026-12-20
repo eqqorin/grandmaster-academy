@@ -1,5 +1,5 @@
 import { setupActivity } from "./activity.js?v=69";
-import { request, prepareSearch } from "./online.js?v=69";
+import { request, prepareSearch } from "./online.js?v=72";
 import { signedIn } from "./account.js?v=cloud61";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });

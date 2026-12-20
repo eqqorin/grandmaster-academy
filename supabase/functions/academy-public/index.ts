@@ -68,7 +68,12 @@ Deno.serve(async (req) => {
   const reply = (data: unknown, status = 200) =>
     Response.json(data, { status, headers });
   if (!trusted) return reply({ error: "Forbidden" }, 403);
-  if (req.method === "OPTIONS") return new Response(null, { headers });
+  if (req.method === "OPTIONS") {
+    // Cache the browser's preflight permission only. Every POST is still authenticated
+    // and rate limited, and game responses always carry Cache-Control: no-store.
+    headers.set("Access-Control-Max-Age", "600");
+    return new Response(null, { headers });
+  }
   if (req.method !== "POST") return reply({ error: "Forbidden" }, 403);
   try {
     if (Number(req.headers.get("content-length")) > 8192)
