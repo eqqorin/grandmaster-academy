@@ -368,6 +368,7 @@ function auto() {
 }
 function advance() {
   if (step >= lesson.line.length) return;
+  window.academySound?.play(step + 1 === lesson.line.length ? "correct" : "move");
   step++;
   selected = "";
   hinted = false;
@@ -411,6 +412,7 @@ function trainingSquareTap(s) {
   if (m === lesson.line[step]) advance();
   else {
     if (mode === "drill") mistakes++;
+    window.academySound?.play("incorrect");
     feedback = "Legal, but outside the training line. Try again.";
     try {
       rulesAtStep()?.move(m);
