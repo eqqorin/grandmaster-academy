@@ -101,15 +101,15 @@
   tools.append(theme, install);
   document.getElementById('settings').append(tools);
   const toggle=document.createElement("button");
-  toggle.className="royal-menu-toggle";toggle.type="button";toggle.setAttribute("aria-controls","nav");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰  Academy menu";
+  toggle.className="royal-menu-toggle";toggle.type="button";toggle.setAttribute("aria-controls","nav");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰  More tools";
   nav.before(toggle);
   const close=()=>{nav.classList.remove("royal-open");toggle.setAttribute("aria-expanded","false");};
   toggle.onclick=()=>{const open=nav.classList.toggle("royal-open");toggle.setAttribute("aria-expanded",String(open));};
   const icons={home:"♛",hall:"♔",online:"♞",watch:"◉",players:"♟",library:"♗",train:"♟",review:"↻",arena:"♜",tactics:"✦",course:"◇",catalog:"▤",settings:"⚙",coach:"♙",gameReview:"◎",paths:"▣",lab:"✧",book:"▥",progress:"★",account:"◉"};
   for(const b of nav.querySelectorAll("button[data-page]")){const icon=document.createElement("span");icon.className="royal-nav-icon";icon.setAttribute("aria-hidden","true");icon.textContent=icons[b.dataset.page]||"◇";b.prepend(icon);b.addEventListener("click",close);}
   const bottom=document.createElement("nav");bottom.className="royal-bottom";bottom.setAttribute("aria-label","Quick navigation");
-  const destinations=[["home","Home","♛"],["online","Play","♞"],["watch","Live","◉"],["players","Players","♟"],["paths","Learn","♜"],["hall","Rank","♔"],["account","Account","♙"]];
-  for(const [page,label,glyph] of destinations){const b=document.createElement("button");b.type="button";b.dataset.destination=page;const mark=document.createElement("span");mark.className="royal-bottom-icon";mark.setAttribute("aria-hidden","true");mark.textContent=glyph;b.append(mark,document.createTextNode(label));b.onclick=()=>nav.querySelector('[data-page="'+page+'"]').click();bottom.append(b);}
+  const destinations=[["home","Home","⌂"],["online","Play","♞"],["tactics","Puzzles","✦"],["paths","Learn","▤"],["more","More","☰"]];
+  for(const [page,label,glyph] of destinations){const b=document.createElement("button");b.type="button";b.dataset.destination=page;const mark=document.createElement("span");mark.className="royal-bottom-icon";mark.setAttribute("aria-hidden","true");mark.textContent=glyph;b.append(mark,document.createTextNode(label));b.onclick=()=>{if(page==="more"){toggle.click();return;}nav.querySelector('[data-page="'+page+'"]').click();};bottom.append(b);}
   document.body.append(bottom);
   const sync=()=>{for(const b of bottom.querySelectorAll("button")){const active=nav.querySelector(".active")?.dataset.page===b.dataset.destination;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}};
   new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});sync();
