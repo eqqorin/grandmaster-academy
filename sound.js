@@ -14,14 +14,28 @@
   }
   document.addEventListener("pointerdown",unlock,{capture:true,passive:true});
   document.addEventListener("keydown",unlock,{capture:true});
-  const tones = {move:[[430,.045]],capture:[[220,.065]],check:[[650,.09]],correct:[[523,.09],[784,.13]],incorrect:[[220,.13]],win:[[523,.1],[659,.1],[784,.2]],loss:[[392,.12],[262,.18]],warning:[[880,.045]]};
+  const tones = {move:[[430,.045]],capture:[[220,.065]],check:[[650,.09]],correct:[[523,.09],[784,.13]],incorrect:[[220,.13]],win:[[523.25,.12],[659.25,.12],[783.99,.12],[1046.5,.28]],loss:[[392,.12],[262,.18]],warning:[[880,.045]]};
+  function knock(t,heavy=false) {
+    const length=heavy?.095:.065, rate=ctx.sampleRate;
+    const buffer=ctx.createBuffer(1,Math.ceil(rate*length),rate), data=buffer.getChannelData(0);
+    let smooth=0;
+    for(let i=0;i<data.length;i++){
+      const x=i/rate, noise=Math.random()*2-1;
+      smooth=.65*smooth+.35*noise;
+      data[i]=(.55*smooth*Math.exp(-x*95)+.32*Math.sin(2*Math.PI*(heavy?210:340)*x)*Math.exp(-x*65)+.13*Math.sin(2*Math.PI*1050*x)*Math.exp(-x*150))*Math.min(1,x*2000);
+    }
+    const src=ctx.createBufferSource(), gain=ctx.createGain();
+    src.buffer=buffer;gain.gain.value=.65*settings.volume;
+    src.connect(gain);gain.connect(ctx.destination);src.start(t);
+  }
   function play(type) {
-    if(!settings.enabled || !settings.volume || !tones[type]) return;
+    if(!settings.enabled || !settings.volume || !tones[type] && type!=="castle") return;
     unlock();
     if(!ctx)return;
     if(ctx.state !== "running"){ctx.resume().then(()=>{if(ctx.state==="running")play(type);}).catch(()=>{});return;}
     try {
       let t=ctx.currentTime;
+      if(["move","capture","check","castle"].includes(type)){knock(t,type==="capture"||type==="check");if(type==="castle"||type==="check")knock(t+.075);return;}
       for(const [freq,duration] of tones[type]){
         const o=ctx.createOscillator(),g=ctx.createGain();
         o.type=type==="move"||type==="capture"?"triangle":"sine";
