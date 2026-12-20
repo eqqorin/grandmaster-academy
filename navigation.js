@@ -164,7 +164,7 @@
   emblem.className = "gmMark";
   emblem.alt = "";
   brand.prepend(emblem);
-  installBar.append(brand, homeInstall);
+  installBar.append(brand, homeInstall, document.getElementById("activityBell"));
   document.body.prepend(installBar);
   Object.assign(installBar.style, {
     display: "flex",

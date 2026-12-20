@@ -8,6 +8,9 @@ const fixture = readFileSync("tests/clocks.mjs", "utf8")
   .split("`);")[0];
 await db.exec(fixture);
 await db.exec(
+  "create table academy.presence(device text primary key,who text not null,seen timestamptz not null)",
+);
+await db.exec(
   "create table academy.dashboard_admins(user_id uuid primary key)",
 );
 for (const migration of [
@@ -15,6 +18,7 @@ for (const migration of [
   "202612190007_clocks",
   "202612190009_contact",
   "202612190011_community",
+  "202612190015_activity",
 ]) {
   try {
     await db.exec(
@@ -59,7 +63,7 @@ if (process.argv.includes("--browser")) {
   console.log("ready");
   for await (const line of createInterface({ input: process.stdin })) {
     const { who = 0, op, task, name, ...args } = JSON.parse(line),
-      actor = [a, b, c, d][who];
+      actor = [a, b, c, d, guest][who];
     try {
       console.log(
         JSON.stringify(
@@ -77,6 +81,11 @@ if (process.argv.includes("--browser")) {
 for (const role of ["anon", "authenticated"]) {
   await db.exec("set role " + role);
   await assert.rejects(social(a, "friends"), /permission denied/);
+  await assert.rejects(social(a, "activity"), /permission denied/);
+  await assert.rejects(
+    db.query("select * from academy.friend_visibility"),
+    /permission denied/,
+  );
   await assert.rejects(chat(a, "my_tickets"), /permission denied/);
   await assert.rejects(
     db.query("select * from academy.connections"),
@@ -87,6 +96,83 @@ for (const role of ["anon", "authenticated"]) {
 await db.exec("set role service_role");
 await assert.rejects(social(guest, "friends"), /Choose a player/);
 await assert.rejects(social(a, "follow", "One"), /Player unavailable/);
+// Exercise the exact queue and presence filters in the new wrapper.
+const activity = (user) => social(user, "activity");
+await assert.rejects(social(guest, "listed"), /Choose a player/);
+assert.equal((await activity(a)).scope, "hidden");
+await social(a, "listed");
+assert.equal((await activity(a)).scope, "listed");
+assert.equal((await activity(a)).people.length, 0);
+assert.equal((await activity(guest)).people.length, 0);
+assert.deepEqual((await activity(b)).people, [
+  { handle: "One", friend: false },
+]);
+const quick = await play(a, "queue", { seconds: 180, inc: 2, rated: true });
+const q = (await activity(b)).queues[0];
+assert.equal(q.handle, "One");
+assert.equal(q.rated, true);
+assert.equal(q.inc, 2);
+assert.ok(q.ttl <= 120 && q.ttl > 0);
+assert.deepEqual(Object.keys(q).sort(), [
+  "friend",
+  "handle",
+  "inc",
+  "n",
+  "rated",
+  "seconds",
+  "ttl",
+]);
+assert.equal((await activity(a)).queues.length, 0);
+assert.equal((await activity(guest)).queues[0].handle, null);
+await social(b, "block", "One");
+for (const user of [a, b])
+  assert.equal((await activity(user)).people.length, 0);
+assert.equal((await activity(b)).queues.length, 0);
+await social(b, "unblock", "One");
+await social(a, "visible");
+assert.equal((await activity(b)).queues[0].handle, null);
+await social(a, "follow", "Two");
+assert.equal((await activity(b)).people.length, 0);
+await social(b, "follow", "One");
+assert.deepEqual((await activity(b)).people, [{ handle: "One", friend: true }]);
+assert.equal((await activity(b)).queues[0].friend, true);
+await db.exec(
+  "reset role;update academy.friend_visibility set seen=now()-interval '101 seconds';set role service_role",
+);
+assert.equal((await activity(b)).people.length, 0);
+assert.equal((await activity(b)).queues[0].handle, null);
+await db.exec(
+  "reset role; insert into academy.presence values('test','" +
+    a +
+    "',now());set role service_role",
+);
+assert.equal((await activity(b)).queues[0].handle, "One");
+await social(a, "hidden");
+assert.equal((await activity(b)).people.length, 0);
+await social(a, "visible");
+await activity(a);
+assert.equal((await activity(b)).queues[0].handle, "One");
+await db.exec(
+  "reset role;update academy.games set stamp=now()-interval '121 seconds';set role service_role",
+);
+assert.equal((await activity(b)).queues.length, 0);
+await play(a, "cancel", { id: quick.id });
+const slow = await play(a, "queue", { seconds: 259200, inc: 0, rated: false });
+assert.ok((await activity(b)).queues[0].ttl > 600000);
+await db.exec(
+  "reset role;update academy.games set stamp=now()-interval '8 days';set role service_role",
+);
+assert.equal((await activity(b)).queues.length, 0);
+await play(a, "cancel", { id: slow.id });
+const first = await play(guest, "queue", { seconds: 60, inc: 0, rated: false });
+assert.equal((await activity(a)).queues[0].handle, null);
+assert.equal((await activity(guest)).queues.length, 0);
+await play(guest, "cancel", { id: first.id });
+assert.equal((await activity(a)).queues.length, 0);
+await social(b, "unfollow", "One");
+console.log(
+  "PASS private, friend and public visibility, no ids, stale presence, blocks, live and Daily expiry, guest, self and cancellation",
+);
 await social(a, "visible");
 await social(a, "follow", "Two");
 assert.equal((await social(b, "friends")).items[0].online, false);
@@ -106,6 +192,8 @@ assert.equal(
 );
 assert.equal((await social(b, "ping")).invites, 1);
 await assert.rejects(play(c, "join", { id: friend.id }), /Invite unavailable/);
+assert.equal((await activity(c)).queues.length, 0);
+assert.equal((await activity(b)).invites, 1);
 const joined = await play(b, "join", { id: friend.id });
 await chat(a, "chat_ask", friend.id);
 assert.equal((await chat(b, "chat_accept", friend.id)).state, "open");
@@ -139,6 +227,7 @@ const controls = { seconds: 600, inc: 0, rated: true };
 async function match(p, q) {
   await play(p, "queue", controls);
   const game = await play(q, "queue", controls);
+  assert.equal((await activity(d)).queues.length, 0);
   const w = game.side === "w" ? q : p,
     b = game.side === "w" ? p : q;
   const start = await play(w, "move", {

@@ -1,6 +1,6 @@
 import {shareCard} from "./training.js?v=67";
 import {setupContact} from "./contact.js?v=65";
-import {setupClocks,formatClock} from "./clocks.js?v=66";
+import {setupClocks,formatClock} from "./clocks.js?v=69";
 import {premoves} from "./premove.js?v=61";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
@@ -227,6 +227,12 @@ async function loadMatchFlags(data) {
   const name = data.side === "w" ? data.black : data.white;
   el("opName").textContent = (window.academyFlag?.(flags[name])||"") + name + " · " + sideName(data.side==="w"?"b":"w");
 }
+let searchPreset = null;
+export function prepareSearch({seconds,inc,rated}) {
+  if (window.inMatch || (visible && game && !game.result)) return;
+  searchPreset = {seconds,inc,rated};
+  page("online");
+}
 function showLobby(data) {
   chat(null);
   pre.waiting(false);
@@ -314,8 +320,18 @@ function showLobby(data) {
       ? "Invitation ready. Select Join game to accept."
       : "Ready to play.",
   );
+  if (searchPreset) {
+    const {seconds, inc, rated} = searchPreset;
+    searchPreset = null;
+    clocks.choose(seconds,inc);
+    const action = el(rated ? "rated" : "casual");
+    status("Clock set. Select " + action.textContent + " to search for an opponent.");
+    action.focus();
+    action.scrollIntoView({block:"center"});
+  }
 }
 function showGame(next, latency) {
+  searchPreset = null;
   const hadPreview = !!preview;
   preview = null;
   const switched = next.id !== game?.id,
@@ -655,6 +671,7 @@ el("copyInvite").onclick = async () => {
 el("reconnect").onclick = () =>
   game && !game.result ? run("read", { id: game.id }) : run("lobby");
 window.addEventListener("identityChanged", () => {
+  searchPreset = null;
   epoch++;
   selected = "";
   disconnect();
@@ -669,6 +686,7 @@ window.addEventListener("rivalry68",e=>{
 });
 window.addEventListener("visit", ({ detail }) => {
   visible = detail === "online";
+  if (!visible) searchPreset = null;
   if (visible) {
     el("period").value = "all";
     if(rivalryTarget){const id=rivalryTarget;rivalryTarget=null;run("read",{id});}

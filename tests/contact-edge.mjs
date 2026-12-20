@@ -142,6 +142,10 @@ await post(
 );
 assert.equal(calls[3].actor, "u:" + id);
 assert.deepEqual(calls[3].payload, { id: input.id, name: "Opponent" });
+await post({ op: "social", task: "listed", guest }, 403);
+await post({ op: "social", task: "activity", guest, actor: "u:" + id }, 200);
+assert.equal(calls.at(-1).actor,calls[0].actor);
+assert.deepEqual(calls.at(-1).payload,{});
 console.log("PASS social guest gates and authenticated actor isolation");
 
 const pick = {

@@ -1,4 +1,5 @@
-import { request } from "./online.js?v=68";
+import { setupActivity } from "./activity.js?v=69";
+import { request, prepareSearch } from "./online.js?v=69";
 import { signedIn } from "./account.js?v=cloud61";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
@@ -63,7 +64,8 @@ async function friends() {
       visible = add(check, "input");
     visible.type = "checkbox";
     visible.checked = data.visible;
-    check.append("Show when I’m online to mutual friends");
+    check.append(data.listed ? "Show my online and queue status to all named players" : "Show my online and queue status to mutual friends");
+    button(cards, "Alerts & privacy", () => activity.open(true));
     add(
       cards,
       "small",
@@ -75,6 +77,8 @@ async function friends() {
       try {
         await call(visible.checked ? "visible" : "hidden");
         note.textContent = "Preference saved.";
+        check.lastChild.textContent = "Show my online and queue status to mutual friends";
+        activity.refresh();
       } catch {
         visible.checked = !visible.checked;
         note.textContent = "Unable to update. Try again.";
@@ -108,6 +112,7 @@ async function friends() {
           p.blocked ? "Unblock" : p.following ? "Unfollow" : "Follow back",
           async () => {
             await call(op, { name: p.handle });
+            activity.refresh();
             await friends();
           },
         );
@@ -137,9 +142,9 @@ window.addEventListener(
       const action = (text, task) =>
         button(r, text, async () => {
           await call(task, { name: handle });
+          activity.refresh();
           await load();
         });
-      if (rel?.online) add(r, "strong", "Online");
       if (rel?.blocked) action("Unblock", "unblock");
       else {
         action(
@@ -155,6 +160,7 @@ window.addEventListener(
             )
           ) {
             await call("block", { name: handle });
+            activity.refresh();
             await load();
           }
         });
@@ -317,25 +323,9 @@ function alerts(turns, invites) {
     alertButton.hidden ? "Play" : "Play · " + alertButton.textContent,
   );
 }
-let lastPoll = 0;
-async function poll() {
-  if (
-    !signedIn() ||
-    document.hidden ||
-    window.inMatch ||
-    Date.now() - lastPoll < 45000
-  )
-    return;
-  const ticket = authRev;
-  lastPoll = Date.now();
-  try {
-    const { turns, invites } = await call("ping");
-    if (ticket !== authRev) return;
-    alerts(turns, invites);
-  } catch {
-    if (ticket === authRev) alerts(0, 0);
-  }
-}
+const activity = setupActivity({call, signedIn, prepareSearch, alerts, onScope: () => {
+  if (view === "circle") friends();
+}});
 const panel = add(el("sharing"), "div", "", "controls");
 let invitation = "",
   recipient = "";
@@ -394,24 +384,17 @@ window.addEventListener("visit", ({ detail }) => {
   if (detail !== "online") clearInvite();
   if (detail === "circle") friends();
   if (detail === "groups66") teams();
-  if (detail === "home") {
-    lastPoll = 0;
-    poll();
-  }
+  if (detail === "home") activity.refresh();
   if (detail === "online") alerts(0, 0);
 });
 window.addEventListener("identityChanged", () => {
   authRev++;
   version++;
   alerts(0, 0);
-  lastPoll = 0;
+  activity.reset();
   clearInvite();
   cards.replaceChildren();
   clubs.replaceChildren();
   if (view === "circle") friends();
   if (view === "groups66") teams();
-  poll();
 });
-document.addEventListener("visibilitychange", poll);
-setInterval(poll, 60000);
-poll();

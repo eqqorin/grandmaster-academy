@@ -1184,3 +1184,51 @@ body #banner68:not([hidden]){width:100%;display:block;margin-top:12px;background
  .hub68 .controls{justify-content:center}
  .hub68 .lab68 .controls button{flex:1 0 auto}
 }
+
+/* Player alerts stay out of the board and the bottom navigation. */
+body .academy-install-bar strong{margin-right:auto;min-width:0;line-height:1.2}
+body .academy-install-bar .royal-install{white-space:nowrap}
+body .academy-install-bar #activityBell{display:grid;place-items:center;position:relative;flex:0 0 44px;width:44px;height:44px;padding:0;background:transparent!important;color:var(--ui-accent)!important;border:1px solid var(--ui-line)!important;border-radius:50%;box-shadow:none!important}
+#activityDot{position:absolute;top:-2px;right:-3px;min-width:18px;padding:1px 4px;border-radius:12px;background:var(--ui-action);color:var(--ui-ink);font:800 11px/16px system-ui}
+#activityLive{width:1px;height:1px;position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+#activityNotice{position:fixed;z-index:140;top:calc(9px + env(safe-area-inset-top));right:max(12px, calc((100vw - 1150px) / 2));width:min(410px,calc(100vw - 24px));display:flex;align-items:center;background:var(--ui-panel);border:1px solid var(--ui-accent);border-radius:16px;box-shadow:0 6px 22px #0005;padding:4px}
+body #activityNotice button,body #activityPanel button{background:none!important;border:none!important;box-shadow:none!important;color:var(--ui-accent)!important;font-size:14px;font-weight:650;min-height:44px;padding:7px 9px;line-height:1.4}
+body #activityNotice #activityOpen{flex:1;text-align:left;overflow-wrap:anywhere}
+body #activityNotice #activityDismiss,body #activityPanel #closeActivity{font-size:22px;width:44px;flex-shrink:0;color:var(--ui-text)!important}
+body #activityPanel{background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);width:min(460px,calc(100vw - 24px));padding:14px 18px 16px;border-radius:20px;max-height:84vh;max-height:84dvh;overscroll-behavior:contain;margin:auto;box-shadow:0 14px 50px #0007;scrollbar-width:thin}
+body #activityPanel::backdrop{background:#07090caa}
+body:has(#activityPanel[open]){overflow:hidden}
+#activityPanel .activityHead,#activityPanel .row69{display:flex;align-items:center;justify-content:space-between;gap:6px}
+body #activityPanel h2{font:750 21px/1.3 system-ui;color:var(--ui-text);margin:0}
+body #activityPanel h3{color:var(--ui-accent);font:650 16px/1.4 system-ui;margin:20px 0 5px}
+#activityPanel small,#activityPanel p{font-size:13px;line-height:1.5;color:var(--ui-muted);margin:0}
+#activityPanel p{font-size:14px;color:var(--ui-text);margin:8px 0}
+#activityPanel .row69{padding:4px 0;border-top:1px solid var(--ui-line);overflow-wrap:anywhere;font-size:14px}
+#activityPanel .row69>div{min-width:0}
+#activityPanel .row69 .who69{font-size:15px;text-align:left;padding:0;color:var(--ui-text)!important;overflow-wrap:anywhere;min-width:0;max-width:100%}
+#activityPanel .row69 .friend69{font-size:12px;margin-left:5px}
+#activityPanel .row69 .clock69{display:block;padding-bottom:5px}
+#activityPanel .row69 .queued69,#activityPanel .row69 .present69{margin-left:auto;white-space:nowrap}
+#activityPanel .row69 .queued69{color:var(--ui-accent)}
+#activityPanel .row69 .present69::before,#activityPanel .row69 .queued69::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#52ba80;margin-right:6px;vertical-align:1px}
+#activityPanel .row69 .queued69::before{background:currentColor}
+body #activityPanel .set69,body #activityPanel #activityAccount{background:var(--ui-action)!important;color:var(--ui-ink)!important;border-radius:10px;flex-shrink:0;padding-inline:12px}
+#activityAccount{width:100%;margin-top:16px}
+#activityPrefs{background:var(--ui-bg);border:1px solid var(--ui-line);border-radius:12px;padding:0 12px;font-size:14px}
+#activityPrefs summary{cursor:pointer;line-height:44px;color:var(--ui-text);font-weight:600}
+#activityPrefs label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ui-text);margin:0}
+body #activityPrefs input[type=checkbox]{min-height:0;width:20px;height:20px;padding:0;margin:0;accent-color:var(--ui-accent)}
+#activityPrefs #visibilityLabel{display:grid;margin-top:16px}
+#activityPrefs select{width:100%;min-width:0;font-size:16px}
+#scopeFeedback{display:block;margin:10px 0}
+body #activityBell[hidden],#activityNotice[hidden],body #activityPanel [hidden],#activityDot[hidden]{display:none!important}
+@media(max-width:380px){
+ body .academy-install-bar{gap:4px!important;padding-inline:8px!important}
+ body .academy-install-bar .royal-install{font-size:12px!important;padding:3px!important}
+ body .academy-install-bar strong{font-size:13px}
+ body #activityPanel{padding:12px}
+}
+body:has(#activityNotice:not([hidden])) #activityDot{opacity:0}
+#activityNotice #activityOpen:before,.playerSummary :is(.present69,.queued69):before{content:"";display:inline-block;vertical-align:2px;width:8px;height:8px;margin-right:8px;background:#52ba80;border-radius:50%}
+#activityNotice[data-kind="queue"] #activityOpen:before,.playerSummary .queued69:before{background:var(--ui-accent)}
+body .playerSummary :is(.present69,.queued69){font-size:14px;color:var(--ui-text)}
