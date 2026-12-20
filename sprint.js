@@ -1,6 +1,6 @@
 import {Chess} from "./assets/chess.mjs";
-import {rpc,flag} from "./gallery.js?v=46";
-import {access} from "./account.js?v=cloud42a";
+import {rpc,flag} from "./gallery.js?v=61";
+import {access} from "./account.js?v=cloud61";
 
 const el=id=>document.getElementById(id);
 const start=el("sprintStart"), status=el("sprintStatus"), panel=el("sprintPlay"),

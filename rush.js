@@ -1,5 +1,5 @@
-import { rpc, flag } from "./gallery.js?v=46";
-import { access } from "./account.js?v=cloud42a";
+import { rpc, flag } from "./gallery.js?v=61";
+import { access } from "./account.js?v=cloud61";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
 let pool = [],
@@ -16,10 +16,15 @@ let pool = [],
   mode = "survival";
 const root = el("rushBoard"),
   status = el("rushStatus");
+function bestKey() {
+  return phase.value === "mixed" ? mode : mode + ":" + phase.value;
+}
 function best() {
   try {
     return (
-      Number(JSON.parse(localStorage.getItem("gm-rush-v1") || "{}")[mode]) || 0
+      Number(
+        JSON.parse(localStorage.getItem("gm-rush-v1") || "{}")[bestKey()],
+      ) || 0
     );
   } catch {
     return 0;
@@ -36,7 +41,7 @@ function finish(reason) {
   let high = best();
   try {
     const data = JSON.parse(localStorage.getItem("gm-rush-v1") || "{}");
-    data[mode] = Math.max(high, score);
+    data[bestKey()] = Math.max(high, score);
     localStorage.setItem("gm-rush-v1", JSON.stringify(data));
   } catch {}
   status.textContent =
@@ -64,7 +69,9 @@ function next() {
   closePromotion();
   if (!active) return;
   const target = 400 + score * 75;
-  const candidates = pool.filter((p) => !used.has(p[0]));
+  const candidates = pool.filter(
+    (p) => !used.has(p[0]) && (phase.value === "mixed" || phase.value === p[5]),
+  );
   if (!candidates.length) return finish("All puzzles completed");
   candidates.sort((a, b) => Math.abs(a[3] - target) - Math.abs(b[3] - target));
   const near = candidates.slice(0, Math.min(8, candidates.length));
@@ -193,6 +200,7 @@ function commitMove(m) {
 }
 const start = el("rushStart"),
   kind = el("rushKind"),
+  phase = el("rushPhase"),
   choice = el("rushMode"),
   resume = el("rushResume"),
   span = el("rushSpan"),
@@ -205,7 +213,7 @@ let ranked = false,
   visible = false;
 function controls() {
   start.disabled = busy;
-  choice.disabled = kind.disabled = active || busy;
+  phase.disabled = choice.disabled = kind.disabled = active || busy;
   start.textContent = active ? "End run" : "Start run";
   resume.hidden = active || busy || kind.value !== "ranked";
 }
@@ -224,7 +232,7 @@ async function leaders() {
   try {
     const rows = await rpc(
       "rush_board",
-      { kind: choice.value, span: span.value },
+      { kind: choice.value + ":" + phase.value, span: span.value },
       await access(),
     );
     if (ticket !== request) return;
@@ -269,7 +277,7 @@ async function server(action, uci = null) {
       "rush_play",
       {
         action,
-        kind: choice.value,
+        kind: choice.value + ":" + phase.value,
         run_id: run?.id ?? null,
         seq: run?.seq ?? null,
         uci,
@@ -284,7 +292,8 @@ async function server(action, uci = null) {
       leaders();
       return;
     }
-    if (choice.value !== data.mode) {
+    if (choice.value !== data.mode || phase.value !== data.phase) {
+      phase.value = data.phase || "mixed";
       choice.value = data.mode;
       leaders();
     }
@@ -354,7 +363,17 @@ start.onclick = async () => {
     if (!pool.length) {
       const r = await fetch("assets/problems.json");
       if (!r.ok) throw Error();
-      pool = await r.json();
+      pool = (await r.json()).map((p) => {
+        const [board, , , , , move] = p[1].split(" ");
+        return [
+          ...p,
+          board.replace(/[^qrbnQRBN]/g, "").length <= 4
+            ? "end"
+            : Number(move) <= 15
+              ? "opening"
+              : "middle",
+        ];
+      });
     }
     if (ticket !== epoch) return;
     mode = choice.value;
@@ -377,7 +396,7 @@ start.onclick = async () => {
   }
 };
 resume.onclick = () => server("resume");
-choice.onchange = () => {
+phase.onchange = choice.onchange = () => {
   el("rushStats").textContent = "";
   leaders();
 };

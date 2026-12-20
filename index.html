@@ -566,8 +566,8 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout60" />
-  <script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
+  ><link rel="stylesheet" href="academy.css?v=layout61" />
+  <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   <header>
     <div>
       <h1><img class="gmMark" src="assets/192.png" alt=""> GRANDMASTER ACADEMY</h1>
@@ -675,7 +675,9 @@
                   id="handle"
                   maxlength="20"
                   placeholder="3–20 letters, digits or _" /></label
-              ><button id="saveHandle">Save name</button>
+              ><label id="profileLevelLabel">What’s your chess level?
+<select id="profileLevel"><option value="">Choose your level</option><option value="400">Beginner · 400</option><option value="800">Intermediate · 800</option><option value="1200">Advanced · 1200</option><option value="1600">Expert · 1600+</option></select>
+<small>Starting Academy rating · Expert starts at 1600. Existing ratings stay unchanged.</small></label><button id="saveHandle">Save name</button>
             </div>
             <button id="loginOnline" data-go="account">
               Sign in for rated play
@@ -1272,6 +1274,7 @@
     </section>
     <section class="hidden" id="rush"><div class="panel"><h2>Puzzle Rush</h2><p>Three mistakes end your run. Rush never changes chess Elo or academy XP.</p>
   <div class="rushControls">
+    <label>Phase <select id="rushPhase"><option value="mixed">Mixed</option><option value="opening">Opening</option><option value="middle">Middlegame</option><option value="end">Endgame</option></select></label>
     <label>Mode <select id="rushMode"><option value="survival">Survival</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label>
     <label>Play <select id="rushKind"><option value="practice">Practice</option><option value="ranked">Ranked</option></select></label>
     <button id="rushStart" class="primary">Start run</button>
@@ -1283,7 +1286,7 @@
   <div class="rushControls"><h3>Global bests</h3>
     <select id="rushSpan" aria-label="Ranking period"><option value="day">Daily</option><option value="week">Weekly</option><option value="all">All time</option></select>
     <button id="rushRefresh">Refresh</button></div>
-  <small>Best completed score per player in this mode · UTC · Weeks start Monday</small>
+  <small>Best score per player for this phase and mode · UTC · Weeks start Monday</small>
   <div id="rushLeaders" aria-live="polite"></div>
   <small>Ranked clocks keep running offline. Survival sessions expire after 24 hours. Practice bests stay on this device.</small></div></section><section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
       <div class="controls">
@@ -1384,7 +1387,9 @@
  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div></div>
               <button class="primary" type="submit" id="passwordLogin">Sign in</button>
-              <button type="button" id="registerPlayer">Create account</button>
+              <details id="signupOptions"><summary>New player level</summary><label id="signupLevelLabel">What’s your chess level?
+<select id="signupLevel"><option value="">Choose your level</option><option value="400">Beginner · 400</option><option value="800">Intermediate · 800</option><option value="1200">Advanced · 1200</option><option value="1600">Expert · 1600+</option></select>
+<small>Starting Academy rating · Expert starts at 1600. Existing ratings stay unchanged.</small></label></details><button type="button" id="registerPlayer">Create account</button>
             </form>
             <details><summary>Forgot password?</summary>
               <p>Enter your email above and request a code. After verifying it, select Change password.</p>
@@ -1428,20 +1433,20 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v60
+    Grandmaster Academy · Independent chess training · v61
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=sound52"></script>
-  <script type="module" src="arena.js?v=sound52"></script>
+  <script type="module" src="arena.js?v=61"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
   <script src="navigation.js?v=nav60"></script>
   <script type="module" src="academy.js?v=rush57"></script>
-  <script type="module" src="account.js?v=cloud42a"></script>
-  <script type="module" src="online.js?v=sound52"></script>
-  <script type="module" src="gallery.js?v=46"></script>
-  <script type="module" src="players.js?v=46"></script>
-  <script type="module" src="sprint.js?v=sound52"></script>
-<script type="module" src="rush.js?v=60"></script>
+  <script type="module" src="account.js?v=cloud61"></script>
+  <script type="module" src="online.js?v=61"></script>
+  <script type="module" src="gallery.js?v=61"></script>
+  <script type="module" src="players.js?v=61"></script>
+  <script type="module" src="sprint.js?v=61"></script>
+<script type="module" src="rush.js?v=61"></script>
 </html>

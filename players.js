@@ -1,5 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
-import {rpc,renderBoard,flag} from "./gallery.js?v=46";
+import {rpc,renderBoard,flag} from "./gallery.js?v=61";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};
