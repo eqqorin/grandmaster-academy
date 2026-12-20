@@ -17,7 +17,7 @@ with sync_playwright() as p:
   r.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
  a.route('https://*.supabase.co/**',route)
  a.goto('http://127.0.0.1:8105/')
- a.click('.realmGate')
+ a.select_option('#navChoice','realm')
  a.click('[data-house=dawn]:is(button)')
  expect(a.locator('#realmContent')).to_contain_text('Your banner · Golden Dawn')
  a.click('button:text-is("Last week")')

@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><link
     rel="icon"
     type="image/png"
-    href="assets/192.png"
+    href="assets/64.png"
   /><meta
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
@@ -16,9 +16,9 @@
   /><meta
     name="description"
     content="Free independent chess training with guided lessons, tactics, endgames and local Stockfish game analysis."
-  /><link rel="manifest" href="app.webmanifest" /><link
+  /><link rel="manifest" href="app.webmanifest?v=60" /><link
     rel="apple-touch-icon"
-    href="assets/192.png"
+    href="assets/180.png"
   /><title>Grandmaster Academy</title
   ><style>
     * {
@@ -566,11 +566,11 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout59" />
+  ><link rel="stylesheet" href="academy.css?v=layout60" />
   <script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   <header>
     <div>
-      <h1>♞ GRANDMASTER ACADEMY</h1>
+      <h1><img class="gmMark" src="assets/192.png" alt=""> GRANDMASTER ACADEMY</h1>
       <small>THE ROAD TO MASTERY</small>
     </div>
     <small>LIVING KINGDOM</small>
@@ -777,7 +777,7 @@
       </div>
     </section>
     <div class="legacy-hero royal-hero" id="legacyHero">
- <div class="royal-heading"><small>THE LIVING KINGDOM</small><h2>Grandmaster<br>Academy</h2>
+ <div class="royal-heading"><img class="gmHero" src="assets/emblem.png" alt="Grandmaster Academy"><small>THE LIVING KINGDOM</small><h2>Grandmaster<br>Academy</h2>
  <div class="controls"><button class="primary" data-go="online">Play online</button><button data-go="paths">Enter campaign</button></div></div>
  <div class="royal-community">
  <div><strong id="royalOnline">—</strong><small>Online now</small></div>
@@ -1270,7 +1270,22 @@
       </p>
       <div id="syllabus"></div>
     </section>
-    <section class="hidden" id="rush"><div class="panel"><h2>Puzzle Rush</h2><p>Start easy and climb. Three mistakes end the run. Training rating is unaffected. Personal best is stored on this device.</p><label>Mode <select id="rushMode"><option value="survival">Survival</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label> <button id="rushStart" class="primary">Start run</button> <button data-go="lab">Puzzle Lab</button><p id="rushStats"></p><p id="rushStatus" role="status"></p><div id="rushBoard" class="board"></div></div></section><section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
+    <section class="hidden" id="rush"><div class="panel"><h2>Puzzle Rush</h2><p>Three mistakes end your run. Rush never changes chess Elo or academy XP.</p>
+  <div class="rushControls">
+    <label>Mode <select id="rushMode"><option value="survival">Survival</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label>
+    <label>Play <select id="rushKind"><option value="practice">Practice</option><option value="ranked">Ranked</option></select></label>
+    <button id="rushStart" class="primary">Start run</button>
+    <button id="rushResume" hidden>Resume ranked</button>
+    <button data-go="lab">Puzzle Lab</button>
+  </div>
+  <p id="rushStats"></p><p id="rushStatus" role="status">Practice as a guest or rank with a verified account and player name.</p>
+  <div id="rushBoard" class="board"></div>
+  <div class="rushControls"><h3>Global bests</h3>
+    <select id="rushSpan" aria-label="Ranking period"><option value="day">Daily</option><option value="week">Weekly</option><option value="all">All time</option></select>
+    <button id="rushRefresh">Refresh</button></div>
+  <small>Best completed score per player in this mode · UTC · Weeks start Monday</small>
+  <div id="rushLeaders" aria-live="polite"></div>
+  <small>Ranked clocks keep running offline. Survival sessions expire after 24 hours. Practice bests stay on this device.</small></div></section><section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
       <div class="controls">
         <label
           >Practice focus
@@ -1413,7 +1428,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v59
+    Grandmaster Academy · Independent chess training · v60
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=sound52"></script>
   <script type="module" src="arena.js?v=sound52"></script>
@@ -1421,12 +1436,12 @@
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=nav54"></script>
+  <script src="navigation.js?v=nav60"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud42a"></script>
   <script type="module" src="online.js?v=sound52"></script>
   <script type="module" src="gallery.js?v=46"></script>
   <script type="module" src="players.js?v=46"></script>
   <script type="module" src="sprint.js?v=sound52"></script>
-<script type="module" src="rush.js?v=58"></script>
+<script type="module" src="rush.js?v=60"></script>
 </html>
