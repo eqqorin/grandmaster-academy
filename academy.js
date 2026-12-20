@@ -687,7 +687,7 @@ function submit(m) {
     draw();
     return;
   }
-  window.academySound?.play(step + 1 >= item[2].length || game.isGameOver() ? "correct" : m.captured ? "capture" : "move");
+  window.academySound?.play(step + 1 >= item[2].length || game.isGameOver() ? "win" : m.captured ? "capture" : "move");
   step++;
   if (step < item[2].length && !game.isGameOver()) {
     let reply = game.move(item[2][step++]);

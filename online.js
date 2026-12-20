@@ -305,6 +305,8 @@ function showGame(next, latency) {
   preview = null;
   const switched = next.id !== game?.id,
     changed = switched || game.version !== next.version;
+  const endedNow = !switched && !game.result && !!next.result;
+  const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
   if (switched || practice && (!next.waiting || next.result)) stopPractice();
   game = next;
@@ -333,6 +335,9 @@ function showGame(next, latency) {
     selected = "";
     board = new Chess();
     for (const move of game.moves) board.move(move);
+    const lastMove=board.history({verbose:true}).at(-1);
+    if(endedNow && ["1-0","0-1"].includes(game.result)) window.academySound?.play(game.result===(game.side==="w"?"1-0":"0-1")?"win":"loss");
+    else if(opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
     paint();
     el("liveMoves").textContent = board
       .history()
@@ -524,7 +529,7 @@ function practiceMove(move) {
   const position = practice;
   if (!position || position.isGameOver()) return;
   const played = position.move(move);
-  window.academySound?.play(position.isCheck() ? "check" : played.captured ? "capture" : "move");
+  window.academySound?.play(position.isCheckmate() ? (position.turn()==="b"?"win":"loss") : played.san.startsWith("O-O")?"castle":position.isCheck() ? "check" : played.captured ? "capture" : "move");
   selected = "";
   paint();
   if (position.turn() === "b" && !position.isGameOver()) {

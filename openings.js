@@ -368,7 +368,7 @@ function auto() {
 }
 function advance() {
   if (step >= lesson.line.length) return;
-  window.academySound?.play(step + 1 === lesson.line.length ? "correct" : "move");
+  window.academySound?.play(step + 1 === lesson.line.length ? "win" : "move");
   step++;
   selected = "";
   hinted = false;
