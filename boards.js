@@ -1,7 +1,7 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
-import { request } from "./online.js?v=84";
-import { nextDrills, record, complete, initTraining } from "./training.js?v=84";
+import { request } from "./online.js?v=85";
+import { nextDrills, record, complete, initTraining } from "./training.js?v=85";
 const el = (id) => document.getElementById(id);
 const info = el("insight66"),
   bridge = el("bridge66"),

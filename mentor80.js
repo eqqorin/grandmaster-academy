@@ -1,8 +1,8 @@
 import {Chess} from "./assets/chess.mjs";
-import {homePuzzle,nextLesson} from "./academy.js?v=84";
+import {homePuzzle,nextLesson} from "./academy.js?v=85";
 import {puzzles} from "./library-data.js?v=76";
-import {renderBoard} from "./gallery.js?v=84";
-import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=84";
+import {renderBoard} from "./gallery.js?v=85";
+import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=85";
 
 const el=id=>document.getElementById(id);
 const key="gm-coach80:"+(window.academyLocalProfile||"guest");
@@ -144,7 +144,7 @@ function plan(chosen) {
   el("trend80").textContent=[recall,trend()].filter(Boolean).join(". ");
   el("trend80").hidden=!el("trend80").textContent;
   el("privacy80").textContent=saved?
-    "Your last 20 distinct game reviews stay in this browser profile. Choose your side in Game review. Review the same moves again to replace that entry.":
+    "Patterns use up to 20 recent reviews. Your coaching history is part of account sync. Choose your side in Game review. Review the same moves again to replace that entry.":
     "Storage unavailable. Your new coaching notes will last only for this visit.";
 }
 window.addEventListener("visit",({detail})=>{if(detail==="coach")plan();});

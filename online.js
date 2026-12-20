@@ -1,12 +1,12 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=84";
-import { liveInput } from "./live-input.js?v=75";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=85";
+import { liveInput } from "./live-input.js?v=85";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
-import {shareCard} from "./training.js?v=84";
+import {shareCard} from "./training.js?v=85";
 import {setupContact} from "./contact.js?v=65";
-import {setupClocks,formatClock} from "./clocks.js?v=79";
+import {setupClocks,formatClock} from "./clocks.js?v=85";
 import {premoves} from "./premove.js?v=84";
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=84";
+import { access, signedIn } from "./account.js?v=85";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
@@ -69,6 +69,7 @@ let runningOp,
   online = false;
 const chat=setupContact(request);
 const clocks=setupClocks(id=>run("read",{id}),()=>run("lobby"));
+window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("read",{id})};
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
@@ -301,6 +302,11 @@ async function run(op, args = {}) {
   if (op === "lobby") clocks.disconnect();
   if (op !== "read" && op !== "move") status("Connecting…");
   try {
+    if(op==="read" && game?.waiting && args.id===game.id && game.kind==="queue" && game.rated){
+      const pairedId=await window.pair85?.(game);
+      if(seq!==epoch||ticket!==flight||!visible)return;
+      if(pairedId){args={id:pairedId};pendingRead.id=pairedId;}
+    }
     const network = request(op,args,pendingRead?.controller);
     const listen = seat && seat.id === args.id && (op === "move" || op === "read");
     let pushed = false;
@@ -423,6 +429,7 @@ function showLobby(data) {
   showPlayer(data,signedIn());
   el("loginOnline").hidden = signedIn();
   clocks.lobby(data,signedIn());
+  window.refreshDesk85?.();
   el("period").value = data.period || "all";
   displayCounts();
   showLeaders(data, seePlayer);
@@ -544,6 +551,8 @@ function showGame(next, latency) {
     if(endedNow && ["1-0","0-1"].includes(game.result)) window.academySound?.play(game.result===(game.side==="w"?"1-0":"0-1")?"win":"loss");
     else if(opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
     if (!waiting) paint();
+    if(opponentMoved && !switched && !waiting && lastMove?.color!==game.side && lastMove)window.motion85?.("liveBoard",lastMove);
+    if(!waiting)window.material85?.("live",confirmedMoves,game.side,board);
     el("liveMoves").textContent = notation.join(" ");
     el("liveMoves").scrollTop = el("liveMoves").scrollHeight;
   }
@@ -565,6 +574,9 @@ function showGame(next, latency) {
           : "Connected · Synchronizing",
   );
   const actions = el("gameActions");
+  if((paired || runningOp==="queue"&&live()) && game.seconds<86400)window.paired85?.(game.id);
+  el("searchRange85").hidden=!(game.waiting&&game.kind==="queue"&&game.rated&&!game.result);
+  if(!el("searchRange85").hidden)el("searchRange85").textContent="Starts within 200 Elo · Expands by 5 Elo each second";
   actions.replaceChildren();
   if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
   const act = (op) => run(op, { id: game.id, version: game.version });
@@ -679,6 +691,12 @@ function tick() {
     if (clock.textContent !== clockText) clock.textContent = clockText;
     clock.classList.toggle("running", !!running);
     clock.classList.toggle("low", !!running && time <= 10);
+    const warning=!!running && ms>0 && ms<30000;
+    if(warning && color===game.side && clock.dataset.warned!==game.id){
+      clock.dataset.warned=game.id;
+      window.buzz85?.();
+    }
+    clock.classList.toggle("warning85",warning);
     if (
       running &&
       ms <= 0 &&
@@ -758,6 +776,7 @@ function sendMove(m) {
   previewAt = performance.now();
   selected = "";
   run("move", { id: game.id, version: game.version, move: played.lan });
+  window.motion85?.("liveBoard",played);
   paint();
   tick();
   window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");

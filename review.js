@@ -58,6 +58,7 @@
     flipped = E("trainingSide").value === "b";
     E("reviewWorkspace").hidden = E("trainSummary").hidden = true;
     E("performance84").hidden=E("alts84").hidden=true;
+    E("turn85").hidden=true;
     E("line70").open = false;
     E("reviewBoard").replaceChildren();
     list.replaceChildren();
@@ -75,6 +76,7 @@
     );
   }
   window.addEventListener("liveStart", interrupt);
+  window.addEventListener("visit",({detail})=>{if(detail!=="gameReview")window.findComeback85=false;});
   E("reviewStop").onclick = interrupt;
   E("edit70").onclick = () => {
     setup(E("reviewSetup").hidden);
@@ -128,7 +130,7 @@
           : headers.Result[color === "w" ? 0 : 2],
       );
   }
-  function drawArrow(m) {
+  function drawArrow(m,reply=false) {
     const arrow = E("arrow70");
     arrow.style.display = m ? "block" : "none";
     if (!m) return;
@@ -145,7 +147,8 @@
     const marker = E("reviewBoard").querySelector(".mark70");
     if (marker && x > a) marker.classList.add("left70");
     const length = Math.hypot(a - x, b - y) - 33;
-    const path = arrow.firstElementChild;
+    const path = reply?arrow.firstElementChild.cloneNode(false):arrow.firstElementChild;
+    if(reply){path.id="threat85";arrow.append(path);}
     path.setAttribute(
       "d",
       `M 9 -7 H ${length - 27} V -20 L ${length} 0 L ${length - 27} 20 V 7 H 9 Z`,
@@ -163,7 +166,8 @@
     if (branch >= 0) {
       for (const san of r.line.slice(0, branch + 1)) m = g.move(san);
     } else if (!before) m = g.move(best ? r.bestU : r.played);
-    const mark = best ? (branch > 0 ? "" : "✓") : symbols[r.label] || "";
+    if(mode==="reply")m=g.move(r.refutation);
+    const mark = mode==="reply"?"":best ? (branch > 0 ? "" : "✓") : symbols[r.label] || "";
     const surface = E("reviewBoard");
     surface.replaceChildren();
     stage.dataset.grade = best ? "Best" : r.label || "";
@@ -197,7 +201,25 @@
       if (i % 8 === 7) add(d, "span", sq[1], "coord rank71");
       if (sq === m?.to && mark) add(d, "span", mark, "mark70");
     }
+    E("threat85")?.remove();
     drawArrow(m);
+    const lesson=E("consequence85");lesson.replaceChildren();
+    lesson.hidden=!r.label;
+    if(r.label){
+      if(mode==="played" && branch<0 && r.loss>=0.65 && r.refutation){
+        try{
+          const test=new ChessRules(g.fen()),move=test.move(r.refutation);
+          drawArrow(move,true);
+          add(lesson,"span","Red arrow · "+move.san+(test.isCheckmate()?" delivers mate.":move.captured?" captures the "+openingPieceNames[move.captured]+" on "+move.to+".":move.san.includes("+")?" forces a reply to check.":" is Stockfish’s strongest reply at this depth."));
+          const see=add(lesson,"button","See reply");
+          see.onclick=()=>changeMode("reply");
+        }catch{}
+      }
+      if(!g.isGameOver()){
+        const alternative=add(lesson,"button","Play from here");
+        alternative.onclick=()=>window.arena85(g.fen(),g.turn());
+      }
+    }
     const alts=E("alts84");
     alts.hidden=!(r.candidates?.length>1);
     const area=alts.querySelector("div");area.replaceChildren();
@@ -205,7 +227,7 @@
     const pending = !r.label;
     const value = pending ? 0 : best || before ? r.before : r.after;
     // A root score is not a fresh evaluation of a deeper variation.
-    const evaluation = pending ? "—" :
+    const evaluation = pending || mode==="reply" ? "—" :
       branch > 0
         ? g.isCheckmate()
           ? g.turn() === "w"
@@ -224,11 +246,12 @@
     meter.firstElementChild.style.height =
       (flipped ? 100 - white : white) + "%";
     meter.dataset.flip = String(flipped);
-    meter.style.visibility = pending || branch > 0 ? "hidden" : "";
+    meter.style.visibility = pending || branch > 0 || mode==="reply" ? "hidden" : "";
     E("eval71").title =
       "Evaluation bar · " +
       (branch > 0 ? "Return to the game for scores" : evaluation);
-    meter.setAttribute("aria-label", "White evaluation " + evaluation);
+    meter.setAttribute("aria-label", "White evaluation " + evaluation+". Compare before and after.");
+    meter.setAttribute("aria-pressed",String(before));
     meter.lastElementChild.textContent = evaluation;
     meter.lastElementChild.classList.toggle(
       "top70",
@@ -267,6 +290,10 @@
         " of " +
         r.line.length +
         " · Select Played to return to the game.";
+    }
+    if(mode==="reply"){
+      E("reviewPosition").textContent=r.number+" "+r.san+" · "+m.san;
+      E("reason70").textContent="Engine continuation after your move. Select Played to return.";
     }
     E("analysis70").dataset.grade = best ? "Best" : r.label || "";
     E("line70").hidden = pending;
@@ -367,6 +394,13 @@
     if (next !== "best") revealMove(list.querySelector('[data-ply="' + chosen + '"]'));
     showBoard();
   }
+  window.jump85=i=>{
+    if(filter!=="All")filters[0].click();
+    select(i,true,true);
+  };
+  const meter=E("meter70");
+  meter.onclick=()=>{if(rows[chosen]?.label)changeMode(mode==="before"?"played":"before");};
+  meter.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();meter.click();}};
   E("before70").onclick = () => changeMode("before");
   E("reviewAlternative").onclick = () => {
     branch = -1;
@@ -633,7 +667,7 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
-      const cacheID=JSON.stringify([moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const cacheID=JSON.stringify(["analysis85",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
       const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
         c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
       if(hit){
@@ -803,6 +837,23 @@
           note="";
           label="Brilliant";
         }
+        let refutation=null;
+        if(loss>=0.65 && played!==prev.u){
+          const uci=next.pv.trim().split(/\s+/);
+          if(uci[0]===played&&uci[1]){
+            try{refutation=new Chess(m.after).move(uci[1]).lan;}catch{}
+          }
+          const position=new Chess(m.before),recommended=position.move(prev.u);
+          const why=position.isCheckmate()?"ends the game immediately":
+            recommended.captured?"takes the "+openingPieceNames[recommended.captured]+" on "+recommended.to:
+            recommended.promotion?"promotes the pawn":
+            recommended.san.includes("+")?"forces the opponent to answer check":
+            after.moves().some(s=>s.endsWith("#")) && !position.moves().some(s=>s.endsWith("#"))?"prevents mate in one":
+            recommended.from===m.from && !position.isAttacked(recommended.to,position.turn()) && after.isAttacked(m.to,after.turn())?
+            "keeps the "+openingPieceNames[recommended.piece]+" off an attacked square":"";
+          if(why)reason+=" "+prev.best+" "+why+".";
+          else if(variation.length>=3)reason+=" After "+prev.best+" "+variation[1]+", you have "+variation[2]+".";
+        }
         let sign = m.color === "w" ? 1 : -1;
         const turn = m.before.split(" ")[5];
         const resultText = (ev) => {
@@ -824,7 +875,7 @@
           side: m.color,
           reason,
           line: variation,
-          candidates:prev.lines,
+          candidates:prev.lines,refutation,
           beforeText: scoreText(
             prev.score * sign,
             prev.mate === null ? null : prev.mate * sign,

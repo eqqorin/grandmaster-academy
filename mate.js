@@ -139,6 +139,9 @@ window.academyResult = ({
     add("small", "Sends your opponent a rematch request").id = "rematchNote";
   }
   if (review) action("Review game", review, "reviewAction").autofocus = true;
+  if (review && side && winner && winner!==side && !extra?.includes("Comeback Challenge")){
+    action("Find comeback",()=>{window.findComeback85=true;review();},"resultLink");
+  }
   if (alternate) action(...alternate, "resultLink");
   action("View board", null, "resultLink");
   dialog.onclose = () => dialog.remove();

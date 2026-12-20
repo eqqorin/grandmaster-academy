@@ -1,4 +1,4 @@
-import { formatClock, pool } from "./clocks.js?v=79";
+import { formatClock, pool } from "./clocks.js?v=85";
 const el = (id) => document.getElementById(id);
 const queueKey = (q) => [q.seconds, q.inc, q.rated, q.handle || ""].join("/");
 const clock = (q) =>
@@ -263,6 +263,7 @@ export function setupActivity({
     el("onlineList").replaceChildren();
     el("waitingList").replaceChildren();
   }
+  window.visibleSearches85=()=>current?.queues;
   function update(snapshot) {
     current = snapshot;
     // Only expose the existing visibility-filtered matchmaking rows to Home.

@@ -586,7 +586,8 @@
   <link rel="stylesheet" href="members81.css?v=81" />
   <link rel="stylesheet" href="custom82.css?v=82" />
   <link rel="stylesheet" href="coach84.css?v=84" />
-  <script type="module" src="account.js?v=84"></script>
+  <link rel="stylesheet" href="experience85.css?v=85" />
+  <script type="module" src="account.js?v=85"></script>
   </head>
   <body class="locked81">
   <main>
@@ -790,6 +791,12 @@
                 Stockfish
               </button>
             </div>
+            <div id="wait85" hidden></div>
+            <details id="searches85"><summary>Open searches &amp; challenges</summary>
+              <div id="queue85"></div><div id="people85"></div>
+              <div class="line84"><button id="refresh85">Refresh</button><button id="alerts85">Alert settings</button></div>
+              <small id="offer85" role="status"></small>
+            </details>
             <details id="join79">
               <summary>Join with a link or code</summary>
               <div class="controls" id="invitationForm">
@@ -829,7 +836,9 @@
           <div class="playerStrip">
             <strong id="opName"></strong><output id="opTime"></output>
           </div>
+          <div class="taken85" id="liveTop85" hidden></div>
           <div id="liveBoard" class="board" aria-label="Online chess"></div>
+          <div class="taken85" id="liveBottom85" hidden></div>
           <div class="playerStrip">
             <strong id="myName"></strong><output id="myTime"></output>
           </div>
@@ -839,6 +848,7 @@
           <small id="rules"></small>
           <button id="focusOnline84" class="focus84">Focus mode</button>
           <h3 id="gameStatus" aria-live="polite"></h3>
+          <small id="searchRange85" hidden></small>
           <div id="sharing" hidden>
             <label>Invite link <input id="shareUrl" readonly /></label
             >
@@ -1059,7 +1069,10 @@
             </label>
           </div>
           <p id="astatus" role="status">Loading chess rules…</p>
+          <div id="duel85" hidden role="status"></div>
+          <div class="taken85" id="practiceTop85" hidden></div>
           <div class="board" id="aboard"></div>
+          <div class="taken85" id="practiceBottom85" hidden></div>
           <div class="controls" id="apromo" aria-label="Choose promotion"></div>
           <details id="learnPanel" open>
             <summary>Move coach</summary>
@@ -1280,6 +1293,10 @@
           <label>Home layout<select id="layout84"><option value="auto">Automatic · match my Elo</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
           <label>Training goal<select id="goal84"></select></label>
         </div>
+        <div class="pair84">
+          <label>Piece movement<select id="motion85"><option value="0">Instant</option><option value="80">Fast · 80 ms</option><option value="180">Smooth · 180 ms</option><option value="300">Slow · 300 ms</option></select></label>
+          <label id="vibeLabel85" hidden class="check84"><input type="checkbox" id="vibe85"> Vibrate on captures and low time</label>
+        </div>
         <label class="check84"><input type="checkbox" id="eco84"> Low power · fewer updates and reduced motion</label>
         <details class="fold78"><summary>Board and keyboard</summary>
           <label class="check84"><input type="checkbox" id="assist84"> Offer conditional premoves</label>
@@ -1296,7 +1313,7 @@
           <small>Additional lines and deeper searches take longer. The engine runs on this device.</small>
           <button id="clear84">Clear cached reviews</button>
         </details>
-        <small id="prefsStatus84" role="status">Saved in this browser for your account. Clear cached reviews on shared devices.</small>
+        <small id="prefsStatus84" role="status">Account sync includes training and recent reviews. Clear cached analysis on shared devices.</small>
       </div>
       <div class="panel">
 
@@ -1367,14 +1384,17 @@
           <a href="LICENSES.md">license notices</a>.
         </p>
         <p class="settings-note">
-          Progress and appearance are stored locally. Use Study plan to back up
-          training progress.
+          Progress, recent game reviews and appearance sync with your account. Check My account for sync status and backups.
         </p>
       </details>
     </section>
     <section id="coach" class="hidden">
       <div class="head70"><h2>My coach</h2><button data-go="importGame">Import a game</button></div>
+      <article class="panel turn85" id="coachTurn85" hidden></article>
+      <button class="primary" id="resume85" hidden></button>
       <article class="panel" id="plan84"><small id="day84"></small><h3 id="goalTitle84"></h3><p id="why84"></p><ol id="session84"></ol><button class="primary" id="start84">Start training</button></article>
+      <details class="panel fold78" id="progress85"><summary>Game improvement report</summary><div id="comparison85"></div></details>
+      <details class="panel fold78" id="recoveries85"><summary>Comeback Challenge</summary><div id="record85"></div></details>
       <div id="mentor80">
         <article class="panel">
           <div class="plan80">
@@ -1438,6 +1458,7 @@
           <label>Game type<select id="mode84"><option value="">All games</option><option value="rated">Rated</option><option value="casual">Casual</option><option value="local">On this device</option></select></label>
           <label>Since (UTC)<input type="date" id="since84"></label><button id="reset84">Clear filters</button>
         </div></details>
+        <details id="saved85" class="fold78" hidden><summary>Saved reviews</summary><div></div></details>
         <p id="journalStatus84" role="status"></p><div id="matches84"></div><button hidden id="more84">Load more</button>
       </div>
     </section>
@@ -1450,6 +1471,7 @@
         <button id="reviewStop" hidden disabled>Stop</button>
       </div>
       <div class="panel" id="reviewSetup">
+        <p id="reviewHint85" hidden></p>
         <label for="reviewPGN">Paste a game in PGN format</label>
         <textarea id="reviewPGN" aria-label="Game review PGN" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 …" spellcheck="false"></textarea>
         <div class="controls">
@@ -1468,7 +1490,7 @@
                 <div id="reviewBoard" class="board" role="group" aria-label="Reviewed position"></div>
                 <svg id="arrow70" viewBox="0 0 800 800" aria-hidden="true"><path/></svg>
               </div>
-              <div id="meter70" role="img"><div></div><span></span></div>
+              <div id="meter70" role="button" tabindex="0" title="Compare evaluation before and after the move"><div></div><span></span></div>
             </div>
             <div class="player70" id="bottom70"></div>
             <div class="steps70">
@@ -1494,6 +1516,8 @@
                 <button id="reviewAlternative"></button>
               </div>
             </div>
+            <div id="consequence85" hidden></div>
+            <section id="turn85" hidden></section>
             <div id="reviewSummary" role="group" aria-label="Filter moves">
               <button data-filter="All">All <strong>0</strong></button>
               <button data-filter="Blunder">Blunders <strong>0</strong></button>
@@ -1865,6 +1889,9 @@
     <details id="activityPrefs">
       <summary>Alerts &amp; privacy</summary>
       <label><input type="checkbox" id="notifyQueue"> New matchmaking searches</label>
+      <label><input type="checkbox" id="found85"> Alert me when I find an opponent</label>
+      <label><input type="checkbox" id="available85" disabled> Accept direct challenges from other players who can see me online</label>
+      <small id="challengeStatus85">Mutual friends can challenge you while you share your status.</small>
       <label><input type="checkbox" id="notifyPeople"> Players coming online</label>
       <label><input type="checkbox" id="friendOnly84"> Only mutual friends for online alerts</label>
       <small>Alerts appear while the app is open on this device. Game invitations and Daily turns stay separate.</small>
@@ -1888,31 +1915,32 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v84 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v85 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
-  <script defer src="mate.js?v=84"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
+  <script defer src="mate.js?v=85"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=84"></script>
-  <script type="module" src="arena.js?v=84"></script>
+  <script type="module" src="arena.js?v=85"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=80"></script>
   <script defer src="coach.js?v=80"></script>
-  <script defer src="review.js?v=84"></script>
+  <script defer src="review.js?v=85"></script>
   <script defer src="navigation.js?v=83"></script>
-  <script type="module" src="academy.js?v=84"></script>
-  <script type="module" src="online.js?v=84"></script>
-  <script type="module" src="gallery.js?v=84"></script>
-  <script type="module" src="players.js?v=84"></script>
-<script type="module" src="discord-admin.js?v=84"></script>
-<script type="module" src="study.js?v=84"></script>
-<script type="module" src="boards.js?v=84"></script>
-<script type="module" src="community.js?v=84"></script>
-<script type="module" src="daily.js?v=84"></script>
-<script type="module" src="hub.js?v=84"></script>
-<script type="module" src="dashboard.js?v=84"></script>
-<script type="module" src="mentor80.js?v=84"></script>
-<script type="module" src="personal84.js?v=84"></script>
+  <script type="module" src="academy.js?v=85"></script>
+  <script type="module" src="online.js?v=85"></script>
+  <script type="module" src="gallery.js?v=85"></script>
+  <script type="module" src="players.js?v=85"></script>
+<script type="module" src="discord-admin.js?v=85"></script>
+<script type="module" src="study.js?v=85"></script>
+<script type="module" src="boards.js?v=85"></script>
+<script type="module" src="community.js?v=85"></script>
+<script type="module" src="daily.js?v=85"></script>
+<script type="module" src="hub.js?v=85"></script>
+<script type="module" src="dashboard.js?v=85"></script>
+<script type="module" src="mentor80.js?v=85"></script>
+<script type="module" src="personal84.js?v=85"></script>
+<script type="module" src="experience85.js?v=85"></script>
 <script type="module" src="entry.js?v=83"></script>
   </template>
 </body>

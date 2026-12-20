@@ -20,7 +20,7 @@ const context=vm.createContext({el,Chess,state,first,second,window:{},document:{
 const run=s=>vm.runInContext(s,context);
 const section=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)));
 run(timer+"\n"+section("let exam =","const attempts =")+"\nlet battle=null;\n"+
- section("window.reward =","const tips =")+section("function restart(","function draw()")+
+ section("function bookmark85","window.resumeLesson85")+section("window.reward =","const tips =")+section("function restart(","function draw()")+
  section("function submit(","el(\"spar\").onclick")+section('el("again").onclick','el("motif").onchange')+
  'exam=[first,second];item=first;restart("trial:0");');
 const advance=n=>{ms+=n;wall+=n;for(const fn of jobs.values())fn()};

@@ -6,11 +6,11 @@ import {
   button,
   root,
   progress,
-} from "./ui68.js?v=84";
-import { openRescue, practice, stopPractice } from "./practice.js?v=84";
-import { historyData, pieceNames } from "./profile68.js?v=84";
-import { lessons, leaveLessons } from "./lessons68.js?v=84";
-import { drills } from "./training.js?v=84";
+} from "./ui68.js?v=85";
+import { openRescue, practice, stopPractice } from "./practice.js?v=85";
+import { historyData, pieceNames } from "./profile68.js?v=85";
+import { lessons, leaveLessons } from "./lessons68.js?v=85";
+import { drills } from "./training.js?v=85";
 let ticket = 0,
   view = "home",
   deep = null;
