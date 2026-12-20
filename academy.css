@@ -1139,3 +1139,48 @@ body #exit67 {color:var(--ui-accent)!important;font-size:15px;background:none!im
 .pair67 canvas {display:block;width:100%;aspect-ratio:9/16;border-radius:8px}
 .pair67 button {width:100%;padding:8px;font-size:14px}
 .posters67 p {overflow-wrap:anywhere}
+
+/* Community matches and practice paths */
+body #banner68:not([hidden]){width:100%;display:block;margin-top:12px;background:var(--ui-panel)!important;border:1px solid var(--ui-line);color:var(--ui-accent)!important;font-size:15px;text-align:left;min-height:48px;font-weight:650}
+.hub68{max-width:1060px;margin:auto;scroll-margin:12px;overflow-wrap:anywhere}
+.hub68 h2{font-size:24px;line-height:1.2;letter-spacing:-.025em}
+.hub68 .body68{display:grid;gap:12px;align-items:start}
+.hub68 :is(.panel,.layout,div,form,details){min-width:0}
+.hub68 .block68{display:grid;gap:11px;align-content:start}
+.hub68 :is(h3,p,small){margin:0}
+.hub68 small{font-size:14px;line-height:1.45;display:block;color:var(--ui-muted)}
+.hub68 [hidden],.hub68 :is(.controls,.block68,.results68,.moveGrid68,.line68,p,small):empty{display:none!important}
+.hub68 :is(button:not(.sq),select,input,summary,textarea){min-height:44px;min-width:0;max-width:100%;font-size:15px}
+.hub68 :is(select,input,textarea){padding:10px;width:100%;font:inherit}
+.hub68 textarea{min-height:100px;resize:vertical}
+.hub68 label{display:grid;gap:6px}
+.hub68 summary{cursor:pointer;padding-block:10px}
+.hub68 .board{width:min(100%,64vh);margin:auto}
+.hub68 .board .sq{padding:0;min-height:0}
+.lab68{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:14px;align-items:start}
+.turn68,.hub68 .gold68,.hub68 .error68{color:var(--ui-accent);font-weight:650}
+.promo68 button{padding:3px;width:52px;background:#998e7c!important}
+.promo68 svg{width:40px}
+.hub68 .controls{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.hub68 .controls button{padding:8px 10px}
+.row68{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--ui-line);padding-block:10px}
+.metrics68{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:9px}
+.metrics68>div{padding:12px;border-radius:10px;background:var(--ui-bg)}
+.metrics68 strong{color:var(--ui-accent);font-size:21px}
+.hub68 progress{width:100%;height:12px;accent-color:var(--ui-accent)}
+.hist68{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;gap:10px;align-items:center;text-transform:capitalize}
+.badges68,.moveGrid68{display:flex;gap:6px;flex-wrap:wrap}
+.badges68 span{padding:6px 10px;background:var(--ui-bg);border-radius:20px;font-size:14px}
+.moveGrid68,.line68{max-height:180px;overflow:auto}
+.hub68 .moveGrid68 button{padding:4px 7px;min-height:36px}
+.moveGrid68 button[aria-current]{background:var(--ui-action)!important;color:var(--ui-ink)!important}
+.results68,.preview68{display:grid;gap:8px}
+.hub68 .body68>.panel{width:100%;max-width:780px;justify-self:center}
+@media(max-width:760px){
+ .hub68 .layout{grid-template-columns:minmax(0,1fr)}
+ .hub68 .panel{padding:12px}
+ .hub68 h2{font-size:21px}
+ .hub68 .controls button{font-size:14px;padding-inline:8px}
+ .hub68 .controls{justify-content:center}
+ .hub68 .lab68 .controls button{flex:1 0 auto}
+}

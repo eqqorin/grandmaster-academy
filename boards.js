@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-import { request } from "./online.js?v=67";
+import { request } from "./online.js?v=68";
 import { startScanner } from "./scan.js?v=66";
 import { mountClock } from "./desk.js?v=66";
 import { drills, record, complete, initTraining } from "./training.js?v=67";

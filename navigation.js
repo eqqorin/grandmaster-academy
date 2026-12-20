@@ -3,9 +3,10 @@
     choice = document.getElementById("navChoice");
   const groups = [
     ["Tools", ["importGame","analysisBoard","explorer","editor","scanner","chessClock","endings"]],
-    ["Training", ["dailyThree","retryGames","gameReview","study","paths","course","coach","train","review","library","catalog","book"]],
-    ["Play", ["online","arena","watch","tactics","rush","lab","sprint"]],
-    ["Community", ["circle","players","groups66","hall","realm"]],
+    ["Training", ["dailyThree","road","chessDNA","retryGames","gameReview","study","paths","course","coach","train","review","library","catalog","book"]],
+    ["Play", ["online","rescueGame","ghost","adventure","arena","watch","tactics","rush","lab","sprint"]],
+    ["Events", ["showmatch","championship","teamBoss"]],
+    ["Community", ["creator","rivalry","circle","players","groups66","hall","realm"]],
     ["Account", ["account","progress","activity66"]],
     ["Settings", ["settings"]],
     ["Support", ["support"]],
@@ -223,7 +224,7 @@
     support:"M5 18H3V4h18v14H10l-5 4zM8 9h8M8 13h4",
     settings:"M2 6h7m4 0h9M9 3v6M2 17h12m4 0h4M15 14v6"
   };
-  const groupIcons=["explorer","study","endings","circle","gameReview","settings","support"];
+  const groupIcons=["explorer","study","endings","endings","circle","gameReview","settings","support"];
   const ns="http://www.w3.org/2000/svg";
   for(const button of buttons){
     const id=button.dataset.page;

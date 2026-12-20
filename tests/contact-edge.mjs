@@ -1,3 +1,4 @@
+import { academyEvent } from "../supabase/functions/academy-public/rules.js";
 // Exercise the actual handler with disposable Auth and PostgREST responses, without production credentials.
 import { readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
@@ -35,6 +36,15 @@ async function fetch(url, options) {
   assert.equal(options.headers.Authorization, "Bearer fixture-only");
   const data = JSON.parse(options.body);
   if (url.endsWith("/rpc/guest_budget")) return Response.json(budget);
+  if (
+    url.endsWith("/rpc/academy_exhibition") ||
+    url.endsWith("/rpc/academy_events")
+  ) {
+    calls.push(data);
+    if (data.task === "position")
+      return Response.json({ moves: [], host: false });
+    return Response.json({ ok: true });
+  }
   if (url.endsWith("/rpc/academy_pick")) {
     calls.push(data);
     return Response.json(
@@ -52,6 +62,7 @@ async function fetch(url, options) {
 runInNewContext(stripTypeScriptTypes(source), {
   Deno,
   Chess,
+  academyEvent,
   Response,
   Headers,
   TextEncoder,
@@ -160,4 +171,44 @@ await post({ ...pick, task: "results" }, 200);
 assert.equal(calls.at(-1).uci, null);
 console.log(
   "PASS legal voting only on server board, guest and task restrictions",
+);
+
+const round = {
+  op: "exhibition",
+  task: "vote",
+  seq: 0,
+  id: crypto.randomUUID(),
+  move: "d2d4",
+  actor: "fake",
+  guest,
+  side: "w",
+  payload: { outcome: "1-0" },
+  result: "1-0",
+};
+await post(round, 400);
+await post({ ...round, move: "d2d6" }, 400, true);
+assert.equal(calls.at(-1).task, "position");
+await post(round, 200, true);
+assert.deepEqual(calls.at(-1), {
+  actor: "u:" + id,
+  task: "vote",
+  target: round.id,
+  expected: 0,
+  payload: { uci: "d2d4", san: "d4" },
+});
+await post({ op: "events", task: "approve", id: round.id, guest }, 400);
+await post(
+  {
+    op: "events",
+    task: "submit",
+    nonce: round.id,
+    guest,
+    start: 0,
+    line: ["e2e5"],
+  },
+  400,
+  true,
+);
+console.log(
+  "PASS exhibition identity and hidden result fields, legal moves and creator controls",
 );

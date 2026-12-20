@@ -408,6 +408,7 @@ function showGame(next, latency) {
       button(actions, "Offer rematch", () => act("rematch"));
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
+      if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
       button(actions,"Share result",()=>shareCard(game.result==="1/2-1/2"?"Draw":game.result==="1-0"?"White wins":"Black wins",game.reason+" · "+formatClock(game.seconds,game.inc),new URL('./?go=online',location.href).href,el("netState")));
     }
   } else if (game.waiting) {
@@ -662,11 +663,16 @@ window.addEventListener("identityChanged", () => {
   window.inMatch = false;
   if (visible) run("lobby");
 });
+let rivalryTarget=null;
+window.addEventListener("rivalry68",e=>{
+ if(!window.inMatch&&code.test(e.detail)){rivalryTarget=e.detail;page("online");}
+});
 window.addEventListener("visit", ({ detail }) => {
   visible = detail === "online";
   if (visible) {
     el("period").value = "all";
-    if (game && !game.result) run("read", { id: game.id });
+    if(rivalryTarget){const id=rivalryTarget;rivalryTarget=null;run("read",{id});}
+    else if (game && !game.result) run("read", { id: game.id });
     else run("lobby");
   } else if (!window.inMatch) {
     epoch++;

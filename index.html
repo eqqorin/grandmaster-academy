@@ -575,7 +575,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout67" />
+  ><link rel="stylesheet" href="academy.css?v=layout68" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   </head>
   <body>
@@ -602,6 +602,16 @@
       ><button data-page="book">Repertoire</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
+      <button data-page="showmatch">Eqqorin vs. The Academy</button>
+      <button data-page="championship">Academy Championships</button>
+      <button data-page="teamBoss">Community Boss Battles</button>
+      <button data-page="rescueGame">Rescue My Game</button>
+      <button data-page="chessDNA">Chess DNA</button>
+      <button data-page="ghost">Ghost Battles</button>
+      <button data-page="adventure">Chess Campaign</button>
+      <button data-page="road">Road to 1000</button>
+      <button data-page="creator">Creator Academy</button>
+      <button data-page="rivalry">Rivalries</button>
       <button data-page="dailyThree">Your Daily Three</button>
       <button data-page="importGame">Import PGN</button>
       <button data-page="analysisBoard">Analysis board</button>
@@ -617,6 +627,16 @@
       <button data-page="study">Study library</button>
       <button data-page="support">Feedback &amp; support</button>
     </nav>
+    <section id="showmatch" class="hidden hub68"><h2>Eqqorin vs. The Academy</h2><div class="body68"></div><div id="showmatchBoard" class="board" aria-label="Eqqorin vs. The Academy position" hidden></div></section>
+    <section id="championship" class="hidden hub68"><h2>Academy Championships</h2><div class="body68"></div></section>
+    <section id="teamBoss" class="hidden hub68"><h2>Community Boss Battles</h2><div class="body68"></div></section>
+    <section id="rescueGame" class="hidden hub68"><h2>Rescue My Game</h2><div class="body68"></div><div id="rescueGameBoard" class="board" aria-label="Rescue My Game position" hidden></div></section>
+    <section id="chessDNA" class="hidden hub68"><h2>Chess DNA</h2><div class="body68"></div></section>
+    <section id="ghost" class="hidden hub68"><h2>Ghost Battles</h2><div class="body68"></div><div id="ghostBoard" class="board" aria-label="Ghost Battles position" hidden></div></section>
+    <section id="adventure" class="hidden hub68"><h2>Chess Campaign</h2><div class="body68"></div><div id="adventureBoard" class="board" aria-label="Chess Campaign position" hidden></div></section>
+    <section id="road" class="hidden hub68"><h2>Road to 1000</h2><div class="body68"></div></section>
+    <section id="creator" class="hidden hub68"><h2>Creator Academy</h2><div class="body68"></div><div id="creatorBoard" class="board" aria-label="Creator Academy position" hidden></div></section>
+    <section id="rivalry" class="hidden hub68"><h2>Rivalries</h2><div class="body68"></div></section>
     <section class="hidden" id="dailyThree">
       <div class="top67"><button id="exit67" aria-label="Exit to home">‹ Home</button><strong id="title67">Your Daily Three</strong><span id="step67"></span></div>
       <div class="trail67" id="trail67" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -869,6 +889,7 @@
         <button data-go="paths"><span aria-hidden="true">♜</span>Learn</button>
         <button data-go="sprint"><span aria-hidden="true">♛</span>Royal Sprint</button>
       </div>
+      <button id="banner68" data-go="showmatch" hidden></button>
       <article id="today67">
         <div class="pitch67">
           <small id="kicker67">DAILY TRAINING</small>
@@ -1314,6 +1335,7 @@
         <h3>Review summary</h3>
         <div id="trainSummary" hidden>
 
+        <div class="controls" id="reviewActions68"></div>
         <p id="accuracy66"></p><button id="retryReview" class="primary">Train my mistakes</button> <button data-go="dailyThree">Your Daily Three</button></div>
         <p id="reviewSummary">No game reviewed yet.</p>
       </div>
@@ -1592,6 +1614,7 @@
             </div>
             <details id="adminPanel" hidden>
             <summary>Admin dashboard</summary>
+            <div class="controls"><button data-go="showmatch">Host exhibition</button><button id="moderation68">Review creator lessons</button></div>
             <p id="adminStatus" role="status"></p>
             <button id="adminRefresh">Refresh stats</button>
             <details id="ticketPanel"><summary>Support inbox</summary>
@@ -1621,7 +1644,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · v67 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v68 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=67"></script>
   <script type="module" src="arena.js?v=61"></script>
@@ -1629,19 +1652,20 @@
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=67"></script>
-  <script src="navigation.js?v=nav67"></script>
+  <script src="navigation.js?v=nav68"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=67"></script>
+  <script type="module" src="online.js?v=68"></script>
   <script type="module" src="gallery.js?v=64"></script>
   <script type="module" src="players.js?v=66"></script>
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=64"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
 <script type="module" src="study.js?v=66"></script>
-<script type="module" src="boards.js?v=67"></script>
-<script type="module" src="community.js?v=67"></script>
-<script type="module" src="daily.js?v=67"></script>
-<script type="module" src="entry.js?v=67"></script>
+<script type="module" src="boards.js?v=68"></script>
+<script type="module" src="community.js?v=68"></script>
+<script type="module" src="daily.js?v=68"></script>
+<script type="module" src="hub.js?v=68"></script>
+<script type="module" src="entry.js?v=68"></script>
 </body>
 </html>
