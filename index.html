@@ -575,7 +575,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout69" />
+  ><link rel="stylesheet" href="academy.css?v=layout70" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   </head>
   <body>
@@ -1299,63 +1299,71 @@
       </div>
     </section>
     <section id="gameReview" class="hidden">
-      <div class="panel">
-        <small>ACADEMY · GAME ANALYSIS</small>
+      <div class="head70">
         <h2>Game review</h2>
-        <p>
-          Review a completed game using Stockfish. Paste PGN or import the
-          current arena game.
-        </p>
-        <label>My side <select id="trainingSide"><option value="w">White</option><option value="b">Black</option></select></label>
-        <label
-          >Engine depth
-          <select id="depth">
-            <option>8</option>
-            <option selected>12</option>
-            <option>16</option>
-          </select></label
-        ><textarea
-          id="reviewPGN"
-          aria-label="Game review PGN"
-          rows="5"
-          placeholder="Paste PGN here"
-        ></textarea>
+        <label><span>My side</span> <select aria-label="My side" id="trainingSide"><option value="w">White</option><option value="b">Black</option></select></label>
+        <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Edit PGN</button>
+        <button id="reviewStop" hidden disabled>Stop</button>
+      </div>
+      <div class="panel" id="reviewSetup">
+        <label for="reviewPGN">Paste a game in PGN format</label>
+        <textarea id="reviewPGN" aria-label="Game review PGN" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 …" spellcheck="false"></textarea>
         <div class="controls">
-          <button class="primary" id="reviewStart">Analyze game</button
-          ><button id="reviewStop" disabled>Stop</button>
+          <label>Engine depth <select id="depth"><option>8</option><option selected>12</option><option>16</option></select></label>
+          <button class="primary" id="reviewStart">Analyze game</button>
         </div>
-        <p id="reviewStatus" aria-live="polite">Ready.</p>
-        <p class="muted">
-          Matched-depth engine estimates from the same position. The graph shows
-          White’s evaluation. Mate scores use ±100 for plotting and loss
-          calculations. Estimates are not official ratings.
-        </p>
+        <small>Stockfish compares each move with its best line at the same depth. Scores are estimates from White’s perspective.</small>
       </div>
-      <div class="panel">
-        <h3>Review summary</h3>
-        <div id="trainSummary" hidden>
-
-        <div class="controls" id="reviewActions68"></div>
-        <p id="accuracy66"></p><button id="retryReview" class="primary">Train my mistakes</button> <button data-go="dailyThree">Your Daily Three</button></div>
-        <p id="reviewSummary">No game reviewed yet.</p>
-      </div>
-      <div class="panel">
-        <h3>Position explorer</h3>
-        <p id="reviewPosition">Select a reviewed move below.</p>
-        <div id="reviewBoard" class="board" style="max-width: 480px"></div>
-        <div class="controls">
-          <button id="reviewPrev">Previous</button
-          ><button id="reviewNext">Next</button
-          ><button id="reviewAlternative">Show engine move</button>
+      <p id="reviewStatus" role="status" aria-live="polite"></p>
+      <div id="reviewWorkspace" hidden>
+        <div class="layout70">
+          <div id="stage70">
+            <div class="player70" id="top70"></div>
+            <div class="position70">
+              <div class="frame70">
+                <div id="reviewBoard" class="board" role="group" aria-label="Reviewed position"></div>
+                <svg id="arrow70" viewBox="0 0 800 800" aria-hidden="true"><path/></svg>
+              </div>
+              <div id="meter70" role="img"><div></div><span></span></div>
+            </div>
+            <div class="player70" id="bottom70"></div>
+            <div class="steps70">
+              <button id="reviewPrev" aria-label="Previous move">‹ Prev</button>
+              <button id="flip70" aria-label="Flip board">Flip</button>
+              <button id="reviewNext" aria-label="Next move">Next ›</button>
+            </div>
+          </div>
+          <div class="sheet70">
+            <div id="analysis70" aria-live="polite">
+              <div class="reading70"><strong id="reviewPosition"></strong><span id="score70"></span></div>
+              <p id="reason70"></p>
+              <div id="compare70" role="group" aria-label="Compare moves">
+                <button id="before70">Before</button>
+                <button id="played70"></button>
+                <button id="reviewAlternative"></button>
+              </div>
+            </div>
+            <div id="reviewSummary" role="group" aria-label="Filter moves">
+              <button data-filter="All">All <strong>0</strong></button>
+              <button data-filter="Blunder">Blunders <strong>0</strong></button>
+              <button data-filter="Mistake">Mistakes <strong>0</strong></button>
+              <button data-filter="Inaccuracy">Inaccuracies <strong>0</strong></button>
+            </div>
+            <div class="columns70" aria-hidden="true"><span>#</span><span>White</span><span>Black</span></div>
+            <div id="reviewRows" role="group" aria-label="Reviewed moves"></div>
+            <details id="line70"><summary>Engine line</summary><p id="variation70"></p><p id="note70"></p></details>
+          </div>
         </div>
-        <svg
-          id="reviewGraph"
-          viewBox="0 0 320 100"
-          style="width: 100%; max-width: 640px"
-          aria-label="Evaluation graph"
-        ></svg>
+        <div id="trainSummary" class="panel" hidden>
+          <h3>Practice this game</h3>
+          <p id="accuracy66"></p>
+          <div class="controls">
+            <button id="retryReview" class="primary">Train my mistakes</button>
+            <button data-go="dailyThree">Your Daily Three</button>
+            <div class="controls" id="reviewActions68"></div>
+          </div>
+        </div>
       </div>
-      <div id="reviewRows"></div>
     </section>
     <section class="hidden" id="sprint">
       <div class="panel galleryHeader">
@@ -1686,14 +1694,14 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v69 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v70 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=67"></script>
   <script type="module" src="arena.js?v=61"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=67"></script>
+  <script src="review.js?v=70"></script>
   <script src="navigation.js?v=nav69"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
@@ -1708,6 +1716,6 @@
 <script type="module" src="community.js?v=69"></script>
 <script type="module" src="daily.js?v=69"></script>
 <script type="module" src="hub.js?v=69"></script>
-<script type="module" src="entry.js?v=69"></script>
+<script type="module" src="entry.js?v=70"></script>
 </body>
 </html>
