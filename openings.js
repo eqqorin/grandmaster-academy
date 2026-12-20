@@ -288,20 +288,18 @@ function dashboard() {
       (s, r) => s + (r.day === today() ? Number(r.daily) || 0 : 0),
       0,
     );
-  $("home").innerHTML =
-    `<div class="panel hero"><small>FREE LAUNCH EDITION   /   INDEPENDENT CHESS EDUCATION</small><h2 style="font-size:30px;margin-top:8px">Find your next move.</h2><p class="muted">Learn the rules, build a repertoire and review your games. Start as a guest, with no ads or fees.</p><button class="primary" data-go="paths">Explore courses</button> <button data-go="online">Play online</button> <button data-lesson="${(lessons.find(due) || lessons[0]).id}">Start training</button></div><div class="stats">${[
-      [passed + "/" + lessons.length, "Lines recalled"],
-      [attempts, "Drills completed"],
-      [lessons.filter(due).length, "Lines due / new"],
-      [daily + "/5", "Daily drill goal"],
-    ]
-      .map(
-        (x) =>
-          `<div class="panel stat"><strong>${x[0]}</strong><small>${x[1]}</small></div>`,
-      )
-      .join(
-        "",
-      )}</div><div class="panel"><h3>Daily mission</h3><p>Complete five recall drills. Repeat difficult lines before adding new ones.</p><div class="progress"><i style="width:${Math.min(100, daily * 20)}%"></i></div><button data-go="review">Open review queue</button></div><div class="panel"><h3>Choose a focus</h3><div class="library"><button class="lesson" data-go="catalog"><b>Prepare an opening</b>Explore 500 ECO codes and rehearse both colors.</button><button class="lesson" data-go="lab"><b>Sharpen your tactics</b>Work through 1,395 puzzles at your pace.</button><button class="lesson" data-go="gameReview"><b>Review a game</b>Compare your moves with local Stockfish analysis.</button></div><small>${storageOK ? "Progress is stored in this browser." : "Browser storage is unavailable; progress will not persist."}</small></div>`;
+  $("home").innerHTML = `
+    <div class="lesson62">
+      <div><h2>Daily drills</h2><p>${daily} of 5 completed today</p></div>
+      <button class="primary" data-lesson="${(lessons.find(due) || lessons[0]).id}">${daily ? "Continue" : "Start drill"}</button>
+      <details><summary>Opening practice</summary>
+        <p>${passed} of ${lessons.length} lines recalled · ${attempts} drills completed</p>
+        <button data-go="review">Review queue (${lessons.filter(due).length})</button>
+        <button data-go="catalog">Opening catalog</button>
+      </details>
+    </div>
+    <div class="shortcuts62"><button data-go="rush">Puzzle Rush</button><button data-go="gameReview">Game review</button><button data-go="lab">Puzzle Lab</button></div>
+    ${storageOK ? "" : "<p role='alert'>Browser storage is unavailable. Progress cannot be saved locally.</p>"}`;
 }
 // Editorial recommendations: teaching value, not a statistical win-rate ranking.
 const recommendedOpenings = [

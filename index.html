@@ -566,15 +566,8 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout61" />
+  ><link rel="stylesheet" href="academy.css?v=layout62" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
-  <header>
-    <div>
-      <h1><img class="gmMark" src="assets/192.png" alt=""> GRANDMASTER ACADEMY</h1>
-      <small>THE ROAD TO MASTERY</small>
-    </div>
-    <small>LIVING KINGDOM</small>
-  </header>
   <main>
     <div class="mobile-menu">
       <label for="navChoice">Navigate academy</label
@@ -698,14 +691,10 @@
               ><button id="casual" disabled>Casual match</button
               ><button id="rated" disabled>Rated match</button>
             </div>
-            <label><input type="checkbox" id="autoWarm" checked /> Start an AI warm-up after 8 seconds in the casual queue</label>
-            <p class="muted">A human match replaces the warm-up as soon as someone joins.</p>
-            <div class="controls"><button id="instantAI">Play Stockfish now · Unrated</button></div>
-            <small>Play a full computer game without joining the queue. No rating changes.</small>
-            <p class="muted">
-              Casual and rated matchmaking games are public. Others can spectate and replay them. Friend challenges and rematches are private. Casual matches allow guests. Both players need the same clock and mode. Rated play requires a verified account and username. Searches expire after two minutes. Friend games are casual. Colors are assigned when you join. Play
-              without engines or outside help.
-            </p>
+            <label><input type="checkbox" id="autoWarm" checked /> Warm up against AI while waiting</label>
+            <p class="muted">Starts after 8 seconds in casual play and ends when your opponent joins.</p>
+            <div class="controls"><button id="instantAI">Play Stockfish · Unrated</button></div>
+            <p class="muted">Matchmaking games are public. Friend games and rematches are private.</p>
             <div class="controls">
               <label
                 >Friend’s invitation
@@ -715,11 +704,10 @@
                   placeholder="Paste a link or code" /></label
               ><button id="join">Join game</button>
             </div>
-            <small
-              >Guests reconnect in the same browser. Keep your browser data and
-              invitation private. Invitations expire in
-              30 minutes.</small
-            >
+            <details class="help62"><summary>Invitations, rules and privacy</summary>
+            <p>Choose the same clock and mode to match. Searches last two minutes. Rated play requires a verified email and username. Play without engines or outside help.</p>
+            <p>Share a friend link privately. The first person to join starts the clock. Invitations expire after 30 minutes. Friend games are casual.</p>
+            <p>Stay in the same browser to reconnect. Your clock keeps running. Clearing browser data removes guest access. Supabase stores moves, results and hashed guest identifiers.</p></details>
           </article>
           <article class="panel">
             <h3>Recent games</h3>
@@ -727,11 +715,7 @@
           </article>
         </div>
         <article class="panel">
-          <h3>Invite a friend</h3>
-          <p>Pick a clock and select Challenge a friend. Send the link privately. The first person to join takes the other seat and starts the clock.</p>
-          <p>Received a link? Open it and select Join game. Stay in the same browser to reconnect. Your clock keeps running if you leave.</p>
-          <p class="muted">This browser stores your guest key. Supabase stores game moves, results and hashed guest identifiers. Clearing browser data removes your access.</p>
-          <hr><h3>Academy leaderboard</h3>
+          <h3>Academy leaderboard</h3>
           <label
             >Period
             <select id="period">
@@ -778,16 +762,30 @@
         </div>
       </div>
     </section>
-    <div class="legacy-hero royal-hero" id="legacyHero">
- <div class="royal-heading"><img class="gmHero" src="assets/emblem.png" alt="Grandmaster Academy"><small>THE LIVING KINGDOM</small><h2>Grandmaster<br>Academy</h2>
- <div class="controls"><button class="primary" data-go="online">Play online</button><button data-go="paths">Enter campaign</button></div></div>
- <div class="royal-community">
- <div><strong id="royalOnline">—</strong><small>Online now</small></div>
- <button data-go="watch" class="watchLink"><strong id="royalMatches">—</strong><small>Live Games ↗</small></button>
- <div><strong id="royalGames">—</strong><small>Games played</small></div>
- <small id="royalCountStatus">Connecting to the kingdom…</small></div></div>
- <div class="quickPath quickPath54"><button data-go="online"><strong>Play</strong><small>Find an online game</small></button><button data-go="tactics"><strong>Puzzles</strong><small>Train your tactics</small></button><button data-go="paths"><strong>Learn</strong><small>Continue your lessons</small></button><button data-go="sprint"><strong>Daily Challenge</strong><small>Compete for rankings</small></button></div>
+    <div id="dashboard62" class="dashboard62">
+      <div class="quickPath62">
+        <button data-go="online"><span aria-hidden="true">♞</span>Play online</button>
+        <button data-go="tactics"><span aria-hidden="true">✦</span>Puzzles</button>
+        <button data-go="paths"><span aria-hidden="true">♜</span>Learn</button>
+        <button data-go="sprint"><span aria-hidden="true">♛</span>Daily challenge</button>
+      </div>
+      <div class="training62">
+        <div class="rank62">
+          <span class="rankIcon62" aria-hidden="true">♜</span>
+          <div><small>Training rank</small><strong id="royalRank">—</strong></div>
+          <button data-go="progress" id="royalXP" aria-label="View progress">—</button>
+        </div>
+        <progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress>
+        <small id="royalLevel"></small>
+      </div>
+    </div>
  <section id="home"></section>
+    <div class="activity62">
+      <span><strong id="royalOnline">—</strong> online</span>
+      <button data-go="watch"><strong id="royalMatches">—</strong> live games</button>
+      <span><strong id="royalGames">—</strong> played</span>
+      <small id="royalCountStatus">Connecting…</small>
+    </div>
     <section id="realm" class="hidden">
  <div class="panel realmHero"><small>THE THREE BANNERS</small><h2>Kingdom Wars</h2>
  <div class="controls" id="realmTabs"><button data-panel="wars">Territories</button><button data-panel="rivals">My rivals</button><button data-panel="career">Find a player</button></div></div>
@@ -946,7 +944,7 @@
       </div>
     </section>
     <section id="tactics" class="hidden"><button class="primary" data-go="rush">Puzzle Rush</button>
-      <button class="primary" data-go="lab">Multi-move puzzle lab →</button>
+      <button data-go="lab">Puzzle Lab</button>
       <div class="layout">
         <div class="panel">
           <p id="tturn">Loading chess rules…</p>
@@ -957,15 +955,12 @@
           </div>
         </div>
         <div class="panel">
-          <small>TACTICAL ACADEMY · FOUNDATION</small>
+
           <h2 id="ttitle"></h2>
           <p id="ttask"></p>
           <p id="tfeedback" aria-live="polite"></p>
           <p id="tstats"></p>
-          <p class="muted">
-            Find the required move. Clean solves count toward mastery; hints and
-            mistakes are tracked separately.
-          </p>
+          <small>Only unassisted solves count toward mastery.</small>
         </div>
       </div>
     </section>
@@ -1433,15 +1428,15 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v61
+    Grandmaster Academy · Independent chess training · v62
   </footer>
-  <script src="cinematic.js"></script><script src="openings.js?v=sound52"></script>
+  <script src="cinematic.js"></script><script src="openings.js?v=62"></script>
   <script type="module" src="arena.js?v=61"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=nav60"></script>
+  <script src="navigation.js?v=nav62"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
   <script type="module" src="online.js?v=61"></script>
