@@ -1,4 +1,6 @@
-import {setupClocks,formatClock} from "./clocks.js?v=64";
+import {shareCard} from "./training.js?v=67";
+import {setupContact} from "./contact.js?v=65";
+import {setupClocks,formatClock} from "./clocks.js?v=66";
 import {premoves} from "./premove.js?v=61";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
@@ -33,6 +35,7 @@ let runningOp,
   visible = false,
   epoch = 0,
   online = false;
+const chat=setupContact(request);
 const clocks=setupClocks(id=>run("read",{id}),()=>run("lobby"));
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
@@ -54,7 +57,7 @@ function button(parent, text, fn) {
   parent.append(b);
   return b;
 }
-async function request(op, args = {}) {
+export async function request(op, args = {}) {
   const token = await access(),
     headers = { apikey: publishable, "Content-Type": "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
@@ -180,7 +183,6 @@ async function run(op, args = {}) {
       const first = data.id !== game?.id;
       const joined = game?.waiting && !data.waiting;
       showGame(data, Math.min(1500, (performance.now() - start) / 2));
-      if (first && op === "queue") scheduleWarmup(data);
       if ((first || joined) && !data.waiting) loadMatchFlags(data);
     }
   } catch (err) {
@@ -226,8 +228,9 @@ async function loadMatchFlags(data) {
   el("opName").textContent = (window.academyFlag?.(flags[name])||"") + name + " · " + sideName(data.side==="w"?"b":"w");
 }
 function showLobby(data) {
+  chat(null);
   pre.waiting(false);
-  stopPractice();
+  selected = "";
   disconnect();
   preview = null;
   game = board = null;
@@ -321,19 +324,21 @@ function showGame(next, latency) {
   const endedNow = !switched && !game.result && !!next.result;
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
-  if (switched || practice && (!next.waiting || next.result)) stopPractice();
   game = next;
-  el("warmControls").hidden = !(
-    game.seconds<86400 && game.kind === "queue" &&
-    game.waiting &&
-    !game.result
-  );
-  if (paired) el("match").scrollIntoView({ block: "start" });
+  chat(game);
+  const waiting = game.waiting || game.result === "cancelled";
+  el("boardPanel").hidden = waiting;
+  el("match").classList.toggle("waitingRoom", waiting);
+  el("clockInfo").hidden = waiting;
   displayedAt = performance.now() - latency;
   el("match").hidden = false;
   el("lobby").hidden = true;
+  if (paired || switched) el("match").scrollIntoView({block:"start"});
   if (!window.inMatch && live() && game.seconds<86400) window.dispatchEvent(new Event("liveStart"));
-  if (live()) el("roomCode").value = "";
+  if (live()) {
+    el("roomCode").value = "";
+    el("invitationForm").classList.remove("incoming");
+  }
   window.inMatch = !!live() && game.seconds<86400;
   if (game.result) disconnect();
   else if (switched || !socket || socket.readyState === 3) {
@@ -351,7 +356,7 @@ function showGame(next, latency) {
     const lastMove=board.history({verbose:true}).at(-1);
     if(endedNow && ["1-0","0-1"].includes(game.result)) window.academySound?.play(game.result===(game.side==="w"?"1-0":"0-1")?"win":"loss");
     else if(opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
-    paint();
+    if (!waiting) paint();
     el("liveMoves").textContent = board
       .history()
       .map((s, i) => (i % 2 ? "" : 1 + i / 2 + ". ") + s)
@@ -384,7 +389,10 @@ function showGame(next, latency) {
   actions.replaceChildren();
   if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
   const act = (op) => run(op, { id: game.id, version: game.version });
-  el("sharing").hidden = true;
+  if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
+    el("sharing").hidden = true;
+    el("shareUrl").value = "";
+  }
   if (game.result) {
     const d = game.delta * (game.side === "w" ? 1 : -1);
     el("gameStatus").textContent =
@@ -400,24 +408,31 @@ function showGame(next, latency) {
       button(actions, "Offer rematch", () => act("rematch"));
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
+      if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
+      button(actions,"Share result",()=>shareCard(game.result==="1/2-1/2"?"Draw":game.result==="1-0"?"White wins":"Black wins",game.reason+" · "+formatClock(game.seconds,game.inc),new URL('./?go=online',location.href).href,el("netState")));
     }
   } else if (game.waiting) {
     el("gameStatus").textContent =
       game.kind === "queue" && game.seconds>=86400 ? "Daily search active for up to seven days. You can leave this page." : game.kind === "queue"
         ? game.rated
-          ? "Finding a similar rating…"
-          : "Searching for a player on this clock… Up to 2 minutes."
+          ? "Looking for a rated opponent… Up to 2 minutes."
+          : "Looking for a casual opponent… Up to 2 minutes."
         : game.kind === "friend"
-          ? "Send your friend this link"
+          ? game.invited ? game.white+" challenged you" : "Send your friend this link"
           : game.invited
             ? "Rematch requested"
             : "Waiting for rematch";
-    if (game.kind === "friend") {
+    if (game.kind === "friend" && !game.invited) {
       el("sharing").hidden = false;
+      el("shareInvite").hidden = typeof navigator.share !== "function";
+      el("invitePrivacy").textContent = game.seconds >= 86400
+        ? "Share privately. A verified account is required. Expires in 7 days."
+        : "Share privately. The first player to join starts the clock. Expires in 30 minutes.";
       el("shareUrl").value =
         location.origin + location.pathname + "?play=guest#play=" + game.id;
     }
-    if (game.invited) button(actions, "Accept rematch", () => act("join"));
+    if (game.invited) button(actions, game.kind==="friend"?"Accept challenge":"Accept rematch", () => act("join"));
+    window.dispatchEvent(new CustomEvent("waiting66",{detail:game}));
     button(actions, "Cancel", () => act("cancel"));
   } else {
     el("gameStatus").textContent =
@@ -451,6 +466,7 @@ function pgn() {
   return board.pgn();
 }
 function review() {
+  el("trainingSide").value=game.side;
   el("reviewPGN").value = pgn();
   page("gameReview");
 }
@@ -490,18 +506,6 @@ function tick() {
 }
 let lastFlag = 0;
 setInterval(tick, 200);
-// This board never enters the network, game history or rating pipeline.
-let practice = null,
-  botTimer, warmTimer;
-function scheduleWarmup(next) {
-  clearTimeout(warmTimer);
-  if (next.seconds>=86400 || !next.waiting || next.rated || next.kind!=="queue" || !el("autoWarm").checked) return;
-  const id=next.id;
-  warmTimer=setTimeout(()=>{
-    if (visible && game?.id===id && game.waiting && !game.rated &&
-        !game.result && !practice && el("autoWarm").checked) el("practiceToggle").click();
-  },8000);
-}
 function playComputer(){
   if (window.inMatch || game?.waiting || busy) return;
   if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;
@@ -513,91 +517,12 @@ function playComputer(){
   el("arena").scrollIntoView({block:"start"});
 }
 el("instantAI").onclick=el("galleryAI").onclick=playComputer;
-function stopPractice() {
-  clearTimeout(warmTimer);
-  clearTimeout(botTimer);
-  practice = null;
-  selected = "";
-  el("warmStatus").textContent = "";
-  el("practiceToggle").textContent = "Play AI while waiting";
-  el("liveBoard").setAttribute("aria-label", "Online chess");
-}
-el("practiceToggle").onclick = () => {
-  if (!game?.waiting || game.result || game.kind !== "queue") return;
-  const start = !practice || practice.isGameOver();
-  stopPractice();
-  if (start) {
-    practice = new Chess();
-    el("liveBoard").setAttribute(
-      "aria-label",
-      "Unrated practice against computer",
-    );
-    el("practiceToggle").textContent = "Stop practice";
-    el("match").scrollIntoView({ block: "start" });
-  }
-  paint();
-};
-function practiceMove(move) {
-  const position = practice;
-  if (!position || position.isGameOver()) return;
-  const played = position.move(move);
-  window.academySound?.play(position.isCheckmate() ? (position.turn()==="b"?"win":"loss") : played.san.startsWith("O-O")?"castle":position.isCheck() ? "check" : played.captured ? "capture" : "move");
-  selected = "";
-  paint();
-  if (position.turn() === "b" && !position.isGameOver()) {
-    botTimer = setTimeout(() => {
-      if (practice !== position || !game?.waiting || game.result) return;
-      const value = { p: 1, n: 3, b: 3, r: 5, q: 9 };
-      let best,
-        score = -Infinity;
-      for (const m of position.moves({ verbose: true })) {
-        position.move(m);
-        const loss = Math.max(
-          0,
-          ...position
-            .moves({ verbose: true })
-            .map((x) => value[x.captured] || 0),
-        );
-        const points = position.isCheckmate()
-          ? 100
-          : (value[m.captured] || 0) +
-            (m.promotion ? value[m.promotion] - 1 : 0) -
-            loss +
-            Math.random();
-        position.undo();
-        if (points > score) {
-          score = points;
-          best = m;
-        }
-      }
-      practiceMove(best);
-    }, 320);
-  }
-}
 function paint() {
-  const position = practice || preview || board;
+  const position = preview || board;
   if(!position)return;
-  if (practice) {
-    const done = position.isGameOver();
-    const message = position.isCheckmate()
-      ? position.turn() === "b"
-        ? "You won"
-        : "Computer won"
-      : done
-        ? "Draw"
-        : position.turn() === "w"
-          ? "Your move"
-          : "Computer thinking…";
-    el("warmStatus").textContent =
-      "AI warm-up · Unrated · " + message + " · Still searching";
-    if (done) el("practiceToggle").textContent = "Practice again";
-  }
-
   const root = el("liveBoard"),
-    last = practice
-      ? practice.history({ verbose: true }).at(-1)?.lan
-      : preview ? preview.history({verbose:true}).at(-1)?.lan : game.moves.at(-1);
-  const flipped = !practice && game.side === "b";
+    last = preview ? preview.history({verbose:true}).at(-1)?.lan : game.moves.at(-1);
+  const flipped = game.side === "b";
   if (root.dataset.orientation !== String(flipped) || root.children.length !== 64) {
     root.replaceChildren();
     root.dataset.orientation = String(flipped);
@@ -607,7 +532,7 @@ function paint() {
     ? position.moves({ verbose: true, square: selected })
     : [];
   for (let i = 0; i < 64; i++) {
-    const j = !practice && game.side === "b" ? 63 - i : i,
+    const j = game.side === "b" ? 63 - i : i,
       s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
       p = position.get(s);
     const signature = p ? p.color + p.type : "-";
@@ -630,7 +555,7 @@ function paint() {
       s + (p ? " " + sideName(p.color) + " " + piece[p.type] : ""),
     );
   }
-  if(!live() || practice || position.isGameOver())pre.waiting(false);
+  if(!live() || position.isGameOver())pre.waiting(false);
   else if(position.turn()!==game.side)pre.waiting(true);
 }
 function sendMove(m) {
@@ -646,28 +571,6 @@ function sendMove(m) {
     run("move", { id: game.id, version: game.version, move: m.lan });
 }
 function tap(square) {
-  if (practice) {
-    const current = practice;
-    if (current.turn() !== "w" || current.isGameOver()) return;
-    if (current.get(square)?.color === "w") {
-      selected = square;
-      paint();
-      return;
-    }
-    if (!selected) return;
-    const choices = current
-      .moves({ square: selected, verbose: true })
-      .filter((m) => m.to === square);
-    if (choices.length === 1) practiceMove(choices[0]);
-    else if (choices.length) {
-      el("upgrade").replaceChildren();
-      for (const m of choices)
-        button(el("upgrade"), piece[m.promotion], () => {
-          if (practice === current) practiceMove(m);
-        });
-    }
-    return;
-  }
   if(live() && (preview||board).turn()!==game.side){
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
   }
@@ -726,6 +629,20 @@ el("join").onclick = () => {
   }
   run("join", { id });
 };
+el("shareInvite").onclick = async () => {
+  if (!game?.waiting || game.result || game.kind !== "friend") return;
+  const id = game.id;
+  try {
+    await navigator.share({
+      title: "Grandmaster Academy",
+      text: "Play chess with me · " + formatClock(game.seconds, game.inc),
+      url: el("shareUrl").value,
+    });
+  } catch (error) {
+    if (game?.id === id && game.waiting && error.name !== "AbortError")
+      status("Sharing unavailable. Use Copy link instead.");
+  }
+};
 el("copyInvite").onclick = async () => {
   try {
     await navigator.clipboard.writeText(el("shareUrl").value);
@@ -739,22 +656,27 @@ el("reconnect").onclick = () =>
   game && !game.result ? run("read", { id: game.id }) : run("lobby");
 window.addEventListener("identityChanged", () => {
   epoch++;
-  stopPractice();
+  selected = "";
   disconnect();
   preview = null;
   game = board = null;
   window.inMatch = false;
   if (visible) run("lobby");
 });
+let rivalryTarget=null;
+window.addEventListener("rivalry68",e=>{
+ if(!window.inMatch&&code.test(e.detail)){rivalryTarget=e.detail;page("online");}
+});
 window.addEventListener("visit", ({ detail }) => {
   visible = detail === "online";
   if (visible) {
     el("period").value = "all";
-    if (game && !game.result) run("read", { id: game.id });
+    if(rivalryTarget){const id=rivalryTarget;rivalryTarget=null;run("read",{id});}
+    else if (game && !game.result) run("read", { id: game.id });
     else run("lobby");
   } else if (!window.inMatch) {
     epoch++;
-    stopPractice();
+    selected = "";
     disconnect();
     game = null;
   }
@@ -768,6 +690,7 @@ document.addEventListener("visibilitychange", () => {
 function invitation() {
   if (location.hash.startsWith("#play=") && code.test(idFrom(location.hash))) {
     el("roomCode").value = idFrom(location.hash);
+    el("invitationForm").classList.add("incoming");
     history.replaceState(null, "", location.pathname + location.search);
     page("online");
   } else if (location.search === "?play=guest" && !location.hash)

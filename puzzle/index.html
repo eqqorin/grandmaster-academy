@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191c">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Daily Chess Puzzle | Mate in One · Grandmaster Academy</title>
+  <meta name="description" content="Find checkmate in one move. Solve a free chess puzzle every day, get a hint, and share the same board with a friend. No account needed.">
+  <link rel="canonical" href="https://gmacademy.app/puzzle/">
+  <link rel="icon" href="../assets/64.png">
+  <link rel="apple-touch-icon" href="../assets/180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grandmaster Academy">
+  <meta property="og:title" content="Can you find checkmate in one move?">
+  <meta property="og:description" content="Play this free chess puzzle and challenge a friend. No sign-in required.">
+  <meta property="og:image" content="https://gmacademy.app/assets/512.png">
+  <meta property="og:image:alt" content="Grandmaster Academy crowned knight">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="puzzle.css?v=65">
+  <script src="../pieces.js?v=classic48" defer></script>
+  <script src="puzzle.js?v=65" type="module"></script>
+</head>
+<body>
+  <header>
+    <a href="../"><img width="36" height="36" src="../assets/192.png" alt="">Grandmaster Academy</a>
+    <a href="../?go=online">Play online</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p id="edition">Free daily chess puzzle</p>
+        <h1>Mate in one</h1>
+      </div>
+      <span id="side" hidden></span>
+    </div>
+    <p id="invalid" hidden>That puzzle is unavailable. Here’s today’s instead.</p>
+    <div class="play">
+      <div id="board" role="group" aria-label="Chess puzzle"></div>
+      <div class="actions">
+        <div id="promotion" hidden>
+          <strong>Promote to</strong>
+          <div class="row"></div>
+        </div>
+        <div id="feedback" role="status" aria-live="polite">Tap a piece, then its destination.</div>
+        <noscript>Turn on JavaScript to play this puzzle.</noscript>
+        <div class="row" id="help">
+          <button id="hint">Hint</button>
+          <button id="answer">Show solution</button>
+        </div>
+        <div class="row" id="finish" hidden>
+          <button id="retry">Try again</button>
+          <a id="next" class="button" href="./">Next puzzle</a>
+        </div>
+        <button id="share" class="gold">Challenge a friend</button>
+        <div id="manual" hidden><label>Puzzle link<input readonly id="link"></label></div>
+        <p id="message" role="status"></p>
+        <div class="stat">
+          <strong id="streak">Free practice</strong>
+          <small id="reset">A new board every day at 00:00 UTC</small>
+        </div>
+        <a class="more" href="../?go=rush">Play Puzzle Rush <span aria-hidden="true">→</span></a>
+        <a class="more" id="today" href="./" hidden>Today's puzzle <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <footer>No account needed · <a href="../">Explore the academy</a> · <a href="../LICENSES.md">Credits</a></footer>
+  </main>
+</body>
+</html>

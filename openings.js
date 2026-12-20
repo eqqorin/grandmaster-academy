@@ -290,9 +290,9 @@ function dashboard() {
     );
   $("home").innerHTML = `
     <div class="lesson62">
-      <div><h2>Daily drills</h2><p>${daily} of 5 completed today</p></div>
+      <div><h2>Opening drills</h2><p>${daily} of 5 completed today</p></div>
       <button class="primary" data-lesson="${(lessons.find(due) || lessons[0]).id}">${daily ? "Continue" : "Start drill"}</button>
-      <details><summary>Opening practice</summary>
+      <details><summary>My opening progress</summary>
         <p>${passed} of ${lessons.length} lines recalled · ${attempts} drills completed</p>
         <button data-go="review">Review queue (${lessons.filter(due).length})</button>
         <button data-go="catalog">Opening catalog</button>

@@ -75,7 +75,6 @@ export function setupClocks(open, refresh) {
     el("rated").disabled = !named;
     el("casual").disabled = !named && (signed || daily);
     el("invite").disabled = !named && (signed || daily);
-    el("warmOption").hidden = daily;
     el("instantAI").hidden = daily;
     el("rated").textContent = daily ? "Rated Daily" : "Rated match";
     el("casual").textContent = daily ? "Casual Daily" : "Casual match";
@@ -137,7 +136,7 @@ export function setupClocks(open, refresh) {
         name = document.createElement("strong"),
         info = document.createElement("small");
       const state = d.invited
-        ? "Rematch invite"
+        ? d.kind==="friend"?"Friend challenge":"Rematch invite"
         : d.waiting
           ? "Waiting"
           : d.mine

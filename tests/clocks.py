@@ -20,6 +20,7 @@ try:
     a.route('https://*.supabase.co/**',route)
     a.set_default_timeout(5500)
     a.add_init_script("""window.WebSocket=class{readyState=1;close(){}};
+    Object.defineProperty(navigator,"share",{value:async data=>{window.shared=data}});
     sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"local",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
     a.goto('http://127.0.0.1:8105/')
     a.click('[data-destination=online]')
@@ -31,7 +32,7 @@ try:
         assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
     a.set_viewport_size(dict(width=390,height=844))
     a.click('[aria-label="3 days per move"]')
-    expect(a.locator('#warmOption')).to_be_hidden()
+    expect(a.locator('#warmOption')).to_have_count(0)
     a.click('#rated')
     expect(a.locator('#gameStatus')).to_contain_text('Daily search')
     game=call(dict(who=1,op='queue',seconds=259200,inc=0,rated=True))
@@ -52,6 +53,11 @@ try:
     expect(a.locator('#pace')).to_contain_text('17.5 min + 7 sec')
     a.click('#invite')
     expect(a.locator('#rules')).to_contain_text('17.5 min + 7 sec')
+    a.click('#shareInvite')
+    link=a.evaluate('window.shared.url')
+    assert link==a.locator('#shareUrl').input_value()
+    assert link.startswith("http://127.0.0.1:8105/?play=guest#play=") and len(link.split('#play=')[-1])==36
+    assert '17.5 min + 7 sec' in a.evaluate('window.shared.text')
     a.click('#gameActions button:text-is("Cancel")')
     expect(a.locator('#gameStatus')).to_contain_text('Cancelled')
     assert not errors,errors

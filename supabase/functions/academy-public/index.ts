@@ -1,10 +1,10 @@
 import { Chess } from "npm:chess.js@1.4.0";
-import { command } from "./rules.js";
+import { command, academyEvent } from "./rules.js";
 const base = Deno.env.get("SUPABASE_URL")!;
 const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const origins = new Set(["https://eqqorin.github.io", "https://gmacademy.app"]);
 const commonHeaders = {
-  "Vary": "Origin",
+  Vary: "Origin",
   "Access-Control-Allow-Headers": "apikey,content-type,authorization",
   "Access-Control-Allow-Methods": "POST,OPTIONS",
   "Cache-Control": "no-store",
@@ -40,6 +40,11 @@ async function call(name: string, body: object) {
 }
 const allowed = new Set([
   "community",
+  "exhibition",
+  "events",
+  "social",
+  "pick",
+  "contact",
   "leaders",
   "queue",
   "profile",
@@ -66,11 +71,16 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers });
   if (req.method !== "POST") return reply({ error: "Forbidden" }, 403);
   try {
-    if (Number(req.headers.get("content-length")) > 1500)
+    if (Number(req.headers.get("content-length")) > 8192)
       return reply({ error: "Request too large" }, 413);
     const raw = await req.text();
-    if (raw.length > 1500) return reply({ error: "Request too large" }, 413);
+    if (raw.length > 8192) return reply({ error: "Request too large" }, 413);
     const input = JSON.parse(raw);
+    if (
+      !["contact", "social", "events", "exhibition"].includes(input.op) &&
+      raw.length > 1500
+    )
+      return reply({ error: "Request too large" }, 413);
     if (!allowed.has(input.op))
       return reply({ error: "Unknown operation" }, 403);
 
@@ -116,7 +126,119 @@ Deno.serve(async (req) => {
         { error: "Play limit reached. Please try again later." },
         429,
       );
-    if (input.op === "community") return reply(await call("academy_community_counts", {}));
+    if (input.op === "events" || input.op === "exhibition")
+      return reply(await academyEvent(Chess, call, actor, input));
+    if (input.op === "pick") {
+      const { task, date, puzzle, move } = input;
+      if (!["results", "vote", "insights"].includes(task))
+        return reply({ error: "Unknown operation" }, 403);
+      if (task !== "results" && !token)
+        return reply({ error: "Sign in to participate" }, 403);
+      if (task === "insights")
+        return reply(
+          await call("academy_pick", {
+            actor,
+            task,
+            target: null,
+            puzzle_id: null,
+            uci: null,
+          }),
+        );
+      if (
+        typeof date !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        typeof puzzle !== "string" ||
+        !/^[a-zA-Z0-9]{5}$/.test(puzzle)
+      )
+        return reply({ error: "Poll unavailable" }, 400);
+      const params = { actor, target: date, puzzle_id: puzzle };
+      if (task === "vote") {
+        if (
+          typeof move !== "string" ||
+          !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(move)
+        )
+          return reply({ error: "Invalid move" }, 400);
+        const row = await call("academy_pick", {
+          ...params,
+          task: "position",
+          uci: null,
+        });
+        if (
+          !new Chess(row.fen)
+            .moves({ verbose: true })
+            .some((m) => m.lan === move)
+        )
+          return reply({ error: "Invalid move" }, 400);
+        return reply(
+          await call("academy_pick", { ...params, task: "record", uci: move }),
+        );
+      }
+      return reply(
+        await call("academy_pick", { ...params, task: "results", uci: null }),
+      );
+    }
+    if (input.op === "social") {
+      const { task, id, name, body, nonce, moves } = input;
+      if (
+        typeof task !== "string" ||
+        task.length > 20 ||
+        [id, nonce].some(
+          (v) =>
+            v !== undefined &&
+            (typeof v !== "string" ||
+              !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(v)),
+        ) ||
+        (name !== undefined &&
+          (typeof name !== "string" || name.length > 28)) ||
+        (body !== undefined &&
+          (typeof body !== "string" || body.length > 700)) ||
+        (moves !== undefined &&
+          (!Array.isArray(moves) ||
+            moves.length > 30 ||
+            moves.some(
+              (m: unknown) =>
+                typeof m !== "string" ||
+                !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(m),
+            )))
+      )
+        return reply({ error: "Invalid message" }, 400);
+      if (!token && task !== "clubs" && task !== "openings")
+        return reply({ error: "Sign in to use this feature" }, 403);
+      return reply(
+        await call("academy_social", {
+          actor,
+          task,
+          payload: { id, name, body, nonce, moves },
+        }),
+      );
+    }
+    if (input.op === "contact") {
+      const { task, id, nonce, body, topic } = input;
+      if (
+        typeof task !== "string" ||
+        task.length > 24 ||
+        [id, nonce].some(
+          (v) =>
+            v !== undefined &&
+            (typeof v !== "string" ||
+              !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(v)),
+        ) ||
+        (body !== undefined &&
+          (typeof body !== "string" || body.length > 1000)) ||
+        (topic !== undefined && typeof topic !== "string")
+      )
+        return reply({ error: "Invalid message" }, 400);
+      return reply(
+        await call("academy_contact", {
+          actor,
+          network_key: network,
+          task,
+          payload: { id, nonce, body, topic },
+        }),
+      );
+    }
+    if (input.op === "community")
+      return reply(await call("academy_community_counts", {}));
     const rpc = async (actor: string, op: string, args: object) => {
       const data = await call("academy_play", { actor, op, args });
 
@@ -128,7 +250,17 @@ Deno.serve(async (req) => {
     return reply(
       {
         error: [
+          "Owner only",
+          "Vote unavailable",
+          "Lesson unavailable",
+          "Poll unavailable",
           "Invalid player name",
+          "Invalid club name",
+          "Already in a club",
+          "Club full",
+          "Club unavailable",
+          "Player unavailable",
+          "Follow limit reached",
           "Name already taken",
           "Choose a player name",
           "Verify your email",
@@ -142,9 +274,16 @@ Deno.serve(async (req) => {
           "No completed game",
           "Action unavailable",
           "Waiting for opponent",
-          "Unknown time control", "Sign in to match", "Daily game limit reached", "Already in this queue",
+          "Unknown time control",
+          "Sign in to match",
+          "Daily game limit reached",
+          "Already in this queue",
           "Please wait a minute",
           "Game service unavailable",
+          "Invalid message",
+          "Chat unavailable",
+          "Ticket unavailable",
+          "Please try again later",
         ].includes(message)
           ? message
           : "Request rejected",
