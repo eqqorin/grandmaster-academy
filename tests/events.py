@@ -8,7 +8,7 @@ def call(who,payload):
  return json.loads(db.stdout.readline())
 def route(who):
  def handle(r):
-    if not r.request.url.endswith('academy-public'):return r.abort()
+    if not r.request.url.split('?')[0].endswith('academy-public'):return r.abort()
     data=r.request.post_data_json
     if data['op'] not in ['events','exhibition']:return r.abort()
     reply=call(who,data)

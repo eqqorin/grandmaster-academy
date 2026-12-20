@@ -8,6 +8,10 @@ import { project, publishable } from "./config.js?v=warm1";
 
 import {rpc as profileRpc} from "./gallery.js?v=64";
 const endpoint = project + "/functions/v1/academy-public";
+// Co-locate the match handler with its database for the auth, budget and game calls.
+const matchEndpoint = endpoint + "?forceFunctionRegion=us-east-1";
+const matchOps = new Set(["lobby", "queue", "friend", "join", "read", "move",
+  "rematch", "cancel", "resign", "offer", "accept", "decline"]);
 const el = (id) => document.getElementById(id);
 const status = (text) => (el("netState").textContent = text);
 const sideName = (s) => (s === "w" ? "White" : "Black");
@@ -31,6 +35,16 @@ let runningOp,
   heartbeat,
   socket,
   refreshDue = false,
+  hintedVersion = 0,
+  pendingRead = null,
+  flight = 0,
+  lastHeartbeat = 0,
+  nextSocketAt = 0,
+  reconnectDelay = 1000,
+  lastHintRead = -Infinity,
+  previewAt = 0,
+  notation = [],
+  lastPlayed = null,
   busy = false,
   visible = false,
   epoch = 0,
@@ -57,14 +71,15 @@ function button(parent, text, fn) {
   parent.append(b);
   return b;
 }
-export async function request(op, args = {}) {
+export async function request(op, args = {}, controller = new AbortController()) {
   const token = await access(),
     headers = { apikey: publishable, "Content-Type": "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
-  const controller = new AbortController(),
-    timer = setTimeout(() => controller.abort(), 14000);
+  const timer = setTimeout(() => controller.abort(), 14000);
   try {
-    const result = await fetch(["realm","kingdom"].includes(op)?project+"/functions/v1/academy-kingdom":endpoint, {
+    const target = ["realm","kingdom"].includes(op) ? project+"/functions/v1/academy-kingdom"
+      : matchOps.has(op) ? matchEndpoint : endpoint;
+    const result = await fetch(target, {
       method: "POST",
       cache: "no-store",
       redirect: "error",
@@ -94,6 +109,9 @@ function disconnect() {
   clearTimeout(poll);
   const old = socket;
   socket = null;
+  refreshDue = false;
+  hintedVersion = 0;
+  lastHintRead = -Infinity;
   old?.close();
   online = false;
 }
@@ -119,9 +137,12 @@ function watch(id) {
         private: false,
       },
     });
+    lastHeartbeat = performance.now();
     heartbeat = setInterval(() => {
-      if (ws.readyState === 1) send("phoenix", "heartbeat", {});
-    }, 22000);
+      if (performance.now() - lastHeartbeat > 42000) {
+        ws.close();
+      } else if (ws.readyState === 1) send("phoenix", "heartbeat", {});
+    }, 20000);
   };
   ws.onmessage = (e) => {
     if (ws !== socket) return;
@@ -131,27 +152,48 @@ function watch(id) {
     } catch {
       return;
     }
-    if (packet?.topic !== channel || !packet.payload) return;
+    if (packet?.event === "phx_reply" && packet.payload?.status === "ok" &&
+        (packet.topic === "phoenix" || packet.topic === channel))
+      lastHeartbeat = performance.now();
+    if (packet?.topic !== channel || !packet.payload || game?.id !== id) return;
     if (packet.event === "phx_reply" && packet.payload.status === "ok") {
       online = true;
-      if (busy) refreshDue = true; else schedule(150);
+      reconnectDelay = 1000;
+      // Catch changes between the original snapshot and joining the channel.
+      if (busy) refreshDue = true;
+      else schedule(0);
     }
-    if (
-      packet.event === "broadcast" &&
-      packet.payload.event === "changed" &&
-      packet.payload.payload?.v > game.version
-    )
-      { if (busy) refreshDue = true; else schedule(100); }
+    if (packet.event === "phx_error" || packet.event === "phx_close") ws.close();
+    const v = packet.payload.payload?.v;
+    if (packet.event === "broadcast" && packet.payload.event === "changed" &&
+        Number.isSafeInteger(v) && v > game.version) {
+      hintedVersion = Math.max(hintedVersion, v);
+      if (!busy) readHint();
+    }
   };
   ws.onclose = () => {
     if (ws === socket) {
       clearInterval(heartbeat);
       online = false;
-      schedule(1500);
+      // A blocked socket must not start a tight reconnect loop. Poll independently.
+      nextSocketAt = performance.now() + reconnectDelay;
+      reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+      schedule(game?.seconds >= 86400 ? 1500 : 750);
     }
   };
 }
-function schedule(delay = game?.seconds>=86400 ? 60000 : online ? 4000 : 1200) {
+// A public channel can request a refresh, never select a move or advance the clock.
+// Coalesce repeated hints. A normal reply starts immediately, without a fixed debounce.
+function readHint() {
+  schedule(Math.max(0, lastHintRead + 450 - performance.now()));
+}
+function interval() {
+  if (game?.seconds >= 86400) return 60000;
+  if (visible && live() && board.turn() !== game.side)
+    return online ? 2200 : 900;
+  return online ? 4000 : 1200;
+}
+function schedule(delay = interval()) {
   clearTimeout(poll);
   if (!visible || !game || game.result) return;
   poll = setTimeout(() => {
@@ -159,10 +201,24 @@ function schedule(delay = game?.seconds>=86400 ? 60000 : online ? 4000 : 1200) {
     else run("read", { id: game.id });
   }, delay);
 }
+function canSend() {
+  return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
+}
 async function run(op, args = {}) {
   if (busy) {
-    if (runningOp === "read" && op !== "read") queued = { op, args, epoch };
-    return;
+    if (op === "move" && canSend()) {
+      // Only a same-game read may be superseded. Writes stay strictly serialized.
+      pendingRead.controller.abort();
+    } else {
+      if (runningOp === "read" && op !== "read" && !queued) queued = { op, args, epoch };
+      return;
+    }
+  }
+  const ticket = ++flight;
+  pendingRead = op === "read" ? { id: args.id, controller: new AbortController() } : null;
+  if (pendingRead && hintedVersion > (game?.version ?? 0)) {
+    lastHintRead = performance.now();
+    hintedVersion = 0;
   }
   runningOp = op;
   busy = true;
@@ -170,10 +226,11 @@ async function run(op, args = {}) {
   const seq = epoch,
     start = performance.now();
   let retry = false;
-  if (op !== "read") status("Connecting…");
+  if (op !== "read" && op !== "move") status("Connecting…");
   try {
-    const data = await request(op, args);
-    if (seq !== epoch || !visible) return;
+    const data = await request(op, args, pendingRead?.controller);
+    if (ticket !== flight || seq !== epoch || !visible) return;
+    if (data.id && data.id === game?.id && data.version < game.version) return;
     if (["profile", "leaders", "lobby"].includes(op)) {
       if (data.active && op !== "leaders") {
         const current = await request("read", { id: data.active });
@@ -186,7 +243,7 @@ async function run(op, args = {}) {
       if ((first || joined) && !data.waiting) loadMatchFlags(data);
     }
   } catch (err) {
-    if (seq !== epoch) return;
+    if (ticket !== flight || seq !== epoch || !visible) return;
     pre.clear();
     retry = true;
     status(
@@ -195,8 +252,14 @@ async function run(op, args = {}) {
         : err.message,
     );
     preview = null;
-    if (board) paint();
+    if (board) {
+      paint();
+      tick();
+    }
   } finally {
+    // An aborted fetch can still resolve. Never clear a newer request or roll it back.
+    if (ticket !== flight) return;
+    pendingRead = null;
     busy = false;
     const pending = queued;
     queued = null;
@@ -213,7 +276,13 @@ async function run(op, args = {}) {
       const reply=pre.take(board,game.side,game.moves.length);
       if(reply){sendMove(reply);return;}
     }
-    schedule(refreshDue ? 100 : retry ? 3500 : undefined);
+    // The mover often receives their own notification before the POST completes.
+    // Read again only if the response has not already confirmed that version.
+    if (hintedVersion <= (game?.version ?? 0)) hintedVersion = 0;
+    if (retry) schedule(op === "move" ? 200 : 3500);
+    else if (refreshDue) schedule(0);
+    else if (hintedVersion) readHint();
+    else schedule();
     refreshDue = false;
   }
 }
@@ -330,12 +399,44 @@ function showLobby(data) {
     action.scrollIntoView({block:"center"});
   }
 }
+// Keep the real history for repetition checks, PGN and review. Extend it only from
+// authorized snapshots. Reloads and corrections rebuild from the server's full list.
+function syncBoard(next) {
+  const append = board && game?.id === next.id &&
+    game.moves.length <= next.moves.length && game.moves.every((m, i) => m === next.moves[i]);
+  if (!append) {
+    board = new Chess();
+    lastPlayed = null;
+    notation = [];
+  }
+  try {
+    for (let i = notation.length; i < next.moves.length; i++) {
+      lastPlayed = board.move(next.moves[i]);
+      notation.push((i % 2 ? "" : 1 + i / 2 + ". ") + lastPlayed.san);
+    }
+  } catch (err) {
+    // Never use a partially applied suffix for play.
+    board = new Chess();
+    notation = [];
+    lastPlayed = null;
+    for (const uci of game?.moves || []) {
+      lastPlayed = board.move(uci);
+      const i = notation.length;
+      notation.push((i % 2 ? "" : 1 + i / 2 + ". ") + lastPlayed.san);
+    }
+    throw err;
+  }
+}
 function showGame(next, latency) {
   searchPreset = null;
   const hadPreview = !!preview;
-  preview = null;
   const switched = next.id !== game?.id,
     changed = switched || game.version !== next.version;
+  if (changed) {
+    syncBoard(next);
+    lastHintRead = -Infinity;
+  }
+  preview = null;
   if(switched || next.result || next.waiting)pre.waiting(false);
   const endedNow = !switched && !game.result && !!next.result;
   const opponentMoved = !switched && next.moves.length > game.moves.length;
@@ -356,8 +457,9 @@ function showGame(next, latency) {
     el("invitationForm").classList.remove("incoming");
   }
   window.inMatch = !!live() && game.seconds<86400;
+  if (switched) reconnectDelay = 1000;
   if (game.result) disconnect();
-  else if (switched || !socket || socket.readyState === 3) {
+  else if (switched || ((!socket || socket.readyState === 3) && performance.now() >= nextSocketAt)) {
     try {
       watch(game.id);
     } catch {
@@ -367,16 +469,11 @@ function showGame(next, latency) {
   const myColor = game.side;
   if (changed || hadPreview) {
     selected = "";
-    board = new Chess();
-    for (const move of game.moves) board.move(move);
-    const lastMove=board.history({verbose:true}).at(-1);
+    const lastMove = lastPlayed;
     if(endedNow && ["1-0","0-1"].includes(game.result)) window.academySound?.play(game.result===(game.side==="w"?"1-0":"0-1")?"win":"loss");
     else if(opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
     if (!waiting) paint();
-    el("liveMoves").textContent = board
-      .history()
-      .map((s, i) => (i % 2 ? "" : 1 + i / 2 + ". ") + s)
-      .join(" ");
+    el("liveMoves").textContent = notation.join(" ");
     el("liveMoves").scrollTop = el("liveMoves").scrollHeight;
   }
   el("myName").textContent = "You · " + sideName(myColor);
@@ -497,12 +594,15 @@ function download() {
 }
 function tick() {
   if (!visible || !game) return;
+  if (preview && performance.now() - previewAt >= 500 && el("netState").textContent !== "Confirming move…")
+    status("Confirming move…");
   for (const color of ["w", "b"]) {
     const clock = el(color === game.side ? "myTime" : "opTime"),
-      running = live() && board.turn() === color;
+      running = live() && !preview && board.turn() === color;
     const ms =
       (color === "w" ? game.white_ms : game.black_ms) -
-      (running ? performance.now() - displayedAt : 0);
+      (running ? performance.now() - displayedAt
+        : preview && color === game.side ? previewAt - displayedAt : 0);
     const time = Math.max(0, Math.ceil(ms / 1000));
     const clockText = game.seconds>=86400 && time>=3600 ? Math.floor(time/86400)+"d "+Math.floor(time%86400/3600)+"h "+Math.floor(time%3600/60)+"m" : Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
     if (clock.textContent !== clockText) clock.textContent = clockText;
@@ -575,22 +675,22 @@ function paint() {
   else if(position.turn()!==game.side)pre.waiting(true);
 }
 function sendMove(m) {
-    if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read")) return;
-    if (!busy) {
-      const candidate = new Chess(board.fen());
-      const played = candidate.move(m.lan);
-      window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
-      preview = candidate;
-      selected = "";
-      paint();
-    }
-    run("move", { id: game.id, version: game.version, move: m.lan });
+  if (preview || !live() || board.turn() !== game.side || !canSend()) return;
+  const candidate = new Chess(board.fen());
+  const played = candidate.move(m.lan);
+  preview = candidate;
+  previewAt = performance.now();
+  selected = "";
+  run("move", { id: game.id, version: game.version, move: played.lan });
+  paint();
+  tick();
+  window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
 }
 function tap(square) {
   if(live() && (preview||board).turn()!==game.side){
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
   }
-  if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read"))
+  if (preview || !live() || board.turn() !== game.side || !canSend())
     return;
   if (board.get(square)?.color === game.side) {
     selected = square;
@@ -700,6 +800,7 @@ window.addEventListener("visit", ({ detail }) => {
   }
 });
 window.addEventListener("online", () => {
+  nextSocketAt = 0;
   if (visible) el("reconnect").click();
 });
 document.addEventListener("visibilitychange", () => {

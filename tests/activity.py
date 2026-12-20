@@ -25,7 +25,7 @@ def backend(who):
         if r.request.post_data_json.get('exact_name'):
             return r.fulfill(json=dict(handle=r.request.post_data_json['exact_name'],rating=800,games=0,wins=0,losses=0,draws=0,joined='2026-01-01',recent=[],history=[],mates=0),headers=headers)
         return r.fulfill(json=dict(players=names),headers=headers)
-    if not r.request.url.endswith('academy-public'):return r.abort()
+    if not r.request.url.split('?')[0].endswith('academy-public'):return r.abort()
     data=r.request.post_data_json
     if data['op'] in ['community','contact']:return r.abort()
     db.stdin.write(json.dumps({**data,'who':who})+'\n')

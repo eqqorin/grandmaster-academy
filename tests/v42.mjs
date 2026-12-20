@@ -20,8 +20,12 @@ assert(g.isThreefoldRepetition());
 console.log("PASS move generation and special rules");
 const scope="https://example.org/academy/", events={}, removed=[];
 const cache={match:async url=>url};
-const context={URL,Request,self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
- clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":70","gm-academy:"+scope+":71"],delete:n=>removed.push(n)}};
+let navigationSignal;
+const context={URL,Request,AbortController,clearTimeout,
+ setTimeout:fn=>setTimeout(fn,10),
+ fetch:(_url,{signal})=>{navigationSignal=signal;return new Promise(()=>{});},
+ self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
+ clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":71","gm-academy:"+scope+":72"],delete:n=>removed.push(n)}};
 const urls=vm.runInNewContext(read("sw.js")+";urls",context);
 let bytes=0;
 for(const u of urls){
@@ -37,8 +41,13 @@ for(const icon of JSON.parse(read("app.webmanifest")).icons){
 let response;
 events.fetch({request:{method:"GET",mode:"navigate",url:scope+"?account=1"},respondWith:p=>response=p});
 assert.equal(await response,scope+"index.html");
+assert.equal(navigationSignal.aborted,true);
+context.fetch = async () => new Response("Fresh page");
+events.fetch({request:{method:"GET",mode:"navigate",url:scope},respondWith:p=>response=p});
+assert.equal(await (await response).text(),"Fresh page");
+context.fetch = async () => { throw new TypeError("Offline"); };
 await new Promise(resolve=>events.activate({waitUntil:resolve}));
-assert.deepEqual(removed,["gm-academy:"+scope+":70"]);
+assert.deepEqual(removed,["gm-academy:"+scope+":71"]);
 console.log("PASS offline shell, icons, scoped upgrade",urls.size,bytes);
 const data=new Map([["gm-academy-v1",'{"xp":93}']]);
 function tab(id){

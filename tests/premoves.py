@@ -12,7 +12,7 @@ with sync_playwright() as p:
     a.on('pageerror',lambda e:errors.append(str(e)))
     a.add_init_script('window.WebSocket=class {readyState=1;close(){}}')
     def route(r):
-        if not r.request.url.endswith('academy-public'):
+        if not r.request.url.split('?')[0].endswith('academy-public'):
             return r.abort()
         body=r.request.post_data_json
         if body['op']=='move':

@@ -86,6 +86,14 @@ const post = async (
   assert.equal(r.headers.get("cache-control"), "no-store");
   assert(!(await r.text()).includes("fixture-only"));
 };
+const preflight = await handle(new Request("https://test.invalid", {
+  method: "OPTIONS",
+  headers: { Origin: "https://gmacademy.app" },
+}));
+assert.equal(preflight.status, 200);
+assert.equal(preflight.headers.get("access-control-max-age"), "600");
+assert.equal(preflight.headers.get("access-control-allow-origin"), "https://gmacademy.app");
+assert.equal(preflight.headers.get("cache-control"), "no-store");
 const input = {
   op: "contact",
   task: "chat_read",

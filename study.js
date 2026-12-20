@@ -1,4 +1,4 @@
-import { request } from "./online.js?v=69";
+import { request } from "./online.js?v=72";
 import { Chess } from "./assets/chess.mjs";
 import { books } from "./books.js?v=65";
 const el = (id) => document.getElementById(id);
@@ -268,7 +268,7 @@ function shelf() {
         saved.recent[b.key] = Date.now();
         save();
         try {
-          const { openPublishedLesson } = await import("./hub.js?v=71");
+          const { openPublishedLesson } = await import("./hub.js?v=72");
           openPublishedLesson(b.link);
         } catch {
           notice("Could not open this community lesson. Reconnect and try again.");
