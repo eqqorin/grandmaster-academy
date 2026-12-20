@@ -1,7 +1,8 @@
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=cloud42a";
+import { access, signedIn } from "./account.js?v=cloud61";
 import { project, publishable } from "./config.js?v=warm1";
 
+import {rpc as profileRpc} from "./gallery.js?v=61";
 const endpoint = project + "/functions/v1/academy-public";
 const el = (id) => document.getElementById(id);
 const status = (text) => (el("netState").textContent = text);
@@ -238,6 +239,7 @@ function showLobby(data) {
     " losses";
   el("setHandle").hidden = !signedIn();
   el("handle").value = name || "";
+  el("profileLevelLabel").hidden=!!name;
   el("loginOnline").hidden = signedIn();
   el("rated").disabled = !name;
   el("casual").disabled = signedIn() && !name;
@@ -385,6 +387,7 @@ function showGame(next, latency) {
           (game.rated ? " · " + (d >= 0 ? "+" : "") + d + " Elo" : ""));
     button(actions, "Back to lobby", () => run("lobby"));
     if (game.result !== "cancelled") {
+      if(board.isCheckmate())window.academyMate(board,el("liveBoard"),myColor,()=>act("rematch"),()=>run("lobby"),review,endedNow);
       button(actions, "Offer rematch", () => act("rematch"));
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
@@ -599,6 +602,7 @@ function paint() {
       p = position.get(s);
     const signature = p ? p.color + p.type : "-";
     const b = root.children[i] || button(root, "", () => tap(s));
+    if(!game.result && b.querySelector)b.querySelector(".mateCrown")?.remove();
     if (b.dataset.pieceSignature !== signature) {
       b.textContent = p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "";
       b.dataset.pieceSignature = signature;
@@ -685,7 +689,19 @@ for (const [id, op] of [
     run(op, { seconds, inc, rated: id === "rated" });
   };
 }
-el("saveHandle").onclick = () => run("profile", { name: el("handle").value });
+el("saveHandle").onclick = async () => {
+ const name=el("handle").value.trim();
+ if(el("profileLevelLabel").hidden)return run("profile",{name});
+ const level=Number(el("profileLevel").value);
+ if(!level)return status("Choose your chess level first.");
+ if(busy)return;
+ el("saveHandle").disabled=true;
+ try{
+  if(await profileRpc("academy_first_profile",{player_name:name,starting_rating:level},await access()))await run("lobby");
+  else status("Check the username and email verification. If your name is taken, choose another.");
+ }catch{status("Unable to create profile. Reopen Play to check your account.");}
+ finally{el("saveHandle").disabled=false;}
+};
 el("period").onchange = () => run("leaders", { period: el("period").value });
 el("join").onclick = () => {
   const id = idFrom(el("roomCode").value);

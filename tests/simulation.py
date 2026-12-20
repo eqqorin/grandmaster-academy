@@ -65,7 +65,7 @@ with sync_playwright() as p:
     assert "Qh4#" in a.inner_text("#responses")
     a.locator("#responses button").last.click()
     assert "checkmate" in a.inner_text("#astatus")
-    a.click("#areset")
+    a.click("#mateResult button:text-is('Rematch')")
     assert not a.inner_text("#responses")
     assert not errors, errors
     print("Simulator passed")

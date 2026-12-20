@@ -214,6 +214,7 @@ async function connected(value) {
   info("Signed in as " + session.user.email);
   el("credentials").hidden = true;
   el("sync").hidden = false;
+  if(value.user.user_metadata?.academy_level && el("profileLevel")) el("profileLevel").value=String(value.user.user_metadata.academy_level);
   window.dispatchEvent(new Event("identityChanged"));
   await refresh();
   if (session?.user?.id !== value.user.id) return;
@@ -604,11 +605,16 @@ if (
         throw Error(
           "Use your email and a password of at least 12 characters for signup.",
         );
+      if(register && !el("signupLevel").value){
+        el("signupOptions").open=true;
+        el("signupLevel").focus();
+        throw Error("Choose your chess level, then tap Create account.");
+      }
       const data = await api(
         register
           ? "/auth/v1/signup?redirect_to=" + encodeURIComponent(callback)
           : "/auth/v1/token?grant_type=password",
-        { email, password },
+        register ? {email,password,data:{academy_level:el("signupLevel").value}} : {email,password},
       );
       el("playerPassword").value = "";
       if (data.access_token) await connected(data);

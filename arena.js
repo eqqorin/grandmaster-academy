@@ -325,6 +325,9 @@ try {
       b.setAttribute("aria-label", squareLabel(s, p));
       el("aboard").append(b);
     }
+    if(g.isCheckmate())window.academyMate(g,el("aboard"),el("amode").value==="free"?null:el("aside").value,
+     reset,()=>{el("apos").value="start";el("amode").value="free";reset();el("amode").focus()},
+     ()=>{el("reviewPGN").value=g.pgn();page("gameReview")},true);
     el("astatus").textContent = g.isCheckmate()
       ? (g.turn() === "w" ? "Black" : "White") + " wins by checkmate"
       : g.isDraw()
