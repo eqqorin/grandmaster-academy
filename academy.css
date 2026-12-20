@@ -51,7 +51,7 @@ main .hero {
 }
 main .hero:after {
   content: "";
-  background: url(assets/crest.svg) center/contain no-repeat;
+  background: url(assets/512.png) center/contain no-repeat;
   position: absolute;
   inset: 5% 2% 5% 64%;
   z-index: -1;
@@ -757,3 +757,14 @@ body .quickPath54{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}body .q
 #rushBoard { width: min(100%, 560px, max(240px, calc(100dvh - 270px))); aspect-ratio: 1; height: auto; margin: 8px auto 0; }
 #rushBoard .sq { min-width: 0; min-height: 0; padding: 0; }
 @media(max-width: 600px) { #rush > .panel { padding: 10px; } #rushBoard { width: min(100%, 480px); } }
+
+.gmMark { width:42px; height:42px; vertical-align:middle; border-radius:9px }
+.gmHero { float:right; width:clamp(84px,12vw,150px); border-radius:14px; margin:0 0 8px 12px }
+#rushBoard:empty,#rush [hidden] {display:none!important}
+.rushControls {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.rushControls h3 {margin:0 auto 0 0}
+#rushStats {font-variant-numeric:tabular-nums;color:var(--gold,#ebc87e);font-weight:700}
+#rushLeaders {display:grid;gap:5px;margin:12px 0}
+#rushLeaders button {display:flex;justify-content:space-between;gap:8px;text-align:left;overflow-wrap:anywhere}
+#rushLeaders .mine {border:1px solid #d5b36a;background:#42381e;color:#ffe7af;order:-1}
+@media(max-width:480px){.gmMark{width:32px;height:32px}body header>small{display:none}}

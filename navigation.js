@@ -91,7 +91,7 @@
   homeInstall.className = "royal-install";
   const installBar = document.createElement("div");
   installBar.className = "academy-install-bar";
-  const brand = document.createElement("strong"); brand.textContent = "♞ Grandmaster Academy";
+  const brand = document.createElement("strong"); brand.textContent = " Grandmaster Academy"; const emblem=new Image(); emblem.src="assets/192.png"; emblem.className="gmMark"; emblem.alt=""; brand.prepend(emblem);
   installBar.append(brand, homeInstall);
   document.body.prepend(installBar);
   Object.assign(installBar.style,{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"8px",padding:"8px 12px",borderBottom:"1px solid #8b6c39"});

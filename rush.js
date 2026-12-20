@@ -1,16 +1,416 @@
-import {Chess} from "./assets/chess.mjs";
-const el=id=>document.getElementById(id);
-let pool=[],game,row,step=0,from=null,score=0,misses=0,used=new Set(),active=false,deadline=0,timer,mode="survival";
-const root=el("rushBoard"),status=el("rushStatus");
-function best(){try{return Number(JSON.parse(localStorage.getItem("gm-rush-v1")||"{}")[mode])||0}catch{return 0}}
-let promotion=null;
-function closePromotion(){promotion?.remove();promotion=null;}
-function finish(reason){closePromotion();active=false;clearInterval(timer);root.replaceChildren();let high=best();try{const data=JSON.parse(localStorage.getItem("gm-rush-v1")||"{}");data[mode]=Math.max(high,score);localStorage.setItem("gm-rush-v1",JSON.stringify(data));}catch{}status.textContent=reason+" · "+score+" solved · Device best "+Math.max(high,score);el("rushStart").textContent="Restart run";}
-function tick(){if(!active)return;const left=deadline?Math.max(0,deadline-Date.now()):0;el("rushStats").textContent=score+" solved · "+misses+"/3 mistakes"+(deadline?" · "+Math.ceil(left/1000)+"s":"");if(deadline&&!left)finish("Time expired");}
-function next(){closePromotion();if(!active)return;const target=400+score*75;const candidates=pool.filter(p=>!used.has(p[0]));if(!candidates.length)return finish("All puzzles completed");candidates.sort((a,b)=>Math.abs(a[3]-target)-Math.abs(b[3]-target));const near=candidates.slice(0,Math.min(8,candidates.length));row=near[Math.floor(Math.random()*near.length)];used.add(row[0]);game=new Chess(row[1]);step=0;from=null;status.textContent="Difficulty "+row[3]+" · "+(game.turn()==="w"?"White":"Black")+" to move";draw();tick();}
-function draw(){root.replaceChildren();const black=row[1].split(" ")[1]==="b";for(let i=0;i<64;i++){const j=black?63-i:i,s="abcdefgh"[j%8]+(8-(j>>3)),p=game.get(s),b=document.createElement("button");b.className="sq "+(((j%8)+(j>>3))%2?"dark":"light")+(p?.color==="w"?" white":" black");if(s===from)b.classList.add("selected");if(from&&game.moves({square:from,verbose:true}).some(m=>m.to===s))b.classList.add("legal");b.textContent=p?(p.color==="w"?"♔♕♖♗♘♙":"♚♛♜♝♞♟")["kqrbnp".indexOf(p.type)]:"";b.setAttribute("aria-label",s+(p?" "+p.color+" "+p.type:""));b.onclick=()=>select(s);root.append(b);}}
-function select(s){if(!active||promotion)return;tick();if(!active)return;if(game.get(s)?.color===game.turn()){from=s;draw();return;}if(!from)return;const legal=game.moves({square:from,verbose:true}).filter(m=>m.to===s);if(!legal.length)return;if(legal.length>1){showPromotion(legal);return;}commitMove(legal[0]);}
-function showPromotion(legal){const panel=document.createElement("div");promotion=panel;panel.setAttribute("role","group");panel.setAttribute("aria-label","Choose promotion piece");panel.style.cssText="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;margin:8px 0;background:var(--panel,#211b29);border:1px solid #92764b;border-radius:12px";const title=document.createElement("strong");title.textContent="Promote to";panel.append(title);for(const [p,name,glyph] of [["q","Queen","♕"],["r","Rook","♖"],["b","Bishop","♗"],["n","Knight","♘"]]){const move=legal.find(m=>m.promotion===p);if(!move)continue;const b=document.createElement("button");b.type="button";b.style.cssText="font-size:36px;min-width:52px;min-height:52px;padding:4px";b.textContent=game.turn()==="w"?glyph:{"q":"♛","r":"♜","b":"♝","n":"♞"}[p];b.setAttribute("aria-label",name);b.onclick=()=>{closePromotion();commitMove(move);};panel.append(b);}const cancel=document.createElement("button");cancel.textContent="Cancel";cancel.onclick=closePromotion;panel.append(cancel);root.before(panel);}
-function commitMove(m){if(!active)return;tick();if(!active)return;if(m.lan!==row[2][step]){misses++;window.academySound?.play("incorrect");if(misses>=3)return finish("Three mistakes");return next();}game.move(m.lan);window.academySound?.play("move");step++;if(step<row[2].length){game.move(row[2][step++]);}if(step===row[2].length){score++;window.academySound?.play("win");return next();}from=null;draw();}
-el("rushStart").onclick=async()=>{const b=el("rushStart");b.disabled=true;try{if(!pool.length){const r=await fetch("assets/problems.json");if(!r.ok)throw Error();pool=await r.json();}closePromotion();clearInterval(timer);mode=el("rushMode").value;score=misses=0;used=new Set();active=true;deadline=mode==="survival"?0:Date.now()+Number(mode)*60000;timer=setInterval(tick,200);b.textContent="Restart run";next();}catch{status.textContent="Unable to load puzzles. Try again.";}finally{b.disabled=false;}};
-window.addEventListener("visit",e=>{if(e.detail!=="rush"&&active)finish("Run ended");});
+import { rpc, flag } from "./gallery.js?v=46";
+import { access } from "./account.js?v=cloud42a";
+import { Chess } from "./assets/chess.mjs";
+const el = (id) => document.getElementById(id);
+let pool = [],
+  game,
+  row,
+  step = 0,
+  from = null,
+  score = 0,
+  misses = 0,
+  used = new Set(),
+  active = false,
+  deadline = 0,
+  timer,
+  mode = "survival";
+const root = el("rushBoard"),
+  status = el("rushStatus");
+function best() {
+  try {
+    return (
+      Number(JSON.parse(localStorage.getItem("gm-rush-v1") || "{}")[mode]) || 0
+    );
+  } catch {
+    return 0;
+  }
+}
+let promotion = null;
+function closePromotion() {
+  promotion?.remove();
+  promotion = null;
+}
+function finish(reason) {
+  reset();
+  el("rushStats").textContent = score + " solved · " + misses + "/3 mistakes";
+  let high = best();
+  try {
+    const data = JSON.parse(localStorage.getItem("gm-rush-v1") || "{}");
+    data[mode] = Math.max(high, score);
+    localStorage.setItem("gm-rush-v1", JSON.stringify(data));
+  } catch {}
+  status.textContent =
+    reason + " · " + score + " solved · Device best " + Math.max(high, score);
+  el("rushStart").textContent = "Restart run";
+}
+function tick() {
+  if (!active) return;
+  const left = deadline ? Math.max(0, deadline - Date.now()) : 0;
+  el("rushStats").textContent =
+    score +
+    " solved · " +
+    misses +
+    "/3 mistakes" +
+    (deadline && mode !== "survival"
+      ? " · " + Math.ceil(left / 1000) + "s"
+      : "");
+  if (deadline && !left) {
+    if (ranked) {
+      if (!busy) server("resume");
+    } else finish("Time expired");
+  }
+}
+function next() {
+  closePromotion();
+  if (!active) return;
+  const target = 400 + score * 75;
+  const candidates = pool.filter((p) => !used.has(p[0]));
+  if (!candidates.length) return finish("All puzzles completed");
+  candidates.sort((a, b) => Math.abs(a[3] - target) - Math.abs(b[3] - target));
+  const near = candidates.slice(0, Math.min(8, candidates.length));
+  row = near[Math.floor(Math.random() * near.length)];
+  used.add(row[0]);
+  game = new Chess(row[1]);
+  step = 0;
+  from = null;
+  status.textContent =
+    "Difficulty " +
+    row[3] +
+    " · " +
+    (game.turn() === "w" ? "White" : "Black") +
+    " to move";
+  draw();
+  tick();
+}
+function draw() {
+  root.replaceChildren();
+  const black = row[1].split(" ")[1] === "b";
+  for (let i = 0; i < 64; i++) {
+    const j = black ? 63 - i : i,
+      s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
+      p = game.get(s),
+      b = document.createElement("button");
+    b.dataset.square = s;
+    b.className =
+      "sq " +
+      (((j % 8) + (j >> 3)) % 2 ? "dark" : "light") +
+      (p?.color === "w" ? " white" : " black");
+    if (s === from) b.classList.add("selected");
+    if (
+      from &&
+      game.moves({ square: from, verbose: true }).some((m) => m.to === s)
+    )
+      b.classList.add("legal");
+    b.textContent = p
+      ? (p.color === "w" ? "♔♕♖♗♘♙" : "♚♛♜♝♞♟")["kqrbnp".indexOf(p.type)]
+      : "";
+    b.setAttribute("aria-label", s + (p ? " " + p.color + " " + p.type : ""));
+    b.onclick = () => select(s);
+    root.append(b);
+  }
+}
+function select(s) {
+  if (!active || busy || promotion) return;
+  tick();
+  if (!active || busy) return;
+  if (game.get(s)?.color === game.turn()) {
+    from = s;
+    draw();
+    return;
+  }
+  if (!from) return;
+  const legal = game
+    .moves({ square: from, verbose: true })
+    .filter((m) => m.to === s);
+  if (!legal.length) return;
+  if (legal.length > 1) {
+    showPromotion(legal);
+    return;
+  }
+  commitMove(legal[0]);
+}
+function showPromotion(legal) {
+  const panel = document.createElement("div");
+  promotion = panel;
+  panel.setAttribute("role", "group");
+  panel.setAttribute("aria-label", "Choose promotion piece");
+  panel.style.cssText =
+    "display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;margin:8px 0;background:var(--panel,#211b29);border:1px solid #92764b;border-radius:12px";
+  const title = document.createElement("strong");
+  title.textContent = "Promote to";
+  panel.append(title);
+  for (const [p, name, glyph] of [
+    ["q", "Queen", "♕"],
+    ["r", "Rook", "♖"],
+    ["b", "Bishop", "♗"],
+    ["n", "Knight", "♘"],
+  ]) {
+    const move = legal.find((m) => m.promotion === p);
+    if (!move) continue;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.style.cssText =
+      "font-size:36px;min-width:52px;min-height:52px;padding:4px";
+    b.textContent =
+      game.turn() === "w" ? glyph : { q: "♛", r: "♜", b: "♝", n: "♞" }[p];
+    b.setAttribute("aria-label", name);
+    b.onclick = () => {
+      closePromotion();
+      commitMove(move);
+    };
+    panel.append(b);
+  }
+  const cancel = document.createElement("button");
+  cancel.textContent = "Cancel";
+  cancel.onclick = closePromotion;
+  panel.append(cancel);
+  root.before(panel);
+}
+function commitMove(m) {
+  if (!active) return;
+  tick();
+  if (!active || busy) return;
+  if (ranked) return server("move", m.lan);
+  if (m.lan !== row[2][step]) {
+    misses++;
+    window.academySound?.play("incorrect");
+    if (misses >= 3) return finish("Three mistakes");
+    return next();
+  }
+  game.move(m.lan);
+  window.academySound?.play("move");
+  step++;
+  if (step < row[2].length) {
+    game.move(row[2][step++]);
+  }
+  if (step === row[2].length) {
+    score++;
+    window.academySound?.play("win");
+    return next();
+  }
+  from = null;
+  draw();
+}
+const start = el("rushStart"),
+  kind = el("rushKind"),
+  choice = el("rushMode"),
+  resume = el("rushResume"),
+  span = el("rushSpan"),
+  list = el("rushLeaders");
+let ranked = false,
+  busy = false,
+  run = null,
+  epoch = 0,
+  request = 0,
+  visible = false;
+function controls() {
+  start.disabled = busy;
+  choice.disabled = kind.disabled = active || busy;
+  start.textContent = active ? "End run" : "Start run";
+  resume.hidden = active || busy || kind.value !== "ranked";
+}
+function reset() {
+  epoch++;
+  closePromotion();
+  clearInterval(timer);
+  root.replaceChildren();
+  active = busy = ranked = false;
+  run = from = null;
+  controls();
+}
+async function leaders() {
+  const ticket = ++request;
+  list.textContent = "Loading standings…";
+  try {
+    const rows = await rpc(
+      "rush_board",
+      { kind: choice.value, span: span.value },
+      await access(),
+    );
+    if (ticket !== request) return;
+    list.replaceChildren();
+    if (!rows.length)
+      list.textContent = "No ranked scores for this period yet.";
+    for (const r of rows) {
+      const b = document.createElement("button"),
+        points = document.createElement("strong");
+      b.textContent =
+        "#" +
+        r.place +
+        "  " +
+        flag(r.code) +
+        r.handle +
+        (r.mine ? " · You" : "");
+      points.textContent = r.score + " solved";
+      if (r.mine)
+        points.textContent +=
+          " · " + r.runs + (r.runs === 1 ? " run" : " runs");
+      b.append(points);
+      if (r.mine) b.className = "mine";
+      b.onclick = () => window.openAcademyPlayer(r.handle);
+      list.append(b);
+    }
+  } catch {
+    if (ticket === request)
+      list.textContent = "Standings unavailable. Refresh to retry.";
+  }
+}
+async function server(action, uci = null) {
+  if (busy) return;
+  const ticket = epoch;
+  busy = true;
+  controls();
+  try {
+    const token = await access();
+    if (ticket !== epoch) return;
+    if (!token) throw Error("Sign in with a verified account to play ranked.");
+    const sent = performance.now();
+    const data = await rpc(
+      "rush_play",
+      {
+        action,
+        kind: choice.value,
+        run_id: run?.id ?? null,
+        seq: run?.seq ?? null,
+        uci,
+      },
+      token,
+    );
+    if (ticket !== epoch) return;
+    if (data.error) throw Error(data.error);
+    if (data.status === "idle") {
+      reset();
+      status.textContent = "No active ranked run.";
+      leaders();
+      return;
+    }
+    if (choice.value !== data.mode) {
+      choice.value = data.mode;
+      leaders();
+    }
+    mode = data.mode;
+    score = data.score;
+    misses = data.strikes;
+    const sound = { solved: "win", miss: "incorrect", reply: "move" }[
+      data.result
+    ];
+    if (sound) window.academySound?.play(sound);
+    if (data.status === "done") {
+      reset();
+      el("rushStats").textContent =
+        score + " solved · " + misses + "/3 mistakes";
+      status.textContent =
+        misses === 3
+          ? "Three mistakes · Ranked run complete"
+          : action === "resume"
+            ? "Time expired · Ranked run complete"
+            : "Ranked run complete";
+      leaders();
+      return;
+    }
+    closePromotion();
+    from = null;
+    game = new Chess(data.fen);
+    for (const move of data.history || []) game.move(move);
+    row = [null, data.fen];
+    run = data;
+    active = ranked = true;
+    deadline =
+      Date.now() +
+      Math.max(100, data.remaining - (performance.now() - sent) / 2);
+    status.textContent =
+      (data.result === "miss" ? "Miss · " : "") +
+      "Difficulty " +
+      data.rating +
+      " · " +
+      (game.turn() === "w" ? "White" : "Black") +
+      " to move";
+    draw();
+    clearInterval(timer);
+    timer = setInterval(tick, 150);
+    tick();
+  } catch (e) {
+    if (ticket !== epoch) return;
+    reset();
+    status.textContent =
+      e.message === "Service unavailable" || e.name !== "Error"
+        ? "Connection interrupted. Resume ranked to synchronize."
+        : e.message;
+  } finally {
+    if (ticket === epoch) {
+      busy = false;
+      controls();
+    }
+  }
+}
+start.onclick = async () => {
+  if (busy) return;
+  if (active) return ranked ? server("finish") : finish("Run ended");
+  if (kind.value === "ranked") return server("start");
+  const ticket = epoch;
+  busy = true;
+  controls();
+  try {
+    if (!pool.length) {
+      const r = await fetch("assets/problems.json");
+      if (!r.ok) throw Error();
+      pool = await r.json();
+    }
+    if (ticket !== epoch) return;
+    mode = choice.value;
+    score = misses = 0;
+    used = new Set();
+    active = true;
+    deadline = mode === "survival" ? 0 : Date.now() + Number(mode) * 60000;
+    timer = setInterval(tick, 150);
+    next();
+  } catch {
+    if (ticket === epoch) {
+      reset();
+      status.textContent = "Unable to load puzzles. Try again.";
+    }
+  } finally {
+    if (ticket === epoch) {
+      busy = false;
+      controls();
+    }
+  }
+};
+resume.onclick = () => server("resume");
+choice.onchange = () => {
+  el("rushStats").textContent = "";
+  leaders();
+};
+kind.onchange = () => {
+  controls();
+  status.textContent =
+    kind.value === "ranked"
+      ? "Verified account required. Starting restores any open ranked run."
+      : "Practice · Device best " + bestForChoice();
+};
+function bestForChoice() {
+  mode = choice.value;
+  return best();
+}
+span.onchange = el("rushRefresh").onclick = leaders;
+window.addEventListener("visit", ({ detail }) => {
+  visible = detail === "rush";
+  if (visible) {
+    leaders();
+    if (!busy && !active && kind.value === "ranked") server("resume");
+  } else if (active && !ranked) finish("Run ended");
+  else if (active || busy) {
+    reset();
+    status.textContent = "Resume ranked to continue.";
+  }
+});
+window.addEventListener("identityChanged", () => {
+  if (ranked || busy) reset();
+  if (visible) leaders();
+});
+window.addEventListener("online", () => {
+  if (visible && kind.value === "ranked" && !busy) server("resume");
+});
+document.addEventListener("visibilitychange", () => {
+  if (visible && !document.hidden && ranked && !busy) server("resume");
+});
