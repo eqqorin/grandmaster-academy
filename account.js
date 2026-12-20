@@ -1,4 +1,4 @@
-import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=81";
+import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=84";
 import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);

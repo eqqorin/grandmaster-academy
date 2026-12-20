@@ -143,5 +143,6 @@ window.academyResult = ({
   action("View board", null, "resultLink");
   dialog.onclose = () => dialog.remove();
   document.body.append(dialog);
+  window.dispatchEvent(new Event("result84"));
   dialog.showModal();
 };

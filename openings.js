@@ -198,6 +198,12 @@ function save() {
 }
 const today = () => new Date().toLocaleDateString("en-CA");
 const due = (x) => !saved[x.id] || saved[x.id].due <= Date.now();
+window.openingGuide84=tier=>{
+  const lines=lessons.slice().sort((a,b)=>a.line.length-b.line.length);
+  const group=tier==="Beginner"?lines.slice(0,12):tier==="Intermediate"?lines.slice(12,26):lines.slice(26);
+  const line=group.find(due)||group[0];
+  return {name:line.name,done:!due(line),open:()=>{if(!window.inMatch)openLesson(line.id);}};
+};
 const glyph = {
   K: "♔",
   Q: "♕",

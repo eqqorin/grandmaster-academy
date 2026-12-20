@@ -585,7 +585,8 @@
   <link rel="stylesheet" href="coach80.css?v=80" />
   <link rel="stylesheet" href="members81.css?v=81" />
   <link rel="stylesheet" href="custom82.css?v=82" />
-  <script type="module" src="account.js?v=81"></script>
+  <link rel="stylesheet" href="coach84.css?v=84" />
+  <script type="module" src="account.js?v=84"></script>
   </head>
   <body class="locked81">
   <main>
@@ -597,7 +598,7 @@
       ><button data-page="review">Daily reviews</button
       ><button data-page="arena">Practice arena</button
       ><button data-page="tactics">Puzzles</button
-      ><button data-page="settings">Appearance</button
+      ><button data-page="settings">Settings</button
       ><button data-page="coach">My coach</button
       ><button data-page="gameReview">Game review</button
       ><button data-page="paths">Learn</button
@@ -836,6 +837,7 @@
         </div>
         <div class="panel">
           <small id="rules"></small>
+          <button id="focusOnline84" class="focus84">Focus mode</button>
           <h3 id="gameStatus" aria-live="polite"></h3>
           <div id="sharing" hidden>
             <label>Invite link <input id="shareUrl" readonly /></label
@@ -872,6 +874,12 @@
           <button id="me78"><span class="avatar78" aria-hidden="true"></span><b id="user78">My account</b><span id="flag78"></span></button>
           <button id="streak78" data-go="activity66" title="Training streak and weekly missions"><span data-art="fire"></span><b>0-day streak</b></button>
         </div>
+        <article id="welcome84" class="block78" hidden>
+          <h2>What would you like to improve?</h2>
+          <p>My coach can tailor your first lesson and turn missed moves into practice after you review a game.</p>
+          <select id="want84" aria-label="What would you like to improve?"></select>
+          <p id="introLesson84"></p><div class="line84"><button id="take84" class="primary">Start lesson</button><button id="skip84">Skip for now</button></div>
+        </article>
         <div class="deck78">
           <div class="play78">
             <div class="quickEntry79">
@@ -916,6 +924,10 @@
             <span class="caption78"><span class="face78">Game review</span><b id="versus78">Morphy · 1858</b></span>
           </button>
         </div>
+        <div id="homePlan84" class="block78" hidden>
+          <div><small id="homeTag84"></small><strong id="homeFocus84"></strong><span id="homeNote84"></span></div>
+          <div class="line84"><button id="homePrimary84"></button><button id="homeSecondary84"></button></div>
+        </div>
         <div class="lower78">
           <div class="stack78">
             <article class="block78" id="recommend78">
@@ -931,6 +943,7 @@
               <div class="heading78"><h2>Game history</h2><button id="import78" data-go="importGame">Import game</button></div>
               <div id="recent78"></div>
               <small id="historyNote78" role="status"></small>
+              <button class="history84" id="findGames84">Search game history</button>
             </article>
             <article id="today67" class="block78">
               <div class="pitch67">
@@ -1087,6 +1100,7 @@
           <div id="arenaActions" class="controls">
             <button id="aundo">Undo</button>
             <button id="aflip">Flip</button>
+            <button id="focusArena84" class="focus84">Focus mode</button>
             <button id="areset">Restart</button>
           </div>
         </div>
@@ -1260,6 +1274,30 @@
       </div>
     </section>
     <section id="settings" class="hidden">
+      <div class="panel" id="prefs84">
+        <h2>Your experience</h2>
+        <div class="pair84">
+          <label>Home layout<select id="layout84"><option value="auto">Automatic · match my Elo</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+          <label>Training goal<select id="goal84"></select></label>
+        </div>
+        <label class="check84"><input type="checkbox" id="eco84"> Low power · fewer updates and reduced motion</label>
+        <details class="fold78"><summary>Board and keyboard</summary>
+          <label class="check84"><input type="checkbox" id="assist84"> Offer conditional premoves</label>
+          <label class="check84"><input type="checkbox" id="blind84"> Blindfold practice · hide the pieces in Practice arena</label>
+          <p>Choose a letter or number. Clear a key to turn it off. Shortcuts pause while you type. Escape exits focus mode.</p>
+          <div id="keys84" class="pair84"></div>
+          <button id="defaults84">Reset shortcuts</button>
+        </details>
+        <details class="fold78"><summary>Stockfish and game review</summary>
+          <div class="pair84">
+            <label>Default depth<select id="depth84"><option value="8">Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option><option value="18">Extended · 18</option></select></label>
+            <label>Candidate lines<select id="pv84"><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select></label>
+          </div>
+          <small>Additional lines and deeper searches take longer. The engine runs on this device.</small>
+          <button id="clear84">Clear cached reviews</button>
+        </details>
+        <small id="prefsStatus84" role="status">Saved in this browser for your account. Clear cached reviews on shared devices.</small>
+      </div>
       <div class="panel">
 
         <h2>Board &amp; pieces</h2>
@@ -1336,6 +1374,7 @@
     </section>
     <section id="coach" class="hidden">
       <div class="head70"><h2>My coach</h2><button data-go="importGame">Import a game</button></div>
+      <article class="panel" id="plan84"><small id="day84"></small><h3 id="goalTitle84"></h3><p id="why84"></p><ol id="session84"></ol><button class="primary" id="start84">Start training</button></article>
       <div id="mentor80">
         <article class="panel">
           <div class="plan80">
@@ -1362,6 +1401,7 @@
           <button data-go="gameReview">Review a game</button>
         </div>
       </div>
+      <details class="fold78 panel" id="weekly84"><summary>Your weekly report</summary><div id="report84"></div><button id="records84">Game history &amp; rating graphs</button></details>
       <p id="privacy80" class="muted"></p>
       <details class="panel">
         <summary>Daily missions &amp; lessons</summary>
@@ -1381,10 +1421,31 @@
         <div id="coachSkills"></div>
       </details>
     </section>
+    <section class="hidden" id="journal84">
+      <div class="head70"><h2>My games</h2><button data-go="coach">My coach</button></div>
+      <details class="panel fold78" id="trends84"><summary>Performance by time control</summary>
+        <select id="pool84" aria-label="Rating time control"></select><div id="graph84"></div>
+      </details>
+      <details class="panel fold78" id="openings84"><summary>Opening performance</summary>
+        <div id="lines84"></div><div class="line84"><button data-go="book">My repertoire</button><button data-go="explorer">Opening explorer</button></div>
+      </details>
+      <div class="panel">
+        <div class="line84"><input type="search" id="opponent84" placeholder="Search by opponent" maxlength="40" aria-label="Opponent"><button id="lookup84" class="primary">Search</button></div>
+        <details class="fold78"><summary>Filters</summary><div class="pair84">
+          <label>Time control<select id="pace84"></select></label>
+          <label>Result<select id="result84"><option value="">All results</option><option value="W">Win</option><option value="D">Draw</option><option value="L">Loss</option></select></label>
+          <label>Color<select id="side84"><option value="">Both sides</option><option value="w">White</option><option value="b">Black</option></select></label>
+          <label>Game type<select id="mode84"><option value="">All games</option><option value="rated">Rated</option><option value="casual">Casual</option><option value="local">On this device</option></select></label>
+          <label>Since (UTC)<input type="date" id="since84"></label><button id="reset84">Clear filters</button>
+        </div></details>
+        <p id="journalStatus84" role="status"></p><div id="matches84"></div><button hidden id="more84">Load more</button>
+      </div>
+    </section>
     <section id="gameReview" class="hidden">
       <div class="head70">
         <h2>Game review</h2>
         <label><span>My side</span> <select aria-label="My side" id="trainingSide"><option value="w">White</option><option value="b">Black</option></select></label>
+        <button data-go="journal84">My games</button>
         <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Depth &amp; PGN</button>
         <button id="reviewStop" hidden disabled>Stop</button>
       </div>
@@ -1392,10 +1453,10 @@
         <label for="reviewPGN">Paste a game in PGN format</label>
         <textarea id="reviewPGN" aria-label="Game review PGN" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 …" spellcheck="false"></textarea>
         <div class="controls">
-          <label>Engine depth <select id="depth"><option value="8" selected>Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option></select></label>
+          <label>Engine depth <select id="depth"><option value="8" selected>Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option><option value="18">Extended · 18</option></select></label>
           <button class="primary" id="reviewStart">Analyze game</button>
         </div>
-        <small>Choose your side to practice missed moves in Second chance. Positive scores favor White.</small>
+        <small>Choose your side to save missed moves for practice. Positive scores favor White.</small>
       </div>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
       <div id="reviewWorkspace" hidden>
@@ -1441,11 +1502,13 @@
             </div>
             <div class="columns70" aria-hidden="true"><span>#</span><span>White</span><span>Black</span></div>
             <div id="reviewRows" role="group" aria-label="Reviewed moves"></div>
+            <details id="alts84" class="fold78" hidden><summary>Candidate lines</summary><div></div></details>
             <details id="line70"><summary>Engine line</summary><p id="variation70"></p><p id="note70"></p></details>
           </div>
         </div>
+        <details class="panel fold78" hidden id="performance84"><summary>Game insights</summary><div id="both84"></div><div id="missed84"></div><small>Academy estimates use engine evaluation loss and the number of moves played. A single game cannot establish your playing rating.</small></details>
         <div id="trainSummary" class="panel" hidden>
-          <h3>Second chance</h3>
+          <h3>Practice your missed moves</h3>
           <p id="accuracy66"></p>
           <div class="controls">
             <button data-go="coach">My coach</button>
@@ -1468,7 +1531,7 @@
     <label>Phase <select id="rushPhase"><option value="mixed">Mixed</option><option value="opening">Opening</option><option value="middle">Middlegame</option><option value="end">Endgame</option></select></label>
     <label>Mode <select id="rushMode"><option value="survival">Survival</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label>
     <label>Play <select id="rushKind"><option value="practice">Practice</option><option value="ranked">Ranked</option></select></label>
-    <button id="rushStart" class="primary">Start run</button>
+    <button id="rushStart" class="primary" disabled>Start run</button>
     <button id="rushResume" hidden>Resume ranked</button>
   </div>
   <p id="rushStats"></p><p id="rushStatus" role="status">Choose practice or a ranked run.</p>
@@ -1803,6 +1866,7 @@
       <summary>Alerts &amp; privacy</summary>
       <label><input type="checkbox" id="notifyQueue"> New matchmaking searches</label>
       <label><input type="checkbox" id="notifyPeople"> Players coming online</label>
+      <label><input type="checkbox" id="friendOnly84"> Only mutual friends for online alerts</label>
       <small>Alerts appear while the app is open on this device. Game invitations and Daily turns stay separate.</small>
       <label id="visibilityLabel" hidden>Show my name online and in queues to
         <select id="activityScope">
@@ -1824,30 +1888,31 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v83 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v84 <button data-go="support">Feedback &amp; support</button>
   </footer>
+  <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
-  <script defer src="mate.js?v=83"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
-  <script defer src="cinematic.js"></script><script defer src="openings.js?v=78"></script>
-  <script type="module" src="arena.js?v=83"></script>
+  <script defer src="mate.js?v=84"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
+  <script defer src="cinematic.js"></script><script defer src="openings.js?v=84"></script>
+  <script type="module" src="arena.js?v=84"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=80"></script>
   <script defer src="coach.js?v=80"></script>
-  <script defer src="review.js?v=83"></script>
+  <script defer src="review.js?v=84"></script>
   <script defer src="navigation.js?v=83"></script>
-  <script type="module" src="academy.js?v=83"></script>
-  <script type="module" src="online.js?v=83"></script>
-  <script type="module" src="gallery.js?v=81"></script>
-  <script type="module" src="players.js?v=83"></script>
-<script type="module" src="rush.js?v=81"></script>
-<script type="module" src="discord-admin.js?v=81"></script>
-<script type="module" src="study.js?v=83"></script>
-<script type="module" src="boards.js?v=83"></script>
-<script type="module" src="community.js?v=83"></script>
-<script type="module" src="daily.js?v=83"></script>
-<script type="module" src="hub.js?v=83"></script>
-<script type="module" src="dashboard.js?v=83"></script>
-<script type="module" src="mentor80.js?v=83"></script>
+  <script type="module" src="academy.js?v=84"></script>
+  <script type="module" src="online.js?v=84"></script>
+  <script type="module" src="gallery.js?v=84"></script>
+  <script type="module" src="players.js?v=84"></script>
+<script type="module" src="discord-admin.js?v=84"></script>
+<script type="module" src="study.js?v=84"></script>
+<script type="module" src="boards.js?v=84"></script>
+<script type="module" src="community.js?v=84"></script>
+<script type="module" src="daily.js?v=84"></script>
+<script type="module" src="hub.js?v=84"></script>
+<script type="module" src="dashboard.js?v=84"></script>
+<script type="module" src="mentor80.js?v=84"></script>
+<script type="module" src="personal84.js?v=84"></script>
 <script type="module" src="entry.js?v=83"></script>
   </template>
 </body>

@@ -567,7 +567,7 @@ function restart(challenge = null) {
         " · Training estimate " +
         state.rating;
   el("topic").textContent = exam.length
-    ? "Practical exam · " + exam.length + " remaining"
+    ? battle?.onPass ? title(item[4]) : "Practical exam · " + exam.length + " remaining"
     : chapter >= 0
       ? item[4]
       : title(item[4]);
@@ -704,6 +704,8 @@ function submit(m) {
         state.questClaims[battle.week+":guard:"+item[0]]=true;
         persist();
       }
+      battle?.onPass?.(key());
+      window.dispatchEvent?.(new Event("mastery84"));
       window.reward(key());
       if (fast) unlock();
     }
@@ -758,7 +760,10 @@ el("continue").onclick = () => {
     if (!assisted) exam.shift();
     if (!exam.length) {
       const destination=battle?.weekly||battle?.daily?"progress":"paths";
-      battle=null;page(destination);
+      const finish=battle?.onDone;
+      battle=null;
+      if(finish)return finish();
+      page(destination);
       return;
     }
     item = exam[0];
@@ -850,4 +855,24 @@ export function homePuzzle(level,theme="") {
     restart();
     page("lab");
   }};
+}
+
+// Use the same legal move checks, one-time rewards and hint rules as the lab.
+export function startPlan84(rows,onPass,onDone){
+  if(window.inMatch || !rows.length)return;
+  battle={title:"Today’s training",rows,onPass,onDone};
+  exam=rows.slice(); chapter=-1; item=exam[0]; restart(); page("lab");
+}
+export function guide84(tier,goal){
+  const groups={
+    Beginner:[[0,1,2,3,18,19,20,4],[20,21,22,23],[2,6,3,18,19],[4,5,18,19],[1,2,7],[18,19,4,20,21,22,23]],
+    Intermediate:[[24,25,26,27,28,29,30],[28,29,30,26],[24,25,27],[8,10,11,12],[9,10]],
+    Advanced:[[31,32,33,34,35,36,37,38,39],[32,37,38,39],[31,32,37],[13,14,16,17,33,34,35,36],[15,38,39]]
+  };
+  if(goal===4 && window.openingGuide84){
+    return {...window.openingGuide84(tier),fen:new Chess().fen()};
+  }
+  const choices=groups[tier][goal]||groups[tier][0];
+  const id=choices.find(i=>!mastered(i))??choices[0];
+  return {name:courses[id][1],fen:courses[id][3]||new Chess().fen(),done:mastered(id),open:()=>{if(!window.inMatch)unit(id);}};
 }

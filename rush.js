@@ -1,6 +1,6 @@
 import { puzzles } from "./library-data.js?v=76";
-import { rpc, flag } from "./gallery.js?v=81";
-import { access } from "./account.js?v=81";
+import { rpc, flag } from "./gallery.js?v=84";
+import { access } from "./account.js?v=84";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
 let pool = [],
@@ -405,7 +405,7 @@ function bestForChoice() {
   return best();
 }
 span.onchange = el("rushRefresh").onclick = leaders;
-window.addEventListener("visit", ({ detail }) => {
+function visitRush({detail}){
   visible = detail === "rush";
   if (visible) {
     leaders();
@@ -415,7 +415,9 @@ window.addEventListener("visit", ({ detail }) => {
     reset();
     status.textContent = "Resume ranked to continue.";
   }
-});
+}
+window.addEventListener("visit",visitRush);
+if(!el("rush").classList.contains("hidden"))visitRush({detail:"rush"});
 window.addEventListener("identityChanged", () => {
   if (ranked || busy) reset();
   if (visible) leaders();

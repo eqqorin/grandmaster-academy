@@ -1,7 +1,7 @@
 (() => {
   const E = (id) => document.getElementById(id);
   const status = (s) => (E("reviewStatus").textContent = s);
-  const symbols = { Brilliant: "!!", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
+  const symbols = { Brilliant: "!!", "Great move":"!", "Best move":"★", Excellent:"✓", "Opening theory":"📖", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
   const filters = [...E("reviewSummary").querySelectorAll("button")];
   const list = E("reviewRows"),
     input = E("reviewPGN"),
@@ -18,7 +18,7 @@
     touched = false,
     headers = {},
     analyzed = null,
-    analyzedDepth = null,
+    analyzedDepth = null, analyzedPV = null,
     complete = false,
     cancelWait;
   function add(root, tag, text, cls) {
@@ -57,6 +57,7 @@
     mode = "played";
     flipped = E("trainingSide").value === "b";
     E("reviewWorkspace").hidden = E("trainSummary").hidden = true;
+    E("performance84").hidden=E("alts84").hidden=true;
     E("line70").open = false;
     E("reviewBoard").replaceChildren();
     list.replaceChildren();
@@ -82,7 +83,7 @@
   // Analyze only after an explicit review request, never during live play.
   window.academyReview = (pgn, side) => {
     if (window.inMatch) return;
-    const reuse = analyzed === pgn && analyzedDepth === E("depth").value &&
+    const reuse = analyzed === pgn && analyzedDepth === E("depth").value && analyzedPV===E("pv84").value &&
       (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
@@ -197,6 +198,10 @@
       if (sq === m?.to && mark) add(d, "span", mark, "mark70");
     }
     drawArrow(m);
+    const alts=E("alts84");
+    alts.hidden=!(r.candidates?.length>1);
+    const area=alts.querySelector("div");area.replaceChildren();
+    if(!alts.hidden)r.candidates.forEach((pv,i)=>add(area,"p",(i+1)+" · "+pv));
     const pending = !r.label;
     const value = pending ? 0 : best || before ? r.before : r.after;
     // A root score is not a fresh evaluation of a deeper variation.
@@ -512,7 +517,7 @@
       ? ", " + r.label + ", White evaluation " + r.afterText
       : ", not evaluated";
     move.setAttribute("aria-label", r.number + " " + r.san + evaluation);
-    if (symbols[r.label]) {
+    if (["Brilliant","Inaccuracy","Mistake","Blunder"].includes(r.label)) {
       const pair = move.parentElement;
       // An inline explanation goes between White and Black. Keep the
       // existing black button alive if both moves were already visible.
@@ -612,6 +617,7 @@
     const token = run;
     analyzed = input.value;
     analyzedDepth = E("depth").value;
+    analyzedPV=E("pv84").value;
     E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
@@ -627,7 +633,16 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
+      const cacheID=JSON.stringify([moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
+        c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
+      if(hit){
+        rows=hit.rows;E("reviewWorkspace").hidden=false;setup(false);rows.forEach(addMove);
+        refreshCounts();select(preferred(),false);
+        finish(true);return;
+      }
       replay(moves);
+      const catalog=openingLine(moves,Chess);
       status("Starting Stockfish · Depth " + analyzedDepth);
       worker = new Worker("./assets/stockfish.js");
       let w = worker;
@@ -659,7 +674,16 @@
       await wait("uci", (s) => s === "uciok");
       w.postMessage("setoption name Skill Level value 20");
       await wait("isready", (s) => s === "readyok");
+      const theory=await catalog;
+      if(token!==run)return;
+      let size=1;
       async function evaluate(fen, forced = "") {
+        const target=forced?1:Number(analyzedPV);
+        if(size!==target){
+          w.postMessage("setoption name MultiPV value "+target);
+          size=target;
+        }
+        const candidates=[];
         let b = new Chess(fen),
           score = null,
           mate = null,
@@ -674,6 +698,9 @@
           (s) => {
             let m = s.match(/score (cp|mate) (-?\d+)/);
             if (m && !/lowerbound|upperbound/.test(s)) {
+              const rank=Number(s.match(/multipv (\d+)/)?.[1]||1);
+              if(target>1)candidates[rank-1]=s.split(" pv ")[1]||"";
+              if(rank!==1)return false;
               let n = Number(m[2]);
               pv = s.split(" pv ")[1] || "";
               mate = m[1] === "mate" ? n : null;
@@ -691,7 +718,14 @@
               .find((m) => m.from + m.to + (m.promotion || "") === u)?.san || u;
         if (forced && forced !== u)
           throw Error("Engine could not verify the played move.");
-        return { score, best, u, pv, mate };
+        const lines=candidates.map(seq=>{
+          const pos=new Chess(fen),sans=[];
+          for(const move of seq.trim().split(/\s+/).slice(0,7)){
+            try{sans.push(pos.move(move).san);}catch{break;}
+          }
+          return sans.join(" ");
+        }).filter(Boolean);
+        return { score, best, u, pv, mate,lines };
       }
       for (let i = 0; i < moves.length; i++) {
         if (token !== run) return;
@@ -703,12 +737,9 @@
         let next = played === prev.u ? prev : await evaluate(m.before, played);
         if (token !== run) return;
         let loss = Math.max(0, prev.score - next.score),
-          book =
-            i === 0 &&
-            m.before === new Chess().fen() &&
-            ["e4", "d4", "c4", "Nf3"].includes(m.san);
+          book = loss<0.65 && i<theory.length && !m.san.endsWith("#") && !(prev.mate>0);
         let label = book
-          ? "Established opening"
+          ? "Opening theory"
           : played === prev.u
             ? "Best move"
             : loss >= 2.5
@@ -717,8 +748,8 @@
                 ? "Mistake"
                 : loss >= 0.65
                   ? "Inaccuracy"
-                  : "Good move";
-        let note = book ? "This is a common opening move." : "";
+                  : "Excellent";
+        let note = book ? "Opening line · "+theory.name : "";
         let line = new Chess(m.before),
           variation = [];
         for (let u of prev.pv.trim().split(/\s+/).slice(0, 12)) {
@@ -760,7 +791,14 @@
             highlight="A checking sacrifice that matches Stockfish’s top move";
           }
         }
-        if(highlight && (label==="Best move" || after.isCheckmate())){
+        if(played!==prev.u && prev.mate>0 && !(next.mate>0))reason+=" "+prev.best+" had a forced mate in "+prev.mate+".";
+        if(book)reason="Follows a known line in "+theory.name+".";
+        if(label==="Excellent")reason="Close to the engine’s first choice, "+prev.best+".";
+        if(label==="Best move" && prev.mate>1 && prev.mate<=5 &&
+            new Chess(m.before).moves().length>1 && !m.captured){
+          label="Great move";reason="This finds a forced mate in "+prev.mate+". Follow the engine line to see how.";
+        }
+        if(highlight && (played===prev.u || after.isCheckmate())){
           reason=highlight+".";
           note="";
           label="Brilliant";
@@ -786,6 +824,7 @@
           side: m.color,
           reason,
           line: variation,
+          candidates:prev.lines,
           beforeText: scoreText(
             prev.score * sign,
             prev.mate === null ? null : prev.mate * sign,
@@ -808,7 +847,19 @@
         };
         display(i);
       }
+      storeReview(cacheID);
+      finish(false);
+    } catch (e) {
+      if (token!==run)return;
+      stop();
+      status(e.message || "Could not review the game.");
+      if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
+    }
+  };
+  function finish(cached) {
       complete = true;
+      E("trainingSide").dataset.result= headers.Result||"*";
+      summary84();
       window.dispatchEvent(new CustomEvent("review66", { detail: rows }));
       stop();
       status(
@@ -817,7 +868,7 @@
           (rows.length === 1
             ? " move analyzed · Depth "
             : " moves analyzed · Depth ") +
-          analyzedDepth,
+          analyzedDepth + (cached?" · Cached":""),
       );
       if (!touched && !E("gameReview").classList.contains("hidden")) {
         const mobile = matchMedia("(max-width:800px)").matches;
@@ -830,12 +881,58 @@
         )
           anchor.scrollIntoView({ block: "start" });
       }
-    } catch (e) {
-      if (token === run) {
-        stop();
-        if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
-        status(e.message);
-      }
+  }
+  // Analysis is disposable. Bound the entire cache and never evict progress.
+  const cacheKey="gm84:"+window.academyLocalProfile+":cache";
+  function cache(){
+    try{const data=JSON.parse(localStorage.getItem(cacheKey));if(Array.isArray(data))return data;}catch{}
+    return [];
+  }
+  function storeReview(id){
+    const entries=[{id,rows},...cache().filter(c=>c?.id!==id)].slice(0,6);
+    while(entries.length){
+      try{
+        const data=JSON.stringify(entries);
+        if(data.length<700000){localStorage.setItem(cacheKey,data);return;}
+      }catch{}
+      entries.pop();
     }
-  };
+  }
+  async function openingLine(moves,Chess){
+    let match={length:0};
+    if(moves[0].before!==new Chess().fen())return match;
+    try{
+      const {openings}=await import("./library-data.js?v=76");
+      for(const {name,pgn} of await openings()){
+        const line=pgn.replace(/\d+\.\s*/g,"").trim().split(/\s+/);
+        if(line.length<=match.length)continue;
+        let i=0;
+        while(i<line.length && line[i]===moves[i]?.san)i++;
+        if(i>match.length || (i===line.length&&i===match.length))match={name:i===line.length?name:"the opening catalogue",length:i};
+      }
+    }catch{} // Reviews also work without the optional opening catalogue.
+    return match;
+  }
+  function summary84(){
+    const root=E("performance84"),both=E("both84"),miss=E("missed84");
+    root.hidden=false;both.replaceChildren();miss.replaceChildren();
+    const lines=[];
+    for(const side of ["w","b"]){
+      const sample=rows.filter(r=>r.side===side);
+      if(!sample.length)continue;
+      const color=side==="w"?"White":"Black";
+      const quality=Math.round(100*sample.reduce((n,r)=>n+Math.exp(-Math.min(r.loss,10)/3),0)/sample.length);
+      const strength=sample.length<10?"Too few moves to estimate strength":
+        quality>=95?"Expert":quality>=86?"Advanced":quality>=72?"Intermediate":"Beginner";
+      lines.push(color+" "+quality+"%");
+      add(both,"p",color+" · "+quality+"% accuracy · "+(sample.length<10?strength:"Estimated play · "+strength));
+    }
+    root.querySelector("summary").textContent="Game insights · "+lines.join(" / ");
+    const lost=rows.map((r,i)=>({r,i})).filter(({r})=>r.loss>=0.65&&r.played!==r.bestU).sort((a,b)=>b.r.loss-a.r.loss);
+    add(miss,"strong",lost.length?"Missed opportunities · "+lost.length:"No significant opportunities missed at this depth.");
+    for(const {r,i} of lost.slice(0,5)){
+      const b=add(miss,"button",r.number+" "+r.san+symbols[r.label]+" · Try "+r.best);
+      b.onclick=()=>{if(filter!=="All")filters[0].click();select(i,true,true);};
+    }
+  }
 })();

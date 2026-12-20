@@ -1,12 +1,12 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=82";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=84";
 import { liveInput } from "./live-input.js?v=75";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
-import {shareCard} from "./training.js?v=80";
+import {shareCard} from "./training.js?v=84";
 import {setupContact} from "./contact.js?v=65";
 import {setupClocks,formatClock} from "./clocks.js?v=79";
-import {premoves} from "./premove.js?v=74";
+import {premoves} from "./premove.js?v=84";
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=81";
+import { access, signedIn } from "./account.js?v=84";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
@@ -366,7 +366,11 @@ async function run(op, args = {}) {
     // The mover often receives their own notification before the POST completes.
     // Read again only if the response has not already confirmed that version.
     if (hintedVersion <= (game?.version ?? 0)) hintedVersion = 0;
-    if (retry) schedule(op === "move" ? 200 : 3500);
+    if (retry && visible && !game && op==="lobby"){
+      clearTimeout(poll);
+      poll=setTimeout(()=>{if(visible && !game && !busy && !document.hidden && navigator.onLine)run("lobby");},5000);
+    }
+    else if (retry) schedule(op === "move" ? 200 : 3500);
     else if (refreshDue) schedule(0);
     else if (hintedVersion) readHint();
     else schedule();
@@ -503,9 +507,14 @@ function showGame(next, latency) {
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
+  try{
+    const key="gm-live84:"+window.academyLocalProfile;
+    if(live() && game.seconds<86400) sessionStorage.setItem(key,game.id);
+    else sessionStorage.removeItem(key);
+  }catch{}
   chat(game);
   const waiting = game.waiting || game.result === "cancelled";
-  el("boardPanel").hidden = waiting;
+  el("boardPanel").hidden = el("focusOnline84").hidden = waiting;
   el("match").classList.toggle("waitingRoom", waiting);
   el("clockInfo").hidden = waiting;
   displayedAt = performance.now() - latency;
@@ -777,7 +786,7 @@ function selectPiece(square) {
 }
 function takeReply() {
   const partial = pre.source();
-  const reply = pre.take(board,game.side,game.moves.length);
+  const reply = pre.take(board,game.side,game.moves.length,lastPlayed);
   if (!reply && partial && board.get(partial)?.color === game.side)
     selectPiece(partial);
   return reply;

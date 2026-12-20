@@ -1,6 +1,6 @@
 import { liveInput } from "./live-input.js?v=75";
 import { ideaFor } from "./move-coach.js?v=75";
-import {premoves} from "./premove.js?v=74";
+import {premoves} from "./premove.js?v=84";
 function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
   return s + (p ? " " + (p.color === "w" ? "White " : "Black ") + names[p.type] : " empty");
@@ -465,8 +465,8 @@ try {
   function play(m) {
     stopEngine();
     const wasBot=bot();
-    g.move(m);
-    const reply=wasBot && pre.take(g,el("aside").value,g.history().length);
+    const confirmed=g.move(m);
+    const reply=wasBot && pre.take(g,el("aside").value,g.history().length,confirmed);
     window.academySound?.play(g.isCheckmate() ? (g.turn()!==el("aside").value ? "win" : "loss") : m.san?.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : m.captured ? "capture" : "move");
     if(boss() && bossEligible && g.isCheckmate() && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     sel = "";
@@ -527,12 +527,24 @@ try {
       }
     },
   });
+  // The position is unchanged while selecting. Keep mounted pieces and
+  // pointer targets, and only update selection and legal destination marks.
+  function highlightSelection(){
+    const targets=new Set(sel?g.moves({square:sel,verbose:true}).map(m=>m.to):[]);
+    for(const b of el("aboard").children){
+      const s=b.dataset.square;
+      b.classList.toggle("selected",s===sel);
+      b.style.boxShadow=targets.has(s)?"inset 0 0 0 4px #409c65":
+        sim()&&!sel&&suggestion&&
+          (s===suggestion.from||s===suggestion.to)?"inset 0 0 0 4px #18a99e":"";
+    }
+  }
   function tap(s) {
     if (window.inMatch || g.isGameOver() || pending.length) return;
     if(bot())return pre.tap(g,el("aside").value,s,g.history().length+1);
     if (g.get(s)?.color === g.turn()) {
       sel = s;
-      draw();
+      highlightSelection();
       return;
     }
     if (!sel) return;
@@ -543,7 +555,7 @@ try {
     } else if (m.length) play(m[0]);
     else {
       sel = "";
-      draw();
+      highlightSelection();
     }
   }
   function schedule() {

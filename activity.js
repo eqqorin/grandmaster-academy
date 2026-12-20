@@ -69,8 +69,8 @@ export function setupActivity({
     unread.clear();
     badge();
   };
-  for (const c of [notifyPeople, notifyQueue]) {
-    c.checked = options[c.id] !== false;
+  for (const c of [notifyPeople, notifyQueue, el("friendOnly84")]) {
+    c.checked = c.id==="friendOnly84" ? !!options[c.id] : options[c.id] !== false;
     c.onchange = () => {
       options[c.id] = c.checked;
       try {
@@ -100,7 +100,7 @@ export function setupActivity({
       if(p.away)continue;
       next.set("p:" + p.handle, {
         n: 1,
-        enabled: notifyPeople.checked && !queued.has(p.handle),
+        enabled: notifyPeople.checked && (!el("friendOnly84").checked || p.friend) && !queued.has(p.handle),
         text: p.handle + " is online",
       });
     }
@@ -289,7 +289,7 @@ export function setupActivity({
   function schedule() {
     clearTimeout(timer);
     if (document.hidden || window.inMatch) return;
-    timer = setTimeout(refresh, panel.open ? 12000 : 30000);
+    timer = setTimeout(refresh, panel.open ? 12000 : window.academyEco ? 90000 : 30000);
   }
   async function refresh() {
     if (document.hidden || window.inMatch || scope.disabled || !navigator.onLine) return;
