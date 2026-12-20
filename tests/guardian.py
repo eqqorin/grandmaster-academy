@@ -12,10 +12,11 @@ with sync_playwright() as p:
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function('navigator.serviceWorker.controller!==null')
  keys=a.evaluate("caches.keys()")
- assert any(k.endswith(':77') for k in keys),keys
+ assert any(k.endswith(':78') for k in keys),keys
  a.context.set_offline(True)
  a.reload()
  a.evaluate("page('paths')")
+ a.click("#campaign78")
  expect(a.locator('.kingdom-card')).to_have_count(7)
  a.click('.guardian button')
  expect(a.locator("#campaignClock")).to_be_visible()

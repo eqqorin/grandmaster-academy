@@ -18,6 +18,7 @@ with sync_playwright() as p:
  a.route('https://*.supabase.co/**',route)
  a.goto('http://127.0.0.1:8105/')
  a.click('[data-icon=more]')
+ a.click('#nav details:has([data-page=realm]) summary')
  a.click('#nav [data-page=realm]')
  a.click('[data-house=dawn]:is(button)')
  expect(a.locator('#realmContent')).to_contain_text('Your banner · Golden Dawn')

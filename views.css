@@ -1,0 +1,222 @@
+/* Shared interior pages. Keep in-game squares and piece hit targets independent. */
+body[data-ui=dark] {
+  --ui-panel:#262522;--ui-bg:#302f2c;--ui-line:#464542;--ui-muted:#c2c0bc;
+  --ui-text:#f7f6f4;--ui-accent:#eac582;--control78:#3c3b38;
+}
+body[data-ui=light] {--control78:#f5f6f4}
+body main>section:not(#home) {line-height:1.45;min-width:0}
+body main>section:not(#home) :is(.panel,.training62,.lesson62) {
+  background:var(--ui-panel)!important;color:var(--ui-text);border:0!important;
+  box-shadow:none!important;border-radius:10px!important;
+}
+body main>section:not(#home) :is(h2,h3) {
+  color:var(--ui-text)!important;letter-spacing:-.025em!important;text-shadow:none!important;
+  margin:0 0 10px;line-height:1.22
+}
+body main>section:not(#home) h2 {font-size:clamp(21px,2vw,26px)!important;font-weight:780!important}
+main>section:not(#home) :is(.panel,.layout) {min-width:0}
+main>section:not(#home) .layout {align-items:start;gap:16px}
+body main>section:not(#home) :is(.controls,.matchChoices,.stack66,.block68,.rushControls,.switch78,.watchTabs78,.fold78,.panel) button:not(.sq,.primary,[data-piece],.moveButton70,.move71,.pv71,.star71,.topic71,.title71,[data-seat],.eyeToggle,#loginOnline,#reconnect,#edit70,.chapter71):not([hidden]) {
+  background:var(--control78);color:var(--ui-text);border-color:transparent;box-shadow:none;
+  font-weight:620;border-radius:8px
+}
+body main>section:not(#home) :is(input:not([type=checkbox],[type=color],[type=radio],[type=range]),select,textarea) {
+  max-width:100%;min-width:0;min-height:44px;font:inherit;font-size:16px;box-sizing:border-box;
+  color:var(--ui-text);border:1px solid var(--ui-line);background:var(--ui-bg);border-radius:7px
+}
+body main>section:not(#home) :is(input,select,textarea):focus-visible {outline:2px solid var(--ui-accent);outline-offset:1px}
+body main>section:not(#home) :is(.controls,.panel) button.primary:not(.sq),body main #syllabus>article button {
+  color:white!important;border:0!important;box-shadow:inset 0 -2px #0002!important;
+  background:#588830!important;border-radius:8px;min-height:44px;font-weight:770
+}
+body main>section:not(#home) button:not(:disabled,.sq):hover {filter:brightness(1.12)}
+body main>section:not(#home) small {line-height:1.4}
+body main>section:not(#home) p:empty {margin:0}
+body main>section:not(#home) .controls:empty {display:none}
+body main>section:not(#home) :is(.controls,.rushControls,.switch78,.watchTabs78) button:not(.sq) {min-height:44px}
+body main>section:not(#home) summary {cursor:pointer}
+body main>section:not(#home) button[hidden],body main>section:not(#home) [hidden] {display:none!important}
+body main :is(#players,#watch,#library,#review,#sprint,#progress,#catalog,#paths,#settings,#coach,#study:has(#studyChooser:not([hidden])),#realm,#support) {max-width:990px;margin-inline:auto}
+body main :is(#course,#creator,#chessDNA,#road,#rivalry,#ghost,#groups66,#circle,#year,#account,#teamBoss,#championship,#retryGames,#activity66,#adventure) {max-width:760px;margin-inline:auto}
+body main :is(#scanner,#importGame,#gameReview:has(#reviewWorkspace[hidden])) {max-width:680px;margin-inline:auto}
+body main :is(.feature66,.hub68)>h2 {max-width:780px;margin-inline:auto!important}
+body main :is(#sprint,#watch,#players) .galleryHeader {padding:0 0 10px!important;margin-bottom:6px;background:none!important}
+body main #watch .watchTabs78,body main #streams .watchTabs78,.switch78 {
+  display:flex;align-items:center;gap:5px;padding:4px;border-radius:10px;background:var(--ui-panel);
+  width:min(100%,540px);margin-bottom:16px
+}
+body main>section:not(#home) :is(.switch78,.watchTabs78) :is(button,a) {
+  flex:1;align-items:center;text-align:center;padding:8px 3px;border:0!important;
+  line-height:1.12;font-size:clamp(13px,2vw,16px);font-weight:700;text-decoration:none;
+  min-height:44px;background:none!important;color:var(--ui-muted)!important;border-radius:8px
+}
+body main .switch78 a {display:grid;place-items:center}
+body main>section:not(#home) :is(.switch78,.watchTabs78) :is([aria-pressed=true],[aria-current=page],:hover) {
+  color:var(--ui-text)!important;background:var(--control78)!important
+}
+body main #paths .switch78 {margin-inline:auto}
+body main :is(#syllabus,#metrics,#kingdomCampaign)>details,#cards>details,#review>details {
+  background:var(--ui-panel);margin:0 auto 10px;padding:0 16px;border-radius:9px
+}
+.fold78>summary {display:list-item;min-height:48px;font-weight:700;padding:14px 0;line-height:1.35;color:var(--ui-text)}
+.fold78>summary::marker {color:var(--ui-accent)}
+.fold78[open] {padding-bottom:12px!important}
+body main :is(#syllabus,#cards,#review) .library {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
+body main :is(#syllabus,#cards,#review) button.lesson:not(.sq) {
+  border:0;background:var(--control78);color:var(--ui-muted);text-align:left;
+  padding:11px 14px;min-height:56px;font-size:14px;font-weight:500;line-height:1.38
+}
+body main :is(#syllabus,#cards,#review) button.lesson b {display:block;margin:2px 0;color:var(--ui-text);font-size:16px}
+body main :is(#syllabus,#cards,#review) button.lesson small {color:var(--ui-accent)}
+body main #syllabus>article {display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px}
+body main #syllabus>article :is(h2,p,progress) {margin:0;grid-column:1}
+body main #syllabus>article button {grid-column:2;grid-row:1/4}
+body main #syllabus progress,body main #metrics progress {accent-color:#81ad49}
+body main #kingdomCampaign>h2 {padding:0;border:0!important;background:none!important}
+body main #kingdomCampaign .kingdom-card {padding:16px;min-height:0}
+body main #kingdomCampaign .kingdom-card :is(h3,p,small) {color:var(--ui-text)!important}
+body main #kingdomCampaign>.guardian {padding:16px}
+body main #metrics .panel {padding:16px;margin-bottom:10px}
+#metrics>article:first-child {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+#metrics>article:first-child :is(h3,h3+p) {grid-column:1/-1;margin:0}
+#metrics>article:first-child h3:not(:first-child) {padding-top:16px}
+#metrics>article:first-child p {margin:4px 0;font-size:14px}
+#metrics>article:first-child button {min-height:40px;margin:0;font-size:14px}
+#metrics>article:first-child button:nth-of-type(4) {grid-column:1}
+#metrics>article:first-child p:nth-of-type(5) {grid-column:1/-1;margin-top:10px}
+#metrics .fold78>article {padding-inline:0!important}
+#metrics .fold78 button {margin:3px}
+#progress .training62 {padding:16px}
+#account:has(#credentials:not([hidden])) {max-width:480px!important}
+#loginForm {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
+#loginForm :is(label,.passwordField,input,.passwordRow),#credentials #google {width:100%;min-width:0;max-width:none}
+#loginForm :is(label,input,select) {display:block}
+#loginForm label {font-weight:630;font-size:14px}
+#loginForm input,#signupLevel {margin-top:5px}
+#signupLevel {width:100%}
+#credentials summary {font-size:15px;padding:7px 0}
+#credentials>details {margin-top:16px;border-top:1px solid var(--ui-line)}
+#credentials .passwordRow {display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:end}
+#account .passwordRow input {padding-inline:10px}
+#passwordLogin,#registerPlayer {margin:0;width:100%}
+#account #sync>.panel {padding-inline:0}
+body main #settings>.panel:first-child {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,45%);gap:12px 24px}
+body main #settings>.panel:first-child>* {grid-column:1;min-width:0;margin:0}
+body main #settings #appearancePreview {grid-column:2;grid-row:1/6;width:100%;max-width:425px}
+body main #settings .settings-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#settings .settings-grid label {min-width:0;font-size:14px}
+#settings .settings-grid :is(select,input) {display:block;margin:4px 0 0;width:100%}
+#settings .settings-grid input[type=color] {height:40px;padding:3px}
+#settings .beta-tools {display:flex;gap:12px;flex-wrap:wrap}
+#settings .settings-note {font-size:14px}
+body main #settings .fold78:not(.panel) {border-top:1px solid var(--ui-line)}
+body #online .matchStart {padding:16px}
+body #online #nameOptions78 summary {padding-block:7px;color:var(--ui-accent)}
+body #online #identity {font-weight:650}
+body #online .matchChoices {margin-top:12px}
+body #online .matchChoices button {min-height:46px}
+body #online .help62 {border-top:1px solid var(--ui-line);padding-top:12px}
+body #online .matchHeader {margin:0 0 4px}
+#online #lobby .panel {margin-bottom:12px}
+#online #invitationForm {margin:12px 0 0}
+body #online #ratingPools {font-size:13px}
+#arena #arenaTools h2 {font-size:19px!important}
+body main :is(#lab,#rush,#train,#tactics,#arena,#catalogtrain,.extra78) .controls {gap:7px}
+#lab .fold78,.setup78+.fold78,#rush .fold78 {margin-top:12px;border-top:1px solid var(--ui-line)}
+#lab .fold78 .controls {margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#lab .fold78 :is(label,select) {display:block;width:100%;font-size:14px}
+#lab #level {font-size:13px}
+#lab #topic {margin-top:6px}
+#lab #toMove {font-size:16px;color:var(--ui-accent)!important}
+#lab #outcome:not(:empty) {padding:10px 0;border-block:1px solid var(--ui-line)}
+#tactics .switch78 {margin-inline:auto}
+#rush>.panel {max-width:680px}
+#rush .setup78 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#rush .setup78 label {display:block;font-size:14px;font-weight:600;color:var(--ui-muted)}
+#rush .setup78 select {display:block;width:100%;margin-top:4px}
+#rush .setup78 button {grid-column:1/-1;min-height:46px}
+#rush:has(#rushMode:disabled) :is(.setup78 label,.fold78,.panel>h2+p) {display:none}
+#rush #rushStats {font-size:18px}
+#rush #rushStatus {font-size:15px}
+#rush #rushBoard {margin:10px auto}
+#rush .fold78 {padding:0}
+#sprint .sprintColumns {align-items:start}
+#sprint #sprintGuest {display:block;margin:10px 0}
+#sprint .galleryHeader .controls {margin-bottom:0}
+#studyChooser #studyShelf .chapter71 {min-height:34px}
+#studyChooser #studyShelf article {padding-block:13px}
+#studyChooser #studyShelf article:not(:has(.chapter71:nth-of-type(4))) {border-color:var(--ui-line)}
+#studyChooser .search71 {margin-block:10px}
+#library #cards .panel {padding:14px}
+#support form {gap:10px}
+body .extra78 .playArea78 {max-width:100%;min-width:0}
+body .extra78 .board {width:100%}
+body .extra78 .board .sq {min-width:0;min-height:0;padding:0}
+body .extra78 .sq>svg {width:94%;height:94%;pointer-events:none}
+body .extra78 .sq .coord {pointer-events:none}
+body #vision .board:not(.blind78) .coord {display:block!important;font-weight:700;font-size:12px}
+#vision .blind78 .coord {display:none!important}
+#vision .hit78 {box-shadow:inset 0 0 0 80px #0aab7c9e}
+#vision .miss78 {box-shadow:inset 0 0 0 80px #dc513ba8}
+.extra78 .prompt78 {display:block;padding-bottom:9px;font-size:20px}
+#variants .sq.hill78,.extra78 #variantGrid78 :is([data-square=d4],[data-square=d5],[data-square=e4],[data-square=e5]) {outline:3px solid #f8b733;outline-offset:-3px}
+body #year .stats {margin-block:24px;gap:10px}
+#year .stat {padding:14px;background:var(--control78);border-radius:10px}
+body #year .stat strong {display:block}
+body #year .stat span {font-size:14px}
+body .extra78 .controls :is(button,select) {min-height:44px}
+body #tools62 .toolsHead62 {box-shadow:none}
+@media(max-width:1000px) {
+  body main>section:not(#home) .layout {grid-template-columns:minmax(0,1fr);gap:10px}
+  body main>section:not(#home) .layout:not([hidden]) {max-width:635px;margin-inline:auto}
+  body main>section:not(#home) .layout>.panel {margin-bottom:0}
+  body main #settings>.panel:first-child {grid-template-columns:minmax(0,1fr)}
+  body main #settings #appearancePreview {grid-column:1;grid-row:3;justify-self:center;width:min(100%,310px)}
+}
+@media(max-width:720px) {
+  body main>section:not(#home) :is(.panel,.library) {padding:13px;min-width:0}
+  body main>section:not(#home) .library {padding:0}
+  body main>section:not(#home) :is(#syllabus,#cards) .panel {padding:12px}
+  body main>section:not(#home) .layout>.panel:has(.board) {padding:8px}
+  body main :is(#syllabus,#cards,#review) .library {grid-template-columns:1fr}
+  body main #syllabus>article {display:block}
+  body main #syllabus>article button {width:100%;margin:12px 0 0}
+  body main #syllabus>article p {margin:5px 0}
+  body main #lab .layout>.panel {display:flex;flex-direction:column}
+  body main #lab #level {order:4;margin-top:12px}
+  body main #lab .fold78 {order:5}
+  body main #lab #idea {margin-bottom:9px}
+  body main #lab .controls:not(:empty) {margin:4px 0}
+  body main :is(#lab,#train,#tactics,#catalogtrain) .controls button {padding-inline:9px;font-size:14px}
+  #rush .setup78 {grid-template-columns:1fr;gap:9px}
+  #rush .setup78 label {display:grid;grid-template-columns:1fr 2fr;align-items:center}
+  #rush .setup78 select {margin:0}
+  body #rush .panel {padding:14px}
+  body main .extra78 .board {margin:auto;max-width:min(100%,52svh)}
+  body main>section:not(#home) .controls>label {max-width:100%;min-width:0}
+  body main #tools62 {font-size:14px}
+}
+
+/* The directory presents one category at a time. Search opens all matches. */
+body #tools62 #nav.royal-open {grid-template-columns:1fr;gap:0}
+body #tools62 #nav.royal-open details[data-group] {padding:0;border:0;border-bottom:1px solid var(--ui-line);background:none}
+body #tools62 #nav.royal-open details[hidden] {display:none!important}
+#tools62 #nav summary {display:flex;justify-content:space-between;align-items:center;min-height:47px;font-size:16px;font-weight:700;color:var(--ui-text);padding:0 8px;cursor:pointer;list-style:none}
+#tools62 #nav summary::-webkit-details-marker {display:none}
+#tools62 #nav summary:after {content:"";border:solid var(--ui-muted);border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(-45deg);margin:0 6px}
+#tools62 #nav details[open] summary {color:var(--ui-accent)}
+#tools62 #nav details[open] summary:after {transform:rotate(45deg)}
+body #tools62 #nav.royal-open details .toolRows66 {background:var(--ui-panel);border-radius:9px;margin-bottom:10px;padding:3px 6px}
+body #tools62 #nav.royal-open details .toolRows66 button {min-height:44px;padding:8px 12px}
+body #studyChooser #compact71[aria-pressed=true] {color:var(--ui-bg);background:var(--ui-accent)}
+#studyShelf.compact71 .title71 {min-height:39px}
+body main #streamList78 button {background:var(--ui-panel);color:var(--ui-text);border:0}
+body main #streamList78 button:is(:hover,:focus-visible) {box-shadow:inset 0 0 0 2px var(--ui-accent)}
+#streamList78 small {color:var(--ui-muted)}
+#streamList78 strong {font-size:16px}
+@media (max-width:620px) {
+  body #streamList78 {gap:6px;margin:12px 0}
+  body main #streamList78 button {min-height:60px;padding:9px 13px;gap:3px}
+  #streamList78 small {font-size:12px}
+  #streamList78 button small:before {width:10px;height:10px;border-radius:50%}
+}

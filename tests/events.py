@@ -74,6 +74,8 @@ try:
     owner.click('button:text-is("Inspect lesson")');owner.click('button:text-is("Approve and publish")')
     expect(owner.locator('#creator')).to_contain_text('No submissions')
     visit(guest,'study')
+    expect(guest.locator("#studyShelf")).to_contain_text("The Italian Game")
+    guest.click("#compact71")
     expect(guest.locator('#studyShelf')).to_contain_text('Which bishop can pressure f7?')
     guest.click('[data-shelf="topics"]')
     guest.click('.topic71:has-text("Community")')

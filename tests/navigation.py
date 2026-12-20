@@ -36,17 +36,18 @@ with sync_playwright() as p:
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
  pages=a.locator('#nav [data-page]:not([data-page=home])').evaluate_all('items=>items.map(item=>item.dataset.page)')
- assert len(pages)==len(set(pages))==45
+ assert len(pages)==len(set(pages))==50
  assert 'hall' not in pages and not a.locator('#hall,[data-page=hall]').count()
  for target in pages:
   a.click('[data-destination=more]')
+  a.click('#nav details:has([data-page="'+target+'"]) summary')
   a.click('#nav [data-page="'+target+'"]')
   expect(a.locator('#'+target)).to_be_visible()
   expect(a.locator('#tools62')).to_be_hidden()
   a.click('[data-destination=home]')
  for target in ['sprint','rush','gameReview']:
   expect(a.locator(':is(#dashboard62,#home) [data-go="'+target+'"]')).to_have_count(0)
- for target in ['online','tactics','paths','arena']:
+ for target in ['online','tactics','arena']:
   a.click(':is(#dashboard62,#home) [data-go="'+target+'"]')
   expect(a.locator('#'+target)).to_be_visible()
   a.click('[data-destination=home]')

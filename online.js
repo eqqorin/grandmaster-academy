@@ -313,6 +313,7 @@ async function run(op, args = {}) {
     }
   } catch (err) {
     if (ticket !== flight || seq !== epoch || !visible) return;
+    searchPreset = null;
     cancelPickup();
     pre.clear();
     retry = true;
@@ -373,6 +374,15 @@ export function prepareSearch({seconds,inc,rated}) {
   searchPreset = {seconds,inc,rated};
   page("online");
 }
+// Quick starts are explicit, casual actions. Refresh the lobby first so a
+// pending match or an invitation takes priority. Never auto-queue on a URL.
+export function quickStart(seconds, friend = false) {
+  if (![300, 600, 259200].includes(seconds) || window.inMatch || visible) return;
+  if (seconds >= 86400 && !signedIn()) return page("account");
+  searchPreset = { seconds, inc: 0, rated: false, start: friend ? "invite" : "casual",
+    requested: Date.now(), member: signedIn() };
+  page("online");
+}
 function showLobby(data) {
   cancelPickup();
   releaseSeat();
@@ -399,7 +409,8 @@ function showLobby(data) {
     " draws · " +
     (stats.games - stats.wins - stats.draws) +
     " losses";
-  el("setHandle").hidden = !signedIn();
+  el("setHandle").hidden = el("nameOptions78").hidden = !signedIn();
+  el("nameOptions78").open = signedIn() && !name;
   el("handle").value = name || "";
   el("profileLevelLabel").hidden=!!name;
   el("loginOnline").hidden = signedIn();
@@ -463,11 +474,21 @@ function showLobby(data) {
       : "Ready to play.",
   );
   if (searchPreset) {
-    const {seconds, inc, rated} = searchPreset;
+    const {seconds, inc, rated, start, requested, member} = searchPreset;
     searchPreset = null;
     clocks.choose(seconds,inc);
-    const action = el(rated ? "rated" : "casual");
-    status("Clock set. Select " + action.textContent + " to search for an opponent.");
+    const action = el(start || (rated ? "rated" : "casual"));
+    if (action.disabled) {
+      status(signedIn() ? "Set your player name to continue." : "Sign in to continue.");
+      el(signedIn() ? "handle" : "loginOnline").focus();
+      return;
+    }
+    if (start && runningOp === "lobby" && member === signedIn() && !document.hidden &&
+        !queued && Date.now() - requested < 10000 && !el("roomCode").value) {
+      queued = {op: start === "invite" ? "friend" : "queue", args:{seconds,inc,rated:false}, epoch};
+      return;
+    }
+    status("Clock set. Select " + action.textContent + " to continue.");
     action.focus();
     action.scrollIntoView({block:"center"});
   }

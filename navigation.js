@@ -1,15 +1,15 @@
 (() => {
   const nav = document.getElementById("nav");
   const groups = [
-    ["Play", ["online","arena","adventure","ghost","rescueGame"]],
-    ["Puzzles", ["tactics","dailyThree","rush","sprint","lab"]],
-    ["Learn", ["study","paths","course","coach","road","creator"]],
-    ["Watch & review", ["watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
+    ["Play", ["online","arena","variants","adventure","ghost","rescueGame"]],
+    ["Puzzles", ["tactics","dailyThree","rush","sprint","lab","captures"]],
+    ["Learn", ["study","paths","course","coach","road","creator","vision"]],
+    ["Watch & review", ["streams","watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
     ["Community", ["players","circle","groups66","rivalry","realm"]],
     ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
     ["Events", ["showmatch","championship","teamBoss"]],
     ["Openings", ["library","catalog","explorer","book","train"]],
-    ["Account & help", ["account","progress","activity66","settings","support"]],
+    ["Account & help", ["account","progress","year","activity66","settings","support"]],
   ];
   const rush = document.createElement("button");
   rush.dataset.page = "rush";
@@ -226,6 +226,7 @@
         if (!button.hidden) hits++;
       }
       section.hidden = !hits;
+      section.open = !!q && !!hits;
       count += hits;
     }
     empty.hidden = !!count;
@@ -247,10 +248,17 @@
     drawer.append(nav);
     nav.classList.add("royal-open");
     for (const [label, ids] of groups) {
-      const section = document.createElement("div");
+      const section = document.createElement("details");
       section.dataset.group = label;
-      const heading = document.createElement("h3");
+      const heading = document.createElement("summary");
       heading.textContent = label;
+      section.ontoggle = () => {
+        if (section.open && !search.value.trim()) {
+          for (const other of sections) if (other !== section) other.open = false;
+          if (heading.getBoundingClientRect().top < search.getBoundingClientRect().bottom)
+            drawer.scrollTop += heading.getBoundingClientRect().top - search.getBoundingClientRect().bottom - 14;
+        }
+      };
       section.append(heading);
       const list=document.createElement("div");
       list.className="toolRows66";
@@ -295,10 +303,11 @@
     play: "M5 3l15 9-15 9z",
     puzzle: "M3 5h6a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6z",
     learn: "M2 8l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 8v8",
+    year: "M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 7h8m-8 4h4",
     train: "M3 8v8M6 5v14m12-14v14m3-11v8M6 12h12",
     watch: "M3 5h18v13H3zM10 9l5 3-5 3zm-2 12h8",
     community: "M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 4q4 0 4 5",
-    more: "M4 12h.2m7.7 0h.2m7.7 0h.2",
+    more: "M6 9l6 6 6-6",
     search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6",
     help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1",
     settings: "M3 7h5m5 0h8M3 17h9m5 0h4M13 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m4 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
@@ -306,7 +315,7 @@
   function railButton(label, icon, action) {
     const b = element("button", "railItem77");
     b.type = "button";
-    b.title = label;
+    if (icon === "year") b.title = label;
     if (icon) {
       const svg = document.createElementNS(ns, "svg");
       svg.setAttribute("viewBox", "0 0 24 24");
@@ -334,9 +343,8 @@
     ["Play", "play", "online"],
     ["Puzzles", "puzzle", "tactics"],
     ["Learn", "learn", "paths"],
-    ["Train", "train", "dailyThree"],
-    ["Watch", "watch", "watch"],
-    ["Community", "community", "players"],
+    ["Watch", "watch", "streams"],
+    ["Year in Chess", "year", "year"],
   ];
   for (const [label, icon, id] of routes) {
     const btn = railButton(label, icon, () => page(id));
@@ -362,15 +370,30 @@
   const join = railButton("Sign up", "", () => accountView(true));
   const login = railButton("Log in", "", () => accountView(false));
   const account = railButton("My account", "", () => page("account"));
+  account.id="myAccount78";
   join.classList.add("guest77", "join77");
   login.classList.add("guest77", "login77");
   account.classList.add("member77", "join77");
-  actions.append(find, join, login, account,
-    railButton("Help & support", "help", () => page("support")),
-    railButton("Settings", "settings", () => page("settings")));
-  brandButton.after(rail, actions);
+  actions.append(find, join, login, account);
+  const utilities = element("div", "utilities78");
+  for (const [label, icon, dest] of [["Friends","community","circle"],["Help & support","help","support"],["Settings","settings","settings"]]) {
+    const item = railButton(label, icon, () => page(dest));
+    item.title = label;
+    item.setAttribute("aria-label", label);
+    utilities.append(item);
+  }
+  brandButton.after(rail, actions, utilities);
+  const bell = document.getElementById("activityBell");
+  const layout = matchMedia("(min-width:721px)");
+  const placeBell = () => {
+    if (layout.matches) utilities.lastChild.before(bell);
+    else installBar.append(bell);
+  };
+  layout.addEventListener("change", placeBell);
+  placeBell();
   function markRoute(id) {
     const route = ({
+      watch:"streams",variants:"online",vision:"paths",captures:"tactics",
       arena:"online", adventure:"online", ghost:"online", rescueGame:"online",
       lab:"tactics", rush:"tactics", sprint:"tactics", coach:"paths", library:"paths",
       course:"paths", study:"paths", circle:"players", groups66:"players", rivalry:"players",
@@ -381,19 +404,6 @@
     }
   }
   window.addEventListener("visit", e => markRoute(e.detail));
-  // Same pieces and player-selected board colors as the rest of the Academy.
-  // Italian Game after 1. e4 e5 2. Nf3 Nc6 3. Bc4
-  const demo = document.getElementById("demo77");
-  const ranks = ["r.bqkbnr","pppp.ppp","..n.....","....p...","..B.P...",".....N..","PPPP.PPP","RNBQK..R"];
-  ranks.forEach((rank, row) => {
-    [...rank].forEach((piece, file) => {
-      const tile = element("span", (row + file) % 2 ? "dark77" : "light77");
-      tile.dataset.square = "abcdefgh"[file] + (8 - row);
-      if (["f1", "c4"].includes(tile.dataset.square)) tile.classList.add("last77");
-      if (piece !== ".") tile.append(window.academyPiece("KQRBNPkqrbnp".indexOf(piece)));
-      demo.append(tile);
-    });
-  });
   const bottom = document.createElement("nav");
   bottom.className = "royal-bottom";
   bottom.setAttribute("aria-label", "Quick navigation");

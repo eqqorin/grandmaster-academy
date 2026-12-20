@@ -318,8 +318,8 @@ function library() {
   const featured = recommendedOpenings.filter(r => matches.some(x => x.id === r[0]));
   const remaining = matches.filter(x => !featured.some(r => r[0] === x.id));
   $("cards").style.display = "block";
-  $("cards").innerHTML = (featured.length ? '<div class="panel"><h3>Recommended openings</h3><p class="muted">Curated for learning value, not guaranteed wins. Start with one White opening and a defense against each of 1.e4 and 1.d4.</p><div class="library">' + featured.map(r => card(lessons[r[0]],r)).join("") + '</div></div>' : "") +
-    (remaining.length ? '<h3>Explore more openings</h3><div class="library">' + remaining.map(x => card(x)).join("") + '</div>' : "") +
+  $("cards").innerHTML = (featured.length ? '<div class="panel"><h3>Recommended openings</h3><p class="muted">Choose a line to practice.</p><div class="library">' + featured.map(r => card(lessons[r[0]],r)).join("") + '</div></div>' : "") +
+    (remaining.length ? '<details class="fold78"'+(q?' open':'')+'><summary>More openings · '+remaining.length+'</summary><div class="library">' + remaining.map(x => card(x)).join("") + '</div></details>' : "") +
     (!matches.length ? '<p>No matching openings.</p>' : "");
 }
 $("search").oninput = library;
@@ -334,6 +334,14 @@ function reviews() {
       )
       .join("") +
     "</div>";
+  const list = $("review").querySelector(".library");
+  if (list.childElementCount > 8) {
+    const extra = document.createElement("details");
+    extra.className = "fold78";
+    extra.innerHTML = "<summary>More reviews · "+(list.childElementCount-8)+"</summary><div class=library></div>";
+    extra.lastElementChild.append(...[...list.children].slice(8));
+    list.after(extra);
+  }
   if (!lessons.some(due)) $("review").innerHTML += "<p>All caught up!</p>";
 }
 function openLesson(id, drill = false) {

@@ -1,7 +1,7 @@
 import os
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
- b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(args=['--no-sandbox'])
+ b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
  a=b.new_page(service_workers='block')
  a.set_default_timeout(5000)
  errors=[]
@@ -26,6 +26,7 @@ with sync_playwright() as p:
      expect(a.locator('#leaders li button').nth(1)).to_contain_text('You')
  print('errors',errors,flush=True)
  a.evaluate("page('paths')")
+ a.click('#campaign78')
  a.click('.guardian button')
  expect(a.locator('#battleBanner')).to_be_visible()
  assert not errors

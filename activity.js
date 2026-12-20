@@ -252,6 +252,7 @@ export function setupActivity({
   function clear() {
     clearTimeout(expiry);
     current = null;
+    window.dispatchEvent(new Event("queueSnapshot"));
     showStatus();
     read();
     data.hidden = account.hidden = el("visibilityLabel").hidden = true;
@@ -260,6 +261,8 @@ export function setupActivity({
   }
   function update(snapshot) {
     current = snapshot;
+    // Only expose the existing visibility-filtered matchmaking rows to Home.
+    window.dispatchEvent(new CustomEvent("queueSnapshot",{detail:snapshot.queues}));
     showStatus();
     observe(snapshot);
     draw();

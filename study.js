@@ -1,11 +1,11 @@
-import { request } from "./online.js?v=75";
+import { request } from "./online.js?v=78";
 import { Chess } from "./assets/chess.mjs";
 import { books } from "./books.js?v=65";
 const el = (id) => document.getElementById(id);
 const key = "gm-library65:" + (window.academyLocalProfile || "guest");
 const glyphs = "♔♕♖♗♘♙♚♛♜♝♞♟",
   pieces = "kqrbnp";
-let saved = { own: [], notes: {}, done: {}, last: {} };
+let saved = { own: [], notes: {}, done: {}, last: {}, compact: true };
 let book,
   moves,
   initial,
@@ -242,6 +242,7 @@ function shelf() {
   if (order.value === "chapters")
     items.sort((a, b) => (b.chapters?.length || 0) - (a.chapters?.length || 0));
   compact.setAttribute("aria-pressed", String(!!saved.compact));
+  compact.title = saved.compact ? "Show chapter previews" : "Hide chapter previews";
   root.classList.toggle("compact71", !!saved.compact);
   root.replaceChildren();
   el("studyCount71").textContent =
@@ -268,7 +269,7 @@ function shelf() {
         saved.recent[b.key] = Date.now();
         save();
         try {
-          const { openPublishedLesson } = await import("./hub.js?v=75");
+          const { openPublishedLesson } = await import("./hub.js?v=78");
           openPublishedLesson(b.link);
         } catch {
           notice("Could not open this community lesson. Reconnect and try again.");

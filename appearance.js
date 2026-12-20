@@ -131,6 +131,7 @@
   function all() {
     document.querySelectorAll(".board .sq").forEach(paint);
   }
+  window.academyPaintBoard = () => document.querySelectorAll("#variants .board .sq").forEach(paint);
   function apply() {
     let colors = themes[cfg.theme] || [cfg.light, cfg.dark];
     document.documentElement.style.setProperty("--light", colors[0]);
