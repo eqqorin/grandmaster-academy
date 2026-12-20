@@ -1,12 +1,12 @@
 """Serve the previous worker first, then upgrade without clearing the browser."""
 import os,subprocess,http.server,threading,time
 from playwright.sync_api import sync_playwright
-legacy=os.getenv('FROM_CACHE','71')
-previous={'71':'4868c4db6214fab934b88abdd9a8172c0abf2964','70':'436217e42d631f5de950da2fcbc68c7357c0eef3','69':'1ea31166daa744f5b18f764b4ba9aa16f700a162','68':'f2711aad8117a43dc09b3b39c6d3daffc04ac82b','67':'0c94938bb5bff7f61e251eb82add0215a764aaf9','66':'e4b9b395f7d6c2da3d874dbafcca542291bc9371','64':'81e72846584e02c0e177b2813d39d65872bba900','65':'808667a4e3f8b521efb8a3f791c6df5caddb62dc'}
+legacy=os.getenv('FROM_CACHE','72')
+previous={'72':'30b518dd753976ffcfb32e734facb8548a75821f','71':'4868c4db6214fab934b88abdd9a8172c0abf2964','70':'436217e42d631f5de950da2fcbc68c7357c0eef3','69':'1ea31166daa744f5b18f764b4ba9aa16f700a162','68':'f2711aad8117a43dc09b3b39c6d3daffc04ac82b','67':'0c94938bb5bff7f61e251eb82add0215a764aaf9','66':'e4b9b395f7d6c2da3d874dbafcca542291bc9371','64':'81e72846584e02c0e177b2813d39d65872bba900','65':'808667a4e3f8b521efb8a3f791c6df5caddb62dc'}
 old=subprocess.check_output(['git','show',previous[legacy]+':sw.js'])
-# Exercise the real previous document and assets in the v71 cache, not just its worker.
+# Exercise the real previous document and assets in the v72 cache, not just its worker.
 legacy_files={file:subprocess.check_output(['git','show',previous[legacy]+':'+file]) for file in
-    ('index.html','academy.css','review.js','entry.js','navigation.js','online.js','boards.js','community.js','study.js','daily.js','ui68.js','profile68.js','match.js','lessons68.js','practice.js','hub.js')} if legacy in ('69','70','71') else {}
+    ('index.html','academy.css','review.js','entry.js','navigation.js','online.js','boards.js','community.js','study.js','daily.js','ui68.js','profile68.js','match.js','lessons68.js','practice.js','hub.js')} if legacy in ('69','70','71','72') else {}
 class Server(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
@@ -55,6 +55,9 @@ with sync_playwright() as pw:
  a.goto('http://127.0.0.1:'+str(server.server_port)+'/')
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  assert a.evaluate("v=>caches.keys().then(k=>k.some(x=>x.endsWith(':'+v)))",legacy)
+ if legacy=='72':
+    assert 'v72' in a.locator('footer').inner_text()
+    assert a.locator('script[src="online.js?v=72"]').count()==1
  if legacy=='71':
     assert 'v71' in a.locator('footer').inner_text()
     assert a.locator('script[src="online.js?v=69"]').count()==1
@@ -67,14 +70,14 @@ with sync_playwright() as pw:
  a.evaluate("localStorage.setItem('gm-ui-mode','light')")
  old=None
  a.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
- a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':72'))")
+ a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':73'))")
  reload_page()
  assert a.evaluate("localStorage.getItem('gm-ui-mode')")=='light'
  assert a.locator('#drawer71').count()==1
  assert a.locator('#reviewGraph').count()==0
  assert a.locator('#reviewSummary [data-filter=Blunder]').count()==1
- assert 'v72' in a.locator('footer').inner_text()
- assert a.locator('script[src="online.js?v=72"]').count()==1
+ assert 'v73' in a.locator('footer').inner_text()
+ assert a.locator('script[src="online.js?v=73"]').count()==1
  assert a.evaluate("performance.getEntriesByType('resource').filter(x=>x.name.includes('/online.js?')).length===1")
  for i in (1,2,1):
     a.evaluate("""n=>sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'local',refresh_token:'fixture',user:{id:'00000000-0000-0000-0000-00000000000'+n}}))""",i)
@@ -84,8 +87,8 @@ with sync_playwright() as pw:
     assert val in (None,'dark',str(i)),val
     a.evaluate("n=>localStorage.setItem('gm-ui-mode',String(n))",i)
  a.goto('http://127.0.0.1:'+str(server.server_port)+'/?simulate_stall',timeout=12000)
- assert 'v72' in a.locator('footer').inner_text()
+ assert 'v73' in a.locator('footer').inner_text()
  assert a.evaluate("academyLocalProfile").endswith('1')
  print('PASS bounded stalled navigation')
- print('PASS',legacy,'→ 72 cache migration and separate profile namespaces')
+ print('PASS',legacy,'→ 73 cache migration and separate profile namespaces')
 server.shutdown()

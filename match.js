@@ -14,7 +14,7 @@ import {
   sideName,
   link,
   savePGN,
-} from "./ui68.js?v=72";
+} from "./ui68.js?v=73";
 const match = (task, args = {}) => request("exhibition", { task, ...args });
 const opposite = (c) => (c === "w" ? "b" : "w");
 let serial = 0,
