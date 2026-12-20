@@ -13,7 +13,8 @@ with sync_playwright() as p:
         expect(a.locator("#autoWarm")).to_have_count(0)
         assert a.evaluate("""()=>['.matchStart','#casual','#invite','#pace','#instantAI','#roomCode'].every(s=>getComputedStyle(document.querySelector(s)).backgroundImage==='none')""")
         assert a.evaluate("getComputedStyle(document.querySelector('#casual')).backgroundColor===getComputedStyle(document.querySelector('#reviewStart')).backgroundColor")
-        for key in ['casual','rated','instantAI','invite']:
+        expect(a.locator('#rated')).to_be_hidden()
+        for key in ['casual','loginOnline','instantAI','invite']:
             assert a.locator('#'+key).bounding_box()['height']>=44
     a.click('#instantAI')
     expect(a.locator('#arena')).to_be_visible()

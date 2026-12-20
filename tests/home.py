@@ -43,7 +43,9 @@ with sync_playwright() as pw:
         else:
             expect(a.locator('.rail77')).to_be_visible()
             assert cta['width']>=80
-            assert a.locator('.academy-install-bar').bounding_box()['width']<hero['x']
+            header=a.locator('.academy-install-bar').bounding_box()
+            assert header['width']>=w-20 and header['y']+header['height']<=cta['y']
+            assert a.evaluate("document.querySelector('.academy-install-bar').scrollWidth<=innerWidth")
         assert a.evaluate("!document.querySelector('#home .training62,#home .lesson62,#navChoice')")
     print('PASS ten screen sizes, five legal board previews, desktop and mobile play layout')
     for key,id in [('play','online'),('puzzle','tactics'),('learn','paths'),('year','year'),

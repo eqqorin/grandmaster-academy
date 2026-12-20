@@ -862,22 +862,30 @@ export function nextLesson() {
   return {name, fen: fen || new Chess().fen(), done:index < 0,
     open: () => { if (!window.inMatch) unit(Math.max(0, index)); }};
 }
-export function homePuzzle() {
+export function homePuzzle(level) {
+  const target=level || state.rating;
   const won = pool.filter(row => state.wins[row[0]]).length;
   let chosen = null, distance = Infinity;
   for (const row of pool) {
     if (won < pool.length && state.wins[row[0]]) continue;
-    const cost = Math.abs(row[3] - state.rating);
+    const cost = Math.abs(row[3] - target);
     if (cost < distance) { chosen = row; distance = cost; }
   }
   if (!chosen) return null;
-  return {fen:chosen[1], won, total:pool.length, open() {
+  return {fen:chosen[1], rating:chosen[3], won, total:pool.length, open() {
     if (window.inMatch) return;
     exam = [];
     chapter = -1;
     item = chosen;
     el("motif").value = "";
-    el("labDifficulty").value = "";
+    const difficulty=el("labDifficulty");
+    difficulty.querySelector("[data-dashboard]")?.remove();
+    if (level) {
+      const choice=new Option("Target · "+level,String(level));
+      choice.dataset.dashboard="true";
+      difficulty.add(choice);
+    }
+    difficulty.value = level ? String(level) : "";
     restart();
     page("lab");
   }};

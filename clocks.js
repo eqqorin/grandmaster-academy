@@ -57,6 +57,15 @@ export function setupClocks(open, refresh) {
     pace = el("pace"),
     cards = el("dailyCards");
   const options = [];
+  let connected = false;
+  const quick = el("quick79");
+  const more = el("moreClocks79");
+  function expand(show) {
+    menu.hidden = !show;
+    quick.hidden = show;
+    for (const b of [pace,more]) b.setAttribute("aria-expanded",String(show));
+    more.textContent = show ? "Popular clocks" : "All clocks";
+  }
   function draw() {
     const daily = seconds >= day,
       category = pool(seconds, inc);
@@ -72,25 +81,67 @@ export function setupClocks(open, refresh) {
         ? "Each turn gets a fresh deadline. You can close the app and return to Play."
         : "Sign in with a verified account and set a name for Daily games."
       : "";
-    el("rated").disabled = !named;
-    el("casual").disabled = !named && (signed || daily);
-    el("invite").disabled = !named && (signed || daily);
+    el("rated").hidden = !named;
+    el("rated").disabled = !connected || !named;
+    el("loginOnline").hidden = signed;
+    el("pools79").hidden = !named;
+    el("casual").disabled = !connected || (!named && (signed || daily));
+    el("invite").disabled = !connected || (!named && (signed || daily));
     el("instantAI").hidden = daily;
     el("rated").textContent = daily ? "Rated Daily" : "Rated match";
-    el("casual").textContent = daily ? "Casual Daily" : "Casual match";
+    const duration = daily ? seconds/day+(seconds===day?" day":" days") : formatClock(seconds,inc);
+    el("casual").textContent = named ? (daily ? "Casual Daily" : "Casual match") : "Play "+duration;
+    el("casual").title = "Casual match · "+formatClock(seconds,inc);
+    el("loginOnline").textContent = daily ? "Sign in to play Daily" : "Sign in for rated games";
   }
-  function choose(s, i) {
+  function choose(s, i, focus = true) {
     seconds = s;
     inc = i;
-    menu.hidden = true;
-    pace.setAttribute("aria-expanded", "false");
+    expand(false);
     draw();
-    pace.focus();
+    if (focus) pace.focus({preventScroll:true});
   }
-  pace.onclick = () => {
-    menu.hidden = !menu.hidden;
-    pace.setAttribute("aria-expanded", String(!menu.hidden));
+  pace.onclick = more.onclick = () => {
+    expand(menu.hidden);
+    if (!menu.hidden) menu.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   };
+  // Keep the fast picker and the full picker on one clock selection.
+  const shortcuts = {
+    Bullet: [1,2,3], Blitz: [0,1,2], Rapid: [0,1,2], Daily: [0,2,4]
+  };
+  const symbols = {
+    Bullet: "M2 12 10 4h7a4 4 0 0 1 4 4v1l-8 8H6zM5 16l-3 3m8 0-3 3",
+    Blitz: "M14 2 4 14h7l-1 8 10-13h-7z",
+    Rapid: "M9 2h6m-3 0v3m6 2 2-2M12 9v5l3 1M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
+    Daily: "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"
+  };
+  for (const [label, indexes] of Object.entries(shortcuts)) {
+    const section = document.createElement("div"), title = document.createElement("strong");
+    section.className = "clock79 "+label;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    const path = document.createElementNS(svg.namespaceURI,"path");
+    svg.setAttribute("viewBox","0 0 24 24");
+    svg.setAttribute("aria-hidden","true");
+    path.setAttribute("d",symbols[label]);
+    svg.append(path);
+    title.append(svg,label);
+    section.append(title);
+    for (const idx of indexes) {
+      const [s,i] = groups[label][idx];
+      const b = document.createElement("button");
+      b.textContent = s>=day ? s/day+(s===day?" day":" days") : s/60+(i?" + "+i:" min");
+      b.setAttribute("aria-label",label+" · "+formatClock(s,i));
+      b.onclick = () => choose(s,i,false);
+      section.append(b);
+      options.push([b,s,i]);
+    }
+    quick.append(section);
+  }
+  draw();
+  function disconnect() {
+    connected = false;
+    draw();
+  }
   menu.onkeydown = (e) => {
     if (e.key === "Escape") choose(seconds, inc);
   };
@@ -119,13 +170,14 @@ export function setupClocks(open, refresh) {
   };
   el("dailyRefresh").onclick = refresh;
   function lobby(data, isSigned) {
+    connected = true;
     named = !!data.name;
     signed = isSigned;
     ratings = data.ratings || {};
     draw();
     const daily = data.daily || [],
       count = daily.filter((d) => d.mine).length;
-    el("dailyDashboard").hidden = !named;
+    el("dailyDashboard").hidden = !named || !daily.length;
     el("dailyHeading").textContent =
       "Daily games · " + daily.length + (count ? " · Your turn " + count : "");
     cards.replaceChildren();
@@ -165,5 +217,5 @@ export function setupClocks(open, refresh) {
       .join(" · ");
     el("ratingPools").hidden = !named;
   }
-  return { lobby, choose, selection: () => ({ seconds, inc }) };
+  return { lobby, choose, disconnect, selection: () => ({ seconds, inc }) };
 }

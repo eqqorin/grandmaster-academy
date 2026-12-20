@@ -1,4 +1,4 @@
-import { formatClock, pool } from "./clocks.js?v=69";
+import { formatClock, pool } from "./clocks.js?v=79";
 const el = (id) => document.getElementById(id);
 const queueKey = (q) => [q.seconds, q.inc, q.rated, q.handle || ""].join("/");
 const clock = (q) =>

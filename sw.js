@@ -1,17 +1,17 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "78";
+const cacheName = prefix + "79";
 const files = [
   "library-data.js?v=76", "move-coach.js?v=75",
-  "live-input.js?v=75", "live-stream.js?v=73", "activity.js?v=78",
-  "hub.js?v=78","match.js?v=78","practice.js?v=78","profile68.js?v=78","ui68.js?v=78","lessons68.js?v=78",
-  "discord-admin.js?v=1","daily.js?v=78","posters.js?v=67","comeback.js?v=67",
+  "live-input.js?v=75", "live-stream.js?v=73", "activity.js?v=79",
+  "hub.js?v=79","match.js?v=79","practice.js?v=79","profile68.js?v=79","ui68.js?v=79","lessons68.js?v=79",
+  "discord-admin.js?v=1","daily.js?v=79","posters.js?v=67","comeback.js?v=67",
   "realms.js?v=44", "gallery.js?v=64", "players.js?v=66", "campaign-clock.js", "sprint.js?v=64",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=65", "study.js?v=78", "books.js?v=65", "entry.js?v=78","boards.js?v=78","community.js?v=78","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=67",
+  "contact.js?v=65", "study.js?v=79", "books.js?v=65", "entry.js?v=78","boards.js?v=79","community.js?v=79","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=79",
   "puzzle/","puzzle/puzzle.css?v=65","puzzle/puzzle.js?v=65","puzzle/bank.js?v=65",
-  "index.html", "clocks.js?v=69", "mate.js?v=78", "premove.js?v=74", "rush.js?v=76", "LICENSES.md", "sound.js?v=sound52",
-  "academy.css?v=layout77", "home.css?v=78", "views.css?v=78",
-  "dashboard.js?v=78", "streams.js?v=78", "broadcasts.js?v=78", "games78.js?v=78", "assets/grain78.svg",
+  "index.html", "clocks.js?v=79", "mate.js?v=78", "premove.js?v=74", "rush.js?v=76", "LICENSES.md", "sound.js?v=sound52",
+  "academy.css?v=layout77", "home.css?v=79", "views.css?v=79", "lobby.css?v=79", "lobby.js?v=79",
+  "dashboard.js?v=79", "streams.js?v=78", "broadcasts.js?v=78", "games78.js?v=79", "assets/knight-study.svg",
   "app.webmanifest?v=60", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
@@ -28,8 +28,8 @@ const files = [
           "openings",
           "review",
         ].includes(x)
-          ? (x === "arena" ? "?v=78" : x === "account" ? "?v=cloud61" : x === "online" ? "?v=78" : x === "review" ? "?v=76" : x === "openings" ? "?v=78" : "?v=warm1")
-          : (x === "academy" ? "?v=78" : x === "catalog" ? "?v=76" : x === "appearance" ? "?v=visual78" : x === "navigation" ? "?v=nav78" : x === "pieces" ? "?v=classic48" : "")),
+          ? (x === "arena" ? "?v=78" : x === "account" ? "?v=cloud61" : x === "online" ? "?v=79" : x === "review" ? "?v=76" : x === "openings" ? "?v=78" : "?v=warm1")
+          : (x === "academy" ? "?v=79" : x === "catalog" ? "?v=76" : x === "appearance" ? "?v=visual79" : x === "navigation" ? "?v=79" : x === "pieces" ? "?v=classic48" : "")),
     ),
   ..."64.png 180.png 192.png 512.png chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")

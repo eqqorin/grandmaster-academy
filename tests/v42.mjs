@@ -25,7 +25,7 @@ const context={URL,Request,AbortController,clearTimeout,
  setTimeout:fn=>setTimeout(fn,10),
  fetch:(_url,{signal})=>{navigationSignal=signal;return new Promise(()=>{});},
  self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
- clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":77","gm-academy:"+scope+":78"],delete:n=>removed.push(n)}};
+ clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":78","gm-academy:"+scope+":79"],delete:n=>removed.push(n)}};
 const urls=vm.runInNewContext(read("sw.js")+";urls",context);
 let bytes=0;
 for(const u of urls){
@@ -47,7 +47,7 @@ events.fetch({request:{method:"GET",mode:"navigate",url:scope},respondWith:p=>re
 assert.equal(await (await response).text(),"Fresh page");
 context.fetch = async () => { throw new TypeError("Offline"); };
 await new Promise(resolve=>events.activate({waitUntil:resolve}));
-assert.deepEqual(removed,["gm-academy:"+scope+":77"]);
+assert.deepEqual(removed,["gm-academy:"+scope+":78"]);
 console.log("PASS offline shell, icons, scoped upgrade",urls.size,bytes);
 const data=new Map([["gm-academy-v1",'{"xp":93}']]);
 function tab(id){
