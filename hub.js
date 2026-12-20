@@ -9,12 +9,12 @@ import {
   read,
   progress,
   events,
-} from "./ui68.js?v=79";
-import { banner, exhibition, stopExhibition } from "./match.js?v=79";
-import { openRescue, practice, stopPractice } from "./practice.js?v=79";
-import { historyData, pieceNames } from "./profile68.js?v=79";
-import { lessons, leaveLessons } from "./lessons68.js?v=79";
-import { drills } from "./training.js?v=79";
+} from "./ui68.js?v=80";
+import { banner, exhibition, stopExhibition } from "./match.js?v=80";
+import { openRescue, practice, stopPractice } from "./practice.js?v=80";
+import { historyData, pieceNames } from "./profile68.js?v=80";
+import { lessons, leaveLessons } from "./lessons68.js?v=80";
+import { drills } from "./training.js?v=80";
 let ticket = 0,
   view = "home",
   deep = null;
@@ -107,8 +107,7 @@ function road(r, d) {
     );
   }
   if (d.offline) add(card, "small", "Reconnect for your latest rating.");
-  const progressLocal = read("campaign", 0),
-    weak = drills(100).filter((c) => !c.solved),
+  const weak = drills(100).filter((c) => !c.solved),
     focus = weak[0]?.theme;
   const stage = rating ?? 400;
   const plan = heading(
@@ -150,7 +149,7 @@ function road(r, d) {
             ? "endings"
             : "explorer",
     ],
-    ["Campaign · " + progressLocal + "/7 opponents defeated", "adventure"],
+    ["My coach", "coach"],
     [
       rating === null ? "Set up online play" : "Play a rated Rapid game",
       "online",
@@ -249,57 +248,6 @@ function teamBoss(r, s) {
   button(box, "Refresh progress", () => render("teamBoss"));
   if (!s.named) nav(box, "Account", "account");
 }
-function rivals(r, data, skip) {
-  const box = heading(
-    r,
-    "HEAD TO HEAD",
-    "Your rivalries",
-    "Only you can see your personal results here. Open a meeting to offer an unrated rematch. For new time controls, invite a mutual friend from Play.",
-  );
-  if (!data.named) {
-    nav(box, "Account", "account");
-    nav(box, "Choose player name", "online");
-    return;
-  }
-  if (!data.items.length)
-    add(box, "p", "Play another named account to start your record.");
-  for (const item of data.items.slice(0, 20)) {
-    const card = panel(r);
-    add(card, "h3", item.handle);
-    add(
-      card,
-      "p",
-      item.wins +
-        " wins · " +
-        item.draws +
-        " draws · " +
-        item.losses +
-        " losses",
-    );
-    add(
-      card,
-      "small",
-      "Recent · " + item.recent.join("   ") + " · Newest first",
-    );
-    const bar = controls(card);
-    button(
-      bar,
-      "Review or rematch",
-      () =>
-        window.dispatchEvent(
-          new CustomEvent("rivalry68", { detail: item.latest }),
-        ),
-      true,
-    );
-    button(bar, "Profile", () => window.openAcademyPlayer(item.handle));
-  }
-  const bar = controls(r);
-  if (skip) button(bar, "Previous", () => render("rivalry", skip - 20));
-  if (data.items.length > 20)
-    button(bar, "Next", () => render("rivalry", skip + 20));
-  nav(bar, "Friends", "circle");
-  nav(bar, "Play online", "online");
-}
 async function render(id, skip = 0) {
   const t = ++ticket;
   view = id;
@@ -320,11 +268,10 @@ async function render(id, skip = 0) {
     deep = null;
     return lessons(target);
   }
-  if (["adventure", "ghost", "rescueGame"].includes(id)) return practice(id);
+  if (["ghost", "rescueGame"].includes(id)) return practice(id);
   const draw = {
     championship: season,
     teamBoss,
-    rivalry: rivals,
     chessDNA: dnaView,
     road,
   }[id];
@@ -335,7 +282,6 @@ async function render(id, skip = 0) {
     const task = {
       championship: "season",
       teamBoss: "boss",
-      rivalry: "rivalries",
     }[id];
     const data = task
       ? await events(task, { offset: skip })

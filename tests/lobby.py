@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         op=r.request.post_data_json['op']
         requests.append(op)
         if op not in ('lobby','leaders'):return r.abort()
-        data=dict(stats=dict(wins=2,draws=1,games=3),history=[dict(stamp='2026-12-19',white=True,result='1-0',reason='Resignation',id=str(n)) for n in range(6)],leaders=[])
+        data=dict(stats=dict(wins=2,draws=1,games=3),history=[dict(stamp='2026-12-19T09:23:00Z',opponent='Bravo',opponentCode='US',seconds=180,inc=2,white=True,result='1-0',reason='Resignation',id=str(n)) for n in range(6)],leaders=[])
         data['history'][1].update(result='1/2-1/2',reason='Agreement',white=False)
         r.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
     a.route('https://*.supabase.co/**',api)
@@ -23,6 +23,13 @@ with sync_playwright() as pw:
     assert '1 draws' not in a.inner_text('#record79')
     expect(a.locator('#gamesList button:visible')).to_have_count(5)
     expect(a.locator('#gamesList .Draw')).to_have_count(1)
+    row=a.locator('#gamesList button').first
+    expect(row).to_contain_text('3 min + 2 sec')
+    expect(row.locator('time')).to_contain_text(':23')
+    expect(row.locator('.white80')).to_contain_text('You')
+    expect(row.locator('.black80')).to_contain_text('Bravo')
+    expect(row.locator('svg')).to_have_attribute('aria-label','United States')
+    a.wait_for_function("document.querySelector('#gamesList .flag80 use').getBBox().width > 0")
     a.click('#history79')
     expect(a.locator('#gamesList button:visible')).to_have_count(6)
     a.click('#flip79')

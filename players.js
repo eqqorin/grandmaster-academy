@@ -1,11 +1,14 @@
 import {Chess} from "./assets/chess.mjs";
-import {rpc,renderBoard,flag} from "./gallery.js?v=64";
+import {rpc,renderBoard,flag} from "./gallery.js?v=80";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};
 const result={W:"Win",D:"Draw",L:"Loss"};
 const clock=g=>(g.rated?"Rated":"Casual")+" · "+(g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60+" min + "+g.inc+" sec");
-const player=(handle,code)=>flag(code)+(handle||"Guest");
+function player(el,code) {
+  const icon=flag(code);
+  if (icon) el.prepend(icon);
+}
 function add(parent,tag,text,cls=""){
   const n=document.createElement(tag);
   n.className=cls;
@@ -41,7 +44,7 @@ function directory(data){
   const grid=add(content,"div","","playerDirectory");
   for(const p of rows.slice(0,12)){
     const card=button(grid,"",()=>choose(p.handle),"playerTile");
-    add(card,"strong",player(p.handle,p.code));
+    player(add(card,"strong",p.handle),p.code);
     add(card,"span",p.rating+" Elo");
     add(card,"small","Stats & games →");
   }
@@ -52,7 +55,7 @@ function profile(p){
   if(p.missing){status("This player could not be found.");return;}
   status("Public record · Joined "+p.joined);
   const head=add(content,"div","","panel playerSummary");
-  add(head,"h2",player(p.handle,p.region));
+  player(add(head,"h2",p.handle),p.region);
   add(head,"strong",p.rating+" Elo · Current rated strength");
   const racing=add(head,"div","","playerSprint");
   window.dispatchEvent(new CustomEvent("sprintProfile",{detail:{handle:p.handle,root:racing}}));
@@ -75,16 +78,18 @@ function profile(p){
   for(const g of p.recent){
     const row=add(content,"article","","panel archiveRow");
     const details=add(row,"div","");
-    add(details,"small",g.date+" · "+clock(g));
-    const opponent=player(g.opponent,g.region);
-    if(g.opponent)button(details,"vs "+opponent,()=>choose(g.opponent),"opponentLink");
+    const localTime = g.stamp ? new Date(g.stamp).toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}) : g.date;
+    add(details,"small",localTime+" · "+clock(g));
+    const opponent=g.opponent||"Guest";
+    player(add(details,"strong",p.handle),p.region);
+    if(g.opponent)player(button(details,"vs "+opponent,()=>choose(g.opponent),"opponentLink"),g.region);
     else add(details,"strong","vs Guest");
     const delta=g.rated && Number.isFinite(g.change)?" · "+(g.change>0?"+":"")+g.change+" Elo":"";
     add(details,"span",(g.white?"White":"Black")+" · "+g.reason+delta);
     add(row,"strong",result[g.outcome],"outcome"+g.outcome);
     const b=button(row,g.moves.length?"Replay":"No moves",()=>startReplay(p,g,b));
     b.disabled=!g.moves.length;
-    b.setAttribute("aria-label",b.textContent+" against "+opponent+" on "+g.date);
+    b.setAttribute("aria-label",b.textContent+" against "+opponent+" on "+localTime);
   }
   paginate(historyPage,10*(historyPage+1)<p.games);
 }

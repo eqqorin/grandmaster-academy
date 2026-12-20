@@ -3,9 +3,6 @@ import {
   root,
   add,
   el,
-  read,
-  store,
-  key,
   mount,
   paint,
   panel,
@@ -14,9 +11,8 @@ import {
   link,
   controls,
   sideName,
-  progress,
   savePGN,
-} from "./ui68.js?v=79";
+} from "./ui68.js?v=80";
 import {
   ghostMove,
   historyData,
@@ -24,16 +20,7 @@ import {
   validatePosition,
   positions,
   remember,
-} from "./profile68.js?v=79";
-const stages = [
-  ["The Squire", 0, 2, 0.82],
-  ["The Outrider", 1, 3, 0.6],
-  ["The Warden", 3, 4, 0.4],
-  ["The Marshal", 5, 5, 0.22],
-  ["The Regent", 8, 7, 0.12],
-  ["The Crown", 12, 9, 0.04],
-  ["The Grandmaster", 20, 12, 0],
-];
+} from "./profile68.js?v=80";
 let version = 0,
   worker,
   timer,
@@ -116,37 +103,6 @@ export async function practice(id) {
   const ticket = version,
     r = root(id);
   r.replaceChildren();
-  if (id === "adventure") {
-    const n = read("campaign", 0);
-    const box = panel(r);
-    add(
-      box,
-      "h3",
-      n === stages.length ? "Campaign complete" : "The road to the crown",
-    );
-    add(
-      box,
-      "p",
-      "Win as White to unlock the next opponent. Each level increases engine depth and reduces random replies. Your progress saves on this device.",
-    );
-    progress(box, n, stages.length);
-    add(box, "small", n + " / " + stages.length + " opponents defeated");
-    stages.forEach(([name, skill, depth], i) => {
-      const row = add(box, "div", "", "row68");
-      const text = add(row, "div");
-      add(text, "strong", i + 1 + " · " + name);
-      add(text, "small", "Depth " + depth + " · Engine skill " + skill);
-      if (i <= n)
-        button(
-          row,
-          i < n ? "Replay" : "Challenge",
-          () => start(id, { stage: i }),
-          i === n,
-        );
-      else add(row, "small", "Locked");
-    });
-    return;
-  }
   if (id === "rescueGame" && rescue) {
     const what = rescue;
     rescue = null;
@@ -224,11 +180,11 @@ export async function practice(id) {
 function start(id, options) {
   stopPractice();
   const ticket = version;
-  const { stage, dna, fen } = options,
+  const { dna, fen } = options,
     g = new Chess(fen),
     side = options.side || g.turn();
   const ui = mount(id),
-    title = dna ? "Your ghost" : fen ? "Rescue My Game" : stages[stage][0];
+    title = dna ? "Your ghost" : "Rescue My Game";
   const score = add(ui.right, "h3", title),
     message = add(ui.right, "p"),
     status = add(ui.right, "small");
@@ -251,9 +207,7 @@ function start(id, options) {
     if (outcome) window.academyResult({
       position: g, board: ui.board, side, ...outcome, announce,
       replay: () => start(id, options), review,
-      alternate: wonStage() && stage + 1 < stages.length
-        ? ["Next opponent", () => start(id, { stage: stage + 1 })]
-        : ["Back", () => practice(id)],
+      alternate: ["Back", () => practice(id)],
     });
     line.textContent = g.history().join(" ");
     line.scrollTop = line.scrollHeight;
@@ -263,26 +217,11 @@ function start(id, options) {
         playerMoves +
         "/6. A move counts after the engine replies.";
   }
-  function wonStage() {
-    return stage !== undefined && outcome?.reason === "Checkmate" && g.turn() !== side;
-  }
-  function end(text, won = false) {
+  function end(text) {
     finished = true;
     message.textContent = text;
     status.textContent = "Unrated · No change to Elo";
     outcome = window.academyOutcome(g);
-    if (won && stage !== undefined && stage >= read("campaign", 0)) {
-      if (!store("campaign", stage + 1))
-        status.textContent =
-          "Storage unavailable. Progress could not be saved.";
-      else if (stage + 1 < stages.length)
-        button(
-          controlsBox,
-          "Next opponent",
-          () => start(id, { stage: stage + 1 }),
-          true,
-        );
-    }
     if (g.history().length) {
       g.header(
         "Event",
@@ -308,7 +247,6 @@ function start(id, options) {
     if (g.isCheckmate())
       return end(
         player ? "Checkmate · You won" : "Checkmate · " + title + " won",
-        player,
       );
     if (g.isDraw()) return end(fen ? "Rescued · Draw" : "Draw · Try again");
     if (fen && !player && playerMoves >= 6)
@@ -326,15 +264,7 @@ function start(id, options) {
       timer = setTimeout(() => play(pick.move), 450);
       return;
     }
-    const [, skill, depth, random] = fen ? ["", 6, 7, 0] : stages[stage],
-      legal = g.moves({ verbose: true });
-    if (Math.random() < random) {
-      timer = setTimeout(
-        () => play(legal[Math.floor(Math.random() * legal.length)]),
-        380,
-      );
-      return;
-    }
+    const skill=6, depth=7, legal=g.moves({verbose:true});
     status.textContent = "Stockfish is thinking…";
     const fail = () => {
       if (!current()) return;

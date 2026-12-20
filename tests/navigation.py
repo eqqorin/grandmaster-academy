@@ -36,7 +36,8 @@ with sync_playwright() as p:
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
  pages=a.locator('#nav [data-page]:not([data-page=home])').evaluate_all('items=>items.map(item=>item.dataset.page)')
- assert len(pages)==len(set(pages))==50
+ assert len(pages)==len(set(pages))==46
+ assert not set(pages).intersection({"adventure","rivalry","realm","groups66"})
  assert 'hall' not in pages and not a.locator('#hall,[data-page=hall]').count()
  for target in pages:
   a.click('[data-destination=more]')

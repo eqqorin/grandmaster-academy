@@ -1,3 +1,4 @@
+import {historyRow,showMyFlag} from "./history80.js?v=80";
 // A position preview in the lobby is independent of the match and its move handlers.
 import { Chess } from "./assets/chess.mjs";
 const el = id => document.getElementById(id);
@@ -39,6 +40,7 @@ el("avatar79").append(window.academyPiece(1));
 
 export function showPlayer({name,rating,stats}, signed) {
   preview();
+  el("identity").dataset.homePlayer=name||"";
   el("identity").textContent = name ? name+" · "+rating+" Elo" : signed ? "Choose your player name" : "Guest";
   const record = el("record79");
   record.replaceChildren();
@@ -77,28 +79,20 @@ export function showLeaders(data, open) {
   if (empty) list.append(node("li","No rated games in this period.","empty79"));
   el("metric79").textContent = empty ? "" : period==="all" ? "Ranked by overall rating" :
     period==="day" ? "Points since 00:00 UTC" : "Points since Monday at 00:00 UTC";
-  window.academyFlags?.(data.leaders.map(row=>row.handle)).then(flags=>{
+  const handles=data.leaders.map(row=>row.handle);
+  if(data.name && !handles.includes(data.name)) handles.push(data.name);
+  window.academyFlags?.(handles).then(flags=>{
+    if(data.name && flags[data.name])showMyFlag(el("lobby"),data.name,flags[data.name]);
     for (const [slot,name] of labels) if (flags[name]) {
-      slot.textContent = window.academyFlag(flags[name]);
-      slot.title = flags[name];
+      slot.replaceChildren(window.academyFlag(flags[name]));
     }
   });
 }
-export function showHistory(history, open) {
+export function showHistory(history, open, player) {
   const list=el("gamesList"), more=el("history79");
-  const fmt=new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"});
   list.replaceChildren();
   for (const game of history) {
-    const row = node("button");
-    const result = game.result==="1/2-1/2" ? "Draw" :
-      game.result==="1-0" || game.result==="0-1" ? (game.white === (game.result==="1-0") ? "Win" : "Loss") : "Ended";
-    const date = new Date(game.stamp);
-    const stamp = node("time",fmt.format(date));
-    stamp.dateTime = date.toISOString();
-    stamp.title = date.toLocaleString();
-    row.append(node("b",result,"outcome79 "+result),node("span",game.white?"White":"Black"),
-      node("small",game.reason),stamp);
-    row.title = "Open game · "+game.result;
+    const row=historyRow(game,player);
     row.onclick = () => open(game.id);
     list.append(row);
   }

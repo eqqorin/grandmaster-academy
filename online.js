@@ -1,7 +1,7 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=79";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=80";
 import { liveInput } from "./live-input.js?v=75";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
-import {shareCard} from "./training.js?v=79";
+import {shareCard} from "./training.js?v=80";
 import {setupContact} from "./contact.js?v=65";
 import {setupClocks,formatClock} from "./clocks.js?v=79";
 import {premoves} from "./premove.js?v=74";
@@ -9,7 +9,7 @@ import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
 import { project, publishable } from "./config.js?v=warm1";
 
-import {rpc as profileRpc} from "./gallery.js?v=64";
+import {rpc as profileRpc} from "./gallery.js?v=80";
 const endpoint = project + "/functions/v1/academy-public";
 // Co-locate the match handler with its database for the auth, budget and game calls.
 const matchEndpoint = endpoint + "?forceFunctionRegion=us-east-1";
@@ -378,8 +378,13 @@ async function loadMatchFlags(data) {
   const flags = await window.academyFlags?.([data.white,data.black]) || {};
   if (match !== game?.id || flagsFor !== match || data.waiting) return;
   gameFlags = flags;
-  const name = data.side === "w" ? data.black : data.white;
-  el("opName").textContent = (window.academyFlag?.(flags[name])||"") + name + " · " + sideName(data.side==="w"?"b":"w");
+  paintNames(data);
+}
+function paintNames(current) {
+  const white=current.side==="w", mine=white?current.white:current.black, other=white?current.black:current.white;
+  const flags=flagsFor===current.id ? gameFlags : {};
+  el("opName").replaceChildren(window.academyFlag(flags[other]),other+" · "+sideName(white?"b":"w"));
+  el("myName").replaceChildren(window.academyFlag(flags[mine]),"You · "+sideName(current.side));
 }
 let searchPreset = null;
 export function prepareSearch({seconds,inc,rated}) {
@@ -419,7 +424,7 @@ function showLobby(data) {
   el("period").value = data.period || "all";
   displayCounts();
   showLeaders(data, seePlayer);
-  showHistory(data.history, id => run("read",{id}));
+  showHistory(data.history, id => run("read",{id}),data.name);
   status(
     el("roomCode").value
       ? "Invitation ready. Select Join game to accept."
@@ -527,15 +532,10 @@ function showGame(next, latency) {
     el("liveMoves").textContent = notation.join(" ");
     el("liveMoves").scrollTop = el("liveMoves").scrollHeight;
   }
-  el("myName").textContent = "You · " + sideName(myColor);
-  el("opName").textContent = game.waiting
-    ? "Waiting for opponent"
-    : (typeof flagsFor !== "undefined" && flagsFor===game.id ?
-          (window.academyFlag?.(gameFlags[myColor === "w" ? game.black : game.white])||"") : "") +
-        (myColor === "w" ? game.black : game.white) +
-      " · " +
-      sideName(myColor === "w" ? "b" : "w");
-  if (game.waiting) el("myName").textContent = "Colors assigned at start";
+  if (game.waiting) {
+    el("opName").textContent="Waiting for opponent";
+    el("myName").textContent="Colors assigned at start";
+  } else if (switched || paired || !el("opName").textContent) paintNames(game);
   el("rules").textContent =
     (game.rated ? "Rated" : "Casual") +
     " · " +
@@ -901,17 +901,12 @@ window.addEventListener("identityChanged", () => {
   window.inMatch = false;
   if (visible) run("lobby");
 });
-let rivalryTarget=null;
-window.addEventListener("rivalry68",e=>{
- if(!window.inMatch&&code.test(e.detail)){rivalryTarget=e.detail;page("online");}
-});
 window.addEventListener("visit", ({ detail }) => {
   visible = detail === "online";
   if (!visible) searchPreset = null;
   if (visible) {
     el("period").value = "all";
-    if(rivalryTarget){const id=rivalryTarget;rivalryTarget=null;run("read",{id});}
-    else if (game && !game.result) run("read", { id: game.id });
+    if (game && !game.result) run("read", { id: game.id });
     else run("lobby");
   } else if (!window.inMatch) {
     epoch++;
@@ -965,6 +960,6 @@ royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",royalCounts);
 document.addEventListener("visibilitychange",royalCounts);
 
-import {initRealms} from "./realms.js?v=44";
+import {initRealms} from "./realms.js?v=80";
 const seePlayer=initRealms(request,signedIn,honor);
 window.openRatedCareer=seePlayer;

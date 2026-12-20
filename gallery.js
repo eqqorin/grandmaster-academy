@@ -28,11 +28,23 @@ const glyphs = {w:"♔♕♖♗♘♙", b:"♚♛♜♝♞♟"};
 const names = ["king","queen","rook","bishop","knight","pawn"];
 const codes = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
 const labels = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"],{type:"region"}) : null;
-function flag(code){
-  return codes.includes(code) ? String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0)))+" " : "";
+const country = code => codes.includes(code) ? labels?.of(code)||code : "Unspecified";
+// Use the same self-hosted artwork on every OS. No emoji-font dependency.
+function flag(code) {
+  if (!codes.includes(code)) return "";
+  const ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg"), use=document.createElementNS(ns,"use");
+  svg.setAttribute("class","flag80");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",country(code));
+  svg.setAttribute("width","24");svg.setAttribute("height","16");
+  use.setAttribute("href","assets/flags80.svg#"+code);
+  // Older WebKit resolves external symbols via xlink.
+  use.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","assets/flags80.svg#"+code);
+  svg.append(use);
+  return svg;
 }
-const country = code => flag(code)+(labels?.of(code)||code);
-const playerName = (g,side) => flag(g[side+"Region"])+g[side];
+const playerName = (g,side) => [flag(g[side+"Region"]),g[side]];
 let tab="", key=null, pageIndex=0, generation=0, timer, clock, current, seenAt, flip=false;
 const title = g => (g.rated ? "Rated" : "Casual") + " · " + (g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60 + " min + " + g.inc + " sec");
 function time(ms) {
@@ -48,7 +60,12 @@ function tick() {
     const moving = white === (current.ply%2===0);
     const label = el("watch"+slot);
     label.parentElement.classList.toggle("turn",moving);
-    label.textContent = white ? "White · "+playerName(current,"white") : "Black · "+playerName(current,"black");
+    const color=white?"white":"black";
+    const id=[color,current[color],current[color+"Region"]].join("/");
+    if (label.dataset.seat!==id) {
+      label.replaceChildren(white?"White · ":"Black · ", ...playerName(current,color));
+      label.dataset.seat=id;
+    }
     el("watch"+slot+"Time").textContent = time((white ? current.whiteMs : current.blackMs)-(moving?elapsed:0));
   }
 }
@@ -86,7 +103,9 @@ function list(data) {
   const cards=data.games.map(g=>{
     const b=node("button","");
     b.dataset.board=g.key;
-    b.append(node("small",title(g)),node("strong",playerName(g,"white")+" vs "+playerName(g,"black")),
+    const names=node("strong","");
+    names.append(...playerName(g,"white")," vs ",...playerName(g,"black"));
+    b.append(node("small",title(g)),names,
       node("span","Move "+(Math.floor(g.ply/2)+1)+" · "+(g.ply%2?"Black":"White")+" to move"),
       node("small","Watch game →"));
     b.onclick=()=>openBoard(g.key);
@@ -238,18 +257,20 @@ for(const code of codes.sort((a,b)=>(labels?.of(a)||a).localeCompare(labels?.of(
   option.value=code;
   picker.append(option);
 }
+function regionIcon() { el("regionFlag80").replaceChildren(flag(picker.value)); }
+picker.onchange=regionIcon;
 let regionTicket=0;
 async function region(write=false){
   const ticket=++regionTicket, selection=write?picker.value:null;
   picker.disabled=save.disabled=true;
-  if(!write){picker.value="";el("regionStatus").textContent="";}
+  if(!write){picker.value="";regionIcon();el("regionStatus").textContent="";}
   if(tab!=="account"||!signedIn())return;
   try{
     const token=await access();
     if(!token||ticket!==regionTicket)return;
     const result=await rpc("academy_region",{selection},token);
     if(ticket!==regionTicket)return;
-    picker.value=result.code||"";
+    picker.value=result.code||"";regionIcon();
     el("regionStatus").textContent=write?(result.code?"Flag saved.":"Flag removed."):"";
   }catch{
     if(ticket===regionTicket)el("regionStatus").textContent="Could not confirm your flag. Try again.";

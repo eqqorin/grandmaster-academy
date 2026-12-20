@@ -1,4 +1,4 @@
-window.academyPiece = (ix, minimal) => {
+const heritagePiece = (ix, minimal) => {
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.setAttribute("viewBox","0 0 48 48");svg.setAttribute("aria-hidden","true");
  const black=ix>=6,fill=black?"#303030":"#faf9f5",stroke="#202020",detail=black?"#d4d4d4":"#333";
@@ -13,3 +13,42 @@ window.academyPiece = (ix, minimal) => {
  svg.innerHTML='<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">'+shapes[ix%6].replaceAll("DETAIL",detail)+'<path d="M15 34h18l3 5H12z"/><path d="M12 39h24l4 4v2H8v-2z"/><path d="M13 39h22" fill="none" stroke="'+detail+'" stroke-width="1"/></g>';
  return svg;
 };
+// Academy Staunton. One silhouette per type, with separate light and dark inlays.
+// No external artwork, gradient IDs or network requests in the drag path.
+(() => {
+  const shapes = [
+    // King
+    '<path d="M24 3v12M19 7h10" stroke-width="3.5"/><path d="M24 22C15 10 3 14 7 24c1.6 4 6.5 7 7 11h20c.5-4 5.4-7 7-11 4-10-8-14-17-2Z"/><path d="M24 11q-9 6 0 17 9-11 0-17Z"/><path d="M11 20q-2 4 5 9m21-9q2 4-5 9M24 15v8" class="shine"/><path d="M13 31q11-4 22 0" class="inlay"/>',
+    // Queen
+    '<path d="M13 35 5 13l11 10-2-14 7.6 12L24 6l2.4 15L34 9l-2 14 11-10-8 22Z"/><path d="M12 29q12-4 24 0M13 32q11-4 22 0" class="inlay"/><circle cx="5" cy="12" r="2.6"/><circle cx="14" cy="8.5" r="2.6"/><circle cx="24" cy="6" r="2.7"/><circle cx="34" cy="8.5" r="2.6"/><circle cx="43" cy="12" r="2.6"/>',
+    // Rook
+    '<path d="M13 35c3-4 3-10 3-13L9 17V7h7v6h5V7h6v6h5V7h7v10l-7 5c0 3 0 9 3 13Z"/><path d="M10 17h28M16 22h16m-18 9h20" class="inlay"/><path d="M20 25v3" stroke-width="3" class="shine"/>',
+    // Bishop
+    '<circle cx="24" cy="6" r="3"/><path d="M24 9C19 13 10 18 13 26q1 3 6 5l-5 4h20l-5-4q5-2 6-5c3-8-6-13-11-17Z"/><path d="m30 14-8 9" class="inlay" stroke-width="3"/><path d="M16 28q8-3 16 0m-14 3q6-2 12 0" class="inlay"/><path d="M18 22q.6-3 4-5" class="shine"/>',
+    // Knight
+    '<path d="M15 37q0-6 7-11 4-3 4-7-2 4-8 5l-4 5q-2 2-5 0l-3-3q-1-1 0-3l8-11 4-2 1-6 5 4V4l6 5Q42 14 40 37Z"/><path d="M28 12q10 7 8 21M9 26l2 .4" class="inlay"/><path d="M22 32q8-5 8-11" class="shine"/><path d="m15 17 4-3q.4 5-4 3" stroke-width="1" class="eye"/><circle cx="10" cy="22.7" r="1.1" class="ink"/>',
+    // Pawn
+    '<path d="M12 38c0-6 6.7-9 7.4-15H17q-3-2 .2-4h2.1a7.5 7.5 0 1 1 9.4 0h2.1q3.2 2 .2 4h-2.4c.7 6 7.4 9 7.4 15Z"/><path d="M18 22h12" class="inlay"/><path d="M20.5 13q0-3 3-4M20 32l2-4" class="shine"/>'
+  ];
+  const templates = new Map();
+  window.academyPiece = (ix, minimal=false, classic=false) => {
+    if (minimal || classic) return heritagePiece(ix,minimal);
+    if (!templates.has(ix)) {
+      const black=ix>=6, type=ix%6, ink=black?"#f7ede1":"#17151d";
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox","0 0 48 48");
+      svg.setAttribute("aria-hidden","true");
+      const plinth = type===5
+        ? '<path d="M12 36q12-3 24 0l2 4q2 4-2 4H12q-4 0-2-4Z"/><path d="M13 39q11-2 22 0" class="inlay"/>'
+        : '<path d="M12 34q12-3 24 0l1 4q4 1 4 5l-1 1H8l-1-1q0-4 4-5Z"/><path d="M11 38q13-2.6 26 0" class="inlay"/>';
+      const art=(shapes[type]+plinth)
+        .replaceAll('class="inlay"', 'fill="none" stroke="'+ink+'"')
+        .replaceAll('class="ink"', 'stroke="none" fill="'+ink+'"')
+        .replaceAll('class="shine"', 'stroke="'+(black?"#686475":"#d8d2cb")+'" fill="none"')
+        .replaceAll('class="eye"', 'stroke="'+ink+'" fill="'+(black?"#d6b2ff":"#512b7b")+'"');
+      svg.innerHTML='<g stroke="#14131a" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" fill="'+(black?"#24222b":"#fffdf7")+'">'+art+'</g>';
+      templates.set(ix,svg);
+    }
+    return templates.get(ix).cloneNode(true);
+  };
+})();

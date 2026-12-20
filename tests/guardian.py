@@ -12,13 +12,11 @@ with sync_playwright() as p:
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function('navigator.serviceWorker.controller!==null')
  keys=a.evaluate("caches.keys()")
- assert any(k.endswith(':79') for k in keys),keys
+ assert any(k.endswith(':80') for k in keys),keys
  a.context.set_offline(True)
  a.reload()
- a.evaluate("page('paths')")
- a.click("#campaign78")
- expect(a.locator('.kingdom-card')).to_have_count(7)
- a.click('.guardian button')
+ a.evaluate("page('progress')")
+ a.click("#weeklyFive80")
  expect(a.locator("#campaignClock")).to_be_visible()
  for j in range(5):
   key=a.inner_text("#level").split()[1]
@@ -29,7 +27,7 @@ with sync_playwright() as p:
    if len(move)>4:a.click('#promote button:has-text("='+move[4].upper()+'")')
   a.click("#continue")
  a.evaluate("page('progress')")
- expect(a.locator("#metrics")).to_contain_text('Defeat the weekly guardian · 5/5')
+ expect(a.locator("#metrics")).to_contain_text('Complete the weekly five · 5/5')
  a.click('button:text-is("Claim 100 XP")')
  xp=a.evaluate("academyScore().xp")
  a.reload()
@@ -49,4 +47,4 @@ with sync_playwright() as p:
  a.evaluate("page('progress')")
  a.click('button:text-is("Claim 15 XP")')
  expect(a.locator('#metrics')).to_contain_text('Daily trio claimed')
- print('PASS offline reload, all five guardian positions, persistent weekly reward',xp)
+ print('PASS offline reload, all five weekly positions, persistent weekly reward',xp)

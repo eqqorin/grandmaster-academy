@@ -267,10 +267,6 @@
     locked = false;
     quiz();
   };
-  document.querySelectorAll("nav button").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (b.dataset.page === "coach") render();
-    }),
-  );
+  window.addEventListener("visit",({detail})=>{if(detail==="coach")render()});
   render();
 })();

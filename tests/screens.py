@@ -25,9 +25,8 @@ with sync_playwright() as p:
      expect(a.locator('#leaders li button')).to_have_count(11)
      expect(a.locator('#leaders li button').nth(1)).to_contain_text('You')
  print('errors',errors,flush=True)
- a.evaluate("page('paths')")
- a.click('#campaign78')
- a.click('.guardian button')
+ a.evaluate("page('progress')")
+ a.click("#weeklyFive80")
  expect(a.locator('#battleBanner')).to_be_visible()
  assert not errors
  print('PASS')
