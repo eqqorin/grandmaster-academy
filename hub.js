@@ -9,11 +9,11 @@ import {
   read,
   progress,
   events,
-} from "./ui68.js?v=74";
-import { banner, exhibition, stopExhibition } from "./match.js?v=74";
-import { openRescue, practice, stopPractice } from "./practice.js?v=74";
-import { historyData, pieceNames } from "./profile68.js?v=74";
-import { lessons, leaveLessons } from "./lessons68.js?v=74";
+} from "./ui68.js?v=75";
+import { banner, exhibition, stopExhibition } from "./match.js?v=75";
+import { openRescue, practice, stopPractice } from "./practice.js?v=75";
+import { historyData, pieceNames } from "./profile68.js?v=75";
+import { lessons, leaveLessons } from "./lessons68.js?v=75";
 import { drills } from "./training.js?v=67";
 let ticket = 0,
   view = "home",
@@ -175,7 +175,6 @@ function season(r, s) {
       "gold68",
     );
   nav(box, "Play online", "online", true);
-  nav(box, "Full standings", "hall");
   const top = panel(r);
   add(top, "h3", "Championship standings");
   if (!s.leaders.length) add(top, "p", "No scoring games yet this month.");

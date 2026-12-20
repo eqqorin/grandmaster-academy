@@ -33,16 +33,20 @@ with sync_playwright() as p:
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
  pages=a.locator('#navChoice optgroup option').evaluate_all('items=>items.map(item=>item.value)')
- assert len(pages)==len(set(pages))==46
+ assert len(pages)==len(set(pages))==45
+ assert 'hall' not in pages and not a.locator('#hall,[data-page=hall]').count()
  for target in pages:
   a.click('[data-destination=more]')
   a.click('#nav [data-page="'+target+'"]')
   expect(a.locator('#'+target)).to_be_visible()
   expect(a.locator('#tools62')).to_be_hidden()
   a.click('[data-destination=home]')
- for target in ['online','tactics','paths','sprint','rush','gameReview','lab']:
+ for target in ['online','tactics','paths','sprint','rush','gameReview','arena']:
   a.click(':is(#dashboard62,#home) [data-go="'+target+'"]')
   expect(a.locator('#'+target)).to_be_visible()
   a.click('[data-destination=home]')
  assert not errors,errors
+ a.click('#dashboard62 [data-go=tactics]')
+ a.click('#tactics [data-go=lab]')
+ expect(a.locator('#lab')).to_be_visible()
  print("PASS every drawer link and home shortcut")

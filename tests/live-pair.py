@@ -14,7 +14,7 @@ def route(who):
     def handle(r):
         if 'academy-public' not in r.request.url:return r.abort()
         data=r.request.post_data_json
-        if data.get('op') not in ['lobby','move','read']:return r.abort()
+        if data.get('op') not in ['lobby','move','read','rematch','offer','accept','resign','cancel']:return r.abort()
         reply=command(who,**data)
         if data['op']=='move':writes.append((data,reply))
         r.fulfill(json=reply,status=400 if 'error' in reply else 200,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
@@ -70,6 +70,15 @@ try:
             expect(a.locator('#liveMoves')).to_have_text('1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7#')
             expect(a.locator('#gameStatus')).to_contain_text('Checkmate')
             expect(a.locator('#liveBoard .mateCrown')).to_have_count(1)
+            expect(a.locator('#mateResult')).to_contain_text('Checkmate')
+            expect(a.locator('#mateHeading')).to_have_text('You won!' if a==w else 'You lost')
+            expect(a.locator('#learnPanel')).to_be_hidden()
+        black.click('#mateResult button:text-is("Review game")')
+        assert black.input_value('#trainingSide')=='b'
+        assert 'Qxf7#' in black.input_value('#reviewPGN')
+        expect(black.locator('#reviewStatus')).to_contain_text('Review complete',timeout=45000)
+        w.click('#mateResult button:text-is("Play again")')
+        expect(w.locator('#gameStatus')).to_contain_text('Waiting for rematch')
         assert not errors,errors
         print('PASS two players, premove, stale replay rejection, missed update recovery, seven commits, checkmate and synchronized notation')
         b.close()

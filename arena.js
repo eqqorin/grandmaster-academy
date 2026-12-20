@@ -1,3 +1,5 @@
+import { liveInput } from "./live-input.js?v=75";
+import { ideaFor } from "./move-coach.js?v=75";
 import {premoves} from "./premove.js?v=74";
 function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
@@ -283,10 +285,72 @@ try {
     }
   }
   el("elo").onchange = () => compare();
+  const coach = el("learnPanel"), hint = el("learnIdea");
+  // Keep coaching next to the position on a laptop, directly below it on a phone.
+  const wide = matchMedia("(min-width: 801px)");
+  function arrangePractice() {
+    const setup = document.querySelector(".arenaSetup");
+    if (wide.matches) {
+      el("arenaTools").prepend(coach);
+      el("arenaTools").querySelector("h2").after(setup);
+    } else {
+      el("astatus").before(setup);
+      el("apromo").after(coach);
+    }
+  }
+  wide.addEventListener("change", arrangePractice);
+  arrangePractice();
+  let prompt, coachedFen = "", revealed = false;
+  function drawCoach(outcome) {
+    coach.hidden = !!outcome || sim() || !!pending.length || !!window.inMatch;
+    const fen = g.fen();
+    if (coachedFen !== fen || coach.hidden || !coach.open) {
+      coachedFen = fen;
+      prompt = null;
+      revealed = false;
+    }
+    if (coach.hidden || !coach.open) return;
+    hint.hidden = bot();
+    if (bot()) {
+      el("learnTip").textContent = "What did your last move leave undefended?";
+      return;
+    }
+    prompt ??= ideaFor(g);
+    if (!prompt) return;
+    hint.textContent = revealed ? "Hide idea" : "Show idea";
+    hint.setAttribute("aria-pressed", String(revealed));
+    el("learnTip").textContent = revealed ? prompt.answer : prompt.question;
+    if (revealed && !sel) {
+      for (const sq of [prompt.move.from, prompt.move.to])
+        el("aboard").querySelector('[data-square="' + sq + '"]').classList.add("coachSquare");
+    }
+  }
+  hint.onclick = () => {
+    if (!prompt || window.inMatch || bot()) return;
+    revealed = !revealed;
+    sel = "";
+    draw();
+  };
+  coach.ontoggle = () => {
+    if (!coach.open) revealed = false;
+    el("aboard").querySelectorAll(".coachSquare").forEach(b => b.classList.remove("coachSquare"));
+    drawCoach(window.academyOutcome(g));
+  };
+  el("learnPlay").onclick = () => {
+    if (window.inMatch) return;
+    coach.open = true;
+    // Keep a game in progress, including custom study positions.
+    if (g.isGameOver() || (!g.history().length && el("amode").value === "free" && el("apos").value === "start")) {
+      el("apos").value = "start";
+      el("amode").value = "basic";
+      reset();
+    }
+  };
+  let announced = false;
   function draw() {
     el("simulation").hidden = !sim();
     el("startSim").hidden = sim();
-    el("strength").parentElement.hidden = sim();
+    el("strength").parentElement.hidden = el("amode").value !== "engine";
     el("analyze").hidden =
       el("engineinfo").hidden =
       el("enginebar").hidden =
@@ -294,6 +358,8 @@ try {
     const last = g.history({ verbose: true }).at(-1);
     let targets = sel ? g.moves({ square: sel, verbose: true }) : [];
     el("aboard").replaceChildren();
+    el("aboard").dataset.orientation = String(flip);
+    const ownSide = el("amode").value === "free" ? g.turn() : el("aside").value;
     for (let i = 0; i < 64; i++) {
       let j = flip ? 63 - i : i,
         s = "abcdefgh"[j % 8] + (8 - Math.floor(j / 8)),
@@ -322,27 +388,51 @@ try {
         [suggestion.from, suggestion.to].includes(s)
       )
         b.style.boxShadow = "inset 0 0 0 4px #18a99e";
-      b.onclick = () => tap(s);
+      b.onclick = (e) => {
+        if (!window.PointerEvent || (!e.pointerType && !e.detail &&
+            !e.sourceCapabilities?.firesTouchEvents)) tap(s);
+      };
+      if (p?.color === ownSide) b.dataset.own = "";
       b.dataset.square = s;
       b.setAttribute("aria-label", squareLabel(s, p));
       el("aboard").append(b);
     }
-    pre.waiting(bot() && !g.isGameOver());
-    if(g.isCheckmate())window.academyMate(g,el("aboard"),el("amode").value==="free"?null:el("aside").value,
-     reset,()=>{el("apos").value="start";el("amode").value="free";reset();el("amode").focus()},
-     ()=>{el("reviewPGN").value=g.pgn();page("gameReview")},true);
-    el("astatus").textContent = g.isCheckmate()
-      ? (g.turn() === "w" ? "Black" : "White") + " wins by checkmate"
-      : g.isDraw()
-        ? "Draw"
-        : (g.turn() === "w" ? "White" : "Black") +
-          " to move" +
-          (g.isCheck() ? " · Check" : "") +
-          (bot() ? " · Computer" : "");
+    const outcome = window.academyOutcome(g);
+    pre.waiting(bot() && !outcome);
+    const user = el("aside").value;
+    if (outcome) {
+      g.setHeader("Result", outcome.result);
+      window.academyResult({
+        position: g, board: el("aboard"), ...outcome,
+        side: el("amode").value === "free" ? null : user,
+        announce: !announced, replay: reset,
+        alternate: ["New game", () => {
+          el("apos").value = "start";
+          el("amode").value = "free";
+          reset();
+          el("amode").focus();
+        }],
+        review: last ? () => window.academyReview(g.pgn(), user) : null,
+      });
+    }
+    announced = !!outcome;
+    el("astatus").textContent = outcome
+      ? outcome.reason === "Checkmate"
+        ? (g.turn() === "w" ? "Black" : "White") + " wins by checkmate"
+        : "Draw · " + outcome.reason
+      : (g.turn() === "w" ? "White" : "Black") +
+        " to move" + (g.isCheck() ? " · Check" : "") +
+        (bot() ? " · Computer" : "");
+    drawCoach(outcome);
+    el("analyze").disabled = !!outcome || bot();
+    el("startSim").disabled = !!outcome;
+    el("arenaMoves").hidden = !last;
+    el("aundo").disabled = !last;
     el("ahistory").textContent = g
       .history()
       .map((m, i) => (i % 2 === 0 ? Math.floor(i / 2) + 1 + ". " : "") + m)
       .join(" ");
+    el("ahistory").scrollTop = el("ahistory").scrollHeight;
     el("apromo").replaceChildren();
     for (let m of pending) {
       let b = document.createElement("button");
@@ -392,8 +482,34 @@ try {
     draw();
     el("engineinfo").textContent = "Play this position against Stockfish.";
   };
+  // Don't replace the held tile until release. A bot reply, reset or flip
+  // redraws this board and invalidates any gesture made on the old position.
+  liveInput(el("aboard"), {
+    press(square) {
+      if (pending.length || g.isGameOver() || window.inMatch) return null;
+      const tile = el("aboard").querySelector('[data-square="' + square + '"]');
+      return { square, tile, own: tile.hasAttribute("data-own") };
+    },
+    release(start, end) {
+      if (!start.tile.isConnected || window.inMatch) return;
+      if (start.own && start.square !== end) {
+        if (g.get(end)?.color === g.get(start.square)?.color) return;
+        if (bot()) {
+          pre.clear();
+          tap(start.square);
+        } else sel = start.square;
+      }
+      tap(end);
+    },
+    cancel() {
+      if (sel && !pending.length) {
+        sel = "";
+        draw();
+      }
+    },
+  });
   function tap(s) {
-    if (g.isGameOver() || pending.length) return;
+    if (window.inMatch || g.isGameOver() || pending.length) return;
     if(bot())return pre.tap(g,el("aside").value,s,g.history().length+1);
     if (g.get(s)?.color === g.turn()) {
       sel = s;
@@ -406,6 +522,10 @@ try {
       pending = m;
       draw();
     } else if (m.length) play(m[0]);
+    else {
+      sel = "";
+      draw();
+    }
   }
   function schedule() {
     clearComparison();
@@ -450,6 +570,7 @@ try {
     }, 350);
   }
   function reset() {
+    revealed = false;
     pre.clear();
     stopEngine();
     clearTimeout(timer);
@@ -488,6 +609,7 @@ try {
     stopEngine();
     clearTimeout(timer);
     g.undo();
+    g.setHeader("Result", "*");
     if (bot() && g.history().length) g.undo();
     sel = "";
     pending = [];
@@ -496,7 +618,7 @@ try {
   };
   el("analyze").onclick = () => {
     if (bot() || g.isGameOver()) {
-      el("engineinfo").textContent = "Analyze a position in free play.";
+      el("engineinfo").textContent = "Analyze a position on your turn before the game ends.";
       return;
     }
     engineSearch(g.fen(), false);
@@ -510,6 +632,7 @@ try {
       stopEngine();
       clearTimeout(timer);
       g = n;
+      announced = false;
       el("amode").value = "free";
       sel = "";
       pending = [];

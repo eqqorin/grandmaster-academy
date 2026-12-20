@@ -58,6 +58,7 @@ with sync_playwright() as p:
     a.locator("#responses button").last.click()
     assert "Suggested counter" in a.inner_text("#simStatus")
     a.select_option("#aside", "w")
+    a.click("#arenaImport summary")
     a.fill("#pgnbox", "1. f3 e5 2. g4")
     a.click("#pgnin")
     a.select_option("#amode", "sim")
@@ -65,7 +66,7 @@ with sync_playwright() as p:
     assert "Qh4#" in a.inner_text("#responses")
     a.locator("#responses button").last.click()
     assert "checkmate" in a.inner_text("#astatus")
-    a.click("#mateResult button:text-is('Rematch')")
+    a.click("#mateResult button:text-is('Play again')")
     assert not a.inner_text("#responses")
     assert not errors, errors
     print("Simulator passed")

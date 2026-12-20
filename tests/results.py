@@ -17,14 +17,15 @@ with sync_playwright() as p:
             r.abort()
     a.route("https://*.supabase.co/**",route)
     a.goto('http://127.0.0.1:8105/')
-    for action in ['View board','Rematch','New game','Game review']:
+    for action in ['View board','Play again','New game','Review game']:
         a.evaluate("page('arena')")
+        if not a.is_visible('#pgnbox'):a.click('#arenaImport summary')
         a.fill('#pgnbox','1. f3 e5 2. g4 Qh4#')
         a.click('#pgnin')
         expect(a.locator('#mateResult')).to_contain_text('Black wins')
         expect(a.locator('#aboard [data-square=e8] .mateCrown')).to_be_visible()
         a.click('#mateResult button:text-is("'+action+'")')
-        if action=='Game review':
+        if action=='Review game':
             expect(a.locator('#gameReview')).to_be_visible()
             assert 'Qh4#' in a.input_value('#reviewPGN')
         elif action=='View board':

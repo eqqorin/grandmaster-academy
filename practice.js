@@ -16,7 +16,7 @@ import {
   sideName,
   progress,
   savePGN,
-} from "./ui68.js?v=74";
+} from "./ui68.js?v=75";
 import {
   ghostMove,
   historyData,
@@ -24,7 +24,7 @@ import {
   validatePosition,
   positions,
   remember,
-} from "./profile68.js?v=74";
+} from "./profile68.js?v=75";
 const stages = [
   ["The Squire", 0, 2, 0.82],
   ["The Outrider", 1, 3, 0.6],
@@ -238,7 +238,9 @@ function start(id, options) {
     playerMoves = 0,
     flipped = side === "b";
   const current = () => version === ticket && !window.inMatch;
-  function draw() {
+  const review = () => window.academyReview(g.pgn(), side);
+  let outcome;
+  function draw(announce = false) {
     const mine = side === g.turn();
     ui.turn.textContent = finished
       ? "Finished"
@@ -246,6 +248,13 @@ function start(id, options) {
         ? "Your move · " + sideName(side) + (g.isCheck() ? " in check" : "")
         : title + " to move";
     paint(ui, g, flipped, mine && !finished ? (m) => play(m) : null);
+    if (outcome) window.academyResult({
+      position: g, board: ui.board, side, ...outcome, announce,
+      replay: () => start(id, options), review,
+      alternate: wonStage() && stage + 1 < stages.length
+        ? ["Next opponent", () => start(id, { stage: stage + 1 })]
+        : ["Back", () => practice(id)],
+    });
     line.textContent = g.history().join(" ");
     line.scrollTop = line.scrollHeight;
     if (fen && !finished)
@@ -254,11 +263,14 @@ function start(id, options) {
         playerMoves +
         "/6. A move counts after the engine replies.";
   }
+  function wonStage() {
+    return stage !== undefined && outcome?.reason === "Checkmate" && g.turn() !== side;
+  }
   function end(text, won = false) {
     finished = true;
     message.textContent = text;
     status.textContent = "Unrated · No change to Elo";
-    draw();
+    outcome = window.academyOutcome(g);
     if (won && stage !== undefined && stage >= read("campaign", 0)) {
       if (!store("campaign", stage + 1))
         status.textContent =
@@ -280,21 +292,12 @@ function start(id, options) {
         "Black",
         side === "b" ? "Player" : title,
         "Result",
-        g.isCheckmate()
-          ? g.turn() === "w"
-            ? "0-1"
-            : "1-0"
-          : g.isDraw()
-            ? "1/2-1/2"
-            : "*",
+        outcome?.result || "*",
       );
-      button(controlsBox, "Game review", () => {
-        el("reviewPGN").value = g.pgn();
-        el("trainingSide").value = side;
-        page("gameReview");
-      });
+      button(controlsBox, "Review game", review);
       savePGN(controlsBox, g, "Academy-practice");
     }
+    draw(true);
   }
   function play(m) {
     if (!current() || finished) return;

@@ -30,10 +30,9 @@ with sync_playwright() as p:
  expect(a.locator('#realmContent')).to_contain_text('No profile found',timeout=16000)
  print("PASS territories, guest privacy and profile search",flush=True)
  a.click('.royal-bottom [data-destination=more]')
- a.click('#nav [data-page=hall]')
- expect(a.locator("#hallStatus")).not_to_have_text("Loading rankings…",timeout=17000)
- assert 'unavailable' not in a.inner_text('#hallStatus')
- print(a.inner_text('#hallStatus'))
+ assert not a.locator('#nav [data-page=hall],#hall').count()
+ a.click('#nav [data-page=championship]')
+ expect(a.locator('#championship')).to_contain_text('Championship standings',timeout=17000)
  a.click('.royal-bottom [data-destination=online]')
  expect(a.locator('#netState')).to_contain_text('Ready')
  if os.getenv('STAGE'):
@@ -51,4 +50,4 @@ with sync_playwright() as p:
  a.click('#reviewStart')
  expect(a.locator('#reviewStatus')).to_contain_text('Review complete',timeout=45000)
  assert not errors,errors
- print('PASS live counts, Hall, lobby, Google button and Stockfish review')
+ print('PASS live counts, championships, lobby, Google button and Stockfish review')
