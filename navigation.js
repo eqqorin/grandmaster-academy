@@ -300,9 +300,9 @@
     return node;
   };
   const iconPaths = {
-    play: "M5 3l15 9-15 9z",
-    puzzle: "M3 5h6a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6z",
-    learn: "M2 8l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 8v8",
+    play: "M5 21h14l-1-3H6l4-4 2-5-5 4-3-3 5-6V2l4 2q6 2 5 14M10 7h.1",
+    puzzle: "M12 2 21 12 12 22 3 12zM12 8l3 4-3 4-3-4z",
+    learn: "M12 6q-5-3-10-2v14q5-1 10 2 5-3 10-2V4q-5-1-10 2v14",
     year: "M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 7h8m-8 4h4",
     train: "M3 8v8M6 5v14m12-14v14m3-11v8M6 12h12",
     watch: "M3 5h18v13H3zM10 9l5 3-5 3zm-2 12h8",
@@ -327,6 +327,7 @@
       b.dataset.icon = icon;
     }
     b.append(element("span", "", label));
+    if (icon) { b.title=label; b.setAttribute("aria-label",label); }
     b.onclick = action;
     return b;
   }
@@ -344,7 +345,7 @@
     ["Puzzles", "puzzle", "tactics"],
     ["Learn", "learn", "paths"],
     ["Watch", "watch", "streams"],
-    ["Year in Chess", "year", "year"],
+    ["My year", "year", "year"],
   ];
   for (const [label, icon, id] of routes) {
     const btn = railButton(label, icon, () => page(id));
@@ -382,7 +383,7 @@
     item.setAttribute("aria-label", label);
     utilities.append(item);
   }
-  brandButton.after(rail, actions, utilities);
+  brandButton.after(rail, utilities, actions);
   const bell = document.getElementById("activityBell");
   const layout = matchMedia("(min-width:721px)");
   const placeBell = () => {

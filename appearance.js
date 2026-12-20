@@ -2,6 +2,7 @@
   const E = (id) => document.getElementById(id),
     key = "gm-appearance",
     themes = {
+      amethyst: ["#ede5d9", "#927fa4"],
       obsidian: ["#d5c8df","#393044"],
       imperial: ["#f3db9e","#80603a"],
       aurora: ["#dcf6ed", "#37706b"],
@@ -12,10 +13,10 @@
       royal: ["#e9ddf4", "#48215f"],
     },
     defaults = {
-      theme: "forest",
+      theme: "amethyst",
       piece: "vector",
-      light: "#eeeed2",
-      dark: "#769656",
+      light: "#ede5d9",
+      dark: "#927fa4",
       coords: "on",
       palette: "standard",
     };

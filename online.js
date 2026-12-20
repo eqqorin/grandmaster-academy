@@ -1,8 +1,9 @@
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=79";
 import { liveInput } from "./live-input.js?v=75";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
-import {shareCard} from "./training.js?v=67";
+import {shareCard} from "./training.js?v=79";
 import {setupContact} from "./contact.js?v=65";
-import {setupClocks,formatClock} from "./clocks.js?v=69";
+import {setupClocks,formatClock} from "./clocks.js?v=79";
 import {premoves} from "./premove.js?v=74";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
@@ -17,7 +18,17 @@ let seat = null, signalWait = null;
 const matchOps = new Set(["lobby", "queue", "friend", "join", "read", "move",
   "rematch", "cancel", "resign", "offer", "accept", "decline"]);
 const el = (id) => document.getElementById(id);
-const status = (text) => (el("netState").textContent = text);
+function status(text) {
+  el("netState").textContent = text;
+  el("netState").classList.toggle("ready79", text === "Ready to play.");
+  el("reconnect").hidden = !el("lobby").hidden && (text === "Ready to play." || text === "Connecting…");
+}
+function displayCounts() {
+  const counts = el("communityCounts"), value = el("royalOnline").textContent;
+  counts.hidden = value === "—";
+  counts.textContent = value+" online";
+  counts.title = el("royalMatches").textContent+" live games · "+el("royalGames").textContent+" completed";
+}
 const sideName = (s) => (s === "w" ? "White" : "Black");
 const piece = {
   p: "pawn",
@@ -285,6 +296,7 @@ async function run(op, args = {}) {
   const seq = epoch,
     start = performance.now();
   let retry = false;
+  if (op === "lobby") clocks.disconnect();
   if (op !== "read" && op !== "move") status("Connecting…");
   try {
     const network = request(op,args,pendingRead?.controller);
@@ -317,6 +329,7 @@ async function run(op, args = {}) {
     cancelPickup();
     pre.clear();
     retry = true;
+    if (!el("lobby").hidden && (err.message === "Failed to fetch" || err.name === "AbortError")) clocks.disconnect();
     status(
       err.message === "Failed to fetch" || err.name === "AbortError"
         ? "Connection interrupted. Reconnect to check the position."
@@ -395,20 +408,8 @@ function showLobby(data) {
   window.inMatch = false;
   el("match").hidden = true;
   el("lobby").hidden = false;
-  const { name, rating, stats } = data;
-  el("identity").textContent =
-    (name
-      ? name + " · " + rating + " overall Elo"
-      : signedIn()
-        ? "Choose your player name"
-        : "Guest · Unrated") +
-    " · " +
-    stats.wins +
-    " wins · " +
-    stats.draws +
-    " draws · " +
-    (stats.games - stats.wins - stats.draws) +
-    " losses";
+  const { name } = data;
+  showPlayer(data,signedIn());
   el("setHandle").hidden = el("nameOptions78").hidden = !signedIn();
   el("nameOptions78").open = signedIn() && !name;
   el("handle").value = name || "";
@@ -416,58 +417,9 @@ function showLobby(data) {
   el("loginOnline").hidden = signedIn();
   clocks.lobby(data,signedIn());
   el("period").value = data.period || "all";
-  let community=document.getElementById("communityCounts");
-  if(!community){
-    community=document.createElement("p");
-    community.id="communityCounts";
-    community.setAttribute("aria-live","polite");
-    el("leaders").before(community);
-  }
-  community.textContent=el("royalOnline").textContent==="—"?el("royalCountStatus").textContent:el("royalOnline").textContent+" online · "+el("royalMatches").textContent+" live games · "+el("royalGames").textContent+" completed";
-  el("leaders").replaceChildren();
-  const labels=[];
-  window.academyFlags?.(data.leaders.map(r=>r.handle)).then(flags=>{
-    for(const [li,name] of labels)if(flags[name]) li.prepend(window.academyFlag(flags[name]));
-  });
-  for (const row of data.leaders) {
-    const li = document.createElement("li");
-    button(li, row.handle + (row.mine || row.handle === name ? " · You" : ""), () => seePlayer(row.handle));
-    li.append(
-      " · " +
-      row.rating +
-      " Elo · " +
-      row.points +
-      " pts / " +
-      row.played);
-    const rank = el("leaders").children.length + 1;
-    if (rank <= 10) {
-      const title = document.createElement("strong");
-      title.textContent = " · " + (["♛ The Immortal", "♜ Grand Elite", "♞ Royal Master"][rank - 1] || "✦ Ascendant");
-      title.style.color = ["#d4a84f", "#aab9ce", "#c58b62"][rank - 1] || "#a78bfa";
-      title.style.textShadow = "none";
-      li.append(title);
-    }
-    labels.push([li,row.handle]);
-    el("leaders").append(li);
-  }
-  if (!data.leaders.length)
-    el("leaders").textContent = "No rated results in this period.";
-  el("gamesList").replaceChildren();
-  for (const item of data.history) {
-    button(
-      el("gamesList"),
-      new Date(item.stamp).toLocaleDateString() +
-        " · " +
-        (item.white ? "White" : "Black") +
-        " · " +
-        item.result +
-        " · " +
-        item.reason,
-      () => run("read", { id: item.id }),
-    );
-  }
-  if (!data.history.length)
-    el("gamesList").textContent = "Your completed games will appear here.";
+  displayCounts();
+  showLeaders(data, seePlayer);
+  showHistory(data.history, id => run("read",{id}));
   status(
     el("roomCode").value
       ? "Invitation ready. Select Join game to accept."
@@ -552,6 +504,7 @@ function showGame(next, latency) {
   if (!window.inMatch && live() && game.seconds<86400) window.dispatchEvent(new Event("liveStart"));
   if (live()) {
     el("roomCode").value = "";
+    el("join79").open = false;
     el("invitationForm").classList.remove("incoming");
   }
   window.inMatch = !!live() && game.seconds<86400;
@@ -902,10 +855,12 @@ el("saveHandle").onclick = async () => {
  finally{el("saveHandle").disabled=false;}
 };
 el("period").onchange = () => run("leaders", { period: el("period").value });
+el("roomCode").onkeydown = e => { if (e.key === "Enter") el("join").click(); };
 el("join").onclick = () => {
   const id = idFrom(el("roomCode").value);
   if (!code.test(id)) {
     status("Paste a valid invitation.");
+    el("roomCode").focus();
     return;
   }
   run("join", { id });
@@ -975,6 +930,7 @@ document.addEventListener("visibilitychange", () => {
 });
 function invitation() {
   if (location.hash.startsWith("#play=") && code.test(idFrom(location.hash))) {
+    el("join79").open = true;
     el("roomCode").value = idFrom(location.hash);
     el("invitationForm").classList.add("incoming");
     history.replaceState(null, "", location.pathname + location.search);
@@ -998,11 +954,11 @@ async function royalCounts(){
  if(!Object.keys(counters).every(k=>Number.isSafeInteger(d[k])&&d[k]>=0))throw Error();
  for(const [key,id] of Object.entries(counters))el(id).textContent=d[key].toLocaleString();
  el("royalCountStatus").textContent="Active in the last 90 seconds · Updated "+new Date().toLocaleTimeString();
- if(el("communityCounts"))el("communityCounts").textContent=d.online+" online · "+d.active+" live games · "+d.completed+" completed";
+ displayCounts();
  }catch{
  for(const id of Object.values(counters))el(id).textContent="—";
  el("royalCountStatus").textContent="Live counts unavailable. Retrying automatically.";
- if(el("communityCounts"))el("communityCounts").textContent="Live counts unavailable.";
+ displayCounts();
  }finally{checking=false;}
 }
 royalCounts();setInterval(royalCounts,45000);

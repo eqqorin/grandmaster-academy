@@ -1,9 +1,9 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
-import { request } from "./online.js?v=78";
+import { request } from "./online.js?v=79";
 import { startScanner } from "./scan.js?v=66";
 import { mountClock } from "./desk.js?v=66";
-import { drills, record, complete, initTraining } from "./training.js?v=67";
+import { nextDrills, record, complete, initTraining } from "./training.js?v=79";
 const el = (id) => document.getElementById(id);
 const info = el("insight66"),
   bridge = el("bridge66"),
@@ -48,6 +48,7 @@ let active = "",
   ink = "K",
   queue = [],
   quiz = 0,
+  assisted = false, recallMessage = "",
   solved = false,
   opened = 0;
 let tree = { next: [] },
@@ -171,7 +172,7 @@ function visit(id) {
     return;
   el(id).append(work);
   if (id === "retryGames") {
-    queue = drills();
+    queue = nextDrills();
     quiz = 0;
     return loadQuiz();
   }
@@ -180,6 +181,8 @@ function visit(id) {
   render();
 }
 function loadQuiz() {
+  assisted = false;
+  recallMessage = "";
   solved = false;
   if (!queue.length) {
     work.hidden = true;
@@ -281,11 +284,15 @@ function play(m) {
     ) {
       selection = "";
       draw();
-      message(m.san + " is legal. Try the engine’s preferred move.");
+      assisted = true;
+      const test=new Chess(game.fen());
+      test.move(m.lan);
+      const mate = test.moves().find(move=>move.endsWith("#"));
+      message(m.san+(mate ? " allows "+mate+". Can you stop the mate?" : " is legal. Try the engine’s preferred move."));
       return;
     }
     solved = true;
-    complete(card);
+    recallMessage=complete(card,assisted);
   }
   if (game.history().length >= 400) {
     message("Start a new analysis after 400 half-moves.");
@@ -300,6 +307,62 @@ function play(m) {
   cursor = child;
   render();
   if (active === "retryGames") message("Correct · " + m.san);
+}
+// Rebuild each branch from its source position. Never compare a reviewed
+// reply against the wrong first move, or infer moves beyond the recorded line.
+function compareLines(c, answer) {
+  const position = new Chess(c.fen);
+  const played = position.move(c.san);
+  const threat = position.moves().find(move=>move.endsWith("#"));
+  const actual = Array.isArray(c.playedLine) ? c.playedLine : [c.san,c.reply].filter(Boolean);
+  const best = Array.isArray(c.line) && c.line.length ? c.line : (c.pv || c.best).split(" ");
+  const alt = answer!==c.best;
+  const better = new Chess(c.fen);
+  const m = better.move(answer);
+  const pieces={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
+  let insight;
+  if (better.isCheckmate()) insight=answer+" ends the game. The king has no legal escape.";
+  else if (threat && !better.moves().some(s=>s.endsWith("#")))
+    insight=played.san+" allows "+threat+". "+answer+" prevents mate on the next move.";
+  else if (m.promotion) insight=answer+" promotes the pawn to a "+pieces[m.promotion]+".";
+  else if (c.theme==="Knight fork") {
+    const targets=better.board().flat().filter(p=>p && p.color!==m.color &&
+      ["k","q","r"].includes(p.type) && better.attackers(p.square,m.color).includes(m.to));
+    insight="From "+m.to+" the knight attacks "+targets.map(p=>"the "+pieces[p.type]+" on "+p.square).join(" and ")+".";
+  } else if (m.captured) insight=answer+" takes the "+pieces[m.captured]+(better.isCheck()?" with check.":".");
+  else if (better.isCheck()) insight=answer+" gives check. Your opponent has to answer it before carrying out their plan.";
+  else if (position.isAttacked(played.to,position.turn()) && !position.isAttacked(played.to,played.color))
+    insight=played.san+" left the "+pieces[played.piece]+" on "+played.to+" attacked without a direct defender.";
+  else insight="After "+answer+", compare your opponent’s options with the ones after "+played.san+".";
+  add(info,"p",insight);
+  const comparison=add(info,"div","");
+  comparison.id="compare79";
+  function inspect(fen,move,btn) {
+    game=new Chess(fen);
+    cursor={move:move?.lan,next:[]};
+    draw();
+    el("turn66").textContent=game.isCheckmate()?"Checkmate":game.isDraw()?"Draw":
+      (game.turn()==="w"?"White":"Black")+" to move"+(game.inCheck()?" · Check":"");
+    for(const b of comparison.querySelectorAll("button")) b.setAttribute("aria-pressed",String(b===btn));
+    message(move?move.san+" · "+btn.parentElement.dataset.line:"Before move "+c.fen.split(" ")[5]);
+  }
+  const reset=button(comparison,"Before",()=>inspect(c.fen,null,reset));
+  for (const [title,moves] of [["Your game",actual],[alt?"Your solution":"Stockfish",alt?[answer]:best]]) {
+    const row=add(comparison,"div","");
+    row.dataset.line=title;
+    add(row,"small",title);
+    const line=new Chess(c.fen);
+    for (const san of moves.slice(0,6)) {
+      let move;
+      try {move=line.move(san);} catch {break;}
+      if (!move) break;
+      const fen=line.fen();
+      const btn=button(row,move.san,()=>inspect(fen,move,btn));
+      btn.setAttribute("aria-label",title+" · "+move.san);
+      btn.setAttribute("aria-pressed",String(title!=="Your game" && line.history().length===1));
+    }
+  }
+  add(info,"p",recallMessage).className="return79";
 }
 function render() {
   const rev = ++revision;
@@ -352,22 +415,32 @@ function render() {
       "From your games · " + (quiz + 1) + " of " + queue.length,
     );
     add(info, "h3", c.theme);
-    add(
-      info,
-      "p",
-      solved
-        ? "In the game you played " +
-            c.san +
-            ". Compare the two positions to see what changed."
-        : "You played " + c.san + ". Find a stronger move.",
-    );
-    if (!solved) {
-      button(info, "Hint", () =>
-        message("Consider moving the piece on " + c.bestU.slice(0, 2) + "."),
-      );
-      button(info, "Show move", () =>
-        message("Stockfish suggests " + c.best + "."),
-      );
+    if (solved) {
+      compareLines(c, game.history()[0]);
+      button(info, "Play it out against Stockfish", () => {
+        if (!window.inMatch) window.practiceFen(c.fen);
+      }).className="primary";
+    } else {
+      const prompts = {
+        "Prevent checkmate":"What would your opponent play if you passed? Close the route to your king.",
+        "Missed checkmate":"Look at each check. Can the king escape, block, or capture?",
+        "Knight fork":"Which two targets can your knight attack at once?",
+        "Promotion":"Look at every promotion, including an underpromotion.",
+        "Find the capture":"List your captures. What could your opponent take back?",
+        "Endgame technique":"Check the shortest path for each king. Then count pawn moves.",
+        "Find a forcing check":"Look for a check that improves your next move."
+      };
+      add(info,"p", c.solved ? "Can you find the move again without help?" : "Return to move "+c.fen.split(" ")[5]+". What would you play now?");
+      const hints=add(info,"div","");
+      hints.className="controls";
+      button(hints,"Hint",()=>{
+        assisted=true;
+        message(prompts[c.theme]||"Check for threats before improving your least active piece.");
+      });
+      button(hints,"Show move",()=>{
+        assisted=true;
+        message("Stockfish suggests "+c.best+". Play it to compare both lines.");
+      });
     }
     if (queue.length > 1)
       button(
@@ -378,7 +451,7 @@ function render() {
           loadQuiz();
         },
       );
-    button(info, "Analyze position", () => setTool("analysisBoard", c.fen));
+    button(info, "Analyze position", () => setTool("analysisBoard", solved?game.fen():c.fen));
     return;
   }
   if (active === "explorer") explore(rev);
@@ -666,7 +739,7 @@ el("load66").onclick = () => {
 };
 el("importGame").insertAdjacentHTML(
   "beforeend",
-  '<form class="panel stack66" id="paste66"><label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label><label>Or paste one game<textarea id="text66" required maxlength="32000" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label><small>Up to 240 half-moves. The main line is imported without comments or variations.</small><button class="primary">Open in analysis</button><p id="error66" role="status"></p></form>',
+  '<form class="panel stack66" id="paste66"><label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label><label>Or paste one game<textarea id="text66" required maxlength="32000" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label><small>Up to 240 half-moves. The main line is imported without comments or variations.</small><button class="primary" value="analysis">Open in analysis</button><label>My side for review<select id="importSide79"><option value="w">White</option><option value="b">Black</option></select></label><button value="review">Review and find turning points</button><p id="error66" role="status"></p></form>',
 );
 el("file66").onchange = async (e) => {
   const f = e.target.files[0];
@@ -686,6 +759,12 @@ el("paste66").onsubmit = (e) => {
     const history = g.history({ verbose: true });
     if (!history.length || history.length > 240) throw Error();
     const fen = checked(history[0].before);
+    if (e.submitter?.value==="review") {
+      if (window.inMatch) return;
+      window.academyReview(g.pgn(),el("importSide79").value);
+      record("import");
+      return;
+    }
     setTool("analysisBoard", fen);
     for (const m of history) {
       game.move(m.lan);

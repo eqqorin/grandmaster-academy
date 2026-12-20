@@ -49,11 +49,44 @@ export function drills(limit = 5) {
     )
     .slice(0, limit);
 }
-export function complete(card) {
-  if (!card.solved) {
-    card.solved = Date.now();
-    record("drill");
+// Practice is local to this training profile. Only the first solve counts
+// towards weekly missions. Replaying early cannot advance the recall interval.
+const due = c => Number.isInteger(c.dueDay) && c.dueDay <= day();
+export function recallQueue() {
+  const cards=drills(100);
+  const reviews=cards.filter(due).sort((a,b)=>a.dueDay-b.dueDay || b.loss-a.loss);
+  const fresh=cards.filter(c=>!c.solved && !due(c));
+  return reviews.concat(fresh);
+}
+export function recallStatus() {
+  const cards=data.cards||[], finished=cards.filter(c=>c.repetitions===4).length;
+  const upcoming=cards.filter(c=>Number.isInteger(c.dueDay)).map(c=>c.dueDay);
+  const pending=upcoming.filter(n=>n<=day()).length;
+  if (pending) return pending+" due for recall today";
+  if (upcoming.length) {
+    const delta=Math.min(...upcoming)-day();
+    return "Next recall "+(delta===1?"tomorrow":"in "+delta+" days")+" · Practice now";
   }
+  return finished ? finished+" remembered · Revisit positions" : "";
+}
+export function complete(card, assisted=false) {
+  const first = !card.solved;
+  if (first || due(card)) {
+    const step=assisted ? 0 : Math.min(4,(card.repetitions || 0)+1);
+    card.repetitions=step;
+    card.dueDay=step===4 ? null : day()+[1,1,3,7][step];
+    card.lastHelp=assisted;
+    if (first) {
+      card.solved = Date.now();
+      record("drill");
+    } else record("recall");
+    window.dispatchEvent(new Event("recallChanged"));
+  }
+  if (!persisted) return "Storage unavailable. Keep this tab open to continue.";
+  if (card.repetitions===4) return "You remembered this line on three return visits.";
+  if (!Number.isInteger(card.dueDay)) return "Already practiced.";
+  const days=card.dueDay-day();
+  return days===1 ? "Try this again tomorrow." : "Try this again in "+days+" days.";
 }
 export function accuracy(rows) {
   return Math.round(
@@ -107,6 +140,9 @@ function update() {
         san: r.san,
         reply: r.reply,
         pv: r.pv,
+        line: r.line?.slice(0,6),
+        playedLine: recent.slice(recent.indexOf(r),recent.indexOf(r)+6).map(row=>row.san),
+        beforeText:r.beforeText, afterText:r.afterText, bestText:r.bestText,
         loss: r.loss,
         theme: motif(r),
       });
@@ -114,15 +150,19 @@ function update() {
   }
   const mark = (c) => c.fen.split(" ").slice(0, 4).join(" ");
   const old = new Map(prior.map((c) => [mark(c), c]));
+  const current = new Map((data.cards || []).map(c=>[mark(c),c]));
   for (const c of cards) {
     const id = mark(c);
-    if (old.get(id)?.bestU === c.bestU) c.solved = old.get(id)?.solved;
+    const prev = current.get(id) || old.get(id);
+    if (prev?.bestU === c.bestU) {
+      for (const k of ["solved","repetitions","dueDay","lastHelp"]) c[k]=prev[k];
+    }
     old.delete(id);
     old.set(id, c);
   }
   data.cards = [...old.values()].slice(-100);
-  window.dispatchEvent(new Event("reviewCardsChanged"));
   save();
+  window.dispatchEvent(new Event("reviewCardsChanged"));
   const counts = {};
   for (const c of cards) counts[c.theme] = (counts[c.theme] || 0) + 1;
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
@@ -146,6 +186,9 @@ function update() {
     " Based on Stockfish evaluation loss. " +
     (persisted ? "Saved on this device." : "Storage unavailable.");
   el("retryReview").disabled = !data.cards.length;
+  el("retryReview").textContent = cards.length ? "Replay a turning point" : "My saved positions";
+  const featured = cards.filter(c=>data.cards.includes(c)).sort((a,b)=>b.loss-a.loss)[0];
+  el("retryReview").onclick = () => openDrill(featured);
 }
 export async function shareCard(title, detail, url, output) {
   const canvas = document.createElement("canvas");
@@ -237,6 +280,9 @@ function missions() {
   }
   if (counts.size) {
     node("h3", "From your reviewed games");
+    const learned=data.cards.filter(c=>c.repetitions===4).length;
+    if (learned) node("p",learned+" positions remembered across three spaced retries.");
+    if (recallStatus()) node("button",recallStatus()).onclick=()=>page("retryGames");
     const list = [...counts].sort(
       ([, a], [, b]) => b.total - b.solved - (a.total - a.solved),
     );
@@ -264,6 +310,19 @@ function missions() {
       new URL("./", location.href).href,
       out,
     );
+}
+let firstCard;
+export function openDrill(card) {
+  if (window.inMatch) return;
+  firstCard=card;
+  page("retryGames");
+}
+export function nextDrills() {
+  const selected=firstCard;
+  firstCard=null;
+  const choices=recallQueue();
+  if (!choices.length && !selected) return drills(100).sort((a,b)=>(a.dueDay??Infinity)-(b.dueDay??Infinity)).slice(0,5);
+  return [...new Set([selected,...choices].filter(Boolean))].slice(0,5);
 }
 export function initTraining() {
   record("visit");

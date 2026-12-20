@@ -579,8 +579,9 @@
       }
     }</style
   ><link rel="stylesheet" href="academy.css?v=layout77" />
-  <link rel="stylesheet" href="home.css?v=78" />
-  <link rel="stylesheet" href="views.css?v=78" />
+  <link rel="stylesheet" href="home.css?v=79" />
+  <link rel="stylesheet" href="views.css?v=79" />
+  <link rel="stylesheet" href="lobby.css?v=79" />
   <script defer src="mate.js?v=78"></script><script defer src="pieces.js?v=classic48"></script><script defer src="sound.js?v=sound52"></script>
   </head>
   <body>
@@ -621,7 +622,7 @@
       <button data-page="scanner">Scan a board</button>
       <button data-page="chessClock">Chess clock</button>
       <button data-page="endings">Endgame tablebase</button>
-      <button data-page="retryGames">Train my mistakes</button>
+      <button data-page="retryGames">Second chance · Train my mistakes</button>
       <button data-page="circle">Friends</button>
       <button data-page="groups66">Clubs & tournaments</button>
       <button data-page="activity66">Streaks & missions</button>
@@ -696,7 +697,7 @@
     <section class="hidden feature66" id="scanner"><h2>Scan a board</h2></section>
     <section class="hidden feature66" id="chessClock"><h2>Chess clock</h2></section>
     <section class="hidden feature66" id="endings"><h2>Endgame tablebase</h2></section>
-    <section class="hidden feature66" id="retryGames"><h2>Train my mistakes</h2></section>
+    <section class="hidden feature66" id="retryGames"><h2>Second chance</h2></section>
     <section class="hidden feature66" id="circle"><h2>Friends</h2></section>
     <section class="hidden feature66" id="groups66"><h2>Clubs & tournaments</h2></section>
     <section class="hidden feature66" id="activity66"><h2>Streaks & missions</h2></section>
@@ -774,22 +775,31 @@
     </section>
     <section id="online" class="hidden">
       <div class="matchHeader">
-        <div>
-
-          <h2>Play online</h2>
-        </div>
+        <h2>Play online</h2>
+        <div id="communityCounts" hidden></div>
         <button id="reconnect">Reconnect</button>
       </div>
-      <p role="status" id="netState">Connect to play a friend.</p>
-      <div id="lobby" class="layout">
-        <div>
+      <p role="status" id="netState">Connecting…</p>
+      <div id="lobby">
           <article class="panel" id="dailyDashboard" hidden>
             <div class="dailyHeader"><h3 id="dailyHeading">Daily games</h3><button id="dailyRefresh">Refresh</button></div>
             <div id="dailyCards"></div>
           </article>
+        <div class="setup79">
+          <div class="seat79">
+            <div id="preview79" class="board" role="img" aria-label="Starting position, White at the bottom"></div>
+            <div class="player79">
+              <span id="avatar79" class="avatar79" aria-hidden="true"></span>
+              <div><strong id="identity">Guest</strong><span id="record79"></span></div>
+              <button id="flip79" title="Flip preview" aria-label="Flip board preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 4-4 4 4M7 6v13m6-5 4 4 4-4m-4 4V5"/></svg></button>
+              <button data-go="settings" title="Board settings" aria-label="Board settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
+            </div>
+          </div>
           <article class="panel matchStart">
-
-            <p id="identity">Guest · Unrated</p><small id="ratingPools" hidden></small>
+            <div class="head79">
+              <h3>Time control</h3>
+              <button id="pace" aria-expanded="false" aria-controls="clockOptions">Rapid · 10 min</button>
+            </div>
             <details id="nameOptions78" hidden><summary>Player name</summary><div class="controls" id="setHandle" hidden>
               <label
                 >Public username
@@ -801,15 +811,13 @@
 <select id="profileLevel"><option value="">Choose your level</option><option value="400">Beginner · 400</option><option value="800">Intermediate · 800</option><option value="1200">Advanced · 1200</option><option value="1600">Expert · 1600+</option></select>
 <small>Used once for your starting rating.</small></label><button id="saveHandle">Save name</button>
             </div></details>
-            <button id="loginOnline" data-go="account">
-              Sign in for rated games
-            </button>
             <div class="timeLabel">
-              <span>Time control</span>
-              <button id="pace" aria-expanded="false" aria-controls="clockOptions">Rapid · 10 min</button>
+              <div id="quick79" aria-label="Popular time controls" role="group"></div>
               <div id="clockOptions" hidden>
-                <small>Minutes + seconds added per move</small>
+                <small>Minutes + seconds added after each move</small>
               </div>
+              <div id="other79">
+                <button id="moreClocks79" aria-expanded="false" aria-controls="clockOptions">All clocks</button>
               <details id="customClock"><summary>Custom live clock</summary>
                <div class="controls">
                 <label>Minutes<input type="number" required min="0.5" max="180" step="0.5" id="clockMinutes" value="10"></label>
@@ -817,50 +825,55 @@
                 <button id="customApply">Apply</button>
                </div>
               </details>
+              </div>
               <small id="clockRating"></small><small id="clockNote" role="status"></small>
             </div>
             <div class="matchChoices">
-              <button class="primary" id="casual" disabled>Casual match</button>
-              <button id="rated" disabled>Rated match</button>
-              <button id="instantAI">Stockfish · Unrated</button>
-              <button id="invite">Challenge a friend</button>
+              <button class="primary" id="casual" disabled>Play 10 min</button>
+              <button id="rated" hidden disabled>Rated match</button>
+              <button id="loginOnline" data-go="account">Sign in for rated games</button>
+              <button id="invite" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-15v7m-3.5-3.5h7"/></svg>
+                Play a friend
+              </button>
+              <button id="instantAI">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 6V2m-2 0h4M8 11v2m8-2v2m-6 3h4M1 12v2m22-2v2"/></svg>
+                Stockfish
+              </button>
             </div>
-            <p class="muted">Matchmaking is public. Friend games are private.</p>
-            <div class="controls" id="invitationForm">
-              <label
-                >Join a friend
-                <input
-                  id="roomCode"
-                  autocomplete="off"
-                  placeholder="Paste a link or code" /></label
-              ><button id="join">Join game</button>
+            <details id="join79">
+              <summary>Join with a link or code</summary>
+              <div class="controls" id="invitationForm">
+                <input aria-label="Invitation link or code" id="roomCode" autocomplete="off" placeholder="Paste a link or code" />
+                <button id="join">Join game</button>
+              </div>
+              <small>Friend games are private and unrated.</small>
+            </details>
+          </article>
+        </div>
+        <div class="lists79">
+          <article class="panel">
+            <div class="head79"><h3>Recent games</h3><button id="history79" hidden aria-expanded="false" aria-controls="gamesList">Show all</button></div>
+            <div id="gamesList"></div>
+          </article>
+          <article class="panel">
+            <div class="head79">
+              <h3>Leaderboard</h3>
+              <select id="period" aria-label="Leaderboard period">
+                <option value="all">All time</option>
+                <option value="week">This week</option>
+                <option value="day">Today</option>
+              </select>
             </div>
+            <ol id="leaders"></ol>
+            <small id="metric79"></small>
+          </article>
+        </div>
+        <details id="pools79" hidden><summary>My ratings</summary><small id="ratingPools" hidden></small></details>
             <details class="help62"><summary>Invitations, rules and privacy</summary>
             <p>Player alerts control who sees your name. Choose the same clock and mode to match. Searches last two minutes. Rated play requires a verified email and username. Play without engines or outside help.</p>
             <p>Share a friend link privately. The first person to join starts the clock. Live invitations expire after 30 minutes. Daily invitations and queued games expire after seven days. You can have up to 20 Daily games at once. Friend games are casual.</p>
             <p>Stay in the same browser to reconnect. Your clock keeps running. Clearing browser data removes guest access. Supabase stores moves, results and hashed guest identifiers.</p></details>
-          </article>
-          <article class="panel">
-            <h3>Recent games</h3>
-            <div id="gamesList"></div>
-          </article>
-        </div>
-        <article class="panel">
-          <h3>Academy leaderboard</h3>
-          <label
-            >Period
-            <select id="period">
-              <option value="all">All time</option>
-              <option value="week">This week</option>
-              <option value="day">Today</option>
-            </select></label
-          >
-          <p class="muted">
-            Ranked games only. All time uses academy rating. Daily and weekly
-            standings use points since midnight UTC or Monday UTC.
-          </p>
-          <ol id="leaders"></ol>
-        </article>
       </div>
       <div id="match" class="layout" hidden>
         <div class="panel" id="boardPanel">
@@ -909,38 +922,50 @@
       <div id="dashboard62">
         <div class="top78">
           <button id="me78"><span class="avatar78" aria-hidden="true"></span><b id="user78">Guest</b><span id="flag78"></span></button>
-          <button id="streak78" data-go="activity66" title="Training streak and weekly missions"><span data-art="fire"></span><b>0 Day Streak</b></button>
+          <button id="streak78" data-go="activity66" title="Training streak and weekly missions"><span data-art="fire"></span><b>0-day streak</b></button>
         </div>
         <div class="deck78">
           <div class="play78">
-            <h1>Play Online</h1>
-            <div class="clocks78" role="group" aria-label="Casual time control">
-              <button aria-pressed="true" data-seconds="600">10 min</button>
-              <button aria-pressed="false" data-seconds="300">5 min</button>
-              <button aria-pressed="false" data-seconds="259200" title="3 days per move">3 days</button>
+            <div class="quickEntry79">
+              <span class="label79">Casual match</span>
+              <h1>Play online</h1>
+              <div class="clocks78" role="group" aria-label="Casual time control">
+                <button aria-pressed="false" data-seconds="300">5 min</button>
+                <button aria-pressed="true" data-seconds="600">10 min</button>
+                <button aria-pressed="false" data-seconds="259200" title="3 days per move">3 days</button>
+              </div>
+              <button id="start78" class="green78" title="Find a casual match">Find opponent</button>
             </div>
-            <button id="start78" class="green78" title="Find a casual match">Start Game</button>
             <div class="links78">
-              <button data-go="online"><span data-art="play"></span>Play Online</button>
-              <button id="bots78"><span data-art="bot"></span>Play Bots</button>
-              <button id="learnPlay" data-go="arena"><span data-art="coach"></span>Play Coach</button>
-              <button id="friend78"><span data-art="friend"></span>Play a Friend</button>
+              <button data-go="online" title="More clocks, rated games and invitations"><span data-art="play"></span>All modes</button>
+              <button id="friend78" title="Make a private invitation"><span data-art="friend"></span>Friend</button>
+              <button id="learnPlay" data-go="arena"><span data-art="coach"></span>Coach</button>
+              <button id="bots78"><span data-art="bot"></span>Bots</button>
             </div>
           </div>
-          <button class="card78" id="solve78" disabled>
-            <span class="wood78" id="puzzle78" aria-hidden="true"></span>
-            <span class="caption78"><span data-art="puzzle"></span><span class="info78"><b id="puzzleTitle78">Play to Solve</b><progress id="meter78" value="0" max="1" aria-label="Puzzle progress"></progress></span></span>
-            <span class="face78">Solve Puzzles</span>
-          </button>
+          <article id="focus79">
+            <div class="focusHead79">
+              <h2 id="focusTitle79">Find the move</h2>
+              <select id="range79" aria-label="Training difficulty">
+                <option value="auto">Adaptive</option><option value="500">Starter · 500</option>
+                <option value="900">Developing · 900</option><option value="1300">Club · 1300</option>
+                <option value="1700">Advanced · 1700</option><option value="2100">Expert · 2100</option>
+                <option value="2500">Master · 2500</option>
+              </select>
+            </div>
+            <button id="solve78" disabled>
+              <span class="wood78" id="puzzle78" aria-hidden="true"></span>
+              <span class="caption78"><b id="puzzleTitle78">Loading position…</b><span class="face78">Solve</span></span>
+            </button>
+            <button id="return79" data-go="retryGames" hidden></button>
+          </article>
           <button class="card78" id="lesson78">
             <span class="wood78" id="lessonBoard78" aria-hidden="true"></span>
-            <span class="caption78"><span data-art="learn"></span><b id="next78">Lessons</b></span>
-            <span class="face78">Next Lesson</span>
+            <span class="caption78"><span class="face78">Next lesson</span><b id="next78">Lessons</b></span>
           </button>
           <button class="card78" id="review78">
             <span class="wood78" id="reviewBoard78" aria-hidden="true"></span>
-            <span class="caption78"><span class="avatar78" aria-hidden="true"></span><b id="versus78">Morphy · 1858</b></span>
-            <span class="face78">Review Game</span>
+            <span class="caption78"><span class="face78">Game review</span><b id="versus78">Morphy · 1858</b></span>
           </button>
         </div>
         <button id="banner68" data-go="showmatch" hidden></button>
@@ -956,7 +981,7 @@
               </div>
             </article>
             <article class="block78" id="archive78">
-              <div class="heading78"><h2>Game History</h2><button id="import78" data-go="importGame">Import PGN</button></div>
+              <div class="heading78"><h2>Game history</h2><button id="import78" data-go="importGame">Import game</button></div>
               <div id="recent78"></div>
               <small id="historyNote78" role="status"></small>
             </article>
@@ -976,7 +1001,7 @@
           </div>
           <div class="stack78">
             <article class="block78" id="daily78">
-              <h2>Daily Puzzle</h2>
+              <h2>Daily puzzle</h2>
               <a href="puzzle/"><span class="wood78" id="dailyBoard78" aria-hidden="true"></span><b id="dailySide78">Mate in One</b></a>
             </article>
             <div class="block78 extras78">
@@ -1293,6 +1318,7 @@
         <div class="settings-grid">
           <label
             >Board theme<select id="themeChoice">
+              <option value="amethyst">Academy amethyst</option>
               <option value="classic">Classic walnut</option>
               <option value="forest">Forest green</option>
               <option value="ocean">Ocean blue</option>
@@ -1399,7 +1425,7 @@
           <label>Engine depth <select id="depth"><option value="8" selected>Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option></select></label>
           <button class="primary" id="reviewStart">Analyze game</button>
         </div>
-        <small>Replay immediately while Stockfish analyzes. Scores favor White when positive.</small>
+        <small>Choose your side to practice missed moves in Second chance. Positive scores favor White.</small>
       </div>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
       <div id="reviewWorkspace" hidden>
@@ -1449,10 +1475,10 @@
           </div>
         </div>
         <div id="trainSummary" class="panel" hidden>
-          <h3>Practice this game</h3>
+          <h3>Second chance</h3>
           <p id="accuracy66"></p>
           <div class="controls">
-            <button id="retryReview" class="primary">Train my mistakes</button>
+            <button id="retryReview" class="primary">Replay a turning point</button>
             <button data-go="dailyThree">Your Daily Three</button>
             <div class="controls" id="reviewActions68"></div>
           </div>
@@ -1824,29 +1850,29 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v78 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v79 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=78"></script>
   <script type="module" src="arena.js?v=78"></script>
   <script defer src="catalog.js?v=76"></script>
-  <script defer src="appearance.js?v=visual78"></script>
+  <script defer src="appearance.js?v=visual79"></script>
   <script defer src="coach.js"></script>
   <script defer src="review.js?v=76"></script>
-  <script defer src="navigation.js?v=nav78"></script>
-  <script type="module" src="academy.js?v=78"></script>
+  <script defer src="navigation.js?v=79"></script>
+  <script type="module" src="academy.js?v=79"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=78"></script>
+  <script type="module" src="online.js?v=79"></script>
   <script type="module" src="gallery.js?v=64"></script>
   <script type="module" src="players.js?v=66"></script>
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=76"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
-<script type="module" src="study.js?v=78"></script>
-<script type="module" src="boards.js?v=78"></script>
-<script type="module" src="community.js?v=78"></script>
-<script type="module" src="daily.js?v=78"></script>
-<script type="module" src="hub.js?v=78"></script>
-<script type="module" src="dashboard.js?v=78"></script>
+<script type="module" src="study.js?v=79"></script>
+<script type="module" src="boards.js?v=79"></script>
+<script type="module" src="community.js?v=79"></script>
+<script type="module" src="daily.js?v=79"></script>
+<script type="module" src="hub.js?v=79"></script>
+<script type="module" src="dashboard.js?v=79"></script>
 <script type="module" src="streams.js?v=78"></script>
 <script type="module" src="entry.js?v=78"></script>
 </body>

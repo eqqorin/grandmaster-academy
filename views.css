@@ -1,7 +1,7 @@
 /* Shared interior pages. Keep in-game squares and piece hit targets independent. */
 body[data-ui=dark] {
-  --ui-panel:#262522;--ui-bg:#302f2c;--ui-line:#464542;--ui-muted:#c2c0bc;
-  --ui-text:#f7f6f4;--ui-accent:#eac582;--control78:#3c3b38;
+  --ui-panel:#1b1a23;--ui-bg:#111117;--ui-line:#35333f;--ui-muted:#bab7c7;
+  --ui-text:#f7f4ed;--ui-accent:#eaca8b;--control78:#2c2a37;--ui-action:#eaca8b;--ui-ink:#241c11;
 }
 body[data-ui=light] {--control78:#f5f6f4}
 body main>section:not(#home) {line-height:1.45;min-width:0}
@@ -26,8 +26,8 @@ body main>section:not(#home) :is(input:not([type=checkbox],[type=color],[type=ra
 }
 body main>section:not(#home) :is(input,select,textarea):focus-visible {outline:2px solid var(--ui-accent);outline-offset:1px}
 body main>section:not(#home) :is(.controls,.panel) button.primary:not(.sq),body main #syllabus>article button {
-  color:white!important;border:0!important;box-shadow:inset 0 -2px #0002!important;
-  background:#588830!important;border-radius:8px;min-height:44px;font-weight:770
+  color:#251c0e!important;border:0!important;box-shadow:inset 0 -2px #0002!important;
+  background:#edca85!important;border-radius:8px;min-height:44px;font-weight:770
 }
 body main>section:not(#home) button:not(:disabled,.sq):hover {filter:brightness(1.12)}
 body main>section:not(#home) small {line-height:1.4}
@@ -219,4 +219,35 @@ body main #streamList78 button:is(:hover,:focus-visible) {box-shadow:inset 0 0 0
   body main #streamList78 button {min-height:60px;padding:9px 13px;gap:3px}
   #streamList78 small {font-size:12px}
   #streamList78 button small:before {width:10px;height:10px;border-radius:50%}
+}
+body[data-ui] {background:var(--ui-bg)!important;color:var(--ui-text)}
+body main>section:not(#home) h2 {font-family:Georgia,"Times New Roman",serif!important;letter-spacing:-.02em!important}
+body[data-ui=light] {--ui-accent:#805920}
+#compare79 {display:grid;gap:12px;justify-items:start;max-width:100%}
+#compare79>div {display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:100%}
+#compare79>div small {width:100%;font-weight:650;color:var(--ui-muted);margin-bottom:2px}
+body main #retryGames #compare79 button {padding:5px 11px;min-height:44px;min-width:44px;display:inline-block;width:auto}
+body main #retryGames #compare79 button[aria-pressed=true] {color:var(--ui-ink);background:var(--ui-action)}
+#retryGames .return79 {color:var(--ui-accent);font-weight:650}
+
+/* Keep the two lines within reach of the board on a phone. */
+@media(max-width:740px) {
+  #retryGames #workbench66>.panel:first-child {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px
+  }
+  #retryGames #steps66 {grid-column:2;grid-row:1;margin:0}
+  #retryGames #turn66 {grid-column:1;grid-row:1}
+  #retryGames :is(#board66,#promo66,#message66) {grid-column:1/-1}
+  #retryGames #message66 {padding:5px}
+  #retryGames #insight66 {display:flex;flex-direction:column;min-width:0;gap:8px}
+  #retryGames #insight66>p,#retryGames #insight66>h3 {margin:0}
+  #retryGames #insight66 #compare79 {order:-1;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+  #retryGames #compare79>div {grid-column:1/-1;display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-block:3px}
+  #retryGames #compare79>div:first-of-type {grid-row:1;grid-column:1}
+  #retryGames #compare79>div>small {width:70px;flex:none;margin:0;font-size:12px}
+  #retryGames #compare79>button:first-child {grid-area:1/2;font-size:13px}
+  body main #retryGames #compare79 button {flex:none;font-size:14px;padding-inline:8px}
+  #retryGames #workbench66:has(#compare79) #board66 {width:min(100%,44svh)}
+  #retryGames #workbench66:has(#compare79) #board66 .sq {font-size:min(10vw,5svh)}
+  #retryGames #workbench66:has(#compare79) {gap:8px}
 }
