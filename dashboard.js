@@ -1,14 +1,14 @@
-import {historyRow,showMyFlag} from "./history80.js?v=85";
+import {historyRow,showMyFlag} from "./history80.js?v=87";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=85";
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=85";
-import { quickStart, request, prepareSearch } from "./online.js?v=85";
+import { signedIn } from "./account.js?v=87";
+import { quickStart, request, prepareSearch } from "./online.js?v=87";
 import { formatClock, pool } from "./clocks.js?v=85";
 import { homePuzzle, nextLesson } from "./academy.js?v=85";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
-import { flag,rpc } from "./gallery.js?v=85";
+import { flag,rpc } from "./gallery.js?v=87";
 
 const el = id => document.getElementById(id);
 const art = {
@@ -319,7 +319,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=85");
+      const {show} = await import("./games78.js?v=87");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

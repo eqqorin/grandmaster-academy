@@ -8,30 +8,6 @@
   const onlyMarketing=[...params.keys()].every(key=>/^(utm_|gclid$|fbclid$|msclkid$)/.test(key));
   if(!guest || location.hash || !onlyMarketing){
     root.remove();
-    if(!guest || location.hash || !/^\?(account|join)=1$/.test(location.search))return;
-    el("back86").hidden=false;
-    el("back86").onclick=()=>location.assign(location.pathname);
-    if(params.get("join")!=="1")return;
-    // Keep the same Auth handlers and server checks for both entry points.
-    const form=el("loginForm"), signIn=el("passwordLogin"), join=el("registerPlayer");
-    document.querySelector("#account .guest77").textContent="Create your free account to play and train.";
-    signIn.hidden=true;
-    signIn.type="button";
-    join.type="submit";
-    join.classList.add("primary");
-    el("playerPassword").autocomplete="new-password";
-    el("playerPassword").minLength=12;
-    el("registration81").textContent="Use at least 12 characters and confirm your email.";
-    const switcher=document.createElement("button");
-    switcher.type="button";
-    switcher.textContent="Already a member? Sign in";
-    switcher.onclick=()=>location.assign("?account=1");
-    form.after(switcher);
-    form.addEventListener("submit",event=>{
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if(!join.hidden)join.click();
-    },true);
     return;
   }
   const diagrams=[

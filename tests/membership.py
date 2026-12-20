@@ -61,6 +61,12 @@ with sync_playwright() as pw:
  a.fill('#email',user['email']);a.fill('#playerPassword','sample-password-81')
  a.click('#registerPlayer')
  expect(a.locator('#cloudInfo')).to_contain_text('inbox')
+ expect(a).to_have_url(base+'?account=1')
+ expect(a.locator('#passwordLogin')).to_be_visible()
+ expect(a.locator('#registerPlayer')).to_be_hidden()
+ expect(a.locator('#email')).to_have_value(user['email'])
+ expect(a.locator('#playerPassword')).to_have_value('')
+ assert a.evaluate("sessionStorage.getItem('gm-destination81')")=='?go=watch'
  assert set(signups[0])=={'email','password'}
  expect(a.locator('#welcome81')).to_be_hidden()
  a.fill('#playerPassword','sample-password-81')

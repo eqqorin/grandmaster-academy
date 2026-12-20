@@ -22,7 +22,7 @@ with sync_playwright() as p:
         expect(a.locator('#tip86')).to_contain_text('Qe7')
         for shot in a.locator('[data-shot86]').all():
             shot.click()
-            a.wait_for_function("document.querySelector('#shot86 img').naturalWidth>1000")
+            assert a.locator('#shot86 img').evaluate("async img=>{await img.decode();return img.naturalWidth>1000}")
             a.click('#zoom86');a.click('#close86')
         for w in (320,390,768,1366):
             a.set_viewport_size(dict(width=w,height=844))
@@ -35,7 +35,7 @@ with sync_playwright() as p:
     assert a.evaluate("typeof page==='undefined'")
     assert not a.locator('main>section:visible:not(#account),#signupLevel,#streams,[data-page=streams]').count()
     assert not a.locator("#showmatch,#teamBoss,#championship,#banner68,#year,#sprint,[data-page=ghost],[data-page=variants],[data-page=rescueGame],[data-page=vision],[data-page=creator],[data-page=road],[data-page=course],[data-page=chessDNA],[data-page=retryGames]").count()
-    assert a.locator('footer').text_content().find('v86')>=0
+    assert a.locator('footer').text_content().find('v87')>=0
  for w in (320,390,768,1366):
     a.set_viewport_size(dict(width=w,height=844))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),w

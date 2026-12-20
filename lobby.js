@@ -1,4 +1,4 @@
-import {historyRow,showMyFlag} from "./history80.js?v=85";
+import {historyRow,showMyFlag} from "./history80.js?v=87";
 // A position preview in the lobby is independent of the match and its move handlers.
 import { Chess } from "./assets/chess.mjs";
 const el = id => document.getElementById(id);
