@@ -1,0 +1,111 @@
+// A premove is an intention for exactly the next ply. Only legal chess.js
+// moves from the confirmed position may be returned for execution.
+export function premoves(board) {
+  const bar = document.createElement("div"),
+    cancel = document.createElement("button"),
+    note = document.createElement("span"),
+    promotion = document.createElement("select");
+  bar.className = "premoveBar";
+  note.setAttribute("role", "status");
+  cancel.textContent = "Cancel";
+  promotion.setAttribute("aria-label", "Premove promotion");
+  for (const [code, name] of Object.entries({
+    q: "Queen",
+    r: "Rook",
+    b: "Bishop",
+    n: "Knight",
+  }))
+    promotion.add(new Option(name, code));
+  bar.append(note, promotion, cancel);
+  board.after(bar);
+  let from = "",
+    to = "",
+    targetPly = -1,
+    enabled = false;
+  function paint() {
+    for (const tile of board.querySelectorAll("[data-square]"))
+      tile.classList.toggle(
+        "preSquare",
+        !!from && [from, to].includes(tile.dataset.square),
+      );
+    bar.hidden = !enabled && !from;
+    cancel.hidden = !from;
+    note.textContent = to
+      ? "Premove · " + from + " → " + to
+      : from
+        ? "Choose a destination"
+        : "Premove · Tap your piece, then its destination";
+  }
+  function clear() {
+    from = to = "";
+    targetPly = -1;
+    promotion.hidden = true;
+    promotion.value = "q";
+    paint();
+  }
+  function waiting(value) {
+    enabled = value;
+    if (!value) clear();
+    else paint();
+  }
+  function tap(g, side, s, ply) {
+    if (!enabled) return;
+    if (s === from || s === to) return clear();
+    if (g.get(s)?.color === side) {
+      clear();
+      from = s;
+      targetPly = ply;
+      paint();
+      return;
+    }
+    if (!from) return;
+    if (to) return clear();
+    const type = g.get(from).type;
+    const dx = Math.abs(s.charCodeAt(0) - from.charCodeAt(0)),
+      dy = Math.abs(s[1] - from[1]);
+    const advance = (s[1] - from[1]) * (side === "w" ? 1 : -1);
+    const possible = {
+      p:
+        (advance === 1 && dx <= 1) ||
+        (advance === 2 && !dx && from[1] === (side === "w" ? "2" : "7")),
+      n: dx * dy === 2,
+      b: dx === dy,
+      r: !dx || !dy,
+      q: !dx || !dy || dx === dy,
+      k:
+        Math.max(dx, dy) === 1 ||
+        (from === (side === "w" ? "e1" : "e8") && !dy && dx === 2),
+    };
+    if (!possible[type]) return clear();
+    to = s;
+    promotion.hidden = !(type === "p" && /[18]$/.test(s));
+    paint();
+  }
+  function take(g, side, ply) {
+    const uci = from + to + (promotion.hidden ? "" : promotion.value);
+    const ready =
+      to && targetPly === ply && g.turn() === side && !g.isGameOver();
+    const square = from;
+    waiting(false);
+    return ready
+      ? g.moves({ square, verbose: true }).find((m) => m.lan === uci)
+      : null;
+  }
+  cancel.onclick = clear;
+  board.addEventListener("contextmenu", (e) => {
+    if (from) {
+      e.preventDefault();
+      clear();
+    }
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && from) clear();
+  });
+  for (const event of ["offline", "identityChanged", "visit"])
+    window.addEventListener(event, clear);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clear();
+  });
+  clear();
+  return { waiting, tap, take, clear };
+}

@@ -3,7 +3,7 @@ const cacheName = prefix + "61";
 const files = [
   "realms.js?v=44", "gallery.js?v=61", "players.js?v=61", "campaign-clock.js", "sprint.js?v=61",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "index.html", "mate.js?v=61", "rush.js?v=61", "LICENSES.md", "sound.js?v=sound52",
+  "index.html", "mate.js?v=61", "premove.js?v=61", "rush.js?v=61", "LICENSES.md", "sound.js?v=sound52",
   "academy.css?v=layout61",
   "app.webmanifest?v=60", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",

@@ -1,3 +1,4 @@
+import {premoves} from "./premove.js?v=61";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
 import { project, publishable } from "./config.js?v=warm1";
@@ -31,6 +32,7 @@ let runningOp,
   visible = false,
   epoch = 0,
   online = false;
+const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const idFrom = (text) => text.trim().split("#play=").at(-1);
 function guestKey() {
@@ -181,6 +183,7 @@ async function run(op, args = {}) {
     }
   } catch (err) {
     if (seq !== epoch) return;
+    pre.clear();
     retry = true;
     status(
       err.message === "Failed to fetch" || err.name === "AbortError"
@@ -194,12 +197,17 @@ async function run(op, args = {}) {
     const pending = queued;
     queued = null;
     if (pending && visible && pending.epoch === epoch) {
+      pre.clear();
       run(pending.op, pending.args);
       return;
     }
     if (seq !== epoch && visible) {
       run("lobby");
       return;
+    }
+    if(!retry && visible && live() && !preview && board.turn()===game.side){
+      const reply=pre.take(board,game.side,game.moves.length);
+      if(reply){sendMove(reply);return;}
     }
     schedule(refreshDue ? 100 : retry ? 3500 : undefined);
     refreshDue = false;
@@ -216,6 +224,7 @@ async function loadMatchFlags(data) {
   el("opName").textContent = (window.academyFlag?.(flags[name])||"") + name + " · " + sideName(data.side==="w"?"b":"w");
 }
 function showLobby(data) {
+  pre.waiting(false);
   stopPractice();
   disconnect();
   preview = null;
@@ -307,6 +316,7 @@ function showGame(next, latency) {
   preview = null;
   const switched = next.id !== game?.id,
     changed = switched || game.version !== next.version;
+  if(switched || next.result || next.waiting)pre.waiting(false);
   const endedNow = !switched && !game.result && !!next.result;
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
@@ -567,6 +577,7 @@ function practiceMove(move) {
 }
 function paint() {
   const position = practice || preview || board;
+  if(!position)return;
   if (practice) {
     const done = position.isGameOver();
     const message = position.isCheckmate()
@@ -620,6 +631,20 @@ function paint() {
       s + (p ? " " + sideName(p.color) + " " + piece[p.type] : ""),
     );
   }
+  if(!live() || practice || position.isGameOver())pre.waiting(false);
+  else if(position.turn()!==game.side)pre.waiting(true);
+}
+function sendMove(m) {
+    if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read")) return;
+    if (!busy) {
+      const candidate = new Chess(board.fen());
+      const played = candidate.move(m.lan);
+      window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
+      preview = candidate;
+      selected = "";
+      paint();
+    }
+    run("move", { id: game.id, version: game.version, move: m.lan });
 }
 function tap(square) {
   if (practice) {
@@ -644,6 +669,9 @@ function tap(square) {
     }
     return;
   }
+  if(live() && (preview||board).turn()!==game.side){
+    return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
+  }
   if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read"))
     return;
   if (board.get(square)?.color === game.side) {
@@ -660,23 +688,11 @@ function tap(square) {
   const moves = board
     .moves({ square: selected, verbose: true })
     .filter((m) => m.to === square);
-  const send = (m) => {
-    if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read")) return;
-    if (!busy) {
-      const candidate = new Chess(board.fen());
-      const played = candidate.move(m.lan);
-      window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
-      preview = candidate;
-      selected = "";
-      paint();
-    }
-    run("move", { id: game.id, version: game.version, move: m.lan });
-  };
-  if (moves.length === 1) send(moves[0]);
+  if (moves.length === 1) sendMove(moves[0]);
   else if (moves.length > 1) {
     el("upgrade").replaceChildren();
     for (const m of moves)
-      button(el("upgrade"), piece[m.promotion], () => send(m));
+      button(el("upgrade"), piece[m.promotion], () => sendMove(m));
   } else status("Choose a marked legal square.");
 }
 for (const [id, op] of [

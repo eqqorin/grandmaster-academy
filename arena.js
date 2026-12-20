@@ -1,3 +1,4 @@
+import {premoves} from "./premove.js?v=61";
 function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
   return s + (p ? " " + (p.color === "w" ? "White " : "Black ") + names[p.type] : " empty");
@@ -95,6 +96,7 @@ try {
       el("engineinfo").textContent = "Engine unavailable: " + e.message;
     }
   }
+  const pre=premoves(el("aboard"));
   let g = new Chess(),
     sel = "",
     flip = false,
@@ -175,7 +177,7 @@ try {
       const position = replyFen;
       button.onclick = () => {
         if (!sim() || position !== g.fen() || !bot()) return;
-        play(move);
+        if(play(move))return;
         if (!g.isGameOver()) {
           suggestion = answer;
           el("simStatus").textContent =
@@ -325,6 +327,7 @@ try {
       b.setAttribute("aria-label", squareLabel(s, p));
       el("aboard").append(b);
     }
+    pre.waiting(bot() && !g.isGameOver());
     if(g.isCheckmate())window.academyMate(g,el("aboard"),el("amode").value==="free"?null:el("aside").value,
      reset,()=>{el("apos").value="start";el("amode").value="free";reset();el("amode").focus()},
      ()=>{el("reviewPGN").value=g.pgn();page("gameReview")},true);
@@ -352,11 +355,14 @@ try {
   }
   function play(m) {
     stopEngine();
+    const wasBot=bot();
     g.move(m);
+    const reply=wasBot && pre.take(g,el("aside").value,g.history().length);
     window.academySound?.play(g.isCheckmate() ? (g.turn()!==el("aside").value ? "win" : "loss") : m.san?.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : m.captured ? "capture" : "move");
     if(boss() && bossEligible && g.isCheckmate() && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     sel = "";
     pending = [];
+    if(reply){play(reply);return true;}
     draw();
     schedule();
     if (!bot() && !g.isGameOver() && el("amode").value === "engine")
@@ -364,6 +370,7 @@ try {
     else if (g.isGameOver()) el("engineinfo").textContent = "Game finished.";
   }
   window.practiceFen = (fen) => {
+    pre.clear();
     bossEligible=false;
     stopEngine();
     clearTimeout(timer);
@@ -386,7 +393,8 @@ try {
     el("engineinfo").textContent = "Play this position against Stockfish.";
   };
   function tap(s) {
-    if (g.isGameOver() || bot() || pending.length) return;
+    if (g.isGameOver() || pending.length) return;
+    if(bot())return pre.tap(g,el("aside").value,s,g.history().length+1);
     if (g.get(s)?.color === g.turn()) {
       sel = s;
       draw();
@@ -442,6 +450,7 @@ try {
     }, 350);
   }
   function reset() {
+    pre.clear();
     stopEngine();
     clearTimeout(timer);
     g =
@@ -458,6 +467,7 @@ try {
     el("amode").onchange();
   };
   el("amode").onchange = () => {
+    pre.clear();
     if (!sim()) return reset();
     stopEngine();
     clearTimeout(timer);
@@ -473,6 +483,7 @@ try {
     draw();
   };
   el("aundo").onclick = () => {
+    pre.clear();
     bossEligible=false;
     stopEngine();
     clearTimeout(timer);
@@ -492,6 +503,7 @@ try {
   };
   el("pgnout").onclick = () => (el("pgnbox").value = g.pgn());
   el("pgnin").onclick = () => {
+    pre.clear();
     try {
       let n = new Chess();
       n.loadPgn(el("pgnbox").value);

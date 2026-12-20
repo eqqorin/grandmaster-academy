@@ -778,3 +778,8 @@ body .quickPath54{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}body .q
 #profileLevelLabel:not([hidden]),#signupLevelLabel {display:grid;gap:5px;max-width:100%}
 #profileLevelLabel[hidden] {display:none!important}
 #signupOptions summary {cursor:pointer;color:#e8c786}
+
+.board .sq.preSquare {box-shadow:inset 0 0 0 4px #ffc65c,inset 0 0 0 80px #c6503259!important}
+.premoveBar:not([hidden]) {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px auto;color:#e9c37e;font-size:.85rem}
+.premoveBar button,.premoveBar select {min-height:38px;padding:6px 10px}
+.premoveBar [hidden],.premoveBar[hidden]{display:none!important}
