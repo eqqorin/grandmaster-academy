@@ -56,10 +56,13 @@ export function setupActivity({
   function badge() {
     dot.hidden = !unread.size;
     dot.textContent = unread.size > 9 ? "9+" : String(unread.size);
-    bell.setAttribute(
-      "aria-label",
-      unread.size ? "Player alerts · " + unread.size + " new" : "Player alerts",
-    );
+    const state=!current ? "unknown" : current.queues.length ? "queue" :
+      current.availability || (current.people.some(p=>!p.away)?"active":current.people.length?"away":"empty");
+    const label=({unknown:"Checking player activity",queue:"Players are queuing",active:"Players online",away:"Players away",empty:"No other players online"})[state];
+    bell.dataset.presence=state;
+    bell.title=label;
+    bell.setAttribute("aria-label","Player alerts · "+label+(unread.size?" · "+unread.size+" new":""));
+    el("presence81").textContent=label;
   }
   const read = () => {
     hide();
@@ -94,6 +97,7 @@ export function setupActivity({
       });
     }
     for (const p of snapshot.people.slice(0, 100)) {
+      if(p.away)continue;
       next.set("p:" + p.handle, {
         n: 1,
         enabled: notifyPeople.checked && !queued.has(p.handle),
@@ -202,8 +206,8 @@ export function setupActivity({
       add(
         row,
         "small",
-        waiting ? "Queuing" : "Online",
-        waiting ? "queued69" : "present69",
+        waiting ? "Queuing" : p.away ? "Away" : "Online",
+        waiting ? "queued69" : p.away ? "away81" : "present69",
       );
     }
     if (people.length > 100)
@@ -234,14 +238,14 @@ export function setupActivity({
     if (!profileStatus?.isConnected) return;
     const name = profileStatus.dataset.handle;
     const q = current?.queues.find((item) => item.handle === name);
-    const active = current?.people.some((item) => item.handle === name);
+    const active = current?.people.find((item) => item.handle === name);
     profileStatus.hidden = !q && !active;
     profileStatus.textContent = q
       ? "Queuing · " + clock(q)
       : active
-        ? "Online"
+        ? active.away?"Away":"Online"
         : "";
-    profileStatus.className = q ? "queued69" : "present69";
+    profileStatus.className = q ? "queued69" : active?.away ? "away81" : "present69";
   }
   window.addEventListener("friendProfile66", ({ detail: { handle, head } }) => {
     profileStatus = document.createElement("small");
@@ -288,7 +292,7 @@ export function setupActivity({
     timer = setTimeout(refresh, panel.open ? 12000 : 30000);
   }
   async function refresh() {
-    if (document.hidden || window.inMatch || scope.disabled) return;
+    if (document.hidden || window.inMatch || scope.disabled || !navigator.onLine) return;
     if (!signedIn() && !panel.open && !notifyQueue.checked) {
       schedule();
       return;
@@ -436,6 +440,7 @@ export function setupActivity({
       refresh();
     }
   }).observe(el("match"), { attributes: true, attributeFilter: ["hidden"] });
+  badge();
   refresh();
   return { refresh, reset, open };
 }

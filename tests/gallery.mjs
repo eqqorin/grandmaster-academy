@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {Chess} from "../assets/chess.mjs";
 const html=readFileSync("index.html","utf8");
 assert(!/royalMembers|royalSigned/.test(html));
-assert(html.includes('data-page="watch"') && html.includes('data-go="watch"'));
+assert(html.includes('data-page="watch"') && html.includes('data-go="watch"') && !html.includes('data-page="streams"'));
 const elements={}, hooks={}, docHooks={}, calls=[];
 function make(tag){
   return {tag,children:[],dataset:{},classList:{contains:()=>true,toggle(){},add(){}},
@@ -33,7 +33,7 @@ const ctx={window:{addEventListener:(n,f)=>hooks[n]=f},document:doc,Chess,AbortC
       return Response.json(authorized?stats:null);
     }
     assert(url.endsWith("academy_watch"));
-    assert(!opts.headers.Authorization);
+    assert.equal(opts.headers.Authorization,"Bearer test");
     const {board_key}=JSON.parse(opts.body);
     return Response.json({count:finished?0:1,games:finished?[]:[{...game,moves:board_key?game.moves:null}]});
   }};

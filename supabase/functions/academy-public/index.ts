@@ -135,32 +135,18 @@ async function handle(req: Request) {
       return reply({ error: "Unknown operation" }, 403);
 
     const token = req.headers.get("authorization");
-    let actor: string;
-    if (token) {
-      if (!/^Bearer [a-zA-Z0-9._-]+$/.test(token))
-        return reply({ error: "Invalid session" }, 401);
-      const auth = await fetch(base + "/auth/v1/user", {
-        headers: { apikey: service, Authorization: token },
-      });
-      if (!auth.ok) return reply({ error: "Sign in again" }, 401);
-      const user = await auth.json();
-      if (!user.id || !user.email_confirmed_at || user.is_anonymous)
-        return reply({ error: "Verify your email" }, 403);
-      actor = "u:" + user.id;
-    } else {
-      if (
-        input.op === "profile" ||
-        (input.op === "queue" && input.rated !== false)
-      )
-        return reply({ error: "Sign in to match" }, 403);
-      if (
-        typeof input.guest !== "string" ||
-        !/^[a-f0-9]{64}$/.test(input.guest)
-      )
-        return reply({ error: "Guest key required" }, 401);
-      actor = "g:" + (await hash("academy-guest-v1:" + input.guest));
-    }
-    const player = actor.startsWith("g:") ? actor.slice(2) : await hash(actor);
+    if (!token) return reply({error:"Sign in to continue"},401);
+    if (!/^Bearer [a-zA-Z0-9._-]+$/.test(token))
+      return reply({ error: "Invalid session" }, 401);
+    const auth = await fetch(base + "/auth/v1/user", {
+      headers: { apikey: service, Authorization: token },
+    });
+    if (!auth.ok) return reply({ error: "Sign in again" }, 401);
+    const user = await auth.json();
+    if (!user.id || !user.email_confirmed_at || user.is_anonymous)
+      return reply({ error: "Verify your email" }, 403);
+    const actor = "u:" + user.id;
+    const player = await hash(actor);
     const ip =
       req.headers.get("cf-connecting-ip") ||
       req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||

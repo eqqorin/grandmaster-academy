@@ -1,5 +1,6 @@
 """Playwright premove integration tests. No remote moves or ratings."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as p:
@@ -25,7 +26,7 @@ with sync_playwright() as p:
             data=dict(active='demo')
         r.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
     a.route('https://*.supabase.co/**',route)
-    a.goto('http://127.0.0.1:8105/')
+    member_open(a,'http://127.0.0.1:8105/')
     def tap(board,move):
         for square in (move[:2],move[2:]):
             a.click('#'+board+' [data-square="'+square+'"]')
@@ -49,7 +50,7 @@ with sync_playwright() as p:
     a.wait_for_timeout(1400)
     assert len(sent)==1,sent
     print('PASS online cancellation, legal submission once, conditional capture rejected')
-    a.reload()
+    member_reload(a)
     a.evaluate("page('arena')")
     a.click('#startSim')
     tap('aboard','e2e4')

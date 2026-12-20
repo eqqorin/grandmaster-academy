@@ -1,4 +1,4 @@
-import { access } from "./account.js?v=cloud61";
+import { access } from "./account.js?v=81";
 import { project, publishable } from "./config.js?v=warm1";
 
 const admin = document.getElementById("adminPanel");

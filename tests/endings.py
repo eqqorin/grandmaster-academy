@@ -1,4 +1,5 @@
 """Practice guidance, draw rules and server result delivery. No production traffic."""
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright, expect
 import os, re
 url = "http://127.0.0.1:8105/"
@@ -9,7 +10,7 @@ with sync_playwright() as pw:
     a.on("pageerror",lambda e:errors.append(str(e)))
     a.set_default_timeout(7000)
     a.route("https://*.supabase.co/**",lambda r:r.abort())
-    a.goto(url)
+    member_open(a,url)
     a.click("#learnPlay")
     assert a.input_value("#amode")=="basic"
     expect(a.locator("#learnTip")).to_contain_text("center")
@@ -116,7 +117,7 @@ with sync_playwright() as pw:
     ]:
         room.update(result=None,reason=None,version=4)
         if cause=="Time" and score=="1-0":room["moves"]=[]
-        a.goto(url+"?go=online")
+        member_open(a,url+"?go=online")
         expect(a.locator("#gameStatus")).to_contain_text("move")
         assert not a.is_visible("#learnPanel")
         a.evaluate("page('arena')")
@@ -130,7 +131,7 @@ with sync_playwright() as pw:
         assert a.is_visible("#mateResult .reviewAction")==bool(room['moves'])
         a.click('#mateResult button:text-is("View board")')
         expect(a.locator('#mateResult')).to_have_count(0)
-        a.goto(url+'?go=online')
+        member_open(a,url+'?go=online')
         expect(a.locator('#gameStatus')).to_contain_text(cause)
         expect(a.locator('#mateResult')).to_have_count(0)
     assert not errors,errors

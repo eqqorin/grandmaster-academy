@@ -1,4 +1,5 @@
 """Check the daily return path, privacy and sharing against a local app on port 8105."""
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 import json,os
 with sync_playwright() as p:
@@ -21,7 +22,7 @@ with sync_playwright() as p:
     return a
  errors=[];polls=[]
  a=page()
- def read(k='guest'):
+ def read(k='00000000-0000-0000-0000-000000000001'):
     return a.evaluate("k=>JSON.parse(localStorage.getItem('gm-three-v1:'+k))",k)
  def move(tab,m):
     for sq in [m[:2],m[2:4]]:tab.click('#board67 [data-square="'+sq+'"]')
@@ -34,7 +35,7 @@ with sync_playwright() as p:
     for width in [320,390,440,768,1280,390]:
         a.set_viewport_size(dict(width=width,height=844))
         assert a.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
- a.goto(base)
+ member_open(a,base)
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function("!!navigator.serviceWorker.controller")
  expect(a.locator('#peek67 span')).to_have_count(64)
@@ -60,7 +61,7 @@ with sync_playwright() as p:
  a.click('button:text-is("Next position")')
  move(a,cards[1]['line'][0])
  a.wait_for_timeout(470)
- a.click('#exit67');a.reload()
+ a.click('#exit67');member_reload(a)
  expect(a.locator('#begin67')).to_have_text('Resume')
  a.click('#begin67')
  expect(a.locator('#step67')).to_have_text('2 / 3')
@@ -89,11 +90,11 @@ with sync_playwright() as p:
  a.click('#actions67 .primary');a.click('#actions67 .primary')
  assert len(read()['history'])==1
  fixed=page()
- fixed.goto(url)
+ member_open(fixed,url)
  expect(fixed.locator('#title67')).to_have_text('Academy pick')
  expect(fixed.locator('#step67')).to_have_text(url.split('=')[1])
  fixed.close()
- other=page(True);other.goto(base+'?pick=today')
+ other=page(True);member_open(other,base+'?pick=today')
  expect(other.locator('#title67')).to_have_text('Academy pick')
  expect(other.locator('#board67 button')).to_have_count(64)
  move(other,cards[2]['line'][0]);other.wait_for_timeout(480)
@@ -104,7 +105,7 @@ with sync_playwright() as p:
  assert all('fen' not in request for request in polls)
  a.context.set_offline(True)
  a.add_init_script("""const real=Date.now.bind(Date);Date.now=()=>real()+86400000;""")
- a.goto(base+'?go=dailyThree')
+ member_open(a,base+'?go=dailyThree')
  expect(a.locator('#board67 .sq')).to_have_count(64)
  tomorrow=read()['daily']['cards']
  assert tomorrow[0]['fen']==cards[0]['fen'] and tomorrow[0]['priorDay'] is not None

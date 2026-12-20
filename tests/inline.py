@@ -1,5 +1,6 @@
 """Tap through real Stockfish lines and open local studies in a fresh guest browser."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright, expect
 
 base = os.getenv("REVIEW_URL", "http://127.0.0.1:8105/")
@@ -12,7 +13,7 @@ with sync_playwright() as p:
     a.route("https://*.supabase.co/**", lambda r: r.abort())
     a.on("pageerror", lambda e: errors.append(str(e)))
     a.set_default_timeout(10000)
-    a.goto(base + "?go=gameReview", timeout=60000)
+    member_open(a,base + "?go=gameReview", timeout=60000)
     a.evaluate('window.addEventListener("review66", e => window.checked71=e.detail)')
     a.fill("#reviewPGN", sample)
     a.select_option("#depth", "8")
@@ -111,7 +112,7 @@ with sync_playwright() as p:
     a.tap("#readerLibrary")
     a.tap("#compact71")
     expect(a.locator(".chapter71")).to_have_count(0)
-    a.goto(base+"?go=study")
+    member_open(a,base+"?go=study")
     a.tap('[data-shelf="saved"]')
     expect(a.locator(".title71")).to_have_text(title)
     expect(a.locator("#compact71")).to_have_attribute("aria-pressed","true")

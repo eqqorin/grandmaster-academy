@@ -1,5 +1,6 @@
 """Simulated browser seats, real private database RPC, no traffic to Supabase."""
 import os,subprocess,json
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 db=subprocess.Popen(['node','tests/contact.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 ids=json.loads(db.stdout.readline())
@@ -37,7 +38,7 @@ try:
         if who==2:
             a.add_init_script("""sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"fixture",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
         a.on('pageerror',lambda e:errors.append(str(e)))
-        a.goto('http://127.0.0.1:8105/')
+        member_open(a,'http://127.0.0.1:8105/')
         return a
     one=seat(0)
     one.click('[data-destination=online]')
@@ -79,7 +80,7 @@ try:
     one.locator('#chatLog button').last.click()
     expect(one.locator('#chatInfo')).to_contain_text('reported')
     expect(one.locator('#chatText')).to_be_hidden()
-    one.goto('http://127.0.0.1:8105/?go=support')
+    member_open(one,'http://127.0.0.1:8105/?go=support')
     if os.getenv('SHOTS'):one.screenshot(path='/tmp/GMA-Support.png')
     one.select_option('#feedbackType','bug')
     one.fill('#feedbackText','The display needs help.')

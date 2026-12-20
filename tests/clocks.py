@@ -1,5 +1,6 @@
 """Local Playwright integration test. Run with HTTP server on 8105."""
 import json,os,subprocess
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 db=subprocess.Popen(['node','tests/clocks.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 assert db.stdout.readline().strip()=='ready'
@@ -24,7 +25,7 @@ try:
     a.add_init_script("""window.WebSocket=class{readyState=1;close(){}};
     Object.defineProperty(navigator,"share",{value:async data=>{window.shared=data}});
     sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"local",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
-    a.goto('http://127.0.0.1:8105/')
+    member_open(a,'http://127.0.0.1:8105/')
     expect(a.locator('#user78')).to_have_text("One")
     assert not any(r['op'] in ('queue','friend') for r in requests)
     for seconds,action,op in [(300,'#start78','queue'),(600,'#friend78','friend')]:
@@ -60,7 +61,7 @@ try:
     expect(a.locator('#rules')).to_contain_text('3 days per move')
     a.click('[data-destination=home]')
     expect(a.locator('#dashboard62')).to_be_visible()
-    a.reload()
+    member_reload(a)
     a.click('[data-destination=online]')
     expect(a.locator('#dailyCards button')).to_have_count(1)
     a.click('#customClock summary')
@@ -73,7 +74,7 @@ try:
     a.click('#shareInvite')
     link=a.evaluate('window.shared.url')
     assert link==a.locator('#shareUrl').input_value()
-    assert link.startswith("http://127.0.0.1:8105/?play=guest#play=") and len(link.split('#play=')[-1])==36
+    assert link.startswith("http://127.0.0.1:8105/?play=friend#play=") and len(link.split('#play=')[-1])==36
     assert '17.5 min + 7 sec' in a.evaluate('window.shared.text')
     a.click('#gameActions button:text-is("Cancel")')
     expect(a.locator('#gameStatus')).to_contain_text('Cancelled')

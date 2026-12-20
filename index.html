@@ -7,11 +7,11 @@
     href="assets/64.png"
   /><meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; frame-src https://player.twitch.tv https://player.kick.com https://www.youtube-nocookie.com https://player.vimeo.com; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
+    content="default-src 'self'; frame-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
   />
   <link rel="modulepreload" href="assets/chess.mjs" />
   <link rel="modulepreload" href="library-data.js?v=76" />
-  <script defer src="profile-storage.js"></script><meta name="referrer" content="no-referrer" /><meta
+  <script defer src="profile-storage.js?v=81"></script><meta name="referrer" content="no-referrer" /><meta
     name="apple-mobile-web-app-capable"
     content="yes"
   /><meta name="theme-color" content="#101114" /><meta
@@ -19,7 +19,7 @@
     content="width=device-width,initial-scale=1"
   /><meta
     name="description"
-    content="Play chess online, solve a free daily puzzle, study master games and review your moves with Stockfish. Start as a guest. No subscriptions or ads."
+    content="Play chess online, solve a free daily puzzle, study master games and review your moves with Stockfish. Create a free account. No subscriptions or ads."
   /><link rel="manifest" href="app.webmanifest?v=60" /><link
     rel="apple-touch-icon"
     href="assets/180.png"
@@ -579,13 +579,14 @@
       }
     }</style
   ><link rel="stylesheet" href="academy.css?v=layout77" />
-  <link rel="stylesheet" href="home.css?v=79" />
-  <link rel="stylesheet" href="views.css?v=79" />
+  <link rel="stylesheet" href="home.css?v=81" />
+  <link rel="stylesheet" href="views.css?v=81" />
   <link rel="stylesheet" href="lobby.css?v=80" />
   <link rel="stylesheet" href="coach80.css?v=80" />
-  <script defer src="mate.js?v=78"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=sound52"></script>
+  <link rel="stylesheet" href="members81.css?v=81" />
+  <script type="module" src="account.js?v=81"></script>
   </head>
-  <body>
+  <body class="locked81">
   <main>
     <nav id="nav">
       <button data-page="home" class="active">Home</button
@@ -625,7 +626,6 @@
       <button data-page="circle">Friends</button>
       <button data-page="activity66">Streaks & missions</button>
       <button data-page="study">Study library</button>
-      <button data-page="streams">Watch streams</button>
       <button data-page="vision">Vision Trainer</button>
       <button data-page="captures">Capture Drill</button>
       <button data-page="variants">Chess variants</button>
@@ -732,25 +732,7 @@
       </section>
       <p>Only completed public matchmaking games appear here. Friend games and rematches stay private.</p>
     </section>
-    <section id="streams" class="hidden" aria-label="Watch chess">
-      <div class="watchTabs78"><button aria-current="page" data-go="streams">Streams</button><button data-go="watch">Live games</button></div>
-      <div id="player78" hidden>
-        <div class="controls"><strong id="now78"></strong><a target="_blank" rel="noopener noreferrer" id="source78">Open on platform ↗</a><button id="close78">Close player</button></div>
-        <div id="screen78"></div><p id="playerStatus78" role="status"></p>
-      </div>
-      <h2>Watch Chess</h2>
-      <p>Choose a creator to load their player. Channels can be offline. Providers may use cookies or show ads.</p>
-      <div id="streamList78"></div>
-      <p id="streamInfo78" role="status"></p>
-      <details class="panel"><summary>Watch another stream</summary>
-        <label for="streamUrl78">Twitch or Kick channel, YouTube live or video link, or Vimeo video</label>
-        <div class="controls"><input type="url" id="streamUrl78" placeholder="Paste a public link" autocomplete="off" maxlength="500"><button id="playLink78">Load player</button></div>
-        <small>This opens the link for you only. Never enter a stream key.</small>
-        <p id="urlNotice78" role="status"></p>
-      </details>
-    </section>
     <section id="watch" class="hidden">
-      <div class="watchTabs78"><button data-go="streams">Streams</button><button data-go="watch" aria-current="page">Live games</button></div>
       <div class="panel galleryHeader">
         <h2>Live Games</h2>
         <div class="controls"><button id="watchBack" hidden>All live games</button>
@@ -785,7 +767,7 @@
             <div id="preview79" class="board" role="img" aria-label="Starting position, White at the bottom"></div>
             <div class="player79">
               <span id="avatar79" class="avatar79" aria-hidden="true"></span>
-              <div><strong id="identity">Guest</strong><span id="record79"></span></div>
+              <div><strong id="identity">My account</strong><span id="record79"></span></div>
               <button id="flip79" title="Flip preview" aria-label="Flip board preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 4-4 4 4M7 6v13m6-5 4 4 4-4m-4 4V5"/></svg></button>
               <button data-go="settings" title="Board settings" aria-label="Board settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
             </div>
@@ -802,9 +784,7 @@
                   id="handle"
                   maxlength="20"
                   placeholder="3–20 letters, digits or _" /></label
-              ><label id="profileLevelLabel">What’s your chess level?
-<select id="profileLevel"><option value="">Choose your level</option><option value="400">Beginner · 400</option><option value="800">Intermediate · 800</option><option value="1200">Advanced · 1200</option><option value="1600">Expert · 1600+</option></select>
-<small>Used once for your starting rating.</small></label><button id="saveHandle">Save name</button>
+              ><button id="saveHandle">Save name</button>
             </div></details>
             <div class="timeLabel">
               <div id="quick79" aria-label="Popular time controls" role="group"></div>
@@ -868,7 +848,7 @@
             <details class="help62"><summary>Invitations, rules and privacy</summary>
             <p>Player alerts control who sees your name. Choose the same clock and mode to match. Searches last two minutes. Rated play requires a verified email and username. Play without engines or outside help.</p>
             <p>Share a friend link privately. The first person to join starts the clock. Live invitations expire after 30 minutes. Daily invitations and queued games expire after seven days. You can have up to 20 Daily games at once. Friend games are casual.</p>
-            <p>Stay in the same browser to reconnect. Your clock keeps running. Clearing browser data removes guest access. Supabase stores moves, results and hashed guest identifiers.</p></details>
+            <p>Your clock keeps running. Sign back in with your account to reconnect. Supabase stores moves, results and hashed device identifiers.</p></details>
       </div>
       <div id="match" class="layout" hidden>
         <div class="panel" id="boardPanel">
@@ -916,7 +896,7 @@
     <section id="home" aria-label="Chess dashboard">
       <div id="dashboard62">
         <div class="top78">
-          <button id="me78"><span class="avatar78" aria-hidden="true"></span><b id="user78">Guest</b><span id="flag78"></span></button>
+          <button id="me78"><span class="avatar78" aria-hidden="true"></span><b id="user78">My account</b><span id="flag78"></span></button>
           <button id="streak78" data-go="activity66" title="Training streak and weekly missions"><span data-art="fire"></span><b>0-day streak</b></button>
         </div>
         <div class="deck78">
@@ -1554,7 +1534,7 @@
     <button id="rushStart" class="primary">Start run</button>
     <button id="rushResume" hidden>Resume ranked</button>
   </div>
-  <p id="rushStats"></p><p id="rushStatus" role="status">Practice as a guest or rank with a verified account and player name.</p>
+  <p id="rushStats"></p><p id="rushStatus" role="status">Choose practice or a ranked run.</p>
   <div id="rushBoard" class="board"></div>
   <details class="fold78"><summary>Leaderboard</summary><div class="rushControls">
     <select id="rushSpan" aria-label="Ranking period"><option value="day">Daily</option><option value="week">Weekly</option><option value="all">All time</option></select>
@@ -1736,16 +1716,18 @@
           <p role="status" id="feedbackStatus"></p>
         </form>
         <div class="panel"><h3>My requests</h3>
-          <small>See replies here. Guests must return in the same browser with the same site data, in guest mode.</small>
+          <small>See replies here. Sign in with this account to check for replies.</small>
           <button id="refreshTickets">Refresh</button><div class="tickets65" id="myTickets"></div>
         </div>
       </div>
     </section>
     <section class="hidden" id="account">
       <div class="panel">
-        <h2>My Account</h2>
-        <p class="guest77">Sign in to sync your progress.</p>
+        <div id="brand81"><img width="96" height="96" src="assets/192.png" alt=""><h1>Grandmaster Academy</h1></div>
+        <h2 id="accountTitle81">My Account</h2>
+        <p class="guest77">Sign in or create a free account to play and train.</p>
         <p id="cloudInfo" role="status"></p>
+        <div id="retry81" hidden><button type="button" id="retryLogin81">Try again</button> <button type="button" id="leave81">Sign out</button></div>
         <div id="cloud" hidden>
           <div id="credentials">
             <div class="controls"><button hidden id="google" type="button">Continue with Google</button></div>
@@ -1758,9 +1740,8 @@
  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div></div>
               <button class="primary" type="submit" id="passwordLogin">Sign in</button>
-              <details id="signupOptions"><summary>New player? Choose a starting level</summary><label id="signupLevelLabel">Choose a level
-<select id="signupLevel"><option value="">Choose your level</option><option value="400">Beginner · 400</option><option value="800">Intermediate · 800</option><option value="1200">Advanced · 1200</option><option value="1600">Expert · 1600+</option></select>
-<small>Use at least 12 password characters and confirm your email.</small></label></details><button type="button" id="registerPlayer">Create account</button>
+              <small id="registration81">New here? Use at least 12 characters and confirm your email.</small>
+              <button type="button" id="registerPlayer">Create account</button>
             </form>
             <details><summary>Forgot password?</summary>
               <p>Enter your email above and request a code. After verifying it, select Change password.</p>
@@ -1788,14 +1769,6 @@
               <div class="tickets65" id="ticketInbox"></div>
             </details>
             <details id="pickMetrics"><summary>Daily Three participation</summary><p id="metric67" role="status"></p><button id="refresh67">Refresh participation</button></details>
-            <details id="manage78"><summary>Featured streams</summary>
-              <p>Publish a public channel or video link for everyone in Watch. Use a specific live video link for YouTube.</p>
-              <div id="adminList78"></div>
-              <label>Display name <input id="channelLabel78" maxlength="64" autocomplete="off"></label>
-              <label>Public link <input id="channelUrl78" type="url" maxlength="500" autocomplete="off"></label>
-              <button id="addChannel78">Publish to Watch</button>
-              <p id="adminMessage78" role="status"></p>
-            </details>
             <div id="adminStats"></div>
             <small>Online counts cover the last 90 seconds. Live totals include private matches. Only public matchmaking appears in Live Games.</small>
           </details><button data-go="players">Player directory</button>
@@ -1817,6 +1790,26 @@
       </div>
     </section>
   </main>
+  <dialog id="welcome81" aria-labelledby="setupTitle81">
+    <form id="profile81">
+      <small>Welcome to Grandmaster Academy</small>
+      <h2 id="setupTitle81">What’s your chess level?</h2>
+      <p>Choose your starting Elo. Each time control gets its own rating as you play.</p>
+      <label for="name81">Public username</label>
+      <input id="name81" maxlength="20" minlength="3" pattern="[a-zA-Z][a-zA-Z0-9_]{2,19}" placeholder="Your chess name" autocomplete="nickname" required>
+      <small>Start with a letter. Use 3–20 letters, digits or underscores.</small>
+      <fieldset>
+        <legend>Starting level</legend>
+        <label><input type="radio" name="skill" value="400" required> Beginner <b>400</b></label>
+        <label><input type="radio" name="skill" value="800"> Intermediate <b>800</b></label>
+        <label><input type="radio" name="skill" value="1200"> Advanced <b>1200</b></label>
+        <label><input type="radio" name="skill" value="1600"> Master <b>1600</b></label>
+      </fieldset>
+      <p id="setupStatus81" role="alert"></p>
+      <button type="submit" class="primary">Start playing</button>
+      <button type="button" id="later81">Sign out</button>
+    </form>
+  </dialog>
   <button id="activityBell" type="button" aria-label="Player alerts" aria-haspopup="dialog" aria-controls="activityPanel" title="Player alerts">
     <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5.5 10a6.5 6.5 0 0 1 13 0c0 5 2.5 5.2 2.5 7H3c0-1.8 2.5-2 2.5-7ZM10 20a2.5 2.5 0 0 0 4 0M12 2v1"/>
@@ -1828,7 +1821,7 @@
   <div id="activityLive" role="status" aria-live="polite"></div>
   <dialog id="activityPanel" aria-labelledby="activityTitle">
     <div class="activityHead">
-      <h2 id="activityTitle">Player alerts</h2>
+      <h2 id="activityTitle">Player alerts</h2><small id="presence81"></small>
       <button id="closeActivity" aria-label="Close player alerts" type="button" autofocus>×</button>
     </div>
     <div class="activityHead">
@@ -1860,31 +1853,32 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v80 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v81 <button data-go="support">Feedback &amp; support</button>
   </footer>
+  <template id="app81">
+  <script defer src="mate.js?v=78"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=78"></script>
   <script type="module" src="arena.js?v=78"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=80"></script>
   <script defer src="coach.js?v=80"></script>
   <script defer src="review.js?v=76"></script>
-  <script defer src="navigation.js?v=80"></script>
+  <script defer src="navigation.js?v=81"></script>
   <script type="module" src="academy.js?v=80"></script>
-  <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=80"></script>
-  <script type="module" src="gallery.js?v=80"></script>
-  <script type="module" src="players.js?v=80"></script>
-  <script type="module" src="sprint.js?v=80"></script>
-<script type="module" src="rush.js?v=80"></script>
-<script type="module" src="discord-admin.js?v=1"></script>
-<script type="module" src="study.js?v=80"></script>
-<script type="module" src="boards.js?v=80"></script>
-<script type="module" src="community.js?v=80"></script>
-<script type="module" src="daily.js?v=80"></script>
-<script type="module" src="hub.js?v=80"></script>
-<script type="module" src="dashboard.js?v=80"></script>
-<script type="module" src="streams.js?v=78"></script>
-<script type="module" src="mentor80.js?v=80"></script>
-<script type="module" src="entry.js?v=80"></script>
+  <script type="module" src="online.js?v=81"></script>
+  <script type="module" src="gallery.js?v=81"></script>
+  <script type="module" src="players.js?v=81"></script>
+  <script type="module" src="sprint.js?v=81"></script>
+<script type="module" src="rush.js?v=81"></script>
+<script type="module" src="discord-admin.js?v=81"></script>
+<script type="module" src="study.js?v=81"></script>
+<script type="module" src="boards.js?v=81"></script>
+<script type="module" src="community.js?v=81"></script>
+<script type="module" src="daily.js?v=81"></script>
+<script type="module" src="hub.js?v=81"></script>
+<script type="module" src="dashboard.js?v=81"></script>
+<script type="module" src="mentor80.js?v=81"></script>
+<script type="module" src="entry.js?v=81"></script>
+  </template>
 </body>
 </html>

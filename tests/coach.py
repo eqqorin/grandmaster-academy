@@ -1,5 +1,6 @@
 """Personal advice from completed local engine reviews and piece selection."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
@@ -8,7 +9,7 @@ with sync_playwright() as pw:
     a.set_default_timeout(9000)
     errors=[]
     a.on('pageerror',lambda e:errors.append(str(e)))
-    a.goto('http://127.0.0.1:8105/?go=coach')
+    member_open(a,'http://127.0.0.1:8105/?go=coach')
     expect(a.locator('#start80')).to_have_text('Solve this puzzle')
     expect(a.locator('#patterns80')).to_be_hidden()
     expect(a.locator('#mentorBoard80 .sq')).to_have_count(64)
@@ -50,7 +51,7 @@ with sync_playwright() as pw:
     expect(a.locator('#evidence80')).to_contain_text('2 of your last 2 reviews')
     expect(a.locator('#source80')).to_contain_text('Opening')
     print('PASS cold start, real reviews, side change, import deduplication, recurring theme')
-    a.reload()
+    member_reload(a)
     a.evaluate("page('coach')")
     expect(a.locator('#focus80')).to_have_text('Keep your king safe')
     for width in [320,390,768,1366]:
@@ -58,7 +59,7 @@ with sync_playwright() as pw:
         assert a.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
     a.click('#start80')
     expect(a.locator('#retryGames')).to_be_visible()
-    card=a.evaluate("JSON.parse(localStorage.getItem('gm-drills66:guest')).cards.filter(c=>c.theme==='Prevent checkmate').sort((a,b)=>b.loss-a.loss)[0]")
+    card=a.evaluate("JSON.parse(localStorage.getItem('gm-drills66:00000000-0000-0000-0000-000000000001')).cards.filter(c=>c.theme==='Prevent checkmate').sort((a,b)=>b.loss-a.loss)[0]")
     for square in [card['bestU'][:2],card['bestU'][2:4]]:
         a.click('#board66 [data-square='+square+']')
     expect(a.locator('#compare79')).to_be_visible()
@@ -71,7 +72,7 @@ with sync_playwright() as pw:
     a.evaluate("page('settings')")
     expect(a.locator('#pieceChoice')).to_have_value('vector')
     a.select_option('#pieceChoice','heritage')
-    a.reload()
+    member_reload(a)
     expect(a.locator('#pieceChoice')).to_have_value('heritage')
     a.evaluate("page('online')")
     expect(a.locator('#preview79 .piece-custom svg')).to_have_count(32)

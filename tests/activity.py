@@ -1,5 +1,6 @@
 """Activity flows with two member tabs and one guest. No production users or games."""
 import json,os,subprocess
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 db=subprocess.Popen(['node','tests/social.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 assert db.stdout.readline().strip()=='ready'
@@ -43,7 +44,7 @@ try:
         a.add_init_script('window.WebSocket=class{readyState=1;close(){}}')
         if who!=4:a.add_init_script("""sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"fixture",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
         a.on('pageerror',lambda e:errors.append(str(e)))
-        a.goto('http://127.0.0.1:8105/')
+        member_open(a,'http://127.0.0.1:8105/')
         return a
     one=seat(0)
     two=seat(1)
@@ -85,7 +86,7 @@ try:
     guest.click('#activityBell')
     expect(guest.locator('#waitingList')).to_contain_text('1 player waiting')
     expect(guest.locator('#waitingList')).not_to_contain_text('One')
-    expect(guest.locator('#waitingList button')).to_have_text('Sign in')
+    expect(guest.locator('#waitingList button')).to_have_text('Set name')
     expect(guest.locator('#visibilityLabel')).to_be_hidden()
     guest.click('#closeActivity')
     two.click('#waitingList .set69')
@@ -96,7 +97,7 @@ try:
     expect(two.locator('#liveBoard .sq')).to_have_count(64)
     expect(two.locator('#activityBell')).to_be_hidden()
     assert sql(2,op='social',task='activity')['queues']==[]
-    print("PASS guest anonymity, clock preview, manual opt-in match, quiet board and paired search removal",flush=True)
+    print("PASS hidden player privacy, clock preview, manual opt-in match, quiet board and paired search removal",flush=True)
     # Daily searches remain available without revealing private invitations.
     daily=sql(2,op="queue",seconds=259200,inc=0,rated=False)
     refresh(guest)
@@ -113,7 +114,7 @@ try:
     guest.evaluate('document.dispatchEvent(new Event("visibilitychange"))')
     guest.wait_for_timeout(100)
     expect(guest.locator('#activityDot')).to_be_hidden()
-    guest.reload()
+    member_reload(guest)
     guest.click('#activityBell')
     guest.click('#activityPrefs summary')
     expect(guest.locator('#notifyQueue')).not_to_be_checked()
@@ -127,5 +128,5 @@ try:
     guest.keyboard.press('Escape')
     expect(guest.locator('#activityPanel')).to_be_hidden()
     assert not errors,errors
-    print("PASS Daily alert, muted alerts after reload, guest casual shortcut, cancellation and private invite filtering",flush=True)
+    print("PASS Daily alert, muted alerts after reload, member casual shortcut, cancellation and private invite filtering",flush=True)
 finally:db.terminate()

@@ -1,0 +1,47 @@
+#brand81 {display:none}
+body.locked81 {display:grid;place-items:center;min-height:100vh;min-height:100svh;
+  margin:0!important;padding:20px 14px!important;background:radial-gradient(ellipse at 50% 0%,#282233,#101116 65%)!important}
+body.locked81>:not(main,#welcome81),body.locked81 main>:not(#account),
+body.locked81 #sync,body.locked81 #accountTitle81 {display:none!important}
+body.locked81 main {width:min(100%,440px);max-width:440px;margin:0!important;padding:0!important}
+body.locked81 main #account {display:block!important;margin:0!important;padding:0!important}
+body.locked81 #account>.panel,#welcome81 {padding:clamp(17px,5vw,30px)!important;
+  border:1px solid #423a4f!important;background:#1b1b24!important;color:#f8f6f1;border-radius:20px!important}
+body.locked81 #brand81 {display:grid;justify-items:center;gap:10px;text-align:center}
+#brand81 img {border-radius:18px}
+#brand81 h1 {font:700 clamp(23px,6vw,30px) Georgia,serif;margin:0}
+body.locked81 #account .guest77,body.locked81 #cloudInfo {text-align:center;font-size:14px;line-height:1.5}
+body.locked81 #account .guest77 {color:#c4bfce}
+body.locked81 #cloudInfo {color:#f0cc87}
+body.locked81 #cloudInfo:empty {display:none}
+body.locked81 #credentials #google,body.locked81 #loginForm input,body.locked81 #loginForm button {min-height:46px}
+body.locked81 #credentials .passwordRow input {flex:1;width:100%;min-width:0}
+body.locked81 #registration81 {color:#c4bfce;line-height:1.45}
+body.locked81 #credentials summary {font-size:14px;margin-top:16px;cursor:pointer}
+#welcome81 {width:min(440px,94vw);max-height:94svh;overflow:auto;box-sizing:border-box;margin:auto}
+#welcome81::backdrop {background:#0d0d14ed}
+#welcome81 h2 {font:700 26px/1.15 Georgia,serif;margin:9px 0 12px}
+#welcome81 p {font-size:14px;color:#ccc8d5;line-height:1.5}
+#welcome81 small:first-child,#welcome81 b {color:#eccb88}
+#welcome81 small {color:#bbb6c6;font-size:13px;line-height:1.4}
+#welcome81 #name81 {width:100%;margin-block:6px;font-size:16px}
+#welcome81 fieldset {padding:0;border:0;margin:16px 0;min-width:0;display:grid;gap:7px}
+#welcome81 legend {font-size:14px;font-weight:bold;margin-bottom:8px}
+#welcome81 fieldset label {display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #43414d;
+  border-radius:11px;cursor:pointer;background:#262530;color:#fff;font-weight:600}
+#welcome81 fieldset label:has(:checked){border-color:#edca86;background:#3b322b}
+#welcome81 input[type=radio] {width:18px;height:18px;min-height:0;margin:0;accent-color:#e6c580}
+#welcome81 b {margin-left:auto}
+#welcome81 button {width:100%;min-height:44px}
+#welcome81 #later81 {border:none;background:none;color:#c7c3d0;margin-top:5px}
+
+body .academy-install-bar #activityBell[data-presence] {color:#aba9b8!important}
+body .academy-install-bar #activityBell:is([data-presence=active],[data-presence=queue]) {color:#53dc8b!important}
+body .academy-install-bar #activityBell[data-presence=away] {color:#ffd350!important}
+body .academy-install-bar #activityBell[data-presence=empty] {color:#ff7676!important}
+body[data-ui=light] .academy-install-bar #activityBell:is([data-presence=active],[data-presence=queue]) {color:#0b813e!important}
+body[data-ui=light] .academy-install-bar #activityBell[data-presence=away] {color:#ad7600!important}
+body[data-ui=light] .academy-install-bar #activityBell[data-presence=empty] {color:#bf2d2d!important}
+#activityBell[data-presence] svg {color:inherit;stroke:currentColor;stroke-width:2.2}
+#activityBell:not([data-presence=unknown]) svg path {fill:currentColor;fill-opacity:.22}
+#activityPanel .away81 {color:#ffc94c}

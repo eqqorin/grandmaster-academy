@@ -1,5 +1,6 @@
 """Two touch browsers. Real game RPC, pgcrypto, validator and client. Local transport only."""
 import json,os,subprocess,time
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 db=subprocess.Popen(['node','tests/stream.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 game=json.loads(db.stdout.readline())
@@ -52,7 +53,7 @@ try:
         a.route('https://*.supabase.co/**',route(side))
         a.on('pageerror',lambda e:errors.append(str(e)))
         a.set_default_timeout(7500)
-        a.goto('http://127.0.0.1:8105/?go=online')
+        member_open(a,'http://127.0.0.1:8105/?go=online')
         expect(a.locator('#liveBoard .sq')).to_have_count(64)
         a.wait_for_function("!!window.fast")
         return a

@@ -1,50 +1,28 @@
-"""Use STAGE=1 to serve candidate files on the allowed origin before release."""
+"""Public deployment check. Never create or sign in an account here."""
 import os
-from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+ opts=dict(executable_path=os.getenv("CHROMIUM"),args=['--no-sandbox'])
+ if os.getenv('TEST_PROXY'):
+    opts.update(proxy={'server':os.environ['HTTPS_PROXY']},args=['--no-sandbox','--ignore-certificate-errors'])
+ b=p.chromium.launch(**opts)
  a=b.new_page(ignore_https_errors=bool(os.getenv('TEST_PROXY')),service_workers='block',viewport={'width':390,'height':844})
- a.set_default_timeout(18000)
- errors=[]
+ a.set_default_timeout(20000)
+ errors=[];calls=[]
  a.on("pageerror",lambda e:errors.append(str(e)))
- if os.getenv("STAGE"):
-    def local(r):
-        path=Path(unquote(urlsplit(r.request.url).path).lstrip("/") or "index.html").resolve()
-        assert Path.cwd() in path.parents
-        r.fulfill(path=path)
-    a.route("https://gmacademy.app/**",local)
- a.goto("https://gmacademy.app/")
- expect(a.locator("#royalOnline")).not_to_have_text("—",timeout=17000)
- print(a.inner_text('.activity62'),flush=True)
- a.evaluate("window.openRatedCareer('NoSuchUser43988')")
- expect(a.locator('#realmContent input')).to_be_visible(timeout=16000)
- a.fill('#realmContent input','NoSuchUser43988')
- a.click('button:text-is("Find player")')
- expect(a.locator('#realmContent')).to_contain_text('No profile found',timeout=16000)
- print("PASS public profile search",flush=True)
- a.click('.royal-bottom [data-destination=more]')
- assert not a.locator('#nav [data-page=hall],#hall').count()
- a.click('#nav details:has([data-page=championship]) summary')
- a.click('#nav [data-page=championship]')
- expect(a.locator('#championship')).to_contain_text('Championship standings',timeout=17000)
- a.click('.royal-bottom [data-destination=online]')
- expect(a.locator('#netState')).to_contain_text('Ready')
- if os.getenv('STAGE'):
-    a.click('#invite')
-    a.wait_for_selector('#shareUrl')
-    a.click('button:text-is("Cancel")')
-    a.click('button:text-is("Back to lobby")')
-    expect(a.locator('#netState')).to_contain_text('Ready')
- a.click('.royal-bottom [data-destination=more]')
- a.click('#nav details:has([data-page=account]) summary')
- a.click('#nav [data-page=account]')
- expect(a.locator('#google')).to_be_visible()
- a.evaluate("page('gameReview')")
- a.fill('#reviewPGN','1. e4 e5 2. Nf3 *')
- a.select_option('#depth','8')
- a.click('#reviewStart')
- expect(a.locator('#reviewStatus')).to_contain_text('Review complete',timeout=45000)
+ a.on('request',lambda r:calls.append(urlsplit(r.url)))
+ for path in ['','?go=online','?go=watch','?go=coach','puzzle/?id=03SLJ']:
+    a.goto('https://gmacademy.app/'+path,timeout=60000)
+    expect(a.locator('#google')).to_be_visible()
+    expect(a.locator('#credentials')).to_be_visible()
+    assert a.evaluate("typeof page==='undefined'")
+    assert not a.locator('main>section:visible:not(#account),#signupLevel,#streams,[data-page=streams]').count()
+    assert a.locator('footer').text_content().find('v81')>=0
+ for w in (320,390,768,1366):
+    a.set_viewport_size(dict(width=w,height=844))
+    assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
+ assert not any(c.path.startswith(('/rest/v1/','/functions/v1/')) for c in calls)
  assert not errors,errors
- print('PASS live counts, championships, lobby, Google button and Stockfish review')
+ print("PASS live guest lock, Google option, hidden gameplay, sign-in routes, shared puzzle, no data calls, four widths")
+ b.close()

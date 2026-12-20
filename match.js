@@ -14,7 +14,7 @@ import {
   sideName,
   link,
   savePGN,
-} from "./ui68.js?v=80";
+} from "./ui68.js?v=81";
 const match = (task, args = {}) => request("exhibition", { task, ...args });
 const opposite = (c) => (c === "w" ? "b" : "w");
 let serial = 0,
@@ -100,7 +100,7 @@ export async function exhibition(id = null, task = "read", args = {}) {
       add(
         box,
         "p",
-        "The host has not opened the first game yet. Each Academy turn lasts 24 hours. You can watch as a guest and vote with a verified account.",
+        "The host has not opened the first game yet. Each Academy turn lasts 24 hours. You can vote once each day.",
       );
       button(box, "Refresh", () => exhibition());
       if (data.host) create();

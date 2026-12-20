@@ -1,5 +1,6 @@
 """Two isolated Chromium seats backed by the disposable database in social.mjs."""
 import json,os,subprocess
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 db=subprocess.Popen(['node','tests/social.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 assert db.stdout.readline().strip()=='ready'
@@ -30,7 +31,7 @@ try:
         a.add_init_script('window.WebSocket=class{readyState=1;close(){}}')
         a.add_init_script("""sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"fixture",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
         a.on('pageerror',lambda e:errors.append(str(e)))
-        a.goto('http://127.0.0.1:8105/')
+        member_open(a,'http://127.0.0.1:8105/')
         return a
     one=seat(0)
     two=seat(1)

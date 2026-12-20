@@ -1,7 +1,7 @@
 import {Chess} from "./assets/chess.mjs";
 import {homePuzzle,nextLesson} from "./academy.js?v=80";
 import {puzzles} from "./library-data.js?v=76";
-import {renderBoard} from "./gallery.js?v=80";
+import {renderBoard} from "./gallery.js?v=81";
 import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=80";
 
 const el=id=>document.getElementById(id);

@@ -1,4 +1,5 @@
 import http.server, threading, os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright
 
 
@@ -22,7 +23,7 @@ with sync_playwright() as p:
     a.set_default_timeout(12000)
     errors = []
     a.on("pageerror", lambda e: errors.append(str(e)))
-    a.goto(f"http://127.0.0.1:{server.server_port}/")
+    member_open(a,f"http://127.0.0.1:{server.server_port}/")
     a.click("[data-destination=more]")
     a.click('#nav details:has([data-page="arena"]) summary')
     a.click('#nav [data-page="arena"]')

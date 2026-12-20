@@ -2,6 +2,7 @@
 import os
 from collections import Counter
 from urllib.parse import urlsplit
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright, expect
 
 sample = "1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qd1 Bb4 5. Qh5 a6 6. Qxf7# 1-0"
@@ -30,7 +31,7 @@ with sync_playwright() as p:
         };
         addEventListener("review66", () => gate.finished++);
     """)
-    a.goto("http://127.0.0.1:8105/")
+    member_open(a,"http://127.0.0.1:8105/")
     expect(a.locator("#peek67 > *")).to_have_count(64)
     assert requests["/assets/problems.json"] == 1
     assert not any("Glossy" in k or "stockfish" in k for k in requests)

@@ -1,5 +1,6 @@
 """Replay a short PGN using the real bundled Stockfish engine, without writing to accounts."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 base=os.getenv('REVIEW_URL','http://127.0.0.1:8105/')
 sample='1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qd1 Bb4 5. Qh5 a6 6. Qxf7# 1-0'
@@ -10,7 +11,7 @@ with sync_playwright() as p:
     a.route('https://*.supabase.co/**',lambda r:r.abort())
     a.on('pageerror',lambda e:errors.append(str(e)))
     a.set_default_timeout(10000)
-    a.goto(base+'?go=gameReview',timeout=60000)
+    member_open(a,base+'?go=gameReview',timeout=60000)
     def see(s,text):
         expect(a.locator(s)).to_contain_text(text)
     def piece(square,kind):
