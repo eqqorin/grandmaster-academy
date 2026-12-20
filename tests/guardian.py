@@ -1,5 +1,6 @@
 import os
 import json
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 pool=json.load(open("assets/problems.json"))
 with sync_playwright() as p:
@@ -8,13 +9,13 @@ with sync_playwright() as p:
  a.on('pageerror',lambda e:print('error',e))
  a.set_default_timeout(9000)
  a.route("https://*.supabase.co/**",lambda r:r.abort())
- a.goto("http://127.0.0.1:8105/")
+ member_open(a,"http://127.0.0.1:8105/")
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function('navigator.serviceWorker.controller!==null')
  keys=a.evaluate("caches.keys()")
- assert any(k.endswith(':80') for k in keys),keys
+ assert any(k.endswith(':81') for k in keys),keys
  a.context.set_offline(True)
- a.reload()
+ member_reload(a)
  a.evaluate("page('progress')")
  a.click("#weeklyFive80")
  expect(a.locator("#campaignClock")).to_be_visible()
@@ -30,7 +31,7 @@ with sync_playwright() as p:
  expect(a.locator("#metrics")).to_contain_text('Complete the weekly five · 5/5')
  a.click('button:text-is("Claim 100 XP")')
  xp=a.evaluate("academyScore().xp")
- a.reload()
+ member_reload(a)
  a.evaluate("page('progress')")
  expect(a.locator('button:text-is("Claim 100 XP")')).to_have_count(0)
  assert a.evaluate("academyScore().xp")==xp

@@ -1,4 +1,4 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=80";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=81";
 import { liveInput } from "./live-input.js?v=75";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=80";
@@ -6,10 +6,9 @@ import {setupContact} from "./contact.js?v=65";
 import {setupClocks,formatClock} from "./clocks.js?v=79";
 import {premoves} from "./premove.js?v=74";
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=cloud61";
+import { access, signedIn } from "./account.js?v=81";
 import { project, publishable } from "./config.js?v=warm1";
 
-import {rpc as profileRpc} from "./gallery.js?v=80";
 const endpoint = project + "/functions/v1/academy-public";
 // Co-locate the match handler with its database for the auth, budget and game calls.
 const matchEndpoint = endpoint + "?forceFunctionRegion=us-east-1";
@@ -93,7 +92,8 @@ function button(parent, text, fn) {
 export async function request(op, args = {}, controller = new AbortController()) {
   const token = await access(),
     headers = { apikey: publishable, "Content-Type": "application/json" };
-  if (token) headers.Authorization = "Bearer " + token;
+  if (!token) throw Error("Sign in to continue.");
+  headers.Authorization = "Bearer " + token;
   const timer = setTimeout(() => controller.abort(), 14000);
   try {
     const target = ["realm","kingdom"].includes(op) ? project+"/functions/v1/academy-kingdom"
@@ -101,7 +101,7 @@ export async function request(op, args = {}, controller = new AbortController())
     const body = {
       op, ...args,
       ...(["read","join","queue"].includes(op) ? {stream:73} : {}),
-      ...(!token || ["realm","kingdom"].includes(op) ? {guest:guestKey()} : {}),
+      ...(op==="kingdom" ? {guest:guestKey()} : {}),
     };
     const fast = op === "move" && pipe.send(body,token);
     if (fast) return await fast;
@@ -418,7 +418,6 @@ function showLobby(data) {
   el("setHandle").hidden = el("nameOptions78").hidden = !signedIn();
   el("nameOptions78").open = signedIn() && !name;
   el("handle").value = name || "";
-  el("profileLevelLabel").hidden=!!name;
   el("loginOnline").hidden = signedIn();
   clocks.lobby(data,signedIn());
   el("period").value = data.period || "all";
@@ -600,7 +599,7 @@ function showGame(next, latency) {
         ? "Share privately. A verified account is required. Expires in 7 days."
         : "Share privately. The first player to join starts the clock. Expires in 30 minutes.";
       el("shareUrl").value =
-        location.origin + location.pathname + "?play=guest#play=" + game.id;
+        location.origin + location.pathname + "?play=friend#play=" + game.id;
     }
     if (game.invited) button(actions, game.kind==="friend"?"Accept challenge":"Accept rematch", () => act("join"));
     window.dispatchEvent(new CustomEvent("waiting66",{detail:game}));
@@ -841,19 +840,7 @@ for (const [id, op] of [
     run(op, { seconds, inc, rated: id === "rated" });
   };
 }
-el("saveHandle").onclick = async () => {
- const name=el("handle").value.trim();
- if(el("profileLevelLabel").hidden)return run("profile",{name});
- const level=Number(el("profileLevel").value);
- if(!level)return status("Choose your chess level first.");
- if(busy)return;
- el("saveHandle").disabled=true;
- try{
-  if(await profileRpc("academy_first_profile",{player_name:name,starting_rating:level},await access()))await run("lobby");
-  else status("Check the username and email verification. If your name is taken, choose another.");
- }catch{status("Unable to create profile. Reopen Play to check your account.");}
- finally{el("saveHandle").disabled=false;}
-};
+el("saveHandle").onclick = () => run("profile",{name:el("handle").value.trim()});
 el("period").onchange = () => run("leaders", { period: el("period").value });
 el("roomCode").onkeydown = e => { if (e.key === "Enter") el("join").click(); };
 el("join").onclick = () => {
@@ -940,12 +927,22 @@ function honor(place){
  return ["The Immortal","Grand Elite","Royal Master"][place-1] || (place<=10?"Ascendant":"");
 }
 const counters={online:"royalOnline",completed:"royalGames",active:"royalMatches"};
-let checking=false;
+let checking=false,lastInput=Date.now(),lastPulse=0,wasAway=false;
+function noteInput(){
+ lastInput=Date.now();
+ if(wasAway && lastInput-lastPulse>5000)royalCounts();
+}
+for(const name of ["pointerdown","pointermove","keydown","scroll","touchstart"])
+ document.addEventListener(name,noteInput,{passive:true});
 async function royalCounts(){
- if(document.hidden||checking)return;
+ if(checking||!navigator.onLine)return;
+ const away=document.hidden||Date.now()-lastInput>=120000;
+ if(document.hidden&&wasAway)return;
+ lastPulse=Date.now();
+ wasAway=away;
  checking=true;
  try{
- const d=await request("kingdom",{period:"pulse"});
+ const d=await request("kingdom",{period:away?"away":"pulse"});
  if(!Object.keys(counters).every(k=>Number.isSafeInteger(d[k])&&d[k]>=0))throw Error();
  for(const [key,id] of Object.entries(counters))el(id).textContent=d[key].toLocaleString();
  el("royalCountStatus").textContent="Active in the last 90 seconds · Updated "+new Date().toLocaleTimeString();
@@ -958,7 +955,7 @@ async function royalCounts(){
 }
 royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",royalCounts);
-document.addEventListener("visibilitychange",royalCounts);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastInput=Date.now();royalCounts();});
 
 import {initRealms} from "./realms.js?v=80";
 const seePlayer=initRealms(request,signedIn,honor);

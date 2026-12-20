@@ -1,5 +1,6 @@
 """Three private contexts, actual client and chess rules, ephemeral database. No production traffic."""
 import json,os,subprocess,re
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 db=subprocess.Popen(['node','tests/events.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 assert db.stdout.readline().strip()=='ready'
@@ -27,7 +28,7 @@ try:
         a.set_default_timeout(9000)
         a.add_init_script("Object.defineProperty(navigator,'share',{value:async data=>{window.shared=data}})")
         if n!=4:a.add_init_script("""sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"fixture",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
-        a.goto(base);return a
+        member_open(a,base);return a
     def visit(a,k):a.evaluate('k=>page(k)',k)
     def move(a,board,m):
         for sq in [m[:2],m[2:4]]:a.click('#'+board+'Board [data-square="'+sq+'"]')
@@ -47,7 +48,7 @@ try:
     one.click('button:text-is("Confirm vote")')
     expect(one.locator('#showmatch')).to_contain_text('Your vote')
     one.click('button:text-is("Share match")')
-    guest.goto(one.evaluate('shared.url'))
+    member_open(guest,one.evaluate('shared.url'))
     expect(guest.locator('#showmatch')).to_contain_text('Sign in with a verified email')
     expect(guest.locator('#showmatch')).not_to_contain_text('e4')
     call(0,{'op':'test-time'});owner.click('button:text-is("Refresh game")')
@@ -56,11 +57,11 @@ try:
     owner.fill('#showmatch textarea','Challenging the center.')
     owner.click('button:text-is("Play move")')
     expect(owner.locator('#showmatch')).to_contain_text('Challenging the center.')
-    guest.reload()
+    member_reload(guest)
     expect(guest.locator('#showmatch')).to_contain_text('Challenging the center.')
     guest.click('#showmatch button:text-is("Back")')
     expect(guest.locator('#showmatch')).to_contain_text('Academy played e4')
-    print('PASS hidden ballots, guest archive link, voting and owner reply with commentary',flush=True)
+    print('PASS hidden ballots, shared archive link, voting and owner reply with commentary',flush=True)
     visit(one,'creator');one.click('#creator summary:text-is("Create a free lesson")')
     one.fill('[aria-label="Lesson title"]','The Italian Game')
     one.fill('[aria-label="PGN main line"]','1. e4 e5 2. Nf3 Nc6 3. Bc4')
@@ -98,7 +99,7 @@ try:
     one.click('#reviewActions68 button:text-is("Rescue My Game")')
     one.click('button:text-is("Share rescue")')
     url=one.evaluate('shared.url');assert url.startswith(base+'#rescue=') and not 'user' in url
-    guest.goto(url);guest.reload()
+    member_open(guest,url);member_reload(guest)
     expect(guest.locator('#rescueGame')).to_contain_text('Survive six moves')
     move(guest,'rescueGame','e2e4')
     expect(guest.locator('#rescueGame')).to_contain_text('Stockfish ·')

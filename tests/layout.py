@@ -1,5 +1,6 @@
-"""Check every destination in a guest session with external services blocked."""
+"""Check every destination in a member session with external services blocked."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
@@ -7,9 +8,9 @@ with sync_playwright() as pw:
     a.route('https://*.supabase.co/**',lambda r:r.abort())
     errors=[]
     a.on('pageerror',lambda e:errors.append(str(e)))
-    a.goto('http://127.0.0.1:8105/')
+    member_open(a,'http://127.0.0.1:8105/')
     targets=a.locator('#nav button').evaluate_all('items=>items.map(i=>i.dataset.page)')
-    assert len(targets)==47
+    assert len(targets)==46
     for t in targets:
         a.evaluate('t=>page(t)',t)
         a.wait_for_timeout(85)

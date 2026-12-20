@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=cloud61";
+import { access, signedIn } from "./account.js?v=81";
 import { project, publishable } from "./config.js?v=warm1";
 
 const el = id => document.getElementById(id);
@@ -10,6 +10,8 @@ function node(tag, text, cls = "") {
   return n;
 }
 async function rpc(name, body, token) {
+  token ??= await access();
+  if (!token) throw Error("Sign in to continue.");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {

@@ -1,5 +1,6 @@
 """Exercise real pointer capture and chess.js with an isolated match transport."""
 import os, statistics
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 base=os.getenv('INPUT_URL','http://127.0.0.1:8105/')
 errors=[]
@@ -29,7 +30,7 @@ with sync_playwright() as p:
     };
     document.addEventListener("pointerup",()=>{test.up=performance.now()},true);
     """)
-    a.goto(base+'?go=online',timeout=60000)
+    member_open(a,base+'?go=online',timeout=60000)
     expect(a.locator('#liveBoard .piece-custom')).to_have_count(32)
     a.evaluate("""()=>{new MutationObserver(()=>{
       if(test.up && !test.delay && document.querySelector('#liveBoard .last'))

@@ -16,7 +16,7 @@ body main>section:not(#home) :is(h2,h3) {
 body main>section:not(#home) h2 {font-size:clamp(21px,2vw,26px)!important;font-weight:780!important}
 main>section:not(#home) :is(.panel,.layout) {min-width:0}
 main>section:not(#home) .layout {align-items:start;gap:16px}
-body main>section:not(#home) :is(.controls,.matchChoices,.stack66,.block68,.rushControls,.switch78,.watchTabs78,.fold78,.panel) button:not(.sq,.primary,[data-piece],.moveButton70,.move71,.pv71,.star71,.topic71,.title71,[data-seat],.eyeToggle,#loginOnline,#reconnect,#edit70,.chapter71):not([hidden]) {
+body main>section:not(#home) :is(.controls,.matchChoices,.stack66,.block68,.rushControls,.switch78,.fold78,.panel) button:not(.sq,.primary,[data-piece],.moveButton70,.move71,.pv71,.star71,.topic71,.title71,[data-seat],.eyeToggle,#loginOnline,#reconnect,#edit70,.chapter71):not([hidden]) {
   background:var(--control78);color:var(--ui-text);border-color:transparent;box-shadow:none;
   font-weight:620;border-radius:8px
 }
@@ -33,7 +33,7 @@ body main>section:not(#home) button:not(:disabled,.sq):hover {filter:brightness(
 body main>section:not(#home) small {line-height:1.4}
 body main>section:not(#home) p:empty {margin:0}
 body main>section:not(#home) .controls:empty {display:none}
-body main>section:not(#home) :is(.controls,.rushControls,.switch78,.watchTabs78) button:not(.sq) {min-height:44px}
+body main>section:not(#home) :is(.controls,.rushControls,.switch78) button:not(.sq) {min-height:44px}
 body main>section:not(#home) summary {cursor:pointer}
 body main>section:not(#home) button[hidden],body main>section:not(#home) [hidden] {display:none!important}
 body main :is(#players,#watch,#library,#review,#sprint,#progress,#catalog,#paths,#settings,#coach,#study:has(#studyChooser:not([hidden])),#realm,#support) {max-width:990px;margin-inline:auto}
@@ -41,17 +41,17 @@ body main :is(#course,#creator,#chessDNA,#road,#rivalry,#ghost,#groups66,#circle
 body main :is(#scanner,#importGame,#gameReview:has(#reviewWorkspace[hidden])) {max-width:680px;margin-inline:auto}
 body main :is(.feature66,.hub68)>h2 {max-width:780px;margin-inline:auto!important}
 body main :is(#sprint,#watch,#players) .galleryHeader {padding:0 0 10px!important;margin-bottom:6px;background:none!important}
-body main #watch .watchTabs78,body main #streams .watchTabs78,.switch78 {
+.switch78 {
   display:flex;align-items:center;gap:5px;padding:4px;border-radius:10px;background:var(--ui-panel);
   width:min(100%,540px);margin-bottom:16px
 }
-body main>section:not(#home) :is(.switch78,.watchTabs78) :is(button,a) {
+body main>section:not(#home) :is(.switch78) :is(button,a) {
   flex:1;align-items:center;text-align:center;padding:8px 3px;border:0!important;
   line-height:1.12;font-size:clamp(13px,2vw,16px);font-weight:700;text-decoration:none;
   min-height:44px;background:none!important;color:var(--ui-muted)!important;border-radius:8px
 }
 body main .switch78 a {display:grid;place-items:center}
-body main>section:not(#home) :is(.switch78,.watchTabs78) :is([aria-pressed=true],[aria-current=page],:hover) {
+body main>section:not(#home) :is(.switch78) :is([aria-pressed=true],[aria-current=page],:hover) {
   color:var(--ui-text)!important;background:var(--control78)!important
 }
 body main #paths .switch78 {margin-inline:auto}
@@ -210,16 +210,6 @@ body #tools62 #nav.royal-open details .toolRows66 {background:var(--ui-panel);bo
 body #tools62 #nav.royal-open details .toolRows66 button {min-height:44px;padding:8px 12px}
 body #studyChooser #compact71[aria-pressed=true] {color:var(--ui-bg);background:var(--ui-accent)}
 #studyShelf.compact71 .title71 {min-height:39px}
-body main #streamList78 button {background:var(--ui-panel);color:var(--ui-text);border:0}
-body main #streamList78 button:is(:hover,:focus-visible) {box-shadow:inset 0 0 0 2px var(--ui-accent)}
-#streamList78 small {color:var(--ui-muted)}
-#streamList78 strong {font-size:16px}
-@media (max-width:620px) {
-  body #streamList78 {gap:6px;margin:12px 0}
-  body main #streamList78 button {min-height:60px;padding:9px 13px;gap:3px}
-  #streamList78 small {font-size:12px}
-  #streamList78 button small:before {width:10px;height:10px;border-radius:50%}
-}
 body[data-ui] {background:var(--ui-bg)!important;color:var(--ui-text)}
 body main>section:not(#home) h2 {font-family:Georgia,"Times New Roman",serif!important;letter-spacing:-.02em!important}
 body[data-ui=light] {--ui-accent:#805920}

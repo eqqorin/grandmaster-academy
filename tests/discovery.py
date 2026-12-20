@@ -1,4 +1,5 @@
 """Local first-visit, share, study and offline checks."""
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 import json,os
 from pathlib import Path
@@ -17,7 +18,7 @@ with sync_playwright() as p:
  def move(board,uci):
   for s in (uci[:2],uci[2:4]):a.click('#'+board+' [data-square="'+s+'"]')
   if len(uci)==5:a.click('#promotion button:text-is("queen")')
- a.goto(base+'puzzle/')
+ member_open(a,base+'puzzle/')
  expect(a.locator('#board button')).to_have_count(64)
  shot(a,'Daily')
  a.click('#share')
@@ -29,7 +30,7 @@ with sync_playwright() as p:
  expect(a.locator('#streak')).to_contain_text('1-day')
  a.click('#share')
  assert a.evaluate('payload.url')==url
- a.goto(url)
+ member_open(a,url)
  expect(a.locator('#answer')).to_be_visible()
  a.click('#hint')
  a.click('#answer')
@@ -37,10 +38,10 @@ with sync_playwright() as p:
  a.click('#retry')
  move('board',answers[key])
  expect(a.locator('#streak')).to_contain_text('1-day')
- a.goto(base+'puzzle/?id=03SLJ')
+ member_open(a,base+'puzzle/?id=03SLJ')
  move('board','h7h8q')
  expect(a.locator('#feedback')).to_contain_text('Checkmate')
- a.goto(base+'puzzle/?id=invalid')
+ member_open(a,base+'puzzle/?id=invalid')
  expect(a.locator('#invalid')).to_be_visible()
  for w in [320,440,768,1280]:
   a.set_viewport_size(dict(width=w,height=844))
@@ -53,7 +54,7 @@ with sync_playwright() as p:
   a.wait_for_timeout(50)
  assert a.evaluate('!!navigator.serviceWorker.controller')
  a.set_viewport_size(dict(width=390,height=844))
- a.goto(base+'?go=study')
+ member_open(a,base+'?go=study')
  expect(a.locator('#studyShelf .title71')).to_have_count(12)
  expect(a.locator('#studyCount71')).to_contain_text('43 free studies')
  shot(a,'Study')
@@ -61,7 +62,7 @@ with sync_playwright() as p:
  move('readerBoard','f1c4')
  expect(a.locator('#readerStatus')).to_contain_text('Correct')
  a.fill('#studyNote','A second attacker on f7')
- a.reload()
+ member_reload(a)
  a.evaluate("page('study')")
  a.locator('#studyShelf .title71').first.click()
  expect(a.locator('#studyNote')).to_have_value('A second attacker on f7')
@@ -79,7 +80,7 @@ with sync_playwright() as p:
  assert 'Bc4' in Path(d.value.path()).read_text()
  a.click('[data-destination=home]')
  a.context.set_offline(True)
- a.goto(url)
+ member_open(a,url)
  move('board',answers[key])
  expect(a.locator('#feedback')).to_contain_text('Checkmate')
  a.click('a[href="../?go=rush"]')

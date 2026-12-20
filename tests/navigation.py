@@ -1,4 +1,5 @@
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv("CHROMIUM"),args=['--no-sandbox'])
@@ -7,7 +8,7 @@ with sync_playwright() as p:
  a.set_default_timeout(3500)
  errors=[]
  a.on("pageerror",lambda e:errors.append(str(e)))
- a.goto('http://127.0.0.1:8105/')
+ member_open(a,'http://127.0.0.1:8105/')
  for width in (390,1280,320,768):
   a.set_viewport_size(dict(width=width,height=844))
   a.wait_for_timeout(300)
@@ -36,8 +37,8 @@ with sync_playwright() as p:
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
  pages=a.locator('#nav [data-page]:not([data-page=home])').evaluate_all('items=>items.map(item=>item.dataset.page)')
- assert len(pages)==len(set(pages))==46
- assert not set(pages).intersection({"adventure","rivalry","realm","groups66"})
+ assert len(pages)==len(set(pages))==45
+ assert not set(pages).intersection({"streams","adventure","rivalry","realm","groups66"})
  assert 'hall' not in pages and not a.locator('#hall,[data-page=hall]').count()
  for target in pages:
   a.click('[data-destination=more]')

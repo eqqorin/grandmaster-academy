@@ -1,19 +1,20 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "80";
+const cacheName = prefix + "81";
 const files = [
-  "mentor80.js?v=80","history80.js?v=80","coach80.css?v=80","assets/flags80.svg","assets/flags-LICENSE.txt",
+  "members81.js?v=81","members81.css?v=81","puzzle/member.js?v=81",
+  "mentor80.js?v=81","history80.js?v=81","coach80.css?v=80","assets/flags80.svg","assets/flags-LICENSE.txt",
   "library-data.js?v=76", "move-coach.js?v=75",
-  "live-input.js?v=75", "live-stream.js?v=73", "activity.js?v=79",
-  "hub.js?v=80","match.js?v=80","practice.js?v=80","profile68.js?v=80","ui68.js?v=80","lessons68.js?v=80",
-  "discord-admin.js?v=1","daily.js?v=80","posters.js?v=67","comeback.js?v=67",
-  "realms.js?v=80", "gallery.js?v=80", "players.js?v=80", "campaign-clock.js", "sprint.js?v=80",
+  "live-input.js?v=75", "live-stream.js?v=73", "activity.js?v=81",
+  "hub.js?v=81","match.js?v=81","practice.js?v=81","profile68.js?v=81","ui68.js?v=81","lessons68.js?v=81",
+  "discord-admin.js?v=81","daily.js?v=81","posters.js?v=67","comeback.js?v=67",
+  "realms.js?v=80", "gallery.js?v=81", "players.js?v=81", "campaign-clock.js", "sprint.js?v=81",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=65", "study.js?v=80", "books.js?v=65", "entry.js?v=80","boards.js?v=80","community.js?v=80","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=80",
+  "contact.js?v=65", "study.js?v=81", "books.js?v=65", "entry.js?v=81","boards.js?v=81","community.js?v=81","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=80",
   "puzzle/","puzzle/puzzle.css?v=65","puzzle/puzzle.js?v=65","puzzle/bank.js?v=65",
-  "index.html", "clocks.js?v=79", "mate.js?v=78", "premove.js?v=74", "rush.js?v=80", "LICENSES.md", "sound.js?v=sound52",
-  "academy.css?v=layout77", "home.css?v=79", "views.css?v=79", "lobby.css?v=80", "lobby.js?v=80",
-  "dashboard.js?v=80", "streams.js?v=78", "broadcasts.js?v=78", "games78.js?v=80", "assets/knight-study.svg",
-  "app.webmanifest?v=60", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
+  "index.html", "clocks.js?v=79", "mate.js?v=78", "premove.js?v=74", "rush.js?v=81", "LICENSES.md", "sound.js?v=81",
+  "academy.css?v=layout77", "home.css?v=81", "views.css?v=81", "lobby.css?v=80", "lobby.js?v=81",
+  "dashboard.js?v=81", "games78.js?v=81", "assets/knight-study.svg",
+  "app.webmanifest?v=60", "profile-storage.js?v=81", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
@@ -21,14 +22,13 @@ const files = [
       (x) =>
         x +
         ".js" +
-        (["pieces","navigation","academy","appearance","online","coach"].includes(x) ? "?v=80" : [
-          "account",
+        (["navigation","online","account"].includes(x) ? "?v=81" : ["pieces","academy","appearance","coach"].includes(x) ? "?v=80" : [
           "arena",
           "config",
           "openings",
           "review",
         ].includes(x)
-          ? (x === "arena" ? "?v=78" : x === "account" ? "?v=cloud61" : x === "review" ? "?v=76" : x === "openings" ? "?v=78" : "?v=warm1")
+          ? (x === "arena" ? "?v=78" : x === "review" ? "?v=76" : x === "openings" ? "?v=78" : "?v=warm1")
           : x === "catalog" ? "?v=76" : ""),
     ),
   ..."64.png 180.png 192.png 512.png chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"

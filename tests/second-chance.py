@@ -1,5 +1,6 @@
 """Run an engine review, replay both branches and move time forward between visits."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright, expect
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
@@ -10,7 +11,7 @@ with sync_playwright() as pw:
     a.set_default_timeout(7000)
     errors=[]
     a.on('pageerror',lambda e:errors.append(str(e)))
-    a.goto("http://127.0.0.1:8105/")
+    member_open(a,"http://127.0.0.1:8105/")
     def home(): a.evaluate("page('home')")
     for target in [500,900,1300,1700,2100,2500]:
         a.select_option('#range79',str(target))
@@ -22,12 +23,12 @@ with sync_playwright() as pw:
         expect(a.locator('#labDifficulty')).to_have_value(str(target))
         expect(a.locator('#level')).to_contain_text('Difficulty '+str(rating))
         home()
-    a.reload()
+    member_reload(a)
     expect(a.locator('#range79')).to_have_value("2500")
     expect(a.locator('#themeChoice')).to_have_value("amethyst")
     a.evaluate("page('settings')")
     a.select_option('#themeChoice','forest')
-    a.reload()
+    member_reload(a)
     expect(a.locator('#themeChoice')).to_have_value("forest")
     print('PASS six difficulties, matching practice target and saved board preference')
     a.click('#import78')
@@ -39,7 +40,7 @@ with sync_playwright() as pw:
     expect(a.locator('#focusTitle79')).to_have_text("Second chance")
     fen=a.locator('#puzzle78').get_attribute('data-fen')
     def card():
-        return a.evaluate("fen=>JSON.parse(localStorage.getItem('gm-drills66:guest')).cards.find(c=>c.fen===fen)",fen)
+        return a.evaluate("fen=>JSON.parse(localStorage.getItem('gm-drills66:00000000-0000-0000-0000-000000000001')).cards.find(c=>c.fen===fen)",fen)
     assert card()['san']=='g4',card()
     answer=card()['bestU']
     def solve():
@@ -62,7 +63,7 @@ with sync_playwright() as pw:
     print("PASS completed Stockfish review, personal Home position, hidden solution, game and engine branches")
     for offset,step,interval in [(1,2,3),(4,3,7),(11,4,None)]:
         a.evaluate("n=>sessionStorage.testOffset=n",offset)
-        a.reload()
+        member_reload(a)
         expect(a.locator('#focusTitle79')).to_have_text("Second chance")
         expect(a.locator('#puzzle78')).to_have_attribute('data-fen',fen)
         solve()

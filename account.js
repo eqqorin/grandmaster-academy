@@ -1,3 +1,4 @@
+import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=81";
 import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
@@ -198,7 +199,10 @@ export async function access() {
       .then((next) => {
         if (session === old) { session = next; cacheSession(next); }
       })
-      .finally(() => (renewing = null));
+      .catch(error=>{
+        if(error.expired && session===old)clear();
+        throw error;
+      }).finally(() => (renewing = null));
     await renewing;
   }
   return session?.access_token;
@@ -207,16 +211,22 @@ async function connected(value) {
   session = value;
   cacheSession(value);
   if (window.academyLocalProfile !== value.user.id) {
-    location.replace(location.pathname + "?account=1");
+    location.replace(loginRoute());
     return;
   }
   el("code").value = el("playerPassword").value = "";
   info("Signed in as " + session.user.email);
   el("credentials").hidden = true;
   el("sync").hidden = false;
-  if(value.user.user_metadata?.academy_level && el("profileLevel")) el("profileLevel").value=String(value.user.user_metadata.academy_level);
-  window.dispatchEvent(new Event("identityChanged"));
-  await refresh();
+  await verifyProfile(api,clear);
+  if (session?.user?.id !== value.user.id) return;
+  try { await refresh(); }
+  catch(error) {
+    if(error.expired) throw error;
+    info("Cloud sync paused. Reconnect to restore progress.");
+    await startAcademy();
+    return;
+  }
   if (session?.user?.id !== value.user.id) return;
   const owner = localStorage.getItem("gm-sync-owner");
   if (remote && (!owner || owner === value.user.id) && pristine(validate(snapshot()))) {
@@ -228,6 +238,7 @@ async function connected(value) {
       return;
     }
   }
+  await startAcademy();
   await enableAutoSync();
   await autoSave();
 }
@@ -278,7 +289,7 @@ function comparable(data) {
   return syncJSON({...data, "gm-coach-v1":coach});
 }
 function baselineKey(owner) {
-  return "gm-profile-v1:" + owner + ":sync-baseline";
+  return "gm-profile-v81:" + owner + ":sync-baseline";
 }
 function remember(owner, row) {
   try {
@@ -350,7 +361,7 @@ async function autoSave() {
     if (remote && pristine(data) && !pristine(validate(remote.payload)))
       return conflict(data, remote.payload);
     const expected = remote?.revision || 0;
-    await api("/rest/v1/rpc/save_academy", {expected, snapshot:data});
+    await api("/rest/v1/rpc/save_academy_v81", {expected, snapshot:data});
     if (session?.user?.id !== owner) return;
     await refresh();
     if (session?.user?.id !== owner) return;
@@ -456,6 +467,7 @@ async function refresh() {
 }
 function clear() {
   resetAutoSync();
+  lockScreen();
   session = null;
   cacheSession(null);
   if (window.academyLocalProfile !== "guest") {
@@ -472,7 +484,7 @@ function clear() {
     el("newPassword").value =
     el("playerPassword").value =
       "";
-  info("Guest mode.");
+  info("Sign in to continue.");
 }
 if (
   /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(project) &&
@@ -480,12 +492,18 @@ if (
 ) {
   el("cloud").hidden = false;
   el("registerPlayer").hidden = !registrationEnabled;
-  el("loginForm").onsubmit = (e) => e.preventDefault();
+  el("loginForm").onsubmit = (e) => {e.preventDefault();el("passwordLogin").click();};
   const callback = location.origin + location.pathname;
   const key = "academy.oauth." + location.pathname;
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const code = query.get("code");
+  el("retryLogin81").onclick=()=>location.reload();
+  el("leave81").onclick=()=>el("logout").click();
+  if (window.academyLocalProfile!=="guest") {
+    el("credentials").hidden=true;
+    info("Checking your account…");
+  }
   if (!code && !fragment.has("access_token") && !fragment.has("error") && !query.has("error")) {
     (async () => {
       const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
@@ -499,10 +517,9 @@ if (
       await connected({...session, user});
     })().catch(error => {
       if (error.expired || (error instanceof SyntaxError && !session)) return clear();
-      el("credentials").hidden = true;
-      el("sync").hidden = false;
       resetAutoSync();
-      info("Cloud sync paused. Local progress retained. Reload when connected to retry.");
+      el("retry81").hidden=false;
+      info("Could not verify your account. Reconnect and try again.");
     });
   }
   if (
@@ -513,7 +530,7 @@ if (
     query.has("error")
   ) {
     history.replaceState(null, "", location.pathname + "?account=1");
-    page("account");
+    if (code) info("Completing sign-in…");
     if (code) {
       // The verifier stays in this tab and is consumed only once.
       (async () => {
@@ -547,6 +564,7 @@ if (
       el(provider).hidden = false;
       action(provider, async () => {
         if (session) throw Error("Please sign out first.");
+        loginRoute(true);
         const verifier = encode(crypto.getRandomValues(new Uint8Array(48)));
         const digest = await crypto.subtle.digest(
           "SHA-256",
@@ -572,6 +590,7 @@ if (
     if (detail === "account" && !session) loadProviders();
   });
   action("sendCode", async () => {
+    loginRoute(true);
     await api("/auth/v1/otp", {
       email: el("email").value.trim(),
       create_user: false,
@@ -605,16 +624,12 @@ if (
         throw Error(
           "Use your email and a password of at least 12 characters for signup.",
         );
-      if(register && !el("signupLevel").value){
-        el("signupOptions").open=true;
-        el("signupLevel").focus();
-        throw Error("Choose your chess level, then tap Create account.");
-      }
+      loginRoute(true);
       const data = await api(
         register
           ? "/auth/v1/signup?redirect_to=" + encodeURIComponent(callback)
           : "/auth/v1/token?grant_type=password",
-        register ? {email,password,data:{academy_level:el("signupLevel").value}} : {email,password},
+        {email,password},
       );
       el("playerPassword").value = "";
       if (data.access_token) await connected(data);
@@ -652,7 +667,7 @@ if (
     resetAutoSync();
     const expected = remote?.revision || 0;
     try {
-      await api("/rest/v1/rpc/save_academy", {
+      await api("/rest/v1/rpc/save_academy_v81", {
         expected,
         snapshot: validate(snapshot()),
       });
@@ -696,7 +711,7 @@ if (
   });
 } else
   info(
-    "Guest mode · Cloud sync is not configured. Local training and backups are available.",
+    "Sign-in is temporarily unavailable.",
   );
 
 for (const button of document.querySelectorAll(".eyeToggle")) {

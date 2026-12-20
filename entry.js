@@ -1,7 +1,7 @@
 // Only accept public, non-mutating destinations. Account callbacks and invites take precedence.
 const routes = new Set([
   "showmatch","championship","teamBoss","rescueGame","chessDNA","ghost","road","creator","coach",
-  "dailyThree", "streams", "watch", "year", "vision", "captures", "variants",
+  "dailyThree", "watch", "year", "vision", "captures", "variants",
   "rush",
   "analysisBoard",
   "gameReview",

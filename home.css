@@ -219,28 +219,6 @@ body #dashboard62 .extras78 button {justify-content:flex-start}
   #dashboard62 #today67 .sub67 select {max-width:120px}
   body #dashboard62 #recent78 button {font-size:12px}
 }
-#streams {max-width:1020px;margin:auto}
-.watchTabs78 {display:flex;gap:8px;margin-bottom:20px}
-.watchTabs78 button[aria-current] {color:var(--ui-accent);border-color:var(--ui-accent)}
-#streams :is(button,summary,input),#manage78 :is(input,button) {min-height:44px}
-#streams summary {cursor:pointer;font-weight:750}
-#streams input,#manage78 input {max-width:100%;width:100%;min-width:0;flex:1 1 230px}
-#streamList78 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;margin:20px 0}
-#streamList78 button {display:flex;flex-direction:column;align-items:start;justify-content:center;gap:5px;text-align:left;padding:13px 16px;min-height:82px;line-height:1.35;border:none;background:var(--ui-panel);color:var(--ui-text);border-radius:10px;overflow-wrap:anywhere}
-#streamList78 button small {font-weight:700;display:flex;align-items:center;gap:8px}
-#streamList78 button small:before {content:"";width:15px;height:13px;border-radius:3px;background:#7452c6}
-#streamList78 [data-platform=kick] small:before {background:#57ba2b}
-#streamList78 [data-platform=youtube] small:before {background:#df3b43}
-#streamList78 [data-platform=vimeo] small:before {background:#1ab2e1}
-#player78 {scroll-margin-top:65px;margin-bottom:24px}
-#player78 strong {margin-right:auto}
-#screen78 iframe {display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0}
-#screen78 iframe[src^="https://player.twitch.tv/"] {min-height:300px}
-#playerStatus78 {font-size:14px;margin-top:8px;color:var(--ui-muted)}
-#manage78 label {display:block;margin:12px 0}
-#adminList78>div {display:flex;gap:1em;align-items:center;justify-content:space-between;padding-block:6px;border-bottom:1px solid var(--ui-line)}
-#adminList78 span {overflow-wrap:anywhere}
-
 body #dashboard62 #return79 {font-size:14px;color:var(--ui-accent)!important}
 @container(min-width:881px) {
   #focus79:has(#return79:not([hidden])) #puzzle78 {max-width:354px;align-self:center}

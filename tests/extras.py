@@ -1,5 +1,6 @@
 """Local practice, variant wins, replay, timing, and navigation."""
 import os, re
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
@@ -9,7 +10,7 @@ with sync_playwright() as pw:
     errors=[]
     a.on('pageerror',lambda e:errors.append(str(e)))
     a.set_default_timeout(4000)
-    a.goto('http://127.0.0.1:8105/')
+    member_open(a,'http://127.0.0.1:8105/')
     a.evaluate("page('vision')")
     a.click('#vision button:text-is("Play as Black")')
     expect(a.locator('#vision .sq').first).to_have_attribute('data-square','h1')

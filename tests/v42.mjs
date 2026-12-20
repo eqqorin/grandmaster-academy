@@ -25,7 +25,7 @@ const context={URL,Request,Response,Headers,AbortController,clearTimeout,
  setTimeout:fn=>setTimeout(fn,10),
  fetch:(_url,{signal})=>{navigationSignal=signal;return new Promise(()=>{});},
  self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
- clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":79","gm-academy:"+scope+":80"],delete:n=>removed.push(n)}};
+ clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":80","gm-academy:"+scope+":81"],delete:n=>removed.push(n)}};
 const urls=vm.runInNewContext(read("sw.js")+";urls",context);
 let bytes=0;
 for(const u of urls){
@@ -54,7 +54,7 @@ events.fetch({request:{method:"GET",mode:"navigate",url:scope},respondWith:p=>re
 assert.equal(await response,scope+"index.html");
 context.fetch = async () => { throw new TypeError("Offline"); };
 await new Promise(resolve=>events.activate({waitUntil:resolve}));
-assert.deepEqual(removed,["gm-academy:"+scope+":79"]);
+assert.deepEqual(removed,["gm-academy:"+scope+":80"]);
 console.log("PASS offline shell, icons, scoped upgrade",urls.size,bytes);
 const data=new Map([["gm-academy-v1",'{"xp":93}']]);
 function tab(id){
@@ -73,11 +73,11 @@ const id="11111111-1111-1111-1111-111111111111",key="gm-academy-v1";
 const a=tab(id);
 assert.equal(a.getItem(key),null);
 a.setItem(key,"{}");
-assert.equal(tab().getItem(key),'{"xp":93}');
+assert.equal(tab().getItem(key),null);
 assert.equal(tab(id).getItem(key),"{}");
 assert.equal(tab(id.replaceAll("1","2")).getItem(key),null);
 assert.equal(data.get(key),'{"xp":93}');
-console.log("PASS guest migration and profile isolation");
+console.log("PASS beta separation and profile isolation");
 if(process.argv[2]){
  const {command}=await import(process.argv[2]);
  const state={version:4,moves:["f2f3","e7e5","g2g4"],side:"b"};
@@ -109,7 +109,7 @@ async function account(mode) {
    values.set("gm-study",JSON.stringify(mode==="diverged"?{...study,bonus:40}:
      {wins:{},tries:{},days:{},rating:1000,bonus:0,migrated:true}));
  }
- const ctx={project:"https://example.supabase.co",publishable:"sb_publishable_test",registrationEnabled:true,
+ const ctx={verifyProfile:async()=>{},startAcademy:async()=>{},lockScreen(){},loginRoute:()=>'/account',project:"https://example.supabase.co",publishable:"sb_publishable_test",registrationEnabled:true,
   document:{getElementById:ui,createElement:ui,querySelectorAll:()=>[]},window:{academyLocalProfile:id,dispatchEvent(){},addEventListener(){}},
   setInterval:f=>{tick=f},sessionStorage:storage,localStorage:storage,Event,URLSearchParams,
   navigator:{onLine:true},location:{hash:"",search:"",origin:"https://example.org",pathname:"/",replace(){},reload(){reloads++}},confirm:()=>false,
@@ -146,7 +146,7 @@ async function account(mode) {
  }
  if(mode==="offline"){
    assert.equal(storage.getItem("gm-auth-tab-v1"),saved);
-   assert.match(ui("cloudInfo").textContent,/paused/);
+   assert.match(ui("cloudInfo").textContent,/paused|verify/);
  }else if(mode==="expired")assert.equal(storage.getItem("gm-auth-tab-v1"),null);
  else{
    assert.equal(writes[0].expected,0);
@@ -155,7 +155,7 @@ async function account(mode) {
    await tick();
    assert.equal(writes[1].expected,1);
    assert.equal(storage.getItem(key),'{"1":{"level":2}}');
-   assert.match(ui("cloudInfo").textContent,/paused/);
+   assert.match(ui("cloudInfo").textContent,/paused|verify/);
    await tick();
    assert.equal(writes.length,2);
  }

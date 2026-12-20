@@ -40,12 +40,14 @@ runInNewContext(stripTypeScriptTypes(code),{Error,Deno,Chess,command,academyEven
 const start=site=>serve(new Request("https://invalid.local/academy-public",{headers:{origin:site,upgrade:"websocket"}}));
 assert.equal((await start("https://invalid.local")).status,403);
 assert.equal((await start(origin)).status,101);
-const send=async(fields,token=null)=>{
+const send=async(fields,token="valid")=>{
   reply=commit=null;
   const body={op:"move",id,guest,version:8,move:"e2e4",...fields};
   await socket.onmessage({data:JSON.stringify({n:"7",token,body})});
   assert(!JSON.stringify(reply).includes("private"));
 };
+await send({},null);
+assert.equal(reply.error,"Sign in to continue");assert(!commit);
 await send({move:"e2e5"});
 assert.equal(reply.error,"Invalid move");assert(!commit);
 await send({version:7});
@@ -55,12 +57,12 @@ assert.match(reply.error,/limit/);assert(!commit);limited=false;
 await send({},"bad");
 assert.equal(reply.error,"Sign in again");assert(!commit);
 await send({actor:"forged",outcome:"1-0",stamp:0,stream:73});
-assert.match(commit.actor,/^g:[0-9a-f]{64}$/);
+assert.equal(commit.actor,"u:"+id);
 assert.deepEqual(commit.args,{id,version:8,move:"e2e4"});
 assert.equal(reply.data.version,9);
 await send({},"valid");
 assert.equal(commit.actor,"u:"+id);
-assert.equal(verified,2);
+assert.equal(verified,6);
 assert.equal(snapshots,5);
 await send({op:"resign"});
 assert(closed);assert(!commit);

@@ -1,5 +1,6 @@
 """Check the play-first layout, links and board against the bundled chess rules."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 
 with sync_playwright() as pw:
@@ -9,7 +10,7 @@ with sync_playwright() as pw:
     a.on("pageerror",lambda e:errors.append(str(e)))
     a.route("https://*.supabase.co/**",lambda r:r.abort())
     a.set_default_timeout(4500)
-    a.goto("http://127.0.0.1:8105/")
+    member_open(a,"http://127.0.0.1:8105/")
     expect(a.locator("#puzzle78 [data-square]")).to_have_count(64)
     assert a.evaluate("""async () => {
       const {Chess} = await import('./assets/chess.mjs');
@@ -49,17 +50,14 @@ with sync_playwright() as pw:
         assert a.evaluate("!document.querySelector('#home .training62,#home .lesson62,#navChoice')")
     print('PASS ten screen sizes, five legal board previews, desktop and mobile play layout')
     for key,id in [('play','online'),('puzzle','tactics'),('learn','paths'),('year','year'),
-                   ('watch','streams'),('community','circle'),('help','support'),('settings','settings')]:
+                   ('watch','watch'),('community','circle'),('help','support'),('settings','settings')]:
         a.click('[data-icon='+key+']')
         expect(a.locator('#'+id)).to_be_visible()
         a.click('.homeLink77')
         expect(a.locator('#home')).to_be_visible()
-    a.click('.join77.guest77')
-    expect(a.locator('#email')).to_be_focused()
-    expect(a.locator('#signupLevel')).to_be_visible()
-    a.click('.login77')
-    expect(a.locator('#signupLevel')).to_be_hidden()
-    expect(a.locator('#email')).to_be_focused()
+    a.click('#myAccount78')
+    expect(a.locator('#sync')).to_be_visible()
+    expect(a.locator('#signupLevel')).to_have_count(0)
     for key,selector in [('library','#openingDrills [data-lesson]'),('progress','#royalXPBar')]:
         a.click('.rail77 [data-icon=more]')
         a.click('#nav details:has([data-page='+key+']) summary')

@@ -1,5 +1,6 @@
 """Real browser and Stockfish. All external network requests are blocked."""
 import os,json
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
@@ -8,7 +9,7 @@ with sync_playwright() as p:
  a.route('https://*.supabase.co/**',lambda r:r.abort())
  errors=[]
  a.on('pageerror',lambda e:errors.append(str(e)))
- a.goto("http://127.0.0.1:8105/")
+ member_open(a,"http://127.0.0.1:8105/")
  a.evaluate('navigator.serviceWorker.ready.then(()=>true)')
  a.wait_for_function('!!navigator.serviceWorker.controller')
  def visit(k):a.evaluate('k=>page(k)',k)
@@ -76,12 +77,12 @@ with sync_playwright() as p:
  expect(a.locator('#reviewStatus')).to_contain_text('Review complete',timeout=30000)
  expect(a.locator('#accuracy66')).to_contain_text('2 moves')
  a.select_option('#trainingSide','b')
- assert a.evaluate("JSON.parse(localStorage.getItem('gm-drills66:guest')).cards.every(c=>c.fen.split(' ')[1]==='b')")
+ assert a.evaluate("JSON.parse(localStorage.getItem('gm-drills66:00000000-0000-0000-0000-000000000001')).cards.every(c=>c.fen.split(' ')[1]==='b')")
  a.select_option('#trainingSide','w')
  a.click('#retryReview')
  expect(a.locator('#insight66')).to_contain_text('Prevent checkmate')
  shot('Mistakes')
- answer=a.evaluate("JSON.parse(localStorage.getItem('gm-drills66:guest')).cards.sort((a,b)=>b.loss-a.loss)[0].bestU")
+ answer=a.evaluate("JSON.parse(localStorage.getItem('gm-drills66:00000000-0000-0000-0000-000000000001')).cards.sort((a,b)=>b.loss-a.loss)[0].bestU")
  move(answer)
  expect(a.locator('#message66')).to_contain_text('Correct')
  visit('activity66')
@@ -94,7 +95,7 @@ with sync_playwright() as p:
         a.set_viewport_size(dict(width=w,height=844))
         assert a.evaluate("document.documentElement.scrollWidth<=innerWidth"),(k,w)
  a.context.set_offline(True)
- a.goto('http://127.0.0.1:8105/?go=explorer')
+ member_open(a,'http://127.0.0.1:8105/?go=explorer')
  expect(a.locator('#insight66')).to_contain_text('2032 lines')
  a.click('#insight66 button:has-text("e4")');expect(a.locator('#moves66')).to_contain_text('e4')
  visit('endings');expect(a.locator('#insight66 strong')).to_contain_text('mates')

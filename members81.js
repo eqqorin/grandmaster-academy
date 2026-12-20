@@ -1,0 +1,97 @@
+// Load game code only after the server validates the account and first profile.
+const el=id=>document.getElementById(id);
+const key="gm-destination81";
+let ready=false;
+export function loginRoute(remember=false) {
+  const here=location.search+location.hash;
+  const safe=s=>/^(?:\?(?:go|play|puzzle|study|rescue|daily|lesson|friend|player|exhibition|pick)=|#(?:play|study|rescue|lesson|player)=)/.test(s) &&
+    s.length<2500 && !/access_token|refresh_token|code=|error=/.test(s);
+  let target="";
+  try {
+    if(remember && safe(here))sessionStorage.setItem(key,here);
+    target=sessionStorage.getItem(key)||"";
+    if(!remember)sessionStorage.removeItem(key);
+  }catch{}
+  return location.pathname+(safe(target)?target:safe(here)?here:"");
+}
+export function lockScreen(){
+  document.body.classList.add("locked81");
+  el("welcome81").close();
+  el("retry81").hidden=true;
+}
+export async function verifyProfile(api,clear) {
+  const member=await api("/rest/v1/rpc/academy_membership",{});
+  if(member?.verified!==true)throw Error("Please confirm your email.");
+  if(member.handle)return;
+  const modal=el("welcome81"), form=el("profile81"), name=el("name81"), notice=el("setupStatus81");
+  const save=form.querySelector('[type="submit"]');
+  modal.oncancel=e=>e.preventDefault();
+  if(member.reserved)name.value=member.reserved;
+  await new Promise(resolve=>{
+    el("later81").onclick=async()=>{
+      try{await api("/auth/v1/logout?scope=local",{});}finally{clear();resolve();}
+    };
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      if(save.disabled||!form.reportValidity())return;
+      const rating=Number(form.elements.skill.value);
+      if(![400,800,1200,1600].includes(rating))return;
+      if(/^guest/i.test(name.value)){notice.textContent="Choose a name that doesn’t start with Guest.";return;}
+      save.disabled=true;
+      notice.textContent="Creating your player profile…";
+      try{
+        const ok=await api("/rest/v1/rpc/academy_first_profile",{player_name:name.value.trim(),starting_rating:rating});
+        // Another tab may already have committed the profile.
+        if(ok!==true && !(await api("/rest/v1/rpc/academy_membership",{}))?.handle){
+          notice.textContent="This name is unavailable. Try another username.";
+          name.focus();
+          return;
+        }
+        modal.close();
+        resolve();
+      }catch(error){
+        notice.textContent="Couldn’t save your profile. Check your connection and try again.";
+        if(error.expired){clear();resolve();}
+      }finally{save.disabled=false;}
+    };
+    modal.showModal();
+  });
+}
+let launched;
+export function startAcademy(){
+  return launched??=launch();
+}
+async function launch(){
+  const search=new URLSearchParams(location.search);
+  if(search.has("puzzle")){
+    const id=search.get("puzzle");
+    location.replace("./puzzle/"+(/^[\w-]{1,50}$/.test(id)?"?id="+encodeURIComponent(id):""));
+    return;
+  }
+  const files=[...el("app81").content.querySelectorAll("script")];
+  // Preload concurrently but execute in the order expected by the existing modules.
+  for(const source of files){
+    const link=document.createElement("link");
+    link.rel=source.type==="module"?"modulepreload":"preload";
+    link.as="script";
+    link.href=source.src;
+    document.head.append(link);
+  }
+  for(const source of files){
+    await new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.onload=resolve;
+      script.onerror=()=>reject(Error("Could not load the Academy."));
+      if(source.type)script.type=source.type;
+      script.src=source.src;
+      document.head.append(script);
+    });
+  }
+  document.body.classList.remove("locked81");
+  ready=true;
+  window.dispatchEvent(new Event("academyReady"));
+  if(search.has("account"))page("account");
+  window.dispatchEvent(new Event("resize"));
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
+window.addEventListener("pageshow",event=>{if(event.persisted&&ready)location.reload();});

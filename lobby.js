@@ -1,4 +1,4 @@
-import {historyRow,showMyFlag} from "./history80.js?v=80";
+import {historyRow,showMyFlag} from "./history80.js?v=81";
 // A position preview in the lobby is independent of the match and its move handlers.
 import { Chess } from "./assets/chess.mjs";
 const el = id => document.getElementById(id);
@@ -41,7 +41,7 @@ el("avatar79").append(window.academyPiece(1));
 export function showPlayer({name,rating,stats}, signed) {
   preview();
   el("identity").dataset.homePlayer=name||"";
-  el("identity").textContent = name ? name+" · "+rating+" Elo" : signed ? "Choose your player name" : "Guest";
+  el("identity").textContent = name ? name+" · "+rating+" Elo" : signed ? "Choose your player name" : "My account";
   const record = el("record79");
   record.replaceChildren();
   for (const [count,word] of [[stats.wins,"win"],[stats.draws,"draw"],[stats.games-stats.wins-stats.draws,"loss"]]) {

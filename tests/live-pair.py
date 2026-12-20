@@ -1,6 +1,7 @@
 """Two isolated touch clients, real chess rules and an ephemeral Postgres database.
 Only the network and the version notifications are simulated. No production traffic.
 """
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 import json,subprocess,os
 db=subprocess.Popen(['node','tests/clocks.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
@@ -41,7 +42,7 @@ try:
             a.on('pageerror',lambda e:errors.append(str(e)))
             a.route('https://*.supabase.co/**',route(who))
             a.set_default_timeout(7000)
-            a.goto('http://127.0.0.1:8105/?go=online')
+            member_open(a,'http://127.0.0.1:8105/?go=online')
             expect(a.locator('#liveBoard .sq')).to_have_count(64)
             return a
         white_id=int(game['side']=='w')

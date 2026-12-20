@@ -4,7 +4,7 @@
     ["Play", ["online","arena","variants","ghost","rescueGame"]],
     ["Puzzles", ["tactics","dailyThree","rush","sprint","lab","captures"]],
     ["Learn", ["study","paths","course","coach","road","creator","vision"]],
-    ["Watch & review", ["streams","watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
+    ["Games & review", ["watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
     ["Community", ["players","circle"]],
     ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
     ["Events", ["showmatch","championship","teamBoss"]],
@@ -344,7 +344,7 @@
     ["Play", "play", "online"],
     ["Puzzles", "puzzle", "tactics"],
     ["Learn", "learn", "paths"],
-    ["Watch", "watch", "streams"],
+    ["Live Games", "watch", "watch"],
     ["My year", "year", "year"],
   ];
   for (const [label, icon, id] of routes) {
@@ -360,22 +360,10 @@
   }
   rail.append(more);
   const actions = element("div", "railActions77");
-  function accountView(register) {
-    if (window.inMatch) return;
-    page("account");
-    if (!document.getElementById("credentials").hidden) {
-      document.getElementById("signupOptions").open = register;
-      document.getElementById("email").focus();
-    }
-  }
-  const join = railButton("Sign up", "", () => accountView(true));
-  const login = railButton("Log in", "", () => accountView(false));
   const account = railButton("My account", "", () => page("account"));
   account.id="myAccount78";
-  join.classList.add("guest77", "join77");
-  login.classList.add("guest77", "login77");
   account.classList.add("member77", "join77");
-  actions.append(find, join, login, account);
+  actions.append(find,account);
   const utilities = element("div", "utilities78");
   for (const [label, icon, dest] of [["Friends","community","circle"],["Help & support","help","support"],["Settings","settings","settings"]]) {
     const item = railButton(label, icon, () => page(dest));
@@ -394,7 +382,7 @@
   placeBell();
   function markRoute(id) {
     const route = ({
-      watch:"streams",variants:"online",vision:"paths",captures:"tactics",
+      variants:"online",vision:"paths",captures:"tactics",
       arena:"online", ghost:"online", rescueGame:"online",
       lab:"tactics", rush:"tactics", sprint:"tactics", coach:"paths", library:"paths",
       course:"paths", study:"paths", circle:"players", career:"players",

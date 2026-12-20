@@ -17,7 +17,7 @@ function device(){
       const fields={};
       const ui=k=>fields[k]??={closest:()=>null,after(){},append(){},before(){}};
       api.status=()=>ui("cloudInfo").textContent;
-      const ctx={project:"https://example.supabase.co",publishable:"sb_publishable_test",registrationEnabled:true,
+      const ctx={verifyProfile:async()=>{},startAcademy:async()=>{},lockScreen(){},loginRoute:()=>'/account',project:"https://example.supabase.co",publishable:"sb_publishable_test",registrationEnabled:true,
         document:{getElementById:ui,createElement:ui,querySelectorAll:()=>[],addEventListener(k,f){if(k==="visibilitychange")api.resume=f}},
         window:{academyLocalProfile:owner,dispatchEvent(){},addEventListener(){}},
         setInterval:f=>{api.tick=f},sessionStorage:storage,localStorage:storage,Event,URLSearchParams,

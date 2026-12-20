@@ -72,7 +72,7 @@ runInNewContext(stripTypeScriptTypes(source), {
 const post = async (
   body,
   expected,
-  token = false,
+  token = true,
   origin = "https://gmacademy.app",
 ) => {
   const r = await handle(
@@ -102,7 +102,9 @@ const input = {
   network_key: "fake",
   payload: { admin: true },
 };
-await post(input, 401);
+await post(input, 401,false);
+for (const op of ["lobby","queue","friend","join","read","move","social","events","pick","contact"])
+  await post({op,guest,rated:false},401,false);
 await post({ ...input, guest }, 403, false, "https://other.invalid");
 await post({ ...input, guest, id: "text" }, 400);
 await post({ ...input, guest, body: "t".repeat(1001) }, 400);
@@ -119,13 +121,7 @@ await post({ ...input, guest }, 429);
 assert.equal(calls.length, 0);
 budget = true;
 await post({ ...input, guest }, 200);
-assert.equal(
-  calls[0].actor,
-  "g:" +
-    createHash("sha256")
-      .update("academy-guest-v1:" + guest)
-      .digest("hex"),
-);
+assert.equal(calls[0].actor,"u:"+id);
 assert.deepEqual(calls[0].payload, { id: input.id });
 assert.match(calls[0].network_key, /^[a-f0-9]{64}$/);
 await post({ ...input, guest, actor: "u:" + crypto.randomUUID() }, 200, true);
@@ -134,7 +130,7 @@ assert.equal(calls.length, 2);
 console.log(
   "PASS contact handler validation, auth, network budget, server-derived identity and payload filtering",
 );
-await post({ ...input, op: "social", task: "friends", guest }, 403);
+await post({ ...input, op: "social", task: "friends", guest }, 401,false);
 await post(
   { ...input, op: "social", task: "openings", guest, moves: ["1.e4"] },
   400,
@@ -150,7 +146,7 @@ await post(
 );
 assert.equal(calls[3].actor, "u:" + id);
 assert.deepEqual(calls[3].payload, { id: input.id, name: "Opponent" });
-await post({ op: "social", task: "listed", guest }, 403);
+await post({ op: "social", task: "listed", guest }, 401,false);
 await post({ op: "social", task: "activity", guest, actor: "u:" + id }, 200);
 assert.equal(calls.at(-1).actor,calls[0].actor);
 assert.deepEqual(calls.at(-1).payload,{});
@@ -166,8 +162,8 @@ const pick = {
   actor: "fake",
   fen: "fake",
 };
-await post(pick, 403);
-await post({ ...pick, task: "insights" }, 403);
+await post(pick, 401,false);
+await post({ ...pick, task: "insights" }, 401,false);
 await post({ ...pick, task: "record" }, 403, true);
 await post({ ...pick, move: "e2e5" }, 400, true);
 assert.equal(calls.at(-1).task, "position");
@@ -197,7 +193,7 @@ const round = {
   payload: { outcome: "1-0" },
   result: "1-0",
 };
-await post(round, 400);
+await post(round, 401,false);
 await post({ ...round, move: "d2d6" }, 400, true);
 assert.equal(calls.at(-1).task, "position");
 await post(round, 200, true);
@@ -208,7 +204,7 @@ assert.deepEqual(calls.at(-1), {
   expected: 0,
   payload: { uci: "d2d4", san: "d4" },
 });
-await post({ op: "events", task: "approve", id: round.id, guest }, 400);
+await post({ op: "events", task: "approve", id: round.id, guest }, 401,false);
 await post(
   {
     op: "events",

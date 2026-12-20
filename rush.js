@@ -1,6 +1,6 @@
 import { puzzles } from "./library-data.js?v=76";
-import { rpc, flag } from "./gallery.js?v=80";
-import { access } from "./account.js?v=cloud61";
+import { rpc, flag } from "./gallery.js?v=81";
+import { access } from "./account.js?v=81";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
 let pool = [],

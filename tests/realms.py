@@ -1,4 +1,5 @@
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
  b=p.webkit.launch() if os.getenv('WEBKIT') else p.chromium.launch(args=['--no-sandbox'])
@@ -16,7 +17,7 @@ with sync_playwright() as p:
    data.update(dict(handle='Alpha',week='2026-12-14',previous='2026-12-07',house=pledges[-1] if pledges else None,wars=[dict(week='2026-12-14',zone='pass',house='veil',points=3,mine=0)],rivals=[dict(handle='Bravo',played=5,wins=2,draws=2,losses=1,recent=['W','L','D'])],career=dict(handle=req.get('handle') or 'Alpha',games=5,fast=4,longGames=1,mates=0,wins=2,draws=1,medals=[dict(month='2026-11-01',place=2)],joined='2026-01-01',rating=211)))
   r.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
  a.route('https://*.supabase.co/**',route)
- a.goto('http://127.0.0.1:8105/')
+ member_open(a,'http://127.0.0.1:8105/')
  assert not a.locator('#realm,#rivalry,[data-panel=wars]').count()
  a.evaluate("window.openRatedCareer('Bravo')")
  expect(a.locator('#realmContent')).to_contain_text('Speed specialist')

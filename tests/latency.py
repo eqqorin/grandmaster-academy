@@ -1,5 +1,6 @@
 """Timing harness for the deployed client with a deliberately slow, local test transport."""
 import os
+from member_fixture import member_open,member_reload
 from playwright.sync_api import sync_playwright, expect
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
@@ -42,7 +43,7 @@ with sync_playwright() as p:
       return Response.json({});
     };
     """)
-    a.goto('http://127.0.0.1:8105/?go=online')
+    member_open(a,'http://127.0.0.1:8105/?go=online')
     expect(a.locator("#gameStatus")).to_contain_text("Your move")
     a.evaluate("""()=>{latency.slow=true;reconnect.click()}""")
     a.wait_for_timeout(60)

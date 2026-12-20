@@ -1,4 +1,4 @@
-/* Per-tab training profile selection. Legacy records are copied, never erased. */
+/* Per-tab training profile selection. Launch progress is isolated from beta records. */
 (() => {
   const storage = window.localStorage;
   const proto = Storage.prototype;
@@ -8,19 +8,9 @@
   let saved;
   try { saved = JSON.parse(sessionStorage.getItem("gm-auth-tab-v1") || "null"); } catch {}
   const profile = saved?.access_token && valid(saved?.user?.id) ? saved.user.id : "guest";
-  const prefix = id => "gm-profile-v1:" + id + ":";
-  const legacyOwner = get.call(storage,"gm-sync-owner");
-  const legacy = valid(legacyOwner) ? legacyOwner : "guest";
-  const marker = "gm-profile-v1:legacy-copied";
-  if (!get.call(storage,marker)) {
-    for (const k of keys) {
-      const value = get.call(storage,k);
-      if (value !== null && get.call(storage,prefix(legacy)+k) === null)
-        set.call(storage,prefix(legacy)+k,value);
-    }
-    set.call(storage,marker,"1");
-  }
-  const map = (self,k) => self === storage && keys.has(String(k)) ? prefix(profile)+k : k;
+  const prefix = id => "gm-profile-v81:" + id + ":";
+  const perPlayer=/^(gm-(drills66|coach80|practice78|vision78|three-v1|v68|library65|level79):|gm-rush-v1$|gma-daily-mate-v1$)/;
+  const map=(self,k)=>self===storage && (keys.has(String(k)) || perPlayer.test(String(k))) ? prefix(profile)+k : k;
   proto.getItem = function(k) { return get.call(this,map(this,k)); };
   proto.setItem = function(k,v) { return set.call(this,map(this,k),v); };
   proto.removeItem = function(k) { return remove.call(this,map(this,k)); };
