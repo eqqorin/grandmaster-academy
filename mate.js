@@ -62,7 +62,7 @@ window.academyOutcome = (position) => {
 
 window.academyResult = ({
   position, board, side, result, reason, announce, replay, review,
-  alternate, extra = "", rematch = false, reviewNotice = "No moves to review.",
+  alternate, opponent, extra = "", rematch = false, reviewNotice = "No moves to review.",
 }) => {
   const winner = result === "1-0" ? "w" : result === "0-1" ? "b" : null;
   if (!winner && result !== "1/2-1/2") return;
@@ -106,6 +106,10 @@ window.academyResult = ({
   add("strong", score + (extra ? "  ·  " + extra : "")).className = "gameScore";
   add("h2", title).id = "mateHeading";
   add("p", cause + (winner && side ? " · " + winningSide : "")).id = "mateReason";
+  if(opponent){
+    const stats=add("button",opponent+" · View stats");
+    stats.type="button";stats.className="resultLink";stats.dataset.opponent88=opponent;
+  }
   const tip = {
     Checkmate: "The king is in check and has no legal escape.",
     Stalemate: "The player to move has no legal move, but their king is safe.",

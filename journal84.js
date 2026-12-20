@@ -83,9 +83,16 @@ function showRows(){
       (g.name||"").toLowerCase().includes(query.opponent_name.toLowerCase())):[];
   const combined=[...local,...games].sort((a,b)=>new Date(b.stamp)-new Date(a.stamp));
   for(const g of combined){
-    const b=add(root,"button",""),outcome={W:"Win",D:"Draw",L:"Loss"}[result(g)];
+    const group=add(root,"div","");
+    group.className="journalRow88";
+    const b=add(group,"button",""),outcome={W:"Win",D:"Draw",L:"Loss"}[result(g)];
     b.dataset.score=result(g);
-    add(b,"strong",outcome+" · "+(g.pgn?g.name:"vs "+(g.opponent||"Former player")));
+    if(!g.pgn&&g.opponent){
+      add(b,"strong",outcome+" · Review game");
+      const who=add(group,"button",g.opponent);
+      who.dataset.opponent88=g.opponent;
+      who.setAttribute("aria-label",g.opponent+" · View stats");
+    }else add(b,"strong",outcome+" · "+(g.pgn?g.name:"vs Former player"));
     add(b,"span",date(g.stamp)+" · "+(g.side==="w"?"White":"Black"));
     const clock=g.seconds>=86400?g.seconds/86400+"d":g.seconds/60+"+"+g.inc;
     add(b,"small",g.pgn?"Practice · Local":g.pool+" "+clock+" · "+(g.rated?"Rated":"Casual")+" · "+g.reason);

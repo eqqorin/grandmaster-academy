@@ -2,7 +2,7 @@
   const nav = document.getElementById("nav");
   const groups = [
     ["Play", ["online","arena"]],
-    ["Puzzles", ["tactics","dailyThree","rush","lab","captures"]],
+    ["Puzzles", ["tactics","dailyThree","guessElo","rush","lab","captures"]],
     ["Learn", ["coach","paths","study"]],
     ["Games & review", ["watch","gameReview","analysisBoard","review"]],
     ["Community", ["players","circle"]],
@@ -377,7 +377,7 @@
   placeBell();
   function markRoute(id) {
     const route = ({
-      variants:"online",vision:"paths",captures:"tactics",
+      variants:"online",vision:"paths",captures:"tactics",guessElo:"tactics",
       arena:"online", ghost:"online", rescueGame:"online",
       lab:"tactics", rush:"tactics", coach:"paths", library:"paths",
       course:"paths", study:"paths", circle:"players", career:"players",
@@ -421,7 +421,8 @@
   const sync = () => {
     for (const b of bottom.querySelectorAll("button")) {
       const active =
-        nav.querySelector(".active")?.dataset.page === b.dataset.destination;
+        (nav.querySelector(".active")?.dataset.page === "guessElo" ? "tactics" :
+          nav.querySelector(".active")?.dataset.page) === b.dataset.destination;
       b.classList.toggle("active", active);
       if (active) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");

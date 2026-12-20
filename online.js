@@ -1,4 +1,4 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=87";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=88";
 import { liveInput } from "./live-input.js?v=85";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=85";
@@ -396,6 +396,9 @@ function paintNames(current) {
   const white=current.side==="w", mine=white?current.white:current.black, other=white?current.black:current.white;
   const flags=flagsFor===current.id ? gameFlags : {};
   el("opName").replaceChildren(window.academyFlag(flags[other]),other+" · "+sideName(white?"b":"w"));
+  el("opName").disabled=!other||/^guest/i.test(other);
+  el("opName").dataset.opponent88=el("opName").disabled?"":other;
+  el("opName").title=el("opName").disabled?"":"View "+other+"’s record";
   el("myName").replaceChildren(window.academyFlag(flags[mine]),"You · "+sideName(current.side));
 }
 let searchPreset = null;
@@ -558,6 +561,8 @@ function showGame(next, latency) {
   }
   if (game.waiting) {
     el("opName").textContent="Waiting for opponent";
+    el("opName").disabled=true;
+    el("opName").title=el("opName").dataset.opponent88="";
     el("myName").textContent="Colors assigned at start";
   } else if (switched || paired || !el("opName").textContent) paintNames(game);
   el("rules").textContent =
@@ -597,6 +602,7 @@ function showGame(next, latency) {
     if (game.result !== "cancelled") {
       window.academyResult({
         position: board, board: el("liveBoard"), side: myColor,
+        opponent: el("opName").dataset.opponent88,
         result: game.result, reason: game.reason, announce: endedNow,
         replay: () => act("rematch"), rematch: true,
         review: game.moves.length ? review : null,
