@@ -783,3 +783,81 @@ body .quickPath54{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}body .q
 .premoveBar:not([hidden]) {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px auto;color:#e9c37e;font-size:.85rem}
 .premoveBar button,.premoveBar select {min-height:38px;padding:6px 10px}
 .premoveBar [hidden],.premoveBar[hidden]{display:none!important}
+
+/* Compact dashboard and tool drawer */
+body .academy-install-bar {border-bottom:1px solid #ffffff18!important;padding:8px max(12px,calc((100vw - 1150px)/2))!important;justify-content:flex-start!important}
+.academy-install-bar strong {display:flex;align-items:center;gap:9px;font-size:16px}
+body .academy-install-bar .royal-install {margin-left:auto!important;background:none!important;color:var(--ui-accent,#dfbc78)!important;border:none!important;box-shadow:none!important;padding:6px!important;font-size:13px}
+body main:has(#home.hidden) :is(#dashboard62,.activity62){display:none!important}
+#dashboard62,#home,.activity62 {max-width:930px;margin-inline:auto;clear:both}
+#dashboard62 {padding-top:8px}
+.quickPath62 {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+body .quickPath62 button,body .shortcuts62 button,body #nav button:not(.active) {background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ui-text)!important}
+body .quickPath62 button {display:flex;align-items:center;gap:12px;padding:18px;min-height:78px;background:#25282e!important;border:1px solid #ffffff11!important;font-size:16px;border-radius:14px;text-align:left;font-weight:600}
+body .quickPath62 button:first-child {background:#eac580!important;color:#211b13!important}
+.quickPath62 span {font:30px/1 Georgia;color:#eac580}
+.quickPath62 button:first-child span {color:inherit}
+.training62,.lesson62 {padding:20px 24px;background:#22252a;border:1px solid #ffffff10;border-radius:16px;margin-top:16px}
+.rank62,.activity62,.shortcuts62 {display:flex;align-items:center;gap:12px}
+.rank62 strong {display:block;font-size:20px}
+body #royalXP {margin-left:auto;background:transparent!important;box-shadow:none!important;border:none!important;color:#ecc47a!important;font-weight:700;font-size:17px}
+.training62 progress {display:block;width:100%;height:7px;margin:14px 0 7px;accent-color:#edc77d;border:none;background:#111317;border-radius:6px;overflow:hidden}
+.training62 progress::-webkit-progress-bar{background:#101316}
+.training62 progress::-webkit-progress-value{background:#edc77d}
+.training62 small,.lesson62 p,.activity62 {color:#b3b8c3;font-size:14px}
+.lesson62 {display:grid;align-items:center;grid-template-columns:1fr auto;gap:14px}
+body .lesson62 h2 {margin:0!important;font-size:19px!important}
+.lesson62 p {margin:4px 0 0}
+.lesson62 details {grid-column:1/-1;border-top:1px solid #85889440;padding-top:12px}
+.lesson62 summary {cursor:pointer;font-size:14px}
+.lesson62 details button {margin:10px 4px 0 0}
+body .lesson62 button.primary {background:#ebc887!important;color:#211b13!important;box-shadow:none!important;border:0!important}
+.shortcuts62,.activity62 {justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+body .shortcuts62 button {color:#eac580!important;font-size:14px}
+body .activity62 {border-top:1px solid #85889440;font-size:13px;padding:8px 0;gap:12px}
+body .activity62 button {font-size:inherit;color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;padding:4px}
+#royalCountStatus {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body #nav button.active {box-shadow:none!important;background:#d9b16c21!important;color:#eac580!important;border:1px solid transparent!important}
+body #nav button:hover,body .quickPath62 button:hover,body .shortcuts62 button:hover {border-color:#d2ae6f!important}
+body.toolsOpen62 {overflow:hidden}
+#tools62 {position:fixed;inset:0 auto 0 0;margin:0;border:0;background:#1b1d21;color:#f6f4ee;width:min(88vw,370px);height:100dvh;max-height:none;max-width:none;padding:0;overscroll-behavior:contain;overflow:auto}
+#tools62::backdrop {background:#05070bc4}
+.toolsHead62 {position:sticky;top:0;z-index:2;background:inherit;display:grid;grid-template-columns:1fr 44px;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid #ffffff1c;font-size:19px}
+.toolsHead62 input {grid-column:1/-1;width:100%;font-size:16px}
+.toolsHead62 button {font-size:24px!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0}
+body #tools62 #nav.royal-open {display:block!important;position:static;overflow:visible;box-shadow:none;background:none;border:0;padding:0 16px calc(20px + env(safe-area-inset-bottom));width:auto;max-height:none;height:auto}
+#tools62 h3 {font:700 12px system-ui!important;letter-spacing:.1em;color:#e5c384!important;text-transform:uppercase;margin:18px 10px 4px}
+body #tools62 #nav.royal-open button {width:100%;padding:10px;justify-content:flex-start;border-radius:8px;font-size:15px;letter-spacing:0}
+body #tools62 #nav.royal-open [hidden],body #tools62 #nav.royal-open [data-page=home]{display:none!important}
+body[data-ui=light] :is(.lesson62,.training62,#tools62,.quickPath62 button:not(:first-child)){background:#fff!important;color:#25252a!important}
+body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,.shortcuts62 button,#tools62 h3,.quickPath62 button:not(:first-child) span){color:#795116!important}
+@media(max-width:720px){
+ .academy-install-bar strong {font-size:14px;gap:6px}
+ .academy-install-bar .gmMark {width:34px;height:34px}
+ .quickPath62 {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body .quickPath62 button {padding:12px;gap:8px;font-size:14px;min-height:66px}
+ .quickPath62 span {font-size:25px}
+ .lesson62,.training62 {padding:15px;margin-top:12px}
+ body .shortcuts62 button {padding:7px 4px;font-size:13px}
+ body .activity62 {gap:8px;font-size:12px}
+ .rank62 strong {font-size:17px}
+ body #royalXP {font-size:15px;padding:4px}
+}
+.rankIcon62 {display:grid;place-items:center;width:42px;height:42px;color:#eac580;background:#352f26;border:1px solid #75613f;border-radius:50%;font:24px Georgia}
+.help62 {margin-top:14px}
+.help62 summary {cursor:pointer;color:var(--ui-accent)}
+body[data-ui=light] main:has(#home:not(.hidden)) {color:#25272a}
+body[data-ui=light] .academy-install-bar,body[data-ui=light] #tools62 {background:#fff!important;color:#212329!important}
+body[data-ui=light] .academy-install-bar button,body[data-ui=light] #nav button.active {color:#664411!important}
+@media(max-width:720px){
+ body main:has(#home:not(.hidden)) {padding-bottom:18px}
+ body footer {padding:12px 12px calc(90px + env(safe-area-inset-bottom));text-align:center}
+ body .academy-install-bar strong {font-size:clamp(13px,4vw,16px)}
+ body .royal-bottom button {background:none!important;box-shadow:none!important;color:#b9bec9!important}
+ body .royal-bottom button.active {background:#343231!important;color:#edca83!important}
+ body .royal-bottom-icon {text-shadow:none;color:inherit}
+}
+@media(min-width:721px){
+ body main:has(#home:not(.hidden)) #nav button:is([data-page=online],[data-page=tactics],[data-page=paths],[data-page=sprint]){display:none!important}
+ body main:has(#home:not(.hidden)) #nav button:is([data-page=watch],[data-page=players],[data-page=hall]){display:flex!important}
+}

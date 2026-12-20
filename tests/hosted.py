@@ -17,7 +17,7 @@ with sync_playwright() as p:
     a.route("https://gmacademy.app/**",local)
  a.goto("https://gmacademy.app/")
  expect(a.locator("#royalOnline")).not_to_have_text("—",timeout=17000)
- print(a.inner_text('.royal-community'),flush=True)
+ print(a.inner_text('.activity62'),flush=True)
  a.click('.royal-bottom [data-destination=more]')
  a.click('#nav [data-page=realm]')
  expect(a.locator('.zone')).to_have_count(3,timeout=16000)

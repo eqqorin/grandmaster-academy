@@ -1,0 +1,48 @@
+import os
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv("CHROMIUM"),args=['--no-sandbox'])
+ a=b.new_page(service_workers='block')
+ a.route('https://*.supabase.co/**',lambda r:r.abort())
+ a.set_default_timeout(3500)
+ errors=[]
+ a.on("pageerror",lambda e:errors.append(str(e)))
+ a.goto('http://127.0.0.1:8105/')
+ for width in (390,1280,320,768):
+  a.set_viewport_size(dict(width=width,height=844))
+  a.wait_for_timeout(300)
+  if os.getenv("SHOTS"):a.screenshot(path=f'../scratch/new{width}.jpg',full_page=True)
+  assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+  if width<721:
+   a.click('[data-destination=more]')
+   if os.getenv("SHOTS"):a.screenshot(path=f'../scratch/menu{width}.jpg')
+   a.fill('#tools62 input','rush')
+   expect(a.locator('#nav button:visible')).to_have_count(1)
+   a.click('#nav [data-page=rush]')
+   expect(a.locator('#rush')).to_be_visible()
+   a.click('[data-destination=more]')
+   a.keyboard.press('Escape')
+   expect(a.locator('#tools62')).to_be_hidden()
+   a.click('[data-destination=home]')
+  else:
+   a.select_option('#navChoice','rush')
+   expect(a.locator('#rush')).to_be_visible()
+   a.click('#nav [data-page=home]')
+  expect(a.locator('#dashboard62')).to_be_visible()
+ assert not errors,errors
+ print("PASS mobile and desktop tools")
+ a.set_viewport_size(dict(width=390,height=844))
+ pages=a.locator('#navChoice optgroup option').evaluate_all('items=>items.map(item=>item.value)')
+ assert len(set(pages))==22
+ for target in pages:
+  a.click('[data-destination=more]')
+  a.click('#nav [data-page="'+target+'"]')
+  expect(a.locator('#'+target)).to_be_visible()
+  expect(a.locator('#tools62')).to_be_hidden()
+  a.click('[data-destination=home]')
+ for target in ['online','tactics','paths','sprint','rush','gameReview','lab']:
+  a.click(':is(#dashboard62,#home) [data-go="'+target+'"]')
+  expect(a.locator('#'+target)).to_be_visible()
+  a.click('[data-destination=home]')
+ assert not errors,errors
+ print("PASS every drawer link and home shortcut")
