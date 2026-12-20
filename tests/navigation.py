@@ -25,14 +25,17 @@ with sync_playwright() as p:
    expect(a.locator('#tools62')).to_be_hidden()
    a.click('[data-destination=home]')
   else:
-   a.select_option('#navChoice','rush')
+   a.click('[data-icon=search]')
+   expect(a.locator('#tools62 input')).to_be_focused()
+   a.fill('#tools62 input','rush')
+   a.click('#nav [data-page=rush]')
    expect(a.locator('#rush')).to_be_visible()
-   a.click('#nav [data-page=home]')
+   a.click('.homeLink77')
   expect(a.locator('#dashboard62')).to_be_visible()
  assert not errors,errors
  print("PASS mobile and desktop tools")
  a.set_viewport_size(dict(width=390,height=844))
- pages=a.locator('#navChoice optgroup option').evaluate_all('items=>items.map(item=>item.value)')
+ pages=a.locator('#nav [data-page]:not([data-page=home])').evaluate_all('items=>items.map(item=>item.dataset.page)')
  assert len(pages)==len(set(pages))==45
  assert 'hall' not in pages and not a.locator('#hall,[data-page=hall]').count()
  for target in pages:

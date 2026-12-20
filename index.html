@@ -578,15 +578,12 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout76" />
+  ><link rel="stylesheet" href="academy.css?v=layout77" />
+  <link rel="stylesheet" href="home.css?v=77" />
   <script defer src="mate.js?v=75"></script><script defer src="pieces.js?v=classic48"></script><script defer src="sound.js?v=sound52"></script>
   </head>
   <body>
   <main>
-    <div class="mobile-menu">
-      <label for="navChoice">Navigate academy</label
-      ><select id="navChoice"></select>
-    </div>
     <nav id="nav">
       <button data-page="home" class="active">Home</button
       ><button data-page="realm">Kingdom Wars &amp; rivals</button><button data-page="online">Play online</button
@@ -885,44 +882,55 @@
         </div>
       </div>
     </section>
-    <div id="dashboard62" class="dashboard62">
-      <div class="quickPath62">
-        <button data-go="online"><span aria-hidden="true">♞</span>Play online</button>
-        <button data-go="arena" id="learnPlay"><span aria-hidden="true">♝</span>Play &amp; learn</button>
-        <button data-go="tactics"><span aria-hidden="true">✦</span>Puzzles</button>
-        <button data-go="paths"><span aria-hidden="true">♜</span>Learn</button>
+    <section id="home">
+      <div id="dashboard62">
+        <div class="feature77 first77">
+          <div id="demo77" role="img" aria-label="Italian Game after White develops the bishop to c4"></div>
+          <div class="copy77">
+            <h1>Play Chess Online<br>for Free</h1>
+            <p class="guest77">Play as a guest or sign in<br>for rated games.</p>
+            <p class="member77">Choose a time control and find your next opponent.</p>
+            <button class="primary" data-go="online">Play online</button>
+          </div>
+        </div>
+        <button id="banner68" data-go="showmatch" hidden></button>
+        <div class="feature77">
+          <div class="copy77">
+            <h2>Learn Chess<br>One Move at a Time</h2>
+            <p>Practice openings, spot tactics, and learn how to finish a game.</p>
+            <button data-go="paths"><span aria-hidden="true">♜</span> Explore lessons</button>
+          </div>
+          <img class="art77" src="assets/lessons77.svg" width="400" height="370" alt="" decoding="async">
+        </div>
+        <div class="feature77">
+          <img class="art77" src="assets/coach77.svg" width="400" height="370" alt="" loading="lazy" decoding="async">
+          <div class="copy77">
+            <h2>Play Against Bots</h2>
+            <p>Pick an opponent and try a new idea. Get a hint from the move coach whenever you need one.</p>
+            <button data-go="arena" id="learnPlay"><span aria-hidden="true">♞</span> Play &amp; learn</button>
+          </div>
+        </div>
+        <article id="today67" class="feature77">
+          <div class="copy77">
+            <small id="kicker67">DAILY TRAINING</small>
+            <h2 id="headline67">Your Daily Three</h2>
+            <p id="reason67">Three positions. One shared challenge.</p>
+            <button id="begin67" data-go="dailyThree">Start training</button>
+            <div class="sub67">
+              <button data-go="tactics">All puzzles</button>
+              <label>Focus <select id="goal67" aria-label="Training focus"></select></label>
+            </div>
+          </div>
+          <div id="peek67" aria-hidden="true"></div>
+        </article>
       </div>
-      <button id="banner68" data-go="showmatch" hidden></button>
-      <article id="today67">
-        <div class="pitch67">
-          <small id="kicker67">DAILY TRAINING</small>
-          <h2 id="headline67">Your Daily Three</h2>
-          <p id="reason67">Three positions. One shared challenge.</p>
-          <button id="begin67" class="primary" data-go="dailyThree">Start training</button>
-        </div>
-        <div id="peek67" aria-hidden="true"></div>
-        <div class="sub67">
-          <a href="puzzle/">Quick mate ›</a>
-          <label>Focus <select id="goal67" aria-label="Training focus"></select></label>
-        </div>
-      </article>
-      <div class="training62">
-        <div class="rank62">
-          <span class="rankIcon62" aria-hidden="true">♜</span>
-          <div><small>Training rank</small><strong id="royalRank">—</strong></div>
-          <button data-go="progress" id="royalXP" aria-label="View progress">—</button>
-        </div>
-        <progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress>
-        <small id="royalLevel"></small>
-      </div>
-    </div>
- <section id="home"></section>
     <div class="activity62">
       <span><strong id="royalOnline">—</strong> online</span>
       <button data-go="watch"><strong id="royalMatches">—</strong> live games</button>
       <span><strong id="royalGames">—</strong> played</span>
       <small id="royalCountStatus">Connecting…</small>
     </div>
+    </section>
     <section id="realm" class="hidden">
  <div class="panel realmHero"><small>THE THREE BANNERS</small><h2>Kingdom Wars</h2>
  <div class="controls" id="realmTabs"><button data-panel="wars">Territories</button><button data-panel="rivals">My rivals</button><button data-panel="career">Find a player</button></div></div>
@@ -930,6 +938,7 @@
  <div id="realmContent"></div>
 </section>
 <section id="library" class="hidden">
+      <div id="openingDrills"></div>
       <div class="panel">
         <h2>Opening encyclopedia</h2>
         <p class="muted">Learn the main line, then recall it without hints.</p>
@@ -1530,6 +1539,15 @@
     </section>
     <section class="hidden" id="progress">
       <h2>Training record</h2>
+      <div class="training62">
+        <div class="rank62">
+          <span class="rankIcon62" aria-hidden="true">♜</span>
+          <div><small>Training rank</small><strong id="royalRank">—</strong></div>
+          <strong id="royalXP">—</strong>
+        </div>
+        <progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress>
+        <small id="royalLevel"></small>
+      </div>
       <div id="metrics"></div>
     </section>
     <section id="study" class="hidden">
@@ -1732,15 +1750,15 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v76 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v77 <button data-go="support">Feedback &amp; support</button>
   </footer>
-  <script defer src="cinematic.js"></script><script defer src="openings.js?v=75"></script>
+  <script defer src="cinematic.js"></script><script defer src="openings.js?v=77"></script>
   <script type="module" src="arena.js?v=75"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=visual76"></script>
   <script defer src="coach.js"></script>
   <script defer src="review.js?v=76"></script>
-  <script defer src="navigation.js?v=nav76"></script>
+  <script defer src="navigation.js?v=nav77"></script>
   <script type="module" src="academy.js?v=76"></script>
   <script type="module" src="account.js?v=cloud61"></script>
   <script type="module" src="online.js?v=75"></script>

@@ -773,12 +773,7 @@ body .academy-install-bar .royal-install {margin-left:auto!important;background:
 body main:has(#home.hidden) :is(#dashboard62,.activity62){display:none!important}
 #dashboard62,#home,.activity62 {max-width:930px;margin-inline:auto;clear:both}
 #dashboard62 {padding-top:8px}
-.quickPath62 {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-body .quickPath62 button,body #nav button:not(.active) {background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ui-text)!important}
-body .quickPath62 button {display:flex;align-items:center;gap:12px;padding:18px;min-height:78px;background:#25282e!important;border:1px solid #ffffff11!important;font-size:16px;border-radius:14px;text-align:left;font-weight:600}
-body .quickPath62 button:first-child {background:#eac580!important;color:#211b13!important}
-.quickPath62 span {font:30px/1 Georgia;color:#eac580}
-.quickPath62 button:first-child span {color:inherit}
+body #nav button:not(.active) {background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ui-text)!important}
 .training62,.lesson62 {padding:20px 24px;background:#22252a;border:1px solid #ffffff10;border-radius:16px;margin-top:16px}
 .rank62,.activity62 {display:flex;align-items:center;gap:12px}
 .activity62 {justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -799,7 +794,7 @@ body .activity62 {border-top:1px solid #85889440;font-size:13px;padding:8px 0;ga
 body .activity62 button {font-size:inherit;color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;padding:4px}
 #royalCountStatus {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 body #nav button.active {box-shadow:none!important;background:#d9b16c21!important;color:#eac580!important;border:1px solid transparent!important}
-body #nav button:hover,body .quickPath62 button:hover {border-color:#d2ae6f!important}
+body #nav button:hover {border-color:#d2ae6f!important}
 body.toolsOpen62 {overflow:hidden}
 #tools62 {position:fixed;inset:0 auto 0 0;margin:0;border:0;background:#1b1d21;color:#f6f4ee;width:min(88vw,370px);height:100dvh;max-height:none;max-width:none;padding:0;overscroll-behavior:contain;overflow:auto}
 #tools62::backdrop {background:#05070bc4}
@@ -810,14 +805,11 @@ body #tools62 #nav.royal-open {display:block!important;position:static;overflow:
 #tools62 h3 {font:700 12px system-ui!important;letter-spacing:.1em;color:#e5c384!important;text-transform:uppercase;margin:18px 10px 4px}
 body #tools62 #nav.royal-open button {width:100%;padding:10px;justify-content:flex-start;border-radius:8px;font-size:15px;letter-spacing:0}
 body #tools62 #nav.royal-open [hidden],body #tools62 #nav.royal-open [data-page=home]{display:none!important}
-body[data-ui=light] :is(.lesson62,.training62,#tools62,.quickPath62 button:not(:first-child)){background:#fff!important;color:#25252a!important}
-body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,#tools62 h3,.quickPath62 button:not(:first-child) span){color:#795116!important}
+body[data-ui=light] :is(.lesson62,.training62,#tools62){background:#fff!important;color:#25252a!important}
+body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,#tools62 h3){color:#795116!important}
 @media(max-width:720px){
  .academy-install-bar strong {font-size:14px;gap:6px}
  .academy-install-bar .gmMark {width:34px;height:34px}
- .quickPath62 {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- body .quickPath62 button {padding:12px;gap:8px;font-size:14px;min-height:66px}
- .quickPath62 span {font-size:25px}
  .lesson62,.training62 {padding:15px;margin-top:12px}
  body .activity62 {gap:8px;font-size:12px}
  .rank62 strong {font-size:17px}
@@ -867,6 +859,11 @@ body input[type=checkbox] {accent-color:var(--ui-action);width:20px;height:20px;
 #clockOptions div {display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:5px}
 #clockOptions button {padding:5px;font-size:14px}
 #clockOptions button[aria-pressed=true] {background:var(--ui-action);color:var(--ui-ink);font-weight:700}
+#online #dailyRefresh {flex-shrink:0;white-space:nowrap}
+#online #customClock .controls {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;align-items:end}
+#online #customClock label {min-width:0;font-size:13px}
+#online #customClock input {min-width:0;width:100%;padding-inline:6px}
+#online #customApply {padding-inline:10px}
 #customClock summary {cursor:pointer;padding:6px 0;color:var(--ui-muted)}
 #online .matchChoices [hidden],#online .timeLabel small:empty {display:none!important}
 #online .matchChoices:has(#instantAI[hidden]) #invite {grid-column:1/-1}

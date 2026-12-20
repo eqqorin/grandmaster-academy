@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 370" fill="none">
+  <defs>
+    <linearGradient id="ivory"><stop stop-color="#aeaa9e"/><stop offset=".26" stop-color="#fffef2"/><stop offset=".56" stop-color="#f3efe1"/><stop offset="1" stop-color="#968e7d"/></linearGradient>
+    <linearGradient id="gold" x2=".78" y2="1"><stop stop-color="#fff1ac"/><stop offset=".55" stop-color="#f3c36d"/><stop offset="1" stop-color="#ce8037"/></linearGradient>
+    <linearGradient id="blue" x2=".8" y2=".9"><stop stop-color="#90ddff"/><stop offset=".5" stop-color="#3c9cce"/><stop offset="1" stop-color="#255989"/></linearGradient>
+    <linearGradient id="tile" x2=".7" y2="1"><stop stop-color="#aaefda"/><stop offset="1" stop-color="#279988"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#e8b04f" stop-opacity=".38"/><stop offset="1" stop-color="#a46017" stop-opacity="0"/></radialGradient>
+    <path id="slab" d="M-54-7-11-34Q0-41 11-34L54-7Q65 0 54 7L11 34Q0 41-11 34L-54 7Q-65 0-54-7"/>
+    <path id="star" d="M0-12Q1-1 9 0 1 1 0 12-1 1-9 0-1-1 0-12" fill="#ffe9ac"/>
+    <g id="step">
+      <path d="M-59 0V10Q-59 14-54 17L-11 44Q0 51 11 44L54 17Q59 14 59 10V0L0 25Z" fill="#13443e"/>
+      <use href="#slab" fill="url(#tile)" stroke="#7ce1cb" stroke-width="2"/>
+      <path d="M-17 0-3 9 19-8" stroke="#effff9" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g id="pieceBase">
+      <ellipse rx="35" ry="12" cy="6" fill="#101013" opacity=".4"/>
+      <path d="M-31 0V-6L-23-15H23L31-6V0C30 15-30 15-31 0" fill="url(#ivory)"/>
+      <ellipse rx="30" ry="9" cy="-6" fill="#f5f2e3"/>
+      <path d="M-27-8V-14L-17-26H17L27-14V-8C24 2-24 2-27-8" fill="url(#ivory)"/>
+      <ellipse rx="26" ry="7" cy="-14" fill="#fffbee"/>
+    </g>
+  </defs>
+  <path d="M77 245Q62 218 93 202L251 108M312 154Q350 205 292 231L144 320" stroke="#99cabe" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 9" opacity=".56"/>
+  <use href="#step" transform="translate(118 300) scale(.84)" opacity=".42"/>
+  <use href="#step" transform="translate(191 249) scale(.93)" opacity=".72"/>
+  <use href="#step" transform="translate(268 194)"/>
+  <circle cx="190" cy="126" r="132" fill="url(#glow)"/>
+  <g transform="translate(187 130) scale(1.26)">
+    <use href="#slab" fill="#865223" y="13"/>
+    <use href="#slab" fill="#b57a31" y="8"/>
+    <use href="#slab" fill="url(#gold)" stroke="#ffe4a2" stroke-width="2"/>
+    <use href="#slab" transform="scale(.86)" stroke="#ffefae" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(187 68)">
+    <ellipse cy="58" rx="39" ry="10" fill="#6f481b" opacity=".36"/>
+    <path d="M-42 5V38C-30 59 30 59 42 38V5Z" fill="url(#blue)"/>
+    <path d="M-42 7V20L0 38 42 20V7" fill="#193d64" opacity=".7"/>
+    <path d="M-73 2V-5L0-29 73-5V2L0 32Z" fill="#1e456c"/>
+    <path d="M-73-5 0-36 73-5 0 25Z" fill="url(#blue)" stroke="#80c5e3" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M0-6 57 6V38" stroke="#f9d581" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cy="-6" rx="8" ry="5" fill="#ffe2a1"/>
+    <path d="M52 35H62L66 57Q57 61 48 57Z" fill="url(#gold)"/>
+    <circle cx="57" cy="34" r="6" fill="#ffdc88"/>
+  </g>
+  <g transform="translate(80 188) scale(.94)">
+    <use href="#pieceBase"/>
+    <path d="M-21-15Q-8-31-11-57H11Q8-31 21-15C20-6-20-6-21-15" fill="url(#ivory)"/>
+    <ellipse cy="-55" rx="19" ry="7" fill="url(#ivory)"/>
+    <ellipse cy="-58" rx="17" ry="5" fill="#faf7e9"/>
+    <circle cy="-73" r="18" fill="url(#ivory)"/>
+    <ellipse cx="-7" cy="-81" rx="5" ry="4" fill="#fff"/>
+  </g>
+  <g transform="translate(310 127) scale(.88)">
+    <use href="#pieceBase"/>
+    <path d="M-21-15Q-13-36-15-63H15Q13-36 21-15C21-7-21-7-21-15" fill="url(#ivory)"/>
+    <path d="M-24-66H24L17-55Q0-49-17-55Z" fill="url(#ivory)"/>
+    <ellipse cy="-85" rx="26" ry="8" fill="#918b80" stroke="#e0ddce" stroke-width="3"/>
+    <path d="M-26-85-18-81V-73L-8-71V-79H8V-71L18-73V-81L26-85V-65Q0-54-26-65Z" fill="url(#ivory)"/>
+    <path d="M-22-64Q0-56 22-64" stroke="#faf7eb" stroke-width="3"/>
+  </g>
+  <use href="#star" x="95" y="67"/><use href="#star" x="260" y="267"/><use href="#star" transform="translate(344 156) scale(.6)"/>
+  <use href="#star" transform="translate(122 226) scale(.64)"/>
+</svg>
