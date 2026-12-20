@@ -202,7 +202,7 @@ Deno.serve(async (req) => {
             )))
       )
         return reply({ error: "Invalid message" }, 400);
-      if (!token && task !== "clubs" && task !== "openings")
+      if (!token && !["clubs", "openings", "activity"].includes(task))
         return reply({ error: "Sign in to use this feature" }, 403);
       return reply(
         await call("academy_social", {

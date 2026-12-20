@@ -575,7 +575,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout68" />
+  ><link rel="stylesheet" href="academy.css?v=layout69" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   </head>
   <body>
@@ -802,7 +802,7 @@
               <button id="instantAI">Stockfish · Unrated</button>
               <button id="invite">Challenge a friend</button>
             </div>
-            <p class="muted">Matchmaking games are public. Friend games and rematches are private.</p>
+            <p class="muted">Public searches show the clock and mode. Control who sees your name in Player alerts. Friend games and rematches are private.</p>
             <div class="controls" id="invitationForm">
               <label
                 >Friend’s invitation
@@ -1643,8 +1643,50 @@
       </div>
     </section>
   </main>
+  <button id="activityBell" type="button" aria-label="Player alerts" aria-haspopup="dialog" aria-controls="activityPanel" title="Player alerts">
+    <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.5 10a6.5 6.5 0 0 1 13 0c0 5 2.5 5.2 2.5 7H3c0-1.8 2.5-2 2.5-7ZM10 20a2.5 2.5 0 0 0 4 0M12 2v1"/>
+    </svg><span id="activityDot" hidden></span>
+  </button>
+  <div id="activityNotice" hidden>
+    <button id="activityOpen" type="button"></button><button id="activityDismiss" aria-label="Dismiss notification" type="button">×</button>
+  </div>
+  <div id="activityLive" role="status" aria-live="polite"></div>
+  <dialog id="activityPanel" aria-labelledby="activityTitle">
+    <div class="activityHead">
+      <h2 id="activityTitle">Player alerts</h2>
+      <button id="closeActivity" aria-label="Close player alerts" type="button" autofocus>×</button>
+    </div>
+    <div class="activityHead">
+      <small id="activityStatus" role="status">Checking activity…</small>
+      <button type="button" id="refreshActivity">Refresh</button>
+    </div>
+    <details id="activityPrefs">
+      <summary>Alerts &amp; privacy</summary>
+      <label><input type="checkbox" id="notifyQueue"> New matchmaking searches</label>
+      <label><input type="checkbox" id="notifyPeople"> Players coming online</label>
+      <small>Alerts appear while the app is open on this device. Game invitations and Daily turns stay separate.</small>
+      <label id="visibilityLabel" hidden>Show my name online and in queues to
+        <select id="activityScope">
+          <option value="hidden">Nobody</option>
+          <option value="visible">Mutual friends</option>
+          <option value="listed">All named players</option>
+        </select>
+      </label>
+      <small id="scopeFeedback" role="status"></small>
+    </details>
+    <div id="activityData" hidden>
+      <h3>Waiting for a game</h3>
+      <div id="waitingList"></div>
+      <small>Public searches show the clock and mode. Set the clock, then choose a match in Play. Pairings can change.</small>
+      <h3>Online now</h3>
+      <div id="onlineList"></div>
+      <small id="onlineHint">Only players sharing their status appear here. Activity expires after 100 seconds.</small>
+    </div>
+    <button type="button" id="activityAccount" hidden></button>
+  </dialog>
   <footer>
-    Grandmaster Academy · v68 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v69 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=67"></script>
   <script type="module" src="arena.js?v=61"></script>
@@ -1652,20 +1694,20 @@
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=67"></script>
-  <script src="navigation.js?v=nav68"></script>
+  <script src="navigation.js?v=nav69"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=68"></script>
+  <script type="module" src="online.js?v=69"></script>
   <script type="module" src="gallery.js?v=64"></script>
   <script type="module" src="players.js?v=66"></script>
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=64"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
 <script type="module" src="study.js?v=66"></script>
-<script type="module" src="boards.js?v=68"></script>
-<script type="module" src="community.js?v=68"></script>
-<script type="module" src="daily.js?v=68"></script>
-<script type="module" src="hub.js?v=68"></script>
-<script type="module" src="entry.js?v=68"></script>
+<script type="module" src="boards.js?v=69"></script>
+<script type="module" src="community.js?v=69"></script>
+<script type="module" src="daily.js?v=69"></script>
+<script type="module" src="hub.js?v=69"></script>
+<script type="module" src="entry.js?v=69"></script>
 </body>
 </html>

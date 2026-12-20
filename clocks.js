@@ -165,5 +165,5 @@ export function setupClocks(open, refresh) {
       .join(" · ");
     el("ratingPools").hidden = !named;
   }
-  return { lobby, selection: () => ({ seconds, inc }) };
+  return { lobby, choose, selection: () => ({ seconds, inc }) };
 }

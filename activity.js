@@ -1,0 +1,438 @@
+import { formatClock, pool } from "./clocks.js?v=69";
+const el = (id) => document.getElementById(id);
+const queueKey = (q) => [q.seconds, q.inc, q.rated, q.handle || ""].join("/");
+const clock = (q) =>
+  pool(q.seconds, q.inc) +
+  " · " +
+  formatClock(q.seconds, q.inc) +
+  " · " +
+  (q.rated ? "Rated" : "Casual");
+
+export function setupActivity({
+  call,
+  signedIn,
+  prepareSearch,
+  alerts,
+  onScope,
+}) {
+  const panel = el("activityPanel"),
+    bell = el("activityBell"),
+    dot = el("activityDot"),
+    notice = el("activityNotice"),
+    live = el("activityLive"),
+    scope = el("activityScope"),
+    feedback = el("scopeFeedback"),
+    refreshButton = el("refreshActivity"),
+    status = el("activityStatus"),
+    data = el("activityData"),
+    prefs = el("activityPrefs"),
+    notifyPeople = el("notifyPeople"),
+    notifyQueue = el("notifyQueue"),
+    account = el("activityAccount");
+  let current = null,
+    previous = null,
+    shown = "",
+    view = "home",
+    epoch = 0,
+    running = false,
+    followup = false,
+    timer,
+    expiry,
+    dismiss,
+    mutedUntil = 0;
+  const unread = new Set();
+  const storage = "gm-alerts-v1:" + window.academyLocalProfile;
+  let options = {};
+  try {
+    options = JSON.parse(localStorage.getItem(storage)) || {};
+  } catch {}
+  const hide = () => {
+    clearTimeout(dismiss);
+    notice.hidden = true;
+    live.textContent = "";
+    el("activityOpen").textContent = "";
+    shown = "";
+  };
+  function badge() {
+    dot.hidden = !unread.size;
+    dot.textContent = unread.size > 9 ? "9+" : String(unread.size);
+    bell.setAttribute(
+      "aria-label",
+      unread.size ? "Player alerts · " + unread.size + " new" : "Player alerts",
+    );
+  }
+  const read = () => {
+    hide();
+    unread.clear();
+    badge();
+  };
+  for (const c of [notifyPeople, notifyQueue]) {
+    c.checked = options[c.id] !== false;
+    c.onchange = () => {
+      options[c.id] = c.checked;
+      try {
+        localStorage.setItem(storage, JSON.stringify(options));
+      } catch {}
+      read();
+    };
+  }
+  function activeGame() {
+    return window.inMatch || (view === "online" && !el("match").hidden);
+  }
+  function observe(snapshot) {
+    const next = new Map();
+    const queued = new Set();
+    for (const q of snapshot.queues.slice(0, 50)) {
+      if (q.handle && notifyQueue.checked) queued.add(q.handle);
+      next.set("q:" + queueKey(q), {
+        n: q.n,
+        enabled: notifyQueue.checked,
+        text:
+          (q.handle ? q.handle + " is waiting" : q.n + " waiting") +
+          " · " +
+          clock(q),
+      });
+    }
+    for (const p of snapshot.people.slice(0, 100)) {
+      next.set("p:" + p.handle, {
+        n: 1,
+        enabled: notifyPeople.checked && !queued.has(p.handle),
+        text: p.handle + " is online",
+      });
+    }
+    for (const id of unread) if (!next.has(id)) unread.delete(id);
+    if (shown && !next.has(shown)) hide();
+    let first;
+    if (!panel.open && !activeGame()) {
+      for (const [key, item] of next) {
+        if (!item.enabled || item.n <= (previous?.get(key)?.n || 0)) continue;
+        // An initial search is useful. Do not announce an existing roster as new arrivals.
+        if (!previous && !key.startsWith("q:")) continue;
+        unread.add(key);
+        if (previous && !first) first = [key, item.text];
+      }
+    }
+    previous = next;
+    badge();
+    if (
+      first &&
+      ["home", "online", "circle"].includes(view) &&
+      !document.querySelector("dialog[open]") &&
+      Date.now() > mutedUntil
+    ) {
+      hide();
+      shown = first[0];
+      el("activityOpen").textContent = live.textContent = first[1];
+      notice.dataset.kind = shown.startsWith("q:") ? "queue" : "online";
+      notice.hidden = false;
+      mutedUntil = Date.now() + 15000;
+      dismiss = setTimeout(hide, 9000);
+    }
+  }
+  function add(parent, tag, text, cls) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    n.textContent = text;
+    parent.append(n);
+    return n;
+  }
+  function profile(row, p) {
+    const b = add(row, "button", p.handle, "who69");
+    b.onclick = () => {
+      panel.close();
+      window.openAcademyPlayer(p.handle);
+    };
+    if (p.friend) add(row, "small", "Friend", "friend69");
+  }
+  function draw() {
+    if (!current || !panel.open) return;
+    const { people, queues, named } = current;
+    const wait = el("waitingList"),
+      online = el("onlineList");
+    const oldFocus = document.activeElement?.getAttribute("data-alert-key");
+    wait.replaceChildren();
+    online.replaceChildren();
+    if (!queues.length) add(wait, "p", "No open searches right now.");
+    for (const q of queues.slice(0, 50)) {
+      const row = add(wait, "div", "", "row69"),
+        info = add(row, "div", "");
+      if (q.handle) profile(info, q);
+      else
+        add(
+          info,
+          "strong",
+          q.n + (q.n === 1 ? " player waiting" : " players waiting"),
+        );
+      add(info, "small", clock(q), "clock69");
+      const locked = !named && (q.rated || q.seconds >= 86400);
+      const choose = add(
+        row,
+        "button",
+        locked ? (signedIn() ? "Set name" : "Sign in") : "Set clock",
+        "set69",
+      );
+      choose.disabled = !!activeGame();
+      choose.onclick = () => {
+        if (activeGame() || !current?.queues.includes(q)) return;
+        panel.close();
+        if (locked) page(signedIn() ? "online" : "account");
+        else prepareSearch(q);
+      };
+      row
+        .querySelectorAll("button")
+        .forEach((b, i) => (b.dataset.alertKey = "q" + queueKey(q) + i));
+    }
+    if (queues.length > 50)
+      add(wait, "small", "Showing the first 50 searches.");
+    if (queues.length && activeGame())
+      add(wait, "small", "Return to the lobby to choose another clock.");
+    if (!people.length)
+      add(
+        online,
+        "p",
+        named
+          ? "No one is sharing their status with you right now."
+          : "Sign in and choose a player name to see who’s online.",
+      );
+    for (const p of people.slice(0, 100)) {
+      const row = add(online, "div", "", "row69");
+      profile(row, p);
+      row.querySelector("button").dataset.alertKey = "p" + p.handle;
+      const waiting = queues.some((q) => q.handle === p.handle);
+      add(
+        row,
+        "small",
+        waiting ? "Queuing" : "Online",
+        waiting ? "queued69" : "present69",
+      );
+    }
+    if (people.length > 100)
+      add(online, "small", "Showing the first 100 players.");
+    if (oldFocus) {
+      const button = [...panel.querySelectorAll("[data-alert-key]")].find(
+        (b) => b.dataset.alertKey === oldFocus,
+      );
+      (button || el("closeActivity")).focus({ preventScroll: true });
+    }
+    el("visibilityLabel").hidden = !named;
+    if (!scope.disabled) scope.value = current.scope;
+    data.hidden = false;
+    account.textContent = named
+      ? "Friends"
+      : signedIn()
+        ? "Choose player name"
+        : "Sign in";
+    account.onclick = () => {
+      panel.close();
+      page(named ? "circle" : signedIn() ? "online" : "account");
+    };
+    account.hidden = false;
+  }
+  // Reuse the same filtered response for the open profile. Never infer offline status.
+  let profileStatus;
+  function showStatus() {
+    if (!profileStatus?.isConnected) return;
+    const name = profileStatus.dataset.handle;
+    const q = current?.queues.find((item) => item.handle === name);
+    const active = current?.people.some((item) => item.handle === name);
+    profileStatus.hidden = !q && !active;
+    profileStatus.textContent = q
+      ? "Queuing · " + clock(q)
+      : active
+        ? "Online"
+        : "";
+    profileStatus.className = q ? "queued69" : "present69";
+  }
+  window.addEventListener("friendProfile66", ({ detail: { handle, head } }) => {
+    profileStatus = document.createElement("small");
+    profileStatus.dataset.handle = handle;
+    head.querySelector("h2").after(profileStatus);
+    showStatus();
+  });
+  function clear() {
+    clearTimeout(expiry);
+    current = null;
+    showStatus();
+    read();
+    data.hidden = account.hidden = el("visibilityLabel").hidden = true;
+    el("onlineList").replaceChildren();
+    el("waitingList").replaceChildren();
+  }
+  function update(snapshot) {
+    current = snapshot;
+    showStatus();
+    observe(snapshot);
+    draw();
+    clearTimeout(expiry);
+    // Do not leave an expired search clickable between polls.
+    const now = Date.now();
+    const due = Math.min(...snapshot.queues.map((q) => q.until));
+    if (Number.isFinite(due))
+      expiry = setTimeout(
+        () => {
+          if (current === snapshot)
+            update({
+              ...snapshot,
+              queues: snapshot.queues.filter((q) => q.until > Date.now()),
+            });
+        },
+        Math.max(0, due - now),
+      );
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (document.hidden || window.inMatch) return;
+    timer = setTimeout(refresh, panel.open ? 12000 : 30000);
+  }
+  async function refresh() {
+    if (document.hidden || window.inMatch || scope.disabled) return;
+    if (!signedIn() && !panel.open && !notifyQueue.checked) {
+      schedule();
+      return;
+    }
+    if (running) {
+      followup = true;
+      return;
+    }
+    clearTimeout(timer);
+    running = true;
+    refreshButton.disabled = true;
+    const ticket = epoch,
+      started = Date.now();
+    try {
+      const s = await call("activity");
+      if (
+        ticket !== epoch ||
+        document.hidden ||
+        window.inMatch ||
+        !navigator.onLine
+      )
+        return;
+      if (!Array.isArray(s.queues) || !Array.isArray(s.people)) throw Error();
+      alerts(s.turns || 0, s.invites || 0);
+      const queues = s.queues
+        .map((q) => ({ ...q, until: started + 1000 * q.ttl }))
+        .filter((q) => q.until > Date.now());
+      update({ ...s, queues });
+      status.textContent =
+        "Updated " +
+        new Date().toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit",
+        });
+    } catch {
+      if (ticket === epoch) {
+        clear();
+        status.textContent = "Activity unavailable. Retrying…";
+      }
+    } finally {
+      if (ticket === epoch) {
+        running = false;
+        refreshButton.disabled = false;
+        if (followup) {
+          followup = false;
+          refresh();
+        } else schedule();
+      }
+    }
+  }
+  function reset() {
+    epoch++;
+    clearTimeout(timer);
+    bell.hidden = false;
+    running = followup = false;
+    scope.disabled = refreshButton.disabled = false;
+    clear();
+    previous = null;
+    feedback.textContent = "";
+    status.textContent = "Checking activity…";
+    if (panel.open) panel.close();
+    refresh();
+  }
+  function open(settings = false) {
+    if (window.inMatch) return;
+    read();
+    prefs.open = settings;
+    panel.showModal();
+    draw();
+    if (!running) refresh();
+  }
+  scope.onchange = async () => {
+    const before = current?.scope || "hidden",
+      next = scope.value;
+    const ticket = ++epoch;
+    running = followup = false;
+    scope.disabled = refreshButton.disabled = true;
+    feedback.textContent = "Saving…";
+    try {
+      await call(next);
+      if (ticket !== epoch) return;
+      if (current) current.scope = next;
+      feedback.textContent = "Visibility saved.";
+      onScope();
+    } catch {
+      if (ticket === epoch) {
+        scope.value = before;
+        feedback.textContent = "Couldn’t save. Check your connection.";
+      }
+    } finally {
+      if (ticket === epoch) {
+        scope.disabled = refreshButton.disabled = false;
+        refresh();
+      }
+    }
+  };
+  bell.onclick = el("activityOpen").onclick = () => open();
+  el("activityDismiss").onclick = hide;
+  el("closeActivity").onclick = () => panel.close();
+  refreshButton.onclick = refresh;
+  panel.onclose = () => {
+    hide();
+    schedule();
+  };
+  panel.onclick = (e) => {
+    if (e.target === panel) {
+      const r = panel.getBoundingClientRect();
+      if (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      )
+        panel.close();
+    }
+  };
+  window.addEventListener("visit", ({ detail }) => {
+    view = detail;
+    hide();
+    if (!timer && !running) schedule();
+  });
+  window.addEventListener("liveStart", () => {
+    if (panel.open) panel.close();
+    bell.hidden = true;
+    clear();
+    clearTimeout(timer);
+    timer = null;
+  });
+  window.addEventListener("online", refresh);
+  window.addEventListener("offline", () => {
+    clear();
+    status.textContent = "Offline. Reconnect to refresh.";
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      clearTimeout(timer);
+      clear();
+      status.textContent = "Checking activity…";
+    } else refresh();
+  });
+  // Play leaves the live board without always changing pages.
+  new MutationObserver(() => {
+    if (!window.inMatch && bell.hidden) {
+      bell.hidden = false;
+      refresh();
+    }
+  }).observe(el("match"), { attributes: true, attributeFilter: ["hidden"] });
+  refresh();
+  return { refresh, reset, open };
+}
