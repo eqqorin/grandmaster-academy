@@ -1,3 +1,4 @@
+import { puzzles } from "./library-data.js?v=76";
 import { addPosters } from "./posters.js?v=67";
 // Private practice and public voting are separate. Only a fixed public puzzle can be shared.
 import { Chess } from "./assets/chess.mjs";
@@ -253,9 +254,7 @@ async function load() {
   if (loading) return;
   loading = true;
   try {
-    const r = await fetch("assets/problems.json");
-    if (!r.ok) throw Error();
-    bank = pool(await r.json());
+    bank = pool(await puzzles());
     home();
     if (active) enter();
   } catch {

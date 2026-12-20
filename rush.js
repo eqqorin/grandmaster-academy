@@ -1,3 +1,4 @@
+import { puzzles } from "./library-data.js?v=76";
 import { rpc, flag } from "./gallery.js?v=64";
 import { access } from "./account.js?v=cloud61";
 import { Chess } from "./assets/chess.mjs";
@@ -361,9 +362,7 @@ start.onclick = async () => {
   controls();
   try {
     if (!pool.length) {
-      const r = await fetch("assets/problems.json");
-      if (!r.ok) throw Error();
-      pool = (await r.json()).map((p) => {
+      pool = (await puzzles()).map((p) => {
         const [board, , , , , move] = p[1].split(" ");
         return [
           ...p,

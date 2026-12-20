@@ -38,10 +38,10 @@
     return svg;
   }
   const royalSheet=new Image();
-  royalSheet.src="assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png";
   // Process each piece once. Keep detached tiles, never live board nodes.
   const tiles = new Map();
   function renderedPiece(ix){
+    if (!royalSheet.src) royalSheet.src="assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png";
     const canvas=document.createElement("canvas");canvas.width=160;canvas.height=160;
     canvas.setAttribute("aria-hidden","true");
     canvas.style.cssText="position:absolute;left:2%;top:2%;width:96%;height:96%;max-width:96%;max-height:96%;display:block;pointer-events:none";
