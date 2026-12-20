@@ -77,6 +77,7 @@ export function complete(card, assisted=false) {
     card.dueDay=step===4 ? null : day()+[1,1,3,7][step];
     card.lastHelp=assisted;
     if (first) {
+      card.firstWin=!assisted;
       card.solved = Date.now();
       record("drill");
     } else record("recall");
@@ -148,6 +149,7 @@ function update() {
     try {
       cards.push({
         source, fen: r.fen,
+        lost:el("trainingSide").dataset?.result===(mine==="w"?"0-1":"1-0"),
         bestU: r.bestU,
         best: r.best,
         san: r.san,
@@ -168,7 +170,7 @@ function update() {
     const id = mark(c);
     const prev = current.get(id) || old.get(id);
     if (prev?.bestU === c.bestU) {
-      for (const k of ["solved","repetitions","dueDay","lastHelp"]) c[k]=prev[k];
+      for (const k of ["solved","repetitions","dueDay","lastHelp","firstWin"]) c[k]=prev[k];
     }
     old.delete(id);
     old.set(id, c);

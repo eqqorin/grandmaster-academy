@@ -16,7 +16,9 @@ export function premoves(board) {
     n: "Knight",
   }))
     promotion.add(new Option(name, code));
-  bar.append(note, promotion, cancel);
+  const guard=document.createElement("select");
+  guard.setAttribute("aria-label","Play only after");
+  bar.append(note, promotion, guard, cancel);
   board.after(bar);
   let from = "",
     to = "",
@@ -39,6 +41,8 @@ export function premoves(board) {
   function clear() {
     from = to = "";
     targetPly = -1;
+    guard.hidden=true;
+    guard.replaceChildren();
     promotion.hidden = true;
     promotion.value = "q";
     paint();
@@ -78,13 +82,20 @@ export function premoves(board) {
     };
     if (!possible[type]) return clear();
     to = s;
+    if(window.academyConditions){
+      guard.hidden=false;
+      guard.add(new Option("Choose reply to arm…",""));
+      guard.add(new Option("Any legal reply","*"));
+      for(const m of g.moves({verbose:true}))guard.add(new Option("Only after "+m.san,m.lan));
+    }
     promotion.hidden = !(type === "p" && /[18]$/.test(s));
     paint();
   }
-  function take(g, side, ply) {
+  function take(g, side, ply, confirmed) {
     const uci = from + to + (promotion.hidden ? "" : promotion.value);
     const ready =
-      to && targetPly === ply && g.turn() === side && !g.isGameOver();
+      to && targetPly === ply && g.turn() === side && !g.isGameOver() &&
+      (guard.hidden || guard.value==="*" || (!!guard.value && guard.value===confirmed?.lan));
     const square = from;
     waiting(false);
     return ready

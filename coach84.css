@@ -1,0 +1,73 @@
+/* Follow the Academy palette in both dark and light themes. */
+#dashboard62 :is(#homePlan84,#welcome84)[hidden],#exit84[hidden]{display:none!important}
+#dashboard62 #homePlan84,#welcome84,.line84 {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#dashboard62 :is(#homePlan84,#welcome84){border-inline-start:3px solid var(--ui-accent);padding:16px 20px;margin:14px 0}
+#dashboard62 #homePlan84>div:first-child {flex:1 1 280px;display:grid;gap:4px;min-width:0}
+#homePlan84 strong {font:700 1.32rem/1.25 Georgia,serif}
+#homeNote84,#introLesson84,#why84,#report84 small,#graph84 small {color:var(--ui-muted);font-size:.94rem}
+#day84,#dashboard62 #homeTag84 {color:var(--ui-accent);font-weight:700;font-size:.83rem;letter-spacing:.025em}
+#dashboard62 #welcome84 {display:grid;gap:10px}
+#welcome84 :is(p,h2) {margin:0}
+#dashboard62 .line84 button,#dashboard62 .history84 {padding:10px 16px;min-height:44px;background:var(--ui-panel);border:1px solid var(--ui-line);color:var(--ui-text);border-radius:9px;font-weight:650;font-size:.95rem}
+#dashboard62 .line84 button:first-child,#plan84 #start84 {background:var(--ui-action);color:var(--ui-ink)}
+#dashboard62 .history84 {margin-top:10px;color:var(--ui-accent)}
+#dashboard62 .line84 button:hover,#dashboard62 .history84:hover {filter:brightness(1.12);border-color:var(--ui-accent)}
+#prefs84,#journal84,#performance84,#plan84,#weekly84 {overflow-wrap:anywhere}
+#prefs84 .check84 {display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+body main #prefs84 .check84 input {appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:0;accent-color:var(--ui-accent);margin:0}
+.pair84 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:12px 0;align-items:end}
+.pair84 label {display:grid;gap:6px;min-width:0}
+.pair84 :is(input,select),#welcome84 select {width:100%;min-width:0}
+#prefs84 :is(details,small),#journal84 details,#weekly84,#performance84 {display:block;margin-block:14px}
+#plan84 {padding:clamp(16px,3vw,28px);border-left:3px solid var(--ui-accent)}
+#plan84 h3 {margin:6px 0;font:700 clamp(22px,3vw,29px)/1.2 Georgia,serif}
+#session84 {display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;list-style:none}
+#session84 li::before {content:"◆";font-size:.65em;color:var(--ui-accent);margin-right:9px}
+#report84,#missed84,#matches84 {display:grid;gap:8px;margin:14px 0}
+#report84 p {margin:0}
+#report84 button,#records84 {justify-self:start}
+#journal84 {max-width:930px;margin-inline:auto}
+#journal84 .line84 input {min-width:0;flex:1 1 140px}
+#graph84 svg {display:block;width:100%;max-width:680px;color:var(--ui-accent);border-bottom:1px solid var(--ui-line);margin:10px 0}
+#matches84 button {display:grid;grid-template-columns:1fr auto;text-align:left;gap:5px 10px;padding:14px;min-width:0}
+#matches84 small {grid-column:1/-1;color:var(--ui-muted)}
+#matches84 [data-score=W] strong {color:var(--ui-accent)}
+#gameReview .moveButton70[data-grade=Brilliant] b::after {content:" 💎";font-size:.8em}
+#gameReview [data-grade="Great move"] {--mark:var(--ui-accent);--signal:#186a6c}
+#gameReview [data-grade="Best move"],#gameReview [data-grade="Excellent"] {--signal:#2a724a}
+#gameReview [data-grade="Opening theory"] {--signal:#594977}
+.premoveBar {flex-wrap:wrap}
+.premoveBar select {max-width:100%}
+body.blind84 #aboard .piece-custom,body.blind84 #aboard svg,body.blind84 #aboard .spark83 {visibility:hidden!important}
+body.blind84 #aboard .sq {color:transparent!important;text-shadow:none!important}
+body.economy84 :is(main,.rail77) *,body.economy84 :is(main,.rail77) *::before,body.economy84 :is(main,.rail77) *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.economy84 .sq .piece-custom {filter:none!important}
+body[data-focus84] {overflow:hidden}
+body[data-focus84] :is(main,aside,header,footer,nav,.rail77,.mobileNav) {visibility:hidden!important}
+body[data-focus84=arena] #arena .panel:has(#aboard),body[data-focus84=online] #boardPanel {
+  position:fixed!important;inset:0!important;z-index:10000;visibility:visible!important;
+  width:100vw!important;max-width:none!important;height:100dvh!important;box-sizing:border-box;overflow:auto;
+  background:var(--ui-bg)!important;border:0!important;display:flex!important;flex-direction:column;
+  justify-content:safe center;align-items:center;gap:6px;padding:calc(50px + env(safe-area-inset-top)) 4px calc(6px + env(safe-area-inset-bottom))!important;margin:0!important
+}
+body[data-focus84] :is(#aboard,#liveBoard,#boardPanel .playerStrip) {width:min(98vw,calc(100dvh - 240px),900px)!important;max-width:none!important;flex-shrink:0}
+body[data-focus84=arena] #arena .panel:has(#aboard)>:not(#aboard,#apromo,.premoveBar,#astatus) {display:none!important}
+body[data-focus84] #exit84 {position:fixed;right:12px;top:calc(5px + env(safe-area-inset-top));min-height:40px;z-index:10002}
+@media(max-width:620px){
+  #matches84 button{grid-template-columns:1fr}
+  #homePlan84 .line84,#welcome84 .line84 {width:100%}
+  #dashboard62 .line84 button {flex:1;padding:10px 8px}
+  #session84 {display:grid}
+  #plan84 #start84 {width:100%}
+  #journal84 :is(input,select),#prefs84 :is(input,select){font-size:16px}
+}
+@media(orientation:landscape) and (max-height:550px){
+  body[data-focus84] :is(#aboard,#liveBoard,#boardPanel .playerStrip){width:calc(100dvh - 130px)!important}
+  body[data-focus84] :is(#arena .panel:has(#aboard),#boardPanel){padding-top:4px!important}
+}
+body #dashboard62 :is(#take84,#homePrimary84) {background:var(--ui-action)!important;color:var(--ui-ink)!important;box-shadow:0 2px 0 #8d6c3b}
+body #coach #plan84 {background:linear-gradient(115deg,color-mix(in srgb,var(--ui-accent) 7%,var(--ui-panel)),var(--ui-panel))!important;border:1px solid var(--ui-line)!important;border-radius:14px}
+body #coach #goalTitle84 {font:700 clamp(22px,3vw,29px)/1.18 Georgia,serif}
+#day84 {display:block;line-height:1.45}
+#home #dashboard62 #homePlan84:has(#homeTag84:empty) {display:none}
+#activityPrefs label:has(#friendOnly84) {padding-inline-start:1rem}

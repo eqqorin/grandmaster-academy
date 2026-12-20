@@ -1,6 +1,6 @@
-import {showCard} from "./custom82.js?v=82";
+import {showCard} from "./custom82.js?v=84";
 import {Chess} from "./assets/chess.mjs";
-import {rpc,renderBoard,flag} from "./gallery.js?v=81";
+import {rpc,renderBoard,flag} from "./gallery.js?v=84";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};

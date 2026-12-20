@@ -1,9 +1,7 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
-import { request } from "./online.js?v=83";
-import { startScanner } from "./scan.js?v=66";
-import { mountClock } from "./desk.js?v=66";
-import { nextDrills, record, complete, initTraining } from "./training.js?v=80";
+import { request } from "./online.js?v=84";
+import { nextDrills, record, complete, initTraining } from "./training.js?v=84";
 const el = (id) => document.getElementById(id);
 const info = el("insight66"),
   bridge = el("bridge66"),
@@ -158,6 +156,7 @@ function setTool(tool, fen) {
   }
 }
 function visit(id) {
+  if(id==="scanner"||id==="chessClock")loadTool(id);
   if (["analysisBoard", "explorer", "endings"].includes(active))
     sessions.set(active, snapshot());
   active = id;
@@ -779,12 +778,32 @@ el("paste66").onsubmit = (e) => {
       "Check the PGN. Use one legal game with 1 to 240 half-moves.";
   }
 };
-startScanner(el("scanner"), (a) => {
-  fillEditor(pack(a) + " w - - 0 1");
-  setTool("editor");
-  message("Review each piece and set the side to move before analysis.");
-});
-mountClock(el("chessClock"));
+// Load independent tools only on first entry. Keep the mounted clock so its
+// pause-on-leave handler and user settings survive navigation.
+const mounted=new Set();
+async function loadTool(id){
+  if(mounted.has(id))return;
+  mounted.add(id);
+  const status=document.createElement("p");
+  status.textContent="Loading…";el(id).append(status);
+  try{
+    if(id==="scanner"){
+      const {startScanner}=await import("./scan.js?v=66");
+      startScanner(el(id),a=>{
+        fillEditor(pack(a)+" w - - 0 1");setTool("editor");
+        message("Review each piece and set the side to move before analysis.");
+      });
+    }else{
+      const {mountClock}=await import("./desk.js?v=66");
+      mountClock(el(id));
+    }
+    status.remove();
+  }catch{
+    mounted.delete(id);status.textContent="Couldn’t load this tool. ";
+    const retry=document.createElement("button");retry.textContent="Retry";
+    retry.onclick=()=>{status.remove();loadTool(id);};status.append(retry);
+  }
+}
 initTraining();
 window.addEventListener("visit", (e) => visit(e.detail));
 window.addEventListener("liveStart", () => {

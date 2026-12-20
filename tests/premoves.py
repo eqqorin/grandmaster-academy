@@ -51,6 +51,22 @@ with sync_playwright() as p:
     assert len(sent)==1,sent
     print('PASS online cancellation, legal submission once, conditional capture rejected')
     member_reload(a)
+    expect(a.locator("#liveBoard")).to_be_visible()
+    expect(a.locator("#liveMoves")).to_contain_text("Nc6")
+    a.click("#focusOnline84")
+    expect(a.locator("#myTime")).to_be_visible()
+    expect(a.locator("#opTime")).to_be_visible()
+    expect(a.locator("#gameActions")).to_be_hidden()
+    a.keyboard.press("Escape")
+    expect(a.locator("#gameActions")).to_be_visible()
+    assert len(sent)==1
+    print("PASS automatic match recovery without replaying a move, online focus and clocks")
+    # New practice tab without an interrupted match.
+    a.close()
+    a=b.new_page(viewport={'width':390,'height':844},service_workers='block')
+    a.on('pageerror',lambda e:errors.append(str(e)))
+    a.route('https://*.supabase.co/**',lambda r:r.abort())
+    member_open(a,'http://127.0.0.1:8105/')
     a.evaluate("page('arena')")
     a.click('#startSim')
     tap('aboard','e2e4')
@@ -65,7 +81,7 @@ with sync_playwright() as p:
     print('PASS simulator and reset')
     cases=a.evaluate("""async()=>{
       const {Chess}=await import('./assets/chess.mjs');
-      const {premoves}=await import('./premove.js?v=74');
+      const {premoves}=await import('./premove.js?v=84');
       const root=document.createElement('div');
       document.body.append(root);
       const queue=premoves(root);

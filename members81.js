@@ -47,6 +47,11 @@ export async function verifyProfile(api,clear) {
           name.focus();
           return;
         }
+        if(ok===true)try {
+          const prefix="gm84:"+window.academyLocalProfile+":";
+          localStorage.setItem(prefix+"intro","true");
+          localStorage.setItem(prefix+"rating",String(rating));
+        }catch{}
         modal.close();
         resolve();
       }catch(error){

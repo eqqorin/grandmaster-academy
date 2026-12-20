@@ -1,14 +1,14 @@
-import {historyRow,showMyFlag} from "./history80.js?v=81";
-import { recallQueue,openDrill,recallStatus } from "./training.js?v=80";
+import {historyRow,showMyFlag} from "./history80.js?v=84";
+import { recallQueue,openDrill,recallStatus } from "./training.js?v=84";
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=81";
-import { quickStart, request, prepareSearch } from "./online.js?v=83";
+import { signedIn } from "./account.js?v=84";
+import { quickStart, request, prepareSearch } from "./online.js?v=84";
 import { formatClock, pool } from "./clocks.js?v=79";
-import { homePuzzle, nextLesson } from "./academy.js?v=83";
+import { homePuzzle, nextLesson } from "./academy.js?v=84";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
-import { flag,rpc } from "./gallery.js?v=81";
+import { flag,rpc } from "./gallery.js?v=84";
 
 const el = id => document.getElementById(id);
 const art = {
@@ -113,7 +113,7 @@ window.addEventListener("reviewCardsChanged",()=>{
 });
 let loadingDaily=false,dailyLoaded=0;
 async function dailyPreview(){
-  if(loadingDaily||Date.now()-dailyLoaded<30000)return;
+  if(loadingDaily||window.inMatch||(Math.floor(dailyLoaded/86400000)===Math.floor(Date.now()/86400000) && Date.now()-dailyLoaded<300000))return;
   loadingDaily=true;
   const label=el("dailySide78");
   try{
@@ -134,7 +134,7 @@ function training() {
   const streak=drill.trained>=day-1 ? Number(drill.streak)||0 : 0;
   el("streak78").querySelector("b").textContent = streak ? streak+"-day streak" : "Start a streak";
   if(homeVisible()) dailyPreview();
-  const lesson = nextLesson();
+  const lesson = window.academyGuide84?.() || nextLesson();
   board("lessonBoard78",lesson.fen,lesson.fen.split(" ")[1] === "b");
   el("next78").textContent = lesson.name;
   el("lesson78").querySelector(".face78").textContent = lesson.done ? "Replay lesson" : "Next lesson";
@@ -146,7 +146,7 @@ function training() {
   const note=el("return79");
   note.textContent=recallStatus();
   note.hidden=!note.textContent;
-  const puzzle = personalMode ? c : homePuzzle(Number(range.value)||undefined);
+  const puzzle = personalMode ? c : homePuzzle(Number(range.value)||window.academyHome84?.rating||undefined);
   if (!puzzle) return;
   const black=puzzle.fen.split(" ")[1]==="b";
   board("puzzle78",puzzle.fen,black);
@@ -267,6 +267,9 @@ async function reloadHome(force=false) {
     if (rev !== generation || !homeVisible()) {if(rev===generation) refreshed=0;return;}
     active = !!data.active;
     identity(data.name);
+    window.academyHome84=data;
+    window.dispatchEvent(new CustomEvent("home84",{detail:data}));
+    if(homeVisible())training();
     if (player) {
       const name = player;
       window.academyFlags([name]).then(flags=>{
@@ -311,12 +314,12 @@ window.addEventListener("online",()=>reloadHome(true));
 document.addEventListener("visibilitychange",()=>{ if (!document.hidden) reloadHome(); });
 window.addEventListener("pageshow",()=>reloadHome());
 window.addEventListener("academyReady",()=>reloadHome());
-setInterval(()=>{if (homeVisible() && !document.hidden) training();},60000);
+setInterval(()=>{if (homeVisible() && !document.hidden && !window.inMatch && !window.academyEco) training();},60000);
 for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=83");
+      const {show} = await import("./games78.js?v=84");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

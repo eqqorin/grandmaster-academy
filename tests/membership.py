@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  a.on("pageerror",lambda e:errors.append(str(e)))
  user=dict(id='00000000-0000-0000-0000-000000000001',email_confirmed_at='2026-12-20',email='sample@example.invalid')
  session=dict(access_token='member-test',refresh_token='refresh',user=user)
- handle=None;state="empty";waiting=False
+ handle=None;state="empty";waiting=False;people=[]
  def api(route):
     global handle
     req=route.request
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         if op.get('task')=='activity':
             if state=='error':return send({},502)
             queues=[dict(seconds=180,inc=2,n=1,ttl=60,rated=False)] if waiting else []
-            return send(dict(named=True,scope='hidden',availability=state,people=[],queues=queues))
+            return send(dict(named=True,scope='hidden',availability=state,people=people,queues=queues))
         if op.get('op')=='lobby':return send(dict(stats=dict(wins=0,draws=0,games=0),name=handle,history=[],rating=1200,leaders=[]))
     return send({})
  a.route('https://*.supabase.co/**',api)
@@ -88,6 +88,24 @@ with sync_playwright() as pw:
  expect(a.locator('#welcome81')).to_be_hidden()
  expect(a.locator('#activityBell')).to_have_attribute("data-presence","empty")
  assert len(profiles)==2
+ expect(a.locator('#welcome84')).to_be_visible()
+ a.click('#skip84')
+ expect(a.locator('#welcome84')).to_be_hidden()
+ a.click('#activityBell')
+ a.click('#activityPrefs summary')
+ a.check('#friendOnly84')
+ a.click('#closeActivity')
+ people=[dict(handle='Other',friend=False,away=False)]
+ state='active'
+ a.evaluate("window.dispatchEvent(new Event('online'))")
+ expect(a.locator('#activityBell')).to_have_attribute("data-presence","active")
+ expect(a.locator('#activityDot')).to_be_hidden()
+ people.append(dict(handle='Teammate',friend=True,away=False))
+ a.evaluate("window.dispatchEvent(new Event('online'))")
+ expect(a.locator('#activityOpen')).to_contain_text("Teammate is online")
+ expect(a.locator('#activityDot')).to_have_text('1')
+ people=[];state='empty'
+ print("PASS onboarding skip and friends-only online alerts")
  assert a.evaluate("document.documentElement.scrollWidth<=innerWidth")
  def check(value):
     a.evaluate("window.dispatchEvent(new Event('online'))")
