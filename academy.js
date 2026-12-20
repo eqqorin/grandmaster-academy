@@ -384,14 +384,14 @@ function campaign() {
     battle=title?{title,weekly,week:weekStart(),rows}:null;
     exam = rows.slice(); chapter = -1; item = exam[0]; restart(eventId); page("lab");
   };
-  root.append(node("h2","The Road to Mastery"),node("p","Seven kingdoms. Complete lessons, pass tactical trials without help, and defeat each guardian to advance. Solve in under 30 seconds without mistakes or hints for +5 XP. Replays can still earn mastery."));
+  root.append(node("h2","The Road to Mastery"),node("p","Complete lessons and defeat guardians to advance through seven kingdoms. Clean solves under 30 seconds earn +5 XP. Replays can earn mastery."));
   const rule = el("timeRule").cloneNode(true);
   rule.removeAttribute("id");
   root.append(rule);
   const eventWeek=weekStart(), trialRows=weeklyTrial();
   const pending=trialRows.filter(r=>!state.questClaims?.[weekStart()+":guard:"+r[0]]);
   const guard=node("article","");guard.className="guardian panel";
-  const fight=node("button",pending.length?"Face the guardian":"Replay guardian",()=>eventWeek!==weekStart()?campaign():launch(pending.length?pending:trialRows,"weekly:"+eventWeek,"The Sapphire Sentinel",true));
+  const fight=node("button",pending.length?"Start challenge":"Replay guardian",()=>eventWeek!==weekStart()?campaign():launch(pending.length?pending:trialRows,"weekly:"+eventWeek,"The Sapphire Sentinel",true));
   fight.disabled=!trialRows.length;
   guard.append(node("small","WEEKLY GUARDIAN"),node("h3","The Sapphire Sentinel"),node("p",trialRows.length?5-pending.length+" / 5 clean solves · Claim 100 XP in Quests":"Loading positions…"),fight,node("button","Quests",()=>page("progress")));
   root.append(guard);
