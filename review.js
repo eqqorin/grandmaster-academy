@@ -11,6 +11,7 @@
     rows = [],
     ChessRules,
     chosen = -1,
+    branch = -1,
     mode = "played",
     filter = "All",
     flipped = false,
@@ -44,8 +45,11 @@
   function reset() {
     rows = [];
     chosen = -1;
+    branch = -1;
     touched = false;
     filter = "All";
+    E("reviewSummary").hidden = false;
+    E("filters71").setAttribute("aria-expanded", "true");
     mode = "played";
     flipped = E("trainingSide").value === "b";
     E("reviewWorkspace").hidden = E("trainSummary").hidden = true;
@@ -137,8 +141,11 @@
     const g = new ChessRules(r.fen),
       best = mode === "best",
       before = mode === "before";
-    const m = before ? null : g.move(best ? r.bestU : r.played);
-    const mark = best ? "✓" : symbols[r.label] || "";
+    let m = null;
+    if (branch >= 0) {
+      for (const san of r.line.slice(0, branch + 1)) m = g.move(san);
+    } else if (!before) m = g.move(best ? r.bestU : r.played);
+    const mark = best ? (branch > 0 ? "" : "✓") : symbols[r.label] || "";
     const surface = E("reviewBoard");
     surface.replaceChildren();
     stage.dataset.grade = best ? "Best" : r.label;
@@ -168,17 +175,36 @@
             : "empty"),
       );
       if (sq === m?.from || sq === m?.to) d.classList.add("move70");
-      if (i >= 56 || i % 8 === 0) add(d, "span", sq, "coord");
+      if (i >= 56) add(d, "span", sq[0], "coord file71");
+      if (i % 8 === 7) add(d, "span", sq[1], "coord rank71");
       if (sq === m?.to && mark) add(d, "span", mark, "mark70");
     }
     drawArrow(m);
     const value = best || before ? r.before : r.after;
-    const evaluation = before ? r.beforeText : best ? r.bestText : r.afterText;
+    // A root score is not a fresh evaluation of a deeper variation.
+    const evaluation =
+      branch > 0
+        ? g.isCheckmate()
+          ? g.turn() === "w"
+            ? "0–1"
+            : "1–0"
+          : g.isDraw()
+            ? "½–½"
+            : "—"
+        : before
+          ? r.beforeText
+          : best
+            ? r.bestText
+            : r.afterText;
     const meter = E("meter70");
     const white = 50 + 47 * Math.tanh(value / 4);
     meter.firstElementChild.style.height =
       (flipped ? 100 - white : white) + "%";
     meter.dataset.flip = String(flipped);
+    meter.style.visibility = branch > 0 ? "hidden" : "";
+    E("eval71").title =
+      "Evaluation bar · " +
+      (branch > 0 ? "Return to the game for scores" : evaluation);
     meter.setAttribute("aria-label", "White evaluation " + evaluation);
     meter.lastElementChild.textContent = evaluation;
     meter.lastElementChild.classList.toggle(
@@ -205,6 +231,16 @@
         ? (r.side === "w" ? "White" : "Black") +
           " to move. Compare the two continuations."
         : r.reason;
+    if (branch >= 0) {
+      E("reviewPosition").textContent =
+        "Engine line · " + notation(r, branch, true) + r.line[branch];
+      E("reason70").textContent =
+        "Move " +
+        (branch + 1) +
+        " of " +
+        r.line.length +
+        " · Select Played to return to the game.";
+    }
     E("analysis70").dataset.grade = best ? "Best" : r.label;
     E("played70").textContent = "Played " + r.san;
     E("reviewAlternative").textContent = "Best " + r.best;
@@ -215,7 +251,27 @@
       ["reviewAlternative", "best"],
     ])
       E(id).setAttribute("aria-pressed", String(k === mode));
-    E("variation70").textContent = r.number + " " + r.variation;
+    if (
+      E("variation70").dataset.ply !== String(chosen) ||
+      E("variation70").dataset.run !== String(run)
+    ) {
+      const detail = E("variation70");
+      detail.dataset.ply = String(chosen);
+      detail.dataset.run = String(run);
+      detail.replaceChildren();
+      appendLine(detail, r, chosen);
+    }
+    for (const btn of E("reviewWorkspace").querySelectorAll(
+      ".pv71[aria-current]",
+    ))
+      btn.removeAttribute("aria-current");
+    if (best)
+      for (const btn of E("reviewWorkspace").querySelectorAll(
+        '[data-line="' + chosen + '"][data-at="' + Math.max(0, branch) + '"]',
+      ))
+        btn.setAttribute("aria-current", "step");
+    if (branch >= 0) E("reviewAlternative").disabled = false;
+    updateSteps();
     E("note70").textContent =
       "White evaluation · " +
       r.beforeText +
@@ -230,13 +286,24 @@
     return filter === "All" || r.label === filter;
   }
   function updateSteps() {
-    E("reviewPrev").disabled = !rows.some((r, i) => i < chosen && matches(r));
-    E("reviewNext").disabled = !rows.some((r, i) => i > chosen && matches(r));
+    const atStart = chosen === 0 && mode === "before";
+    E("first71").disabled = atStart && filter === "All";
+    E("last71").disabled =
+      chosen === rows.length - 1 && mode === "played" && filter === "All";
+    E("reviewPrev").disabled =
+      branch < 0 &&
+      !(chosen === 0 && mode !== "before" && filter === "All") &&
+      !rows.some((r, i) => i < chosen && matches(r));
+    E("reviewNext").disabled =
+      branch >= 0
+        ? branch === rows[chosen].line.length - 1
+        : mode !== "before" && !rows.some((r, i) => i > chosen && matches(r));
   }
   function select(i, manual = true, showPosition = false) {
     if (!rows[i] || !matches(rows[i])) return;
     touched ||= manual;
     chosen = i;
+    branch = -1;
     mode = "played";
     board(rows[i]);
     list.querySelector("[aria-current]")?.removeAttribute("aria-current");
@@ -264,12 +331,17 @@
   function changeMode(next) {
     if (chosen < 0) return;
     touched = true;
+    if (next !== mode || next !== "best") branch = -1;
     mode = next;
     board(rows[chosen]);
+    if (next !== "best") revealMove(list.querySelector('[data-ply="' + chosen + '"]'));
     showBoard();
   }
   E("before70").onclick = () => changeMode("before");
-  E("reviewAlternative").onclick = () => changeMode("best");
+  E("reviewAlternative").onclick = () => {
+    branch = -1;
+    changeMode("best");
+  };
   E("played70").onclick = () => changeMode("played");
   E("flip70").onclick = () => {
     flipped = !flipped;
@@ -279,7 +351,49 @@
     flipped = E("trainingSide").value === "b";
     if (chosen >= 0) board(rows[chosen]);
   });
+  E("first71").onclick = () => {
+    if (filter !== "All") filters[0].click();
+    select(0, true);
+    changeMode("before");
+  };
+  E("last71").onclick = () => {
+    if (filter !== "All") filters[0].click();
+    select(rows.length - 1, true, true);
+  };
+  const prefsKey = "gm-review-display71:" + window.academyLocalProfile;
+  let showMeter = !matchMedia("(max-width:800px)").matches;
+  try {
+    const setting = localStorage.getItem(prefsKey);
+    if (setting !== null) showMeter = setting === "true";
+  } catch {}
+  function meterPreference() {
+    E("eval71").setAttribute("aria-pressed", String(showMeter));
+    E("meter70").hidden = !showMeter;
+    stage.classList.toggle("wide71", !showMeter);
+  }
+  E("eval71").onclick = () => {
+    showMeter = !showMeter;
+    try {
+      localStorage.setItem(prefsKey, String(showMeter));
+    } catch {}
+    meterPreference();
+  };
+  meterPreference();
+  E("filters71").onclick = () => {
+    const summary = E("reviewSummary");
+    summary.hidden = !summary.hidden;
+    E("filters71").setAttribute("aria-expanded", String(!summary.hidden));
+  };
   function step(delta) {
+    if (branch >= 0) {
+      if (branch + delta < 0) changeMode("before");
+      else if (branch + delta < rows[chosen].line.length)
+        walk(chosen, branch + delta);
+      return;
+    }
+    if (mode === "before" && delta === 1) return changeMode("played");
+    if (chosen === 0 && delta === -1 && filter === "All")
+      return changeMode("before");
     for (let i = chosen + delta; rows[i]; i += delta)
       if (matches(rows[i])) return select(i, true, true);
   }
@@ -298,10 +412,61 @@
     if (list.contains(e.target))
       list.querySelector("[aria-current]")?.focus({ preventScroll: true });
   });
+  function notation(r, k, always = false) {
+    const ply = k + (r.side === "b" ? 1 : 0);
+    return ply % 2
+      ? always || k === 0
+        ? String(+r.turn + (ply >> 1)) + "… "
+        : ""
+      : String(+r.turn + (ply >> 1)) + ". ";
+  }
+  function walk(i, k) {
+    if (!rows[i]?.line[k] || !matches(rows[i])) return;
+    if (i !== chosen) select(i);
+    branch = k;
+    mode = "best";
+    touched = true;
+    board(rows[i]);
+    const step = list.querySelector(".pv71[aria-current]");
+    if (step) {
+      const box = list.getBoundingClientRect(),
+        rect = step.getBoundingClientRect();
+      if (matchMedia("(max-width:800px)").matches) {
+        const start = step.closest(".annotation71").getBoundingClientRect().top;
+        list.scrollTop += Math.max(start, rect.top - 46) - box.top;
+      } else if (rect.top < box.top || rect.bottom > box.bottom)
+        list.scrollTop += rect.top - box.top - box.height / 2;
+    }
+    showBoard();
+  }
+  function figurine(node, san) {
+    const at = "KQRBN".indexOf(san[0]);
+    if (at < 0) return;
+    const piece = add(node, "span", san[0], "figure71");
+    piece.dataset.symbol = "♔♕♖♗♘"[at];
+    node.append(document.createTextNode(san.slice(1)));
+  }
+  function writeMove(node, san) {
+    if (/^[KQRBN]/.test(san)) figurine(node, san);
+    else node.append(document.createTextNode(san));
+  }
+  function appendLine(parent, r, i) {
+    for (const [k, san] of r.line.entries()) {
+      const btn = add(parent, "button", notation(r, k), "pv71");
+      btn.dataset.line = i;
+      btn.dataset.at = k;
+      btn.setAttribute(
+        "aria-label",
+        "Engine line " + notation(r, k, true) + san,
+      );
+      writeMove(btn, san);
+      btn.onclick = () => walk(i, k);
+    }
+  }
   function addMove(r, i) {
     if (!matches(r)) return;
     let pair = list.lastElementChild;
-    if (pair?.dataset.number !== r.turn) {
+    if (pair?.dataset.number !== r.turn || pair?.dataset.break) {
       pair = add(list, "div", "", "pair70");
       pair.dataset.number = r.turn;
       add(pair, "span", r.turn, "number70");
@@ -311,7 +476,7 @@
     move.dataset.grade = r.label;
     move.dataset.color = r.side;
     const text = r.san + (symbols[r.label] || "");
-    add(move, "b", text);
+    writeMove(add(move, "b", ""), text);
     add(move, "small", r.afterText);
     move.setAttribute(
       "aria-label",
@@ -325,12 +490,21 @@
     );
     move.onclick = () => select(i, true, true);
     if (symbols[r.label]) {
+      pair.dataset.break = "true";
+      const annotation = add(pair, "div", "", "annotation71");
+      annotation.dataset.grade = r.label;
       const advice = add(
-        pair,
+        annotation,
         "button",
-        r.number + " " + r.san + " · " + r.label + ". " + r.best + " was best.",
+        r.label + ". " + r.best + " was best.",
         "advice70",
       );
+      advice.setAttribute(
+        "aria-label",
+        r.number + " " + r.san + " · " + advice.textContent,
+      );
+      const pv = add(annotation, "div", "", "continuation71");
+      appendLine(pv, r, i);
       advice.dataset.grade = r.label;
       advice.onclick = move.onclick;
     }
@@ -494,13 +668,14 @@
         let note = book ? "This is a common opening move." : "";
         let line = new Chess(m.before),
           variation = [];
-        for (let u of prev.pv.trim().split(" ").slice(0, 8)) {
+        for (let u of prev.pv.trim().split(/\s+/).slice(0, 12)) {
           try {
             variation.push(line.move(u).san);
           } catch {
             break;
           }
         }
+        if (variation[0] !== prev.best) variation = [prev.best];
         const after = new Chess(m.after);
         let reason =
           played === prev.u
@@ -542,7 +717,7 @@
           turn,
           side: m.color,
           reason,
-          variation: variation.join(" ") || prev.best,
+          line: variation,
           beforeText: scoreText(
             prev.score * sign,
             prev.mate === null ? null : prev.mate * sign,

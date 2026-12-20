@@ -2,14 +2,15 @@
   const nav = document.getElementById("nav"),
     choice = document.getElementById("navChoice");
   const groups = [
-    ["Tools", ["importGame","analysisBoard","explorer","editor","scanner","chessClock","endings"]],
-    ["Training", ["dailyThree","road","chessDNA","retryGames","gameReview","study","paths","course","coach","train","review","library","catalog","book"]],
-    ["Play", ["online","rescueGame","ghost","adventure","arena","watch","tactics","rush","lab","sprint"]],
-    ["Events", ["showmatch","championship","teamBoss"]],
-    ["Community", ["creator","rivalry","circle","players","groups66","hall","realm"]],
-    ["Account", ["account","progress","activity66"]],
-    ["Settings", ["settings"]],
-    ["Support", ["support"]],
+    ["Play", ["online","arena","adventure","ghost","rescueGame"]],
+    ["Puzzles", ["tactics","dailyThree","rush","sprint","lab"]],
+    ["Learn", ["study","paths","course","coach","road","creator"]],
+    ["Watch & review", ["watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
+    ["Community", ["players","circle","groups66","rivalry","realm"]],
+    ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
+    ["Events", ["showmatch","championship","teamBoss","hall"]],
+    ["Openings", ["library","catalog","explorer","book","train"]],
+    ["Account & help", ["account","progress","activity66","settings","support"]],
   ];
   const rush = document.createElement("button");
   rush.dataset.page = "rush";
@@ -164,7 +165,17 @@
   emblem.className = "gmMark";
   emblem.alt = "";
   brand.prepend(emblem);
-  installBar.append(brand, homeInstall, document.getElementById("activityBell"));
+  const menu = document.createElement("button");
+  menu.type = "button";
+  menu.id = "drawer71";
+  menu.setAttribute("aria-label","Open academy menu");
+  menu.setAttribute("aria-haspopup","dialog");
+  menu.setAttribute("aria-controls","tools62");
+  menu.setAttribute("aria-expanded","false");
+  menu.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
+  menu.onclick = openTools;
+  homeInstall.setAttribute("aria-label","Install App");
+  installBar.append(menu,brand, homeInstall, document.getElementById("activityBell"));
   document.body.prepend(installBar);
   Object.assign(installBar.style, {
     display: "flex",
@@ -194,7 +205,7 @@
   const top = document.createElement("div");
   top.className = "toolsHead62";
   const title = document.createElement("strong");
-  title.textContent = "Academy tools";
+  title.textContent = "Grandmaster Academy";
   const dismiss = document.createElement("button");
   dismiss.textContent = "×";
   dismiss.setAttribute("aria-label", "Close menu");
@@ -224,7 +235,7 @@
     support:"M5 18H3V4h18v14H10l-5 4zM8 9h8M8 13h4",
     settings:"M2 6h7m4 0h9M9 3v6M2 17h12m4 0h4M15 14v6"
   };
-  const groupIcons=["explorer","study","endings","endings","circle","gameReview","settings","support"];
+  const groupIcons=["endings","study","study","gameReview","circle","explorer","endings","study","settings"];
   const ns="http://www.w3.org/2000/svg";
   for(const button of buttons){
     const id=button.dataset.page;
@@ -258,6 +269,7 @@
   function close() {
     if (!drawer.open) return;
     drawer.close();
+    menu.setAttribute("aria-expanded","false");
     nav.replaceChildren(...buttons);
     for (const b of buttons) b.hidden = false;
     nav.classList.remove("royal-open");
@@ -288,9 +300,10 @@
     document.body.classList.add("toolsOpen62");
     dismiss.autofocus=true;
     drawer.showModal();
+    menu.setAttribute("aria-expanded","true");
     drawer.scrollTop = 0;
   }
-  search.oninput = filter;
+  search.oninput = () => {filter();drawer.scrollTop=0};
 
   dismiss.onclick = close;
   drawer.oncancel = (e) => {

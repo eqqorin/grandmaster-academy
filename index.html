@@ -575,7 +575,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout70" />
+  ><link rel="stylesheet" href="academy.css?v=layout71" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   </head>
   <body>
@@ -1328,14 +1328,21 @@
             </div>
             <div class="player70" id="bottom70"></div>
             <div class="steps70">
-              <button id="reviewPrev" aria-label="Previous move">‹ Prev</button>
-              <button id="flip70" aria-label="Flip board">Flip</button>
-              <button id="reviewNext" aria-label="Next move">Next ›</button>
+              <button id="first71" aria-label="Starting position" title="Starting position"><svg viewBox="0 0 24 24"><path d="M4 5v14M12 6l-6 6 6 6M20 6l-6 6 6 6"/></svg></button>
+              <button id="reviewPrev" aria-label="Previous move" title="Previous move"><svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8"/></svg></button>
+              <button id="reviewNext" aria-label="Next move" title="Next move"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button>
+              <button id="last71" aria-label="Last move" title="Last move"><svg viewBox="0 0 24 24"><path d="M20 5v14M4 6l6 6-6 6M12 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="dock71">
+              <button id="eval71" aria-label="Evaluation bar" aria-pressed="true"><span aria-hidden="true" class="switch71"></span><span id="score70"></span></button>
+              <button id="fromReview71" title="Create a study from this game"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>Study</button>
+              <button id="flip70" aria-label="Flip board"><svg viewBox="0 0 24 24"><path d="M2 8h19l-5-5m6 13H3l5 5"/></svg>Flip</button>
+              <button id="filters71" aria-label="Move filters" title="Move filters" aria-controls="reviewSummary" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></svg></button>
             </div>
           </div>
           <div class="sheet70">
             <div id="analysis70" aria-live="polite">
-              <div class="reading70"><strong id="reviewPosition"></strong><span id="score70"></span></div>
+              <div class="reading70"><strong id="reviewPosition"></strong></div>
               <p id="reason70"></p>
               <div id="compare70" role="group" aria-label="Compare moves">
                 <button id="before70">Before</button>
@@ -1517,10 +1524,26 @@
     <section id="study" class="hidden">
       <p id="studyNotice" role="status"></p>
       <div id="studyChooser">
-        <h2>Study library</h2>
-        <p>Play through classic games, find the moves and keep your own notes. Every chapter is free.</p>
-        <div id="studyShelf"></div>
-        <details class="panel">
+        <div class="libraryHead71"><h2>Study library</h2>
+          <button id="newStudy71" class="primary" aria-controls="composer71" aria-label="Create study">＋ New study</button>
+        </div>
+        <div class="tabs71" role="group" aria-label="Browse studies">
+          <button data-shelf="all" aria-pressed="true">All studies</button>
+          <button data-shelf="topics" aria-pressed="false">Topics</button>
+          <button data-shelf="picks" aria-pressed="false"><span class="prefix71">Academy </span>Picks</button>
+          <button data-shelf="saved" aria-pressed="false">Saved</button>
+          <button data-shelf="mine" aria-pressed="false">My studies</button>
+        </div>
+        <div id="topics71" hidden></div>
+        <div class="search71">
+          <input type="search" id="findStudy71" aria-label="Search studies" placeholder="Search studies" autocomplete="off">
+          <select id="sortStudy71" aria-label="Sort studies">
+            <option value="featured">Featured</option><option value="recent">Recent</option><option value="az">Title A–Z</option><option value="chapters">Chapters</option>
+          </select>
+          <button id="compact71" aria-label="Compact list" aria-pressed="false" title="Compact list"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5h16M6 12h16M6 19h16M1 5h2M1 12h2M1 19h2"/></svg></button>
+        </div>
+        <div class="libraryInfo71"><small id="studyCount71" role="status"></small><button id="authors71">Creator Academy <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></button></div>
+        <details class="panel" id="composer71">
           <summary>Create a personal study</summary>
           <form id="createStudy">
             <label>Study name<input id="studyTitle" maxlength="80" required></label>
@@ -1529,7 +1552,11 @@
             <button class="primary">Create study</button>
           </form>
         </details>
-        <small>Historical game scores with original Grandmaster Academy commentary. No affiliation with the players.</small>
+        <div id="studyShelf"></div>
+        <button id="moreStudies71" hidden>Show more studies</button>
+        <p id="community71" role="status"></p>
+        <button id="moreLessons71" hidden>More community lessons</button>
+        <details class="help62" id="aboutStudies71"><summary>What are studies?</summary><p>Choose a chapter to find a move, replay a game or keep notes on a position. All studies are free. Stars, personal studies and notes are saved in this browser. Export your PGN to keep a copy.</p><p>Academy picks feature classic games with original commentary. The players are not affiliated with Grandmaster Academy. To submit your own lesson for public review, open Creator Academy.</p></details>
       </div>
       <div id="studyReader" hidden>
         <button id="readerLibrary">← All studies</button>
@@ -1694,15 +1721,15 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v70 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v71 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=67"></script>
   <script type="module" src="arena.js?v=61"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=70"></script>
-  <script src="navigation.js?v=nav69"></script>
+  <script src="review.js?v=71"></script>
+  <script src="navigation.js?v=nav71"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
   <script type="module" src="online.js?v=69"></script>
@@ -1711,11 +1738,11 @@
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=64"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
-<script type="module" src="study.js?v=66"></script>
+<script type="module" src="study.js?v=71"></script>
 <script type="module" src="boards.js?v=69"></script>
 <script type="module" src="community.js?v=69"></script>
 <script type="module" src="daily.js?v=69"></script>
-<script type="module" src="hub.js?v=69"></script>
+<script type="module" src="hub.js?v=71"></script>
 <script type="module" src="entry.js?v=70"></script>
 </body>
 </html>

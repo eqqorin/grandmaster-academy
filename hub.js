@@ -362,12 +362,19 @@ window.addEventListener("liveStart", () => {
   stopPractice();
   stopExhibition();
 });
+// Open the existing reader without unloading the player's review or study draft.
+const isTarget = (id) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id || "");
+export function openPublishedLesson(id) {
+  if (window.inMatch || !isTarget(id)) return;
+  deep = id;
+  page("creator");
+}
 const params = new URLSearchParams(location.search),
   target = params.get("exhibition") || params.get("lesson");
 if (
   !location.hash &&
   params.size === 1 &&
-  /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(target || "")
+  isTarget(target)
 ) {
   deep = target;
   page(params.has("lesson") ? "creator" : "showmatch");
