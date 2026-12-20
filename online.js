@@ -523,7 +523,8 @@ el("practiceToggle").onclick = () => {
 function practiceMove(move) {
   const position = practice;
   if (!position || position.isGameOver()) return;
-  position.move(move);
+  const played = position.move(move);
+  window.academySound?.play(position.isCheck() ? "check" : played.captured ? "capture" : "move");
   selected = "";
   paint();
   if (position.turn() === "b" && !position.isGameOver()) {
@@ -654,7 +655,8 @@ function tap(square) {
     if (preview || !live() || board.turn() !== game.side || (busy && runningOp !== "read")) return;
     if (!busy) {
       const candidate = new Chess(board.fen());
-      candidate.move(m.lan);
+      const played = candidate.move(m.lan);
+      window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
       preview = candidate;
       selected = "";
       paint();

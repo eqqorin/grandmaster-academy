@@ -162,7 +162,8 @@ async function play(move){
     const data=await rpc("sprint_play",{event_date:eventDay,puzzle_no:slot,played:move},token);
     if(current!==epoch)return;
     busy=false;
-    if(data.status==="open"){showPosition(data);return;}
+    if(data.status==="open"){window.academySound?.play("move");showPosition(data);return;}
+    if(data.status==="solved" || data.status==="miss") window.academySound?.play(data.status==="solved"?"correct":"incorrect");
     closeRound();
     await load(verdict[data.status]+" · "+seconds(data.elapsed)+".");
   }catch{
