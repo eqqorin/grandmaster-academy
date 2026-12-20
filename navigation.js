@@ -3,7 +3,7 @@
     choice = document.getElementById("navChoice");
   const groups = [
     ["Tools", ["importGame","analysisBoard","explorer","editor","scanner","chessClock","endings"]],
-    ["Training", ["retryGames","gameReview","study","paths","course","coach","train","review","library","catalog","book"]],
+    ["Training", ["dailyThree","retryGames","gameReview","study","paths","course","coach","train","review","library","catalog","book"]],
     ["Play", ["online","arena","watch","tactics","rush","lab","sprint"]],
     ["Community", ["circle","players","groups66","hall","realm"]],
     ["Account", ["account","progress","activity66"]],

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
+import { Chess } from "../assets/chess.mjs";
 import { createHash } from "node:crypto";
 const source = readFileSync(
   "supabase/functions/academy-public/index.ts",
@@ -34,6 +35,14 @@ async function fetch(url, options) {
   assert.equal(options.headers.Authorization, "Bearer fixture-only");
   const data = JSON.parse(options.body);
   if (url.endsWith("/rpc/guest_budget")) return Response.json(budget);
+  if (url.endsWith("/rpc/academy_pick")) {
+    calls.push(data);
+    return Response.json(
+      data.task === "position"
+        ? { fen: new Chess().fen() }
+        : { total: null, counts: [] },
+    );
+  }
   assert(
     url.endsWith("/rpc/academy_contact") || url.endsWith("/rpc/academy_social"),
   );
@@ -42,6 +51,7 @@ async function fetch(url, options) {
 }
 runInNewContext(stripTypeScriptTypes(source), {
   Deno,
+  Chess,
   Response,
   Headers,
   TextEncoder,
@@ -122,3 +132,32 @@ await post(
 assert.equal(calls[3].actor, "u:" + id);
 assert.deepEqual(calls[3].payload, { id: input.id, name: "Opponent" });
 console.log("PASS social guest gates and authenticated actor isolation");
+
+const pick = {
+  op: "pick",
+  task: "vote",
+  date: "2026-12-19",
+  puzzle: "00Fp8",
+  move: "e2e4",
+  guest,
+  actor: "fake",
+  fen: "fake",
+};
+await post(pick, 403);
+await post({ ...pick, task: "insights" }, 403);
+await post({ ...pick, task: "record" }, 403, true);
+await post({ ...pick, move: "e2e5" }, 400, true);
+assert.equal(calls.at(-1).task, "position");
+await post(pick, 200, true);
+assert.deepEqual(calls.at(-1), {
+  actor: "u:" + id,
+  task: "record",
+  target: pick.date,
+  puzzle_id: pick.puzzle,
+  uci: "e2e4",
+});
+await post({ ...pick, task: "results" }, 200);
+assert.equal(calls.at(-1).uci, null);
+console.log(
+  "PASS legal voting only on server board, guest and task restrictions",
+);

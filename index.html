@@ -575,7 +575,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout66" />
+  ><link rel="stylesheet" href="academy.css?v=layout67" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   </head>
   <body>
@@ -602,6 +602,7 @@
       ><button data-page="book">Repertoire</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
+      <button data-page="dailyThree">Your Daily Three</button>
       <button data-page="importGame">Import PGN</button>
       <button data-page="analysisBoard">Analysis board</button>
       <button data-page="explorer">Opening explorer</button>
@@ -616,6 +617,26 @@
       <button data-page="study">Study library</button>
       <button data-page="support">Feedback &amp; support</button>
     </nav>
+    <section class="hidden" id="dailyThree">
+      <div class="top67"><button id="exit67" aria-label="Exit to home">‹ Home</button><strong id="title67">Your Daily Three</strong><span id="step67"></span></div>
+      <div class="trail67" id="trail67" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="play67" id="play67" hidden>
+        <div>
+          <div class="turn67"><span id="side67"></span><small id="source67"></small></div>
+          <div class="board" id="board67" aria-label="Daily training position" role="group"></div>
+          <div id="choices67" class="controls"></div>
+        </div>
+        <div class="panel">
+          <h2 id="prompt67"></h2>
+          <p id="feedback67" role="status"></p>
+          <div id="actions67" class="controls"></div>
+          <div id="detail67"></div>
+          <div id="poll67" hidden></div>
+        </div>
+      </div>
+      <div id="recap67" hidden></div>
+      <small id="storage67" role="status"></small>
+    </section>
     <section class="hidden feature66" id="importGame"><h2>Import PGN</h2></section>
     <section class="hidden feature66" id="analysisBoard"><h2>Analysis board</h2><div id="workbench66" class="layout">
  <div class="panel">
@@ -848,10 +869,19 @@
         <button data-go="paths"><span aria-hidden="true">♜</span>Learn</button>
         <button data-go="sprint"><span aria-hidden="true">♛</span>Royal Sprint</button>
       </div>
-      <a class="dailyLink" href="puzzle/">
-        <span><strong>Puzzle of the day</strong><small>Mate in one · No sign-in needed</small></span>
-        <b>Solve <span aria-hidden="true">→</span></b>
-      </a>
+      <article id="today67">
+        <div class="pitch67">
+          <small id="kicker67">DAILY TRAINING</small>
+          <h2 id="headline67">Your Daily Three</h2>
+          <p id="reason67">Three positions. One shared challenge.</p>
+          <button id="begin67" class="primary" data-go="dailyThree">Start training</button>
+        </div>
+        <div id="peek67" aria-hidden="true"></div>
+        <div class="sub67">
+          <a href="puzzle/">Quick mate ›</a>
+          <label>Focus <select id="goal67" aria-label="Training focus"></select></label>
+        </div>
+      </article>
       <div class="training62">
         <div class="rank62">
           <span class="rankIcon62" aria-hidden="true">♜</span>
@@ -1284,7 +1314,7 @@
         <h3>Review summary</h3>
         <div id="trainSummary" hidden>
 
-        <p id="accuracy66"></p><button id="retryReview" class="primary">Train my mistakes</button></div>
+        <p id="accuracy66"></p><button id="retryReview" class="primary">Train my mistakes</button> <button data-go="dailyThree">Your Daily Three</button></div>
         <p id="reviewSummary">No game reviewed yet.</p>
       </div>
       <div class="panel">
@@ -1568,6 +1598,7 @@
               <button id="refreshInbox">Refresh inbox</button>
               <div class="tickets65" id="ticketInbox"></div>
             </details>
+            <details id="pickMetrics"><summary>Daily Three participation</summary><p id="metric67" role="status"></p><button id="refresh67">Refresh participation</button></details>
             <div id="adminStats"></div>
             <small>Online counts cover the last 90 seconds. Live totals include private matches. Only public matchmaking appears in Live Games.</small>
           </details><button data-go="realm">Kingdom Wars &amp; rivals</button>
@@ -1590,26 +1621,27 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · v66 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v67 <button data-go="support">Feedback &amp; support</button>
   </footer>
-  <script src="cinematic.js"></script><script src="openings.js?v=62"></script>
+  <script src="cinematic.js"></script><script src="openings.js?v=67"></script>
   <script type="module" src="arena.js?v=61"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=66"></script>
-  <script src="navigation.js?v=nav66"></script>
+  <script src="review.js?v=67"></script>
+  <script src="navigation.js?v=nav67"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=66"></script>
+  <script type="module" src="online.js?v=67"></script>
   <script type="module" src="gallery.js?v=64"></script>
   <script type="module" src="players.js?v=66"></script>
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=64"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
 <script type="module" src="study.js?v=66"></script>
-<script type="module" src="boards.js?v=66"></script>
-<script type="module" src="community.js?v=66"></script>
-<script type="module" src="entry.js?v=66"></script>
+<script type="module" src="boards.js?v=67"></script>
+<script type="module" src="community.js?v=67"></script>
+<script type="module" src="daily.js?v=67"></script>
+<script type="module" src="entry.js?v=67"></script>
 </body>
 </html>

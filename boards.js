@@ -1,8 +1,8 @@
 import { Chess } from "./assets/chess.mjs";
-import { request } from "./online.js?v=66";
+import { request } from "./online.js?v=67";
 import { startScanner } from "./scan.js?v=66";
 import { mountClock } from "./desk.js?v=66";
-import { drills, record, complete, initTraining } from "./training.js?v=66";
+import { drills, record, complete, initTraining } from "./training.js?v=67";
 const el = (id) => document.getElementById(id);
 const info = el("insight66"),
   bridge = el("bridge66"),

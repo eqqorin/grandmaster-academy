@@ -35,7 +35,7 @@ export function record(k) {
   data.actions[k] = (data.actions[k] || 0) + 1;
   save();
 }
-export function drills() {
+export function drills(limit = 5) {
   const remaining = new Map();
   for (const c of data.cards || [])
     if (!c.solved) remaining.set(c.theme, (remaining.get(c.theme) || 0) + 1);
@@ -47,7 +47,7 @@ export function drills() {
         (remaining.get(b.theme) || 0) - (remaining.get(a.theme) || 0) ||
         b.loss - a.loss,
     )
-    .slice(0, 5);
+    .slice(0, limit);
 }
 export function complete(card) {
   if (!card.solved) {
@@ -105,6 +105,8 @@ function update() {
         bestU: r.bestU,
         best: r.best,
         san: r.san,
+        reply: r.reply,
+        pv: r.pv,
         loss: r.loss,
         theme: motif(r),
       });
@@ -119,6 +121,7 @@ function update() {
     old.set(id, c);
   }
   data.cards = [...old.values()].slice(-100);
+  window.dispatchEvent(new Event("reviewCardsChanged"));
   save();
   const counts = {};
   for (const c of cards) counts[c.theme] = (counts[c.theme] || 0) + 1;

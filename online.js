@@ -1,4 +1,4 @@
-import {shareCard} from "./training.js?v=66";
+import {shareCard} from "./training.js?v=67";
 import {setupContact} from "./contact.js?v=65";
 import {setupClocks,formatClock} from "./clocks.js?v=66";
 import {premoves} from "./premove.js?v=61";

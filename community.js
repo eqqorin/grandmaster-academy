@@ -1,4 +1,4 @@
-import { request } from "./online.js?v=66";
+import { request } from "./online.js?v=67";
 import { signedIn } from "./account.js?v=cloud61";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });

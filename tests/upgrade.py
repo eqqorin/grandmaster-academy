@@ -2,7 +2,7 @@
 import os,subprocess,http.server,threading,time
 from playwright.sync_api import sync_playwright
 legacy=os.getenv('FROM_CACHE','64')
-previous={'64':'81e72846584e02c0e177b2813d39d65872bba900','65':'808667a4e3f8b521efb8a3f791c6df5caddb62dc'}
+previous={'66':'e4b9b395f7d6c2da3d874dbafcca542291bc9371','64':'81e72846584e02c0e177b2813d39d65872bba900','65':'808667a4e3f8b521efb8a3f791c6df5caddb62dc'}
 old=subprocess.check_output(['git','show',previous[legacy]+':sw.js'])
 class Server(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
  a.evaluate("localStorage.setItem('gm-ui-mode','light')")
  old=None
  a.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
- a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':66'))")
+ a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':67'))")
  a.wait_for_load_state("networkidle");a.reload()
  assert a.evaluate("localStorage.getItem('gm-ui-mode')")=='light'
  for i in (1,2,1):
@@ -39,8 +39,8 @@ with sync_playwright() as pw:
     assert val in (None,'dark',str(i)),val
     a.evaluate("n=>localStorage.setItem('gm-ui-mode',String(n))",i)
  a.goto('http://127.0.0.1:'+str(server.server_port)+'/?simulate_stall',timeout=12000)
- assert 'v66' in a.locator('footer').inner_text()
+ assert 'v67' in a.locator('footer').inner_text()
  assert a.evaluate("academyLocalProfile").endswith('1')
  print('PASS bounded stalled navigation')
- print('PASS',legacy,'→ 66 cache migration and separate profile namespaces')
+ print('PASS',legacy,'→ 67 cache migration and separate profile namespaces')
 server.shutdown()

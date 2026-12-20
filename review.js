@@ -258,6 +258,8 @@
           loss,
           best: prev.best,
           bestU: prev.u,
+          reply: moves[i + 1]?.san || "",
+          pv: variation.slice(0, 3).join(" "),
           played,
           fen: m.before,
           before: prev.score * sign,
