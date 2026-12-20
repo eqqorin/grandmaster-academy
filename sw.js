@@ -1,16 +1,17 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "85";
+const cacheName = prefix + "86";
 const files = [
+  "landing86.css?v=86","landing86.js?v=86","assets/arena86.png","assets/review86.png",
   "experience85.css?v=85","experience85.js?v=85","insights85.js?v=85",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=85","scout84.js?v=84","journal84.js?v=85",
-  "custom82.css?v=82","custom82.js?v=85",
+  "custom82.css?v=82","custom82.js?v=86",
   "members81.js?v=84","members81.css?v=81","puzzle/member.js?v=82",
   "mentor80.js?v=85","history80.js?v=85","coach80.css?v=80","assets/flags80.svg","assets/flags-LICENSE.txt",
   "library-data.js?v=76", "move-coach.js?v=75",
   "live-input.js?v=85", "live-stream.js?v=73", "activity.js?v=85",
   "hub.js?v=85","practice.js?v=85","profile68.js?v=85","ui68.js?v=85","lessons68.js?v=85",
   "discord-admin.js?v=85","daily.js?v=85","posters.js?v=67","comeback.js?v=67",
-  "realms.js?v=82", "gallery.js?v=85", "players.js?v=85", "campaign-clock.js",
+  "realms.js?v=82", "gallery.js?v=85", "players.js?v=86", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "contact.js?v=65", "study.js?v=85", "books.js?v=65", "entry.js?v=83","boards.js?v=85","community.js?v=85","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=85",
   "puzzle/","puzzle/puzzle.css?v=82","puzzle/puzzle.js?v=82","puzzle/bank.js?v=65",

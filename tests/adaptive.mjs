@@ -16,6 +16,8 @@ await db.exec("create table academy.dashboard_admins(user_id uuid primary key);"
 await db.exec(execFileSync("node",["tools/rush-bank.mjs"],{encoding:"utf8",maxBuffer:2000000}));
 const sql=migration("adaptive_daily_challenge");
 await db.exec(sql);
+await db.exec("alter table academy.players add column created_at timestamptz default clock_timestamp()");
+await db.exec(migration("early_member_titles"));
 const val=async(sql,args=[])=>Object.values((await db.query(sql,args)).rows[0])[0];
 const as=async id=>db.exec("reset role;select set_config('test.uid','"+id+"',false); set role authenticated");
 async function register(handle,elo){

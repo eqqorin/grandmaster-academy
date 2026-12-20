@@ -21,8 +21,18 @@ function picture(box,value,piece=1){
   img.src="data:image/jpeg;base64,"+value;
   box.replaceChildren(img);
 }
+// Registration titles are automatic and independent of the selectable puzzle badge.
+function earlyTitle(target,key){
+  const titles=new Map([["founder",["♛ Founding Member","1–100"]],
+    ["pioneer",["♜ Academy Pioneer","101–500"]],["generation",["♞ First Generation","501–1,000"]]]);
+  const reward=titles.get(key);
+  target.hidden=!reward;
+  target.textContent=reward?.[0]||"";
+  target.title=reward?"Permanent profile title · Registrations "+reward[1]:"";
+}
 function apply(data){
   account=data;
+  for(const id of ["myTitle86","lobbyTitle86"])earlyTitle(el(id),data.earlyTitle);
   picture(el("me78").querySelector(".avatar78"),data.photo,4);
   picture(el("avatar79"),data.photo);
   for(const id of ["user78","identity"])el(id).dataset.face82=data.font;
@@ -164,7 +174,10 @@ export async function showCard(head,username){
   title.className="title82";title.textContent=badgeName(data.badge);
   bio.className="bio82";bio.textContent=data.bio;bio.dir="auto";
   actions.className="cardActions82";
-  name.after(title,bio,actions);
+  const early=document.createElement("span");
+  early.className="early86";
+  earlyTitle(early,data.earlyTitle);
+  name.after(early,title,bio,actions);
   function button(label,fn){
     const b=document.createElement("button");
     b.textContent=label;

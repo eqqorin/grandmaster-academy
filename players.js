@@ -1,4 +1,4 @@
-import {showCard} from "./custom82.js?v=85";
+import {showCard} from "./custom82.js?v=86";
 import {Chess} from "./assets/chess.mjs";
 import {rpc,renderBoard,flag} from "./gallery.js?v=85";
 
