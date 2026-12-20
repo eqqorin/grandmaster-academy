@@ -8,7 +8,10 @@
   /><meta
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
-  /><script src="profile-storage.js"></script><meta name="referrer" content="no-referrer" /><meta
+  />
+  <link rel="modulepreload" href="assets/chess.mjs" />
+  <link rel="modulepreload" href="library-data.js?v=76" />
+  <script defer src="profile-storage.js"></script><meta name="referrer" content="no-referrer" /><meta
     name="apple-mobile-web-app-capable"
     content="yes"
   /><meta name="theme-color" content="#101114" /><meta
@@ -575,8 +578,8 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout75" />
-  <script src="mate.js?v=75"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
+  ><link rel="stylesheet" href="academy.css?v=layout76" />
+  <script defer src="mate.js?v=75"></script><script defer src="pieces.js?v=classic48"></script><script defer src="sound.js?v=sound52"></script>
   </head>
   <body>
   <main>
@@ -888,11 +891,6 @@
         <button data-go="arena" id="learnPlay"><span aria-hidden="true">♝</span>Play &amp; learn</button>
         <button data-go="tactics"><span aria-hidden="true">✦</span>Puzzles</button>
         <button data-go="paths"><span aria-hidden="true">♜</span>Learn</button>
-      </div>
-      <div class="shortcuts62">
-        <button data-go="rush">Puzzle Rush</button>
-        <button data-go="sprint">Royal Sprint</button>
-        <button data-go="gameReview">Game review</button>
       </div>
       <button id="banner68" data-go="showmatch" hidden></button>
       <article id="today67">
@@ -1315,17 +1313,17 @@
       <div class="head70">
         <h2>Game review</h2>
         <label><span>My side</span> <select aria-label="My side" id="trainingSide"><option value="w">White</option><option value="b">Black</option></select></label>
-        <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Edit PGN</button>
+        <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Depth &amp; PGN</button>
         <button id="reviewStop" hidden disabled>Stop</button>
       </div>
       <div class="panel" id="reviewSetup">
         <label for="reviewPGN">Paste a game in PGN format</label>
         <textarea id="reviewPGN" aria-label="Game review PGN" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 …" spellcheck="false"></textarea>
         <div class="controls">
-          <label>Engine depth <select id="depth"><option>8</option><option selected>12</option><option>16</option></select></label>
+          <label>Engine depth <select id="depth"><option value="8" selected>Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option></select></label>
           <button class="primary" id="reviewStart">Analyze game</button>
         </div>
-        <small>Stockfish compares each move with its best line at the same depth. Scores are estimates from White’s perspective.</small>
+        <small>Replay your moves right away. Stockfish adds scores and suggested moves as it works. Higher depths take longer. Scores are shown from White’s perspective.</small>
       </div>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
       <div id="reviewWorkspace" hidden>
@@ -1734,27 +1732,27 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v75 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v76 <button data-go="support">Feedback &amp; support</button>
   </footer>
-  <script src="cinematic.js"></script><script src="openings.js?v=75"></script>
+  <script defer src="cinematic.js"></script><script defer src="openings.js?v=75"></script>
   <script type="module" src="arena.js?v=75"></script>
-  <script src="catalog.js"></script>
-  <script src="appearance.js?v=visual74"></script>
-  <script src="coach.js"></script>
-  <script src="review.js?v=75"></script>
-  <script src="navigation.js?v=nav75"></script>
-  <script type="module" src="academy.js?v=rush57"></script>
+  <script defer src="catalog.js?v=76"></script>
+  <script defer src="appearance.js?v=visual76"></script>
+  <script defer src="coach.js"></script>
+  <script defer src="review.js?v=76"></script>
+  <script defer src="navigation.js?v=nav76"></script>
+  <script type="module" src="academy.js?v=76"></script>
   <script type="module" src="account.js?v=cloud61"></script>
   <script type="module" src="online.js?v=75"></script>
   <script type="module" src="gallery.js?v=64"></script>
   <script type="module" src="players.js?v=66"></script>
   <script type="module" src="sprint.js?v=64"></script>
-<script type="module" src="rush.js?v=64"></script>
+<script type="module" src="rush.js?v=76"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
 <script type="module" src="study.js?v=75"></script>
-<script type="module" src="boards.js?v=75"></script>
+<script type="module" src="boards.js?v=76"></script>
 <script type="module" src="community.js?v=75"></script>
-<script type="module" src="daily.js?v=75"></script>
+<script type="module" src="daily.js?v=76"></script>
 <script type="module" src="hub.js?v=75"></script>
 <script type="module" src="entry.js?v=70"></script>
 </body>

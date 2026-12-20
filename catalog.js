@@ -101,23 +101,8 @@
   E("catload").onclick = async () => {
     E("catstatus").textContent = "Loading reference data…";
     try {
-      let chunks = await Promise.all(
-        "abcde".split("").map(async (c) => {
-          let r = await fetch("./assets/" + c + ".tsv");
-          if (!r.ok) throw Error("Dataset unavailable");
-          return r.text();
-        }),
-      );
-      catalog = chunks.flatMap((t) =>
-        t
-          .trim()
-          .split(/\r?\n/)
-          .slice(1)
-          .map((l) => {
-            let [eco, name, pgn] = l.split("\t");
-            return { eco, name, pgn };
-          }),
-      );
+      const { openings } = await import("./library-data.js?v=76");
+      catalog = await openings();
       show();
     } catch (e) {
       E("catstatus").textContent =

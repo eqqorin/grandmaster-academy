@@ -1,3 +1,4 @@
+import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 import { request } from "./online.js?v=75";
 import { startScanner } from "./scan.js?v=66";
@@ -480,27 +481,10 @@ async function explore(rev) {
     foot = add(info, "small", "");
   let lines;
   try {
-    catalog ??= Promise.all(
-      [..."abcde"].map(async (c) => {
-        const r = await fetch("./assets/" + c + ".tsv");
-        if (!r.ok) throw Error();
-        return (await r.text())
-          .trim()
-          .split(/\r?\n/)
-          .slice(1)
-          .map((s) => {
-            const [eco, name, pgn] = s.split("\t");
-            return {
-              eco,
-              name,
-              moves: pgn
-                .replace(/\d+\.+/g, "")
-                .trim()
-                .split(/\s+/),
-            };
-          });
-      }),
-    ).then((v) => v.flat());
+    catalog ??= openings().then(rows => rows.map(({ eco, name, pgn }) => ({
+      eco, name,
+      moves: pgn.replace(/\d+\.+/g, "").trim().split(/\s+/),
+    })));
     lines = await catalog;
   } catch {
     catalog = null;

@@ -18,6 +18,8 @@
     touched = false,
     headers = {},
     analyzed = null,
+    analyzedDepth = null,
+    complete = false,
     cancelWait;
   function add(root, tag, text, cls) {
     const node = document.createElement(tag);
@@ -29,7 +31,7 @@
   function setup(open) {
     E("reviewSetup").hidden = !open;
     E("edit70").setAttribute("aria-expanded", String(open));
-    E("edit70").textContent = open ? "Hide PGN" : "Edit PGN";
+    E("edit70").textContent = open ? "Close" : "Depth & PGN";
   }
   function stop() {
     run++;
@@ -43,6 +45,8 @@
     setup(!rows.length);
   }
   function reset() {
+    complete = false;
+    analyzed = null;
     rows = [];
     chosen = -1;
     branch = -1;
@@ -62,9 +66,10 @@
   function interrupt() {
     if (E("reviewStop").disabled) return;
     stop();
+    if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
     status(
       rows.length
-        ? "Review stopped. Select any analyzed move."
+        ? "Review stopped. You can still replay every move."
         : "Review stopped.",
     );
   }
@@ -77,7 +82,8 @@
   // Analyze only after an explicit review request, never during live play.
   window.academyReview = (pgn, side) => {
     if (window.inMatch) return;
-    const reuse = analyzed === pgn && (rows.length || !E("reviewStop").disabled);
+    const reuse = analyzed === pgn && analyzedDepth === E("depth").value &&
+      (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
     page("gameReview");
@@ -159,7 +165,7 @@
     const mark = best ? (branch > 0 ? "" : "✓") : symbols[r.label] || "";
     const surface = E("reviewBoard");
     surface.replaceChildren();
-    stage.dataset.grade = best ? "Best" : r.label;
+    stage.dataset.grade = best ? "Best" : r.label || "";
     player("top70", flipped ? "w" : "b");
     player("bottom70", flipped ? "b" : "w");
     for (let i = 0; i < 64; i++) {
@@ -191,9 +197,10 @@
       if (sq === m?.to && mark) add(d, "span", mark, "mark70");
     }
     drawArrow(m);
-    const value = best || before ? r.before : r.after;
+    const pending = !r.label;
+    const value = pending ? 0 : best || before ? r.before : r.after;
     // A root score is not a fresh evaluation of a deeper variation.
-    const evaluation =
+    const evaluation = pending ? "—" :
       branch > 0
         ? g.isCheckmate()
           ? g.turn() === "w"
@@ -212,7 +219,7 @@
     meter.firstElementChild.style.height =
       (flipped ? 100 - white : white) + "%";
     meter.dataset.flip = String(flipped);
-    meter.style.visibility = branch > 0 ? "hidden" : "";
+    meter.style.visibility = pending || branch > 0 ? "hidden" : "";
     E("eval71").title =
       "Evaluation bar · " +
       (branch > 0 ? "Return to the game for scores" : evaluation);
@@ -231,7 +238,7 @@
         ? "Before " + r.san
         : best
           ? r.best + " · Engine move"
-          : r.san + (symbols[r.label] || "") + " · " + r.label);
+          : pending ? r.san : r.san + (symbols[r.label] || "") + " · " + r.label);
     E("reason70").textContent = best
       ? "Instead of " +
         r.san +
@@ -241,7 +248,11 @@
       : before
         ? (r.side === "w" ? "White" : "Black") +
           " to move. Compare the two continuations."
-        : r.reason;
+        : pending
+          ? E("reviewStop").disabled
+            ? "No evaluation for this move. Open Depth & PGN to try again."
+            : "Replay the moves now. Engine feedback appears here."
+          : r.reason;
     if (branch >= 0) {
       E("reviewPosition").textContent =
         "Engine line · " + notation(r, branch, true) + r.line[branch];
@@ -252,10 +263,11 @@
         r.line.length +
         " · Select Played to return to the game.";
     }
-    E("analysis70").dataset.grade = best ? "Best" : r.label;
+    E("analysis70").dataset.grade = best ? "Best" : r.label || "";
+    E("line70").hidden = pending;
     E("played70").textContent = "Played " + r.san;
-    E("reviewAlternative").textContent = "Best " + r.best;
-    E("reviewAlternative").disabled = r.played === r.bestU;
+    E("reviewAlternative").textContent = pending ? "Best move" : "Best " + r.best;
+    E("reviewAlternative").disabled = pending || r.played === r.bestU;
     for (const [id, k] of [
       ["before70", "before"],
       ["played70", "played"],
@@ -263,10 +275,12 @@
     ])
       E(id).setAttribute("aria-pressed", String(k === mode));
     if (
+      E("variation70").dataset.grade !== (r.label || "") ||
       E("variation70").dataset.ply !== String(chosen) ||
       E("variation70").dataset.run !== String(run)
     ) {
       const detail = E("variation70");
+      detail.dataset.grade = r.label || "";
       detail.dataset.ply = String(chosen);
       detail.dataset.run = String(run);
       detail.replaceChildren();
@@ -283,7 +297,7 @@
         btn.setAttribute("aria-current", "step");
     if (branch >= 0) E("reviewAlternative").disabled = false;
     updateSteps();
-    E("note70").textContent =
+    E("note70").textContent = pending ? "" :
       "White evaluation · " +
       r.beforeText +
       " → " +
@@ -484,23 +498,30 @@
     }
     const move = add(pair, "button", "", "moveButton70");
     move.dataset.ply = i;
-    move.dataset.grade = r.label;
     move.dataset.color = r.side;
+    move.onclick = () => select(i, true, true);
+    renderMove(move, r, i);
+  }
+  function renderMove(move, r, i) {
+    move.replaceChildren();
+    if (r.label) move.dataset.grade = r.label;
     const text = r.san + (symbols[r.label] || "");
     writeMove(add(move, "b", ""), text);
-    add(move, "small", r.afterText);
-    move.setAttribute(
-      "aria-label",
-      r.number +
-        " " +
-        r.san +
-        ", " +
-        r.label +
-        ", White evaluation " +
-        r.afterText,
-    );
-    move.onclick = () => select(i, true, true);
+    add(move, "small", r.afterText || "");
+    const evaluation = r.label
+      ? ", " + r.label + ", White evaluation " + r.afterText
+      : ", not evaluated";
+    move.setAttribute("aria-label", r.number + " " + r.san + evaluation);
     if (symbols[r.label]) {
+      const pair = move.parentElement;
+      // An inline explanation goes between White and Black. Keep the
+      // existing black button alive if both moves were already visible.
+      const following = move.nextElementSibling;
+      if (following) {
+        const next = pair.cloneNode(false);
+        next.append(pair.firstElementChild.cloneNode(true), following);
+        pair.after(next);
+      }
       pair.dataset.break = "true";
       const annotation = add(pair, "div", "", "annotation71");
       annotation.dataset.grade = r.label;
@@ -555,32 +576,50 @@
     }
     return 0;
   }
-  function display() {
-    if (rows.length === 1) {
-      E("reviewWorkspace").hidden = false;
-      setup(false);
-    }
-    const i = rows.length - 1;
-    addMove(rows[i], i);
+  function replay(moves) {
+    // A validated PGN is enough to replay the whole game. Leave the scores,
+    // best lines and training record empty until Stockfish supplies them.
+    rows = moves.map(m => {
+      const turn = m.before.split(" ")[5];
+      return {
+        turn, side: m.color, san: m.san, fen: m.before, played: m.lan,
+        number: turn + (m.color === "w" ? "." : "…"), line: [],
+      };
+    });
+    E("reviewWorkspace").hidden = false;
+    setup(false);
+    rows.forEach(addMove);
+    refreshCounts();
+    select(0, false);
+  }
+  function display(i) {
+    const r = rows[i];
+    if (filter === "All") {
+      const button = list.querySelector('[data-ply="' + i + '"]');
+      renderMove(button, r, i);
+    } else if (matches(r)) addMove(r, i);
     refreshCounts();
     if (!touched) {
       const pick = preferred();
-      if (chosen !== pick) select(pick, false);
+      if (chosen !== pick) return select(pick, false);
     }
+    // Preserve a manually selected move and board orientation as scores arrive.
+    if (chosen === i) board(r);
   }
   E("reviewStart").onclick = async () => {
     if (window.inMatch) return;
     reset();
     const token = run;
     analyzed = input.value;
+    analyzedDepth = E("depth").value;
     E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
-      status("Loading chess rules and engine…");
+      status("Opening game…");
       const { Chess } = await import("./assets/chess.mjs");
       if (token !== run) return;
       ChessRules = Chess;
-      let game = new Chess();
+      const game = new Chess();
       if (E("reviewPGN").value.length > 100000)
         throw Error("PGN exceeds 100,000 characters.");
       game.loadPgn(analyzed);
@@ -588,6 +627,8 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
+      replay(moves);
+      status("Starting Stockfish · Depth " + analyzedDepth);
       worker = new Worker("./assets/stockfish.js");
       let w = worker;
       function wait(command, match, ms = 20000) {
@@ -623,11 +664,12 @@
           score = null,
           mate = null,
           pv = "";
-        w.postMessage("setoption name Clear Hash");
+        // This worker belongs to just this game. Keep its search table
+        // between adjacent positions, including the forced comparison.
         w.postMessage("position fen " + fen);
         let line = await wait(
           "go depth " +
-            Number(E("depth").value) +
+            Number(analyzedDepth) +
             (forced ? " searchmoves " + forced : ""),
           (s) => {
             let m = s.match(/score (cp|mate) (-?\d+)/);
@@ -655,7 +697,7 @@
         if (token !== run) return;
         let m = moves[i],
           played = m.from + m.to + (m.promotion || "");
-        status(`Analyzing move ${i + 1} of ${moves.length}…`);
+        status(`Stockfish · Depth ${analyzedDepth} · Move ${i + 1} of ${moves.length}`);
         let prev = await evaluate(m.before);
         if (token !== run) return;
         let next = played === prev.u ? prev : await evaluate(m.before, played);
@@ -697,10 +739,8 @@
             "Checkmate. " + (m.color === "w" ? "White" : "Black") + " wins.";
         else if (after.isStalemate()) reason = "Stalemate. The game is drawn.";
         else {
-          let reply = after
-            .moves({ verbose: true })
-            .find((x) => x.san.endsWith("#"));
-          if (reply) reason += " " + m.san + " allows " + reply.san + ".";
+          const reply = after.moves().find(san => san.endsWith("#"));
+          if (reply) reason += " " + m.san + " allows " + reply + ".";
           else if (
             after.isAttacked(m.to, after.turn()) &&
             !after.isAttacked(m.to, m.color)
@@ -724,7 +764,7 @@
               : (ev.mate > 0 ? ev.mate - 1 : ev.mate) * sign,
           );
         };
-        rows.push({
+        rows[i] = {
           turn,
           side: m.color,
           reason,
@@ -748,9 +788,10 @@
           before: prev.score * sign,
           after: next.score * sign,
           note,
-        });
-        display();
+        };
+        display(i);
       }
+      complete = true;
       window.dispatchEvent(new CustomEvent("review66", { detail: rows }));
       stop();
       status(
@@ -759,7 +800,7 @@
           (rows.length === 1
             ? " move analyzed · Depth "
             : " moves analyzed · Depth ") +
-          E("depth").value,
+          analyzedDepth,
       );
       if (!touched && !E("gameReview").classList.contains("hidden")) {
         const mobile = matchMedia("(max-width:800px)").matches;
@@ -775,6 +816,7 @@
     } catch (e) {
       if (token === run) {
         stop();
+        if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
         status(e.message);
       }
     }

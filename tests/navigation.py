@@ -41,7 +41,9 @@ with sync_playwright() as p:
   expect(a.locator('#'+target)).to_be_visible()
   expect(a.locator('#tools62')).to_be_hidden()
   a.click('[data-destination=home]')
- for target in ['online','tactics','paths','sprint','rush','gameReview','arena']:
+ for target in ['sprint','rush','gameReview']:
+  expect(a.locator(':is(#dashboard62,#home) [data-go="'+target+'"]')).to_have_count(0)
+ for target in ['online','tactics','paths','arena']:
   a.click(':is(#dashboard62,#home) [data-go="'+target+'"]')
   expect(a.locator('#'+target)).to_be_visible()
   a.click('[data-destination=home]')

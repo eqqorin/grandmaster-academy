@@ -1,3 +1,4 @@
+import { puzzles } from "./library-data.js?v=76";
 import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";
 import { courses } from "./courses.js";
@@ -820,8 +821,7 @@ if ("serviceWorker" in navigator)
   navigator.serviceWorker
     .register("./sw.js", { updateViaCache: "none" })
     .catch(() => el("cloudInfo").append(" Offline cache unavailable."));
-fetch("./assets/problems.json")
-  .then((r) => r.json())
+puzzles()
   .then((data) => {
     pool = data;
     if (!item) next();

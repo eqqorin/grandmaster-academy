@@ -160,7 +160,7 @@
   const brand = document.createElement("strong");
   brand.textContent = " Grandmaster Academy";
   const emblem = new Image();
-  emblem.src = "assets/512.png";
+  emblem.src = "assets/192.png";
   emblem.className = "gmMark";
   emblem.alt = "";
   brand.prepend(emblem);

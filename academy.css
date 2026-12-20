@@ -774,13 +774,14 @@ body main:has(#home.hidden) :is(#dashboard62,.activity62){display:none!important
 #dashboard62,#home,.activity62 {max-width:930px;margin-inline:auto;clear:both}
 #dashboard62 {padding-top:8px}
 .quickPath62 {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-body .quickPath62 button,body .shortcuts62 button,body #nav button:not(.active) {background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ui-text)!important}
+body .quickPath62 button,body #nav button:not(.active) {background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ui-text)!important}
 body .quickPath62 button {display:flex;align-items:center;gap:12px;padding:18px;min-height:78px;background:#25282e!important;border:1px solid #ffffff11!important;font-size:16px;border-radius:14px;text-align:left;font-weight:600}
 body .quickPath62 button:first-child {background:#eac580!important;color:#211b13!important}
 .quickPath62 span {font:30px/1 Georgia;color:#eac580}
 .quickPath62 button:first-child span {color:inherit}
 .training62,.lesson62 {padding:20px 24px;background:#22252a;border:1px solid #ffffff10;border-radius:16px;margin-top:16px}
-.rank62,.activity62,.shortcuts62 {display:flex;align-items:center;gap:12px}
+.rank62,.activity62 {display:flex;align-items:center;gap:12px}
+.activity62 {justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .rank62 strong {display:block;font-size:20px}
 body #royalXP {margin-left:auto;background:transparent!important;box-shadow:none!important;border:none!important;color:#ecc47a!important;font-weight:700;font-size:17px}
 .training62 progress {display:block;width:100%;height:7px;margin:14px 0 7px;accent-color:#edc77d;border:none;background:#111317;border-radius:6px;overflow:hidden}
@@ -794,13 +795,11 @@ body .lesson62 h2 {margin:0!important;font-size:19px!important}
 .lesson62 summary {cursor:pointer;font-size:14px}
 .lesson62 details button {margin:10px 4px 0 0}
 body .lesson62 button.primary {background:#ebc887!important;color:#211b13!important;box-shadow:none!important;border:0!important}
-.shortcuts62,.activity62 {justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-body .shortcuts62 button {color:#eac580!important;font-size:14px}
 body .activity62 {border-top:1px solid #85889440;font-size:13px;padding:8px 0;gap:12px}
 body .activity62 button {font-size:inherit;color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;padding:4px}
 #royalCountStatus {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 body #nav button.active {box-shadow:none!important;background:#d9b16c21!important;color:#eac580!important;border:1px solid transparent!important}
-body #nav button:hover,body .quickPath62 button:hover,body .shortcuts62 button:hover {border-color:#d2ae6f!important}
+body #nav button:hover,body .quickPath62 button:hover {border-color:#d2ae6f!important}
 body.toolsOpen62 {overflow:hidden}
 #tools62 {position:fixed;inset:0 auto 0 0;margin:0;border:0;background:#1b1d21;color:#f6f4ee;width:min(88vw,370px);height:100dvh;max-height:none;max-width:none;padding:0;overscroll-behavior:contain;overflow:auto}
 #tools62::backdrop {background:#05070bc4}
@@ -812,7 +811,7 @@ body #tools62 #nav.royal-open {display:block!important;position:static;overflow:
 body #tools62 #nav.royal-open button {width:100%;padding:10px;justify-content:flex-start;border-radius:8px;font-size:15px;letter-spacing:0}
 body #tools62 #nav.royal-open [hidden],body #tools62 #nav.royal-open [data-page=home]{display:none!important}
 body[data-ui=light] :is(.lesson62,.training62,#tools62,.quickPath62 button:not(:first-child)){background:#fff!important;color:#25252a!important}
-body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,.shortcuts62 button,#tools62 h3,.quickPath62 button:not(:first-child) span){color:#795116!important}
+body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,#tools62 h3,.quickPath62 button:not(:first-child) span){color:#795116!important}
 @media(max-width:720px){
  .academy-install-bar strong {font-size:14px;gap:6px}
  .academy-install-bar .gmMark {width:34px;height:34px}
@@ -820,7 +819,6 @@ body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,.shor
  body .quickPath62 button {padding:12px;gap:8px;font-size:14px;min-height:66px}
  .quickPath62 span {font-size:25px}
  .lesson62,.training62 {padding:15px;margin-top:12px}
- body .shortcuts62 button {padding:7px 4px;font-size:13px}
  body .activity62 {gap:8px;font-size:12px}
  .rank62 strong {font-size:17px}
  body #royalXP {font-size:15px;padding:4px}
@@ -1470,8 +1468,6 @@ body #studyChooser #moreStudies71{width:100%}
 :is(#liveBoard,#aboard) .sq.legal[data-drop]::after {visibility:hidden}
 
 /* Practice and finished games */
-#dashboard62 .shortcuts62 {margin:4px 0 0;gap:4px}
-#dashboard62 .shortcuts62 button {min-height:44px}
 #leaders button {background:none!important;color:var(--ui-accent)!important;border:none!important;box-shadow:none!important;padding:8px 4px}
 #arena .layout {align-items:start}
 #arena .arenaSetup {display:grid;margin-bottom:12px;grid-template-columns:minmax(0,1fr) minmax(90px,auto);gap:12px}

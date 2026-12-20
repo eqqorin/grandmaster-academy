@@ -1,16 +1,16 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "75";
+const cacheName = prefix + "76";
 const files = [
-  "move-coach.js?v=75",
+  "library-data.js?v=76", "move-coach.js?v=75",
   "live-input.js?v=75", "live-stream.js?v=73", "activity.js?v=69",
   "hub.js?v=75","match.js?v=75","practice.js?v=75","profile68.js?v=75","ui68.js?v=75","lessons68.js?v=75",
-  "discord-admin.js?v=1","daily.js?v=75","posters.js?v=67","comeback.js?v=67",
+  "discord-admin.js?v=1","daily.js?v=76","posters.js?v=67","comeback.js?v=67",
   "realms.js?v=44", "gallery.js?v=64", "players.js?v=66", "campaign-clock.js", "sprint.js?v=64",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=65", "study.js?v=75", "books.js?v=65", "entry.js?v=70","boards.js?v=75","community.js?v=75","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=67",
+  "contact.js?v=65", "study.js?v=75", "books.js?v=65", "entry.js?v=70","boards.js?v=76","community.js?v=75","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=67",
   "puzzle/","puzzle/puzzle.css?v=65","puzzle/puzzle.js?v=65","puzzle/bank.js?v=65",
-  "index.html", "clocks.js?v=69", "mate.js?v=75", "premove.js?v=74", "rush.js?v=64", "LICENSES.md", "sound.js?v=sound52",
-  "academy.css?v=layout75",
+  "index.html", "clocks.js?v=69", "mate.js?v=75", "premove.js?v=74", "rush.js?v=76", "LICENSES.md", "sound.js?v=sound52",
+  "academy.css?v=layout76",
   "app.webmanifest?v=60", "profile-storage.js", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
@@ -27,8 +27,8 @@ const files = [
           "openings",
           "review",
         ].includes(x)
-          ? (x === "arena" ? "?v=75" : x === "account" ? "?v=cloud61" : x === "online" ? "?v=75" : x === "review" ? "?v=75" : x === "openings" ? "?v=75" : "?v=warm1")
-          : (x === "academy" ? "?v=rush57" : x === "appearance" ? "?v=visual74" : x === "navigation" ? "?v=nav75" : x === "pieces" ? "?v=classic48" : "")),
+          ? (x === "arena" ? "?v=75" : x === "account" ? "?v=cloud61" : x === "online" ? "?v=75" : x === "review" ? "?v=76" : x === "openings" ? "?v=75" : "?v=warm1")
+          : (x === "academy" || x === "catalog" ? "?v=76" : x === "appearance" ? "?v=visual76" : x === "navigation" ? "?v=nav76" : x === "pieces" ? "?v=classic48" : "")),
     ),
   ..."64.png 180.png 192.png 512.png chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"
     .split(" ")
@@ -43,7 +43,10 @@ self.addEventListener("install", (event) =>
       .open(cacheName)
       .then((cache) =>
         cache.addAll(
-          [...urls].map((url) => new Request(url, { cache: "reload" })),
+          [...urls].map((url) => new Request(url, {
+            // The browser can reuse versioned scripts fetched by the page.
+            cache: new URL(url).searchParams.has("v") ? "default" : "reload",
+          })),
         ).then(() => self.skipWaiting()),
       ),
   ),
@@ -70,7 +73,7 @@ async function documentOrShell(request, path) {
       timer = setTimeout(() => {
         resolve(null);
         controller.abort();
-      }, 3000);
+      }, 250);
     });
     const document = fetch(request.url, {
       cache: "no-store",
