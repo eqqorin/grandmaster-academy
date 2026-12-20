@@ -40,6 +40,7 @@ async function call(name: string, body: object) {
 }
 const allowed = new Set([
   "community",
+  "contact",
   "leaders",
   "queue",
   "profile",
@@ -66,11 +67,12 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers });
   if (req.method !== "POST") return reply({ error: "Forbidden" }, 403);
   try {
-    if (Number(req.headers.get("content-length")) > 1500)
+    if (Number(req.headers.get("content-length")) > 8192)
       return reply({ error: "Request too large" }, 413);
     const raw = await req.text();
-    if (raw.length > 1500) return reply({ error: "Request too large" }, 413);
+    if (raw.length > 8192) return reply({ error: "Request too large" }, 413);
     const input = JSON.parse(raw);
+    if (input.op !== "contact" && raw.length>1500) return reply({error:"Request too large"},413);
     if (!allowed.has(input.op))
       return reply({ error: "Unknown operation" }, 403);
 
@@ -116,6 +118,16 @@ Deno.serve(async (req) => {
         { error: "Play limit reached. Please try again later." },
         429,
       );
+    if (input.op === "contact") {
+      const {task,id,nonce,body,topic}=input;
+      if(typeof task !== "string" || task.length>24 ||
+        [id,nonce].some(v=>v!==undefined && (typeof v!=="string" || !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(v))) ||
+        (body!==undefined && (typeof body!=="string" || body.length>1000)) ||
+        (topic!==undefined && typeof topic!=="string")) return reply({error:"Invalid message"},400);
+      return reply(await call("academy_contact",{
+        actor,network_key:network,task,payload:{id,nonce,body,topic}
+      }));
+    }
     if (input.op === "community") return reply(await call("academy_community_counts", {}));
     const rpc = async (actor: string, op: string, args: object) => {
       const data = await call("academy_play", { actor, op, args });
@@ -145,6 +157,7 @@ Deno.serve(async (req) => {
           "Unknown time control", "Sign in to match", "Daily game limit reached", "Already in this queue",
           "Please wait a minute",
           "Game service unavailable",
+          "Invalid message", "Chat unavailable", "Ticket unavailable", "Please try again later",
         ].includes(message)
           ? message
           : "Request rejected",

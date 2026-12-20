@@ -10,15 +10,11 @@ with sync_playwright() as p:
     for width in (320,390,440,768,1280):
         a.set_viewport_size(dict(width=width,height=844))
         assert a.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
-        assert a.locator("#autoWarm").bounding_box()["height"]==20
+        expect(a.locator("#autoWarm")).to_have_count(0)
         assert a.evaluate("""()=>['.matchStart','#casual','#invite','#pace','#instantAI','#roomCode'].every(s=>getComputedStyle(document.querySelector(s)).backgroundImage==='none')""")
         assert a.evaluate("getComputedStyle(document.querySelector('#casual')).backgroundColor===getComputedStyle(document.querySelector('.quickPath62 button')).backgroundColor")
         for key in ['casual','rated','instantAI','invite']:
             assert a.locator('#'+key).bounding_box()['height']>=44
-    a.locator('.warmOption span').click()
-    expect(a.locator('#autoWarm')).not_to_be_checked()
-    a.locator('.warmOption span').click()
-    expect(a.locator('#autoWarm')).to_be_checked()
     a.click('#instantAI')
     expect(a.locator('#arena')).to_be_visible()
-    print('PASS Play layout, colors, checkbox and Stockfish')
+    print('PASS Play layout, colors and standalone Stockfish')

@@ -21,14 +21,15 @@ console.log("PASS move generation and special rules");
 const scope="https://example.org/academy/", events={}, removed=[];
 const cache={match:async url=>url};
 const context={URL,Request,self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
- clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":63","gm-academy:"+scope+":64"],delete:n=>removed.push(n)}};
+ clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":64","gm-academy:"+scope+":65"],delete:n=>removed.push(n)}};
 const urls=vm.runInNewContext(read("sw.js")+";urls",context);
 let bytes=0;
 for(const u of urls){
  assert(u.startsWith(scope));
- bytes+=statSync(decodeURIComponent(new URL(u).pathname.slice(9))||"index.html").size;
+ const file=decodeURIComponent(new URL(u).pathname.slice(9));
+ bytes+=statSync(file.endsWith("/")?file+"index.html":file||"index.html").size;
 }
-for(const [,link] of read("index.html").matchAll(/(?:href|src)="([^"]+)"/g))assert(urls.has(new URL(link,scope).href),link);
+for(const [,link] of read("index.html").matchAll(/(?:href|src)="([^"]+)"/g))assert(link==="https://gmacademy.app/"||urls.has(new URL(link,scope).href),link);
 for(const icon of JSON.parse(read("app.webmanifest")).icons){
  const b=readFileSync(icon.src);
  assert.equal(b.readUInt32BE(16)+"x"+b.readUInt32BE(20),icon.sizes);
@@ -37,7 +38,7 @@ let response;
 events.fetch({request:{method:"GET",mode:"navigate",url:scope+"?account=1"},respondWith:p=>response=p});
 assert.equal(await response,scope+"index.html");
 await new Promise(resolve=>events.activate({waitUntil:resolve}));
-assert.deepEqual(removed,["gm-academy:"+scope+":63"]);
+assert.deepEqual(removed,["gm-academy:"+scope+":64"]);
 console.log("PASS offline shell, icons, scoped upgrade",urls.size,bytes);
 const data=new Map([["gm-academy-v1",'{"xp":93}']]);
 function tab(id){
@@ -164,7 +165,7 @@ const mockCanvas=()=>({
 });
 const source=read("appearance.js");
 const render=vm.runInNewContext(source.slice(source.indexOf("const tiles ="),source.indexOf("function paint(b)"))+";renderedPiece",
- {document:{createElement:mockCanvas},royalSheet:{complete:true,naturalWidth:64,naturalHeight:32}});
+ {document:{createElement:mockCanvas},royalSheet:{complete:true,naturalWidth:65,naturalHeight:32}});
 for(let pass=0;pass<2;pass++)for(let i=0;i<12;i++)render(i);
 assert.equal(reads,12);
 console.log("PASS 12 sprite reads for 24 draws");

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+  <head>
   <meta charset="utf-8" /><link
     rel="icon"
     type="image/png"
@@ -15,11 +16,19 @@
     content="width=device-width,initial-scale=1"
   /><meta
     name="description"
-    content="Free independent chess training with guided lessons, tactics, endgames and local Stockfish game analysis."
+    content="Play chess online, solve a free daily puzzle, study master games and review your moves with Stockfish. Start as a guest. No subscriptions or ads."
   /><link rel="manifest" href="app.webmanifest?v=60" /><link
     rel="apple-touch-icon"
     href="assets/180.png"
-  /><title>Grandmaster Academy</title
+  /><link rel="canonical" href="https://gmacademy.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grandmaster Academy">
+  <meta property="og:title" content="Grandmaster Academy · Play and learn chess for free">
+  <meta property="og:description" content="Play a friend, try the daily puzzle or study classic games on an interactive board.">
+  <meta property="og:image" content="https://gmacademy.app/assets/512.png">
+  <meta property="og:image:alt" content="Grandmaster Academy crowned knight">
+  <meta name="twitter:card" content="summary">
+  <title>Grandmaster Academy | Free Online Chess, Puzzles &amp; Lessons</title
   ><style>
     * {
       box-sizing: border-box;
@@ -566,8 +575,10 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout64" />
+  ><link rel="stylesheet" href="academy.css?v=layout65" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
+  </head>
+  <body>
   <main>
     <div class="mobile-menu">
       <label for="navChoice">Navigate academy</label
@@ -586,11 +597,13 @@
       ><button data-page="settings">Appearance</button
       ><button data-page="coach">My coach</button
       ><button data-page="gameReview">Game review</button
-      ><button data-page="sprint">Daily challenge</button><button data-page="paths">Learn</button
+      ><button data-page="sprint">Royal Sprint</button><button data-page="paths">Learn</button
       ><button data-page="lab">Puzzle lab</button
       ><button data-page="book">Repertoire</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
+      <button data-page="study">Study library</button>
+      <button data-page="support">Feedback &amp; support</button>
     </nav>
     <section id="players" class="hidden">
       <div class="panel galleryHeader">
@@ -700,12 +713,8 @@
               <button id="instantAI">Stockfish · Unrated</button>
               <button id="invite">Challenge a friend</button>
             </div>
-            <label id="warmOption" class="warmOption">
-              <input type="checkbox" id="autoWarm" checked aria-describedby="warmHelp">
-              <span>AI warm-up <small id="warmHelp">Starts after 8 seconds in the casual queue and ends when a player joins.</small></span>
-            </label>
             <p class="muted">Matchmaking games are public. Friend games and rematches are private.</p>
-            <div class="controls">
+            <div class="controls" id="invitationForm">
               <label
                 >Friend’s invitation
                 <input
@@ -742,13 +751,9 @@
         </article>
       </div>
       <div id="match" class="layout" hidden>
-        <div class="panel">
+        <div class="panel" id="boardPanel">
           <div class="playerStrip">
             <strong id="opName"></strong><output id="opTime"></output>
-          </div>
-          <div id="warmControls" hidden>
-            <button id="practiceToggle">Play AI while waiting</button>
-            <span id="warmStatus" role="status"></span>
           </div>
           <div id="liveBoard" class="board" aria-label="Online chess"></div>
           <div class="playerStrip">
@@ -761,11 +766,27 @@
           <h3 id="gameStatus" aria-live="polite"></h3>
           <div id="sharing" hidden>
             <label>Invite link <input id="shareUrl" readonly /></label
-            ><button id="copyInvite">Copy link</button>
+            >
+            <div class="controls">
+              <button id="shareInvite" class="primary" hidden>Share invite</button>
+              <button id="copyInvite">Copy link</button>
+            </div>
+            <small id="invitePrivacy"></small>
           </div>
           <div class="controls" id="gameActions"></div>
+          <details id="chatBox" hidden>
+            <summary id="chatSummary">Match chat · Off</summary>
+            <small id="chatInfo"></small>
+            <div id="chatLog" role="log" aria-label="Messages"></div>
+            <form id="chatCompose" hidden>
+              <input id="chatText" maxlength="280" autocomplete="off" required aria-label="Message" placeholder="Message opponent">
+              <button type="submit" class="primary">Send</button>
+            </form>
+            <p id="chatError" role="status"></p>
+            <div id="chatActions"></div>
+          </details>
           <p id="liveMoves"></p>
-          <small
+          <small id="clockInfo"
             >Server clocks keep running during disconnections. Threefold
             repetition and the fifty-move rule trigger automatic draws. A timeout is a draw if the opponent has only a king. Games are drawn at 600 plies.</small
           >
@@ -777,8 +798,12 @@
         <button data-go="online"><span aria-hidden="true">♞</span>Play online</button>
         <button data-go="tactics"><span aria-hidden="true">✦</span>Puzzles</button>
         <button data-go="paths"><span aria-hidden="true">♜</span>Learn</button>
-        <button data-go="sprint"><span aria-hidden="true">♛</span>Daily challenge</button>
+        <button data-go="sprint"><span aria-hidden="true">♛</span>Royal Sprint</button>
       </div>
+      <a class="dailyLink" href="puzzle/">
+        <span><strong>Puzzle of the day</strong><small>Mate in one · No sign-in needed</small></span>
+        <b>Solve <span aria-hidden="true">→</span></b>
+      </a>
       <div class="training62">
         <div class="rank62">
           <span class="rankIcon62" aria-hidden="true">♜</span>
@@ -953,7 +978,7 @@
         </div>
       </div>
     </section>
-    <section id="tactics" class="hidden"><button class="primary" data-go="rush">Puzzle Rush</button>
+    <section id="tactics" class="hidden"><button class="primary" data-go="rush">Puzzle Rush</button> <a class="puzzleLink" href="puzzle/">Daily puzzle</a>
       <button data-go="lab">Puzzle Lab</button>
       <div class="layout">
         <div class="panel">
@@ -1243,6 +1268,7 @@
           <div id="sprintTrack" aria-label="Daily results"></div>
           <p role="status" id="sprintStatus"></p>
           <button id="sprintStart" class="primary" disabled>Loading…</button>
+          <a id="sprintGuest" class="puzzleLink" href="puzzle/">Play a free practice puzzle</a>
           <div id="sprintPlay" hidden>
             <div class="sprintBar"><strong id="sprintTurn"></strong><time role="timer" id="sprintClock"></time></div>
             <div class="board" id="sprintBoard" role="group" aria-label="Timed puzzle"></div>
@@ -1265,6 +1291,7 @@
       </div>
     </section>
     <section class="hidden" id="paths">
+      <button data-go="study" class="studyEntry">Study library · Free interactive books →</button>
       <div class="panel sprintInvite"><div><small>DAILY COMPETITION</small><h2>Royal Sprint</h2>
       <p>5 puzzles · 30 seconds each · Global rankings</p></div>
       <button data-go="sprint" class="primary">Play daily challenge</button></div>
@@ -1375,6 +1402,75 @@
       <h2>Training record</h2>
       <div id="metrics"></div>
     </section>
+    <section id="study" class="hidden">
+      <p id="studyNotice" role="status"></p>
+      <div id="studyChooser">
+        <h2>Study library</h2>
+        <p>Play through classic games, find the moves and keep your own notes. Every chapter is free.</p>
+        <div id="studyShelf"></div>
+        <details class="panel">
+          <summary>Create a personal study</summary>
+          <form id="createStudy">
+            <label>Study name<input id="studyTitle" maxlength="80" required></label>
+            <label>PGN (optional)<textarea rows="5" id="studyPGN" maxlength="30000" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label>
+            <small>Start with an empty move list or import one main line. Imported comments and variations are skipped. Personal studies and notes are stored on this device. Export a PGN to keep a copy.</small>
+            <button class="primary">Create study</button>
+          </form>
+        </details>
+        <small>Historical game scores with original Grandmaster Academy commentary. No affiliation with the players.</small>
+      </div>
+      <div id="studyReader" hidden>
+        <button id="readerLibrary">← All studies</button>
+        <h2 id="readerTitle"></h2><p id="readerEvent"></p>
+        <div class="layout">
+          <div>
+            <div class="board" id="readerBoard" role="group" aria-label="Study position"></div>
+            <div id="readerPromotion"></div>
+            <div class="controls studySteps">
+              <button id="readerStart" aria-label="Starting position">⏮</button>
+              <button id="readerBack">Back</button>
+              <button id="readerNext" class="primary">Next</button>
+              <button id="readerFlip">Flip</button>
+            </div>
+          </div>
+          <div class="panel">
+            <select id="readerChapter" aria-label="Chapter"></select>
+            <p id="readerSide"></p>
+            <p id="readerText"></p>
+            <p role="status" id="readerStatus"></p>
+            <div class="controls"><button id="readerHint">Hint</button><button id="nextChapter">Next chapter</button></div>
+            <details><summary>Moves</summary><div id="readerMoves"></div></details>
+            <label>My notes for this position<textarea rows="3" maxlength="1500" id="studyNote"></textarea></label>
+            <small id="studyNoteState"></small>
+            <div class="controls">
+              <button id="readerPractice">Practice vs Stockfish</button>
+              <button id="downloadStudy">Export PGN</button>
+              <button id="removeStudy" hidden>Delete study</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="hidden" id="support">
+      <div class="layout">
+        <form class="panel" id="feedbackForm">
+          <h2>Feedback &amp; support</h2>
+          <label>What can we help with?
+            <select id="feedbackType"><option value="suggestion">Suggest a feature</option><option value="bug">Report a bug</option><option value="help">Get help</option></select>
+          </label>
+          <label>Details
+            <textarea id="feedbackText" minlength="5" maxlength="1000" required rows="6" placeholder="Which screen were you on? What happened, and what did you expect?"></textarea>
+          </label>
+          <small>Only you and the academy admin can read your ticket. Leave out passwords, contact details and private game links. Tickets are cleared after 90 days, or 90 days after resolution.</small>
+          <button id="submitFeedback" class="primary" type="submit">Send to the academy</button>
+          <p role="status" id="feedbackStatus"></p>
+        </form>
+        <div class="panel"><h3>My requests</h3>
+          <small>See replies here. Guests must return in the same browser with the same site data, in guest mode.</small>
+          <button id="refreshTickets">Refresh</button><div class="tickets65" id="myTickets"></div>
+        </div>
+      </div>
+    </section>
     <section class="hidden" id="account">
       <div class="panel">
         <h2>My Account</h2>
@@ -1416,6 +1512,10 @@
             <summary>Admin dashboard</summary>
             <p id="adminStatus" role="status"></p>
             <button id="adminRefresh">Refresh stats</button>
+            <details id="ticketPanel"><summary>Support inbox</summary>
+              <button id="refreshInbox">Refresh inbox</button>
+              <div class="tickets65" id="ticketInbox"></div>
+            </details>
             <div id="adminStats"></div>
             <small>Online counts cover the last 90 seconds. Live totals include private matches. Only public matchmaking appears in Live Games.</small>
           </details><button data-go="realm">Kingdom Wars &amp; rivals</button>
@@ -1438,7 +1538,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v64
+    Grandmaster Academy · v65 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=62"></script>
   <script type="module" src="arena.js?v=61"></script>
@@ -1446,12 +1546,15 @@
   <script src="appearance.js?v=visual47"></script>
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
-  <script src="navigation.js?v=nav62"></script>
+  <script src="navigation.js?v=nav65"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=64"></script>
+  <script type="module" src="online.js?v=65"></script>
   <script type="module" src="gallery.js?v=64"></script>
   <script type="module" src="players.js?v=64"></script>
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=64"></script>
+<script type="module" src="study.js?v=65"></script>
+<script type="module" src="entry.js?v=65"></script>
+</body>
 </html>

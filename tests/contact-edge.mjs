@@ -1,0 +1,105 @@
+// Exercise the actual handler with disposable Auth and PostgREST responses, without production credentials.
+import { readFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
+import assert from "node:assert/strict";
+import { runInNewContext } from "node:vm";
+import { createHash } from "node:crypto";
+const source = readFileSync(
+  "supabase/functions/academy-public/index.ts",
+  "utf8",
+).replace(/^import .*$/gm, "");
+let handle,
+  calls = [],
+  budget = true,
+  valid = true,
+  verified = true;
+const id = crypto.randomUUID(),
+  guest = "a".repeat(64);
+const Deno = {
+  env: {
+    get: (name) =>
+      name === "SUPABASE_URL" ? "https://test.invalid" : "fixture-only",
+  },
+  serve: (fn) => (handle = fn),
+};
+async function fetch(url, options) {
+  assert.equal(options.headers.apikey, "fixture-only");
+  if (url.endsWith("/auth/v1/user")) {
+    assert.equal(options.headers.Authorization, "Bearer test");
+    return Response.json(
+      { id, email_confirmed_at: verified ? "now" : null },
+      { status: valid ? 200 : 401 },
+    );
+  }
+  assert.equal(options.headers.Authorization, "Bearer fixture-only");
+  const data = JSON.parse(options.body);
+  if (url.endsWith("/rpc/guest_budget")) return Response.json(budget);
+  assert(url.endsWith("/rpc/academy_contact"));
+  calls.push(data);
+  return Response.json({ state: "off", items: [] });
+}
+runInNewContext(stripTypeScriptTypes(source), {
+  Deno,
+  Response,
+  Headers,
+  TextEncoder,
+  crypto,
+  fetch,
+});
+const post = async (
+  body,
+  expected,
+  token = false,
+  origin = "https://gmacademy.app",
+) => {
+  const r = await handle(
+    new Request("https://test.invalid", {
+      method: "POST",
+      headers: { origin, ...(token && { authorization: "Bearer test" }) },
+      body: JSON.stringify(body),
+    }),
+  );
+  assert.equal(r.status, expected);
+  assert.equal(r.headers.get("cache-control"), "no-store");
+  assert(!(await r.text()).includes("fixture-only"));
+};
+const input = {
+  op: "contact",
+  task: "chat_read",
+  id: crypto.randomUUID(),
+  actor: "u:" + id,
+  network_key: "fake",
+  payload: { admin: true },
+};
+await post(input, 401);
+await post({ ...input, guest }, 403, false, "https://other.invalid");
+await post({ ...input, guest, id: "text" }, 400);
+await post({ ...input, guest, body: "t".repeat(1001) }, 400);
+await post({ ...input, guest, op: "read", body: "t".repeat(1501) }, 413);
+await post({ ...input, guest, body: "t".repeat(8192) }, 413);
+valid = false;
+await post(input, 401, true);
+valid = true;
+verified = false;
+await post(input, 403, true);
+verified = true;
+budget = false;
+await post({ ...input, guest }, 429);
+assert.equal(calls.length, 0);
+budget = true;
+await post({ ...input, guest }, 200);
+assert.equal(
+  calls[0].actor,
+  "g:" +
+    createHash("sha256")
+      .update("academy-guest-v1:" + guest)
+      .digest("hex"),
+);
+assert.deepEqual(calls[0].payload, { id: input.id });
+assert.match(calls[0].network_key, /^[a-f0-9]{64}$/);
+await post({ ...input, guest, actor: "u:" + crypto.randomUUID() }, 200, true);
+assert.equal(calls[1].actor, "u:" + id);
+assert.equal(calls.length, 2);
+console.log(
+  "PASS contact handler validation, auth, network budget, server-derived identity and payload filtering",
+);

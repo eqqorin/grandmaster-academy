@@ -4,10 +4,10 @@
   const groups = [
     ["Play", ["online", "arena", "watch"]],
     ["Puzzles", ["tactics", "rush", "lab", "sprint"]],
-    ["Study", ["paths", "course", "coach", "gameReview", "train", "review"]],
+    ["Study", ["paths", "study", "course", "coach", "gameReview", "train", "review"]],
     ["Openings", ["library", "catalog", "book"]],
     ["Community", ["players", "hall", "realm"]],
-    ["Personal", ["progress", "account", "settings"]],
+    ["Personal", ["progress", "account", "settings", "support"]],
   ];
   const rush = document.createElement("button");
   rush.dataset.page = "rush";

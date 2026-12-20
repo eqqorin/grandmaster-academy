@@ -314,8 +314,6 @@ body[data-ui="light"] main .hero small {
 #account .passwordRow input { flex:1; min-width:0; width: 12rem; }
 .eyeToggle { display:grid; place-items:center; padding:0; min-width:44px; min-height:44px; }
 .passwordRow input[type=password] + button .slash { display:none; }
-#warmControls { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 0; }
-#warmStatus { font-size:.9rem; font-weight:600; }
 
 
 
@@ -648,7 +646,6 @@ body #watchList button,.adminMetric,.playerStrip{display:grid;gap:7px;min-width:
 .adminGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
 .adminMetric strong{font:normal 1.9rem Georgia,serif}
 #playerRegion{max-width:100%;min-width:0;flex:1 1 200px;min-height:44px}
-#autoWarm{width:auto;min-height:0;accent-color:#a67d37}
 #instantAI,#galleryAI{border-color:var(--ui-line);min-height:44px}
 
 /* Player records */
@@ -885,8 +882,6 @@ body #online :is(#reconnect,#loginOnline) {background:none;border:0;box-shadow:n
 #online .timeLabel {margin-top:8px;font-size:14px}
 .matchChoices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .matchChoices button {min-width:0;padding:10px 4px;font-size:14px;min-height:48px;font-weight:600}
-#online .warmOption {display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:14px 0;border-block:1px solid var(--ui-line);font-weight:600}
-#online .warmOption small {display:block;font-size:13px;font-weight:400;line-height:1.45;margin-top:2px}
 body input[type=checkbox] {accent-color:var(--ui-action);width:20px;height:20px;min-height:0;flex:0 0 20px;padding:0;margin:2px 0}
 #online .matchStart .controls {align-items:end}
 #online .matchStart .controls label {font-size:14px}
@@ -903,7 +898,7 @@ body input[type=checkbox] {accent-color:var(--ui-action);width:20px;height:20px;
 #clockOptions button {padding:5px;font-size:14px}
 #clockOptions button[aria-pressed=true] {background:var(--ui-action);color:var(--ui-ink);font-weight:700}
 #customClock summary {cursor:pointer;padding:6px 0;color:var(--ui-muted)}
-#online #warmOption[hidden],#online .matchChoices [hidden],#online .timeLabel small:empty {display:none!important}
+#online .matchChoices [hidden],#online .timeLabel small:empty {display:none!important}
 #online .matchChoices:has(#instantAI[hidden]) #invite {grid-column:1/-1}
 .dailyHeader {display:flex;justify-content:space-between;align-items:center;gap:6px}
 #dailyCards {display:grid;max-height:275px;overflow:auto;gap:7px;margin-top:10px}
@@ -919,3 +914,64 @@ body input[type=checkbox] {accent-color:var(--ui-action);width:20px;height:20px;
 @container (min-width: 336px) {
   #clockOptions div:has(>button:nth-child(7)) {grid-template-columns:repeat(7,minmax(0,1fr))}
 }
+
+/* Keep the queue actions above the fold and reserve the board for a match. */
+#online #match.waitingRoom:not([hidden]) {display:block;max-width:540px;margin-inline:auto}
+#match.waitingRoom .panel {padding:24px}
+#match.waitingRoom #gameStatus {margin-block:12px;line-height:1.4}
+#online #shareUrl {margin-top:6px}
+#online #sharing {margin-bottom:18px}
+#online .matchStart:has(.incoming) {display:flex;flex-direction:column}
+#online #invitationForm.incoming {order:-1;padding-bottom:16px;border-bottom:1px solid var(--ui-line);margin-top:0}
+#online #invitationForm.incoming button {background:var(--ui-action);color:var(--ui-ink);font-weight:700}
+
+.dailyLink {display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ui-panel);border:1px solid var(--ui-line);padding:12px 16px;border-radius:14px;margin-top:12px;text-decoration:none}
+.dailyLink small {display:block;font-size:13px}
+.dailyLink b,.puzzleLink {color:var(--ui-accent);font-size:14px}
+.dailyLink b {white-space:nowrap}
+.dailyLink:hover {border-color:var(--ui-accent)}
+.puzzleLink {display:inline-flex;align-items:center;padding:8px;min-height:44px}
+#sprint:has(#sprintPlay:not([hidden])) #sprintGuest{display:none}
+
+#chatBox,#ticketPanel {margin:12px 0;border-block:1px solid var(--ui-line);padding-block:6px}
+#chatBox summary,#ticketPanel summary {cursor:pointer;padding:10px 0;font-weight:600}
+#chatBox.attention summary {color:var(--ui-accent)}
+#chatLog {max-height:224px;overflow:auto;overflow-wrap:anywhere}
+#chatLog>div {padding:9px 12px;margin:6px 0;border-radius:10px;background:var(--ui-bg);max-width:94%}
+#chatLog .ownLine {margin-left:auto;border-right:2px solid var(--ui-accent)}
+#chatLog button {font-size:13px;padding:4px 8px;min-height:32px;margin-top:4px}
+#chatError:empty,#feedbackStatus:empty {display:none}
+#chatCompose,#chatActions {display:flex;gap:6px;margin-top:8px}
+#chatActions {flex-wrap:wrap}
+#chatCompose input {min-width:0;flex:1 1 0;font-size:16px}
+#chatCompose button {flex:none;white-space:nowrap;min-width:70px}
+#feedbackForm {display:grid;gap:14px}
+#feedbackForm label,.tickets65 article {display:grid;gap:6px}
+#feedbackForm textarea,.tickets65 textarea {width:100%;resize:vertical;padding:12px;font:inherit}
+.tickets65 article {padding:14px 0;border-top:1px solid var(--ui-line);overflow-wrap:anywhere}
+.tickets65 article p {margin:4px 0}
+#refreshTickets,#refreshInbox {display:block;margin:10px 0}
+body footer button[data-go=support] {background:none!important;color:var(--ui-accent)!important;border:none;padding:4px 8px;font-size:13px;min-height:40px}
+
+body #paths .studyEntry {margin-bottom:12px;width:100%;text-align:left;color:var(--ui-accent)}
+#studyShelf {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:16px 0}
+body #studyShelf button {display:flex;flex-direction:column;align-items:start;text-align:left;gap:10px;padding:20px;border-radius:14px;background:var(--ui-panel);overflow-wrap:anywhere}
+#studyShelf button strong {font-size:20px;color:var(--ui-accent)}
+#studyShelf button small:last-child {margin-top:auto}
+#study summary {cursor:pointer;padding:12px 0}
+#study label,#createStudy {display:grid;gap:8px}
+#study :is(input,textarea,select) {width:100%;padding:10px;font:inherit}
+#study #readerChapter {font-weight:600}
+#readerStatus,#readerSide {color:var(--ui-accent)}
+#readerTitle {margin:8px 0;overflow-wrap:anywhere}
+#readerEvent {margin:4px 0 14px;color:var(--ui-muted)}
+#readerBoard {width:min(100%,65vh);margin:auto}
+#readerBoard .sq {padding:0}
+#readerMoves {max-height:190px;overflow:auto}
+body #readerMoves button {min-height:35px;padding:4px 6px;border-color:transparent;background:transparent}
+body #readerMoves button[aria-current] {background:var(--ui-action);color:var(--ui-ink)}
+#study .controls {margin:10px 0;gap:6px}
+#study .studySteps {justify-content:center;flex-wrap:nowrap}
+#study .studySteps button {padding:7px 10px;min-width:0;font-size:14px}
+#study #studyNotice:empty {display:none}
+@media(max-width:720px){#study .layout {gap:4px}#readerBoard{width:min(100%,54vh)}}
