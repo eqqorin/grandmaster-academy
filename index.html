@@ -19,7 +19,7 @@
     content="width=device-width,initial-scale=1"
   /><meta
     name="description"
-    content="Play chess online, solve a free daily puzzle, study master games and review your moves with Stockfish. Create a free account. No subscriptions or ads."
+    content="Play chess online, review games with Stockfish and retry mistakes with your personal coach. 100% free. No subscriptions. No advertisements."
   /><link rel="manifest" href="app.webmanifest?v=60" /><link
     rel="apple-touch-icon"
     href="assets/180.png"
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Grandmaster Academy">
   <meta property="og:title" content="Grandmaster Academy · Play and learn chess for free">
-  <meta property="og:description" content="Play a friend, try the daily puzzle or study classic games on an interactive board.">
+  <meta property="og:description" content="Turn every loss into a lesson. Try the free game review and Comeback Challenge demos.">
   <meta property="og:image" content="https://gmacademy.app/assets/512.png">
   <meta property="og:image:alt" content="Grandmaster Academy crowned knight">
   <meta name="twitter:card" content="summary">
@@ -587,9 +587,108 @@
   <link rel="stylesheet" href="custom82.css?v=82" />
   <link rel="stylesheet" href="coach84.css?v=84" />
   <link rel="stylesheet" href="experience85.css?v=85" />
+  <link rel="stylesheet" href="landing86.css?v=86" />
+  <script defer src="pieces.js?v=80"></script>
+  <script defer src="landing86.js?v=86"></script>
   <script type="module" src="account.js?v=85"></script>
   </head>
   <body class="locked81">
+  <div id="landing86" hidden>
+    <div class="mast86 shell86">
+      <div class="word86"><img src="assets/192.png" width="58" height="58" alt=""><strong>Grandmaster Academy</strong></div>
+      <div class="links86" role="navigation" aria-label="Explore Grandmaster Academy">
+        <button data-visit="lesson86">Personal coach</button>
+        <button data-visit="gallery86">Gameplay</button>
+        <button data-visit="founding86">Early members</button>
+      </div>
+      <button id="login86" data-auth="login">Sign in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <div role="main">
+      <div class="hero86 shell86">
+        <div class="pitch86">
+          <div class="eyebrow86">Online chess &amp; coaching</div>
+          <h1>Turn every loss<br><em>into a lesson.</em></h1>
+          <p>Play a game, find the move that changed it, and try again with a personal chess coach.</p>
+          <div class="actions86">
+            <button class="gold86" data-auth="join">Create free account <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button class="link86" data-visit="lesson86"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>Coach demo</button>
+          </div>
+          <p class="free86"><strong>100% free.</strong> No subscriptions. No advertisements.</p>
+        </div>
+        <div class="viewer86" role="group" aria-label="Interactive game analysis preview">
+          <div class="cap86"><span><i></i>Game review</span><small>Sample game · Black</small></div>
+          <div class="diagram86" id="review86" role="img"></div>
+          <div class="scrub86">
+            <button id="prev86" aria-label="Previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <div role="group" aria-label="Reviewed moves">
+              <button data-ply86="0">3. Bc4</button>
+              <button data-ply86="1">Nf6<span>??</span></button>
+              <button data-ply86="2">4. Qxf7#</button>
+            </div>
+            <button id="next86" aria-label="Next move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <div id="analysis86" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
+      <div class="band86">
+        <div class="shell86 guide86" id="lesson86" tabindex="-1">
+          <div class="coaching86">
+            <div class="eyebrow86">Your personal coach</div>
+            <h2>Can you save the game?</h2>
+            <p>After a loss, your coach spots the turning point. In a Comeback Challenge, you get that position back and play for a win or draw against Stockfish.</p>
+            <div class="steps86" role="group" aria-label="Guided example">
+              <button data-step86="0"><span>01</span>Spot the threat</button>
+              <button data-step86="1"><span>02</span>Comeback Challenge</button>
+              <button data-step86="2"><span>03</span>See the next moves</button>
+            </div>
+          </div>
+          <div class="demo86">
+            <div class="diagram86" id="retry86" role="img"></div>
+            <div class="quote86">
+              <div class="by86"><span id="knight86"></span>Coach demo</div>
+              <div aria-live="polite" aria-atomic="true" id="tip86"></div>
+              <button class="link86" id="advance86"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shell86 gallery86" id="gallery86" tabindex="-1">
+        <div class="eyebrow86">Gameplay screenshots</div>
+        <h2>Inside the Academy</h2>
+        <div class="shots86">
+          <button data-shot86 aria-label="Enlarge Practice Arena screenshot">
+            <img loading="lazy" width="1152" height="710" src="assets/arena86.png" alt="Italian Game position on the practice board with move coach and move history">
+            <span>Practice Arena <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+          <button data-shot86 aria-label="Enlarge Game Review screenshot">
+            <img loading="lazy" width="1110" height="720" src="assets/review86.png" alt="Game review showing the blunder on f6, the checkmate threat and the best defense">
+            <span>Game Review <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+        </div>
+        <dialog id="shot86" aria-labelledby="shotName86">
+          <div><strong id="shotName86"></strong>
+            <button id="zoom86" aria-controls="pan86">Zoom in</button>
+            <button id="close86" aria-label="Close screenshot">✕</button>
+          </div>
+          <div id="pan86" tabindex="0"><img alt=""></div>
+        </dialog>
+      </div>
+      <div class="band86">
+        <div class="shell86 founding86" id="founding86" tabindex="-1">
+          <div class="eyebrow86">Early members</div>
+          <h2>A place in Academy history</h2>
+          <p>The first 1,000 players to verify their account and finish their profile earn a permanent title. It’s purely cosmetic and has no effect on ratings or matches.</p>
+          <div class="honors86">
+            <div><i data-crest="1"></i><strong>Founding Member</strong><small>Members 1–100</small></div>
+            <div><i data-crest="2"></i><strong>Academy Pioneer</strong><small>Members 101–500</small></div>
+            <div><i data-crest="4"></i><strong>First Generation</strong><small>Members 501–1,000</small></div>
+          </div>
+          <button class="gold86" data-auth="join">Create free account <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <p class="required86">An account is required to play. <button data-auth="login">Sign in</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
   <main>
     <nav id="nav">
       <button data-page="home" class="active">Home</button
@@ -751,7 +850,7 @@
             <div id="preview79" class="board" role="img" aria-label="Starting position, White at the bottom"></div>
             <div class="player79">
               <span id="avatar79" class="avatar79" aria-hidden="true"></span>
-              <div><strong id="identity">My account</strong><span id="record79"></span></div>
+              <div><strong id="identity">My account</strong><span id="lobbyTitle86" class="early86" hidden></span><span id="record79"></span></div>
               <button id="flip79" title="Flip preview" aria-label="Flip board preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 4-4 4 4M7 6v13m6-5 4 4 4-4m-4 4V5"/></svg></button>
               <button data-go="settings" title="Board settings" aria-label="Board settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
             </div>
@@ -1746,6 +1845,7 @@
       </div>
     </section>
     <section class="hidden" id="account">
+      <button type="button" id="back86" hidden>← Back to the Academy</button>
       <div class="panel">
         <div id="brand81"><img width="96" height="96" src="assets/192.png" alt=""><h1>Grandmaster Academy</h1></div>
         <h2 id="accountTitle81">My Account</h2>
@@ -1784,7 +1884,7 @@
                 <fieldset>
                   <div class="sample82">
                     <span id="portrait82" class="portrait82"></span>
-                    <div><strong id="nickname82"></strong><span id="title82" class="title82"></span></div>
+                    <div><strong id="nickname82"></strong><span id="myTitle86" class="early86" hidden></span><span id="title82" class="title82"></span></div>
                   </div>
                   <small>Your username is permanent. Other members can see your picture, bio and title.</small>
                   <div class="controls">
@@ -1915,11 +2015,11 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v85 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v86 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
-  <script defer src="mate.js?v=85"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=81"></script>
+  <script defer src="mate.js?v=85"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=84"></script>
   <script type="module" src="arena.js?v=85"></script>
   <script defer src="catalog.js?v=76"></script>
@@ -1930,7 +2030,7 @@
   <script type="module" src="academy.js?v=85"></script>
   <script type="module" src="online.js?v=85"></script>
   <script type="module" src="gallery.js?v=85"></script>
-  <script type="module" src="players.js?v=85"></script>
+  <script type="module" src="players.js?v=86"></script>
 <script type="module" src="discord-admin.js?v=85"></script>
 <script type="module" src="study.js?v=85"></script>
 <script type="module" src="boards.js?v=85"></script>

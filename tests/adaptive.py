@@ -63,6 +63,7 @@ try:
     member_open(a,base+'?account=1')
     a.click('#custom82 summary')
     expect(a.locator('#edit82')).to_be_visible()
+    expect(a.locator('#myTitle86')).to_have_text('♛ Founding Member')
     assert a.locator('#badge82 option[value="grandmaster"]').evaluate("el=>el.disabled")
     a.select_option('#font82','mono')
     a.select_option('#badge82','scout')
@@ -84,6 +85,7 @@ try:
     assert a.evaluate("document.querySelector('#portrait82 img').naturalWidth")==160
     a.evaluate("openAcademyPlayer('Member')")
     expect(a.locator('#players .title82')).to_have_text("Puzzle Scout")
+    expect(a.locator('#players .early86')).to_have_text("♛ Founding Member")
     assert a.locator('#players .bio82 b').count()==0
     expect(a.locator('#players .bio82')).to_have_text('Italian Game <b>club</b> ♟')
     assert "monospace" in a.locator(".playerSummary h2").evaluate("el=>getComputedStyle(el).fontFamily")
