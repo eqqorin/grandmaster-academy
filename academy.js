@@ -531,6 +531,7 @@ function unit(i, campaignLesson = null) {
 const recentMix = [];
 function next(review = false) {
   exam = [];
+  const target = Number(el("labDifficulty").value) || state.rating;
   const candidates = pool.filter(([id, , , , t]) =>
     review
       ? state.tries[id]?.errors && !state.wins[id]
@@ -551,7 +552,7 @@ function next(review = false) {
   const cost = ([id, , , rating, theme]) => {
     const record = state.tries[id];
     const weak = weakness.get(theme) || 0;
-    return Math.abs(rating - state.rating) +
+    return Math.abs(rating - target) +
       (state.wins[id] ? 4000 : 0) +
       (item?.[0] === id ? 8000 : 0) -
       (record?.errors && !state.wins[id] ? 120 : 0) -
@@ -804,7 +805,8 @@ el("rotate").onclick = () => {
   }
 };
 el("again").onclick = () => restart(timedEvent);
-el("motif").onchange = el("another").onclick = () => next();
+el("motif").onchange = el("labDifficulty").onchange = el("another").onclick = () => next();
+el("labReset").onclick=()=>{if(confirm("Reset training estimate to 1000? XP and completed puzzles are kept.")){state.rating=1000;el("labDifficulty").value="";recentMix.length=0;persist();next();}};
 el("retryMiss").onclick = () => next(true);
 window.addEventListener("visit", ({ detail }) => {
   inLab = detail === "lab";
