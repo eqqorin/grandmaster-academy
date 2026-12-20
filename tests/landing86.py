@@ -19,7 +19,10 @@ with sync_playwright() as p:
         if name=='settings':return r.fulfill(json=dict(external=dict(google=True)),headers=headers)
         if name=='signup':
             assert set(req.post_data_json)=={'email','password'}
+            if req.post_data_json['email']=='error@example.invalid':
+                return r.fulfill(status=429,json={'code':'rate_limit'},headers=headers)
             return r.fulfill(json={},headers=headers)
+        if name=='token':return r.fulfill(status=400,json={'code':'email_not_confirmed'},headers=headers)
         return r.abort()
     a.route('https://*.supabase.co/**',auth)
     def locked():
@@ -33,8 +36,12 @@ with sync_playwright() as p:
     expect(a.locator('.honors86 strong')).to_have_text(['Founding Member','Academy Pioneer','First Generation'])
     assert a.locator('.word86 img').evaluate('img=>img.naturalWidth===192')
     locked()
+    # Let the next frame apply even the 0.01 ms reduced-motion layout changes.
+    def layout_ready():
+        a.evaluate("()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))")
     for w in [320,375,390,430,731,768,875,1024,1366]:
         a.set_viewport_size(dict(width=w,height=870))
+        layout_ready()
         assert a.evaluate('''document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('#landing86 button,.diagram86,#landing86 h1,.free86')].filter(e=>e.offsetWidth).every(e=>e.getBoundingClientRect().right<=innerWidth+1 && e.getBoundingClientRect().left>=0 && e.scrollWidth<=e.clientWidth+1)'''),w
         assert a.locator('#review86').evaluate("b=>Math.abs(b.clientWidth-b.clientHeight)<2")
     for w in (1366,390):
@@ -63,10 +70,12 @@ with sync_playwright() as p:
         for idx,shot in enumerate(a.locator('[data-shot86]').all()):
             shot.click()
             expect(a.locator('#shot86')).to_be_visible()
-            a.wait_for_function("document.querySelector('#shot86 img').naturalWidth>1000")
+            assert a.locator('#shot86 img').evaluate("async img=>{await img.decode();return img.naturalWidth>1000}")
             a.click('#zoom86')
+            layout_ready()
             assert a.locator('#pan86').evaluate('el=>el.scrollWidth>el.clientWidth')
             a.click('#zoom86')
+            layout_ready()
             assert a.locator('#pan86').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
             if idx:a.click('#close86')
             else:a.keyboard.press('Escape')
@@ -79,13 +88,46 @@ with sync_playwright() as p:
     expect(a.locator('#registerPlayer')).to_be_visible()
     expect(a.locator('#google')).to_be_visible()
     expect(a.locator('#passwordLogin')).to_be_hidden()
-    a.fill('#email','example@example.invalid')
+    a.fill('#email','error@example.invalid')
     a.fill('#playerPassword','example-password')
+    a.click('#registerPlayer')
+    expect(a.locator('#cloudInfo')).to_contain_text('Too many requests')
+    expect(a).to_have_url(url+'?join=1')
+    expect(a.locator('#registerPlayer')).to_be_visible()
+    expect(a.locator('#passwordLogin')).to_be_hidden()
+    a.fill('#email','example@example.invalid')
     a.press('#playerPassword','Enter')
     expect(a.locator('#cloudInfo')).to_contain_text('inbox')
-    assert calls.count('signup')==1 and 'token' not in calls
+    expect(a).to_have_url(url+'?account=1')
+    expect(a.locator('#passwordLogin')).to_be_visible()
+    expect(a.locator('#registerPlayer')).to_be_hidden()
+    expect(a.locator('#registration81')).to_be_hidden()
+    expect(a.locator('#email')).to_have_value('example@example.invalid')
+    expect(a.locator('#playerPassword')).to_have_value('')
+    expect(a.locator('#playerPassword')).to_have_attribute('autocomplete','current-password')
+    assert a.locator('#playerPassword').evaluate("el=>!el.hasAttribute('minlength')")
+    assert calls.count('signup')==2 and 'token' not in calls
+    assert a.evaluate("sessionStorage.getItem('gm-auth-tab-v1')===null")
+    locked()
+    a.fill('#playerPassword','example-password')
+    a.press('#playerPassword','Enter')
+    expect(a.locator('#cloudInfo')).to_contain_text('Confirm your email')
+    assert calls.count('signup')==2 and calls.count('token')==1
+    locked()
+    a.reload()
+    expect(a.locator('#passwordLogin')).to_be_visible()
+    expect(a.locator('#registerPlayer')).to_be_hidden()
+    a.click('#switchAuth')
+    expect(a.locator('#registerPlayer')).to_be_visible()
     a.get_by_text('Already a member? Sign in').click()
     expect(a.locator('#passwordLogin')).to_be_visible()
+    a.goto(url+'#access_token=example&type=signup')
+    expect(a).to_have_url(url+'?account=1')
+    expect(a.locator('#passwordLogin')).to_be_visible()
+    expect(a.locator('#registerPlayer')).to_be_hidden()
+    expect(a.locator('#cloudInfo')).to_contain_text('Email link opened')
+    locked()
+    print("PASS failed signup, automatic sign-in form, email retained, password cleared, Enter, verification link and pending account lock")
     a.click('#back86')
     expect(a.locator('#landing86')).to_be_visible()
     a.click('#login86')

@@ -565,12 +565,43 @@ if (
 ) {
   el("cloud").hidden = false;
   el("registerPlayer").hidden = !registrationEnabled;
-  el("loginForm").onsubmit = (e) => {e.preventDefault();el("passwordLogin").click();};
+  // The same form handles direct sign-in, registration and protected links.
+  // Keep its native Enter action in sync with the visible primary button.
+  const login = el("passwordLogin"), signup = el("registerPlayer");
+  el("loginForm").onsubmit = (event) => {
+    event.preventDefault();
+    (login.hidden ? signup : login).click();
+  };
+  function showAuthForm(joining) {
+    const password = el("playerPassword"), switcher = el("switchAuth");
+    el("authPrompt").textContent = joining
+      ? "Create your free account to play and train."
+      : "Sign in to play and train.";
+    login.hidden = joining;
+    login.type = joining ? "button" : "submit";
+    signup.hidden = !joining;
+    signup.type = joining ? "submit" : "button";
+    signup.classList.toggle("primary", joining);
+    password.autocomplete = joining ? "new-password" : "current-password";
+    if (joining) password.minLength = 12;
+    else password.removeAttribute("minlength");
+    el("registration81").hidden = !joining;
+    el("registration81").textContent = "Use at least 12 characters and confirm your email.";
+    switcher.hidden = !registrationEnabled;
+    switcher.textContent = joining ? "Already a member? Sign in" : "New here? Create a free account";
+    switcher.onclick = () => location.assign(joining ? "?account=1" : "?join=1");
+    el("back86").hidden = false;
+    el("back86").onclick = () => location.assign(location.pathname);
+  }
   const callback = location.origin + location.pathname;
   const key = "academy.oauth." + location.pathname;
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const code = query.get("code");
+  if (window.academyLocalProfile === "guest" &&
+      (/^\?(account|join)=1$/.test(location.search) || fragment.has("access_token"))) {
+    showAuthForm(registrationEnabled && query.has("join") && !location.hash);
+  }
   el("retryLogin81").onclick=()=>location.reload();
   el("leave81").onclick=()=>el("logout").click();
   if (window.academyLocalProfile!=="guest") {
@@ -705,11 +736,15 @@ if (
         {email,password},
       );
       el("playerPassword").value = "";
-      if (data.access_token) await connected(data);
-      else
-        info(
-          "Check your inbox to confirm registration, then return here to sign in.",
-        );
+      if (data.access_token) return await connected(data);
+      if (!register) throw Error("Sign-in failed. Please try again.");
+      // loginRoute(true) preserved any invitation before the request. Replace
+      // the registration entry without putting credentials in the URL or storage.
+      history.replaceState(null, "", location.pathname + "?account=1");
+      showAuthForm(false);
+      el("email").value = email;
+      info("Check your inbox and verify your email, then sign in below.");
+      el("cloudInfo").focus();
     });
   }
   action("changePassword", async () => {

@@ -14,7 +14,7 @@ import {
   root,
   sideName,
   savePGN,
-} from "./ui68.js?v=85";
+} from "./ui68.js?v=87";
 let version = 0,
   task = "library",
   offset = 0,

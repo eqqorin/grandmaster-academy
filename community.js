@@ -1,6 +1,6 @@
 import { setupActivity } from "./activity.js?v=85";
-import { request, prepareSearch } from "./online.js?v=85";
-import { signedIn } from "./account.js?v=85";
+import { request, prepareSearch } from "./online.js?v=87";
+import { signedIn } from "./account.js?v=87";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
 function add(root, tag, text = "", cls = "") {
