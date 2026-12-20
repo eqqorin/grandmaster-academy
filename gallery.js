@@ -34,9 +34,10 @@ function flag(code){
 const country = code => flag(code)+(labels?.of(code)||code);
 const playerName = (g,side) => flag(g[side+"Region"])+g[side];
 let tab="", key=null, pageIndex=0, generation=0, timer, clock, current, seenAt, flip=false;
-const title = g => (g.rated ? "Rated" : "Casual") + " · " + g.seconds/60 + " min + " + g.inc + " sec";
+const title = g => (g.rated ? "Rated" : "Casual") + " · " + (g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60 + " min + " + g.inc + " sec");
 function time(ms) {
   const s = Math.ceil(Math.max(0,ms)/1000);
+  if(s>=86400)return Math.floor(s/86400)+"d "+Math.floor(s%86400/3600)+"h";
   return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 }
 function tick() {

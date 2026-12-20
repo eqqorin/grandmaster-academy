@@ -1,10 +1,10 @@
 import {Chess} from "./assets/chess.mjs";
-import {rpc,renderBoard,flag} from "./gallery.js?v=61";
+import {rpc,renderBoard,flag} from "./gallery.js?v=64";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};
 const result={W:"Win",D:"Draw",L:"Loss"};
-const clock=g=>(g.rated?"Rated":"Casual")+" · "+g.seconds/60+" min + "+g.inc+" sec";
+const clock=g=>(g.rated?"Rated":"Casual")+" · "+(g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60+" min + "+g.inc+" sec");
 const player=(handle,code)=>flag(code)+(handle||"Guest");
 function add(parent,tag,text,cls=""){
   const n=document.createElement(tag);
@@ -116,7 +116,7 @@ function startReplay(p,g,source){
     }
   }catch{status("This game has an unreadable move. Choose another game.");return;}
   chess.header("White",white,"Black",black,"Result",g.result,"Event",g.rated?"Academy rated":"Academy casual",
-    "Date",g.date.replaceAll("-","."),"TimeControl",g.seconds+"+"+g.inc);
+    "Date",g.date.replaceAll("-","."),"TimeControl",g.seconds>=86400?"1/"+g.seconds:g.seconds+"+"+g.inc);
   replay={moves,positions,flipped:!g.white,buttons:[],pgn:chess.pgn(),index:0,paged:!pages.hidden};
   origin=source;
   content.hidden=pages.hidden=true;

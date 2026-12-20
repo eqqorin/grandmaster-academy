@@ -1,4 +1,4 @@
-import { rpc, flag } from "./gallery.js?v=61";
+import { rpc, flag } from "./gallery.js?v=64";
 import { access } from "./account.js?v=cloud61";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);

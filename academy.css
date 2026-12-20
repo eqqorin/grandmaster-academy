@@ -698,8 +698,8 @@ body #players .playerTile,.recordMetric{display:grid;text-align:left;gap:6px;pad
 #campaignClock[data-urgent=true]{--clock-ink:#ff9985;border-color:#ff9985}
 #campaignClock[data-done=true]{--clock-ink:#abedcd}
 .timeRule{display:block;line-height:1.45;font-size:.88rem}
-.timeRule strong{display:block;color:#ffda8b}
-#kingdomCampaign .timeRule{padding:10px 14px;margin-bottom:16px;background:#241631;color:#fff3de;border-left:3px solid #d4a954;border-radius:6px}
+.timeRule strong{display:block;color:var(--ui-accent)}
+#kingdomCampaign .timeRule{padding:10px 14px;margin-bottom:16px;background:var(--ui-panel);color:var(--ui-text);border-left:3px solid var(--ui-accent);border-radius:6px}
 #campaignClock .timeRule{grid-column:1/-1;color:#fff3de}
 
 /* Royal Sprint */
@@ -893,3 +893,29 @@ body input[type=checkbox] {accent-color:var(--ui-action);width:20px;height:20px;
 #online #roomCode {margin-top:5px}
 #online .help62 {font-size:14px}
 @media(max-width:600px){body main .panel {padding:14px}}
+
+#online #pace {display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:16px}
+#pace:after {content:"▾";color:var(--ui-accent)}
+#pace[aria-expanded=true]:after {content:"▴"}
+#clockOptions {padding:12px;background:var(--ui-bg);border-radius:12px}
+#clockOptions strong {display:block;margin:10px 0 5px;color:var(--ui-accent)}
+#clockOptions div {display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:5px}
+#clockOptions button {padding:5px;font-size:14px}
+#clockOptions button[aria-pressed=true] {background:var(--ui-action);color:var(--ui-ink);font-weight:700}
+#customClock summary {cursor:pointer;padding:6px 0;color:var(--ui-muted)}
+#online #warmOption[hidden],#online .matchChoices [hidden],#online .timeLabel small:empty {display:none!important}
+#online .matchChoices:has(#instantAI[hidden]) #invite {grid-column:1/-1}
+.dailyHeader {display:flex;justify-content:space-between;align-items:center;gap:6px}
+#dailyCards {display:grid;max-height:275px;overflow:auto;gap:7px;margin-top:10px}
+#dailyCards button {display:grid;text-align:left;gap:4px;overflow-wrap:anywhere}
+#dailyCards button.myTurn {border-color:var(--ui-accent);color:var(--ui-accent)}
+#ratingPools {line-height:1.7}
+#online .timeLabel {min-width:0;grid-template-columns:minmax(0,1fr)}
+#clockOptions {container-type:inline-size}
+@container (min-width: 280px) {
+  #clockOptions div:has(>button:nth-child(5):last-child) {grid-template-columns:repeat(5,minmax(0,1fr))}
+  #clockOptions div:has(>button:nth-child(5):last-child) button {font-size:13px;padding-inline:1px;white-space:nowrap}
+}
+@container (min-width: 336px) {
+  #clockOptions div:has(>button:nth-child(7)) {grid-template-columns:repeat(7,minmax(0,1fr))}
+}

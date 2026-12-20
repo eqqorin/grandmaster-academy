@@ -1,0 +1,60 @@
+"""Local Playwright integration test. Run with HTTP server on 8105."""
+import json,os,subprocess
+from playwright.sync_api import sync_playwright,expect
+db=subprocess.Popen(['node','tests/clocks.mjs','--browser'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+assert db.stdout.readline().strip()=='ready'
+def call(obj):
+    db.stdin.write(json.dumps(obj)+'\n')
+    db.stdin.flush()
+    return json.loads(db.stdout.readline())
+def route(r):
+    if not r.request.url.endswith('academy-public'):return r.abort()
+    result=call(r.request.post_data_json)
+    r.fulfill(json=result,status=400 if 'error' in result else 200,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
+try:
+ with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.getenv("CHROMIUM"),args=['--no-sandbox'])
+    a=b.new_page(service_workers='block',viewport=dict(width=390,height=844))
+    errors=[]
+    a.on('pageerror',lambda e:errors.append(str(e)))
+    a.route('https://*.supabase.co/**',route)
+    a.set_default_timeout(5500)
+    a.add_init_script("""window.WebSocket=class{readyState=1;close(){}};
+    sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"local",refresh_token:"fixture",user:{id:"00000000-0000-0000-0000-000000000001"}}))""")
+    a.goto('http://127.0.0.1:8105/')
+    a.click('[data-destination=online]')
+    expect(a.locator('#rated')).to_be_enabled()
+    a.click('#pace')
+    expect(a.locator('#clockOptions button')).to_have_count(25)
+    for width in [320,390,440,768,1280]:
+        a.set_viewport_size(dict(width=width,height=844))
+        assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+    a.set_viewport_size(dict(width=390,height=844))
+    a.click('[aria-label="3 days per move"]')
+    expect(a.locator('#warmOption')).to_be_hidden()
+    a.click('#rated')
+    expect(a.locator('#gameStatus')).to_contain_text('Daily search')
+    game=call(dict(who=1,op='queue',seconds=259200,inc=0,rated=True))
+    assert not game['waiting']
+    a.click('#gameActions button:text-is("Back to Daily games")')
+    expect(a.locator('#dailyCards button')).to_have_count(1)
+    a.click('#dailyCards button')
+    expect(a.locator('#rules')).to_contain_text('3 days per move')
+    a.click('[data-destination=home]')
+    expect(a.locator('#dashboard62')).to_be_visible()
+    a.reload()
+    a.click('[data-destination=online]')
+    expect(a.locator('#dailyCards button')).to_have_count(1)
+    a.click('#customClock summary')
+    a.fill('#clockMinutes','17.5')
+    a.fill('#clockIncrement','7')
+    a.click('#customApply')
+    expect(a.locator('#pace')).to_contain_text('17.5 min + 7 sec')
+    a.click('#invite')
+    expect(a.locator('#rules')).to_contain_text('17.5 min + 7 sec')
+    a.click('#gameActions button:text-is("Cancel")')
+    expect(a.locator('#gameStatus')).to_contain_text('Cancelled')
+    assert not errors,errors
+    print("PASS presets, Daily match, navigation and refresh, custom invitation")
+finally:
+ db.terminate()
