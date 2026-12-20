@@ -37,4 +37,12 @@
     try{localStorage.setItem(key,JSON.stringify(settings));}catch{}
     unlock();
   }};
+  document.addEventListener("DOMContentLoaded",()=>{
+    const enabled=document.getElementById("soundEnabled"), volume=document.getElementById("soundVolume"), test=document.getElementById("soundTest");
+    if(!enabled||!volume||!test)return;
+    enabled.checked=settings.enabled;volume.value=Math.round(settings.volume*100);
+    enabled.addEventListener("change",()=>window.academySound.configure({enabled:enabled.checked}));
+    volume.addEventListener("input",()=>window.academySound.configure({volume:Number(volume.value)/100}));
+    test.addEventListener("click",async()=>{unlock();try{if(ctx)await ctx.resume();}catch{}play("move");});
+  });
 })();
