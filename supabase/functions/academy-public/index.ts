@@ -60,7 +60,52 @@ const allowed = new Set([
   "decline",
   "rematch",
 ]);
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
+  if (req.headers.get("upgrade")?.toLowerCase() === "websocket") {
+    const origin = req.headers.get("origin") || "";
+    if (req.method !== "GET" || !origins.has(origin)) return new Response(null, {status:403});
+    const {socket,response} = Deno.upgradeWebSocket(req);
+    // Credentials stay in the TLS frame, never the URL. Reuse the HTTP validator,
+    // including real gateway IP, fresh auth, rate budget, legality and version.
+    let busy = false;
+    let gameId = "";
+    socket.onmessage = async ({data}) => {
+      if (busy || typeof data !== "string" || data.length > 7200) {
+        socket.close(1008);
+        return;
+      }
+      busy = true;
+      try {
+        const {n,body,token} = JSON.parse(data);
+        if (typeof n !== "string" || n.length > 40 || body?.op !== "move" ||
+            typeof body.id !== "string" || (gameId && body.id !== gameId) ||
+            (token != null && (typeof token !== "string" || token.length>6000))) {
+          socket.close(1008);
+          return;
+        }
+        gameId = body.id;
+        const headers = new Headers({origin});
+        for (const field of ["cf-connecting-ip","x-forwarded-for"]) {
+          const value = req.headers.get(field);
+          if (value) headers.set(field,value);
+        }
+        if (token) headers.set("authorization","Bearer " + token);
+        const result = await handle(new Request(req.url, {
+          method:"POST",headers,body:JSON.stringify(body),
+        }));
+        const value = await result.json();
+        if (socket.readyState === 1)
+          socket.send(JSON.stringify(result.ok ? {n,data:value} : {n,error:value.error}));
+      } catch {
+        if (socket.readyState === 1) socket.close(1008);
+      } finally { busy = false; }
+    };
+    return response;
+  }
+  return handle(req);
+});
+
+async function handle(req: Request) {
   const origin = req.headers.get("origin") || "";
   const trusted = origins.has(origin);
   const headers = new Headers(commonHeaders);
@@ -121,7 +166,15 @@ Deno.serve(async (req) => {
       req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
       "unknown";
     const network = await hash(service + "|guest-limit|" + ip);
-    const ok = await call("guest_budget", {
+    // The server still reads the canonical history before every move. The read
+    // and budget check share one database round trip, including rejected reads.
+    const liveRead = ["read","move"].includes(input.op) &&
+      typeof input.id === "string" &&
+      /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(input.id);
+    const snapshot = liveRead ? await call("academy_live_read", {
+      actor,target:input.id,network_key:network,player_key:player,
+    }) : null;
+    const ok = liveRead ? !snapshot?.limited : await call("guest_budget", {
       network_key: network,
       player_key: player,
       creating: ["friend", "rematch", "queue"].includes(input.op),
@@ -245,9 +298,13 @@ Deno.serve(async (req) => {
     if (input.op === "community")
       return reply(await call("academy_community_counts", {}));
     const rpc = async (actor: string, op: string, args: object) => {
-      const data = await call("academy_play", { actor, op, args });
-
-      return data;
+      if (op === "read" && liveRead) {
+        if (!snapshot || snapshot.denied) throw Error("Game unavailable");
+        if (input.stream !== 73) delete snapshot.stream73;
+        return snapshot;
+      }
+      const stream = input.stream === 73 && (op === "queue" || op === "join");
+      return call("academy_play", { actor, op, args: stream ? {...args,stream:73} : args });
     };
     return reply(await command(Chess, rpc, actor, input));
   } catch (e) {
@@ -296,4 +353,4 @@ Deno.serve(async (req) => {
       400,
     );
   }
-});
+}

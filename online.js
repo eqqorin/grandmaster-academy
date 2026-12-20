@@ -1,3 +1,4 @@
+import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=67";
 import {setupContact} from "./contact.js?v=65";
 import {setupClocks,formatClock} from "./clocks.js?v=69";
@@ -10,6 +11,8 @@ import {rpc as profileRpc} from "./gallery.js?v=64";
 const endpoint = project + "/functions/v1/academy-public";
 // Co-locate the match handler with its database for the auth, budget and game calls.
 const matchEndpoint = endpoint + "?forceFunctionRegion=us-east-1";
+const pipe = movePipe(matchEndpoint.replace("https:", "wss:"));
+let seat = null, signalWait = null;
 const matchOps = new Set(["lobby", "queue", "friend", "join", "read", "move",
   "rematch", "cancel", "resign", "offer", "accept", "decline"]);
 const el = (id) => document.getElementById(id);
@@ -79,17 +82,20 @@ export async function request(op, args = {}, controller = new AbortController())
   try {
     const target = ["realm","kingdom"].includes(op) ? project+"/functions/v1/academy-kingdom"
       : matchOps.has(op) ? matchEndpoint : endpoint;
+    const body = {
+      op, ...args,
+      ...(["read","join","queue"].includes(op) ? {stream:73} : {}),
+      ...(!token || ["realm","kingdom"].includes(op) ? {guest:guestKey()} : {}),
+    };
+    const fast = op === "move" && pipe.send(body,token);
+    if (fast) return await fast;
     const result = await fetch(target, {
       method: "POST",
       cache: "no-store",
       redirect: "error",
       headers,
       signal: controller.signal,
-      body: JSON.stringify({
-        op,
-        ...args,
-        ...(!token || ["realm","kingdom"].includes(op) ? { guest: guestKey() } : {}),
-      }),
+      body: JSON.stringify(body),
     });
     const data = await result.json();
     if (!result.ok)
@@ -103,7 +109,56 @@ export async function request(op, args = {}, controller = new AbortController())
     clearTimeout(timer);
   }
 }
-// WebSocket messages are only refresh hints. Positions and clocks always come from the server.
+// Server-sealed updates can replace a snapshot. All other signals are hints.
+function releaseSeat() {
+  seat = null;
+  pipe.close();
+}
+function bindSeat(next) {
+  const pair = next.stream73;
+  delete next.stream73;
+  if (next.id !== seat?.id || next.side !== seat?.side || next.result || next.waiting)
+    releaseSeat();
+  if (!pair || next.result || next.waiting || next.seconds >= 86400 || seat) return;
+  const current = seat = {id:next.id,side:next.side,keys:importSeat(pair).catch(()=>null)};
+  current.keys.then(keys=>{
+    if (current !== seat) return;
+    if (keys) pipe.warm(next.id);
+    else releaseSeat();
+  });
+}
+function hint(version) {
+  if (!visible || !game || game.result || version <= game.version) return;
+  hintedVersion = Math.max(hintedVersion,version);
+  if (!busy) readHint();
+}
+async function receiveChange(ws, packet) {
+  const current = seat, prior = game;
+  if (!current || !packet[prior.side] || packet.v !== prior.version + 1)
+    return hint(packet.v);
+  let next;
+  try { next = await openUpdate(await current.keys,packet,prior); } catch {}
+  if (ws !== socket || seat !== current || !visible || game?.id !== prior.id ||
+      game.result || packet.v <= game.version) return;
+  if (!next || game.version !== prior.version) return hint(packet.v);
+  if (busy) {
+    // A verified database commit can arrive before the move acknowledgement.
+    // Only resolve the same move. A simultaneous draw offer needs a fresh read.
+    if (signalWait && signalWait.id === next.id &&
+        (signalWait.op === "read" || (next.moves.length === prior.moves.length+1 &&
+          signalWait.move === next.moves.at(-1)))) signalWait.resolve(next);
+    else hint(packet.v);
+    return;
+  }
+  try {
+    showGame(next,0);
+    if (live() && board.turn() === game.side) {
+      const reply = pre.take(board,game.side,game.moves.length);
+      if (reply) { sendMove(reply); return; }
+    }
+    schedule();
+  } catch { schedule(0); }
+}
 function disconnect() {
   clearInterval(heartbeat);
   clearTimeout(poll);
@@ -167,8 +222,7 @@ function watch(id) {
     const v = packet.payload.payload?.v;
     if (packet.event === "broadcast" && packet.payload.event === "changed" &&
         Number.isSafeInteger(v) && v > game.version) {
-      hintedVersion = Math.max(hintedVersion, v);
-      if (!busy) readHint();
+      receiveChange(ws,packet.payload.payload);
     }
   };
   ws.onclose = () => {
@@ -228,7 +282,15 @@ async function run(op, args = {}) {
   let retry = false;
   if (op !== "read" && op !== "move") status("Connecting…");
   try {
-    const data = await request(op, args, pendingRead?.controller);
+    const network = request(op,args,pendingRead?.controller);
+    const listen = seat && seat.id === args.id && (op === "move" || op === "read");
+    let pushed = false;
+    const data = await (listen ? Promise.race([network,new Promise(resolve => {
+      signalWait = {id:args.id,op,move:args.move,resolve(update) {
+        pushed = true;
+        resolve(update);
+      }};
+    })]) : network);
     if (ticket !== flight || seq !== epoch || !visible) return;
     if (data.id && data.id === game?.id && data.version < game.version) return;
     if (["profile", "leaders", "lobby"].includes(op)) {
@@ -239,7 +301,9 @@ async function run(op, args = {}) {
     } else {
       const first = data.id !== game?.id;
       const joined = game?.waiting && !data.waiting;
-      showGame(data, Math.min(1500, (performance.now() - start) / 2));
+      // A notification can arrive during an older background request. Its age
+      // is unrelated to that request, especially during a blitz time scramble.
+      showGame(data, pushed ? 0 : Math.min(1500, (performance.now() - start) / 2));
       if ((first || joined) && !data.waiting) loadMatchFlags(data);
     }
   } catch (err) {
@@ -260,6 +324,7 @@ async function run(op, args = {}) {
     // An aborted fetch can still resolve. Never clear a newer request or roll it back.
     if (ticket !== flight) return;
     pendingRead = null;
+    signalWait = null;
     busy = false;
     const pending = queued;
     queued = null;
@@ -303,6 +368,7 @@ export function prepareSearch({seconds,inc,rated}) {
   page("online");
 }
 function showLobby(data) {
+  releaseSeat();
   chat(null);
   pre.waiting(false);
   selected = "";
@@ -428,6 +494,7 @@ function syncBoard(next) {
   }
 }
 function showGame(next, latency) {
+  bindSeat(next);
   searchPreset = null;
   const hadPreview = !!preview;
   const switched = next.id !== game?.id,
@@ -773,6 +840,7 @@ el("reconnect").onclick = () =>
 window.addEventListener("identityChanged", () => {
   searchPreset = null;
   epoch++;
+  releaseSeat();
   selected = "";
   disconnect();
   preview = null;
@@ -794,6 +862,7 @@ window.addEventListener("visit", ({ detail }) => {
     else run("lobby");
   } else if (!window.inMatch) {
     epoch++;
+    releaseSeat();
     selected = "";
     disconnect();
     game = null;

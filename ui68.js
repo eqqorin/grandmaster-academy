@@ -1,4 +1,4 @@
-import { request } from "./online.js?v=72";
+import { request } from "./online.js?v=73";
 import { Chess } from "./assets/chess.mjs";
 export { Chess, request };
 export const el = (id) => document.getElementById(id);
