@@ -1,5 +1,5 @@
-import { setupActivity } from "./activity.js?v=81";
-import { request, prepareSearch } from "./online.js?v=81";
+import { setupActivity } from "./activity.js?v=82";
+import { request, prepareSearch } from "./online.js?v=82";
 import { signedIn } from "./account.js?v=81";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
@@ -32,9 +32,8 @@ function row(root) {
   return add(root, "div", "", "social66");
 }
 function account(root) {
-  add(root, "p", "Use a verified account and a player name to join.");
+  add(root, "p", "Finish setting up your account to join.");
   button(root, "Account", () => page("account"));
-  button(root, "Choose player name", () => page("online"));
 }
 let version = 0,
   view = "",

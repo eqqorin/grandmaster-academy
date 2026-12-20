@@ -8,7 +8,7 @@
     ["Community", ["players","circle"]],
     ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
     ["Events", ["showmatch","championship","teamBoss"]],
-    ["Openings", ["library","catalog","explorer","book","train"]],
+    ["Openings", ["library","train"]],
     ["Account & help", ["account","progress","year","activity66","settings","support"]],
   ];
   const rush = document.createElement("button");

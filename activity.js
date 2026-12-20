@@ -196,7 +196,7 @@ export function setupActivity({
         "p",
         named
           ? "No one is sharing their status with you right now."
-          : "Sign in and choose a player name to see who’s online.",
+          : "Sign in to see who’s online.",
       );
     for (const p of people.slice(0, 100)) {
       const row = add(online, "div", "", "row69");
@@ -224,11 +224,11 @@ export function setupActivity({
     account.textContent = named
       ? "Friends"
       : signedIn()
-        ? "Choose player name"
+        ? "My account"
         : "Sign in";
     account.onclick = () => {
       panel.close();
-      page(named ? "circle" : signedIn() ? "online" : "account");
+      page(named ? "circle" : "account");
     };
     account.hidden = false;
   }

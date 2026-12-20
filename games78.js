@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-import { add, button, controls, paint, sideName } from "./ui68.js?v=81";
+import { add, button, controls, paint, sideName } from "./ui68.js?v=82";
 import { record } from "./training.js?v=80";
 
 const cell = i => "abcdefgh"[i % 8]+(8-(i>>3));

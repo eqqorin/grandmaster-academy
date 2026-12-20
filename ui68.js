@@ -1,4 +1,4 @@
-import { request } from "./online.js?v=81";
+import { request } from "./online.js?v=82";
 import { Chess } from "./assets/chess.mjs";
 export { Chess, request };
 export const el = (id) => document.getElementById(id);
@@ -205,7 +205,7 @@ export function blocked(parent) {
   add(
     parent,
     "p",
-    "Sign in with a verified account, then choose a player name under Play online.",
+    "Sign in and finish setting up your account.",
   );
   nav(parent, "Account", "account");
   nav(parent, "Play online", "online");

@@ -18,7 +18,7 @@ with sync_playwright() as p:
  def move(board,uci):
   for s in (uci[:2],uci[2:4]):a.click('#'+board+' [data-square="'+s+'"]')
   if len(uci)==5:a.click('#promotion button:text-is("queen")')
- member_open(a,base+'puzzle/')
+ member_open(a,base+'puzzle/?id=0000H')
  expect(a.locator('#board button')).to_have_count(64)
  shot(a,'Daily')
  a.click('#share')
@@ -27,7 +27,7 @@ with sync_playwright() as p:
  key=url.split('=')[-1]
  move('board',answers[key])
  expect(a.locator('#feedback')).to_contain_text('Checkmate')
- expect(a.locator('#streak')).to_contain_text('1-day')
+ expect(a.locator('#streak')).to_contain_text('Practice only')
  a.click('#share')
  assert a.evaluate('payload.url')==url
  member_open(a,url)
@@ -37,7 +37,7 @@ with sync_playwright() as p:
  expect(a.locator('#feedback')).to_contain_text('Solution')
  a.click('#retry')
  move('board',answers[key])
- expect(a.locator('#streak')).to_contain_text('1-day')
+ expect(a.locator('#streak')).to_contain_text('Practice only')
  member_open(a,base+'puzzle/?id=03SLJ')
  move('board','h7h8q')
  expect(a.locator('#feedback')).to_contain_text('Checkmate')
@@ -86,4 +86,4 @@ with sync_playwright() as p:
  a.click('a[href="../?go=rush"]')
  expect(a.locator('#rush')).to_be_visible()
  assert not errors,errors
- print('PASS precise sharing, daily streak, promotion, study interactions, PGN, notes and offline pages')
+ print('PASS precise sharing, unrated retries, promotion, study interactions, PGN, notes and offline pages')

@@ -18,7 +18,7 @@ with sync_playwright() as p:
     expect(a.locator('#credentials')).to_be_visible()
     assert a.evaluate("typeof page==='undefined'")
     assert not a.locator('main>section:visible:not(#account),#signupLevel,#streams,[data-page=streams]').count()
-    assert a.locator('footer').text_content().find('v81')>=0
+    assert a.locator('footer').text_content().find('v82')>=0
  for w in (320,390,768,1366):
     a.set_viewport_size(dict(width=w,height=844))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),w

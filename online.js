@@ -1,4 +1,4 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=81";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=82";
 import { liveInput } from "./live-input.js?v=75";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=80";
@@ -415,9 +415,6 @@ function showLobby(data) {
   el("lobby").hidden = false;
   const { name } = data;
   showPlayer(data,signedIn());
-  el("setHandle").hidden = el("nameOptions78").hidden = !signedIn();
-  el("nameOptions78").open = signedIn() && !name;
-  el("handle").value = name || "";
   el("loginOnline").hidden = signedIn();
   clocks.lobby(data,signedIn());
   el("period").value = data.period || "all";
@@ -435,8 +432,8 @@ function showLobby(data) {
     clocks.choose(seconds,inc);
     const action = el(start || (rated ? "rated" : "casual"));
     if (action.disabled) {
-      status(signedIn() ? "Set your player name to continue." : "Sign in to continue.");
-      el(signedIn() ? "handle" : "loginOnline").focus();
+      status(signedIn() ? "Reconnect to refresh your account." : "Sign in to continue.");
+      if (!signedIn()) el("loginOnline").focus();
       return;
     }
     if (start && runningOp === "lobby" && member === signedIn() && !document.hidden &&
@@ -840,7 +837,7 @@ for (const [id, op] of [
     run(op, { seconds, inc, rated: id === "rated" });
   };
 }
-el("saveHandle").onclick = () => run("profile",{name:el("handle").value.trim()});
+
 el("period").onchange = () => run("leaders", { period: el("period").value });
 el("roomCode").onkeydown = e => { if (e.key === "Enter") el("join").click(); };
 el("join").onclick = () => {
@@ -957,6 +954,6 @@ royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",royalCounts);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastInput=Date.now();royalCounts();});
 
-import {initRealms} from "./realms.js?v=80";
+import {initRealms} from "./realms.js?v=82";
 const seePlayer=initRealms(request,signedIn,honor);
 window.openRatedCareer=seePlayer;

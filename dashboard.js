@@ -2,13 +2,13 @@ import {historyRow,showMyFlag} from "./history80.js?v=81";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=80";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=81";
-import { quickStart, request, prepareSearch } from "./online.js?v=81";
+import { quickStart, request, prepareSearch } from "./online.js?v=82";
 import { formatClock, pool } from "./clocks.js?v=79";
 import { homePuzzle, nextLesson } from "./academy.js?v=80";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
-import { flag } from "./gallery.js?v=81";
+import { flag,rpc } from "./gallery.js?v=81";
 
 const el = id => document.getElementById(id);
 const art = {
@@ -111,14 +111,29 @@ range.onchange = () => {
 window.addEventListener("reviewCardsChanged",()=>{
   if (recallQueue().length) range.value="mine";
 });
+let loadingDaily=false,dailyLoaded=0;
+async function dailyPreview(){
+  if(loadingDaily||Date.now()-dailyLoaded<30000)return;
+  loadingDaily=true;
+  const label=el("dailySide78");
+  try{
+    const s=await rpc("academy_challenge",{});
+    const position=new Chess(s.fen);
+    for(const move of s.path)position.move(move);
+    board("dailyBoard78",position.fen(),s.fen.split(" ")[1]==="b");
+    label.textContent=(s.done?"Complete":position.turn()==="b"?"Black to move":"White to move")+" · Challenge Elo "+s.rating;
+    if(s.ordinal>1)label.textContent="Puzzle "+s.ordinal+" · "+label.textContent;
+    dailyLoaded=Date.now();
+  } catch {
+    label.textContent="Reconnect to load your challenge";
+  } finally {loadingDaily=false;}
+}
 function training() {
   const drill = local("gm-drills66:" + window.academyLocalProfile);
   const day = Math.floor(Date.now()/86400000);
   const streak=drill.trained>=day-1 ? Number(drill.streak)||0 : 0;
   el("streak78").querySelector("b").textContent = streak ? streak+"-day streak" : "Start a streak";
-  const [,fen] = bank[day % bank.length];
-  board("dailyBoard78", fen, fen.split(" ")[1] === "b");
-  el("dailySide78").textContent = "Mate in One · " + (fen.split(" ")[1] === "b" ? "Black" : "White") + " to move";
+  if(homeVisible()) dailyPreview();
   const lesson = nextLesson();
   board("lessonBoard78",lesson.fen,lesson.fen.split(" ")[1] === "b");
   el("next78").textContent = lesson.name;
@@ -301,7 +316,7 @@ for (const view of ["vision","captures","variants","year"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=81");
+      const {show} = await import("./games78.js?v=82");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

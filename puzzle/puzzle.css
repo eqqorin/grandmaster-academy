@@ -62,3 +62,10 @@ footer {text-align:center;margin-top:22px}
   .intro p {font-size:10px}
   .row>* {padding-inline:4px}
 }
+#rating82 {font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+#promotion svg {display:block;width:32px;height:32px;margin:0 auto 3px}
+#side {white-space:nowrap}
+.actions {min-width:0}
+#feedback {overflow-wrap:anywhere}
+.row>* {white-space:normal}
+@media(max-width:360px){h1{font-size:23px}#side{font-size:12px}}

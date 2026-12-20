@@ -1,60 +1,17 @@
-import { Chess } from "../assets/chess.mjs";
-import { bank } from "./bank.js?v=65";
-const el = (id) => document.getElementById(id);
-const day = () => Math.floor(Date.now() / 86400000);
-const index = () => day() % bank.length;
-const key = "gma-daily-mate-v1";
-const requested = new URLSearchParams(location.search).get("id");
-const match = bank.findIndex(([id]) => id === requested);
-const current = match < 0 ? index() : match;
-const [id, fen] = bank[current];
-const url = new URL("./", location.href);
-url.searchParams.set("id", id);
-const side = fen.split(" ")[1];
-const color = side === "w" ? "White" : "Black";
-const names = {
-  k: "king",
-  q: "queen",
-  b: "bishop",
-  n: "knight",
-  r: "rook",
-  p: "pawn",
-};
-const game = new Chess(fen);
-const mate = game.moves({ verbose: true }).find((m) => m.san.endsWith("#"));
-let from = "",
-  last = null,
-  assisted = false,
-  wrong = 0,
-  done = false;
-const daily = current === index();
-el("invalid").hidden = requested === null || match >= 0;
-el("edition").textContent = daily ? "Puzzle of the day" : "Puzzle · " + id;
-el("today").hidden = daily;
-el("side").hidden = false;
-el("side").textContent = color + " to move";
-el("side").classList.toggle("black", side === "b");
-el("next").href = "./?id=" + bank[(current + bank.length - 1) % bank.length][0];
-function streak(solved = false) {
-  try {
-    const data = JSON.parse(localStorage.getItem(key) || "{}"),
-      today = day();
-    const old = Number.isInteger(data.count) && data.count > 0 ? data.count : 0;
-    let n = data.last === today || data.last === today - 1 ? old : 0;
-    if (solved && index() === current && data.last !== today) {
-      n++;
-      localStorage.setItem(key, JSON.stringify({ last: today, count: n }));
-    }
-    el("streak").textContent = n
-      ? n + "-day puzzle streak on this device"
-      : "Solve today’s puzzle to start a streak";
-  } catch {
-    el("streak").textContent = "Practice only · Storage unavailable";
-  }
-}
-function feedback(text, state = "") {
-  el("feedback").textContent = text;
-  el("feedback").dataset.state = state;
+import {Chess} from "../assets/chess.mjs";
+import {project,publishable} from "../config.js?v=warm1";
+
+const el=id=>document.getElementById(id);
+const names={k:"king",q:"queen",b:"bishop",n:"knight",r:"rook",p:"pawn"};
+let requested=new URLSearchParams(location.search).get("id");
+const url=new URL("./",location.href);
+const game=new Chess();
+let side,color,from="",last=null,done=false,busy=false;
+let current,practice,assignment;
+const notation=()=>game.history().join("  ");
+function feedback(text,state=""){
+  el("feedback").textContent=text;
+  el("feedback").dataset.state=state;
 }
 function draw() {
   const board = el("board"),
@@ -103,40 +60,8 @@ function draw() {
   el("finish").hidden = !done;
   el("help").hidden = done;
 }
-function play(move, reveal = false) {
-  if (done) return;
-  el("promotion").hidden = true;
-  from = "";
-  last = game.move(move.lan);
-  if (!game.isCheckmate()) {
-    const san = last.san;
-    game.undo();
-    last = null;
-    wrong++;
-    feedback(san + " isn’t mate. Try another move.", "miss");
-  } else {
-    done = true;
-    feedback(
-      (reveal ? "Solution" : "Checkmate!") +
-        " · " +
-        last.san +
-        (reveal
-          ? ""
-          : assisted
-            ? " · Practice"
-            : wrong
-              ? " · " + (wrong + 1) + " attempts"
-              : " · First try"),
-      "win",
-    );
-    if (!reveal && !assisted) streak(true);
-    else if (daily)
-      el("reset").textContent = "Assisted practice · No streak credit";
-  }
-  draw();
-}
 function select(s) {
-  if (done) return;
+  if (busy || done) return;
   el("promotion").hidden = true;
   if (game.get(s)?.color === side) {
     from = s === from ? "" : s;
@@ -159,44 +84,116 @@ function select(s) {
   row.replaceChildren();
   for (const m of choices) {
     const b = document.createElement("button");
-    b.textContent = names[m.promotion];
+    b.setAttribute("aria-label",names[m.promotion]);
+    b.append(window.academyPiece("kqrbnp".indexOf(m.promotion)+(side==="b"?6:0)), names[m.promotion]);
     b.onclick = () => play(m);
     row.append(b);
   }
   el("promotion").hidden = false;
 }
-el("hint").onclick = () => {
-  assisted = true;
-  from = mate.from;
-  el("promotion").hidden = true;
-  feedback(
-    "Look for a check with the " +
-      names[game.get(from).type] +
-      " on " +
-      from +
-      ".",
-  );
+function render(s){
+  current=s;
+  side=s.fen.split(" ")[1];
+  color=side==="w"?"White":"Black";
+  from="";
+  last=null;
+  done=s.done;
+  game.load(s.fen);
+  for(const move of s.path)last=game.move(move);
+  el("promotion").hidden=true;
+  el("share").hidden=false;
+  url.searchParams.set("id",s.id);
+  el("today").hidden=!requested||done;
+  el("next").textContent=requested?"Daily puzzle":"Next puzzle";
+  el("edition").textContent="Puzzle rating "+s.difficulty;
+  document.querySelector("h1").textContent=practice?"Practice":s.ordinal===1?"Daily puzzle":"Challenge "+s.ordinal;
+  el("side").hidden=false;
+  el("side").textContent=done?"Complete":color+" to move";
+  el("side").classList.toggle("black",side==="b");
+  el("rating82").hidden=!!practice;
+  const gain=s.earned?"  (+"+s.earned+")":"";
+  el("rating82").textContent="Challenge Elo  "+s.rating+gain;
+  el("streak").textContent=practice?"Practice only":s.streak?s.streak+"-day streak · "+s.solved+" solved":"Solve without help to start a streak";
+  el("reset").textContent=practice||s.assisted?"No rating or streak credit in practice.":
+    "Your challenge rating starts at your chess Elo. Hints and solutions switch this puzzle to practice. New daily at 00:00 UTC.";
+  if(s.verdict==="solution"||done&&s.assisted&&!practice&&s.verdict!=="solved")feedback("Solution · "+notation(),"win");
+  else if(done)feedback((game.isCheckmate()?"Checkmate!":"Solved!")+" · "+notation()+
+    (practice||s.assisted?" · Practice":s.attempts?" · "+(s.attempts+1)+" attempts":" · First try"),"win");
+  else if(s.verdict==="miss")feedback("Try another move. The position is unchanged.","miss");
+  else if(s.hint){
+    from=s.hint;
+    feedback("Try the "+names[game.get(from).type]+" on "+from+".");
+  }else if(s.path.length)feedback("Opponent played "+last.san+". Find the follow-up.");
+  else feedback("Find the best move for "+color+".");
+  if(s.verdict==="refresh")el("message").textContent="Position updated from your account.";
   draw();
+}
+function practiceAction(action,move){
+  const s={...current,verdict:"",hint:null,assisted:true};
+  const ply=s.path.length;
+  if(action==="hint")s.hint=practice[ply].slice(0,2);
+  if(action==="reveal"){s.done=true;s.path=practice;s.verdict="solution";}
+  if(action==="move"){
+    if(move===practice[ply] || (ply===practice.length-1 && game.moves({verbose:true}).some(m=>m.lan===move&&m.san.endsWith("#")))){
+      s.path=[...s.path,move,...practice.slice(ply+1,ply+2)];
+      s.done=s.path.length===practice.length;
+    }else s.verdict="miss";
+  }
+  return s;
+}
+async function action(kind,uci){
+  if(busy)return;
+  busy=true;
+  el("promotion").hidden=el("manual").hidden=el("reconnect82").hidden=true;
+  el("message").textContent="";
+  try{
+    if(practice && kind!=="next")return render(practiceAction(kind,uci));
+    const token=JSON.parse(sessionStorage.getItem("gm-auth-tab-v1")||"null")?.access_token;
+    const res=await fetch(project+"/rest/v1/rpc/academy_challenge",{
+      method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
+      headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+      body:JSON.stringify({action:kind,run_id:assignment?.ticket,revision:assignment?.seq,move_uci:uci})
+    });
+    if(res.status===401){location.reload();return;}
+    if(!res.ok)throw Error();
+    const s=await res.json();
+    if(s.error==="limit"){if(current)render(current);feedback("Please wait a minute before retrying.");el("reconnect82").hidden=false;return;}
+    if(!s.ticket)throw Error();
+    assignment=s;
+    practice=null;
+    render(s);
+  }catch{
+    if(current)render(current);
+    feedback("Couldn’t sync. Reload to resume the last saved move.","miss");
+    el("reconnect82").hidden=false;
+  }finally{busy=false;}
+}
+function play(m){
+  if(done||busy)return;
+  // Show the player's legal move while the server checks it. Only its response scores.
+  if(!practice){
+    from="";
+    last=game.move(m.lan);
+    draw();
+    game.undo();
+    feedback("Checking…");
+  }
+  action("move",m.lan);
+}
+el("reconnect82").onclick=()=>location.reload();
+el("hint").onclick=()=>action("hint");
+el("answer").onclick=()=>action("reveal");
+el("next").onclick=()=>{
+  if(requested)location.assign("./");
+  else action("next");
 };
-el("answer").onclick = () => {
-  assisted = true;
-  play(mate, true);
-};
-el("retry").onclick = () => {
-  game.load(fen);
-  last = null;
-  done = false;
-  from = "";
-  wrong = 0;
-  assisted = true;
-  feedback("Find checkmate again.");
-  draw();
+el("retry").onclick=()=>{
+  if(busy||!done)return;
+  practice=current.path;
+  render({...current,path:[],done:false,hint:null,assisted:true,verdict:""});
 };
 el("share").onclick = async () => {
-  const text =
-    done && !assisted
-      ? "I solved this mate in one. Can you?"
-      : "Can you find checkmate in one move?";
+  const text="Can you solve this chess position?";
   if (navigator.share) {
     try {
       await navigator.share({
@@ -218,5 +215,26 @@ el("share").onclick = async () => {
     el("link").select();
   }
 };
-streak();
-draw();
+async function start(){
+  if(requested){
+    try{
+      const rows=await (await fetch("../assets/problems.json")).json();
+      const row=rows.find(r=>r[0]===requested);
+      if(row){
+        const [id,fen,line,difficulty]=row;
+        practice=line;
+        render({id,fen,difficulty,path:[],done:false,assisted:true});
+        return;
+      }
+      el("invalid").hidden=false;
+      history.replaceState(null,"","./");
+      requested=null;
+    }catch{
+      feedback("Couldn’t load this board. Reconnect and retry.");
+      el("reconnect82").hidden=false;
+      return;
+    }
+  }
+  await action("open");
+}
+start();
