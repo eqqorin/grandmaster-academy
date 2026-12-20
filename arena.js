@@ -350,6 +350,7 @@ try {
   function play(m) {
     stopEngine();
     g.move(m);
+    window.academySound?.play(g.isCheckmate() ? "win" : g.isCheck() ? "check" : m.captured ? "capture" : "move");
     if(boss() && bossEligible && g.isCheckmate() && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     sel = "";
     pending = [];
@@ -578,6 +579,7 @@ try {
     if (ctdone) return;
     let m = ctline[cti];
     ctgame.move({ from: m.from, to: m.to, promotion: m.promotion });
+    window.academySound?.play(m.captured ? "capture" : "move");
     cti++;
     ctsel = "";
     if (cti === ctline.length) {
@@ -829,6 +831,7 @@ try {
     let pz = puzzles[ti];
     tg.move(m);
     let ok = pz.mate ? tg.isCheckmate() : m.from + m.to === pz.target;
+    window.academySound?.play(ok ? "correct" : "incorrect");
     if (ok) {
       done = true;
       if (!wrong && !used) window.reward?.("basic-" + ti);
