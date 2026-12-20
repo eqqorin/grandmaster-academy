@@ -311,14 +311,18 @@ function progress() {
   const dates=Array.from({length:(new Date().getDay()+6)%7+1},(_,i)=>day(i));
   const weekly=dates.reduce((sum,date)=>sum+(state.days[date]||0),0);
   quests.append(node("h3","Weekly quests"),node("p","Resets Monday · "+weekStart()));
-  for(const [id,label,count,target,reward] of [["study","Master 12 new exercises",weekly,12,80],["regular","Train on three different days",dates.filter(date=>state.days[date]).length,3,40],["sentinel","Defeat the weekly guardian",weeklyTrial().filter(r=>state.questClaims[weekStart()+":guard:"+r[0]]).length,5,100]]){
+  for(const [id,label,count,target,reward] of [["study","Master 12 new exercises",weekly,12,80],["regular","Train on three different days",dates.filter(date=>state.days[date]).length,3,40],["sentinel","Complete the weekly five",weeklyTrial().filter(r=>state.questClaims[weekStart()+":guard:"+r[0]]).length,5,100]]){
     const key=weekStart()+":"+id, claimed=!!state.questClaims[key];
     const b=node("button",claimed?"Claimed":"Claim "+reward+" XP",()=>{if(state.questClaims[key]||count<target||!key.startsWith(weekStart()+":"))return;state.questClaims[key]=true;state.bonus=(state.bonus||0)+reward;persist();unlock();progress()});
     b.disabled=claimed||count<target;quests.append(node("p",label+" · "+Math.min(target,count)+"/"+target),b);
   }
+  const weeklyPlay=node("button","Play the weekly five",weeklyFive);
+  weeklyPlay.id="weeklyFive80";
+  weeklyPlay.disabled=weeklyTrial().length!==5;
+  quests.append(weeklyPlay);
   const missing=pool.filter(r=>state.tries[r[0]]?.errors&&!state.wins[r[0]]);
   profile.append(node("p",Object.keys(state.days).length+" training days · "+(100-xp()%100)+" XP to your next level"),
-    node("button",missing.length?"Recover a missed puzzle · "+missing.length+" left":"Challenge the weekly guardian",()=>{if(!missing.length){learningTab(true);return page("paths");}exam=[];chapter=-1;item=missing[0];restart();page("lab")}));
+    node("button",missing.length?"Recover a missed puzzle · "+missing.length+" left":"Weekly five",()=>{if(!missing.length){return weeklyFive();}exam=[];chapter=-1;item=missing[0];restart();page("lab")}));
   const milestones = [...box.children].filter(element=>!element.matches("article"));
   box.replaceChildren(quests);
   for (const [label, cards] of [
@@ -378,83 +382,15 @@ function weeklyTrial(){
  return pool.length<5?[]:Array.from({length:5},(_,i)=>pool[(seed*17+i*97)%pool.length]);
 }
 let battle=null;
-function campaign() {
-  const root = el("kingdomCampaign");
-  if (!root) return;
-  root.replaceChildren();
-  const kingdoms = [
-    ["Novice Village","Below 600","Beginner",650,["mateIn1","fork"],"The Village Guardian","mateIn1"],
-    ["Knight's Keep","600–1000","Beginner",950,["fork","pin","skewer"],"The Forkmaster","fork"],
-    ["Royal Citadel","1000–1400","Intermediate",1250,["pawnEndgame","rookEndgame","discoveredAttack"],"The Iron Rook","rookEndgame"],
-    ["Shadow Kingdom","1400–1800","Advanced",1650,["mateIn2","sacrifice","discoveredAttack"],"The Shadow King","mateIn2"],
-    ["Imperial Palace","1800–2200+","Advanced",2050,["mateIn3","sacrifice","rookEndgame"],"The Immortal","mateIn3"],
-    ["Crystal Fjord","Expert","Advanced",2150,["pawnEndgame","rookEndgame","skewer"],"The Frost Warden","pawnEndgame"],
-    ["Eclipse Throne","Expert","Advanced",2300,["sacrifice","mateIn3","discoveredAttack"],"The Veiled Queen","sacrifice"]
-  ];
-  const used = new Set();
-  const select = (theme,target,count) => {
-    const rows = pool.filter(r=>r[4]===theme && !used.has(r[0]))
-      .sort((a,b)=>Math.abs(a[3]-target)-Math.abs(b[3]-target)||String(a[0]).localeCompare(String(b[0]))).slice(0,count);
-    rows.forEach(r=>used.add(r[0]));
-    return rows;
-  };
-  const launch = (rows,eventId,title="",weekly=false) => {
-    battle=title?{title,weekly,week:weekStart(),rows}:null;
-    exam = rows.slice(); chapter = -1; item = exam[0]; restart(eventId); page("lab");
-  };
-  root.append(node("h2","The Road to Mastery"),node("p","Complete lessons and defeat guardians to advance through seven kingdoms. Clean solves under 30 seconds earn +5 XP. Replays can earn mastery."));
-  const rule = el("timeRule").cloneNode(true);
-  rule.removeAttribute("id");
-  fold(root,"Scoring rules").append(rule);
-  const eventWeek=weekStart(), trialRows=weeklyTrial();
-  const pending=trialRows.filter(r=>!state.questClaims?.[weekStart()+":guard:"+r[0]]);
-  const guard=node("article","");guard.className="guardian panel";
-  const fight=node("button",pending.length?"Start challenge":"Replay guardian",()=>eventWeek!==weekStart()?campaign():launch(pending.length?pending:trialRows,"weekly:"+eventWeek,"The Sapphire Sentinel",true));
-  fight.disabled=!trialRows.length;
-  guard.append(node("small","WEEKLY GUARDIAN"),node("h3","The Sapphire Sentinel"),node("p",trialRows.length?5-pending.length+" / 5 clean solves · Claim 100 XP in Quests":"Loading positions…"),fight,node("button","Quests",()=>page("progress")));
-  root.append(guard);
-  let unlocked = true;
-  kingdoms.forEach(([name,band,tier,target,themes,boss,bossTheme],i)=>{
-    const lessons = courses.map((c,j)=>c[0]===tier?j:-1).filter(j=>j>=0);
-    const trial = themes.flatMap(t=>select(t,target,3));
-    const guardian = select(bossTheme,target+100,i<5?3:5);
-    const lessonDone = lessons.filter(j=>state.wins["unit"+j]).length;
-    const remaining = trial.filter(r=>!state.wins[r[0]]);
-    const bossRemaining = guardian.filter(r=>!state.wins[r[0]]);
-    const ready = trial.length===themes.length*3 && guardian.length===(i<5?3:5) && lessons.length>0;
-    const complete = ready && lessonDone===lessons.length && !remaining.length && !bossRemaining.length;
-    const card = node("article",""); card.className="panel kingdom-card"; card.dataset.kingdom=String(i+1); card.dataset.locked=String(!unlocked);
-    card.append(node("small","KINGDOM "+(i+1)+" · "+(unlocked?(complete?"CONQUERED":"AVAILABLE"):"LOCKED")),
-      node("h3",name),node("p",i<5?"Target skill · "+band+" Elo":"Expert challenge · five guardian positions"));
-    const total=lessons.length+trial.length+guardian.length;
-    const done=lessonDone+trial.length-remaining.length+guardian.length-bossRemaining.length;
-    const meter=node("progress","");meter.max=Math.max(1,total);meter.value=done;meter.style.width="100%";meter.setAttribute("aria-label",name+" mastery");
-    card.append(meter,node("p",done+" / "+total+" mastery objectives · "+(complete?"Kingdom crest earned":"Kingdom crest locked")));
-    const lesson=node("button","Lessons · "+lessonDone+" / "+lessons.length,()=>unit(lessons.find(j=>!state.wins["unit"+j])??lessons[0],"lesson:"+i));
-    lesson.disabled=!unlocked||!lessons.length;
-    const challenge=node("button","Mastery trial · "+(trial.length-remaining.length)+" / "+trial.length,()=>launch(remaining.length?remaining:trial,"trial:"+i));
-    challenge.disabled=!unlocked||!ready||lessonDone!==lessons.length;
-    const final=node("button",boss+" · "+(guardian.length-bossRemaining.length)+" / "+guardian.length,()=>launch(bossRemaining.length?bossRemaining:guardian,"guardian:"+i,boss));
-    final.disabled=!unlocked||!ready||lessonDone!==lessons.length||remaining.length>0;
-    const actions=node("div","");actions.className="controls";actions.append(lesson,challenge,final);card.append(actions);
-    if(!ready)card.append(node("p","Puzzle trials loading or unavailable."));
-    if(!unlocked)card.append(node("p","Unlock by conquering "+kingdoms[i-1][0]+"."));
-    else if(!complete && ready)card.append(node("p",lessonDone!==lessons.length?"Next: finish the remaining lessons.":remaining.length?"Next: complete the mastery trial.":"Next: defeat "+boss+"."));
-    if (unlocked && !complete) root.append(card);
-    else fold(root,name + (complete?" · Completed":" · Locked")).append(card);
-    unlocked=unlocked&&complete;
-  });
+function weeklyFive() {
+  const rows=weeklyTrial(), week=weekStart();
+  if (!rows.length || window.inMatch) return;
+  const pending=rows.filter(r=>!state.questClaims?.[week+":guard:"+r[0]]);
+  exam=pending.length ? pending : rows.slice();
+  battle={title:"Weekly five",weekly:true,week,rows};
+  chapter=-1; item=exam[0]; restart("weekly:"+week); page("lab");
 }
-function learningTab(campaign) {
-  el("syllabus").hidden=campaign;
-  el("journey78").hidden=!campaign;
-  el("courses78").setAttribute("aria-pressed",String(!campaign));
-  el("campaign78").setAttribute("aria-pressed",String(campaign));
-}
-el("courses78").onclick=()=>learningTab(false);
-el("campaign78").onclick=()=>learningTab(true);
 function syllabus() {
-  campaign();
   const b = el("syllabus");
   b.replaceChildren();
   const completed = courses.filter((_, i) => state.wins["unit" + i]).length;
@@ -534,7 +470,7 @@ function syllabus() {
     }
   }
 }
-function unit(i, campaignLesson = null) {
+function unit(i) {
   const [tier, name, idea, fen, line] = courses[i],
     g = new Chess(fen || undefined);
   exam = [];
@@ -547,7 +483,7 @@ function unit(i, campaignLesson = null) {
     name,
     idea,
   ];
-  restart(campaignLesson);
+  restart();
   page("lab");
 }
 const recentMix = [];
@@ -798,7 +734,8 @@ el("continue").onclick = () => {
   if (exam.length) {
     if (!assisted) exam.shift();
     if (!exam.length) {
-      battle=null;page("paths");
+      const destination=battle?.weekly||battle?.daily?"progress":"paths";
+      battle=null;page(destination);
       return;
     }
     item = exam[0];
@@ -862,22 +799,23 @@ export function nextLesson() {
   return {name, fen: fen || new Chess().fen(), done:index < 0,
     open: () => { if (!window.inMatch) unit(Math.max(0, index)); }};
 }
-export function homePuzzle(level) {
+export function homePuzzle(level,theme="") {
   const target=level || state.rating;
-  const won = pool.filter(row => state.wins[row[0]]).length;
+  const choices=theme ? pool.filter(row=>row[4]===theme) : pool;
+  const won = choices.filter(row => state.wins[row[0]]).length;
   let chosen = null, distance = Infinity;
-  for (const row of pool) {
-    if (won < pool.length && state.wins[row[0]]) continue;
+  for (const row of choices) {
+    if (won < choices.length && state.wins[row[0]]) continue;
     const cost = Math.abs(row[3] - target);
     if (cost < distance) { chosen = row; distance = cost; }
   }
   if (!chosen) return null;
-  return {fen:chosen[1], rating:chosen[3], won, total:pool.length, open() {
+  return {fen:chosen[1], rating:chosen[3], won, total:choices.length, topic:title(chosen[4]), open() {
     if (window.inMatch) return;
     exam = [];
     chapter = -1;
     item = chosen;
-    el("motif").value = "";
+    el("motif").value = theme;
     const difficulty=el("labDifficulty");
     difficulty.querySelector("[data-dashboard]")?.remove();
     if (level) {

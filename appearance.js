@@ -104,6 +104,7 @@
     if (
       cfg.piece === "etched" ||
       cfg.piece === "vector" ||
+      cfg.piece === "heritage" ||
       cfg.piece === "vector2"
     ) {
       let key = cfg.piece + ix;
@@ -111,7 +112,7 @@
         span.dataset.vector = key;
         span.style.filter =
           cfg.piece === "etched" ? "drop-shadow(1px 2px 0 #b08a43)" : "none";
-        span.replaceChildren(window.academyPiece(ix, cfg.piece === "vector2"));
+        span.replaceChildren(window.academyPiece(ix, cfg.piece === "vector2", cfg.piece === "heritage"));
       }
       return;
     }

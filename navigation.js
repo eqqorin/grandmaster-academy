@@ -1,11 +1,11 @@
 (() => {
   const nav = document.getElementById("nav");
   const groups = [
-    ["Play", ["online","arena","variants","adventure","ghost","rescueGame"]],
+    ["Play", ["online","arena","variants","ghost","rescueGame"]],
     ["Puzzles", ["tactics","dailyThree","rush","sprint","lab","captures"]],
     ["Learn", ["study","paths","course","coach","road","creator","vision"]],
     ["Watch & review", ["streams","watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
-    ["Community", ["players","circle","groups66","rivalry","realm"]],
+    ["Community", ["players","circle"]],
     ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
     ["Events", ["showmatch","championship","teamBoss"]],
     ["Openings", ["library","catalog","explorer","book","train"]],
@@ -395,9 +395,9 @@
   function markRoute(id) {
     const route = ({
       watch:"streams",variants:"online",vision:"paths",captures:"tactics",
-      arena:"online", adventure:"online", ghost:"online", rescueGame:"online",
+      arena:"online", ghost:"online", rescueGame:"online",
       lab:"tactics", rush:"tactics", sprint:"tactics", coach:"paths", library:"paths",
-      course:"paths", study:"paths", circle:"players", groups66:"players", rivalry:"players",
+      course:"paths", study:"paths", circle:"players", career:"players",
     })[id] || id;
     for (const b of rail.querySelectorAll("[data-route]")) {
       if (b.dataset.route === route) b.setAttribute("aria-current","page");

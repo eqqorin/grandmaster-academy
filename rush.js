@@ -1,5 +1,5 @@
 import { puzzles } from "./library-data.js?v=76";
-import { rpc, flag } from "./gallery.js?v=64";
+import { rpc, flag } from "./gallery.js?v=80";
 import { access } from "./account.js?v=cloud61";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
@@ -243,13 +243,7 @@ async function leaders() {
     for (const r of rows) {
       const b = document.createElement("button"),
         points = document.createElement("strong");
-      b.textContent =
-        "#" +
-        r.place +
-        "  " +
-        flag(r.code) +
-        r.handle +
-        (r.mine ? " · You" : "");
+      b.append("#"+r.place+"  ",flag(r.code),r.handle+(r.mine?" · You":""));
       points.textContent = r.score + " solved";
       if (r.mine)
         points.textContent +=

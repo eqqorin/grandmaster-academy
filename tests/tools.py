@@ -88,7 +88,7 @@ with sync_playwright() as p:
  expect(a.locator('#activity66')).to_contain_text('1-day training streak')
  with a.expect_download() as dl:a.click('button:text-is("Share my progress")')
  assert dl.value.suggested_filename.endswith('.png')
- for k in ['editor','analysisBoard','explorer','endings','scanner','chessClock','importGame','activity66','circle','groups66','retryGames']:
+ for k in ['editor','analysisBoard','explorer','endings','scanner','chessClock','importGame','activity66','circle','retryGames']:
     visit(k)
     for w in [320,390,440,768,1280]:
         a.set_viewport_size(dict(width=w,height=844))

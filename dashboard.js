@@ -1,13 +1,14 @@
-import { recallQueue,openDrill,recallStatus } from "./training.js?v=79";
+import {historyRow,showMyFlag} from "./history80.js?v=80";
+import { recallQueue,openDrill,recallStatus } from "./training.js?v=80";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=cloud61";
-import { quickStart, request, prepareSearch } from "./online.js?v=79";
+import { quickStart, request, prepareSearch } from "./online.js?v=80";
 import { formatClock, pool } from "./clocks.js?v=79";
-import { homePuzzle, nextLesson } from "./academy.js?v=79";
+import { homePuzzle, nextLesson } from "./academy.js?v=80";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
-import { flag } from "./gallery.js?v=64";
+import { flag } from "./gallery.js?v=80";
 
 const el = id => document.getElementById(id);
 const art = {
@@ -193,7 +194,7 @@ function preview(game) {
   el("versus78").textContent = game.name;
   el("review78").onclick = () => window.academyReview(game.pgn, game.side);
 }
-let expanded = false;
+let expanded = false, ownFlag;
 function renderArchive() {
   const list = el("recent78");
   list.replaceChildren();
@@ -203,15 +204,8 @@ function renderArchive() {
     list.textContent = "Import a game to turn missed moves into personal practice.";
   }
   for (const row of items.slice(0,expanded?items.length:5)) {
-    const btn = document.createElement("button");
     const game = row.id ? gameCache.get(row.id) : row;
-    const side = row.id ? (row.white ? "w":"b") : row.side;
-    const date = new Date(row.stamp).toLocaleDateString(undefined,{month:"short",day:"numeric"});
-    const title = game?.name || (row.rated ? "Rated" : "Casual") + " · " + (side==="w"?"White":"Black");
-    const outcome = row.result==="1/2-1/2" ? "Draw" : (side==="w")===(row.result==="1-0") ? "Win":"Loss";
-    for (const text of [title, outcome, date, "Review ›"]) {
-      const n = document.createElement("span"); n.textContent = text; btn.append(n);
-    }
+    const btn = historyRow(row,player,game);
     btn.onclick = async () => {
       btn.disabled = true;
       try {
@@ -228,6 +222,7 @@ function renderArchive() {
     toggle.onclick = () => {expanded = !expanded; renderArchive();};
     list.append(toggle);
   }
+  if(player && ownFlag) showMyFlag(list,player,ownFlag);
   if (latest?.id && gameCache.has(latest.id)) preview(gameCache.get(latest.id));
   else if (latest && !latest.id) preview(latest);
   else preview(classicGame());
@@ -238,6 +233,7 @@ window.addEventListener("practiceFinished", ({detail}) => {
 });
 function identity(name) {
   player = name || "";
+  ownFlag = undefined;
   named = signedIn() && !!player;
   el("user78").textContent = player || (signedIn() ? "My Account" : "Guest");
   el("myAccount78").querySelector("span").textContent = player || "My account";
@@ -259,7 +255,11 @@ async function reloadHome(force=false) {
     if (player) {
       const name = player;
       window.academyFlags([name]).then(flags=>{
-        if (rev===generation && player===name) el("flag78").textContent=flag(flags[name]);
+        if (rev===generation && player===name) {
+          ownFlag=flags[name];
+          el("flag78").replaceChildren(flag(ownFlag));
+          showMyFlag(el("recent78"),name,ownFlag);
+        }
       });
     }
     setClock(clock);
@@ -300,7 +300,7 @@ for (const view of ["vision","captures","variants","year"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=79");
+      const {show} = await import("./games78.js?v=80");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

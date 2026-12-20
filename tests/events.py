@@ -110,13 +110,10 @@ try:
     expect(one.locator('#mateHeading')).to_have_text('You won!')
     expect(one.locator('#ghostBoard .mateCrown')).to_have_count(1)
     one.click('#mateResult button:text-is("View board")')
-    visit(one,'adventure');expect(one.locator('#adventure')).to_contain_text('Locked')
-    shot(one,'Campaign')
-    one.click('#adventure button:text-is("Challenge")');move(one,'adventure','e2e4')
-    expect(one.locator('#adventure .line68')).to_have_text(re.compile(r'e4 .+'))
-    print('PASS rescue link, local engine, DNA, ghost replay and campaign play',flush=True)
-    for key,phrase in [('championship','Championship standings'),('teamBoss','contributors'),('road','rated games'),('rivalry','personal results'),('chessDNA','move'),('adventure','opponents'),('ghost','simulation'),('rescueGame','position')]:
+    assert not one.locator('#adventure,#rivalry').count()
+    print('PASS rescue link, local engine, DNA and ghost replay',flush=True)
+    for key,phrase in [('championship','Championship standings'),('teamBoss','contributors'),('road','rated games'),('chessDNA','move'),('ghost','simulation'),('rescueGame','position')]:
         visit(one,key);expect(one.locator('#'+key)).to_contain_text(phrase);widths(one)
     assert not errors,errors
-    print('PASS all 10 feature screens at mobile and desktop sizes')
+    print('PASS remaining event and practice screens at mobile and desktop sizes')
 finally:db.terminate()

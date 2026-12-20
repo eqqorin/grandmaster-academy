@@ -44,14 +44,7 @@ try:
     expect(two.locator('#circle')).to_contain_text('Preference saved')
     one.evaluate("page('circle')")
     expect(one.locator('#circle')).to_contain_text('Two · Online')
-    one.evaluate("page('groups66')")
-    one.click('#groups66 summary')
-    one.fill('[aria-label="Club name"]','Knights')
-    one.click('button:text-is("Create and join")')
-    expect(one.locator('#groups66')).to_contain_text('Knights · 0/5')
-    two.evaluate("page('groups66')")
-    two.click('#groups66 button:text-is("Join")')
-    expect(two.locator('#groups66')).to_contain_text('Members · 2')
+    assert not one.locator('#groups66,[data-page=groups66]').count()
     one.evaluate("page('online')")
     expect(one.locator('#invite')).to_be_enabled()
     one.click('#invite')
@@ -64,6 +57,6 @@ try:
     expect(two.locator('#liveBoard .sq')).to_have_count(64)
     expect(one.locator('#liveBoard .sq')).to_have_count(64)
     assert not errors,errors
-    print('PASS profile follow, mutual presence, create/join club, private friend reservation, in-app alert and two-seat acceptance')
+    print('PASS profile follow, mutual presence, club removal, private friend reservation, in-app alert and two-seat acceptance')
 finally:
  db.terminate()

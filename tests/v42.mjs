@@ -21,11 +21,11 @@ console.log("PASS move generation and special rules");
 const scope="https://example.org/academy/", events={}, removed=[];
 const cache={match:async url=>url};
 let navigationSignal;
-const context={URL,Request,AbortController,clearTimeout,
+const context={URL,Request,Response,Headers,AbortController,clearTimeout,
  setTimeout:fn=>setTimeout(fn,10),
  fetch:(_url,{signal})=>{navigationSignal=signal;return new Promise(()=>{});},
  self:{registration:{scope},addEventListener:(k,f)=>events[k]=f,
- clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":78","gm-academy:"+scope+":79"],delete:n=>removed.push(n)}};
+ clients:{claim(){}},skipWaiting(){}},caches:{open:async()=>cache,keys:async()=>["other","gm-academy:"+scope+":79","gm-academy:"+scope+":80"],delete:n=>removed.push(n)}};
 const urls=vm.runInNewContext(read("sw.js")+";urls",context);
 let bytes=0;
 for(const u of urls){
@@ -42,12 +42,19 @@ let response;
 events.fetch({request:{method:"GET",mode:"navigate",url:scope+"?account=1"},respondWith:p=>response=p});
 assert.equal(await response,scope+"index.html");
 assert.equal(navigationSignal.aborted,true);
-context.fetch = async () => new Response("Fresh page");
+context.fetch = async () => new Response("Fresh page",{headers:{"Content-Encoding":"gzip","Content-Length":"44","Content-Type":"text/html"}});
 events.fetch({request:{method:"GET",mode:"navigate",url:scope},respondWith:p=>response=p});
-assert.equal(await (await response).text(),"Fresh page");
+const fresh=await response;
+assert.equal(await fresh.text(),"Fresh page");
+assert.equal(fresh.headers.get("content-type"),"text/html");
+assert.equal(fresh.headers.has("content-length"),false);
+assert.equal(fresh.headers.has("content-encoding"),false);
+context.fetch = async () => ({status:200,arrayBuffer:()=>new Promise(()=>{})});
+events.fetch({request:{method:"GET",mode:"navigate",url:scope},respondWith:p=>response=p});
+assert.equal(await response,scope+"index.html");
 context.fetch = async () => { throw new TypeError("Offline"); };
 await new Promise(resolve=>events.activate({waitUntil:resolve}));
-assert.deepEqual(removed,["gm-academy:"+scope+":78"]);
+assert.deepEqual(removed,["gm-academy:"+scope+":79"]);
 console.log("PASS offline shell, icons, scoped upgrade",urls.size,bytes);
 const data=new Map([["gm-academy-v1",'{"xp":93}']]);
 function tab(id){

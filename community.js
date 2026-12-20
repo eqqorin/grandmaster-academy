@@ -1,5 +1,5 @@
 import { setupActivity } from "./activity.js?v=79";
-import { request, prepareSearch } from "./online.js?v=79";
+import { request, prepareSearch } from "./online.js?v=80";
 import { signedIn } from "./account.js?v=cloud61";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
@@ -38,12 +38,9 @@ function account(root) {
 }
 let version = 0,
   view = "",
-  filter = "",
   authRev = 0;
-const friendsRoot = el("circle"),
-  teamsRoot = el("groups66");
-const cards = add(friendsRoot, "div", "", "panel stack66"),
-  clubs = add(teamsRoot, "div", "", "panel stack66");
+const friendsRoot = el("circle");
+const cards = add(friendsRoot, "div", "", "panel stack66");
 async function friends() {
   const ticket = ++version;
   if (!signedIn()) {
@@ -193,108 +190,6 @@ window.addEventListener(
     }
   },
 );
-async function teams() {
-  const ticket = ++version;
-  clubs.textContent = "Loading clubs…";
-  try {
-    const data = await call("clubs", { name: filter });
-    if (ticket !== version) return;
-    clubs.replaceChildren();
-    add(clubs, "h3", "Weekly Rapid Cup");
-    add(
-      clubs,
-      "small",
-      "Week of " +
-        data.week +
-        " · Starts Mondays at 00:00 UTC. Join a club before pairing. Your first five rated Rapid pairings against different opponents outside your club count. One point for a win, half for a draw. Games belong to your club and week at pairing.",
-    );
-    if (data.club) {
-      add(
-        clubs,
-        "strong",
-        data.club + " · " + data.played + "/5 pairings this week",
-      );
-      const roster = add(clubs, "details");
-      add(roster, "summary", "Members · " + data.roster.length);
-      const list = row(roster);
-      for (const p of data.roster)
-        button(list, p, () => window.openAcademyPlayer(p));
-      button(roster, "Leave club", async () => {
-        if (confirm("Leave this club? Earlier pairings stay with the team.")) {
-          await call("leave_club");
-          await teams();
-        }
-      });
-      button(clubs, "Play online", () => page("online"), "primary");
-    } else if (data.me) {
-      const create = add(clubs, "details");
-      add(create, "summary", "Create a club");
-      const field = add(create, "input");
-      field.maxLength = 28;
-      field.placeholder = "Club name";
-      field.setAttribute("aria-label", "Club name");
-      add(
-        create,
-        "small",
-        "3–28 letters, numbers or spaces. Start with a letter. Clubs are public and hold up to 50 players.",
-      );
-      button(create, "Create and join", async () => {
-        await call("create_club", { name: field.value.trim() });
-        filter = "";
-        await teams();
-      });
-    } else account(clubs);
-    const search = row(clubs),
-      input = add(search, "input");
-    input.maxLength = 28;
-    input.placeholder = "Find a club";
-    input.value = filter;
-    input.setAttribute("aria-label", "Find a club");
-    button(search, "Search", () => {
-      filter = input.value.trim();
-      return teams();
-    });
-    button(search, "Show all", () => {
-      filter = "";
-      return teams();
-    });
-    add(clubs, "h3", "Cup standings");
-    if (!data.entries.length)
-      add(
-        clubs,
-        "p",
-        filter ? "No matches for this name." : "No active clubs yet.",
-      );
-    for (const c of data.entries) {
-      const r = row(clubs);
-      add(
-        r,
-        "strong",
-        (c.place ? "#" + c.place + " · " : "") +
-          c.name +
-          (c.mine ? " · Yours" : ""),
-      );
-      add(
-        r,
-        "small",
-        c.members + " members · " + c.games + " results · " + c.points + " pts",
-      );
-      if (data.me && !data.club && c.members < 50)
-        button(r, "Join", async () => {
-          await call("join_club", { name: c.name });
-          filter = "";
-          await teams();
-        });
-    }
-    button(clubs, "Seasonal rankings", () => page("championship"));
-  } catch (e) {
-    if (ticket === version) {
-      clubs.replaceChildren();
-      add(clubs, "p", e.message);
-      button(clubs, "Retry", teams);
-    }
-  }
-}
 const alertButton = button(el("dashboard62") || el("home"), "", () =>
   page("online"),
 );
@@ -379,7 +274,6 @@ window.addEventListener("visit", ({ detail }) => {
   version++;
   if (detail !== "online") clearInvite();
   if (detail === "circle") friends();
-  if (detail === "groups66") teams();
   if (detail === "home") activity.refresh();
   if (detail === "online") alerts(0, 0);
 });
@@ -390,7 +284,5 @@ window.addEventListener("identityChanged", () => {
   activity.reset();
   clearInvite();
   cards.replaceChildren();
-  clubs.replaceChildren();
   if (view === "circle") friends();
-  if (view === "groups66") teams();
 });

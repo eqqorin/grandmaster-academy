@@ -581,14 +581,15 @@
   ><link rel="stylesheet" href="academy.css?v=layout77" />
   <link rel="stylesheet" href="home.css?v=79" />
   <link rel="stylesheet" href="views.css?v=79" />
-  <link rel="stylesheet" href="lobby.css?v=79" />
-  <script defer src="mate.js?v=78"></script><script defer src="pieces.js?v=classic48"></script><script defer src="sound.js?v=sound52"></script>
+  <link rel="stylesheet" href="lobby.css?v=80" />
+  <link rel="stylesheet" href="coach80.css?v=80" />
+  <script defer src="mate.js?v=78"></script><script defer src="pieces.js?v=80"></script><script defer src="sound.js?v=sound52"></script>
   </head>
   <body>
   <main>
     <nav id="nav">
       <button data-page="home" class="active">Home</button
-      ><button data-page="realm">Kingdom Wars &amp; rivals</button><button data-page="online">Play online</button
+      ><button data-page="online">Play online</button
       ><button data-page="watch">Live Games</button><button data-page="players">Players</button><button data-page="library">Opening academy</button
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
@@ -610,10 +611,8 @@
       <button data-page="rescueGame">Rescue My Game</button>
       <button data-page="chessDNA">Chess DNA</button>
       <button data-page="ghost">Ghost Battles</button>
-      <button data-page="adventure">Chess Campaign</button>
       <button data-page="road">Road to 1000</button>
       <button data-page="creator">Creator Academy</button>
-      <button data-page="rivalry">Rivalries</button>
       <button data-page="dailyThree">Your Daily Three</button>
       <button data-page="importGame">Import PGN</button>
       <button data-page="analysisBoard">Analysis board</button>
@@ -624,7 +623,6 @@
       <button data-page="endings">Endgame tablebase</button>
       <button data-page="retryGames">Second chance · Train my mistakes</button>
       <button data-page="circle">Friends</button>
-      <button data-page="groups66">Clubs & tournaments</button>
       <button data-page="activity66">Streaks & missions</button>
       <button data-page="study">Study library</button>
       <button data-page="streams">Watch streams</button>
@@ -640,10 +638,8 @@
     <section id="rescueGame" class="hidden hub68"><h2>Rescue My Game</h2><div class="body68"></div><div id="rescueGameBoard" class="board" aria-label="Rescue My Game position" hidden></div></section>
     <section id="chessDNA" class="hidden hub68"><h2>Chess DNA</h2><div class="body68"></div></section>
     <section id="ghost" class="hidden hub68"><h2>Ghost Battles</h2><div class="body68"></div><div id="ghostBoard" class="board" aria-label="Ghost Battles position" hidden></div></section>
-    <section id="adventure" class="hidden hub68"><h2>Chess Campaign</h2><div class="body68"></div><div id="adventureBoard" class="board" aria-label="Chess Campaign position" hidden></div></section>
     <section id="road" class="hidden hub68"><h2>Road to 1000</h2><div class="body68"></div></section>
     <section id="creator" class="hidden hub68"><h2>Creator Academy</h2><div class="body68"></div><div id="creatorBoard" class="board" aria-label="Creator Academy position" hidden></div></section>
-    <section id="rivalry" class="hidden hub68"><h2>Rivalries</h2><div class="body68"></div></section>
     <section class="hidden" id="dailyThree">
       <div class="top67"><button id="exit67" aria-label="Exit to home">‹ Home</button><strong id="title67">Your Daily Three</strong><span id="step67"></span></div>
       <div class="trail67" id="trail67" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -699,7 +695,6 @@
     <section class="hidden feature66" id="endings"><h2>Endgame tablebase</h2></section>
     <section class="hidden feature66" id="retryGames"><h2>Second chance</h2></section>
     <section class="hidden feature66" id="circle"><h2>Friends</h2></section>
-    <section class="hidden feature66" id="groups66"><h2>Clubs & tournaments</h2></section>
     <section class="hidden feature66" id="activity66"><h2>Streaks & missions</h2></section>
     <section id="players" class="hidden">
       <div class="panel galleryHeader">
@@ -939,7 +934,7 @@
             <div class="links78">
               <button data-go="online" title="More clocks, rated games and invitations"><span data-art="play"></span>All modes</button>
               <button id="friend78" title="Make a private invitation"><span data-art="friend"></span>Friend</button>
-              <button id="learnPlay" data-go="arena"><span data-art="coach"></span>Coach</button>
+              <button data-go="coach"><span data-art="coach"></span>My coach</button>
               <button id="bots78"><span data-art="bot"></span>Bots</button>
             </div>
           </div>
@@ -1006,6 +1001,7 @@
             </article>
             <div class="block78 extras78">
               <h2>Practice</h2>
+              <button id="learnPlay" data-go="arena"><span data-art="coach"></span>Guided game</button>
               <button data-go="vision"><span data-art="vision"></span>Vision Trainer</button>
               <button data-go="captures"><span data-art="puzzle"></span>Capture Drill</button>
               <button data-go="variants"><span data-art="variant"></span>Variants</button>
@@ -1024,9 +1020,8 @@
     <section id="captures" class="hidden extra78"></section>
     <section id="variants" class="hidden extra78"></section>
     <section id="year" class="hidden extra78"></section>
-    <section id="realm" class="hidden">
- <div class="panel realmHero"><small>THE THREE BANNERS</small><h2>Kingdom Wars</h2>
- <div class="controls" id="realmTabs"><button data-panel="wars">Territories</button><button data-panel="rivals">My rivals</button><button data-panel="career">Find a player</button></div></div>
+    <section id="career" class="hidden">
+ <h2>Player career</h2>
  <div class="controls"><button id="realmRefresh">Refresh</button><span role="status" id="realmMessage"></span></div>
  <div id="realmContent"></div>
 </section>
@@ -1328,7 +1323,8 @@
             </select></label
           ><label
             >Piece style<select id="pieceChoice">
-              <option value="vector">Classic Staunton</option>
+              <option value="vector">Academy Staunton</option>
+              <option value="heritage">Classic Staunton</option>
               <option value="vector2">Academy minimal</option>
               <option value="classic">Classic symbols</option>
               <option value="solid">Solid tournament</option>
@@ -1385,31 +1381,51 @@
       </details>
     </section>
     <section id="coach" class="hidden">
-      <div class="panel">
-
-        <h2>My academy coach</h2>
-
-        <p id="coachNotice" class="muted"></p>
+      <div class="head70"><h2>My coach</h2><button data-go="importGame">Import a game</button></div>
+      <div id="mentor80">
+        <article class="panel">
+          <div class="plan80">
+            <small id="source80"></small>
+            <h2 id="focus80"></h2>
+            <p id="evidence80"></p>
+            <p id="tip80"></p>
+            <details id="clue80" hidden><summary>What should I look for?</summary><p></p></details>
+            <button id="start80" class="primary"></button>
+            <small id="turn80"></small>
+          </div>
+          <div id="mentorBoard80" role="button" tabindex="0" class="board"></div>
+        </article>
+        <div class="panel" id="patterns80" hidden>
+          <h3>Patterns in your games</h3>
+          <p id="record80"></p>
+          <div id="topics80"></div>
+          <p id="trend80"></p>
+        </div>
+        <div class="panel tools80">
+          <h3>Keep practicing</h3>
+          <button id="extra80"></button>
+          <button data-go="arena">Play a guided game</button>
+          <button data-go="gameReview">Review a game</button>
+        </div>
       </div>
-      <div class="stats" id="coachStats"></div>
-      <div class="panel">
-        <h2>Daily missions</h2>
+      <p id="privacy80" class="muted"></p>
+      <details class="panel">
+        <summary>Daily missions &amp; lessons</summary>
         <div id="focusPlan"></div>
         <div id="coachMission"></div>
-      </div>
-      <div class="panel">
-        <h2>Concept assessment</h2>
+      </details>
+      <details class="panel">
+        <summary>Skill profile &amp; assessment</summary>
+        <div class="stats" id="coachStats"></div>
+        <p id="coachNotice" class="muted"></p>
         <p class="muted">
           Ten introductory knowledge questions. This is not an Elo placement
           test.
         </p>
         <button id="coachStart" class="primary">Start assessment</button>
         <div id="coachQuiz" style="margin-top: 16px"></div>
-      </div>
-      <div class="panel">
-        <h2>Skill profile</h2>
         <div id="coachSkills"></div>
-      </div>
+      </details>
     </section>
     <section id="gameReview" class="hidden">
       <div class="head70">
@@ -1478,6 +1494,7 @@
           <h3>Second chance</h3>
           <p id="accuracy66"></p>
           <div class="controls">
+            <button data-go="coach">My coach</button>
             <button id="retryReview" class="primary">Replay a turning point</button>
             <button data-go="dailyThree">Your Daily Three</button>
             <div class="controls" id="reviewActions68"></div>
@@ -1524,17 +1541,10 @@
     </section>
     <section class="hidden" id="paths">
       <div class="switch78" aria-label="Learning options" role="group">
-        <button aria-pressed="true" id="courses78" aria-controls="syllabus">Lessons</button>
-        <button aria-pressed="false" id="campaign78" aria-controls="journey78">Campaign</button>
+        <button data-go="coach">My coach</button>
         <button data-go="study">Study library</button>
       </div>
       <div id="syllabus"></div>
-      <div id="journey78" hidden>
-        <div id="kingdomCampaign" aria-label="Kingdom campaign"></div>
-        <div class="panel sprintInvite"><div><h2>Royal Sprint</h2>
-        <p>5 puzzles · 30 seconds each</p></div>
-        <button data-go="sprint" class="primary">Play daily challenge</button></div>
-      </div>
     </section>
     <section class="hidden" id="rush"><div class="panel"><h2>Puzzle Rush</h2><p>Three strikes end your run. Elo and XP stay unchanged.</p>
   <div class="rushControls setup78">
@@ -1555,7 +1565,7 @@
       <div class="layout">
         <div>
           <div id="campaignClock" hidden>
-            <time role="timer" aria-label="Campaign time remaining">0:30</time>
+            <time role="timer" aria-label="Challenge time remaining">0:30</time>
             <span role="status"></span>
             <progress max="30" value="30" aria-label="Seconds remaining"></progress>
             <small id="timeRule" class="timeRule"><strong>Leaderboard eligibility</strong> Only the first move on each Royal Sprint puzzle counts for global rankings. Practice times stay on your training record.</small>
@@ -1763,7 +1773,7 @@
           <div id="sync" hidden>
           <div class="panel">
               <label for="playerRegion">Country or region · optional</label>
-              <div class="controls"><select id="playerRegion" disabled><option value="">No flag</option></select>
+              <div class="controls"><span id="regionFlag80"></span><select id="playerRegion" disabled><option value="">No flag</option></select>
               <button id="saveRegion" disabled>Save flag</button></div>
               <small>Visible beside your player name. Choose No flag to remove it.</small>
               <p id="regionStatus" role="status"></p>
@@ -1788,7 +1798,7 @@
             </details>
             <div id="adminStats"></div>
             <small>Online counts cover the last 90 seconds. Live totals include private matches. Only public matchmaking appears in Live Games.</small>
-          </details><button data-go="realm">Kingdom Wars &amp; rivals</button>
+          </details><button data-go="players">Player directory</button>
             <button data-go="online">Play online</button>
             <details><summary>Change password</summary>
               <div class="passwordField"><label for="newPassword">New password (12 or more characters)</label>
@@ -1850,30 +1860,31 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v79 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v80 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=78"></script>
   <script type="module" src="arena.js?v=78"></script>
   <script defer src="catalog.js?v=76"></script>
-  <script defer src="appearance.js?v=visual79"></script>
-  <script defer src="coach.js"></script>
+  <script defer src="appearance.js?v=80"></script>
+  <script defer src="coach.js?v=80"></script>
   <script defer src="review.js?v=76"></script>
-  <script defer src="navigation.js?v=79"></script>
-  <script type="module" src="academy.js?v=79"></script>
+  <script defer src="navigation.js?v=80"></script>
+  <script type="module" src="academy.js?v=80"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=79"></script>
-  <script type="module" src="gallery.js?v=64"></script>
-  <script type="module" src="players.js?v=66"></script>
-  <script type="module" src="sprint.js?v=64"></script>
-<script type="module" src="rush.js?v=76"></script>
+  <script type="module" src="online.js?v=80"></script>
+  <script type="module" src="gallery.js?v=80"></script>
+  <script type="module" src="players.js?v=80"></script>
+  <script type="module" src="sprint.js?v=80"></script>
+<script type="module" src="rush.js?v=80"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
-<script type="module" src="study.js?v=79"></script>
-<script type="module" src="boards.js?v=79"></script>
-<script type="module" src="community.js?v=79"></script>
-<script type="module" src="daily.js?v=79"></script>
-<script type="module" src="hub.js?v=79"></script>
-<script type="module" src="dashboard.js?v=79"></script>
+<script type="module" src="study.js?v=80"></script>
+<script type="module" src="boards.js?v=80"></script>
+<script type="module" src="community.js?v=80"></script>
+<script type="module" src="daily.js?v=80"></script>
+<script type="module" src="hub.js?v=80"></script>
+<script type="module" src="dashboard.js?v=80"></script>
 <script type="module" src="streams.js?v=78"></script>
-<script type="module" src="entry.js?v=78"></script>
+<script type="module" src="mentor80.js?v=80"></script>
+<script type="module" src="entry.js?v=80"></script>
 </body>
 </html>

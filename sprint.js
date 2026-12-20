@@ -1,5 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
-import {rpc,flag} from "./gallery.js?v=64";
+import {rpc,flag} from "./gallery.js?v=80";
 import {access} from "./account.js?v=cloud61";
 
 const el=id=>document.getElementById(id);
@@ -35,7 +35,7 @@ function standings(data){
     const card=add(list,"button","","sprintRow");
     card.onclick=()=>window.openAcademyPlayer(row.handle);
     if(row.mine)card.classList.add("sprintSelf");
-    add(card,"strong","#"+row.place+"  "+flag(row.code)+row.handle+(row.mine?" · You":""));
+    add(card,"strong","#"+row.place+"  ").append(flag(row.code),row.handle+(row.mine?" · You":""));
     add(card,"span",row.solves+" solved · "+seconds(row.average)+" avg");
     medal(card,row.medal);
   }

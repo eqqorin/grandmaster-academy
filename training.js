@@ -126,7 +126,20 @@ export function motif(row) {
     ? "Endgame technique"
     : "Improve the position";
 }
+// Re-reviewing the same move sequence replaces its evidence, even when the
+// chosen color changes. This compact key is local, never used for authorization.
+function reviewKey(rows) {
+  const moves = rows[0].fen+"|"+rows.map(r=>r.played).join(" ");
+  let a=2166136261,b=5381;
+  for(const letter of moves) {
+    a=Math.imul(a^letter.charCodeAt(0),16777619);
+    b=Math.imul(b,33)^letter.charCodeAt(0);
+  }
+  return (a>>>0).toString(36)+"."+(b>>>0).toString(36);
+}
 function update() {
+  if(!recent.length || el("trainSummary").hidden) return;
+  const source=reviewKey(recent);
   const mine = el("trainingSide").value;
   const rows = recent.filter((r) => r.fen.split(" ")[1] === mine);
   const bad = rows.filter((r) => r.loss >= 0.65 && r.played !== r.bestU);
@@ -134,7 +147,7 @@ function update() {
   for (const r of bad) {
     try {
       cards.push({
-        fen: r.fen,
+        source, fen: r.fen,
         bestU: r.bestU,
         best: r.best,
         san: r.san,
@@ -149,7 +162,7 @@ function update() {
     } catch {}
   }
   const mark = (c) => c.fen.split(" ").slice(0, 4).join(" ");
-  const old = new Map(prior.map((c) => [mark(c), c]));
+  const old = new Map(prior.filter(c=>c.source!==source).map((c) => [mark(c), c]));
   const current = new Map((data.cards || []).map(c=>[mark(c),c]));
   for (const c of cards) {
     const id = mark(c);
@@ -162,7 +175,7 @@ function update() {
   }
   data.cards = [...old.values()].slice(-100);
   save();
-  window.dispatchEvent(new Event("reviewCardsChanged"));
+  window.dispatchEvent(new CustomEvent("reviewCardsChanged", {detail:{source,rows,cards}}));
   const counts = {};
   for (const c of cards) counts[c.theme] = (counts[c.theme] || 0) + 1;
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
