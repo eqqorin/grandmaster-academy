@@ -107,5 +107,7 @@ export function premoves(board) {
     if (document.hidden) clear();
   });
   clear();
-  return { waiting, tap, take, clear };
+  // An unfinished two-click selection may span the opponent's move.
+  const source = () => to ? "" : from;
+  return { waiting, tap, take, clear, source };
 }

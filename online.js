@@ -1,8 +1,9 @@
+import { liveInput } from "./live-input.js?v=74";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=67";
 import {setupContact} from "./contact.js?v=65";
 import {setupClocks,formatClock} from "./clocks.js?v=69";
-import {premoves} from "./premove.js?v=61";
+import {premoves} from "./premove.js?v=74";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
 import { project, publishable } from "./config.js?v=warm1";
@@ -32,6 +33,8 @@ let runningOp,
   game,
   board,
   selected = "",
+  choices = [],
+  previewMove = "",
   preview = null,
   displayedAt = 0,
   poll,
@@ -56,6 +59,8 @@ const chat=setupContact(request);
 const clocks=setupClocks(id=>run("read",{id}),()=>run("lobby"));
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
+const liveRoot = el("liveBoard");
+const cancelPickup = liveInput(liveRoot, {press:pressSquare, release:releaseSquare, cancel:cancelSelection});
 const idFrom = (text) => text.trim().split("#play=").at(-1);
 function guestKey() {
   let key = localStorage.getItem("gm-private-player");
@@ -153,7 +158,7 @@ async function receiveChange(ws, packet) {
   try {
     showGame(next,0);
     if (live() && board.turn() === game.side) {
-      const reply = pre.take(board,game.side,game.moves.length);
+      const reply = takeReply();
       if (reply) { sendMove(reply); return; }
     }
     schedule();
@@ -308,6 +313,7 @@ async function run(op, args = {}) {
     }
   } catch (err) {
     if (ticket !== flight || seq !== epoch || !visible) return;
+    cancelPickup();
     pre.clear();
     retry = true;
     status(
@@ -338,7 +344,7 @@ async function run(op, args = {}) {
       return;
     }
     if(!retry && visible && live() && !preview && board.turn()===game.side){
-      const reply=pre.take(board,game.side,game.moves.length);
+      const reply=takeReply();
       if(reply){sendMove(reply);return;}
     }
     // The mover often receives their own notification before the POST completes.
@@ -368,6 +374,7 @@ export function prepareSearch({seconds,inc,rated}) {
   page("online");
 }
 function showLobby(data) {
+  cancelPickup();
   releaseSeat();
   chat(null);
   pre.waiting(false);
@@ -504,7 +511,10 @@ function showGame(next, latency) {
     lastHintRead = -Infinity;
   }
   preview = null;
-  if(switched || next.result || next.waiting)pre.waiting(false);
+  if (switched || next.result || next.waiting) {
+    cancelPickup();
+    pre.waiting(false);
+  }
   const endedNow = !switched && !game.result && !!next.result;
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
@@ -704,26 +714,35 @@ function paint() {
   const position = preview || board;
   if(!position)return;
   const root = el("liveBoard"),
-    last = preview ? preview.history({verbose:true}).at(-1)?.lan : game.moves.at(-1);
+    last = preview ? previewMove : game.moves.at(-1);
   const flipped = game.side === "b";
   if (root.dataset.orientation !== String(flipped) || root.children.length !== 64) {
     root.replaceChildren();
     root.dataset.orientation = String(flipped);
   }
   el("upgrade").replaceChildren();
-  const targets = selected
-    ? position.moves({ verbose: true, square: selected })
-    : [];
+  const targets = selected ? choices : [];
+  if (!game.result) root.querySelector(".mateCrown")?.remove();
   for (let i = 0; i < 64; i++) {
     const j = game.side === "b" ? 63 - i : i,
       s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
       p = position.get(s);
     const signature = p ? p.color + p.type : "-";
-    const b = root.children[i] || button(root, "", () => tap(s));
-    if(!game.result && b.querySelector)b.querySelector(".mateCrown")?.remove();
+    let b = root.children[i];
+    if (!b) {
+      b = button(root, "", event => {
+        // Pointer gestures complete on release. Keep keyboard and assistive
+        // activation without firing the following browser click a second time.
+        if (!window.PointerEvent || (!event.pointerType && !event.detail &&
+            !event.sourceCapabilities?.firesTouchEvents)) tap(s);
+      });
+      b.dataset.square = s;
+    }
     if (b.dataset.pieceSignature !== signature) {
       b.textContent = p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "";
       b.dataset.pieceSignature = signature;
+      b.toggleAttribute("data-own", !!p && p.color === game.side);
+      b.setAttribute("aria-label", s + (p ? " " + sideName(p.color) + " " + piece[p.type] : ""));
       const label = document.createElement("span");
       label.className = "coord";
       label.textContent = s;
@@ -731,12 +750,6 @@ function paint() {
     }
     const squareClass = "sq " + (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") + (p?.color === "w" ? " white" : " black") + (last && [last.slice(0, 2), last.slice(2, 4)].includes(s) ? " last" : "") + (selected === s ? " selected" : "") + (targets.some(m => m.to === s) ? " legal" : "");
     if (b.className !== squareClass) b.className = squareClass;
-    b.dataset.square = s;
-
-    b.setAttribute(
-      "aria-label",
-      s + (p ? " " + sideName(p.color) + " " + piece[p.type] : ""),
-    );
   }
   if(!live() || position.isGameOver())pre.waiting(false);
   else if(position.turn()!==game.side)pre.waiting(true);
@@ -746,6 +759,7 @@ function sendMove(m) {
   const candidate = new Chess(board.fen());
   const played = candidate.move(m.lan);
   preview = candidate;
+  previewMove = played.lan;
   previewAt = performance.now();
   selected = "";
   run("move", { id: game.id, version: game.version, move: played.lan });
@@ -753,26 +767,84 @@ function sendMove(m) {
   tick();
   window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
 }
+function unselect() {
+  selected = "";
+  choices = [];
+  for (const tile of liveRoot.querySelectorAll(".selected,.legal"))
+    tile.classList.remove("selected","legal");
+  el("upgrade").replaceChildren();
+}
+function cancelSelection() {
+  if (selected) unselect();
+  pre.clear();
+}
+function selectPiece(square) {
+  if (selected === square) return;
+  unselect();
+  selected = square;
+  choices = board.moves({square,verbose:true});
+  const targets = new Set(choices.map(m=>m.to));
+  for (const b of liveRoot.children) {
+    if (b.dataset.square === square) b.classList.add("selected");
+    else if (targets.has(b.dataset.square)) b.classList.add("legal");
+  }
+}
+function takeReply() {
+  const partial = pre.source();
+  const reply = pre.take(board,game.side,game.moves.length);
+  if (!reply && partial && board.get(partial)?.color === game.side)
+    selectPiece(partial);
+  return reply;
+}
+function pressSquare(square) {
+  if (!live() || !visible) return null;
+  const g = preview || board, own = g.get(square)?.color === game.side;
+  const waiting = g.turn() !== game.side;
+  if (!waiting && (preview || !canSend())) return null;
+  const from = own ? square : waiting ? pre.source() : selected;
+  if (!from) {
+    // A second tap on a queued destination cancels the premove.
+    if (waiting) tap(square);
+    return null;
+  }
+  const context = {
+    own, from, id:game.id, side:game.side, type:g.get(from)?.type,
+    ply:game.moves.length + Number(!!preview), waiting,
+  };
+  if (own) tap(square);
+  return context;
+}
+function releaseSquare(start, square) {
+  if (!live() || !visible || start.id !== game.id || start.side !== game.side) return;
+  const g = preview || board, p = g.get(start.from);
+  const delta = game.moves.length + Number(!!preview) - start.ply;
+  // Acknowledging our preview doesn't change the displayed position. An opponent
+  // reply during pickup may advance one ply. Validate the release on that board.
+  if (delta < 0 || delta > Number(start.waiting) || !p ||
+      p.color !== game.side || p.type !== start.type) return cancelSelection();
+  if (square === start.from) return;
+  if (start.own && g.get(square)?.color === game.side) return cancelSelection();
+  if (g.turn() !== game.side) {
+    if (start.own && pre.source() !== start.from) {
+      pre.clear();
+      tap(start.from);
+    }
+    if (pre.source() === start.from) tap(square);
+    return;
+  }
+  if (preview || !canSend()) return;
+  selectPiece(start.from);
+  if (start.own && !choices.some(m=>m.to === square)) return unselect();
+  tap(square);
+}
 function tap(square) {
   if(live() && (preview||board).turn()!==game.side){
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
   }
-  if (preview || !live() || board.turn() !== game.side || !canSend())
-    return;
-  if (board.get(square)?.color === game.side) {
-    selected = square;
-    const targets = new Set(board.moves({square:selected,verbose:true}).map(m=>m.to));
-    for (const b of el("liveBoard").querySelectorAll(".sq")) {
-      b.classList.toggle("selected",b.dataset.square===selected);
-      b.classList.toggle("legal",targets.has(b.dataset.square));
-    }
-    el("upgrade").replaceChildren();
-    return;
-  }
+  if (preview || !live() || board.turn() !== game.side || !canSend()) return;
+  if (board.get(square)?.color === game.side) return selectPiece(square);
   if (!selected) return;
-  const moves = board
-    .moves({ square: selected, verbose: true })
-    .filter((m) => m.to === square);
+  const moves = choices.filter(m => m.to === square);
   if (moves.length === 1) sendMove(moves[0]);
   else if (moves.length > 1) {
     el("upgrade").replaceChildren();

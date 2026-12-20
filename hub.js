@@ -9,11 +9,11 @@ import {
   read,
   progress,
   events,
-} from "./ui68.js?v=73";
-import { banner, exhibition, stopExhibition } from "./match.js?v=73";
-import { openRescue, practice, stopPractice } from "./practice.js?v=73";
-import { historyData, pieceNames } from "./profile68.js?v=73";
-import { lessons, leaveLessons } from "./lessons68.js?v=73";
+} from "./ui68.js?v=74";
+import { banner, exhibition, stopExhibition } from "./match.js?v=74";
+import { openRescue, practice, stopPractice } from "./practice.js?v=74";
+import { historyData, pieceNames } from "./profile68.js?v=74";
+import { lessons, leaveLessons } from "./lessons68.js?v=74";
 import { drills } from "./training.js?v=67";
 let ticket = 0,
   view = "home",

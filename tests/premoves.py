@@ -64,7 +64,7 @@ with sync_playwright() as p:
     print('PASS simulator and reset')
     cases=a.evaluate("""async()=>{
       const {Chess}=await import('./assets/chess.mjs');
-      const {premoves}=await import('./premove.js?v=61');
+      const {premoves}=await import('./premove.js?v=74');
       const root=document.createElement('div');
       document.body.append(root);
       const queue=premoves(root);
