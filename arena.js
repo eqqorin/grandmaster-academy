@@ -350,7 +350,7 @@ try {
   function play(m) {
     stopEngine();
     g.move(m);
-    window.academySound?.play(g.isCheckmate() ? "win" : g.isCheck() ? "check" : m.captured ? "capture" : "move");
+    window.academySound?.play(g.isCheckmate() ? (g.turn()!==el("aside").value ? "win" : "loss") : m.san?.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : m.captured ? "capture" : "move");
     if(boss() && bossEligible && g.isCheckmate() && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     sel = "";
     pending = [];
