@@ -729,3 +729,20 @@ header small { letter-spacing: .025em; }
 .board .sq .coord { font-family: system-ui, sans-serif; font-weight: 600; text-shadow: none; }
 .board .sq.light .coord { color: #30352b; }
 .board .sq.dark .coord { color: #fff; }
+
+
+/* v53: compact academy interface; board colors remain controlled by appearance.js */
+body {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;background:#17191c!important;color:#e9eaec}
+body h1,body h2,body h3,body h4,body .hall-title,body .medal,body #legacyHero .royal-heading h2,body #kingdomCampaign>h2,body .guardian h3,body .galleryHeader h2 {font-family:inherit!important;font-style:normal!important;font-variant:normal!important;letter-spacing:normal!important;text-shadow:none!important}
+body h2,body #legacyHero .royal-heading h2,body #kingdomCampaign>h2,body .galleryHeader h2 {font-size:clamp(1.35rem,3vw,1.85rem)!important;font-weight:650!important;line-height:1.25!important;margin-block:8px 12px}
+body h3,body .guardian h3 {font-size:1.15rem!important;font-weight:650!important;line-height:1.35!important}
+body #legacyHero,body .legacy-hall,body #kingdomCampaign>h2,body .guardian,body .galleryHeader,body .sprintInvite,body .quickPath button.realmGate,body #realm .realmHero,body #realmContent .zone,body #realmContent .careerCard,body #kingdomCampaign .kingdom-card {background:#24272b!important;border:1px solid #3d4147!important;border-radius:10px!important;padding:16px!important;text-shadow:none!important;color:#e9eaec!important;animation:none!important}
+body #legacyHero {min-height:0!important;gap:16px!important}
+body #legacyHero .royal-heading h2 {margin:8px 0 12px!important}
+body .panel {background:#24272b;border-color:#3d4147;border-radius:10px}
+body .sprintInvite h2,body .guardian h3,body #kingdomCampaign>h2,body .legacy-hall h2 {color:#e7c786!important}
+body .guardian p,body .guardian small,body .sprintInvite p,body .sprintInvite small,body .legacy-hall p,body .legacy-hall small {color:#c6c9ce!important}
+body .sprintInvite {gap:10px}
+body .quickPath button:hover,body .royal-podium:hover {transform:none;box-shadow:none}
+body #battleBanner {padding:16px!important}
+@media(max-width:600px){body .quickPath{grid-template-columns:repeat(2,minmax(0,1fr))}body #legacyHero{display:block!important}body main:has(#home.hidden) #legacyHero{display:none!important}body .sprintInvite>button{width:100%}}
