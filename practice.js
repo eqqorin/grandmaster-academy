@@ -16,7 +16,7 @@ import {
   sideName,
   progress,
   savePGN,
-} from "./ui68.js?v=73";
+} from "./ui68.js?v=74";
 import {
   ghostMove,
   historyData,
@@ -24,7 +24,7 @@ import {
   validatePosition,
   positions,
   remember,
-} from "./profile68.js?v=73";
+} from "./profile68.js?v=74";
 const stages = [
   ["The Squire", 0, 2, 0.82],
   ["The Outrider", 1, 3, 0.6],

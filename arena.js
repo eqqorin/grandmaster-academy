@@ -1,4 +1,4 @@
-import {premoves} from "./premove.js?v=61";
+import {premoves} from "./premove.js?v=74";
 function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
   return s + (p ? " " + (p.color === "w" ? "White " : "Black ") + names[p.type] : " empty");

@@ -207,8 +207,20 @@
     apply();
   };
   for (let b of document.querySelectorAll(".board"))
-    new MutationObserver(() => {
-      b.querySelectorAll(".sq").forEach(paint);
+    new MutationObserver(records => {
+      if (b.id !== "liveBoard") {
+        b.querySelectorAll(".sq").forEach(paint);
+        return;
+      }
+      // The live board keeps its 64 buttons. Repaint only squares with a new
+      // piece glyph, ignoring our own SVG, canvas and label mutations.
+      const changed = new Set();
+      for (const record of records) {
+        if (record.target.parentNode !== b) continue;
+        for (const node of record.addedNodes)
+          if (node.nodeType === 3 && node.textContent) changed.add(record.target);
+      }
+      changed.forEach(paint);
     }).observe(b, { childList: true, subtree: true });
   apply();
 })();
