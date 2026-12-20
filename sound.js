@@ -16,7 +16,10 @@
   document.addEventListener("keydown",unlock,{capture:true});
   const tones = {move:[[430,.045]],capture:[[220,.065]],check:[[650,.09]],correct:[[523,.09],[784,.13]],incorrect:[[220,.13]],win:[[523,.1],[659,.1],[784,.2]],loss:[[392,.12],[262,.18]],warning:[[880,.045]]};
   function play(type) {
-    if(!settings.enabled || !settings.volume || !ctx || ctx.state !== "running" || !tones[type]) return;
+    if(!settings.enabled || !settings.volume || !tones[type]) return;
+    unlock();
+    if(!ctx)return;
+    if(ctx.state !== "running"){ctx.resume().then(()=>{if(ctx.state==="running")play(type);}).catch(()=>{});return;}
     try {
       let t=ctx.currentTime;
       for(const [freq,duration] of tones[type]){
