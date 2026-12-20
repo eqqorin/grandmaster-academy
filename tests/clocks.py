@@ -60,6 +60,7 @@ try:
     assert '17.5 min + 7 sec' in a.evaluate('window.shared.text')
     a.click('#gameActions button:text-is("Cancel")')
     expect(a.locator('#gameStatus')).to_contain_text('Cancelled')
+    expect(a.locator('#mateResult')).to_have_count(0)
     assert not errors,errors
     print("PASS presets, Daily match, navigation and refresh, custom invitation")
 finally:

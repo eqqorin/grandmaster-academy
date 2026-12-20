@@ -8,7 +8,7 @@
     ["Watch & review", ["watch","gameReview","analysisBoard","retryGames","chessDNA","review"]],
     ["Community", ["players","circle","groups66","rivalry","realm"]],
     ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
-    ["Events", ["showmatch","championship","teamBoss","hall"]],
+    ["Events", ["showmatch","championship","teamBoss"]],
     ["Openings", ["library","catalog","explorer","book","train"]],
     ["Account & help", ["account","progress","activity66","settings","support"]],
   ];
@@ -41,7 +41,6 @@
         "watch",
         "players",
         "paths",
-        "hall",
         "account",
       ].includes(b.dataset.page)
         ? ""

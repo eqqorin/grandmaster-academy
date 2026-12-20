@@ -298,7 +298,6 @@ function dashboard() {
         <button data-go="catalog">Opening catalog</button>
       </details>
     </div>
-    <div class="shortcuts62"><button data-go="rush">Puzzle Rush</button><button data-go="gameReview">Game review</button><button data-go="lab">Puzzle Lab</button></div>
     ${storageOK ? "" : "<p role='alert'>Browser storage is unavailable. Progress cannot be saved locally.</p>"}`;
 }
 // Editorial recommendations: teaching value, not a statistical win-rate ranking.

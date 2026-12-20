@@ -5,7 +5,7 @@ export function liveInput(root, { press, release, cancel }) {
   let held = null;
 
   function cell(node) {
-    const tile = node?.closest("#liveBoard .sq[data-square]");
+    const tile = node?.closest(".sq[data-square]");
     return tile?.parentElement === root ? tile : null;
   }
   function clear() {

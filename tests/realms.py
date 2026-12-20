@@ -9,7 +9,7 @@ with sync_playwright() as p:
  a.on('dialog',lambda d:d.accept())
  pledges=[]
  def route(r):
-  data={'online':1,'profiles':2,'completed':8,'members':1,'active':0,'leaders':[dict(handle="Bravo",points=3,place=1,played=1,rating=210)],'awards':[]}
+  data={'online':1,'profiles':2,'completed':8,'members':1,'active':0,'leaders':[dict(handle="Bravo",points=3,place=1,played=1,rating=210)],'awards':[],'stats':{'wins':0,'games':0,'draws':0},'history':[]}
   if r.request.method=='POST':
    req=r.request.post_data_json
    if req.get('pledge'):pledges.append(req['pledge'])
@@ -31,8 +31,8 @@ with sync_playwright() as p:
   a.click('[data-panel=rivals]')
   a.click('#realm button:text-is("View profile")')
   expect(a.locator('.careerCard h2')).to_have_text('Bravo')
-  a.evaluate("page('hall')")
-  a.click('#hall button:text-is("View profile")')
+  a.evaluate("page('online')")
+  a.click('#leaders button:text-is("Bravo")')
   expect(a.locator('.careerCard h2')).to_have_text('Bravo')
  assert not errors and pledges==['dawn'],(errors,pledges)
- print('PASS territories, rivals, profiles, Hall links and widths')
+ print('PASS territories, rivals, profiles, leaderboard links and widths')

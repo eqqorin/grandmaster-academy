@@ -74,6 +74,17 @@
     setup(E("reviewSetup").hidden);
     if (!E("reviewSetup").hidden) input.focus();
   };
+  // Analyze only after an explicit review request, never during live play.
+  window.academyReview = (pgn, side) => {
+    if (window.inMatch) return;
+    const reuse = analyzed === pgn && (rows.length || !E("reviewStop").disabled);
+    E("trainingSide").value = side;
+    input.value = pgn;
+    page("gameReview");
+    if (reuse) E("trainingSide").dispatchEvent(new Event("change"));
+    else E("reviewStart").click();
+    E("gameReview").scrollIntoView({ block: "start" });
+  };
   E("reviewCurrent").onclick = () => {
     E("pgnout").click();
     input.value = E("pgnbox").value;
@@ -576,7 +587,7 @@
       headers = game.getHeaders();
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
-      if (moves.length > 240) throw Error("Review supports up to 240 plies.");
+      if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
       worker = new Worker("./assets/stockfish.js");
       let w = worker;
       function wait(command, match, ms = 20000) {

@@ -13,17 +13,17 @@ with sync_playwright() as p:
  a.goto('http://127.0.0.1:8105/')
  for width in [390,1280,768,320]:
   a.set_viewport_size(dict(width=width,height=844))
-  for k in ['home','hall','paths','sprint','progress','watch','players','arena','online','account','lab','gameReview','library','settings','coach','review','tactics','train','book','catalog','course']:
+  for k in ['home','paths','sprint','progress','watch','players','arena','online','account','lab','gameReview','library','settings','coach','review','tactics','train','book','catalog','course']:
    a.evaluate("k=>page(k)",k)
-   if k in ('home','hall','paths','progress') and width in [390,1280]:
+   if k in ('home','paths','progress') and width in [390,1280]:
     a.wait_for_timeout(500)
     a.screenshot(path=f'../scratch/{k}{width}.jpg')
    assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'), (k,width)
-   if k=='hall':
-    expect(a.locator('#hall .currentRank')).to_have_count(1)
-    for period in ['day','week','all','season']:
-     a.select_option('#hallPeriod',period)
-     expect(a.locator('#royalPodium article')).to_have_count(3)
+   if k=='online':
+    for period in ['day','week','all']:
+     a.select_option('#period',period)
+     expect(a.locator('#leaders li button')).to_have_count(11)
+     expect(a.locator('#leaders li button').nth(1)).to_contain_text('You')
  print('errors',errors,flush=True)
  a.evaluate("page('paths')")
  a.click('.guardian button')

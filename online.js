@@ -1,4 +1,4 @@
-import { liveInput } from "./live-input.js?v=74";
+import { liveInput } from "./live-input.js?v=75";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=67";
 import {setupContact} from "./contact.js?v=65";
@@ -420,14 +420,14 @@ function showLobby(data) {
   });
   for (const row of data.leaders) {
     const li = document.createElement("li");
-    li.textContent =
-      row.handle +
+    button(li, row.handle + (row.mine || row.handle === name ? " · You" : ""), () => seePlayer(row.handle));
+    li.append(
       " · " +
       row.rating +
       " Elo · " +
       row.points +
       " pts / " +
-      row.played;
+      row.played);
     const rank = el("leaders").children.length + 1;
     if (rank <= 10) {
       const title = document.createElement("strong");
@@ -594,7 +594,14 @@ function showGame(next, latency) {
           (game.rated ? " · " + (d >= 0 ? "+" : "") + d + " " + (game.pool||"Academy") + " Elo" : ""));
     button(actions, "Back to lobby", () => run("lobby"));
     if (game.result !== "cancelled") {
-      if(board.isCheckmate())window.academyMate(board,el("liveBoard"),myColor,()=>act("rematch"),()=>run("lobby"),review,endedNow);
+      window.academyResult({
+        position: board, board: el("liveBoard"), side: myColor,
+        result: game.result, reason: game.reason, announce: endedNow,
+        replay: () => act("rematch"), rematch: true,
+        review: game.moves.length ? review : null,
+        alternate: ["New game", () => run("lobby")],
+        extra: game.rated ? (d >= 0 ? "+" : "") + d + " " + (game.pool || "Academy") + " Elo" : "",
+      });
       button(actions, "Offer rematch", () => act("rematch"));
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
@@ -656,9 +663,7 @@ function pgn() {
   return board.pgn();
 }
 function review() {
-  el("trainingSide").value=game.side;
-  el("reviewPGN").value = pgn();
-  page("gameReview");
+  window.academyReview(pgn(), game.side);
 }
 function download() {
   const a = document.createElement("a");
@@ -958,66 +963,6 @@ function invitation() {
 }
 window.addEventListener("hashchange", invitation);
 invitation();
-
- // Independent read-only rankings; never changes the current match.
-let hallSequence = 0;
-async function loadHall() {
-  const seq = ++hallSequence;
-  const list = el("hallLeaders"), msg = el("hallStatus");
-  if (!list || !msg) return;
-  msg.textContent = "Loading rankings…";
-  list.replaceChildren(); el("royalPodium")?.replaceChildren();
-  try {
-    const period = el("hallPeriod").value;
-    el("periodNote").textContent=period==="all"?"Ranked by overall Academy Elo. Each time category also has a separate rating.":period==="season"?"Monthly titles · #1 The Immortal · #2 Grand Elite · #3 Royal Master · #4–10 Ascendant":"One point per win, half a point per draw. Resets at midnight UTC "+(period==="week"?"on Monday.":"each day.");
-    el("seasonRules").hidden=period!=="season";
-    el("medalCase").replaceChildren();
-    const data = await request("kingdom", {period});
-    if (seq !== hallSequence) return;
-    if (!Array.isArray(data.leaders)) throw Error("Invalid standings");
-    const podium=el("royalPodium"); podium?.replaceChildren();
-    for(const award of data.awards){
-      const badge=document.createElement("span");
-      badge.className="medal";
-      badge.textContent="♛ "+award.month.slice(0,7)+" · #"+award.place+" · "+honor(award.place);
-      el("medalCase").append(badge);
-    }
-    if(!data.leaders.length){
-      for(let i=0;i<3;i++){
-        const card=document.createElement("article");card.className="royal-podium rank-"+(i+1);
-        const mark=document.createElement("div");mark.className="podium-crown";mark.textContent=["♛","♜","♞"][i];
-        const title=document.createElement("span");title.className="hall-title";title.textContent=honor(i+1);
-        const caption=document.createElement("small");caption.textContent="#"+(i+1)+" · Unclaimed";
-        card.append(mark,title,caption);podium.append(card);
-      }
-    }
-    const flags=await window.academyFlags?.(data.leaders.map(r=>r.handle))||{};
-    if(seq!==hallSequence)return;
-    data.leaders.forEach(row=>{
-      const i=row.place-1;
-      const li=document.createElement("li");
-      const name=document.createElement("strong");
-      name.textContent=(window.academyFlag?.(flags[row.handle])||"")+row.handle+(row.mine?" · You":"");li.value=row.place;li.classList.toggle("currentRank",row.mine);
-      const title=document.createElement("span");
-      title.textContent=honor(row.place);
-      title.className="hall-title";
-      const score=document.createElement("small");
-      score.textContent=(period==="all"?row.rating+" Elo":row.points+" pts · "+row.rating+" Elo")+" · "+row.played+" games"+(row.medals?" · "+row.medals+" medals":"");
-      const view=()=>seePlayer(row.handle);
-      li.append(name,title,score);
-      if(i>=3)button(li,"Games",()=>window.openAcademyPlayer(row.handle));
-      if(i>=3)button(li,"View profile",view);
-      if(i<3 && podium){ const card=document.createElement("article"); card.className="royal-podium rank-"+(i+1); card.classList.toggle("currentRank",row.mine); const crown=document.createElement("div"); crown.className="podium-crown"; crown.textContent=["♛","♜","♞"][i]; const rank=document.createElement("small");rank.textContent="#"+(i+1);card.append(crown,rank,name.cloneNode(true),title.cloneNode(true),score.cloneNode(true));button(card,"View profile",view);button(card,"Games",()=>window.openAcademyPlayer(row.handle));podium.append(card); } else list.append(li);
-    });
-    const me=data.leaders.find(r=>r.mine),cut=data.leaders.find(r=>r.place===10);
-    msg.textContent=data.leaders.length?(me?"Your place · #"+me.place+(period==="season"&&me.place>10&&cut?" · "+(cut.points-me.points+1)+" more points to pass the current top ten cutoff":""):"Top players this period"):"No qualifying games yet. Play a rated match to open the standings.";
-  } catch {
-    if(seq===hallSequence) msg.textContent="Rankings unavailable. Select Refresh rankings to retry.";
-  }
-}
-el("hallRefresh")?.addEventListener("click",loadHall);
-el("hallPeriod")?.addEventListener("change",loadHall);
-window.addEventListener("visit",e=>{if(e.detail==="hall")loadHall();});
 
 function honor(place){
  return ["The Immortal","Grand Elite","Royal Master"][place-1] || (place<=10?"Ascendant":"");

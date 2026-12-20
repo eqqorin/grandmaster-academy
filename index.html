@@ -575,8 +575,8 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout74" />
-  <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
+  ><link rel="stylesheet" href="academy.css?v=layout75" />
+  <script src="mate.js?v=75"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   </head>
   <body>
   <main>
@@ -586,7 +586,7 @@
     </div>
     <nav id="nav">
       <button data-page="home" class="active">Home</button
-      ><button data-page="realm">Kingdom Wars &amp; rivals</button><button data-page="hall">Hall of Legends</button><button data-page="online">Play online</button
+      ><button data-page="realm">Kingdom Wars &amp; rivals</button><button data-page="online">Play online</button
       ><button data-page="watch">Live Games</button><button data-page="players">Players</button><button data-page="library">Opening academy</button
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
@@ -885,9 +885,14 @@
     <div id="dashboard62" class="dashboard62">
       <div class="quickPath62">
         <button data-go="online"><span aria-hidden="true">♞</span>Play online</button>
+        <button data-go="arena" id="learnPlay"><span aria-hidden="true">♝</span>Play &amp; learn</button>
         <button data-go="tactics"><span aria-hidden="true">✦</span>Puzzles</button>
         <button data-go="paths"><span aria-hidden="true">♜</span>Learn</button>
-        <button data-go="sprint"><span aria-hidden="true">♛</span>Royal Sprint</button>
+      </div>
+      <div class="shortcuts62">
+        <button data-go="rush">Puzzle Rush</button>
+        <button data-go="sprint">Royal Sprint</button>
+        <button data-go="gameReview">Game review</button>
       </div>
       <button id="banner68" data-go="showmatch" hidden></button>
       <article id="today67">
@@ -926,7 +931,7 @@
  <div class="controls"><button id="realmRefresh">Refresh</button><span role="status" id="realmMessage"></span></div>
  <div id="realmContent"></div>
 </section>
-<section id="hall" class="hidden"><div class="panel legacy-hall"><small>MONTHLY COMPETITION</small><h2>Hall of Legends</h2><p>Win ranked games to earn your place on the podium.</p><div class="controls"><button data-go="online" class="primary">Enter the arena</button><button data-go="realm">Kingdom Wars</button><button data-go="sprint">Puzzle rankings</button><button id="hallRefresh">Refresh rankings</button></div></div><div class="panel"><label>Ranking period <select id="hallPeriod"><option value="season">Season · This month</option><option value="all">All time · Elo</option><option value="week">This week · Points</option><option value="day">Today · Points</option></select></label><p id="periodNote"></p><p id="seasonRules">Each UTC month, earn 3 points for a win and 1 for a draw. Only the first three qualifying games per opponent each UTC day count. Play six moves per side or finish by checkmate. Ties favor more opponents, then earlier finishes. The top ten keep a permanent medal.</p><div id="medalCase"></div><p id="hallStatus" role="status">Loading rankings…</p><div id="royalPodium" class="royal-podium-grid"></div><ol id="hallLeaders" start="4"></ol><small>Rated games only. Titles reflect the selected period, not official chess titles.</small></div></section><section id="library" class="hidden">
+<section id="library" class="hidden">
       <div class="panel">
         <h2>Opening encyclopedia</h2>
         <p class="muted">Learn the main line, then recall it without hints.</p>
@@ -975,8 +980,33 @@
     <section id="arena" class="hidden">
       <div class="layout">
         <div class="panel">
+          <div class="arenaSetup">
+            <label>Practice mode
+              <select id="amode">
+                <option value="free">Both sides</option>
+                <option value="sim">Elo simulator</option>
+                <option value="random">Random bot</option>
+                <option value="basic">Basic tactical bot</option>
+                <option value="engine">Stockfish</option>
+              </select>
+            </label>
+            <label>Your side
+              <select id="aside" aria-label="Your side">
+                <option value="w">White</option>
+                <option value="b">Black</option>
+              </select>
+            </label>
+          </div>
           <p id="astatus" role="status">Loading chess rules…</p>
           <div class="board" id="aboard"></div>
+          <div class="controls" id="apromo" aria-label="Choose promotion"></div>
+          <details id="learnPanel" open>
+            <summary>Move coach</summary>
+            <div class="coachLine">
+              <p id="learnTip" aria-live="polite"></p>
+              <button id="learnIdea" aria-pressed="false">Show idea</button>
+            </div>
+          </details>
           <div id="simulation" hidden>
             <div class="controls">
               <label
@@ -1006,33 +1036,14 @@
               play.</small
             >
           </div>
-          <div class="controls">
-            <button id="startSim" class="primary">Elo simulator</button
-            ><button id="areset">Restart</button><button id="aundo">Undo</button
-            ><button id="aflip">Flip</button>
+          <div id="arenaActions" class="controls">
+            <button id="aundo">Undo</button>
+            <button id="aflip">Flip</button>
+            <button id="areset">Restart</button>
           </div>
         </div>
-        <div class="panel">
-          <h2>Practice arena</h2>
-          <label
-            >Opponent
-            <select id="amode">
-              <option value="free">Free play</option>
-              <option value="sim">Elo simulator</option>
-              <option value="random">Random bot</option>
-              <option value="basic">Basic tactical bot</option>
-              <option value="engine">Stockfish</option>
-            </select></label
-          >
-          <div class="controls">
-            <label
-              >Play as
-              <select id="aside" aria-label="Your side">
-                <option value="w">White</option>
-                <option value="b">Black</option>
-              </select></label
-            >
-          </div>
+        <div class="panel" id="arenaTools">
+          <h2>Practice settings</h2>
           <label
             >Position
             <select id="apos" aria-label="Starting position">
@@ -1046,8 +1057,7 @@
               </option>
             </select></label
           >
-          <div class="controls" id="apromo"></div>
-          <div class="controls">
+          <div class="controls" id="arenaEngine">
             <label
               >Engine strength
               <select id="strength" aria-label="Engine strength">
@@ -1056,24 +1066,27 @@
                 <option value="12">High</option>
                 <option value="20">Maximum</option>
               </select></label
-            ><button id="analyze">Analyze position</button>
+            >
+            <button id="analyze">Analyze position</button>
+            <button id="startSim">Compare replies</button>
           </div>
           <div id="enginebar"><i></i></div>
           <p id="engineinfo" aria-live="polite">Engine not started.</p>
-          <h3>Move history</h3>
-          <textarea
-            id="pgnbox"
-            aria-label="Arena PGN"
-            rows="4"
-            placeholder="Paste PGN here"
-          ></textarea>
-          <div class="controls">
-            <button id="pgnin">Import PGN</button
-            ><button id="pgnout">Export PGN</button
-            ><button id="reviewCurrent">Review current game</button>
+          <div id="arenaMoves" hidden>
+            <h3>Moves</h3>
+            <p id="ahistory"></p>
+            <button id="reviewCurrent">Review current game</button>
           </div>
-          <p id="ahistory"></p>
-          <p class="muted">Bots are not Elo rated.</p>
+          <details id="arenaImport">
+            <summary>Import or export PGN</summary>
+            <textarea id="pgnbox" aria-label="Arena PGN" rows="4"
+              placeholder="Paste PGN here"></textarea>
+            <div class="controls">
+              <button id="pgnin">Import PGN</button>
+              <button id="pgnout">Export PGN</button>
+            </div>
+          </details>
+          <p class="muted">Free practice · No rating changes</p>
         </div>
       </div>
     </section>
@@ -1721,28 +1734,28 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v74 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v75 <button data-go="support">Feedback &amp; support</button>
   </footer>
-  <script src="cinematic.js"></script><script src="openings.js?v=67"></script>
-  <script type="module" src="arena.js?v=74"></script>
+  <script src="cinematic.js"></script><script src="openings.js?v=75"></script>
+  <script type="module" src="arena.js?v=75"></script>
   <script src="catalog.js"></script>
   <script src="appearance.js?v=visual74"></script>
   <script src="coach.js"></script>
-  <script src="review.js?v=71"></script>
-  <script src="navigation.js?v=nav71"></script>
+  <script src="review.js?v=75"></script>
+  <script src="navigation.js?v=nav75"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=74"></script>
+  <script type="module" src="online.js?v=75"></script>
   <script type="module" src="gallery.js?v=64"></script>
   <script type="module" src="players.js?v=66"></script>
   <script type="module" src="sprint.js?v=64"></script>
 <script type="module" src="rush.js?v=64"></script>
 <script type="module" src="discord-admin.js?v=1"></script>
-<script type="module" src="study.js?v=74"></script>
-<script type="module" src="boards.js?v=74"></script>
-<script type="module" src="community.js?v=74"></script>
-<script type="module" src="daily.js?v=74"></script>
-<script type="module" src="hub.js?v=74"></script>
+<script type="module" src="study.js?v=75"></script>
+<script type="module" src="boards.js?v=75"></script>
+<script type="module" src="community.js?v=75"></script>
+<script type="module" src="daily.js?v=75"></script>
+<script type="module" src="hub.js?v=75"></script>
 <script type="module" src="entry.js?v=70"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import { setupActivity } from "./activity.js?v=69";
-import { request, prepareSearch } from "./online.js?v=74";
+import { request, prepareSearch } from "./online.js?v=75";
 import { signedIn } from "./account.js?v=cloud61";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
@@ -286,11 +286,7 @@ async function teams() {
           await teams();
         });
     }
-    button(clubs, "Seasonal rankings", () => {
-      page("hall");
-      el("hallPeriod").value = "season";
-      el("hallPeriod").dispatchEvent(new Event("change"));
-    });
+    button(clubs, "Seasonal rankings", () => page("championship"));
   } catch (e) {
     if (ticket === version) {
       clubs.replaceChildren();
