@@ -38,7 +38,8 @@ with sync_playwright() as p:
         a.set_viewport_size(dict(width=width, height=844))
         for label in ("Game review", "Puzzle Rush", "Royal Sprint"):
             assert not a.get_by_role("button", name=label, exact=True).count(), label
-        assert a.locator("#dashboard62 .quickPath62 button").count() == 4
+        expect(a.locator("#dashboard62 .feature77")).to_have_count(4)
+        expect(a.locator("#dashboard62 .first77 button")).to_have_count(1)
     a.evaluate("page('catalog')")
     a.click("#catload")
     expect(a.locator("#catstatus")).to_contain_text("3865 matching lines")

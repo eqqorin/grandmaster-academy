@@ -1,6 +1,5 @@
 (() => {
-  const nav = document.getElementById("nav"),
-    choice = document.getElementById("navChoice");
+  const nav = document.getElementById("nav");
   const groups = [
     ["Play", ["online","arena","adventure","ghost","rescueGame"]],
     ["Puzzles", ["tactics","dailyThree","rush","sprint","lab"]],
@@ -17,40 +16,6 @@
   rush.textContent = "Puzzle Rush";
   rush.onclick = () => page("rush");
   nav.append(rush);
-  for (const [label, ids] of groups) {
-    const group = document.createElement("optgroup");
-    group.label = label;
-    for (const id of ids) {
-      const item = nav.querySelector('[data-page="' + id + '"]');
-      group.append(new Option(item.textContent, id));
-    }
-    choice.append(group);
-  }
-  const menuLabel = new Option("All tools", "", true, true);
-  menuLabel.disabled = true;
-  choice.prepend(menuLabel);
-  choice.setAttribute("aria-label", "All academy tools");
-  choice.onchange = () =>
-    nav.querySelector('[data-page="' + choice.value + '"]').click();
-  new MutationObserver(() => {
-    let b = nav.querySelector(".active");
-    if (b)
-      choice.value = [
-        "home",
-        "online",
-        "watch",
-        "players",
-        "paths",
-        "account",
-      ].includes(b.dataset.page)
-        ? ""
-        : b.dataset.page;
-    else choice.selectedIndex = -1;
-  }).observe(nav, {
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["class"],
-  });
   let tools = document.createElement("div");
   tools.className = "beta-tools";
   let theme = document.createElement("button");
@@ -276,7 +241,7 @@
     document.body.classList.remove("toolsOpen62");
     sections.length = 0;
   }
-  function openTools() {
+  function openTools(focusSearch = false) {
     if (drawer.open) return;
     search.value = "";
     drawer.append(nav);
@@ -299,6 +264,7 @@
     document.body.classList.add("toolsOpen62");
     dismiss.autofocus=true;
     drawer.showModal();
+    if (focusSearch === true) search.focus();
     menu.setAttribute("aria-expanded","true");
     drawer.scrollTop = 0;
   }
@@ -318,6 +284,116 @@
   };
   for (const b of buttons) b.addEventListener("click", close);
   matchMedia("(min-width:721px)").addEventListener("change", close);
+  // Desktop and mobile use the same destinations and the same searchable drawer.
+  const element = (tag, cls, text = "") => {
+    const node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = text;
+    return node;
+  };
+  const iconPaths = {
+    play: "M5 3l15 9-15 9z",
+    puzzle: "M3 5h6a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6z",
+    learn: "M2 8l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 8v8",
+    train: "M3 8v8M6 5v14m12-14v14m3-11v8M6 12h12",
+    watch: "M3 5h18v13H3zM10 9l5 3-5 3zm-2 12h8",
+    community: "M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 4q4 0 4 5",
+    more: "M4 12h.2m7.7 0h.2m7.7 0h.2",
+    search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6",
+    help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1",
+    settings: "M3 7h5m5 0h8M3 17h9m5 0h4M13 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m4 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
+  };
+  function railButton(label, icon, action) {
+    const b = element("button", "railItem77");
+    b.type = "button";
+    b.title = label;
+    if (icon) {
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", iconPaths[icon]);
+      svg.append(path);
+      b.append(svg);
+      b.dataset.icon = icon;
+    }
+    b.append(element("span", "", label));
+    b.onclick = action;
+    return b;
+  }
+  const brandButton = element("button", "homeLink77");
+  brandButton.type = "button";
+  brandButton.setAttribute("aria-label","Grandmaster Academy home");
+  brandButton.onclick = () => page("home");
+  brand.replaceWith(brandButton);
+  brandButton.append(brand);
+  const rail = element("div", "rail77");
+  rail.setAttribute("role", "navigation");
+  rail.setAttribute("aria-label", "Main");
+  const routes = [
+    ["Play", "play", "online"],
+    ["Puzzles", "puzzle", "tactics"],
+    ["Learn", "learn", "paths"],
+    ["Train", "train", "dailyThree"],
+    ["Watch", "watch", "watch"],
+    ["Community", "community", "players"],
+  ];
+  for (const [label, icon, id] of routes) {
+    const btn = railButton(label, icon, () => page(id));
+    btn.dataset.route = id;
+    rail.append(btn);
+  }
+  const more = railButton("More", "more", () => openTools());
+  const find = railButton("Search", "search", () => openTools(true));
+  for (const b of [more, find]) {
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-controls", "tools62");
+  }
+  rail.append(more);
+  const actions = element("div", "railActions77");
+  function accountView(register) {
+    if (window.inMatch) return;
+    page("account");
+    if (!document.getElementById("credentials").hidden) {
+      document.getElementById("signupOptions").open = register;
+      document.getElementById("email").focus();
+    }
+  }
+  const join = railButton("Sign up", "", () => accountView(true));
+  const login = railButton("Log in", "", () => accountView(false));
+  const account = railButton("My account", "", () => page("account"));
+  join.classList.add("guest77", "join77");
+  login.classList.add("guest77", "login77");
+  account.classList.add("member77", "join77");
+  actions.append(find, join, login, account,
+    railButton("Help & support", "help", () => page("support")),
+    railButton("Settings", "settings", () => page("settings")));
+  brandButton.after(rail, actions);
+  function markRoute(id) {
+    const route = ({
+      arena:"online", adventure:"online", ghost:"online", rescueGame:"online",
+      lab:"tactics", rush:"tactics", sprint:"tactics", coach:"paths", library:"paths",
+      course:"paths", study:"paths", circle:"players", groups66:"players", rivalry:"players",
+    })[id] || id;
+    for (const b of rail.querySelectorAll("[data-route]")) {
+      if (b.dataset.route === route) b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    }
+  }
+  window.addEventListener("visit", e => markRoute(e.detail));
+  // Same pieces and player-selected board colors as the rest of the Academy.
+  // Italian Game after 1. e4 e5 2. Nf3 Nc6 3. Bc4
+  const demo = document.getElementById("demo77");
+  const ranks = ["r.bqkbnr","pppp.ppp","..n.....","....p...","..B.P...",".....N..","PPPP.PPP","RNBQK..R"];
+  ranks.forEach((rank, row) => {
+    [...rank].forEach((piece, file) => {
+      const tile = element("span", (row + file) % 2 ? "dark77" : "light77");
+      tile.dataset.square = "abcdefgh"[file] + (8 - row);
+      if (["f1", "c4"].includes(tile.dataset.square)) tile.classList.add("last77");
+      if (piece !== ".") tile.append(window.academyPiece("KQRBNPkqrbnp".indexOf(piece)));
+      demo.append(tile);
+    });
+  });
   const bottom = document.createElement("nav");
   bottom.className = "royal-bottom";
   bottom.setAttribute("aria-label", "Quick navigation");

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 370" fill="none">
+  <defs>
+    <linearGradient id="gold" x2=".84" y2="1"><stop stop-color="#fff2ac"/><stop offset=".42" stop-color="#efc373"/><stop offset="1" stop-color="#b57026"/></linearGradient>
+    <linearGradient id="ivory" x1=".3" x2=".65" y2="1"><stop stop-color="#fffef5"/><stop offset=".47" stop-color="#e6e6e3"/><stop offset=".83" stop-color="#adafbb"/><stop offset="1" stop-color="#75798b"/></linearGradient>
+    <linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#535e73"/><stop offset=".8" stop-color="#25283a"/><stop offset="1" stop-color="#121622"/></linearGradient>
+    <linearGradient id="face" x2=".6" y2="1"><stop stop-color="#273947"/><stop offset="1" stop-color="#121520"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#37a6b8" stop-opacity=".28"/><stop offset="1" stop-color="#316091" stop-opacity="0"/></radialGradient>
+    <g id="eye">
+      <ellipse rx="25" ry="37" fill="url(#aura)"/>
+      <rect x="-8" y="-16" width="16" height="32" rx="8" fill="#7bffeb"/>
+      <circle cy="-7" r="5" fill="#d8fff9"/>
+    </g>
+  </defs>
+  <circle cx="195" cy="177" r="175" fill="url(#aura)"/>
+  <ellipse cx="198" cy="319" rx="97" ry="13" fill="#0c0f15" opacity=".45"/>
+  <g transform="rotate(-6 200 185)">
+    <rect x="120" y="204" width="150" height="96" rx="46" fill="url(#metal)"/>
+    <path d="M134 238Q192 253 258 238L250 276Q244 302 194 302T140 277Z" fill="url(#ivory)"/>
+    <path d="M181 262 190 265 199 255 208 265 217 262 212 281H186Z" fill="#a9772d"/>
+    <path d="M180 260 190 263 199 253 208 263 218 260 211 276H187Z" fill="url(#gold)"/>
+    <rect x="78" y="127" width="248" height="70" rx="26" fill="url(#metal)"/>
+    <rect x="74" y="134" width="34" height="51" rx="14" fill="url(#gold)"/>
+    <rect x="295" y="134" width="34" height="51" rx="14" fill="url(#gold)"/>
+    <rect x="94" y="78" width="214" height="160" rx="67" fill="url(#ivory)"/>
+    <rect x="111" y="99" width="181" height="117" rx="52" fill="url(#metal)"/>
+    <rect x="119" y="107" width="165" height="100" rx="45" fill="url(#face)"/>
+    <path d="M132 137Q141 113 177 114H239" stroke="#fff" opacity=".13" stroke-width="5" stroke-linecap="round"/>
+    <use href="#eye" x="166" y="153"/><use href="#eye" x="239" y="153"/>
+    <path d="M191 176Q202 189 214 176" stroke="#7bffeb" stroke-width="5" stroke-linecap="round"/>
+    <path d="m153 45 29 14 18-30 19 30 28-14-10 43Q201 99 163 88Z" fill="url(#gold)" stroke="#ffdf90" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="153" cy="44" r="6" fill="#ffe297"/><circle cx="200" cy="28" r="7" fill="#ffe297"/><circle cx="247" cy="44" r="6" fill="#ffe297"/>
+    <path d="m200 52 10 12-10 14-10-14z" fill="#25777f" stroke="#fff1b4" stroke-width="2"/>
+    <path d="M165 82Q200 91 235 82" stroke="#fff1b4" stroke-width="3" stroke-linecap="round"/>
+    <rect x="84" y="222" width="40" height="74" rx="20" transform="rotate(23 104 259)" fill="url(#ivory)"/>
+    <rect x="270" y="228" width="75" height="37" rx="18" fill="url(#ivory)"/>
+    <rect x="302" y="218" width="18" height="25" rx="8" fill="url(#ivory)"/>
+    <g transform="translate(334 218)">
+      <path d="M-17 0V-6H17V0ZM-13-8Q-4-21-7-29H7Q4-21 13-8Z" fill="url(#gold)"/>
+      <circle cy="-36" r="10" fill="url(#gold)"/>
+    </g>
+  </g>
+  <path d="M57 78v25M44 91h26M339 71V45m-15 8 9 17m12 2 15-16" stroke="#f3ce7e" stroke-width="5" stroke-linecap="round"/>
+</svg>

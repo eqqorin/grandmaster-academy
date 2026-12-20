@@ -261,11 +261,11 @@ function position() {
 }
 function page(p) {
   if (window.inMatch && p !== "online") {
-    $("navChoice").value = "online";
     $("netState").textContent =
       "Finish or resign your live game before switching to training.";
     return;
   }
+  if ($(p)?.classList.contains("hidden") || p === "home") window.scrollTo(0, 0);
   window.dispatchEvent(new CustomEvent("visit", { detail: p }));
   document
     .querySelectorAll("main>section")
@@ -273,8 +273,7 @@ function page(p) {
   document
     .querySelectorAll("nav button")
     .forEach((e) => e.classList.toggle("active", e.dataset.page === p));
-  if (p === "home") dashboard();
-  if (p === "library") library();
+  if (p === "library") { dashboard(); library(); }
   if (p === "review") reviews();
 }
 document
@@ -288,7 +287,7 @@ function dashboard() {
       (s, r) => s + (r.day === today() ? Number(r.daily) || 0 : 0),
       0,
     );
-  $("home").innerHTML = `
+  $("openingDrills").innerHTML = `
     <div class="lesson62">
       <div><h2>Opening drills</h2><p>${daily} of 5 completed today</p></div>
       <button class="primary" data-lesson="${(lessons.find(due) || lessons[0]).id}">${daily ? "Continue" : "Start drill"}</button>

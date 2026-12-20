@@ -12,7 +12,7 @@ with sync_playwright() as p:
         assert a.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
         expect(a.locator("#autoWarm")).to_have_count(0)
         assert a.evaluate("""()=>['.matchStart','#casual','#invite','#pace','#instantAI','#roomCode'].every(s=>getComputedStyle(document.querySelector(s)).backgroundImage==='none')""")
-        assert a.evaluate("getComputedStyle(document.querySelector('#casual')).backgroundColor===getComputedStyle(document.querySelector('.quickPath62 button')).backgroundColor")
+        assert a.evaluate("getComputedStyle(document.querySelector('#casual')).backgroundColor===getComputedStyle(document.querySelector('#dashboard62 .first77 button')).backgroundColor")
         for key in ['casual','rated','instantAI','invite']:
             assert a.locator('#'+key).bounding_box()['height']>=44
     a.click('#instantAI')

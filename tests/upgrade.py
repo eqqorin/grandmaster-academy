@@ -1,12 +1,12 @@
 """Serve the previous worker first, then upgrade without clearing the browser."""
 import os,subprocess,http.server,threading,time
 from playwright.sync_api import sync_playwright
-legacy=os.getenv('FROM_CACHE','75')
-previous={'75':'8807e9f2c04aad4349ed7a238fd0ed93c1bd3bcf','74':'375ef65c5dfce84ce7b2dce18cff38dd66eb8ec3','73':'86afe5e27a25dc19be4b676826e16cbf62070420','72':'30b518dd753976ffcfb32e734facb8548a75821f','71':'4868c4db6214fab934b88abdd9a8172c0abf2964','70':'436217e42d631f5de950da2fcbc68c7357c0eef3','69':'1ea31166daa744f5b18f764b4ba9aa16f700a162','68':'f2711aad8117a43dc09b3b39c6d3daffc04ac82b','67':'0c94938bb5bff7f61e251eb82add0215a764aaf9','66':'e4b9b395f7d6c2da3d874dbafcca542291bc9371','64':'81e72846584e02c0e177b2813d39d65872bba900','65':'808667a4e3f8b521efb8a3f791c6df5caddb62dc'}
+legacy=os.getenv('FROM_CACHE','76')
+previous={'76':'3d6d69d3fdd1f9280304a165f88ec95e74ac3f18','75':'8807e9f2c04aad4349ed7a238fd0ed93c1bd3bcf','74':'375ef65c5dfce84ce7b2dce18cff38dd66eb8ec3','73':'86afe5e27a25dc19be4b676826e16cbf62070420','72':'30b518dd753976ffcfb32e734facb8548a75821f','71':'4868c4db6214fab934b88abdd9a8172c0abf2964','70':'436217e42d631f5de950da2fcbc68c7357c0eef3','69':'1ea31166daa744f5b18f764b4ba9aa16f700a162','68':'f2711aad8117a43dc09b3b39c6d3daffc04ac82b','67':'0c94938bb5bff7f61e251eb82add0215a764aaf9','66':'e4b9b395f7d6c2da3d874dbafcca542291bc9371','64':'81e72846584e02c0e177b2813d39d65872bba900','65':'808667a4e3f8b521efb8a3f791c6df5caddb62dc'}
 old=subprocess.check_output(['git','show',previous[legacy]+':sw.js'])
 # Exercise the real previous document and assets in the older cache, not just its worker.
 legacy_files={file:subprocess.check_output(['git','show',previous[legacy]+':'+file]) for file in
-    ('index.html','mate.js','openings.js','academy.css','review.js','entry.js','navigation.js','premove.js','arena.js','appearance.js','online.js','boards.js','community.js','study.js','daily.js','ui68.js','profile68.js','match.js','lessons68.js','practice.js','hub.js')} if legacy in ('69','70','71','72','73','74','75') else {}
+    ('index.html','mate.js','openings.js','academy.css','review.js','entry.js','navigation.js','premove.js','arena.js','appearance.js','online.js','boards.js','community.js','study.js','daily.js','ui68.js','profile68.js','match.js','lessons68.js','practice.js','hub.js')} if legacy in ('69','70','71','72','73','74','75','76') else {}
 if legacy in ('74','75'):
     legacy_files['live-input.js']=subprocess.check_output(['git','show',previous[legacy]+':live-input.js'])
 if legacy=='75':
@@ -60,6 +60,9 @@ with sync_playwright() as pw:
  a.goto('http://127.0.0.1:'+str(server.server_port)+'/')
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  assert a.evaluate("v=>caches.keys().then(k=>k.some(x=>x.endsWith(':'+v)))",legacy)
+ if legacy=='76':
+    assert 'v76' in a.locator('footer').inner_text()
+    assert a.locator('#dashboard62 .quickPath62 button').count()==4
  if legacy=='75':
     assert 'v75' in a.locator('footer').inner_text()
     assert a.locator('#dashboard62 .shortcuts62').count()==1
@@ -85,16 +88,18 @@ with sync_playwright() as pw:
  a.evaluate("localStorage.setItem('gm-ui-mode','light')")
  old=None
  a.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
- a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':76'))")
+ a.wait_for_function("caches.keys().then(k=>k.length===1&&k[0].endsWith(':77'))")
  reload_page()
  assert a.evaluate("localStorage.getItem('gm-ui-mode')")=='light'
  assert a.locator('#drawer71').count()==1
+ assert a.locator('#demo77 span').count()==64
+ assert a.locator('#navChoice').count()==0
  assert a.locator('#reviewGraph').count()==0
  assert a.locator('#dashboard62 .shortcuts62').count()==0
  assert a.locator('script[src="review.js?v=76"]').count()==1
  assert a.locator('#hall').count()==0 and a.locator('#learnPanel').count()==1
  assert a.locator('#reviewSummary [data-filter=Blunder]').count()==1
- assert 'v76' in a.locator('footer').inner_text()
+ assert 'v77' in a.locator('footer').inner_text()
  assert a.locator('script[src="online.js?v=75"]').count()==1
  assert a.evaluate("performance.getEntriesByType('resource').filter(x=>x.name.includes('/online.js?')).length===1")
  for i in (1,2,1):
@@ -105,8 +110,8 @@ with sync_playwright() as pw:
     assert val in (None,'dark',str(i)),val
     a.evaluate("n=>localStorage.setItem('gm-ui-mode',String(n))",i)
  a.goto('http://127.0.0.1:'+str(server.server_port)+'/?simulate_stall',timeout=12000)
- assert 'v76' in a.locator('footer').inner_text()
+ assert 'v77' in a.locator('footer').inner_text()
  assert a.evaluate("academyLocalProfile").endswith('1')
  print('PASS bounded stalled navigation')
- print('PASS',legacy,'→ 76 cache migration and separate profile namespaces')
+ print('PASS',legacy,'→ 77 cache migration and separate profile namespaces')
 server.shutdown()
