@@ -566,7 +566,7 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=layout63" />
+  ><link rel="stylesheet" href="academy.css?v=layout64" />
   <script src="mate.js?v=61"></script><script src="pieces.js?v=classic48"></script><script src="sound.js?v=sound52"></script>
   <main>
     <div class="mobile-menu">
@@ -658,9 +658,13 @@
       <p role="status" id="netState">Connect to play a friend.</p>
       <div id="lobby" class="layout">
         <div>
+          <article class="panel" id="dailyDashboard" hidden>
+            <div class="dailyHeader"><h3 id="dailyHeading">Daily games</h3><button id="dailyRefresh">Refresh</button></div>
+            <div id="dailyCards"></div>
+          </article>
           <article class="panel matchStart">
 
-            <p id="identity">Guest · Unrated</p>
+            <p id="identity">Guest · Unrated</p><small id="ratingPools" hidden></small>
             <div class="controls" id="setHandle" hidden>
               <label
                 >Public username · visible in games and standings
@@ -675,24 +679,28 @@
             <button id="loginOnline" data-go="account">
               Sign in for rated play
             </button>
-            <label class="timeLabel"
-              >Time per player
-              <select id="pace">
-                <option value="60+0">Bullet · 1 min</option>
-                <option value="180+2">Blitz · 3 min + 2 sec</option>
-                <option value="300+0">Blitz · 5 min</option>
-                <option value="600+0" selected>Rapid · 10 min</option>
-                <option value="900+10">Rapid · 15 min + 10 sec</option>
-                <option value="1800+0">Classical · 30 min</option>
-              </select>
-            </label>
+            <div class="timeLabel">
+              <span>Time control</span>
+              <button id="pace" aria-expanded="false" aria-controls="clockOptions">Rapid · 10 min</button>
+              <div id="clockOptions" hidden>
+                <small>Minutes + seconds added per move</small>
+              </div>
+              <details id="customClock"><summary>Custom live clock</summary>
+               <div class="controls">
+                <label>Minutes<input type="number" required min="0.5" max="180" step="0.5" id="clockMinutes" value="10"></label>
+                <label>Increment (sec)<input type="number" required min="0" max="60" step="1" id="clockIncrement" value="0"></label>
+                <button id="customApply">Apply</button>
+               </div>
+              </details>
+              <small id="clockRating"></small><small id="clockNote" role="status"></small>
+            </div>
             <div class="matchChoices">
               <button class="primary" id="casual" disabled>Casual match</button>
               <button id="rated" disabled>Rated match</button>
               <button id="instantAI">Stockfish · Unrated</button>
               <button id="invite">Challenge a friend</button>
             </div>
-            <label class="warmOption">
+            <label id="warmOption" class="warmOption">
               <input type="checkbox" id="autoWarm" checked aria-describedby="warmHelp">
               <span>AI warm-up <small id="warmHelp">Starts after 8 seconds in the casual queue and ends when a player joins.</small></span>
             </label>
@@ -708,7 +716,7 @@
             </div>
             <details class="help62"><summary>Invitations, rules and privacy</summary>
             <p>Choose the same clock and mode to match. Searches last two minutes. Rated play requires a verified email and username. Play without engines or outside help.</p>
-            <p>Share a friend link privately. The first person to join starts the clock. Invitations expire after 30 minutes. Friend games are casual.</p>
+            <p>Share a friend link privately. The first person to join starts the clock. Live invitations expire after 30 minutes. Daily invitations and queued games expire after seven days. You can have up to 20 Daily games at once. Friend games are casual.</p>
             <p>Stay in the same browser to reconnect. Your clock keeps running. Clearing browser data removes guest access. Supabase stores moves, results and hashed guest identifiers.</p></details>
           </article>
           <article class="panel">
@@ -1430,7 +1438,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v63
+    Grandmaster Academy · Independent chess training · v64
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=62"></script>
   <script type="module" src="arena.js?v=61"></script>
@@ -1441,9 +1449,9 @@
   <script src="navigation.js?v=nav62"></script>
   <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud61"></script>
-  <script type="module" src="online.js?v=61"></script>
-  <script type="module" src="gallery.js?v=61"></script>
-  <script type="module" src="players.js?v=61"></script>
-  <script type="module" src="sprint.js?v=61"></script>
-<script type="module" src="rush.js?v=61"></script>
+  <script type="module" src="online.js?v=64"></script>
+  <script type="module" src="gallery.js?v=64"></script>
+  <script type="module" src="players.js?v=64"></script>
+  <script type="module" src="sprint.js?v=64"></script>
+<script type="module" src="rush.js?v=64"></script>
 </html>

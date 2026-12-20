@@ -1,9 +1,10 @@
+import {setupClocks,formatClock} from "./clocks.js?v=64";
 import {premoves} from "./premove.js?v=61";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=cloud61";
 import { project, publishable } from "./config.js?v=warm1";
 
-import {rpc as profileRpc} from "./gallery.js?v=61";
+import {rpc as profileRpc} from "./gallery.js?v=64";
 const endpoint = project + "/functions/v1/academy-public";
 const el = (id) => document.getElementById(id);
 const status = (text) => (el("netState").textContent = text);
@@ -32,6 +33,7 @@ let runningOp,
   visible = false,
   epoch = 0,
   online = false;
+const clocks=setupClocks(id=>run("read",{id}),()=>run("lobby"));
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const idFrom = (text) => text.trim().split("#play=").at(-1);
@@ -146,7 +148,7 @@ function watch(id) {
     }
   };
 }
-function schedule(delay = online ? 4000 : 1200) {
+function schedule(delay = game?.seconds>=86400 ? 60000 : online ? 4000 : 1200) {
   clearTimeout(poll);
   if (!visible || !game || game.result) return;
   poll = setTimeout(() => {
@@ -235,7 +237,7 @@ function showLobby(data) {
   const { name, rating, stats } = data;
   el("identity").textContent =
     (name
-      ? name + " · " + rating + " Elo"
+      ? name + " · " + rating + " overall Elo"
       : signedIn()
         ? "Choose your player name"
         : "Guest · Unrated") +
@@ -250,8 +252,7 @@ function showLobby(data) {
   el("handle").value = name || "";
   el("profileLevelLabel").hidden=!!name;
   el("loginOnline").hidden = signedIn();
-  el("rated").disabled = !name;
-  el("casual").disabled = signedIn() && !name;
+  clocks.lobby(data,signedIn());
   el("period").value = data.period || "all";
   let community=document.getElementById("communityCounts");
   if(!community){
@@ -323,7 +324,7 @@ function showGame(next, latency) {
   if (switched || practice && (!next.waiting || next.result)) stopPractice();
   game = next;
   el("warmControls").hidden = !(
-    game.kind === "queue" &&
+    game.seconds<86400 && game.kind === "queue" &&
     game.waiting &&
     !game.result
   );
@@ -331,9 +332,9 @@ function showGame(next, latency) {
   displayedAt = performance.now() - latency;
   el("match").hidden = false;
   el("lobby").hidden = true;
-  if (!window.inMatch && live()) window.dispatchEvent(new Event("liveStart"));
+  if (!window.inMatch && live() && game.seconds<86400) window.dispatchEvent(new Event("liveStart"));
   if (live()) el("roomCode").value = "";
-  window.inMatch = !!live();
+  window.inMatch = !!live() && game.seconds<86400;
   if (game.result) disconnect();
   else if (switched || !socket || socket.readyState === 3) {
     try {
@@ -369,10 +370,7 @@ function showGame(next, latency) {
   el("rules").textContent =
     (game.rated ? "Rated" : "Casual") +
     " · " +
-    game.seconds / 60 +
-    " min + " +
-    game.inc +
-    " sec";
+    (game.pool?game.pool+" · ":"") + formatClock(game.seconds,game.inc);
   status(
     game.result
       ? "Game closed"
@@ -384,6 +382,7 @@ function showGame(next, latency) {
   );
   const actions = el("gameActions");
   actions.replaceChildren();
+  if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
   const act = (op) => run(op, { id: game.id, version: game.version });
   el("sharing").hidden = true;
   if (game.result) {
@@ -394,7 +393,7 @@ function showGame(next, latency) {
         ? ""
         : " · " +
           game.result +
-          (game.rated ? " · " + (d >= 0 ? "+" : "") + d + " Elo" : ""));
+          (game.rated ? " · " + (d >= 0 ? "+" : "") + d + " " + (game.pool||"Academy") + " Elo" : ""));
     button(actions, "Back to lobby", () => run("lobby"));
     if (game.result !== "cancelled") {
       if(board.isCheckmate())window.academyMate(board,el("liveBoard"),myColor,()=>act("rematch"),()=>run("lobby"),review,endedNow);
@@ -404,7 +403,7 @@ function showGame(next, latency) {
     }
   } else if (game.waiting) {
     el("gameStatus").textContent =
-      game.kind === "queue"
+      game.kind === "queue" && game.seconds>=86400 ? "Daily search active for up to seven days. You can leave this page." : game.kind === "queue"
         ? game.rated
           ? "Finding a similar rating…"
           : "Searching for a player on this clock… Up to 2 minutes."
@@ -445,7 +444,7 @@ function pgn() {
     "Result",
     game.result,
     "TimeControl",
-    game.seconds + "+" + game.inc,
+    game.seconds>=86400?"1/"+game.seconds:game.seconds + "+" + game.inc,
     "Event",
     game.rated ? "Academy rated" : "Academy casual",
   );
@@ -473,7 +472,7 @@ function tick() {
       (color === "w" ? game.white_ms : game.black_ms) -
       (running ? performance.now() - displayedAt : 0);
     const time = Math.max(0, Math.ceil(ms / 1000));
-    const clockText = Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
+    const clockText = game.seconds>=86400 && time>=3600 ? Math.floor(time/86400)+"d "+Math.floor(time%86400/3600)+"h "+Math.floor(time%3600/60)+"m" : Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
     if (clock.textContent !== clockText) clock.textContent = clockText;
     clock.classList.toggle("running", !!running);
     clock.classList.toggle("low", !!running && time <= 10);
@@ -496,7 +495,7 @@ let practice = null,
   botTimer, warmTimer;
 function scheduleWarmup(next) {
   clearTimeout(warmTimer);
-  if (!next.waiting || next.rated || next.kind!=="queue" || !el("autoWarm").checked) return;
+  if (next.seconds>=86400 || !next.waiting || next.rated || next.kind!=="queue" || !el("autoWarm").checked) return;
   const id=next.id;
   warmTimer=setTimeout(()=>{
     if (visible && game?.id===id && game.waiting && !game.rated &&
@@ -701,7 +700,7 @@ for (const [id, op] of [
   ["casual", "queue"],
 ]) {
   el(id).onclick = () => {
-    const [seconds, inc] = el("pace").value.split("+").map(Number);
+    const {seconds,inc}=clocks.selection();
     run(op, { seconds, inc, rated: id === "rated" });
   };
 }
@@ -754,6 +753,7 @@ window.addEventListener("visit", ({ detail }) => {
     if (game && !game.result) run("read", { id: game.id });
     else run("lobby");
   } else if (!window.inMatch) {
+    epoch++;
     stopPractice();
     disconnect();
     game = null;
@@ -786,7 +786,7 @@ async function loadHall() {
   list.replaceChildren(); el("royalPodium")?.replaceChildren();
   try {
     const period = el("hallPeriod").value;
-    el("periodNote").textContent=period==="all"?"Ranked by competitive Elo. New players start at 200.":period==="season"?"Monthly titles · #1 The Immortal · #2 Grand Elite · #3 Royal Master · #4–10 Ascendant":"One point per win, half a point per draw. Resets at midnight UTC "+(period==="week"?"on Monday.":"each day.");
+    el("periodNote").textContent=period==="all"?"Ranked by overall Academy Elo. Each time category also has a separate rating.":period==="season"?"Monthly titles · #1 The Immortal · #2 Grand Elite · #3 Royal Master · #4–10 Ascendant":"One point per win, half a point per draw. Resets at midnight UTC "+(period==="week"?"on Monday.":"each day.");
     el("seasonRules").hidden=period!=="season";
     el("medalCase").replaceChildren();
     const data = await request("kingdom", {period});
