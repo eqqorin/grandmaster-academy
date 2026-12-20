@@ -943,7 +943,7 @@
         </div>
       </div>
     </section>
-    <section id="tactics" class="hidden">
+    <section id="tactics" class="hidden"><button class="primary" data-go="rush">Puzzle Rush</button>
       <button class="primary" data-go="lab">Multi-move puzzle lab →</button>
       <div class="layout">
         <div class="panel">
@@ -1270,14 +1270,14 @@
       </p>
       <div id="syllabus"></div>
     </section>
-    <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
+    <section class="hidden" id="rush"><div class="panel"><h2>Puzzle Rush</h2><p>Start easy and climb. Three mistakes end the run. Training rating is unaffected. Personal best is stored on this device.</p><label>Mode <select id="rushMode"><option value="survival">Survival</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label> <button id="rushStart" class="primary">Start run</button> <button data-go="lab">Puzzle Lab</button><p id="rushStats"></p><p id="rushStatus" role="status"></p><div id="rushBoard" class="board"></div></div></section><section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
       <div class="controls">
         <label
           >Practice focus
           <select id="motif">
             <option value="">Adaptive mix</option>
           </select></label
-        ><button id="another">Next puzzle</button
+        ><button data-go="rush">Puzzle Rush</button><label>Difficulty <select id="labDifficulty"><option value="">Adaptive</option><option value="600">400–800</option><option value="1000">800–1200</option><option value="1400">1200–1600</option><option value="1800">1600–2000</option><option value="2200">2000–2400</option></select></label><button id="labReset">Recalibrate rating</button><button id="another">Next puzzle</button
         ><button id="retryMiss">Review mistakes</button
         ><button data-go="paths">Courses</button>
       </div>
@@ -1413,7 +1413,7 @@
     </section>
   </main>
   <footer>
-    Grandmaster Academy · Independent chess training · v56
+    Grandmaster Academy · Independent chess training · v57
   </footer>
   <script src="cinematic.js"></script><script src="openings.js?v=sound52"></script>
   <script type="module" src="arena.js?v=sound52"></script>
@@ -1422,7 +1422,7 @@
   <script src="coach.js"></script>
   <script src="review.js?v=warm1"></script>
   <script src="navigation.js?v=nav54"></script>
-  <script type="module" src="academy.js?v=quality55"></script>
+  <script type="module" src="academy.js?v=rush57"></script>
   <script type="module" src="account.js?v=cloud42a"></script>
   <script type="module" src="online.js?v=sound52"></script>
   <script type="module" src="gallery.js?v=46"></script>
