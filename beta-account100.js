@@ -56,6 +56,7 @@ function application(send) {
     </label>
     <small id="betaPrivacy100">Your free Academy account is permanent, even if you aren’t selected. Only Academy admins can review your application. Leave out contact and payment details. Applying does not reserve a spot.</small>
     <button type="submit" class="primary">Submit application</button>`;
+  form.append(button("Skip for now", "skip", () => window.page("home")));
   const reason = form.elements.reason;
   reason.oninput = () => reason.setCustomValidity("");
   form.onsubmit = event => {
@@ -112,8 +113,11 @@ function review(data, send) {
   return list;
 }
 
-// Requests are scoped to the current account view. Late responses cannot
-// restore another player's form or an admin's inbox after leaving that view.
+const canApply = data => data.state === "open" && data.remaining > 0 &&
+  data.eligible === true && data.status === null;
+let openingApplication = false;
+
+// Ignore late responses after a navigation, sign-out or account change.
 function panel(isAdmin) {
   const read = isAdmin ? "admin" : "mine";
   const root = node("section", "", "betaAccount100");
@@ -124,7 +128,7 @@ function panel(isAdmin) {
   const content = node("div");
   root.append(node("h3", isAdmin ? "Beta applications" : "Beta testing"), info, content);
   if (isAdmin) admin.querySelector("summary").after(root);
-  else admin.before(root);
+  else sync.prepend(root);
 
   let current, timer, snapshot = "", saving = false;
   const active = () => signedIn() && !sync.hidden && !el("account").classList.contains("hidden") &&
@@ -142,12 +146,12 @@ function panel(isAdmin) {
   }
   function render(data) {
     if (!isAdmin) {
-      const canApply = data.state === "open" && data.eligible === true && data.status === null;
-      if (!canApply && !Object.hasOwn(statuses, data.status)) return clear();
-      info.textContent = canApply ? "Apply for a tester spot" : statuses[data.status];
+      const available = canApply(data);
+      if (!available && !Object.hasOwn(statuses, data.status)) return clear();
+      info.textContent = available ? "Apply for a tester spot" : statuses[data.status];
       // Preserve a draft and keyboard focus when only the spot count changes.
-      if (canApply && content.querySelector("form")) content.firstElementChild.replaceWith(counter(data));
-      else if (canApply) content.replaceChildren(counter(data), application(load));
+      if (available && content.querySelector("form")) content.firstElementChild.replaceWith(counter(data));
+      else if (available) content.replaceChildren(counter(data), application(load));
       else content.replaceChildren(counter(data));
     } else {
       if (!Array.isArray(data.entries) || !Number.isInteger(data.pending)) throw Error();
@@ -156,8 +160,11 @@ function panel(isAdmin) {
     }
     root.hidden = false;
   }
-  async function load(op = read, payload = {}) {
-    if (!active()) return clear();
+  async function load(op = read, payload = {}, afterSetup = false) {
+    const relevant = afterSetup
+      ? () => signedIn() && !sync.hidden && !window.inMatch && !el("home").classList.contains("hidden")
+      : active;
+    if (!relevant()) return clear();
     const writing = op !== read;
     if (document.hidden || saving || (current && !writing)) return;
     current?.abort();
@@ -165,7 +172,7 @@ function panel(isAdmin) {
     clearTimeout(timer);
     const req = current = new AbortController();
     const owner = window.academyLocalProfile;
-    const valid = () => current === req && owner === window.academyLocalProfile && active();
+    const valid = () => current === req && owner === window.academyLocalProfile && relevant();
     const timeout = setTimeout(() => req.abort(), 10000);
     if (writing || isAdmin && root.hidden) {
       root.hidden = false;
@@ -188,8 +195,22 @@ function panel(isAdmin) {
           !Number.isInteger(data.accepted) || data.accepted < 0 || data.accepted > data.capacity ||
           data.remaining !== data.capacity - data.accepted || (data.state === "full") !== (data.remaining === 0)) throw Error();
       const next = JSON.stringify(data);
+      if (afterSetup) {
+        if (!canApply(data) || document.hidden) return clear();
+        // The account view can use the verified response already in hand.
+        openingApplication = true;
+        try { window.page("account"); }
+        finally { openingApplication = false; }
+        if (!active()) return clear();
+      }
       if (writing || next !== snapshot) render(data);
       snapshot = next;
+      if (afterSetup) {
+        const heading = root.querySelector("h3");
+        heading.tabIndex = -1;
+        heading.focus({preventScroll:true});
+        root.scrollIntoView({block:"nearest"});
+      }
     } catch {
       if (!valid()) return;
       recover = writing;
@@ -209,14 +230,29 @@ function panel(isAdmin) {
       }
     }
   }
-  return {clear, refresh:() => load()};
+  return {clear, refresh:() => load(), afterSetup:() => load("mine", {}, true)};
 }
 
 const memberPanel = panel(false), adminPanel = panel(true);
 function reset() { memberPanel.clear(); adminPanel.clear(); }
 function refresh() { memberPanel.refresh(); adminPanel.refresh(); }
 // The router dispatches visit just before toggling the section's hidden class.
-window.addEventListener("visit", ({detail}) => { reset(); if (detail === "account") queueMicrotask(refresh); });
+window.addEventListener("visit", ({detail}) => {
+  if (openingApplication && detail === "account") return;
+  reset();
+  if (detail === "account") queueMicrotask(refresh);
+});
+// Email and Google both finish first-time setup in this verified profile form.
+// No flag from the signup tab is necessary, even when the email opens elsewhere.
+const normalEntry = !location.hash && ["", "?join=1", "?account=1", "?go=home"].includes(location.search);
+let newProfile = null;
+el("profile81").addEventListener("submit", () => {
+  if (normalEntry && signedIn()) newProfile = window.academyLocalProfile;
+});
+window.addEventListener("academyReady", () => {
+  if (newProfile && newProfile === window.academyLocalProfile && !document.hidden)
+    memberPanel.afterSetup();
+}, {once:true});
 window.addEventListener("identityChanged", () => { reset(); refresh(); });
 window.addEventListener("pagehide", reset);
 window.addEventListener("pageshow", refresh);

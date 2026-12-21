@@ -80,14 +80,12 @@ module.exports = async function beta100(browser, baseURL, width) {
     await visible(loc("body[data-public-theme=light]"));
     await signup("open", reopen);
     await visible(count.filter({hasText:/\b1\b.*\b10\b/s}));
-    await visible(info.filter({hasText:/my account/i}));
-    await loc("#betaOptIn").check();
-    assert.match(await info.innerText(), /appl/i);
+    await visible(info.filter({hasText:/application opens automatically/i}));
+    assert.equal(await notice.locator("input, button, a").count(),0);
     await fits();
     state = "full";
     await page.evaluate(() => window.dispatchEvent(new Event("focus")));
     await hidden(notice);
-    assert.equal(await loc("#betaOptIn").isChecked(),false);
     await visible(loc("#registerPlayer"));
     await close();
 
@@ -99,7 +97,7 @@ module.exports = async function beta100(browser, baseURL, width) {
     await hidden(notice);
     await close();
     await signup("open", reopen);
-    await visible(info.filter({hasText:/my account/i}));
+    await visible(info.filter({hasText:/application opens automatically/i}));
     await close();
     await signup("offline", reopen);
     await hidden(notice);
@@ -109,4 +107,6 @@ module.exports = async function beta100(browser, baseURL, width) {
   } finally {
     await ctx.close();
   }
+  const member = require("./member98.cjs");
+  for(const state of ["open","full"])await member(browser,baseURL,width,state);
 };

@@ -1,7 +1,7 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "100";
+const cacheName = prefix + "101";
 const files = [
-  "beta-account100.css?v=100","beta-account100.js?v=100","beta-status100.js?v=100",
+  "beta-account100.css?v=100","beta-account100.js?v=101","beta-status100.js?v=101",
   ...["coach99","ghost99","puzzle-log99","queue99","race99"].flatMap(k=>[k+".js?v=99",k+".css?v=99"]),
   "previous97.js?v=99","puzzle-analysis97.js?v=97","puzzle-analysis97.css?v=97",
   "academy97.css?v=97","dna97.css?v=97","double97.css?v=99","second97.css?v=97",
@@ -16,7 +16,7 @@ const files = [
   "assets/royal-knights89.webp","assets/academy-display-bold89.woff2","assets/academy-display-italic89.woff2",
   "assets/academy-display-OFL.txt","assets/lucide-LICENSE.txt",
   "academy88.css?v=89","guess88.js?v=99","opponent88.js?v=99",
-  "landing86.css?v=100","locale90.js?v=100","assets/practice90.json","languages90.json?v=100","landing86.js?v=99",
+  "landing86.css?v=101","locale90.js?v=101","assets/practice90.json","languages90.json?v=101","landing86.js?v=99",
   "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png?v=92","assets/review86.png?v=92",
   "experience85.css?v=85","experience85.js?v=99","insights85.js?v=99",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=99","scout84.js?v=84","journal84.js?v=99",

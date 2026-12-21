@@ -262,9 +262,7 @@ body.locked81[data-public-theme=light] #access90,body.guestStudy90[data-ui=light
 #access90 .betaSpots {font-size:13px}
 #access90 #betaCount {margin-inline-start:3px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--letter)}
 #access90 .betaNotice svg {flex:none}
-#access90 #betaNext:not([hidden]) {display:flex;align-items:center;gap:9px;min-height:44px;margin:3px 0 -5px;color:var(--letter);cursor:pointer}
-#access90 #betaNext[hidden],#access90 .betaNotice[hidden] {display:none!important}
-#access90 #betaOptIn {margin:0;padding:0;flex:none;width:18px;height:18px;min-height:0;accent-color:var(--highlight)}
+#access90 .betaNotice[hidden] {display:none!important}
 #access90 #authTitle90 {font:700 23px/1.2 AcademySans,system-ui,sans-serif!important;margin:0;color:var(--letter)!important;letter-spacing:-.025em!important}
 #access90 #dismissAccount90 {margin-inline-start:auto;background:transparent!important;border:none!important;color:var(--tone)!important;font-size:19px;width:44px;min-height:44px;padding:0;box-shadow:none;flex:none}
 #access90 #dismissAccount90:focus-visible {outline:2px solid var(--highlight)}
