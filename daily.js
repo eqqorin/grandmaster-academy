@@ -375,9 +375,7 @@ function show() {
       ? "Rewrite the game"
       : card.priorDay != null
         ? "Can you still find it?"
-        : index === 2 || linkDay !== null
-          ? "What would you play?"
-          : card.skill;
+        : "What would you play?";
   note(
     game.history().length
       ? "Find the follow-up."
@@ -388,30 +386,6 @@ function show() {
           : "Find the best continuation for " +
             (black(card) ? "Black." : "White."),
   );
-  button(actions, "Hint", () => {
-    pauseClock();
-    attempt.help = true;
-    save();
-    const answer = card.line[game.history().length];
-    if (!answer) return;
-    from = answer.slice(0, 2);
-    draw();
-    note(
-      (patterns[card.theme]?.[1] || "Check your forcing moves first.") +
-        " Try the " +
-        names[type.indexOf(game.get(from).type)] +
-        " on " +
-        from +
-        ".",
-    );
-  });
-  button(actions, "Show line", () => {
-    pauseClock();
-    attempt.help = true;
-    attempt.reveal = true;
-    for (const m of card.line.slice(game.history().length)) game.move(m);
-    solve();
-  });
 }
 function draw() {
   board.replaceChildren();

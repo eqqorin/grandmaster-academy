@@ -1,11 +1,11 @@
-import { guestDaily } from "./puzzle/guest90.js";
+import { guestDaily } from "./puzzle/guest90.js?v=93";
 import {historyRow,showMyFlag} from "./history80.js?v=90";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=85";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=90";
 import { quickStart, request, prepareSearch } from "./online.js?v=90";
 import { formatClock, pool } from "./clocks.js?v=85";
-import { homePuzzle, nextLesson } from "./academy.js?v=88";
+import { homePuzzle, nextLesson } from "./academy.js?v=93";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
@@ -325,7 +325,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=90");
+      const {show} = await import("./games78.js?v=93");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

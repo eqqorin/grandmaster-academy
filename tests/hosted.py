@@ -42,7 +42,7 @@ with sync_playwright() as p:
     assert a.evaluate("typeof page==='undefined'")
     assert not a.locator('main>section:visible:not(#account),#signupLevel,#streams,[data-page=streams]').count()
     assert not a.locator("#showmatch,#teamBoss,#championship,#banner68,#year,#sprint,[data-page=ghost],[data-page=variants],[data-page=rescueGame],[data-page=vision],[data-page=creator],[data-page=road],[data-page=course],[data-page=chessDNA],[data-page=retryGames]").count()
-    assert a.locator('footer').text_content().find('v92')>=0
+    assert a.locator('footer').text_content().find('v93')>=0
  for w in (320,390,768,1366):
     a.set_viewport_size(dict(width=w,height=844))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),w

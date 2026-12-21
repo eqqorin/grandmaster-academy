@@ -77,6 +77,7 @@
   const moves90=[["e2e4","1. e4"],["e7e5","1… e5"],["d1h5","2. Qh5"],["b8c6","2… Nc6"],["f1c4","3. Bc4"],["g8f6","3… Nf6"],["h5f7","4. Qxf7#"]];
   const film=el("filmBoard90"),motion=el("motion90"),line=root.querySelector(".line90");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const renderTable=window.academyReplayTable?.(film,el("view93"),reduced);
   let step=0,paused=reduced.matches,visible=true,timer;
   moves90.forEach(()=>line.append(node("i")));
   const at=s=>film.querySelector('[data-at="'+s+'"]');
@@ -101,17 +102,17 @@
     from.classList.add("last86");to.classList.add("last86");
     to.querySelector("svg")?.remove();
     to.prepend(piece);
-    if(!jump&&!reduced.matches&&piece.animate){
+    if(!jump&&!reduced.matches&&piece.animate&&!film.parentElement.classList.contains("depth93")){
       const x=from.offsetLeft-to.offsetLeft,y=from.offsetTop-to.offsetTop;
       piece.animate([{transform:'translate('+x+'px,'+y+'px)',zIndex:3},{transform:'translate(0,0)',zIndex:3}],{duration:340,easing:'cubic-bezier(.24,.62,.21,1)'});
     }
-    if(!jump){describe();schedule();}
+    if(!jump){describe();renderTable?.(uci);schedule();}
   }
   function start(count){
     step=0;
     fill(film,"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","",false);
     for(let i=0;i<count;i++)tick(true);
-    describe();schedule();
+    describe();renderTable?.();schedule();
   }
   motion.onclick=()=>{
     paused=!paused;

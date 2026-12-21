@@ -141,10 +141,6 @@ function captures(root) {
   let history=[],pos,from="",won=false;
   const message=add(ui.right,"p");
   message.setAttribute("role","status");
-  const hint=button(bar,"Hint",()=>{
-    const line=solution(pos);
-    message.textContent=line?"Try "+line[0].join(" → "):"No solution from here. Undo a capture.";
-  });
   const reset=()=>{history=[];pos=makeDrill(Number(pick.value));won=false;draw();};
   const undo=button(bar,"Undo",()=>{if(history.length){pos=history.pop();draw();}});
   button(bar,"New puzzle",reset,true);
@@ -153,7 +149,6 @@ function captures(root) {
     from="";
     const count=Object.keys(pos).length;
     ui.turn.textContent=count===1?"Solved!":count+" pieces left";
-    hint.disabled=count===1;
     undo.disabled=!history.length;
     message.textContent="";
     if(count===1&&!won){record("captures");won=true;}

@@ -1,5 +1,5 @@
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
-import {guide84,startPlan84} from "./academy.js?v=88";
+import {guide84,startPlan84} from "./academy.js?v=93";
 import {puzzles} from "./library-data.js?v=76";
 import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=85";
 

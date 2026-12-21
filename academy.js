@@ -510,7 +510,7 @@ window.resumeLesson85=(bookmark)=>{
   step=bookmark.ply;
   assisted=bookmark.assisted;
   if(assisted)speed.invalidate();
-  if(step)el("outcome").textContent="Resumed · "+(item[7]?.[step/2-1]||"Find the continuation.");
+  if(step)el("outcome").textContent="Resumed · "+(chapter>=0 && !exam.length && item[7]?.[step/2-1] || "Find the continuation.");
   bookmark85();draw();
 };
 function unit(i) {
@@ -602,14 +602,17 @@ function restart(challenge = null) {
         item[3] +
         " · Training estimate " +
         state.rating;
+  const guided = chapter >= 0 && !exam.length;
+  el("tip").hidden = !guided;
+  el("spar").hidden = !guided;
   el("topic").textContent = exam.length
-    ? battle?.onPass ? title(item[4]) : "Practical exam · " + exam.length + " remaining"
+    ? battle?.onPass ? "Challenge" : "Practical exam · " + exam.length + " remaining"
     : chapter >= 0
       ? item[4]
-      : title(item[4]);
+      : "Puzzle lab";
   el("idea").textContent = exam.length
     ? "Calculate the best line. Solve without hints or errors to pass."
-    : item[5] || tips[item[4]];
+    : guided ? item[5] || tips[item[4]] : "Find the best continuation.";
   el("outcome").textContent = "";
   el("another").hidden=chapter>=0||exam.length>0;
   el("lessonIndex83").hidden=chapter<0&&!exam.length;
@@ -710,7 +713,7 @@ function submit(m) {
     speed.invalidate();
     persist();
     el("outcome").textContent =
-      "That move is legal. Try a different line, or use Hint for the next move.";
+      "That move is legal. Try a different line.";
     draw();
     return;
   }
@@ -720,7 +723,7 @@ function submit(m) {
     let reply = game.move(item[2][step++]);
     bookmark85();
     el("outcome").textContent =
-      "Opponent played " + reply.san + ". " + (item[7]?.[step/2-1]||"Find the continuation.");
+      "Opponent played " + reply.san + ". " + (chapter>=0 && !exam.length && item[7]?.[step/2-1] || "Find the continuation.");
   } else {
     finished = true;
     bookmark85(true);
@@ -774,7 +777,11 @@ function submit(m) {
         fact +=
           " Approximate material gain over this sequence: " + balance + ".";
     }
-    if (exam.length) el("idea").textContent = tips[item[4]];
+    el("spar").hidden = false;
+    if (chapter<0) {
+      el("idea").textContent = tips[item[4]] || "";
+      if (!exam.length) el("topic").textContent = title(item[4]);
+    }
     if(chapter>=0){
       if(item[6])el("idea").textContent=item[6];
       el("continue").textContent=followingLesson()===undefined?"Back to lessons":"Next lesson";
@@ -782,10 +789,9 @@ function submit(m) {
     persist();
     el("outcome").textContent =
       (assisted
-        ? "Solved with help. Retry unaided for mastery."
+        ? chapter>=0 ? "Solved with help. Retry unaided for mastery." : "Solved on retry. "
         : (fast ? "Clean solve. +5 speed XP! " : "Clean solve. ") + xp() + " XP total. ") +
       (game.isCheckmate() ? "Checkmate. " : "") +
-      (chapter>=0?"":el("idea").textContent) +
       fact;
     el("continue").hidden = false;
   }
@@ -815,7 +821,7 @@ el("continue").onclick = () => {
   else page("paths");
 };
 el("tip").onclick = () => {
-  if (game && !finished) {
+  if (chapter >= 0 && !exam.length && game && !finished) {
     assisted = true;
     bookmark85();
     speed.invalidate();
@@ -824,7 +830,7 @@ el("tip").onclick = () => {
   }
 };
 el("spar").onclick = () => {
-  if (item) window.practiceFen(item[1]);
+  if (item && (finished || chapter>=0 && !exam.length)) window.practiceFen(item[1]);
 };
 el("rotate").onclick = () => {
   if (game) {

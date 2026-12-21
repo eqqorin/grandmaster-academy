@@ -91,6 +91,7 @@
     span.style.position="";span.style.inset="";span.style.width="";span.style.height="";span.style.pointerEvents="";
     if(cfg.piece==="royalStaunton"){if(span.dataset.vector!=="royal"+ix){span.dataset.vector="royal"+ix;span.style.filter="none";span.replaceChildren(royalPiece(ix));}return;}
     if (
+      cfg.piece === "sculpt93" ||
       cfg.piece === "etched" ||
       cfg.piece === "vector" ||
       cfg.piece === "heritage" ||
@@ -129,7 +130,11 @@
     document.querySelectorAll(".board .sq").forEach(paint);
   }
   window.academyPaintBoard = () => document.querySelectorAll("#variants .board .sq").forEach(paint);
+  // The normal vector set remains visible until the whole atlas has decoded.
+  const sculpt = new Image();
+  sculpt.onload=()=>document.body.classList.add("sculptReady93");
   function apply(save = true) {
+    if(cfg.piece==="sculpt93" && !sculpt.src)sculpt.src="assets/sculpt93.webp";
     const colors = board.apply(cfg);
     let pal =
       cfg.palette === "gold"

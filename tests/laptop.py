@@ -62,7 +62,7 @@ with sync_playwright() as p:
         assert sent()==[],sent()
         expect(a.locator('#liveBoard [data-lifted],#liveBoard [data-drop]')).to_have_count(0)
         assert a.evaluate('!liveBoard.hasAttribute("data-dragging")')
-    for width,height,style in [(1366,768,'vector'),(1280,720,'royal3d'),(1536,864,'royalStaunton'),(1440,900,'vector2'),(1920,1080,'classic'),(1366,768,'letters'),(1280,800,'etched')]:
+    for width,height,style in [(1366,768,'vector'),(1280,720,'royal3d'),(1536,864,'royalStaunton'),(1440,900,'vector2'),(1920,1080,'classic'),(1366,768,'letters'),(1280,800,'etched'),(1440,900,'sculpt93')]:
         a.set_viewport_size(dict(width=width,height=height))
         setup(style=style)
         x,y=center('e2');dx,dy=center('e4')
@@ -79,7 +79,7 @@ with sync_playwright() as p:
         expect(square('e4')).to_have_attribute('data-piece-signature','wp')
         submitted('e2e4')
         timing.append(round(a.evaluate('test.delay'),2))
-    print("PASS mouse-down highlights, dragged piece follows cursor, 7 piece styles and one submission per drop",timing,flush=True)
+    print("PASS mouse-down highlights, dragged piece follows cursor, 8 piece styles and one submission per drop",timing,flush=True)
     setup()
     for method in ['offboard','illegal','escape','blur','cancel','capture','friendly']:
         a.mouse.move(*center('d2'));a.mouse.down();a.mouse.move(*center('d4'))
