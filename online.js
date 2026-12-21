@@ -749,7 +749,7 @@ function pgn() {
   return board.pgn();
 }
 function review() {
-  window.academyReview(pgn(), game.side);
+  window.academyReview(pgn(), game.side, game.rated === false ? game.id : undefined);
 }
 function download() {
   const a = document.createElement("a");

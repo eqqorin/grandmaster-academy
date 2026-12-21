@@ -284,7 +284,7 @@ window.addEventListener("visit",({detail})=>{
     }).catch(()=>{el("rushStatus").textContent="Puzzle Rush unavailable. Reconnect and reopen this page.";});
   }
   if(detail==="home")home();
-  if(detail==="journal84")import("./journal84.js?v=99").then(m=>m.show()).catch(()=>{
+  if(detail==="journal84")import("./journal84.js?v=104").then(m=>m.show()).catch(()=>{
     el("journalStatus84").textContent="Game history unavailable. Reconnect and try again.";
   });
 });

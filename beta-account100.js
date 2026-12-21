@@ -1,5 +1,6 @@
 import { access, signedIn } from "./account.js?v=99";
 import { project, publishable } from "./config.js?v=warm1";
+import { terms104, member104, admin104 } from "./playtest104.js?v=104";
 
 const el = id => document.getElementById(id);
 const admin = el("adminPanel"), sync = el("sync");
@@ -35,7 +36,7 @@ function counter(data) {
   return box;
 }
 
-function application(send) {
+function application(send, paidTest) {
   const form = node("form");
   form.id = "betaApply100";
   form.autocomplete = "off";
@@ -57,6 +58,7 @@ function application(send) {
     <small id="betaPrivacy100">Your free Academy account is permanent, even if you aren’t selected. Only Academy admins can review your application. Leave out contact and payment details. Applying does not reserve a spot.</small>
     <button type="submit" class="primary">Submit application</button>`;
   form.append(button("Skip for now", "skip", () => window.page("home")));
+  if (paidTest) terms104(form);
   const reason = form.elements.reason;
   reason.oninput = () => reason.setCustomValidity("");
   form.onsubmit = event => {
@@ -103,11 +105,13 @@ function review(data, send) {
         actions.append(button(label, op, () => {
           const last = op === "accept" && data.remaining === 1;
           if (window.confirm(label + " " + name + "?" +
+            (op === "accept" && data.paidTest ? " Reserve $5 for completing this playtest." : "") +
             (last ? " This fills the last spot and closes applications." : ""))) send(op, {id:entry.id});
         }, op === "accept"));
       }
       row.append(actions);
     }
+    if (entry.status === "accepted" && data.paidTest) admin104(row,entry,send);
     list.append(row);
   }
   return list;
@@ -131,7 +135,8 @@ function panel(isAdmin) {
 
   let current, timer, snapshot = "", saving = false;
   let setupOwner = null, retryDelay = 3000, unconfirmed = false;
-  const retry = button("Try again", read, () => load());
+  let reconcile = null;
+  const retry = button("Try again", isAdmin ? "retryAdmin" : read, () => load());
   retry.hidden = true;
   root.append(retry);
   const active = () => signedIn() && !sync.hidden && !el("account").classList.contains("hidden") &&
@@ -144,6 +149,7 @@ function panel(isAdmin) {
     setupOwner = null;
     retryDelay = 3000;
     unconfirmed = false;
+    reconcile = null;
     retry.hidden = true;
     snapshot = "";
     root.hidden = true;
@@ -160,12 +166,33 @@ function panel(isAdmin) {
       if (available && unconfirmed) info.textContent = "Your application wasn't submitted. Please try submitting again.";
       unconfirmed = false;
       // Preserve the form, draft and focus across availability refreshes.
-      if (!available) content.replaceChildren();
-      else if (!content.querySelector("form")) content.replaceChildren(application(load));
+      if (data.status === "accepted" && data.paidTest) {
+        member104(content,data.test,load);
+        if (data.test?.stage === "paid") window.dispatchEvent(new Event("titleEarned104"));
+      } else if (!available) content.replaceChildren();
+      else if (!content.querySelector("#betaApply100")) content.replaceChildren(application(load,data.paidTest));
+      else if (data.paidTest) terms104(content.querySelector("#betaApply100"));
     } else {
       if (!Array.isArray(data.entries) || !Number.isInteger(data.pending)) throw Error();
       info.textContent = "";
+      if (data.paidTest) {
+        const paid = data.paidCount ?? data.entries.filter(e => e.test?.stage === "paid").length;
+        info.textContent = "$" + data.accepted*5 + " reserved or paid · $" + paid*5 +
+          " recorded paid · $" + data.remaining*5 + " available before fees";
+      }
       content.replaceChildren(counter(data), review(data, load));
+    }
+    if (reconcile) {
+      const entry = isAdmin && data.entries.find(entry => entry.id === reconcile.id);
+      if (reconcile.op === "feedback" && data.test?.stage === "active")
+        info.textContent = "Feedback wasn’t saved. Check your answers and try again.";
+      if (reconcile.op === "record_paid" && entry?.test?.stage === "sending")
+        info.textContent = "Receipt not recorded. Check the transaction ID in PayPal. Do not send another payment.";
+      if (reconcile.op === "begin_payout" && entry?.test?.stage === "ready")
+        info.textContent = "Payout unavailable. Check the verified email before proceeding.";
+      if (reconcile.op === "approve_reward" && entry?.test?.stage === "review")
+        info.textContent = "Reward approval was not saved. Review the entry and try again.";
+      reconcile = null;
     }
     root.hidden = false;
   }
@@ -233,7 +260,10 @@ function panel(isAdmin) {
       snapshot = "";
       // Keep drafts in this account's DOM. Recheck status after a failed write.
       if (isAdmin) content.replaceChildren();
+      // Show a way back into the playtest even if the first account read fails.
+      if (!isAdmin) root.hidden = false;
       if (op === "apply") unconfirmed = true;
+      if (writing) reconcile = {op,id:payload.id};
       info.textContent = writing ? "Couldn’t confirm the change. Checking the latest status…" : "Beta status unavailable.";
       retry.hidden = writing || root.hidden;
     } finally {
@@ -262,6 +292,23 @@ function panel(isAdmin) {
 }
 
 const memberPanel = panel(false), adminPanel = panel(true);
+// Send only the match ID. The server checks participation, time and result.
+// A failed receipt must never interfere with the free game review.
+window.addEventListener("playtestReview104", async ({detail}) => {
+  if (!signedIn() || !detail?.id) return;
+  const owner = window.academyLocalProfile;
+  try {
+    const token = await access();
+    if (!token || owner !== window.academyLocalProfile) return;
+    const res = await fetch(project + "/rest/v1/rpc/academy_beta100", {
+      method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),
+      headers:{apikey:publishable, Authorization:"Bearer "+token,"Content-Type":"application/json"},
+      body:JSON.stringify({op:"review",payload:{id:detail.id}})
+    });
+    if (res.ok && owner === window.academyLocalProfile && !el("account").classList.contains("hidden"))
+      memberPanel.refresh();
+  } catch { /* Reopening a review is safe and idempotent. */ }
+});
 function reset() { memberPanel.clear(); adminPanel.clear(); }
 function refresh() { memberPanel.refresh(); adminPanel.refresh(); }
 // The router dispatches visit just before toggling the section's hidden class.

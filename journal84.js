@@ -95,7 +95,7 @@ async function review(g,button,second=false){
     chess.header("White",g.side==="w"?me:them,"Black",g.side==="b"?me:them,"Result",g.result,"Event","Academy",
       "TimeControl",g.seconds>=86400?"1/"+g.seconds:g.seconds+"+"+g.inc);
     if(second)window.openSecond97(chess.pgn(),g.side);
-    else window.academyReview(chess.pgn(),g.side);
+    else window.academyReview(chess.pgn(),g.side,g.rated===false ? g.id : undefined);
   }catch{el("journalStatus84").textContent="Couldn’t replay this game.";}
   finally{button.disabled=false;}
 }

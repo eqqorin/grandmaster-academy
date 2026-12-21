@@ -50,11 +50,14 @@ begin
   raise exception 'Unexpected permission to perform %',op;
 end $$;
 
+\ir playtest104.sql
+
 \if :{?race}
 -- Separate CI connections must be able to see two candidates for the final spot.
 update academy_beta.cohort set opened_at=now(),active=true,accepted=9;
 insert into academy_beta.applications(applicant,device,level,reason)
   select md5('player'||i)::uuid,'Windows','Advanced','Try the beta test' from generate_series(2,3) i;
+insert into academy_beta.rewards(application_id) select id from academy_beta.applications;
 commit;
 \quit
 \endif
