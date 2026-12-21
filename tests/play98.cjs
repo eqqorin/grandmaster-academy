@@ -186,7 +186,7 @@ module.exports = async function(browser,baseURL,width) {
     await move("#studyBoard","e4d5");
     assert.match(await text("#outcome"),/Clean solve/);
     await find("#lessonIndex83").click();
-    assert.match(await resume.innerText(),/Continue learning.*Develop with purpose/s);
+    assert.match(await resume.innerText(),/Continue learning.*Develop with purpose/is);
     await go("paths","#syllabus article button");
     assert.match(await resume.innerText(),/Develop with purpose/);
     await resume.click();

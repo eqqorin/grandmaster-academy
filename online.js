@@ -1028,6 +1028,9 @@ function noteInput(){
 for(const name of ["pointerdown","pointermove","keydown","scroll","touchstart"])
  document.addEventListener(name,noteInput,{passive:true});
 async function royalCounts(){
+ const member=signedIn();
+ el("liveCounts98").hidden=!member;
+ if(!member){el("communityCounts").hidden=true;return;}
  if(checking||!navigator.onLine)return;
  const away=document.hidden||Date.now()-lastInput>=120000;
  if(document.hidden&&wasAway)return;

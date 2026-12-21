@@ -183,6 +183,8 @@ module.exports = async function navigation98(browser, baseURL, width) {
       const color=selector=>loc(selector+" .dark").first().evaluate(s=>getComputedStyle(s).backgroundColor);
       const previous=await color("#appearancePreview");
       await loc("#themeChoice").selectOption("ocean");
+      // Wait for the selected theme's final color, including CSS transitions.
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector("#appearancePreview .dark")).backgroundColor==="rgb(84, 122, 153)");
       const ocean=await color("#appearancePreview");
       assert.notEqual(ocean,previous);
       await primary("lab","#another","#studyBoard");

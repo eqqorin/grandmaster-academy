@@ -58,10 +58,10 @@ export class PuzzleFlow {
       this.entries.set(id, entry);
       this.rows.push(row);
     });
-    if (restore) {
-      for (const row of rows) {
-        if (this.won(row[0]) || this.missed(row[0])) this.mark(row);
-      }
+    // The device queue can predate a cloud restore. Merge remote activity
+    // into the first cycle without erasing skips or replaying an old cycle.
+    for (const row of rows) {
+      if (this.won(row[0]) || this.missed(row[0])) this.mark(row, false, true);
     }
   }
   won(id) {
@@ -176,17 +176,18 @@ export class PuzzleFlow {
     if (review) { this.reviewed.clear(); return; }
     for (const [key,group] of Object.entries(this.snapshot.groups)) {
       if (!this.catalog.length && !this.loaded.has(key)) continue;
+      (group.cycled ||= {})[theme || "mixed"] = true;
       if (theme) delete group.byTopic[theme];
       else group.seen = "";
     }
   }
-  mark(row, review = false) {
+  mark(row, review = false, seed = false) {
     const entry = this.entries.get(row[0]);
     if (!entry) return;
     if (review) this.reviewed.add(row[0]);
     const q = this.snapshot.groups[entry.key], theme = entry.row[4];
-    q.seen = put(q.seen, entry.index, true);
-    q.byTopic[theme] = put(q.byTopic[theme], entry.index, true);
-    this.recent = [...this.recent.slice(-3), theme];
+    if (!seed || !q.cycled?.mixed) q.seen = put(q.seen, entry.index, true);
+    if (!seed || !q.cycled?.[theme]) q.byTopic[theme] = put(q.byTopic[theme], entry.index, true);
+    if (!seed) this.recent = [...this.recent.slice(-3), theme];
   }
 }

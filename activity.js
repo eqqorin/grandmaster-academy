@@ -58,7 +58,8 @@ export function setupActivity({
     dot.textContent = unread.size > 9 ? "9+" : String(unread.size);
     const state=!current ? "unknown" : current.queues.length ? "queue" :
       current.availability || (current.people.some(p=>!p.away)?"active":current.people.length?"away":"empty");
-    const label=({unknown:"Checking player activity",queue:"Players are queuing",active:"Players online",away:"Players away",empty:"No other players online"})[state];
+    const label=!signedIn() ? "Sign in to see player alerts" :
+      ({unknown:"Checking player activity",queue:"Players are queuing",active:"Players online",away:"Players away",empty:"No other players online"})[state];
     bell.dataset.presence=state;
     bell.title=label;
     bell.setAttribute("aria-label","Player alerts · "+label+(unread.size?" · "+unread.size+" new":""));
@@ -289,15 +290,12 @@ export function setupActivity({
   }
   function schedule() {
     clearTimeout(timer);
-    if (document.hidden || window.inMatch) return;
+    if (!signedIn() || document.hidden || window.inMatch) return;
     timer = setTimeout(refresh, panel.open ? 12000 : window.academyEco ? 90000 : 30000);
   }
   async function refresh() {
     if (document.hidden || window.inMatch || scope.disabled || !navigator.onLine) return;
-    if (!signedIn() && !panel.open && !notifyQueue.checked) {
-      schedule();
-      return;
-    }
+    if (!signedIn()) return;
     if (running) {
       followup = true;
       return;
@@ -359,6 +357,7 @@ export function setupActivity({
   }
   function open(settings = false) {
     if (window.inMatch) return;
+    if (!signedIn()) return page("account");
     read();
     prefs.open = settings;
     panel.showModal();

@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
     res.end(body);
   });
 });
-async function check(browser,width,baseURL) {
+async function check(browser,baseURL,width) {
   const ctx=await browser.newContext({viewport:{width,height:width<600?844:900},reducedMotion:"reduce",locale:"en-US"});
   const page=await ctx.newPage();
   page.setDefaultTimeout(8500);
@@ -48,6 +48,11 @@ async function check(browser,width,baseURL) {
   try {
     await go("?go=home");
     await expect("#home");
+    await page.getByRole("button",{name:/Sign in to see player alerts/}).click();
+    await expect("#access90[open] #passwordLogin");
+    await find("#dismissAccount90").click();
+    assert.equal(await find("#activityPanel").isVisible(),false);
+    assert.equal(await find("#royalCountStatus").isVisible(),false);
     await find(width<721?".royal-bottom [data-destination=lab]":".rail77 [data-route=lab]").click();
     await expect("#lab #studyBoard button");
     await page.waitForFunction(()=>document.querySelector("#mastery97").textContent.replace(/\D/g,"").endsWith("104213"));
