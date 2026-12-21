@@ -286,9 +286,16 @@ function page(p) {
   if (p === "library") { dashboard(); library(); }
   if (p === "review") reviews();
 }
+// Only direct navigation resets a lesson or an exam to regular puzzles.
+// In-session activity uses page("lab") with its own board already prepared.
+function openDestination97(id) {
+  if (id === "lab" && !window.inMatch && window.openPuzzleLab97)
+    return window.openPuzzleLab97();
+  page(id);
+}
 document
   .querySelectorAll("nav button")
-  .forEach((e) => (e.onclick = () => page(e.dataset.page)));
+  .forEach((e) => (e.onclick = () => openDestination97(e.dataset.page)));
 function dashboard() {
   let records = Object.values(saved),
     passed = records.filter((r) => r.level > 0).length,
@@ -527,6 +534,6 @@ render();
 document.addEventListener("click", (e) => {
   const button = e.target.closest("button[data-go],button[data-lesson]");
   if (!button) return;
-  if (button.dataset.go) page(button.dataset.go);
+  if (button.dataset.go) openDestination97(button.dataset.go);
   else openLesson(Number(button.dataset.lesson), button.dataset.exam === "yes");
 });

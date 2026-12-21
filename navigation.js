@@ -2,9 +2,9 @@
   const nav = document.getElementById("nav");
   const groups = [
     ["Play", ["online","arena"]],
-    ["Puzzles", ["tactics","dailyThree","guessElo","rush","lab","captures"]],
-    ["Learn", ["coach","paths","study"]],
-    ["Games & review", ["watch","gameReview","analysisBoard","review"]],
+    ["Puzzles", ["lab","double97","rush","dailyThree","guessElo","captures","tactics"]],
+    ["Learn", ["coach","paths","study","creator"]],
+    ["Games & review", ["journal84","watch","gameReview","analysisBoard","review"]],
     ["Community", ["players","circle"]],
     ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
     ["Openings", ["library","train"]],
@@ -343,12 +343,12 @@
   rail.setAttribute("aria-label", "Main");
   const routes = [
     ["Play", "play", "online"],
-    ["Puzzles", "puzzle", "tactics"],
+    ["Puzzles", "puzzle", "lab"],
     ["Learn", "learn", "paths"],
     ["Live Games", "watch", "watch"],
   ];
   for (const [label, icon, id] of routes) {
-    const btn = railButton(label, icon, () => page(id));
+    const btn = railButton(label, icon, () => openDestination97(id));
     btn.dataset.route = id;
     rail.append(btn);
   }
@@ -382,9 +382,9 @@
   placeBell();
   function markRoute(id) {
     const route = ({
-      variants:"online",vision:"paths",captures:"tactics",guessElo:"tactics",
+      variants:"online",vision:"paths",captures:"lab",guessElo:"lab",double97:"lab",
       arena:"online",
-      lab:"tactics", rush:"tactics", coach:"paths", library:"paths",
+      tactics:"lab", dailyThree:"lab", rush:"lab", coach:"paths", library:"paths", creator:"paths",
       course:"paths", study:"paths", circle:"players", career:"players",
     })[id] || id;
     for (const b of rail.querySelectorAll("[data-route]")) {
@@ -399,7 +399,7 @@
   const destinations = [
     ["home", "Home", "home"],
     ["online", "Play", "play"],
-    ["tactics", "Puzzles", "puzzle"],
+    ["lab", "Puzzles", "puzzle"],
     ["paths", "Learn", "learn"],
     ["more", "More", "menu"],
   ];
@@ -425,9 +425,8 @@
   document.body.append(bottom);
   const sync = () => {
     for (const b of bottom.querySelectorAll("button")) {
-      const active =
-        (nav.querySelector(".active")?.dataset.page === "guessElo" ? "tactics" :
-          nav.querySelector(".active")?.dataset.page) === b.dataset.destination;
+      const page = nav.querySelector(".active")?.dataset.page;
+      const active = (["guessElo","double97","tactics","dailyThree","rush","captures"].includes(page) ? "lab" : page) === b.dataset.destination;
       b.classList.toggle("active", active);
       if (active) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");

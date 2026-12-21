@@ -1,0 +1,24 @@
+name: Academy training and navigation
+on:
+  push:
+    branches: [codex/academy-v97]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify chess logic and progress
+        run: node --test tests/*97*.mjs
+      - name: Test desktop and phone navigation with Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/academy" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/academy/node_modules" node tests/site97.cjs

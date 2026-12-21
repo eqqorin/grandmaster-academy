@@ -9,8 +9,12 @@
   const member=window.academyLocalProfile && window.academyLocalProfile!=="guest";
   const destination=params.get("go");
   const studyPages=new Set(["home","arena","library","train","review","paths","tactics","dailyThree","rush","lab","captures","coach","watch","players","study","guessElo","analysisBoard","gameReview","explorer","chessClock","editor","scanner","endings","importGame","progress","activity66","settings","support","journal84"]);
-  const guest=!member&&!location.hash&&params.size===1&&
-    (studyPages.has(destination)||/^opening-\d{1,2}-[wb]$/.test(destination||"")||params.has("puzzle")||params.has("pick"));
+  for(const name of ["starter97","double97","creator"])studyPages.add(name);
+  const paired97=destination==="double97" && params.size===2 && /^(?:[1-9]|1[0-9]|2[0-4])$/.test(params.get("pair")||"");
+  const invite97=location.search==="?go=second97" && /^#sc97=[A-Za-z0-9_.~-]+$/.test(location.hash);
+  const guest=!member&&(invite97||(!location.hash&&(paired97||(params.size===1&&
+    (studyPages.has(destination)||/^opening-\d{1,2}-[wb]$/.test(destination||"")||params.has("puzzle")||params.has("pick")||
+      /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(params.get("lesson")||""))))));
   const join=params.get("join")==="1"&&params.size===1&&!location.hash;
   const publicHome=!member && (join||!reserved.some(k=>params.has(k)||fragment.has(k)));
   if(!publicHome){
@@ -20,8 +24,8 @@
       // drill and signed-in callback URLs intact during startup.
       window.addEventListener("academyReady",()=>{
         window.addEventListener("visit",({detail})=>{
-          if(studyPages.has(detail)&&detail!=="train")
-            history.replaceState(null,"","?go="+detail);
+          if(studyPages.has(detail)&&detail!=="train" && !(detail==="double97"&&location.search.includes("go=double97&pair=")))
+            history.replaceState(null,"","?go="+(detail==="tactics"?"starter97":detail));
         });
       },{once:true});
       document.documentElement.lang="en";

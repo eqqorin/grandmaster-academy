@@ -1,15 +1,16 @@
 import { guestDaily } from "./puzzle/guest90.js?v=93";
-import {historyRow,showMyFlag} from "./history80.js?v=94";
+import {historyRow,showMyFlag} from "./history80.js?v=97";
+import {isMatch,savePractice} from "./match-history97.js?v=97";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=94";
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=94";
-import { quickStart, request, prepareSearch } from "./online.js?v=96";
+import { signedIn } from "./account.js?v=97";
+import { quickStart, request, prepareSearch } from "./online.js?v=97";
 import { formatClock, pool } from "./clocks.js?v=94";
-import { homePuzzle, nextLesson } from "./academy.js?v=94";
+import { homePuzzle, nextLesson } from "./academy.js?v=97";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
-import { flag,rpc } from "./gallery.js?v=94";
+import { flag,rpc } from "./gallery.js?v=97";
 
 import {setupLounge} from "./lounge96.js?v=96";
 
@@ -188,13 +189,18 @@ puzzles().then(training).catch(() => {
 
 // Keep server games in this tab only. Fetch moves only for the newest board
 // or when opening a row. Never feed a current match to the analysis worker.
-const practiceKey = "gm-practice78:" + window.academyLocalProfile;
-let practice = local(practiceKey);
-if (!Array.isArray(practice)) practice = [];
-practice=practice.filter(item=>{
-  if (!item || typeof item.pgn!=="string" || !Number.isFinite(item.stamp)) return false;
-  try { new Chess(item.fen);return true; } catch {return false;}
-}).slice(0,20);
+el("import78").onclick = () => {
+  if (window.inMatch) return;
+  const archive = el("practice97");
+  archive.open = true;
+  page("journal84");
+  requestAnimationFrame(() => {
+    if (!el("journal84").classList.contains("hidden")) {
+      archive.querySelector("summary").focus({preventScroll:true});
+      archive.scrollIntoView({block:"start"});
+    }
+  });
+};
 let online = [], generation = 0, refreshed = 0, gameCache = new Map();
 let classic;
 function classicGame() {
@@ -233,13 +239,14 @@ let expanded = false, ownFlag;
 function renderArchive() {
   const list = el("recent78");
   list.replaceChildren();
-  const items = [...online,...practice].sort((a,b)=>new Date(b.stamp)-new Date(a.stamp));
+  const items = online;
   const latest = items[0];
   if (!latest) {
-    list.textContent = "Import a game to turn missed moves into personal practice.";
+    list.textContent = signedIn() ? "Your completed casual and rated matches will appear here." :
+      "Sign in to see your casual and rated matches.";
   }
   for (const row of items.slice(0,expanded?items.length:5)) {
-    const game = row.id ? gameCache.get(row.id) : row;
+    const game = gameCache.get(row.id);
     const group = historyRow(row,player,game), btn=group.querySelector(".historyOpen88");
     btn.onclick = async () => {
       btn.disabled = true;
@@ -259,13 +266,9 @@ function renderArchive() {
   }
   if(player && ownFlag) showMyFlag(list,player,ownFlag);
   if (latest?.id && gameCache.has(latest.id)) preview(gameCache.get(latest.id));
-  else if (latest && !latest.id) preview(latest);
   else preview(classicGame());
 }
-window.addEventListener("practiceFinished", ({detail}) => {
-  practice = [detail,...practice].slice(0,20);
-  try { localStorage.setItem(practiceKey,JSON.stringify(practice)); } catch {}
-});
+window.addEventListener("practiceFinished", ({detail}) => savePractice(detail));
 function identity(name) {
   player = name || "";
   ownFlag = undefined;
@@ -283,7 +286,7 @@ async function reloadHome(force=false) {
   if (!force && Date.now()-refreshed < 30000) return;
   refreshed=Date.now();
   if(!signedIn()){
-    el("historyNote78").textContent="Guest practice is saved on this device.";
+    el("historyNote78").textContent="";
     return;
   }
   const rev = ++generation;
@@ -310,11 +313,11 @@ async function reloadHome(force=false) {
       });
     }
     setClock(clock);
-    online = (data.history || []).slice(0,20);
+    online = (data.history || []).filter(isMatch).slice(0,20);
     el("historyNote78").textContent = "";
     renderArchive();
     const latest = online[0];
-    if (latest && (!practice.length || new Date(latest.stamp).getTime() >= practice[0].stamp)) {
+    if (latest) {
       try { await readGame(latest.id); } catch { return; }
       if (rev===generation && homeVisible()) renderArchive();
     }
@@ -336,7 +339,8 @@ window.addEventListener("identityChanged",()=>{
   ++generation;
   gameCache.clear();
   identity();
-  online=[];queues=[];active=false;refreshed=0;
+  online=[];queues=[];active=false;refreshed=0;expanded=false;
+  renderArchive();
   reloadHome(true);
 });
 window.addEventListener("online",()=>reloadHome(true));
@@ -348,7 +352,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=96");
+      const {show} = await import("./games78.js?v=97");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

@@ -19,7 +19,7 @@ const keys = [
 const profileKeys85=()=>{
   const id=window.academyLocalProfile;
   return {drills:"gm-drills66:"+id,patterns:"gm-coach80:"+id,...Object.fromEntries(
-    ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","cache",
+    ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","dna97","cache",
       "goal","layout","depth","pv","assist","keys","motion"].map(k=>[k,"gm84:"+id+":"+k]))};
 };
 function snapshot(){
@@ -117,6 +117,13 @@ function validate(data) {
           [r.errors, r.total, r.clean].every(Number.isFinite),
       );
     check(Object.values(s.days).every(Number.isFinite));
+    if ("puzzle97" in s) {
+      check(obj(s.puzzle97) && Object.keys(s.puzzle97).length<=200);
+      for(const [id,shard] of Object.entries(s.puzzle97)) {
+        check(/^s-[\w-]{1,80}$/.test(id)&&obj(shard)&&
+          ["wins","misses"].every(k=>typeof (shard[k]??"")==="string" && /^[0-9a-f]{0,250}$/i.test(shard[k]??"")));
+      }
+    }
   }
   const extra=data.training85;
   if(extra!==undefined){
@@ -131,6 +138,14 @@ function validate(data) {
       if(k==="session")check(obj(v)&&Array.isArray(v.ids)&&Array.isArray(v.done));
       if(k==="reviews")check(v.every(e=>Array.isArray(e.themes)));
       if(k==="ratings85")check(obj(v));
+      if(k==="dna97"){
+        const goal=x=>[1000,1500,2000].includes(x);
+        check(obj(v)&&(v.goal==null||goal(v.goal))&&(v.equipped==null||goal(v.equipped))&&
+          Array.isArray(v.passed)&&v.passed.length<=3&&v.passed.every(goal));
+        if(v.defense!==undefined)check(Array.isArray(v.defense)&&v.defense.length<=20&&
+          v.defense.every(d=>obj(d)&&typeof d.source==="string"&&d.source.length<=60&&
+            ["w","b"].includes(d.side)&&Number.isSafeInteger(d.n)&&Number.isSafeInteger(d.good)&&d.n>=d.good&&d.good>=0));
+      }
       if(k==="bookmark")check(obj(v)&&Number.isInteger(v.id)&&Number.isInteger(v.ply)&&typeof v.assisted==="boolean");
       if(k==="keys")check(Array.isArray(v)&&v.length===5&&v.every(key=>typeof key==="string"&&/^[a-z0-9]?$/.test(key)));
       if(k==="motion")check(["0","80","180","300"].includes(v));
@@ -330,7 +345,7 @@ function pristine(data) {
     if (k === "gm-lines") return Array.isArray(v) && !v.length;
     if (emptyObject(v)) return true;
     if (k === "gm-study") return obj(v) && Object.entries(v).every(([key, value]) =>
-      (["wins","tries","days","cosmetics","questClaims"].includes(key) && emptyObject(value)) ||
+      (["wins","tries","days","cosmetics","questClaims","puzzle97"].includes(key) && emptyObject(value)) ||
       (key === "rating" && value === 1000) || (key === "bonus" && value === 0) || (key === "migrated" && value === true));
     if (k === "gm-daily-plan") return obj(v) && Object.keys(v).every(key => ["day","done"].includes(key)) && Array.isArray(v.done) && !v.done.length;
     if (k === "gm-coach-v1") return obj(v) && Object.keys(v).every(key => key === "daily") &&

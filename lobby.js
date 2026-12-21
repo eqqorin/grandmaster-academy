@@ -1,4 +1,5 @@
-import {historyRow,showMyFlag} from "./history80.js?v=94";
+import {historyRow,showMyFlag} from "./history80.js?v=97";
+import {isMatch} from "./match-history97.js?v=97";
 // A position preview in the lobby is independent of the match and its move handlers.
 import { Chess } from "./assets/chess.mjs";
 const el = id => document.getElementById(id);
@@ -89,6 +90,7 @@ export function showLeaders(data, open) {
   });
 }
 export function showHistory(history, open, player) {
+  history=history.filter(isMatch);
   const list=el("gamesList"), more=el("history79");
   list.replaceChildren();
   for (const game of history) {
