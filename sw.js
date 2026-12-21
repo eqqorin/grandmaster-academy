@@ -1,5 +1,5 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "94";
+const cacheName = prefix + "95";
 const files = [
   "members94.css?v=94","assets/court94.webp","assets/emblems94.webp",
   "finish92.css?v=93","table93.js?v=93","assets/sculpt93.webp","assets/twilight92.webp","assets/knight92.webp","assets/study92.webp",
@@ -7,7 +7,7 @@ const files = [
   "assets/royal-knights89.webp","assets/academy-display-bold89.woff2","assets/academy-display-italic89.woff2",
   "assets/academy-display-OFL.txt","assets/lucide-LICENSE.txt",
   "academy88.css?v=89","guess88.js?v=94","opponent88.js?v=94",
-  "landing86.css?v=91","locale90.js","assets/practice90.json","languages90.json","landing86.js?v=93",
+  "landing86.css?v=95","locale90.js","assets/practice90.json","languages90.json","landing86.js?v=93",
   "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png?v=92","assets/review86.png?v=92",
   "experience85.css?v=85","experience85.js?v=94","insights85.js?v=94",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=94","scout84.js?v=84","journal84.js?v=94",
