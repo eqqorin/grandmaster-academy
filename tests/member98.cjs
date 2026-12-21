@@ -295,8 +295,11 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await el("#board [data-square=e1]").click();
     await el("#playtestProgress").filter({hasText:"5 of 5"}).waitFor();
     assert.deepEqual(challengeActions,["open","move"]);
+    failBetaOnce="mine";
     await el("#playtestBack").click();
     await mounted("account");
+    await visible("#betaMember100 [data-op=mine]");
+    await el("#betaMember100 [data-op=mine]").click();
     await visible("#feedback104");
     const response=el("#feedback104");
     assert.ok((await response.innerText()).includes(destination));

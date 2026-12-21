@@ -176,7 +176,7 @@ function panel(isAdmin) {
       if (!Array.isArray(data.entries) || !Number.isInteger(data.pending)) throw Error();
       info.textContent = "";
       if (data.paidTest) {
-        const paid = data.entries.filter(e => e.test?.stage === "paid").length;
+        const paid = data.paidCount ?? data.entries.filter(e => e.test?.stage === "paid").length;
         info.textContent = "$" + data.accepted*5 + " reserved or paid · $" + paid*5 +
           " recorded paid · $" + data.remaining*5 + " available before fees";
       }
@@ -260,6 +260,8 @@ function panel(isAdmin) {
       snapshot = "";
       // Keep drafts in this account's DOM. Recheck status after a failed write.
       if (isAdmin) content.replaceChildren();
+      // Show a way back into the playtest even if the first account read fails.
+      if (!isAdmin) root.hidden = false;
       if (op === "apply") unconfirmed = true;
       if (writing) reconcile = {op,id:payload.id};
       info.textContent = writing ? "Couldn’t confirm the change. Checking the latest status…" : "Beta status unavailable.";

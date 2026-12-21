@@ -27,14 +27,18 @@ create table academy_beta.rewards (
   check ((stage in ('sending','paid'))=(started_at is not null and started_by is not null))
 );
 create unique index one_beta_destination on academy_beta.rewards(lower(destination)) where destination is not null;
--- Keep a minimal unique receipt independently of account deletion. No email,
--- free text, player handle or login credential is copied to this ledger.
+-- Start a minimal ledger entry before PayPal is used. Account deletion
+-- removes the raw address, feedback and profile but keeps the record and
+-- an address fingerprint for duplicate prevention within this one cohort.
 create table academy_beta.payments (
   application_id uuid primary key,
-  reference text not null unique check(reference ~ '^[A-Z0-9]{8,32}$'),
+  recipient_key bytea not null unique,
+  started_at timestamptz not null default clock_timestamp(),
+  reference text unique check(reference ~ '^[A-Z0-9]{8,32}$'),
   amount_cents integer not null default 500 check(amount_cents=500),
-  recorded_by uuid not null,
-  recorded_at timestamptz not null default clock_timestamp()
+  recorded_by uuid,
+  recorded_at timestamptz,
+  check ((reference is null)=(recorded_by is null) and (reference is null)=(recorded_at is null))
 );
 alter table academy_beta.rewards enable row level security;
 alter table academy_beta.payments enable row level security;
@@ -97,6 +101,13 @@ begin
       raise exception 'Confirm eligibility and PayPal availability';
     end if;
     result:=academy_beta.manage100(op,payload);
+    if op in ('mine','apply') and exists(
+      select from academy_beta.payments p join auth.users u
+        on p.recipient_key=sha256(convert_to(lower(u.email),'UTF8')) where u.id=uid
+    ) then
+      if op='apply' then raise exception 'Already participated'; end if;
+      result:=result||'{"eligible":false}'::jsonb;
+    end if;
     if op='apply' then
       insert into academy_beta.rewards(application_id)
         select id from academy_beta.applications where applicant=uid;
@@ -105,9 +116,13 @@ begin
     end if;
   elsif manager then
     perform academy_beta.manage100('admin','{}');
-    select * into strict a from academy_beta.applications
+    select * into a from academy_beta.applications
       where id=(payload->>'id')::uuid and status='accepted' and applicant<>uid for update;
-    select * into strict r from academy_beta.rewards where application_id=a.id for update;
+    if found then
+      select * into strict r from academy_beta.rewards where application_id=a.id for update;
+    elsif op<>'record_paid' or exists(select from academy_beta.applications where id=(payload->>'id')::uuid) then
+      raise exception 'Missing approved application';
+    end if;
     if op='approve_reward' and r.stage='review' then
       update academy_beta.rewards set stage='ready',approved_at=clock_timestamp(),approved_by=uid
         where application_id=a.id;
@@ -118,12 +133,16 @@ begin
           and email_confirmed_at is not null and deleted_at is null) then
         raise exception 'Recheck the verified destination';
       end if;
+      insert into academy_beta.payments(application_id,recipient_key)
+        values(a.id,sha256(convert_to(lower(r.destination),'UTF8')));
       update academy_beta.rewards set stage='sending',started_at=clock_timestamp(),started_by=uid
         where application_id=a.id;
-    elsif op='record_paid' and r.stage='sending' and payload->'confirm'='true'::jsonb
+    elsif op='record_paid' and (r.stage='sending' or a.id is null) and payload->'confirm'='true'::jsonb
           and jsonb_typeof(payload->'reference')='string' then
       ref:=upper(btrim(payload->>'reference'));
-      insert into academy_beta.payments(application_id,reference,recorded_by) values(a.id,ref,uid);
+      update academy_beta.payments set reference=ref,recorded_by=uid,recorded_at=clock_timestamp()
+        where application_id=(payload->>'id')::uuid and reference is null;
+      if not found then raise exception 'No open payment record'; end if;
       update academy_beta.rewards set stage='paid' where application_id=a.id;
     else raise exception 'Recheck the current payout status and receipt';
     end if;
@@ -184,6 +203,17 @@ begin
         then e||jsonb_build_object('test',academy_beta.detail104((e->>'id')::uuid,true))
         else e end order by n),'[]'::jsonb)
       from jsonb_array_elements(result->'entries') with ordinality as t(e,n)));
+    -- Reconcile a transfer already in flight even if the user deleted their
+    -- account. Do not recreate the user, their contact details or feedback.
+    result:=result||jsonb_build_object('entries',(result->'entries')||(
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'status','accepted','handle','Closed account','id',p.application_id,
+        'submitted',p.started_at,'test',jsonb_build_object('closedAccount',true,
+          'stage',case when p.reference is null then 'sending' else 'paid' end,
+          'reference',p.reference)) order by p.started_at),'[]'::jsonb)
+      from academy_beta.payments p where not exists(
+        select from academy_beta.applications x where x.id=p.application_id)));
+    result:=result||jsonb_build_object('paidCount',(select count(reference) from academy_beta.payments));
   elsif result->>'status'='accepted' then
     result:=result || jsonb_build_object('test',academy_beta.detail104(
       (select id from academy_beta.applications where applicant=uid),false));

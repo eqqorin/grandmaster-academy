@@ -243,6 +243,31 @@ begin
   assert public.academy_beta100('title','{"handle":"Unknown"}')='{"title":null}'::jsonb;
 end $$;
 reset role;
+-- Payment records and totals survive account deletion. A transfer already
+-- started can be reconciled later without re-exposing the player's email.
+delete from auth.sessions where user_id=md5('player2')::uuid;
+delete from auth.users where id=md5('player2')::uuid;
+insert into academy_beta.payments(application_id,recipient_key)
+  values(md5('closed')::uuid,sha256(convert_to('closed@example.invalid','UTF8')));
+set local role authenticated;
+do $$
+declare result jsonb; args jsonb;
+begin
+  perform public.test_identity(0);
+  result:=public.academy_beta100('admin');
+  assert result->>'paidCount'='2';
+  assert position('player2@example.invalid' in result::text)=0;
+  assert result->'entries' @> '[{"test":{"closedAccount":true,"stage":"sending"}}]'::jsonb;
+  args:=jsonb_build_object('id',md5('closed')::uuid,'reference','CLOSED123','confirm',true);
+  perform public.test_identity(4);
+  perform public.expect_denied('record_paid',args);
+  perform public.test_identity(0);
+  result:=public.academy_beta100('record_paid',args);
+  assert result->>'paidCount'='3';
+  perform public.expect_denied('record_paid',args);
+  perform public.expect_denied('record_paid',args||jsonb_build_object('id',gen_random_uuid(),'reference','UNKNOWN123'));
+end $$;
+reset role;
 rollback to savepoint before_playtest104;
 release savepoint before_playtest104;
 \endif

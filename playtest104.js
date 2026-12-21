@@ -39,7 +39,8 @@ export function terms104(form) {
   const terms = node("div", "", "terms104");
   terms.append(node("strong", "$5 via PayPal and a permanent profile title"),
     node("p", "An admin reviews each application. After approval, finish one casual online game, open its free review, try five different Daily puzzles from your playtest and share honest feedback."),
-    node("small", "One reward per person. Choose First Knight or Royal Scout. No win, purchase, like, follow or share is required."));
+    node("small", "One reward per person. Choose First Knight or Royal Scout. No win, purchase, like, follow or share is required."),
+    node("small", "We keep a transaction record and a fingerprint of your payment email to prevent repeat payouts, even if you delete your account."));
   form.prepend(terms);
   form.querySelector('button[type="submit"]').before(agreement("consent",
     "I’m 18 or older, live in the U.S. and can receive PayPal payments at my verified Academy email. I’m applying only once."));
@@ -172,11 +173,12 @@ export function member104(container, test, send) {
 }
 
 function paymentForm(entry, send) {
-  const {email} = entry.test;
+  const {email,closedAccount} = entry.test;
+  const memo = "GMA-" + entry.id.slice(0,8);
   const form = node("form", "", "payment104");
   form.autocomplete = "off";
   const target = node("div", "", "recipient104");
-  target.append(node("small", "$5 USD via PayPal"), node("bdi", email));
+  target.append(node("small", "$5 USD via PayPal · Payment note " + memo), node("bdi", email));
   const label = node("label", "Completed PayPal transaction ID");
   const reference = node("input");
   reference.name = "reference";
@@ -185,15 +187,18 @@ function paymentForm(entry, send) {
   reference.title = "Use 8–32 letters or digits.";
   reference.spellcheck = false;
   label.append(reference);
-  form.append(target, node("p", "Check PayPal activity for this recipient first. If a payment exists, is pending or is uncertain, do not pay again. Otherwise send $5 once in PayPal. Record it here only after PayPal confirms completion."),
+  form.append(target, node("p", closedAccount
+    ? "This account was deleted. Do not send a payment. Only record a transfer already confirmed by PayPal using the matching payment note."
+    : "Check PayPal activity for this recipient first. If a payment exists, is pending or is uncertain, do not pay again. Otherwise send $5 once in PayPal with the note above. Record it here only after PayPal confirms completion."),
     label, node("small", "Use 8–32 letters or digits. This form only records an existing payment."),
-    agreement("confirm", "I verified one completed $5 USD payment to the email above in PayPal."),
+    agreement("confirm", closedAccount ? "I verified a completed $5 USD payment with the matching note in PayPal." :
+      "I verified one completed $5 USD payment to the email above in PayPal."),
     button("record_paid", "Record completed payment", null, true));
   form.onsubmit = event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    if (window.confirm("Record the completed $5 USD payment to " + email +
-      " with transaction ID " + reference.value + "? This grants the title and closes the record."))
+    if (window.confirm("Record the completed $5 USD payment for " + (email || memo) +
+      " with transaction ID " + reference.value + "?" + (closedAccount ? "" : " This grants the title and closes the record.")))
       send("record_paid", {id:entry.id, reference:reference.value, confirm:true});
   };
   return form;
@@ -222,7 +227,7 @@ export function admin104(row, entry, send) {
         send("begin_payout", {id});
     }));
   } else if (test.stage === "sending") {
-    if (test.email) {
+    if (test.email || test.closedAccount) {
       const form = paymentForm(entry, send);
       // Copy only the transaction ID across a list redraw for the same record.
       // Never persist the reference or the confirmation outside the current DOM.
