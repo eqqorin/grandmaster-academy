@@ -1,14 +1,15 @@
-import {historyRow,showMyFlag} from "./history80.js?v=88";
+import { guestDaily } from "./puzzle/guest90.js";
+import {historyRow,showMyFlag} from "./history80.js?v=90";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=85";
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=87";
-import { quickStart, request, prepareSearch } from "./online.js?v=88";
+import { signedIn } from "./account.js?v=90";
+import { quickStart, request, prepareSearch } from "./online.js?v=90";
 import { formatClock, pool } from "./clocks.js?v=85";
 import { homePuzzle, nextLesson } from "./academy.js?v=88";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
-import { flag,rpc } from "./gallery.js?v=87";
+import { flag,rpc } from "./gallery.js?v=90";
 
 const el = id => document.getElementById(id);
 const art = {
@@ -60,8 +61,8 @@ function setClock(seconds) {
   clock = seconds;
   for (const b of document.querySelectorAll(".clocks78 button"))
     b.setAttribute("aria-pressed", String(+b.dataset.seconds === clock));
-  const dailyGuest = clock === 259200 && !signedIn();
-  el("start78").textContent = active ? "Return to Game" : dailyGuest ? "Sign In for Daily" : "Find opponent";
+  const guest = !signedIn();
+  el("start78").textContent = active ? "Return to Game" : guest ? "Sign in to play online" : "Find opponent";
   el("start78").title = active ? "Return to your current game" : "Casual · " + formatClock(clock, 0);
   el("friend78").title = "Create a private link · " + formatClock(clock, 0);
   recommend();
@@ -117,11 +118,12 @@ async function dailyPreview(){
   loadingDaily=true;
   const label=el("dailySide78");
   try{
-    const s=await rpc("academy_challenge",{});
+    const s=signedIn()?await rpc("academy_challenge",{}):
+      guestDaily();
     const position=new Chess(s.fen);
     for(const move of s.path)position.move(move);
     board("dailyBoard78",position.fen(),s.fen.split(" ")[1]==="b");
-    label.textContent=(s.done?"Complete":position.turn()==="b"?"Black to move":"White to move")+" · Challenge Elo "+s.rating;
+    label.textContent=(s.done?"Complete":position.turn()==="b"?"Black to move":"White to move")+(s.rating?" · Challenge Elo "+s.rating:" · Practice");
     if(s.ordinal>1)label.textContent="Puzzle "+s.ordinal+" · "+label.textContent;
     dailyLoaded=Date.now();
   } catch {
@@ -261,6 +263,10 @@ async function reloadHome(force=false) {
   setClock(clock);
   if (!force && Date.now()-refreshed < 30000) return;
   refreshed=Date.now();
+  if(!signedIn()){
+    el("historyNote78").textContent="Guest practice is saved on this device.";
+    return;
+  }
   const rev = ++generation;
   try {
     const data = await request("lobby");
@@ -319,7 +325,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=88");
+      const {show} = await import("./games78.js?v=90");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

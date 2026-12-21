@@ -1,14 +1,14 @@
-// Load game code only after the server validates the account and first profile.
+// Signed-in accounts require verification. Local guest practice never sets an identity.
 const el=id=>document.getElementById(id);
 const key="gm-destination81";
 let ready=false;
-export function loginRoute(remember=false) {
-  const here=location.search+location.hash;
+export function loginRoute(remember=false,here=location.search+location.hash) {
   const safe=s=>/^(?:\?(?:go|play|puzzle|study|rescue|daily|lesson|friend|player|exhibition|pick)=|#(?:play|study|rescue|lesson|player)=)/.test(s) &&
     s.length<2500 && !/access_token|refresh_token|code=|error=/.test(s);
   let target="";
   try {
     if(remember && safe(here))sessionStorage.setItem(key,here);
+    else if(remember && document.body.classList.contains("visit86"))sessionStorage.removeItem(key);
     target=sessionStorage.getItem(key)||"";
     if(!remember)sessionStorage.removeItem(key);
   }catch{}

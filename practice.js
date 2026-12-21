@@ -12,7 +12,7 @@ import {
   controls,
   sideName,
   savePGN,
-} from "./ui68.js?v=88";
+} from "./ui68.js?v=90";
 import {
   ghostMove,
   historyData,
@@ -20,7 +20,7 @@ import {
   validatePosition,
   positions,
   remember,
-} from "./profile68.js?v=88";
+} from "./profile68.js?v=90";
 let version = 0,
   worker,
   timer,

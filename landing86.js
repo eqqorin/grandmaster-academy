@@ -1,15 +1,166 @@
-// These are fixed diagrams from a reviewed miniature. No game state, engine,
-// member data, move submission or account storage is needed for the preview.
+// The public preview stays light until a visitor opens a training destination.
 (() => {
-  const el=id=>document.getElementById(id);
-  const root=el("landing86");
+  const el=id=>document.getElementById(id), root=el('landing86');
   const params=new URLSearchParams(location.search);
-  const guest=window.academyLocalProfile==="guest";
-  const onlyMarketing=[...params.keys()].every(key=>/^(utm_|gclid$|fbclid$|msclkid$)/.test(key));
-  if(!guest || location.hash || !onlyMarketing){
+  const fragment=new URLSearchParams(location.hash.slice(1));
+  // Route by known app destinations. Social apps add arbitrary tracking parameters.
+  const reserved=["account","join","go","play","study","puzzle","lesson","player","friend","pick","daily",
+    "rescue","exhibition","code","error","error_description","access_token","refresh_token","token_hash","type"];
+  const member=window.academyLocalProfile && window.academyLocalProfile!=="guest";
+  const destination=params.get("go");
+  const studyPages=new Set(["home","arena","library","train","review","paths","tactics","dailyThree","rush","lab","captures","coach","watch","players","study","guessElo","analysisBoard","gameReview","explorer","chessClock","editor","scanner","endings","importGame","progress","activity66","settings","support","journal84"]);
+  const guest=!member&&!location.hash&&params.size===1&&
+    (studyPages.has(destination)||/^opening-\d{1,2}-[wb]$/.test(destination||"")||params.has("puzzle")||params.has("pick"));
+  const join=params.get("join")==="1"&&params.size===1&&!location.hash;
+  const publicHome=!member && (join||!reserved.some(k=>params.has(k)||fragment.has(k)));
+  if(!publicHome){
+    if(guest){
+      document.body.classList.add("guestStudy90");
+      // Keep a refresh on the same public tool. Leave the initial opening
+      // drill and signed-in callback URLs intact during startup.
+      window.addEventListener("academyReady",()=>{
+        window.addEventListener("visit",({detail})=>{
+          if(studyPages.has(detail)&&detail!=="train")
+            history.replaceState(null,"","?go="+detail);
+        });
+      },{once:true});
+      document.documentElement.lang="en";
+      document.documentElement.dir="ltr";
+    }else if(!member){
+      el("account").prepend(el("bar90"));
+      el("bar90").querySelector(".links86").remove();
+      el("login86").remove();
+      el("back86").hidden=false;
+      el("back86").onclick=()=>location.assign(location.pathname);
+    }
     root.remove();
+    document.body.classList.remove("visit86");
     return;
   }
+  const {t,label,refresh}=window.publicLocale90;
+  const node=(tag,value,cls)=>{
+    const item=document.createElement(tag);
+    if(value)item.textContent=value;
+    if(cls)item.className=cls;
+    return item;
+  };
+  root.querySelectorAll("[data-practice]").forEach(btn=>btn.onclick=()=>location.assign("?go="+btn.dataset.practice));
+  root.querySelectorAll("[data-visit]").forEach(btn=>btn.onclick=()=>{
+    const section=el(btn.dataset.visit);
+    section.focus({preventScroll:true});
+    section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
+  });
+  const kind="KQRBNPkqrbnp";
+  const file="hgfedcba";
+  // All diagrams are fixed examples. Keep board orientation independent of text direction.
+  function fill(board,fen,move,black,coords=true){
+    const position=fen.replaceAll("/","").replace(/\d/g,d=>".".repeat(+d));
+    const cells=document.createDocumentFragment();
+    for(let i=0;i<64;i++){
+      const j=black?63-i:i,p=position[j],square="abcdefgh"[j%8]+(8-Math.floor(j/8));
+      const cell=node("div");
+      cell.dataset.at=square;
+      if((i%8+Math.floor(i/8))%2)cell.className="dark86";
+      if(move.includes(square))cell.classList.add("last86");
+      if(p!==".")cell.append(window.academyPiece(kind.indexOf(p)));
+      if(coords&&(i%8===0||i>=56)){
+        const c=node("span");
+        if(i%8===0)c.dataset.rank=square[1];
+        if(i>=56)c.dataset.file=square[0];
+        cell.append(c);
+      }
+      cells.append(cell);
+    }
+    board.replaceChildren(cells);
+  }
+  // A short, legal miniature. Move the same SVG from square to square.
+  const moves90=[["e2e4","1. e4"],["e7e5","1… e5"],["d1h5","2. Qh5"],["b8c6","2… Nc6"],["f1c4","3. Bc4"],["g8f6","3… Nf6"],["h5f7","4. Qxf7#"]];
+  const film=el("filmBoard90"),motion=el("motion90"),line=root.querySelector(".line90");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  let step=0,paused=reduced.matches,visible=true,timer;
+  moves90.forEach(()=>line.append(node("i")));
+  const at=s=>film.querySelector('[data-at="'+s+'"]');
+  function describe(){
+    motion.dataset.playing=String(!paused);
+    label(motion,paused?"resume":"pause");
+    const mate=step===moves90.length;
+    film.classList.toggle("mate90",mate);
+    el("move90").textContent=mate?t("mate")+" · Qxf7#":step?moves90[step-1][1]:"1. e4";
+    film.setAttribute("aria-label",moves90.slice(0,step).map(x=>x[1]).join(" ")+(mate?" · "+t("mate"):"")||"Chess");
+    [...line.children].forEach((e,i)=>e.classList.toggle("done90",i<step));
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(!paused&&visible&&!document.hidden)timer=setTimeout(tick,step===moves90.length?3700:step===6?1450:1100);
+  }
+  function tick(jump=false){
+    if(step===moves90.length)start(0);
+    const [uci]=moves90[step++];
+    const from=at(uci.slice(0,2)),to=at(uci.slice(2)),piece=from.querySelector('svg');
+    film.querySelectorAll(".last86").forEach(e=>e.classList.remove("last86"));
+    from.classList.add("last86");to.classList.add("last86");
+    to.querySelector("svg")?.remove();
+    to.prepend(piece);
+    if(!jump&&!reduced.matches&&piece.animate){
+      const x=from.offsetLeft-to.offsetLeft,y=from.offsetTop-to.offsetTop;
+      piece.animate([{transform:'translate('+x+'px,'+y+'px)',zIndex:3},{transform:'translate(0,0)',zIndex:3}],{duration:340,easing:'cubic-bezier(.24,.62,.21,1)'});
+    }
+    if(!jump){describe();schedule();}
+  }
+  function start(count){
+    step=0;
+    fill(film,"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","",false);
+    for(let i=0;i<count;i++)tick(true);
+    describe();schedule();
+  }
+  motion.onclick=()=>{
+    paused=!paused;
+    if(!paused&&step===moves90.length)return start(1);
+    describe();schedule();
+  };
+  document.addEventListener("visibilitychange",schedule);
+  reduced.addEventListener?.("change",()=>{if(reduced.matches){paused=true;start(moves90.length);}});
+  if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(film);
+  start(paused?moves90.length:3);
+
+  // Curated practice suggestions, not popularity or win-rate claims. Checked against openings.js.
+  const suggestions90=[[0,"Italian Game","1. e4 e5 2. Nf3 Nc6 3. Bc4","r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","f1c4"],
+    [9,"Scandinavian Defense","1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5","rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR","d5a5"],
+    [2,"Scotch Game","1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4","r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R","f3d4"],
+    [8,"Caro-Kann Advance","1. e4 c6 2. d4 d5 3. e5 Bf5","rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR","c8f5"],
+    [1,"Ruy Lopez","1. e4 e5 2. Nf3 Nc6 3. Bb5","r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R","f1b5"],
+    [17,"Nimzo-Indian Defense","1. d4 Nf6 2. c4 e6 3. Nc3 Bb4","rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR","f8b4"],
+    [21,"Réti Opening","1. Nf3 d5 2. c4","rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R","c2c4"],
+    [6,"Sicilian Najdorf","1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6","rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R","a7a6"]];
+  const picks=root.querySelectorAll(".pickRating90 button");
+  function showPair(n){
+    const pair=el("choices90");
+    picks.forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===n)));
+    pair.replaceChildren();
+    suggestions90.slice(n*2,n*2+2).forEach(([id,name,pgn,fen,move],i)=>{
+      const btn=node("button"),board=node("div","","diagram86"),info=node("div"),color=node("small");
+      board.setAttribute("aria-hidden","true");
+      fill(board,fen,move,!!i,false);
+      color.dataset.t=i?"black":"white";
+      const action=node("span","","train90");
+      action.dataset.t="train";
+      const moves=node("p",pgn);moves.dir="ltr";
+      const title=node("h3",name);title.dataset.t="op"+id;
+      info.append(color,title,moves,action);
+      btn.append(board,info);
+      btn.onclick=()=>location.assign("?go=opening-"+id+(i?"-b":"-w"));
+      pair.append(btn);
+    });
+    refresh(pair);
+  }
+  picks.forEach((btn,i)=>btn.onclick=()=>showPair(i));
+  showPair(0);
+  const medals=root.querySelectorAll("[data-honor]");
+  medals.forEach(btn=>btn.onclick=()=>{
+    medals.forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
+    el("award90").firstElementChild.dataset.t=btn.dataset.honor;
+    refresh(el("award90"));
+  });
   const diagrams=[
     "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
     "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
@@ -18,28 +169,11 @@
     "r1b1kbnr/ppppqppp/8/n3p2Q/2B1P3/2P5/PP1P1PPP/RNB1K1NR"
   ];
   // Black is at the bottom, as in the corresponding member review.
-  const file="hgfedcba";
   function diagram(id,n,move,caption,lines,mark=""){
     const board=el(id);
-    const pieces=diagrams[n].replaceAll("/","").replace(/\d/g,d=>".".repeat(+d)).split("").reverse();
     board.setAttribute("aria-label",caption);
-    board.replaceChildren();
-    pieces.forEach((p,i)=>{
-      const x=i%8,y=Math.floor(i/8);
-      const square=file[x]+(y+1);
-      const cell=document.createElement("div");
-      if((x+y)%2)cell.className="dark86";
-      if(move.includes(square))cell.classList.add("last86");
-      if(mark&&move.slice(2)===square)cell.dataset.note=mark;
-      if(p!==".")cell.append(window.academyPiece("KQRBNPkqrbnp".indexOf(p)));
-      if(x===0 || y===7){
-        const coords=document.createElement("span");
-        if(x===0)coords.dataset.rank=y+1;
-        if(y===7)coords.dataset.file=file[x];
-        cell.append(coords);
-      }
-      board.append(cell);
-    });
+    fill(board,diagrams[n],move,true);
+    if(mark)board.querySelector('[data-at="'+move.slice(2)+'"]').dataset.note=mark;
     const ns="http://www.w3.org/2000/svg";
     const overlay=document.createElementNS(ns,"svg");
     overlay.setAttribute("viewBox","0 0 800 800");
@@ -56,22 +190,21 @@
     }
     board.append(overlay);
   }
-  const danger="#ef534c",defense="#3ea381";
+  const danger="#e54548",defense="#27986e";
   const threat=[["h5","f7",danger],["c4","f7",danger]];
   const review=[
-    ["f1c4","3. Bc4","White’s bishop and queen both target f7.",threat],
-    ["g8f6","Blunder","The knight attacks the queen but allows mate in one.",threat.slice(0,1),"??"],
-    ["h5f7","Checkmate","The bishop guards the queen on f7. Black has no escape.",[["c4","f7",danger]],"#"]
+    ["f1c4","3. Bc4","look",threat],
+    ["g8f6","blunder","why",threat.slice(0,1),"??"],
+    ["h5f7","mate","end",[["c4","f7",danger]],"#"]
   ];
-  let current=1;
+  let current=1,lessonStep=0;
   function select(n){
     if(!review[n])return;
     current=n;
     const [move,name,reason,lines,mark]=review[n];
-    diagram("review86",n,move,name+". "+reason,lines,mark);
-    const label=document.createElement("strong");
-    label.textContent=name;
-    el("analysis86").replaceChildren(label,document.createTextNode(reason));
+    const title=n?t(name):name;
+    diagram("review86",n,move,title+". "+t(reason),lines,mark);
+    el("analysis86").replaceChildren(node("strong",title),node("p",t(reason)));
     el("analysis86").dataset.frame=n;
     root.querySelectorAll("[data-ply86]").forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===n)));
     el("prev86").disabled=n===0;
@@ -88,38 +221,32 @@
     root.querySelector('[data-ply86="'+current+'"]').focus({preventScroll:true});
   };
   const lesson=[
-    [0,"f1c4",threat,"Two attackers, one defender.",
-      "Go back one move. White’s queen and bishop both aim at f7. Only your king protects it. Before attacking the queen, look for White’s strongest check.",
-      "Show the defense"],
-    [3,"d8e7",[["e7","f7",defense]],"3… Qe7 protects f7.",
-      "Your queen now guards the pawn. If White takes it with check, your queen can capture back. You’ve stopped the immediate mate.",
-      "Follow the line"],
-    [4,"c6a5",[["a5","c4",defense]],"4. c3 Na5 attacks the bishop.",
-      "In this sample line, White prepares to push the d-pawn. Your knight can chase the bishop away from the diagonal. The game goes on.",
-      "Replay the example"]
+    [0,"f1c4",threat,"attack","reason","defend"],
+    [3,"d8e7",[["e7","f7",defense]],"safe","whySafe","continue"],
+    [4,"c6a5",[["a5","c4",defense]],"counter","whyCounter","restart"]
   ];
   function teach(n){
+    lessonStep=n;
     const [position,move,lines,title,detail,action]=lesson[n];
-    diagram("retry86",position,move,title+" "+detail,lines);
-    const heading=document.createElement("strong"),copy=document.createElement("p");
-    heading.textContent=title;
-    copy.textContent=detail;
-    el("tip86").replaceChildren(heading,copy);
-    el("advance86").textContent=action+" →";
+    diagram("retry86",position,move,t(title)+" "+t(detail),lines);
+    el("tip86").replaceChildren(node("strong",t(title)),node("p",t(detail)));
+    el("advance86").textContent=t(action);
     el("advance86").onclick=()=>teach((n+1)%lesson.length);
     root.querySelectorAll("[data-step86]").forEach((btn,i)=>btn.setAttribute("aria-pressed",String(n===i)));
   }
   root.querySelectorAll("[data-step86]").forEach((btn,i)=>btn.onclick=()=>teach(i));
-  root.querySelectorAll("[data-visit]").forEach(btn=>btn.onclick=()=>{
-    const section=el(btn.dataset.visit);
-    section.focus({preventScroll:true});
-    section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
-  });
-  root.querySelectorAll("[data-auth]").forEach(btn=>btn.onclick=()=>location.assign(btn.dataset.auth==="join"?"?join=1":"?account=1"));
+  function mode(retry){
+    el("watch90").setAttribute("aria-pressed",String(!retry));
+    el("retry90").setAttribute("aria-pressed",String(retry));
+    el("guide90").hidden=el("saveBoard90").hidden=!retry;
+    el("analysis86").hidden=el("analysisBoard90").hidden=retry;
+  }
+  el("watch90").onclick=()=>mode(false);
+  el("retry90").onclick=()=>mode(true);
   const dialog=el("shot86");
   root.querySelectorAll("[data-shot86]").forEach(btn=>btn.onclick=()=>{
     const image=btn.querySelector("img");
-    el("shotName86").textContent=btn.querySelector("span").textContent;
+    el("shotName86").textContent=btn.querySelector("[data-t]").textContent;
     dialog.querySelector("img").src=image.src;
     dialog.querySelector("img").alt=image.alt;
     dialog.showModal();
@@ -127,7 +254,7 @@
   const zoom=el("zoom86"),pan=el("pan86");
   function resize(enlarge){
     pan.classList.toggle("enlarge86",enlarge);
-    zoom.textContent=enlarge?"Fit image":"Zoom in";
+    zoom.textContent=t(enlarge?"fit":"zoom");
     pan.scrollTo(0,0);
   }
   zoom.onclick=()=>resize(!pan.classList.contains("enlarge86"));
@@ -135,9 +262,7 @@
   el("close86").onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
   root.querySelectorAll("[data-crest]").forEach(crest=>crest.append(window.academyPiece(+crest.dataset.crest)));
-  el("knight86").append(window.academyPiece(4));
-  select(1);
-  teach(0);
-  root.hidden=false;
-  document.body.classList.add("visit86");
+  const paint=()=>{describe();select(current);teach(lessonStep);resize(false);};
+  window.addEventListener("locale90",paint);
+  paint();
 })();

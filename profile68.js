@@ -1,4 +1,4 @@
-import { Chess, read, store, events } from "./ui68.js?v=88";
+import { Chess, read, store, events } from "./ui68.js?v=90";
 export const pieceNames = {
   p: "pawn",
   n: "knight",

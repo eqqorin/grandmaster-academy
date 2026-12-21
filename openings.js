@@ -266,6 +266,10 @@ function position() {
   return b;
 }
 function page(p) {
+  if(window.academyLocalProfile==="guest" && window.openAccess90 && ["online","account","circle"].includes(p)){
+    window.openAccess90(false,p);
+    return;
+  }
   if (window.inMatch && p !== "online") {
     $("netState").textContent =
       "Finish or resign your live game before switching to training.";

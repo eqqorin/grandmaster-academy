@@ -1,6 +1,6 @@
 import "./insights85.js?v=88";
 import {el,save,get,today,add} from "./state84.js?v=84";
-import {rpc} from "./gallery.js?v=87";
+import {rpc} from "./gallery.js?v=90";
 import {formatClock} from "./clocks.js?v=85";
 import {courses} from "./courses.js?v=83";
 
