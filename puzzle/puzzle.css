@@ -21,8 +21,8 @@ button,input,.button {font:inherit;color:inherit;font-weight:600}
 button,.button {border:1px solid #44494f;background:#2d3036;padding:10px 12px;min-height:46px;border-radius:10px;cursor:pointer;touch-action:manipulation;user-select:none}
 .button {text-align:center}
 :focus-visible {outline:3px solid #70c2ff;outline-offset:2px}
-#board button {position:relative;border:0;padding:0;min-height:0;min-width:0;border-radius:0;background:#eeeed2;color:#52633c;outline-offset:-3px}
-#board .dark {background:#769656;color:#f7f5da}
+#board button {position:relative;border:0;padding:0;min-height:0;min-width:0;border-radius:0;background:var(--light,#eeeed2);color:#52633c;outline-offset:-3px}
+#board .dark {background:var(--dark,#769656);color:#f7f5da}
 #board svg {position:absolute;inset:4%;width:92%;height:92%;pointer-events:none}
 #board .chosen,#board .last {background:#dfc365}
 #board .dark.chosen,#board .dark.last {background:#bf9d3e}

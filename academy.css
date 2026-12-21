@@ -1030,8 +1030,6 @@ body #today67 .primary {padding:8px 24px;min-height:44px;min-width:104px;font-si
 #peek67 {width:min(100%,155px);aspect-ratio:1;justify-self:end;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:6px;overflow:hidden;box-shadow:0 3px 12px #07080947}
 #peek67 span {display:grid;place-items:center;min-width:0;min-height:0}
 #peek67 svg {height:100%;width:100%}
-#peek67 .light67 {background:#f1dfbc}
-#peek67 .night67 {background:#a17950}
 .sub67 {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--ui-line);flex-wrap:wrap}
 .sub67 label,.sub67 a,.sub67 select {font-size:14px;font-weight:600}
 .sub67 label {color:var(--ui-muted)}

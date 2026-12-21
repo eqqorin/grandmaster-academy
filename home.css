@@ -153,8 +153,8 @@ body #dashboard62 .card78 {display:flex;justify-content:start;gap:14px;padding:1
   border-radius:8px;overflow:hidden;isolation:isolate;position:relative;flex-shrink:0
 }
 #dashboard62 .card78 .wood78 {width:clamp(56px,7cqw,88px);border-radius:5px}
-#dashboard62 .wood78>span {display:grid;place-items:center;background:#ede5d9;min-width:0;min-height:0}
-#dashboard62 .wood78>span.night67 {background:#927fa4}
+#dashboard62 .wood78>span {display:grid;place-items:center;background:var(--light);min-width:0;min-height:0}
+#dashboard62 .wood78>span.night67 {background:var(--dark)}
 #dashboard62 .wood78 svg {width:96%;height:96%;filter:drop-shadow(0 1px 1px #3920053b)}
 #dashboard62 .wood78 svg g[fill="#faf9f5"] {fill:#fff}
 .lower78 {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--gap);margin-top:var(--gap)}
