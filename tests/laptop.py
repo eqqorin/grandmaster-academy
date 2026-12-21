@@ -123,6 +123,21 @@ with sync_playwright() as p:
     print('PASS fast flicks, Black orientation, capture, castling and underpromotion',flush=True)
     def reply(move):
         a.evaluate('m=>{test.room.moves.push(m);test.room.version++;reconnect.click()}',move)
+    # Black can queue Qxd5 before White takes the d5 pawn. A quiet
+    # alternative must leave the queen on d8 with no outbound move.
+    for move in ['e4d5','g1f3']:
+        setup('e2e4 d7d5','b')
+        drag('d8','d5',1)
+        expect(a.locator('#liveBoard .preSquare')).to_have_count(2)
+        assert not sent()
+        reply(move)
+        if move=='e4d5':
+            submitted('d8d5')
+        else:
+            expect(a.locator('#gameStatus')).to_contain_text('Your move')
+            expect(a.locator('#liveBoard .preSquare')).to_have_count(0)
+            clean()
+    print("PASS anticipated recapture and cancellation on quiet reply",flush=True)
     setup('e2e4')
     drag('g1','f3')
     assert not sent()

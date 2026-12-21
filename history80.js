@@ -1,5 +1,5 @@
-import {flag} from "./gallery.js?v=90";
-import {formatClock} from "./clocks.js?v=85";
+import {flag} from "./gallery.js?v=94";
+import {formatClock} from "./clocks.js?v=94";
 
 const local = new Intl.DateTimeFormat(undefined,{
   year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"

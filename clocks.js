@@ -78,9 +78,9 @@ export function setupClocks(open, refresh) {
         : "";
     el("clockNote").textContent = daily
       ? named
-        ? "Each turn gets a fresh deadline. You can close the app and return to Play."
+        ? "Each move gets a fresh deadline. Daily games over 400 Elo apart are unrated."
         : "Sign in with a verified account and set a name for Daily games."
-      : "";
+      : named ? "After 12s, any rating can match. Elo counts only if both choose rated and are within 400 points." : "";
     el("rated").hidden = !named;
     el("rated").disabled = !connected || !named;
     el("loginOnline").hidden = signed;

@@ -1,8 +1,8 @@
 import {Chess} from "./assets/chess.mjs";
-import {homePuzzle,nextLesson} from "./academy.js?v=93";
+import {homePuzzle,nextLesson} from "./academy.js?v=94";
 import {puzzles} from "./library-data.js?v=76";
-import {renderBoard} from "./gallery.js?v=90";
-import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=85";
+import {renderBoard} from "./gallery.js?v=94";
+import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=94";
 
 const el=id=>document.getElementById(id);
 const key="gm-coach80:"+(window.academyLocalProfile||"guest");

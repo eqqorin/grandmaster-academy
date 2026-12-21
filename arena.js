@@ -1,6 +1,6 @@
 import { liveInput } from "./live-input.js?v=85";
 import { ideaFor } from "./move-coach.js?v=75";
-import {premoves} from "./premove.js?v=84";
+import {premoves} from "./premove.js?v=94";
 function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
   return s + (p ? " " + (p.color === "w" ? "White " : "Black ") + names[p.type] : " empty");

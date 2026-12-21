@@ -188,9 +188,9 @@ function progress() {
     [1500, "Strategist"],
   ])
     box.append(node("p", (xp() >= n ? "✓ " : "○ ") + t + " · " + n + " XP"));
-  const dna = node("article", "");
-  dna.className = "panel";
-  dna.append(node("h3","Chess DNA · Training profile"),node("p","Based on completed training exercises, not competitive Elo. Skills without enough evidence remain unassessed."));
+  const strengths = node("article", "");
+  strengths.className = "panel";
+  strengths.append(node("h3","Skills by topic"),node("p","Complete five exercises in a topic to see your clean solve rate."));
   const evidence = stats();
   for (const [label, themes] of [
     ["Tactical awareness",["fork","pin","skewer","discoveredAttack"]],
@@ -201,22 +201,22 @@ function progress() {
     const records = evidence.filter(([theme]) => themes.includes(theme));
     const total = records.reduce((n,[,v])=>n+v.total,0);
     const clean = records.reduce((n,[,v])=>n+v.passed,0);
-    dna.append(node("h3",label));
-    if (total < 5) { dna.append(node("p","Unassessed · " + total + " / 5 completed exercises")); continue; }
+    strengths.append(node("h3",label));
+    if (total < 5) { strengths.append(node("p","Unassessed · " + total + " / 5 completed exercises")); continue; }
     const score = Math.max(0,Math.min(100,Math.round(100*clean/total)));
     const bar = node("progress","");
     bar.max=100; bar.value=score; bar.style.width="100%";
     bar.setAttribute("aria-label",label+" clean solve percentage");
-    dna.append(bar,node("p",score+"% clean solves · "+total+" completed exercises"));
+    strengths.append(bar,node("p",score+"% clean solves · "+total+" completed exercises"));
   }
   const assessed=evidence.filter(([theme,v])=>tips[theme]&&v.total>=5).sort((a,b)=>a[1].passed/a[1].total-b[1].passed/b[1].total);
-  if(assessed.length){const [weak]=assessed[0], [strong]=assessed.at(-1);dna.append(node("h3","Personal training prescription"),node("p","Priority: "+title(weak)+". "+tips[weak]),node("p","Strongest measured motif: "+title(strong)),node("button","Train your weakest skill",()=>{el("motif").value=weak;next();page("lab");}));}
-  else dna.append(node("p","Complete at least five exercises in one motif to unlock a personalized recommendation."));
-  box.append(dna);
+  if(assessed.length){const [weak]=assessed[0], [strong]=assessed.at(-1);strengths.append(node("h3","Recommended practice"),node("p","Priority: "+title(weak)+". "+tips[weak]),node("p","Strongest measured motif: "+title(strong)),node("button","Train your weakest skill",()=>{el("motif").value=weak;next();page("lab");}));}
+  else strengths.append(node("p","Complete at least five exercises in one motif to unlock a personalized recommendation."));
+  box.append(strengths);
   const resurrection = node("article","");
   resurrection.className = "panel";
   const unresolved = pool.filter(([id]) => state.tries[id]?.errors && !state.wins[id]).length;
-  resurrection.append(node("h3","Mistake Resurrection"),node("p",unresolved+" unresolved training puzzles. Turn previous errors into clean solves."));
+  resurrection.append(node("h3","Unfinished puzzles"),node("p",unresolved+" unresolved training puzzles. Turn previous errors into clean solves."));
   const retry = node("button","Challenge your mistakes",()=>{next(true);page("lab");});
   retry.className="primary";
   retry.disabled=unresolved===0;
@@ -327,7 +327,7 @@ function progress() {
   box.replaceChildren(quests);
   for (const [label, cards] of [
     ["Practice and mistakes",[resurrection,mastery,bosses]],
-    ["Training strengths",[dna]],
+    ["Training strengths",[strengths]],
     ["Achievements and rewards",[hall,vault]],
     ["Career and milestones",[profile,career,...milestones]]
   ]) fold(box,label,expanded.has(label)).append(...cards);

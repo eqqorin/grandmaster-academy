@@ -578,9 +578,9 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=91" />
+  ><link rel="stylesheet" href="academy.css?v=94" />
   <link rel="stylesheet" href="home.css?v=91" />
-  <link rel="stylesheet" href="views.css?v=83" />
+  <link rel="stylesheet" href="views.css?v=94" />
   <link rel="stylesheet" href="lobby.css?v=80" />
   <link rel="stylesheet" href="coach80.css?v=80" />
   <link rel="stylesheet" href="members81.css?v=81" />
@@ -590,12 +590,13 @@
   <link rel="stylesheet" href="landing86.css?v=91" />
   <link rel="stylesheet" href="academy88.css?v=89" />
   <link rel="stylesheet" href="finish92.css?v=93" />
+  <link rel="stylesheet" href="members94.css?v=94" />
   <script defer src="board-colors.js?v=91"></script>
   <script defer src="pieces.js?v=93"></script>
   <script defer src="locale90.js"></script>
   <script defer src="table93.js?v=93"></script>
   <script defer src="landing86.js?v=93"></script>
-  <script type="module" src="account.js?v=90"></script>
+  <script type="module" src="account.js?v=94"></script>
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -783,9 +784,6 @@
       <button data-page="captures">Capture Drill</button>
       <button data-page="support">Feedback &amp; support</button>
     </nav>
-    <section id="rescueGame" class="hidden hub68"><h2>Rescue My Game</h2><div class="body68"></div><div id="rescueGameBoard" class="board" aria-label="Rescue My Game position" hidden></div></section>
-    <section id="chessDNA" class="hidden hub68"><h2>Chess DNA</h2><div class="body68"></div></section>
-    <section id="ghost" class="hidden hub68"><h2>Ghost Battles</h2><div class="body68"></div><div id="ghostBoard" class="board" aria-label="Ghost Battles position" hidden></div></section>
     <section id="road" class="hidden hub68"><h2>Road to 1000</h2><div class="body68"></div></section>
     <section id="creator" class="hidden hub68"><h2>Creator Academy</h2><div class="body68"></div><div id="creatorBoard" class="board" aria-label="Creator Academy position" hidden></div></section>
     <section class="hidden" id="guessElo">
@@ -1116,7 +1114,7 @@
     <section id="home" aria-label="Chess dashboard">
       <div id="dashboard62">
         <div class="top78">
-          <button id="me78"><span class="avatar78" aria-hidden="true"></span><b id="user78">My account</b><span id="flag78"></span></button>
+          <button id="me78"><span class="avatar78" aria-hidden="true"></span><span class="greeting94"><span class="only94">Welcome back, </span><b id="user78">My account</b></span><span id="flag78"></span><span id="elo94" hidden></span></button>
           <button id="streak78" data-go="activity66" title="Training streak and weekly missions"><span data-art="fire"></span><b>0-day streak</b></button>
         </div>
         <p class="guestNote90">Guest practice stays in this browser. Only signed-in players earn official scores.</p>
@@ -1130,7 +1128,7 @@
           <div class="play78">
             <div class="quickEntry79">
               <span class="label79">Casual match</span>
-              <h1>Play online</h1>
+              <h1>Play <em class="word94">online</em></h1>
               <div class="clocks78" role="group" aria-label="Casual time control">
                 <button aria-pressed="false" data-seconds="300">5 min</button>
                 <button aria-pressed="true" data-seconds="600">10 min</button>
@@ -1162,11 +1160,11 @@
             <button id="return79" data-go="retryGames" hidden></button>
           </article>
           <button class="card78" id="lesson78">
-            <span class="wood78" id="lessonBoard78" aria-hidden="true"></span>
+            <span aria-hidden="true" class="medal94 book94"></span><span class="wood78" id="lessonBoard78" aria-hidden="true"></span>
             <span class="caption78"><span class="face78">Next lesson</span><b id="next78">Lessons</b></span>
           </button>
           <button class="card78" id="review78">
-            <span class="wood78" id="reviewBoard78" aria-hidden="true"></span>
+            <span aria-hidden="true" class="medal94 glass94"></span><span class="wood78" id="reviewBoard78" aria-hidden="true"></span>
             <span class="caption78"><span class="face78">Game review</span><b id="versus78">Morphy · 1858</b></span>
           </button>
         </div>
@@ -1198,7 +1196,7 @@
                 <p id="reason67">Three positions. One shared challenge.</p>
                 <button id="begin67" class="primary" data-go="dailyThree">Start training</button>
               </div>
-              <div id="peek67" class="wood78" aria-hidden="true"></div>
+              <span aria-hidden="true" class="medal94 crown94"></span><div id="peek67" class="wood78" aria-hidden="true"></div>
               <div class="sub67">
                 <button data-go="tactics">All puzzles</button>
                 <label>Focus <select id="goal67" aria-label="Training focus"></select></label>
@@ -1208,7 +1206,7 @@
           <div class="stack78">
             <article class="block78" id="daily78">
               <h2>Daily puzzle</h2>
-              <a href="puzzle/"><span class="wood78" id="dailyBoard78" aria-hidden="true"></span><b id="dailySide78">Open your challenge</b></a>
+              <a href="puzzle/"><span aria-hidden="true" class="medal94 rook94"></span><span class="wood78" id="dailyBoard78" aria-hidden="true"></span><b id="dailySide78">Open your challenge</b></a>
             </article>
             <div class="block78 extras78">
               <h2>Practice</h2>
@@ -1418,7 +1416,7 @@
           <p id="ttask"></p>
           <p id="tfeedback" aria-live="polite"></p>
           <p id="tstats"></p>
-          <small>Only unassisted solves count toward mastery.</small>
+          <small>Solve on your first try to earn mastery.</small>
         </div>
       </div>
     </section>
@@ -1533,6 +1531,7 @@
           <label>Piece movement<select id="motion85"><option value="0">Instant</option><option value="80">Fast · 80 ms</option><option value="180">Smooth · 180 ms</option><option value="300">Slow · 300 ms</option></select></label>
           <label id="vibeLabel85" hidden class="check84"><input type="checkbox" id="vibe85"> Vibrate on captures and low time</label>
         </div>
+        <label class="check84 only94"><input type="checkbox" id="mini94"> Show extra board previews on Home on this device</label>
         <label class="check84"><input type="checkbox" id="eco84"> Low power · fewer updates and reduced motion</label>
         <details class="fold78"><summary>Board and keyboard</summary>
           <label class="check84"><input type="checkbox" id="assist84"> Offer conditional premoves</label>
@@ -1767,17 +1766,28 @@
             <details id="line70"><summary>Engine line</summary><p id="variation70"></p><p id="note70"></p></details>
           </div>
         </div>
-        <details class="panel fold78" hidden id="performance84"><summary>Game insights</summary><div id="both84"></div><div id="missed84"></div><small>Academy estimates use engine evaluation loss and the number of moves played. A single game cannot establish your playing rating.</small></details>
-        <div id="trainSummary" class="panel" hidden>
-          <h3>Practice your missed moves</h3>
-          <p id="accuracy66"></p>
-          <div class="controls">
-            <button data-go="coach">My coach</button>
+        <section id="trainSummary" aria-label="Review highlights" hidden>
+          <article class="panel" id="results94">
+            <h3>Game accuracy</h3>
+            <div id="both84"></div>
+            <details class="fold78" hidden id="performance84">
+              <summary>Missed opportunities</summary>
+              <div id="missed84"></div>
+              <small>Estimates use Stockfish evaluation loss. Playing strength describes this game only.</small>
+            </details>
+          </article>
+          <article class="panel" id="practice94">
+            <span class="eyebrow94">Coach’s pick</span>
+            <h3 id="skill94">Your next step</h3>
+            <p id="cue94" hidden></p>
+            <p id="accuracy66"></p>
             <button id="retryReview" class="primary">Replay a turning point</button>
-            <button data-go="dailyThree">Your Daily Three</button>
-            <div class="controls" id="reviewActions68"></div>
-          </div>
-        </div>
+            <div class="follow94">
+              <button data-go="coach">My coach</button>
+              <button data-go="dailyThree">Your Daily Three</button>
+            </div>
+          </article>
+        </section>
       </div>
     </section>
     <section class="hidden" id="paths">
@@ -2187,33 +2197,33 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v93 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v94 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
   <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=90"></script>
-  <script type="module" src="arena.js?v=93"></script>
+  <script type="module" src="arena.js?v=94"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=93"></script>
   <script defer src="coach.js?v=80"></script>
-  <script defer src="review.js?v=85"></script>
-  <script defer src="navigation.js?v=92"></script>
-  <script type="module" src="academy.js?v=93"></script>
-  <script type="module" src="online.js?v=90"></script>
-  <script type="module" src="gallery.js?v=90"></script>
-  <script type="module" src="players.js?v=90"></script>
-<script type="module" src="discord-admin.js?v=90"></script>
-<script type="module" src="study.js?v=90"></script>
-<script type="module" src="boards.js?v=90"></script>
-<script type="module" src="community.js?v=90"></script>
-<script type="module" src="daily.js?v=93"></script>
-<script type="module" src="hub.js?v=90"></script>
-<script type="module" src="dashboard.js?v=93"></script>
-<script type="module" src="mentor80.js?v=93"></script>
-<script type="module" src="personal84.js?v=93"></script>
-<script type="module" src="experience85.js?v=93"></script>
-<script type="module" src="entry.js?v=90"></script>
+  <script defer src="review.js?v=94"></script>
+  <script defer src="navigation.js?v=94"></script>
+  <script type="module" src="academy.js?v=94"></script>
+  <script type="module" src="online.js?v=94"></script>
+  <script type="module" src="gallery.js?v=94"></script>
+  <script type="module" src="players.js?v=94"></script>
+<script type="module" src="discord-admin.js?v=94"></script>
+<script type="module" src="study.js?v=94"></script>
+<script type="module" src="boards.js?v=94"></script>
+<script type="module" src="community.js?v=94"></script>
+<script type="module" src="daily.js?v=94"></script>
+<script type="module" src="hub.js?v=94"></script>
+<script type="module" src="dashboard.js?v=94"></script>
+<script type="module" src="mentor80.js?v=94"></script>
+<script type="module" src="personal84.js?v=94"></script>
+<script type="module" src="experience85.js?v=94"></script>
+<script type="module" src="entry.js?v=94"></script>
   </template>
 </body>
 </html>

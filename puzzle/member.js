@@ -14,6 +14,7 @@ async function member(){
 }
 if(window.academyLocalProfile==="guest"||await member().catch(()=>false)){
   await import("./puzzle.js?v=93");
+  document.body.classList.toggle("member94", window.academyLocalProfile!=="guest");
   document.body.hidden=false;
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
 }else location.replace(page);

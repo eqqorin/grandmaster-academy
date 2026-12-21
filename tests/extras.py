@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         a.select_option('#captures select',str(n))
         expect(a.locator('#captures button:text-is("Hint")')).to_have_count(0)
         line=a.evaluate('''async()=>{
-            const {solution}=await import('./games78.js?v=93');
+            const {solution}=await import('./games78.js?v=94');
             const pos={};
             for(const cell of document.querySelectorAll('#captures .sq')){
               const [sq,piece]=cell.getAttribute('aria-label').split(' ');

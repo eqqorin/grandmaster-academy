@@ -1,7 +1,7 @@
 // Only accept public, non-mutating destinations. Account callbacks and invites take precedence.
 const routes = new Set([
   "home","library","train","settings","progress","journal84","players","lab","review","arena",
-  "rescueGame","chessDNA","ghost","road","creator","coach",
+  "road","creator","coach",
   "guessElo", "dailyThree", "watch", "vision", "captures", "variants",
   "rush",
   "analysisBoard",
@@ -24,7 +24,7 @@ const routes = new Set([
 let currentPage;
 window.addEventListener("visit",({detail})=>{
   currentPage=detail;
-  if(detail==="guessElo")import("./guess88.js?v=90").then(m=>{
+  if(detail==="guessElo")import("./guess88.js?v=94").then(m=>{
     if(currentPage==="guessElo")m.openGuess();
   }).catch(()=>{
     document.getElementById("guessStatus88").textContent="Reconnect and reopen Guess the Elo.";

@@ -1274,7 +1274,6 @@ body[data-ui=light] #gameReview{--blunder:#b42c2c;--mistake:#97460a;--inaccuracy
 #gameReview #trainSummary{margin:20px 0 0}
 #trainSummary h3{margin:0}
 #accuracy66{margin:6px 0 12px;line-height:1.5;font-size:14px;color:var(--ui-muted)}
-#gameReview #reviewActions68{margin:0;display:contents}
 @media(max-width:800px){
  #gameReview{max-width:570px}
  #gameReview .layout70{display:block}

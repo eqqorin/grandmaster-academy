@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     a.keyboard.press("Escape")
     expect(a.locator("#exit84")).to_be_hidden()
     assert a.evaluate("""async()=>{
-      const {Chess}=await import('./assets/chess.mjs'),{premoves}=await import('./premove.js?v=84');
+      const {Chess}=await import('./assets/chess.mjs'),{premoves}=await import('./premove.js?v=94');
       const holder=document.createElement('div'),board=document.createElement('div');holder.append(board);
       const pre=premoves(board);
       function test(guard,actual){

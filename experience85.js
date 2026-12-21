@@ -1,7 +1,7 @@
-import "./insights85.js?v=93";
+import "./insights85.js?v=94";
 import {el,save,get,today,add} from "./state84.js?v=84";
-import {rpc} from "./gallery.js?v=90";
-import {formatClock} from "./clocks.js?v=85";
+import {rpc} from "./gallery.js?v=94";
+import {formatClock} from "./clocks.js?v=94";
 import {courses} from "./courses.js?v=83";
 
 const prefs=[["motion85","motion","0"],["vibe85","vibe",false],["found85","found",false]];
@@ -179,9 +179,11 @@ window.paired85=id=>{
     else try{new Notification(label,{tag:"match85"});}catch{}
   }
 };
-let nextProbe=0;
+let nextProbe=0,probeGame;
 window.pair85=async g=>{
-  if(!g?.waiting||g.kind!=="queue"||!g.rated||g.seconds>=86400||document.hidden||Date.now()<nextProbe)return;
-  nextProbe=Date.now()+10000;
+  if(!g?.waiting||g.kind!=="queue"||g.seconds>=86400||document.hidden)return;
+  if(probeGame===g.id && Date.now()<nextProbe)return;
+  probeGame=g.id;
+  nextProbe=Date.now()+6000;
   try{return (await match("pair",{search_id:g.id})).id;}catch{return null;}
 };

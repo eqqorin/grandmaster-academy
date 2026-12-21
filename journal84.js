@@ -1,6 +1,6 @@
 import {el,add} from "./state84.js?v=84";
 import {Chess} from "./assets/chess.mjs";
-import {rpc} from "./gallery.js?v=90";
+import {rpc} from "./gallery.js?v=94";
 
 const pools=["Bullet","Blitz","Rapid","Classical","Daily"];
 el("pace84").add(new Option("All clocks",""));

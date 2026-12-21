@@ -37,7 +37,7 @@ body main>section:not(#home) :is(.controls,.rushControls,.switch78) button:not(.
 body main>section:not(#home) summary {cursor:pointer}
 body main>section:not(#home) button[hidden],body main>section:not(#home) [hidden] {display:none!important}
 body main :is(#players,#watch,#library,#review,#sprint,#progress,#catalog,#paths,#settings,#coach,#study:has(#studyChooser:not([hidden])),#realm,#support) {max-width:990px;margin-inline:auto}
-body main :is(#course,#creator,#chessDNA,#road,#rivalry,#ghost,#groups66,#circle,#account,#retryGames,#activity66,#adventure) {max-width:760px;margin-inline:auto}
+body main :is(#course,#creator,#road,#rivalry,#groups66,#circle,#account,#retryGames,#activity66,#adventure) {max-width:760px;margin-inline:auto}
 body main :is(#scanner,#importGame,#gameReview:has(#reviewWorkspace[hidden])) {max-width:680px;margin-inline:auto}
 body main :is(.feature66,.hub68)>h2 {max-width:780px;margin-inline:auto!important}
 body main :is(#sprint,#watch,#players) .galleryHeader {padding:0 0 10px!important;margin-bottom:6px;background:none!important}
