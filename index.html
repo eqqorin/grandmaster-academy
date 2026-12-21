@@ -591,11 +591,12 @@
   <link rel="stylesheet" href="academy88.css?v=89" />
   <link rel="stylesheet" href="finish92.css?v=93" />
   <link rel="stylesheet" href="members94.css?v=94" />
+  <link rel="stylesheet" href="rooms96.css?v=96" />
   <script defer src="board-colors.js?v=91"></script>
   <script defer src="pieces.js?v=93"></script>
   <script defer src="locale90.js"></script>
   <script defer src="table93.js?v=93"></script>
-  <script defer src="landing86.js?v=93"></script>
+  <script defer src="landing86.js?v=96"></script>
   <script type="module" src="account.js?v=94"></script>
   </head>
   <body class="locked81 visit86">
@@ -1103,6 +1104,13 @@
             <p id="chatError" role="status"></p>
             <div id="chatActions"></div>
           </details>
+          <details id="voice96" hidden>
+            <summary id="voiceTitle96">Voice chat · Off</summary>
+            <p id="voiceInfo96"></p>
+            <div id="voiceControls96"></div>
+            <small role="status" id="voiceStatus96"></small>
+            <audio id="peer96" autoplay playsinline></audio>
+          </details>
           <p id="liveMoves"></p>
           <small id="clockInfo"
             >Server clocks keep running during disconnections. Threefold
@@ -1117,6 +1125,10 @@
           <button id="me78"><span class="avatar78" aria-hidden="true"></span><span class="greeting94"><span class="only94">Welcome back, </span><b id="user78">My account</b></span><span id="flag78"></span><span id="elo94" hidden></span></button>
           <button id="streak78" data-go="activity66" title="Training streak and weekly missions"><span data-art="fire"></span><b>0-day streak</b></button>
         </div>
+        <button id="showLobby96" aria-controls="lounge96" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3h-7l-6 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8M8 12h5"/></svg>
+          Lobby chat <span aria-hidden="true">›</span>
+        </button>
         <p class="guestNote90">Guest practice stays in this browser. Only signed-in players earn official scores.</p>
         <article id="welcome84" class="block78" hidden>
           <h2>What would you like to improve?</h2>
@@ -1218,6 +1230,33 @@
           </div>
         </div>
       </div>
+    <aside id="lounge96" hidden aria-label="Lobby chat">
+      <div class="heading96">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3h-7l-6 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8M8 12h5"/></svg>
+        <h2>Lobby chat</h2>
+        <button id="hideLobby96" aria-label="Close lobby chat" title="Close lobby chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div id="prompt96" hidden>
+        <div><strong>Academy Coach</strong><small>Automated</small></div>
+        <p id="nudge96"></p><button id="queue96">Play online →</button>
+      </div>
+      <div class="stream96">
+        <p id="empty96">Connecting…</p>
+        <div id="feed96" role="log" aria-label="Member messages" aria-relevant="additions" tabindex="0"></div>
+        <button id="new96" hidden>New messages ↓</button>
+      </div>
+      <small id="notice96" role="status"></small>
+      <form id="write96">
+        <input id="say96" aria-label="Lobby message" placeholder="Message the lobby" required maxlength="280" autocomplete="off">
+        <button type="submit" title="Send" aria-label="Send lobby message" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 21 3l-8 18-2-8zM11 13 21 3"/></svg>
+        </button>
+      </form>
+      <small class="policy96">Members only · Last 24 hours<br>Be kind. Keep personal details private.</small>
+    </aside>
+    <dialog id="sheet96" aria-label="Lobby chat"></dialog>
     <div class="activity62">
       <span><strong id="royalOnline">—</strong> online</span>
       <button data-go="watch"><strong id="royalMatches">—</strong> live games</button>
@@ -2197,7 +2236,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v95 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v96 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
@@ -2210,16 +2249,16 @@
   <script defer src="review.js?v=94"></script>
   <script defer src="navigation.js?v=94"></script>
   <script type="module" src="academy.js?v=94"></script>
-  <script type="module" src="online.js?v=94"></script>
+  <script type="module" src="online.js?v=96"></script>
   <script type="module" src="gallery.js?v=94"></script>
   <script type="module" src="players.js?v=94"></script>
 <script type="module" src="discord-admin.js?v=94"></script>
-<script type="module" src="study.js?v=94"></script>
-<script type="module" src="boards.js?v=94"></script>
-<script type="module" src="community.js?v=94"></script>
-<script type="module" src="daily.js?v=94"></script>
-<script type="module" src="hub.js?v=94"></script>
-<script type="module" src="dashboard.js?v=94"></script>
+<script type="module" src="study.js?v=96"></script>
+<script type="module" src="boards.js?v=96"></script>
+<script type="module" src="community.js?v=96"></script>
+<script type="module" src="daily.js?v=96"></script>
+<script type="module" src="hub.js?v=96"></script>
+<script type="module" src="dashboard.js?v=96"></script>
 <script type="module" src="mentor80.js?v=94"></script>
 <script type="module" src="personal84.js?v=94"></script>
 <script type="module" src="experience85.js?v=94"></script>

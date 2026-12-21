@@ -1,3 +1,4 @@
+import {setupVoice} from "./voice96.js?v=96";
 const el = (id) => document.getElementById(id);
 function node(tag, text, parent, click) {
   const n = document.createElement(tag);
@@ -16,6 +17,7 @@ const labels = {
   chat: "Chat report",
 };
 export function setupContact(request) {
+  const voice = setupVoice();
   const call = (task, payload = {}) => request("contact", { task, ...payload });
   const box = el("chatBox"),
     log = el("chatLog"),
@@ -38,6 +40,7 @@ export function setupContact(request) {
     closed: "Closed",
   };
   function reset() {
+    voice(null);
     sequence++;
     clearTimeout(timer);
     room = null;
@@ -165,7 +168,7 @@ export function setupContact(request) {
         if (room && !room.ended && view !== "closed" && !document.hidden)
           timer = setTimeout(
             () => sync(),
-            view === "open" && box.open ? 3500 : 10000,
+            view === "open" && box.open ? 1800 : view === "pending" ? 2500 : 8500,
           );
       }
     }
@@ -181,6 +184,7 @@ export function setupContact(request) {
     if (game.result && !same) return;
     room = { id: game.id, ended: !!game.result };
     box.hidden = false;
+    voice(!game.result && game.seconds < 86400 ? game.id : null);
     if (room.ended) {
       sequence++;
       sending = false;

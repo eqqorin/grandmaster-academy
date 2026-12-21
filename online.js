@@ -2,7 +2,7 @@ import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=94";
 import { liveInput } from "./live-input.js?v=85";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=94";
-import {setupContact} from "./contact.js?v=65";
+import {setupContact} from "./contact.js?v=96";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=94";
 import { Chess } from "./assets/chess.mjs";

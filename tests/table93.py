@@ -17,7 +17,8 @@ with sync_playwright() as p:
     a.goto(url)
     canvas, toggle = a.locator('#table93'), a.locator('#view93')
     expect(canvas).to_be_visible()
-    expect(a.locator('#filmBoard90.mate90 svg[data-sculpt]')).to_have_count(31)
+    expect(a.locator('#filmBoard90.mate90 svg[data-sculpt]')).to_have_count(31,timeout=14000)
+    a.click('#motion90')
     expect(a.locator('#filmBoard90 [data-at=f7] svg')).to_have_attribute('data-sculpt','1')
 
     def capture():

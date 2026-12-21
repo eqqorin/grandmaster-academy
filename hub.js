@@ -6,9 +6,9 @@ import {
   button,
   root,
   progress,
-} from "./ui68.js?v=94";
-import { historyData } from "./profile68.js?v=94";
-import { lessons, leaveLessons } from "./lessons68.js?v=94";
+} from "./ui68.js?v=96";
+import { historyData } from "./profile68.js?v=96";
+import { lessons, leaveLessons } from "./lessons68.js?v=96";
 import { drills } from "./training.js?v=94";
 let ticket = 0,
   view = "home",
