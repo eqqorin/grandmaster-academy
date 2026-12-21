@@ -68,6 +68,11 @@ module.exports=async function match98(browser,baseURL,width){
         case "academy_flags":return send({[me]:"US",[them]:"US"});
         case "academy_region":return send({code:"US"});
         case "academy_room96":return send({items:[],slot:1});
+        case "academy-kingdom":
+          assert.equal(request.headers().authorization,"Bearer "+session.access_token);
+          assert.equal(data.op,"kingdom");
+          assert.ok(["pulse","away"].includes(data.period));
+          return send({online:2,completed:0,active:active?1:0});
         case "academy-public":
           calls.push(data.op);
           assert.equal(request.headers().authorization,"Bearer "+session.access_token);
@@ -120,6 +125,7 @@ module.exports=async function match98(browser,baseURL,width){
     await open();
     await visible("body.member94:not(.locked81) #online #lobby");
     await visible("#lobby #casual:enabled");
+    await page.waitForFunction(()=>document.getElementById("communityCounts").textContent==="2 online");
     await fits("Lobby");
     await find(mobile?"#rated":"#casual").click();
     phase="queue practice";

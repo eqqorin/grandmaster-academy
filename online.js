@@ -1086,7 +1086,19 @@ async function royalCounts(){
 }
 royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",royalCounts);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastInput=Date.now();royalCounts();});
+// A full navigation can fire visibilitychange while the document is being
+// discarded. Don't start an away request during a match reload or quick tab switch.
+let awayTimer99;
+window.addEventListener("pagehide",()=>clearTimeout(awayTimer99));
+document.addEventListener("visibilitychange",()=>{
+  clearTimeout(awayTimer99);
+  if(document.hidden){
+    awayTimer99=setTimeout(()=>{if(document.hidden)royalCounts()},350);
+    return;
+  }
+  lastInput=Date.now();
+  royalCounts();
+});
 
 import {initRealms} from "./realms.js?v=82";
 const seePlayer=initRealms(request,signedIn,honor);
