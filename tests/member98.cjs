@@ -57,7 +57,7 @@ module.exports=async function member98(browser,baseURL,width){
         case "academy_membership":return send({verified:true,handle:member});
         case "academy_admin_summary":
           return send(firstVisit ? null : {online:1,members:1,playing:0,waiting:0,accounts:1,
-            profiles:1,saved:1,newAccounts:1,synced:1,results:{today:0,total:0,rated:0,draws:0,checkmates:0}});
+            profiles:1,saved:1,newAccounts:1,synced:1,regions:{},results:{today:0,total:0,rated:0,draws:0,mates:0,timeouts:0}});
         case "academy_beta100":{
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
           const {op,payload}=body;
