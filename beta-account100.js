@@ -135,6 +135,7 @@ function panel(isAdmin) {
 
   let current, timer, snapshot = "", saving = false;
   let setupOwner = null, retryDelay = 3000, unconfirmed = false;
+  let reconcile = null;
   const retry = button("Try again", isAdmin ? "retryAdmin" : read, () => load());
   retry.hidden = true;
   root.append(retry);
@@ -148,6 +149,7 @@ function panel(isAdmin) {
     setupOwner = null;
     retryDelay = 3000;
     unconfirmed = false;
+    reconcile = null;
     retry.hidden = true;
     snapshot = "";
     root.hidden = true;
@@ -179,6 +181,18 @@ function panel(isAdmin) {
           " recorded paid · $" + data.remaining*5 + " available before fees";
       }
       content.replaceChildren(counter(data), review(data, load));
+    }
+    if (reconcile) {
+      const entry = isAdmin && data.entries.find(entry => entry.id === reconcile.id);
+      if (reconcile.op === "feedback" && data.test?.stage === "active")
+        info.textContent = "Feedback wasn’t saved. Check your answers and try again.";
+      if (reconcile.op === "record_paid" && entry?.test?.stage === "sending")
+        info.textContent = "Receipt not recorded. Check the transaction ID in PayPal. Do not send another payment.";
+      if (reconcile.op === "begin_payout" && entry?.test?.stage === "ready")
+        info.textContent = "Payout unavailable. Check the verified email before proceeding.";
+      if (reconcile.op === "approve_reward" && entry?.test?.stage === "review")
+        info.textContent = "Reward approval was not saved. Review the entry and try again.";
+      reconcile = null;
     }
     root.hidden = false;
   }
@@ -247,6 +261,7 @@ function panel(isAdmin) {
       // Keep drafts in this account's DOM. Recheck status after a failed write.
       if (isAdmin) content.replaceChildren();
       if (op === "apply") unconfirmed = true;
+      if (writing) reconcile = {op,id:payload.id};
       info.textContent = writing ? "Couldn’t confirm the change. Checking the latest status…" : "Beta status unavailable.";
       retry.hidden = writing || root.hidden;
     } finally {
