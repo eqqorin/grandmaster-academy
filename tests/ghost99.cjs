@@ -34,16 +34,18 @@ module.exports=async function(browser,baseURL,width){
     await go("coach");
     await waitText("#ghost99","0 reviewed games");
     const option=find("#amode option[value=ghost99]");
+    // Inspect the option itself. The parent select remains usable for other opponents.
+    const locked=()=>option.evaluate(el=>el.disabled && el.matches(":disabled"));
     assert.equal(await option.count(),1);
-    assert.ok(await option.isDisabled());
+    assert.ok(await locked());
     await review('[Result "1-0"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0',"w");
     await waitText("#ghost99","1 reviewed game");
-    assert.ok(await option.isDisabled());
+    assert.ok(await locked());
     assert.equal(await find("#ghostPlay99").count(),0);
     await review('[Result "1/2-1/2"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 1/2-1/2',"b");
     await waitText("#ghost99","2 reviewed games");
     assert.match(await find("#ghost99").innerText(),/8 of your moves/);
-    assert.ok(await option.isEnabled());
+    assert.ok(await option.evaluate(el=>!el.disabled && el.matches(":enabled")));
     await fits("Ghost Opponent coach");
     await find("#ghostSide99").selectOption("b");
     await find("#ghostPlay99").click();

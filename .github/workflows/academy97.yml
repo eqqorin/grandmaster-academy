@@ -37,7 +37,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/academy" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
           NODE_PATH="$RUNNER_TEMP/academy/node_modules" node tests/site97.cjs ${{ matrix.suite }}
   webkit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
