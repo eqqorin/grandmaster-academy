@@ -23,6 +23,8 @@ module.exports=async function member98(browser,baseURL,width){
   const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
+  let betaStatus=null, betaFull=false;
+  const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};
   const challengeActions=[];
   let challenge={id:"rook1",fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",rating:800,difficulty:790,
     ticket:"first",seq:0,path:[],ordinal:1,done:false,attempts:0,streak:0,solved:0};
@@ -53,6 +55,29 @@ module.exports=async function member98(browser,baseURL,width){
         case "user":return send(user);
         case "logout":logouts++;return send({});
         case "academy_membership":return send({verified:true,handle:member});
+        case "academy_admin_summary":
+          return send(firstVisit ? null : {online:1,members:1,playing:0,waiting:0,accounts:1,
+            profiles:1,saved:1,newAccounts:1,synced:1,regions:{},results:{today:0,total:0,rated:0,draws:0,mates:0,timeouts:0}});
+        case "academy_beta100":{
+          assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+          const {op,payload}=body;
+          if(op==="apply"){
+            assert.ok(firstVisit && !betaStatus);
+            assert.deepEqual(payload,betaRequest);
+            betaStatus="pending";
+          }
+          if(op==="accept"){
+            assert.ok(!firstVisit && !betaFull);
+            assert.equal(payload.id,"local-application");
+            betaFull=true;
+          }
+          const total=betaFull?{state:"full",accepted:10,remaining:0}:{state:"open",accepted:9,remaining:1};
+          if(op==="mine" || op==="apply")return send({...total,capacity:10,status:betaStatus,eligible:firstVisit&&!betaStatus});
+          assert.ok(!firstVisit && ["admin","accept"].includes(op));
+          return send({...total,capacity:10,pending:betaFull?0:1,entries:[
+            {...betaRequest,handle:"NewKnight",id:"local-application",status:betaFull?"accepted":"pending"}
+          ]});
+        }
         case "academy_first_profile":
           assert.equal(member,null);
           assert.deepEqual(body,{player_name:handle,starting_rating:800});
@@ -300,6 +325,27 @@ module.exports=async function member98(browser,baseURL,width){
     await go("?account=1");
     await mounted("account");
     await sync();
+    phase="verified beta applicant and administrator";
+    if(firstVisit){
+      await visible("#betaApply100");
+      for(const field of ["device","level"])await el("#betaApply100 [name="+field+"]").selectOption(betaRequest[field]);
+      await el("#betaApply100 textarea").fill(betaRequest.reason);
+      page.once("dialog",d=>d.accept());
+      await el("#betaApply100 button").click();
+      await el("#betaMember100").filter({hasText:"Application received"}).waitFor({state:"visible"});
+      assert.equal(await el("#betaApply100").count(),0);
+      assert.ok(await el("#adminPanel").isHidden());
+    }else{
+      await el("#adminPanel > summary").click();
+      await visible("#betaAdmin100 [data-op=accept]");
+      await fits("Admin beta queue");
+      page.once("dialog",d=>d.accept());
+      await el("#betaAdmin100 [data-op=accept]").click();
+      await el("#betaAdmin100").filter({hasText:"All spots filled"}).waitFor({state:"visible"});
+      assert.equal(await el("#betaAdmin100 :is([data-op=accept],[data-op=open])").count(),0);
+      await el("#adminPanel > summary").click();
+    }
+    phase="profile save and logout";
     await el("#custom82 > summary").click();
     await visible("#bio82");
     assert.equal(await el("#nickname82").innerText(),handle);

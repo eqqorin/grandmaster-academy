@@ -35,6 +35,11 @@
   "password": "Password",
   "google": "Continue with Google",
   "register": "Create account",
+  "betaTesting": "Beta testing",
+  "betaClosed": "Applications aren’t open yet. Creating an account won’t enroll you in the beta.",
+  "betaLeft": "Spots left",
+  "betaNext": "Open my application after signup",
+  "betaHow": "Your free account is permanent. Verify your email, then apply in My account. We review each application.",
   "send": "Send recovery code",
   "verify": "Verify code",
   "forgot": "Forgot password?",
@@ -190,7 +195,7 @@
           msg.textContent="Translating on this device…";
           pack=await device(code);
         }else if(Object.hasOwn(languages,code)){
-          loading??=fetch("./languages90.json").then(r=>{if(!r.ok)throw Error();return r.json();}).catch(e=>{loading=null;throw e;});
+          loading??=fetch("./languages90.json?v=100").then(r=>{if(!r.ok)throw Error();return r.json();}).catch(e=>{loading=null;throw e;});
           pack=(await loading)[code];
         }else if(restore){
           const cached=JSON.parse(get("device")||"null");
