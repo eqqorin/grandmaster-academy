@@ -113,8 +113,7 @@ function review(data, send) {
   return list;
 }
 
-const canApply = data => data.state === "open" && data.remaining > 0 &&
-  data.eligible === true && data.status === null;
+const canApply = data => data.state === "open" && data.eligible === true && data.status === null;
 let openingApplication = false;
 
 // Ignore late responses after a navigation, sign-out or account change.
@@ -149,10 +148,9 @@ function panel(isAdmin) {
       const available = canApply(data);
       if (!available && !Object.hasOwn(statuses, data.status)) return clear();
       info.textContent = available ? "Apply for a tester spot" : statuses[data.status];
-      // Preserve a draft and keyboard focus when only the spot count changes.
-      if (available && content.querySelector("form")) content.firstElementChild.replaceWith(counter(data));
-      else if (available) content.replaceChildren(counter(data), application(load));
-      else content.replaceChildren(counter(data));
+      // Preserve the form, draft and focus across availability refreshes.
+      if (!available) content.replaceChildren();
+      else if (!content.querySelector("form")) content.replaceChildren(application(load));
     } else {
       if (!Array.isArray(data.entries) || !Number.isInteger(data.pending)) throw Error();
       info.textContent = "";
@@ -191,9 +189,10 @@ function panel(isAdmin) {
       if (!response.ok) throw Error();
       const data = await response.json();
       if (!valid()) return;
-      if (!["closed","open","full"].includes(data.state) || !Number.isInteger(data.capacity) ||
+      if (!["closed","open","full"].includes(data.state)) throw Error();
+      if (isAdmin && (!Number.isInteger(data.capacity) || data.capacity < 1 ||
           !Number.isInteger(data.accepted) || data.accepted < 0 || data.accepted > data.capacity ||
-          data.remaining !== data.capacity - data.accepted || (data.state === "full") !== (data.remaining === 0)) throw Error();
+          data.remaining !== data.capacity - data.accepted || (data.state === "full") !== (data.remaining === 0))) throw Error();
       const next = JSON.stringify(data);
       if (afterSetup) {
         if (!canApply(data) || document.hidden) return clear();

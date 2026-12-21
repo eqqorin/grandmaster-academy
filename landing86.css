@@ -257,10 +257,7 @@ body.locked81[data-public-theme=light] #access90,body.guestStudy90[data-ui=light
   background:var(--base);color:var(--tone);font:14px/1.4 AcademySans,system-ui,sans-serif;
 }
 #access90:has(#authTitle90[data-t="register"]) > .betaNotice:not([hidden]) {display:block}
-#access90 .betaHead {display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-bottom:4px}
-#access90 .betaNotice strong {display:flex;align-items:center;gap:6px;color:var(--highlight)}
-#access90 .betaSpots {font-size:13px}
-#access90 #betaCount {margin-inline-start:3px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--letter)}
+#access90 .betaNotice strong {display:flex;align-items:center;gap:6px;margin-bottom:4px;color:var(--highlight)}
 #access90 .betaNotice svg {flex:none}
 #access90 .betaNotice[hidden] {display:none!important}
 #access90 #authTitle90 {font:700 23px/1.2 AcademySans,system-ui,sans-serif!important;margin:0;color:var(--letter)!important;letter-spacing:-.025em!important}
