@@ -88,8 +88,8 @@ body.locked81[data-public-theme=light] #credentials :is(#registerPlayer,#passwor
 #landing86 .mate90 [data-at=e8] {background:#ee8177}
 #landing86 .mate90 [data-at=e1]::after {content:"♛";position:absolute;top:-14%;right:-11%;display:grid;place-items:center;color:#291d10;background:#ffdc85;box-shadow:0 2px 4px #12092140;width:45%;aspect-ratio:1;border-radius:50%;font:700 4cqw/1 serif;z-index:2}
 #landing86 .diagram86 {direction:ltr;width:100%;aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);position:relative;isolation:isolate;overflow:hidden;border-radius:7px;container-type:inline-size;user-select:none}
-#landing86 .diagram86>div {position:relative;display:grid;place-items:center;background:#eee6d8;color:#776587;min-width:0;min-height:0}
-#landing86 .diagram86>div.dark86 {background:#927cad;color:#fff7e6}
+#landing86 .diagram86>div {position:relative;display:grid;place-items:center;background:var(--light);color:#445435;min-width:0;min-height:0}
+#landing86 .diagram86>div.dark86 {background:var(--dark);color:#fff7e6}
 #landing86 .diagram86>div.last86 {background:#ffdc85;color:#564443}
 #landing86 .diagram86>div.last86.dark86 {background:#c29762}
 #landing86 .diagram86 div>svg {width:89%;height:89%;position:absolute;filter:drop-shadow(0 1.5px 0 #25194429)}

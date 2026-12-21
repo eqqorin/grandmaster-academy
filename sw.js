@@ -1,11 +1,12 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "90";
+const cacheName = prefix + "91";
 const files = [
+  "board-colors.js?v=91",
   "assets/royal-knights89.webp","assets/academy-display-bold89.woff2","assets/academy-display-italic89.woff2",
   "assets/academy-display-OFL.txt","assets/lucide-LICENSE.txt",
   "academy88.css?v=89","guess88.js?v=90","opponent88.js?v=90",
-  "landing86.css?v=90","locale90.js","assets/practice90.json","languages90.json","landing86.js?v=90",
-  "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png","assets/review86.png",
+  "landing86.css?v=91","locale90.js","assets/practice90.json","languages90.json","landing86.js?v=90",
+  "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png?v=91","assets/review86.png?v=91",
   "experience85.css?v=85","experience85.js?v=90","insights85.js?v=88",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=90","scout84.js?v=84","journal84.js?v=90",
   "custom82.css?v=82","custom82.js?v=90",
@@ -14,13 +15,13 @@ const files = [
   "library-data.js?v=76", "move-coach.js?v=75",
   "live-input.js?v=85", "live-stream.js?v=73", "activity.js?v=85",
   "hub.js?v=90","practice.js?v=90","profile68.js?v=90","ui68.js?v=90","lessons68.js?v=90",
-  "discord-admin.js?v=90","daily.js?v=90","posters.js?v=67","comeback.js?v=67",
+  "discord-admin.js?v=90","daily.js?v=91","posters.js?v=91","comeback.js?v=67",
   "realms.js?v=82", "gallery.js?v=90", "players.js?v=90", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "contact.js?v=65", "study.js?v=90", "books.js?v=65", "entry.js?v=90","boards.js?v=90","community.js?v=90","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=85",
-  "puzzle/","puzzle/guest90.js","puzzle/puzzle.css?v=82","puzzle/puzzle.js?v=90","puzzle/bank.js?v=65",
+  "puzzle/","puzzle/guest90.js","puzzle/puzzle.css?v=91","puzzle/puzzle.js?v=90","puzzle/bank.js?v=65",
   "index.html", "clocks.js?v=85", "mate.js?v=88", "premove.js?v=84", "rush.js?v=90", "LICENSES.md", "sound.js?v=81",
-  "academy.css?v=83", "home.css?v=83", "views.css?v=83", "lobby.css?v=80", "lobby.js?v=90",
+  "academy.css?v=91", "home.css?v=91", "views.css?v=83", "lobby.css?v=80", "lobby.js?v=90",
   "dashboard.js?v=90", "games78.js?v=90", "assets/knight-study.svg",
   "app.webmanifest?v=60", "profile-storage.js?v=81", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
@@ -28,7 +29,7 @@ const files = [
     .split(" ")
     .map(x => x==="repertoire"?"repertoire.js":x + ".js?v=" + ({
       account:90, online:90, openings:90, academy:88, navigation:88,
-      arena:85, review:85, courses:83, pieces:80, appearance:80,
+      arena:85, review:85, courses:83, pieces:80, appearance:91,
       coach:80, config:"warm1", catalog:76,
     })[x]),
   ..."64.png 180.png 192.png 512.png chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"

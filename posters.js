@@ -77,6 +77,8 @@ async function render(canvas, row, date, reveal) {
     white,
     800,
   );
+  const style = getComputedStyle(document.documentElement);
+  const light = style.getPropertyValue("--light").trim(), dark = style.getPropertyValue("--dark").trim();
   const cell = 108,
     x0 = 108,
     y0 = 530,
@@ -94,8 +96,8 @@ async function render(canvas, row, date, reveal) {
     ctx.fillStyle = last
       ? "#f8ca50"
       : ((i % 8) + (i >> 3)) % 2
-        ? "#8e7250"
-        : "#f0e3c6";
+        ? dark
+        : light;
     ctx.fillRect(x, y, cell, cell);
     if (last) {
       ctx.strokeStyle = "#bc7b0c";

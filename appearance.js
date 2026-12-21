@@ -1,29 +1,8 @@
 (() => {
-  const E = (id) => document.getElementById(id),
-    key = "gm-appearance",
-    themes = {
-      amethyst: ["#ede5d9", "#927fa4"],
-      obsidian: ["#d5c8df","#393044"],
-      imperial: ["#f3db9e","#80603a"],
-      aurora: ["#dcf6ed", "#37706b"],
-      classic: ["#e7d5b1", "#91734f"],
-      forest: ["#eeeed2", "#769656"],
-      ocean: ["#dce8ef", "#547a99"],
-      slate: ["#d9dce1", "#737c8b"],
-      royal: ["#e9ddf4", "#48215f"],
-    },
-    defaults = {
-      theme: "amethyst",
-      piece: "vector",
-      light: "#ede5d9",
-      dark: "#927fa4",
-      coords: "on",
-      palette: "standard",
-    };
-  let cfg = { ...defaults };
-  try {
-    Object.assign(cfg, JSON.parse(localStorage.getItem(key) || "{}"));
-  } catch {}
+  const E = id => document.getElementById(id);
+  const board = window.academyBoardTheme;
+  const defaults = {...board.defaults, piece:"vector", coords:"on", palette:"standard"};
+  let cfg = {...defaults, ...board.read()};
   if(cfg.piece==="royalStaunton")cfg.piece="royal3d";
   const chars = "♔♕♖♗♘♙♚♛♜♝♞♟",
     solid = "♚♛♜♝♞♟",
@@ -134,10 +113,8 @@
     document.querySelectorAll(".board .sq").forEach(paint);
   }
   window.academyPaintBoard = () => document.querySelectorAll("#variants .board .sq").forEach(paint);
-  function apply() {
-    let colors = themes[cfg.theme] || [cfg.light, cfg.dark];
-    document.documentElement.style.setProperty("--light", colors[0]);
-    document.documentElement.style.setProperty("--dark", colors[1]);
+  function apply(save = true) {
+    const colors = board.apply(cfg);
     let pal =
       cfg.palette === "gold"
         ? ["#f5ce75", "#202124"]
@@ -155,8 +132,9 @@
     E("coordChoice").value = cfg.coords;
     E("paletteChoice").value = cfg.palette;
     all();
+    if (!save) return;
     try {
-      localStorage.setItem(key, JSON.stringify(cfg));
+      localStorage.setItem(board.key, JSON.stringify(cfg));
       E("appearanceStatus").textContent = "Appearance saved on this device.";
     } catch {
       E("appearanceStatus").textContent =
@@ -191,18 +169,15 @@
   ])
     E(id).onchange = () => {
       cfg[k] = E(id).value;
+      if (k === "theme") cfg.boardChoice = "player";
       apply();
     };
-  for (let [id, k] of [
-    ["lightChoice", "light"],
-    ["darkChoice", "dark"],
-  ])
+  for (const id of ["lightChoice", "darkChoice"])
     E(id).oninput = () => {
-      let colors = themes[cfg.theme] || [cfg.light, cfg.dark];
-      cfg.light = colors[0];
-      cfg.dark = colors[1];
+      cfg.light = E("lightChoice").value;
+      cfg.dark = E("darkChoice").value;
       cfg.theme = "custom";
-      cfg[k] = E(id).value;
+      cfg.boardChoice = "player";
       apply();
     };
   E("appearanceReset").onclick = () => {
@@ -225,5 +200,5 @@
       }
       changed.forEach(paint);
     }).observe(b, { childList: true, subtree: true });
-  apply();
+  apply(false);
 })();

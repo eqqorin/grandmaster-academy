@@ -143,10 +143,10 @@
       aspect-ratio: 1;
     }
     .light {
-      background: #e7d5b1;
+      background: var(--light);
     }
     .dark {
-      background: #91734f;
+      background: var(--dark);
     }
     .white {
       color: #fff9e9;
@@ -350,8 +350,8 @@
     }
 
     :root {
-      --light: #e7d5b1;
-      --dark: #91734f;
+      --light: #eeeed2;
+      --dark: #769656;
       --piecefont: Georgia, serif;
       --whitepiece: #fff9e9;
       --blackpiece: #17191d;
@@ -578,8 +578,8 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="academy.css?v=83" />
-  <link rel="stylesheet" href="home.css?v=83" />
+  ><link rel="stylesheet" href="academy.css?v=91" />
+  <link rel="stylesheet" href="home.css?v=91" />
   <link rel="stylesheet" href="views.css?v=83" />
   <link rel="stylesheet" href="lobby.css?v=80" />
   <link rel="stylesheet" href="coach80.css?v=80" />
@@ -587,8 +587,9 @@
   <link rel="stylesheet" href="custom82.css?v=82" />
   <link rel="stylesheet" href="coach84.css?v=84" />
   <link rel="stylesheet" href="experience85.css?v=85" />
-  <link rel="stylesheet" href="landing86.css?v=90" />
+  <link rel="stylesheet" href="landing86.css?v=91" />
   <link rel="stylesheet" href="academy88.css?v=89" />
+  <script defer src="board-colors.js?v=91"></script>
   <script defer src="pieces.js?v=80"></script>
   <script defer src="locale90.js"></script>
   <script defer src="landing86.js?v=90"></script>
@@ -708,11 +709,11 @@
         <h2><span data-t="inside">Inside the Academy</span></h2>
         <div class="shots86">
           <button data-shot86 aria-label="Enlarge Practice Arena screenshot">
-            <img loading="lazy" width="1152" height="710" src="assets/arena86.png" alt="Italian Game position on the practice board with move coach and move history">
+            <img loading="lazy" width="1152" height="710" src="assets/arena86.png?v=91" alt="Italian Game position on the practice board with move coach and move history">
             <span><span data-t="arena">Practice arena</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
           </button>
           <button data-shot86 aria-label="Enlarge Game Review screenshot">
-            <img loading="lazy" width="1110" height="720" src="assets/review86.png" alt="Game review showing the blunder on f6, the checkmate threat and the best defense">
+            <img loading="lazy" width="1110" height="720" src="assets/review86.png?v=91" alt="Game review showing the blunder on f6, the checkmate threat and the best defense">
             <span><span data-t="review">Game review</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
           </button>
         </div>
@@ -1551,9 +1552,9 @@
         <div class="settings-grid">
           <label
             >Board theme<select id="themeChoice">
+              <option value="forest">Standard green</option>
               <option value="amethyst">Academy amethyst</option>
               <option value="classic">Classic walnut</option>
-              <option value="forest">Forest green</option>
               <option value="ocean">Ocean blue</option>
               <option value="slate">Slate gray</option>
               <option value="royal">Royal purple</option>
@@ -1573,12 +1574,12 @@
             >Light squares<input
               type="color"
               id="lightChoice"
-              value="#e7d5b1" /></label
+              value="#eeeed2" /></label
           ><label
             >Dark squares<input
               type="color"
               id="darkChoice"
-              value="#91734f" /></label
+              value="#769656" /></label
           ><label
             >Coordinates<select id="coordChoice">
               <option value="on">Show</option>
@@ -2179,7 +2180,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v90 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v91 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
@@ -2187,7 +2188,7 @@
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=90"></script>
   <script type="module" src="arena.js?v=85"></script>
   <script defer src="catalog.js?v=76"></script>
-  <script defer src="appearance.js?v=80"></script>
+  <script defer src="appearance.js?v=91"></script>
   <script defer src="coach.js?v=80"></script>
   <script defer src="review.js?v=85"></script>
   <script defer src="navigation.js?v=88"></script>
@@ -2199,7 +2200,7 @@
 <script type="module" src="study.js?v=90"></script>
 <script type="module" src="boards.js?v=90"></script>
 <script type="module" src="community.js?v=90"></script>
-<script type="module" src="daily.js?v=90"></script>
+<script type="module" src="daily.js?v=91"></script>
 <script type="module" src="hub.js?v=90"></script>
 <script type="module" src="dashboard.js?v=90"></script>
 <script type="module" src="mentor80.js?v=90"></script>

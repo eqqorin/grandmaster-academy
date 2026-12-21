@@ -44,6 +44,8 @@ try:
             a.set_default_timeout(7000)
             member_open(a,'http://127.0.0.1:8105/?go=online')
             expect(a.locator('#liveBoard .sq')).to_have_count(64)
+            expect(a.locator('#liveBoard .sq.light').first).to_have_css('background-color','rgb(238, 238, 210)')
+            expect(a.locator('#liveBoard .sq.dark').first).to_have_css('background-color','rgb(118, 150, 86)')
             return a
         white_id=int(game['side']=='w')
         w=player(white_id)
