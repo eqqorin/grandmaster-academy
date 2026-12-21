@@ -3,7 +3,6 @@ import { project, publishable } from "./config.js?v=warm1";
 const dialog = document.getElementById("access90");
 const title = document.getElementById("authTitle90");
 const notice = dialog.querySelector(".betaNotice");
-const count = document.getElementById("betaCount");
 const info = document.getElementById("betaInfo");
 let timer, request;
 
@@ -28,15 +27,12 @@ async function refresh() {
       headers:{apikey:publishable,"Content-Type":"application/json"}, body:"{}"
     });
     if (!response.ok) throw Error();
-    const {state, capacity, accepted, remaining} = await response.json();
+    const {state} = await response.json();
     if (request !== controller || !active()) return;
-    if (!["open","closed"].includes(state) || !Number.isInteger(capacity) ||
-        !Number.isInteger(accepted) || accepted < 0 || remaining !== capacity-accepted || remaining < 1) {
+    if (state !== "open" && state !== "closed") {
       notice.hidden = true;
       return;
     }
-    const label = remaining + " / " + capacity;
-    if (count.textContent !== label) count.textContent = label;
     const key = state === "open" ? "betaHow" : "betaClosed";
     info.dataset.t = key;
     const message = window.publicLocale90.t(key);

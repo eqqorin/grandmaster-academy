@@ -22,6 +22,7 @@ create function auth.uid() returns uuid language sql stable as $$
 $$;
 
 \ir ../supabase/migrations/202612210001_beta100.sql
+\ir ../supabase/migrations/202612210002_beta_admin_counts.sql
 
 -- Local test identities. 0 is the owner, 1 predates recruitment, 15 is unverified.
 insert into auth.users (id, email_confirmed_at, created_at)
@@ -62,8 +63,9 @@ set local role anon;
 do $$
 declare s jsonb := public.academy_beta_status100();
 begin
-  assert s @> '{"state":"closed","remaining":10,"accepted":0,"capacity":10}'::jsonb;
-  assert not (s ?| array['entries','pending','handle','reason']);
+  assert s = '{"state":"closed"}'::jsonb;
+  assert not has_column_privilege(current_user,'academy_beta.cohort','accepted','select');
+  assert not has_column_privilege(current_user,'academy_beta.cohort','capacity','select');
   assert not has_table_privilege(current_user,'academy_beta.applications','select');
   assert not has_function_privilege(current_user,'public.academy_beta100(text,jsonb)','execute');
 end $$;
@@ -79,13 +81,16 @@ begin
   assert not has_table_privilege(current_user,'academy_beta.applications','insert');
   assert not has_table_privilege(current_user,'academy_beta.applications','select');
   assert not has_table_privilege(current_user,'academy_beta.cohort','update');
+  assert not has_column_privilege(current_user,'academy_beta.cohort','accepted','select');
+  assert not has_column_privilege(current_user,'academy_beta.cohort','capacity','select');
   perform public.test_identity(2);
   perform public.expect_denied('apply',application);
   perform public.expect_denied('open');
   perform public.expect_denied('admin');
   perform public.test_identity(0);
   s := public.academy_beta100('open','{}');
-  assert s @> '{"state":"open","remaining":10,"pending":0}'::jsonb;
+  assert s @> '{"state":"open","capacity":10,"accepted":0,"remaining":10,"pending":0}'::jsonb;
+  assert public.academy_beta_status100() = '{"state":"open"}'::jsonb;
   perform public.test_identity(14);
   perform public.expect_denied('apply',application||'{"reason":"x"}'::jsonb);
   perform public.expect_denied('apply',application||'{"device":"bogus"}'::jsonb);
@@ -96,10 +101,9 @@ begin
   perform public.expect_denied('apply',application);
   for i in 2..13 loop
     perform public.test_identity(i);
-    assert public.academy_beta100('mine','{}') @> '{"eligible":true}'::jsonb;
+    assert public.academy_beta100('mine','{}') = '{"state":"open","status":null,"eligible":true}'::jsonb;
     s := public.academy_beta100('apply',application);
-    assert s @> '{"status":"pending","remaining":10}'::jsonb;
-    assert not (s ? 'entries');
+    assert s = '{"state":"open","status":"pending","eligible":false}'::jsonb;
   end loop;
   perform public.expect_denied('apply',application);
   perform public.test_identity(0);
@@ -149,6 +153,6 @@ delete from auth.users where id = md5('player3')::uuid;
 set local role anon;
 do $$
 begin
-  assert public.academy_beta_status100() @> '{"state":"full","accepted":10,"remaining":0}'::jsonb;
+  assert public.academy_beta_status100() = '{"state":"full"}'::jsonb;
 end $$;
 rollback;

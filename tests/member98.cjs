@@ -72,7 +72,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
             betaFull=true;
           }
           const total=betaFull?{state:"full",accepted:10,remaining:0}:{state:"open",accepted:9,remaining:1};
-          if(op==="mine" || op==="apply")return send({...total,capacity:10,status:betaStatus,eligible:firstVisit&&!betaStatus&&!betaFull});
+          if(op==="mine" || op==="apply")return send({state:total.state,status:betaStatus,eligible:firstVisit&&!betaStatus&&!betaFull});
           assert.ok(!firstVisit && ["admin","accept"].includes(op));
           return send({...total,capacity:10,pending:betaFull?0:1,entries:[
             {...betaRequest,handle:"NewKnight",id:"local-application",status:betaFull?"accepted":"pending"}
@@ -142,6 +142,11 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   page.on("pageerror",e=>errors.push(e.stack||e.message));
   const el=s=>page.locator(s);
   const visible=s=>el(s).first().waitFor({state:"visible"});
+  const privateCounts=async()=>{
+    const section=el("#betaMember100");
+    assert.equal(await section.locator("#betaCount,.betaSpots,.betaCount100,progress,[role=progressbar]").count(),0);
+    assert.doesNotMatch(await section.innerText(),/spots? left|\d+\s*(?:\/|of)\s*\d+|\d+\s+spots?\b/i);
+  };
   const go=async to=>page.goto(baseURL+to,{waitUntil:"domcontentloaded"});
   const mounted=async id=>{
     await visible("body.member94:not(.locked81) #"+id);
@@ -179,6 +184,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       await visible("#betaApply100");
       await mounted("account");
       assert.equal(await el("#betaApply100").count(),1);
+      await privateCounts();
       assert.ok(!calls.includes("academy_beta100.apply"),"Opening must not submit the form");
       await fits("Automatic beta application");
       await el("#betaApply100 [data-op=skip]").click();
@@ -345,20 +351,28 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     phase="verified beta applicant and administrator";
     if(firstVisit){
       await visible("#betaApply100");
+      await privateCounts();
       for(const field of ["device","level"])await el("#betaApply100 [name="+field+"]").selectOption(betaRequest[field]);
       await el("#betaApply100 textarea").fill(betaRequest.reason);
       page.once("dialog",d=>d.accept());
       await el("#betaApply100 button[type=submit]").click();
       await el("#betaMember100").filter({hasText:"Application received"}).waitFor({state:"visible"});
       assert.equal(await el("#betaApply100").count(),0);
+      await privateCounts();
       assert.ok(await el("#adminPanel").isHidden());
     }else{
       await el("#adminPanel > summary").click();
       await visible("#betaAdmin100 [data-op=accept]");
+      const counter=el("#betaAdmin100 .betaCount100");
+      assert.match(await counter.innerText(),/1 spot left/);
+      assert.match(await counter.innerText(),/9 of 10 approved/);
+      assert.equal(await counter.locator("progress").getAttribute("value"),"9");
       await fits("Admin beta queue");
       page.once("dialog",d=>d.accept());
       await el("#betaAdmin100 [data-op=accept]").click();
       await el("#betaAdmin100").filter({hasText:"All spots filled"}).waitFor({state:"visible"});
+      assert.match(await counter.innerText(),/10 of 10 approved/);
+      assert.equal(await counter.locator("progress").getAttribute("value"),"10");
       assert.equal(await el("#betaAdmin100 :is([data-op=accept],[data-op=open])").count(),0);
       await el("#adminPanel > summary").click();
     }

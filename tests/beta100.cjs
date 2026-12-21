@@ -27,8 +27,7 @@ module.exports = async function beta100(browser, baseURL, width) {
         return route.fulfill({headers, json:{external:{google:true}}});
       if (url.pathname === rpc && method === "POST") {
         if (state === "offline") return route.fulfill({status:503, headers, json:{message:"Unavailable"}});
-        const accepted = {closed:0, open:9, full:10}[state];
-        return route.fulfill({headers, json:{state,capacity:10,accepted,remaining:10-accepted}});
+        return route.fulfill({headers, json:{state}});
       }
       if (url.pathname.startsWith("/auth/") || url.pathname.endsWith("/academy_beta100"))
         errors.push("Unexpected request to "+url.pathname);
@@ -38,7 +37,11 @@ module.exports = async function beta100(browser, baseURL, width) {
     page.setDefaultTimeout(7500);
     page.on("pageerror", error => errors.push(error.message));
     const loc = selector => page.locator(selector);
-    const notice = loc("#access90 .betaNotice"), count = loc("#betaCount"), info = loc("#betaInfo");
+    const notice = loc("#access90 .betaNotice"), info = loc("#betaInfo");
+    async function privateCounts() {
+      assert.equal(await notice.locator("#betaCount,.betaSpots,.betaCount100,progress,[role=progressbar]").count(),0);
+      assert.doesNotMatch(await notice.innerText(),/spots? left|\d+\s*(?:\/|of)\s*\d+|\d+\s+spots?\b/i);
+    }
     const visible = node => node.waitFor({state:"visible"});
     const hidden = node => node.waitFor({state:"hidden"});
     const join = () => page.goto(new URL("beta/?source=preview",base).href,{waitUntil:"commit"});
@@ -67,8 +70,8 @@ module.exports = async function beta100(browser, baseURL, width) {
 
     await signup("closed", join);
     await page.waitForURL(baseURL+"?join=1");
-    await visible(count.filter({hasText:/\b10\b.*\b10\b/s}));
     await visible(info.filter({hasText:/applications aren.t open yet/i}));
+    await privateCounts();
     assert.equal(await notice.locator("button:visible, input:visible, a:visible").count(),0);
     await fits();
     await loc("#switchAuth").click();
@@ -79,8 +82,8 @@ module.exports = async function beta100(browser, baseURL, width) {
     await loc("#theme90").click();
     await visible(loc("body[data-public-theme=light]"));
     await signup("open", reopen);
-    await visible(count.filter({hasText:/\b1\b.*\b10\b/s}));
     await visible(info.filter({hasText:/application opens automatically/i}));
+    await privateCounts();
     assert.equal(await notice.locator("input, button, a").count(),0);
     await fits();
     state = "full";
@@ -103,7 +106,7 @@ module.exports = async function beta100(browser, baseURL, width) {
     await hidden(notice);
     await fits();
     assert.deepEqual(errors, []);
-    console.log("BETA PASS",width,"closed, login, light, one spot, full, fresh visit, unavailable");
+    console.log("BETA PASS",width,"closed, login, light, private counts, full, fresh visit, unavailable");
   } finally {
     await ctx.close();
   }
