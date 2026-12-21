@@ -1,4 +1,6 @@
 import { puzzles } from "./library-data.js?v=76";
+import { PuzzleFlow } from "./puzzle-flow97.js?v=97";
+import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";
 import { courses, sections, examPositions } from "./courses.js?v=83";
@@ -17,6 +19,12 @@ const day = (offset = 0) => {
 };
 const weekStart=()=>day((new Date().getDay()+6)%7);
 const state = { wins: {}, tries: {}, days: {}, rating: 1000 };
+let flow, reviewing = false, loadingPack, waitingTurn, labTurn = 0;
+const queueKey = "gm84:" + window.academyLocalProfile + ":lab97";
+const saveQueue = () => {
+  try { localStorage.setItem(queueKey, JSON.stringify(flow.snapshot)); }
+  catch { el("mastery97").textContent = "Skipped positions will be remembered for this visit only."; }
+};
 try {
   Object.assign(state, JSON.parse(localStorage.getItem("gm-study")));
 } catch {}
@@ -92,7 +100,7 @@ function unlock() {
   }
 }
 window.reward = (id) => {
-  if (!state.wins[id]) {
+  if (!state.wins[id] && !flow?.won(id)) {
     state.wins[id] = day();
     state.days[day()] = (state.days[day()] || 0) + 1;
     persist();
@@ -115,6 +123,17 @@ const tips = {
   mateIn1: "Cover the escape squares and give check.",
   mateIn2: "Force a reply and mate on your next turn.",
   mateIn3: "Calculate three checks or threats and the two best replies.",
+};
+const extraTips = {
+  hangingPiece: "Check every attack and defense before capturing a loose piece.",
+  deflection: "Find a move that forces a defender away from its job.",
+  attraction: "Draw a target onto a square where the next move gains time.",
+  clearance: "Free a square or line for a better placed piece.",
+  interference: "Block the line between a defender and its target.",
+  quietMove: "Consider a threat that wins without an immediate check or capture.",
+  defensiveMove: "Identify the threat, then compare ways to stop it.",
+  endgame: "Compare king activity, pawn races and forcing moves.",
+  tactics: "Check both sides for checks, captures and threats.",
 };
 const title = (t) =>
   t.replace(/([A-Z0-9])/g, " $1").replace(/^./, (s) => s.toUpperCase());
@@ -215,7 +234,7 @@ function progress() {
   box.append(strengths);
   const resurrection = node("article","");
   resurrection.className = "panel";
-  const unresolved = pool.filter(([id]) => state.tries[id]?.errors && !state.wins[id]).length;
+  const unresolved = flow?.report().recovery || 0;
   resurrection.append(node("h3","Unfinished puzzles"),node("p",unresolved+" unresolved training puzzles. Turn previous errors into clean solves."));
   const retry = node("button","Challenge your mistakes",()=>{next(true);page("lab");});
   retry.className="primary";
@@ -252,7 +271,8 @@ function progress() {
   const hall=node("article","");
   hall.className="panel";
   hall.append(node("h3","Achievement Collection"),node("p","Earn permanent milestones through training. No purchases required."));
-  const cleanCount=Object.keys(state.wins).length;
+  const cleanCount=Object.keys(state.wins).length + attempts().reduce((n,[id,r])=>
+    n+(id.startsWith("extra97-") && Number.isInteger(r.mastered) ? r.mastered : 0),0);
   const courseCount=courses.filter((_,i)=>state.wins["unit"+i]).length;
   const recovered=pool.filter(([id])=>state.tries[id]?.errors && state.wins[id]).length;
   const achievements=[["First Steps",cleanCount,1],["Tactical Journey",cleanCount,25],["Century Club",cleanCount,100],["Dedicated Scholar",courseCount,5],["Comeback Artist",recovered,5],["Rising Legend",xp(),1000],["Royal Archivist",cleanCount,500],["Keeper of a Thousand",cleanCount,1000],["Evergreen",Object.keys(state.days).length,100],["Sentinel",Object.keys(state.questClaims||{}).filter(k=>k.endsWith(":sentinel")).length,12]];
@@ -286,9 +306,10 @@ function progress() {
   }
   const quests=node("article","");quests.className="panel";
   quests.append(node("h3","Daily Quests"),node("p","New objectives reset at local midnight. Rewards are local training XP."));
-  const today=day(), wins=Object.entries(state.wins).filter(([,d])=>d===today);
+  const today=day(), winsToday=state.days[today] || 0;
   state.questClaims ||= {};
-  for(const [id,label,count,target,reward] of [["practice","Master new exercises",wins.length,3,20],["course","Complete a new course exercise",wins.filter(([id])=>/^unit\d+$/.test(id)).length,1,20],["challenge","Master five new exercises",wins.length,5,30]]){
+  const coursesToday = Object.entries(state.wins).filter(([id,d])=>d===today && /^unit\d+$/.test(id)).length;
+  for(const [id,label,count,target,reward] of [["practice","Master new exercises",winsToday,3,20],["course","Complete a new course exercise",coursesToday,1,20],["challenge","Master five new exercises",winsToday,5,30]]){
     const key=today+":"+id, claimed=!!state.questClaims[key];
     const b=node("button",claimed?"Claimed": "Claim "+reward+" XP",()=>{if(state.questClaims[key]||count<target)return;state.questClaims[key]=true;state.bonus=(state.bonus||0)+reward;persist();unlock();progress();});
     b.disabled=claimed||count<target;quests.append(node("p",label+" · "+Math.min(count,target)+"/"+target),b);
@@ -320,9 +341,8 @@ function progress() {
   weeklyPlay.id="weeklyFive80";
   weeklyPlay.disabled=weeklyTrial().length!==5;
   quests.append(weeklyPlay);
-  const missing=pool.filter(r=>state.tries[r[0]]?.errors&&!state.wins[r[0]]);
   profile.append(node("p",Object.keys(state.days).length+" training days · "+(100-xp()%100)+" XP to your next level"),
-    node("button",missing.length?"Recover a missed puzzle · "+missing.length+" left":"Weekly five",()=>{if(!missing.length){return weeklyFive();}exam=[];chapter=-1;item=missing[0];restart();page("lab")}));
+    node("button",unresolved?"Recover a missed puzzle · "+unresolved+" left":"Weekly five",()=>{if(!unresolved){return weeklyFive();}next(true);page("lab")}));
   const milestones = [...box.children].filter(element=>!element.matches("article"));
   box.replaceChildren(quests);
   for (const [label, cards] of [
@@ -357,7 +377,7 @@ function plan() {
   const weak = stats().filter(([t,s]) => tips[t] && s.miss > s.passed);
   const target = weak[0]?.[0] || Object.keys(tips)[new Date().getDate() % Object.keys(tips).length];
   const i = nextCourse();
-  const misses = pool.filter(r => state.tries[r[0]]?.errors && !state.wins[r[0]]).length;
+  const misses = flow?.report().recovery || 0;
   const root = el("focusPlan");
   root.replaceChildren(
     node("h3", "Your personalized practice"),
@@ -533,59 +553,120 @@ function unit(i) {
   restart();
   page("lab");
 }
-const recentMix = [];
-function next(review = false) {
-  exam = [];
-  const target = Number(el("labDifficulty").value) || state.rating;
-  const candidates = pool.filter(([id, , , , t]) =>
-    review
-      ? state.tries[id]?.errors && !state.wins[id]
-      : !el("motif").value || t === el("motif").value,
-  );
-  if (!candidates.length) {
-    el("outcome").textContent = review
-      ? "No unresolved mistakes."
-      : "Puzzle data unavailable. Reload to retry.";
-    return;
-  }
-  const weakness = new Map();
-  for (const record of Object.values(state.tries)) {
-    if (!record?.theme) continue;
-    const gap = Math.max(0, (record.errors || 0) - (record.clean || 0));
-    weakness.set(record.theme, Math.min(180, (weakness.get(record.theme) || 0) + gap * 15));
-  }
-  const cost = ([id, , , rating, theme]) => {
-    const record = state.tries[id];
-    const weak = weakness.get(theme) || 0;
-    return Math.abs(rating - target) +
-      (state.wins[id] ? 4000 : 0) +
-      (item?.[0] === id ? 8000 : 0) -
-      (record?.errors && !state.wins[id] ? 120 : 0) -
-      (review ? 0 : weak);
-  };
-  const mixed = !review && !el("motif").value;
-  candidates.sort((a, b) => cost(a) - cost(b));
-  let chosen = candidates[0];
-  if (mixed) {
-    const fresh = candidates.filter(r => !state.wins[r[0]] && r[0] !== item?.[0]);
-    const available = fresh.length ? fresh : candidates.filter(r => r[0] !== item?.[0]);
-    const bestByTheme = new Map();
-    for (const r of available) if (!bestByTheme.has(r[4])) bestByTheme.set(r[4], r);
-    const options = [...bestByTheme.values()];
-    const varied = options.filter(r => !recentMix.includes(r[4]) && r[4] !== item?.[4]);
-    const different = options.filter(r => r[4] !== item?.[4]);
-    chosen = varied[0] || different[0] || options[0] || chosen;
-    recentMix.push(chosen[4]);
-    if (recentMix.length > 4) recentMix.shift();
-  }
-  chapter = -1;
-  item = chosen;
-  restart();
+function labMode() {
+  return !!item && chapter < 0 && !exam.length && !battle && !timedEvent;
 }
+function scheduleNext() {
+  const turn = labTurn;
+  // Finish the current move handler, then replace the board before the next
+  // paint. A navigation, restart or manually requested puzzle wins any race.
+  queueMicrotask(() => {
+    if (turn === labTurn && inLab && labMode() && !window.inMatch && finished) next(reviewing);
+  });
+}
+function labStats() {
+  const visible = labMode();
+  el("flow97").hidden = !visible;
+  el("puzzleModes97").hidden = !visible;
+  if (!visible || !flow) return;
+  const report = flow.report();
+  const theme = finished ? item[4] : reviewing ? "" : el("motif").value;
+  const group = report.motifs.find(m => m.theme === theme);
+  const stats = group || report;
+  el("rating97").textContent = "Puzzle rating · " + report.rating;
+  el("mastery97").textContent = (group ? title(theme) : "All themes") + " · " +
+    stats.mastered.toLocaleString() + " / " + stats.total.toLocaleString() + " mastered";
+  el("recovery97").hidden = reviewing || !report.recovery;
+  el("recovery97").textContent = "Review mistakes (" + report.recovery + ")";
+}
+window.academyPuzzle97 = () => flow?.report() || {
+  rating:state.rating, mastered:0, total:0, recovery:0, motifs:[]
+};
+let catalogReady;
+function catalog() {
+  if (!catalogReady) catalogReady = catalog97().then(({sets}) => {
+    flow.catalog = sets;
+    if (!sets.length) catalogReady = null;
+    for (const [theme, tip] of Object.entries(extraTips)) {
+      if (!tips[theme] && sets.some(s => s.motifs[theme])) {
+        tips[theme] = tip;
+        el("motif").add(new Option(title(theme), theme));
+      }
+    }
+    labStats();
+  }).catch(() => { catalogReady = null; });
+  return catalogReady;
+}
+// Load one relevant pack at a time. Never put expansion rows into the fixed
+// course/exam pool or block gameplay on an optional network request.
+async function loadPack(options) {
+  await catalog();
+  if (loadingPack) {
+    await loadingPack;
+    if (flow.choose(options)) return;
+  }
+  const set = flow.pack(options);
+  if (!set) return;
+  loadingPack = loadExtra97(set.name).then(rows => {
+    if (rows?.length === set.count) flow.add(rows, set.name);
+  }).catch(() => {}).finally(() => { loadingPack = null; });
+  await loadingPack;
+}
+async function next(review = false) {
+  if (!flow || window.inMatch) return;
+  const turn = ++labTurn;
+  const options = {review, target:Number(el("labDifficulty").value) || state.rating,
+    theme:review ? "" : el("motif").value, previous:item?.[0]};
+  let chosen = flow.choose(options);
+  let repeated = false;
+  if (!chosen) {
+    waitingTurn = turn;
+    el("outcome").textContent = "Checking for more positions…";
+    await loadPack(options);
+    if (turn !== labTurn || window.inMatch) return;
+    waitingTurn = undefined;
+    chosen = flow.choose(options);
+    if (!chosen) {
+      if (flow.pack(options)) {
+        el("outcome").textContent = "Couldn’t load the next puzzle. Reconnect and try again.";
+        return;
+      }
+      chosen = flow.choose(options, true);
+      if (!chosen) {
+        el("outcome").textContent = review
+          ? (flow.report().recovery ? "Reconnect to review the remaining mistakes." : "No unresolved mistakes.")
+          : "This theme is unavailable offline. Choose Adaptive mix or reconnect.";
+        return;
+      }
+      flow.reset(options);
+      repeated = true;
+    }
+  }
+  exam = [];
+  chapter = -1;
+  reviewing = review;
+  item = chosen;
+  flow.mark(chosen, review);
+  restart();
+  saveQueue();
+  if (repeated && !review) el("outcome").textContent = "All available positions seen. Starting another round.";
+  if (!review && Math.abs(chosen[3] - options.target) > 180) void loadPack(options);
+}
+window.openPuzzleLab97 = () => {
+  if (window.inMatch) return;
+  if (!labMode() || reviewing || finished) {
+    el("motif").value = "";
+    el("labDifficulty").value = "";
+    if (item) next();
+  }
+  page("lab");
+};
 function restart(challenge = null) {
   if (!item) return;
+  labTurn++;
   timedEvent = challenge;
   if(!exam.length || !battle?.rows.includes(item)) battle=null;
+  if (!labMode()) reviewing = false;
   const banner=el("battleBanner"); banner.hidden=!battle;
   if(battle) banner.textContent=battle.title+" · "+exam.length+" remaining · Solve without hints";
   game = new Chess(item[1]);
@@ -599,9 +680,7 @@ function restart(challenge = null) {
       : "Puzzle " +
         key() +
         " · Difficulty " +
-        item[3] +
-        " · Training estimate " +
-        state.rating;
+        item[3];
   const guided = chapter >= 0 && !exam.length;
   el("tip").hidden = !guided;
   el("spar").hidden = !guided;
@@ -609,15 +688,18 @@ function restart(challenge = null) {
     ? battle?.onPass ? "Challenge" : "Practical exam · " + exam.length + " remaining"
     : chapter >= 0
       ? item[4]
-      : "Puzzle lab";
+      : reviewing ? "Mistake recovery" : "Puzzle lab";
   el("idea").textContent = exam.length
     ? "Calculate the best line. Solve without hints or errors to pass."
-    : guided ? item[5] || tips[item[4]] : "Find the best continuation.";
+    : guided ? item[5] || tips[item[4]] : reviewing
+      ? "Solve without mistakes to clear this position." : "Find the best continuation.";
   el("outcome").textContent = "";
   el("another").hidden=chapter>=0||exam.length>0;
+  el("another").textContent = reviewing ? "Back to puzzles" : "Next puzzle";
   el("lessonIndex83").hidden=chapter<0&&!exam.length;
   el("continue").textContent=chapter<0?"Continue":"Next lesson";
   el("continue").hidden = true;
+  labStats();
   draw();
   speed.begin(timedEvent, key());
   bookmark85();
@@ -696,7 +778,7 @@ function tap(s) {
   else el("outcome").textContent = "Illegal move. Choose a marked square.";
 }
 function submit(m) {
-  const r = (state.tries[key()] ??= {
+  const r = (state.tries[flow?.recordKey(key()) || key()] ??= {
     theme: chapter >= 0 ? "courses" : item[4],
     total: 0,
     errors: 0,
@@ -708,12 +790,14 @@ function submit(m) {
     game.undo();
     window.academySound?.play("incorrect");
     r.errors++;
+    flow?.recovery(key(), true);
     assisted = true;
     bookmark85();
     speed.invalidate();
     persist();
     el("outcome").textContent =
       "That move is legal. Try a different line.";
+    labStats();
     draw();
     return;
   }
@@ -730,13 +814,14 @@ function submit(m) {
     const fast = speed.finish(assisted);
     if (timedEvent) el("again").textContent = "Practice again";
     r.total++;
-    if (chapter < 0 && !exam.length && !state.wins[key()])
+    if (labMode() && !reviewing && !flow?.won(key()))
       state.rating = Math.max(
         400,
         Math.min(2600, state.rating + (assisted ? -60 : 40)),
       );
     if (!assisted) {
       r.clean++;
+      flow?.recovery(key(), false);
       if(battle?.daily && battle.date===day()){
         state.questClaims ||= {};
         state.questClaims[battle.date+":daily:"+item[0]]=true;
@@ -749,7 +834,8 @@ function submit(m) {
       }
       battle?.onPass?.(key());
       window.dispatchEvent?.(new Event("mastery84"));
-      window.reward(key());
+      if (flow?.creditExtra(key(), day())) unlock();
+      else window.reward(key());
       if (fast) unlock();
     }
     const line = game.history({ verbose: true }),
@@ -794,6 +880,16 @@ function submit(m) {
       (game.isCheckmate() ? "Checkmate. " : "") +
       fact;
     el("continue").hidden = false;
+    if (labMode()) {
+      window.previousPuzzle97?.({fen:item[1],moves:line.map(move=>move.lan),title:title(item[4])});
+      labStats();
+      const remaining = reviewing && flow.report().recovery;
+      el("another").hidden = !remaining;
+      el("continue").textContent = !reviewing ? "Next puzzle" :
+        remaining ? "Next mistake" : "Back to puzzles";
+      if (reviewing && !remaining) el("outcome").textContent += " Mistakes cleared.";
+      else if (!reviewing || !assisted) scheduleNext();
+    }
   }
   draw();
 }
@@ -816,7 +912,7 @@ el("continue").onclick = () => {
     restart(timedEvent);
     return;
   }
-  if (chapter < 0) next();
+  if (chapter < 0) next(reviewing && flow.report().recovery > 0);
   else if (followingLesson()!==undefined) unit(followingLesson());
   else page("paths");
 };
@@ -840,15 +936,20 @@ el("rotate").onclick = () => {
 };
 el("again").onclick = () => restart(timedEvent);
 el("motif").onchange = el("labDifficulty").onchange = el("another").onclick = () => next();
-el("labReset").onclick=()=>{if(confirm("Reset training estimate to 1000? XP and completed puzzles are kept.")){state.rating=1000;el("labDifficulty").value="";recentMix.length=0;persist();next();}};
-el("retryMiss").onclick = () => next(true);
+el("labReset").onclick=()=>{if(confirm("Reset puzzle rating to 1000? XP and completed puzzles are kept.")){state.rating=1000;el("labDifficulty").value="";persist();next();}};
+el("retryMiss").onclick = el("recovery97").onclick = () => next(true);
+window.addEventListener("liveStart", () => { labTurn++; });
+window.addEventListener("online", () => {
+  if (flow && !flow.catalog.length) { catalogReady = null; void catalog(); }
+});
 window.addEventListener("visit", ({ detail }) => {
   inLab = detail === "lab";
+  if (!inLab) labTurn++;
   speed.visibility(inLab && !document.hidden);
   if (detail === "paths") syllabus();
   if (detail === "progress") progress();
   if (detail === "coach") plan();
-  if (detail === "lab" && !item) next();
+  if (detail === "lab" && !item && waitingTurn !== labTurn) next();
 });
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
@@ -857,7 +958,11 @@ if ("serviceWorker" in navigator)
 puzzles()
   .then((data) => {
     pool = data;
-    if (!item) next();
+    let snapshot;
+    try { snapshot = JSON.parse(localStorage.getItem(queueKey)); } catch {}
+    flow = new PuzzleFlow(pool, state, snapshot);
+    if (!item && (inLab || !el("lab").classList.contains("hidden"))) next();
+    void catalog();
     if (!el("paths").classList.contains("hidden")) syllabus();
     if (!el("progress").classList.contains("hidden")) progress();
   })
@@ -875,21 +980,22 @@ export function nextLesson() {
     open: () => { if (!window.inMatch) unit(Math.max(0, index)); }};
 }
 export function homePuzzle(level,theme="") {
-  const target=level || state.rating;
-  const choices=theme ? pool.filter(row=>row[4]===theme) : pool;
-  const won = choices.filter(row => state.wins[row[0]]).length;
-  let chosen = null, distance = Infinity;
-  for (const row of choices) {
-    if (won < choices.length && state.wins[row[0]]) continue;
-    const cost = Math.abs(row[3] - target);
-    if (cost < distance) { chosen = row; distance = cost; }
+  if (!flow) return null;
+  const options = {target:level || state.rating, theme, previous:item?.[0]};
+  const fresh = flow.choose(options);
+  // A device may have exhausted its local pack but have more online. Refresh
+  // the preview as soon as that pack arrives, without consuming a position.
+  if (!fresh && (!flow.catalog.length || flow.pack(options))) {
+    void loadPack(options).then(() => {
+      if (flow.choose(options)) window.dispatchEvent(new Event("puzzleReady97"));
+    });
   }
+  const chosen = fresh || flow.choose(options, true);
   if (!chosen) return null;
-  return {fen:chosen[1], rating:chosen[3], won, total:choices.length, topic:title(chosen[4]), open() {
+  const stats = flow.report();
+  const group = stats.motifs.find(m => m.theme === theme) || stats;
+  return {fen:chosen[1], rating:chosen[3], won:group.mastered, total:group.total, topic:title(chosen[4]), open() {
     if (window.inMatch) return;
-    exam = [];
-    chapter = -1;
-    item = chosen;
     el("motif").value = theme;
     const difficulty=el("labDifficulty");
     difficulty.querySelector("[data-dashboard]")?.remove();
@@ -899,7 +1005,19 @@ export function homePuzzle(level,theme="") {
       difficulty.add(choice);
     }
     difficulty.value = level ? String(level) : "";
+    if (!fresh) {
+      // Only next() may reset a completed cycle, after checking all packs.
+      next();
+      page("lab");
+      return;
+    }
+    flow.mark(chosen);
+    reviewing = false;
+    exam = [];
+    chapter = -1;
+    item = chosen;
     restart();
+    saveQueue();
     page("lab");
   }};
 }

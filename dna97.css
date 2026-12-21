@@ -1,0 +1,43 @@
+/* Use the existing light, dark and low-power Academy palettes. */
+:is(#dna97,#path97){margin-block:12px;min-width:0;overflow-wrap:anywhere}
+:is(#dna97,#path97):empty{display:none}
+:is(#dna97,#path97) small{display:block;font-size:.87rem;color:var(--ui-muted);line-height:1.45}
+:is(#dna97,#path97) p{margin:12px 0}
+#dna97 summary small{display:inline;margin-inline-start:12px;font-weight:500}
+#dna97 details details{margin-top:10px;border-top:1px solid var(--ui-line)}
+#dna97 details details summary{padding:12px 0;margin:0;min-height:44px}
+#dna97 details details small{margin-bottom:10px;max-width:76ch}
+#dna97 .skills97{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;margin:6px 0 16px}
+#dna97 .signal97{display:grid;grid-template-columns:1fr auto;align-content:start;gap:6px;min-width:0}
+#dna97 .signal97 b,#path97 .step97 small{color:var(--ui-accent)}
+#dna97 .signal97 :is(small,progress){grid-column:1/-1}
+#dna97 .signal97 progress{width:100%;height:7px;accent-color:var(--ui-accent);appearance:none;overflow:hidden;border:0;border-radius:6px;background:var(--ui-line)}
+#dna97 .signal97 progress::-webkit-progress-bar{background:var(--ui-line)}
+#dna97 .signal97 progress::-webkit-progress-value{background:var(--ui-accent)}
+#dna97 .signal97 progress::-moz-progress-bar{background:var(--ui-accent)}
+:is(#dna97,#path97) :is(.head97,.actions97){display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+:is(#dna97,#path97) .actions97{margin-block:14px}
+:is(#dna97,#path97) button{min-height:44px;padding:9px 16px;margin:0}
+#path97 .head97{margin-bottom:6px}
+#path97 .head97 h3{font:700 clamp(22px,3vw,28px)/1.22 var(--title92,Georgia,serif);margin:0 auto 0 0}
+#path97 select{min-height:44px;padding:7px 10px;font-size:1rem}
+#path97 .step97{display:grid;grid-template-columns:1fr auto minmax(84px,auto);align-items:center;gap:6px 18px;padding-block:8px;border-bottom:1px solid var(--ui-line);min-height:60px}
+#path97 .step97:first-child{border-top:1px solid var(--ui-line)}
+#path97 .step97 small{text-align:center}
+#path97 .step97 span{font-variant-numeric:tabular-nums}
+:is(#dna97,#path97) .crest97{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid currentColor;font:23px/1 Georgia,serif;vertical-align:middle;background:#231d2b;color:#edb17d}
+#dna97 .crest97{margin-inline-start:8px}
+:is(#dna97,#path97) .crest97[data-elo="1500"]{color:#e0e8ff}
+:is(#dna97,#path97) .crest97[data-elo="2000"]{color:#ffda78}
+@media(max-width:680px){
+  #dna97 .skills97{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  :is(#dna97,#path97) .actions97 button{flex:1 1 auto}
+  #path97 .step97{gap:5px 10px}
+}
+@media(max-width:420px){
+  #dna97 .skills97{grid-template-columns:1fr;gap:10px}
+  #dna97 .signal97{gap:3px}
+  #path97 .step97{grid-template-columns:1fr auto}
+  #path97 .step97 span{grid-area:2/1;font-size:.86rem;color:var(--ui-muted)}
+  #path97 .step97 :is(small,button){grid-area:1/2/3/3}
+}

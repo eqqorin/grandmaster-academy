@@ -1,0 +1,63 @@
+/* Keep puzzle choices together without changing the lesson board layout. */
+body main #lab .modes97,
+body.member94 main #tactics .modes97,
+body main #tactics .modes97,
+body.member94 main #paths .switch78,
+body main #paths .switch78 {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  width:min(100%,740px);
+  margin:0 auto 16px;
+  border:1px solid var(--ui-line);
+  align-items:stretch;
+}
+body main #paths .switch78,body.member94 main #paths .switch78 {
+  width:min(100%,640px);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+body main #lab .modes97 :is(button,a),body main #tactics .modes97 :is(button,a) {
+  font-size:14px;
+  white-space:normal;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body main #lab .modes97 [data-go=double97] {color:var(--ui-accent)!important}
+#flow97 {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:4px 14px;
+  padding-top:14px;
+  margin-top:14px;
+  border-top:1px solid var(--ui-line);
+}
+#flow97 small {grid-column:1;overflow-wrap:anywhere}
+body #flow97 #rating97 {color:var(--ui-text)!important;font-size:15px;font-weight:650}
+#recovery97 {grid-column:1 / -1;margin-top:8px}
+#starterNote97 {display:block}
+#replay97 {margin-top:12px}
+body #lab #flow97[hidden],body main #lab #puzzleModes97[hidden],body main #lab #recovery97[hidden],body main #tactics #replay97[hidden] {display:none!important}
+body main #practiceRows97 {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+body main #practiceRows97 button {white-space:normal;text-align:left;overflow-wrap:anywhere;min-width:0;padding:10px 12px}
+body #matches84 .journalRow88 .second97 {grid-column:1/-1;justify-self:start;display:block;padding:8px 12px;font-size:14px}
+body #journal84 #saved85[hidden]{display:none!important}
+#journal84 #mode84 {min-width:125px}
+body main #today67 .sub67 {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+body main #today67 .sub67 label {flex:1 1 140px;min-width:0}
+body main #today67 .sub67 select {max-width:100%}
+@media (max-width:640px) {
+  body main #lab .modes97,body.member94 main #tactics .modes97,body main #tactics .modes97 {
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:3px;
+    margin-bottom:10px;
+  }
+  body main #lab .modes97 :is(button,a),body main #tactics .modes97 :is(button,a) {
+    grid-column:span 2;
+    font-size:13px;
+    min-height:44px;
+    padding:4px 2px;
+  }
+  body main #lab .modes97 :nth-child(n+4),body main #tactics .modes97 :nth-child(n+4) {grid-column:span 3}
+  body main #paths .switch78,body.member94 main #paths .switch78 {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body #journal84 #mode84 {flex-basis:100%}
+  body main #flow97 {gap:4px 7px}
+}

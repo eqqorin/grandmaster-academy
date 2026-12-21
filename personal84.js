@@ -1,5 +1,5 @@
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
-import {guide84,startPlan84} from "./academy.js?v=94";
+import {guide84,startPlan84} from "./academy.js?v=97";
 import {puzzles} from "./library-data.js?v=76";
 import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=94";
 
@@ -125,6 +125,8 @@ function insight(){
   const games=week("played");
   const focus=window.coachFocus85?.();
   if(focus)return focus;
+  const measured=window.dnaFocus97?.();
+  if(measured)return measured;
   for(const t of week("reviews").flatMap(x=>x.themes))counts.set(t,(counts.get(t)||0)+1);
   const [topic,n]=[...counts].sort((a,b)=>b[1]-a[1])[0]||[];
   if(topic)return [topic,n+" position"+(n===1?"":"s")+" to revisit from your reviews in the last seven days."];
@@ -276,12 +278,12 @@ window.addEventListener("visit",({detail})=>{
   leave();
   if(detail==="coach")workout();
   if(detail==="rush" && !el("rushStart").onclick){
-    import("./rush.js?v=94").then(()=>{
+    import("./rush.js?v=97").then(()=>{
       el("rushStart").disabled=false;
     }).catch(()=>{el("rushStatus").textContent="Puzzle Rush unavailable. Reconnect and reopen this page.";});
   }
   if(detail==="home")home();
-  if(detail==="journal84")import("./journal84.js?v=94").then(m=>m.show()).catch(()=>{
+  if(detail==="journal84")import("./journal84.js?v=97").then(m=>m.show()).catch(()=>{
     el("journalStatus84").textContent="Game history unavailable. Reconnect and try again.";
   });
 });

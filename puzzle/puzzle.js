@@ -1,4 +1,5 @@
 import {guestDaily,loadPractice,savePractice} from "./guest90.js?v=93";
+import "../previous97.js?v=97";
 import {Chess} from "../assets/chess.mjs";
 import {project,publishable} from "../config.js?v=warm1";
 
@@ -159,7 +160,11 @@ async function action(kind,uci){
   el("promotion").hidden=el("manual").hidden=el("reconnect82").hidden=true;
   el("message").textContent="";
   try{
-    if(practice && kind!=="next")return render(practiceAction(kind,uci));
+    if(practice && kind!=="next"){
+      const result=practiceAction(kind,uci);
+      render(result);
+      return result.done && kind==="move";
+    }
     if(local){
       return await guestPuzzle(kind==="next");
     }
@@ -177,6 +182,7 @@ async function action(kind,uci){
     assignment=s;
     practice=null;
     render(s);
+    return kind==="move" && s.done && s.verdict==="solved";
   }catch{
     if(current)render(current);
     feedback("Couldn’t sync. Reload to resume the last saved move.","miss");
@@ -193,7 +199,12 @@ function play(m){
     game.undo();
     feedback("Checking…");
   }
-  action("move",m.lan);
+  action("move",m.lan).then(solved=>{
+    if(!solved || !done || busy || window.inMatch)return;
+    window.previousPuzzle97?.({fen:current.fen,moves:current.path,title:document.querySelector("h1").textContent},"daily");
+    // A challenge link identifies one specific position. Keep its result visible.
+    if(!requested)return action("next");
+  });
 }
 el("reconnect82").onclick=()=>location.reload();
 el("next").onclick=()=>{

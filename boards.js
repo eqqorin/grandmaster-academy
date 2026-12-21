@@ -1,6 +1,7 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
-import { request } from "./online.js?v=96";
+import { saveImport } from "./match-history97.js?v=97";
+import { request } from "./online.js?v=97";
 import { nextDrills, record, complete, initTraining } from "./training.js?v=94";
 const el = (id) => document.getElementById(id);
 const info = el("insight66"),
@@ -740,6 +741,12 @@ el("importGame").insertAdjacentHTML(
   "beforeend",
   '<form class="panel stack66" id="paste66"><label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label><label>Or paste one game<textarea id="text66" required maxlength="32000" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label><small>Up to 240 half-moves. The main line is imported without comments or variations.</small><button class="primary" value="analysis">Open in analysis</button><label>My side for review<select id="importSide79"><option value="w">White</option><option value="b">Black</option></select></label><button value="review">Review and find turning points</button><p id="error66" role="status"></p></form>',
 );
+const keepImport = el("paste66").insertBefore(document.createElement("label"),el("paste66").querySelector('button[value="analysis"]'));
+const keepBox = document.createElement("input");
+keepBox.type = "checkbox";
+keepBox.checked = window.academyLocalProfile !== "guest";
+keepImport.className = "check84";
+keepImport.append(keepBox," Keep the moves in Practice & imports on this device");
 el("file66").onchange = async (e) => {
   const f = e.target.files[0];
   if (!f) return;
@@ -758,8 +765,9 @@ el("paste66").onsubmit = (e) => {
     const history = g.history({ verbose: true });
     if (!history.length || history.length > 240) throw Error();
     const fen = checked(history[0].before);
+    if (window.inMatch) return;
+    if (keepBox.checked) saveImport(g,el("importSide79").value,history);
     if (e.submitter?.value==="review") {
-      if (window.inMatch) return;
       window.academyReview(g.pgn(),el("importSide79").value);
       record("import");
       return;

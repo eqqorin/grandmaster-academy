@@ -1,0 +1,88 @@
+#double97 {
+  max-width: min(910px, max(730px, 108vh));
+  margin: 0 auto;
+  color: var(--ui-text);
+  container-type: inline-size;
+}
+#double97 [hidden] {display:none!important}
+#double97 button {min-height:44px;touch-action:manipulation}
+#double97 :is(.dtHeading,.dtProgress,.dtActions,.dtTools,.dtSteps) {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+#double97 .dtHeading h2 {margin:0;font-size:clamp(25px,4.7cqi,36px)}
+#double97 .dtProgress {
+  margin:16px 0 6px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ui-muted)
+}
+#double97 .dtCount {font-weight:700;color:var(--ui-text)}
+#double97 .dtMeter {
+  display:block;height:5px;width:100%;border:none;appearance:none;
+  background:var(--ui-line);border-radius:5px;overflow:hidden;accent-color:var(--ui-accent);
+}
+#double97 .dtMeter::-webkit-progress-bar {background:var(--ui-line)}
+#double97 .dtMeter::-webkit-progress-value {background:var(--ui-accent)}
+#double97 .dtMeter::-moz-progress-bar {background:var(--ui-accent)}
+#double97 .dtPrompt {margin:19px 0 16px;text-align:center}
+#double97 .dtSide {margin:0 0 3px;font-size:14px;font-weight:700;color:var(--ui-accent)}
+#double97 :is(.dtQuestion,.dtEnd h3) {
+  font:700 clamp(20px,3.7cqi,28px)/1.25 "Academy Display", Georgia,serif;margin:0;
+  color:var(--ui-text);scroll-margin-block-start:100px;
+}
+#double97 .dtOptions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.7cqi,24px)}
+#double97 .dtOptions.dtStack {grid-template-columns:minmax(0,1fr);max-width:530px;margin-inline:auto}
+#double97 .dtOption {
+  display:flex;flex-direction:column;align-items:stretch;align-self:stretch;min-width:0;
+  padding:0;overflow:hidden;background:var(--ui-panel);border:2px solid var(--ui-line);
+  color:var(--ui-text);font:inherit;text-align:center;opacity:1;
+}
+#double97 .dtOption:disabled {cursor:default;opacity:1}
+#double97 .dtOption[data-solved="true"],#double97 .dtOption:enabled:hover {
+  border-color:var(--ui-accent);color:var(--ui-accent)
+}
+#double97 .dtOption:focus-visible {outline:3px solid var(--ui-accent);outline-offset:3px}
+#double97 .dtBoard {
+  width:100%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  aspect-ratio:1;container-type:inline-size;flex:none;pointer-events:none;
+}
+#double97 .dtBoard>span {position:relative;display:grid;place-items:center;min-height:0;min-width:0}
+#double97 .dtLight {background:var(--light)}
+#double97 .dtDark {background:var(--dark)}
+#double97 .dtMoved {box-shadow:inset 0 0 0 12cqi #ffce3480}
+#double97 .dtCheck {background:radial-gradient(#ff5d51,#e88474)}
+#double97 .dtBoard svg {display:block;width:100%;height:100%;position:absolute;inset:0}
+#double97 .dtBoard [data-rank]::before,#double97 .dtBoard [data-file]::after {
+  position:absolute;z-index:1;font:700 clamp(10px,3.2cqi,14px)/1 system-ui;
+  color:#17151c;text-shadow:0 0 2px #fff,0 0 3px #fff;
+}
+#double97 .dtBoard [data-rank]::before {content:attr(data-rank);top:2%;left:3%}
+#double97 .dtBoard [data-file]::after {content:attr(data-file);right:4%;bottom:3%}
+#double97 .dtLine {
+  display:grid;place-content:center;font-weight:700;min-height:44px;flex:1;
+  padding:6px;font-size:clamp(13px,2.2cqi,16px);
+}
+#double97 .dtResponse {
+  text-align:center;line-height:1.55;color:var(--ui-text);margin:14px auto;
+  max-width:72ch;text-wrap:pretty;scroll-margin-block:100px;
+}
+#double97 .dtActions>button {flex:1 1 auto}
+#double97 .dtSteps {justify-content:center;margin-top:12px;gap:6px}
+#double97 .dtSteps>button {font-size:14px;border:1px solid transparent;padding-inline:10px}
+#double97 .dtSteps>button[aria-pressed="true"] {border-color:var(--ui-accent);color:var(--ui-accent)}
+#double97 .dtTools {justify-content:center;gap:6px;margin:16px 0 4px}
+#double97 .dtTools button {background:transparent;border-color:transparent;font-size:14px;color:var(--ui-accent)}
+#double97 .dtTools button:hover {text-decoration:underline}
+#double97 .dtCopyStatus:not(:empty) {display:block;color:var(--ui-text);font-size:14px}
+#double97 .dtCopyStatus:empty {display:none}
+#double97 .dtLink {min-width:0;width:100%}
+#double97 .dtNote {display:block;color:var(--ui-muted);text-align:center;padding:4px 0 16px}
+#double97 .dtEnd {margin:25px auto;max-width:560px;text-align:center;padding:clamp(18px,5cqi,40px)}
+#double97 .dtEnd p {margin:12px 0 20px}
+@container (max-width:560px) {
+  #double97 .dtProgress {margin-top:9px;font-size:13px}
+  #double97 .dtPrompt {margin:14px 0}
+  #double97 .dtTools button,#double97 .dtSteps button {padding-inline:6px;font-size:13px}
+  #double97 .dtResponse {font-size:14px}
+}
+@container (max-width:460px) {
+  #double97 .dtOptions:not(.dtStack) .dtBoard>span::before,
+  #double97 .dtOptions:not(.dtStack) .dtBoard>span::after {display:none}
+}

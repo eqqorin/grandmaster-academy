@@ -1,12 +1,12 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=94";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=97";
 import { liveInput } from "./live-input.js?v=85";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=94";
-import {setupContact} from "./contact.js?v=96";
+import {setupContact} from "./contact.js?v=97";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=94";
 import { Chess } from "./assets/chess.mjs";
-import { access, currentAccess, signedIn } from "./account.js?v=94";
+import { access, currentAccess, signedIn } from "./account.js?v=97";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";

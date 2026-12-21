@@ -1,0 +1,86 @@
+#second97 {
+  max-width: 1110px;
+  margin-inline: auto;
+}
+#second97 :is(.sc-head,.sc-line) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+#second97 > .sc-head { margin-bottom: 16px }
+#second97 :is(h2,h3,p) { margin:0 }
+#second97 .sc-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0,1.15fr) minmax(325px,1fr);
+  gap: clamp(12px,2vw,24px);
+}
+#second97 :is(.sc-board-panel,.sc-panel,.sc-block) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  min-width: 0;
+  gap: 12px;
+}
+#second97 .sc-panel:only-child, #second97 > .sc-panel { max-width: 580px }
+#second97 .sc-block {
+  border-top: 1px solid var(--ui-line);
+  padding-block: 12px 2px;
+  gap: 6px;
+}
+#second97 .sc-block h3 { font-size: 1rem }
+#second97 .sc-block p { font-size: .94rem }
+#second97 .sc-block button { flex: 1 1 auto }
+#second97 :is(label,details[open]) {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: .92rem;
+}
+#second97 :is(select,input,textarea) { width: 100%; min-width: 0; font-size: 16px }
+#second97 :is(input,textarea) { box-sizing: border-box; padding: 10px }
+#second97 :is(select,button:not(.sq)) { min-height: 44px }
+#second97 small:empty { display: none }
+#second97 summary {
+  color: var(--ui-accent);
+  cursor: pointer;
+  padding-block: 8px;
+}
+#second97 .sc-eyebrow { font-weight: 650; letter-spacing: .08em; color: var(--ui-accent) }
+#second97 .sc-choice {
+  padding: 8px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+}
+#second97 .sc-choice span { font-size: .9rem }
+#second97 .board {
+  display: grid;
+  grid-template-columns: repeat(8,minmax(0,1fr));
+  grid-template-rows: repeat(8,minmax(0,1fr));
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#second97 .sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  touch-action: manipulation;
+}
+#second97 span.sq { cursor: default }
+#second97 .piece-custom > svg { width: 95%; height: 95%; pointer-events: none }
+#second97 .sq.sc-mark { box-shadow: inset 0 0 0 4px #dd9a27 }
+#second97 .sq:focus-visible { z-index: 2; outline-offset: -4px }
+@media(max-width:780px){
+  #second97 .sc-grid { grid-template-columns: minmax(0,1fr) }
+  #second97 :is(.sc-board-panel,.sc-panel) { padding: 12px }
+  #second97 .sc-board-panel { gap: 8px }
+  #second97 .board { max-width: 460px; margin-inline: auto }
+}

@@ -6,9 +6,9 @@ import {
   button,
   root,
   progress,
-} from "./ui68.js?v=96";
-import { historyData } from "./profile68.js?v=96";
-import { lessons, leaveLessons } from "./lessons68.js?v=96";
+} from "./ui68.js?v=97";
+import { historyData } from "./profile68.js?v=97";
+import { lessons, leaveLessons } from "./lessons68.js?v=97";
 import { drills } from "./training.js?v=94";
 let ticket = 0,
   view = "home",
@@ -88,7 +88,7 @@ function road(r, d) {
       stage < 600
         ? "arena"
         : stage < 800
-          ? "tactics"
+          ? "lab"
           : stage < 1000
             ? "endings"
             : "explorer",
@@ -101,6 +101,7 @@ function road(r, d) {
     ["Review your game", "gameReview"],
   ];
   steps.forEach(([name, id], i) => nav(plan, i + 1 + ". " + name, id, i === 0));
+  nav(plan, "Training paths · 1000, 1500, 2000", "progress");
   if (!d.named) nav(plan, "Account", "account");
 }
 async function render(id) {

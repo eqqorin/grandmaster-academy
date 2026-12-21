@@ -1,6 +1,8 @@
 import {el,add} from "./state84.js?v=84";
 import {Chess} from "./assets/chess.mjs";
-import {rpc} from "./gallery.js?v=94";
+import {rpc} from "./gallery.js?v=97";
+import {signedIn} from "./account.js?v=97";
+import {isMatch,localReviews} from "./match-history97.js?v=97";
 
 const pools=["Bullet","Blitz","Rapid","Classical","Daily"];
 el("pace84").add(new Option("All clocks",""));
@@ -56,11 +58,33 @@ function repertoire(){
     }catch{add(parent,"small","This saved line could not be read.");}
   }
 }
-async function review(g,button){
+function showPractice(){
+  const root=el("practiceRows97");
+  root.replaceChildren();
+  const {rows,temporary}=localReviews();
+  if(temporary)add(root,"small","Storage unavailable. Some recent games may only last for this visit.");
+  if(!rows.length)add(root,"p","Your bot games, practice sessions and saved imports will appear here.");
+  else add(root,"small","Up to 20 recent games of each type on this device.");
+  for(const row of rows){
+    const b=add(root,"button",[row.type,row.name,date(row.stamp)].filter(Boolean).join(" · "));
+    b.type="button";
+    b.onclick=()=>{
+      if(window.inMatch||!b.isConnected)return;
+      try {
+        const game=new Chess();
+        game.loadPgn(row.pgn);
+        window.academyReview(row.pgn,row.side==="b"?"b":"w");
+      }catch{
+        b.disabled=true;
+        b.textContent+=" · Unable to read saved moves";
+      }
+    };
+  }
+}
+async function review(g,button,second=false){
   if(window.inMatch)return;
   button.disabled=true;
   try{
-    if(g.pgn)return window.academyReview(g.pgn,g.side);
     const chess=new Chess(),me=window.academyHome84?.name||"You",them=g.opponent||"Former player";
     const gen=version;
     for(const [i,u] of g.moves.entries()){
@@ -70,36 +94,38 @@ async function review(g,button){
     }
     chess.header("White",g.side==="w"?me:them,"Black",g.side==="b"?me:them,"Result",g.result,"Event","Academy",
       "TimeControl",g.seconds>=86400?"1/"+g.seconds:g.seconds+"+"+g.inc);
-    window.academyReview(chess.pgn(),g.side);
+    if(second)window.openSecond97(chess.pgn(),g.side);
+    else window.academyReview(chess.pgn(),g.side);
   }catch{el("journalStatus84").textContent="Couldn’t replay this game.";}
   finally{button.disabled=false;}
 }
 function showRows(){
   const root=el("matches84");root.replaceChildren();
-  const local=(!query.pace && (!query.mode||query.mode==="local"))?
-    stored("gm-practice78:"+window.academyLocalProfile).filter(g=>g?.pgn&&
-      (!query.outcome||result(g)===query.outcome)&&(!query.seat||g.side===query.seat)&&
-      (!query.since_day||g.stamp>=Date.parse(query.since_day))&&
-      (g.name||"").toLowerCase().includes(query.opponent_name.toLowerCase())):[];
-  const combined=[...local,...games].sort((a,b)=>new Date(b.stamp)-new Date(a.stamp));
-  for(const g of combined){
+  for(const g of games){
     const group=add(root,"div","");
     group.className="journalRow88";
     const b=add(group,"button",""),outcome={W:"Win",D:"Draw",L:"Loss"}[result(g)];
     b.dataset.score=result(g);
-    if(!g.pgn&&g.opponent){
+    if(g.opponent){
       add(b,"strong",outcome+" · Review game");
       const who=add(group,"button",g.opponent);
       who.dataset.opponent88=g.opponent;
       who.setAttribute("aria-label",g.opponent+" · View stats");
-    }else add(b,"strong",outcome+" · "+(g.pgn?g.name:"vs Former player"));
+    }else add(b,"strong",outcome+" · vs Former player");
     add(b,"span",date(g.stamp)+" · "+(g.side==="w"?"White":"Black"));
     const clock=g.seconds>=86400?g.seconds/86400+"d":g.seconds/60+"+"+g.inc;
-    add(b,"small",g.pgn?"Practice · Local":g.pool+" "+clock+" · "+(g.rated?"Rated":"Casual")+" · "+g.reason);
-    if(!g.pgn&&!g.moves.length){b.disabled=true;add(b,"small","No moves played");}
-    else b.onclick=()=>review(g,b);
+    add(b,"small",[g.pool+" "+clock,g.rated?"Rated":"Casual",g.reason].filter(Boolean).join(" · "));
+    if(!g.moves.length){b.disabled=true;add(b,"small","No moves played");}
+    else {
+      b.onclick=()=>review(g,b);
+      const second=add(group,"button","Second Chance");
+      second.className="second97";
+      second.setAttribute("aria-label","Second Chance · "+(g.opponent||"Former player")+" · "+date(g.stamp));
+      second.onclick=()=>review(g,second,true);
+    }
   }
-  el("journalStatus84").textContent=combined.length?combined.length+" results · Select a game to review":"No games match these filters.";
+  el("journalStatus84").textContent=games.length?games.length+(games.length===1?" match":" matches")+" · Select a game to review":
+    Object.values(query).some(Boolean)?"No matches with these filters.":"No completed casual or rated matches yet.";
   repertoire();
 }
 async function load(more=false){
@@ -111,14 +137,21 @@ async function load(more=false){
     el("matches84").replaceChildren();
   }
   el("more84").hidden=true;
+  if(!signedIn()){
+    trends={};graph();repertoire();
+    el("journalStatus84").textContent="Sign in to view your completed casual and rated matches.";
+    return;
+  }
   el("journalStatus84").textContent="Loading games…";
   try{
-    const data=await rpc("academy_game_log",{...query,mode:query.mode==="local"?"":query.mode,
+    const data=await rpc("academy_game_log",{...query,
       before_time:cursor?.stamp||null,before_id:cursor?.id||null});
     if(epoch!==version)return;
     if(!Array.isArray(data?.games))throw Error();
-    if(query.mode!=="local")games.push(...data.games);
-    cursor=data.more?games.at(-1):null;
+    games.push(...data.games.filter(g=>isMatch(g)&&Array.isArray(g.moves)&&
+      (!query.mode||g.rated===(query.mode==="rated"))));
+    // Advance through raw pages even if an entire page is excluded.
+    cursor=data.more?data.games.at(-1):null;
     if(!more){
       trends=data.trends||{};
       el("pool84").value=query.pace||pools.find(p=>trends[p]?.points?.length)||"Rapid";
@@ -130,8 +163,16 @@ async function load(more=false){
     showRows();el("journalStatus84").textContent="Online history unavailable. Reconnect and search again.";
   }finally{if(epoch===version)el("more84").hidden=!cursor;}
 }
-export function show(){load();}
+export function show(){showPractice();load();}
+window.addEventListener("identityChanged",()=>{
+  ++version;
+  games=[];trends={};cursor=null;
+  for(const id of ["matches84","practiceRows97","graph84","lines84","journalStatus84"])el(id).replaceChildren();
+  el("more84").hidden=true;
+  if(!el("journal84").classList.contains("hidden"))show();
+});
 el("pool84").onchange=graph;
+el("mode84").onchange=show;
 el("lookup84").onclick=show;
 el("more84").onclick=()=>load(true);
 el("opponent84").onkeydown=e=>{if(e.key==="Enter")show();};

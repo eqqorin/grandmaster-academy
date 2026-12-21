@@ -1,4 +1,4 @@
-import {rpc} from "./gallery.js?v=94";
+import {rpc} from "./gallery.js?v=97";
 const el=id=>document.getElementById(id);
 const fonts=[["classic","Classic",0],["book","Book",0],["mono","Notation",1],["rounded","Rounded",10],["display","Royal",30]];
 const badges=[["","No title",0],["scout","Puzzle Scout",1],["tactician","Tactician",10],["master","Tactics Master",30],["grandmaster","Academy Grandmaster",100]];

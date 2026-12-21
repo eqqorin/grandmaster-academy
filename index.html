@@ -592,12 +592,17 @@
   <link rel="stylesheet" href="finish92.css?v=93" />
   <link rel="stylesheet" href="members94.css?v=94" />
   <link rel="stylesheet" href="rooms96.css?v=96" />
+  <link rel="stylesheet" href="academy97.css?v=97" />
+  <link rel="stylesheet" href="puzzle-analysis97.css?v=97" />
+  <link rel="stylesheet" href="double97.css?v=97" />
+  <link rel="stylesheet" href="dna97.css?v=97" />
+  <link rel="stylesheet" href="second97.css?v=97" />
   <script defer src="board-colors.js?v=91"></script>
   <script defer src="pieces.js?v=93"></script>
   <script defer src="locale90.js"></script>
   <script defer src="table93.js?v=93"></script>
-  <script defer src="landing86.js?v=96"></script>
-  <script type="module" src="account.js?v=94"></script>
+  <script defer src="landing86.js?v=97"></script>
+  <script type="module" src="account.js?v=97"></script>
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -643,7 +648,7 @@
             <button class="link86" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
           <div class="quick90">
-            <button data-practice="tactics"><span data-t="puzzles">Puzzles</span></button>
+            <button data-practice="lab"><span data-t="puzzles">Puzzles</span></button>
             <button data-visit="openings90"><span data-t="opening">Openings</span></button>
             <button class="link86" data-visit="lesson86"><span data-t="demo">See how it works</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
           </div>
@@ -763,12 +768,15 @@
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
       ><button data-page="arena">Practice arena</button
-      ><button data-page="tactics">Puzzles</button
+      ><button data-page="tactics">Starter puzzles</button
+      ><button data-page="double97">Double Take</button
+      ><button data-page="creator">Creator Academy</button
+      ><button data-page="journal84">My games</button
       ><button data-page="settings">Settings</button
       ><button data-page="coach">My coach</button
       ><button data-page="gameReview">Game review</button
       ><button data-page="paths">Learn</button
-      ><button data-page="lab">Puzzle lab</button
+      ><button data-page="lab">Puzzle Lab</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
       <button data-page="dailyThree">Your Daily Three</button>
@@ -785,6 +793,8 @@
       <button data-page="captures">Capture Drill</button>
       <button data-page="support">Feedback &amp; support</button>
     </nav>
+    <section id="double97" class="hidden"></section>
+    <section id="second97" class="hidden"></section>
     <section id="road" class="hidden hub68"><h2>Road to 1000</h2><div class="body68"></div></section>
     <section id="creator" class="hidden hub68"><h2>Creator Academy</h2><div class="body68"></div><div id="creatorBoard" class="board" aria-label="Creator Academy position" hidden></div></section>
     <section class="hidden" id="guessElo">
@@ -853,7 +863,7 @@
           </div>
         </div>
         <div class="line88 source88">
-          <button data-go="tactics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Puzzles</button>
+          <button data-go="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Puzzles</button>
           <span><span id="day88"></span>Lichess games · Glicko-2 ratings</span>
         </div>
       </div>
@@ -871,6 +881,7 @@
           <h2 id="prompt67"></h2>
           <p id="feedback67" role="status"></p>
           <div id="actions67" class="controls"></div>
+          <div data-previous97="trio" hidden></div>
           <div id="detail67"></div>
           <div id="poll67" hidden></div>
         </div>
@@ -911,7 +922,7 @@
     <section class="hidden feature66" id="scanner"><h2>Scan a board</h2></section>
     <section class="hidden feature66" id="chessClock"><h2>Chess clock</h2></section>
     <section class="hidden feature66" id="endings"><h2>Endgame tablebase</h2></section>
-    <section class="hidden feature66" id="retryGames"><h2>Second chance</h2></section>
+    <section class="hidden feature66" id="retryGames"><h2>Review mistakes</h2></section>
     <section class="hidden feature66" id="circle"><h2>Friends</h2></section>
     <section class="hidden feature66" id="activity66"><h2>Streaks & missions</h2></section>
     <section id="players" class="hidden">
@@ -1196,7 +1207,7 @@
               </div>
             </article>
             <article class="block78" id="archive78">
-              <div class="heading78"><h2>Game history</h2><button id="import78" data-go="importGame">Import game</button></div>
+              <div class="heading78"><h2>Game history</h2><button id="import78" type="button">Practice &amp; imports</button></div>
               <div id="recent78"></div>
               <small id="historyNote78" role="status"></small>
               <button class="history84" id="findGames84">Search game history</button>
@@ -1210,7 +1221,8 @@
               </div>
               <span aria-hidden="true" class="medal94 crown94"></span><div id="peek67" class="wood78" aria-hidden="true"></div>
               <div class="sub67">
-                <button data-go="tactics">All puzzles</button>
+                <button data-go="lab">All puzzles</button>
+                <button data-go="double97">Double Take</button>
                 <label>Focus <select id="goal67" aria-label="Training focus"></select></label>
               </div>
             </article>
@@ -1439,7 +1451,7 @@
       </div>
     </section>
     <section id="tactics" class="hidden">
-      <div class="switch78"><button data-go="lab">Puzzle Lab</button><button data-go="rush">Puzzle Rush</button><a href="puzzle/">Daily puzzle</a><button data-go="guessElo">Guess the Elo</button></div>
+      <div class="switch78 modes97" aria-label="Puzzle modes" role="group"><button data-go="lab">Puzzle Lab</button><button data-go="double97">Double Take</button><button data-go="rush">Puzzle Rush</button><a href="puzzle/">Daily puzzle</a><button data-go="guessElo">Guess the Elo</button></div>
       <div class="layout">
         <div class="panel">
           <p id="tturn">Loading chess rules…</p>
@@ -1448,6 +1460,7 @@
             <button id="tretry">Retry</button
             ><button id="tnext">Next puzzle</button>
           </div>
+          <div data-previous97="regular" hidden></div>
         </div>
         <div class="panel">
 
@@ -1455,7 +1468,8 @@
           <p id="ttask"></p>
           <p id="tfeedback" aria-live="polite"></p>
           <p id="tstats"></p>
-          <small>Solve on your first try to earn mastery.</small>
+          <small id="starterNote97">Solve on your first try to earn mastery.</small>
+          <button id="replay97" type="button" hidden>Replay starter set</button>
         </div>
       </div>
     </section>
@@ -1668,6 +1682,7 @@
       <article class="panel turn85" id="coachTurn85" hidden></article>
       <button class="primary" id="resume85" hidden></button>
       <article class="panel" id="plan84"><small id="day84"></small><h3 id="goalTitle84"></h3><p id="why84"></p><ol id="session84"></ol><button class="primary" id="start84">Start training</button></article>
+      <div id="dna97"></div>
       <details class="panel fold78" id="progress85"><summary>Game improvement report</summary><div id="comparison85"></div></details>
       <details class="panel fold78" id="recoveries85"><summary>Comeback Challenge</summary><div id="record85"></div></details>
       <div id="mentor80">
@@ -1725,17 +1740,22 @@
         <div id="lines84"></div><div class="line84"><button data-go="book">My repertoire</button><button data-go="explorer">Opening explorer</button></div>
       </details>
       <div class="panel">
-        <div class="line84"><input type="search" id="opponent84" placeholder="Search by opponent" maxlength="40" aria-label="Opponent"><button id="lookup84" class="primary">Search</button></div>
+        <div class="line84"><select id="mode84" aria-label="Match type"><option value="">All matches</option><option value="rated">Rated</option><option value="casual">Casual</option></select><input type="search" id="opponent84" placeholder="Search by opponent" maxlength="40" aria-label="Opponent"><button id="lookup84" class="primary">Search</button></div>
         <details class="fold78"><summary>Filters</summary><div class="pair84">
           <label>Time control<select id="pace84"></select></label>
           <label>Result<select id="result84"><option value="">All results</option><option value="W">Win</option><option value="D">Draw</option><option value="L">Loss</option></select></label>
           <label>Color<select id="side84"><option value="">Both sides</option><option value="w">White</option><option value="b">Black</option></select></label>
-          <label>Game type<select id="mode84"><option value="">All games</option><option value="rated">Rated</option><option value="casual">Casual</option><option value="local">On this device</option></select></label>
           <label>Since (UTC)<input type="date" id="since84"></label><button id="reset84">Clear filters</button>
         </div></details>
-        <details id="saved85" class="fold78" hidden><summary>Saved reviews</summary><div></div></details>
         <p id="journalStatus84" role="status"></p><div id="matches84"></div><button hidden id="more84">Load more</button>
       </div>
+      <details id="practice97" class="panel fold78">
+        <summary>Practice &amp; imports</summary>
+        <p>Practice games and imports are saved on this device. They stay out of your match record.</p>
+        <button data-go="importGame">Import game</button>
+        <div id="practiceRows97" class="line84"></div>
+        <details id="saved85" class="fold78" hidden><summary>Saved reviews</summary><div></div></details>
+      </details>
     </section>
     <section id="gameReview" class="hidden">
       <div class="head70">
@@ -1833,6 +1853,8 @@
       <div class="switch78" aria-label="Learning options" role="group">
         <button data-go="coach">My coach</button>
         <button data-go="study">Study library</button>
+        <button data-go="progress">My progress</button>
+        <button data-go="creator">Creator Academy</button>
       </div>
       <div id="syllabus"></div>
     </section>
@@ -1885,6 +1907,13 @@
       </div>
     </section>
     <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
+      <div class="switch78 modes97" id="puzzleModes97" aria-label="Puzzle modes" role="group">
+        <button data-go="double97">Double Take</button>
+        <button data-go="rush">Puzzle Rush</button>
+        <a href="puzzle/">Daily puzzle</a>
+        <button data-go="guessElo">Guess the Elo</button>
+        <button data-go="tactics">Starter puzzles</button>
+      </div>
       <div class="layout">
         <div>
           <div id="campaignClock" hidden>
@@ -1895,6 +1924,7 @@
           </div>
           <div class="board" id="studyBoard"></div>
           <div id="promote" class="controls"></div>
+          <div data-previous97="regular" hidden></div>
         </div>
         <div class="panel">
           <small id="level"></small>
@@ -1907,6 +1937,10 @@
             <button id="continue" class="primary" hidden>Continue</button>
             <button id="tip">Hint</button><button id="again">Retry</button>
             <button id="another">Next puzzle</button><button id="lessonIndex83" hidden data-go="paths">Lessons</button><button id="rotate">Flip</button>
+          </div>
+          <div id="flow97">
+            <small id="rating97"></small><small id="mastery97"></small>
+            <button id="recovery97" hidden>Review mistakes</button>
           </div>
           <details class="fold78"><summary>Practice settings</summary>
       <div class="controls">
@@ -1973,6 +2007,7 @@
         <progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress>
         <small id="royalLevel"></small>
       </div>
+      <div id="path97"></div>
       <div id="metrics"></div>
     </section>
     <section id="study" class="hidden">
@@ -2236,33 +2271,37 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v96 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v97 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
   <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=81"></script>
-  <script defer src="cinematic.js"></script><script defer src="openings.js?v=90"></script>
-  <script type="module" src="arena.js?v=94"></script>
+  <script defer src="cinematic.js"></script><script defer src="openings.js?v=97"></script>
+  <script type="module" src="previous97.js?v=97"></script>
+  <script type="module" src="arena.js?v=97"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=93"></script>
-  <script defer src="coach.js?v=80"></script>
+  <script defer src="coach.js?v=97"></script>
   <script defer src="review.js?v=94"></script>
-  <script defer src="navigation.js?v=94"></script>
-  <script type="module" src="academy.js?v=94"></script>
-  <script type="module" src="online.js?v=96"></script>
-  <script type="module" src="gallery.js?v=94"></script>
-  <script type="module" src="players.js?v=94"></script>
-<script type="module" src="discord-admin.js?v=94"></script>
-<script type="module" src="study.js?v=96"></script>
-<script type="module" src="boards.js?v=96"></script>
-<script type="module" src="community.js?v=96"></script>
-<script type="module" src="daily.js?v=96"></script>
-<script type="module" src="hub.js?v=96"></script>
-<script type="module" src="dashboard.js?v=96"></script>
-<script type="module" src="mentor80.js?v=94"></script>
-<script type="module" src="personal84.js?v=94"></script>
-<script type="module" src="experience85.js?v=94"></script>
-<script type="module" src="entry.js?v=94"></script>
+  <script defer src="navigation.js?v=97"></script>
+  <script type="module" src="academy.js?v=97"></script>
+  <script type="module" src="online.js?v=97"></script>
+  <script type="module" src="gallery.js?v=97"></script>
+  <script type="module" src="players.js?v=97"></script>
+<script type="module" src="discord-admin.js?v=97"></script>
+<script type="module" src="study.js?v=97"></script>
+<script type="module" src="boards.js?v=97"></script>
+<script type="module" src="community.js?v=97"></script>
+<script type="module" src="daily.js?v=97"></script>
+<script type="module" src="hub.js?v=97"></script>
+<script type="module" src="dashboard.js?v=97"></script>
+<script type="module" src="mentor80.js?v=97"></script>
+<script type="module" src="personal84.js?v=97"></script>
+<script type="module" src="experience85.js?v=97"></script>
+  <script type="module" src="dna97.js?v=97"></script>
+  <script type="module" src="double97.js?v=97"></script>
+  <script type="module" src="second97.js?v=97"></script>
+  <script type="module" src="entry.js?v=97"></script>
   </template>
 </body>
 </html>

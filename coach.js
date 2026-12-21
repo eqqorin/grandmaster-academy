@@ -145,7 +145,7 @@
       open:
         a.filter((x) => x.level > 0).length +
         b.filter((x) => x.level > 0).length,
-      tac: t.filter((x) => x.clean).length,
+      tac: t.filter((x) => x.clean).length + (window.academyPuzzle97?.().mastered || 0),
       attempt: a.reduce((n, x) => n + (x.attempts || 0), 0),
     };
   }
@@ -196,17 +196,17 @@
     E("coachMission").replaceChildren();
     let items = [
       ["Recall a new opening line", m.open > d.base.open, "review"],
-      ["Solve a new tactical puzzle cleanly", m.tac > d.base.tac, "tactics"],
+    ["Solve a new tactical puzzle cleanly", m.tac > d.base.tac, "lab"],
       [
         "Practice your focus: " + skills[d.weakest],
         false,
-        ["library", "tactics", "arena", "arena", "course"][d.weakest],
+    ["library", "lab", "arena", "arena", "course"][d.weakest],
       ],
     ];
     for (let [label, done, target] of items) {
       let b = node("button", (done ? "✓ " : "") + label);
       b.style.cssText = "display:block;width:100%;text-align:left;margin:8px 0";
-      b.onclick = () => page(target);
+      b.onclick = () => openDestination97(target);
       E("coachMission").append(b);
     }
     E("coachNotice").textContent =
