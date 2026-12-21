@@ -1,17 +1,32 @@
 import { guestDaily } from "./puzzle/guest90.js?v=93";
-import {historyRow,showMyFlag} from "./history80.js?v=90";
-import { recallQueue,openDrill,recallStatus } from "./training.js?v=85";
+import {historyRow,showMyFlag} from "./history80.js?v=94";
+import { recallQueue,openDrill,recallStatus } from "./training.js?v=94";
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=90";
-import { quickStart, request, prepareSearch } from "./online.js?v=90";
-import { formatClock, pool } from "./clocks.js?v=85";
-import { homePuzzle, nextLesson } from "./academy.js?v=93";
+import { signedIn } from "./account.js?v=94";
+import { quickStart, request, prepareSearch } from "./online.js?v=94";
+import { formatClock, pool } from "./clocks.js?v=94";
+import { homePuzzle, nextLesson } from "./academy.js?v=94";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
-import { flag,rpc } from "./gallery.js?v=90";
+import { flag,rpc } from "./gallery.js?v=94";
 
 const el = id => document.getElementById(id);
+// The signed-out landing page and guest dashboard keep their existing layout.
+if (signedIn()) {
+  document.body.classList.add("member94");
+  const option = el("mini94"), key = "gm-mini94:" + window.academyLocalProfile;
+  try { option.checked = localStorage.getItem(key) === "on"; } catch {}
+  const showBoards = () => document.body.classList.toggle("boards94", option.checked);
+  showBoards();
+  option.onchange = () => {
+    showBoards();
+    try { localStorage.setItem(key,option.checked ? "on" : "off"); } catch {}
+  };
+  // Keep DOM and keyboard order aligned with the visual columns.
+  el("archive78").after(el("recommend78"));
+  el("archive78").before(el("today67"));
+}
 const art = {
   play: "M3 6h5m5 0h8M3 18h9m5 0h4M13 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M17 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
   bot: "M4 6h16v14H4zM12 6V2m-2 0h4M8 11v2m8-2v2m-6 3h4M1 12v2m22-2v2",
@@ -255,6 +270,7 @@ function identity(name) {
   el("user78").textContent = player || (signedIn() ? "My Account" : "Guest");
   el("myAccount78").querySelector("span").textContent = player || "My account";
   el("flag78").textContent = "";
+  el("elo94").hidden = true;
 }
 async function reloadHome(force=false) {
   if (!homeVisible()) return;
@@ -273,6 +289,10 @@ async function reloadHome(force=false) {
     if (rev !== generation || !homeVisible()) {if(rev===generation) refreshed=0;return;}
     active = !!data.active;
     identity(data.name);
+    if (named && Number.isFinite(data.rating) && data.rating>0) {
+      el("elo94").textContent = data.rating + " Elo";
+      el("elo94").hidden = false;
+    }
     window.academyHome84=data;
     window.dispatchEvent(new CustomEvent("home84",{detail:data}));
     if(homeVisible())training();
@@ -325,7 +345,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=93");
+      const {show} = await import("./games78.js?v=94");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

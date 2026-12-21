@@ -1,6 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
-import { add, button, controls, paint, sideName } from "./ui68.js?v=90";
-import { record } from "./training.js?v=85";
+import { add, button, controls, paint, sideName } from "./ui68.js?v=94";
+import { record } from "./training.js?v=94";
 
 const cell = i => "abcdefgh"[i % 8]+(8-(i>>3));
 const all = Array.from({length:64},(_,i)=>cell(i));

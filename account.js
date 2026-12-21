@@ -245,6 +245,12 @@ function cacheSession(value) {
 export function signedIn() {
   return !!session;
 }
+// Avoid yielding a live move to the rendering work in its input handler.
+// Expiring credentials still go through the usual shared refresh below.
+export function currentAccess() {
+  return session && (!session.expires_at || session.expires_at >= Date.now()/1000 + 90)
+    ? session.access_token : null;
+}
 export async function access() {
   if (!session) return null;
   if (session.expires_at && session.expires_at < Date.now() / 1000 + 90) {

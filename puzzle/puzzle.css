@@ -77,3 +77,10 @@ header {background:#1c1a28}
 #board {box-shadow:0 0 0 1px #101018a8,0 0 0 3px #37303e,0 0 0 4px #dfbf8347,0 9px 21px -8px #03010da0}
 .actions :is(button,.button):not(.gold) {background:#302d40;border-color:var(--stroke)}
 .actions .gold {background:linear-gradient(112deg,#ffe7ad,#f3ce86 55%,#ebbf79);box-shadow:inset 0 1px #fff8,inset 0 -2px #70390744}
+
+body.member94 {background:radial-gradient(ellipse 80% 520px at 50% 0,#42265564,transparent),#0d0c15;--panel:#191724;--gold:#ffda93;--muted:#c1bccc;--stroke:#393445}
+.member94 header {background:#15131f}
+.member94 h1 {font-family:Georgia,serif;letter-spacing:-.025em}
+.member94 #side {background:#ffda9312;color:var(--gold);padding:9px 12px;border-radius:20px}
+.member94 .actions {border-radius:16px}
+.member94 .actions button {border-radius:11px}

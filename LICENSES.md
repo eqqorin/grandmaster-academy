@@ -44,3 +44,7 @@ The Academy commissioned no third-party assets for this update. The twilight cam
 ## Academy 3D pieces
 
 The original meshes, materials and lighting for assets/sculpt93.webp are defined in tools/sculpt93.py. Blender renders the twelve pieces offline. The site uses the compressed render without external meshes, textures or runtime graphics libraries.
+
+## Member illustrations for v94
+
+The ivory knight and castle scene (`assets/court94.webp`) and the four study icons (`assets/emblems94.webp`) were generated for Grandmaster Academy using OpenAI image generation. These original illustrations are separate from the existing Academy emblem, board and piece sets.

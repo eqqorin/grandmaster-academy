@@ -58,6 +58,7 @@
     flipped = E("trainingSide").value === "b";
     E("reviewWorkspace").hidden = E("trainSummary").hidden = true;
     E("performance84").hidden=E("alts84").hidden=true;
+    E("performance84").open=false;
     E("turn85").hidden=true;
     E("line70").open = false;
     E("reviewBoard").replaceChildren();
@@ -967,7 +968,6 @@
   function summary84(){
     const root=E("performance84"),both=E("both84"),miss=E("missed84");
     root.hidden=false;both.replaceChildren();miss.replaceChildren();
-    const lines=[];
     for(const side of ["w","b"]){
       const sample=rows.filter(r=>r.side===side);
       if(!sample.length)continue;
@@ -975,14 +975,24 @@
       const quality=Math.round(100*sample.reduce((n,r)=>n+Math.exp(-Math.min(r.loss,10)/3),0)/sample.length);
       const strength=sample.length<10?"Too few moves to estimate strength":
         quality>=95?"Expert":quality>=86?"Advanced":quality>=72?"Intermediate":"Beginner";
-      lines.push(color+" "+quality+"%");
-      add(both,"p",color+" · "+quality+"% accuracy · "+(sample.length<10?strength:"Estimated play · "+strength));
+      const stat = add(both,"div","","side94");
+      stat.dataset.color=side;
+      add(stat,"span",color);
+      add(stat,"strong",quality+"%");
+      const meter = add(stat,"progress","");
+      meter.max=100;
+      meter.value=quality;
+      meter.setAttribute("aria-label",color+" accuracy");
+      add(stat,"small","Estimated accuracy · "+sample.length+(sample.length===1?" move":" moves"));
+      if(sample.length>=10) add(stat,"small",strength+" play");
     }
-    root.querySelector("summary").textContent="Game insights · "+lines.join(" / ");
     const lost=rows.map((r,i)=>({r,i})).filter(({r})=>r.loss>=0.65&&r.played!==r.bestU).sort((a,b)=>b.r.loss-a.r.loss);
-    add(miss,"strong",lost.length?"Missed opportunities · "+lost.length:"No significant opportunities missed at this depth.");
+    root.querySelector("summary").textContent=lost.length ?
+      "Missed opportunities · "+lost.length : "How accuracy works";
+    if(!lost.length) add(miss,"p","No significant opportunities missed at this depth.");
+    if(lost.length>5) add(miss,"small","Five biggest opportunities across both sides");
     for(const {r,i} of lost.slice(0,5)){
-      const b=add(miss,"button",r.number+" "+r.san+symbols[r.label]+" · Try "+r.best);
+      const b=add(miss,"button",r.number+" "+r.san+(symbols[r.label]||"")+" · Try "+r.best);
       b.onclick=()=>{if(filter!=="All")filters[0].click();select(i,true,true);};
     }
   }

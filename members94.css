@@ -1,0 +1,301 @@
+/* Member views. Keep the public page, square colors and play controls independent. */
+body:not(.member94) .only94,.medal94 {display:none!important}
+.word94 {font-style:inherit}
+body.member94[data-ui] {
+  --sans94:AcademySans,system-ui,sans-serif;
+  --surface94:linear-gradient(125deg,#9384cf0d,transparent 65%),var(--ui-panel);
+  --title94:var(--title92,Georgia,serif);
+  --soft94:color-mix(in srgb,var(--ui-accent) 10%,transparent);
+  --hair94:color-mix(in srgb,var(--ui-line) 72%,transparent);
+  --glow94:color-mix(in srgb,var(--ui-accent) 24%,var(--ui-line));
+}
+body.member94[data-ui=dark] {
+  --ui-bg:#0d0c15;--ui-panel:#191724;--ui-text:#f9f6f2;--ui-muted:#c1bccc;
+  --ui-accent:#ffda93;--ui-line:#393445;--control78:#2b2739;
+}
+body.member94[data-ui]:not(.locked81,.economy84,[data-focus84]):has(main>section:not(.hidden)) {
+  --wash94:color-mix(in srgb,var(--ui-bg) 75%,transparent);
+  background-image:linear-gradient(var(--ui-bg),var(--wash94) 30%,var(--wash94) 57%,var(--ui-bg)),url(assets/twilight92.webp)!important;
+  background-position:top center!important;background-size:100% min(850px,95vh),auto min(850px,95vh)!important;
+  background-repeat:no-repeat!important
+}
+body.member94[data-ui]:not(.economy84,[data-focus84]):has(main>#home:not(.hidden)){--wash94:color-mix(in srgb,var(--ui-bg) 57%,transparent)}
+body.member94[data-ui]:has(#online:not(.hidden) #match:not([hidden])) {--wash94:var(--ui-bg)!important}
+body.member94[data-ui] .academy-install-bar {
+  background-color:color-mix(in srgb,var(--ui-panel) 60%,var(--ui-bg))!important;
+  background-image:none!important;border-bottom:1px solid var(--hair94)!important
+}
+body.member94 .academy-install-bar .rail77 button[aria-current] {box-shadow:none!important;background:var(--soft94)!important}
+body.member94 .academy-install-bar .railItem77 {font-family:var(--sans94)}
+body.member94[data-ui] #myAccount78 {
+  color:var(--ui-accent)!important;box-shadow:inset 0 0 0 1px var(--glow94)!important;
+  background:var(--soft94)!important;border-radius:24px;min-height:38px
+}
+body.member94 :is(main,.academy-install-bar,.royal-bottom) :focus-visible {outline:2px solid var(--ui-accent);outline-offset:3px}
+body.member94 nav.royal-bottom button {min-height:48px}
+.member94 .greeting94 {display:block;overflow:hidden;min-width:0;white-space:nowrap;text-overflow:ellipsis}
+#elo94 {color:var(--ui-accent);font-size:13px;white-space:nowrap;font-weight:700}
+.member94 #dashboard62 {--edge:clamp(16px,1.65cqw,21px);--gap:clamp(14px,1.5cqw,20px);font-family:var(--sans94)}
+.member94 #dashboard62 button {font-family:var(--sans94)}
+.member94 #dashboard62 .top78 {margin:0 0 clamp(13px,1.5cqw,18px)}
+.member94 #dashboard62 #me78 {font:500 clamp(15px,1.6cqw,20px)/1.25 var(--sans94);gap:10px}
+.member94 #me78 .avatar78 {border-color:var(--glow94);width:40px;height:40px;background:var(--control78)}
+.member94 #dashboard62 #streak78 {color:var(--ui-accent)!important;font-size:14px}
+.member94 #dashboard62 .deck78 {grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.16fr)}
+.member94 #dashboard62 .play78 {isolation:isolate;border-color:#816244aa!important;background:#0c0819!important}
+.member94:not(.economy84) #dashboard62 .quickEntry79 {
+  background:linear-gradient(90deg,#0c081c 1%,#1008207d 36%,transparent 68%),url(assets/court94.webp) 60% center/cover no-repeat;
+  min-height:clamp(275px,25.6cqw,320px);padding:clamp(24px,3.1cqw,42px)
+}
+.member94 #dashboard62 .label79 {letter-spacing:.16em;font-size:11px;color:#ffde9a}
+.member94 #dashboard62 .play78 h1 {font:800 clamp(40px,5.1cqw,62px)/1.1 var(--sans94)!important;letter-spacing:-.052em!important;margin:9px 0 22px!important}
+.member94 .word94 {font-family:var(--title94);font-style:italic;color:#ffdb98}
+.member94 #dashboard62 .clocks78 button {border:1px solid #fff3!important;background:#201d30e8!important;color:#fff9ee!important}
+.member94 #dashboard62 .clocks78 button[aria-pressed=true] {border-color:#f7d391!important;background:#563e29ed!important;color:#ffe3a2!important}
+.member94 #dashboard62 #start78 {background:var(--gilt92)!important;color:#211510!important;min-height:50px;font-size:17px}
+.member94 #dashboard62 .links78 {background:#1c1729;border-color:#ffd8983b}
+.member94 #dashboard62 .links78 button {color:#fff7ed!important}
+.member94 #dashboard62 .links78 button+button {border-left:1px solid #fff1!important;border-radius:0}
+.member94 #dashboard62 :is(#focus79,.card78,.block78) {background:var(--surface94)!important;border-radius:16px}
+.member94 #dashboard62 #focus79 {padding:var(--edge);gap:16px;align-content:space-between}
+.member94 #dashboard62 :is(#focusTitle79,.block78 h2) {font:700 clamp(19px,1.8cqw,24px)/1.2 var(--title94)!important}
+.member94 #dashboard62 #range79 {border:1px solid var(--ui-line);color:var(--ui-text);background:var(--control78);font-size:14px;max-width:48%;padding:6px 10px;margin:0;min-height:38px}
+.member94 #dashboard62 #solve78 {gap:16px}
+.member94 #dashboard62 #solve78 .face78 {background:var(--soft94);padding:8px 12px;border-radius:9px;font-size:14px}
+.member94 #dashboard62 #solve78 .caption78 {flex-wrap:wrap}
+.member94 #dashboard62 #puzzleTitle78 {color:var(--ui-text);font-weight:600}
+.member94 #dashboard62 .card78 {min-height:104px;gap:10px;padding:10px 16px 10px 10px}
+.member94 #dashboard62 .card78::after {content:"";border:solid var(--ui-muted);border-width:1.5px 1.5px 0 0;flex:none;width:7px;height:7px;transform:rotate(45deg);margin-inline-start:auto}
+.member94 #dashboard62 .card78 b {letter-spacing:-.02em}
+.member94:not(.boards94) #dashboard62 :is(.card78,#recommend78,#today67,#daily78) .wood78 {display:none}
+.member94:not(.boards94,.economy84) .medal94,.member94:not(.economy84) #homePlan84::before {
+  content:"";display:block!important;background:url(assets/emblems94.webp) var(--art94,0 0)/200% 200% no-repeat;
+  width:clamp(67px,7.4cqw,94px);flex:none;aspect-ratio:1;pointer-events:none;
+  mask-image:radial-gradient(ellipse closest-side,#000 69%,transparent 100%);mix-blend-mode:screen
+}
+.member94 #dashboard62 .book94 {--art94:left top}
+.member94 #dashboard62 .glass94 {--art94:right top}
+.member94 #dashboard62 .crown94 {--art94:left bottom;width:min(100%,146px);justify-self:center}
+.member94 #dashboard62 .rook94 {--art94:right bottom;width:73px}
+.member94:not(.economy84) #dashboard62 #homePlan84::before {--art94:left bottom;width:76px}
+.member94[data-ui=light] #dashboard62 :is(.medal94,#homePlan84::before) {mix-blend-mode:normal;mask-image:radial-gradient(ellipse closest-side,#000 91%,transparent 96%)}
+.member94 #dashboard62 #homePlan84 {margin:var(--gap) 0;padding:15px 22px 15px 12px;border-color:var(--glow94)!important;
+  background:linear-gradient(110deg,var(--soft94),transparent 66%),var(--ui-panel)!important}
+.member94 #homeFocus84 {font-family:var(--title94)}
+.member94 #dashboard62 #homeNote84 {font-size:14px;line-height:1.55}
+.member94 #dashboard62 #homeTag84 {font-size:12px}
+.member94 #dashboard62 #homePrimary84 {color:var(--ui-ink)!important;background:var(--ui-action)!important}
+.member94 #dashboard62 #recent78:not(:has(*)) {font-size:15px;color:var(--ui-muted);margin:12px 0}
+.member94 #dashboard62 #findGames84 {background:var(--soft94)!important;color:var(--ui-accent)!important}
+.member94:not(.boards94,.economy84) #dashboard62 #recommend78 {
+  background:linear-gradient(90deg,#161222 36%,#1712229c 62%,transparent),url(assets/knight92.webp) right center / auto 112% no-repeat,#161222!important;
+  --ui-text:#fff5ed;--ui-muted:#d0cbdf;--ui-accent:#ffd998}
+.member94 #dashboard62 .recBody78 {gap:16px}
+.member94 #dashboard62 #daily78 a {flex-direction:row;align-items:center;margin-top:9px}
+.member94 #dashboard62 #daily78 a:after {content:"→";font-size:20px;color:var(--ui-accent);margin-left:auto}
+.member94 #dashboard62 #today67 {grid-template-columns:minmax(0,1fr) 27%;gap:12px}
+.member94.economy84:not(.boards94) #dashboard62 #today67 {grid-template-columns:1fr}
+.member94 #dashboard62 .extras78 button {padding:12px 6px;background:none!important;border-bottom:1px solid var(--hair94)!important;border-radius:0}
+.member94 #dashboard62 .extras78 {gap:2px}
+@container(max-width:880px) and (min-width:666px) {
+  .member94 #dashboard62 .deck78 {grid-template-columns:1.28fr 1fr}
+  .member94:not(.economy84) #dashboard62 .quickEntry79 {background-size:cover,auto 100%;background-position:center,65% center;min-height:225px;padding:19px}
+  .member94 #dashboard62 .play78 h1 {font-size:36px!important}
+  .member94 #dashboard62 .links78 button {flex-direction:column;font-size:12px}
+  .member94 #dashboard62 .card78 {min-height:72px;padding-block:4px}
+  .member94 #dashboard62 #focus79 {align-content:center}
+}
+@container(max-width:665px) {
+  .member94 #dashboard62 .deck78 {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"play play" "puzzle puzzle" "lesson review"}
+  .member94 #dashboard62 .top78 {gap:8px;margin:0 0 9px}
+  .member94 #dashboard62 #me78 {gap:7px;font-size:15px}
+  .member94 #me78 .avatar78 {width:32px;height:32px}
+  .member94 #dashboard62 .greeting94 .only94 {display:none}
+  .member94 #dashboard62 #streak78 {font-size:12px;gap:4px}
+  .member94:not(.economy84) #dashboard62 .quickEntry79 {
+    min-height:0;padding:clamp(17px,6cqw,32px) 16px 16px;
+    background:linear-gradient(0deg,#0d091d 0%,#0e0a20bb 31%,transparent 67%),linear-gradient(90deg,#0e0a20 2%,transparent 57%),url(assets/court94.webp) right top/auto clamp(142px,43cqw,205px) no-repeat
+  }
+  .member94 #dashboard62 .play78 h1 {font-size:clamp(29px,9.6cqw,51px)!important;margin:7px 0 clamp(31px,12cqw,68px)!important}
+  .member94 #dashboard62 .clocks78 button {min-height:42px}
+  .member94 #dashboard62 #start78 {margin-top:9px;min-height:46px}
+  .member94 #dashboard62 .links78 {padding:7px 2px}
+  .member94 #dashboard62 .links78 button {font-size:12px;gap:5px}
+  .member94 #dashboard62 #focus79 {padding:14px;gap:13px}
+  .member94 #dashboard62 #solve78 {gap:12px}
+  .member94 #dashboard62 .card78 {padding:10px 12px 18px;justify-content:start;gap:4px}
+  .member94 #dashboard62 .card78::after {display:none}
+  .member94 #dashboard62 .medal94 {width:70px}
+  .member94 #dashboard62 #homePlan84 {padding:16px;gap:14px}
+  .member94 #dashboard62 #homePlan84::before {display:none!important}
+  .member94 #homePlan84 .line84 {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:9px}
+  .member94 #homePlan84 .line84 button {font-size:13px;padding-inline:6px}
+  .member94 #dashboard62 #range79 {font-size:16px}
+  .member94 #dashboard62 #today67 {grid-template-columns:minmax(0,1fr) 24%;gap:10px}
+}
+
+/* Make the review useful at a glance, even when opened from a shared PGN. */
+#gameReview #trainSummary:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;
+  align-items:stretch;margin:18px 0 30px;min-width:0
+}
+body main #gameReview #trainSummary article.panel{
+  margin:0;padding:clamp(17px,2.1vw,25px);border-radius:18px;min-width:0;
+  border:1px solid var(--ui-line)!important;background:var(--ui-panel)!important
+}
+body main #gameReview #trainSummary h3{font:700 clamp(21px,2vw,26px)/1.2 var(--title92,Georgia,serif)!important}
+#gameReview #both84 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+#gameReview .side94 {display:grid;align-content:start;gap:6px;min-width:0}
+#gameReview .side94 span {display:flex;align-items:center;gap:7px;font-size:14px;font-weight:bold}
+#gameReview .side94 span::before {
+  content:"";width:13px;height:13px;border-radius:50%;background:#fffaf2;border:1px solid #a49fa9
+}
+#gameReview .side94[data-color=b] span::before {background:#131019}
+#gameReview .side94 strong {font:700 clamp(30px,3vw,40px)/1.15 AcademySans,system-ui,sans-serif;letter-spacing:-.04em}
+#gameReview .side94 progress {width:100%;height:7px;border:0;border-radius:7px;background:var(--ui-line);overflow:hidden;appearance:none;margin:3px 0 5px}
+#gameReview .side94 progress::-webkit-progress-bar {background:transparent}
+#gameReview .side94 progress::-webkit-progress-value {background:var(--ui-accent);border-radius:7px}
+#gameReview .side94 progress::-moz-progress-bar {background:var(--ui-accent);border-radius:7px}
+#gameReview #trainSummary small {color:var(--ui-muted);font-size:13px;line-height:1.4}
+#gameReview #performance84[hidden] {display:none!important}
+body main #gameReview #performance84 {
+  margin:0;padding:7px 0 0;border:0!important;border-top:1px solid var(--ui-line)!important;border-radius:0;
+  background:none!important
+}
+#gameReview #performance84 summary{color:var(--ui-accent);padding:11px 0;cursor:pointer}
+#gameReview #missed84 {display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px}
+body main #gameReview #trainSummary #practice94 {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;
+  background:linear-gradient(122deg,color-mix(in srgb,var(--ui-accent) 9%,transparent),transparent 76%),var(--ui-panel)!important;
+  border-color:color-mix(in srgb,var(--ui-accent) 32%,var(--ui-line))!important
+}
+#gameReview .eyebrow94 {font:bold 11px/1.4 AcademySans,system-ui,sans-serif;color:var(--ui-accent);text-transform:uppercase;letter-spacing:.14em}
+#gameReview .eyebrow94::before {content:"◆";margin-right:7px}
+#gameReview #accuracy66 {margin:0;color:var(--ui-muted);font-size:15px}
+#gameReview #retryReview {width:100%;font-size:16px;min-height:48px;margin-top:5px}
+#gameReview .follow94 {display:flex;flex-wrap:wrap;gap:0 20px}
+body main #gameReview #trainSummary #practice94 .follow94 button {
+  background:none!important;color:var(--ui-accent)!important;border:0!important;
+  box-shadow:none!important;padding:6px 0;font-weight:650
+}
+#gameReview .follow94 button:hover {text-decoration:underline}
+@media(max-width:800px) {
+  #gameReview #trainSummary:not([hidden]) {grid-template-columns:minmax(0,1fr);gap:12px}
+  #gameReview #both84 {gap:12px;margin:14px 0}
+  #gameReview #trainSummary small {font-size:12px}
+  body main #gameReview #trainSummary #practice94 {gap:9px}
+}
+
+/* Shared hierarchy for signed-in destinations. Keep ornament outside play. */
+body.member94[data-ui] main>section:not(#home,#online,#guessElo,#rush) :is(.panel,.lesson62,.training62),
+body.member94[data-ui] main #online #lobby .panel {
+  background-color:var(--ui-panel)!important;border-color:var(--ui-line)!important;border-radius:16px
+}
+body.member94[data-ui] main>section:not(#home,#online,#guessElo,#rush)>.panel {background:var(--surface94)!important}
+body.member94[data-ui] main #online #lobby .matchStart {background:var(--ui-panel)!important}
+body.member94[data-ui] main :is(#coach,#journal84,#gameReview)>.head70,
+.member94 .libraryHead71 {gap:10px;margin-bottom:16px}
+body.member94[data-ui] main :is(.head70,.libraryHead71,.matchHeader) h2,
+body.member94[data-ui] main :is(#progress,#activity66,#circle)>h2 {
+  font:700 clamp(24px,2.5vw,34px)/1.18 var(--title94)!important;letter-spacing:-.025em!important
+}
+.member94 :is(#gameReview,#journal84,#players,#support,#arena) {--art94:right top}
+.member94 :is(#progress,#account,#activity66,#circle,#coach) {--art94:left bottom}
+.member94 :is(#watch,#online,#settings,#library) {--art94:right bottom}
+body.member94:not(.economy84) main :is(.libraryHead71,.head70,.matchHeader) h2,
+body.member94:not(.economy84) main :is(#watch,#players,#settings,#support) .panel:first-child>h2:first-child,
+body.member94:not(.economy84) main :is(#progress,#circle,#activity66)>h2,
+body.member94:not(.economy84) main :is(#accountTitle81,#openingDrills h2) {
+  display:flex;gap:12px;align-items:center
+}
+.member94:not(.economy84) main :is(.libraryHead71,.head70,.matchHeader) h2::before,
+.member94:not(.economy84) main :is(#watch,#players,#settings,#support) .panel:first-child>h2:first-child::before,
+.member94:not(.economy84) main :is(#progress,#circle,#activity66)>h2::before,
+.member94:not(.economy84) main :is(#accountTitle81,#openingDrills h2)::before {
+  content:"";background:url(assets/emblems94.webp) var(--art94,0 0)/200% 200% no-repeat;
+  width:clamp(42px,4.5vw,62px);aspect-ratio:1;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--glow94)
+}
+body.member94 main :is(#paths,#tactics) .switch78 {
+  justify-content:center;gap:4px;padding:4px;width:fit-content;max-width:100%;margin:0 auto 18px;
+  background-color:var(--ui-panel);border:1px solid var(--ui-line);border-radius:14px
+}
+body.member94 main :is(#paths,#tactics) .switch78 :is(button,a) {border-radius:9px;font-size:14px}
+body.member94 main :is(#paths,#tactics) .switch78 :is(button,a):hover {background:var(--soft94)!important;color:var(--ui-accent)!important}
+body.member94 main :is(#paths,#study,#coach,#progress,#journal84,#library,#settings,#circle,#activity66) .fold78 {
+  background:var(--ui-panel)!important;border-color:var(--ui-line)!important;border-radius:14px
+}
+.member94 :is(#paths,#study,#coach,#progress,#journal84,#library,#settings) .fold78[open]>summary {color:var(--ui-accent)}
+body.member94 main #paths .topics83 details {border:1px solid var(--ui-line);border-radius:14px}
+body.member94 main #paths .topics83 details[open] {border-color:var(--glow94)}
+body.member94 main #paths .topics83 button.lesson,.member94 #library .library button {border-radius:12px}
+body.member94 main :is(#coach,#players,#watch,#circle,#activity66,#library) .panel small {color:var(--ui-muted)}
+body.member94[data-ui] main :is(#journal84,#gameReview,#support,#settings,#players,#studyChooser) :is(textarea,select,input:not([type=checkbox],[type=color],[type=range],[type=radio])) {
+  background:var(--ui-bg)!important;border:1px solid var(--ui-line)!important;border-radius:10px
+}
+.member94 #reviewPGN {line-height:1.7;padding:14px;resize:vertical}
+.member94 #reviewSetup .controls {margin:14px 0;gap:14px}
+.member94 #studyChooser #studyShelf {padding:0 15px;border:1px solid var(--ui-line);border-radius:16px;background:var(--surface94)}
+.member94 #studyShelf article {align-items:center;border-color:var(--hair94)}
+.member94 #studyShelf article:last-child {border-bottom:0}
+.member94 #studyShelf .badge71 {background:var(--soft94);border-radius:12px;padding:6px 0;font-size:26px}
+.member94 #studyShelf p {color:var(--ui-muted)}
+.member94 #studyChooser .tabs71 {border-color:var(--ui-line)}
+.member94 #studyChooser .libraryInfo71 {padding-block:10px}
+.member94 #prefs84 .check84 {gap:12px}
+.member94 #prefs84 .pair84 {margin-bottom:14px}
+.member94 #prefs84 .fold78 {border:1px solid var(--hair94)}
+.member94 #watch .panel:first-child,.member94 #players .panel:first-child {padding:clamp(16px,2.4vw,30px)}
+.member94 :is(#watchStatus,#playersStatus) {color:var(--ui-muted);line-height:1.6}
+.member94 #lobby .head79 {border-bottom:1px solid var(--hair94);padding-bottom:10px}
+body.member94[data-ui] #online #lobby .clock79 button {border-radius:11px}
+body.member94[data-ui] #online #lobby #quick79 button[aria-pressed=true] {
+  border:1px solid var(--ui-accent)!important;background:var(--soft94)!important;color:var(--ui-accent)!important;
+  box-shadow:inset 0 0 0 1px var(--glow94)!important
+}
+body.member94[data-ui] #online #lobby .player79 {padding:12px 0;gap:12px}
+.member94 #record79 {color:var(--ui-muted)}
+.member94 #tactics #tturn,.member94 #arena #aturn {margin:0 0 10px;font-weight:700}
+.member94 #tactics #tstats {font-weight:650;color:var(--ui-accent);margin:14px 0 6px}
+.member94 #tactics #tfeedback:empty {min-height:0;margin:0}
+body.member94 #tactics .layout>.panel:first-child .controls {display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+body.member94 main #tactics .layout .controls #tnext {background:var(--ui-action)!important;color:var(--ui-ink)!important}
+body.member94 #arena #arenaTools h2 {margin-top:16px}
+@media(min-width:850px) {
+  body.member94 main #settings #prefs84 .pair84 {max-width:none;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .member94 #tactics .layout,.member94 #arena .layout {gap:20px}
+  body.member94[data-ui]:not(.economy84) main #tactics .layout>.panel:last-child {
+    padding:30px;position:relative;isolation:isolate;overflow:hidden;min-height:245px;
+    background:linear-gradient(115deg,var(--ui-panel),transparent 110%),var(--ui-panel)!important
+  }
+  .member94:not(.economy84) #tactics .layout>.panel:last-child::after {
+    content:"";position:absolute;inset:0 0 0 auto;width:min(42%,190px);pointer-events:none;
+    background:url(assets/emblems94.webp) right top/200% auto no-repeat;z-index:-1;
+    mask-image:linear-gradient(90deg,transparent,#000),linear-gradient(#000 42%,transparent 70%);mask-composite:intersect;opacity:.55
+  }
+  .member94:not(.economy84) #tactics #ttask {max-width:70%}
+  .member94 #coach #plan84 {padding:clamp(26px,3vw,45px)}
+  body.member94 main #coach #plan84 #goalTitle84 {font-size:clamp(25px,2.8vw,36px)}
+  body.member94 main #reviewSetup {padding:26px}
+  body.member94 main #reviewSetup #reviewStart {margin-left:auto}
+}
+@media(max-width:680px) {
+  body.member94 main #tactics .switch78 {display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+  body.member94 main #tactics .switch78 :is(button,a) {min-height:40px;display:flex;align-items:center;justify-content:center}
+  .member94 #studyChooser #studyShelf {padding:0 9px}
+  .member94 #studyShelf .badge71 {font-size:21px}
+  .member94 #gameReview .head70 {gap:5px;margin-bottom:10px}
+  .member94 #gameReview .head70 h2 {flex:1 0 100%}
+  body.member94 main #reviewSetup #reviewStart {width:100%}
+  .member94 #lobby .head79 {padding-bottom:5px}
+}
+#gameReview #cue94 {font-size:16px;line-height:1.5;margin:0;max-width:44ch}
+.member94 #settings #prefs84 .pair84:not(#keys84) label {max-width:none;width:100%}
+.member94 #settings #prefs84 .pair84:not(#keys84) select {width:100%;max-width:none}
+body.member94 main #paths .switch78 {width:min(100%,315px)}
+@media(min-width:681px) {
+  body.member94 main #tactics .switch78 {width:min(100%,525px)}
+}
+body.member94 main #settings .settings-grid :is(input,select) {min-width:0;max-width:100%}
+@media(max-width:370px) {
+  body.member94 main #settings .settings-grid {grid-template-columns:minmax(0,1fr)}
+}

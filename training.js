@@ -178,31 +178,27 @@ function update() {
   data.cards = [...old.values()].slice(-100);
   save();
   window.dispatchEvent(new CustomEvent("reviewCardsChanged", {detail:{source,rows,cards,all:recent}}));
-  const counts = {};
-  for (const c of cards) counts[c.theme] = (counts[c.theme] || 0) + 1;
-  const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-  el("accuracy66").textContent =
-    (rows.length
-      ? "Academy accuracy estimate · " +
-        accuracy(rows) +
-        "% over " +
-        rows.length +
-        " moves. "
-      : "No moves for this side. ") +
-    (top
-      ? "Focus on " +
-        top[0].toLowerCase() +
-        " (" +
-        top[1] +
-        "). " +
-        cards.length +
-        " positions selected."
-      : "No mistakes to drill from this side.") +
-    " Based on Stockfish evaluation loss. " +
-    (persisted ? "Saved on this device." : "Storage unavailable.");
-  el("retryReview").disabled = !data.cards.length;
-  el("retryReview").textContent = cards.length ? "Replay a turning point" : "My saved positions";
+  // Lead with the position the replay button actually opens, even if a
+  // different motif occurred more often. Keep saved drills across reviews.
   const featured = cards.filter(c=>data.cards.includes(c)).sort((a,b)=>b.loss-a.loss)[0];
+  const side = mine === "w" ? "White" : "Black";
+  const count = rows.length;
+  const summary = count + (count === 1 ? " move" : " moves") + " as " + side;
+  const targets = cards.length + (cards.length === 1 ? " position to practice" : " positions to practice");
+  const turn = featured && rows.find(r=>r.fen===featured.fen);
+  el("skill94").textContent = featured ? featured.theme :
+    count ? "No major misses" : "No moves to review";
+  const prompt = el("cue94");
+  prompt.hidden = !featured;
+  prompt.textContent = featured ? (featured.reply ?
+    "After " + featured.san + ", " + (mine === "w" ? "Black" : "White") + " can play " + featured.reply + ". Can you find a better move?" :
+    "What would you play instead of " + featured.san + "?") : "";
+  el("accuracy66").textContent = (featured ? summary + " · " + targets :
+    count ? summary + " · No training positions at this depth." : "Choose the other side to review its moves.") +
+    (persisted ? "" : " Storage unavailable.");
+  const replay = el("retryReview");
+  replay.hidden = replay.disabled = !data.cards.length;
+  replay.textContent = turn ? "Replay " + turn.number + " " + turn.san : "My saved positions";
   el("retryReview").onclick = () => openDrill(featured);
 }
 export async function shareCard(title, detail, url, output) {

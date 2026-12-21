@@ -25,11 +25,10 @@ export function premoves(board) {
     targetPly = -1,
     enabled = false;
   function paint() {
-    for (const tile of board.querySelectorAll("[data-square]"))
-      tile.classList.toggle(
-        "preSquare",
-        !!from && [from, to].includes(tile.dataset.square),
-      );
+    for (const tile of board.querySelectorAll(".preSquare"))
+      tile.classList.remove("preSquare");
+    for (const square of [from, to])
+      if (square) board.querySelector('[data-square="'+square+'"]')?.classList.add("preSquare");
     bar.hidden = !enabled && !from;
     cancel.hidden = !from;
     note.textContent = to
@@ -52,10 +51,10 @@ export function premoves(board) {
     if (!value) clear();
     else paint();
   }
-  function tap(g, side, s, ply) {
+  function tap(g, side, s, ply, drag = false) {
     if (!enabled) return;
     if (s === from || s === to) return clear();
-    if (g.get(s)?.color === side) {
+    if (g.get(s)?.color === side && !(drag && from)) {
       clear();
       from = s;
       targetPly = ply;
@@ -120,5 +119,5 @@ export function premoves(board) {
   clear();
   // An unfinished two-click selection may span the opponent's move.
   const source = () => to ? "" : from;
-  return { waiting, tap, take, clear, source };
+  return { waiting, tap, take, clear, source, ready: () => !!to };
 }

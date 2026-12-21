@@ -1,12 +1,12 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=90";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=94";
 import { liveInput } from "./live-input.js?v=85";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
-import {shareCard} from "./training.js?v=85";
+import {shareCard} from "./training.js?v=94";
 import {setupContact} from "./contact.js?v=65";
-import {setupClocks,formatClock} from "./clocks.js?v=85";
-import {premoves} from "./premove.js?v=84";
+import {setupClocks,formatClock} from "./clocks.js?v=94";
+import {premoves} from "./premove.js?v=94";
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=90";
+import { access, currentAccess, signedIn } from "./account.js?v=94";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
@@ -93,7 +93,7 @@ function button(parent, text, fn) {
   return b;
 }
 export async function request(op, args = {}, controller = new AbortController()) {
-  const token = await access(),
+  const token = (op === "move" && currentAccess()) || await access(),
     headers = { apikey: publishable, "Content-Type": "application/json" };
   if (!token) throw Error("Sign in to continue.");
   headers.Authorization = "Bearer " + token;
@@ -153,6 +153,15 @@ function hint(version) {
 }
 async function receiveChange(ws, packet) {
   const current = seat, prior = game;
+  // A very fast reply can beat our own commit to this socket. Keep at most
+  // one seat payload on the in-flight request, never a speculative board.
+  // A gap, error or failed verification still uses the normal read path.
+  if (current && signalWait?.op === "move" && signalWait.id === prior.id &&
+      packet.v === prior.version + 2 && typeof packet[prior.side] === "string" &&
+      packet[prior.side].length <= 3072) {
+    signalWait.follow = {ws, v:packet.v, [prior.side]:packet[prior.side]};
+    return hint(packet.v);
+  }
   if (!current || !packet[prior.side] || packet.v !== prior.version + 1)
     return hint(packet.v);
   let next;
@@ -170,9 +179,9 @@ async function receiveChange(ws, packet) {
     return;
   }
   try {
-    showGame(next,0);
+    const prepared = showGame(next,0);
     if (live() && board.turn() === game.side) {
-      const reply = takeReply();
+      const reply = prepared || takeReply();
       if (reply) { sendMove(reply); return; }
     }
     schedule();
@@ -298,11 +307,11 @@ async function run(op, args = {}) {
   clearTimeout(poll);
   const seq = epoch,
     start = performance.now();
-  let retry = false;
+  let retry = false, prepared;
   if (op === "lobby") clocks.disconnect();
   if (op !== "read" && op !== "move") status("Connecting…");
   try {
-    if(op==="read" && game?.waiting && args.id===game.id && game.kind==="queue" && game.rated){
+    if(op==="read" && game?.waiting && args.id===game.id && game.kind==="queue" && game.seconds<86400){
       const pairedId=await window.pair85?.(game);
       if(seq!==epoch||ticket!==flight||!visible)return;
       if(pairedId){args={id:pairedId};pendingRead.id=pairedId;}
@@ -328,7 +337,7 @@ async function run(op, args = {}) {
       const joined = game?.waiting && !data.waiting;
       // A notification can arrive during an older background request. Its age
       // is unrelated to that request, especially during a blitz time scramble.
-      showGame(data, pushed ? 0 : Math.min(1500, (performance.now() - start) / 2));
+      prepared = showGame(data, pushed ? 0 : Math.min(1500, (performance.now() - start) / 2));
       if ((first || joined) && !data.waiting) loadMatchFlags(data);
     }
   } catch (err) {
@@ -351,6 +360,7 @@ async function run(op, args = {}) {
   } finally {
     // An aborted fetch can still resolve. Never clear a newer request or roll it back.
     if (ticket !== flight) return;
+    const follow = signalWait?.follow;
     pendingRead = null;
     signalWait = null;
     busy = false;
@@ -366,8 +376,16 @@ async function run(op, args = {}) {
       return;
     }
     if(!retry && visible && live() && !preview && board.turn()===game.side){
-      const reply=takeReply();
+      const reply=prepared || takeReply();
       if(reply){sendMove(reply);return;}
+    }
+    if (!retry && visible && live() && !refreshDue && follow && follow.ws === socket &&
+        follow.v === hintedVersion && follow.v === game.version + 1) {
+      hintedVersion = 0;
+      schedule();
+      // Re-enter the ordinary verification path against the now-confirmed version.
+      receiveChange(socket,follow);
+      return;
     }
     // The mover often receives their own notification before the POST completes.
     // Read again only if the response has not already confirmed that version.
@@ -465,7 +483,8 @@ function showLobby(data) {
 // Keep the real history for repetition checks, PGN and review. Extend it only from
 // authorized snapshots. Reloads and corrections rebuild from the server's full list.
 function recordMove(uci){
-  lastPlayed=board.move(uci);
+  // The transport already uses UCI. Avoid parsing SAN for every candidate.
+  lastPlayed=board.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]});
   const i=notation.length;
   confirmedMoves.push(lastPlayed);
   lastBrilliant=window.academyBrilliance(confirmedMoves);
@@ -517,6 +536,19 @@ function showGame(next, latency) {
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
+  displayedAt = performance.now() - latency;
+  // An unchanged poll may update clocks or chat. Keep controls and any
+  // ongoing pickup intact, but still run the reconnect path for a lost socket.
+  if (!changed && !hadPreview && live() && socket?.readyState === 1 &&
+      !el("match").hidden && el("lobby").hidden) {
+    chat(game);
+    tick();
+    return;
+  }
+  // Consume an armed reply only on the confirmed ply. The caller sends it
+  // once the current write is released. Paint the resulting position once.
+  const prepared = opponentMoved && live() && !queued && board.turn() === game.side &&
+    pre.ready() && pre.take(board,game.side,game.moves.length,lastPlayed);
   try{
     const key="gm-live84:"+window.academyLocalProfile;
     if(live() && game.seconds<86400) sessionStorage.setItem(key,game.id);
@@ -527,7 +559,6 @@ function showGame(next, latency) {
   el("boardPanel").hidden = el("focusOnline84").hidden = waiting;
   el("match").classList.toggle("waitingRoom", waiting);
   el("clockInfo").hidden = waiting;
-  displayedAt = performance.now() - latency;
   el("match").hidden = false;
   el("lobby").hidden = true;
   if (paired || switched) el("match").scrollIntoView({block:"start"});
@@ -553,11 +584,15 @@ function showGame(next, latency) {
     const lastMove = lastPlayed;
     if(endedNow && ["1-0","0-1"].includes(game.result)) window.academySound?.play(game.result===(game.side==="w"?"1-0":"0-1")?"win":"loss");
     else if(opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
-    if (!waiting) paint();
-    if(opponentMoved && !switched && !waiting && lastMove?.color!==game.side && lastMove)window.motion85?.("liveBoard",lastMove);
+    if (!waiting && !prepared) paint();
+    if(!prepared && opponentMoved && !switched && !waiting && lastMove?.color!==game.side && lastMove)window.motion85?.("liveBoard",lastMove);
     if(!waiting)window.material85?.("live",confirmedMoves,game.side,board);
     el("liveMoves").textContent = notation.join(" ");
-    el("liveMoves").scrollTop = el("liveMoves").scrollHeight;
+    // Reading scrollHeight here forced a layout before the premove could go out.
+    requestAnimationFrame(() => {
+      const moves = el("liveMoves");
+      if (game?.id === next.id) moves.scrollTop = moves.scrollHeight;
+    });
   }
   if (game.waiting) {
     el("opName").textContent="Waiting for opponent";
@@ -566,7 +601,7 @@ function showGame(next, latency) {
     el("myName").textContent="Colors assigned at start";
   } else if (switched || paired || !el("opName").textContent) paintNames(game);
   el("rules").textContent =
-    (game.rated ? "Rated" : "Casual") +
+    (game.rated ? "Rated" : game.kind==="queue" && !game.waiting ? "Casual · Elo protected" : "Casual") +
     " · " +
     (game.pool?game.pool+" · ":"") + formatClock(game.seconds,game.inc);
   status(
@@ -580,8 +615,16 @@ function showGame(next, latency) {
   );
   const actions = el("gameActions");
   if((paired || runningOp==="queue"&&live()) && game.seconds<86400)window.paired85?.(game.id);
-  el("searchRange85").hidden=!(game.waiting&&game.kind==="queue"&&game.rated&&!game.result);
-  if(!el("searchRange85").hidden)el("searchRange85").textContent="Starts within 200 Elo · Expands by 5 Elo each second";
+  const queue=game.kind==="queue" && !game.result;
+  const searchNote=el("searchRange85");
+  searchNote.hidden=!(queue && game.waiting);
+  if(!searchNote.hidden) {
+    const liveNote = game.rated
+      ? "Looking within 200 Elo first. After 12 seconds, any rating can match. Gaps over 400 or a casual request mean no rating change."
+      : "All ratings welcome. This game is unrated.";
+    searchNote.textContent=game.seconds<86400 ? liveNote :
+      game.rated ? "All ratings welcome. Gaps over 400 Elo play unrated." : "All ratings welcome. This game is unrated.";
+  }
   actions.replaceChildren();
   if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
   const act = (op) => run(op, { id: game.id, version: game.version });
@@ -653,6 +696,7 @@ function showGame(next, latency) {
     });
   }
   tick();
+  return prepared;
 }
 function pgn() {
   board.header(
@@ -775,8 +819,10 @@ function paint() {
 }
 function sendMove(m) {
   if (preview || !live() || board.turn() !== game.side || !canSend()) return;
-  const candidate = new Chess(board.fen());
-  const played = candidate.move(m.lan);
+  // Both input paths supply a legal verbose chess.js Move. Drop stale
+  // promotion callbacks and reuse its FEN instead of parsing the move twice.
+  if (m.before !== board.fen()) return;
+  const played = m, candidate = new Chess(m.after);
   preview = candidate;
   previewMove = played.lan;
   previewAt = performance.now();
@@ -843,15 +889,18 @@ function releaseSquare(start, square) {
   if (delta < 0 || delta > Number(start.waiting) || !p ||
       p.color !== game.side || p.type !== start.type) return cancelSelection();
   if (square === start.from) return;
-  if (start.own && g.get(square)?.color === game.side) return cancelSelection();
   if (g.turn() !== game.side) {
     if (start.own && pre.source() !== start.from) {
       pre.clear();
       tap(start.from);
     }
-    if (pre.source() === start.from) tap(square);
+    // A deliberate drag may anticipate a capture on an occupied friendly
+    // square. Two separate taps still reselect a friendly piece.
+    if (pre.source() === start.from)
+      pre.tap(g,game.side,square,game.moves.length+(preview?2:1),start.own);
     return;
   }
+  if (start.own && g.get(square)?.color === game.side) return cancelSelection();
   if (preview || !canSend()) return;
   selectPiece(start.from);
   if (start.own && !choices.some(m=>m.to === square)) return unselect();

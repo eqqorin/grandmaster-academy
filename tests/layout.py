@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     member_open(a,'http://127.0.0.1:8105/')
     targets=a.locator('#nav button').evaluate_all('items=>items.map(i=>i.dataset.page)')
     assert len(targets)==30
-    targets += ["catalog","explorer","book","variants","ghost","rescueGame","course","road","creator","vision","chessDNA","retryGames"]
+    targets += ["catalog","explorer","book","variants","course","road","creator","vision","retryGames"]
     for t in targets:
         a.evaluate('t=>page(t)',t)
         a.wait_for_timeout(85)

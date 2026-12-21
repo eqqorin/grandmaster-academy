@@ -6,11 +6,10 @@ import {
   button,
   root,
   progress,
-} from "./ui68.js?v=90";
-import { openRescue, practice, stopPractice } from "./practice.js?v=90";
-import { historyData, pieceNames } from "./profile68.js?v=90";
-import { lessons, leaveLessons } from "./lessons68.js?v=90";
-import { drills } from "./training.js?v=85";
+} from "./ui68.js?v=94";
+import { historyData } from "./profile68.js?v=94";
+import { lessons, leaveLessons } from "./lessons68.js?v=94";
+import { drills } from "./training.js?v=94";
 let ticket = 0,
   view = "home",
   deep = null;
@@ -20,57 +19,6 @@ function heading(parent, small, title, desc) {
   add(box, "h3", title);
   if (desc) add(box, "p", desc);
   return box;
-}
-function dnaView(r, { dna, offline }) {
-  const card = heading(
-    r,
-    "YOUR MOVE PROFILE",
-    dna.identity,
-    dna.count
-      ? dna.count +
-          " moves · " +
-          dna.white +
-          " White and " +
-          dna.black +
-          " Black game samples"
-      : "Finish an online game or add a PGN from Game review to discover your tendencies.",
-  );
-  if (offline)
-    add(
-      card,
-      "small",
-      "Online history unavailable. Showing local samples only.",
-    );
-  if (dna.count) {
-    const chips = add(card, "div", "", "metrics68");
-    for (const [title, value] of [
-      ["Captures", dna.captures + "%"],
-      ["Checks", dna.checks + "%"],
-      ["Center moves", dna.center + "%"],
-      ["Castled", dna.castled + " games"],
-    ]) {
-      const x = add(chips, "div");
-      add(x, "strong", value);
-      add(x, "small", title);
-    }
-    add(card, "p", "Most common first move · " + dna.opening);
-    for (const [k, n] of Object.entries(dna.pieces).sort(
-      (a, b) => b[1] - a[1],
-    )) {
-      const row = add(card, "div", "", "hist68");
-      add(row, "span", pieceNames[k]);
-      progress(row, n, dna.count);
-      add(row, "small", String(n));
-    }
-    add(
-      card,
-      "small",
-      "Based on the first 30 moves per side from recent online games and PGNs you added on this device. Repeated lines count once. This describes your sample, not your playing strength.",
-    );
-    nav(card, "Face my ghost", "ghost", true);
-  }
-  nav(card, "Review a game", "gameReview");
-  nav(card, "Road to 1000", "road");
 }
 function road(r, d) {
   const rating = Number.isFinite(d.rating) ? d.rating : null;
@@ -158,26 +106,20 @@ function road(r, d) {
 async function render(id) {
   const t = ++ticket;
   view = id;
-  stopPractice();
   leaveLessons();
   if (id === "creator") {
     const target = deep;
     deep = null;
     return lessons(target);
   }
-  if (["ghost", "rescueGame"].includes(id)) return practice(id);
-  const draw = {
-    chessDNA: dnaView,
-    road,
-  }[id];
-  if (!draw) return;
+  if (id !== "road") return;
   const r = root(id);
   r.textContent = "Loading…";
   try {
     const data = await historyData();
     if (t !== ticket) return;
     r.replaceChildren();
-    draw(r, data);
+    road(r, data);
   } catch {
     if (t !== ticket) return;
     r.replaceChildren();
@@ -190,9 +132,6 @@ async function render(id) {
 window.addEventListener("visit", (e) => render(e.detail));
 window.addEventListener("identityChanged", () => {
   if (el(view)?.classList.contains("hub68")) render(view);
-});
-window.addEventListener("liveStart", () => {
-  stopPractice();
 });
 // Open the existing reader without unloading the player's review or study draft.
 const isTarget = (id) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id || "");
@@ -210,25 +149,4 @@ if (
 ) {
   deep = target;
   page("creator");
-} else if (location.hash.startsWith("#rescue=") && !params.has("code")) {
-  try {
-    openRescue(decodeURIComponent(location.hash.slice(8)));
-  } catch {
-    page("rescueGame");
-    const box = panel(root("rescueGame"));
-    add(
-      box,
-      "p",
-      "This rescue link contains an invalid or finished position. Ask for a new link.",
-    );
-  }
 }
-window.addEventListener("hashchange", () => {
-  if (!window.inMatch && location.hash.startsWith("#rescue=")) {
-    try {
-      openRescue(decodeURIComponent(location.hash.slice(8)));
-    } catch {
-      page("rescueGame");
-    }
-  }
-});

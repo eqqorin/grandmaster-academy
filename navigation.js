@@ -383,7 +383,7 @@
   function markRoute(id) {
     const route = ({
       variants:"online",vision:"paths",captures:"tactics",guessElo:"tactics",
-      arena:"online", ghost:"online", rescueGame:"online",
+      arena:"online",
       lab:"tactics", rush:"tactics", coach:"paths", library:"paths",
       course:"paths", study:"paths", circle:"players", career:"players",
     })[id] || id;
