@@ -1,7 +1,9 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "88";
+const cacheName = prefix + "89";
 const files = [
-  "academy88.css?v=88","guess88.js?v=88","opponent88.js?v=88",
+  "assets/royal-knights89.webp","assets/academy-display-bold89.woff2","assets/academy-display-italic89.woff2",
+  "assets/academy-display-OFL.txt","assets/lucide-LICENSE.txt",
+  "academy88.css?v=89","guess88.js?v=89","opponent88.js?v=88",
   "landing86.css?v=86","landing86.js?v=87","assets/arena86.png","assets/review86.png",
   "experience85.css?v=85","experience85.js?v=88","insights85.js?v=88",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=88","scout84.js?v=84","journal84.js?v=88",
@@ -14,7 +16,7 @@ const files = [
   "discord-admin.js?v=87","daily.js?v=88","posters.js?v=67","comeback.js?v=67",
   "realms.js?v=82", "gallery.js?v=87", "players.js?v=88", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=65", "study.js?v=88", "books.js?v=65", "entry.js?v=88","boards.js?v=88","community.js?v=88","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=85",
+  "contact.js?v=65", "study.js?v=88", "books.js?v=65", "entry.js?v=89","boards.js?v=88","community.js?v=88","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=85",
   "puzzle/","puzzle/puzzle.css?v=82","puzzle/puzzle.js?v=82","puzzle/bank.js?v=65",
   "index.html", "clocks.js?v=85", "mate.js?v=88", "premove.js?v=84", "rush.js?v=88", "LICENSES.md", "sound.js?v=81",
   "academy.css?v=83", "home.css?v=83", "views.css?v=83", "lobby.css?v=80", "lobby.js?v=88",

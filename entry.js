@@ -23,7 +23,7 @@ const routes = new Set([
 let currentPage;
 window.addEventListener("visit",({detail})=>{
   currentPage=detail;
-  if(detail==="guessElo")import("./guess88.js?v=88").then(m=>{
+  if(detail==="guessElo")import("./guess88.js?v=89").then(m=>{
     if(currentPage==="guessElo")m.openGuess();
   }).catch(()=>{
     document.getElementById("guessStatus88").textContent="Reconnect and reopen Guess the Elo.";

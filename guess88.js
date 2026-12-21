@@ -10,10 +10,21 @@ const node=(tag,text,cls="")=>{
 };
 const colors=["White","Black"];
 let current, positions=[],ply=0,flipped=false,playing,reset,expires=0,version=0;
+const format=n=>n.toLocaleString("en-US");
+function playback(action){
+  const button=el("play");
+  button.dataset.action=action;
+  button.title=action;
+  button.setAttribute("aria-label",action);
+}
+function updateFill(input){
+  const percent=100*(input.valueAsNumber-Number(input.min))/(input.max-input.min);
+  input.style.setProperty("--fill",percent+"%");
+}
 function pause(){
   clearTimeout(playing);
   playing=0;
-  el("play").textContent=ply===positions.length-1?"Replay":"Play";
+  playback(ply===positions.length-1?"Replay":"Play");
 }
 function draw(index){
   ply=Math.max(0,Math.min(index,positions.length-1));
@@ -21,12 +32,21 @@ function draw(index){
   const end=ply===positions.length-1;
   const outcome={"1-0":"White won","0-1":"Black won","1/2-1/2":"Draw"}[current.result];
   const label=ply?Math.ceil(ply/2)+(ply%2?". ":"… ")+move.san:"Starting position";
-  el("move").textContent=label+(end?" · "+outcome:"");
+  const total=Math.ceil((positions.length-1)/2);
+  el("move").textContent=end?outcome:ply?"Move "+Math.ceil(ply/2)+" of "+total:"Starting position";
   el("seek").value=ply;
-  el("seek").setAttribute("aria-valuetext",el("move").textContent);
+  el("seek").setAttribute("aria-valuetext",label+(end?" · "+outcome:""));
+  updateFill(el("seek"));
   el("first").disabled=el("prev").disabled=!ply;
   el("end").disabled=el("next").disabled=end;
   renderBoard(el("board"),new Chess(fen),move,flipped,label);
+  // Retain full square names while showing only ranks and files at the edges.
+  const squares=el("board").children;
+  for(let i=0;i<8;i++){
+    const rank=squares[8*i].querySelector(".coord"),file=squares[56+i].querySelector(".coord");
+    rank.dataset.rank=rank.textContent[1];
+    file.dataset.file=file.textContent[0];
+  }
   const track=el("moves");
   track.querySelector("[aria-current]")?.removeAttribute("aria-current");
   const selected=track.children[ply-1];
@@ -40,7 +60,7 @@ function seek(n){pause();draw(n);}
 function advance(){
   draw(ply+1);
   if(ply<positions.length-1)playing=setTimeout(advance,Number(el("speed").value));
-  el("play").textContent=playing?"Pause":"Replay";
+  playback(playing?"Pause":"Replay");
 }
 el("play").onclick=()=>{
   if(playing)return pause();
@@ -72,10 +92,16 @@ function loadReplay(line){
   el("moves").replaceChildren(list);
   el("seek").max=positions.length-1;
 }
+function king(color){
+  const token=node("span","","token89");
+  token.append(window.academyPiece(color==="White"?0:6));
+  return token;
+}
 const fields=colors.map(color=>{
-  const label=node("label","","estimate88");
+  const card=node("div","","prediction89");
+  const label=node("label","","line88");
   const name=node("b",color);
-  name.prepend(node("i","",color.toLowerCase()+"Disc88"));
+  name.prepend(king(color));
   const number=document.createElement("input"),range=document.createElement("input");
   number.type="number";number.placeholder="Rating";number.inputMode="numeric";
   number.id="estimate"+color;number.required=true;label.htmlFor=number.id;
@@ -83,31 +109,48 @@ const fields=colors.map(color=>{
   range.setAttribute("aria-label",color+" rating slider");
   number.setAttribute("aria-label",color+" rating");
   for(const field of [range,number]){field.min=400;field.max=3000;}
-  range.oninput=()=>{number.value=range.value;};
-  number.oninput=()=>{if(number.validity.valid)range.value=number.value;};
-  // Allow selecting the original thumb position without having to move it.
-  range.onclick=()=>{number.value=range.value;};
-  label.append(name,number);
-  el("fields").append(label,range);
-  return {number,range};
+  // Keep a real numeric field for mobile keyboards and native range validation.
+  const box=node("span","","number89"),pretty=node("span","");
+  pretty.setAttribute("aria-hidden","true");
+  box.append(number,pretty);
+  function sync(){
+    // Disabled fields skip required validation while a new game is loading.
+    const valid=Number.isFinite(number.valueAsNumber)&&number.validity.valid;
+    pretty.textContent=valid?format(number.valueAsNumber):"";
+    if(valid)range.value=number.value;
+    updateFill(range);
+  }
+  range.oninput=range.onclick=()=>{number.value=range.value;sync();};
+  number.oninput=sync;
+  label.append(name,box);
+  const ends=node("div","","line88 bounds89");
+  ends.setAttribute("aria-hidden","true");
+  ends.append(node("span",range.min),node("span",format(+range.max)));
+  card.append(label,range,ends);
+  el("fields").append(card);
+  return {number,range,sync};
 });
+function toggleRules(open){
+  el("help").setAttribute("aria-expanded",String(open));
+  el("rules").hidden=!open;
+}
+el("help").onclick=()=>toggleRules(el("rules").hidden);
 function results(data){
   const {stats,answer}=data;
   el("estimates").hidden=!!answer;
   el("reveal").hidden=!answer;
-  el("record").replaceChildren();
-  for(const [label,value] of [["Played",stats.played],["Best score",stats.best??"—"],["Day streak",stats.streak]]){
-    const item=node("div","");
-    item.append(node("strong",value),node("small",label));
-    el("record").append(item);
-  }
+  el("info").hidden=!!answer;
+  el("record").hidden=!answer&&!stats.played;
+  el("played").textContent=format(stats.played);
+  el("best").textContent=stats.best==null?"—":format(stats.best);
+  el("streak").textContent=format(stats.streak);
   if(!answer)return;
-  el("score").replaceChildren(node("strong",answer.points),node("small"," / 1,000 points"));
+  el("score").replaceChildren(node("strong",format(answer.points)),node("small"," / 1,000 points"));
   el("differences").replaceChildren();
   for(const side of colors){
     const actual=answer[side.toLowerCase()],guess=answer["your"+side],difference=guess-actual;
     const line=node("div","","actual88");
-    line.append(node("i","",side.toLowerCase()+"Disc88"),node("b",side),node("strong",actual),
+    line.append(king(side),node("b",side),node("strong",format(actual)),
       node("small","You guessed "+guess+" · "+(difference?Math.abs(difference)+(difference>0?" high":" low"):"Exact match")));
     el("differences").append(line);
   }
@@ -123,6 +166,7 @@ async function request(guess){
     el("guessStatus").textContent="Loading today’s game…";
   }
   el("lock").disabled=true;
+  el("estimates").setAttribute("aria-busy","true");
   for(const {number,range} of fields)number.disabled=range.disabled=true;
   try{
     const data=await rpc("academy_guess_elo",guess||{});
@@ -134,12 +178,15 @@ async function request(guess){
     if(changed){
       loadReplay(data.line);
       flipped=false;
-      for(const {number,range} of fields){number.value="";range.value=1500;}
+      for(const {number,range,sync} of fields){number.value="";range.value=1500;sync();}
+      toggleRules(false);
       el("copy").hidden=true;el("copy").value="";
     }
     current=data;
     const [seconds,bonus]=data.clock.split("+");
-    el("clock").textContent=data.kind+" · "+Number(seconds)/60+"+"+bonus;
+    el("kind").textContent=data.kind;
+    const base=seconds%60===0?seconds/60:Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+    el("clock").textContent=base+" + "+bonus;
     el("day").textContent=new Date(data.day+"T00:00:00Z").toLocaleDateString(undefined,
       {month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
     el("guessStage").hidden=false;el("guessStatus").textContent="";
@@ -159,6 +206,7 @@ async function request(guess){
   }finally{
     if(ticket===version){
       el("lock").disabled=false;
+      el("estimates").removeAttribute("aria-busy");
       for(const {number,range} of fields)number.disabled=range.disabled=false;
     }
   }

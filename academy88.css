@@ -1,58 +1,232 @@
 /* Daily game, training and player records. Use the selected Academy colors. */
-#guessElo,#rush,#paths {width:min(100%,980px);margin-inline:auto}
-#guessElo {width:min(100%,1030px)}
+#rush,#paths {width:min(100%,980px);margin-inline:auto}
 .over88 {display:block;font-size:11px!important;font-weight:740;text-transform:uppercase;letter-spacing:.16em;color:var(--ui-accent);line-height:1.45}
-body main :is(#rush,#paths,#guessElo) .over88 + h2 {font:600 clamp(31px,3vw,42px)/1.08 Georgia,serif!important;letter-spacing:-.04em!important;margin:6px 0 10px}
-.line88,.guessHead88 {display:flex;align-items:center;justify-content:space-between;gap:10px}
-.guessHead88 {margin-bottom:14px}
+body main :is(#rush,#paths) .over88 + h2 {font:600 clamp(31px,3vw,42px)/1.08 Georgia,serif!important;letter-spacing:-.04em!important;margin:6px 0 10px}
+.line88 {display:flex;align-items:center;justify-content:space-between;gap:10px}
 #guessStatus88:empty,#problem88:empty,#rushStats:empty {display:none}
-#guessStage88 {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(335px,1fr);gap:clamp(18px,3vw,42px);align-items:start}
-.film88 {min-width:0;width:min(100%,max(410px,calc(100svh - 340px)));margin-inline:auto}
-.film88 .line88 {color:var(--ui-muted);font-size:14px;margin-bottom:10px}
-.film88 .line88 strong {color:var(--ui-text)}
-#board88 {width:100%;max-width:none;margin:0;container-type:inline-size}
-#board88 .sq {font-size:10.3cqw;cursor:default}
-#board88 .sq.last {box-shadow:inset 0 0 0 4px #e4ad3caa}
-#board88 .coord {font-size:2.1cqw}
-#guessElo input[type=range] {accent-color:var(--ui-accent);margin:0;padding:0;display:block;min-height:30px;width:100%;cursor:pointer}
-.replayKeys88 {display:grid;grid-template-columns:1fr 1fr 1.65fr 1fr 1fr 1fr;gap:5px}
-body #guessElo .replayKeys88 button {display:grid;place-items:center;padding:0;font-size:14px;min-width:0}
-.replayKeys88 svg {width:21px;height:21px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.timeline88 {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:9px}
-#moves88 {display:flex;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ui-line) transparent}
-body #moves88 button {border:none;min-width:max-content;padding-inline:10px;font-size:14px;min-height:44px;background:none}
-body #moves88 [aria-current] {background:var(--control78);color:var(--ui-accent)}
-body #guessElo #speed88 {padding-inline:8px}
-body main #guessElo .panel {padding:clamp(16px,2vw,26px);margin:0 0 14px;border:1px solid var(--ui-line)!important;border-radius:16px!important}
-body main #guessElo .guessSide88 h3 {font:600 26px/1.16 Georgia,serif;margin:8px 0 0}
-.guessSide88 p {margin:10px 0 20px;font-size:15px;color:var(--ui-muted)}
-.guessSide88 small {color:var(--ui-muted);font-size:13px;display:block}
-.guessSide88 .over88 {color:var(--ui-accent)}
-.guessSide88 .primary {width:100%;margin:18px 0 12px;font-size:16px;min-height:50px!important}
-.estimate88 {display:flex;align-items:center;justify-content:space-between;margin-top:14px}
-.estimate88 b {display:flex;gap:9px;align-items:center}
-#guessElo .estimate88 input {width:108px;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}
-.whiteDisc88,.blackDisc88 {display:inline-block;width:15px;height:15px;border-radius:50%;border:1px solid #a9a4ad;background:#fffbec}
-.blackDisc88 {background:#19161f}
-#guessElo #record88 {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:18px 6px}
-#record88>div+div {border-left:1px solid var(--ui-line)}
-#record88 strong {font-size:21px;font-variant-numeric:tabular-nums}
-#guessElo .source88 {text-align:center;font-size:13px;line-height:1.6}
-#score88 strong {color:var(--ui-accent);font-size:44px}
-#score88 small {display:inline;font:500 16px system-ui}
-.actual88 {display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:4px 9px;padding-block:18px;border-bottom:1px solid var(--ui-line)}
-.actual88 strong {font-size:23px;grid-area:1/3/3/4}
-.actual88 small {grid-column:2}
-#copy88 {width:100%;min-height:112px;font-size:16px}
-@media(max-width:800px){
- #guessStage88 {grid-template-columns:minmax(0,1fr);gap:14px}
- #guessElo {max-width:510px}
- #guessElo .guessHead88 {margin-bottom:6px}
- #guessElo .guessHead88 button {padding:7px;font-size:14px}
- #guessElo .guessSide88 h3 {font-size:22px}
- #guessElo .film88 {width:100%}
- #guessElo .estimate88 {margin:6px 0 0}
- .guessSide88 p {margin-bottom:10px;font-size:14px}
+/* Guess the Elo. The banner and display faces are local, and only used here. */
+@font-face{font-family:"Academy Display";src:url(assets/academy-display-bold89.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Academy Display";src:url(assets/academy-display-italic89.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+#guessElo{width:100%;margin-inline:auto;
+  --title89:"Academy Display",Georgia,serif;
+  --gold89:#f1ce8a;--ink89:#221808;--edge89:#3e384c;--rail89:#494356;
+  --surface89:#211e2d;--inset89:#191720;--well89:#2c2838;
+  --size89:clamp(405px,calc(100svh - 382px),520px);
+  max-width:1060px;font:16px/1.45 system-ui,sans-serif;
+  color:var(--ui-text);font-variant-numeric:tabular-nums
+}
+body[data-ui=light] #guessElo{
+  --gold89:var(--ui-accent);--ink89:#fff;--edge89:#d4dcd6;--rail89:#c8d3cc;
+  --surface89:#fff;--inset89:#f8faf7;--well89:#f2f4f0
+}
+body[data-ui=dark]:has(#guessElo:not(.hidden)){
+  background:radial-gradient(ellipse 65% 580px at 72% 0,#2a1b3b77,transparent),var(--ui-bg)
+}
+#guessElo svg:where(:not(.token89 *,#board88 *)){
+  display:block;flex:none;width:21px;height:21px;stroke:currentColor;stroke-width:1.9;
+  fill:none;stroke-linecap:round;stroke-linejoin:round
+}
+#guessElo button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+#guessElo button{touch-action:manipulation}
+.guessHead88{
+  position:relative;isolation:isolate;overflow:hidden;margin:0 0 24px;
+  background:linear-gradient(95deg,#251e30,#191423 65%,#0c0813);
+  border-radius:19px;border:1px solid #e1b97c38;padding:26px 36px
+}
+.guessHead88:before{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:50%;
+  background:url(assets/royal-knights89.webp) center/auto 100% no-repeat;z-index:-1;
+  mask-image:linear-gradient(to right,transparent 8%,#000 22%,#000 88%,transparent 95%)
+}
+body main #guessElo .guessHead88 h2{font:700 53px/1.16 var(--title89)!important;letter-spacing:-.042em!important;color:#faf6f0!important;margin:7px 0}
+.guessHead88 h2 i{color:#f1ce8a}
+body main #guessElo .guessHead88 small{display:flex;align-items:center;gap:10px;color:#f1ce8a;font:700 12px/1.4 system-ui;letter-spacing:2.5px;text-transform:uppercase}
+body main #guessElo .guessHead88 svg{width:17px;height:17px}
+#guessElo .guessHead88 p{margin:0;color:#d3cddf;max-width:52%}
+#guessStage88{display:grid;grid-template-columns:minmax(0,520fr) minmax(0,508fr);gap:14px 32px;align-items:start}
+#guessStatus88{color:var(--ui-muted)}
+#guessElo .film88{min-width:0;width:min(100%,var(--size89));justify-self:center}
+#guessElo .film88 .line88{color:var(--ui-muted);font-size:14px;line-height:22px;margin-bottom:13px}
+.pace89{display:flex;align-items:center;font-size:15px;gap:7px;font-weight:650;color:var(--ui-text)}
+body #guessElo .pace89 svg{width:17px;height:17px;fill:var(--gold89);color:var(--gold89)}
+#clock88{border-left:1px solid var(--edge89);padding-left:12px;margin-left:5px;line-height:16px;font-size:14px}
+#board88{width:100%;max-width:none;margin:0;container-type:inline-size;border-radius:12px}
+#board88 .sq{font-size:10.3cqw;cursor:default}
+#board88 .sq.last{box-shadow:inset 0 0 0 100px #f0bd5299}
+#board88 .sq .coord{font-size:0;inset:0;line-height:1}
+#board88 .coord:before,#board88 .coord:after{position:absolute;font-size:2.1cqw;font-weight:750}
+#board88 .coord:before{content:attr(data-rank);top:3px;left:3px}
+#board88 .coord:after{content:attr(data-file);bottom:2px;right:3px}
+#board88 .piece-custom svg{filter:drop-shadow(0 1.7px .55px #0003)}
+/* Use native sliders for touch, accessible names and keyboard input. */
+body main #guessElo input[type=range]{
+  --fill:0%;--diameter:16px;--thickness:6px;
+  --track:linear-gradient(to right,var(--gold89) var(--fill),var(--rail89) var(--fill));
+  appearance:none;display:block;background:none;box-shadow:none;border:0;
+  padding:0;height:36px;min-height:0;width:100%;margin:6px 0 0;cursor:pointer;accent-color:var(--gold89)
+}
+body main #guessElo #seek88{--diameter:12px;--thickness:4px;height:40px;margin:0}
+#guessElo input[type=range]::-webkit-slider-runnable-track{height:var(--thickness);background:var(--track);border-radius:8px}
+#guessElo input[type=range]::-moz-range-track{height:var(--thickness);background:var(--track);border-radius:8px}
+#guessElo input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:var(--diameter);height:var(--diameter);border:0;border-radius:50%;
+  background:var(--gold89);margin-top:calc((var(--thickness) - var(--diameter))/2)
+}
+#guessElo input[type=range]::-moz-range-thumb{width:var(--diameter);height:var(--diameter);border:0;border-radius:50%;background:var(--gold89)}
+#fields88 input::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--inset89),0 0 0 4px color-mix(in srgb,var(--gold89) 58%,transparent)}
+#fields88 input::-moz-range-thumb{box-shadow:0 0 0 3px var(--inset89),0 0 0 4px color-mix(in srgb,var(--gold89) 58%,transparent)}
+#guessElo .replayKeys88{display:grid;grid-template-columns:minmax(62px,1fr) repeat(5,min(11%,52px)) minmax(44px,1fr);align-items:center}
+body #guessElo :is(.replayKeys88 button,.source88 button,#help88,#moves88 button){
+  display:grid;place-items:center;min-height:44px;min-width:0;padding:0;
+  border:none;box-shadow:none;background:transparent;color:var(--ui-text)
+}
+body #guessElo :where(.replayKeys88 button,#moves88 button,#help88):enabled:hover{background:var(--control78)}
+#guessElo .speed89{position:relative;justify-self:start;display:block}
+body main #guessElo #speed88{
+  appearance:none;width:63px;min-height:44px;padding:6px 23px 6px 10px;
+  font:600 16px system-ui;border:1px solid var(--edge89);border-radius:9px;background:var(--ui-bg)
+}
+body #guessElo .speed89 svg{width:15px;height:15px;position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none}
+body #guessElo :is(#prev88,#next88) svg{height:26px;width:26px}
+body #guessElo #flip88{justify-self:end;width:44px}
+body main #guessElo .replayKeys88 #play88{background:var(--gold89);color:var(--ink89);width:46px;height:46px;justify-self:center;border-radius:50%}
+#play88 svg{display:none!important}
+#guessElo #play88[data-action=Play] svg:first-child,#guessElo #play88[data-action=Pause] svg:nth-child(2),
+#guessElo #play88[data-action=Replay] svg:last-child{display:block!important}
+body #guessElo #play88:not([data-action=Replay]) svg{fill:currentColor}
+#play88 svg:first-child{margin-left:3px}
+#moves88{display:flex;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ui-line) transparent;margin-top:10px}
+body main #guessElo #moves88 button{flex:none;white-space:nowrap;min-width:max-content;padding-inline:10px;font-size:14px;font-weight:550}
+body main #guessElo #moves88 [aria-current]{background:var(--control78);color:var(--ui-accent)}
+#guessElo #moves88 button:focus-visible{outline-offset:-2px}
+.guessSide88{min-width:0;display:grid;gap:18px}
+.sheet89,.summary89{background:linear-gradient(151deg,var(--surface89),var(--ui-panel));border:1px solid var(--edge89);border-radius:19px;padding:22px 28px 24px}
+body main #guessElo .sheet89 h3{font:700 29px/1.18 var(--title89)!important;letter-spacing:-.033em!important;margin:0}
+body main #guessElo .line88 #help88{width:44px;color:var(--ui-muted);margin-right:-11px;flex:none}
+body #guessElo #help88[aria-expanded=true]{color:var(--gold89)}
+#guessElo #estimates88 p{color:var(--ui-muted);font-size:15px;margin:2px 0 20px}
+#rules88{padding:9px 14px;border-left:2px solid var(--gold89)}
+.prediction89,.actual88{padding:18px 21px 15px;background:var(--well89);border:1px solid color-mix(in srgb,var(--edge89),var(--ui-text) 7%);border-radius:14px}
+.prediction89+.prediction89,.actual88+.actual88{margin-top:14px;background:var(--inset89);border-color:var(--edge89)}
+.prediction89 b{display:flex;align-items:center;gap:12px;font-weight:650;font-size:17px}
+.token89{display:grid;place-items:center;width:41px;height:41px;background:#ffffff13;border-radius:50%}
+.token89 svg{width:34px;height:34px}
+:is(.prediction89,.actual88):last-child .token89{background:#a79ab9}
+.number89{position:relative}
+body main #guessElo .number89 input,.number89>span{
+  display:block;width:101px;height:44px;padding:0;line-height:42px;text-align:center;
+  color:var(--gold89);font-weight:700;font-size:20px;appearance:textfield
+}
+body main #guessElo .number89 input{background:var(--ui-bg);border:1px solid var(--edge89);border-radius:9px}
+.number89 input::-webkit-inner-spin-button,.number89 input::-webkit-outer-spin-button{appearance:none;margin:0}
+.number89 input::placeholder{font-size:15px;color:var(--ui-muted);font-weight:500}
+.number89>span{position:absolute;inset:1px;pointer-events:none;width:calc(100% - 2px);height:calc(100% - 2px);border-radius:8px;background:var(--ui-bg)}
+.number89 input:focus+span,.number89>span:empty{display:none}
+.bounds89{color:var(--ui-muted);font-size:13px;line-height:16px}
+body main #guessElo .action89{
+  display:flex;align-items:center;justify-content:center;gap:11px;position:relative;
+  width:100%;min-height:56px;padding:10px 35px;margin-top:22px;border-radius:11px;
+  font-size:17px;font-weight:700;color:#221808;border:0;
+  box-shadow:inset 0 1px 0 #fff4;background:linear-gradient(105deg,#e3b565,#ffe2a3 46%,#e8bc74)
+}
+body[data-ui=light] main #guessElo .action89{color:#fff;background:var(--ui-action)}
+#guessElo .action89 svg:last-child{position:absolute;right:20px}
+.safe89,#shared88{display:flex;align-items:center;gap:7px;justify-content:center;font-size:13px;color:var(--ui-muted);margin-top:17px;text-align:center}
+body #guessElo .safe89 svg{width:17px;height:17px}
+.summary89{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;min-height:92px;padding:12px 0;border-radius:15px;background:var(--ui-panel)}
+.summary89>div{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 4px;font-size:15px;font-weight:650;line-height:1.3}
+.summary89>div+div{border-left:1px solid var(--edge89)}
+.summary89 svg{color:var(--gold89)}
+.summary89 small{display:block;font-size:12px;font-weight:500;margin-bottom:5px}
+#reveal88>p{text-align:center;color:var(--ui-muted);margin:5px 0 17px}
+.scoreHead89{display:flex;gap:13px;align-items:center;justify-content:center}
+body #guessElo .scoreHead89 svg{width:37px;height:37px;color:var(--gold89)}
+#score88 strong{color:var(--gold89);font:700 44px system-ui;letter-spacing:-.04em}
+body main #guessElo #score88 small{font:550 15px system-ui;letter-spacing:0}
+#score88{scroll-margin-block:100px}
+.actual88{display:grid;grid-template-columns:auto 1fr auto;gap:4px 11px;align-items:center;padding-block:20px}
+.actual88 .token89{grid-row:1/3}
+.actual88 strong{color:var(--gold89);font-size:22px}
+.actual88 small{grid-column:2/4;font-size:14px}
+#problem88{margin:14px 0 0;color:var(--ui-text)}
+#copy88{width:100%;margin-top:12px;font-size:16px}
+.source88{grid-column:1/-1;color:var(--ui-muted);font-size:13px;text-align:right}
+body main #guessElo .source88 button[data-go]{display:flex;font-size:14px;color:var(--ui-accent)}
+#guessElo :focus-visible{scroll-margin-block:90px}
+@media(min-width:841px){#day88:after{content:" · "}}
+@media(min-width:841px) and (max-height:890px){
+  .guessHead88{padding:15px 28px;margin-bottom:17px}
+  body main #guessElo .guessHead88 h2{font-size:42px!important;margin-block:3px}
+  .guessHead88:before{width:46%}
+  #guessElo{--size89:clamp(377px,calc(100svh - 356px),520px);max-width:calc(var(--size89) + 502px)}
+  .sheet89{padding:14px 23px 16px}
+  .prediction89{padding-block:11px 10px}
+  .prediction89+.prediction89{margin-top:11px}
+  #guessElo #estimates88 p{margin-bottom:12px}
+  .guessSide88{gap:12px}
+  .summary89{min-height:75px}
+  body main #guessElo .action89{margin-top:16px;min-height:50px}
+  .safe89{margin-top:12px}
+}
+@media(max-width:990px){
+  .guessHead88{padding:19px 24px}
+  .guessHead88:before{background-size:cover}
+  body main #guessElo .guessHead88 h2{font-size:42px!important}
+  #guessElo .guessHead88 p{font-size:15px}
+  #guessStage88{column-gap:20px}
+  .sheet89{padding:16px 18px 18px}
+  .summary89>div{gap:6px;font-size:14px}
+}
+@media(max-width:840px){
+  #guessElo{max-width:540px}
+  .guessHead88{margin-bottom:14px;padding:17px 15px}
+  .guessHead88:before{width:45%;background-size:auto 88%;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 94%,transparent),linear-gradient(transparent 6%,#000 16%,#000 83%,transparent 94%);mask-composite:intersect}
+  body main #guessElo .guessHead88 h2{font-size:clamp(23px,6.4vw,34px)!important;margin:5px 0 0}
+  body main #guessElo .guessHead88 small{font-size:10px;letter-spacing:1.25px;gap:6px}
+  #guessElo .guessHead88 p{font-size:13px;margin-top:6px;max-width:55%}
+  #guessStage88{grid-template-columns:minmax(0,1fr);gap:13px}
+  #guessElo .film88{width:100%}
+  #guessElo .film88 .line88{margin-bottom:9px}
+  .guessSide88{gap:12px}
+  #guessElo .replayKeys88{grid-template-columns:1.45fr 1fr 1fr 1.12fr 1fr 1fr 1.45fr}
+  body main #guessElo .replayKeys88 #play88{width:44px;height:44px}
+  body #guessElo #seek88{height:35px}
+  #moves88{margin-top:5px}
+  .sheet89{padding:10px 15px 16px}
+  body main #guessElo .sheet89 h3{font-size:24px!important}
+  .prediction89,.actual88{padding:12px 15px}
+  .prediction89+.prediction89{margin-top:10px}
+  #guessElo #estimates88 p{margin:0 0 13px;font-size:14px}
+  body main #guessElo .action89{margin-top:16px;font-size:16px;min-height:50px}
+  .safe89{margin-top:12px}
+  .summary89{min-height:77px}
+  .summary89>div{display:grid;text-align:center;justify-items:center}
+  .summary89 small{margin:0 0 3px}
+  .source88 span span{display:block}
+  .source88{font-size:12px}
+}
+@media(max-width:430px){
+  .guessHead88{padding:14px 12px}
+  .guessHead88:before{width:44%;background-size:auto 76%;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 94%,transparent),linear-gradient(transparent 12%,#000 21%,#000 79%,transparent 88%)}
+  body main #guessElo .guessHead88 h2{font-size:clamp(21px,6.65vw,29px)!important}
+  #guessElo .guessHead88 p{font-size:12px;max-width:54%}
+  .prediction89 b{gap:7px;font-size:16px}
+  .token89{width:35px;height:35px}
+  .actual88{gap:4px 7px;padding-inline:9px}
+  .actual88 small{font-size:12px}
+  .actual88 strong{font-size:18px}
+}
+@media(max-width:360px){
+  body main #guessElo #speed88{width:50px;padding-inline:4px 15px}
+  body #guessElo .speed89 svg{width:12px;right:3px}
+  #guessElo .replayKeys88{grid-template-columns:52px 1fr 1fr 44px 1fr 1fr 44px}
+  .prediction89{padding-inline:10px}
+  .sheet89{padding-inline:10px}
+  .summary89>div{font-size:13px}
+  .summary89 small{font-size:11px}
+  .scoreHead89{gap:7px}
+  #score88 strong{font-size:35px}
+  .source88{display:flex;flex-direction:column-reverse;text-align:center}
 }
 /* Rush */
 #rush {max-width:770px}
