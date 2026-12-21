@@ -10,9 +10,11 @@ body.locked81[data-public-theme=light] {
   --paper:#f8f7f4;--panel:#fff;--cream:#211c2d;--muted:#585366;--rule:#1a0c3c20;--tint:#32146c0c;
   --gold:#6037a7;--ink:#fff;--danger:#b92a23;color-scheme:light;background:var(--paper)!important
 }
-body.locked81.visit86 {display:block;margin:0!important;padding:0!important;background:var(--paper)!important}
+/* The login form centers its grid items. The public page must stretch to
+   the viewport even in browsers that honor justify-items on block parents. */
+body.locked81.visit86 {display:block;place-items:normal;margin:0!important;padding:0!important;background:var(--paper)!important}
 body.locked81.visit86>main {display:none!important}
-body.locked81.visit86>#landing86 {display:block!important}
+body.locked81.visit86>#landing86 {display:block!important;width:100%}
 #back86 {display:block;margin:0 auto 16px;border:none;background:none;color:var(--gold)}
 .early86:not([hidden]) {display:block;color:var(--ui-accent);font:600 14px/1.55 Georgia,serif;margin-top:3px}
 #landing86,#bar90 {font:16px/1.55 var(--sans);color:var(--cream);overflow-wrap:anywhere}
@@ -32,6 +34,8 @@ body.locked81.visit86>#landing86 {display:block!important}
 #landing86 button>svg,#landing86 .shots86 svg,#bar90 svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none}
 #bar90,#bar90 :is(.word86,.links86,.options90,.pickTop90,label),#landing86 :is(.actions86,.filmBar90,.line90) {display:flex;align-items:center}
 #bar90 {justify-content:space-between;gap:18px;min-height:86px}
+#landing86 #bar90 :is(.word86,.links86 button,#login86) {overflow-wrap:normal}
+#landing86:lang(en) #bar90 :is(.links86 button,#login86) {white-space:nowrap}
 #bar90 .word86 {gap:11px}
 #bar90 .word86 img {border-radius:12px}
 #bar90 .word86 strong {font:700 20px/1.08 var(--sans);letter-spacing:-.05em}
