@@ -30,8 +30,30 @@ function earlyTitle(target,key){
   target.textContent=reward?.[0]||"";
   target.title=reward?"Permanent profile title · Registrations "+reward[1]:"";
 }
+async function playtestTitle(handle, targets){
+  const owner=window.academyLocalProfile;
+  try {
+    const {title}=await rpc("academy_beta100",{op:"title",payload:{handle}});
+    if(owner!==window.academyLocalProfile || !["First Knight","Royal Scout"].includes(title))return;
+    for(const target of targets){
+      if(!target?.isConnected)continue;
+      let award=target.nextElementSibling;
+      if(!award?.classList.contains("playtestAward104")){
+        award=document.createElement("span");
+        award.className="early86 playtestAward104";
+        target.after(award);
+      }
+      award.textContent=title;
+    }
+  }catch{ /* Profile rendering works independently of the playtest. */ }
+}
+function myPlaytestTitle(){
+  if(account?.mine)playtestTitle(account.name,[el("myTitle86"),el("lobbyTitle86")]);
+}
+window.addEventListener("titleEarned104",myPlaytestTitle);
 function apply(data){
   account=data;
+  myPlaytestTitle();
   for(const id of ["myTitle86","lobbyTitle86"])earlyTitle(el(id),data.earlyTitle);
   picture(el("me78").querySelector(".avatar78"),data.photo,4);
   picture(el("avatar79"),data.photo);
@@ -178,6 +200,7 @@ export async function showCard(head,username){
   early.className="early86";
   earlyTitle(early,data.earlyTitle);
   name.after(early,title,bio,actions);
+  playtestTitle(data.name,[early]);
   function button(label,fn){
     const b=document.createElement("button");
     b.textContent=label;

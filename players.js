@@ -1,5 +1,5 @@
 import {outcomeChart} from "./opponent88.js?v=99";
-import {showCard} from "./custom82.js?v=99";
+import {showCard} from "./custom82.js?v=104";
 import {Chess} from "./assets/chess.mjs";
 import {rpc,renderBoard,flag} from "./gallery.js?v=99";
 

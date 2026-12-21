@@ -83,16 +83,24 @@
     setup(E("reviewSetup").hidden);
     if (!E("reviewSetup").hidden) input.focus();
   };
+  // A match ID comes from a participant's game or history, never from PGN headers.
+  function reviewOpened(id) {
+    if (typeof id !== "string" || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id) ||
+        window.inMatch || E("gameReview").classList.contains("hidden") || E("reviewWorkspace").hidden) return;
+    window.dispatchEvent(new CustomEvent("playtestReview104", {detail:{id}}));
+  }
   // Analyze only after an explicit review request, never during live play.
-  window.academyReview = (pgn, side) => {
+  window.academyReview = (pgn, side, id) => {
     if (window.inMatch) return;
-    const reuse = analyzed === pgn && analyzedDepth === E("depth").value && analyzedPV===E("pv84").value &&
+    const reuse = rows.length && analyzed === pgn && analyzedDepth === E("depth").value && analyzedPV===E("pv84").value &&
       (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
     page("gameReview");
-    if (reuse) E("trainingSide").dispatchEvent(new Event("change"));
-    else E("reviewStart").click();
+    if (reuse) {
+      E("trainingSide").dispatchEvent(new Event("change"));
+      reviewOpened(id);
+    } else startReview(id);
     E("gameReview").scrollIntoView({ block: "start" });
   };
   E("reviewCurrent").onclick = () => {
@@ -646,7 +654,8 @@
     // Preserve a manually selected move and board orientation as scores arrive.
     if (chosen === i) board(r);
   }
-  E("reviewStart").onclick = async () => {
+  E("reviewStart").onclick = () => startReview();
+  async function startReview(id) {
     if (window.inMatch) return;
     reset();
     const token = run;
@@ -674,9 +683,11 @@
       if(hit){
         rows=hit.rows;E("reviewWorkspace").hidden=false;setup(false);rows.forEach(addMove);
         refreshCounts();select(preferred(),false);
+        reviewOpened(id);
         finish(true);return;
       }
       replay(moves);
+      reviewOpened(id);
       const catalog=openingLine(moves,Chess);
       status("Starting Stockfish · Depth " + analyzedDepth);
       worker = new Worker("./assets/stockfish.js");
@@ -907,7 +918,7 @@
       status(e.message || "Could not review the game.");
       if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
     }
-  };
+  }
   function finish(cached) {
       complete = true;
       E("trainingSide").dataset.result= headers.Result||"*";

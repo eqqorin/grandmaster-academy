@@ -59,6 +59,8 @@ commit;
 \quit
 \endif
 
+\ir playtest104.sql
+
 set local role anon;
 do $$
 declare s jsonb := public.academy_beta_status100();

@@ -1,16 +1,60 @@
 import {guestDaily,loadPractice,savePractice} from "./guest90.js?v=93";
 import "../previous97.js?v=99";
+import {analyzePuzzle97} from "../puzzle-analysis97.js?v=97";
 import {Chess} from "../assets/chess.mjs";
 import {project,publishable} from "../config.js?v=warm1";
 
 const el=id=>document.getElementById(id);
 const names={k:"king",q:"queen",b:"bishop",n:"knight",r:"rook",p:"pawn"};
-let requested=new URLSearchParams(location.search).get("id");
+const query=new URLSearchParams(location.search), playtest=query.get("playtest")==="1";
+let requested=playtest?null:query.get("id");
 const url=new URL("./",location.href);
 const game=new Chess();
 let side,color,from="",last=null,done=false,busy=false;
 let current,practice,assignment;
 const local=window.academyLocalProfile==="guest";
+if(playtest){
+  el("rating82").insertAdjacentHTML("beforebegin",`
+    <strong id="playtestProgress" role="status" aria-atomic="true">Checking playtest progress…</strong>
+    <small id="playtestHelp">Try a legal move on five different puzzles. Wrong moves count. Repeating a puzzle adds nothing. If stuck, reveal the solution after trying.</small>`);
+  el("finish").insertAdjacentHTML("beforebegin",`
+    <button id="playtestReveal" type="button" hidden>Reveal solution</button>`);
+  el("finish").insertAdjacentHTML("afterend",`
+    <a id="playtestBack" class="button" href="../?account=1">Back to My account</a>`);
+  el("playtestReveal").onclick=()=>action("reveal");
+  el("retry").hidden=true;
+  el("streak").parentElement.hidden=true;
+  document.querySelector('a[href="../?go=rush"]').hidden=true;
+}
+function playtestError(message,retry=true){
+  el("playtestProgress").textContent="Playtest progress unavailable";
+  el("playtestHelp").hidden=true;
+  for(const id of ["board","side","rating82","finish","playtestReveal"])el(id).hidden=true;
+  el("reconnect82").hidden=!retry;
+  feedback(message,"miss");
+}
+function playtestStatus(s){
+  const complete=s.playtestCount===5;
+  el("playtestProgress").textContent="Playtest · "+s.playtestCount+" of 5 puzzles attempted";
+  if(complete){
+    el("playtestHelp").textContent="Puzzle task complete. Return to My account to continue your playtest.";
+    el("playtestBack").classList.add("gold");
+    el("finish").hidden=true;
+  }
+  el("playtestReveal").hidden=s.done||!(s.attempts>0||s.path.length||s.verdict==="miss"||s.verdict==="continue");
+  // A revealed line can be analyzed without adding a solve to puzzle history.
+  if(s.done&&s.verdict!=="solved"){
+    const slot=document.querySelector('[data-previous97="daily"]');
+    const puzzle={fen:s.fen,moves:s.path,title:document.querySelector("h1").textContent};
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent="Analyze";
+    button.setAttribute("aria-haspopup","dialog");
+    button.onclick=()=>{if(!analyzePuzzle97(puzzle))feedback("Analysis unavailable.");};
+    slot.replaceChildren("Previous puzzle",button);
+    slot.hidden=false;
+  }
+}
 let pool;
 async function guestPuzzle(next){
   pool??=await (await fetch("../assets/problems.json")).json();
@@ -112,7 +156,7 @@ function render(s){
   game.load(s.fen);
   for(const move of s.path)last=game.move(move);
   el("promotion").hidden=true;
-  el("share").hidden=false;
+  el("share").hidden=playtest;
   url.searchParams.set("id",s.id);
   el("today").hidden=!requested||done;
   el("next").textContent=requested?"Daily puzzle":"Next puzzle";
@@ -142,6 +186,7 @@ function render(s){
   else feedback("Find the best move for "+color+".");
   if(s.verdict==="refresh")el("message").textContent="Position updated from your account.";
   draw();
+  if(playtest)playtestStatus(s);
 }
 function practiceAction(action,move){
   const s={...current,verdict:"",assisted:true};
@@ -169,14 +214,21 @@ async function action(kind,uci){
       return await guestPuzzle(kind==="next");
     }
     const token=JSON.parse(sessionStorage.getItem("gm-auth-tab-v1")||"null")?.access_token;
-    const res=await fetch(project+"/rest/v1/rpc/academy_challenge",{
+    if(playtest&&!token)return playtestError("Sign in with your approved playtest account to continue.",false);
+    const payload={action:kind,run_id:assignment?.ticket,revision:assignment?.seq,move_uci:uci};
+    const res=await fetch(project+"/rest/v1/rpc/"+(playtest?"academy_beta100":"academy_challenge"),{
       method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
       headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
-      body:JSON.stringify({action:kind,run_id:assignment?.ticket,revision:assignment?.seq,move_uci:uci})
+      body:JSON.stringify(playtest?{op:"challenge",payload}:payload)
     });
+    if(playtest&&[401,403].includes(res.status))return playtestError("Sign in with your approved playtest account to continue.",false);
     if(res.status===401){location.reload();return;}
     if(!res.ok)throw Error();
     const s=await res.json();
+    if(playtest){
+      if(s.error==="limit")return playtestError("Please wait a minute before reloading the challenge.");
+      if(s.error||!Number.isInteger(s.playtestCount)||s.playtestCount<0||s.playtestCount>5)throw Error();
+    }
     if(s.error==="limit"){if(current)render(current);feedback("Please wait a minute before retrying.");el("reconnect82").hidden=false;return;}
     if(!s.ticket)throw Error();
     assignment=s;
@@ -184,6 +236,7 @@ async function action(kind,uci){
     render(s);
     return kind==="move" && s.done && s.verdict==="solved";
   }catch{
+    if(playtest)return playtestError("Couldn't confirm progress. Reload the challenge or check your playtest status in My account.");
     if(current)render(current);
     feedback("Couldn’t sync. Reload to resume the last saved move.","miss");
     el("reconnect82").hidden=false;
@@ -203,7 +256,7 @@ function play(m){
     if(!solved || !done || busy || window.inMatch)return;
     window.previousPuzzle97?.({fen:current.fen,moves:current.path,title:document.querySelector("h1").textContent},"daily");
     // A challenge link identifies one specific position. Keep its result visible.
-    if(!requested)return action("next");
+    if(!requested&&(!playtest||current.playtestCount<5))return action("next");
   });
 }
 el("reconnect82").onclick=()=>location.reload();
@@ -240,6 +293,7 @@ el("share").onclick = async () => {
   }
 };
 async function start(){
+  if(playtest&&local)return playtestError("Sign in with your approved playtest account to continue.",false);
   if(requested){
     try{
       const rows=await (await fetch("../assets/problems.json")).json();

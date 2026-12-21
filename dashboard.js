@@ -4,7 +4,7 @@ import {isMatch,savePractice} from "./match-history97.js?v=97";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=94";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=99";
-import { quickStart, request, prepareSearch } from "./online.js?v=99";
+import { quickStart, request, prepareSearch } from "./online.js?v=104";
 import { formatClock, pool } from "./clocks.js?v=94";
 import { homePuzzle, nextLesson } from "./academy.js?v=99";
 import { puzzles } from "./library-data.js?v=76";
@@ -210,7 +210,7 @@ function classicGame() {
   g.header("Event","Paris 1858","White","Paul Morphy","Black","Duke of Brunswick and Count Isouard","Result","1-0");
   return classic = { name:"Morphy · 1858", fen:g.fen(), pgn:g.pgn(), side:"w" };
 }
-async function readGame(id) {
+async function readGame(id, rated) {
   if (gameCache.has(id)) return gameCache.get(id);
   const rev = generation;
   const data = await request("read",{id});
@@ -226,14 +226,17 @@ async function readGame(id) {
   }
   g.header("White",data.white,"Black",data.black,"Result",data.result,"Event","Academy",
     "TimeControl", data.seconds>=86400 ? "1/"+data.seconds : data.seconds+"+"+data.inc);
-  const entry = {fen:g.fen(),pgn:g.pgn(),side:data.side,name:"vs " + (data.side==="w"?data.black:data.white)};
+  const entry = {id, rated:data.rated ?? rated, fen:g.fen(),pgn:g.pgn(),side:data.side,name:"vs " + (data.side==="w"?data.black:data.white)};
   gameCache.set(id,entry);
   return entry;
+}
+function reviewMatch(game) {
+  window.academyReview(game.pgn, game.side, game.rated === false ? game.id : undefined);
 }
 function preview(game) {
   board("reviewBoard78",game.fen,game.side==="b");
   el("versus78").textContent = game.name;
-  el("review78").onclick = () => window.academyReview(game.pgn, game.side);
+  el("review78").onclick = () => reviewMatch(game);
 }
 let expanded = false, ownFlag;
 function renderArchive() {
@@ -251,8 +254,8 @@ function renderArchive() {
     btn.onclick = async () => {
       btn.disabled = true;
       try {
-        const data = game || await readGame(row.id);
-        if (homeVisible() && btn.isConnected) window.academyReview(data.pgn,data.side);
+        const data = game || await readGame(row.id, row.rated);
+        if (homeVisible() && btn.isConnected) reviewMatch(data);
       } catch { el("historyNote78").textContent = "No moves available. Open Play Online to check the result."; }
       finally { btn.disabled=false; }
     };
@@ -318,7 +321,7 @@ async function reloadHome(force=false) {
     renderArchive();
     const latest = online[0];
     if (latest) {
-      try { await readGame(latest.id); } catch { return; }
+      try { await readGame(latest.id, latest.rated); } catch { return; }
       if (rev===generation && homeVisible()) renderArchive();
     }
   } catch {
@@ -353,7 +356,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=99");
+      const {show} = await import("./games78.js?v=104");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

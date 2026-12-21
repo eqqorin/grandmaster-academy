@@ -1,0 +1,84 @@
+#account :is(.testPanel104,.terms104,#feedback104,.payment104,.recipient104) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+#account :is(.terms104,.recipient104) {
+  gap:5px;
+  padding:12px 14px;
+  border-inline-start:3px solid var(--ui-accent);
+  border-radius:6px;
+  background:var(--ui-bg);
+}
+#account .reward104 {
+  margin-top:6px;
+  padding-top:14px;
+  border-top:1px solid var(--ui-line);
+}
+#account :is(.terms104,.testPanel104) :is(h4,p,ol) {margin:0}
+#account :is(.terms104 strong,.testPanel104 h4,.title104) {
+  color:var(--ui-accent);
+  font-size:1rem;
+  font-weight:700;
+}
+#account .steps104 {
+  display:grid;
+  padding:0;
+  list-style:none;
+}
+#account .steps104 li {
+  display:grid;
+  grid-template-columns:26px minmax(0,1fr);
+  gap:10px;
+  align-items:center;
+  padding:8px 0;
+}
+#account .steps104 li + li {border-top:1px solid var(--ui-line)}
+#account .steps104 li span:first-child {
+  display:grid;
+  place-items:center;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  border:1px solid var(--ui-line);
+  font-size:14px;
+  font-weight:700;
+}
+#account .steps104 .done104 span:first-child {
+  background:var(--ui-action);
+  color:var(--ui-ink);
+}
+#account .betaAccount100 .agree104 {
+  grid-template-columns:20px minmax(0,1fr);
+  align-items:start;
+  gap:10px;
+  line-height:1.45;
+  font-size:15px;
+  cursor:pointer;
+}
+#account .betaAccount100 .agree104 input[type=checkbox] {
+  width:20px;
+  height:20px;
+  min-height:0;
+  margin:1px 0;
+  padding:0;
+  accent-color:var(--ui-action);
+  cursor:pointer;
+}
+#account .testPanel104 :is(input[name=reference],select,textarea) {
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:44px;
+  font-size:16px;
+  box-sizing:border-box;
+}
+#account .testPanel104 .note104 {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  unicode-bidi:plaintext;
+}
+#account .testPanel104 .betaActions100 button {flex:1 1 145px}

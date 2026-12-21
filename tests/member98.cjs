@@ -5,7 +5,8 @@ const assert=require("node:assert/strict");
 module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const origin=new URL(baseURL).origin;
   assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin),"Member test requires the local static server");
-  const mobile=width<721, firstVisit=!!setupOnly||!mobile;
+  const tester=setupOnly==="tester", manager=setupOnly==="manager", paidTest=tester||manager;
+  const mobile=width<721, firstVisit=!manager&&(!!setupOnly||!mobile);
   const context=await browser.newContext({
     viewport:{width,height:mobile?844:900},locale:"en-US",reducedMotion:"reduce",serviceWorkers:"block"
   });
@@ -26,6 +27,14 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   let betaStatus=null, betaFull=setupOnly==="full";
   let failBetaOnce="";
   const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};
+  const feedback="The <review> was helpful, but I'd change the menu.";
+  const title=mobile?"Royal Scout":"First Knight", reference="LOCAL104TESTONLY";
+  const destination=tester?user.email:"tester@example.invalid";
+  const test={stage:"active",game:false,review:false,puzzles:0,feedback:null,title:null};
+  const reward=()=>({...test,
+    email:(tester&&test.stage==="active")||(manager&&test.stage==="sending")?destination:null,
+    reference:manager&&test.stage==="paid"?reference:null
+  });
   const challengeActions=[];
   let challenge={id:"rook1",fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",rating:800,difficulty:790,
     ticket:"first",seq:0,path:[],ordinal:1,done:false,attempts:0,streak:0,solved:0};
@@ -82,14 +91,39 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         case "academy_beta100":{
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
           const {op,payload}=body;
+          if(op==="title")return send({title:tester&&test.stage==="paid"?title:null});
           if(op===failBetaOnce){
             failBetaOnce="";
             return send({message:"Temporary interruption"},503);
           }
           if(op==="apply"){
             assert.ok(firstVisit && !betaStatus);
-            assert.deepEqual(payload,betaRequest);
+            assert.deepEqual(payload,paidTest?{...betaRequest,consent:"yes"}:betaRequest);
             betaStatus="pending";
+          }
+          if(op==="review"){
+            if(!tester)return send({});
+            assert.equal(betaStatus,"accepted");
+            assert.equal(test.game,true);
+            assert.deepEqual(payload,{id:casual.id});
+            test.review=true;
+            return send({});
+          }
+          if(op==="challenge"){
+            assert.ok(tester&&betaStatus==="accepted"&&test.review&&test.puzzles===4);
+            challengeActions.push(payload.action);
+            if(payload.action!=="open"){
+              assert.deepEqual(payload,{action:"move",run_id:challenge.ticket,revision:0,move_uci:"e8e1"});
+              challenge={...challenge,verdict:"solved",done:true,seq:1,path:["e8e1"],solved:1,streak:1};
+              test.puzzles++;
+            }
+            return send({...challenge,playtestCount:test.puzzles});
+          }
+          if(op==="feedback"){
+            assert.ok(tester&&betaStatus==="accepted"&&test.game&&test.review&&test.puzzles===5);
+            assert.equal(test.stage,"active");
+            assert.deepEqual(payload,{feedback,title,email:destination,confirm:true});
+            Object.assign(test,{stage:"review",feedback,title});
           }
           if(op==="accept"){
             assert.ok(!firstVisit && !betaFull);
@@ -97,10 +131,25 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
             betaFull=true;
           }
           const total=betaFull?{state:"full",accepted:10,remaining:0}:{state:"open",accepted:9,remaining:1};
-          if(op==="mine" || op==="apply")return send({state:total.state,status:betaStatus,eligible:firstVisit&&!betaStatus&&!betaFull});
-          assert.ok(!firstVisit && ["admin","accept"].includes(op));
-          return send({...total,capacity:10,pending:betaFull?0:1,entries:[
-            {...betaRequest,handle:"NewKnight",id:"local-application",status:betaFull?"accepted":"pending"}
+          if(["mine","apply","feedback"].includes(op))return send({
+            state:total.state,status:betaStatus,eligible:firstVisit&&!betaStatus&&!betaFull,
+            ...(paidTest?{paidTest:true}:{}),...(tester&&betaStatus==="accepted"?{test:reward()}:{})
+          });
+          assert.ok(!firstVisit);
+          if(!["admin","accept"].includes(op)){
+            assert.ok(manager&&betaFull);
+            const steps={approve_reward:["review","ready"],begin_payout:["ready","sending"],record_paid:["sending","paid"]};
+            assert.ok(Object.hasOwn(steps,op),"Unexpected operation "+op);
+            assert.equal(test.stage,steps[op][0]);
+            assert.deepEqual(payload,{id:"local-application",...(op==="record_paid"?{reference,confirm:true}:{})});
+            test.stage=steps[op][1];
+            // Simulate losing the server's response after a committed record.
+            // The UI must reconcile this through a read, not another write.
+            if(op==="record_paid")return send({message:"Interrupted after save"},503);
+          }
+          return send({...total,capacity:10,pending:betaFull?0:1,...(manager?{paidTest:true}:{}),entries:[
+            {...betaRequest,handle:"NewKnight",id:"local-application",status:betaFull?"accepted":"pending",
+              ...(manager&&betaFull?{test:reward()}:{})}
           ]});
         }
         case "academy_first_profile":
@@ -191,6 +240,134 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await page.waitForFunction(()=>/automatically saved|synced to cloud/i.test(document.querySelector("#cloudInfo").textContent));
     assert.ok(progress?.revision>0,"Expected an acknowledged cloud revision");
   };
+  const confirmOp=async (selector,op,status=200)=>{
+    page.once("dialog",dialog=>dialog.accept());
+    await Promise.all([betaResponse(op,status),el(selector).click()]);
+  };
+  async function paidMember(){
+    phase="paid application eligibility and consent";
+    const form=el("#betaApply100");
+    const terms=await form.innerText();
+    for(const term of [/18/,/\$5/,/PayPal/i,/U\.S\.|United States/i])assert.match(terms,term);
+    assert.ok(await el("#adminPanel").isHidden());
+    for(const field of ["device","level"])await form.locator("[name="+field+"]").selectOption(betaRequest[field]);
+    await form.locator("textarea").fill(betaRequest.reason);
+    const consent=form.locator("[name=consent]");
+    assert.ok(!await consent.isChecked());
+    assert.equal(await consent.evaluate(field=>field.validity.valueMissing),true);
+    await consent.check();
+    await confirmOp("#betaApply100 button[type=submit]","apply");
+    await el("#betaMember100").filter({hasText:"Application received"}).waitFor();
+    assert.equal(await form.count(),0);
+    assert.equal(await el("#feedback104").count(),0);
+
+    phase="accepted tester remains active after the last approval";
+    const refresh=()=>Promise.all([betaResponse("mine",200),reconnect()]);
+    betaStatus="accepted";
+    betaFull=true;
+    await refresh();
+    await visible('#playtest104[data-stage=active] [data-op=game]');
+    assert.equal(await el("#feedback104").isVisible(),false);
+    await fits("Paid playtest tasks");
+    test.game=true;
+    await refresh();
+    await visible("#playtest104 [data-op=review]");
+    phase="open a real casual review with its match ID";
+    await el("#playtest104 [data-op=review]").click();
+    await visible("#matches84 button[data-score=D]");
+    await page.evaluate(()=>window.addEventListener("playtestReview104",e=>window.reviewedTestId=e.detail.id,{once:true}));
+    await Promise.all([betaResponse("review",200),el("#matches84 button[data-score=D]").click()]);
+    await visible("#gameReview");
+    assert.equal(await page.evaluate(()=>window.reviewedTestId),casual.id);
+    assert.equal(test.review,true);
+
+    phase="five different Daily challenges gate feedback";
+    test.puzzles=4;
+    await go("?account=1");
+    await mounted("account");
+    await visible("#playtest104 [data-op=puzzles]");
+    assert.match(await el("#playtest104").innerText(),/4 of 5/);
+    assert.equal(await el("#feedback104").isVisible(),false);
+    await el("#playtest104 [data-op=puzzles]").click();
+    await page.waitForURL(baseURL+"puzzle/?playtest=1");
+    await el("#playtestProgress").filter({hasText:"4 of 5"}).waitFor();
+    await el("#board [data-square=e8]").click();
+    await el("#board [data-square=e1]").click();
+    await el("#playtestProgress").filter({hasText:"5 of 5"}).waitFor();
+    assert.deepEqual(challengeActions,["open","move"]);
+    await el("#playtestBack").click();
+    await mounted("account");
+    await visible("#feedback104");
+    const response=el("#feedback104");
+    assert.ok((await response.innerText()).includes(destination));
+    await response.locator("[name=feedback]").fill(feedback);
+    await response.locator("select[name=title]").selectOption({label:title});
+    await response.locator("[name=confirm]").check();
+    await fits("Paid tester feedback");
+    await confirmOp("#feedback104 [data-op=feedback]","feedback");
+    await visible("#playtest104[data-stage=review]");
+    assert.ok((await el("#playtest104").innerText()).includes(title));
+    assert.equal(await el("#feedback104").count(),0);
+    assert.equal(calls.filter(op=>op==="academy_beta100.feedback").length,1);
+    for(const stage of ["ready","sending","paid"]){
+      test.stage=stage;
+      await refresh();
+      await visible("#playtest104[data-stage="+stage+"]");
+      const text=await el("#playtest104").innerText();
+      assert.ok(text.includes(title));
+      assert.ok(!text.includes(reference));
+      assert.equal(await el("#betaMember100 [data-op=record_paid]").count(),0);
+    }
+    assert.match(await el("#playtest104").innerText(),/\$5 paid/i);
+    await fits("Tester receipt");
+  }
+  async function paidManager(){
+    phase="admin accepts final paid tester and reviews feedback";
+    await go("?account=1");
+    await mounted("account");
+    await el("#adminPanel > summary").click();
+    const box=el("#betaAdmin100");
+    const action=op=>"#betaAdmin100 [data-op="+op+"]";
+    await visible(action("accept"));
+    await confirmOp(action("accept"),"accept");
+    await visible(".reward104[data-stage=active]");
+    assert.match(await box.innerText(),/10 of 10 approved/);
+    assert.equal(await el(action("approve_reward")).count(),0);
+    Object.assign(test,{stage:"review",game:true,review:true,puzzles:5,feedback,title});
+    await Promise.all([betaResponse("admin",200),el(action("admin")).click()]);
+    await visible(".reward104[data-stage=review]");
+    const text=await box.innerText();
+    assert.ok(text.includes(feedback),"Feedback must be shown as plain text");
+    assert.ok(text.includes(title)&&!text.includes(destination));
+    assert.equal(await el(action("record_paid")).count(),0);
+    await fits("Admin feedback");
+    await confirmOp(action("approve_reward"),"approve_reward");
+    await visible(".reward104[data-stage=ready]");
+    assert.ok(!(await box.innerText()).includes(destination));
+
+    phase="admin confirms before manual payout and reconciles a lost response";
+    page.once("dialog",d=>d.dismiss());
+    await el(action("begin_payout")).click();
+    assert.ok(!calls.includes("academy_beta100.begin_payout"));
+    await confirmOp(action("begin_payout"),"begin_payout");
+    await visible(".reward104[data-stage=sending]");
+    assert.ok((await box.innerText()).includes(destination));
+    const ref=box.locator("input[name=reference]");
+    await ref.fill("bad");
+    assert.equal(await ref.evaluate(input=>input.checkValidity()),false);
+    await ref.fill(reference);
+    await box.locator("[name=confirm]").check();
+    await fits("Admin manual payment record");
+    await confirmOp(action("record_paid"),"record_paid",503);
+    await visible(".reward104[data-stage=paid]");
+    assert.ok((await box.innerText()).includes(reference));
+    assert.ok(!(await box.innerText()).includes(destination));
+    for(const op of ["approve_reward","begin_payout","record_paid"]){
+      assert.equal(calls.filter(k=>k==="academy_beta100."+op).length,1);
+      assert.equal(await el(action(op)).count(),0);
+    }
+    await fits("Admin paid record");
+  }
   try{
     phase="guest history";
     await go("?go=journal84");
@@ -259,6 +436,12 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       await privateCounts();
       assert.ok(!calls.includes("academy_beta100.apply"),"Opening must not submit the form");
       await fits("Automatic beta application");
+      if(tester){
+        await paidMember();
+        assert.deepEqual(errors,[]);
+        console.log("BETA TESTER PASS",width,title,"application, review, tasks, feedback, receipt");
+        return;
+      }
       await el("#betaApply100 [data-op=skip]").click();
     }
     phase="member template and initial cloud sync";
@@ -266,6 +449,12 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await sync();
     assert.equal(member,handle);
     assert.ok(calls.includes("user")&&calls.includes("academy_membership"),"Session was not verified after sign-in");
+    if(manager){
+      await paidManager();
+      assert.deepEqual(errors,[]);
+      console.log("BETA MANAGER PASS",width,title,"approval, privacy, payout record, reconciliation");
+      return;
+    }
     if(setupOnly){
       assert.ok(calls.includes("academy_beta100.mine"));
       assert.ok(!calls.includes("academy_beta100.apply"));

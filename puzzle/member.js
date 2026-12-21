@@ -13,8 +13,8 @@ async function member(){
   return user?.verified&&user.handle;
 }
 if(window.academyLocalProfile==="guest"||await member().catch(()=>false)){
-  await import("./puzzle.js?v=99");
+  await import("./puzzle.js?v=104");
   document.body.classList.toggle("member94", window.academyLocalProfile!=="guest");
   document.body.hidden=false;
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
-}else location.replace(page);
+}else location.replace(new URLSearchParams(location.search).get("playtest")==="1" ? "../?account=1" : page);
