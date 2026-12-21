@@ -135,6 +135,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   await settle();
   assert.equal(window.academyPuzzle97().total,total+1394);
   const current=()=>elem("level").textContent.split(" ")[1];
+  const history=()=>JSON.parse(local.get("gm84:guest:puzzles99")).entries;
   const play=move=>{
     for(const s of [move.slice(0,2),move.slice(2,4)])
       elem("studyBoard").children.find(b=>b.dataset.square===s).onclick();
@@ -145,11 +146,18 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   const ids = new Set();
   for(let i=0;i<20;i++){ids.add(current());elem("another").onclick()}
   assert.equal(ids.size,20);
+  assert.equal(history().length,20);
+  assert.ok(history().every(p=>!p.solved && !p.mistakes));
   const row=base.find(r=>r[0]===current());
   const wrong=new Chess(row[1]).moves({verbose:true}).find(m=>m.lan!==row[2][0]&&!m.san.includes("#"));
   play(wrong.lan);
+  assert.equal(history()[0].lastMiss,wrong.san);
+  assert.equal(history()[0].solved,false);
   assert.equal(window.academyPuzzle97().recovery,1);
   solve(row);
+  assert.deepEqual(history()[0].moves,row[2]);
+  assert.equal(history()[0].mistakes,1);
+  assert.equal(history()[0].solved,true);
   assert.deepEqual(solved.at(-1).moves,row[2]);
   assert.equal(solved.at(-1).fen,row[1]);
   assert.ok(solved.at(-1).title);
@@ -163,6 +171,8 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   await Promise.resolve();
   assert.equal(current(),row[0]);
   assert.match(elem("outcome").textContent,/Mistakes cleared/);
+  assert.equal(history()[0].mode,"Recovery");
+  assert.equal(history().length,21);
   assert.equal(window.academyPuzzle97().recovery,0);
   assert.equal(window.academyScore().xp,10);
   elem("continue").onclick();
@@ -178,6 +188,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   await Promise.resolve();
   assert.equal(current(),row[0]);
   assert.equal(solved.at(-1).fen,next[1]);
+  assert.equal(history()[0].fen,next[1]);
   assert.equal(timers.size,0);
   assert.equal(window.academyScore().xp,20);
   academy.nextLesson().open();
@@ -217,11 +228,16 @@ test("Lab advances immediately and preserves the prior solution across mode chan
         if (!round && !i) {
           for(const s of ["e1","e2"]) elem("tboard").children.find(b=>b.dataset.square===s).onclick();
           assert.match(elem("tfeedback").textContent,/Try again/);
+          assert.equal(history()[0].mode,"Starter");
+          assert.equal(history()[0].mistakes,1);
+          assert.equal(history()[0].solved,false);
         }
         for(const s of [move.slice(0,2),move.slice(2)])
           elem("tboard").children.find(b=>b.dataset.square===s).onclick();
         assert.equal(elem("tturn").textContent,"Solved");
         assert.deepEqual(solved.at(-1).moves,[move]);
+        assert.deepEqual(history()[0].moves,[move]);
+        assert.equal(history()[0].solved,true);
         assert.ok(new Chess(solved.at(-1).fen).move(move));
         await Promise.resolve();
       }

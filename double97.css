@@ -3,6 +3,7 @@
   margin: 0 auto;
   color: var(--ui-text);
   container-type: inline-size;
+  container-name: double97;
 }
 #double97 [hidden] {display:none!important}
 #double97 button {min-height:44px;touch-action:manipulation}
@@ -55,6 +56,10 @@
 }
 #double97 .dtBoard [data-rank]::before {content:attr(data-rank);top:2%;left:3%}
 #double97 .dtBoard [data-file]::after {content:attr(data-file);right:4%;bottom:3%}
+body[data-coords=off] #double97 .dtBoard [data-rank]::before,
+body[data-coords=off] #double97 .dtBoard [data-file]::after,
+body[data-coords=off] #pa97board [data-rank]::before,
+body[data-coords=off] #pa97board [data-file]::after {display:none}
 #double97 .dtLine {
   display:grid;place-content:center;font-weight:700;min-height:44px;flex:1;
   padding:6px;font-size:clamp(13px,2.2cqi,16px);
@@ -65,7 +70,7 @@
 }
 #double97 .dtActions>button {flex:1 1 auto}
 #double97 .dtSteps {justify-content:center;margin-top:12px;gap:6px}
-#double97 .dtSteps>button {font-size:14px;border:1px solid transparent;padding-inline:10px}
+#double97 .dtSteps>button {font-size:14px;border:1px solid transparent;padding-inline:10px;min-width:44px}
 #double97 .dtSteps>button[aria-pressed="true"] {border-color:var(--ui-accent);color:var(--ui-accent)}
 #double97 .dtTools {justify-content:center;gap:6px;margin:16px 0 4px}
 #double97 .dtTools button {background:transparent;border-color:transparent;font-size:14px;color:var(--ui-accent)}
@@ -82,7 +87,7 @@
   #double97 .dtTools button,#double97 .dtSteps button {padding-inline:6px;font-size:13px}
   #double97 .dtResponse {font-size:14px}
 }
-@container (max-width:460px) {
+@container double97 (max-width:460px) {
   #double97 .dtOptions:not(.dtStack) .dtBoard>span::before,
   #double97 .dtOptions:not(.dtStack) .dtBoard>span::after {display:none}
 }

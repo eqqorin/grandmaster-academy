@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 const http=require("node:http");
-const {chromium}=require("playwright-core");
+const {chromium,webkit}=require("playwright-core");
 const base=path.resolve(__dirname,"..");
 const problems=require("../assets/problems.json");
 const types={html:"text/html",js:"text/javascript",mjs:"text/javascript",css:"text/css",svg:"image/svg+xml",woff2:"font/woff2",json:"application/json",webmanifest:"application/manifest+json",png:"image/png",webp:"image/webp",tsv:"text/tab-separated-values"};
@@ -172,17 +172,19 @@ async function check(browser,baseURL,width) {
 }
 async function main(){
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
-  const browser=await chromium.launch({channel:"chrome",headless:true});
+  const mobileWebKit=process.env.ACADEMY_BROWSER==="webkit";
+  const browser=mobileWebKit?await webkit.launch({headless:true}):await chromium.launch({channel:"chrome",headless:true});
   try{
     const baseURL="http://127.0.0.1:"+server.address().port+"/";
     const suites={core:check,play:require("./play98.cjs"),member:require("./member98.cjs"),
       navigation:require("./navigation98.cjs"),match:require("./match98.cjs"),
+      race:require("./race99.cjs"),ghost:require("./ghost99.cjs"),survival:require("./survival99.cjs"),
       spectate:require("./spectate98.cjs"),offline:require("./offline98.cjs")};
     if(process.argv[2] && !Object.hasOwn(suites,process.argv[2]))throw Error("Unknown browser test suite");
     const failures=[];
     for(const [name,run] of Object.entries(suites)){
-      if(process.argv[2] && name!==process.argv[2])continue;
-      for(const width of [1280,390]){
+      if(process.argv[2] && !process.argv.slice(2).includes(name))continue;
+      for(const width of mobileWebKit?[390]:[1280,390]){
         try{await run(browser,baseURL,width)}
         catch(e){console.error("Failed suite",name,width,e);failures.push(name+" at "+width)}
       }

@@ -1,4 +1,5 @@
 import { liveInput } from "./live-input.js?v=85";
+import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=99";
 import { ideaFor } from "./move-coach.js?v=75";
 import {premoves} from "./premove.js?v=94";
 function squareLabel(s, p) {
@@ -494,6 +495,7 @@ try {
       b.onclick = () => play(m);
       el("apromo").append(b);
     }
+    window.ghostDraw99?.(g);
   }
   function play(m) {
     stopEngine();
@@ -607,8 +609,16 @@ try {
       return;
     }
     timer = setTimeout(() => {
+      if (window.inMatch || !bot() || g.isGameOver()) return;
       let ms = g.moves({ verbose: true });
       if (!ms.length) return;
+      if (el("amode").value === "ghost99") {
+        const choice = window.ghostChoice99?.(g);
+        const reply = ms.find(move => move.lan === choice);
+        if (reply) return play(reply);
+        el("astatus").textContent = "Ghost unavailable. Choose another practice mode.";
+        return;
+      }
       let m = ms[Math.floor(Math.random() * ms.length)];
       if (el("amode").value === "basic" || boss()) {
         let v = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -984,6 +994,13 @@ try {
   const solvedStarter = i => typeof records[i]?.clean === "boolean";
   const starterCount = () => puzzles.filter((_, i) => solvedStarter(i)).length;
   let replaying = false, starterTurn = 0;
+  starterHistory99(() => !done ? puzzles[ti].fen : "");
+  function logStarter(result, move) {
+    const p = puzzles[ti];
+    const lan = result === "solved" ? move.lan : p.target ||
+      new Chess(p.fen).moves({verbose:true}).find(m => m.san.endsWith("#"))?.lan;
+    recordPuzzle99({fen:p.fen, moves:[lan], title:p.n, mode:"Starter"},result,move?.san);
+  }
   window.addEventListener("visit", ({detail}) => { if (detail !== "tactics") starterTurn++; });
   ti = Math.max(0, puzzles.findIndex((_, i) => !solvedStarter(i)));
   function tdraw() {
@@ -1059,12 +1076,14 @@ try {
         localStorage.setItem("gm-tactics-v3", JSON.stringify(records));
       } catch {}
       el("tfeedback").textContent = "Solved · " + m.san;
+      logStarter("solved", m);
       window.previousPuzzle97?.({fen:pz.fen,moves:tg.history({verbose:true}).map(move=>move.lan),title:pz.n});
       const turn = starterTurn;
       queueMicrotask(() => {
         if (turn === starterTurn && !window.inMatch && done) nextStarter();
       });
     } else {
+      logStarter("miss", m);
       tg.undo();
       wrong++;
       el("tfeedback").textContent =
@@ -1101,7 +1120,10 @@ try {
     }
     tstart();
   }
-  el("tnext").onclick = nextStarter;
+  el("tnext").onclick = () => {
+    if (!done) logStarter("skip");
+    nextStarter();
+  };
   tstart();
 } catch (e) {
   el("astatus").textContent =

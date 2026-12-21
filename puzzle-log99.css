@@ -1,0 +1,63 @@
+#phTools99 {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));
+  gap:8px;
+}
+#phTools99 > small {grid-column:1/-1;text-align:center}
+#phTools99 button,#starterHistory99 {min-height:44px;white-space:normal}
+#starterHistory99 {margin-top:12px}
+#puzzleHistory99 {
+  --ph-bg:#1c1928;--ph-ink:#f9f6ef;--ph-sub:#ccc5d8;--ph-line:#443e52;--ph-panel:#2b2639;--ph-gold:#f8d48b;
+  color-scheme:dark;color:var(--ph-ink);background:var(--ph-bg);border:1px solid var(--ph-line);
+  padding:clamp(12px,2.5vw,22px);border-radius:18px;margin:auto;
+  width:min(600px,calc(100% - 20px));max-width:100%;max-height:calc(100dvh - 20px);
+  overflow:auto;overscroll-behavior:contain;font:15px/1.4 system-ui,sans-serif;
+  box-shadow:0 18px 68px #04040c77;
+}
+#puzzleHistory99,#puzzleHistory99 * {box-sizing:border-box}
+#puzzleHistory99::backdrop {background:#070511bf}
+body[data-ui=light] #puzzleHistory99 {
+  --ph-bg:#fffdf9;--ph-ink:#241c2c;--ph-sub:#675d70;--ph-line:#dbd5de;--ph-panel:#f3eff5;--ph-gold:#79540f;
+  color-scheme:light;
+}
+#puzzleHistory99 > header {
+  display:flex;position:sticky;top:-1px;align-items:center;justify-content:space-between;gap:10px;
+  padding:4px 0 12px;z-index:3;background:var(--ph-bg);box-shadow:0 -22px var(--ph-bg);
+}
+#puzzleHistory99 #phTitle99 {margin:0;color:inherit;font:600 clamp(20px,3vw,27px)/1.15 Georgia,serif}
+#puzzleHistory99 button {
+  appearance:none;min-height:44px;padding:9px 12px;border:1px solid var(--ph-line);
+  border-radius:9px;background:var(--ph-panel);color:var(--ph-ink);font:600 14px/1.2 system-ui,sans-serif;
+  cursor:pointer;touch-action:manipulation;box-shadow:none;max-width:100%;
+}
+#puzzleHistory99 button:focus-visible {outline:3px solid #50add6;outline-offset:-3px}
+#puzzleHistory99 button:hover {border-color:var(--ph-gold)}
+#puzzleHistory99 :is(.phRetry99,#phNew99) {background:#f2ce89;color:#251c10}
+#puzzleHistory99 :is(p,strong,small) {margin:0;display:block;color:inherit;line-height:1.4}
+#puzzleHistory99 :is(small,p) {color:var(--ph-sub);font-size:14px}
+#puzzleHistory99 #phStats99 {color:var(--ph-gold);font-variant-numeric:tabular-nums}
+#phBody99 {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#phBody99 article {
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:12px 0 4px;border-top:1px solid var(--ph-line);
+}
+#phBody99 article div:last-child,#phActions99 {display:flex;flex-wrap:wrap;gap:8px}
+#phActions99:empty {display:none}
+#phBoard99 {
+  display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));width:100%;
+  max-width:max(270px,calc(100dvh - 245px));margin:auto;aspect-ratio:1;
+  box-shadow:0 0 0 1px #110e1d40;border-radius:8px;overflow:hidden;container-type:inline-size;
+}
+#puzzleHistory99 #phBoard99 > button {
+  display:block;position:relative;min-height:0;min-width:0;padding:0;border:0;border-radius:0;
+  width:100%;height:100%;background:var(--light,#eeeed2);color:#344433;
+}
+#puzzleHistory99 #phBoard99 button.dark {background:var(--dark,#769656);color:#fff}
+#puzzleHistory99 #phBoard99 button.moved {background-image:linear-gradient(#ffcd417a,#ffcd417a)}
+#puzzleHistory99 #phBoard99 button.selected {box-shadow:inset 0 0 0 5px #fed267}
+#puzzleHistory99 #phBoard99 button.target {background-image:radial-gradient(#22482766 20%,transparent 21%)}
+#puzzleHistory99 #phBoard99 button.target:has(svg) {box-shadow:inset 0 0 0 4px #22482799}
+#phBoard99 button svg {position:absolute;inset:4%;width:92%;height:92%;pointer-events:none}
+#phBoard99 button::before,#phBoard99 button::after {position:absolute;z-index:1;font:650 clamp(9px,2.3cqw,12px)/1 system-ui}
+#phBoard99 [data-rank]::before {content:attr(data-rank);left:4%;top:4%}
+#phBoard99 [data-file]::after {content:attr(data-file);right:4%;bottom:4%}

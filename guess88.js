@@ -1,5 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
-import {renderBoard,rpc} from "./gallery.js?v=98";
+import {renderBoard,rpc} from "./gallery.js?v=99";
 
 const el=id=>document.getElementById(id+"88");
 const page=document.getElementById("guessElo");

@@ -122,6 +122,9 @@ test("Invalid expansion masks and impossible DNA do not replace existing records
     {"gm-study":{...study,puzzle97:{"s-first":{wins:"0".repeat(251)}}}},
     {"gm-study":{...study,puzzle97:{"s-first":{misses:"xyz"}}}},
     {training85:{dna97:{passed:[1200]}}},
+    {training85:{double99:{25:"clean"}}},
+    {training85:{double99:{1:"win"}}},
+    {training85:{follow99:{skill:"capture",sources:["review"],day:20001,n:1,missed:2}}},
     {training85:{dna97:{passed:[],defense:[{source:"a",side:"w",n:3,good:4}]}}}
   ])assert.throws(()=>t.logic.restore({...before,...patch},alpha,true),/Invalid or unsupported/);
   assert.deepEqual(plain(t.logic.snapshot()),before);
@@ -228,10 +231,12 @@ test("Direct coach visits can save their first session without overwriting a con
   assert.match(existing.info.cloudInfo.textContent,/confirmation/i);
 });
 
-test("Pack-only and DNA-only records restore on an otherwise unused returning profile exactly once",()=>{
+test("Single training records restore on an otherwise unused returning profile exactly once",()=>{
   for(const payload of [
     {"gm-study":{...baseStudy(),puzzle97:{"s-first":{wins:"1"}}}},
-    {training85:{dna97:{goal:1500,passed:[]}}}
+    {training85:{dna97:{goal:1500,passed:[]}}},
+    {training85:{double99:{1:"miss",2:"clean",24:"fixed"}}},
+    {training85:{follow99:{skill:"capture",sources:["abc"],day:20001,n:4,missed:2}}}
   ]){
     const shared=new Map(), remote={revision:2,payload:{...plain(tab().logic.snapshot()),...payload}};
     const t=tab(shared,alpha,remote);

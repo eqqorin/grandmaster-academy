@@ -1,4 +1,5 @@
 import { puzzles } from "./library-data.js?v=76";
+import { mountPuzzles99, recordPuzzle99 } from "./puzzle-log99.js?v=99";
 import { PuzzleFlow } from "./puzzle-flow97.js?v=98";
 import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { campaignClock } from "./campaign-clock.js";
@@ -556,6 +557,12 @@ function unit(i) {
 function labMode() {
   return !!item && chapter < 0 && !exam.length && !battle && !timedEvent;
 }
+mountPuzzles99(() => labMode() && !finished ? item[1] : "");
+function logLab(result, wrong, moves = item[2]) {
+  if (!labMode()) return;
+  recordPuzzle99({fen:item[1],moves,title:title(item[4]),rating:item[3],
+    mode:reviewing ? "Recovery" : "Puzzle Lab"},result,wrong);
+}
 function scheduleNext() {
   const turn = labTurn;
   // Finish the current move handler, then replace the board before the next
@@ -787,6 +794,7 @@ function submit(m) {
   selected = "";
   game.move(m);
   if (m.lan !== item[2][step] && !game.isCheckmate()) {
+    logLab("miss", m.san);
     game.undo();
     window.academySound?.play("incorrect");
     r.errors++;
@@ -881,6 +889,7 @@ function submit(m) {
       fact;
     el("continue").hidden = false;
     if (labMode()) {
+      logLab("solved", "", line.map(move => move.lan));
       window.previousPuzzle97?.({fen:item[1],moves:line.map(move=>move.lan),title:title(item[4])});
       labStats();
       const remaining = reviewing && flow.report().recovery;
@@ -935,7 +944,10 @@ el("rotate").onclick = () => {
   }
 };
 el("again").onclick = () => restart(timedEvent);
-el("motif").onchange = el("labDifficulty").onchange = el("another").onclick = () => next();
+el("motif").onchange = el("labDifficulty").onchange = el("another").onclick = () => {
+  if (labMode() && !finished) logLab("skip");
+  return next();
+};
 el("labReset").onclick=()=>{if(confirm("Reset puzzle rating to 1000? XP and completed puzzles are kept.")){state.rating=1000;el("labDifficulty").value="";persist();next();}};
 el("retryMiss").onclick = el("recovery97").onclick = () => next(true);
 window.addEventListener("liveStart", () => { labTurn++; });

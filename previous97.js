@@ -1,4 +1,5 @@
 import { analysisSteps97, analyzePuzzle97 } from "./puzzle-analysis97.js?v=97";
+import { recordPuzzle99 } from "./puzzle-log99.js?v=99";
 
 // Only keep the last completed line in this tab. The starter and lab boards
 // share a slot so the sixth starter stays available when the lab opens.
@@ -8,6 +9,9 @@ window.previousPuzzle97 = function ({fen, moves, title}, group = "regular") {
   let last;
   try { last = analysisSteps97(puzzle).at(-1).label.split(" ").at(-1); }
   catch { return; }
+  if (group === "daily" || group === "trio") {
+    recordPuzzle99({...puzzle, mode:group === "daily" ? "Daily puzzle" : "Daily Three"}, "solved");
+  }
   for (const slot of document.querySelectorAll("[data-previous97]")) {
     if (slot.dataset.previous97 !== group) continue;
     const status = document.createElement("span");

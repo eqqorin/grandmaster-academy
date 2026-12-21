@@ -1,12 +1,12 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=98";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=99";
 import { liveInput } from "./live-input.js?v=85";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=94";
-import {setupContact} from "./contact.js?v=98";
+import {setupContact} from "./contact.js?v=99";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=94";
 import { Chess } from "./assets/chess.mjs";
-import { access, currentAccess, signedIn } from "./account.js?v=98";
+import { access, currentAccess, signedIn } from "./account.js?v=99";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
@@ -73,6 +73,29 @@ window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("re
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
+// The waiting room outlives individual polls. A stale import must never
+// attach a puzzle to another search or to a game that already started.
+let practice99;
+function disposePractice99() {
+  const previous = practice99;
+  practice99 = null;
+  previous?.remove?.();
+}
+function publicSearch99(g) {
+  return g?.waiting && !g.invited && !g.result && g.kind === "queue" && g.seconds < 86400;
+}
+function offerPractice99(actions) {
+  if (practice99 || runningOp === "cancel" || queued?.op === "cancel") return;
+  const search = practice99 = { id:game.id };
+  const current = () => visible && !window.inMatch && practice99 === search &&
+    game?.id === search.id && publicSearch99(game);
+  import("./queue99.js?v=99").then(({ mountQueue99 }) => {
+    if (current()) search.remove = mountQueue99(actions, current);
+  }).catch(() => { if (practice99 === search) disposePractice99(); });
+}
+window.addEventListener("offline", disposePractice99);
+window.addEventListener("pagehide", disposePractice99);
+window.addEventListener("liveStart", disposePractice99);
 const cancelPickup = liveInput(liveRoot, {press:pressSquare, release:releaseSquare, cancel:cancelSelection});
 const idFrom = (text) => text.trim().split("#play=").at(-1);
 function guestKey() {
@@ -185,7 +208,7 @@ async function receiveChange(ws, packet) {
       if (reply) { sendMove(reply); return; }
     }
     schedule();
-  } catch { schedule(0); }
+  } catch { disposePractice99(); schedule(0); }
 }
 function disconnect() {
   clearInterval(heartbeat);
@@ -287,6 +310,7 @@ function canSend() {
   return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
 }
 async function run(op, args = {}) {
+  if (op === "cancel" || op === "lobby") disposePractice99();
   if (busy) {
     if (op === "move" && canSend()) {
       // Only a same-game read may be superseded. Writes stay strictly serialized.
@@ -314,7 +338,7 @@ async function run(op, args = {}) {
     if(op==="read" && game?.waiting && args.id===game.id && game.kind==="queue" && game.seconds<86400){
       const pairedId=await window.pair85?.(game);
       if(seq!==epoch||ticket!==flight||!visible)return;
-      if(pairedId){args={id:pairedId};pendingRead.id=pairedId;}
+      if(pairedId){disposePractice99();args={id:pairedId};pendingRead.id=pairedId;}
     }
     const network = request(op,args,pendingRead?.controller);
     const listen = seat && seat.id === args.id && (op === "move" || op === "read");
@@ -342,6 +366,7 @@ async function run(op, args = {}) {
     }
   } catch (err) {
     if (ticket !== flight || seq !== epoch || !visible) return;
+    disposePractice99();
     searchPreset = null;
     cancelPickup();
     pre.clear();
@@ -435,6 +460,7 @@ export function quickStart(seconds, friend = false) {
   page("online");
 }
 function showLobby(data) {
+  disposePractice99();
   cancelPickup();
   releaseSeat();
   chat(null);
@@ -518,6 +544,7 @@ function syncBoard(next) {
   }
 }
 function showGame(next, latency) {
+  if (!publicSearch99(next) || practice99?.id !== next.id) disposePractice99();
   bindSeat(next);
   searchPreset = null;
   const hadPreview = !!preview;
@@ -627,7 +654,9 @@ function showGame(next, latency) {
     searchNote.textContent=game.seconds<86400 ? liveNote :
       game.rated ? "All ratings welcome. Gaps over 400 Elo play unrated." : "All ratings welcome. This game is unrated.";
   }
-  actions.replaceChildren();
+  // Keep keyboard focus and pointer presses on Cancel across queue polls.
+  const priorCancel = !switched && publicSearch99(game) && actions.querySelector("[data-cancel99]");
+  if (!priorCancel) actions.replaceChildren();
   if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
   const act = (op) => run(op, { id: game.id, version: game.version });
   if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
@@ -682,7 +711,11 @@ function showGame(next, latency) {
     }
     if (game.invited) button(actions, game.kind==="friend"?"Accept challenge":"Accept rematch", () => act("join"));
     window.dispatchEvent(new CustomEvent("waiting66",{detail:game}));
-    button(actions, "Cancel", () => act("cancel"));
+    const cancel = priorCancel || button(actions, "Cancel", () => act("cancel"));
+    if (publicSearch99(game)) {
+      cancel.dataset.cancel99 = "1";
+      offerPractice99(actions);
+    }
   } else {
     el("gameStatus").textContent =
       (board.turn() === myColor ? "Your move" : "Opponent’s move") +
@@ -971,6 +1004,7 @@ el("copyInvite").onclick = async () => {
 el("reconnect").onclick = () =>
   game && !game.result ? run("read", { id: game.id }) : run("lobby");
 window.addEventListener("identityChanged", () => {
+  disposePractice99();
   searchPreset = null;
   epoch++;
   releaseSeat();
@@ -983,6 +1017,7 @@ window.addEventListener("identityChanged", () => {
 });
 window.addEventListener("visit", ({ detail }) => {
   visible = detail === "online";
+  if (!visible) disposePractice99();
   if (!visible) searchPreset = null;
   if (visible) {
     el("period").value = "all";

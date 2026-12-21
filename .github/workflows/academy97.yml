@@ -1,7 +1,7 @@
 name: Academy training and navigation
 on:
   push:
-    branches: [codex/academy-v97, codex/academy-v98]
+    branches: [codex/academy-v97, codex/academy-v98, codex/academy-v99]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,14 +17,14 @@ jobs:
         with:
           node-version: 22
       - name: Verify chess logic and progress
-        run: node --test tests/*97*.mjs tests/*98*.mjs
+        run: node --test tests/*97*.mjs tests/*98*.mjs tests/*99*.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
-        suite: [core, play, member, navigation, match, spectate, offline]
+        suite: [core, play, member, navigation, match, spectate, offline, race, ghost, survival]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -36,3 +36,18 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/academy" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
           NODE_PATH="$RUNNER_TEMP/academy/node_modules" node tests/site97.cjs ${{ matrix.suite }}
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Test touch input at phone width in WebKit
+        run: |
+          npm install --prefix "$RUNNER_TEMP/academy" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node "$RUNNER_TEMP/academy/node_modules/playwright-core/cli.js" install --with-deps webkit
+          ACADEMY_BROWSER=webkit NODE_PATH="$RUNNER_TEMP/academy/node_modules" node tests/site97.cjs race survival match

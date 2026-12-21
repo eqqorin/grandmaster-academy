@@ -24,7 +24,7 @@ const routes = new Set([
 let currentPage;
 window.addEventListener("visit",({detail})=>{
   currentPage=detail;
-  if(detail==="guessElo")import("./guess88.js?v=98").then(m=>{
+  if(detail==="guessElo")import("./guess88.js?v=99").then(m=>{
     if(currentPage==="guessElo")m.openGuess();
   }).catch(()=>{
     document.getElementById("guessStatus88").textContent="Reconnect and reopen Guess the Elo.";
@@ -33,10 +33,11 @@ window.addEventListener("visit",({detail})=>{
 const params = new URLSearchParams(location.search);
 const destination = params.get("go");
 const pair97=destination==="double97" && params.size===2 && /^(?:[1-9]|1[0-9]|2[0-4])$/.test(params.get("pair")||"");
-if (!location.hash && (params.size === 1 || pair97) && routes.has(destination)) {
+const race99=destination==="lab" && params.size===2 && params.has("race");
+if (!location.hash && (params.size === 1 || pair97 || race99) && routes.has(destination)) {
   // Legacy public puzzle links now land in the full training pool.
   openDestination97(destination==="tactics"?"lab":destination==="starter97"?"tactics":destination);
-  if(window.academyLocalProfile!=="guest")history.replaceState(null, "", location.pathname);
+  if(!race99 && window.academyLocalProfile!=="guest")history.replaceState(null, "", location.pathname);
 }
 // Opening drills are available to both guests and members.
 const training=/^opening-(\d{1,2})-([wb])$/.exec(destination||"");

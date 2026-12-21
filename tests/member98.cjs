@@ -184,6 +184,49 @@ module.exports=async function member98(browser,baseURL,width){
     await visible("#second97 .sc-panel select");
     await fits("Member Second Chance");
 
+    phase="member coach memory and weekly report";
+    const reviewed=snapshot=>snapshot?.training85?.memory85?.find(g=>
+      g.side==="b"&&g.moves===mate.join(" ")&&g.coach99);
+    if(!reviewed(progress?.payload)){
+      await page.waitForResponse(res=>res.url().endsWith("/rpc/save_academy_v81")&&res.status()===200&&
+        !!reviewed(res.request().postDataJSON()?.snapshot),{timeout:20000});
+    }
+    const savedReview=reviewed(progress.payload);
+    assert.equal(savedReview.all.n,3,"Coach should remember Black's three moves only");
+    assert.deepEqual(savedReview.coach99.problem?.slice(0,2),[3,"Nf6"]);
+    assert.ok(savedReview.blunders>=1);
+    await page.waitForFunction(n=>document.querySelector("#revision").textContent.startsWith("Cloud revision "+n+" "),progress.revision);
+    await go("?go=coach");
+    await mounted("coach");
+    await sync();
+    await visible("#coachWorkout99");
+    assert.match(await el("#coach99 h3").innerText(),/1 review.*3 moves/);
+    await el("#coachWeek99 > summary").click();
+    await visible("#coachWeek99 table");
+    const metric=label=>el("#coachWeek99 tr").filter({hasText:label}).locator("td").last().innerText();
+    assert.equal(await metric("Reviews"),"1");
+    assert.equal(await metric("Blunders / 100 moves"),String(Number((100*savedReview.blunders/3).toFixed(1))));
+    await el("#coachOpenings99 > summary").click();
+    await visible("#coachOpenings99 .opening99 button");
+    const opening=await el("#coachOpenings99 .opening99").innerText();
+    assert.match(opening,/Black/);
+    assert.match(opening,/0W 0D 1L/);
+    assert.match(opening,/Nf6.*Stockfish preferred/);
+    await fits("Member coach reports");
+    phase="member tracked skill and personalized workout";
+    await Promise.all([
+      page.waitForResponse(res=>res.url().endsWith("/rpc/save_academy_v81")&&res.status()===200&&
+        res.request().postDataJSON()?.snapshot?.training85?.follow99?.sources?.includes(savedReview.source),{timeout:20000}),
+      el("#coachFollow99 button").click()
+    ]);
+    assert.ok(progress.payload.training85.follow99.missed>=1);
+    assert.match(await el("#coachFollow99").innerText(),/Baseline.*Waiting for matching moves/);
+    await page.waitForFunction(n=>document.querySelector("#revision").textContent.startsWith("Cloud revision "+n+" "),progress.revision);
+    await el("#coachWorkout99").click();
+    await visible("#lab #studyBoard button");
+    assert.match(await el("#battleBanner").innerText(),/Coach memory.*[23] remaining/);
+    await fits("Member coach workout");
+
     phase="member settings, progress and cloud persistence";
     await go("?go=settings");
     await mounted("settings");
@@ -214,6 +257,27 @@ module.exports=async function member98(browser,baseURL,width){
     await mounted("settings");
     assert.equal(await el("#layout84").inputValue(),"Advanced");
     assert.equal(await el("#goal84").inputValue(),"3");
+
+    phase="signed-in Double Take first attempt and recovery";
+    await go("?go=double97&pair=1");
+    await mounted("double97");
+    await sync();
+    const answer=async (board,expected)=>{
+      await Promise.all([
+        page.waitForResponse(res=>res.url().endsWith("/rpc/save_academy_v81")&&res.status()===200&&
+          res.request().postDataJSON()?.snapshot?.training85?.double99?.["1"]===expected),
+        el("#double97 .dtOptions button").nth(board).click()
+      ]);
+      assert.equal(progress.payload.training85.double99["1"],expected);
+    };
+    await answer(0,"miss");
+    await go("?go=double97&pair=1");
+    await mounted("double97");
+    await sync();
+    assert.match(await el("#double97 .dtCount").innerText(),/1 \/ 24/);
+    assert.match(await el("#double97 .dtScore").innerText(),/^0 right/);
+    await answer(1,"fixed");
+    await fits("Member Double Take");
 
     phase="signed-in daily challenge";
     await go("puzzle/");
