@@ -48,6 +48,7 @@ with sync_playwright() as p:
  for name in ['coach','paths','study','library','arena','tactics','watch','rush']:
     visit(name)
     if name=='tactics':
+        expect(a.locator('#thint')).to_have_count(0)
         for square in ['e1','e8']:a.click('#tboard [data-square='+square+']')
         expect(a.locator('#tfeedback')).to_contain_text('Correct!')
         a.reload()
@@ -80,22 +81,34 @@ with sync_playwright() as p:
  for sq in ['d5','g2']:a.click('#board [data-square='+sq+']')
  expect(a.locator('#streak')).to_have_text('Guest practice · 1 solved')
  a.goto(base+'puzzle/')
- a.click('#hint')
- expect(a.locator('#board .chosen')).to_have_count(1)
+ expect(a.locator('#board button')).to_have_count(64)
+ expect(a.locator('#hint,#answer')).to_have_count(0)
+ saved=a.evaluate("""()=>{
+    const key="gm-profile-v81:guest:puzzles90";
+    const h=JSON.parse(localStorage.getItem(key));h.current.hint=true;
+    localStorage.setItem(key,JSON.stringify(h));return h.current.id;
+ }""")
  a.reload()
- expect(a.locator('#board .chosen')).to_have_count(1)
- a.click('#answer')
- expect(a.locator('#streak')).to_have_text('Guest practice · 1 solved')
+ expect(a.locator('#board button')).to_have_count(64)
+ expect(a.locator('#board .chosen')).to_have_count(0)
+ expect(a.locator('#feedback')).to_contain_text('Find the best move')
+ with open('assets/problems.json') as source:
+    line=next(r[2] for r in json.load(source) if r[0]==saved)
+ for move in line[::2]:
+    for s in [move[:2],move[2:4]]:a.click('#board [data-square="'+s+'"]')
+    if len(move)>4:a.click('#promotion button[aria-label="'+dict(q='queen',b='bishop',r='rook',n='knight')[move[4]]+'"]')
+ expect(a.locator('#next')).to_be_visible()
  a.reload()
- expect(a.locator('#feedback')).to_contain_text('Solution')
+ expect(a.locator('#next')).to_be_visible()
  a.click('#next')
- expect(a.locator('#hint')).to_be_visible()
+ expect(a.locator('#finish')).to_be_hidden()
  a.reload()
- expect(a.locator('#hint')).to_be_visible()
+ expect(a.locator('#board button')).to_have_count(64)
+ expect(a.locator('#hint,#answer')).to_have_count(0)
  assert a.evaluate('JSON.parse(localStorage.getItem("gm-profile-v81:guest:puzzles90")).turn===1')
  assert set(calls)<={'settings','academy_watch','rush_board','academy_flags'},calls
  assert not failures,failures
- print("PASS guest mate, retry, no duplicate, hint, solution and next puzzle saved without score requests")
+ print("PASS guest mate, retry, no duplicate, ignored legacy hint and next puzzle saved without score requests")
  a.goto(base+'?go=home')
  expect(a.locator('#home')).to_be_visible()
  # Keep the unrelated signed-in rewards lookup in memory like member_fixture.

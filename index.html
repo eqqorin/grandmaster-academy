@@ -589,11 +589,12 @@
   <link rel="stylesheet" href="experience85.css?v=85" />
   <link rel="stylesheet" href="landing86.css?v=91" />
   <link rel="stylesheet" href="academy88.css?v=89" />
-  <link rel="stylesheet" href="finish92.css?v=92" />
+  <link rel="stylesheet" href="finish92.css?v=93" />
   <script defer src="board-colors.js?v=91"></script>
-  <script defer src="pieces.js?v=92"></script>
+  <script defer src="pieces.js?v=93"></script>
   <script defer src="locale90.js"></script>
-  <script defer src="landing86.js?v=90"></script>
+  <script defer src="table93.js?v=93"></script>
+  <script defer src="landing86.js?v=93"></script>
   <script type="module" src="account.js?v=90"></script>
   </head>
   <body class="locked81 visit86">
@@ -621,11 +622,15 @@
     <div role="main">
       <div class="hero86 shell86">
         <div class="film90">
-          <div class="diagram86" id="filmBoard90" role="img" aria-label="Scholar’s mate"></div>
+          <div class="stage93">
+            <div class="diagram86" id="filmBoard90" role="img" aria-label="Scholar’s mate"></div>
+            <canvas id="table93" tabindex="0" role="img" aria-label="3D · ↔"></canvas>
+          </div>
           <div class="filmBar90" dir="ltr">
             <button id="motion90" data-label="pause" aria-label="Pause replay"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
             <div class="line90" aria-hidden="true"></div>
             <strong id="move90"></strong>
+            <button hidden id="view93" aria-controls="table93 filmBoard90">2D</button>
           </div>
         </div>
         <div class="pitch86">
@@ -1403,7 +1408,7 @@
           <p id="tturn">Loading chess rules…</p>
           <div class="board" id="tboard"></div>
           <div class="controls">
-            <button id="thint">Hint</button><button id="tretry">Retry</button
+            <button id="tretry">Retry</button
             ><button id="tnext">Next puzzle</button>
           </div>
         </div>
@@ -1564,6 +1569,7 @@
           ><label
             >Piece style<select id="pieceChoice">
               <option value="vector">Academy Staunton</option>
+              <option value="sculpt93">Academy 3D · Ivory and Onyx</option>
               <option value="heritage">Classic Staunton</option>
               <option value="vector2">Academy minimal</option>
               <option value="classic">Classic symbols</option>
@@ -2181,19 +2187,19 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v92 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v93 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
   <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=90"></script>
-  <script type="module" src="arena.js?v=85"></script>
+  <script type="module" src="arena.js?v=93"></script>
   <script defer src="catalog.js?v=76"></script>
-  <script defer src="appearance.js?v=92"></script>
+  <script defer src="appearance.js?v=93"></script>
   <script defer src="coach.js?v=80"></script>
   <script defer src="review.js?v=85"></script>
   <script defer src="navigation.js?v=92"></script>
-  <script type="module" src="academy.js?v=88"></script>
+  <script type="module" src="academy.js?v=93"></script>
   <script type="module" src="online.js?v=90"></script>
   <script type="module" src="gallery.js?v=90"></script>
   <script type="module" src="players.js?v=90"></script>
@@ -2201,12 +2207,12 @@
 <script type="module" src="study.js?v=90"></script>
 <script type="module" src="boards.js?v=90"></script>
 <script type="module" src="community.js?v=90"></script>
-<script type="module" src="daily.js?v=91"></script>
+<script type="module" src="daily.js?v=93"></script>
 <script type="module" src="hub.js?v=90"></script>
-<script type="module" src="dashboard.js?v=90"></script>
-<script type="module" src="mentor80.js?v=90"></script>
-<script type="module" src="personal84.js?v=90"></script>
-<script type="module" src="experience85.js?v=90"></script>
+<script type="module" src="dashboard.js?v=93"></script>
+<script type="module" src="mentor80.js?v=93"></script>
+<script type="module" src="personal84.js?v=93"></script>
+<script type="module" src="experience85.js?v=93"></script>
 <script type="module" src="entry.js?v=90"></script>
   </template>
 </body>

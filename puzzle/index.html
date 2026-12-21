@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>Daily Chess Puzzle · Grandmaster Academy</title>
-  <meta name="description" content="Build your challenge rating with puzzles matched to your level. Solve a free chess puzzle every day, get a hint, and share the same board with a friend. Practice as a guest or sign in to earn a rating.">
+  <meta name="description" content="Build your challenge rating with puzzles matched to your level. Solve a free chess puzzle every day and share the same board with a friend. Practice as a guest or sign in to earn a rating.">
   <link rel="canonical" href="https://gmacademy.app/puzzle/">
   <link rel="icon" href="../assets/64.png">
   <link rel="apple-touch-icon" href="../assets/180.png">
@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="puzzle.css?v=92">
   <script src="../profile-storage.js?v=81" defer></script>
   <script src="../board-colors.js?v=91" defer></script>
-  <script src="../pieces.js?v=92" defer></script>
-  <script src="member.js?v=90" type="module"></script>
+  <script src="../pieces.js?v=93" defer></script>
+  <script src="member.js?v=93" type="module"></script>
 </head>
 <body hidden>
   <header>
@@ -49,10 +49,6 @@
         </div>
         <div id="feedback" role="status" aria-live="polite">Loading your position…</div>
         <noscript>Turn on JavaScript to play this puzzle.</noscript>
-        <div class="row" id="help" hidden>
-          <button id="hint">Hint · Practice</button>
-          <button id="answer">Show solution</button>
-        </div>
         <div class="row" id="finish" hidden>
           <button id="retry">Try again</button>
           <button class="gold" id="next">Next puzzle</button>

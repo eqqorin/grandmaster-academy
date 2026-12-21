@@ -55,11 +55,16 @@ try:
     a.click('#next')
     expect(a.locator('h1')).to_have_text('Challenge 2')
     assert snap['academy_challenge']['id']!=start['id']
-    a.click('#hint');expect(a.locator('#feedback')).to_contain_text('Try the')
-    a.click('#answer');expect(a.locator('#feedback')).to_contain_text('Solution')
+    expect(a.locator('#hint,#answer')).to_have_count(0)
     assert snap['academy_challenge']['rating']==earned
+    for move in bank[snap['academy_challenge']['id']][2][::2]:
+        for s in [move[:2],move[2:4]]:a.click('#board [data-square="'+s+'"]')
+        if len(move)==5:a.click('#promotion button[aria-label="'+dict(q='queen',b='bishop',r='rook',n='knight')[move[4]]+'"]')
+        expect(a.locator('#feedback')).not_to_contain_text('Checking')
+    assert snap['academy_challenge']['rating']>earned
     a.click('#retry');expect(a.locator('#streak')).to_contain_text('Practice')
-    print("PASS home preview, server-backed solve, reload, Elo, new puzzle, hints and practice")
+    expect(a.locator('#hint,#answer')).to_have_count(0)
+    print("PASS home preview, server-backed solves, reload, Elo, unassisted puzzle and retry")
     member_open(a,base+'?account=1')
     a.click('#custom82 summary')
     expect(a.locator('#edit82')).to_be_visible()

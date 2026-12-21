@@ -37,6 +37,9 @@ with sync_playwright() as p:
     def labels(selector, first):
         board = tab.locator(selector)
         expect(board.locator('.coord[data-number]')).to_have_count(15)
+        expect(board.locator('.coord[data-number]').first).to_have_attribute('data-number',first[1])
+        # WebKit can expose the flipped data attributes before the glyphs repaint.
+        tab.evaluate("() => new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
         assert board.evaluate("""(b,first)=>{
             const labels=[...b.querySelectorAll('.coord[data-number]')];
             const visible = pseudo=>labels.filter(el=>

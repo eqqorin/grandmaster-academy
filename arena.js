@@ -935,42 +935,36 @@ try {
       fen: "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
       task: "White to move: deliver checkmate in one.",
       mate: true,
-      h: "Use the open e-file.",
     },
     {
       n: "Queen and king",
       fen: "7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",
       task: "White to move: deliver checkmate in one.",
       mate: true,
-      h: "Move the queen to the eighth rank or next to the king.",
     },
     {
       n: "Knight fork",
       fen: "4k3/8/8/3N4/8/8/8/4K1q1 w - - 0 1",
       task: "White to move: fork the king and queen with your knight.",
       target: "d5f6",
-      h: "Look for a knight check on f6.",
     },
     {
       n: "Capture the queen",
       fen: "4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1",
       task: "White to move: win the undefended queen.",
       target: "e4d5",
-      h: "Your pawn captures diagonally.",
     },
     {
       n: "Black back rank",
       fen: "4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
       task: "Black to move: deliver checkmate in one.",
       mate: true,
-      h: "Use the open e-file.",
     },
     {
       n: "Rook skewer",
       fen: "8/8/8/8/8/4q3/4k3/R6K w - - 0 1",
       task: "White to move: check along the e-file, skewering the queen.",
       target: "a1e1",
-      h: "Place your rook on e1.",
     },
   ];
   // Correct fork geometry: queen on h5, knight f6 attacks h5 and e8.
@@ -980,7 +974,6 @@ try {
     tg,
     ts = "",
     wrong = 0,
-    used = false,
     done = false,
     records = {};
   try {
@@ -988,8 +981,8 @@ try {
   } catch {}
   function tdraw() {
     let pz = puzzles[ti];
-    el("ttitle").textContent = pz.n;
-    el("ttask").textContent = pz.task;
+    el("ttitle").textContent = done ? pz.n : "Puzzle " + (ti + 1);
+    el("ttask").textContent = done ? pz.task : "Find the best move.";
     el("tturn").textContent = done
       ? "Solved"
       : tg.turn() === "w"
@@ -1046,15 +1039,15 @@ try {
     window.academySound?.play(ok ? "correct" : "incorrect");
     if (ok) {
       done = true;
-      if (!wrong && !used) window.reward?.("basic-" + ti);
-      records[ti] = { clean: (!wrong && !used) || !!records[ti]?.clean };
+      if (!wrong) window.reward?.("basic-" + ti);
+      records[ti] = { clean: (!wrong) || !!records[ti]?.clean };
       try {
         localStorage.setItem("gm-tactics-v3", JSON.stringify(records));
       } catch {}
       el("tfeedback").textContent =
         "Correct! " +
         m.san +
-        (wrong || used ? " — retry for a clean solve." : " — clean solve.");
+        (wrong ? " — retry for a clean solve." : " — clean solve.");
     } else {
       tg.undo();
       wrong++;
@@ -1068,17 +1061,10 @@ try {
     tg = new Chess(puzzles[ti].fen);
     ts = "";
     wrong = 0;
-    used = false;
     done = false;
     el("tfeedback").textContent = "";
     tdraw();
   }
-  el("thint").onclick = () => {
-    if (!done) {
-      used = true;
-      el("tfeedback").textContent = puzzles[ti].h;
-    }
-  };
   el("tretry").onclick = tstart;
   el("tnext").onclick = () => {
     ti = (ti + 1) % puzzles.length;

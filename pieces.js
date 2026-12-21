@@ -59,6 +59,7 @@ const heritagePiece = (ix, minimal) => {
         .replaceAll('class="shine"', 'stroke="'+(black?"#888499":"#d5cdc5")+'" fill="none"')
         .replaceAll('class="eye"', 'stroke="'+ink+'" fill="'+(black?"#d6b2ff":"#512b7b")+'"');
       svg.innerHTML='<g stroke="#14131a" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" fill="'+(black?"#2b2936":"#fffdf7")+'">'+art+'</g>';
+      svg.setAttribute("data-sculpt",ix);
       templates.set(ix,svg);
     }
     return templates.get(ix).cloneNode(true);

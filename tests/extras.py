@@ -25,15 +25,23 @@ with sync_playwright() as pw:
     a.evaluate("page('captures')")
     for n in range(3,8):
         a.select_option('#captures select',str(n))
-        for i in range(n-1):
-            a.click('#captures button:text-is("Hint")')
-            cells=re.findall('[a-h][1-8]',a.inner_text('#captures [role=status]'))
-            assert len(cells)==2
+        expect(a.locator('#captures button:text-is("Hint")')).to_have_count(0)
+        line=a.evaluate('''async()=>{
+            const {solution}=await import('./games78.js?v=93');
+            const pos={};
+            for(const cell of document.querySelectorAll('#captures .sq')){
+              const [sq,piece]=cell.getAttribute('aria-label').split(' ');
+              if(piece)pos[sq]=({Knight:'n',Rook:'r',Bishop:'b'})[piece];
+            }
+            return solution(pos);
+        }''')
+        assert len(line)==n-1
+        for cells in line:
             for cell in cells: a.click('#captures [data-square='+cell+']')
         expect(a.locator('#captures .prompt78')).to_have_text('Solved!')
         a.click('#captures button:text-is("Undo")')
         expect(a.locator('#captures .prompt78')).to_have_text('2 pieces left')
-    print('PASS timed vision and capture drills, three to seven pieces, hints and undo')
+    print('PASS timed vision and capture drills, three to seven pieces, no hints and undo')
     a.evaluate("page('variants')")
     a.select_option('#variants [aria-label=Opponent]','both')
     def line(moves):

@@ -1,4 +1,4 @@
-import {guestDaily,loadPractice,savePractice} from "./guest90.js";
+import {guestDaily,loadPractice,savePractice} from "./guest90.js?v=93";
 import {Chess} from "../assets/chess.mjs";
 import {project,publishable} from "../config.js?v=warm1";
 
@@ -69,7 +69,6 @@ function draw() {
     board.append(tile);
   }
   el("finish").hidden = !done;
-  el("help").hidden = done;
 }
 function select(s) {
   if (busy || done) return;
@@ -124,9 +123,9 @@ function render(s){
   el("rating82").hidden=!!practice;
   const gain=s.earned?"  (+"+s.earned+")":"";
   el("rating82").textContent="Challenge Elo  "+s.rating+gain;
-  el("streak").textContent=practice?"Practice only":s.streak?s.streak+"-day streak · "+s.solved+" solved":"Solve without help to start a streak";
+  el("streak").textContent=practice?"Practice only":s.streak?s.streak+"-day streak · "+s.solved+" solved":"Solve to start a streak";
   el("reset").textContent=practice||s.assisted?"No rating or streak credit in practice.":
-    "Your challenge rating starts at your chess Elo. Hints and solutions switch this puzzle to practice. New daily at 00:00 UTC.";
+    "Your challenge rating starts at your chess Elo. New daily at 00:00 UTC.";
   if(local){
     const result=savePractice(s);
     if(result){
@@ -138,19 +137,14 @@ function render(s){
   else if(done)feedback((game.isCheckmate()?"Checkmate!":"Solved!")+" · "+notation()+
     (practice||s.assisted?" · Practice":s.attempts?" · "+(s.attempts+1)+" attempts":" · First try"),"win");
   else if(s.verdict==="miss")feedback("Try another move. The position is unchanged.","miss");
-  else if(s.hint){
-    from=s.hint;
-    feedback("Try the "+names[game.get(from).type]+" on "+from+".");
-  }else if(s.path.length)feedback("Opponent played "+last.san+". Find the follow-up.");
+  else if(s.path.length)feedback("Opponent played "+last.san+". Find the follow-up.");
   else feedback("Find the best move for "+color+".");
   if(s.verdict==="refresh")el("message").textContent="Position updated from your account.";
   draw();
 }
 function practiceAction(action,move){
-  const s={...current,verdict:"",hint:null,assisted:true};
+  const s={...current,verdict:"",assisted:true};
   const ply=s.path.length;
-  if(action==="hint")s.hint=practice[ply].slice(0,2);
-  if(action==="reveal"){s.done=true;s.path=practice;s.verdict="solution";}
   if(action==="move"){
     if(move===practice[ply] || (ply===practice.length-1 && game.moves({verbose:true}).some(m=>m.lan===move&&m.san.endsWith("#")))){
       s.path=[...s.path,move,...practice.slice(ply+1,ply+2)];
@@ -202,8 +196,6 @@ function play(m){
   action("move",m.lan);
 }
 el("reconnect82").onclick=()=>location.reload();
-el("hint").onclick=()=>action("hint");
-el("answer").onclick=()=>action("reveal");
 el("next").onclick=()=>{
   if(requested)location.assign("./");
   else action("next");
@@ -211,7 +203,7 @@ el("next").onclick=()=>{
 el("retry").onclick=()=>{
   if(busy||!done)return;
   practice=current.path;
-  render({...current,path:[],done:false,hint:null,assisted:true,verdict:""});
+  render({...current,path:[],done:false,assisted:true,verdict:""});
 };
 el("share").onclick = async () => {
   const text="Can you solve this chess position?";

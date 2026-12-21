@@ -68,12 +68,13 @@ with sync_playwright() as p:
  move(a,cards[1]['line'][2])
  a.click('#actions67 .primary')
  assert not polls
- a.click('#actions67 button:text-is("Hint")')
- a.click('#actions67 button:text-is("Show line")')
+ expect(a.locator('#actions67 button')).to_have_count(0)
+ for m in cards[2]['line'][::2]:
+    move(a,m);a.wait_for_timeout(480)
  expect(a.locator('#poll67')).to_contain_text('three players')
  assert len(polls)==1 and polls[0]['task']=='results' and 'fen' not in polls[0] and 'move' not in polls[0]
  a.click('#actions67 .primary')
- expect(a.locator('#recap67 h2')).to_contain_text('2 of 3')
+ expect(a.locator('#recap67 h2')).to_contain_text('3 of 3')
  widths();shot('Daily-Recap')
  a.click('#recap67 button:text-is("Challenge a friend")')
  url=a.evaluate('window.shared.url')
@@ -114,8 +115,11 @@ with sync_playwright() as p:
  expect(a.locator('#prompt67')).to_have_text("You remembered")
  expect(a.locator('.compare67')).to_contain_text("1 day ago")
  shot('Remembered')
- a.click('#actions67 .primary');a.click('#actions67 button:text-is("Show line")')
- a.click('#actions67 .primary');a.click('#actions67 button:text-is("Show line")')
+ for puzzle in tomorrow[1:]:
+    a.click('#actions67 .primary')
+    expect(a.locator('#actions67 button')).to_have_count(0)
+    for m in puzzle['line'][::2]:
+        move(a,m);a.wait_for_timeout(480)
  a.click('#actions67 .primary');expect(a.locator('#recap67')).to_contain_text('1 of 1 repeat positions')
  assert len(read()['history'])==2
  assert not errors,errors

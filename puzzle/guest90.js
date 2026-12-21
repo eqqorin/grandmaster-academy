@@ -30,12 +30,12 @@ export function loadPractice([id,fen,line,difficulty],ordinal){
   const ply=card.ply;
   if(!Number.isInteger(ply)||ply<0||ply>line.length||ply<line.length&&ply%2)return base;
   return {...base,path:line.slice(0,ply),done:ply===line.length,
-    hint:card.hint&&line[ply]?.slice(0,2),verdict:card.reveal?"solution":""};
+    verdict:card.reveal?"solution":""};
 }
 export function savePractice(s){
   if(window.academyLocalProfile!=="guest")return;
   const h=history();
-  const card={id:s.id,ordinal:s.ordinal,ply:s.path.length,hint:!!s.hint,done:s.done,reveal:s.verdict==="solution"};
+  const card={id:s.id,ordinal:s.ordinal,ply:s.path.length,done:s.done,reveal:s.verdict==="solution"};
   if(s.ordinal){
     if(bank[(h.day+s.ordinal-1)%bank.length][0]!==s.id)return;
     h.turn=s.ordinal-1;

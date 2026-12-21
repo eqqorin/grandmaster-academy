@@ -40,3 +40,7 @@ The separate guest Guess the Elo practice bank (assets/practice90.json) contains
 ## Visual artwork for v92
 
 The Academy commissioned no third-party assets for this update. The twilight campus, marble knight and study book illustrations (assets/twilight92.webp, assets/knight92.webp and assets/study92.webp) were generated for Grandmaster Academy with OpenAI image generation and encoded locally as WebP. The interface uses the existing Academy display and sans fonts, emblem and chess artwork.
+
+## Academy 3D pieces
+
+The original meshes, materials and lighting for assets/sculpt93.webp are defined in tools/sculpt93.py. Blender renders the twelve pieces offline. The site uses the compressed render without external meshes, textures or runtime graphics libraries.
