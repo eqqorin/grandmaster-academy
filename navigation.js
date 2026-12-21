@@ -298,6 +298,8 @@
     return node;
   };
   const iconPaths = {
+    home: "M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9",
+    menu: "M4 6h16M4 12h16M4 18h16",
     play: "M5 21h14l-1-3H6l4-4 2-5-5 4-3-3 5-6V2l4 2q6 2 5 14M10 7h.1",
     puzzle: "M12 2 21 12 12 22 3 12zM12 8l3 4-3 4-3-4z",
     learn: "M12 6q-5-3-10-2v14q5-1 10 2 5-3 10-2V4q-5-1-10 2v14",
@@ -309,17 +311,20 @@
     help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1",
     settings: "M3 7h5m5 0h8M3 17h9m5 0h4M13 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m4 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
   };
+  function navigationIcon(name) {
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", iconPaths[name]);
+    svg.append(path);
+    return svg;
+  }
   function railButton(label, icon, action) {
     const b = element("button", "railItem77");
     b.type = "button";
     if (icon) {
-      const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("aria-hidden", "true");
-      const path = document.createElementNS(ns, "path");
-      path.setAttribute("d", iconPaths[icon]);
-      svg.append(path);
-      b.append(svg);
+      b.append(navigationIcon(icon));
       b.dataset.icon = icon;
     }
     b.append(element("span", "", label));
@@ -392,11 +397,11 @@
   bottom.className = "royal-bottom";
   bottom.setAttribute("aria-label", "Quick navigation");
   const destinations = [
-    ["home", "Home", "⌂"],
-    ["online", "Play", "♞"],
-    ["tactics", "Puzzles", "✦"],
-    ["paths", "Learn", "▤"],
-    ["more", "More", "☰"],
+    ["home", "Home", "home"],
+    ["online", "Play", "play"],
+    ["tactics", "Puzzles", "puzzle"],
+    ["paths", "Learn", "learn"],
+    ["more", "More", "menu"],
   ];
   for (const [page, label, glyph] of destinations) {
     const b = document.createElement("button");
@@ -406,7 +411,7 @@
     const mark = document.createElement("span");
     mark.className = "royal-bottom-icon";
     mark.setAttribute("aria-hidden", "true");
-    mark.textContent = glyph;
+    mark.append(navigationIcon(glyph));
     b.append(mark, document.createTextNode(label));
     b.onclick = () => {
       if (page === "more") {

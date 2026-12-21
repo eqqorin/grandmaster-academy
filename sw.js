@@ -1,12 +1,13 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "91";
+const cacheName = prefix + "92";
 const files = [
+  "finish92.css?v=92","assets/twilight92.webp","assets/knight92.webp","assets/study92.webp",
   "board-colors.js?v=91",
   "assets/royal-knights89.webp","assets/academy-display-bold89.woff2","assets/academy-display-italic89.woff2",
   "assets/academy-display-OFL.txt","assets/lucide-LICENSE.txt",
   "academy88.css?v=89","guess88.js?v=90","opponent88.js?v=90",
   "landing86.css?v=91","locale90.js","assets/practice90.json","languages90.json","landing86.js?v=90",
-  "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png?v=91","assets/review86.png?v=91",
+  "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png?v=92","assets/review86.png?v=92",
   "experience85.css?v=85","experience85.js?v=90","insights85.js?v=88",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=90","scout84.js?v=84","journal84.js?v=90",
   "custom82.css?v=82","custom82.js?v=90",
@@ -19,7 +20,7 @@ const files = [
   "realms.js?v=82", "gallery.js?v=90", "players.js?v=90", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "contact.js?v=65", "study.js?v=90", "books.js?v=65", "entry.js?v=90","boards.js?v=90","community.js?v=90","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=85",
-  "puzzle/","puzzle/guest90.js","puzzle/puzzle.css?v=91","puzzle/puzzle.js?v=90","puzzle/bank.js?v=65",
+  "puzzle/","puzzle/guest90.js","puzzle/puzzle.css?v=92","puzzle/puzzle.js?v=90","puzzle/bank.js?v=65",
   "index.html", "clocks.js?v=85", "mate.js?v=88", "premove.js?v=84", "rush.js?v=90", "LICENSES.md", "sound.js?v=81",
   "academy.css?v=91", "home.css?v=91", "views.css?v=83", "lobby.css?v=80", "lobby.js?v=90",
   "dashboard.js?v=90", "games78.js?v=90", "assets/knight-study.svg",
@@ -28,8 +29,8 @@ const files = [
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
     .map(x => x==="repertoire"?"repertoire.js":x + ".js?v=" + ({
-      account:90, online:90, openings:90, academy:88, navigation:88,
-      arena:85, review:85, courses:83, pieces:80, appearance:91,
+      account:90, online:90, openings:90, academy:88, navigation:92,
+      arena:85, review:85, courses:83, pieces:92, appearance:92,
       coach:80, config:"warm1", catalog:76,
     })[x]),
   ..."64.png 180.png 192.png 512.png chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"

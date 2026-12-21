@@ -30,6 +30,16 @@ const heritagePiece = (ix, minimal) => {
     // Pawn
     '<path d="M12 38c0-6 6.7-9 7.4-15H17q-3-2 .2-4h2.1a7.5 7.5 0 1 1 9.4 0h2.1q3.2 2 .2 4h-2.4c.7 6 7.4 9 7.4 15Z"/><path d="M18 22h12" class="inlay"/><path d="M20.5 13q0-3 3-4M20 32l2-4" class="shine"/>'
   ];
+  // The inlays sit inside the silhouettes. All 12 templates remain self-contained
+  // when cloned onto another board, into a drag preview or into an exported SVG.
+  const facets = [
+    "M36 17Q43 20 36 27L34 29 30 28Q36 24 36 17ZM25 14Q30 19 25 25Z",
+    "M41 17 37 27 31 26ZM33 15 32 26 28 25ZM24 12 26 25H24Z",
+    "M28 23H31L32 30H27ZM35 8H38V16H34ZM15 18H35L31 21H29Z",
+    "M29 16Q38 24 32 27L27 26Q31 23 29 16Z",
+    "M31 12Q39 18 39 32L37 32Q37 20 31 12ZM27 20Q28 25 23 28L18 32Q21 28 24 26ZM19 19 16 22 13 26 10 28Z",
+    "M28 8A6.5 6.5 0 0 1 24 19L21 18Q29 16 28 8ZM24 23 27.5 23Q28 27 33 34L27 33Q27 28 24 23Z"
+  ];
   const templates = new Map();
   window.academyPiece = (ix, minimal=false, classic=false) => {
     if (minimal || classic) return heritagePiece(ix,minimal);
@@ -41,12 +51,14 @@ const heritagePiece = (ix, minimal) => {
       const plinth = type===5
         ? '<path d="M12 36q12-3 24 0l2 4q2 4-2 4H12q-4 0-2-4Z"/><path d="M13 39q11-2 22 0" class="inlay"/>'
         : '<path d="M12 34q12-3 24 0l1 4q4 1 4 5l-1 1H8l-1-1q0-4 4-5Z"/><path d="M11 38q13-2.6 26 0" class="inlay"/>';
-      const art=(shapes[type]+plinth)
+      const baseFacet = type===5 ? "M27 37H34L37 43H30Z" : "M27 34L35 35 36 38 39 42 39 43H31Z";
+      const shade = d => '<path stroke="none" fill="'+(black?'#070612':'#9d8f89')+'" opacity="'+(black?'.64':'.42')+'" d="'+d+'"/>';
+      const art=(shapes[type]+shade(facets[type])+plinth+shade(baseFacet))
         .replaceAll('class="inlay"', 'fill="none" stroke="'+ink+'"')
         .replaceAll('class="ink"', 'stroke="none" fill="'+ink+'"')
-        .replaceAll('class="shine"', 'stroke="'+(black?"#686475":"#d8d2cb")+'" fill="none"')
+        .replaceAll('class="shine"', 'stroke="'+(black?"#888499":"#d5cdc5")+'" fill="none"')
         .replaceAll('class="eye"', 'stroke="'+ink+'" fill="'+(black?"#d6b2ff":"#512b7b")+'"');
-      svg.innerHTML='<g stroke="#14131a" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" fill="'+(black?"#24222b":"#fffdf7")+'">'+art+'</g>';
+      svg.innerHTML='<g stroke="#14131a" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" fill="'+(black?"#2b2936":"#fffdf7")+'">'+art+'</g>';
       templates.set(ix,svg);
     }
     return templates.get(ix).cloneNode(true);
