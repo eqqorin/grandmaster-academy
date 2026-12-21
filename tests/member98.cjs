@@ -175,7 +175,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const betaResponse=(op,status)=>page.waitForResponse(res=>
     res.url().endsWith("/rpc/academy_beta100") && res.request().method()==="POST" &&
     res.request().postDataJSON().op===op && res.status()===status
-  ).then(res=>res.finished());
+  );
   const reconnect=()=>page.evaluate(()=>window.dispatchEvent(new Event("online")));
   const go=async to=>page.goto(baseURL+to,{waitUntil:"domcontentloaded"});
   const mounted=async id=>{
@@ -438,10 +438,12 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       phase="beta draft survives a failed availability refresh";
       failBetaOnce="mine";
       await Promise.all([betaResponse("mine",503),reconnect()]);
+      await visible("#betaMember100 [data-op=mine]");
       await draftIntact();
       phase="beta draft survives a failed submission and status recheck";
       failBetaOnce="apply";
       await Promise.all([betaResponse("apply",503),betaResponse("mine",200),apply()]);
+      await el("#betaMember100").filter({hasText:"Please try submitting again"}).waitFor({state:"visible"});
       await draftIntact();
       assert.equal(betaStatus,null);
       assert.equal(calls.filter(op=>op==="academy_beta100.apply").length,1);
