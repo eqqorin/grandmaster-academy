@@ -1,6 +1,7 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
 const cacheName = prefix + "97";
 const files = [
+  "previous97.js?v=97","puzzle-analysis97.js?v=97","puzzle-analysis97.css?v=97",
   "academy97.css?v=97","dna97.css?v=97","double97.css?v=97","second97.css?v=97",
   "dna97.js?v=97","double97.js?v=97","second97.js?v=97","second97-core.js?v=97",
   "match-history97.js?v=97","puzzle-flow97.js?v=97","extra97.js?v=97",
@@ -18,7 +19,7 @@ const files = [
   "experience85.css?v=85","experience85.js?v=97","insights85.js?v=97",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=97","scout84.js?v=84","journal84.js?v=97",
   "custom82.css?v=82","custom82.js?v=97",
-  "members81.js?v=90","members81.css?v=81","puzzle/member.js?v=94",
+  "members81.js?v=90","members81.css?v=81","puzzle/member.js?v=97",
   "mentor80.js?v=97","history80.js?v=97","coach80.css?v=80","assets/flags80.svg","assets/flags-LICENSE.txt",
   "library-data.js?v=76", "move-coach.js?v=75",
   "live-input.js?v=85", "live-stream.js?v=73", "activity.js?v=94",
@@ -27,7 +28,7 @@ const files = [
   "realms.js?v=82", "gallery.js?v=97", "players.js?v=97", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
   "contact.js?v=97", "study.js?v=97", "books.js?v=65", "entry.js?v=97","boards.js?v=97","community.js?v=97","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
-  "puzzle/","puzzle/guest90.js?v=93","puzzle/puzzle.css?v=94","puzzle/puzzle.js?v=93","puzzle/bank.js?v=65",
+  "puzzle/","puzzle/guest90.js?v=93","puzzle/puzzle.css?v=94","puzzle/puzzle.js?v=97","puzzle/bank.js?v=65",
   "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=97", "LICENSES.md", "sound.js?v=81",
   "academy.css?v=94", "home.css?v=91", "views.css?v=94", "lobby.css?v=80", "lobby.js?v=97",
   "dashboard.js?v=97", "games78.js?v=97", "assets/knight-study.svg",

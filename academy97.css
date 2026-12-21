@@ -24,14 +24,12 @@ body main #lab .modes97 :is(button,a),body main #tactics .modes97 :is(button,a) 
 body main #lab .modes97 [data-go=double97] {color:var(--ui-accent)!important}
 #flow97 {
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);
   gap:4px 14px;
   padding-top:14px;
   margin-top:14px;
   border-top:1px solid var(--ui-line);
 }
-#flow97 label.check84 {display:flex;align-items:center;gap:8px;grid-column:2;grid-row:1 / 3;min-height:44px;align-self:center;margin:0;font-size:14px}
-#flow97 #auto97 {height:18px;width:18px;accent-color:var(--ui-accent);margin:0}
 #flow97 small {grid-column:1;overflow-wrap:anywhere}
 body #flow97 #rating97 {color:var(--ui-text)!important;font-size:15px;font-weight:650}
 #recovery97 {grid-column:1 / -1;margin-top:8px}

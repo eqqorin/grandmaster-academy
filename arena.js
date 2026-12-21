@@ -981,8 +981,11 @@ try {
     if (!records || typeof records !== "object") records = {};
   } catch {}
   const starterMastered = () => puzzles.filter((_, i) => records[i]?.clean).length;
-  let replaying = false;
-  ti = Math.max(0, puzzles.findIndex((_, i) => !records[i]?.clean));
+  const solvedStarter = i => typeof records[i]?.clean === "boolean";
+  const starterCount = () => puzzles.filter((_, i) => solvedStarter(i)).length;
+  let replaying = false, starterTurn = 0;
+  window.addEventListener("visit", ({detail}) => { if (detail !== "tactics") starterTurn++; });
+  ti = Math.max(0, puzzles.findIndex((_, i) => !solvedStarter(i)));
   function tdraw() {
     let pz = puzzles[ti];
     el("ttitle").textContent = done ? pz.n : "Puzzle " + (ti + 1);
@@ -993,17 +996,16 @@ try {
         ? "White to move"
         : "Black to move";
     const clean = starterMastered();
-    const complete = clean === puzzles.length && !replaying;
+    const solved = starterCount();
+    const complete = solved === puzzles.length && !replaying;
     el("tnext").textContent = complete ? "Continue to Puzzle Lab" : "Next puzzle";
     el("replay97").hidden = !complete;
     el("starterNote97").textContent = complete
       ? "Starter set complete. Continue with adaptive puzzles or replay these six."
       : replaying ? "Starter set · Replay" : "Solve on your first try to earn mastery.";
     el("tstats").textContent =
-      clean +
-      "/" +
-      puzzles.length +
-      " clean solves · " +
+      solved + "/" + puzzles.length + " solved · " +
+      clean + "/" + puzzles.length + " clean solves · " +
       wrong +
       " mistakes this attempt";
     el("tboard").replaceChildren();
@@ -1056,10 +1058,12 @@ try {
       try {
         localStorage.setItem("gm-tactics-v3", JSON.stringify(records));
       } catch {}
-      el("tfeedback").textContent =
-        "Correct! " +
-        m.san +
-        (wrong ? " — retry for a clean solve." : " — clean solve.");
+      el("tfeedback").textContent = "Solved · " + m.san;
+      window.previousPuzzle97?.({fen:pz.fen,moves:tg.history({verbose:true}).map(move=>move.lan),title:pz.n});
+      const turn = starterTurn;
+      queueMicrotask(() => {
+        if (turn === starterTurn && !window.inMatch && done) nextStarter();
+      });
     } else {
       tg.undo();
       wrong++;
@@ -1070,6 +1074,7 @@ try {
     tdraw();
   }
   function tstart() {
+    starterTurn++;
     tg = new Chess(puzzles[ti].fen);
     ts = "";
     wrong = 0;
@@ -1083,18 +1088,20 @@ try {
     ti = 0;
     tstart();
   };
-  el("tnext").onclick = () => {
-    if (starterMastered() === puzzles.length && (!replaying || ti === puzzles.length - 1)) {
+  function nextStarter() {
+    if (starterCount() === puzzles.length && (!replaying || ti === puzzles.length - 1)) {
+      starterTurn++;
       replaying = false;
       tdraw();
       return window.openPuzzleLab97 ? window.openPuzzleLab97() : page("lab");
     }
     ti = (ti + 1) % puzzles.length;
     if (!replaying) {
-      while (records[ti]?.clean) ti = (ti + 1) % puzzles.length;
+      while (solvedStarter(ti)) ti = (ti + 1) % puzzles.length;
     }
     tstart();
-  };
+  }
+  el("tnext").onclick = nextStarter;
   tstart();
 } catch (e) {
   el("astatus").textContent =

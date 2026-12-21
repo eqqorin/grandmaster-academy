@@ -19,7 +19,7 @@ const day = (offset = 0) => {
 };
 const weekStart=()=>day((new Date().getDay()+6)%7);
 const state = { wins: {}, tries: {}, days: {}, rating: 1000 };
-let flow, reviewing = false, loadingPack, waitingTurn, labTurn = 0, autoTimer;
+let flow, reviewing = false, loadingPack, waitingTurn, labTurn = 0;
 const queueKey = "gm84:" + window.academyLocalProfile + ":lab97";
 const saveQueue = () => {
   try { localStorage.setItem(queueKey, JSON.stringify(flow.snapshot)); }
@@ -151,10 +151,7 @@ let exam = [],
 const key = () => item[0];
 const speed = campaignClock(el("campaignClock"), state);
 let timedEvent = null, inLab = false;
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) cancelAuto();
-  speed.visibility(inLab && !document.hidden);
-});
+document.addEventListener("visibilitychange", () => speed.visibility(inLab && !document.hidden));
 const attempts = () => Object.entries(state.tries);
 function stats() {
   const data = Object.create(null);
@@ -559,16 +556,13 @@ function unit(i) {
 function labMode() {
   return !!item && chapter < 0 && !exam.length && !battle && !timedEvent;
 }
-function cancelAuto() {
-  clearTimeout(autoTimer);
-  autoTimer = null;
-}
 function scheduleNext() {
-  if (!el("auto97").checked || !inLab || !labMode() || reviewing || document.hidden) return;
   const turn = labTurn;
-  autoTimer = setTimeout(() => {
-    if (turn === labTurn && inLab && !document.hidden && !window.inMatch && finished) next();
-  }, 2400);
+  // Finish the current move handler, then replace the board before the next
+  // paint. A navigation, restart or manually requested puzzle wins any race.
+  queueMicrotask(() => {
+    if (turn === labTurn && inLab && labMode() && !window.inMatch && finished) next(reviewing);
+  });
 }
 function labStats() {
   const visible = labMode();
@@ -577,7 +571,6 @@ function labStats() {
   if (!visible || !flow) return;
   const report = flow.report();
   const theme = finished ? item[4] : reviewing ? "" : el("motif").value;
-  el("auto97").disabled = reviewing;
   const group = report.motifs.find(m => m.theme === theme);
   const stats = group || report;
   el("rating97").textContent = "Puzzle rating · " + report.rating;
@@ -620,7 +613,6 @@ async function loadPack(options) {
   await loadingPack;
 }
 async function next(review = false) {
-  cancelAuto();
   if (!flow || window.inMatch) return;
   const turn = ++labTurn;
   const options = {review, target:Number(el("labDifficulty").value) || state.rating,
@@ -635,7 +627,7 @@ async function next(review = false) {
     waitingTurn = undefined;
     chosen = flow.choose(options);
     if (!chosen) {
-      if (labMode() && flow.pack(options)) {
+      if (flow.pack(options)) {
         el("outcome").textContent = "Couldn’t load the next puzzle. Reconnect and try again.";
         return;
       }
@@ -671,7 +663,6 @@ window.openPuzzleLab97 = () => {
 };
 function restart(challenge = null) {
   if (!item) return;
-  cancelAuto();
   labTurn++;
   timedEvent = challenge;
   if(!exam.length || !battle?.rows.includes(item)) battle=null;
@@ -890,13 +881,14 @@ function submit(m) {
       fact;
     el("continue").hidden = false;
     if (labMode()) {
+      window.previousPuzzle97?.({fen:item[1],moves:line.map(move=>move.lan),title:title(item[4])});
       labStats();
       const remaining = reviewing && flow.report().recovery;
       el("another").hidden = !remaining;
       el("continue").textContent = !reviewing ? "Next puzzle" :
         remaining ? "Next mistake" : "Back to puzzles";
       if (reviewing && !remaining) el("outcome").textContent += " Mistakes cleared.";
-      scheduleNext();
+      else if (!reviewing || !assisted) scheduleNext();
     }
   }
   draw();
@@ -937,7 +929,6 @@ el("spar").onclick = () => {
   if (item && (finished || chapter>=0 && !exam.length)) window.practiceFen(item[1]);
 };
 el("rotate").onclick = () => {
-  cancelAuto();
   if (game) {
     flipped = !flipped;
     draw();
@@ -947,21 +938,13 @@ el("again").onclick = () => restart(timedEvent);
 el("motif").onchange = el("labDifficulty").onchange = el("another").onclick = () => next();
 el("labReset").onclick=()=>{if(confirm("Reset puzzle rating to 1000? XP and completed puzzles are kept.")){state.rating=1000;el("labDifficulty").value="";persist();next();}};
 el("retryMiss").onclick = el("recovery97").onclick = () => next(true);
-el("auto97").onchange = () => {
-  cancelAuto();
-  if (!flow) return;
-  flow.snapshot.auto = el("auto97").checked;
-  saveQueue();
-};
-el("lab").addEventListener("pointerdown", cancelAuto);
-el("lab").addEventListener("keydown", cancelAuto);
-window.addEventListener("liveStart", () => { cancelAuto(); labTurn++; });
+window.addEventListener("liveStart", () => { labTurn++; });
 window.addEventListener("online", () => {
   if (flow && !flow.catalog.length) { catalogReady = null; void catalog(); }
 });
 window.addEventListener("visit", ({ detail }) => {
   inLab = detail === "lab";
-  if (!inLab) { cancelAuto(); labTurn++; }
+  if (!inLab) labTurn++;
   speed.visibility(inLab && !document.hidden);
   if (detail === "paths") syllabus();
   if (detail === "progress") progress();
@@ -978,7 +961,6 @@ puzzles()
     let snapshot;
     try { snapshot = JSON.parse(localStorage.getItem(queueKey)); } catch {}
     flow = new PuzzleFlow(pool, state, snapshot);
-    el("auto97").checked = flow.snapshot.auto !== false;
     if (!item && (inLab || !el("lab").classList.contains("hidden"))) next();
     void catalog();
     if (!el("paths").classList.contains("hidden")) syllabus();
@@ -1001,18 +983,19 @@ export function homePuzzle(level,theme="") {
   if (!flow) return null;
   const options = {target:level || state.rating, theme, previous:item?.[0]};
   const fresh = flow.choose(options);
+  // A device may have exhausted its local pack but have more online. Refresh
+  // the preview as soon as that pack arrives, without consuming a position.
+  if (!fresh && (!flow.catalog.length || flow.pack(options))) {
+    void loadPack(options).then(() => {
+      if (flow.choose(options)) window.dispatchEvent(new Event("puzzleReady97"));
+    });
+  }
   const chosen = fresh || flow.choose(options, true);
   if (!chosen) return null;
   const stats = flow.report();
   const group = stats.motifs.find(m => m.theme === theme) || stats;
   return {fen:chosen[1], rating:chosen[3], won:group.mastered, total:group.total, topic:title(chosen[4]), open() {
     if (window.inMatch) return;
-    if (!fresh) flow.reset(options);
-    flow.mark(chosen);
-    reviewing = false;
-    exam = [];
-    chapter = -1;
-    item = chosen;
     el("motif").value = theme;
     const difficulty=el("labDifficulty");
     difficulty.querySelector("[data-dashboard]")?.remove();
@@ -1022,6 +1005,17 @@ export function homePuzzle(level,theme="") {
       difficulty.add(choice);
     }
     difficulty.value = level ? String(level) : "";
+    if (!fresh) {
+      // Only next() may reset a completed cycle, after checking all packs.
+      next();
+      page("lab");
+      return;
+    }
+    flow.mark(chosen);
+    reviewing = false;
+    exam = [];
+    chapter = -1;
+    item = chosen;
     restart();
     saveQueue();
     page("lab");

@@ -593,6 +593,7 @@
   <link rel="stylesheet" href="members94.css?v=94" />
   <link rel="stylesheet" href="rooms96.css?v=96" />
   <link rel="stylesheet" href="academy97.css?v=97" />
+  <link rel="stylesheet" href="puzzle-analysis97.css?v=97" />
   <link rel="stylesheet" href="double97.css?v=97" />
   <link rel="stylesheet" href="dna97.css?v=97" />
   <link rel="stylesheet" href="second97.css?v=97" />
@@ -880,6 +881,7 @@
           <h2 id="prompt67"></h2>
           <p id="feedback67" role="status"></p>
           <div id="actions67" class="controls"></div>
+          <div data-previous97="trio" hidden></div>
           <div id="detail67"></div>
           <div id="poll67" hidden></div>
         </div>
@@ -1458,6 +1460,7 @@
             <button id="tretry">Retry</button
             ><button id="tnext">Next puzzle</button>
           </div>
+          <div data-previous97="regular" hidden></div>
         </div>
         <div class="panel">
 
@@ -1921,6 +1924,7 @@
           </div>
           <div class="board" id="studyBoard"></div>
           <div id="promote" class="controls"></div>
+          <div data-previous97="regular" hidden></div>
         </div>
         <div class="panel">
           <small id="level"></small>
@@ -1935,7 +1939,6 @@
             <button id="another">Next puzzle</button><button id="lessonIndex83" hidden data-go="paths">Lessons</button><button id="rotate">Flip</button>
           </div>
           <div id="flow97">
-            <label class="check84"><input id="auto97" type="checkbox" checked> Auto-next</label>
             <small id="rating97"></small><small id="mastery97"></small>
             <button id="recovery97" hidden>Review mistakes</button>
           </div>
@@ -2274,6 +2277,7 @@
   <template id="app81">
   <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=97"></script>
+  <script type="module" src="previous97.js?v=97"></script>
   <script type="module" src="arena.js?v=97"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=93"></script>

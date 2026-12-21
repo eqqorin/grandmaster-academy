@@ -5,6 +5,7 @@ const path=require("node:path");
 const http=require("node:http");
 const {chromium}=require("playwright-core");
 const base=path.resolve(__dirname,"..");
+const problems=require("../assets/problems.json");
 const types={html:"text/html",js:"text/javascript",mjs:"text/javascript",css:"text/css",svg:"image/svg+xml",woff2:"font/woff2",json:"application/json",webmanifest:"application/manifest+json",png:"image/png",webp:"image/webp",tsv:"text/tab-separated-values"};
 const server=http.createServer((req,res)=>{
   let file=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
@@ -28,6 +29,17 @@ async function check(browser,width,baseURL) {
   const go=async to=>page.goto(baseURL+to,{waitUntil:"domcontentloaded"});
   const find=s=>page.locator(s);
   const expect=async s=>find(s).first().waitFor({state:"visible"});
+  const playLine=async (board,moves,promotion)=>{
+    for(let i=0;i<moves.length;i+=2){
+      const move=moves[i];
+      for(const s of [move.slice(0,2),move.slice(2,4)])await find(board+' [data-square="'+s+'"]').click();
+      if(move.length===5){
+        const choice=move[4];
+        if(promotion==="#promote")await find("#promote button").filter({hasText:"="+choice.toUpperCase()}).click();
+        else await find(promotion+' [aria-label="'+({q:"queen",b:"bishop",n:"knight",r:"rook"})[choice]+'"]').click();
+      }
+    }
+  };
   const fits=async id=>{
     const size=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
     console.log(id,width, size);
@@ -49,12 +61,40 @@ async function check(browser,width,baseURL) {
     }
     await find("#puzzleModes97 [data-go=tactics]").click();
     const line=["e1e8","g5g7","d5f6","e4d5","e8e1","a1e1"];
-    for(const move of line){
-      for(const s of [move.slice(0,2),move.slice(2)])await find('#tboard [data-square="'+s+'"]').click();
-      assert.equal(await find("#tturn").innerText(),"Solved");
-      await find("#tnext").click();
+    for(const [i,move] of line.entries()){
+      await playLine("#tboard",[move]);
+      if(i<5)await page.waitForFunction(n=>document.querySelector("#ttitle").textContent==="Puzzle "+n,i+2);
+      if(i===4){
+        await find("#tactics [data-previous97] button").click();
+        assert.equal(await find("#pa97title").innerText(),"Black back rank");
+        await find("#pa97engine").click();
+        await find("#pa97status strong").waitFor({state:"visible",timeout:22000});
+        assert.match(await find("#pa97status").innerText(),/Re1#/);
+        await find("#pa97next").click();
+        assert.match(await find("#pa97note").innerText(),/Checkmate/);
+        await fits("Previous puzzle analysis");
+        await find("#pa97close").click();
+        assert.equal(await find("#ttitle").innerText(),"Puzzle 6");
+      }
     }
     await expect("#lab #puzzleModes97");
+    const analyze=find("#lab [data-previous97] button");
+    assert.equal(await analyze.innerText(),"Analyze");
+    const before=await find("#level").innerText();
+    await analyze.click();
+    assert.equal(await find("#pa97title").innerText(),"Rook skewer");
+    await find("#pa97close").click();
+    assert.equal(await find("#level").innerText(),before);
+    const current=problems.find(row=>row[0]===before.split(" ")[1]);
+    assert.ok(current,before);
+    await playLine("#studyBoard",current[2],"#promote");
+    await page.waitForFunction(id=>document.querySelector("#level").innerText!==id,before);
+    const after=await find("#level").innerText();
+    await analyze.click();
+    assert.equal(await find("#pa97step").innerText(),"0 / "+current[2].length);
+    await find("#pa97close").click();
+    assert.equal(await find("#level").innerText(),after);
+    await fits("Immediate lab progression");
     await find("#puzzleModes97 [data-go=double97]").click();
     await expect("#double97 .dtOptions button");
     await fits("Double Take");
@@ -106,6 +146,18 @@ async function check(browser,width,baseURL) {
     await page.waitForFunction(()=>document.querySelector("#mastery97").textContent.toLowerCase().includes("quiet"));
     await expect("#lab #studyBoard button");
     console.log("On-demand puzzle:",await find("#level").innerText());
+    await go("puzzle/");
+    await expect("#board button");
+    const {bank}=await import("../puzzle/bank.js");
+    const day=await page.evaluate(()=>Math.floor(Date.now()/86400000));
+    const daily=problems.find(row=>row[0]===bank[day%bank.length][0]);
+    await playLine("#board",daily[2],"#promotion");
+    await find('[data-previous97="daily"] button').click();
+    await expect("#pa97board");
+    assert.equal(await find("#pa97step").innerText(),"0 / "+daily[2].length);
+    await find("#pa97close").click();
+    assert.equal(await find("h1").innerText(),"Practice");
+    await fits("Daily puzzle progression");
     assert.deepEqual(errors,[]);
     console.log("OK",width);
   } catch(err) {

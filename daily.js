@@ -74,6 +74,7 @@ function resumeClock() {
     index < run.cards.length &&
     !attempt.first &&
     !attempt.help &&
+    !document.getElementById("pa97") &&
     !document.hidden
   )
     thinking = performance.now();
@@ -89,6 +90,10 @@ document.addEventListener("visibilitychange", () =>
 );
 window.addEventListener("pagehide", pauseClock);
 window.addEventListener("pageshow", resumeClock);
+window.addEventListener("trioAnalysis97", () => {
+  pauseClock();
+  document.getElementById("pa97")?.addEventListener("close",resumeClock,{once:true});
+});
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify(data));
@@ -519,6 +524,14 @@ function solve() {
     }
   }
   save();
+  if (active && !window.inMatch && !result.reveal && linkDay === null && index < 2 && today() === run.day) {
+    window.previousPuzzle97?.({fen:card.fen,moves:result.moves,title:"Daily Three · Position " + (index+1)}, "trio");
+    run.index++;
+    save();
+    show();
+    home();
+    return;
+  }
   draw();
   finished(result);
   home();

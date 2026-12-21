@@ -347,6 +347,7 @@ window.addEventListener("online",()=>reloadHome(true));
 document.addEventListener("visibilitychange",()=>{ if (!document.hidden) reloadHome(); });
 window.addEventListener("pageshow",()=>reloadHome());
 window.addEventListener("academyReady",()=>reloadHome());
+window.addEventListener("puzzleReady97",()=>{if(homeVisible())training();});
 setInterval(()=>{if (homeVisible() && !document.hidden && !window.inMatch && !window.academyEco) training();},60000);
 for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
