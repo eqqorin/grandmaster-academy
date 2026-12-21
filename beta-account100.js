@@ -135,7 +135,7 @@ function panel(isAdmin) {
 
   let current, timer, snapshot = "", saving = false;
   let setupOwner = null, retryDelay = 3000, unconfirmed = false;
-  const retry = button("Try again", read, () => load());
+  const retry = button("Try again", isAdmin ? "retryAdmin" : read, () => load());
   retry.hidden = true;
   root.append(retry);
   const active = () => signedIn() && !sync.hidden && !el("account").classList.contains("hidden") &&

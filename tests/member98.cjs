@@ -319,6 +319,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       assert.equal(await el("#betaMember100 [data-op=record_paid]").count(),0);
     }
     assert.match(await el("#playtest104").innerText(),/\$5 paid/i);
+    await el("#myTitle86 + .playtestAward104").filter({hasText:title}).waitFor({state:"attached"});
     await fits("Tester receipt");
   }
   async function paidManager(){

@@ -29,6 +29,9 @@ grant execute on function public.academy_challenge(text,uuid,int,text) to authen
 
 \ir ../supabase/migrations/202612210003_playtest104.sql
 
+\if :{?race}
+-- Leave the migration installed for the multi-connection tests.
+\else
 set local role anon;
 do $$
 begin
@@ -242,3 +245,4 @@ end $$;
 reset role;
 rollback to savepoint before_playtest104;
 release savepoint before_playtest104;
+\endif
