@@ -1,6 +1,7 @@
 // Local-only match integration. Use the real board, inputs, clocks, reconnect
 // and result dialog. No credentials, matchmaking or network fixtures are shared.
 const assert=require("node:assert/strict");
+const puzzles=require("../assets/problems.json");
 
 module.exports=async function match98(browser,baseURL,width){
   const origin=new URL(baseURL).origin;
@@ -18,6 +19,7 @@ module.exports=async function match98(browser,baseURL,width){
     "access-control-allow-headers":"authorization,apikey,content-type","content-type":"application/json",
     "cache-control":"no-store"};
   let active=false, revision=0,progress=null,phase="lobby",queued=0,reads=0,restored=false;
+  let searching=false,paired=false;
   const errors=[],sent=[],moves=[],calls=[];
   const left={w:600000,b:600000};
   let since=Date.now();
@@ -35,6 +37,8 @@ module.exports=async function match98(browser,baseURL,width){
   }
   function snapshot(){
     updateClock();
+    if(searching)return {id,white:me,black:"",kind:"queue",side:"w",rated:mobile,seconds:600,inc:0,pool:"Rapid",
+      version:0,moves:[],waiting:true,offer:null,white_ms:left.w,black_ms:left.b,result:null,reason:null,delta:0};
     return {id,white:me,black:them,kind:"queue",side:"w",rated:mobile,seconds:600,inc:0,pool:"Rapid",
       version:1+moves.length,moves:[...moves],waiting:false,offer:null,white_ms:left.w,black_ms:left.b,
       result:active?null:"1-0",reason:active?null:"Checkmate",stamp:new Date().toISOString(),delta:mobile?8:0};
@@ -64,6 +68,11 @@ module.exports=async function match98(browser,baseURL,width){
         case "academy_flags":return send({[me]:"US",[them]:"US"});
         case "academy_region":return send({code:"US"});
         case "academy_room96":return send({items:[],slot:1});
+        case "academy-kingdom":
+          assert.equal(request.headers().authorization,"Bearer "+session.access_token);
+          assert.equal(data.op,"kingdom");
+          assert.ok(["pulse","away"].includes(data.period));
+          return send({online:2,completed:0,active:active?1:0});
         case "academy-public":
           calls.push(data.op);
           assert.equal(request.headers().authorization,"Bearer "+session.access_token);
@@ -74,7 +83,7 @@ module.exports=async function match98(browser,baseURL,width){
           if(data.op==="queue"){
             assert.equal(++queued,1);
             assert.equal(data.seconds,600);assert.equal(data.inc,0);assert.equal(data.rated,mobile);
-            since=Date.now();active=true;
+            searching=true;
             return send(snapshot());
           }
           if(data.op==="move"){
@@ -85,6 +94,7 @@ module.exports=async function match98(browser,baseURL,width){
           }
           if(data.op==="read"){
             assert.equal(data.id,id);reads++;
+            if(searching&&paired){searching=false;since=Date.now();active=true}
             if(active&&board.turn()==="b")play(line[moves.length]);
             return send(snapshot());
           }
@@ -115,10 +125,36 @@ module.exports=async function match98(browser,baseURL,width){
     await open();
     await visible("body.member94:not(.locked81) #online #lobby");
     await visible("#lobby #casual:enabled");
+    await page.waitForFunction(()=>document.getElementById("communityCounts").textContent==="2 online");
     await fits("Lobby");
     await find(mobile?"#rated":"#casual").click();
+    phase="queue practice";
+    await visible("#gameActions [data-cancel99]");
+    await press(find("#queueStart99"));
+    await visible("#queueBoard99 [data-square]");
+    const practice=find("#queueBoard99"),puzzleId=await practice.getAttribute("data-puzzle");
+    const [move]=puzzles.find(row=>row[0]===puzzleId)[2];
+    assert.equal(await practice.locator("[data-square]").count(),64);
+    await fits("Queue practice");
+    await press(practice.locator('[data-square="'+move.slice(0,2)+'"]'));
+    await press(practice.locator('[data-square="'+move.slice(2)+'"]'));
+    await visible("#queueAnalyze99");
+    await page.waitForFunction(id=>document.querySelector("#queueBoard99")?.dataset.puzzle!==id,puzzleId);
+    if(mobile){
+      await press(find("#queueAnalyze99"));
+      await visible("#pa97[open] #queueReview99 button");
+    }else{
+      const nextId=await practice.getAttribute("data-puzzle");
+      const from=puzzles.find(row=>row[0]===nextId)[2][0].slice(0,2);
+      await press(practice.locator('[data-square="'+from+'"]'));
+      await visible('#queueBoard99 [aria-pressed="true"]');
+    }
+    assert.deepEqual(sent,[]);
+    paired=true;
     phase="initial clock";
     await visible("#match #liveBoard [data-square=e2]");
+    assert.equal(await find("#queue99, #pa97").count(),0);
+    assert.deepEqual(sent,[]);
     assert.equal(await find("#liveBoard [data-square]").count(),64);
     await visible("#myTime.running");
     const initial=await find("#myTime").textContent();
@@ -163,7 +199,7 @@ module.exports=async function match98(browser,baseURL,width){
     assert.equal(await find("#trainingSide").inputValue(),"w");
     assert.match(await find("#reviewPGN").inputValue(),/Qxf7#/);
     assert.deepEqual(errors,[]);
-    console.log("OK synthetic match",width,mobile?"rated touch":"casual mouse","clock, restore, mate, review");
+    console.log("OK synthetic match",width,mobile?"rated touch":"casual mouse","queue practice, clock, restore, mate, review");
   }catch(e){
     console.error("Match fixture failed",{phase,width,moves,calls:calls.slice(-15),errors,
       screen:(await find("body").innerText().catch(()=>"")).slice(0,540)});

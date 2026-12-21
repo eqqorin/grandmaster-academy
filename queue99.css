@@ -1,0 +1,47 @@
+#online #queue99 {
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--ui-line,#454052);
+  text-align:center;color:var(--ui-text,#fff);min-width:0;
+}
+#online #queue99 [hidden] {display:none!important}
+#online #queue99 #queueStart99 {
+  display:block;width:100%;min-height:44px;padding:9px 14px;
+  color:#271c0e!important;background:#f3ce8a!important;
+  border:1px solid #cda864;border-radius:10px;font-weight:700;
+}
+#online #queue99 small {display:block;margin:8px 0;color:var(--ui-muted,#c6bed2);font:13px/1.45 system-ui}
+#online #queue99 #queueStatus99 {margin:12px 0 10px;font:600 15px/1.4 system-ui;color:inherit}
+#online #queue99 #queueBoard99 {
+  width:min(100%,350px,clamp(225px,42dvh,350px));aspect-ratio:1;margin:auto;
+  display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));
+  border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #140e2338;
+}
+#online #queueBoard99 > button {
+  position:relative;display:block;cursor:pointer;touch-action:manipulation;user-select:none;
+  width:100%;height:100%;min-width:0!important;min-height:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;padding:0!important;transform:none!important;
+  box-shadow:none!important;transition:none;filter:none;
+  background:var(--light,#eeeed2)!important;color:#344433!important;
+}
+#online #queueBoard99 > button.q-dark {background:var(--dark,#769656)!important;color:#fff!important}
+#online #queueBoard99 > button.q-last {background-image:linear-gradient(#ffcd417a,#ffcd417a)!important}
+#online #queueBoard99 > button[aria-pressed=true] {box-shadow:inset 0 0 0 50px #ffb71c94!important}
+#online #queueBoard99 > button.q-target {
+  background-image:radial-gradient(circle,#102a28a6 21%,transparent 23%)!important;
+}
+#online #queueBoard99 > button.q-target:not([data-piece=""]) {
+  box-shadow:inset 0 0 0 4px #102a2896!important;background-image:none!important;
+}
+#online #queueBoard99 > button:focus-visible {outline:3px solid #184fb1;outline-offset:-3px}
+#online #queueBoard99 > button svg {position:absolute;inset:4%;width:92%;height:92%;pointer-events:none}
+#online #queueBoard99 > button::before,#online #queueBoard99 > button::after {
+  position:absolute;z-index:1;font:650 9px/1 system-ui;pointer-events:none;
+}
+#online #queueBoard99 [data-rank]::before {content:attr(data-rank);left:3%;top:4%}
+#online #queueBoard99 [data-file]::after {content:attr(data-file);right:4%;bottom:4%}
+#online #queue99 #queueTools99 {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+#online #queueTools99 button {min-height:44px;padding:8px 12px}
+#pa97 #queueReview99 {
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--pa-line);
+}
+#pa97 #queueReview99 button {flex:none}

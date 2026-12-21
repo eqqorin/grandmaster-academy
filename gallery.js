@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=98";
+import { access, signedIn } from "./account.js?v=99";
 import { project, publishable } from "./config.js?v=warm1";
 
 const el = id => document.getElementById(id);

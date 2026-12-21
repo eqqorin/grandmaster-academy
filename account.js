@@ -19,7 +19,7 @@ const keys = [
 const profileKeys85=()=>{
   const id=window.academyLocalProfile;
   return {drills:"gm-drills66:"+id,patterns:"gm-coach80:"+id,...Object.fromEntries(
-    ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","dna97","cache",
+    ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","dna97","double99","follow99","cache",
       "goal","layout","depth","pv","assist","keys","motion"].map(k=>[k,"gm84:"+id+":"+k]))};
 };
 function snapshot(){
@@ -138,6 +138,11 @@ function validate(data) {
       if(k==="session")check(obj(v)&&Array.isArray(v.ids)&&Array.isArray(v.done));
       if(k==="reviews")check(v.every(e=>Array.isArray(e.themes)));
       if(k==="ratings85")check(obj(v));
+      if(k==="double99")check(obj(v)&&Object.keys(v).length<=24&&Object.entries(v).every(([id,outcome])=>
+        /^(?:[1-9]|1[0-9]|2[0-4])$/.test(id)&&["clean","miss","fixed"].includes(outcome)));
+      if(k==="follow99")check(obj(v)&&["capture","mate","check","blunder"].includes(v.skill)&&
+        Array.isArray(v.sources)&&v.sources.length<=80&&v.sources.every(s=>typeof s==="string"&&s.length<=60)&&
+        [v.day,v.n,v.missed].every(Number.isSafeInteger)&&v.n>0&&v.missed>=0&&v.missed<=v.n);
       if(k==="dna97"){
         const goal=x=>[1000,1500,2000].includes(x);
         check(obj(v)&&(v.goal==null||goal(v.goal))&&(v.equipped==null||goal(v.equipped))&&
@@ -421,6 +426,7 @@ async function enableAutoSync() {
           pristine(local)) return conflict(local, cloud);
       syncOwner = owner;
       syncBase = syncJSON(cloud);
+      window.dispatchEvent?.(new Event("syncReady99"));
       return;
     }
     remember(owner, remote);
@@ -428,6 +434,7 @@ async function enableAutoSync() {
   }
   syncOwner = owner;
   syncBase = remote ? syncJSON(local) : "";
+  window.dispatchEvent?.(new Event("syncReady99"));
 }
 // Coach and other deep links can write a session before the first sync.
 // Check ownership and the verified revision before those screens initialize.
@@ -443,7 +450,7 @@ function prepareProfile98(id) {
   const cloud = validate(remote.payload);
   const study = cloud["gm-study"];
   const durable = Object.keys(study?.wins || {}).length || Object.keys(study?.puzzle97 || {}).length ||
-    cloud.training85?.dna97;
+    cloud.training85?.dna97 || cloud.training85?.double99 || cloud.training85?.follow99;
   if (pristine(local) && (!owner || durable)) {
     restore(cloud,id,true);
     return true;

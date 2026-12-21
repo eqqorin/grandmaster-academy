@@ -1,7 +1,7 @@
 import { puzzles } from "./library-data.js?v=76";
 import { positionKey } from "./puzzle-flow97.js?v=98";
-import { rpc, flag } from "./gallery.js?v=98";
-import { access } from "./account.js?v=98";
+import { rpc, flag } from "./gallery.js?v=99";
+import { access } from "./account.js?v=99";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
 let pool = [],

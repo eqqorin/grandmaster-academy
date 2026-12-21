@@ -111,36 +111,87 @@ export function challengeLink(address, id) {
   return url.href;
 }
 
-// A solved pair is worth one win. Replays can clear a miss but never revise
-// first-try scores or grant a second win. A key per pair isolates parallel tabs.
+// Each pair has exactly two choices. "clean" preserves a correct first pick,
+// "miss" a wrong one, and "fixed" a wrong first pick followed by a solution.
+// Keep the same permanent IDs for the score, practice queue and XP.
 export function doubleProgress(storage, profile) {
-  const prefix = "gm-double97:"+(profile||"guest")+":";
+  const owner=profile||"guest";
+  const key="gm84:"+owner+":double99", legacy="gm-double97:"+owner+":";
   const memory = new Map();
-  function read(id) {
-    let value = memory.get(id);
-    try { value ??= storage.getItem(prefix+id); } catch {}
-    return ["clean","miss","fixed"].includes(value) ? value : "";
+  const valid=value=>["clean","miss","fixed"].includes(value);
+  function read() {
+    // Re-read the current ledger on every operation. A second tab or a
+    // revision-checked cloud restore may have replaced it since this page opened.
+    const rows={}, old=[];
+    let changed=false, writable=true;
+    try {
+      const raw=storage.getItem(key);
+      if (raw!=null) {
+        const data=JSON.parse(raw);
+        if (!data || typeof data!=="object" || Array.isArray(data)) throw Error("Invalid Double Take progress");
+        for(const id of ids) if (valid(data[id])) rows[id]=data[id];
+      }
+      for(const id of ids) {
+        const value=storage.getItem(legacy+id);
+        if (!valid(value)) continue;
+        old.push([id,value]);
+        // A restored record always takes priority over a pre-v99 device copy.
+        if (!rows[id]) { rows[id]=value; changed=true; }
+      }
+    } catch { writable=false; }
+    for (const [id,value] of memory) {
+      if (!rows[id] || (rows[id]==="miss" && value==="fixed")) {
+        rows[id]=value;
+        changed=true;
+      }
+    }
+    return {rows,old,changed,writable};
+  }
+  function persist(state) {
+    if (!state.writable) return false;
+    try {
+      if (state.changed) storage.setItem(key,JSON.stringify(state.rows));
+      memory.clear();
+    } catch { return false; }
+    // Only retire legacy keys after a successful conversion. Never discard
+    // the only copy on a full device, or a change made by an older tab.
+    for (const [id,value] of state.old) {
+      try { if (storage.getItem(legacy+id)===value) storage.removeItem(legacy+id); } catch {}
+    }
+    return true;
+  }
+  function migrate() {
+    const state=read();
+    return persist(state) && state.changed;
   }
   function record(id, correct) {
-    const before = read(id);
-    if (!ids.includes(id) || before==="clean" || before==="fixed" || (before && !correct)) return false;
-    const value = !correct ? "miss" : before ? "fixed" : "clean";
-    try { storage.setItem(prefix+id, value); memory.delete(id); }
-    catch { memory.set(id, value); }
+    if (!ids.includes(id) || typeof correct!=="boolean") return false;
+    const state=read(), before=state.rows[id];
+    if (before==="clean" || before==="fixed" || (before && !correct)) return false;
+    state.rows[id]=!correct ? "miss" : before ? "fixed" : "clean";
+    state.changed=true;
+    if (!persist(state)) memory.set(id,state.rows[id]);
+    // XP has been synced since v97. A device restored from an older backup
+    // may already have a reward even when the original first pick is unknown.
+    if (correct) {
+      try { if (JSON.parse(storage.getItem("gm-study"))?.wins?.["double97-"+id]) return false; }
+      catch {}
+    }
     return correct;
   }
   function report() {
+    const {rows}=read();
     const next = [], misses = [];
     let clean = 0;
     for (const id of ids) {
-      const result = read(id);
+      const result = rows[id];
       if (!result) next.push(id);
       if (result==="miss") misses.push(id);
       if (result==="clean") clean++;
     }
     return {clean, next, misses, answered:pairCount-next.length, temporary:memory.size>0};
   }
-  return {record,report};
+  return {record,report,migrate};
 }
 
 function drawBoard(button, pair, index, step, chosen) {
@@ -180,6 +231,7 @@ function mount(root) {
   let storage;
   try { storage=window.localStorage; } catch {}
   const progress=doubleProgress(storage,window.academyLocalProfile);
+  const guest=!window.academyLocalProfile || window.academyLocalProfile==="guest";
   const link=fromLink(location.search);
   let pair, pick=null, queue=[], replayTimer, step=0, mode, layout=false;
   root.innerHTML=`
@@ -230,7 +282,8 @@ function mount(root) {
     find("Meter").max=pairCount;
     find("Meter").value=info.answered;
     find("Note").textContent=info.temporary ? "Storage unavailable. Keep this tab open to continue." :
-      "First tries are saved on this device. Replays never change your score.";
+      guest ? "First tries are saved on this device. Replays never change your score." :
+      "Account sync includes first tries and missed pairs. Replays never change your score.";
     return info;
   }
   function draw(n) {
@@ -305,6 +358,7 @@ function mount(root) {
     if (layout) find("Response").scrollIntoView({block:"nearest"});
     window.academySound?.play(correct?"correct":"incorrect");
     if (firstWin) window.reward?.("double97-"+pair.id);
+    if (!guest) window.dispatchEvent(new Event("save85"));
   }
   buttons.forEach((button,i)=>button.onclick=()=>answer(i));
   find("Lab").onclick=()=>window.openPuzzleLab97();
@@ -342,9 +396,18 @@ function mount(root) {
     }
   };
   function visit() {
+    if (guest) progress.migrate();
     if (!pair) start("new",link?[link]:progress.report().next,false);
-    else if (pick!==null) draw(pair.last);
+    else {
+      score();
+      if (pick!==null) draw(pair.last);
+    }
   }
+  // Read legacy results immediately but wait for account.js to establish
+  // the cloud baseline before making the first migration write on a member tab.
+  if (!guest) window.addEventListener("syncReady99",()=>{
+    if (progress.migrate()) window.dispatchEvent(new Event("save85"));
+  });
   window.addEventListener("visit",({detail})=>{
     clearTimeout(replayTimer);
     if (detail==="double97") visit();

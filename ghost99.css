@@ -1,0 +1,17 @@
+#ghost99{margin-block:12px;min-width:0;overflow-wrap:anywhere}
+#ghost99 .ghostHead99,#ghost99 .ghostActions99{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+#ghost99 .ghostHead99{justify-content:space-between;margin-bottom:10px}
+#ghost99 h3{margin:0}
+#ghost99 small,#arena #ghostHint99{display:block;color:var(--ui-muted);font-size:.88rem;line-height:1.5}
+#ghost99>small{margin-top:10px}
+#ghost99 p{max-width:78ch;margin-block:10px 15px}
+#ghost99 .ghostStats99{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:34rem;margin:12px 0 18px}
+#ghost99 .ghostStats99 span{border-top:1px solid var(--ui-line);padding-top:10px;color:var(--ui-muted);font-size:.87rem}
+#ghost99 .ghostStats99 b{display:block;color:var(--ui-accent);font-size:1.25rem;font-variant-numeric:tabular-nums}
+#ghost99 .ghostActions99 :is(button,select){min-height:44px;min-width:0;width:auto;max-width:100%;margin:0}
+#arena #ghostHint99{margin:0 0 12px;border-left:3px solid var(--ui-accent);padding-inline-start:10px;overflow-wrap:anywhere}
+#arena #ghostHint99[hidden]{display:none!important}
+@media(max-width:500px){
+  #ghost99 .ghostActions99 :is(button,select){width:100%}
+  #ghost99 .ghostStats99 span{display:flex;flex-direction:column;justify-content:space-between}
+}

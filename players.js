@@ -1,7 +1,7 @@
-import {outcomeChart} from "./opponent88.js?v=98";
-import {showCard} from "./custom82.js?v=98";
+import {outcomeChart} from "./opponent88.js?v=99";
+import {showCard} from "./custom82.js?v=99";
 import {Chess} from "./assets/chess.mjs";
-import {rpc,renderBoard,flag} from "./gallery.js?v=98";
+import {rpc,renderBoard,flag} from "./gallery.js?v=99";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};

@@ -1,5 +1,5 @@
 import {guestDaily,loadPractice,savePractice} from "./guest90.js?v=93";
-import "../previous97.js?v=97";
+import "../previous97.js?v=99";
 import {Chess} from "../assets/chess.mjs";
 import {project,publishable} from "../config.js?v=warm1";
 

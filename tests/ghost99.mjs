@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import {Chess} from "../assets/chess.mjs";
+import {trainGhost,chooseGhost} from "../ghost99.js";
+
+const start=new Chess().fen();
+const white={source:"A",side:"w",start,moves:"e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 f8c5"};
+const black={source:"B",side:"b",start,moves:"d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 g1f3 f8e7"};
+const model=trainGhost([white,black]);
+assert.equal(trainGhost(null).ready,false);
+assert.equal(trainGhost([white,{...white,source:"C"}]).games,1);
+assert.equal(trainGhost([white,{...black,source:"A"}]).games,1);
+assert.equal(trainGhost([white,{...black,moves:black.moves+" e1e8"}]).all.n,4);
+assert.equal(trainGhost([white,{...black,moves:"d2d4 d7d5"}]).ready,false);
+assert.equal(chooseGhost(new Chess(),trainGhost([black])),null);
+assert.equal(model.ready,true);
+assert.equal(model.games,2);
+assert.equal(model.all.n,8);
+assert.equal(model.w.first.get("e4"),1);
+assert.equal(model.b.first.get("d5"),1);
+assert.equal(model.all.pieces.get("n"),2);
+const game=new Chess();
+assert.equal(chooseGhost(game,model).move.lan,"e2e4");
+game.move("e4");
+const before=game.fen();
+for(const roll of [0,.5,.999]){
+  const choice=chooseGhost(game,model,()=>roll);
+  assert.equal(choice.exact,false,"Opponent replies must not be memorized");
+  assert.ok(game.moves().includes(choice.move.san));
+  assert.equal(game.fen(),before);
+}
+game.move("e5");
+assert.equal(chooseGhost(game,model).move.lan,"g1f3");
+game.reset();game.move("d4");
+assert.equal(chooseGhost(game,model).move.lan,"d7d5");
+const extra={source:"C",side:"w",start,moves:"e2e4 c7c5"};
+const mixed=trainGhost([white,black,extra,{source:"D",side:"w",start,moves:"d2d4 g8f6"}]);
+const picks=Array.from({length:30},(_,i)=>chooseGhost(new Chess(),mixed,()=>(i+.5)/30));
+assert.equal(picks.filter(x=>x.move.lan==="e2e4").length,20);
+assert.ok(picks.every(x=>x.total===3));
+const mate=new Chess("4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1");
+assert.equal(chooseGhost(mate,model).move.san,"Re1#");
+mate.move("Re1#");
+assert.equal(chooseGhost(mate,model),null);
+const promo=new Chess("7k/P7/8/8/8/8/8/3K4 b - - 0 1");
+promo.move("Kg7");
+const promotion=trainGhost([white,black,{side:"w",start:promo.fen(),moves:"a7a8n"}]);
+assert.equal(chooseGhost(promo,promotion).move.lan,"a7a8n");
+console.log("Ghost Opponent decisions, review validation and legal replies passed.");
