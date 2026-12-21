@@ -130,6 +130,10 @@ function panel(isAdmin) {
   else sync.prepend(root);
 
   let current, timer, snapshot = "", saving = false;
+  let setupOwner = null, retryDelay = 3000, unconfirmed = false;
+  const retry = button("Try again", read, () => load());
+  retry.hidden = true;
+  root.append(retry);
   const active = () => signedIn() && !sync.hidden && !el("account").classList.contains("hidden") &&
     (!isAdmin || (!document.hidden && !admin.hidden && admin.open));
   function clear() {
@@ -137,6 +141,10 @@ function panel(isAdmin) {
     current?.abort();
     current = null;
     saving = false;
+    setupOwner = null;
+    retryDelay = 3000;
+    unconfirmed = false;
+    retry.hidden = true;
     snapshot = "";
     root.hidden = true;
     content.replaceChildren();
@@ -144,10 +152,13 @@ function panel(isAdmin) {
     info.textContent = "";
   }
   function render(data) {
+    retry.hidden = true;
     if (!isAdmin) {
       const available = canApply(data);
       if (!available && !Object.hasOwn(statuses, data.status)) return clear();
       info.textContent = available ? "Apply for a tester spot" : statuses[data.status];
+      if (available && unconfirmed) info.textContent = "Your application wasn't submitted. Please try submitting again.";
+      unconfirmed = false;
       // Preserve the form, draft and focus across availability refreshes.
       if (!available) content.replaceChildren();
       else if (!content.querySelector("form")) content.replaceChildren(application(load));
@@ -158,9 +169,11 @@ function panel(isAdmin) {
     }
     root.hidden = false;
   }
-  async function load(op = read, payload = {}, afterSetup = false) {
+  async function load(op = read, payload = {}) {
+    const afterSetup = setupOwner !== null;
     const relevant = afterSetup
-      ? () => signedIn() && !sync.hidden && !window.inMatch && !el("home").classList.contains("hidden")
+      ? () => setupOwner === window.academyLocalProfile && signedIn() && !sync.hidden &&
+          !window.inMatch && !el("home").classList.contains("hidden")
       : active;
     if (!relevant()) return clear();
     const writing = op !== read;
@@ -172,6 +185,7 @@ function panel(isAdmin) {
     const owner = window.academyLocalProfile;
     const valid = () => current === req && owner === window.academyLocalProfile && relevant();
     const timeout = setTimeout(() => req.abort(), 10000);
+    retry.hidden = true;
     if (writing || isAdmin && root.hidden) {
       root.hidden = false;
       info.textContent = writing ? "Saving…" : "Loading applications…";
@@ -195,7 +209,9 @@ function panel(isAdmin) {
           data.remaining !== data.capacity - data.accepted || (data.state === "full") !== (data.remaining === 0))) throw Error();
       const next = JSON.stringify(data);
       if (afterSetup) {
-        if (!canApply(data) || document.hidden) return clear();
+        if (!canApply(data)) return clear();
+        if (document.hidden) return;
+        setupOwner = null;
         // The account view can use the verified response already in hand.
         openingApplication = true;
         try { window.page("account"); }
@@ -212,24 +228,37 @@ function panel(isAdmin) {
       }
     } catch {
       if (!valid()) return;
+      if (afterSetup) return;
       recover = writing;
       snapshot = "";
-      content.replaceChildren();
+      // Keep drafts in this account's DOM. Recheck status after a failed write.
+      if (isAdmin) content.replaceChildren();
+      if (op === "apply") unconfirmed = true;
       info.textContent = writing ? "Couldn’t confirm the change. Checking the latest status…" : "Beta status unavailable.";
-      if (!writing && !root.hidden) content.append(button("Try again", read, () => load()));
+      retry.hidden = writing || root.hidden;
     } finally {
       clearTimeout(timeout);
       if (current === req) {
         current = null;
         saving = false;
         content.inert = false;
-        if (!active()) clear();
+        if (setupOwner !== null && relevant()) {
+          // Visibility and online events also call refresh. Never interrupt a
+          // player who already navigated away or retry the application itself.
+          if (!document.hidden) {
+            timer = setTimeout(() => load(), retryDelay);
+            retryDelay = Math.min(30000, retryDelay * 2);
+          }
+        } else if (!active()) clear();
         else if (recover) load();
         else if (!root.hidden) timer = setTimeout(() => load(), 20000);
       }
     }
   }
-  return {clear, refresh:() => load(), afterSetup:() => load("mine", {}, true)};
+  return {clear, refresh:() => load(), afterSetup:owner => {
+    setupOwner = owner;
+    return load();
+  }};
 }
 
 const memberPanel = panel(false), adminPanel = panel(true);
@@ -249,8 +278,9 @@ el("profile81").addEventListener("submit", () => {
   if (normalEntry && signedIn()) newProfile = window.academyLocalProfile;
 });
 window.addEventListener("academyReady", () => {
-  if (newProfile && newProfile === window.academyLocalProfile && !document.hidden)
-    memberPanel.afterSetup();
+  if (newProfile && newProfile === window.academyLocalProfile)
+    memberPanel.afterSetup(newProfile);
+  newProfile = null;
 }, {once:true});
 window.addEventListener("identityChanged", () => { reset(); refresh(); });
 window.addEventListener("pagehide", reset);

@@ -24,6 +24,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
   let betaStatus=null, betaFull=setupOnly==="full";
+  let failBetaOnce="";
   const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};
   const challengeActions=[];
   let challenge={id:"rook1",fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",rating:800,difficulty:790,
@@ -41,10 +42,29 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     const send=(data,status=200)=>route.fulfill({status,headers,body:JSON.stringify(data)});
     calls.push(endpoint+(body.op?"."+body.op:""));
     try{
-      if(endpoint==="settings")return send({external:{}});
-      if(endpoint==="token"){
-        assert.equal(url.searchParams.get("grant_type"),"password");
+      if(endpoint==="settings")return send({external:{google:setupOnly==="google"}});
+      if(endpoint==="academy_beta_status100")return send({state:betaFull?"full":"open"});
+      if(endpoint==="signup"){
+        assert.equal(setupOnly,"email");
+        assert.equal(url.searchParams.get("redirect_to"),baseURL);
         assert.equal(body.email,user.email);
+        return send({user,session:null});
+      }
+      if(endpoint==="authorize"){
+        assert.equal(setupOnly,"google");
+        assert.equal(url.searchParams.get("provider"),"google");
+        assert.equal(url.searchParams.get("redirect_to"),baseURL);
+        return route.fulfill({status:302,headers:{location:baseURL+"?code=fixture-code"}});
+      }
+      if(endpoint==="token"){
+        if(setupOnly==="google"){
+          assert.equal(url.searchParams.get("grant_type"),"pkce");
+          assert.equal(body.auth_code,"fixture-code");
+          assert.ok(body.code_verifier);
+        }else{
+          assert.equal(url.searchParams.get("grant_type"),"password");
+          assert.equal(body.email,user.email);
+        }
         return send(session);
       }
       if(["user","logout","academy_membership","academy_first_profile","academy_progress",
@@ -61,6 +81,10 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         case "academy_beta100":{
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
           const {op,payload}=body;
+          if(op===failBetaOnce){
+            failBetaOnce="";
+            return send({message:"Temporary interruption"},503);
+          }
           if(op==="apply"){
             assert.ok(firstVisit && !betaStatus);
             assert.deepEqual(payload,betaRequest);
@@ -147,6 +171,11 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(await section.locator("#betaCount,.betaSpots,.betaCount100,progress,[role=progressbar]").count(),0);
     assert.doesNotMatch(await section.innerText(),/spots? left|\d+\s*(?:\/|of)\s*\d+|\d+\s+spots?\b/i);
   };
+  const betaResponse=(op,status)=>page.waitForResponse(res=>
+    res.url().endsWith("/rpc/academy_beta100") && res.request().method()==="POST" &&
+    res.request().postDataJSON().op===op && res.status()===status
+  ).then(res=>res.finished());
+  const reconnect=()=>page.evaluate(()=>window.dispatchEvent(new Event("online")));
   const go=async to=>page.goto(baseURL+to,{waitUntil:"domcontentloaded"});
   const mounted=async id=>{
     await visible("body.member94:not(.locked81) #"+id);
@@ -167,17 +196,58 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await el("#journalStatus84").filter({hasText:/Sign in/i}).waitFor({state:"visible"});
     assert.equal(modes.length,0,"Guests must not request private game logs");
 
-    phase="password sign-in";
-    await go("?account=1");
-    await el("#email").fill(user.email);
-    await el("#playerPassword").fill("only-a-local-fixture");
-    await el("#passwordLogin").click();
+    // Both providers are intercepted locally. Exercise the site's return routes
+    // without sending a real email or visiting a real provider.
+    if(setupOnly==="google"){
+      phase="Google signup and callback";
+      await go("?join=1");
+      await el("#google").click();
+    }else{
+      if(setupOnly==="email"){
+        phase="register and return from email verification";
+        await go("?join=1");
+        await el("#email").fill(user.email);
+        await el("#playerPassword").fill("only-a-local-fixture");
+        await el("#registerPlayer").click();
+        await el("#cloudInfo").filter({hasText:"Check your inbox"}).waitFor({state:"visible"});
+        assert.equal(await el("#playerPassword").inputValue(),"");
+        assert.ok(!calls.includes("academy_beta100.mine"));
+        await go("#access_token=local-test-email&type=signup");
+        await el("#cloudInfo").filter({hasText:"Email link opened"}).waitFor({state:"visible"});
+        assert.equal(new URL(page.url()).hash,"");
+      }else await go("?account=1");
+      phase="password sign-in";
+      await el("#email").fill(user.email);
+      await el("#playerPassword").fill("only-a-local-fixture");
+      await el("#passwordLogin").click();
+    }
     if(firstVisit){
       phase="first profile";
       await visible("#welcome81[open]");
       await el("#name81").fill(handle);
       await el('#profile81 input[value="800"]').check();
-      await el('#profile81 button[type="submit"]').click();
+      const submit=()=>el('#profile81 button[type="submit"]').click();
+      if(setupOnly==="open"){
+        // Background the mobile tab while the profile is saved, then interrupt
+        // the first availability check. Neither event should lose the offer.
+        if(mobile){
+          await page.evaluate(()=>{
+            Object.defineProperty(document,"hidden",{value:true,configurable:true});
+            document.dispatchEvent(new Event("visibilitychange"));
+          });
+          await submit();
+          await mounted("home");
+          assert.ok(!calls.includes("academy_beta100.mine"));
+        }
+        phase="first beta check unavailable, then reconnect";
+        failBetaOnce="mine";
+        await Promise.all([betaResponse("mine",503),mobile ? page.evaluate(()=>{
+          delete document.hidden;
+          document.dispatchEvent(new Event("visibilitychange"));
+        }) : submit()]);
+        await mounted("home");
+        await Promise.all([betaResponse("mine",200),reconnect()]);
+      }else await submit();
     }
     phase="automatic beta application after first verified profile";
     if(firstVisit && !betaFull){
@@ -354,8 +424,27 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       await privateCounts();
       for(const field of ["device","level"])await el("#betaApply100 [name="+field+"]").selectOption(betaRequest[field]);
       await el("#betaApply100 textarea").fill(betaRequest.reason);
-      page.once("dialog",d=>d.accept());
-      await el("#betaApply100 button[type=submit]").click();
+      const draftIntact=async()=>{
+        await visible("#betaApply100");
+        for(const [field,value] of Object.entries(betaRequest))
+          assert.equal(await el("#betaApply100 [name="+field+"]").inputValue(),value,"Lost beta "+field);
+      };
+      const apply=async()=>{
+        page.once("dialog",d=>d.accept());
+        await el("#betaApply100 button[type=submit]").click();
+      };
+      phase="beta draft survives a failed availability refresh";
+      failBetaOnce="mine";
+      await Promise.all([betaResponse("mine",503),reconnect()]);
+      await draftIntact();
+      phase="beta draft survives a failed submission and status recheck";
+      failBetaOnce="apply";
+      await Promise.all([betaResponse("apply",503),betaResponse("mine",200),apply()]);
+      await draftIntact();
+      assert.equal(betaStatus,null);
+      assert.equal(calls.filter(op=>op==="academy_beta100.apply").length,1);
+      phase="explicit beta submission retry";
+      await apply();
       await el("#betaMember100").filter({hasText:"Application received"}).waitFor({state:"visible"});
       assert.equal(await el("#betaApply100").count(),0);
       await privateCounts();
