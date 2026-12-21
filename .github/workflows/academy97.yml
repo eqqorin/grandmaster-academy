@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [core, play, member, navigation, match, spectate]
+        suite: [core, play, member, navigation, match, spectate, offline]
     steps:
       - uses: actions/checkout@v5
         with:

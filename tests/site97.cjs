@@ -176,7 +176,8 @@ async function main(){
   try{
     const baseURL="http://127.0.0.1:"+server.address().port+"/";
     const suites={core:check,play:require("./play98.cjs"),member:require("./member98.cjs"),
-      navigation:require("./navigation98.cjs"),match:require("./match98.cjs"),spectate:require("./spectate98.cjs")};
+      navigation:require("./navigation98.cjs"),match:require("./match98.cjs"),
+      spectate:require("./spectate98.cjs"),offline:require("./offline98.cjs")};
     if(process.argv[2] && !Object.hasOwn(suites,process.argv[2]))throw Error("Unknown browser test suite");
     const failures=[];
     for(const [name,run] of Object.entries(suites)){
