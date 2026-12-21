@@ -55,7 +55,6 @@ module.exports = async function beta100(browser, baseURL, width) {
         action()
       ]);
       assert.equal(response.status(), next === "offline" ? 503 : 200);
-      await response.finished();
       await visible(loc("#access90[open] #registerPlayer"));
       await visible(loc("#access90 #email"));
       await visible(loc("#access90 #playerPassword[autocomplete=new-password]"));
@@ -82,11 +81,13 @@ module.exports = async function beta100(browser, baseURL, width) {
     await signup("open", reopen);
     await visible(count.filter({hasText:/\b1\b.*\b10\b/s}));
     await visible(info.filter({hasText:/my account/i}));
+    await loc("#betaOptIn").check();
     assert.match(await info.innerText(), /appl/i);
     await fits();
     state = "full";
     await page.evaluate(() => window.dispatchEvent(new Event("focus")));
     await hidden(notice);
+    assert.equal(await loc("#betaOptIn").isChecked(),false);
     await visible(loc("#registerPlayer"));
     await close();
 
