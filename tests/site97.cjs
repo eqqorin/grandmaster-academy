@@ -176,7 +176,7 @@ async function main(){
   const browser=mobileWebKit?await webkit.launch({headless:true}):await chromium.launch({channel:"chrome",headless:true});
   try{
     const baseURL="http://127.0.0.1:"+server.address().port+"/";
-    const suites={core:check,play:require("./play98.cjs"),member:require("./member98.cjs"),
+    const suites={core:check,beta:require("./beta100.cjs"),play:require("./play98.cjs"),member:require("./member98.cjs"),
       navigation:require("./navigation98.cjs"),match:require("./match98.cjs"),
       race:require("./race99.cjs"),ghost:require("./ghost99.cjs"),survival:require("./survival99.cjs"),
       spectate:require("./spectate98.cjs"),offline:require("./offline98.cjs")};

@@ -1,11 +1,33 @@
 name: Academy training and navigation
 on:
   push:
-    branches: [codex/academy-v97, codex/academy-v98, codex/academy-v99]
+    branches: [codex/academy-v97, codex/academy-v98, codex/academy-v99, codex/academy-v100]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check beta limits and concurrent approvals in a disposable database
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: postgres
+          PGDATABASE: postgres
+        run: bash tests/beta-race100.sh
   training:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -24,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [core, play, member, navigation, match, spectate, offline, race, ghost, survival]
+        suite: [beta, core, play, member, navigation, match, spectate, offline, race, ghost, survival]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -50,4 +72,4 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/academy" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
           node "$RUNNER_TEMP/academy/node_modules/playwright-core/cli.js" install --with-deps webkit
-          ACADEMY_BROWSER=webkit NODE_PATH="$RUNNER_TEMP/academy/node_modules" node tests/site97.cjs race survival match
+          ACADEMY_BROWSER=webkit NODE_PATH="$RUNNER_TEMP/academy/node_modules" node tests/site97.cjs beta race survival match

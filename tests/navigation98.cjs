@@ -105,6 +105,7 @@ module.exports = async function navigation98(browser, baseURL, width) {
       await see("#access90 #email");
       await see("#access90 #playerPassword[type=password]");
       assert.match(await loc("#authTitle90").innerText(),/sign in/i);
+      assert.equal(await loc("#access90 .betaNotice").isVisible(),false);
       assert.equal(await loc("main>#"+id).isVisible(),false);
       await fits();
       await click("#dismissAccount90");
