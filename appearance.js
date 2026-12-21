@@ -59,6 +59,16 @@
     }
     return canvas;
   }
+  // Keep the full coordinate text for accessibility and the move handlers.
+  // Place its rank and file separately so neither sits underneath a piece.
+  function labelEdges(label) {
+    const cell = label.parentElement;
+    if (!cell || !cell.matches(":nth-child(8n+1),:nth-child(n+57)")) return;
+    const square = cell.dataset.square || label.textContent;
+    if (!/^[a-h][1-8]$/.test(square)) return;
+    label.dataset.letter = square[0];
+    label.dataset.number = square[1];
+  }
   function paint(b) {
     let span = b.querySelector(".piece-custom");
     if (!span) {
@@ -109,7 +119,13 @@
     if (span.textContent !== v) span.textContent = v;
     span.style.fontWeight = cfg.piece === "letters" ? "700" : "400";
   }
+  function edges(board) {
+    if (board.id === "board88" || board.id === "reviewBoard" || board.closest("#vision")) return;
+    board.querySelectorAll(".sq:nth-child(8n+1) .coord, .sq:nth-child(n+57) .coord")
+      .forEach(labelEdges);
+  }
   function all() {
+    document.querySelectorAll(".board").forEach(edges);
     document.querySelectorAll(".board .sq").forEach(paint);
   }
   window.academyPaintBoard = () => document.querySelectorAll("#variants .board .sq").forEach(paint);
@@ -187,6 +203,7 @@
   for (let b of document.querySelectorAll(".board"))
     new MutationObserver(records => {
       if (b.id !== "liveBoard") {
+        if (records.some(r => r.target === b)) edges(b);
         b.querySelectorAll(".sq").forEach(paint);
         return;
       }
@@ -195,8 +212,10 @@
       const changed = new Set();
       for (const record of records) {
         if (record.target.parentNode !== b) continue;
-        for (const node of record.addedNodes)
+        for (const node of record.addedNodes) {
           if (node.nodeType === 3 && node.textContent) changed.add(record.target);
+          else if (node.className === "coord") labelEdges(node);
+        }
       }
       changed.forEach(paint);
     }).observe(b, { childList: true, subtree: true });

@@ -13,7 +13,7 @@ with sync_playwright() as p:
  a.evaluate("navigator.serviceWorker.ready.then(()=>true)")
  a.wait_for_function('navigator.serviceWorker.controller!==null')
  keys=a.evaluate("caches.keys()")
- assert any(k.endswith(':91') for k in keys),keys
+ assert any(k.endswith(':92') for k in keys),keys
  a.context.set_offline(True)
  member_reload(a)
  a.evaluate("page('progress')")

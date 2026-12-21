@@ -36,3 +36,7 @@ Original filename → destination basename
 - E8C2515E-9FCD-4FAC-8288-CAD75729FC23.png guardian
 
 The separate guest Guess the Elo practice bank (assets/practice90.json) contains 366 anonymous games from the [February 2025 Lichess standard database](https://database.lichess.org/), released under CC0. The practice bank includes ratings and moves only with clock, result and speed category. It excludes names, game identifiers and comments.
+
+## Visual artwork for v92
+
+The Academy commissioned no third-party assets for this update. The twilight campus, marble knight and study book illustrations (assets/twilight92.webp, assets/knight92.webp and assets/study92.webp) were generated for Grandmaster Academy with OpenAI image generation and encoded locally as WebP. The interface uses the existing Academy display and sans fonts, emblem and chess artwork.
