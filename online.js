@@ -1,12 +1,12 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=97";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=98";
 import { liveInput } from "./live-input.js?v=85";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=94";
-import {setupContact} from "./contact.js?v=97";
+import {setupContact} from "./contact.js?v=98";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=94";
 import { Chess } from "./assets/chess.mjs";
-import { access, currentAccess, signedIn } from "./account.js?v=97";
+import { access, currentAccess, signedIn } from "./account.js?v=98";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
@@ -525,6 +525,7 @@ function showGame(next, latency) {
     changed = switched || game.version !== next.version;
   if (changed) {
     syncBoard(next);
+    if (switched) liveRoot.querySelector(".mateCrown")?.remove();
     lastHintRead = -Infinity;
   }
   preview = null;
@@ -542,6 +543,7 @@ function showGame(next, latency) {
   if (!changed && !hadPreview && live() && socket?.readyState === 1 &&
       !el("match").hidden && el("lobby").hidden) {
     chat(game);
+    status(online ? "Live · Server clock" : "Connected · Synchronizing");
     tick();
     return;
   }
@@ -1026,6 +1028,9 @@ function noteInput(){
 for(const name of ["pointerdown","pointermove","keydown","scroll","touchstart"])
  document.addEventListener(name,noteInput,{passive:true});
 async function royalCounts(){
+ const member=signedIn();
+ el("liveCounts98").hidden=!member;
+ if(!member){el("communityCounts").hidden=true;return;}
  if(checking||!navigator.onLine)return;
  const away=document.hidden||Date.now()-lastInput>=120000;
  if(document.hidden&&wasAway)return;

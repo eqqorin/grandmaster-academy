@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
     res.end(body);
   });
 });
-async function check(browser,width,baseURL) {
+async function check(browser,baseURL,width) {
   const ctx=await browser.newContext({viewport:{width,height:width<600?844:900},reducedMotion:"reduce",locale:"en-US"});
   const page=await ctx.newPage();
   page.setDefaultTimeout(8500);
@@ -48,6 +48,11 @@ async function check(browser,width,baseURL) {
   try {
     await go("?go=home");
     await expect("#home");
+    await page.getByRole("button",{name:/Sign in to see player alerts/}).click();
+    await expect("#access90[open] #passwordLogin");
+    await find("#dismissAccount90").click();
+    assert.equal(await find("#activityPanel").isVisible(),false);
+    assert.equal(await find("#royalCountStatus").isVisible(),false);
     await find(width<721?".royal-bottom [data-destination=lab]":".rail77 [data-route=lab]").click();
     await expect("#lab #studyBoard button");
     await page.waitForFunction(()=>document.querySelector("#mastery97").textContent.replace(/\D/g,"").endsWith("104213"));
@@ -169,7 +174,20 @@ async function main(){
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const browser=await chromium.launch({channel:"chrome",headless:true});
   try{
-    for(const width of [1280,390])await check(browser,width,"http://127.0.0.1:"+server.address().port+"/");
+    const baseURL="http://127.0.0.1:"+server.address().port+"/";
+    const suites={core:check,play:require("./play98.cjs"),member:require("./member98.cjs"),
+      navigation:require("./navigation98.cjs"),match:require("./match98.cjs"),
+      spectate:require("./spectate98.cjs"),offline:require("./offline98.cjs")};
+    if(process.argv[2] && !Object.hasOwn(suites,process.argv[2]))throw Error("Unknown browser test suite");
+    const failures=[];
+    for(const [name,run] of Object.entries(suites)){
+      if(process.argv[2] && name!==process.argv[2])continue;
+      for(const width of [1280,390]){
+        try{await run(browser,baseURL,width)}
+        catch(e){console.error("Failed suite",name,width,e);failures.push(name+" at "+width)}
+      }
+    }
+    if(failures.length)throw Error("Failed tests in "+failures.join(", "));
   }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

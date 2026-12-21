@@ -1,7 +1,7 @@
 import {Chess} from "./assets/chess.mjs";
 import {el,add,save,get,today} from "./state84.js?v=84";
 import {drills,openDrill,accuracy} from "./training.js?v=94";
-import {homePuzzle,guide84,startPlan84} from "./academy.js?v=97";
+import {homePuzzle,guide84,startPlan84} from "./academy.js?v=98";
 
 const names={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
 const week=d=>Math.floor((d+3)/7);

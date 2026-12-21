@@ -1,6 +1,7 @@
 import { puzzles } from "./library-data.js?v=76";
-import { rpc, flag } from "./gallery.js?v=97";
-import { access } from "./account.js?v=97";
+import { positionKey } from "./puzzle-flow97.js?v=98";
+import { rpc, flag } from "./gallery.js?v=98";
+import { access } from "./account.js?v=98";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
 let pool = [],
@@ -73,13 +74,13 @@ function next() {
   if (!active) return;
   const target = 400 + score * 75;
   const candidates = pool.filter(
-    (p) => !used.has(p[0]) && (phase.value === "mixed" || phase.value === p[5]),
+    (p) => !used.has(p[6]) && (phase.value === "mixed" || phase.value === p[5]),
   );
   if (!candidates.length) return finish("All puzzles completed");
   candidates.sort((a, b) => Math.abs(a[3] - target) - Math.abs(b[3] - target));
   const near = candidates.slice(0, Math.min(8, candidates.length));
   row = near[Math.floor(Math.random() * near.length)];
-  used.add(row[0]);
+  used.add(row[6]);
   game = new Chess(row[1]);
   step = 0;
   from = null;
@@ -181,7 +182,10 @@ function commitMove(m) {
   tick();
   if (!active || busy) return;
   if (ranked) return server("move", m.lan);
-  if (m.lan !== row[2][step]) {
+  // The board may offer another immediate mate besides the published line.
+  // SAN comes from the legal moves generated for this exact position.
+  const mate = m.san.endsWith("#");
+  if (m.lan !== row[2][step] && !mate) {
     misses++;
     window.academySound?.play("incorrect");
     if (misses >= 3) return finish("Three mistakes");
@@ -189,7 +193,7 @@ function commitMove(m) {
   }
   game.move(m.lan);
   window.academySound?.play("move");
-  step++;
+  step = mate ? row[2].length : step + 1;
   if (step < row[2].length) {
     game.move(row[2][step++]);
   }
@@ -373,6 +377,7 @@ start.onclick = async () => {
             : Number(move) <= 15
               ? "opening"
               : "middle",
+          positionKey(p[1]),
         ];
       });
     }

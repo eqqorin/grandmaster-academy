@@ -1,0 +1,227 @@
+// Offline client regression tests. Run with node --test tests/game98.mjs.
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+import {Chess} from "../assets/chess.mjs";
+import {formatClock,pool} from "../clocks.js";
+
+const source=name=>readFileSync(new URL("../"+name+".js",import.meta.url),"utf8");
+const mate=source("mate");
+const client=source("online").replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+const noop=()=>{};
+const mateLine=["f2f3","e7e5","g2g4","d8h4"];
+const snapshot=(patch={})=>({
+  id:"practice-test", version:1, side:"w",white:"A",black:"B",moves:[],waiting:false,
+  seconds:300,inc:0,white_ms:300000,black_ms:300000,result:null,rated:false,delta:0,
+  ...patch
+});
+
+// A small, detached DOM with just the operations that the match renderer uses.
+class Element extends EventTarget {
+  children=[];dataset={};attrs={};className="";value="";hidden=false;_text="";
+  classList={
+    toggle:(n,v)=>{if(v)this.classList.add(n);else this.classList.remove(n)},
+    add:(...names)=>{this.className=[...new Set([...this.className.split(" "),...names])].join(" ").trim()},
+    remove:(...names)=>{this.className=this.className.split(" ").filter(x=>!names.includes(x)).join(" ")},
+    contains:n=>this.className.split(" ").includes(n)
+  };
+  get textContent(){return this._text+this.children.map(c=>c.textContent??c).join("")}
+  set textContent(s){this._text=s;this.children=[]}
+  append(...kids){for(const c of kids){if(typeof c==="object")c.parentElement=this;this.children.push(c)}}
+  replaceChildren(...kids){this.textContent="";this.append(...kids)}
+  remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(c=>c!==this)}
+  setAttribute(k,v){this.attrs[k]=v}
+  toggleAttribute(k,v){if(v)this.attrs[k]=true;else delete this.attrs[k]}
+  closest(){return null}
+  click(){return this.onclick?.({detail:0})}
+  showModal(){this.open=true}
+  close(){this.open=false}
+  scrollIntoView(){}
+  *walk(){for(const c of this.children)if(c instanceof Element){yield c;yield* c.walk()}}
+  querySelectorAll(s){
+    return [...this.walk()].filter(c=>s.split(",").some(q=>q.startsWith(".")?c.classList.contains(q.slice(1)):
+      q.startsWith("#")?c.id===q.slice(1):q==='[data-square="'+c.dataset.square+'"]'));
+  }
+  querySelector(s){return this.querySelectorAll(s)[0]||null}
+}
+function fixture() {
+  const window=new EventTarget(),document=new EventTarget(),body=new Element(),nodes=new Map();
+  const get=id=>{
+    if(id==="mateResult")return body.querySelector("#mateResult");
+    if(!nodes.has(id))nodes.set(id,new Element());
+    return nodes.get(id);
+  };
+  document.getElementById=get;
+  document.createElement=()=>new Element();
+  document.body=body;
+  let time=10000,buzzes=0,response;
+  const timeouts=new Map(),requests=[],sockets=[];
+  class Socket{
+    readyState=1;
+    constructor(){sockets.push(this)}
+    close(){this.readyState=3;this.onclose?.()}
+  }
+  Object.assign(window,{academyFlag:()=>new Element(),academyPiece:()=>new Element(),buzz85:()=>buzzes++});
+  const ctx=vm.createContext({
+    window,document,Chess,formatClock,Event,CustomEvent,AbortController,WebSocket:Socket,
+    performance:{now:()=>time},location:{hash:"",search:""},navigator:{onLine:false},
+    project:"https://example.invalid",publishable:"",glyph:{},initRealms:()=>noop,signedIn:()=>true,
+    sessionStorage:{setItem:noop,removeItem:noop},requestAnimationFrame:f=>f(),
+    setInterval:noop,clearInterval:noop,setTimeout:(fn,ms)=>{timeouts.set(fn,ms);return fn},
+    clearTimeout:fn=>timeouts.delete(fn),movePipe:()=>({close:noop}),liveInput:()=>noop,
+    premoves:()=>({clear:noop,ready:()=>false,waiting:noop,source:noop,take:noop}),
+    setupContact:()=>noop,setupClocks:()=>({disconnect:noop}),
+    send:async(op,args)=>{requests.push([op,args]);if(response instanceof Error)throw response;return response}
+  });
+  vm.runInContext(mate,ctx);
+  // Retain the actual run, showGame, board and tick functions. The two
+  // transports, timers and UI dependencies never access external resources.
+  vm.runInContext(client+'\nrequest=send; visible=true; globalThis.api={showGame,tick,run,sendMove,tap,board:()=>board,current:()=>game,preview:()=>preview};',ctx);
+  return {...ctx.api,window,get,timeouts,requests,sockets,advance:ms=>time+=ms,buzzes:()=>buzzes,
+    reply:data=>response=data};
+}
+
+test("checks, mates for both colors and four draw reasons",()=>{
+  const outcome=fixture().window.academyOutcome;
+  const check=new Chess("7k/8/7R/8/8/8/8/K7 b - - 0 1");
+  assert.equal(check.isCheck(),true);
+  assert.equal(outcome(check),null);
+  for(const [moves,result] of [[mateLine,"0-1"],[["e4","e5","Qh5","Nc6","Bc4","Nf6","Qxf7#"],"1-0"]]){
+    const game=new Chess();for(const move of moves)game.move(move);
+    assert.equal(outcome(game).result,result);assert.equal(outcome(game).reason,"Checkmate");
+  }
+  for(const [fen,reason] of [
+    ["7k/5K2/6Q1/8/8/8/8/8 b - - 0 1","Stalemate"],
+    ["7k/8/8/8/8/8/8/K7 w - - 0 1","Insufficient material"],
+    ["7k/8/8/8/8/8/3R4/K7 w - - 100 60","Fifty moves"]
+  ]){
+    const score=outcome(new Chess(fen));assert.equal(score.reason,reason);assert.equal(score.result,"1/2-1/2");
+  }
+  const g=new Chess();
+  for(let i=0;i<2;i++)for(const m of ["Nf3","Nf6","Ng1","Ng8"])g.move(m);
+  assert.equal(outcome(g).reason,"Threefold repetition");
+});
+test("server clocks follow the active side and warn once below 30 seconds",()=>{
+  const f=fixture();
+  f.showGame(snapshot({white_ms:30500}),0);
+  assert.equal(f.get("myTime").textContent,"0:31");
+  f.advance(1000);f.tick();f.tick();
+  assert.equal(f.get("myTime").textContent,"0:30");
+  assert.equal(f.buzzes(),1);
+  f.showGame(snapshot({version:2,moves:["e2e4"],white_ms:29500}),0);
+  f.advance(3000);f.tick();
+  assert.equal(f.get("myTime").textContent,"0:30");
+  assert.equal(f.get("opTime").textContent,"4:57");
+  assert.equal(f.get("opTime").classList.contains("running"),true);
+  assert.equal(pool(120,1),"Bullet");assert.equal(pool(300,5),"Blitz");
+  assert.equal(pool(600,0),"Rapid");assert.equal(pool(1800,0),"Classical");
+  assert.equal(pool(86400,0),"Daily");assert.equal(formatClock(259200,0),"3 days per move");
+});
+test("flag requests a server decision instead of declaring a local win",async()=>{
+  const f=fixture();
+  f.showGame(snapshot({white_ms:1000}),0);
+  f.reply(snapshot({version:2,result:"0-1",reason:"Time",white_ms:0}));
+  f.advance(2000);f.tick();
+  assert.equal(f.get("myTime").textContent,"0:00");
+  assert.equal(f.current().result,null);
+  assert.equal(f.requests[0][0],"read");
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(f.current().result,"0-1");
+  assert.equal(f.get("mateResult").dataset.outcome,"loss");
+  assert.equal(f.window.inMatch,false);
+  assert.equal(f.get("liveBoard").querySelector(".mateCrown"),null);
+});
+test("terminal snapshot announces once, crowns winning king and stops both clocks",()=>{
+  const f=fixture();let results=0;
+  f.window.addEventListener("result84",()=>results++);
+  f.showGame(snapshot({side:"b",moves:mateLine.slice(0,3)}),0);
+  const end=snapshot({side:"b",moves:mateLine,version:2,result:"0-1",reason:"Checkmate"});
+  f.showGame(end,0);f.showGame({...end},0);
+  assert.equal(results,1);assert.equal(f.board().isCheckmate(),true);
+  assert.equal(f.get("mateResult").dataset.outcome,"win");
+  assert.equal(f.get("liveBoard").querySelector(".mateCrown").parentElement.dataset.square,"e8");
+  f.advance(5000);f.tick();
+  for(const id of ["opTime","myTime"])assert.equal(f.get(id).classList.contains("running"),false);
+});
+test("reconnect after dropped transport retains moves and rejects stale or invalid suffixes",async()=>{
+  const f=fixture(),base=snapshot({version:5,moves:["e2e4","e7e5"]});
+  f.showGame(base,0);
+  f.sockets[0].close();assert.deepEqual([...f.timeouts.values()],[750]);
+  f.advance(1100);f.reply({...base});await f.get("reconnect").click();
+  assert.equal(f.sockets.length,2);
+  assert.equal(f.board().history().join(" "),"e4 e5");
+  f.reply(snapshot({version:4}));await f.run("read",{id:base.id});
+  assert.equal(f.board().history().join(" "),"e4 e5");
+  f.reply({...base,version:6,moves:[...base.moves,"g1f3","a1a6"]});
+  await f.run("read",{id:base.id});
+  assert.equal(f.board().history().join(" "),"e4 e5");
+  f.reply({...base,version:7,moves:["d2d4","d7d5"]});
+  await f.run("read",{id:base.id});
+  assert.equal(f.board().history().join(" "),"d4 d5");
+});
+test("failed move clears preview and resyncs without repeating the move",async()=>{
+  const f=fixture();f.showGame(snapshot(),0);
+  f.reply(new Error("Failed to fetch"));
+  f.tap("e2");f.tap("e4");
+  assert.equal(f.preview().get("e4").type,"p");
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(f.preview(),null);assert.equal(f.board().get("e2").type,"p");
+  assert.deepEqual([...f.timeouts.values()],[200]);
+  f.reply(snapshot({version:2,moves:["e2e4"]}));
+  await f.run("read",{id:f.current().id});
+  assert.deepEqual(f.requests.map(r=>r[0]),["move","read"]);
+  assert.equal(f.board().history().join(" "),"e4");
+});
+test("online board restores castling, en passant and repetition history from move lists",()=>{
+  const f=fixture();
+  const castle=["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","e1g1"];
+  f.showGame(snapshot({moves:castle}),0);
+  assert.equal(f.board().get("g1").type,"k");
+  assert.equal(f.board().get("f1").type,"r");
+  f.showGame(snapshot({id:"capture",moves:["e2e4","a7a6","e4e5","d7d5","e5d6"]}),0);
+  assert.equal(f.board().get("d6").color,"w");assert.ok(!f.board().get("d5"));
+  const loop=["g1f3","g8f6","f3g1","f6g8"];
+  f.showGame(snapshot({id:"repeat",moves:[...loop,...loop],result:"1/2-1/2",reason:"Threefold repetition"}),0);
+  assert.ok(f.board().isThreefoldRepetition());
+});
+test("promotion requires a selected piece and sends one move including the requested suffix",async()=>{
+  const f=fixture(),moves=["a2a4","h7h5","a4a5","h5h4","a5a6","h4h3","a6b7","h3g2"];
+  f.showGame(snapshot({moves}),0);
+  f.tap("b7");f.tap("a8");
+  const options=f.get("upgrade").children;
+  assert.equal(options.length,4);assert.equal(f.requests.length,0);
+  f.reply(snapshot({version:2,moves:[...moves,"b7a8n"]}));
+  options.find(n=>n.textContent==="knight").click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(f.requests[0][1].move,"b7a8n");
+  assert.equal(f.requests.length,1);
+  assert.equal(f.board().get("a8").type,"n");
+});
+test("a late background read cannot roll back a newer confirmed blitz move",async()=>{
+  const f=fixture();f.showGame(snapshot(),0);
+  let resolveRead;
+  f.reply(new Promise(resolve=>resolveRead=resolve));
+  const read=f.run("read",{id:f.current().id});
+  f.reply(snapshot({version:2,moves:["e2e4"]}));
+  f.tap("e2");f.tap("e4");
+  await new Promise(resolve=>setImmediate(resolve));
+  resolveRead(snapshot());
+  await read;
+  assert.equal(f.current().version,2);
+  assert.equal(f.board().history().join(" "),"e4");
+});
+test("successful same-version reconnect clears stale interruption notice",async()=>{
+  const f=fixture();f.showGame(snapshot(),0);
+  f.reply(new Error("Failed to fetch"));await f.get("reconnect").click();
+  assert.match(f.get("netState").textContent,/interrupted/i);
+  f.reply(snapshot());await f.get("reconnect").click();
+  assert.doesNotMatch(f.get("netState").textContent,/interrupted/i);
+});
+test("switching directly from a checkmate to a resignation removes the previous crown",()=>{
+  const f=fixture();
+  f.showGame(snapshot({moves:mateLine,result:"0-1",reason:"Checkmate"}),0);
+  assert.ok(f.get("liveBoard").querySelector(".mateCrown"));
+  f.showGame(snapshot({id:"later",moves:["e2e4"],result:"1-0",reason:"Resignation"}),0);
+  assert.equal(f.get("liveBoard").querySelectorAll(".mateCrown").length,0);
+});

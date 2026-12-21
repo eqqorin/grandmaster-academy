@@ -1,4 +1,4 @@
-import {rpc} from "./gallery.js?v=97";
+import {rpc} from "./gallery.js?v=98";
 
 // Only a mutually accepted live game may exchange connection descriptions.
 // Audio goes directly to the opponent. Microphone access always needs a separate tap.

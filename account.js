@@ -305,16 +305,7 @@ async function connected(value) {
     return;
   }
   if (session?.user?.id !== value.user.id) return;
-  const owner = localStorage.getItem("gm-sync-owner");
-  if (remote && (!owner || owner === value.user.id) && pristine(validate(snapshot()))) {
-    const cloud = validate(remote.payload);
-    // A prior login can leave an ownership marker on an unused profile.
-    // Require durable training data before restoring again to avoid reload loops.
-    if (!owner || (!pristine(cloud) && Object.keys(cloud["gm-study"]?.wins || {}).length > 0)) {
-      restore(cloud, value.user.id, true);
-      return;
-    }
-  }
+  if (prepareProfile98(value.user.id)) return;
   await startAcademy();
   await enableAutoSync();
   await autoSave();
@@ -437,6 +428,28 @@ async function enableAutoSync() {
   }
   syncOwner = owner;
   syncBase = remote ? syncJSON(local) : "";
+}
+// Coach and other deep links can write a session before the first sync.
+// Check ownership and the verified revision before those screens initialize.
+function prepareProfile98(id) {
+  if (remote === undefined || window.academyLocalProfile !== id || session?.user?.id !== id) return false;
+  const owner = localStorage.getItem("gm-sync-owner");
+  if (owner && owner !== id) return false;
+  const local = validate(snapshot());
+  if (!remote) {
+    if (!owner && pristine(local)) localStorage.setItem("gm-sync-owner",id);
+    return false;
+  }
+  const cloud = validate(remote.payload);
+  const study = cloud["gm-study"];
+  const durable = Object.keys(study?.wins || {}).length || Object.keys(study?.puzzle97 || {}).length ||
+    cloud.training85?.dna97;
+  if (pristine(local) && (!owner || durable)) {
+    restore(cloud,id,true);
+    return true;
+  }
+  if (owner === id && comparable(local) === comparable(cloud)) remember(id, remote);
+  return false;
 }
 async function autoSave() {
   if (window.inMatch || syncing || !navigator.onLine || !session || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
