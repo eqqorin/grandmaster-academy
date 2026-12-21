@@ -307,7 +307,7 @@ function mount(root) {
     if (firstWin) window.reward?.("double97-"+pair.id);
   }
   buttons.forEach((button,i)=>button.onclick=()=>answer(i));
-  find("Lab").onclick=()=>window.page("lab");
+  find("Lab").onclick=()=>window.openPuzzleLab97();
   find("Next").onclick=()=>{
     clearTimeout(replayTimer);
     if (queue.length) open(queue.shift(),true);

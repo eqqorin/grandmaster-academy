@@ -206,7 +206,7 @@
     for (let [label, done, target] of items) {
       let b = node("button", (done ? "✓ " : "") + label);
       b.style.cssText = "display:block;width:100%;text-align:left;margin:8px 0";
-      b.onclick = () => page(target);
+      b.onclick = () => openDestination97(target);
       E("coachMission").append(b);
     }
     E("coachNotice").textContent =
