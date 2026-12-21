@@ -1,5 +1,5 @@
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
-import {guide84,startPlan84} from "./academy.js?v=97";
+import {guide84,startPlan84} from "./academy.js?v=98";
 import {puzzles} from "./library-data.js?v=76";
 import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=94";
 
@@ -13,6 +13,7 @@ for(const [name,initial] of Object.entries(prefs)){
   c[field]=get(name,initial);
   c.onchange=()=>{
     save(name,c[field]);apply();
+    if(name!=="eco" && name!=="blind")window.dispatchEvent(new Event("save85"));
     if(name==="goal"||name==="layout")home();
     el("prefsStatus84").textContent="Saved for this account on this device.";
   };
@@ -278,12 +279,12 @@ window.addEventListener("visit",({detail})=>{
   leave();
   if(detail==="coach")workout();
   if(detail==="rush" && !el("rushStart").onclick){
-    import("./rush.js?v=97").then(()=>{
+    import("./rush.js?v=98").then(()=>{
       el("rushStart").disabled=false;
     }).catch(()=>{el("rushStatus").textContent="Puzzle Rush unavailable. Reconnect and reopen this page.";});
   }
   if(detail==="home")home();
-  if(detail==="journal84")import("./journal84.js?v=97").then(m=>m.show()).catch(()=>{
+  if(detail==="journal84")import("./journal84.js?v=98").then(m=>m.show()).catch(()=>{
     el("journalStatus84").textContent="Game history unavailable. Reconnect and try again.";
   });
 });

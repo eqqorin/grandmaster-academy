@@ -1,4 +1,4 @@
-import {flag} from "./gallery.js?v=97";
+import {flag} from "./gallery.js?v=98";
 import {formatClock} from "./clocks.js?v=94";
 
 const local = new Intl.DateTimeFormat(undefined,{

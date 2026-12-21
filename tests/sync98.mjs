@@ -51,7 +51,7 @@ function tab(shared=new Map(),profile=null,initial=null){
   };
   runInNewContext(storageSource,env);
   const logic=runInNewContext(codec+sync+
-    "\n;({snapshot,validate,restore,pristine,comparable,enableAutoSync,autoSave})",env);
+    "\n;({snapshot,validate,restore,pristine,comparable,enableAutoSync,autoSave,prepareProfile98})",env);
   const read=k=>JSON.parse(localStorage.getItem(k));
   const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
   return {logic,read,write,env,info,calls};
@@ -206,6 +206,43 @@ test("Previously loaded expansion packs honor synced wins without losing local s
   assert.equal(local.choose({target:1000}),undefined);
   assert.equal(local.choose({target:1000,theme}),undefined);
   assert.equal(local.report().mastered,1);
+});
+
+test("Direct coach visits can save their first session without overwriting a conflict",async()=>{
+  const shared=new Map(), t=tab(shared,alpha);
+  assert.equal(t.logic.prepareProfile98(alpha),false);
+  const sessionKey="gm84:"+alpha+":session";
+  t.write(sessionKey,{ids:["unit1"],done:[]});
+  await t.logic.enableAutoSync();await t.logic.autoSave();
+  assert.equal(t.calls.length,1);
+  const clean=tab(shared,alpha,plain(t.env.remote));
+  assert.equal(clean.logic.prepareProfile98(alpha),false);
+  clean.write(sessionKey,{ids:["unit1"],done:["unit1"]});
+  await clean.logic.enableAutoSync();await clean.logic.autoSave();
+  assert.equal(clean.calls.length,1);
+  const existing=tab(new Map(),alpha);
+  existing.write("gm-study",{...baseStudy(),wins:{unit1:date}});
+  existing.logic.prepareProfile98(alpha);
+  await existing.logic.enableAutoSync();await existing.logic.autoSave();
+  assert.equal(existing.calls.length,0);
+  assert.match(existing.info.cloudInfo.textContent,/confirmation/i);
+});
+
+test("Pack-only and DNA-only records restore on an otherwise unused returning profile exactly once",()=>{
+  for(const payload of [
+    {"gm-study":{...baseStudy(),puzzle97:{"s-first":{wins:"1"}}}},
+    {training85:{dna97:{goal:1500,passed:[]}}}
+  ]){
+    const shared=new Map(), remote={revision:2,payload:{...plain(tab().logic.snapshot()),...payload}};
+    const t=tab(shared,alpha,remote);
+    t.env.localStorage.setItem("gm-sync-owner",alpha);
+    assert.equal(t.logic.prepareProfile98(alpha),true);
+    assert.equal(t.env.reloads,1);
+    const fresh=tab(shared,alpha,remote);
+    assert.equal(fresh.logic.prepareProfile98(alpha),false);
+    assert.equal(fresh.env.reloads,0);
+    assert.equal(fresh.logic.comparable(fresh.logic.snapshot()),fresh.logic.comparable(remote.payload));
+  }
 });
 
 test("Revision checks preserve newer remote progress and skip autosaves in a live game",async()=>{

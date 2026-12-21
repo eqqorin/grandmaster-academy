@@ -1,5 +1,5 @@
 import { puzzles } from "./library-data.js?v=76";
-import { PuzzleFlow } from "./puzzle-flow97.js?v=97";
+import { PuzzleFlow } from "./puzzle-flow97.js?v=98";
 import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";

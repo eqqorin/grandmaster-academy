@@ -23,6 +23,9 @@ module.exports=async function member98(browser,baseURL,width){
   const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
+  const challengeActions=[];
+  let challenge={id:"rook1",fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",rating:800,difficulty:790,
+    ticket:"first",seq:0,path:[],ordinal:1,done:false,attempts:0,streak:0,solved:0};
   const headers={"access-control-allow-origin":origin,"access-control-allow-methods":"GET,POST,PUT,OPTIONS",
     "access-control-allow-headers":"authorization,apikey,content-type","content-type":"application/json",
     "cache-control":"no-store"};
@@ -72,7 +75,23 @@ module.exports=async function member98(browser,baseURL,width){
         case "academy_flags":return send({[handle]:"US"});
         case "academy_room96":return send({items:[],slot:1});
         case "academy_region":return send({code:"US"});
-        case "academy_challenge":return send({fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",path:[],ordinal:1});
+        case "academy_challenge":{
+          assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+          if(body.action)challengeActions.push(body.action);
+          if(body.action==="move"){
+            assert.equal(body.run_id,challenge.ticket);
+            assert.equal(body.revision,challenge.seq);
+            challenge=body.move_uci==="e8e1" ?
+              {...challenge,verdict:"solved",done:true,seq:challenge.seq+1,path:["e8e1"],solved:1,streak:1} :
+              {...challenge,verdict:"miss",seq:challenge.seq+1,attempts:1};
+          }else if(body.action==="next"){
+            assert.equal(challenge.done,true);
+            assert.equal(body.revision,challenge.seq);
+            challenge={...challenge,id:"rook2",fen:"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+              ordinal:2,seq:0,done:false,path:[],ticket:"second",verdict:""};
+          }
+          return send(challenge);
+        }
         case "academy_game_log":{
           const mode=body.mode;
           modes.push(mode);
@@ -171,6 +190,8 @@ module.exports=async function member98(browser,baseURL,width){
     await sync();
     await el("#layout84").selectOption("Advanced");
     await el("#goal84").selectOption("3");
+    await page.waitForResponse(res=>res.url().endsWith("/rpc/save_academy_v81")&&res.status()===200&&
+      res.request().postDataJSON()?.snapshot?.training85?.goal==="3",{timeout:7000});
     await fits("Member settings");
     await go("?go=progress");
     await mounted("progress");
@@ -193,6 +214,23 @@ module.exports=async function member98(browser,baseURL,width){
     await mounted("settings");
     assert.equal(await el("#layout84").inputValue(),"Advanced");
     assert.equal(await el("#goal84").inputValue(),"3");
+
+    phase="signed-in daily challenge";
+    await go("puzzle/");
+    const square=s=>el('#board [data-square="'+s+'"]');
+    await visible("#board [data-square=e8]");
+    await square("e8").click();await square("e7").click();
+    await el("#feedback").filter({hasText:/Try another move/}).waitFor();
+    assert.equal(await el("[data-previous97]").isVisible(),false);
+    await square("e8").click();await square("e1").click();
+    await el("h1").filter({hasText:"Challenge 2"}).waitFor();
+    assert.deepEqual(challengeActions,["open","move","move","next"]);
+    await el("[data-previous97] button").click();
+    await visible("#pa97board");
+    assert.match(await el("#pa97moves").innerText(),/Re1#/);
+    await el("#pa97close").click();
+    assert.match(await el("#side").innerText(),/White to move/);
+    await fits("Member daily");
 
     phase="profile save and logout";
     await go("?account=1");
