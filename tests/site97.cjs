@@ -169,7 +169,17 @@ async function main(){
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const browser=await chromium.launch({channel:"chrome",headless:true});
   try{
-    for(const width of [1280,390])await check(browser,width,"http://127.0.0.1:"+server.address().port+"/");
+    const baseURL="http://127.0.0.1:"+server.address().port+"/";
+    const suites={core:check,play:require("./play98.cjs"),member:require("./member98.cjs"),navigation:require("./navigation98.cjs")};
+    const failures=[];
+    for(const [name,run] of Object.entries(suites)){
+      if(process.argv[2] && name!==process.argv[2])continue;
+      for(const width of [1280,390]){
+        try{await run(browser,baseURL,width)}
+        catch(e){console.error("Failed suite",name,width,e);failures.push(name+" at "+width)}
+      }
+    }
+    if(failures.length)throw Error("Failed tests in "+failures.join(", "));
   }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

@@ -1,0 +1,227 @@
+// Called by the local CI server in site97.cjs. No browser profile, session,
+// progress or service is shared with a real Academy player.
+const assert=require("node:assert/strict");
+
+module.exports=async function member98(browser,baseURL,width){
+  const origin=new URL(baseURL).origin;
+  assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin),"Member test requires the local static server");
+  const mobile=width<721, firstVisit=!mobile;
+  const context=await browser.newContext({
+    viewport:{width,height:mobile?844:900},locale:"en-US",reducedMotion:"reduce",serviceWorkers:"block"
+  });
+  const user={id:"11111111-2222-4333-8444-555555555555",email:"fixture@example.invalid"};
+  const handle="TestKnight", profile={name:handle,mine:true,font:"classic",bio:"",badge:"",clean:0,revision:1};
+  const session={access_token:"local-test-member",refresh_token:"local-test-refresh",user,
+    expires_at:Math.floor(Date.now()/1000)+3600};
+  const mate=["e2e4","e7e5","d1h5","b8c6","f1c4","g8f6","h5f7"];
+  const rated={id:"00000000-0000-4000-8000-000000000001",rated:true,side:"b",opponent:"RookCheck",
+    seconds:600,inc:0,pool:"Rapid",stamp:"2026-10-05T15:00:00Z",moves:mate,result:"1-0",reason:"Checkmate"};
+  const casual={...rated,id:"00000000-0000-4000-8000-000000000002",opponent:"CasualFriend",side:"w",
+    kind:"friend",rated:false,moves:["d2d4","d7d5"],result:"1/2-1/2",reason:"Agreement",stamp:"2026-10-04T15:00:00Z"};
+  const games=[rated,casual,{...casual,id:"cancel",reason:"Aborted",opponent:"AbortedGame"},
+    {...casual,id:"bot",kind:"bot",opponent:"PracticeOpponent"}];
+  const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
+  let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
+  const errors=[],calls=[],modes=[];
+  const headers={"access-control-allow-origin":origin,"access-control-allow-methods":"GET,POST,PUT,OPTIONS",
+    "access-control-allow-headers":"authorization,apikey,content-type","content-type":"application/json",
+    "cache-control":"no-store"};
+  await context.routeWebSocket("**/*",socket=>socket.close());
+  await context.route("**/*",async route=>{
+    const req=route.request(),url=new URL(req.url());
+    if(url.origin===origin)return route.continue();
+    if(url.protocol!=="https:"||!url.hostname.endsWith(".supabase.co"))return route.abort();
+    if(req.method()==="OPTIONS")return route.fulfill({status:204,headers});
+    const body=req.postDataJSON()||{},endpoint=url.pathname.split("/").at(-1);
+    const send=(data,status=200)=>route.fulfill({status,headers,body:JSON.stringify(data)});
+    calls.push(endpoint+(body.op?"."+body.op:""));
+    try{
+      if(endpoint==="settings")return send({external:{}});
+      if(endpoint==="token"){
+        assert.equal(url.searchParams.get("grant_type"),"password");
+        assert.equal(body.email,user.email);
+        return send(session);
+      }
+      if(["user","logout","academy_membership","academy_first_profile","academy_progress",
+          "save_academy_v81","academy_game_log","academy_card","academy-public"].includes(endpoint)){
+        assert.equal(req.headers().authorization,"Bearer "+session.access_token,"Missing local member session on "+endpoint);
+      }
+      switch(endpoint){
+        case "user":return send(user);
+        case "logout":logouts++;return send({});
+        case "academy_membership":return send({verified:true,handle:member});
+        case "academy_first_profile":
+          assert.equal(member,null);
+          assert.deepEqual(body,{player_name:handle,starting_rating:800});
+          member=handle;
+          return send(true);
+        case "academy_progress":return send(progress?[progress]:[]);
+        case "save_academy_v81":{
+          assert.equal(body.expected,progress?.revision||0,"Wrong cloud revision");
+          assert.ok(body.snapshot["gm-study"]?.wins,"Study records missing from sync");
+          assert.doesNotMatch(JSON.stringify(body.snapshot),/local-test-member|local-test-refresh|gm-auth-tab-v1/);
+          progress={payload:body.snapshot,revision:body.expected+1,modified:new Date().toISOString()};
+          return send(progress.revision);
+        }
+        case "academy_card":
+          if(body.action==="save"){
+            assert.equal(body.expected,profile.revision);
+            profile.bio=body.about;profile.font=body.face;profile.revision++;
+          }
+          return send(profile);
+        case "academy_flags":return send({[handle]:"US"});
+        case "academy_room96":return send({items:[],slot:1});
+        case "academy_region":return send({code:"US"});
+        case "academy_challenge":return send({fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",path:[],ordinal:1});
+        case "academy_game_log":{
+          const mode=body.mode;
+          modes.push(mode);
+          assert.ok(["","casual","rated"].includes(mode));
+          return send({games:games.filter(g=>(!mode||g.rated===(mode==="rated"))&&
+            g.opponent.toLowerCase().includes(body.opponent_name.toLowerCase())),more:false,trends:{}});
+        }
+        case "academy-public":
+          if(body.op==="lobby")return send({name:handle,rating:800,active:null,history,stats:{wins:0,draws:1,games:2},leaders:[]});
+          if(body.op==="read")return send({...rated,white:rated.opponent,black:handle});
+          if(body.op==="social")return send({me:handle,items:[],friends:[],requests:[],alerts:[]});
+          return send({items:[],queue:[],online:0,games:2,live:0});
+        default:return send({error:"No fixture for "+endpoint},403);
+      }
+    }catch(error){
+      errors.push("Mock "+endpoint+" failed: "+error.message);
+      return send({error:"Invalid test request"},400);
+    }
+  });
+
+  const page=await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on("pageerror",e=>errors.push(e.stack||e.message));
+  const el=s=>page.locator(s);
+  const visible=s=>el(s).first().waitFor({state:"visible"});
+  const go=async to=>page.goto(baseURL+to,{waitUntil:"domcontentloaded"});
+  const mounted=async id=>{
+    await visible("body.member94:not(.locked81) #"+id);
+    assert.equal(await page.evaluate(()=>window.academyLocalProfile),user.id);
+    assert.equal(await page.locator("head script[src*='dashboard.js']").count(),1,"Expected one member template mount");
+  };
+  const fits=async screen=>{
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+    assert.ok(overflow<=2,screen+" overflowed by "+overflow+"px at width "+width);
+  };
+  const sync=async()=>{
+    await page.waitForFunction(()=>/automatically saved|synced to cloud/i.test(document.querySelector("#cloudInfo").textContent));
+    assert.ok(progress?.revision>0,"Expected an acknowledged cloud revision");
+  };
+  try{
+    phase="guest history";
+    await go("?go=journal84");
+    await el("#journalStatus84").filter({hasText:/Sign in/i}).waitFor({state:"visible"});
+    assert.equal(modes.length,0,"Guests must not request private game logs");
+
+    phase="password sign-in";
+    await go("?account=1");
+    await el("#email").fill(user.email);
+    await el("#playerPassword").fill("only-a-local-fixture");
+    await el("#passwordLogin").click();
+    if(firstVisit){
+      phase="first profile";
+      await visible("#welcome81[open]");
+      await el("#name81").fill(handle);
+      await el('#profile81 input[value="800"]').check();
+      await el('#profile81 button[type="submit"]').click();
+    }
+    phase="member template and initial cloud sync";
+    await mounted("home");
+    await sync();
+    assert.equal(member,handle);
+    assert.ok(calls.includes("user")&&calls.includes("academy_membership"),"Session was not verified after sign-in");
+    await el("#user78").filter({hasText:handle}).waitFor({state:"visible"});
+    if(firstVisit)await el("#skip84").click();
+    await visible("#recent78 .history80");
+    assert.equal(await el("#recent78 .history80").count(),2);
+    assert.doesNotMatch(await el("#recent78").innerText(),/AbortedGame|PracticeOpponent/);
+    await fits("Member dashboard");
+
+    phase="match history and filters";
+    await el("#findGames84").click();
+    await visible("#matches84 .second97");
+    assert.equal(await el("#matches84 .journalRow88").count(),2);
+    assert.doesNotMatch(await el("#matches84").innerText(),/AbortedGame|PracticeOpponent/);
+    for(const [mode,opponent] of [["casual",casual.opponent],["rated",rated.opponent]]){
+      await el("#mode84").selectOption(mode);
+      await el("#matches84 .journalRow88").filter({hasText:opponent}).waitFor({state:"visible"});
+      assert.equal(modes.at(-1),mode,"Selection did not issue the matching search");
+      assert.equal(await el("#matches84 .journalRow88").count(),1);
+    }
+    await fits("Member history");
+    phase="member review";
+    await el("#matches84 button[data-score=L]").click();
+    await visible("#gameReview");
+    assert.equal(await el("#trainingSide").inputValue(),"b");
+    assert.match(await el("#reviewPGN").inputValue(),/Qxf7#/);
+    await page.waitForFunction(()=>document.querySelector("#reviewStatus").textContent.includes("Review complete"),null,{timeout:35000});
+    await el("#gameReview [data-go=journal84]").first().click();
+    await el("#matches84 .second97").first().click();
+    await visible("#second97 .sc-panel select");
+    await fits("Member Second Chance");
+
+    phase="member settings, progress and cloud persistence";
+    await go("?go=settings");
+    await mounted("settings");
+    await sync();
+    await el("#layout84").selectOption("Advanced");
+    await el("#goal84").selectOption("3");
+    await fits("Member settings");
+    await go("?go=progress");
+    await mounted("progress");
+    await sync();
+    const road=el('#path97 select[aria-label="Training goal in Elo"]');
+    const revision=progress.revision;
+    await Promise.all([
+      page.waitForResponse(res=>res.url().endsWith("/rpc/save_academy_v81")&&res.status()===200&&
+        res.request().postDataJSON()?.snapshot?.training85?.dna97?.goal===2000),
+      road.selectOption("2000")
+    ]);
+    await page.waitForFunction(()=>document.querySelector("#path97 h3")?.textContent.includes("2000"));
+    assert.ok(progress.revision>revision,"Missing new cloud revision after DNA goal change");
+    await page.waitForFunction(n=>document.querySelector("#revision").textContent.startsWith("Cloud revision "+n+" "),progress.revision);
+    const meta=progress.payload.training85;
+    assert.equal(meta?.layout,"Advanced");
+    assert.equal(meta?.goal,"3");
+    assert.equal(meta?.dna97?.goal,2000,"Training goal not present in the acknowledged save");
+    await go("?go=settings");
+    await mounted("settings");
+    assert.equal(await el("#layout84").inputValue(),"Advanced");
+    assert.equal(await el("#goal84").inputValue(),"3");
+
+    phase="profile save and logout";
+    await go("?account=1");
+    await mounted("account");
+    await sync();
+    await el("#custom82 > summary").click();
+    await visible("#bio82");
+    assert.equal(await el("#nickname82").innerText(),handle);
+    await el("#bio82").fill("Practice endgames");
+    await el("#save82").click();
+    await el("#notice82").filter({hasText:"Profile saved."}).waitFor({state:"visible"});
+    assert.equal(profile.bio,"Practice endgames");
+    await fits("Member profile");
+    await el("#logout").click();
+    await visible("#passwordLogin");
+    assert.equal(logouts,1);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("gm-auth-tab-v1")),null);
+    await go("?go=journal84");
+    await el("#journalStatus84").filter({hasText:/Sign in/i}).waitFor({state:"visible"});
+    assert.equal(await el("#matches84 .journalRow88").count(),0,"Signed-out history retained member results");
+    assert.deepEqual(errors,[]);
+    console.log("OK local member flow",width,firstVisit?"new profile":"returning member");
+  }catch(error){
+    const state=await page.evaluate(()=>({
+      body:document.body.className,cloud:document.querySelector("#cloudInfo")?.textContent,
+      visible:document.querySelector("main > section:not(.hidden)")?.id,
+      text:document.body.innerText.slice(0,540)
+    })).catch(()=>({}));
+    console.error("Member fixture failed",{phase,width,state,calls:calls.slice(-20),errors});
+    throw error;
+  }finally{await context.close()}
+};

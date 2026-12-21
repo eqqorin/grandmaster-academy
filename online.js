@@ -525,6 +525,7 @@ function showGame(next, latency) {
     changed = switched || game.version !== next.version;
   if (changed) {
     syncBoard(next);
+    if (switched) liveRoot.querySelector(".mateCrown")?.remove();
     lastHintRead = -Infinity;
   }
   preview = null;
@@ -542,6 +543,7 @@ function showGame(next, latency) {
   if (!changed && !hadPreview && live() && socket?.readyState === 1 &&
       !el("match").hidden && el("lobby").hidden) {
     chat(game);
+    status(online ? "Live · Server clock" : "Connected · Synchronizing");
     tick();
     return;
   }
