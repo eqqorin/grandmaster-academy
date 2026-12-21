@@ -9,7 +9,8 @@ The application and beta materials remain subject to their owners’ rights. Thi
 | ECO catalog | Lichess contributors, Chess openings, DOI 10.5281/zenodo.19608774. [Snapshot](https://github.com/lichess-org/chess-openings/tree/48a8c0e733facfdc9a3723fe882e51ec28014074) a.tsv through e.tsv. CC0 1.0, assets/CC0.txt. |
 | Royal challenge artwork | Original AI-generated facing knights from the selected Royal Academy preview. The decorative top panel is packaged as assets/royal-knights89.webp. |
 | Academy Display | Renamed Latin subsets of Lora Bold and Bold Italic. Copyright 2011 The Lora Project Authors. Distributed under SIL OFL 1.1 including the derivatives, see [font license](assets/academy-display-OFL.txt). |
-| Challenge icons | Inline SVG shapes from Lucide 0.468.0. See [ISC and MIT notices](assets/lucide-LICENSE.txt). |
+| Public landing page typography | Manrope, distributed as Academy Sans. See the [SIL Open Font License 1.1](assets/academy-sans-OFL.txt). |
+| Challenge and landing page icons | Inline SVG shapes from Lucide 0.468.0. See [ISC and MIT notices](assets/lucide-LICENSE.txt). |
 | Guess the Elo | [Lichess open database](https://database.lichess.org/), standard rated games from January 2025. CC0 1.0, assets/CC0.txt. The private game bank holds 1,000 selected lines with clock, result and pregame ratings. See [sampling and rebuild notes](V88.md). |
 | Puzzle positions | [Lichess open database](https://database.lichess.org/#puzzles), CC0 1.0. assets/problems.json is a local derivative of the first 3,000,001 compressed bytes of lichess_db_puzzle.csv.zst. Each entry holds the puzzle ID, position after the setup move, remaining UCI moves, rating and one selected theme. Source IDs are inspectable at https://lichess.org/training/ followed by the ID. The sample favors high popularity and established ratings and is not a representative statistical sample. |
 | Country flags | [country-flag-icons 1.6.20](https://www.npmjs.com/package/country-flag-icons/v/1.6.20), © 2020 @catamphetamine. [MIT notice](./assets/flags-LICENSE.txt). The shipped SVG sprite bundles 249 3×2 flags with tools/flags.mjs. |
@@ -33,3 +34,5 @@ Original filename → destination basename
 - C0AF1C67-0982-4F1C-B3EC-B89B3FEC8441.png kingdom
 - CD8092FD-4443-4782-9DD7-36636932A570.png palace
 - E8C2515E-9FCD-4FAC-8288-CAD75729FC23.png guardian
+
+The separate guest Guess the Elo practice bank (assets/practice90.json) contains 366 anonymous games from the [February 2025 Lichess standard database](https://database.lichess.org/), released under CC0. The practice bank includes ratings and moves only with clock, result and speed category. It excludes names, game identifiers and comments.

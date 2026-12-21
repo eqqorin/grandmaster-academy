@@ -1,3 +1,4 @@
+import {guestDaily,loadPractice,savePractice} from "./guest90.js";
 import {Chess} from "../assets/chess.mjs";
 import {project,publishable} from "../config.js?v=warm1";
 
@@ -8,6 +9,16 @@ const url=new URL("./",location.href);
 const game=new Chess();
 let side,color,from="",last=null,done=false,busy=false;
 let current,practice,assignment;
+const local=window.academyLocalProfile==="guest";
+let pool;
+async function guestPuzzle(next){
+  pool??=await (await fetch("../assets/problems.json")).json();
+  const daily=guestDaily(next);
+  const row=pool.find(r=>r[0]===daily.id);
+  practice=row[2];
+  render(loadPractice(row,daily.ordinal));
+  el("message").textContent="";
+}
 const notation=()=>game.history().join("  ");
 function feedback(text,state=""){
   el("feedback").textContent=text;
@@ -106,7 +117,7 @@ function render(s){
   el("today").hidden=!requested||done;
   el("next").textContent=requested?"Daily puzzle":"Next puzzle";
   el("edition").textContent="Puzzle rating "+s.difficulty;
-  document.querySelector("h1").textContent=practice?"Practice":s.ordinal===1?"Daily puzzle":"Challenge "+s.ordinal;
+  document.querySelector("h1").textContent=local&&!requested&&s.ordinal===1?"Daily puzzle":practice?"Practice":s.ordinal===1?"Daily puzzle":"Challenge "+s.ordinal;
   el("side").hidden=false;
   el("side").textContent=done?"Complete":color+" to move";
   el("side").classList.toggle("black",side==="b");
@@ -116,6 +127,13 @@ function render(s){
   el("streak").textContent=practice?"Practice only":s.streak?s.streak+"-day streak · "+s.solved+" solved":"Solve without help to start a streak";
   el("reset").textContent=practice||s.assisted?"No rating or streak credit in practice.":
     "Your challenge rating starts at your chess Elo. Hints and solutions switch this puzzle to practice. New daily at 00:00 UTC.";
+  if(local){
+    const result=savePractice(s);
+    if(result){
+      el("streak").textContent="Guest practice · "+result.total+" solved";
+      el("reset").textContent=result.temporary?"Storage unavailable. Progress lasts for this visit.":"Saved in this browser only. Guest solves stay off the leaderboard.";
+    }
+  }
   if(s.verdict==="solution"||done&&s.assisted&&!practice&&s.verdict!=="solved")feedback("Solution · "+notation(),"win");
   else if(done)feedback((game.isCheckmate()?"Checkmate!":"Solved!")+" · "+notation()+
     (practice||s.assisted?" · Practice":s.attempts?" · "+(s.attempts+1)+" attempts":" · First try"),"win");
@@ -148,6 +166,9 @@ async function action(kind,uci){
   el("message").textContent="";
   try{
     if(practice && kind!=="next")return render(practiceAction(kind,uci));
+    if(local){
+      return await guestPuzzle(kind==="next");
+    }
     const token=JSON.parse(sessionStorage.getItem("gm-auth-tab-v1")||"null")?.access_token;
     const res=await fetch(project+"/rest/v1/rpc/academy_challenge",{
       method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
@@ -223,7 +244,7 @@ async function start(){
       if(row){
         const [id,fen,line,difficulty]=row;
         practice=line;
-        render({id,fen,difficulty,path:[],done:false,assisted:true});
+        render(local?loadPractice(row,0):{id,fen,difficulty,path:[],done:false,assisted:true});
         return;
       }
       el("invalid").hidden=false;

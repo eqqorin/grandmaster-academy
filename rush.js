@@ -1,6 +1,6 @@
 import { puzzles } from "./library-data.js?v=76";
-import { rpc, flag } from "./gallery.js?v=87";
-import { access } from "./account.js?v=87";
+import { rpc, flag } from "./gallery.js?v=90";
+import { access } from "./account.js?v=90";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
 let pool = [],
@@ -220,7 +220,7 @@ function controls() {
   for(const field of setup.querySelectorAll("fieldset"))field.disabled=active||busy;
   el("rush").classList.toggle("running88",active);
   start.textContent = active ? "End run" : "Start run";
-  resume.hidden = active || busy || kind.value !== "ranked";
+  resume.hidden = active || busy || kind.value !== "ranked" || window.academyLocalProfile==="guest";
 }
 function reset() {
   epoch++;
@@ -357,6 +357,7 @@ async function server(action, uci = null) {
 start.onclick = async () => {
   if (busy) return;
   if (active) return ranked ? server("finish") : finish("Run ended");
+  if (kind.value === "ranked" && window.academyLocalProfile==="guest")return window.openAccess90(false,"rush");
   if (kind.value === "ranked") return server("start");
   const ticket = epoch;
   busy = true;

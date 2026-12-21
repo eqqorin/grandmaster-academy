@@ -1,4 +1,4 @@
-import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=84";
+import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=90";
 import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
@@ -572,7 +572,21 @@ if (
     event.preventDefault();
     (login.hidden ? signup : login).click();
   };
+  const popup=window.academyLocalProfile==="guest" && (el("landing86")||document.body.classList.contains("guestStudy90")) ? el("access90") : null;
+  let pendingPage="";
+  function clearSecret(){
+    const field=el("playerPassword");
+    if(field.type==="text")el("credentials").querySelector(".eyeToggle").click();
+    field.value=el("code").value="";
+    el("credentials").querySelector("details").open=false;
+    el("cloudInfo").textContent="";
+  }
   function showAuthForm(joining) {
+    if(popup){
+      const title=el("authTitle90");
+      title.dataset.t=joining?"register":"login";
+      title.textContent=window.publicLocale90.t(title.dataset.t);
+    }
     const password = el("playerPassword"), switcher = el("switchAuth");
     el("authPrompt").textContent = joining
       ? "Create your free account to play and train."
@@ -589,18 +603,63 @@ if (
     el("registration81").textContent = "Use at least 12 characters and confirm your email.";
     switcher.hidden = !registrationEnabled;
     switcher.textContent = joining ? "Already a member? Sign in" : "New here? Create a free account";
-    switcher.onclick = () => location.assign(joining ? "?account=1" : "?join=1");
-    el("back86").hidden = false;
+    switcher.onclick = () => {
+      if(!popup)return location.assign(joining ? "?account=1" : "?join=1");
+      clearSecret();
+      showAuthForm(!joining);
+      popup.scrollTop=0;
+    };
+    el("back86").hidden = !!popup;
     el("back86").onclick = () => location.assign(location.pathname);
+  }
+  if(popup){
+    const panel=el("account").querySelector(".panel");
+    const original=panel.parentNode;
+    const close=el("dismissAccount90");
+    const busy=()=>login.disabled||signup.disabled;
+    window.openAccess90=(joining=false,returnPage="")=>{
+      if(popup.open)return;
+      pendingPage=returnPage;
+      clearSecret();
+      popup.append(panel);
+      showAuthForm(joining && registrationEnabled);
+      popup.showModal();
+      popup.scrollTop=0;
+    };
+    document.querySelectorAll("#landing86 [data-auth]").forEach(b=>{
+      b.onclick=()=>window.openAccess90(b.dataset.auth==="join");
+    });
+    close.onclick=()=>{if(!busy())popup.close();};
+    popup.oncancel=e=>{if(busy())e.preventDefault();};
+    popup.onclick=e=>{
+      if(e.target!==popup||busy())return;
+      const r=popup.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close();
+    };
+    popup.onclose=()=>{
+      clearSecret();
+      el("email").value="";
+      original.prepend(panel);
+      if(pendingPage)loginRoute();
+      pendingPage="";
+      if(location.search==="?join=1")history.replaceState(null,"",location.pathname);
+    };
   }
   const callback = location.origin + location.pathname;
   const key = "academy.oauth." + location.pathname;
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
+  // A verification link opened in the current tab can be a fragment-only
+  // navigation. Re-enter the existing callback handler to strip the token.
+  window.addEventListener("hashchange",()=>{
+    const f=new URLSearchParams(location.hash.slice(1));
+    if(f.has("access_token")||f.has("error"))location.reload();
+  });
   const code = query.get("code");
   if (window.academyLocalProfile === "guest" &&
       (/^\?(account|join)=1$/.test(location.search) || fragment.has("access_token"))) {
-    showAuthForm(registrationEnabled && query.has("join") && !location.hash);
+    if(popup)window.openAccess90(query.has("join"));
+    else showAuthForm(registrationEnabled && query.has("join") && !location.hash);
   }
   el("retryLogin81").onclick=()=>location.reload();
   el("leave81").onclick=()=>el("logout").click();
@@ -668,7 +727,7 @@ if (
       el(provider).hidden = false;
       action(provider, async () => {
         if (session) throw Error("Please sign out first.");
-        loginRoute(true);
+        loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
         const verifier = encode(crypto.getRandomValues(new Uint8Array(48)));
         const digest = await crypto.subtle.digest(
           "SHA-256",
@@ -688,13 +747,21 @@ if (
       });
     }
   }
+  if(popup && document.body.classList.contains("guestStudy90")){
+    startAcademy().catch(()=>{
+      el("account").classList.remove("hidden");
+      document.body.classList.remove("guestStudy90");
+      info("Could not load practice. Reconnect and reload the page.");
+      el("retry81").hidden=false;
+    });
+  }
   const loadProviders = () => providers().catch(() => {});
   loadProviders();
   window.addEventListener("visit", ({ detail }) => {
     if (detail === "account" && !session) loadProviders();
   });
   action("sendCode", async () => {
-    loginRoute(true);
+    loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
     await api("/auth/v1/otp", {
       email: el("email").value.trim(),
       create_user: false,
@@ -728,7 +795,7 @@ if (
         throw Error(
           "Use your email and a password of at least 12 characters for signup.",
         );
-      loginRoute(true);
+      loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
       const data = await api(
         register
           ? "/auth/v1/signup?redirect_to=" + encodeURIComponent(callback)
@@ -740,7 +807,8 @@ if (
       if (!register) throw Error("Sign-in failed. Please try again.");
       // loginRoute(true) preserved any invitation before the request. Replace
       // the registration entry without putting credentials in the URL or storage.
-      history.replaceState(null, "", location.pathname + "?account=1");
+      if(!popup)history.replaceState(null, "", location.pathname + "?account=1");
+      else if(query.has("join"))history.replaceState(null,"",location.pathname);
       showAuthForm(false);
       el("email").value = email;
       info("Check your inbox and verify your email, then sign in below.");

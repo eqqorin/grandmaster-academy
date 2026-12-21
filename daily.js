@@ -2,8 +2,8 @@ import { puzzles } from "./library-data.js?v=76";
 import { addPosters } from "./posters.js?v=67";
 // Private practice and public voting are separate. Only a fixed public puzzle can be shared.
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=87";
-import { request } from "./online.js?v=88";
+import { signedIn } from "./account.js?v=90";
+import { request } from "./online.js?v=90";
 import { drills, complete, record } from "./training.js?v=85";
 import {
   today,
@@ -823,6 +823,10 @@ async function poll(result, submit = false) {
     position = card;
   root.hidden = false;
   root.replaceChildren();
+  if(!signedIn()){
+    add(root,"small","Your practice stays on this device. Sign in to vote on future puzzles.");
+    return;
+  }
   add(root, "small", "Checking the community vote…");
   const params = { date: dateKey(d), puzzle: position.id };
   const san = (uci) => new Chess(position.fen).move(uci).san;

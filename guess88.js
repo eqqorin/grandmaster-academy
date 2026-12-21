@@ -1,5 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
-import {renderBoard,rpc} from "./gallery.js?v=87";
+import {renderBoard,rpc} from "./gallery.js?v=90";
 
 const el=id=>document.getElementById(id+"88");
 const page=document.getElementById("guessElo");
@@ -156,6 +156,29 @@ function results(data){
   }
   el("shared").textContent="Come back tomorrow for a new game.";
 }
+// Separate CC0 practice bank. Scores stay local and never enter ranked records.
+let offlineBank;
+async function guestRound(guess){
+  const now=Date.now(),day=new Date(now).toISOString().slice(0,10),n=Math.floor(now/86400000);
+  if(guess&&guess.challenge_day!==day)return {error:"expired"};
+  offlineBank??=await (await fetch("./assets/practice90.json")).json();
+  const {w,b,kind,clock,result,line}=offlineBank[n%offlineBank.length];
+  let stats={played:0,best:null,streak:0};
+  const key="gm-profile-v81:guest:guess90";
+  try{stats=JSON.parse(localStorage.getItem(key))||stats;}catch{}
+  if(guess&&stats.day!==n){
+    const yourWhite=guess.white_guess,yourBlack=guess.black_guess;
+    if([yourWhite,yourBlack].some(x=>!Number.isInteger(x)||x<400||x>3000))throw Error();
+    const points=Math.max(0,1000-Math.round((Math.abs(yourWhite-w)+Math.abs(yourBlack-b))/2));
+    stats={day:n,played:stats.played+1,best:Math.max(stats.best||0,points),
+      streak:stats.day===n-1?stats.streak+1:1,answer:{white:w,black:b,yourWhite,yourBlack,points}};
+    try{localStorage.setItem(key,JSON.stringify(stats));}
+    catch{page.querySelector(".guestNote90").textContent="Storage unavailable. Your guest score lasts for this visit.";}
+  }
+  if(stats.day<n-1)stats.streak=0;
+  return {day,kind:kind+" · Practice",clock,result,line,stats,secondsLeft:(n+1)*86400-Date.now()/1000,
+    answer:stats.day===n?stats.answer:null};
+}
 async function request(guess){
   const ticket=++version,started=Date.now();
   pause();
@@ -169,7 +192,7 @@ async function request(guess){
   el("estimates").setAttribute("aria-busy","true");
   for(const {number,range} of fields)number.disabled=range.disabled=true;
   try{
-    const data=await rpc("academy_guess_elo",guess||{});
+    const data=window.academyLocalProfile==="guest"?await guestRound(guess):await rpc("academy_guess_elo",guess||{});
     if(ticket!==version)return;
     if(data.error==="expired")return request();
     if(data.error==="limit")throw Error("limit");
@@ -222,7 +245,8 @@ el("estimates").onsubmit=e=>{
 };
 el("share").onclick=async()=>{
   if(!current?.answer)return;
-  const text="I scored "+current.answer.points+"/1,000 on Guess the Elo · "+current.day+
+  const label=window.academyLocalProfile==="guest"?"Guest practice · ":"";
+  const text=label+"I scored "+current.answer.points+"/1,000 on Guess the Elo · "+current.day+
     " at Grandmaster Academy. Can you beat my score?";
   const url=new URL("?go=guessElo",location.href).href;
   try{

@@ -12,8 +12,8 @@ async function member(){
   const user=await r.json();
   return user?.verified&&user.handle;
 }
-if(await member().catch(()=>false)){
-  await import("./puzzle.js?v=82");
+if(window.academyLocalProfile==="guest"||await member().catch(()=>false)){
+  await import("./puzzle.js?v=90");
   document.body.hidden=false;
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
 }else location.replace(page);
