@@ -54,7 +54,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         assert.equal(setupOnly,"google");
         assert.equal(url.searchParams.get("provider"),"google");
         assert.equal(url.searchParams.get("redirect_to"),baseURL);
-        return route.fulfill({status:302,headers:{location:baseURL+"?code=fixture-code"}});
+        return route.fulfill({contentType:"text/html",body:
+          '<!doctype html><a href="'+baseURL+'?code=fixture-code">Return to Academy</a>'});
       }
       if(endpoint==="token"){
         if(setupOnly==="google"){
@@ -202,6 +203,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       phase="Google signup and callback";
       await go("?join=1");
       await el("#google").click();
+      await page.getByRole("link",{name:"Return to Academy"}).click();
     }else{
       if(setupOnly==="email"){
         phase="register and return from email verification";
