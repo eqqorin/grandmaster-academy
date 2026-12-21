@@ -5,31 +5,7 @@ const title = document.getElementById("authTitle90");
 const notice = dialog.querySelector(".betaNotice");
 const count = document.getElementById("betaCount");
 const info = document.getElementById("betaInfo");
-const next = document.getElementById("betaNext");
-const choice = document.getElementById("betaOptIn");
-const shortcut = "academy-beta-continue100";
 let timer, request;
-
-// Remember only a short-lived navigation preference in this tab. The player
-// submits the actual application separately after verifying a permanent account.
-function remember() {
-  if (!active()) return;
-  try {
-    if (choice.checked && !next.hidden && !notice.hidden) sessionStorage.setItem(shortcut,String(Date.now()));
-    else sessionStorage.removeItem(shortcut);
-  } catch {}
-}
-for (const id of ["registerPlayer","google"]) {
-  document.getElementById(id).addEventListener("click", remember, true);
-}
-window.addEventListener("academyReady", () => {
-  if (!window.academyLocalProfile || window.academyLocalProfile === "guest") return;
-  try {
-    const age = Date.now()-Number(sessionStorage.getItem(shortcut));
-    sessionStorage.removeItem(shortcut);
-    if (age >= 0 && age < 3600000 && !location.search && !location.hash) window.page("account");
-  } catch {}
-}, {once:true});
 
 function active() {
   return dialog.open && title.dataset.t === "register" && !document.hidden;
@@ -39,7 +15,6 @@ function stop() {
   request?.abort();
   request = null;
   notice.hidden = true;
-  if (!dialog.open || title.dataset.t !== "register") choice.checked = false;
 }
 async function refresh() {
   clearTimeout(timer);
@@ -58,7 +33,6 @@ async function refresh() {
     if (!["open","closed"].includes(state) || !Number.isInteger(capacity) ||
         !Number.isInteger(accepted) || accepted < 0 || remaining !== capacity-accepted || remaining < 1) {
       notice.hidden = true;
-      choice.checked = false;
       return;
     }
     const label = remaining + " / " + capacity;
@@ -67,8 +41,6 @@ async function refresh() {
     info.dataset.t = key;
     const message = window.publicLocale90.t(key);
     if (info.textContent !== message) info.textContent = message;
-    next.hidden = state !== "open";
-    if (next.hidden) choice.checked = false;
     notice.hidden = false;
   } catch {
     if (request === controller) notice.hidden = true;

@@ -2,10 +2,10 @@
 // progress or service is shared with a real Academy player.
 const assert=require("node:assert/strict");
 
-module.exports=async function member98(browser,baseURL,width){
+module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const origin=new URL(baseURL).origin;
   assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin),"Member test requires the local static server");
-  const mobile=width<721, firstVisit=!mobile;
+  const mobile=width<721, firstVisit=!!setupOnly||!mobile;
   const context=await browser.newContext({
     viewport:{width,height:mobile?844:900},locale:"en-US",reducedMotion:"reduce",serviceWorkers:"block"
   });
@@ -23,7 +23,7 @@ module.exports=async function member98(browser,baseURL,width){
   const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
-  let betaStatus=null, betaFull=false;
+  let betaStatus=null, betaFull=setupOnly==="full";
   const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};
   const challengeActions=[];
   let challenge={id:"rook1",fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",rating:800,difficulty:790,
@@ -72,7 +72,7 @@ module.exports=async function member98(browser,baseURL,width){
             betaFull=true;
           }
           const total=betaFull?{state:"full",accepted:10,remaining:0}:{state:"open",accepted:9,remaining:1};
-          if(op==="mine" || op==="apply")return send({...total,capacity:10,status:betaStatus,eligible:firstVisit&&!betaStatus});
+          if(op==="mine" || op==="apply")return send({...total,capacity:10,status:betaStatus,eligible:firstVisit&&!betaStatus&&!betaFull});
           assert.ok(!firstVisit && ["admin","accept"].includes(op));
           return send({...total,capacity:10,pending:betaFull?0:1,entries:[
             {...betaRequest,handle:"NewKnight",id:"local-application",status:betaFull?"accepted":"pending"}
@@ -174,11 +174,28 @@ module.exports=async function member98(browser,baseURL,width){
       await el('#profile81 input[value="800"]').check();
       await el('#profile81 button[type="submit"]').click();
     }
+    phase="automatic beta application after first verified profile";
+    if(firstVisit && !betaFull){
+      await visible("#betaApply100");
+      await mounted("account");
+      assert.equal(await el("#betaApply100").count(),1);
+      assert.ok(!calls.includes("academy_beta100.apply"),"Opening must not submit the form");
+      await fits("Automatic beta application");
+      await el("#betaApply100 [data-op=skip]").click();
+    }
     phase="member template and initial cloud sync";
     await mounted("home");
     await sync();
     assert.equal(member,handle);
     assert.ok(calls.includes("user")&&calls.includes("academy_membership"),"Session was not verified after sign-in");
+    if(setupOnly){
+      assert.ok(calls.includes("academy_beta100.mine"));
+      assert.ok(!calls.includes("academy_beta100.apply"));
+      assert.equal(await el("#betaApply100").count(),0);
+      assert.deepEqual(errors,[]);
+      console.log("BETA PROFILE PASS",width,setupOnly);
+      return;
+    }
     await el("#user78").filter({hasText:handle}).waitFor({state:"visible"});
     if(firstVisit)await el("#skip84").click();
     await visible("#recent78 .history80");
@@ -331,7 +348,7 @@ module.exports=async function member98(browser,baseURL,width){
       for(const field of ["device","level"])await el("#betaApply100 [name="+field+"]").selectOption(betaRequest[field]);
       await el("#betaApply100 textarea").fill(betaRequest.reason);
       page.once("dialog",d=>d.accept());
-      await el("#betaApply100 button").click();
+      await el("#betaApply100 button[type=submit]").click();
       await el("#betaMember100").filter({hasText:"Application received"}).waitFor({state:"visible"});
       assert.equal(await el("#betaApply100").count(),0);
       assert.ok(await el("#adminPanel").isHidden());
