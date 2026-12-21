@@ -1,0 +1,83 @@
+/* The home rail sits outside the dashboard's responsive grid. */
+body.member94 #home #showLobby96 {
+  display:flex;align-items:center;gap:10px;justify-content:start;width:100%;
+  background:var(--surface94)!important;border:1px solid var(--ui-line);border-radius:12px;
+  color:var(--ui-text)!important;padding:9px 14px;margin:0 0 14px;min-height:44px;font-size:15px;
+}
+#home #showLobby96 span {margin-left:auto;font-size:22px;color:var(--ui-accent);line-height:1}
+#home #showLobby96 svg,#lounge96 svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#home #showLobby96 svg,#lounge96 .heading96>svg {color:var(--ui-accent)}
+body.member94 #home #showLobby96[hidden],#lounge96[hidden],#lounge96 [hidden],#sheet96:not([open]),#voice96[hidden],#chatBox[hidden],#chatCompose[hidden] {display:none!important}
+@media(min-width:1050px){
+  body.member94:has(#home.withChat96:not(.hidden)) main {max-width:1620px}
+  body.member94 main #home.withChat96:not(.hidden){
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,23vw,360px);
+    gap:0 clamp(16px,1.6vw,28px);align-items:start
+  }
+  #home.withChat96 #dashboard62 {container-type:inline-size;min-width:0;width:100%;max-width:none;margin-inline:0}
+  #home.withChat96 .activity62 {grid-column:1}
+  #home.withChat96 #lounge96 {
+    grid-column:2;grid-row:1;position:sticky;top:84px;
+    height:clamp(410px,calc(100dvh - 110px),820px)
+  }
+  body.member94 #home #showLobby96 {width:auto;margin-left:auto}
+}
+#lounge96 {
+  box-sizing:border-box;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  background:var(--surface94);box-shadow:var(--lift92);border-radius:18px;border:1px solid var(--ui-line);
+  font:400 14px/1.46 var(--sans94);color:var(--ui-text);text-align:left;
+}
+#lounge96 button,#lounge96 summary,#voice96 summary,#chatBox summary {cursor:pointer}
+#lounge96 .heading96,#lounge96 #prompt96>div,#lounge96 article>div,#write96 {display:flex;gap:9px;align-items:center}
+#lounge96 .heading96 {border-bottom:1px solid var(--ui-line);padding:8px 10px 8px 18px}
+#lounge96 .heading96 h2 {margin:0;flex:1;font:700 21px/1.2 var(--title94)!important;color:inherit!important}
+#lounge96 button {display:inline-flex;align-items:center;justify-content:center;background:transparent!important;color:var(--ui-accent)!important;font:700 14px var(--sans94);min-height:38px;box-shadow:none;border:0;padding:0}
+#lounge96 #hideLobby96 {color:var(--ui-muted)!important;min-width:42px;min-height:44px}
+#lounge96 #prompt96 {margin:13px 13px 0;padding:13px 14px 6px;border-radius:13px;background:var(--soft94);border:1px solid var(--hair94)}
+#prompt96 strong {font-size:14px;color:var(--ui-accent)}
+#lounge96 small {font-size:12px;line-height:1.45;color:var(--ui-muted)}
+#lounge96 #prompt96 small {margin-left:auto;font-weight:500}
+#lounge96 p {margin:5px 0 0;line-height:1.45;font-size:14px;color:var(--ui-text);overflow-wrap:anywhere}
+#lounge96 .stream96 {flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#lounge96 #empty96 {position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--ui-muted);margin:auto;padding-inline:22px;max-width:280px;pointer-events:none}
+#feed96 {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px 16px;min-height:0;flex:1}
+#feed96 article {padding:6px 0 10px;overflow-wrap:anywhere}
+#feed96 article+article {border-top:1px solid var(--hair94)}
+#feed96 article time {font-size:11px;color:var(--ui-muted);white-space:nowrap}
+#feed96 article strong {min-width:0}
+#feed96 .own96 {color:var(--ui-accent)}
+#feed96 details {margin:0 0 0 auto;position:relative;border:none;padding:0;background:transparent}
+#feed96 details summary {list-style:none;color:var(--ui-muted);min-width:36px;line-height:32px;text-align:center;font-size:12px;padding:0}
+#feed96 details summary::-webkit-details-marker{display:none}
+#feed96 details div {display:flex;gap:10px;position:absolute;right:0;top:100%;padding:4px 12px;z-index:1;background:var(--ui-panel);border:1px solid var(--ui-line);box-shadow:var(--lift92);border-radius:9px}
+#feed96 article p {white-space:pre-wrap;margin:0}
+#lounge96 #new96 {position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:var(--ui-panel)!important;border:1px solid var(--ui-line);border-radius:18px;padding:0 14px;white-space:nowrap}
+#lounge96 #notice96:not(:empty) {margin:8px 16px 0}
+#write96 {padding:10px 13px 0;border-top:1px solid var(--ui-line)}
+#write96 #say96 {min-width:0;flex:1;min-height:44px;padding:8px 12px;background:var(--ui-bg)!important;border-radius:10px;font-size:16px;color:var(--ui-text);border:1px solid var(--ui-line)}
+#lounge96 #write96 button {background:var(--gilt92)!important;color:#261809!important;width:44px;min-height:44px;border-radius:11px}
+#lounge96 #write96 button:disabled {opacity:.6;cursor:default}
+#lounge96 .policy96 {padding:9px 14px 13px}
+#lounge96 button:not(:disabled):hover,#lounge96 summary:hover {filter:brightness(1.14);text-decoration:underline}
+#sheet96 {border:0;padding:0;position:fixed;inset:auto 0 0;margin:auto auto 0;background:none;max-width:100%;width:min(100%,520px);max-height:100dvh;overflow:hidden}
+#sheet96::backdrop {background:#080610aa}
+body:has(#sheet96[open]) {overflow:hidden}
+#sheet96 #lounge96 {height:min(82dvh,var(--viewport96,82dvh),710px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+#voice96,#online #chatBox {border:1px solid var(--ui-line);padding:4px 13px;background:var(--ui-bg);border-radius:13px;margin:10px 0}
+#voice96[open],#online #chatBox[open] {padding-bottom:13px}
+#voice96 summary,#online #chatBox summary {font-weight:700;font-size:15px;line-height:22px;padding:11px 0}
+#voice96.attention summary,#chatBox.attention summary,#voice96 #voiceStatus96 {color:var(--ui-accent)}
+#voice96 #voiceInfo96,#chatBox #chatInfo {font-size:13px;color:var(--ui-muted);margin:0}
+#voiceControls96 {display:flex;gap:7px;flex-wrap:wrap}
+#voiceControls96:not(:empty) {margin-top:10px}
+#voice96 button,#chatBox button {min-height:42px}
+#voice96 #voiceStatus96:not(:empty) {display:block;margin-top:7px}
+@media(max-height:600px){
+  #lounge96 #prompt96 p,#lounge96 #prompt96 small,#lounge96 .policy96 {display:none}
+  #lounge96 #prompt96 {display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 14px;border-radius:0}
+  #sheet96 #lounge96 {height:var(--viewport96,100dvh)}
+  #write96 {padding-bottom:9px}
+  #lounge96 .heading96 {padding-block:0}
+}
+#sheet96.keyboard96 #prompt96,#sheet96.keyboard96 .policy96 {display:none}
+#sheet96.keyboard96 #write96 {padding-bottom:10px}

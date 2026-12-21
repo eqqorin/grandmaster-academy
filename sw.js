@@ -1,13 +1,14 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "95";
+const cacheName = prefix + "96";
 const files = [
+  "rooms96.css?v=96","lounge96.js?v=96","voice96.js?v=96",
   "members94.css?v=94","assets/court94.webp","assets/emblems94.webp",
   "finish92.css?v=93","table93.js?v=93","assets/sculpt93.webp","assets/twilight92.webp","assets/knight92.webp","assets/study92.webp",
   "board-colors.js?v=91",
   "assets/royal-knights89.webp","assets/academy-display-bold89.woff2","assets/academy-display-italic89.woff2",
   "assets/academy-display-OFL.txt","assets/lucide-LICENSE.txt",
   "academy88.css?v=89","guess88.js?v=94","opponent88.js?v=94",
-  "landing86.css?v=95","locale90.js","assets/practice90.json","languages90.json","landing86.js?v=93",
+  "landing86.css?v=95","locale90.js","assets/practice90.json","languages90.json","landing86.js?v=96",
   "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png?v=92","assets/review86.png?v=92",
   "experience85.css?v=85","experience85.js?v=94","insights85.js?v=94",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=94","scout84.js?v=84","journal84.js?v=94",
@@ -16,21 +17,21 @@ const files = [
   "mentor80.js?v=94","history80.js?v=94","coach80.css?v=80","assets/flags80.svg","assets/flags-LICENSE.txt",
   "library-data.js?v=76", "move-coach.js?v=75",
   "live-input.js?v=85", "live-stream.js?v=73", "activity.js?v=94",
-  "hub.js?v=94","profile68.js?v=94","ui68.js?v=94","lessons68.js?v=94",
-  "discord-admin.js?v=94","daily.js?v=94","posters.js?v=91","comeback.js?v=67",
+  "hub.js?v=96","profile68.js?v=96","ui68.js?v=96","lessons68.js?v=96",
+  "discord-admin.js?v=94","daily.js?v=96","posters.js?v=91","comeback.js?v=67",
   "realms.js?v=82", "gallery.js?v=94", "players.js?v=94", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=65", "study.js?v=94", "books.js?v=65", "entry.js?v=94","boards.js?v=94","community.js?v=94","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
+  "contact.js?v=96", "study.js?v=96", "books.js?v=65", "entry.js?v=94","boards.js?v=96","community.js?v=96","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
   "puzzle/","puzzle/guest90.js?v=93","puzzle/puzzle.css?v=94","puzzle/puzzle.js?v=93","puzzle/bank.js?v=65",
   "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=94", "LICENSES.md", "sound.js?v=81",
   "academy.css?v=94", "home.css?v=91", "views.css?v=94", "lobby.css?v=80", "lobby.js?v=94",
-  "dashboard.js?v=94", "games78.js?v=94", "assets/knight-study.svg",
+  "dashboard.js?v=96", "games78.js?v=96", "assets/knight-study.svg",
   "app.webmanifest?v=60", "profile-storage.js?v=81", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
     .map(x => x==="repertoire"?"repertoire.js":x + ".js?v=" + ({
-      account:94, online:94, openings:90, academy:94, navigation:94,
+      account:94, online:96, openings:90, academy:94, navigation:94,
       arena:94, review:94, courses:83, pieces:93, appearance:93,
       coach:80, config:"warm1", catalog:76,
     })[x]),
