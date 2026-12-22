@@ -41,7 +41,11 @@ export function setupLounge(rpc, request, signedIn) {
     more.hidden=true;
   }
   more.onclick=latest;
-  feed.onscroll=()=>{if(feed.scrollHeight-feed.scrollTop-feed.clientHeight<42)more.hidden=true;};
+  let following=true;
+  feed.onscroll=()=>{
+    following=feed.scrollHeight-feed.scrollTop-feed.clientHeight<42;
+    if(following)more.hidden=true;
+  };
   function button(root,label,fn){
     const b=make("button",label,root);
     b.type="button";b.onclick=fn;
@@ -138,11 +142,18 @@ export function setupLounge(rpc, request, signedIn) {
     initials.className="avatar112";
     initials.setAttribute("aria-hidden","true");
     const body=make("section","",article);
-    const head=make("header","",body);
+    const head=make("div","",body);
+    head.className="meta112";
     const name=make("strong",item.mine?"You":item.handle,head);
     name.classList.toggle("own96",item.mine);
     if(item.founder){
-      const crown=make("span","♛",head);
+      const crown=make("span","",head);
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      const path=document.createElementNS(svg.namespaceURI,"path");
+      svg.setAttribute("viewBox","0 0 24 24");
+      path.setAttribute("d","M5 17 2 6l6 4 4-7 4 7 6-4-3 11H5Zm1 4h12");
+      svg.append(path);
+      crown.append(svg);
       crown.title="Founder";
       crown.className="founder112";
       crown.setAttribute("role","img");
@@ -244,6 +255,7 @@ export function setupLounge(rpc, request, signedIn) {
     sheet.style.setProperty("--viewport96",height+"px");
     sheet.style.bottom=Math.max(0,innerHeight-height-offsetTop)+"px";
     sheet.classList.toggle("keyboard96",height<innerHeight-100 || height<405);
+    if(following)requestAnimationFrame(()=>{if(sheet.open)latest();});
   }
   window.visualViewport?.addEventListener("resize",resizeSheet);
   window.visualViewport?.addEventListener("scroll",resizeSheet);
