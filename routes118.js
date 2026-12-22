@@ -88,7 +88,12 @@ function route({kind,ref,title,body}){
   if(window.inMatch)return;
   switch(kind){
     case "search": return el("activityBell").click();
-    case "challenge": case "match": case "turn": return online(kind,ref);
+    case "challenge":
+      if(typeof ref==="string" && ref.startsWith("custom:") && uuid(ref.slice(7))){
+        window.dispatchEvent(new CustomEvent("custom119",{detail:ref.slice(7)}));return;
+      }
+      return online(kind,ref);
+    case "match": case "turn": return online(kind,ref);
     case "dm": return messages112(ref);
     case "friend": return window.page("circle");
     case "support":

@@ -185,7 +185,7 @@ async function main(){
     for(const [name,run] of Object.entries(suites)){
       if(process.argv[2] && !process.argv.slice(2).includes(name))continue;
       for(const width of mobileWebKit?[390]:[1280,390]){
-        try{await run(browser,baseURL,width);if(name==="beta")await require("./push118.cjs")(browser,baseURL,width)}
+        try{await run(browser,baseURL,width);if(name==="beta")await require("./push118.cjs")(browser,baseURL,width);if(name==="match")await require("./custom119.cjs")(browser,baseURL,width)}
         catch(e){console.error("Failed suite",name,width,e);failures.push(name+" at "+width)}
       }
     }

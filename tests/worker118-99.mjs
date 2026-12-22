@@ -235,3 +235,15 @@ test("an in-flight push cannot bypass a changed selection of topics",async()=>{
   await w.push({kind:"friend"});
   assert.equal(w.shown.length,2);
 });
+
+test("Private board invitations keep only a scoped match ID and reject malformed destinations",async()=>{
+  for(const valid of [true,false]){
+    const w=worker(),id=uuid(),ref="custom:"+(valid?uuid():"../../admin");
+    await w.bind();
+    await w.push({id,kind:"challenge",ref});
+    await w.click();
+    assert.deepEqual(w.opened,[scope+"?go=alert-"+id]);
+    await w.claim(id);
+    assert.equal(w.received[0].ref,valid?ref:"");
+  }
+});
