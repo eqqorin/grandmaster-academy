@@ -38,7 +38,13 @@ export function setupContact(request) {
     restored = null,
     reading,
     readFailures=0;
-  draft.addEventListener("input",()=>{ restored=null; });
+  let edit=0, rejection="";
+  draft.addEventListener("input",()=>{
+    edit++;
+    restored=null;
+    if(rejection && el("chatError").textContent===rejection)el("chatError").textContent="";
+    rejection="";
+  });
   function busy(value) {
     sending=value;
     send.disabled=value;
@@ -60,6 +66,7 @@ export function setupContact(request) {
     if(!room||room.ended||view!=="open"||sending)return;
     if(fromDraft){
       line.raw=draft.value;
+      line.edit=edit;
       draft.value="";
       restored=null;
       draft.focus({preventScroll:true});
@@ -71,7 +78,7 @@ export function setupContact(request) {
     node("div",line.body,line.row);
     log.append(line.row);
     log.scrollTop=log.scrollHeight;
-    el("chatError").textContent="";
+    rejection=el("chatError").textContent="";
     sync("send",{body:line.body,nonce:line.nonce});
   }
   function failed(line) {
@@ -235,7 +242,15 @@ export function setupContact(request) {
         el("chatError").textContent = "";
     } catch (e) {
       if(ticket===sequence&&!writing)readFailures++;
-      if(ticket===sequence&&line&&pendingLines.has(line.nonce))failed(line);
+      if(ticket===sequence&&line&&pendingLines.has(line.nonce)){
+        if(e?.message==="Invalid message" || e?.message==="Please try again later"){
+          forget(line);
+          if(edit===line.edit&&!draft.value)draft.value=line.raw;
+          el("chatError").textContent=rejection=e.message==="Invalid message"
+            ?"Message blocked for safety. Please rephrase it."
+            :"Please wait a moment before sending again.";
+        }else failed(line);
+      }
       else if (ticket === sequence)
         el("chatError").textContent = writing
           ? "Could not confirm that action. Check your connection and try again."

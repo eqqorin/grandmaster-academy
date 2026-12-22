@@ -2,8 +2,19 @@
 .info131 a,.rules131 a,#adult131 a,.affirm131 a {color:inherit;text-decoration:underline;text-underline-offset:3px}
 .info131 a {padding-block:8px;text-decoration-color:transparent}
 .info131 a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
-#landing86 .info131 {color:var(--cream);margin-block-start:6px;border-top:1px solid var(--rule);font-size:14px}
-#landing86 .info131 a {color:inherit}
+#landing86 .info131 {
+  display:flex;width:fit-content;max-width:100%;color:var(--cream);margin-block-start:8px;
+  border-top:1px solid var(--rule);font-size:14px;column-gap:clamp(12px,1.4vw,18px)
+}
+#landing86 .info131 a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  margin:0;padding-block:0;color:inherit;white-space:nowrap;
+  font:inherit;line-height:1.5;text-decoration:none
+}
+#landing86 .info131 .reddit127 {gap:5px}
+#landing86 .info131 .reddit127 svg:first-child {width:17px;height:17px}
+#landing86 .info131 .reddit127 svg:last-child {width:13px;height:13px}
+#landing86 .info131 a:focus-visible {outline:2px solid currentColor;outline-offset:1px;border-radius:4px}
 #landing86 .info131 a:hover {color:var(--gold)}
 footer .info131 {margin-inline:10px;justify-content:center}
 .rules131 {font-size:14px;line-height:1.5;margin:4px 0 12px}
@@ -27,6 +38,16 @@ body #access90 #credentials #ageGate131 button {background:var(--highlight)!impo
 .badge131 {display:inline-grid;vertical-align:middle;place-items:center;background:#22698e;color:#fff;outline:1px solid #89daf9;line-height:1;width:1.15em;height:1.15em;border-radius:50%;margin-inline-start:.42em;font-size:.86em}
 .badge131::after {content:"";width:.51em;height:.26em;border:solid currentColor;border-width:0 0 .13em .13em;transform:translateY(-.06em) rotate(-45deg)}
 @media(max-width:850px){
-  #landing86 .info131 {justify-content:center;max-width:100%;font-size:13px;gap:0 1em}
-  #landing86 .info131 a {padding-block:11px}
+  #landing86 .info131 {justify-content:center;margin-inline:auto;font-size:13px;gap:0 12px}
+  #landing86 .info131 .reddit127 {gap:4px}
+}
+@media(min-width:731px) and (max-width:980px) {
+  #landing86 .info131 {margin-inline:0;font-size:13px;column-gap:10px}
+  #landing86 .info131 .reddit127 {gap:4px}
+}
+@media(min-width:731px) and (max-width:850px), (max-width:380px) {
+  #landing86 .info131 .reddit127 svg:first-child {display:none}
+}
+@media(min-width:731px) and (max-width:795px), (max-width:342px) {
+  #landing86 .info131 .reddit127 svg:last-child {display:none}
 }

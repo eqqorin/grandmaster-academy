@@ -74,6 +74,12 @@ export function setupLounge(rpc, request, signedIn) {
   const languages={"en": "English", "ar": "العربية", "bn": "বাংলা", "de": "Deutsch", "es": "Español", "fa": "فارسی", "fil": "Filipino", "fr": "Français", "he": "עברית", "hi": "हिन्दी", "id": "Bahasa Indonesia", "it": "Italiano", "ja": "日本語", "ko": "한국어", "nb": "Norsk bokmål", "nl": "Nederlands", "pl": "Polski", "pt-BR": "Português (Brasil)", "ru": "Русский", "sv": "Svenska", "tr": "Türkçe", "uk": "Українська", "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"};
   const globalTab=byId("global113"),localTab=byId("local113"),settings=byId("settings113");
   const drafts=new Map(), prefKey=()=>"gm-language113:"+window.academyLocalProfile;
+  const edits=new Map(), rejections=new Map();
+  function rejection(code){
+    if(code==="blocked")return "Message blocked for safety. Please rephrase it.";
+    if(code==="slow")return "Please wait a moment before sending again.";
+    return "";
+  }
   const supported=code=>Object.hasOwn(languages,code);
   function siteLanguage(){
     let code;
@@ -183,7 +189,7 @@ export function setupLounge(rpc, request, signedIn) {
     empty.hidden=false;
     empty.textContent="Connecting…";
     more.hidden=byId("prompt96").hidden=true;
-    notice.textContent="";
+    notice.textContent=rejections.get(room)||"";
     following=true;
     for(const item of outbox)if(item.channel===room)feed.append(item.node);
     if(feed.childElementCount){empty.hidden=true;latest();}
@@ -290,11 +296,21 @@ export function setupLounge(rpc, request, signedIn) {
     field.maxLength=280;field.rows=4;field.placeholder="Write an announcement";
     field.setAttribute("aria-label","Announcement");
     field.value=body;
-    const save=action(currentPin?"Update announcement":"Pin announcement",()=>{
-      if(!field.value.trim())return;
-      closeActions();sync("pin",{body:field.value.trim()});
+    const feedback=make("p","",actions);
+    feedback.id="pinNotice135";
+    feedback.setAttribute("role","status");
+    const save=action(currentPin?"Update announcement":"Pin announcement",async()=>{
+      if(!field.value.trim()||field.readOnly)return;
+      save.disabled=field.readOnly=true;
+      const rejected=await sync("pin",{body:field.value.trim()});
+      if(!actions.open||!actions.contains(field))return;
+      if(!rejected){closeActions();return;}
+      field.readOnly=save.disabled=false;
+      feedback.textContent=rejected;
+      feedback.hidden=false;
+      field.focus({preventScroll:true});
     });
-    field.oninput=()=>{save.disabled=!field.value.trim();};
+    field.oninput=()=>{feedback.hidden=true;feedback.textContent="";save.disabled=!field.value.trim();};
     field.oninput();
     if(currentPin)action("Unpin",()=>confirmTask("Unpin announcement?","It will disappear from the lobby.","Unpin","unpin",{}),true);
   }
@@ -426,7 +442,7 @@ export function setupLounge(rpc, request, signedIn) {
     const label={game:"Game replay",puzzle:"Practice puzzle",position:"Chess position"};
     make("p",message.body||label[message.kind],body).dir="auto";
     const actions=make("div","",body);actions.className="retry123";
-    const item={channel:room,payload:{...message,nonce:crypto.randomUUID()},node,status,actions};
+    const item={channel:room,edit:edits.get(room),payload:{...message,nonce:crypto.randomUUID()},node,status,actions};
     button(actions,"Retry",()=>{
       if(!outbox.has(item)||busy||!active()||item.channel!==room)return;
       if(!navigator.onLine){offline();return;}
@@ -441,6 +457,7 @@ export function setupLounge(rpc, request, signedIn) {
     queue(item);
   }
   function queue(item){
+    rejections.delete(item.channel);
     outbox.delete(item);
     outbox.add(item);
     item.actions.hidden=true;
@@ -488,12 +505,28 @@ export function setupLounge(rpc, request, signedIn) {
           if(!connected||failures)notice.textContent="";
           connected=true;failures=0;
         }else reconcile(data,item.payload);
+      }else if(rejection(data?.error)){
+        // The server refused this write. Retire its nonce and retry actions.
+        // An in-flight response must never overwrite a newer draft in either room.
+        removePending(item);
+        const current=channel===room;
+        if(item.payload.kind==="text" && item.edit===edits.get(channel) &&
+            !(current?input.value:drafts.get(channel))){
+          if(current)input.value=item.payload.body;
+          else drafts.set(channel,item.payload.body);
+        }
+        rejections.set(channel,rejection(data.error));
+        if(current){
+          notice.textContent=rejections.get(channel);
+          empty.hidden=!!feed.childElementCount;
+          byId("prompt96").hidden=empty.hidden||!!currentPin;
+          if(data.error==="slow")failures++;
+          controls();
+        }
       }else{
-        if(visible&&data?.error==="slow")failures++;
         item.uncertain=!data?.error;
         item.node.dataset.state="failed";
-        item.status.textContent=data?.error==="slow"?"Please wait before retrying":
-          data?.error?"Not sent":"Delivery unconfirmed";
+        item.status.textContent=data?.error?"Not sent":"Delivery unconfirmed";
         item.actions.hidden=false;
         if(visible&&following)latest();
       }
@@ -582,10 +615,15 @@ export function setupLounge(rpc, request, signedIn) {
       }
       const data=await rpc("academy_chat113",{op:task==="block"?"lobby":task,payload:{...payload,room}});
       if(gen!==generation)return;
+      if(task==="pin"&&rejection(data?.error)){
+        if(data.error==="slow")failures++;
+        if(!actions.open)notice.textContent=rejection(data.error);
+        return rejection(data.error);
+      }
       if(data?.error==="slow"){failures++;notice.textContent="Slow down a little. Try again shortly.";return;}
       if(data?.error){if(!busy)failures++;notice.textContent="That action isn’t available anymore.";return;}
       render(data);
-      if(!connected||failures)notice.textContent="";
+      if(!connected||failures)notice.textContent=rejections.get(room)||"";
       failures=0;
       connected=true;
       if(task==="report")notice.textContent="Reported to support and hidden for you.";
@@ -690,14 +728,19 @@ export function setupLounge(rpc, request, signedIn) {
   window.addEventListener("identityChanged",()=>{
     clearTimeout(timer);generation++;busy=enabled=connected=opened=deferred=false;
     resetUnread();lastRead=lastUse=failures=0;
-    drafts.clear();room="global";language=preference();labelRoom();
+    drafts.clear();edits.clear();rejections.clear();room="global";language=preference();labelRoom();
     closeActions();pin.hidden=manage.hidden=true;canPin=false; currentPin=null;
     input.value=notice.textContent="";
     outbox.clear();posting.clear();known.clear();burstUntil.clear();cards.clear();feed.replaceChildren();
     if(sheet.open)sheet.close();
     panel.hidden=show.hidden=true;home.classList.remove("withChat96");
   });
-  input.oninput=controls;
+  input.oninput=()=>{
+    edits.set(room,(edits.get(room)||0)+1);
+    if(notice.textContent===rejections.get(room))notice.textContent="";
+    rejections.delete(room);
+    controls();
+  };
   // Keep the software keyboard open for the next line on a pointer send.
   send.onpointerdown=e=>{if(document.activeElement===input&&e.button===0)e.preventDefault();};
   form.onsubmit=e=>{

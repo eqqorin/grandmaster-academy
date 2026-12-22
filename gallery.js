@@ -22,6 +22,15 @@ async function rpc(name, body, token) {
         ...(token ? {Authorization:"Bearer " + token} : {})},
       body:JSON.stringify(body)
     });
+    // Only an explicit moderation rejection establishes that the write failed.
+    // Treat transport failures as unconfirmed and never display raw SQL errors.
+    if (r.status===400 && name==="academy_chat113" && ["post","pin","dm"].includes(body?.op)) {
+      const failure=await r.json().catch(()=>null);
+      if(failure?.code==="P0001"){
+        if(failure.message==="Chat message blocked")return {error:"blocked"};
+        if(failure.message==="Please try again later")return {error:"slow"};
+      }
+    }
     if (!r.ok) throw Error("Service unavailable");
     return await r.json();
   } finally { clearTimeout(timeout); }
@@ -186,7 +195,6 @@ function clearAdmin(){
   el("adminPanel").hidden=true;
   el("adminStats").replaceChildren();
   el("breakdown116")?.replaceChildren();
-  el("flags116")?.replaceChildren();
   el("adminStatus").textContent="";
 }
 async function admin(){
@@ -225,20 +233,6 @@ async function admin(){
     section.append(node("small",regions.length?"Self-reported by players":"No regions shared yet."));
     el("adminStatus").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
     el("adminPanel").hidden=false;
-    const review=node("div","");
-    if(el("flags116")) el("flags116").replaceChildren(review);
-    else root.append(review);
-    try {
-      const entries=await rpc("sprint_flags",{},token);
-      if(ticket!==adminTicket || !Array.isArray(entries))return;
-      review.append(
-        node("p","Sub-0.5-second solves are excluded from rankings. A flag alone does not establish cheating."));
-      if(!entries.length)review.append(node("p","No flagged solves."));
-      for(const entry of entries)review.append(node("p",entry.event_day+" · "+entry.handle+
-        " · Puzzle "+entry.slot+" · "+entry.elapsed+" ms"));
-    } catch {
-      if(ticket===adminTicket)review.textContent="Sprint review unavailable.";
-    }
   }catch{ if(ticket===adminTicket)clearAdmin(); }
 }
 el("adminRefresh").onclick=admin;
