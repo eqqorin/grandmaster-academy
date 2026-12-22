@@ -3,6 +3,7 @@
 import {Chess} from "./assets/chess.mjs";
 
 const depth=9, perSide=18;
+const engineId="stockfish-19.0.2-lite-single";
 const movePattern=/^[a-h][1-8][a-h][1-8][qrbn]?$/;
 const summary=()=>({sampled:0,checked:0,matched:0,critical:0,criticalMatched:0,decisions:[]});
 
@@ -56,6 +57,21 @@ function exchange(worker,commands,read,signal) {
   });
 }
 
+async function initialize133(worker,signal) {
+  let identified=false;
+  await exchange(worker,["uci"],line=>{
+    if(line.startsWith("id name ")) {
+      if(line!=="id name Stockfish 19 Lite WASM")throw Error("Unexpected fair-play engine.");
+      identified=true;
+    }
+    if(line!=="uciok")return false;
+    if(!identified)throw Error("Unidentified fair-play engine.");
+    return true;
+  },signal);
+  await exchange(worker,["setoption name Hash value 8","setoption name Skill Level value 20",
+    "setoption name MultiPV value 2","isready"],line=>line==="readyok",signal);
+}
+
 async function compare(worker,moves,row,signal,nodeBudget=0) {
   let limited=false;
   const ranks=[];
@@ -76,8 +92,7 @@ async function compare(worker,moves,row,signal,nodeBudget=0) {
     const rank=Number(line.match(/\bmultipv ([12])\b/)?.[1]);
     if(!rank||Number(line.match(/\bdepth (\d+)/)?.[1])!==depth)return;
     const score=line.match(/\bscore (cp|mate) (-?\d+)/),move=line.match(/\bpv (\S+)/)?.[1];
-    // This build occasionally ends a search with just a bound for the
-    // runner-up. It has a valid line, but no exact score for comparison.
+    // Mate distances and bounds are not exact centipawn comparisons.
     const exact=score?.[1]==="cp"&&!/\b(upperbound|lowerbound)\b/.test(line);
     if(score&&movePattern.test(move))ranks[rank]={move,cp:exact?Number(score[2]):null};
   },signal);
@@ -93,13 +108,12 @@ async function compare(worker,moves,row,signal,nodeBudget=0) {
 
 export async function analyze126(moves,{signal,onProgress}={}) {
   signal?.throwIfAborted();
-  const rows=sample(moves), result={white:summary(),black:summary(),depth};
+  const rows=sample(moves), result={white:summary(),black:summary(),depth,engine:engineId};
   onProgress?.(0,rows.length);
   if(!rows.length)return result;
-  const worker=new Worker(new URL("./assets/stockfish.js",import.meta.url));
+  const worker=new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
   try {
-    await exchange(worker,["uci"],line=>line==="uciok",signal);
-    await exchange(worker,["setoption name MultiPV value 2","isready"],line=>line==="readyok",signal);
+    await initialize133(worker,signal);
     for(const [index,row] of rows.entries()) {
       const counts=row.side==="w"?result.white:result.black;
       const choice=await compare(worker,moves,row,signal);

@@ -1,6 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {Worker as Thread} from "node:worker_threads";
+import {spawn} from "node:child_process";
+import {createInterface} from "node:readline";
 import {fileURLToPath} from "node:url";
 import {analyze126} from "../fair-engine126.mjs";
 
@@ -31,7 +32,7 @@ test("short games and invalid records never start an engine",async t=>{
 class Fake {
   at=0;
   postMessage(line) {
-    if(line==="uci")this.send("uciok");
+    if(line==="uci"){this.send("id name Stockfish 19 Lite WASM");this.send("uciok");}
     if(line==="isready")this.send("readyok");
     if(line==="go depth 9")this.go();
   }
@@ -88,23 +89,35 @@ test("bundled Stockfish accepts MultiPV review of both sides in a worker",async 
   let terminated=false;
   install(t,class {
     constructor(url) {
-      this.worker=new Thread(`
-        const {parentPort,workerData}=require("node:worker_threads");
-        globalThis.postMessage=data=>parentPort.postMessage(data);
-        require(workerData);
-        parentPort.on("message",data=>globalThis.onmessage({data}));
-      `,{eval:true,workerData:fileURLToPath(url)});
-      this.worker.on("message",data=>this.onmessage?.({data}));
+      assert.match(url.pathname,/\/assets\/sf19\/stockfish-19-lite-single\.js$/);
+      this.worker=spawn(process.execPath,[fileURLToPath(url)],{stdio:["pipe","pipe","inherit"]});
+      createInterface({input:this.worker.stdout}).on("line",data=>this.onmessage?.({data}));
       this.worker.on("error",e=>this.onerror?.(e));
     }
-    postMessage(data){this.worker.postMessage(data);}
-    terminate(){terminated=true;this.worker.terminate();}
+    postMessage(data){this.worker.stdin.write(data+"\n");}
+    terminate(){terminated=true;this.worker.kill();}
   });
   const r=await analyze126(moves.slice(0,24));
   assert.equal(r.depth,9);
+  assert.equal(r.engine,"stockfish-19.0.2-lite-single");
   assert.equal(terminated,true);
   for(const side of [r.white,r.black]){
     assert.equal(side.sampled,2);
     assert.ok(side.matched<=side.checked && side.checked<=side.sampled);
+  }
+});
+
+test("the scanner refuses an unrecognized or missing engine ID",async t=>{
+  for(const id of ["","id name Stockfish 10","id name Stockfish 19 WASM"]){
+    let closed=false;
+    install(t,class extends Fake {
+      postMessage(line) {
+        if(line==="uci"){if(id)this.send(id);this.send("uciok");}
+        else assert.fail("Unexpected engine command");
+      }
+      terminate(){closed=true;}
+    });
+    await assert.rejects(analyze126(moves),/fair-play engine/);
+    assert.equal(closed,true);
   }
 });

@@ -1,0 +1,62 @@
+name: Fair play engine and review regression
+on:
+  push:
+    branches: [codex/fair-play-19-133]
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Review-only permissions and versioned scans
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: postgres
+          PGDATABASE: postgres
+        run: psql -X -v ON_ERROR_STOP=1 -f tests/fair126.sql
+  version-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          node supabase/worker129/build.mjs
+          node tests/calibration133.mjs
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: |
+          node --test tests/plan130-99.mjs tests/fair-engine126-99.mjs tests/worker130-99.mjs tests/assets122-99.mjs
+          node supabase/worker129/build.mjs
+          node --disallow-code-generation-from-strings supabase/worker129/smoke.mjs
+          sha256sum supabase/worker129/{index.ts,engine.mjs,assets/chess.mjs,plan130.mjs,scan133.mjs,stockfish.mjs}
+          deno check --no-lock supabase/worker129/index.ts
+          deno eval --no-lock 'import {probe133} from "./supabase/worker129/scan133.mjs"; await probe133();console.log("Deno check passed")'

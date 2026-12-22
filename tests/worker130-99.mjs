@@ -58,7 +58,7 @@ test("Signed-out installation saves the sign-in shell without game data or the e
 });
 test("Only requested, successful public assets enter the offline cache",async()=>{
   const t=await start();
-  for(const file of ["assets/stockfish.js","assets/problems.json","assets/a.tsv"]){
+  for(const file of ["assets/sf19/stockfish-19-lite-single.js","assets/sf19/stockfish-19-lite-single.wasm","assets/problems.json","assets/a.tsv"]){
     assert.ok(!t.files.has(url(file)));
     assert.equal(await (await t.get(file)).text(),"downloaded");
     assert.equal(await (await t.get(file)).text(),"downloaded");
@@ -76,10 +76,10 @@ test("Only requested, successful public assets enter the offline cache",async()=
 });
 test("Private requests, unknown versions and partial reads bypass the worker",async()=>{
   const t=await start();
-  for(const path of ["rest/v1/rpc/game","assets/problems.json?user=1","https://elsewhere.invalid/game/assets/problems.json"])
+  for(const path of ["assets/stockfish.js","rest/v1/rpc/game","assets/problems.json?user=1","https://elsewhere.invalid/game/assets/problems.json"])
     assert.equal(await t.get(path),undefined);
   for(const options of [{method:"POST"},{headers:{authorization:"Bearer test"}},{headers:{range:"bytes=1-2"}},{headers:{apikey:"test"}}])
-    assert.equal(await t.get("assets/stockfish.js",options),undefined);
+    assert.equal(await t.get("assets/sf19/stockfish-19-lite-single.js",options),undefined);
   assert.equal(t.calls.length,0);
 });
 test("Changed modules refresh their HTTP copies on first use after worker upgrade",async()=>{
