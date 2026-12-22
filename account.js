@@ -1,4 +1,5 @@
-import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=122";
+import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=131";
+import { ageScreen } from "./age131.js?v=131";
 import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
 // The public login form never needs the chess library or opening editor.
 let normalize;
@@ -672,7 +673,9 @@ if (
     if(session)return;
     providerRequest??=providers().catch(()=>{providerRequest=undefined;});
   }
+  const age=ageScreen(el);
   function clearSecret(){
+    age.reset();
     const field=el("playerPassword");
     if(field.type==="text")el("credentials").querySelector(".eyeToggle").click();
     field.value=el("code").value="";
@@ -680,6 +683,7 @@ if (
     el("cloudInfo").textContent="";
   }
   function showAuthForm(joining) {
+    age.show(joining);
     if(popup){
       const title=el("authTitle90");
       title.dataset.t=joining?"register":"login";
@@ -856,6 +860,7 @@ if (
       el(provider).hidden = false;
       action(provider, async () => {
         if (session) throw Error("Please sign out first.");
+        if (!age.permit(provider)) return;
         loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
         const verifier = encode(crypto.getRandomValues(new Uint8Array(48)));
         const digest = await crypto.subtle.digest(
@@ -912,6 +917,7 @@ if (
   ]) {
     action(id, async () => {
       if (session) throw Error("Sign out before changing accounts.");
+      if (register && !age.permit()) return;
       const email = el("email").value.trim(),
         password = el("playerPassword").value;
       if (

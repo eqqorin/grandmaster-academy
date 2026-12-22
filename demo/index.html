@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16141e">
+  <meta name="description" content="Step through three finished sample games with a move-by-move explanation. See two checkmates and a draw without creating an account.">
+  <link rel="canonical" href="https://gmacademy.app/demo/">
+  <link rel="icon" href="../assets/64.png">
+  <link rel="stylesheet" href="./demo.css">
+  <title>Game review demo | Grandmaster Academy</title>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../assets/192.png" alt="" width="42" height="42">Grandmaster Academy</a>
+    <a href="../about/">About</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Game review demo</h1>
+      <p>Replay three finished samples with written notes. Run Stockfish on a position if you like. No account needed.</p>
+    </div>
+    <p id="loading">The interactive board needs JavaScript and the Academy’s chess files.
+      <a href="./">Reload the demo</a> or <a href="../about/">read about the Academy</a>.</p>
+    <section id="viewer" aria-label="Sample game replay" hidden>
+      <div class="picker">
+        <label for="game">Sample game</label>
+        <select id="game"></select>
+        <span id="result"></span>
+      </div>
+      <div class="replay">
+        <div class="stage">
+          <div id="board" role="img"></div>
+          <div class="controls" role="group" aria-label="Replay controls">
+            <button id="first" aria-label="Starting position" title="Starting position">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m12-14-8 7 8 7"/></svg>
+            </button>
+            <button id="back" aria-label="Previous move" title="Previous move">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            </button>
+            <span id="progress"></span>
+            <button id="next" aria-label="Next move" title="Next move">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+            <button id="last" aria-label="Final position" title="Final position">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l8 7-8 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="analysis">
+          <div class="lesson" aria-live="polite" aria-atomic="true">
+            <span class="kicker" id="turn"></span>
+            <h2 id="move"></h2>
+            <p id="note"></p>
+          </div>
+          <div class="tools">
+            <button id="key">Key position</button>
+            <button id="flip" aria-pressed="false">Flip board</button>
+          </div>
+          <div class="engine">
+            <button id="analyze">Analyze position</button>
+            <select id="depth" aria-label="Stockfish search depth">
+              <option value="8">Depth 8</option>
+              <option value="12">Depth 12</option>
+              <option value="16">Depth 16</option>
+              <option value="18">Depth 18</option>
+            </select>
+          </div>
+          <p id="evaluation" role="status" aria-atomic="true"></p>
+          <h3>Moves</h3>
+          <div id="moves" role="group" aria-label="Jump to a move"></div>
+          <p class="help">Select a move or use the left and right arrow keys to step through the game.</p>
+        </div>
+      </div>
+    </section>
+    <p class="disclosure">This read-only demo saves no progress. Analyze position loads stockfish.js 10.0.2 in your browser and suggests one move. The engine may choose a different move from the sample. Sign in to play and review your own games. <a href="../about/#engine">How game review works</a></p>
+  </main>
+  <footer>
+    <nav aria-label="Academy links">
+      <a href="../">Home</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a>
+    </nav>
+    <a href="../LICENSES.md">Credits</a>
+  </footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

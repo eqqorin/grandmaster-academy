@@ -1,9 +1,10 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "130";
+const cacheName = prefix + "131";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "safety131.css?v=131", "return131.js?v=131", "adult131.js?v=131", "age131.js?v=131",
   "fair126.js?v=129", "fair-engine126.mjs?v=129",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
@@ -36,11 +37,11 @@ const files = [
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=117",
   "live-stream.js?v=73", "lobby.js?v=123", "locale90.js?v=105",
   "lounge96.js?v=125", "match-history97.js?v=97", "mate.js?v=123",
-  "members81.js?v=122", "mentor80.js?v=125", "messages112.js?v=125",
+  "members81.js?v=131", "mentor80.js?v=125", "messages112.js?v=125",
   "move-coach.js?v=75", "navigation.js?v=115", "online.js?v=125",
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=125",
   "pgn123.js?v=123", "pieces.js?v=93", "player113.js?v=125",
-  "players.js?v=125", "playtest104.js?v=105", "positions113.js?v=113",
+  "players.js?v=131", "playtest104.js?v=105", "positions113.js?v=113",
   "posters.js?v=91", "premove.js?v=94", "previous97.js?v=125",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=125",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
@@ -57,7 +58,7 @@ const files = [
   "sound.js?v=117", "state84.js?v=84",
   "study.js?v=125", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=125",
-  "ui68.js?v=125", "voice96.js?v=123", "weekly115.js?v=125",
+  "ui68.js?v=125", "voice96.js?v=131", "weekly115.js?v=125",
   "worker118.js?v=119", "assets/180.png",
   "assets/192.png", "assets/512.png", "assets/64.png",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png", "assets/court94.webp", "assets/emblems94.webp",
@@ -70,6 +71,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
+  "safety131.css", "return131.js", "age131.js",
   "index.html", "puzzle/", "app.webmanifest", "assets/192.png", "assets/64.png",
   "base122.css", "academy122.css", "community122.css", "features123.css",
   "puzzle/puzzle.css", "puzzle-analysis97.css", "puzzle-coordinates121.css", "resize123.css",

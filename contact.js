@@ -1,4 +1,4 @@
-import {setupVoice} from "./voice96.js?v=123";
+import {setupVoice} from "./voice96.js?v=131";
 const el = (id) => document.getElementById(id);
 function node(tag, text, parent, click) {
   const n = document.createElement(tag);

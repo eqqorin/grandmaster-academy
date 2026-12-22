@@ -9,26 +9,42 @@ export function setupVoice(){
   const supported=window.isSecureContext && crypto.randomUUID && window.RTCPeerConnection && navigator.mediaDevices?.getUserMedia;
   const tab=supported?crypto.randomUUID():null;
   const privacy="Direct audio may reveal your IP address to your opponent. Both players must agree. The Academy does not record calls.";
-  let id=null, state="off", call, caller, pc, stream, timer, expiry, epoch=0,
+  let id=null, state="checking", call, caller, pc, stream, timer, expiry, lease, epoch=0,
       busy=false, joining=false, muted=false, blockedAudio=false, offline=false, micError="", rendered="";
   const ask=(task,payload={})=>rpc("academy_room96",{task,payload:{id,tab,call,...payload}});
   function clearMedia(){
-    clearTimeout(expiry);
+    clearTimeout(expiry);clearTimeout(lease);
     const old=pc;
     pc=null;
     if(old){old.onconnectionstatechange=old.ontrack=null;old.close();}
-    stream?.getTracks().forEach(t=>t.stop());
+    stream?.getTracks().forEach(t=>{t.onended=null;t.stop();});
     stream=null;audio.srcObject=null;
     muted=blockedAudio=joining=false;micError="";
   }
-  function reset(){
+  function reset(next="checking"){
     epoch++;clearTimeout(timer);clearMedia();
-    call=null;state="off";busy=offline=false;rendered="";
+    call=caller=null;state=next;busy=offline=false;rendered="";
+  }
+  const visible=()=>id&&supported&&!document.hidden&&!document.body.dataset.focus84;
+  function locked(data){
+    if(data?.state!=="unverified")return false;
+    reset("unverified");draw();return true;
+  }
+  function unavailable(){
+    reset();offline=true;draw();
+  }
+  // The peer connection can continue independently of the signaling server.
+  // Limit its lifetime if a heartbeat or token refresh never returns.
+  function renew(){
+    clearTimeout(lease);
+    const gen=epoch;
+    lease=setTimeout(()=>{if(gen===epoch&&stream)unavailable();},15000);
   }
   function button(label,action,primary=false){
     const b=document.createElement("button");
     b.type="button";b.textContent=label;
-    b.onclick=action;
+    const gen=epoch;
+    b.onclick=()=>{if(gen===epoch&&b.parentNode===controls)return action();};
     if(primary)b.className="primary";
     controls.append(b);
   }
@@ -38,13 +54,17 @@ export function setupVoice(){
     if(signature===rendered)return;
     rendered=signature;controls.replaceChildren();status.textContent=micError;
     box.classList.toggle("attention",state==="invited");
-    const label={off:"Off",pending:"Invitation sent",invited:"Invitation received",closed:"Closed",
+    const label={checking:"Checking eligibility",unverified:"18+ only",off:"Off",pending:"Invitation sent",invited:"Invitation received",closed:"Closed",
       elsewhere:"Open in another tab",ready:connected?(muted?"Muted":"Live"):pc?"Connecting":"Accepted"}[state];
-    title.textContent="Voice chat · "+(supported?label:"Unavailable");
+    title.textContent="Voice chat · "+(supported&&!offline?label:"Unavailable");
     info.textContent="";
     if(!supported){info.textContent="Use a browser with microphone and WebRTC support.";return;}
     if(offline){status.textContent="Voice unavailable. Check your connection.";button("Retry",()=>sync());return;}
-    if(state==="off"){
+    if(state==="unverified"){
+      info.textContent="Voice is optional. Both players need to verify with ID that they’re 18 or older. You can check your status in My Account. You can keep playing without voice.";
+    }else if(state==="checking"){
+      info.textContent="Checking both players’ eligibility. Your microphone is off.";
+    }else if(state==="off"){
       info.textContent=privacy;
       button("Request voice",()=>sync("ask"));
     }else if(state==="pending"){
@@ -57,8 +77,8 @@ export function setupVoice(){
     }else if(state==="ready"){
       info.textContent=connected?"Leaving this tab or entering focus mode ends voice.":pc?"Waiting for the other microphone and a direct connection.":"You both agreed. Your microphone stays off until you join.";
       if(!pc&&!joining)button("Join with microphone",join,true);
-      if(joining)info.textContent="Waiting for microphone permission…";
-      if(stream){
+      if(joining)info.textContent="Checking the call and microphone permission.";
+      if(stream&&pc){
         button(muted?"Unmute":"Mute",()=>{
           muted=!muted;stream.getAudioTracks().forEach(t=>t.enabled=!muted);draw();
         });
@@ -75,29 +95,53 @@ export function setupVoice(){
   }
   function schedule(){
     clearTimeout(timer);
-    if(!id||!supported||document.hidden||document.body.dataset.focus84||state==="closed")return;
+    if(!visible()||offline||state==="closed"||state==="unverified")return;
     timer=setTimeout(()=>sync(),state==="ready"?(pc?.connectionState==="connected"?5000:1400):
         state==="pending"?2400:box.open?4500:9500);
   }
   function stop(task,reason=""){
     const req=ask(task);
-    reset();
+    reset(task==="flag"?"closed":"checking");
     const gen=epoch;
-    state=task==="flag"?"closed":"off";
     micError=reason;draw();
     busy=true;
-    req.then(()=>{
-      if(gen!==epoch)return;
-      if(task==="flag")status.textContent="Call reported to support.";
+    req.then(data=>{
+      if(gen!==epoch||locked(data))return;
+      if(task==="flag"&&data.state==="closed"){
+        status.textContent="Call reported to support.";
+      }else if(data.state==="off"){
+        busy=false;sync();
+      }else unavailable();
     }).catch(()=>{
-      if(gen===epoch)status.textContent="Microphone off. Could not confirm the request.";
-    }).finally(()=>{if(gen===epoch){busy=false;schedule();}});
+      if(gen===epoch)unavailable();
+    }).finally(()=>{if(gen===epoch&&state==="closed")busy=false;});
   }
   function fail(){
     if(!pc)return;
-    stop("leave","Couldn’t connect directly. Try a different network or use match chat.");
+    stop("leave","Couldn't connect directly. Try a different network or use match chat.");
+  }
+  // Check the exact call and side again after every async boundary that
+  // could leave a previously accepted invitation stale.
+  async function ready(gen,data){
+    try{
+      if(arguments.length===1)data=await ask("status");
+      if(gen!==epoch)return false;
+      if(locked(data))return false;
+      if(!data||data.error){unavailable();return false;}
+      if(!visible()||data.state!=="ready"||data.call!==call||data.caller!==caller){
+        if(data.state==="closed"||data.state==="off"){reset(data.state);draw();schedule();}
+        else unavailable();
+        return false;
+      }
+      if(stream)renew();
+      return true;
+    }catch{
+      if(gen===epoch)unavailable();
+      return false;
+    }
   }
   async function signal(peer,type){
+    const gen=epoch;
     const desc=type==="offer"?await peer.createOffer():await peer.createAnswer();
     if(peer!==pc)return;
     await peer.setLocalDescription(desc);
@@ -111,25 +155,34 @@ export function setupVoice(){
     });
     if(peer!==pc)return;
     if(!peer.localDescription.sdp.includes("a=candidate:")){fail();return;}
+    if(!await ready(gen)||peer!==pc)return;
     const result=await ask(type,{sdp:peer.localDescription.sdp});
-    if(peer===pc&&(result.state!=="ready"||result.call!==call))fail();
+    if(peer===pc)await ready(gen,result);
   }
   async function join(){
-    if(state!=="ready"||joining||pc||offline||document.hidden||document.body.dataset.focus84)return;
+    if(state!=="ready"||joining||pc||offline||!visible())return;
     const gen=epoch;
     joining=true;micError="";draw();
     let media;
+    if(!await ready(gen)||gen!==epoch||!visible())return;
     try{
       media=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
     }catch{
       if(gen===epoch){joining=false;micError="Microphone unavailable. Check site permissions or use text chat.";draw();}
       return;
     }
-    if(gen!==epoch||state!=="ready"||document.hidden){media.getTracks().forEach(t=>t.stop());return;}
-    stream=media;joining=false;
+    if(gen!==epoch||state!=="ready"||!visible()){media.getTracks().forEach(t=>t.stop());return;}
+    // Permission can be pending for minutes. Keep the track private and
+    // disabled until both grants and the original call are confirmed again.
+    stream=media;
+    stream.getAudioTracks().forEach(t=>t.enabled=false);
+    renew();
+    if(!await ready(gen)||gen!==epoch||stream!==media)return;
+    joining=false;
     try{
       const peer=pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.cloudflare.com:3478"}]});
       const track=stream.getAudioTracks()[0];
+      track.enabled=true;
       track.onended=()=>{if(peer===pc)stop("leave","Microphone disconnected.");};
       peer.addTrack(track,stream);
       peer.ontrack=e=>{
@@ -142,14 +195,14 @@ export function setupVoice(){
         if(peer.connectionState==="connected")clearTimeout(expiry);
         draw();
       };
-      expiry=setTimeout(fail,32000);
+      expiry=setTimeout(()=>{if(peer===pc)fail();},32000);
       draw();
       if(caller)await signal(peer,"offer");
       if(peer===pc)sync();
     }catch{if(gen===epoch)stop("leave","Voice connection unavailable. Try match chat.");}
   }
   async function sync(task="status"){
-    if(!id||!supported||document.hidden||document.body.dataset.focus84)return;
+    if(!visible()||state==="unverified"||state==="closed")return;
     if(busy){
       if(task!=="status")status.textContent="Checking the call. Please try again in a moment.";
       return;
@@ -158,17 +211,16 @@ export function setupVoice(){
     busy=true;clearTimeout(timer);
     try{
       const data=await ask(task,{received:!!pc?.remoteDescription});
-      if(gen!==epoch)return;
-      if(data.error==="slow"){
-        if(pc||joining){stop("leave","Voice paused. Microphone off.");return;}
-        status.textContent="Please wait before trying again.";return;}
-      if(!["off","pending","invited","ready","closed","elsewhere"].includes(data.state))throw Error();
-      if((call&&data.call!==call)||(state==="ready"&&data.state!=="ready")){
-        reset();
-        if(data.state==="closed")state="closed";
+      if(gen!==epoch||locked(data))return;
+      if(data.error||!["off","pending","invited","ready","closed","elsewhere"].includes(data.state))throw Error();
+      if(["ready","pending","invited"].includes(data.state)&&
+        (typeof data.call!=="string"||!data.call||typeof data.caller!=="boolean"))throw Error();
+      if(call&&(data.call!==call||data.caller!==caller||(state==="ready"&&data.state!=="ready"))){
+        reset(["off","closed","elsewhere"].includes(data.state)?data.state:"checking");
         draw();schedule();return;
       }
       state=data.state;call=data.call;caller=data.caller;offline=false;
+      if(state==="ready"&&stream)renew();
       draw();
       if(state==="ready"&&data.sdp&&pc&&!pc.remoteDescription){
         const peer=pc;
@@ -179,14 +231,19 @@ export function setupVoice(){
       }
     }catch{
       if(gen!==epoch)return;
-      if(pc||joining){stop("leave","Connection lost. Microphone off.");return;}
-      offline=true;draw();
+      unavailable();
     }finally{if(gen===epoch){busy=false;schedule();}}
   }
-  box.ontoggle=()=>{if(box.open)sync();};
+  box.ontoggle=()=>{
+    if(!box.open)return;
+    // A locked call makes no background requests. Reopen to check again.
+    if(state==="unverified"){reset();draw();}
+    sync();
+  };
   function suspend(){
-    clearTimeout(timer);
-    if(pc||joining||state==="ready")stop("leave","Voice stopped when the call controls were hidden.");
+    if(state==="closed"||state==="unverified")return;
+    if(call&&(state==="ready"||state==="pending"))ask("leave").catch(()=>{});
+    reset();draw();
   }
   // Focus mode hides the controls, so it must never leave a live mic behind.
   new MutationObserver(()=>document.body.dataset.focus84?suspend():sync())
@@ -194,6 +251,8 @@ export function setupVoice(){
   document.addEventListener("visibilitychange",()=>document.hidden?suspend():sync());
   window.addEventListener("pagehide",suspend);
   window.addEventListener("offline",suspend);
+  window.addEventListener("online",()=>sync());
+  window.addEventListener("pageshow",e=>{if(e.persisted)sync();});
   return next=>{
     if(id===next)return;
     if(id&&call&&(state==="ready"||state==="pending"))ask("leave").catch(()=>{});

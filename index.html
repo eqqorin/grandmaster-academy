@@ -10,7 +10,8 @@
     content="default-src 'self'; img-src 'self' data:; frame-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'"
   />
   <link rel="modulepreload" href="config.js?v=warm1" />
-  <link rel="modulepreload" href="members81.js?v=122" />
+  <link rel="modulepreload" href="members81.js?v=131" />
+  <script defer src="return131.js?v=131"></script>
   <script defer src="profile-storage.js?v=109"></script><meta name="referrer" content="no-referrer" /><meta
     name="apple-mobile-web-app-capable"
     content="yes"
@@ -591,6 +592,7 @@
   <script type="module" src="beta-account100.js?v=123"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
   <link rel="stylesheet" href="features123.css?v=130" />
+  <link rel="stylesheet" href="safety131.css?v=131" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -641,6 +643,7 @@
             <button class="link86" data-visit="lesson86"><span data-t="demo">See how it works</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
           </div>
           <p class="free86"><strong><span data-t="free">100% free.</span></strong> <span data-t="ads">No subscriptions. No advertisements.</span></p>
+          <div role="navigation" aria-label="About and policies" class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
           <a class="reddit127" href="https://www.reddit.com/r/GrandmasterAcademy/" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="Reddit · r/GrandmasterAcademy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path d="M4 17a8 8 0 0 1-2-5.5C2 6.8 6.4 3 12 3s10 3.8 10 8.5S17.6 20 12 20a11 11 0 0 1-4-.7L3 21z"/><path d="M7 11.5h.1m4.9 0h.1m4.9 0h.1"/></svg>Reddit · r/GrandmasterAcademy<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
         </div>
       </div>
@@ -1115,7 +1118,7 @@
             <div id="chatActions"></div>
           </details>
           <details id="voice96" hidden>
-            <summary id="voiceTitle96">Voice chat · Off</summary>
+            <summary id="voiceTitle96">Voice chat · Verified adults only</summary>
             <p id="voiceInfo96"></p>
             <div id="voiceControls96"></div>
             <small role="status" id="voiceStatus96"></small>
@@ -2125,6 +2128,13 @@
         <div id="retry81" hidden><button type="button" id="retryLogin81">Try again</button> <button type="button" id="leave81">Sign out</button></div>
         <div id="cloud" hidden>
           <div id="credentials">
+            <div class="rules131">Read our <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a> before signing up.</div>
+            <form id="ageGate131" hidden autocomplete="off">
+              <label for="years131">How old are you?</label>
+              <input id="years131" type="text" maxlength="3" pattern="[0-9]{1,3}" inputmode="numeric" autocomplete="off" required aria-describedby="ageNote131" placeholder="Age in years">
+              <small id="ageNote131" role="status">We check your answer on this device and immediately discard the number.</small>
+              <button class="primary" type="submit">Continue</button>
+            </form>
             <label id="remember108"><input id="stay108" type="checkbox" checked> Stay signed in on this device</label>
             <div class="controls"><button hidden id="google" type="button"><span data-t="google">Continue with Google</span></button><button hidden id="apple" type="button">Sign in with Apple</button></div>
 
@@ -2151,6 +2161,18 @@
           <div id="sync" hidden>
             <div id="device109" hidden><p id="deviceText109" role="status"></p><button type="button" id="keep109">Stay signed in on this app</button></div>
             <button type="button" id="pushAccount118">Push notifications</button>
+            <details id="adult131">
+              <summary>Adult verification &amp; voice chat</summary>
+              <p>Voice chat requires two ID-verified adults and agreement from both players. Verification is optional. You can play without it.</p>
+              <p id="idState131" role="status" aria-live="polite">Voice chat is locked. No ID checks are available right now.</p>
+              <div id="idEnroll131" hidden>
+                <p>Didit will check your ID and compare your face with a live selfie. Other players will see an adult badge if you pass. Only use your own ID. Keep your verification link private.</p>
+                <label class="affirm131"><input id="idConsent131" type="checkbox" autocomplete="off"> <span>I am 18 or older and agree to start the ID and face check with Didit.</span></label>
+                <button type="button" id="idStart131">Continue to Didit</button>
+              </div>
+              <button type="button" id="idCheck131" hidden>Check verification status</button>
+              <p>Never email or message an ID. <a href="/privacy/#voice" target="_blank" rel="noopener">How verification works</a></p>
+            </details>
             <details id="adminPanel" hidden>
               <summary><span class="seal116"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6 5.5 5L12 4l3.5 7L21 6l-2.3 11H5.3zM6 20h12"/></svg></span><span>Admin dashboard</span><span class="close116">Close</span><i aria-hidden="true"></i></summary>
               <div class="workspace116">
@@ -2260,6 +2282,7 @@
             <button id="pushData">Upload device progress</button
             ><button id="pullData">Restore cloud copy</button></div><button id="logout">Sign out</button
             ><details><summary>Privacy &amp; account management</summary>
+              <p class="rules131"><a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
               <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Stockfish. Review flags alone never cause a penalty.</p>
               <p class="privacy115">The Academy saves sign-in streaks, reward choices and referral credit with your account. Your title style, equipped titles, avatar frame and featured achievements are visible to other members. Ranked three-minute Mixed Rush scores also count toward the Weekly Cup.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><button id="exportData">Download my data</button><button id="erase">Delete cloud account</button></details>
           </div>
@@ -2303,6 +2326,7 @@
         <label><input type="radio" name="skill" value="1600"> Master <b>1600</b></label>
       </fieldset>
       <small>Eqqo, our founder, will be your first friend and send you a welcome message. You can unfollow anytime in Friends.</small>
+      <label class="affirm131"><input type="checkbox" name="age13" autocomplete="off" required><span>I am at least 13 years old and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <p id="setupStatus81" role="alert"></p>
       <button type="submit" class="primary">Start playing</button>
       <button type="button" id="later81">Sign out</button>
@@ -2356,7 +2380,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v130 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v131 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
@@ -2372,7 +2396,8 @@
   <script type="module" src="academy.js?v=125"></script>
   <script type="module" src="online.js?v=125"></script>
   <script type="module" src="gallery.js?v=123"></script>
-  <script type="module" src="players.js?v=125"></script>
+  <script type="module" src="adult131.js?v=131"></script>
+  <script type="module" src="players.js?v=131"></script>
 <script type="module" src="discord-admin.js?v=123"></script>
 <script type="module" src="study.js?v=125"></script>
 <script type="module" src="boards.js?v=125"></script>

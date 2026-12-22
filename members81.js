@@ -33,14 +33,14 @@ export async function verifyProfile(api,clear) {
     };
     form.onsubmit=async event=>{
       event.preventDefault();
-      if(save.disabled||!form.reportValidity())return;
+      if(save.disabled||!form.reportValidity()||!form.elements.age13.checked)return;
       const rating=Number(form.elements.skill.value);
       if(![400,800,1200,1600].includes(rating))return;
       if(/^guest/i.test(name.value)){notice.textContent="Choose a name that doesn’t start with Guest.";return;}
       save.disabled=true;
       notice.textContent="Creating your player profile…";
       try{
-        const ok=await api("/rest/v1/rpc/academy_first_profile",{player_name:name.value.trim(),starting_rating:rating});
+        const ok=await api("/rest/v1/rpc/academy_first_profile",{player_name:name.value.trim(),starting_rating:rating,age_13_plus:form.elements.age13.checked});
         // Another tab may already have committed the profile.
         if(ok!==true && !(await api("/rest/v1/rpc/academy_membership",{}))?.handle){
           notice.textContent="This name is unavailable. Try another username.";

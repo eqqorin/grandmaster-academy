@@ -9,6 +9,7 @@ const status=message=>{el("playersStatus").textContent=message};
 const result={W:"Win",D:"Draw",L:"Loss"};
 const clock=g=>(g.rated?"Rated":"Casual")+" · "+(g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60+" min + "+g.inc+" sec");
 function player(el,code) {
+  el.dataset.handle131=el.textContent.replace(/^vs /,"");
   const icon=flag(code);
   if (icon) el.prepend(icon);
 }
