@@ -846,3 +846,67 @@ body [data-bot124]:not([data-bot124=""])::before{background-image:url("data:imag
     position:absolute;bottom:-3px;left:-4px;box-shadow:0 0 0 2px var(--ui-panel)
   }
 }
+
+/* fair126.css */
+@container admin116 (min-width:766px) {
+  #adminPanel #overview116 .quick116 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#fair126 {width:min(calc(100vw - 22px),840px);font-variant-numeric:tabular-nums}
+#fair126 * {box-sizing:border-box;min-width:0}
+#fair126 .content115 {container:fair / inline-size;overflow-wrap:anywhere}
+#fair126 .titleLine115 {margin:0 0 3px}
+#fair126 :is(h3,h4,p) {margin:0;text-align:left;color:var(--ui-text);line-height:1.45}
+#fair126 h3 {font:700 19px/1.25 var(--title94,Georgia)}
+#fair126 h4 {font:700 16px/1.4 var(--sans94,system-ui);margin:2px 0 6px}
+#fair126 small,#fair126 p {display:block;font-size:13px;line-height:1.55;color:var(--ui-muted)}
+#fair126 p strong {color:var(--ui-text)}
+#fair126 .row126,#fair126 .actions126,#fair126 .tags126 {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#fair126 .row126 {justify-content:space-between;margin:16px 0 10px}
+#fair126 .row126:has([role=status]:empty) {display:none}
+#fair126 .actions126 {margin:12px 0 4px}
+body #fair126 .content115 :is(button,select) {
+  background:var(--soft94,var(--ui-bg))!important;color:var(--ui-text)!important;
+  font:600 14px/1.3 var(--sans94,system-ui);padding:9px 13px;min-height:42px;
+  width:auto;border-radius:10px;margin:0;border:1px solid var(--ui-line);box-shadow:none!important
+}
+body #fair126 .content115 select {font-size:16px;flex:1 1 168px;max-width:100%}
+body #fair126 .content115 button:hover {border-color:var(--ui-accent)}
+body #fair126 .content115 .primary126 {
+  color:var(--ui-accent)!important;border-color:color-mix(in srgb,var(--ui-accent) 55%,transparent);
+  background:color-mix(in srgb,var(--ui-accent) 10%,var(--ui-panel))!important
+}
+#fair126 .counts126,#fair126 .players126,#fair126 .replay126 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#fair126 .counts126 {grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#fair126 .counts126,#fair126 .empty126,#fair126 .game126 {border:1px solid var(--ui-line);border-radius:14px}
+#fair126 .counts126>div {display:grid;align-content:space-between;gap:6px;padding:14px}
+#fair126 .counts126>div+div {border-left:1px solid var(--ui-line)}
+#fair126 .counts126 strong {font-size:26px;line-height:1.2}
+#fair126 .counts126>div:nth-child(2) strong {color:var(--ui-accent)}
+#fair126 .game126 {margin:9px 0;overflow:hidden;background:var(--ui-panel)}
+#fair126 summary {display:flex;gap:12px;align-items:center;justify-content:space-between;
+  cursor:pointer;min-height:48px;list-style:none;padding:14px 16px;font-size:15px}
+#fair126 summary::-webkit-details-marker {display:none}
+#fair126 summary::after {content:"+";flex:none;font-size:20px;color:var(--ui-accent)}
+#fair126 details[open]>summary::after {content:"−"}
+#fair126 .tags126 {margin-top:6px}
+#fair126 .tags126 span {font-size:12px;color:var(--ui-muted);border:1px solid var(--ui-line);border-radius:7px;padding:3px 8px}
+#fair126 .tags126 .flag126,#fair126 .flag126,#fair126 .guide126 summary,#fair126 .puzzle126 summary {color:var(--ui-accent)}
+#fair126 .flag126 {font-size:13px}
+#fair126 .detail126 {border-top:1px solid var(--ui-line);padding:14px 16px}
+#fair126 .players126>div {background:var(--soft94,var(--ui-bg));border-radius:11px;padding:12px}
+#fair126 .detail126 p,#fair126 .guide126 p {margin-bottom:7px}
+#fair126 .entry126 {padding:10px 0}
+#fair126 .entry126+.entry126 {border-top:1px solid var(--ui-line)}
+#fair126 .empty126 {padding:24px 14px;text-align:center}
+#fair126 .guide126 summary {padding-inline:0;font-weight:600}
+#fair126 .replay126 {align-items:center;margin-top:14px}
+#fair126 .replay126 select {margin-top:8px!important}
+#fair126 .fairBoard126 {width:100%;max-width:350px;aspect-ratio:1;align-self:start;margin:0 auto}
+@container fair (max-width:540px) {
+  #fair126 .players126,#fair126 .replay126 {grid-template-columns:1fr}
+  #fair126 .counts126>div {padding:10px 7px}
+  #fair126 .counts126 small {font-size:12px;line-height:1.3}
+  #fair126 .counts126 strong {font-size:22px}
+  #fair126 .detail126,#fair126 summary {padding:12px}
+  #fair126 .actions126 button {flex:1 1 auto}
+}
