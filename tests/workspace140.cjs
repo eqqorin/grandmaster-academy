@@ -73,6 +73,7 @@ async function check(browser,w){
     assert.equal(db.get('1').doc.chapters.length,2);
     await click(edit,'‹ Study');
     await click(hub,'Master games');await click(hub,'Predict moves');
+    await edit.locator('[data-st-square]').first().waitFor();
     assert.equal(await edit.locator('[data-st-square]').count(),64);
     await click(edit,'End practice');
     await click(edit,'‹ Study');
