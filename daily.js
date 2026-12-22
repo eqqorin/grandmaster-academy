@@ -164,6 +164,8 @@ function preview(c) {
         "",
         ((i % 8) + (i >> 3)) % 2 ? "night67" : "light67",
       );
+    if (i % 8 === 0) tile.dataset.rank = cell(j)[1];
+    if (i >= 56) tile.dataset.file = cell(j)[0];
     if (p)
       tile.append(
         window.academyPiece(type.indexOf(p.type) + (p.color === "b" ? 6 : 0)),

@@ -13,6 +13,7 @@ const game=new Chess();
 let side,color,from="",last=null,done=false,busy=false;
 let current,practice,assignment;
 const local=window.academyLocalProfile==="guest";
+document.body.dataset.coords=window.academyBoardTheme.read().coords==="off"?"off":"on";
 if(playtest){
   el("rating82").insertAdjacentHTML("beforebegin",`
     <strong id="playtestProgress" role="status" aria-atomic="true">Checking playtest progress…</strong>

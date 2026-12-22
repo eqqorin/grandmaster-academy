@@ -1,0 +1,57 @@
+/* Keep notation outside the playing area, including on occupied corners.
+   The equal left and bottom gutters keep the 64 targets square. */
+body[data-coords=on] :is(
+  #studyBoard, #tboard, #rushBoard, #board67, #board66, #duelBoard113,
+  .yt-board, .sc-board-panel .board, #shareBoard112,
+  #puzzle78, #dailyBoard78, #peek67, .trainingMini117,
+  #board.dailyPuzzle121, #pa97board, #raceBoard99, #phBoard99, #queueBoard99, #double97 .dtBoard
+) {
+  --edge121:clamp(17px,3.9vmin,22px);
+  --label121:clamp(12px,2.7vmin,15px);
+  box-sizing:border-box;
+  padding:2px 2px var(--edge121) var(--edge121);
+  background:#272435;
+  direction:ltr;
+
+  & > :is([data-rank],[data-file],.sq) {position:relative;overflow:visible}
+  & > [data-rank]::before {content:attr(data-rank)}
+  & > [data-file]::after {content:attr(data-file)}
+
+  & > [data-rank]::before, & > [data-file]::after,
+  & > .sq .coord[data-letter]::before, & > .sq .coord[data-letter]::after,
+  & > button > :is(.rank,.file) {
+    display:grid;
+    place-items:center;
+    position:absolute;
+    color:#f6dfb4;
+    font:700 var(--label121)/1 AcademySans,system-ui,sans-serif;
+    text-shadow:none;
+    pointer-events:none;
+    user-select:none;
+  }
+  & > [data-rank]::before, & > .sq .coord[data-letter]::before, & > button > .rank {
+    inset:0 100% 0 auto;
+    width:var(--edge121);
+  }
+  & > [data-file]::after, & > .sq .coord[data-letter]::after, & > button > .file {
+    inset:100% 0 auto 0;
+    height:var(--edge121);
+  }
+}
+body[data-coords=on] :is(#peek67,#dailyBoard78,#club117 .training117 .trainingMini117) {
+  --edge121:12px;
+  --label121:9px;
+  background:#272435!important;
+  padding:1px 1px var(--edge121) var(--edge121);
+}
+@media (max-width:560px) {
+  body[data-coords=on] #double97 .dtOptions:not(.dtStack) .dtBoard {
+    --edge121:13px;
+    --label121:10px;
+  }
+  body[data-coords=on] #double97 .dtOptions:not(.dtStack) .dtBoard > [data-rank]::before,
+  body[data-coords=on] #double97 .dtOptions:not(.dtStack) .dtBoard > [data-file]::after {display:grid}
+}
+body[data-coords=off] #board.dailyPuzzle121 :is(.rank,.file),
+body[data-coords=off] #pa97board [data-rank]::before,
+body[data-coords=off] #pa97board [data-file]::after {display:none}

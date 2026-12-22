@@ -2,7 +2,7 @@ import { rpc } from "./gallery.js?v=99";
 import { signedIn } from "./account.js?v=99";
 import { initReferral115, mountReferral115 } from "./referral115.js?v=115";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=115";
-import { mountWeekly115 } from "./weekly115.js?v=117";
+import { mountWeekly115 } from "./weekly115.js?v=121";
 import { mountRewards115 } from "./rewards115.js?v=117";
 import { mountBeta115 } from "./beta115.js?v=115";
 

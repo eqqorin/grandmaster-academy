@@ -131,6 +131,7 @@ module.exports = async function(browser,baseURL,width) {
     await find("#rushStart").click();
     await find("#rushBoard [data-square]").first().waitFor();
     await boardFits("#rushBoard");
+    await require("./coordinates121.cjs")(find("#rushBoard"));
     stage="Rush survival solve and next board";
     const {Chess}=await import("../assets/chess.mjs");
     const first=await rushPuzzle();

@@ -5,6 +5,7 @@ const path=require("node:path");
 const http=require("node:http");
 const {chromium,webkit}=require("playwright-core");
 const base=path.resolve(__dirname,"..");
+const coordinates=require("./coordinates121.cjs");
 const problems=require("../assets/problems.json");
 const types={html:"text/html",js:"text/javascript",mjs:"text/javascript",css:"text/css",svg:"image/svg+xml",woff2:"font/woff2",json:"application/json",webmanifest:"application/manifest+json",png:"image/png",webp:"image/webp",tsv:"text/tab-separated-values"};
 const server=http.createServer((req,res)=>{
@@ -48,6 +49,8 @@ async function check(browser,baseURL,width) {
   try {
     await go("?go=home");
     await expect("#home");
+    await expect("#puzzle78 [data-square]");
+    await coordinates(find("#puzzle78"));
     await page.getByRole("button",{name:/Sign in to see player alerts/}).click();
     await expect("#access90[open] #passwordLogin");
     await find("#dismissAccount90").click();
@@ -57,6 +60,18 @@ async function check(browser,baseURL,width) {
     await expect("#lab #studyBoard button");
     await page.waitForFunction(()=>document.querySelector("#mastery97").textContent.replace(/\D/g,"").endsWith("104213"));
     await fits("Adaptive puzzles");
+    const corner=await coordinates(find("#studyBoard"));
+    await find("#rotate").click();
+    await coordinates(find("#studyBoard"),corner==="a8"?"h1":"a8");
+    await find("#rotate").click();
+    const setCoords=value=>find("#coordChoice").evaluate((select,v)=>{
+      select.value=v;
+      select.dispatchEvent(new Event("change",{bubbles:true}));
+    },value);
+    await setCoords("off");
+    assert.equal(await find("#studyBoard .coord").first().isVisible(),false);
+    await setCoords("on");
+    await coordinates(find("#studyBoard"),corner);
     const ids=new Set();
     for(let n=0;n<8;n++){
       const title=await find("#level").innerText();
@@ -67,6 +82,7 @@ async function check(browser,baseURL,width) {
     await find("#puzzleModes97 [data-go=tactics]").click();
     const line=["e1e8","g5g7","d5f6","e4d5","e8e1","a1e1"];
     for(const [i,move] of line.entries()){
+      if(i===0||i===4)await coordinates(find("#tboard"),i===0?"a8":"h1");
       await playLine("#tboard",[move]);
       if(i<5)await page.waitForFunction(n=>document.querySelector("#ttitle").textContent==="Puzzle "+n,i+2);
       if(i===4){
@@ -153,6 +169,7 @@ async function check(browser,baseURL,width) {
     console.log("On-demand puzzle:",await find("#level").innerText());
     await go("puzzle/");
     await expect("#board button");
+    await coordinates(find("#board"));
     const {bank}=await import("../puzzle/bank.js");
     const day=await page.evaluate(()=>Math.floor(Date.now()/86400000));
     const daily=problems.find(row=>row[0]===bank[day%bank.length][0]);

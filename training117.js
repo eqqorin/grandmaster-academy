@@ -113,11 +113,14 @@ function miniBoard(parent,chess,launch){
   const board=button(parent,"",launch,"trainingMini117");
   board.setAttribute("aria-label","Solve the position as "+side(chess.turn()));
   const squares=chess.board().flat();
-  if(chess.turn()==="b")squares.reverse();
+  const black=chess.turn()==="b";
   const style=document.body.dataset.pieceStyle;
-  for(const piece of squares){
+  for(let i=0;i<64;i++){
+    const j=black?63-i:i,piece=squares[j];
     const square=add(board,"span");
     square.setAttribute("aria-hidden","true");
+    if(i%8===0)square.dataset.rank=8-(j>>3);
+    if(i>=56)square.dataset.file="abcdefgh"[j%8];
     if(piece){
       const ix="kqrbnp".indexOf(piece.type)+(piece.color==="b"?6:0);
       if(window.academyPiece)square.append(window.academyPiece(ix,style==="vector2",style==="heritage"));

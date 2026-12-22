@@ -64,6 +64,10 @@ function board(id, fen, black = false) {
     const sq = "abcdefgh"[i % 8] + (8 - (i >> 3));
     const tile = document.createElement("span"), piece = g.get(sq);
     tile.dataset.square = sq;
+    if (id === "puzzle78" || id === "dailyBoard78") {
+      if (n % 8 === 0) tile.dataset.rank = sq[1];
+      if (n >= 56) tile.dataset.file = sq[0];
+    }
     if (((i >> 3) + i) % 2) tile.className = "night67";
     if (piece) tile.append(window.academyPiece("kqrbnp".indexOf(piece.type) + (piece.color === "w" ? 0 : 6)));
     frag.append(tile);

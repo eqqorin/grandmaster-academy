@@ -129,6 +129,12 @@ function draw() {
       ? (p.color === "w" ? "♔♕♖♗♘♙" : "♚♛♜♝♞♟")["kqrbnp".indexOf(p.type)]
       : "";
     b.setAttribute("aria-label", s + (p ? " " + p.color + " " + p.type : ""));
+    if (i % 8 === 0 || i >= 56) {
+      const label = document.createElement("span");
+      label.className = "coord";
+      label.textContent = s;
+      b.append(label);
+    }
     b.onclick = () => select(s);
     root.append(b);
   }
