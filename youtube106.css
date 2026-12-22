@@ -76,3 +76,35 @@ body :is(#dashboard62,#lab) .ytFeed108 button:not(.sq){
  #dashboard62 #youtubeHome108 .ytFeed108{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
  body #dashboard62 #youtubeHome108 .ytFeed108 button:not(.sq){flex-direction:column;justify-content:center;text-align:center;padding:7px}
 }
+
+/* Member dashboard moves training and spotlight into the main grid. */
+body.member94 #dashboard62 .deck78 {
+ grid-template-areas:"play play shorts" "recent recent lesson" "recent recent review" "training training opponent";
+ grid-template-rows:auto auto auto auto;
+ align-items:stretch
+}
+.member94 #dashboard62 .deck78 #today67 {grid-area:training}
+.member94 #dashboard62 .deck78 #recommend78 {grid-area:opponent;display:flex;flex-direction:column}
+.member94 #dashboard62 #recommend78 .recBody78 {flex:1;align-items:center}
+.member94 #dashboard62 #today67 .sub67 label {flex:0 1 auto}
+@container(min-width:821px){
+ .member94 #dashboard62 #youtubeHome108 {display:flex;flex-direction:column}
+ .member94 #dashboard62 #youtubeHome108 .ytFeed108:has(>button:nth-child(3)) {flex:1;grid-template-rows:repeat(3,1fr);gap:10px}
+}
+@container(max-width:820px){
+ body.member94 #dashboard62 .deck78 {
+  grid-template-areas:"play play" "recent recent" "shorts shorts" "lesson review" "training training" "opponent opponent"
+ }
+}
+@media(min-width:1050px){
+ #home.withChat96 #lounge96 {
+  height:auto;max-height:clamp(410px,calc(100dvh - 110px),820px)
+ }
+ #home.withChat96 #lounge96 .stream96 {flex:0 1 auto}
+ #home.withChat96 #lounge96 #feed96 {flex:0 1 auto}
+ #home.withChat96 #lounge96 #empty96:not([hidden]) {position:static;padding:20px 16px}
+ #home.withChat96 #lounge96 #feed96:empty {padding:0}
+}
+@container(min-width:821px){
+ body.member94 #dashboard62 .deck78 .card78 {min-height:82px;padding-block:7px}
+}
