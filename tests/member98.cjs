@@ -27,6 +27,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
+  const storedDMs=[],lobby112=[];
+  let pinned=null;
   let onlineTotal=7, automaticFriend=false, welcomeReads=0;
   const welcome={sender:"Eqqo",body:"Hey "+handle+", welcome to Grandmaster Academy! ♟",sent:new Date().toISOString(),unread:true};
   let betaStatus=null, betaFull=setupOnly==="full";
@@ -175,6 +177,24 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
             {...betaRequest,handle:"NewKnight",id:"local-application",status:betaFull?"accepted":"pending",
               ...(manager&&betaFull?{test:reward()}:{})}
           ]});
+        }
+        case "academy_match85":return send({available:["Eqqo"],waits:[],allow:false});
+        case "academy_chat112":{
+          assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+          const {op,payload}=body;
+          if(op==="unread")return send({unread:0});
+          if(op==="inbox")return send({items:[{handle:"Eqqo",founder:true,unread:0,preview:"Welcome",sent:welcome.sent}],unread:0});
+          if(op==="thread"||op==="dm"){
+            assert.ok(automaticFriend);
+            assert.equal(payload.handle,"Eqqo");
+            if(op==="dm"&&!storedDMs.some(m=>m.id===payload.nonce))
+              storedDMs.push({id:payload.nonce,kind:payload.kind,body:payload.body,ref:payload.ref,sent:new Date().toISOString(),mine:true});
+            return send({items:[{kind:"welcome",id:"welcome",body:welcome.body,sent:welcome.sent,mine:false},...storedDMs],founder:true,handle:"Eqqo",unread:0});
+          }
+          if(op==="pin")pinned={handle,body:payload.body,sent:new Date().toISOString()};
+          if(op==="post")lobby112.push({...payload,id:payload.nonce,handle,mine:true,founder:true,sent:new Date().toISOString()});
+          if(op==="remove")lobby112.splice(lobby112.findIndex(a=>a.id===payload.id),1);
+          return send({slot:1,items:lobby112,admin:true,pin:pinned});
         }
         case "academy_welcome111":
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
@@ -525,11 +545,16 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         await el("#welcomeLink111").waitFor({state:"hidden"});
         assert.equal(welcomeReads,1);
         await fits("Friends welcome");
+        if(setupOnly==="email"){
+          phase="Direct messages and challenge from chat";
+          await require("./mail112.cjs")(page,assert);
+        }
         await el("#circle button:has-text('Refresh')").first().click();
         await visible("#circle .welcome111:not([open]) summary");
         assert.equal(welcomeReads,1);
         await el("#circle .welcome111 summary").click();
         await visible("#circle .welcome111 p");
+        page.once("dialog",d=>d.accept());
         await el("#circle button:has-text('Unfollow')").click();
         await visible("#circle p:has-text('No connections yet')");
         await el("#circle .welcome111").waitFor({state:"hidden"});
@@ -580,6 +605,30 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       return recent.top>=play.bottom-1 && recent.top<rect("#focus79").top && recent.left<play.right;
     }),"Recent matches should sit below Play Online");
     assert.equal(await el("#archive78 h2").innerText(),"Recent Matches");
+
+    phase="Lobby actions must fit outside the message rail";
+    if(mobile)await el("#showLobby96").click();
+    await el("#say96").fill("Hello gamers");
+    await el("#send112").click();
+    await visible("#feed96 .founder112");
+    await el("#feed96 .more112").click();
+    const remove112=el("#chatActions112").getByRole("button",{name:"Remove message",exact:true});
+    await remove112.waitFor();
+    assert.ok(await remove112.evaluate(b=>{
+      const rect=b.getBoundingClientRect();
+      return rect.width>=210 && rect.height<66 && rect.left>=0 && rect.right<=innerWidth &&
+        rect.top>=0 && rect.bottom<=innerHeight && b.scrollWidth<=b.clientWidth+1;
+    }),"Remove message must be a readable, unobstructed action");
+    await remove112.click();
+    await el("#chatActions112").getByRole("button",{name:"Remove",exact:true}).click();
+    await el("#feed96 article").waitFor({state:"hidden"});
+    await el("#managePin112").click();
+    await el("#chatActions112 textarea").fill("New puzzle today");
+    await el("#chatActions112").getByRole("button",{name:"Pin announcement",exact:true}).click();
+    await visible("#pin112 p");
+    assert.equal(await el("#pin112 p").textContent(),"New puzzle today");
+    if(mobile)await el("#hideLobby96").click();
+    console.log("Lobby posting, menu layout, removal and pin passed",width);
 
     phase="Player alerts shows the site total independently of private names";
     await el("#activityBell").click();

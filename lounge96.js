@@ -1,3 +1,7 @@
+import { messages112 } from "./messages112.js?v=112";
+import { pickShare112, shareCard112 } from "./share112.js?v=112";
+import { challenge112 } from "./challenge112.js?v=112";
+
 // AI-written queue prompts. Rotate on server time, without sending member text to an AI.
 const prompts = [
   "Have five minutes? Try a casual blitz game and look for a better reply after each check.",
@@ -23,7 +27,7 @@ const make = (tag, text, parent) => {
 export function setupLounge(rpc, request, signedIn) {
   const panel=byId("lounge96"), sheet=byId("sheet96"), home=byId("home");
   const show=byId("showLobby96"), feed=byId("feed96"), more=byId("new96");
-  const input=byId("say96"), form=byId("write96"), send=form.querySelector("button");
+  const input=byId("say96"), form=byId("write96"), send=byId("send112");
   const notice=byId("notice96"), empty=byId("empty96");
   const wide=matchMedia("(min-width:1050px)");
   let opened=false, compact=false, enabled=false, timer, generation=0, busy=false, pending;
@@ -43,42 +47,145 @@ export function setupLounge(rpc, request, signedIn) {
     b.type="button";b.onclick=fn;
     return b;
   }
+  const actions=byId("chatActions112"),pin=byId("pin112"),manage=byId("managePin112");
+  const attach=byId("attach112");
+  let currentPin=null, canPin=false;
+  function closeActions(){
+    if(actions.open)actions.close();
+  }
+  function menu(title){
+    actions.replaceChildren();
+    const head=make("header","",actions);
+    make("h2",title,head).id="chatTitle112";
+    const close=button(head,"×",closeActions);
+    close.setAttribute("aria-label","Close menu");
+    if(!actions.open)actions.showModal();
+  }
+  actions.addEventListener("click",e=>{
+    if(e.target!==actions)return;
+    const r=actions.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeActions();
+  });
+  function action(label,fn,danger=false){
+    const b=button(actions,label,fn);
+    b.className="action112"+(danger?" danger112":"");
+    return b;
+  }
+  function confirmTask(title,prompt,label,task,payload){
+    menu(title);
+    make("p",prompt,actions);
+    action(label,()=>{closeActions();sync(task,payload);},true);
+    action("Cancel",closeActions);
+  }
+  function leavePanel(){
+    closeActions();
+    if(sheet.open)toggle(false);
+  }
+  function editPin(body=currentPin?.body||""){
+    if(!canPin)return;
+    menu("Announcement");
+    make("p","This stays at the top of the lobby until an admin replaces or removes it.",actions);
+    const field=make("textarea","",actions);
+    field.maxLength=280;field.rows=4;field.placeholder="Write an announcement";
+    field.setAttribute("aria-label","Announcement");
+    field.value=body;
+    const save=action(currentPin?"Update announcement":"Pin announcement",()=>{
+      if(!field.value.trim())return;
+      closeActions();sync("pin",{body:field.value.trim()});
+    });
+    field.oninput=()=>{save.disabled=!field.value.trim();};
+    field.oninput();
+    if(currentPin)action("Unpin",()=>confirmTask("Unpin announcement?","It will disappear from the lobby.","Unpin","unpin",{}),true);
+  }
+  manage.onclick=()=>editPin();
+  byId("lobbyMail112").onclick=()=>{leavePanel();messages112();};
+  async function pick(type){
+    closeActions();
+    try{
+      const selected=await pickShare112(type);
+      if(!active()||!selected)return;
+      await sync("post",{...selected,nonce:crypto.randomUUID()});
+    }catch{notice.textContent="Couldn’t open sharing. Try again.";}
+  }
+  attach.onclick=()=>{
+    menu("Share in the lobby");
+    make("p","All members can see what you share. Keep personal details private.",actions);
+    action("Share a game",()=>pick("game"));
+    action("Share a puzzle",()=>pick("puzzle"));
+  };
+  function options(item,admin){
+    menu(item.mine?"Your message":item.handle);
+    make("blockquote",item.body,actions);
+    const data={id:item.id,handle:item.handle};
+    if(!item.mine){
+      if(item.friend)action("Message",()=>{leavePanel();messages112(item.handle);});
+      action("Challenge",async()=>{closeActions();await challenge112(item.handle);});
+      action("View profile",()=>{leavePanel();window.openAcademyPlayer(item.handle);});
+    }
+    if(admin && item.mine && item.kind==="text")action("Use as announcement",()=>editPin(item.body));
+    if(item.mine||admin)action("Remove message",()=>confirmTask("Remove message?",
+      "This will remove the message from the lobby for everyone.","Remove","remove",data),true);
+    if(!item.mine){
+      action("Report message",()=>confirmTask("Report message?",
+        "Send this message to Academy support and hide it for you.","Report","report",data),true);
+      action("Block player",()=>confirmTask("Block "+item.handle+"?",
+        "This ends your friendship, removes private messages and prevents invitations.","Block","block",data),true);
+    }
+  }
   function row(item,admin) {
     const article=document.createElement("article");
-    const head=make("div","",article);
+    const initials=make("span",item.handle[0].toUpperCase(),article);
+    initials.className="avatar112";
+    initials.setAttribute("aria-hidden","true");
+    const body=make("section","",article);
+    const head=make("header","",body);
     const name=make("strong",item.mine?"You":item.handle,head);
     name.classList.toggle("own96",item.mine);
-    const date=new Date(item.sent);
-    make("time",date.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),head).dateTime=item.sent;
-    const details=make("details","",head);
-    make("summary","•••",details).setAttribute("aria-label","Message options for "+name.textContent);
-    const actions=make("div","",details);
-    const action=(label,prompt,task)=>button(actions,label,()=>{
-      details.open=false;
-      if(!busy && confirm(prompt)) sync(task,{id:item.id,handle:item.handle});
-    });
-    if(!item.mine){
-      action("Report","Hide this message and send it to Academy support for review?","report");
-      action("Block","Block "+item.handle+"? This ends chats and prevents private invitations.","block");
+    if(item.founder){
+      const crown=make("span","♛",head);
+      crown.title="Founder";
+      crown.className="founder112";
+      crown.setAttribute("role","img");
+      crown.setAttribute("aria-label","Founder");
+      article.classList.add("byFounder112");
     }
-    if(item.mine||admin)action("Remove","Remove this message for everyone?","remove");
-    make("p",item.body,article);
+    const date=new Date(item.sent);
+    make("time",date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),head).dateTime=item.sent;
+    if(item.kind==="game"||item.kind==="puzzle")body.append(shareCard112(item));
+    else make("p",item.body,body);
+    const menuButton=button(article,"•••",()=>options(item,admin));
+    menuButton.className="more112";
+    menuButton.setAttribute("aria-label","Message options for "+name.textContent);
+    menuButton.setAttribute("aria-haspopup","dialog");
     return article;
   }
   function render(data) {
     if(!Array.isArray(data.items)||!Number.isInteger(data.slot))throw Error("Unavailable");
     if(lastSlot!==data.slot){
       byId("nudge96").textContent=prompts[data.slot % prompts.length];
-      byId("prompt96").hidden=false;
+
       lastSlot=data.slot;
     }
+    const changed=currentPin?.sent!==data.pin?.sent;
+    currentPin=data.pin||null;
+    manage.hidden=!(canPin=!!data.admin);
+    pin.hidden=!currentPin;
+    if(currentPin && changed){
+      pin.querySelector("strong").textContent=currentPin.handle;
+      pin.querySelector("p").textContent=currentPin.body;
+      pin.open=true;
+    }
+    byId("prompt96").hidden=!!data.items.length||!!currentPin;
     const near=!cards.size||feed.scrollHeight-feed.scrollTop-feed.clientHeight<48;
     const ids=new Set(data.items.map(i=>i.id));
     for(const [id,n] of cards)if(!ids.has(id)){n.remove();cards.delete(id);}
     let fresh=false;
     data.items.forEach((item,i)=>{
-      if(cards.has(item.id))return;
+      const prev=cards.get(item.id);
+      if(prev && prev.dataset.friend===String(item.friend))return;
+      if(prev)prev.remove();
       const n=row(item,data.admin);
+      n.dataset.friend=String(item.friend);
       cards.set(item.id,n);
       feed.insertBefore(n,feed.children[i]||null);
       fresh=true;
@@ -91,6 +198,8 @@ export function setupLounge(rpc, request, signedIn) {
     }
   }
   function controls(){
+    attach.disabled=busy||!connected;
+    manage.disabled=busy;
     send.disabled=busy||!input.value.trim()||!connected;
   }
   async function sync(task="lobby", payload={}) {
@@ -104,15 +213,19 @@ export function setupLounge(rpc, request, signedIn) {
         await request("social",{task:"block",name:payload.handle});
         if(gen!==generation)return;
       }
-      const data=await rpc("academy_room96",{task:task==="block"?"lobby":task,payload});
+      const data=await rpc("academy_chat112",{op:task==="block"?"lobby":task,payload});
       if(gen!==generation)return;
       if(data?.error==="slow"){notice.textContent="Slow down a little. Try again shortly.";return;}
+      if(data?.error){notice.textContent="That action isn’t available anymore.";return;}
       render(data);
       if(!connected)notice.textContent="";
       connected=true;
-      if(task==="send"&&input.value.trim()===payload.body){input.value="";pending=null;}
+      if(task==="post"&&payload.kind==="text"&&input.value.trim()===payload.body){input.value="";pending=null;}
       if(task==="report")notice.textContent="Reported to support and hidden for you.";
-      if(task==="block")notice.textContent="Player blocked.";
+      if(task==="block"){
+        notice.textContent="Player blocked.";
+        window.dispatchEvent(new Event("friendBlocked112"));
+      }
     }catch{
       if(gen!==generation)return;
       connected=false;
@@ -139,6 +252,7 @@ export function setupLounge(rpc, request, signedIn) {
     const desktop=wide.matches && !compact && here;
     const mobile=!wide.matches && opened && here;
     if(!mobile && sheet.open)sheet.close();
+    if(!mobile && !desktop)closeActions();
     if(mobile){
       sheet.append(panel);
       panel.hidden=false;
@@ -172,10 +286,12 @@ export function setupLounge(rpc, request, signedIn) {
   wide.addEventListener("change",()=>{opened=false;layout();});
   window.addEventListener("visit",()=>{opened=false;queueMicrotask(layout);});
   window.addEventListener("academyReady",layout);
+  window.addEventListener("friendBlocked112",()=>{if(enabled&&!busy)sync();});
   window.addEventListener("pageshow",layout);
   document.addEventListener("visibilitychange",layout);
   window.addEventListener("identityChanged",()=>{
     clearTimeout(timer);generation++;busy=enabled=connected=opened=false;
+    closeActions();pin.hidden=manage.hidden=true;canPin=false; currentPin=null;
     input.value=notice.textContent="";pending=null;cards.clear();feed.replaceChildren();
     if(sheet.open)sheet.close();
     panel.hidden=show.hidden=true;home.classList.remove("withChat96");
@@ -186,6 +302,6 @@ export function setupLounge(rpc, request, signedIn) {
     const body=input.value.trim();
     if(!body||busy||!connected)return;
     if(pending?.body!==body)pending={body,nonce:crypto.randomUUID()};
-    sync("send",pending);
+    sync("post",{...pending,kind:"text"});
   };
 }

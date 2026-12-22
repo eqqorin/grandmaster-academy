@@ -1,0 +1,43 @@
+body:has(#challenge112[open]) {overflow:hidden}
+#challenge112 {
+  box-sizing:border-box; width:min(426px,calc(100vw - 24px)); max-height:90dvh;
+  padding:clamp(16px,4.8vw,23px); border:1px solid var(--ui-line); margin:auto;
+  border-radius:20px; color:var(--ui-text); background:var(--ui-panel);
+  box-shadow:0 14px 60px #07051066; font-family:var(--sans94,system-ui); text-align:left;
+  overscroll-behavior:contain
+}
+#challenge112::backdrop {background:rgba(7,5,16,.68)}
+#challenge112>div {position:relative; padding-right:44px}
+#challenge112 small {display:block; font-size:13px; font-weight:700; color:var(--ui-accent)}
+#challenge112 h2 {font:700 24px/1.25 var(--title94,Georgia)!important; margin:5px 0 0; overflow-wrap:anywhere}
+#challenge112>div button {
+  position:absolute; right:-6px; top:-4px; width:44px; min-height:44px; font-size:24px; padding:0;
+  border:0; box-shadow:none; color:var(--ui-muted)!important; background:transparent!important
+}
+#challenge112 fieldset {margin:18px 0 0; padding:0; border:none; min-width:0}
+#challenge112 legend {font-size:14px; font-weight:700; margin-bottom:10px; padding:0}
+#challenge112 fieldset>div {display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr))}
+#challenge112 fieldset button {
+  display:grid; align-content:center; justify-items:center; gap:4px; min-width:0; min-height:66px;
+  margin:0; padding:8px 2px; border-radius:11px; box-shadow:none;
+  background:var(--soft94,var(--ui-bg))!important; color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important
+}
+#challenge112 fieldset strong {font-size:16px; line-height:1.25}
+#challenge112 fieldset span {font-size:12px; line-height:1.25; font-weight:500; color:var(--ui-muted)}
+#challenge112 fieldset button[aria-pressed="true"] {
+  border-color:var(--ui-accent)!important; color:var(--ui-accent)!important;
+  box-shadow:inset 0 0 0 1px var(--ui-accent)
+}
+#challenge112 p {margin:10px 0; font-size:14px; line-height:1.45; color:var(--ui-muted); overflow-wrap:anywhere}
+#challenge112 #challengeNote112 {border-top:1px solid var(--ui-line); padding-top:12px; margin:16px 0; color:var(--ui-text)}
+#challenge112 #sendChallenge112 {
+  width:100%; min-height:48px; font-size:16px; font-weight:700; border-radius:12px; border:0;
+  color:var(--ui-ink)!important; background:var(--gilt92,var(--ui-action))!important
+}
+#challenge112 button:disabled {opacity:.6}
+#challenge112 button:focus-visible {outline:2px solid var(--ui-accent); outline-offset:2px}
+@media(max-width:340px) {
+  #challenge112 fieldset>div {gap:6px}
+  #challenge112 fieldset strong {font-size:14px}
+}

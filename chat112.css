@@ -1,0 +1,117 @@
+/* Chat shares the Academy palette in both light and dark mode. */
+#lounge96,#chatActions112 {
+  --ink112:var(--ui-text);--fog112:var(--ui-muted);--gold112:var(--ui-accent);
+  --tint112:color-mix(in srgb,var(--ui-accent) 9%,var(--ui-panel));
+  --veil112:color-mix(in srgb,var(--ui-text) 5%,transparent)
+}
+#home #lounge96 .heading96 {
+  background:linear-gradient(115deg,var(--tint112),transparent 80%);
+  padding:7px 7px 7px 15px;gap:3px;flex:none
+}
+#lounge96 .heading96>svg {margin-right:5px;width:18px}
+#home #lounge96 .heading96 h2 {font-size:19px!important;white-space:nowrap}
+#lounge96 .heading96 button,#lounge96 #hideLobby96 {
+  min-width:36px;height:40px;min-height:40px;border-radius:10px;position:relative
+}
+#lounge96 .heading96 button:hover,#lounge96 .more112:hover {background:var(--veil112)!important}
+#lounge96 #pin112,#lounge96 #prompt96 {
+  flex:none;margin:12px 12px 3px;border:1px solid var(--ui-line);background:var(--tint112);
+  border-radius:12px;padding:10px 12px
+}
+#lounge96 #pin112 {max-height:140px;overflow:auto}
+#lounge96 #pin112 summary {font-size:13px;color:var(--gold112);font-weight:700;min-height:24px}
+#lounge96 #pin112 strong {display:block;margin-top:7px;font-size:13px}
+#lounge96 #prompt96 #queue96 {min-height:34px}
+#lounge96 #feed96 {padding:4px 13px 8px;scroll-padding:8px}
+#lounge96 #feed96:empty {padding:0}
+#lounge96 #feed96 article {
+  display:grid;align-items:start;grid-template-columns:32px minmax(0,1fr) 36px;
+  gap:9px 8px;padding:13px 0 11px;position:relative;overflow-wrap:normal
+}
+#lounge96 #feed96 article+article {border-color:var(--ui-line)}
+#feed96 .avatar112 {
+  display:grid;place-items:center;background:var(--veil112);color:var(--ink112);
+  font:700 14px var(--sans94);height:32px;border-radius:50%;border:1px solid var(--ui-line)
+}
+#feed96 .byFounder112 .avatar112 {background:var(--gilt92);color:#32230e;border-color:transparent}
+#feed96 .founder112 {color:var(--gold112);font-size:16px;line-height:1}
+#lounge96 #feed96 section {min-width:0;padding:0;margin:0}
+#lounge96 #feed96 article header {
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:21px;
+  margin:0;padding:0;background:none;position:static;box-shadow:none;border:none
+}
+#feed96 article header strong {font-size:14px;overflow-wrap:anywhere;line-height:1.3}
+#feed96 article time {font-size:11px;margin-left:3px}
+#lounge96 #feed96 article p {margin:3px -32px 0 0;line-height:1.5;overflow-wrap:anywhere}
+#home #lounge96 #feed96 .more112 {
+  width:38px;min-width:38px;min-height:36px;line-height:1;
+  color:var(--fog112)!important;letter-spacing:1px;align-self:start;
+  margin-top:-7px;border-radius:10px;text-decoration:none
+}
+#lounge96 #write96 {flex:none;padding:11px 10px 0;gap:6px;align-items:center}
+#home #lounge96 #write96 #attach112 {
+  flex:0 0 35px;width:35px;background:var(--veil112)!important;color:var(--gold112)!important;
+  min-height:42px;border-radius:11px
+}
+#lounge96 #write96 #say96 {border-radius:12px;font-size:16px;min-height:42px;padding-inline:10px;margin:0}
+#say96::placeholder {font-size:14px}
+#home #lounge96 #write96 #send112 {min-height:42px;flex:0 0 42px}
+#lounge96 small.policy96 {flex:none;padding:9px 8px 12px;font-size:11px;text-align:center}
+#lounge96 #notice96:empty {display:none}
+#lounge96 #notice96 {overflow-wrap:anywhere}
+#home #feed96 button.shareCard112 {display:flex;margin-top:6px;max-width:100%;white-space:normal;min-width:0}
+#sheet96 #lounge96 .stream96 {flex:1 1 auto}
+#sheet96 #lounge96 #feed96 {flex:1 1 auto}
+#sheet96.keyboard96 #pin112 {display:none}
+@media(max-width:360px){
+  #home #lounge96 .heading96 {padding-left:10px;gap:1px}
+  #home #lounge96 .heading96 h2 {font-size:17px!important}
+}
+@media(max-height:580px){
+  #home #lounge96 #prompt96,#home #lounge96 .policy96 {display:none}
+  #home #lounge96 #pin112 {max-height:70px}
+  #home #lounge96 #write96 {padding-block:8px}
+}
+/* A top-layer dialog keeps every action outside the scrolling message list. */
+body #chatActions112 {
+  position:fixed;inset:0;box-sizing:border-box;margin:auto;
+  width:min(352px,calc(100vw - 28px));max-width:100%;max-height:min(85dvh,620px);
+  padding:14px;background:var(--ui-panel);color:var(--ink112);border:1px solid var(--ui-line);
+  border-radius:20px;box-shadow:0 16px 68px #0006;overflow:auto;overscroll-behavior:contain;
+  font:400 15px/1.5 var(--sans94,system-ui)
+}
+#chatActions112::backdrop {background:#090717a6;backdrop-filter:blur(3px)}
+body:has(#chatActions112[open]) {overflow:hidden}
+body #chatActions112 header {
+  position:static;display:flex;align-items:center;justify-content:space-between;
+  padding:0 0 0 4px;margin:0 0 8px;border:0;background:none;box-shadow:none;gap:6px
+}
+body #chatActions112 header h2 {font:700 21px/1.25 var(--title94,Georgia)!important;overflow-wrap:anywhere;min-width:0;margin:0}
+body #chatActions112 header button {font-size:24px;background:none!important;color:var(--fog112)!important;flex:0 0 44px;padding:0;min-height:44px;box-shadow:none;border:0}
+#chatActions112 blockquote,#chatActions112 p {
+  margin:0 4px 14px;overflow-wrap:anywhere;color:var(--fog112);
+  font-size:15px;line-height:1.5;max-height:25dvh;overflow:auto
+}
+#chatActions112 blockquote {padding-left:12px;border-left:2px solid var(--gold112)}
+body #chatActions112 .action112 {
+  display:flex;align-items:center;width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;
+  padding:12px 15px;min-height:46px;background:var(--veil112)!important;
+  font:700 15px/1.4 var(--sans94,system-ui);color:var(--ink112)!important;
+  border:1px solid var(--ui-line);border-radius:12px;margin:6px 0 0;
+  box-shadow:none;justify-content:flex-start
+}
+body #chatActions112 .action112:hover {background:var(--tint112)!important;border-color:var(--gold112)}
+body #chatActions112 .danger112 {color:#ff9d9d!important}
+body[data-ui=light] #chatActions112 .danger112 {color:#9c2633!important}
+body #chatActions112 textarea {resize:vertical;box-sizing:border-box;width:100%;font:16px/1.5 var(--sans94);padding:10px;border-radius:12px;color:var(--ink112);background:var(--ui-bg);border:1px solid var(--ui-line)}
+#circle .mail112 {display:flex;align-items:center;gap:10px;justify-content:flex-start}
+#circle .mail112 button {min-height:44px}
+#circle .mail112 small {color:var(--ui-muted)}
+body #lounge96 .badge112,body #circle .badge112,body .badge112 {border-radius:12px;background:var(--ui-action);color:var(--ui-ink)!important;display:inline-grid;place-items:center;padding:0 5px;min-width:18px;font:700 11px/18px system-ui;margin-left:6px}
+body .badge112[hidden] {display:none!important}
+#lobbyMail112 .badge112 {position:absolute;right:-2px;top:0;margin:0}
+body #dashboard62 #unread112:not([hidden]){
+  width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;
+  margin:0 0 12px;color:var(--ui-accent)!important;background:var(--ui-panel)!important;border:1px solid var(--ui-line);border-radius:11px
+}
+#circle #reply112 {min-height:42px;margin-bottom:6px}

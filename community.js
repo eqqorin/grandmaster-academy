@@ -1,3 +1,5 @@
+import { messages112 } from "./messages112.js?v=112";
+import { challenge112 } from "./challenge112.js?v=112";
 import { rpc } from "./gallery.js?v=99";
 import { setupActivity } from "./activity.js?v=110";
 import { request, prepareSearch } from "./online.js?v=104";
@@ -78,6 +80,7 @@ async function loadWelcome(inFriends = false) {
     }
     add(welcome, "p", message.body);
     add(welcome, "small", "Private · Automatic welcome from the founder");
+    button(welcome,"Reply to "+message.sender,()=>messages112(message.sender)).id="reply112";
     welcome.open = message.unread || openingWelcome;
     openingWelcome = false;
     welcome.hidden = false;
@@ -98,6 +101,52 @@ async function loadWelcome(inFriends = false) {
 }
 window.addEventListener("academyReady", () => loadWelcome(view === "circle"));
 window.addEventListener("online", () => loadWelcome(view === "circle"));
+const mailBar=add(friendsRoot,"div","","mail112");
+const inbox=button(mailBar,"Messages",()=>messages112(),"primary");
+const count=add(inbox,"span","","badge112");
+count.hidden=true;
+const mailNote=button(el("dashboard62"),"",()=>messages112());
+mailNote.id="unread112";
+mailNote.hidden=true;
+link.after(mailNote);
+let badgeVersion=0, badgeTimer;
+function showUnread(n){
+  if(!Number.isSafeInteger(n)||n<0)return;
+  badgeVersion++;
+  for(const badge of [count,el("lobbyMail112").querySelector(".badge112")]){
+    badge.textContent=n>99?"99+":String(n);
+    badge.hidden=!n;
+  }
+  mailNote.hidden=!n;
+  mailNote.textContent=n+(n===1?" new message":" new messages")+" →";
+}
+function scheduleBadge() {
+  clearTimeout(badgeTimer);badgeTimer=null;
+  if(!signedIn()||document.hidden||window.inMatch)return;
+  badgeTimer=setTimeout(checkBadge,window.academyEco?60000:25000);
+}
+async function checkBadge(){
+  clearTimeout(badgeTimer);badgeTimer=null;
+  if(!signedIn()||document.hidden||window.inMatch)return;
+  if(!el("messages112")?.open && navigator.onLine){
+    const version=++badgeVersion;
+    try{
+      const data=await rpc("academy_chat112",{op:"unread",payload:{}});
+      if(version===badgeVersion && signedIn())showUnread(data?.unread);
+    }catch{}
+  }
+  scheduleBadge();
+}
+window.addEventListener("mail112",event=>showUnread(event.detail.unread));
+window.addEventListener("welcomeRead112",()=>{link.hidden=true;});
+window.addEventListener("academyReady",checkBadge);
+window.addEventListener("friendBlocked112",()=>{
+  if(view==="circle")friends();
+  else loadWelcome();
+  checkBadge();
+});
+document.addEventListener("visibilitychange",checkBadge);
+window.addEventListener("visit",()=>{if(!window.inMatch&&!badgeTimer)scheduleBadge();});
 const cards = add(friendsRoot, "div", "", "panel stack66");
 async function friends() {
   const ticket = ++version;
@@ -126,7 +175,7 @@ async function friends() {
     add(
       cards,
       "small",
-      "Follow each other to become friends. To send a private challenge, open Play online, choose a time, then tap Challenge a friend.",
+      "Mutual friends can message and challenge each other. Unfollowing clears the conversation for both players.",
     );
     const note = add(cards, "small");
     visible.onchange = async () => {
@@ -163,12 +212,18 @@ async function friends() {
         button(r, p.handle + (p.online ? " · Online" : ""), () =>
           window.openAcademyPlayer(p.handle),
         );
+        if(p.friend){
+          button(r,"Message",()=>messages112(p.handle));
+          button(r,"Challenge",()=>challenge112(p.handle));
+        }
         const op = p.blocked ? "unblock" : p.following ? "unfollow" : "follow";
         button(
           r,
           p.blocked ? "Unblock" : p.following ? "Unfollow" : "Follow back",
           async () => {
+            if(p.friend && op==="unfollow" && !confirm("Unfollow "+p.handle+"? This clears your direct messages for both players."))return;
             await call(op, { name: p.handle });
+            checkBadge();
             activity.refresh();
             await friends();
           },
@@ -198,7 +253,10 @@ window.addEventListener(
         r = row(root);
       const action = (text, task) =>
         button(r, text, async () => {
+          if(rel?.friend && task==="unfollow" && !confirm("Unfollow "+handle+"? This clears your direct messages for both players."))return;
           await call(task, { name: handle });
+          checkBadge();
+          if(view==="circle")friends();else loadWelcome();
           activity.refresh();
           await load();
         });
@@ -213,7 +271,7 @@ window.addEventListener(
             confirm(
               "Block " +
                 handle +
-                "? This removes follows, ends chat and prevents private invitations. Public matches can still pair you.",
+                "? This removes follows, clears direct messages for both players and prevents private invitations. Public matches can still pair you.",
             )
           ) {
             await call("block", { name: handle });
@@ -341,6 +399,8 @@ window.addEventListener("visit", ({ detail }) => {
 window.addEventListener("identityChanged", () => {
   authRev++;
   version++;
+  showUnread(0);
+  checkBadge();
   clearWelcome();
   openingWelcome = false;
   if (view !== "circle") loadWelcome();

@@ -613,6 +613,10 @@
   <script type="module" src="beta-status100.js?v=102"></script>
   <script type="module" src="beta-account100.js?v=105"></script>
   <link rel="stylesheet" href="youtube106.css?v=109" />
+  <link rel="stylesheet" href="chat112.css?v=112" />
+  <link rel="stylesheet" href="share112.css?v=112" />
+  <link rel="stylesheet" href="challenge112.css?v=112" />
+  <link rel="stylesheet" href="messages112.css?v=112" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1268,29 +1272,28 @@
       </div>
     <aside id="lounge96" hidden aria-label="Lobby chat">
       <div class="heading96">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3h-7l-6 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8M8 12h5"/></svg>
-        <h2>Lobby chat</h2>
-        <button id="hideLobby96" aria-label="Close lobby chat" title="Close lobby chat">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
-        </button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3h-7l-6 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8M8 12h5"/></svg><h2>Lobby chat</h2>
+        <button id="managePin112" hidden type="button" aria-label="Manage announcement" title="Manage announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3l6 6-2 1-4 4-1 5-9-9 5-1 4-4z M10 14l-7 7"/></svg></button>
+        <button id="lobbyMail112" type="button" aria-label="Messages" title="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span hidden class="badge112"></span></button>
+        <button id="hideLobby96" aria-label="Close lobby chat" title="Close lobby chat" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14 M19 5 5 19"/></svg></button>
       </div>
+      <details id="pin112" hidden><summary>Pinned announcement</summary><strong></strong><p></p></details>
       <div id="prompt96" hidden>
-        <div><strong>Academy Coach</strong><small>Automated</small></div>
-        <p id="nudge96"></p><button id="queue96">Play online →</button>
+        <strong>Academy Coach</strong><small> · Automated</small>
+        <p id="nudge96"></p><button id="queue96" type="button">Play online →</button>
       </div>
       <div class="stream96">
         <p id="empty96">Connecting…</p>
         <div id="feed96" role="log" aria-label="Member messages" aria-relevant="additions" tabindex="0"></div>
-        <button id="new96" hidden>New messages ↓</button>
+        <button type="button" id="new96" hidden>New messages ↓</button>
       </div>
       <small id="notice96" role="status"></small>
       <form id="write96">
+        <button type="button" id="attach112" title="Share a game or puzzle" aria-label="Share a game or puzzle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M12 5v14"/></svg></button>
         <input id="say96" aria-label="Lobby message" placeholder="Message the lobby" required maxlength="280" autocomplete="off">
-        <button type="submit" title="Send" aria-label="Send lobby message" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 21 3l-8 18-2-8zM11 13 21 3"/></svg>
-        </button>
+        <button type="submit" id="send112" title="Send" aria-label="Send lobby message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 21 3l-8 18-2-8zM11 13 21 3"/></svg></button>
       </form>
-      <small class="policy96">Members only · Last 24 hours<br>Be kind. Keep personal details private.</small>
+      <small class="policy96">Members only · Messages last 24 hours</small>
     </aside>
     <dialog id="sheet96" aria-label="Lobby chat"></dialog>
     <div class="activity62" id="liveCounts98" hidden>
@@ -2234,6 +2237,8 @@
         </div>
       </div>
     </section>
+  <dialog id="share112" aria-labelledby="shareTitle112"><div class="board" id="shareBoard112"></div></dialog>
+  <dialog id="chatActions112" aria-labelledby="chatTitle112"></dialog>
   <dialog id="yt106" aria-labelledby="yt-title106">
     <header><h2 id="yt-title106">YouTube Puzzles</h2><button type="button" aria-label="Close YouTube puzzles">✕</button></header>
     <article><div class="board yt-board"></div></article>
@@ -2327,10 +2332,10 @@
 <script type="module" src="discord-admin.js?v=99"></script>
 <script type="module" src="study.js?v=104"></script>
 <script type="module" src="boards.js?v=104"></script>
-<script type="module" src="community.js?v=111"></script>
+<script type="module" src="community.js?v=112"></script>
 <script type="module" src="daily.js?v=104"></script>
 <script type="module" src="hub.js?v=104"></script>
-<script type="module" src="dashboard.js?v=108"></script>
+<script type="module" src="dashboard.js?v=112"></script>
 <script type="module" src="mentor80.js?v=99"></script>
 <script type="module" src="personal84.js?v=104"></script>
 <script type="module" src="experience85.js?v=99"></script>
