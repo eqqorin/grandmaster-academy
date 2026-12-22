@@ -47,6 +47,7 @@ create function cron.schedule(text,text,text) returns bigint language sql as $$s
 \ir ../supabase/migrations/202612210018_push118.sql
 create function academy_push.scheduled() returns void language plpgsql as $$begin return;end$$;
 \ir ../supabase/migrations/202612210020_dispatch118.sql
+\ir ../supabase/migrations/202612210021_wake118.sql
 create function public.sample118(i int) returns jsonb language sql as $$
  select jsonb_build_object('subscription',jsonb_build_object(
    'endpoint','https://fcm.googleapis.com/fcm/fixture-only-'||i,
