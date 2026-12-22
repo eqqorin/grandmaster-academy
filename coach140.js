@@ -427,7 +427,18 @@ export function mountCoach(host,options={}){
     }
     if(type==="personal"||type==="openings"){
       shortcuts.replaceChildren();
-      return message(q,personalPlan(memory(),type==="openings"));
+      const plan=personalPlan(memory(),type==="openings");
+      const parent=message(q,plan);
+      if(parent&&options.onPractice){
+        const opening=type==="openings";
+        const italian=opening&&plan.includes("Italian Game");
+        const label=opening?(italian?"Practice the Italian":"Practice the Queen’s Gambit"):"Open weekly coaching";
+        button(add(parent,"div",null,"c14-tools"),label,()=>{
+          if(safe())options.onPractice(opening?(italian?"opening-1-a":"opening-5-a"):null);
+        });
+        log.scrollTop=log.scrollHeight;
+      }
+      return parent;
     }
     if(type==="help")return message(q,"I’m not sure which chess idea you mean. Ask me about a threat or a square, compare two legal moves, or tap a move on the board.");
     if(type==="choose")return message(q,"Which move should we compare?",intent.choices);
@@ -528,7 +539,7 @@ export function mountCoach(host,options={}){
   }
   form.onsubmit=e=>{e.preventDefault();const q=input.value.trim();input.value="";ask(q);};
   button(prompts,"Best line",()=>ask("Best line"));
-  if(played)button(prompts,"Explain "+played.san,()=>{
+  if(played)button(prompts,"Original move · "+played.san,()=>{
     lineFen=start;line=[];go(0);ask("Explain "+played.san,{type:"played"});
   });
   for(const [label,prompt] of [["Threats","What is under attack?"],["Plan","What’s the plan?"],["Pawn structure","Read my pawn structure"],["King safety","Check my king safety"],["Piece activity","How can I improve piece activity?"],["My focus","What should I practice?"],["Openings","Which opening suits me?"]])

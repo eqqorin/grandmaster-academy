@@ -360,7 +360,7 @@ function catalogue(parent,api,study){
     });
     const size=6;state.page=Math.max(0,Math.min(state.page||0,Math.ceil(matches.length/size)-1));
     const offset=state.page*size;
-    label.textContent=matches.length?(offset+1)+'–'+Math.min(offset+size,matches.length)+' of '+matches.length+' '+word:'No matches. Try a different topic.';
+    label.textContent=matches.length===1?(study?'1 study':'1 lesson'):matches.length?(offset+1)+'–'+Math.min(offset+size,matches.length)+' of '+matches.length+' '+word:'No matches. Try a different topic.';
     prev.disabled=!offset;next.disabled=offset+size>=matches.length;grid.replaceChildren();
     for(const t of matches.slice(offset,offset+size)){
       const card=add(grid,'article','','unit142');

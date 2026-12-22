@@ -53,10 +53,10 @@ body #hub140 .tabs140 button:is(:hover,[aria-pressed=true]){background:color-mix
 .tile140 .row140{margin:auto 0 0;padding-top:8px}
 .share140{padding:10px 14px}
 .share140 summary{color:var(--ui-accent);font-weight:650;cursor:pointer}
-body dialog.dialog140{box-sizing:border-box;position:fixed;width:min(910px,97vw);max-width:97vw;max-height:94dvh;padding:clamp(7px,1.6vw,18px);border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-panel);margin:auto;overflow:auto;overscroll-behavior:contain}
+body dialog.dialog140{box-sizing:border-box;position:fixed;width:min(910px,97vw);max-width:97vw;max-height:94dvh;padding:0 clamp(7px,1.6vw,18px) clamp(7px,1.6vw,18px);border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-panel);margin:auto;overflow:auto;overscroll-behavior:contain}
 .dialog140::backdrop{background:#070a10b8}
 body:has(.dialog140[open]){overflow:hidden}
-body dialog.dialog140>.row140{margin:0;padding:0 6px;position:sticky;top:0;background:var(--ui-panel);z-index:2}
+body dialog.dialog140>.row140{margin:0;padding:7px 6px;position:sticky;top:0;background:var(--ui-panel);z-index:2}
 @media(max-width:500px){
  body #hub140 .tabs140{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  body #hub140 .tabs140 button{padding:7px 3px;font-size:13px}

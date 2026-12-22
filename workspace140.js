@@ -1,4 +1,4 @@
-import {mountAcademyStudies,mountCurriculum} from './curriculum142.js';
+import {mountAcademyStudies,mountCurriculum,startLesson} from './curriculum142.js';
 import {mountWeekly} from './weekly142.js';
 import {mountAnalytics} from './analytics142.js';
 import {today,get,save as save142} from './state84.js?v=84';
@@ -76,6 +76,13 @@ async function ask(ctx){
     check=setInterval(permit,15000);
     body.replaceChildren();
     closing=mountCoach(body,{...ctx,allowed:()=>coach===body&&!locked()&&Date.now()<deadline,
+      onPractice:id=>{
+        dismiss();
+        if(id){startLesson(id,train);return}
+        if(section!=='coach')page('coach');
+        const plan=el('weekly142');plan.querySelector('details').open=true;
+        plan.scrollIntoView({block:'start'});
+      },
       onStudy:({fen,line,title,note})=>{
         const c=chapter(title,fen,line);
         (c.root.kids[0]||c.root).note=note;dismiss();

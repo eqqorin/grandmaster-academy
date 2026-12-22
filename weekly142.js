@@ -112,11 +112,11 @@ export function mountWeekly(host,{train,day,get,save,button,add,row}){
   if(plan.before!=null)add(host,'small','Starting check '+plan.before+'/3'+(plan.after!=null?' · Follow-up '+plan.after+'/3':''));
   const completed=lessons.map(id=>progress[id]?.[5]>=week&&progress[id][5]<=day);
   const first=plan.before!=null,final=plan.after!=null;
-  const reviewed=data.now.games>0;
+  const finished=data.now.games-data.now.results['?'],reviewed=finished>0;
   const actions=[
     ['Starting check','Three positions · First attempts count',first,()=>run(0)],
     ...lessons.map((id,i)=>[byId(id).title,byId(id).level+' · Complete without help',completed[i],()=>startLesson(id,(doc,cb)=>train(doc,cb,'coach'))]),
-    ['Apply it in a game',reviewed?data.now.games+' reviewed this week':'Review a completed game as your side',reviewed,()=>page('gameReview')],
+    ['Apply it in a game',reviewed?finished+' reviewed this week':'Review a completed game as your side',reviewed,()=>page('gameReview')],
     ['Follow-up check','Three different positions in the same skill',final,()=>run(1)]
   ];
   function run(stage){

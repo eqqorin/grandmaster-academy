@@ -222,6 +222,14 @@ async function check(browser,w){
     await modal.locator('.coach140').waitFor();
     await click(modal,'My focus');
     await modal.getByText(/8 minutes/).first().waitFor();
+    await click(modal,'Open weekly coaching');
+    assert(await page.locator('#weekly142 details').first().evaluate(d=>d.open));
+    await click(page.locator('#ask140'),'Ask coach');
+    await click(modal,'Openings');
+    await modal.getByRole('button',{name:/^Practice the (Italian|Queen)/}).click();
+    await btn(edit,'Show answer').waitFor();await click(edit,'‹ Lessons');
+    await page.evaluate(()=>page('coach'));
+    await click(page.locator('#ask140'),'Ask coach');
     await click(modal,'Try Bc4 vs Bb5');
     const answer=modal.locator('.c14-answer').last();
     await answer.getByText(/2 · Bb5/).first().waitFor({timeout:65000});

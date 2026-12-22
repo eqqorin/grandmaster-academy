@@ -6,7 +6,7 @@ import {lessonDoc} from '../curriculum142.js';
 import {weeklyResults142} from '../training.js?v=123';
 
 const now=Math.floor(Date.now()/86400000),week=monday(now);
-const sample=(source,changes={})=>({source,day:now,moves:'e2e4 e7e5',start:new Chess().fen(),side:'w',all:{score:80,n:20},blunders:0,...changes});
+const sample=(source,changes={})=>({source,day:now,moves:'e2e4 e7e5',start:new Chess().fen(),side:'w',result:'1-0',all:{score:80,n:20},blunders:0,...changes});
 const answer=(c,i,success,san=c.root.kids[0].san)=>({chapterIndex:i,fen:c.fen,san,success});
 
 test('Monday UTC rollover, accurate review windows, focus evidence and no invented weaknesses',()=>{
