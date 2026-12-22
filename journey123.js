@@ -1,7 +1,7 @@
-import {mountCoach124} from "./coach124.js?v=124";
-import {safetyIds} from "./insights85.js?v=124";
+import {mountCoach124} from "./coach124.js?v=125";
+import {safetyIds} from "./insights85.js?v=125";
 import {signedIn} from "./account.js?v=123";
-import {dailyQuests123, guide84, nextLesson, startPlan84} from "./academy.js?v=124";
+import {dailyQuests123, guide84, nextLesson, startPlan84} from "./academy.js?v=125";
 import {get,save,el} from "./state84.js?v=84";
 import {Chess} from "./assets/chess.mjs";
 

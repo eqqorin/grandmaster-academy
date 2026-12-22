@@ -1,5 +1,5 @@
 import { analysisSteps97, analyzePuzzle97 } from "./puzzle-analysis97.js?v=97";
-import { recordPuzzle99 } from "./puzzle-log99.js?v=99";
+import { recordPuzzle99 } from "./puzzle-log99.js?v=125";
 
 // Only keep the last completed line in this tab. The starter and lab boards
 // share a slot so the sixth starter stays available when the lab opens.

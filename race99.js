@@ -131,6 +131,7 @@ function race(invite,archive=null) {
       game.move(move.lan);ply++;
       if(ply===line.length || game.isCheckmate()){
         finished=true;
+        window.dispatchEvent(new Event("puzzleSolved125"));
         window.academySound?.play("win");
         const result={ms:elapsed,misses};
         const moves=game.history({verbose:true}).map(m=>m.lan);

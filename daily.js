@@ -3,7 +3,7 @@ import { addPosters } from "./posters.js?v=91";
 // Private practice and public voting are separate. Only a fixed public puzzle can be shared.
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=123";
-import { request } from "./online.js?v=124";
+import { request } from "./online.js?v=125";
 import { drills, complete, record, shareCard } from "./training.js?v=123";
 import {
   today,
@@ -511,6 +511,7 @@ function solve() {
   run.work = {};
   from = "";
   if (linkDay === null) {
+    if (!result.reveal) window.dispatchEvent(new Event("trioSolved125"));
     if (card.id === "mine" && result.clean) {
       const exact = drills(100).find(
         (c) => posKey(c.fen) === posKey(card.fen) && c.bestU === card.line[0],

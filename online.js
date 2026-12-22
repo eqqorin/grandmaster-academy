@@ -117,7 +117,7 @@ function offerPractice99(actions) {
   const search = practice99 = { id:game.id };
   const current = () => visible && !window.inMatch && practice99 === search &&
     game?.id === search.id && publicSearch99(game);
-  import("./queue99.js?v=99").then(({ mountQueue99 }) => {
+  import("./queue99.js?v=125").then(({ mountQueue99 }) => {
     if (current()) search.remove = mountQueue99(actions, current);
   }).catch(() => { if (practice99 === search) disposePractice99(); });
 }
@@ -662,6 +662,7 @@ function showGame(next, latency) {
   el("lobby").hidden = true;
   if (paired || switched) el("match").scrollIntoView({block:"start"});
   if (!window.inMatch && live() && game.seconds<86400) window.dispatchEvent(new Event("liveStart"));
+  if ((paired || switched) && live() && game.seconds>=86400) window.dispatchEvent(new Event("dailyMatchStarted125"));
   if (live()) {
     el("roomCode").value = "";
     el("join79").open = false;
@@ -749,6 +750,7 @@ function showGame(next, latency) {
           (game.rated ? " · " + (d >= 0 ? "+" : "") + d + " " + (game.pool||"Academy") + " Elo" : ""));
     button(actions, "Back to lobby", () => run("lobby"));
     if (game.result !== "cancelled") {
+      if (endedNow && game.moves.length) window.dispatchEvent(new Event("matchFinished125"));
       window.academyResult({
         position: board, board: el("liveBoard"), side: myColor,
         opponent: el("opName").dataset.opponent88,

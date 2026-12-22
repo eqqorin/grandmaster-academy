@@ -1,5 +1,5 @@
 import { puzzles } from "./library-data.js?v=76";
-import { mountPuzzles99, recordPuzzle99 } from "./puzzle-log99.js?v=99";
+import { mountPuzzles99, recordPuzzle99 } from "./puzzle-log99.js?v=125";
 import { PuzzleFlow } from "./puzzle-flow97.js?v=98";
 import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { campaignClock } from "./campaign-clock.js";
@@ -887,6 +887,8 @@ function submit(m) {
   } else {
     finished = true;
     bookmark85(true);
+    // Ordinary Lab solves already emit solved123 through previousPuzzle97.
+    if (!labMode()) window.dispatchEvent(new Event(chapter>=0 || exam.length ? "lessonFinished125" : "puzzleSolved125"));
     const fast = speed.finish(assisted);
     if (timedEvent) el("again").textContent = "Practice again";
     r.total++;

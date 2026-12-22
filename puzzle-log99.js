@@ -251,6 +251,7 @@ function open99(survival,current) {
           pending = false;
         }
       } else {
+        window.dispatchEvent(new Event("puzzleSolved125"));
         window.academySound?.play("correct");
         if (run) void advance(run);
         else {

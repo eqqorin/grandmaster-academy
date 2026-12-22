@@ -219,6 +219,7 @@ function commitMove(m) {
   }
   if (step === row[2].length) {
     score++;
+    window.dispatchEvent(new Event("rushSolved125"));
     window.academySound?.play("win");
     return next();
   }
@@ -328,6 +329,7 @@ async function server(action, uci = null) {
     mode = data.mode;
     score = data.score;
     misses = data.strikes;
+    if (action === "move" && data.result === "solved") window.dispatchEvent(new Event("rushSolved125"));
     const sound = { solved: "win", miss: "incorrect", reply: "move" }[
       data.result
     ];

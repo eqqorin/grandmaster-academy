@@ -1,5 +1,5 @@
 import { liveInput } from "./live-input.js?v=117";
-import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=99";
+import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=125";
 import { ideaFor } from "./move-coach.js?v=75";
 import {premoves} from "./premove.js?v=94";
 function squareLabel(s, p) {
@@ -463,6 +463,8 @@ try {
       }
       g.setHeader("Result", outcome.result);
       if (!announced && last && !window.inMatch) {
+        // Free boards can be populated directly from a finished PGN.
+        if (el("amode").value !== "free") window.dispatchEvent(new Event("botFinished125"));
         const opponent = boss() ? bosses[boss()][0] : el("amode").selectedOptions[0].textContent;
         window.dispatchEvent(new CustomEvent("practiceFinished", { detail: {
           fen: g.fen(), pgn: g.pgn(), side: user, stamp: Date.now(), result: outcome.result,
@@ -857,6 +859,7 @@ try {
     if (cti === ctline.length) {
       ctdone = true;
       if (el("ctmode").value === "exam") {
+        window.dispatchEvent(new Event("openingFinished125"));
         let k = ctkey(ct),
           r = ctrecords[k] || { level: 0 };
         let level = ctwrong || cthints ? 0 : Math.min(7, r.level + 1);

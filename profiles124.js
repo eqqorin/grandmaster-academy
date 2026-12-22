@@ -1,6 +1,6 @@
 import { openings } from "./library-data.js?v=76";
 import { DEFAULT_POSITION } from "./assets/chess.mjs";
-import { history99, indexOpenings, openingGroups, summarize } from "./coach99.js?v=124";
+import { history99, indexOpenings, openingGroups, summarize } from "./coach99.js?v=125";
 import { get, today, scope } from "./state84.js?v=84";
 import { pool } from "./clocks.js?v=94";
 

@@ -1,4 +1,4 @@
-import {raceGhost124} from "./race99.js?v=124";
+import {raceGhost124} from "./race99.js?v=125";
 import {get,save} from "./state84.js?v=84";
 const el=id=>document.getElementById(id);
 const icons={

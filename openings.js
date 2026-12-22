@@ -406,6 +406,7 @@ function advance() {
   if (step === lesson.line.length) {
     finished = true;
     if (mode === "drill") {
+      window.dispatchEvent(new Event("openingFinished125"));
       let r = saved[lesson.id] || { level: 0, attempts: 0 };
       let clean = !mistakes && !hints;
       if (clean) window.reward?.("opening-" + lesson.id);

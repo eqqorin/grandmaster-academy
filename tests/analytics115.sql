@@ -129,3 +129,5 @@ do $$ begin
   assert not exists(select from academy.usage115 where day<=utc115()-90);
 end $$;
 rollback;
+
+\ir retention125.sql

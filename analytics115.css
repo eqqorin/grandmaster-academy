@@ -100,3 +100,33 @@
   #admin115 .usageRow115 {font-size:13px;gap:6px}
   #admin115 .usageRetention115>div {padding:9px}
 }
+
+#admin115 .retention125 {margin-top:14px}
+#admin115 .retention125 .usageRetention115 {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
+#admin115 .retention125 .usageRetention115 + p,
+#admin115 .analytics115 .usageHint125 {margin-top:10px}
+#admin115 .retention125 .usageRetention115>div {border:1px solid var(--ui-line)}
+#admin115 .analytics115 .exit125 {
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--ui-line);padding:8px 0
+}
+#admin115 .analytics115 .exit125 strong {color:var(--ui-accent)}
+#admin115 .analytics115 .usageDefinitions115 summary {min-height:44px}
+#admin115 .analytics115 .usageDefinitions115 + .usageDefinitions115 {margin-top:0;border-top:1px solid var(--ui-line)}
+@container usage115 (max-width:605px) {
+  #admin115 .analytics115 .usageControls115 {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #admin115 .usageControls115 label {display:grid;gap:4px;font-size:13px}
+  #admin115 .usageControls115 select {width:100%;padding-inline:8px}
+  #admin115 .usageControls115 .rangeSelect115 select {padding-inline-end:21px}
+  #admin115 .rangeSelect115::after {right:10px}
+  #admin115 .usageControls115 button {grid-column:1/-1}
+}
+@container usage115 (max-width:350px) {
+  #admin115 .analytics115 .usageControls115 {grid-template-columns:1fr}
+  #admin115 .usageControls115 label {grid-template-columns:auto 1fr;align-items:center;gap:6px}
+  #admin115 .usageControls115 .rangeSelect115 {justify-self:end;width:145px}
+  #admin115 .retention125 .usageRetention115 {gap:5px}
+  #admin115 .retention125 .usageRetention115>div {padding:8px 4px;text-align:center;font-size:13px}
+  #admin115 .usageRetention115 small {font-size:12px}
+  #admin115 .usageRetention115 strong {font-size:19px}
+}

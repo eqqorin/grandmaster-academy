@@ -76,18 +76,29 @@ module.exports=function growth115(handle,isAdmin){
         {area:"learn",metric:"error",count:2,recent:0,peak:0,avg:0}
       ]};
     },
-    academy_analytics115({op,payload}){
+    academy_retention125({op,payload}){
       if(op==="track"){
         assert.deepEqual(Object.keys(payload),["feature"],"Usage events should include only the feature");
         assert.match(payload.feature,/^[a-z]+$/);
-        return {ok:true};
+        return {open:!isAdmin};
       }
       assert.ok(isAdmin,"Only an administrator can request usage reports");
       assert.equal(op,"report");
-      assert.ok([7,30].includes(payload.days));
-      return {from:payload.days===7?"2026-12-15":"2026-11-22",to:"2026-12-21",active:payload.days===7?8:16,
-        returning:5,today:3,new:6,started:4,back:2,eligible1:4,back1:2,eligible7:2,back7:1,
-        features:[{code:"puzzles",players:4},{code:"weekly",players:2}]};
+      assert.ok([1,7,30,90].includes(payload.days));
+      assert.ok(["all","organic","beta","applicants"].includes(payload.group));
+      const wide=payload.days===90, base={from:payload.days===7?"2026-12-15":"2026-09-23",
+        to:"2026-12-21",sessionFrom:"2026-12-19",active:0,returning:0,today:0,new:0,started:0,back:0,
+        eligible1:0,back1:0,eligible7:0,back7:0,eligible30:0,back30:0,
+        session:{home:0,browsed:0,started:0,completed:0,ongoing:0},features:[],returnFeatures:[],exits:[]};
+      if(payload.group==="applicants")return base;
+      if(payload.group!=="all")return {...base,active:payload.group==="organic"?6:2,returning:1,
+        today:1,returnFeatures:[{code:payload.group==="organic"?"rush":"youtube",players:1}]};
+      return {...base,active:payload.days===7?8:16,returning:5,today:3,new:6,started:4,back:2,
+        eligible1:4,back1:2,eligible7:wide?3:0,back7:wide?2:0,eligible30:wide?2:0,back30:0,
+        session:{home:1,browsed:1,started:1,completed:2,ongoing:1},
+        exits:[{code:"training",stage:1,players:1},{code:"puzzles",stage:2,players:1}],
+        features:[{code:"puzzles",players:4},{code:"weekly",players:2},{code:"chat",players:1}],
+        returnFeatures:[{code:"puzzles",players:3},{code:"weekly",players:2}]};
     }
   };
 
@@ -195,10 +206,28 @@ module.exports=function growth115(handle,isAdmin){
     assert.deepEqual(await dialog.locator(".healthGrid123 strong").allTextContents(),["2","1","130 ms","1234 ms"]);
     await fits(dialog);
     await dialog.locator(".health123 summary").click();
+    const retention=dialog.locator(".usageRetention115"), audience=dialog.getByLabel("Player group");
+    assert.deepEqual(await retention.locator("strong").allTextContents(),["50%","67%","0%"]);
+    assert.match(await dialog.locator(".usageGrid115").first().innerText(),/2\s+40%/);
+    const onReturn=dialog.locator(".usageGrid115").first().locator(".usageCard115").last();
+    assert.doesNotMatch(await onReturn.innerText(),/Chat sends/);
+    await dialog.getByText("Where players stopped",{exact:true}).click();
+    await dialog.getByText("Learning menu",{exact:true}).waitFor();
+    await fits(dialog);
     await dialog.getByLabel("Date range").selectOption("7");
     await active.filter({hasText:"8"}).waitFor();
     assert.match(await dialog.locator(".usageRetention115").innerText(),/50%/);
-    assert.match(await dialog.locator(".usageGrid115").innerText(),/Weekly events/);
+    assert.match(await onReturn.innerText(),/Weekly events/);
+    assert.deepEqual(await retention.locator("strong").allTextContents(),["50%","—","—"]);
+    await audience.selectOption("beta");
+    await active.filter({hasText:"2"}).waitFor();
+    assert.match(await onReturn.innerText(),/Daily Sprint/);
+    await audience.selectOption("organic");
+    await active.filter({hasText:"6"}).waitFor();
+    assert.match(await onReturn.innerText(),/Puzzle Rush/);
+    await audience.selectOption("applicants");
+    await dialog.locator(".usageEmpty115").waitFor();
+    assert.deepEqual(await retention.locator("strong").allTextContents(),["—","—","—"]);
     await fits(dialog);
     await dialog.locator("[data-tab=beta]").click();
     await dialog.locator(".betaRows summary").first().waitFor();

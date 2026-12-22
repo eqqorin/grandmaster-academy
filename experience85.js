@@ -1,4 +1,4 @@
-import "./insights85.js?v=124";
+import "./insights85.js?v=125";
 import {el,save,get,today,add} from "./state84.js?v=84";
 import {rpc} from "./gallery.js?v=123";
 import {formatClock} from "./clocks.js?v=94";

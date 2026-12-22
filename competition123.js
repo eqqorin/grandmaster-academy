@@ -1,6 +1,6 @@
 import { formatClock, pool } from "./clocks.js?v=94";
 import { showLeaders } from "./lobby.js?v=123";
-import { request } from "./online.js?v=124";
+import { request } from "./online.js?v=125";
 
 const el=id=>document.getElementById(id);
 const lobby=el("lobby"), leaders=el("leaders"), period=el("period");

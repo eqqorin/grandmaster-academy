@@ -117,6 +117,7 @@ export function mountQueue99(actions, current) {
     last = game.move(move.lan);
     played.push(last.lan);
     if (game.isCheckmate() || played.length === puzzle[2].length) {
+      window.dispatchEvent(new Event("puzzleSolved125"));
       previous = {fen:puzzle[1], moves:played.slice(), title:"Queue practice"};
       analyze.hidden = false;
       render("Solved · "+last.san);

@@ -68,6 +68,7 @@ async function request(op="list",data={},focus=0,practiceDay=""){
     const now=performance.now(), latency=(now-started)/2;
     for(const c of state.cards)if(c.state==="playing")c.until=now+c.remaining-latency;
     const card=state.cards.find(c=>c.slot===focus);
+    if(op==="move"&&card?.state==="solved")window.dispatchEvent(new Event("sprintSolved125"));
     if(op==="move"&&card?.state==="solved"&&card.ms===next.bestMs&&
        (!previousBest||card.ms<previousBest)){
       window.dispatchEvent(new CustomEvent("sprintRecord124",{detail:{ms:card.ms}}));
@@ -405,7 +406,7 @@ function interactive(game,controls,message,submit,locked){
 const canPractice=c=>["missed","expired"].includes(c.state)&&c.moves?.length>0;
 function practice(c){
   // Finished attempts already contain the solution for playback. Use a
-  // fresh, local position. No API call, result event or score mutation.
+  // fresh, local position. A solve can count as training but never submits a ranked move.
   if(!canPractice(c))return;
   clear();
   const ticket=version;
@@ -429,6 +430,7 @@ function practice(c){
     }
     game.move(c.moves[ply++]);
     if(ply===c.moves.length){
+      window.dispatchEvent(new Event("sprintSolved125"));
       board(grid,game,black);
       message.textContent="Practice complete. Your ranked score is unchanged.";
       message.className="sprintSuccess124";

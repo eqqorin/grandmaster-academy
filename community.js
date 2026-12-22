@@ -1,11 +1,11 @@
-import { profile113 } from "./player113.js?v=124";
+import { profile113 } from "./player113.js?v=125";
 import { notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
-import { messages112 } from "./messages112.js?v=124";
-import { createDuel113 } from "./duel113.js?v=123";
+import { messages112 } from "./messages112.js?v=125";
+import { createDuel113 } from "./duel113.js?v=125";
 import { challenge112 } from "./challenge112.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { setupActivity } from "./activity.js?v=122";
-import { request, prepareSearch } from "./online.js?v=124";
+import { request, prepareSearch } from "./online.js?v=125";
 import { signedIn } from "./account.js?v=123";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });

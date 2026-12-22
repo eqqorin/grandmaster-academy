@@ -2,7 +2,7 @@ import {outcomeChart} from "./opponent88.js?v=123";
 import {showCard} from "./custom82.js?v=124";
 import {Chess} from "./assets/chess.mjs";
 import {rpc,renderBoard,flag} from "./gallery.js?v=123";
-import {mountProfile124} from "./profiles124.js?v=124";
+import {mountProfile124} from "./profiles124.js?v=125";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};

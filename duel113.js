@@ -186,6 +186,7 @@ async function request(s,op,args={}){
       return;
     }
     if(!data.me||!data.friend||data.id!==s.id)throw Error();
+    if(op==="move"&&data.me.state==="solved")window.dispatchEvent(new Event("puzzleSolved125"));
     if(data.me.state==="playing"){
       const now=performance.now();
       draw(s,data.me,now+data.me.remaining-(now-started)/2);

@@ -1,11 +1,11 @@
 import {rpc} from "./gallery.js?v=123";
 import {signedIn} from "./account.js?v=123";
-import {request} from "./online.js?v=124";
+import {request} from "./online.js?v=125";
 import {challenge112} from "./challenge112.js?v=123";
 import {pickShare112,shareCard112} from "./share112.js?v=123";
-import {profile113,avatar113,spectate113} from "./player113.js?v=124";
+import {profile113,avatar113,spectate113} from "./player113.js?v=125";
 import {pickPosition113,positionCard113} from "./positions113.js?v=113";
-import {createDuel113,duelCard113} from "./duel113.js?v=123";
+import {createDuel113,duelCard113} from "./duel113.js?v=125";
 import {reactions113} from "./social113.js?v=113";
 
 const chat=(op,payload)=>rpc("academy_chat113",{op,payload});
