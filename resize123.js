@@ -38,21 +38,34 @@
   function measure(item){
     const {board,box,bar,grip}=item;
     const width=Math.round(board.getBoundingClientRect().width);
-    bar.hidden=width<1 || board.childElementCount<64;
-    if(bar.hidden)return;
+    const hide=width<1||board.childElementCount<64;
+    if(bar.hidden!==hide)bar.hidden=hide;
+    if(hide)return;
     const {min,max}=bounds(box);
-    bar.style.width=width+"px";
+    if(bar.style.width!==width+"px")bar.style.width=width+"px";
     grip.setAttribute("aria-valuemin",Math.min(min,width));
     grip.setAttribute("aria-valuemax",Math.max(max,width));
     grip.setAttribute("aria-valuenow",width);
     grip.setAttribute("aria-valuetext",width+" pixels");
     bar.dataset.size=width+" px";
   }
+  // Showing a grip changes its wrapper's height. Write outside the observer
+  // cycle so WebKit can finish reporting all board and wrapper sizes first.
+  const pending=new Set();
+  let frame=0;
+  function schedule(item){
+    if(!item||!item.board.isConnected)return;
+    pending.add(item);
+    if(!frame)frame=requestAnimationFrame(()=>{
+      frame=0;
+      for(const change of pending){
+        if(change.board.isConnected&&change.box.contains(change.board))measure(change);
+      }
+      pending.clear();
+    });
+  }
   const observer=new ResizeObserver(entries=>{
-    for(const {target} of entries){
-      const item=layouts.get(target);
-      if(item&&item.board.isConnected)measure(item);
-    }
+    for(const {target} of entries)schedule(layouts.get(target));
   });
   function set(item,value,limits=bounds(item.box)){
     const size=Math.max(limits.min,Math.min(limits.max,Math.round(value)));
@@ -80,6 +93,7 @@
     else if(changed){draw();save()}
     drag=null;
     item.bar.classList.remove("drag123");
+    schedule(item);
     html.removeAttribute("data-resizing123");
     if(item.grip.hasPointerCapture(id))item.grip.releasePointerCapture(id);
   }
@@ -113,7 +127,7 @@
     reset.setAttribute("aria-label","Reset board size");
     reset.onclick=()=>{
       if(drag)return;
-      apply(0);save();grip.focus({preventScroll:true});
+      apply(0);save();schedule(item);grip.focus({preventScroll:true});
     };
     reset.onkeydown=e=>{
       if(!["Enter"," "].includes(e.key))return;
@@ -131,7 +145,7 @@
       e.preventDefault();e.stopPropagation();
       if(drag){if(e.key==="Escape")cancel();return}
       if(!next)reset.click();
-      else{set(item,next,limits);save()}
+      else{set(item,next,limits);save();schedule(item)}
     };
     grip.onpointerdown=e=>{
       if(!e.isPrimary||e.button!==0||drag||board.hasAttribute("data-dragging"))return;
@@ -160,18 +174,16 @@
   }
   scan(document);
   new MutationObserver(records=>{
-    const changed=new Set();
     for(const {target,addedNodes} of records){
       if(target.matches(selector)){
         if(!target.hidden&&!target.closest(".resizeBox123"))mount(target);
         const item=layouts.get(target);
-        if(item&&item.bar.hidden!==(target.childElementCount<64))changed.add(item);
+        if(item&&item.bar.hidden!==(target.childElementCount<64))schedule(item);
         continue;
       }
       if(target.closest(".sq,.resizeBar123"))continue;
       for(const n of addedNodes)if(n.nodeType===1&&!n.matches("svg,.sq,.resizeBox123"))scan(n);
     }
-    for(const item of changed)if(item.board.isConnected)measure(item);
     if(drag&&!drag.item.grip.isConnected)cancel();
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 })();
