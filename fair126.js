@@ -141,7 +141,7 @@ function gameCard(root,g,openId){
   player(duo,g.white,"White",g.w);player(duo,g.black,"Black",g.b);
   const actions=add(detail,"div",null,"actions126");
   if(g.plies)button(actions,"Replay game",e=>replay(detail,g,e.currentTarget));
-  if(g.plies>=32&&!g.w.scan)button(actions,"Compare moves",()=>scan([g]));
+  if(g.plies>=32&&g.plies<=600)button(actions,g.w.scan?"Recheck on this device":"Compare moves",()=>scan([g]));
   if(!g.reviewed)button(actions,"Mark reviewed",async e=>{
     if(!allowed()||active)return;
     const v=generation, control=e.currentTarget;
@@ -167,7 +167,7 @@ async function scan(selected){
   stop.hidden=false;bar.inert=results.inert=true;
   try{
     status.textContent="Preparing Stockfish…";
-    const {analyze126}=await import("./fair-engine126.mjs?v=126");
+    const {analyze126}=await import("./fair-engine126.mjs?v=129");
     const rows=selected || (await call("dashboard",{filter:"unscanned",page:0})).games.slice(0,5);
     for(const g of rows){
       if(!current()||signal.aborted)break;
@@ -238,8 +238,8 @@ function render(data,openId){
   add(guide,"p","Check the game and consider several opponents. Reports and unusual patterns are leads for review. Marking a game reviewed never affects an account, score or rating.");
   subtitle(guide,"Timing.","Regular intervals can occur naturally. SD measures how much move times vary. Timing checks skip opening moves, very fast moves, short clocks, correspondence games and time pressure.");
   subtitle(guide,"Repeated matchups.","The last 24 hours are checked for repeated early resignations, early timeouts or large one-sided rating changes between the same players.");
-  subtitle(guide,"Stockfish.","The server queues eligible rated games after they finish. You can also scan up to five here. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. Counts can change with engine depth.");
-  add(guide,"p","Only games with at least 32 plies can be scanned. A ply is one move by one side. A pattern of high agreement requires samples across multiple games. It cannot establish whether a player used outside help.");
+  subtitle(guide,"Stockfish.","The server checks every minute for finished rated games. If a search exceeds its time budget, the server retries and skips incomplete comparisons. You can recheck games here without the server limit. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. Counts can change with engine depth.");
+  add(guide,"p","Games with 32 to 600 plies can be scanned. A ply is one move by one side. A pattern of high agreement requires samples across multiple games. It cannot establish whether a player used outside help.");
   add(guide,"p","Ranked Rush includes Weekly Cup runs. Sprint pace excludes one-move puzzles. Puzzle patterns and game reports stay private.");
 }
 async function load(message="",openId){

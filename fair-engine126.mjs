@@ -56,19 +56,23 @@ function exchange(worker,commands,read,signal) {
   });
 }
 
-async function compare(worker,moves,row,signal) {
+async function compare(worker,moves,row,signal,nodeBudget=0) {
+  let limited=false;
   const ranks=[];
   await exchange(worker,[
     "ucinewgame",
     "position startpos moves "+moves.slice(0,row.ply-1).join(" "),
-    "go depth "+depth
+    "go depth "+depth+(nodeBudget?" nodes "+nodeBudget:"")
   ],line=>{
     if(line.startsWith("bestmove ")) {
+      if(limited)return true;
       if(!ranks[1]||!ranks[2]||ranks[1].move!==line.split(/\s+/)[1]||ranks[1].move===ranks[2].move)
         throw Error("Incomplete engine comparison.");
       return true;
     }
     if(!line.startsWith("info "))return;
+    // A server retry can cap the search. Never count a truncated result.
+    if(nodeBudget && Number(line.match(/\bnodes (\d+)/)?.[1])>=nodeBudget)limited=true;
     const rank=Number(line.match(/\bmultipv ([12])\b/)?.[1]);
     if(!rank||Number(line.match(/\bdepth (\d+)/)?.[1])!==depth)return;
     const score=line.match(/\bscore (cp|mate) (-?\d+)/),move=line.match(/\bpv (\S+)/)?.[1];
@@ -77,6 +81,7 @@ async function compare(worker,moves,row,signal) {
     const exact=score?.[1]==="cp"&&!/\b(upperbound|lowerbound)\b/.test(line);
     if(score&&movePattern.test(move))ranks[rank]={move,cp:exact?Number(score[2]):null};
   },signal);
+  if(limited)return null;
   const [,top,second]=ranks;
   if(top.cp===null||second.cp===null||Math.abs(top.cp)>=300||top.move.slice(2,4)===row.recapture)return null;
   const gap=top.cp-second.cp;
