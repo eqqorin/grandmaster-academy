@@ -1,26 +1,27 @@
-name: Check archive data and compatibility
+name: Build attributed master game archive
 on:
   push:
     branches: [qa-study-v142]
+    paths:
+      - tools/build-archive142.mjs
+      - .github/workflows/qa-study142.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
-  inspect:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 24
     steps:
-      - run: |
-          set -e
+      - uses: actions/checkout@v4
+      - name: Convert and verify public game scores
+        run: |
           npm install --ignore-scripts --no-audit --no-fund chessops@0.15.0
-          node -e "console.log(Object.keys(require('chessops/san')))" || true
-          curl -fsSL --retry 2 https://database.lichess.org/broadcast/sha256sums.txt -o sums
-          tail -4 sums
-          f=lichess_db_broadcast_2026-11.pgn.zst
-          curl -fsSL --retry 1 https://database.lichess.org/broadcast/$f -o "$f"
-          sha256sum "$f"
-          zstd -dc "$f" >games.pgn
-          head -27 games.pgn | cut -c1-180
-          grep -c '^\[Event ' games.pgn
-          grep -c '^\[WhiteTitle "GM"' games.pgn || true
-          grep -c '^\[WhiteElo ' games.pgn || true
-          grep -c '^\[ECO ' games.pgn || true
+          node --max-old-space-size=5100 tools/build-archive142.mjs
+          du -sh assets/masters142
+      - name: Stage only the data in the QA branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/masters142
+          git commit -m 'Stage verified CC BY-SA master game scores for v142 testing'
+          git push origin HEAD:refs/heads/qa-study-v142
