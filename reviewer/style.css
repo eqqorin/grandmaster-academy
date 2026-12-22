@@ -1,0 +1,92 @@
+* { box-sizing:border-box }
+body.reader134 {
+  --canvas:#15141a; --line:#3a3842; --paper:#faf6ee; --muted:#c3bfca; --gold:#f5d795;
+  --ui-panel:#201f27; --ui-line:var(--line); --ui-muted:var(--muted);
+  background:radial-gradient(ellipse at 18% -10%,#362b24a0,transparent 55%),var(--canvas);
+  color:var(--paper); margin:0; min-height:100vh;
+  font:16px/1.5 AcademySans,system-ui,sans-serif; color-scheme:dark;
+}
+.reader134 :where(h1,h2,h3,p) {margin:0}
+.reader134 :where(button, select, input, textarea) {
+  color:inherit; background:#2d2b34; padding:9px 12px;
+  border:1px solid #484653; border-radius:9px; font:inherit;
+}
+.reader134 :is(button:not(:disabled), summary, select) {cursor:pointer}
+.reader134 [hidden] {display:none!important}
+.reader134 :focus-visible {outline:3px solid #93d9ff;outline-offset:3px}
+.reader134 [tabindex="-1"]:focus {outline:0}
+.rd-top, .rd-links, #rdMain {
+  margin:0 auto; padding:0; width:min(1110px,92%); max-width:none;
+}
+.rd-top,.rd-links,.rd-brand,.rd-profile,.rd-head,.rd-stats,.rd-tools {
+  display:flex; align-items:center; gap:14px;
+}
+.rd-top, .rd-profile,.rd-tools,.rd-head {justify-content:space-between}
+.rd-top {padding:18px 0; border-bottom:1px solid var(--line)}
+.rd-brand {font:700 clamp(17px,2.4vw,24px)/1.1 var(--title92); color:var(--gold); gap:11px}
+.rd-brand img {border-radius:12px; flex:none}
+.rd-links {border-top:1px solid var(--line); padding:21px 0 35px;gap:22px;flex-wrap:wrap}
+.rd-links a,.rd-detail,.rd-player,.rd-summary,.rd-notice,.rd-intro,.rd-gate p:not(.rd-label) {color:var(--muted)}
+.rd-links a {font-size:14px; text-underline-offset:4px}
+.rd-links a:hover {color:var(--gold)}
+.rd-gate {width:min(570px,100%); margin:clamp(42px,12vh,140px) auto;text-align:center}
+.rd-gate p:not(.rd-label) {max-width:420px; margin:15px auto 24px}
+.rd-gate .rd-button {margin:6px}
+.reader134 .rd-label {font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.16em; color:var(--gold); margin:0 0 8px}
+#rdMain h1 {font:700 clamp(34px,4vw,48px)/1.12 var(--title92);letter-spacing:-.025em; color:var(--paper); margin:0}
+.rd-profile {padding:clamp(30px,4.2vw,52px) 0;flex-wrap:wrap}
+.rd-summary {margin:9px 0 0}
+.rd-stats {padding:13px 0; gap:0}
+.rd-stats div {text-align:center;color:var(--muted);font-size:14px;padding:0 27px;line-height:1.3}
+.rd-stats div+div {border-left:1px solid #49424a}
+.rd-stats strong {display:block; font-size:27px; color:var(--paper)}
+.rd-title {font:700 clamp(24px,2.6vw,30px)/1.2 var(--title92); margin:0}
+.rd-intro {margin:6px 0 20px}
+.rd-games {display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rd-card {
+  padding:clamp(16px,2vw,26px); background:linear-gradient(155deg,#26252e,#1e1d25);
+  border:1px solid #423e47; border-radius:18px; min-width:0;
+  display:flex;flex-direction:column;box-shadow:0 8px 22px #0b091328;
+}
+.rd-head {gap:6px}
+.rd-outcome {font-weight:700; border-radius:6px; padding:3px 10px; font-size:13px}
+.rd-Win {color:#aff1cf; background:#204439}
+.rd-Loss {color:#ffbcaf; background:#512f32}
+.rd-Draw {color:#c9dafa; background:#30394f}
+.rd-detail {font-size:13px; text-align:right}
+.rd-game {font:700 clamp(20px,2.1vw,26px)/1.25 var(--title92);margin:17px 0 0}
+.rd-player {font-size:15px;margin:4px 0 18px}
+.rd-opening {font-size:14px; text-align:center;color:var(--muted);margin:14px 0 9px}
+.reader134 .rd-button {
+  display:inline-flex; justify-content:center;align-items:center; color:var(--paper);
+  text-decoration:none;font:700 15px/1.3 AcademySans,system-ui,sans-serif;
+  padding:10px 16px; min-height:44px;border-radius:10px;
+  background:#302f38; border:1px solid #4a4751;white-space:nowrap;
+}
+.reader134 .rd-card .rd-button {margin-top:9px;width:100%}
+.reader134 .rd-button.rd-gold {color:#291c10;background:var(--gilt92);border-color:var(--gold);box-shadow:var(--press92)}
+.reader134 .rd-button:hover {filter:brightness(1.13);border-color:var(--gold)}
+.rd-notice {font-size:14px; margin:28px 0; line-height:1.6}
+.rd-notice strong {color:var(--gold)}
+.rd-tools {margin:24px 0; flex-wrap:wrap}
+#issue134 {padding:2em 0;color:var(--gold)}
+@media(max-width:870px) {
+  .rd-games {gap:12px}
+  .rd-card {padding:14px}
+  .rd-stats div {padding:0 15px}
+  .rd-head {flex-wrap:wrap}
+}
+@media(max-width:740px) {
+  .rd-top {gap:6px; padding:13px 0}
+  .rd-brand img {width:36px;height:36px}
+  .rd-games {grid-template-columns:1fr;margin:auto;max-width:450px; gap:20px}
+  .rd-card {padding:20px}
+  .rd-game {font-size:24px}
+  .rd-profile {padding:26px 0;gap:18px}
+  .rd-stats {width:100%;padding:0}
+  .rd-stats div {width:33.33%}
+  .rd-tools {margin:18px 0;gap:10px}
+  .rd-tools h2 {order:-1;width:100%}
+  .reader134 .rd-tools button,.reader134 .rd-top button {font-size:14px; padding:9px}
+  .rd-links {gap:16px}
+}

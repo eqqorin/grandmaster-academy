@@ -1,0 +1,54 @@
+/* The member page supplies these base board rules inline. Keep them local
+   so the history miniatures and practice board can use their own layouts. */
+#reviewHost #reviewBoard {
+  display: grid;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+#reviewHost #reviewBoard .sq {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  line-height: 1;
+  aspect-ratio: 1;
+}
+#reviewHost #reviewBoard .light { background: var(--light, #eeeed2); }
+#reviewHost #reviewBoard .dark { background: var(--dark, #769656); }
+#reviewHost #reviewBoard .sq > svg {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  pointer-events: none;
+}
+#reviewHost #reviewBoard .sq .coord {
+  position: absolute;
+  font: 700 10px/1 system-ui, sans-serif;
+  text-shadow: none;
+}
+#reviewHost #reviewBoard .sq .rank71 { inset: 2px 3px auto auto; }
+#reviewHost #reviewBoard .sq .file71 { inset: auto auto 2px 3px; }
+#reviewHost #gameReview .dock71 { grid-template-columns: 1.35fr 1fr .7fr; }
+#reviewHost #reviewSetup {
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  padding: clamp(12px, 2.2vw, 20px);
+}
+#reviewHost #reviewSetup .controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+#reviewHost #reviewSetup .controls label { flex-wrap: wrap; }
+#reviewHost #reviewSetup small { color: var(--ui-muted); }
+#reviewHost #gameReview .layout70 { margin-inline: 0; }
+@media (max-width: 800px) {
+  #reviewHost #gameReview .layout70 { display: block; }
+  #reviewHost #reviewSetup .controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #reviewHost #reviewSetup .controls label { justify-content: space-between; }
+}
