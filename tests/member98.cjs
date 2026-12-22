@@ -90,7 +90,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         assert.equal(req.headers().authorization,"Bearer "+session.access_token);
         return send(growth.rpc[endpoint](body));
       }
-      if(endpoint==="youtube106" || endpoint==="academy_ghost124")throw Error("Retired mode request");
+      if(endpoint==="youtube106" || endpoint==="academy_ghost124" || endpoint==="sprint_flags")throw Error("Retired mode request");
       if(endpoint==="settings")return send({external:{google:oauth,apple:setupOnly==="apple"}});
       if(endpoint==="academy_beta_status100")return send({state:betaFull?"full":"open"});
       if(endpoint==="signup"){
@@ -136,7 +136,6 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           return send(firstVisit ? null : {online:37,members:34,playing:4,waiting:0,accounts:152,
             profiles:149,saved:130,newAccounts:11,synced:53,regions:{US:96,GB:30,CA:20},
             results:{today:86,total:4321,rated:2480,draws:140,mates:1079,timeouts:132}});
-        case "sprint_flags":return send([]);
         case "academy-discord":
           assert.ok(!firstVisit);
           assert.deepEqual(body,{action:"status"},"Opening Tools should only read Discord channels");

@@ -134,7 +134,7 @@ module.exports=function admin116(){
     await page.locator("#admin115 .metric115 strong").first().waitFor();
     await page.locator("#admin115 .close115").click();
     assert.equal(await panel.locator("[data-youtube106]").count(),0);
-    assert.equal(await panel.locator("#sprint116").count(),1);
+    assert.equal(await panel.locator("#sprint116, #flags116").count(),0);
     await selected("overview");
 
     await tab("overview").focus();
@@ -173,7 +173,7 @@ module.exports=function admin116(){
     const metrics=panel.locator("#pickMetrics");
     if(!(await metrics.evaluate(m=>m.open)))await metrics.locator("summary").click();
     await metrics.locator("#metric67").filter({hasText:"15 voters"}).waitFor();
-    await expand(panel.locator("#flags116").filter({hasText:"No flagged solves"}));
+    assert.doesNotMatch(await panel.innerText(),/Archived Sprint reviews|No flagged solves/i);
     const message=panel.locator("#discord-message");
     await expand(message);
     await panel.locator("#discord-channel option[value=announcements]").waitFor({state:"attached"});

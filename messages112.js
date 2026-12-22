@@ -312,6 +312,7 @@ function drawThread(s,data,scroll) {
 // separate local bubble out of the authoritative ID/reaction map.
 function sending(s,args){
   s.retryButton.hidden=true;
+  s.rejection="";
   s.status.textContent="";
   s.feed.querySelector(".mailEmpty112")?.remove();
   const row=s.optimistic=add(s.feed,"article","mailRow112 mine112");
@@ -322,14 +323,19 @@ function sending(s,args){
   add(bubble,"div","mailStamp112","Sending…").setAttribute("role","status");
   s.latest();
 }
-function failed(s,args,reason){
+function failed(s,args,reason,rejected=false){
   s.queued=null;
-  s.retry=true;
-  s.retryButton.hidden=false;
+  s.retry=!rejected;
+  s.retryButton.hidden=rejected;
   // Only restore the cleared draft if there hasn't been another edit.
   if(args.kind==="text"&&s.edit===s.sentEdit&&!s.input.value){
     s.input.value=args.body;
     s.resizeInput();
+  }
+  if(rejected){
+    s.pending=null;
+    s.status.textContent=s.rejection=reason;
+    return;
   }
   const hint=args.kind==="text"&&s.input.value.trim()!==args.body
     ?" “"+args.body.slice(0,32)+(args.body.length>32?"…":"")+"”":"";
@@ -373,6 +379,13 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
       return;
     }
     if(data?.error || !Array.isArray(data?.items)) {
+      if(op==="dm" && (data?.error==="blocked" || data?.error==="slow")){
+        failed(s,args,data.error==="blocked"
+          ?"Message blocked for safety. Please rephrase it."
+          :"Please wait a moment before sending again.",true);
+        if(data.error==="slow")delay=15000;
+        return;
+      }
       if(op==="dm")failed(s,args,data?.error?errorText(data.error):"");
       if(data?.error==="unavailable" && op==="dm" && args.kind==="game") {
         s.status.textContent="This game can no longer be shared.";
@@ -401,7 +414,7 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
       s.latestId=latest;
       window.dispatchEvent(new CustomEvent("mail112",{detail:{unread:data.unread,latest}}));
     }
-    if(s.status.textContent&&(!s.ready || writing || !s.retry))s.status.textContent="";
+    if(s.status.textContent&&(!s.ready || writing || !s.retry&&s.status.textContent!==s.rejection))s.status.textContent="";
     s.ready=true;
     const signature=JSON.stringify([data.items,data.founder]);
     if(signature!==s.signature) {
@@ -583,6 +596,8 @@ function buildThread(s,bar) {
   input.oninput=()=>{
     active();
     ++s.edit;
+    if(s.rejection && s.status.textContent===s.rejection)s.status.textContent="";
+    s.rejection="";
     if(s.queued){s.queued=null;s.status.textContent="";}
     typing(s,!!input.value.trim());
     s.resizeInput();
