@@ -108,7 +108,7 @@ module.exports=async function push118(browser,baseURL,width){
     assert.equal(await dialog.locator("input:checked").count(),0);
     assert.equal(await dialog.locator("#push118-ticket").count(),0);
     assert.equal(await dialog.locator("#push118-youtube").count(),0);
-    assert.equal(await dialog.locator(".choices118 input").count(),14);
+    assert.equal(await dialog.locator(".choices118 input").count(),13);
     await enable.click();
     assert.equal((await state()).prompts,0);
     await page.check("#push118-dm");
@@ -132,13 +132,18 @@ module.exports=async function push118(browser,baseURL,width){
     assert.equal(data.messages.at(-1).device,data.device.id);
     assert.deepEqual(data.messages.at(-1).topics,["dm"]);
     await close();
+    // An existing subscriber must be able to turn off the archived topic.
+    await page.evaluate(()=>metrics.device.topics.push("youtube"));
     await page.click("#pushOpen118");
     await button("Save changes").waitFor();
     assert.ok(await page.isChecked("#push118-dm"));
+    assert.ok(await page.isChecked("#push118-youtube"));
+    await page.uncheck("#push118-youtube");
     await page.check("#push118-turn");
     await button("Save changes").click();
     await dialog.getByText("Saved on this device.").waitFor();
     assert.equal((await state()).prompts,1);
+    assert.ok(!(await state()).device.topics.includes("youtube"));
     await button("Turn off").click();
     await enable.waitFor();
     data=await state();
@@ -180,7 +185,7 @@ module.exports=async function push118(browser,baseURL,width){
     await close();
     await page.click("#pushAccount118");
     await page.check("#push118-ticket");
-    assert.equal(await dialog.locator(".choices118 input").count(),18);
+    assert.equal(await dialog.locator(".choices118 input").count(),17);
     await enable.click();
     await button("Save changes").waitFor();
     assert.equal((await state()).messages.at(-1).admin,true);

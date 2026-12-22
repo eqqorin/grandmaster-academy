@@ -199,7 +199,7 @@ test("all topic destinations use existing in-app controls and read-only game loo
   a.windows.academyReady();
   for(const [kind,target] of Object.entries({
     search:"activityBell",challenge:"online",match:"online",turn:"online",dm:"Knight",friend:"circle",
-    support:"support",founder:"session",youtube:"[data-youtube106]",chest:'[data-open115="rewards"]',
+    support:"support",founder:"session",youtube:"lab",chest:'[data-open115="rewards"]',
     streak:'[data-open115="rewards"]',overtaken:'[data-open115="weekly"]',report:"training",
     registration:'[data-open115="analytics"]',application:"betaTab116",test:'[data-open115="beta"]',
     ticket:"inboxTab116",announcement:"home"
