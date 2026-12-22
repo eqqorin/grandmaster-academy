@@ -28,7 +28,14 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
   const storedDMs=[],lobby112=[];
-  let pinned=null;
+  let pinned=null, muted=false;
+  function react113(items,payload){
+    const item=items.find(row=>row.id===payload.id);
+    assert.ok(item,"Reaction must reference an existing message");
+    assert.ok(["👍","❤️","😂","🔥","♟️"].includes(payload.emoji));
+    item.reactions=item.reactions?.some(r=>r.mine&&r.emoji===payload.emoji)
+      ? [] : [{emoji:payload.emoji,n:1,mine:true}];
+  }
   let onlineTotal=7, automaticFriend=false, welcomeReads=0;
   const welcome={sender:"Eqqo",body:"Hey "+handle+", welcome to Grandmaster Academy! ♟",sent:new Date().toISOString(),unread:true};
   let betaStatus=null, betaFull=setupOnly==="full";
@@ -179,22 +186,48 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           ]});
         }
         case "academy_match85":return send({available:["Eqqo"],waits:[],allow:false});
-        case "academy_chat112":{
+        case "academy_chat112":
+        case "academy_chat113":{
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
           const {op,payload}=body;
-          if(op==="unread")return send({unread:0});
-          if(op==="inbox")return send({items:[{handle:"Eqqo",founder:true,unread:0,preview:"Welcome",sent:welcome.sent}],unread:0});
-          if(op==="thread"||op==="dm"){
+          if(op==="unread")return send({unread:0,latest:null});
+          if(op==="muted")return send({items:muted?[{handle:"Eqqo"}]:[]});
+          if(op==="mute"){muted=payload.muted;return send({muted});}
+          const friend={handle:"Eqqo",founder:true,status:"online",avatar:null,game:null,muted,friend:true};
+          if(op==="person")return send({...friend,rating:800,region:"US"});
+          if(op==="inbox")return send({items:[{...friend,unread:0,preview:"Welcome",sent:welcome.sent}],unread:0});
+          if(op==="typing"){
+            assert.equal(payload.handle,"Eqqo");
+            assert.equal(typeof payload.active,"boolean");
+            assert.deepEqual(Object.keys(payload).sort(),["active","handle"],"Draft text must stay on the device");
+            return send({ok:true});
+          }
+          if(["thread","dm","react_dm"].includes(op)){
             assert.ok(automaticFriend);
             assert.equal(payload.handle,"Eqqo");
             if(op==="dm"&&!storedDMs.some(m=>m.id===payload.nonce))
-              storedDMs.push({id:payload.nonce,kind:payload.kind,body:payload.body,ref:payload.ref,sent:new Date().toISOString(),mine:true});
-            return send({items:[{kind:"welcome",id:"welcome",body:welcome.body,sent:welcome.sent,mine:false},...storedDMs],founder:true,handle:"Eqqo",unread:0});
+              storedDMs.push({id:payload.nonce,kind:payload.kind,body:payload.body,ref:payload.ref,sent:new Date().toISOString(),mine:true,read:false,reactions:[]});
+            if(op==="react_dm"){
+              react113(storedDMs,payload);
+              // The mock recipient has read the message by the next exchange.
+              for(const dm of storedDMs)dm.read=true;
+            }
+            return send({...friend,items:[{kind:"welcome",id:"welcome",body:welcome.body,sent:welcome.sent,mine:false},...storedDMs],
+              typing:!muted&&!storedDMs.length,unread:0,latest:null});
           }
+          const room=payload.room||"global";
           if(op==="pin")pinned={handle,body:payload.body,sent:new Date().toISOString()};
-          if(op==="post")lobby112.push({...payload,id:payload.nonce,handle,mine:true,founder:true,sent:new Date().toISOString()});
-          if(op==="remove")lobby112.splice(lobby112.findIndex(a=>a.id===payload.id),1);
-          return send({slot:1,items:lobby112,admin:true,pin:pinned});
+          if(op==="unpin")pinned=null;
+          if(op==="post"&&!lobby112.some(row=>row.id===payload.nonce))
+            lobby112.push({...payload,room,id:payload.nonce,handle,mine:true,founder:true,reactions:[],sent:new Date().toISOString()});
+          if(op==="remove"){
+            const index=lobby112.findIndex(a=>a.id===payload.id&&a.room===room);
+            assert.ok(index>=0,"Remove must target a message in the selected room");
+            lobby112.splice(index,1);
+          }
+          const items=lobby112.filter(row=>row.room===room);
+          if(op==="react_lobby")react113(items,payload);
+          return send({room,slot:1,items,admin:true,pin:pinned});
         }
         case "academy_welcome111":
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
@@ -611,6 +644,34 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await el("#say96").fill("Hello gamers");
     await el("#send112").click();
     await visible("#feed96 .founder112");
+    phase="Global and Spanish chat feeds and drafts";
+    const feed113=el("#feed96"), draft113=el("#say96");
+    await draft113.fill("Global draft");
+    await el("#settings113").click();
+    await el("#language113").selectOption("es");
+    await visible('#local113[aria-pressed="true"]');
+    if(await el("#language113").isVisible())await page.keyboard.press("Escape");
+    await feed113.locator("article").waitFor({state:"hidden"});
+    assert.equal(await draft113.inputValue(),"","Global draft leaked to Spanish");
+    await draft113.fill("Hola compañeros");
+    await el("#send112").click();
+    await feed113.getByText("Hola compañeros",{exact:true}).waitFor();
+    assert.ok(lobby112.some(row=>row.room==="es"&&row.body==="Hola compañeros"));
+    assert.doesNotMatch(await feed113.innerText(),/Hello gamers/);
+    await draft113.fill("Borrador en español");
+    await el("#global113").click();
+    await feed113.getByText("Hello gamers",{exact:true}).waitFor();
+    assert.equal(await draft113.inputValue(),"Global draft");
+    assert.doesNotMatch(await feed113.innerText(),/Hola compañeros/);
+    await el("#local113").click();
+    await feed113.getByText("Hola compañeros",{exact:true}).waitFor();
+    assert.equal(await draft113.inputValue(),"Borrador en español");
+    assert.doesNotMatch(await feed113.innerText(),/Hello gamers/);
+    await el("#global113").click();
+    await feed113.getByText("Hello gamers",{exact:true}).waitFor();
+    await draft113.fill("");
+    console.log("Global and Spanish posts, tabs and drafts isolated",width);
+    phase="Lobby actions must fit outside the message rail";
     await el("#feed96 .more112").click();
     const remove112=el("#chatActions112").getByRole("button",{name:"Remove message",exact:true});
     await remove112.waitFor();

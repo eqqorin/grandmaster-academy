@@ -235,7 +235,12 @@ window.addEventListener("visit",({detail})=>{
   tab=detail;
   region();
   stop();clearAdmin();
-  if(tab==="watch"){pageIndex=0;openBoard(null);}
+  if(tab==="watch"){
+    const k=window.spectatorKey113;
+    delete window.spectatorKey113;
+    pageIndex=0;
+    openBoard(/^[0-9a-f]{64}$/.test(k)?k:null);
+  }
   if(tab==="account")admin();
 });
 window.addEventListener("identityChanged",()=>{region();clearAdmin();if(tab==="account")admin();});

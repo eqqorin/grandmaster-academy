@@ -616,7 +616,11 @@
   <link rel="stylesheet" href="chat112.css?v=112" />
   <link rel="stylesheet" href="share112.css?v=112" />
   <link rel="stylesheet" href="challenge112.css?v=112" />
-  <link rel="stylesheet" href="messages112.css?v=112" />
+  <link rel="stylesheet" href="messages112.css?v=113" />
+  <link rel="stylesheet" href="social113.css?v=113" />
+  <link rel="stylesheet" href="player113.css?v=113" />
+  <link rel="stylesheet" href="positions113.css?v=113" />
+  <link rel="stylesheet" href="duel113.css?v=113" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1161,7 +1165,7 @@
         </div>
         <button id="showLobby96" aria-controls="lounge96" aria-expanded="false" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3h-7l-6 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8M8 12h5"/></svg>
-          Lobby chat <span aria-hidden="true">›</span>
+          <b>Lobby chat</b><span hidden class="badge112"></span><span class="arrow113" aria-hidden="true">›</span>
         </button>
         <p class="guestNote90">Guest practice stays in this browser. Only signed-in players earn official scores.</p>
         <article id="welcome84" class="block78" hidden>
@@ -1277,6 +1281,13 @@
         <button id="lobbyMail112" type="button" aria-label="Messages" title="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span hidden class="badge112"></span></button>
         <button id="hideLobby96" aria-label="Close lobby chat" title="Close lobby chat" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14 M19 5 5 19"/></svg></button>
       </div>
+      <div class="rooms113" role="group" aria-label="Lobby feed">
+        <button id="global113" type="button" aria-pressed="true">Global</button>
+        <button id="local113" type="button" aria-pressed="false"></button>
+        <button id="settings113" type="button" aria-label="Chat settings" title="Chat settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0m6 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/></svg>
+        </button>
+      </div>
       <details id="pin112" hidden><summary>Pinned announcement</summary><strong></strong><p></p></details>
       <div id="prompt96" hidden>
         <strong>Academy Coach</strong><small> · Automated</small>
@@ -1289,7 +1300,7 @@
       </div>
       <small id="notice96" role="status"></small>
       <form id="write96">
-        <button type="button" id="attach112" title="Share a game or puzzle" aria-label="Share a game or puzzle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M12 5v14"/></svg></button>
+        <button type="button" id="attach112" title="Share a game, puzzle or position" aria-label="Share a game, puzzle or position"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M12 5v14"/></svg></button>
         <input id="say96" aria-label="Lobby message" placeholder="Message the lobby" required maxlength="280" autocomplete="off">
         <button type="submit" id="send112" title="Send" aria-label="Send lobby message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 21 3l-8 18-2-8zM11 13 21 3"/></svg></button>
       </form>
@@ -2237,6 +2248,8 @@
         </div>
       </div>
     </section>
+  <dialog id="duel113" aria-labelledby="duelTitle113"><div id="duelBoard113" class="board"></div></dialog>
+  <dialog id="pos113" aria-labelledby="posTitle113"><div id="posBoard113" class="board"></div></dialog>
   <dialog id="share112" aria-labelledby="shareTitle112"><div class="board" id="shareBoard112"></div></dialog>
   <dialog id="chatActions112" aria-labelledby="chatTitle112"></dialog>
   <dialog id="yt106" aria-labelledby="yt-title106">
@@ -2316,7 +2329,7 @@
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
-  <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=81"></script>
+  <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=113"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=97"></script>
   <script type="module" src="previous97.js?v=99"></script>
   <script type="module" src="arena.js?v=99"></script>
@@ -2332,10 +2345,10 @@
 <script type="module" src="discord-admin.js?v=99"></script>
 <script type="module" src="study.js?v=104"></script>
 <script type="module" src="boards.js?v=104"></script>
-<script type="module" src="community.js?v=112"></script>
+<script type="module" src="community.js?v=113"></script>
 <script type="module" src="daily.js?v=104"></script>
 <script type="module" src="hub.js?v=104"></script>
-<script type="module" src="dashboard.js?v=112"></script>
+<script type="module" src="dashboard.js?v=113"></script>
 <script type="module" src="mentor80.js?v=99"></script>
 <script type="module" src="personal84.js?v=104"></script>
 <script type="module" src="experience85.js?v=99"></script>

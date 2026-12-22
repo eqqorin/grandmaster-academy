@@ -1,4 +1,6 @@
-import { messages112 } from "./messages112.js?v=112";
+import { profile113 } from "./player113.js?v=113";
+import { notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
+import { messages112 } from "./messages112.js?v=113";
 import { challenge112 } from "./challenge112.js?v=112";
 import { rpc } from "./gallery.js?v=99";
 import { setupActivity } from "./activity.js?v=110";
@@ -109,11 +111,22 @@ const mailNote=button(el("dashboard62"),"",()=>messages112());
 mailNote.id="unread112";
 mailNote.hidden=true;
 link.after(mailNote);
-let badgeVersion=0, badgeTimer;
-function showUnread(n){
+const chime=button(mailBar,"",()=>toggleSound113(!soundEnabled113()));
+function soundLabel(){
+  const on=soundEnabled113();
+  chime.textContent=on?"Chat sound on":"Chat sound off";
+  chime.setAttribute("aria-pressed",String(on));
+}
+soundLabel();
+window.addEventListener("sound113",soundLabel);
+let badgeVersion=0, badgeTimer, lastCount, lastMessage;
+function showUnread(n,latest){
   if(!Number.isSafeInteger(n)||n<0)return;
   badgeVersion++;
-  for(const badge of [count,el("lobbyMail112").querySelector(".badge112")]){
+  if(latest && latest!==lastMessage && n>lastCount)notify113();
+  lastCount=n;
+  lastMessage=latest;
+  for(const badge of [count,el("lobbyMail112").querySelector(".badge112"),el("showLobby96").querySelector(".badge112")]){
     badge.textContent=n>99?"99+":String(n);
     badge.hidden=!n;
   }
@@ -131,13 +144,14 @@ async function checkBadge(){
   if(!el("messages112")?.open && navigator.onLine){
     const version=++badgeVersion;
     try{
-      const data=await rpc("academy_chat112",{op:"unread",payload:{}});
-      if(version===badgeVersion && signedIn())showUnread(data?.unread);
+      const data=await rpc("academy_chat113",{op:"unread",payload:{}});
+      if(version===badgeVersion && signedIn())showUnread(data?.unread,data?.latest);
     }catch{}
   }
   scheduleBadge();
 }
-window.addEventListener("mail112",event=>showUnread(event.detail.unread));
+window.addEventListener("mail112",event=>showUnread(event.detail.unread,event.detail.latest));
+window.addEventListener("muted113",()=>{lastCount=undefined;checkBadge();});
 window.addEventListener("welcomeRead112",()=>{link.hidden=true;});
 window.addEventListener("academyReady",checkBadge);
 window.addEventListener("friendBlocked112",()=>{
@@ -210,7 +224,7 @@ async function friends() {
       for (const p of list) {
         const r = row(cards);
         button(r, p.handle + (p.online ? " · Online" : ""), () =>
-          window.openAcademyPlayer(p.handle),
+          p.blocked?window.openAcademyPlayer(p.handle):profile113(p.handle),
         );
         if(p.friend){
           button(r,"Message",()=>messages112(p.handle));
@@ -400,6 +414,8 @@ window.addEventListener("identityChanged", () => {
   authRev++;
   version++;
   showUnread(0);
+  lastCount=undefined;
+  soundLabel();
   checkBadge();
   clearWelcome();
   openingWelcome = false;

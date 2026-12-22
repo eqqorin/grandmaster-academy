@@ -1,4 +1,7 @@
-import { messages112 } from "./messages112.js?v=112";
+import { profile113, avatar113, spectate113 } from "./player113.js?v=113";
+import { pickPosition113, positionCard113 } from "./positions113.js?v=113";
+import { reactions113, notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
+import { messages112 } from "./messages112.js?v=113";
 import { pickShare112, shareCard112 } from "./share112.js?v=112";
 import { challenge112 } from "./challenge112.js?v=112";
 
@@ -53,6 +56,126 @@ export function setupLounge(rpc, request, signedIn) {
   }
   const actions=byId("chatActions112"),pin=byId("pin112"),manage=byId("managePin112");
   const attach=byId("attach112");
+  const languages={"en": "English", "ar": "العربية", "bn": "বাংলা", "de": "Deutsch", "es": "Español", "fa": "فارسی", "fil": "Filipino", "fr": "Français", "he": "עברית", "hi": "हिन्दी", "id": "Bahasa Indonesia", "it": "Italiano", "ja": "日本語", "ko": "한국어", "nb": "Norsk bokmål", "nl": "Nederlands", "pl": "Polski", "pt-BR": "Português (Brasil)", "ru": "Русский", "sv": "Svenska", "tr": "Türkçe", "uk": "Українська", "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"};
+  const globalTab=byId("global113"),localTab=byId("local113"),settings=byId("settings113");
+  const drafts=new Map(), prefKey=()=>"gm-language113:"+window.academyLocalProfile;
+  const supported=code=>Object.hasOwn(languages,code);
+  function siteLanguage(){
+    let code;
+    try{code=localStorage.getItem("academy-public-language");}catch{}
+    code=code||navigator.language||"en";
+    if(supported(code))return code;
+    const base=code.toLowerCase().split("-")[0];
+    if(base==="zh")return /-(tw|hk|mo|hant)\b/i.test(code)?"zh-Hant":"zh-Hans";
+    if(base==="pt")return "pt-BR";
+    if(base==="no")return "nb";
+    if(base==="tl")return "fil";
+    return supported(base)?base:"en";
+  }
+  function preference(){
+    const site=siteLanguage();
+    try{
+      const saved=JSON.parse(localStorage.getItem(prefKey()));
+      if(saved?.site===site && supported(saved.code))return saved.code;
+    }catch{}
+    return site;
+  }
+  let language=preference(),room="global";
+  const feedLabel=()=>room==="global"?"Global":languages[room];
+  function labelRoom(){
+    localTab.textContent=languages[language];
+    localTab.lang=language;
+    localTab.dir="auto";
+    localTab.title=languages[language];
+    globalTab.setAttribute("aria-pressed",String(room==="global"));
+    localTab.setAttribute("aria-pressed",String(room!=="global"));
+    input.placeholder="Message "+feedLabel();
+    input.dir="auto";
+    feed.setAttribute("aria-label",feedLabel()+" messages");
+    feed.lang=room==="global"?"":room;
+  }
+  function selectRoom(next){
+    if(busy)return;
+    if(next===room){labelRoom();return;}
+    drafts.set(room,{text:input.value,pending});
+    room=next;
+    labelRoom();
+    input.value=drafts.get(room)?.text||"";
+    pending=drafts.get(room)?.pending;
+    generation++;
+    clearTimeout(timer);
+    connected=false;
+    controls();
+    cards.clear();
+    feed.replaceChildren();
+    empty.hidden=false;
+    empty.textContent="Connecting…";
+    more.hidden=byId("prompt96").hidden=true;
+    notice.textContent="";
+    following=true;
+    sync();
+  }
+  globalTab.onclick=()=>selectRoom("global");
+  localTab.onclick=()=>selectRoom(language);
+  show.setAttribute("aria-label","Open lobby chat");
+  labelRoom();
+  function refreshLanguage(){
+    if(busy)return;
+    language=preference();
+    selectRoom(room==="global"?"global":language);
+  }
+  window.addEventListener("locale90",refreshLanguage);
+  window.addEventListener("storage",e=>{
+    if(e.key==="academy-public-language"||e.key===prefKey())refreshLanguage();
+  });
+  async function mute(handle,muted){
+    const result=await rpc("academy_chat113",{op:"mute",payload:{handle,muted}});
+    if(result?.muted!==muted)throw Error();
+    window.dispatchEvent(new Event("muted113"));
+  }
+  settings.onclick=async()=>{
+    menu("Chat settings");
+    const label=make("label","Language chat",actions);
+    label.className="languageLabel113";
+    const select=make("select","",label);
+    select.id="language113";
+    for(const [code,name] of Object.entries(languages)){
+      const option=make("option",name,select);
+      option.value=option.lang=code;
+    }
+    select.value=language;
+    select.onchange=()=>{
+      language=select.value;
+      try{localStorage.setItem(prefKey(),JSON.stringify({site:siteLanguage(),code:language}));}catch{}
+      closeActions();
+      selectRoom(language);
+    };
+    make("p","Global is open to all members. The other tab shows messages posted in the language you choose.",actions);
+    const sound=make("label","Chat sounds",actions);
+    sound.className="sound113";
+    const check=make("input","",sound);
+    check.type="checkbox";check.checked=soundEnabled113();
+    check.onchange=()=>toggleSound113(check.checked);
+    make("p","Play a sound for new messages while the app is open.",actions);
+    make("strong","Muted players",actions);
+    const list=make("p","Loading…",actions);
+    try{
+      const data=await rpc("academy_chat113",{op:"muted",payload:{}});
+      if(!list.isConnected||!actions.open)return;
+      if(!Array.isArray(data?.items))throw Error();
+      list.textContent=data.items.length?"":"No muted players.";
+      for(const {handle} of data.items){
+        const b=action("Unmute "+handle,async()=>{
+          b.disabled=true;
+          try{
+            await mute(handle,false);
+            b.remove();
+            if(!actions.querySelector(".action112"))list.textContent="No muted players.";
+          }catch{b.disabled=false;list.textContent="Couldn’t unmute. Try again.";}
+        });
+      }
+    }catch{list.textContent="Couldn’t load muted players.";}
+  };
   let currentPin=null, canPin=false;
   function closeActions(){
     if(actions.open)actions.close();
@@ -106,16 +229,17 @@ export function setupLounge(rpc, request, signedIn) {
   async function pick(type){
     closeActions();
     try{
-      const selected=await pickShare112(type);
+      const selected=type==="position"?await pickPosition113():await pickShare112(type);
       if(!active()||!selected)return;
       await sync("post",{...selected,nonce:crypto.randomUUID()});
     }catch{notice.textContent="Couldn’t open sharing. Try again.";}
   }
   attach.onclick=()=>{
-    menu("Share in the lobby");
+    menu("Share in "+feedLabel());
     make("p","All members can see what you share. Keep personal details private.",actions);
     action("Share a game",()=>pick("game"));
     action("Share a puzzle",()=>pick("puzzle"));
+    action("Share a position",()=>pick("position"));
   };
   function options(item,admin){
     menu(item.mine?"Your message":item.handle);
@@ -124,7 +248,13 @@ export function setupLounge(rpc, request, signedIn) {
     if(!item.mine){
       if(item.friend)action("Message",()=>{leavePanel();messages112(item.handle);});
       action("Challenge",async()=>{closeActions();await challenge112(item.handle);});
-      action("View profile",()=>{leavePanel();window.openAcademyPlayer(item.handle);});
+      action("View profile",()=>{closeActions();profile113(item.handle);});
+      if(item.game)action("Spectate",()=>{leavePanel();spectate113(item.game);});
+      action("Mute player",async()=>{
+        closeActions();
+        try{await mute(item.handle,true);notice.textContent="Muted. Manage muted players in chat settings.";}
+        catch{notice.textContent="Couldn’t mute. Try again.";}
+      });
     }
     if(admin && item.mine && item.kind==="text")action("Use as announcement",()=>editPin(item.body));
     if(item.mine||admin)action("Remove message",()=>confirmTask("Remove message?",
@@ -138,9 +268,13 @@ export function setupLounge(rpc, request, signedIn) {
   }
   function row(item,admin) {
     const article=document.createElement("article");
-    const initials=make("span",item.handle[0].toUpperCase(),article);
-    initials.className="avatar112";
-    initials.setAttribute("aria-hidden","true");
+    const face=button(article,"",()=>profile113(item.handle));
+    face.className="faceButton113";
+    face.append(avatar113(item.handle,item.avatar));
+    const status=({online:"Online",away:"Away",playing:"In game"})[item.status];
+    if(status)face.dataset.state=item.status;
+    face.title=item.handle+(status?" · "+status:"");
+    face.setAttribute("aria-label","View profile of "+face.title);
     const body=make("section","",article);
     const head=make("div","",body);
     head.className="meta112";
@@ -163,7 +297,9 @@ export function setupLounge(rpc, request, signedIn) {
     const date=new Date(item.sent);
     make("time",date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),head).dateTime=item.sent;
     if(item.kind==="game"||item.kind==="puzzle")body.append(shareCard112(item));
-    else make("p",item.body,body);
+    else if(item.kind==="position")body.append(positionCard113(item));
+    else make("p",item.body,body).dir="auto";
+    body.append(reactions113(item,emoji=>sync("react_lobby",{id:item.id,emoji})));
     const menuButton=button(article,"•••",()=>options(item,admin));
     menuButton.className="more112";
     menuButton.setAttribute("aria-label","Message options for "+name.textContent);
@@ -171,7 +307,7 @@ export function setupLounge(rpc, request, signedIn) {
     return article;
   }
   function render(data) {
-    if(!Array.isArray(data.items)||!Number.isInteger(data.slot))throw Error("Unavailable");
+    if(data.room!==room||!Array.isArray(data.items)||!Number.isInteger(data.slot))throw Error("Unavailable");
     if(lastSlot!==data.slot){
       byId("nudge96").textContent=prompts[data.slot % prompts.length];
 
@@ -190,31 +326,37 @@ export function setupLounge(rpc, request, signedIn) {
     const near=!cards.size||feed.scrollHeight-feed.scrollTop-feed.clientHeight<48;
     const ids=new Set(data.items.map(i=>i.id));
     for(const [id,n] of cards)if(!ids.has(id)){n.remove();cards.delete(id);}
-    let fresh=false;
+    let fresh=false,incoming=false;
     data.items.forEach((item,i)=>{
       const prev=cards.get(item.id);
-      if(prev && prev.dataset.friend===String(item.friend))return;
+      const state=JSON.stringify([item.friend,item.avatar,item.status,item.game,item.reactions,data.admin,item.founder,item.handle]);
+      if(prev && prev.chatState===state)return;
       if(prev)prev.remove();
       const n=row(item,data.admin);
-      n.dataset.friend=String(item.friend);
+      n.chatState=state;
       cards.set(item.id,n);
       feed.insertBefore(n,feed.children[i]||null);
-      fresh=true;
+      if(!prev){fresh=true;if(!item.mine)incoming=true;}
     });
     empty.hidden=!!cards.size;
-    empty.textContent="Start the conversation. Which clock do you want to play?";
+    empty.textContent=room==="global"?"Start the conversation. Which clock do you want to play?":"Be the first to post in "+feedLabel()+".";
+    if(incoming && connected)notify113();
     if(fresh){
       if(near||data.items.at(-1)?.mine)latest();
       else more.hidden=false;
     }
   }
   function controls(){
+    globalTab.disabled=localTab.disabled=settings.disabled=busy;
     attach.disabled=busy||!connected;
     manage.disabled=busy;
     send.disabled=busy||!input.value.trim()||!connected;
   }
   async function sync(task="lobby", payload={}) {
     if(!active()||busy)return;
+    if(task==="lobby" && document.querySelector("#react113[open]")){
+      clearTimeout(timer);timer=setTimeout(()=>sync(),2500);return;
+    }
     const gen=++generation;
     clearTimeout(timer);
     busy=task!=="lobby";controls();
@@ -224,7 +366,7 @@ export function setupLounge(rpc, request, signedIn) {
         await request("social",{task:"block",name:payload.handle});
         if(gen!==generation)return;
       }
-      const data=await rpc("academy_chat112",{op:task==="block"?"lobby":task,payload});
+      const data=await rpc("academy_chat113",{op:task==="block"?"lobby":task,payload:{...payload,room}});
       if(gen!==generation)return;
       if(data?.error==="slow"){notice.textContent="Slow down a little. Try again shortly.";return;}
       if(data?.error){notice.textContent="That action isn’t available anymore.";return;}
@@ -271,14 +413,16 @@ export function setupLounge(rpc, request, signedIn) {
       if(!sheet.open)sheet.showModal();
       resizeSheet();
     }else if(panel.parentElement!==home)home.insertBefore(panel,sheet);
-    show.hidden=!here||desktop;
+    if(!wide.matches && show.parentElement!==home)home.append(show);
+    else if(wide.matches && show.parentElement===home)byId("dashboard62").querySelector(".guestNote90").before(show);
+    show.hidden=!here||desktop||mobile;
     show.setAttribute("aria-expanded",String(mobile||desktop));
     panel.hidden=!(desktop||mobile);
     home.classList.toggle("withChat96",desktop);
     const now=!panel.hidden&&!document.hidden;
     if(now!==enabled){
       generation++;clearTimeout(timer);busy=false;enabled=now;
-      if(enabled){sync();latest();}
+      if(enabled){connected=false;sync();latest();}
     }
   }
   function toggle(value){
@@ -298,11 +442,13 @@ export function setupLounge(rpc, request, signedIn) {
   wide.addEventListener("change",()=>{opened=false;layout();});
   window.addEventListener("visit",()=>{opened=false;queueMicrotask(layout);});
   window.addEventListener("academyReady",layout);
+  window.addEventListener("muted113",()=>{connected=false;if(enabled&&!busy)sync();});
   window.addEventListener("friendBlocked112",()=>{if(enabled&&!busy)sync();});
   window.addEventListener("pageshow",layout);
   document.addEventListener("visibilitychange",layout);
   window.addEventListener("identityChanged",()=>{
     clearTimeout(timer);generation++;busy=enabled=connected=opened=false;
+    drafts.clear();room="global";language=preference();labelRoom();
     closeActions();pin.hidden=manage.hidden=true;canPin=false; currentPin=null;
     input.value=notice.textContent="";pending=null;cards.clear();feed.replaceChildren();
     if(sheet.open)sheet.close();

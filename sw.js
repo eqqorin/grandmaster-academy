@@ -1,8 +1,9 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "112";
+const cacheName = prefix + "113";
 const files = [
+  ...["messages112","social113","player113","positions113","duel113"].flatMap(k=>[k+".js?v=113",k+".css?v=113"]),
   "chat112.css?v=112",
-  ...["messages112","share112","challenge112"].flatMap(k=>[k+".js?v=112",k+".css?v=112"]),
+  ...["share112","challenge112"].flatMap(k=>[k+".js?v=112",k+".css?v=112"]),
   "youtube106.js?v=108","youtube106.css?v=109",
   "playtest104.js?v=105","playtest104.css?v=104",
   "beta-account100.css?v=100","beta-account100.js?v=105","beta-status100.js?v=102",
@@ -13,7 +14,7 @@ const files = [
   "match-history97.js?v=97","puzzle-flow97.js?v=98","extra97.js?v=97",
   // Only the small catalog belongs in the offline shell. Individual training packs load on demand.
   "assets/packs97/index.json?v=97",
-  "rooms96.css?v=96","lounge96.js?v=112","voice96.js?v=99",
+  "rooms96.css?v=96","lounge96.js?v=113","voice96.js?v=99",
   "members94.css?v=94","assets/court94.webp","assets/emblems94.webp",
   "finish92.css?v=93","table93.js?v=93","assets/sculpt93.webp","assets/twilight92.webp","assets/knight92.webp","assets/study92.webp",
   "board-colors.js?v=91",
@@ -33,11 +34,11 @@ const files = [
   "discord-admin.js?v=99","daily.js?v=104","posters.js?v=91","comeback.js?v=67",
   "realms.js?v=82", "gallery.js?v=99", "players.js?v=104", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=99", "study.js?v=104", "books.js?v=65", "entry.js?v=99","boards.js?v=104","community.js?v=112","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
+  "contact.js?v=99", "study.js?v=104", "books.js?v=65", "entry.js?v=99","boards.js?v=104","community.js?v=113","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
   "puzzle/","puzzle/guest90.js?v=93","puzzle/puzzle.css?v=94","puzzle/puzzle.js?v=104","puzzle/bank.js?v=65",
-  "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=99", "LICENSES.md", "sound.js?v=81",
+  "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=99", "LICENSES.md", "sound.js?v=113",
   "academy.css?v=94", "home.css?v=91", "views.css?v=94", "lobby.css?v=80", "lobby.js?v=99",
-  "dashboard.js?v=112", "games78.js?v=104", "assets/knight-study.svg",
+  "dashboard.js?v=113", "games78.js?v=104", "assets/knight-study.svg",
   "app.webmanifest?v=60", "profile-storage.js?v=109", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
@@ -62,7 +63,7 @@ self.addEventListener("install", (event) =>
         cache.addAll(
           [...urls].map((url) => new Request(url, {
             // The browser can reuse versioned scripts fetched by the page.
-            cache: !/(?:account|online)\.js$/.test(new URL(url).pathname) && new URL(url).searchParams.has("v") ? "default" : "reload",
+            cache: !/(?:account|online|gallery)\.js$/.test(new URL(url).pathname) && new URL(url).searchParams.has("v") ? "default" : "reload",
           })),
         ).then(() => self.skipWaiting()),
       ),

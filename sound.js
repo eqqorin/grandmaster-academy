@@ -14,7 +14,7 @@
   }
   document.addEventListener("pointerdown",unlock,{capture:true,passive:true});
   document.addEventListener("keydown",unlock,{capture:true});
-  const tones = {move:[[430,.045]],capture:[[220,.065]],check:[[650,.09]],correct:[[523,.09],[784,.13]],incorrect:[[220,.13]],win:[[523.25,.12],[659.25,.12],[783.99,.12],[1046.5,.28]],loss:[[392,.12],[262,.18]],warning:[[880,.045]]};
+  const tones = {message:[[740,.05],[988,.085]],move:[[430,.045]],capture:[[220,.065]],check:[[650,.09]],correct:[[523,.09],[784,.13]],incorrect:[[220,.13]],win:[[523.25,.12],[659.25,.12],[783.99,.12],[1046.5,.28]],loss:[[392,.12],[262,.18]],warning:[[880,.045]]};
   function knock(t,heavy=false) {
     const length=heavy?.095:.065, rate=ctx.sampleRate;
     const buffer=ctx.createBuffer(1,Math.ceil(rate*length),rate), data=buffer.getChannelData(0);

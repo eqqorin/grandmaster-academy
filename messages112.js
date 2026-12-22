@@ -3,6 +3,13 @@ import {signedIn} from "./account.js?v=99";
 import {request} from "./online.js?v=104";
 import {challenge112} from "./challenge112.js?v=112";
 import {pickShare112,shareCard112} from "./share112.js?v=112";
+import {profile113,avatar113,spectate113} from "./player113.js?v=113";
+import {pickPosition113,positionCard113} from "./positions113.js?v=113";
+import {createDuel113,duelCard113} from "./duel113.js?v=113";
+import {reactions113} from "./social113.js?v=113";
+
+const chat=(op,payload)=>rpc("academy_chat113",{op,payload});
+const statusNames={online:"Online",away:"Away",playing:"Playing"};
 
 const symbols = {
   mail:"M3 5h18v14H3zM3 6l9 7 9-7",
@@ -65,6 +72,10 @@ function fitDialog() {
 }
 let dialog, current;
 function stop() {
+  if(current){
+    typing(current,false);
+    clearTimeout(current.hideTyping);
+  }
   clearTimeout(current?.timer);
   current=null;
 }
@@ -89,6 +100,8 @@ function setup() {
   window.visualViewport?.addEventListener("scroll",fitDialog);
   window.addEventListener("offline",()=>{
     if(!current)return;
+    typing(current,false);
+    if(current.typingLabel)current.typingLabel.hidden=true;
     clearTimeout(current.timer);
     current.status.textContent="Offline. Messages will refresh when you reconnect.";
     current.controls();
@@ -98,6 +111,7 @@ function setup() {
     if(!s)return;
     clearTimeout(s.timer);
     if(!signedIn() || window.inMatch)return closeMail();
+    if(document.hidden)typing(s,false);
     if(!document.hidden && !s.busy && !s.loading)sync(s);
   };
   document.addEventListener("visibilitychange",resume);
@@ -105,6 +119,50 @@ function setup() {
 }
 function valid(s) {
   return current===s && dialog.open && signedIn() && !window.inMatch;
+}
+function covered(s) {
+  return document.hidden || s.overlay || !!document.querySelector(
+    "#share112[open],#challenge112[open],#pos113[open],#duel113[open],#player113[open],#react113[open]"
+  );
+}
+// Send only an activity bit. Never transmit a draft or queue typing on reconnect.
+function typing(s,active) {
+  if(!s.handle)return;
+  clearTimeout(s.endTyping);
+  if(!valid(s)||!navigator.onLine||s.muted||s.profile!==window.academyLocalProfile){
+    s.typing=false;
+    return;
+  }
+  if(active){
+    if(!s.ready||document.hidden||s.busy)return;
+    s.endTyping=setTimeout(()=>typing(s,false),3200);
+    if(Date.now()-s.lastTyped<3000)return;
+    s.lastTyped=Date.now();
+  }else if(!s.typing)return;
+  s.typing=active;
+  chat("typing",{handle:s.handle,active}).catch(()=>{});
+}
+function renderPeer(s,data) {
+  if(data.founder && !s.presence.querySelector(".mailFounder112"))founder(s.presence);
+  if(!data.founder)s.presence.querySelector(".mailFounder112")?.remove();
+  if(s.avatarKey!==data.avatar||!s.avatar.childElementCount){
+    s.avatar.replaceChildren(avatar113(s.handle,data.avatar));
+    s.avatarKey=data.avatar;
+  }
+  const label=statusNames[data.status]||"";
+  s.avatar.dataset.status=label;
+  s.presenceText.textContent=label;
+  s.presenceText.hidden=!label;
+  if(data.muted)typing(s,false);
+  s.muted=!!data.muted;
+  s.mute.textContent=s.muted?"Unmute":"Mute";
+  s.muteHint.textContent=s.muted?"Muted. Messages still arrive. Alerts, typing and lobby posts are hidden.":"Mute to hide lobby posts, typing and alerts. You can still chat.";
+  s.mutedLabel.hidden=!s.muted;
+  s.game=data.game;
+  s.watch.hidden=!data.game;
+  clearTimeout(s.hideTyping);
+  s.typingLabel.hidden=!data.typing||s.muted||!navigator.onLine;
+  if(!s.typingLabel.hidden)s.hideTyping=setTimeout(()=>s.typingLabel.hidden=true,6500);
 }
 function schedule(s,delay) {
   clearTimeout(s.timer);
@@ -133,18 +191,22 @@ function drawInbox(s,items) {
     const b=button(s.feed,"",()=>messages112(item.handle));
     b.className="mailPerson112";
     b.dataset.handle=item.handle;
-    b.classList.toggle("unread112",item.unread>0);
+    b.classList.toggle("unread112",item.unread>0&&!item.muted);
     if(item.handle===focus)restore=b;
-    const initial=add(b,"span","mailAvatar112",item.handle[0].toUpperCase());
+    const initial=add(b,"span","mailAvatar112");
+    initial.append(avatar113(item.handle,item.avatar));
+    initial.dataset.status=statusNames[item.status]||"";
     initial.setAttribute("aria-hidden","true");
     const labels=add(b,"span","mailLabels112");
     const who=add(labels,"span","mailWho112");
     add(who,"b","",item.handle);
     if(item.founder)founder(who);
+    if(statusNames[item.status])add(who,"span","mailMeta113",statusNames[item.status]);
     add(labels,"span","mailPreview112",item.preview||"Start a conversation");
     const tail=add(b,"span","mailTail112");
     timestamp(tail,item.sent);
-    if(item.unread>0) {
+    if(item.muted)add(tail,"span","mailMeta113","Muted");
+    else if(item.unread>0) {
       const badge=add(tail,"span","mailCount112",item.unread>99?"99+":item.unread);
       badge.setAttribute("aria-label",item.unread+" unread");
     }
@@ -162,10 +224,13 @@ function message(s,item) {
     add(bubble,"b","",item.mine?"Your automatic welcome":"Welcome from "+s.handle);
   }
   if(item.kind==="puzzle" || item.kind==="game")bubble.append(shareCard112(item));
+  else if(item.kind==="position")bubble.append(positionCard113(item));
+  else if(item.kind==="duel")bubble.append(duelCard113(item,s.handle));
   else add(bubble,"p","",item.body);
   const foot=add(bubble,"div","mailStamp112");
   if(item.kind==="welcome")add(foot,"span","","Automated");
   timestamp(foot,item.sent);
+  if(item.mine && item.kind!=="welcome")add(foot,"span","mailReceipt113",item.read?"Read":"Sent");
   if(!item.mine && item.kind!=="welcome") {
     const report=button(foot,"Report message",()=>{
       if(valid(s) && !s.busy && confirm("Hide this message and send it to Academy support for review?"))
@@ -173,28 +238,47 @@ function message(s,item) {
     },"flag");
     report.classList.add("mailReport112");
   }
+  if(item.kind!=="welcome"){
+    const reactions=reactions113(item,emoji=>{
+      if(valid(s)&&!s.busy)sync(s,"react_dm",{id:item.id,emoji});
+    });
+    reactions.classList.add("mailReactions113");
+    bubble.append(reactions);
+  }
   return row;
 }
 function drawThread(s,data,scroll) {
-  if(data.founder && !s.who.querySelector(".mailFounder112"))founder(s.who);
-  if(!data.founder)s.who.querySelector(".mailFounder112")?.remove();
   const {feed}=s;
   const near=feed.scrollHeight-feed.clientHeight-feed.scrollTop<70;
   const ids=new Set(data.items.map(m=>m.id));
   for(const [id,el] of s.nodes)if(!ids.has(id)){el.remove();s.nodes.delete(id);}
   if(!s.nodes.size)feed.replaceChildren();
-  let fresh=false;
+  let fresh=false,incoming=false;
   if(!data.items.length) {
     add(feed,"div","mailEmpty112","Say hello to "+s.handle+" or share a puzzle.");
   }
   for(const item of data.items) {
-    if(s.nodes.has(item.id))continue;
+    const previous=s.nodes.get(item.id);
+    const key=JSON.stringify(item.reactions||[]);
+    if(previous && previous.reactionKey===key){
+      const receipt=previous.querySelector(".mailReceipt113");
+      if(receipt)receipt.textContent=item.read?"Read":"Sent";
+      continue;
+    }
     const row=message(s,item);
+    row.reactionKey=key;
     s.nodes.set(item.id,row);
+    if(previous){
+      previous.replaceWith(row);
+      continue;
+    }
+    if(s.lastSent!=null&&!item.mine&&item.kind!=="welcome"&&new Date(item.sent).getTime()>=s.lastSent)incoming=true;
     feed.append(row);
     fresh=true;
     if(item.kind==="welcome" && !item.mine)window.dispatchEvent(new Event("welcomeRead112"));
   }
+  s.lastSent=Math.max(s.lastSent||0,...data.items.map(m=>new Date(m.sent).getTime()||0));
+  if(incoming && !s.muted && !covered(s))window.dispatchEvent(new Event("incomingDM113"));
   if(near || scroll)s.latest();
   else if(fresh)s.newest.hidden=false;
 }
@@ -204,13 +288,13 @@ function drawThread(s,data,scroll) {
 async function sync(s,op=s.handle?"thread":"inbox",args={}) {
   if(!valid(s)||s.busy)return;
   clearTimeout(s.timer);
-  const writing=op==="dm"||op==="report_dm";
+  const writing=!["thread","inbox"].includes(op);
   if(!navigator.onLine) {
     s.status.textContent="Offline. Reconnect to send or read messages.";
     s.controls();
     return;
   }
-  if(!writing && (document.hidden || s.overlay || document.querySelector("#share112[open],#challenge112[open]"))) {
+  if(!writing && covered(s)) {
     schedule(s,4000);
     return;
   }
@@ -219,26 +303,43 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
   s.busy=writing;
   s.loading=true;
   s.controls();
-  let delay=window.academyEco?15000:s.handle?4500:10000;
+  let delay=window.academyEco?10000:s.handle?3000:10000;
   try {
-    const data=await rpc("academy_chat112",{op,payload});
+    const data=await chat(op,payload);
     if(!valid(s)||ticket!==s.serial)return;
+    if(op==="mute"&&!data?.error&&typeof data?.muted==="boolean"){
+      s.muted=data.muted;
+      s.mute.textContent=s.muted?"Unmute":"Mute";
+      s.mutedLabel.hidden=!s.muted;
+      s.typingLabel.hidden=true;
+      s.status.textContent=s.muted?"Muted. Lobby posts, typing and alerts are hidden.":"Unmuted.";
+      window.dispatchEvent(new Event("muted113"));
+      delay=1200;
+      return;
+    }
     if(data?.error || !Array.isArray(data?.items)) {
       if(data?.error==="unavailable" && op==="dm" && args.kind==="game") {
         s.status.textContent="This game can no longer be shared.";
         return;
       }
-      if(data?.error==="unavailable") {
+      if(data?.error==="unavailable" && ["thread","dm"].includes(op)) {
         s.ready=false;
+        s.watch.hidden=s.typingLabel.hidden=true;
+        s.presenceText.textContent="";
+        s.avatar.dataset.status="";
         s.feed.replaceChildren();
         s.nodes.clear();
         s.signature=null;
+        s.lastSent=null;
       }
       s.status.textContent=errorText(data?.error);
       delay=15000;
       return;
     }
-    if(Number.isSafeInteger(data.unread))window.dispatchEvent(new CustomEvent("mail112",{detail:{unread:data.unread}}));
+    if(s.handle)renderPeer(s,data);
+    if(Number.isSafeInteger(data.unread))window.dispatchEvent(new CustomEvent("mail112",{
+      detail:{unread:data.unread,latest:s.muted?null:data.latest}
+    }));
     if(!s.ready || writing || !s.retry)s.status.textContent="";
     s.ready=true;
     const signature=JSON.stringify([data.items,data.founder]);
@@ -264,7 +365,7 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
       s.retry=true;
       s.status.textContent="Delivery unconfirmed.";
       s.retryButton.hidden=false;
-    }else s.status.textContent=writing?"Couldn’t confirm your report. Try again.":errorText();
+    }else s.status.textContent=writing?"Couldn’t save that change. Try again.":errorText();
     delay=12000;
   }finally {
     if(valid(s)&&ticket===s.serial) {
@@ -277,8 +378,18 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
 
 function buildThread(s,bar) {
   button(bar,"Back to messages",()=>messages112(),"back").id="dmBack112";
+  const profile=()=>profile113(s.handle);
+  s.avatar=button(bar,"",profile);
+  s.avatar.setAttribute("aria-label","View "+s.handle+"’s profile");
+  s.avatar.className="mailAvatar112";
   s.who=add(bar,"div","mailIdentity112");
-  add(s.who,"h2","",s.handle).id="mailTitle112";
+  const title=add(s.who,"h2");
+  title.id="mailTitle112";
+  button(title,s.handle,profile);
+  s.presence=add(s.who,"div","mailPresence113");
+  s.presenceText=add(s.presence,"span","mailMeta113");
+  s.mutedLabel=add(s.presence,"span","mailMeta113","Muted");
+  s.mutedLabel.hidden=true;
   const challenge=button(bar,"Challenge",async()=>{
     if(!s.ready||s.busy||s.overlay)return;
     s.overlay=true;
@@ -295,7 +406,14 @@ function buildThread(s,bar) {
   options.textContent="•••";
   const menu=add(dialog,"div","mailTray112");
   menu.hidden=true;
-  button(menu,"View profile",()=>{closeMail();window.openAcademyPlayer(s.handle);});
+  button(menu,"View profile",profile);
+  s.mute=button(menu,"Mute",()=>{
+    if(!s.ready||s.busy)return;
+    typing(s,false);
+    toggle(menu,options);
+    sync(s,"mute",{muted:!s.muted});
+  });
+  s.mute.id="dmMute113";
   button(menu,"Block player",async()=>{
     if(s.busy||!confirm("Block "+s.handle+"? This ends the friendship, removes direct messages and prevents private invitations."))return;
     s.busy=true;
@@ -316,7 +434,12 @@ function buildThread(s,bar) {
       }
     }
   });
-  add(dialog,"small","mailPrivacy112","Latest 60 messages · Ending the friendship clears this chat.");
+  s.muteHint=add(menu,"small","mailMeta113");
+  const privacy=add(dialog,"div","mailPrivacy112");
+  add(privacy,"span","","Latest 60 messages · Ending the friendship clears this chat.");
+  s.watch=button(privacy,"Spectate",()=>{if(s.game)spectate113(s.game);});
+  s.watch.id="dmWatch113";
+  s.watch.hidden=true;
   const stream=add(dialog,"div","mailStream112");
   s.feed=add(stream,"div","mailFeed112");
   s.feed.setAttribute("role","log");
@@ -327,8 +450,12 @@ function buildThread(s,bar) {
   s.newest.classList.add("mailLatest112");
   s.newest.hidden=true;
   s.feed.onscroll=()=>{if(s.feed.scrollHeight-s.feed.clientHeight-s.feed.scrollTop<42)s.newest.hidden=true;};
+  s.typingLabel=add(dialog,"div","mailTyping113",s.handle+" is typing…");
+  s.typingLabel.setAttribute("role","status");
+  s.typingLabel.hidden=true;
   add(dialog,"div","mailStatus112").append(s.status,s.retryButton);
   const tray=add(dialog,"div","mailTray112");
+  tray.id="dmTools113";
   tray.hidden=true;
   function toggle(which,target) {
     const open=which.hidden;
@@ -338,18 +465,27 @@ function buildThread(s,bar) {
     options.setAttribute("aria-expanded",String(!menu.hidden));
     if(!open)target.focus();
   }
-  for(const type of ["game","puzzle"])button(tray,"Share "+type,async()=>{
+  for(const type of ["game","puzzle","position","duel"])button(tray,type==="duel"?"Puzzle duel":"Share "+type,async()=>{
     if(s.busy||!s.ready||s.overlay)return;
     toggle(tray,share);
     s.overlay=true;
     try {
-      const attachment=await pickShare112(type);
-      if(attachment && valid(s))send({kind:attachment.kind,ref:String(attachment.ref),body:""});
+      if(type==="duel"){
+        const sent=await createDuel113(s.handle);
+        s.overlay=false;
+        if(sent && valid(s)) {
+          await sync(s);
+          if(valid(s))s.latest();
+        }
+        return;
+      }
+      const attachment=await (type==="position"?pickPosition113():pickShare112(type));
+      if(attachment && valid(s))send({kind:attachment.kind,ref:String(attachment.ref),body:attachment.body||""});
     }catch{if(valid(s))s.status.textContent="Sharing failed. Try again.";}
     finally{s.overlay=false;}
   });
   const form=add(dialog,"form","mailWrite112");
-  const share=button(form,"Share a game or puzzle",()=>toggle(tray,share),"plus");
+  const share=button(form,"Share a game, puzzle or position, or start a duel",()=>toggle(tray,share),"plus");
   share.id="dmShare112";
   share.setAttribute("aria-expanded","false");
   options.setAttribute("aria-expanded","false");
@@ -360,7 +496,9 @@ function buildThread(s,bar) {
   input.placeholder="Message "+s.handle;
   input.setAttribute("aria-label","Message "+s.handle);
   input.autocomplete="off";
+  input.onblur=()=>typing(s,false);
   input.oninput=()=>{
+    typing(s,!!input.value.trim());
     const bottom=s.feed.scrollHeight-s.feed.scrollTop-s.feed.clientHeight<42;
     input.style.height="auto";
     input.style.height=input.scrollHeight+2+"px";
@@ -378,6 +516,7 @@ function buildThread(s,bar) {
   submit.type="submit";
   function send(args) {
     if(!valid(s)||!s.ready||s.busy)return;
+    typing(s,false);
     if(!s.pending || s.pending.body!==args.body || s.pending.kind!==args.kind || s.pending.ref!==args.ref)
       s.pending={...args,nonce:crypto.randomUUID()};
     sync(s,"dm",s.pending);
@@ -390,7 +529,7 @@ function buildThread(s,bar) {
   s.controls=()=>{
     const disabled=s.busy || !s.ready || !navigator.onLine;
     submit.disabled=disabled || !input.value.trim();
-    challenge.disabled=share.disabled=s.retryButton.disabled=disabled;
+    s.mute.disabled=challenge.disabled=share.disabled=s.retryButton.disabled=disabled;
     input.readOnly=!s.ready || s.busy;
   };
 }
@@ -401,7 +540,7 @@ export function messages112(handle="") {
   if(!dialog)setup();
   stop();
   dialog.replaceChildren();
-  const s=current={handle,serial:0,nodes:new Map(),controls:()=>{}};
+  const s=current={handle,serial:0,nodes:new Map(),controls:()=>{},profile:window.academyLocalProfile,lastTyped:0};
   const bar=add(dialog,"div","mailHead112");
   s.status=document.createElement("span");
   s.status.setAttribute("role","status");
