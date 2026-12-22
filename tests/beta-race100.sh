@@ -2,6 +2,9 @@
 # Use only the disposable PostgreSQL instance created by the CI job.
 set -euo pipefail
 cd "$(dirname "$0")"
+# Profile and chat fixtures roll back before the concurrent signup test.
+psql -X -v ON_ERROR_STOP=1 -f welcome111.sql
+psql -X -v ON_ERROR_STOP=1 -f chat112.sql
 psql -X -v ON_ERROR_STOP=1 -f beta100.sql
 psql -X -v ON_ERROR_STOP=1 -v race=1 -f beta100.sql
 approve() {
