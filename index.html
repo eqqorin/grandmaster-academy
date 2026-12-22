@@ -612,6 +612,7 @@
   <script type="module" src="account.js?v=99"></script>
   <script type="module" src="beta-status100.js?v=102"></script>
   <script type="module" src="beta-account100.js?v=105"></script>
+  <link rel="stylesheet" href="youtube106.css?v=106" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1930,6 +1931,7 @@
         <button data-go="double97">Double Take</button>
         <button data-go="rush">Puzzle Rush</button>
         <a href="puzzle/">Daily puzzle</a>
+        <button type="button" data-youtube106>YouTube</button>
         <button data-go="guessElo">Guess the Elo</button>
         <button data-go="tactics">Starter puzzles</button>
       </div>
@@ -2195,6 +2197,7 @@
             </div>
             <details id="adminPanel" hidden>
             <summary>Admin dashboard</summary>
+            <button type="button" data-youtube106>YouTube puzzles</button>
             <div class="controls"><button id="moderation68">Review creator lessons</button></div>
             <p id="adminStatus" role="status"></p>
             <button id="adminRefresh">Refresh stats</button>
@@ -2294,6 +2297,10 @@
     Grandmaster Academy · v99 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
+  <dialog id="yt106" aria-labelledby="yt-title106">
+    <header><h2 id="yt-title106">YouTube Puzzles</h2><button type="button" aria-label="Close YouTube puzzles">✕</button></header>
+    <article></article>
+  </dialog>
   <template id="app81">
   <script defer src="mate.js?v=88"></script><script defer src="sound.js?v=81"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=97"></script>
@@ -2324,6 +2331,7 @@
   <script type="module" src="coach99.js?v=99"></script>
   <script type="module" src="ghost99.js?v=99"></script>
   <script type="module" src="race99.js?v=99"></script>
+  <script type="module" src="youtube106.js?v=106"></script>
   <script type="module" src="entry.js?v=99"></script>
   </template>
 </body>

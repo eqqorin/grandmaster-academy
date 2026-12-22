@@ -1,0 +1,289 @@
+import { access, signedIn } from "./account.js?v=99";
+import { project, publishable } from "./config.js?v=warm1";
+import { puzzles } from "./library-data.js?v=76";
+import { Chess } from "./assets/chess.mjs";
+
+const modal=document.querySelector("#yt106"), body=modal.querySelector("article");
+const link=new URL("?go=youtube",location.href).href;
+const pieceTypes="kqrbnp", names=["king","queen","rook","bishop","knight","pawn"];
+let version=0, tick, state, bank, loading=false;
+function add(parent,tag,text="",cls=""){
+  const el=document.createElement(tag);
+  el.className=cls;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function button(parent,label,click,cls=""){
+  const b=add(parent,"button",label,cls);
+  b.type="button";
+  b.onclick=click;
+  return b;
+}
+function clear(){
+  version++;
+  clearInterval(tick);
+  body.replaceChildren();
+  modal.scrollTop=0;
+}
+function note(msg){
+  const p=add(body,"p",msg);
+  p.setAttribute("role","status");
+  return p;
+}
+const seconds=n=>(n/1000).toFixed(3)+"s";
+const action=()=>add(body,"div","","yt-actions");
+function failure(message){
+  clear();
+  note(message);
+  button(body,"Reload standings",()=>request());
+}
+async function request(op="list",data={},focus=0){
+  if(loading||!modal.open)return;
+  loading=true;
+  const id=version;
+  const started=performance.now();
+  body.setAttribute("aria-busy","true");
+  const controller=new AbortController();
+  pending=controller;
+  const timeout=setTimeout(()=>controller.abort(),10000);
+  try{
+    const token=await access();
+    if(!token)throw Error();
+    const response=await fetch(project+"/rest/v1/rpc/youtube106",{
+      method:"POST",headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+      body:JSON.stringify({op,payload:{day:state?.day,...data}}),signal:controller.signal
+    });
+    if(!response.ok)throw Error();
+    const next=await response.json();
+    if(id!==version||!modal.open)return;
+    state=next;
+    const now=performance.now(), latency=(now-started)/2;
+    for(const c of state.cards)if(c.state==="playing")c.until=now+c.remaining-latency;
+    const card=state.cards.find(c=>c.slot===focus);
+    if(card?.state==="playing")play(card);
+    else if(card)review(card);
+    else list();
+  }catch{
+    if(id===version&&modal.open)failure(op==="post"?
+      "Could not confirm that post. Reload before trying again. Each puzzle and slot can be used once today.":
+      "Unable to sync. Check your connection and reload. A started timer keeps running.");
+  }finally{
+    clearTimeout(timeout);
+    if(modal.open && controller===pending)unlock();
+  }
+}
+let pending;
+function unlock(){
+  pending=null;
+  loading=false;
+  body.removeAttribute("aria-busy");
+}
+function open(){
+  if(window.inMatch||modal.open)return;
+  if(!signedIn()){location.assign(link);return;}
+  clear();
+  modal.showModal();
+  note("Loading today’s challenges…");
+  request();
+}
+modal.querySelector("header button").onclick=()=>modal.close();
+modal.addEventListener("close",()=>{
+  pending?.abort();
+  unlock();
+  clear();
+});
+document.querySelectorAll("[data-youtube106]").forEach(b=>b.onclick=open);
+if(new URLSearchParams(location.search).get("go")==="youtube"){
+  window.addEventListener("academyReady",()=>{
+    history.replaceState(null,"",location.pathname);
+    open();
+  },{once:true});
+}
+window.addEventListener("identityChanged",()=>modal.close());
+
+const status=c=>({ready:"Start · 30s",playing:"Resume",missed:"Missed",expired:"Time up",
+  closed:"Closed",solved:seconds(c.ms),preview:"Preview"})[c.state];
+function list(){
+  clear();
+  const {day,owner,previous,cards,leaders}=state;
+  const bar=action();
+  add(bar,"strong",(previous?"Yesterday":"Today")+" · "+day);
+  button(bar,previous?"Today":"Yesterday",()=>request(previous?"list":"yesterday"));
+  add(body,"p","30 seconds each. One attempt per puzzle. A wrong move ends the attempt. Most solved wins, then fastest combined time on solved puzzles. Resets at midnight Pacific.");
+  if(!cards.length)note(previous?"No puzzles were posted.":"No puzzles yet. Check back when the next Short drops.");
+  for(const c of cards){
+    const row=add(body,"div","","yt-row");
+    add(row,"strong","Puzzle "+c.slot);
+    const live=c.state==="playing"||c.state==="ready";
+    button(row,status(c),()=>live?request("start",{slot:c.slot},c.slot):review(c),live?"yt-gold":"");
+  }
+  if(owner&&!previous){
+    const bar=action();
+    if(cards.length<3)button(bar,"Pick a puzzle · "+cards.length+"/3",picker,"yt-gold");
+    else add(bar,"small","All three puzzles published.");
+    button(bar,"Copy challenge link",async e=>{
+      const b=e.currentTarget;
+      try{await navigator.clipboard.writeText(link);b.textContent="Copied";}
+      catch{add(bar,"small",link);}
+    });
+  }
+  const title=action();
+  add(title,"h3","Leaderboard");
+  button(title,"Refresh",()=>request(previous?"yesterday":"list"));
+  if(!leaders.length){note("No solves yet.");return;}
+  const table=add(body,"table");
+  const head=add(table,"thead"), tr=add(head,"tr");
+  for(const s of ["#","Player","Solved","Time"])add(tr,"th",s);
+  const rows=add(table,"tbody");
+  for(const p of leaders){
+    const row=add(rows,"tr","",p.mine?"yt-me":"");
+    for(const s of [p.place,p.handle+(p.mine?" (you)":""),p.solved,seconds(p.total)])add(row,"td",s);
+  }
+}
+function board(parent,game,black,tap,from=""){
+  parent.replaceChildren();
+  const choices=from?game.moves({square:from,verbose:true}):[];
+  const last=game.history({verbose:true}).at(-1);
+  for(let i=0;i<64;i++){
+    const j=black?63-i:i, file=j%8, rank=8-Math.floor(j/8);
+    const sq="abcdefgh"[file]+rank, piece=game.get(sq);
+    const tile=add(parent,tap?"button":"div","","yt-tile");
+    tile.dataset.square=sq;
+    if(tap){tile.type="button";tile.onclick=()=>tap(sq,choices);}
+    tile.classList.toggle("yt-dark",(file+rank)%2===1);
+    if(last?.from===sq||last?.to===sq)tile.classList.add("yt-last");
+    if(sq===from)tile.classList.add("yt-select");
+    if(choices.some(m=>m.to===sq))tile.classList.add("yt-legal");
+    const type=piece?pieceTypes.indexOf(piece.type):-1;
+    tile.setAttribute("aria-label",sq+(piece?(piece.color==="w"?" white ":" black ")+names[type]:" empty"));
+    if(piece)tile.append(window.academyPiece(type+(piece.color==="b"?6:0),false,true));
+    if(i%8===0)add(tile,"span",String(rank),"yt-rank");
+    if(i>=56)add(tile,"span",sq[0],"yt-file");
+  }
+}
+function position(fen,moves){
+  const game=new Chess(fen);
+  for(const m of moves)game.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]});
+  return game;
+}
+const side=game=>game.turn()==="w"?"White to move":"Black to move";
+function play(c){
+  clear();
+  const game=position(c.fen,c.moves);
+  const bar=action();
+  add(bar,"strong","#"+c.slot+" · "+side(game));
+  const timer=add(bar,"time","","yt-time");
+  const progress=add(body,"progress");
+  progress.max=30000;
+  const grid=add(body,"div","","yt-board");
+  const controls=action();
+  const message=note(c.moves.length?"Opponent replied. Your move.":"Tap a piece, then its destination.");
+  let from="",sent=false;
+  function submit(m){
+    if(sent||loading||performance.now()>=c.until)return;
+    sent=true;
+    message.textContent="Checking move…";
+    request("move",{slot:c.slot,ply:c.moves.length,uci:m.from+m.to+(m.promotion||"")},c.slot);
+  }
+  function tap(sq,choices){
+    if(sent||loading)return;
+    controls.replaceChildren();
+    const moves=choices.filter(m=>m.to===sq);
+    if(moves.length===1)return submit(moves[0]);
+    if(moves.length){
+      message.textContent="Choose a promotion.";
+      for(const m of moves)button(controls,names[pieceTypes.indexOf(m.promotion)],()=>submit(m));
+      return;
+    }
+    from=from!==sq&&game.get(sq)?.color===game.turn()?sq:"";
+    board(grid,game,game.turn()==="b",tap,from);
+  }
+  board(grid,game,game.turn()==="b",tap);
+  function update(){
+    const left=Math.max(0,c.until-performance.now());
+    timer.textContent=(Math.ceil(left/100)/10).toFixed(1)+"s";
+    progress.value=left;
+    timer.classList.toggle("yt-warn",left<=5000);
+    if(!left&&!loading&&!sent){
+      clearInterval(tick);
+      request("list",{},c.slot);
+    }
+  }
+  tick=setInterval(update,80);
+  update();
+}
+function playback(root,fen,moves){
+  const game=new Chess(fen), black=game.turn()==="b";
+  const label=add(root,"strong",side(game));
+  const grid=add(root,"div","","yt-board");
+  const bar=add(root,"div","","yt-actions");
+  let ply=0;
+  const back=button(bar,"Previous",()=>draw(ply-1));
+  const step=add(bar,"small");
+  const next=button(bar,"Next move",()=>draw(ply+1));
+  function draw(n){
+    ply=n;
+    const g=position(fen,moves.slice(0,n));
+    label.textContent=g.isCheckmate()?"Checkmate":side(g);
+    board(grid,g,black);
+    step.textContent=(n?g.history().at(-1)+" · ":"")+n+"/"+moves.length;
+    back.disabled=n===0;
+    next.disabled=n===moves.length;
+  }
+  draw(0);
+}
+function review(c){
+  clear();
+  const bar=action();
+  add(bar,"strong","Puzzle "+c.slot+" · "+(c.state==="solved"?"Solved in ":"")+status(c));
+  button(bar,"Standings",list);
+  playback(body,c.fen,c.moves);
+}
+async function picker(){
+  clear();
+  const id=version;
+  note("Opening the puzzle library…");
+  try{bank??=await puzzles();}catch{return id===version&&failure("Library unavailable. Reconnect and try again.");}
+  if(id!==version)return;
+  clear();
+  const filters=action();
+  button(filters,"Back",list);
+  function filter(name,options){
+    const select=add(filters,"select");
+    select.setAttribute("aria-label",name);
+    for(const [key,label] of options)select.add(new Option(label,key));
+    select.onchange=()=>show(0);
+    return select;
+  }
+  const theme=filter("Theme",[["","All themes"],...[...new Set(bank.map(p=>p[4]))].map(t=>[t,t.replace(/([A-Z0-9])/g," $1")])]);
+  const rating=filter("Puzzle rating",[["0","All ratings"],["1","Under 1000"],["2","1000–1599"],["3","1600+"]]);
+  const search=add(body,"input");
+  search.placeholder="Find by puzzle ID";
+  search.setAttribute("aria-label",search.placeholder);
+  search.oninput=()=>show(0);
+  const preview=add(body,"div");
+  function show(index){
+    const results=bank.filter(([id,fen,line,r,t])=>!state.cards.some(c=>c.fen===fen)
+      &&(!theme.value||theme.value===t)&&(!+rating.value||+rating.value===(r<1000?1:r<1600?2:3))
+      &&id.toLowerCase().includes(search.value.trim().toLowerCase()));
+    preview.replaceChildren();
+    if(!results.length){add(preview,"p","No matching puzzles.");return;}
+    index=(index+results.length)%results.length;
+    const [id,fen,moves,r,t]=results[index];
+    const nav=add(preview,"div","","yt-actions");
+    button(nav,"‹ Prev",()=>show(index-1));
+    add(nav,"small",(index+1)+" / "+results.length);
+    button(nav,"Next ›",()=>show(index+1));
+    button(nav,"Shuffle",()=>show(Math.floor(Math.random()*results.length)));
+    add(preview,"p",id+" · "+r+" · "+t.replace(/([A-Z0-9])/g," $1"));
+    playback(preview,fen,moves);
+    const slot=[1,2,3].find(n=>!state.cards.some(c=>c.slot===n));
+    button(preview,"Publish puzzle "+slot,()=>{
+      if(confirm("Publish "+id+" as puzzle "+slot+" for "+state.day+" Pacific? It cannot be replaced today.")){
+        request("post",{id,slot});
+      }
+    },"yt-gold");
+  }
+  show(0);
+}

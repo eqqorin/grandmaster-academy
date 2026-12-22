@@ -1,7 +1,7 @@
 name: Academy training and navigation
 on:
   push:
-    branches: [codex/academy-v97, codex/academy-v98, codex/academy-v99, codex/academy-v100, codex/academy-v101, codex/academy-v102, codex/academy-v103, codex/academy-v104]
+    branches: [codex/academy-v97, codex/academy-v98, codex/academy-v99, codex/academy-v100, codex/academy-v101, codex/academy-v102, codex/academy-v103, codex/academy-v104, codex/youtube-puzzles106]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +27,9 @@ jobs:
           PGHOST: 127.0.0.1
           PGUSER: postgres
           PGDATABASE: postgres
-        run: bash tests/beta-race100.sh
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f tests/youtube106.sql
+          bash tests/beta-race100.sh
   training:
     runs-on: ubuntu-latest
     timeout-minutes: 8

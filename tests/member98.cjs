@@ -35,6 +35,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     email:(tester&&test.stage==="active")||(manager&&test.stage==="sending")?destination:null,
     reference:manager&&test.stage==="paid"?reference:null
   });
+  const yt={day:"2026-12-21",owner:false,previous:false,leaders:[],cards:[{slot:1,state:"ready"}]};
   const challengeActions=[];
   let challenge={id:"rook1",fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",rating:800,difficulty:790,
     ticket:"first",seq:0,path:[],ordinal:1,done:false,attempts:0,streak:0,solved:0};
@@ -51,6 +52,20 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     const send=(data,status=200)=>route.fulfill({status,headers,body:JSON.stringify(data)});
     calls.push(endpoint+(body.op?"."+body.op:""));
     try{
+      if(endpoint==="youtube106"){
+        const {op,payload}=body;
+        if(op==="start")yt.cards=[{slot:1,state:"playing",remaining:30000,moves:[],fen:require("../assets/problems.json")[0][1]}];
+        if(op==="move"){
+          assert.equal(payload.uci,"d5g2");
+          yt.cards[0]={...yt.cards[0],state:"solved",moves:["d5g2"],ms:3800};
+          yt.leaders=[{mine:true,place:1,handle,solved:1,total:3800}];
+        }
+        if(op==="post"){
+          assert.ok(yt.owner&&payload.id&&payload.slot===1);
+          yt.cards=[{slot:1,state:"preview",fen:require("../assets/problems.json")[0][1],moves:["d5g2"]}];
+        }
+        return send(yt);
+      }
       if(endpoint==="settings")return send({external:{google:setupOnly==="google"}});
       if(endpoint==="academy_beta_status100")return send({state:betaFull?"full":"open"});
       if(endpoint==="signup"){
@@ -474,6 +489,30 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.doesNotMatch(await el("#recent78").innerText(),/AbortedGame|PracticeOpponent/);
     await fits("Member dashboard");
 
+    phase="YouTube competition and owner library";
+    await go("?go=youtube");
+    await visible("#yt106[open] .yt-row");
+    const ytButton=name=>el("#yt106").getByRole("button",{name});
+    assert.equal(await ytButton(/Pick a puzzle/).count(),0);
+    await ytButton(/Start · 30s/).click();
+    await visible("#yt106 .yt-time");
+    for(const sq of ["d5","g2"])await el('#yt106 [data-square="'+sq+'"]').click();
+    await ytButton("Standings").click();
+    await visible("#yt106 .yt-me");
+    assert.match(await el("#yt106 .yt-me").innerText(),/3\.800s/);
+    yt.owner=true;
+    yt.cards=[];
+    await ytButton("Refresh").click();
+    await ytButton(/Pick a puzzle/).click();
+    await ytButton("Next move").click();
+    assert.equal(await el("#yt106 .yt-tile").count(),64);
+    assert.ok(await el("#yt106").evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await el("#yt106 input").fill("0000H");
+    page.once("dialog",d=>d.accept());
+    await ytButton("Publish puzzle 1").click();
+    await visible("#yt106 .yt-row");
+    await ytButton("Close YouTube puzzles").click();
+    await mounted("home");
     phase="match history and filters";
     await el("#findGames84").click();
     await visible("#matches84 .second97");
