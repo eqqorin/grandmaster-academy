@@ -28,7 +28,7 @@ export function assess(records,today,rating){
   if(check.missed)candidate('tactics',4+3*check.missed/check.available,'You missed '+check.missed+' of '+check.available+' recommended checks.');
   if(s.blunders)candidate('defense',3+Math.min(4,s.per100/3),s.blunders+' blunder'+(s.blunders===1?'':'s')+' across '+s.moves+' reviewed moves.');
   for(const k of ['opening','endgame']){
-    const n=recent.reduce((total,{r})=>total+(r[k]?.n||0),0);
+    const n=recent.reduce((total,{r})=>total+(Number.isInteger(r[k]?.n)&&r[k].n>0&&r[k].n<=r.all.n?r[k].n:0),0);
     if(n>=8&&s[k]!=null&&s[k]+5<s.accuracy)candidate(k,4+Math.min(5,(s.accuracy-s[k])/5),
       'Your '+k+' accuracy was '+s[k]+'% across '+n+' moves, compared with '+s.accuracy+'% overall.');
   }
@@ -66,10 +66,10 @@ export function checkpoint(plan,stage){
 }
 export function grade(doc,finish,existing=[],update=()=>{}){
   const scores=[...existing];
-  let index=0;
+  let index=0,recorded=false,message;
   return a=>{
     const i=index,c=doc.chapters[i];
-    if(!c||i!==a.chapterIndex||a.fen!==c.fen||a.san!==c.root.kids[0].san)return;
+    if(!c||i!==a.chapterIndex||a.fen!==c.fen||!c.root.kids.some(k=>a.san===k.san))return;
     if(i===scores.length){
       scores.push(a.success===true?1:0);
       if(scores.length<doc.chapters.length)update([...scores]);
@@ -77,7 +77,8 @@ export function grade(doc,finish,existing=[],update=()=>{}){
     if(!a.attempt)index++;
     if(i===doc.chapters.length-1){
       const total=scores.reduce((a,b)=>a+b,0);
-      return finish(total,scores);
+      if(!recorded){message=finish(total,[...scores]);recorded=true}
+      return message;
     }
   };
 }

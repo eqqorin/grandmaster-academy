@@ -5,6 +5,13 @@ on:
 permissions:
   contents: read
 jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test tests/archive142.mjs
   browser:
     strategy:
       fail-fast: false

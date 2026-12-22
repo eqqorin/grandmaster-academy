@@ -161,6 +161,20 @@ function describe(g,m,focus){
   }
   return {text:parts.join(' '),marks};
 }
+// Keep the source move first for "Show answer". Save every other legal
+// immediate mate as a sibling so study practice and lesson grading agree.
+function addMates(parent,move,focus){
+  const position=new Chess(move.before);
+  for(const san of position.moves()){
+    if(!san.endsWith('#')||san===move.san)continue;
+    const alternate=position.move(san);
+    const {text,marks}=describe(position,alternate,focus);
+    const child=append(parent,san);
+    child.note=text;child.marks=marks;
+    position.undo();
+  }
+  if(parent.kids.length>1)parent.question+=' Any checkmate counts.';
+}
 function build(item){
   if(!item)throw Error('Choose an Academy unit.');
   const {focus,index,track,goal,part}=item;
@@ -182,7 +196,9 @@ function build(item){
         if(!ply)node.question=opening?row[2]:plan+(guide?' '+idea(tag):'')+' Find the first move.';
         else node.question='After '+prior+', '+(ply===moves.length-1?'how do you finish this line?':'what is your continuation?');
       }
-      node=append(node,m.san);
+      const parent=node;
+      node=append(parent,m.san);
+      if(parent.question&&m.san.endsWith('#'))addMates(parent,m,focus);
       const {text,marks}=describe(g,m,focus);
       net+=(ply%2?-1:1)*((values[m.captured]||0)+(m.promotion?values[m.promotion]-1:0));
       const finish=ply===moves.length-1;
@@ -232,7 +248,7 @@ export function startLesson(id,train){
   for(const [chapterIndex,c] of doc.chapters.entries()){
     const g=new Chess(c.fen);
     for(let n=c.root;n?.kids.length;n=n.kids[0]){
-      if(n.question)queue.push({chapterIndex,fen:g.fen(),san:n.kids[0].san});
+      if(n.question)queue.push({chapterIndex,fen:g.fen(),answers:n.kids.map(k=>k.san)});
       g.move(n.kids[0].san);
     }
   }
@@ -240,7 +256,7 @@ export function startLesson(id,train){
   return train(doc,a=>{
     if(globalThis.inMatch||done>=queue.length)return;
     const current=queue[done];
-    if(a.chapterIndex!==current.chapterIndex||a.fen!==current.fen||a.san!==current.san)return;
+    if(a.chapterIndex!==current.chapterIndex||a.fen!==current.fen||!current.answers.includes(a.san))return;
     done++;if(a.success===true)correct++;
     if(done===queue.length)return noteScore(id,correct,done);
   });

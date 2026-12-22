@@ -116,6 +116,7 @@ async function check(browser,w){
     await edit.locator('.st-board svg').first().waitFor();
     await click(edit,'End practice');await click(edit,'‹ Study');
     await click(hub,'Search modern games');
+    await hub.getByLabel('Search in',{exact:true}).selectOption('player',{timeout:40000});
     await hub.getByLabel('Search modern master games').fill('Carlsen',{timeout:40000});
     const top=hub.locator('.matches142 article').first();
     await top.locator('strong').filter({hasText:/Carlsen/i}).waitFor();
@@ -231,7 +232,7 @@ async function check(browser,w){
     assert.deepEqual(errors,[]);
     console.log('PASS width',w);
   }catch(e){
-    console.log('Study', (await page.locator('#study').innerText()).slice(0,400));
+    console.log('Study', (await page.locator('#study').innerText()).slice(0,850));
     console.log('Page excerpt', (await page.locator('body').innerText()).slice(-1100));
     console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));throw e;
   }finally{await context.close()}

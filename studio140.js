@@ -124,11 +124,14 @@ export function mountStudio(host,book,options={}){
   function play(m){
     promotion=null;promo.replaceChildren();
     if(quiz){
-      if(!node.kids.some(k=>k.san===m.san)){if(options.exitCheck&&credit&&!quiz.missed){
+      if(!node.kids.some(k=>k.san===m.san)){
+        let feedback='Legal, but outside this lesson. Try another move.';
+        if(options.exitCheck&&credit&&!quiz.missed){
           try{options.onAnswer?.({chapterIndex:ci,success:false,fen:game.fen(),san:node.kids[0].san,attempt:true})}
-          catch{tell('Progress could not be saved.')}
+          catch{feedback+=' Progress could not be saved.'}
         }
-        quiz.missed=true;draw();tell('Legal, but outside this lesson. Try another move.');return}
+        quiz.missed=true;draw();tell(feedback);return;
+      }
       answer(m.san,!quiz.missed);return;
     }
     const existing=node.kids.find(k=>k.san===m.san);

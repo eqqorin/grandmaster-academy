@@ -8,7 +8,7 @@ const date=n=>String(n).replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3');
 const result=n=>n===1?'1-0':n===-1?'0-1':'1/2-1/2';
 const pageSize=10;
 let pending;
-let current={q:'',color:'both',result:'',year:'',order:'newest',min:0,page:0};
+let current={q:'',field:'all',color:'both',result:'',year:'',order:'newest',min:0,page:0};
 async function data(file){
   const abort=new AbortController(),limit=setTimeout(()=>abort.abort(),35000);
   try{
@@ -35,15 +35,20 @@ async function loadGame(d,i){
   return describeGame(d,i,(await parts.get(k))[i%d.per]);
 }
 export function searchGames({d,players,events,openings},filter={}){
-  const {q='',color='both',result='',year='',min=0,order='newest'}=filter;
+  const {q='',field='all',color='both',result='',year='',min=0,order='newest'}=filter;
   const terms=fold(q).trim().split(/\s+/).filter(Boolean);
   const found=[];
   for(let i=0;i<d.rows.length;i++){
     const [w,b,day,wr,br,res,o,eco,event]=d.rows[i];
     if(year&&Math.floor(day/10000)!==+year||result!==''&&+result!==res||Math.min(wr,br)<+min)continue;
-    if(terms.length&&!terms.every(t=>
-      color!=='black'&&players[w].includes(t)||color!=='white'&&players[b].includes(t)||
-      events[event].includes(t)||openings[o].includes(t)||eco.toLowerCase()===t||String(day).startsWith(t)))continue;
+    if(terms.length&&!terms.every(t=>{
+      const player=color!=='black'&&players[w].includes(t)||color!=='white'&&players[b].includes(t);
+      if(field==='player')return player;
+      if(field==='event')return events[event].includes(t);
+      const opening=openings[o].includes(t)||eco.toLowerCase()===t;
+      if(field==='opening')return opening;
+      return player||events[event].includes(t)||opening||String(day).startsWith(t);
+    }))continue;
     found.push(i);
   }
   const rows=d.rows;
@@ -124,6 +129,7 @@ export function mountModern(host,{view,create}){
       for(const [value,name] of pairs)s.add(new Option(name,value));
       s.value=current[key];s.onchange=()=>{current[key]=s.value;reset()};
     }
+    choices('field','Search in',[['all','All fields'],['player','Player name'],['event','Tournament'],['opening','Opening or ECO']]);
     choices('color','Player color',[['both','Either color'],['white','White'],['black','Black']]);
     choices('year','Tournament year',[['','All years'],...index.years.map(y=>[y,y])]);
     choices('result','Game outcome',[['','All results'],['1','White wins'],['-1','Black wins'],['0','Draws']]);
@@ -134,7 +140,7 @@ export function mountModern(host,{view,create}){
     const previous=button(bar,'Previous games',()=>{current.page--;render()});
     const next=button(bar,'More games',()=>{current.page++;render()});
     button(inputs,'Reset',()=>{
-      query.value='';current={q:'',color:'both',result:'',year:'',order:'newest',min:0,page:0};
+      query.value='';current={q:'',field:'all',color:'both',result:'',year:'',order:'newest',min:0,page:0};
       for(const k in fields)fields[k].value=current[k];
       reset();
     });
@@ -155,7 +161,7 @@ export function mountModern(host,{view,create}){
         const copy=add(article,'div');
         add(copy,'small',g.date+' · '+g.event);
         add(copy,'strong',g.white+' ('+g.wr+') vs '+g.black+' ('+g.br+')');
-        add(copy,'small',g.eco+' · '+g.opening+' · '+Math.ceil(g.len/2)+' moves');
+        add(copy,'small',g.eco+' · '+g.opening+' · '+Math.ceil(g.len/2)+' moves · '+result(g.result));
         const actions=add(article,'div','','row140');
         const note=add(article,'small');note.setAttribute('role','status');
         async function launch(mode){

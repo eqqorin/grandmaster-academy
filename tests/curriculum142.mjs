@@ -40,7 +40,7 @@ test('each of the 714 curated positions fits its first move or depth hint and le
 });
 test('every position is distinct, every move is legal, every question has feedback and arrows',()=>{
   const roots=new Set();
-  let plies=0,questions=0;
+  let plies=0,questions=0,alternates=0;
   for(const unit of [...studyList,...lessonList]){
     const study=unit.part==null;
     const doc=study?studyDoc(unit.id):lessonDoc(unit.id);
@@ -55,7 +55,18 @@ test('every position is distinct, every move is legal, every question has feedba
       const g=new Chess(c.fen),start=g.turn();
       assert.ok(c.root.note&&c.root.question);
       for(let node=c.root;node.kids.length;){
-        assert.equal(node.kids.length,1);
+        if(node.kids[0].san.endsWith('#')){
+          assert.deepEqual(node.kids.map(k=>k.san).sort(),g.moves().filter(s=>s.endsWith('#')).sort());
+          for(const variation of node.kids.slice(1)){
+            const m=g.move(variation.san);
+            assert.equal(g.isCheckmate(),true);
+            assert.equal(variation.kids.length,0);
+            assert.equal(variation.marks[0],'G'+m.from+m.to);
+            assert.match(variation.note,/no legal escape/);
+            assert.match(node.question,/Any checkmate counts/);
+            g.undo();alternates++;
+          }
+        }else assert.equal(node.kids.length,1);
         assert.equal(!!node.question,g.turn()===start);
         if(node.question){assert.ok(node.question.length<300);questions++}
         assert.equal(g.isGameOver(),false);
@@ -72,15 +83,45 @@ test('every position is distinct, every move is legal, every question has feedba
     }
   }
   assert.equal(roots.size,756);
-  console.log({plies,questions,positions:roots.size});
+  assert.equal(alternates,14);
+  console.log({plies,alternates,questions,positions:roots.size});
 });
 test('opening and tactical guide PGN round trip preserves notes, arrows and all moves',()=>{
-  for(const id of ['opening-1','fork-2','pawnEndgame-6']){
+  for(const id of ['opening-1','fork-2','pawnEndgame-6','mateIn3-2']){
     const doc=studyDoc(id);
     const read=parsePGN(exportPGN(doc));
     assert.deepEqual(read.map(c=>c.root),doc.chapters.map(c=>c.root));
     assert.deepEqual(read.map(c=>c.fen),doc.chapters.map(c=>c.fen));
   }
+});
+
+test('every alternate mate earns full lesson credit including promotion, disambiguation and later moves',()=>{
+  globalThis.window=globalThis;
+  globalThis.localStorage={getItem:()=>null,setItem:()=>{}};
+  const used=[];
+  for(const id of ['mateIn1-2-b','mateIn1-3-a','mateIn1-5-b','mateIn2-1-a','mateIn2-2-a','mateIn2-4-b','mateIn3-1-a','mateIn3-2-a','mateIn3-5-a']){
+    startLesson(id,(doc,answer)=>{
+      let msg;
+      for(const [chapterIndex,c] of doc.chapters.entries()){
+        const g=new Chess(c.fen);
+        for(let node=c.root;node.kids.length;){
+          const next=node.kids.at(-1);
+          if(node.question){
+            const event={chapterIndex,fen:g.fen(),san:next.san,success:true};
+            if(node.kids.length>1){
+              used.push(next.san);
+              assert.equal(answer({...event,san:next.san.replace('#','+')}),undefined);
+            }
+            msg=answer(event);
+          }
+          g.move(next.san);
+          node=next;
+        }
+      }
+      assert.match(msg,/Lesson passed/);
+    });
+  }
+  assert.deepEqual(used,['Qxe1#','Nc5#','exf1=R#','Qf1#','Rh8#','Ne7#','Rfxf1#','Rbxb1#','Rxf8#','Qf4#']);
 });
 test('clean pass requires every prompt in both chapters, prevents duplicate and out-of-order credit',async t=>{
   let today=21000;
