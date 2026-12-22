@@ -12,11 +12,16 @@ class Quiet(SimpleHTTPRequestHandler):
 def check(engine, base):
     browser = engine.launch()
     ctx = browser.new_context(service_workers="block",reduced_motion="reduce", locale="en-US")
-    url = "https://www.reddit.com/r/GrandmasterAcademy/"
+    targets = {
+      "Reddit": "https://www.reddit.com/r/GrandmasterAcademy/",
+      "TikTok": "https://www.tiktok.com/@eqqorin",
+      "Facebook": "https://www.facebook.com/people/Grandmaster-Academy/61597943518795/",
+      "YouTube": "https://www.youtube.com/@Eqqorin"
+    }
     def intercept(route):
         if route.request.url.startswith(base):
             return route.continue_()
-        if route.request.url == url:
+        if route.request.url in targets.values():
             return route.fulfill(content_type="text/html",body="<title>Community</title>")
         return route.abort()
     ctx.route("**/*",intercept)
@@ -26,41 +31,46 @@ def check(engine, base):
     try:
         page.goto(base)
         links = page.locator("#landing86 .info131 a")
-        expect(links).to_have_count(5)
-        expect(links).to_have_text(["About","Game demo","Privacy","Terms","Reddit"])
+        socials = page.locator("#landing86 .social136 a")
+        expect(links).to_have_text(["About","Game demo","Privacy","Terms"])
+        expect(socials).to_have_text(list(targets))
         page.evaluate("document.fonts.ready")
+        def check_row(anchors, gap):
+            coords = anchors.evaluate_all("""list => list.map(el => {
+              const r = el.getBoundingClientRect();
+              const style = getComputedStyle(el);
+              const label = el.querySelector('span') || el;
+              const range = document.createRange(); range.selectNodeContents(label);
+              const bounds = range.getBoundingClientRect();
+              return {left:r.left,right:r.right,mid:r.top+r.height/2,h:r.height,tl:bounds.left,tr:bounds.right,
+                      text:bounds.top+bounds.height/2, font:[style.fontSize,style.fontWeight,style.lineHeight]};
+            })""")
+            assert all(c["h"]>=43.9 and c["left"]>=0 and c["right"]<=width+1 for c in coords),(width,coords)
+            assert all(c["font"]==coords[0]["font"] for c in coords),coords
+            for a,b in zip(coords,coords[1:]):
+                assert abs(a["mid"]-b["mid"])<1 and abs(a["text"]-b["text"])<1.5,(width,coords)
+                assert b["left"]>=a["right"]-0.5 and b["tl"]>=a["tr"]+gap,(width,coords)
+            return coords[0]["mid"]
         for width in (1280, 1155, 1024, 981, 901, 860, 851, 821, 820, 796, 776, 768, 731, 730, 430, 390, 360, 320):
             page.set_viewport_size({"width":width,"height":890})
             page.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(1))))")
-            coords = links.evaluate_all("""list => list.map(el => {
-              const r = el.getBoundingClientRect();
-              const style = getComputedStyle(el);
-              const text = Array.from(el.childNodes).find(n=>n.nodeType===3 && n.textContent.trim());
-              const range = document.createRange(); range.selectNodeContents(text);
-              const bounds = range.getBoundingClientRect();
-              return {left:r.left,right:r.right,mid:r.top+r.height/2,h:r.height,
-                      text:bounds.top+bounds.height/2, font:[style.fontSize,style.fontWeight,style.lineHeight]};
-            })""")
-            print(engine.name, width, [(round(c["left"]),round(c["mid"])) for c in coords], flush=True)
-            assert all(c["h"]>=43.9 and c["left"]>=0 and c["right"]<=width+1 for c in coords),coords
-            assert all(c["font"]==coords[0]["font"] for c in coords),coords
-            for a,b in zip(coords,coords[1:]):
-                if abs(a["mid"]-b["mid"])<1:
-                    assert abs(a["text"]-b["text"])<1.5 and b["left"]>=a["right"]+7,coords
-                else:
-                    assert width<390 and b is coords[-1] and b["mid"]-a["mid"]>=43,coords
+            mid=check_row(socials,3)
+            assert check_row(links,8)-mid>=43
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-        link=links.last
-        expect(link).to_have_attribute("href",url)
-        expect(link).to_have_attribute("rel","noopener noreferrer")
-        with ctx.expect_page() as tab:
-            link.click()
-        popup=tab.value
-        popup.wait_for_url(url)
-        assert popup.evaluate("window.opener===null")
-        popup.close()
-        assert page.url==base
-        print("PASS: Reddit navigation, alignment and tap sizes",engine.name,flush=True)
+            print(engine.name,width,"aligned, center",round(mid), flush=True)
+        for i,(name,url) in enumerate(targets.items()):
+            for group in (socials,page.locator("footer .social136 a")):
+                expect(group.nth(i)).to_have_attribute("href",url)
+                expect(group.nth(i)).to_have_attribute("rel","noopener noreferrer")
+                expect(group.nth(i)).to_have_attribute("target","_blank")
+            with ctx.expect_page() as tab:
+                socials.nth(i).click()
+            popup=tab.value
+            popup.wait_for_url(url)
+            assert popup.evaluate("window.opener===null")
+            popup.close()
+            assert page.url==base
+            print("PASS: Social link",engine.name,name,flush=True)
     finally: browser.close()
 
 if __name__=="__main__":
