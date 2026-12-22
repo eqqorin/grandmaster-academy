@@ -6,19 +6,50 @@ const week = () => Math.floor((day() + 3) / 7);
 let data = {},
   recent = [],
   prior = [],
+  snapshot = null,
   persisted = true;
-try {
-  data = JSON.parse(localStorage.getItem(kv)) || {};
-} catch {}
-function save() {
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+function unpack(raw) {
+  if (raw == null) return {};
+  const value = JSON.parse(raw);
+  if (!value || Array.isArray(value) || typeof value !== "object")
+    throw Error("Unreadable training record.");
+  return value;
+}
+// A second tab can make progress, restore a backup, or clear this profile.
+// Refresh changed fields before writing, retaining live drill references when
+// only a lesson or assessment changed. Never union a cleared record back in.
+function refresh() {
+  const raw = localStorage.getItem(kv);
+  if (snapshot === raw) return;
+  const before = unpack(snapshot), current = unpack(raw);
+  for (const key of new Set([...Object.keys(before),...Object.keys(current)])) {
+    if (same(before[key],current[key])) continue;
+    if (!Object.hasOwn(current,key)) delete data[key];
+    else if (key !== "__proto__") data[key] = current[key];
+  }
+  snapshot = raw;
+}
+try { refresh() } catch {}
+function save(value = data) {
   try {
-    localStorage.setItem(kv, JSON.stringify(data));
+    if (value === data) refresh();
+    else if (snapshot !== localStorage.getItem(kv)) throw Error("Training record changed.");
+    const raw = JSON.stringify(value);
+    localStorage.setItem(kv, raw);
+    snapshot = raw;
+    data = value;
     persisted = true;
   } catch {
     persisted = false;
+    if (value !== data) throw Error("Training progress could not be saved.");
   }
 }
 export function record(k) {
+  try { refresh() } catch {}
+  if (increment(data,k)) save();
+}
+function increment(data,k) {
   if (data.week !== week()) {
     data.week = week();
     data.actions = {};
@@ -33,7 +64,7 @@ export function record(k) {
     data.trained = d;
   }
   data.actions[k] = (data.actions[k] || 0) + 1;
-  save();
+  return true;
 }
 export function drills(limit = 5) {
   const remaining = new Map();
@@ -325,4 +356,49 @@ export function reportHistory141(next) {
     save();
   }
   return data.history141;
+}
+
+// Keep a separate baseline for each open editor. Reads and successful writes
+// establish it, unrelated activity in this tab must not move it forward.
+const seen142 = {
+  curriculum142: data.curriculum142 || {},
+  weekly142: data.weekly142 || [],
+};
+function progress142(field,next,activity) {
+  const weekly = field === "weekly142";
+  try { refresh() } catch {
+    if (next) throw Error("Training progress could not be saved.");
+  }
+  const current = data[field] || (weekly ? [] : {});
+  if (!next) {
+    seen142[field] = current;
+    return structuredClone(current);
+  }
+  const byId = entries => weekly ? Object.fromEntries(entries.map(p=>[p.week,p])) : entries;
+  const previous = byId(seen142[field]), incoming = byId(next);
+  const merged = {...byId(current)};
+  // Apply just the lesson/week the caller changed. For a conflict on the
+  // same item, keep the stored result (including a deletion or first score).
+  for (const id of new Set([...Object.keys(previous), ...Object.keys(incoming)])) {
+    if (same(previous[id],incoming[id])) continue;
+    if (!same(previous[id],merged[id])) throw Error("Training progress changed. Reopen the plan.");
+    if (!Object.hasOwn(incoming,id)) delete merged[id];
+    else if (id !== "__proto__") merged[id] = incoming[id];
+  }
+  const updated = weekly ? Object.values(merged).sort((a,b)=>b.week-a.week).slice(0,12) : merged;
+  const draft = {...data, actions:{...data.actions}, [field]:structuredClone(updated)};
+  increment(draft,activity);
+  save(draft);
+  seen142[field] = draft[field];
+  globalThis.window?.dispatchEvent?.(new Event("save85"));
+  return structuredClone(draft[field]);
+}
+// One compact set of per-lesson results, alongside the saved training record.
+export function curriculumProgress142(next) {
+  return progress142("curriculum142",next,"lesson");
+}
+
+// Keep the 12 most recent weekly assessments in this player's existing backup.
+export function weeklyResults142(next) {
+  return progress142("weekly142",next,"weeklyCheck");
 }

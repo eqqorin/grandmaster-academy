@@ -1,0 +1,41 @@
+body :is(.academy142,.curriculum142,.compact142){
+  margin:14px 0 22px;color:var(--ui-text);text-align:left;min-width:0;line-height:1.45;overflow-wrap:anywhere
+}
+body :is(.curriculum142,.compact142){
+  padding:clamp(12px,2.1vw,22px);border-radius:14px;border:1px solid var(--ui-line);background:var(--ui-panel)
+}
+body .compact142>.row140{margin:2px 0;justify-content:space-between}
+body .head142{display:flex;align-items:center;justify-content:space-between;gap:5px 14px;flex-wrap:wrap}
+body .head142 h3{margin:0;font-size:clamp(18px,2vw,22px);letter-spacing:-.02em}
+body :is(.academy142,.curriculum142,.compact142) small{font-size:13px;line-height:1.45;color:var(--ui-muted);display:block}
+body :is(.academy142,.curriculum142) p{margin:6px 0 13px;font-size:14px;line-height:1.5;color:var(--ui-muted)}
+body .curriculum142 progress{display:block;width:100%;height:7px;accent-color:var(--ui-accent);margin:9px 0 12px;border:0}
+body .grid142{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,296px),1fr));gap:12px;margin:10px 0 16px}
+body .grid142>.unit142{
+  display:flex;flex-direction:column;min-width:0;padding:clamp(13px,1.6vw,19px);border:1px solid var(--ui-line);
+  border-radius:12px;background:var(--ui-panel)
+}
+body .curriculum142 .unit142{background:color-mix(in srgb,var(--ui-accent) 3%,transparent)}
+body .grid142 .lead142{display:flex;align-items:center;gap:13px;min-width:0}
+body .grid142 .lead142>div:last-child{min-width:0}
+body .grid142 .preview140{width:clamp(84px,24vw,104px);border-radius:5px}
+body .grid142 .square140{font-size:10px}
+body .unit142 strong{display:block;font-size:17px;line-height:1.35;margin:4px 0 6px;letter-spacing:-.012em}
+body .unit142 .track142{color:var(--ui-accent);font-size:12px;letter-spacing:.025em;font-weight:700}
+body .unit142>.row140{margin:auto 0 0;padding-top:4px}
+body .unit142 p{margin:10px 0 14px}
+body .filters142{margin:12px 0}
+body .filters142 input{flex:2 1 195px;width:100%}
+body .filters142 select{flex:1 1 124px;max-width:100%;width:100%;text-overflow:ellipsis}
+body .pager142 small{flex:1 1 135px}
+body .pager142 button{padding:8px 10px}
+body :is(.academy142,.curriculum142) summary{cursor:pointer;font-size:14px;padding:7px 0;color:var(--ui-muted)}
+body :is(.academy142,.curriculum142) a{color:var(--ui-accent)}
+@media(max-width:570px){
+  body .filters142 input{flex-basis:100%}
+  body .filters142 select,body .filters142 button{flex:1 1 44%;min-width:0}
+  body .filters142 button,body .pager142 button,body .unit142 button{font-size:13px;line-height:1.35;padding-inline:9px}
+  body .pager142 small{flex-basis:90px}
+  body .unit142 .row140 button{flex:1}
+}
+

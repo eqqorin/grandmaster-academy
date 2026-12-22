@@ -145,7 +145,7 @@ export function masterStudy(game){
   let node=chapter.root,prev,legal=g.moves().sort();
   const positions=[];
   for(let i=0;i<line.length;i++){
-    const index=line.charCodeAt(i)-33;
+    const index=Array.isArray(line)?legal.indexOf(line[i]):line.charCodeAt(i)-33;
     if(!legal[index])throw Error('Invalid master game at ply '+(i+1));
     const m=g.move(legal[index]),replies=g.moves().sort();
     const clue=observe(g,m,prev,legal,replies,i%2?black:white,i+1,guide);

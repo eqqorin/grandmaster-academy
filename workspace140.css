@@ -1,5 +1,7 @@
+@import url("./analytics142.css");
+@import url("./curriculum142.css");
 @import url("./studio140.css");
-@import url("./coach140.css?v=141");
+@import url("./coach140.css?v=142");
 @import url("./masters141.css");
 @import url("./social141.css");
 body main #study:has(#edit140:not([hidden])){max-width:1160px}
@@ -51,10 +53,10 @@ body #hub140 .tabs140 button:is(:hover,[aria-pressed=true]){background:color-mix
 .tile140 .row140{margin:auto 0 0;padding-top:8px}
 .share140{padding:10px 14px}
 .share140 summary{color:var(--ui-accent);font-weight:650;cursor:pointer}
-body dialog.dialog140{box-sizing:border-box;position:fixed;width:min(910px,97vw);max-width:97vw;max-height:94dvh;padding:clamp(7px,1.6vw,18px);border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-panel);margin:auto;overflow:auto;overscroll-behavior:contain}
+body dialog.dialog140{box-sizing:border-box;position:fixed;width:min(910px,97vw);max-width:97vw;max-height:94dvh;padding:0 clamp(7px,1.6vw,18px) clamp(7px,1.6vw,18px);border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-panel);margin:auto;overflow:auto;overscroll-behavior:contain}
 .dialog140::backdrop{background:#070a10b8}
 body:has(.dialog140[open]){overflow:hidden}
-body dialog.dialog140>.row140{margin:0;padding:0 6px;position:sticky;top:0;background:var(--ui-panel);z-index:2}
+body dialog.dialog140>.row140{margin:0;padding:7px 6px;position:sticky;top:0;background:var(--ui-panel);z-index:2}
 @media(max-width:500px){
  body #hub140 .tabs140{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  body #hub140 .tabs140 button{padding:7px 3px;font-size:13px}
@@ -96,3 +98,19 @@ body .stats141 .up141{color:var(--ui-accent);font-weight:650}
 .panel141 .units141 button{font-size:14px;line-height:1.35;text-align:left;padding:12px;min-height:44px;white-space:normal}
 .panel141 .week141{display:grid;grid-template-columns:minmax(85px,135px) minmax(45px,1fr) auto;gap:9px;font-size:13px;align-items:center;margin:8px 0;font-variant-numeric:tabular-nums}
 .panel141 .week141 span{min-width:55px;text-align:right}
+
+#curriculum142,#weekly142,#analytics142{grid-column:1/-1;min-width:0;scroll-margin-top:88px}
+.focus142{display:block;font-size:18px;color:var(--ui-accent);margin-top:12px}
+.weekStep142,.matches142>article{display:flex;align-items:center;gap:10px 14px;justify-content:space-between;padding:12px 0;border-top:1px solid var(--ui-line)}
+.weekStep142 strong,.weekStep142 small,.matches142 strong,.matches142 small{display:block}
+.weekStep142 strong,.matches142 strong{font-size:15px;line-height:1.4;margin:3px 0}
+.weekStep142 button{min-height:42px;font-size:14px;white-space:normal;flex-shrink:0}
+.modern142 a{display:inline-block;color:var(--ui-accent);margin:0 16px 6px 0}
+.modern142 select{flex:1 1 125px}
+.modern142 .row140>small{margin-right:auto}
+.matches142>article{flex-wrap:wrap}
+.matches142>article>div:first-child{flex:1 1 280px;min-width:0}
+.matches142>article>.row140{margin:0;gap:6px}
+.matches142>article>.row140 button{padding-inline:10px}
+.matches142>article>small:empty{display:none}
+@media(max-width:540px){.modern142 .row140 button{padding-inline:9px;font-size:13px}.matches142>article>.row140 button{flex-grow:1}}

@@ -1,0 +1,14 @@
+body details.insights142>summary{font-size:18px;line-height:1.4;font-weight:700;cursor:pointer}
+body .insights142 .row140 select{max-width:100%;min-width:0;text-overflow:ellipsis}
+body .insights142 .row140 button[aria-pressed=true]{border:1px solid var(--ui-accent);color:var(--ui-accent)}
+body .insights142 h4{font-size:16px;margin:13px 0 6px}
+.insights142 .analysis-grid142,.insights142 .analysis-openings142{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px}
+.insights142 .analysis-grid142>div,.insights142 .analysis-openings142>div{min-width:0}
+body .insights142 table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;table-layout:fixed;color:inherit;margin:0 0 9px;font-variant-numeric:tabular-nums}
+body .insights142 th,body .insights142 td{border:0;border-bottom:1px solid var(--ui-line);text-align:right;padding:8px 3px;white-space:normal;overflow-wrap:anywhere}
+body .insights142 th:first-child{text-align:left;width:44%}
+body .insights142 tbody th{font-weight:500}
+body .insights142 thead th{font-size:13px;color:var(--ui-muted,var(--ui-text))}
+.insights142 .analysis-openings142{margin:6px 0 9px;gap:10px}
+.insights142 .analysis-openings142>div{display:grid;align-content:start;gap:6px;background:color-mix(in srgb,var(--ui-accent) 5%,transparent);padding:12px;border-radius:10px}
+body .insights142 .analysis-openings142 button{justify-self:start;white-space:normal;min-height:42px;padding:9px 12px;font-size:14px}
