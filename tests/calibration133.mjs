@@ -189,6 +189,8 @@ async function run() {
   }
   const [before,after] = reports;
   assert.deepEqual([before.checked,before.matched,before.critical,before.hits],[166,78,36,28]);
+  assert.deepEqual([after.checked,after.matched,after.critical,after.hits],[135,84,38,33]);
+  assert.equal(after.eligibleWindows,18);
   console.log("Change in matching percentage points",{
     all:+(100*(after.matched/after.checked-before.matched/before.checked)).toFixed(2),
     critical:+(100*(after.hits/after.critical-before.hits/before.critical)).toFixed(2)
