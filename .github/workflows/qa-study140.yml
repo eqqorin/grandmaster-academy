@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -15,5 +15,4 @@ jobs:
       - run: |
           npm install --prefix "$RUNNER_TEMP/browser" playwright@1.55.1
           export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
-          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium
           node tests/workspace140.cjs

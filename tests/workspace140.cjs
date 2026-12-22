@@ -80,4 +80,4 @@ async function check(browser,w){
     console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));throw e;
   }finally{await context.close()}
 }
-(async()=>{const browser=await chromium.launch({headless:true});try{for(const w of [390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{const browser=await chromium.launch({headless:true,channel:'chrome'});try{for(const w of [390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
