@@ -4,10 +4,12 @@ const dialog = document.getElementById("access90");
 const title = document.getElementById("authTitle90");
 const notice = dialog.querySelector(".betaNotice");
 const info = document.getElementById("betaInfo");
+const credentials = document.getElementById("credentials");
 let timer, request;
 
 function active() {
-  return dialog.open && title.dataset.t === "register" && !document.hidden;
+  return dialog.open && title.dataset.t === "register" && !document.hidden &&
+    credentials.classList.contains("betaNoticeAllowed131");
 }
 function stop() {
   clearTimeout(timer);
@@ -51,6 +53,7 @@ async function refresh() {
 const observer = new MutationObserver(refresh);
 observer.observe(dialog, {attributes:true, attributeFilter:["open"]});
 observer.observe(title, {attributes:true, attributeFilter:["data-t"]});
+observer.observe(credentials, {attributes:true, attributeFilter:["class"]});
 document.addEventListener("visibilitychange", refresh);
 window.addEventListener("focus", refresh);
 window.addEventListener("online", refresh);

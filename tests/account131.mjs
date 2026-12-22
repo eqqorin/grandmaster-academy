@@ -9,7 +9,7 @@ function elements(){
   const all=new Map();
   const el=id=>{
     if(!all.has(id))all.set(id,{value:"",hidden:false,textContent:"",checked:false,
-      classList:{toggle(){}},focus(){this.focused=true;},click(){this.onclick?.();},
+      classList:{toggle(k,on){this[k]=on;},remove(k){this[k]=false;}},focus(){this.focused=true;},click(){this.onclick?.();},
       reportValidity:()=>true,querySelector:code=>el(id+code)});
     return all.get(id);
   };
@@ -17,7 +17,7 @@ function elements(){
 }
 const event={preventDefault(){}};
 test("neutral answer, local age boundary, no numeric age persisted, Google returns through the same gate",()=>{
-  for(const answer of ["12","0","13","18","125","126","abc","-1","1.2",""]){
+  for(const answer of ["12","0","13","17","18","125","126","abc","-1","1.2",""]){
     const stored={}, el=elements();
     globalThis.sessionStorage={getItem:k=>stored[k],setItem:(k,v)=>{stored[k]=v;}};
     const screen=ageScreen(el);
@@ -27,11 +27,13 @@ test("neutral answer, local age boundary, no numeric age persisted, Google retur
     el("years131").value=answer;
     el("ageGate131").onsubmit(event);
     assert.equal(el("years131").value,"");
-    const expected=["13","18","125"].includes(answer);
+    const expected=["13","17","18","125"].includes(answer);
+    assert.equal(el("credentials").classList.betaNoticeAllowed131,["18","125"].includes(answer));
     assert.equal(resumed,expected);
     assert.equal(screen.permit(),expected);
     assert.deepEqual(Object.values(stored),["0","12"].includes(answer)?["1"]:[]);
     screen.reset();
+    assert.equal(el("credentials").classList.betaNoticeAllowed131,false);
     assert.equal(screen.permit(),false);
     if(answer==="12")assert.equal(ageScreen(el).permit(),false);
   }

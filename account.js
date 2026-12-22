@@ -1,5 +1,5 @@
 import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=131";
-import { ageScreen } from "./age131.js?v=131";
+import { ageScreen } from "./age131.js?v=132";
 import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
 // The public login form never needs the chess library or opening editor.
 let normalize;

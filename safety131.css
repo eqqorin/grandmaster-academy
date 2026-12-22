@@ -12,6 +12,9 @@ footer .info131 {margin-inline:10px;justify-content:center}
 #credentials #ageGate131[hidden],#credentials.ageOnly131>:not(#ageGate131,.rules131,#switchAuth),#adult131 [hidden],#ageGate131 [hidden] {display:none!important}
 #credentials #ageGate131 input {width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px}
 #credentials #ageGate131 label {font-size:16px;font-weight:bold}
+#access90:not(:has(.betaNoticeAllowed131))>.betaNotice,
+#credentials:has(#years131:disabled) :is(#switchAuth,#years131,label[for="years131"]) {display:none!important}
+#publicGames131 {color:inherit;text-decoration:underline;text-underline-offset:3px}
 #credentials #ageGate131 small {font-size:14px;line-height:1.5}
 body #access90 #credentials #ageGate131 button {background:var(--highlight)!important;color:var(--copy)!important}
 #welcome81 .affirm131,#adult131 .affirm131 {display:flex;align-items:flex-start;gap:10px;margin:14px 0;line-height:1.5;font-size:14px;cursor:pointer}
