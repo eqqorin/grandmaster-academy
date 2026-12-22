@@ -74,6 +74,13 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         assert.equal(req.headers().authorization,"Bearer "+session.access_token);
         return send(club117.rpc(body));
       }
+      if(endpoint==="academy_server130"){
+        assert.ok(!firstVisit);
+        assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+        return send({sample:new Date().toISOString(),age:20,clients:12,busy:2,blocked:0,maxClients:60,
+          peak:23,tps:4.15,rollbacks:0,deadlocks:0,hitPct:99.7,span:900,dbBytes:22020096,
+          series:[20,14,12],pending:3,stalled:1,oldest:65,lastScanTick:new Date().toISOString()});
+      }
       if(endpoint==="academy_fair126"){
         assert.ok(!firstVisit);
         assert.equal(req.headers().authorization,"Bearer "+session.access_token);
@@ -699,6 +706,20 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       await club117.check(page);
     }
 
+    if(!mobile){
+      phase="Lobby chat survives a narrow window returning to desktop";
+      await page.setViewportSize({width:960,height:900});
+      await visible("#home > #showLobby96");
+      await el("#showLobby96").click();
+      await visible("#sheet96[open] #say96");
+      await el("#say96").fill("Untouched draft");
+      await page.setViewportSize({width,height:900});
+      await visible("#home > #lounge96 #say96");
+      assert.equal(await el("#dashboard62 > #showLobby96").count(),1);
+      assert.equal(await el("#sheet96[open]").count(),0);
+      assert.equal(await el("#say96").inputValue(),"Untouched draft");
+      console.log("Lobby chat and draft survived desktop resize",width);
+    }
     phase="Lobby actions must fit outside the message rail";
     if(mobile)await el("#showLobby96").click();
     await el("#say96").fill("Hello gamers");

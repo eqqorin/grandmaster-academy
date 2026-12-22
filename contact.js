@@ -36,7 +36,8 @@ export function setupContact(request) {
     seen = "",
     sending = false,
     restored = null,
-    reading;
+    reading,
+    readFailures=0;
   draft.addEventListener("input",()=>{ restored=null; });
   function busy(value) {
     sending=value;
@@ -96,6 +97,7 @@ export function setupContact(request) {
     sequence++;
     clearTimeout(timer);
     room = null;
+    readFailures=0;
     reading?.abort();
     reading=null;
     busy(false);
@@ -200,10 +202,18 @@ export function setupContact(request) {
       }
     }
   }
+  function chatDelay() {
+    // The initial invitation can still arrive while chat is off. An open chat
+    // or an invitation awaiting a reply should continue to refresh promptly.
+    if(readFailures)return Math.min(30000,4000 * 2 ** Math.min(readFailures-1,3));
+    if(view==="open" && box.open)return 1800;
+    if(view==="pending")return 2500;
+    return view==="off" && !box.open ? 20000 : 8500;
+  }
   async function sync(action = "read", extra = {}) {
     if (!room || sending) return;
     const writing = action !== "read";
-    if(!writing&&reading)return;
+    if(!writing&&(reading||document.hidden||!navigator.onLine))return;
     const ticket = ++sequence;
     clearTimeout(timer);
     if(writing){
@@ -216,6 +226,7 @@ export function setupContact(request) {
       const data = await request("contact",{task:"chat_"+action,id:room.id,...extra},reading||undefined);
       if (ticket !== sequence) return;
       draw(data);
+      readFailures=0;
       if(line)forget(line);
       if (
         writing ||
@@ -223,6 +234,7 @@ export function setupContact(request) {
       )
         el("chatError").textContent = "";
     } catch (e) {
+      if(ticket===sequence&&!writing)readFailures++;
       if(ticket===sequence&&line&&pendingLines.has(line.nonce))failed(line);
       else if (ticket === sequence)
         el("chatError").textContent = writing
@@ -232,11 +244,10 @@ export function setupContact(request) {
       if (ticket === sequence) {
         reading=null;
         if(writing)busy(false);
-        if (room && !room.ended && view !== "closed" && !document.hidden)
-          timer = setTimeout(
-            () => sync(),
-            view === "open" && box.open ? 1800 : view === "pending" ? 2500 : 8500,
-          );
+        if (room && !room.ended && view !== "closed" && !document.hidden && navigator.onLine){
+          const delay=chatDelay();
+          timer=setTimeout(()=>sync(),delay+Math.floor(Math.random()*delay*.1));
+        }
       }
     }
   }
@@ -279,10 +290,16 @@ export function setupContact(request) {
     const prior=[...pendingLines.values()].find(line=>line.body===body);
     submit(prior||{body,nonce:crypto.randomUUID(),row:document.createElement("div")},true);
   };
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) clearTimeout(timer);
-    else if (room && view !== "closed") sync();
-  });
+  function refreshChat(){
+    if(document.hidden || !navigator.onLine){
+      clearTimeout(timer);
+      // A delayed read must not block a fresh foreground read. Never cancel a send.
+      if(reading){sequence++;reading.abort();reading=null;}
+    }else if(room && view!=="closed" && view!=="ended")sync();
+  }
+  document.addEventListener("visibilitychange",refreshChat);
+  window.addEventListener("online",refreshChat);
+  window.addEventListener("offline",refreshChat);
   let owner = 0,
     pending = null;
   const my = el("myTickets"),

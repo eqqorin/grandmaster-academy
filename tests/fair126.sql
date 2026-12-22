@@ -220,4 +220,5 @@ do $$ begin
   assert (select count(*)=6 and bool_and(score=12) from academy.rush_runs);
   assert (select count(ms)=5 and bool_and(ms=900) from academy_shorts.runs);
 end $$;
+\ir server130.sql
 rollback;

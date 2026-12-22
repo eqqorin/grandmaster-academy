@@ -882,3 +882,22 @@ body #fair126 .content115 .primary126 {
 :is(#access90,#account) #credentials #apple:focus-visible {
   outline:3px solid var(--gold,#d6ae6e);outline-offset:2px
 }
+
+/* server130.css */
+#adminPanel #server130 {
+  border:var(--edge116);border-radius:12px;background:var(--card116);
+  margin:14px 0;overflow:hidden;min-width:0;color:var(--ui-text)
+}
+#server130 > summary {font-weight:700;cursor:pointer;padding:14px 16px}
+#server130 > summary:focus-visible {outline:2px solid var(--ui-accent);outline-offset:-3px}
+#serverBody130 {font-size:14px;margin:0 14px;overflow-wrap:anywhere}
+#serverBody130 p {margin:4px 0 12px}
+#serverBody130 .warn130 {font-weight:700;color:var(--ui-accent)}
+#serverBody130 .grid130 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#serverBody130 .grid130 > div {background:var(--soft116);border-radius:9px;padding:11px;min-width:0}
+#serverBody130 strong {font-size:clamp(17px,2.7vw,23px);display:block;margin:3px 0;font-variant-numeric:tabular-nums}
+#serverBody130 small {font-size:12px;line-height:1.5;display:block;opacity:.85}
+#serverBody130 .trend130 {padding:14px 0}
+#serverBody130 svg {display:block;width:100%;height:48px;fill:var(--ui-accent);margin:6px 0}
+#server130 #serverRefresh130 {margin:12px 14px;max-width:calc(100% - 28px);min-height:40px}
+@media(max-width:660px){#serverBody130 .grid130 {grid-template-columns:repeat(2,minmax(0,1fr))}}

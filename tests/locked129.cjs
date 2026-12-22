@@ -8,7 +8,11 @@ module.exports=async function locked(browser,baseURL,width,offline){
     serviceWorkers:offline?"allow":"block"
   });
   try{
-    await ctx.route("https://**/*",r=>r.abort());
+    let authRequests=0;
+    await ctx.route("https://**/*",r=>{
+      if(r.request().url().endsWith("/auth/v1/settings"))authRequests++;
+      return r.abort();
+    });
     await ctx.routeWebSocket(/.*/,socket=>socket.close());
     await ctx.addInitScript(()=>{
       window.addEventListener("academyReady",()=>{window.started129=true;});
@@ -50,8 +54,13 @@ module.exports=async function locked(browser,baseURL,width,offline){
       assert.equal(page.url(),baseURL+expected,path);
     };
     await home();
+    assert.equal(authRequests,0,"The landing page should not fetch sign-in settings");
+    assert.deepEqual(await page.evaluate(()=>performance.getEntriesByType("resource")
+      .map(row=>new URL(row.name).pathname).filter(path=>/\/(repertoire\.js|chess\.mjs|stockfish\.js|problems\.json)$/.test(path))),[]);
     if(offline){
       await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
+      for (const path of ["assets/chess.mjs","assets/stockfish.js","assets/problems.json"])
+        assert.equal(await page.evaluate(async path=>!!await caches.match(new URL(path,location.href)),path),false);
       await ctx.setOffline(true);
       await lockedLink("?go=starter97");
       await lockedLink("puzzle/?id=001KR","?puzzle=001KR");

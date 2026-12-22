@@ -33,6 +33,9 @@ export function setupLounge(rpc, request, signedIn) {
   const input=byId("say96"), form=byId("write96"), send=byId("send112");
   const notice=byId("notice96"), empty=byId("empty96");
   const wide=matchMedia("(min-width:1050px)");
+  // Keep the desktop position even when Home sections are reordered or hidden.
+  const desktopSlot=document.createComment("Lobby button");
+  show.before(desktopSlot);
   let opened=false, compact=false, enabled=false, timer, generation=0, busy=false;
   let lastSlot, connected=false, deferred=false, idle=true, lastUse=0, failures=0;
   const cards=new Map(), outbox=new Set(), posting=new Map(), known=new Map(), burstUntil=new Map();
@@ -104,7 +107,7 @@ export function setupLounge(rpc, request, signedIn) {
   roomBadge.setAttribute("aria-atomic","true");
   show.querySelector(".badge112").before(roomBadge);
   let baseline=null,unreadTimer,lastRead=0,epoch=0,checking=false;
-  const cadence=()=>window.academyEco?60000:30000;
+  const cadence=()=>window.academyEco?60000:45000;
   const collapsed=()=>!enabled&&!show.hidden&&!document.hidden&&navigator.onLine&&
     !home.classList.contains("hidden")&&!window.inMatch&&signedIn()&&owner===window.academyLocalProfile;
   function countRoom(n=0){
@@ -387,11 +390,11 @@ export function setupLounge(rpc, request, signedIn) {
   function nextRead(){
     clearTimeout(timer);
     if(!active())return;
-    idle=!sheet.open&&Date.now()-lastUse>=45000;
+    idle=Date.now()-lastUse>=45000;
     let delay=window.academyEco?8500:Date.now()<burstUntil.get(room)?1600:3200;
-    if(idle)delay=window.academyEco?25000:12000;
+    if(idle)delay=window.academyEco?45000:24000;
     if(failures)delay=Math.min(60000,12000*failures);
-    timer=setTimeout(()=>sync(),delay);
+    timer=setTimeout(()=>sync(),delay+Math.floor(Math.random()*delay*.1));
   }
   function reconcile(data,posted){
     // Legacy feeds include authoritative IDs but no client nonce. If a reply
@@ -541,7 +544,8 @@ export function setupLounge(rpc, request, signedIn) {
     });
     empty.hidden=!!feed.childElementCount;
     empty.textContent=room==="global"?"Start the conversation. Which clock do you want to play?":"Be the first to post in "+feedLabel()+".";
-    if(incoming && connected){lastUse=Date.now();notify113();}
+    // An active room alone must not keep every passive reader polling rapidly.
+    if(incoming && connected)notify113();
     if(fresh){
       if(near||data.items.at(-1)?.mine)latest();
       else more.hidden=false;
@@ -645,7 +649,7 @@ export function setupLounge(rpc, request, signedIn) {
       resizeSheet();
     }else if(panel.parentElement!==home)home.insertBefore(panel,sheet);
     if(!wide.matches && show.parentElement!==home)home.append(show);
-    else if(wide.matches && show.parentElement===home)byId("dashboard62").querySelector(".guestNote90").before(show);
+    else if(wide.matches && show.parentElement===home)desktopSlot.after(show);
     show.hidden=!here||desktop||mobile;
     show.setAttribute("aria-expanded",String(mobile||desktop));
     panel.hidden=!(desktop||mobile);
@@ -658,6 +662,7 @@ export function setupLounge(rpc, request, signedIn) {
     watchUnread();
   }
   function toggle(value){
+    if(value)lastUse=Date.now();
     if(wide.matches){
       compact=!value;
       try{localStorage.setItem(key,compact?"closed":"open");}catch{}

@@ -11,9 +11,6 @@
   />
   <link rel="modulepreload" href="config.js?v=warm1" />
   <link rel="modulepreload" href="members81.js?v=122" />
-  <link rel="modulepreload" href="repertoire.js" />
-  <link rel="modulepreload" href="assets/chess.mjs" />
-  <link rel="modulepreload" href="library-data.js?v=76" />
   <script defer src="profile-storage.js?v=109"></script><meta name="referrer" content="no-referrer" /><meta
     name="apple-mobile-web-app-capable"
     content="yes"
@@ -593,7 +590,7 @@
   <script type="module" src="beta-status100.js?v=102"></script>
   <script type="module" src="beta-account100.js?v=123"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
-  <link rel="stylesheet" href="features123.css?v=129" />
+  <link rel="stylesheet" href="features123.css?v=130" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -2171,6 +2168,11 @@
                     <button type="button" id="openFair126"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6"/></svg><span>Fair play<small>Reports and game checks</small></span></button>
                     <button type="button" id="goBeta116"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v7l-6 9q-.6 2 2 2h12q2.6 0 2-2l-6-9V3M8 14h8"/></svg><span>Beta testing<small id="betaHint116">Review applications</small></span></button>
                   </div>
+                  <details id="server130">
+                    <summary>Server performance</summary>
+                    <div id="serverBody130" role="status"></div>
+                    <button type="button" id="serverRefresh130">Refresh server data</button>
+                  </details>
                   <div id="breakdown116"></div>
                   <small class="hint116">Online counts include activity in the past 90 seconds. Live games include private matches.</small>
                 </div>
@@ -2354,7 +2356,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v129 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v130 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
@@ -2388,7 +2390,7 @@
   <script type="module" src="ghost99.js?v=99"></script>
   <script type="module" src="race99.js?v=129"></script>
   <script type="module" src="growth115.js?v=128"></script>
-  <script type="module" src="admin116.js?v=116"></script>
+  <script type="module" src="admin116.js?v=130"></script>
   <script type="module" src="fair126.js?v=129"></script>
   <script type="module" src="club117.js?v=129"></script>
   <script type="module" src="push118.js?v=128"></script>

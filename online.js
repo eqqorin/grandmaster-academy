@@ -292,7 +292,7 @@ function watch(id) {
         (packet.topic === "phoenix" || packet.topic === channel))
       lastHeartbeat = performance.now();
     if (packet?.topic !== channel || !packet.payload || game?.id !== id) return;
-    if (packet.event === "phx_reply" && packet.payload.status === "ok") {
+    if (!online && packet.event === "phx_reply" && packet.payload.status === "ok") {
       online = true;
       reconnectDelay = 1000;
       // Catch changes between the original snapshot and joining the channel.
@@ -324,13 +324,24 @@ function readHint() {
 }
 function interval() {
   if (game?.seconds >= 86400) return 60000;
-  if (visible && live() && board.turn() !== game.side)
-    return online ? 2200 : 900;
-  return online ? 4000 : 1200;
+  // Keep queue matching and disconnected recovery responsive. Only stretch
+  // periodic reads after joining this game and receiving recent acknowledgments.
+  if (!visible || !live()) return online ? 4000 : 1200;
+  const turn = board.turn(), waiting = turn !== game.side;
+  const now = performance.now();
+  if (!online || now - lastHeartbeat > 26000) return waiting ? 900 : 1200;
+  if (document.hidden) return 30000; // visibilitychange requests an immediate snapshot
+  const remaining = (turn === "w" ? game.white_ms : game.black_ms) - (now - displayedAt);
+  const delay = waiting ? 5000 : 12000;
+  if (seat?.id !== game.id || !(remaining > 30000 + delay * 1.1))
+    return waiting ? 2200 : 4000;
+  // Spread periodic reads after a busy tournament or reconnect. Move notices,
+  // gaps, flag falls and retries have their own immediate recovery paths.
+  return delay + Math.floor(Math.random() * delay * 0.1);
 }
 function schedule(delay = interval()) {
   clearTimeout(poll);
-  if ((!visible && !trackingSearch()) || !game || game.result) return;
+  if ((!visible && !trackingSearch()) || !game || game.result || navigator.onLine === false) return;
   poll = setTimeout(() => {
     if (busy) refreshDue = true;
     else run("read", { id: game.id });
@@ -862,7 +873,7 @@ function tick() {
     clock.classList.toggle("warning85",warning);
     if (
       running &&
-      ms <= 0 &&
+      ms <= 0 && navigator.onLine !== false &&
       !busy &&
       performance.now() - displayedAt > 1600 &&
       performance.now() - lastFlag > 3000
@@ -1114,6 +1125,7 @@ window.addEventListener("visit", ({ detail }) => {
     game = null;
   }
 });
+window.addEventListener("offline", () => clearTimeout(poll));
 window.addEventListener("online", () => {
   nextSocketAt = 0;
   searchBadge();
@@ -1201,7 +1213,8 @@ document.addEventListener("visibilitychange",()=>{
     return;
   }
   lastInput=Date.now();
-  royalCounts();
+  // A quick tab switch that never posted an away pulse needs no extra write.
+  if(wasAway || lastInput-lastPulse>=10000)royalCounts();
 });
 
 import {initRealms} from "./realms.js?v=82";

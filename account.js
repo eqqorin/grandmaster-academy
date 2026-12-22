@@ -1,6 +1,7 @@
 import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=122";
 import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
-import { normalize } from "./repertoire.js";
+// The public login form never needs the chess library or opening editor.
+let normalize;
 const el = (id) => document.getElementById(id);
 const keys = [
   "gm-academy-v1",
@@ -337,6 +338,8 @@ async function connected(value,persist=el("stay108")?.checked) {
   el("credentials").hidden = true;
   el("sync").hidden = false;
   await verifyProfile(api,clear);
+  if (session?.user?.id !== value.user.id) return;
+  normalize ??= (await import("./repertoire.js")).normalize;
   sessionNotice();
   if (session?.user?.id !== value.user.id) return;
   try { await refresh(); }
@@ -878,7 +881,9 @@ if (
       });
     }
   }
-  loadProviders();
+  // Direct protected links show the sign-in form immediately. The landing
+  // dialog requests provider settings on open and reuses the in-flight call.
+  if(!popup && window.academyLocalProfile==="guest")loadProviders();
   window.addEventListener("online",()=>{if(!popup||popup.open)loadProviders()});
   window.addEventListener("visit", ({ detail }) => {
     if (detail === "account" && !session) loadProviders();

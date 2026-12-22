@@ -1,11 +1,12 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "129";
-// Versioned public shell only. Include both main bundles and standalone puzzle styles.
+const cacheName = prefix + "130";
+// Only these exact static URLs are eligible for caching. The install list is
+// much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
   "fair126.js?v=129", "fair-engine126.mjs?v=129",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
-  "account.js?v=123", "activity.js?v=122", "admin116.js?v=116",
+  "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
   "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=120",
   "arena.js?v=125", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
@@ -26,7 +27,7 @@ const files = [
   "custom82.js?v=124", "daily.js?v=125", "dashboard.js?v=128",
   "desk.js?v=66", "discord-admin.js?v=123", "dna97.js?v=125",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=123",
-  "experience85.js?v=125", "extra97.js?v=97", "features123.css?v=129",
+  "experience85.js?v=125", "extra97.js?v=97", "features123.css?v=130",
   "gallery.js?v=123", "games78.js?v=125", "ghost99.js?v=99",
   "growth115.js?v=128", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
@@ -66,24 +67,39 @@ const files = [
   "assets/royal-knights89.webp", "assets/royal-palace.svg", "assets/sculpt93.webp",
   "assets/study92.webp", "assets/twilight92.webp",
 ];
-const urls = new Set(
-  files.map((x) => new URL(x, self.registration.scope).href),
-);
-self.addEventListener("install", (event) =>
-  event.waitUntil(
-    caches
-      .open(cacheName)
-      .then((cache) =>
-        cache.addAll(
-          [...urls].map((url) => new Request(url, {
-            priority: "low",
-            // The browser can reuse versioned scripts fetched by the page.
-            cache: !/(?:account|online|gallery|arena|training|rush|academy|custom82|player113)\.js$/.test(new URL(url).pathname) && new URL(url).searchParams.has("v") ? "default" : "reload",
-          })),
-        ).then(() => self.skipWaiting()),
-      ),
-  ),
-);
+// Preserve offline access to the landing page, sign-in and protected puzzle
+// redirect. Load the engine, training modules, images and datasets on demand.
+const shell = new Set([
+  "index.html", "puzzle/", "app.webmanifest", "assets/192.png", "assets/64.png",
+  "base122.css", "academy122.css", "community122.css", "features123.css",
+  "puzzle/puzzle.css", "puzzle-analysis97.css", "puzzle-coordinates121.css", "resize123.css",
+  "profile-storage.js", "board-colors.js", "pieces.js", "locale90.js", "languages90.json",
+  "table93.js", "referral115.js", "landing86.js", "account.js", "members81.js",
+  "beta-account100.js", "beta-status100.js", "playtest104.js", "config.js",
+  "puzzle/member.js", "resize123.js",
+  "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2",
+  "assets/academy-sans-400-90.woff2", "assets/academy-sans-700-90.woff2"
+]);
+const absolute = file => new URL(file, self.registration.scope).href;
+const urls = new Set(files.map(absolute));
+// Some modules share their import URLs across releases. On the first miss
+// in a new worker version, bypass the browser's older HTTP cache for these.
+function policy(url) {
+  const {pathname, searchParams} = new URL(url);
+  return !searchParams.has("v") || /\/(?:account|online|lounge96|contact|gallery|arena|training|rush|academy|custom82|player113)\.js$/.test(pathname)
+    ? "reload" : "default";
+}
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    const essential = files.filter(file => shell.has(file.split("?")[0]));
+    await cache.addAll(essential.map(file => {
+      const url = absolute(file);
+      return new Request(url, {credentials:"omit", priority:"low", cache:policy(url)});
+    }));
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener("activate", (event) =>
   event.waitUntil(
     (async () => {
@@ -134,6 +150,20 @@ async function documentOrShell(request, path) {
   const shell = await caches.open(cacheName);
   return (await shell.match(new URL(path, self.registration.scope).href)) || Response.error();
 }
+// Store only complete responses for requested public assets. Cloning once
+// lets the original stream reach the page while the cache write finishes.
+async function asset(request) {
+  let cache;
+  try {
+    cache = await caches.open(cacheName);
+    const hit = await cache.match(request);
+    if (hit) return {response:hit};
+  } catch { /* Storage can be unavailable in a private session. */ }
+  const response = await fetch(request, {credentials:"omit", cache:policy(request.url)});
+  if (!cache || response.status !== 200 || response.redirected ||
+      /\bprivate\b/i.test(response.headers.get("cache-control") || "")) return {response};
+  return {response, saved:cache.put(request,response.clone())};
+}
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.mode === "navigate" && event.request.method === "GET") {
@@ -143,12 +173,12 @@ self.addEventListener("fetch", (event) => {
       return;
     }
   }
-  if (event.request.method === "GET" && urls.has(event.request.url))
-    event.respondWith(
-      caches
-        .open(cacheName)
-        .then(
-          async (c) => (await c.match(event.request)) || fetch(event.request),
-        ),
-    );
+  const request = event.request;
+  if (request.method !== "GET" || request.mode === "navigate" || !urls.has(request.url) ||
+      request.headers.has("authorization") || request.headers.has("range") ||
+      request.headers.has("apikey")) return;
+  const pending = asset(request);
+  event.respondWith(pending.then(result => result.response));
+  // A quota failure must never prevent a game or an analysis from starting.
+  event.waitUntil(pending.then(result => result.saved).catch(() => {}));
 });

@@ -71,3 +71,5 @@ done
 test "$(psql -XAtc "select count(*) from academy_beta.payments where amount_cents=500")" = 1
 test "$(psql -XAtc "select count(*) from academy_beta.rewards where stage='paid'")" = 1
 echo 'Concurrent payout starts and receipt submissions recorded one reward.'
+
+bash load-db130.sh

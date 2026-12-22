@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
 
-// Use an empty browser cache, let the real worker install, then go offline.
-// The base pack, guest practice and analysis must work without the large packs.
+// Exercise the isolated trainer fixture. Start with an empty cache and use
+// the daily puzzle and engine online before checking their offline copies.
 module.exports=async function offline(browser,baseURL,width){
   const base=new URL(baseURL);
   assert.equal(base.hostname,"127.0.0.1");
@@ -18,6 +18,29 @@ module.exports=async function offline(browser,baseURL,width){
     await tab.goto(baseURL+"?go=home");
     await see("#home #start78");
     await tab.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
+    // The first page may have loaded before the service worker took control.
+    // A controlled visit must cache exactly the tools the user has opened.
+    await tab.goto(baseURL+"?go=starter97",{waitUntil:"domcontentloaded"});
+    await see("#tboard button");
+    await tab.evaluate(()=>new Promise((resolve,reject)=>{
+      const worker=new Worker("./assets/stockfish.js");
+      const timer=setTimeout(()=>done(Error("No engine reply")),15000);
+      function done(error){
+        clearTimeout(timer);
+        worker.terminate();
+        if(error)reject(error);
+        else resolve();
+      }
+      worker.onmessage=({data})=>{if(data==="readyok")done();};
+      worker.onerror=()=>done(Error("Engine unavailable"));
+      worker.postMessage("isready");
+    }));
+    await tab.goto(baseURL+"puzzle/",{waitUntil:"domcontentloaded"});
+    await see("#board button");
+    await tab.waitForFunction(async root=>{
+      const paths=["assets/stockfish.js","assets/problems.json"];
+      return (await Promise.all(paths.map(path=>caches.match(root+path)))).every(Boolean);
+    },baseURL);
     await context.setOffline(true);
     await tab.goto(baseURL+"?go=starter97",{waitUntil:"domcontentloaded"});
     await see("#tboard button");

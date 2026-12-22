@@ -86,6 +86,19 @@ module.exports=function admin116(){
     assert.equal(await panel.locator("#breakdown116 .flag80").count(),3);
     assert.ok(await panel.locator("#betaAdmin100").isHidden());
     await fits("Overview");
+    const monitor=panel.locator("#server130");
+    const summary=monitor.locator("summary");
+    assert.equal(await monitor.locator("strong").count(),0);
+    await summary.click();
+    await monitor.getByText("12 / 60",{exact:true}).waitFor();
+    assert.match(await monitor.innerText(),/3 queued · 1 stalled/);
+    assert.match(await monitor.innerText(),/Manual scan needed/);
+    assert.equal(await monitor.locator("svg rect").count(),3);
+    await fits("Server performance");
+    await Promise.all([page.waitForResponse(r=>r.url().endsWith("/rpc/academy_server130")&&r.request().method()==="POST"),
+      panel.locator("#serverRefresh130").click()]);
+    await summary.click();
+    await monitor.locator("strong").first().waitFor({state:"detached"});
     await Promise.all([
       page.waitForResponse(r=>r.url().endsWith("/rpc/academy_admin_summary")&&r.request().method()==="POST"),
       panel.locator("#adminRefresh").click()
