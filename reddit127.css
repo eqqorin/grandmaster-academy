@@ -1,19 +1,15 @@
-#landing86 .reddit127, #ways115 .reddit127 {
+#ways115 .reddit127 {
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   min-height:44px;max-width:100%;font-size:14px;font-weight:700;
   line-height:1.3;text-decoration:none;text-underline-offset:4px;border-radius:9px
 }
-#landing86 .reddit127 {color:var(--cream);margin-top:4px}
-#landing86 .reddit127 svg, #ways115 .reddit127 svg {
+#ways115 .reddit127 svg {
   flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round
 }
-#landing86 .reddit127 svg:first-child {color:#ff794b}
-[data-public-theme=light] #landing86 .reddit127 svg:first-child {color:#bc380a}
-#landing86 .reddit127 svg:last-child {color:var(--gold)}
 #ways115 .reddit127 {color:var(--ui-text);padding-inline:9px}
 #ways115 .reddit127 svg {width:15px;height:15px;color:var(--ui-accent)}
-#landing86 .reddit127:hover, #ways115 .reddit127:hover {text-decoration:underline}
-#landing86 .reddit127:focus-visible, #ways115 .reddit127:focus-visible {outline:2px solid currentColor;outline-offset:1px}
+#ways115 .reddit127:hover {text-decoration:underline}
+#ways115 .reddit127:focus-visible {outline:2px solid currentColor;outline-offset:1px}
 @container(max-width:900px) {
   #ways115 .reddit127 {padding-inline:3px;gap:3px;font-size:13px}
 }
