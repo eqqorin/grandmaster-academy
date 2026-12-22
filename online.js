@@ -339,13 +339,18 @@ function interval() {
   // gaps, flag falls and retries have their own immediate recovery paths.
   return delay + Math.floor(Math.random() * delay * 0.1);
 }
-function schedule(delay = interval()) {
+function schedule(delay) {
   clearTimeout(poll);
-  if ((!visible && !trackingSearch()) || !game || game.result || navigator.onLine === false) return;
+  if ((!visible && !trackingSearch()) || !game || game.result) return;
+  // Browser reachability is a hint. Pause only periodic checks, never an
+  // explicit read triggered by a lost acknowledgement or a reconnect.
+  const periodic = delay === undefined;
+  if (periodic && navigator.onLine === false) return;
   poll = setTimeout(() => {
+    if (periodic && navigator.onLine === false) return;
     if (busy) refreshDue = true;
     else run("read", { id: game.id });
-  }, delay);
+  }, delay ?? interval());
 }
 function canSend() {
   return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
@@ -496,7 +501,10 @@ async function run(op, args = {}) {
       clearTimeout(poll);
       poll=setTimeout(()=>{if(visible && !game && !busy && !document.hidden && navigator.onLine)run("lobby");},5000);
     }
-    else if (retry) schedule(op === "move" ? 200 : 3500);
+    else if (retry) {
+      if (op === "move") schedule(200);
+      else if (navigator.onLine !== false) schedule(3500);
+    }
     else if (refreshDue) schedule(0);
     else if (hintedVersion) readHint();
     else schedule();
@@ -873,7 +881,7 @@ function tick() {
     clock.classList.toggle("warning85",warning);
     if (
       running &&
-      ms <= 0 && navigator.onLine !== false &&
+      ms <= 0 &&
       !busy &&
       performance.now() - displayedAt > 1600 &&
       performance.now() - lastFlag > 3000
@@ -1125,7 +1133,6 @@ window.addEventListener("visit", ({ detail }) => {
     game = null;
   }
 });
-window.addEventListener("offline", () => clearTimeout(poll));
 window.addEventListener("online", () => {
   nextSocketAt = 0;
   searchBadge();

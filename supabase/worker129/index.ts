@@ -1,6 +1,7 @@
 // Only the private scheduler can lease a game. The caller supplies no moves,
 // side, game id, or results. Neither game data nor a receipt is returned.
 import {sample,exchange,compare} from "./engine.mjs";
+import {prepare} from "./plan130.mjs";
 import {makeWorker} from "./stockfish.mjs";
 
 async function rpc(ticket:string, result:object|null=null) {
@@ -25,7 +26,7 @@ Deno.serve(async request=>{
     const job=await rpc(ticket);
     if(!job?.receipt)return response(403);
     const {moves,offset,limit,receipt,budget}=job;
-    const rows=sample(moves);
+    const {rows,checkpoint}=prepare(job,sample);
     if(offset>rows.length)throw Error("Invalid offset.");
     const chunk=rows.slice(offset,offset+limit);
     const white=counts(),black=counts();
@@ -45,7 +46,7 @@ Deno.serve(async request=>{
         }
       }finally{worker.terminate();}
     }
-    const saved=await rpc(receipt,{white,black,depth:9,total:rows.length,processed:chunk.length});
+    const saved=await rpc(receipt,{...checkpoint,white,black,depth:9,total:rows.length,processed:chunk.length});
     return response(saved===true?204:409);
   }catch{
     // The database retains the last completed checkpoint and retries after expiry.

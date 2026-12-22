@@ -33,3 +33,32 @@ begin
   assert not(data ?| array['query','players','ticket','email']);
 end $$;
 reset role;
+\ir ../supabase/migrations/202612220030_fair_plan130.sql
+-- Checkpoint a sample and reclaim it with the next lease. No actual network.
+do $$
+declare
+  gid uuid:=gen_random_uuid();
+  nonce uuid:=gen_random_uuid();
+  job jsonb;
+  c jsonb:='{"checked":0,"matched":0,"critical":0,"criticalMatched":0}';
+  payload jsonb;
+begin
+  insert into academy.games(id,w,b,stamp,result,rated,moves)
+    values(gid,player126(1),player126(2),now(),'1-0',true,array_fill('e2e4'::text,array[32]));
+  insert into academy.fair_queue129(game_id,ticket,ready_at,attempt) values(gid,nonce,now()+interval '45 seconds',1);
+  job:=public.fair_worker129(nonce,null);
+  assert job->'plan'='null';
+  payload:=jsonb_build_object('depth',9,'processed',1,'total',2,'white',c,'black',c);
+  begin
+    perform public.fair_worker129((job->>'receipt')::uuid,payload||'{"plan":[22,21]}'::jsonb);
+    raise exception 'Out-of-order plan accepted';
+  exception when invalid_parameter_value then null;end;
+  assert public.fair_worker129((job->>'receipt')::uuid,payload||'{"plan":[21,-22]}'::jsonb)='true';
+  assert public.fair_worker129(nonce,null)='false';
+  select ticket into nonce from academy.fair_queue129 where game_id=gid;
+  job:=public.fair_worker129(nonce,null);
+  assert job->'plan'='[21,-22]' and job->>'offset'='1';
+  assert public.fair_worker129((job->>'receipt')::uuid,payload)='true';
+  assert not exists(select from academy.fair_queue129 where game_id=gid);
+  assert exists(select from academy.fair_checks126 where game_id=gid and white_stats=c and black_stats=c);
+end $$;

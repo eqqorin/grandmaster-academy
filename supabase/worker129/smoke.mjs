@@ -11,7 +11,10 @@ const {makeWorker}=await import("./stockfish.mjs");
 const {sample,exchange,compare}=await import("./engine.mjs");
 const moves=("e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 "+
   "f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3 c6a5 b3c2 c7c5 d2d4 d8c7 b1d2").split(" ");
-const rows=sample(moves);
+const {prepare}=await import("./plan130.mjs");
+const original=prepare({moves,plan:null},sample);
+const {rows}=prepare({moves,...original.checkpoint},()=>assert.fail("Replayed a planned position"));
+assert.deepEqual(rows,original.rows.map(({fen,...row})=>row));
 assert.deepEqual(rows.map(row=>row.ply),[21,22,23]);
 const worker=makeWorker();
 try {
