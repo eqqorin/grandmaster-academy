@@ -148,7 +148,7 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
   hub.hidden=classic.hidden=true;edit.hidden=false;
   const back=()=>{listed(tab);window.scrollTo(0,0)};
   const bar=row(edit);
-  button(bar,'‹ Study',back);
+  const leave=button(bar,'‹ Study',back);
   const doc=record.doc;
   const s=session={doc,id:record.id,revision:record.revision||0,record,
     readonly:record.role==='viewer',key:draft||prefix+crypto.randomUUID(),dirty:false,busy:false,version:0};
@@ -196,7 +196,9 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
     },e=>{
       if(session!==s)return;
       if(e.code==='auth'||e.code==='access'||e.code==='active'){
-        s.stop();dismiss();s.editor?.destroy();host.replaceChildren();s.conflict=true;panel.replaceChildren();title.value='';folder.value='';title.disabled=folder.disabled=save.disabled=true;
+        s.stop();dismiss();s.editor?.destroy();s.conflict=true;
+        host.replaceChildren();bar.replaceChildren(leave);more.remove();s.recover.replaceChildren();
+        if(!s.dirty){doc.title='';doc.folder='';doc.chapters=[]}
       }
       s.note.textContent=report(e);
     });

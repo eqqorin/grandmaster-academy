@@ -112,6 +112,9 @@ async function session(browser,owner){
     revoked=true;wake();
     await peer.edit.locator('.st-board').waitFor({state:'detached'});
     await peer.edit.getByText(/no longer available/).waitFor();
+    assert.equal(await b(peer.edit,'Make a copy').count(),0);
+    assert.equal(await peer.edit.locator('input,textarea').count(),0);
+    await b(peer.edit,'‹ Study').click();
     assert.deepEqual(errors,[]);
     console.log('PASS two-session collaboration and review workflow');
   }catch(e){
