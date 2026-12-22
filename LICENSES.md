@@ -50,3 +50,9 @@ The original meshes, materials and lighting for assets/sculpt93.webp are defined
 ## Member illustrations for v94
 
 The ivory knight and castle scene (`assets/court94.webp`) and the four study icons (`assets/emblems94.webp`) were generated for Grandmaster Academy using OpenAI image generation. These original illustrations are separate from the existing Academy emblem, board and piece sets.
+
+## Modern master games
+
+The data in assets/masters142 is an adaptation of the [Lichess broadcast database](https://database.lichess.org/#broadcasts) by Lichess broadcast contributors and tournament organizers. Grandmaster Academy filtered and deduplicated standard games, normalized scores, removed comments, times and account identifiers, and added search indexes. See the [source months and checksums](assets/masters142/sources.json). The resulting database remains available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No endorsement is implied.
+
+The conversion script uses chessops 0.15.0 at build time. The site itself replays the moves using its bundled chess.js. Lesson exercises in curriculum-bank142.js are drawn from the existing CC0 Lichess puzzle packs. The Academy's original exercises, teaching prompts and notes are identified separately from player submissions.

@@ -1,27 +1,25 @@
-name: Build attributed master game archive
+name: Verify modern masters
 on:
   push:
     branches: [qa-study-v142]
-    paths:
-      - tools/build-archive142.mjs
-      - .github/workflows/qa-study142.yml
 permissions:
-  contents: write
+  contents: read
 jobs:
-  build:
+  moves:
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Convert and verify public game scores
-        run: |
-          npm install --ignore-scripts --no-audit --no-fund chessops@0.15.0
-          node --max-old-space-size=5100 tools/build-archive142.mjs
-          du -sh assets/masters142
-      - name: Stage only the data in the QA branch
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets/masters142
-          git commit -m 'Stage verified CC BY-SA master game scores for v142 testing'
-          git push origin HEAD:refs/heads/qa-study-v142
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install chess==1.11.2
+          python tests/verify142.py
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test tests/archive142.mjs
