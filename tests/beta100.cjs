@@ -83,7 +83,7 @@ module.exports = async function beta100(browser, baseURL, width) {
     await visible(loc("body[data-public-theme=light]"));
     await signup("open", reopen);
     await visible(info.filter({hasText:/application opens automatically/i}));
-    assert.match(await info.innerText(),/Selected U\.S\. adults \(18\+\) earn \$5 via PayPal after completing the test/i);
+    assert.match(await info.innerText(),/worldwide.*18\+.*receive USD via PayPal.*\$5 USD per approved test/i);
     await privateCounts();
     assert.equal(await notice.locator("input, button, a").count(),0);
     await fits();

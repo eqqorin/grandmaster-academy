@@ -39,11 +39,11 @@ export function terms104(form) {
   const terms = node("div", "", "terms104");
   terms.append(node("strong", "$5 via PayPal and a permanent profile title"),
     node("p", "An admin reviews each application. After approval, finish one casual online game, open its free review, try five different Daily puzzles from your playtest and share honest feedback."),
-    node("small", "One reward per person. Choose First Knight or Royal Scout. No win, purchase, like, follow or share is required."),
+    node("small", "Open worldwide. One paid test per person. Choose First Knight or Royal Scout. No win, purchase, like, follow or share is required."),
     node("small", "We keep a transaction record and a fingerprint of your payment email to prevent repeat payouts, even if you delete your account."));
   form.prepend(terms);
   form.querySelector('button[type="submit"]').before(agreement("consent",
-    "I’m 18 or older, live in the U.S. and can receive PayPal payments at my verified Academy email. I’m applying only once."));
+    "I’m 18 or older and can receive USD via PayPal at my verified Academy email. I’m applying only once."));
 }
 
 function complete(test) {

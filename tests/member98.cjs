@@ -248,7 +248,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     phase="paid application eligibility and consent";
     const form=el("#betaApply100");
     const terms=await form.innerText();
-    for(const term of [/18/,/\$5/,/PayPal/i,/U\.S\.|United States/i])assert.match(terms,term);
+    for(const term of [/18/,/\$5/,/PayPal/i,/worldwide/i,/receive USD/i,/one paid test per person/i])assert.match(terms,term);
     assert.ok(await el("#adminPanel").isHidden());
     for(const field of ["device","level"])await form.locator("[name="+field+"]").selectOption(betaRequest[field]);
     await form.locator("textarea").fill(betaRequest.reason);

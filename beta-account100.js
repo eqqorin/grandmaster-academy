@@ -1,6 +1,6 @@
 import { access, signedIn } from "./account.js?v=99";
 import { project, publishable } from "./config.js?v=warm1";
-import { terms104, member104, admin104 } from "./playtest104.js?v=104";
+import { terms104, member104, admin104 } from "./playtest104.js?v=105";
 
 const el = id => document.getElementById(id);
 const admin = el("adminPanel"), sync = el("sync");
