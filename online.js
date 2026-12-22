@@ -4,7 +4,7 @@ import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=123";
 import {setupContact} from "./contact.js?v=123";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
-import {premoves} from "./premove.js?v=94";
+import {premoves} from "./premove.js?v=139";
 import { Chess } from "./assets/chess.mjs";
 import { access, currentAccess, signedIn } from "./account.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
@@ -39,7 +39,7 @@ const piece = {
   q: "queen",
 };
 const code = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
-let runningOp,
+let scrollMovesFrame, runningOp,
   queued,
   game,
   board,
@@ -355,13 +355,18 @@ function schedule(delay) {
 function canSend() {
   return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
 }
-async function run(op, args = {}) {
+async function run(op, args = {}, reconnect = false) {
   if(trackingSearch()&&["queue","friend","join"].includes(op))return;
   if (op === "cancel" || op === "lobby") disposePractice99();
   if (busy) {
-    if (op === "move" && canSend()) {
-      // Only a same-game read may be superseded. Writes stay strictly serialized.
+    if ((op === "move" || (reconnect && op === "read" && args.id === game?.id)) && canSend()) {
+      // Replace a stale read on the old connection. Its ticket can no longer
+      // apply a late snapshot. Never abort or repeat an in-flight move.
       pendingRead.controller.abort();
+      if (reconnect) refreshDue = false;
+    } else if (reconnect && op === "read") {
+      refreshDue = true;
+      return;
     } else {
       if (runningOp === "read" && op !== "read" && !queued) queued = { op, args, epoch };
       return;
@@ -388,7 +393,9 @@ async function run(op, args = {}) {
       if(seq!==epoch||ticket!==flight||(!visible&&!trackingSearch()))return;
       if(pairedId){disposePractice99();args={id:pairedId};pendingRead.id=pairedId;}
     }
-    const network = request(op,args,pendingRead?.controller);
+    const network = op==="lobby" && resumeId && !game && !searchPreset
+      ? Promise.resolve({active:resumeId})
+      : request(op,args,pendingRead?.controller);
     const listen = seat && seat.id === args.id && (op === "move" || op === "read");
     let pushed = false;
     const data = await (listen ? Promise.race([network,new Promise(resolve => {
@@ -529,6 +536,15 @@ function paintNames(current) {
   el("opName").title=el("opName").disabled?"":"View "+other+"’s record";
   el("myName").replaceChildren(window.academyFlag(flags[mine]),"You · "+sideName(current.side));
 }
+// Home has just received the lobby response. The automatic live-game
+// restore runs synchronously during this event. Never reuse it on a later
+// visit or use it as the match position: still read the authenticated game.
+let resumeId=null;
+window.addEventListener("home84",({detail})=>{
+  if(detail!==window.academyHome84 || !code.test(detail?.active))return;
+  resumeId=detail.active;
+  queueMicrotask(()=>{resumeId=null});
+});
 let searchPreset = null;
 export function prepareSearch({seconds,inc,rated}) {
   if (window.inMatch || (visible && game && !game.result)) return;
@@ -642,6 +658,11 @@ function showGame(next, latency) {
     if (switched) liveRoot.querySelector(".mateCrown")?.remove();
     lastHintRead = -Infinity;
   }
+  // Only skip the second paint for the exact position already on screen.
+  // syncBoard still applies the authoritative move, including its history.
+  const confirmedPreview = hadPreview && !switched && !next.result && !next.waiting &&
+    next.side === game.side && next.moves.length === game.moves.length + 1 &&
+    next.moves.at(-1) === previewMove && board.fen() === preview.fen();
   preview = null;
   if (switched || next.result || next.waiting) {
     cancelPickup();
@@ -705,12 +726,14 @@ function showGame(next, latency) {
     selected = "";
     const lastMove = lastPlayed;
     if(!game.result && opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
-    if (!waiting && !prepared) paint();
+    if (confirmedPreview) window.academyMark(liveRoot,lastPlayed,lastBrilliant);
+    else if (!waiting && !prepared) paint();
     if(!prepared && opponentMoved && !switched && !waiting && lastMove?.color!==game.side && lastMove)window.motion85?.("liveBoard",lastMove);
     if(!waiting)window.material85?.("live",confirmedMoves,game.side,board);
     el("liveMoves").textContent = notation.join(" ");
     // Reading scrollHeight here forced a layout before the premove could go out.
-    requestAnimationFrame(() => {
+    cancelAnimationFrame(scrollMovesFrame);
+    scrollMovesFrame = requestAnimationFrame(() => {
       const moves = el("liveMoves");
       if (game?.id === next.id) moves.scrollTop = moves.scrollHeight;
     });
@@ -916,6 +939,7 @@ function paint() {
   }
   el("upgrade").replaceChildren();
   const targets = selected ? choices : [];
+  const from = last?.slice(0,2), to = last?.slice(2,4);
   if (!game.result) root.querySelector(".mateCrown")?.remove();
   for (let i = 0; i < 64; i++) {
     const j = game.side === "b" ? 63 - i : i,
@@ -942,7 +966,7 @@ function paint() {
       label.textContent = s;
       b.append(label);
     }
-    const squareClass = "sq " + (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") + (p?.color === "w" ? " white" : " black") + (last && [last.slice(0, 2), last.slice(2, 4)].includes(s) ? " last" : "") + (selected === s ? " selected" : "") + (targets.some(m => m.to === s) ? " legal" : "");
+    const squareClass = "sq " + (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") + (p?.color === "w" ? " white" : " black") + ((s === from || s === to) ? " last" : "") + (selected === s ? " selected" : "") + (targets.some(m => m.to === s) ? " legal" : "");
     if (b.className !== squareClass) b.className = squareClass;
   }
   window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
@@ -1100,7 +1124,7 @@ el("copyInvite").onclick = async () => {
   }
 };
 el("reconnect").onclick = () =>
-  game && !game.result ? run("read", { id: game.id }) : run("lobby");
+  game && !game.result ? run("read", { id: game.id }, true) : run("lobby");
 window.addEventListener("identityChanged", () => {
   disposePractice99();
   searchPreset = null;

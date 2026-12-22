@@ -230,12 +230,12 @@
         if (records.some(r => r.target === b)) edges(b);
         return;
       }
-      if (b.id !== "liveBoard") {
+      if (b.id !== "liveBoard" && b.id !== "aboard") {
         if (records.some(r => r.target === b)) edges(b);
         b.querySelectorAll(".sq").forEach(paint);
         return;
       }
-      // The live board keeps its 64 buttons. Repaint only squares with a new
+      // Live and practice boards keep their 64 buttons. Repaint only squares with a new
       // piece glyph, ignoring our own SVG, canvas and label mutations.
       const changed = new Set();
       for (const record of records) {

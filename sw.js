@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "138";
+const cacheName = prefix + "139";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
@@ -8,8 +8,8 @@ const files = [
   "fair126.js?v=133", "fair-engine126.mjs?v=133",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
-  "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=120",
-  "arena.js?v=132", "assets/a.tsv", "assets/academy-display-OFL.txt",
+  "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=139",
+  "arena.js?v=139", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
@@ -27,7 +27,7 @@ const files = [
   "community122.css?v=129", "competition123.js?v=125", "config.js?v=warm1",
   "contact.js?v=123", "courses.js?v=83", "custom-board119.js?v=122",
   "custom-rules119.mjs?v=119", "custom-setup119.js?v=120", "custom119.js?v=123",
-  "custom82.js?v=124", "daily.js?v=125", "dashboard.js?v=128",
+  "custom82.js?v=124", "daily.js?v=125", "dashboard.js?v=139",
   "desk.js?v=66", "discord-admin.js?v=123", "dna97.js?v=125",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=123",
   "experience85.js?v=125", "extra97.js?v=97", "features123.css?v=138",
@@ -44,7 +44,7 @@ const files = [
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=125",
   "pgn123.js?v=123", "pieces.js?v=93", "player113.js?v=125",
   "players.js?v=131", "playtest104.js?v=105", "positions113.js?v=113",
-  "posters.js?v=91", "premove.js?v=94", "previous97.js?v=125",
+  "posters.js?v=91", "premove.js?v=139", "practice-bot139.js", "previous97.js?v=125",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=125",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
   "puzzle-coordinates121.css?v=121", "puzzle-flow97.js?v=98", "puzzle-log99.js?v=125",
@@ -90,7 +90,7 @@ const urls = new Set(files.map(absolute));
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
   const {pathname, searchParams} = new URL(url);
-  return !searchParams.has("v") || /\/(?:account|online|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97)\.js$/.test(pathname)
+  return !searchParams.has("v") || /\/(?:account|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97)\.js$/.test(pathname)
     ? "reload" : "default";
 }
 self.addEventListener("install", event => {

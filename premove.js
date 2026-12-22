@@ -29,7 +29,9 @@ export function premoves(board) {
       tile.classList.remove("preSquare");
     for (const square of [from, to])
       if (square) board.querySelector('[data-square="'+square+'"]')?.classList.add("preSquare");
-    bar.hidden = !enabled && !from;
+    // Avoid WebKit's synchronous layout on hidden changes during a move.
+    // display:none also removes the inactive controls from keyboard navigation.
+    bar.style.display = !enabled && !from ? "none" : "";
     cancel.hidden = !from;
     note.textContent = to
       ? "Premove · " + from + " → " + to

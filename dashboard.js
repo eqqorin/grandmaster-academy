@@ -313,7 +313,9 @@ async function reloadHome(force=false) {
     }
     window.academyHome84=data;
     window.dispatchEvent(new CustomEvent("home84",{detail:data}));
-    if(homeVisible())training();
+    // A restored match takes priority over the home archive and player flags.
+    if(!homeVisible()){refreshed=0;return;}
+    training();
     if (player) {
       const name = player;
       window.academyFlags([name]).then(flags=>{

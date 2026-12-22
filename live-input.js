@@ -62,13 +62,15 @@ export function liveInput(root, { press, release, cancel }) {
     const tile = cell(e.target);
     if (!tile) return;
     const rect = tile.getBoundingClientRect();
-    const context = press(tile.dataset.square);
-    if (!context) return;
-    e.preventDefault();
+    // Read the board before press() highlights the legal targets. Measuring
+    // after those writes would flush style and layout on every pickup.
     // Fractional grids can assign different subpixel sizes to adjacent cells.
     // Measure the complete playing area once, for either board orientation.
     const first=root.firstElementChild.getBoundingClientRect();
     const last=root.lastElementChild.getBoundingClientRect();
+    const context = press(tile.dataset.square);
+    if (!context) return;
+    e.preventDefault();
     held = {
       context, tile, id:e.pointerId, x:e.clientX, y:e.clientY,
       threshold:e.pointerType === "touch" ? 8 : 4,

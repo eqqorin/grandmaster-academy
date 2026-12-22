@@ -1,7 +1,8 @@
+import { choosePracticeMove } from "./practice-bot139.js";
 import { liveInput } from "./live-input.js?v=117";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=125";
 import { ideaFor } from "./move-coach.js?v=75";
-import {premoves} from "./premove.js?v=94";
+import {premoves} from "./premove.js?v=139";
 function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
   return s + (p ? " " + (p.color === "w" ? "White " : "Black ") + names[p.type] : " empty");
@@ -13,8 +14,19 @@ try {
   const enginePath="./assets/sf19/stockfish-19-lite-single.js";
   let worker = null, deadline,
     request = 0;
-  window.addEventListener("liveStart", stopEngine);
-  function stopEngine() {
+  // Only a completed, identified UCI engine is reusable. A cancelled
+  // search is terminated so a late bestmove can never play in a new game.
+  let idleEngine=null, retireEngine;
+  function dropIdle(){
+    clearTimeout(retireEngine);
+    idleEngine?.terminate();
+    idleEngine=null;
+  }
+  function stopEngine(){
+    dropIdle();
+    cancelSearch();
+  }
+  function cancelSearch() {
     request++;
     clearTimeout(deadline);
     if (worker) {
@@ -23,12 +35,18 @@ try {
     }
   }
   function engineSearch(fen, playMove) {
-    stopEngine();
-    let token = request;
-    el("engineinfo").textContent = "Loading Stockfish 19 Lite…";
+    cancelSearch();
+    const token=request, warm=!!idleEngine;
+    clearTimeout(retireEngine);
+    el("engineinfo").textContent = warm ? "Stockfish is thinking…" : "Loading Stockfish 19 Lite…";
     try {
-      worker = new Worker(enginePath);
-      let w = worker, identified=false;
+      const w=worker=idleEngine || new Worker(enginePath);
+      idleEngine=null;
+      let identified=warm;
+      function configure(){
+        w.postMessage("setoption name Skill Level value " + (playMove ? el("strength").value : 20));
+        w.postMessage("isready");
+      }
       w.onerror = w.onmessageerror = () => {
         if (token === request) {
           stopEngine();
@@ -43,11 +61,7 @@ try {
         if(line==="id name Stockfish 19 Lite WASM")identified=true;
         if (line === "uciok") {
           if(!identified)return w.onerror();
-          w.postMessage(
-            "setoption name Skill Level value " +
-              (playMove ? el("strength").value : 20),
-          );
-          w.postMessage("isready");
+          configure();
         }
         if (line === "readyok") {
           clearTimeout(deadline);
@@ -70,26 +84,27 @@ try {
               : 50 + 45 * Math.tanh(v / 400)) + "%";
         }
         if (line.startsWith("bestmove ")) {
-          let m = line.split(" ")[1];
-          let best = g
-            .moves({ verbose: true })
-            .find((x) => x.from + x.to + (x.promotion || "") === m);
+          if(g.fen()!==fen || window.inMatch)return stopEngine();
+          const m=line.split(" ")[1];
+          const best=g.moves({square:m.slice(0,2),verbose:true}).find(x=>x.lan===m);
           el("engineinfo").textContent += " · Best move: " + (best?.san || m);
           if (best && !playMove) {
             for (const b of el("aboard").children)
               if ([best.from, best.to].includes(b.dataset.square))
                 b.style.boxShadow = "inset 0 0 0 4px #e7c47b";
           }
-          stopEngine();
-          if (playMove && g.fen() === fen) {
-            let legal = g
-              .moves({ verbose: true })
-              .find((x) => x.from + x.to + (x.promotion || "") === m);
-            if (legal) play(legal);
-          }
+          clearTimeout(deadline);
+          request++;
+          worker=null;
+          w.onmessage=null;
+          w.onerror=w.onmessageerror=()=>{if(idleEngine===w)dropIdle()};
+          idleEngine=w;
+          retireEngine=setTimeout(dropIdle,30000);
+          if(playMove && best)play(best);
         }
       };
-      w.postMessage("uci");
+      if(warm)configure();
+      else w.postMessage("uci");
     } catch (e) {
       stopEngine();
       el("engineinfo").textContent = "Engine unavailable: " + e.message;
@@ -107,7 +122,7 @@ try {
     if(window.inMatch)return;
     const pos=new Chess(fen);
     if(pos.turn()!==side||pos.isGameOver())return;
-    if(!g.isGameOver()&&g.history().length&&!confirm("Replace the current practice position?"))return;
+    if(!g.isGameOver()&&played.length&&!confirm("Replace the current practice position?"))return;
     window.practiceFen(fen);
     if(challenge){
       comeback={fen,side,theme:challenge.theme};
@@ -120,7 +135,9 @@ try {
       draw();
     }
   };
-  let g = new Chess(),
+  // chess.js history() unwinds and replays the entire game. Mirror the
+  // confirmed moves for rendering, leaving chess.js in charge of the rules.
+  let g = new Chess(), played = [], choices = [], scrollFrame,
     sel = "",
     flip = false,
     pending = [],
@@ -132,6 +149,28 @@ try {
   const boss=()=>bosses[el("amode").value.slice(5)] && el("amode").value.startsWith("boss-") ? el("amode").value.slice(5):null;
   let bossEligible=false;
   const sim = () => el("amode").value === "sim";
+  // A suspended page or live match may interrupt a bot turn. Resume only
+  // that same turn, never a discarded game or a previous player's search.
+  let pausedTurn;
+  function pauseTurn(){
+    const pendingBot=bot() && !announced && (!sim() || worker || pausedTurn===request);
+    stopEngine();
+    clearTimeout(timer);
+    pausedTurn=pendingBot ? request : undefined;
+  }
+  function resumeTurn(){
+    if(pausedTurn!==request || window.inMatch)return;
+    pausedTurn=undefined;
+    schedule();
+  }
+  window.addEventListener("liveStart",pauseTurn);
+  window.addEventListener("identityChanged",stopEngine);
+  window.addEventListener("pagehide",pauseTurn);
+  window.addEventListener("pageshow",resumeTurn);
+  window.addEventListener("visit",({detail})=>{
+    if(detail==="arena")resumeTurn();
+    else dropIdle();
+  });
   let variations = [],
     replyFen = "",
     suggestion = null;
@@ -366,7 +405,7 @@ try {
   window.playBoss124 = (choice) => {
     if (window.inMatch) return;
     page("arena");
-    if (!g.isGameOver() && g.history().length) {
+    if (!g.isGameOver() && played.length) {
       if(!choice||!confirm("Start a new game against "+bosses[choice][0]+"? This replaces the current practice position.")){
         el("amode").focus();return;
       }
@@ -380,7 +419,7 @@ try {
     if (window.inMatch) return;
     coach.open = true;
     // Keep a game in progress, including custom study positions.
-    if (g.isGameOver() || (!g.history().length && el("amode").value === "free" && el("apos").value === "start")) {
+    if (g.isGameOver() || (!played.length && el("amode").value === "free" && el("apos").value === "start")) {
       el("apos").value = "start";
       el("amode").value = "basic";
       reset();
@@ -406,7 +445,7 @@ try {
       el("engineinfo").hidden =
       el("enginebar").hidden =
         sim();
-    const played = g.history({ verbose: true }), last = played.at(-1);
+    const last = played.at(-1);
     const root=el("aboard");
     // Keep each physical tile and each unchanged piece mounted across a reply.
     // Replacing all 64 elements used to detach a piece during a drag.
@@ -518,7 +557,11 @@ try {
     el("ahistory").textContent = played
       .map((m, i) => (i % 2 === 0 ? Math.floor(i / 2) + 1 + ". " : "") + m.san + (window.academyBrilliance(played,i)?"!!":""))
       .join(" ");
-    el("ahistory").scrollTop = el("ahistory").scrollHeight;
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame=requestAnimationFrame(()=>{
+      const list=el("ahistory");
+      list.scrollTop=list.scrollHeight;
+    });
     el("apromo").replaceChildren();
     for (let m of pending) {
       let b = document.createElement("button");
@@ -531,11 +574,12 @@ try {
     window.ghostDraw99?.(g);
   }
   function play(m) {
-    stopEngine();
+    cancelSearch();
     const wasBot=bot();
     const confirmed=g.move(m);
+    played.push(confirmed);
     window.motion85?.("aboard",confirmed);
-    const reply=wasBot && pre.take(g,el("aside").value,g.history().length,confirmed);
+    const reply=wasBot && pre.take(g,el("aside").value,played.length,confirmed);
     const outcome=window.academyOutcome(g);
     if(outcome)window.academySound?.finish?.(outcome,el("amode").value==="free"?null:el("aside").value);
     else window.academySound?.play(confirmed.san.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : confirmed.captured ? "capture" : "move");
@@ -545,9 +589,12 @@ try {
     if(reply){play(reply);return true;}
     draw(outcome);
     schedule();
-    if (!comeback && !bot() && !g.isGameOver() && el("amode").value === "engine")
-      engineSearch(g.fen(), false);
-    else if (g.isGameOver()) el("engineinfo").textContent = "Game finished.";
+    if(outcome){
+      dropIdle();
+      el("engineinfo").textContent="Game finished.";
+    }else if(!comeback && !bot() && el("amode").value==="engine"){
+      engineSearch(g.fen(),false);
+    }
   }
   window.practiceFen = (fen) => {
     clearChallenge();
@@ -556,6 +603,7 @@ try {
     stopEngine();
     clearTimeout(timer);
     g = new Chess(fen);
+    played=[];
     sel = "";
     pending = [];
     flip = g.turn() === "b";
@@ -578,7 +626,7 @@ try {
   const ply = () => 2*g.moveNumber() + Number(g.turn()==="b");
   liveInput(el("aboard"), {
     press(square) {
-      if (pending.length || g.isGameOver() || window.inMatch) return null;
+      if (pending.length || announced || window.inMatch) return null;
       const tile = el("aboard").querySelector('[data-square="' + square + '"]');
       const own=tile.hasAttribute("data-own"), waiting=bot();
       if(own && !waiting){
@@ -590,7 +638,7 @@ try {
     },
     release(start, end) {
       if (!start.tile.isConnected || window.inMatch || start.position!==g ||
-          start.mode!==el("amode").value || pending.length || g.isGameOver() ||
+          start.mode!==el("amode").value || pending.length || announced ||
           start.signature!==start.tile.dataset.pieceSignature) return;
       const delta=ply()-start.ply;
       if(delta!==0 && !(delta===1 && start.waiting && start.own && !bot()))return;
@@ -620,7 +668,8 @@ try {
   // The position is unchanged while selecting. Keep mounted pieces and
   // pointer targets, and only update selection and legal destination marks.
   function highlightSelection(){
-    const targets=new Set(sel?g.moves({square:sel,verbose:true}).map(m=>m.to):[]);
+    choices=sel?g.moves({square:sel,verbose:true}):[];
+    const targets=new Set(choices.map(m=>m.to));
     for(const b of el("aboard").children){
       const s=b.dataset.square;
       b.classList.toggle("selected",s===sel);
@@ -630,15 +679,19 @@ try {
     }
   }
   function tap(s) {
-    if (window.inMatch || g.isGameOver() || pending.length) return;
-    if(bot())return pre.tap(g,el("aside").value,s,g.history().length+1);
+    if (window.inMatch || announced || pending.length) return;
+    if(bot())return pre.tap(g,el("aside").value,s,played.length+1);
     if (g.get(s)?.color === g.turn()) {
       sel = s;
       highlightSelection();
       return;
     }
     if (!sel) return;
-    let m = g.moves({ square: sel, verbose: true }).filter((x) => x.to === s);
+    // A pickup can straddle a bot reply. Only reuse the selected moves
+    // when their source and position still match this turn.
+    if(choices[0]?.from!==sel || choices[0].before!==g.fen())
+      choices=g.moves({square:sel,verbose:true});
+    const m=choices.filter(x=>x.to===s);
     if (m.length > 1) {
       pending = m;
       draw();
@@ -648,55 +701,57 @@ try {
       highlightSelection();
     }
   }
+  function tacticalReply(delay){
+    const fen=g.fen(),style=boss(),token=request,started=performance.now();
+    let finished=false;
+    const current=()=>token===request && !finished && !window.inMatch && bot() && g.fen()===fen;
+    function finish(lan){
+      if(!current())return;
+      finished=true;
+      clearTimeout(deadline);
+      worker?.terminate();
+      worker=null;
+      timer=setTimeout(()=>{
+        if(token!==request || window.inMatch || !bot() || g.fen()!==fen || !lan)return;
+        const reply=g.moves({square:lan.slice(0,2),verbose:true}).find(m=>m.lan===lan);
+        if(reply)play(reply);
+      },Math.max(0,delay-(performance.now()-started)));
+    }
+    function fallback(){
+      if(current())finish(choosePracticeMove(fen,style));
+    }
+    try{
+      worker=new Worker(new URL("./practice-bot139.js",import.meta.url),{type:"module"});
+      worker.onmessage=({data})=>finish(data);
+      worker.onerror=worker.onmessageerror=fallback;
+      deadline=setTimeout(fallback,2500);
+      worker.postMessage({fen,style});
+    }catch{fallback();}
+  }
   function schedule() {
     clearComparison();
-    if (g.isGameOver()) el("simStatus").textContent = el("astatus").textContent;
     clearTimeout(timer);
-    if (!bot() || g.isGameOver()) return;
-    if (sim()) {
-      simulate();
-      return;
-    }
-    if (el("amode").value === "engine") {
-      engineSearch(g.fen(), true);
-      return;
-    }
-    timer = setTimeout(() => {
-      if (window.inMatch || !bot() || g.isGameOver()) return;
-      let ms = g.moves({ verbose: true });
-      if (!ms.length) return;
-      if (el("amode").value === "ghost99") {
-        const choice = window.ghostChoice99?.(g);
-        const reply = ms.find(move => move.lan === choice);
-        if (reply) return play(reply);
-        el("astatus").textContent = "Ghost unavailable. Choose another practice mode.";
+    if(announced)el("simStatus").textContent=el("astatus").textContent;
+    if(!bot() || announced || window.inMatch)return;
+    if(sim())return simulate();
+    if(el("amode").value==="engine")return engineSearch(g.fen(),true);
+    // Start calculating now, overlapping the selected piece animation.
+    const delay=Number(el("motion85").value)||0;
+    if(el("amode").value==="basic" || boss())return tacticalReply(delay);
+    const token=request;
+    timer=setTimeout(()=>{
+      if(token!==request || window.inMatch || !bot() || announced)return;
+      const ms=g.moves({verbose:true});
+      if(!ms.length)return;
+      if(el("amode").value==="ghost99"){
+        const choice=window.ghostChoice99?.(g);
+        const reply=ms.find(move=>move.lan===choice);
+        if(reply)return play(reply);
+        el("astatus").textContent="Ghost unavailable. Choose another practice mode.";
         return;
       }
-      let m = ms[Math.floor(Math.random() * ms.length)];
-      if (el("amode").value === "basic" || boss()) {
-        let v = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-        let scores = ms.map((x) => {
-          g.move(x);
-          let n = g.isCheckmate()
-            ? 100
-            : (v[x.captured] || 0) +
-              (x.promotion ? 8 : 0) -
-              Math.max(
-                0,
-                ...g.moves({ verbose: true }).map((y) => v[y.captured] || 0),
-              ) +
-              0.1 * Math.random();
-          const style=boss();
-          const center=3.5-Math.abs("abcdefgh".indexOf(x.to[0])-3.5)+3.5-Math.abs(Number(x.to[1])-4.5);
-          if(!g.isCheckmate()) {if(style==="raider")n+= (g.isCheck()?1.8:0)+(v[x.captured]||0)*.4; if(style==="guardian")n+=(x.san.includes("O-O")?2:0)+(x.captured?0.4:0);if(style==="strategist")n+=center*.12+((x.piece==="n"||x.piece==="b")?.35:0);if(style==="trickster")n+=(x.piece==="n"?.6:0)+(g.isCheck()?1:0);}
-          g.undo();
-          return [n, x];
-        });
-        scores.sort((a, b) => b[0] - a[0]);
-        m = scores[0][1];
-      }
-      play(m);
-    }, 350);
+      play(ms[Math.floor(Math.random()*ms.length)]);
+    },delay);
   }
   function reset() {
     clearChallenge();
@@ -706,6 +761,7 @@ try {
     clearTimeout(timer);
     g =
       el("apos").value === "start" ? new Chess() : new Chess(el("apos").value);
+    played=[];
     sel = "";
     pending = [];
     flip = el("aside").value === "b";
@@ -731,7 +787,7 @@ try {
   el("areset").onclick = ()=>{
     if(comeback){
       if(!confirm("End this attempt and return to practice?"))return;
-      if(g.history().length)window.saveRecovery85(comeback,false);
+      if(played.length)window.saveRecovery85(comeback,false);
       el("apos").value="start";
     }
     reset();
@@ -745,9 +801,9 @@ try {
     bossEligible=false;
     stopEngine();
     clearTimeout(timer);
-    g.undo();
+    if(g.undo())played.pop();
     g.setHeader("Result", "*");
-    if (bot() && g.history().length) g.undo();
+    if(bot() && played.length && g.undo())played.pop();
     sel = "";
     pending = [];
     draw();
@@ -768,6 +824,7 @@ try {
       n.loadPgn(el("pgnbox").value);
       stopEngine();
       clearTimeout(timer);
+      played = n.history({verbose:true});
       g = n;
       announced = false;
       el("amode").value = "free";
