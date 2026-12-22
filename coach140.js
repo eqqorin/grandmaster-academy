@@ -215,6 +215,15 @@ function button(parent,text,fn,cls=""){
   b.type="button";b.onclick=fn;return b;
 }
 
+// Feed local voices actual piece names in place of abbreviations like Nxf7+.
+export function spoken(text){
+  return text.replace(/\bO-O-O\b/g,'castle queenside').replace(/\bO-O\b/g,'castle kingside')
+    .replace(/\b([KQRBN])?([a-h1-8]?)(x?)([a-h])([1-8])(?:=([QRBN]))?([+#]?)(?!\w)/g,
+      (_,piece,origin,takes,file,rank,promo,end)=>
+        [piece?names[piece.toLowerCase()]:'',origin,takes?'takes':piece?'to':'',
+         file.toUpperCase(),rank,promo?'promotes to '+names[promo.toLowerCase()]:'',
+         end==='#'?'checkmate':end==='+'?'check':''].filter(Boolean).join(' '));
+}
 export function mountCoach(host,options={}){
   const {allowed=()=>true,onStudy}=options;
   const ctx=options.fen?options:{...options,...latestPosition()};
@@ -271,6 +280,21 @@ export function mountCoach(host,options={}){
   const back=button(tools,"‹ Back",()=>go(ply-1));
   const next=button(tools,"Next ›",()=>go(ply+1));
   button(tools,"Flip",()=>{orientation=other(orientation);draw();});
+  function arrow(move){
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 800 800');
+    svg.setAttribute('aria-hidden','true');svg.setAttribute('class','c14-arrow');
+    const point=s=>{
+      const x=(s.charCodeAt(0)-97)*100+50,y=(8-Number(s[1]))*100+50;
+      return orientation==='w'?[x,y]:[800-x,800-y];
+    };
+    const [x,y]=point(move.from),[a,b]=point(move.to),d=Math.hypot(a-x,b-y);
+    path.setAttribute('transform','translate('+x+' '+y+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')');
+    path.setAttribute('d','M18 -9 H'+(d-41)+' v-15 l41 24 -41 24 v-15 H18Z');
+    path.setAttribute('fill','#0089bd');path.setAttribute('stroke','#003451');path.setAttribute('stroke-width','2');
+    svg.append(path);board.append(svg);
+  }
   function draw(){
     board.replaceChildren();
     const last=game.history({verbose:true}).at(-1);
@@ -301,13 +325,18 @@ export function mountCoach(host,options={}){
       b.classList.toggle("c14-target",targets.length>0);
       b.classList.toggle("c14-hl",s===selected||(!selected&&[last?.from,last?.to].includes(s)));
     }
+    if(!selected && ply<line.length){
+      const forthcoming=new Chess(game.fen()).move(line[ply]);
+      arrow(forthcoming);
+      status.textContent+=' · Arrow: '+forthcoming.san;
+    }
   }
   function speak(text,b){
     if(!safe())return;
     const active=utter && b.textContent==="Stop";
     stopSpeech();
     if(active){b.textContent="Listen";return;}
-    const u=new SpeechSynthesisUtterance(text);
+    const u=new SpeechSynthesisUtterance(spoken(text));
     // Restrict spoken move explanations to a locally installed voice.
     const voices=window.speechSynthesis.getVoices();
     const voice=voices.find(v=>v.localService && /^en/i.test(v.lang));
@@ -390,7 +419,7 @@ export function mountCoach(host,options={}){
         type==="threats" && attacks(startBoard),
         candidate && verdict(best,trial),
         trial!==best && "After your move, "+alternative.reason,
-        "Stockfish suggests "+original.san[0]+". "+original.reason
+        "Stockfish’s top line begins with "+original.san[0]+". "+original.reason
       ].filter(Boolean).join("\n\n");
       const parent=message(q,text);
       if(candidate)lastTry={fen,move:candidate};

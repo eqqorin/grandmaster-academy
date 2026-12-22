@@ -59,3 +59,20 @@ body dialog.dialog140>.row140{margin:0;padding:0 6px;position:sticky;top:0;backg
  body .head140 button{padding-inline:9px}
  body .row140 input.folder140{flex-basis:130px}
 }
+.preview140{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:clamp(118px,18vw,178px);aspect-ratio:1;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px #0002}
+.preview140 .square140{display:grid;place-items:center;background:var(--light,#eeeed2);min-width:0;min-height:0}
+.preview140 .square140.dark140{background:var(--dark,#769656)}
+.preview140 svg{width:92%;height:92%}
+.tile140 .preview140{margin:0 auto 10px}
+#hub140 .hero140{gap:clamp(16px,3.5vw,36px);display:grid;grid-template-columns:auto 1fr}
+#hub140 .hero140 .intro140{max-width:580px;margin-right:auto}
+#hub140 .tag140{display:block;color:var(--ui-accent);letter-spacing:.09em;font-size:11px;font-weight:700;margin-bottom:4px}
+#hub140 .intro140 button{margin-top:8px}
+@media(max-width:530px){
+ #hub140 .hero140{gap:12px;align-items:start;padding:12px}
+ #hub140 .hero140 .preview140{width:clamp(92px,29vw,126px)}
+ #hub140 .hero140 .tag140{letter-spacing:.02em;font-size:10px}
+ #hub140 .hero140 strong{font-size:17px}
+ #hub140 .hero140 p{font-size:13px;line-height:1.35}
+ #hub140 .hero140 button{padding:9px;font-size:14px}
+}

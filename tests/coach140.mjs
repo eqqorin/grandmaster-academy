@@ -4,7 +4,7 @@ import { createInterface } from "node:readline";
 import assert from "node:assert/strict";
 import { Chess } from "../assets/chess.mjs";
 import { legalPosition,analyze } from "../engine140.js";
-import { describe,question,latestPosition,personalPlan } from "../coach140.js";
+import { spoken,describe,question,latestPosition,personalPlan } from "../coach140.js";
 
 // Exercise the release WASM itself, with process I/O in place of Worker events.
 globalThis.Worker=class {
@@ -53,3 +53,7 @@ globalThis.academyLocalProfile="a";
 assert.equal(latestPosition().played,"f3");
 globalThis.academyLocalProfile="b";
 assert.equal(latestPosition().played,undefined);
+
+assert.equal(spoken("Nxf7+"),"knight takes F 7 check");
+assert.equal(spoken("Qxf7#"),"queen takes F 7 checkmate");
+assert.equal(spoken("O-O-O"),"castle queenside");

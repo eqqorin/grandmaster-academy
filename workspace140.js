@@ -1,3 +1,4 @@
+import {Chess} from './assets/chess.mjs';
 import {cloud} from './sync140.js';
 import {books} from './books.js?v=65';
 import {drills} from './training.js?v=123';
@@ -168,7 +169,8 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
     if(s.readonly||session!==s)return;
     s.dirty=true;s.version++;
     const stored=local();
-    if(!s.conflict)s.note.textContent=stored?(member?'Saving…':'Saved on this device'):'Local storage full. Export PGN to keep a copy.';
+    if(s.conflict){showChange(s,'Keep a private copy before opening the latest revision.');return}
+    s.note.textContent=stored?(member?'Saving…':'Saved on this device'):'Local storage full. Export PGN to keep a copy.';
     clearTimeout(s.timer);
     if(member&&!s.conflict)s.timer=setTimeout(s.flush,1400);
   };
@@ -271,6 +273,18 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
   }catch(e){s.note.textContent='Could not open this study. '+report(e)}
 }
 
+function preview(parent,fen){
+  const diagram=add(parent,'div','','preview140');
+  diagram.setAttribute('aria-hidden','true');
+  const game=new Chess(fen),pieces=game.board().flat();
+  if(game.turn()==='b')pieces.reverse();
+  for(const [i,piece] of pieces.entries()){
+    const square=add(diagram,'span','','square140');
+    if((Math.floor(i/8)+i)%2)square.classList.add('dark140');
+    if(piece)square.append(window.academyPiece('kqrbnp'.indexOf(piece.type)+(piece.color==='b'?6:0)));
+  }
+  return diagram;
+}
 function tile(parent,title,detail,action,label='Open'){
   const card=add(parent,'article','','tile140');
   add(card,'strong',title);add(card,'small',detail);
@@ -295,6 +309,9 @@ function templateList(parent){
       const act=()=>view(classicBook(b));
       const line=tile(grid,b.title,b.players+' · '+b.event,act);
       button(line,'Predict moves',()=>view(classicBook(b),true));
+      const g=new Chess();
+      for(const m of b.line.split(' ').slice(0,b.chapters[0][0]))g.move(m);
+      line.parentElement.prepend(preview(line.parentElement,g.fen()));
     }
   }else{
     const groups=new Map();
@@ -335,11 +352,18 @@ function library(){
   if(tab==='mine'){
     drafts(body);
     const hero=add(body,'div','','hero140');
-    const text=add(hero,'div');
+    const text=add(hero,'div','','intro140');
     const cards=personalCards();
-    add(text,'strong',cards.length?'Revisit your decisions':'Build a move tree');
-    add(text,'p',cards.length?'Practice positions from your game reviews.':'Explore several replies to the same move. Turn your notes into questions and practice both sides.');
-    button(hero,cards.length?'From my games':'Start with an opening',()=>listed(cards.length?'practice':'openings'));
+    const game=new Chess(),master=books[0];
+    const [ply,,prompt]=master.chapters[0];
+    for(const m of master.line.split(' ').slice(0,ply))game.move(m);
+    const first=collections(cards.slice(0,1))[0];
+    const fen=first?.chapters[0].fen||game.fen();
+    add(text,'small',first?'FROM YOUR REVIEWS':'PAUL MORPHY · PARIS, 1858','tag140');
+    add(text,'strong',first?'Revisit a missed move':'Can you find Morphy’s move?');
+    add(text,'p',first?first.chapters[0].root.question:prompt);
+    button(text,first?'Try again':'Predict the move',()=>view(first||classicBook(master),true),'primary');
+    hero.prepend(preview(hero,fen));
   }
   if(!member){
     add(body,'p','Guest studies stay on this device. Sign in to sync or share a study.');
