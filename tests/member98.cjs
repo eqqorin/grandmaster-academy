@@ -74,6 +74,11 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         assert.equal(req.headers().authorization,"Bearer "+session.access_token);
         return send(club117.rpc(body));
       }
+      if(endpoint==="academy_fair126"){
+        assert.ok(!firstVisit);
+        assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+        return send(admin116.fair(body));
+      }
       if(Object.hasOwn(growth.rpc,endpoint)){
         assert.equal(req.headers().authorization,"Bearer "+session.access_token);
         return send(growth.rpc[endpoint](body));

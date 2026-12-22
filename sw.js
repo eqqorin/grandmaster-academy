@@ -1,8 +1,9 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "125";
+const cacheName = prefix + "126";
 // Versioned public shell only. Include both main bundles and standalone puzzle styles.
 const files = [
+  "fair126.css?v=126", "fair126.js?v=126", "fair-engine126.mjs?v=126",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=116",
   "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=120",

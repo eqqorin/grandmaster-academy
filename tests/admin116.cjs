@@ -25,6 +25,33 @@ module.exports=function admin116(){
     return {items};
   }
 
+  const moves=("d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4 b7b6 c4d5 f6d5 "+
+    "h4e7 d8e7 c3d5 e6d5 a1c1 c8e6 d1a4 c7c5 a4a3 f8c8 f1b5 a7a6 d4c5 b6c5 e1g1 a8a7").split(" ");
+  let reviewed=false,scan=null;
+  function fair({op,payload}){
+    if(op==="dashboard"){
+      assert.ok(["all","pending","reviewed","unscanned"].includes(payload.filter));
+      const unscanned=!scan&&!reviewed;
+      const seat={reports:0,samples:9,mean:4020,spread:1300,regularGames:0,games:0};
+      const g={id,white:"WhiteRook",black:"BlackKnight",flags:["blackReport"],result:"1-0",reason:"Resignation",
+        stamp:"2026-12-22T06:00:00Z",plies:moves.length,seconds:300,inc:0,reviewed,pending:!reviewed,unscanned,
+        w:{...seat,scan:scan?.white},b:{...seat,scan:scan?.black,reports:1,reported:true}};
+      const games=payload.filter==="all"||g[payload.filter]?[g]:[];
+      return {total:1,pending:Number(!reviewed),unscanned:Number(unscanned),reviewed:Number(reviewed),count:games.length,
+        games,puzzleCount:1,puzzles:[{handle:"Sample",kind:"rush",attempts:4,days:3,mean:520,latest:"2026-12-21"}]};
+    }
+    assert.equal(payload.id,id);
+    if(op==="game")return {moves};
+    if(op==="scan"){
+      assert.equal(payload.depth,9);
+      for(const side of ["white","black"]){
+        assert.deepEqual(Object.keys(payload[side]).sort(),["checked","critical","criticalMatched","matched"]);
+        assert.ok(payload[side].checked<=6);
+      }
+      scan=payload;
+    }else{assert.equal(op,"review");reviewed=true;}
+    return {ok:true};
+  }
   async function check(page){
     const panel=page.locator("#adminPanel");
     const tab=name=>panel.locator("[data-tab116="+name+"]");
@@ -65,6 +92,30 @@ module.exports=function admin116(){
     ]);
     await stats.filter({hasText:"37"}).waitFor();
     await selected("overview");
+    await panel.locator("#openFair126").click();
+    const fairPanel=page.locator("#fair126[open]");
+    const card=fairPanel.locator(".game126:not(.puzzle126)");
+    const action=name=>fairPanel.getByRole("button",{name,exact:true});
+    await fairPanel.locator(".puzzle126 summary").click();
+    assert.match(await fairPanel.innerText(),/Ranked Rush/);
+    await card.locator("summary").click();
+    assert.match(await card.innerText(),/Reported in this game/);
+    await action("Replay game").click();
+    await fairPanel.locator(".fairBoard126 .sq").first().waitFor();
+    assert.equal(await fairPanel.locator(".fairBoard126 .sq").count(),64);
+    await action("Previous").click();
+    assert.match(await fairPanel.innerText(),/Ply 31 of 32/);
+    assert.ok(await fairPanel.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+    await action("Compare moves").click();
+    await fairPanel.getByText("1 game scanned.",{exact:true}).waitFor({timeout:30000});
+    assert.ok(scan);
+    await action("Mark reviewed").click();
+    await fairPanel.getByText("Marked reviewed. No penalty applied.",{exact:true}).waitFor();
+    await fairPanel.getByLabel("Filter rated games").selectOption("pending");
+    await fairPanel.locator(".empty126").waitFor();
+    await action("Close fair play").click();
+    await fairPanel.waitFor({state:"hidden"});
+    console.log("Fair play review, Stockfish scan, replay and filters passed",page.viewportSize().width);
     await panel.locator("#overview116 [data-open115=analytics]").click();
     await page.locator("#admin115 .metric115 strong").first().waitFor();
     await page.locator("#admin115 .close115").click();
@@ -145,5 +196,5 @@ module.exports=function admin116(){
     await panel.locator("#betaAdmin100 [data-op=accept]").waitFor();
     console.log("Admin navigation, overview, support drafts and tools passed",page.viewportSize().width);
   }
-  return {check,contact};
+  return {check,contact,fair};
 };

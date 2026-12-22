@@ -59,6 +59,10 @@ module.exports=async function match98(browser,baseURL,width){
       switch(endpoint){
         case "settings":return send({external:{}});
         case "user":return send(user);
+        case "academy_fair126":
+          assert.ok(mobile && board.isCheckmate());
+          assert.deepEqual(data,{op:"report",payload:{id}});
+          return send({ok:true});
         case "academy_membership":return send({verified:true,handle:me});
         case "academy_progress":return send(progress?[progress]:[]);
         case "save_academy_v81":
@@ -213,7 +217,18 @@ module.exports=async function match98(browser,baseURL,width){
     assert.deepEqual(sent,["e2e4","d1h5","f1c4","h5f7"]);
     assert.equal(queued,1);assert.ok(reads>=4);assert.ok(board.isCheckmate());
     phase="review";
-    await find("#mateResult .reviewAction").click();
+    if(mobile){
+      await find("#mateResult").getByRole("button",{name:"View board"}).click();
+      const report=find("#gameActions [data-fair126]");
+      page.once("dialog",d=>d.accept());
+      await report.click();
+      await report.filter({hasText:"Report sent"}).waitFor();
+      assert.ok(await report.isDisabled());
+      await find("#gameActions").getByRole("button",{name:"Review game",exact:true}).click();
+    }else{
+      assert.equal(await find("#gameActions [data-fair126]").count(),0);
+      await find("#mateResult .reviewAction").click();
+    }
     await visible("#gameReview #reviewWorkspace");
     assert.equal(await find("#trainingSide").inputValue(),"w");
     assert.match(await find("#reviewPGN").inputValue(),/Qxf7#/);

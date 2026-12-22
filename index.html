@@ -594,6 +594,7 @@
   <script type="module" src="beta-account100.js?v=123"></script>
   <link rel="stylesheet" href="community122.css?v=125" />
   <link rel="stylesheet" href="features123.css?v=124" />
+  <link rel="stylesheet" href="fair126.css?v=126" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -2176,6 +2177,7 @@
                   <div class="quick116">
                     <button type="button" data-open115="analytics"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></svg><span>Player analytics<small>Usage and retention</small></span></button>
                     <button type="button" data-youtube106><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m6 2 2-2m-8 8 3-4"/></svg><span>Daily Sprint<small>Publish daily challenges</small></span></button>
+                    <button type="button" id="openFair126"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6"/></svg><span>Fair play<small>Reports and game checks</small></span></button>
                     <button type="button" id="goBeta116"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v7l-6 9q-.6 2 2 2h12q2.6 0 2-2l-6-9V3M8 14h8"/></svg><span>Beta testing<small id="betaHint116">Review applications</small></span></button>
                   </div>
                   <div id="breakdown116"></div>
@@ -2265,6 +2267,7 @@
             <button id="pushData">Upload device progress</button
             ><button id="pullData">Restore cloud copy</button></div><button id="logout">Sign out</button
             ><details><summary>Privacy &amp; account management</summary>
+              <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Stockfish. Review flags alone never cause a penalty.</p>
               <p class="privacy115">The Academy saves sign-in streaks, reward choices and referral credit with your account. Your title style, equipped titles, avatar frame and featured achievements are visible to other members. Ranked three-minute Mixed Rush scores also count toward the Weekly Cup.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><button id="exportData">Download my data</button><button id="erase">Delete cloud account</button></details>
           </div>
         </div>
@@ -2284,6 +2287,7 @@
   <dialog id="push118" class="shell115" aria-labelledby="pushTitle118"></dialog>
   <dialog id="club117" class="shell115" aria-labelledby="clubTitle117"></dialog>
   <dialog id="growth115" class="shell115" aria-labelledby="growthHeading115"></dialog>
+  <dialog id="fair126" class="shell115" aria-labelledby="fairTitle126"></dialog>
   <dialog id="admin115" class="shell115" aria-labelledby="adminHeading115"></dialog>
   <dialog id="duel113" aria-labelledby="duelTitle113"><div id="duelBoard113" class="board"></div></dialog>
   <dialog id="pos113" aria-labelledby="posTitle113"><div id="posBoard113" class="board"></div></dialog>
@@ -2399,6 +2403,7 @@
   <script type="module" src="youtube106.js?v=125"></script>
   <script type="module" src="growth115.js?v=125"></script>
   <script type="module" src="admin116.js?v=116"></script>
+  <script type="module" src="fair126.js?v=126"></script>
   <script type="module" src="club117.js?v=125"></script>
   <script type="module" src="push118.js?v=123"></script>
   <script type="module" src="custom119.js?v=123"></script>
