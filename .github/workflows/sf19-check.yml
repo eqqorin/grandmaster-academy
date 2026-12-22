@@ -1,0 +1,98 @@
+name: Verify Stockfish 19 review assets
+on:
+  push:
+    branches: [codex/stockfish-19-review-132]
+    paths: [.github/workflows/sf19-check.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check upstream release digests and UCI compatibility
+        run: |
+          set -euo pipefail
+          mkdir -p assets/sf19
+          cd assets/sf19
+          cat > "$RUNNER_TEMP/fish.sha256" <<'END'
+          2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c  stockfish-19-lite-single.js
+          ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de  stockfish-19-lite-single.wasm
+          e0e7d840d43fdd3070ff90390573dc75f89ff36798ac94b9daf1e5a83343fd08  stockfish-19-single.js
+          991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740  stockfish-19-single.wasm
+          END
+          while read -r hash file; do
+            curl --proto '=https' --proto-redir '=https' --fail -sSL --retry 3 -o "$file" "https://github.com/nmrugg/stockfish.js/releases/download/v19.0.2/$file"
+          done < "$RUNNER_TEMP/fish.sha256"
+          sha256sum -c "$RUNNER_TEMP/fish.sha256"
+          for file in stockfish-19-*; do echo "$file $(git hash-object --no-filters "$file")"; done
+          node <<'JS'
+          const {spawn}=require('node:child_process'), assert=require('node:assert/strict');
+          const {createInterface}=require('node:readline');
+          async function test(engine) {
+            const p=spawn(process.execPath,[engine],{stdio:['pipe','pipe','inherit']});
+            const send=x=>p.stdin.write(x+'\n');
+            const it=createInterface({input:p.stdout})[Symbol.asyncIterator]();
+            const timeout=setTimeout(()=>p.kill(),65000);
+            async function wait(stop) {
+              const lines=[];
+              while(true){
+                const {done,value}=await it.next();
+                if(done) throw Error('Engine exited');
+                lines.push(value);
+                if(stop.test(value)) return lines;
+              }
+            }
+            try{
+              send('uci');
+              const id=(await wait(/^uciok/)).find(x=>/^id name/.test(x));
+              console.log(engine,id);
+              assert.match(id,/Stockfish.*19/i);
+              send('setoption name Skill Level value 20');
+              send('setoption name MultiPV value 1');
+              send('isready');await wait(/^readyok/);
+              send('position startpos moves e2e4 e7e5 f1c4 b8c6 d1h5 g8f6');
+              send('go depth 8');
+              const mate=await wait(/^bestmove/);
+              console.log(mate.slice(-2));
+              assert.match(mate.at(-1),/^bestmove (h5f7|c4f7)/);
+              send('setoption name MultiPV value 10');
+              send('position startpos');
+              send('go depth 8');
+              const pv=await wait(/^bestmove/);
+              assert.ok(pv.some(x=>/depth 8 .*multipv 10 .*score/.test(x)));
+              send('setoption name MultiPV value 1');
+              send('position startpos');
+              send('go depth 8 searchmoves a2a3');
+              assert.match((await wait(/^bestmove/)).at(-1),/^bestmove a2a3/);
+              console.log('PASS: checkmate, ten variations, forced move');
+            }finally{clearTimeout(timeout);p.kill();}
+          }
+          test('stockfish-19-lite-single.js').then(()=>test('stockfish-19-single.js')).catch(e=>{console.error(e);process.exitCode=1});
+          JS
+  stage:
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Stage verified unmodified files on the test branch only
+        run: |
+          set -euo pipefail
+          mkdir -p assets/sf19
+          cd assets/sf19
+          cat > "$RUNNER_TEMP/fish.sha256" <<'END'
+          2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c  stockfish-19-lite-single.js
+          ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de  stockfish-19-lite-single.wasm
+          e0e7d840d43fdd3070ff90390573dc75f89ff36798ac94b9daf1e5a83343fd08  stockfish-19-single.js
+          991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740  stockfish-19-single.wasm
+          END
+          while read -r hash file; do
+            curl --proto '=https' --proto-redir '=https' --fail -sSL --retry 3 -o "$file" "https://github.com/nmrugg/stockfish.js/releases/download/v19.0.2/$file"
+          done < "$RUNNER_TEMP/fish.sha256"
+          sha256sum -c "$RUNNER_TEMP/fish.sha256"
+          for file in stockfish-19-*; do echo "$file $(git hash-object --no-filters "$file")"; done
+          git add --force -- stockfish-19-lite-single.{js,wasm} stockfish-19-single.{js,wasm}
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Stage verified Stockfish.js v19.0.2 single-threaded release assets"
+          git push origin HEAD:refs/heads/codex/stockfish-19-review-132
