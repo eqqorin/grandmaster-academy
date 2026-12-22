@@ -30,7 +30,7 @@ async function check(browser,w){
       json={active,admin:false};
       if(action==='save'){
         const id=args.id||String(db.size+1);
-        json={id,revision:args.revision+1,doc:args.doc,title:args.doc.title,role:'owner',owner:'Tester',members:[],status:'private'};
+        json={id,revision:args.revision+1,doc:args.doc,title:args.doc.title,folder:args.doc.folder,role:'owner',owner:'Tester',members:[],status:'private'};
         db.set(id,json);
       }
       if(action==='share'){
@@ -52,12 +52,14 @@ async function check(browser,w){
     assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
   };
   try{
+    console.log('Starting viewport',w);
     await page.goto('https://academy.test/?go=study');
     const hub=page.locator('#hub140'),edit=page.locator('#edit140');
     await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
     if(w===768)await page.evaluate(()=>document.body.dataset.ui='light');
     await click(hub,'+ New study');
     await page.getByPlaceholder('Study name',{exact:true}).fill('Test Italian');
+    await page.getByPlaceholder('Folder (optional)').fill('Repertoire');
     await page.locator('#new140 textarea').fill('1. e4 e5 (1... c5) 2. Nf3 Nc6 *');
     await click(hub,'Create study');
     await edit.locator('[data-st-square="e2"]').waitFor();await fit('Editor');
@@ -76,6 +78,11 @@ async function check(browser,w){
     await modal.locator('.c14-arrow').waitFor();
     await click(modal,'Flip');
     await fit('Coach');
+    await click(modal,'King safety');
+    await modal.locator('.c14-focus').first().waitFor({timeout:45000});
+    await fit('Positional analysis');
+    await click(modal,'Next ›');
+    assert.equal(await modal.locator('.c14-focus').count(),0);
     await click(modal,'Save to Study');
     await edit.getByText(/Synced/).first().waitFor();
     assert.equal(db.get('1').doc.chapters.length,2);
@@ -99,20 +106,66 @@ async function check(browser,w){
     assert.equal(await edit.locator('[data-st-square]').count(),64);
     await click(edit,'End practice');
     await click(edit,'‹ Study');
+    const search=hub.getByLabel('Search championship games');
+    await search.fill('Fischer 1972');
+    await hub.getByText(/of 20 games/).waitFor();
+    await fit('Archive');
+    await hub.getByRole('button',{name:/Predict moves .*Fischer vs Spassky .*1972 .*Round 6$/}).click();
+    await click(edit,'Show answer');
+    await edit.locator('.st-board svg').first().waitFor();
+    await click(edit,'End practice');await click(edit,'‹ Study');
     await click(hub,'Repertoire');await click(hub.locator('.grid140'),'Explore');
     await edit.locator('.st-tree button').first().waitFor();
     await click(edit,'‹ Study');await click(hub,'Classic library');
     await page.locator('#studyShelf button').first().waitFor();
     await page.evaluate(()=>window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w'));
     await page.locator('#trainSummary').waitFor({timeout:60000});
+    const book=page.locator('#book141');
+    await book.getByText(/You departed.*f3/).waitFor();
+    await fit('Opening comparison');
+    await click(book,'Practice the position');
+    for(const sq of ['e2','e4'])await edit.locator('[data-st-square="'+sq+'"]').click();
+    await click(edit,'Finish');await click(edit,'‹ Study');
+    await page.evaluate(()=>page('gameReview'));
     await page.locator('#explain140').click();await modal.locator('.coach140').waitFor();
     await click(modal,'Close');
     await page.locator('#pin140').click();
     await edit.getByText(/Synced/).first().waitFor();
     assert.equal(db.get('2').doc.folder,'Saved positions');
     await click(edit,'‹ Study');await click(hub,'From my games');
+    await click(hub,'Start my puzzles');
+    for(let n=0;n<20;n++){
+      await click(edit,'Show answer');
+      if(await btn(edit,'Finish').isVisible()){await click(edit,'Finish');break}
+      await click(edit,'Next position');
+    }
+    assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('gm-drills66:'+window.academyLocalProfile)).cards.some(c=>c.solved&&c.lastHelp)));
+    await click(edit,'‹ Study');
     await click(hub,'Practice');
     await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
+    await page.evaluate(()=>page('coach'));
+    const report=page.locator('#report141');
+    await report.getByText(/1 reviewed game/).waitFor();
+    await report.getByLabel('Report period').selectOption('365');
+    await report.locator('summary').click();
+    assert.equal(await report.locator('.week141').count(),6);
+    await fit('Report');
+    await click(report,'Your next lesson');
+    const path=page.locator('#path141');
+    await path.getByLabel('Learning level').selectOption('Beginner');
+    await click(path,'First steps');
+    await page.locator('#studyBoard [data-square="e2"]').waitFor();
+    await page.evaluate(()=>page('paths'));
+    await path.getByLabel('Learning level').selectOption('Master');
+    await path.locator('summary').click();
+    assert.equal(await path.locator('button:disabled').count(),3);
+    await fit('Course');
+    await click(path,'Remove the guard');
+    for(const sq of ['b6','f6','e3','h6','h2','h3','g1','h2']){
+      await page.locator('#studyBoard [data-square="'+sq+'"]').click();
+    }
+    await page.locator('#continue').click();
+    await path.getByText(/Master · 1 of 12/).waitFor();
     await page.evaluate(()=>page('coach'));
     active=true;
     await click(page.locator('#ask140'),'Ask coach');
@@ -128,6 +181,7 @@ async function check(browser,w){
     assert.deepEqual(errors,[]);
     console.log('PASS width',w);
   }catch(e){
+    console.log('Study', (await page.locator('#study').innerText()).slice(0,400));
     console.log('Page excerpt', (await page.locator('body').innerText()).slice(-1100));
     console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));throw e;
   }finally{await context.close()}

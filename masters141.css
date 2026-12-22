@@ -1,0 +1,24 @@
+#hub140 .masters141{margin:22px 0 16px;min-width:0}
+#hub140 .masters141 h3{font-size:20px;margin:0 0 5px}
+#hub140 .masters141>p,#hub140 .master141 small{display:block;color:var(--ui-muted);font-size:14px;margin:0 0 10px}
+#hub140 .masters141 .masters-filters{margin:16px 0 8px}
+#hub140 .masters-filters input{flex:2 1 228px}
+#hub140 .masters-filters select{flex:1 1 143px;width:100%;text-overflow:ellipsis}
+#hub140 .masters-pager small{margin-right:auto}
+#hub140 .masters-list{margin:12px 0 16px}
+#hub140 .master141{
+ display:flex;gap:8px 18px;justify-content:space-between;align-items:center;flex-wrap:wrap;
+ border-top:1px solid var(--ui-line);padding:15px 0;overflow-wrap:anywhere
+}
+#hub140 .master141>div:first-child{flex:1 1 295px;min-width:0}
+#hub140 .master141 strong{display:block;font-size:16px;line-height:1.4}
+#hub140 .master141 small{margin:3px 0}
+#hub140 .master141 small.tag140{color:var(--ui-accent);font-size:12px;line-height:1.35;letter-spacing:.05em}
+#hub140 .master141 .row140{margin:0;gap:6px}
+#hub140 .master141 button{padding-inline:11px}
+#hub140 .masters141 a{color:var(--ui-accent)}
+@media(max-width:540px){
+ #hub140 .masters-filters input,#hub140 .masters-pager small{flex-basis:100%}
+ #hub140 .masters-filters select,#hub140 .masters-filters button{flex:1 1 44%}
+ #hub140 .master141 button,#hub140 .masters-pager button{font-size:13px;padding-inline:8px}
+}

@@ -316,3 +316,13 @@ export function initTraining() {
     if (!document.hidden) record("visit");
   });
 }
+
+// Reuse the player's revision-checked training backup, retaining only metrics.
+// Keep this module as the sole writer of gm-drills66 across all training modes.
+export function reportHistory141(next) {
+  if (next && JSON.stringify(next) !== JSON.stringify(data.history141)) {
+    data.history141 = next;
+    save();
+  }
+  return data.history141;
+}

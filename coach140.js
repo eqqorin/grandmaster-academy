@@ -1,5 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
 import { analyze, legalPosition } from "./engine140.js";
+import { strategyIntent, strategy, lineInsight } from "./strategy141.js";
 import { books } from "./books.js?v=65";
 
 // Local coaching combines a legal move tree, engine comparisons, and the
@@ -94,6 +95,8 @@ export function question(game,raw) {
     if(candidates.length)return {type:"choose",choices:candidates.map(m=>m.san)};
     return {type:"illegal"};
   }
+  const intent=strategyIntent(q);
+  if(intent?.square)return intent;
   if(explicit){
     const san=explicit[0].replace(/[+#]/g,"").replace(/0/g,"O");
     const norm=san.toLowerCase().replace(/(\d)\s*(?:to|-|x)?\s*([a-h])/,"$1$2").replace("=","");
@@ -109,6 +112,8 @@ export function question(game,raw) {
   }
   if(/\b(openings?|repertoire|style)\b/i.test(q)) return {type:"openings"};
   if(/\b(what next|what happens next|and then|continue|next move in the line)\b/i.test(q))return {type:"next"};
+  if(intent && !/\b(my games|practice|training|blunder\w*|my move|did I|mistake)\b/i.test(q) &&
+    (intent.focus==="safety" || !/\b(hanging|under attack|undefended|threatened)\b/i.test(q)))return intent;
   if(/\b(weak\w*|improv\w*|training|train|progress|patterns?|daily|games|elo|rating|stuck|practice|1000)\b/i.test(q))return {type:"personal"};
   if(/\b(capture|take|takes|recapture|sacrifice)\b/i.test(q) && !/why|best/i.test(q))return select(legal.filter(m=>m.captured));
   if(/\b(castle|castling)\b/i.test(q))return select(legal.filter(m=>m.san.startsWith("O-O")));
@@ -130,16 +135,6 @@ function attacks(g) {
   }
   return findings.length?findings.slice(0,3).join(" ")+" Check for pins before counting defenders.":"No "+side(g.turn())+" piece is under direct attack. Check for threats that take two moves.";
 }
-function plan(g){
-  if(g.inCheck())return "Answer the check first. Look for a king escape, a block or a capture.";
-  const pieces=g.board().flat().filter(Boolean);
-  if(pieces.filter(p=>!["p","k"].includes(p.type)).length<=4)return "In this endgame, compare king activity and pawn races. Count the moves to promotion and check the opposing king’s route.";
-  const back=g.turn()==="w"?"1":"8";
-  const idle=pieces.filter(p=>p.color===g.turn() && "nb".includes(p.type)&& p.square[1]===back);
-  if(idle.length)return "Check whether the "+names[idle[0].type]+" on "+idle[0].square+" can become active while your king stays safe. Resolve forcing threats first.";
-  return "Compare your pieces’ mobility. Look for a safe square that attacks a second target, then check whether a pawn break opens a file for your rooks.";
-}
-
 function effect(game,m){
   if(game.isCheckmate()){
     const king=game.board().flat().find(p=>p?.type==="k"&&p.color!==m.color);
@@ -266,8 +261,8 @@ export function mountCoach(host,options={}){
   const input=add(form,"input");input.type="text";input.maxLength=200;input.autocomplete="off";
   input.placeholder="Try a move or ask why…";input.setAttribute("aria-label","Ask your chess coach");
   const submit=add(form,"button","Ask","primary");submit.type="submit";
-  add(right,"small","Ask about this board or your reviews. Engine scores are estimates.").className="c14-caption";
-  let selected="",line=[],ply=0,lineFen=start,answer=null;
+  add(right,"small","Ask about squares, trades, the center or your reviews. Plans are suggestions. Scores are estimates.").className="c14-caption";
+  let selected="",line=[],ply=0,lineFen=start,answer=null,focus=null;
   function go(index){
     if(!safe())return;
     running?.abort();running=null;generation++;
@@ -298,6 +293,7 @@ export function mountCoach(host,options={}){
   function draw(){
     board.replaceChildren();
     const last=game.history({verbose:true}).at(-1);
+    const marks=!selected && focus?.fen===game.fen()?focus.marks:[];
     const moves=selected?game.moves({square:selected,verbose:true}):[];
     const color=game.turn();
     back.disabled=ply===0;next.disabled=ply===line.length;
@@ -322,9 +318,11 @@ export function mountCoach(host,options={}){
       }
       if(i%8===0)add(b,"span",s[1],"c14-rank");
       if(i>55)add(b,"span",s[0],"c14-file");
+      b.classList.toggle("c14-focus",marks.includes(s));
       b.classList.toggle("c14-target",targets.length>0);
       b.classList.toggle("c14-hl",s===selected||(!selected&&[last?.from,last?.to].includes(s)));
     }
+    if(marks.length)status.textContent+=" · Focus on "+marks.join(", ");
     if(!selected && ply<line.length){
       const forthcoming=new Chess(game.fen()).move(line[ply]);
       arrow(forthcoming);
@@ -375,6 +373,7 @@ export function mountCoach(host,options={}){
     running?.abort();stopSpeech();
     const id=++generation;
     const fen=game.fen(),color=game.turn();
+    if(focus){focus=null;draw();}
     const intent=override||question(game,q);
     const type=intent.type;
     status.textContent=side(color)+" to move";
@@ -384,7 +383,7 @@ export function mountCoach(host,options={}){
       return message(q,describe(nextFen,[nextMove]).reason+" The board now shows this move.");
     }
     if(type==="personal"||type==="openings")return message(q,personalPlan(memory(),type==="openings"));
-    if(type==="help")return message(q,"Ask for a plan, a threat check, your training focus, or a specific legal move such as Nf3. You can also tap two squares.");
+    if(type==="help")return message(q,"Try “Is d5 defended?”, “Should I trade?”, “Who controls the center?” or “What if I play Nf3?” You can also tap two squares.");
     if(type==="choose")return message(q,"Which move should we compare?",intent.choices);
     if(type==="illegal")return message(q,"I can’t match that to a legal move for "+side(color)+". Tap a piece to see its legal moves.");
     if(game.isGameOver())return message(q,game.isCheckmate()?"Checkmate. "+side(other(color))+" wins.":"The position is drawn.");
@@ -414,24 +413,28 @@ export function mountCoach(host,options={}){
       if(!check())return;
       const original=describe(fen,best.pv),alternative=describe(fen,trial.pv);
       const startBoard=new Chess(fen);
+      const idea=type==="plan"?strategy(startBoard,intent,best.pv):null;
+      if(idea)focus={fen,marks:idea.marks};
+      const bestNote=[original.reason,lineInsight(startBoard,best.pv)].filter(Boolean).join(" ");
+      const trialNote=trial!==best?[alternative.reason,lineInsight(startBoard,trial.pv)].filter(Boolean).join(" "):null;
       const text=[
-        type==="plan" && plan(startBoard),
+        idea?.text,
         type==="threats" && attacks(startBoard),
         candidate && verdict(best,trial),
-        trial!==best && "After your move, "+alternative.reason,
-        "Stockfish’s top line begins with "+original.san[0]+". "+original.reason
+        trialNote && "After your move, "+trialNote,
+        "Stockfish’s top line begins with "+original.san[0]+". "+bestNote
       ].filter(Boolean).join("\n\n");
       const parent=message(q,text);
       if(candidate)lastTry={fen,move:candidate};
-      if(trial!==best)displayLine(parent,fen,trial,"Your line",alternative.reason);
-      displayLine(parent,fen,best,"Top line",original.reason);
+      if(trial!==best)displayLine(parent,fen,trial,"Your line",trialNote);
+      displayLine(parent,fen,best,"Top line",[idea?.text,bestNote].filter(Boolean).join("\n\n"));
       add(parent,"small","Depth "+best.depth+" · Tap any move to explore it");
       // Keep the question's position in place until the player chooses a ply.
       lineFen=fen;line=trial===best?original.san:alternative.san;go(0);
       log.scrollTop=Math.max(0,log.scrollHeight-parent.offsetHeight-12);
     }catch{
       if(check()){
-        const facts=type==="threats"?attacks(new Chess(fen))+" ":type==="plan"?plan(new Chess(fen))+" ":"";
+        const facts=type==="threats"?attacks(new Chess(fen))+" ":type==="plan"?strategy(new Chess(fen),intent).text+" ":"";
         message(q,facts+"Stockfish could not verify a line. Reconnect and try again.");
         status.textContent="Analysis unavailable";
       }
@@ -442,7 +445,7 @@ export function mountCoach(host,options={}){
   if(played)button(prompts,"Explain "+played.san,()=>{
     lineFen=start;line=[];go(0);ask("Explain "+played.san,{type:"played"});
   });
-  for(const [label,prompt] of [["Threats","What is under attack?"],["Plan","What’s the plan?"],["My focus","What should I practice?"],["Openings","Which opening suits me?"]])
+  for(const [label,prompt] of [["Threats","What is under attack?"],["Plan","What’s the plan?"],["Pawn structure","Read my pawn structure"],["King safety","Check my king safety"],["Piece activity","How can I improve piece activity?"],["My focus","What should I practice?"],["Openings","Which opening suits me?"]])
     button(prompts,label,()=>ask(prompt));
   draw();
   message("",played?"You played "+played.san+". Compare it with another move or ask about the position.":"Choose a move on the board or ask for a plan. I can walk you through the replies, one move at a time.");

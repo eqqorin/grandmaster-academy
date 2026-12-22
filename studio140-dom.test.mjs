@@ -53,3 +53,80 @@ move('e2','e4','e7','e5');assert.deepEqual(pos.history,['e4','e5']);
 a.destroy();storage.clear();a=mount(true,doc,{promptOnly:true,practice:true});
 assert.ok(pos.practicing);assert.deepEqual(pos.history,['e4']);press('Show answer');press('Finish');assert.ok(!pos.practicing);
 console.log('Studio mock DOM tests passed');
+
+a.destroy();
+// On an existing study follow only saved SAN paths, including sidelines and
+// custom starting positions. A stale path leaves the current board intact.
+const linked={index:0,history:['e4','e5']};
+a=mount(true,doc,{initialPath:linked});
+assert.deepEqual(a.position().history,linked.history);
+assert.equal(a.follow(0,['e4','c5']),true);
+assert.deepEqual(pos.history,['e4','c5']);
+assert.equal(a.follow(2,['a1=N']),true);
+assert.equal(pos.index,2);
+const before=a.position();
+for(const [index,moves] of [[-1,[]],[3,[]],['0',[]],[0,null],[0,['e4','e6']],[0,['e2e4']],[0,['--']],[0,['e4',null]]]){
+  assert.equal(a.follow(index,moves),false);
+  assert.deepEqual(a.position(),before);
+}
+assert.equal(a.follow(1,[]),true);
+assert.equal(pos.index,1);
+a.destroy();
+assert.equal(a.follow(0,[]),false);
+a=mount(true,doc,{initialPath:{index:4,history:['c4']}});
+assert.equal(pos.index,0);assert.deepEqual(pos.history,[]);
+a.destroy();
+
+const {chapter}=await import('./studio-tree140.js');
+const one=chapter('Find both moves',undefined,['e4','c5','Nf3']);
+one.root.question='First?';
+one.root.kids[0].kids[0].question='After c5?';
+const two=chapter('Finish',undefined,['d4']);
+two.root.question='Last?';
+const set={title:'Guided puzzle',chapters:[one,two]};
+const answers=[];
+const onAnswer=event=>{
+  assert.equal(pos.fen,event.fen);
+  assert.equal(pos.index,event.chapterIndex);
+  answers.push(event);
+  return 'Progress recorded.';
+};
+const previous=JSON.stringify([...storage]);
+a=mount(true,set,{quizOnly:true,onAnswer,initialPath:{index:1,history:[]}});
+assert.equal(pos.index,0);assert.ok(pos.practicing);
+assert.equal(a.follow(1,[]),false);
+assert.ok(host.all.some(n=>n.textContent==='Practice · 1 of 3'));
+const firstFen=pos.fen;
+move('d2','d4');
+assert.equal(answers.length,0);
+move('e2','e4');
+assert.deepEqual(answers,[{chapterIndex:0,success:false,fen:firstFen,san:'e4'}]);
+assert.match(host.querySelector('.st-message').textContent,/Progress recorded/);
+const advance=find(n=>n.textContent==='Next position').onclick;
+advance();advance(); // stale clicks must not skip a question
+assert.deepEqual(pos.history,['e4','c5']);
+const secondFen=pos.fen;
+press('Show answer');
+assert.deepEqual(answers[1],{chapterIndex:0,success:false,fen:secondFen,san:'Nf3'});
+press('Next position');
+assert.equal(pos.index,1);
+move('d2','d4');
+assert.deepEqual(answers[2],{chapterIndex:1,success:true,fen:firstFen,san:'d4'});
+press('Finish');
+assert.ok(!pos.practicing);
+assert.equal(JSON.stringify([...storage]),previous);
+assert.ok(!host.all.some(n=>n.textContent==='Repertoire practice'));
+press('Practice');press('Show answer');press('End practice');
+assert.equal(answers.length,3);
+a.destroy();
+// Ending early, inspecting answers and later replaying must not complete
+// the original credited run.
+a=mount(true,set,{practice:true,quizOnly:true,onAnswer});
+move('e2','e4');press('End practice');
+assert.equal(a.follow(0,['e4','c5','Nf3']),true);
+a.practice();
+assert.deepEqual(pos.history,[]);
+move('e2','e4');press('Next position');move('g1','f3');
+assert.equal(answers.length,4);
+a.destroy();
+console.log('Studio follow, linked positions and guided quizzes passed');

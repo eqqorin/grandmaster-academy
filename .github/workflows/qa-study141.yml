@@ -1,0 +1,24 @@
+name: Study, coach and course QA
+on:
+  push:
+    branches: [qa-study-v141]
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chrome, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export ENGINE="${{ matrix.engine }}"
+          if [ "$ENGINE" = webkit ]; then "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps webkit; fi
+          node tests/workspace140.cjs
