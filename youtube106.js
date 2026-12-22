@@ -68,6 +68,7 @@ async function request(op="list",data={},focus=0,practiceDay=""){
     const now=performance.now(), latency=(now-started)/2;
     for(const c of state.cards)if(c.state==="playing")c.until=now+c.remaining-latency;
     const card=state.cards.find(c=>c.slot===focus);
+    if(op==="start"&&card?.state==="playing")window.dispatchEvent(new Event("sprintStarted125"));
     if(op==="move"&&card?.state==="solved")window.dispatchEvent(new Event("sprintSolved125"));
     if(op==="move"&&card?.state==="solved"&&card.ms===next.bestMs&&
        (!previousBest||card.ms<previousBest)){
@@ -156,6 +157,7 @@ function open(slot=0,day="",mode=""){
   clear();
   shufflePicks();
   modal.showModal();
+  window.dispatchEvent(new Event("sprintMenu125"));
   note("Loading today’s challenges…");
   if(mode==="ready"||mode==="playing")request("start",{slot,day},slot);
   else request("list",{},slot,["missed","expired"].includes(mode)?day:"");
@@ -408,6 +410,7 @@ function practice(c){
   // Finished attempts already contain the solution for playback. Use a
   // fresh, local position. A solve can count as training but never submits a ranked move.
   if(!canPractice(c))return;
+  window.dispatchEvent(new Event("sprintStarted125"));
   clear();
   const ticket=version;
   const game=new Chess(c.fen),black=game.turn()==="b",bar=action();

@@ -858,8 +858,8 @@ try {
     ctsel = "";
     if (cti === ctline.length) {
       ctdone = true;
+      if (el("ctmode").value !== "learn") window.dispatchEvent(new Event("openingFinished125"));
       if (el("ctmode").value === "exam") {
-        window.dispatchEvent(new Event("openingFinished125"));
         let k = ctkey(ct),
           r = ctrecords[k] || { level: 0 };
         let level = ctwrong || cthints ? 0 : Math.min(7, r.level + 1);

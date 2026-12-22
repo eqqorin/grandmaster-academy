@@ -37,8 +37,10 @@ test("practice keeps its own position, replies, skips, advances and stops on pai
   const timers=new Map();
   let nextTimer=1,ready=false,requests=0;
   const fixture=rows.slice(0,3);
+  const events=[],browser=Object.assign(new EventTarget(),{academyPiece:()=>new Node()});
+  browser.addEventListener("puzzleSolved125",e=>events.push([e.type,e.detail]));
   Object.assign(globalThis,{
-    window:{academyPiece:()=>new Node()},
+    window:browser,
     document:{createElement:()=>new Node()},
     fetch:async url=>{
       assert.equal(url,"./assets/problems.json");
@@ -65,9 +67,11 @@ test("practice keeps its own position, replies, skips, advances and stops on pai
   assert.equal(board.children[0].dataset.square,"h1");
   play("d5d6");
   assert.match(status.textContent,/Try another/);
+  assert.equal(events.length,0);
   assert.equal(timers.size,0);
   play("d5g2");
   assert.match(status.textContent,/Solved/);
+  assert.deepEqual(events,[["puzzleSolved125",undefined]]);
   assert.equal(root.find("queueAnalyze99").hidden,false);
   advance();
   const second=board.dataset.puzzle;
@@ -91,6 +95,7 @@ test("practice keeps its own position, replies, skips, advances and stops on pai
   assert.equal(timers.size,0);
   lateReply();
   root.find("queueSkip99").onclick();
+  assert.equal(events.length,2,"Only the two completed puzzles should send a solve");
   assert.equal(status.textContent,before);
   assert.equal(requests,1);
 

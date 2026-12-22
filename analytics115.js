@@ -1,11 +1,10 @@
-import { initSignals125 } from "./signals125.js?v=125";
+import { initSignals125, usage125, preference, browserOptOut, enabled } from "./signals125.js?v=125";
 import { startHealth123, mountHealth123 } from "./health123.js?v=123";
 const health=(op,payload)=>rpc("academy_health123",{op,payload});
 let syncHealth;
 import { rpc } from "./gallery.js?v=123";
 import { signedIn } from "./account.js?v=123";
 
-const preference = "gm-analytics115-off";
 const features = new Map([
   ["online","Play online"],["match","Online games"],["practice","Practice arena"],
   ["puzzles","Puzzle boards"],["daily","Your Daily Three"],["rush","Puzzle Rush"],
@@ -14,13 +13,13 @@ const features = new Map([
   ["chat","Chat sends"],["weekly","Weekly events"],["referrals","Referrals"],["rewards","Rewards"]
 ]);
 const screens = new Map([
-  ["online","online"],["circle","friends"],["watch","watch"],["gameReview","review"],
+  ["online","online"],["circle","friends"],["watch","watch"],["gameReview","review"],["second97","review"],
   ...["lab","tactics","dailyThree","rush","double97"].map(id=>[id,"puzzlelist"]),
-  ...["library","train","road","study","coach","paths","endings"].map(id=>[id,"training"]),
+  ...["library","train","road","study","coach","paths","endings","catalog","catalogtrain","course"].map(id=>[id,"training"]),
   ["arena","playmenu"]
 ]);
 const boards = new Map([
-  ["aboard","practice"],["board67","daily"],["rushBoard","rush"],["tboard","puzzles"],
+  ["readerBoard","lessons"],["aboard","practice"],["board67","daily"],["rushBoard","rush"],["tboard","puzzles"],
   ["ctboard","openings"],["board","openings"],["duelBoard113","puzzles"],
   ["queueBoard99","puzzles"],["phBoard99","puzzles"],["raceBoard99","puzzles"]
 ]);
@@ -28,8 +27,7 @@ const growth = new Set(["weekly","referrals","rewards"]);
 const request = (op,payload) => rpc("academy_retention125",{op,payload});
 const sessionCodes = new Map([["puzzlelist","Puzzle selection"],["training","Learning menu"],
   ["playmenu","Practice menu"],["completed","Completed"]]);
-let sessionOpen, lastSent=0;
-let initialized = false, ready = false, day, sent = new Set();
+let initialized = false, ready = false, track;
 function add(parent,tag,cls,text) {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
@@ -37,33 +35,6 @@ function add(parent,tag,cls,text) {
   if (tag === "button") el.type = "button";
   parent.append(el);
   return el;
-}
-function browserOptOut() {
-  return navigator.globalPrivacyControl === true || ["1","yes"].includes(navigator.doNotTrack)
-    || window.doNotTrack === "1";
-}
-function enabled() {
-  if (browserOptOut()) return false;
-  try { return localStorage.getItem(preference) !== "1"; } catch { return false; }
-}
-function track(code) {
-  if (!ready || document.hidden || !signedIn() || !enabled() ||
-      (code !== "active" && !features.has(code) && !sessionCodes.has(code))) return;
-  if (sessionOpen===false && sessionCodes.has(code)) return;
-  // The server supplies dates, group membership and session boundaries.
-  const now=Date.now(), stamp=new Date(now).toISOString().slice(0,10);
-  if (stamp!==day) { day=stamp; sent=new Set(); }
-  if (sent.has(code) && !(sessionOpen && now-lastSent>=60000)) return;
-  const pending=sent;
-  pending.add(code);
-  lastSent=now;
-  request("track",{feature:code}).then(data=>{
-    if (pending===sent && sessionOpen!==false) sessionOpen=data?.open===true;
-  }).catch(()=>{pending.delete(code);});
-}
-function input125() {
-  // No timer or idle beacons. Only an actual interaction can extend a visit.
-  if (Date.now()-lastSent>=60000) track("active");
 }
 function privacy() {
   const parent = document.getElementById("exportData")?.closest("details");
@@ -104,9 +75,9 @@ function privacy() {
 export function initAnalytics115() {
   if (initialized) return;
   initialized = true;
+  track=usage125(request, code=>ready && signedIn() &&
+    (code==="active" || features.has(code) || sessionCodes.has(code)));
   initSignals125(track);
-  document.addEventListener("pointerdown",input125,{passive:true});
-  document.addEventListener("keydown",input125);
   syncHealth=startHealth123(()=>signedIn()&&enabled(),health);
   privacy();
   window.addEventListener("academyReady",() => {
@@ -118,11 +89,10 @@ export function initAnalytics115() {
       const page = document.getElementById(id);
       if (page && !page.hidden && !page.classList.contains("hidden")) track(code);
     }
+    if (document.getElementById("yt106")?.open) track("puzzlelist");
     if (window.inMatch) track("match");
   },{once:true});
-  window.addEventListener("identityChanged",() => { ready = false; sent = new Set(); sessionOpen=undefined; lastSent=0; });
-  document.addEventListener("visibilitychange",() => track("active"));
-  window.addEventListener("online",() => track("active"));
+  window.addEventListener("identityChanged",() => { ready = false; });
   window.addEventListener("growth115",e => { if (growth.has(e.detail)) track(e.detail); });
   window.addEventListener("visit",e => track(screens.get(e.detail) || "active"));
   window.addEventListener("liveStart",() => track("match"));
@@ -211,14 +181,16 @@ function render(panel,data,group,days) {
       add(breakdown,"p","","Last category at the furthest step reached before leaving.");
       for (const f of data.exits) {
         const line=add(breakdown,"div","exit125");
-        add(line,"span","",features.get(f.code)||sessionCodes.get(f.code)||"Other");
+        const label=add(line,"span");
+        add(label,"span","",features.get(f.code)||sessionCodes.get(f.code)||"Other");
+        add(label,"small","",f.stage===1?" · Browsed":" · Started");
         add(line,"strong","",num(f.players));
       }
     }
   } else {
     add(left,"p","usageHint125","First visits are recorded for new profiles from "+date(data.sessionFrom)+".");
   }
-  add(left,"p","usageHint125","A session ends after 30 minutes without recorded activity.");
+  add(left,"p","usageHint125","Sessions end after 30 minutes of inactivity. Tracking begins after profile setup.");
   const right=add(grid,"div","usageCard115");
   add(right,"h3","","On return visits");
   add(right,"p","","Distinct returning players who used each feature on a later UTC day.");
@@ -245,8 +217,8 @@ function render(panel,data,group,days) {
   const notes=add(panel,"details","usageDefinitions115");
   add(notes,"summary","","How these numbers work");
   add(notes,"p","","The date range selects profile creation dates for retention and first sessions, and activity dates for feature use. Today is still in progress. A return requires a recorded visit on an earlier UTC day within the 90-day history.");
-  add(notes,"p","","Organic means no beta application on file. Paid beta includes all accepted testers, whether paid yet or not. Other applicants are separate. Current enrollment applies to the entire period. This is not a traffic source report.");
-  add(notes,"p","","First sessions start with activity recorded within 30 minutes of profile creation on signup day. Each ended session counts once at its furthest step. Finishing includes solving a puzzle, completing an exercise or finishing a game. Leaving a session does not mean the player quit permanently.");
+  add(notes,"p","","Organic means no beta application on file. Paid beta includes all accepted testers, whether paid yet or not. Other applicants are separate. Current enrollment applies to the entire period.");
+  add(notes,"p","","First sessions start with activity recorded within 30 minutes of profile creation on signup day. Each ended session counts once at its furthest step. Finishing includes solving a puzzle, completing an exercise or finishing a game. Players may return later.");
   add(notes,"p","","Board interactions, lessons and games count as starts. Other features count screen visits or chat send attempts. Guests and admins are excluded. Privacy settings, offline use and older apps can leave gaps.");
 }
 

@@ -352,6 +352,9 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(await section.locator("#betaCount,.betaSpots,.betaCount100,progress,[role=progressbar]").count(),0);
     assert.doesNotMatch(await section.innerText(),/spots? left|\d+\s*(?:\/|of)\s*\d+|\d+\s+spots?\b/i);
   };
+  const usageResponse=feature=>page.waitForResponse(res=>
+    res.url().endsWith("/rpc/academy_retention125") && res.request().method()==="POST" &&
+    res.request().postDataJSON()?.payload?.feature===feature && res.ok());
   const betaResponse=(op,status)=>page.waitForResponse(res=>
     res.url().endsWith("/rpc/academy_beta100") && res.request().method()==="POST" &&
     res.request().postDataJSON().op===op && res.status()===status
@@ -419,11 +422,15 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await visible("#playtest104 [data-op=puzzles]");
     assert.match(await el("#playtest104").innerText(),/4 of 5/);
     assert.equal(await el("#feedback104").isVisible(),false);
+    const opened=usageResponse("puzzlelist");
     await el("#playtest104 [data-op=puzzles]").click();
+    await opened;
     await page.waitForURL(baseURL+"puzzle/?playtest=1");
     await el("#playtestProgress").filter({hasText:"4 of 5"}).waitFor();
+    const played=usageResponse("puzzles"),solved=usageResponse("completed");
     await el("#board [data-square=e8]").click();
     await el("#board [data-square=e1]").click();
+    await Promise.all([played,solved]);
     await el("#playtestProgress").filter({hasText:"5 of 5"}).waitFor();
     assert.deepEqual(challengeActions,["open","move"]);
     // Block all overlapping startup refreshes until the retry UI is visible.
@@ -1040,7 +1047,9 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await go("puzzle/");
     const square=s=>el('#board [data-square="'+s+'"]');
     await visible("#board [data-square=e8]");
+    const puzzleActivity=usageResponse("puzzles");
     await square("e8").click();await square("e7").click();
+    await puzzleActivity;
     await el("#feedback").filter({hasText:/Try another move/}).waitFor();
     assert.equal(await el("[data-previous97]").isVisible(),false);
     await square("e8").click();await square("e1").click();

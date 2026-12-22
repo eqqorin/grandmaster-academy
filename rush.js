@@ -351,6 +351,7 @@ async function server(action, uci = null) {
     closePromotion();
     from = null;
     game = new Chess(data.fen);
+    if (action === "start" || action === "resume") window.dispatchEvent(new Event("rushStarted125"));
     for (const move of data.history || []) game.move(move);
     row = [null, data.fen];
     run = data;
@@ -411,6 +412,7 @@ start.onclick = async () => {
     score = misses = 0;
     used = new Set();
     active = true;
+    window.dispatchEvent(new Event("rushStarted125"));
     deadline = mode === "survival" ? 0 : Date.now() + Number(mode) * 60000;
     timer = setInterval(tick, 150);
     next();

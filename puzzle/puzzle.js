@@ -2,6 +2,7 @@ import {guestDaily,loadPractice,savePractice} from "./guest90.js?v=93";
 import "../previous97.js?v=125";
 import {analyzePuzzle97} from "../puzzle-analysis97.js?v=97";
 import {Chess} from "../assets/chess.mjs";
+import {usage125} from "../signals125.js?v=125";
 import {project,publishable} from "../config.js?v=warm1";
 
 const el=id=>document.getElementById(id);
@@ -13,6 +14,19 @@ const game=new Chess();
 let side,color,from="",last=null,done=false,busy=false;
 let current,practice,assignment;
 const local=window.academyLocalProfile==="guest";
+// member.js verifies membership before this separate page loads. Keep analytics
+// independent of challenge scoring, rewards and paid test eligibility.
+const track=usage125(async (op,payload)=>{
+  const session=JSON.parse(sessionStorage.getItem("gm-auth-tab-v1")||"null");
+  if(!session?.access_token || session.user?.id!==window.academyLocalProfile) return;
+  const result=await fetch(project+"/rest/v1/rpc/academy_retention125",{
+    method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),
+    headers:{apikey:publishable,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},
+    body:JSON.stringify({op,payload})
+  });
+  if(!result.ok)throw Error("Usage unavailable");
+  return result.json();
+},()=>!local);
 document.body.dataset.coords=window.academyBoardTheme.read().coords==="off"?"off":"on";
 if(playtest){
   el("rating82").insertAdjacentHTML("beforebegin",`
@@ -243,6 +257,7 @@ async function action(kind,uci){
 }
 function play(m){
   if(done||busy)return;
+  track("puzzles");
   // Show the player's legal move while the server checks it. Only its response scores.
   if(!practice){
     from="";
@@ -253,6 +268,7 @@ function play(m){
   }
   action("move",m.lan).then(solved=>{
     if(!solved || !done || busy || window.inMatch)return;
+    track("completed");
     window.previousPuzzle97?.({fen:current.fen,moves:current.path,title:document.querySelector("h1").textContent},"daily");
     // A challenge link identifies one specific position. Keep its result visible.
     if(!requested&&(!playtest||current.playtestCount<5))return action("next");
@@ -315,3 +331,4 @@ async function start(){
   await action("open");
 }
 start();
+track("puzzlelist");
