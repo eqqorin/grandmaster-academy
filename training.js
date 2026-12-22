@@ -203,7 +203,7 @@ function update() {
 }
 export async function shareCard(title, detail, url, output) {
   try {
-    const { showResult117 } = await import("./result117.js?v=117");
+    const { showResult117 } = await import("./result117.js?v=123");
     return await showResult117(title, detail, url);
   } catch {
     if (output) output.textContent = "Couldn’t make the image. Reconnect and try again.";

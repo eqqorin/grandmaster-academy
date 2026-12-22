@@ -101,3 +101,4 @@ update academy_shorts.runs set ms=20000,failed=false where slot=2 and failed;
 select public.test_identity(1);
 do $$ begin assert public.youtube106('list')#>>'{leaders,0,handle}'='Player1'; end $$;
 rollback;
+\ir perks117.sql

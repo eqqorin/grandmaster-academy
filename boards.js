@@ -1,8 +1,8 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 import { saveImport } from "./match-history97.js?v=97";
-import { request } from "./online.js?v=122";
-import { nextDrills, record, complete, initTraining } from "./training.js?v=94";
+import { request } from "./online.js?v=123";
+import { nextDrills, record, complete, initTraining } from "./training.js?v=123";
 const el = (id) => document.getElementById(id);
 const info = el("insight66"),
   bridge = el("bridge66"),

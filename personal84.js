@@ -1,7 +1,7 @@
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
-import {guide84,startPlan84} from "./academy.js?v=122";
+import {guide84,startPlan84} from "./academy.js?v=123";
 import {puzzles} from "./library-data.js?v=76";
-import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=94";
+import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=123";
 
 const goals=["All-around play","Tactics","King safety","Endgames","Openings"];
 const prefs={layout:"auto",goal:"0",eco:false,assist:false,blind:false,depth:"8",pv:"1"};
@@ -279,7 +279,7 @@ window.addEventListener("visit",({detail})=>{
   leave();
   if(detail==="coach")workout();
   if(detail==="rush" && !el("rushStart").onclick){
-    import("./rush.js?v=122").then(()=>{
+    import("./rush.js?v=123").then(()=>{
       el("rushStart").disabled=false;
     }).catch(()=>{el("rushStatus").textContent="Puzzle Rush unavailable. Reconnect and reopen this page.";});
   }

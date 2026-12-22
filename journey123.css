@@ -1,0 +1,81 @@
+body #dashboard62 #journey123[hidden],body #dashboard62 #journey123 [hidden],
+body #dashboard62 #welcome84 .intro123[hidden]{display:none!important}
+body #dashboard62 #journey123{
+  min-width:0;margin:14px 0;padding:6px 12px;
+  background:linear-gradient(105deg,color-mix(in srgb,var(--ui-accent) 7%,transparent),transparent 65%),var(--ui-panel);
+  border:1px solid var(--ui-line);border-radius:14px;container:journey123/inline-size
+}
+#journey123 .journeyHead123,#journey123 .missionFoot123{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0
+}
+#journey123 .journeyHead123{flex-wrap:wrap}
+body #dashboard62 #journey123 button,body #dashboard62 #welcome84 .intro123,
+body #check123 .content115 button{
+  min-height:43px;min-width:0;box-sizing:border-box;padding:8px 12px;margin:0;cursor:pointer;
+  border:1px solid var(--ui-line)!important;border-radius:10px;box-shadow:none!important;
+  color:var(--ui-text)!important;background:color-mix(in srgb,var(--ui-text) 5%,var(--ui-panel))!important;
+  font:700 14px/1.3 var(--sans94,system-ui);white-space:normal;touch-action:manipulation
+}
+body #dashboard62 #journey123 :is(.missionsToggle123,.path123,.missionFoot123 button){
+  padding:6px 4px;border-color:transparent!important;background:none!important;color:var(--ui-accent)!important
+}
+body #dashboard62 #journey123 .missionsToggle123{
+  flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 12px
+}
+#journey123 .missionsToggle123 strong{color:var(--ui-text);font:700 19px/1.15 var(--title94,Georgia)}
+#journey123 .missionsToggle123::before{
+  content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)
+}
+#journey123 .missionsToggle123[aria-expanded=true]::before{transform:rotate(45deg) translateY(-2px)}
+body #dashboard62 #welcome84 .intro123{justify-self:start;color:var(--ui-accent)!important}
+#journey123 .missionRows123{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#journey123 .task123{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;
+  border:1px solid var(--ui-line);border-radius:11px;padding:10px 12px;font-size:14px
+}
+#journey123 .task123 small{display:block;color:var(--ui-muted);margin-top:4px;font-size:13px}
+#journey123 .task123 progress{width:100%;height:6px;grid-column:1/-1;margin:0;accent-color:var(--ui-accent)}
+#journey123 .missionFoot123{font-size:13px;color:var(--ui-muted)}
+#journey123 .missionFoot123 button{flex:none}
+body #check123.shell115{width:min(710px,calc(100vw - 22px))}
+#check123 .titleLine115{margin:0}
+#check123 .checkGrid123{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+#check123 .diagram123{
+  direction:ltr;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;
+  width:100%;border-radius:8px;overflow:hidden;container-type:inline-size
+}
+#check123 .diagram123 span{position:relative;min-width:0;min-height:0;background:var(--light)}
+#check123 .diagram123 .night123{background:var(--dark)}
+#check123 .diagram123 svg{position:absolute;inset:6%;width:88%;height:88%}
+#check123 .diagram123 span::before,#check123 .diagram123 span::after{
+  position:absolute;z-index:1;color:#1e1811;text-shadow:0 0 2px #fff,0 0 3px #fff;
+  font:750 clamp(9px,3.4cqw,12px)/1 system-ui
+}
+#check123 .diagram123 [data-rank]::before{content:attr(data-rank);top:2px;left:2px}
+#check123 .diagram123 [data-file]::after{content:attr(data-file);bottom:2px;right:2px}
+#check123 .checkChoices123,#check123 .answers123 {display:grid;min-width:0;gap:10px}
+#check123 .checkChoices123 small{font-size:14px;color:var(--ui-accent);font-weight:700}
+body #check123 h3{margin:0;font:700 21px/1.25 var(--title94,Georgia);color:var(--ui-text)}
+#check123 p{margin:0;color:var(--ui-muted)}
+#check123 p:empty{display:none}
+body #dashboard62 #journey123 .gold123,body #check123 .content115 .gold123{
+  background:var(--ui-action)!important;color:var(--ui-ink)!important;border-color:transparent!important
+}
+body #check123 .content115 .right123{opacity:1;color:var(--ui-accent)!important;border-color:var(--ui-accent)!important}
+body #check123 .content115 .wrong123{opacity:1;border-color:#ce625c!important}
+#journey123 button:focus-visible,#check123 button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:1px}
+@container journey123 (max-width:740px){
+  #journey123 .missionRows123{grid-template-columns:minmax(0,1fr)}
+}
+@container journey123 (max-width:360px){
+  #journey123 .missionsToggle123 strong{font-size:16px}
+  body #dashboard62 #journey123 .missionsToggle123{gap:6px}
+  body #dashboard62 #journey123 .journeyHead123 button{font-size:13px}
+}
+@media(max-width:590px){
+  #check123 .checkGrid123{grid-template-columns:minmax(0,1fr);gap:13px}
+  #check123 .diagram123{width:min(100%,max(194px,35dvh));justify-self:center}
+  #check123 .answers123{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  body #check123 .content115 .answers123 button{padding:6px 3px;font-size:13px}
+  body #check123 h3{font-size:18px}
+}

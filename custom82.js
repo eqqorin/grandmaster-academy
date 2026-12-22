@@ -1,3 +1,4 @@
+import {styleTitle123} from "./titles123.js?v=123";
 import {rpc} from "./gallery.js?v=122";
 const el=id=>document.getElementById(id);
 const fonts=[["classic","Classic",0],["book","Book",0],["mono","Notation",1],["rounded","Rounded",10],["display","Royal",30]];
@@ -44,6 +45,10 @@ async function playtestTitle(handle, targets){
         target.after(award);
       }
       award.textContent=title;
+      // The profile style and playtest title are independent requests.
+      if(target.classList.contains("titleLook123")){
+        styleTitle123(award,{font:Number(target.dataset.titleFont123),color:Number(target.dataset.titleColor123)});
+      }
     }
   }catch{ /* Profile rendering works independently of the playtest. */ }
 }

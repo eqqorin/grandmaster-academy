@@ -1,0 +1,38 @@
+/* Keep the existing review pick and retry controls together. */
+body #practice94 .picks123:not([hidden]){
+  display:flex;flex-wrap:wrap;gap:6px;width:100%;margin:0
+}
+body #practice94 .picks123[hidden]{display:none!important}
+body #practice94 .picks123 button,body #practice94 .answer123 button,
+body main [data-previous97]+button.puzzleCard123{
+  box-sizing:border-box;min-width:0;min-height:44px;margin:0;padding:9px 12px;
+  border:1px solid var(--ui-line)!important;border-radius:10px;
+  color:var(--ui-text)!important;background:var(--control78,var(--ui-panel))!important;
+  box-shadow:none!important;line-height:1.3;font-size:14px;font-weight:700;white-space:normal;
+  font-variant-numeric:tabular-nums;cursor:pointer
+}
+body #practice94 .picks123 button{flex:1 1 auto}
+body #practice94 .picks123 button[aria-pressed=true]{
+  color:var(--ui-accent)!important;background:color-mix(in srgb,var(--ui-accent) 12%,var(--ui-panel))!important;
+  border-color:var(--ui-accent)!important
+}
+body #practice94 .answer123{
+  width:100%;box-sizing:border-box;margin:0;padding:0;
+  background:none!important;border:0!important;border-bottom:1px solid var(--ui-line)!important
+}
+body #practice94 .answer123 summary{
+  color:var(--ui-accent);padding:10px 0;box-sizing:border-box;min-height:44px;font-size:15px;cursor:pointer
+}
+body #practice94 .answer123 p,body #practice94:has(.answer123) #cue94{
+  margin:0;line-height:1.5;font-size:15px;overflow-wrap:anywhere
+}
+body #practice94 .answer123 strong{display:block;font-size:17px;word-spacing:.32em;margin:12px 0}
+body #practice94 .answer123 button{margin-bottom:12px;width:100%}
+body main [data-previous97]+button.puzzleCard123{
+  display:block;width:100%;margin-top:7px;color:var(--ui-accent)!important
+}
+body main [data-previous97][hidden]+button.puzzleCard123,
+body main #puzzleModes97[hidden]~.layout button.puzzleCard123{display:none!important}
+body #practice94 .answer123 :focus-visible,
+body #practice94 .picks123 button:focus-visible,
+body main button.puzzleCard123:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}

@@ -22,6 +22,10 @@ const groups={
     "weekly115.css", "analytics115.css", "beta115.css", "admin116.css",
     "club117.css", "push118.css", "custom119.css", "custom-setup119.css",
     "puzzle-coordinates121.css", "custom-board119.css", "play117.css", "training117.css"
+  ],
+  "features123.css": [
+    "competition123.css", "journey123.css", "highlights123.css",
+    "showcase123.css", "titles123.css", "health123.css"
   ]
 };
 export function sheets(){

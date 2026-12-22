@@ -20,7 +20,7 @@ const day = (offset = 0) => {
 };
 const weekStart=()=>day((new Date().getDay()+6)%7);
 const state = { wins: {}, tries: {}, days: {}, rating: 1000 };
-let flow, reviewing = false, loadingPack, waitingTurn, labTurn = 0;
+let flow, reviewing = false, loadingPack, waitingTurn, labTurn = 0, puzzleLoadFailed=false;
 const queueKey = "gm84:" + window.academyLocalProfile + ":lab97";
 const saveQueue = () => {
   try { localStorage.setItem(queueKey, JSON.stringify(flow.snapshot)); }
@@ -195,6 +195,44 @@ function fold(parent,label,open=false) {
   parent.append(group);
   return group;
 }
+// Home and Progress share the same local-day counters, claim keys and XP.
+export function dailyQuests123(){
+  const today=day(), wins=state.days[today]||0;
+  const lessons=courses.filter((_,i)=>state.wins["unit"+i]===today).length;
+  const trio=dailyTrial();
+  const pending=trio.filter(row=>!state.questClaims?.[today+":daily:"+row[0]]);
+  function mission(id,label,count,target,reward,start){
+    const key=today+":"+id;
+    const unavailable=id==="trio"&&trio.length!==3
+      ? puzzleLoadFailed||flow?"Puzzles unavailable. Reconnect and reload.":"Loading puzzles…"
+      : "";
+    return {id,label,count:Math.min(count,target),target,reward,day:today,unavailable,
+      claimed:!!state.questClaims?.[key],start:()=>{
+        if(day()===today&&!window.inMatch)start();
+      },
+      claim:()=>{
+        if(day()!==today||count<target||state.questClaims?.[key])return false;
+        state.questClaims ||= {};
+        state.questClaims[key]=true;
+        state.bonus=(state.bonus||0)+reward;
+        persist();unlock();
+        window.dispatchEvent(new Event("refreshScore115"));
+        return true;
+      }};
+  }
+  const practice=()=>window.openPuzzleLab97();
+  return [
+    mission("practice","Master new exercises",wins,3,20,practice),
+    mission("course","Complete a new course exercise",lessons,1,20,()=>nextLesson().open()),
+    mission("challenge","Master five new exercises",wins,5,30,practice),
+    mission("trio","Daily trio",trio.length-pending.length,3,15,()=>{
+      if(trio.length!==3)return;
+      const rows=pending.length?pending:trio;
+      battle={title:"Daily trio",daily:true,date:today,rows};
+      exam=rows.slice();chapter=-1;item=exam[0];restart();page("lab");
+    })
+  ];
+}
 function progress() {
   let streak = 0;
   const start = state.days[day()] ? 0 : 1;
@@ -334,29 +372,24 @@ function progress() {
   }
   const quests=node("article","");quests.className="panel";
   quests.append(node("h3","Daily Quests"),node("p","New objectives reset at local midnight. Rewards are local training XP."));
-  const today=day(), winsToday=state.days[today] || 0;
   state.questClaims ||= {};
-  const coursesToday = Object.entries(state.wins).filter(([id,d])=>d===today && /^unit\d+$/.test(id)).length;
-  for(const [id,label,count,target,reward] of [["practice","Master new exercises",winsToday,3,20],["course","Complete a new course exercise",coursesToday,1,20],["challenge","Master five new exercises",winsToday,5,30]]){
-    const key=today+":"+id, claimed=!!state.questClaims[key];
-    const b=node("button",claimed?"Claimed": "Claim "+reward+" XP",()=>{if(state.questClaims[key]||count<target)return;state.questClaims[key]=true;state.bonus=(state.bonus||0)+reward;persist();unlock();progress();});
-    b.disabled=claimed||count<target;quests.append(node("p",label+" · "+Math.min(count,target)+"/"+target),b);
+  for(const task of dailyQuests123()){
+    const {id,count,target,label,reward,claimed}=task;
+    if(id==="trio"){
+      const start=node("button",count<3?"Play the daily trio · "+count+"/3":"Replay the daily trio",()=>{
+        if(task.day!==day())return progress();
+        task.start();
+      });
+      start.disabled=!!task.unavailable;
+      quests.append(node("p","Daily trio · Solve three rotating positions without hints. Previously mastered positions count."),start);
+      if(task.unavailable)quests.append(node("small",task.unavailable));
+    }else quests.append(node("p",label+" · "+count+"/"+target));
+    const claim=node("button",claimed?(id==="trio"?"Daily trio claimed":"Claimed"):"Claim "+reward+" XP",()=>{
+      task.claim();progress();
+    });
+    claim.disabled=claimed||count<target;
+    quests.append(claim);
   }
-  const trio=dailyTrial();
-  const left=trio.filter(row=>!state.questClaims[today+":daily:"+row[0]]);
-  const startDaily=node("button",left.length?"Play the daily trio · "+(3-left.length)+"/3":"Replay the daily trio",()=>{
-    if(day()!==today)return progress();
-    const rows=left.length?left:trio;
-    battle={title:"Daily trio",daily:true,date:today,rows};
-    exam=rows.slice();chapter=-1;item=exam[0];restart();page("lab");
-  });
-  startDaily.disabled=trio.length!==3;
-  const dailyBonus=node("button",state.questClaims[today+":trio"]?"Daily trio claimed":"Claim 15 XP",()=>{
-    if(day()!==today||left.length||trio.length!==3||state.questClaims[today+":trio"])return;
-    state.questClaims[today+":trio"]=true;state.bonus=(state.bonus||0)+15;persist();unlock();progress();
-  });
-  dailyBonus.disabled=!!state.questClaims[today+":trio"]||!!left.length||trio.length!==3;
-  quests.append(node("p","Daily trio · Solve three rotating positions without hints. Previously mastered positions count."),startDaily,dailyBonus);
   const dates=Array.from({length:(new Date().getDay()+6)%7+1},(_,i)=>day(i));
   const weekly=dates.reduce((sum,date)=>sum+(state.days[date]||0),0);
   quests.append(node("h3","Weekly quests"),node("p","Resets Monday · "+weekStart()));
@@ -1007,16 +1040,18 @@ puzzles()
     let snapshot;
     try { snapshot = JSON.parse(localStorage.getItem(queueKey)); } catch {}
     flow = new PuzzleFlow(pool, state, snapshot);
+    window.dispatchEvent(new Event("trainingReady123"));
     if (!item && (inLab || !el("lab").classList.contains("hidden"))) next();
     void catalog();
     if (!el("paths").classList.contains("hidden")) syllabus();
     if (!el("progress").classList.contains("hidden")) progress();
   })
-  .catch(
-    () =>
-      (el("outcome").textContent =
-        "Puzzle file unavailable. Courses remain accessible."),
-  );
+  .catch(()=>{
+    puzzleLoadFailed=true;
+    el("outcome").textContent="Puzzle file unavailable. Courses remain accessible.";
+    window.dispatchEvent(new Event("trainingUnavailable123"));
+    if(!el("progress").classList.contains("hidden"))progress();
+  });
 
 // Home opens exactly the position pictured, without starting a timed event.
 export function nextLesson() {

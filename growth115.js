@@ -1,9 +1,11 @@
+import { renderShowcase123 } from "./showcase123.js?v=123";
+import { styleTitle123 } from "./titles123.js?v=123";
 import { rpc } from "./gallery.js?v=122";
 import { signedIn } from "./account.js?v=122";
 import { initReferral115, mountReferral115 } from "./referral115.js?v=122";
-import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=122";
-import { mountWeekly115 } from "./weekly115.js?v=122";
-import { mountRewards115 } from "./rewards115.js?v=122";
+import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=123";
+import { mountWeekly115 } from "./weekly115.js?v=123";
+import { mountRewards115 } from "./rewards115.js?v=123";
 import { mountBeta115 } from "./beta115.js?v=122";
 
 const el=id=>document.getElementById(id);
@@ -28,11 +30,14 @@ function add(parent,tag,cls,text){
 }
 function titleIn(area,data){
   if(!area)return;
+  const group=area.tagName==="H2"?area.parentElement:area;
+  for(const badge of group.querySelectorAll(":scope > .early86,:scope > .title82"))styleTitle123(badge,data?.style);
   let badge=area.querySelector(".wear115");
   const title=titles[data?.title];
   if(!title){badge?.remove();return;}
   badge??=add(area,"span","wear115");
   badge.textContent=title;
+  styleTitle123(badge,data.style);
 }
 function apply(data){
   current=data;
@@ -54,6 +59,7 @@ window.addEventListener("look115",async({detail:{handle,area,face}})=>{
     const look=handle===current?.handle?current:await rpc("academy_rewards115",{op:"show",payload:{handle}});
     if(owner!==session()||!area.isConnected||look?.handle!==handle)return;
     titleIn(area,look);
+    renderShowcase123(area,look);
     if(!look.frame)return;
     if(!face && area.tagName==="H2"){
       face=add(area,"span","initial115",handle[0].toUpperCase());
@@ -88,7 +94,7 @@ async function rewards(root){
   add(root,"button","","Try again").onclick=()=>rewards(root);
 }
 const renderers={rewards,weekly:mountWeekly115,referrals:mountReferral115,beta:mountBeta115,analytics:mountAnalytics115};
-function open(tab){
+function open(tab,studio=false){
   const manager=Object.hasOwn(adminTabs,tab);
   if(!ready||!signedIn()||window.inMatch||!Object.hasOwn(renderers,tab)||(manager&&el("adminPanel").hidden))return;
   const dlg=manager?admin:player;
@@ -116,7 +122,14 @@ function open(tab){
   const root=add(dlg,"div","content115");
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
-  Promise.resolve().then(()=>renderers[tab](root)).catch(()=>{
+  Promise.resolve().then(()=>renderers[tab](root)).then(()=>{
+    const editor=studio&&root.querySelector("#titleStudio123");
+    if(editor&&editor.isConnected&&dlg.open){
+      editor.open=true;
+      editor.querySelector("summary").focus({preventScroll:true});
+      editor.scrollIntoView({block:"start"});
+    }
+  }).catch(()=>{
     if(!root.isConnected)return;
     root.textContent="Couldn’t load this page. ";
     add(root,"button","","Retry").onclick=()=>open(tab);
@@ -147,6 +160,7 @@ window.addEventListener("betaReview115",()=>{
 el("adminPanel").querySelector("summary").after(el("adminButtons115"));
 new MutationObserver(()=>{if(el("adminPanel").hidden&&admin.open)admin.close();})
   .observe(el("adminPanel"),{attributes:true,attributeFilter:["hidden"]});
+el("styleProfile123").onclick=()=>open("rewards",true);
 for(const b of document.querySelectorAll("[data-open115]"))b.onclick=()=>open(b.dataset.open115);
 function entries(active){
   el("ways115").hidden=!active;

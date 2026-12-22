@@ -44,7 +44,7 @@ async function draw(title,detail){
   words("gmacademy.app",1242,60,gold,'"Academy Display", Georgia, serif');
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Image encoding failed")),"image/png"));
 }
-export async function showResult117(title,detail,url){
+export async function showResult117(title,detail,url,render=draw){
   if(document.getElementById("art117"))return;
   const dlg=add(document.body,"dialog","art117");
   dlg.setAttribute("aria-labelledby","artTitle117");
@@ -67,7 +67,7 @@ export async function showResult117(title,detail,url){
   for(const name of exitEvents)window.addEventListener(name,dismiss);
   try{
     dlg.showModal();
-    const blob=await draw(title,detail);
+    const blob=await render(title,detail);
     if(!dlg.open)return;
     status.textContent="";
     path=URL.createObjectURL(blob);
@@ -86,7 +86,9 @@ export async function showResult117(title,detail,url){
     const save=add(bar,"a","saveArt117","Save PNG");
     save.href=path;save.download="Grandmaster-Academy.png";
     const file=new File([blob],save.download,{type:"image/png"});
-    if(navigator.share&&navigator.canShare?.({files:[file]})){
+    let canShare=false;
+    try{canShare=navigator.share&&navigator.canShare?.({files:[file]});}catch{}
+    if(canShare){
       add(bar,"button","","Share image").onclick=async()=>{
         try{await navigator.share({files:[file],title,text:title+" · "+detail+" · "+url});}
         catch(e){if(e.name!=="AbortError")status.textContent="Save the PNG to share it from your device.";}

@@ -208,7 +208,7 @@ async function progress() {
     async function run(rows,exam,button) {
       button.disabled=true;
       try {
-        const {startPlan84}=await import("./academy.js?v=122");
+        const {startPlan84}=await import("./academy.js?v=123");
         if(ticket!==serial||window.inMatch||!rows.length)return;
         const solved=new Set();
         startPlan84(rows,id=>{

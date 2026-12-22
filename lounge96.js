@@ -1,7 +1,7 @@
-import { profile113, avatar113, spectate113 } from "./player113.js?v=122";
+import { profile113, avatar113, spectate113 } from "./player113.js?v=123";
 import { pickPosition113, positionCard113 } from "./positions113.js?v=113";
 import { reactions113, notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
-import { messages112 } from "./messages112.js?v=122";
+import { messages112 } from "./messages112.js?v=123";
 import { pickShare112, shareCard112 } from "./share112.js?v=122";
 import { challenge112 } from "./challenge112.js?v=122";
 

@@ -199,4 +199,5 @@ begin
   perform public.as115(6);
   assert public.academy_rewards115('show','{"handle":"Rook7"}')='{"handle":"Rook7","title":"","frame":"diamond117"}'::jsonb;
 end $$;
+\ir health123.sql
 rollback;

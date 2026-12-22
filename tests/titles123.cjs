@@ -1,0 +1,31 @@
+// Run inside member98's intercepted local Rewards tab with First Light equipped.
+const assert=require("node:assert/strict");
+module.exports=async function titles(page){
+  const u=new URL(page.url());
+  assert.ok(u.protocol==="http:"&&["localhost","127.0.0.1","[::1]"].includes(u.hostname));
+  const studio=page.locator("#titleStudio123"),preview=studio.locator("#titlePreview123");
+  await studio.locator("summary").click();
+  assert.equal(await preview.textContent(),"First Light");
+  const swatches=studio.locator("[data-color123]"),fonts=studio.locator("[data-font123]");
+  assert.equal(await swatches.count(),48);
+  assert.equal(await fonts.count(),6);
+  assert.equal(await swatches.evaluateAll(list=>new Set(list.map(b=>getComputedStyle(b,"::before").backgroundColor)).size),48);
+  assert.equal(await studio.getByRole("radio",{checked:true}).count(),2);
+  await fonts.first().press("End");
+  await swatches.first().press("End");
+  assert.equal(await preview.getAttribute("data-title-font123"),"5");
+  assert.equal(await preview.getAttribute("data-title-color123"),"47");
+  await swatches.last().press("ArrowRight");
+  assert.equal(await preview.getAttribute("data-title-color123"),"0");
+  await swatches.nth(24).click();
+  assert.equal(await preview.getAttribute("data-title-color123"),"24");
+  assert.ok(await studio.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"Title editor must fit dialog");
+  await studio.locator("#saveTitle123").click();
+  await studio.locator('[role="status"]').filter({hasText:"Style saved."}).waitFor();
+  assert.ok(await studio.locator("#saveTitle123").isDisabled());
+  await studio.locator("summary").click();
+  const compact=studio.locator(".summaryTitle123");
+  assert.equal(await compact.getAttribute("data-title-font123"),"5");
+  assert.equal(await compact.getAttribute("data-title-color123"),"24");
+  console.log("Title editor, color selection and keyboard navigation passed",page.viewportSize().width);
+};

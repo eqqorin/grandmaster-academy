@@ -470,7 +470,7 @@ try {
         review: last ? () => window.academyReview(g.pgn(), user) : null,
       });
       const dialog=el("mateResult");
-      if (newResult && dialog?.open && el("amode").value!=="free" && dialog.dataset.outcome==="win") {
+      if (newResult && dialog?.open && el("amode").value!=="free" && dialog.dataset.outcome==="win" && !dialog.querySelector("[data-win123]")) {
         const opponent = boss() ? bosses[boss()][0] : el("amode").selectedOptions[0].textContent;
         const button=document.createElement("button"), status=document.createElement("small");
         status.setAttribute("role","status");
@@ -479,7 +479,7 @@ try {
         button.className="resultLink";
         button.onclick=async()=>{
           try {
-            const {shareCard}=await import("./training.js?v=94");
+            const {shareCard}=await import("./training.js?v=123");
             if (dialog.open) await shareCard("Victory",outcome.reason+" · vs "+opponent,new URL("./?go=arena",location.href).href,status);
           } catch { status.textContent="Could not open sharing."; }
         };

@@ -1,3 +1,5 @@
+import { mountShowcase123 } from "./showcase123.js?v=123";
+import { mountTitles123, styleTitle123 } from "./titles123.js?v=123";
 import { rpc } from "./gallery.js?v=122";
 
 const groups = {login:"Sign-in", play:"Play", weekly:"Weekly", referral:"Invites"};
@@ -47,7 +49,8 @@ function training(parent,data) {
   const info=add(identity,"div","name115");
   add(info,"strong","",data.handle);
   const current=kind=>data.items.find(i=>i.kind===kind && i.id===data[kind])?.name;
-  add(info,"div","",current("title")||"No title equipped");
+  const title=add(info,"div","",current("title")||"No title equipped");
+  if(current("title"))styleTitle123(title,data.style);
   const frame=current("frame");
   add(info,"div","",frame?frame+" frame":"No frame equipped");
 
@@ -148,10 +151,38 @@ export function mountRewards115(root,data) {
   const notice=add(panel,"div","notice117");
   notice.setAttribute("role","status");
   const overview=add(panel,"div","overview115");
+  const titles=mountTitles123(panel,data,style=>saveProfile("style",style));
+  const showcase=mountShowcase123(panel,data,choices=>saveProfile("showcase",choices));
+  function controls(){
+    titles(data,busy);
+    showcase(data,busy);
+  }
+  async function saveProfile(op,payload){
+    if(busy||window.academyLocalProfile!==owner)return false;
+    busy=true;
+    controls();
+    const locked=panel.querySelectorAll(".equip115,.chest117 button:enabled");
+    for(const b of locked)b.disabled=true;
+    try{
+      const result=await rpc("academy_rewards115",{op,payload});
+      if(window.academyLocalProfile!==owner||result?.handle!==data.handle||!Array.isArray(result.items))return false;
+      if(op==="style"&&(result.style?.color!==payload.color||result.style?.font!==payload.font))return false;
+      if(op==="showcase"&&result.pins?.map(p=>p.id).join()!==payload.ids.join())return false;
+      data=result;
+      window.dispatchEvent(new CustomEvent("rewardsChanged115",{detail:data}));
+      return true;
+    }catch{return false;}
+    finally{
+      busy=false;
+      for(const b of locked)b.disabled=false;
+      if(panel.isConnected){refresh();render();}
+    }
+  }
   const head=add(panel,"div","between115");
   add(head,"h3","","Achievements");
   const summary=add(head,"span");
   function refresh(){
+    controls();
     overview.replaceChildren();
     chest117(chest,data,busy,claim,showCollection);
     training(add(overview,"div","training115"),data);
@@ -178,6 +209,7 @@ export function mountRewards115(root,data) {
   async function claim(){
     if(busy||data.chest?.opened)return;
     busy=true;
+    controls();
     notice.textContent="";
     const button=chest.querySelector("button");
     button.disabled=true;
@@ -217,6 +249,7 @@ export function mountRewards115(root,data) {
   async function equip(item,button) {
     if(busy)return;
     busy=true;
+    controls();
     const opener=chest.querySelector("button");
     if(opener)opener.disabled=true;
     const {kind}=item, id=data[kind]===item.id?"":item.id;
@@ -238,6 +271,7 @@ export function mountRewards115(root,data) {
       status.textContent="Couldn’t save your selection. Please try again.";
     }finally{
       busy=false;
+      controls();
       const current=chest.querySelector("button");
       if(current)current.disabled=false;
       list.removeAttribute("aria-busy");
@@ -256,7 +290,8 @@ export function mountRewards115(root,data) {
       else add(card,"span","titleIcon115").append(icon("crown"));
       const info=add(card,"div","awardInfo115");
       const type=add(info,"div","kind115",item.group==="prestige"?"Prestige frame":frame?"Avatar frame":"Title");
-      add(info,"strong","",item.name);
+      const name=add(info,"strong","",item.name);
+      if(!frame&&item.unlocked)styleTitle123(name,data.style);
       if(item.unlocked){
         card.classList.toggle("active115",active);
         if(active)type.append(" · Equipped");

@@ -1,7 +1,7 @@
 import { Chess } from "./assets/chess.mjs";
 import { el, add, get, save, today } from "./state84.js?v=84";
 import { openings, puzzles } from "./library-data.js?v=76";
-import { drills, openDrill } from "./training.js?v=94";
+import { drills, openDrill } from "./training.js?v=123";
 
 const start = new Chess().fen();
 const kinds = ["capture","mate","check","blunder"];
@@ -282,7 +282,7 @@ function render(){
   const workout=button(actions,card?"Train 2 puzzles + your position":"Train 3 positions",async control=>{
     control.disabled=true;
     try{
-      const [bank,{startPlan84}]=await Promise.all([puzzles(),import("./academy.js?v=122")]);
+      const [bank,{startPlan84}]=await Promise.all([puzzles(),import("./academy.js?v=123")]);
       if(window.inMatch||generation!==ticket)return;
       let wins;
       try{wins=JSON.parse(localStorage.getItem("gm-study"))?.wins;}catch{}

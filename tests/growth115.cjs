@@ -15,6 +15,14 @@ module.exports=function growth115(handle,isAdmin){
     academy_rewards115({op,payload}){
       if(op==="show")return {handle:payload.handle,title:"",frame:""};
       if(op==="checkin")checkins++;
+      else if(op==="style"){
+        assert.deepEqual(payload,{color:24,font:5});
+        rewards.style=payload;
+      }else if(op==="showcase"){
+        assert.ok(payload.ids.length<=3);
+        rewards.pins=payload.ids.map(id=>rewards.items.find(x=>x.id===id&&x.unlocked));
+        assert.ok(rewards.pins.every(Boolean));
+      }
       else{
         assert.equal(op,"equip");
         const {kind,id}=payload;
@@ -54,6 +62,19 @@ module.exports=function growth115(handle,isAdmin){
       return {state:"open",accepted:9,capacity:10,openedAt:"2026-12-15T12:00:00Z",
         counts:{registered:12,applied:10,pending:1,enrolled:9,completed:3,feedback:3,review:1,
           ready:0,sending:0,paid:2,paidCents:1000},items,matched:items.length,size:25,page:1};
+    },
+    academy_health123({op,payload}){
+      if(op==="batch"){
+        for(const row of payload.rows)assert.deepEqual(Object.keys(row).sort(),["area","count","metric","ms","peak"]);
+        return true;
+      }
+      assert.ok(isAdmin);
+      assert.equal(op,"report");
+      return {at:new Date().toISOString(),rows:[
+        {area:"play",metric:"rpc",count:20,recent:2,peak:1234,avg:130},
+        {area:"play",metric:"slow",count:1,recent:1,peak:1234,avg:1234},
+        {area:"learn",metric:"error",count:2,recent:0,peak:0,avg:0}
+      ]};
     },
     academy_analytics115({op,payload}){
       if(op==="track"){
@@ -95,6 +116,19 @@ module.exports=function growth115(handle,isAdmin){
     assert.equal(await action("Equip Steadfast").count(),0);
     await action("Equip First Light").click();
     await action("Remove First Light").waitFor();
+    await require("./titles123.cjs")(page);
+    for(const id of ["myTitle86","title82","lobbyTitle86"]){
+      assert.equal(await page.locator("#"+id).getAttribute("data-title-color123"),"24");
+    }
+    const showcase=dialog.locator(".showcase123");
+    await showcase.locator("summary").click();
+    assert.equal(await showcase.locator("[data-pin=steadfast]").count(),0);
+    for(const pin of ["scout","arrival","dusk"])await showcase.locator("[data-pin="+pin+"]").click();
+    await action("Save showcase").click();
+    await showcase.getByText("Showcase saved.").waitFor();
+    assert.deepEqual(await showcase.locator(".pins123 b").allTextContents(),["Talent Scout","First Light","Dusk"]);
+    await fits(dialog);
+    await showcase.locator("summary").click();
     await action("Play").click();
     await action("Equip Dusk").click();
     await action("Remove Dusk").waitFor();
@@ -125,6 +159,8 @@ module.exports=function growth115(handle,isAdmin){
     const before=checkins;
     await dialog.locator("[data-tab=rewards]").click();
     await action("Remove First Light").waitFor();
+    assert.equal(await dialog.locator(".showcase123 .pins123 b").count(),3);
+    assert.equal(await dialog.locator(".summaryTitle123").getAttribute("data-title-color123"),"24");
     assert.ok(checkins>before,"Returning to Rewards should refresh the signed-in player");
     await xp(page);
     await action("Close player rewards").click();
@@ -154,6 +190,11 @@ module.exports=function growth115(handle,isAdmin){
     const active=dialog.locator(".metric115 strong").first();
     await active.waitFor();
     assert.equal(await active.textContent(),"16");
+    await dialog.locator(".health123 summary").click();
+    await dialog.locator(".health123 .signals123").waitFor();
+    assert.deepEqual(await dialog.locator(".healthGrid123 strong").allTextContents(),["2","1","130 ms","1234 ms"]);
+    await fits(dialog);
+    await dialog.locator(".health123 summary").click();
     await dialog.getByLabel("Date range").selectOption("7");
     await active.filter({hasText:"8"}).waitFor();
     assert.match(await dialog.locator(".usageRetention115").innerText(),/50%/);

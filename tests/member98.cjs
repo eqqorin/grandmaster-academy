@@ -654,6 +654,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       return;
     }
     await el("#user78").filter({hasText:handle}).waitFor({state:"visible"});
+    await require("./journey123.cjs")(page,firstVisit);
     if(firstVisit)await el("#skip84").click();
     await visible("#recent78 .history80");
     assert.equal(await el("#recent78 .history80").count(),2);

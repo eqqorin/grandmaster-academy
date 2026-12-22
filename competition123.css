@@ -1,0 +1,41 @@
+#lobby #smart123:not([hidden]),#lobby .rankBar123 {
+  display:flex;align-items:center;justify-content:space-between;gap:8px 12px;
+  min-width:0;line-height:1.35;flex-wrap:wrap;
+}
+#lobby #smart123 {margin:0 0 12px;padding:10px 12px;background:var(--control78);border-radius:10px}
+#lobby #smart123.open123 {
+  background:color-mix(in srgb,var(--ui-accent) 7%,var(--ui-panel));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ui-accent) 35%,var(--ui-line));
+}
+#lobby #smart123>div {flex:1 1 155px;min-width:0;overflow-wrap:anywhere}
+#lobby #smart123 strong {display:block;font-size:14px;color:var(--ui-accent);margin-bottom:2px}
+#lobby #smart123 small,#lobby .rankBar123 small {
+  display:block;font-size:13px;line-height:1.4;color:var(--ui-muted);font-weight:500;
+}
+#online #lobby #smart123 button,#online #lobby .rankBar123 button {
+  min-height:44px;padding:8px 12px;margin:0;font-size:14px;color:var(--ui-accent);
+}
+#online #lobby #smart123 button {border:1px solid var(--ui-line);flex:0 0 auto}
+#lobby #global123 {line-height:1.2;overflow-wrap:anywhere}
+#online #lobby #period {
+  appearance:none;font-family:inherit;font-size:16px;min-height:44px;
+  padding:0 30px 0 10px;line-height:1.4;
+}
+#lobby .head79:has(#global123) {position:relative}
+#lobby .head79:has(#global123)::after {
+  content:"";position:absolute;pointer-events:none;right:12px;top:50%;width:7px;height:7px;
+  border:solid var(--ui-muted);border-width:0 2px 2px 0;transform:translateY(-75%) rotate(45deg);
+}
+#lobby .rankBar123 {margin:4px 0 6px}
+#lobby .rankBar123 small {flex:1 1 110px}
+#online #lobby .rankBar123 button {background:none;box-shadow:none;border:0;padding-inline:6px}
+#online #lobby .rankBar123 button:hover {text-decoration:underline}
+#lobby .rankBar123 + #leaders {margin-top:0}
+#lobby #leaders li.mine79 {background:color-mix(in srgb,var(--ui-accent) 8%,transparent)}
+@media(max-width:420px){
+  #online #lobby #smart123 button {padding-inline:9px}
+  #online #lobby #period {max-width:46%}
+}
+@media(max-width:365px){
+  #online #lobby #smart123 button {flex-grow:1}
+}

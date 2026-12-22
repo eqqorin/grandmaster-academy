@@ -1,8 +1,8 @@
-import { mountTraining117 } from "./training117.js?v=122";
+import { mountTraining117 } from "./training117.js?v=123";
 import { signedIn } from "./account.js?v=122";
 import { rpc } from "./gallery.js?v=122";
 import { challenge112 } from "./challenge112.js?v=122";
-import { playCup117 } from "./weekly115.js?v=122";
+import { playCup117 } from "./weekly115.js?v=123";
 
 const byId=id=>document.getElementById(id);
 const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");
@@ -87,7 +87,7 @@ function daily(root,data){
   action(session,"Founder’s Challenge",()=>open("session"));
 }
 async function share117(headline,caption,go,output){
-  const {shareCard}=await import("./training.js?v=94");
+  const {shareCard}=await import("./training.js?v=123");
   return shareCard(headline,caption,new URL("./?go="+go,location.href).href,output);
 }
 

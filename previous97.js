@@ -32,6 +32,11 @@ window.previousPuzzle97 = function ({fen, moves, title}, group = "regular") {
     slot.replaceChildren(status, button);
     slot.hidden = false;
   }
+  // Only completed public training puzzles. Daily Three can contain a
+  // private game position, so never send its board to the card renderer.
+  if(group==="regular")window.dispatchEvent(new CustomEvent("solved123",{
+    detail:{fen,plies:puzzle.moves.length}
+  }));
 };
 window.addEventListener("identityChanged", () => {
   for (const slot of document.querySelectorAll("[data-previous97]")) {

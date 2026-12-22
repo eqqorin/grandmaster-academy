@@ -1,3 +1,6 @@
+import { startHealth123, mountHealth123 } from "./health123.js?v=123";
+const health=(op,payload)=>rpc("academy_health123",{op,payload});
+let syncHealth;
 import { rpc } from "./gallery.js?v=122";
 import { signedIn } from "./account.js?v=122";
 
@@ -64,7 +67,7 @@ function privacy() {
     check.disabled = browserOptOut();
     note.textContent = check.disabled
       ? "Your browser has turned off usage analytics."
-      : "We count feature use once per profile per UTC day for up to 90 days. No moves or chat text are collected for analytics.";
+      : "We count feature use once per profile per UTC day for up to 90 days. We also group error counts and performance timings by minute for seven days. No moves, messages or error text are collected.";
   }
   sync();
   window.addEventListener("storage",sync);
@@ -73,6 +76,7 @@ function privacy() {
       if (check.checked) localStorage.removeItem(preference);
       else localStorage.setItem(preference,"1");
       sync();
+      syncHealth();
       if (check.checked) track("active");
     } catch {
       check.checked = enabled();
@@ -84,6 +88,7 @@ function privacy() {
 export function initAnalytics115() {
   if (initialized) return;
   initialized = true;
+  syncHealth=startHealth123(()=>signedIn()&&enabled(),health);
   privacy();
   window.addEventListener("academyReady",() => {
     ready = true;
@@ -197,6 +202,7 @@ export function mountAnalytics115(root) {
   const panel = document.createElement("div");
   panel.className = "analytics115";
   root.replaceChildren(panel);
+  mountHealth123(panel,health,add);
   const controls = add(panel,"div","usageControls115");
   const label = add(controls,"label","","Date range");
   const select = add(add(label,"span","rangeSelect115"),"select");

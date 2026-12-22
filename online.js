@@ -1,7 +1,7 @@
 import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=122";
 import { liveInput } from "./live-input.js?v=117";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
-import {shareCard} from "./training.js?v=94";
+import {shareCard} from "./training.js?v=123";
 import {setupContact} from "./contact.js?v=122";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=94";

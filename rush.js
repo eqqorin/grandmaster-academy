@@ -44,7 +44,7 @@ function shareScore117(kind){
   const heading=score+" solved";
   const label=kind+" · "+(mode==="survival"?"Survival":mode+"-minute Rush")+" · "+misses+" mistakes";
   share.onclick=async()=>{
-    const {shareCard}=await import("./training.js?v=94");
+    const {shareCard}=await import("./training.js?v=123");
     shareCard(heading,label,new URL("./?go=rush",location.href).href,status);
   };
   status.after(share);

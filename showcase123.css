@@ -1,0 +1,29 @@
+.pins123 {
+  display:flex;flex-wrap:wrap;gap:7px;min-width:0;margin:10px 0 14px;padding:0;list-style:none;
+  font:600 13px/1.35 var(--sans94,system-ui);text-align:left;overflow-wrap:anywhere
+}
+.pins123 li {
+  flex:1 1 132px;min-width:0;padding:9px 11px;display:flex;align-items:center;gap:9px;
+  background:color-mix(in srgb,var(--ui-accent) 6%,transparent);
+  border:1px solid color-mix(in srgb,var(--ui-accent) 28%,transparent);border-radius:12px
+}
+.pins123 .seal123 {color:var(--ui-accent);font:24px Georgia,serif}
+.pins123 small {display:block;font-size:11px;font-weight:400;color:var(--ui-muted);margin-top:3px}
+#rewards115 .showcase123 {
+  padding:0 14px;border:1px solid var(--ui-line);border-radius:14px;margin:10px 0;
+  background:color-mix(in srgb,var(--ui-accent) 3%,transparent)
+}
+#rewards115 .showcase123 summary {
+  cursor:pointer;color:var(--ui-text);padding:13px 0;font-size:15px;font-weight:700;line-height:1.4
+}
+.showcase123 summary span {float:right;font-size:13px;color:var(--ui-accent)}
+.showcase123 p {margin:0 0 12px}
+.picker123,.pinActions123 {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pinActions123 {margin-top:12px;justify-content:flex-end}
+#rewards115 .picker123 button {border:1px solid var(--ui-line);border-radius:11px;overflow-wrap:anywhere}
+#rewards115 .picker123 button[aria-pressed=true] {
+  background:var(--tint115)!important;border-color:var(--ui-accent);color:var(--ui-accent)!important
+}
+#rewards115 .picker123 button[aria-pressed=true]::before {content:"✓ ";font-weight:700}
+#rewards115 .pinActions123 .save123 {color:var(--ui-accent)!important;background:var(--tint115)!important}
+.showcase123 .pinNote123 {color:var(--ui-muted);padding:6px 0 10px}

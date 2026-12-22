@@ -1,18 +1,18 @@
 import { guestDaily } from "./puzzle/guest90.js?v=93";
 import {historyRow,showMyFlag} from "./history80.js?v=122";
 import {isMatch,savePractice} from "./match-history97.js?v=97";
-import { recallQueue,openDrill,recallStatus } from "./training.js?v=94";
+import { recallQueue,openDrill,recallStatus } from "./training.js?v=123";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=122";
-import { quickStart, request, prepareSearch } from "./online.js?v=122";
+import { quickStart, request, prepareSearch } from "./online.js?v=123";
 import { formatClock, pool } from "./clocks.js?v=94";
-import { homePuzzle, nextLesson } from "./academy.js?v=122";
+import { homePuzzle, nextLesson } from "./academy.js?v=123";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
 import { flag,rpc } from "./gallery.js?v=122";
 
-import {setupLounge} from "./lounge96.js?v=122";
+import {setupLounge} from "./lounge96.js?v=123";
 
 const el = id => document.getElementById(id);
 // The signed-out landing page and guest dashboard keep their existing layout.
@@ -360,7 +360,7 @@ for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=122");
+      const {show} = await import("./games78.js?v=123");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

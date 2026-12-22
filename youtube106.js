@@ -272,7 +272,7 @@ function list(){
   if(solved.length&&!owner){
     const total=solved.reduce((n,c)=>n+c.ms,0);
     button(action(),"Share score",async()=>{
-      const {shareCard}=await import("./training.js?v=94");
+      const {shareCard}=await import("./training.js?v=123");
       shareCard(solved.length+" of "+cards.length+" solved","YouTube Challenges · "+seconds(total)+" · "+day,link,body);
     });
   }
@@ -387,7 +387,7 @@ function review(c){
   add(bar,"strong","Puzzle "+c.slot+" · "+(c.state==="solved"?"Solved in ":"")+status(c));
   button(bar,"Standings",list);
   if(c.state==="solved")button(bar,"Share result",async()=>{
-    const {shareCard}=await import("./training.js?v=94");
+    const {shareCard}=await import("./training.js?v=123");
     shareCard(seconds(c.ms),"YouTube puzzle "+c.slot+" · "+state.day,link,body);
   });
   playback(body,c.fen,c.moves);
