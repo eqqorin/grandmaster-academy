@@ -22,3 +22,4 @@ jobs:
           export ENGINE="${{ matrix.engine }}"
           if [ "$ENGINE" = webkit ]; then "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps webkit; fi
           node tests/workspace140.cjs
+          node tests/collaboration141.cjs
