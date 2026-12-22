@@ -157,6 +157,7 @@ export function profile113(handle){
       return;
     }
     face.replaceChildren(avatar113(handle,person.avatar));
+    window.dispatchEvent(new CustomEvent("look115",{detail:{handle,face:face.firstElementChild,area:meta}}));
     if(person.founder)add(meta,"span","founder113","Founder");
     const state={online:"Online",away:"Away",playing:"In game"}[person.status];
     if(state)add(meta,"span","presence113 "+person.status,state);

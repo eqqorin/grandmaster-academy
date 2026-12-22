@@ -201,6 +201,7 @@ export async function showCard(head,username){
   earlyTitle(early,data.earlyTitle);
   name.after(early,title,bio,actions);
   playtestTitle(data.name,[early]);
+  window.dispatchEvent(new CustomEvent("look115",{detail:{handle:data.name,area:name,face:name.querySelector(".portrait82")}}));
   function button(label,fn){
     const b=document.createElement("button");
     b.textContent=label;

@@ -1,6 +1,7 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "114";
+const cacheName = prefix + "115";
 const files = [
+  ...["growth115","rewards115","referral115","weekly115","analytics115","beta115"].flatMap(k=>[k+".js?v=115",k+".css?v=115"]),
   ...["messages112","social113","player113","positions113","duel113"].flatMap(k=>[k+".js?v=113",k+".css?v=113"]),
   "chat112.css?v=112",
   ...["share112","challenge112"].flatMap(k=>[k+".js?v=112",k+".css?v=112"]),
@@ -44,7 +45,7 @@ const files = [
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
     .map(x => x==="repertoire"?"repertoire.js":x + ".js?v=" + ({
-      account:99, online:104, openings:97, academy:99, navigation:97,
+      account:99, online:104, openings:97, academy:99, navigation:115,
       arena:99, review:104, courses:83, pieces:93, appearance:93,
       coach:97, config:"warm1", catalog:76,
     })[x]),
@@ -63,7 +64,7 @@ self.addEventListener("install", (event) =>
         cache.addAll(
           [...urls].map((url) => new Request(url, {
             // The browser can reuse versioned scripts fetched by the page.
-            cache: !/(?:account|online|gallery)\.js$/.test(new URL(url).pathname) && new URL(url).searchParams.has("v") ? "default" : "reload",
+            cache: !/(?:account|online|gallery|academy|custom82|player113)\.js$/.test(new URL(url).pathname) && new URL(url).searchParams.has("v") ? "default" : "reload",
           })),
         ).then(() => self.skipWaiting()),
       ),

@@ -1,0 +1,69 @@
+.weekly115 {
+  --cup-tint:color-mix(in srgb,var(--ui-accent) 9%,var(--ui-panel));
+  --cup-edge:color-mix(in srgb,var(--ui-accent) 38%,var(--ui-line));
+  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;
+  font:400 14px/1.45 var(--sans94,system-ui);font-variant-numeric:tabular-nums;
+  color:var(--ui-text);text-align:left;overflow-wrap:anywhere
+}
+.weekly115 * {box-sizing:border-box;min-width:0}
+.weekly115 :is(p,small) {margin:0;color:var(--ui-muted);font:inherit}
+.weekly115 small {font-size:13px}
+.weekly115 .cupCard115 {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+  padding:clamp(11px,3vw,18px);border:1px solid var(--cup-edge);border-radius:16px;
+  background:linear-gradient(115deg,var(--cup-tint),var(--ui-panel) 85%)
+}
+.weekly115 :is(.cupHeading115,.cupWinners115) {display:flex;align-items:center;gap:12px}
+.weekly115 :is(.cupHeading115,.cupWinners115) svg {
+  flex:none;width:38px;height:38px;fill:none;stroke:var(--ui-accent);stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round
+}
+.weekly115 .cupHeading115 strong {display:block;font:700 clamp(21px,4vw,26px)/1.25 var(--title94,Georgia)}
+.weekly115 .cupWinners115 {padding:11px 12px;margin-bottom:8px;background:var(--cup-tint);border-radius:12px}
+.weekly115 .cupWinners115 strong {display:block;font-size:16px;color:var(--ui-accent)}
+.weekly115 .cupStrip115 {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.weekly115 .cupStrip115>div {
+  display:grid;gap:4px;justify-items:center;padding:7px 0;
+  border:1px solid var(--ui-line);border-radius:9px;background:var(--ui-panel)
+}
+.weekly115 .cupStrip115 small {font-size:12px}
+.weekly115 .cupStrip115 strong {font-weight:700;font-size:16px}
+.weekly115 .cupStrip115 [aria-current] {border-color:var(--ui-accent);background:var(--cup-tint)}
+.weekly115 .cupStrip115 [aria-current] :is(small,strong) {color:var(--ui-accent);font-weight:700}
+.weekly115 .cupFeedback115:empty {display:none}
+.weekly115 .cupRules115 strong {color:var(--ui-accent)}
+.weekly115 .cupTools115 {display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+body dialog .weekly115 button {
+  display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;margin:0;
+  padding:8px;cursor:pointer;white-space:normal;overflow-wrap:normal;border-radius:10px;
+  font:600 14px/1.25 var(--sans94,system-ui);border:1px solid var(--ui-line);
+  color:var(--ui-text)!important;background:var(--soft94,var(--ui-bg))!important;box-shadow:none
+}
+body dialog .weekly115 button[aria-pressed=true] {
+  background:var(--cup-tint)!important;color:var(--ui-accent)!important;border-color:var(--cup-edge)
+}
+body dialog .weekly115 button.cupRefresh115 {background:none!important;border-color:transparent;color:var(--ui-muted)!important}
+body dialog .weekly115 button.cupPlay115 {
+  background:var(--gilt92,var(--ui-action))!important;color:var(--ui-ink)!important;
+  border-color:transparent;font-size:16px;font-weight:700;min-height:47px;width:100%
+}
+body[data-ui=light] dialog .weekly115 button.cupPlay115 {background:var(--ui-action)!important}
+body dialog .weekly115 button:disabled {cursor:wait;opacity:.7}
+body dialog .weekly115 button:hover:not(:disabled) {border-color:var(--ui-accent);filter:brightness(1.05)}
+body dialog .weekly115 button:focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+.weekly115 .cupEmpty115 {padding:15px 10px;text-align:center;border-radius:12px;background:var(--soft94,var(--ui-bg))}
+.weekly115 table {border-collapse:collapse;width:100%;margin:0;font:inherit}
+.weekly115 :is(td,th) {padding:11px 6px;text-align:right;border:0;border-bottom:1px solid var(--ui-line)}
+.weekly115 th {font-size:13px;color:var(--ui-muted);font-weight:600;padding-top:4px}
+.weekly115 :is(td,th):nth-child(2) {text-align:left;width:100%;overflow-wrap:anywhere}
+.weekly115 :is(td,th):not(:nth-child(2)) {white-space:nowrap}
+.weekly115 td:last-child,.weekly115 td:nth-child(2) {font-weight:700}
+.weekly115 .cupMine115 {background:var(--cup-tint)}
+.weekly115 .cupFirst115 td:first-child,.weekly115 .cupMine115 span {color:var(--ui-accent);font-weight:700}
+.weekly115 .cupLimit115 {display:block;text-align:center;margin-top:10px}
+@media(max-width:430px) {
+  body dialog .weekly115 .cupTools115 button {font-size:13px;padding:6px 3px}
+  .weekly115 .cupStrip115 small {font-size:11px}
+  .weekly115 .cupStrip115 strong {font-size:14px}
+  .weekly115 :is(td,th) {padding-left:4px;padding-right:4px}
+}

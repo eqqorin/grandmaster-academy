@@ -1,0 +1,102 @@
+#account .privacyAnalytics115 {
+  display:grid;gap:5px;padding:12px 0;border-bottom:1px solid var(--ui-line);margin-bottom:10px
+}
+#account .privacyAnalytics115 label {
+  display:flex;align-items:center;gap:9px;min-height:40px;color:var(--ui-text);
+  font:600 14px/1.4 var(--sans94,Arial,sans-serif);margin:0
+}
+#account #allowAnalytics115 {width:19px;height:19px;flex:none;margin:0;accent-color:var(--ui-accent)}
+#account .privacyAnalytics115 small {
+  color:var(--ui-muted);font-size:13px;line-height:1.5
+}
+#admin115 .analytics115 {
+  container:usage115 / inline-size;min-width:0;width:100%;
+  color:var(--ui-text);font:400 14px/1.45 var(--sans94,Arial,sans-serif);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:left
+}
+#admin115 .analytics115 * {box-sizing:border-box;min-width:0}
+#admin115 .analytics115 p {margin:0;font-size:13px;color:var(--ui-muted);line-height:1.5}
+#admin115 .analytics115 .usageStatus115:not(:empty) {padding:18px 0}
+#admin115 .usageControls115,
+#admin115 .usageControls115 label {display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#admin115 .usageControls115 {justify-content:space-between;margin:0 0 9px}
+#admin115 .usageControls115 label {color:var(--ui-muted);font-size:14px;margin:0}
+#admin115 .usageControls115 select,
+#admin115 .usageControls115 button {
+  width:auto;min-height:44px;border:1px solid var(--ui-line);border-radius:10px;
+  color:var(--ui-text);background:var(--soft94,var(--ui-bg));margin:0;
+  font:600 14px/1.4 var(--sans94,Arial,sans-serif);padding:9px 12px
+}
+#admin115 .usageControls115 select {font-size:16px;min-height:44px;font-weight:400;-webkit-appearance:none;appearance:none}
+#admin115 .rangeSelect115 {position:relative}
+#admin115 .rangeSelect115::after {
+  content:"";position:absolute;top:calc(50% - 6px);right:14px;pointer-events:none;
+  width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0
+}
+#admin115 .usageControls115 .rangeSelect115 select {padding-inline-end:32px}
+#admin115 .usageControls115 button {color:var(--ui-accent)}
+#admin115 .usageControls115 button:hover {border-color:var(--ui-accent)}
+#admin115 .analytics115 :focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+#admin115 .usageStats115 {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 8px;
+  padding:14px 0;border:1px solid var(--ui-line);border-radius:14px;
+  background:linear-gradient(112deg,color-mix(in srgb,var(--ui-accent) 10%,transparent),transparent)
+}
+#admin115 .metric115 {
+  display:flex;flex-direction:column;justify-content:space-between;gap:7px;
+  padding:0 clamp(10px,3cqi,21px);font-size:14px;color:var(--ui-muted)
+}
+#admin115 .metric115 + .metric115 {border-left:1px solid var(--ui-line)}
+#admin115 .metric115 strong {font-size:clamp(24px,4cqi,32px);line-height:1.12;color:var(--ui-text)}
+#admin115 .metric115:first-child strong {color:var(--ui-accent)}
+#admin115 .usageGrid115 {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+  align-items:start;margin-top:16px
+}
+#admin115 .usageCard115,#admin115 .analytics115 .usageEmpty115 {
+  padding:clamp(12px,2.3cqi,18px);border:1px solid var(--ui-line);border-radius:14px;
+  background:var(--ui-panel)
+}
+#admin115 .analytics115 .usageEmpty115 {margin-top:14px}
+#admin115 .usageCard115 h3 {
+  margin:0 0 9px;font:700 19px/1.2 var(--title94,Georgia);color:var(--ui-text)
+}
+#admin115 .usageCard115 h3:not(:first-child) {
+  border-top:1px solid var(--ui-line);padding-top:18px;margin-top:18px
+}
+#admin115 .usageRow115 {
+  display:grid;grid-template-columns:1fr auto 3.5em;gap:5px 8px;
+  align-items:center;margin:13px 0 0
+}
+#admin115 .usageRow115 + p {margin-top:12px}
+#admin115 .usageRow115 .share115 {text-align:right;color:var(--ui-muted)}
+#admin115 .usageRow115 progress {
+  display:block;appearance:none;width:100%;height:6px;border:0;border-radius:8px;
+  overflow:hidden;grid-column:1/-1;margin:0;background:var(--ui-line);accent-color:var(--ui-accent)
+}
+#admin115 .usageRow115 progress::-webkit-progress-bar {background:var(--ui-line)}
+#admin115 .usageRow115 progress::-webkit-progress-value {background:var(--ui-accent);border-radius:8px}
+#admin115 .usageRow115 progress::-moz-progress-bar {background:var(--ui-accent);border-radius:8px}
+#admin115 .usageRetention115 {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+#admin115 .usageRetention115>div {
+  display:grid;align-content:start;gap:3px;padding:12px;border-radius:10px;
+  background:var(--soft94,var(--ui-bg))
+}
+#admin115 .usageRetention115 strong {font-size:22px;line-height:1.2;color:var(--ui-accent)}
+#admin115 .usageRetention115 small {color:var(--ui-muted);font-size:13px}
+#admin115 .usageDefinitions115 {margin-top:10px}
+#admin115 .usageDefinitions115 summary {
+  padding:12px 0;cursor:pointer;color:var(--ui-accent);font-weight:600
+}
+#admin115 .usageDefinitions115 p + p {margin-top:8px}
+@container usage115 (max-width:660px) {
+  #admin115 .usageGrid115 {grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@container usage115 (max-width:390px) {
+  #admin115 .usageControls115 {align-items:flex-end}
+  #admin115 .usageControls115 label {display:grid;gap:5px;flex:1}
+  #admin115 .usageControls115 select {width:100%;padding-inline:5px}
+  #admin115 .metric115 {font-size:12px;padding:0 6px}
+  #admin115 .usageRow115 {font-size:13px;gap:6px}
+  #admin115 .usageRetention115>div {padding:9px}
+}

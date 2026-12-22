@@ -453,6 +453,7 @@
       " XP to next level";
   }
   window.addEventListener("load", refreshScore);
+  window.addEventListener("refreshScore115", refreshScore);
   document.addEventListener("visibilitychange", refreshScore);
   document.addEventListener("click", () => queueMicrotask(refreshScore));
   refreshScore();

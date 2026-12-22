@@ -27,6 +27,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
+  const growth=require("./growth115.cjs")(handle,!firstVisit);
   const storedDMs=[],lobby112=[];
   let pinned=null, muted=false;
   function react113(items,payload){
@@ -66,6 +67,10 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     const send=(data,status=200)=>route.fulfill({status,headers,body:JSON.stringify(data)});
     calls.push(endpoint+(body.op?"."+body.op:""));
     try{
+      if(Object.hasOwn(growth.rpc,endpoint)){
+        assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+        return send(growth.rpc[endpoint](body));
+      }
       if(endpoint==="youtube106"){
         const {op,payload}=body;
         if(op==="start")yt.cards=[{slot:1,state:"playing",remaining:30000,moves:[],fen:require("../assets/problems.json")[0][1]}];
@@ -434,6 +439,9 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     const box=el("#betaAdmin100");
     const action=op=>"#betaAdmin100 [data-op="+op+"]";
     await visible(action("accept"));
+    phase="admin beta and analytics dashboard, then return to manual controls";
+    await growth.admin(page);
+    phase="admin accepts final paid tester and reviews feedback";
     await confirmOp(action("accept"),"accept");
     await visible(".reward104[data-stage=active]");
     assert.match(await box.innerText(),/10 of 10 approved/);
@@ -642,6 +650,9 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       return recent.top>=play.bottom-1 && recent.top<rect("#focus79").top && recent.left<play.right;
     }),"Recent matches should sit below Play Online");
     assert.equal(await el("#archive78 h2").innerText(),"Recent Matches");
+
+    phase="sign-in XP, title, avatar frame, invitations and Weekly Cup";
+    await growth.player(page);
 
     phase="Lobby actions must fit outside the message rail";
     if(mobile)await el("#showLobby96").click();
@@ -959,6 +970,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await go("?account=1");
     await mounted("account");
     await sync();
+    phase="persisted rewards after navigation";
+    await growth.recheck(page);
     phase="verified beta applicant and administrator";
     if(firstVisit){
       await visible("#betaApply100");
@@ -995,6 +1008,9 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     }else{
       await el("#adminPanel > summary").click();
       await visible("#betaAdmin100 [data-op=accept]");
+      phase="admin dashboard and return to beta queue";
+      await growth.admin(page);
+      phase="verified beta applicant and administrator";
       const counter=el("#betaAdmin100 .betaCount100");
       assert.match(await counter.innerText(),/1 spot left/);
       assert.match(await counter.innerText(),/9 of 10 approved/);

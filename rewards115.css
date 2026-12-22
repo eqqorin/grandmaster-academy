@@ -1,0 +1,101 @@
+#rewards115 {
+  container:rewards / inline-size;
+  --edge115:var(--glow94,var(--ui-line));
+  --tint115:var(--soft94,color-mix(in srgb,var(--ui-accent) 10%,transparent));
+  color:var(--ui-muted);font:400 13px/1.42 var(--sans94,system-ui);
+  font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:anywhere
+}
+#rewards115 * {box-sizing:border-box}
+#rewards115 :is(strong,b,h3) {color:var(--ui-text)}
+#rewards115 svg {
+  width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.8;
+  fill:none;stroke-linejoin:round;stroke-linecap:round
+}
+#rewards115 button {
+  min-height:42px;min-width:0;border:1px solid transparent;border-radius:10px;
+  font:700 13px/1.2 var(--sans94,system-ui);margin:0;padding:7px 10px;
+  background:none!important;color:var(--ui-muted)!important;box-shadow:none!important;cursor:pointer
+}
+#rewards115 button:hover:not(:disabled) {border-color:var(--ui-accent)}
+#rewards115 button:focus-visible {outline:2px solid var(--ui-accent);outline-offset:1px}
+#rewards115 button:disabled {opacity:.66;cursor:wait}
+#rewards115 .overview115 {
+  display:grid;border:1px solid var(--edge115);border-radius:16px;
+  background:linear-gradient(125deg,#9278c621,transparent 53%,var(--tint115)),var(--ui-panel);
+  margin-bottom:18px
+}
+#rewards115 .training115,#rewards115 .daily115 {
+  display:grid;align-content:center;gap:8px;padding:clamp(13px,3cqw,20px);min-width:0
+}
+#rewards115 .daily115 {border-top:1px solid var(--ui-line)}
+#rewards115 .between115 {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px}
+#rewards115 .identity115 {display:flex;gap:14px;align-items:center;margin-bottom:4px}
+#rewards115 .monogram115,#rewards115 .titleIcon115 {
+  display:grid;place-items:center;flex:none;border-radius:50%;width:42px;height:42px;
+  background:var(--tint115);color:var(--ui-accent);font:700 18px/1 var(--title94,Georgia)
+}
+#rewards115 .monogram115:not([data-frame115]) {border:1px solid var(--edge115)}
+#rewards115 .identity115 .monogram115 {width:54px;height:54px;font-size:25px}
+#rewards115 .name115>strong,#rewards115 h3 {
+  display:block;margin:0;font:700 clamp(19px,4cqw,23px)/1.2 var(--title94,Georgia)
+}
+#rewards115 :is(.rank115,.earned115,.kind115,.record115) {
+  display:inline-flex;align-items:center;gap:5px;color:var(--ui-accent)
+}
+#rewards115 .rank115 {font-size:15px}
+#rewards115 .earned115 {font-size:12px}
+#rewards115 .earned115 svg {width:15px;height:15px}
+#rewards115 button.record115 {color:var(--ui-accent)!important;border-color:var(--edge115);justify-content:center}
+#rewards115 progress {
+  appearance:none;-webkit-appearance:none;width:100%;overflow:hidden;height:8px;
+  background:var(--ui-line);border:none;border-radius:8px;margin:0
+}
+#rewards115 progress::-webkit-progress-bar {background:var(--ui-line)}
+#rewards115 progress::-webkit-progress-value {background:var(--ui-accent)}
+#rewards115 progress::-moz-progress-bar {background:var(--ui-accent)}
+#rewards115 .week115 {
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(var(--ui-line),var(--ui-line)) center / 96% 2px no-repeat;margin:3px 0
+}
+#rewards115 .week115>span {
+  background:var(--ui-panel);border:1px solid var(--ui-line);
+  width:clamp(26px,8cqw,31px);aspect-ratio:1;display:grid;place-items:center;
+  border-radius:50%;font-weight:700
+}
+#rewards115 .week115>span:last-child {color:var(--ui-accent);border-color:var(--ui-accent)}
+#rewards115 .week115>span.done115 {background:var(--ui-action);border-color:transparent;color:var(--ui-ink)}
+#rewards115 .lifetime115 {font-size:12px;color:var(--ui-text)}
+#rewards115 .filters115 {
+  margin:11px 0;display:grid;grid-template-columns:repeat(4,1fr);padding:3px;
+  border:1px solid var(--ui-line);border-radius:13px;background:var(--ui-bg)
+}
+#rewards115 .filters115 button {padding:5px 2px}
+#rewards115 button[aria-pressed=true],#rewards115 button.equip115 {
+  background:var(--tint115)!important;color:var(--ui-accent)!important;border-color:var(--edge115)
+}
+#rewards115 .status115:not(:empty) {margin-bottom:10px;color:var(--ui-text)}
+#rewards115 .rewardsList115 {display:grid;gap:9px}
+#rewards115 .award115 {
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-width:0;
+  padding:13px;border:1px solid var(--ui-line);border-radius:13px;background:var(--ui-panel)
+}
+#rewards115 .award115.active115 {border-color:var(--edge115);background:var(--tint115)}
+#rewards115 .active115 button.equip115 {background:none!important;color:var(--ui-text)!important}
+#rewards115 .titleIcon115 svg {width:23px;height:23px}
+#rewards115 .awardInfo115 {display:grid;min-width:0;gap:1px}
+#rewards115 .awardInfo115 strong {font-size:15px;line-height:1.3}
+#rewards115 .kind115 {text-transform:uppercase;letter-spacing:.07em;font-size:10px;font-weight:700}
+#rewards115 .kind115 svg {width:12px;height:12px}
+#rewards115 .count115 {font-weight:700;color:var(--ui-text)}
+#rewards115 .award115 progress {grid-column:1/-1;height:5px}
+@container rewards (min-width:570px) {
+  #rewards115 .overview115 {grid-template-columns:1fr 1.2fr}
+  #rewards115 .daily115 {border-top:none;border-left:1px solid var(--ui-line)}
+  #rewards115 .rewardsList115 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container rewards (max-width:319px) {
+  #rewards115 .award115 {padding:11px;gap:8px}
+  #rewards115 .award115 :is(.monogram115,.titleIcon115) {width:35px;height:35px}
+  #rewards115 button.equip115 {padding:6px}
+  #rewards115 .filters115 button {font-size:12px}
+}

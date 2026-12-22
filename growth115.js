@@ -1,0 +1,176 @@
+import { rpc } from "./gallery.js?v=99";
+import { signedIn } from "./account.js?v=99";
+import { initReferral115, mountReferral115 } from "./referral115.js?v=115";
+import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=115";
+import { mountWeekly115 } from "./weekly115.js?v=115";
+import { mountRewards115 } from "./rewards115.js?v=115";
+import { mountBeta115 } from "./beta115.js?v=115";
+
+const el=id=>document.getElementById(id);
+const player=el("growth115"), admin=el("admin115");
+const headings={rewards:"Player rewards",weekly:"Weekly Puzzle Cup",referrals:"Invite friends",
+  beta:"Beta dashboard",analytics:"Player analytics"};
+const playerTabs={rewards:"Rewards",weekly:"Weekly Cup",referrals:"Invites"};
+const adminTabs={beta:"Beta testing",analytics:"Analytics"};
+const titles={arrival:"First Light",steadfast:"Steadfast",sentinel:"Dawn Sentinel",contender:"Contender",
+  finisher:"Finisher",shorts:"Under Pressure",veteran:"Academy Veteran",scout:"Talent Scout",
+  ambassador:"Ambassador",champion:"Weekly Champion"};
+const pacific=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",dateStyle:"short"});
+const session=()=>window.academyLocalProfile;
+let ready=false, version=0, checked="", current, flight, retryAt=0;
+function add(parent,tag,cls,text){
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!=null)node.textContent=text;
+  if(tag==="button")node.type="button";
+  parent.append(node);
+  return node;
+}
+function titleIn(area,data){
+  if(!area)return;
+  let badge=area.querySelector(".wear115");
+  const title=titles[data?.title];
+  if(!title){badge?.remove();return;}
+  badge??=add(area,"span","wear115");
+  badge.textContent=title;
+}
+function apply(data){
+  current=data;
+  el("login115").textContent=data?.todayXP?"+"+data.todayXP+" XP":"";
+  for(const face of document.querySelectorAll("#me78 .avatar78,#avatar79,#portrait82")){
+    if(data?.frame)face.dataset.frame115=data.frame;
+    else delete face.dataset.frame115;
+  }
+  for(const key of ["myTitle86","lobbyTitle86"])titleIn(el(key)?.parentElement,data);
+  window.dispatchEvent(new CustomEvent("loginBonus115",{detail:data?.bonus||0}));
+}
+window.addEventListener("rewardsChanged115",({detail})=>{
+  if(current&&signedIn()&&detail?.handle===current.handle){version++;flight=null;apply(detail);}
+});
+window.addEventListener("look115",async({detail:{handle,area,face}})=>{
+  if(!signedIn()||!handle||!area?.isConnected)return;
+  const owner=session();
+  try{
+    const look=handle===current?.handle?current:await rpc("academy_rewards115",{op:"show",payload:{handle}});
+    if(owner!==session()||!area.isConnected||look?.handle!==handle)return;
+    titleIn(area,look);
+    if(!look.frame)return;
+    if(!face && area.tagName==="H2"){
+      face=add(area,"span","initial115",handle[0].toUpperCase());
+      face.setAttribute("aria-hidden","true");area.prepend(face);
+    }
+    if(face)face.dataset.frame115=look.frame;
+  }catch{/* A profile stays usable while the cosmetics service is offline. */}
+});
+
+function checkin(force=false){
+  if(!ready||!signedIn()||window.inMatch||document.hidden)return;
+  if(flight)return flight;
+  const day=pacific.format(Date.now());
+  if(!force && (checked===day||retryAt>Date.now()))return current;
+  const request=++version,owner=session();
+  retryAt=Date.now()+60000;
+  flight=rpc("academy_rewards115",{op:"checkin",payload:{}}).then(data=>{
+    if(request!==version||owner!==session()||!signedIn())return;
+    if(!Array.isArray(data?.items)||!data.handle||!Number.isSafeInteger(data.bonus))return;
+    checked=day;
+    apply(data);
+    return data;
+  }).catch(()=>null).finally(()=>{if(request===version)flight=null;});
+  return flight;
+}
+async function rewards(root){
+  root.textContent="Loading rewards…";
+  const data=await checkin(true);
+  if(!root.isConnected)return;
+  if(data)return mountRewards115(root,data);
+  root.textContent="Couldn’t load rewards. Your training is still available. ";
+  add(root,"button","","Try again").onclick=()=>rewards(root);
+}
+const renderers={rewards,weekly:mountWeekly115,referrals:mountReferral115,beta:mountBeta115,analytics:mountAnalytics115};
+function open(tab){
+  const manager=Object.hasOwn(adminTabs,tab);
+  if(!ready||!signedIn()||window.inMatch||!Object.hasOwn(renderers,tab)||(manager&&el("adminPanel").hidden))return;
+  const dlg=manager?admin:player;
+  let top=dlg.querySelector(".heading115");
+  if(!top){
+    top=add(dlg,"div","heading115");
+    const line=add(top,"div","titleLine115");
+    const heading=add(line,"h2");
+    heading.id=dlg.getAttribute("aria-labelledby");
+    const close=add(line,"button","close115","×");
+    close.setAttribute("aria-label",manager?"Close admin dashboard":"Close player rewards");
+    close.onclick=()=>dlg.close();
+    const tabs=add(top,"div","tabs115");
+    tabs.setAttribute("role","group");
+    tabs.setAttribute("aria-label",manager?"Admin tools":"Player tools");
+    for(const [id,label] of Object.entries(manager?adminTabs:playerTabs)){
+      const b=add(tabs,"button","",label);
+      b.dataset.tab=id;
+      b.onclick=()=>{if(b.getAttribute("aria-pressed")!=="true")open(id);};
+    }
+  }
+  top.querySelector("h2").textContent=headings[tab];
+  for(const b of top.querySelectorAll("[data-tab]"))b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
+  dlg.querySelector(".content115")?.remove();
+  const root=add(dlg,"div","content115");
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
+  Promise.resolve().then(()=>renderers[tab](root)).catch(()=>{
+    if(!root.isConnected)return;
+    root.textContent="Couldn’t load this page. ";
+    add(root,"button","","Retry").onclick=()=>open(tab);
+  });
+  if(!manager)window.dispatchEvent(new CustomEvent("growth115",{detail:tab}));
+}
+for(const dlg of [player,admin]){
+  dlg.addEventListener("close",()=>{if(!dlg.open)dlg.replaceChildren();});
+  dlg.addEventListener("click",e=>{
+    if(e.target!==dlg)return;
+    const r=dlg.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+  });
+}
+function closeDialogs(){
+  for(const dlg of [player,admin]){if(dlg.open)dlg.close();dlg.replaceChildren();}
+}
+window.addEventListener("betaReview115",()=>{
+  if(!admin.open||el("adminPanel").hidden)return;
+  admin.close();
+  const applications=el("betaAdmin100");
+  if(applications){
+    applications.tabIndex=-1;
+    applications.focus({preventScroll:true});
+    applications.scrollIntoView({block:"start"});
+  }
+});
+el("adminPanel").querySelector("summary").after(el("adminButtons115"));
+new MutationObserver(()=>{if(el("adminPanel").hidden&&admin.open)admin.close();})
+  .observe(el("adminPanel"),{attributes:true,attributeFilter:["hidden"]});
+for(const b of document.querySelectorAll("[data-open115]"))b.onclick=()=>open(b.dataset.open115);
+function entries(active){
+  el("ways115").hidden=!active;
+  for(const b of document.querySelectorAll(".link115"))b.hidden=!active;
+}
+window.addEventListener("academyReady",()=>{
+  ready=true;
+  entries(signedIn());
+  checkin();
+},{once:true});
+window.addEventListener("identityChanged",()=>{
+  ready=false;version++;checked="";flight=null;retryAt=0;
+  closeDialogs();entries(false);apply(null);
+});
+for(const name of ["visit","liveStart","pagehide"])window.addEventListener(name,closeDialogs);
+const refresh=()=>{if(!document.hidden)checkin();};
+document.addEventListener("visibilitychange",refresh);
+window.addEventListener("online",()=>{retryAt=0;refresh();});
+window.addEventListener("focus",refresh);
+window.addEventListener("visit",refresh);
+// An already open app should count the next day's first interaction, not idle time.
+let lastAction=0;
+const active=()=>{if(Date.now()-lastAction>10000){lastAction=Date.now();refresh();}};
+document.addEventListener("pointerdown",active,{passive:true});
+document.addEventListener("keydown",active);
+initReferral115();
+initAnalytics115();

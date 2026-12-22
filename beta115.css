@@ -1,0 +1,106 @@
+#admin115 .beta115 {
+  container:beta / inline-size;
+  --betaTint:var(--soft94,color-mix(in srgb,var(--ui-accent) 10%,transparent));
+  display:grid;gap:12px;grid-template-columns:minmax(0,1fr);
+  min-width:0;color:var(--ui-muted);text-align:left;overflow-wrap:anywhere;
+  font:400 14px/1.4 var(--sans94,system-ui);font-variant-numeric:tabular-nums
+}
+#admin115 .beta115 * {box-sizing:border-box;min-width:0}
+#admin115 .beta115 [hidden] {display:none!important}
+#admin115 .beta115 :is(p,h3,ul,dl,dd) {margin:0}
+#admin115 .beta115 :is(strong,bdi,dd) {color:var(--ui-text)}
+#admin115 .beta115 h3 {font:700 22px/1.2 var(--title94,Georgia);color:var(--ui-text);margin-bottom:3px}
+#admin115 .beta115 :is(button,input,select) {
+  min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--ui-line);border-radius:10px;
+  background:var(--ui-bg)!important;color:var(--ui-text)!important;
+  box-shadow:none!important;font:inherit;line-height:1.25
+}
+#admin115 .beta115 button {cursor:pointer;white-space:normal;font-size:13px;font-weight:700}
+#admin115 .beta115 button:disabled {cursor:default;opacity:.55}
+#admin115 .beta115 button:not(:disabled):hover {border-color:var(--ui-accent)}
+#admin115 .beta115 button[aria-pressed=true] {
+  color:var(--ui-accent)!important;background:var(--betaTint)!important;border-color:var(--ui-accent)
+}
+#admin115 .beta115 :focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+#admin115 .beta115 .betaHead,
+#admin115 .beta115 .betaTools,
+#admin115 .beta115 .betaPager {display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#admin115 .beta115 .betaHead span {font-size:13px;color:var(--ui-accent)}
+#admin115 .beta115 .betaTools {flex-wrap:nowrap}
+#admin115 .beta115 .betaTools button:first-child {flex:none}
+#admin115 .beta115 button.betaManage {
+  background:var(--ui-action)!important;color:var(--ui-ink)!important;border-color:transparent
+}
+#admin115 .beta115 .betaOverview {
+  display:grid;gap:12px;padding:clamp(10px,2cqw,16px);border:1px solid var(--ui-line);border-radius:15px;
+  background:linear-gradient(125deg,var(--betaTint),transparent 60%),var(--ui-panel)
+}
+#admin115 .beta115 .betaSeats {display:grid;align-items:center;gap:7px 14px;font-size:13px}
+#admin115 .beta115 .betaSeats strong {font-size:15px}
+#admin115 .beta115 progress {accent-color:var(--ui-accent);width:100%;height:9px}
+#admin115 .beta115 .betaTotals,
+#admin115 .beta115 .betaPayouts {display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#admin115 .beta115 .betaOverview button {display:flex;gap:5px;align-items:center;justify-content:center;padding:6px;font-size:12px}
+#admin115 .beta115 .betaOverview button b {font-size:15px;color:var(--ui-accent)}
+#admin115 .beta115 .betaTotals {grid-template-columns:repeat(3,minmax(0,1fr))}
+#admin115 .beta115 .betaTotals button {flex-direction:column;gap:2px;padding:9px 4px}
+#admin115 .beta115 .betaTotals button b {font-size:21px}
+#admin115 .beta115 .betaPayouts button {background:none!important;border-color:transparent}
+#admin115 .beta115 .betaPayouts {border-top:1px solid var(--ui-line);padding-top:6px}
+#admin115 .beta115 .betaOverview p,
+#admin115 .beta115 .betaNotice {font-size:13px}
+#admin115 .beta115 .betaFilters {display:grid;gap:8px;scroll-margin-top:12px}
+#admin115 .beta115 :is(input,select) {width:100%;font-size:16px;font-weight:400}
+#admin115 .beta115 .betaSelect {position:relative}
+#admin115 .beta115 .betaSelect select {-webkit-appearance:none;appearance:none;padding-inline-end:30px}
+#admin115 .beta115 .betaSelect::after {
+  content:"";position:absolute;top:calc(50% - 6px);right:14px;pointer-events:none;
+  width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0
+}
+#admin115 .beta115 input::placeholder {color:var(--ui-muted);opacity:1}
+#admin115 .beta115 .betaRows {
+  display:grid;border-radius:12px;background:var(--ui-panel);border:1px solid var(--ui-line)
+}
+#admin115 .beta115 .betaRows:empty {display:none}
+#admin115 .beta115 .betaRows[aria-busy=true] {opacity:.6}
+#admin115 .beta115 details {background:none!important;border:0;border-radius:0;margin:0;padding:0}
+#admin115 .beta115 details+details {border-top:1px solid var(--ui-line)}
+#admin115 .beta115 summary {
+  display:grid;grid-template-columns:1fr minmax(0,auto) 9px;align-items:center;
+  padding:12px;gap:12px;list-style:none;cursor:pointer;border-radius:10px
+}
+#admin115 .beta115 summary::-webkit-details-marker {display:none}
+#admin115 .beta115 summary::after {
+  content:"";width:6px;height:6px;transform:rotate(-45deg);color:var(--ui-accent);
+  border:solid currentColor;border-width:0 2px 2px 0
+}
+#admin115 .beta115 details[open] summary::after {transform:rotate(45deg)}
+#admin115 .beta115 summary:hover {background:var(--betaTint)}
+#admin115 .beta115 .betaIdentity {display:grid;gap:2px}
+#admin115 .beta115 bdi {font-size:15px;font-weight:700}
+#admin115 .beta115 small {color:var(--ui-muted);font-size:12px;font-weight:400}
+#admin115 .beta115 .betaStage {text-align:center;font-size:12px;padding:5px 8px;border-radius:7px;background:var(--ui-bg)}
+#admin115 .beta115 .betaAttention {color:var(--ui-accent);background:var(--betaTint)}
+#admin115 .beta115 .betaDetail {display:grid;gap:8px;padding:0 12px 14px}
+#admin115 .beta115 .betaTasks {list-style:none;display:flex;flex-wrap:wrap;padding:0;gap:6px 12px;font-size:13px}
+#admin115 .beta115 .betaDone {color:var(--ui-accent)}
+#admin115 .beta115 .betaQuote {
+  padding:10px 12px;border-left:2px solid var(--ui-accent);border-radius:5px;
+  background:var(--ui-bg);color:var(--ui-text);white-space:pre-wrap;unicode-bidi:plaintext
+}
+#admin115 .beta115 dl {display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+@container beta (min-width:480px) {
+  #admin115 .beta115 .betaPayouts {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #admin115 .beta115 .betaFilters {grid-template-columns:minmax(0,1fr) 230px}
+  #admin115 .beta115 .betaIdentity {grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+}
+@container beta (min-width:650px) {
+  #admin115 .beta115 .betaTotals {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #admin115 .beta115 .betaSeats {grid-template-columns:auto 1fr auto}
+}
+@container beta (max-width:329px) {
+  #admin115 .beta115 summary {grid-template-columns:1fr 10px;gap:5px;padding:10px}
+  #admin115 .beta115 summary::after {grid-column:2;grid-row:1/3}
+  #admin115 .beta115 .betaStage {justify-self:start}
+  #admin115 .beta115 .betaOverview button {padding:6px 2px}
+}

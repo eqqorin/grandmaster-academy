@@ -1,0 +1,73 @@
+#welcome81 .refEntry115 {margin:0 0 14px;cursor:auto;font-size:14px}
+#welcome81 .refEntry115 summary {cursor:pointer;padding:7px 0;color:#eccb88;font-weight:700}
+#welcome81 .refEntry115 input {box-sizing:border-box;width:100%;min-height:44px;font:16px ui-monospace,monospace;
+  margin:3px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+#welcome81 .refEntry115 input::placeholder {text-transform:none;letter-spacing:0}
+.referrals115 {
+  --refTint115:var(--soft94,color-mix(in srgb,var(--ui-accent) 9%,transparent));
+  --refEdge115:var(--glow94,var(--ui-line));
+  container:invites / inline-size;
+  color:var(--ui-muted);font:400 14px/1.48 var(--sans94,system-ui);
+  text-align:left;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+.referrals115 * {box-sizing:border-box;min-width:0}
+.referrals115 :is(strong,h3) {color:var(--ui-text)}
+.referrals115 h3 {margin:0;font:700 clamp(19px,4cqw,23px)/1.2 var(--title94,Georgia)}
+.referrals115 p {color:var(--ui-muted);font:inherit;margin:0}
+.referrals115 .refGrid115 {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.referrals115 :is(.refCard115,.refRules115,.refManual115) {
+  display:grid;align-content:start;gap:13px;padding:clamp(14px,3.4cqw,22px);
+  border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-panel)
+}
+.referrals115 .refCard115:first-child {
+  background:linear-gradient(135deg,var(--refTint115),transparent 58%),var(--ui-panel);
+  border-color:var(--refEdge115)
+}
+.referrals115 :is(.refActions115,.refCode115,.refStep115) {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.referrals115 .refActions115 {margin:0}
+.referrals115 .refActions115>* {flex:1 1 92px}
+.referrals115 .refActions115 input {flex:2 1 178px;text-transform:uppercase;font:16px ui-monospace,monospace}
+.referrals115 .refActions115 input::placeholder {text-transform:none}
+.referrals115 .refCode115 {gap:4px 10px;font-size:13px;border-top:1px solid var(--ui-line);padding-top:8px}
+.referrals115 code {color:var(--ui-text);font:700 14px ui-monospace,monospace;user-select:all;-webkit-user-select:all}
+.referrals115 input {
+  border:1px solid var(--ui-line);width:100%;height:44px;padding:8px 10px;
+  background:var(--ui-bg);color:var(--ui-text);font-size:16px;border-radius:9px;text-overflow:ellipsis
+}
+.referrals115 button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;margin:0;
+  border:1px solid var(--ui-line);border-radius:10px;font:700 14px/1.25 var(--sans94,system-ui);
+  color:var(--ui-text)!important;background:var(--refTint115)!important;cursor:pointer
+}
+.referrals115 button.primary {background:var(--ui-action)!important;color:var(--ui-ink)!important;border-color:transparent}
+.referrals115 button:hover:not(:disabled) {border-color:var(--ui-accent)}
+.referrals115 :is(button,summary,input):focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+.referrals115 .refCode115 button,.referrals115 button.refRefresh115 {
+  background:none!important;color:var(--ui-accent)!important;border:0;padding-inline:0;font-size:13px
+}
+.referrals115 .refCode115 button {margin-inline-start:auto}
+.referrals115 button.refRefresh115 {margin-top:4px}
+.referrals115 .refStats115 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.referrals115 .refStats115 div {display:grid;gap:2px;padding:12px;background:var(--refTint115);border-radius:12px}
+.referrals115 .refStats115 strong {font-size:26px;line-height:1.15}
+.referrals115 .refStep115 {justify-content:space-between}
+.referrals115 .refStep115 span {font-size:13px}
+.referrals115 .refStep115.earned span,.referrals115 .refLinked115 {color:var(--ui-accent)}
+.referrals115 progress {
+  width:100%;appearance:none;-webkit-appearance:none;height:8px;border:0;border-radius:8px;
+  margin:0;overflow:hidden;background:var(--ui-line)
+}
+.referrals115 progress::-webkit-progress-bar {background:var(--ui-line)}
+.referrals115 progress::-webkit-progress-value {background:var(--ui-accent)}
+.referrals115 progress::-moz-progress-bar {background:var(--ui-accent)}
+.referrals115 .refRules115 {margin-top:14px;gap:6px}
+.referrals115 details.refManual115 {display:block;margin-top:14px}
+.referrals115 .refManual115 summary {cursor:pointer;font-weight:700;color:var(--ui-text)}
+.referrals115 .refManual115 p {margin:10px 0}
+.referrals115 .refHint115 {display:block;font-size:13px;color:var(--ui-accent)}
+.referrals115 .refManual115 .refHint115 {margin-top:8px}
+.referrals115 .refHint115:empty {display:none}
+@container invites (min-width:660px) {
+  .referrals115 .refGrid115 {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+  .referrals115 .refStep115 {padding-top:4px}
+}

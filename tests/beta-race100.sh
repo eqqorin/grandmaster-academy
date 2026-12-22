@@ -8,6 +8,9 @@ psql -X -v ON_ERROR_STOP=1 -f chat112.sql
 psql -X -v ON_ERROR_STOP=1 -f lobby113.sql
 psql -X -v ON_ERROR_STOP=1 -f social113.sql
 psql -X -v ON_ERROR_STOP=1 -f duel113.sql
+for suite in weekly115 referral115 analytics115 beta115 rewards115; do
+  psql -X -v ON_ERROR_STOP=1 -f "$suite.sql"
+done
 psql -X -v ON_ERROR_STOP=1 -f beta100.sql
 psql -X -v ON_ERROR_STOP=1 -v race=1 -f beta100.sql
 approve() {

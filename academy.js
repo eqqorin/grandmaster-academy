@@ -69,16 +69,39 @@ if (!state.migrated) {
     persist();
   } catch {}
 }
-const xp = () => Object.keys(state.wins).length * 10 + (state.bonus || 0);
+// Keep the server's lifetime login bonus out of gm-study and its cloud backup.
+let loginBonus115=0;
+const xp = () => Object.keys(state.wins).length * 10 + (state.bonus || 0) + loginBonus115;
+window.addEventListener("loginBonus115",({detail})=>{
+  if(!Number.isSafeInteger(detail)||detail<0||loginBonus115===detail)return;
+  loginBonus115=detail;
+  unlock();
+  if(!el("progress").classList.contains("hidden"))progress();
+  window.dispatchEvent(new Event("refreshScore115"));
+});
 const rank = () =>
-  xp() >= 1500
+  xp() >= 10000 ? "Legend" : xp() >= 5000 ? "Virtuoso" : xp() >= 2500 ? "Mastermind" : xp() >= 1500
     ? "Strategist"
     : xp() >= 750
       ? "Knight"
       : xp() >= 250
         ? "Scholar"
         : "Apprentice";
-window.academyScore = () => ({ xp: xp(), rank: rank() });
+const levelRewards=[
+  ["title","Rook Rider","Rook Rider",2],
+  ["frame","jade115","Jade frame",3],
+  ["title","Opening Explorer","Opening Explorer",5],
+  ["frame","ice115","Glacier frame",8],
+  ["title","Endgame Architect","Endgame Architect",15],
+  ["frame","ruby115","Ruby frame",25],
+  ["title","Keeper of Time","Keeper of Time",40],
+  ["frame","starlight115","Starlight frame",60],
+  ["title","Crown Legend","Crown Legend",100]
+];
+window.academyScore = () => {
+  const total=xp();
+  return { xp:total, rank:rank(), nextUnlock:levelRewards.find(r=>(r[3]-1)*100>total)?.slice(2) };
+};
 function unlock() {
   for (const [id, value, label, threshold] of [
     ["themeChoice", "aurora", "Aurora", 30],
@@ -293,11 +316,15 @@ function progress() {
   });
   profile.append(share);
   const cosmetics=[["frame","none","Classic frame",0],["frame","gold","Royal gold frame",100],["frame","violet","Ascendant violet frame",500],["title","Apprentice","Apprentice",0],["title","Royal Scholar","Royal Scholar",250],["title","Palace Champion","Palace Champion",1000],["frame","eclipse","Eclipse frame",1500],["title","Keeper of the Realm","Keeper of the Realm",2500],["frame","dawn","Dawn frame",5000]];
+  for(const [kind,value,label,min] of levelRewards)cosmetics.push([kind,value,label,(min-1)*100]);
+  cosmetics.sort((a,b)=>a[3]-b[3]);
+  const nextReward=levelRewards.find(r=>r[3]>level);
+  if(nextReward)career.append(node("p","Level "+nextReward[3]+" unlocks "+nextReward[2]+" · "+((nextReward[3]-1)*100-xp())+" XP to go"));
   state.cosmetics ||= {};
   profile.dataset.frame=state.cosmetics.frame||"none";
   profile.prepend(node("small",state.cosmetics.title||"Apprentice"));
   const vault=node("article","");vault.className="panel";
-  vault.append(node("h3","The Vault"),node("p","Earn cosmetics through lifetime training XP. No purchases or gameplay advantages."));
+  vault.append(node("h3","The Vault"),node("p","Use these unlocks on your career profile. Equip public titles and avatar frames in Rewards."));
   for(const [kind,value,label,threshold] of cosmetics){
     const b=node("button",label+" · "+(xp()>=threshold?(state.cosmetics[kind]===value?"Equipped":"Equip"):threshold+" XP"),()=>{if(xp()<threshold)return;state.cosmetics[kind]=value;persist();progress();});
     b.disabled=xp()<threshold;vault.append(b);
