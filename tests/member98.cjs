@@ -75,8 +75,12 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           yt.leaders=[{mine:true,place:1,handle,solved:1,total:3800}];
         }
         if(op==="post"){
-          assert.ok(yt.owner&&payload.id&&payload.slot===1);
-          yt.cards=[{slot:1,state:"preview",fen:require("../assets/problems.json")[0][1],moves:["d5g2"]}];
+          assert.ok(yt.owner&&payload.id&&[1,2,3].includes(payload.slot));
+          assert.equal(payload.day,yt.day);
+          const puzzle=require("../assets/problems.json").find(p=>p[0]===payload.id);
+          assert.ok(puzzle);
+          assert.ok(!yt.cards.some(c=>c.slot===payload.slot || c.id===payload.id || c.fen===puzzle[1]));
+          yt.cards.push({slot:payload.slot,state:"preview",id:puzzle[0],fen:puzzle[1],moves:puzzle[2]});
         }
         return send(yt);
       }
@@ -767,7 +771,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(await ytButton(/Pick a puzzle/).count(),0);
     await ytButton(/Start · 30s/).click();
     await visible("#yt106 .yt-time");
-    const sameBoard=async()=>{
+    const sameBoard=async(expectedFile='h')=>{
       await visible("#yt106 .board .sq .piece-custom");
       const styles=await page.evaluate(()=>{
         const board=document.querySelector("#yt106 .board");
@@ -783,7 +787,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           set:board.querySelector(".piece-custom")?.dataset.vector,preference:document.body.dataset.pieceStyle};
       });
       assert.deepEqual(styles.actual,styles.expected);
-      assert.equal(styles.label,"h");
+      assert.equal(styles.label,expectedFile);
       assert.equal(styles.set.replace(/\d+$/,""),styles.preference);
     };
     await sameBoard();
@@ -797,17 +801,57 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     yt.cards=[];
     await ytButton("Refresh").click();
     await ytButton(/Pick a puzzle/).click();
+    await el("#yt106 input").fill("0000H");
     await ytButton("Next move").click();
     await sameBoard();
     assert.equal(await el("#yt106 .yt-tile").count(),64);
     assert.ok(await el("#yt106").evaluate(d=>d.scrollWidth<=d.clientWidth+1));
-    await el("#yt106 input").fill("0000H");
     page.once("dialog",d=>d.accept());
     await ytButton("Publish puzzle 1").click();
     await visible("#yt106 .yt-row");
     await ytButton("Close YouTube puzzles").click();
     await visible("#youtubeHome108 .ytFeed108 button[data-state=preview]");
     assert.match(await el("#youtubeHome108").innerText(),/Published/);
+    phase="YouTube owner random picks";
+    const picks114=()=>el("#yt106 .yt-pick114").evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
+    const reopen114=async()=>{
+      await el("#youtubeHome108 [data-youtube106]").click();
+      await visible("#yt106 [data-publish114='2']");
+    };
+    assert.equal(yt.cards[0].id,"0000H");
+    await reopen114();
+    const partial=await picks114();
+    assert.equal(partial.length,2);
+    assert.ok(!partial.includes("0000H"));
+    assert.equal(await el("#yt106 [data-publish114='1']").count(),0);
+    await ytButton("Close YouTube puzzles").click();
+    await reopen114();
+    assert.ok((await picks114()).every(id=>!partial.includes(id)));
+    assert.equal(yt.cards.length,1);
+    await ytButton("Close YouTube puzzles").click();
+    yt.cards=[];
+    await reopen114();
+    const initial=await picks114();
+    assert.equal(new Set(initial).size,3);
+    await ytButton("Shuffle picks").click();
+    const next=await picks114();
+    assert.ok(next.every(id=>!initial.includes(id)));
+    assert.equal(yt.cards.length,0);
+    await el("#yt106 .yt-look114").first().click();
+    const previewFen=require("../assets/problems.json").find(p=>p[0]===next[0])[1];
+    await sameBoard(previewFen.split(" ")[1]==="w"?"a":"h");
+    await ytButton("Back to picks").click();
+    assert.deepEqual(await picks114(),next);
+    for(let slot=1;slot<=3;slot++){
+      await ytButton("Publish puzzle "+slot).click();
+      await el("#yt106 [data-publish114='"+slot+"']").waitFor({state:"detached"});
+      assert.deepEqual(yt.cards.map(c=>c.id),next.slice(0,slot));
+      assert.deepEqual(await picks114(),next.slice(slot));
+    }
+    assert.equal(await el("#yt106 .yt-row").count(),3);
+    assert.equal(await el("#yt106 [data-publish114]").count(),0);
+    await ytButton("Close YouTube puzzles").click();
+    console.log("Random publisher suggestions, preview, partial day and three posts passed",width);
     await mounted("home");
     await sync();
     phase="member coach memory and weekly report";

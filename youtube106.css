@@ -108,3 +108,28 @@ body.member94 #dashboard62 .deck78 {
 @container(min-width:821px){
  body.member94 #dashboard62 .deck78 .card78 {min-height:82px;padding-block:7px}
 }
+
+/* Owner tools are scoped to today's remaining slots. */
+#yt106 .yt-picks114 {padding:0;margin:4px 0 14px;background:none;border:0;box-shadow:none}
+#yt106 .yt-pick114 {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;
+ border:1px solid #ffffff1c;border-radius:13px;background:#ffffff08;
+ margin-top:8px;padding:8px
+}
+#yt106 .yt-pick114 button.yt-look114 {
+ display:grid;text-align:left;justify-items:start;gap:3px;
+ color:#faf6f0!important;padding:4px;min-width:0;max-width:100%;
+ background:none!important;box-shadow:none;border:0;
+ white-space:normal;overflow-wrap:anywhere;font:600 15px/1.3 var(--sans94,system-ui)
+}
+#yt106 .yt-look114 small {font-size:12px;font-weight:500;color:#f4d898}
+#yt106 button[data-publish114] {
+ background:#f5d38e!important;color:#251626!important;min-height:46px;
+ min-width:0;width:auto;white-space:nowrap;font-weight:700
+}
+#yt106 article>button[data-publish114] {width:100%}
+@media(max-width:360px){
+ #yt106 .yt-pick114 {gap:2px;padding:5px}
+ #yt106 .yt-pick114 button.yt-look114 {font-size:14px}
+ #yt106 button[data-publish114] {padding:6px 8px;font-size:13px}
+}

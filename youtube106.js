@@ -124,6 +124,7 @@ function open(slot=0,day="",mode=""){
   returnURL=location.href===link?location.pathname:location.href;
   history.replaceState(null,"",link);
   clear();
+  shufflePicks();
   modal.showModal();
   note("Loading today’s challenges…");
   if(mode==="ready"||mode==="playing")request("start",{slot,day},slot);
@@ -152,14 +153,104 @@ window.addEventListener("identityChanged",()=>{modal.close();showFeed(null);});
 
 const status=c=>({ready:"Start · 30s",playing:"Resume",missed:"Missed",expired:"Time up",
   closed:"Closed",solved:seconds(c.ms),preview:"Published · Preview"})[c.state];
+// Suggestions are ephemeral. Only an explicit press of Publish writes a slot.
+const suggestions=new Map();
+let lastPositions=new Set();
+const positionKey=fen=>fen.split(" ",4).join(" ");
+const usedToday=([id,fen])=>state.cards.some(c=>c.id===id || c.fen && positionKey(c.fen)===positionKey(fen));
+const themeName=t=>t.replace(/([A-Z0-9])/g," $1").replace(/^./,c=>c.toUpperCase());
+function shufflePicks(){
+  lastPositions=new Set([...suggestions.values()].map(p=>positionKey(p[1])));
+  suggestions.clear();
+}
+function unambiguous(puzzle){
+  // The ranked scorer accepts only one line. Avoid multiple mating finishes.
+  const [,fen,moves]=puzzle;
+  if(!moves?.length||moves.length%2===0)return false;
+  try{
+    const before=position(fen,moves.slice(0,-1));
+    return before.moves().filter(m=>m.endsWith("#")).length<=1;
+  }catch{return false;}
+}
+function nextPick(options,taken){
+  while(options.length){
+    const i=Math.floor(Math.random()*options.length);
+    const candidate=options[i];
+    options[i]=options[options.length-1];
+    options.pop();
+    const key=positionKey(candidate[1]);
+    if(!taken.has(key)&&!lastPositions.has(key)&&unambiguous(candidate))return candidate;
+  }
+}
+function publishButton(root,slot,puzzle){
+  const id=puzzle[0],day=state.day;
+  const send=button(root,"Publish puzzle "+slot,()=>{
+    if(loading||!send.isConnected||!state.owner||state.previous||day!==state.day||
+       state.cards.some(c=>c.slot===slot)||usedToday(puzzle))return;
+    send.disabled=true;
+    send.textContent="Publishing…";
+    request("post",{id,slot});
+  },"yt-gold");
+  send.dataset.publish114=String(slot);
+}
+function previewPick(slot,puzzle){
+  clear();
+  const nav=action();
+  button(nav,"Back to picks",list);
+  add(nav,"strong","Puzzle "+slot+" · "+puzzle[0]);
+  add(body,"p",themeName(puzzle[4])+" · "+puzzle[3]+" rating");
+  playback(body,puzzle[1],puzzle[2]);
+  note("Publishing locks this slot until midnight Pacific.");
+  publishButton(body,slot,puzzle);
+}
+async function ownerPicks(root){
+  const ticket=version,slots=[1,2,3].filter(slot=>!state.cards.some(c=>c.slot===slot));
+  root.setAttribute("aria-label","Random puzzle suggestions");
+  root.setAttribute("aria-busy","true");
+  root.textContent="Choosing puzzles…";
+  try{
+    bank??=await puzzles();
+    if(ticket!==version||!root.isConnected)return;
+    for(const [slot,p] of suggestions)if(!slots.includes(slot)||usedToday(p))suggestions.delete(slot);
+    const taken=new Set([...suggestions.values()].map(p=>positionKey(p[1])));
+    const options=bank.filter(p=>!usedToday(p));
+    for(const slot of slots){
+      if(suggestions.has(slot))continue;
+      const pick=nextPick(options,taken);
+      if(!pick)throw Error();
+      suggestions.set(slot,pick);
+      taken.add(positionKey(pick[1]));
+    }
+    root.replaceChildren();
+    const bar=add(root,"div","","yt-actions");
+    add(bar,"strong","Random picks");
+    button(bar,"Shuffle picks",()=>{if(!loading){shufflePicks();ownerPicks(root);}});
+    add(root,"p","Preview any pick or publish it now. Published slots stay locked until midnight Pacific.");
+    for(const slot of slots){
+      const puzzle=suggestions.get(slot);
+      const row=add(root,"div","","yt-pick114");
+      row.dataset.id=puzzle[0];
+      const preview=button(row,"",()=>previewPick(slot,puzzle),"yt-look114");
+      preview.setAttribute("aria-label","Preview puzzle "+slot+" · "+puzzle[0]);
+      add(preview,"strong",themeName(puzzle[4]));
+      add(preview,"small","Preview · "+puzzle[3]+" Elo");
+      publishButton(row,slot,puzzle);
+    }
+  }catch{
+    if(ticket!==version||!root.isConnected)return;
+    root.textContent="Couldn’t load suggestions. ";
+    button(root,"Try again",()=>ownerPicks(root));
+  }finally{root.removeAttribute("aria-busy");}
+}
 function list(){
   clear();
   const {day,owner,previous,cards,leaders}=state;
   const bar=action();
   add(bar,"strong",(previous?"Yesterday":"Today")+" · "+day);
   button(bar,previous?"Today":"Yesterday",()=>request(previous?"list":"yesterday"));
-  add(body,"p","30 seconds each. One attempt per puzzle. A wrong move ends the attempt. Most solved wins, then fastest combined time on solved puzzles. Resets at midnight Pacific.");
-  if(!cards.length)note(previous?"No puzzles were posted.":"No puzzles yet. Check back when the next Short drops.");
+  if(owner&&!previous&&cards.length<3)ownerPicks(add(body,"section","","yt-picks114"));
+  else add(body,"p","30 seconds each. One attempt per puzzle. A wrong move ends the attempt. Most solved wins, then fastest combined time on solved puzzles. Resets at midnight Pacific.");
+  if(!cards.length&&(!owner||previous))note(previous?"No puzzles were posted.":"No puzzles yet. Check back when the next Short drops.");
   for(const c of cards){
     const row=add(body,"div","","yt-row");
     add(row,"strong","Puzzle "+c.slot+(owner?" · "+c.id:""));
@@ -167,9 +258,9 @@ function list(){
     button(row,status(c),()=>live?request("start",{slot:c.slot},c.slot):review(c),live?"yt-gold":"");
   }
   if(owner&&!previous){
-    if(cards.length)note("Published on Home and in Puzzles. Your previews do not count toward scores.");
+    if(cards.length===3)note("Published on Home and in Puzzles. Your previews do not count toward scores.");
     const bar=action();
-    if(cards.length<3)button(bar,"Pick a puzzle · "+cards.length+"/3",picker,"yt-gold");
+    if(cards.length<3)button(bar,"Pick a puzzle manually",picker);
     else add(bar,"small","All three puzzles published.");
     button(bar,"Copy challenge link",async e=>{
       const b=e.currentTarget;
@@ -313,7 +404,7 @@ async function picker(){
   search.oninput=()=>show(0);
   const preview=add(body,"div");
   function show(index){
-    const results=bank.filter(([id,fen,line,r,t])=>!state.cards.some(c=>c.fen===fen)
+    const results=bank.filter(([id,fen,line,r,t])=>!usedToday([id,fen])
       &&(!theme.value||theme.value===t)&&(!+rating.value||+rating.value===(r<1000?1:r<1600?2:3))
       &&id.toLowerCase().includes(search.value.trim().toLowerCase()));
     preview.replaceChildren();
@@ -334,5 +425,7 @@ async function picker(){
       }
     },"yt-gold");
   }
-  show(0);
+  const available=bank.filter(p=>!usedToday(p));
+  const start=available.findIndex(p=>p[0]===suggestions.get([1,2,3].find(n=>!state.cards.some(c=>c.slot===n)))?.[0]);
+  show(start<0?Math.floor(Math.random()*available.length):start);
 }

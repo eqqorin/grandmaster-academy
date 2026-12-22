@@ -1,10 +1,10 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "113";
+const cacheName = prefix + "114";
 const files = [
   ...["messages112","social113","player113","positions113","duel113"].flatMap(k=>[k+".js?v=113",k+".css?v=113"]),
   "chat112.css?v=112",
   ...["share112","challenge112"].flatMap(k=>[k+".js?v=112",k+".css?v=112"]),
-  "youtube106.js?v=108","youtube106.css?v=109",
+  "youtube106.js?v=114","youtube106.css?v=114",
   "playtest104.js?v=105","playtest104.css?v=104",
   "beta-account100.css?v=100","beta-account100.js?v=105","beta-status100.js?v=102",
   ...["coach99","ghost99","puzzle-log99","queue99","race99"].flatMap(k=>[k+".js?v=99",k+".css?v=99"]),
