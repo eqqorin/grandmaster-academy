@@ -1,5 +1,6 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
+import { installPgn123 } from "./pgn123.js?v=123";
 import { saveImport } from "./match-history97.js?v=97";
 import { request } from "./online.js?v=123";
 import { nextDrills, record, complete, initTraining } from "./training.js?v=123";
@@ -737,6 +738,25 @@ el("load66").onclick = () => {
     message("Invalid position. " + e.message);
   }
 };
+function loadLine(history) {
+  for (const m of history) {
+    game.move(m.lan);
+    const item = { parent: cursor, move: m.lan, san: m.san, next: [] };
+    cursor.next.push(item);
+    cursor = item;
+  }
+  render();
+  record("import");
+}
+installPgn123({
+  checkPosition: checked,
+  isActive: () => active === "analysisBoard",
+  hasLine: () => base !== start || tree.next.length > 0,
+  loadLine: ({history}) => {
+    init(history[0].before);
+    loadLine(history);
+  },
+});
 el("importGame").insertAdjacentHTML(
   "beforeend",
   '<form class="panel stack66" id="paste66"><label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label><label>Or paste one game<textarea id="text66" required maxlength="32000" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label><small>Up to 240 half-moves. The main line is imported without comments or variations.</small><button class="primary" value="analysis">Open in analysis</button><label>My side for review<select id="importSide79"><option value="w">White</option><option value="b">Black</option></select></label><button value="review">Review and find turning points</button><p id="error66" role="status"></p></form>',
@@ -773,14 +793,7 @@ el("paste66").onsubmit = (e) => {
       return;
     }
     setTool("analysisBoard", fen);
-    for (const m of history) {
-      game.move(m.lan);
-      const item = { parent: cursor, move: m.lan, san: m.san, next: [] };
-      cursor.next.push(item);
-      cursor = item;
-    }
-    render();
-    record("import");
+    loadLine(history);
   } catch {
     el("error66").textContent =
       "Check the PGN. Use one legal game with 1 to 240 half-moves.";

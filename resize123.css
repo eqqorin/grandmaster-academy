@@ -1,0 +1,67 @@
+.resizeBox123 {display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;align-self:start}
+.resizeBox123:has(>.resizeSurface123[hidden]),.resizeBox123:has(>#rushBoard:empty){display:none!important}
+.resizeBox123>.resizeSurface123{margin-inline:auto!important;box-sizing:border-box}
+html:not([data-sized123]) body:not([data-focus84]) .resizeBox123>:is(.resizeSurface123,#aboard,#liveBoard){
+  max-width:min(100%,max(240px,calc(100svh - 72px)))!important
+}
+html[data-sized123] body .resizeBox123>:is(.resizeSurface123,#aboard,#liveBoard) {
+  width:min(100%,var(--boardSize123),max(240px,calc(100svh - 72px)))!important;
+  max-width:100%!important
+}
+html[data-sized123] #gameReview #stage70 {width:100%}
+html[data-sized123] #stage70 .resizeBox123 .position70 {
+  width:min(100%,calc(var(--boardSize123) + 29px),max(269px,calc(100svh - 43px)))!important
+}
+html[data-sized123] #stage70.wide71 .resizeBox123 .position70 {
+  width:min(100%,var(--boardSize123),max(240px,calc(100svh - 72px)))!important
+}
+#stage70:not(.wide71) .resizeBar123 {position:relative;right:14px}
+#retryGames #workbench66 .resizeBox123,#rush.running88 .resizeBox123 {grid-column:1/-1}
+body[data-focus84=arena] #arena .panel:has(#aboard)>.resizeBox123:has(>#aboard),body[data-focus84] #boardPanel>.resizeBox123{
+  display:block!important;flex-shrink:0
+}
+html[data-sized123] body[data-focus84] .resizeBox123 :is(#aboard,#liveBoard) {
+  width:min(100%,var(--boardSize123),max(180px,calc(100dvh - 238px)))!important
+}
+@media(orientation:landscape) and (max-height:550px){
+  html[data-sized123] body[data-focus84] .resizeBox123 :is(#aboard,#liveBoard){
+    width:min(100%,var(--boardSize123),max(180px,calc(100dvh - 130px)))!important
+  }
+}
+@media(min-width:801px){
+  html[data-sized123] #gameReview .layout70 {
+    grid-template-columns:minmax(0,min(calc(100% - 379px),max(53%,calc(var(--boardSize123) + 29px)))) minmax(355px,1fr)
+  }
+}
+@media(min-width:981px){
+  html[data-sized123] body:not([data-focus84]) main :is(#workbench66,#train .layout,#lab .layout,#arena .layout,#tactics .layout,#catalogtrain .layout,#match):has(> :first-child > .resizeBox123){
+    grid-template-columns:minmax(0,min(calc(100% - 390px),max(560px,calc(var(--boardSize123) + 44px)))) minmax(0,1fr);
+  }
+}
+.resizeBox123 .resizeBar123 {
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  max-width:100%;margin:2px auto 0;min-height:28px;
+  color:var(--ui-muted,#d4c9df);font:600 12px/1 system-ui;
+  font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none
+}
+.resizeBar123[hidden],html:not([data-sized123]) .resizeReset123{display:none!important}
+.resizeBox123 .resizeGrip123,.resizeBox123 .resizeReset123{
+  display:grid;box-sizing:border-box;place-items:center;min-height:28px;
+  border-radius:6px;cursor:pointer;color:inherit;touch-action:manipulation
+}
+.resizeBox123 .resizeGrip123{
+  width:34px;cursor:nwse-resize;touch-action:none;-webkit-touch-callout:none
+}
+.resizeGrip123::before{
+  content:"";width:17px;height:17px;
+  background:linear-gradient(135deg,transparent 44%,currentColor 45% 51%,transparent 52% 62%,currentColor 63% 69%,transparent 70% 80%,currentColor 81% 87%,transparent 88%);
+}
+.resizeBar123 :is(.resizeGrip123,.resizeReset123):is(:hover,:focus-visible),.resizeBar123.drag123 .resizeGrip123{
+  color:var(--ui-accent,#f1cd86);background:color-mix(in srgb,currentColor 10%,transparent)
+}
+.resizeBar123 :focus-visible{outline:2px solid var(--ui-accent,#f1cd86);outline-offset:1px}
+.resizeBar123:is(.drag123,:focus-within)::before{content:attr(data-size);margin-right:auto}
+html[data-resizing123],html[data-resizing123] *{cursor:nwse-resize!important;user-select:none!important;-webkit-user-select:none!important}
+@media(pointer:coarse){
+  .resizeBox123 .resizeGrip123,.resizeBox123 .resizeReset123{min-height:36px;min-width:42px}
+}

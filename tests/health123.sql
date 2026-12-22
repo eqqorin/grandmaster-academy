@@ -19,6 +19,7 @@ begin
   assert public.academy_rewards115('style','{"color":47,"font":"red"}')->>'error'='invalid';
   assert public.academy_rewards115('style','{"color":47,"font":6}')->>'error'='invalid';
   x:=public.academy_rewards115('style','{"color":47,"font":5}');
+  assert x->'items' @> '[{"id":"shorts","label":"Daily Sprint puzzles solved"}]';
   assert x @> '{"style":{"color":47,"font":5},"frame":"diamond117"}',x;
   assert public.academy_rewards115('showcase','{"ids":["bogus"]}')->>'error'='locked';
   assert public.academy_rewards115('showcase','{"ids":["veteran"]}')->>'error'='locked';

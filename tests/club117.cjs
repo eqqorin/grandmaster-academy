@@ -50,32 +50,20 @@ module.exports=function club117(handle,admin){
     const dialog=page.locator("#club117");
     const tab=name=>dialog.locator("[data-target="+name+"]");
     const button=name=>dialog.getByRole("button",{name,exact:true});
-    const open=()=>page.locator("#ways115 [data-club117=daily]").click();
+    assert.equal(await page.locator("[data-club117=daily]").count(),0);
+    const open=async()=>{
+      await page.evaluate(()=>window.page("circle"));
+      await page.locator("#circle [data-club117=friends]").click();
+    };
     const fits=async label=>{
       const dims=await dialog.evaluate(d=>[d.clientWidth,d.scrollWidth,innerWidth]);
       assert.ok(dims[1]<=dims[0]+1&&dims[0]<=dims[2],label+" overflowed "+dims);
     };
     await open();
-    await dialog.locator(".scores117").waitFor();
-    assert.deepEqual(await dialog.locator(".scores117 strong").allTextContents(),["12","15"]);
-    assert.match(await dialog.locator(".gold117 h3").innerText(),/4 more/);
-    await button("Play 3-minute Rush").waitFor();
-    await fits("Daily score");
-    mine=target;
-    await button("Refresh").click();
-    await dialog.locator(".gold117 h3").filter({hasText:/tied/}).waitFor();
-    mine=18;
-    await button("Refresh").click();
-    await dialog.locator(".gold117 h3").filter({hasText:/ahead by 3/}).waitFor();
-    // Verify the generated preview, without sending or downloading anything.
-    await button("Share score").click();
-    const preview=page.locator("#art117[open]");
-    await preview.locator("#saveArt117[download]").waitFor();
-    await page.waitForFunction(()=>document.querySelector("#art117[open] img")?.naturalWidth>0);
-    assert.deepEqual(await preview.locator("img").evaluate(i=>[i.naturalWidth,i.naturalHeight]),[1080,1350]);
-    await preview.locator("#closeArt117").click();
-    await preview.waitFor({state:"hidden"});
-
+    assert.equal(await tab("daily").count(),0);
+    await tab("training").click();
+    await dialog.locator(".training117 .mastery117").waitFor();
+    await fits("Training");
     await tab("friends").click();
     const rows=dialog.locator(".rivals117 > div");
     await button("Challenge Eqqo").waitFor();
@@ -137,7 +125,8 @@ module.exports=function club117(handle,admin){
     host=false;
     await button("Close challenges").click();
     await dialog.waitFor({state:"hidden"});
-    console.log("Daily founder score, friend points and founder session controls passed",page.viewportSize().width);
+    await page.evaluate(()=>window.page("home"));
+    console.log("Training, friend points and founder session controls passed",page.viewportSize().width);
   }
   return {rpc,check};
 };

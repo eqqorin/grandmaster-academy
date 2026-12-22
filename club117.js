@@ -2,13 +2,12 @@ import { mountTraining117 } from "./training117.js?v=123";
 import { signedIn } from "./account.js?v=122";
 import { rpc } from "./gallery.js?v=122";
 import { challenge112 } from "./challenge112.js?v=122";
-import { playCup117 } from "./weekly115.js?v=123";
 
 const byId=id=>document.getElementById(id);
 const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");
 const request=(op,payload={})=>rpc("academy_club117",{op,payload});
-const title={daily:"Beat the Founder",friends:"Friend rivalries",session:"Founder’s Challenge",training:"Training"};
-const tabs={daily:"Daily",friends:"Friends",session:"Founder",training:"Training"};
+const title={friends:"Friend rivalries",session:"Founder’s Challenge",training:"Training"};
+const tabs={friends:"Friends",session:"Sessions",training:"Training"};
 const clock=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",timeZoneName:"short"});
 const hour=d=>clock.format(new Date(d));
 const date=d=>new Date(d).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
@@ -63,34 +62,6 @@ function rivalries(root,data){
   });
   add(list,"small","Only completed games with moves count. Points belong to your opponent.");
 }
-function daily(root,data){
-  const card=section(root);
-  card.classList.add("gold117");
-  add(card,"small","RANKED PUZZLE RUSH  ·  "+data.date+" PT");
-  const played=Number.isFinite(data.mine),target=Number.isFinite(data.target);
-  let headline=data.host?(played?"Your score to beat":"Set today’s score"):
-    !data.founder?"Founder unavailable":!target?"The founder hasn’t played yet":
-    !played?"Can you beat "+data.target+"?":data.mine>data.target?"You’re ahead by "+(data.mine-data.target):
-    data.mine===data.target?"You’re tied":(data.target-data.mine+1)+" more to take the lead";
-  add(card,"h3",headline);
-  const scores=add(card,"div","","scores117");
-  for(const [who,score] of (data.host?[["Your best",data.mine]]:[["Your best",data.mine],[data.founder||"Founder",data.target]])){
-    const cell=add(scores,"div");add(cell,"span",who);add(cell,"strong",score??"—");
-  }
-  add(card,"p","Your best completed 3-minute Mixed run counts here and in the Weekly Cup. Scores reset at midnight Pacific.");
-  const controls=add(card,"div","","actions117");
-  const feedback=note(card);
-  const play=action(controls,"Play 3-minute Rush",()=>playCup117(root,play,feedback),"primary");
-  if(played)action(controls,"Share score",()=>share117(data.mine+" solved","Ranked 3-minute Puzzle Rush · "+data.date,"rush",feedback));
-  const session=section(root,"Play the founder");
-  add(session,"p","See when the next live game session is scheduled and add your name to the list.");
-  action(session,"Founder’s Challenge",()=>open("session"));
-}
-async function share117(headline,caption,go,output){
-  const {shareCard}=await import("./training.js?v=123");
-  return shareCard(headline,caption,new URL("./?go="+go,location.href).href,output);
-}
-
 const problems={conflict:"A session is already scheduled. Refresh to see it.",expired:"This session changed. Refresh to see the current schedule.",
   date:"Choose a future time within the next 90 days.",limit:"Please wait a minute before refreshing."};
 function schedule(root,data){
@@ -182,7 +153,6 @@ async function open(tab){
     if(!data||data.error||(tab==="session"?typeof data.host!=="boolean":!Array.isArray(data.friends)))throw Error();
     root.replaceChildren();
     const panel=add(root,"div","","competition117");
-    if(tab==="daily")daily(panel,data);
     if(tab==="friends")rivalries(panel,data);
     if(tab==="session" ){
       schedule(panel,data);

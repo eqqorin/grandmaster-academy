@@ -176,6 +176,20 @@ module.exports = async function navigation98(browser, baseURL, width) {
           await click("#flip66");
           assert.notEqual(await first.getAttribute("data-square"),before);
           await click("#flip66");
+          const upload=text=>loc("#analysisFile123").setInputFiles({
+            name:"local.pgn",mimeType:"application/x-chess-pgn",buffer:Buffer.from(text)
+          });
+          await upload("1. e4 e5 2. Nf3 Nc6 *");
+          const status=loc("#analysisFile123Status");
+          await status.filter({hasText:"Loaded 4 half-moves"}).waitFor();
+          const position=await loc("#fen66").inputValue();
+          assert.match(position,/2n5/);
+          await upload("1. e5 *");
+          await status.filter({hasText:/illegal/}).waitFor();
+          assert.equal(await loc("#fen66").inputValue(),position);
+          await click("#reset66");
+          await click("#next66");
+          assert.match(await loc("#fen66").inputValue(),/4P3/);
         }
       });
     }

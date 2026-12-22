@@ -7,7 +7,7 @@ const modal=document.querySelector("#yt106"), body=modal.querySelector("article"
 // appearance.js observes boards at startup. Keep this board across dialog views
 // so the same observer paints the player's chosen set and edge coordinates.
 const grid=modal.querySelector(".yt-board");
-const link=new URL("?go=youtube",location.href).href;
+const link=new URL("?go=sprint",location.href).href;
 const pieceTypes="kqrbnp", names=["king","queen","rook","bishop","knight","pawn"];
 let version=0, tick, state, bank, loading=false;
 function add(parent,tag,text="",cls=""){
@@ -139,7 +139,7 @@ modal.addEventListener("close",()=>{
   refreshFeed(true);
 });
 document.querySelectorAll("[data-youtube106]").forEach(b=>b.onclick=()=>open());
-const linked=new URLSearchParams(location.search).get("go")==="youtube";
+const linked=["sprint","youtube"].includes(new URLSearchParams(location.search).get("go"));
 window.addEventListener("academyReady",()=>linked?open():refreshFeed(true),{once:true});
 window.addEventListener("visit",({detail})=>{
   if(detail==="home"||detail==="lab")refreshFeed();
@@ -250,7 +250,7 @@ function list(){
   button(bar,previous?"Today":"Yesterday",()=>request(previous?"list":"yesterday"));
   if(owner&&!previous&&cards.length<3)ownerPicks(add(body,"section","","yt-picks114"));
   else add(body,"p","30 seconds each. One attempt per puzzle. A wrong move ends the attempt. Most solved wins, then fastest combined time on solved puzzles. Resets at midnight Pacific.");
-  if(!cards.length&&(!owner||previous))note(previous?"No puzzles were posted.":"No puzzles yet. Check back when the next Short drops.");
+  if(!cards.length&&(!owner||previous))note(previous?"No puzzles were posted.":"No puzzles yet today. Check back later for the next sprint.");
   for(const c of cards){
     const row=add(body,"div","","yt-row");
     add(row,"strong","Puzzle "+c.slot+(owner?" · "+c.id:""));
@@ -273,7 +273,7 @@ function list(){
     const total=solved.reduce((n,c)=>n+c.ms,0);
     button(action(),"Share score",async()=>{
       const {shareCard}=await import("./training.js?v=123");
-      shareCard(solved.length+" of "+cards.length+" solved","YouTube Challenges · "+seconds(total)+" · "+day,link,body);
+      shareCard(solved.length+" of "+cards.length+" solved","Daily Sprint · "+seconds(total)+" · "+day,link,body);
     });
   }
   const title=action();
@@ -388,7 +388,7 @@ function review(c){
   button(bar,"Standings",list);
   if(c.state==="solved")button(bar,"Share result",async()=>{
     const {shareCard}=await import("./training.js?v=123");
-    shareCard(seconds(c.ms),"YouTube puzzle "+c.slot+" · "+state.day,link,body);
+    shareCard(seconds(c.ms),"Daily Sprint · Puzzle "+c.slot+" · "+state.day,link,body);
   });
   playback(body,c.fen,c.moves);
 }

@@ -17,7 +17,7 @@ const groups=[
     ["dm","Private messages"],["friend","Friend activity"],["support","Support replies"]
   ]],
   ["Academy",[
-    ["founder","Founder’s Challenge"],["youtube","YouTube puzzles"],
+    ["founder","Founder’s Challenge"],["youtube","Daily Sprint"],
     ["chest","Reward chest ready"],["streak","Streak reminders"],
     ["overtaken","Leaderboard changes"],["report","Weekly report"],
     ["announcement","Academy announcements"]

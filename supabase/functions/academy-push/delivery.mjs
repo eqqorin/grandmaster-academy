@@ -10,7 +10,7 @@ const copy={
   friend:["New friend request","Visit Friends to see who added you."],
   support:["Support update","Open My requests to see the update."],
   founder:["Founder’s Challenge","The next session is coming up. See the schedule and join."],
-  youtube:["YouTube Challenges","Today’s puzzles are live. You have 30 seconds per puzzle."],
+  youtube:["Daily Sprint","Today’s puzzles are live. You have 30 seconds per puzzle."],
   chest:["Your Mystery Chest is ready","Open your daily reward."],
   streak:["Keep your streak alive","Sign in before midnight Pacific to keep your streak."],
   overtaken:["Weekly Cup update","Someone moved ahead of you. Check the standings."],

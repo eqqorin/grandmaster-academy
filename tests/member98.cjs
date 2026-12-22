@@ -42,7 +42,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   let onlineTotal=7, automaticFriend=false, welcomeReads=0;
   const welcome={sender:"Eqqo",body:"Hey "+handle+", welcome to Grandmaster Academy! ♟",sent:new Date().toISOString(),unread:true};
   let betaStatus=null, betaFull=setupOnly==="full";
-  let failBetaOnce="";
+  let failBetaOnce="",betaUnavailable=false;
   const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};
   const feedback="The <review> was helpful, but I'd change the menu.";
   const title=mobile?"Royal Scout":"First Knight", reference="LOCAL104TESTONLY";
@@ -146,6 +146,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
           const {op,payload}=body;
           if(op==="title")return send({title:tester&&test.stage==="paid"?title:null});
+          if(betaUnavailable&&op==="mine")return send({message:"Temporary interruption"},503);
           if(op===failBetaOnce){
             failBetaOnce="";
             return send({message:"Temporary interruption"},503);
@@ -420,10 +421,12 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await el("#board [data-square=e1]").click();
     await el("#playtestProgress").filter({hasText:"5 of 5"}).waitFor();
     assert.deepEqual(challengeActions,["open","move"]);
-    failBetaOnce="mine";
+    // Block all overlapping startup refreshes until the retry UI is visible.
+    betaUnavailable=true;
     await el("#playtestBack").click();
     await mounted("account");
     await visible("#betaMember100 [data-op=mine]");
+    betaUnavailable=false;
     await el("#betaMember100 [data-op=mine]").click();
     await visible("#feedback104");
     const response=el("#feedback104");
@@ -676,7 +679,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     phase="sign-in XP, title, avatar frame, invitations and Weekly Cup";
     await growth.player(page);
     if(!firstVisit){
-      phase="daily founder score, friend rivalries and live session scheduling";
+      phase="training, friend rivalries and live session scheduling";
       await club117.check(page);
     }
 
@@ -814,7 +817,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.ok(savedReview.blunders>=1);
     await page.waitForFunction(n=>document.querySelector("#revision").textContent.startsWith("Cloud revision "+n+" "),progress.revision);
     phase="YouTube competition and owner library";
-    await go("?go=youtube");
+    await go("?go=sprint");
     await visible("#yt106[open] .yt-row");
     phase="YouTube reload with expired access and fresh tab storage";
     await page.evaluate(()=>{
@@ -825,7 +828,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     });
     await page.reload({waitUntil:"domcontentloaded"});
     await visible("#yt106[open] .yt-row");
-    assert.equal(new URL(page.url()).search,"?go=youtube");
+    assert.equal(new URL(page.url()).search,"?go=sprint");
+    assert.equal(await el("#yt-title106").textContent(),"Daily Sprint");
     assert.equal(await page.evaluate(()=>window.academyLocalProfile),user.id);
     await sync();
     const ytButton=name=>el("#yt106").getByRole("button",{name});
@@ -858,6 +862,15 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await ytButton("Standings").click();
     await visible("#yt106 .yt-me");
     assert.match(await el("#yt106 .yt-me").innerText(),/3\.800s/);
+    // Verify the generated preview, without sending or downloading anything.
+    await ytButton("Share score").click();
+    const preview=page.locator("#art117[open]");
+    await preview.locator("#saveArt117[download]").waitFor();
+    await page.waitForFunction(()=>document.querySelector("#art117[open] img")?.naturalWidth>0);
+    assert.deepEqual(await preview.locator("img").evaluate(i=>[i.naturalWidth,i.naturalHeight]),[1080,1350]);
+    await preview.locator("#closeArt117").click();
+    await preview.waitFor({state:"hidden"});
+
     yt.owner=true;
     yt.cards=[];
     await ytButton("Refresh").click();
@@ -870,7 +883,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     page.once("dialog",d=>d.accept());
     await ytButton("Publish puzzle 1").click();
     await visible("#yt106 .yt-row");
-    await ytButton("Close YouTube puzzles").click();
+    await ytButton("Close Daily Sprint").click();
     await visible("#youtubeHome108 .ytFeed108 button[data-state=preview]");
     assert.match(await el("#youtubeHome108").innerText(),/Published/);
     phase="YouTube owner random picks";
@@ -885,11 +898,11 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(partial.length,2);
     assert.ok(!partial.includes("0000H"));
     assert.equal(await el("#yt106 [data-publish114='1']").count(),0);
-    await ytButton("Close YouTube puzzles").click();
+    await ytButton("Close Daily Sprint").click();
     await reopen114();
     assert.ok((await picks114()).every(id=>!partial.includes(id)));
     assert.equal(yt.cards.length,1);
-    await ytButton("Close YouTube puzzles").click();
+    await ytButton("Close Daily Sprint").click();
     yt.cards=[];
     await reopen114();
     const initial=await picks114();
@@ -911,7 +924,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     }
     assert.equal(await el("#yt106 .yt-row").count(),3);
     assert.equal(await el("#yt106 [data-publish114]").count(),0);
-    await ytButton("Close YouTube puzzles").click();
+    await ytButton("Close Daily Sprint").click();
     console.log("Random publisher suggestions, preview, partial day and three posts passed",width);
     await mounted("home");
     await sync();

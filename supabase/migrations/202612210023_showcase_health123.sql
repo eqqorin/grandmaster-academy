@@ -35,6 +35,15 @@ begin
     data:=academy.rewards_api115(op,payload);
   end if;
   if data is null or data?'error' or data->>'handle' is null then return data; end if;
+  -- Preserve existing achievement IDs, history and deep links from Shorts.
+  if data?'items' then
+    data:=jsonb_set(data,'{items}',(
+      select jsonb_agg(case when item->>'label' like 'YouTube %'
+        then jsonb_set(item,'{label}',to_jsonb(replace(item->>'label','YouTube','Daily Sprint')))
+        else item end order by pos)
+      from jsonb_array_elements(data->'items') with ordinality catalog(item,pos)
+    ));
+  end if;
   if op='showcase' then
     select coalesce(jsonb_agg(jsonb_build_object('id',a->>'id','kind',a->>'kind',
       'name',a->>'name','label',a->>'label','goal',a->'goal') order by pin.ord),'[]')

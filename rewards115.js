@@ -116,14 +116,14 @@ function guide117(parent,group,data){
   if(group==="youtube" && data.youtube){
     const {current,best,today}=data.youtube;
     const line=add(parent,"div","between115");
-    add(line,"strong","","YouTube streak · "+days(current));
+    add(line,"strong","","Daily Sprint streak · "+days(current));
     add(line,"b","","Best · "+days(best));
     add(parent,"div","",today==="solved"?"Today counts toward your streak.":today==="none"?
       "No challenge published yet today.":"Solve one of today’s challenges to count this day.");
     add(parent,"div","","One solve per Pacific day keeps your streak going. Days without a published challenge are skipped.");
     const link=document.querySelector("#youtubeHome108 [data-youtube106]");
     if(link){
-      const view=add(parent,"button","record115","YouTube challenges");
+      const view=add(parent,"button","record115","Daily Sprint");
       view.append(icon("arrow"));
       view.onclick=()=>{parent.closest("dialog")?.close();link.click();};
     }
@@ -313,7 +313,7 @@ export function mountRewards115(root,data) {
   refresh();
   const categories={...groups};
   if(data.chest){
-    Object.assign(categories,{chest:"Chest",youtube:"YouTube",prestige:"Prestige"});
+    Object.assign(categories,{chest:"Chest",youtube:"Sprint",prestige:"Prestige"});
     filters.classList.add("extended117");
   }
   for(const [key,name] of Object.entries(categories)){

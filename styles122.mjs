@@ -25,7 +25,7 @@ const groups={
   ],
   "features123.css": [
     "competition123.css", "journey123.css", "highlights123.css",
-    "showcase123.css", "titles123.css", "health123.css"
+    "showcase123.css", "titles123.css", "health123.css", "pgn123.css", "resize123.css"
   ]
 };
 export function sheets(){

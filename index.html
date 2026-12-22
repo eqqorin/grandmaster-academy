@@ -592,7 +592,7 @@
   <script type="module" src="account.js?v=122"></script>
   <script type="module" src="beta-status100.js?v=102"></script>
   <script type="module" src="beta-account100.js?v=122"></script>
-  <link rel="stylesheet" href="community122.css?v=122" />
+  <link rel="stylesheet" href="community122.css?v=123" />
   <link rel="stylesheet" href="features123.css?v=123" />
   </head>
   <body class="locked81 visit86">
@@ -1142,7 +1142,6 @@
           <button data-open115="rewards" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C3 7 4 2 7 2c2 0 4 2 5 5Zm0 0c9 0 8-5 5-5-2 0-4 2-5 5Z"/></svg><span>Rewards</span><small id="login115"></small></button>
           <button data-open115="weekly" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v1q0 6 5 6m9-7h4v1q0 6-5 6M12 14v5m-5 2h10M9 19h6"/></svg><span>Weekly Cup</span></button>
           <button data-open115="referrals" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2m3-14v6m-3-3h6"/></svg><span>Invite</span></button>
-          <button data-club117="daily" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l5 2 11 11-3 3L5 8zM14 21l7-7m-3 4 3 3M14 9l3-4 4-2-2 5-3 3M3 14l7 7m-4-3-3 3m3-5 4-4m-2 6 4-4"/></svg><span>Compete</span></button>
         </div>
         <button id="customNotice119" type="button" hidden></button>
         <div id="notices117" aria-live="polite"></div>
@@ -1183,7 +1182,7 @@
               <button class="history84" id="findGames84">Search game history</button>
             </article>
           <article class="block78" id="youtubeHome108">
-            <div class="heading78"><h2>YouTube Challenges</h2><button type="button" data-youtube106>Standings</button></div>
+            <div class="heading78"><h2>Daily Sprint</h2><button type="button" data-youtube106>Standings</button></div>
             <small>30 seconds per puzzle · One try each</small>
             <div class="ytFeed108" aria-live="polite"></div>
           </article>
@@ -1929,12 +1928,12 @@
       </div>
     </section>
     <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
-      <div id="youtubeLab108"><button type="button" data-youtube106>YouTube Challenges</button><div class="ytFeed108"></div></div>
+      <div id="youtubeLab108"><button type="button" data-youtube106>Daily Sprint standings</button><div class="ytFeed108"></div></div>
       <div class="switch78 modes97" id="puzzleModes97" aria-label="Puzzle modes" role="group">
         <button data-go="double97">Double Take</button>
         <button data-go="rush">Puzzle Rush</button>
         <a href="puzzle/">Daily puzzle</a>
-        <button type="button" data-youtube106>YouTube</button>
+        <button type="button" data-youtube106>Daily Sprint</button>
         <button data-go="guessElo">Guess the Elo</button>
         <button data-go="tactics">Starter puzzles</button>
       </div>
@@ -2175,7 +2174,7 @@
                   <div id="adminStats"></div>
                   <div class="quick116">
                     <button type="button" data-open115="analytics"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></svg><span>Player analytics<small>Usage and retention</small></span></button>
-                    <button type="button" data-youtube106><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>YouTube puzzles<small>Publish daily challenges</small></span></button>
+                    <button type="button" data-youtube106><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m6 2 2-2m-8 8 3-4"/></svg><span>Daily Sprint<small>Publish daily challenges</small></span></button>
                     <button type="button" id="goBeta116"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v7l-6 9q-.6 2 2 2h12q2.6 0 2-2l-6-9V3M8 14h8"/></svg><span>Beta testing<small id="betaHint116">Review applications</small></span></button>
                   </div>
                   <div id="breakdown116"></div>
@@ -2290,7 +2289,7 @@
   <dialog id="share112" aria-labelledby="shareTitle112"><div class="board" id="shareBoard112"></div></dialog>
   <dialog id="chatActions112" aria-labelledby="chatTitle112"></dialog>
   <dialog id="yt106" aria-labelledby="yt-title106">
-    <header><h2 id="yt-title106">YouTube Puzzles</h2><button type="button" aria-label="Close YouTube puzzles">✕</button></header>
+    <header><h2 id="yt-title106">Daily Sprint</h2><button type="button" aria-label="Close Daily Sprint">✕</button></header>
     <article><div class="board yt-board"></div></article>
   </dialog>
   </main>
@@ -2400,12 +2399,13 @@
   <script type="module" src="growth115.js?v=123"></script>
   <script type="module" src="admin116.js?v=116"></script>
   <script type="module" src="club117.js?v=123"></script>
-  <script type="module" src="push118.js?v=122"></script>
+  <script type="module" src="push118.js?v=123"></script>
   <script type="module" src="custom119.js?v=122"></script>
   <script type="module" src="routes118.js?v=123"></script>
   <script type="module" src="competition123.js?v=123"></script>
   <script type="module" src="journey123.js?v=123"></script>
   <script type="module" src="highlights123.js?v=123"></script>
+  <script defer src="resize123.js?v=123"></script>
   <script type="module" src="entry.js?v=122"></script>
   </template>
 </body>

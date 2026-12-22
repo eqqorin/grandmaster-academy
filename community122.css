@@ -1668,9 +1668,8 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 }
 
 /* club117.css */
-#dashboard62 #ways115 [data-club117] {color:var(--ui-accent)!important}
 @container (max-width:610px) {
-  #dashboard62 #ways115 {display:grid;grid-template-columns:1fr 1.20fr .82fr 1fr;gap:4px}
+  #dashboard62 #ways115 {display:grid;grid-template-columns:1fr 1.20fr .82fr;gap:4px}
   body #dashboard62 #ways115 button {padding-inline:3px;font-size:13px;min-height:44px}
   #dashboard62 #ways115 #login115 {display:none}
 }
@@ -1704,12 +1703,11 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
   display:grid;gap:12px;padding:clamp(13px,3cqi,20px);border-radius:16px;
   border:1px solid var(--ui-line);background:var(--ui-panel)
 }
-#club117 .section117.gold117 {background:linear-gradient(115deg,var(--soft94),transparent)}
 #club117 .section117 :is(p,h3) {margin:0}
 #club117 .section117 h3 {font:700 21px/1.2 var(--title94,Georgia);color:var(--ui-text)}
 #club117 .section117 :is(p,small) {color:var(--ui-muted);line-height:1.48}
 #club117 .section117 small {font-size:13px}
-#club117 .section117.gold117>small,#club117 .note117:not(:empty) {color:var(--ui-accent);font-weight:700}
+#club117 .note117:not(:empty) {color:var(--ui-accent);font-weight:700}
 #club117 .note117:empty {display:none}
 #club117 .competition117 :is(button,input,select) {
   margin:0;padding:10px;border:1px solid var(--ui-line);border-radius:10px;
@@ -1719,9 +1717,6 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 #club117 .competition117 :is(button,input,select):focus-visible {outline:2px solid var(--ui-accent)}
 #club117 .competition117 .primary {background:var(--ui-action)!important;color:var(--ui-ink)!important}
 #club117 .competition117 .reload117 {justify-self:center;padding-inline:20px}
-#club117 .scores117 {display:flex;gap:9px}
-#club117 .scores117>div {flex:1;display:grid;background:var(--ui-bg);border-radius:12px;padding:13px}
-#club117 .scores117 strong {font-size:30px;color:var(--ui-accent)}
 #club117 .actions117,#club117 .hostLine117 {display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}
 #club117 .actions117 button {flex:1 1 140px}
 #club117 .rivals117>div {display:grid;grid-template-columns:2.6fr 1fr 1fr 1fr .85fr;gap:4px;align-items:center;text-align:center;padding:9px 0}
@@ -1760,7 +1755,7 @@ body #art117 {
   background-position:calc(100% - 20px) center,calc(100% - 14px) center;
   background-repeat:no-repeat;background-size:6px 6px
 }
-body #club117 .tabs115 {grid-template-columns:.85fr 1fr 1fr 1fr}
+body #club117 .tabs115 {grid-template-columns:1fr 1fr 1fr}
 #club117 .tabs115 button {padding-inline:2px}
 
 /* push118.css */
