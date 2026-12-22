@@ -53,6 +53,8 @@ jobs:
         run: |
           trap 'docker compose down' EXIT
           docker compose up --build -d
-          curl --max-time 6 --retry 6 --retry-delay 2 --retry-connrefused --fail --silent --show-error http://127.0.0.1:8765/ | grep -q 'Synthetic tests only'
+          docker compose ps
+          curl --max-time 6 --retry 6 --retry-delay 2 --retry-all-errors --fail --silent --show-error http://127.0.0.1:8765/ -o "$RUNNER_TEMP/age-lab-index.html"
+          grep -q 'Synthetic tests only' "$RUNNER_TEMP/age-lab-index.html"
           docker compose ps
           docker compose exec -T lab python -c "from academy_age.models import ready; assert ready()"
