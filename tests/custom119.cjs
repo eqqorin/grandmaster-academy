@@ -15,6 +15,8 @@ module.exports=async(browser,baseURL,width)=>{
   const {Chess}=await import("../assets/chess.mjs");
   const id="973e3b33-b9f4-4a68-a84c-1ebcba5a9c69";
   let game;
+  let releaseMove,rejectOnce=true;
+  const pendingMove=new Promise(resolve=>{releaseMove=resolve});
   const errors=[],requests=[],contexts=[];
   function state(host){
     return {...game,opponent:host?"Blue":"Gold",host,side:host?"w":"b"};
@@ -32,7 +34,7 @@ module.exports=async(browser,baseURL,width)=>{
       if(file==="/fixture119")return route.fulfill({contentType:"text/html",body:'<!doctype html><html><head><meta charset="utf-8">'+styles+'</head>'+
        '<body class="member94" data-ui="dark" data-coords="on"><button data-custom119="matches">Custom match</button><button id="customNotice119" hidden></button>'+dialog+
        appearance+'<script type="module" src="/boot119.js"></script></body></html>'});
-      if(file==="/boot119.js")return js('import "./custom119.js?v=120";window.dispatchEvent(new Event("academyReady"));');
+      if(file==="/boot119.js")return js('import "./custom119.js?v=122";window.dispatchEvent(new Event("academyReady"));');
       if(file==="/config.js")return js('export const project=location.origin,publishable="test";');
       if(file==="/account.js")return js('export const signedIn=()=>true,access=async()=>"synthetic";');
       if(file==="/gallery.js")return js('export async function rpc(name,data){return (await fetch("/mock119",{method:"POST",body:JSON.stringify({name,...data})})).json()}');
@@ -44,6 +46,11 @@ module.exports=async(browser,baseURL,width)=>{
       if(file==="/functions/v1/academy-custom"){
         const input=req.postDataJSON();
         requests.push(input.op);
+        if(input.op==="move"&&rejectOnce){
+          rejectOnce=false;
+          await pendingMove;
+          return route.fulfill({json:{error:"network"}});
+        }
         const json=await command119(Chess,async(op,args)=>{
           if(op==="read")return state(host);
           if(op==="invite")game={id,fen:args.fen,seconds:args.seconds,whiteMs:0,blackMs:0,moves:[],status:"pending",version:1};
@@ -117,6 +124,16 @@ module.exports=async(browser,baseURL,width)=>{
     await status(b,"Your turn");
     await square(b,"e7").click();
     await square(b,"e5").click();
+    await status(b,"Sending");
+    assert.equal(await square(b,"e7").getAttribute("data-piece-signature"),"-");
+    assert.equal(await square(b,"e5").getAttribute("data-piece-signature"),"bp");
+    assert.deepEqual(game.moves,[]);
+    releaseMove();
+    await status(b,"Your turn");
+    assert.equal(await square(b,"e7").getAttribute("data-piece-signature"),"bp");
+    assert.equal(await square(b,"e5").getAttribute("data-piece-signature"),"-");
+    await square(b,"e7").click();
+    await square(b,"e5").click();
     await status(b,"Opponent");
     assert.deepEqual(game.moves,["e7e5"]);
     await a.reload();
@@ -129,7 +146,7 @@ module.exports=async(browser,baseURL,width)=>{
     a.once("dialog",d=>d.accept());
     await action(a,"Resign");
     await status(a,"Defeat");
-    await b.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
+    await b.evaluate(()=>window.dispatchEvent(new Event("online")));
     await status(b,"Victory");
     await action(b,"First");
     assert.equal(await square(b,"e7").getAttribute("data-piece-signature"),"bp");
@@ -138,8 +155,8 @@ module.exports=async(browser,baseURL,width)=>{
     await b.locator("#send119").waitFor();
     assert.equal(await b.inputValue("#moveSide119"),"b");
     assert.equal(await b.inputValue("#friend119"),"Gold");
-    assert.deepEqual(requests,["invite","accept","move","move","resign"]);
+    assert.deepEqual(requests,["invite","accept","move","move","move","resign"]);
     assert.deepEqual(errors,[]);
     console.log("Private setup, invitation, Black first, reconnect, play and replay passed",width);
-  }finally{await Promise.all(contexts.map(c=>c.close()))}
+  }finally{releaseMove();await Promise.all(contexts.map(c=>c.close()))}
 };

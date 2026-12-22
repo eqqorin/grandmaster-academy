@@ -1,7 +1,7 @@
 import {el,add} from "./state84.js?v=84";
 import {Chess} from "./assets/chess.mjs";
-import {rpc} from "./gallery.js?v=99";
-import {signedIn} from "./account.js?v=99";
+import {rpc} from "./gallery.js?v=122";
+import {signedIn} from "./account.js?v=122";
 import {isMatch,localReviews} from "./match-history97.js?v=97";
 
 const pools=["Bullet","Blitz","Rapid","Classical","Daily"];

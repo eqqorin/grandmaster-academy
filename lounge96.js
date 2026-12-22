@@ -1,9 +1,9 @@
-import { profile113, avatar113, spectate113 } from "./player113.js?v=113";
+import { profile113, avatar113, spectate113 } from "./player113.js?v=122";
 import { pickPosition113, positionCard113 } from "./positions113.js?v=113";
 import { reactions113, notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
-import { messages112 } from "./messages112.js?v=113";
-import { pickShare112, shareCard112 } from "./share112.js?v=112";
-import { challenge112 } from "./challenge112.js?v=112";
+import { messages112 } from "./messages112.js?v=122";
+import { pickShare112, shareCard112 } from "./share112.js?v=122";
+import { challenge112 } from "./challenge112.js?v=122";
 
 // AI-written queue prompts. Rotate on server time, without sending member text to an AI.
 const prompts = [
@@ -34,9 +34,21 @@ export function setupLounge(rpc, request, signedIn) {
   const notice=byId("notice96"), empty=byId("empty96");
   const wide=matchMedia("(min-width:1050px)");
   let opened=false, compact=false, enabled=false, timer, generation=0, busy=false, pending;
-  let lastSlot, connected=false;
+  let lastSlot, connected=false, deferred=false, idle=true, lastUse=0, failures=0;
   const cards=new Map();
   const active=()=>enabled && !document.hidden && !window.inMatch && signedIn();
+  // A desktop sidebar can stay visible for hours while the member is
+  // training elsewhere. Return to normal chat cadence on interaction.
+  function useLobby(){
+    lastUse=Date.now();
+    if(idle && connected && !busy && active()){
+      idle=false;
+      clearTimeout(timer);
+      timer=setTimeout(()=>sync(),250);
+    }
+  }
+  for(const type of ["focusin","pointerdown","input","wheel"])
+    panel.addEventListener(type,useLobby,{passive:true});
   const key="gm-lounge96:"+window.academyLocalProfile;
   try { compact=localStorage.getItem(key)==="closed"; } catch {}
   function latest(){
@@ -104,7 +116,7 @@ export function setupLounge(rpc, request, signedIn) {
     pending=drafts.get(room)?.pending;
     generation++;
     clearTimeout(timer);
-    connected=false;
+    connected=false;failures=0;
     controls();
     cards.clear();
     feed.replaceChildren();
@@ -314,6 +326,12 @@ export function setupLounge(rpc, request, signedIn) {
       lastSlot=data.slot;
     }
     const changed=currentPin?.sent!==data.pin?.sent;
+    const states=data.items.map(item=>JSON.stringify([item.friend,item.avatar,item.status,item.game,
+      item.reactions,data.admin,item.founder,item.handle,item.kind,item.body,item.ref]));
+    // Avoid a forced scroll measurement and replacing the same text nodes
+    // on every poll. An ordered check also catches reordered deliveries.
+    if(connected && !changed && canPin===!!data.admin && cards.size===data.items.length &&
+      data.items.every((item,i)=>cards.get(item.id)===feed.children[i] && cards.get(item.id)?.chatState===states[i]))return;
     currentPin=data.pin||null;
     manage.hidden=!(canPin=!!data.admin);
     pin.hidden=!currentPin;
@@ -329,8 +347,11 @@ export function setupLounge(rpc, request, signedIn) {
     let fresh=false,incoming=false;
     data.items.forEach((item,i)=>{
       const prev=cards.get(item.id);
-      const state=JSON.stringify([item.friend,item.avatar,item.status,item.game,item.reactions,data.admin,item.founder,item.handle]);
-      if(prev && prev.chatState===state)return;
+      const state=states[i];
+      if(prev && prev.chatState===state){
+        if(prev!==feed.children[i])feed.insertBefore(prev,feed.children[i]||null);
+        return;
+      }
       if(prev)prev.remove();
       const n=row(item,data.admin);
       n.chatState=state;
@@ -340,7 +361,7 @@ export function setupLounge(rpc, request, signedIn) {
     });
     empty.hidden=!!cards.size;
     empty.textContent=room==="global"?"Start the conversation. Which clock do you want to play?":"Be the first to post in "+feedLabel()+".";
-    if(incoming && connected)notify113();
+    if(incoming && connected){lastUse=Date.now();notify113();}
     if(fresh){
       if(near||data.items.at(-1)?.mine)latest();
       else more.hidden=false;
@@ -350,17 +371,20 @@ export function setupLounge(rpc, request, signedIn) {
     globalTab.disabled=localTab.disabled=settings.disabled=busy;
     attach.disabled=busy||!connected;
     manage.disabled=busy;
-    send.disabled=busy||!input.value.trim()||!connected;
+    send.disabled=busy||!input.value.trim()||!connected||!navigator.onLine;
   }
   async function sync(task="lobby", payload={}) {
     if(!active()||busy)return;
-    if(task==="lobby" && document.querySelector("#react113[open]")){
-      clearTimeout(timer);timer=setTimeout(()=>sync(),2500);return;
-    }
-    const gen=++generation;
     clearTimeout(timer);
-    busy=task!=="lobby";controls();
-    if(busy)notice.textContent="";
+    idle=deferred=false;
+    if(!navigator.onLine){offline();return;}
+    if(task==="lobby" && document.querySelector("dialog[open]:not(#sheet96)")){
+      deferred=true;
+      return;
+    }
+    const gen=++generation, wasConnected=connected;
+    busy=task!=="lobby";
+    if(busy){lastUse=Date.now();controls();notice.textContent="";}
     try{
       if(task==="block"){
         await request("social",{task:"block",name:payload.handle});
@@ -368,10 +392,11 @@ export function setupLounge(rpc, request, signedIn) {
       }
       const data=await rpc("academy_chat113",{op:task==="block"?"lobby":task,payload:{...payload,room}});
       if(gen!==generation)return;
-      if(data?.error==="slow"){notice.textContent="Slow down a little. Try again shortly.";return;}
-      if(data?.error){notice.textContent="That action isn’t available anymore.";return;}
+      if(data?.error==="slow"){failures++;notice.textContent="Slow down a little. Try again shortly.";return;}
+      if(data?.error){if(!busy)failures++;notice.textContent="That action isn’t available anymore.";return;}
       render(data);
-      if(!connected)notice.textContent="";
+      if(!connected||failures)notice.textContent="";
+      failures=0;
       connected=true;
       if(task==="post"&&payload.kind==="text"&&input.value.trim()===payload.body){input.value="";pending=null;}
       if(task==="report")notice.textContent="Reported to support and hidden for you.";
@@ -381,16 +406,37 @@ export function setupLounge(rpc, request, signedIn) {
       }
     }catch{
       if(gen!==generation)return;
+      failures++;
       connected=false;
       empty.hidden=true;
       notice.textContent=task==="lobby"?"Chat unavailable. Reconnecting…":"Could not confirm. Check your connection and retry.";
     }finally{
       if(gen===generation){
-        busy=false;controls();
-        if(active())timer=setTimeout(()=>sync(),!connected?12000:window.academyEco?8500:3200);
+        busy=false;
+        if(!navigator.onLine){offline();return;}
+        if(task!=="lobby"||wasConnected!==connected)controls();
+        if(active()){
+          idle=!sheet.open && Date.now()-lastUse>=45000;
+          const delay=failures ? Math.min(60000,12000*failures) :
+            idle ? (window.academyEco?25000:12000) : (window.academyEco?8500:3200);
+          timer=setTimeout(()=>sync(),delay);
+        }
       }
     }
   }
+  function offline(){
+    clearTimeout(timer);
+    if(!enabled)return;
+    if(!busy)generation++;
+    connected=false;
+    notice.textContent="Offline. Chat will refresh when you reconnect.";
+    controls();
+  }
+  window.addEventListener("offline",offline);
+  window.addEventListener("online",()=>{if(active()&&!busy&&!connected)sync();});
+  // Native dialog close doesn't bubble. Capture it to resume only when a
+  // previously covered lobby becomes visible again, without a retry loop.
+  document.addEventListener("close",()=>{if(deferred&&active())sync();},true);
   function resizeSheet(){
     if(!sheet.open||!window.visualViewport)return;
     const {height,offsetTop}=visualViewport;
@@ -422,7 +468,7 @@ export function setupLounge(rpc, request, signedIn) {
     const now=!panel.hidden&&!document.hidden;
     if(now!==enabled){
       generation++;clearTimeout(timer);busy=false;enabled=now;
-      if(enabled){connected=false;sync();latest();}
+      if(enabled){connected=false;failures=0;controls();sync();latest();}
     }
   }
   function toggle(value){
@@ -447,7 +493,8 @@ export function setupLounge(rpc, request, signedIn) {
   window.addEventListener("pageshow",layout);
   document.addEventListener("visibilitychange",layout);
   window.addEventListener("identityChanged",()=>{
-    clearTimeout(timer);generation++;busy=enabled=connected=opened=false;
+    clearTimeout(timer);generation++;busy=enabled=connected=opened=deferred=false;
+    lastUse=failures=0;
     drafts.clear();room="global";language=preference();labelRoom();
     closeActions();pin.hidden=manage.hidden=true;canPin=false; currentPin=null;
     input.value=notice.textContent="";pending=null;cards.clear();feed.replaceChildren();

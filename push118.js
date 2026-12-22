@@ -1,5 +1,5 @@
-import { signedIn } from "./account.js?v=99";
-import { rpc } from "./gallery.js?v=99";
+import { signedIn } from "./account.js?v=122";
+import { rpc } from "./gallery.js?v=122";
 
 const el=id=>document.getElementById(id);
 const panel=el("push118"),admin=el("adminPanel");

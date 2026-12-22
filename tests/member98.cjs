@@ -682,6 +682,30 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     phase="Lobby actions must fit outside the message rail";
     if(mobile)await el("#showLobby96").click();
     await el("#say96").fill("Hello gamers");
+    phase="Lobby draft survives offline and refresh waits for the covering dialog";
+    await el("#send112:enabled").waitFor();
+    await el("#settings113").click();
+    await el("#chatActions112").getByText("No muted players.",{exact:true}).waitFor();
+    const reads=()=>calls.filter(k=>k==="academy_chat113.lobby").length;
+    const beforeOffline=reads();
+    await page.evaluate(()=>{
+      Object.defineProperty(navigator,"onLine",{configurable:true,value:false});
+      window.dispatchEvent(new Event("offline"));
+    });
+    assert.ok(await el("#send112").isDisabled());
+    await page.evaluate(()=>{
+      delete navigator.onLine;
+      window.dispatchEvent(new Event("online"));
+    });
+    await Promise.all([
+      page.waitForResponse(res=>res.url().endsWith("/rpc/academy_chat113")&&
+        res.request().method()==="POST"&&res.request().postDataJSON().op==="lobby"),
+      el("#chatActions112 header button").click()
+    ]);
+    await el("#send112:enabled").waitFor();
+    assert.equal(reads(),beforeOffline+1);
+    assert.equal(await el("#say96").inputValue(),"Hello gamers");
+    assert.ok(!lobby112.length);
     await el("#send112").click();
     await visible("#feed96 .founder112");
     phase="Global and Spanish chat feeds and drafts";

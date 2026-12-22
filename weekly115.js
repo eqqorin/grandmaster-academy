@@ -1,4 +1,4 @@
-import { rpc } from "./gallery.js?v=99";
+import { rpc } from "./gallery.js?v=122";
 
 const weekdays=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const calendar=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
@@ -29,7 +29,7 @@ function cup(parent){
 async function play(panel,button,feedback){
   button.disabled=true;
   try{
-    await import("./rush.js?v=121");
+    await import("./rush.js?v=122");
     if(!panel.isConnected||!button.isConnected)return;
     const page=document.getElementById("rush");
     const start=document.getElementById("rushStart");

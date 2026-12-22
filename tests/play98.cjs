@@ -28,6 +28,21 @@ module.exports = async function(browser,baseURL,width) {
   const find = selector=>page.locator(selector);
   const square = (board,sq)=>find(board+' [data-square="'+sq+'"]');
   const touch = el=>mobile ? el.tap() : el.click();
+  // A selection must keep the board and themed art mounted. This catches a
+  // full repaint without requiring a device-dependent timing threshold.
+  const selectPiece = async (board,uci)=>{
+    const root=find(board),from=uci.slice(0,2),to=uci.slice(2,4);
+    await square(board,from).waitFor();
+    const nodes=await root.evaluateHandle(b=>[...b.querySelectorAll("[data-square],svg")]);
+    try{
+      await touch(square(board,from));
+      assert.ok(await root.evaluate((b,old)=>old.length>=64 && old.every(n=>b.contains(n)),nodes),
+        board+" selection replaced squares or artwork");
+      assert.equal(await root.locator(".selected,.chosen").getAttribute("data-square"),from);
+      assert.ok(await square(board,to).evaluate(tile=>tile.matches(".legal,.target") || !!tile.style.boxShadow),
+        board+" missing legal destination "+to);
+    }finally{await nodes.dispose();}
+  };
   const move = async (board,uci)=>{
     await touch(square(board,uci.slice(0,2)));
     await touch(square(board,uci.slice(2,4)));
@@ -135,6 +150,7 @@ module.exports = async function(browser,baseURL,width) {
     stage="Rush survival solve and next board";
     const {Chess}=await import("../assets/chess.mjs");
     const first=await rushPuzzle();
+    await selectPiece("#rushBoard",first[2][0]);
     for(let ply=0;ply<first[2].length;ply+=2)await move("#rushBoard",first[2][ply]);
     assert.match(await text("#rushStats"),/1 solved.*0\/3 mistakes/);
     const used=new Set([first[0]]);
@@ -156,6 +172,15 @@ module.exports = async function(browser,baseURL,width) {
     assert.match(await text("#rushStats"),/0 solved.*0\/3 mistakes.*(3:00|2:\d\d)/);
     await find("#rushStart").click();
     assert.match(await text("#rushStatus"),/Run ended/);
+
+    await go("lab","#puzzleModes97 [data-go=tactics]");
+    await find("#puzzleModes97 [data-go=tactics]").click();
+    stage="Starter selection and changing pieces";
+    await selectPiece("#tboard","f2f3");
+    await selectPiece("#tboard","e1e8");
+    assert.equal(await square("#tboard","f3").evaluate(tile=>tile.style.boxShadow),"");
+    await touch(square("#tboard","e8"));
+    await page.waitForFunction(()=>document.querySelector("#ttitle").textContent==="Puzzle 2");
 
     await go("library","#search");
     stage="opening search and Italian Game recall";
@@ -183,17 +208,23 @@ module.exports = async function(browser,baseURL,width) {
     await go("paths","#syllabus article button");
     stage="guided lesson and saved continuation";
     const resume=find("#syllabus article button").first();
-    assert.match(await resume.innerText(),/First steps/);
+    // The catalog may finish loading and replace the lesson button during navigation.
+    await resume.filter({hasText:"First steps"}).waitFor();
     await resume.click();
     await boardFits("#studyBoard");
+    await selectPiece("#studyBoard","e2e4");
+    await find("#rotate").click();
+    assert.equal(await find("#studyBoard .selected").getAttribute("data-square"),"e2");
+    assert.ok(await square("#studyBoard","e4").evaluate(tile=>tile.classList.contains("legal")));
+    await find("#rotate").click();
     await move("#studyBoard","e2e4");
     await piece("#studyBoard","d5","black pawn");
     await move("#studyBoard","e4d5");
     assert.match(await text("#outcome"),/Clean solve/);
     await find("#lessonIndex83").click();
-    assert.match(await resume.innerText(),/Continue learning.*Develop with purpose/is);
+    await resume.filter({hasText:/Continue learning.*Develop with purpose/is}).waitFor();
     await go("paths","#syllabus article button");
-    assert.match(await resume.innerText(),/Develop with purpose/);
+    await resume.filter({hasText:"Develop with purpose"}).waitFor();
     await resume.click();
     assert.equal(await text("#topic"),"Develop with purpose");
     for(const uci of ["e2e4","g1f3","f1c4","e1g1"])await move("#studyBoard",uci);
@@ -219,6 +250,13 @@ module.exports = async function(browser,baseURL,width) {
     await move("#rushBoard","d1d8");
     assert.match(await text("#rushStats"),/1 solved.*0\/3 mistakes/);
     assert.match(await text("#rushStatus"),/All puzzles completed/);
+    stage="Daily puzzle selection and deselection";
+    await page.goto(new URL("puzzle/?id=001KR",server).href,{waitUntil:"domcontentloaded"});
+    await selectPiece("#board","f1f8");
+    await touch(square("#board","f1"));
+    assert.equal(await find("#board .chosen,#board .target").count(),0);
+    await move("#board","f1f8");
+    assert.match(await text("#feedback"),/Checkmate/);
     assert.deepEqual(errors,[]);
     console.log("Guest play, Rush, openings and lessons passed",width);
   } catch(error) {

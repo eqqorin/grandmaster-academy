@@ -1063,7 +1063,6 @@ try {
       wrong +
       " mistakes this attempt";
     el("tboard").replaceChildren();
-    let targets = ts ? tg.moves({ square: ts, verbose: true }) : [];
     for (let i = 0; i < 64; i++) {
       let j = pz.fen.split(" ")[1] === "b" ? 63 - i : i,
         s = "abcdefgh"[j % 8] + (8 - Math.floor(j / 8)),
@@ -1073,13 +1072,10 @@ try {
         "sq " +
         ((Math.floor(j / 8) + (j % 8)) % 2 ? "dark" : "light") +
         " " +
-        (p?.color === "w" ? "white" : "black") +
-        (s === ts ? " selected" : "");
+        (p?.color === "w" ? "white" : "black");
       b.textContent = p
         ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
         : "";
-      if (targets.some((m) => m.to === s))
-        b.style.boxShadow = "inset 0 0 0 3px #409c65";
       let c = document.createElement("span");
       c.className = "coord";
       c.textContent = s;
@@ -1093,8 +1089,13 @@ try {
   function ttap(s) {
     if (done) return;
     if (tg.get(s)?.color === tg.turn()) {
+      if (ts === s) return;
       ts = s;
-      tdraw();
+      const targets = new Set(tg.moves({square: ts, verbose: true}).map(m => m.to));
+      for (const tile of el("tboard").children) {
+        tile.classList.toggle("selected", tile.dataset.square === ts);
+        tile.style.boxShadow = targets.has(tile.dataset.square) ? "inset 0 0 0 3px #409c65" : "";
+      }
       return;
     }
     let m =

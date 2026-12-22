@@ -1,12 +1,12 @@
-import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=99";
+import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=122";
 import { liveInput } from "./live-input.js?v=117";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=94";
-import {setupContact} from "./contact.js?v=117";
+import {setupContact} from "./contact.js?v=122";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=94";
 import { Chess } from "./assets/chess.mjs";
-import { access, currentAccess, signedIn } from "./account.js?v=99";
+import { access, currentAccess, signedIn } from "./account.js?v=122";
 import { project, publishable } from "./config.js?v=warm1";
 
 const endpoint = project + "/functions/v1/academy-public";
@@ -51,6 +51,7 @@ let runningOp,
   poll,
   heartbeat,
   socket,
+  lobbyRetry = false,
   refreshDue = false,
   hintedVersion = 0,
   pendingRead = null,
@@ -322,6 +323,7 @@ async function run(op, args = {}) {
     }
   }
   const ticket = ++flight;
+  lobbyRetry = false;
   pendingRead = op === "read" ? { id: args.id, controller: new AbortController() } : null;
   if (pendingRead && hintedVersion > (game?.version ?? 0)) {
     lastHintRead = performance.now();
@@ -417,6 +419,7 @@ async function run(op, args = {}) {
     // Read again only if the response has not already confirmed that version.
     if (hintedVersion <= (game?.version ?? 0)) hintedVersion = 0;
     if (retry && visible && !game && op==="lobby"){
+      lobbyRetry = true;
       clearTimeout(poll);
       poll=setTimeout(()=>{if(visible && !game && !busy && !document.hidden && navigator.onLine)run("lobby");},5000);
     }
@@ -1041,7 +1044,10 @@ window.addEventListener("online", () => {
   if (visible) el("reconnect").click();
 });
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && visible && game && !game.result) schedule(0);
+  if (document.hidden || !visible || !navigator.onLine) return;
+  if (game && !game.result) schedule(0);
+  // The background tab can miss the one-shot lobby retry while hidden.
+  else if (lobbyRetry && !game && !busy) run("lobby");
 });
 function invitation() {
   if (location.hash.startsWith("#play=") && code.test(idFrom(location.hash))) {
@@ -1060,7 +1066,7 @@ function honor(place){
  return ["The Immortal","Grand Elite","Royal Master"][place-1] || (place<=10?"Ascendant":"");
 }
 const counters={online:"royalOnline",completed:"royalGames",active:"royalMatches"};
-let checking=false,lastInput=Date.now(),lastPulse=0,wasAway=false;
+let checking=false,lastInput=Date.now(),lastPulse=0,wasAway=false,presenceEpoch=0;
 function noteInput(){
  lastInput=Date.now();
  if(wasAway && lastInput-lastPulse>5000)royalCounts();
@@ -1077,17 +1083,20 @@ async function royalCounts(){
  lastPulse=Date.now();
  wasAway=away;
  checking=true;
+ const generation=presenceEpoch;
  try{
  const d=await request("kingdom",{period:away?"away":"pulse"});
+ if(generation!==presenceEpoch||!signedIn())return;
  if(!Object.keys(counters).every(k=>Number.isSafeInteger(d[k])&&d[k]>=0))throw Error();
  for(const [key,id] of Object.entries(counters))el(id).textContent=d[key].toLocaleString();
  el("royalCountStatus").textContent="Active in the last 90 seconds · Updated "+new Date().toLocaleTimeString();
  displayCounts();
  }catch{
+ if(generation!==presenceEpoch||!signedIn())return;
  for(const id of Object.values(counters))el(id).textContent="—";
  el("royalCountStatus").textContent="Live counts unavailable. Retrying automatically.";
  displayCounts();
- }finally{checking=false;}
+ }finally{if(generation===presenceEpoch)checking=false;}
 }
 // Keep the ordinary 45s pulse. Reuse it for explicit refreshes without
 // letting repeated taps exhaust the presence request budget.
@@ -1099,7 +1108,12 @@ el("refreshActivity").addEventListener("click",()=>{
 });
 window.addEventListener("online",royalCounts);
 royalCounts();setInterval(royalCounts,45000);
-window.addEventListener("identityChanged",royalCounts);
+window.addEventListener("identityChanged",()=>{
+  presenceEpoch++;
+  checking=false;
+  wasAway=false;
+  royalCounts();
+});
 // A full navigation can fire visibilitychange while the document is being
 // discarded. Don't start an away request during a match reload or quick tab switch.
 let awayTimer99;

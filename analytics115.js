@@ -1,5 +1,5 @@
-import { rpc } from "./gallery.js?v=99";
-import { signedIn } from "./account.js?v=99";
+import { rpc } from "./gallery.js?v=122";
+import { signedIn } from "./account.js?v=122";
 
 const preference = "gm-analytics115-off";
 const features = new Map([

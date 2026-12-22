@@ -71,8 +71,7 @@ function feedback(text,state=""){
   el("feedback").dataset.state=state;
 }
 function draw() {
-  const board = el("board"),
-    targets = from ? game.moves({ square: from, verbose: true }) : [];
+  const board = el("board");
   board.replaceChildren();
   for (let i = 0; i < 64; i++) {
     const j = side === "w" ? i : 63 - i,
@@ -81,11 +80,6 @@ function draw() {
     const tile = document.createElement("button");
     tile.dataset.square = s;
     tile.classList.toggle("dark", !!(((j % 8) + (j >> 3)) % 2));
-    tile.classList.toggle("chosen", s === from);
-    tile.classList.toggle(
-      "target",
-      targets.some((m) => m.to === s),
-    );
     tile.classList.toggle("last", last?.from === s || last?.to === s);
     tile.setAttribute(
       "aria-label",
@@ -121,7 +115,11 @@ function select(s) {
   el("promotion").hidden = true;
   if (game.get(s)?.color === side) {
     from = s === from ? "" : s;
-    draw();
+    const targets = new Set(from ? game.moves({square: from, verbose: true}).map(m => m.to) : []);
+    for (const tile of el("board").children) {
+      tile.classList.toggle("chosen", tile.dataset.square === from);
+      tile.classList.toggle("target", targets.has(tile.dataset.square));
+    }
     return;
   }
   if (!from) {

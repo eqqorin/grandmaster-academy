@@ -19,7 +19,7 @@ module.exports=async function match98(browser,baseURL,width){
     "access-control-allow-headers":"authorization,apikey,content-type","content-type":"application/json",
     "cache-control":"no-store"};
   let active=false, revision=0,progress=null,phase="lobby",queued=0,reads=0,restored=false;
-  let searching=false,paired=false;
+  let searching=false,paired=false,rejectLobby=true;
   const errors=[],sent=[],moves=[],calls=[];
   const left={w:600000,b:600000};
   let since=Date.now();
@@ -77,6 +77,7 @@ module.exports=async function match98(browser,baseURL,width){
           calls.push(data.op);
           assert.equal(request.headers().authorization,"Bearer "+session.access_token);
           if(data.op==="lobby"){
+            if(rejectLobby){rejectLobby=false;return send({error:"Temporary lobby outage"},503)}
             if(active)restored=true;
             return send({name:me,rating:800,active:active?id:null,history:[],stats:{wins:0,draws:0,games:0},leaders:[]});
           }
@@ -124,6 +125,12 @@ module.exports=async function match98(browser,baseURL,width){
   try{
     await open();
     await visible("body.member94:not(.locked81) #online #lobby");
+    // Returning to the foreground should retry an interrupted lobby immediately,
+    // before the normal 5 second timer (which may have fired while hidden).
+    await find("#netState").filter({hasText:"Temporary lobby outage"}).waitFor({state:"attached"});
+    await page.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
+    await find("#netState").filter({hasText:"Ready to play."}).waitFor({state:"attached",timeout:3000});
+    assert.equal(calls.filter(op=>op==="lobby").length,2);
     await visible("#lobby #casual:enabled");
     await page.waitForFunction(()=>document.getElementById("communityCounts").textContent==="2 online");
     await fits("Lobby");

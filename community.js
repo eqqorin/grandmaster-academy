@@ -1,11 +1,11 @@
-import { profile113 } from "./player113.js?v=113";
+import { profile113 } from "./player113.js?v=122";
 import { notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
-import { messages112 } from "./messages112.js?v=113";
-import { challenge112 } from "./challenge112.js?v=112";
-import { rpc } from "./gallery.js?v=99";
-import { setupActivity } from "./activity.js?v=110";
-import { request, prepareSearch } from "./online.js?v=104";
-import { signedIn } from "./account.js?v=99";
+import { messages112 } from "./messages112.js?v=122";
+import { challenge112 } from "./challenge112.js?v=122";
+import { rpc } from "./gallery.js?v=122";
+import { setupActivity } from "./activity.js?v=122";
+import { request, prepareSearch } from "./online.js?v=122";
+import { signedIn } from "./account.js?v=122";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
 function add(root, tag, text = "", cls = "") {
@@ -135,12 +135,14 @@ function showUnread(n,latest){
 }
 function scheduleBadge() {
   clearTimeout(badgeTimer);badgeTimer=null;
-  if(!signedIn()||document.hidden||window.inMatch)return;
+  if(!signedIn()||document.hidden||!navigator.onLine)return;
   badgeTimer=setTimeout(checkBadge,window.academyEco?60000:25000);
 }
 async function checkBadge(){
   clearTimeout(badgeTimer);badgeTimer=null;
-  if(!signedIn()||document.hidden||window.inMatch)return;
+  if(!signedIn()||document.hidden||!navigator.onLine)return;
+  // A long game mustn't permanently stop the inbox timer.
+  if(window.inMatch)return scheduleBadge();
   if(!el("messages112")?.open && navigator.onLine){
     const version=++badgeVersion;
     try{
@@ -154,6 +156,8 @@ window.addEventListener("mail112",event=>showUnread(event.detail.unread,event.de
 window.addEventListener("muted113",()=>{lastCount=undefined;checkBadge();});
 window.addEventListener("welcomeRead112",()=>{link.hidden=true;});
 window.addEventListener("academyReady",checkBadge);
+window.addEventListener("online",checkBadge);
+window.addEventListener("completed68",()=>{if(!window.inMatch)checkBadge()});
 window.addEventListener("friendBlocked112",()=>{
   if(view==="circle")friends();
   else loadWelcome();

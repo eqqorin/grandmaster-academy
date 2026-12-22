@@ -275,9 +275,10 @@ export function setupActivity({
   }
   window.visibleSearches85=()=>current?.queues;
   function update(snapshot) {
+    const refreshQueue = !current || current.queues.length || snapshot.queues.length;
     current = snapshot;
     // Only expose the existing visibility-filtered matchmaking rows to Home.
-    window.dispatchEvent(new CustomEvent("queueSnapshot",{detail:snapshot.queues}));
+    if(refreshQueue)window.dispatchEvent(new CustomEvent("queueSnapshot",{detail:snapshot.queues}));
     showStatus();
     observe(snapshot);
     draw();
@@ -299,7 +300,7 @@ export function setupActivity({
   }
   function schedule() {
     clearTimeout(timer);
-    if (!signedIn() || document.hidden || window.inMatch) return;
+    if (!signedIn() || document.hidden || window.inMatch || !navigator.onLine) return;
     timer = setTimeout(refresh, panel.open ? 12000 : window.academyEco ? 90000 : 30000);
   }
   async function refresh() {
@@ -423,22 +424,31 @@ export function setupActivity({
     hide();
     if (!timer && !running) schedule();
   });
+  function pause(){
+    clearTimeout(timer);
+    timer=null;
+    // An old response must not repopulate the roster after resuming.
+    // Leave a pending visibility preference save alone.
+    if(running){
+      epoch++;
+      running=followup=false;
+      refreshButton.disabled=false;
+    }
+    clear();
+  }
   window.addEventListener("liveStart", () => {
     if (panel.open) panel.close();
     bell.hidden = true;
-    clear();
-    clearTimeout(timer);
-    timer = null;
+    pause();
   });
   window.addEventListener("online", refresh);
   window.addEventListener("offline", () => {
-    clear();
+    pause();
     status.textContent = "Offline. Reconnect to refresh.";
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      clearTimeout(timer);
-      clear();
+      pause();
       status.textContent = "Checking activity…";
     } else refresh();
   });
@@ -450,6 +460,8 @@ export function setupActivity({
     }
   }).observe(el("match"), { attributes: true, attributeFilter: ["hidden"] });
   badge();
-  refresh();
+  // A Home visit immediately refreshes activity. Let it consume this initial
+  // check instead of issuing a second, identical request at startup.
+  if(signedIn())timer=setTimeout(refresh,250);
   return { refresh, reset, open };
 }

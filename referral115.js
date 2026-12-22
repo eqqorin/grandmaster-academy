@@ -87,7 +87,7 @@ captureInvitation();
 installEntry();
 
 async function request(op,payload={}) {
-  const {rpc} = await import("./gallery.js?v=99");
+  const {rpc} = await import("./gallery.js?v=122");
   return rpc("academy_referral115",{op,payload});
 }
 function feedback(error) {

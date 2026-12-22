@@ -744,8 +744,7 @@ function restart(challenge = null) {
 }
 function draw() {
   const board = el("studyBoard"),
-    last = game.history({ verbose: true }).at(-1),
-    legal = selected ? game.moves({ square: selected, verbose: true }) : [];
+    last = game.history({ verbose: true }).at(-1);
   board.replaceChildren();
   el("promote").replaceChildren();
   el("toMove").textContent = finished
@@ -769,8 +768,6 @@ function draw() {
       (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
       (p?.color === "w" ? " white" : " black");
     if (last && [last.from, last.to].includes(s)) b.classList.add("last");
-    if (s === selected) b.classList.add("selected");
-    if (legal.some((m) => m.to === s)) b.classList.add("legal");
     b.setAttribute(
       "aria-label",
       s +
@@ -792,12 +789,22 @@ function draw() {
     b.append(c);
     board.append(b);
   }
+  if (selected) markSelection(); // A board flip preserves the selected piece.
+}
+function markSelection() {
+  const targets = new Set(game.moves({square: selected, verbose: true}).map(m => m.to));
+  for (const tile of el("studyBoard").children) {
+    tile.classList.toggle("selected", tile.dataset.square === selected);
+    tile.classList.toggle("legal", targets.has(tile.dataset.square));
+  }
 }
 function tap(s) {
   if (finished) return;
   if (game.get(s)?.color === game.turn()) {
+    el("promote").replaceChildren();
+    if (selected === s) return;
     selected = s;
-    draw();
+    markSelection();
     return;
   }
   if (!selected) return;

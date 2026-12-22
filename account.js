@@ -1,4 +1,4 @@
-import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=90";
+import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=122";
 import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
 import { normalize } from "./repertoire.js";
 const el = (id) => document.getElementById(id);
@@ -570,6 +570,9 @@ async function api(path, body, method = body ? "POST" : "GET") {
     method,
     cache: "no-store",
     redirect: "error",
+    // Let an unresponsive account read reach the existing retry UI. Don't
+    // interrupt session rotation, progress writes or account mutations.
+    signal: method==="GET" && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
     headers: {
       apikey: publishable,
       "Content-Type": "application/json",
@@ -655,7 +658,11 @@ if (
     (login.hidden ? signup : login).click();
   };
   const popup=window.academyLocalProfile==="guest" && (el("landing86")||document.body.classList.contains("guestStudy90")) ? el("access90") : null;
-  let pendingPage="";
+  let pendingPage="", providerRequest;
+  function loadProviders(){
+    if(session)return;
+    providerRequest??=providers().catch(()=>{providerRequest=undefined;});
+  }
   function clearSecret(){
     const field=el("playerPassword");
     if(field.type==="text")el("credentials").querySelector(".eyeToggle").click();
@@ -701,6 +708,7 @@ if (
     const busy=()=>login.disabled||signup.disabled;
     window.openAccess90=(joining=false,returnPage="")=>{
       if(popup.open)return;
+      loadProviders();
       pendingPage=returnPage;
       clearSecret();
       popup.append(panel);
@@ -871,8 +879,8 @@ if (
       el("retry81").hidden=false;
     });
   }
-  const loadProviders = () => providers().catch(() => {});
-  loadProviders();
+  if(!document.body.classList.contains("guestStudy90"))loadProviders();
+  window.addEventListener("online",()=>{if(!popup||popup.open)loadProviders()});
   window.addEventListener("visit", ({ detail }) => {
     if (detail === "account" && !session) loadProviders();
   });

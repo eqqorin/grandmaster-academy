@@ -1,11 +1,11 @@
-import {rpc} from "./gallery.js?v=99";
-import {signedIn} from "./account.js?v=99";
-import {request} from "./online.js?v=104";
-import {challenge112} from "./challenge112.js?v=112";
-import {pickShare112,shareCard112} from "./share112.js?v=112";
-import {profile113,avatar113,spectate113} from "./player113.js?v=113";
+import {rpc} from "./gallery.js?v=122";
+import {signedIn} from "./account.js?v=122";
+import {request} from "./online.js?v=122";
+import {challenge112} from "./challenge112.js?v=122";
+import {pickShare112,shareCard112} from "./share112.js?v=122";
+import {profile113,avatar113,spectate113} from "./player113.js?v=122";
 import {pickPosition113,positionCard113} from "./positions113.js?v=113";
-import {createDuel113,duelCard113} from "./duel113.js?v=113";
+import {createDuel113,duelCard113} from "./duel113.js?v=122";
 import {reactions113} from "./social113.js?v=113";
 
 const chat=(op,payload)=>rpc("academy_chat113",{op,payload});
@@ -71,6 +71,18 @@ function fitDialog() {
   dialog.classList.toggle("mailShort112",height<490);
 }
 let dialog, current;
+function pauseReads(s) {
+  clearTimeout(s.timer);
+  clearTimeout(s.hideTyping);
+  if(s.typingLabel)s.typingLabel.hidden=true;
+  typing(s,false);
+  // A suspended read should neither block the next foreground sync nor
+  // replace it later. A pending send still needs its acknowledgement.
+  if(s.loading&&!s.busy){
+    s.serial++;
+    s.loading=false;
+  }
+}
 function stop() {
   if(current){
     typing(current,false);
@@ -100,9 +112,7 @@ function setup() {
   window.visualViewport?.addEventListener("scroll",fitDialog);
   window.addEventListener("offline",()=>{
     if(!current)return;
-    typing(current,false);
-    if(current.typingLabel)current.typingLabel.hidden=true;
-    clearTimeout(current.timer);
+    pauseReads(current);
     current.status.textContent="Offline. Messages will refresh when you reconnect.";
     current.controls();
   });
@@ -111,8 +121,9 @@ function setup() {
     if(!s)return;
     clearTimeout(s.timer);
     if(!signedIn() || window.inMatch)return closeMail();
-    if(document.hidden)typing(s,false);
-    if(!document.hidden && !s.busy && !s.loading)sync(s);
+    if(document.hidden)return pauseReads(s);
+    s.controls();
+    if(!s.busy && !s.loading)sync(s);
   };
   document.addEventListener("visibilitychange",resume);
   window.addEventListener("online",resume);
@@ -143,6 +154,15 @@ function typing(s,active) {
   chat("typing",{handle:s.handle,active}).catch(()=>{});
 }
 function renderPeer(s,data) {
+  // Refresh the typing expiry independently of the profile. An unchanged
+  // poll shouldn't replace text, avatars, labels or accessible status.
+  clearTimeout(s.hideTyping);
+  const visible=!!data.typing&&!data.muted&&navigator.onLine&&!document.hidden;
+  if(s.typingLabel.hidden===visible)s.typingLabel.hidden=!visible;
+  if(visible)s.hideTyping=setTimeout(()=>s.typingLabel.hidden=true,6500);
+  const key=JSON.stringify([data.founder,data.status,data.muted,data.game]);
+  if(key===s.peerKey&&s.avatarKey===data.avatar)return;
+  s.peerKey=key;
   if(data.founder && !s.presence.querySelector(".mailFounder112"))founder(s.presence);
   if(!data.founder)s.presence.querySelector(".mailFounder112")?.remove();
   if(s.avatarKey!==data.avatar||!s.avatar.childElementCount){
@@ -160,9 +180,6 @@ function renderPeer(s,data) {
   s.mutedLabel.hidden=!s.muted;
   s.game=data.game;
   s.watch.hidden=!data.game;
-  clearTimeout(s.hideTyping);
-  s.typingLabel.hidden=!data.typing||s.muted||!navigator.onLine;
-  if(!s.typingLabel.hidden)s.hideTyping=setTimeout(()=>s.typingLabel.hidden=true,6500);
 }
 function schedule(s,delay) {
   clearTimeout(s.timer);
@@ -308,6 +325,7 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
     const data=await chat(op,payload);
     if(!valid(s)||ticket!==s.serial)return;
     if(op==="mute"&&!data?.error&&typeof data?.muted==="boolean"){
+      s.peerKey=null;
       s.muted=data.muted;
       s.mute.textContent=s.muted?"Unmute":"Mute";
       s.mutedLabel.hidden=!s.muted;
@@ -329,6 +347,7 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
         s.avatar.dataset.status="";
         s.feed.replaceChildren();
         s.nodes.clear();
+        s.peerKey=null;
         s.signature=null;
         s.lastSent=null;
       }
@@ -337,10 +356,13 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
       return;
     }
     if(s.handle)renderPeer(s,data);
-    if(Number.isSafeInteger(data.unread))window.dispatchEvent(new CustomEvent("mail112",{
-      detail:{unread:data.unread,latest:s.muted?null:data.latest}
-    }));
-    if(!s.ready || writing || !s.retry)s.status.textContent="";
+    const latest=s.muted?null:data.latest;
+    if(Number.isSafeInteger(data.unread)&&(s.unread!==data.unread||s.latestId!==latest)){
+      s.unread=data.unread;
+      s.latestId=latest;
+      window.dispatchEvent(new CustomEvent("mail112",{detail:{unread:data.unread,latest}}));
+    }
+    if(s.status.textContent&&(!s.ready || writing || !s.retry))s.status.textContent="";
     s.ready=true;
     const signature=JSON.stringify([data.items,data.founder]);
     if(signature!==s.signature) {
@@ -528,9 +550,11 @@ function buildThread(s,bar) {
   s.retryButton.onclick=()=>{if(s.pending)send(s.pending);};
   s.controls=()=>{
     const disabled=s.busy || !s.ready || !navigator.onLine;
-    submit.disabled=disabled || !input.value.trim();
-    s.mute.disabled=challenge.disabled=share.disabled=s.retryButton.disabled=disabled;
-    input.readOnly=!s.ready || s.busy;
+    const empty=!input.value.trim();
+    if(submit.disabled!==(disabled||empty))submit.disabled=disabled||empty;
+    if(s.mute.disabled!==disabled)s.mute.disabled=challenge.disabled=share.disabled=s.retryButton.disabled=disabled;
+    const locked=!s.ready || s.busy;
+    if(input.readOnly!==locked)input.readOnly=locked;
   };
 }
 

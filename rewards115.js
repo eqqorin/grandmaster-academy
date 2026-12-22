@@ -1,4 +1,4 @@
-import { rpc } from "./gallery.js?v=99";
+import { rpc } from "./gallery.js?v=122";
 
 const groups = {login:"Sign-in", play:"Play", weekly:"Weekly", referral:"Invites"};
 const shapes = {

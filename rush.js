@@ -1,7 +1,7 @@
 import { puzzles } from "./library-data.js?v=76";
 import { positionKey } from "./puzzle-flow97.js?v=98";
-import { rpc, flag } from "./gallery.js?v=99";
-import { access } from "./account.js?v=99";
+import { rpc, flag } from "./gallery.js?v=122";
+import { access } from "./account.js?v=122";
 import { Chess } from "./assets/chess.mjs";
 const el = (id) => document.getElementById(id);
 let pool = [],
@@ -119,12 +119,6 @@ function draw() {
       "sq " +
       (((j % 8) + (j >> 3)) % 2 ? "dark" : "light") +
       (p?.color === "w" ? " white" : " black");
-    if (s === from) b.classList.add("selected");
-    if (
-      from &&
-      game.moves({ square: from, verbose: true }).some((m) => m.to === s)
-    )
-      b.classList.add("legal");
     b.textContent = p
       ? (p.color === "w" ? "♔♕♖♗♘♙" : "♚♛♜♝♞♟")["kqrbnp".indexOf(p.type)]
       : "";
@@ -144,8 +138,14 @@ function select(s) {
   tick();
   if (!active || busy) return;
   if (game.get(s)?.color === game.turn()) {
+    if (from === s) return;
     from = s;
-    draw();
+    // Generate legal moves once per selection, not once per square.
+    const targets = new Set(game.moves({square: from, verbose: true}).map(m => m.to));
+    for (const tile of root.children) {
+      tile.classList.toggle("selected", tile.dataset.square === from);
+      tile.classList.toggle("legal", targets.has(tile.dataset.square));
+    }
     return;
   }
   if (!from) return;

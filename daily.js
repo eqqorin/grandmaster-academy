@@ -2,8 +2,8 @@ import { puzzles } from "./library-data.js?v=76";
 import { addPosters } from "./posters.js?v=91";
 // Private practice and public voting are separate. Only a fixed public puzzle can be shared.
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=99";
-import { request } from "./online.js?v=104";
+import { signedIn } from "./account.js?v=122";
+import { request } from "./online.js?v=122";
 import { drills, complete, record, shareCard } from "./training.js?v=94";
 import {
   today,

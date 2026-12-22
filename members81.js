@@ -62,7 +62,26 @@ export async function verifyProfile(api,clear) {
     modal.showModal();
   });
 }
-let launched;
+// Overlap fetching public scripts with account checks. The modules only
+// execute after membership and the saved position have been verified.
+let launched, prepared;
+function prepareAcademy(){
+  if(prepared)return prepared;
+  prepared=[...el("app81").content.querySelectorAll("script")];
+  const links=document.createDocumentFragment();
+  for(const source of prepared){
+    const link=document.createElement("link");
+    link.rel=source.type==="module"?"modulepreload":"preload";
+    link.as="script";
+    link.href=source.src;
+    links.append(link);
+  }
+  document.head.append(links);
+  return prepared;
+}
+if(window.academyLocalProfile && window.academyLocalProfile!=="guest" &&
+   !new URLSearchParams(location.search).has("puzzle") && !navigator.connection?.saveData)
+  prepareAcademy();
 export function startAcademy(){
   return launched??=launch();
 }
@@ -73,15 +92,7 @@ async function launch(){
     location.replace("./puzzle/"+(/^[\w-]{1,50}$/.test(id)?"?id="+encodeURIComponent(id):""));
     return;
   }
-  const files=[...el("app81").content.querySelectorAll("script")];
-  // Preload concurrently but execute in the order expected by the existing modules.
-  for(const source of files){
-    const link=document.createElement("link");
-    link.rel=source.type==="module"?"modulepreload":"preload";
-    link.as="script";
-    link.href=source.src;
-    document.head.append(link);
-  }
+  const files=prepareAcademy();
   for(const source of files){
     await new Promise((resolve,reject)=>{
       const script=document.createElement("script");

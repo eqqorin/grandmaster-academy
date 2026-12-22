@@ -38,7 +38,7 @@ export function render119(root,game,api){
   const position=new Chess(start);
   const line=[];
   let view=position, ply=0, state, drawnAt, timer, lastFlag=-Infinity;
-  let from="",moves=[],busy=false,dead=false;
+  let from="",moves=[],preview=null,busy=false,dead=false;
   const active=()=>state.status==="active" && !state.result;
   const remaining=side=>(side==="w"?state.whiteMs:state.blackMs)-
     (active() && position.turn()===side?performance.now()-drawnAt:0);
@@ -106,7 +106,7 @@ export function render119(root,game,api){
   const refresh=button(links,"Refresh",()=>api.refresh());
 
   function tick(){
-    if(dead)return;
+    if(dead||document.hidden)return;
     for(const side of ["w","b"]){
       const {row,clock}=seats[side];
       const running=active() && position.turn()===side;
@@ -131,7 +131,7 @@ export function render119(root,game,api){
       note=turn+" moves first"+checked+". "+(state.seconds?"Clocks start on acceptance.":"No time limit.");
     }else if(active()){
       title=busy?"Sending…":(state.side===position.turn()?"Your turn":"Opponent’s turn")+checked;
-      note=turn+" to move"+(state.seconds?" · Clock runs if you leave":"");
+      note=preview?"Confirming your move…":turn+" to move"+(state.seconds?" · Clock runs if you leave":"");
     }else if(state.status==="finished"){
       const won=state.result===(state.side==="w"?"1-0":"0-1");
       title=state.result==="1/2-1/2"?"Draw":won?"Victory":"Defeat";
@@ -173,6 +173,7 @@ export function render119(root,game,api){
     try{await api.act(op,args);}
     finally{
       busy=false;
+      if(preview){preview=null;view=position;}
       if(!dead){lock();paint();}
     }
   }
@@ -191,6 +192,10 @@ export function render119(root,game,api){
   }
   function submit(move){
     if(!canMove() || move.before!==position.fen())return clear();
+    // Draw the legal move immediately. Only update() advances the actual
+    // position, move list and result. A failed request restores the board.
+    preview=move;
+    view=new Chess(move.after);
     send("move",{move:move.lan});
   }
   function choose(options){
@@ -224,7 +229,7 @@ export function render119(root,game,api){
   }
   function paint(){
     const check=view.isCheck();
-    const recent=line[ply-1];
+    const recent=preview||line[ply-1];
     const playable=canMove() && promo.hidden;
     board.classList.toggle("play119",playable);
     for(const tile of board.children){
@@ -243,8 +248,9 @@ export function render119(root,game,api){
       tile.classList.toggle("selected",from===s);
       tile.classList.toggle("legal",moves.some(m=>m.to===s));
       tile.classList.toggle("check119",check && p?.color===view.turn() && p.type==="k");
-      tile.setAttribute("aria-disabled",String(!playable));
-      tile.tabIndex=playable && cursor===tile?0:-1;
+      if(tile.getAttribute("aria-disabled")!==String(!playable))tile.setAttribute("aria-disabled",String(!playable));
+      const target=playable && cursor===tile?0:-1;
+      if(tile.tabIndex!==target)tile.tabIndex=target;
     }
   }
   let cursor;
@@ -295,12 +301,13 @@ export function render119(root,game,api){
     const done=state.status==="finished";
     notes.hidden=!line.length;
     nav.hidden=!done;
-    list.replaceChildren();
-    line.forEach((move,i)=>{
+    if(done)list.replaceChildren();
+    for(let i=list.children.length;i<line.length;i++){
+      const move=line[i];
       const text=(move.color==="w"?move.number+". ":i?"":move.number+"… ")+move.san;
       if(done)button(list,text,()=>review(i+1));
       else add(list,"span","",text);
-    });
+    }
     indicate();
   }
   function update(next){
@@ -319,6 +326,7 @@ export function render119(root,game,api){
     }
     state=next;
     ply=line.length;
+    preview=null;
     view=position;
     if(prior?.status==="active"){
       const move=line.at(-1);

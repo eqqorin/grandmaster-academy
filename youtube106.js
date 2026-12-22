@@ -1,4 +1,4 @@
-import { access, signedIn } from "./account.js?v=99";
+import { access, signedIn } from "./account.js?v=122";
 import { project, publishable } from "./config.js?v=warm1";
 import { puzzles } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";

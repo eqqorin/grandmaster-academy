@@ -1,8 +1,8 @@
-import { mountTraining117 } from "./training117.js?v=121";
-import { signedIn } from "./account.js?v=99";
-import { rpc } from "./gallery.js?v=99";
-import { challenge112 } from "./challenge112.js?v=112";
-import { playCup117 } from "./weekly115.js?v=121";
+import { mountTraining117 } from "./training117.js?v=122";
+import { signedIn } from "./account.js?v=122";
+import { rpc } from "./gallery.js?v=122";
+import { challenge112 } from "./challenge112.js?v=122";
+import { playCup117 } from "./weekly115.js?v=122";
 
 const byId=id=>document.getElementById(id);
 const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");
