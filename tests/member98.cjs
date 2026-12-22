@@ -31,6 +31,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const admin116=require("./admin116.cjs")();
   const club117=require("./club117.cjs")(handle,!firstVisit);
   const storedDMs=[],lobby112=[];
+  let holdPost;
   let pinned=null, muted=false;
   function react113(items,payload){
     const item=items.find(row=>row.id===payload.id);
@@ -238,6 +239,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
               typing:!muted&&!storedDMs.length,unread:0,latest:null});
           }
           const room=payload.room||"global";
+          if(op==="post"&&holdPost)await holdPost;
           if(op==="pin")pinned={handle,body:payload.body,sent:new Date().toISOString()};
           if(op==="unpin")pinned=null;
           if(op==="post"&&!lobby112.some(row=>row.id===payload.nonce))
@@ -710,11 +712,23 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(reads(),beforeOffline+1);
     assert.equal(await el("#say96").inputValue(),"Hello gamers");
     assert.ok(!lobby112.length);
-    await el("#send112").click();
-    await visible("#feed96 .founder112");
+    phase="Lobby sends show locally before acknowledgement and preserve a new draft";
+    let releasePost;
+    holdPost=new Promise(resolve=>{releasePost=resolve;});
+    try{
+      await el("#send112").click();
+      await visible('#feed96 .pending123[data-state="sending"]');
+      assert.match(await el("#feed96 .pending123").innerText(),/Hello gamers/);
+      assert.equal(await el("#say96").inputValue(),"");
+      await el("#say96").fill("Global draft");
+      assert.equal(lobby112.length,0);
+    }finally{releasePost();holdPost=null;}
+    await visible("#feed96 article:not(.pending123) .founder112");
+    await el("#feed96 .pending123").waitFor({state:"hidden"});
+    assert.equal(await el("#say96").inputValue(),"Global draft");
+    assert.equal(lobby112.length,1);
     phase="Global and Spanish chat feeds and drafts";
     const feed113=el("#feed96"), draft113=el("#say96");
-    await draft113.fill("Global draft");
     await el("#settings113").click();
     await el("#language113").selectOption("es");
     await visible('#local113[aria-pressed="true"]');
@@ -723,7 +737,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(await draft113.inputValue(),"","Global draft leaked to Spanish");
     await draft113.fill("Hola compañeros");
     await el("#send112").click();
-    await feed113.getByText("Hola compañeros",{exact:true}).waitFor();
+    await feed113.locator("article:not(.pending123)").getByText("Hola compañeros",{exact:true}).waitFor();
     assert.ok(lobby112.some(row=>row.room==="es"&&row.body==="Hola compañeros"));
     assert.doesNotMatch(await feed113.innerText(),/Hello gamers/);
     await draft113.fill("Borrador en español");

@@ -22,15 +22,67 @@ export function setupContact(request) {
   const box = el("chatBox"),
     log = el("chatLog"),
     draft = el("chatText"),
+    compose = el("chatCompose"),
+    send = compose.querySelector("button"),
     summary = el("chatSummary"),
     actions = el("chatActions");
+  // Match-scoped only. Never persist a player's text or resend on a timer.
+  const pendingLines = new Map();
+  draft.enterKeyHint = "send";
   let room = null,
     timer,
     sequence = 0,
     view = "",
     seen = "",
     sending = false,
-    outgoing = null;
+    restored = null,
+    reading;
+  draft.addEventListener("input",()=>{ restored=null; });
+  function busy(value) {
+    sending=value;
+    send.disabled=value;
+    for(const b of box.querySelectorAll("#chatActions button,#chatLog button"))b.disabled=value;
+  }
+  function forget(line) {
+    pendingLines.delete(line.nonce);
+    line.row.remove();
+    if(restored===line) {
+      if(draft.value===line.raw)draft.value="";
+      restored=null;
+    }
+  }
+  function clearLines() {
+    for(const line of pendingLines.values())forget(line);
+    restored=null;
+  }
+  function submit(line,fromDraft) {
+    if(!room||room.ended||view!=="open"||sending)return;
+    if(fromDraft){
+      line.raw=draft.value;
+      draft.value="";
+      restored=null;
+      draft.focus({preventScroll:true});
+    }
+    pendingLines.set(line.nonce,line);
+    line.row.replaceChildren();
+    line.row.className="ownLine";
+    node("small","You · Sending…",line.row);
+    node("div",line.body,line.row);
+    log.append(line.row);
+    log.scrollTop=log.scrollHeight;
+    el("chatError").textContent="";
+    sync("send",{body:line.body,nonce:line.nonce});
+  }
+  function failed(line) {
+    line.row.querySelector("small").textContent="You · Delivery unconfirmed";
+    node("button","Retry",line.row,()=>submit(line,draft.value.trim()===line.body));
+    node("button","Dismiss",line.row,()=>forget(line));
+    if(!draft.value){
+      draft.value=line.raw;
+      restored=line;
+    }
+    log.scrollTop=log.scrollHeight;
+  }
   const titles = {
     off: "Off",
     pending: "Invitation sent",
@@ -44,9 +96,11 @@ export function setupContact(request) {
     sequence++;
     clearTimeout(timer);
     room = null;
-    sending = false;
+    reading?.abort();
+    reading=null;
+    busy(false);
     view = seen = "";
-    outgoing = null;
+    clearLines();
     box.hidden = true;
     box.open = false;
     draft.value = "";
@@ -61,6 +115,8 @@ export function setupContact(request) {
     const state = data.state;
     if (!Object.hasOwn(titles, state)) throw Error("Chat unavailable");
     const active = state === "open" || state === "ended";
+    if(active&&!Array.isArray(data.items))throw Error("Incomplete chat");
+    if(state!=="open")clearLines();
     if (state !== view) {
       view = state;
       actions.replaceChildren();
@@ -93,12 +149,17 @@ export function setupContact(request) {
         draft.value = "";
         log.replaceChildren();
         seen = "";
-        outgoing = null;
       }
       summary.textContent = "Match chat · " + titles[state];
       box.classList.toggle("attention", state === "invited");
     }
     if (active) {
+      // A timed-out send might have committed. Reconcile by the same nonce,
+      // never by matching text, since players may repeat a message.
+      for(const item of data.items){
+        const line=item.mine&&pendingLines.get(item.nonce);
+        if(line)forget(line);
+      }
       const last = data.items.at(-1);
       const stamp = JSON.stringify(data.items);
       if (stamp !== seen) {
@@ -130,6 +191,7 @@ export function setupContact(request) {
                 sync("report", { nonce: item.nonce });
             });
         }
+        for(const line of pendingLines.values())log.append(line.row);
         if (!box.open && last && !last.mine && state === "open") {
           summary.textContent = "Match chat · New message";
           box.classList.add("attention");
@@ -140,31 +202,36 @@ export function setupContact(request) {
   }
   async function sync(action = "read", extra = {}) {
     if (!room || sending) return;
+    const writing = action !== "read";
+    if(!writing&&reading)return;
     const ticket = ++sequence;
     clearTimeout(timer);
-    const writing = action !== "read";
-    if (writing) sending = true;
+    if(writing){
+      reading?.abort();
+      reading=null;
+      busy(true);
+    }else reading=new AbortController();
+    const line=action==="send"&&pendingLines.get(extra.nonce);
     try {
-      const data = await call("chat_" + action, { id: room.id, ...extra });
+      const data = await request("contact",{task:"chat_"+action,id:room.id,...extra},reading||undefined);
       if (ticket !== sequence) return;
       draw(data);
-      if (action === "send" && extra.body === draft.value.trim()) {
-        draft.value = "";
-        outgoing = null;
-      }
+      if(line)forget(line);
       if (
         writing ||
         el("chatError").textContent === "Chat temporarily unavailable."
       )
         el("chatError").textContent = "";
     } catch (e) {
-      if (ticket === sequence)
+      if(ticket===sequence&&line&&pendingLines.has(line.nonce))failed(line);
+      else if (ticket === sequence)
         el("chatError").textContent = writing
           ? "Could not confirm that action. Check your connection and try again."
           : "Chat temporarily unavailable.";
     } finally {
       if (ticket === sequence) {
-        sending = false;
+        reading=null;
+        if(writing)busy(false);
         if (room && !room.ended && view !== "closed" && !document.hidden)
           timer = setTimeout(
             () => sync(),
@@ -187,7 +254,11 @@ export function setupContact(request) {
     voice(!game.result && game.seconds < 86400 ? game.id : null);
     if (room.ended) {
       sequence++;
-      sending = false;
+      reading?.abort();
+      reading=null;
+      clearLines();
+      busy(false);
+      draft.value="";
       el("chatCompose").hidden = true;
     }
     sync();
@@ -201,13 +272,12 @@ export function setupContact(request) {
     log.scrollTop = log.scrollHeight;
     if (view !== "closed") sync();
   };
-  el("chatCompose").onsubmit = (e) => {
+  compose.onsubmit = (e) => {
     e.preventDefault();
     const body = draft.value.trim();
     if (!body || view !== "open" || sending) return;
-    if (outgoing?.body !== body)
-      outgoing = { body, nonce: crypto.randomUUID() };
-    sync("send", outgoing);
+    const prior=[...pendingLines.values()].find(line=>line.body===body);
+    submit(prior||{body,nonce:crypto.randomUUID(),row:document.createElement("div")},true);
   };
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clearTimeout(timer);

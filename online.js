@@ -137,6 +137,7 @@ export async function request(op, args = {}, controller = new AbortController())
       method: "POST",
       cache: "no-store",
       redirect: "error",
+      priority: op==="move" || (op==="contact" && args.task==="chat_send") ? "high" : "auto",
       headers,
       signal: controller.signal,
       body: JSON.stringify(body),

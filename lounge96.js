@@ -33,9 +33,9 @@ export function setupLounge(rpc, request, signedIn) {
   const input=byId("say96"), form=byId("write96"), send=byId("send112");
   const notice=byId("notice96"), empty=byId("empty96");
   const wide=matchMedia("(min-width:1050px)");
-  let opened=false, compact=false, enabled=false, timer, generation=0, busy=false, pending;
+  let opened=false, compact=false, enabled=false, timer, generation=0, busy=false;
   let lastSlot, connected=false, deferred=false, idle=true, lastUse=0, failures=0;
-  const cards=new Map();
+  const cards=new Map(), outbox=new Set(), posting=new Map(), known=new Map(), burstUntil=new Map();
   const active=()=>enabled && !document.hidden && !window.inMatch && signedIn();
   // A desktop sidebar can stay visible for hours while the member is
   // training elsewhere. Return to normal chat cadence on interaction.
@@ -109,11 +109,10 @@ export function setupLounge(rpc, request, signedIn) {
   function selectRoom(next){
     if(busy)return;
     if(next===room){labelRoom();return;}
-    drafts.set(room,{text:input.value,pending});
+    drafts.set(room,input.value);
     room=next;
     labelRoom();
-    input.value=drafts.get(room)?.text||"";
-    pending=drafts.get(room)?.pending;
+    input.value=drafts.get(room)||"";
     generation++;
     clearTimeout(timer);
     connected=false;failures=0;
@@ -125,6 +124,8 @@ export function setupLounge(rpc, request, signedIn) {
     more.hidden=byId("prompt96").hidden=true;
     notice.textContent="";
     following=true;
+    for(const item of outbox)if(item.channel===room)feed.append(item.node);
+    if(feed.childElementCount){empty.hidden=true;latest();}
     sync();
   }
   globalTab.onclick=()=>selectRoom("global");
@@ -240,10 +241,11 @@ export function setupLounge(rpc, request, signedIn) {
   byId("lobbyMail112").onclick=()=>{leavePanel();messages112();};
   async function pick(type){
     closeActions();
+    const channel=room;
     try{
       const selected=type==="position"?await pickPosition113():await pickShare112(type);
-      if(!active()||!selected)return;
-      await sync("post",{...selected,nonce:crypto.randomUUID()});
+      if(!active()||!selected||channel!==room)return;
+      enqueue(selected);
     }catch{notice.textContent="Couldn’t open sharing. Try again.";}
   }
   attach.onclick=()=>{
@@ -318,8 +320,127 @@ export function setupLounge(rpc, request, signedIn) {
     menuButton.setAttribute("aria-haspopup","dialog");
     return article;
   }
-  function render(data) {
+  // Keep unconfirmed posts separate from server cards. Reads can never replace
+  // these nodes or create clickable moderation controls for a temporary ID.
+  function removePending(item){
+    outbox.delete(item);
+    item.node.remove();
+  }
+  function nextRead(){
+    clearTimeout(timer);
+    if(!active())return;
+    idle=!sheet.open&&Date.now()-lastUse>=45000;
+    let delay=window.academyEco?8500:Date.now()<burstUntil.get(room)?1600:3200;
+    if(idle)delay=window.academyEco?25000:12000;
+    if(failures)delay=Math.min(60000,12000*failures);
+    timer=setTimeout(()=>sync(),delay);
+  }
+  function reconcile(data,posted){
+    // Legacy feeds include authoritative IDs but no client nonce. If a reply
+    // was lost, match only a new, own row in this room, once per attempt.
+    const seen=known.get(data.room);
+    known.set(data.room,new Set(data.items.map(row=>row.id)));
+    if(!seen||!outbox.size)return;
+    const fresh=data.items.filter(row=>row.mine&&!seen.has(row.id));
+    const matches=(row,p)=>row.nonce?row.nonce===p.nonce:row.kind===p.kind&&
+      (p.kind==="text"?row.body===p.body:String(row.ref)===String(p.ref));
+    if(posted){
+      const index=fresh.findLastIndex(row=>matches(row,posted));
+      if(index>=0)fresh.splice(index,1);
+    }
+    for(const item of outbox){
+      if(!item.uncertain||item.node.dataset.state!=="failed"||item.channel!==data.room)continue;
+      const index=fresh.findIndex(row=>matches(row,item.payload));
+      if(index>=0){fresh.splice(index,1);removePending(item);}
+    }
+  }
+  function enqueue(message){
+    const node=document.createElement("article");
+    node.className="pending123";
+    const face=make("span","…",node);face.className="avatar112";face.setAttribute("aria-hidden","true");
+    const body=make("section","",node);
+    const head=make("div","",body);head.className="meta112";
+    make("strong","You",head).className="own96";
+    const status=make("small","",head);status.setAttribute("role","status");
+    const label={game:"Game replay",puzzle:"Practice puzzle",position:"Chess position"};
+    make("p",message.body||label[message.kind],body).dir="auto";
+    const actions=make("div","",body);actions.className="retry123";
+    const item={channel:room,payload:{...message,nonce:crypto.randomUUID()},node,status,actions};
+    button(actions,"Retry",()=>{
+      if(!outbox.has(item)||busy||!active()||item.channel!==room)return;
+      if(!navigator.onLine){offline();return;}
+      queue(item);
+    });
+    button(actions,"Dismiss",()=>{
+      if(item.node.dataset.state!=="failed")return;
+      removePending(item);
+      empty.hidden=!!feed.childElementCount;
+      byId("prompt96").hidden=empty.hidden||!!currentPin;
+    });
+    queue(item);
+  }
+  function queue(item){
+    outbox.delete(item);
+    outbox.add(item);
+    item.actions.hidden=true;
+    item.node.dataset.state="sending";
+    item.status.textContent="Sending…";
+    feed.append(item.node);
+    empty.hidden=byId("prompt96").hidden=true;
+    notice.textContent="";
+    latest();
+    lastUse=Date.now();
+    // A poll started before this post may complete after it.
+    ++generation;clearTimeout(timer);deferred=false;
+    if(!posting.has(room)){
+      const channel=room;
+      const task=Promise.resolve().then(()=>flush(channel));
+      posting.set(channel,task);
+      task.finally(()=>{
+        if(posting.get(channel)!==task)return;
+        posting.delete(channel);
+        if(channel===room&&active()){
+          controls();
+          if(!navigator.onLine)offline();
+          else nextRead();
+        }
+      });
+    }
+  }
+  async function flush(channel){
+    // Serialize writes within a room. The next message appears immediately
+    // while the preceding request is still on its way back.
+    for(const item of outbox){
+      if(item.channel!==channel||item.node.dataset.state!=="sending")continue;
+      let data;
+      try{
+        if(!signedIn()||!navigator.onLine)throw Error();
+        data=await rpc("academy_chat113",{op:"post",payload:{...item.payload,room:channel}});
+      }catch{/* An unknown result can be retried with the exact same nonce. */}
+      if(!outbox.has(item))return;
+      const visible=channel===room&&active();
+      if(data?.room===channel&&Array.isArray(data.items)&&Number.isInteger(data.slot)&&!data.error){
+        removePending(item);
+        burstUntil.set(channel,Date.now()+15000);
+        if(visible){
+          render(data,item.payload);
+          if(!connected||failures)notice.textContent="";
+          connected=true;failures=0;
+        }else reconcile(data,item.payload);
+      }else{
+        if(visible&&data?.error==="slow")failures++;
+        item.uncertain=!data?.error;
+        item.node.dataset.state="failed";
+        item.status.textContent=data?.error==="slow"?"Please wait before retrying":
+          data?.error?"Not sent":"Delivery unconfirmed";
+        item.actions.hidden=false;
+        if(visible&&following)latest();
+      }
+    }
+  }
+  function render(data,posted) {
     if(data.room!==room||!Array.isArray(data.items)||!Number.isInteger(data.slot))throw Error("Unavailable");
+    reconcile(data,posted);
     if(lastSlot!==data.slot){
       byId("nudge96").textContent=prompts[data.slot % prompts.length];
 
@@ -340,7 +461,7 @@ export function setupLounge(rpc, request, signedIn) {
       pin.querySelector("p").textContent=currentPin.body;
       pin.open=true;
     }
-    byId("prompt96").hidden=!!data.items.length||!!currentPin;
+    byId("prompt96").hidden=!!data.items.length||!!currentPin||!!feed.querySelector(".pending123");
     const near=!cards.size||feed.scrollHeight-feed.scrollTop-feed.clientHeight<48;
     const ids=new Set(data.items.map(i=>i.id));
     for(const [id,n] of cards)if(!ids.has(id)){n.remove();cards.delete(id);}
@@ -359,7 +480,7 @@ export function setupLounge(rpc, request, signedIn) {
       feed.insertBefore(n,feed.children[i]||null);
       if(!prev){fresh=true;if(!item.mine)incoming=true;}
     });
-    empty.hidden=!!cards.size;
+    empty.hidden=!!feed.childElementCount;
     empty.textContent=room==="global"?"Start the conversation. Which clock do you want to play?":"Be the first to post in "+feedLabel()+".";
     if(incoming && connected){lastUse=Date.now();notify113();}
     if(fresh){
@@ -375,6 +496,12 @@ export function setupLounge(rpc, request, signedIn) {
   }
   async function sync(task="lobby", payload={}) {
     if(!active()||busy)return;
+    if(posting.has(room)){
+      if(task==="lobby")return;
+      const channel=room,session=generation;
+      await posting.get(channel);
+      if(channel!==room||session!==generation||!active()||busy)return;
+    }
     clearTimeout(timer);
     idle=deferred=false;
     if(!navigator.onLine){offline();return;}
@@ -398,7 +525,6 @@ export function setupLounge(rpc, request, signedIn) {
       if(!connected||failures)notice.textContent="";
       failures=0;
       connected=true;
-      if(task==="post"&&payload.kind==="text"&&input.value.trim()===payload.body){input.value="";pending=null;}
       if(task==="report")notice.textContent="Reported to support and hidden for you.";
       if(task==="block"){
         notice.textContent="Player blocked.";
@@ -415,12 +541,7 @@ export function setupLounge(rpc, request, signedIn) {
         busy=false;
         if(!navigator.onLine){offline();return;}
         if(task!=="lobby"||wasConnected!==connected)controls();
-        if(active()){
-          idle=!sheet.open && Date.now()-lastUse>=45000;
-          const delay=failures ? Math.min(60000,12000*failures) :
-            idle ? (window.academyEco?25000:12000) : (window.academyEco?8500:3200);
-          timer=setTimeout(()=>sync(),delay);
-        }
+        nextRead();
       }
     }
   }
@@ -497,16 +618,21 @@ export function setupLounge(rpc, request, signedIn) {
     lastUse=failures=0;
     drafts.clear();room="global";language=preference();labelRoom();
     closeActions();pin.hidden=manage.hidden=true;canPin=false; currentPin=null;
-    input.value=notice.textContent="";pending=null;cards.clear();feed.replaceChildren();
+    input.value=notice.textContent="";
+    outbox.clear();posting.clear();known.clear();burstUntil.clear();cards.clear();feed.replaceChildren();
     if(sheet.open)sheet.close();
     panel.hidden=show.hidden=true;home.classList.remove("withChat96");
   });
   input.oninput=controls;
+  // Keep the software keyboard open for the next line on a pointer send.
+  send.onpointerdown=e=>{if(document.activeElement===input&&e.button===0)e.preventDefault();};
   form.onsubmit=e=>{
     e.preventDefault();
     const body=input.value.trim();
-    if(!body||busy||!connected)return;
-    if(pending?.body!==body)pending={body,nonce:crypto.randomUUID()};
-    sync("post",{...pending,kind:"text"});
+    if(!body||busy||!connected||!active()||!navigator.onLine)return;
+    enqueue({kind:"text",body});
+    input.value="";
+    controls();
+    input.focus({preventScroll:true});
   };
 }

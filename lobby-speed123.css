@@ -1,0 +1,8 @@
+#lounge96 #feed96 .pending123 small{margin-left:auto;line-height:1.3}
+#lounge96 #feed96 .pending123 .avatar112 {color:var(--ui-muted);font:700 17px/1 system-ui}
+#lounge96 #feed96 .pending123[data-state=failed] small {color:var(--ui-accent)}
+#lounge96 #feed96 .retry123:not([hidden]){display:flex;gap:12px;flex-wrap:wrap;margin-top:3px}
+#lounge96 #feed96 .retry123 button{min-height:40px;padding:0 5px;white-space:nowrap}
+#lounge96 #feed96 .retry123 button:last-child{color:var(--ui-muted)!important}
+#lounge96 #write96 #send112{touch-action:manipulation}
+body main #chatLog .ownLine button{min-height:44px;margin-inline-end:6px}

@@ -65,15 +65,20 @@ function timestamp(parent,value) {
 }
 function fitDialog() {
   if(!dialog?.open || !window.visualViewport)return;
+  const s=current;
+  const pinned=s?.handle && s.feed.scrollHeight-s.feed.scrollTop-s.feed.clientHeight<42;
   const {height,offsetTop}=window.visualViewport;
   dialog.style.setProperty("--mailHeight",Math.floor(height)+"px");
   dialog.style.setProperty("--mailTop",Math.round(offsetTop)+"px");
   dialog.classList.toggle("mailShort112",height<490);
+  if(pinned)s.latest();
 }
 let dialog, current;
 function pauseReads(s) {
   clearTimeout(s.timer);
   clearTimeout(s.hideTyping);
+  s.fastUntil=0;
+  if(s.queued){s.queued=null;s.status.textContent="";}
   if(s.typingLabel)s.typingLabel.hidden=true;
   typing(s,false);
   // A suspended read should neither block the next foreground sync nor
@@ -145,7 +150,7 @@ function typing(s,active) {
     return;
   }
   if(active){
-    if(!s.ready||document.hidden||s.busy)return;
+    if(!s.ready||document.hidden)return;
     s.endTyping=setTimeout(()=>typing(s,false),3200);
     if(Date.now()-s.lastTyped<3000)return;
     s.lastTyped=Date.now();
@@ -295,9 +300,40 @@ function drawThread(s,data,scroll) {
     if(item.kind==="welcome" && !item.mine)window.dispatchEvent(new Event("welcomeRead112"));
   }
   s.lastSent=Math.max(s.lastSent||0,...data.items.map(m=>new Date(m.sent).getTime()||0));
-  if(incoming && !s.muted && !covered(s))window.dispatchEvent(new Event("incomingDM113"));
+  if(incoming && !s.muted && !covered(s)){
+    s.fastUntil=Date.now()+15000;
+    window.dispatchEvent(new Event("incomingDM113"));
+  }
   if(near || scroll)s.latest();
   else if(fresh)s.newest.hidden=false;
+}
+
+// Only the server can mark a message Sent or Read. While waiting, keep a
+// separate local bubble out of the authoritative ID/reaction map.
+function sending(s,args){
+  s.retryButton.hidden=true;
+  s.status.textContent="";
+  s.feed.querySelector(".mailEmpty112")?.remove();
+  const row=s.optimistic=add(s.feed,"article","mailRow112 mine112");
+  row.setAttribute("aria-label","You");
+  const bubble=add(row,"div","mailBubble112");
+  add(bubble,"span","",args.kind==="text"?args.body:
+    ({puzzle:"Practice puzzle",position:"Chess position",game:"Game replay"})[args.kind]);
+  add(bubble,"div","mailStamp112","Sending…").setAttribute("role","status");
+  s.latest();
+}
+function failed(s,args,reason){
+  s.queued=null;
+  s.retry=true;
+  s.retryButton.hidden=false;
+  // Only restore the cleared draft if there hasn't been another edit.
+  if(args.kind==="text"&&s.edit===s.sentEdit&&!s.input.value){
+    s.input.value=args.body;
+    s.resizeInput();
+  }
+  const hint=args.kind==="text"&&s.input.value.trim()!==args.body
+    ?" “"+args.body.slice(0,32)+(args.body.length>32?"…":"")+"”":"";
+  s.status.textContent=(reason||"Delivery unconfirmed.")+hint;
 }
 
 // Attach a fresh nonce once per send. If delivery was interrupted the same
@@ -324,6 +360,7 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
   try {
     const data=await chat(op,payload);
     if(!valid(s)||ticket!==s.serial)return;
+    if(op==="dm"){s.optimistic?.remove();s.optimistic=null;}
     if(op==="mute"&&!data?.error&&typeof data?.muted==="boolean"){
       s.peerKey=null;
       s.muted=data.muted;
@@ -336,8 +373,10 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
       return;
     }
     if(data?.error || !Array.isArray(data?.items)) {
+      if(op==="dm")failed(s,args,data?.error?errorText(data.error):"");
       if(data?.error==="unavailable" && op==="dm" && args.kind==="game") {
         s.status.textContent="This game can no longer be shared.";
+        s.retry=false;s.retryButton.hidden=true;s.pending=null;
         return;
       }
       if(data?.error==="unavailable" && ["thread","dm"].includes(op)) {
@@ -351,7 +390,7 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
         s.signature=null;
         s.lastSent=null;
       }
-      s.status.textContent=errorText(data?.error);
+      if(op!=="dm")s.status.textContent=errorText(data?.error);
       delay=15000;
       return;
     }
@@ -371,34 +410,46 @@ async function sync(s,op=s.handle?"thread":"inbox",args={}) {
       s.signature=signature;
     }
     if(op==="dm") {
-      if(args.kind==="text" && s.input.value.trim()===args.body) {
-        s.input.value="";
-        s.input.style.height="";
-      }
       s.pending=null;
       s.retry=false;
       s.retryButton.hidden=true;
+      s.fastUntil=Date.now()+15000;
       s.latest();
     }
+    // A successful write or a new incoming row briefly speeds up this
+    // visible conversation. Do not shorten idle, economy or error delays.
+    if(s.handle && !window.academyEco && !covered(s) &&
+      Date.now()<s.fastUntil && Date.now()-s.lastUse<45000)delay=1500;
     if(op==="report_dm")s.status.textContent="Reported to support and hidden.";
   }catch {
     if(!valid(s)||ticket!==s.serial)return;
     if(op==="dm") {
-      s.retry=true;
-      s.status.textContent="Delivery unconfirmed.";
-      s.retryButton.hidden=false;
+      s.optimistic?.remove();s.optimistic=null;
+      failed(s,args);
     }else s.status.textContent=writing?"Couldn’t save that change. Try again.":errorText();
     delay=12000;
   }finally {
     if(valid(s)&&ticket===s.serial) {
       s.busy=s.loading=false;
       s.controls();
+      if(op==="dm"&&s.queued){
+        const next=s.queued;
+        s.queued=null;
+        if(!s.retry&&navigator.onLine&&!covered(s)&&s.edit===next.edit){
+          s.send(next.args);
+          return;
+        }
+        s.controls();
+      }
       schedule(s,delay);
     }
   }
 }
 
 function buildThread(s,bar) {
+  const active=()=>{s.lastUse=Date.now();};
+  active();
+  bar.addEventListener("pointerdown",active,{passive:true});
   button(bar,"Back to messages",()=>messages112(),"back").id="dmBack112";
   const profile=()=>profile113(s.handle);
   s.avatar=button(bar,"",profile);
@@ -464,6 +515,7 @@ function buildThread(s,bar) {
   s.watch.hidden=true;
   const stream=add(dialog,"div","mailStream112");
   s.feed=add(stream,"div","mailFeed112");
+  s.feed.addEventListener("pointerdown",active,{passive:true});
   s.feed.setAttribute("role","log");
   s.feed.setAttribute("aria-label","Conversation with "+s.handle);
   s.feed.tabIndex=0;
@@ -518,42 +570,76 @@ function buildThread(s,bar) {
   input.placeholder="Message "+s.handle;
   input.setAttribute("aria-label","Message "+s.handle);
   input.autocomplete="off";
+  input.enterKeyHint="send";
+  s.edit=0;
   input.onblur=()=>typing(s,false);
-  input.oninput=()=>{
-    typing(s,!!input.value.trim());
+  s.resizeInput=()=>{
+    if(!input.style.height&&input.scrollHeight<=input.clientHeight)return;
     const bottom=s.feed.scrollHeight-s.feed.scrollTop-s.feed.clientHeight<42;
-    input.style.height="auto";
-    input.style.height=input.scrollHeight+2+"px";
+    input.style.height="";
+    if(input.value)input.style.height=input.scrollHeight+2+"px";
     if(bottom)s.latest();
+  };
+  input.oninput=()=>{
+    active();
+    ++s.edit;
+    if(s.queued){s.queued=null;s.status.textContent="";}
+    typing(s,!!input.value.trim());
+    s.resizeInput();
     s.controls();
   };
   input.onkeydown=e=>{
-    if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&!matchMedia("(pointer:coarse)").matches){
+    if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
       e.preventDefault();
-      if(!submit.disabled)form.requestSubmit();
+      if(!e.repeat&&!submit.disabled)form.requestSubmit();
     }
   };
   const submit=button(form,"Send message",null,"send");
   submit.id="dmSend112";
   submit.type="submit";
-  function send(args) {
-    if(!valid(s)||!s.ready||s.busy)return;
-    typing(s,false);
+  submit.onmousedown=e=>{if(document.activeElement===input)e.preventDefault();};
+  function send(args,retry=false) {
+    if(!valid(s)||!s.ready||!navigator.onLine)return;
+    active();
+    // One follow-up may wait in the still-editable composer. Editing cancels
+    // its send, and no message is silently posted after a connection failure.
+    if(s.busy){
+      if(s.optimistic&&!s.queued&&args.kind==="text"&&!retry){
+        s.queued={args,edit:s.edit};
+        s.status.textContent="Sending next. Edit to cancel.";
+        s.controls();
+      }
+      return;
+    }
+    // academy_chat113 clears typing in the same transaction as the DM.
+    // Avoid a competing HTTP request on the send path.
+    clearTimeout(s.endTyping);
+    s.typing=false;
     if(!s.pending || s.pending.body!==args.body || s.pending.kind!==args.kind || s.pending.ref!==args.ref)
       s.pending={...args,nonce:crypto.randomUUID()};
+    if(args.kind==="text"&&(!retry||s.edit===s.sentEdit&&input.value.trim()===args.body)){
+      input.value="";
+      input.style.height="";
+    }
+    s.sentEdit=s.edit;
+    sending(s,s.pending);
     sync(s,"dm",s.pending);
   }
+  s.send=send;
   form.onsubmit=e=>{
     e.preventDefault();
-    if(!submit.disabled)send({kind:"text",body:input.value.trim(),ref:null});
+    if(submit.disabled)return;
+    input.focus({preventScroll:true});
+    send({kind:"text",body:input.value.trim(),ref:null});
   };
-  s.retryButton.onclick=()=>{if(s.pending)send(s.pending);};
+  s.retryButton.onclick=()=>{if(s.pending)send(s.pending,true);};
   s.controls=()=>{
     const disabled=s.busy || !s.ready || !navigator.onLine;
     const empty=!input.value.trim();
-    if(submit.disabled!==(disabled||empty))submit.disabled=disabled||empty;
+    const blocked=empty||!!s.queued||!s.ready||!navigator.onLine||(s.busy&&!s.optimistic);
+    if(submit.disabled!==blocked)submit.disabled=blocked;
     if(s.mute.disabled!==disabled)s.mute.disabled=challenge.disabled=share.disabled=s.retryButton.disabled=disabled;
-    const locked=!s.ready || s.busy;
+    const locked=!s.ready;
     if(input.readOnly!==locked)input.readOnly=locked;
   };
 }

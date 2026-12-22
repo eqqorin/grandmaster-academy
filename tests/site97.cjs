@@ -204,6 +204,7 @@ async function main(){
       for(const width of mobileWebKit?[390]:[1280,390]){
         try{
           await run(browser,baseURL,width);
+          if(name==="match")await require("./dm-speed123.cjs")(browser,baseURL,width);
           if(name==="beta")await require("./push118.cjs")(browser,baseURL,width);
           if(name==="play")await require("./competition123.cjs")(browser,baseURL,width);
           if(name==="navigation")await require("./lines123.cjs")(browser,baseURL,width);
