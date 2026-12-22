@@ -36,8 +36,8 @@ def check(engine, base):
         expect(links).to_have_text(["About","Game demo","Privacy","Terms"])
         expect(socials).to_have_text(list(targets))
         page.evaluate("document.fonts.ready")
-        def check_row(anchors, gap):
-            coords = anchors.evaluate_all("""list => list.map(el => {
+        def measure_rows():
+            return page.locator("#landing86 .linkRows136 a").evaluate_all("""list => list.map(el => {
               const r = el.getBoundingClientRect();
               const style = getComputedStyle(el);
               const label = el.querySelector('span') || el;
@@ -46,7 +46,8 @@ def check(engine, base):
               return {left:r.left,right:r.right,mid:r.top+r.height/2,h:r.height,tl:bounds.left,tr:bounds.right,
                       text:bounds.top+bounds.height/2, font:[style.fontSize,style.fontWeight,style.lineHeight]};
             })""")
-            assert all(c["right"]-c["left"]>=43.9 for c in coords) if gap==3 else True,(width,coords)
+        def check_row(coords, gap, min_width=0):
+            assert all(c["right"]-c["left"]>=min_width for c in coords),(width,coords)
             assert all(c["h"]>=43.9 and c["left"]>=0 and c["right"]<=width+1 for c in coords),(width,coords)
             assert all(c["font"]==coords[0]["font"] for c in coords),coords
             for a,b in zip(coords,coords[1:]):
@@ -56,8 +57,13 @@ def check(engine, base):
         for width in (1440, 1280, 1210, 1155, 1142, 1138, 1137, 1136, 1135, 1134, 1100, 1024, 981, 901, 860, 851, 821, 820, 796, 776, 768, 731, 730, 515, 492, 485, 484, 483, 482, 481, 480, 430, 390, 375, 360, 340, 320):
             page.set_viewport_size({"width":width,"height":890})
             page.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(1))))")
-            mid=check_row(socials,3)
-            assert check_row(links,8)-mid>=43
+            # Both rows must be measured in the same frame while the board resizes.
+            boxes=measure_rows()
+            assert len(boxes)==len(targets)+4
+            row,info=boxes[:len(targets)],boxes[len(targets):]
+            mid=check_row(row,3,min_width=43.9)
+            other=check_row(info,8)
+            assert other-mid>=43 and other-info[0]["h"]/2 >= mid+row[0]["h"]/2-0.1,(width,boxes)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             print(engine.name,width,"aligned, center",round(mid), flush=True)
         for i,(name,url) in enumerate(targets.items()):
