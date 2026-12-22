@@ -1,6 +1,6 @@
 import { mountShowcase123 } from "./showcase123.js?v=123";
 import { mountTitles123, styleTitle123 } from "./titles123.js?v=123";
-import { rpc } from "./gallery.js?v=122";
+import { rpc } from "./gallery.js?v=123";
 
 const groups = {login:"Sign-in", play:"Play", weekly:"Weekly", referral:"Invites"};
 const shapes = {

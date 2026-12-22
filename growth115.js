@@ -1,12 +1,12 @@
 import { renderShowcase123 } from "./showcase123.js?v=123";
 import { styleTitle123 } from "./titles123.js?v=123";
-import { rpc } from "./gallery.js?v=122";
-import { signedIn } from "./account.js?v=122";
-import { initReferral115, mountReferral115 } from "./referral115.js?v=122";
+import { rpc } from "./gallery.js?v=123";
+import { signedIn } from "./account.js?v=123";
+import { initReferral115, mountReferral115 } from "./referral115.js?v=123";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=123";
 import { mountWeekly115 } from "./weekly115.js?v=123";
 import { mountRewards115 } from "./rewards115.js?v=123";
-import { mountBeta115 } from "./beta115.js?v=122";
+import { mountBeta115 } from "./beta115.js?v=123";
 
 const el=id=>document.getElementById(id);
 const player=el("growth115"), admin=el("admin115");

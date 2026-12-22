@@ -1,5 +1,5 @@
-import { rpc } from "./gallery.js?v=122";
-import { signedIn } from "./account.js?v=122";
+import { rpc } from "./gallery.js?v=123";
+import { signedIn } from "./account.js?v=123";
 import { formatClock, pool } from "./clocks.js?v=94";
 
 const clocks = [[60,0], [180,0], [180,2], [300,0], [600,0], [900,10]];

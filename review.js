@@ -39,7 +39,7 @@
     cancelWait = null;
     worker?.terminate();
     worker = null;
-    E("depth").disabled = input.disabled = E("reviewStart").disabled = false;
+    E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = false;
     E("reviewStop").hidden = E("reviewStop").disabled = true;
     E("edit70").hidden = !rows.length;
     setup(!rows.length);
@@ -232,7 +232,10 @@
     const alts=E("alts84");
     alts.hidden=!(r.candidates?.length>1);
     const area=alts.querySelector("div");area.replaceChildren();
-    if(!alts.hidden)r.candidates.forEach((pv,i)=>add(area,"p",(i+1)+" · "+pv));
+    if(!alts.hidden){
+      alts.querySelector("summary").textContent="Candidate lines · "+r.candidates.length;
+      r.candidates.forEach((pv,i)=>add(area,"p",(i+1)+" · "+pv));
+    }
     const pending = !r.label;
     const value = pending ? 0 : best || before ? r.before : r.after;
     // A root score is not a fresh evaluation of a deeper variation.
@@ -661,8 +664,8 @@
     const token = run;
     analyzed = input.value;
     analyzedDepth = E("depth").value;
-    analyzedPV=E("pv84").value;
-    E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
+    analyzedPV=E("pv84").value||"1";
+    E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
       status("Opening game…");
@@ -745,7 +748,7 @@
             let m = s.match(/score (cp|mate) (-?\d+)/);
             if (m && !/lowerbound|upperbound/.test(s)) {
               const rank=Number(s.match(/multipv (\d+)/)?.[1]||1);
-              if(target>1)candidates[rank-1]=s.split(" pv ")[1]||"";
+              if(target>1&&rank>=1&&rank<=target&&s.includes(" pv "))candidates[rank-1]=s.split(" pv ")[1];
               if(rank!==1)return false;
               let n = Number(m[2]);
               pv = s.split(" pv ")[1] || "";
@@ -754,7 +757,7 @@
             }
             return s.startsWith("bestmove ");
           },
-          60000,
+          target>3 ? 180000 : 60000,
         );
         if (score === null) throw Error("No engine score returned.");
         let u = line.split(" ")[1],

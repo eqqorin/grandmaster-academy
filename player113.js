@@ -1,7 +1,7 @@
-import { rpc, flag } from "./gallery.js?v=122";
-import { signedIn } from "./account.js?v=122";
+import { rpc, flag } from "./gallery.js?v=123";
+import { signedIn } from "./account.js?v=123";
 import { request } from "./online.js?v=123";
-import { challenge112 } from "./challenge112.js?v=122";
+import { challenge112 } from "./challenge112.js?v=123";
 
 const boardKey = value => typeof value==="string" && /^[a-f0-9]{64}$/.test(value);
 const same = (p,handle) => typeof p?.handle==="string" && p.handle.toLowerCase()===handle.toLowerCase();

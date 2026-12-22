@@ -1,6 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
-import { rpc } from "./gallery.js?v=122";
-import { signedIn } from "./account.js?v=122";
+import { rpc } from "./gallery.js?v=123";
+import { signedIn } from "./account.js?v=123";
 
 function add(parent,tag,text="",cls=""){
   const node=document.createElement(tag);

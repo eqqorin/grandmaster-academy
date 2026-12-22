@@ -206,6 +206,7 @@ async function main(){
           await run(browser,baseURL,width);
           if(name==="beta")await require("./push118.cjs")(browser,baseURL,width);
           if(name==="play")await require("./competition123.cjs")(browser,baseURL,width);
+          if(name==="navigation")await require("./lines123.cjs")(browser,baseURL,width);
           if(name==="offline")await require("./resize123.cjs")(browser,baseURL,width);
           if(name==="match")await require("./custom119.cjs")(browser,baseURL,width);
         }

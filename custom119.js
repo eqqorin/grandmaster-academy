@@ -1,5 +1,5 @@
-import { signedIn, access } from "./account.js?v=122";
-import { rpc } from "./gallery.js?v=122";
+import { signedIn, access } from "./account.js?v=123";
+import { rpc } from "./gallery.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
 import { setup119 } from "./custom-setup119.js?v=120";
 import { render119 } from "./custom-board119.js?v=122";

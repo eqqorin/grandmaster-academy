@@ -488,64 +488,93 @@ function render() {
   }
 }
 function analyze(rev) {
-  add(info, "h3", "Stockfish");
-  const out = add(info, "p", "");
-  if (game.isGameOver()) {
-    out.textContent = "Game over";
-    return;
-  }
-  if (window.inMatch) return;
-  out.textContent = "Evaluating…";
-  const w = (engine = new Worker("./assets/stockfish.js"));
-  w.onerror = () => {
-    out.textContent = "Analysis unavailable. Retry after reloading.";
+  const heading=add(info,"div","");
+  heading.className="engineHeading123";
+  add(heading,"h3","Stockfish");
+  const label=add(heading,"label","Lines ");
+  const pref=el("pv84"),lines=pref.cloneNode(true);
+  lines.id="analysisLines123";
+  lines.setAttribute("aria-label","Stockfish lines");
+  lines.value=pref.value||"1";
+  label.append(lines);
+  lines.onchange=()=>{
+    pref.value=lines.value;
+    pref.dispatchEvent(new Event("change"));
+    render();
+    el("analysisLines123")?.focus({preventScroll:true});
+  };
+  const out=add(info,"p","");
+  if(game.isGameOver()){out.textContent="Game over";return;}
+  if(window.inMatch){out.textContent="Analysis pauses during live play.";return;}
+  const fen=game.fen(), legal=game.moves({verbose:true});
+  const count=Math.min(Number(lines.value)||1,legal.length);
+  const panel=add(info,"div","");
+  panel.className="engineOptions123";
+  const status=add(info,"small","Depth 11 · Scores favor White when positive.");
+  out.textContent="Evaluating…";
+  const w=(engine=new Worker("./assets/stockfish.js"));
+  const candidates=[];
+  function failure(){
+    if(rev===revision)out.textContent="Analysis unavailable. Retry after reloading.";
     w.terminate();
-  };
-  w.onmessage = (e) => {
-    if (rev !== revision) return;
-    const s = String(e.data),
-      m = s.match(/score (cp|mate) (-?\d+).*? pv (.+)/);
-    if (m) {
-      const g = new Chess(game.fen()),
-        san = [];
-      for (const u of m[3].split(" ").slice(0, 6))
-        try {
-          san.push(g.move(u).san);
-        } catch {
-          break;
-        }
-      const score = Number(m[2]) * (game.turn() === "w" ? 1 : -1);
-      out.textContent =
-        (m[1] === "mate"
-          ? (score > 0 ? "White" : "Black") + " mates in " + Math.abs(score)
-          : "White evaluation " +
-            (score > 0 ? "+" : "") +
-            (score / 100).toFixed(2)) +
-        " · " +
-        san.join(" ");
+  }
+  function show(){
+    if(rev!==revision||window.inMatch)return;
+    const seen=new Set();
+    const fragment=document.createDocumentFragment();
+    for(const line of candidates){
+      if(!line||seen.has(line.moves[0]))continue;
+      const move=legal.find(m=>m.lan===line.moves[0]);
+      if(!move)continue;
+      const position=new Chess(fen),san=[];
+      for(const u of line.moves){
+        try{san.push(position.move(u).san);}catch{break;}
+      }
+      if(!san.length)continue;
+      seen.add(move.lan);
+      const row=button(fragment,"",()=>{
+        if(rev===revision&&active==="analysisBoard"&&!window.inMatch)play(move);
+      });
+      row.className="engineLine123";
+      row.dataset.move=move.lan;
+      row.setAttribute("aria-label","Play "+move.san+" · "+line.score+" · "+san.join(" "));
+      add(row,"strong",line.score);
+      row.append(" ");
+      add(row,"span",san.join(" "));
     }
-    if (s.startsWith("bestmove")) {
-      const best = game
-        .moves({ verbose: true })
-        .find((m) => m.lan === s.split(" ")[1]);
-      if (best)
-        button(info, "Play " + best.san, () => play(best)).className =
-          "primary";
+    if(!seen.size)return failure();
+    panel.replaceChildren(fragment);
+    out.hidden=true;
+    status.textContent="Depth 11 · "+seen.size+(seen.size===1?" line":" lines")+
+      (count<Number(lines.value)?" available":"")+
+      " · Positive scores favor White. Select a line to play its first move.";
+  }
+  w.onerror=failure;
+  w.onmessage=e=>{
+    if(rev!==revision||window.inMatch)return;
+    const s=String(e.data);
+    if(s.startsWith("bestmove ")){
       w.terminate();
+      show();
+      return;
+    }
+    if(!s.startsWith("info ")||/lowerbound|upperbound/.test(s))return;
+    const m=s.match(/score (cp|mate) (-?\d+).*? pv (.+)/);
+    if(!m)return;
+    const rank=Number(s.match(/multipv (\d+)/)?.[1]||1);
+    if(rank<1||rank>count)return;
+    const score=Number(m[2])*(game.turn()==="w"?1:-1);
+    const display=m[1]==="mate"?(score>0?"White":"Black")+" mates in "+Math.abs(score):
+      (score>0?"+":"")+(score/100).toFixed(2);
+    candidates[rank-1]={score:display,moves:m[3].trim().split(/\s+/).slice(0,6)};
+    if(rank===1){
+      const depth=Number(s.match(/depth (\d+)/)?.[1]||0);
+      const first=legal.find(move=>move.lan===candidates[0].moves[0]);
+      out.textContent="Depth "+depth+" / 11 · "+display+(first?" · "+first.san:"");
     }
   };
-  for (const cmd of [
-    "uci",
-    "setoption name Skill Level value 20",
-    "position fen " + game.fen(),
-    "go depth 11",
-  ])
-    w.postMessage(cmd);
-  add(
-    info,
-    "small",
-    "Depth 11 estimate. Go back and play a different move to keep both continuations.",
-  );
+  for(const cmd of ["uci","setoption name Skill Level value 20",
+    "setoption name MultiPV value "+count,"position fen "+fen,"go depth 11"])w.postMessage(cmd);
 }
 let catalog;
 async function explore(rev) {

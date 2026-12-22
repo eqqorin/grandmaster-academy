@@ -157,7 +157,7 @@ function validate(data) {
       if(k==="goal")check(["0","1","2","3","4"].includes(v));
       if(k==="layout")check(["auto","Beginner","Intermediate","Advanced"].includes(v));
       if(k==="depth")check(["8","12","16","18"].includes(v));
-      if(k==="pv")check(["1","2","3"].includes(v));
+      if(k==="pv")check(typeof v==="string"&&/^(?:[1-9]|10)$/.test(v));
       if(k==="assist")check(typeof v==="boolean");
     }
   }

@@ -1,4 +1,4 @@
-import {rpc,flag} from "./gallery.js?v=122";
+import {rpc,flag} from "./gallery.js?v=123";
 
 function node(tag,cls="",text=""){
   const el=document.createElement(tag);

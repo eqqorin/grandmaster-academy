@@ -1,4 +1,4 @@
-import {signedIn} from "./account.js?v=122";
+import {signedIn} from "./account.js?v=123";
 import {dailyQuests123, guide84, nextLesson} from "./academy.js?v=123";
 import {get,save,el} from "./state84.js?v=84";
 import {Chess} from "./assets/chess.mjs";

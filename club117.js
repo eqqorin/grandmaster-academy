@@ -1,7 +1,7 @@
 import { mountTraining117 } from "./training117.js?v=123";
-import { signedIn } from "./account.js?v=122";
-import { rpc } from "./gallery.js?v=122";
-import { challenge112 } from "./challenge112.js?v=122";
+import { signedIn } from "./account.js?v=123";
+import { rpc } from "./gallery.js?v=123";
+import { challenge112 } from "./challenge112.js?v=123";
 
 const byId=id=>document.getElementById(id);
 const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");

@@ -1,6 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
 import { puzzles } from "./library-data.js?v=76";
-import { rpc } from "./gallery.js?v=122";
+import { rpc } from "./gallery.js?v=123";
 
 // Share references only. Never accept a game history, FEN or a solution from chat.
 const loadGames=(op,payload={})=>rpc("academy_chat112",{op,payload});

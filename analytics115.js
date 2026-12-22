@@ -1,8 +1,8 @@
 import { startHealth123, mountHealth123 } from "./health123.js?v=123";
 const health=(op,payload)=>rpc("academy_health123",{op,payload});
 let syncHealth;
-import { rpc } from "./gallery.js?v=122";
-import { signedIn } from "./account.js?v=122";
+import { rpc } from "./gallery.js?v=123";
+import { signedIn } from "./account.js?v=123";
 
 const preference = "gm-analytics115-off";
 const features = new Map([

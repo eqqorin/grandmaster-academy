@@ -34,7 +34,7 @@ module.exports=async(browser,baseURL,width)=>{
       if(file==="/fixture119")return route.fulfill({contentType:"text/html",body:'<!doctype html><html><head><meta charset="utf-8">'+styles+'</head>'+
        '<body class="member94" data-ui="dark" data-coords="on"><button data-custom119="matches">Custom match</button><button id="customNotice119" hidden></button>'+dialog+
        appearance+'<script type="module" src="/boot119.js"></script></body></html>'});
-      if(file==="/boot119.js")return js('import "./custom119.js?v=122";window.dispatchEvent(new Event("academyReady"));');
+      if(file==="/boot119.js")return js('import "./custom119.js?v=123";window.dispatchEvent(new Event("academyReady"));');
       if(file==="/config.js")return js('export const project=location.origin,publishable="test";');
       if(file==="/account.js")return js('export const signedIn=()=>true,access=async()=>"synthetic";');
       if(file==="/gallery.js")return js('export async function rpc(name,data){return (await fetch("/mock119",{method:"POST",body:JSON.stringify({name,...data})})).json()}');

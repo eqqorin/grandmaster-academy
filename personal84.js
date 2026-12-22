@@ -18,7 +18,15 @@ for(const [name,initial] of Object.entries(prefs)){
     el("prefsStatus84").textContent="Saved for this account on this device.";
   };
 }
+const reviewLines=el("reviewLines123");
+for(const option of el("pv84").options)reviewLines.add(option.cloneNode(true));
+reviewLines.onchange=()=>{
+  el("pv84").value=reviewLines.value;
+  el("pv84").dispatchEvent(new Event("change"));
+};
 function apply(){
+  if(!el("pv84").value)el("pv84").value="1";
+  if(!reviewLines.disabled)reviewLines.value=el("pv84").value;
   window.academyEco=el("eco84").checked;
   window.academyConditions=el("assist84").checked;
   document.body.classList.toggle("economy84",window.academyEco);
@@ -284,7 +292,7 @@ window.addEventListener("visit",({detail})=>{
     }).catch(()=>{el("rushStatus").textContent="Puzzle Rush unavailable. Reconnect and reopen this page.";});
   }
   if(detail==="home")home();
-  if(detail==="journal84")import("./journal84.js?v=122").then(m=>m.show()).catch(()=>{
+  if(detail==="journal84")import("./journal84.js?v=123").then(m=>m.show()).catch(()=>{
     el("journalStatus84").textContent="Game history unavailable. Reconnect and try again.";
   });
 });

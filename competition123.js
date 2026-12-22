@@ -1,5 +1,5 @@
 import { formatClock, pool } from "./clocks.js?v=94";
-import { showLeaders } from "./lobby.js?v=122";
+import { showLeaders } from "./lobby.js?v=123";
 import { request } from "./online.js?v=123";
 
 const el=id=>document.getElementById(id);
