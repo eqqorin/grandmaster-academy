@@ -76,6 +76,7 @@
     const {item,start,dx,dy,limits}=drag;
     drag.frame=0;
     set(item,start+(Math.abs(dx)>Math.abs(dy)?dx:dy),limits);
+    if(item.board.isConnected)measure(item);
   }
   function move(e){
     if(!drag||e.pointerId!==drag.id)return;
@@ -93,8 +94,9 @@
     else if(changed){draw();save()}
     drag=null;
     item.bar.classList.remove("drag123");
-    schedule(item);
     html.removeAttribute("data-resizing123");
+    // draw() committed the final handle position. Cancel restores it here.
+    if(cancel&&item.board.isConnected)measure(item);
     if(item.grip.hasPointerCapture(id))item.grip.releasePointerCapture(id);
   }
   const cancel=()=>end(true);
@@ -127,7 +129,7 @@
     reset.setAttribute("aria-label","Reset board size");
     reset.onclick=()=>{
       if(drag)return;
-      apply(0);save();schedule(item);grip.focus({preventScroll:true});
+      apply(0);save();measure(item);grip.focus({preventScroll:true});
     };
     reset.onkeydown=e=>{
       if(!["Enter"," "].includes(e.key))return;
@@ -145,7 +147,7 @@
       e.preventDefault();e.stopPropagation();
       if(drag){if(e.key==="Escape")cancel();return}
       if(!next)reset.click();
-      else{set(item,next,limits);save();schedule(item)}
+      else{set(item,next,limits);save();measure(item)}
     };
     grip.onpointerdown=e=>{
       if(!e.isPrimary||e.button!==0||drag||board.hasAttribute("data-dragging"))return;
