@@ -583,7 +583,7 @@
   <link rel="stylesheet" href="views.css?v=94" />
   <link rel="stylesheet" href="lobby.css?v=80" />
   <link rel="stylesheet" href="coach80.css?v=80" />
-  <link rel="stylesheet" href="members81.css?v=81" />
+  <link rel="stylesheet" href="members81.css?v=110" />
   <link rel="stylesheet" href="custom82.css?v=82" />
   <link rel="stylesheet" href="coach84.css?v=84" />
   <link rel="stylesheet" href="experience85.css?v=85" />
@@ -2270,7 +2270,7 @@
   <div id="activityLive" role="status" aria-live="polite"></div>
   <dialog id="activityPanel" aria-labelledby="activityTitle">
     <div class="activityHead">
-      <h2 id="activityTitle">Player alerts</h2><small id="presence81"></small>
+      <h2 id="activityTitle">Player alerts</h2><small id="presence81" role="status" aria-atomic="true"></small>
       <button id="closeActivity" aria-label="Close player alerts" type="button" autofocus>×</button>
     </div>
     <div class="activityHead">
@@ -2299,9 +2299,9 @@
       <h3>Waiting for a game</h3>
       <div id="waitingList"></div>
       <small>Public searches show the clock and mode. Set the clock, then choose a match in Play. Pairings can change.</small>
-      <h3>Online now</h3>
+      <h3>Sharing status</h3>
       <div id="onlineList"></div>
-      <small id="onlineHint">Only players sharing their status appear here. Activity expires after 100 seconds.</small>
+      <small id="onlineHint">The total counts players seen in the last 90 seconds, including you. Only players who share their status with you are listed.</small>
     </div>
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
@@ -2326,7 +2326,7 @@
 <script type="module" src="discord-admin.js?v=99"></script>
 <script type="module" src="study.js?v=104"></script>
 <script type="module" src="boards.js?v=104"></script>
-<script type="module" src="community.js?v=104"></script>
+<script type="module" src="community.js?v=110"></script>
 <script type="module" src="daily.js?v=104"></script>
 <script type="module" src="hub.js?v=104"></script>
 <script type="module" src="dashboard.js?v=108"></script>

@@ -1,4 +1,4 @@
-import { setupActivity } from "./activity.js?v=98";
+import { setupActivity } from "./activity.js?v=110";
 import { request, prepareSearch } from "./online.js?v=104";
 import { signedIn } from "./account.js?v=99";
 const el = (id) => document.getElementById(id);

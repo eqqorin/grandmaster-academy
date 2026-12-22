@@ -61,10 +61,19 @@ export function setupActivity({
     const label=!signedIn() ? "Sign in to see player alerts" :
       ({unknown:"Checking player activity",queue:"Players are queuing",active:"Players online",away:"Players away",empty:"No other players online"})[state];
     bell.dataset.presence=state;
-    bell.title=label;
-    bell.setAttribute("aria-label","Player alerts · "+label+(unread.size?" · "+unread.size+" new":""));
-    el("presence81").textContent=label;
+    // The roster excludes the viewer and private players. Only the shared
+    // site counter can supply a total, even when the visible roster is empty.
+    const value=el("royalOnline").textContent;
+    const ready=signedIn() && navigator.onLine && value!=="—";
+    const summary=ready ? value+" online" : navigator.onLine ? "Count unavailable" : "Offline";
+    const detail=ready && (state==="queue" || state==="away") ? summary+" · "+label : ready ? summary : label;
+    bell.title=detail;
+    bell.setAttribute("aria-label","Player alerts · "+detail+(unread.size?" · "+unread.size+" new":""));
+    const total=el("presence81");
+    total.textContent=summary;
+    total.toggleAttribute("data-count",ready);
   }
+  window.addEventListener("academyCounts",badge);
   const read = () => {
     hide();
     unread.clear();

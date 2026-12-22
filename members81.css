@@ -45,3 +45,17 @@ body[data-ui=light] .academy-install-bar #activityBell[data-presence=empty] {col
 #activityBell[data-presence] svg {color:inherit;stroke:currentColor;stroke-width:2.2}
 #activityBell:not([data-presence=unknown]) svg path {fill:currentColor;fill-opacity:.22}
 #activityPanel .away81 {color:#ffc94c}
+
+/* The count includes private players. The bell color describes availability. */
+#activityPanel .activityHead:first-child {display:grid;grid-template-columns:minmax(0,1fr) auto 44px}
+body #activityPanel #activityTitle {font-size:clamp(20px,5.6vw,25px)!important;line-height:1.15}
+#activityPanel #presence81 {text-align:right;max-width:10em}
+#activityPanel #presence81[data-count] {
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+  color:var(--ui-accent);background:var(--soft94,var(--ui-bg));
+  border:1px solid var(--ui-line);border-radius:20px;font-size:14px;
+  font-weight:700;font-variant-numeric:tabular-nums;line-height:1.4;
+}
+@media(max-width:380px){
+  #activityPanel #presence81[data-count] {padding:4px 7px;font-size:13px}
+}

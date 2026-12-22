@@ -27,6 +27,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
+  let onlineTotal=7;
   let betaStatus=null, betaFull=setupOnly==="full";
   let failBetaOnce="";
   const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};
@@ -220,7 +221,13 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           return send({games:games.filter(g=>(!mode||g.rated===(mode==="rated"))&&
             g.opponent.toLowerCase().includes(body.opponent_name.toLowerCase())),more:false,trends:{}});
         }
+        case "academy-kingdom":
+          if(body.op==="kingdom"&&["pulse","away"].includes(body.period))
+            return send({online:onlineTotal,completed:2,active:0});
+          return send({});
         case "academy-public":
+          if(body.op==="social"&&body.task==="activity")
+            return send({named:true,scope:"hidden",availability:"active",queues:[],people:[]});
           if(body.op==="lobby")return send({name:handle,rating:800,active:null,history,stats:{wins:0,draws:1,games:2},leaders:[]});
           if(body.op==="read")return send({...rated,white:rated.opponent,black:handle});
           if(body.op==="social")return send({me:handle,items:[],friends:[],requests:[],alerts:[]});
@@ -531,6 +538,28 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       return recent.top>=play.bottom-1 && recent.top<rect("#focus79").top && recent.left<play.right;
     }),"Recent matches should sit below Play Online");
     assert.equal(await el("#archive78 h2").innerText(),"Recent Matches");
+
+    phase="Player alerts shows the site total independently of private names";
+    await el("#activityBell").click();
+    await visible("#activityPanel #onlineList p");
+    const onlineLabel=async text=>el("#presence81").filter({hasText:text}).waitFor({state:"visible"});
+    await onlineLabel(/^7 online$/);
+    assert.match(await el("#activityBell").getAttribute("aria-label"),/7 online/);
+    assert.match(await el("#onlineList").innerText(),/No one is sharing/);
+    assert.equal(await el("#onlineList button").count(),0);
+    assert.ok(await el("#activityPanel").evaluate(panel=>panel.scrollWidth<=panel.clientWidth+1));
+    onlineTotal=1;
+    await el("#refreshActivity").click();
+    await onlineLabel(/^1 online$/);
+    assert.equal(await el("#royalOnline").textContent(),"1");
+    onlineTotal=null;
+    await reconnect();
+    await onlineLabel(/^Count unavailable$/);
+    onlineTotal=7;
+    await reconnect();
+    await onlineLabel(/^7 online$/);
+    await el("#closeActivity").click();
+    console.log("Player alerts total, privacy, refresh and recovery passed",width);
 
     phase="match history and filters";
     await el("#findGames84").click();

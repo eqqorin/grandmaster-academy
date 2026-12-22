@@ -24,6 +24,7 @@ function status(text) {
 }
 function displayCounts() {
   const counts = el("communityCounts"), value = el("royalOnline").textContent;
+  window.dispatchEvent(new Event("academyCounts"));
   counts.hidden = value === "—";
   counts.textContent = value+" online";
   counts.title = el("royalMatches").textContent+" live games · "+el("royalGames").textContent+" completed";
@@ -1084,6 +1085,15 @@ async function royalCounts(){
  displayCounts();
  }finally{checking=false;}
 }
+// Keep the ordinary 45s pulse. Reuse it for explicit refreshes without
+// letting repeated taps exhaust the presence request budget.
+let lastManualCount = 0;
+el("refreshActivity").addEventListener("click",()=>{
+  if(checking || Date.now()-lastManualCount < 10000)return;
+  lastManualCount=Date.now();
+  royalCounts();
+});
+window.addEventListener("online",royalCounts);
 royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",royalCounts);
 // A full navigation can fire visibilitychange while the document is being
