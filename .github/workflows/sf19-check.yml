@@ -46,7 +46,8 @@ jobs:
               send('uci');
               const id=(await wait(/^uciok/)).find(x=>/^id name/.test(x));
               console.log(engine,id);
-              assert.match(id,/Stockfish.*19/i);
+              assert.match(id,/^id name Stockfish 19(?:\s|$)/i);
+              assert.equal(/Lite/i.test(id),engine.includes('lite'));
               send('setoption name Skill Level value 20');
               send('setoption name MultiPV value 1');
               send('isready');await wait(/^readyok/);
