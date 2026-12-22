@@ -531,7 +531,29 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(await ytButton(/Pick a puzzle/).count(),0);
     await ytButton(/Start · 30s/).click();
     await visible("#yt106 .yt-time");
+    const sameBoard=async()=>{
+      await visible("#yt106 .board .sq .piece-custom");
+      const styles=await page.evaluate(()=>{
+        const board=document.querySelector("#yt106 .board");
+        const colors=root=>["light","dark"].map(shade=>getComputedStyle(root.querySelector(".sq."+shade)).backgroundColor);
+        return {actual:colors(board),expected:["--light","--dark"].map(key=>{
+          const probe=document.createElement("span");
+          probe.style.backgroundColor="var("+key+")";
+          document.body.append(probe);
+          const value=getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return value;
+        }),label:board.querySelector(".sq .coord")?.dataset.letter,
+          set:board.querySelector(".piece-custom")?.dataset.vector,preference:document.body.dataset.pieceStyle};
+      });
+      assert.deepEqual(styles.actual,styles.expected);
+      assert.equal(styles.label,"h");
+      assert.equal(styles.set.replace(/\d+$/,""),styles.preference);
+    };
+    await sameBoard();
     for(const sq of ["d5","g2"])await el('#yt106 [data-square="'+sq+'"]').click();
+    await ytButton("Standings").waitFor({state:"visible"});
+    await sameBoard();
     await ytButton("Standings").click();
     await visible("#yt106 .yt-me");
     assert.match(await el("#yt106 .yt-me").innerText(),/3\.800s/);
@@ -540,6 +562,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await ytButton("Refresh").click();
     await ytButton(/Pick a puzzle/).click();
     await ytButton("Next move").click();
+    await sameBoard();
     assert.equal(await el("#yt106 .yt-tile").count(),64);
     assert.ok(await el("#yt106").evaluate(d=>d.scrollWidth<=d.clientWidth+1));
     await el("#yt106 input").fill("0000H");

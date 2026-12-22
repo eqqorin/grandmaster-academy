@@ -4,6 +4,9 @@ import { puzzles } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 
 const modal=document.querySelector("#yt106"), body=modal.querySelector("article");
+// appearance.js observes boards at startup. Keep this board across dialog views
+// so the same observer paints the player's chosen set and edge coordinates.
+const grid=modal.querySelector(".yt-board");
 const link=new URL("?go=youtube",location.href).href;
 const pieceTypes="kqrbnp", names=["king","queen","rook","bishop","knight","pawn"];
 let version=0, tick, state, bank, loading=false;
@@ -148,18 +151,18 @@ function board(parent,game,black,tap,from=""){
   for(let i=0;i<64;i++){
     const j=black?63-i:i, file=j%8, rank=8-Math.floor(j/8);
     const sq="abcdefgh"[file]+rank, piece=game.get(sq);
-    const tile=add(parent,tap?"button":"div","","yt-tile");
+    const type=piece?pieceTypes.indexOf(piece.type):-1;
+    const glyph=piece?(piece.color==="w"?"♔♕♖♗♘♙":"♚♛♜♝♞♟")[type]:"";
+    const color=piece?.color==="w"?"white":"black";
+    const shade=(file+rank)%2?"dark":"light";
+    const tile=add(parent,tap?"button":"div",glyph,"yt-tile sq "+shade+" "+color);
     tile.dataset.square=sq;
     if(tap){tile.type="button";tile.onclick=()=>tap(sq,choices);}
-    tile.classList.toggle("yt-dark",(file+rank)%2===1);
-    if(last?.from===sq||last?.to===sq)tile.classList.add("yt-last");
-    if(sq===from)tile.classList.add("yt-select");
-    if(choices.some(m=>m.to===sq))tile.classList.add("yt-legal");
-    const type=piece?pieceTypes.indexOf(piece.type):-1;
+    if(last?.from===sq||last?.to===sq)tile.classList.add("last");
+    if(sq===from)tile.classList.add("selected");
+    if(choices.some(m=>m.to===sq))tile.classList.add("legal");
     tile.setAttribute("aria-label",sq+(piece?(piece.color==="w"?" white ":" black ")+names[type]:" empty"));
-    if(piece)tile.append(window.academyPiece(type+(piece.color==="b"?6:0),false,true));
-    if(i%8===0)add(tile,"span",String(rank),"yt-rank");
-    if(i>=56)add(tile,"span",sq[0],"yt-file");
+    add(tile,"span",sq,"coord");
   }
 }
 function position(fen,moves){
@@ -176,7 +179,7 @@ function play(c){
   const timer=add(bar,"time","","yt-time");
   const progress=add(body,"progress");
   progress.max=30000;
-  const grid=add(body,"div","","yt-board");
+  body.append(grid);
   const controls=action();
   const message=note(c.moves.length?"Opponent replied. Your move.":"Tap a piece, then its destination.");
   let from="",sent=false;
@@ -216,7 +219,7 @@ function play(c){
 function playback(root,fen,moves){
   const game=new Chess(fen), black=game.turn()==="b";
   const label=add(root,"strong",side(game));
-  const grid=add(root,"div","","yt-board");
+  root.append(grid);
   const bar=add(root,"div","","yt-actions");
   let ply=0;
   const back=button(bar,"Previous",()=>draw(ply-1));
