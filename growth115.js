@@ -9,7 +9,8 @@ import { mountRewards115 } from "./rewards115.js?v=128";
 import { mountBeta115 } from "./beta115.js?v=123";
 
 const el=id=>document.getElementById(id);
-const player=el("growth115"), admin=el("admin115");
+const player=el("growth115"), admin=el("admin115"), socials=el("socials138");
+const dialogs=[player,admin,socials];
 const headings={rewards:"Player rewards",weekly:"Weekly Puzzle Cup",referrals:"Invite friends",
   beta:"Beta dashboard",analytics:"Player analytics"};
 const playerTabs={rewards:"Rewards",weekly:"Weekly Cup",referrals:"Invites"};
@@ -95,19 +96,32 @@ async function rewards(root){
   add(root,"button","","Try again").onclick=()=>rewards(root);
 }
 const renderers={rewards,weekly:mountWeekly115,referrals:mountReferral115,beta:mountBeta115,analytics:mountAnalytics115};
+function dialogHeading(dlg,closeLabel){
+  const top=add(dlg,"div","heading115");
+  const line=add(top,"div","titleLine115");
+  const heading=add(line,"h2");
+  heading.id=dlg.getAttribute("aria-labelledby");
+  const close=add(line,"button","close115","×");
+  close.setAttribute("aria-label",closeLabel);
+  close.onclick=()=>dlg.close();
+  return top;
+}
+el("openSocials138").onclick=()=>{
+  if(!ready||!signedIn()||window.inMatch||socials.open)return;
+  // Share the signed-in footer's destinations, icons and accessible link labels.
+  socials.replaceChildren();
+  dialogHeading(socials,"Close socials").querySelector("h2").textContent="Socials";
+  socials.append(document.querySelector("footer .social136").cloneNode(true));
+  socials.showModal();
+  socials.scrollTop=0;
+};
 function open(tab,studio=false){
   const manager=Object.hasOwn(adminTabs,tab);
   if(!ready||!signedIn()||window.inMatch||!Object.hasOwn(renderers,tab)||(manager&&el("adminPanel").hidden))return;
   const dlg=manager?admin:player;
   let top=dlg.querySelector(".heading115");
   if(!top){
-    top=add(dlg,"div","heading115");
-    const line=add(top,"div","titleLine115");
-    const heading=add(line,"h2");
-    heading.id=dlg.getAttribute("aria-labelledby");
-    const close=add(line,"button","close115","×");
-    close.setAttribute("aria-label",manager?"Close admin dashboard":"Close player rewards");
-    close.onclick=()=>dlg.close();
+    top=dialogHeading(dlg,manager?"Close admin dashboard":"Close player rewards");
     const tabs=add(top,"div","tabs115");
     tabs.setAttribute("role","group");
     tabs.setAttribute("aria-label",manager?"Admin tools":"Player tools");
@@ -137,7 +151,7 @@ function open(tab,studio=false){
   });
   if(!manager)window.dispatchEvent(new CustomEvent("growth115",{detail:tab}));
 }
-for(const dlg of [player,admin]){
+for(const dlg of dialogs){
   dlg.addEventListener("close",()=>{if(!dlg.open)dlg.replaceChildren();});
   dlg.addEventListener("click",e=>{
     if(e.target!==dlg)return;
@@ -146,7 +160,7 @@ for(const dlg of [player,admin]){
   });
 }
 function closeDialogs(){
-  for(const dlg of [player,admin]){if(dlg.open)dlg.close();dlg.replaceChildren();}
+  for(const dlg of dialogs){if(dlg.open)dlg.close();dlg.replaceChildren();}
 }
 window.addEventListener("betaReview115",()=>{
   if(!admin.open||el("adminPanel").hidden)return;

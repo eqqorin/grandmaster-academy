@@ -1,19 +1,20 @@
-#ways115 .reddit127 {
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:44px;max-width:100%;font-size:14px;font-weight:700;
-  line-height:1.3;text-decoration:none;text-underline-offset:4px;border-radius:9px
-}
-#ways115 .reddit127 svg {
-  flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round
-}
-#ways115 .reddit127 {color:var(--ui-text);padding-inline:9px}
-#ways115 .reddit127 svg {width:15px;height:15px;color:var(--ui-accent)}
-#ways115 .reddit127:hover {text-decoration:underline}
-#ways115 .reddit127:focus-visible {outline:2px solid currentColor;outline-offset:1px}
-@container(max-width:900px) {
-  #ways115 .reddit127 {padding-inline:3px;gap:3px;font-size:13px}
-}
+/* The fourth shortcut uses the same button styles as Rewards, Weekly Cup and Invite. */
 @container(max-width:525px) {
-  #ways115 .reddit127 {grid-row:1;grid-column:4;padding:0;font-size:12px}
   body #dashboard62 #gate124 #ways115 #live124 {grid-row:2;grid-column:1/-1;white-space:normal}
 }
+body #socials138.shell115 {width:min(360px,calc(100vw - 28px))}
+#socials138 .titleLine115 {margin:0}
+#socials138 .social136 {
+  display:grid;gap:2px;padding:10px;color:var(--ui-text);font-size:16px;font-weight:700
+}
+#socials138 .social136 a {
+  justify-content:flex-start;min-height:52px;gap:14px;padding:0 14px;border-radius:12px
+}
+#socials138 .social136 svg {width:22px;height:22px;color:var(--ui-accent)}
+#socials138 .social136 a::after {
+  content:"";margin-left:auto;width:13px;height:13px;
+  background:linear-gradient(var(--ui-muted),var(--ui-muted)) right top/11px 2px no-repeat,
+    linear-gradient(var(--ui-muted),var(--ui-muted)) right top/2px 11px no-repeat,
+    linear-gradient(135deg,transparent 44%,var(--ui-muted) 45% 55%,transparent 56%)
+}
+#socials138 .social136 a:is(:hover,:focus-visible,:active) {background:var(--soft94)}
