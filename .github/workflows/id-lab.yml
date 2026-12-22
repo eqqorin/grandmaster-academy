@@ -1,0 +1,39 @@
+name: Synthetic ID lab checks
+on:
+  push:
+    branches: ['codex/in-house-age-lab']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: id-lab
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OMP_THREAD_LIMIT: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: id-lab
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install packaged OCR, libraries and local models
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends tesseract-ocr-eng tesseract-ocr fonts-dejavu-core
+          if test -f requirements.txt; then python -m pip install --only-binary=:all: -r requirements.txt; else python -m pip install --only-binary=:all: -r requirements.in; fi
+          python -m pip freeze --local | sed 's/^/LIBPIN /'
+          python -m academy_age.models
+      - name: Isolated test suite
+        run: python -m unittest discover -s tests -v
+      - name: Check synthetic camera flows
+        if: ${{ !cancelled() && hashFiles('id-lab/camera_smoke.py') != '' }}
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python camera_smoke.py

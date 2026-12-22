@@ -1,0 +1,10 @@
+models/
+__pycache__/
+.venv/
+*.pyc
+*.jpg
+*.png
+*.jpeg
+*.webm
+*.mp4
+.env*
