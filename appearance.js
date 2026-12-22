@@ -117,7 +117,10 @@
             ? letters[ix % 6]
             : chars[ix];
     v = v.replace(/♟/g, "♟\uFE0E");
-    if (span.textContent !== v) span.textContent = v;
+    if (span.textContent !== v) {
+      if (span.firstChild?.nodeType === 3 && span.childNodes.length === 1) span.firstChild.data = v;
+      else span.textContent = v;
+    }
     span.style.fontWeight = cfg.piece === "letters" ? "700" : "400";
   }
   function edges(board) {
@@ -205,8 +208,28 @@
     cfg = { ...defaults };
     apply();
   };
+  // The custom editor keeps a piece slot in every square. Reuse the cached
+  // artwork on rapid edits, including when a square is emptied and refilled.
+  const setup = E("customSetupBoard119");
+  if (setup) setup.paintSetupPiece = (cell, slot, ix) => {
+    slot.dataset.original = String(ix);
+    if (cfg.piece === "royal3d" && tiles.has(ix) && slot.firstChild instanceof HTMLCanvasElement) {
+      const ctx = slot.firstChild.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, 160, 160);
+        ctx.drawImage(tiles.get(ix), 0, 0);
+        slot.dataset.vector = "rendered" + ix;
+        return;
+      }
+    }
+    paint(cell);
+  };
   for (let b of document.querySelectorAll(".board"))
     new MutationObserver(records => {
+      if (b === setup) {
+        if (records.some(r => r.target === b)) edges(b);
+        return;
+      }
       if (b.id !== "liveBoard") {
         if (records.some(r => r.target === b)) edges(b);
         b.querySelectorAll(".sq").forEach(paint);

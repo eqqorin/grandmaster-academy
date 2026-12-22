@@ -1,9 +1,9 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "119";
+const cacheName = prefix + "120";
 const files = [
-  "custom119.js?v=119","custom119.css?v=119","custom-rules119.mjs?v=119",
-  "custom-setup119.js?v=119","custom-setup119.css?v=119","custom-board119.js?v=119","custom-board119.css?v=119",
+  "custom119.js?v=120","custom119.css?v=119","custom-rules119.mjs?v=119",
+  "custom-setup119.js?v=120","custom-setup119.css?v=120","custom-board119.js?v=119","custom-board119.css?v=119",
   "push118.js?v=118","push118.css?v=118","routes118.js?v=119","worker118.js?v=119",
   "club117.js?v=117","club117.css?v=117","result117.js?v=117","play117.css?v=117",
   "training117.js?v=117","training117.css?v=117",
@@ -55,7 +55,7 @@ const files = [
     .split(" ")
     .map(x => x==="repertoire"?"repertoire.js":x + ".js?v=" + ({
       account:99, online:104, openings:117, academy:99, navigation:115,
-      arena:99, review:104, courses:83, pieces:93, appearance:93,
+      arena:99, review:104, courses:83, pieces:93, appearance:120,
       coach:97, config:"warm1", catalog:76,
     })[x]),
   ..."64.png 180.png 192.png 512.png chess.mjs stockfish.js problems.json a.tsv b.tsv c.tsv d.tsv e.tsv"

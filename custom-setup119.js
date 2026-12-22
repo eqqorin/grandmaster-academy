@@ -44,6 +44,26 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
   if(fen)try{state=read(check119(Chess,fen));}catch(e){importError=e.message;}
   let flip=side==="b",tool="move",from=-1,focus="e4",sending=false;
   const history=[];
+  let orientation,previousPosition,checked;
+  // Preserve the square buttons, keyboard focus and themed piece nodes between
+  // edits. The orientation changes only the order of these same 64 buttons.
+  const tiles=Array.from({length:64},(_,i)=>{
+    const sq=square(i),cell=document.createElement("button");
+    cell.type="button";
+    cell.className="sq "+((Math.floor(i/8)+i)%2?"dark":"light");
+    cell.dataset.square=sq;
+    cell.onclick=()=>tap(i);
+    node(cell,"span",sq,"coord");
+    return {cell,sq,selected:false};
+  });
+  function text(el,value){
+    if(!el.firstChild)el.append(document.createTextNode(value));
+    else if(el.firstChild.data!==value)el.firstChild.data=value;
+  }
+  function pressed(b,on){
+    const value=String(on);
+    if(b.getAttribute("aria-pressed")!==value)b.setAttribute("aria-pressed",value);
+  }
   const app=node(root,"div","","setup119"),grid=node(app,"div","","cols119");
   const editor=node(grid,"div","","editor119");
   const presets=node(editor,"div","","presets119");
@@ -57,13 +77,51 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
   const hint=node(editor,"div","","hint119");
   hint.setAttribute("role","status");
   const palette=node(editor,"div","","palette119");
+  const style=document.body.dataset.pieceStyle;
+  const vector=window.academyPiece&&["vector","vector2","heritage","etched","sculpt93"].includes(style);
   for(const [i,p] of [...pieces].entries()){
     const b=button(palette,"",()=>choose(p));
     b.dataset.piece=p;b.title="Place "+name(p);
     b.setAttribute("aria-label",b.title);
-    const style=document.body.dataset.pieceStyle;
-    if(window.academyPiece)b.append(window.academyPiece(i,style==="vector2",style==="heritage"));
-    else b.textContent=glyphs[i];
+    if(window.academyPiece){
+      const svg=window.academyPiece(i,style==="vector2",style==="heritage");
+      svg.firstElementChild.id="setupArt119-"+i;
+      b.append(svg);
+    }else b.textContent=glyphs[i];
+  }
+  // Reuse the palette's artwork. Changing a reference keeps the DOM stable,
+  // so an edit doesn't trigger page-wide :has() checks for inserted SVG paths.
+  for(const tile of tiles){
+    const ns="http://www.w3.org/2000/svg";
+    const slot=node(tile.cell,"span","","slot119");
+    slot.setAttribute("aria-hidden","true");
+    if(!vector){
+      // Symbols and the rendered 3D set use the Academy's own renderer.
+      slot.append(document.createTextNode(""));
+      tile.show=p=>{
+        slot.classList.toggle("piece-custom",!!p);
+        if(!p)return;
+        const i=pieces.indexOf(p);
+        if(board.paintSetupPiece)board.paintSetupPiece(tile.cell,slot,i);
+        else text(slot,glyphs[i]);
+      };
+      continue;
+    }
+    if(style==="etched")slot.style.filter="drop-shadow(1px 2px 0 #b08a43)";
+    const svg=document.createElementNS(ns,"svg");
+    svg.setAttribute("viewBox","0 0 48 48");
+    const group=document.createElementNS(ns,"g");
+    const use=document.createElementNS(ns,"use");
+    group.append(use);svg.append(group);slot.append(svg);
+    tile.show=p=>{
+      const i=p?pieces.indexOf(p):-1;
+      slot.classList.toggle("piece-custom",i>=0);
+      if(i<0)return;
+      slot.dataset.original=i;
+      slot.dataset.vector=style+i;
+      if(style==="sculpt93")svg.dataset.sculpt=i;
+      use.setAttribute("href","#setupArt119-"+i);
+    };
   }
   const tools=node(editor,"div","","tools119");
   function addTool(key,title,click){
@@ -124,7 +182,7 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
   button(fenActions,"Load FEN",()=>{
     try{
       const next=read(check119(Chess,field.value.trim().replace(/\s+/g," ")));
-      edit(next);paste.open=false;choose("move");
+      tool="move";edit(next);paste.open=false;
     }catch(e){importError=e.message;validate();}
   }).id="loadFen119";
   const note=node(options,"div","","note119");
@@ -147,7 +205,7 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
     const next=read(DEFAULT_POSITION);
     if(key==="clear"){next.cells.fill("");next.rights="";}
     next.preset=key;
-    edit(next);choose("move");
+    tool="move";edit(next);
   }
   function edit(next){
     history.push(state);
@@ -173,15 +231,18 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
     field.value=write(state);
     validate();draw();
   }
-  function choose(next){tool=next;from=-1;draw();}
+  function choose(next){
+    if(tool===next&&from===-1)return;
+    tool=next;from=-1;draw();
+  }
   function tap(i){
     focus=square(i);
+    if(tool==="move"&&(from===-1||from===i)){
+      from=from===-1&&state.cells[i]?i:-1;
+      draw();return;
+    }
     const cells=state.cells.slice();
     if(tool==="move"){
-      if(from===-1||from===i){
-        from=from===-1&&cells[i]?i:-1;
-        draw();return;
-      }
       cells[i]=cells[from];cells[from]="";
     }else if(tool==="erase"){
       if(!cells[i])return;
@@ -193,58 +254,83 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
     }
     edit({cells,rights:state.rights,turn:state.turn,tail:"- 0 1",preset:""});
   }
-  function validate(){
+  // A new tool, selection, friend or keystroke in the FEN input does not
+  // change the position. Keep its validation result until the board changes.
+  function inspect(current){
     let normalized="",problem="";
-    const current=write(state),pending=field.value!==current;
-    if(importError)problem=importError;
-    else if(pending)problem="Load the FEN or choose Use board before inviting.";
-    else if(!state.cells.includes("K")||!state.cells.includes("k")){
+    const invalid=state.cells.map((p,i)=>p.toLowerCase()==="p"&&(i<8||i>=56));
+    if(!state.cells.includes("K")||!state.cells.includes("k")){
       const missing=[..."Kk"].filter(k=>!state.cells.includes(k)).map(name);
       problem="Place the "+missing.join(" and the ")+".";
-    }else if(state.cells.some((p,i)=>p.toLowerCase()==="p"&&(i<8||i>=56)))
-      problem="Move pawns off the first and last ranks.";
-    else try{normalized=check119(Chess,current);}catch(e){problem=e.message;}
-    if(importError||pending)paste.after(issue);
-    else if(issue.parentNode!==editor)editor.append(issue);
-    issue.textContent=problem;
-    note.textContent=!friends.length?"Add a friend to send an invitation.":
-      !friend.value?"Choose a friend to invite to this private, unrated game.":
-      "Private, unrated game. Your friend can preview the board before accepting.";
-    send.disabled=sending||!normalized||!friend.value;
-    return normalized;
-  }
-  function draw(){
-    undo.disabled=!history.length;
-    for(const b of presets.children)b.setAttribute("aria-pressed",String(b.dataset.preset===state.preset));
-    for(const b of [...palette.children,move,erase])
-      b.setAttribute("aria-pressed",String((b.dataset.piece||b.dataset.tool)===tool));
-    hint.textContent=tool==="erase"?"Tap any piece to remove it.":
-      tool!=="move"?name(tool)+" selected. Tap a square to place it.":
-      from!==-1?"Move "+name(state.cells[from])+" from "+square(from)+" to another square.":
-      state.preset==="queen"||state.preset==="knight"?"You start without your "+state.preset+".":
-      "Tap a piece to move it or pick one below.";
-    const refocus=board.contains(document.activeElement);
-    const invalid=state.cells.map((p,i)=>p.toLowerCase()==="p"&&(i<8||i>=56));
-    if(issue.textContent&&!importError&&!invalid.includes(true)&&state.cells.includes("K")&&state.cells.includes("k")){
-      const position=new Chess(write(state));
+    }else if(invalid.includes(true))problem="Move pawns off the first and last ranks.";
+    else try{normalized=check119(Chess,current);}catch(e){
+      problem=e.message;
+      const position=new Chess(current);
       const waiting=state.cells.indexOf(state.turn==="w"?"k":"K");
       if(position.isAttacked(square(waiting),state.turn))invalid[waiting]=true;
       else if(position.isCheckmate()||position.isStalemate())invalid[state.cells.indexOf(state.turn==="w"?"K":"k")]=true;
     }
-    const frag=document.createDocumentFragment();
-    for(let j=0;j<64;j++){
-      const i=flip?63-j:j,p=state.cells[i],sq=square(i);
-      const color=p===p.toUpperCase()?"white":"black";
-      const cell=button(frag,p?glyphs[pieces.indexOf(p)]:"",()=>tap(i),"sq "+color+((Math.floor(i/8)+i)%2?" dark":" light"));
-      cell.dataset.square=sq;
-      cell.tabIndex=sq===focus?0:-1;
-      cell.classList.toggle("selected",from===i);
-      if(invalid[i])cell.setAttribute("aria-invalid","true");
-      cell.setAttribute("aria-label",sq+" "+name(p)+(from===i?", selected":""));
-      node(cell,"span",sq,"coord");
+    return {normalized,problem,invalid};
+  }
+  function validate(){
+    const current=write(state),pending=field.value!==current;
+    if(current!==previousPosition){
+      checked=inspect(current);
+      previousPosition=current;
     }
-    board.replaceChildren(frag);
-    if(refocus)board.querySelector('[tabindex="0"]').focus({preventScroll:true});
+    const editing=importError||pending;
+    if(editing){
+      if(paste.nextSibling!==issue)paste.after(issue);
+    }else if(issue.parentNode!==editor)editor.append(issue);
+    const problem=importError||(pending?"Load the FEN or choose Use board before inviting.":checked.problem);
+    text(issue,problem);
+    issue.classList.toggle("empty119",!problem);
+    text(note,!friends.length?"Add a friend to send an invitation.":
+      !friend.value?"Choose a friend to invite to this private, unrated game.":
+      "Private, unrated game. Your friend can preview the board before accepting.");
+    const normalized=editing?"":checked.normalized;
+    const disabled=sending||!normalized||!friend.value;
+    if(send.disabled!==disabled)send.disabled=disabled;
+    return normalized;
+  }
+  function draw(){
+    const empty=String(history.length===0);
+    if(undo.getAttribute("aria-disabled")!==empty)undo.setAttribute("aria-disabled",empty);
+    for(const b of presets.children)pressed(b,b.dataset.preset===state.preset);
+    for(const b of [...palette.children,move,erase])pressed(b,(b.dataset.piece||b.dataset.tool)===tool);
+    text(hint,tool==="erase"?"Tap any piece to remove it.":
+      tool!=="move"?name(tool)+" selected. Tap a square to place it.":
+      from!==-1?"Move "+name(state.cells[from])+" from "+square(from)+" to another square.":
+      state.preset==="queen"||state.preset==="knight"?"You start without your "+state.preset+".":
+      "Tap a piece to move it or pick one below.");
+    if(orientation!==flip){
+      const refocus=board.contains(document.activeElement);
+      const order=tiles.map(t=>t.cell);
+      board.replaceChildren(...(flip?order.reverse():order));
+      orientation=flip;
+      if(refocus)tiles.find(t=>t.sq===focus).cell.focus({preventScroll:true});
+    }
+    const {invalid}=checked;
+    for(let i=0;i<64;i++){
+      const tile=tiles[i],{cell,sq}=tile,p=state.cells[i],selected=from===i;
+      const tab=sq===focus?0:-1;
+      if(cell.tabIndex!==tab)cell.tabIndex=tab;
+      if(tile.invalid!==invalid[i]){
+        if(invalid[i])cell.setAttribute("aria-invalid","true");
+        else if(tile.invalid)cell.removeAttribute("aria-invalid");
+        tile.invalid=invalid[i];
+      }
+      if(tile.piece===p&&tile.selected===selected)continue;
+      if(tile.piece!==p){
+        tile.show(p);
+        cell.classList.toggle("white",!!p&&p===p.toUpperCase());
+        cell.classList.toggle("black",!!p&&p===p.toLowerCase());
+        tile.piece=p;
+      }
+      tile.selected=selected;
+      cell.classList.toggle("selected",selected);
+      cell.setAttribute("aria-label",sq+" "+name(p)+(selected?", selected":""));
+    }
   }
   board.onkeydown=e=>{
     const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];

@@ -6,6 +6,10 @@ module.exports=async(browser,baseURL,width)=>{
   assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin));
   const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
   const dialog=html.match(/<dialog id="custom119"[\s\S]*?<\/dialog>/)[0];
+  const appearance='<div hidden><select id="pieceChoice"></select><div class="board" id="appearancePreview"></div>'+
+    ["themeChoice","lightChoice","darkChoice","coordChoice","paletteChoice","appearanceReset","appearanceStatus"]
+      .map(id=>'<input id="'+id+'">').join("")+'</div>'+
+    '<script src="/pieces.js"></script><script src="/board-colors.js"></script><script src="/appearance.js"></script>';
   const styles=[...html.matchAll(/<style>[\s\S]*?<\/style\s*>|<link rel="stylesheet" href="[^"]+\.css[^"]*"[^>]*>/g)].map(x=>x[0]).join("");
   const {command119}=await import("../custom-rules119.mjs");
   const {Chess}=await import("../assets/chess.mjs");
@@ -27,8 +31,8 @@ module.exports=async(browser,baseURL,width)=>{
       const js=body=>route.fulfill({contentType:"text/javascript",body});
       if(file==="/fixture119")return route.fulfill({contentType:"text/html",body:'<!doctype html><html><head><meta charset="utf-8">'+styles+'</head>'+
        '<body class="member94" data-ui="dark" data-coords="on"><button data-custom119="matches">Custom match</button><button id="customNotice119" hidden></button>'+dialog+
-       '<script type="module" src="/boot119.js"></script></body></html>'});
-      if(file==="/boot119.js")return js('import "./custom119.js?v=119";window.dispatchEvent(new Event("academyReady"));');
+       appearance+'<script type="module" src="/boot119.js"></script></body></html>'});
+      if(file==="/boot119.js")return js('import "./custom119.js?v=120";window.dispatchEvent(new Event("academyReady"));');
       if(file==="/config.js")return js('export const project=location.origin,publishable="test";');
       if(file==="/account.js")return js('export const signedIn=()=>true,access=async()=>"synthetic";');
       if(file==="/gallery.js")return js('export async function rpc(name,data){return (await fetch("/mock119",{method:"POST",body:JSON.stringify({name,...data})})).json()}');
@@ -67,6 +71,37 @@ module.exports=async(browser,baseURL,width)=>{
   try{
     const a=await player(true);
     await a.click("[data-custom119]");
+    await a.locator("#customSetupBoard119 .sq").first().waitFor();
+    // Measure DOM churn instead of using a machine-dependent timing threshold.
+    const edits=await a.evaluate(async()=>{
+      const board=document.getElementById("customSetupBoard119");
+      const cells=[...board.children],initial=document.getElementById("fen119").value;
+      const sq=s=>board.querySelector('[data-square="'+s+'"]');
+      const tool=t=>document.querySelector('.tools119 [data-tool="'+t+'"]').click();
+      const art=s=>sq(s).querySelector(".piece-custom use")?.getAttribute("href");
+      const send=document.getElementById("send119");
+      const mutations=new MutationObserver(()=>{});
+      mutations.observe(board,{childList:true,subtree:true});
+      document.querySelector('.palette119 [data-piece="Q"]').click();
+      sq("d4").click();
+      const placed=art("d4")==="#setupArt119-1"&&sq("d4").classList.contains("white");
+      tool("move");sq("d4").click();sq("b5").click();
+      const moved=!art("d4")&&art("b5")==="#setupArt119-1";
+      tool("erase");sq("b5").click();sq("e1").click();
+      const blocked=send.disabled&&!art("b5")&&!art("e1");
+      tool("undo");
+      const changes=mutations.takeRecords().length;
+      mutations.disconnect();
+      const restored=!send.disabled&&document.getElementById("fen119").value===initial;
+      tool("flip");
+      const flipped=board.firstElementChild===cells[63]&&art("e1")==="#setupArt119-0";
+      tool("flip");
+      await Promise.resolve();
+      return {placed,moved,blocked,restored,flipped,changes,
+        stable:cells.length===64&&cells.every((cell,i)=>cell===board.children[i]),
+        count:board.querySelectorAll(".piece-custom").length};
+    });
+    assert.deepEqual(edits,{placed:true,moved:true,blocked:true,restored:true,flipped:true,changes:0,stable:true,count:32});
     await a.click('[data-preset="queen"]');
     await a.selectOption("#moveSide119","b");
     await fit(a);

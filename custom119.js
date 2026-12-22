@@ -1,7 +1,7 @@
 import { signedIn, access } from "./account.js?v=99";
 import { rpc } from "./gallery.js?v=99";
 import { project, publishable } from "./config.js?v=warm1";
-import { setup119 } from "./custom-setup119.js?v=119";
+import { setup119 } from "./custom-setup119.js?v=120";
 import { render119 } from "./custom-board119.js?v=119";
 
 const el=id=>document.getElementById(id);

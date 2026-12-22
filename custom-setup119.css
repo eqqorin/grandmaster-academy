@@ -42,8 +42,8 @@
   box-shadow:inset 0 0 0 3px #65480c,inset 0 0 0 5px #fff0bd!important
 }
 .setup119 .palette119 svg {width:100%;height:100%;max-width:38px;max-height:36px}
-#custom119 .setup119 button:not(.sq):enabled:hover {border-color:var(--ui-accent)!important;filter:brightness(1.07)}
-#custom119 .setup119 button:disabled {opacity:.48;cursor:default}
+#custom119 .setup119 button:not(.sq,[aria-disabled=true]):enabled:hover {border-color:var(--ui-accent)!important;filter:brightness(1.07)}
+#custom119 .setup119 :is(button:disabled,button[aria-disabled=true]) {opacity:.48;cursor:default}
 #custom119 .setup119 #send119 {
   min-height:46px;padding-inline:8px;
   color:var(--ui-ink)!important;background:var(--ui-action)!important;border:0!important
@@ -82,7 +82,11 @@
 }
 .setup119 .hint119 {text-align:center;margin:1px 0 2px}
 .setup119 #issue119 {font-weight:700;color:var(--warning119)}
-.setup119 #issue119:empty {display:none}
+#customSetupBoard119 .slot119:not(.piece-custom) {display:none}
+.setup119 #issue119.empty119 {display:none}
+@container setup119 (min-width:591px){
+  .setup119 .editor119 #issue119 {display:block;min-height:1.42em}
+}
 @container setup119 (max-width:590px){
   .setup119 .cols119 {grid-template-columns:minmax(0,1fr);gap:14px;max-width:432px;margin:auto}
   .setup119 .inviteOptions119 {gap:10px;border-top:1px solid var(--ui-line);padding-top:13px}
