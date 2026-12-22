@@ -1,0 +1,54 @@
+-- Run in a transaction and ROLLBACK. All names and post IDs below are synthetic.
+do $checks$
+declare
+  ch text:='UCk6eLU5cVu47zjjFteuAOIA';
+  url text:='https://youtu.be/ab_CD-01234';
+  t timestamptz:=now()-interval '5 minutes';
+  got record;
+  sample text;
+begin
+  assert not has_schema_privilege('anon','academy_feed','usage');
+  assert not has_schema_privilege('authenticated','academy_feed','usage');
+  assert not has_table_privilege('authenticated','academy_feed.jobs','insert');
+  assert not has_function_privilege('authenticated','academy_feed.observe(text,text,text,timestamptz,boolean)','execute');
+  assert not has_function_privilege('anon','academy_feed.wake(boolean)','execute');
+  assert academy_feed.observe('youtube',ch,url,t,true)='disabled';
+  update academy_feed.config set active_since=now()-interval '10 minutes';
+  assert academy_feed.observe('youtube',ch,url,t,false)='ineligible';
+  assert academy_feed.observe('youtube',ch,url,t,null)='ineligible';
+  assert academy_feed.observe('youtube',ch,url,now()+interval '30 seconds',true)='ineligible';
+  assert academy_feed.observe('youtube',ch,url,now()-interval '12 minutes',true)='ineligible';
+  assert academy_feed.observe('youtube','other',url,t,true)='wrong_account';
+  assert academy_feed.observe('reddit','u/stranger','https://www.reddit.com/r/GrandmasterAcademy/comments/qc1234/',t,true)='wrong_account';
+  assert academy_feed.observe('facebook','999','https://www.facebook.com/reel/9928/',t,true)='wrong_account';
+  assert academy_feed.observe('tiktok','@eqqorin','https://www.tiktok.com/@other/video/9928',t,true)='unsupported';
+  assert academy_feed.observe('twitter','@eqqorin','https://x.com/eqqorin/status/12',t,true)='wrong_account';
+  assert academy_feed.observe('youtube',ch,url,t,true)='queued';
+  assert academy_feed.observe('youtube',ch,'https://www.youtube.com/shorts/ab_CD-01234',t,true)='duplicate';
+  select * into got from academy_feed.claim();
+  assert got.source='youtube';
+  assert not exists(select from academy_feed.claim());
+  perform academy_feed.finish(got.url,'retry',null,30);
+  assert not exists(select from academy_feed.claim());
+  update academy_feed.jobs set after_time=now();
+  update academy_feed.config set cooldown=null;
+  select * into got from academy_feed.claim();
+  assert got.source='youtube';
+  perform academy_feed.finish(got.url,'posted','12345',null);
+  assert not exists(select from academy_feed.claim());
+  assert academy_feed.observe('youtube',ch,url,t,true)='duplicate';
+  assert academy_feed.observe('facebook','61597943518795','https://www.facebook.com/reel/9928/',t,true)='queued';
+  select * into got from academy_feed.claim();
+  perform academy_feed.finish(got.url,'review',null,null);
+  assert not exists(select from academy_feed.claim());
+  assert academy_feed.observe('tiktok','@eqqorin','https://www.tiktok.com/@eqqorin/video/9928',t,true)='queued';
+  select * into got from academy_feed.claim();
+  update academy_feed.jobs set last_try=now()-interval '10 minutes' where state='sending';
+  assert not exists(select from academy_feed.claim());
+  assert (select count(*) from academy_feed.jobs where state='review')=2;
+  assert academy_feed.observe('reddit','u/Russellalexn','https://www.reddit.com/r/GrandmasterAcademy/comments/qc1234/',t,true)='queued';
+  sample:='<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><author><uri>https://www.youtube.com/channel/'||ch||'</uri></author><entry><yt:videoId>Ff0j871kLx8</yt:videoId><yt:channelId>'||ch||'</yt:channelId><published>'||t||'</published></entry></feed>';
+  assert (academy_feed.youtube(sample,true)->>'queued')::int=0;
+  assert (academy_feed.youtube(sample,false)->>'queued')::int=1;
+  assert (academy_feed.youtube(sample,false)->>'queued')::int=0;
+end $checks$;
