@@ -1,4 +1,4 @@
-import { liveInput } from "./live-input.js?v=85";
+import { liveInput } from "./live-input.js?v=117";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=99";
 import { ideaFor } from "./move-coach.js?v=75";
 import {premoves} from "./premove.js?v=94";
@@ -384,7 +384,7 @@ try {
     }
   };
   let announced = false;
-  function draw() {
+  function draw(outcome=window.academyOutcome(g)) {
     el("simulation").hidden = !sim();
     el("startSim").hidden = sim();
     el("strength").parentElement.hidden = el("amode").value !== "engine";
@@ -393,49 +393,49 @@ try {
       el("enginebar").hidden =
         sim();
     const played = g.history({ verbose: true }), last = played.at(-1);
-    let targets = sel ? g.moves({ square: sel, verbose: true }) : [];
-    el("aboard").replaceChildren();
-    el("aboard").dataset.orientation = String(flip);
+    const root=el("aboard");
+    // Keep each physical tile and each unchanged piece mounted across a reply.
+    // Replacing all 64 elements used to detach a piece during a drag.
+    if (root.dataset.orientation !== String(flip) || root.children.length !== 64) {
+      root.replaceChildren();
+      root.dataset.orientation = String(flip);
+    }
+    root.querySelector(".mateCrown")?.remove();
     const ownSide = el("amode").value === "free" ? g.turn() : el("aside").value;
     for (let i = 0; i < 64; i++) {
-      let j = flip ? 63 - i : i,
+      const j = flip ? 63 - i : i,
         s = "abcdefgh"[j % 8] + (8 - Math.floor(j / 8)),
-        p = g.get(s),
+        p = g.get(s), signature=p ? p.color+p.type : "-";
+      let b = root.children[i];
+      if(!b){
         b = document.createElement("button");
-      b.className =
-        "sq " +
-        ((Math.floor(j / 8) + (j % 8)) % 2 ? "dark" : "light") +
-        " " +
-        (p?.color === "w" ? "white" : "black") +
-        (sel === s ? " selected" : "");
-      b.textContent = p
-        ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
-        : "";
-      if (targets.some((m) => m.to === s))
-        b.style.boxShadow = "inset 0 0 0 4px #409c65";
-      let c = document.createElement("span");
-      c.className = "coord";
-      c.textContent = s;
-      b.append(c);
-      if (last && [last.from, last.to].includes(s)) b.classList.add("last");
-      if (
-        sim() &&
-        !sel &&
-        suggestion &&
-        [suggestion.from, suggestion.to].includes(s)
-      )
-        b.style.boxShadow = "inset 0 0 0 4px #18a99e";
-      b.onclick = (e) => {
-        if (!window.PointerEvent || (!e.pointerType && !e.detail &&
-            !e.sourceCapabilities?.firesTouchEvents)) tap(s);
-      };
-      if (p?.color === ownSide) b.dataset.own = "";
-      b.dataset.square = s;
-      b.setAttribute("aria-label", squareLabel(s, p));
-      el("aboard").append(b);
+        b.type = "button";
+        b.className = "sq " + ((Math.floor(j / 8) + (j % 8)) % 2 ? "dark" : "light");
+        b.dataset.square = s;
+        b.onclick = (e) => {
+          if (!window.PointerEvent || (!e.pointerType && !e.detail &&
+              !e.sourceCapabilities?.firesTouchEvents)) tap(s);
+        };
+        root.append(b);
+      }
+      if(b.dataset.pieceSignature !== signature){
+        b.dataset.pieceSignature=signature;
+        b.classList.toggle("white",p?.color==="w");
+        b.classList.toggle("black",p?.color!=="w");
+        b.setAttribute("aria-label",squareLabel(s,p));
+        // Keep the edge label and its coordinate metadata on subsequent moves.
+        const c=b.querySelector(".coord") || document.createElement("span");
+        c.className="coord";
+        c.textContent=s;
+        b.textContent = p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "";
+        b.append(c);
+      }
+      b.toggleAttribute("data-own",p?.color===ownSide);
+      b.classList.remove("coachSquare");
+      b.classList.toggle("last",!!last && (last.from===s || last.to===s));
     }
-    window.academyMark(el("aboard"),last,window.academyBrilliance(played));
-    const outcome = window.academyOutcome(g);
+    highlightSelection();
+    window.academyMark(root,last,window.academyBrilliance(played));
     pre.waiting(bot() && !outcome);
     const user = el("aside").value;
     window.material85?.("practice",played,flip?"b":"w",g);
@@ -456,6 +456,7 @@ try {
           name: el("amode").value === "free" ? "Practice" : "vs " + opponent,
         }}));
       }
+      const newResult = !announced && last && !window.inMatch && !el("mateResult");
       window.academyResult({
         position: g, board: el("aboard"), ...outcome,
         side: el("amode").value === "free" ? null : user,
@@ -468,6 +469,22 @@ try {
         }],
         review: last ? () => window.academyReview(g.pgn(), user) : null,
       });
+      const dialog=el("mateResult");
+      if (newResult && dialog?.open && el("amode").value!=="free" && dialog.dataset.outcome==="win") {
+        const opponent = boss() ? bosses[boss()][0] : el("amode").selectedOptions[0].textContent;
+        const button=document.createElement("button"), status=document.createElement("small");
+        status.setAttribute("role","status");
+        button.type="button";
+        button.textContent="Share result";
+        button.className="resultLink";
+        button.onclick=async()=>{
+          try {
+            const {shareCard}=await import("./training.js?v=94");
+            if (dialog.open) await shareCard("Victory",outcome.reason+" · vs "+opponent,new URL("./?go=arena",location.href).href,status);
+          } catch { status.textContent="Could not open sharing."; }
+        };
+        dialog.append(button,status);
+      }
     }
     announced = !!outcome;
     el("astatus").textContent = outcome
@@ -503,12 +520,14 @@ try {
     const confirmed=g.move(m);
     window.motion85?.("aboard",confirmed);
     const reply=wasBot && pre.take(g,el("aside").value,g.history().length,confirmed);
-    window.academySound?.play(g.isCheckmate() ? (g.turn()!==el("aside").value ? "win" : "loss") : m.san?.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : m.captured ? "capture" : "move");
-    if(boss() && bossEligible && g.isCheckmate() && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
+    const outcome=window.academyOutcome(g);
+    if(outcome)window.academySound?.finish?.(outcome,el("amode").value==="free"?null:el("aside").value);
+    else window.academySound?.play(confirmed.san.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : confirmed.captured ? "capture" : "move");
+    if(boss() && bossEligible && outcome?.reason==="Checkmate" && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     sel = "";
     pending = [];
     if(reply){play(reply);return true;}
-    draw();
+    draw(outcome);
     schedule();
     if (!comeback && !bot() && !g.isGameOver() && el("amode").value === "engine")
       engineSearch(g.fen(), false);
@@ -538,29 +557,47 @@ try {
     draw();
     el("engineinfo").textContent = "Play this position against Stockfish.";
   };
-  // Don't replace the held tile until release. A bot reply, reset or flip
-  // redraws this board and invalidates any gesture made on the old position.
+  // A drag started while Stockfish was thinking may span its reply. Only the
+  // same player, piece and game may complete it. Tap rechecks legality below.
+  const ply = () => 2*g.moveNumber() + Number(g.turn()==="b");
   liveInput(el("aboard"), {
     press(square) {
       if (pending.length || g.isGameOver() || window.inMatch) return null;
       const tile = el("aboard").querySelector('[data-square="' + square + '"]');
-      return { square, tile, own: tile.hasAttribute("data-own") };
+      const own=tile.hasAttribute("data-own"), waiting=bot();
+      if(own && !waiting){
+        sel=square;
+        highlightSelection();
+      }
+      return { square, tile, own, position:g, signature:tile.dataset.pieceSignature,
+        waiting, ply:ply(), mode:el("amode").value };
     },
     release(start, end) {
-      if (!start.tile.isConnected || window.inMatch) return;
-      if (start.own && start.square !== end) {
-        if (g.get(end)?.color === g.get(start.square)?.color) return;
-        if (bot()) {
-          pre.clear();
-          tap(start.square);
-        } else sel = start.square;
+      if (!start.tile.isConnected || window.inMatch || start.position!==g ||
+          start.mode!==el("amode").value || pending.length || g.isGameOver() ||
+          start.signature!==start.tile.dataset.pieceSignature) return;
+      const delta=ply()-start.ply;
+      if(delta!==0 && !(delta===1 && start.waiting && start.own && !bot()))return;
+      if (start.own) {
+        if (start.square===end && !start.waiting)return;
+        if (start.square!==end) {
+          if (g.get(end)?.color===g.get(start.square)?.color) {
+            sel="";
+            highlightSelection();
+            return;
+          }
+          if (bot()) {
+            pre.clear();
+            tap(start.square);
+          } else sel = start.square;
+        }
       }
       tap(end);
     },
     cancel() {
       if (sel && !pending.length) {
         sel = "";
-        draw();
+        highlightSelection();
       }
     },
   });
@@ -571,8 +608,8 @@ try {
     for(const b of el("aboard").children){
       const s=b.dataset.square;
       b.classList.toggle("selected",s===sel);
-      b.style.boxShadow=targets.has(s)?"inset 0 0 0 4px #409c65":
-        sim()&&!sel&&suggestion&&
+      b.classList.toggle("legal",targets.has(s));
+      b.style.boxShadow=sim()&&!sel&&suggestion&&
           (s===suggestion.from||s===suggestion.to)?"inset 0 0 0 4px #18a99e":"";
     }
   }

@@ -78,6 +78,8 @@ module.exports = async function(browser,baseURL,width) {
     await go("arena","#aboard [data-square=e2]");
     assert.equal(await find("#amode").inputValue(),"free");
     await boardFits("#aboard");
+    stage="touch input and game ending cues";
+    await require("./play117.cjs").check(page);
     stage="practice selection, illegal move and "+(mobile?"touch":"drag");
     await touch(square("#aboard","e2"));
     assert.ok(await square("#aboard","e2").evaluate(el=>el.classList.contains("selected")));
@@ -109,9 +111,11 @@ module.exports = async function(browser,baseURL,width) {
     assert.match(await find("#pgnbox").inputValue(),/a8=R\+/);
     stage="practice checkmate, result and replay";
     await find("#areset").click();
+    await require("./play117.cjs").watchMate(page);
     for(const uci of ["f2f3","e7e5","g2g4","d8h4"])await move("#aboard",uci);
     await find("#mateResult").waitFor({state:"visible"});
     assert.match(await text("#mateReason"),/Checkmate/);
+    await require("./play117.cjs").verifyMate(page);
     assert.match(await text("#mateHeading"),/Black wins/);
     assert.equal(await square("#aboard","e8").locator(".mateCrown").count(),1);
     await find("#mateResult").getByRole("button",{name:"Play again",exact:true}).click();

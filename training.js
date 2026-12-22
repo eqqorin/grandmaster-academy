@@ -202,49 +202,11 @@ function update() {
   el("retryReview").onclick = () => openDrill(featured);
 }
 export async function shareCard(title, detail, url, output) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 640;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#17191c";
-  ctx.fillRect(0, 0, 1080, 640);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#c9a969";
-  ctx.strokeRect(27, 27, 1026, 586);
-  ctx.fillStyle = "#e9c988";
-  ctx.font = "bold 39px system-ui";
-  ctx.fillText("♞  GRANDMASTER ACADEMY", 72, 115);
-  ctx.fillStyle = "#faf6ed";
-  ctx.font = "bold 80px system-ui";
-  ctx.fillText(title, 72, 295, 932);
-  ctx.font = "42px system-ui";
-  ctx.fillText(detail, 72, 389, 932);
-  ctx.fillStyle = "#e9c988";
-  ctx.font = "36px system-ui";
-  ctx.fillText("gmacademy.app", 72, 555);
   try {
-    const blob = await new Promise((resolve) =>
-      canvas.toBlob(resolve, "image/png"),
-    );
-    const file = new File([blob], "Grandmaster-Academy.png", {
-      type: "image/png",
-    });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title, text: detail, url });
-      return;
-    }
-    if (navigator.share) {
-      await navigator.share({ title, text: title + " · " + detail, url });
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  } catch (e) {
-    if (e.name !== "AbortError")
-      output.textContent = "Sharing unavailable on this device.";
+    const { showResult117 } = await import("./result117.js?v=117");
+    return await showResult117(title, detail, url);
+  } catch {
+    if (output) output.textContent = "Couldn’t make the image. Reconnect and try again.";
   }
 }
 function missions() {

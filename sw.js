@@ -1,14 +1,18 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "116";
+const cacheName = prefix + "117";
 const files = [
+  "club117.js?v=117","club117.css?v=117","result117.js?v=117","play117.css?v=117",
+  "training117.js?v=117","training117.css?v=117",
+  "growth115.js?v=117","growth115.css?v=115","weekly115.js?v=117","weekly115.css?v=115",
+  "rewards115.js?v=117","rewards115.css?v=117",
   "admin116.js?v=116","admin116.css?v=116",
-  ...["growth115","rewards115","referral115","weekly115","analytics115","beta115"].flatMap(k=>[k+".js?v=115",k+".css?v=115"]),
+  ...["referral115","analytics115","beta115"].flatMap(k=>[k+".js?v=115",k+".css?v=115"]),
   ...["messages112","social113","player113","positions113","duel113"].flatMap(k=>[k+".js?v=113",k+".css?v=113"]),
   "chat112.css?v=112",
   ...["share112","challenge112"].flatMap(k=>[k+".js?v=112",k+".css?v=112"]),
-  "youtube106.js?v=114","youtube106.css?v=114",
+  "youtube106.js?v=117","youtube106.css?v=114",
   "playtest104.js?v=105","playtest104.css?v=104",
-  "beta-account100.css?v=100","beta-account100.js?v=116","beta-status100.js?v=102",
+  "beta-account100.css?v=100","beta-account100.js?v=117","beta-status100.js?v=102",
   ...["coach99","ghost99","puzzle-log99","queue99","race99"].flatMap(k=>[k+".js?v=99",k+".css?v=99"]),
   "previous97.js?v=99","puzzle-analysis97.js?v=97","puzzle-analysis97.css?v=97",
   "academy97.css?v=97","dna97.css?v=97","double97.css?v=99","second97.css?v=97",
@@ -31,14 +35,14 @@ const files = [
   "members81.js?v=90","members81.css?v=111","puzzle/member.js?v=104",
   "mentor80.js?v=99","history80.js?v=99","coach80.css?v=80","assets/flags80.svg","assets/flags-LICENSE.txt",
   "library-data.js?v=76", "move-coach.js?v=75",
-  "live-input.js?v=85", "live-stream.js?v=73", "activity.js?v=110",
+  "live-input.js?v=117", "live-stream.js?v=73", "activity.js?v=110",
   "hub.js?v=104","profile68.js?v=104","ui68.js?v=104","lessons68.js?v=104",
-  "discord-admin.js?v=99","daily.js?v=104","posters.js?v=91","comeback.js?v=67",
+  "discord-admin.js?v=99","daily.js?v=117","posters.js?v=91","comeback.js?v=67",
   "realms.js?v=82", "gallery.js?v=99", "players.js?v=104", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=116", "study.js?v=104", "books.js?v=65", "entry.js?v=99","boards.js?v=104","community.js?v=113","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
+  "contact.js?v=117", "study.js?v=104", "books.js?v=65", "entry.js?v=99","boards.js?v=104","community.js?v=113","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
   "puzzle/","puzzle/guest90.js?v=93","puzzle/puzzle.css?v=94","puzzle/puzzle.js?v=104","puzzle/bank.js?v=65",
-  "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=99", "LICENSES.md", "sound.js?v=113",
+  "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=99", "LICENSES.md", "sound.js?v=117",
   "academy.css?v=94", "home.css?v=91", "views.css?v=94", "lobby.css?v=80", "lobby.js?v=99",
   "dashboard.js?v=113", "games78.js?v=104", "assets/knight-study.svg",
   "app.webmanifest?v=60", "profile-storage.js?v=109", "cinematic.js","assets/royal-palace.svg",
@@ -46,7 +50,7 @@ const files = [
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
     .map(x => x==="repertoire"?"repertoire.js":x + ".js?v=" + ({
-      account:99, online:104, openings:97, academy:99, navigation:115,
+      account:99, online:104, openings:117, academy:99, navigation:115,
       arena:99, review:104, courses:83, pieces:93, appearance:93,
       coach:97, config:"warm1", catalog:76,
     })[x]),
@@ -65,7 +69,7 @@ self.addEventListener("install", (event) =>
         cache.addAll(
           [...urls].map((url) => new Request(url, {
             // The browser can reuse versioned scripts fetched by the page.
-            cache: !/(?:account|online|gallery|academy|custom82|player113)\.js$/.test(new URL(url).pathname) && new URL(url).searchParams.has("v") ? "default" : "reload",
+            cache: !/(?:account|online|gallery|arena|training|rush|academy|custom82|player113)\.js$/.test(new URL(url).pathname) && new URL(url).searchParams.has("v") ? "default" : "reload",
           })),
         ).then(() => self.skipWaiting()),
       ),

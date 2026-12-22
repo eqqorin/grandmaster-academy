@@ -2,6 +2,7 @@ import { rpc } from "./gallery.js?v=99";
 
 const groups = {login:"Sign-in", play:"Play", weekly:"Weekly", referral:"Invites"};
 const shapes = {
+  chest:"M3 11V8q0-5 9-5t9 5v3M2 11h20v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zM7 4v7m10-7v7M6 11v10m12-10v10M10 11h4v5h-4z",
   crown:"M3 7l5 4 4-8 4 8 5-4-2 10H5L3 7Zm3 13h12",
   flame:"M13 2c1 7-6 7-3 12-3-1-4-3-4-5-6 11 7 17 13 9 4-6-3-12-6-16Zm-1 19c-4-3 1-6 1-8 2 3 4 6-1 8Z",
   arrow:"M4 12h16m-6-6 6 6-6 6",
@@ -89,35 +90,135 @@ function daily(parent,data) {
     else mark.textContent=i;
   }
   add(parent,"div","","Sign-ins earn 5 XP automatically, plus 25 XP every seventh day in a row. Resets at midnight Pacific.");
-  add(parent,"div","lifetime115",days(data.days)+" signed in · "+num(data.bonus)+" XP earned");
+  add(parent,"div","lifetime115",days(data.days)+" signed in · "+num(data.bonus)+(data.chest?" total reward XP":" XP earned"));
+}
+
+function chest117(root,data,busy,open,collection) {
+  root.replaceChildren();
+  if(!data.chest)return;
+  const {opened,prize,xp}=data.chest;
+  const item=data.items.find(i=>i.id===prize);
+  const art=add(root,"span","chestArt117");
+  art.append(icon(opened?"check":"chest"));
+  const info=add(root,"div","chestInfo117");
+  add(info,"strong","",opened?"+"+num(xp)+" XP"+(item?" · "+item.name:""):"Daily mystery chest");
+  add(info,"div","",opened?"Opened today. Next chest at midnight Pacific.":"Free once a day. Earn 5–50 XP and a chance at a title or frame.");
+  const button=add(root,"button","chestAction117",opened?"Collection":"Open chest");
+  button.disabled=busy;
+  button.onclick=opened?collection:open;
+}
+
+function guide117(parent,group,data){
+  parent.replaceChildren();
+  if(group==="youtube" && data.youtube){
+    const {current,best,today}=data.youtube;
+    const line=add(parent,"div","between115");
+    add(line,"strong","","YouTube streak · "+days(current));
+    add(line,"b","","Best · "+days(best));
+    add(parent,"div","",today==="solved"?"Today counts toward your streak.":today==="none"?
+      "No challenge published yet today.":"Solve one of today’s challenges to count this day.");
+    add(parent,"div","","One solve per Pacific day keeps your streak going. Days without a published challenge are skipped.");
+    const link=document.querySelector("#youtubeHome108 [data-youtube106]");
+    if(link){
+      const view=add(parent,"button","record115","YouTube challenges");
+      view.append(icon("arrow"));
+      view.onclick=()=>{parent.closest("dialog")?.close();link.click();};
+    }
+  }
+  if(group==="chest" && data.chest){
+    const owned=data.items.filter(i=>i.group==="chest"&&i.unlocked).length;
+    const remaining=7-data.chest.count%7;
+    add(parent,"strong","",num(owned)+" of 4 collected");
+    add(parent,"div","",owned===4?"Your collection is complete. Open a chest daily for XP.":
+      "Every seventh chest guarantees a new item. "+num(remaining)+(remaining===1?" chest":" chests")+" until the next guarantee.");
+  }
+  if(group==="prestige" && data.level){
+    add(parent,"strong","","Prestige · Level "+num(data.level));
+    add(parent,"div","","Prestige frames are permanent. Levels reflect synced training and reward XP. Equip a frame to show it on your profile.");
+  }
 }
 
 export function mountRewards115(root,data) {
   root.replaceChildren();
   const panel=add(root,"div");
   panel.id="rewards115";
+  const owner=window.academyLocalProfile;
+  let group="login",busy=false;
+  const chest=add(panel,"div","chest117");
+  const notice=add(panel,"div","notice117");
+  notice.setAttribute("role","status");
   const overview=add(panel,"div","overview115");
   const head=add(panel,"div","between115");
   add(head,"h3","","Achievements");
   const summary=add(head,"span");
   function refresh(){
     overview.replaceChildren();
+    chest117(chest,data,busy,claim,showCollection);
     training(add(overview,"div","training115"),data);
     daily(add(overview,"div","daily115"),data);
     summary.textContent=data.items.filter(i=>i.unlocked).length+" / "+data.items.length+" unlocked";
   }
-  refresh();
   const filters=add(panel,"div","filters115");
   filters.setAttribute("role","group");
   filters.setAttribute("aria-label","Achievement categories");
   const status=add(panel,"div","status115");
   status.setAttribute("role","status");
   const list=add(panel,"div","rewardsList115");
-  let group="login",busy=false;
-
+  const guide=document.createElement("div");
+  guide.className="guide117";
+  list.before(guide);
+  function showCollection(){
+    group="chest";
+    status.textContent="";
+    render();
+    const tab=filters.querySelector('[data-group="chest"]');
+    tab?.focus({preventScroll:true});
+    filters.scrollIntoView({block:"center"});
+  }
+  async function claim(){
+    if(busy||data.chest?.opened)return;
+    busy=true;
+    notice.textContent="";
+    const button=chest.querySelector("button");
+    button.disabled=true;
+    button.textContent="Opening…";
+    for(const b of list.querySelectorAll(".equip115"))b.disabled=true;
+    try{
+      let result=await rpc("academy_rewards115",{op:"chest",payload:{day:data.day}});
+      // A tab left open over midnight must never spend the new day's chest
+      // automatically. Refresh the state and require a fresh click.
+      const stale=result?.error==="refresh";
+      if(stale)result=await rpc("academy_rewards115",{op:"checkin",payload:{}});
+      if(result?.handle!==data.handle || !Array.isArray(result.items) || !result.chest ||
+        !Number.isSafeInteger(result.bonus) || (!stale && !result.chest.opened))throw Error();
+      if(window.academyLocalProfile!==owner)return;
+      data=result;
+      window.dispatchEvent(new CustomEvent("rewardsChanged115",{detail:data}));
+      if(!panel.isConnected)return;
+      const award=data.items.find(i=>i.id===data.chest.prize);
+      if(stale)notice.textContent="Your rewards have been refreshed for today.";
+      else{
+        if(award)group="chest";
+        notice.textContent="Chest opened. "+num(data.chest.xp)+" XP"+(award?" and "+award.name:"")+" earned.";
+        notice.classList.add("read117");
+      }
+    }catch{
+      notice.classList.remove("read117");
+      notice.textContent="Couldn’t confirm the reward. Try again to check today’s chest.";
+    }finally{
+      busy=false;
+      if(panel.isConnected){
+        refresh();
+        render();
+        if(document.activeElement===document.body)chest.querySelector("button")?.focus({preventScroll:true});
+      }
+    }
+  }
   async function equip(item,button) {
     if(busy)return;
     busy=true;
+    const opener=chest.querySelector("button");
+    if(opener)opener.disabled=true;
     const {kind}=item, id=data[kind]===item.id?"":item.id;
     status.textContent="";
     list.setAttribute("aria-busy","true");
@@ -128,6 +229,7 @@ export function mountRewards115(root,data) {
       const result=await rpc("academy_rewards115",{op:"equip",payload:{kind,id}});
       if(result?.handle!==data.handle || result[kind]!==id || !Array.isArray(result.items) ||
         !Number.isFinite(result.todayXP) || !Number.isFinite(result.streak))throw Error();
+      if(window.academyLocalProfile!==owner)return;
       data=result;
       window.dispatchEvent(new CustomEvent("rewardsChanged115",{detail:data}));
       refresh();
@@ -136,12 +238,15 @@ export function mountRewards115(root,data) {
       status.textContent="Couldn’t save your selection. Please try again.";
     }finally{
       busy=false;
+      const current=chest.querySelector("button");
+      if(current)current.disabled=false;
       list.removeAttribute("aria-busy");
       render(button.isConnected && document.activeElement===document.body?item.id:null);
     }
   }
   function render(focusId) {
     for(const filter of filters.children)filter.setAttribute("aria-pressed",filter.dataset.group===group);
+    guide117(guide,group,data);
     list.replaceChildren();
     for(const item of data.items.filter(i=>i.group===group)){
       const card=add(list,"div","award115");
@@ -150,7 +255,7 @@ export function mountRewards115(root,data) {
       if(frame)portrait(card,data.handle,item.id);
       else add(card,"span","titleIcon115").append(icon("crown"));
       const info=add(card,"div","awardInfo115");
-      const type=add(info,"div","kind115",frame?"Avatar frame":"Title");
+      const type=add(info,"div","kind115",item.group==="prestige"?"Prestige frame":frame?"Avatar frame":"Title");
       add(info,"strong","",item.name);
       if(item.unlocked){
         card.classList.toggle("active115",active);
@@ -163,14 +268,20 @@ export function mountRewards115(root,data) {
         if(item.id===focusId)button.focus({preventScroll:true});
       }else{
         type.prepend(icon("lock"));
-        add(card,"span","count115",num(item.value)+" / "+num(item.goal));
+        if(group!=="chest")add(card,"span","count115",num(item.value)+" / "+num(item.goal));
       }
       add(info,"span","",item.label);
-      if(!item.unlocked)meter(card,item.name,item.value,item.goal);
+      if(!item.unlocked&&group!=="chest")meter(card,item.name,item.value,item.goal);
     }
     if(!list.children.length)add(list,"div","","No achievements in this category yet.");
   }
-  for(const [key,name] of Object.entries(groups)){
+  refresh();
+  const categories={...groups};
+  if(data.chest){
+    Object.assign(categories,{chest:"Chest",youtube:"YouTube",prestige:"Prestige"});
+    filters.classList.add("extended117");
+  }
+  for(const [key,name] of Object.entries(categories)){
     const filter=add(filters,"button","",name);
     filter.dataset.group=key;
     filter.onclick=()=>{group=key;status.textContent="";render();};

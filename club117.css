@@ -1,0 +1,94 @@
+#dashboard62 #ways115 [data-club117] {color:var(--ui-accent)!important}
+@container (max-width:610px) {
+  #dashboard62 #ways115 {display:grid;grid-template-columns:1fr 1.20fr .82fr 1fr;gap:4px}
+  body #dashboard62 #ways115 button {padding-inline:3px;font-size:13px;min-height:44px}
+  #dashboard62 #ways115 #login115 {display:none}
+}
+@container (max-width:474px) {
+  body #dashboard62 #ways115 button {display:flex;flex-direction:column;gap:4px;font-size:13px;padding:8px 2px;min-height:54px}
+  #dashboard62 #ways115 button svg {width:17px;height:17px;display:block}
+}
+@container (max-width:320px) {
+  body #dashboard62 #ways115 button {font-size:12px}
+}
+#dashboard62 #notices117 {display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+#dashboard62 #notices117:empty {display:none}
+#account #adminPanel #host117[hidden],#notices117 [hidden],.count117[hidden] {display:none!important}
+#dashboard62 #notices117 button {
+  margin:0;padding:9px 13px;border-radius:11px;min-height:44px;max-width:100%;
+  color:var(--ui-accent)!important;background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;
+  font:700 14px/1.35 var(--sans94,system-ui);white-space:normal
+}
+#notices117 .apply117 {
+  display:flex;align-items:center;gap:10px 15px;flex:1 1 100%;flex-wrap:wrap;position:relative;
+  padding:14px 55px 14px 16px;border-radius:14px;border:1px solid var(--ui-line);
+  background:linear-gradient(100deg,var(--soft94),transparent),var(--ui-panel)
+}
+#notices117 .apply117 div {flex:1 1 300px}
+#notices117 .apply117 small {display:block;margin-top:2px;color:var(--ui-muted);font:400 14px/1.42 var(--sans94,system-ui)}
+#dashboard62 #notices117 .dismiss117 {position:absolute;right:5px;top:6px;min-width:44px;background:none!important;border:0!important;color:var(--ui-muted)!important;font-size:20px}
+#adminPanel #inboxTab116 .count117 {min-width:18px;color:var(--ui-ink);background:var(--ui-action);border-radius:22px;padding:2px 5px;font-size:12px}
+#club117 .competition117 {display:grid;gap:13px;font-variant-numeric:tabular-nums;container:members117 / inline-size}
+#club117 .competition117 * {min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+#club117 .section117 {
+  display:grid;gap:12px;padding:clamp(13px,3cqi,20px);border-radius:16px;
+  border:1px solid var(--ui-line);background:var(--ui-panel)
+}
+#club117 .section117.gold117 {background:linear-gradient(115deg,var(--soft94),transparent)}
+#club117 .section117 :is(p,h3) {margin:0}
+#club117 .section117 h3 {font:700 21px/1.2 var(--title94,Georgia);color:var(--ui-text)}
+#club117 .section117 :is(p,small) {color:var(--ui-muted);line-height:1.48}
+#club117 .section117 small {font-size:13px}
+#club117 .section117.gold117>small,#club117 .note117:not(:empty) {color:var(--ui-accent);font-weight:700}
+#club117 .note117:empty {display:none}
+#club117 .competition117 :is(button,input,select) {
+  margin:0;padding:10px;border:1px solid var(--ui-line);border-radius:10px;
+  min-height:44px;white-space:normal;color:var(--ui-text);background:var(--control78);
+  font:600 14px/1.4 var(--sans94,system-ui)
+}
+#club117 .competition117 :is(button,input,select):focus-visible {outline:2px solid var(--ui-accent)}
+#club117 .competition117 .primary {background:var(--ui-action)!important;color:var(--ui-ink)!important}
+#club117 .competition117 .reload117 {justify-self:center;padding-inline:20px}
+#club117 .scores117 {display:flex;gap:9px}
+#club117 .scores117>div {flex:1;display:grid;background:var(--ui-bg);border-radius:12px;padding:13px}
+#club117 .scores117 strong {font-size:30px;color:var(--ui-accent)}
+#club117 .actions117,#club117 .hostLine117 {display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}
+#club117 .actions117 button {flex:1 1 140px}
+#club117 .rivals117>div {display:grid;grid-template-columns:2.6fr 1fr 1fr 1fr .85fr;gap:4px;align-items:center;text-align:center;padding:9px 0}
+#club117 .rivals117>div>:first-child {text-align:start}
+#club117 .rivals117>div+div {border-top:1px solid var(--ui-line)}
+#club117 .rivals117 button {display:block;color:var(--ui-accent);padding:4px 0;background:none!important;border:0}
+#club117 .rivals117 b:last-child {color:var(--ui-accent)}
+#club117 .slot117 {font-size:18px;color:var(--ui-accent)}
+#club117 .schedule117,#club117 .schedule117 label {display:grid;gap:10px}
+#club117 .schedule117 :is(input,select) {width:100%;font-size:16px}
+@container members117 (max-width:390px){
+  #club117 .rivals117>div {grid-template-columns:minmax(0,1fr) 30px 36px 38px 25px;font-size:13px}
+  #club117 .rivals117 small {font-size:11px}
+  #club117 .rivals117 button {font-size:12px}
+}
+@media(max-width:380px){
+  body #club117 .heading115 .tabs115 button {font-size:12px;padding:3px 0}
+}
+body #art117 {
+  width:min(450px,calc(100vw - 20px));max-height:94dvh;box-sizing:border-box;
+  padding:13px;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:18px;color:var(--ui-text)
+}
+#art117::backdrop {background:#060512bf;backdrop-filter:blur(6px)}
+#art117 .artHeader117,#art117 .artOptions117 {display:flex;align-items:center;justify-content:space-between;gap:9px}
+#art117 img {display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain;border-radius:10px;margin:10px 0}
+#art117 :is(button,a) {display:grid;place-items:center;box-sizing:border-box;min-height:44px;min-width:44px;padding:10px;margin:0;border-radius:10px;background:var(--control78);color:var(--ui-text);text-decoration:none;font:700 14px/1.35 var(--sans94,system-ui)}
+#art117 .artOptions117>* {flex:1}
+#art117 .artOptions117 button {background:var(--ui-action);color:var(--ui-ink)}
+#art117 [hidden] {display:none!important}
+#art117 [role=status]:empty {display:none}
+
+#club117 .schedule117 select {
+  -webkit-appearance:none;appearance:none;padding-inline-end:36px;line-height:1.4;
+  background-image:linear-gradient(45deg,transparent 49%,currentColor 50%),
+    linear-gradient(135deg,currentColor 49%,transparent 50%);
+  background-position:calc(100% - 20px) center,calc(100% - 14px) center;
+  background-repeat:no-repeat;background-size:6px 6px
+}
+body #club117 .tabs115 {grid-template-columns:.85fr 1fr 1fr 1fr}
+#club117 .tabs115 button {padding-inline:2px}

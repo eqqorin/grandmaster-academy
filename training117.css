@@ -1,0 +1,82 @@
+#club117 .training117 {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;
+  container:training117 / inline-size;
+  font:400 15px/1.48 var(--sans94,system-ui);color:var(--ui-text);
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+.training117 * {min-width:0;box-sizing:border-box}
+#club117 .training117 section {
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px;
+  margin:0;padding:clamp(13px,3cqi,20px);border:1px solid var(--ui-line);
+  border-radius:15px;background:color-mix(in srgb,var(--ui-bg) 34%,var(--ui-panel))
+}
+#club117 .training117 h3 {
+  display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;
+  margin:0;font:700 21px/1.2 var(--title94,Georgia,serif)!important;color:var(--ui-text)!important
+}
+#club117 .training117 p {margin:0;font-size:14px}
+#club117 .training117 small {display:block;font:400 13px/1.45 var(--sans94,system-ui);color:var(--ui-muted)}
+#club117 .training117 :is(button,input),body #coach button.linkTraining117,
+body #gameReview button.linkTraining117,body #library button.linkTraining117,body #journal84 button.linkTraining117 {
+  min-height:44px;max-width:100%;padding:10px 14px;border:1px solid var(--ui-line)!important;
+  background:var(--ui-panel)!important;color:var(--ui-text)!important;border-radius:11px;
+  font:700 14px/1.35 var(--sans94,system-ui);margin:0;white-space:normal;box-shadow:none!important
+}
+body #gameReview button.linkTraining117,body #library button.linkTraining117,
+body #journal84 button.linkTraining117 {margin-top:10px}
+#club117 .training117 button:hover {border-color:var(--ui-accent)!important}
+#club117 .training117 button.gold117 {
+  width:fit-content;background:var(--ui-action)!important;color:var(--ui-ink)!important;border-color:transparent!important
+}
+#club117 .training117 .dailyTraining117 {
+  background:linear-gradient(115deg,color-mix(in srgb,var(--ui-accent) 10%,transparent),transparent)
+}
+#club117 .training117 .withBoard117 {grid-template-columns:minmax(112px,32%) minmax(0,1fr);gap:18px}
+#club117 .training117 .withBoard117>div {display:grid;gap:10px}
+#club117 .training117 .withBoard117 strong {font-size:14px;color:var(--ui-accent)}
+#club117 .training117 .trainingMini117 {
+  display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;place-items:stretch;
+  width:100%;max-width:215px;overflow:hidden;direction:ltr;padding:0;justify-self:center
+}
+#club117 .trainingMini117 span {display:grid;place-items:center;background:var(--light);min-height:0;width:100%;height:100%}
+#club117 .trainingMini117 svg {width:96%;height:96%}
+#club117 .trainingMini117 span:is(:nth-child(16n+2),:nth-child(16n+4),:nth-child(16n+6),:nth-child(16n+8),
+    :nth-child(16n+9),:nth-child(16n+11),:nth-child(16n+13),:nth-child(16n+15)) {background:var(--dark)}
+#club117 .period117 {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#club117 .period117 button[aria-pressed=true] {
+  color:var(--ui-accent)!important;background:var(--soft94)!important;
+  border-color:color-mix(in srgb,var(--ui-accent) 40%,transparent)!important
+}
+#club117 .weeklyTraining117>div:last-child {display:grid;gap:9px}
+#club117 .weeklyTraining117 b {color:var(--ui-accent)}
+#club117 .numbers117 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:5px 0}
+#club117 .numbers117 div+div {padding-inline-start:clamp(7px,3cqi,20px);border-inline-start:1px solid var(--ui-line)}
+#club117 .numbers117 strong {display:block;font-size:clamp(19px,4cqi,28px);line-height:1.4}
+#club117 .mastery117 progress {width:100%;height:9px;accent-color:var(--ui-accent)}
+#club117 .mastery117 input {width:100%;font-size:16px;font-weight:400}
+#club117 .lines117 {display:grid;gap:7px}
+#club117 .lines117 .line117 {
+  width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;
+  gap:10px;text-align:start;align-items:center;padding:10px
+}
+#club117 .line117>span:last-child {font-size:13px;color:var(--ui-accent)}
+#club117 .line117>span:first-child {
+  width:42px;height:42px;display:grid;place-items:center;
+  background:var(--control78);border-radius:50%;font-size:13px;color:var(--ui-muted)
+}
+#club117 .line117>span.earned117 {
+  background:var(--soft94);color:var(--ui-accent);font-size:23px;border:1px solid var(--ui-accent)
+}
+#library .mastered117 {display:block;font:700 13px/1.4 var(--sans94,system-ui);margin-top:6px;color:var(--ui-accent)}
+@container training117 (max-width:445px) {
+  #club117 .training117 .withBoard117 {grid-template-columns:minmax(0,1fr);gap:12px}
+  #club117 .training117 .trainingMini117 {max-width:180px}
+  #club117 .training117 .gold117 {width:100%}
+  #club117 .training117 .period117 button {padding-inline:5px;font-size:13px}
+  #club117 .training117 .numbers117 small {font-size:12px}
+}
+@media (max-width:600px) {
+  body #coach>.head70:has(.linkTraining117) {display:flex;flex-wrap:wrap;align-items:center}
+  body #coach>.head70:has(.linkTraining117) h2 {flex-basis:100%;margin:0}
+  body #coach>.head70:has(.linkTraining117) button {flex:1 1 auto;margin:0;padding-inline:8px}
+}

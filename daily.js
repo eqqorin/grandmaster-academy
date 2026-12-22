@@ -4,7 +4,7 @@ import { addPosters } from "./posters.js?v=91";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=99";
 import { request } from "./online.js?v=104";
-import { drills, complete, record } from "./training.js?v=94";
+import { drills, complete, record, shareCard } from "./training.js?v=94";
 import {
   today,
   dateKey,
@@ -798,6 +798,7 @@ function recap() {
       ? "Due for a retry tomorrow · " + next.skill + "."
       : "Tomorrow · A new shared board and two positions for you.",
   );
+  button(root,"Share score",()=>shareCard(clean+" of 3","Your Daily Three · First try · "+dateKey(day),shareURL(day),status));
   buttonsForShare(root, day);
   archive(root);
   button(root, "Review a game", () => page("gameReview"));

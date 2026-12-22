@@ -12,13 +12,18 @@ export function liveInput(root, { press, release, cancel }) {
     const g = held;
     if (!g) return;
     held = null;
+    window.removeEventListener("pointermove",move,true);
+    window.removeEventListener("pointerup",up,true);
+    window.removeEventListener("pointercancel",cancelled,true);
     if (g.hover) g.hover.removeAttribute("data-drop");
     if (g.dragging) {
       g.piece.style.removeProperty("transform");
       g.tile.removeAttribute("data-lifted");
       root.removeAttribute("data-dragging");
     }
-    if (root.hasPointerCapture(g.id)) root.releasePointerCapture(g.id);
+    try {
+      if (root.hasPointerCapture?.(g.id)) root.releasePointerCapture(g.id);
+    } catch { /* A lost pointer can already have been removed by the browser. */ }
   }
   function abort() {
     if (!held) return;
@@ -31,7 +36,9 @@ export function liveInput(root, { press, release, cancel }) {
   function move(e) {
     const g = held;
     if (!g || g.id !== e.pointerId || !g.piece) return;
-    if (!(e.buttons & 1) || !g.piece.isConnected) return abort();
+    // Some touch drivers report buttons=0 between touchstart and touchend.
+    // Only a mouse needs this extra guard against lost button releases.
+    if ((e.pointerType==="mouse" && !(e.buttons & 1)) || !g.piece.isConnected) return abort();
     if (!g.dragging) {
       if (!travelled(g, e)) return;
       g.dragging = true;
@@ -39,10 +46,10 @@ export function liveInput(root, { press, release, cancel }) {
       root.dataset.dragging = "";
     }
     // All geometry was measured once at pickup. No layout reads per frame.
-    const dx = e.clientX - g.cx, dy = e.clientY - g.cy;
+    const dx = e.clientX - g.cx, dy = e.clientY - g.cy - g.lift;
     g.piece.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
     const x = Math.floor((e.clientX - g.left) / g.size);
-    const y = Math.floor((e.clientY - g.top) / g.size);
+    const y = Math.floor((e.clientY - g.top) / g.height);
     const over = x >= 0 && x < 8 && y >= 0 && y < 8 ? root.children[y * 8 + x] : null;
     if (over !== g.hover) {
       g.hover?.removeAttribute("data-drop");
@@ -58,22 +65,27 @@ export function liveInput(root, { press, release, cancel }) {
     const context = press(tile.dataset.square);
     if (!context) return;
     e.preventDefault();
-    const index = tile.dataset.square;
-    const flip = root.dataset.orientation === "true";
-    const col = index.charCodeAt(0) - 97, row = 8 - Number(index[1]);
+    // Fractional grids can assign different subpixel sizes to adjacent cells.
+    // Measure the complete playing area once, for either board orientation.
+    const first=root.firstElementChild.getBoundingClientRect();
+    const last=root.lastElementChild.getBoundingClientRect();
     held = {
       context, tile, id:e.pointerId, x:e.clientX, y:e.clientY,
       threshold:e.pointerType === "touch" ? 8 : 4,
+      lift:e.pointerType === "touch" ? Math.min(32,rect.height*.62) : 0,
       piece:context.own ? tile.querySelector(".piece-custom") : null,
       cx:rect.left + rect.width / 2, cy:rect.top + rect.height / 2,
-      left:rect.left - (flip ? 7-col : col) * rect.width,
-      top:rect.top - (flip ? 7-row : row) * rect.height, size:rect.width,
+      left:first.left, top:first.top, size:(last.right-first.left)/8, height:(last.bottom-first.top)/8,
     };
-    try { root.setPointerCapture(e.pointerId); } catch { abort(); }
+    // Handle release in the window even if pointer capture is unavailable.
+    // Scope these listeners to a single gesture and its exact pointer ID.
+    window.addEventListener("pointermove",move,true);
+    window.addEventListener("pointerup",up,true);
+    window.addEventListener("pointercancel",cancelled,true);
+    try { root.setPointerCapture(e.pointerId); } catch { /* Window fallback. */ }
     held?.piece?.getAnimations?.().forEach(a=>a.cancel());
   });
-  root.addEventListener("pointermove", move);
-  root.addEventListener("pointerup", e => {
+  function up(e) {
     const g = held;
     if (!g || g.id !== e.pointerId) return;
     // Pointer capture retargets the event. Hit-test the actual release, even
@@ -85,12 +97,17 @@ export function liveInput(root, { press, release, cancel }) {
     if(drag)root.dataset.dragRelease="1";
     try{release(g.context, (drag ? hit : g.tile).dataset.square);}
     finally{delete root.dataset.dragRelease;}
+  }
+  function cancelled(e) {
+    if (held?.id===e.pointerId) abort();
+  }
+  root.addEventListener("lostpointercapture",e=>{
+    // Implicit touch capture may be transferred from the square to its board.
+    if(e.target===root)cancelled(e);
   });
-  for (const name of ["pointercancel","lostpointercapture"])
-    root.addEventListener(name,e=>{ if (held?.id === e.pointerId) abort(); });
   root.addEventListener("dragstart",e=>e.preventDefault());
   root.addEventListener("contextmenu",e=>{
-    if (held) { e.preventDefault(); abort(); }
+    if (held) { e.preventDefault(); if (!held.lift) abort(); }
   });
   window.addEventListener("keydown",e=>{
     if (e.key === "Escape") {
@@ -98,9 +115,15 @@ export function liveInput(root, { press, release, cancel }) {
       else cancel();
     }
   });
-  for (const event of ["blur","resize","identityChanged","offline","visit"])
+  for (const event of ["blur","identityChanged","offline","visit"])
     window.addEventListener(event,abort);
   document.addEventListener("visibilitychange",()=>{ if (document.hidden) abort(); });
-  window.addEventListener("scroll",abort,{passive:true});
+  function layoutChanged() {
+    if(!held)return;
+    const r=held.tile.getBoundingClientRect();
+    if(Math.abs(r.left+r.width/2-held.cx)>1 || Math.abs(r.top+r.height/2-held.cy)>1 ||
+        Math.abs(r.width-held.size)>1 || Math.abs(r.height-held.height)>1)abort();
+  }
+  for(const name of ["resize","scroll"])window.addEventListener(name,layoutChanged,{passive:true});
   return abort;
 }

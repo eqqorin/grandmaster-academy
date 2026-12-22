@@ -37,6 +37,18 @@ function closePromotion() {
   promotion?.remove();
   promotion = null;
 }
+function shareScore117(kind){
+  el("rushShare117")?.remove();
+  const share=document.createElement("button");
+  share.type="button";share.id="rushShare117";share.textContent="Share score";
+  const heading=score+" solved";
+  const label=kind+" · "+(mode==="survival"?"Survival":mode+"-minute Rush")+" · "+misses+" mistakes";
+  share.onclick=async()=>{
+    const {shareCard}=await import("./training.js?v=94");
+    shareCard(heading,label,new URL("./?go=rush",location.href).href,status);
+  };
+  status.after(share);
+}
 function finish(reason) {
   reset();
   el("rushStats").textContent = score + " solved · " + misses + "/3 mistakes";
@@ -49,6 +61,7 @@ function finish(reason) {
   status.textContent =
     reason + " · " + score + " solved · Device best " + Math.max(high, score);
   el("rushStart").textContent = "Restart run";
+  shareScore117("Practice");
 }
 function tick() {
   if (!active) return;
@@ -223,10 +236,12 @@ function controls() {
   start.disabled = busy;
   for(const field of setup.querySelectorAll("fieldset"))field.disabled=active||busy;
   el("rush").classList.toggle("running88",active);
+  if(active)el("rushShare117")?.remove();
   start.textContent = active ? "End run" : "Start run";
   resume.hidden = active || busy || kind.value !== "ranked" || window.academyLocalProfile==="guest";
 }
 function reset() {
+  el("rushShare117")?.remove();
   epoch++;
   closePromotion();
   clearInterval(timer);
@@ -320,6 +335,7 @@ async function server(action, uci = null) {
           : action === "resume"
             ? "Time expired · Ranked run complete"
             : "Ranked run complete";
+      shareScore117("Ranked");
       leaders();
       return;
     }

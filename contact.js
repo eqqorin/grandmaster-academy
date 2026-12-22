@@ -304,6 +304,7 @@ export function setupContact(request) {
           await call("resolve",{id:t.id,body:answer.value.trim()});
           if(request!==adminRequest)return;
           ticket.remove();
+          window.dispatchEvent(new Event('queueUpdate117'));
           filterInbox();
           if(!inbox.children.length)await load(true);
         } catch {

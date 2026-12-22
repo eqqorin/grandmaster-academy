@@ -165,6 +165,7 @@ module.exports=async function match98(browser,baseURL,width){
       phase="move "+line[i];
       await visible("#myTime.running");
       const [from,to]=[line[i].slice(0,2),line[i].slice(2)];
+      if(i===line.length-1)await require("./play117.cjs").watchMate(page);
       await press(square(from));
       await visible('#liveBoard [data-square="'+to+'"].legal');
       await press(square(to));
@@ -187,6 +188,7 @@ module.exports=async function match98(browser,baseURL,width){
     await visible("#mateResult[open] .reviewAction");
     assert.equal(await find("#mateResult").getAttribute("data-outcome"),"win");
     assert.match(await find("#mateReason").innerText(),/Checkmate/);
+    await require("./play117.cjs").verifyMate(page);
     assert.equal(await square("e1").locator(".mateCrown").count(),1);
     assert.equal(await find("#match output.running").count(),0);
     assert.equal(await find("#mateResult [data-second97]").count(),1);

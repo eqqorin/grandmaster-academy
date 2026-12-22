@@ -198,6 +198,15 @@ function save() {
 }
 const today = () => new Date().toLocaleDateString("en-CA");
 const due = (x) => !saved[x.id] || saved[x.id].due <= Date.now();
+// Mastery is permanent. Repetition scheduling still uses the current streak.
+function mastered117(record) {
+  return record?.mastered117 === true || record?.level >= 3;
+}
+window.openingMastery117 = () => lessons.map(({id,name,eco})=>{
+  const r=saved[id];
+  return {id,name,eco,earned:mastered117(r),streak:Math.min(3,r?.level||0),
+    drill:()=>{if(!window.inMatch)openLesson(id,true);}};
+});
 window.openingGuide84=tier=>{
   const lines=lessons.slice().sort((a,b)=>a.line.length-b.line.length);
   const group=tier==="Beginner"?lines.slice(0,12):tier==="Intermediate"?lines.slice(12,26):lines.slice(26);
@@ -331,7 +340,7 @@ function library() {
   const q = $("search").value.trim().toLowerCase();
   const matches = lessons.filter(x => (x.name + " " + x.eco).toLowerCase().includes(q));
   const card = (x, recommendation) =>
-    `<button class="lesson" data-lesson="${x.id}"><small>${x.eco} · ${saved[x.id]?.level ? "Recall level " + Number(saved[x.id].level) : "New"}</small><b>${x.name}</b>${recommendation ? '<small style="display:block;color:inherit;margin-bottom:6px">' + recommendation[1] + '</small>' + recommendation[2] : x.desc}</button>`;
+    `<button class="lesson" data-lesson="${x.id}"><small>${x.eco} · ${saved[x.id]?.level ? "Recall level " + Number(saved[x.id].level) : "New"}</small><b>${x.name}</b>${mastered117(saved[x.id])?'<span class="mastered117">♛ Mastered</span>':""}${recommendation ? '<small style="display:block;color:inherit;margin-bottom:6px">' + recommendation[1] + '</small>' + recommendation[2] : x.desc}</button>`;
   const featured = recommendedOpenings.filter(r => matches.some(x => x.id === r[0]));
   const remaining = matches.filter(x => !featured.some(r => r[0] === x.id));
   $("cards").style.display = "block";
@@ -404,6 +413,7 @@ function advance() {
       let days = [0, 1, 3, 7, 14, 30, 60, 90][level];
       saved[lesson.id] = {
         level,
+        mastered117: mastered117(r) || level >= 3,
         attempts: r.attempts + 1,
         due: Date.now() + days * 86400000,
         day: today(),
@@ -413,6 +423,8 @@ function advance() {
       feedback = clean
         ? "Perfect recall! Next review in " + days + " day(s)."
         : "Drill complete. Repeat this line for clean recall.";
+      if (!mastered117(r)) feedback += level >= 3 ? " Mastery badge earned for "+lesson.name+"!" : " Mastery streak "+level+"/3.";
+      window.dispatchEvent(new Event("save85"));
     } else feedback = "Lesson complete. Try a recall drill.";
   }
   render();

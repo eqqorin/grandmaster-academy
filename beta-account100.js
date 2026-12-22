@@ -256,6 +256,7 @@ function panel(isAdmin) {
         if (!active()) return clear();
       }
       if (writing || next !== snapshot) render(data);
+      if (writing) window.dispatchEvent(new Event("queueUpdate117"));
       snapshot = next;
       if (afterSetup) {
         const heading = root.querySelector("h3");

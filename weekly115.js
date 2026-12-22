@@ -177,3 +177,5 @@ export function mountWeekly115(root){
   }
   return load();
 }
+
+export { play as playCup117 };

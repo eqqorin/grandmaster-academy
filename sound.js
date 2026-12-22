@@ -8,13 +8,37 @@
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
-      ctx ||= new Audio();
-      if(ctx.state === "suspended") ctx.resume().catch(()=>{});
+      if(!ctx || ctx.state==="closed") ctx = new Audio();
+      if(ctx.state === "suspended" || ctx.state==="interrupted") ctx.resume().catch(()=>{});
     } catch {}
   }
   document.addEventListener("pointerdown",unlock,{capture:true,passive:true});
+  // On iOS touch activation may first become available at release. Unlock
+  // before the board's pointerup listener, also after calls or app switching.
+  window.addEventListener("pointerup",unlock,{capture:true,passive:true});
   document.addEventListener("keydown",unlock,{capture:true});
   const tones = {message:[[740,.05],[988,.085]],move:[[430,.045]],capture:[[220,.065]],check:[[650,.09]],correct:[[523,.09],[784,.13]],incorrect:[[220,.13]],win:[[523.25,.12],[659.25,.12],[783.99,.12],[1046.5,.28]],loss:[[392,.12],[262,.18]],warning:[[880,.045]]};
+  // A distinct rhythm signals the finish even when a player looks away.
+  // All cues use the same saved sound preference and volume as board moves.
+  Object.assign(tones,{
+    mateWin:[[523,.10],[659,.10],[784,.11],[1047,.39]],
+    mateLoss:[[659,.11],[494,.12],[392,.13],[262,.35]],
+    resignWin:[[523,.19],[784,.30]],
+    resignLoss:[[494,.19],[330,.30]],
+    timeWin:[[988,.05],[988,.05],[988,.05],[1175,.27]],
+    timeLoss:[[988,.05],[988,.05],[988,.05],[294,.27]],
+    timeDraw:[[988,.05],[988,.05],[988,.05],[659,.27]],
+    draw:[[523,.16],[587,.15],[523,.26]],
+  });
+  function finish({result,reason},side) {
+    if(!["1-0","0-1","1/2-1/2"].includes(result))return;
+    const drawn=result==="1/2-1/2";
+    const won=!side || result===(side==="w"?"1-0":"0-1");
+    const cause=/^time|flag/i.test(reason)?"time":/resign/i.test(reason)?"resign":/checkmate/i.test(reason)?"mate":"";
+    const cue=drawn?(cause==="time"?"timeDraw":"draw")
+      :cause?cause+(won?"Win":"Loss"):won?"win":"loss";
+    window.academySound.play(cue);
+  }
   function knock(t,heavy=false) {
     const length=heavy?.095:.065, rate=ctx.sampleRate;
     const buffer=ctx.createBuffer(1,Math.ceil(rate*length),rate), data=buffer.getChannelData(0);
@@ -32,7 +56,13 @@
     if(!settings.enabled || !settings.volume || !tones[type] && type!=="castle") return;
     unlock();
     if(!ctx)return;
-    if(ctx.state !== "running"){ctx.resume().then(()=>{if(ctx.state==="running")play(type);}).catch(()=>{});return;}
+    if(ctx.state !== "running"){
+      const audio=ctx, requested=performance.now();
+      audio.resume().then(()=>{
+        if(ctx===audio && ctx.state==="running" && performance.now()-requested<600)play(type);
+      }).catch(()=>{});
+      return;
+    }
     try {
       let t=ctx.currentTime;
       if(["move","capture","check","castle"].includes(type)){knock(t,type==="capture"||type==="check");if(type==="castle"||type==="check")knock(t+.075);return;}
@@ -48,7 +78,7 @@
       }
     } catch {}
   }
-  window.academySound={play, getSettings:()=>({...settings}), configure(next){
+  window.academySound={play,finish, getSettings:()=>({...settings}), configure(next){
     if(typeof next.enabled==="boolean")settings.enabled=next.enabled;
     if(Number.isFinite(next.volume))settings.volume=Math.max(0,Math.min(1,next.volume));
     try{localStorage.setItem(key,JSON.stringify(settings));}catch{}

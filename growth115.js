@@ -2,8 +2,8 @@ import { rpc } from "./gallery.js?v=99";
 import { signedIn } from "./account.js?v=99";
 import { initReferral115, mountReferral115 } from "./referral115.js?v=115";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=115";
-import { mountWeekly115 } from "./weekly115.js?v=115";
-import { mountRewards115 } from "./rewards115.js?v=115";
+import { mountWeekly115 } from "./weekly115.js?v=117";
+import { mountRewards115 } from "./rewards115.js?v=117";
 import { mountBeta115 } from "./beta115.js?v=115";
 
 const el=id=>document.getElementById(id);
@@ -12,7 +12,7 @@ const headings={rewards:"Player rewards",weekly:"Weekly Puzzle Cup",referrals:"I
   beta:"Beta dashboard",analytics:"Player analytics"};
 const playerTabs={rewards:"Rewards",weekly:"Weekly Cup",referrals:"Invites"};
 const adminTabs={beta:"Beta testing",analytics:"Analytics"};
-const titles={arrival:"First Light",steadfast:"Steadfast",sentinel:"Dawn Sentinel",contender:"Contender",
+const titles={starlit:"Star Collector",oracle:"Royal Oracle",premiere:"Premiere Player",headliner:"Headliner",arrival:"First Light",steadfast:"Steadfast",sentinel:"Dawn Sentinel",contender:"Contender",
   finisher:"Finisher",shorts:"Under Pressure",veteran:"Academy Veteran",scout:"Talent Scout",
   ambassador:"Ambassador",champion:"Weekly Champion"};
 const pacific=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",dateStyle:"short"});

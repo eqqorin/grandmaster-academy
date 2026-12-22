@@ -99,3 +99,49 @@
   #rewards115 button.equip115 {padding:6px}
   #rewards115 .filters115 button {font-size:12px}
 }
+/* Free daily chest, challenge streaks, and permanent prestige borders. */
+#rewards115 .chest117:not(:empty) {
+  display:grid;align-items:center;gap:11px;grid-template-columns:auto minmax(0,1fr) auto;
+  margin-bottom:12px;padding:clamp(12px,2.6cqw,17px);border:1px solid var(--edge115);
+  border-radius:16px;background:linear-gradient(115deg,var(--tint115),transparent),var(--ui-panel)
+}
+#rewards115 .chestArt117 {
+  display:grid;place-items:center;border-radius:13px;background:var(--tint115);
+  color:var(--ui-accent);width:45px;height:45px
+}
+#rewards115 .chestArt117 svg {width:26px;height:26px;stroke-width:1.5}
+#rewards115 .chestInfo117 strong {font:700 18px/1.25 var(--title94,Georgia,serif)}
+#rewards115 .chestInfo117 div {margin-top:3px}
+#rewards115 button.chestAction117 {
+  background:var(--ui-action)!important;color:var(--ui-ink)!important;
+  padding-inline:15px;min-height:44px;border-color:transparent
+}
+#rewards115 .notice117:not(:empty) {margin:8px 0 14px;color:var(--ui-text)}
+#rewards115 .notice117.read117 {width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);margin:0}
+#rewards115 .guide117:not(:empty) {
+  display:grid;gap:6px;margin:0 0 10px;padding:14px;border-radius:13px;
+  background:var(--tint115);border:1px solid var(--edge115)
+}
+#rewards115 .guide117 strong {font-size:15px}
+#rewards115 .filters115.extended117 {grid-template-columns:repeat(7,minmax(0,1fr))}
+@container rewards (max-width:585px) {
+  #rewards115 .filters115.extended117 {grid-template-columns:repeat(12,minmax(0,1fr))}
+  #rewards115 .extended117 button {grid-column:span 3}
+  #rewards115 .extended117 button:nth-child(n+5) {grid-column:span 4}
+}
+@container rewards (max-width:434px) {
+  #rewards115 .chest117:not(:empty) {grid-template-columns:auto minmax(0,1fr)}
+  #rewards115 button.chestAction117 {grid-column:1/-1}
+}
+[data-frame115=jade] {--ring115:#40a884;--shine115:#bdffe4}
+[data-frame115=nebula] {--ring115:#cc6ee5;--shine115:#94d7fc}
+[data-frame115=scarlet] {--ring115:#da415b;--shine115:#ffd4a1}
+[data-frame115=bronze117] {--ring115:#be744a;--shine115:#ffd9b1}
+[data-frame115=silver117] {--ring115:#8999b6;--shine115:#e8ecff}
+[data-frame115=gold117] {--ring115:#dfaa29;--shine115:#fff1bf}
+[data-frame115=platinum117] {--ring115:#4cbbb8;--shine115:#dafff3}
+[data-frame115=diamond117] {--ring115:#6293ed;--shine115:#f0d8ff}
+body [data-frame115$="117"]:not([data-frame115=""]) {
+  outline:4px double var(--ring115)!important;outline-offset:1px;
+  box-shadow:0 0 0 2px var(--shine115),0 0 13px color-mix(in srgb,var(--ring115) 55%,transparent)!important
+}

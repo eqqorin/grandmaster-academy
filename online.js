@@ -1,8 +1,8 @@
 import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=99";
-import { liveInput } from "./live-input.js?v=85";
+import { liveInput } from "./live-input.js?v=117";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
 import {shareCard} from "./training.js?v=94";
-import {setupContact} from "./contact.js?v=116";
+import {setupContact} from "./contact.js?v=117";
 import {setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=94";
 import { Chess } from "./assets/chess.mjs";
@@ -609,11 +609,13 @@ function showGame(next, latency) {
     }
   }
   const myColor = game.side;
+  // A result belongs to the confirmed game, including non-move endings.
+  // Polls, reconnects and opening a finished game should never replay it.
+  if (endedNow) window.academySound?.finish?.(game,game.side);
   if (changed || hadPreview) {
     selected = "";
     const lastMove = lastPlayed;
-    if(endedNow && ["1-0","0-1"].includes(game.result)) window.academySound?.play(game.result===(game.side==="w"?"1-0":"0-1")?"win":"loss");
-    else if(opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
+    if(!game.result && opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
     if (!waiting && !prepared) paint();
     if(!prepared && opponentMoved && !switched && !waiting && lastMove?.color!==game.side && lastMove)window.motion85?.("liveBoard",lastMove);
     if(!waiting)window.material85?.("live",confirmedMoves,game.side,board);
@@ -688,7 +690,8 @@ function showGame(next, latency) {
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
-      button(actions,"Share result",()=>shareCard(game.result==="1/2-1/2"?"Draw":game.result==="1-0"?"White wins":"Black wins",game.reason+" · "+formatClock(game.seconds,game.inc),new URL('./?go=online',location.href).href,el("netState")));
+      const headline = game.result==="1/2-1/2"?"Draw":game.result===(myColor==="w"?"1-0":"0-1")?"Victory":"Defeat";
+      button(actions,"Share result",()=>shareCard(headline,game.reason+" · "+formatClock(game.seconds,game.inc),new URL('./?go=online',location.href).href,el("netState")));
     }
   } else if (game.waiting) {
     el("gameStatus").textContent =
@@ -867,7 +870,8 @@ function sendMove(m) {
   window.motion85?.("liveBoard",played);
   paint();
   tick();
-  window.academySound?.play(candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
+  if(!played.san.endsWith("#"))
+    window.academySound?.play(played.san.startsWith("O-O") ? "castle" : candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
 }
 function unselect() {
   selected = "";

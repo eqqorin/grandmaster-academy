@@ -69,7 +69,7 @@ if (!state.migrated) {
     persist();
   } catch {}
 }
-// Keep the server's lifetime login bonus out of gm-study and its cloud backup.
+// Keep the server's combined lifetime login and chest bonus out of gm-study and its cloud backup.
 let loginBonus115=0;
 const xp = () => Object.keys(state.wins).length * 10 + (state.bonus || 0) + loginBonus115;
 window.addEventListener("loginBonus115",({detail})=>{

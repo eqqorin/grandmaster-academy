@@ -268,6 +268,14 @@ function list(){
       catch{add(bar,"small",link);}
     });
   }
+  const solved=cards.filter(c=>c.state==="solved");
+  if(solved.length&&!owner){
+    const total=solved.reduce((n,c)=>n+c.ms,0);
+    button(action(),"Share score",async()=>{
+      const {shareCard}=await import("./training.js?v=94");
+      shareCard(solved.length+" of "+cards.length+" solved","YouTube Challenges · "+seconds(total)+" · "+day,link,body);
+    });
+  }
   const title=action();
   add(title,"h3","Leaderboard");
   button(title,"Refresh",()=>request(previous?"yesterday":"list"));
@@ -378,6 +386,10 @@ function review(c){
   const bar=action();
   add(bar,"strong","Puzzle "+c.slot+" · "+(c.state==="solved"?"Solved in ":"")+status(c));
   button(bar,"Standings",list);
+  if(c.state==="solved")button(bar,"Share result",async()=>{
+    const {shareCard}=await import("./training.js?v=94");
+    shareCard(seconds(c.ms),"YouTube puzzle "+c.slot+" · "+state.day,link,body);
+  });
   playback(body,c.fen,c.moves);
 }
 async function picker(){

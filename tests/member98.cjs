@@ -29,6 +29,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const errors=[],calls=[],modes=[];
   const growth=require("./growth115.cjs")(handle,!firstVisit);
   const admin116=require("./admin116.cjs")();
+  const club117=require("./club117.cjs")(handle,!firstVisit);
   const storedDMs=[],lobby112=[];
   let pinned=null, muted=false;
   function react113(items,payload){
@@ -68,6 +69,10 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     const send=(data,status=200)=>route.fulfill({status,headers,body:JSON.stringify(data)});
     calls.push(endpoint+(body.op?"."+body.op:""));
     try{
+      if(endpoint==="academy_club117"){
+        assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+        return send(club117.rpc(body));
+      }
       if(Object.hasOwn(growth.rpc,endpoint)){
         assert.equal(req.headers().authorization,"Bearer "+session.access_token);
         return send(growth.rpc[endpoint](body));
@@ -669,6 +674,10 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
 
     phase="sign-in XP, title, avatar frame, invitations and Weekly Cup";
     await growth.player(page);
+    if(!firstVisit){
+      phase="daily founder score, friend rivalries and live session scheduling";
+      await club117.check(page);
+    }
 
     phase="Lobby actions must fit outside the message rail";
     if(mobile)await el("#showLobby96").click();
