@@ -458,11 +458,17 @@ async function enableAutoSync() {
         restore(cloud, owner, true);
         return;
       }
-      // Only upload local edits when the exact previously confirmed revision remains.
+      // A new member's first rating may arrive between the initial backup and
+      // an immediate reload. Allow only that addition to an otherwise identical
+      // confirmed snapshot. Never replace existing training with an empty copy.
+      const firstRating = !cloud.training85 && local.training85?.ratings85 &&
+        Object.keys(local.training85).length===1 &&
+        comparable({...local,training85:undefined})===comparable(cloud);
       if (!last || last.revision !== remote.revision || last.content !== comparable(cloud) ||
-          pristine(local)) return conflict(local, cloud);
+          (pristine(local) && !firstRating)) return conflict(local, cloud);
       syncOwner = owner;
       syncBase = syncJSON(cloud);
+      if(firstRating)soon85();
       window.dispatchEvent?.(new Event("syncReady99"));
       return;
     }

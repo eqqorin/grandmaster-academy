@@ -965,6 +965,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await mounted("settings");
     await sync();
     await el("#layout84").selectOption("Advanced");
+    await el("#pv84").evaluate(n=>n.closest("details").open=true);
+    await el("#pv84").selectOption("10");
     await el("#goal84").selectOption("3");
     await page.waitForResponse(res=>res.url().endsWith("/rpc/save_academy_v81")&&res.status()===200&&
       res.request().postDataJSON()?.snapshot?.training85?.goal==="3",{timeout:7000});
@@ -984,12 +986,14 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await page.waitForFunction(n=>document.querySelector("#revision").textContent.startsWith("Cloud revision "+n+" "),progress.revision);
     const meta=progress.payload.training85;
     assert.equal(meta?.layout,"Advanced");
+    assert.equal(meta?.pv,"10","Ten Stockfish lines must survive account sync");
     assert.equal(meta?.goal,"3");
     assert.equal(meta?.dna97?.goal,2000,"Training goal not present in the acknowledged save");
     await go("?go=settings");
     await mounted("settings");
     assert.equal(await el("#layout84").inputValue(),"Advanced");
     assert.equal(await el("#goal84").inputValue(),"3");
+    assert.equal(await el("#reviewLines123").inputValue(),"10");
 
     phase="signed-in Double Take first attempt and recovery";
     await go("?go=double97&pair=1");
