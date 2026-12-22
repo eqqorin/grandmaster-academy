@@ -88,10 +88,12 @@ class LocalOCR(unittest.TestCase):
 
     @patch.object(document.subprocess, "run")
     def test_in_memory_pipeline(self, run):
-        run.return_value = subprocess.CompletedProcess([], 0, (HEADER + "\r\n" + ROW + "\n").encode())
+        result = subprocess.CompletedProcess([], 0, (HEADER + "\r\n" + ROW + "\n").encode())
+        visible = subprocess.CompletedProcess([], 0, b"Date of Birth\n22 DEC 2008\nDate of Expiry 22 DEC 2030")
+        run.side_effect = [result, visible, visible]
         self.assertEqual(document.analyze_passport(self.page, TODAY), "adult")
-        cmd, = run.call_args.args
-        opts = run.call_args.kwargs
+        cmd, = run.call_args_list[0].args
+        opts = run.call_args_list[0].kwargs
         self.assertEqual(cmd[:3], ["tesseract", "stdin", "stdout"])
         self.assertTrue(any(arg.startswith("tessedit_char_whitelist=") for arg in cmd))
         self.assertEqual(opts["stdout"], subprocess.PIPE)
@@ -101,6 +103,15 @@ class LocalOCR(unittest.TestCase):
         self.assertTrue(opts["input"].startswith(b"\x89PNG"))
         document._ocr(Image.new("L", (40, 40)))
         self.assertFalse(any("whitelist" in arg for arg in run.call_args.args[0]))
+
+    def test_visible_dates_are_required_and_bound_to_mrz(self):
+        mrz = HEADER + "\n" + ROW
+        text = "Date of birth 22 DEC 2008\nDate of expiry 22.12.2030"
+        self.assertTrue(document._visible_agrees(text, mrz, TODAY))
+        for check in ["", text.replace("2008", "1908"), text.replace("DEC", "JAN"),
+                      text.replace("2030", "2031"), text.replace("expiry", "issue"),
+                      text + "\nDOB 20 MAR 2008"]:
+            self.assertFalse(document._visible_agrees(check, mrz, TODAY))
 
     @patch.object(document.subprocess, "run")
     def test_failures_are_inconclusive(self, run):

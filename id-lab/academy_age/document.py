@@ -95,6 +95,48 @@ def _assess_td3(text: str, today: date) -> str:
     return "adult" if age >= 18 else "ineligible"
 
 
+_MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+_VISIBLE_DATE = re.compile(
+    r"(?<![0-9])([0-9]{1,2})[ ./-]+([A-Z]{3}|[0-9]{1,2})[ ./-]+([0-9]{4})(?![0-9])"
+)
+
+
+def _visible_agrees(text, mrz, today):
+    """Require separate, labelled printed dates with four-digit years."""
+    row = [line.replace(" ", "") for line in mrz.splitlines() if line.strip()][1]
+    birth = today.year - (today.year - int(row[13:15])) % 100
+    expiry = today.year + (int(row[21:23]) - today.year + 50) % 100 - 50
+    found = {"birth": set(), "expiry": set()}
+    waiting = None
+    for line in text.upper().splitlines():
+        if not line.strip():
+            continue
+        labels = [kind for kind, tag in (
+            ("birth", r"\b(?:DATE OF BIRTH|DOB|BIRTH DATE)\b"),
+            ("expiry", r"\b(?:DATE OF EXPIRY|DATE OF EXPIRATION|EXPIRY DATE|EXPIRES)\b")
+        ) if re.search(tag, line)]
+        if len(labels) > 1:
+            return False
+        key = labels[0] if labels else waiting
+        waiting = None
+        if not key:
+            continue
+        values = _VISIBLE_DATE.findall(line)
+        if not values and labels:
+            waiting = key
+            continue
+        if len(values) != 1:
+            return False
+        dd, mm, yyyy = values[0]
+        try:
+            month = int(mm) if mm.isdigit() else _MONTHS.index(mm) + 1
+            found[key].add(date(int(yyyy), month, int(dd)))
+        except ValueError:
+            return False
+    return (found["birth"] == {date(birth, int(row[15:17]), int(row[17:19]))}
+            and found["expiry"] == {date(expiry, int(row[23:25]), int(row[25:27]))})
+
+
 def analyze_passport(bgr: np.ndarray, today: date) -> str:
     """Screen an upright passport page. Never use this result as proof of ID."""
     if (type(today) is not date or not isinstance(bgr, np.ndarray)
@@ -103,9 +145,15 @@ def analyze_passport(bgr: np.ndarray, today: date) -> str:
     height, width = bgr.shape[:2]
     if not (480 <= width <= 6000 and 240 <= height <= width and width * height <= 12_000_000):
         return "inconclusive"
-    # Only the lower band of a tightly framed, landscape TD3 page reaches OCR.
+    # Run separate passes for the machine-readable lines and printed dates.
     band = bgr[height * 73 // 100:, :, ::-1]
     image = Image.fromarray(np.ascontiguousarray(band)).convert("L")
     image = image.resize((1800, max(1, round(1800 * image.height / width))), Image.Resampling.LANCZOS)
     image = ImageOps.expand(ImageOps.autocontrast(image), border=16, fill=255)
-    return _assess_td3(_ocr(image, mrz=True), today)
+    mrz = _ocr(image, mrz=True)
+    status = _assess_td3(mrz, today)
+    if status != "adult":
+        return status
+    top = bgr[:height * 73 // 100, :, ::-1]
+    visible = ImageOps.autocontrast(Image.fromarray(np.ascontiguousarray(top)).convert("L"))
+    return "adult" if _visible_agrees(_ocr(visible), mrz, today) else "inconclusive"

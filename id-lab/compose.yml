@@ -3,7 +3,6 @@ services:
     build: .
     ports:
       - "127.0.0.1:8765:8765"
-    networks: [lab]
     read_only: true
     mem_limit: 768m
     pids_limit: 100
@@ -13,6 +12,3 @@ services:
       core: 0
     logging:
       driver: "none"
-networks:
-  lab:
-    internal: true
