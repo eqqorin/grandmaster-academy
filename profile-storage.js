@@ -53,7 +53,7 @@
     write,latest:()=>id&&device()?.id===id?device():null,
     exclusive:task=>id&&navigator.locks?navigator.locks.request(deviceKey,task):task()
   };
-  window.addEventListener("storage",event=>{
+  window.addEventListener?.("storage",event=>{
     if(!id||(event.key!==deviceKey&&event.key!==null))return;
     if(device()?.id!==id){
       sessionStorage.removeItem(tabKey);

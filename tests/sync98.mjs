@@ -38,7 +38,7 @@ function tab(shared=new Map(),profile=null,initial=null){
   if(session)sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify(session));
   const info={},calls=[];
   const env={
-    Storage,sessionStorage,localStorage,window:{localStorage},session,
+    Storage,sessionStorage,localStorage,window:{localStorage},session,crypto:globalThis.crypto,
     document:{getElementById:id=>info[id]??={}},navigator:{onLine:true},
     location:{reload(){env.reloads++;}},reloads:0,confirm:()=>true,
     remote:initial,refresh:async()=>{},
@@ -273,4 +273,25 @@ test("Revision checks preserve newer remote progress and skip autosaves in a liv
   assert.match(other.info.cloudInfo.textContent,/paused/i);
   assert.equal(other.read("gm84:"+alpha+":dna97").goal,1000);
   assert.equal(remote.payload.training85.dna97.goal,2000);
+});
+
+test("Remembered sessions restore without profile or provider data and respect opt-out and logout",()=>{
+  const shared=new Map();
+  const first=tab(shared);
+  const auth=first.env.window.academySession108;
+  const value={user:{id:alpha,email:"private@example.invalid"},access_token:"access-only",
+    refresh_token:"refresh-only",expires_at:123,provider_token:"never-persist"};
+  auth.write(value,false);
+  assert.equal(tab(shared).env.window.academyLocalProfile,"guest");
+  auth.write(value,true);
+  const returning=tab(shared);
+  assert.equal(returning.env.window.academyLocalProfile,alpha);
+  assert.doesNotMatch(JSON.stringify([...shared]),/private@example|never-persist/);
+  assert.doesNotMatch(JSON.stringify(returning.logic.snapshot()),/access-only|refresh-only/);
+  returning.env.window.academySession108.write({...value,refresh_token:"rotated"});
+  assert.equal(auth.latest().refresh_token,"rotated");
+  auth.write(null);
+  assert.equal(tab(shared).env.window.academyLocalProfile,"guest");
+  returning.env.window.academySession108.write(value);
+  assert.equal(tab(shared).env.window.academyLocalProfile,"guest");
 });

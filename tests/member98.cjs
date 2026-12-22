@@ -483,6 +483,17 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       assert.ok(!calls.includes("academy_beta100.apply"));
       assert.equal(await el("#betaApply100").count(),0);
       assert.deepEqual(errors,[]);
+      if(setupOnly==="google"){
+        phase="reopen YouTube challenges in another tab after Google sign-in";
+        const tab=await context.newPage();
+        await tab.goto(baseURL+"?go=youtube",{waitUntil:"domcontentloaded"});
+        await tab.locator("#yt106[open] .yt-row").waitFor({state:"visible",timeout:15000});
+        await tab.reload({waitUntil:"domcontentloaded"});
+        await tab.locator("#yt106[open] .yt-row").waitFor({state:"visible",timeout:15000});
+        assert.equal(await tab.evaluate(()=>window.academyLocalProfile),user.id);
+        assert.equal(calls.filter(k=>k==="token").length,1);
+        await tab.close();
+      }
       console.log("BETA PROFILE PASS",width,setupOnly);
       return;
     }
