@@ -14,6 +14,7 @@ def check(engine, base):
     ctx = browser.new_context(service_workers="block",reduced_motion="reduce", locale="en-US")
     targets = {
       "Reddit": "https://www.reddit.com/r/GrandmasterAcademy/",
+      "Discord": "https://discord.gg/VrzUCNQnGS",
       "TikTok": "https://www.tiktok.com/@eqqorin",
       "Facebook": "https://www.facebook.com/people/Grandmaster-Academy/61597943518795/",
       "YouTube": "https://www.youtube.com/@Eqqorin"
@@ -45,13 +46,14 @@ def check(engine, base):
               return {left:r.left,right:r.right,mid:r.top+r.height/2,h:r.height,tl:bounds.left,tr:bounds.right,
                       text:bounds.top+bounds.height/2, font:[style.fontSize,style.fontWeight,style.lineHeight]};
             })""")
+            assert all(c["right"]-c["left"]>=43.9 for c in coords) if gap==3 else True,(width,coords)
             assert all(c["h"]>=43.9 and c["left"]>=0 and c["right"]<=width+1 for c in coords),(width,coords)
             assert all(c["font"]==coords[0]["font"] for c in coords),coords
             for a,b in zip(coords,coords[1:]):
                 assert abs(a["mid"]-b["mid"])<1 and abs(a["text"]-b["text"])<1.5,(width,coords)
                 assert b["left"]>=a["right"]-0.5 and b["tl"]>=a["tr"]+gap,(width,coords)
             return coords[0]["mid"]
-        for width in (1280, 1155, 1024, 981, 901, 860, 851, 821, 820, 796, 776, 768, 731, 730, 430, 390, 360, 320):
+        for width in (1440, 1280, 1210, 1155, 1142, 1138, 1137, 1136, 1135, 1134, 1100, 1024, 981, 901, 860, 851, 821, 820, 796, 776, 768, 731, 730, 515, 492, 485, 484, 483, 482, 481, 480, 430, 390, 375, 360, 340, 320):
             page.set_viewport_size({"width":width,"height":890})
             page.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(1))))")
             mid=check_row(socials,3)
