@@ -1,5 +1,7 @@
 (() => {
   const E = (id) => document.getElementById(id);
+  // The isolated reviewer page owns no member preferences, history or account.
+  const temporary = E("gameReview").hasAttribute("data-temporary-review");
   const status = (s) => (E("reviewStatus").textContent = s);
   const symbols = { Brilliant: "!!", "Great move":"!", "Best move":"★", Excellent:"✓", "Opening theory":"📖", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
   const filters = [...E("reviewSummary").querySelectorAll("button")];
@@ -89,6 +91,12 @@
     );
   }
   window.addEventListener("liveStart", interrupt);
+  if (temporary) window.addEventListener("discardReview134", () => {
+    input.value = "";
+    headers = {};
+    reset();
+    chooseEngine(false);
+  });
   window.addEventListener("visit",({detail})=>{if(detail!=="gameReview")window.findComeback85=false;});
   E("reviewStop").onclick = interrupt;
   E("edit70").onclick = () => {
@@ -117,7 +125,7 @@
     } else startReview(id);
     E("gameReview").scrollIntoView({ block: "start" });
   };
-  E("reviewCurrent").onclick = () => {
+  if (!temporary) E("reviewCurrent").onclick = () => {
     E("pgnout").click();
     input.value = E("pgnbox").value;
     E("trainingSide").value = E("aside").value;
@@ -203,13 +211,14 @@
       const d = add(
         surface,
         "div",
-        p ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
+        p && !temporary ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
         "sq " +
           (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
           (p?.color === "w" ? " white" : " black"),
       );
       d.dataset.square = sq;
       if (p) d.dataset.piece = p.color + p.type;
+      if (p && temporary) d.append(window.academyPiece("kqrbnp".indexOf(p.type) + (p.color === "w" ? 0 : 6)));
       d.setAttribute(
         "aria-label",
         sq +
@@ -238,7 +247,7 @@
           see.onclick=()=>changeMode("reply");
         }catch{}
       }
-      if(!g.isGameOver()){
+      if(!temporary && !g.isGameOver()){
         const alternative=add(lesson,"button","Play from here");
         alternative.onclick=()=>window.arena85(g.fen(),g.turn());
       }
@@ -453,7 +462,7 @@
   const prefsKey = "gm-review-display71:" + window.academyLocalProfile;
   let showMeter = !matchMedia("(max-width:800px)").matches;
   try {
-    const setting = localStorage.getItem(prefsKey);
+    const setting = temporary ? null : localStorage.getItem(prefsKey);
     if (setting !== null) showMeter = setting === "true";
   } catch {}
   function meterPreference() {
@@ -464,7 +473,7 @@
   E("eval71").onclick = () => {
     showMeter = !showMeter;
     try {
-      localStorage.setItem(prefsKey, String(showMeter));
+      if (!temporary) localStorage.setItem(prefsKey, String(showMeter));
     } catch {}
     meterPreference();
   };
@@ -681,7 +690,7 @@
     const title="Stockfish 19 "+analyzedEngine;
     analyzed = input.value;
     analyzedDepth = E("depth").value;
-    analyzedPV=E("pv84").value||"1";
+    analyzedPV=E(temporary?"reviewLines123":"pv84").value||"1";
     variant.disabled = E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
@@ -976,10 +985,12 @@
   // Analysis is disposable. Bound the entire cache and never evict progress.
   const cacheKey="gm84:"+window.academyLocalProfile+":cache";
   function cache(){
+    if (temporary) return [];
     try{const data=JSON.parse(localStorage.getItem(cacheKey));if(Array.isArray(data))return data;}catch{}
     return [];
   }
   function storeReview(id){
+    if (temporary) return;
     const entries=[{id,rows},...cache().filter(c=>c?.id!==id)].slice(0,6);
     while(entries.length){
       try{
