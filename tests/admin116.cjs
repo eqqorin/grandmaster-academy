@@ -6,7 +6,7 @@ module.exports=function admin116(){
   const id="ab118bd9-8005-4f74-bffc-498ab1f416c7";
   const draft="Thanks for reporting this. We fixed the layout.";
   const issue="iPhone board <b>layout</b> "+("x".repeat(180));
-  let reverse=false,resolved=0;
+  let reverse=false,incomplete=false,resolved=0;
 
   function contact(body){
     if(body.task==="resolve"){
@@ -16,6 +16,7 @@ module.exports=function admin116(){
       return {ok:true};
     }
     assert.equal(body.task,"inbox");
+    if(incomplete)return {};
     const items=[{id:"deffe7ad-ebe1-462a-a3c4-e4363d286162",topic:"suggestion",
       body:"More rook endings, please.",created:"2026-12-21T14:00:00Z"}];
     if(!resolved)items.unshift({id,topic:"bug",body:issue,created:"2026-12-21T15:00:00Z"});
@@ -118,6 +119,11 @@ module.exports=function admin116(){
     await tab("inbox").click();
     await selected("inbox");
     await bug.locator("summary").waitFor();
+    incomplete=true;
+    await panel.locator("#refreshInbox").click();
+    await panel.locator("#ticketNotice116").filter({hasText:"unavailable"}).waitFor();
+    assert.equal(await answer.inputValue(),draft,"An incomplete refresh must not discard a reply");
+    incomplete=false;
     reverse=true;
     await panel.locator("#refreshInbox").click();
     await tickets.first().filter({hasText:/Suggestion/i}).waitFor();

@@ -248,6 +248,8 @@ export function setupContact(request) {
     el("ticketPanel").open=false;
   }
   function renderTickets(items, admin) {
+    if(!Array.isArray(items) || items.some(t=>typeof t?.id!=="string" || typeof t.body!=="string"))
+      throw Error("Incomplete ticket list");
     const root = admin ? inbox : my;
     // Keep drafts only for tickets still on screen in this admin session.
     const previous=new Map();
