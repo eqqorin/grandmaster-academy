@@ -1,4 +1,4 @@
-import push from "npm:web-push@3.6.7";
+import * as push from "npm:web-push@4.0.0";
 import { handle } from "./delivery.mjs";
 
 const host = Deno.env.get("SUPABASE_URL");

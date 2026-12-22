@@ -173,33 +173,52 @@ function replay(box, game, firstSide) {
 }
 function stockfish(box, game, answers, inspect) {
   const out = add(box,"div","","sc-block");
-  add(out,"h3","Stockfish comparison");
-  const status = add(out,"p","Checking the position…");
+  add(out,"h3","Stockfish 19 Lite comparison");
+  const status = add(out,"p","Loading Stockfish 19 Lite…");
   status.setAttribute("role","status");
   const run = () => {
     if (window.inMatch || !out.isConnected) return;
     stop();
     retry.hidden = true;
-    status.textContent = "Checking the position…";
-    const fail = () => {
+    status.textContent = "Loading Stockfish 19 Lite…";
+    let w, identified=false, configured=false, searching=false;
+    const fail = (timedOut=false) => {
+      if (w && engine !== w) return;
       stop();
       retry.hidden = false;
-      status.textContent = "Engine unavailable. Your plans are still here.";
+      status.textContent = (timedOut ? "Stockfish timed out." : "Stockfish 19 Lite unavailable.") + " Your plans are still here.";
     };
     try {
-      const w = engine = new Worker("./assets/stockfish.js");
-      timer = setTimeout(fail,20000);
-      w.onerror = () => { if (engine === w) fail(); };
+      w = engine = new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js", import.meta.url));
+      timer = setTimeout(()=>fail(true),60000);
+      w.onerror = w.onmessageerror = () => fail();
       w.onmessage = e => {
-        if (engine !== w || window.inMatch) return;
+        if (engine !== w) return;
+        if (window.inMatch || !out.isConnected) return stop();
         const text = String(e.data).trim();
-        if (text === "uciok") w.postMessage("isready");
+        if (text.startsWith("id name ")) {
+          if (text !== "id name Stockfish 19 Lite WASM") return fail();
+          identified = true;
+          return;
+        }
+        if (text === "uciok") {
+          if (!identified || configured) return fail();
+          configured = true;
+          w.postMessage("isready");
+          return;
+        }
         if (text === "readyok") {
+          if (!configured || searching) return fail();
+          searching = true;
+          clearTimeout(timer);
+          timer = setTimeout(()=>fail(true),60000);
+          status.textContent = "Checking the position…";
           w.postMessage("position fen "+game.fen());
           w.postMessage("go depth 12");
+          return;
         }
-        if (text.startsWith("bestmove ")) {
-          const move = game.moves({verbose:true}).find(m => m.lan === text.split(" ")[1]);
+        if (searching && text.startsWith("bestmove ")) {
+          const move = game.moves({verbose:true}).find(m => m.lan === text.split(/\s+/)[1]);
           if (!move) return fail();
           stop();
           const matches = answers.filter(a=>a[1]===move.lan).map(a=>a[0]);

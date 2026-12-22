@@ -82,8 +82,11 @@ let positions, buttons, ply, game, result, flipped = false;
 
 const analyze = byId("analyze");
 const depthPicker = byId("depth");
+const modePicker = byId("engineMode");
 const evaluation = byId("evaluation");
+const hint = byId("engineHint");
 let engine, timeout;
+let full = false;
 
 function stopAnalysis(message = "") {
   clearTimeout(timeout);
@@ -93,41 +96,64 @@ function stopAnalysis(message = "") {
   analyze.textContent = "Analyze position";
 }
 
+function chooseEngine(useFull) {
+  stopAnalysis();
+  full = useFull;
+  modePicker.value = full ? "full" : "lite";
+  hint.textContent = full
+    ? "Analyzing with Full may download about 99 MB."
+    : "Stockfish 19 Lite loads only when you analyze.";
+}
+
 // Score only an exact line at the requested depth matching the final UCI move.
 // Replay the sample history so the engine can account for repeated positions.
 analyze.onclick = () => {
   if (engine) return stopAnalysis("Analysis stopped.");
   const depth = Number(depthPicker.value);
   if (ply === positions.length - 1 || ![8, 12, 16, 18].includes(depth)) return;
+  // A browser restoring a previous selection must never trigger a large download.
+  if (modePicker.value !== (full ? "full" : "lite")) return chooseEngine(false);
+  const version = full ? "Full" : "Lite";
+  const expected = full ? "id name Stockfish 19 WASM" : "id name Stockfish 19 Lite WASM";
   const chess = new Chess();
   const moves = positions.slice(1, ply + 1).map(p => chess.move(p.move.san).lan);
-  const unavailable = () => stopAnalysis("Stockfish unavailable. You can still replay the game.");
+  const unavailable = () => stopAnalysis("Stockfish 19 " + version + " unavailable. You can still replay the game.");
   try {
-    engine = new Worker(new URL("../assets/stockfish.js", import.meta.url));
+    // Each upstream single-thread worker loads its matching .wasm file beside it.
+    engine = new Worker(new URL("../assets/sf19/stockfish-19-" + (full ? "" : "lite-") + "single.js", import.meta.url));
     const worker = engine;
-    let score;
+    let score, identified = false, configured = false, searching = false;
     analyze.textContent = "Stop analysis";
-    evaluation.textContent = "Loading Stockfish…";
-    timeout = setTimeout(() => stopAnalysis("Analysis timed out. Try a lower depth or retry."), 30000);
+    evaluation.textContent = "Loading Stockfish 19 " + version + "…";
+    timeout = setTimeout(() => stopAnalysis("Stockfish 19 " + version + " timed out while loading."), full ? 180000 : 60000);
     worker.onerror = worker.onmessageerror = () => { if (worker === engine) unavailable(); };
     worker.onmessage = ({data}) => {
       if (worker !== engine) return;
       const line = String(data).trim();
-      if (line === "uciok") {
+      if (line.startsWith("id name ")) {
+        if (line !== expected) return unavailable();
+        identified = true;
+      } else if (line === "uciok") {
+        if (!identified || configured) return unavailable();
+        configured = true;
         worker.postMessage("setoption name Skill Level value 20");
         worker.postMessage("setoption name MultiPV value 1");
         worker.postMessage("isready");
       } else if (line === "readyok") {
-        evaluation.textContent = "Analyzing at depth " + depth + "…";
+        if (!configured || searching) return unavailable();
+        searching = true;
+        clearTimeout(timeout);
+        timeout = setTimeout(() => stopAnalysis("Analysis timed out. Try a lower depth or retry."), 60000);
+        evaluation.textContent = "Analyzing with " + version + " at depth " + depth + "…";
         worker.postMessage("ucinewgame");
         worker.postMessage("position startpos" + (moves.length ? " moves " + moves.join(" ") : ""));
         worker.postMessage("go depth " + depth);
-      } else if (line.startsWith("info ") && Number(line.match(/\bdepth (\d+)/)?.[1]) === depth) {
+      } else if (searching && line.startsWith("info ") && Number(line.match(/\bdepth (\d+)/)?.[1]) === depth) {
         const value = line.match(/\bscore (cp|mate) (-?\d+)\b/);
         if (value && !/\b(upperbound|lowerbound)\b/.test(line)) {
           score = { kind: value[1], value: Number(value[2]), move: line.match(/\bpv (\S+)/)?.[1] };
         }
-      } else if (line.startsWith("bestmove ")) {
+      } else if (searching && line.startsWith("bestmove ")) {
         const lan = line.split(/\s+/)[1];
         const move = chess.moves({verbose: true}).find(m => m.lan === lan);
         if (!move || !score || score.move !== lan) return stopAnalysis("No reliable score at this depth.");
@@ -135,14 +161,17 @@ analyze.onclick = () => {
         const leader = white > 0 ? "White" : "Black";
         const estimate = score.kind === "mate" ? leader + " mates in " + Math.abs(white)
           : white === 0 ? "Even" : leader + " +" + (Math.abs(white) / 100).toFixed(2) + " pawns";
-        stopAnalysis(label(move, ply + 1) + " · " + estimate + " · Depth " + depth);
+        stopAnalysis(label(move, ply + 1) + " · " + estimate + " · " + version + " · Depth " + depth);
       }
     };
     worker.postMessage("uci");
   } catch { unavailable(); }
 };
+chooseEngine(false);
+modePicker.addEventListener("change", () => chooseEngine(modePicker.value === "full"));
 depthPicker.addEventListener("change", () => stopAnalysis());
-window.addEventListener("pagehide", () => stopAnalysis());
+window.addEventListener("pagehide", () => chooseEngine(false));
+window.addEventListener("pageshow", event => { if (event.persisted) chooseEngine(false); });
 
 function frame(chess, move) {
   return { squares: chess.board().flat(), turn: chess.turn(), check: chess.isCheck(), move };
@@ -178,7 +207,7 @@ function drawBoard(position) {
 function show(target) {
   const end = positions.length - 1;
   ply = Math.max(0, Math.min(end, target));
-  analyze.disabled = depthPicker.disabled = ply === end;
+  analyze.disabled = depthPicker.disabled = modePicker.disabled = ply === end;
   stopAnalysis(ply === end ? "Game over. Step back to analyze a position." : "");
   const position = positions[ply];
   drawBoard(position);
@@ -245,7 +274,8 @@ byId("flip").onclick = () => {
   drawBoard(positions[ply]);
 };
 document.addEventListener("keydown", event => {
-  if (event.target === picker || event.target === depthPicker || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (event.target === picker || event.target === depthPicker || event.target === modePicker ||
+      event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   event.preventDefault();
   const moveFocused = list.contains(document.activeElement);

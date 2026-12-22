@@ -109,10 +109,12 @@
         </section>
         <section id="engine">
           <h2>How game review works</h2>
-          <p>Signed-in players can analyze games with <strong>stockfish.js 10.0.2</strong>. This older build identifies itself as Stockfish 2019-08-15 Multi-Variant. It runs in a background worker in your browser.</p>
+          <p>Game Review and the public demo use <strong>Stockfish 19</strong> through Stockfish.js 19.0.2. The engine runs in a single WebAssembly worker on your device. The Academy serves the files directly.</p>
+          <p><strong>Lite</strong> starts on demand and downloads about 1.9 MB. Choose <strong>Full</strong> for a larger, stronger neural network. It downloads about 99 MB on first use and needs more memory. Both versions offer the same depth settings.</p>
           <p>Review starts at <strong>depth 8</strong>. One unit of depth, or ply, represents one move by one side. You can choose depths 12, 16 or 18 and compare up to 10 candidate lines. Deep analysis uses at least depth 16. The engine uses skill level 20.</p>
+          <p>The Practice Arena, puzzles and Analysis Board use Stockfish 19 Lite. Fair-play checks still use the separate Stockfish.js 10.0.2 engine while we assess how newer evaluations affect review flags. Moderators review flags before taking any action.</p>
           <p>A deeper search can change the evaluation. Use the suggested lines to explore alternatives after a game. In the <a href="../demo/">public demo</a>, follow written notes for three finished samples or choose <strong>Analyze position</strong> to get one suggested move from the same engine.</p>
-          <p class="note">Stockfish is available under the GNU GPL v3. See <a href="../LICENSES.md">component licenses and source links</a>.</p>
+          <p class="note">Stockfish is available under the GNU GPL v3. See the <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2">matching source</a>, <a href="../assets/Copying.txt">license</a> and <a href="../LICENSES.md">component credits and build details</a>.</p>
         </section>
         <section id="players">
           <h2>Players and safety</h2>

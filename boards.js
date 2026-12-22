@@ -43,6 +43,7 @@ let active = "",
   selection = "",
   revision = 0,
   engine,
+  engineTimer,
   table,
   editor = expand(start),
   ink = "K",
@@ -157,14 +158,18 @@ function setTool(tool, fen) {
     message(e.message);
   }
 }
+function stopBoardEngine() {
+  clearTimeout(engineTimer);
+  engine?.terminate();
+  engine = null;
+}
 function visit(id) {
   if(id==="scanner"||id==="chessClock")loadTool(id);
   if (["analysisBoard", "explorer", "endings"].includes(active))
     sessions.set(active, snapshot());
   active = id;
   revision++;
-  engine?.terminate();
-  engine = null;
+  stopBoardEngine();
   if (
     !["analysisBoard", "explorer", "editor", "retryGames", "endings"].includes(
       id,
@@ -368,8 +373,7 @@ function compareLines(c, answer) {
 function render() {
   const rev = ++revision;
   work.hidden = false;
-  engine?.terminate();
-  engine = null;
+  stopBoardEngine();
   const edit = active === "editor",
     train = active === "retryGames",
     fen = edit ? edited() : game.fen();
@@ -490,7 +494,7 @@ function render() {
 function analyze(rev) {
   const heading=add(info,"div","");
   heading.className="engineHeading123";
-  add(heading,"h3","Stockfish");
+  add(heading,"h3","Stockfish 19 Lite");
   const label=add(heading,"label","Lines ");
   const pref=el("pv84"),lines=pref.cloneNode(true);
   lines.id="analysisLines123";
@@ -511,12 +515,17 @@ function analyze(rev) {
   const panel=add(info,"div","");
   panel.className="engineOptions123";
   const status=add(info,"small","Depth 11 · Scores favor White when positive.");
-  out.textContent="Evaluating…";
-  const w=(engine=new Worker("./assets/stockfish.js"));
+  out.textContent="Loading Stockfish 19 Lite…";
+  let w, identified=false, configured=false, searching=false;
   const candidates=[];
-  function failure(){
-    if(rev===revision)out.textContent="Analysis unavailable. Retry after reloading.";
-    w.terminate();
+  function failure(timedOut=false){
+    if(w && engine!==w)return;
+    stopBoardEngine();
+    if(rev!==revision||window.inMatch)return;
+    out.textContent=timedOut?"Stockfish timed out. ":"Stockfish 19 Lite unavailable. ";
+    button(out,"Retry analysis",()=>{
+      if(rev===revision&&active==="analysisBoard"&&!window.inMatch)render();
+    });
   }
   function show(){
     if(rev!==revision||window.inMatch)return;
@@ -549,13 +558,43 @@ function analyze(rev) {
       (count<Number(lines.value)?" available":"")+
       " · Positive scores favor White. Select a line to play its first move.";
   }
-  w.onerror=failure;
+  try {
+    w=engine=new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+  } catch { return failure(); }
+  engineTimer=setTimeout(()=>failure(true),60000);
+  w.onerror=w.onmessageerror=()=>failure();
   w.onmessage=e=>{
-    if(rev!==revision||window.inMatch)return;
-    const s=String(e.data);
+    if(engine!==w)return;
+    if(rev!==revision||window.inMatch||active!=="analysisBoard")return stopBoardEngine();
+    const s=String(e.data).trim();
+    if(s.startsWith("id name ")){
+      if(s!=="id name Stockfish 19 Lite WASM")return failure();
+      identified=true;
+      return;
+    }
+    if(s==="uciok"){
+      if(!identified||configured)return failure();
+      configured=true;
+      w.postMessage("setoption name Skill Level value 20");
+      w.postMessage("setoption name MultiPV value "+count);
+      w.postMessage("isready");
+      return;
+    }
+    if(s==="readyok"){
+      if(!configured||searching)return failure();
+      searching=true;
+      clearTimeout(engineTimer);
+      engineTimer=setTimeout(()=>failure(true),60000);
+      out.textContent="Evaluating…";
+      w.postMessage("position fen "+fen);
+      w.postMessage("go depth 11");
+      return;
+    }
+    if(!searching)return;
     if(s.startsWith("bestmove ")){
-      w.terminate();
+      if(candidates[0]?.moves[0]!==s.split(/\s+/)[1])return failure();
       show();
+      stopBoardEngine();
       return;
     }
     if(!s.startsWith("info ")||/lowerbound|upperbound/.test(s))return;
@@ -566,15 +605,15 @@ function analyze(rev) {
     const score=Number(m[2])*(game.turn()==="w"?1:-1);
     const display=m[1]==="mate"?(score>0?"White":"Black")+" mates in "+Math.abs(score):
       (score>0?"+":"")+(score/100).toFixed(2);
-    candidates[rank-1]={score:display,moves:m[3].trim().split(/\s+/).slice(0,6)};
+    const depth=Number(s.match(/\bdepth (\d+)/)?.[1]||0);
+    const moves=m[3].trim().split(/\s+/).slice(0,6);
+    if(depth===11)candidates[rank-1]={score:display,moves};
     if(rank===1){
-      const depth=Number(s.match(/depth (\d+)/)?.[1]||0);
-      const first=legal.find(move=>move.lan===candidates[0].moves[0]);
+      const first=legal.find(move=>move.lan===moves[0]);
       out.textContent="Depth "+depth+" / 11 · "+display+(first?" · "+first.san:"");
     }
   };
-  for(const cmd of ["uci","setoption name Skill Level value 20",
-    "setoption name MultiPV value "+count,"position fen "+fen,"go depth 11"])w.postMessage(cmd);
+  try { w.postMessage("uci"); } catch { failure(); }
 }
 let catalog;
 async function explore(rev) {
@@ -858,7 +897,7 @@ initTraining();
 window.addEventListener("visit", (e) => visit(e.detail));
 window.addEventListener("liveStart", () => {
   revision++;
-  engine?.terminate();
+  stopBoardEngine();
   table?.terminate();
   table = null;
 });
