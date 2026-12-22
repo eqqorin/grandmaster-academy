@@ -12,6 +12,7 @@
   const device=()=>read(storage,deviceKey);
   let saved=read(sessionStorage,tabKey);
   let id=sessionStorage.getItem(marker);
+  const installed=navigator.standalone===true || window.matchMedia?.("(display-mode: standalone)")?.matches===true;
   const shared=device();
   if(id&&shared?.id!==id){
     saved=null;
@@ -19,7 +20,7 @@
     sessionStorage.removeItem(marker);
     id=null;
   }
-  if((!saved||id)&&shared?.id&&valid(shared.user?.id)&&shared.access_token&&shared.refresh_token){
+  if((!saved?.access_token||!saved.refresh_token||id)&&shared?.id&&valid(shared.user?.id)&&shared.access_token&&shared.refresh_token){
     id=shared.id;
     saved=shared;
     sessionStorage.setItem(marker,id);
@@ -50,6 +51,7 @@
     }
   }
   window.academySession108={
+    installed,
     write,latest:()=>id&&device()?.id===id?device():null,
     exclusive:task=>id&&navigator.locks?navigator.locks.request(deviceKey,task):task()
   };
@@ -62,6 +64,20 @@
       location.replace(new URL("../",location.href).pathname+"?account=1");
     }
   });
+  // A suspended Home Screen window may resume the guest screen after an
+  // OAuth return has finished in another window of this app.
+  function resume(){
+    const pending=device();
+    if(!installed||document.hidden||id||saved||!pending?.id||!valid(pending.user?.id)||!pending.access_token||!pending.refresh_token)return;
+    const current=new URL(location.href);
+    if(current.searchParams.has("code")||current.searchParams.has("error")||current.hash)return;
+    location.replace(current.pathname+(current.searchParams.has("go")?current.search:""));
+  }
+  if(installed&&!saved){
+    window.addEventListener("pageshow",resume);
+    window.addEventListener("focus",resume);
+    document.addEventListener("visibilitychange",resume);
+  }
   const profile = saved?.access_token && valid(saved?.user?.id) ? saved.user.id : "guest";
   const prefix = id => "gm-profile-v81:" + id + ":";
   const perPlayer=/^(gm-(drills66|coach80|practice78|vision78|three-v1|v68|library65|level79):|gm-rush-v1$|gma-daily-mate-v1$)/;

@@ -308,6 +308,23 @@ export async function access() {
   if(session.expires_at&&session.expires_at<Date.now()/1000+90)await renewOnce();
   return session?.access_token;
 }
+const homeApp=window.academySession108?.installed;
+function sessionNotice(){
+  const note=el("device109"), keep=el("keep109");
+  if(!homeApp||!note||!session)return;
+  const saved=window.academySession108.latest()?.user?.id===session.user.id;
+  note.hidden=false;
+  keep.hidden=saved;
+  el("deviceText109").textContent=saved?"Signed in on this Home Screen app.":"This sign-in is only saved for this window.";
+}
+if(homeApp&&el("keep109")){
+  el("keep109").onclick=()=>{
+    if(!session)return;
+    cacheSession(session,true);
+    sessionNotice();
+    if(!el("keep109").hidden)el("deviceText109").textContent="This app could not save your sign-in. Check available storage and allow website data.";
+  };
+}
 async function connected(value,persist=el("stay108")?.checked) {
   session = value;
   if(persist!==null)cacheSession(value,persist);
@@ -320,6 +337,7 @@ async function connected(value,persist=el("stay108")?.checked) {
   el("credentials").hidden = true;
   el("sync").hidden = false;
   await verifyProfile(api,clear);
+  sessionNotice();
   if (session?.user?.id !== value.user.id) return;
   try { await refresh(); }
   catch(error) {
@@ -707,6 +725,26 @@ if (
   }
   const callback = location.origin + location.pathname;
   const key = "academy.oauth." + location.pathname;
+  // A Home Screen OAuth return can get a new sessionStorage namespace.
+  // Only use the short-lived verifier inside the same app storage container.
+  const handoffKey="gm-oauth-pending109";
+  function pendingOAuth(){
+    try{
+      const data=JSON.parse(localStorage.getItem(handoffKey)||"null");
+      if(data?.until>Date.now() && data.path===location.pathname)return data;
+      localStorage.removeItem(handoffKey);
+    }catch{}
+    return null;
+  }
+  if(homeApp){
+    pendingOAuth();
+    const support=el("emailAccess109");
+    if(support){
+      support.querySelector("summary").textContent="Sign in with an email code";
+      support.querySelector("p").textContent="Use your existing Academy email above. Enter the code here in the Home Screen app.";
+      el("sendCode").textContent="Send sign-in code";
+    }
+  }
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   // A verification link opened in the current tab can be a fragment-only
@@ -764,9 +802,11 @@ if (
     if (code) {
       // The verifier stays in this tab and is consumed only once.
       (async () => {
-        const saved = JSON.parse(sessionStorage.getItem(key) || "null");
+        const tab=JSON.parse(sessionStorage.getItem(key)||"null");
+        const saved=tab||pendingOAuth();
         sessionStorage.removeItem(key);
-        if (!saved || Date.now() > saved.until) throw Error();
+        if (!saved?.verifier || !(saved.until>Date.now())) throw Error();
+        if(pendingOAuth()?.verifier===saved.verifier)localStorage.removeItem(handoffKey);
         await connected(
           await api("/auth/v1/token?grant_type=pkce", {
             auth_code: code,
@@ -774,7 +814,7 @@ if (
           }),saved.persist===true
         );
       })().catch(() =>
-        info("Could not complete sign-in. Try again in the same tab."),
+        info(homeApp?"Google could not return to this app. Try the email code option here.":"Could not complete sign-in. Try again in the same tab."),
       );
     } else if (fragment.has("error") || query.has("error")) {
       info("The link expired or sign-in was cancelled. Please try again.");
@@ -800,10 +840,15 @@ if (
           "SHA-256",
           new TextEncoder().encode(verifier),
         );
-        sessionStorage.setItem(
-          key,
-          JSON.stringify({ verifier, persist:el("stay108")?.checked, until: Date.now() + 600000 }),
-        );
+        const persist=el("stay108")?.checked===true;
+        const pending=JSON.stringify({verifier,persist,path:location.pathname,until:Date.now()+600000});
+        sessionStorage.setItem(key,pending);
+        if(homeApp){
+          try{
+            if(persist)localStorage.setItem(handoffKey,pending);
+            else localStorage.removeItem(handoffKey);
+          }catch{}
+        }
         const params = new URLSearchParams({
           provider,
           redirect_to: callback,

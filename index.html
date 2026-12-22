@@ -11,7 +11,7 @@
   />
   <link rel="modulepreload" href="assets/chess.mjs" />
   <link rel="modulepreload" href="library-data.js?v=76" />
-  <script defer src="profile-storage.js?v=108"></script><meta name="referrer" content="no-referrer" /><meta
+  <script defer src="profile-storage.js?v=109"></script><meta name="referrer" content="no-referrer" /><meta
     name="apple-mobile-web-app-capable"
     content="yes"
   /><meta name="theme-color" content="#101114" /><meta
@@ -2152,7 +2152,7 @@
               <button type="button" id="registerPlayer"><span data-t="register">Create account</span></button>
             </form>
             <button type="button" id="switchAuth" hidden></button>
-            <details><summary><span data-t="forgot">Forgot password?</span></summary>
+            <details id="emailAccess109"><summary><span data-t="forgot">Forgot password?</span></summary>
               <p><span data-t="recovery">Enter your email above and request a code. After verifying it, select Change password.</span></p>
               <button id="sendCode"><span data-t="send">Send recovery code</span></button>
               <label><span data-t="code">Code</span> <input id="code" autocomplete="one-time-code" inputmode="numeric"></label>
@@ -2161,6 +2161,7 @@
             
           </div>
           <div id="sync" hidden>
+            <div id="device109" hidden><p id="deviceText109" role="status"></p><button type="button" id="keep109">Stay signed in on this app</button></div>
             <details class="panel" id="custom82">
               <summary>Customize profile</summary>
               <p role="status" id="notice82"></p>

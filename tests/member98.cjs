@@ -10,6 +10,9 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const context=await browser.newContext({
     viewport:{width,height:mobile?844:900},locale:"en-US",reducedMotion:"reduce",serviceWorkers:"block"
   });
+  if(mobile&&setupOnly==="google")await context.addInitScript(()=>{
+    Object.defineProperty(navigator,"standalone",{value:true,configurable:true});
+  });
   const user={id:"11111111-2222-4333-8444-555555555555",email:"fixture@example.invalid"};
   const handle="TestKnight", profile={name:handle,mine:true,font:"classic",bio:"",badge:"",clean:0,revision:1};
   const session={access_token:"local-test-member",refresh_token:"local-test-refresh",user,
@@ -403,7 +406,12 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       phase="Google signup and callback";
       await go("?join=1");
       await el("#google").click();
-      await page.getByRole("link",{name:"Return to Academy"}).click();
+      if(mobile){
+        // Return to the same installed origin with no surviving tab state.
+        await page.goto(baseURL+"?account=1");
+        await page.evaluate(()=>sessionStorage.clear());
+        await go("?code=fixture-code");
+      }else await page.getByRole("link",{name:"Return to Academy"}).click();
     }else{
       if(setupOnly==="email"){
         phase="register and return from email verification";
@@ -493,6 +501,18 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         assert.equal(await tab.evaluate(()=>window.academyLocalProfile),user.id);
         assert.equal(calls.filter(k=>k==="token").length,1);
         await tab.close();
+        if(mobile){
+          assert.equal(await page.evaluate(()=>localStorage.getItem("gm-oauth-pending109")),null);
+          assert.match(await el("#deviceText109").textContent(),/Signed in on this Home Screen app/);
+          await page.close();
+          const cold=await context.newPage();
+          await cold.goto(baseURL,{waitUntil:"domcontentloaded"});
+          await cold.locator("body.member94:not(.locked81) #home").waitFor({state:"visible",timeout:20000});
+          assert.equal(await cold.evaluate(()=>window.academyLocalProfile),user.id);
+          assert.equal(calls.filter(k=>k==="token").length,1);
+          await cold.close();
+          console.log("Home Screen cold launch passed after all windows closed");
+        }
       }
       console.log("BETA PROFILE PASS",width,setupOnly);
       return;
