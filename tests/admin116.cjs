@@ -109,6 +109,7 @@ module.exports=function admin116(){
     await action("Compare moves").click();
     await fairPanel.getByText("1 game scanned.",{exact:true}).waitFor({timeout:30000});
     assert.ok(scan);
+    assert.ok(await action("Recheck on this device").isVisible());
     await action("Mark reviewed").click();
     await fairPanel.getByText("Marked reviewed. No penalty applied.",{exact:true}).waitFor();
     await fairPanel.getByLabel("Filter rated games").selectOption("pending");

@@ -41,6 +41,7 @@ module.exports=async function locked(browser,baseURL,width,offline){
       await go("");
       await see("#landing86 #explore90");
       await page.waitForFunction(()=>document.querySelectorAll("#filmBoard90 [data-at]").length===64);
+      assert.equal(await page.locator(".required86 [data-t=prompt]").innerText(),"Sign in to play and train.");
       await noGame();
     };
     const lockedLink=async(path,expected=path)=>{
