@@ -110,7 +110,11 @@ test("Lab advances immediately and preserves the prior solution across mode chan
     if(!dom.has(id))dom.set(id,{
       id,value:"",textContent:"",hidden:false,dataset:{},children:[],style:{},parentElement:{},
       add(){},addEventListener(){},setAttribute(){},querySelector(){return null},
-      classList:{contains(){return true},add(){},remove(){}},
+      toggleAttribute(key,force){
+        if(force)this[key]="";else delete this[key];
+        return !!force;
+      },
+      classList:{contains(){return true},add(){},remove(){},toggle(key,force){return !!force}},
       before(){},after(){},querySelectorAll(){return []},
       replaceChildren(){this.children=[]},append(...children){this.children.push(...children)}
     });
@@ -217,6 +221,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
     elem("amode").value="free";
     elem("aside").value="w";
     await import("../arena.js");
+    assert.equal(elem("aboard").children.length,64,"Practice board should be ready before Starter");
     const solutions=["e1e8","g5g7","d5f6","e4d5","e8e1","a1e1"];
     for(let round=0;round<2;round++){
       page("tactics");
