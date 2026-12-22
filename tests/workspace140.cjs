@@ -1,5 +1,5 @@
 // Browser regression suite. Synthetic membership and cloud only; never contact production.
-const { chromium }=require('playwright'),assert=require('node:assert/strict');
+const { chromium,webkit }=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.wasm':'application/wasm','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
 async function check(browser,w){
@@ -13,6 +13,7 @@ async function check(browser,w){
     localStorage.setItem('gm84:'+user.id+':intro','false');
   },user);
   let active=false;const db=new Map();
+  await page.routeWebSocket(/.*/, ws=>ws.close());
   await page.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname;
     if(url.host==='academy.test'){
@@ -32,6 +33,12 @@ async function check(browser,w){
         json={id,revision:args.revision+1,doc:args.doc,title:args.doc.title,role:'owner',owner:'Tester',members:[],status:'private'};
         db.set(id,json);
       }
+      if(action==='share'){
+        const original=db.get(args.id);
+        const members=args.role==='remove'?[]:[{name:args.name,role:args.role}];
+        json={...original,revision:args.revision+1,members};
+        db.set(args.id,json);
+      }
       if(action==='list')json=[...db.values()];
       if(action==='get')json=db.get(args.id);
     }
@@ -42,11 +49,6 @@ async function check(browser,w){
   const fit=async name=>{
     const r=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
     console.log(name,r);
-    if(process.env.QA_IMAGES && (w===390||w===1440) && ['Study','Editor','Coach'].includes(name)){
-      const buf=await page.screenshot({type:'jpeg',quality:52});
-      const chunks=buf.toString('base64').match(/.{1,5000}/g);
-      for(const chunk of chunks)console.log('SCREEN'+w+name+' '+chunk)
-    }
     assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
   };
   try{
@@ -77,6 +79,15 @@ async function check(browser,w){
     await click(modal,'Save to Study');
     await edit.getByText(/Synced/).first().waitFor();
     assert.equal(db.get('1').doc.chapters.length,2);
+    await edit.locator('.share140 summary').click();
+    await edit.getByLabel('Academy username').fill('StudyPartner');
+    await edit.getByLabel('Permission',{exact:true}).selectOption('editor');
+    await click(edit,'Invite');
+    await edit.getByText('StudyPartner · editor').waitFor();
+    assert.equal(db.get('1').members[0].role,'editor');
+    await click(edit,'Remove');
+    await edit.getByText('StudyPartner · editor').waitFor({state:'detached'});
+    assert.equal(db.get('1').members.length,0);
     await click(edit,'‹ Study');
     await click(hub,'Open');
     await edit.getByLabel('Chapter',{exact:true}).waitFor();
@@ -121,4 +132,6 @@ async function check(browser,w){
     console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));throw e;
   }finally{await context.close()}
 }
-(async()=>{const browser=await chromium.launch({headless:true,channel:'chrome'});try{for(const w of [390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{const safari=process.env.ENGINE==='webkit';
+const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
+try{for(const w of safari?[430]:[390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
