@@ -82,6 +82,10 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           '<!doctype html><a href="'+baseURL+'?code=fixture-code">Return to Academy</a>'});
       }
       if(endpoint==="token"){
+        if(body.refresh_token){
+          assert.equal(body.refresh_token,session.refresh_token);
+          return send(session);
+        }
         if(setupOnly==="google"){
           assert.equal(url.searchParams.get("grant_type"),"pkce");
           assert.equal(body.auth_code,"fixture-code");
@@ -488,6 +492,14 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(await el("#recent78 .history80").count(),2);
     assert.doesNotMatch(await el("#recent78").innerText(),/AbortedGame|PracticeOpponent/);
     await fits("Member dashboard");
+    await visible("#youtubeHome108 .ytFeed108 button[data-state=ready]");
+    assert.equal(await el("#lab .ytFeed108 button").count(),1);
+    assert.ok(await page.evaluate(()=>{
+      const rect=id=>document.querySelector(id).getBoundingClientRect();
+      const play=rect("#dashboard62 .play78"),recent=rect("#archive78");
+      return recent.top>=play.bottom-1 && recent.top<rect("#focus79").top && recent.left<play.right;
+    }),"Recent matches should sit below Play Online");
+    assert.equal(await el("#archive78 h2").innerText(),"Recent Matches");
 
     phase="match history and filters";
     await el("#findGames84").click();
@@ -527,6 +539,18 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     phase="YouTube competition and owner library";
     await go("?go=youtube");
     await visible("#yt106[open] .yt-row");
+    phase="YouTube reload with expired access and fresh tab storage";
+    await page.evaluate(()=>{
+      const key="gm-device-session108",auth=JSON.parse(localStorage.getItem(key));
+      auth.expires_at=1;
+      localStorage.setItem(key,JSON.stringify(auth));
+      sessionStorage.clear();
+    });
+    await page.reload({waitUntil:"domcontentloaded"});
+    await visible("#yt106[open] .yt-row");
+    assert.equal(new URL(page.url()).search,"?go=youtube");
+    assert.equal(await page.evaluate(()=>window.academyLocalProfile),user.id);
+    await sync();
     const ytButton=name=>el("#yt106").getByRole("button",{name});
     assert.equal(await ytButton(/Pick a puzzle/).count(),0);
     await ytButton(/Start · 30s/).click();
@@ -570,6 +594,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await ytButton("Publish puzzle 1").click();
     await visible("#yt106 .yt-row");
     await ytButton("Close YouTube puzzles").click();
+    await visible("#youtubeHome108 .ytFeed108 button[data-state=preview]");
+    assert.match(await el("#youtubeHome108").innerText(),/Published/);
     await mounted("home");
     await sync();
     phase="member coach memory and weekly report";
@@ -738,6 +764,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await el("#logout").click();
     await visible("#passwordLogin");
     assert.equal(logouts,1);
+    assert.equal(await page.evaluate(()=>localStorage.getItem("gm-device-session108")),null);
     assert.equal(await page.evaluate(()=>sessionStorage.getItem("gm-auth-tab-v1")),null);
     await go("?go=journal84");
     await el("#journalStatus84").filter({hasText:/Sign in/i}).waitFor({state:"visible"});

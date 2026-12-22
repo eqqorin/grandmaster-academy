@@ -11,7 +11,7 @@
   />
   <link rel="modulepreload" href="assets/chess.mjs" />
   <link rel="modulepreload" href="library-data.js?v=76" />
-  <script defer src="profile-storage.js?v=81"></script><meta name="referrer" content="no-referrer" /><meta
+  <script defer src="profile-storage.js?v=108"></script><meta name="referrer" content="no-referrer" /><meta
     name="apple-mobile-web-app-capable"
     content="yes"
   /><meta name="theme-color" content="#101114" /><meta
@@ -612,7 +612,7 @@
   <script type="module" src="account.js?v=99"></script>
   <script type="module" src="beta-status100.js?v=102"></script>
   <script type="module" src="beta-account100.js?v=105"></script>
-  <link rel="stylesheet" href="youtube106.css?v=107" />
+  <link rel="stylesheet" href="youtube106.css?v=108" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1073,7 +1073,7 @@
         </div>
         <div class="lists79">
           <article class="panel">
-            <div class="head79"><h3>Recent games</h3><button id="history79" hidden aria-expanded="false" aria-controls="gamesList">Show all</button></div>
+            <div class="head79"><h3>Recent Matches</h3><button id="history79" hidden aria-expanded="false" aria-controls="gamesList">Show all</button></div>
             <div id="gamesList"></div>
           </article>
           <article class="panel">
@@ -1185,21 +1185,16 @@
               <button id="bots78"><span data-art="bot"></span>Bots</button>
             </div>
           </div>
-          <article id="focus79">
-            <div class="focusHead79">
-              <h2 id="focusTitle79">Find the move</h2>
-              <select id="range79" aria-label="Training difficulty">
-                <option value="auto">Adaptive</option><option value="500">Starter · 500</option>
-                <option value="900">Developing · 900</option><option value="1300">Club · 1300</option>
-                <option value="1700">Advanced · 1700</option><option value="2100">Expert · 2100</option>
-                <option value="2500">Master · 2500</option>
-              </select>
-            </div>
-            <button id="solve78" disabled>
-              <span class="wood78" id="puzzle78" aria-hidden="true"></span>
-              <span class="caption78"><b id="puzzleTitle78">Loading position…</b><span class="face78">Solve</span></span>
-            </button>
-            <button id="return79" data-go="retryGames" hidden></button>
+              <article class="block78" id="archive78">
+              <div class="heading78"><h2>Recent Matches</h2><button id="import78" type="button">Imports</button></div>
+              <div id="recent78"></div>
+              <small id="historyNote78" role="status"></small>
+              <button class="history84" id="findGames84">Search game history</button>
+            </article>
+          <article class="block78" id="youtubeHome108">
+            <div class="heading78"><h2>YouTube Challenges</h2><button type="button" data-youtube106>Standings</button></div>
+            <small>30 seconds per puzzle · One try each</small>
+            <div class="ytFeed108" aria-live="polite"></div>
           </article>
           <button class="card78" id="lesson78">
             <span aria-hidden="true" class="medal94 book94"></span><span class="wood78" id="lessonBoard78" aria-hidden="true"></span>
@@ -1225,12 +1220,22 @@
                 </div>
               </div>
             </article>
-            <article class="block78" id="archive78">
-              <div class="heading78"><h2>Game history</h2><button id="import78" type="button">Practice &amp; imports</button></div>
-              <div id="recent78"></div>
-              <small id="historyNote78" role="status"></small>
-              <button class="history84" id="findGames84">Search game history</button>
-            </article>
+                  <article id="focus79">
+            <div class="focusHead79">
+              <h2 id="focusTitle79">Find the move</h2>
+              <select id="range79" aria-label="Training difficulty">
+                <option value="auto">Adaptive</option><option value="500">Starter · 500</option>
+                <option value="900">Developing · 900</option><option value="1300">Club · 1300</option>
+                <option value="1700">Advanced · 1700</option><option value="2100">Expert · 2100</option>
+                <option value="2500">Master · 2500</option>
+              </select>
+            </div>
+            <button id="solve78" disabled>
+              <span class="wood78" id="puzzle78" aria-hidden="true"></span>
+              <span class="caption78"><b id="puzzleTitle78">Loading position…</b><span class="face78">Solve</span></span>
+            </button>
+            <button id="return79" data-go="retryGames" hidden></button>
+          </article>
             <article id="today67" class="block78">
               <div class="pitch67">
                 <small id="kicker67">DAILY TRAINING</small>
@@ -1927,6 +1932,7 @@
       </div>
     </section>
     <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
+      <div id="youtubeLab108"><button type="button" data-youtube106>YouTube Challenges</button><div class="ytFeed108"></div></div>
       <div class="switch78 modes97" id="puzzleModes97" aria-label="Puzzle modes" role="group">
         <button data-go="double97">Double Take</button>
         <button data-go="rush">Puzzle Rush</button>
@@ -2131,6 +2137,7 @@
         <div id="retry81" hidden><button type="button" id="retryLogin81">Try again</button> <button type="button" id="leave81">Sign out</button></div>
         <div id="cloud" hidden>
           <div id="credentials">
+            <label id="remember108"><input id="stay108" type="checkbox" checked> Stay signed in on this device</label>
             <div class="controls"><button hidden id="google" type="button"><span data-t="google">Continue with Google</span></button></div>
 
             <form id="loginForm" class="controls">
@@ -2321,7 +2328,7 @@
 <script type="module" src="community.js?v=104"></script>
 <script type="module" src="daily.js?v=104"></script>
 <script type="module" src="hub.js?v=104"></script>
-<script type="module" src="dashboard.js?v=104"></script>
+<script type="module" src="dashboard.js?v=108"></script>
 <script type="module" src="mentor80.js?v=99"></script>
 <script type="module" src="personal84.js?v=104"></script>
 <script type="module" src="experience85.js?v=99"></script>
@@ -2331,7 +2338,7 @@
   <script type="module" src="coach99.js?v=99"></script>
   <script type="module" src="ghost99.js?v=99"></script>
   <script type="module" src="race99.js?v=99"></script>
-  <script type="module" src="youtube106.js?v=107"></script>
+  <script type="module" src="youtube106.js?v=108"></script>
   <script type="module" src="entry.js?v=99"></script>
   </template>
 </body>

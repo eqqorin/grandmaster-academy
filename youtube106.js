@@ -61,11 +61,12 @@ async function request(op="list",data={},focus=0){
     const next=await response.json();
     if(id!==version||!modal.open)return;
     state=next;
+    if(!next.previous)showFeed(next);
     const now=performance.now(), latency=(now-started)/2;
     for(const c of state.cards)if(c.state==="playing")c.until=now+c.remaining-latency;
     const card=state.cards.find(c=>c.slot===focus);
     if(card?.state==="playing")play(card);
-    else if(card)review(card);
+    else if(card&&card.state!=='ready')review(card);
     else list();
   }catch{
     if(id===version&&modal.open)failure(op==="post"?
@@ -82,31 +83,75 @@ function unlock(){
   loading=false;
   body.removeAttribute("aria-busy");
 }
-function open(){
+let feedVersion=0, lastFeed=0, returnURL="";
+const feeds=document.querySelectorAll(".ytFeed108");
+function showFeed(data){
+  ++feedVersion;
+  lastFeed=Date.now();
+  for(const feed of feeds){
+    feed.replaceChildren();
+    if(!data?.cards.length){
+      button(feed,!signedIn()?"Sign in to compete":!data?"Open challenges":data.owner?"Post today’s puzzles":"No puzzles posted today",()=>open());
+      continue;
+    }
+    for(const card of data.cards){
+      const b=button(feed,"",()=>open(card.slot,data.day,card.state));
+      add(b,"strong","Puzzle "+card.slot);
+      add(b,"span",data.owner?"Published · Preview":status(card));
+      b.dataset.state=card.state;
+    }
+  }
+}
+async function refreshFeed(force=false){
+  if(modal.open||window.inMatch||document.hidden||(!force&&Date.now()-lastFeed<30000))return;
+  if(!signedIn()){showFeed(null);return;}
+  const ticket=++feedVersion;
+  try{
+    const token=await access();
+    if(!token||ticket!==feedVersion)return;
+    const res=await fetch(project+"/rest/v1/rpc/youtube106",{
+      method:"POST",headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+      body:JSON.stringify({op:"list"}),signal:AbortSignal.timeout(10000),cache:"no-store"
+    });
+    if(!res.ok)throw Error();
+    const data=await res.json();
+    if(ticket===feedVersion)showFeed(data);
+  }catch{if(ticket===feedVersion)showFeed(null);}
+}
+function open(slot=0,day="",mode=""){
   if(window.inMatch||modal.open)return;
   if(!signedIn()){location.assign(link);return;}
+  returnURL=location.href===link?location.pathname:location.href;
+  history.replaceState(null,"",link);
   clear();
   modal.showModal();
   note("Loading today’s challenges…");
-  request();
+  if(mode==="ready"||mode==="playing")request("start",{slot,day},slot);
+  else request("list",{},slot);
 }
 modal.querySelector("header button").onclick=()=>modal.close();
 modal.addEventListener("close",()=>{
   pending?.abort();
   unlock();
   clear();
+  if(returnURL&&location.href===link)history.replaceState(null,"",returnURL);
+  refreshFeed(true);
 });
-document.querySelectorAll("[data-youtube106]").forEach(b=>b.onclick=open);
-if(new URLSearchParams(location.search).get("go")==="youtube"){
-  window.addEventListener("academyReady",()=>{
-    history.replaceState(null,"",location.pathname);
-    open();
-  },{once:true});
-}
-window.addEventListener("identityChanged",()=>modal.close());
+document.querySelectorAll("[data-youtube106]").forEach(b=>b.onclick=()=>open());
+const linked=new URLSearchParams(location.search).get("go")==="youtube";
+window.addEventListener("academyReady",()=>linked?open():refreshFeed(true),{once:true});
+window.addEventListener("visit",({detail})=>{
+  if(detail==="home"||detail==="lab")refreshFeed();
+});
+window.addEventListener("focus",()=>refreshFeed());
+window.addEventListener("online",()=>refreshFeed(true));
+setInterval(()=>{
+  if(["home","lab"].some(id=>!document.getElementById(id)?.classList.contains("hidden")))refreshFeed();
+},60000);
+window.addEventListener("identityChanged",()=>{modal.close();showFeed(null);});
 
 const status=c=>({ready:"Start · 30s",playing:"Resume",missed:"Missed",expired:"Time up",
-  closed:"Closed",solved:seconds(c.ms),preview:"Preview"})[c.state];
+  closed:"Closed",solved:seconds(c.ms),preview:"Published · Preview"})[c.state];
 function list(){
   clear();
   const {day,owner,previous,cards,leaders}=state;
@@ -117,11 +162,12 @@ function list(){
   if(!cards.length)note(previous?"No puzzles were posted.":"No puzzles yet. Check back when the next Short drops.");
   for(const c of cards){
     const row=add(body,"div","","yt-row");
-    add(row,"strong","Puzzle "+c.slot);
+    add(row,"strong","Puzzle "+c.slot+(owner?" · "+c.id:""));
     const live=c.state==="playing"||c.state==="ready";
     button(row,status(c),()=>live?request("start",{slot:c.slot},c.slot):review(c),live?"yt-gold":"");
   }
   if(owner&&!previous){
+    if(cards.length)note("Published on Home and in Puzzles. Your previews do not count toward scores.");
     const bar=action();
     if(cards.length<3)button(bar,"Pick a puzzle · "+cards.length+"/3",picker,"yt-gold");
     else add(bar,"small","All three puzzles published.");

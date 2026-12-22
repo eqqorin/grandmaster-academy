@@ -1,12 +1,67 @@
-/* Per-tab training profile selection. Launch progress is isolated from beta records. */
+/* Select the profile before the landing page or any training store opens. */
 (() => {
   const storage = window.localStorage;
   const proto = Storage.prototype;
   const get = proto.getItem, set = proto.setItem, remove = proto.removeItem;
   const keys = new Set(["gm-academy-v1","gm-tactics-v3","gm-daily-plan","gm-catalog-progress","gm-coach-v1","gm-appearance","gm-ui-mode","gm-study","gm-lines","gm-sync-owner","gm-recovery"]);
   const valid = id => typeof id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
-  let saved;
-  try { saved = JSON.parse(sessionStorage.getItem("gm-auth-tab-v1") || "null"); } catch {}
+  const tabKey="gm-auth-tab-v1", deviceKey="gm-device-session108", marker="gm-device-id108";
+  function read(store,key){
+    try{return JSON.parse(store.getItem(key)||"null");}catch{return null;}
+  }
+  const device=()=>read(storage,deviceKey);
+  let saved=read(sessionStorage,tabKey);
+  let id=sessionStorage.getItem(marker);
+  const shared=device();
+  if(id&&shared?.id!==id){
+    saved=null;
+    sessionStorage.removeItem(tabKey);
+    sessionStorage.removeItem(marker);
+    id=null;
+  }
+  if((!saved||id)&&shared?.id&&valid(shared.user?.id)&&shared.access_token&&shared.refresh_token){
+    id=shared.id;
+    saved=shared;
+    sessionStorage.setItem(marker,id);
+    sessionStorage.setItem(tabKey,JSON.stringify(saved));
+  }
+  // Keep OAuth provider credentials and the full profile out of device storage.
+  function write(value,persist){
+    if(!value){
+      sessionStorage.removeItem(tabKey);
+      sessionStorage.removeItem(marker);
+      if(id&&device()?.id===id)storage.removeItem(deviceKey);
+      id=null;
+      return;
+    }
+    if(persist===true)id=crypto.randomUUID();
+    const record={id,access_token:value.access_token,refresh_token:value.refresh_token,
+      expires_at:value.expires_at,user:{id:value.user.id}};
+    const data=JSON.stringify(record);
+    sessionStorage.setItem(tabKey,data);
+    if(!id)return;
+    if(persist!==true&&device()?.id!==id)return;
+    try{
+      storage.setItem(deviceKey,data);
+      sessionStorage.setItem(marker,id);
+    }catch{
+      id=null;
+      sessionStorage.removeItem(marker);
+    }
+  }
+  window.academySession108={
+    write,latest:()=>id&&device()?.id===id?device():null,
+    exclusive:task=>id&&navigator.locks?navigator.locks.request(deviceKey,task):task()
+  };
+  window.addEventListener("storage",event=>{
+    if(!id||(event.key!==deviceKey&&event.key!==null))return;
+    if(device()?.id!==id){
+      sessionStorage.removeItem(tabKey);
+      sessionStorage.removeItem(marker);
+      id=null;
+      location.replace(new URL("../",location.href).pathname+"?account=1");
+    }
+  });
   const profile = saved?.access_token && valid(saved?.user?.id) ? saved.user.id : "guest";
   const prefix = id => "gm-profile-v81:" + id + ":";
   const perPlayer=/^(gm-(drills66|coach80|practice78|vision78|three-v1|v68|library65|level79):|gm-rush-v1$|gma-daily-mate-v1$)/;

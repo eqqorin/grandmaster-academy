@@ -1,7 +1,7 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "107";
+const cacheName = prefix + "108";
 const files = [
-  "youtube106.js?v=107","youtube106.css?v=107",
+  "youtube106.js?v=108","youtube106.css?v=108",
   "playtest104.js?v=105","playtest104.css?v=104",
   "beta-account100.css?v=100","beta-account100.js?v=105","beta-status100.js?v=102",
   ...["coach99","ghost99","puzzle-log99","queue99","race99"].flatMap(k=>[k+".js?v=99",k+".css?v=99"]),
@@ -35,8 +35,8 @@ const files = [
   "puzzle/","puzzle/guest90.js?v=93","puzzle/puzzle.css?v=94","puzzle/puzzle.js?v=104","puzzle/bank.js?v=65",
   "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=99", "LICENSES.md", "sound.js?v=81",
   "academy.css?v=94", "home.css?v=91", "views.css?v=94", "lobby.css?v=80", "lobby.js?v=99",
-  "dashboard.js?v=104", "games78.js?v=104", "assets/knight-study.svg",
-  "app.webmanifest?v=60", "profile-storage.js?v=81", "cinematic.js","assets/royal-palace.svg",
+  "dashboard.js?v=108", "games78.js?v=104", "assets/knight-study.svg",
+  "app.webmanifest?v=60", "profile-storage.js?v=108", "cinematic.js","assets/royal-palace.svg",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png",
   ..."academy account appearance arena catalog coach config courses navigation online openings pieces repertoire review"
     .split(" ")
@@ -60,7 +60,7 @@ self.addEventListener("install", (event) =>
         cache.addAll(
           [...urls].map((url) => new Request(url, {
             // The browser can reuse versioned scripts fetched by the page.
-            cache: new URL(url).searchParams.has("v") ? "default" : "reload",
+            cache: !new URL(url).pathname.endsWith("/account.js") && new URL(url).searchParams.has("v") ? "default" : "reload",
           })),
         ).then(() => self.skipWaiting()),
       ),

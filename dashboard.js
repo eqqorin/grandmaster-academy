@@ -123,13 +123,13 @@ const fallbackLevel = () => {
   try {const n=localStorage.getItem(difficultyKey); if([...range.options].some(o=>o.value===n && n!=="mine"))return n;} catch {}
   return "auto";
 };
-range.value = recallQueue().length ? "mine" : fallbackLevel();
+range.value = fallbackLevel();
 range.onchange = () => {
   if (range.value!=="mine") try {localStorage.setItem(difficultyKey,range.value);} catch {}
   training();
 };
 window.addEventListener("reviewCardsChanged",()=>{
-  if (recallQueue().length) range.value="mine";
+  if(homeVisible())training();
 });
 let loadingDaily=false,dailyLoaded=0;
 async function dailyPreview(){
@@ -172,7 +172,7 @@ function training() {
   const black=puzzle.fen.split(" ")[1]==="b";
   board("puzzle78",puzzle.fen,black);
   const side=(black?"Black":"White")+" to move";
-  el("focusTitle79").textContent = personalMode ? "Second chance" : "Find the move";
+  el("focusTitle79").textContent = personalMode ? "Review my games" : "Find the move";
   const details = personalMode ? (c.solved?"Recall · ":"Move "+c.fen.split(" ")[5]+" · ")+side :
     side+" · "+puzzle.rating;
   el("puzzleTitle78").textContent=details;
@@ -248,7 +248,7 @@ function renderArchive() {
     list.textContent = signedIn() ? "Your completed casual and rated matches will appear here." :
       "Sign in to see your casual and rated matches.";
   }
-  for (const row of items.slice(0,expanded?items.length:5)) {
+  for (const row of items.slice(0,expanded?items.length:3)) {
     const game = gameCache.get(row.id);
     const group = historyRow(row,player,game), btn=group.querySelector(".historyOpen88");
     btn.onclick = async () => {
@@ -261,7 +261,7 @@ function renderArchive() {
     };
     list.append(group);
   }
-  if (items.length>5) {
+  if (items.length>3) {
     const toggle = document.createElement("button");
     toggle.textContent = expanded ? "Show fewer" : "Show all recent games";
     toggle.onclick = () => {expanded = !expanded; renderArchive();};

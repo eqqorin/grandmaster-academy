@@ -255,7 +255,8 @@ action("exportData", () => {
 });
 let session, remote, renewing;
 const sessionKey = "gm-auth-tab-v1";
-function cacheSession(value) {
+function cacheSession(value,persist) {
+  if(window.academySession108)return window.academySession108.write(value,persist);
   try {
     if (value) sessionStorage.setItem(sessionKey, JSON.stringify(value));
     else sessionStorage.removeItem(sessionKey);
@@ -271,27 +272,45 @@ export function currentAccess() {
   return session && (!session.expires_at || session.expires_at >= Date.now()/1000 + 90)
     ? session.access_token : null;
 }
-export async function access() {
-  if (!session) return null;
-  if (session.expires_at && session.expires_at < Date.now() / 1000 + 90) {
-    const old = session;
-    renewing ??= api("/auth/v1/token?grant_type=refresh_token", {
-      refresh_token: session.refresh_token,
-    })
-      .then((next) => {
-        if (session === old) { session = next; cacheSession(next); }
-      })
-      .catch(error=>{
-        if(error.expired && session===old)clear();
-        throw error;
-      }).finally(() => (renewing = null));
-    await renewing;
+async function renew(old){
+  if(session!==old)return;
+  const latest=window.academySession108?.latest();
+  if(latest?.user.id===old.user.id && latest.refresh_token!==old.refresh_token){
+    session={...latest,user:old.user};
+    if(!latest.expires_at||latest.expires_at>Date.now()/1000+90)return;
   }
+  const current=session;
+  try{
+    const next=await api("/auth/v1/token?grant_type=refresh_token",{refresh_token:current.refresh_token});
+    if(session===current){
+      session=next;
+      cacheSession(next);
+    }
+  }catch(error){
+    if(error.expired&&session===current){
+      const retry=window.academySession108?.latest();
+      if(retry?.user.id===current.user.id&&retry.refresh_token!==current.refresh_token){
+        session={...retry,user:current.user};
+        return;
+      }
+      clear();
+    }
+    throw error;
+  }
+}
+async function renewOnce(){
+  const old=session, store=window.academySession108;
+  renewing??=(store?store.exclusive(()=>renew(old)):renew(old)).finally(()=>renewing=null);
+  await renewing;
+}
+export async function access() {
+  if(!session)return null;
+  if(session.expires_at&&session.expires_at<Date.now()/1000+90)await renewOnce();
   return session?.access_token;
 }
-async function connected(value) {
+async function connected(value,persist=el("stay108")?.checked) {
   session = value;
-  cacheSession(value);
+  if(persist!==null)cacheSession(value,persist);
   if (window.academyLocalProfile !== value.user.id) {
     location.replace(loginRoute());
     return;
@@ -717,8 +736,15 @@ if (
       }
       session = saved;
       await access();
-      const user = await api("/auth/v1/user");
-      await connected({...session, user});
+      let user;
+      try{user=await api("/auth/v1/user");}
+      catch(error){
+        if(!error.expired||!session)throw error;
+        await renewOnce();
+        user=await api("/auth/v1/user");
+      }
+      if(user.id!==saved.user?.id)return clear();
+      await connected({...session,user},null);
     })().catch(error => {
       if (error.expired || (error instanceof SyntaxError && !session)) return clear();
       resetAutoSync();
@@ -745,7 +771,7 @@ if (
           await api("/auth/v1/token?grant_type=pkce", {
             auth_code: code,
             code_verifier: saved.verifier,
-          }),
+          }),saved.persist===true
         );
       })().catch(() =>
         info("Could not complete sign-in. Try again in the same tab."),
@@ -776,7 +802,7 @@ if (
         );
         sessionStorage.setItem(
           key,
-          JSON.stringify({ verifier, until: Date.now() + 600000 }),
+          JSON.stringify({ verifier, persist:el("stay108")?.checked, until: Date.now() + 600000 }),
         );
         const params = new URLSearchParams({
           provider,
