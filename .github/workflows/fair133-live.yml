@@ -1,0 +1,40 @@
+name: Verify published fair-play files
+on:
+  push:
+    branches: [codex/fair-play-19-133]
+permissions:
+  contents: read
+jobs:
+  published:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /about/index.html
+            /index.html
+            /fair126.js
+            /fair-engine126.mjs
+            /sw.js
+            /assets/sf19/stockfish-19-lite-single.js
+            /assets/sf19/stockfish-19-lite-single.wasm
+      - name: Check only static release files
+        run: |
+          python - <<'PY'
+          import time, hashlib
+          from pathlib import Path
+          from urllib.request import urlopen
+          for path,route in [('about/index.html','about/'),('index.html',''),('sw.js','sw.js'),('fair126.js','fair126.js?v=133'),('fair-engine126.mjs','fair-engine126.mjs?v=133'),('assets/sf19/stockfish-19-lite-single.js','assets/sf19/stockfish-19-lite-single.js'),('assets/sf19/stockfish-19-lite-single.wasm','assets/sf19/stockfish-19-lite-single.wasm')]:
+              expected=Path(path).read_bytes()
+              for n in range(5):
+                  with urlopen("https://gmacademy.app/"+route,timeout=12) as f:
+                      actual=f.read()
+                  if actual==expected:break
+                  time.sleep(6)
+              else:raise AssertionError("Version differs: "+path)
+              print("Published",path,len(actual),hashlib.sha256(actual).hexdigest())
+          assert b'assets/stockfish.js' not in Path('sw.js').read_bytes()
+          PY
