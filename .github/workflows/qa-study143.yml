@@ -1,21 +1,24 @@
-name: Build Academy position index
+name: Independent game position validation
 on:
   push:
     branches: [qa-study-v143]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  positions:
-    if: github.actor != 'github-actions[bot]'
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: |
-          npm install --ignore-scripts --no-save --no-package-lock chessops@0.15.0
-          node tools/index-positions143.mjs
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
-          git add -- assets/positions143
-          git commit -m "Index 102,000 tournament games by position and continuation [skip ci]"
-          git push origin HEAD:qa-study-v143
+          pip install chess==1.11.2
+          python tests/verify143.py
+  syzygy:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          curl -fsSG --max-time 30 'https://tablebase.lichess.ovh/standard' --data-urlencode 'fen=7k/6pp/8/8/8/4K3/5PP1/1R6 w - - 0 1' -H 'Origin: https://gmacademy.app' -D headers -o sample.json
+          grep -i access-control-allow-origin headers
+          python -c "import json; v=json.load(open('sample.json'));print(v['category'],len(v['moves']),v['moves'][0]); assert v['category']=='win' and v['moves']"
