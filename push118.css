@@ -1,0 +1,66 @@
+#activityPrefs #pushOpen118,#account #pushAccount118 {
+  display:block;width:100%;margin:9px 0;min-height:44px;color:var(--ui-accent);font-weight:700
+}
+body #push118.shell115 {width:min(calc(100vw - 22px),660px);container:push118 / inline-size}
+#push118 * {box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#push118 [hidden],#push118 .status118:empty {display:none!important}
+#push118 :is(p,h3,label,fieldset,button,input,textarea) {margin:0}
+#push118 .titleLine115 {margin-bottom:0}
+#push118 .content115 {display:grid;gap:12px;padding:var(--pad115);padding-bottom:max(var(--pad115),env(safe-area-inset-bottom))}
+#push118 :is(.prefs118,.editor118,.preview118,.field118,.intro118,.block118,.fallback118) {display:grid;gap:12px}
+#push118 .intro118,#push118 .fallback118 {gap:6px}
+#push118 .fallback118 {padding-top:13px;border-top:1px solid var(--ui-line)}
+#push118 .fallback118 button {justify-self:start}
+#push118 :is(.intro118 strong,legend,.editor118>strong) {color:var(--ui-accent);font-size:16px;font-weight:700}
+#push118 .status118 {font-weight:600;line-height:1.45;font-size:14px;color:var(--ui-accent)}
+#push118 :is(.note118,small) {font-size:14px;color:var(--ui-muted);line-height:1.45}
+#push118 :is(.block118,.preview118) {
+  padding:10px 15px;border:1px solid var(--ui-line);border-radius:14px;
+  background:color-mix(in srgb,var(--ui-text) 2%,transparent)
+}
+#push118 legend {padding:0 6px}
+#push118 .choices118 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#push118 label.toggle118 {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:47px;color:var(--ui-text);font:500 15px/1.35 var(--sans94,system-ui);cursor:pointer
+}
+#push118 input[type=checkbox] {
+  appearance:none;-webkit-appearance:none;border:1px solid var(--ui-muted);
+  border-radius:18px;width:42px;min-width:42px;height:25px;min-height:25px;padding:3px;
+  background:var(--ui-bg);cursor:pointer
+}
+#push118 input[type=checkbox]::before {content:"";display:block;width:17px;height:17px;border-radius:50%;background:var(--ui-muted)}
+#push118 input[type=checkbox]:checked {background:var(--ui-action);border-color:var(--ui-action)}
+#push118 input[type=checkbox]:checked::before {background:var(--ui-ink);transform:translateX(17px)}
+#push118 .times118 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#push118 .times118 label,#push118 .field118 {display:grid;gap:6px;color:var(--ui-muted);font-size:14px}
+#push118 .field118 span {display:flex;justify-content:space-between}
+#push118 input:not([type=checkbox]),#push118 textarea {
+  display:block;max-width:100%;width:100%;min-height:46px;padding:10px;border-radius:11px;
+  font:400 16px/1.4 var(--sans94,system-ui);color:var(--ui-text);background:var(--ui-bg);
+  border:1px solid var(--ui-line);resize:vertical
+}
+#push118 input[type=time] {padding:7px 4px;appearance:none;-webkit-appearance:none}
+#push118 .controls118 {display:flex;gap:8px;flex-wrap:wrap}
+#push118 .controls118 p {flex:1 1 100%}
+#push118 .content115 button {
+  min-height:44px;white-space:normal;padding:10px 14px;border-radius:11px;box-shadow:none!important;
+  font:700 14px/1.4 var(--sans94,system-ui);color:var(--ui-text)!important;
+  background:var(--control78,var(--ui-bg))!important;border:1px solid var(--ui-line)
+}
+#push118 .content115 button.primary {color:var(--ui-ink)!important;background:var(--ui-action)!important;flex:1 1 auto}
+#push118 .content115 :disabled {opacity:.6;cursor:default}
+#push118 .content115 button:enabled:hover {border-color:var(--ui-accent)}
+#push118 .preview118 {padding:18px;gap:7px;background:linear-gradient(120deg,var(--soft94),transparent)}
+#push118 .preview118 p {white-space:pre-wrap}
+#push118 .preview118 strong {font-size:18px}
+@container push118 (max-width:530px){
+  #push118 .choices118 {grid-template-columns:minmax(0,1fr)}
+  #push118 .choices118 label+label {border-top:1px solid var(--ui-line)}
+  #push118 .block118 {padding:7px 12px}
+}
+@media(forced-colors:active){
+  #push118 input[type=checkbox] {appearance:auto}
+  #push118 input[type=checkbox]::before {display:none}
+}
+

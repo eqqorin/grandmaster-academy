@@ -8,7 +8,7 @@ psql -X -v ON_ERROR_STOP=1 -f chat112.sql
 psql -X -v ON_ERROR_STOP=1 -f lobby113.sql
 psql -X -v ON_ERROR_STOP=1 -f social113.sql
 psql -X -v ON_ERROR_STOP=1 -f duel113.sql
-for suite in weekly115 referral115 analytics115 beta115 rewards115 perks117 club117; do
+for suite in weekly115 referral115 analytics115 beta115 rewards115 perks117 club117 push118 events118; do
   psql -X -v ON_ERROR_STOP=1 -f "$suite.sql"
 done
 psql -X -v ON_ERROR_STOP=1 -f beta100.sql

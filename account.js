@@ -617,6 +617,10 @@ async function refresh() {
     : "No cloud copy yet.";
 }
 function clear() {
+  try {
+    if (window.academyPushLogout118) window.academyPushLogout118(false);
+    else navigator.serviceWorker?.controller?.postMessage({type:"push118",device:null,owner:null});
+  } catch { /* A missing service worker must never prevent sign-out. */ }
   resetAutoSync();
   lockScreen();
   session = null;
@@ -981,6 +985,7 @@ if (
     if (syncing) throw Error("Saving progress. Try signing out again in a moment.");
     await autoSave();
     try {
+      await window.academyPushLogout118?.();
       await api("/auth/v1/logout?scope=local", {});
     } finally {
       clear();
@@ -993,6 +998,7 @@ if (
       ) === session.user.email
     ) {
       await api("/rest/v1/rpc/delete_academy_account", {});
+      await window.academyPushLogout118?.(false);
       clear();
       info("Cloud account deleted. Local data retained.");
     }

@@ -1,6 +1,8 @@
+importScripts("./worker118.js?v=118");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "117";
+const cacheName = prefix + "118";
 const files = [
+  "push118.js?v=118","push118.css?v=118","routes118.js?v=118","worker118.js?v=118",
   "club117.js?v=117","club117.css?v=117","result117.js?v=117","play117.css?v=117",
   "training117.js?v=117","training117.css?v=117",
   "growth115.js?v=117","growth115.css?v=115","weekly115.js?v=117","weekly115.css?v=115",
@@ -29,7 +31,7 @@ const files = [
   "academy88.css?v=89","guess88.js?v=99","opponent88.js?v=99",
   "landing86.css?v=102","locale90.js?v=105","assets/practice90.json","languages90.json?v=105","landing86.js?v=99",
   "assets/academy-sans-400-90.woff2","assets/academy-sans-700-90.woff2","assets/academy-sans-OFL.txt","assets/arena86.png?v=92","assets/review86.png?v=92",
-  "experience85.css?v=85","experience85.js?v=99","insights85.js?v=99",
+  "experience85.css?v=85","experience85.js?v=118","insights85.js?v=99",
   "coach84.css?v=84","state84.js?v=84","personal84.js?v=104","scout84.js?v=84","journal84.js?v=104",
   "custom82.css?v=82","custom82.js?v=104",
   "members81.js?v=90","members81.css?v=111","puzzle/member.js?v=104",

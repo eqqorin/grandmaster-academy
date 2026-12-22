@@ -12,10 +12,7 @@ for(const [id,key,initial] of prefs){
     save(key,field[property]);
     if(id==="vibe85"&&field.checked)buzz();
     if(id==="found85" && field.checked){
-      if("Notification" in window && Notification.permission==="default"){
-        try{await Notification.requestPermission();}catch{}
-      }
-      el("challengeStatus85").textContent="Alerts work while the app is running. Enable browser notifications for background alerts.";
+      el("challengeStatus85").textContent="Match alerts appear while the app is open. Use Push notifications for background alerts.";
     }
   };
 }
@@ -173,11 +170,6 @@ window.paired85=id=>{
   notified=id;
   el("netState").textContent="Opponent found · Your game is ready";
   buzz();
-  if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
-    const label="Opponent found · Your game is ready";
-    if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(label,{tag:"match85",icon:"./assets/192.png"})).catch(()=>{});
-    else try{new Notification(label,{tag:"match85"});}catch{}
-  }
 };
 let nextProbe=0,probeGame;
 window.pair85=async g=>{
