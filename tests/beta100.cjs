@@ -79,6 +79,7 @@ module.exports = async function beta100(browser, baseURL, width) {
     await hidden(notice);
     await close();
 
+    await require("./reddit127.cjs")(page,"#landing86");
     await loc("#theme90").click();
     await visible(loc("body[data-public-theme=light]"));
     await signup("open", reopen);

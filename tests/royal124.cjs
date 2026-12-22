@@ -3,6 +3,7 @@ module.exports=async (page,assert)=>{
   await at("#xpLevel124").filter({hasText:/Level \d+/}).waitFor();
   await at("#presence124").filter({hasText:"7 online · 0 live games"}).waitFor();
   assert.match(await at("#xpTotal124").textContent(),/XP/);
+  await require("./reddit127.cjs")(page,"#home");
   await at("#live124").click();
   await at("#pulse124 #games124").filter({hasText:"2 completed"}).waitFor();
   await at("#live124").click();
