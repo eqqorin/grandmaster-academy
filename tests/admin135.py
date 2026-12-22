@@ -78,7 +78,7 @@ def check(browser, width, origin):
         expect(tools).to_be_visible()
         for selector, label in [
             ("#broadcast118", "Send announcement"),
-            ("#host117", "Schedule Founder's Challenge"),
+            ("#host117", "Schedule Founder’s Challenge"),
             ("#moderation68", "Review creator lessons"),
             ("#pickMetrics > summary", "Daily Three participation"),
             ("#discord116 > summary", "Discord updates"),

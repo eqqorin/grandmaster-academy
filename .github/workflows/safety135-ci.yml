@@ -27,7 +27,7 @@ jobs:
           PGUSER: postgres
           PGDATABASE: postgres
         run: |
-          node --test tests/account131.mjs
+          node --test tests/account131.mjs tests/assets122-99.mjs
           psql -X -v ON_ERROR_STOP=1 -f tests/moderation135.sql
   browsers:
     runs-on: ubuntu-latest
@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [admin135, chat135, review132]
+        suite: [admin135, chat135, landing135, review132]
     steps:
       - uses: actions/checkout@v5
         with:

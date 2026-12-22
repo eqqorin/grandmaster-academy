@@ -86,7 +86,9 @@ begin
     'ありがとう', 'Chess position', 'Practice puzzle', 'Rook2 vs Rook3', 'I played the Sicilian Defense',
     'I beat you in the opening', 'Checkmate!', 'The minority attack was strong', 'Black has a fork',
     'Die Dame steht auf d4', 'A killer tactic!', 'Good move! I missed mate in 2', 'What is your rating?',
-    'Darf ich die Partie analysieren?', 'I sacrificed my rook', 'GG! Rematch?', '1-0', '0-1', '1/2-1/2'
+    'Darf ich die Partie analysieren?', 'I sacrificed my rook', 'GG! Rematch?', '1-0', '0-1', '1/2-1/2',
+    'I’m 2 pawns up', 'I am 3 moves from mate', 'I hate Black’s opening', 'I hate White’s position',
+    'I am 10 points away from my goal', 'What is the best move after 1.e4?', 'My rating is 1200'
   ] loop
     assert academy.chat_violation135(sample) is null, 'Unexpected rejection of '||sample;
   end loop;
@@ -99,7 +101,8 @@ begin
     'add me on snap', 'send me your photos', 'I am the admin', 'send me your login code',
     'd i s c o r d', 'H0w 0ld ar3 y0u', 'f.u.c.k', U&'whats\200Bapp', 'ＳＥＮＤ　ＭＥ　Ａ　ＰＩＣ',
     '¿Cuántos años tienes?', 'Où habites-tu? Tu as quel âge?', 'Wo wohnst du?', '你几岁', 'كم عمرك',
-    'Join my channel', 'win money', 'you are a loser', 'give me your number', 'call ２０２５５５０１１３'
+    'Join my channel', 'win money', 'you are a loser', 'give me your number', 'call ２０２５５５０１１３',
+    'どこに住んで', '몇 살', '어디 살아', 'I am 12', 'I’m 13 years old', 'lets trade wins', 'I will pay you to lose'
   ] loop
     assert academy.chat_violation135(sample) is not null, 'Missed fixture '||sample;
   end loop;
