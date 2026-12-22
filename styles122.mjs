@@ -16,7 +16,7 @@ const groups={
     "second97.css"
   ],
   "community122.css": [
-    "youtube106.css", "chat112.css", "share112.css", "challenge112.css",
+    "home128.css", "chat112.css", "share112.css", "challenge112.css",
     "messages112.css", "social113.css", "player113.css", "positions113.css",
     "duel113.css", "growth115.css", "rewards115.css", "referral115.css",
     "weekly115.css", "analytics115.css", "beta115.css", "admin116.css",
@@ -26,7 +26,7 @@ const groups={
   "features123.css": [
     "competition123.css", "journey123.css", "highlights123.css",
     "showcase123.css", "titles123.css", "health123.css", "pgn123.css", "resize123.css",
-    "lobby-speed123.css", "sprint124.css", "profiles124.css", "coach124.css", "royal124.css", "portraits124.css", "unread124.css", "fair126.css", "reddit127.css"
+    "lobby-speed123.css", "profiles124.css", "coach124.css", "royal124.css", "portraits124.css", "unread124.css", "fair126.css", "reddit127.css"
   ]
 };
 export function sheets(){

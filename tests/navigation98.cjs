@@ -206,12 +206,20 @@ module.exports = async function navigation98(browser, baseURL, width) {
       assert.equal(await color("#studyBoard"),ocean);
     });
     for(const [route,id,anchor,board] of [
+      ["sprint","lab","#another","#studyBoard"],["youtube","lab","#another","#studyBoard"],
+      ["sprint&utm_source=youtube","lab","#another","#studyBoard"],
       ["tactics","lab","#another","#studyBoard"],["starter97","tactics","#tnext","#tboard"],
       ["double97&pair=24","double97",".dtQuestion"],["opening-0-w","train","#hint","#board"]
     ]){
       await run("Deep link "+route,async()=>{
         await go("?go="+route);
         await ready(id,anchor,board);
+        if (/^(sprint|youtube)/.test(route)) {
+          assert.equal(new URL(page.url()).search,"?go=lab");
+          assert.equal(await loc("#yt106,[data-youtube106],#ghost124,#labGhost124").count(),0);
+          assert.equal(await loc("#puzzleModes97 > *:visible").count(),5);
+          assert.ok(await loc("#raceLaunch99").isVisible());
+        }
         if (id==="double97") assert.match(await loc("#double97 .dtSide").innerText(),/Pair 24\b/);
       });
     }

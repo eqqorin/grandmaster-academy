@@ -7,6 +7,8 @@ module.exports=function growth115(handle,isAdmin){
       {id:"arrival",kind:"title",group:"login",name:"First Light",label:"Days signed in",value:1,goal:1,unlocked:true},
       {id:"steadfast",kind:"title",group:"login",name:"Steadfast",label:"Consecutive days",value:1,goal:7,unlocked:false},
       {id:"dusk",kind:"frame",group:"play",name:"Dusk",label:"Games played",value:2,goal:1,unlocked:true},
+      {id:"past",kind:"title",group:"youtube",name:"Old Medal",label:"Completed challenges",value:2,goal:1,unlocked:true},
+      {id:"future",kind:"title",group:"youtube",name:"Closed Medal",label:"Completed challenges",value:2,goal:5,unlocked:false},
       {id:"scout",kind:"title",group:"referral",name:"Talent Scout",label:"Qualified invites",value:1,goal:1,unlocked:true}
     ]};
   const invitation={code:"AABBCCDDEEFF",pending:2,qualified:1,claimed:false,canClaim:true};
@@ -125,6 +127,10 @@ module.exports=function growth115(handle,isAdmin){
     await fits(dialog);
     assert.equal(await dialog.locator(".done115").count(),1);
     assert.equal(await action("Equip Steadfast").count(),0);
+    await action("Legacy").click();
+    assert.ok(await action("Equip Old Medal").isVisible());
+    assert.doesNotMatch(await dialog.innerText(),/Daily Sprint|Closed Medal/);
+    await action("Sign-in").click();
     await action("Equip First Light").click();
     await action("Remove First Light").waitFor();
     await require("./titles123.cjs")(page);

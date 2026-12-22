@@ -12,7 +12,7 @@ import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
 import { flag,rpc } from "./gallery.js?v=123";
 
-import {mountRoyal124,dailyBot124} from "./royal124.js?v=125";
+import {mountRoyal124,dailyBot124} from "./royal124.js?v=128";
 import {setupLounge} from "./lounge96.js?v=125";
 
 const el = id => document.getElementById(id);
@@ -31,7 +31,7 @@ if (signedIn()) {
   // Keep DOM and keyboard order aligned with the visual columns.
   el("archive78").after(el("recommend78"));
   el("archive78").before(el("today67"));
-  mountRoyal124(rpc);
+  mountRoyal124();
 }
 const art = {
   play: "M3 6h5m5 0h8M3 18h9m5 0h4M13 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M17 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",

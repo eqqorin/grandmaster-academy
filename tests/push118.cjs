@@ -107,6 +107,7 @@ module.exports=async function push118(browser,baseURL,width){
     await enable.waitFor();
     assert.equal(await dialog.locator("input:checked").count(),0);
     assert.equal(await dialog.locator("#push118-ticket").count(),0);
+    assert.equal(await dialog.locator("#push118-youtube").count(),0);
     assert.equal(await dialog.locator(".choices118 input").count(),14);
     await enable.click();
     assert.equal((await state()).prompts,0);

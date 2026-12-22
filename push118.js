@@ -17,7 +17,7 @@ const groups=[
     ["dm","Private messages"],["friend","Friend activity"],["support","Support replies"]
   ]],
   ["Academy",[
-    ["founder","Founder’s Challenge"],["youtube","Daily Sprint"],
+    ["founder","Founder’s Challenge"],
     ["chest","Reward chest ready"],["streak","Streak reminders"],
     ["overtaken","Leaderboard changes"],["report","Weekly report"],
     ["announcement","Academy announcements"]
@@ -219,7 +219,10 @@ function preferences(root,data,feedback=""){
     const section=add(form,"fieldset","","block118");
     add(section,"legend",group);
     const grid=add(section,"div","","choices118");
-    for(const [code,label] of topics){
+    // Existing subscribers can still opt out of an archived alert.
+    const options=group==="Academy" && device?.topics.includes("youtube")
+      ? [...topics,["youtube","Archived puzzle alerts"]] : topics;
+    for(const [code,label] of options){
       const input=toggle(grid,label,"push118-"+code,!!device?.topics.includes(code));
       input.value=code;
       choices.push(input);

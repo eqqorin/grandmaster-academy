@@ -6,6 +6,8 @@ module.exports=async (page,assert)=>{
   await require("./reddit127.cjs")(page,"#home");
   await at("#live124").click();
   await at("#pulse124 #games124").filter({hasText:"2 completed"}).waitFor();
+  assert.ok(await at("#weekly124").isVisible());
+  assert.doesNotMatch(await at("#pulse124").innerText(),/sprint/i);
   await at("#live124").click();
   await at("#adjust124").click();
   await at("#first124").selectOption("training");
@@ -18,13 +20,13 @@ module.exports=async (page,assert)=>{
   await at("#layout124 [value=reset]").click();
   await at("#archive78").waitFor();
   assert.match(await at("#recommend78").getAttribute("data-bot124"),/^(guardian|trickster|raider|strategist)$/);
-  await at("#ghost124").click();
-  await at("#raceBegin99").click();
-  await at("#racePace124 progress").waitFor();
-  for(const sq of ["e1","e8"])await at('#raceBoard99 [data-square="'+sq+'"]').click();
-  assert.match(await at("#raceScores99").innerText(),/22\.000 s/);
-  assert.equal(await at("#raceLink99").count(),0);
-  await at("#race99 header button").click();
-  assert.equal(await at("#youtubeHome108 [data-state=ready]").count(),1);
-  console.log("Member dashboard, counts, ghost and layout passed",page.viewportSize().width);
+  assert.equal(await at("#ghost124,#labGhost124,#sprintBrief124,#pulseRanks124").count(),0);
+  assert.equal(await at("#raceLaunch99").count(),1);
+  const deck=await at("#dashboard62 .deck78").evaluate(d=>({
+    areas:getComputedStyle(d).gridTemplateAreas,
+    gap:d.clientWidth-d.querySelector(".play78").getBoundingClientRect().width
+  }));
+  assert.doesNotMatch(deck.areas,/shorts/);
+  assert.ok(deck.gap<4,"Play should fill the vacated space");
+  console.log("Member dashboard, Reddit, counts and compact layout passed",page.viewportSize().width);
 };

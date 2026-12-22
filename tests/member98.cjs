@@ -53,7 +53,6 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     email:(tester&&test.stage==="active")||(manager&&test.stage==="sending")?destination:null,
     reference:manager&&test.stage==="paid"?reference:null
   });
-  const yt={day:"2026-12-21",owner:false,previous:false,leaders:[],cards:[{slot:1,state:"ready"}]};
   const challengeActions=[];
   let challenge={id:"rook1",fen:"4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",rating:800,difficulty:790,
     ticket:"first",seq:0,path:[],ordinal:1,done:false,attempts:0,streak:0,solved:0};
@@ -83,24 +82,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         assert.equal(req.headers().authorization,"Bearer "+session.access_token);
         return send(growth.rpc[endpoint](body));
       }
-      if(endpoint==="youtube106"){
-        const {op,payload}=body;
-        if(op==="start")yt.cards=[{slot:1,state:"playing",remaining:30000,moves:[],fen:require("../assets/problems.json")[0][1]}];
-        if(op==="move"){
-          assert.equal(payload.uci,"d5g2");
-          yt.cards[0]={...yt.cards[0],state:"solved",moves:["d5g2"],ms:3800};
-          yt.leaders=[{mine:true,place:1,handle,solved:1,total:3800}];
-        }
-        if(op==="post"){
-          assert.ok(yt.owner&&payload.id&&[1,2,3].includes(payload.slot));
-          assert.equal(payload.day,yt.day);
-          const puzzle=require("../assets/problems.json").find(p=>p[0]===payload.id);
-          assert.ok(puzzle);
-          assert.ok(!yt.cards.some(c=>c.slot===payload.slot || c.id===payload.id || c.fen===puzzle[1]));
-          yt.cards.push({slot:payload.slot,state:"preview",id:puzzle[0],fen:puzzle[1],moves:puzzle[2]});
-        }
-        return send(yt);
-      }
+      if(endpoint==="youtube106" || endpoint==="academy_ghost124")throw Error("Retired mode request");
       if(endpoint==="settings")return send({external:{google:setupOnly==="google"}});
       if(endpoint==="academy_beta_status100")return send({state:betaFull?"full":"open"});
       if(endpoint==="signup"){
@@ -285,9 +267,6 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           }
           return send(profile);
         case "academy_flags":return send({[handle]:"US"});
-        case "academy_ghost124":
-          assert.equal(req.headers().authorization,"Bearer "+session.access_token);
-          return send({day:"2026-12-20",slot:1,personal:false,ms:22000,fen:"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",line:["e1e8"]});
         case "academy_room96":return send({items:[],slot:1});
         case "academy_region":return send({code:"US"});
         case "academy_challenge":{
@@ -648,12 +627,13 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         console.log("Welcome DM and unfollow passed",width,setupOnly);
       }
       if(setupOnly==="google"){
-        phase="reopen YouTube challenges in another tab after Google sign-in";
+        phase="open a legacy YouTube link in another tab after Google sign-in";
         const tab=await context.newPage();
         await tab.goto(baseURL+"?go=youtube",{waitUntil:"domcontentloaded"});
-        await tab.locator("#yt106[open] .yt-row").waitFor({state:"visible",timeout:15000});
+        await tab.locator("#lab #studyBoard button").first().waitFor({state:"visible",timeout:15000});
+        assert.equal(await tab.locator("#yt106,[data-youtube106]").count(),0);
         await tab.reload({waitUntil:"domcontentloaded"});
-        await tab.locator("#yt106[open] .yt-row").waitFor({state:"visible",timeout:15000});
+        await tab.locator("body.member94:not(.locked81) #home").waitFor({state:"visible",timeout:15000});
         assert.equal(await tab.evaluate(()=>window.academyLocalProfile),user.id);
         assert.equal(calls.filter(k=>k==="token").length,1);
         await tab.close();
@@ -685,8 +665,6 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       assert.equal(await el("#welcomeLink111").isVisible(),false);
       assert.equal(welcomeReads,0);
     }
-    await visible("#youtubeHome108 .ytFeed108 button[data-state=ready]");
-    assert.equal(await el("#lab .ytFeed108 button").count(),1);
     assert.ok(await page.evaluate(()=>{
       const rect=id=>document.querySelector(id).getBoundingClientRect();
       const play=rect("#dashboard62 .play78"),recent=rect("#archive78");
@@ -694,7 +672,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     }),"Recent matches should sit below Play Online");
     assert.equal(await el("#archive78 h2").innerText(),"Recent Matches");
 
-    phase="Dashboard, activity, archived ghost and layout preferences";
+    phase="Dashboard, activity and layout preferences";
+    assert.equal(await el("#youtubeHome108,#youtubeLab108,#yt106,[data-youtube106]").count(),0);
     await require("./royal124.cjs")(page,assert);
     phase="sign-in XP, title, avatar frame, invitations and Weekly Cup";
     await growth.player(page);
@@ -848,10 +827,18 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.deepEqual(savedReview.coach99.problem?.slice(0,2),[3,"Nf6"]);
     assert.ok(savedReview.blunders>=1);
     await page.waitForFunction(n=>document.querySelector("#revision").textContent.startsWith("Cloud revision "+n+" "),progress.revision);
-    phase="YouTube competition and owner library";
+    phase="Legacy Sprint link opens regular puzzles";
     await go("?go=sprint");
-    await visible("#yt106[open] .yt-row");
-    phase="YouTube reload with expired access and fresh tab storage";
+    await mounted("lab");
+    await visible("#lab #studyBoard button");
+    assert.equal(await el("#yt106,[data-youtube106],#labGhost124").count(),0);
+    assert.equal(await el("#puzzleModes97 > *").count(),5);
+    assert.ok(await el("#raceLaunch99").isVisible());
+    assert.ok(await el("#puzzleModes97 a[href='puzzle/']").isVisible());
+    assert.ok(await el("#puzzleModes97 [data-go=rush]").isVisible());
+    await fits("Member puzzles");
+    await sync();
+    phase="Reload with expired access and fresh tab storage";
     await page.evaluate(()=>{
       const key="gm-device-session108",auth=JSON.parse(localStorage.getItem(key));
       auth.expires_at=1;
@@ -859,107 +846,10 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       sessionStorage.clear();
     });
     await page.reload({waitUntil:"domcontentloaded"});
-    await visible("#yt106[open] .yt-row");
-    assert.equal(new URL(page.url()).search,"?go=sprint");
-    assert.equal(await el("#yt-title106").textContent(),"Daily Sprint");
-    assert.equal(await page.evaluate(()=>window.academyLocalProfile),user.id);
-    await sync();
-    const ytButton=name=>el("#yt106").getByRole("button",{name});
-    assert.equal(await ytButton(/Pick a puzzle/).count(),0);
-    await ytButton(/Start · 30s/).click();
-    await visible("#yt106 .yt-time");
-    const sameBoard=async(expectedFile='h')=>{
-      await visible("#yt106 .board .sq .piece-custom");
-      const styles=await page.evaluate(()=>{
-        const board=document.querySelector("#yt106 .board");
-        const colors=root=>["light","dark"].map(shade=>getComputedStyle(root.querySelector(".sq."+shade)).backgroundColor);
-        return {actual:colors(board),expected:["--light","--dark"].map(key=>{
-          const probe=document.createElement("span");
-          probe.style.backgroundColor="var("+key+")";
-          document.body.append(probe);
-          const value=getComputedStyle(probe).backgroundColor;
-          probe.remove();
-          return value;
-        }),label:board.querySelector(".sq .coord")?.dataset.letter,
-          set:board.querySelector(".piece-custom")?.dataset.vector,preference:document.body.dataset.pieceStyle};
-      });
-      assert.deepEqual(styles.actual,styles.expected);
-      assert.equal(styles.label,expectedFile);
-      assert.equal(styles.set.replace(/\d+$/,""),styles.preference);
-    };
-    await sameBoard();
-    for(const sq of ["d5","g2"])await el('#yt106 [data-square="'+sq+'"]').click();
-    await ytButton("Standings").waitFor({state:"visible"});
-    await sameBoard();
-    await ytButton("Standings").click();
-    await visible("#yt106 .yt-me");
-    assert.match(await el("#yt106 .yt-me").innerText(),/3\.800s/);
-    // Verify the generated preview, without sending or downloading anything.
-    await ytButton("Share score").click();
-    const preview=page.locator("#art117[open]");
-    await preview.locator("#saveArt117[download]").waitFor();
-    await page.waitForFunction(()=>document.querySelector("#art117[open] img")?.naturalWidth>0);
-    assert.deepEqual(await preview.locator("img").evaluate(i=>[i.naturalWidth,i.naturalHeight]),[1080,1350]);
-    await preview.locator("#closeArt117").click();
-    await preview.waitFor({state:"hidden"});
-
-    yt.owner=true;
-    yt.cards=[];
-    await ytButton("Refresh").click();
-    await ytButton(/Pick a puzzle/).click();
-    await el("#yt106 input").fill("0000H");
-    await ytButton("Next move").click();
-    await sameBoard();
-    assert.equal(await el("#yt106 .yt-tile").count(),64);
-    assert.ok(await el("#yt106").evaluate(d=>d.scrollWidth<=d.clientWidth+1));
-    page.once("dialog",d=>d.accept());
-    await ytButton("Publish puzzle 1").click();
-    await visible("#yt106 .yt-row");
-    await ytButton("Close Daily Sprint").click();
-    await visible("#youtubeHome108 .ytFeed108 button[data-state=preview]");
-    assert.match(await el("#youtubeHome108").innerText(),/Published/);
-    phase="YouTube owner random picks";
-    const picks114=()=>el("#yt106 .yt-pick114").evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
-    const reopen114=async()=>{
-      await el("#youtubeHome108 [data-youtube106]").click();
-      await visible("#yt106 [data-publish114='2']");
-    };
-    assert.equal(yt.cards[0].id,"0000H");
-    await reopen114();
-    const partial=await picks114();
-    assert.equal(partial.length,2);
-    assert.ok(!partial.includes("0000H"));
-    assert.equal(await el("#yt106 [data-publish114='1']").count(),0);
-    await ytButton("Close Daily Sprint").click();
-    await reopen114();
-    assert.ok((await picks114()).every(id=>!partial.includes(id)));
-    assert.equal(yt.cards.length,1);
-    await ytButton("Close Daily Sprint").click();
-    yt.cards=[];
-    await reopen114();
-    const initial=await picks114();
-    assert.equal(new Set(initial).size,3);
-    await ytButton("Shuffle picks").click();
-    const next=await picks114();
-    assert.ok(next.every(id=>!initial.includes(id)));
-    assert.equal(yt.cards.length,0);
-    await el("#yt106 .yt-look114").first().click();
-    const previewFen=require("../assets/problems.json").find(p=>p[0]===next[0])[1];
-    await sameBoard(previewFen.split(" ")[1]==="w"?"a":"h");
-    await ytButton("Back to picks").click();
-    assert.deepEqual(await picks114(),next);
-    for(let slot=1;slot<=3;slot++){
-      await ytButton("Publish puzzle "+slot).click();
-      await el("#yt106 [data-publish114='"+slot+"']").waitFor({state:"detached"});
-      assert.deepEqual(yt.cards.map(c=>c.id),next.slice(0,slot));
-      assert.deepEqual(await picks114(),next.slice(slot));
-    }
-    assert.equal(await el("#yt106 .yt-row").count(),3);
-    assert.equal(await el("#yt106 [data-publish114]").count(),0);
-    await ytButton("Close Daily Sprint").click();
-    console.log("Random publisher suggestions, preview, partial day and three posts passed",width);
     await mounted("home");
     await sync();
+    assert.ok(!calls.some(k=>/^(youtube106|academy_ghost124)\b/.test(k)));
+    console.log("Legacy Sprint opens Puzzles and preserves the signed-in session",width);
     phase="member coach memory and weekly report";
     await go("?go=coach");
     await mounted("coach");

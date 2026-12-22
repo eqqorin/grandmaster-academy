@@ -110,7 +110,7 @@ function route({kind,ref,title,body}){
         }
       }
       return;
-    case "youtube": return document.querySelector("[data-youtube106]").click();
+    case "youtube": return window.page("lab"); // Previously delivered puzzle alerts.
     case "chest": case "streak": return document.querySelector('[data-open115="rewards"]').click();
     case "overtaken": return document.querySelector('[data-open115="weekly"]').click();
     case "registration": case "application": case "test": case "ticket": return admin(kind);

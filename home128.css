@@ -1,0 +1,45 @@
+/* Keep online history next to Play, with the same ordering on a phone. */
+body #dashboard62 .deck78,body.member94 #dashboard62 .deck78{
+ grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.22fr);
+ grid-template-areas:"play play play" "recent recent lesson" "recent recent review";
+ grid-template-rows:auto auto 1fr;align-items:start;
+}
+#dashboard62 #archive78{grid-area:recent;align-self:stretch}
+#dashboard62 .stack78 #focus79{grid-area:auto}
+#dashboard62 #archive78 .heading78{flex-wrap:wrap;gap:6px}
+#credentials #remember108{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px;cursor:pointer}
+#credentials #remember108 input{width:18px;min-width:18px;height:18px;min-height:18px;margin:0;accent-color:#a47837}
+@container(max-width:820px){
+ body #dashboard62 .deck78,body.member94 #dashboard62 .deck78{
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;
+  grid-template-areas:"play play" "recent recent" "lesson review"
+ }
+}
+
+/* Member dashboard moves training and spotlight into the main grid. */
+body.member94 #dashboard62 .deck78 {
+ grid-template-areas:"play play play" "recent recent lesson" "recent recent review" "training training opponent";
+ grid-template-rows:auto auto auto auto;
+ align-items:stretch
+}
+.member94 #dashboard62 .deck78 #today67 {grid-area:training}
+.member94 #dashboard62 .deck78 #recommend78 {grid-area:opponent;display:flex;flex-direction:column}
+.member94 #dashboard62 #recommend78 .recBody78 {flex:1;align-items:center}
+.member94 #dashboard62 #today67 .sub67 label {flex:0 1 auto}
+@container(max-width:820px){
+ body.member94 #dashboard62 .deck78 {
+  grid-template-areas:"play play" "recent recent" "lesson review" "training training" "opponent opponent"
+ }
+}
+@media(min-width:1050px){
+ #home.withChat96 #lounge96 {
+  height:auto;max-height:clamp(410px,calc(100dvh - 110px),820px)
+ }
+ #home.withChat96 #lounge96 .stream96 {flex:0 1 auto}
+ #home.withChat96 #lounge96 #feed96 {flex:0 1 auto}
+ #home.withChat96 #lounge96 #empty96:not([hidden]) {position:static;padding:20px 16px}
+ #home.withChat96 #lounge96 #feed96:empty {padding:0}
+}
+@container(min-width:821px){
+ body.member94 #dashboard62 .deck78 .card78 {min-height:82px;padding-block:7px}
+}

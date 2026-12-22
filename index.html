@@ -588,12 +588,12 @@
   <script defer src="locale90.js?v=105"></script>
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="referral115.js?v=123"></script>
-  <script defer src="landing86.js?v=99"></script>
+  <script defer src="landing86.js?v=128"></script>
   <script type="module" src="account.js?v=123"></script>
   <script type="module" src="beta-status100.js?v=102"></script>
   <script type="module" src="beta-account100.js?v=123"></script>
-  <link rel="stylesheet" href="community122.css?v=125" />
-  <link rel="stylesheet" href="features123.css?v=127" />
+  <link rel="stylesheet" href="community122.css?v=128" />
+  <link rel="stylesheet" href="features123.css?v=128" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1183,11 +1183,6 @@
               <small id="historyNote78" role="status"></small>
               <button class="history84" id="findGames84">Search game history</button>
             </article>
-          <article class="block78" id="youtubeHome108">
-            <div class="heading78"><h2>Daily Sprint</h2><button type="button" data-youtube106>Standings</button></div>
-            <small>30 seconds per puzzle · One try each</small>
-            <div class="ytFeed108" aria-live="polite"></div>
-          </article>
           <button class="card78" id="lesson78">
             <span aria-hidden="true" class="medal94 book94"></span><span class="wood78" id="lessonBoard78" aria-hidden="true"></span>
             <span class="caption78"><span class="face78">Next lesson</span><b id="next78">Lessons</b></span>
@@ -1931,12 +1926,10 @@
       </div>
     </section>
     <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
-      <div id="youtubeLab108"><button type="button" data-youtube106>Daily Sprint standings</button><div class="ytFeed108"></div></div>
       <div class="switch78 modes97" id="puzzleModes97" aria-label="Puzzle modes" role="group">
         <button data-go="double97">Double Take</button>
         <button data-go="rush">Puzzle Rush</button>
         <a href="puzzle/">Daily puzzle</a>
-        <button type="button" data-youtube106>Daily Sprint</button>
         <button data-go="guessElo">Guess the Elo</button>
         <button data-go="tactics">Starter puzzles</button>
       </div>
@@ -2177,7 +2170,6 @@
                   <div id="adminStats"></div>
                   <div class="quick116">
                     <button type="button" data-open115="analytics"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></svg><span>Player analytics<small>Usage and retention</small></span></button>
-                    <button type="button" data-youtube106><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m6 2 2-2m-8 8 3-4"/></svg><span>Daily Sprint<small>Publish daily challenges</small></span></button>
                     <button type="button" id="openFair126"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6"/></svg><span>Fair play<small>Reports and game checks</small></span></button>
                     <button type="button" id="goBeta116"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v7l-6 9q-.6 2 2 2h12q2.6 0 2-2l-6-9V3M8 14h8"/></svg><span>Beta testing<small id="betaHint116">Review applications</small></span></button>
                   </div>
@@ -2206,7 +2198,7 @@
                   <details id="pickMetrics"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10V5h5a3 3 0 0 1 6 0h5v5a3 3 0 0 1 0 6v5h-5a3 3 0 0 0-6 0H3v-5a3 3 0 0 0 0-6z"/></svg>Daily Three participation</summary>
                     <p id="metric67" role="status"></p><button type="button" id="refresh67">Refresh participation</button>
                   </details>
-                  <details id="sprint116"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4c5-3 9 3 15 0v10c-6 3-10-3-15 0"/></svg>Sprint review</summary><div id="flags116"></div></details>
+                  <details id="sprint116"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4c5-3 9 3 15 0v10c-6 3-10-3-15 0"/></svg>Archived Sprint reviews</summary><div id="flags116"></div></details>
                   <details id="discord116"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 3 1-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h10m-10 4h6"/></svg>Discord updates</summary></details>
                 </div>
               </div>
@@ -2294,10 +2286,6 @@
   <dialog id="pos113" aria-labelledby="posTitle113"><div id="posBoard113" class="board"></div></dialog>
   <dialog id="share112" aria-labelledby="shareTitle112"><div class="board" id="shareBoard112"></div></dialog>
   <dialog id="chatActions112" aria-labelledby="chatTitle112"></dialog>
-  <dialog id="yt106" aria-labelledby="yt-title106">
-    <header><h2 id="yt-title106">Daily Sprint</h2><button type="button" aria-label="Close Daily Sprint">✕</button></header>
-    <article><div class="board yt-board"></div></article>
-  </dialog>
   </main>
   <dialog id="welcome81" aria-labelledby="setupTitle81">
     <form id="profile81">
@@ -2368,7 +2356,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v127 <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v128 <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
@@ -2391,7 +2379,7 @@
 <script type="module" src="community.js?v=125"></script>
 <script type="module" src="daily.js?v=125"></script>
 <script type="module" src="hub.js?v=125"></script>
-<script type="module" src="dashboard.js?v=125"></script>
+<script type="module" src="dashboard.js?v=128"></script>
 <script type="module" src="mentor80.js?v=125"></script>
 <script type="module" src="personal84.js?v=125"></script>
 <script type="module" src="experience85.js?v=125"></script>
@@ -2400,15 +2388,14 @@
   <script type="module" src="second97.js?v=97"></script>
   <script type="module" src="coach99.js?v=125"></script>
   <script type="module" src="ghost99.js?v=99"></script>
-  <script type="module" src="race99.js?v=125"></script>
-  <script type="module" src="youtube106.js?v=125"></script>
-  <script type="module" src="growth115.js?v=125"></script>
+  <script type="module" src="race99.js?v=128"></script>
+  <script type="module" src="growth115.js?v=128"></script>
   <script type="module" src="admin116.js?v=116"></script>
   <script type="module" src="fair126.js?v=126"></script>
   <script type="module" src="club117.js?v=125"></script>
-  <script type="module" src="push118.js?v=123"></script>
+  <script type="module" src="push118.js?v=128"></script>
   <script type="module" src="custom119.js?v=123"></script>
-  <script type="module" src="routes118.js?v=125"></script>
+  <script type="module" src="routes118.js?v=128"></script>
   <script type="module" src="competition123.js?v=125"></script>
   <script type="module" src="journey123.js?v=125"></script>
   <script type="module" src="highlights123.js?v=123"></script>

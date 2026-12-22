@@ -119,9 +119,8 @@ module.exports=function admin116(){
     await panel.locator("#overview116 [data-open115=analytics]").click();
     await page.locator("#admin115 .metric115 strong").first().waitFor();
     await page.locator("#admin115 .close115").click();
-    await panel.locator("#overview116 [data-youtube106]").click();
-    await page.locator("#yt106[open] .yt-row").first().waitFor();
-    await page.locator("#yt106 header button").click();
+    assert.equal(await panel.locator("[data-youtube106]").count(),0);
+    assert.equal(await panel.locator("#sprint116").count(),1);
     await selected("overview");
 
     await tab("overview").focus();

@@ -1,11 +1,18 @@
 // The public preview stays light until a visitor opens a training destination.
 (() => {
   const el=id=>document.getElementById(id), root=el('landing86');
-  const params=new URLSearchParams(location.search);
+  let params=new URLSearchParams(location.search);
   const fragment=new URLSearchParams(location.hash.slice(1));
   // Route by known app destinations. Social apps add arbitrary tracking parameters.
   const reserved=["account","join","go","play","study","puzzle","lesson","player","friend","pick","daily",
     "rescue","exhibition","code","error","error_description","access_token","refresh_token","token_hash","type"];
+  // Older video links should follow the normal Puzzles flow, including guest access.
+  // Keep sign-in callbacks and invitations intact, even when they include a go parameter.
+  if(!location.hash && params.getAll("go").length===1 && ["sprint","youtube"].includes(params.get("go")) &&
+     !params.has("race") && !reserved.some(key=>key!=="go" && params.has(key))){
+    params=new URLSearchParams({go:"lab"});
+    history.replaceState(history.state,"","?"+params);
+  }
   const member=window.academyLocalProfile && window.academyLocalProfile!=="guest";
   const destination=params.get("go");
   const studyPages=new Set(["home","arena","library","train","review","paths","tactics","dailyThree","rush","lab","captures","coach","watch","players","study","guessElo","analysisBoard","gameReview","explorer","chessClock","editor","scanner","endings","importGame","progress","activity66","settings","support","journal84"]);

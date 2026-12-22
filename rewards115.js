@@ -113,21 +113,6 @@ function chest117(root,data,busy,open,collection) {
 
 function guide117(parent,group,data){
   parent.replaceChildren();
-  if(group==="youtube" && data.youtube){
-    const {current,best,today}=data.youtube;
-    const line=add(parent,"div","between115");
-    add(line,"strong","","Daily Sprint streak · "+days(current));
-    add(line,"b","","Best · "+days(best));
-    add(parent,"div","",today==="solved"?"Today counts toward your streak.":today==="none"?
-      "No challenge published yet today.":"Solve one of today’s challenges to count this day.");
-    add(parent,"div","","One solve per Pacific day keeps your streak going. Days without a published challenge are skipped.");
-    const link=document.querySelector("#youtubeHome108 [data-youtube106]");
-    if(link){
-      const view=add(parent,"button","record115","Daily Sprint");
-      view.append(icon("arrow"));
-      view.onclick=()=>{parent.closest("dialog")?.close();link.click();};
-    }
-  }
   if(group==="chest" && data.chest){
     const owned=data.items.filter(i=>i.group==="chest"&&i.unlocked).length;
     const remaining=7-data.chest.count%7;
@@ -147,6 +132,8 @@ export function mountRewards115(root,data) {
   panel.id="rewards115";
   const owner=window.academyLocalProfile;
   let group="login",busy=false;
+  // Keep previously earned cosmetics usable without offering retired achievements.
+  const available=()=>data.items.filter(i=>i.group!=="youtube" || i.unlocked);
   const chest=add(panel,"div","chest117");
   const notice=add(panel,"div","notice117");
   notice.setAttribute("role","status");
@@ -187,7 +174,8 @@ export function mountRewards115(root,data) {
     chest117(chest,data,busy,claim,showCollection);
     training(add(overview,"div","training115"),data);
     daily(add(overview,"div","daily115"),data);
-    summary.textContent=data.items.filter(i=>i.unlocked).length+" / "+data.items.length+" unlocked";
+    const items=available();
+    summary.textContent=items.filter(i=>i.unlocked).length+" / "+items.length+" unlocked";
   }
   const filters=add(panel,"div","filters115");
   filters.setAttribute("role","group");
@@ -282,7 +270,7 @@ export function mountRewards115(root,data) {
     for(const filter of filters.children)filter.setAttribute("aria-pressed",filter.dataset.group===group);
     guide117(guide,group,data);
     list.replaceChildren();
-    for(const item of data.items.filter(i=>i.group===group)){
+    for(const item of available().filter(i=>i.group===group)){
       const card=add(list,"div","award115");
       const active=data[item.kind]===item.id;
       const frame=item.kind==="frame";
@@ -313,9 +301,10 @@ export function mountRewards115(root,data) {
   refresh();
   const categories={...groups};
   if(data.chest){
-    Object.assign(categories,{chest:"Chest",youtube:"Sprint",prestige:"Prestige"});
+    Object.assign(categories,{chest:"Chest",prestige:"Prestige"});
     filters.classList.add("extended117");
   }
+  if(available().some(i=>i.group==="youtube"))categories.youtube="Legacy";
   for(const [key,name] of Object.entries(categories)){
     const filter=add(filters,"button","",name);
     filter.dataset.group=key;
