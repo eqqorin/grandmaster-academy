@@ -1,0 +1,21 @@
+name: Build Academy position index
+on:
+  push:
+    branches: [qa-study-v143]
+permissions:
+  contents: write
+jobs:
+  positions:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm install --ignore-scripts --no-save --no-package-lock chessops@0.15.0
+          node tools/index-positions143.mjs
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -- assets/positions143
+          git commit -m "Index 102,000 tournament games by position and continuation [skip ci]"
+          git push origin HEAD:qa-study-v143
