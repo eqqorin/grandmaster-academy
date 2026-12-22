@@ -45,7 +45,7 @@ const workers=[];
 globalThis.document={body:page,createElement:()=>new Node()};
 globalThis.window=Object.assign(new EventTarget(),{academyPiece:()=>new Node(),inMatch:true});
 globalThis.Worker=class {
-  constructor(url){assert.ok(url.pathname.endsWith("/assets/stockfish.js"));workers.push(this)}
+  constructor(url){assert.ok(url.pathname.endsWith("/assets/sf19/stockfish-19-lite-single.js"));workers.push(this)}
   send(data){this.onmessage({data})}
   postMessage(text){this.last=text}
   terminate(){this.stopped=true}

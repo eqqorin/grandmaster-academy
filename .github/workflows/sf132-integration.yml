@@ -1,0 +1,54 @@
+name: Academy release integration checks
+on:
+  push:
+    branches: ["codex/stockfish-19-review-132"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright && python -m playwright install --with-deps chromium webkit
+      - run: python tests/review132.py
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/assets122-99.mjs tests/puzzle-analysis97.mjs tests/account131.mjs tests/verify-adult.mjs tests/voice-client.mjs tests/fair-engine126-99.mjs
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: |
+          deno --version
+          deno check --no-lock supabase/functions/academy-push/index.ts
+          deno eval --no-lock "
+            import * as push from 'npm:web-push@4.0.0';
+            import {handle} from './supabase/functions/academy-push/delivery.mjs';
+            const req=new Request('https://example.invalid',{method:'POST',headers:{'x-academy-wake':crypto.randomUUID()}});
+            const r=await handle(req,push,async(op,p)=>{if(op==='claim')return {setup:true};if(op==='initialize')return true; throw Error('unexpected')},()=>{throw Error('no network')});
+            if(!(await r.json()).ready)throw Error('push failed');
+            console.log('self check passed');
+          "

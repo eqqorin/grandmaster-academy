@@ -591,8 +591,7 @@
   <script type="module" src="beta-status100.js?v=132"></script>
   <script type="module" src="beta-account100.js?v=123"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
-  <link rel="stylesheet" href="features123.css?v=130" />
-  <link rel="stylesheet" href="safety131.css?v=132" />
+  <link rel="stylesheet" href="features123.css?v=132" />
   </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1613,7 +1612,7 @@
             <label>Default depth<select id="depth84"><option value="8">Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option><option value="18">Extended · 18</option></select></label>
             <label>Candidate lines<select id="pv84"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
           </div>
-          <small>Choose up to 10 legal continuations in Analysis board and Game review. More lines and higher depths take longer. The engine runs on this device.</small>
+          <small>Stockfish 19 Lite is the default. Choose up to 10 legal continuations in Analysis board and Game review. More lines and higher depths take longer. The engine runs on this device.</small>
           <button id="clear84">Clear cached reviews</button>
         </details>
         <small id="prefsStatus84" role="status">Account sync includes training and recent reviews. Clear cached analysis on shared devices.</small>
@@ -1778,7 +1777,7 @@
         <h2>Game review</h2>
         <label><span>My side</span> <select aria-label="My side" id="trainingSide"><option value="w">White</option><option value="b">Black</option></select></label>
         <button data-go="journal84">My games</button>
-        <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Depth &amp; PGN</button>
+        <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Engine, depth &amp; PGN</button>
         <button id="reviewStop" hidden disabled>Stop</button>
       </div>
       <div class="panel" id="reviewSetup">
@@ -1786,10 +1785,12 @@
         <label for="reviewPGN">Paste a game in PGN format</label>
         <textarea id="reviewPGN" aria-label="Game review PGN" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 …" spellcheck="false"></textarea>
         <div class="controls">
+          <label>Stockfish 19 <select id="reviewEngine132" autocomplete="off" aria-describedby="engineHelp132"><option value="lite" selected>Lite · 1.9 MB</option><option value="full">Full · 99 MB</option></select></label>
           <label>Engine depth <select id="depth"><option value="8" selected>Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option><option value="18">Extended · 18</option></select></label>
           <label>Stockfish lines <select id="reviewLines123"></select></label>
           <button class="primary" id="reviewStart">Analyze game</button>
         </div>
+        <small id="engineHelp132">Stockfish 19 Lite runs on this device.</small>
         <small>Choose your side to save missed moves for practice. Positive scores favor White.</small>
       </div>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
@@ -2381,18 +2382,18 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v131 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v132 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
   </footer>
   <button id="exit84" hidden>Exit focus</button>
   <template id="app81">
   <script defer src="mate.js?v=123"></script><script defer src="sound.js?v=117"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=125"></script>
   <script type="module" src="previous97.js?v=125"></script>
-  <script type="module" src="arena.js?v=125"></script>
+  <script type="module" src="arena.js?v=132"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=120"></script>
   <script defer src="coach.js?v=97"></script>
-  <script defer src="review.js?v=123"></script>
+  <script defer src="review.js?v=132"></script>
   <script defer src="navigation.js?v=115"></script>
   <script type="module" src="academy.js?v=125"></script>
   <script type="module" src="online.js?v=125"></script>
@@ -2401,7 +2402,7 @@
   <script type="module" src="players.js?v=131"></script>
 <script type="module" src="discord-admin.js?v=123"></script>
 <script type="module" src="study.js?v=125"></script>
-<script type="module" src="boards.js?v=125"></script>
+<script type="module" src="boards.js?v=132"></script>
 <script type="module" src="community.js?v=125"></script>
 <script type="module" src="daily.js?v=125"></script>
 <script type="module" src="hub.js?v=125"></script>
@@ -2411,7 +2412,7 @@
 <script type="module" src="experience85.js?v=125"></script>
   <script type="module" src="dna97.js?v=125"></script>
   <script type="module" src="double97.js?v=99"></script>
-  <script type="module" src="second97.js?v=97"></script>
+  <script type="module" src="second97.js?v=132"></script>
   <script type="module" src="coach99.js?v=125"></script>
   <script type="module" src="ghost99.js?v=99"></script>
   <script type="module" src="race99.js?v=129"></script>

@@ -9,18 +9,18 @@
   <meta name="description" content="Step through three finished sample games with a move-by-move explanation. See two checkmates and a draw without creating an account.">
   <link rel="canonical" href="https://gmacademy.app/demo/">
   <link rel="icon" href="../assets/64.png">
-  <link rel="stylesheet" href="./demo.css">
+  <link rel="stylesheet" href="./demo.css?v=132">
   <title>Game review demo | Grandmaster Academy</title>
 </head>
 <body>
   <header>
     <a class="brand" href="../"><img src="../assets/192.png" alt="" width="42" height="42">Grandmaster Academy</a>
-    <a href="../about/">About</a>
+    <a href="#guide">Review guide</a>
   </header>
   <main>
     <div class="intro">
       <h1>Game review demo</h1>
-      <p>Replay three finished samples with written notes. Run Stockfish on a position if you like. No account needed.</p>
+      <p>Explore three finished games with notes and Stockfish 19. No account needed.</p>
     </div>
     <p id="loading">The interactive board needs JavaScript and the Academy’s chess files.
       <a href="./">Reload the demo</a> or <a href="../about/">read about the Academy</a>.</p>
@@ -59,15 +59,20 @@
             <button id="key">Key position</button>
             <button id="flip" aria-pressed="false">Flip board</button>
           </div>
-          <div class="engine">
-            <button id="analyze">Analyze position</button>
+          <div class="engine" role="group" aria-label="Analyze with Stockfish 19">
+            <select id="engineMode" aria-label="Stockfish 19 version and download size" autocomplete="off">
+              <option value="lite" selected>Lite · ~1.9 MB</option>
+              <option value="full">Full · ~99 MB</option>
+            </select>
             <select id="depth" aria-label="Stockfish search depth">
               <option value="8">Depth 8</option>
               <option value="12">Depth 12</option>
               <option value="16">Depth 16</option>
               <option value="18">Depth 18</option>
             </select>
+            <button id="analyze" aria-describedby="engineHint">Analyze position</button>
           </div>
+          <p id="engineHint">Stockfish 19 loads only when you analyze.</p>
           <p id="evaluation" role="status" aria-atomic="true"></p>
           <h3>Moves</h3>
           <div id="moves" role="group" aria-label="Jump to a move"></div>
@@ -75,7 +80,28 @@
         </div>
       </div>
     </section>
-    <p class="disclosure">This read-only demo saves no progress. Analyze position loads stockfish.js 10.0.2 in your browser and suggests one move. The engine may choose a different move from the sample. Sign in to play and review your own games. <a href="../about/#engine">How game review works</a></p>
+    <section id="guide" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <h2 id="guide-title">Review guide</h2>
+        <a class="pgn" href="./academy-samples.pgn" download="academy-samples.pgn">Download all three games (.pgn) ↓</a>
+      </div>
+      <p>These examples use fictional players. Each replay opens at a key decision. Choose <strong>Analyze position</strong> for an engine suggestion, then step forward to compare it with the move played. The notes are written separately. No player data or saved progress is involved.</p>
+      <div class="reviewFacts">
+        <div><h3>Engine and depth</h3>
+          <p>Stockfish.js 19.0.2 runs locally. Lite starts at depth 8. You can select 12, 16 or 18 and opt into Full. The demo shows one line. Signed-in Game Review supports ten.</p>
+          <a href="../about/#engine">Engine details and source</a></div>
+        <div><h3>Who runs it</h3>
+          <p>Russell Alexander runs and funds the Academy in the United States. He plans to keep it free, without ads or subscriptions. No titled grandmaster is on staff or endorses the site.</p>
+          <a href="../about/#operator">About the Academy</a></div>
+        <div><h3>Account safety</h3>
+          <p>Membership is 13+ by self-declaration. Match text chat requires both players’ consent. Members can use lobby chat and message mutual friends. Voice is locked while adult ID verification is unavailable.</p>
+          <a href="../terms/#age">Age and chat rules</a></div>
+        <div><h3>Privacy and support</h3>
+          <p>Supabase handles sign-in and game records. Read what we retain, <a href="../privacy/#delete">how to delete an account</a> and where to report concerns. Never send ID documents in chat or email.</p>
+          <a href="mailto:Eqqorin@gmail.com">Eqqorin@gmail.com</a></div>
+      </div>
+      <a href="#viewer">Back to the games ↑</a>
+    </section>
   </main>
   <footer>
     <nav aria-label="Academy links">
@@ -83,6 +109,6 @@
     </nav>
     <a href="../LICENSES.md">Credits</a>
   </footer>
-  <script type="module" src="./demo.js"></script>
+  <script type="module" src="./demo.js?v=132"></script>
 </body>
 </html>

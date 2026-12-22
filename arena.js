@@ -10,11 +10,13 @@ const el = (x) => document.getElementById(x);
 try {
   const { Chess } = await import("./assets/chess.mjs");
   window.AcademyRules = Chess;
-  let worker = null,
+  const enginePath="./assets/sf19/stockfish-19-lite-single.js";
+  let worker = null, deadline,
     request = 0;
   window.addEventListener("liveStart", stopEngine);
   function stopEngine() {
     request++;
+    clearTimeout(deadline);
     if (worker) {
       worker.terminate();
       worker = null;
@@ -23,30 +25,24 @@ try {
   function engineSearch(fen, playMove) {
     stopEngine();
     let token = request;
-    el("engineinfo").textContent = "Loading Stockfish…";
+    el("engineinfo").textContent = "Loading Stockfish 19 Lite…";
     try {
-      worker = new Worker("./assets/stockfish.js");
-      let w = worker,
-        ready = false;
-      let timeout = setTimeout(() => {
-        if (token === request && !ready) {
-          stopEngine();
-          el("engineinfo").textContent =
-            "Stockfish unavailable. Select another opponent.";
-        }
-      }, 15000);
-      w.onerror = () => {
-        clearTimeout(timeout);
+      worker = new Worker(enginePath);
+      let w = worker, identified=false;
+      w.onerror = w.onmessageerror = () => {
         if (token === request) {
           stopEngine();
           el("engineinfo").textContent =
-            "Stockfish failed to load. Select another opponent.";
+            "Stockfish 19 Lite is unavailable. Retry or select another opponent.";
         }
       };
+      deadline=setTimeout(w.onerror,60000);
       w.onmessage = (e) => {
         if (token !== request) return;
-        let line = String(e.data);
+        let line = String(e.data).trim();
+        if(line==="id name Stockfish 19 Lite WASM")identified=true;
         if (line === "uciok") {
+          if(!identified)return w.onerror();
           w.postMessage(
             "setoption name Skill Level value " +
               (playMove ? el("strength").value : 20),
@@ -54,8 +50,8 @@ try {
           w.postMessage("isready");
         }
         if (line === "readyok") {
-          ready = true;
-          clearTimeout(timeout);
+          clearTimeout(deadline);
+          deadline=setTimeout(w.onerror,15000);
           w.postMessage("position fen " + fen);
           w.postMessage("go movetime " + (playMove ? 700 : 1800));
         }
@@ -245,17 +241,22 @@ try {
       el("responses").replaceChildren(retry);
     }
     try {
-      const w = (worker = new Worker("./assets/stockfish.js"));
-      const deadline = setTimeout(fail, 20000);
-      w.onerror = fail;
+      const w = (worker = new Worker(enginePath));
+      deadline = setTimeout(fail, 60000);
+      w.onerror = w.onmessageerror = fail;
+      let identified=false;
       w.onmessage = ({ data }) => {
         if (token !== request || g.fen() !== fen || !sim()) return;
-        const s = String(data);
+        const s = String(data).trim();
+        if(s==="id name Stockfish 19 Lite WASM")identified=true;
         if (s === "uciok") {
+          if(!identified)return fail();
           w.postMessage("setoption name MultiPV value 10");
           w.postMessage("setoption name Skill Level value 20");
           w.postMessage("isready");
         } else if (s === "readyok") {
+          clearTimeout(deadline);
+          deadline=setTimeout(fail,20000);
           w.postMessage("position fen " + fen);
           w.postMessage("go depth 11 movetime 2500");
         }

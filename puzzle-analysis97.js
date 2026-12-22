@@ -3,6 +3,8 @@ import { Chess } from "./assets/chess.mjs";
 const names = { k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn" };
 const side = color => color === "w" ? "White" : "Black";
 const uci = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
+const engine = "Stockfish 19 Lite";
+const targetDepth = 12;
 const moveNumber = game => game.fen().split(" ")[5] + (game.turn() === "w" ? ". " : "… ");
 
 // Copy the completed puzzle into a separate timeline. No caller-owned game,
@@ -122,7 +124,7 @@ export function analyzePuzzle97(puzzle) {
   const note = make(panel,"p","","pa97note");
   note.setAttribute("aria-live","polite");
   const engineBox = make(panel,"div","","pa97eval");
-  const analyze = button(engineBox,"Analyze with Stockfish","pa97engine",evaluate);
+  const analyze = button(engineBox,"","pa97engine",evaluate);
   const status = make(engineBox,"div","","pa97status");
   status.setAttribute("role","status");
   function stop() {
@@ -145,7 +147,7 @@ export function analyzePuzzle97(puzzle) {
     status.replaceChildren();
     make(status,"span",result.evaluation || "Suggested line");
     make(status,"strong",result.line);
-    analyze.textContent = "Stockfish · Depth 12";
+    analyze.textContent = engine+" · Depth "+result.depth;
     analyze.disabled = true;
   }
   function show(i) {
@@ -164,7 +166,7 @@ export function analyzePuzzle97(puzzle) {
     prev.disabled = !i;
     next.disabled = i===steps.length-1;
     analyze.disabled = !!s.over;
-    analyze.textContent = "Analyze with Stockfish";
+    analyze.textContent = "Analyze with "+engine;
     status.textContent = s.over ? "Game over. Step back to analyze an earlier move." : "";
     if (cache.has(i)) report(cache.get(i));
   }
@@ -172,32 +174,49 @@ export function analyzePuzzle97(puzzle) {
     if (window.inMatch || closed) return close();
     if (analyze.disabled) return;
     const fen = steps[cursor].fen;
-    let info = "";
+    let info = "", depth = 0;
     const fail = () => {
       stop();
       analyze.disabled = false;
       analyze.textContent = "Retry Stockfish";
       status.textContent = "Stockfish is unavailable. You can still review the solution.";
     };
-    status.textContent = "Analyzing this position…";
+    status.textContent = "Loading "+engine+"…";
     analyze.disabled = true;
     try {
-      const w = worker = new Worker(new URL("./assets/stockfish.js",import.meta.url));
-      timer = setTimeout(fail,20000);
-      w.onerror = () => { if (w===worker) fail(); };
+      // The single-threaded worker fetches its matching WASM file on first use.
+      const w = worker = new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+      const failed = () => { if (w===worker && !closed) fail(); };
+      timer = setTimeout(failed,30000);
+      w.onerror = w.onmessageerror = failed;
       w.onmessage = event => {
         if (w!==worker || closed) return;
         if (window.inMatch) return close();
         const text = String(event.data).trim();
-        if (text==="uciok") w.postMessage("isready");
-        if (text==="readyok") {
-          w.postMessage("position fen "+fen);
-          w.postMessage("go depth 12");
+        if (text==="uciok") {
+          w.postMessage("setoption name Skill Level value 20");
+          w.postMessage("isready");
         }
-        if (text.startsWith("info ") && text.includes(" score ") && text.includes(" pv ")) info = text;
+        if (text==="readyok") {
+          clearTimeout(timer);
+          timer = setTimeout(failed,30000);
+          status.textContent = "Analyzing this position…";
+          w.postMessage("position fen "+fen);
+          w.postMessage("go depth "+targetDepth);
+        }
+        if (text.startsWith("info depth ") && !/lowerbound|upperbound/.test(text) &&
+            text.includes(" score ") && text.includes(" pv ")) {
+          const current = Number(text.split(/\s+/)[2]);
+          if (Number.isInteger(current) && current>0 && current>=depth) {
+            depth = current;
+            info = text;
+          }
+        }
         if (text.startsWith("bestmove ")) {
           try {
-            const result = engineLine97(fen,text.split(/\s+/)[1],info);
+            const best = text.split(/\s+/)[1];
+            if (!depth || info.match(/\bpv\s+(\S+)/)?.[1]!==best) return fail();
+            const result = { ...engineLine97(fen,best,info), depth };
             stop();
             cache.set(cursor,result);
             report(result);

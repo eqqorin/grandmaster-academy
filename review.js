@@ -18,9 +18,21 @@
     touched = false,
     headers = {},
     analyzed = null,
-    analyzedDepth = null, analyzedPV = null,
+    analyzedDepth = null, analyzedPV = null, analyzedEngine = "",
     complete = false,
     cancelWait;
+  const variant=E("reviewEngine132");
+  let requestedFull=false;
+  function chooseEngine(full){
+    requestedFull=full;
+    variant.value=full?"full":"lite";
+    E("engineHelp132").textContent=full
+      ? "Full uses a larger neural network. Analyzing may download about 99 MB and use more memory."
+      : "Lite runs on this device. Select Full for the larger neural network.";
+  }
+  chooseEngine(false);
+  variant.onchange=()=>chooseEngine(variant.value==="full");
+  window.addEventListener("pageshow",event=>{if(event.persisted)chooseEngine(false);});
   function add(root, tag, text, cls) {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -31,7 +43,7 @@
   function setup(open) {
     E("reviewSetup").hidden = !open;
     E("edit70").setAttribute("aria-expanded", String(open));
-    E("edit70").textContent = open ? "Close" : "Depth & PGN";
+    E("edit70").textContent = open ? "Close" : "Engine, depth & PGN";
   }
   function stop() {
     run++;
@@ -39,7 +51,7 @@
     cancelWait = null;
     worker?.terminate();
     worker = null;
-    E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = false;
+    variant.disabled = E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = false;
     E("reviewStop").hidden = E("reviewStop").disabled = true;
     E("edit70").hidden = !rows.length;
     setup(!rows.length);
@@ -92,7 +104,9 @@
   // Analyze only after an explicit review request, never during live play.
   window.academyReview = (pgn, side, id) => {
     if (window.inMatch) return;
-    const reuse = rows.length && analyzed === pgn && analyzedDepth === E("depth").value && analyzedPV===E("pv84").value &&
+    // History and post-game buttons never trigger a large network transfer.
+    chooseEngine(false);
+    const reuse = rows.length && analyzedEngine==="Lite" && analyzed === pgn && analyzedDepth === E("depth").value && analyzedPV===E("pv84").value &&
       (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
@@ -657,15 +671,18 @@
     // Preserve a manually selected move and board orientation as scores arrive.
     if (chosen === i) board(r);
   }
-  E("reviewStart").onclick = () => startReview();
-  async function startReview(id) {
+  E("reviewStart").onclick = () => startReview(undefined,requestedFull && variant.value==="full");
+  async function startReview(id,full=false) {
     if (window.inMatch) return;
     reset();
     const token = run;
+    chooseEngine(full);
+    analyzedEngine=full?"Full":"Lite";
+    const title="Stockfish 19 "+analyzedEngine;
     analyzed = input.value;
     analyzedDepth = E("depth").value;
     analyzedPV=E("pv84").value||"1";
-    E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
+    variant.disabled = E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
       status("Opening game…");
@@ -680,7 +697,7 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
-      const cacheID=JSON.stringify(["analysis85",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const cacheID=JSON.stringify(["analysis85","stockfish@19.0.2",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
       const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
         c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
       if(hit){
@@ -692,8 +709,8 @@
       replay(moves);
       reviewOpened(id);
       const catalog=openingLine(moves,Chess);
-      status("Starting Stockfish · Depth " + analyzedDepth);
-      worker = new Worker("./assets/stockfish.js");
+      status("Loading "+title+(full?" · About 99 MB on first use":" · About 1.9 MB on first use"));
+      worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
       let w = worker;
       function wait(command, match, ms = 20000) {
         return new Promise((resolve, reject) => {
@@ -705,12 +722,12 @@
             clearTimeout(timer);
             reject(Error("Review stopped."));
           };
-          w.onerror = () => {
+          w.onerror = w.onmessageerror = () => {
             clearTimeout(timer);
             reject(Error("Engine could not load."));
           };
           w.onmessage = (e) => {
-            let line = String(e.data);
+            let line = String(e.data).trim();
             if (match(line)) {
               clearTimeout(timer);
               cancelWait = null;
@@ -720,9 +737,15 @@
           w.postMessage(command);
         });
       }
-      await wait("uci", (s) => s === "uciok");
+      let name="";
+      await wait("uci", (s) => {
+        if(s.startsWith("id name "))name=s.slice(8);
+        return s==="uciok";
+      },full?180000:60000);
+      if(name!==(full?"Stockfish 19 WASM":"Stockfish 19 Lite WASM"))throw Error("Unexpected engine version. Reload the Academy.");
       w.postMessage("setoption name Skill Level value 20");
       await wait("isready", (s) => s === "readyok");
+      w.postMessage("ucinewgame");
       const theory=await catalog;
       if(token!==run)return;
       let size=1;
@@ -746,7 +769,7 @@
             (forced ? " searchmoves " + forced : ""),
           (s) => {
             let m = s.match(/score (cp|mate) (-?\d+)/);
-            if (m && !/lowerbound|upperbound/.test(s)) {
+            if (m && !/lowerbound|upperbound/.test(s) && Number(s.match(/\bdepth (\d+)/)?.[1])===Number(analyzedDepth)) {
               const rank=Number(s.match(/multipv (\d+)/)?.[1]||1);
               if(target>1&&rank>=1&&rank<=target&&s.includes(" pv "))candidates[rank-1]=s.split(" pv ")[1];
               if(rank!==1)return false;
@@ -764,7 +787,8 @@
           best =
             b
               .moves({ verbose: true })
-              .find((m) => m.from + m.to + (m.promotion || "") === u)?.san || u;
+              .find((m) => m.from + m.to + (m.promotion || "") === u)?.san;
+        if(!best||pv.trim().split(/\s+/)[0]!==u)throw Error("The engine did not return a reliable line for this move.");
         if (forced && forced !== u)
           throw Error("Engine could not verify the played move.");
         const lines=candidates.map(seq=>{
@@ -780,7 +804,7 @@
         if (token !== run) return;
         let m = moves[i],
           played = m.from + m.to + (m.promotion || "");
-        status(`Stockfish · Depth ${analyzedDepth} · Move ${i + 1} of ${moves.length}`);
+        status(`${title} · Depth ${analyzedDepth} · Move ${i + 1} of ${moves.length}`);
         let prev = await evaluate(m.before);
         if (token !== run) return;
         let next = played === prev.u ? prev : await evaluate(m.before, played);
@@ -918,7 +942,8 @@
     } catch (e) {
       if (token!==run)return;
       stop();
-      status(e.message || "Could not review the game.");
+      if(full && rows.length){chooseEngine(false);setup(true);}
+      status((e.message || "Could not review the game.")+(full && rows.length?" Select Analyze game to retry with Lite.":""));
       if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
     }
   }
@@ -929,7 +954,7 @@
       window.dispatchEvent(new CustomEvent("review66", { detail: rows }));
       stop();
       status(
-        "Review complete · " +
+        "Review complete · Stockfish 19 "+analyzedEngine+" · " +
           rows.length +
           (rows.length === 1
             ? " move analyzed · Depth "

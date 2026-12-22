@@ -116,9 +116,10 @@ h2 { font: 700 29px/1.25 var(--heading); margin-block: 4px 6px; }
 .tools { gap: 10px; margin-block: 14px 10px; }
 .tools button { flex: 1; }
 #key { color: var(--gold); background: #383032; border-color: #69533e; }
-.engine { display: flex; gap: 10px; flex-wrap: wrap; }
-#analyze { flex: 1 1 auto; font-size: 14px; color: var(--gold); }
-#depth { padding-inline: 7px; }
+.engine { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.engine select { width: 100%; min-width: 0; padding-inline: 7px; background: #302d3b; }
+#analyze { grid-column: 1 / -1; font-size: 14px; color: var(--gold); }
+#engineHint { color: var(--muted); font-size: 13px; margin-top: 6px; }
 .engine :disabled { opacity: .55; cursor: default; }
 #evaluation { color: var(--gold); font-size: 14px; margin-block: 10px 14px; }
 #evaluation:empty { margin-top: 0; }
@@ -155,4 +156,25 @@ h3 { font-size: 16px; margin-bottom: 10px; }
   .controls { gap: 6px; margin-top: 9px; }
   .tools { margin-bottom: 12px; }
   h2 { font-size: 25px; }
+}
+@media (max-width: 350px) {
+  .engine { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+#guide {margin:32px auto 28px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:8px}
+#guide p {color:var(--muted);line-height:1.62;max-width:78ch;margin:6px 0 10px}
+#guide strong {color:var(--ink)}
+.guide-heading {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.guide-heading h2,#guide h3 {margin:0}
+.pgn {border:1px solid #846b44;border-radius:9px;font-size:14px;font-weight:700;padding:12px 16px;text-decoration:none;background:#322a28}
+.reviewFacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin:22px 0}
+.reviewFacts>div {padding-top:16px;border-top:1px solid var(--line)}
+.reviewFacts p,.reviewFacts a {font-size:15px}
+.reviewFacts h3 {color:var(--ink);font:700 20px/1.35 var(--heading)}
+#analyze {background:var(--gold);color:#221b0f;border-color:var(--gold)}
+#analyze:hover {background:#ffe8bf;color:#111}
+@media(max-width:760px){
+  .reviewFacts{grid-template-columns:1fr;gap:18px}
+  #guide {margin:22px 0}
+  header a:last-child{white-space:nowrap}
+  .brand{min-width:0}
 }
