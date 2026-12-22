@@ -39,8 +39,8 @@ begin
 
   -- Normalize common lookalikes, leetspeak and deliberate word splitting.
   folded := translate(raw, 'аесорхуіјѕкмтвнαεοικτχρνυıłøđæß', 'aecopxyijskmtbhaeoiktxpvyilodas');
+  words := ' '||regexp_replace(translate(folded,'01345789@$','oieastbgas'), '[^a-z]+', ' ', 'g')||' ';
   folded := translate(folded,'01345789@$!|+','oieastbgasilt');
-  words := ' '||regexp_replace(translate(raw,'01345789@
   compact := regexp_replace(folded,'[^a-z]','','g');
   reduced := regexp_replace(compact,'([a-z])\1+', '\1','g');
 
@@ -61,61 +61,18 @@ begin
     return 'unsafe';
   end if;
 
-  if reduced ~ '(sexual|sexchat|wantsex|havesex|sendmea?pic|fcku$|fuku$|stfu|dumbitch|bichyou|urtrash|stupididiot|youarestupid|yourestupid|kilyourself|idiot$|idiots$|loser$|fagots?|shutup|fukof|suckmy|kilurself|fuking|bastard|whatsurage|howoldareyou|telev?gram|snapchat|discord|watsapp|whatsap)' or
+  if reduced ~ '(sexual|sexchat|wantsex|havesex|sendmea?pic|fcku$|fuku$|stfu|dumbitch|bichyou|urtrash|stupididiot|youarestupid|yourestupid|kilyourself|idiot$|idiots$|loser$|fagots?|shutup|fukof|suckmy|kilurself|fuking|bastard|whatsurage|howoldareyou|telegram|snapchat|discord|watsap|whatsap)' or
      words ~ ' (sex|sexual|sexy|sext|sexting|naked|nudes?|porn|xxx|horny|nsfw|fetish|boobs?|dicks?|pussy|penis|vagina|cock|tits|anal|rape|rapist|molest|pedophile|predator|incest|orgasm|only fans|hentai) ' or
-     reduced ~ '(porn|nudes|sendnude|sexting|sexy|naked|blowjob|handjob|dickpic|fuck|fukyou|fukoff|fckyou|fckoff|shithead|bulshit|bitch|bastard|ashole|arsehole|motherfuc|whore|slut|dumbas|jackas|prick|cunt|niger($|s$)|niga($|s$)|fagot|retard|kike|heilhitler|whitesuprem|whitepower)' or
+     reduced ~ '(porn|nudes|sendnude|sexting|sexy|naked|blowjob|handjob|dickpic|fuck|fukyou|fukoff|fckyou|fckoff|shithead|bulshit|bitch|bastard|ashole|arsehole|motherfuc|whore|slut|dumbas|jackas|prick|cunt|niger(s)?$|niga(s)?$|fagot|retard|kike|heilhitler|whitesuprem|whitepower)' or
      words ~ ' (wtf|stfu|gtfo|fk u|f u|fu|fck|fuk|shit|shut up|idiot|idiots|dumb|stupid|moron|trash|loser|losers|noob|noobs|garbage|scum|ugly|worthless|useless|pathetic|disgusting|idiotic|dumbass|ass|asshole|bastard|biatch|bich|fag|nazi|racist|retarded|kill yourself|kys|go die|piss off|go away forever|screw you|you suck|you re bad|you are bad|ur bad|u suck|go cry|cry more|uninstall|clown|ez trash) ' or
-     reduced ~ '(gokilyourself|kilyourself|kilurself|endyourlife|kysnow|kysloser|gohangyourself|hopeyoudie|godie|kilyou($|now)|kilyourfamily|wishyouweredead|godie|dropdead|hurtyou|ihateyou|findwhereyou|doxyou|youreanidiot|youareanidiot|youaretrash|yousuck|hate(blacks?|whites?|asians?|jews?|muslims?|gays?|trans|women|men|immigrants?))' or
+     reduced ~ '(gokilyourself|kilyourself|kilurself|endyourlife|kysnow|kysloser|gohangyourself|hopeyoudie|godie|kilyou($|now)|kilyourfamily|wishyouweredead|dropdead|hurtyou|ihateyou|findwhereyou|doxyou|youreanidiot|youareanidiot|youaretrash|yousuck|hate(blacks?|whites?|asians?|jews?|muslims?|gays?|trans|women|men|immigrants?))' or
      words ~ ' (kill|hate|ban|deport|death to|gas|attack|exterminate|shoot) (all |the |you |those )?(black people|white people|blacks|whites|asians|jews|muslims|gays|trans people|immigrants|women|men|girls|boys|indians|arabs|christians|gay people) ' or
-     words ~ ' (i will|i ll|im gonna|i m going to|gonna|i can|let me|go|should|i want to|i m gonna) (kill|hurt|stab|shoot|beat up|rape|dox|doxx|swat|murder|find|harm) (you|u|your|ur|him|her|them|myself) ' then
+     words ~ ' (i will|i ll|im gonna|i m going to|gonna|i can|let me|go|should|i want to|i m gonna) (kill|hurt|stab|shoot|beat up|rape|dox|doxx|swat|murder|find|harm) (you|u|your family|ur family|him|her|them|myself) ' then
     return 'abuse';
   end if;
   if compact ~ '(iam|im|thisis|messagingfrom|official|iworkfor)(the|an|a|grandmasteracademy|academy|gma)?(admin|moderator|modteam|supportteam|staff|owner|founder|eqqorin|eqqo|supportagent)' or
      words ~ ' (free money|gift card|giftcard|cashapp|paypal|venmo|buy now|click here|click my|click this|join my|claim your|win money|free elo|elo boost|boost your rating|sell my account|selling accounts|free coins|crypto|bitcoin|promo code|only today|bet now|casino|send money|send cash|send funds|free followers|limited offer|earn money|use my code|sell you|account recovery|verify your account|confirm your password|give me the code|share the code|i am support|i m a mod) ' or
-     raw ~ '(.)\1{10,}|\m([[:alpha:]]{2,})\M([[:space:][:punct:]]+\1\M){4,}' then
-    return 'spam';
-  end if;
-  -- Extra high-confidence phrases for international rooms. No rule set is
-  -- exhaustive. Keep reporting and blocking available in every language.
-  if raw ~ '(cuantos anos (tienes|tenes)|donde vives|tu (escuela|direccion|numero|telefono)|mandame (una )?(foto|selfie)|no (se lo )?digas a|te voy a matar|vete a la mierda|hijo de puta|que idade|quantos anos|onde voce mora|me manda (uma )?foto|filho da puta|quel age as.tu|tu as quel age|tu habites ou|envoie.moi (une )?photo|je vais te tuer|fils de pute|wie alt bist du|wo wohnst du|schick mir (ein )?foto|ich bringe dich um|halt die fresse|quanti anni hai|dove abiti|mandami una foto|сколько тебе лет|где ты живешь|пришли фото|я тебя убью|иди на хуй|كم عمرك|اين تسكن|ارسل صورتك|你几岁|你幾歲|你多大|你住在哪|发照片|發照片|去死|何歳|どこに住んで|写真を送|몇 살|어디 살아|나이가 어떻게|تلفن|kaç yaşındasın|kac yasındasın|tên thật|bao nhieu tuoi|berapa umur|ilang taon|तुम्हारी उम्र)' or
-     raw ~ '\m(puta|puto|mierda|pendejo|idiota|imbecil|cabron|putain|merde|connard|salope|arschloch|hurensohn|scheisse|cazzo|stronzo|porra|сука|блядь|хуй|дебил|идиот)\M' then
-    return 'abuse';
-  end if;
-  return null;
-end
-$screen$;
-,'oieastbgas'), '[^a-z]+', ' ', 'g')||' ';
-  compact := regexp_replace(folded,'[^a-z]','','g');
-  reduced := regexp_replace(compact,'([a-z])\1+', '\1','g');
-
-  if compact ~ '(discord|snapchat|whatsapp|telegram|tiktok|instagram|facebook|onlyfans|facetime|omegle|wechat|signalapp|messengerapp|hangouts|whatsap|wahtsapp|roblox|kikme|skypeme|addmeon|dmmeon|message me on|offplatform)' or
-     words ~ ' (snap|insta|kik|skype|gmail|outlook|hotmail|whatsap|whats app|whats your ig|your ig|send ig|my ig|ig handle|add me on|contact me on|my socials|your socials|text me|call me|private server|invite link|friend code) ' or
-     compact ~ '(sendme|giveme|whatsyour|whatismy|tellme|showme|postyour|dropyour|shareyour|cani(get|have)(your|ur)|caniget|sendyour)(snap|ig|socials|contact|phone|mobile|email|number|address|location|school|password|login|photo|pic|selfie|video|name|age|gender|handle)' then
-    return 'contact';
-  end if;
-
-  if words ~ ' (phone|mobile number|email|e mail|cell number|phone number|address|postcode|zip code|passport|password|passcode|real name|last name|full name|first name|date of birth|birthday|birth date|ssn|social security|school name|login code|reset code|verification code|sign in code|otp|login details|account details|credit card|card number|ip address) ' or
-     compact ~ '(howold(are|r)(you|u)|whats(ur|your)age|whatis(ur|your)age|where(doyou|dou|du|areyou|ru)(live|stay|from|located|go(toschool)?|at)|what(s|is)?(school|city|town|grade|country|state|street|neighborhood)(do|are|r|u|you|is)|which(school|city|town|grade|street)|yourschool|myschoolis|whereisyourhouse|mynumberis|mynameis|tellmeyourname|whatsyourrealname|areyouaminor|areyouakid|areyouaboy|areyouagirl|boyorgirl|wherecanifindyou|whereareyourparents|whenisyourbirthday)' or
-     raw ~ '\m(i[ ''’]?m|i am|aged?|im only|i am only|i turn|are you|r u) +[0-9]{1,2}\M|\m[0-9]{1,2} *(years? old|yrs? old|yo|y/o)\M|\m[0-9]{1,5} +[a-z]+( +[a-z]+)? +(street|st|road|avenue|ave|lane|drive|boulevard|blvd|rd)\M' then
-    return 'personal';
-  end if;
-  if compact ~ '(send|share|show|trade|swap|exchange|post|want|need|give|see|take|gimme|lemmeget)(me|us|your|ur|my|a|some|more|private|ofyou|myself|please){0,4}(pics?|photos?|images?|videos?|selfies?|address|number|face|body|location|cam|clothes|code)' or
-     compact ~ '(pictureof(you|me)|photoof(you|me)|videocall|turnonyour(camera|cam)|webcam|keep(it|this|ourchat)?(a)?secret|oursecret|donttell(anyone|anybody|your|ur|mom|dad|parents)|tellnoone|hide(this|it)from|delete(our|this|the)(chat|messages)|areyou(home)?alone|homealone|meet(me|up|inperson|irl|outside)|letsmeet|cometomy(place|house|room)|wheredoyouhangout|befriendsinreallife|matureforyourage|wanttodate|bemy(girl|boy)friend|date(me|you)|undress|takeoffyour|areyousingle|letstalkprivately|movetoprivate|talkoffsite)' or
-     raw ~ '(🍆|🍑|🔞|🖕|💦|🍌.{0,4}💦)' then
-    return 'unsafe';
-  end if;
-
-  if words ~ ' (sex|sexual|sexy|sext|sexting|naked|nudes?|porn|xxx|horny|nsfw|fetish|boobs?|dicks?|pussy|penis|vagina|cock|tits|anal|rape|rapist|molest|pedophile|predator|incest|orgasm|only fans|hentai) ' or
-     reduced ~ '(porn|nudes|sendnude|sexting|sexy|naked|blowjob|handjob|dickpic|fuck|fukyou|fukoff|fckyou|fckoff|shithead|bulshit|bitch|bastard|ashole|arsehole|motherf|whore|slut|dumbas|jackas|prick|cunt|niger|nigga|niga|fagot|retard|kike|heilhitler|whitesuprem|whitepower)' or
-     words ~ ' (wtf|stfu|gtfo|fk u|f u|fu|fck|fuk|shit|shut up|idiot|idiots|dumb|stupid|moron|trash|loser|losers|noob|noobs|garbage|scum|ugly|worthless|useless|pathetic|disgusting|idiotic|dumbass|ass|asshole|bastard|biatch|bich|fag|nazi|racist|retarded|kill yourself|kys|die|piss off|go away forever|screw you|you suck|you re bad|you are bad|ur bad|u suck|go cry|cry more|uninstall|clown|ez trash) ' or
-     reduced ~ '(gokilyourself|kilyourself|kilurself|endyourlife|kysnow|kysloser|gohangyourself|hopeyoudie|godie|ilkil|wilkil|kilyou|kilur|kilyourfamily|wishyouweredead|godie|dropdead|hurtyou|ihateyou|findwhereyou|doxyou|youreanidiot|youareanidiot|youaretrash|yousuck|hate(blacks?|whites?|asians?|jews?|muslims?|gays?|trans|women|men|immigrants?))' or
-     words ~ ' (kill|hate|ban|deport|death to|gas|attack|exterminate|shoot) (all |the |you |those )?(black people|white people|blacks|whites|asians|jews|muslims|gays|trans people|immigrants|women|men|girls|boys|indians|arabs|christians|gay people) ' or
-     words ~ ' (i will|i ll|im gonna|i m going to|gonna|i can|let me|go|should|i want to|i m gonna) (kill|hurt|stab|shoot|beat up|rape|dox|doxx|swat|murder|find|harm) (you|u|your|ur|him|her|them|myself) ' then
-    return 'abuse';
-  end if;
-  if compact ~ '(iam|im|thisis|messagingfrom|official|iworkfor)(the|an|a|grandmasteracademy|academy|gma)?(admin|moderator|modteam|supportteam|staff|owner|founder|eqqorin|eqqo|supportagent)' or
-     words ~ ' (free money|gift card|giftcard|cashapp|paypal|venmo|buy now|click here|click my|click this|join my|claim your|win money|free elo|elo boost|boost your rating|sell my account|selling accounts|free coins|crypto|bitcoin|promo code|only today|bet now|casino|send money|send cash|send funds|free followers|limited offer|earn money|use my code|sell you|account recovery|verify your account|confirm your password|give me the code|share the code|i am support|i m a mod) ' or
-     raw ~ '(.)\1{10,}|\m([[:alpha:]]{2,})\M([[:space:][:punct:]]+\1\M){4,}' then
+     raw ~ '(.)\1{10,}' or raw ~ '\m([[:alpha:]]{2,})\M([[:space:][:punct:]]+\1\M){4,}' then
     return 'spam';
   end if;
   -- Extra high-confidence phrases for international rooms. No rule set is

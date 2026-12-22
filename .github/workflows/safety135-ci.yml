@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [admin135, review132]
+        suite: [admin135, chat135, review132]
     steps:
       - uses: actions/checkout@v5
         with:
