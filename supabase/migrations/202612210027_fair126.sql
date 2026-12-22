@@ -101,7 +101,7 @@ with finished as materialized (
     limit 12 offset offset_rows
 ), fast as (
   -- Rush revision counts submitted decisions. Weekly Cup reuses these runs.
-  select player,'rush' kind,(started at time zone 'America/Los_Angeles')::date day,
+  select player,'rush' kind,(started at time zone 'America/Los_Angeles')::date as day,
     id::text item,round(1000*extract(epoch from touched-started)/nullif(revision,0)) ms
   from academy.rush_runs
   where started>=now()-interval '30 days' and (ended is not null or deadline<=now())
