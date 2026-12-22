@@ -81,3 +81,24 @@ language sql security invoker set search_path='' as $$
 $$;
 revoke all on function public.academy_welcome111(boolean) from public,anon;
 grant execute on function public.academy_welcome111(boolean) to authenticated;
+
+-- Keep the existing 100 manual follows available as the founder welcomes players.
+-- Narrowly replace the existing quota predicate, preserving all other social
+-- actions, blocking checks and grants. Abort on an unexpected source revision.
+do $patch$
+declare
+  definition text := pg_get_functiondef('academy.academy_social(text,text,jsonb)'::regprocedure);
+  before_clause constant text := '(select count(*) from academy.connections where src=actor and not blocked)>=100';
+  after_clause constant text := $quota$exists (
+       select from academy.connections c
+       where c.src=actor and not c.blocked
+         and not exists(select from academy.welcome_messages111 w
+           where (w.sender=c.src and w.recipient=c.dst) or (w.recipient=c.src and w.sender=c.dst))
+       offset 99 limit 1
+     )$quota$;
+begin
+  if array_length(string_to_array(definition,before_clause),1) is distinct from 2 then
+    raise exception 'Review the manual follow predicate before applying founder welcome';
+  end if;
+  execute replace(definition,before_clause,after_clause);
+end $patch$;

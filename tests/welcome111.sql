@@ -49,6 +49,14 @@ create function academy.blocked_pair(a text,b text) returns boolean language sql
   select exists(select from academy.connections where blocked and ((src=a and dst=b) or (src=b and dst=a)))
 $$;
 
+-- Minimal copy of the pre-migration manual follow guard.
+create function academy.academy_social(actor text,task text,payload jsonb) returns jsonb
+language plpgsql set search_path='' as $$
+begin
+  if (select count(*) from academy.connections where src=actor and not blocked)>=100 then raise exception 'Follow limit reached'; end if;
+  return '{"ok":true}';
+end $$;
+
 -- Fixture of the verified signup path, including duplicate profile retries.
 CREATE OR REPLACE FUNCTION public.academy_membership()
  RETURNS jsonb
@@ -128,6 +136,15 @@ begin
   assert (select count(*) from academy.connections)=4;
   assert exists(select from academy.connections where src=founder and dst=knight and not blocked);
   assert exists(select from academy.connections where dst=founder and src=knight and not blocked);
+  -- With two automatic friends, allow the 100th manual follow, but no more.
+  insert into academy.players(id,handle) select 'f:'||i,'Other'||i from generate_series(1,100) i;
+  insert into academy.connections(src,dst) select founder,'f:'||i from generate_series(1,99) i;
+  assert academy.academy_social(founder,'follow','{}')->>'ok'='true';
+  insert into academy.connections(src,dst) values(founder,'f:100');
+  begin
+    perform academy.academy_social(founder,'follow','{}');
+    assert false, 'Manual follows must still be capped at 100';
+  exception when raise_exception then assert sqlerrm='Follow limit reached'; end;
   update academy.connections set blocked=true where src=founder and dst=knight;
   assert public.academy_welcome111() is null;
   delete from academy.connections where src=knight and dst=founder;

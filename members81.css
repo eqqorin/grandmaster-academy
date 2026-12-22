@@ -73,5 +73,5 @@ body #dashboard62 #welcomeLink111 {
 #circle .welcome111[hidden],body #dashboard62 #welcomeLink111[hidden] {display:none!important}
 #circle .welcome111 summary {cursor:pointer;padding:12px 0;font-weight:700;color:var(--ui-accent)}
 #circle .welcome111 time {float:right;margin-left:8px;font-size:13px;font-weight:400;color:var(--ui-muted)}
-#circle .welcome111 p {line-height:1.55;font-size:16px;color:var(--ui-text);margin:0 0 10px;max-width:60ch}
+#circle .welcome111 p {line-height:1.55;font-size:16px;color:var(--ui-text);margin:0 0 10px;max-width:40rem}
 #circle .welcome111 small {display:block;font-size:13px;margin-bottom:11px;color:var(--ui-muted)}
