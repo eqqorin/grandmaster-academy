@@ -59,3 +59,19 @@ body #activityPanel #activityTitle {font-size:clamp(20px,5.6vw,25px)!important;l
 @media(max-width:380px){
   #activityPanel #presence81[data-count] {padding:4px 7px;font-size:13px}
 }
+
+body #dashboard62 #welcomeLink111 {
+  display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;
+  border:1px solid var(--ui-line)!important;border-radius:12px;
+  background:var(--ui-panel)!important;color:var(--ui-accent)!important;
+  font-size:14px;text-align:left;padding:10px 15px;min-height:46px
+}
+#welcomeLink111::before {content:"";height:8px;width:8px;border-radius:50%;background:currentColor}
+#welcomeLink111::after {content:"›";margin-inline-start:auto;font:22px/1 system-ui}
+#circle .welcome111 {background:var(--ui-panel);border:1px solid var(--ui-line);
+  padding:6px 18px;border-radius:15px;margin:0 0 14px;overflow-wrap:anywhere}
+#circle .welcome111[hidden],body #dashboard62 #welcomeLink111[hidden] {display:none!important}
+#circle .welcome111 summary {cursor:pointer;padding:12px 0;font-weight:700;color:var(--ui-accent)}
+#circle .welcome111 time {float:right;margin-left:8px;font-size:13px;font-weight:400;color:var(--ui-muted)}
+#circle .welcome111 p {line-height:1.55;font-size:16px;color:var(--ui-text);margin:0 0 10px;max-width:60ch}
+#circle .welcome111 small {display:block;font-size:13px;margin-bottom:11px;color:var(--ui-muted)}

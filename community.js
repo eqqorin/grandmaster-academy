@@ -1,3 +1,4 @@
+import { rpc } from "./gallery.js?v=99";
 import { setupActivity } from "./activity.js?v=110";
 import { request, prepareSearch } from "./online.js?v=104";
 import { signedIn } from "./account.js?v=99";
@@ -39,6 +40,64 @@ let version = 0,
   view = "",
   authRev = 0;
 const friendsRoot = el("circle");
+// Welcome delivery is part of profile creation. This client can only read its own.
+const welcome = add(friendsRoot, "details", "", "welcome111");
+welcome.hidden = true;
+const link = document.createElement("button");
+link.id = "welcomeLink111";
+link.type = "button";
+link.hidden = true;
+el("showLobby96").before(link);
+let openingWelcome = false, mailVersion = 0;
+link.onclick = () => {
+  openingWelcome = true;
+  page("circle");
+};
+function clearWelcome() {
+  mailVersion++;
+  welcome.hidden = link.hidden = true;
+  welcome.replaceChildren();
+  link.replaceChildren();
+}
+async function loadWelcome(inFriends = false) {
+  if (!signedIn()) return;
+  const ticket = ++mailVersion;
+  try {
+    const message = await rpc("academy_welcome111", {mark_read:false});
+    if (ticket !== mailVersion || !signedIn()) return;
+    if (!message?.sender || !message.body) return clearWelcome();
+    link.hidden = !message.unread;
+    link.textContent = "New message from " + message.sender;
+    if (!inFriends || view !== "circle") return;
+    welcome.replaceChildren();
+    const summary = add(welcome, "summary", "Message from " + message.sender);
+    const date = new Date(message.sent);
+    if (Number.isFinite(date.getTime())) {
+      const time = add(summary,"time",date.toLocaleDateString(undefined,{month:"short",day:"numeric"}));
+      time.dateTime = date.toISOString();
+    }
+    add(welcome, "p", message.body);
+    add(welcome, "small", "Private · Automatic welcome from the founder");
+    welcome.open = message.unread || openingWelcome;
+    openingWelcome = false;
+    welcome.hidden = false;
+    if (message.unread && welcome.open && !document.hidden) {
+      await rpc("academy_welcome111", {mark_read:true});
+      if (ticket === mailVersion) link.hidden = true;
+    }
+  } catch {
+    // A delayed welcome must never prevent access to Friends or the rest of Home.
+    if (ticket === mailVersion && inFriends && !link.hidden) {
+      welcome.replaceChildren();
+      add(welcome, "summary", "Welcome message unavailable");
+      button(welcome, "Retry", () => loadWelcome(true));
+      welcome.open = true;
+      welcome.hidden = false;
+    }
+  }
+}
+window.addEventListener("academyReady", () => loadWelcome(view === "circle"));
+window.addEventListener("online", () => loadWelcome(view === "circle"));
 const cards = add(friendsRoot, "div", "", "panel stack66");
 async function friends() {
   const ticket = ++version;
@@ -47,6 +106,8 @@ async function friends() {
     account(cards);
     return;
   }
+  welcome.hidden = true;
+  loadWelcome(true);
   cards.textContent = "Loading friends…";
   try {
     const data = await call("friends");
@@ -271,6 +332,7 @@ window.addEventListener("waiting66", async ({ detail: g }) => {
 window.addEventListener("visit", ({ detail }) => {
   view = detail;
   version++;
+  if (detail !== "circle") openingWelcome = false;
   if (detail !== "online") clearInvite();
   if (detail === "circle") friends();
   if (detail === "home") activity.refresh();
@@ -279,6 +341,9 @@ window.addEventListener("visit", ({ detail }) => {
 window.addEventListener("identityChanged", () => {
   authRev++;
   version++;
+  clearWelcome();
+  openingWelcome = false;
+  if (view !== "circle") loadWelcome();
   alerts(0, 0);
   activity.reset();
   clearInvite();

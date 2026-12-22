@@ -27,7 +27,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const history=games.map(({side,moves,...row})=>({...row,white:side==="w"}));
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
-  let onlineTotal=7;
+  let onlineTotal=7, automaticFriend=false, welcomeReads=0;
+  const welcome={sender:"Eqqo",body:"Hey "+handle+", welcome to Grandmaster Academy! ♟",sent:new Date().toISOString(),unread:true};
   let betaStatus=null, betaFull=setupOnly==="full";
   let failBetaOnce="";
   const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};
@@ -175,9 +176,16 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
               ...(manager&&betaFull?{test:reward()}:{})}
           ]});
         }
+        case "academy_welcome111":
+          assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+          assert.deepEqual(Object.keys(body),["mark_read"]);
+          if(!automaticFriend)return send(null);
+          if(body.mark_read){welcome.unread=false;welcomeReads++;}
+          return send(welcome);
         case "academy_first_profile":
           assert.equal(member,null);
           assert.deepEqual(body,{player_name:handle,starting_rating:800});
+          automaticFriend=true;
           member=handle;
           return send(true);
         case "academy_progress":return send(progress?[progress]:[]);
@@ -230,6 +238,13 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
             return send({named:true,scope:"hidden",availability:"active",queues:[],people:[]});
           if(body.op==="lobby")return send({name:handle,rating:800,active:null,history,stats:{wins:0,draws:1,games:2},leaders:[]});
           if(body.op==="read")return send({...rated,white:rated.opponent,black:handle});
+          if(body.op==="social"&&body.task==="unfollow"){
+            assert.equal(body.name,"Eqqo");
+            automaticFriend=false;
+            return send({ok:true});
+          }
+          if(body.op==="social"&&body.task==="friends")
+            return send({me:handle,items:automaticFriend?[{handle:"Eqqo",friend:true,following:true,follows:true}]:[]});
           if(body.op==="social")return send({me:handle,items:[],friends:[],requests:[],alerts:[]});
           return send({items:[],queue:[],online:0,games:2,live:0});
         default:return send({error:"No fixture for "+endpoint},403);
@@ -498,6 +513,29 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       assert.ok(!calls.includes("academy_beta100.apply"));
       assert.equal(await el("#betaApply100").count(),0);
       assert.deepEqual(errors,[]);
+      if(setupOnly==="google"||setupOnly==="email"){
+        phase="Private founder welcome on first signup";
+        await visible("#welcomeLink111");
+        assert.equal(welcomeReads,0);
+        assert.match(await el("#welcomeLink111").innerText(),/New message from Eqqo/);
+        await el("#welcomeLink111").click();
+        await visible("#circle .welcome111[open] p");
+        await visible("#circle .social66 button:has-text('Unfollow')");
+        assert.equal(await el("#circle .welcome111 p").textContent(),welcome.body);
+        await el("#welcomeLink111").waitFor({state:"hidden"});
+        assert.equal(welcomeReads,1);
+        await fits("Friends welcome");
+        await el("#circle button:has-text('Refresh')").first().click();
+        await visible("#circle .welcome111:not([open]) summary");
+        assert.equal(welcomeReads,1);
+        await el("#circle .welcome111 summary").click();
+        await visible("#circle .welcome111 p");
+        await el("#circle button:has-text('Unfollow')").click();
+        await visible("#circle p:has-text('No connections yet')");
+        await el("#circle .welcome111").waitFor({state:"hidden"});
+        assert.ok(!automaticFriend);
+        console.log("Welcome DM and unfollow passed",width,setupOnly);
+      }
       if(setupOnly==="google"){
         phase="reopen YouTube challenges in another tab after Google sign-in";
         const tab=await context.newPage();
@@ -530,6 +568,10 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(await el("#recent78 .history80").count(),2);
     assert.doesNotMatch(await el("#recent78").innerText(),/AbortedGame|PracticeOpponent/);
     await fits("Member dashboard");
+    if(!firstVisit){
+      assert.equal(await el("#welcomeLink111").isVisible(),false);
+      assert.equal(welcomeReads,0);
+    }
     await visible("#youtubeHome108 .ytFeed108 button[data-state=ready]");
     assert.equal(await el("#lab .ytFeed108 button").count(),1);
     assert.ok(await page.evaluate(()=>{
