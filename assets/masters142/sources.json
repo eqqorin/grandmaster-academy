@@ -1,0 +1,83 @@
+{
+  "credit": "Lichess broadcast contributors and tournament organizers",
+  "source": "https://database.lichess.org/broadcast/",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Selected and deduplicated standard games, removed comments and identifiers, normalized move scores, and indexed player and event data. The adapted database is licensed under CC BY-SA 4.0.",
+  "months": [
+    {
+      "file": "lichess_db_broadcast_2026-11.pgn.zst",
+      "sha256": "b6803dbb689344ada45fd0562a4f921a0b344596918774a1dddc09503977812d",
+      "count": 7422
+    },
+    {
+      "file": "lichess_db_broadcast_2026-10.pgn.zst",
+      "sha256": "d9c0c78c7ed8cd200723c9972b01a1cd35fd8568dd4b6324fbcc3ee7c07374c9",
+      "count": 6971
+    },
+    {
+      "file": "lichess_db_broadcast_2026-09.pgn.zst",
+      "sha256": "27a39d035767a30901b89602f33f2a7b27d4ab5025842071165fa079f8fff1df",
+      "count": 5777
+    },
+    {
+      "file": "lichess_db_broadcast_2026-08.pgn.zst",
+      "sha256": "e227c35c3207ebade754849c1825982e2717ae82c013013d896778e27be77724",
+      "count": 9904
+    },
+    {
+      "file": "lichess_db_broadcast_2026-07.pgn.zst",
+      "sha256": "714d0eb99f99fca8d791142038b6c59b5ca6a51b3339bd3891a92f4bdffcbf0c",
+      "count": 6326
+    },
+    {
+      "file": "lichess_db_broadcast_2026-06.pgn.zst",
+      "sha256": "65905d611c0d78d90ab57cd9edd3821f4119b46c22b5489fd7e265a74c6767b3",
+      "count": 8601
+    },
+    {
+      "file": "lichess_db_broadcast_2026-05.pgn.zst",
+      "sha256": "d212987f7972a70268809ff6c726acff8bf0987161aacd7647b160f8564f6a53",
+      "count": 6954
+    },
+    {
+      "file": "lichess_db_broadcast_2026-04.pgn.zst",
+      "sha256": "97b036f3a3639ae3be59c1508b1e18c76ac1b2e8fada4587d1b5c5a93c438d5d",
+      "count": 6955
+    },
+    {
+      "file": "lichess_db_broadcast_2026-03.pgn.zst",
+      "sha256": "1a5ad83fc9f440dcdadde17b11cc81a953f4895aaf8b8588470b3078209dc7fc",
+      "count": 5591
+    },
+    {
+      "file": "lichess_db_broadcast_2026-02.pgn.zst",
+      "sha256": "ea977569917718b33940ba5379db2adad77d58876c29084294d357f15fe6a31b",
+      "count": 3907
+    },
+    {
+      "file": "lichess_db_broadcast_2026-01.pgn.zst",
+      "sha256": "9abf10d106a8bf5ecd41359825b3bf55c2f124c8a790a380cb98844c2cca5dca",
+      "count": 5171
+    },
+    {
+      "file": "lichess_db_broadcast_2025-12.pgn.zst",
+      "sha256": "fadbe80ee65e9f8499578e934d7600ece69d09b1cf8abc75fdd3bd840f61e63f",
+      "count": 10529
+    },
+    {
+      "file": "lichess_db_broadcast_2025-11.pgn.zst",
+      "sha256": "39deb43faf6e2f4569a76f369ca0a3b87aa7787330c9e2ff87705c6f3bf32ff1",
+      "count": 6974
+    },
+    {
+      "file": "lichess_db_broadcast_2025-10.pgn.zst",
+      "sha256": "77be4c998ca8d3b303928e1619f0f9dc2a03a71d5ab6a59d02d42291ae0524e3",
+      "count": 5216
+    },
+    {
+      "file": "lichess_db_broadcast_2025-09.pgn.zst",
+      "sha256": "da3a261e926a2c0f5e79c393818e643d76448edf94cfdaefa3892258a6f9e7ba",
+      "count": 5702
+    }
+  ]
+}
