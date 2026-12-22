@@ -25,11 +25,13 @@ function badges(parent,pins,style){
 
 export function renderShowcase123(area,look){
   const body=area.closest("#player113")?.querySelector(".personBody113");
-  const root=body||area.parentElement;
+  const cabinet=area.closest(".playerSummary")?.querySelector(".cabinet124");
+  const root=body||cabinet||area.parentElement;
   if(!root)return;
   root.querySelector(":scope > .pins123")?.remove();
   if(!Array.isArray(look.pins)||!look.pins.length)return;
   const list=badges(root,look.pins,look.style);
+  if(cabinet)return;
   if(body)body.prepend(list);
   else (root.querySelector(".title82")||area).after(list);
 }

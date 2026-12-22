@@ -1,4 +1,4 @@
-import { mountTraining117 } from "./training117.js?v=123";
+import { mountTraining117 } from "./training117.js?v=124";
 import { signedIn } from "./account.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { challenge112 } from "./challenge112.js?v=123";

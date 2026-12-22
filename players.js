@@ -1,7 +1,8 @@
 import {outcomeChart} from "./opponent88.js?v=123";
-import {showCard} from "./custom82.js?v=123";
+import {showCard} from "./custom82.js?v=124";
 import {Chess} from "./assets/chess.mjs";
 import {rpc,renderBoard,flag} from "./gallery.js?v=123";
+import {mountProfile124} from "./profiles124.js?v=124";
 
 const el=id=>document.getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};
@@ -58,23 +59,15 @@ function profile(p){
   status("Public record · Joined "+p.joined);
   const head=add(content,"div","","panel playerSummary");
   player(add(head,"h2",p.handle),p.region);
-  showCard(head,p.handle);
-  add(head,"strong",p.rating+" Elo · Current rated strength");
-  button(head,"Career & medals",()=>window.openRatedCareer(p.handle));
+  const mine=showCard(head,p.handle);
+  add(head,"strong",p.rating+" Elo · Overall","overall124");
   window.dispatchEvent(new CustomEvent("friendProfile66",{detail:{handle:p.handle,head}}));
   const filters=add(head,"div","","controls");
   for(const [id,label] of [["all","All games"],["rated","Rated"],["casual","Casual"]]){
     const b=button(filters,label,()=>{mode=id;historyPage=0;load();});
     b.setAttribute("aria-pressed",String(mode===id));
   }
-  const stats=add(head,"div","","recordGrid");
-  head.append(outcomeChart(p));
-  const rate=p.games?(100*p.wins/p.games).toFixed(1)+"%":"—";
-  for(const [label,value] of [["Games",p.games],["Wins",p.wins],["Draws",p.draws],["Losses",p.losses],["Win rate",rate],["Mate wins",p.mates]]){
-    const metric=add(stats,"div","","recordMetric");
-    add(metric,"strong",value);
-    add(metric,"small",label);
-  }
+  mountProfile124(head,p,mine,outcomeChart(p),rpc,historyPage);
   add(content,"h3","Game history");
   if(!p.recent.length)add(content,"p","No completed games in this category.");
   for(const g of p.recent){
@@ -103,13 +96,20 @@ async function load(){
   content.hidden=false;
   content.replaceChildren();
   status("Loading players…");
+  if(handle){
+    const loading=add(content,"div","","panel waitProfile124");
+    loading.setAttribute("aria-hidden","true");
+    for(let i=0;i<3;i++)add(loading,"span","");
+  }
   try{
     const data=await rpc("academy_players",{search_name:query,exact_name:handle,
       page_no:handle?historyPage:directoryPage,game_mode:mode});
     if(!active||ticket!==serial)return;
+    content.replaceChildren();
     if(handle)profile(data);else directory(data);
   }catch{
     if(!active||ticket!==serial)return;
+    content.replaceChildren();
     status("Player records unavailable. Check your connection.");
     button(content,"Retry",load);
   }
@@ -204,7 +204,26 @@ window.openAcademyPlayer=name=>{
 };
 window.addEventListener("visit",({detail})=>{
   active=detail==="players";
-  if(!active){serial++;return;}
+  if(!active){serial++;content.replaceChildren();return;}
   choose(linked);
   linked=null;
+});
+window.addEventListener("identityChanged",()=>{
+  // Never retain a private analysis or rating series across accounts.
+  serial++;
+  content.replaceChildren();
+  archive.hidden=pages.hidden=true;
+  handle=linked=replay=origin=null;
+  if(active)choose(null);
+});
+window.addEventListener("rewardsChanged115",({detail})=>{
+  if(!active||!handle||detail?.handle!==handle)return;
+  const area=content.querySelector(".playerSummary h2");
+  const face=area?.querySelector(".portrait82");
+  if(!face)return;
+  if(!detail.frame)delete face.dataset.frame115;
+  // The Rewards listener updates its session snapshot in the same event.
+  queueMicrotask(()=>{
+    if(area.isConnected)window.dispatchEvent(new CustomEvent("look115",{detail:{handle,area,face}}));
+  });
 });

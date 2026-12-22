@@ -1,10 +1,11 @@
-import { profile113 } from "./player113.js?v=123";
+import { profile113 } from "./player113.js?v=124";
 import { notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
-import { messages112 } from "./messages112.js?v=123";
+import { messages112 } from "./messages112.js?v=124";
+import { createDuel113 } from "./duel113.js?v=123";
 import { challenge112 } from "./challenge112.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { setupActivity } from "./activity.js?v=122";
-import { request, prepareSearch } from "./online.js?v=123";
+import { request, prepareSearch } from "./online.js?v=124";
 import { signedIn } from "./account.js?v=123";
 const el = (id) => document.getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
@@ -233,6 +234,7 @@ async function friends() {
         if(p.friend){
           button(r,"Message",()=>messages112(p.handle));
           button(r,"Challenge",()=>challenge112(p.handle));
+          button(r,"Puzzle duel",()=>createDuel113(p.handle));
         }
         const op = p.blocked ? "unblock" : p.following ? "unfollow" : "follow";
         button(

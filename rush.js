@@ -61,6 +61,7 @@ function finish(reason) {
   status.textContent =
     reason + " · " + score + " solved · Device best " + Math.max(high, score);
   el("rushStart").textContent = "Restart run";
+  if(score>high)window.dispatchEvent(new CustomEvent("rushRecord124",{detail:score}));
   shareScore117("Practice");
 }
 function tick() {

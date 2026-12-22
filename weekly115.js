@@ -29,7 +29,7 @@ function cup(parent){
 async function play(panel,button,feedback){
   button.disabled=true;
   try{
-    await import("./rush.js?v=123");
+    await import("./rush.js?v=124");
     if(!panel.isConnected||!button.isConnected)return;
     const page=document.getElementById("rush");
     const start=document.getElementById("rushStart");

@@ -1,0 +1,11 @@
+#home #showLobby96 #roomUnread124[hidden]{display:none!important}
+#home #showLobby96 #roomUnread124{
+  display:inline-grid;place-items:center;min-width:21px;padding:0 5px;margin:0;
+  border-radius:11px;box-sizing:border-box;background:#7150ab;color:white;
+  font:700 12px/21px var(--sans94,system-ui)
+}
+@media(max-width:1049px){
+  #home>#showLobby96 #roomUnread124{
+    position:absolute;bottom:-3px;left:-4px;box-shadow:0 0 0 2px var(--ui-panel)
+  }
+}

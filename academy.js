@@ -32,6 +32,7 @@ try {
 const persist = () => {
   try {
     localStorage.setItem("gm-study", JSON.stringify(state));
+    window.dispatchEvent(new Event("score124"));
   } catch {
     el("outcome").textContent =
       "Browser storage full or disabled. Export your data.";
@@ -968,6 +969,7 @@ function submit(m) {
     }
   }
   draw();
+  window.motion85?.("studyBoard",game.history({verbose:true}).at(-1),flipped);
 }
 function followingLesson(){
   const nextId=trackOrder[trackOrder.indexOf(chapter)+1];

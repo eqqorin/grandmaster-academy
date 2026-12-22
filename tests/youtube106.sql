@@ -41,6 +41,8 @@ $$;
 create table academy.rush_bank (id text primary key,fen text,line text[]);
 insert into academy.rush_bank values ('a','first','{a2a3,a7a6,b2b3}'),('b','second','{c2c3}'),('c','third','{d2d3}'),('d','extra','{e2e3}');
 \ir ../supabase/migrations/202612210004_youtube106.sql
+\ir sprint124.sql
+\ir ghost124.sql
 set local role authenticated;
 do $$
 declare a jsonb; x jsonb; ok boolean; i int;

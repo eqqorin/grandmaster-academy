@@ -2,6 +2,7 @@ import { access, signedIn } from "./account.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
 import { puzzles } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
+import { score124, summary124, updateClocks124, ring124 } from "./sprint124.js?v=124";
 
 const modal=document.querySelector("#yt106"), body=modal.querySelector("article");
 // appearance.js observes boards at startup. Keep this board across dialog views
@@ -41,7 +42,7 @@ function failure(message){
   note(message);
   button(body,"Reload standings",()=>request());
 }
-async function request(op="list",data={},focus=0){
+async function request(op="list",data={},focus=0,practiceDay=""){
   if(loading||!modal.open)return;
   loading=true;
   const id=version;
@@ -60,12 +61,19 @@ async function request(op="list",data={},focus=0){
     if(!response.ok)throw Error();
     const next=await response.json();
     if(id!==version||!modal.open)return;
+    const previousBest=state?.bestMs;
+    stamp(next);
     state=next;
     if(!next.previous)showFeed(next);
     const now=performance.now(), latency=(now-started)/2;
     for(const c of state.cards)if(c.state==="playing")c.until=now+c.remaining-latency;
     const card=state.cards.find(c=>c.slot===focus);
+    if(op==="move"&&card?.state==="solved"&&card.ms===next.bestMs&&
+       (!previousBest||card.ms<previousBest)){
+      window.dispatchEvent(new CustomEvent("sprintRecord124",{detail:{ms:card.ms}}));
+    }
     if(card?.state==="playing")play(card);
+    else if(card&&practiceDay===next.day&&canPractice(card))practice(card);
     else if(card&&card.state!=='ready')review(card);
     else list();
   }catch{
@@ -85,9 +93,24 @@ function unlock(){
 }
 let feedVersion=0, lastFeed=0, returnURL="";
 const feeds=document.querySelectorAll(".ytFeed108");
+function stamp(data){
+  if(Number.isFinite(data.resetsIn))data.resetAt=Date.now()+data.resetsIn;
+}
 function showFeed(data){
   ++feedVersion;
   lastFeed=Date.now();
+  const atHome=document.getElementById("youtubeHome108");
+  atHome?.querySelector(".sprintSummary124")?.remove();
+  window.dispatchEvent(new CustomEvent("sprintLeaders124",{
+    detail:data&&!data.previous&&signedIn()?data.leaders||[]:[]
+  }));
+  if(data&&!data.owner&&!data.previous&&signedIn()){
+    const {missed,solved}=score124(data);
+    const detail=Object.freeze({missed,solved,day:data.day});
+    window.sprint124Summary=detail;
+    window.dispatchEvent(new CustomEvent("sprint124Updated",{detail}));
+  }else window.sprint124Summary=null;
+  if(atHome&&data)summary124(atHome,data,true);
   for(const feed of feeds){
     feed.replaceChildren();
     if(!data?.cards.length){
@@ -99,6 +122,11 @@ function showFeed(data){
       add(b,"strong","Puzzle "+card.slot);
       add(b,"span",data.owner?"Published · Preview":status(card));
       b.dataset.state=card.state;
+      if(card.state==="solved")b.setAttribute("aria-label","Puzzle "+card.slot+" solved in "+seconds(card.ms));
+      if(canPractice(card)){
+        b.title="Practice again without affecting this score";
+        b.setAttribute("aria-label","Puzzle "+card.slot+" · "+status(card)+" · Practice");
+      }
     }
   }
 }
@@ -115,6 +143,7 @@ async function refreshFeed(force=false){
     });
     if(!res.ok)throw Error();
     const data=await res.json();
+    stamp(data);
     if(ticket===feedVersion)showFeed(data);
   }catch{if(ticket===feedVersion)showFeed(null);}
 }
@@ -128,7 +157,7 @@ function open(slot=0,day="",mode=""){
   modal.showModal();
   note("Loading today’s challenges…");
   if(mode==="ready"||mode==="playing")request("start",{slot,day},slot);
-  else request("list",{},slot);
+  else request("list",{},slot,["missed","expired"].includes(mode)?day:"");
 }
 modal.querySelector("header button").onclick=()=>modal.close();
 modal.addEventListener("close",()=>{
@@ -145,11 +174,16 @@ window.addEventListener("visit",({detail})=>{
   if(detail==="home"||detail==="lab")refreshFeed();
 });
 window.addEventListener("focus",()=>refreshFeed());
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)return;
+  updateClocks124();refreshFeed();
+});
 window.addEventListener("online",()=>refreshFeed(true));
+setInterval(updateClocks124,30000);
 setInterval(()=>{
   if(["home","lab"].some(id=>!document.getElementById(id)?.classList.contains("hidden")))refreshFeed();
 },60000);
-window.addEventListener("identityChanged",()=>{modal.close();showFeed(null);});
+window.addEventListener("identityChanged",()=>{modal.close();state=null;showFeed(null);});
 
 const status=c=>({ready:"Start · 30s",playing:"Resume",missed:"Missed",expired:"Time up",
   closed:"Closed",solved:seconds(c.ms),preview:"Published · Preview"})[c.state];
@@ -250,12 +284,16 @@ function list(){
   button(bar,previous?"Today":"Yesterday",()=>request(previous?"list":"yesterday"));
   if(owner&&!previous&&cards.length<3)ownerPicks(add(body,"section","","yt-picks114"));
   else add(body,"p","30 seconds each. One attempt per puzzle. A wrong move ends the attempt. Most solved wins, then fastest combined time on solved puzzles. Resets at midnight Pacific.");
+  summary124(body,state);
   if(!cards.length&&(!owner||previous))note(previous?"No puzzles were posted.":"No puzzles yet today. Check back later for the next sprint.");
   for(const c of cards){
     const row=add(body,"div","","yt-row");
+    row.dataset.state=c.state;
     add(row,"strong","Puzzle "+c.slot+(owner?" · "+c.id:""));
     const live=c.state==="playing"||c.state==="ready";
-    button(row,status(c),()=>live?request("start",{slot:c.slot},c.slot):review(c),live?"yt-gold":"");
+    const retry=canPractice(c);
+    const b=button(row,status(c)+(retry?" · Practice":""),()=>live?request("start",{slot:c.slot},c.slot):retry?practice(c):review(c),live?"yt-gold":"");
+    if(retry)b.setAttribute("aria-label","Practice puzzle "+c.slot+" · "+status(c));
   }
   if(owner&&!previous){
     if(cards.length===3)note("Published on Home and in Puzzles. Your previews do not count toward scores.");
@@ -268,12 +306,15 @@ function list(){
       catch{add(bar,"small",link);}
     });
   }
-  const solved=cards.filter(c=>c.state==="solved");
-  if(solved.length&&!owner){
-    const total=solved.reduce((n,c)=>n+c.ms,0);
+  const {solved,missed,total,percentile}=score124(state);
+  if((solved||missed)&&!owner){
     button(action(),"Share score",async()=>{
+      const stamp=version;
       const {shareCard}=await import("./training.js?v=123");
-      shareCard(solved.length+" of "+cards.length+" solved","Daily Sprint · "+seconds(total)+" · "+day,link,body);
+      if(stamp!==version||!modal.open||window.inMatch)return;
+      const details=["Daily Sprint",solved?seconds(total):"Practice next",day];
+      if(percentile!=null)details.push("Top "+Math.max(1,Math.ceil(100*leaders.find(p=>p.mine).place/state.ranked))+"%");
+      shareCard(solved+" of "+cards.length+" solved",details.join(" · "),link,body);
     });
   }
   const title=action();
@@ -321,21 +362,33 @@ function play(c){
   const game=position(c.fen,c.moves);
   const bar=action();
   add(bar,"strong","#"+c.slot+" · "+side(game));
-  const timer=add(bar,"time","","yt-time");
-  const progress=add(body,"progress");
-  progress.max=30000;
+  const updateTimer=ring124(bar);
   body.append(grid);
   const controls=action();
   const message=note(c.moves.length?"Opponent replied. Your move.":"Tap a piece, then its destination.");
-  let from="",sent=false;
+  let sent=false;
   function submit(m){
     if(sent||loading||performance.now()>=c.until)return;
     sent=true;
     message.textContent="Checking move…";
     request("move",{slot:c.slot,ply:c.moves.length,uci:m.from+m.to+(m.promotion||"")},c.slot);
   }
+  interactive(game,controls,message,submit,()=>sent||loading);
+  function update(){
+    const left=Math.max(0,c.until-performance.now());
+    updateTimer(left);
+    if(!left&&!loading&&!sent){
+      clearInterval(tick);
+      request("list",{},c.slot);
+    }
+  }
+  tick=setInterval(update,80);
+  update();
+}
+function interactive(game,controls,message,submit,locked){
+  let from="";
   function tap(sq,choices){
-    if(sent||loading)return;
+    if(locked())return;
     controls.replaceChildren();
     const moves=choices.filter(m=>m.to===sq);
     if(moves.length===1)return submit(moves[0]);
@@ -348,18 +401,47 @@ function play(c){
     board(grid,game,game.turn()==="b",tap,from);
   }
   board(grid,game,game.turn()==="b",tap);
-  function update(){
-    const left=Math.max(0,c.until-performance.now());
-    timer.textContent=(Math.ceil(left/100)/10).toFixed(1)+"s";
-    progress.value=left;
-    timer.classList.toggle("yt-warn",left<=5000);
-    if(!left&&!loading&&!sent){
-      clearInterval(tick);
-      request("list",{},c.slot);
+}
+const canPractice=c=>["missed","expired"].includes(c.state)&&c.moves?.length>0;
+function practice(c){
+  // Finished attempts already contain the solution for playback. Use a
+  // fresh, local position. No API call, result event or score mutation.
+  if(!canPractice(c))return;
+  clear();
+  const ticket=version;
+  const game=new Chess(c.fen),black=game.turn()==="b",bar=action();
+  add(bar,"strong","Practice · Puzzle "+c.slot);
+  button(bar,"Standings",list);
+  add(body,"small","Untimed. Your ranked result stays the same.");
+  body.append(grid);
+  const choices=action();
+  const message=note(side(game)+". Find the best move.");
+  const nav=action();
+  button(nav,"Restart",()=>practice(c));
+  button(nav,"View solution",()=>review(c));
+  let ply=0;
+  function submit(m){
+    if(ticket!==version)return;
+    choices.replaceChildren();
+    if(m.lan!==c.moves[ply]){
+      message.textContent="Try another move. "+side(game)+".";
+      draw();return;
     }
+    game.move(c.moves[ply++]);
+    if(ply===c.moves.length){
+      board(grid,game,black);
+      message.textContent="Practice complete. Your ranked score is unchanged.";
+      message.className="sprintSuccess124";
+      const next=state.cards.find(other=>other.slot>c.slot&&canPractice(other));
+      if(next)button(nav,"Practice puzzle "+next.slot,()=>practice(next),"yt-gold");
+      return;
+    }
+    game.move(c.moves[ply++]);
+    message.textContent="Correct. Your opponent played "+game.history().at(-1)+".";
+    draw();
   }
-  tick=setInterval(update,80);
-  update();
+  function draw(){interactive(game,choices,message,submit,()=>ticket!==version||ply>=c.moves.length);}
+  draw();
 }
 function playback(root,fen,moves){
   const game=new Chess(fen), black=game.turn()==="b";
@@ -384,12 +466,23 @@ function playback(root,fen,moves){
 function review(c){
   clear();
   const bar=action();
-  add(bar,"strong","Puzzle "+c.slot+" · "+(c.state==="solved"?"Solved in ":"")+status(c));
+  const done=c.state==="solved";
+  add(bar,"strong","Puzzle "+c.slot+" · "+(done?"Solved in ":"")+status(c),done?"sprintSuccess124":canPractice(c)?"sprintMiss124":"");
   button(bar,"Standings",list);
-  if(c.state==="solved")button(bar,"Share result",async()=>{
-    const {shareCard}=await import("./training.js?v=123");
-    shareCard(seconds(c.ms),"Daily Sprint · Puzzle "+c.slot+" · "+state.day,link,body);
-  });
+  if(canPractice(c)){
+    const entry=add(body,"div","","sprintPractice124");
+    button(entry,"Practice again",()=>practice(c),"yt-gold");
+    add(entry,"small","No timer. Your ranked result stays locked.");
+  }
+  if(done){
+    if(score124(state).recordSlot===c.slot)add(body,"strong","New personal best · "+seconds(c.ms),"sprintSuccess124");
+    button(bar,"Share result",async()=>{
+      const stamp=version;
+      const {shareCard}=await import("./training.js?v=123");
+      if(stamp!==version||!modal.open||window.inMatch)return;
+      shareCard(seconds(c.ms),"Daily Sprint · Puzzle "+c.slot+" · "+state.day,link,body);
+    });
+  }
   playback(body,c.fen,c.moves);
 }
 async function picker(){

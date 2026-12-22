@@ -157,10 +157,20 @@ module.exports=async function match98(browser,baseURL,width){
       await visible('#queueBoard99 [aria-pressed="true"]');
     }
     assert.deepEqual(sent,[]);
+    if(!mobile){
+      phase="Keep the public search alive while training";
+      await page.evaluate(()=>window.page("lab"));
+      await visible("#search124");
+      assert.match(await find("#search124").innerText(),/Searching/);
+      await fits("Background search");
+    }
     paired=true;
     phase="initial clock";
     await visible("#match #liveBoard [data-square=e2]");
     assert.equal(await find("#queue99, #pa97").count(),0);
+    assert.equal(await find("#search124").isVisible(),false);
+    await visible("#paired124");
+    assert.match(await find("#paired124").innerText(),/Match found/);
     assert.deepEqual(sent,[]);
     assert.equal(await find("#liveBoard [data-square]").count(),64);
     await visible("#myTime.running");

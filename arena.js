@@ -361,16 +361,18 @@ try {
     el("aboard").querySelectorAll(".coachSquare").forEach(b => b.classList.remove("coachSquare"));
     drawCoach(window.academyOutcome(g));
   };
-  el("bots78").onclick = () => {
+  el("bots78").onclick = () => window.playBoss124();
+  window.playBoss124 = (choice) => {
     if (window.inMatch) return;
     page("arena");
     if (!g.isGameOver() && g.history().length) {
-      if (el("amode").value === "free" || coach.open) el("amode").focus();
-      return;
+      if(!choice||!confirm("Start a new game against "+bosses[choice][0]+"? This replaces the current practice position.")){
+        el("amode").focus();return;
+      }
     }
     coach.open = false;
     el("apos").value = "start";
-    el("amode").value = "boss-raider";
+    el("amode").value = "boss-"+(choice||"raider");
     reset();
   };
   el("learnPlay").onclick = () => {
@@ -384,7 +386,18 @@ try {
     }
   };
   let announced = false;
+  const portrait=document.createElement("div");
+  portrait.id="opponent124";
+  el("astatus").before(portrait);
   function draw(outcome=window.academyOutcome(g)) {
+    const role=boss();
+    portrait.hidden=!role;
+    if(role&&portrait.dataset.bot124!==role){
+      portrait.dataset.bot124=role;
+      const label=document.createElement("strong");
+      label.textContent=bosses[role][0];
+      portrait.replaceChildren(label,document.createTextNode(bosses[role][1]));
+    }
     el("simulation").hidden = !sim();
     el("startSim").hidden = sim();
     el("strength").parentElement.hidden = el("amode").value !== "engine";

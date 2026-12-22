@@ -1,4 +1,4 @@
-import { mountShowcase123 } from "./showcase123.js?v=123";
+import { mountShowcase123 } from "./showcase123.js?v=124";
 import { mountTitles123, styleTitle123 } from "./titles123.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 

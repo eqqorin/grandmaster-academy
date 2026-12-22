@@ -280,6 +280,9 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           }
           return send(profile);
         case "academy_flags":return send({[handle]:"US"});
+        case "academy_ghost124":
+          assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+          return send({day:"2026-12-20",slot:1,personal:false,ms:22000,fen:"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",line:["e1e8"]});
         case "academy_room96":return send({items:[],slot:1});
         case "academy_region":return send({code:"US"});
         case "academy_challenge":{
@@ -661,6 +664,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await el("#user78").filter({hasText:handle}).waitFor({state:"visible"});
     await require("./journey123.cjs")(page,firstVisit);
     if(firstVisit)await el("#skip84").click();
+    await require("./coach124.cjs")(page,assert);
     await visible("#recent78 .history80");
     assert.equal(await el("#recent78 .history80").count(),2);
     assert.doesNotMatch(await el("#recent78").innerText(),/AbortedGame|PracticeOpponent/);
@@ -678,6 +682,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     }),"Recent matches should sit below Play Online");
     assert.equal(await el("#archive78 h2").innerText(),"Recent Matches");
 
+    phase="Dashboard, activity, archived ghost and layout preferences";
+    await require("./royal124.cjs")(page,assert);
     phase="sign-in XP, title, avatar frame, invitations and Weekly Cup";
     await growth.player(page);
     if(!firstVisit){

@@ -1,5 +1,7 @@
+import {mountCoach124} from "./coach124.js?v=124";
+import {safetyIds} from "./insights85.js?v=124";
 import {signedIn} from "./account.js?v=123";
-import {dailyQuests123, guide84, nextLesson} from "./academy.js?v=123";
+import {dailyQuests123, guide84, nextLesson, startPlan84} from "./academy.js?v=124";
 import {get,save,el} from "./state84.js?v=84";
 import {Chess} from "./assets/chess.mjs";
 
@@ -22,6 +24,7 @@ const checks=[
 const owner=window.academyLocalProfile;
 let ready=false,timer;
 const active=()=>ready&&owner&&owner!=="guest"&&owner===window.academyLocalProfile&&signedIn();
+const coach124=mountCoach124(active,startPlan84,safetyIds);
 function node(parent,tag,text="",cls=""){
   const e=document.createElement(tag);
   e.className=cls;e.textContent=text;parent.append(e);return e;
@@ -138,6 +141,7 @@ function summary(check){
 function render(message=""){
   if(!active())return;
   panel.hidden=false;intro.hidden=false;
+  coach124();
   const saved=result();
   path.hidden=!el("welcome84").hidden;
   path.textContent=saved?"My path":"Skill check";

@@ -206,6 +206,8 @@ async function main(){
           await run(browser,baseURL,width);
           if(name==="match")await require("./dm-speed123.cjs")(browser,baseURL,width);
           if(name==="beta")await require("./push118.cjs")(browser,baseURL,width);
+          if(name==="race")await require("./sprint124.cjs")(browser,baseURL,width);
+          if(name==="ghost")await require("./profiles124.cjs")(browser,baseURL,width);
           if(name==="play")await require("./competition123.cjs")(browser,baseURL,width);
           if(name==="navigation")await require("./lines123.cjs")(browser,baseURL,width);
           if(name==="offline")await require("./resize123.cjs")(browser,baseURL,width);

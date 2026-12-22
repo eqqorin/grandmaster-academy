@@ -86,6 +86,32 @@ function disposePractice99() {
 function publicSearch99(g) {
   return g?.waiting && !g.invited && !g.result && g.kind === "queue" && g.seconds < 86400;
 }
+// A confirmed public queue stays on the existing socket/read path while
+// the player visits another Academy section. No second join, timer or clock.
+function trackingSearch(){
+  return !!(game?.waiting && game.kind==="queue" && !game.result && !game.invited);
+}
+const queueButton=document.createElement("button"),pairedNote=document.createElement("div");
+queueButton.type="button";
+queueButton.id="search124";
+pairedNote.id="paired124";
+pairedNote.setAttribute("role","status");
+queueButton.hidden=pairedNote.hidden=true;
+document.body.append(queueButton,pairedNote);
+queueButton.onclick=()=>{if(!window.inMatch)page("online");};
+let uncertainSearch=false;
+function searchBadge(){
+  queueButton.hidden=visible||(!trackingSearch()&&!uncertainSearch);
+  if(uncertainSearch&&!visible){queueButton.textContent="Check search · Return to Play";return;}
+  if(!queueButton.hidden)queueButton.textContent=(navigator.onLine?"Searching":"Reconnecting")+" · "+formatClock(game.seconds,game.inc)+"  ·  Return to Play";
+}
+let noteTimer;
+function foundNotice(text){
+  clearTimeout(noteTimer);
+  pairedNote.hidden=false;
+  pairedNote.textContent=text;
+  noteTimer=setTimeout(()=>pairedNote.hidden=true,2600);
+}
 function offerPractice99(actions) {
   if (practice99 || runningOp === "cancel" || queued?.op === "cancel") return;
   const search = practice99 = { id:game.id };
@@ -96,6 +122,7 @@ function offerPractice99(actions) {
   }).catch(() => { if (practice99 === search) disposePractice99(); });
 }
 window.addEventListener("offline", disposePractice99);
+window.addEventListener("offline",searchBadge);
 window.addEventListener("pagehide", disposePractice99);
 window.addEventListener("liveStart", disposePractice99);
 const cancelPickup = liveInput(liveRoot, {press:pressSquare, release:releaseSquare, cancel:cancelSelection});
@@ -173,7 +200,7 @@ function bindSeat(next) {
   });
 }
 function hint(version) {
-  if (!visible || !game || game.result || version <= game.version) return;
+  if ((!visible && !trackingSearch()) || !game || game.result || version <= game.version) return;
   hintedVersion = Math.max(hintedVersion,version);
   if (!busy) readHint();
 }
@@ -303,7 +330,7 @@ function interval() {
 }
 function schedule(delay = interval()) {
   clearTimeout(poll);
-  if (!visible || !game || game.result) return;
+  if ((!visible && !trackingSearch()) || !game || game.result) return;
   poll = setTimeout(() => {
     if (busy) refreshDue = true;
     else run("read", { id: game.id });
@@ -313,6 +340,7 @@ function canSend() {
   return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
 }
 async function run(op, args = {}) {
+  if(trackingSearch()&&["queue","friend","join"].includes(op))return;
   if (op === "cancel" || op === "lobby") disposePractice99();
   if (busy) {
     if (op === "move" && canSend()) {
@@ -341,7 +369,7 @@ async function run(op, args = {}) {
   try {
     if(op==="read" && game?.waiting && args.id===game.id && game.kind==="queue" && game.seconds<86400){
       const pairedId=await window.pair85?.(game);
-      if(seq!==epoch||ticket!==flight||!visible)return;
+      if(seq!==epoch||ticket!==flight||(!visible&&!trackingSearch()))return;
       if(pairedId){disposePractice99();args={id:pairedId};pendingRead.id=pairedId;}
     }
     const network = request(op,args,pendingRead?.controller);
@@ -353,8 +381,30 @@ async function run(op, args = {}) {
         resolve(update);
       }};
     })]) : network);
-    if (ticket !== flight || seq !== epoch || !visible) return;
+    if (ticket !== flight || seq !== epoch) return;
     if (data.id && data.id === game?.id && data.version < game.version) return;
+    if(!visible){
+      if(!trackingSearch() && op!=="queue")return;
+      if(!data.id||data.kind!=="queue")return;
+      if(data.waiting&&!data.result){
+        // Avoid re-rendering a hidden waiting room or restarting its practice puzzle.
+        const switched=game?.id!==data.id;
+        game=data;
+        uncertainSearch=false;
+        searchBadge();
+        if(switched){try{watch(game.id)}catch{online=false}}
+        return;
+      }
+      if(data.result||data.seconds>=86400){
+        disconnect();game=null;el("match").hidden=true;el("gameActions").replaceChildren();searchBadge();
+        foundNotice(data.result?"Search ended":"Daily opponent found · Open Play");
+        return;
+      }
+      // This is a server-confirmed live match. Return immediately even if a
+      // practice dialog was open. The visit handler reuses this in-flight read.
+      for(const modal of document.querySelectorAll("dialog[open]"))modal.close();
+      page("online");
+    }
     if (["profile", "leaders", "lobby"].includes(op)) {
       if (data.active && op !== "leaders") {
         const current = await request("read", { id: data.active });
@@ -369,7 +419,17 @@ async function run(op, args = {}) {
       if ((first || joined) && !data.waiting) loadMatchFlags(data);
     }
   } catch (err) {
-    if (ticket !== flight || seq !== epoch || !visible) return;
+    if (ticket !== flight || seq !== epoch) return;
+    if(!visible){
+      if(op==="queue"&&!trackingSearch()){
+        uncertainSearch=true;
+        searchBadge();
+      }else if(trackingSearch()){
+        retry=true;
+        queueButton.textContent="Checking search · Return to Play";
+      }
+      return;
+    }
     disposePractice99();
     searchPreset = null;
     cancelPickup();
@@ -395,7 +455,8 @@ async function run(op, args = {}) {
     busy = false;
     const pending = queued;
     queued = null;
-    if (pending && visible && pending.epoch === epoch) {
+    if (pending && (pending.op!=="cancel" || (pending.args.id===game?.id && game.waiting && !game.result)) &&
+        (visible || (trackingSearch() && pending.op==="cancel")) && pending.epoch === epoch) {
       pre.clear();
       run(pending.op, pending.args);
       return;
@@ -465,6 +526,8 @@ export function quickStart(seconds, friend = false) {
   page("online");
 }
 function showLobby(data) {
+  uncertainSearch=false;
+  queueButton.hidden=pairedNote.hidden=true;
   disposePractice99();
   cancelPickup();
   releaseSeat();
@@ -569,6 +632,8 @@ function showGame(next, latency) {
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
+  uncertainSearch=false;
+  searchBadge();
   displayedAt = performance.now() - latency;
   // An unchanged poll may update clocks or chat. Keep controls and any
   // ongoing pickup intact, but still run the reconnect path for a lost socket.
@@ -650,7 +715,10 @@ function showGame(next, latency) {
           : "Connected · Synchronizing",
   );
   const actions = el("gameActions");
-  if((paired || runningOp==="queue"&&live()) && game.seconds<86400)window.paired85?.(game.id);
+  if((paired || runningOp==="queue"&&live()) && game.seconds<86400){
+    window.paired85?.(game.id);
+    if(el("found85").checked)foundNotice("Match found · "+formatClock(game.seconds,game.inc)+" · You play "+sideName(game.side));
+  }
   const queue=game.kind==="queue" && !game.result;
   const searchNote=el("searchRange85");
   searchNote.hidden=!(queue && game.waiting);
@@ -665,7 +733,7 @@ function showGame(next, latency) {
   const priorCancel = !switched && publicSearch99(game) && actions.querySelector("[data-cancel99]");
   if (!priorCancel) actions.replaceChildren();
   if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
-  const act = (op) => run(op, { id: game.id, version: game.version });
+  const act=op=>{if(game?.id===next.id)run(op,{id:game.id,version:game.version});};
   if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
     el("sharing").hidden = true;
     el("shareUrl").value = "";
@@ -1016,6 +1084,8 @@ window.addEventListener("identityChanged", () => {
   disposePractice99();
   searchPreset = null;
   epoch++;
+  uncertainSearch=false;
+  queueButton.hidden=pairedNote.hidden=true;
   releaseSeat();
   selected = "";
   disconnect();
@@ -1026,6 +1096,7 @@ window.addEventListener("identityChanged", () => {
 });
 window.addEventListener("visit", ({ detail }) => {
   visible = detail === "online";
+  searchBadge();
   if (!visible) disposePractice99();
   if (!visible) searchPreset = null;
   if (visible) {
@@ -1033,6 +1104,7 @@ window.addEventListener("visit", ({ detail }) => {
     if (game && !game.result) run("read", { id: game.id });
     else run("lobby");
   } else if (!window.inMatch) {
+    if(trackingSearch() || runningOp==="queue"&&busy)return;
     epoch++;
     releaseSeat();
     selected = "";
@@ -1042,10 +1114,11 @@ window.addEventListener("visit", ({ detail }) => {
 });
 window.addEventListener("online", () => {
   nextSocketAt = 0;
-  if (visible) el("reconnect").click();
+  searchBadge();
+  if (visible||trackingSearch()) el("reconnect").click();
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden || !visible || !navigator.onLine) return;
+  if (document.hidden || (!visible&&!trackingSearch()) || !navigator.onLine) return;
   if (game && !game.result) schedule(0);
   // The background tab can miss the one-shot lobby retry while hidden.
   else if (lobbyRetry && !game && !busy) run("lobby");

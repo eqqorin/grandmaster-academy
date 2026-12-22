@@ -1,10 +1,10 @@
-import "./insights85.js?v=123";
+import "./insights85.js?v=124";
 import {el,save,get,today,add} from "./state84.js?v=84";
 import {rpc} from "./gallery.js?v=123";
 import {formatClock} from "./clocks.js?v=94";
 import {courses} from "./courses.js?v=83";
 
-const prefs=[["motion85","motion","0"],["vibe85","vibe",false],["found85","found",false]];
+const prefs=[["motion85","motion","80"],["vibe85","vibe",false],["found85","found",true]];
 for(const [id,key,initial] of prefs){
   const field=el(id),property=field.type==="checkbox"?"checked":"value";
   field[property]=get(key,initial);
@@ -21,7 +21,8 @@ function buzz(){
   if(el("vibe85").checked&&!document.hidden)navigator.vibrate?.(24);
 }
 window.buzz85=buzz;
-window.motion85=(id,move)=>{
+window.motion85=(id,move,flipped)=>{
+  if(!move)return;
   const root=el(id);
   if(move.captured)buzz();
   const duration=Number(el("motion85").value);
@@ -30,7 +31,7 @@ window.motion85=(id,move)=>{
   requestAnimationFrame(()=>{
     const piece=root.querySelector('[data-square="'+move.to+'"] .piece-custom');
     if(!piece||root.hasAttribute("data-dragging")||root.closest(".hidden"))return;
-    const flip=root.dataset.orientation==="true"?-1:1;
+    const flip=(flipped??(root.dataset.orientation==="true"))?-1:1;
     const x=flip*(move.from.charCodeAt(0)-move.to.charCodeAt(0))*100;
     const y=flip*(Number(move.to[1])-Number(move.from[1]))*100;
     const animation=piece.animate?.([{translate:x+"% "+y+"%"},{translate:"0 0"}],{duration,easing:"ease-out"});

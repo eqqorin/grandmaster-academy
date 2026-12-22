@@ -191,12 +191,12 @@ export async function showCard(head,username){
   if(!head.isConnected)return;
   const name=head.querySelector("h2");
   name.dataset.face82=data.font;
-  if(data.photo){
-    const avatar=document.createElement("span");
-    avatar.className="portrait82";
-    picture(avatar,data.photo);
-    name.prepend(avatar);
-  }
+  const avatar=document.createElement("span");
+  avatar.className="portrait82";
+  avatar.setAttribute("aria-hidden","true");
+  if(data.photo)picture(avatar,data.photo);
+  else avatar.textContent=username.slice(0,1).toUpperCase();
+  name.prepend(avatar);
   const title=document.createElement("span"),bio=document.createElement("p"),actions=document.createElement("div");
   title.className="title82";title.textContent=badgeName(data.badge);
   bio.className="bio82";bio.textContent=data.bio;bio.dir="auto";
@@ -240,4 +240,5 @@ export async function showCard(head,username){
       });
     }
   }
+  return data.mine===true&&data.name===username;
 }

@@ -1,11 +1,11 @@
-import { renderShowcase123 } from "./showcase123.js?v=123";
+import { renderShowcase123 } from "./showcase123.js?v=124";
 import { styleTitle123 } from "./titles123.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { signedIn } from "./account.js?v=123";
 import { initReferral115, mountReferral115 } from "./referral115.js?v=123";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=123";
-import { mountWeekly115 } from "./weekly115.js?v=123";
-import { mountRewards115 } from "./rewards115.js?v=123";
+import { mountWeekly115 } from "./weekly115.js?v=124";
+import { mountRewards115 } from "./rewards115.js?v=124";
 import { mountBeta115 } from "./beta115.js?v=123";
 
 const el=id=>document.getElementById(id);
@@ -47,6 +47,7 @@ function apply(data){
     else delete face.dataset.frame115;
   }
   for(const key of ["myTitle86","lobbyTitle86"])titleIn(el(key)?.parentElement,data);
+  if(data)window.dispatchEvent(new CustomEvent("earned124",{detail:data}));
   window.dispatchEvent(new CustomEvent("loginBonus115",{detail:data?.bonus||0}));
 }
 window.addEventListener("rewardsChanged115",({detail})=>{

@@ -1,7 +1,7 @@
-import { profile113, avatar113, spectate113 } from "./player113.js?v=123";
+import { profile113, avatar113, spectate113 } from "./player113.js?v=124";
 import { pickPosition113, positionCard113 } from "./positions113.js?v=113";
 import { reactions113, notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
-import { messages112 } from "./messages112.js?v=123";
+import { messages112 } from "./messages112.js?v=124";
 import { pickShare112, shareCard112 } from "./share112.js?v=123";
 import { challenge112 } from "./challenge112.js?v=123";
 
@@ -94,6 +94,63 @@ export function setupLounge(rpc, request, signedIn) {
   }
   let language=preference(),room="global";
   const feedLabel=()=>room==="global"?"Global":languages[room];
+  // The collapsed trigger counts currently visible posts in the selected room.
+  // Keep only IDs and a high-water timestamp in memory. The server still applies
+  // the same mute, block, report and 24-hour filters as the expanded feed.
+  const roomBadge=document.createElement("span"),owner=window.academyLocalProfile;
+  roomBadge.id="roomUnread124";
+  roomBadge.hidden=true;
+  roomBadge.setAttribute("role","status");
+  roomBadge.setAttribute("aria-atomic","true");
+  show.querySelector(".badge112").before(roomBadge);
+  let baseline=null,unreadTimer,lastRead=0,epoch=0,checking=false;
+  const cadence=()=>window.academyEco?60000:30000;
+  const collapsed=()=>!enabled&&!show.hidden&&!document.hidden&&navigator.onLine&&
+    !home.classList.contains("hidden")&&!window.inMatch&&signedIn()&&owner===window.academyLocalProfile;
+  function countRoom(n=0){
+    if(!n&&roomBadge.hidden)return;
+    const text=n+" unread "+feedLabel()+(n===1?" message":" messages");
+    if(n && roomBadge.title===text)return;
+    if(n>Number(roomBadge.textContent))notify113();
+    roomBadge.hidden=!n;
+    roomBadge.textContent=n?String(n):"";
+    roomBadge.title=n?text:"";
+    show.setAttribute("aria-label",n?"Open lobby chat · "+text:"Open lobby chat");
+  }
+  function markSeen(items){
+    baseline={ids:new Set(items.map(i=>i.id)),stamp:Math.max(0,...items.map(i=>Date.parse(i.sent)||0))};
+    lastRead=Date.now();
+    countRoom();
+  }
+  function pauseUnread(){
+    clearTimeout(unreadTimer);unreadTimer=null;checking=false;epoch++;
+  }
+  function resetUnread(){
+    pauseUnread();baseline=null;countRoom();
+  }
+  function watchUnread(){
+    if(!collapsed()){pauseUnread();return;}
+    if(checking||unreadTimer!=null||document.querySelector("dialog[open]"))return;
+    const delay=lastRead?Math.max(0,cadence()-(Date.now()-lastRead)):1800;
+    unreadTimer=setTimeout(checkRoom,delay);
+  }
+  async function checkRoom(){
+    unreadTimer=null;
+    if(!collapsed()||document.querySelector("dialog[open]"))return;
+    if(Date.now()-lastRead<cadence()){watchUnread();return;}
+    checking=true;lastRead=Date.now();
+    const ticket=++epoch,channel=room;
+    try{
+      const data=await rpc("academy_chat113",{op:"lobby",payload:{room:channel}});
+      if(ticket!==epoch||channel!==room||!collapsed()||data?.room!==channel||
+         data.error||!Array.isArray(data.items))return;
+      if(!baseline){markSeen(data.items);return;}
+      const incoming=data.items.filter(i=>i.mine===false&&i.id&&!baseline.ids.has(i.id)&&
+        (Date.parse(i.sent)||0)>=baseline.stamp);
+      countRoom(incoming.length);
+    }catch{/* Leave the last confirmed count intact on a transient failure. */}
+    finally{if(ticket===epoch){checking=false;watchUnread();}}
+  }
   function labelRoom(){
     localTab.textContent=languages[language];
     localTab.lang=language;
@@ -109,6 +166,7 @@ export function setupLounge(rpc, request, signedIn) {
   function selectRoom(next){
     if(busy)return;
     if(next===room){labelRoom();return;}
+    resetUnread();
     drafts.set(room,input.value);
     room=next;
     labelRoom();
@@ -126,7 +184,7 @@ export function setupLounge(rpc, request, signedIn) {
     following=true;
     for(const item of outbox)if(item.channel===room)feed.append(item.node);
     if(feed.childElementCount){empty.hidden=true;latest();}
-    sync();
+    watchUnread();sync();
   }
   globalTab.onclick=()=>selectRoom("global");
   localTab.onclick=()=>selectRoom(language);
@@ -440,6 +498,7 @@ export function setupLounge(rpc, request, signedIn) {
   }
   function render(data,posted) {
     if(data.room!==room||!Array.isArray(data.items)||!Number.isInteger(data.slot))throw Error("Unavailable");
+    markSeen(data.items);
     reconcile(data,posted);
     if(lastSlot!==data.slot){
       byId("nudge96").textContent=prompts[data.slot % prompts.length];
@@ -553,6 +612,11 @@ export function setupLounge(rpc, request, signedIn) {
     notice.textContent="Offline. Chat will refresh when you reconnect.";
     controls();
   }
+  window.addEventListener("offline",pauseUnread);
+  window.addEventListener("pagehide",pauseUnread);
+  window.addEventListener("liveStart",pauseUnread);
+  window.addEventListener("online",watchUnread);
+  document.addEventListener("close",watchUnread,true);
   window.addEventListener("offline",offline);
   window.addEventListener("online",()=>{if(active()&&!busy&&!connected)sync();});
   // Native dialog close doesn't bubble. Capture it to resume only when a
@@ -591,6 +655,7 @@ export function setupLounge(rpc, request, signedIn) {
       generation++;clearTimeout(timer);busy=false;enabled=now;
       if(enabled){connected=false;failures=0;controls();sync();latest();}
     }
+    watchUnread();
   }
   function toggle(value){
     if(wide.matches){
@@ -609,13 +674,17 @@ export function setupLounge(rpc, request, signedIn) {
   wide.addEventListener("change",()=>{opened=false;layout();});
   window.addEventListener("visit",()=>{opened=false;queueMicrotask(layout);});
   window.addEventListener("academyReady",layout);
-  window.addEventListener("muted113",()=>{connected=false;if(enabled&&!busy)sync();});
-  window.addEventListener("friendBlocked112",()=>{if(enabled&&!busy)sync();});
+  function privacyChanged(){
+    resetUnread();watchUnread();
+    if(enabled&&!busy)sync();
+  }
+  window.addEventListener("muted113",()=>{connected=false;privacyChanged();});
+  window.addEventListener("friendBlocked112",privacyChanged);
   window.addEventListener("pageshow",layout);
   document.addEventListener("visibilitychange",layout);
   window.addEventListener("identityChanged",()=>{
     clearTimeout(timer);generation++;busy=enabled=connected=opened=deferred=false;
-    lastUse=failures=0;
+    resetUnread();lastRead=lastUse=failures=0;
     drafts.clear();room="global";language=preference();labelRoom();
     closeActions();pin.hidden=manage.hidden=true;canPin=false; currentPin=null;
     input.value=notice.textContent="";

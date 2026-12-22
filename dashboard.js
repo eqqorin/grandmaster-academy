@@ -4,15 +4,16 @@ import {isMatch,savePractice} from "./match-history97.js?v=97";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=123";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=123";
-import { quickStart, request, prepareSearch } from "./online.js?v=123";
+import { quickStart, request, prepareSearch } from "./online.js?v=124";
 import { formatClock, pool } from "./clocks.js?v=94";
-import { homePuzzle, nextLesson } from "./academy.js?v=123";
+import { homePuzzle, nextLesson } from "./academy.js?v=124";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
 import { flag,rpc } from "./gallery.js?v=123";
 
-import {setupLounge} from "./lounge96.js?v=123";
+import {mountRoyal124,dailyBot124} from "./royal124.js?v=124";
+import {setupLounge} from "./lounge96.js?v=124";
 
 const el = id => document.getElementById(id);
 // The signed-out landing page and guest dashboard keep their existing layout.
@@ -30,6 +31,7 @@ if (signedIn()) {
   // Keep DOM and keyboard order aligned with the visual columns.
   el("archive78").after(el("recommend78"));
   el("archive78").before(el("today67"));
+  mountRoyal124(rpc);
 }
 const art = {
   play: "M3 6h5m5 0h8M3 18h9m5 0h4M13 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M17 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
@@ -101,16 +103,18 @@ function recommend() {
     ((!q.rated && q.seconds < 86400) || named));
   const row = available.find(q => q.seconds === clock && !q.inc) || available[0];
   const action = el("recAction78");
-  el("recHeading78").textContent = active ? "Current Game" : "Opponent spotlight";
-  el("recName78").textContent = active ? "Play Online" : row?.handle || (row ? "Open search" : "The Raider");
+  const [bot,name,style]=dailyBot124();
+  el("recommend78").dataset.bot124=active||row?"":bot;
+  el("recHeading78").textContent = active ? "Current Game" : row?"Opponent spotlight":"Daily opponent";
+  el("recName78").textContent = active ? "Play Online" : row?.handle || (row ? "Open search" : name);
   el("recClock78").textContent = active ? "Return to your game or invitation" :
     row ? [pool(row.seconds,row.inc),row.rated?"Rated":"Casual",formatClock(row.seconds,row.inc)].join(" · ") :
-    "Practice against an attacking bot";
+    style;
   el("recTag78").textContent = active ? "Online" : row ? "In queue" : "Bot · Unrated";
   action.textContent = active ? "Open Game" : row ? "Set Clock" : "Challenge Bot";
   action.onclick = () => {
     if (active) return page("online");
-    if (!row) return el("bots78").click();
+    if (!row) return window.playBoss124?.(bot);
     if (row.until <= Date.now() || !queues.includes(row)) return recommend();
     prepareSearch(row);
   };
@@ -297,6 +301,7 @@ async function reloadHome(force=false) {
     return;
   }
   const rev = ++generation;
+  el("recent78").setAttribute("aria-busy",String(!online.length));
   try {
     const data = await request("lobby");
     if (rev !== generation || !homeVisible()) {if(rev===generation) refreshed=0;return;}
@@ -320,6 +325,7 @@ async function reloadHome(force=false) {
       });
     }
     setClock(clock);
+    el("recent78").removeAttribute("aria-busy");
     online = (data.history || []).filter(isMatch).slice(0,20);
     el("historyNote78").textContent = "";
     renderArchive();
@@ -333,7 +339,7 @@ async function reloadHome(force=false) {
       refreshed=0;
       el("historyNote78").textContent = "Online history unavailable.";
     }
-  }
+  } finally {if(rev===generation)el("recent78").removeAttribute("aria-busy");}
 }
 board("recBoard78",new Chess().fen());
 identity();
@@ -355,12 +361,12 @@ document.addEventListener("visibilitychange",()=>{ if (!document.hidden) reloadH
 window.addEventListener("pageshow",()=>reloadHome());
 window.addEventListener("academyReady",()=>reloadHome());
 window.addEventListener("puzzleReady97",()=>{if(homeVisible())training();});
-setInterval(()=>{if (homeVisible() && !document.hidden && !window.inMatch && !window.academyEco) training();},60000);
+setInterval(()=>{if (homeVisible() && !document.hidden && !window.inMatch && !window.academyEco) {training();recommend();}},60000);
 for (const view of ["vision","captures","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=123");
+      const {show} = await import("./games78.js?v=124");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

@@ -1,7 +1,7 @@
 import {Chess} from "./assets/chess.mjs";
 import {el,add,save,get,today} from "./state84.js?v=84";
 import {drills,openDrill,accuracy} from "./training.js?v=123";
-import {homePuzzle,guide84,startPlan84} from "./academy.js?v=123";
+import {homePuzzle,guide84,startPlan84} from "./academy.js?v=124";
 
 const names={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
 const week=d=>Math.floor((d+3)/7);
@@ -64,7 +64,7 @@ function tryPosition(c){
 }
 // In these existing positions the solver can rescue an attacked, unguarded
 // piece with a forcing move. tests/safety85.mjs checks every listed line.
-const safetyIds=["06FnM", "06rUI", "0GlLG", "02Lqe", "01Yjm", "005N7", "00Ui0", "01P8L", "00TAb", "00jOm", "017xQ", "016Im", "00H8a", "00HLP", "001om", "01pl8", "005nD", "00L84", "01Kjm", "003jH", "00Y6y", "00ft3", "0008Q", "03mUY", "01dKr", "00QnO", "0147O", "00lA1", "01HAa", "00CXr", "004Ax", "0BdVI", "01epa", "003Ec", "01aGQ", "00gEe", "010rQ", "03wfZ", "04QI4", "01iEd", "04kbx", "0ULQe", "054Xh"];
+export const safetyIds=["06FnM", "06rUI", "0GlLG", "02Lqe", "01Yjm", "005N7", "00Ui0", "01P8L", "00TAb", "00jOm", "017xQ", "016Im", "00H8a", "00HLP", "001om", "01pl8", "005nD", "00L84", "01Kjm", "003jH", "00Y6y", "00ft3", "0008Q", "03mUY", "01dKr", "00QnO", "0147O", "00lA1", "01HAa", "00CXr", "004Ax", "0BdVI", "01epa", "003Ec", "01aGQ", "00gEe", "010rQ", "03wfZ", "04QI4", "01iEd", "04kbx", "0ULQe", "054Xh"];
 async function safetyPractice(){
   try{
     const {puzzles}=await import("./library-data.js?v=76");

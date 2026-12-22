@@ -2,7 +2,7 @@ import { Chess, DEFAULT_POSITION } from "./assets/chess.mjs";
 import { books } from "./books.js?v=65";
 import { get, save, today } from "./state84.js?v=84";
 import { drills, openDrill } from "./training.js?v=123";
-import { history99, summarize } from "./coach99.js?v=123";
+import { history99, summarize } from "./coach99.js?v=124";
 
 const date=d=>new Date(d*86400000).toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"});
 const number=n=>Number(n.toFixed(1)).toString();
