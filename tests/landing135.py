@@ -29,8 +29,9 @@ def check(engine, base):
         expect(links).to_have_count(5)
         expect(links).to_have_text(["About","Game demo","Privacy","Terms","Reddit"])
         page.evaluate("document.fonts.ready")
-        for width in (1280, 1155, 1024, 901, 860, 821, 820, 776, 768, 731, 730, 430, 390, 360, 320):
+        for width in (1280, 1155, 1024, 981, 901, 860, 851, 821, 820, 796, 776, 768, 731, 730, 430, 390, 360, 320):
             page.set_viewport_size({"width":width,"height":890})
+            page.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(1))))")
             coords = links.evaluate_all("""list => list.map(el => {
               const r = el.getBoundingClientRect();
               const style = getComputedStyle(el);
