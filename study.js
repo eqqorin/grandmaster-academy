@@ -112,7 +112,13 @@ function prepareStudy(pgn = "", title = "") {
   el("studyTitle").focus();
   composer.scrollIntoView({ block: "center" });
 }
+el("branch140").onclick = () => {
+  const notes = moves.map((_,i)=>saved.notes[book.key+":"+i]||"");
+  notes.push(saved.notes[book.key+":"+moves.length]||"");
+  window.dispatchEvent(new CustomEvent("copyStudy140",{detail:{...book,moves,initial,notes}}));
+};
 el("fromReview71").onclick = () => {
+  if (window.reviewToStudio140) return window.reviewToStudio140();
   if (window.inMatch) return;
   const g = new Chess();
   try {

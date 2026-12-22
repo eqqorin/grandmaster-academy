@@ -1,0 +1,83 @@
+// Browser regression suite. Synthetic membership and cloud only; never contact production.
+const { chromium }=require('playwright'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.wasm':'application/wasm','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
+async function check(browser,w){
+  const context=await browser.newContext({viewport:{width:w,height:875},serviceWorkers:'block'});
+  const page=await context.newPage(), errors=[];
+  page.setDefaultTimeout(10000);
+  page.on('pageerror',e=>{console.log('page error',e.stack);errors.push(e.message)});
+  const user={id:'00000000-0000-4100-8100-000000000140',email:'player@example.invalid',email_confirmed_at:new Date().toISOString()};
+  await page.addInitScript(user=>{
+    sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600,user}));
+    localStorage.setItem('gm84:'+user.id+':intro','false');
+  },user);
+  const db=new Map();
+  await page.route('**/*',async route=>{
+    const req=route.request(),url=new URL(req.url()),p=url.pathname;
+    if(url.host==='academy.test'){
+      const file=path.resolve('.'+(p==='/'?'/index.html':p));
+      if(file.startsWith(process.cwd()+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile())
+        return route.fulfill({path:file,contentType:types[path.extname(file)]||'text/plain'});
+      return route.fulfill({status:404});
+    }
+    let json=[];
+    if(p==='/auth/v1/user')json=user;
+    if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
+    if(p.endsWith('academy_study140')&&req.method()==='POST'){
+      const {action,args}=req.postDataJSON();
+      json={active:false,admin:false};
+      if(action==='save'){
+        const id=args.id||String(db.size+1);
+        json={id,revision:args.revision+1,doc:args.doc,title:args.doc.title,role:'owner',owner:'Tester',members:[],status:'private'};
+        db.set(id,json);
+      }
+      if(action==='list')json=[...db.values()];
+      if(action==='get')json=db.get(args.id);
+    }
+    return route.fulfill({json,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST, GET, OPTIONS, PATCH'}});
+  });
+  const btn=(p,name)=>p.getByRole('button',{name,exact:true}).first();
+  const click=(p,name)=>btn(p,name).click();
+  const fit=async name=>{
+    const r=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
+    console.log(name,r);assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
+  };
+  try{
+    await page.goto('https://academy.test/?go=study');
+    const hub=page.locator('#hub140'),edit=page.locator('#edit140');
+    await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
+    await click(hub,'+ New study');
+    await page.getByPlaceholder('Study name',{exact:true}).fill('Test Italian');
+    await page.locator('#new140 textarea').fill('1. e4 e5 (1... c5) 2. Nf3 Nc6 *');
+    await click(hub,'Create study');
+    await edit.locator('[data-st-square="e2"]').waitFor();await fit('Editor');
+    assert.equal(await edit.locator('[data-st-square]').count(),64);
+    await click(edit,'Next →');
+    for(const sq of ['d7','d5'])await edit.locator('[data-st-square="'+sq+'"]').click();
+    await edit.getByText(/Synced/).first().waitFor();
+    assert.equal(db.get('1').doc.chapters[0].root.kids[0].kids.length,3);
+    await click(edit,'Ask coach');
+    const modal=page.locator('.dialog140[open]');
+    await click(modal,'Best line');
+    await modal.locator('.c14-line').first().waitFor({timeout:65000});
+    await fit('Coach');
+    await click(modal,'Save to Study');
+    await edit.getByText(/Synced/).first().waitFor();
+    assert.equal(db.get('1').doc.chapters.length,2);
+    await click(edit,'‹ Study');
+    await click(hub,'Master games');await click(hub,'Predict moves');
+    assert.equal(await edit.locator('[data-st-square]').count(),64);
+    await page.evaluate(()=>page('coach'));
+    await click(page.locator('#ask140'),'Ask coach');
+    await modal.locator('.coach140').waitFor();
+    await page.evaluate(()=>window.dispatchEvent(new Event('liveStart')));
+    assert.equal(await modal.count(),0);
+    assert.deepEqual(errors,[]);
+    console.log('PASS width',w);
+  }catch(e){
+    console.log('Page excerpt', (await page.locator('body').innerText()).slice(-1100));
+    console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));throw e;
+  }finally{await context.close()}
+}
+(async()=>{const browser=await chromium.launch({headless:true});try{for(const w of [390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,421 @@
+import { Chess } from "./assets/chess.mjs";
+import { analyze, legalPosition } from "./engine140.js";
+import { books } from "./books.js?v=65";
+
+// Local coaching combines a legal move tree, engine comparisons, and the
+// Academy's existing per-profile records. Chat text never goes to an API.
+const names={k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"};
+const side=c=>c==="w"?"White":"Black";
+const other=c=>c==="w"?"b":"w";
+const day=()=>Math.floor(Date.now()/86400000);
+const rowList=v=>Array.isArray(v)?v.filter(x=>x && typeof x==="object"):[];
+function read(key){
+  try{return JSON.parse(localStorage.getItem(key));} catch {return null;}
+}
+let example;
+function memory(){
+  const id=globalThis.academyLocalProfile;
+  const reviews=rowList(read("gm84:"+id+":memory85"));
+  // The preloaded Opera Game is an example, not personal evidence.
+  if(!example){
+    const game=new Chess();
+    example=books[0].line.split(" ").map(m=>game.move(m).lan).join(" ");
+  }
+  const demo=new Set(reviews.filter(g=>g.moves===example).map(g=>g.source));
+  const cards=rowList(read("gm-drills66:"+(id||"guest"))?.cards).filter(c=>!demo.has(c.source));
+  const games=reviews.filter(g=>!demo.has(g.source) && g.day<=day() && g.all?.n>0 && Number.isFinite(g.all.score))
+    .sort((a,b)=>b.day-a.day).slice(0,20);
+  return {cards,games};
+}
+export function latestPosition(){
+  if(!globalThis.inMatch){
+    const {cards,games}=memory();
+    for(const c of [...games.map(g=>g.turn).filter(Boolean),...cards.reverse()]){
+      try {
+        const g=legalPosition(c.fen), color=g.turn();
+        const played=g.move(c.san).san;
+        return {fen:c.fen,played,side:color,title:"From your game review"};
+      } catch {}
+    }
+  }
+  const demo=new Chess();
+  for(const m of ["e4","e5","Bc4","Nc6","Qh5","Nf6"])demo.move(m);
+  return {fen:demo.fen(),side:"w",title:"Practice • White to move"};
+}
+
+const habits={
+  mate:"Trace the king’s exits, then look for a protected checking piece.",
+  capture:"List every capture and calculate the strongest recapture before committing.",
+  check:"Try every check and calculate the best escape, block or capture.",
+  blunder:"Before moving, find your opponent’s strongest check or capture against your intended move."
+};
+const topics={mate:"mates in one",capture:"captures",check:"checks",blunder:"blunders"};
+export function personalPlan({cards,games},openings=false){
+  const pending=cards.filter(c=>!c.solved || (Number.isInteger(c.dueDay)&&c.dueDay<=day()));
+  const n=games.length;
+  const issues=Object.keys(habits).map(key=>{
+    let affected=0,total=0,missed=0;
+    for(const g of games){
+      const pair=key==="blunder"?[g.all.n,g.blunders]:g.coach99?.[key];
+      if(!Array.isArray(pair) || !pair.every(x=>Number.isInteger(x)&&x>=0) || pair[1]>pair[0])continue;
+      if(pair[1]>0)affected++;
+      total+=pair[0];missed+=pair[1];
+    }
+    return {key,affected,total,missed};
+  }).sort((a,b)=>b.affected-a.affected||b.missed-a.missed);
+  const {key,missed,total}=issues[0];
+  const phases=games.filter(g=>Number.isFinite(g.opening?.score)&&g.opening.n>0);
+  const accuracy=phases.length?Math.round(phases.reduce((s,g)=>s+g.opening.n*g.opening.score,0)/phases.reduce((s,g)=>s+g.opening.n,0)):null;
+  if(openings) {
+    const choice=missed && ["mate","check","capture"].includes(key)
+      ? "For White, try the Italian Game (1.e4 e5 2.Nf3 Nc6 3.Bc4). Practice spotting threats to f7."
+      : "For White, try the Queen’s Gambit (1.d4 d5 2.c4). Study how a pawn move challenges the center.";
+    const first=games.filter(g=>g.side==="w" && g.start===new Chess().fen()).map(g=>g.moves?.split?.(" ")[0]);
+    const counts=["e2e4","d2d4","c2c4","g1f3"].map(move=>({move,total:first.filter(m=>m===move).length})).sort((a,b)=>b.total-a.total);
+    const lead=counts[0];
+    const history=lead.total>=2?"You started "+lead.total+" reviewed games as White with "+new Chess().move(lead.move).san+". ":"";
+    return (accuracy===null?"I need reviewed opening moves to assess your play.": "Across "+phases.length+" reviewed opening"+(phases.length===1?"":"s")+", your average move accuracy was "+accuracy+"%.")+" "+history+choice+" As Black, answer 1.e4 with 1...e5 and practice defending the center. Try these in Openings before choosing a repertoire.";
+  }
+  const focus=missed?topics[key]:"piece safety";
+  const history=missed?"Across "+n+" reviewed game"+(n===1?"":"s")+", I counted "+(key==="blunder"?missed+" blunders in "+total+" moves.":"misses on "+missed+" of "+total+" chances involving "+focus+"."):
+    n?"No recurring miss is clear in the available review data.":"Review a completed game and choose your side so I can personalize your next session.";
+  const drill=pending.length?"Retry "+Math.min(2,pending.length)+" of your "+pending.length+" pending review position"+(pending.length===1?"":"s")+" without hints.":"Solve two puzzles on "+focus+".";
+  return history+" "+habits[missed?key:"blunder"]+"\n\nToday · 8 minutes\n3 min · "+drill+"\n3 min · Rehearse one alternative on this board.\n2 min · Cover the line and explain the key threat from memory.";
+}
+
+// Resolve the user's move against legal candidates. Never turn an unknown
+// move into an engine recommendation or silently guess a promotion.
+export function question(game,raw) {
+  const q=raw.trim().replace(/[?!.,]+$/g,"").replace(/[–—]/g,"-");
+  const legal=game.moves({verbose:true});
+  const explicit=q.match(/\b(?:[a-h][1-8]\s*(?:to|-|x)?\s*[a-h][1-8][qrbn]?|(?:[kqrbn][a-h1-8]?x?|[a-h]x)?[a-h][1-8](?:=?[qrbn])?|[o0]-[o0](?:-[o0])?)[+#]?\b/i);
+  function select(candidates){
+    if(candidates.length===1)return {type:"try",move:candidates[0].lan};
+    if(candidates.length)return {type:"choose",choices:candidates.map(m=>m.san)};
+    return {type:"illegal"};
+  }
+  if(explicit){
+    const san=explicit[0].replace(/[+#]/g,"").replace(/0/g,"O");
+    const norm=san.toLowerCase().replace(/(\d)\s*(?:to|-|x)?\s*([a-h])/,"$1$2").replace("=","");
+    const named=Object.keys(names).find(k=>q.toLowerCase().includes(names[k]+" "));
+    if(named && /^[a-h][1-8]$/i.test(san))return select(legal.filter(m=>m.to===norm && m.piece===named));
+    let candidates=legal.filter(m=>m.san.replace(/[+#]/g,"")===san || m.lan===norm);
+    if(!candidates.length)candidates=legal.filter(m=>m.san.toLowerCase().replace(/[+#=]/g,"")===norm);
+    if(!candidates.length && /^[a-h][1-8]$/i.test(san)){
+      const piece=Object.keys(names).find(k=>q.toLowerCase().includes(names[k]));
+      if(piece || /take|capture|to |play /i.test(q)) candidates=legal.filter(m=>m.to===norm && (!piece||m.piece===piece) && (!/take|capture/i.test(q)||m.captured));
+    }
+    return select(candidates);
+  }
+  if(/\b(openings?|repertoire|style)\b/i.test(q)) return {type:"openings"};
+  if(/\b(what next|what happens next|and then|continue|next move in the line)\b/i.test(q))return {type:"next"};
+  if(/\b(weak\w*|improv\w*|training|train|progress|patterns?|daily|games|elo|rating|stuck|practice|1000)\b/i.test(q))return {type:"personal"};
+  if(/\b(capture|take|takes|recapture|sacrifice)\b/i.test(q) && !/why|best/i.test(q))return select(legal.filter(m=>m.captured));
+  if(/\b(castle|castling)\b/i.test(q))return select(legal.filter(m=>m.san.startsWith("O-O")));
+  if(/\b(blunder\w*|mistake|lose|lost|my move|i play(?:ed)?|wrong|bad|instead)\b/i.test(q))return {type:"played"};
+  if(/\b(threat\w*|attack\w*|hang\w*|undefended|danger|defen\w*)\b/i.test(q))return {type:"threats"};
+  if(/\b(plan|goal|strategy|strategic|teach|idea|position|long.term|focus)\b/i.test(q))return {type:"plan"};
+  if(/\b(why|best|move|play|evaluate|analyse|analyze|show|win|explain|mate|check|winning|next|stockfish|hint|how|line)\b/i.test(q))return {type:"best"};
+  return {type:"help"};
+}
+
+function attacks(g) {
+  const findings=[];
+  for(const p of g.board().flat().filter(Boolean)){
+    if(p.color!==g.turn())continue;
+    const attackers=g.attackers(p.square,other(p.color));
+    if(!attackers.length)continue;
+    const defenders=g.attackers(p.square,p.color);
+    findings.push("The "+names[p.type]+" on "+p.square+" is attacked from "+attackers.join(", ")+(defenders.length?" and covered from "+defenders.join(", "):" with no defender")+".");
+  }
+  return findings.length?findings.slice(0,3).join(" ")+" Check for pins before counting defenders.":"No "+side(g.turn())+" piece is under direct attack. Check for threats that take two moves.";
+}
+function plan(g){
+  if(g.inCheck())return "Answer the check first. Look for a king escape, a block or a capture.";
+  const pieces=g.board().flat().filter(Boolean);
+  if(pieces.filter(p=>!["p","k"].includes(p.type)).length<=4)return "In this endgame, compare king activity and pawn races. Count the moves to promotion and check the opposing king’s route.";
+  const back=g.turn()==="w"?"1":"8";
+  const idle=pieces.filter(p=>p.color===g.turn() && "nb".includes(p.type)&& p.square[1]===back);
+  if(idle.length)return "Check whether the "+names[idle[0].type]+" on "+idle[0].square+" can become active while your king stays safe. Resolve forcing threats first.";
+  return "Compare your pieces’ mobility. Look for a safe square that attacks a second target, then check whether a pawn break opens a file for your rooks.";
+}
+
+function effect(game,m){
+  if(game.isCheckmate()){
+    const king=game.board().flat().find(p=>p?.type==="k"&&p.color!==m.color);
+    const nearby=game.attackers(m.to,king.color).includes(king.square);
+    const defender=game.attackers(m.to,m.color)[0];
+    if(nearby && defender)
+      return "checkmates. The "+names[game.get(defender).type]+" on "+defender+" protects "+m.to+
+        ", so the king cannot take the "+names[m.piece]+". There is no escape or other defense";
+    return "checkmates. The king on "+king.square+" has no legal escape and no defense stops the check";
+  }
+  if(game.isStalemate())return "stalemates the opponent and draws";
+  if(game.isDraw())return "reaches a drawn position";
+  const details=[];
+  if(m.san.startsWith("O-O"))details.push("castles, bringing the rook toward the center");
+  if(m.captured)details.push("captures the "+names[m.captured]+(m.flags.includes("e")?" en passant":" on "+m.to));
+  if(m.promotion)details.push("promotes to a "+names[m.promotion]);
+  if(game.inCheck())details.push("gives check");
+  const targets=game.board().flat().filter(p=>p && p.color!==m.color && p.type!=="k" && game.attackers(p.square,m.color).includes(m.to));
+  if(targets.length){
+    const important=targets.filter(p=>p.type!=="p");
+    const fork=important.length>=2 || important.length && game.inCheck() && m.piece==="n" && m.san.includes("+") &&
+      game.board().flat().some(p=>p && p.type==="k" && p.color!==m.color && game.attackers(p.square,m.color).includes(m.to));
+    const phrase=(important.length?important:targets).slice(0,2).map(p=>"the "+names[p.type]+" on "+p.square).join(" and ");
+    details.push((fork && important.length>=2?"forks ":"attacks ")+phrase+(fork&&important.length===1?" with a knight fork":""));
+  }
+  if(!details.length){
+    const center=["e4","d4","e5","d5"].filter(s=>game.attackers(s,m.color).includes(m.to));
+    if(center.length)details.push("puts pressure on "+center.join(" and "));
+    else if(["e4","d4","e5","d5"].includes(m.to))details.push("occupies the center");
+    else details.push("moves the "+names[m.piece]+" from "+m.from+" to "+m.to);
+  }
+  return details.join(" and ");
+}
+
+export function describe(fen,pv){
+  const g=legalPosition(fen);
+  const san=[],parts=[],values={p:1,n:3,b:3,r:5,q:9};
+  let material=0;
+  for(const uci of pv.slice(0,8)){
+    const m=g.move(uci);
+    san.push(m.san);
+    if(parts.length<3){
+      parts.push(m.san+" "+effect(g,m)+".");
+      material+=(m.color==="w"?1:-1)*((values[m.captured]||0)+(m.promotion?values[m.promotion]-1:0));
+    }
+  }
+  if(material && !/[#]/.test(san.slice(0,3).join(" ")))parts.push("In this sequence, "+(material>0?"White":"Black")+" gains about "+Math.abs(material)+" point"+(Math.abs(material)===1?"":"s")+" in material. Check for a recapture.");
+  return {san,reason:parts.join(" ")};
+}
+function scoreText(r,color){
+  if(r.mate!==null)return r.mate===0?"Checkmate":side(r.mate>0?color:other(color))+" mates in "+Math.abs(r.mate);
+  const white=(color==="w"?1:-1)*r.score;
+  return (white>0?"+":"")+(white/100).toFixed(2)+" for White";
+}
+function verdict(best,trial){
+  const diff=best.score-trial.score;
+  if(best.pv[0]===trial.pv[0])return "This matches the engine’s first choice.";
+  if(trial.mate<0 && !(best.mate<0))return "This allows a forced mate in the engine line.";
+  if(best.mate>0 && !(trial.mate>0))return "Stockfish found a forced mate in a different line.";
+  if(trial.mate!==null||best.mate!==null)return "Compare the mating lines below.";
+  if(diff<35)return "The two evaluations are close at this depth.";
+  return "This costs about "+(diff/100).toFixed(1)+" pawns of evaluation compared with the top line.";
+}
+
+function add(parent,tag,text,cls=""){
+  const e=document.createElement(tag);
+  if(text!=null)e.textContent=text;
+  if(cls)e.className=cls;
+  parent.append(e);return e;
+}
+function button(parent,text,fn,cls=""){
+  const b=add(parent,"button",text,cls);
+  b.type="button";b.onclick=fn;return b;
+}
+
+export function mountCoach(host,options={}){
+  const {allowed=()=>true,onStudy}=options;
+  const ctx=options.fen?options:{...options,...latestPosition()};
+  const root=document.createElement("section");
+  root.className="coach140";
+  host.replaceChildren(root);
+  let live=true,running=null,utter=null,generation=0,lastTry=null;
+  window.speechSynthesis?.getVoices?.();
+  const safe=()=>live && !window.inMatch && allowed() && root.isConnected;
+  const stopSpeech=()=>{if(utter)window.speechSynthesis?.cancel();utter=null;};
+  function cleanup(){
+    live=false;generation++;running?.abort();stopSpeech();
+    window.removeEventListener("liveStart",lock);
+    root.remove();
+  }
+  function lock(){
+    if(!live)return;
+    cleanup();
+    host.textContent="Coaching is paused during online play.";
+  }
+  if(!safe()){lock();return cleanup;}
+  let game;
+  try{game=legalPosition(ctx.fen);}
+  catch{root.textContent="This position cannot be analyzed. Check both kings and the side to move.";return cleanup;}
+  window.addEventListener("liveStart",lock);
+  let orientation=ctx.side==="b"?"b":ctx.side==="w"?"w":game.turn();
+  const start=game.fen();
+  let played=null;
+  try{if(ctx.played)played=new Chess(start).move(ctx.played);}catch{}
+  const head=add(root,"div",null,"c14-head");
+  add(head,"strong",ctx.title||"Ask your coach");
+  add(head,"small","Stockfish 19 Lite · On device");
+  const layout=add(root,"div",null,"c14-grid"),left=add(layout,"div"),right=add(layout,"div");
+  const board=add(left,"div",null,"c14-board"),tools=add(left,"div",null,"c14-tools");
+  const status=add(left,"small",null,"c14-status");
+  status.setAttribute("role","status");
+  const log=add(right,"div",null,"c14-log");log.setAttribute("role","log");
+  const prompts=add(right,"div",null,"c14-tools");
+  const form=add(right,"form",null,"c14-form");
+  const input=add(form,"input");input.type="text";input.maxLength=200;input.autocomplete="off";
+  input.placeholder="Try a move or ask why…";input.setAttribute("aria-label","Ask your chess coach");
+  const submit=add(form,"button","Ask","primary");submit.type="submit";
+  add(right,"small","Ask about this board or your reviews. Engine scores are estimates.").className="c14-caption";
+  let selected="",line=[],ply=0,lineFen=start,answer=null;
+  function go(index){
+    if(!safe())return;
+    running?.abort();running=null;generation++;
+    game=new Chess(lineFen);
+    ply=Math.max(0,Math.min(index,line.length));
+    for(const san of line.slice(0,ply))game.move(san);
+    selected="";draw();
+  }
+  button(tools,"Start",()=>{lineFen=start;line=[];go(0);});
+  const back=button(tools,"‹ Back",()=>go(ply-1));
+  const next=button(tools,"Next ›",()=>go(ply+1));
+  button(tools,"Flip",()=>{orientation=other(orientation);draw();});
+  function draw(){
+    board.replaceChildren();
+    const last=game.history({verbose:true}).at(-1);
+    const moves=selected?game.moves({square:selected,verbose:true}):[];
+    const color=game.turn();
+    back.disabled=ply===0;next.disabled=ply===line.length;
+    status.textContent=game.isCheckmate()?"Checkmate":game.isDraw()?"Draw":side(color)+" to move"+(game.inCheck()?" · Check":"")+(line.length?" · "+ply+" / "+line.length:"")+" · Tap a move to compare";
+    for(let i=0;i<64;i++){
+      const j=orientation==="w"?i:63-i,s="abcdefgh"[j%8]+(8-(j>>3)),p=game.get(s);
+      const targets=moves.filter(m=>m.to===s);
+      const b=button(board,"",()=>{
+        if(!safe()||game.isGameOver())return;
+        if(targets.length){
+          if(targets.length>1)ask("Promote", {type:"choose",choices:targets.map(m=>m.san)});
+          else ask(targets[0].san,{type:"try",move:targets[0].lan});
+          selected="";
+        }else selected=p?.color===color && s!==selected?s:"";
+        draw();
+      },((j%8)+(j>>3))%2?"c14-d":"c14-l");
+      b.setAttribute("aria-label",s+(p?" "+side(p.color)+" "+names[p.type]:""));
+      if(p){
+        const ix="kqrbnp".indexOf(p.type)+(p.color==="b"?6:0);
+        if(window.academyPiece)b.append(window.academyPiece(ix));
+        else b.textContent="♔♕♖♗♘♙♚♛♜♝♞♟"[ix];
+      }
+      if(i%8===0)add(b,"span",s[1],"c14-rank");
+      if(i>55)add(b,"span",s[0],"c14-file");
+      b.classList.toggle("c14-target",targets.length>0);
+      b.classList.toggle("c14-hl",s===selected||(!selected&&[last?.from,last?.to].includes(s)));
+    }
+  }
+  function speak(text,b){
+    if(!safe())return;
+    const active=utter && b.textContent==="Stop";
+    stopSpeech();
+    if(active){b.textContent="Listen";return;}
+    const u=new SpeechSynthesisUtterance(text);
+    // Restrict spoken move explanations to a locally installed voice.
+    const voices=window.speechSynthesis.getVoices();
+    const voice=voices.find(v=>v.localService && /^en/i.test(v.lang));
+    if(!voice){b.textContent="No local English voice";return;}
+    u.lang=voice.lang;u.voice=voice;
+    u.onend=u.onerror=()=>{if(utter===u)utter=null;b.textContent="Listen";};
+    utter=u;b.textContent="Stop";window.speechSynthesis.speak(u);
+  }
+  function message(q,text,choices=[]){
+    if(!safe())return;
+    if(q)add(log,"div",q,"c14-user");
+    answer=add(log,"div",null,"c14-answer");
+    add(answer,"div",text);
+    const actions=add(answer,"div",null,"c14-tools");
+    for(const move of choices)button(actions,move,()=>ask(move));
+    if(window.speechSynthesis && window.SpeechSynthesisUtterance){
+      const listen=button(actions,"Listen",()=>speak(text,listen));
+    }
+    while(log.children.length>11)log.firstElementChild.remove();
+    log.scrollTop=log.scrollHeight;
+    return answer;
+  }
+  function displayLine(parent,fen,r,label,reason){
+    const {san}=describe(fen,r.pv);
+    const group=add(parent,"div",null,"c14-line");
+    add(group,"strong",label+" · "+scoreText(r,new Chess(fen).turn()));
+    const controls=add(group,"div",null,"c14-tools");
+    const jump=i=>{if(!safe())return;lineFen=fen;line=san;go(i);};
+    button(controls,"↶",()=>jump(0)).setAttribute("aria-label","Show position before line");
+    san.forEach((m,i)=>button(controls,m,()=>jump(i+1)));
+    if(onStudy)button(group,"Save to Study",()=>{if(safe())onStudy({title:side(new Chess(fen).turn())+" · "+san[0],fen,line:san,note:reason});});
+  }
+  const cache=new Map();
+  async function ask(q,override){
+    if(!safe()||!q)return;
+    running?.abort();stopSpeech();
+    const id=++generation;
+    const fen=game.fen(),color=game.turn();
+    const intent=override||question(game,q);
+    const type=intent.type;
+    status.textContent=side(color)+" to move";
+    if(type==="next" && ply<line.length){
+      const nextMove=line[ply],nextFen=game.fen();
+      go(ply+1);
+      return message(q,describe(nextFen,[nextMove]).reason+" The board now shows this move.");
+    }
+    if(type==="personal"||type==="openings")return message(q,personalPlan(memory(),type==="openings"));
+    if(type==="help")return message(q,"Ask for a plan, a threat check, your training focus, or a specific legal move such as Nf3. You can also tap two squares.");
+    if(type==="choose")return message(q,"Which move should we compare?",intent.choices);
+    if(type==="illegal")return message(q,"I can’t match that to a legal move for "+side(color)+". Tap a piece to see its legal moves.");
+    if(game.isGameOver())return message(q,game.isCheckmate()?"Checkmate. "+side(other(color))+" wins.":"The position is drawn.");
+    const comparison=lastTry?.fen===fen?lastTry.move:null;
+    const follow=!override && type==="played" && comparison && !/my move|i play/i.test(q);
+    if(type==="played" && !follow && (!played || start!==fen)){
+      if(played && start!==fen)return message(q,"Press Start to return to the original move, then choose Explain "+played.san+".");
+      return message(q,"Which move did you play? Enter it in chess notation or tap the two squares.");
+    }
+    const candidate=follow?comparison:type==="played"?played.lan:intent.move;
+    const controller=new AbortController();
+    running=controller;
+    const check=()=>id===generation && safe() && !controller.signal.aborted;
+    const search=async move=>{
+      const key=fen+"|"+(move||"");
+      if(cache.has(key))return cache.get(key);
+      const r=await analyze(fen,{move,signal:controller.signal});
+      if(!check())throw Error();
+      if(cache.size>=30)cache.delete(cache.keys().next().value);
+      cache.set(key,r);return r;
+    };
+    status.textContent="Checking this position with Stockfish…";
+    try{
+      const best=await search();
+      if(!check())return;
+      const trial=candidate && candidate!==best.pv[0]?await search(candidate):best;
+      if(!check())return;
+      const original=describe(fen,best.pv),alternative=describe(fen,trial.pv);
+      const startBoard=new Chess(fen);
+      const text=[
+        type==="plan" && plan(startBoard),
+        type==="threats" && attacks(startBoard),
+        candidate && verdict(best,trial),
+        trial!==best && "After your move, "+alternative.reason,
+        "Stockfish suggests "+original.san[0]+". "+original.reason
+      ].filter(Boolean).join("\n\n");
+      const parent=message(q,text);
+      if(candidate)lastTry={fen,move:candidate};
+      if(trial!==best)displayLine(parent,fen,trial,"Your line",alternative.reason);
+      displayLine(parent,fen,best,"Top line",original.reason);
+      add(parent,"small","Depth "+best.depth+" · Tap any move to explore it");
+      // Keep the question's position in place until the player chooses a ply.
+      lineFen=fen;line=trial===best?original.san:alternative.san;go(0);
+      log.scrollTop=Math.max(0,log.scrollHeight-parent.offsetHeight-12);
+    }catch{
+      if(check()){
+        const facts=type==="threats"?attacks(new Chess(fen))+" ":type==="plan"?plan(new Chess(fen))+" ":"";
+        message(q,facts+"Stockfish could not verify a line. Reconnect and try again.");
+        status.textContent="Analysis unavailable";
+      }
+    }finally{if(id===generation)running=null;}
+  }
+  form.onsubmit=e=>{e.preventDefault();const q=input.value.trim();input.value="";ask(q);};
+  button(prompts,"Best line",()=>ask("Best line"));
+  if(played)button(prompts,"Explain "+played.san,()=>{
+    lineFen=start;line=[];go(0);ask("Explain "+played.san,{type:"played"});
+  });
+  for(const [label,prompt] of [["Threats","What is under attack?"],["Plan","What’s the plan?"],["My focus","What should I practice?"],["Openings","Which opening suits me?"]])
+    button(prompts,label,()=>ask(prompt));
+  draw();
+  message("",played?"You played "+played.san+". Compare it with another move or ask about the position.":"Choose a move on the board or ask for a plan. I can walk you through the replies, one move at a time.");
+  return cleanup;
+}

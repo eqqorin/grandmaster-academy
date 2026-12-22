@@ -1,0 +1,19 @@
+name: Study and coach UI
+on:
+  push:
+    branches: [qa-study-v140]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium
+          node tests/workspace140.cjs

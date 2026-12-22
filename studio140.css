@@ -1,0 +1,54 @@
+.studio140{
+  --st-hair:var(--ui-line,#80878f55);
+  --st-dim:var(--ui-muted,currentColor);
+  --st-soft:var(--soft94,#8796aa12);
+  --st-accent:var(--ui-accent,#d7a642);
+  container-type:inline-size;
+  line-height:1.45;
+}
+.studio140,.studio140 *{box-sizing:border-box}
+.studio140 .st-grid{display:grid;align-items:start;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(14px,2cqw,28px)}
+.studio140 .st-left{width:min(100%,65vh);margin-inline:auto;min-width:0}
+.studio140 .st-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.studio140 :is(.st-head,.st-turn){justify-content:space-between}
+.studio140 .st-turn{margin-bottom:8px}
+.studio140 .st-top{padding-block:10px 14px;border-bottom:1px solid var(--st-hair);margin-bottom:14px}
+.studio140 .st-top select{flex:1 1 140px}
+.studio140 button:not(.sq),.studio140 select{font-weight:600;font-size:13px;line-height:1.2;min-height:37px;max-width:100%;margin:0;padding:7px 11px}
+.studio140 :is(select,input,textarea){border:1px solid var(--st-hair);border-radius:8px;min-width:0;color:inherit;background:var(--surface94,var(--panel,#242b36));font-size:15px}
+.studio140 :is(input,textarea){padding:8px 10px;display:block;width:100%;margin-top:5px;font:inherit;resize:vertical}
+.studio140 .st-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:clamp(12px,1.6cqw,20px);overflow-wrap:anywhere;background:var(--surface94,var(--st-soft));border:1px solid var(--st-hair);border-radius:14px}
+.studio140 p,.studio140 small{color:var(--st-dim);margin:0;font-size:14px}
+.studio140 .st-field{font-weight:600;font-size:14px}
+.studio140 textarea{font-weight:400}
+.studio140 details{border-top:1px solid var(--st-hair);padding-top:10px}
+.studio140 details>*:not(summary){margin-top:9px}
+.studio140 summary{cursor:pointer;font-weight:600;font-size:15px}
+.studio140 .st-tree{position:relative;max-height:clamp(120px,28vh,260px);overflow:auto;display:flex;flex-wrap:wrap;align-content:start;gap:3px;padding:6px;border-radius:10px;background:var(--st-soft)}
+.studio140 .st-tree button{padding:4px 7px;min-height:31px;background:transparent;border:1px solid transparent;color:inherit;font:600 14px/1.25 ui-monospace,monospace;box-shadow:none}
+.studio140 .st-line{display:flex;flex-wrap:wrap;gap:2px;flex:0 0 100%;min-width:0}
+.studio140 .st-line[style]{flex-basis:calc(100% - var(--indent)*12px);margin-inline-start:calc(var(--indent)*12px);border-inline-start:2px solid var(--st-hair);padding-inline-start:4px}
+.studio140 .st-question{flex:0 0 100%;overflow-wrap:anywhere;font-size:16px}
+.studio140 .st-panel p{white-space:pre-line}
+.studio140 .st-tree button:hover{border-color:var(--st-accent)}
+.studio140 .st-tree button[aria-current],.studio140 button[aria-pressed=true]{background:#f1c76c!important;color:#141921!important}
+.studio140 .st-promo:not(:empty),.studio140 .st-nav,.studio140 .st-annotations{margin-top:8px}
+.studio140 .st-nav button{flex:1 1 auto;white-space:nowrap}
+.studio140 .st-message{padding:8px 0;color:var(--st-dim);overflow-wrap:anywhere;white-space:pre-line}
+.studio140 .st-message:empty{display:none}
+.studio140 .st-board{position:relative;isolation:isolate;width:100%;max-width:none;aspect-ratio:1;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));display:grid;touch-action:none;user-select:none;-webkit-user-select:none;container-type:inline-size}
+.studio140 .st-board .sq{min-height:0;min-width:0;margin:0;padding:0;position:relative;touch-action:none;font-size:10cqw}
+.studio140 .st-board .sq:focus-visible{outline-offset:-4px;z-index:3}
+.studio140 .st-board .piece-custom{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.studio140 .st-board .sq.last{box-shadow:inset 0 0 0 100px #eac4485c}
+.studio140 .st-board .sq.selected{outline:4px solid #ffce46;outline-offset:-4px}
+.studio140 .st-board .st-legal:after{content:"";position:absolute;inset:32%;border-radius:100%;background:#0a192755;pointer-events:none;box-shadow:0 0 0 2px #ffffff70}
+.studio140 .st-board .st-legal:has(.piece-custom):after{inset:4%;background:none;border:5px solid #0a192755}
+.studio140 .st-board>svg{position:absolute;inset:0;height:100%;width:100%;pointer-events:none;z-index:4;opacity:.84}
+@container (max-width:700px){
+  .studio140 .st-grid{grid-template-columns:minmax(0,1fr)}
+  .studio140 .st-left{width:min(100%,72vh)}
+  .studio140 .st-top select{flex-basis:100%;order:-1}
+  .studio140 .st-row :is(button,select){padding:7px 8px;font-size:13px}
+  .studio140 .st-field textarea,.studio140 input,.studio140 .st-top select{font-size:16px}
+}
