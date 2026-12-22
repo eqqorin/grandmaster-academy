@@ -238,7 +238,7 @@ function render(data,openId){
   add(guide,"p","Check the game and consider several opponents. Reports and unusual patterns are leads for review. Marking a game reviewed never affects an account, score or rating.");
   subtitle(guide,"Timing.","Regular intervals can occur naturally. SD measures how much move times vary. Timing checks skip opening moves, very fast moves, short clocks, correspondence games and time pressure.");
   subtitle(guide,"Repeated matchups.","The last 24 hours are checked for repeated early resignations, early timeouts or large one-sided rating changes between the same players.");
-  subtitle(guide,"Stockfish.","Start a scan here to compare up to five finished games at a time. Scans run on this device at depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. Counts can change with engine depth.");
+  subtitle(guide,"Stockfish.","The server queues eligible rated games after they finish. You can also scan up to five here. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. Counts can change with engine depth.");
   add(guide,"p","Only games with at least 32 plies can be scanned. A ply is one move by one side. A pattern of high agreement requires samples across multiple games. It cannot establish whether a player used outside help.");
   add(guide,"p","Ranked Rush includes Weekly Cup runs. Sprint pace excludes one-move puzzles. Puzzle patterns and game reports stay private.");
 }

@@ -8,7 +8,8 @@ const base=path.resolve(__dirname,"..");
 const coordinates=require("./coordinates121.cjs");
 const problems=require("../assets/problems.json");
 const types={html:"text/html",js:"text/javascript",mjs:"text/javascript",css:"text/css",svg:"image/svg+xml",woff2:"font/woff2",json:"application/json",webmanifest:"application/manifest+json",png:"image/png",webp:"image/webp",tsv:"text/tab-separated-values"};
-const server=http.createServer((req,res)=>{
+const locked=require("./locked129.cjs");
+const serverFor=(fixture)=>http.createServer((req,res)=>{
   let file=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
   if(file.endsWith("/"))file+="index.html";
   const full=path.resolve(base,"."+file);
@@ -16,16 +17,20 @@ const server=http.createServer((req,res)=>{
   fs.readFile(full,(err,body)=>{
     if(err)return res.writeHead(404).end();
     res.writeHead(200,{"Content-Type":types[full.split(".").pop()]||"application/octet-stream","Cache-Control":"no-store"});
-    res.end(body);
+    res.end(fixture?fixture(file,body):body);
   });
 });
+// Separate origins keep storage, caches and workers isolated. Only the
+// component server substitutes the local-only practice bootstrap.
+const server=serverFor(), components=serverFor(require("./components129.cjs"));
+const isolated=new Set(["core","play","navigation","race","ghost","survival","spectate","offline"]);
 async function check(browser,baseURL,width) {
   const ctx=await browser.newContext({viewport:{width,height:width<600?844:900},reducedMotion:"reduce",locale:"en-US"});
   const page=await ctx.newPage();
   page.setDefaultTimeout(8500);
   const errors=[];
   page.on("pageerror",err=>{errors.push(err.message);console.log("Unhandled",err.stack)});
-  // Browser exercises are guest-only. Never send records to the live backend.
+  // This component fixture never sends records to the live backend.
   await ctx.route("https://**/*",route=>route.abort());
   const go=async to=>page.goto(baseURL+to,{waitUntil:"domcontentloaded"});
   const find=s=>page.locator(s);
@@ -189,10 +194,12 @@ async function check(browser,baseURL,width) {
 }
 async function main(){
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  await new Promise(resolve=>components.listen(0,"127.0.0.1",resolve));
   const mobileWebKit=process.env.ACADEMY_BROWSER==="webkit";
   const browser=mobileWebKit?await webkit.launch({headless:true}):await chromium.launch({channel:"chrome",headless:true});
   try{
     const baseURL="http://127.0.0.1:"+server.address().port+"/";
+    const componentURL="http://127.0.0.1:"+components.address().port+"/";
     const suites={core:check,beta:require("./beta100.cjs"),play:require("./play98.cjs"),member:require("./member98.cjs"),
       navigation:require("./navigation98.cjs"),match:require("./match98.cjs"),
       race:require("./race99.cjs"),ghost:require("./ghost99.cjs"),survival:require("./survival99.cjs"),
@@ -203,14 +210,15 @@ async function main(){
       if(process.argv[2] && !process.argv.slice(2).includes(name))continue;
       for(const width of mobileWebKit?[390]:[1280,390]){
         try{
-          await run(browser,baseURL,width);
+          if(name==="core"||name==="offline")await locked(browser,baseURL,width,name==="offline");
+          await run(browser,isolated.has(name)?componentURL:baseURL,width);
           if(name==="match")await require("./dm-speed123.cjs")(browser,baseURL,width);
           if(name==="beta")await require("./push118.cjs")(browser,baseURL,width);
           if(name==="race")await require("./sprint124.cjs")(browser,baseURL,width);
           if(name==="ghost")await require("./profiles124.cjs")(browser,baseURL,width);
           if(name==="play")await require("./competition123.cjs")(browser,baseURL,width);
-          if(name==="navigation")await require("./lines123.cjs")(browser,baseURL,width);
-          if(name==="offline")await require("./resize123.cjs")(browser,baseURL,width);
+          if(name==="navigation")await require("./lines123.cjs")(browser,componentURL,width);
+          if(name==="offline")await require("./resize123.cjs")(browser,componentURL,width);
           if(name==="match")await require("./custom119.cjs")(browser,baseURL,width);
         }
         catch(e){console.error("Failed suite",name,width,e);failures.push(name+" at "+width)}
@@ -219,4 +227,4 @@ async function main(){
     if(failures.length)throw Error("Failed tests in "+failures.join(", "));
   }finally{await browser.close()}
 }
-main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{server.close();components.close();});

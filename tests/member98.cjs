@@ -5,12 +5,13 @@ const assert=require("node:assert/strict");
 module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const origin=new URL(baseURL).origin;
   assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin),"Member test requires the local static server");
+  const oauth=["google","apple"].includes(setupOnly);
   const tester=setupOnly==="tester", manager=setupOnly==="manager", paidTest=tester||manager;
   const mobile=width<721, firstVisit=!manager&&(!!setupOnly||!mobile);
   const context=await browser.newContext({
     viewport:{width,height:mobile?844:900},locale:"en-US",reducedMotion:"reduce",serviceWorkers:"block"
   });
-  if(mobile&&setupOnly==="google")await context.addInitScript(()=>{
+  if(mobile&&oauth)await context.addInitScript(()=>{
     Object.defineProperty(navigator,"standalone",{value:true,configurable:true});
   });
   const user={id:"11111111-2222-4333-8444-555555555555",email:"fixture@example.invalid"};
@@ -83,7 +84,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         return send(growth.rpc[endpoint](body));
       }
       if(endpoint==="youtube106" || endpoint==="academy_ghost124")throw Error("Retired mode request");
-      if(endpoint==="settings")return send({external:{google:setupOnly==="google"}});
+      if(endpoint==="settings")return send({external:{google:oauth,apple:setupOnly==="apple"}});
       if(endpoint==="academy_beta_status100")return send({state:betaFull?"full":"open"});
       if(endpoint==="signup"){
         assert.equal(setupOnly,"email");
@@ -92,8 +93,11 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         return send({user,session:null});
       }
       if(endpoint==="authorize"){
-        assert.equal(setupOnly,"google");
-        assert.equal(url.searchParams.get("provider"),"google");
+        assert.ok(oauth);
+        assert.equal(url.searchParams.get("provider"),setupOnly);
+        assert.equal(url.searchParams.get("code_challenge_method"),"s256");
+        assert.ok(url.searchParams.get("code_challenge"));
+        assert.ok(!url.searchParams.has("code_verifier"));
         assert.equal(url.searchParams.get("redirect_to"),baseURL);
         return route.fulfill({contentType:"text/html",body:
           '<!doctype html><a href="'+baseURL+'?code=fixture-code">Return to Academy</a>'});
@@ -103,7 +107,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
           assert.equal(body.refresh_token,session.refresh_token);
           return send(session);
         }
-        if(setupOnly==="google"){
+        if(oauth){
           assert.equal(url.searchParams.get("grant_type"),"pkce");
           assert.equal(body.auth_code,"fixture-code");
           assert.ok(body.code_verifier);
@@ -345,6 +349,14 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   );
   const reconnect=()=>page.evaluate(()=>window.dispatchEvent(new Event("online")));
   const go=async to=>page.goto(baseURL+to,{waitUntil:"domcontentloaded"});
+  const signedOutHistory=async()=>{
+    const priorRequests=modes.length;
+    await go("?go=journal84");
+    await visible("#account #passwordLogin");
+    assert.equal(await el("head script[src*='dashboard.js'], #board [data-square], body.guestStudy90").count(),0,
+      "A signed-out history link must not start the Academy");
+    assert.equal(modes.length,priorRequests,"Guests must not request private game logs");
+  };
   const mounted=async id=>{
     await visible("body.member94:not(.locked81) #"+id);
     assert.equal(await page.evaluate(()=>window.academyLocalProfile),user.id);
@@ -502,17 +514,22 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await fits("Admin paid record");
   }
   try{
-    phase="guest history";
-    await go("?go=journal84");
-    await el("#journalStatus84").filter({hasText:/Sign in/i}).waitFor({state:"visible"});
-    assert.equal(modes.length,0,"Guests must not request private game logs");
+    phase="history requires sign-in";
+    await signedOutHistory();
 
-    // Both providers are intercepted locally. Exercise the site's return routes
+    // All providers are intercepted locally. Exercise the site's return routes
     // without sending a real email or visiting a real provider.
-    if(setupOnly==="google"){
-      phase="Google signup and callback";
+    if(oauth){
+      phase=setupOnly+" signup and callback";
       await go("?join=1");
-      await el("#google").click();
+      await visible("#google");
+      if(setupOnly==="apple"){
+        await visible("#apple");
+        assert.equal(await el("#apple").innerText(),"Sign in with Apple");
+      }else assert.ok(await el("#apple").isHidden());
+      await fits("Provider sign-in");
+      await el("#"+setupOnly).click();
+      await page.getByRole("link",{name:"Return to Academy"}).waitFor();
       if(mobile){
         // Return to the same installed origin with no surviving tab state.
         await page.goto(baseURL+"?account=1");
@@ -626,8 +643,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         assert.ok(!automaticFriend);
         console.log("Welcome DM and unfollow passed",width,setupOnly);
       }
-      if(setupOnly==="google"){
-        phase="open a legacy YouTube link in another tab after Google sign-in";
+      if(oauth){
+        phase="open a legacy YouTube link in another tab after "+setupOnly+" sign-in";
         const tab=await context.newPage();
         await tab.goto(baseURL+"?go=youtube",{waitUntil:"domcontentloaded"});
         await tab.locator("#lab #studyBoard button").first().waitFor({state:"visible",timeout:15000});
@@ -678,7 +695,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     phase="sign-in XP, title, avatar frame, invitations and Weekly Cup";
     await growth.player(page);
     if(!firstVisit){
-      phase="training, friend rivalries and live session scheduling";
+      phase="training, friends and live session scheduling";
       await club117.check(page);
     }
 
@@ -1031,8 +1048,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     assert.equal(logouts,1);
     assert.equal(await page.evaluate(()=>localStorage.getItem("gm-device-session108")),null);
     assert.equal(await page.evaluate(()=>sessionStorage.getItem("gm-auth-tab-v1")),null);
-    await go("?go=journal84");
-    await el("#journalStatus84").filter({hasText:/Sign in/i}).waitFor({state:"visible"});
+    await signedOutHistory();
     assert.equal(await el("#matches84 .journalRow88").count(),0,"Signed-out history retained member results");
     assert.deepEqual(errors,[]);
     console.log("OK local member flow",width,firstVisit?"new profile":"returning member");

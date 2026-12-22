@@ -10,11 +10,11 @@ async function member(){
   });
   if(!r.ok)return false;
   const user=await r.json();
-  return user?.verified&&user.handle;
+  return user?.verified===true&&user.handle;
 }
-if(window.academyLocalProfile==="guest"||await member().catch(()=>false)){
+if(window.academyLocalProfile!=="guest"&&await member().catch(()=>false)){
   await import("./puzzle.js?v=125");
-  document.body.classList.toggle("member94", window.academyLocalProfile!=="guest");
+  document.body.classList.add("member94");
   document.body.hidden=false;
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
 }else location.replace(new URLSearchParams(location.search).get("playtest")==="1" ? "../?account=1" : page);

@@ -113,5 +113,5 @@ module.exports = async function beta100(browser, baseURL, width) {
     await ctx.close();
   }
   const member = require("./member98.cjs");
-  for(const state of ["open","full","email","google","tester","manager"])await member(browser,baseURL,width,state);
+  for(const state of ["open","full","email","google","apple","tester","manager"])await member(browser,baseURL,width,state);
 };

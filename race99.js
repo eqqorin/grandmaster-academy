@@ -37,14 +37,17 @@ function button(parent,text,fn,id) {
 }
 
 let active;
-function race(invite) {
+export function raceGhost124(rpc){
+  race(null,()=>rpc("academy_ghost124",{}));
+}
+function race(invite,archive=null) {
   if(window.inMatch || active)return;
   const dialog=make(document.body,"dialog","","race99");
   dialog.setAttribute("aria-labelledby","raceTitle99");
   const head=make(dialog,"header");
   const title=make(head,"div");
   make(title,"small","Puzzle Lab");
-  make(title,"h2","Challenge a friend","raceTitle99");
+  make(title,"h2",archive?"Ghost race":"Challenge a friend","raceTitle99");
   button(head,"Close",close);
   const body=make(dialog,"div","","raceBody99");
   let interval,stage=0;
@@ -76,7 +79,7 @@ function race(invite) {
     let pace;
     if(first){
       const strip=make(body,"div","","racePace124");
-      const label=make(strip,"span","Friend · "+secs(first.ms));
+      const label=make(strip,"span",(archive?"Ghost":"Friend")+" · "+secs(first.ms));
       pace=make(strip,"progress");
       pace.max=first.ms;pace.value=0;
       pace.setAttribute("aria-label",label.textContent);
@@ -149,7 +152,7 @@ function race(invite) {
         pace.value=Math.min(ms,first.ms);
         if(ms>=first.ms&&!pace.dataset.done){
           pace.dataset.done="1";
-          pace.previousSibling.textContent="Friend finished · "+secs(first.ms);
+          pace.previousSibling.textContent=(archive?"Ghost":"Friend")+" finished · "+secs(first.ms);
         }
       }
     },100);
@@ -160,7 +163,7 @@ function race(invite) {
     const readOnly=!solution;
     const gap=second?Math.abs(first.ms-second.ms):0;
     make(body,"h3",!second?"Your time is set":!gap?"A tie":
-      (readOnly?(first.ms<second.ms?"Challenger":"Friend"):first.ms<second.ms?"Your friend":"You")+
+      (readOnly?(first.ms<second.ms?"Challenger":"Friend"):first.ms<second.ms?(archive?"Ghost":"Your friend"):"You")+
       " won by "+secs(gap));
     const results=make(body,"div","","raceScores99");
     const show=(label,score)=>{
@@ -169,9 +172,9 @@ function race(invite) {
       make(box,"strong",secs(score.ms));
       make(box,"span",score.misses+" mistake"+(score.misses===1?"":"s"));
     };
-    show(readOnly?"Challenger":second?"Friend":"You",first);
+    show(archive?"Ghost":readOnly?"Challenger":second?"Friend":"You",first);
     if(second)show(readOnly?"Friend":"You",second);
-    if(!readOnly && validScore(first.ms) && first.misses<10000 && (!second||validScore(second.ms)&&second.misses<10000)){
+    if(!archive && !readOnly && validScore(first.ms) && first.misses<10000 && (!second||validScore(second.ms)&&second.misses<10000)){
       make(body,"p",second?"Send both times back to your friend.":"Share this puzzle. Your friend starts with a hidden board and races your time.");
       const link=make(body,"input","","raceLink99");
       link.type="text";link.readOnly=true;
@@ -184,6 +187,15 @@ function race(invite) {
       },"raceCopy99");
       copy.className="rPrimary";
     }
+    if(archive){
+      make(body,"small","Practice only. Sprint scores and ratings stay unchanged.");
+      const actions=make(body,"div","","raceActions99");
+      button(actions,"Race again",()=>begin(row,first));
+      button(actions,"Another ghost",()=>setup(null));
+      button(actions,"Analyze",()=>analyzePuzzle97({fen,moves:solution,title:"Ghost race"}));
+      if(second.ms<first.ms)window.buzz85?.();
+      return;
+    }
     make(body,"small","Friendly times only. No rating or XP. Links contain the puzzle ID, times and mistake counts.");
     const actions=make(body,"div","","raceActions99");
     button(actions,"Analyze",()=>analyzePuzzle97({fen,moves:solution||line,title:"Friend challenge"}));
@@ -193,6 +205,32 @@ function race(invite) {
     reset();
     const generation=stage;
     const message=make(body,"p","Preparing a puzzle…");
+    if(archive){
+      try{
+        const g=await archive();
+        if(active!==close||generation!==stage||window.inMatch)return;
+        if(!g||g.error)throw Error();
+        if(!g.ms){
+          message.textContent="No eligible ghosts yet. Finish today’s Daily Sprint to race a recorded time, or try a friend’s challenge.";
+          button(body,"Daily Sprint",()=>{close();document.querySelector("[data-youtube106]")?.click()});
+          button(body,"Challenge a friend",()=>{close();race(null)});
+          return;
+        }
+        const proof=new Chess(g.fen);
+        if(!validScore(g.ms)||!g.line?.length||g.line.length%2!==1)throw Error();
+        for(const move of g.line)if(proof.move(move)?.lan!==move)throw Error();
+        message.textContent=(g.personal?"Your recorded time":"Another player’s time")+" · "+g.day+" · Puzzle "+g.slot;
+        make(body,"h3","Beat "+secs(g.ms));
+        make(body,"p","Race the recorded Daily Sprint time on the same position. Your clock starts when the board opens and runs through mistakes.");
+        make(body,"small","Unranked practice · No changes to your first attempt");
+        button(body,"Race ghost",()=>begin(["ghost",g.fen,g.line],{ms:g.ms,misses:0}),"raceBegin99").className="rPrimary";
+      }catch{
+        if(active!==close||generation!==stage)return;
+        message.textContent="Can’t load the recorded time. Check your connection.";
+        button(body,"Try again",()=>setup(null));
+      }
+      return;
+    }
     let rows;
     try {rows=await puzzles()} catch {
       if(active!==close || generation!==stage)return;
@@ -224,7 +262,7 @@ function race(invite) {
       for(const [text,value] of [["Starter · up to 1000","0"],["Club · 1001–1600","1"],["Advanced · over 1600","2"]])
         skill.add(new Option(text,value));
     }
-    make(body,"small","The clock runs until you solve it, including retries. No account required.");
+    make(body,"small","The clock runs until you solve it, including retries.");
     button(body,"Start timer",()=>{
       if(row)return begin(row,data.first);
       const level=Number(options.querySelector("select").value);

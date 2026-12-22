@@ -2,25 +2,16 @@
 // or signups leave this fixture. Roles here represent two separate server views.
 const assert=require("node:assert/strict");
 
-module.exports=function club117(handle,admin){
-  const rivals=[
-    {handle:"Eqqo",played:6,wins:3,draws:1},
-    {handle:"LongNameTestPlayer17",played:4,wins:1,draws:1},
-    {handle:"RookCheck",played:3,wins:2,draws:0},
-    {handle:"NewKnight",played:0,wins:0,draws:0}
-  ];
+module.exports=function club117(_handle,admin){
   const id="d444f07b-af22-4816-aa29-100beeeae861";
-  let mine=12,target=15,host=false,event=null,expectedStart,expired=true;
+  let host=false,event=null,expectedStart,expired=true;
   const writes=[];
   function rpc({op,payload}){
     if(op==="home"){
       assert.deepEqual(payload,{});
       return admin?{admin:true,host:false,event:null,pending:0,tickets:0}:{event:null,apply:false};
     }
-    if(op==="scores"){
-      assert.deepEqual(payload,{});
-      return {date:"2026-12-21",name:handle,founder:"Eqqo",host,mine,target,friends:rivals};
-    }
+    assert.notEqual(op,"scores","Retired rivalry data must not be loaded");
     if(op==="session")assert.deepEqual(payload,{});
     else{
       writes.push(op);
@@ -51,36 +42,27 @@ module.exports=function club117(handle,admin){
     const tab=name=>dialog.locator("[data-target="+name+"]");
     const button=name=>dialog.getByRole("button",{name,exact:true});
     assert.equal(await page.locator("[data-club117=daily]").count(),0);
-    const open=async()=>{
-      await page.evaluate(()=>window.page("circle"));
-      await page.locator("#circle [data-club117=friends]").click();
-    };
+    await page.evaluate(()=>window.page("circle"));
+    assert.equal(await page.locator("[data-club117=friends]").count(),0);
+    assert.doesNotMatch(await page.locator("#circle").innerText(),/Friend rivalries/);
+    await page.evaluate(()=>window.dispatchEvent(new CustomEvent("club117",{detail:"friends"})));
+    assert.ok(await dialog.isHidden());
+    const open=()=>page.locator("#circle [data-club117=session]").click();
     const fits=async label=>{
       const dims=await dialog.evaluate(d=>[d.clientWidth,d.scrollWidth,innerWidth]);
       assert.ok(dims[1]<=dims[0]+1&&dims[0]<=dims[2],label+" overflowed "+dims);
     };
     await open();
+    await dialog.getByRole("heading",{name:"Founder’s Challenge"}).waitFor();
     assert.equal(await tab("daily").count(),0);
+    assert.equal(await tab("friends").count(),0);
+    assert.equal(await dialog.locator(".rivals117").count(),0);
     await tab("training").click();
     await dialog.locator(".training117 .mastery117").waitFor();
+    await dialog.locator(".weeklyTraining117").waitFor();
     await fits("Training");
-    await tab("friends").click();
-    const rows=dialog.locator(".rivals117 > div");
-    await button("Challenge Eqqo").waitFor();
-    assert.equal(await rows.count(),5);
-    assert.deepEqual(await rows.nth(1).locator("b").allTextContents(),["3","1","2","2.5"]);
-    assert.match(await rows.nth(1).innerText(),/#1\s+Eqqo/);
-    assert.match(await rows.nth(2).innerText(),/#1\s+LongNameTestPlayer17/);
-    assert.match(await rows.nth(3).innerText(),/#3\s+RookCheck/);
-    assert.doesNotMatch(await rows.nth(4).innerText(),/#\d/);
-    await fits("Friend leaderboard");
-    await button("Challenge Eqqo").click();
-    await page.locator("#challengeTitle112").filter({hasText:"Challenge Eqqo"}).waitFor();
-    await page.locator("#challenge112 [aria-label='Close challenge']").click();
-    await page.locator("#challenge112").waitFor({state:"detached"});
 
     // First the host schedules a session, then a second player sees it.
-    await open();
     host=true;
     await tab("session").click();
     const start=dialog.locator(".schedule117 input[type=datetime-local]");
@@ -113,8 +95,15 @@ module.exports=function club117(handle,admin){
     await button("Join list").waitFor();
     assert.equal(event.joined,false);
 
+    // The host can still open a direct challenge from a live session.
     host=true;
+    event.live=true;
     await button("Refresh").click();
+    await dialog.locator(".hostLine117 button").click();
+    await page.locator("#challengeTitle112").filter({hasText:"Challenge GuestKnight"}).waitFor();
+    await page.locator("#challenge112 [aria-label='Close challenge']").click();
+    await page.locator("#challenge112").waitFor({state:"detached"});
+    await open();
     page.once("dialog",d=>d.dismiss());
     await button("Cancel session").click();
     assert.deepEqual(writes,["schedule","join","join","leave"]);
@@ -126,7 +115,7 @@ module.exports=function club117(handle,admin){
     await button("Close challenges").click();
     await dialog.waitFor({state:"hidden"});
     await page.evaluate(()=>window.page("home"));
-    console.log("Training, friend points and founder session controls passed",page.viewportSize().width);
+    console.log("Rivalry removal, training and founder session controls passed",page.viewportSize().width);
   }
   return {rpc,check};
 };

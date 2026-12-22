@@ -6,8 +6,8 @@ import { challenge112 } from "./challenge112.js?v=123";
 const byId=id=>document.getElementById(id);
 const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");
 const request=(op,payload={})=>rpc("academy_club117",{op,payload});
-const title={friends:"Friend rivalries",session:"Founder’s Challenge",training:"Training"};
-const tabs={friends:"Friends",session:"Sessions",training:"Training"};
+const title={session:"Founder’s Challenge",training:"Training"};
+const tabs={session:"Sessions",training:"Training"};
 const clock=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",timeZoneName:"short"});
 const hour=d=>clock.format(new Date(d));
 const date=d=>new Date(d).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
@@ -37,30 +37,6 @@ function section(parent,name=""){
 function invite(handle){
   dlg.close();
   challenge112(handle);
-}
-function rivalries(root,data){
-  const list=section(root,"Your friends leaderboard");
-  add(list,"p","Friends earn a point for beating you and half a point for a draw. The records below show your results.");
-  if(!data.friends.length){
-    add(list,"p","Head-to-head records appear here for mutual friends.");
-    return action(list,"Find friends",()=>{dlg.close();window.page("circle");});
-  }
-  const lines=add(list,"div","","rivals117");
-  const header=add(lines,"div");
-  for(const name of ["Friend","Wins","Draws","Losses","Pts"])add(header,"small",name);
-  let rank=0,last=null;
-  data.friends.forEach((f,i)=>{
-    const losses=f.played-f.wins-f.draws,points=losses+f.draws/2;
-    if(points!==last)rank=i+1;
-    last=points;
-    const line=add(lines,"div");
-    const person=add(line,"div");
-    add(person,"strong",(f.played?"#"+rank+"  ":"")+f.handle);
-    const btn=action(person,"Challenge",()=>invite(f.handle));
-    btn.setAttribute("aria-label","Challenge "+f.handle);
-    for(const n of [f.wins,f.draws,losses,points])add(line,"b",n);
-  });
-  add(list,"small","Only completed games with moves count. Points belong to your opponent.");
 }
 const problems={conflict:"A session is already scheduled. Refresh to see it.",expired:"This session changed. Refresh to see the current schedule.",
   date:"Choose a future time within the next 90 days.",limit:"Please wait a minute before refreshing."};
@@ -148,18 +124,15 @@ async function open(tab){
       if(root.isConnected)await mountTraining117(root);
       return;
     }
-    const data=await request(tab==="session"?"session":"scores");
+    const data=await request("session");
     if(!root.isConnected)return;
-    if(!data||data.error||(tab==="session"?typeof data.host!=="boolean":!Array.isArray(data.friends)))throw Error();
+    if(!data||data.error||typeof data.host!=="boolean")throw Error();
     root.replaceChildren();
     const panel=add(root,"div","","competition117");
-    if(tab==="friends")rivalries(panel,data);
-    if(tab==="session" ){
-      schedule(panel,data);
-      if(data.event){
-        const delta=Date.parse(data.event.live?data.event.ends:data.event.starts)-Date.now();
-        if(delta>0&&delta<2147482000)boundary=setTimeout(()=>{if(root.isConnected)open(tab);},delta+800);
-      }
+    schedule(panel,data);
+    if(data.event){
+      const delta=Date.parse(data.event.live?data.event.ends:data.event.starts)-Date.now();
+      if(delta>0&&delta<2147482000)boundary=setTimeout(()=>{if(root.isConnected)open(tab);},delta+800);
     }
     action(panel,"Refresh",()=>open(tab),"reload117");
   }catch{

@@ -663,7 +663,7 @@ if (
     event.preventDefault();
     (login.hidden ? signup : login).click();
   };
-  const popup=window.academyLocalProfile==="guest" && (el("landing86")||document.body.classList.contains("guestStudy90")) ? el("access90") : null;
+  const popup=window.academyLocalProfile==="guest" && el("landing86") ? el("access90") : null;
   let pendingPage="", providerRequest;
   function loadProviders(){
     if(session)return;
@@ -832,7 +832,7 @@ if (
           }),saved.persist===true
         );
       })().catch(() =>
-        info(homeApp?"Google could not return to this app. Try the email code option here.":"Could not complete sign-in. Try again in the same tab."),
+        info(homeApp?"Sign-in could not return to this app. Try the email code option here.":"Could not complete sign-in. Try again in the same tab."),
       );
     } else if (fragment.has("error") || query.has("error")) {
       info("The link expired or sign-in was cancelled. Please try again.");
@@ -847,8 +847,9 @@ if (
       .replace(/=+$/, "");
   async function providers() {
     const { external } = await api("/auth/v1/settings");
-    for (const provider of ["google"]) {
-      if (external?.[provider] !== true) continue;
+    // Reveal each provider only when the live Auth project advertises it.
+    for (const provider of ["google","apple"]) {
+      if (external?.[provider] !== true || !el(provider)) continue;
       el(provider).hidden = false;
       action(provider, async () => {
         if (session) throw Error("Please sign out first.");
@@ -877,15 +878,7 @@ if (
       });
     }
   }
-  if(popup && document.body.classList.contains("guestStudy90")){
-    startAcademy().catch(()=>{
-      el("account").classList.remove("hidden");
-      document.body.classList.remove("guestStudy90");
-      info("Could not load practice. Reconnect and reload the page.");
-      el("retry81").hidden=false;
-    });
-  }
-  if(!document.body.classList.contains("guestStudy90"))loadProviders();
+  loadProviders();
   window.addEventListener("online",()=>{if(!popup||popup.open)loadProviders()});
   window.addEventListener("visit", ({ detail }) => {
     if (detail === "account" && !session) loadProviders();
