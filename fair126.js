@@ -2,6 +2,8 @@ import {rpc,renderBoard} from "./gallery.js?v=123";
 import {signedIn} from "./account.js?v=123";
 import {Chess} from "./assets/chess.mjs";
 
+const currentEngine="stockfish-19.0.2-lite-single";
+const engineLabel=id=>id===currentEngine?"Stockfish 19 Lite":id==="legacy"?"Stockfish 10 (previous)":"Earlier scan";
 const el=id=>document.getElementById(id);
 const panel=el("adminPanel"), dlg=el("fair126");
 const call=(op,payload={})=>rpc("academy_fair126",{op,payload});
@@ -82,11 +84,11 @@ function player(root,name,side,s){
   if(s.regularGames)subtitle(col,"Regular timing",s.regularGames+" games in 30 days");
   if(s.scan){
     const a=s.scan;
-    subtitle(col,"Stockfish",a.checked?a.matched+" of "+a.checked+" moves matched":"No comparable moves");
+    subtitle(col,engineLabel(s.engine),a.checked?a.matched+" of "+a.checked+" moves matched":"No comparable moves");
     if(a.critical)subtitle(col,"Clear choices",a.criticalMatched+" of "+a.critical+" matched");
     if(a.checked<6)add(col,"p","Too few choices for a reliable comparison.");
   }
-  if(s.games>0)subtitle(col,"30-day sample",s.matched+" of "+s.checked+" matched · "+s.hits+" of "+s.critical+" clear choices");
+  if(s.games>0)subtitle(col,"30 days · "+engineLabel(s.engine||currentEngine),s.matched+" of "+s.checked+" matched · "+s.hits+" of "+s.critical+" clear choices");
   if(!s.samples&&!s.scan&&!s.reports)add(col,"p","No timing sample or engine comparison.");
 }
 async function replay(box,g,control){
@@ -166,8 +168,8 @@ async function scan(selected){
   let count=0, failed=false;
   stop.hidden=false;bar.inert=results.inert=true;
   try{
-    status.textContent="Preparing Stockfish…";
-    const {analyze126}=await import("./fair-engine126.mjs?v=129");
+    status.textContent="Preparing Stockfish 19 Lite…";
+    const {analyze126}=await import("./fair-engine126.mjs?v=133");
     const rows=selected || (await call("dashboard",{filter:"unscanned",page:0})).games.slice(0,5);
     for(const g of rows){
       if(!current()||signal.aborted)break;
@@ -179,7 +181,8 @@ async function scan(selected){
           " · "+done+" of "+total+" positions";
       }});
       if(!current()||signal.aborted)break;
-      const saved=await call("scan",{id:g.id,depth:scan.depth,white:aggregate(scan.white),black:aggregate(scan.black)});
+      if(scan.engine!==currentEngine)throw Error();
+      const saved=await call("scan",{id:g.id,engine:scan.engine,depth:scan.depth,white:aggregate(scan.white),black:aggregate(scan.black)});
       if(saved?.ok!==true)throw Error();
       count++;
     }
@@ -238,7 +241,7 @@ function render(data,openId){
   add(guide,"p","Check the game and consider several opponents. Reports and unusual patterns are leads for review. Marking a game reviewed never affects an account, score or rating.");
   subtitle(guide,"Timing.","Regular intervals can occur naturally. SD measures how much move times vary. Timing checks skip opening moves, very fast moves, short clocks, correspondence games and time pressure.");
   subtitle(guide,"Repeated matchups.","The last 24 hours are checked for repeated early resignations, early timeouts or large one-sided rating changes between the same players.");
-  subtitle(guide,"Stockfish.","The server checks every minute for finished rated games. If a search exceeds its time budget, the server retries and skips incomplete comparisons. You can recheck games here without the server limit. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. Counts can change with engine depth.");
+  subtitle(guide,"Stockfish 19 Lite.","The server checks every minute for finished rated games. If a search exceeds its time budget, the server retries and skips incomplete comparisons. You can recheck games here without the server limit. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. 30-day totals keep different engine versions separate. Rechecking a game replaces its earlier comparison.");
   add(guide,"p","Games with 32 to 600 plies can be scanned. A ply is one move by one side. A pattern of high agreement requires samples across multiple games. It cannot establish whether a player used outside help.");
   add(guide,"p","Ranked Rush includes Weekly Cup runs. Sprint pace excludes one-move puzzles. Puzzle patterns and game reports stay private.");
 }
@@ -270,7 +273,7 @@ el("openFair126").onclick=()=>{
   const row=add(heading,"div",null,"titleLine115");
   add(row,"h2","Fair play","").id="fairTitle126";
   button(row,"×",close,"close115").setAttribute("aria-label","Close fair play");
-  add(heading,"small","Last 30 days · Private review · No automatic penalties");
+  add(heading,"small","Stockfish 19 Lite · Last 30 days · Private review · No automatic penalties");
   const body=add(dlg,"div",null,"content115");
   bar=add(body,"div");
   const progress=add(body,"div",null,"row126");

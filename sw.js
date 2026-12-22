@@ -1,11 +1,11 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "132";
+const cacheName = prefix + "133";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
-  "fair126.js?v=129", "fair-engine126.mjs?v=129",
+  "fair126.js?v=133", "fair-engine126.mjs?v=133",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
   "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=120",
@@ -15,7 +15,7 @@ const files = [
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
   "assets/d.tsv", "assets/e.tsv", "assets/flags-LICENSE.txt",
   "assets/lucide-LICENSE.txt", "assets/packs97/index.json?v=97", "assets/practice90.json",
-  "assets/problems.json", "assets/review86.png?v=92", "assets/stockfish.js",
+  "assets/problems.json", "assets/review86.png?v=92",
   "assets/sf19/stockfish-19-lite-single.js", "assets/sf19/stockfish-19-lite-single.wasm",
   "assets/sf19/stockfish-19-single.js", "assets/sf19/stockfish-19-single.wasm",
   "base122.css?v=122", "beta-account100.js?v=123", "beta-status100.js?v=132",
