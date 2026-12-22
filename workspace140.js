@@ -1,3 +1,7 @@
+import {mountAcademyStudies,mountCurriculum} from './curriculum142.js';
+import {mountWeekly} from './weekly142.js';
+import {mountAnalytics} from './analytics142.js';
+import {today,get,save as save142} from './state84.js?v=84';
 import {Chess} from './assets/chess.mjs';
 import {cloud} from './sync140.js?v=141';
 import {watchStudy,showTrends,moderateReviews} from './social141.js';
@@ -67,7 +71,7 @@ async function ask(ctx){
   }
   if(!await permit())return;
   try{
-    const {mountCoach}=await import('./coach140.js?v=141');
+    const {mountCoach}=await import('./coach140.js?v=142');
     if(body!==coach||locked())return;
     check=setInterval(permit,15000);
     body.replaceChildren();
@@ -99,10 +103,10 @@ function create(doc){
   if(showStudy())open({doc,role:'owner',revision:0,status:'private',members:[]},{fresh:true});
 }
 function view(doc,practice=false){
-  open({doc,role:'viewer',revision:0,status:'example'},{practice});
+  if(showStudy())open({doc,role:'viewer',revision:0,status:'example'},{practice});
 }
-function train(doc,onAnswer){
-  if(showStudy())open({doc,role:'viewer',revision:0,status:'example'},{practice:true,quizOnly:true,onAnswer});
+function train(doc,onAnswer,returnTo=doc.folder==='Academy lessons'?'paths':''){
+  if(showStudy())open({doc,role:'viewer',revision:0,status:'example'},{practice:true,quizOnly:true,onAnswer,returnTo});
 }
 const learn=learning({member,el,storage,cloud,add,row,button,listed,train,personalCards});
 function listed(scope){
@@ -143,19 +147,25 @@ function showChange(s,msg){
     }catch(e){s.note.textContent=report(e)}
   });
 }
-async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,onAnswer}={}){
+async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,onAnswer,returnTo=''}={}){
   stop();const run=epoch;
   hub.hidden=classic.hidden=true;edit.hidden=false;
-  const back=()=>{listed(tab);window.scrollTo(0,0)};
+  const back=()=>{
+    if(returnTo){
+      page(returnTo);
+      el(returnTo==='paths'?'curriculum142':'weekly142')?.scrollIntoView({block:'start'});
+    }else{listed(tab);window.scrollTo(0,0)}
+  };
   const bar=row(edit);
-  const leave=button(bar,'‹ Study',back);
+  const leave=button(bar,returnTo==='paths'?'‹ Lessons':returnTo==='coach'?'‹ Weekly coaching':'‹ Study',back);
   const doc=record.doc;
   const s=session={doc,id:record.id,revision:record.revision||0,record,
     readonly:record.role==='viewer',key:draft||prefix+crypto.randomUUID(),dirty:false,busy:false,version:0};
   const title=field(bar,'Study title',doc.title),folder=field(bar,'Folder',doc.folder||'',80);
   title.readOnly=folder.readOnly=s.readonly;
   title.className='title140';folder.className='folder140';
-  if(s.readonly)button(bar,'Make a copy',()=>copy(doc));
+  const checkOnly=quizOnly&&doc.folder==='Weekly coaching';
+  if(s.readonly&&!checkOnly)button(bar,'Make a copy',()=>copy(doc));
   if(!s.readonly&&doc.folder!=='Repertoire'){
     const mark=button(bar,'Use as repertoire',()=>{
       folder.value='Repertoire';folder.dispatchEvent(new Event('input'));mark.remove();
@@ -272,14 +282,14 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
   }
   sharing();
   try{
-    const {mountStudio}=await import('./studio140.js?v=141');
+    const {mountStudio}=await import('./studio140.js?v=142');
     if(run!==epoch)return;
     s.refresh=()=>{title.value=doc.title;folder.value=doc.folder||'';sharing();s.note.textContent=message()};
     s.render=initialPath=>{
       s.editor?.destroy();
       s.editor=mountStudio(host,doc,{readonly:s.readonly,change:s.changed,
-        initialPath,position:p=>s.broadcast?.(p),quizOnly,onAnswer,
-        practiceKey:quizOnly?null:profile+':'+(s.id||doc.title),practice,promptOnly:quizOnly||['From my games','Master games'].includes(doc.folder),
+        initialPath,position:p=>s.broadcast?.(p),quizOnly,onAnswer,exitCheck:checkOnly?back:null,
+        practiceKey:quizOnly?null:profile+':'+(s.id||doc.title),practice,promptOnly:quizOnly||['From my games','Master games','Academy studies'].includes(doc.folder),
         analyze:p=>ask({fen:p.fen,title:p.chapter}),
         ask:p=>ask({fen:p.previousFen||p.fen,played:p.san||undefined,title:p.chapter})});
     };
@@ -322,6 +332,11 @@ function personal(parent){
 function templateList(parent){
   const grid=add(parent,'div','','grid140');
   if(tab==='masters'){
+    const modern=add(parent,'div');grid.before(modern);
+    const search=()=>import('./archive142.js').then(({mountModern})=>{
+      if(modern.isConnected){modern.replaceChildren();mountModern(modern,{view,create})}
+    }).catch(()=>{modern.textContent='Modern games unavailable. ';button(modern,'Retry',search)});
+    search();
     for(const b of books){
       const act=()=>view(classicBook(b));
       const line=tile(grid,b.title,b.players+' · '+b.event,act);
@@ -331,7 +346,7 @@ function templateList(parent){
       line.parentElement.prepend(preview(line.parentElement,g.fen()));
     }
     const shelf=add(parent,'div','Loading championship archive…');
-    const load=()=>import('./masters141.js').then(({mountMasters})=>{
+    const load=()=>import('./masters141.js?v=142').then(({mountMasters})=>{
       if(!shelf.isConnected)return;
       shelf.replaceChildren();mountMasters(shelf,{view,create});
     }).catch(()=>{shelf.textContent='Archive unavailable. ';button(shelf,'Retry',load)});
@@ -364,13 +379,14 @@ function library(){
     const n=button(tabs,label,()=>listed(id));
     n.setAttribute('aria-pressed',String(tab===id));
   }
-  for(const [id,label] of [['mine','My studies'],['practice','From my games'],['openings','Repertoire'],['masters','Master games'],['shared','Shared'],['public','Explore'],['classic','Classic library']])route(id,label);
+  for(const [id,label] of [['mine','My studies'],['academy','Academy'],['practice','From my games'],['openings','Repertoire'],['masters','Master games'],['shared','Shared'],['public','Explore'],['classic','Classic library']])route(id,label);
   if(admin)route('pending','Moderation');
   else if(member)cloud.info().then(r=>{
     if(r.admin&&epoch===run){admin=true;route('pending','Moderation')}
   }).catch(()=>{});
   const body=add(hub,'div');
   if(tab==='classic')return;
+  if(tab==='academy')return mountAcademyStudies(body,{view,create,train});
   if(tab==='practice')return personal(body);
   if(tab==='masters'||tab==='openings')return templateList(body);
   if(tab==='mine'){
@@ -402,6 +418,7 @@ function library(){
   if(query)button(search,'Clear',()=>{query='';offset=0;library()});
   const note=status(body);note.textContent='Loading studies…';
   const grid=add(body,'div','','grid140');
+  if(tab==='public')mountAcademyStudies(body,{view,create,train,compact:true,browse:()=>listed('academy')});
   cloud.list(tab,query,offset).then(rows=>{
     if(epoch!==run)return;
     note.textContent=rows.length?'':query?'No matching studies.':tab==='mine'?
@@ -457,8 +474,14 @@ el('pin140').onclick=()=>{
   const p=JSON.parse(el('review140').dataset.position);
   create({title:'Position · '+p.title,folder:'Saved positions',chapters:[chapter(p.title,p.current)]});
 };
+function courses(){
+  learn.path();
+  mountCurriculum(el('curriculum142'),{view,create,train});
+}
 function coachHome(){
   learn.report();
+  mountAnalytics(el('analytics142'));
+  mountWeekly(el('weekly142'),{train,day:today(),get,save:save142,button,add,row});
   const box=el('ask140');box.replaceChildren();
   const hero=add(box,'div','','hero140');
   const t=add(hero,'div');add(t,'strong','Ask about a move');
@@ -471,7 +494,7 @@ window.addEventListener('visit',({detail})=>{
   if(detail==='study'){if(!session)library();return}
   stop();
   if(detail==='coach')coachHome();
-  if(detail==='paths')learn.path();
+  if(detail==='paths')courses();
 });
 window.addEventListener('online',()=>session?.flush());
 window.addEventListener('pagehide',()=>{dismiss();session?.flush()});
@@ -484,6 +507,6 @@ for(const event of ['liveStart','dailyMatchStarted125','identityChanged']){
   });
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)dismiss()});
-if(!el('paths').classList.contains('hidden'))learn.path();
+if(!el('paths').classList.contains('hidden'))courses();
 if(!el('study').classList.contains('hidden')){section='study';library()}
 if(!el('coach').classList.contains('hidden')){section='coach';coachHome()}

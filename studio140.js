@@ -124,7 +124,11 @@ export function mountStudio(host,book,options={}){
   function play(m){
     promotion=null;promo.replaceChildren();
     if(quiz){
-      if(!node.kids.some(k=>k.san===m.san)){quiz.missed=true;draw();tell('Legal, but outside this lesson. Try another move.');return}
+      if(!node.kids.some(k=>k.san===m.san)){if(options.exitCheck&&credit&&!quiz.missed){
+          try{options.onAnswer?.({chapterIndex:ci,success:false,fen:game.fen(),san:node.kids[0].san,attempt:true})}
+          catch{tell('Progress could not be saved.')}
+        }
+        quiz.missed=true;draw();tell('Legal, but outside this lesson. Try another move.');return}
       answer(m.san,!quiz.missed);return;
     }
     const existing=node.kids.find(k=>k.san===m.san);
@@ -346,7 +350,7 @@ export function mountStudio(host,book,options={}){
     draw();
     if(quiz){
       add(header,'strong','Practice · '+(quiz.i+1)+' of '+quiz.queue.length);
-      button(header,'End practice',()=>stop());
+      button(header,'End practice',options.exitCheck||(()=>stop()));
       add(panel,'small',c.title);
       if(quiz.answered){
         add(panel,'strong',node.san);
@@ -354,7 +358,9 @@ export function mountStudio(host,book,options={}){
         const round=quiz,index=quiz.i;
         button(nav,index+1<quiz.queue.length?'Next position':'Finish',()=>{
           if(quiz!==round||quiz.i!==index||!quiz.answered)return;
-          quiz.i++;nextCard();
+          quiz.i++;
+          if(options.exitCheck&&quiz.i>=quiz.queue.length){options.exitCheck();return}
+          nextCard();
         },'primary');
       }else{
         add(header,'strong',node.question||'Play a saved reply.','st-question');

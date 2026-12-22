@@ -1,13 +1,17 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "141";
+const cacheName = prefix + "142";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "archive142.js", "weekly142.js", "analytics142.js", "analytics142.css", "dialogue142.js",
+  "curriculum142.js", "curriculum142.css", "opening-guide142.js", "curriculum-bank142.js",
+  "assets/masters142/index.json", "assets/masters142/sources.json",
+  ...Array.from({length:102},(_,i)=>"assets/masters142/games-"+i+".json"),
   "learn141.js", "progress141.js", "strategy141.js", "social141.js", "social141.css",
-  "masters141.js", "masters141.css", "master-scores141.js",
-  "workspace140.js?v=141", "workspace140.css?v=141", "sync140.js?v=141", "studio140.js?v=141", "studio140.css",
-  "studio-tree140.js", "coach140.js?v=141", "coach140.css?v=141", "engine140.js", "notebooks140.js",
+  "masters141.js?v=142", "masters141.css", "master-scores141.js",
+  "workspace140.js?v=142", "workspace140.css?v=142", "sync140.js?v=141", "studio140.js?v=142", "studio140.css",
+  "studio-tree140.js", "coach140.js?v=142", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=133", "fair-engine126.mjs?v=133",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",

@@ -1,25 +1,34 @@
-name: Verify modern masters
+name: Study, coach and course QA
 on:
   push:
     branches: [qa-study-v142]
 permissions:
   contents: read
 jobs:
-  moves:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chrome, webkit]
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: |
-          python -m pip install chess==1.11.2
-          python tests/verify142.py
-  search:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: node --test tests/archive142.mjs
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export ENGINE="${{ matrix.engine }}"
+          if [ "$ENGINE" = webkit ]; then "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps webkit; fi
+          node <<'NODE'
+          const fs=require('fs'),filename='tests/workspace140.cjs';
+          const s=fs.readFileSync(filename,'utf8');
+          fs.writeFileSync(filename,s.replace('console.log(name,r);',`console.log(name,r);
+            if(w===390&&['Modern','Guides','Weekly','Lessons','Dialogue','Peers'].includes(name)){
+              const pic=await page.screenshot({type:'jpeg',quality:45});
+              for(const chunk of pic.toString('base64').match(/.{1,4800}/g))console.log('SCREEN'+name.replace(' ','')+' '+chunk);
+            }`));
+          NODE
+          node tests/workspace140.cjs
+          node tests/collaboration141.cjs

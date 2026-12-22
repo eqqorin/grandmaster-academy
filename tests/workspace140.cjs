@@ -24,6 +24,7 @@ async function check(browser,w){
     }
     let json=[];
     if(p==='/auth/v1/user')json=user;
+    if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
     if(p.endsWith('academy_study140')&&req.method()==='POST'){
       const {action,args}=req.postDataJSON();
@@ -114,6 +115,25 @@ async function check(browser,w){
     await click(edit,'Show answer');
     await edit.locator('.st-board svg').first().waitFor();
     await click(edit,'End practice');await click(edit,'‹ Study');
+    await click(hub,'Search modern games');
+    await hub.getByLabel('Search modern master games').fill('Carlsen',{timeout:40000});
+    const top=hub.locator('.matches142 article').first();
+    await top.locator('strong').filter({hasText:/Carlsen/i}).waitFor();
+    await hub.getByLabel('Game outcome').selectOption('0');
+    await top.locator('strong').filter({hasText:/Carlsen/i}).waitFor();
+    await fit('Modern');
+    await top.getByRole('button',{name:/^Predict ·/}).click();
+    await click(edit,'Show answer');await click(edit,'End practice');await click(edit,'‹ Study');
+    await click(hub,'Academy');
+    await hub.getByLabel('Search Academy studies').fill('Italian');
+    const guide=hub.locator('.academy142 .unit142').first();
+    await guide.getByText(/Italian/i).first().waitFor();
+    await fit('Guides');
+    await click(guide,'Open guide');
+    await edit.getByLabel('Chapter',{exact:true}).waitFor();
+    assert.equal(await edit.getByLabel('Chapter',{exact:true}).locator('option').count(),3);
+    await click(edit,'‹ Study');await click(guide,'Quiz me');
+    await click(edit,'Show answer');await click(edit,'‹ Study');
     await click(hub,'Repertoire');await click(hub.locator('.grid140'),'Explore');
     await edit.locator('.st-tree button').first().waitFor();
     await click(edit,'‹ Study');await click(hub,'Classic library');
@@ -150,6 +170,20 @@ async function check(browser,w){
     await report.locator('summary').click();
     assert.equal(await report.locator('.week141').count(),6);
     await fit('Report');
+    const adv=page.locator('#analytics142');
+    await adv.locator('summary').click();
+    await click(adv,'Peer comparison');await adv.getByText(/6 peers/).waitFor();await fit('Peers');
+    const weekly=page.locator('#weekly142');
+    await weekly.locator('summary').first().click();await fit('Weekly');
+    await click(weekly,'Start weekly assessment');
+    await click(edit,'Show answer');await click(edit,'End practice');
+    await weekly.getByText(/1 of 3 first attempts saved/).waitFor();
+    await click(weekly,'Start weekly assessment');
+    for(let i=0;i<3;i++){
+      await click(edit,'Show answer');
+      await click(edit,i<2?'Next position':'Finish');
+    }
+    await weekly.getByText(/Starting check 0\/3/).waitFor();
     await click(report,'Your next lesson');
     const path=page.locator('#path141');
     await path.getByLabel('Learning level').selectOption('Beginner');
@@ -166,6 +200,17 @@ async function check(browser,w){
     }
     await page.locator('#continue').click();
     await path.getByText(/Master · 1 of 12/).waitFor();
+    const practice=page.locator('#curriculum142');
+    await practice.getByLabel('Search Academy lessons').fill('Italian');
+    const lesson=practice.locator('.unit142').first();
+    await lesson.getByText(/Italian/i).first().waitFor();
+    await fit('Lessons');await click(lesson,'Start lesson');
+    for(const move of ['c2c3','d2d4','c3d4','c1d2']){
+      for(const sq of [move.slice(0,2),move.slice(2)])await edit.locator('[data-st-square="'+sq+'"]').click();
+      await click(edit,move==='c1d2'?'Finish':'Next position');
+    }
+    await click(edit,'‹ Lessons');
+    await practice.getByText(/1 of 216 passed/).waitFor();
     await page.evaluate(()=>page('coach'));
     active=true;
     await click(page.locator('#ask140'),'Ask coach');
@@ -176,6 +221,11 @@ async function check(browser,w){
     await modal.locator('.coach140').waitFor();
     await click(modal,'My focus');
     await modal.getByText(/8 minutes/).first().waitFor();
+    await click(modal,'Try Bc4 vs Bb5');
+    const answer=modal.locator('.c14-answer').last();
+    await answer.getByText(/2 · Bb5/).first().waitFor({timeout:65000});
+    await click(modal,'Why the second?');
+    await answer.getByText(/Bb5 · Your bishop/).first().waitFor({timeout:65000});await fit('Dialogue');
     await page.evaluate(()=>window.dispatchEvent(new Event('liveStart')));
     assert.equal(await modal.count(),0);
     assert.deepEqual(errors,[]);

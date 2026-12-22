@@ -1,6 +1,7 @@
 import { Chess } from "./assets/chess.mjs";
 import { analyze, legalPosition } from "./engine140.js";
 import { strategyIntent, strategy, lineInsight } from "./strategy141.js";
+import { dialogueMemory, dialogueRequest, localInterpret, contrast } from "./dialogue142.js";
 import { books } from "./books.js?v=65";
 
 // Local coaching combines a legal move tree, engine comparisons, and the
@@ -86,7 +87,9 @@ export function personalPlan({cards,games},openings=false){
 
 // Resolve the user's move against legal candidates. Never turn an unknown
 // move into an engine recommendation or silently guess a promotion.
-export function question(game,raw) {
+export function question(game,raw,context,played) {
+  const dialogue=dialogueRequest(game,raw,context,played);
+  if(dialogue)return dialogue;
   const q=raw.trim().replace(/[?!.,]+$/g,"").replace(/[–—]/g,"-");
   const legal=game.moves({verbose:true});
   const explicit=q.match(/\b(?:[a-h][1-8]\s*(?:to|-|x)?\s*[a-h][1-8][qrbn]?|(?:[kqrbn][a-h1-8]?x?|[a-h]x)?[a-h][1-8](?:=?[qrbn])?|[o0]-[o0](?:-[o0])?)[+#]?\b/i);
@@ -246,6 +249,9 @@ export function mountCoach(host,options={}){
   window.addEventListener("liveStart",lock);
   let orientation=ctx.side==="b"?"b":ctx.side==="w"?"w":game.turn();
   const start=game.fen();
+  let store;
+  try{store=globalThis.localStorage}catch{}
+  const memory142=dialogueMemory(globalThis.academyLocalProfile,store);
   let played=null;
   try{if(ctx.played)played=new Chess(start).move(ctx.played);}catch{}
   const head=add(root,"div",null,"c14-head");
@@ -261,7 +267,11 @@ export function mountCoach(host,options={}){
   const input=add(form,"input");input.type="text";input.maxLength=200;input.autocomplete="off";
   input.placeholder="Try a move or ask why…";input.setAttribute("aria-label","Ask your chess coach");
   const submit=add(form,"button","Ask","primary");submit.type="submit";
-  add(right,"small","Ask about squares, trades, the center or your reviews. Plans are suggestions. Scores are estimates.").className="c14-caption";
+  const shortcuts=add(right,"div",null,"c14-tools c14-follow");
+  const privacy=add(right,"details",null,"c14-privacy");
+  add(privacy,"summary","Coach memory on this device");
+  add(privacy,"small","The coach remembers move choices for up to 12 positions for 30 days on this profile. Questions stay in this chat. If your browser already has a local language model, it can interpret unfamiliar phrasing. Stockfish checks the lines on this device. Scores are estimates.");
+  button(add(privacy,"div",null,"c14-tools"),"Clear coach memory",()=>ask("Forget context"));
   let selected="",line=[],ply=0,lineFen=start,answer=null,focus=null;
   function go(index){
     if(!safe())return;
@@ -357,15 +367,31 @@ export function mountCoach(host,options={}){
     log.scrollTop=log.scrollHeight;
     return answer;
   }
-  function displayLine(parent,fen,r,label,reason){
+  function displayLine(parent,fen,r,label,reason,score=scoreText(r,new Chess(fen).turn())){
     const {san}=describe(fen,r.pv);
     const group=add(parent,"div",null,"c14-line");
-    add(group,"strong",label+" · "+scoreText(r,new Chess(fen).turn()));
+    add(group,"strong",label+" · "+score);
     const controls=add(group,"div",null,"c14-tools");
-    const jump=i=>{if(!safe())return;lineFen=fen;line=san;go(i);};
+    const jump=i=>{
+      if(!safe())return;
+      const board=new Chess(fen),ref=memory142.read(board);
+      const choice=ref?.moves.indexOf(r.pv[0])??-1;
+      if(choice>=0)memory142.keep(board,ref.moves,choice);
+      lineFen=fen;line=san;go(i);
+    };
     button(controls,"↶",()=>jump(0)).setAttribute("aria-label","Show position before line");
     san.forEach((m,i)=>button(controls,m,()=>jump(i+1)));
     if(onStudy)button(group,"Save to Study",()=>{if(safe())onStudy({title:side(new Chess(fen).turn())+" · "+san[0],fen,line:san,note:reason});});
+  }
+  function followups(fen,comparison){
+    shortcuts.replaceChildren();
+    const follow=label=>button(shortcuts,label,()=>{
+      if(!safe())return;
+      if(game.fen()!==fen){lineFen=fen;line=[];go(0)}
+      ask(label);
+    });
+    if(comparison){follow("Why the first?");follow("Why the second?")}
+    follow("Their reply?");follow("Simpler");
   }
   const cache=new Map();
   async function ask(q,override){
@@ -374,16 +400,36 @@ export function mountCoach(host,options={}){
     const id=++generation;
     const fen=game.fen(),color=game.turn();
     if(focus){focus=null;draw();}
-    const intent=override||question(game,q);
-    const type=intent.type;
+    const context=memory142.read(game);
+    let intent=override||question(game,q,context,start===fen?played:null);
     status.textContent=side(color)+" to move";
+    const controller=new AbortController();
+    const check=()=>id===generation && safe() && !controller.signal.aborted;
+    running=controller;
+    if(intent.type==="help"&&!override&&globalThis.LanguageModel?.availability){
+      status.textContent="Checking this position with the local language model…";
+      const interpreted=await localInterpret(game,q,context,controller.signal);
+      if(!check())return;
+      if(interpreted)intent=interpreted;
+      status.textContent=side(color)+" to move";
+    }
+    const type=intent.type;
+    if(type==="forget"){
+      memory142.forget();lastTry=null;cache.clear();log.replaceChildren();
+      shortcuts.replaceChildren();lineFen=start;line=[];go(0);
+      return message("","Cleared the saved move choices on this profile and the current conversation. Your reviewed games are unchanged.");
+    }
+    if(type==="clarify")return message(q,intent.text);
     if(type==="next" && ply<line.length){
       const nextMove=line[ply],nextFen=game.fen();
       go(ply+1);
       return message(q,describe(nextFen,[nextMove]).reason+" The board now shows this move.");
     }
-    if(type==="personal"||type==="openings")return message(q,personalPlan(memory(),type==="openings"));
-    if(type==="help")return message(q,"Try “Is d5 defended?”, “Should I trade?”, “Who controls the center?” or “What if I play Nf3?” You can also tap two squares.");
+    if(type==="personal"||type==="openings"){
+      shortcuts.replaceChildren();
+      return message(q,personalPlan(memory(),type==="openings"));
+    }
+    if(type==="help")return message(q,"I’m not sure which chess idea you mean. Ask me about a threat or a square, compare two legal moves, or tap a move on the board.");
     if(type==="choose")return message(q,"Which move should we compare?",intent.choices);
     if(type==="illegal")return message(q,"I can’t match that to a legal move for "+side(color)+". Tap a piece to see its legal moves.");
     if(game.isGameOver())return message(q,game.isCheckmate()?"Checkmate. "+side(other(color))+" wins.":"The position is drawn.");
@@ -394,19 +440,56 @@ export function mountCoach(host,options={}){
       return message(q,"Which move did you play? Enter it in chess notation or tap the two squares.");
     }
     const candidate=follow?comparison:type==="played"?played.lan:intent.move;
-    const controller=new AbortController();
-    running=controller;
-    const check=()=>id===generation && safe() && !controller.signal.aborted;
-    const search=async move=>{
-      const key=fen+"|"+(move||"");
+    const search=async (move,position=fen)=>{
+      const key=position+"|"+(move||"");
       if(cache.has(key))return cache.get(key);
-      const r=await analyze(fen,{move,signal:controller.signal});
+      const r=await analyze(position,{move,signal:controller.signal});
       if(!check())throw Error();
       if(cache.size>=30)cache.delete(cache.keys().next().value);
       cache.set(key,r);return r;
     };
     status.textContent="Checking this position with Stockfish…";
     try{
+      if(type==="line"){
+        const after=new Chess(fen),entered=intent.moves.map(m=>after.move(m).san);
+        const result=await search(null,after.fen());
+        if(!check())return;
+        const combined=[...intent.moves,...result.pv];
+        const branch=describe(fen,combined),continuation=describe(after.fen(),result.pv);
+        const text="After "+entered.join(" ")+", "+(after.isCheckmate()?"that’s checkmate.":after.isDraw()?"the position is drawn.":
+          side(after.turn())+" can play "+continuation.san[0]+". "+continuation.reason);
+        const parent=message(q,text);
+        displayLine(parent,fen,{...result,pv:combined},"Your sequence",text,scoreText(result,after.turn()));
+        const prior=context?.moves.indexOf(intent.moves[0])??-1;
+        memory142.keep(game,prior>=0?context.moves:[intent.moves[0]],Math.max(prior,0));
+        followups(fen,prior>=0&&context.moves.length===2);
+        lineFen=fen;line=branch.san;go(0);
+        log.scrollTop=Math.max(0,log.scrollHeight-parent.offsetHeight-12);
+        return;
+      }
+      if(type==="compare"){
+        const results=[];
+        for(const move of intent.moves){
+          results.push(await search(move));
+          if(!check())return;
+        }
+        const {text,marks,chosen}=contrast(fen,results,intent);
+        const parent=message(q,text);
+        const choices=results.map((result,i)=>{
+          const desc=describe(fen,result.pv),label=(i+1)+" · "+desc.san[0];
+          if(i===chosen||intent.detail==="both")
+            displayLine(parent,fen,result,label,desc.reason);
+          return desc.san;
+        });
+        const selected=choices[chosen];
+        add(parent,"small","Depth "+Math.min(...results.map(r=>r.depth))+" · Tap a move to see its board");
+        focus={fen,marks};lastTry={fen,move:intent.moves[chosen]};
+        memory142.keep(game,intent.moves,chosen);
+        followups(fen,results.length===2);
+        lineFen=fen;line=selected;go(0);
+        log.scrollTop=Math.max(0,log.scrollHeight-parent.offsetHeight-12);
+        return;
+      }
       const best=await search();
       if(!check())return;
       const trial=candidate && candidate!==best.pv[0]?await search(candidate):best;
@@ -426,6 +509,9 @@ export function mountCoach(host,options={}){
       ].filter(Boolean).join("\n\n");
       const parent=message(q,text);
       if(candidate)lastTry={fen,move:candidate};
+      const choices=trial===best?[best.pv[0]]:[trial.pv[0],best.pv[0]];
+      memory142.keep(game,choices);
+      followups(fen,choices.length===2);
       if(trial!==best)displayLine(parent,fen,trial,"Your line",trialNote);
       displayLine(parent,fen,best,"Top line",[idea?.text,bestNote].filter(Boolean).join("\n\n"));
       add(parent,"small","Depth "+best.depth+" · Tap any move to explore it");
@@ -447,7 +533,20 @@ export function mountCoach(host,options={}){
   });
   for(const [label,prompt] of [["Threats","What is under attack?"],["Plan","What’s the plan?"],["Pawn structure","Read my pawn structure"],["King safety","Check my king safety"],["Piece activity","How can I improve piece activity?"],["My focus","What should I practice?"],["Openings","Which opening suits me?"]])
     button(prompts,label,()=>ask(prompt));
+  button(prompts,"Try Bc4 vs Bb5",()=>{
+    if(!safe())return;
+    const example=new Chess();
+    for(const move of ["e4","e5","Nf3","Nc6"])example.move(move);
+    lineFen=example.fen();line=[];go(0);
+    ask("Compare Bc4 with Bb5 after 1.e4 e5 2.Nf3 Nc6",{type:"compare",moves:["f1c4","f1b5"],detail:"both"});
+  });
   draw();
   message("",played?"You played "+played.san+". Compare it with another move or ask about the position.":"Choose a move on the board or ask for a plan. I can walk you through the replies, one move at a time.");
+  const previous=memory142.read(game);
+  if(previous?.moves.length){
+    const options=previous.moves.map(move=>new Chess(start).move(move).san);
+    message("","Last time on this board we looked at "+options.join(" and ")+". Ask for a recap to check the lines again.");
+    followups(start,options.length===2);
+  }
   return cleanup;
 }

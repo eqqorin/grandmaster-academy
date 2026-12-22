@@ -326,3 +326,21 @@ export function reportHistory141(next) {
   }
   return data.history141;
 }
+
+// One compact set of per-lesson results, alongside the saved training record.
+export function curriculumProgress142(next) {
+  if (next) {
+    data.curriculum142 = next;
+    record("lesson");
+  }
+  return data.curriculum142 || {};
+}
+
+// Keep the 12 most recent weekly assessments in this player's existing backup.
+export function weeklyResults142(next) {
+  if (next) {
+    data.weekly142 = next.slice(0,12);
+    record('weeklyCheck');
+  }
+  return data.weekly142 || [];
+}
