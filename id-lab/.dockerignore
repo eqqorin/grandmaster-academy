@@ -1,0 +1,17 @@
+*
+!requirements.txt
+!academy_age/
+!academy_age/*.py
+!ui/
+!ui/index.html
+!ui/style.css
+!ui/app.js
+!tests/
+!tests/*.py
+**/__pycache__/
+**/*.pyc
+**/*.jpg
+**/*.png
+**/*.webm
+**/*.mp4
+**/*.env
