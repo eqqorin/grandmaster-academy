@@ -298,6 +298,8 @@
     return node;
   };
   const iconPaths = {
+    study: "M4 3h15v18H4zM8 3v18M11 8h5m-5 4h4",
+    coach: "M3 3h18v13H11l-6 5v-5H3zM8 12l3-4 2 2 3-3",
     home: "M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9",
     menu: "M4 6h16M4 12h16M4 18h16",
     play: "M5 21h14l-1-3H6l4-4 2-5-5 4-3-3 5-6V2l4 2q6 2 5 14M10 7h.1",
@@ -345,6 +347,8 @@
     ["Play", "play", "online"],
     ["Puzzles", "puzzle", "lab"],
     ["Learn", "learn", "paths"],
+    ["Study", "study", "study"],
+    ["My coach", "coach", "coach"],
     ["Live Games", "watch", "watch"],
   ];
   for (const [label, icon, id] of routes) {
@@ -384,8 +388,8 @@
     const route = ({
       variants:"online",vision:"paths",captures:"lab",guessElo:"lab",double97:"lab",
       arena:"online",
-      tactics:"lab", dailyThree:"lab", rush:"lab", coach:"paths", library:"paths", creator:"paths",
-      course:"paths", study:"paths", circle:"players", career:"players",
+      tactics:"lab", dailyThree:"lab", rush:"lab", library:"paths", creator:"paths",
+      course:"paths", circle:"players", career:"players",
     })[id] || id;
     for (const b of rail.querySelectorAll("[data-route]")) {
       if (b.dataset.route === route) b.setAttribute("aria-current","page");

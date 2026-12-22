@@ -1,0 +1,460 @@
+import {Chess} from './assets/chess.mjs';
+import {cloud} from './sync140.js';
+import {books} from './books.js?v=65';
+import {drills} from './training.js?v=123';
+import {chapter,parsePGN} from './studio-tree140.js';
+import {classicBook,collections,repertoire,personalOnly} from './notebooks140.js';
+
+const el=id=>document.getElementById(id);
+const hub=el('hub140'),edit=el('edit140'),classic=el('classic140');
+const profile=window.academyLocalProfile||'guest',member=profile!=='guest';
+const personalCards=()=>{
+  const memory=storage('gm84:'+profile+':memory85');
+  return personalOnly(drills(100),Array.isArray(memory)?memory:[]);
+};
+const prefix='gm140:'+profile+':draft:';
+const add=(parent,tag,text='',cls='')=>{
+  const n=document.createElement(tag);n.textContent=text;
+  if(cls)n.className=cls;parent.append(n);return n;
+};
+const row=parent=>add(parent,'div','','row140');
+const button=(p,t,fn,cls='')=>{
+  const b=add(p,'button',t,cls);b.type='button';b.onclick=fn;return b;
+};
+const field=(p,label,value='',length=120)=>{
+  const f=add(p,'input');f.placeholder=label;f.setAttribute('aria-label',label);
+  f.value=value;f.maxLength=length;return f;
+};
+function status(p){const n=add(p,'small','','message140');n.setAttribute('role','status');return n}
+function storage(key){
+  try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
+function erase(key){try{localStorage.removeItem(key)}catch{}}
+function report(error){return error?.message||'Please reconnect and try again.'}
+let section='',tab='mine',query='',offset=0,epoch=0,session,admin=false;
+let coach,closing,check;
+const modal=add(document.body,'dialog','','dialog140');
+modal.setAttribute('aria-label','Academy coach');
+function dismiss(){
+  clearInterval(check);closing?.();closing=null;coach=null;
+  if(modal.open)modal.close();modal.replaceChildren();
+}
+modal.onclose=()=>{if(!modal.open)dismiss()};
+modal.oncancel=e=>{e.preventDefault();dismiss()};
+function locked(){return !!window.inMatch || !!document.hidden}
+async function ask(ctx){
+  if(locked()||modal.open)return;
+  const h=row(modal);add(h,'strong','My coach');button(h,'Close',dismiss);
+  const body=add(modal,'div','Checking position…');
+  modal.showModal();
+  coach=body;
+  let deadline=0;
+  async function permit(){
+    if(body!==coach)return false;
+    try{
+      if(locked() || (member && (await cloud.info()).active))throw Error('Finish your online games to use the coach.');
+      if(body!==coach||locked())return false;
+      deadline=Date.now()+25000;return true;
+    }catch(e){
+      if(body===coach){
+        clearInterval(check);closing?.();closing=null;
+        body.textContent=report(e);
+      }
+      return false;
+    }
+  }
+  if(!await permit())return;
+  try{
+    const {mountCoach}=await import('./coach140.js');
+    if(body!==coach||locked())return;
+    check=setInterval(permit,15000);
+    body.replaceChildren();
+    closing=mountCoach(body,{...ctx,allowed:()=>coach===body&&!locked()&&Date.now()<deadline,
+      onStudy:({fen,line,title,note})=>{
+        const c=chapter(title,fen,line);
+        (c.root.kids[0]||c.root).note=note;dismiss();
+        if(session&&!session.readonly){
+          session.doc.chapters.push(c);session.changed();session.render();
+        }else create({title,folder:'Coach lines',chapters:[c]});
+      }});
+  }catch(e){if(body===coach)body.textContent=report(e)}
+}
+function stop(){
+  epoch++;dismiss();
+  if(session){
+    const prev=session;session=null;prev.stop?.();prev.editor?.destroy();
+    clearTimeout(prev.timer);
+    if(prev.dirty&&!prev.busy&&!prev.conflict&&!window.inMatch)prev.flush();
+  }
+  edit.hidden=true;edit.replaceChildren();
+}
+function showStudy(){
+  if(window.inMatch)return false;
+  if(section!=='study')page('study');
+  return section==='study';
+}
+function create(doc){
+  if(showStudy())open({doc,role:'owner',revision:0,status:'private',members:[]},{fresh:true});
+}
+function view(doc,practice=false){
+  open({doc,role:'viewer',revision:0,status:'example'},{practice});
+}
+function listed(scope){
+  if(!showStudy())return;
+  if(tab!==scope){query='';offset=0}
+  tab=scope;library();
+}
+function copy(doc){
+  const fresh=structuredClone(doc);
+  fresh.title=('Copy of '+doc.title).slice(0,120);create(fresh);
+}
+function drafts(p){
+  const keys=[];
+  try{for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);if(key?.startsWith(prefix))keys.push(key);
+  }}catch{}
+  for(const k of keys){
+    const saved=storage(k);if(!saved?.doc?.chapters)continue;
+    const line=row(p);
+    button(line,saved.doc.title+' · On this device',()=>open({...saved,role:saved.role||'owner',members:[]},{draft:k}));
+    button(line,'Discard draft',()=>{
+      if(confirm('Remove only this local draft?')){erase(k);line.remove()}
+    });
+  }
+}
+function showChange(s,msg){
+  s.conflict=true;clearTimeout(s.timer);
+  s.note.textContent=msg;
+  s.recover.replaceChildren();
+  if(s.dirty)button(s.recover,'Keep as a private copy',()=>{
+    erase(s.key);s.dirty=false;copy(s.doc);
+  });
+  if(s.id)button(s.recover,'Open latest',async()=>{
+    if(s.dirty&&!confirm('Replace local edits with the cloud version?'))return;
+    try{
+      const fresh=await cloud.get(s.id);if(session!==s)return;
+      erase(s.key);s.dirty=false;open(fresh);
+    }catch(e){s.note.textContent=report(e)}
+  });
+}
+async function open(record,{fresh=false,draft='',practice=false}={}){
+  stop();const run=epoch;
+  hub.hidden=classic.hidden=true;edit.hidden=false;
+  const back=()=>{listed(tab);window.scrollTo(0,0)};
+  const bar=row(edit);
+  button(bar,'‹ Study',back);
+  const doc=record.doc;
+  const s=session={doc,id:record.id,revision:record.revision||0,record,
+    readonly:record.role==='viewer',key:draft||prefix+crypto.randomUUID(),dirty:false,busy:false,version:0};
+  const title=field(bar,'Study title',doc.title),folder=field(bar,'Folder',doc.folder||'',80);
+  title.readOnly=folder.readOnly=s.readonly;
+  title.className='title140';folder.className='folder140';
+  if(s.readonly)button(bar,'Make a copy',()=>copy(doc));
+  const save=button(bar,'Sync now',()=>s.flush());save.hidden=!member||s.readonly;
+  const more=add(edit,'details','','share140');
+  const summary=add(more,'summary','Sharing');
+  const panel=add(more,'div');
+  s.note=status(edit);s.recover=row(edit);
+  const host=add(edit,'div');
+  const message=()=>s.id?'Synced · '+s.record.owner+' · '+s.record.role+' · '+s.record.status:
+    s.readonly?'Practice here or make your own editable copy.':'New private study';
+  s.note.textContent=message();
+  const local=()=>{
+    try{
+      localStorage.setItem(s.key,JSON.stringify({id:s.id,revision:s.revision,doc:s.doc,status:s.record.status,role:s.record.role}));
+      return true;
+    }catch{return false}
+  };
+  s.changed=()=>{
+    if(s.readonly||session!==s)return;
+    s.dirty=true;s.version++;
+    const stored=local();
+    if(s.conflict){showChange(s,'Keep a private copy before opening the latest revision.');return}
+    s.note.textContent=stored?(member?'Saving…':'Saved on this device'):'Local storage full. Export PGN to keep a copy.';
+    clearTimeout(s.timer);
+    if(member&&!s.conflict)s.timer=setTimeout(s.flush,1400);
+  };
+  function watch(){
+    if(!s.id||session!==s||s.stop||(!s.record.members?.length&&s.record.role==='owner'&&s.record.status==='private'))return;
+    s.stop=cloud.watch(s.id,()=>s.busy||s.conflict?0:s.revision,newer=>{
+      if(session!==s)return;
+      if(s.dirty||s.editor?.position()?.practicing||edit.contains(document.activeElement)||modal.open)
+        return showChange(s,'This study changed. Open the latest version when ready.');
+      open(newer);
+    },e=>{
+      if(session!==s)return;
+      if(e.code==='auth'||e.code==='access'||e.code==='active'){
+        s.stop();dismiss();s.editor?.destroy();host.replaceChildren();s.conflict=true;panel.replaceChildren();title.value='';folder.value='';title.disabled=folder.disabled=save.disabled=true;
+      }
+      s.note.textContent=report(e);
+    });
+  }
+  s.flush=async()=>{
+    if(!member||s.readonly||!s.dirty||s.busy||s.conflict||window.inMatch)return;
+    clearTimeout(s.timer);
+    const n=s.version;s.busy=true;save.disabled=true;
+    try{
+      const updated=await cloud.save(s.id||null,s.revision,structuredClone(doc));
+      s.record=updated;s.id=updated.id;s.revision=updated.revision;
+      if(n===s.version){erase(s.key);s.dirty=false;s.note.textContent=message()}
+      else {local();s.timer=setTimeout(s.flush,1400)}
+      if(session===s){watch();sharing()}
+      else if(section==='study'&&!session&&tab==='mine')library();
+    }catch(e){
+      if(['conflict','access'].includes(e.code))showChange(s,report(e));
+      else s.note.textContent=report(e)+' Changes have not synced.';
+    }finally{s.busy=false;save.disabled=false}
+  };
+  title.oninput=()=>{doc.title=title.value.trim()||'Untitled study';s.changed()};
+  folder.oninput=()=>{doc.folder=folder.value.trim();s.changed()};
+  async function access(role,name=''){
+    if(session!==s||s.busy||s.dirty||s.conflict){
+      s.note.textContent='Wait for your edits to sync before changing access.';return;
+    }
+    s.busy=true;panel.inert=true;
+    try{
+      if(role==='delete'){
+        if(!confirm('Delete this cloud study for everyone?'))return;
+        await cloud.remove(s.id,s.revision);if(session===s)back();return;
+      }
+      const result=await cloud.share(s.id,s.revision,name,role);
+      if(session!==s)return;
+      s.record=result;s.revision=result.revision;
+      s.note.textContent=message();sharing();watch();
+    }catch(e){
+      if(e.code==='conflict')showChange(s,report(e));
+      else s.note.textContent=report(e);
+    }finally{s.busy=false;panel.inert=false;if(s.dirty&&!s.conflict)s.flush()}
+  }
+  function sharing(){
+    panel.replaceChildren();
+    const r=s.record,owner=r.role==='owner';
+    more.hidden=!s.id||(!owner&&!r.admin);
+    if(more.hidden)return;
+    summary.textContent=(owner?'Sharing & settings':'Moderation')+' · '+r.status;
+    if(owner){
+      add(panel,'p','Invited players see this study in Shared. Editors can change every chapter. Keep personal details out of shared notes.');
+      const line=row(panel),name=field(line,'Academy username','',48),select=add(line,'select');
+      select.setAttribute('aria-label','Permission');
+      select.add(new Option('Viewer','viewer'));select.add(new Option('Editor','editor'));
+      button(line,'Invite',()=>{if(name.value.trim())access(select.value,name.value.trim())});
+      for(const m of r.members||[]){
+        const group=row(panel);add(group,'span',m.name+' · '+m.role);
+        button(group,'Remove',()=>access('remove',m.name));
+      }
+      const pub=row(panel);
+      if(['pending','published'].includes(r.status))
+        button(pub,'Withdraw from Explore',()=>access('private'));
+      else button(pub,'Submit to Explore',()=>{
+        if(confirm('Submit all chapters, notes and your username for public discovery after admin approval?'))access('public');
+      });
+      button(pub,'Delete study',()=>access('delete'));
+    }
+    if(r.admin&&['pending','published'].includes(r.status)){
+      const adminRow=row(panel);
+      if(r.status==='pending')button(adminRow,'Approve',()=>access('approve'));
+      button(adminRow,'Decline or unpublish',()=>access('decline'));
+    }
+  }
+  sharing();
+  try{
+    const {mountStudio}=await import('./studio140.js');
+    if(run!==epoch)return;
+    s.render=()=>{
+      s.editor?.destroy();
+      s.editor=mountStudio(host,doc,{readonly:s.readonly,change:s.changed,
+        practiceKey:profile+':'+(s.id||doc.title),practice,promptOnly:['From my games','Master games'].includes(doc.folder),
+        analyze:p=>ask({fen:p.fen,title:p.chapter}),
+        ask:p=>ask({fen:p.previousFen||p.fen,played:p.san||undefined,title:p.chapter})});
+    };
+    s.render();watch();
+    if(fresh||draft)s.changed();
+    window.scrollTo(0,0);
+  }catch(e){s.note.textContent='Could not open this study. '+report(e)}
+}
+
+function preview(parent,fen){
+  const diagram=add(parent,'div','','preview140');
+  diagram.setAttribute('aria-hidden','true');
+  const game=new Chess(fen),pieces=game.board().flat();
+  if(game.turn()==='b')pieces.reverse();
+  for(const [i,piece] of pieces.entries()){
+    const square=add(diagram,'span','','square140');
+    if((Math.floor(i/8)+i)%2)square.classList.add('dark140');
+    if(piece)square.append(window.academyPiece('kqrbnp'.indexOf(piece.type)+(piece.color==='b'?6:0)));
+  }
+  return diagram;
+}
+function tile(parent,title,detail,action,label='Open'){
+  const card=add(parent,'article','','tile140');
+  add(card,'strong',title);add(card,'small',detail);
+  const buttons=row(card);button(buttons,label,action);
+  return buttons;
+}
+function personal(parent){
+  const list=collections(personalCards());
+  add(parent,'p',list.length?'Your recent reviews, organized by mistake. Practice the critical positions or make an editable copy.':'Review a completed game and choose your side. Missed moves will appear here automatically.');
+  const grid=add(parent,'div','','grid140');
+  for(const doc of list){
+    const count=doc.chapters.length;
+    const line=tile(grid,doc.title,count+' position'+(count===1?'':'s'),()=>view(doc,true),'Practice');
+    button(line,'Study',()=>view(doc));
+  }
+  if(!list.length)button(parent,'Review a game',()=>page('gameReview'),'primary');
+}
+function templateList(parent){
+  const grid=add(parent,'div','','grid140');
+  if(tab==='masters'){
+    for(const b of books){
+      const act=()=>view(classicBook(b));
+      const line=tile(grid,b.title,b.players+' · '+b.event,act);
+      button(line,'Predict moves',()=>view(classicBook(b),true));
+      const g=new Chess();
+      for(const m of b.line.split(' ').slice(0,b.chapters[0][0]))g.move(m);
+      line.parentElement.prepend(preview(line.parentElement,g.fen()));
+    }
+  }else{
+    const groups=new Map();
+    for(const l of lessons){
+      const key=l.line[0];
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(l);
+    }
+    for(const [move,lines] of groups){
+      const title='1. '+move.slice(2)+' repertoire';
+      const btn=tile(grid,title,lines.length+' opening lines · '+lines.slice(0,2).map(l=>l.name).join(', '),()=>view(repertoire(lines,title)),'Explore');
+      button(btn,'Build my own',()=>create(repertoire(lines,title)));
+    }
+    button(parent,'All opening drills',()=>page('library'));
+  }
+}
+function library(){
+  stop();const run=epoch;
+  hub.hidden=false;classic.hidden=tab!=='classic';hub.replaceChildren();
+  const header=row(hub);header.classList.add('head140');
+  add(header,'h2','Study');
+  button(header,'My coach',()=>page('coach'));
+  button(header,'+ New study',()=>composer(),'primary');
+  const tabs=row(hub);tabs.classList.add('tabs140');
+  function route(id,label){
+    const n=button(tabs,label,()=>listed(id));
+    n.setAttribute('aria-pressed',String(tab===id));
+  }
+  for(const [id,label] of [['mine','My studies'],['practice','From my games'],['openings','Repertoire'],['masters','Master games'],['shared','Shared'],['public','Explore'],['classic','Classic library']])route(id,label);
+  if(admin)route('pending','Moderation');
+  else if(member)cloud.info().then(r=>{
+    if(r.admin&&epoch===run){admin=true;route('pending','Moderation')}
+  }).catch(()=>{});
+  const body=add(hub,'div');
+  if(tab==='classic')return;
+  if(tab==='practice')return personal(body);
+  if(tab==='masters'||tab==='openings')return templateList(body);
+  if(tab==='mine'){
+    drafts(body);
+    const hero=add(body,'div','','hero140');
+    const text=add(hero,'div','','intro140');
+    const cards=personalCards();
+    const game=new Chess(),master=books[0];
+    const [ply,,prompt]=master.chapters[0];
+    for(const m of master.line.split(' ').slice(0,ply))game.move(m);
+    const first=collections(cards.slice(0,1))[0];
+    const fen=first?.chapters[0].fen||game.fen();
+    add(text,'small',first?'FROM YOUR REVIEWS':'PAUL MORPHY · PARIS, 1858','tag140');
+    add(text,'strong',first?'Revisit a missed move':'Can you find Morphy’s move?');
+    add(text,'p',first?first.chapters[0].root.question:prompt);
+    button(text,first?'Try again':'Predict the move',()=>view(first||classicBook(master),true),'primary');
+    hero.prepend(preview(hero,fen));
+  }
+  if(!member){
+    add(body,'p','Guest studies stay on this device. Sign in to sync or share a study.');
+    button(body,'Sign in',()=>window.openAccess90?.(false,'study'));return;
+  }
+  const search=add(body,'form','','row140');
+  const term=field(search,'Search title, folder or player',query);term.type='search';
+  add(search,'button','Search').type='submit';
+  search.onsubmit=e=>{e.preventDefault();query=term.value.trim();offset=0;library()};
+  if(query)button(search,'Clear',()=>{query='';offset=0;library()});
+  const note=status(body);note.textContent='Loading studies…';
+  const grid=add(body,'div','','grid140');
+  cloud.list(tab,query,offset).then(rows=>{
+    if(epoch!==run)return;
+    note.textContent=rows.length?'':query?'No matching studies.':tab==='mine'?
+      'Your new studies will be saved privately. Older notebooks are in Classic library.':
+      tab==='shared'?'Studies shared with your Academy username will appear here.':'No studies available yet.';
+    for(const item of rows){
+      const openRow=async practice=>{
+        try{
+          const r=await cloud.get(item.id);
+          if(epoch===run)open(r,{practice});
+        }catch(e){note.textContent=report(e)}
+      };
+      const line=tile(grid,item.title,[item.folder,item.owner,item.status,item.role].filter(Boolean).join(' · '),()=>openRow(false));
+      button(line,'Practice',()=>openRow(true));
+    }
+    if(offset)button(body,'Previous',()=>{offset-=30;library()});
+    if(rows.length===30)button(body,'Next',()=>{offset+=30;library()});
+  }).catch(e=>{note.textContent=report(e);button(body,'Retry',library)});
+}
+function composer(){
+  const prev=el('new140');if(prev){prev.querySelector('input').focus();return}
+  const form=document.createElement('form');form.id='new140';form.className='panel';
+  hub.firstChild.after(form);
+  const line=row(form),name=field(line,'Study name'),folder=field(line,'Folder (optional)','',80);
+  name.required=true;
+  const text=add(form,'textarea');text.rows=3;text.placeholder='Optional PGN with variations, or a FEN position';
+  text.setAttribute('aria-label','Starting PGN or FEN');
+  const actions=row(form);
+  add(actions,'button','Create study','primary').type='submit';
+  button(actions,'Cancel',()=>form.remove());
+  const note=status(form);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    try{
+      if(!name.value.trim())throw Error('Enter a study name.');
+      const raw=text.value.trim();
+      const chapters=raw?(/^[prnbqkPRNBQK1-8]+\//.test(raw)?[chapter('Position',raw)]:parsePGN(raw)):[chapter('Chapter 1')];
+      create({title:name.value.trim(),folder:folder.value.trim(),chapters});
+    }catch(e){note.textContent=report(e)}
+  };
+  name.focus();
+}
+window.addEventListener('copyStudy140',e=>create(classicBook(e.detail)));
+window.reviewToStudio140=()=>{
+  if(window.inMatch)return;
+  try{
+    const chapters=parsePGN(el('reviewPGN').value);
+    create({title:chapters[0].title,folder:'Game reviews',chapters});
+  }catch(e){el('reviewStatus').textContent=report(e)}
+};
+el('explain140').onclick=()=>ask(JSON.parse(el('review140').dataset.position));
+el('pin140').onclick=()=>{
+  const p=JSON.parse(el('review140').dataset.position);
+  create({title:'Position · '+p.title,folder:'Saved positions',chapters:[chapter(p.title,p.current)]});
+};
+function coachHome(){
+  const box=el('ask140');box.replaceChildren();
+  const hero=add(box,'div','','hero140');
+  const t=add(hero,'div');add(t,'strong','Ask about a move');
+  add(t,'p',personalCards().length?'Compare your last missed move with Stockfish’s line, or try another reply.':'Try a practice position. After your first review, ask about your own moves.');
+  const group=row(hero);button(group,'Ask coach',()=>ask(),'primary');
+  button(group,'From my games',()=>listed('practice'));
+}
+window.addEventListener('visit',({detail})=>{
+  section=detail;
+  if(detail==='study'){if(!session)library();return}
+  stop();
+  if(detail==='coach')coachHome();
+});
+window.addEventListener('online',()=>session?.flush());
+window.addEventListener('pagehide',()=>{dismiss();session?.flush()});
+window.addEventListener('beforeunload',e=>{
+  if(session?.dirty&&member){e.preventDefault();e.returnValue=''}
+});
+for(const event of ['liveStart','dailyMatchStarted125','identityChanged']){
+  window.addEventListener(event,()=>{
+    stop();if(section==='study'){hub.hidden=false;hub.replaceChildren();classic.hidden=true;add(hub,'p','Reopen Study after your game or account change.')}
+  });
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)dismiss()});
+if(!el('study').classList.contains('hidden')){section='study';library()}
+if(!el('coach').classList.contains('hidden')){section='coach';coachHome()}

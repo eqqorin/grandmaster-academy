@@ -1,9 +1,11 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "139";
+const cacheName = prefix + "140";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "workspace140.js", "workspace140.css", "sync140.js", "studio140.js", "studio140.css",
+  "studio-tree140.js", "coach140.js", "coach140.css", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=133", "fair-engine126.mjs?v=133",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
@@ -40,7 +42,7 @@ const files = [
   "live-stream.js?v=73", "lobby.js?v=123", "locale90.js?v=105",
   "lounge96.js?v=125", "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=131", "mentor80.js?v=125", "messages112.js?v=125",
-  "move-coach.js?v=75", "navigation.js?v=115", "online.js?v=125",
+  "move-coach.js?v=75", "navigation.js?v=140", "online.js?v=125",
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=125",
   "pgn123.js?v=123", "pieces.js?v=93", "player113.js?v=125",
   "players.js?v=131", "playtest104.js?v=105", "positions113.js?v=113",
@@ -52,13 +54,13 @@ const files = [
   "puzzle/member.js?v=129", "puzzle/puzzle.css?v=94", "puzzle/puzzle.js?v=125",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
   "referral115.js?v=123", "repertoire.js", "resize123.css?v=123",
-  "resize123.js?v=123", "result117.js?v=123", "review.js?v=132",
+  "resize123.js?v=123", "result117.js?v=123", "review.js?v=140",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=128",
   "rush.js?v=125", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",
   "showcase123.js?v=124", "signals125.js?v=125", "social113.js?v=113",
   "sound.js?v=117", "state84.js?v=84",
-  "study.js?v=125", "table.js?v=66", "table93.js?v=93",
+  "study.js?v=140", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=125",
   "ui68.js?v=125", "voice96.js?v=131", "weekly115.js?v=125",
   "worker118.js?v=119", "assets/180.png",
@@ -75,7 +77,7 @@ const files = [
 const shell = new Set([
   "return131.js", "age131.js",
   "index.html", "puzzle/", "app.webmanifest", "assets/192.png", "assets/64.png",
-  "base122.css", "academy122.css", "community122.css", "features123.css",
+  "workspace140.css", "base122.css", "academy122.css", "community122.css", "features123.css",
   "puzzle/puzzle.css", "puzzle-analysis97.css", "puzzle-coordinates121.css", "resize123.css",
   "profile-storage.js", "board-colors.js", "pieces.js", "locale90.js", "languages90.json",
   "table93.js", "referral115.js", "landing86.js", "account.js", "members81.js",

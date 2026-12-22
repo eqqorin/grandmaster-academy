@@ -1,0 +1,73 @@
+.coach140 {
+  container-type:inline-size;
+  --c14-line:var(--ui-line,#393a41);
+  --c14-accent:var(--ui-accent,#edc478);
+  --c14-panel:var(--ui-panel,#222328);
+  --c14-muted:var(--ui-muted,#c1c4ce);
+  color:var(--ui-text,#f5f4f3);
+  background:var(--c14-panel);
+  margin:12px 0; padding:clamp(10px,2vw,18px);
+  border:1px solid var(--c14-line); border-radius:16px;
+  text-align:left; line-height:1.5; min-width:0; overflow-wrap:anywhere;
+}
+.coach140 *, .coach140 {box-sizing:border-box}
+.coach140 .c14-head {display:flex;align-items:baseline;gap:4px 12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.coach140 .c14-head strong {font-size:1.1rem}
+.coach140 small {display:block;color:var(--c14-muted);font-size:.84rem}
+.coach140 .c14-grid {display:grid;grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);gap:16px}
+.coach140 .c14-grid>div {min-width:0}
+.coach140 .c14-grid>div+div {display:flex;flex-direction:column;gap:10px}
+.coach140 .c14-tools {display:flex;gap:6px;flex-wrap:wrap}
+.coach140 .c14-tools:empty {display:none}
+.coach140 .c14-tools button, .coach140 .c14-line>button {
+  background:var(--ui-bg,#18191d);border:1px solid var(--c14-line);
+  font:inherit;font-weight:560;color:inherit;font-size:.86rem;min-height:36px;
+  border-radius:9px;padding:5px 10px;white-space:normal;margin:0;width:auto;min-width:0;
+}
+.coach140 .c14-tools button:disabled {opacity:.5}
+.coach140 .c14-tools button:hover:enabled,
+.coach140 .c14-line>button:hover {border-color:var(--c14-accent)}
+.coach140 .c14-log {
+  display:block;background:var(--ui-bg,#16171b);border:1px solid var(--c14-line);
+  border-radius:12px;overflow:auto;min-height:152px;max-height:clamp(235px,41cqi,430px);
+  flex:1 0 auto;padding:14px;scroll-padding-block:8px;line-height:1.54;
+}
+.coach140 .c14-answer {white-space:pre-line;font-size:.95rem}
+.coach140 .c14-answer>.c14-tools {margin-top:6px}
+.coach140 .c14-answer>.c14-tools button {background:transparent;color:var(--c14-accent)}
+.coach140 .c14-user {padding:6px 11px;margin:14px 0 10px auto;border-radius:10px 10px 2px 10px;background:var(--c14-panel);width:fit-content;max-width:96%;font-weight:600;font-size:.9rem}
+.coach140 .c14-line {padding:10px 0;border-top:1px solid var(--c14-line);margin-top:10px}
+.coach140 .c14-line strong {color:var(--c14-accent);font-size:.88rem}
+.coach140 .c14-line button {margin-top:5px}
+.coach140 .c14-form {display:flex;gap:6px;margin:0}
+.coach140 .c14-form input {display:block;min-width:0;flex:1;margin:0;padding:10px 12px;color:inherit;font-size:16px;background:var(--ui-bg,#17181c);border:1px solid var(--c14-line);border-radius:10px}
+.coach140 .c14-form .primary {margin:0;width:auto;min-height:42px;white-space:nowrap}
+.coach140 .c14-status {margin-top:6px}
+.coach140 .c14-board {
+  display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  width:100%;aspect-ratio:1;position:relative;isolation:isolate;
+  overflow:hidden;border-radius:8px;margin:0 auto 10px;container-type:inline-size;
+}
+.coach140 .c14-board button {
+  display:grid;place-items:center;position:relative;width:100%;height:100%;
+  padding:0;margin:0;border:0;min-height:0;min-width:0;
+  border-radius:0;transform:none;box-shadow:none;font-size:9cqi;
+  color:#131316;cursor:pointer;touch-action:manipulation;
+}
+.coach140 .c14-board .c14-l {background:var(--light,#eeeed2)}
+.coach140 .c14-board .c14-d {background:var(--dark,#769656)}
+.coach140 .c14-board button:focus-visible {outline:3px solid #185984;outline-offset:-3px}
+.coach140 .c14-board button svg {width:93%;height:93%}
+.coach140 .c14-board .c14-hl {box-shadow:inset 0 0 0 1cqi #e9c04b}
+.coach140 .c14-board .c14-target:after {content:"";position:absolute;inset:34%;background:#13634eaa;border:1px solid #f3ffef;border-radius:50%}
+.coach140 .c14-board span {position:absolute;color:#181820;opacity:.83;font:bold 2.5cqi/1 sans-serif;pointer-events:none}
+.coach140 .c14-board .c14-rank {top:3%;left:4%}
+.coach140 .c14-board .c14-file {bottom:3%;right:4%}
+@container (width < 610px) {
+  .coach140 .c14-grid {grid-template-columns:minmax(0,1fr);gap:10px}
+  .coach140 .c14-board {max-width:380px}
+  .coach140 .c14-log {min-height:90px;max-height:280px;padding:11px}
+  .coach140 .c14-tools button {padding:5px 8px}
+}
+
+.coach140 .c14-board > .c14-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;z-index:1}
