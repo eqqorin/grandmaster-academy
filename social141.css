@@ -1,0 +1,11 @@
+body .social141{margin:10px 0 14px;padding:12px 15px;border:1px solid var(--ui-line);border-radius:12px;background:var(--ui-panel);color:var(--ui-text);font-size:14px;overflow-wrap:anywhere}
+.social141>.row140{margin-block:0}
+.social141 .message140{margin:0;flex:1 1 150px}
+.social141 article,.social141 .reviews141{margin-top:12px;border-top:1px solid var(--ui-line);padding-top:10px}
+.social141 .reviews141 summary{cursor:pointer;font-weight:650}
+.social141 textarea{width:100%;max-width:100%;box-sizing:border-box;padding:10px;background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);font:inherit;border-radius:7px}
+.social141 article p{white-space:pre-wrap;font-size:15px}
+.social141 .trending141{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:9px;margin:12px 0}
+.social141 .trending141 button{padding:12px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.social141 .trending141 small{display:block;font-weight:400;margin-top:4px}
+

@@ -64,14 +64,14 @@ export function createCloud(call) {
   };
 }
 
-export const cloud = createCloud(async (action, args) => {
+async function rpc(endpoint,action,args){
   let token;
   try { token = await access(); } catch { throw failure('unavailable'); }
   if (!token) throw failure('auth');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 16000);
   try {
-    const response = await fetch(project + '/rest/v1/rpc/academy_study140', {
+    const response = await fetch(project + '/rest/v1/rpc/'+endpoint, {
       method: 'POST', cache: 'no-store', redirect: 'error', signal: controller.signal,
       headers: { apikey: publishable, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
       body: JSON.stringify({action, args})
@@ -85,4 +85,10 @@ export const cloud = createCloud(async (action, args) => {
   } finally {
     clearTimeout(timeout);
   }
-});
+}
+export const cloud=createCloud((action,args)=>rpc('academy_study140',action,args));
+export async function community(action,args={}){
+  const result=await rpc('academy_study141',action,args);
+  if(!result||typeof result!=='object'||result.error)throw failure(result?.error||'unavailable');
+  return result;
+}

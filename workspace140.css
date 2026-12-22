@@ -1,5 +1,7 @@
 @import url("./studio140.css");
-@import url("./coach140.css");
+@import url("./coach140.css?v=141");
+@import url("./masters141.css");
+@import url("./social141.css");
 body main #study:has(#edit140:not([hidden])){max-width:1160px}
 body .mobileStudy140{display:none!important}
 @media (max-width:720px){
@@ -76,3 +78,21 @@ body dialog.dialog140>.row140{margin:0;padding:0 6px;position:sticky;top:0;backg
  #hub140 .hero140 p{font-size:13px;line-height:1.35}
  #hub140 .hero140 button{padding:9px;font-size:14px}
 }
+
+body .panel141{box-sizing:border-box;width:100%;grid-column:1/-1;margin:0 0 16px;min-width:0;text-align:left;padding:clamp(14px,2.1vw,24px);background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
+.panel141:empty{display:none}
+body .panel141 .heading141{font-size:clamp(17px,2vw,21px);letter-spacing:-.02em;margin-right:auto}
+body .panel141>.row140:first-child{margin-top:0}
+body .panel141 small{font-size:13px;color:var(--ui-muted,var(--ui-text))}
+body .panel141 p{margin:8px 0;font-size:15px}
+.panel141 progress{display:block;height:7px;width:100%;max-width:100%;accent-color:var(--ui-accent);margin-block:6px;border:0}
+.panel141 details{margin-top:14px;border-top:1px solid var(--ui-line);padding-top:10px}
+.panel141 summary{font-size:14px;font-weight:650;cursor:pointer;padding-block:5px}
+.panel141 .units141,.panel141 .stats141{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:10px 0}
+.panel141 .stats141{grid-template-columns:repeat(auto-fit,minmax(min(119px,100%),1fr))}
+.stats141>div{display:grid;align-content:start;background:color-mix(in srgb,var(--ui-accent) 5%,transparent);border-radius:10px;padding:12px}
+.stats141 strong{font-size:23px;font-variant-numeric:tabular-nums}
+body .stats141 .up141{color:var(--ui-accent);font-weight:650}
+.panel141 .units141 button{font-size:14px;line-height:1.35;text-align:left;padding:12px;min-height:44px;white-space:normal}
+.panel141 .week141{display:grid;grid-template-columns:minmax(85px,135px) minmax(45px,1fr) auto;gap:9px;font-size:13px;align-items:center;margin:8px 0;font-variant-numeric:tabular-nums}
+.panel141 .week141 span{min-width:55px;text-align:right}

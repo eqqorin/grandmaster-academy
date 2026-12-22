@@ -1,5 +1,7 @@
 import {Chess} from './assets/chess.mjs';
-import {cloud} from './sync140.js';
+import {cloud} from './sync140.js?v=141';
+import {watchStudy,showTrends,moderateReviews} from './social141.js';
+import {learning} from './learn141.js';
 import {books} from './books.js?v=65';
 import {drills} from './training.js?v=123';
 import {chapter,parsePGN} from './studio-tree140.js';
@@ -65,7 +67,7 @@ async function ask(ctx){
   }
   if(!await permit())return;
   try{
-    const {mountCoach}=await import('./coach140.js');
+    const {mountCoach}=await import('./coach140.js?v=141');
     if(body!==coach||locked())return;
     check=setInterval(permit,15000);
     body.replaceChildren();
@@ -99,6 +101,10 @@ function create(doc){
 function view(doc,practice=false){
   open({doc,role:'viewer',revision:0,status:'example'},{practice});
 }
+function train(doc,onAnswer){
+  if(showStudy())open({doc,role:'viewer',revision:0,status:'example'},{practice:true,quizOnly:true,onAnswer});
+}
+const learn=learning({member,el,storage,cloud,add,row,button,listed,train,personalCards});
 function listed(scope){
   if(!showStudy())return;
   if(tab!==scope){query='';offset=0}
@@ -137,12 +143,12 @@ function showChange(s,msg){
     }catch(e){s.note.textContent=report(e)}
   });
 }
-async function open(record,{fresh=false,draft='',practice=false}={}){
+async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,onAnswer}={}){
   stop();const run=epoch;
   hub.hidden=classic.hidden=true;edit.hidden=false;
   const back=()=>{listed(tab);window.scrollTo(0,0)};
   const bar=row(edit);
-  button(bar,'‹ Study',back);
+  const leave=button(bar,'‹ Study',back);
   const doc=record.doc;
   const s=session={doc,id:record.id,revision:record.revision||0,record,
     readonly:record.role==='viewer',key:draft||prefix+crypto.randomUUID(),dirty:false,busy:false,version:0};
@@ -150,11 +156,17 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
   title.readOnly=folder.readOnly=s.readonly;
   title.className='title140';folder.className='folder140';
   if(s.readonly)button(bar,'Make a copy',()=>copy(doc));
+  if(!s.readonly&&doc.folder!=='Repertoire'){
+    const mark=button(bar,'Use as repertoire',()=>{
+      folder.value='Repertoire';folder.dispatchEvent(new Event('input'));mark.remove();
+    });
+  }
   const save=button(bar,'Sync now',()=>s.flush());save.hidden=!member||s.readonly;
   const more=add(edit,'details','','share140');
   const summary=add(more,'summary','Sharing');
   const panel=add(more,'div');
   s.note=status(edit);s.recover=row(edit);
+  const social=add(edit,'div');
   const host=add(edit,'div');
   const message=()=>s.id?'Synced · '+s.record.owner+' · '+s.record.role+' · '+s.record.status:
     s.readonly?'Practice here or make your own editable copy.':'New private study';
@@ -172,19 +184,21 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
     if(s.conflict){showChange(s,'Keep a private copy before opening the latest revision.');return}
     s.note.textContent=stored?(member?'Saving…':'Saved on this device'):'Local storage full. Export PGN to keep a copy.';
     clearTimeout(s.timer);
-    if(member&&!s.conflict)s.timer=setTimeout(s.flush,1400);
+    if(member&&!s.conflict)s.timer=setTimeout(s.flush,s.stop?600:1400);
   };
   function watch(){
     if(!s.id||session!==s||s.stop||(!s.record.members?.length&&s.record.role==='owner'&&s.record.status==='private'))return;
-    s.stop=cloud.watch(s.id,()=>s.busy||s.conflict?0:s.revision,newer=>{
+    s.stop=watchStudy(social,s,newer=>{
       if(session!==s)return;
-      if(s.dirty||s.editor?.position()?.practicing||edit.contains(document.activeElement)||modal.open)
+      if(s.dirty||s.editor?.position()?.practicing||(edit.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))||modal.open)
         return showChange(s,'This study changed. Open the latest version when ready.');
       open(newer);
     },e=>{
       if(session!==s)return;
       if(e.code==='auth'||e.code==='access'||e.code==='active'){
-        s.stop();dismiss();s.editor?.destroy();host.replaceChildren();s.conflict=true;panel.replaceChildren();title.value='';folder.value='';title.disabled=folder.disabled=save.disabled=true;
+        s.stop();dismiss();s.editor?.destroy();s.conflict=true;
+        host.replaceChildren();bar.replaceChildren(leave);more.remove();s.recover.replaceChildren();
+        if(!s.dirty){doc.title='';doc.folder='';doc.chapters=[]}
       }
       s.note.textContent=report(e);
     });
@@ -197,7 +211,7 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
       const updated=await cloud.save(s.id||null,s.revision,structuredClone(doc));
       s.record=updated;s.id=updated.id;s.revision=updated.revision;
       if(n===s.version){erase(s.key);s.dirty=false;s.note.textContent=message()}
-      else {local();s.timer=setTimeout(s.flush,1400)}
+      else {local();s.timer=setTimeout(s.flush,s.stop?600:1400)}
       if(session===s){watch();sharing()}
       else if(section==='study'&&!session&&tab==='mine')library();
     }catch(e){
@@ -227,7 +241,7 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
     }finally{s.busy=false;panel.inert=false;if(s.dirty&&!s.conflict)s.flush()}
   }
   function sharing(){
-    panel.replaceChildren();
+    s.social?.();panel.replaceChildren();
     const r=s.record,owner=r.role==='owner';
     more.hidden=!s.id||(!owner&&!r.admin);
     if(more.hidden)return;
@@ -258,12 +272,14 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
   }
   sharing();
   try{
-    const {mountStudio}=await import('./studio140.js');
+    const {mountStudio}=await import('./studio140.js?v=141');
     if(run!==epoch)return;
-    s.render=()=>{
+    s.refresh=()=>{title.value=doc.title;folder.value=doc.folder||'';sharing();s.note.textContent=message()};
+    s.render=initialPath=>{
       s.editor?.destroy();
       s.editor=mountStudio(host,doc,{readonly:s.readonly,change:s.changed,
-        practiceKey:profile+':'+(s.id||doc.title),practice,promptOnly:['From my games','Master games'].includes(doc.folder),
+        initialPath,position:p=>s.broadcast?.(p),quizOnly,onAnswer,
+        practiceKey:quizOnly?null:profile+':'+(s.id||doc.title),practice,promptOnly:quizOnly||['From my games','Master games'].includes(doc.folder),
         analyze:p=>ask({fen:p.fen,title:p.chapter}),
         ask:p=>ask({fen:p.previousFen||p.fen,played:p.san||undefined,title:p.chapter})});
     };
@@ -292,6 +308,7 @@ function tile(parent,title,detail,action,label='Open'){
   return buttons;
 }
 function personal(parent){
+  learn.practice(parent);
   const list=collections(personalCards());
   add(parent,'p',list.length?'Your recent reviews, organized by mistake. Practice the critical positions or make an editable copy.':'Review a completed game and choose your side. Missed moves will appear here automatically.');
   const grid=add(parent,'div','','grid140');
@@ -313,7 +330,14 @@ function templateList(parent){
       for(const m of b.line.split(' ').slice(0,b.chapters[0][0]))g.move(m);
       line.parentElement.prepend(preview(line.parentElement,g.fen()));
     }
+    const shelf=add(parent,'div','Loading championship archive…');
+    const load=()=>import('./masters141.js').then(({mountMasters})=>{
+      if(!shelf.isConnected)return;
+      shelf.replaceChildren();mountMasters(shelf,{view,create});
+    }).catch(()=>{shelf.textContent='Archive unavailable. ';button(shelf,'Retry',load)});
+    load();
   }else{
+    grid.before(Object.assign(document.createElement('p'),{textContent:'Choose a starting move or put your own study in the Repertoire folder. Game Review will check your saved lines automatically.'}));
     const groups=new Map();
     for(const l of lessons){
       const key=l.line[0];
@@ -369,6 +393,8 @@ function library(){
     add(body,'p','Guest studies stay on this device. Sign in to sync or share a study.');
     button(body,'Sign in',()=>window.openAccess90?.(false,'study'));return;
   }
+  if(tab==='public')showTrends(body,id=>cloud.get(id).then(r=>{if(epoch===run)open(r)}));
+  if(tab==='pending')moderateReviews(body);
   const search=add(body,'form','','row140');
   const term=field(search,'Search title, folder or player',query);term.type='search';
   add(search,'button','Search').type='submit';
@@ -432,6 +458,7 @@ el('pin140').onclick=()=>{
   create({title:'Position · '+p.title,folder:'Saved positions',chapters:[chapter(p.title,p.current)]});
 };
 function coachHome(){
+  learn.report();
   const box=el('ask140');box.replaceChildren();
   const hero=add(box,'div','','hero140');
   const t=add(hero,'div');add(t,'strong','Ask about a move');
@@ -444,6 +471,7 @@ window.addEventListener('visit',({detail})=>{
   if(detail==='study'){if(!session)library();return}
   stop();
   if(detail==='coach')coachHome();
+  if(detail==='paths')learn.path();
 });
 window.addEventListener('online',()=>session?.flush());
 window.addEventListener('pagehide',()=>{dismiss();session?.flush()});
@@ -456,5 +484,6 @@ for(const event of ['liveStart','dailyMatchStarted125','identityChanged']){
   });
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)dismiss()});
+if(!el('paths').classList.contains('hidden'))learn.path();
 if(!el('study').classList.contains('hidden')){section='study';library()}
 if(!el('coach').classList.contains('hidden')){section='coach';coachHome()}

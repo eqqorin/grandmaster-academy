@@ -44,12 +44,13 @@ export function dueDate(prior,success,now=Date.now()){
 export function mountStudio(host,book,options={}){
   const chapters=book.chapters?.length?book.chapters.map(normalizeChapter):[chapter('Chapter 1')];
   book.chapters=chapters;
-  const editable=!options.readonly;
+  const guided=Boolean(options.quizOnly),editable=!options.readonly&&!guided;
+  let destroyed=false,credit=true;
   let ci=0,c=chapters[0],game=new Chess(c.fen),path=[c.root],node=c.root,flipped=false,source='',tool='move',color='G';
-  let quiz=null,side='both',promptOnly=Boolean(options.promptOnly),down='',promotion=null;
+  let quiz=null,side='both',promptOnly=guided||Boolean(options.promptOnly),down='',promotion=null;
   const key='studio140-recall:'+options.practiceKey;
   let records={};
-  try{if(options.practiceKey)records=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+  try{if(!guided&&options.practiceKey)records=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
   const change=()=>editable&&options.change?.(book);
   const position=()=>({fen:game.fen(),previousFen:game.history({verbose:true}).at(-1)?.before||null,san:node.san||'',history:game.history(),chapter:c.title,index:ci,practicing:!!quiz});
   host.replaceChildren();
@@ -133,6 +134,7 @@ export function mountStudio(host,book,options={}){
     jump([...path,next]);
   }
   function jump(nodes,idx=ci,feedback=''){
+    if(destroyed)return false;
     const next=chapters[idx],g=new Chess(next.fen);
     for(const k of nodes.slice(1)){
       if(!legal(g,k.san)){tell('This line contains an invalid move.');return false}
@@ -141,6 +143,20 @@ export function mountStudio(host,book,options={}){
     render();tell(feedback);options.position?.(position());return true;
   }
   function open(i){jump([chapters[i].root],i)}
+  // Resolve a complete saved variation before changing the displayed board.
+  // An old link or collaborator cannot add moves or interrupt a question.
+  function follow(index,history){
+    if(destroyed||quiz||!Number.isInteger(index)||!chapters[index]||
+      !Array.isArray(history)||history.length>20000)return false;
+    const nodes=[chapters[index].root];
+    for(const san of history){
+      if(typeof san!=='string'||san==='--')return false;
+      const child=nodes.at(-1).kids.find(k=>k.san===san);
+      if(!child)return false;
+      nodes.push(child);
+    }
+    return jump(nodes,index);
+  }
   function outline(){
     const tree=add(panel,'div','','st-tree');
     const parent=new Map(),stack=[{n:c.root,ply:0,indent:0,line:null}];
@@ -262,9 +278,13 @@ export function mountStudio(host,book,options={}){
     button(actions,'Rehearse all',()=>start('all'));
   }
   function start(mode='due'){
-    if(quiz)return;
+    if(quiz||destroyed)return;
     let queue;
-    if(mode==='here'){
+    if(guided){
+      // Keep the engine continuation in order, independent of repertoire due dates.
+      queue=cards();
+      if(!queue.length){tell('No quiz questions in this study.');return}
+    }else if(mode==='here'){
       if(!node.kids.length){tell('Save at least one reply first.');return}
       const oldSide=side,oldFilter=promptOnly;side='both';promptOnly=false;
       queue=cards().filter(t=>t.p.n===node);side=oldSide;promptOnly=oldFilter;
@@ -290,12 +310,20 @@ export function mountStudio(host,book,options={}){
     if(!jump(nodes.reverse(),card.index))stop('This study contains an invalid move.');
   }
   function answer(san,success){
+    if(destroyed||!quiz||quiz.answered)return;
     const card=quiz.queue[quiz.i],next=node.kids.find(k=>k.san===san);
-    if(!next||quiz.answered)return;
+    if(!next||card.p.n!==node||card.index!==ci)return;
+    if(!game.moves().includes(san)){stop('The saved move is invalid.');return}
     quiz.answered=true;
     if(success)quiz.score++;
     let msg=(success?'Correct. ':'Review this move. ')+san+'.';
-    if(card.ready){
+    if(credit&&options.onAnswer){
+      try{
+        const feedback=options.onAnswer({chapterIndex:ci,success,fen:game.fen(),san});
+        if(typeof feedback==='string'&&feedback)msg+=' '+feedback;
+      }catch{msg+=' Progress could not be saved.'}
+    }
+    if(!guided&&card.ready){
       const record=dueDate(records[card.id],success);records[card.id]=record;
       if(options.practiceKey){
         try{localStorage.setItem(key,JSON.stringify(records));msg+=' Next review '+new Date(record.due).toLocaleString()+'.'}
@@ -305,6 +333,9 @@ export function mountStudio(host,book,options={}){
     if(!jump([...path,next],ci,msg))stop('The saved move is invalid.');
   }
   function stop(msg=''){
+    // Only the uninterrupted first run earns credit. Later practice is a
+    // rehearsal, even if the player has browsed the answers in the tree.
+    if(guided)credit=false;
     const back=quiz.returnTo;quiz=null;flipped=back.flipped;jump(back.path,back.ci,msg);
   }
   function render(){
@@ -320,7 +351,11 @@ export function mountStudio(host,book,options={}){
       if(quiz.answered){
         add(panel,'strong',node.san);
         if(node.note)add(panel,'p',node.note);
-        button(nav,quiz.i+1<quiz.queue.length?'Next position':'Finish',()=>{quiz.i++;nextCard()},'primary');
+        const round=quiz,index=quiz.i;
+        button(nav,index+1<quiz.queue.length?'Next position':'Finish',()=>{
+          if(quiz!==round||quiz.i!==index||!quiz.answered)return;
+          quiz.i++;nextCard();
+        },'primary');
       }else{
         add(header,'strong',node.question||'Play a saved reply.','st-question');
         if(node.kids.length>1)add(panel,'p','Any saved reply counts.');
@@ -365,10 +400,11 @@ export function mountStudio(host,book,options={}){
         });
       }else add(panel,'small','Play a move from any position to add a line. Select a move to revisit it.');
     }
-    notes();recallTools();
+    notes();if(!guided)recallTools();
     if(editable)chapterTools();
   }
-  open(0);
-  if(options.practice)start();
-  return {position,practice:()=>start(),destroy:()=>{studio.remove()}};
+  const initialPath=options.initialPath;
+  if(guided||!initialPath||!follow(initialPath.index,initialPath.history))open(0);
+  if(options.practice||guided)start();
+  return {position,follow,practice:()=>start(),destroy:()=>{destroyed=true;studio.remove()}};
 }
