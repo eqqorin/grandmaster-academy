@@ -121,6 +121,14 @@ const canApply = data => data.state === "open" && data.eligible === true && data
 let openingApplication = false;
 
 // Ignore late responses after a navigation, sign-out or account change.
+function queueSummary(data) {
+  const count=el("pending116"), hint=el("betaHint116");
+  if(!count || !hint)return;
+  count.hidden=!data?.pending;
+  count.textContent=data?.pending || "";
+  count.setAttribute("aria-label", (data?.pending || 0)+" pending applications");
+  hint.textContent=data ? data.pending+" pending · "+data.accepted+"/"+data.capacity+" spots filled" : "Review applications";
+}
 function panel(isAdmin) {
   const read = isAdmin ? "admin" : "mine";
   const root = node("section", "", "betaAccount100");
@@ -153,6 +161,7 @@ function panel(isAdmin) {
     retry.hidden = true;
     snapshot = "";
     root.hidden = true;
+    if (isAdmin) queueSummary(null);
     content.replaceChildren();
     content.inert = false;
     info.textContent = "";
@@ -180,6 +189,7 @@ function panel(isAdmin) {
         info.textContent = "$" + data.accepted*5 + " reserved or paid · $" + paid*5 +
           " recorded paid · $" + data.remaining*5 + " available before fees";
       }
+      queueSummary(data);
       content.replaceChildren(counter(data), review(data, load));
     }
     if (reconcile) {
@@ -259,7 +269,7 @@ function panel(isAdmin) {
       recover = writing;
       snapshot = "";
       // Keep drafts in this account's DOM. Recheck status after a failed write.
-      if (isAdmin) content.replaceChildren();
+      if (isAdmin) { content.replaceChildren(); queueSummary(null); }
       // Show a way back into the playtest even if the first account read fails.
       if (!isAdmin) root.hidden = false;
       if (op === "apply") unconfirmed = true;

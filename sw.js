@@ -1,13 +1,14 @@
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "115";
+const cacheName = prefix + "116";
 const files = [
+  "admin116.js?v=116","admin116.css?v=116",
   ...["growth115","rewards115","referral115","weekly115","analytics115","beta115"].flatMap(k=>[k+".js?v=115",k+".css?v=115"]),
   ...["messages112","social113","player113","positions113","duel113"].flatMap(k=>[k+".js?v=113",k+".css?v=113"]),
   "chat112.css?v=112",
   ...["share112","challenge112"].flatMap(k=>[k+".js?v=112",k+".css?v=112"]),
   "youtube106.js?v=114","youtube106.css?v=114",
   "playtest104.js?v=105","playtest104.css?v=104",
-  "beta-account100.css?v=100","beta-account100.js?v=105","beta-status100.js?v=102",
+  "beta-account100.css?v=100","beta-account100.js?v=116","beta-status100.js?v=102",
   ...["coach99","ghost99","puzzle-log99","queue99","race99"].flatMap(k=>[k+".js?v=99",k+".css?v=99"]),
   "previous97.js?v=99","puzzle-analysis97.js?v=97","puzzle-analysis97.css?v=97",
   "academy97.css?v=97","dna97.css?v=97","double97.css?v=99","second97.css?v=97",
@@ -35,7 +36,7 @@ const files = [
   "discord-admin.js?v=99","daily.js?v=104","posters.js?v=91","comeback.js?v=67",
   "realms.js?v=82", "gallery.js?v=99", "players.js?v=104", "campaign-clock.js",
   ...["palace","kingdom","badges","guardian","podium"].map(k=>"assets/kingdom/"+k+".webp"),
-  "contact.js?v=99", "study.js?v=104", "books.js?v=65", "entry.js?v=99","boards.js?v=104","community.js?v=113","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
+  "contact.js?v=116", "study.js?v=104", "books.js?v=65", "entry.js?v=99","boards.js?v=104","community.js?v=113","table.js?v=66","scan.js?v=66","desk.js?v=66","training.js?v=94",
   "puzzle/","puzzle/guest90.js?v=93","puzzle/puzzle.css?v=94","puzzle/puzzle.js?v=104","puzzle/bank.js?v=65",
   "index.html", "clocks.js?v=94", "mate.js?v=88", "premove.js?v=94", "rush.js?v=99", "LICENSES.md", "sound.js?v=113",
   "academy.css?v=94", "home.css?v=91", "views.css?v=94", "lobby.css?v=80", "lobby.js?v=99",

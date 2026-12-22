@@ -184,6 +184,8 @@ function clearAdmin(){
   adminTicket++;
   el("adminPanel").hidden=true;
   el("adminStats").replaceChildren();
+  el("breakdown116")?.replaceChildren();
+  el("flags116")?.replaceChildren();
   el("adminStatus").textContent="";
 }
 async function admin(){
@@ -196,31 +198,39 @@ async function admin(){
     const d=await rpc("academy_admin_summary",{},token);
     if(ticket!==adminTicket)return;
     if(!d)return clearAdmin();
-    const root=el("adminStats");
+    const root=el("adminStats"), extra=el("breakdown116")||root;
     root.replaceChildren();
-    function group(label,values){
+    extra.replaceChildren();
+    function group(label,values,target=extra){
+      const block=node("section","","statBlock116");
       const grid=node("div","","adminGrid");
-      for(const [name,value] of Object.entries(values)){
+      for(const [name,value,code] of values){
         const metric=node("div","","adminMetric");
-        metric.append(node("span",name),node("strong",value.toLocaleString()));
+        const caption=node("span",name);
+        if(code)caption.prepend(flag(code));
+        metric.append(caption,node("strong",value.toLocaleString()));
         grid.append(metric);
       }
-      root.append(node("h3",label),grid);
+      block.append(node("h3",label),grid);
+      target.append(block);
+      return block;
     }
-    group("Right now",{"Online":d.online,"Signed in":d.members,"Live games":d.playing,"Waiting in queue":d.waiting});
-    group("Community",{"Verified accounts":d.accounts,"Player profiles":d.profiles,"Cloud saves":d.saved});
-    group("Last 24 hours",{"New verified accounts":d.newAccounts,"Accounts synced":d.synced,"Games completed":d.results.today});
-    group("Completed games",{"All games":d.results.total,"Rated":d.results.rated,"Draws":d.results.draws,"Checkmates":d.results.mates,"Timeouts":d.results.timeouts});
-    if(Object.keys(d.regions||{}).length)
-      group("Regions · self-reported",Object.fromEntries(Object.entries(d.regions).sort((a,b)=>b[1]-a[1]).map(([code,n])=>[country(code),n])));
-    el("adminStatus").textContent="Updated "+new Date().toLocaleTimeString();
+    group("Right now",[["Online",d.online],["Signed in",d.members],["Live games",d.playing],["In queue",d.waiting]],root);
+    group("Last 24 hours",[["New verified accounts",d.newAccounts],["Accounts synced",d.synced],["Games completed",d.results.today]]);
+    group("Community",[["Verified accounts",d.accounts],["Player profiles",d.profiles],["Cloud saves",d.saved]]);
+    group("Completed games",[["All games",d.results.total],["Rated",d.results.rated],["Draws",d.results.draws],["Checkmates",d.results.mates],["Timeouts",d.results.timeouts]]);
+    const regions=Object.entries(d.regions||{}).sort((a,b)=>b[1]-a[1]).map(([code,n])=>[country(code),n,code]);
+    const section=group("Player regions",regions);
+    section.append(node("small",regions.length?"Self-reported by players":"No regions shared yet."));
+    el("adminStatus").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
     el("adminPanel").hidden=false;
     const review=node("div","");
-    root.append(review);
+    if(el("flags116")) el("flags116").replaceChildren(review);
+    else root.append(review);
     try {
       const entries=await rpc("sprint_flags",{},token);
       if(ticket!==adminTicket || !Array.isArray(entries))return;
-      review.append(node("h3","Sprint review · Recent flags"),
+      review.append(
         node("p","Sub-0.5-second solves are excluded from rankings. A flag alone does not establish cheating."));
       if(!entries.length)review.append(node("p","No flagged solves."));
       for(const entry of entries)review.append(node("p",entry.event_day+" · "+entry.handle+

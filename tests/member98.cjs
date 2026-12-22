@@ -28,6 +28,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   let member=firstVisit?null:handle,progress=null,logouts=0,phase="setup";
   const errors=[],calls=[],modes=[];
   const growth=require("./growth115.cjs")(handle,!firstVisit);
+  const admin116=require("./admin116.cjs")();
   const storedDMs=[],lobby112=[];
   let pinned=null, muted=false;
   function react113(items,payload){
@@ -128,8 +129,14 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
         case "logout":logouts++;return send({});
         case "academy_membership":return send({verified:true,handle:member});
         case "academy_admin_summary":
-          return send(firstVisit ? null : {online:1,members:1,playing:0,waiting:0,accounts:1,
-            profiles:1,saved:1,newAccounts:1,synced:1,regions:{},results:{today:0,total:0,rated:0,draws:0,mates:0,timeouts:0}});
+          return send(firstVisit ? null : {online:37,members:34,playing:4,waiting:0,accounts:152,
+            profiles:149,saved:130,newAccounts:11,synced:53,regions:{US:96,GB:30,CA:20},
+            results:{today:86,total:4321,rated:2480,draws:140,mates:1079,timeouts:132}});
+        case "sprint_flags":return send([]);
+        case "academy-discord":
+          assert.ok(!firstVisit);
+          assert.deepEqual(body,{action:"status"},"Opening Tools should only read Discord channels");
+          return send({channels:["announcements","daily-puzzles"]});
         case "academy_beta100":{
           assert.equal(req.headers().authorization,"Bearer "+session.access_token);
           const {op,payload}=body;
@@ -296,6 +303,13 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
             return send({online:onlineTotal,completed:2,active:0});
           return send({});
         case "academy-public":
+          if(body.op==="contact"&&["inbox","resolve"].includes(body.task)){
+            assert.ok(!firstVisit,"Only the mocked administrator can access support requests");
+            assert.equal(req.headers().authorization,"Bearer "+session.access_token);
+            return send(admin116.contact(body));
+          }
+          if(body.op==="pick"&&body.task==="insights")
+            return send({participants:15,ballots:31,repeat:6,returning:8});
           if(body.op==="social"&&body.task==="activity")
             return send({named:true,scope:"hidden",availability:"active",queues:[],people:[]});
           if(body.op==="lobby")return send({name:handle,rating:800,active:null,history,stats:{wins:0,draws:1,games:2},leaders:[]});
@@ -438,12 +452,14 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
     await el("#adminPanel > summary").click();
     const box=el("#betaAdmin100");
     const action=op=>"#betaAdmin100 [data-op="+op+"]";
-    await visible(action("accept"));
+    phase="admin overview, tools, inbox and keyboard navigation";
+    await admin116.check(page);
     phase="admin beta and analytics dashboard, then return to manual controls";
     await growth.admin(page);
     phase="admin accepts final paid tester and reviews feedback";
     await confirmOp(action("accept"),"accept");
     await visible(".reward104[data-stage=active]");
+    assert.ok(await el("#pending116").isHidden());
     assert.match(await box.innerText(),/10 of 10 approved/);
     assert.equal(await el(action("approve_reward")).count(),0);
     Object.assign(test,{stage:"review",game:true,review:true,puzzles:5,feedback,title});
@@ -1007,7 +1023,8 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       assert.ok(await el("#adminPanel").isHidden());
     }else{
       await el("#adminPanel > summary").click();
-      await visible("#betaAdmin100 [data-op=accept]");
+      phase="admin overview, tools, inbox and keyboard navigation";
+      await admin116.check(page);
       phase="admin dashboard and return to beta queue";
       await growth.admin(page);
       phase="verified beta applicant and administrator";
@@ -1019,6 +1036,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       page.once("dialog",d=>d.accept());
       await el("#betaAdmin100 [data-op=accept]").click();
       await el("#betaAdmin100").filter({hasText:"All spots filled"}).waitFor({state:"visible"});
+      assert.ok(await el("#pending116").isHidden());
       assert.match(await counter.innerText(),/10 of 10 approved/);
       assert.equal(await counter.locator("progress").getAttribute("value"),"10");
       assert.equal(await el("#betaAdmin100 :is([data-op=accept],[data-op=open])").count(),0);

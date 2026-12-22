@@ -1,0 +1,219 @@
+/* An open dashboard uses the account page's space. Account controls stay
+   mounted so closing the dashboard restores the original forms and drafts. */
+body main #account:has(#adminPanel[open]:not([hidden])) {max-width:1000px!important}
+body main #account:has(#adminPanel[open]:not([hidden])) > .panel {
+  background:none!important;border:0!important;box-shadow:none!important;padding:0!important
+}
+body main #account:has(#adminPanel[open]:not([hidden])) > .panel > :not(#cloud),
+body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel),
+#account #adminPanel [hidden] {display:none!important}
+#account #adminPanel {
+  --card116:var(--surface94,var(--ui-panel));--edge116:1px solid var(--ui-line);
+  --soft116:color-mix(in srgb,var(--ui-accent) 10%,transparent);
+  --line116:color-mix(in srgb,var(--ui-line) 70%,transparent);
+  --tone116:color-mix(in srgb,var(--ui-bg) 42%,var(--ui-panel));
+  font:400 15px/1.5 var(--sans94,system-ui);font-variant-numeric:tabular-nums;
+  color:var(--ui-text);padding:0;margin:12px 0 18px;min-width:0;
+  border:var(--edge116);border-radius:14px;scroll-margin-top:86px
+}
+#account #adminPanel[open] {border:none;margin:0 0 32px}
+#adminPanel *,#adminPanel *::before,#adminPanel *::after {box-sizing:border-box}
+#adminPanel :is(button,summary) {cursor:pointer;touch-action:manipulation}
+#adminPanel :is(button,summary,input,textarea,select):focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+#adminPanel :is(summary,button) svg {width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--ui-accent)}
+#adminPanel summary::-webkit-details-marker {display:none}
+#adminPanel summary {list-style:none}
+#account #adminPanel > summary {
+  display:flex;align-items:center;gap:11px;min-height:54px;padding:10px 14px;
+  color:var(--ui-text);font:700 18px/1.2 var(--title94,Georgia,serif)
+}
+#account #adminPanel[open] > summary {
+  padding:0;margin-bottom:14px;font-size:clamp(22px,3vw,30px);letter-spacing:-.025em
+}
+#adminPanel .seal116 {
+  display:grid;place-items:center;flex:none;color:var(--ui-accent);
+  width:36px;height:36px;border-radius:11px;background:var(--soft116)
+}
+#adminPanel[open] .seal116 {width:42px;height:42px}
+#adminPanel[open] .seal116 svg {width:25px;height:25px}
+#adminPanel > summary i,#adminPanel .quick116 button::after,#adminButtons115 button::after,
+#adminPanel #tools116 > button::after,#adminPanel #tools116 summary::after,#adminPanel .ticket116 summary::after {
+  content:"";display:block;flex:none;margin-inline-start:auto;margin-inline-end:5px;
+  width:8px;height:8px;border:solid var(--ui-muted);border-width:0 1.7px 1.7px 0;transform:rotate(-45deg)
+}
+#adminPanel .close116 {display:none}
+#adminPanel[open] .close116 {
+  display:block;margin-inline-start:auto;border:var(--edge116);background:var(--ui-panel);
+  padding:11px 15px;border-radius:11px;color:var(--ui-muted);font:600 14px/1.4 var(--sans94,system-ui);letter-spacing:0
+}
+#adminPanel[open] > summary i {display:none}
+#adminPanel .workspace116 {container:admin116 / inline-size;width:100%;min-width:0}
+#adminPanel .workspace116 * {min-width:0}
+#adminPanel .workspace116 :is(p,h3,button,input,textarea,select) {margin:0}
+#adminPanel .workspace116 h3 {font:700 18px/1.3 var(--title94,Georgia,serif)!important}
+#adminPanel .workspace116 p {line-height:1.5;overflow-wrap:anywhere}
+#adminPanel .workspace116 small {font:400 13px/1.45 var(--sans94,system-ui);color:var(--ui-muted)}
+#adminPanel .workspace116 button {min-height:44px;max-width:100%;font:600 14px/1.3 var(--sans94,system-ui);border-radius:10px;white-space:normal}
+#adminPanel .workspace116 button:disabled {opacity:.55;cursor:default}
+#adminPanel .tabs116 {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:var(--edge116);
+  margin-bottom:14px
+}
+#account #adminPanel .tabs116 button {
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  min-height:46px;padding:8px 0;box-shadow:none!important;
+  font-size:15px;color:var(--ui-muted)!important;background:none!important;
+  border:none!important;border-bottom:3px solid transparent!important;border-radius:0!important
+}
+#account #adminPanel .tabs116 button[aria-selected=true] {border-bottom-color:var(--ui-accent)!important;color:var(--ui-accent)!important}
+#account #adminPanel .tabs116 button:hover {background:var(--soft116)!important}
+#pending116 {padding:1px 6px;min-width:19px!important;font-size:12px;color:var(--ui-ink);background:var(--ui-action);border-radius:20px}
+#adminPanel .bar116 {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#adminPanel #adminStatus,#adminPanel .hint116 {font-size:13px;color:var(--ui-muted)}
+#adminPanel .hint116 {display:block;margin-top:13px}
+#account #adminPanel .bar116 button {
+  display:flex;align-items:center;gap:7px;padding:7px 12px;color:var(--ui-accent)!important;
+  background:var(--soft116)!important;box-shadow:none!important
+}
+#adminPanel .bar116 svg {width:16px;height:16px}
+#adminPanel #breakdown116 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#adminPanel .statBlock116 {
+  background:var(--card116);border:var(--edge116);border-radius:16px;
+  padding:clamp(14px,2.6cqi,22px);min-width:0
+}
+#adminPanel .statBlock116 h3 {margin-bottom:9px}
+#adminPanel .statBlock116 .adminGrid {display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+#account #adminPanel .adminMetric {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  min-width:0;margin:0;border:0!important;box-shadow:none!important;
+  background:transparent!important;border-radius:0;padding:9px 0;
+  color:var(--ui-muted)!important;font:400 14px/1.4 var(--sans94,system-ui);text-align:start
+}
+#adminPanel .adminMetric span {display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
+#adminPanel .adminMetric strong {color:var(--ui-text)!important;font:700 16px/1.2 var(--sans94,system-ui);font-variant-numeric:tabular-nums}
+#adminPanel #breakdown116 .adminMetric+.adminMetric {border-top:1px solid var(--line116)!important}
+#adminPanel #breakdown116 .adminMetric:last-child {padding-bottom:0}
+#adminPanel #breakdown116 .adminGrid:has(.adminMetric:nth-child(6)) {max-height:215px;overflow:auto;padding-right:8px}
+#adminPanel #breakdown116 small {margin-top:10px;display:block}
+#adminPanel #adminStats .statBlock116 {background:linear-gradient(105deg,var(--soft116),transparent 50%),var(--ui-panel)}
+#adminPanel #adminStats h3 {display:flex;align-items:center;gap:9px;margin-bottom:15px}
+#adminPanel #adminStats h3::before {content:"";width:8px;height:8px;background:#55be8c;border-radius:50%;box-shadow:0 0 0 4px #55be8c1c}
+#adminPanel #adminStats .adminGrid {grid-template-columns:repeat(4,1fr)}
+#adminPanel #adminStats .adminMetric {
+  align-items:flex-start;flex-direction:column;justify-content:space-between;padding:0 0 0 3cqi
+}
+#adminPanel #adminStats .adminMetric:first-child {padding-left:0}
+#adminPanel #adminStats .adminMetric+.adminMetric {border-left:var(--edge116)!important}
+#adminPanel #adminStats strong {font-size:clamp(25px,4cqi,34px)}
+#adminPanel #adminStats .adminMetric:first-child strong {color:var(--ui-accent)!important}
+#adminPanel .quick116 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+#account #adminPanel :is(.quick116,#adminButtons115) button,
+#account #adminPanel #tools116>button,#account #adminPanel #tools116>details {
+  background:var(--card116)!important;box-shadow:none!important;
+  border:var(--edge116)!important;border-radius:14px!important;color:var(--ui-text)!important
+}
+#account #adminPanel :is(.quick116,#adminButtons115) button,
+#account #adminPanel #tools116>button,#account #adminPanel #tools116 summary {
+  display:flex;align-items:center;gap:13px;padding:16px;text-align:start;min-height:60px;width:100%;
+  font:700 15px/1.35 var(--sans94,system-ui)
+}
+#account #adminPanel :is(.quick116,#adminButtons115) button:hover,
+#account #adminPanel #tools116>button:hover,#account #adminPanel #tools116>details:hover {border-color:var(--ui-accent)!important}
+#adminPanel :is(.quick116,#adminButtons115) small {display:block;margin-top:3px}
+/* Application controls use the existing manual approval and payout workflow. */
+#account #adminPanel #betaAdmin100 {
+  background:var(--card116);border:var(--edge116);border-radius:15px;padding:clamp(13px,2.5cqi,22px);
+  display:grid;gap:12px;margin:0;scroll-margin-top:88px;overflow-wrap:anywhere
+}
+#account #adminPanel #betaAdmin100 [role=status] {font-size:14px;color:var(--ui-muted)}
+#account #adminPanel .betaCount100 {margin:0 0 12px;background:var(--tone116);border:var(--edge116);padding:13px;gap:8px;border-radius:11px}
+#account #adminPanel .betaEntries100 {display:grid;gap:12px}
+#account #adminPanel .betaEntries100 article {margin:0;padding:14px;border-radius:12px;background:var(--tone116);border:var(--edge116)}
+#account #adminPanel .betaEntries100 article p {font-size:15px}
+#account #adminPanel .betaActions100 button {padding:10px}
+#adminPanel #ticketPanel {padding:0;margin:0;border:0}
+#adminPanel .inboxFilter116 {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 12px;font-size:14px;color:var(--ui-muted)
+}
+#adminPanel .inboxFilter116 input {flex:1;padding-inline:13px;background:var(--ui-panel)!important;border-radius:12px}
+#adminPanel .inboxFilter116 span {flex:none;white-space:nowrap}
+#adminPanel #ticketNotice116:not(:empty) {font-size:14px;padding:8px 0;color:var(--ui-muted)}
+#adminPanel #ticketInbox {display:grid;gap:10px;color:var(--ui-muted)}
+#adminPanel #ticketInbox.noMatch116::after {content:"No tickets match this search.";padding:15px 0}
+#adminPanel .ticket116 {background:var(--card116);border:var(--edge116);border-radius:14px;overflow-wrap:anywhere}
+#adminPanel .ticket116 summary {
+  padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:7px 12px;
+  color:var(--ui-text);font:400 15px/1.45 var(--sans94,system-ui)
+}
+#adminPanel .ticket116 summary>span:first-child {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#adminPanel .ticket116 time {margin-inline-start:auto;font-size:13px;color:var(--ui-muted)}
+#adminPanel .ticket116 .preview116 {grid-column:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ui-muted);font-size:14px}
+#adminPanel .ticket116[open] .preview116 {display:none}
+#adminPanel .ticket116 summary::after {grid-column:2;grid-row:1}
+#adminPanel .ticket116.draft116 strong::after {content:"Draft";font:600 12px var(--sans94,system-ui);margin-inline-start:9px;color:var(--ui-accent)}
+#adminPanel .ticket116[open] summary::after,#adminPanel #tools116 details[open] summary::after {transform:rotate(45deg)}
+#adminPanel .ticket116 article {
+  color:var(--ui-text);display:grid;gap:10px;margin:0 16px;padding:13px 0 16px;grid-template-columns:minmax(0,1fr);
+  border-top:var(--edge116)
+}
+#adminPanel .ticket116 .message116 {white-space:pre-wrap;font:400 16px/1.6 var(--sans94,system-ui);max-width:46rem}
+#adminPanel .ticket116 textarea {width:100%;min-height:88px;line-height:1.4;padding:12px;resize:vertical}
+#adminPanel .ticket116 [role=alert]:empty {display:none}
+#adminPanel .ticket116 article button {justify-self:end;color:var(--ui-accent)!important;padding-inline:20px}
+#adminPanel #tools116 {display:grid;gap:10px}
+#adminPanel #tools116 details > :not(summary) {margin:0 16px 14px;font-size:14px}
+#adminPanel #flags116 p {margin:8px 0}
+#adminPanel #tools116 #discord116 .panel {display:grid;gap:10px;padding:0;max-width:680px;background:none!important;border:none!important;box-shadow:none!important}
+#adminPanel #discord116 .panel h3 {display:none}
+#adminPanel #discord116 .panel :is(input,select,textarea) {width:100%;padding:11px;resize:vertical}
+#adminPanel #discord116 #discord-channel {
+  -webkit-appearance:none;appearance:none;padding-inline-end:34px;
+  background-image:linear-gradient(45deg,transparent 49%,currentColor 50%),
+    linear-gradient(135deg,currentColor 49%,transparent 50%);
+  background-position:calc(100% - 20px) center,calc(100% - 14px) center;
+  background-repeat:no-repeat;background-size:6px 6px
+}
+#adminPanel #discord116 .panel div {display:flex;gap:8px;flex-wrap:wrap}
+#adminPanel #discord116 .panel p {font-size:14px;color:var(--ui-muted)}
+#adminPanel .workspace116 #pending116:not([hidden]) {display:inline-flex!important;align-items:center;justify-content:center}
+@container admin116 (max-width:765px) {
+  #adminPanel .quick116 {grid-template-columns:1fr;gap:0;background:var(--card116);border:var(--edge116);border-radius:15px}
+  #account #adminPanel #overview116 .quick116 button {
+    padding:12px 15px;border:none!important;background:transparent!important;
+    border-radius:0!important;min-height:53px
+  }
+  #account #adminPanel #overview116 .quick116 button+button {border-top:1px solid var(--line116)!important}
+  #account #adminPanel #overview116 .quick116 button:hover {color:var(--ui-accent)!important}
+  #adminPanel .quick116 button span {display:flex;justify-content:space-between;gap:9px;align-items:center;flex:1}
+  #adminPanel .quick116 small {margin-top:0}
+}
+@container admin116 (max-width:570px) {
+  #adminPanel #breakdown116 {grid-template-columns:1fr}
+  #adminPanel .quick116 button:not(#goBeta116) small {display:none}
+  #adminPanel .quick116 #goBeta116 span {display:block}
+  #adminPanel .quick116 #goBeta116 small {display:inline-block;margin-inline-start:10px}
+  #adminPanel #adminStats .adminMetric {font-size:13px;padding-inline-start:2cqi;gap:5px}
+  #adminPanel #adminStats strong {font-size:26px}
+  #account #adminPanel .workspace116 .tabs116 button {font-size:14px}
+  #adminPanel .ticket116 article button {width:100%}
+}
+@container admin116 (max-width:389px) {
+  #adminPanel #adminStats .adminMetric {font-size:12px}
+  #adminPanel .quick116 #goBeta116 small {display:block;margin-inline-start:0}
+  #account #adminPanel .workspace116 .tabs116 button {font-size:13px}
+}
+@container admin116 (max-width:341px) {
+  #adminPanel #adminStats .adminGrid {grid-template-columns:1fr 1fr;gap:14px 0}
+  #adminPanel #adminStats .adminMetric {font-size:14px;padding-inline-start:16px}
+  #adminPanel #adminStats .adminMetric:nth-child(odd) {padding-left:0;border-left:0!important}
+  #adminPanel #adminStats strong {font-size:24px}
+}
+@media (max-width:420px) {
+  #account #adminPanel[open] > summary {gap:8px;font-size:21px}
+  #adminPanel[open] .seal116 {width:34px;height:34px}
+}
+@media (max-width:350px) {
+  #adminPanel[open] .seal116 {display:none}
+  #account #adminPanel[open] > summary {font-size:20px}
+}

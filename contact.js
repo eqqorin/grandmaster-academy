@@ -220,64 +220,121 @@ export function setupContact(request) {
     feedback = el("feedbackText");
   let mineRequest = 0,
     adminRequest = 0;
+  const filter=el("searchTickets116"), count=el("ticketCount116"), notice=el("ticketNotice116");
+  const refreshInbox=el("refreshInbox");
+  function filterInbox() {
+    if (!filter) return;
+    const q=filter.value.trim().toLowerCase();
+    const tickets=inbox.querySelectorAll(".ticket116");
+    let shown=0;
+    for(const ticket of tickets) {
+      const match=ticket.dataset.id.includes(q)||ticket.querySelector("summary").textContent.toLowerCase().includes(q)
+        ||ticket.querySelector(".message116").textContent.toLowerCase().includes(q);
+      ticket.hidden=!match;
+      if(match)shown++;
+    }
+    filter.parentElement.hidden=!tickets.length;
+    count.textContent=q ? shown+" of "+tickets.length : tickets.length+" open";
+    inbox.classList.toggle("noMatch116",!!tickets.length&&!shown);
+  }
+  if(filter)filter.oninput=filterInbox;
+  function clearInbox() {
+    adminRequest++;
+    inbox.replaceChildren();
+    if(filter)filter.value="";
+    if(notice)notice.textContent="";
+    refreshInbox.disabled=false;
+    filterInbox();
+    el("ticketPanel").open=false;
+  }
   function renderTickets(items, admin) {
     const root = admin ? inbox : my;
+    // Keep drafts only for tickets still on screen in this admin session.
+    const previous=new Map();
+    if(admin)for(const item of root.querySelectorAll(".ticket116")){
+      previous.set(item.dataset.id,{open:item.open,body:item.querySelector("textarea").value});
+    }
     root.replaceChildren();
     if (!items.length) {
       root.textContent = admin ? "No open tickets." : "No requests yet.";
+      if(admin)filterInbox();
       return;
     }
     for (const t of items) {
-      const row = node("article", "", root);
-      node("strong", labels[t.topic] + " · " + t.id.slice(0, 8), row);
-      node(
-        "small",
-        new Date(t.created).toLocaleDateString() +
-          " · " +
-          (t.resolved ? "Resolved" : "Open"),
-        row,
-      );
-      node("p", t.body, row);
-      if (t.reply) node("p", "Academy reply · " + t.reply, row);
-      if (!admin) continue;
-      if (t.game)
-        node(
-          "small",
-          "Match " + t.game + " · " + (t.reported_white ? "White" : "Black"),
-          row,
-        );
-      const answer = node("textarea", "", row);
-      answer.maxLength = 1000;
-      answer.placeholder = "Optional reply shown to the sender";
-      answer.setAttribute("aria-label", "Reply to " + t.id.slice(0, 8));
-      const resolve = node("button", "Resolve ticket", row, async () => {
-        const ticket = adminRequest;
-        resolve.disabled = true;
+      const topic=labels[t.topic]||"Support", id=t.id.slice(0,8), date=new Date(t.created);
+      if(!admin){
+        const row=node("article","",root);
+        node("strong",topic+" · "+id,row);
+        node("small",date.toLocaleDateString()+" · "+(t.resolved?"Resolved":"Open"),row);
+        node("p",t.body,row);
+        if(t.reply)node("p","Academy reply · "+t.reply,row);
+        continue;
+      }
+      const last=previous.get(t.id);
+      const ticket=node("details","",root);
+      ticket.className="ticket116";
+      ticket.dataset.id=t.id;
+      ticket.open=!!last?.open;
+      const top=node("summary","",ticket);
+      const title=node("span","",top);
+      node("strong",topic,title);
+      const stamp=node("time",date.toLocaleDateString(undefined,{month:"short",day:"numeric"}),title);
+      stamp.title=date.toLocaleString();
+      node("span",t.body.slice(0,160),top).className="preview116";
+      const row=node("article","",ticket);
+      node("small","Ticket "+id+" · "+date.toLocaleString(),row);
+      if(t.game)node("small","Match "+t.game+" · "+(t.reported_white?"White":"Black"),row);
+      node("p",t.body,row).className="message116";
+      if(t.reply)node("p","Academy reply · "+t.reply,row);
+      const answer=node("textarea","",row);
+      answer.maxLength=1000;
+      answer.value=last?.body||"";
+      answer.placeholder="Optional reply shown to the sender";
+      answer.setAttribute("aria-label","Reply to "+id);
+      const error=node("small","",row);
+      error.setAttribute("role","alert");
+      const resolve=node("button","Resolve ticket",row,async()=>{
+        const request=adminRequest;
+        if(refreshInbox.disabled || resolve.disabled)return;
+        resolve.disabled=answer.disabled=refreshInbox.disabled=true;
+        error.textContent="";
         try {
-          await call("resolve", { id: t.id, body: answer.value.trim() });
-          if (ticket === adminRequest) {
-            row.remove();
-            if (!inbox.children.length) load(true);
-          }
+          await call("resolve",{id:t.id,body:answer.value.trim()});
+          if(request!==adminRequest)return;
+          ticket.remove();
+          filterInbox();
+          if(!inbox.children.length)await load(true);
         } catch {
-          if (ticket === adminRequest)
-            node("p", "Could not resolve. Refresh and retry.", row);
+          if(request===adminRequest)error.textContent="Could not resolve. Refresh and retry.";
         } finally {
-          resolve.disabled = false;
+          if(request===adminRequest)resolve.disabled=answer.disabled=refreshInbox.disabled=false;
         }
       });
+      answer.oninput=()=>{
+        resolve.textContent=answer.value.trim()?"Send reply & resolve":"Resolve ticket";
+        ticket.classList.toggle("draft116",!!answer.value.trim());
+      };
+      answer.oninput();
     }
+    if(admin)filterInbox();
   }
   async function load(admin = false) {
     const ticket = admin ? ++adminRequest : ++mineRequest;
     const current = () => ticket === (admin ? adminRequest : mineRequest);
     const root = admin ? inbox : my;
-    root.textContent = "Loading…";
+    const status = admin && notice ? notice : root;
+    if(admin)refreshInbox.disabled=true;
+    status.textContent="Loading…";
     try {
       const data = await call(admin ? "inbox" : "my_tickets");
-      if (current()) renderTickets(data.items, admin);
+      if (current()) {
+        status.textContent="";
+        renderTickets(data.items,admin);
+      }
     } catch {
-      if (current()) root.textContent = "Requests unavailable. Please refresh.";
+      if (current()) status.textContent="Requests unavailable. Please refresh.";
+    } finally {
+      if(admin&&current())refreshInbox.disabled=false;
     }
   }
   el("feedbackForm").onsubmit = async (e) => {
@@ -322,18 +379,15 @@ export function setupContact(request) {
     if (detail !== "online") reset();
     if (detail === "support") load();
     if (detail !== "account") {
-      adminRequest++;
-      inbox.replaceChildren();
-      el("ticketPanel").open = false;
+      clearInbox();
     }
   });
   window.addEventListener("identityChanged", () => {
     reset();
     owner++;
-    adminRequest++;
+    clearInbox();
     mineRequest++;
     pending = null;
-    inbox.replaceChildren();
     my.replaceChildren();
     feedback.value = "";
     el("feedbackStatus").textContent = "";
