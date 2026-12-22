@@ -2,11 +2,15 @@ import {cloud} from './sync140.js';
 import {books} from './books.js?v=65';
 import {drills} from './training.js?v=123';
 import {chapter,parsePGN} from './studio-tree140.js';
-import {classicBook,collections,repertoire} from './notebooks140.js';
+import {classicBook,collections,repertoire,personalOnly} from './notebooks140.js';
 
 const el=id=>document.getElementById(id);
 const hub=el('hub140'),edit=el('edit140'),classic=el('classic140');
 const profile=window.academyLocalProfile||'guest',member=profile!=='guest';
+const personalCards=()=>{
+  const memory=storage('gm84:'+profile+':memory85');
+  return personalOnly(drills(100),Array.isArray(memory)?memory:[]);
+};
 const prefix='gm140:'+profile+':draft:';
 const add=(parent,tag,text='',cls='')=>{
   const n=document.createElement(tag);n.textContent=text;
@@ -34,6 +38,7 @@ function dismiss(){
   clearInterval(check);closing?.();closing=null;coach=null;
   if(modal.open)modal.close();modal.replaceChildren();
 }
+modal.onclose=()=>{if(!modal.open)dismiss()};
 modal.oncancel=e=>{e.preventDefault();dismiss()};
 function locked(){return !!window.inMatch || !!document.hidden}
 async function ask(ctx){
@@ -168,16 +173,16 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
     if(member&&!s.conflict)s.timer=setTimeout(s.flush,1400);
   };
   function watch(){
-    if(!s.id||session!==s||s.stop)return;
+    if(!s.id||session!==s||s.stop||(!s.record.members?.length&&s.record.role==='owner'&&s.record.status==='private'))return;
     s.stop=cloud.watch(s.id,()=>s.busy||s.conflict?0:s.revision,newer=>{
       if(session!==s)return;
-      if(s.dirty||s.editor?.position()?.practicing||document.activeElement?.closest('#edit140')?.matches?.(':focus-within')||modal.open)
+      if(s.dirty||s.editor?.position()?.practicing||edit.contains(document.activeElement)||modal.open)
         return showChange(s,'This study changed. Open the latest version when ready.');
       open(newer);
     },e=>{
       if(session!==s)return;
       if(e.code==='auth'||e.code==='access'||e.code==='active'){
-        s.stop();dismiss();s.editor?.destroy();host.replaceChildren();s.conflict=true;panel.replaceChildren();
+        s.stop();dismiss();s.editor?.destroy();host.replaceChildren();s.conflict=true;panel.replaceChildren();title.value='';folder.value='';title.disabled=folder.disabled=save.disabled=true;
       }
       s.note.textContent=report(e);
     });
@@ -213,7 +218,7 @@ async function open(record,{fresh=false,draft='',practice=false}={}){
       const result=await cloud.share(s.id,s.revision,name,role);
       if(session!==s)return;
       s.record=result;s.revision=result.revision;
-      s.note.textContent=message();sharing();
+      s.note.textContent=message();sharing();watch();
     }catch(e){
       if(e.code==='conflict')showChange(s,report(e));
       else s.note.textContent=report(e);
@@ -273,7 +278,7 @@ function tile(parent,title,detail,action,label='Open'){
   return buttons;
 }
 function personal(parent){
-  const list=collections(drills(100));
+  const list=collections(personalCards());
   add(parent,'p',list.length?'Your recent reviews, organized by mistake. Practice the critical positions or make an editable copy.':'Review a completed game and choose your side. Missed moves will appear here automatically.');
   const grid=add(parent,'div','','grid140');
   for(const doc of list){
@@ -331,7 +336,7 @@ function library(){
     drafts(body);
     const hero=add(body,'div','','hero140');
     const text=add(hero,'div');
-    const cards=drills(100);
+    const cards=personalCards();
     add(text,'strong',cards.length?'Revisit your decisions':'Build a move tree');
     add(text,'p',cards.length?'Practice positions from your game reviews.':'Explore several replies to the same move. Turn your notes into questions and practice both sides.');
     button(hero,cards.length?'From my games':'Start with an opening',()=>listed(cards.length?'practice':'openings'));
@@ -406,7 +411,7 @@ function coachHome(){
   const box=el('ask140');box.replaceChildren();
   const hero=add(box,'div','','hero140');
   const t=add(hero,'div');add(t,'strong','Ask about a move');
-  add(t,'p',drills(1).length?'Compare your last missed move with Stockfish’s line, or try another reply.':'Try a practice position. After your first review, ask about your own moves.');
+  add(t,'p',personalCards().length?'Compare your last missed move with Stockfish’s line, or try another reply.':'Try a practice position. After your first review, ask about your own moves.');
   const group=row(hero);button(group,'Ask coach',()=>ask(),'primary');
   button(group,'From my games',()=>listed('practice'));
 }

@@ -1,8 +1,19 @@
+import {books} from './books.js?v=65';
 import { Chess } from './assets/chess.mjs';
 import { chapter, append, legal } from './studio-tree140.js';
 
 // Views of synced review cards, never additional copies of a player's games.
 // Preserve the engine's line apart from the played move so a quiz has one answer.
+let sample;
+export function personalOnly(cards,reviews){
+  if(!cards.length)return cards;
+  if(!sample){
+    const g=new Chess();
+    sample=books[0].line.split(' ').map(m=>g.move(m).lan).join(' ');
+  }
+  const exclude=new Set(reviews.filter(r=>r?.moves===sample).map(r=>r.source));
+  return cards.filter(c=>!exclude.has(c.source));
+}
 function score(value,side){
   const s=String(value||'').replace('−','-');
   if(!/^[+-]?(?:M\d+|\d+(?:\.\d+)?)$/.test(s))return NaN;
@@ -26,6 +37,7 @@ function moment(row){
     node=append(node,next.san);
   }
   const a=score(row.beforeText,side),b=score(row.afterText,side);
+  if(row.reply&&/[+#x]/.test(row.reply))after.note+=' In the game, '+row.san+' was met by '+row.reply+'.';
   return {c,mate,opening:turn<=12&&pieces.length>=20,end:pieces.length<=10,
     swing:a>=1.5&&b<0.6, threat:row.reply&&/[+#x]/.test(row.reply),row};
 }

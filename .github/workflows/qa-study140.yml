@@ -15,4 +15,4 @@ jobs:
       - run: |
           npm install --prefix "$RUNNER_TEMP/browser" playwright@1.55.1
           export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
-          node tests/workspace140.cjs
+          QA_IMAGES=1 node tests/workspace140.cjs

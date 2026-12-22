@@ -201,7 +201,7 @@
     const mark = mode==="reply"?"":best ? (branch > 0 ? "" : "✓") : symbols[r.label] || "";
     const surface = E("reviewBoard");
     // Retain the actual displayed position and the decision that produced it.
-    E("review140").dataset.position=JSON.stringify({
+    if(!temporary && E("review140")) E("review140").dataset.position=JSON.stringify({
       fen:r.fen, played:r.san, current:g.fen(), side:r.side,
       title:r.number+" "+r.san, best:r.bestU || ""
     });

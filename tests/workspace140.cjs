@@ -12,7 +12,7 @@ async function check(browser,w){
     sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600,user}));
     localStorage.setItem('gm84:'+user.id+':intro','false');
   },user);
-  const db=new Map();
+  let active=false;const db=new Map();
   await page.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname;
     if(url.host==='academy.test'){
@@ -26,7 +26,7 @@ async function check(browser,w){
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
     if(p.endsWith('academy_study140')&&req.method()==='POST'){
       const {action,args}=req.postDataJSON();
-      json={active:false,admin:false};
+      json={active,admin:false};
       if(action==='save'){
         const id=args.id||String(db.size+1);
         json={id,revision:args.revision+1,doc:args.doc,title:args.doc.title,role:'owner',owner:'Tester',members:[],status:'private'};
@@ -41,7 +41,13 @@ async function check(browser,w){
   const click=(p,name)=>btn(p,name).click();
   const fit=async name=>{
     const r=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
-    console.log(name,r);assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
+    console.log(name,r);
+    if(process.env.QA_IMAGES && (w===390||w===1440) && ['Study','Editor','Coach'].includes(name)){
+      const buf=await page.screenshot({type:'jpeg',quality:52});
+      const chunks=buf.toString('base64').match(/.{1,5000}/g);
+      for(const chunk of chunks)console.log('SCREEN'+w+name+' '+chunk)
+    }
+    assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
   };
   try{
     await page.goto('https://academy.test/?go=study');
@@ -68,7 +74,28 @@ async function check(browser,w){
     await click(edit,'‹ Study');
     await click(hub,'Master games');await click(hub,'Predict moves');
     assert.equal(await edit.locator('[data-st-square]').count(),64);
+    await click(edit,'End practice');
+    await click(edit,'‹ Study');
+    await click(hub,'Repertoire');await click(hub.locator('.grid140'),'Explore');
+    await edit.locator('.st-tree button').first().waitFor();
+    await click(edit,'‹ Study');await click(hub,'Classic library');
+    await page.locator('#studyShelf button').first().waitFor();
+    await page.evaluate(()=>window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w'));
+    await page.locator('#trainSummary').waitFor({timeout:60000});
+    await page.locator('#explain140').click();await modal.locator('.coach140').waitFor();
+    await click(modal,'Close');
+    await page.locator('#pin140').click();
+    await edit.getByText(/Synced/).first().waitFor();
+    assert.equal(db.get('2').doc.folder,'Saved positions');
+    await click(edit,'‹ Study');await click(hub,'From my games');
+    await click(hub,'Practice');
+    await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
+    active=true;
+    await click(page.locator('#ask140'),'Ask coach');
+    await modal.getByText(/Finish your online games/).waitFor();
+    await click(modal,'Close');active=false;
+    
     await click(page.locator('#ask140'),'Ask coach');
     await modal.locator('.coach140').waitFor();
     await page.evaluate(()=>window.dispatchEvent(new Event('liveStart')));
