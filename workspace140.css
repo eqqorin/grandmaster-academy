@@ -5,10 +5,8 @@
 @import url("./masters141.css");
 @import url("./social141.css");
 body main #study:has(#edit140:not([hidden])){max-width:1160px}
-body .mobileStudy140{display:none!important}
+body #dashboard62 .links78{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:720px){
-  body #dashboard62 .links78 .mobileStudy140{display:flex!important}
-  body #dashboard62 .links78{grid-template-columns:repeat(5,minmax(0,1fr))!important}
   body #dashboard62 .links78 button{padding-inline:0!important;font-size:clamp(10px,3.15vw,13px)!important}
 }
 @media(min-width:721px) and (max-width:1320px){
