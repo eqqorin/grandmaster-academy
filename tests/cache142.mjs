@@ -43,19 +43,21 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
   assert.deepEqual(removed,oldNames.map(n=>prefix+n));
-  for(const path of ['sound','navigation','live-input','live-stream'])assert.ok(installed.includes(path+'.js?v=196'));
+  for(const path of ['sound','live-input','live-stream'])assert.ok(installed.includes(path+'.js?v=196'));
+  assert.ok(installed.includes('navigation.js?v=206'));
+  assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
   assert.ok(installed.includes('online.js?v=125'));
   assert.ok(installed.includes('speed196.js'));
-  assert.ok(installed.includes('workspace140.css?v=194'));
+  assert.ok(installed.includes('workspace140.css?v=212'));
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
-  assert.ok(files.includes('navigation.js?v=196')&&read('index.html').includes('navigation.js?v=196'));
+  assert.ok(files.includes('navigation.js?v=206')&&read('index.html').includes('navigation.js?v=206'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=195')&&files.includes('review145.js'));
   assert.ok(installed.includes('board-access144.js?v=180')&&installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html');
-  assert.ok(files.includes('dashboard.js?v=184')&&html.includes('dashboard.js?v=184'));
+  assert.ok(files.includes('dashboard.js?v=213')&&html.includes('dashboard.js?v=213'));
   assert.ok(files.includes('lounge96.js?v=169')&&read('dashboard.js').includes('lounge96.js?v=169'));
   assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));
   assert.ok(read('features123.css').includes(read('unread124.css')));
@@ -63,8 +65,8 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));
   assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('practice-bot139.js').includes('./practice-history177.js'));
-  assert.ok(files.includes('arena.js?v=196')&&html.includes('arena.js?v=196'));
-  for(const name of ['workspace140.js?v=195','workspace140.css?v=194']){
+  assert.ok(files.includes('arena.js?v=206')&&html.includes('arena.js?v=206'));
+  for(const name of ['workspace140.js?v=195','workspace140.css?v=212']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
   for(const path of ['workspace140.js','workspace140.css','arena.js','insights85.js','review-sample195.js','coach140.js','opening-coach182.js','coach-focus153.js','weekly142.js','archive142.js','tablebase-drill161.js','curriculum142.js','positions143.js','my-positions143.js','analysis144.js','decision194.js','multi-engine144.js','review145.js']){
@@ -126,7 +128,7 @@ test('hashed expansion packs remain cached across releases, with bounded allowli
 
 test('each training entry and static dependency resolves to the same version as the offline cache',()=>{
   const {files}=make(),versions=new Map();
-  const tracked=new Set(["online.js","coach99.js","dashboard.js","dna97.js","insights85.js","journey123.js","learn141.js","mentor80.js","personal84.js","puzzle-log99.js","rush.js","coach124.js","profiles124.js","training117.js","experience85.js","workspace140.js","academy.js","arena.js","previous97.js","weekly115.js","players.js","club117.js","growth115.js","puzzle-flow97.js"]);
+  const tracked=new Set(["online.js","coach99.js","dashboard.js","dna97.js","insights85.js","journey123.js","learn141.js","mentor80.js","personal84.js","puzzle-log99.js","rush.js","coach124.js","profiles124.js","training117.js","experience85.js","workspace140.js","academy.js","arena.js","previous97.js","weekly142.js","players.js","club117.js","growth115.js","puzzle-flow97.js"]);
   for(const url of files){
     const bare=url.split('?')[0];
     if(!tracked.has(bare))continue;

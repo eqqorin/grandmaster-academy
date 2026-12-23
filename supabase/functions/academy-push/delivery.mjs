@@ -16,8 +16,6 @@ const copy={
   overtaken:["Weekly Cup update","Someone moved ahead of you. Check the standings."],
   report:["Your weekly report is ready","Review last week’s games and see what to practice."],
   registration:["New player registered","Open the admin dashboard to see registrations."],
-  application:["New beta application","Open the beta dashboard to review it."],
-  test:["Playtest completed","Open the beta dashboard to review feedback."],
   ticket:["New ticket or report","Open the admin inbox to review it."]
 };
 

@@ -17,4 +17,4 @@ if(window.academyLocalProfile!=="guest"&&await member().catch(()=>false)){
   document.body.classList.add("member94");
   document.body.hidden=false;
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
-}else location.replace(new URLSearchParams(location.search).get("playtest")==="1" ? "../?account=1" : page);
+}else location.replace(page);

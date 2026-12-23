@@ -103,12 +103,6 @@
     setup(E("reviewSetup").hidden);
     if (!E("reviewSetup").hidden) input.focus();
   };
-  // A match ID comes from a participant's game or history, never from PGN headers.
-  function reviewOpened(id) {
-    if (typeof id !== "string" || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id) ||
-        window.inMatch || E("gameReview").classList.contains("hidden") || E("reviewWorkspace").hidden) return;
-    window.dispatchEvent(new CustomEvent("playtestReview104", {detail:{id}}));
-  }
   // Analyze only after an explicit review request, never during live play.
   window.academyReview = (pgn, side, id, onlineId=id) => {
     if (window.inMatch) return;
@@ -121,7 +115,6 @@
     page("gameReview");
     if (reuse) {
       E("trainingSide").dispatchEvent(new Event("change"));
-      reviewOpened(id);
       if(complete)report204(onlineId);
     } else startReview(id,false,onlineId);
     E("gameReview").scrollIntoView({ block: "start" });
@@ -718,11 +711,9 @@
       if(hit){
         rows=hit.rows;E("reviewWorkspace").hidden=false;setup(false);rows.forEach(addMove);
         refreshCounts();select(preferred(),false);
-        reviewOpened(id);
         finish(true,onlineId);return;
       }
       replay(moves);
-      reviewOpened(id);
       const catalog=openingLine(moves,Chess);
       status("Loading "+title+(full?" · About 99 MB on first use":" · About 1.9 MB on first use"));
       let w, size=1, retried=false;

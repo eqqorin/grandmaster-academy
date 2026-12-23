@@ -54,7 +54,7 @@ function privacy() {
     check.disabled = browserOptOut();
     note.textContent = check.disabled
       ? "Your browser has turned off usage analytics."
-      : "For up to 90 days we keep daily feature counts and a first-visit summary with the furthest step, activity category and last active time. Reports group players by beta enrollment. Error counts and performance timings are grouped by minute for seven days. Analytics excludes moves, message content and error text.";
+      : "For up to 90 days we keep daily feature counts and a first-visit summary with the furthest step, activity category and last active time. Reports group players by past paid testing participation. Error counts and performance timings are grouped by minute for seven days. Analytics excludes moves, message content and error text.";
   }
   sync();
   window.addEventListener("storage",sync);
@@ -137,8 +137,8 @@ function row(parent,label,n,total) {
 }
 const groups125 = {
   all:["All players","Everyone with recorded activity, excluding admins and guests."],
-  organic:["Organic","Players with no paid beta application on file."],
-  beta:["Paid beta","Accepted testers, including those still awaiting payout."],
+  organic:["Organic","Players with no paid testing application on file."],
+  beta:["Paid testers","Accepted testers, including those still awaiting payout."],
   applicants:["Applicants","Pending, declined or unselected applicants."]
 };
 function render(panel,data,group,days) {
@@ -217,7 +217,7 @@ function render(panel,data,group,days) {
   const notes=add(panel,"details","usageDefinitions115");
   add(notes,"summary","","How these numbers work");
   add(notes,"p","","The date range selects profile creation dates for retention and first sessions, and activity dates for feature use. Today is still in progress. A return requires a recorded visit on an earlier UTC day within the 90-day history.");
-  add(notes,"p","","Organic means no beta application on file. Paid beta includes all accepted testers, whether paid yet or not. Other applicants are separate. Current enrollment applies to the entire period.");
+  add(notes,"p","","Organic means no paid testing application on file. Paid testers include all accepted testers, whether paid yet or not. Other applicants are separate. Current status applies to the entire period.");
   add(notes,"p","","First sessions start with activity recorded within 30 minutes of profile creation on signup day. Each ended session counts once at its furthest step. Finishing includes solving a puzzle, completing an exercise or finishing a game. Players may return later.");
   add(notes,"p","","Board interactions, lessons and games count as starts. Other features count screen visits or chat send attempts. Guests and admins are excluded. Privacy settings, offline use and older apps can leave gaps.");
 }

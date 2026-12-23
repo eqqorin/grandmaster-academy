@@ -37,7 +37,8 @@ module.exports=async (p,fit,role)=>{
   await p.locator('#serverBody130').getByText('DB connections').waitFor();
   await p.locator('#serverRefresh130').click();
   await p.locator('#serverBody130').getByText('DB connections').waitFor();
-  for(const name of ['overview','beta','inbox','tools']){
+  assert.equal(await p.locator('#betaTab116,#beta116,#goBeta116,#betaAdmin100,[data-open115=beta],.betaNotice').count(),0);
+  for(const name of ['overview','inbox','tools']){
     const tab=p.locator('#'+name+'Tab116');
     await tab.click();
     assert.equal(await tab.getAttribute('aria-selected'),'true');

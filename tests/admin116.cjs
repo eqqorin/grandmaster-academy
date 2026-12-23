@@ -81,10 +81,8 @@ module.exports=function admin116(){
     assert.match(await stats.innerText(),/online/i);
     assert.match(await stats.innerText(),/live games/i);
     assert.deepEqual(await stats.locator(".adminMetric strong").allTextContents(),["37","34","4","0"]);
-    await panel.locator("#pending116").filter({hasText:"1"}).waitFor();
-    assert.match(await panel.locator("#betaHint116").innerText(),/9\/10/);
+    assert.equal(await panel.locator("#pending116,#betaHint116,#betaAdmin100").count(),0);
     assert.equal(await panel.locator("#breakdown116 .flag80").count(),3);
-    assert.ok(await panel.locator("#betaAdmin100").isHidden());
     await fits("Overview");
     const monitor=panel.locator("#server130");
     const summary=monitor.locator("summary");
@@ -139,11 +137,7 @@ module.exports=function admin116(){
 
     await tab("overview").focus();
     await page.keyboard.press("ArrowRight");
-    await selected("beta");
-    assert.ok(await tab("beta").evaluate(n=>n===document.activeElement));
-    await panel.locator("#betaAdmin100 [data-op=accept]").waitFor();
-    await fits("Beta");
-    await page.keyboard.press("ArrowRight");
+    assert.ok(await tab("inbox").evaluate(n=>n===document.activeElement));
     await selected("inbox");
     const tickets=panel.locator("#inbox116 #ticketInbox details.ticket116");
     const bug=tickets.filter({hasText:/Bug report/i});
@@ -204,9 +198,7 @@ module.exports=function admin116(){
     assert.equal(await message.inputValue(),"Private test draft");
     await tab("overview").click();
     await selected("overview");
-    await panel.locator("#goBeta116").click();
-    await selected("beta");
-    await panel.locator("#betaAdmin100 [data-op=accept]").waitFor();
+    assert.equal(await panel.locator("#goBeta116,#beta116,[data-open115=beta]").count(),0);
     console.log("Admin navigation, overview, support drafts and tools passed",page.viewportSize().width);
   }
   return {check,contact,fair};

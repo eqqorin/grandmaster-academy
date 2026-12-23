@@ -27,11 +27,11 @@ function admin(kind){
     if(panel.hidden || !active() || el("account").classList.contains("hidden"))return;
     stopWaiting();
     panel.open=true;
-    const tab=kind==="ticket"?"inbox":kind==="registration"?"overview":"beta";
+    const tab=kind==="ticket"?"inbox":"overview";
     el(tab+"Tab116").click();
     panel.scrollIntoView({block:"start"});
-    if(kind==="test"||kind==="registration"){
-      document.querySelector(kind==="test"?'[data-open115="beta"]':'[data-open115="analytics"]').click();
+    if(kind==="registration"){
+      document.querySelector('[data-open115="analytics"]').click();
     }
   };
   waitFor(panel,check);
@@ -111,7 +111,7 @@ function route({kind,ref,title,body}){
       }
       return;
     case "youtube": return window.page("lab"); // Previously delivered puzzle alerts.
-    case "registration": case "application": case "test": case "ticket": return admin(kind);
+    case "registration": case "ticket": return admin(kind);
     case "announcement": return announcement(title,body);
   }
 }

@@ -1,0 +1,116 @@
+// Synthetic sessions only. Intercept every request, including provider redirects.
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path");
+const root="https://academy.test/";
+const user={id:"00000000-0000-4100-8100-000000000217",email:"test@example.invalid",email_confirmed_at:new Date().toISOString()};
+const session={user,access_token:"fixture",refresh_token:"fixture-refresh",expires_at:Math.floor(Date.now()/1000)+3600};
+async function check(browser,width,provider,rating){
+  const context=await browser.newContext({viewport:{width,height:844},hasTouch:width<600,serviceWorkers:"block"});
+  const errors=[],writes=[];
+  let handle=null,challenge,exchange=0;
+  context.on("page",p=>p.on("pageerror",e=>errors.push(e.message)));
+  context.setDefaultTimeout(12000);
+  await context.routeWebSocket(/.*/,ws=>ws.close());
+  await context.route("**/*",async route=>{
+    const req=route.request(),url=new URL(req.url()),key=url.pathname.split("/").pop();
+    if(url.origin+"/"===root){
+      const file=path.resolve("."+(url.pathname==="/"?"/index.html":url.pathname));
+      if(file.startsWith(process.cwd()+"/")&&fs.existsSync(file)&&fs.statSync(file).isFile())
+        return route.fulfill({path:file});
+      return route.fulfill({status:404});
+    }
+    const send=json=>route.fulfill({json,headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"POST, GET, OPTIONS, PATCH"}});
+    if(req.method()==="OPTIONS")return send({});
+    if(key==="settings")return send({external:{google:true,apple:true}});
+    if(key==="signup"){
+      const data=req.postDataJSON();
+      assert.equal(data.code_challenge_method,"s256");
+      assert.equal(data.email,user.email);
+      challenge=data.code_challenge;
+      return send({user,session:null});
+    }
+    if(key==="authorize"){
+      assert.equal(url.searchParams.get("provider"),provider);
+      challenge=url.searchParams.get("code_challenge");
+      return route.fulfill({contentType:"text/html",body:'<a href="'+root+'?code=fixture">Return</a>'});
+    }
+    if(key==="token"){
+      assert.equal(url.searchParams.get("grant_type"),"pkce");
+      assert.equal(req.postDataJSON().auth_code,"fixture");
+      assert.ok(req.postDataJSON().code_verifier&&challenge);
+      exchange++;
+      return send(session);
+    }
+    if(["user","academy_membership","academy_first_profile"].includes(key))
+      assert.equal(req.headers().authorization,"Bearer fixture");
+    if(key==="user")return send(user);
+    if(key==="academy_membership")return send({verified:true,handle});
+    if(key==="academy_first_profile"){
+      const args=req.postDataJSON();
+      writes.push(args);
+      if(args.player_name==="Taken")return send(false);
+      if(provider==="google"&&writes.length===2)return route.abort("failed");
+      handle=args.player_name;
+      if(provider==="apple")return route.abort("failed"); // committed, response lost
+      return send(true);
+    }
+    if(key==="academy_admin_summary")return send(null);
+    return send([]);
+  });
+  let p=await context.newPage();
+  try{
+    await p.goto(root+"?join=1");
+    await p.fill("#years131","18");
+    await p.click("#ageGate131 button");
+    if(provider==="email"){
+      await p.fill("#email",user.email);
+      await p.fill("#playerPassword","test-only-example-217");
+      await p.click("#registerPlayer");
+      await p.locator("#cloudInfo").filter({hasText:"confirmation email"}).waitFor();
+      p=await context.newPage();
+      await p.goto(root+"?code=fixture");
+    }else{
+      await p.click("#"+provider);
+      await p.getByText("Return",{exact:true}).click();
+    }
+    await p.waitForSelector("#welcome81[open]");
+    assert.equal(exchange,1);
+    assert.ok(!p.url().includes("code="));
+    assert.equal(writes.length,0);
+    assert.ok(await p.locator("#welcome81").evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+    await p.fill("#name81","Taken");
+    await p.check('[name=skill][value="'+rating+'"]');
+    await p.click("#profile81 [type=submit]");
+    assert.equal(writes.length,0);
+    await p.check("[name=age13]");
+    await p.click("#profile81 [type=submit]");
+    await p.locator("#setupStatus81").filter({hasText:"unavailable"}).waitFor();
+    await p.fill("#name81","NewKnight");
+    await p.click("#profile81 [type=submit]");
+    if(provider==="google"){
+      await p.locator("#setupStatus81").filter({hasText:"connection"}).waitFor();
+      assert.equal(await p.inputValue("#name81"),"NewKnight");
+      await p.click("#profile81 [type=submit]");
+    }
+    const home="body.member94:not(.locked81) #home:not(.hidden)";
+    await p.waitForSelector(home);
+    assert.equal(p.url(),root);
+    assert.deepEqual(writes[1],{player_name:"NewKnight",starting_rating:rating,age_13_plus:true});
+    await p.reload();
+    await p.waitForSelector(home);
+    assert.equal(writes.length,provider==="google"?3:2);
+    assert.equal(exchange,1);
+    assert.deepEqual(errors,[]);
+    console.log("PASS",provider,width,rating);
+  }catch(e){
+    console.error(p.url(),errors,writes,(await p.locator("body").innerText()).slice(0,280));
+    throw e;
+  }finally{await context.close()}
+}
+module.exports=async function onboarding(browser){
+  for(const width of [390,1440]){
+    await check(browser,width,"email",width===390?400:800);
+    await check(browser,width,"google",1200);
+    await check(browser,width,"apple",1600);
+  }
+};

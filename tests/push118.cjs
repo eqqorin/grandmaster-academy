@@ -108,7 +108,7 @@ module.exports=async function push118(browser,baseURL,width){
     assert.equal(await dialog.locator("input:checked").count(),0);
     assert.equal(await dialog.locator("#push118-ticket").count(),0);
     assert.equal(await dialog.locator("#push118-youtube").count(),0);
-    assert.equal(await dialog.locator(".choices118 input").count(),13);
+    assert.equal(await dialog.locator(".choices118 input").count(),10);
     await enable.click();
     assert.equal((await state()).prompts,0);
     await page.check("#push118-dm");
@@ -185,7 +185,9 @@ module.exports=async function push118(browser,baseURL,width){
     await close();
     await page.click("#pushAccount118");
     await page.check("#push118-ticket");
-    assert.equal(await dialog.locator(".choices118 input").count(),17);
+    assert.equal(await dialog.locator(".choices118 input").count(),12);
+    assert.equal(await dialog.locator("#push118-registration").count(),1);
+    assert.equal(await dialog.locator("#push118-test,#push118-application,#push118-chest,#push118-streak,#push118-overtaken").count(),0);
     await enable.click();
     await button("Save changes").waitFor();
     assert.equal((await state()).messages.at(-1).admin,true);

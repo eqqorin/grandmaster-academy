@@ -36,7 +36,7 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 }
 #adminPanel[open] .seal116 {width:42px;height:42px}
 #adminPanel[open] .seal116 svg {width:25px;height:25px}
-#adminPanel > summary i,#adminPanel .quick116 button::after,#adminButtons115 button::after,
+#adminPanel > summary i,#adminPanel .quick116 button::after,
 #adminPanel #tools116 > button::after,#adminPanel #tools116 summary::after,#adminPanel .ticket116 summary::after {
   content:"";display:block;flex:none;margin-inline-start:auto;margin-inline-end:5px;
   width:8px;height:8px;border:solid var(--ui-muted);border-width:0 1.7px 1.7px 0;transform:rotate(-45deg)
@@ -56,7 +56,7 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 #adminPanel .workspace116 button {min-height:44px;max-width:100%;font:600 14px/1.3 var(--sans94,system-ui);border-radius:10px;white-space:normal}
 #adminPanel .workspace116 button:disabled {opacity:.55;cursor:default}
 #adminPanel .tabs116 {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:var(--edge116);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--edge116);
   margin-bottom:14px
 }
 #account #adminPanel .tabs116 button {
@@ -67,7 +67,6 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 }
 #account #adminPanel .tabs116 button[aria-selected=true] {border-bottom-color:var(--ui-accent)!important;color:var(--ui-accent)!important}
 #account #adminPanel .tabs116 button:hover {background:var(--soft116)!important}
-#pending116 {padding:1px 6px;min-width:19px!important;font-size:12px;color:var(--ui-ink);background:var(--ui-action);border-radius:20px}
 #adminPanel .bar116 {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
 #adminPanel #adminStatus,#adminPanel .hint116 {font-size:13px;color:var(--ui-muted)}
 #adminPanel .hint116 {display:block;margin-top:13px}
@@ -106,31 +105,20 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 #adminPanel #adminStats .adminMetric+.adminMetric {border-left:var(--edge116)!important}
 #adminPanel #adminStats strong {font-size:clamp(25px,4cqi,34px)}
 #adminPanel #adminStats .adminMetric:first-child strong {color:var(--ui-accent)!important}
-#adminPanel .quick116 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
-#account #adminPanel :is(.quick116,#adminButtons115) button,
+#adminPanel .quick116 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#account #adminPanel .quick116 button,
 #account #adminPanel #tools116>button,#account #adminPanel #tools116>details {
   background:var(--card116)!important;box-shadow:none!important;
   border:var(--edge116)!important;border-radius:14px!important;color:var(--ui-text)!important
 }
-#account #adminPanel :is(.quick116,#adminButtons115) button,
+#account #adminPanel .quick116 button,
 #account #adminPanel #tools116>button,#account #adminPanel #tools116 summary {
   display:flex;align-items:center;gap:13px;padding:16px;text-align:start;min-height:60px;width:100%;
   font:700 15px/1.35 var(--sans94,system-ui)
 }
-#account #adminPanel :is(.quick116,#adminButtons115) button:hover,
+#account #adminPanel .quick116 button:hover,
 #account #adminPanel #tools116>button:hover,#account #adminPanel #tools116>details:hover {border-color:var(--ui-accent)!important}
-#adminPanel :is(.quick116,#adminButtons115) small {display:block;margin-top:3px}
-/* Application controls use the existing manual approval and payout workflow. */
-#account #adminPanel #betaAdmin100 {
-  background:var(--card116);border:var(--edge116);border-radius:15px;padding:clamp(13px,2.5cqi,22px);
-  display:grid;gap:12px;margin:0;scroll-margin-top:88px;overflow-wrap:anywhere
-}
-#account #adminPanel #betaAdmin100 [role=status] {font-size:14px;color:var(--ui-muted)}
-#account #adminPanel .betaCount100 {margin:0 0 12px;background:var(--tone116);border:var(--edge116);padding:13px;gap:8px;border-radius:11px}
-#account #adminPanel .betaEntries100 {display:grid;gap:12px}
-#account #adminPanel .betaEntries100 article {margin:0;padding:14px;border-radius:12px;background:var(--tone116);border:var(--edge116)}
-#account #adminPanel .betaEntries100 article p {font-size:15px}
-#account #adminPanel .betaActions100 button {padding:10px}
+#adminPanel .quick116 small {display:block;margin-top:3px}
 #adminPanel #ticketPanel {padding:0;margin:0;border:0}
 #adminPanel .inboxFilter116 {
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -176,7 +164,6 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 }
 #adminPanel #discord116 .panel div {display:flex;gap:8px;flex-wrap:wrap}
 #adminPanel #discord116 .panel p {font-size:14px;color:var(--ui-muted)}
-#adminPanel .workspace116 #pending116:not([hidden]) {display:inline-flex!important;align-items:center;justify-content:center}
 @container admin116 (max-width:765px) {
   #adminPanel .quick116 {grid-template-columns:1fr;gap:0;background:var(--card116);border:var(--edge116);border-radius:15px}
   #account #adminPanel #overview116 .quick116 button {
@@ -190,9 +177,7 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 }
 @container admin116 (max-width:570px) {
   #adminPanel #breakdown116 {grid-template-columns:1fr}
-  #adminPanel .quick116 button:not(#goBeta116) small {display:none}
-  #adminPanel .quick116 #goBeta116 span {display:block}
-  #adminPanel .quick116 #goBeta116 small {display:inline-block;margin-inline-start:10px}
+  #adminPanel .quick116 button small {display:none}
   #adminPanel #adminStats .adminMetric {font-size:13px;padding-inline-start:2cqi;gap:5px}
   #adminPanel #adminStats strong {font-size:26px}
   #account #adminPanel .workspace116 .tabs116 button {font-size:14px}
@@ -200,7 +185,6 @@ body main #account #sync:has(#adminPanel[open]:not([hidden])) > :not(#adminPanel
 }
 @container admin116 (max-width:389px) {
   #adminPanel #adminStats .adminMetric {font-size:12px}
-  #adminPanel .quick116 #goBeta116 small {display:block;margin-inline-start:0}
   #account #adminPanel .workspace116 .tabs116 button {font-size:13px}
 }
 @container admin116 (max-width:341px) {

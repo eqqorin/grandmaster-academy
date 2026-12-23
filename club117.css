@@ -18,14 +18,6 @@
   color:var(--ui-accent)!important;background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;
   font:700 14px/1.35 var(--sans94,system-ui);white-space:normal
 }
-#notices117 .apply117 {
-  display:flex;align-items:center;gap:10px 15px;flex:1 1 100%;flex-wrap:wrap;position:relative;
-  padding:14px 55px 14px 16px;border-radius:14px;border:1px solid var(--ui-line);
-  background:linear-gradient(100deg,var(--soft94),transparent),var(--ui-panel)
-}
-#notices117 .apply117 div {flex:1 1 300px}
-#notices117 .apply117 small {display:block;margin-top:2px;color:var(--ui-muted);font:400 14px/1.42 var(--sans94,system-ui)}
-#dashboard62 #notices117 .dismiss117 {position:absolute;right:5px;top:6px;min-width:44px;background:none!important;border:0!important;color:var(--ui-muted)!important;font-size:20px}
 #adminPanel #inboxTab116 .count117 {min-width:18px;color:var(--ui-ink);background:var(--ui-action);border-radius:22px;padding:2px 5px;font-size:12px}
 #club117 .competition117 {display:grid;gap:13px;font-variant-numeric:tabular-nums;container:members117 / inline-size}
 #club117 .competition117 * {min-width:0;box-sizing:border-box;overflow-wrap:anywhere}

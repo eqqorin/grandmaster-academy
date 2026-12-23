@@ -39,7 +39,6 @@
   #home #dashboard62 #gate124 #ways115 #presence124{min-width:0;white-space:normal}
 }
 @media(max-width:380px){
-  body.member94 #home #dashboard62 #gate124 .greeting94 .only94{display:none!important}
   body.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not(#live124):not(#showLobby96){font-size:12px;flex-direction:column}
   #home #ways115 #showLobby96:is(:has(.badge112:not([hidden])),:has(#roomUnread124:not([hidden]))) b{display:none}
 }

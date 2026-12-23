@@ -9,7 +9,7 @@ const groups={
   ],
   "academy122.css": [
     "members81.css", "custom82.css", "coach84.css", "experience85.css",
-    "landing86.css", "beta-account100.css", "playtest104.css", "academy88.css",
+    "landing86.css", "academy88.css",
     "finish92.css", "members94.css", "rooms96.css", "academy97.css",
     "puzzle-analysis97.css", "double97.css", "dna97.css", "coach99.css",
     "ghost99.css", "puzzle-log99.css", "queue99.css", "race99.css",
@@ -19,7 +19,7 @@ const groups={
     "home128.css", "chat112.css", "share112.css", "challenge112.css",
     "messages112.css", "social113.css", "player113.css", "positions113.css",
     "duel113.css", "growth115.css", "rewards115.css", "referral115.css",
-    "weekly115.css", "analytics115.css", "beta115.css", "admin116.css",
+    "weekly115.css", "analytics115.css", "admin116.css",
     "club117.css", "push118.css", "custom119.css", "custom-setup119.css",
     "puzzle-coordinates121.css", "custom-board119.css", "play117.css", "training117.css"
   ],

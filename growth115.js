@@ -6,15 +6,14 @@ import { initReferral115, mountReferral115 } from "./referral115.js?v=123";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=125";
 
 import { mountRewards115 } from "./rewards115.js?v=128";
-import { mountBeta115 } from "./beta115.js?v=123";
 
 const el=id=>document.getElementById(id);
 const player=el("growth115"), admin=el("admin115"), socials=el("socials138");
 const dialogs=[player,admin,socials];
 const headings={rewards:"Academy titles",referrals:"Invite friends",
-  beta:"Beta dashboard",analytics:"Player analytics"};
+  analytics:"Player analytics"};
 const playerTabs={rewards:"Titles",referrals:"Invites"};
-const adminTabs={beta:"Beta testing",analytics:"Analytics"};
+const adminTabs={analytics:"Analytics"};
 const titles={"trial5":"Fork Scout","trial15":"Pin Collector","trial25":"Skewer Smith","trial50":"Tempo Thief","trial75":"Keeper of the Initiative","trial100":"The Hundredfold Crown","mate1":"First Coronation","mate5":"Escape Artist’s Bane","mate15":"Back Rank Warden","mate25":"Builder of Mating Nets","mate50":"The King’s Last Witness","mate100":"Crownfall Centurion","oops1":"The Accidental Gambit","oops5":"Piece Donation Society","oops15":"Knight Shift Mishap","oops25":"Minister of Loose Pieces","oops50":"Patron of Lost Causes","oops100":"Grandmaster of Second Chances"};
 const pacific=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",dateStyle:"short"});
 const session=()=>window.academyLocalProfile;
@@ -93,7 +92,7 @@ async function rewards(root){
   root.textContent="Couldn’t load rewards. Your training is still available. ";
   add(root,"button","","Try again").onclick=()=>rewards(root);
 }
-const renderers={rewards,referrals:mountReferral115,beta:mountBeta115,analytics:mountAnalytics115};
+const renderers={rewards,referrals:mountReferral115,analytics:mountAnalytics115};
 function dialogHeading(dlg,closeLabel){
   const top=add(dlg,"div","heading115");
   const line=add(top,"div","titleLine115");
@@ -160,17 +159,6 @@ for(const dlg of dialogs){
 function closeDialogs(){
   for(const dlg of dialogs){if(dlg.open)dlg.close();dlg.replaceChildren();}
 }
-window.addEventListener("betaReview115",()=>{
-  if(!admin.open||el("adminPanel").hidden)return;
-  admin.close();
-  const applications=el("betaAdmin100");
-  if(applications){
-    applications.tabIndex=-1;
-    applications.focus({preventScroll:true});
-    applications.scrollIntoView({block:"start"});
-  }
-});
-el("adminPanel").querySelector("summary").after(el("adminButtons115"));
 new MutationObserver(()=>{if(el("adminPanel").hidden&&admin.open)admin.close();})
   .observe(el("adminPanel"),{attributes:true,attributeFilter:["hidden"]});
 el("styleProfile123").onclick=()=>open("rewards",true);

@@ -54,5 +54,6 @@ const server=http.createServer((req,res)=>{
       return n;
     },fs.readFileSync('sound.js','utf8'));
     assert.equal(count,72);console.log('PASS all 72 rendered audio cues and mute');
+    await require("./onboarding217.cjs")(browser);
   }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

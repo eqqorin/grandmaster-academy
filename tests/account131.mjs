@@ -28,12 +28,12 @@ test("neutral answer, local age boundary, no numeric age persisted, Google retur
     el("ageGate131").onsubmit(event);
     assert.equal(el("years131").value,"");
     const expected=["13","17","18","125"].includes(answer);
-    assert.equal(el("credentials").classList.betaNoticeAllowed131,["18","125"].includes(answer));
+    assert.equal(el("credentials").classList.ageOnly131,!expected);
     assert.equal(resumed,expected);
     assert.equal(screen.permit(),expected);
     assert.deepEqual(Object.values(stored),["0","12"].includes(answer)?["1"]:[]);
     screen.reset();
-    assert.equal(el("credentials").classList.betaNoticeAllowed131,false);
+    assert.equal(el("years131").value,"");
     assert.equal(screen.permit(),false);
     if(answer==="12")assert.equal(ageScreen(el).permit(),false);
   }
