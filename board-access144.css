@@ -14,3 +14,13 @@ body .reader152-output p{margin:6px 0;color:var(--ui-text)}
 body .board-reader152 :is(button,input,summary):focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 body :is(.board,.dailyPuzzle121,.c14-board):is([hidden],.hidden)+.board-reader152{display:none}
 @media(forced-colors:active){body .board-reader152 :is(button,input,summary):focus-visible{outline:3px solid Highlight!important}}
+
+#moveEntry167{margin:8px 0 0;min-width:0;max-width:100%;border-top:1px solid var(--ui-line);text-align:left;color:var(--ui-text);line-height:1.5}
+#moveEntry167 summary{padding:10px 0;min-height:44px;cursor:pointer;font-weight:650}
+#entryForm167{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+#entryField167{flex:1 1 9rem;min-width:0;width:100%;font-size:16px;font-variant-numeric:tabular-nums;min-height:44px}
+#entrySubmit167{min-height:44px;flex:1 0 auto;max-width:100%}
+#moveEntry167 :is(input,summary,button):focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+#entryField167[aria-invalid="true"]{border-color:currentColor}
+#entryGuide167,#entryStatus167{display:block;font-size:14px;overflow-wrap:anywhere}
+#entryStatus167{font-weight:600;margin-top:4px}

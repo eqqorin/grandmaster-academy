@@ -1,3 +1,4 @@
+import { mountPracticeEntry } from "./practice-entry167.js";
 import { choosePracticeMove } from "./practice-bot139.js?v=166";
 import { liveInput } from "./live-input.js?v=117";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=125";
@@ -426,6 +427,13 @@ try {
     }
   };
   let announced = false;
+  const syncEntry=mountPracticeEntry({
+    form:el('entryForm167'),field:el('entryField167'),button:el('entrySubmit167'),status:el('entryStatus167'),
+    state:()=>({game:g,ply:played.length,last:played.at(-1),bot:bot(),over:announced,choosing:!!pending.length,live:!!window.inMatch}),
+    commit:move=>{pre.clear();play(move)}
+  });
+  for(const event of ['visit','liveStart','liveEnd','identityChanged','pageshow'])window.addEventListener(event,()=>syncEntry(true));
+
   const portrait=document.createElement("div");
   portrait.id="opponent124";
   el("astatus").before(portrait);
@@ -542,6 +550,7 @@ try {
       }
     }
     announced = !!outcome;
+    syncEntry();
     el("astatus").textContent = outcome
       ? outcome.reason === "Checkmate"
         ? (g.turn() === "w" ? "Black" : "White") + " wins by checkmate"
