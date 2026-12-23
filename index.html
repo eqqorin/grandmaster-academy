@@ -581,10 +581,10 @@
   <link rel="stylesheet" href="academy122.css?v=122" />
   <script defer src="board-colors.js?v=191"></script>
   <script defer src="pieces.js?v=185"></script>
-  <script defer src="locale90.js?v=223"></script>
+  <script defer src="locale90.js?v=224"></script>
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="referral115.js?v=220"></script>
-  <script defer src="landing86.js?v=223"></script>
+  <script defer src="landing86.js?v=224"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
   <link rel="stylesheet" href="features123.css?v=169" />
   <link rel="stylesheet" href="workspace140.css?v=212" />
@@ -602,14 +602,33 @@
     #welcomeIssue221 {padding:12px; border:1px solid var(--ui-line);border-radius:12px;overflow-wrap:anywhere}
     #welcomeIssue221 button {margin:4px}
     #guessStatus88 progress,#empty96 progress {max-width:100%;accent-color:var(--ui-accent)}
-    #landing86 #explore90 {
-      color:var(--gold);border:1px solid currentColor;padding:9px 16px;min-height:50px;
+    dialog:not([open]),[hidden]:not([hidden="until-found"]) {display:none!important}
+    body:has(#mateDemo[open]) {overflow:hidden}
+    #landing86 #mateDemo .quick90 {
+      justify-content:center;gap:0 14px;margin:0;border-top:1px solid var(--rule);
     }
-    #landing86 #explore90:hover {background:var(--tint)}
-    #landing86 .required86 a {display:inline-block;padding:12px 0;color:inherit;text-underline-offset:3px}
-    #landing86 .required86 a:is(:hover,:focus-visible) {color:var(--gold)}
+    #landing86 #mateDemo .quick90 button:is(:hover,:focus-visible) {color:var(--gold)}
+    #landing86 .pitch86 .free86 {margin-top:12px}
+    #landing86 .academyFooter {border-top:1px solid var(--rule);padding:12px 8px}
+    #landing86 .academyFooter :is(.info131,.social136) {
+      display:flex;justify-content:center;flex-wrap:wrap;margin:0 auto;gap:0 clamp(10px,3vw,24px);
+    }
+    @media(max-width:520px) {
+      #landing86 .academyFooter .social136 {
+        display:grid;grid-template-columns:repeat(5,1fr);gap:0;font-size:12px;
+      }
+      #landing86 .academyFooter .social136 a {flex-direction:column;gap:3px;min-height:52px}
+      #landing86 .academyFooter .info131 {font-size:13px;padding:0}
+    }
+    @media(max-width:1060px) {
+      #landing86 #bar90 {flex-wrap:wrap;gap:0 4px;padding-top:8px}
+      #landing86 #bar90 .links86 {
+        display:flex;order:3;width:100%;justify-content:center;gap:0 3vw;flex-wrap:wrap;
+      }
+      #landing86 #bar90 .links86 button {font-size:clamp(12px,3.3vw,14px)}
+    }
     #landing86 #mateDemo {
-      box-sizing:border-box;width:min(94vw,560px,calc(100dvh - 120px));min-width:min(94vw,260px);
+      box-sizing:border-box;width:min(94vw,560px,calc(100dvh - 184px));min-width:min(94vw,260px);
       margin:auto;padding:0 12px;background:var(--panel);color:var(--cream);
       border:1px solid var(--rule);border-radius:16px;font:600 15px/1.4 var(--sans);
     }
@@ -642,7 +661,6 @@
       </div>
       <template id="languageTemplate"><dialog id="picker90" aria-labelledby="langTitle90">
         <div class="pickTop90"><strong id="langTitle90"><span data-t="language">Language</span></strong><button id="dismiss90" data-label="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-        <small><span data-t="langNote">Homepage and sign-in</span></small>
         <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="find90" autocomplete="off" aria-label="Search languages"></label>
         <div id="languageList90"></div>
         <p id="message90" role="status"></p>
@@ -660,7 +678,7 @@
             <button id="motion90" data-label="pause" aria-label="Pause replay"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
             <div class="line90" aria-hidden="true"></div>
             <strong id="move90"></strong>
-            <button hidden id="view93" aria-controls="table93 filmBoard90">2D</button>
+            <button hidden id="view93" aria-controls="table93 filmBoard90"></button>
           </div>
         </div>
         <div class="pitch86">
@@ -668,7 +686,6 @@
           <p><span data-t="intro">Find the move that changed your game. Try it again with your personal coach.</span></p>
           <div class="actions86">
             <button class="gold86" id="tryMate" aria-haspopup="dialog" lang="en">Try Interactive Demo</button>
-            <button id="explore90" data-practice="home"><span data-t="explore">Explore the Academy</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             <template id="mateTemplate">
               <dialog id="mateDemo" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
                 <div class="mateRow">
@@ -680,24 +697,15 @@
                   <span id="mateStatus" role="status"></span>
                   <button id="resetMate">Reset</button>
                 </div>
+                <div class="quick90">
+                  <button data-practice="lab"><span data-t="puzzles">Puzzles</span></button>
+                  <button data-visit="openings90"><span data-t="opening">Openings</span></button>
+                  <button class="link86" data-visit="lesson86"><span data-t="demo">See how it works</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
+                </div>
               </dialog>
             </template>
           </div>
-          <div class="quick90">
-            <button data-practice="lab"><span data-t="puzzles">Puzzles</span></button>
-            <button data-visit="openings90"><span data-t="opening">Openings</span></button>
-            <button class="link86" data-visit="lesson86"><span data-t="demo">See how it works</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
-          </div>
           <p class="free86"><strong><span data-t="free">100% free.</span></strong> <span data-t="ads">No subscriptions. No advertisements.</span></p>
-          <div class="linkRows136">
-            <div class="social136" role="navigation" aria-label="Grandmaster Academy social profiles" dir="ltr">
-              <a href="https://www.reddit.com/r/GrandmasterAcademy/" target="_blank" rel="noopener noreferrer" title="r/GrandmasterAcademy" aria-label="Reddit · r/GrandmasterAcademy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8 13.4 3.5l4 1"/><circle cx="19" cy="5" r="1.7"/><path d="M4 10.7a2.5 2.5 0 1 0-1.2 4.5C3 18.4 7 21 12 21s9-2.6 9.2-5.8a2.5 2.5 0 1 0-1.2-4.5C18.3 9 15.4 8 12 8s-6.3 1-8 2.7Z"/><path d="M9.1 17.2a6 6 0 0 0 5.8 0"/></g><circle cx="8.6" cy="13.3" r="1.45"/><circle cx="15.4" cy="13.3" r="1.45"/></svg><span>Reddit</span></a>
-              <a href="https://discord.gg/VrzUCNQnGS" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Discord · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.3 4.3A18 18 0 0 0 15.9 3l-.6 1.3a16.5 16.5 0 0 0-6.6 0L8.1 3a18 18 0 0 0-4.4 1.3A19 19 0 0 0 .8 17.7a17.4 17.4 0 0 0 5.5 2.8l1.2-1.9a11 11 0 0 1-2.1-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a11 11 0 0 1-2.1 1l1.2 1.9a17.4 17.4 0 0 0 5.5-2.8 19 19 0 0 0-2.9-13.4ZM8.2 14.8a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Zm7.6 0a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Z"/></svg><span>Discord</span></a>
-              <a href="https://www.tiktok.com/@eqqorin" target="_blank" rel="noopener noreferrer" title="@eqqorin" aria-label="TikTok · @eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.1 2h3.6a5.7 5.7 0 0 0 5 5.1v3.7a9.3 9.3 0 0 1-5-1.6v6.4a6.9 6.9 0 1 1-6-6.9v3.8a3.15 3.15 0 1 0 2.4 3.1Z"/></svg><span>TikTok</span></a>
-              <a href="https://www.facebook.com/people/Grandmaster-Academy/61597943518795/" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Facebook · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22.5 12A10.5 10.5 0 1 0 10.2 22.35V15H7.6v-3h2.6V9.6c0-2.7 1.6-4.2 4.2-4.2 1.2 0 2.5.2 2.5.2v2.7h-1.5c-1.2 0-1.8.7-1.8 1.7v2h3.1l-.5 3h-2.6v7.38A10.5 10.5 0 0 0 22.5 12Z"/></svg><span>Facebook</span></a>
-              <a href="https://www.youtube.com/@Eqqorin" target="_blank" rel="noopener noreferrer" title="@Eqqorin" aria-label="YouTube · @Eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4.2c-2.7 0-7.4.1-8.7.7a3.5 3.5 0 0 0-2 2.3A25 25 0 0 0 .8 12c0 1.4.2 3.7.5 4.8a3.5 3.5 0 0 0 2 2.3c1.3.6 6 .7 8.7.7s7.4-.1 8.7-.7a3.5 3.5 0 0 0 2-2.3c.3-1.1.5-3.4.5-4.8a25 25 0 0 0-.5-4.8 3.5 3.5 0 0 0-2-2.3c-1.3-.6-6-.7-8.7-.7ZM10 8.5l6 3.5-6 3.5Z"/></svg><span>YouTube</span></a>
-            </div>
-          </div>
         </div>
       </div>
       <div class="band86">
@@ -788,11 +796,19 @@
           <h2>Choose your Academy title</h2>
           <p>Set a personal best in ranked Tactics Trial, deliver checkmate online or turn a blunder into a story with game review.</p>
           <button class="gold86" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-          <p class="required86"><a href="?go=home" data-auth="login" data-t="returning" aria-haspopup="dialog">Already have an account? Sign in</a></p>
         </div>
       </div>
     </div>
-    <footer class="info131" aria-label="Academy information"><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></footer>
+    <footer class="academyFooter">
+      <nav class="info131" aria-label="Academy information"><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></nav>
+      <div class="social136" role="navigation" aria-label="Grandmaster Academy social profiles" dir="ltr">
+        <a href="https://www.reddit.com/r/GrandmasterAcademy/" target="_blank" rel="noopener noreferrer" title="r/GrandmasterAcademy" aria-label="Reddit · r/GrandmasterAcademy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8 13.4 3.5l4 1"/><circle cx="19" cy="5" r="1.7"/><path d="M4 10.7a2.5 2.5 0 1 0-1.2 4.5C3 18.4 7 21 12 21s9-2.6 9.2-5.8a2.5 2.5 0 1 0-1.2-4.5C18.3 9 15.4 8 12 8s-6.3 1-8 2.7Z"/><path d="M9.1 17.2a6 6 0 0 0 5.8 0"/></g><circle cx="8.6" cy="13.3" r="1.45"/><circle cx="15.4" cy="13.3" r="1.45"/></svg><span>Reddit</span></a>
+        <a href="https://discord.gg/VrzUCNQnGS" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Discord · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.3 4.3A18 18 0 0 0 15.9 3l-.6 1.3a16.5 16.5 0 0 0-6.6 0L8.1 3a18 18 0 0 0-4.4 1.3A19 19 0 0 0 .8 17.7a17.4 17.4 0 0 0 5.5 2.8l1.2-1.9a11 11 0 0 1-2.1-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a11 11 0 0 1-2.1 1l1.2 1.9a17.4 17.4 0 0 0 5.5-2.8 19 19 0 0 0-2.9-13.4ZM8.2 14.8a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Zm7.6 0a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Z"/></svg><span>Discord</span></a>
+        <a href="https://www.tiktok.com/@eqqorin" target="_blank" rel="noopener noreferrer" title="@eqqorin" aria-label="TikTok · @eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.1 2h3.6a5.7 5.7 0 0 0 5 5.1v3.7a9.3 9.3 0 0 1-5-1.6v6.4a6.9 6.9 0 1 1-6-6.9v3.8a3.15 3.15 0 1 0 2.4 3.1Z"/></svg><span>TikTok</span></a>
+        <a href="https://www.facebook.com/people/Grandmaster-Academy/61597943518795/" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Facebook · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22.5 12A10.5 10.5 0 1 0 10.2 22.35V15H7.6v-3h2.6V9.6c0-2.7 1.6-4.2 4.2-4.2 1.2 0 2.5.2 2.5.2v2.7h-1.5c-1.2 0-1.8.7-1.8 1.7v2h3.1l-.5 3h-2.6v7.38A10.5 10.5 0 0 0 22.5 12Z"/></svg><span>Facebook</span></a>
+        <a href="https://www.youtube.com/@Eqqorin" target="_blank" rel="noopener noreferrer" title="@Eqqorin" aria-label="YouTube · @Eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4.2c-2.7 0-7.4.1-8.7.7a3.5 3.5 0 0 0-2 2.3A25 25 0 0 0 .8 12c0 1.4.2 3.7.5 4.8a3.5 3.5 0 0 0 2 2.3c1.3.6 6 .7 8.7.7s7.4-.1 8.7-.7a3.5 3.5 0 0 0 2-2.3c.3-1.1.5-3.4.5-4.8a25 25 0 0 0-.5-4.8 3.5 3.5 0 0 0-2-2.3c-1.3-.6-6-.7-8.7-.7ZM10 8.5l6 3.5-6 3.5Z"/></svg><span>YouTube</span></a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
