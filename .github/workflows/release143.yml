@@ -126,7 +126,9 @@ jobs:
           node-version: 24
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
       - name: Ranked Rush rules, deadlines, phase selection, score integrity
-        run: node tests/rush.mjs
+        run: |
+          node tests/rush.mjs
+          node --test tests/rush-fair183.mjs
       - name: Daily challenge and Guess the Elo
         run: |
           node tests/daily.mjs

@@ -5,7 +5,23 @@ module.exports=async function race99(browser,baseURL,width){
   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
   const ctx=await browser.newContext({viewport:{width,height:mobile?844:900},hasTouch:mobile,
     isMobile:mobile,reducedMotion:"reduce",locale:"en-US",serviceWorkers:"block"});
-  await ctx.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  // This route is member-only now. Use the same verified synthetic membership
+  // boundary as the platform release suite instead of silently bypassing login.
+  const user={id:"00000000-0000-4100-8100-000000000199",email:"race-fixture@example.invalid",email_confirmed_at:new Date().toISOString()};
+  await ctx.addInitScript(user=>{
+    sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({access_token:"race-fixture-token",refresh_token:"fixture",expires_at:Date.now()/1000+3600,user}));
+    localStorage.setItem("gm84:"+user.id+":intro","false");
+  },user);
+  await ctx.routeWebSocket(/.*/,ws=>ws.close());
+  await ctx.route("**/*",async r=>{
+    const request=r.request(),url=new URL(request.url());
+    if(url.origin===origin)return r.continue();
+    if(!url.hostname.endsWith(".supabase.co"))return r.abort();
+    const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS,PATCH"};
+    if(request.method()==="OPTIONS")return r.fulfill({status:204,headers});
+    const json=url.pathname==="/auth/v1/user"?user:url.pathname.endsWith("academy_membership")?{verified:true,handle:"RaceFixture"}:[];
+    return r.fulfill({json,headers});
+  });
   const page=await ctx.newPage(),errors=[];
   page.setDefaultTimeout(9000);
   page.on("pageerror",e=>errors.push(e.message));
