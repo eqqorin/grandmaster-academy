@@ -143,3 +143,8 @@ body .stats141 .up141{color:var(--ui-accent);font-weight:650}
 .engineVariation144 button[aria-pressed="true"]{outline:2px solid var(--ui-accent);outline-offset:-2px}
 .engineVariation144 p{margin:6px 0;line-height:1.5;font-variant-numeric:tabular-nums}
 @media(max-width:680px){.engineGrid144{grid-template-columns:1fr}.engineBoard144{max-width:440px;margin:auto}.enginePanel144{padding:4px}.engineGrid144 .row140 button{flex:1 1 auto}}
+
+.position151{margin:8px 0;color:var(--ui-text);font-size:14px;line-height:1.5}
+.position151 summary{cursor:pointer;color:var(--ui-accent);min-height:32px;padding:6px 0}
+.position151 p{overflow-wrap:anywhere}
+.enginePanel144 button:focus-visible,.enginePanel144 select:focus-visible,.position151 summary:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
