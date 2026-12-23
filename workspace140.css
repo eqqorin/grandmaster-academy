@@ -114,3 +114,13 @@ body .stats141 .up141{color:var(--ui-accent);font-weight:650}
 .matches142>article>.row140 button{padding-inline:10px}
 .matches142>article>small:empty{display:none}
 @media(max-width:540px){.modern142 .row140 button{padding-inline:9px;font-size:13px}.matches142>article>.row140 button{flex-grow:1}}
+
+.position143{border:1px solid var(--ui-line);border-radius:12px;padding:12px;margin:12px 0;min-width:0;overflow-wrap:anywhere}
+.position143>strong,.continuations143>strong{display:block;font-size:16px;margin-bottom:6px}
+.position143>p{margin:4px 0 10px}
+.position143 .row140 input{flex:1 1 220px;min-width:0}
+.position143 .row140 button{min-height:42px}
+.positionRows143{max-height:260px;overflow:auto;overscroll-behavior:contain}
+.positionRows143 .row140,.continuations143>.row140{border-top:1px solid var(--ui-line);padding:4px 0;gap:8px;flex-wrap:wrap}
+.positionRows143 button{min-width:56px}
+.position143 button[aria-pressed="true"]{outline:2px solid var(--ui-accent);outline-offset:-2px}

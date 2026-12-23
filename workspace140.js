@@ -48,8 +48,31 @@ function dismiss(){
 modal.onclose=()=>{if(!modal.open)dismiss()};
 modal.oncancel=e=>{e.preventDefault();dismiss()};
 function locked(){return !!window.inMatch || !!document.hidden}
+async function permitStudy(){
+  if(locked())return false;
+  try{return !(member&&(await cloud.info()).active)&&!locked()}catch{return false}
+}
+async function explorePosition(p){
+  if(locked()||modal.open||p.practicing)return;
+  modal.setAttribute('aria-label','Position explorer');
+  const h=row(modal);add(h,'strong','Position explorer');button(h,'Close',dismiss);
+  const body=add(modal,'div','Checking position…');modal.showModal();coach=body;
+  const allowed=async()=>coach===body&&await permitStudy()&&coach===body;
+  if(!await allowed()){if(coach===body)body.textContent='Finish online games and reconnect to use the position explorer.';return}
+  try{
+    const {mountModern,mountEndgame}=await import('./archive142.js');
+    if(!await allowed())return;
+    body.replaceChildren();
+    const end=mountEndgame(body,{fen:p.fen,allowed});closing=end;
+    mountModern(body,{initialFen:p.fen,allowed,
+      view:(doc,practice,path)=>{dismiss();view(doc,practice,path)},
+      create:(doc,path)=>{dismiss();create(doc,path)}});
+    check=setInterval(async()=>{if(!await allowed()&&coach===body)dismiss()},15000);
+  }catch(e){if(coach===body)body.textContent=report(e)}
+}
 async function ask(ctx){
   if(locked()||modal.open)return;
+  modal.setAttribute('aria-label','Academy coach');
   const h=row(modal);add(h,'strong','My coach');button(h,'Close',dismiss);
   const body=add(modal,'div','Checking position…');
   modal.showModal();
@@ -106,11 +129,11 @@ function showStudy(){
   if(section!=='study')page('study');
   return section==='study';
 }
-function create(doc){
-  if(showStudy())open({doc,role:'owner',revision:0,status:'private',members:[]},{fresh:true});
+function create(doc,initialPath){
+  if(showStudy())open({doc,role:'owner',revision:0,status:'private',members:[]},{fresh:true,initialPath});
 }
-function view(doc,practice=false){
-  if(showStudy())open({doc,role:'viewer',revision:0,status:'example'},{practice});
+function view(doc,practice=false,initialPath){
+  if(showStudy())open({doc,role:'viewer',revision:0,status:'example'},{practice,initialPath});
 }
 function train(doc,onAnswer,returnTo=doc.folder==='Academy lessons'?'paths':''){
   if(showStudy())open({doc,role:'viewer',revision:0,status:'example'},{practice:true,quizOnly:true,onAnswer,returnTo});
@@ -154,7 +177,7 @@ function showChange(s,msg){
     }catch(e){s.note.textContent=report(e)}
   });
 }
-async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,onAnswer,returnTo=''}={}){
+async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,onAnswer,returnTo='',initialPath}={}){
   stop();const run=epoch;
   hub.hidden=classic.hidden=true;edit.hidden=false;
   const back=()=>{
@@ -289,7 +312,7 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
   }
   sharing();
   try{
-    const {mountStudio}=await import('./studio140.js?v=142');
+    const {mountStudio}=await import('./studio140.js?v=143');
     if(run!==epoch)return;
     s.refresh=()=>{title.value=doc.title;folder.value=doc.folder||'';sharing();s.note.textContent=message()};
     s.render=initialPath=>{
@@ -298,9 +321,10 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
         initialPath,position:p=>s.broadcast?.(p),quizOnly,onAnswer,exitCheck:checkOnly?back:null,
         practiceKey:quizOnly?null:profile+':'+(s.id||doc.title),practice,promptOnly:quizOnly||['From my games','Master games','Academy studies'].includes(doc.folder),
         analyze:p=>ask({fen:p.fen,title:p.chapter}),
+        explore:explorePosition,
         ask:p=>ask({fen:p.previousFen||p.fen,played:p.san||undefined,title:p.chapter})});
     };
-    s.render();watch();
+    s.render(initialPath);watch();
     if(fresh||draft)s.changed();
     window.scrollTo(0,0);
   }catch(e){s.note.textContent='Could not open this study. '+report(e)}
@@ -341,7 +365,7 @@ function templateList(parent){
   if(tab==='masters'){
     const modern=add(parent,'div');grid.before(modern);
     const search=()=>import('./archive142.js').then(({mountModern})=>{
-      if(modern.isConnected){modern.replaceChildren();mountModern(modern,{view,create})}
+      if(modern.isConnected){modern.replaceChildren();mountModern(modern,{view,create,allowed:permitStudy})}
     }).catch(()=>{modern.textContent='Modern games unavailable. ';button(modern,'Retry',search)});
     search();
     for(const b of books){

@@ -1,0 +1,30 @@
+# v143 competitive parity release gates
+
+This is a candidate, not a declaration that the Academy has achieved 10/10 parity. Do not publish until the release checks pass and the owner approves. The product remains free, ad-free, with no subscription or premium-only tools.
+
+## Included in this candidate
+- Bring forward the independently verified 102,000-game position index (9,111,710 distinct game/position pairs).
+- Search by legal board position, including transpositions, combine with the existing archive filters, and filter by recorded continuation.
+- Opening/position explorer shows actual tournament outcomes and counts, never invented engine probabilities.
+- Replay or copy a found game at the verified position, not merely at move one.
+- Open the explorer directly from Study without losing the current board.
+- Optional seven-piece endgame lookup with a clear third-party FEN disclosure, local legal-move validation, explicit unavailable states and no paid service.
+- Prevent these new study tools from querying or displaying new assistance during active online games.
+- Lazy-load only the required binary shard, with a bounded in-memory cache; do not pre-cache 109 MB of shards on devices.
+
+## Remaining competitive gates
+| Area | Required evidence before declaring parity |
+|---|---|
+| Online play and ratings | Two-client rated/unrated, clock, reconnect, promotion, premove, repetition, draw, abandonment and rematch checks; load, latency and concurrency benchmarks against defined targets; meaningful human matchmaking availability |
+| Analysis and coach | Legal engine lines, honest uncertainty, multiple levels, historical personalization, practical training follow-ups, privacy and isolation from ongoing games |
+| Study and openings | Reliable PGN/FEN, synchronized sharing and permissions, position/continuation search, endgame tools, conflict recovery, browser and mobile regressions |
+| Puzzles and learning | Verified legal and correct solutions, difficulty calibration, accessibility, curriculum depth, adaptive practice and progress sync |
+| Performance and accessibility | Touch/keyboard flows on desktop and phones; visual and assistive-technology audits; real-user slow-network and low-memory checks |
+| Safety and moderation | Authorization/RLS, reporting, anti-cheat review accuracy and appeal flow, age and consent enforcement, data protection |
+| Reliability | Availability, restore tests, operational monitoring, secure updates, no loss of player progress, measured production capacity |
+| Community | Real participation and queue liquidity; never misrepresent artificial traffic as human players |
+
+Chess.com and Lichess have years of player activity, content, infrastructure, and moderation experience. Feature count alone does not establish parity. Measure the Academy against outcomes, not invented scores. Preserve the owner's prior decision to keep retired modes removed.
+
+## Verification
+The previous independent QA run on commit 61db808415dd57b4785f307e95ad7dec8f2f7546 completed successfully. This candidate adds contract tests and desktop/mobile browser checks on a separate branch. Its own CI and live regression status must be confirmed before any production deployment.

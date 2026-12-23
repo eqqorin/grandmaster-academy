@@ -72,8 +72,23 @@ async function check(browser,w){
     }
     await edit.getByText(/Synced/).first().waitFor();
     assert.equal(db.get('1').doc.chapters[0].root.kids[0].kids.length,3);
-    await click(edit,'Ask coach');
     const modal=page.locator('.dialog140[open]');
+    await click(edit,'Position explorer');
+    await modal.getByText('Find games from a position',{exact:true}).waitFor({timeout:30000});
+    await modal.getByText(/distinct games in the archive contain this position/).waitFor({timeout:45000});
+    await fit('Position explorer');
+    await click(modal,'Clear position');
+    await modal.getByLabel('Position FEN').fill('invalid FEN');
+    await click(modal,'Find position');
+    await modal.getByText('Invalid position.',{exact:true}).waitFor();
+    await click(modal,'Close');
+    assert.equal(await edit.locator('[data-st-square]').count(),64);
+    active=true;
+    await click(edit,'Position explorer');
+    await modal.getByText(/Finish online games and reconnect/).waitFor();
+    await click(modal,'Close');
+    active=false;
+    await click(edit,'Ask coach');
     await click(modal,'Best line');
     await modal.locator('.c14-line').first().waitFor({timeout:65000});
     await modal.locator('.c14-arrow').waitFor();

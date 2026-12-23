@@ -389,6 +389,7 @@ export function mountStudio(host,book,options={}){
     add(head,'strong','Move tree');
     if(options.ask)button(head,'Ask coach',()=>options.ask(position()),'primary');
     if(options.analyze)button(head,'Analyze here',()=>options.analyze(position()));
+    if(options.explore)button(head,'Position explorer',()=>options.explore(position()));
     if(node.kids.length>1){
       const r=add(panel,'div','','st-row');
       for(const k of node.kids)button(r,k.san,()=>jump([...path,k]));
