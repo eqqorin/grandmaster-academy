@@ -680,13 +680,12 @@ async function check(browser,w,homeOnly=false){
     active=false;
     await click(page.locator('#ask140'),'Ask coach');
     await click(modal,'Openings');
-    const canceled=new Promise(resolve=>page.once('dialog',async d=>{await d.dismiss();resolve()}));
     await click(modal,'Spar after d4');
-    await canceled;
+    await click(modal,'Keep game');
     await modal.getByRole('button',{name:'Spar after d4',exact:true}).waitFor();
     assert.equal(await sparArena.locator('#ahistory').textContent(),'1. e4');
-    page.once('dialog',d=>d.accept());
     await click(modal,'Spar after d4');
+    await click(modal,'Replace game');
     await sparArena.locator('#aboard [data-square="d4"]').waitFor();
     assert.equal(await sparArena.locator('#amode').inputValue(),'adaptive');
     assert.equal(await sparArena.locator('#aside').inputValue(),'b');

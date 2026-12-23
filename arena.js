@@ -649,7 +649,7 @@ try {
     const spar=options.adaptive===true;
     if(spar){
       if(document.hidden||position.turn()!==options.side||position.isGameOver())return false;
-      if(!g.isGameOver()&&played.length&&!confirm("Replace the current practice position?"))return false;
+      if(!g.isGameOver()&&played.length&&options.replace!==g.fen())return {confirmFen:g.fen()};
       if(window.inMatch||document.hidden)return false;
     }
     clearChallenge();
