@@ -28,32 +28,36 @@ export function clockFilter(){
   };
 }
 export function monitor(){
-  const metrics=measurements(),root=document.getElementById('metrics196');
-  const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
-  const list={local:'Move to DOM',frame:'Move to next frame',ack:'Move confirmation',sync:'Server sync',recover:'Recovery',fps:'Frame rate',nav:'Section to frame',reply:'Premove dispatch'};
-  const cards=[];
-  if(root)for(const [key,label] of Object.entries(list)){
-    const item=document.createElement('div'),name=document.createElement('span'),
-      number=document.createElement('strong'),sub=document.createElement('small');
-    name.textContent=label;
-    item.append(name,number,sub);root.append(item);
-    cards.push({key,number,sub});
-  }
-  function draw(){
-    for(const {key,number,sub} of cards){
-      const {count,last,p95}=metrics.stats(key);
-      number.textContent=count?last.toFixed(1)+(key==='fps'?' fps':' ms'):'—';
-      sub.textContent=count?(key==='fps'?'':('P95 '+p95.toFixed(1)+' ms · '))+count+' samples':'No samples yet';
+  const metrics=measurements();
+  let animation=0,until=0,start,frames=0,generation=0;
+  window.addEventListener('identityChanged',()=>{generation++;metrics.clear()});
+  window.addEventListener('staffMounted',()=>{
+    const root=document.getElementById('metrics196');
+    const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
+    const list={local:'Move to DOM',frame:'Move to next frame',ack:'Move confirmation',sync:'Server sync',recover:'Recovery',fps:'Frame rate',nav:'Section to frame',reply:'Premove dispatch'};
+    const cards=[];
+    if(root)for(const [key,label] of Object.entries(list)){
+      const item=document.createElement('div'),name=document.createElement('span'),
+        number=document.createElement('strong'),sub=document.createElement('small');
+      name.textContent=label;
+      item.append(name,number,sub);root.append(item);
+      cards.push({key,number,sub});
     }
-  }
-  let timer,animation=0,until=0,start,frames=0,generation=0;
-  function refresh(){
-    clearInterval(timer);
-    if(panel?.open&&!panel.hidden&&box?.open&&!document.hidden){draw();timer=setInterval(draw,1000)}
-  }
-  panel?.addEventListener('toggle',refresh);box?.addEventListener('toggle',refresh);
-  document.addEventListener('visibilitychange',refresh);
-  window.addEventListener('identityChanged',()=>{generation++;metrics.clear();draw()});
+    function draw(){
+      for(const {key,number,sub} of cards){
+        const {count,last,p95}=metrics.stats(key);
+        number.textContent=count?last.toFixed(1)+(key==='fps'?' fps':' ms'):'—';
+        sub.textContent=count?(key==='fps'?'':('P95 '+p95.toFixed(1)+' ms · '))+count+' samples':'No samples yet';
+      }
+    }
+    let timer;
+    function refresh(){
+      clearInterval(timer);
+      if(panel?.open&&!panel.hidden&&box?.open&&!document.hidden){draw();timer=setInterval(draw,1000)}
+    }
+    panel?.addEventListener('toggle',refresh);box?.addEventListener('toggle',refresh);
+    window.addEventListener('staffRemoved',()=>clearInterval(timer),{once:true});
+  });
   function frame(t){
     if(document.hidden){animation=0;return}
     if(!frames)start=t;
@@ -73,6 +77,5 @@ export function monitor(){
   }
   window.addEventListener('visit',()=>next('nav',performance.now()));
   document.addEventListener('pointerdown',e=>{if(e.target.closest?.('.sq'))moving()},{passive:true,capture:true});
-  refresh();
   return {note:metrics.note,moving,next};
 }

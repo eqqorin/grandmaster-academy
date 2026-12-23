@@ -23,10 +23,12 @@ const area = () => root("creator");
 export function leaveLessons() {
   version++;
 }
-el("moderation68").onclick = () => {
-  reviewMode = true;
-  page("creator");
-};
+window.addEventListener("staffMounted",()=>{
+  el("moderation68").onclick = () => {
+    reviewMode = true;
+    page("creator");
+  };
+});
 function parse(text) {
   if (text.length > 12000) throw Error("Use a shorter PGN.");
   const g = new Chess();
