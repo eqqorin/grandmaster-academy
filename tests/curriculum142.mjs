@@ -5,7 +5,7 @@ import {normalizeChapter,exportPGN,parsePGN} from '../studio-tree140.js';
 import {courses} from '../courses.js?v=83';
 import {master} from '../progress141.js';
 import {bank} from '../curriculum-bank142.js';
-import {lessonList,studyList,studyDoc,lessonDoc,startLesson,recommendLesson,lessonReviews,mountLessonReview,mountAcademyStudies,mountCurriculum} from '../curriculum142.js';
+import {lessonList,studyList,studyDoc,lessonDoc,startLesson,recommendLesson,lessonReviews,nextReviewSchedule,mountLessonReview,mountAcademyStudies,mountCurriculum} from '../curriculum142.js';
 
 test('108 multi-chapter guides, 216 distinct interactive lessons and 268 total course lessons',()=>{
   assert.equal(lessonList.length,216);
@@ -299,8 +299,27 @@ test('recall hides leading hints, accepts the original legal answers, saves scor
   run(false);assert.equal(training.curriculumProgress142()[id],undefined);
   run(true);
   const data=training.curriculumProgress142();
-  assert.deepEqual(data[id].slice(2),[4,4,1,day]);
+  assert.deepEqual(data[id].slice(2),[4,4,1,day,0,day+1]);
   assert.equal(lessonReviews(data,day)[0].ready,false);
-  assert.equal(lessonReviews(data,day+7)[0].ready,true);
+  assert.equal(lessonReviews(data,day+1)[0].ready,true);
   delete globalThis.academyLocalProfile;
+});
+
+test('spaced review advances only on a due no-hint pass, caps at 60 days, and resets after mistakes',()=>{
+  const day=22010;
+  assert.deepEqual(nextReviewSchedule(undefined,day,true,false),{stage:0,due:day+1});
+  const first=[day,1,4,4,1,day,0,day+1];
+  assert.deepEqual(nextReviewSchedule(first,day,true,true),{stage:0,due:day+1});
+  assert.deepEqual(nextReviewSchedule(first,day+1,true,false),{stage:0,due:day+1});
+  assert.deepEqual(nextReviewSchedule(first,day+1,true,true),{stage:1,due:day+4});
+  assert.deepEqual(nextReviewSchedule(first,day+1,false,true),{stage:0,due:day+1});
+  const missed=[day+1,2,3,4,1,day,0,day+1];
+  assert.deepEqual(nextReviewSchedule(missed,day+1,true,true),{stage:0,due:day+2});
+  const capped=[day,20,4,4,1,day,5,day+60];
+  assert.deepEqual(nextReviewSchedule(capped,day+70,true,true),{stage:5,due:day+130});
+  const legacy=[day,3,4,4,1,day];
+  assert.deepEqual(nextReviewSchedule(legacy,day+3,true,true),{stage:2,due:day+7});
+  assert.deepEqual(nextReviewSchedule(legacy,day+7,true,true),{stage:3,due:day+21});
+  const corrupt=[day,3,4,4,1,day,5,999999];
+  assert.equal(lessonReviews({'opening-1-a':corrupt},day)[0].due,day+7);
 });

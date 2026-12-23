@@ -328,12 +328,12 @@ async function check(browser,w){
     await click(edit,'‹ Lessons');
     await practice.getByText(/1 of 216 passed/).waitFor();
     const recall=practice.locator('.recall150');
-    await recall.getByText(/All caught up. Next review in 7 days/).waitFor();
+    await recall.getByText(/All caught up. Next review in 1 day/).waitFor();
     await page.evaluate(async()=>{
       const t=await import('/training.js?v=123'),data=t.curriculumProgress142();
       const id='opening-1-a';
       if(!data[id])throw Error('Expected completed lesson');
-      data[id][0]-=8;data[id][5]-=8;
+      data[id][0]-=8;data[id][5]-=8;data[id][7]-=8;
       t.curriculumProgress142(data);
       page('coach');
     });
