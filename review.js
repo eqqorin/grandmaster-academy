@@ -700,7 +700,7 @@
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
       status("Opening game…");
-      const { Chess } = await import("./assets/chess.mjs");
+      const [{Chess},{reviewRoot,reviewCollector}]=await Promise.all([import("./assets/chess.mjs"),import("./review145.js")]);
       if (token !== run) return;
       ChessRules = Chess;
       const game = new Chess();
@@ -711,7 +711,7 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
-      const cacheID=JSON.stringify(["analysis85","stockfish@19.0.2",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const cacheID=JSON.stringify(["analysis145","stockfish@19.0.2",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
       const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
         c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
       if(hit){
@@ -763,65 +763,30 @@
       const theory=await catalog;
       if(token!==run)return;
       let size=1;
-      async function evaluate(fen, forced = "") {
-        const target=forced?1:Number(analyzedPV);
+      async function evaluate(fen, root, forced = "") {
+        const collector=reviewCollector(fen,Number(analyzedDepth),Number(analyzedPV),forced);
+        const target=collector.count;
         if(size!==target){
           w.postMessage("setoption name MultiPV value "+target);
           size=target;
         }
-        const candidates=[];
-        let b = new Chess(fen),
-          score = null,
-          mate = null,
-          pv = "";
-        // This worker belongs to just this game. Keep its search table
-        // between adjacent positions, including the forced comparison.
-        w.postMessage("position fen " + fen);
-        let line = await wait(
-          "go depth " +
-            Number(analyzedDepth) +
-            (forced ? " searchmoves " + forced : ""),
-          (s) => {
-            let m = s.match(/score (cp|mate) (-?\d+)/);
-            if (m && !/lowerbound|upperbound/.test(s) && Number(s.match(/\bdepth (\d+)/)?.[1])===Number(analyzedDepth)) {
-              const rank=Number(s.match(/multipv (\d+)/)?.[1]||1);
-              if(target>1&&rank>=1&&rank<=target&&s.includes(" pv "))candidates[rank-1]=s.split(" pv ")[1];
-              if(rank!==1)return false;
-              let n = Number(m[2]);
-              pv = s.split(" pv ")[1] || "";
-              mate = m[1] === "mate" ? n : null;
-              score = m[1] === "mate" ? Math.sign(n) * 100 : n / 100;
-            }
-            return s.startsWith("bestmove ");
-          },
-          target>3 ? 180000 : 60000,
-        );
-        if (score === null) throw Error("No engine score returned.");
-        let u = line.split(" ")[1],
-          best =
-            b
-              .moves({ verbose: true })
-              .find((m) => m.from + m.to + (m.promotion || "") === u)?.san;
-        if(!best||pv.trim().split(/\s+/)[0]!==u)throw Error("The engine did not return a reliable line for this move.");
-        if (forced && forced !== u)
-          throw Error("Engine could not verify the played move.");
-        const lines=candidates.map(seq=>{
-          const pos=new Chess(fen),sans=[];
-          for(const move of seq.trim().split(/\s+/).slice(0,7)){
-            try{sans.push(pos.move(move).san);}catch{break;}
-          }
-          return sans.join(" ");
-        }).filter(Boolean);
-        return { score, best, u, pv, mate,lines };
+        // Send the original starting position and the played history, not
+        // merely the current FEN. Stockfish can then account for repetition.
+        w.postMessage(root);
+        const result=await wait("go depth "+Number(analyzedDepth)+(forced?" searchmoves "+forced:""),
+          collector.observe,target>3?180000:60000);
+        return collector.finish(result);
       }
+      const initialFen=moves[0].before,past=[];
       for (let i = 0; i < moves.length; i++) {
         if (token !== run) return;
         let m = moves[i],
           played = m.from + m.to + (m.promotion || "");
         status(`${title} · Depth ${analyzedDepth} · Move ${i + 1} of ${moves.length}`);
-        let prev = await evaluate(m.before);
+        const root=reviewRoot(initialFen,past);
+        let prev = await evaluate(m.before,root);
         if (token !== run) return;
-        let next = played === prev.u ? prev : await evaluate(m.before, played);
+        let next = played === prev.u ? prev : await evaluate(m.before,root,played);
         if (token !== run) return;
         let loss = Math.max(0, prev.score - next.score),
           book = loss<0.65 && i<theory.length && !m.san.endsWith("#") && !(prev.mate>0);
@@ -949,7 +914,7 @@
           after: next.score * sign,
           note,
         };
-        display(i);
+        display(i);past.push(played);
       }
       storeReview(cacheID);
       finish(false);
@@ -1028,8 +993,6 @@
       if(!sample.length)continue;
       const color=side==="w"?"White":"Black";
       const quality=Math.round(100*sample.reduce((n,r)=>n+Math.exp(-Math.min(r.loss,10)/3),0)/sample.length);
-      const strength=sample.length<10?"Too few moves to estimate strength":
-        quality>=95?"Expert":quality>=86?"Advanced":quality>=72?"Intermediate":"Beginner";
       const stat = add(both,"div","","side94");
       stat.dataset.color=side;
       add(stat,"span",color);
@@ -1039,7 +1002,7 @@
       meter.value=quality;
       meter.setAttribute("aria-label",color+" accuracy");
       add(stat,"small","Estimated accuracy · "+sample.length+(sample.length===1?" move":" moves"));
-      if(sample.length>=10) add(stat,"small",strength+" play");
+      add(stat,"small","Depth "+analyzedDepth+" · not a rating estimate");
     }
     const lost=rows.map((r,i)=>({r,i})).filter(({r})=>r.loss>=0.65&&r.played!==r.bestU).sort((a,b)=>b.r.loss-a.r.loss);
     root.querySelector("summary").textContent=lost.length ?

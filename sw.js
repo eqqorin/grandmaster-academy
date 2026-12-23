@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "144";
+const cacheName = prefix + "145";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
@@ -60,7 +60,7 @@ const files = [
   "puzzle/member.js?v=129", "puzzle/puzzle.css?v=94", "puzzle/puzzle.js?v=125",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
   "referral115.js?v=123", "repertoire.js", "resize123.css?v=123",
-  "resize123.js?v=123", "result117.js?v=123", "review.js?v=140",
+  "resize123.js?v=123", "result117.js?v=123", "review.js?v=145", "review145.js",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=128",
   "rush.js?v=125", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",

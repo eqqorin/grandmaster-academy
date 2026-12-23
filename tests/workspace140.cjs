@@ -194,8 +194,17 @@ async function check(browser,w){
     await edit.locator('.st-tree button').first().waitFor();
     await click(edit,'‹ Study');await click(hub,'Classic library');
     await page.locator('#studyShelf button').first().waitFor();
-    await page.evaluate(()=>window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w'));
-    await page.locator('#trainSummary').waitFor({timeout:60000});
+    await page.evaluate(()=>{
+      document.getElementById('pv84').value='3';
+      window.addEventListener('review66',e=>{window.__verifiedReview145=e.detail},{once:true});
+      window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w');
+    });
+    await page.locator('#trainSummary').waitFor({timeout:90000});
+    await page.waitForFunction(()=>window.__verifiedReview145?.length===4);
+    const verified=await page.evaluate(()=>window.__verifiedReview145.map(r=>({label:r.label,lines:r.candidates,best:r.best})));
+    assert.ok(verified.every(r=>r.label&&r.lines.length===3&&new Set(r.lines.map(v=>v.split(' ')[0])).size===3&&r.lines[0].split(' ')[0]===r.best));
+    await page.locator('#both84').getByText(/not a rating estimate/).first().waitFor();
+
     const book=page.locator('#book141');
     await book.getByText(/You departed.*f3/).waitFor();
     await fit('Opening comparison');

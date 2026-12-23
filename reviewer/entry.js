@@ -10,7 +10,7 @@
   window.addEventListener("hashchange", () => location.reload());
   document.addEventListener("DOMContentLoaded", async () => {
     try {
-      const { enter } = await import("./app.js?v=134");
+      const { enter } = await import("./app.js?v=145");
       enter(pass, closed);
     } catch {
       document.getElementById("gateMsg134").textContent =

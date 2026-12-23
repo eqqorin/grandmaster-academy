@@ -17,7 +17,7 @@ export function analysisInfo(line,count){
   return {depth,rank,kind:score[1],value,pv:variation};
 }
 export function verifyGroup(fen,rows,count){
-  if(!Array.isArray(rows)||rows.length!==count||!rows.length)return null;
+  if(!Array.isArray(rows)||rows.length!==count||!rows.length||!rows[0])return null;
   const depth=rows[0].depth,roots=new Set(),lines=[];
   try{
     for(let i=0;i<count;i++){

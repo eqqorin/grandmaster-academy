@@ -6,6 +6,8 @@ on:
       - '.github/workflows/competitive-qa.yml'
       - 'supabase/**'
       - 'tests/load130.mjs'
+      - 'tests/position-bench145.mjs'
+      - 'tests/position-cache145.mjs'
       - 'tests/fair*.sql'
       - 'tests/moderation135.sql'
       - 'tests/reviewer134.sql'
@@ -24,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Compare chess validation cost on identical legal histories
+        run: node tests/position-bench145.mjs
       - name: Verify 100, 500 and 1,000 isolated clients
         run: |
           set -o pipefail
