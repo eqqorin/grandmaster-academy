@@ -194,10 +194,14 @@ test("promotion requires a selected piece and sends one move including the reque
   const f=fixture(),moves=["a2a4","h7h5","a4a5","h5h4","a5a6","h4h3","a6b7","h3g2"];
   f.showGame(snapshot({moves}),0);
   f.tap("b7");f.tap("a8");
-  const options=f.get("upgrade").children;
-  assert.equal(options.length,4);assert.equal(f.requests.length,0);
+  let options=f.get("upgrade").children;
+  assert.deepEqual(options.map(n=>n.textContent),["Promote to queen","Promote to rook","Promote to bishop","Promote to knight","Cancel promotion"]);
+  assert.equal(f.requests.length,0);
+  options.at(-1).click();
+  assert.equal(f.get("upgrade").children.length,0);assert.equal(f.requests.length,0);
+  f.tap("b7");f.tap("a8");options=f.get("upgrade").children;
   f.reply(snapshot({version:2,moves:[...moves,"b7a8n"]}));
-  options.find(n=>n.textContent==="knight").click();
+  options.find(n=>n.textContent==="Promote to knight").click();
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(f.requests[0][1].move,"b7a8n");
   assert.equal(f.requests.length,1);
@@ -229,4 +233,15 @@ test("switching directly from a checkmate to a resignation removes the previous 
   assert.ok(f.get("liveBoard").querySelector(".mateCrown"));
   f.showGame(snapshot({id:"later",moves:["e2e4"],result:"1-0",reason:"Resignation"}),0);
   assert.equal(f.get("liveBoard").querySelectorAll(".mateCrown").length,0);
+});
+
+test("live action controls retain identity across canonical moves but refresh when a draw offer changes",()=>{
+  const f=fixture();f.showGame(snapshot(),0);
+  const actions=f.get("gameActions"),offer=actions.children.find(n=>n.textContent==="Offer draw");
+  assert.ok(offer);
+  f.showGame(snapshot({version:2,moves:["e2e4"]}),0);
+  assert.equal(actions.children.find(n=>n.textContent==="Offer draw"),offer);
+  f.showGame(snapshot({version:3,moves:["e2e4"],offer:"received"}),0);
+  assert.ok(actions.children.find(n=>n.textContent==="Accept draw"));
+  assert.ok(!actions.children.includes(offer));
 });
