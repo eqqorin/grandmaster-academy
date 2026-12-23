@@ -79,6 +79,19 @@ async function main(){
       pages.set(who,{ctx,page,url,touch});return pages.get(who);
     }
     const w=await player(white),b=await player(black);
+    // Both actual live clients must suspend the practice helper, including
+    // on reload, with no queued engine or notation suggestion.
+    async function assertSuspended171(client){
+      await client.page.waitForFunction(()=>document.getElementById('arena').inert);
+      const flags=await client.page.evaluate(()=>{
+        const el=id=>document.getElementById(id);
+        return [window.inMatch,el('analyze').disabled,el('startSim').disabled,el('learnPanel').hidden,
+          el('entryField167').readOnly,el('entrySubmit167').disabled,el('entryField167').value,
+          el('learnTip').textContent,el('responses').childElementCount,el('aboard').querySelectorAll('.coachSquare').length];
+      });
+      assert.deepEqual(flags,[true,true,true,true,true,true,'','',0,0]);
+    }
+    await Promise.all([assertSuspended171(w),assertSuspended171(b)]);
     const reader=w.page.locator('#liveBoard + .board-reader152');
     await reader.getByText('Accessible board controls',{exact:true}).click();
     await reader.getByRole('button',{name:'Read position',exact:true}).click();
@@ -110,13 +123,13 @@ async function main(){
     await square(w,'d2').focus();await w.page.keyboard.press('Enter');await square(w,'d4').focus();await w.page.keyboard.press('Enter');
     assert.equal(writes.filter(x=>x.who===white).length,1);
     holdReads=false;releaseReads();
-    await notation(w,'e4');await notation(b,'e5');await notation(w,'e5');
+    await notation(w,'e4');await notation(b,'e5');await notation(w,'e5');await assertSuspended171(w);
     await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='polling');
     assert.equal(await w.page.locator('#liveBoard').getAttribute('aria-disabled'),'false');
     assert.equal(writes.length,2);assert.deepEqual(writes.map(x=>x.body.move),['e2e4','e7e5']);
     const stale=await rpc(white,writes[0].body);assert.match(stale.error,/Stale/i);
     // Reload both clients after confirmed moves; the server remains authoritative.
-    await w.page.reload();await w.page.locator('#liveBoard [data-square=e4]').waitFor();await notation(w,'e5');
+    await w.page.reload();await w.page.locator('#liveBoard [data-square=e4]').waitFor();await notation(w,'e5');await assertSuspended171(w);
     assert.equal(await square(w,'e4').getAttribute('data-piece-signature'),'wp');
     assert.equal(await square(w,'e5').getAttribute('data-piece-signature'),'bp');
     // Browser offline-to-online transition also requires a fresh snapshot.

@@ -173,6 +173,28 @@ async function check(browser,w,homeOnly=false){
     await arena167.locator('#learnIdea').click();
     await tip168.getByText(/White has Qxf7#/).waitFor();
     const defense168=(await tip168.innerText()).split(' · ')[0];
+    // Simulate the real event ordering: liveStart fires before inMatch is set.
+    await input167.fill('a6');
+    const frozen171=await page.evaluate(()=>{
+      const el=id=>document.getElementById(id);
+      const before=el('ahistory').textContent;
+      window.dispatchEvent(new Event('liveStart'));
+      const state={inert:el('arena').inert,disabled:el('analyze').disabled,
+        hidden:el('learnPanel').hidden,tip:el('learnTip').textContent,highlights:el('aboard').querySelectorAll('.coachSquare').length,
+        typed:el('entryField167').value,locked:el('entryField167').readOnly};
+      window.inMatch=true;
+      el('entryForm167').requestSubmit();
+      state.unchanged=before===el('ahistory').textContent;
+      return state;
+    });
+    assert.deepEqual(frozen171,{inert:true,disabled:true,hidden:true,tip:'',highlights:0,typed:'',locked:true,unchanged:true});
+    await page.evaluate(()=>{window.inMatch=false;page('home');page('arena')});
+    await arena167.locator('#learnIdea').waitFor();
+    assert.equal(await input167.evaluate(e=>e.readOnly),false);
+    assert.equal(await input167.inputValue(),'');
+    assert.equal(await arena167.locator('#learnIdea').getAttribute('aria-pressed'),'false');
+    await arena167.locator('#learnIdea').click();
+    await tip168.getByText(/White has Qxf7#/).waitFor();
     await input167.fill(defense168);await input167.press('Enter');
     assert.equal(await arena167.locator('#learnIdea').getAttribute('aria-pressed'),'false');
     assert.doesNotMatch(await tip168.innerText(),/White has Qxf7#/);
