@@ -78,6 +78,17 @@ async function initialize133(worker,signal) {
 async function compare(worker,moves,row,signal,nodeBudget=0) {
   let limited=false;
   const ranks=[];
+  // Resumed server plans store signed ply numbers only. Reconstruct the
+  // pre-move position once so both variations start from the same board.
+  let position=row.fen;
+  if(position==null){
+    const replay=new Chess();
+    for(const u of moves.slice(0,row.ply-1)){
+      const played=replay.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
+      if(played.lan!==u)throw Error("Invalid game record.");
+    }
+    position=replay.fen();
+  }
   // Treat an entire exact-depth variation as evidence only after replaying it.
   // A legal root with an impossible continuation is not a valid comparison.
   function legalVariation(line){
@@ -85,7 +96,7 @@ async function compare(worker,moves,row,signal,nodeBudget=0) {
     const pv=suffix?.trim().split(/\s+/);
     if(!pv?.length||pv.length>96||pv.some(move=>!movePattern.test(move)))
       throw Error("Invalid engine comparison variation.");
-    const board=new Chess(row.fen);
+    const board=new Chess(position);
     try{
       for(const u of pv){
         const played=board.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
