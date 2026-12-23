@@ -160,19 +160,18 @@ body.member94[data-ui] #dashboard62 :is(.play78,.quickEntry79) {
   box-shadow:none!important;
   container-type:inline-size;
 }
-#dashboard62 #homePreview184>span {position:relative}
-#homePreview184>span[data-rank]::before,
-#homePreview184>span[data-file]::after {
-  position:absolute;
-  font:650 clamp(9px,2.5cqw,13px)/1 var(--studio-font);
-  color:color-mix(in srgb,var(--dark,#405f4d) 85%,#000);
-  z-index:1;
-  pointer-events:none;
+.previewGrid184 {
+  display:grid;grid-template-columns:14px minmax(0,1fr);
+  grid-template-rows:auto 15px;gap:2px;min-width:0;
+  direction:ltr;
 }
-#homePreview184>span[data-rank]::before {content:attr(data-rank);inset:3px auto auto 3px}
-#homePreview184>span[data-file]::after {content:attr(data-file);inset:auto 3px 3px auto}
-#homePreview184>span.night67:is([data-rank],[data-file])::before,
-#homePreview184>span.night67:is([data-rank],[data-file])::after {color:var(--light,#f0e8d6)}
+.previewRanks184,.previewFiles184 {
+  color:var(--ui-muted);font:600 11px/1 var(--studio-font);
+  display:grid;place-items:center;
+}
+.previewRanks184 {grid-column:1;grid-row:1;grid-template-rows:repeat(8,minmax(0,1fr))}
+.previewFiles184 {grid-column:2;grid-row:2;grid-template-columns:repeat(8,minmax(0,1fr))}
+#dashboard62 #homePreview184 {grid-column:2;grid-row:1}
 .preview184 figcaption {color:var(--ui-muted);font-size:12px;margin-top:6px;text-align:center}
 body[data-ui] #dashboard62 .playStage184 .quickEntry79 {
   padding:0!important;min-height:0!important;background:none!important;
@@ -267,7 +266,7 @@ body.member94[data-ui] #dashboard62 #recommend78 #recName78 {font-family:var(--s
     padding-inline-start:var(--studio-rail)!important;
   }
   body.member94[data-ui]:not(.locked81,[data-focus84]) .academy-install-bar {
-    position:fixed;inset:0 auto 0 0;
+    position:fixed;inset-block:0;inset-inline-start:0;inset-inline-end:auto;
     width:var(--studio-rail);height:100vh;height:100dvh;
     padding:18px 10px!important;
     display:flex!important;flex-direction:column;align-items:stretch!important;
@@ -337,3 +336,10 @@ body.locked81.visit86 #landing86 :is(#filmBoard90,.diagram86) {box-shadow:none!i
 body.locked81 #access90 #credentials :is(#registerPlayer,#passwordLogin) {
   background:#76b8a9!important;color:#102723!important;box-shadow:none!important;
 }
+
+/* Visual QA: replace remaining legacy bot artwork surface and keep labels outside pieces. */
+body.member94[data-ui] #dashboard62 .deck78 #recommend78:is([data-bot124]):not([data-bot124=""]) {
+  --ui-text:inherit;--ui-muted:inherit;--ui-accent:inherit;
+  background:var(--ui-panel)!important;min-height:0;color:var(--ui-text);
+}
+body.member94[data-ui] #dashboard62 #gate124 {background:var(--ui-panel)!important}

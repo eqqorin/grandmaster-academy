@@ -82,6 +82,8 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await preview.locator('[data-square]').count(),64);
         assert.equal(await preview.locator('[data-rank]').count(),8);
         assert.equal(await preview.locator('[data-file]').count(),8);
+        assert.equal(await page.locator('.previewRanks184 span').count(),8);
+        assert.equal(await page.locator('.previewFiles184 span').count(),8);
         const box=await preview.boundingBox();
         assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
         if(width<=720){
@@ -92,6 +94,7 @@ async function check(browser,w,homeOnly=false){
         }
         if(width===390){
           fs.mkdirSync('test-artifacts',{recursive:true});
+          await page.evaluate(()=>window.scrollTo(0,0));
           await page.screenshot({path:'test-artifacts/home-mobile-'+process.env.ENGINE+'.png',fullPage:true,animations:'disabled'});
         }
         assert.equal(await page.locator('#showLobby96').count(),1);
@@ -132,6 +135,7 @@ async function check(browser,w,homeOnly=false){
       assert.ok(await page.locator('.rail77 [data-route=analysisBoard]').isVisible());
       assert.equal(await page.locator('.rail77 [data-route=home]').getAttribute('aria-current'),'page');
       fs.mkdirSync('test-artifacts',{recursive:true});
+      await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:'test-artifacts/home-desktop-'+process.env.ENGINE+'.png',fullPage:true,animations:'disabled'});
       await page.locator('.rail77 [data-route=study]').click();
       await btn(hub,'+ New study').waitFor({state:'visible'});
