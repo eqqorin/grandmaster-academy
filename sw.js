@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "181";
+const cacheName = prefix + "182";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -16,7 +16,7 @@ const files = [
   "learn141.js?v=170", "progress141.js", "strategy141.js", "social141.js", "social141.css",
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
   "workspace140.js?v=170", "workspace140.css?v=154", "sync140.js?v=141", "studio140.js?v=162", "studio140.css",
-  "studio-tree140.js", "coach140.js?v=153", "coach140.css?v=142", "engine140.js", "notebooks140.js",
+  "studio-tree140.js", "coach140.js?v=153", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=179", "fair-engine126.mjs?v=179",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
@@ -104,7 +104,7 @@ const packUrls = new Set(packFiles.map(absolute));
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
   const {pathname, searchParams} = new URL(url);
-  return !searchParams.has("v") || /\/(?:account|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97)\.js$/.test(pathname)
+  return !searchParams.has("v") || /\/(?:account|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97|coach140)\.js$/.test(pathname)
     ? "reload" : "default";
 }
 self.addEventListener("install", event => {

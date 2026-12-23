@@ -4,6 +4,7 @@ import { strategyIntent, strategy, lineInsight } from "./strategy141.js";
 import { dialogueMemory, dialogueRequest, localInterpret, contrast } from "./dialogue142.js";
 import { books } from "./books.js?v=65";
 import { coachDailyPlan } from "./coach-focus153.js";
+import { openingCoachPlan } from "./opening-coach182.js";
 
 // Local coaching combines a legal move tree, engine comparisons, and the
 // Academy's existing per-profile records. Chat text never goes to an API.
@@ -54,6 +55,7 @@ const habits={
 };
 const topics={mate:"mates in one",capture:"captures",check:"checks",blunder:"blunders"};
 export function personalPlan({cards,games},openings=false){
+  if(openings)return openingCoachPlan(games).text;
   const pending=cards.filter(c=>!c.solved || (Number.isInteger(c.dueDay)&&c.dueDay<=day()));
   const n=games.length;
   const issues=Object.keys(habits).map(key=>{
@@ -67,18 +69,6 @@ export function personalPlan({cards,games},openings=false){
     return {key,affected,total,missed};
   }).sort((a,b)=>b.affected-a.affected||b.missed-a.missed);
   const {key,missed,total}=issues[0];
-  const phases=games.filter(g=>Number.isFinite(g.opening?.score)&&g.opening.n>0);
-  const accuracy=phases.length?Math.round(phases.reduce((s,g)=>s+g.opening.n*g.opening.score,0)/phases.reduce((s,g)=>s+g.opening.n,0)):null;
-  if(openings) {
-    const choice=missed && ["mate","check","capture"].includes(key)
-      ? "For White, try the Italian Game (1.e4 e5 2.Nf3 Nc6 3.Bc4). Practice spotting threats to f7."
-      : "For White, try the Queen’s Gambit (1.d4 d5 2.c4). Study how a pawn move challenges the center.";
-    const first=games.filter(g=>g.side==="w" && g.start===new Chess().fen()).map(g=>g.moves?.split?.(" ")[0]);
-    const counts=["e2e4","d2d4","c2c4","g1f3"].map(move=>({move,total:first.filter(m=>m===move).length})).sort((a,b)=>b.total-a.total);
-    const lead=counts[0];
-    const history=lead.total>=2?"You started "+lead.total+" reviewed games as White with "+new Chess().move(lead.move).san+". ":"";
-    return (accuracy===null?"I need reviewed opening moves to assess your play.": "Across "+phases.length+" reviewed opening"+(phases.length===1?"":"s")+", your average move accuracy was "+accuracy+"%.")+" "+history+choice+" As Black, answer 1.e4 with 1...e5 and practice defending the center. Try these in Openings before choosing a repertoire.";
-  }
   const focus=missed?topics[key]:"piece safety";
   const history=missed?"Across "+n+" reviewed game"+(n===1?"":"s")+", I counted "+(key==="blunder"?missed+" blunders in "+total+" moves.":"misses on "+missed+" of "+total+" chances involving "+focus+"."):
     n?"No recurring miss is clear in the available review data.":"Review a completed game and choose your side so I can personalize your next session.";
@@ -431,16 +421,16 @@ export function mountCoach(host,options={}){
       shortcuts.replaceChildren();
       const saved=memory(),opening=type==="openings";
       const daily=opening?null:coachDailyPlan({records:saved.games,cards:saved.cards,rating:options.rating});
-      const plan=opening?personalPlan(saved,true):daily.text;
+      const repertoire=opening?openingCoachPlan(saved.games):null;
+      const plan=repertoire?repertoire.text:daily.text;
       const parent=message(q,plan);
       if(parent&&options.onPractice){
-        const italian=opening&&plan.includes("Italian Game");
-        const label=opening?(italian?"Practice the Italian":"Practice the Queen’s Gambit"):"Open weekly coaching";
+        const label=repertoire?"Practice "+repertoire.title+" as "+side(repertoire.side):"Open weekly coaching";
         const group=add(parent,"div",null,"c14-tools");
         if(daily?.lesson)button(group,"Train this focus",()=>{if(safe())options.onPractice(daily.lesson,daily.recall);});
         if(daily?.pending&&options.onMistakes)button(group,"Open my review positions",()=>{if(safe())options.onMistakes();});
         button(group,label,()=>{
-          if(safe())options.onPractice(opening?(italian?"opening-1-a":"opening-5-a"):null);
+          if(safe())options.onPractice(repertoire?.lesson??null);
         });
         log.scrollTop=log.scrollHeight;
       }
