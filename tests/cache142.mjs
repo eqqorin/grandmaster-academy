@@ -11,10 +11,10 @@ function make(){
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'170',prefix+'171',prefix+'172',prefix+'173',prefix+'174',prefix+'puzzle-packs-v1','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'170',prefix+'171',prefix+'172',prefix+'173',prefix+'174',prefix+'175',prefix+'puzzle-packs-v1','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.ok([prefix+'174',prefix+'puzzle-packs-v1'].includes(name));
+        assert.ok([prefix+'175',prefix+'puzzle-packs-v1'].includes(name));
         const entries = name.endsWith('puzzle-packs-v1') ? packs : saved;
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
@@ -36,10 +36,10 @@ function make(){
   }
   return {files:temp.files142,packFiles:temp.packs157,send,removed,installed,fetches,packs};
 }
-test('v174 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v175 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'170',prefix+'171',prefix+'172',prefix+'173']);
+  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'170',prefix+'171',prefix+'172',prefix+'173',prefix+'174']);
   assert.ok(installed.includes('workspace140.css?v=154'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
@@ -80,7 +80,7 @@ test('public game data caches on first use, credentials, peer information and no
   await get('training.js?v=123');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('online.js?v=125');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('extra97.js?v=97');assert.equal(fetches.at(-1)[1].cache,'reload');
-  for(const module of ['analysis144.js','multi-engine144.js']){
+  for(const module of ['analysis144.js','multi-engine144.js','positions143.js']){
     assert.equal(await (await get(module)).text(),'test');
     assert.equal(fetches.at(-1)[1].cache,'reload');
   }
