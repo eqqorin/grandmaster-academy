@@ -54,3 +54,24 @@ for(const san of ['Nf3','Nf6','Ng1','Ng8','Nf3','Nf6','Ng1','Ng8'])drawn.move(sa
 assert.equal(ideaFor(drawn),null);
 assert.equal(ideaFor(new Chess('4k3/8/8/8/8/8/8/4K3 w - - 0 1')),null);
 console.log('PASS mate-threat defenses, verified counterexamples, underpromotion and terminal draws');
+
+// Ra8+ would draw for the third time, even though a stand-alone FEN cannot
+// reveal that history. The winning player needs a non-repeating example.
+for(const [fen,cycle,check] of [
+  ['R3k3/8/8/8/8/8/8/4K3 b - - 1 1',['Kd7','Ra1','Ke8'],'Ra8+'],
+  ['4k3/8/8/8/8/8/8/r3K3 w - - 1 1',['Kd2','Ra8','Ke1'],'Ra1+'],
+]){
+  const repetition=new Chess(fen);
+  for(const san of [...cycle,check,...cycle])repetition.move(san);
+  assert.equal(repetition.isGameOver(),false);
+  const originalFen=repetition.fen(),originalPgn=repetition.pgn();
+  // The identical placement without the history must not invent a draw.
+  assert.equal(ideaFor(new Chess(originalFen)).move.san,check);
+  repetition.move(check);assert(repetition.isThreefoldRepetition());repetition.undo();
+  const repeatedIdea=ideaFor(repetition);
+  assert.equal(repetition.fen(),originalFen);assert.equal(repetition.pgn(),originalPgn);
+  assert.ok(repeatedIdea.answer.includes(check+' would draw by threefold repetition'));
+  repetition.move(repeatedIdea.move.lan);assert(!repetition.isThreefoldRepetition());
+}
+console.log('PASS practice coach preserves the winning position instead of recommending a threefold draw');
+

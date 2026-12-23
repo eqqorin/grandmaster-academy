@@ -3,7 +3,7 @@ import { mountPracticeEntry } from "./practice-entry167.js?v=173";
 import { choosePracticeMove } from "./practice-bot139.js?v=166";
 import { liveInput } from "./live-input.js?v=117";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=170";
-import { ideaFor } from "./move-coach.js?v=168";
+import { ideaFor } from "./move-coach.js?v=176";
 import {premoves} from "./premove.js?v=139";
 function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
