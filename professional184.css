@@ -1,0 +1,174 @@
+/* Professional member interface, v184.
+ * Presentation only: chess rules, board colors, pieces, account and scores are untouched.
+ * Kept as a final source sheet so legacy generated sheets can be rebuilt independently.
+ */
+body.member94[data-ui] {
+  --sans94:AcademySans,system-ui,sans-serif;
+  --title92:var(--sans94);--title94:var(--sans94);
+  --surface94:var(--ui-panel);--hair94:var(--ui-line);--glow94:var(--ui-line);
+  --soft94:color-mix(in srgb,var(--ui-accent) 10%,transparent);
+  --lift92:none;
+  font-family:var(--sans94);
+}
+body.member94[data-ui=dark] {
+  --ui-bg:#15181c;--ui-panel:#20252b;--ui-line:#3b444e;
+  --ui-text:#f1f3f5;--ui-muted:#b1bbc5;--ui-accent:#d9b77c;
+  --ui-action:#d9b77c;--ui-ink:#201b13;--control78:#2b333c;
+  --proText184:#f1f3f5;--proMuted184:#b1bbc5;--proAccent184:#d9b77c;
+}
+body.member94[data-ui=light] {
+  --ui-bg:#f4f4f1;--ui-panel:#fff;--ui-line:#d2d8dd;
+  --ui-text:#20272e;--ui-muted:#59636d;--ui-accent:#795821;
+  --ui-action:#795821;--ui-ink:#fff;--control78:#edf0f2;
+  --proText184:#20272e;--proMuted184:#59636d;--proAccent184:#795821;
+}
+body.member94[data-ui]:not(.locked81,.economy84,[data-focus84]):has(main>section:not(.hidden)),
+body.member94[data-ui]:not(.locked81,.economy84,[data-focus84]):has(main>:is(#home,#paths,#coach,#rush):not(.hidden)) {
+  background-image:none!important;background-color:var(--ui-bg)!important
+}
+body.member94[data-ui] .academy-install-bar {
+  background:var(--ui-panel)!important;border-bottom:1px solid var(--ui-line)!important;box-shadow:none!important;
+}
+body.member94[data-ui] .academy-install-bar .rail77 .railItem77 {
+  border-radius:7px;font-weight:600;letter-spacing:0;
+}
+body.member94[data-ui] .academy-install-bar .rail77 button[aria-current] {
+  color:var(--ui-accent)!important;background:var(--soft94)!important;
+}
+body.member94[data-ui] #myAccount78 {
+  border-radius:8px;box-shadow:none!important;border:1px solid var(--ui-line)!important;
+}
+@media(min-width:721px) {
+  /* Friends and Help remain in the searchable More menu. */
+  body.member94[data-ui] .utilities78 .railItem77:is([data-icon=community],[data-icon=help]) {display:none!important}
+}
+body.member94[data-ui] nav.royal-bottom {
+  background:var(--ui-panel)!important;border-color:var(--ui-line)!important;box-shadow:none!important;
+}
+body.member94[data-ui] nav.royal-bottom button {
+  min-height:48px;color:var(--ui-muted)!important;font-weight:650;
+}
+body.member94[data-ui] nav.royal-bottom button.active {
+  background:var(--soft94)!important;color:var(--ui-accent)!important;
+}
+/* Gold is reserved for meaningful actions, not large decorative panels. */
+body.member94[data-ui] #dashboard62 :is(.play78,.card78,.block78,#focus79,#gate124) {
+  border-color:var(--ui-line)!important;box-shadow:none!important;border-radius:10px;
+  background:var(--ui-panel)!important;
+}
+body.member94 #dashboard62 #gate124::before,body.member94 #dashboard62 #gate124::after {display:none}
+body.member94 #dashboard62 #gate124 #user78 {font-weight:700}
+body.member94 #dashboard62 #gate124 #xpFill124 {background:var(--ui-accent)}
+body.member94 #dashboard62 #gate124 #ways115 button {min-height:44px}
+body.member94:not(.economy84) #dashboard62 .quickEntry79,body.member94.economy84 #dashboard62 .quickEntry79 {
+  background:none!important;min-height:0!important;padding:clamp(16px,2.4cqw,24px)!important;
+  display:grid;align-content:start;gap:10px;grid-template-columns:minmax(0,1fr);
+}
+body.member94 #dashboard62 .label79 {
+  color:var(--ui-muted)!important;text-transform:none;letter-spacing:0!important;font-size:13px;font-weight:600;
+}
+body.member94 #dashboard62 .label79::before {display:none}
+body.member94 #dashboard62 .play78 h1 {
+  color:var(--ui-text)!important;font:700 clamp(25px,3.6cqw,34px)/1.16 var(--sans94)!important;
+  letter-spacing:-.035em!important;margin:0 0 4px!important;
+}
+body.member94 #dashboard62 .word94 {font:inherit;color:inherit}
+body.member94 #dashboard62 :is(.clocks78,#start78) {width:100%;min-width:0;max-width:none;margin:0}
+body.member94 #dashboard62 .clocks78 button {
+  color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;
+  background:var(--control78)!important;border-radius:7px;min-height:44px;
+}
+body.member94 #dashboard62 .clocks78 button[aria-pressed=true] {
+  color:var(--ui-accent)!important;border-color:var(--ui-accent)!important;background:var(--soft94)!important;
+}
+body.member94 #dashboard62 #start78 {
+  background:var(--ui-action)!important;color:var(--ui-ink)!important;min-height:48px;border-radius:7px;
+  font-size:16px;box-shadow:none!important;
+}
+body.member94 #dashboard62 .links78 {
+  background:var(--ui-panel)!important;border-color:var(--ui-line)!important;padding:4px;
+}
+body.member94 #dashboard62 .links78 button {
+  color:var(--ui-text)!important;min-height:48px;white-space:normal;line-height:1.2;
+}
+body.member94 #dashboard62 .links78 button+button {border-color:var(--ui-line)!important}
+body.member94 #dashboard62 .links78 .icon78 {color:var(--ui-muted)}
+body.member94 #dashboard62 :is(#focusTitle79,.block78 h2) {
+  color:var(--ui-text)!important;font:700 clamp(17px,2cqw,21px)/1.25 var(--sans94)!important;letter-spacing:-.017em;
+}
+body.member94 #dashboard62 :is(.card78,#recommend78,#today67,#daily78) .wood78:not(:empty) {
+  display:grid!important;flex:0 0 auto;width:clamp(54px,8cqw,80px);aspect-ratio:1;box-shadow:none!important
+}
+body.member94:not(.boards94) #dashboard62 :is(.card78,#recommend78,#today67,#daily78) .wood78:not(:empty) {display:grid!important}
+body.member94 #dashboard62 :is(.card78,#recommend78,#today67,#daily78) .wood78:empty {display:none!important}
+body.member94:not(.boards94,.economy84) #dashboard62 .medal94,
+body.member94 #dashboard62 .medal94,body.member94:not(.economy84) #dashboard62 #homePlan84::before {display:none!important;content:none!important}
+body.member94 #dashboard62 .card78 {align-items:center;gap:12px;min-height:76px}
+body.member94 #dashboard62 .card78 .caption78 {align-content:center;text-align:start}
+body.member94 #dashboard62 .card78 .face78 {font-size:12px;color:var(--ui-muted);text-transform:none;letter-spacing:0}
+body.member94 #dashboard62 #homePlan84 {padding:16px;background:var(--ui-panel)!important;border-color:var(--ui-line)!important}
+body.member94 #dashboard62 #homeTag84 {letter-spacing:0;text-transform:none;color:var(--ui-muted)}
+body.member94 #dashboard62 #homeFocus84 {font-family:var(--sans94)}
+body.member94:not(.boards94,.economy84) #dashboard62 #recommend78,
+body.member94:not(.boards94) #dashboard62 .deck78 #recommend78:is([data-bot124]):not([data-bot124=""]) {
+  background:var(--ui-panel)!important;min-height:0;
+  --ui-text:var(--proText184);--ui-muted:var(--proMuted184);--ui-accent:var(--proAccent184);
+}
+body.member94:not(.boards94) #recommend78:not([data-bot124=""])::before,
+body.member94:not(.boards94) #recommend78:not([data-bot124=""])::after {content:none!important;display:none!important}
+body.member94:not(.boards94) #recommend78:not([data-bot124=""]) .info78 {width:auto;min-width:0;text-shadow:none;flex:1}
+body.member94:not(.boards94) #dashboard62 #recommend78:not([data-bot124=""]) #recHeading78 {
+  font:700 clamp(17px,2cqw,21px)/1.25 var(--sans94)!important;
+  text-transform:none;letter-spacing:0!important;color:var(--ui-text)!important
+}
+body.member94 #dashboard62 .deck78 #recommend78 .heading78 button {
+  border-radius:7px;min-width:44px;min-height:44px;background:var(--control78)!important;color:var(--ui-text)!important;
+}
+body.member94 #dashboard62 #today67 {grid-template-columns:minmax(0,1fr) auto}
+body.member94 #dashboard62 #today67:not(:has(#peek67:not(:empty))) {grid-template-columns:minmax(0,1fr)}
+body.member94 #dashboard62 #today67 #kicker67 {letter-spacing:0;text-transform:none;font-size:12px;color:var(--ui-muted)}
+body.member94 #dashboard62 #daily78 a {min-height:56px}
+body.member94 #dashboard62 .extras78 button {min-height:44px}
+/* Keep member-to-member chat; remove the redundant automated promotional prompt. */
+body.member94 #lounge96 #prompt96 {display:none!important}
+body.member94 #lounge96 {background:var(--ui-panel)!important;border-color:var(--ui-line)!important;box-shadow:none!important}
+body.member94 #tools62 {
+  background:var(--ui-panel)!important;width:min(95vw,440px);box-shadow:0 12px 48px #0004;border-color:var(--ui-line);
+}
+body.member94 #tools62 .toolsHead62 {
+  background:var(--ui-panel)!important;border-bottom:1px solid var(--ui-line);
+  padding-bottom:14px;
+}
+body.member94 #tools62 .toolsHead62 strong {font-size:18px;font-family:var(--sans94);font-weight:700}
+body.member94 #tools62 .toolsHead62 button {min-width:44px;min-height:44px}
+body.member94 #tools62 .toolsHead62 input {background:var(--ui-bg);min-height:44px;font-size:16px}
+body.member94 #tools62 #nav.royal-open {padding:4px 14px calc(24px + env(safe-area-inset-bottom));gap:0;grid-template-columns:1fr}
+body.member94 #tools62 #nav.royal-open details[data-group] {border-bottom:1px solid var(--ui-line)}
+body.member94 #tools62 #nav summary {min-height:50px;font-size:15px;font-weight:650;padding-inline:10px}
+body.member94 #tools62 #nav.royal-open details .toolRows66 {background:var(--ui-bg);border-radius:7px;padding:4px}
+body.member94 #tools62 #nav.royal-open details .toolRows66 button {
+  min-height:46px;font-size:15px;gap:12px;border-radius:6px;
+}
+body.member94 #tools62 #nav.royal-open details .toolRows66 button[hidden] {display:none!important}
+body.member94 #tools62 #nav.royal-open .toolRows66 button svg {
+  display:block!important;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--ui-muted)
+}
+body.member94 #tools62 #nav.royal-open .toolRows66 button.active {background:var(--soft94)!important;color:var(--ui-accent)!important}
+body.member94 #tools62 :is(button,summary,input):focus-visible {outline:2px solid var(--ui-accent);outline-offset:-2px}
+@container(min-width:1000px) {
+  body.member94 #dashboard62 .quickEntry79 {grid-template-columns:minmax(0,1fr) minmax(200px,1fr);grid-template-areas:"label controls" "title action";gap:5px 20px;align-items:center}
+  body.member94 #dashboard62 .quickEntry79 .label79 {grid-area:label}
+  body.member94 #dashboard62 .quickEntry79 h1 {grid-area:title}
+  body.member94 #dashboard62 .quickEntry79 .clocks78 {grid-area:controls}
+  body.member94 #dashboard62 .quickEntry79 #start78 {grid-area:action}
+}
+@container(max-width:665px) {
+  body.member94 #dashboard62 .quickEntry79 {padding:16px!important}
+  body.member94 #dashboard62 .links78 button {font-size:12px;padding-inline:3px}
+  body.member94 #dashboard62 .card78 {padding:12px;gap:9px;flex-direction:row;align-items:center}
+  body.member94 #dashboard62 .card78 .wood78:not(:empty) {width:46px}
+  body.member94 #dashboard62 #homePlan84 {padding:14px!important}
+}
+@container(max-width:345px) {
+  body.member94 #dashboard62 .card78 {flex-direction:column;align-items:flex-start}
+}

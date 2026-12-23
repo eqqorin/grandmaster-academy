@@ -3,12 +3,12 @@
   const groups = [
     ["Play", ["online","arena"]],
     ["Puzzles", ["lab","double97","rush","dailyThree","guessElo","captures","tactics"]],
-    ["Learn", ["coach","paths","study","creator"]],
-    ["Games & review", ["journal84","watch","gameReview","analysisBoard","review"]],
+    ["Learn & study", ["coach","paths","study","creator"]],
+    ["Games & analysis", ["journal84","watch","gameReview","analysisBoard","review"]],
     ["Community", ["players","circle"]],
-    ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
+    ["Chess tools", ["importGame","editor","scanner","chessClock","endings"]],
     ["Openings", ["library","train"]],
-    ["Account & help", ["account","progress","activity66","settings","support"]],
+    ["Account & support", ["account","progress","activity66","settings","support"]],
   ];
   const rush = document.createElement("button");
   rush.dataset.page = "rush";
@@ -174,7 +174,7 @@
   dismiss.setAttribute("aria-label", "Close menu");
   const search = document.createElement("input");
   search.type = "search";
-  search.placeholder = "Find a tool";
+  search.placeholder = "Find a page or tool";
   search.setAttribute("aria-label", "Find a tool");
   top.append(title, dismiss, search);
   drawer.append(top);
@@ -229,6 +229,10 @@
     }
     empty.hidden = !!count;
   };
+  function expandCurrent() {
+    const section = sections.find(s => s.querySelector("button.active")) || sections[0];
+    if (section) section.open = true;
+  }
   function close() {
     if (!drawer.open) return;
     drawer.close();
@@ -267,6 +271,7 @@
     }
     nav.append(empty);
     filter();
+    if (focusSearch !== true) expandCurrent();
     document.body.classList.add("toolsOpen62");
     dismiss.autofocus=true;
     drawer.showModal();
@@ -274,7 +279,7 @@
     menu.setAttribute("aria-expanded","true");
     drawer.scrollTop = 0;
   }
-  search.oninput = () => {filter();drawer.scrollTop=0};
+  search.oninput = () => {filter();if(!search.value.trim()) expandCurrent();drawer.scrollTop=0};
 
   dismiss.onclick = close;
   drawer.oncancel = (e) => {

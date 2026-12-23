@@ -1,4 +1,4 @@
-name: v183 release parity checks
+name: v184 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -157,3 +157,28 @@ jobs:
           if [ "${{ matrix.engine }}" = webkit ]; then npx playwright install --with-deps webkit; else npx playwright install --with-deps chrome; fi
       - run: ENGINE=${{ matrix.engine }} node tests/rush183.cjs
       - run: ENGINE=${{ matrix.engine }} node tests/game-modes183.cjs
+
+  design-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          if [ "${{ matrix.engine }}" = webkit ]; then npx playwright install --with-deps webkit; else npx playwright install --with-deps chrome; fi
+      - run: ENGINE=${{ matrix.engine }} node tests/professional184.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-v184-${{ matrix.engine }}-previews
+          path: artifacts/*.png
+          retention-days: 14
