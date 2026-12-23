@@ -75,6 +75,7 @@ async function initialize133(worker,signal) {
 async function compare(worker,moves,row,signal,nodeBudget=0) {
   let limited=false;
   const ranks=[];
+  const legal = new Set(new Chess(row.fen).moves({verbose:true}).map(move=>move.lan));
   await exchange(worker,[
     "ucinewgame",
     "position startpos moves "+moves.slice(0,row.ply-1).join(" "),
@@ -94,7 +95,12 @@ async function compare(worker,moves,row,signal,nodeBudget=0) {
     const score=line.match(/\bscore (cp|mate) (-?\d+)/),move=line.match(/\bpv (\S+)/)?.[1];
     // Mate distances and bounds are not exact centipawn comparisons.
     const exact=score?.[1]==="cp"&&!/\b(upperbound|lowerbound)\b/.test(line);
-    if(score&&movePattern.test(move))ranks[rank]={move,cp:exact?Number(score[2]):null};
+    if(score&&movePattern.test(move)){
+      if(!legal.has(move))throw Error("Illegal engine comparison move.");
+      const cp=Number(score[2]);
+      if(!Number.isSafeInteger(cp))throw Error("Invalid engine comparison score.");
+      ranks[rank]={move,cp:exact?cp:null};
+    }
   },signal);
   if(limited)return null;
   const [,top,second]=ranks;

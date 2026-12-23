@@ -169,7 +169,7 @@ async function scan(selected){
   stop.hidden=false;bar.inert=results.inert=true;
   try{
     status.textContent="Preparing Stockfish 19 Lite…";
-    const {analyze126}=await import("./fair-engine126.mjs?v=133");
+    const {analyze126}=await import("./fair-engine126.mjs?v=159");
     const rows=selected || (await call("dashboard",{filter:"unscanned",page:0})).games.slice(0,5);
     for(const g of rows){
       if(!current()||signal.aborted)break;
