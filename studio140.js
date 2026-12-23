@@ -41,17 +41,38 @@ export function dueDate(prior,success,now=Date.now()){
   const streak=success?Math.min(6,(prior?.streak||0)+1):0;
   return {streak,due:now+[600000,86400000,259200000,604800000,1209600000,2592000000,5184000000][streak]};
 }
+// Search only the already-open document. Keep paths and chapter indexes so
+// a result can be resolved through follow(), never creating a new variation.
+export function studyMatches(chapters,query,limit=50){
+  const terms=String(query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length||terms.join('').length<2||terms.join('').length>120)return [];
+  const results=[];
+  for(const [index,c] of chapters.entries()){
+    const stack=[{node:c.root,parent:null}];
+    while(stack.length){
+      const item=stack.pop(),n=item.node;
+      const hay=[item.parent?'':c.title,n.san,n.note,n.question].filter(Boolean).join(' ').toLowerCase();
+      if(terms.every(t=>hay.includes(t))){
+        const history=[];for(let p=item;p?.parent;p=p.parent)history.push(p.node.san);
+        results.push({index,history:history.reverse(),chapter:c.title,san:n.san||'Start',text:String(n.note||n.question||'').slice(0,150)});
+        if(results.length>=limit)return results;
+      }
+      for(let i=n.kids.length-1;i>=0;i--)stack.push({node:n.kids[i],parent:item});
+    }
+  }
+  return results;
+}
 export function mountStudio(host,book,options={}){
   const chapters=book.chapters?.length?book.chapters.map(normalizeChapter):[chapter('Chapter 1')];
   book.chapters=chapters;
   const guided=Boolean(options.quizOnly),editable=!options.readonly&&!guided;
-  let destroyed=false,credit=true;
+  let destroyed=false,credit=true,undoDeletion=null;
   let ci=0,c=chapters[0],game=new Chess(c.fen),path=[c.root],node=c.root,flipped=false,source='',tool='move',color='G';
   let quiz=null,side='both',promptOnly=guided||Boolean(options.promptOnly),down='',promotion=null;
   const key='studio140-recall:'+options.practiceKey;
   let records={};
   try{if(!guided&&options.practiceKey)records=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
-  const change=()=>editable&&options.change?.(book);
+  const change=()=>{if(editable){undoDeletion=null;panel.querySelector('.st-undo')?.remove();options.change?.(book)}};
   const position=()=>({fen:game.fen(),previousFen:game.history({verbose:true}).at(-1)?.before||null,san:node.san||'',history:game.history(),chapter:c.title,index:ci,practicing:!!quiz});
   host.replaceChildren();
   const studio=add(host,'div','','studio140'),header=add(studio,'div','','st-row st-top');
@@ -164,6 +185,24 @@ export function mountStudio(host,book,options={}){
     }
     return jump(nodes,index);
   }
+  function searchTools(){
+    const details=add(panel,'details');add(details,'summary','Find in study');
+    const input=add(details,'input');input.type='search';input.maxLength=120;
+    input.placeholder='Chapter, move or note';input.setAttribute('aria-label','Find in study');
+    const list=add(details,'div'),note=add(details,'small');note.setAttribute('role','status');
+    const run=()=>{
+      list.replaceChildren();
+      const query=input.value.trim(),matches=studyMatches(chapters,query);
+      note.textContent=query.length<2?'Enter at least two characters.':matches.length===50?'First 50 matching positions.':matches.length+' matching positions.';
+      for(const r of matches){
+        const item=add(list,'div','','st-row');
+        button(item,r.chapter+' · '+r.san,()=>follow(r.index,r.history));
+        if(r.text)add(item,'small',r.text);
+      }
+    };
+    input.oninput=run;
+    button(details,'Search study',run);
+  }
   function outline(){
     const tree=add(panel,'div','','st-tree');
     const parent=new Map(),stack=[{n:c.root,ply:0,indent:0,line:null}];
@@ -232,7 +271,11 @@ export function mountStudio(host,book,options={}){
     button(row,'Start here',()=>create(game.fen()));
     function create(fen){chapters.push(chapter('Chapter '+(chapters.length+1),fen));change();open(chapters.length-1)}
     if(chapters.length>1)button(row,'Remove chapter',()=>{
-      if(confirm('Remove this chapter, its notes and all lines?')){chapters.splice(ci,1);change();open(Math.max(0,ci-1))}
+      if(confirm('Remove this chapter, its notes and all lines?')){
+        const index=ci,removed=chapters.splice(ci,1)[0];change();
+        undoDeletion=()=>{chapters.splice(index,0,removed);change();open(index);tell('Chapter restored.')};
+        open(Math.max(0,index-1));tell('Chapter removed. Undo is available until the next edit.');
+      }
     });
     const pgn=add(details,'textarea');pgn.rows=4;pgn.placeholder='Paste PGN with variations or a FEN position';
     pgn.setAttribute('aria-label','Import PGN or FEN');
@@ -394,6 +437,8 @@ export function mountStudio(host,book,options={}){
       const r=add(panel,'div','','st-row');
       for(const k of node.kids)button(r,k.san,()=>jump([...path,k]));
     }
+    searchTools();
+    if(editable&&undoDeletion){const action=undoDeletion;button(panel,'Undo last deletion',()=>{if(undoDeletion===action)action()},'st-undo');}
     outline();
     if(editable){
       if(!back){
@@ -405,7 +450,10 @@ export function mountStudio(host,book,options={}){
         if(k>0)button(row,'Make main line',()=>{parent.kids.splice(k,1);parent.kids.unshift(node);change();render()});
         button(row,'Cut line',()=>{
           if(confirm('Remove '+node.san+' and all following moves in this line?')){
-            parent.kids.splice(k,1);change();jump(path.slice(0,-1));
+            const index=ci,priorPath=path.slice(),removed=parent.kids.splice(k,1)[0];
+            change();
+            undoDeletion=()=>{parent.kids.splice(k,0,removed);change();jump(priorPath,index,'Line restored.')};
+            jump(path.slice(0,-1),ci,'Line removed. Undo is available until the next edit.');
           }
         });
       }else add(panel,'small','Play a move from any position to add a line. Select a move to revisit it.');

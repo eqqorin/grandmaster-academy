@@ -1,4 +1,4 @@
-name: v161 release parity checks
+name: v162 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -29,6 +29,7 @@ jobs:
           node tests/weekly142.mjs
           node tests/analytics142.mjs
           node studio140.test.mjs
+          node studio140-dom.test.mjs
           node tests/progress141.mjs
           node --test tests/cache142.mjs
   platform:

@@ -80,6 +80,11 @@ async function check(browser,w){
     await click(hub,'Create study');
     await edit.locator('[data-st-square="e2"]').waitFor();await fit('Editor');
     assert.equal(await edit.locator('[data-st-square]').count(),64);
+    await edit.getByText('Find in study',{exact:true}).click();
+    await edit.getByLabel('Find in study',{exact:true}).fill('c5');
+    await edit.getByRole('button',{name:/ · c5$/}).first().click();
+    await edit.getByRole('button',{name:'c5 black pawn',exact:true}).waitFor();
+    await click(edit,'Start');
     const studioBoard=edit.locator('.st-board');
     await studioBoard.locator('[tabindex="0"]').waitFor();
     assert.equal(await studioBoard.locator('[tabindex="0"]').count(),1);
@@ -112,6 +117,14 @@ async function check(browser,w){
       const square=edit.locator('[data-st-square="'+sq+'"]');
       if(w<800)await square.tap();else await square.click();
     }
+    await edit.getByText(/Synced/).first().waitFor();
+    assert.equal(db.get('1').doc.chapters[0].root.kids[0].kids.length,3);
+    page.once('dialog',d=>d.accept());
+    await click(edit,'Cut line');
+    await edit.getByText(/Line removed. Undo is available/).waitFor();
+    await click(edit,'Undo last deletion');
+    await edit.getByText('Line restored.',{exact:true}).waitFor();
+    await edit.getByRole('button',{name:'d5 black pawn',exact:true}).waitFor();
     await edit.getByText(/Synced/).first().waitFor();
     assert.equal(db.get('1').doc.chapters[0].root.kids[0].kids.length,3);
     const modal=page.locator('.dialog140[open]');
