@@ -1,3 +1,4 @@
+import { probeScore, replyBand } from "./adaptive172.js";
 import { mountPracticeEntry } from "./practice-entry167.js";
 import { choosePracticeMove } from "./practice-bot139.js?v=166";
 import { liveInput } from "./live-input.js?v=117";
@@ -35,6 +36,13 @@ try {
       worker = null;
     }
   }
+  const adaptive=()=>el("amode").value==="adaptive";
+  const pace=el("pace172");
+  function describePace(note){
+    if(!pace)return;
+    pace.hidden=!adaptive()||practiceLocked();
+    pace.textContent=pace.hidden?'':note;
+  }
   function engineSearch(fen, playMove) {
     if(practiceLocked())return;
     cancelSearch();
@@ -44,14 +52,17 @@ try {
     try {
       const w=worker=idleEngine || new Worker(enginePath);
       idleEngine=null;
-      let identified=warm;
+      const adjust=playMove && adaptive();
+      let identified=warm,probing=adjust,cp=null,skill=adjust?20:playMove?el("strength").value:20;
+      if(adjust)describePace("Choosing the challenge for this position…");
       function configure(){
-        w.postMessage("setoption name Skill Level value " + (playMove ? el("strength").value : 20));
+        w.postMessage("setoption name Skill Level value " + skill);
         w.postMessage("isready");
       }
       w.onerror = w.onmessageerror = () => {
         if (token === request) {
           stopEngine();
+          if(adjust)describePace("Engine unavailable. Restart or choose a different opponent.");
           el("engineinfo").textContent =
             "Stockfish 19 Lite is unavailable. Retry or select another opponent.";
         }
@@ -70,7 +81,20 @@ try {
           clearTimeout(deadline);
           deadline=setTimeout(w.onerror,15000);
           w.postMessage("position fen " + fen);
-          w.postMessage("go movetime " + (playMove ? 700 : 1800));
+          w.postMessage(probing?"go depth 8 movetime 250":"go movetime " + (playMove ? 700 : 1800));
+        }
+        // The probe only selects a band. Its best move must never reach the board.
+        if(probing){
+          cp=probeScore(line,cp);
+          if(line.startsWith("bestmove ")){
+            if(g.fen()!==fen || !adaptive() || !bot())return stopEngine();
+            const band=replyBand(cp);
+            probing=false;
+            skill=band.skill;
+            describePace(band.note+" before the reply · Skill "+skill+"/20");
+            configure();
+          }
+          return;
         }
         let score = line.match(/score (cp|mate) (-?\d+)/);
         if (score) {
@@ -90,7 +114,7 @@ try {
           if(g.fen()!==fen || window.inMatch)return stopEngine();
           const m=line.split(" ")[1];
           const best=g.moves({square:m.slice(0,2),verbose:true}).find(x=>x.lan===m);
-          el("engineinfo").textContent += " · Best move: " + (best?.san || m);
+          el("engineinfo").textContent += (playMove?" · Computer move: ":" · Best move: ") + (best?.san || m);
           if (best && !playMove) {
             for (const b of el("aboard").children)
               if ([best.from, best.to].includes(b.dataset.square))
@@ -110,6 +134,7 @@ try {
       else w.postMessage("uci");
     } catch (e) {
       stopEngine();
+      if(adaptive())describePace("Engine unavailable. Restart or choose a different opponent.");
       el("engineinfo").textContent = "Engine unavailable: " + e.message;
     }
   }
@@ -439,6 +464,8 @@ try {
   portrait.id="opponent124";
   el("astatus").before(portrait);
   function draw(outcome=window.academyOutcome(g)) {
+    if(!adaptive()||!played.length||outcome||pace?.hidden)
+      describePace(outcome?"Practice complete.":"Adaptive Stockfish · Stronger when you’re ahead, gentler when you’re behind.");
     const role=boss();
     portrait.hidden=!role;
     if(role&&portrait.dataset.bot124!==role){
@@ -746,7 +773,7 @@ try {
     if(announced)el("simStatus").textContent=el("astatus").textContent;
     if(!bot() || announced || practiceLocked())return;
     if(sim())return simulate();
-    if(el("amode").value==="engine")return engineSearch(g.fen(),true);
+    if(adaptive()||el("amode").value==="engine")return engineSearch(g.fen(),true);
     // Start calculating now, overlapping the selected piece animation.
     const delay=Number(el("motion85").value)||0;
     if(el("amode").value==="basic" || boss())return tacticalReply(delay);
@@ -813,6 +840,7 @@ try {
     bossEligible=false;
     stopEngine();
     clearTimeout(timer);
+    if(adaptive())describePace("Move undone. Difficulty updates after your move.");
     if(g.undo())played.pop();
     g.setHeader("Result", "*");
     if(bot() && played.length && g.undo())played.pop();
@@ -855,6 +883,7 @@ try {
   function lockPractice(){
     if(matchPaused)return;
     matchPaused=true;
+    describePace("");
     const pendingComparison=sim()&&bot()&&variations.length>0;
     pauseTurn();
     if(pendingComparison)pausedTurn=request;

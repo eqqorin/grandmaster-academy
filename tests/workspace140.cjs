@@ -162,6 +162,28 @@ async function check(browser,w,homeOnly=false){
     await info167.getByText(/Black played .+\. White to move\./).waitFor();
     assert.equal(await input167.evaluate(e=>e.readOnly),false);
     await arena167.locator('#amode').selectOption('free');
+    // Use the real WASM engine. A probe and a reply must advance only one ply.
+    const mode172=arena167.locator('#amode'),pace172=arena167.locator('#pace172');
+    const fixed172=await arena167.locator('#strength').inputValue();
+    await mode172.selectOption('adaptive');
+    await pace172.getByText(/Stronger when/).waitFor();
+    await input167.fill('e4');await input167.press('Enter');
+    await info167.getByText(/Black played .+\. White to move\./).waitFor({timeout:45000});
+    assert.match(await pace172.innerText(),/Skill (0|2|5|9|14)\/20/);
+    assert.match(await arena167.locator('#ahistory').textContent(),/^1\. e4 \S+$/);
+    assert.equal(await arena167.locator('#strength').inputValue(),fixed172);
+    await arena167.locator('#aundo').click();
+    assert.equal(await arena167.locator('#ahistory').textContent(),'');
+    await arena167.locator('#aside').selectOption('b');
+    await info167.getByText(/White played .+\. Black to move\./).waitFor({timeout:30000});
+    assert.match(await pace172.innerText(),/Skill (0|2|5|9|14)\/20/);
+    assert.match(await arena167.locator('#ahistory').textContent(),/^1\. \S+$/);
+    await arena167.locator('#aside').selectOption('w');
+    await input167.fill('d4');await input167.press('Enter');
+    await mode172.selectOption('free');
+    assert.equal(await pace172.isVisible(),false);
+    assert.equal(await arena167.locator('#ahistory').textContent(),'');
+    console.log('PASS adaptive Stockfish replies as both colors and mode cancellation');
     // Use actual typed moves so the coach sees the same board as a player.
     const coach168=arena167.locator('#learnPanel');
     if(!await coach168.evaluate(e=>e.open))await coach168.locator('summary').click();
