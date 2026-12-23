@@ -1,0 +1,24 @@
+name: Independent tournament archive integrity
+on:
+  push:
+    branches: [release-v143-parity]
+    paths: ['assets/masters142/**','assets/positions143/**','tests/verify143.py']
+  pull_request:
+    branches: [main]
+    paths: ['assets/masters142/**','assets/positions143/**','tests/verify143.py']
+permissions:
+  contents: read
+jobs:
+  archive-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check --no-deps chess==1.11.2
+          python tests/verify143.py

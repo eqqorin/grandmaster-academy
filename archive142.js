@@ -3,6 +3,7 @@
 import {Chess} from './assets/chess.mjs';
 import {masterStudy} from './masters141.js?v=142';
 import {canonicalPosition,searchPosition,continuations,getTablebase,outcome,tablebasePosition} from './positions143.js';
+import {mountTablebaseDrill} from './tablebase-drill161.js';
 export const modernCount=120000;
 const base=new URL('./assets/masters142/',import.meta.url);
 const fold=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f’'.,]/g,'').toLowerCase();
@@ -353,5 +354,6 @@ export function mountEndgame(host,{fen,allowed=async()=>!window.inMatch}){
     }catch(e){if(!closed&&section.isConnected)note.textContent=e.message==='Finish online games first.'?e.message:'Tablebase unavailable. Reconnect and try again.'}
     finally{if(!closed)check.disabled=false}
   },'primary');
-  return ()=>{closed=true;abort?.abort()};
+  const stopDrill=mountTablebaseDrill(section,{fen,allowed});
+  return ()=>{closed=true;abort?.abort();stopDrill()};
 }
