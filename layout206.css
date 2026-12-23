@@ -47,7 +47,7 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
 @container (width < 720px) {
  #home #dashboard62 .playStage184 .quickEntry79 {grid-row:1}
  #home #dashboard62 .playStage184 .preview184 {grid-row:2}
- @media (max-height:900px) {
+ @media (max-height:990px) {
   #home #dashboard62 .playStage184 .quickEntry79 {display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
   body[data-ui] #home #dashboard62 .playStage184 .quickEntry79 h1 {grid-area:1/1;margin:0!important;font-size:21px!important}
   #home #dashboard62 .playStage184 .label79 {grid-area:1/2}
@@ -57,6 +57,10 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
 
 @container (width < 720px) {
  #home #dashboard62 .playStage184 {row-gap:10px}
+ #home #dashboard62 .play78 .links78 {margin-bottom:20px}
+ @media (max-height:740px) {
+   #home #dashboard62 .play78 .playStage184 {padding-bottom:28px}
+ }
  #home #dashboard62 .preview184 {
    width:min(100%,460px,max(112px,100svh - var(--reserved208,500px)));
  }
