@@ -1,4 +1,4 @@
-import {mountAcademyStudies,mountCurriculum,startLesson} from './curriculum142.js';
+import {mountAcademyStudies,mountCurriculum,mountLessonReview,startLesson} from './curriculum142.js';
 import {mountWeekly} from './weekly142.js';
 import {mountAnalytics} from './analytics142.js';
 import {today,get,save as save142} from './state84.js?v=84';
@@ -548,6 +548,7 @@ function coachHome(){
   add(t,'p',personalCards().length?'Compare your last missed move with Stockfish’s line, or try another reply.':'Try a practice position. After your first review, ask about your own moves.');
   const group=row(hero);button(group,'Ask coach',()=>ask(),'primary');
   button(group,'From my games',()=>listed('practice'));
+  mountLessonReview(box,{train});
 }
 window.addEventListener('visit',({detail})=>{
   section=detail;

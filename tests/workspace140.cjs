@@ -276,6 +276,28 @@ async function check(browser,w){
     }
     await click(edit,'‹ Lessons');
     await practice.getByText(/1 of 216 passed/).waitFor();
+    const recall=practice.locator('.recall150');
+    await recall.getByText(/All caught up. Next review in 7 days/).waitFor();
+    await page.evaluate(async()=>{
+      const t=await import('/training.js?v=123'),data=t.curriculumProgress142();
+      const id='opening-1-a';
+      if(!data[id])throw Error('Expected completed lesson');
+      data[id][0]-=8;data[id][5]-=8;
+      t.curriculumProgress142(data);
+      page('coach');
+    });
+    const coachRecall=page.locator('#ask140 .recall150');
+    await coachRecall.getByText(/1 lesson is ready for recall/).waitFor();
+    await coachRecall.getByRole('button',{name:/^Review /}).click();
+    await edit.getByText('Recall the continuation from this position.',{exact:true}).waitFor();
+    for(let i=0;i<4;i++){
+      await click(edit,'Show answer');
+      await click(edit,i===3?'Finish':'Next position');
+    }
+    await click(edit,'‹ Lessons');
+    await recall.getByText(/Retry · Last run 0\/4/).waitFor();
+    await practice.getByText(/1 of 216 passed/).waitFor();
+
     await page.evaluate(()=>page('coach'));
     active=true;
     await click(page.locator('#ask140'),'Ask coach');

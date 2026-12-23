@@ -242,9 +242,36 @@ function noteScore(id,correct,total){
   return clear?'Lesson passed. '+correct+' of '+total+' correct on the first try.':
     correct+' of '+total+' first try. Try the lesson again for a clean pass.';
 }
-export function startLesson(id,train){
+// Schedule recall from the actual latest result, not the permanent pass badge.
+// A miss is eligible immediately; a clean attempt gets a seven-day interval.
+// This uses the same compact, synced records as the existing lesson library.
+export function lessonReviews(data=progress(),today=Math.floor(Date.now()/86400000)){
+  const rows=[];
+  for(const lesson of lessonList){
+    const last=data?.[lesson.id];
+    if(!Array.isArray(last)||!Number.isInteger(last[0])||last[0]<0||
+      !Number.isInteger(last[2])||!Number.isInteger(last[3])||last[3]<=0||last[2]<0||last[2]>last[3])continue;
+    const attempted=Math.min(today,last[0]),retry=last[2]<last[3];
+    const due=retry?attempted:attempted+7;
+    rows.push({lesson,due,retry,ready:due<=today,correct:last[2],total:last[3]});
+  }
+  return rows.sort((a,b)=>Number(b.retry)-Number(a.retry)||a.due-b.due||a.lesson.rating-b.lesson.rating);
+}
+export function startLesson(id,train,{recall=false}={}){
   if(globalThis.inMatch)return;
+  const profile=globalThis.academyLocalProfile;
   const doc=lessonDoc(id),queue=[];
+  if(recall){
+    for(const c of doc.chapters){
+      // Withhold the initial motif and piece hints in recall mode; retain
+      // played-move explanations and count every legal saved alternative.
+      delete c.root.note;
+      for(let node=c.root;node?.kids.length;node=node.kids[0]){
+        if(node.question)node.question=node.kids[0].san.endsWith('#')?
+          'Find checkmate. Any checkmate counts.':'Recall the continuation from this position.';
+      }
+    }
+  }
   for(const [chapterIndex,c] of doc.chapters.entries()){
     const g=new Chess(c.fen);
     for(let n=c.root;n?.kids.length;n=n.kids[0]){
@@ -254,7 +281,7 @@ export function startLesson(id,train){
   }
   let done=0,correct=0;
   return train(doc,a=>{
-    if(globalThis.inMatch||done>=queue.length)return;
+    if(globalThis.inMatch||profile!==globalThis.academyLocalProfile||done>=queue.length)return;
     const current=queue[done];
     if(a.chapterIndex!==current.chapterIndex||a.fen!==current.fen||!current.answers.includes(a.san))return;
     done++;if(a.success===true)correct++;
@@ -312,6 +339,31 @@ function preview(p,item){
     else tile.textContent='♔♕♖♗♘♙♚♛♜♝♞♟'[ix];
   }
 }
+export function mountLessonReview(parent,api){
+  const today=Math.floor(Date.now()/86400000),reviews=lessonReviews(progress(),today);
+  const due=reviews.filter(r=>r.ready);
+  const box=add(parent,'section','','recall150');
+  add(box,'h3','Lesson review');
+  const status=add(box,'p',due.length?
+    due.length+' lesson'+(due.length===1?' is':'s are')+' ready for recall.':
+    reviews.length?'All caught up. Next review in '+(reviews[0].due-today)+' day'+(reviews[0].due-today===1?'':'s')+'.':
+    'Complete a lesson to start your review schedule.');
+  status.setAttribute('role','status');
+  if(!reviews.length||!due.length)return box;
+  add(box,'small','Recall the moves without the original prompts. Missed lessons can be retried now; clean attempts return in seven days.');
+  const list=add(box,'div','','recall150-list');
+  for(const r of due.slice(0,3)){
+    const row=add(list,'div','','row140 recall150-row');
+    const detail=add(row,'div');
+    add(detail,'strong',r.lesson.title);
+    add(detail,'small',(r.retry?'Retry · Last run '+r.correct+'/'+r.total:
+      r.due===today?'Due today':'Overdue by '+(today-r.due)+' days')+' · '+r.lesson.level);
+    const b=button(row,'Review',()=>startLesson(r.lesson.id,api.train,{recall:true}),'primary');
+    b.setAttribute('aria-label','Review '+r.lesson.title);
+  }
+  if(due.length>3)add(box,'small','Showing the first three. Complete one to bring the next into the queue.');
+  return box;
+}
 function catalogue(parent,api,study){
   const items=study?studyList:lessonList,word=study?'studies':'lessons';
   const state=study?states.study:states.lesson;
@@ -326,6 +378,7 @@ function catalogue(parent,api,study){
     const meter=add(box,'progress');meter.max=items.length;meter.value=passedCount;
     meter.setAttribute('aria-label','Lesson library progress');
     add(box,'p','First solve a guided position, then apply the idea on a fresh board. A clean run through both earns a pass.');
+    mountLessonReview(box,api);
   }
   const filters=add(box,'div','','row140 filters142');
   const change=(key,v)=>{state[key]=v;state.page=0;render()};
