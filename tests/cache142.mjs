@@ -11,10 +11,10 @@ function make(){
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.equal(name,prefix+'153');
+        assert.equal(name,prefix+'154');
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
           put:async(r,res)=>saved.set(r.url,res),
@@ -33,17 +33,17 @@ function make(){
   }
   return {files:temp.files142,send,removed,installed,fetches};
 }
-test('v153 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v154 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152']);
-  assert.ok(installed.includes('workspace140.css?v=151'));
+  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153']);
+  assert.ok(installed.includes('workspace140.css?v=154'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
   assert.ok(installed.includes('board-access144.js')&&installed.includes('board-access144.css'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html');
-  for(const name of ['workspace140.js?v=153','workspace140.css?v=151']){
+  for(const name of ['workspace140.js?v=153','workspace140.css?v=154']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
   for(const path of ['workspace140.js','workspace140.css','coach140.js','coach-focus153.js','weekly142.js','archive142.js','curriculum142.js','positions143.js','my-positions143.js','analysis144.js','multi-engine144.js','review145.js']){

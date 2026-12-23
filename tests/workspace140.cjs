@@ -149,6 +149,19 @@ async function check(browser,w){
     await modal.getByText('1 game · 1 W / 0 D / 0 L',{exact:true}).waitFor();
     await click(modal,'My moves only');
     await modal.getByText('1 game · 1 W / 0 D / 0 L',{exact:true}).waitFor();
+    await modal.getByText('Opponent preparation',{exact:true}).click();
+    await modal.getByLabel('Preparation player name',{exact:true}).fill('Magnus Carlsen');
+    const exactPlayer=modal.getByLabel('Exact archive player',{exact:true});
+    const playerOption=await exactPlayer.locator('option').evaluateAll(options=>options.find(o=>/magnus/i.test(o.textContent)&&/carlsen/i.test(o.textContent))?.value);
+    assert(playerOption);await exactPlayer.selectOption(playerOption);
+    await modal.getByText(/as white · \d+ recorded games/).waitFor();
+    await fit('Opponent preparation');
+    await modal.locator('.prep154 .positionRows143 button').first().click();
+    await modal.locator('.matches142 article').first().waitFor();
+    const prepared=await modal.locator('.matches142 article').first().innerText();
+    assert.match(prepared,/Carlsen/i);
+    await click(modal,'Reset');
+
     await click(modal,'Clear position');
     await modal.getByLabel('Position FEN').fill('invalid FEN');
     await click(modal,'Find position');

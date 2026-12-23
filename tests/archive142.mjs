@@ -1,7 +1,7 @@
 // node --test tests/archive142.mjs, from a checkout with assets/masters142.
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {prepareIndex,searchGames,describeGame,replay,toPgn,modernCount} from '../archive142.js';
+import {prepareIndex,searchGames,playerCandidates,openingProfile,describeGame,replay,toPgn,modernCount} from '../archive142.js';
 import {Chess} from '../assets/chess.mjs';
 const read=file=>JSON.parse(readFileSync(new URL('../assets/masters142/'+file+'.json',import.meta.url)));
 const d=read('index'),index=prepareIndex(d),sources=read('sources'),seen=new Set();
@@ -16,6 +16,26 @@ const white=searchGames(index,{q:'Carlsen',field:'player',color:'white'});
 assert(white.length&&white.length<player.length&&white.every(i=>/carlsen/i.test(d.players[d.rows[i][0]])));
 assert(searchGames(index,{q:'B90',color:'black'}).length>0);
 assert.equal(searchGames(index,{q:'ZZZZZ-absent'}).length,0);
+const exact=playerCandidates(index,'Magnus Carlsen').find(p=>/magnus/i.test(p.name)&&/carlsen/i.test(p.name));
+assert(exact);
+for(const color of ['white','black']){
+  const prep=openingProfile(index,exact.id,color);
+  const games=searchGames(index,{playerId:exact.id,color});
+  assert.equal(prep.total,games.length);assert(prep.total>0);
+  assert.equal(prep.openings.reduce((n,o)=>n+o.games,0),prep.total);
+  const top=prep.openings[0],selected=searchGames(index,{playerId:exact.id,openingId:top.id,color});
+  assert.equal(selected.length,top.games);
+  for(const o of prep.openings)assert.equal(o.wins+o.draws+o.losses,o.games);
+  const newest=openingProfile(index,exact.id,color,String(index.years[0]));
+  assert.equal(newest.total,searchGames(index,{playerId:exact.id,color,year:String(index.years[0])}).length);
+}
+const tiny={d:{players:['Alice','Bob'],openings:['Open game'],rows:[[0,1,20260101,2500,2500,1,0,'C20',0,20]]},players:['alice','bob'],events:['event'],openings:['open game']};
+assert.equal(searchGames(tiny,{field:'player',q:'Alice Bob'}).length,0);
+assert.deepEqual(searchGames(tiny,{playerId:0,openingId:0,color:'white'}),[0]);
+assert.equal(openingProfile(tiny,0,'white').openings[0].wins,1);
+assert.equal(openingProfile(tiny,1,'black').openings[0].losses,1);
+assert.equal(openingProfile(tiny,1,'white').total,0);
+
 const test=searchGames(index,{result:'-1',year:'2026',min:2500,order:'strength'});
 assert(test.length>0);assert(test.every(i=>d.rows[i][5]===-1&&Math.min(d.rows[i][3],d.rows[i][4])>=2500));
 let plies=0,replays=0;
