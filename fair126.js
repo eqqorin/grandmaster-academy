@@ -1,3 +1,4 @@
+import {onDashboard} from "./bindings218.js";
 import {rpc,renderBoard} from "./gallery.js?v=123";
 import {signedIn} from "./account.js?v=123";
 import {Chess} from "./assets/chess.mjs";
@@ -6,7 +7,7 @@ import {createFairReports} from "./fair-report186.js";
 const currentEngine="stockfish-19.0.2-lite-single";
 const engineLabel=id=>id===currentEngine?"Stockfish 19 Lite":id==="legacy"?"Stockfish 10 (previous)":"Earlier scan";
 const el=id=>document.getElementById(id);
-const panel=el("adminPanel"), dlg=el("fair126");
+
 const call=(op,payload={})=>rpc("academy_fair126",{op,payload});
 function add(root,tag,text,cls){
   const n=document.createElement(tag);
@@ -59,6 +60,9 @@ window.addEventListener("completed68",({detail:{game,actions}})=>{
   reportState(control,id);
 });
 
+window.addEventListener("identityChanged",()=>reported.reset());
+onDashboard(panel=>{
+const dlg=el("fair126");
 const reasons={
   whiteReport:"White reported",blackReport:"Black reported",pair:"Repeated matchup",
   whiteTiming:"White · Regular timing",blackTiming:"Black · Regular timing",
@@ -76,7 +80,7 @@ function close(){
   if(dlg.open)dlg.close();
   dlg.replaceChildren();
 }
-window.addEventListener("identityChanged",()=>{reported.reset();close();});
+window.addEventListener("identityChanged",close);
 for(const event of ["liveStart","visit","pagehide"])window.addEventListener(event,close);
 dlg.addEventListener("close",()=>{if(!dlg.open)close();});
 new MutationObserver(()=>{if(dlg.open&&!allowed())close();})
@@ -295,3 +299,5 @@ el("openFair126").onclick=()=>{
   results=add(body,"div");
   dlg.showModal();load();
 };
+
+});

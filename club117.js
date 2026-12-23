@@ -1,10 +1,11 @@
+import {onDashboard} from "./bindings218.js";
 import { mountTraining117 } from "./training117.js?v=170";
 import { signedIn } from "./account.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { challenge112 } from "./challenge112.js?v=123";
 
 const byId=id=>document.getElementById(id);
-const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");
+const dlg=byId("club117"), notice=byId("notices117");
 const request=(op,payload={})=>rpc("academy_club117",{op,payload});
 const title={session:"Founder’s Challenge",training:"Training"};
 const tabs={session:"Sessions",training:"Training"};
@@ -148,8 +149,13 @@ for(const name of ["visit","identityChanged","liveStart","pagehide"])window.addE
 
 // Lightweight, count-only notifications. Never cache another member's inbox.
 let ready=false, generation=0, refreshAt=0, adminTimer, panelTimer;
-const count=add(byId("inboxTab116"),"span","","count117");
-count.hidden=true;
+let count,host,lastHome={};
+onDashboard(()=>{
+  count=add(byId("inboxTab116"),"span","","count117");
+  host=byId("host117");
+  host.onclick=()=>open("session");
+  showHome(lastHome);
+});
 function jump(id,tab){
   clearInterval(panelTimer);
   const member=owner();
@@ -162,17 +168,20 @@ function jump(id,tab){
     }
     if(!node||node.hidden)return;
     clearInterval(panelTimer);
-    admin.open=true;
+    node.open=true;
     const button=byId(tab+"Tab116");button.click();button.focus({preventScroll:true});
     node.scrollIntoView({block:"start"});
   },100);
 }
 function showHome(data){
   notice.replaceChildren();
+  lastHome=data;
+  if(count){
   count.hidden=!data.admin||!data.tickets;
   count.textContent=data.tickets||"";
   count.setAttribute("aria-label",(data.tickets||0)+" open tickets");
-  byId("host117").hidden=!data.host;
+  host.hidden=!(data.admin && data.host);
+  }
   if(data.admin){
     if(data.tickets)action(notice,data.tickets+" open ticket"+(data.tickets===1?"":"s"),()=>jump("adminPanel","inbox"));
   }

@@ -1,6 +1,7 @@
 import { access } from "./account.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
 
+export function bindDiscord(){
 const admin = document.getElementById("adminPanel");
 if (admin) {
   const panel = document.createElement("section");
@@ -66,4 +67,6 @@ if (admin) {
   observer.observe(admin,{attributes:true,attributeFilter:["hidden"]});
   window.addEventListener("identityChanged",()=>{ticket++;panel.hidden=true;loading=false;sending=false;channel.replaceChildren();title.value="";message.value="";status.textContent="";controls();});
   if(!admin.hidden&&admin.open)refresh();
+}
+
 }

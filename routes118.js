@@ -22,9 +22,9 @@ function waitFor(node,check){
 }
 function admin(kind){
   window.page("account");
-  const panel=el("adminPanel");
   const check=()=>{
-    if(panel.hidden || !active() || el("account").classList.contains("hidden"))return;
+    const panel=el("adminPanel");
+    if(!panel || panel.hidden || !active() || el("account").classList.contains("hidden"))return;
     stopWaiting();
     panel.open=true;
     const tab=kind==="ticket"?"inbox":"overview";
@@ -34,7 +34,7 @@ function admin(kind){
       document.querySelector('[data-open115="analytics"]').click();
     }
   };
-  waitFor(panel,check);
+  waitFor(el("account"),check);
   check();
 }
 function online(kind,ref){

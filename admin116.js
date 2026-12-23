@@ -1,5 +1,8 @@
+import {rpc} from "./gallery.js?v=123";
+export function bindDashboard(){
 // The launch sequence loads the existing admin features before this module.
-const el = id => document.getElementById(id);
+const root=document.getElementById("adminPanel");
+const el = id => id==="adminPanel"?root:root.querySelector("#"+id);
 const panel = el("adminPanel"), tabs = [...panel.querySelectorAll("[data-tab116]")];
 const inbox = el("ticketPanel");
 const discord = el("discord-channel")?.closest("section");
@@ -44,7 +47,6 @@ window.addEventListener("visit", ({detail}) => { if (detail !== "account") reset
 
 // Observe only a visible admin overview. The server validates the current
 // session and admin role on every refresh. Nothing is stored in the browser.
-import {rpc} from "./gallery.js?v=123";
 function serverMonitor(){
   const box=el("server130"), body=el("serverBody130"), refresh=el("serverRefresh130");
   const visible=()=>panel.open&&!panel.hidden&&!el("overview116").hidden&&box.open&&!document.hidden&&navigator.onLine;
@@ -148,3 +150,5 @@ function serverMonitor(){
   window.addEventListener("pagehide",stop);
 }
 serverMonitor();
+
+}

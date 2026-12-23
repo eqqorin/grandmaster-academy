@@ -1,3 +1,4 @@
+import {bindFeatures} from "./bindings218.js";
 import { Chess } from "./assets/chess.mjs";
 import { access, signedIn } from "./account.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
@@ -189,13 +190,13 @@ el("watchPrev").onclick=()=>{pageIndex=Math.max(0,pageIndex-1);openBoard(null);}
 el("watchNext").onclick=()=>{pageIndex++;openBoard(null);};
 el("watchFlip").onclick=()=>{if(current){flip=!flip;draw(current);tick();}};
 
-let adminTicket=0;
+let adminTicket=0, dashboard, expiry;
 function clearAdmin(){
   adminTicket++;
-  el("adminPanel").hidden=true;
-  el("adminStats").replaceChildren();
-  el("breakdown116")?.replaceChildren();
-  el("adminStatus").textContent="";
+  clearTimeout(expiry);
+  if(!dashboard?.panel.isConnected)return;
+  dashboard.panel.dispatchEvent(new Event("clearDashboard"));
+  dashboard.remove();
 }
 async function admin(){
   const ticket=++adminTicket;
@@ -206,7 +207,19 @@ async function admin(){
     if(!token)return clearAdmin();
     const d=await rpc("academy_admin_summary",{},token);
     if(ticket!==adminTicket)return;
-    if(!d)return clearAdmin();
+    if(d?.role!=="admin")return clearAdmin();
+    if(!dashboard){
+      const {createDashboard}=await import("./dashboard218.js");
+      if(ticket!==adminTicket)return;
+      if(document.hidden||tab!=="account"||!signedIn())return clearAdmin();
+      dashboard=createDashboard();
+      dashboard.mount();
+      dashboard.bind();
+      bindFeatures(dashboard.panel);
+      el("adminRefresh").onclick=admin;
+    }else if(!dashboard.panel.isConnected)dashboard.mount();
+    clearTimeout(expiry);
+    expiry=setTimeout(admin,60000);
     const root=el("adminStats"), extra=el("breakdown116")||root;
     root.replaceChildren();
     extra.replaceChildren();
@@ -235,7 +248,6 @@ async function admin(){
     el("adminPanel").hidden=false;
   }catch{ if(ticket===adminTicket)clearAdmin(); }
 }
-el("adminRefresh").onclick=admin;
 window.addEventListener("visit",({detail})=>{
   tab=detail;
   region();

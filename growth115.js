@@ -1,3 +1,4 @@
+import {onDashboard} from "./bindings218.js";
 import { renderShowcase123 } from "./showcase123.js?v=124";
 import { styleTitle123 } from "./titles123.js?v=123";
 import { rpc } from "./gallery.js?v=123";
@@ -8,8 +9,9 @@ import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=125";
 import { mountRewards115 } from "./rewards115.js?v=128";
 
 const el=id=>document.getElementById(id);
-const player=el("growth115"), admin=el("admin115"), socials=el("socials138");
-const dialogs=[player,admin,socials];
+const player=el("growth115"), socials=el("socials138");
+let admin;
+const dialogs=[player,socials];
 const headings={rewards:"Academy titles",referrals:"Invite friends",
   analytics:"Player analytics"};
 const playerTabs={rewards:"Titles",referrals:"Invites"};
@@ -114,7 +116,7 @@ el("openSocials138").onclick=()=>{
 };
 function open(tab,studio=false){
   const manager=Object.hasOwn(adminTabs,tab);
-  if(!ready||!signedIn()||window.inMatch||!Object.hasOwn(renderers,tab)||(manager&&el("adminPanel").hidden))return;
+  if(!ready||!signedIn()||window.inMatch||!Object.hasOwn(renderers,tab)||(manager&&(!admin?.isConnected||el("adminPanel").hidden)))return;
   const dlg=manager?admin:player;
   let top=dlg.querySelector(".heading115");
   if(!top){
@@ -148,7 +150,7 @@ function open(tab,studio=false){
   });
   if(!manager)window.dispatchEvent(new CustomEvent("growth115",{detail:tab}));
 }
-for(const dlg of dialogs){
+function bindDialog(dlg){
   dlg.addEventListener("close",()=>{if(!dlg.open)dlg.replaceChildren();});
   dlg.addEventListener("click",e=>{
     if(e.target!==dlg)return;
@@ -159,8 +161,13 @@ for(const dlg of dialogs){
 function closeDialogs(){
   for(const dlg of dialogs){if(dlg.open)dlg.close();dlg.replaceChildren();}
 }
-new MutationObserver(()=>{if(el("adminPanel").hidden&&admin.open)admin.close();})
-  .observe(el("adminPanel"),{attributes:true,attributeFilter:["hidden"]});
+dialogs.forEach(bindDialog);
+onDashboard(panel=>{
+  admin=el("admin115");
+  bindDialog(admin);
+  dialogs.push(admin);
+  panel.querySelector('[data-open115="analytics"]').onclick=()=>open("analytics");
+});
 el("styleProfile123").onclick=()=>open("rewards",true);
 for(const b of document.querySelectorAll("[data-open115]"))b.onclick=()=>open(b.dataset.open115);
 function entries(active){
