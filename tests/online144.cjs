@@ -82,6 +82,16 @@ async function main(){
       await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
+      const layout=await page.evaluate(()=>{
+        const b=document.querySelector('#liveBoard').getBoundingClientRect();
+        const p=document.querySelector('.matchDesk191').getBoundingClientRect();
+        return {square:Math.abs(b.width-b.height)<2,board:b.toJSON(),panel:p.toJSON(),width:innerWidth,scroll:document.documentElement.scrollWidth};
+      });
+      assert.ok(layout.square&&layout.scroll<=layout.width+2,'Match board or page overflows');
+      if(touch)assert.ok(layout.panel.top>=layout.board.bottom-2,'Touch controls overlap board');
+      else assert.ok(layout.panel.left>=layout.board.right-2,'Match room overlaps board');
+      fs.mkdirSync('test-artifacts',{recursive:true});
+      await page.screenshot({path:'test-artifacts/match-desk-'+(touch?'mobile':'desktop')+'.png',fullPage:true,animations:'disabled'});
       pages.set(who,{ctx,page,url,touch});return pages.get(who);
     }
     const w=await player(white),b=await player(black);

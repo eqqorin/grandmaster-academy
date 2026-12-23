@@ -73,10 +73,10 @@
       width: "min(90vw,420px)",
       maxWidth: "90vw",
       padding: "24px",
-      border: "1px solid #b99257",
+      border: "1px solid var(--ui-line)",
       borderRadius: "16px",
-      background: "#201329",
-      color: "#fff5e6",
+      background: "var(--ui-panel)",
+      color: "var(--ui-text)",
       boxSizing: "border-box",
     });
     const heading = document.createElement("h2");
@@ -106,7 +106,7 @@
     const close = document.createElement("button");
     close.textContent = "Got it";
     close.style.cssText =
-      "width:100%;min-height:44px;background:#e9c37e;color:#201329;font-weight:700;border-radius:10px";
+      "width:100%;min-height:44px;background:var(--ui-action);color:var(--ui-ink);font-weight:700;border-radius:10px";
     close.onclick = () => dialog.close();
     dialog.append(heading, intro, steps, close);
     document.body.append(dialog);
@@ -146,15 +146,15 @@
     justifyContent: "space-between",
     gap: "8px",
     padding: "8px 12px",
-    borderBottom: "1px solid #8b6c39",
+    borderBottom: "1px solid var(--ui-line)",
   });
   Object.assign(homeInstall.style, {
     display: "block",
     margin: "0",
     minHeight: "44px",
     padding: "10px 14px",
-    background: "#e9c37e",
-    color: "#201329",
+    background: "var(--ui-action)",
+    color: "var(--ui-ink)",
     fontWeight: "700",
     borderRadius: "10px",
   });
@@ -345,16 +345,16 @@
   rail.setAttribute("role", "navigation");
   rail.setAttribute("aria-label", "Main");
   const routes = [
-    ["Home", "home", "home"],
+    ["Today", "home", "home"],
     ["Play", "play", "online"],
-    ["Puzzles", "puzzle", "lab"],
+    ["Train", "train", "lab"],
     ["Study", "study", "study"],
-    ["My Coach", "coach", "coach"],
+    ["Progress", "analysis", "progress"],
     ["Analysis", "analysis", "analysisBoard"],
   ];
   for (const [label, icon, id] of routes) {
     const btn = railButton(label, icon, () => {
-      if(id==="home"||id==="analysisBoard") page(id);
+      if(id==="home"||id==="analysisBoard"||id==="progress") page(id);
       else openDestination97(id);
     });
     btn.dataset.route = id;
@@ -391,7 +391,7 @@
   function markRoute(id) {
     const route = ({
       variants:"online",vision:"study",captures:"lab",guessElo:"lab",double97:"lab",
-      arena:"online",tactics:"lab",dailyThree:"lab",rush:"lab",
+      arena:"online",watch:"online",tactics:"lab",dailyThree:"lab",rush:"lab",coach:"lab",activity66:"progress",journal84:"progress",
       library:"study",creator:"study",paths:"study",course:"study",train:"study",endings:"study",
       gameReview:"analysisBoard",review:"analysisBoard",importGame:"analysisBoard",editor:"analysisBoard",
     })[id] || id;
@@ -405,9 +405,9 @@
   bottom.className = "royal-bottom";
   bottom.setAttribute("aria-label", "Quick navigation");
   const destinations = [
-    ["home", "Home", "home"],
+    ["home", "Today", "home"],
     ["online", "Play", "play"],
-    ["lab", "Puzzles", "puzzle"],
+    ["lab", "Train", "train"],
     ["study", "Study", "study"],
     ["more", "More", "menu"],
   ];
@@ -434,7 +434,7 @@
   const sync = () => {
     for (const b of bottom.querySelectorAll("button")) {
       const page = nav.querySelector(".active")?.dataset.page;
-      const category = ({guessElo:"lab",double97:"lab",tactics:"lab",dailyThree:"lab",rush:"lab",captures:"lab",arena:"online",variants:"online",paths:"study",creator:"study",library:"study",course:"study",train:"study",endings:"study"})[page] || page;
+      const category = ({guessElo:"lab",double97:"lab",tactics:"lab",dailyThree:"lab",rush:"lab",captures:"lab",coach:"lab",arena:"online",watch:"online",variants:"online",paths:"study",creator:"study",library:"study",course:"study",train:"study",endings:"study"})[page] || page;
       const active = category === b.dataset.destination || (b.dataset.destination==="more" && !["home","online","lab","study"].includes(category));
       b.classList.toggle("active", active);
       if (active) b.setAttribute("aria-current", "page");

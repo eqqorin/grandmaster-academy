@@ -3,6 +3,7 @@
 (() => {
   const key = "gm-appearance";
   const themes = {
+    match: ["#e9e6d8", "#607e9d"],
     forest: ["#eeeed2", "#769656"],
     amethyst: ["#ede5d9", "#927fa4"],
     obsidian: ["#d5c8df", "#393044"],
@@ -13,7 +14,7 @@
     slate: ["#d9dce1", "#737c8b"],
     royal: ["#e9ddf4", "#48215f"],
   };
-  const defaults = {theme:"forest", light:themes.forest[0], dark:themes.forest[1]};
+  const defaults = {theme:"match", light:themes.match[0], dark:themes.match[1]};
   const valid = value => typeof value === "string" && /^#[\da-f]{6}$/i.test(value);
   function read() {
     let cfg = {...defaults};
@@ -29,7 +30,7 @@
   }
   function apply(cfg) {
     const pair = cfg.theme === "custom" && valid(cfg.light) && valid(cfg.dark)
-      ? [cfg.light,cfg.dark] : themes[cfg.theme] || themes.forest;
+      ? [cfg.light,cfg.dark] : themes[cfg.theme] || themes.match;
     const style = document.documentElement.style;
     style.setProperty("--light",pair[0]);
     style.setProperty("--dark",pair[1]);
