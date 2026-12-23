@@ -321,7 +321,7 @@ function watch(id) {
         (packet.topic === "phoenix" || packet.topic === channel))
       lastHeartbeat = performance.now();
     if (packet?.topic !== channel || !packet.payload || game?.id !== id) return;
-    if (!online && packet.event === "phx_reply" && packet.ref === joinRef) {
+    if (!online && packet.event === "phx_reply" && joinRef && packet.ref === joinRef) {
       if(packet.payload.status!=="ok"){ws.close();return;}
       clearTimeout(joinTimeout);
       online = true;

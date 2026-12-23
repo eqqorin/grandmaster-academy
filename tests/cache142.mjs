@@ -6,15 +6,18 @@ import {readFileSync} from 'node:fs';
 
 const scope='https://academy.test/',prefix='gm-academy:'+scope+':';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const version=read('index.html').match(/Grandmaster Academy · v(\d+) /)?.[1];
+assert.ok(version,'release version must be visible in the shell');
+const oldNames=['141','142','143','144','145','146','147','148','150','151','152','153','154','155','156','157','158','159','160','161','162','163','164','165','166','167','168','169','170','171','172','173','174','175','176','177',...Array.from({length:Math.max(0,Number(version)-178)},(_,i)=>String(178+i))];
 function make(){
   const events={},removed=[],installed=[],saved=new Map(),packs=new Map([[scope+'assets/packs97/p000-000000000000.json',new Response('retired')]]),fetches=[];
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'170',prefix+'171',prefix+'172',prefix+'173',prefix+'174',prefix+'175',prefix+'176',prefix+'177',prefix+'puzzle-packs-v1','outside'],
+      keys:async()=>[...oldNames.map(n=>prefix+n),prefix+version,prefix+'puzzle-packs-v1','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.ok([prefix+'177',prefix+'puzzle-packs-v1'].includes(name));
+        assert.ok([prefix+version,prefix+'puzzle-packs-v1'].includes(name));
         const entries = name.endsWith('puzzle-packs-v1') ? packs : saved;
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
@@ -36,12 +39,13 @@ function make(){
   }
   return {files:temp.files142,packFiles:temp.packs157,send,removed,installed,fetches,packs};
 }
-test('v177 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('Current release shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'170',prefix+'171',prefix+'172',prefix+'173',prefix+'174',prefix+'175',prefix+'176']);
+  assert.deepEqual(removed,oldNames.map(n=>prefix+n));
   assert.ok(installed.includes('workspace140.css?v=154'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
+  assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
   assert.ok(installed.includes('board-access144.js?v=163')&&installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
