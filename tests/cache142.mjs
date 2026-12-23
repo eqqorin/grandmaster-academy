@@ -62,7 +62,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   for(const name of ['workspace140.js?v=170','workspace140.css?v=154']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
-  for(const path of ['workspace140.js','workspace140.css','coach140.js','coach-focus153.js','weekly142.js','archive142.js','tablebase-drill161.js','curriculum142.js','positions143.js','my-positions143.js','analysis144.js','multi-engine144.js','review145.js']){
+  for(const path of ['workspace140.js','workspace140.css','coach140.js','opening-coach182.js','coach-focus153.js','weekly142.js','archive142.js','tablebase-drill161.js','curriculum142.js','positions143.js','my-positions143.js','analysis144.js','multi-engine144.js','review145.js']){
     for(const [,url] of read(path).matchAll(/['"]\.\/([^'"]+\.(?:m?js|css)(?:\?v=\d+)?)['"]/g)){
       assert.ok(files.includes(url),path+' missing '+url);
     }
@@ -84,6 +84,7 @@ test('public game data caches on first use, credentials, peer information and no
   assert.equal(fetches.length,1);assert.equal(fetches[0][1].credentials,'omit');
   await get('training.js?v=123');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('online.js?v=125');assert.equal(fetches.at(-1)[1].cache,'reload');
+  await get('coach140.js?v=153');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('extra97.js?v=97');assert.equal(fetches.at(-1)[1].cache,'reload');
   for(const module of ['analysis144.js','multi-engine144.js','positions143.js']){
     assert.equal(await (await get(module)).text(),'test');

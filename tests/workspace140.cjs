@@ -578,10 +578,27 @@ async function check(browser,w,homeOnly=false){
     await modal.getByText(/8 minutes/).first().waitFor();
     await click(modal,'Open weekly coaching');
     assert(await page.locator('#weekly142 details').first().evaluate(d=>d.open));
+    // Add two distinct legal, synthetic Black review samples to the fixture's
+    // profile so the actual Coach dialog must route to the Black Caro-Kann lesson.
+    const memoryBackup=await page.evaluate(async()=>{
+      const {Chess}=await import('/assets/chess.mjs');
+      const key='gm84:'+window.academyLocalProfile+':memory85',backup=localStorage.getItem(key);
+      const start=new Chess().fen(),day=Math.floor(Date.now()/86400000);
+      const samples=['e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O Nc6','e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7'].map((line,i)=>{
+        const g=new Chess(),moves=line.split(' ').map(san=>g.move(san).lan).join(' ');
+        return {source:'opening-coach-fixture-'+i,side:'b',start,moves,day,result:'1-0',all:{n:6,score:80},blunders:1,opening:{n:6,score:i?80:60}};
+      });
+      localStorage.setItem(key,JSON.stringify([...samples,...JSON.parse(backup||'[]')]));
+      return {key,backup};
+    });
     await click(page.locator('#ask140'),'Ask coach');
     await click(modal,'Openings');
-    await modal.getByRole('button',{name:/^Practice the (Italian|Queen)/}).click();
-    await btn(edit,'Show answer').waitFor();await click(edit,'‹ Lessons');
+    await modal.getByText(/70% opening move accuracy over 12 decisions/).waitFor();
+    await modal.getByRole('button',{name:'Practice Caro-Kann Defense as Black',exact:true}).click();
+    await btn(edit,'Show answer').waitFor();
+    await edit.getByText(/Develop the Caro-Kann bishop/i).first().waitFor();
+    await click(edit,'‹ Lessons');
+    await page.evaluate(({key,backup})=>{if(backup===null)localStorage.removeItem(key);else localStorage.setItem(key,backup)},memoryBackup);
     await page.evaluate(()=>page('coach'));
     await click(page.locator('#ask140'),'Ask coach');
     await click(modal,'Try Bc4 vs Bb5');
