@@ -53,7 +53,7 @@ const files = [
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=105",
   "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=131", "mentor80.js?v=170", "messages112.js?v=125",
-  "move-coach.js?v=176", "navigation.js?v=196", "online.js?v=196", "speed196.js", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=196", "online.js?v=125", "speed196.js", "read-deadline178.js",
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=185", "player113.js?v=125",
   "players.js?v=170", "playtest104.js?v=105", "positions113.js?v=113",

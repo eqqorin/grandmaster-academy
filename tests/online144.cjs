@@ -45,8 +45,10 @@ async function main(){
         sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'two-client-fixture-'+user.id,refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,user}));
       },user);
       await ctx.routeWebSocket(/.*/,ws=>ws.close());
+      const onlineLoads=[];
       await ctx.route('**/*',async route=>{
         const req=route.request(),url=new URL(req.url());
+        if(url.origin===origin&&url.pathname==='/online.js')onlineLoads.push(url.search);
         if(url.origin===origin)return route.continue();
         const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS,PATCH'};
         const send=(json,status=200)=>route.fulfill({json,status,headers});
@@ -83,6 +85,7 @@ async function main(){
       await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
+      assert.deepEqual(onlineLoads,['?v=125'],'one shared live client per tab');
       assert.equal(await page.evaluate(()=>window.academySound.pack()),'Blitz');
     const layout=await page.evaluate(()=>{
         const b=document.querySelector('#liveBoard').getBoundingClientRect();

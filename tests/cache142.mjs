@@ -43,7 +43,9 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
   assert.deepEqual(removed,oldNames.map(n=>prefix+n));
-  for(const path of ['sound','navigation','online','live-input','live-stream'])assert.ok(installed.includes(path+'.js?v=196'));
+  for(const path of ['sound','navigation','live-input','live-stream'])assert.ok(installed.includes(path+'.js?v=196'));
+  assert.ok(installed.includes('online.js?v=125'));
+  assert.ok(installed.includes('speed196.js'));
   assert.ok(installed.includes('workspace140.css?v=194'));
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
   assert.ok(files.includes('navigation.js?v=196')&&read('index.html').includes('navigation.js?v=196'));
@@ -86,7 +88,7 @@ test('public game data caches on first use, credentials, peer information and no
   for(let i=0;i<2;i++)assert.equal(await (await get('assets/masters142/games-119.json')).text(),'test');
   assert.equal(fetches.length,1);assert.equal(fetches[0][1].credentials,'omit');
   await get('training.js?v=123');assert.equal(fetches.at(-1)[1].cache,'reload');
-  await get('online.js?v=196');assert.equal(fetches.at(-1)[1].cache,'reload');
+  await get('online.js?v=125');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('coach140.js?v=195');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('extra97.js?v=97');assert.equal(fetches.at(-1)[1].cache,'reload');
   for(const module of ['analysis144.js','multi-engine144.js','positions143.js']){
@@ -124,7 +126,7 @@ test('hashed expansion packs remain cached across releases, with bounded allowli
 
 test('each training entry and static dependency resolves to the same version as the offline cache',()=>{
   const {files}=make(),versions=new Map();
-  const tracked=new Set(["coach99.js","dashboard.js","dna97.js","insights85.js","journey123.js","learn141.js","mentor80.js","personal84.js","puzzle-log99.js","rush.js","coach124.js","profiles124.js","training117.js","experience85.js","workspace140.js","academy.js","arena.js","previous97.js","weekly115.js","players.js","club117.js","growth115.js","puzzle-flow97.js"]);
+  const tracked=new Set(["online.js","coach99.js","dashboard.js","dna97.js","insights85.js","journey123.js","learn141.js","mentor80.js","personal84.js","puzzle-log99.js","rush.js","coach124.js","profiles124.js","training117.js","experience85.js","workspace140.js","academy.js","arena.js","previous97.js","weekly115.js","players.js","club117.js","growth115.js","puzzle-flow97.js"]);
   for(const url of files){
     const bare=url.split('?')[0];
     if(!tracked.has(bare))continue;
