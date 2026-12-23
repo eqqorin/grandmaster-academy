@@ -2,7 +2,7 @@
 const { chromium,webkit }=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.wasm':'application/wasm','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
-async function check(browser,w){
+async function check(browser,w,homeOnly=false){
   const context=await browser.newContext({viewport:{width:w,height:875},hasTouch:w<800,serviceWorkers:'block'});
   const page=await context.newPage(), errors=[];
   page.setDefaultTimeout(10000);
@@ -65,6 +65,52 @@ async function check(browser,w){
     await page.goto('https://academy.test/?go=study');
     const hub=page.locator('#hub140'),edit=page.locator('#edit140');
     await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
+    // Keep orientation and breakpoint changes in a separate browser context.
+    // The study/coach flow still runs at every original, fixed viewport.
+    if(homeOnly){
+
+      await page.evaluate(()=>page('home'));
+      const lobby169=page.locator('#ways115 #showLobby96');
+      await lobby169.waitFor();
+      for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
+        await page.setViewportSize({width,height});
+        await fit('Home '+width);
+        assert.equal(await page.locator('#showLobby96').count(),1);
+        assert.equal(await lobby169.evaluate(el=>getComputedStyle(el).position),'static');
+        assert.ok((await lobby169.boundingBox()).height>=44);
+        const controls=page.locator('.clocks78 button');
+        assert.equal(await controls.count(),3);
+        for(const clock of await controls.all()){
+          await clock.scrollIntoViewIfNeeded();
+          await clock.click();
+          assert.equal(await clock.getAttribute('aria-pressed'),'true');
+        }
+        const pass=await page.evaluate(()=>{
+          const chat=document.querySelector('#showLobby96').getBoundingClientRect();
+          const panel=document.querySelector('#gate124').getBoundingClientRect();
+          return chat.left>=panel.left&&chat.right<=panel.right&&chat.bottom<=panel.bottom&&
+            [...document.querySelectorAll('.clocks78 button,#start78,#live124,#ways115 button:not(#showLobby96)')].every(b=>{
+              const r=b.getBoundingClientRect();
+              return r.left>=chat.right||r.right<=chat.left||r.top>=chat.bottom||r.bottom<=chat.top;
+            });
+        });
+        assert.ok(pass,'Lobby overlap at '+width);
+      }
+      await page.setViewportSize({width:320,height:620});
+      await lobby169.click();
+      await page.locator('#sheet96[open] #lounge96').waitFor();
+      await page.locator('#hideLobby96').click();
+      await lobby169.waitFor();
+      assert.ok(await lobby169.evaluate(e=>document.activeElement===e));
+      await page.setViewportSize({width:1280,height:850});
+      await page.waitForFunction(()=>!document.querySelector('#ways115 #showLobby96'));
+      await page.setViewportSize({width:w,height:875});await lobby169.waitFor();
+      await page.locator('.clocks78 button[data-seconds="600"]').click();
+      await page.evaluate(()=>page('study'));
+      await btn(hub,'+ New study').waitFor({state:'visible'});
+      assert.deepEqual(errors,[]);
+      console.log('PASS responsive home and chat',w);return;
+    }
     if(w===390||w===430){
       const replies166=await page.evaluate(async()=>{
         const worker=new Worker(new URL('./practice-bot139.js?v=166',location.href),{type:'module'});
@@ -132,48 +178,6 @@ async function check(browser,w){
     await arena167.getByText('Type a move',{exact:true}).click();
     await page.evaluate(()=>page('study'));
     await btn(hub,'+ New study').waitFor({state:'visible'});
-
-    if(w===390||w===430){
-      await page.evaluate(()=>page('home'));
-      const lobby169=page.locator('#ways115 #showLobby96');
-      await lobby169.waitFor();
-      for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
-        await page.setViewportSize({width,height});
-        await fit('Home '+width);
-        assert.equal(await page.locator('#showLobby96').count(),1);
-        assert.equal(await lobby169.evaluate(el=>getComputedStyle(el).position),'static');
-        assert.ok((await lobby169.boundingBox()).height>=44);
-        const controls=page.locator('.clocks78 button');
-        assert.equal(await controls.count(),3);
-        for(const clock of await controls.all()){
-          await clock.scrollIntoViewIfNeeded();
-          await clock.click();
-          assert.equal(await clock.getAttribute('aria-pressed'),'true');
-        }
-        const pass=await page.evaluate(()=>{
-          const chat=document.querySelector('#showLobby96').getBoundingClientRect();
-          const panel=document.querySelector('#gate124').getBoundingClientRect();
-          return chat.left>=panel.left&&chat.right<=panel.right&&chat.bottom<=panel.bottom&&
-            [...document.querySelectorAll('.clocks78 button,#start78,#live124,#ways115 button:not(#showLobby96)')].every(b=>{
-              const r=b.getBoundingClientRect();
-              return r.left>=chat.right||r.right<=chat.left||r.top>=chat.bottom||r.bottom<=chat.top;
-            });
-        });
-        assert.ok(pass,'Lobby overlap at '+width);
-      }
-      await page.setViewportSize({width:320,height:620});
-      await lobby169.click();
-      await page.locator('#sheet96[open] #lounge96').waitFor();
-      await page.locator('#hideLobby96').click();
-      await lobby169.waitFor();
-      assert.ok(await lobby169.evaluate(e=>document.activeElement===e));
-      await page.setViewportSize({width:1280,height:850});
-      await page.waitForFunction(()=>!document.querySelector('#ways115 #showLobby96'));
-      await page.setViewportSize({width:w,height:875});await lobby169.waitFor();
-      await page.locator('.clocks78 button[data-seconds="600"]').click();
-      await page.evaluate(()=>page('study'));
-      await btn(hub,'+ New study').waitFor({state:'visible'});
-    }
     if(w===768)await page.evaluate(()=>document.body.dataset.ui='light');
     await page.evaluate(()=>page('settings'));
     const settings=page.locator('#settings');
@@ -236,8 +240,10 @@ async function check(browser,w){
     }
     await edit.getByText(/Synced/).first().waitFor();
     assert.equal(db.get('1').doc.chapters[0].root.kids[0].kids.length,3);
-    page.once('dialog',d=>d.accept());
-    await click(edit,'Cut line');
+    let removalQuestion='';
+    page.once('dialog',d=>{removalQuestion=d.message();return d.accept()});
+    await btn(edit,'Cut line').click({timeout:30000});
+    assert.match(removalQuestion,/Remove d5 and all following moves/);
     await edit.getByText(/Line removed. Undo is available/).waitFor();
     await click(edit,'Undo last deletion');
     await edit.getByText('Line restored.',{exact:true}).waitFor();
@@ -555,4 +561,4 @@ async function check(browser,w){
 }
 (async()=>{const safari=process.env.ENGINE==='webkit';
 const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
-try{for(const w of safari?[430]:[390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+try{await check(browser,safari?430:390,true);for(const w of safari?[430]:[390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
