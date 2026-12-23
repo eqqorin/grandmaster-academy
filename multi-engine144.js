@@ -44,7 +44,10 @@ export async function searchLines(fen,{depth=12,count=3,full=false,signal,onProg
   const engine=full?'Full':'Lite';
   const filename='stockfish-19-'+(full?'':'lite-')+'single.js';
   return new Promise((resolve,reject)=>{
-    const worker=workerFactory(new URL('./assets/sf19/'+filename,import.meta.url)); 
+    const unavailable=()=>Error('Stockfish could not load or communicate. Try Lite or reconnect.');
+    let worker;
+    try{worker=workerFactory(new URL('./assets/sf19/'+filename,import.meta.url))}
+    catch{return reject(unavailable())}
     const groups=new Map();let closed=false,name='',phase='uci',latest=0;
     function verified(best){
       const ordered=[...groups.keys()].sort((a,b)=>b-a);
@@ -65,12 +68,20 @@ export async function searchLines(fen,{depth=12,count=3,full=false,signal,onProg
       else finish(Error('Stockfish timed out before a complete set of lines was available.'));
     },timeout);
     function finish(error,result){
-      if(closed)return;closed=true;clearTimeout(timer);signal?.removeEventListener('abort',stop);worker.terminate();
+      if(closed)return;closed=true;clearTimeout(timer);signal?.removeEventListener('abort',stop);
+      worker.onmessage=worker.onerror=worker.onmessageerror=null;
+      // A stopped or crashed worker must not strand the analysis promise.
+      try{worker.terminate()}catch{}
       if(error)reject(error);else resolve(result);
+    }
+    function send(command){
+      if(closed)return false;
+      try{worker.postMessage(command);return true}
+      catch{finish(unavailable());return false}
     }
     signal?.addEventListener('abort',stop,{once:true});
     if(signal?.aborted){stop();return}
-    worker.onerror=worker.onmessageerror=()=>finish(Error('Stockfish could not load. Try Lite or reconnect.'));
+    worker.onerror=worker.onmessageerror=()=>finish(unavailable());
     worker.onmessage=({data})=>{
       if(closed)return;
       const line=String(data).trim();
@@ -78,13 +89,13 @@ export async function searchLines(fen,{depth=12,count=3,full=false,signal,onProg
         if(line.startsWith('id name '))name=line.slice(8);
         if(line==='uciok'){
           if(name!==(full?'Stockfish 19 WASM':'Stockfish 19 Lite WASM'))return finish(Error('Unexpected Stockfish version. Reload the Academy.'));
-          phase='ready';worker.postMessage('setoption name MultiPV value '+total);worker.postMessage('isready');
+          phase='ready';if(send('setoption name MultiPV value '+total))send('isready');
         }
         return;
       }
       if(phase==='ready'){
         if(line==='readyok'){
-          phase='search';worker.postMessage('position fen '+canonical);worker.postMessage('go depth '+target);
+          phase='search';if(send('position fen '+canonical))send('go depth '+target);
         }
         return;
       }
@@ -105,6 +116,7 @@ export async function searchLines(fen,{depth=12,count=3,full=false,signal,onProg
         finish(null,result);
       }
     };
-    try{worker.postMessage('uci')}catch(e){finish(e)}
+    send('uci');
   });
 }
+

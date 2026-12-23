@@ -59,6 +59,21 @@ test('abort, timeout and unsupported engine are handled honestly',async()=>{
   const result=await searchLines('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',{workerFactory:()=>assert.fail('terminal should not start worker')});
   assert.equal(result.terminal,'Checkmate');
 });
+test('worker startup, handshake and dispatch failures settle immediately',async()=>{
+  const failed=/Stockfish could not load or communicate/;
+  await assert.rejects(searchLines(start,{workerFactory:()=>{throw Error('Worker unavailable')}}),failed);
+  for(const command of ['uci','setoption name MultiPV','isready','position fen','go depth']){
+    const worker=new Fake([a,b,'bestmove e2e4']);
+    const send=worker.postMessage.bind(worker);
+    worker.postMessage=msg=>{if(msg.startsWith(command))throw Error('Worker closed');send(msg)};
+    await assert.rejects(searchLines(start,{count:2,timeout:500,workerFactory:()=>worker}),failed);
+    assert(worker.stopped);assert.equal(worker.onmessage,null);
+  }
+  const worker=new Fake([a,b,'bestmove e2e4']);
+  worker.terminate=()=>{throw Error('Already terminated')};
+  const result=await searchLines(start,{count:2,depth:8,workerFactory:()=>worker});
+  assert(result.complete);assert.equal(worker.onmessage,null);
+});
 test('keyboard uses visual board orientation, edges and actual native focus order',()=>{
   assert.equal(nextBoardIndex(52,'ArrowUp'),44);
   assert.equal(nextBoardIndex(44,'ArrowDown'),52);
@@ -118,9 +133,9 @@ test('analysis jump keeps chosen move and opens coaching at its actual preceding
   globalThis.document={createElement:tag=>new El(tag)};
   globalThis.Option=class extends El{constructor(label,value){super('option');this.textContent=label;this.value=value}};
   const input=verifyGroup(start,[analysisInfo(a,2),analysisInfo(b,2)],2);
-  let coached;
+  let coached,access=true;
   const host=new El('div');
-  const close=mountAnalysis(host,{fen:start,allowed:async()=>true,onCoach:ctx=>coached=ctx,
+  const close=mountAnalysis(host,{fen:start,allowed:async()=>access,onCoach:ctx=>coached=ctx,
     search:async()=>({...input,engine:'Lite',requestedDepth:8,complete:true})});
   const jump=host.field('Go to move');assert.equal(jump.disabled,true);
   await host.button('Start analysis').onclick();
@@ -136,6 +151,17 @@ test('analysis jump keeps chosen move and opens coaching at its actual preceding
   assert.equal(jump.value,'0');assert.ok(jump.children[1].textContent.includes('1. d4'));
   await host.button('Ask coach about this move').onclick();
   assert.equal(coached.fen,start);assert.equal(coached.played,'d4');
+  // Closing the permission gate before analysis returns must clear stale
+  // results and the searching label rather than leave apparent activity.
+  access=true;
+  const gated=new El('div');
+  const closeGated=mountAnalysis(gated,{fen:start,allowed:async()=>access,
+    search:async()=>{access=false;return {...input,engine:'Lite',requestedDepth:8,complete:true}}});
+  await gated.button('Start analysis').onclick();
+  assert(gated.all.some(el=>el.textContent==='Finish online games to use analysis.'));
+  assert.equal(gated.field('Go to move').disabled,true);
+  assert.equal(gated.button('Start analysis').disabled,false);
+  closeGated();
   close();
   delete globalThis.document;delete globalThis.Option;delete globalThis.window;
 });
@@ -157,3 +183,4 @@ test('accessible position reader is orientation independent and rejects ambiguou
   const next=positionReadout(after);assert.notEqual(next.signature,white.signature);
   assert.match(next.white,/pawns a2, b2, c2, d2, e4, f2, g2, h2/);
 });
+
