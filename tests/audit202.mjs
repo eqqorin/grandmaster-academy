@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
+import {existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const files=execFileSync('git',['ls-files','-z'],{encoding:'utf8',maxBuffer:32*1024*1024}).split('\0').filter(Boolean);
 const names=new Set(files), failures=[],external=new Set(),types={};
@@ -14,7 +15,11 @@ function check(from,url){
   let name=decodeURIComponent(parsed.pathname.slice(1));
   if(!name||name.endsWith('/'))name+='index.html';
   links++;
-  if(!names.has(name))failures.push(from+' -> '+name);
+  if(!names.has(name)){
+    // The fair-play build produces the worker adapter and bundled engine.
+    if(from.startsWith('supabase/worker129/')&&/^supabase\/worker129\/(?:engine|stockfish)\.mjs$/.test(name)&&existsSync(name))return;
+    failures.push(from+' -> '+name);
+  }
   else if(parsed.hash&&name.endsWith('.html')){
     if(!targets.has(name))targets.set(name,new Set([...source(name).matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1])));
     if(!targets.get(name).has(decodeURIComponent(parsed.hash.slice(1))))failures.push(from+' -> '+name+parsed.hash);
@@ -44,7 +49,8 @@ for(const file of files){
   }
   if(ext==='.html'){
     console.log('HTML202',file);
-    for(const [,url] of s.matchAll(/\s(?:src|href|poster)=["']([^"']+)["']/gi))check(file,url);
+    const base=s.match(/<base\s+href=["']([^"']+)["']/i)?.[1]||file;
+    for(const [,url] of s.matchAll(/\s(?:src|href|poster)=["']([^"']+)["']/gi))check(base,url);
     const seen=new Set();
     for(const [,id] of s.matchAll(/\sid=["']([^"']+)["']/g)){
       if(seen.has(id))failures.push(file+' duplicate ID '+id);seen.add(id);
