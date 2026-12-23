@@ -2,6 +2,9 @@
 import os
 from playwright.sync_api import sync_playwright, expect
 from member_fixture import install, wait_member
+from assets221 import audit
+
+audit()
 
 BASE = 'http://127.0.0.1:8105/'
 PRIVATE = 'main>section,#welcome81,#lounge96,#sheet96,#sync,#nav,#account'
@@ -23,6 +26,10 @@ with sync_playwright() as playwright:
         expect(tab.locator('#landing86')).to_be_visible()
         expect(tab.locator('#access90,#credentials,'+PRIVATE)).to_have_count(0)
         assert not set(loads).intersection({'account.js','auth220.html','members81.js'})
+        expect(tab.locator('dialog')).to_have_count(0)
+        tab.click('#language90')
+        tab.click('#dismiss90')
+        expect(tab.locator('dialog')).to_have_count(0)
         for action in ['login','join','login']:
             tab.locator('[data-auth='+action+']').first.click()
             expect(tab.locator('#access90[open]')).to_be_visible()
@@ -45,6 +52,31 @@ with sync_playwright() as playwright:
             expect(tab.locator('main>section')).to_have_count(1)
             expect(tab.locator('main>section')).to_have_id(view)
             expect(tab.locator('#welcome81,#access90,#lounge96,#sheet96')).to_have_count(0)
+        expect(tab.locator('dialog')).to_have_count(0)
+        for _ in range(2):
+            tab.click('#activityBell')
+            expect(tab.locator('#activityPanel[open]')).to_be_visible()
+            tab.click('#closeActivity')
+            expect(tab.locator('#activityPanel')).to_have_count(0)
+        bar = '.royal-bottom' if width < 721 else '.rail77'
+        categories = ['Play','Puzzles','Learn','Tools','Community']
+        expect(tab.locator(bar+' button')).to_have_text(categories)
+        for label,route in zip(categories,['variants','paths','study','analysisBoard','players']):
+            tab.locator(bar).get_by_role('button',name=label,exact=True).click()
+            expect(tab.locator('#tools62 details[open] summary')).to_have_text(label)
+            tab.click('#tools62 [data-page="'+route+'"]')
+            expect(tab.locator('main>section')).to_have_id(route)
+            expect(tab.locator('#tools62')).to_have_count(0)
+        tab.locator(bar).get_by_role('button',name='Play',exact=True).click()
+        tab.click('#tools62 [data-page="custom"]')
+        expect(tab.locator('#custom119[open]')).to_be_visible()
+        tab.click('#closeCustom119')
+        expect(tab.locator('#custom119')).to_have_count(0)
+        tab.click('#drawer71' if width < 721 else '#myAccount78')
+        expect(tab.locator('#tools62 details[open] summary')).to_have_text('Profile')
+        tab.click('#tools62 [data-page="journal84"]')
+        expect(tab.locator('main>section')).to_have_id('journal84')
+        tab.click('.homeLink77')
         tab.click('#showLobby96')
         expect(tab.locator('#lounge96')).to_be_visible()
         tab.click('#hideLobby96')
@@ -63,8 +95,11 @@ with sync_playwright() as playwright:
         'user': player, 'academy_membership': {'verified':True},
         'academy_first_profile': True, 'academy_progress': [], 'save_academy_v81': 1
     }
+    writes = []
     def backend(route):
         endpoint = route.request.url.split('?')[0].split('/')[-1]
+        if endpoint == 'academy_first_profile' and route.request.method == 'POST':
+            writes.append(route.request.post_data_json)
         route.fulfill(json=responses.get(endpoint,{}))
     tab.route('https://**/*', backend)
     tab.goto(BASE)
@@ -75,15 +110,26 @@ with sync_playwright() as playwright:
     expect(tab.locator('#welcome81[open]')).to_be_visible()
     expect(tab.locator('main>section,#sync,#account,#nav')).to_have_count(0)
     assert 'member220.html' not in loads
-    tab.fill('#name81','LocalFixture')
+    tab.fill('#name81','Guest123')
     tab.check('#profile81 [value="800"]')
     tab.check('#profile81 [name=age13]')
+    tab.click('#profile81 button[type=submit]')
+    expect(tab.locator('#setupStatus81')).to_contain_text('Guest')
+    assert not writes
+    tab.fill('#name81','LocalFixture')
     responses['academy_membership']['handle']='LocalFixture'
     tab.click('#profile81 button[type=submit]')
     wait_member(tab)
     expect(tab.locator('#welcome81,#account,#gameReview')).to_have_count(0)
     expect(tab.locator('#home')).to_be_visible()
+    assert writes == [{'player_name':'LocalFixture','starting_rating':800,'age_13_plus':True}]
+    expect(tab.locator('#welcomeIssue221')).to_be_visible()
+    responses['academy_welcome111'] = {'sender':'Eqqo','body':'Welcome','unread':True}
+    tab.locator('#welcomeIssue221').get_by_text('Check again').click()
+    expect(tab.locator('#welcomeIssue221')).to_be_hidden()
+    expect(tab.locator('#welcomeLink111')).to_contain_text('Eqqo')
     tab.evaluate('page("account")')
+    assert len(writes)==1
     tab.click('#logout')
     expect(tab.locator('#landing86')).to_be_visible()
     expect(tab.locator(PRIVATE)).to_have_count(0)

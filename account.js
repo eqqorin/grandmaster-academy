@@ -304,7 +304,8 @@ async function connected(value,persist=el("stay108")?.checked) {
   el("credentials").hidden = true;
   const firstVisit=await verifyProfile(api,clear);
   if (session?.user?.id !== value.user.id) return;
-  await prepareViews(auth);
+  await prepareViews(auth,firstVisit===true);
+  el("authPrompt").hidden=true;
   if (session?.user?.id !== value.user.id) return;
   bindMemberControls();
   el("sync").hidden=false;
@@ -710,6 +711,7 @@ if (
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close();
     };
     popup.onclose=()=>{
+      if(popup.open)return;
       clearSecret();
       el("email").value="";
       original.prepend(panel);

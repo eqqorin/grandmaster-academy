@@ -1,20 +1,50 @@
 (() => {
   const nav = (globalThis.academyViews ?? document).getElementById("nav");
+  const byId=id=>window.academyViews.getElementById(id);
   const groups = [
-    ["Play", ["online","arena"]],
-    ["Puzzles", ["lab","double97","rush","dailyThree","guessElo"]],
-    ["Learn", ["coach","paths","study","creator"]],
-    ["Games & review", ["journal84","watch","gameReview","analysisBoard","review"]],
-    ["Community", ["players","circle"]],
-    ["Tools", ["importGame","editor","scanner","chessClock","endings"]],
-    ["Openings", ["library","train"]],
-    ["Account & help", ["account","progress","activity66","settings","support"]],
+    ["Play", ["online","stockfish","custom","variants","arena"]],
+    ["Puzzles", ["rush","dailyThree","dailyPuzzle","double97","paths","guessElo","lab"]],
+    ["Learn", ["library","catalog","explorer","book","study","coach","guided","vision","train","review"]],
+    ["Tools", ["analysisBoard","gameReview","importGame","editor","scanner","endings","chessClock"]],
+    ["Community", ["watch","players","leaders221","circle","creator"]],
+    ["Profile", ["journal84","progress","settings","account","activity66","support"]],
   ];
-  const rush = document.createElement("button");
-  rush.dataset.page = "rush";
-  rush.textContent = "Tactics Trial";
-  rush.onclick = () => page("rush");
-  nav.append(rush);
+  const labels={
+    online:"Play Online", stockfish:"Play Stockfish", custom:"Custom Match", variants:"Variants",
+    arena:"Practice Arena", rush:"Tactics Trial", dailyPuzzle:"Daily Puzzle",
+    library:"Openings", catalog:"Opening Catalog", explorer:"Opening Explorer", book:"Repertoire",
+    study:"Study Library", coach:"My Coach", guided:"Guided Game", vision:"Vision Trainer",
+    analysisBoard:"Analysis Board", gameReview:"Game Review", editor:"Board Editor",
+    scanner:"Scan a Board", endings:"Endgame Tablebase", chessClock:"Chess Clock",
+    leaders221:"Leaderboards", journal84:"My Games"
+  };
+  const commands={
+    stockfish:()=>byId("galleryAI").click(),
+    guided:()=>{byId("learnPlay").click();page("arena");},
+    dailyPuzzle:()=>location.assign("./puzzle/"),
+    leaders221:()=>{
+      page("online");
+      byId("results214").open=true;
+      byId("period").focus({preventScroll:true});
+      byId("period").closest("article").scrollIntoView({block:"start"});
+    }
+  };
+  for(const [id,label] of Object.entries(labels)){
+    let button=nav.querySelector('[data-page="'+id+'"]');
+    if(!button){
+      button=document.createElement("button");
+      button.type="button";
+      button.dataset.page=id;
+      nav.append(button);
+    }
+    button.textContent=label;
+    if(id==="custom")button.dataset.custom119="matches";
+    else button.onclick=()=>{
+      if(window.inMatch && id!=="online")return page("online");
+      if(commands[id])commands[id]();
+      else openDestination97(id);
+    };
+  }
   let tools = document.createElement("div");
   tools.className = "beta-tools";
   let theme = document.createElement("button");
@@ -136,7 +166,8 @@
   menu.setAttribute("aria-controls","tools62");
   menu.setAttribute("aria-expanded","false");
   menu.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
-  menu.onclick = openTools;
+  menu.onclick = () => openTools("Profile");
+  menu.setAttribute("aria-label","Profile and academy menu");
   homeInstall.setAttribute("aria-label","Install App");
   installBar.append(menu,brand, homeInstall, (globalThis.academyViews ?? document).getElementById("activityBell"));
   document.body.prepend(installBar);
@@ -178,7 +209,7 @@
   search.setAttribute("aria-label", "Find a tool");
   top.append(title, dismiss, search);
   drawer.append(top);
-  document.body.append(drawer);
+
   const sections = [];
   const anchor = document.createComment("desktop navigation");
   nav.before(anchor);
@@ -197,7 +228,7 @@
     support:"M5 18H3V4h18v14H10l-5 4zM8 9h8M8 13h4",
     settings:"M2 6h7m4 0h9M9 3v6M2 17h12m4 0h4M15 14v6"
   };
-  const groupIcons=["endings","study","study","gameReview","circle","explorer","study","settings"];
+  const groupIcons=["endings","study","explorer","gameReview","circle","settings"];
   const ns="http://www.w3.org/2000/svg";
   for(const button of buttons){
     const id=button.dataset.page;
@@ -232,6 +263,7 @@
   function close() {
     if (!drawer.open) return;
     drawer.close();
+    drawer.remove();
     menu.setAttribute("aria-expanded","false");
     nav.replaceChildren(...buttons);
     for (const b of buttons) b.hidden = false;
@@ -240,9 +272,10 @@
     document.body.classList.remove("toolsOpen62");
     sections.length = 0;
   }
-  function openTools(focusSearch = false) {
+  function openTools(category = "") {
     if (drawer.open) return;
     search.value = "";
+    document.body.append(drawer);
     drawer.append(nav);
     nav.classList.add("royal-open");
     for (const [label, ids] of groups) {
@@ -270,7 +303,12 @@
     document.body.classList.add("toolsOpen62");
     dismiss.autofocus=true;
     drawer.showModal();
-    if (focusSearch === true) search.focus();
+    const selected=sections.find(section=>section.dataset.group===category);
+    if(selected){
+      selected.open=true;
+      nav.prepend(selected);
+      selected.querySelector("summary").focus();
+    }else search.focus();
     menu.setAttribute("aria-expanded","true");
     drawer.scrollTop = 0;
   }
@@ -345,56 +383,40 @@
   rail.setAttribute("role", "navigation");
   rail.setAttribute("aria-label", "Main");
   const routes = [
-    ["Today", "home", "home"],
-    ["Play", "play", "online"],
-    ["Train", "train", "lab"],
-    ["Study", "study", "study"],
-    ["Progress", "analysis", "progress"],
-    ["Analysis", "analysis", "analysisBoard"],
+    ["Play","play","online"], ["Puzzles","puzzle","lab"], ["Learn","learn","study"],
+    ["Tools","analysis","analysisBoard"], ["Community","community","watch"]
   ];
-  for (const [label, icon, id] of routes) {
-    const btn = railButton(label, icon, () => {
-      if(id==="home"||id==="analysisBoard"||id==="progress") page(id);
-      else openDestination97(id);
-    });
-    btn.dataset.route = id;
+  const categoryFor=id=>{
+    const index=groups.findIndex(([,ids])=>ids.includes(id));
+    return routes[index]?.[2];
+  };
+  function popupButton(button){
+    button.setAttribute("aria-haspopup","dialog");
+    button.setAttribute("aria-controls","tools62");
+    return button;
+  }
+  for(const [label,icon,id] of routes){
+    const btn=popupButton(railButton(label,icon,()=>openTools(label)));
+    btn.dataset.route=id;
     rail.append(btn);
   }
-  const more = railButton("More", "more", () => openTools());
-  const find = railButton("Search", "search", () => openTools(true));
-  for (const b of [more, find]) {
-    b.setAttribute("aria-haspopup", "dialog");
-    b.setAttribute("aria-controls", "tools62");
-  }
-  rail.append(more);
-  const actions = element("div", "railActions77");
-  const account = railButton("My account", "", () => page("account"));
+  const actions=element("div","railActions77");
+  const find=popupButton(railButton("Search","search",()=>openTools()));
+  const account=popupButton(railButton("Profile","",()=>openTools("Profile")));
   account.id="myAccount78";
-  account.classList.add("member77", "join77");
+  account.classList.add("join77");
   actions.append(find,account);
-  const utilities = element("div", "utilities78");
-  for (const [label, icon, dest] of [["Friends","community","circle"],["Help & support","help","support"],["Settings","settings","settings"]]) {
-    const item = railButton(label, icon, () => page(dest));
-    item.title = label;
-    item.setAttribute("aria-label", label);
-    utilities.append(item);
-  }
-  brandButton.after(rail, utilities, actions);
-  const bell = (globalThis.academyViews ?? document).getElementById("activityBell");
-  const layout = matchMedia("(min-width:721px)");
-  const placeBell = () => {
-    if (layout.matches) utilities.lastChild.before(bell);
-    else installBar.append(bell);
-  };
-  layout.addEventListener("change", placeBell);
+  const utilities=element("div","utilities78");
+  brandButton.after(rail,utilities,actions);
+  const bell=byId("activityBell");
+  const layout=matchMedia("(min-width:721px)");
+  const placeBell=()=> (layout.matches?utilities:installBar).append(bell);
+  layout.addEventListener("change",placeBell);
   placeBell();
   function markRoute(id) {
-    const route = ({
-      variants:"online",vision:"study",guessElo:"lab",double97:"lab",
-      arena:"online",watch:"online",dailyThree:"lab",rush:"lab",coach:"lab",activity66:"progress",journal84:"progress",
-      library:"study",creator:"study",paths:"study",course:"study",train:"study",endings:"study",
-      gameReview:"analysisBoard",review:"analysisBoard",importGame:"analysisBoard",editor:"analysisBoard",
-    })[id] || id;
+    if(id==="home")brandButton.setAttribute("aria-current","page");
+    else brandButton.removeAttribute("aria-current");
+    const route = categoryFor(id);
     for (const b of rail.querySelectorAll("[data-route]")) {
       if (b.dataset.route === route) b.setAttribute("aria-current","page");
       else b.removeAttribute("aria-current");
@@ -404,50 +426,31 @@
   const bottom = document.createElement("nav");
   bottom.className = "royal-bottom";
   bottom.setAttribute("aria-label", "Quick navigation");
-  const destinations = [
-    ["home", "Today", "home"],
-    ["online", "Play", "play"],
-    ["lab", "Train", "train"],
-    ["study", "Study", "study"],
-    ["more", "More", "menu"],
-  ];
-  for (const [page, label, glyph] of destinations) {
+  for (const [label, glyph, page] of routes) {
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.destination = page;
-    if (page === "more") b.setAttribute("aria-haspopup", "dialog");
+    popupButton(b);
     const mark = document.createElement("span");
     mark.className = "royal-bottom-icon";
     mark.setAttribute("aria-hidden", "true");
     mark.append(navigationIcon(glyph));
     b.append(mark, document.createTextNode(label));
-    b.onclick = () => {
-      if (page === "more") {
-        openTools();
-        return;
-      }
-      nav.querySelector('[data-page="' + page + '"]').click();
-    };
+    b.onclick = () => openTools(label);
     bottom.append(b);
   }
   document.body.append(bottom);
   const bottomButtons=bottom.querySelectorAll("button");
-  const sync = () => {
-    const page = nav.querySelector(".active")?.dataset.page;
+  const sync = id => {
     for (const b of bottomButtons) {
-      const category = ({guessElo:"lab",double97:"lab",dailyThree:"lab",rush:"lab",coach:"lab",arena:"online",watch:"online",variants:"online",paths:"study",creator:"study",library:"study",course:"study",train:"study",endings:"study"})[page] || page;
-      const active = category === b.dataset.destination || (b.dataset.destination==="more" && !["home","online","lab","study"].includes(category));
+      const active = categoryFor(id) === b.dataset.destination;
       b.classList.toggle("active", active);
       if (active) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     }
   };
-  new MutationObserver(sync).observe(nav, {
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-  sync();
-  markRoute(nav.querySelector(".active")?.dataset.page || "home");
-
+  window.addEventListener("visit",e=>sync(e.detail));
+  const initial=document.querySelector("main>section")?.id;
+  sync(initial);
+  markRoute(initial);
 })();

@@ -54,6 +54,22 @@ link.type = "button";
 link.hidden = true;
 el("showLobby96").before(link);
 let openingWelcome = false, mailVersion = 0;
+let verifyWelcome = window.academyViews?.firstVisit === true;
+const issue = document.createElement("div");
+issue.id="welcomeIssue221";
+issue.hidden=true;
+issue.setAttribute("role","status");
+el("home").prepend(issue);
+function missingWelcome(){
+  if(!verifyWelcome || !signedIn())return;
+  issue.replaceChildren("Your profile is ready. We couldn’t confirm Eqqo’s friend connection and welcome message. ");
+  button(issue,"Check again",()=>{
+    issue.hidden=true;
+    loadWelcome();
+  });
+  button(issue,"Contact support",()=>page("support"));
+  issue.hidden=false;
+}
 link.onclick = () => {
   openingWelcome = true;
   page("circle");
@@ -70,7 +86,13 @@ async function loadWelcome(inFriends = false) {
   try {
     const message = await rpc("academy_welcome111", {mark_read:false});
     if (ticket !== mailVersion || !signedIn()) return;
-    if (!message?.sender || !message.body) return clearWelcome();
+    if (!message?.sender || !message.body) {
+      clearWelcome();
+      missingWelcome();
+      return;
+    }
+    verifyWelcome=false;
+    issue.hidden=true;
     link.hidden = !message.unread;
     link.textContent = "New message from " + message.sender;
     if (!inFriends || view !== "circle") return;
@@ -92,6 +114,7 @@ async function loadWelcome(inFriends = false) {
       if (ticket === mailVersion) link.hidden = true;
     }
   } catch {
+    if(ticket===mailVersion)missingWelcome();
     // A delayed welcome must never prevent access to Friends or the rest of Home.
     if (ticket === mailVersion && inFriends && !link.hidden) {
       welcome.replaceChildren();
@@ -417,6 +440,8 @@ window.addEventListener("visit", ({ detail }) => {
   if (detail === "online") alerts(0, 0);
 });
 window.addEventListener("identityChanged", () => {
+  verifyWelcome=false;
+  issue.hidden=true;
   authRev++;
   version++;
   showUnread(0);

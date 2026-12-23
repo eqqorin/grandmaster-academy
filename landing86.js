@@ -251,25 +251,29 @@
   }
   el("watch90").onclick=()=>mode(false);
   el("retry90").onclick=()=>mode(true);
-  const dialog=el("shot86");
+  const template=el("previewTemplate");
+  const dialog=template.content.getElementById("shot86");
+  const title=template.content.getElementById("shotName86");
   root.querySelectorAll("[data-shot86]").forEach(btn=>btn.onclick=()=>{
     const image=btn.querySelector("img");
-    el("shotName86").textContent=btn.querySelector("[data-t]").textContent;
+    template.after(dialog);
+    window.publicLocale90.refresh(dialog);
+    title.textContent=btn.querySelector("[data-t]").textContent;
     const preview=new Image();
     preview.alt=image.alt;
     preview.src=image.src;
     pan.replaceChildren(preview);
     dialog.showModal();
   });
-  const zoom=el("zoom86"),pan=el("pan86");
+  const zoom=template.content.getElementById("zoom86"),pan=template.content.getElementById("pan86");
   function resize(enlarge){
     pan.classList.toggle("enlarge86",enlarge);
     zoom.textContent=t(enlarge?"fit":"zoom");
     pan.scrollTo(0,0);
   }
   zoom.onclick=()=>resize(!pan.classList.contains("enlarge86"));
-  dialog.onclose=()=>resize(false);
-  el("close86").onclick=()=>dialog.close();
+  dialog.onclose=()=>{if(!dialog.open){resize(false);pan.replaceChildren();template.content.append(dialog);}};
+  template.content.getElementById("close86").onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
   root.querySelectorAll("[data-crest]").forEach(crest=>crest.append(window.academyPiece(+crest.dataset.crest)));
   const paint=()=>{describe();select(current);teach(lessonStep);resize(false);};
