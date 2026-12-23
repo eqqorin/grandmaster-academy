@@ -69,6 +69,10 @@ async function check(browser,w,homeOnly=false){
     await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
     // Keep orientation and breakpoint changes in a separate browser context.
     // The study/coach flow still runs at every original, fixed viewport.
+    if(process.env.LAYOUT201){
+      await require('./layout201.cjs')(page,w,fit,errors);
+      return;
+    }
     if(homeOnly){
 
       await page.evaluate(()=>page('home'));
@@ -797,4 +801,11 @@ async function check(browser,w,homeOnly=false){
 }
 (async()=>{const safari=process.env.ENGINE==='webkit';
 const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
-try{await check(browser,safari?430:390,true);for(const w of safari?[430]:[390,1440,768])await check(browser,w)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+try{
+  if(process.env.LAYOUT201){
+    for(const w of safari?[390,1280]:[320,768,1440])await check(browser,w);
+  }else{
+    await check(browser,safari?430:390,true);
+    for(const w of safari?[430]:[390,1440,768])await check(browser,w);
+  }
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
