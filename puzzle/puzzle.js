@@ -170,6 +170,16 @@ function render(s){
   for(const move of s.path)last=game.move(move);
   el("promotion").hidden=true;
   el("share").hidden=playtest;
+  if(!playtest){
+    let preview=el("preview200");
+    if(!preview){
+      preview=document.createElement("button");
+      preview.id="preview200";
+      preview.textContent="Save puzzle preview";
+      el("share").after(preview);
+    }
+    preview.onclick=()=>savePreview(s.fen,s.id);
+  }
   url.searchParams.set("id",s.id);
   el("today").hidden=!requested||done;
   el("next").textContent=requested?"Daily puzzle":"Next puzzle";
@@ -290,6 +300,34 @@ el("retry").onclick=()=>{
   practice=current.path;
   render({...current,path:[],done:false,assisted:true,verdict:""});
 };
+// Always use the starting position. Never export a player's solution or identity.
+function savePreview(fen,id){
+  const board=new Chess(fen),black=board.turn()==="b";
+  const canvas=document.createElement("canvas");
+  canvas.width=960;canvas.height=1120;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#111c2a";ctx.fillRect(0,0,960,1120);
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#f6dfaa";
+  ctx.font="bold 44px sans-serif";
+  ctx.fillText((black?"Black":"White")+" to move",480,72);
+  for(let i=0;i<64;i++){
+    const r=i>>3,c=i%8,x=60+c*105,y=142+r*105;
+    const p=board.get("abcdefgh"[black?7-c:c]+(black?1+r:8-r));
+    ctx.fillStyle=(r+c)%2?"#628098":"#f8efd9";
+    ctx.fillRect(x,y,105,105);
+    if(!p)continue;
+    const glyph="♚♛♜♝♞♟"["kqrbnp".indexOf(p.type)];
+    ctx.font='82px "Segoe UI Symbol","Apple Symbols",serif';
+    ctx.lineWidth=3;ctx.strokeStyle="#162137";
+    ctx.strokeText(glyph,x+52,y+55);
+    ctx.fillStyle=p.color==="w"?"#fff":"#162137";
+    ctx.fillText(glyph,x+52,y+55);
+  }
+  ctx.fillStyle="#fff";ctx.font="32px sans-serif";
+  ctx.fillText("gmacademy.app/puzzle/?id="+id,480,1049,865);
+  const a=document.createElement("a");
+  a.href=canvas.toDataURL("image/png");a.download="Academy-"+id+".png";a.click();
+}
 el("share").onclick = async () => {
   const text="Can you solve this chess position?";
   if (navigator.share) {

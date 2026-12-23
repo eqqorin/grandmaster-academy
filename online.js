@@ -149,7 +149,7 @@ function offerPractice99(actions) {
   const current = () => visible && !window.inMatch && practice99 === search &&
     game?.id === search.id && publicSearch99(game);
   import("./queue99.js?v=125").then(({ mountQueue99 }) => {
-    if (current()) search.remove = mountQueue99(actions, current);
+    if (current()) search.remove = mountQueue99(actions, current, game);
   }).catch(() => { if (practice99 === search) disposePractice99(); });
 }
 window.addEventListener("offline", disposePractice99);

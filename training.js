@@ -315,13 +315,25 @@ function missions() {
       out,
     );
 }
-let firstCard;
+let firstCard,focusCards;
+export function trainFocus200(cards){
+  if(window.inMatch||!cards.length)return;
+  firstCard=null;
+  focusCards=cards.slice(0,5);
+  page("retryGames");
+}
 export function openDrill(card) {
   if (window.inMatch) return;
+  focusCards=null;
   firstCard=card;
   page("retryGames");
 }
 export function nextDrills() {
+  if(focusCards){
+    const batch=focusCards;
+    focusCards=null;
+    return batch;
+  }
   const selected=firstCard;
   firstCard=null;
   const choices=recallQueue();

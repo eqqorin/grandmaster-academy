@@ -1,0 +1,11 @@
+#progress200, .explore200 { min-width:0; overflow-wrap:anywhere }
+#progress200 h3 { margin:.4rem 0 }
+#progress200 details,.explore200 { margin-block:.8rem }
+#progress200 summary,.explore200 summary { cursor:pointer; padding:.65rem 0; font-weight:600 }
+.explore200 select,.explore200 button { display:block; margin:.4rem 0; width:100%; max-width:100%; min-height:44px; white-space:normal; font-variant-numeric:tabular-nums }
+#auto197,#elapsed197 { display:flex; align-items:center; gap:.55rem; font-size:.875rem; line-height:1.5; font-variant-numeric:tabular-nums }
+#auto197 { min-height:44px; cursor:pointer }
+#auto197 input { width:1.2rem; height:1.2rem; flex:none }
+#progress200 .crown200 { border-inline-start:4px solid hsl(var(--hue) 65% 55%); padding:.5rem .8rem; font-weight:700 }
+:is(#queue99,.explore200,#progress200) :focus-visible { outline:3px solid currentColor; outline-offset:2px }
+@media (forced-colors:active) { .board .sq.dark { border:2px solid CanvasText } }

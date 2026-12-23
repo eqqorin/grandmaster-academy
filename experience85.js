@@ -100,6 +100,9 @@ function estimates(){
   }
 }
 window.estimates85=estimates;
+window.wait197=({seconds,inc,rated})=>desk?.waits.find(w=>
+  w.seconds===seconds&&w.inc===inc&&w.rated===rated&&w.samples>=5&&
+  Number.isFinite(w.median)&&w.median>=0);
 function list(){
   const root=el("queue85"),people=el("people85");
   root.replaceChildren();people.replaceChildren();

@@ -1,5 +1,6 @@
 import { openings } from "./library-data.js?v=76";
-import { DEFAULT_POSITION } from "./assets/chess.mjs";
+import {splits} from "./metrics200.js";
+import { Chess, DEFAULT_POSITION } from "./assets/chess.mjs";
 import { history99, indexOpenings, openingGroups, summarize } from "./coach99.js?v=170";
 import { get, today, scope } from "./state84.js?v=84";
 import { pool } from "./clocks.js?v=94";
@@ -187,7 +188,7 @@ async function repertoire(root,games,page){
     const item=add(list,"li");
     const label=add(item,"div");
     add(label,"strong",row.name);
-    add(label,"small",(row.side==="w"?"White":"Black")+(favorite&&first===row?" · Favorite":"")+" · "+Math.round(row.games/total*100)+"%");
+    add(label,"small",(row.side==="w"?"White":"Black")+(favorite&&first===row?" · Favorite":"")+" · "+Math.round(row.games/total*100)+"% played · "+Math.round(row.wins/row.games*100)+"% wins");
     add(item,"b",[row.wins,row.draws,row.losses].join(" / "));
   }
   if(rows.length>3){
@@ -200,6 +201,51 @@ async function repertoire(root,games,page){
       toggle.textContent=short?"All openings ("+rows.length+")":"Show fewer";
     };
   }
+}
+
+function explorer200(root,games){
+  const box=add(root,"details","","explore200");
+  add(box,"summary","Explore moves & time controls");
+  const data=[];
+  for(const g of games){
+    const board=new Chess(),moves=[];
+    try{
+      for(const move of g.moves.slice(0,24))moves.push(board.move(move).san);
+    }catch{continue;}
+    if(!moves.length)continue;
+    const clock=g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60+" + "+g.inc;
+    data.push({clock,side:g.white?"White":"Black",moves,outcome:g.outcome});
+  }
+  const select=(name,values)=>{
+    const input=add(box,"select");
+    input.setAttribute("aria-label",name);
+    add(input,"option",name).value="";
+    for(const label of values)add(input,"option",label).value=label;
+    return input;
+  };
+  const time=select("All clocks",new Set(data.map(g=>g.clock)));
+  const side=select("Both colors",["White","Black"]);
+  const result=add(box,"div");
+  let path=[];
+  function draw(){
+    result.replaceChildren();
+    const rows=splits(data,time.value,side.value,path);
+    const total=rows.reduce((n,r)=>n+r.n,0);
+    const wins=rows.reduce((n,r)=>n+r.W,0);
+    if(path.length){
+      add(result,"button","← Back").onclick=()=>{path.pop();draw()};
+      add(result,"p",path.map((m,i)=>i%2?m:(i/2+1)+". "+m).join(" "));
+    }
+    if(!total){add(result,"p",path.length?"End of recorded line.":"No matching games on this page.");return}
+    add(result,"p",total+" with a next move · "+Math.round(100*wins/total)+"% wins");
+    add(result,"small",(path.length%2?"Black":"White")+" to move · Player W / D / L · This page, first 12 moves");
+    for(const r of rows){
+      const button=add(result,"button",r.move+"   ·   "+r.win+"% wins   ·   "+[r.W,r.D,r.L].join(" / "));
+      button.onclick=()=>{path.push(r.move);draw()};
+    }
+  }
+  time.onchange=side.onchange=()=>{path=[];draw()};
+  draw();
 }
 
 function tactics(root,p,mine){
@@ -252,6 +298,15 @@ export function mountProfile124(head,p,verified,donut,rpc,page){
   add(label,"button","Career & medals").onclick=()=>window.openRatedCareer(p.handle);
   const fallback=add(cabinet,"small","No featured achievements yet.","noPins124");
   repertoire(lines,p.recent,page);
+  if(p.recent.length){
+    const launch=add(lines,"button","Explore moves & time controls");
+    launch.onclick=()=>{
+      if(!active())return;
+      launch.remove();
+      explorer200(lines,p.recent);
+      lines.querySelector(".explore200").open=true;
+    };
+  }
   rating(graph,publicSeries(p.recent),false,rpc,active);
   tactics(skills,p,false);
   verified.then(async mine=>{

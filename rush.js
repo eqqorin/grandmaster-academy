@@ -4,6 +4,23 @@ import { rpc, flag } from "./gallery.js?v=123";
 import { access } from "./account.js?v=123";
 import { Chess } from "./assets/chess.mjs";
 import {choosePractice187,rememberPractice187} from "./rush-practice187.js";
+import {ghostScore,readGhost} from "./metrics200.js";
+let ghost,trace,ghostKey,began;
+function startTrace(){
+  ghostKey="gm84:"+window.academyLocalProfile+":rush200:"+bestKey();
+  try{ghost=readGhost(localStorage.getItem(ghostKey))}catch{ghost=[]}
+  trace=[];
+  began=performance.now();
+}
+function saveTrace(){
+  if(!trace||!ghostKey||!trace.length)return;
+  try{
+    const prior=readGhost(localStorage.getItem(ghostKey));
+    if(trace.length>prior.length||(trace.length===prior.length&&trace.at(-1)<prior.at(-1)))
+      localStorage.setItem(ghostKey,JSON.stringify(trace));
+  }catch{}
+  trace=null;
+}
 const el = (id) => document.getElementById(id);
 let pool = [],
   game,
@@ -60,6 +77,7 @@ function shareScore117(kind){
   status.after(share);
 }
 function finish(reason) {
+  if(!ranked)saveTrace();
   reset();
   el("rushStats").textContent = score + " solved · " + misses + "/3 mistakes";
   let high = best();
@@ -78,6 +96,7 @@ function tick() {
   if (!active) return;
   const left = deadline ? Math.max(0, deadline - Date.now()) : 0;
   const seconds = Math.ceil(left / 1000);
+  const pace=!ranked&&ghost?.length?ghostScore(ghost,performance.now()-began):null;
   const display =
     score +
     " solved · " +
@@ -85,7 +104,7 @@ function tick() {
     "/3 mistakes" +
     (deadline && mode !== "survival"
       ? " · " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0")
-      : "");
+      : "") + (pace===null?"":" · Best pace "+pace+" ("+(score>pace?"+":"")+(score-pace)+")");
   if (el("rushStats").textContent !== display) el("rushStats").textContent = display;
   if (deadline && !left) {
     if (ranked) {
@@ -233,6 +252,7 @@ function commitMove(m) {
   }
   if (step === row[2].length) {
     score++;
+    if(!ranked&&trace)trace.push(Math.round(performance.now()-began));
     window.dispatchEvent(new Event("rushSolved125"));
     window.academySound?.delayed?.("win",160);
     return next();
@@ -427,6 +447,7 @@ start.onclick = async () => {
     score = misses = 0;
     used = new Set();
     recentPractice=getRecent();
+    startTrace();
     active = true;
     window.dispatchEvent(new Event("rushStarted125"));
     deadline = mode === "survival" ? 0 : Date.now() + Number(mode) * 60000;
@@ -477,7 +498,7 @@ function visitRush({detail}){
 window.addEventListener("visit",visitRush);
 if(!el("rush").classList.contains("hidden"))visitRush({detail:"rush"});
 window.addEventListener("identityChanged", () => {
-  if (ranked || busy) reset();
+  if (ranked || busy || active) reset();
   if (visible) leaders();
 });
 window.addEventListener("online", () => {
