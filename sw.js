@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=206");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "215";
+const cacheName = prefix + "216";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -21,9 +21,9 @@ const files = [
   "workspace140.js?v=195", "workspace140.css?v=212", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
   "studio-tree140.js", "coach140.js?v=195", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
-  "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
+  "fair126.js?v=186", "fair-report186.js",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
-  "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
+  "account.js?v=123", "activity.js?v=122",
   "analytics115.js?v=125", "app.webmanifest?v=206", "appearance.js?v=185",
   "arena.js?v=206", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
@@ -35,7 +35,7 @@ const files = [
   "assets/sf19/stockfish-19-lite-single.js", "assets/sf19/stockfish-19-lite-single.wasm",
   "assets/sf19/stockfish-19-single.js", "assets/sf19/stockfish-19-single.wasm",
   "base122.css?v=122", "beta-account100.js?v=123", "beta-status100.js?v=132",
-  "beta115.js?v=123", "board-colors.js?v=191", "boards.js?v=185",
+  "board-colors.js?v=191", "boards.js?v=185",
   "books.js?v=65", "campaign-clock.js", "catalog.js?v=76",
   "challenge112.js?v=123", "cinematic.js", "clocks.js?v=94",
   "club117.js?v=170", "coach.js?v=97", "coach124.js?v=170",
@@ -44,7 +44,7 @@ const files = [
   "contact.js?v=123", "courses.js?v=83", "custom-board119.js?v=122",
   "custom-rules119.mjs?v=119", "custom-setup119.js?v=120", "custom119.js?v=123",
   "custom82.js?v=124", "daily.js?v=185", "dashboard.js?v=213",
-  "desk.js?v=66", "discord-admin.js?v=123", "dna97.js?v=170",
+  "desk.js?v=66", "dna97.js?v=170",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=206",
   "experience85.js?v=170", "extra97.js?v=97", "features123.css?v=169",
   "gallery.js?v=123", "games78.js?v=206", "ghost99.js?v=99",
@@ -112,7 +112,7 @@ const packUrls = new Set(packFiles.map(absolute));
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
   const {pathname, searchParams} = new URL(url);
-  return ["entry.js","openings.js","dashboard.js","games78.js","growth115.js","rewards115.js","navigation.js","royal124.js","coach.js","referral115.js","journey123.js","account.js","campaign-clock.js","puzzle-flow97.js","rush.js","openings.js","entry.js","fair126.js","puzzle-log99.js","queue99.js","race99.js","routes118.js","push118.js","worker118.js","review.js","online.js","dashboard.js","journal84.js","academy.js","custom82.js","app.webmanifest","arena.js","analytics115.js","board-access144.js","resize123.js","resize123.css","double97.js","community122.css","features123.css","base122.css","academy122.css","layout201.css","studio184.css","home208.js","fit203.js","fit203.css","layout206.css"].some(name=>pathname.endsWith("/"+name)) || !searchParams.has("v") || /\/(?:account|sound|queue99|board-colors|profiles124|puzzle|experience85|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97|coach140)\.js$/.test(pathname)
+  return ["speed196.js","club117.js","daily.js","lessons68.js","health123.js","playtest104.js","beta-account100.js","entry.js","openings.js","dashboard.js","games78.js","growth115.js","rewards115.js","navigation.js","royal124.js","coach.js","referral115.js","journey123.js","account.js","campaign-clock.js","puzzle-flow97.js","rush.js","openings.js","entry.js","fair126.js","puzzle-log99.js","queue99.js","race99.js","routes118.js","push118.js","worker118.js","review.js","online.js","dashboard.js","journal84.js","academy.js","custom82.js","app.webmanifest","arena.js","analytics115.js","board-access144.js","resize123.js","resize123.css","double97.js","community122.css","features123.css","base122.css","academy122.css","layout201.css","studio184.css","home208.js","fit203.js","fit203.css","layout206.css"].some(name=>pathname.endsWith("/"+name)) || !searchParams.has("v") || /\/(?:account|sound|queue99|board-colors|profiles124|puzzle|experience85|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97|coach140)\.js$/.test(pathname)
     ? "reload" : "default";
 }
 self.addEventListener("install", event => {

@@ -4,7 +4,7 @@ import { rpc } from "./gallery.js?v=123";
 import { challenge112 } from "./challenge112.js?v=123";
 
 const byId=id=>document.getElementById(id);
-const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");
+const dlg=byId("club117"), notice=byId("notices117");
 const request=(op,payload={})=>rpc("academy_club117",{op,payload});
 const title={session:"Founder’s Challenge",training:"Training"};
 const tabs={session:"Sessions",training:"Training"};
@@ -148,8 +148,20 @@ for(const name of ["visit","identityChanged","liveStart","pagehide"])window.addE
 
 // Lightweight, count-only notifications. Never cache another member's inbox.
 let ready=false, generation=0, refreshAt=0, adminTimer, panelTimer;
-const count=add(byId("inboxTab116"),"span","","count117");
-count.hidden=true;
+let latest={};
+function updateBadge(data){
+  const tab=byId("inboxTab116");
+  if(!tab)return;
+  const count=tab.querySelector(".count117")||add(tab,"span","","count117");
+  count.hidden=!data.admin||!data.tickets;
+  count.textContent=data.tickets||"";
+  count.setAttribute("aria-label",(data.tickets||0)+" open tickets");
+  byId("host117").hidden=!data.host;
+}
+window.addEventListener("staffMounted",()=>{
+  updateBadge(latest);
+  byId("host117").onclick=()=>open("session");
+});
 function jump(id,tab){
   clearInterval(panelTimer);
   const member=owner();
@@ -163,7 +175,7 @@ function jump(id,tab){
     if(!node||node.hidden||(!tab&&!node.querySelector("#betaApply100")))return;
     clearInterval(panelTimer);
     if(tab){
-      admin.open=true;
+      node.open=true;
       const button=byId(tab+"Tab116");button.click();button.focus({preventScroll:true});
     }else{
       node.querySelector("h3").tabIndex=-1;
@@ -174,10 +186,7 @@ function jump(id,tab){
 }
 function showHome(data){
   notice.replaceChildren();
-  count.hidden=!data.admin||!data.tickets;
-  count.textContent=data.tickets||"";
-  count.setAttribute("aria-label",(data.tickets||0)+" open tickets");
-  byId("host117").hidden=!data.host;
+  updateBadge(latest=data);
   if(data.admin){
     if(data.tickets)action(notice,data.tickets+" open ticket"+(data.tickets===1?"":"s"),()=>jump("adminPanel","inbox"));
     if(data.pending)action(notice,data.pending+" beta application"+(data.pending===1?"":"s"),()=>jump("adminPanel","beta"));

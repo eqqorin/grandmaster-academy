@@ -189,53 +189,48 @@ el("watchPrev").onclick=()=>{pageIndex=Math.max(0,pageIndex-1);openBoard(null);}
 el("watchNext").onclick=()=>{pageIndex++;openBoard(null);};
 el("watchFlip").onclick=()=>{if(current){flip=!flip;draw(current);tick();}};
 
-let adminTicket=0;
+// Account navigation and auth changes invalidate both pending checks and mounted UI.
+let adminTicket=0, staff, recheck;
 function clearAdmin(){
-  adminTicket++;
-  el("adminPanel").hidden=true;
-  el("adminStats").replaceChildren();
-  el("breakdown116")?.replaceChildren();
-  el("adminStatus").textContent="";
+  ++adminTicket;
+  clearTimeout(recheck);
+  staff?.abort();
+  staff=null;
 }
 async function admin(){
   const ticket=++adminTicket;
-  if(tab!=="account"||!signedIn()||document.hidden)return clearAdmin();
+  const owner=window.academyLocalProfile;
+  const active=()=>ticket===adminTicket && tab==="account" && signedIn() &&
+    owner===window.academyLocalProfile && !document.hidden && navigator.onLine;
+  if(!active())return clearAdmin();
   try{
     const token=await access();
+    if(!token||!active()){if(ticket===adminTicket)clearAdmin();return;}
+    const data=await rpc("academy_admin_summary",{},token);
     if(ticket!==adminTicket)return;
-    if(!token)return clearAdmin();
-    const d=await rpc("academy_admin_summary",{},token);
+    if(!active()||data?.role!=="admin")return clearAdmin();
+    const view=await import("./staff.js?v=216");
     if(ticket!==adminTicket)return;
-    if(!d)return clearAdmin();
-    const root=el("adminStats"), extra=el("breakdown116")||root;
-    root.replaceChildren();
-    extra.replaceChildren();
-    function group(label,values,target=extra){
-      const block=node("section","","statBlock116");
-      const grid=node("div","","adminGrid");
-      for(const [name,value,code] of values){
-        const metric=node("div","","adminMetric");
-        const caption=node("span",name);
-        if(code)caption.prepend(flag(code));
-        metric.append(caption,node("strong",value.toLocaleString()));
-        grid.append(metric);
-      }
-      block.append(node("h3",label),grid);
-      target.append(block);
-      return block;
+    const current=await access();
+    if(!active()||token!==current){
+      if(ticket===adminTicket)clearAdmin();
+      return;
     }
-    group("Right now",[["Online",d.online],["Signed in",d.members],["Live games",d.playing],["In queue",d.waiting]],root);
-    group("Last 24 hours",[["New verified accounts",d.newAccounts],["Accounts synced",d.synced],["Games completed",d.results.today]]);
-    group("Community",[["Verified accounts",d.accounts],["Player profiles",d.profiles],["Cloud saves",d.saved]]);
-    group("Completed games",[["All games",d.results.total],["Rated",d.results.rated],["Draws",d.results.draws],["Checkmates",d.results.mates],["Timeouts",d.results.timeouts]]);
-    const regions=Object.entries(d.regions||{}).sort((a,b)=>b[1]-a[1]).map(([code,n])=>[country(code),n,code]);
-    const section=group("Player regions",regions);
-    section.append(node("small",regions.length?"Self-reported by players":"No regions shared yet."));
-    el("adminStatus").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
-    el("adminPanel").hidden=false;
-  }catch{ if(ticket===adminTicket)clearAdmin(); }
+    if(!staff){
+      staff=new AbortController();
+      view.mount(staff.signal,admin);
+    }
+    view.summary(data);
+    clearTimeout(recheck);
+    recheck=setTimeout(admin,60000);
+  }catch(error){
+    if(ticket===adminTicket)clearAdmin();
+  }
 }
-el("adminRefresh").onclick=admin;
+window.addEventListener("offline",clearAdmin);
+for(const event of ["online","pageshow"])window.addEventListener(event,()=>{
+  if(tab==="account")admin();
+});
 window.addEventListener("visit",({detail})=>{
   tab=detail;
   region();
@@ -295,4 +290,4 @@ save.onclick=()=>region(true);
 
 if(tab==="account")region();
 
-export {rpc,renderBoard,flag};
+export {rpc,renderBoard,flag,country,node};

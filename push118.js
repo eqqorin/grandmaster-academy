@@ -2,7 +2,7 @@ import { signedIn } from "./account.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 
 const el=id=>document.getElementById(id);
-const panel=el("push118"),admin=el("adminPanel");
+const panel=el("push118");
 const owner=window.academyLocalProfile;
 const marker="gm-push-device118";
 const service=navigator.serviceWorker;
@@ -100,8 +100,8 @@ window.addEventListener("storage",e=>{
   }
 });
 for(const name of ["visit","liveStart","pagehide"])window.addEventListener(name,hide);
-new MutationObserver(()=>{if(admin.hidden&&posting)hide()})
-  .observe(admin,{attributes:true,attributeFilter:["hidden"]});
+const unavailable=()=>!el("adminPanel")||el("adminPanel").hidden;
+window.addEventListener("staffRemoved",()=>{if(posting)hide();});
 panel.addEventListener("close",()=>{if(!panel.open){revision++;panel.replaceChildren()}});
 function valid(answer){
   return !!answer&&!answer.error&&typeof answer.admin==="boolean"&&
@@ -357,7 +357,7 @@ function preferences(root,data,feedback=""){
 }
 
 function editor(root,data){
-  if(!data.admin||admin.hidden){hide();return}
+  if(!data.admin||unavailable()){hide();return}
   const count=Number.isSafeInteger(data.audience)&&data.audience>0?data.audience:0;
   const audience=count.toLocaleString()+" opted-in "+(count===1?"device":"devices");
   const form=add(root,"form","","editor118");
@@ -378,7 +378,7 @@ function editor(root,data){
   const next=add(form,"button","Preview announcement","primary");next.type="submit";
   form.onsubmit=e=>{
     e.preventDefault();
-    if(!active()||admin.hidden)return;
+    if(!active()||unavailable())return;
     const clean=s=>s.replace(/\s+/g," ").trim();
     const draft={title:clean(title.value),body:clean(body.value)};
     if(!draft.title||!draft.body){message.textContent="Enter a title and message.";return}
@@ -393,7 +393,7 @@ function editor(root,data){
     const controls=add(preview,"div","","controls118");
     const back=button(controls,"Edit",()=>{preview.remove();form.hidden=false;title.focus()});
     const queue=button(controls,"Queue announcement",async()=>{
-      if(queue.disabled||!count||admin.hidden||!active()||!preview.isConnected)return;
+      if(queue.disabled||!count||unavailable()||!active()||!preview.isConnected)return;
       if(!confirm("Queue this announcement for "+audience+"? This can’t be undone."))return;
       const ticket=++revision;
       // A retry of the same draft must not create another broadcast after a lost response.
@@ -403,7 +403,7 @@ function editor(root,data){
       output.textContent="Queuing…";
       try{
         const result=await ask("broadcast",lastAttempt);
-        if(ticket!==revision||!active()||admin.hidden)return;
+        if(ticket!==revision||!active()||unavailable())return;
         if(result?.error==="cooldown"||result?.error==="confirm"||result?.error==="limit"){
           const reasons={
             cooldown:"An announcement may already be queued. Only one is allowed per hour.",
@@ -430,7 +430,7 @@ function editor(root,data){
   };
 }
 async function open(broadcast){
-  if(!active()||window.inMatch||broadcast&&admin.hidden)return;
+  if(!active()||window.inMatch||broadcast&&unavailable())return;
   posting=broadcast;
   const ticket=++revision;
   const current=()=>ticket===revision&&panel.open&&active();
@@ -460,5 +460,5 @@ async function open(broadcast){
   }
 }
 for(const id of ["pushAccount118","pushOpen118"])el(id).onclick=()=>open(false);
-el("broadcast118").onclick=()=>open(true);
+window.addEventListener("staffMounted",()=>{el("broadcast118").onclick=()=>open(true);});
 

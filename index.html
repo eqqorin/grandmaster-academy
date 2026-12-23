@@ -2238,7 +2238,6 @@
             <div class="shortcuts202" role="group" aria-label="Account shortcuts">
               <button type="button" id="pushAccount118">Push notifications</button>
               <button type="button" data-jump202="privacy202">Privacy controls</button>
-              <button type="button" data-jump202="adminPanel" hidden>Open dashboard</button>
             </div>
             <details id="adult131">
               <summary>Adult verification &amp; voice chat</summary>
@@ -2252,60 +2251,7 @@
               <button type="button" id="idCheck131" hidden>Check verification status</button>
               <p>Never email or message an ID. <a href="/privacy/#voice" target="_blank" rel="noopener">How verification works</a></p>
             </details>
-            <details id="adminPanel" hidden>
-              <summary><span class="seal116"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6 5.5 5L12 4l3.5 7L21 6l-2.3 11H5.3zM6 20h12"/></svg></span><span>Admin dashboard</span><span class="close116">Close</span><i aria-hidden="true"></i></summary>
-              <div class="workspace116">
-                <div class="tabs116" role="tablist" aria-label="Admin sections">
-                  <button type="button" role="tab" data-tab116="overview" id="overviewTab116" aria-selected="true" aria-controls="overview116" tabindex="0">Overview</button>
-                  <button type="button" role="tab" data-tab116="beta" id="betaTab116" aria-selected="false" aria-controls="beta116" tabindex="-1">Beta<span id="pending116" hidden></span></button>
-                  <button type="button" role="tab" data-tab116="inbox" id="inboxTab116" aria-selected="false" aria-controls="inbox116" tabindex="-1">Inbox</button>
-                  <button type="button" role="tab" data-tab116="tools" id="toolsTab116" aria-selected="false" aria-controls="tools116" tabindex="-1">Tools</button>
-                </div>
-                <div id="overview116" role="tabpanel" aria-labelledby="overviewTab116">
-                  <div class="bar116"><p id="adminStatus" role="status"></p><button type="button" id="adminRefresh"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-14.9-3M4 14a8.3 8.3 0 0 0 14.9 3"/></svg>Refresh</button></div>
-                  <div id="adminStats"></div>
-                  <div class="quick116">
-                    <button type="button" data-open115="analytics"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></svg><span>Player analytics<small>Usage and retention</small></span></button>
-                    <button type="button" id="openFair126"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6"/></svg><span>Fair play<small>Reports and game checks</small></span></button>
-                    <button type="button" id="goBeta116"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v7l-6 9q-.6 2 2 2h12q2.6 0 2-2l-6-9V3M8 14h8"/></svg><span>Beta testing<small id="betaHint116">Review applications</small></span></button>
-                  </div>
-                  <details id="server130">
-                    <summary>Server performance</summary>
-                    <div id="serverBody130" role="status"></div>
-            <h4>Live performance · This tab</h4>
-            <div class="grid130" id="metrics196"></div>
-            <small>Last 120 samples per metric, since sign-in. Confirmation measures the server response or verified broadcast, not the opponent’s screen. Frame rate is sampled during movement.</small>
-                    <button type="button" id="serverRefresh130">Refresh server data</button>
-                  </details>
-                  <div id="breakdown116"></div>
-                  <small class="hint116">Online counts include activity in the past 90 seconds. Live games include private matches.</small>
-                </div>
-                <div id="beta116" role="tabpanel" aria-labelledby="betaTab116" hidden>
-                  <div id="adminButtons115">
-                    <button type="button" data-open115="beta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></svg><span>Beta dashboard<small>Registrations, feedback and payouts</small></span></button>
-                  </div>
-                  <div id="queue116"></div>
-                </div>
-                <div id="inbox116" role="tabpanel" aria-labelledby="inboxTab116" hidden>
-                  <div class="bar116"><h3>Support inbox</h3><button type="button" id="refreshInbox"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-14.9-3M4 14a8.3 8.3 0 0 0 14.9 3"/></svg>Refresh</button></div>
-                  <details id="ticketPanel">
-                    <summary hidden>Open tickets</summary>
-                    <div class="inboxFilter116" hidden><input id="searchTickets116" type="search" autocomplete="off" placeholder="Search tickets" aria-label="Search open tickets"><span id="ticketCount116" role="status"></span></div>
-                    <div id="ticketNotice116" role="status"></div>
-                    <div class="tickets65" id="ticketInbox"></div>
-                  </details>
-                </div>
-                <div id="tools116" role="tabpanel" aria-labelledby="toolsTab116" hidden>
-                  <button type="button" id="broadcast118">Send announcement</button>
-                  <button id="host117" type="button" hidden data-club117="session">Schedule Founder’s Challenge</button>
-                  <button type="button" id="moderation68"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>Review creator lessons</button>
-                  <details id="pickMetrics"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10V5h5a3 3 0 0 1 6 0h5v5a3 3 0 0 1 0 6v5h-5a3 3 0 0 0-6 0H3v-5a3 3 0 0 0 0-6z"/></svg>Daily Three participation</summary>
-                    <p id="metric67" role="status"></p><button type="button" id="refresh67">Refresh participation</button>
-                  </details>
-                  <details id="discord116"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 3 1-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h10m-10 4h6"/></svg>Discord updates</summary></details>
-                </div>
-              </div>
-            </details>
+            <template id="staffSlot"></template>
             <details class="panel" id="custom82">
               <summary>Customize profile</summary>
               <button class="link115" type="button" data-open115="rewards" hidden>Equip titles &amp; avatar frames</button>
@@ -2386,8 +2332,6 @@
   <dialog id="club117" class="shell115" aria-labelledby="clubTitle117"></dialog>
   <dialog id="socials138" class="shell115" aria-labelledby="socialsTitle138"></dialog>
   <dialog id="growth115" class="shell115" aria-labelledby="growthHeading115"></dialog>
-  <dialog id="fair126" class="shell115" aria-labelledby="fairTitle126"></dialog>
-  <dialog id="admin115" class="shell115" aria-labelledby="adminHeading115"></dialog>
   <dialog id="duel113" aria-labelledby="duelTitle113"><div id="duelBoard113" class="board"></div></dialog>
   <dialog id="pos113" aria-labelledby="posTitle113"><div id="posBoard113" class="board"></div></dialog>
   <dialog id="share112" aria-labelledby="shareTitle112"><div class="board" id="shareBoard112"></div></dialog>
@@ -2463,7 +2407,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v215 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v216 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
     <div class="social136" role="navigation" aria-label="Grandmaster Academy social profiles" dir="ltr">
       <a href="https://www.reddit.com/r/GrandmasterAcademy/" target="_blank" rel="noopener noreferrer" title="r/GrandmasterAcademy" aria-label="Reddit · r/GrandmasterAcademy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8 13.4 3.5l4 1"/><circle cx="19" cy="5" r="1.7"/><path d="M4 10.7a2.5 2.5 0 1 0-1.2 4.5C3 18.4 7 21 12 21s9-2.6 9.2-5.8a2.5 2.5 0 1 0-1.2-4.5C18.3 9 15.4 8 12 8s-6.3 1-8 2.7Z"/><path d="M9.1 17.2a6 6 0 0 0 5.8 0"/></g><circle cx="8.6" cy="13.3" r="1.45"/><circle cx="15.4" cy="13.3" r="1.45"/></svg><span>Reddit</span></a>
       <a href="https://discord.gg/VrzUCNQnGS" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Discord · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.3 4.3A18 18 0 0 0 15.9 3l-.6 1.3a16.5 16.5 0 0 0-6.6 0L8.1 3a18 18 0 0 0-4.4 1.3A19 19 0 0 0 .8 17.7a17.4 17.4 0 0 0 5.5 2.8l1.2-1.9a11 11 0 0 1-2.1-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a11 11 0 0 1-2.1 1l1.2 1.9a17.4 17.4 0 0 0 5.5-2.8 19 19 0 0 0-2.9-13.4ZM8.2 14.8a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Zm7.6 0a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Z"/></svg><span>Discord</span></a>
@@ -2488,7 +2432,7 @@
   <script type="module" src="gallery.js?v=123"></script>
   <script type="module" src="adult131.js?v=131"></script>
   <script type="module" src="players.js?v=170"></script>
-<script type="module" src="discord-admin.js?v=123"></script>
+
 <script type="module" src="study.js?v=140"></script>
 <script type="module" src="boards.js?v=185"></script>
 <script type="module" src="community.js?v=125"></script>
@@ -2506,7 +2450,6 @@
   <script type="module" src="ghost99.js?v=99"></script>
   <script type="module" src="race99.js?v=129"></script>
   <script type="module" src="growth115.js?v=185"></script>
-  <script type="module" src="admin116.js?v=130"></script>
   <script type="module" src="fair126.js?v=186"></script>
   <script type="module" src="club117.js?v=170"></script>
   <script type="module" src="push118.js?v=128"></script>

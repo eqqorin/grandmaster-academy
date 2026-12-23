@@ -1,9 +1,9 @@
 import { access, signedIn } from "./account.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
-import { terms104, member104, admin104 } from "./playtest104.js?v=105";
+import { terms104, member104 } from "./playtest104.js?v=105";
 
 const el = id => document.getElementById(id);
-const admin = el("adminPanel"), sync = el("sync");
+const sync = el("sync");
 const statuses = {
   pending: "Application received. An administrator will review it. Check back here for a decision.",
   accepted: "Your application was accepted. You have a spot in the beta.",
@@ -74,62 +74,12 @@ function application(send, paidTest) {
   return form;
 }
 
-function review(data, send) {
-  const {state, entries, pending} = data;
-  const list = node("div", "", "betaEntries100");
-  const tools = node("div", "", "betaActions100");
-  tools.append(button("Refresh applications", "admin", () => send()));
-  if (state !== "full") {
-    const open = state === "open";
-    const label = open ? "Pause applications" : "Open applications";
-    tools.append(button(label, open ? "pause" : "open", () => {
-      if (window.confirm(open ? "Pause new applications? Existing applications will stay on file." :
-        "Open beta applications for eligible new players? You will review each application manually."))
-        send(open ? "pause" : "open");
-    }));
-  }
-  const shown = entries.filter(e => e.status === "pending").length;
-  list.append(node("p", ({open:"Open",closed:"Closed",full:"Full"})[state] + " · " +
-    pending + " pending" + (shown < pending ? " · Showing " + shown : "")), tools);
-  for (const entry of entries) {
-    const row = node("article");
-    const name = entry.handle || "Player";
-    const time = new Date(entry.submitted);
-    const decision = entry.status === "accepted" ? "Approved" : "Pending";
-    row.append(node("strong", name), node("small", [decision, entry.device, entry.level,
-      Number.isFinite(+time) ? time.toLocaleString() : ""].filter(Boolean).join(" · ")),
-      node("p", entry.reason));
-    if (entry.status === "pending" && state === "open") {
-      const actions = node("div", "", "betaActions100");
-      for (const [op, label] of [["accept","Approve"],["decline","Decline"]]) {
-        actions.append(button(label, op, () => {
-          const last = op === "accept" && data.remaining === 1;
-          if (window.confirm(label + " " + name + "?" +
-            (op === "accept" && data.paidTest ? " Reserve $5 for completing this playtest." : "") +
-            (last ? " This fills the last spot and closes applications." : ""))) send(op, {id:entry.id});
-        }, op === "accept"));
-      }
-      row.append(actions);
-    }
-    if (entry.status === "accepted" && data.paidTest) admin104(row,entry,send);
-    list.append(row);
-  }
-  return list;
-}
-
 const canApply = data => data.state === "open" && data.eligible === true && data.status === null;
 let openingApplication = false;
 
 // Ignore late responses after a navigation, sign-out or account change.
-function queueSummary(data) {
-  const count=el("pending116"), hint=el("betaHint116");
-  if(!count || !hint)return;
-  count.hidden=!data?.pending;
-  count.textContent=data?.pending || "";
-  count.setAttribute("aria-label", (data?.pending || 0)+" pending applications");
-  hint.textContent=data ? data.pending+" pending · "+data.accepted+"/"+data.capacity+" spots filled" : "Review applications";
-}
-function panel(isAdmin) {
+function panel({admin,renderQueue,queueSummary}={}) {
+  const isAdmin=!!admin;
   const read = isAdmin ? "admin" : "mine";
   const root = node("section", "", "betaAccount100");
   root.hidden = true;
@@ -182,26 +132,11 @@ function panel(isAdmin) {
       else if (!content.querySelector("#betaApply100")) content.replaceChildren(application(load,data.paidTest));
       else if (data.paidTest) terms104(content.querySelector("#betaApply100"));
     } else {
-      if (!Array.isArray(data.entries) || !Number.isInteger(data.pending)) throw Error();
-      info.textContent = "";
-      if (data.paidTest) {
-        const paid = data.paidCount ?? data.entries.filter(e => e.test?.stage === "paid").length;
-        info.textContent = "$" + data.accepted*5 + " reserved or paid · $" + paid*5 +
-          " recorded paid · $" + data.remaining*5 + " available before fees";
-      }
-      queueSummary(data);
-      content.replaceChildren(counter(data), review(data, load));
+      renderQueue(data,info,content,load,reconcile);
     }
     if (reconcile) {
-      const entry = isAdmin && data.entries.find(entry => entry.id === reconcile.id);
       if (reconcile.op === "feedback" && data.test?.stage === "active")
         info.textContent = "Feedback wasn’t saved. Check your answers and try again.";
-      if (reconcile.op === "record_paid" && entry?.test?.stage === "sending")
-        info.textContent = "Receipt not recorded. Check the transaction ID in PayPal. Do not send another payment.";
-      if (reconcile.op === "begin_payout" && entry?.test?.stage === "ready")
-        info.textContent = "Payout unavailable. Check the verified email before proceeding.";
-      if (reconcile.op === "approve_reward" && entry?.test?.stage === "review")
-        info.textContent = "Reward approval was not saved. Review the entry and try again.";
       reconcile = null;
     }
     root.hidden = false;
@@ -302,7 +237,8 @@ function panel(isAdmin) {
   }};
 }
 
-const memberPanel = panel(false), adminPanel = panel(true);
+export {panel,node,button,counter};
+const memberPanel = panel();
 // Send only the match ID. The server checks participation, time and result.
 // A failed receipt must never interfere with the free game review.
 window.addEventListener("playtestReview104", async ({detail}) => {
@@ -320,8 +256,8 @@ window.addEventListener("playtestReview104", async ({detail}) => {
       memberPanel.refresh();
   } catch { /* Reopening a review is safe and idempotent. */ }
 });
-function reset() { memberPanel.clear(); adminPanel.clear(); }
-function refresh() { memberPanel.refresh(); adminPanel.refresh(); }
+function reset() { memberPanel.clear(); }
+function refresh() { memberPanel.refresh(); }
 // The router dispatches visit just before toggling the section's hidden class.
 window.addEventListener("visit", ({detail}) => {
   if (openingApplication && detail === "account") return;
@@ -346,10 +282,6 @@ window.addEventListener("pageshow", refresh);
 window.addEventListener("online", refresh);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refresh();
-  else adminPanel.clear();
 });
-admin.addEventListener("toggle", adminPanel.refresh);
-el("adminRefresh").addEventListener("click", adminPanel.refresh);
-new MutationObserver(adminPanel.refresh).observe(admin, {attributes:true,attributeFilter:["hidden"]});
 new MutationObserver(refresh).observe(sync, {attributes:true,attributeFilter:["hidden"]});
 refresh();
