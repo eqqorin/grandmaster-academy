@@ -99,7 +99,7 @@ export async function fragment(path){
   source.innerHTML=await response.text();
   return document.importNode(source.content.querySelector("template").content,true);
 }
-export async function prepareViews(auth){
+export async function prepareViews(auth,firstVisit=false){
   const shell=await fragment("member220.html");
   const main=shell.querySelector("main");
   const account=auth.getElementById("account");
@@ -116,6 +116,29 @@ export async function prepareViews(auth){
   const home=routes.get("home");
   parked.append(home.querySelector("#lounge96"),home.querySelector("#sheet96"));
   let current, disposed=false;
+  // Retain bound controls outside the document. Only these member dialogs
+  // opt in. Native prototypes and selectors are never changed.
+  const registered=new WeakSet();
+  function registerDialog(dialog){
+    if(registered.has(dialog)||dialog.id==="sheet96")return;
+    registered.add(dialog);
+    const show=dialog.showModal.bind(dialog);
+    dialog.showModal=()=>{
+      if(disposed)return;
+      if(!dialog.isConnected)document.body.append(dialog);
+      show();
+    };
+    const detach=()=>{if(!dialog.open)parked.append(dialog);};
+    dialog.addEventListener("close",detach);
+    detach();
+  }
+  shell.querySelectorAll("dialog").forEach(registerDialog);
+  // Feature modules also create reusable dialogs during initialization.
+  const dialogs=new MutationObserver(records=>{
+    for(const record of records)for(const node of record.addedNodes)
+      if(node instanceof HTMLDialogElement && !node.open && node.parentNode===document.body)
+        registerDialog(node);
+  });
   function mount(id){
     const next=routes.get(id);
     if(disposed||!next)return false;
@@ -136,10 +159,11 @@ export async function prepareViews(auth){
     getElementById:id=>el(id)??parked.getElementById(id),
     querySelector:selector=>document.querySelector(selector)??parked.querySelector(selector),
     querySelectorAll:selector=>[...document.querySelectorAll(selector),...parked.querySelectorAll(selector)],
-    mount, parked,
+    mount, parked, firstVisit,
     start(){
       account.querySelector("#cloud").before(...status.children);
       parked.append(account);
+      dialogs.observe(document.body,{childList:true});
       status.replaceWith(shell);
       const query=new URLSearchParams(location.search);
       const destination=!location.hash && query.size===1 && query.get("go");
@@ -147,6 +171,7 @@ export async function prepareViews(auth){
     },
     dispose(){
       disposed=true;
+      dialogs.disconnect();
       main.remove();
       document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());
     }

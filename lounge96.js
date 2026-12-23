@@ -52,8 +52,7 @@ export function setupLounge(rpc, request, signedIn) {
   }
   for(const type of ["focusin","pointerdown","input","wheel"])
     panel.addEventListener(type,useLobby,{passive:true});
-  const key="gm-lounge96:"+window.academyLocalProfile;
-  try { compact=localStorage.getItem(key)!=="open"; } catch {}
+
   function latest(){
     feed.scrollTop=feed.scrollHeight;
     more.hidden=true;
@@ -717,10 +716,8 @@ export function setupLounge(rpc, request, signedIn) {
   }
   function toggle(value){
     if(value)lastUse=Date.now();
-    if(wide.matches){
-      compact=!value;
-      try{localStorage.setItem(key,compact?"closed":"open");}catch{}
-    }else opened=value;
+    if(wide.matches)compact=!value;
+    else opened=value;
     layout();
     if(!value)show.focus({preventScroll:true});
     else byId("hideLobby96").focus({preventScroll:true});
@@ -730,8 +727,13 @@ export function setupLounge(rpc, request, signedIn) {
   sheet.oncancel=e=>{e.preventDefault();toggle(false);};
   sheet.onclick=e=>{if(e.target===sheet)toggle(false);};
   byId("queue96").onclick=()=>{opened=false;layout();window.page("online");};
-  wide.addEventListener("change",()=>{if(wide.matches&&opened)compact=false;opened=false;layout();});
-  window.addEventListener("visit",()=>{opened=false;queueMicrotask(layout);});
+  wide.addEventListener("change",()=>{
+    // Transfer an open chat across breakpoints without opening it on a new visit.
+    if(wide.matches){compact=!opened;opened=false;}
+    else {opened=!compact;compact=true;}
+    layout();
+  });
+  window.addEventListener("visit",({detail})=>{if(detail!=="home"){opened=false;compact=true;}queueMicrotask(layout);});
   window.addEventListener("academyReady",layout);
   function privacyChanged(){
     resetUnread();watchUnread();

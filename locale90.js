@@ -101,7 +101,8 @@
   "puzzles": "Puzzles"
 };
   const languages={"en": "English", "ar": "العربية", "bn": "বাংলা", "de": "Deutsch", "es": "Español", "fa": "فارسی", "fil": "Filipino", "fr": "Français", "he": "עברית", "hi": "हिन्दी", "id": "Bahasa Indonesia", "it": "Italiano", "ja": "日本語", "ko": "한국어", "nb": "Norsk bokmål", "nl": "Nederlands", "pl": "Polski", "pt-BR": "Português (Brasil)", "ru": "Русский", "sv": "Svenska", "tr": "Türkçe", "uk": "Українська", "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"};
-  const el=id=>document.getElementById(id);
+  const template=document.getElementById("languageTemplate");
+  const el=id=>document.getElementById(id)??template.content.getElementById(id);
   if(document.body.classList.contains("guestStudy90")){
     window.publicLocale90={t:k=>en[k]};
     return;
@@ -267,10 +268,10 @@
     if(picker.open&&extra.size&&!list.contains(document.activeElement))render();
   }
   el("language90").onclick=()=>{
-    input.value="";render();picker.showModal();list.scrollTop=0;
+    template.after(picker);refresh(picker);input.value="";render();picker.showModal();list.scrollTop=0;
     discovered??=discover();
   };
-  picker.onclose=()=>{operation?.abort();request++;list.removeAttribute("aria-busy");};
+  picker.onclose=()=>{if(picker.open)return;template.content.append(picker);operation?.abort();request++;list.removeAttribute("aria-busy");};
   picker.onclick=e=>{if(e.target===picker){const b=picker.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)picker.close();}};
   el("dismiss90").onclick=()=>picker.close();
   input.oninput=async()=>{
