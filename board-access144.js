@@ -172,7 +172,10 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
   }
   function refresh(root,restore=false){
     if(!root?.isConnected)return;
-    const tiles=boardTiles(root);if(!tiles.length){removeReader(root);return;}
+    const tiles=boardTiles(root);
+    // An editor redraw may synchronously restore focus before all 64 tiles
+    // have been appended. Only the settled mutation observer may remove a reader.
+    if(!tiles.length){if(restore)removeReader(root);return;}
     addReader(root);invalidate(root);
     let state=states.get(root);
     if(!state){state={square:'',element:null};states.set(root,state)}
