@@ -154,3 +154,5 @@ body .stats141 .up141{color:var(--ui-accent);font-weight:650}
 .prep154 .positionRows143 strong,.prep154 .positionRows143 small{display:block;overflow-wrap:anywhere}
 .prep154 .row140 select{min-width:0;max-width:100%;min-height:44px;text-overflow:ellipsis}
 .prep154 :is(summary,button,select,input):focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+
+.decision194 h3{margin:0 0 8px}.decisionScore194{font-variant-numeric:tabular-nums;color:var(--ui-muted)}.decisionChoices194{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.decisionChoices194 button{min-height:44px;min-width:64px;flex:1 1 auto}.decision194 details{margin-top:8px}.decision194 .engineStatus144{min-height:2em;overflow-wrap:anywhere}

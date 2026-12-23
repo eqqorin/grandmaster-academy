@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "193";
+const cacheName = prefix + "194";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,13 +9,13 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "connection146.js", "connection146.css", "studio184.css?v=193", "analysis144.js", "multi-engine144.js", "board-access144.js?v=180", "board-access144.css?v=167", "archive142.js?v=165", "tablebase-drill161.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json?v=160", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",
+  "connection146.js", "connection146.css", "studio184.css?v=193", "analysis144.js", "decision194.js", "multi-engine144.js", "board-access144.js?v=180", "board-access144.css?v=167", "archive142.js?v=165", "tablebase-drill161.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json?v=160", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",
   "curriculum142.js", "curriculum142.css", "opening-guide142.js", "curriculum-bank142.js",
   "assets/masters142/index.json?v=160", "assets/masters142/sources.json?v=160",
   ...Array.from({length:120},(_,i)=>"assets/masters142/games-"+i+".json"),
   "learn141.js?v=170", "progress141.js", "strategy141.js", "social141.js", "social141.css",
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
-  "workspace140.js?v=193", "workspace140.css?v=154", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
+  "workspace140.js?v=194", "workspace140.css?v=194", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
   "studio-tree140.js", "coach140.js?v=193", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",

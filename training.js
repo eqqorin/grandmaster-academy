@@ -363,6 +363,7 @@ export function reportHistory141(next) {
 const seen142 = {
   curriculum142: data.curriculum142 || {},
   weekly142: data.weekly142 || [],
+  decision194: data.decision194 || {},
 };
 function progress142(field,next,activity) {
   const weekly = field === "weekly142";
@@ -401,4 +402,9 @@ export function curriculumProgress142(next) {
 // Keep the 12 most recent weekly assessments in this player's existing backup.
 export function weeklyResults142(next) {
   return progress142("weekly142",next,"weeklyCheck");
+}
+
+// First decisions are stored with the existing profile-scoped training backup.
+export function decisionResults194(next) {
+  return progress142('decision194',next,'decisionLab');
 }
