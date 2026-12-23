@@ -20,7 +20,7 @@ const device = {
 };
 
 // Store a complete copy so retries also work offline when a pack is evicted.
-// No study progress, puzzle rating, XP or match history lives in this record.
+// No study progress, puzzle rating or match history lives in this record.
 export class PuzzleArchive99 {
   constructor(owner, store = device) {
     this.store = store;
@@ -183,7 +183,7 @@ function open99(survival,current) {
     page("Puzzle history");
     exit.textContent = "Close";
     const list = archive.snapshot().entries;
-    add(body,"p",list.length ? "Last 50 positions on this device. Retries don’t change your rating, XP or streak."
+    add(body,"p",list.length ? "Last 50 positions on this device. Retries don’t change your rating or streak."
       : "Solve, miss or skip a puzzle to see it here.");
     for (const p of list) {
       const row = add(body,"article");

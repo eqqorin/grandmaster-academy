@@ -119,7 +119,7 @@ export class PuzzleFlow {
     pack.wins = put(pack.wins, e.index, true);
     const totals = this.state.tries[this.recordKey(id)];
     totals.mastered = (totals.mastered || 0) + 1;
-    this.state.bonus = (this.state.bonus || 0) + 10;
+
     this.state.days[date] = (this.state.days[date] || 0) + 1;
     return true;
   }

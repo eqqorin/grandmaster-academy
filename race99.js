@@ -184,7 +184,7 @@ function race(invite) {
       },"raceCopy99");
       copy.className="rPrimary";
     }
-    make(body,"small","Friendly times only. No rating or XP. Links contain the puzzle ID, times and mistake counts.");
+    make(body,"small","Friendly times only. No rating changes. Links contain the puzzle ID, times and mistake counts.");
     const actions=make(body,"div","","raceActions99");
     button(actions,"Analyze",()=>analyzePuzzle97({fen,moves:solution||line,title:"Friend challenge"}));
     button(actions,"New challenge",()=>setup(null));

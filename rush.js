@@ -363,7 +363,10 @@ async function server(action, uci = null) {
     mode = data.mode;
     score = data.score;
     misses = data.strikes;
-    if (action === "move" && data.result === "solved") window.dispatchEvent(new Event("rushSolved125"));
+    if(action==="move"&&data.result==="solved"){
+      window.dispatchEvent(new Event("rushSolved125"));
+      if([5,15,25,50,75,100].includes(score))window.dispatchEvent(new Event("trialMilestone204"));
+    }
     const sound = { solved: "win", miss: "incorrect" }[
       data.result
     ];
@@ -471,8 +474,8 @@ function describe(){
   const high=best();
   el("rushStats").textContent="";
   status.textContent=kind.value==="ranked"
-    ? "Compete on the leaderboard. Chess Elo and XP stay unchanged."
-    : (high?"Device best · "+high+" solved":"Practice scores stay on this device.")+" Elo and XP stay unchanged.";
+    ? "Earn titles at 5, 15, 25, 50, 75 and 100 solves in one ranked run."
+    : (high?"Device best · "+high+" solved":"Practice scores stay on this device.")+" Practice does not unlock titles.";
 }
 setup.onchange=event=>{
   controls();

@@ -2,8 +2,7 @@ import {styleTitle123} from "./titles123.js?v=123";
 import {rpc} from "./gallery.js?v=123";
 const el=id=>document.getElementById(id);
 const fonts=[["classic","Classic",0],["book","Book",0],["mono","Notation",1],["rounded","Rounded",10],["display","Royal",30]];
-const badges=[["","No title",0],["scout","Puzzle Scout",1],["tactician","Tactician",10],["master","Tactics Master",30],["grandmaster","Academy Grandmaster",100]];
-const badgeName=key=>key?badges.find(([id])=>id===key)?.[1]||"":"";
+
 const say=msg=>{el("notice82").textContent=msg;};
 const form=el("edit82"), details=el("custom82"), controls=form.querySelector("fieldset");
 let account,load,source,photo="",working=false;
@@ -22,7 +21,7 @@ function picture(box,value,piece=1){
   img.src="data:image/jpeg;base64,"+value;
   box.replaceChildren(img);
 }
-// Registration titles are automatic and independent of the selectable puzzle badge.
+// Preserve existing commemorative titles.
 function earlyTitle(target,key){
   const titles=new Map([["founder",["♛ Founding Member","1–100"]],
     ["pioneer",["♜ Academy Pioneer","101–500"]],["generation",["♞ First Generation","501–1,000"]]]);
@@ -79,7 +78,7 @@ function choices(target,items,value){
 }
 function preview(){
   el("nickname82").dataset.face82=el("font82").value;
-  el("title82").textContent=badgeName(el("badge82").value);
+
   el("count82").textContent=el("bio82").value.length+" / 240";
 }
 function setPhoto(value){
@@ -102,12 +101,7 @@ function fill(){
   el("bio82").value=account.bio;
   setPhoto(account.photo);
   choices(el("font82"),fonts,account.font);
-  choices(el("badge82"),badges,account.badge);
-  const n=account.clean;
-  const next=badges.find(([, ,goal])=>goal>n);
-  el("reward82").textContent=next?n+" / "+next[2]+" clean solves to unlock "+next[1]:n+" clean solves · All styles unlocked";
-  el("earned82").max=next?.[2]||100;
-  el("earned82").value=n;
+
   preview();
   if(account.held)say("Profile editing is paused. Contact support for help.");
 }
@@ -128,7 +122,7 @@ el("load82").onclick=edit;
 el("cancel82").onclick=()=>{details.open=false;};
 el("choose82").onclick=()=>el("file82").click();
 el("remove82").onclick=()=>{clearCrop();setPhoto("");say("");};
-for(const id of ["bio82","font82","badge82"])el(id).oninput=preview;
+for(const id of ["bio82","font82"])el(id).oninput=preview;
 function crop(){
   if(!source)return;
   const canvas=document.createElement("canvas");
@@ -177,7 +171,7 @@ form.onsubmit=async e=>{
   say("Saving…");
   try{
     apply(await card({action:"save",about:el("bio82").value.trim(),picture:photo,face:el("font82").value,
-      title_key:el("badge82").value,expected:account.revision}));
+      title_key:"",expected:account.revision}));
     fill();
     say("Profile saved.");
   }catch(err){
@@ -198,7 +192,7 @@ export async function showCard(head,username){
   else avatar.textContent=username.slice(0,1).toUpperCase();
   name.prepend(avatar);
   const title=document.createElement("span"),bio=document.createElement("p"),actions=document.createElement("div");
-  title.className="title82";title.textContent=badgeName(data.badge);
+  title.className="title82";
   bio.className="bio82";bio.textContent=data.bio;bio.dir="auto";
   actions.className="cardActions82";
   const early=document.createElement("span");

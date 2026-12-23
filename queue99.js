@@ -30,7 +30,7 @@ export function mountQueue99(actions, current, search) {
   const toggle = element(root,"button","queueStart99","Practice while waiting");
   toggle.setAttribute("aria-controls","queuePanel99");
   toggle.setAttribute("aria-expanded","false");
-  element(root,"small",null,"No XP or rating changes. Your match starts automatically.");
+  element(root,"small",null,"No rating changes. Your match starts automatically.");
   let ticker;
   let auto;
   if(search){

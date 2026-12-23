@@ -601,6 +601,7 @@
   <link rel="stylesheet" href="access202.css">
   <link rel="stylesheet" href="fit203.css">
   <script defer src="fit203.js"></script>
+  <link rel="stylesheet" href="climb204.css">
 </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -753,13 +754,8 @@
       </div>
       <div class="band86">
         <div class="shell86 area90 founding86" id="founding86" tabindex="-1">
-          <h2><span data-t="early">Early members</span></h2>
-          <p><span data-t="titles">The first 1,000 verified players to complete a profile earn a permanent cosmetic title.</span></p>
-          <div class="honors86">
-            <div><i data-crest="1"></i><strong data-t="founder">Founding Member</strong><small dir="ltr">1–100</small></div>
-            <div><i data-crest="2"></i><strong data-t="pioneer">Academy Pioneer</strong><small dir="ltr">101–500</small></div>
-            <div><i data-crest="4"></i><strong data-t="generation">First Generation</strong><small dir="ltr">501–1,000</small></div>
-          </div>
+          <h2>Choose your Academy title</h2>
+          <p>Set a personal best in ranked Tactics Trial, deliver checkmate online or turn a blunder into a story with game review.</p>
           <button class="gold86" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <p class="required86"><span data-t="prompt">Sign in to play and train.</span> <button data-auth="login"><span data-t="login">Sign in</span></button></p>
         </div>
@@ -790,14 +786,14 @@
       ><button data-page="train">Training board</button
       ><button data-page="review">Daily reviews</button
       ><button data-page="arena">Practice arena</button
-      ><button data-page="tactics">Starter puzzles</button
+
       ><button data-page="double97">Double Take</button
       ><button data-page="creator">Creator Academy</button
       ><button data-page="journal84">My games</button
       ><button data-page="settings">Settings</button
       ><button data-page="coach">My coach</button
       ><button data-page="gameReview">Game review</button
-      ><button data-page="paths">Learn</button
+      ><button data-page="paths">Academy Climb</button
       ><button data-page="lab">Puzzle Lab</button
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
@@ -952,7 +948,7 @@
     <section class="hidden feature66" id="chessClock"><h2>Chess clock</h2></section>
     <section class="hidden feature66" id="endings"><h2>Endgame tablebase</h2></section>
     <section class="hidden feature66" id="retryGames"><h2>Review mistakes</h2></section>
-    <section class="hidden feature66" id="circle"><h2>Friends</h2><button type="button" class="link115" data-custom119="matches">Custom match <span data-count119 hidden></span></button><button class="link115" type="button" data-open115="referrals" hidden>Invite friends &amp; earn titles</button><button type="button" class="link115" data-club117="session">Founder’s Challenge</button></section>
+    <section class="hidden feature66" id="circle"><h2>Friends</h2><button type="button" class="link115" data-custom119="matches">Custom match <span data-count119 hidden></span></button><button class="link115" type="button" data-open115="referrals" hidden>Invite friends</button><button type="button" class="link115" data-club117="session">Founder’s Challenge</button></section>
     <section class="hidden feature66" id="activity66"><h2>Streaks & missions</h2></section>
     <section id="players" class="hidden">
       <div class="panel galleryHeader">
@@ -1170,9 +1166,9 @@
           <button id="me78"><span class="avatar78" aria-hidden="true"></span><span class="greeting94"><span class="only94">Welcome back, </span><b id="user78">My account</b></span><span id="flag78"></span><span id="elo94" hidden></span></button>
           <button id="streak78" data-go="activity66" title="Training streak and weekly missions"><span data-art="fire"></span><b>0-day streak</b></button>
         </div>
-        <div id="ways115" role="group" aria-label="Player rewards, events and community" hidden>
-          <button data-open115="rewards" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C3 7 4 2 7 2c2 0 4 2 5 5Zm0 0c9 0 8-5 5-5-2 0-4 2-5 5Z"/></svg><span>Rewards</span><small id="login115"></small></button>
-          <button data-open115="weekly" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v1q0 6 5 6m9-7h4v1q0 6-5 6M12 14v5m-5 2h10M9 19h6"/></svg><span>Weekly Cup</span></button>
+        <div id="ways115" role="group" aria-label="Titles and community" hidden>
+          <button data-open115="rewards" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C3 7 4 2 7 2c2 0 4 2 5 5Zm0 0c9 0 8-5 5-5-2 0-4 2-5 5Z"/></svg><span>Titles</span></button>
+
           <button data-open115="referrals" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2m3-14v6m-3-3h6"/></svg><span>Invite</span></button>
           <button id="openSocials138" type="button" aria-haspopup="dialog" aria-controls="socials138">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg>
@@ -1238,7 +1234,7 @@
         </div>
         <div id="homePlan84" class="block78" hidden>
           <div><small id="homeTag84"></small><strong id="homeFocus84"></strong><span id="homeNote84"></span></div>
-          <div class="line84"><button id="homePrimary84"></button><button id="homeSecondary84"></button></div>
+          <div class="line84"><button id="homePrimary84"></button><button id="homeSecondary84"></button><button data-go="paths">Academy Climb</button></div>
         </div>
         <div class="lower78">
           <div class="stack78">
@@ -1541,7 +1537,7 @@
           <p id="tfeedback" aria-live="polite"></p>
           <p id="tstats"></p>
           <small id="starterNote97">Solve on your first try to earn mastery.</small>
-          <button id="replay97" type="button" hidden>Replay starter set</button>
+          <button id="replay97" type="button" hidden>Return to Academy Climb</button>
         </div>
       </div>
     </section>
@@ -1958,6 +1954,7 @@
       </div>
     </section>
     <section class="hidden" id="paths">
+      <article class="panel" id="climb204" aria-label="Academy Climb"></article>
       <div class="switch78" aria-label="Learning options" role="group">
         <button data-go="coach">My coach</button>
         <button data-go="study">Study library</button>
@@ -2023,7 +2020,7 @@
         <button data-go="rush">Tactics Trial</button>
         <a href="puzzle/">Daily puzzle</a>
         <button data-go="guessElo">Rating Reveal</button>
-        <button data-go="tactics">Starter puzzles</button>
+        <button data-go="paths">Academy Climb</button>
       </div>
       <div class="layout">
         <div>
@@ -2110,16 +2107,8 @@
     </section>
     <section class="hidden" id="progress">
       <h2>Training record</h2>
-      <div class="training62">
-        <div class="rank62">
-          <span class="rankIcon62" aria-hidden="true">♜</span>
-          <div><small>Training rank</small><strong id="royalRank">—</strong></div>
-          <strong id="royalXP">—</strong>
-        </div>
-        <progress id="royalXPBar" max="100" value="0" aria-label="Experience toward next level"></progress>
-        <small id="royalLevel"></small>
-      </div>
-      <button class="link115" type="button" data-open115="rewards" hidden>Login rewards &amp; achievements</button>
+
+      <button class="link115" type="button" data-open115="rewards" hidden>Titles &amp; frames</button>
       <div id="path97"></div>
       <div id="metrics"></div>
     </section>
@@ -2357,11 +2346,11 @@
                   <textarea id="bio82" rows="3" maxlength="240" placeholder="Your chess story, favorite opening or next goal"></textarea>
                   <div class="choices82">
                     <label>Name font<select id="font82"></select></label>
-                    <label>Academy title<select id="badge82"></select></label>
+
                   </div>
                   <button type="button" id="styleProfile123">Edit title font &amp; color</button>
-                  <div class="progress82"><label id="reward82" for="earned82"></label><progress id="earned82"></progress></div>
-                  <small>Finish challenges on your first try without help to unlock styles. Academy titles are in-app achievements.</small>
+
+                  <small>Earn Academy titles in ranked Tactics Trial, online games and completed online game reviews.</small>
                   <div class="controls"><button class="primary" id="save82">Save profile</button>
                     <button type="button" id="cancel82">Cancel</button></div>
                 </fieldset>
@@ -2390,7 +2379,7 @@
             ><details id="privacy202"><summary>Privacy &amp; account management</summary>
               <p class="rules131"><a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
               <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Stockfish. Review flags alone never cause a penalty.</p>
-              <p class="privacy115">The Academy saves sign-in streaks, reward choices and referral credit with your account. Your title style, equipped titles, avatar frame and featured achievements are visible to other members. Ranked three-minute Tactics Trial scores in Mixed mode also count toward the Weekly Cup.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><p class="privacy115" id="backupScope202">This download contains saved training progress and preferences on this device. For other account records, <a href="/privacy/#contact" target="_blank" rel="noopener">contact support</a>.</p>
+              <p class="privacy115">The Academy saves title and frame choices, referral credit and a count of your blunders per reviewed online game. Your title style, equipped titles, avatar frame and featured achievements are visible to other members.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><p class="privacy115" id="backupScope202">This download contains saved training progress and preferences on this device. For other account records, <a href="/privacy/#contact" target="_blank" rel="noopener">contact support</a>.</p>
               <button id="exportData" aria-describedby="backupScope202">Download my data</button><button id="erase">Delete cloud account</button></details>
           </div>
         </div>

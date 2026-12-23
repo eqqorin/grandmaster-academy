@@ -68,7 +68,7 @@ function installEntry() {
     const code=clean(input.value);
     hint.textContent = code && !valid(code)
       ? "Check the code or leave it blank to continue without an invite."
-      : "Your inviter can earn a title after you play. Clear this field to skip.";
+      : "Your inviter gets credit after you play. Clear this field to skip.";
   }
   input.oninput=check;
   check();
@@ -176,17 +176,7 @@ function milestones(card,data) {
     node(block,"strong","",count.toLocaleString());
     node(block,"span","",label);
   }
-  for(const [goal,title] of [[1,"Talent Scout"],[3,"Ambassador"]]) {
-    const item=node(card,"div","refStep115");
-    const done=data.qualified>=goal;
-    item.classList.toggle("earned",done);
-    node(item,"strong","",title);
-    node(item,"span","",done?"Unlocked":data.qualified+" / "+goal);
-    const meter=node(item,"progress");
-    meter.max=goal;
-    meter.value=Math.min(goal,data.qualified);
-    meter.setAttribute("aria-label",title+" progress");
-  }
+
 }
 function manual(parent,reload) {
   const box=node(parent,"details","refManual115");

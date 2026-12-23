@@ -18,7 +18,7 @@ const groups=[
   ]],
   ["Academy",[
     ["founder","Founder’s Challenge"],
-    ["chest","Reward chest ready"],["streak","Streak reminders"],
+
     ["overtaken","Leaderboard changes"],["report","Weekly report"],
     ["announcement","Academy announcements"]
   ]],

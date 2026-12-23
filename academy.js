@@ -43,66 +43,34 @@ if (!state.migrated) {
   try {
     const read = (k) =>
       Object.entries(JSON.parse(localStorage.getItem(k) || "{}"));
-    let bonus = 0;
+
     for (const [id, r] of read("gm-academy-v1"))
       if (r.level > 0) {
         state.wins["opening-" + id] = "legacy";
-        bonus += 15;
+
       }
     for (const [id, r] of read("gm-tactics-v3"))
       if (r.clean) {
         state.wins["basic-" + id] = "legacy";
-        bonus += 20;
+
       }
     for (const [id, r] of read("gm-catalog-progress"))
       if (r.level > 0) {
         state.wins["line-" + id.split("|").at(-1)] = "legacy";
-        bonus += 15;
+
       }
     if (
       JSON.parse(localStorage.getItem("gm-coach-v1") || "{}").assessment?.length
     ) {
       state.wins.assessment = "legacy";
-      bonus += 40;
+
     }
-    state.bonus = bonus;
+
     state.migrated = true;
     persist();
   } catch {}
 }
-// Keep the server's combined lifetime login and chest bonus out of gm-study and its cloud backup.
-let loginBonus115=0;
-const xp = () => Object.keys(state.wins).length * 10 + (state.bonus || 0) + loginBonus115;
-window.addEventListener("loginBonus115",({detail})=>{
-  if(!Number.isSafeInteger(detail)||detail<0||loginBonus115===detail)return;
-  loginBonus115=detail;
-  unlock();
-  if(!el("progress").classList.contains("hidden"))progress();
-  window.dispatchEvent(new Event("refreshScore115"));
-});
-const rank = () =>
-  xp() >= 10000 ? "Legend" : xp() >= 5000 ? "Virtuoso" : xp() >= 2500 ? "Mastermind" : xp() >= 1500
-    ? "Strategist"
-    : xp() >= 750
-      ? "Knight"
-      : xp() >= 250
-        ? "Scholar"
-        : "Apprentice";
-const levelRewards=[
-  ["title","Rook Rider","Rook Rider",2],
-  ["frame","jade115","Jade frame",3],
-  ["title","Opening Explorer","Opening Explorer",5],
-  ["frame","ice115","Glacier frame",8],
-  ["title","Endgame Architect","Endgame Architect",15],
-  ["frame","ruby115","Ruby frame",25],
-  ["title","Keeper of Time","Keeper of Time",40],
-  ["frame","starlight115","Starlight frame",60],
-  ["title","Crown Legend","Crown Legend",100]
-];
-window.academyScore = () => {
-  const total=xp();
-  return { xp:total, rank:rank(), nextUnlock:levelRewards.find(r=>(r[3]-1)*100>total)?.slice(2) };
-};
+
 function unlock() {
   for (const [id, value, label, threshold] of [
     ["themeChoice", "aurora", "Aurora", 30],
@@ -111,7 +79,7 @@ function unlock() {
     ["themeChoice","imperial","Imperial gold",500],
   ]) {
     const menu = el(id);
-    if (xp() >= threshold && !menu.querySelector('[value="' + value + '"]')) {
+    if (!menu.querySelector('[value="' + value + '"]')) {
       menu.add(new Option(label, value));
       try {
         if (
@@ -196,37 +164,27 @@ function fold(parent,label,open=false) {
   parent.append(group);
   return group;
 }
-// Home and Progress share the same local-day counters, claim keys and XP.
+
 export function dailyQuests123(){
   const today=day(), wins=state.days[today]||0;
   const lessons=courses.filter((_,i)=>state.wins["unit"+i]===today).length;
   const trio=dailyTrial();
   const pending=trio.filter(row=>!state.questClaims?.[today+":daily:"+row[0]]);
-  function mission(id,label,count,target,reward,start){
-    const key=today+":"+id;
+  function mission(id,label,count,target,start){
+
     const unavailable=id==="trio"&&trio.length!==3
       ? puzzleLoadFailed||flow?"Puzzles unavailable. Reconnect and reload.":"Loading puzzles…"
       : "";
-    return {id,label,count:Math.min(count,target),target,reward,day:today,unavailable,
-      claimed:!!state.questClaims?.[key],start:()=>{
-        if(day()===today&&!window.inMatch)start();
-      },
-      claim:()=>{
-        if(day()!==today||count<target||state.questClaims?.[key])return false;
-        state.questClaims ||= {};
-        state.questClaims[key]=true;
-        state.bonus=(state.bonus||0)+reward;
-        persist();unlock();
-        window.dispatchEvent(new Event("refreshScore115"));
-        return true;
-      }};
+    return {id,label,count:Math.min(count,target),target,day:today,unavailable,start:()=>{
+      if(day()===today&&!window.inMatch)start();
+    }};
   }
   const practice=()=>window.openPuzzleLab97();
   return [
-    mission("practice","Master new exercises",wins,3,20,practice),
-    mission("course","Complete a new course exercise",lessons,1,20,()=>nextLesson().open()),
-    mission("challenge","Master five new exercises",wins,5,30,practice),
-    mission("trio","Daily trio",trio.length-pending.length,3,15,()=>{
+    mission("practice","Master new exercises",wins,3,practice),
+    mission("course","Complete a new course exercise",lessons,1,()=>nextLesson().open()),
+    mission("challenge","Master five new exercises",wins,5,practice),
+    mission("trio","Daily trio",trio.length-pending.length,3,()=>{
       if(trio.length!==3)return;
       const rows=pending.length?pending:trio;
       battle={title:"Daily trio",daily:true,date:today,rows};
@@ -240,36 +198,7 @@ function progress() {
   while (state.days[day(start + streak)]) streak++;
   const box = el("metrics");
   const expanded = new Set([...box.querySelectorAll("details[open]")].map(b=>b.firstChild.textContent));
-  const career = node("article", "");
-  career.className = "panel";
-  const level = 1 + Math.floor(xp() / 100);
-  const tiers = [[100,"Ascended"],[75,"Legend"],[50,"Grandmaster Scholar"],[40,"Mastermind"],[30,"Elite"],[20,"Strategist"],[10,"Apprentice"],[1,"Novice"]];
-  const careerRank = tiers.find(([min]) => level >= min)[1];
-  const meter = node("progress", "");
-  meter.max = 100;
-  meter.value = xp() % 100;
-  meter.setAttribute("aria-label", "Experience toward next career level");
-  meter.style.width = "100%";
-  career.append(node("small","ROAD TO GRANDMASTER"),node("h2","Level " + level + " · " + careerRank),meter,node("p",(xp() % 100) + " / 100 XP toward next level"),node("p","Career rank is training progression, not Elo or an official chess title."));
-
-  box.replaceChildren(
-    career,
-    node("h3", rank() + " · " + xp() + " XP · " + streak + " day streak"),
-    node(
-      "p",
-      "Daily challenge · " +
-        (state.days[day()] || 0) +
-        " / 3 new clean solves. Each unique clean exercise earns 10 XP once. Beta XP is carried forward.",
-    ),
-  );
-  for (const [n, t] of [
-    [10, "First clean solve"],
-    [30, "Aurora board"],
-    [80, "Gilded relief pieces"],
-    [250, "Scholar"],
-    [1500, "Strategist"],
-  ])
-    box.append(node("p", (xp() >= n ? "✓ " : "○ ") + t + " · " + n + " XP"));
+  box.replaceChildren();
   const strengths = node("article", "");
   strengths.className = "panel";
   strengths.append(node("h3","Skills by topic"),node("p","Complete five exercises in a topic to see your clean solve rate."));
@@ -331,87 +260,17 @@ function progress() {
     bosses.append(button);
   }
   box.append(bosses);
-  const hall=node("article","");
-  hall.className="panel";
-  hall.append(node("h3","Achievement Collection"),node("p","Earn permanent milestones through training. No purchases required."));
+
   const cleanCount=Object.keys(state.wins).length + attempts().reduce((n,[id,r])=>
     n+(id.startsWith("extra97-") && Number.isInteger(r.mastered) ? r.mastered : 0),0);
   const courseCount=courses.filter((_,i)=>state.wins["unit"+i]).length;
-  const recovered=pool.filter(([id])=>state.tries[id]?.errors && state.wins[id]).length;
-  const achievements=[["First Steps",cleanCount,1],["Tactical Journey",cleanCount,25],["Century Club",cleanCount,100],["Dedicated Scholar",courseCount,5],["Comeback Artist",recovered,5],["Rising Legend",xp(),1000],["Royal Archivist",cleanCount,500],["Keeper of a Thousand",cleanCount,1000],["Evergreen",Object.keys(state.days).length,100],["Sentinel",Object.keys(state.questClaims||{}).filter(k=>k.endsWith(":sentinel")).length,12]];
-  for(const [name,value,target] of achievements){
-    const entry=node("p",(value>=target?"◆ Unlocked · ":"◇ Locked · ")+name+" · "+Math.min(value,target)+" / "+target);
-    const badge=node("span","");badge.className="insignia";badge.style.backgroundPosition=(hall.children.length%3)*50+"% "+(Math.floor((hall.children.length-2)/3)%2)*100+"%";
-    entry.className=value>=target?"earned":"unearned";entry.prepend(badge);hall.append(entry);
-  }
-  box.append(hall);
-  const profile=node("article","");
-  profile.className="panel";
-  profile.append(node("h3","Your career profile"),node("p","Level "+level+" · "+careerRank),node("p",xp()+" lifetime training XP · "+streak+" day streak"),node("p",cleanCount+" unique mastered exercises · "+courseCount+" completed course exercises"),node("p",recovered+" recovered puzzle mistakes"),node("p","Personal training estimate: "+state.rating+" (not competitive Elo)"));
-  const share=node("button","Copy career summary",async()=>{
-    const summary=["Grandmaster Academy", "Level "+level+" · "+careerRank,xp()+" training XP",cleanCount+" mastered exercises",courseCount+" course exercises",streak+" day streak"].join("\n");
-    try { await navigator.clipboard.writeText(summary); share.textContent="Summary copied"; }
-    catch { share.textContent="Clipboard unavailable"; }
-  });
-  profile.append(share);
-  const cosmetics=[["frame","none","Classic frame",0],["frame","gold","Royal gold frame",100],["frame","violet","Ascendant violet frame",500],["title","Apprentice","Apprentice",0],["title","Royal Scholar","Royal Scholar",250],["title","Palace Champion","Palace Champion",1000],["frame","eclipse","Eclipse frame",1500],["title","Keeper of the Realm","Keeper of the Realm",2500],["frame","dawn","Dawn frame",5000]];
-  for(const [kind,value,label,min] of levelRewards)cosmetics.push([kind,value,label,(min-1)*100]);
-  cosmetics.sort((a,b)=>a[3]-b[3]);
-  const nextReward=levelRewards.find(r=>r[3]>level);
-  if(nextReward)career.append(node("p","Level "+nextReward[3]+" unlocks "+nextReward[2]+" · "+((nextReward[3]-1)*100-xp())+" XP to go"));
-  state.cosmetics ||= {};
-  profile.dataset.frame=state.cosmetics.frame||"none";
-  profile.prepend(node("small",state.cosmetics.title||"Apprentice"));
-  const vault=node("article","");vault.className="panel";
-  vault.append(node("h3","The Vault"),node("p","Use these unlocks on your career profile. Equip public titles and avatar frames in Rewards."));
-  for(const [kind,value,label,threshold] of cosmetics){
-    const b=node("button",label+" · "+(xp()>=threshold?(state.cosmetics[kind]===value?"Equipped":"Equip"):threshold+" XP"),()=>{if(xp()<threshold)return;state.cosmetics[kind]=value;persist();progress();});
-    b.disabled=xp()<threshold;vault.append(b);
-  }
-  for(const [label,threshold] of [["Aurora board",30],["Gilded relief pieces",80],["Obsidian palace board",250],["Imperial gold board",500]]){
-    const b=node("button",label+" · "+(xp()>=threshold?"Customize":threshold+" XP"),()=>page("settings"));b.disabled=xp()<threshold;vault.append(b);
-  }
-  const quests=node("article","");quests.className="panel";
-  quests.append(node("h3","Daily Quests"),node("p","New objectives reset at local midnight. Rewards are local training XP."));
-  state.questClaims ||= {};
-  for(const task of dailyQuests123()){
-    const {id,count,target,label,reward,claimed}=task;
-    if(id==="trio"){
-      const start=node("button",count<3?"Play the daily trio · "+count+"/3":"Replay the daily trio",()=>{
-        if(task.day!==day())return progress();
-        task.start();
-      });
-      start.disabled=!!task.unavailable;
-      quests.append(node("p","Daily trio · Solve three rotating positions without hints. Previously mastered positions count."),start);
-      if(task.unavailable)quests.append(node("small",task.unavailable));
-    }else quests.append(node("p",label+" · "+count+"/"+target));
-    const claim=node("button",claimed?(id==="trio"?"Daily trio claimed":"Claimed"):"Claim "+reward+" XP",()=>{
-      task.claim();progress();
-    });
-    claim.disabled=claimed||count<target;
-    quests.append(claim);
-  }
-  const dates=Array.from({length:(new Date().getDay()+6)%7+1},(_,i)=>day(i));
-  const weekly=dates.reduce((sum,date)=>sum+(state.days[date]||0),0);
-  quests.append(node("h3","Weekly quests"),node("p","Resets Monday · "+weekStart()));
-  for(const [id,label,count,target,reward] of [["study","Master 12 new exercises",weekly,12,80],["regular","Train on three different days",dates.filter(date=>state.days[date]).length,3,40],["sentinel","Complete the weekly five",weeklyTrial().filter(r=>state.questClaims[weekStart()+":guard:"+r[0]]).length,5,100]]){
-    const key=weekStart()+":"+id, claimed=!!state.questClaims[key];
-    const b=node("button",claimed?"Claimed":"Claim "+reward+" XP",()=>{if(state.questClaims[key]||count<target||!key.startsWith(weekStart()+":"))return;state.questClaims[key]=true;state.bonus=(state.bonus||0)+reward;persist();unlock();progress()});
-    b.disabled=claimed||count<target;quests.append(node("p",label+" · "+Math.min(target,count)+"/"+target),b);
-  }
-  const weeklyPlay=node("button","Play the weekly five",weeklyFive);
-  weeklyPlay.id="weeklyFive80";
-  weeklyPlay.disabled=weeklyTrial().length!==5;
-  quests.append(weeklyPlay);
-  profile.append(node("p",Object.keys(state.days).length+" training days · "+(100-xp()%100)+" XP to your next level"),
-    node("button",unresolved?"Recover a missed puzzle · "+unresolved+" left":"Weekly five",()=>{if(!unresolved){return weeklyFive();}next(true);page("lab")}));
-  const milestones = [...box.children].filter(element=>!element.matches("article"));
-  box.replaceChildren(quests);
-  for (const [label, cards] of [
+  box.replaceChildren(node("h3",cleanCount+" mastered exercises · "+courseCount+" lessons"),
+    node("p",streak+" day streak · "+Object.keys(state.days).length+(Object.keys(state.days).length===1?" training day":" training days")),
+    node("button","Academy Climb",()=>page("paths")));
+  for(const [label,cards] of [
     ["Practice and mistakes",[resurrection,mastery,bosses]],
     ["Training strengths",[strengths]],
-    ["Achievements and rewards",[hall,vault]],
-    ["Career and milestones",[profile,career,...milestones]]
+
   ]) fold(box,label,expanded.has(label)).append(...cards);
   const log = fold(box,"Training history",expanded.has("Training history"));
   log.append(
@@ -476,6 +335,55 @@ const trackOrder=sections.flatMap(({groups})=>groups.flatMap(([,ids])=>ids));
 const mastered=id=>!!state.wins["unit"+id];
 const nextCourse=()=>trackOrder.find(id=>!mastered(id))??-1;
 let currentTier=null;
+
+// Academy Climb uses the existing study record. The final positions come from curriculum-bank142 (Lichess CC0).
+const basics204=[["Your first move","White moves first. Letters along the bottom and numbers up the side name each square. Tap the pawn on e2, then e4. A pawn can move two squares on its first move if both are clear.",null,"e4"],["Capture diagonally","Pawns move straight forward but capture one square diagonally. Take the black pawn on d5 with your pawn on e4.","7k/8/8/3p4/4P3/8/8/K7 w - - 0 1","exd5"],["The rook","A rook slides straight along a row or column. It cannot jump. Move the rook from a2 up to a7 to capture the pawn.","7k/p7/8/8/8/8/R7/6K1 w - - 0 1","Rxa7"],["The bishop","A bishop travels diagonally and stays on its starting color. Trace the diagonal from c1 to the pawn on g5. Capture it.","7k/8/8/6p1/8/8/8/2B3K1 w - - 0 1","Bxg5"],["The knight","Knights jump over other pieces. Move two squares forward and one sideways. Bring the knight from g1 to f3.",null,"Nf3"],["The queen","The queen combines a rook’s straight lines with a bishop’s diagonals. Move the queen from d1 to h5 and capture the pawn.","6k1/8/8/7p/8/8/8/3Q2K1 w - - 0 1","Qxh5"],["Keep your king safe","The king moves one square in any direction, never into attack. The black rook attacks the e-file. Step from e1 to d1 to escape check.","4r2k/8/8/8/8/8/8/4K2R w - - 0 1","Kd1"],["Castle to safety","When the king and rook have never moved, the path is clear and the king starts, crosses and lands on safe squares, you can castle. Move the king from e1 to g1. The rook follows.","4k3/8/8/8/8/8/8/4K2R w K - 0 1","O-O"],["Your first checkmate","Checkmate wins the game. The king is attacked and there is no legal escape. Move the queen from g6 to g7. Your king on f6 protects her.","7k/8/5KQ1/8/8/8/8/8 w - - 0 1","Qg7#"]];
+const tests204=[["1wkce","r1kq3r/2p2p2/p1np1p2/1pb1p3/4P1p1/P2P4/BPPB1PPN/R2Q1RK1 b - - 1 15","f6f5 h2g4 d8h4 g4h6 c8b7 e4f5 h8h6",2969],["6ilrC","6rk/pQp1n1qp/3P4/4p1n1/1P1pPp1N/P2P1N2/5PPK/R1B2R2 b - - 0 25","g5f3 g2f3 g7g5 h2h3 e7g6 f1g1 g5g1",2908],["2qOQn","8/p4pk1/7p/3Pq1p1/2R2p2/2P3nP/PP4P1/3Q2K1 b - - 3 35","e5e3 g1h2 g3e2 d1e1 h6h5 d5d6 g5g4",2880],["5D5m8","1k1r2r1/pp6/3p4/8/4PQp1/1NP1q2p/PP4PP/R4R1K b - - 1 25","h3g2 h1g2 e3h3 g2g1 g4g3 h2g3 g8g4 f4g4 h3g4",2821],["5vrT7","r2q3r/ppp3kp/8/2b5/4P1N1/3P4/PP4PP/nN1Q1R1K w - - 0 18","g4e5 h8f8 d1g4 g7h8 f1f7 d8f6 f7f6",2812]];
+const stages204=[["100–299","Meet the pieces","Learn to move, capture, castle and give checkmate.","Play without a clock. Before every move, point out both kings and say which piece your opponent just attacked.",["a0","a1","a2","a3","a4","a5","a6","a7","a8"]],["300–499","Finish your first game","Open the center, get out of check and learn promotion.","Play three slow games. Check whether every piece you move is safe on its new square.",[0,6,5,7,18]],["500–699","Protect your king","Develop your knights and bishops. Stop early mates and convert a material lead.","Play 15+10. Review the first free piece you gave away and find a safer move.",[1,2,3,19,14]],["700–899","Win loose pieces","Scan for checks, captures and threats. Look for forks and skewers before you trade.","Review one missed tactic from each of five games and replay it the following day.",[28,29,9,4]],["900–1099","Calculate pawn races","Count moves to promotion and compare king routes before trading down.","Play a pawn ending from each side. Predict the result before your first move.",[12,11,8,13]],["1100–1299","Build mating nets","Remove escape squares and combine heavy pieces with knights.","Before sacrificing, write down the strongest defense. Compare it with game review.",[20,21,15,22]],["1300–1499","Create a second threat","Use decoys and deflections to overload a defender. Find counterplay when under pressure.","Annotate three critical positions without an engine, then check the missed replies.",[10,25,26,30]],["1500–1699","Defend difficult endings","Learn the Philidor defense and decide when to break a blockade or race a passer.","Practice a rook ending against a partner from both sides, then explain the defensive setup.",[16,17,35,36]],["1700–1899","Calculate forcing lines","Compare sacrifices with quiet alternatives. Verify the final position of each line.","Calculate three candidate moves on paper. Check the first move where your line and the engine diverged.",[27,31,32,37]],["1900–2099","Master precision","Coordinate bishop and knight. Learn when to allow a promotion and how to preserve a tempo.","Start from each final position with the board flipped and explain why the defense fails.",[23,24,33,34]],["2100–2299","Find the quiet resource","Improve your worst piece and restrict the opponent before committing to a forcing line.","Analyze a slow game without assistance. Record a positional plan, a tactical refutation and a better alternative.",[38,39]],["2300–2400","Prove the line","Five unseen calculation tests. Look for the strongest reply, including quiet defensive moves.","Play a serious classical game, annotate it independently and compare with a stronger player or engine. Repeat with your weakest phase.",["x0","x1","x2","x3","x4"]]];
+function lesson204(id){
+  if(typeof id==="number")return courses[id].slice(1);
+  const index=Number(id.slice(1));
+  if(id[0]==="a")return basics204[index];
+  const [code,fen,line]=tests204[index];
+  return ["Calculation test "+(index+1),"Find the strongest continuation. Consider checks, captures, threats and quiet moves.",fen,line];
+}
+const key204=id=>typeof id==="number"?"unit"+id:"climb204-"+id;
+function row204(id,range){
+  const [name,idea,fen,line,notes]=lesson204(id);
+  const g=new Chess(fen||undefined);
+  return [key204(id),g.fen(),line.split(" ").map(m=>g.move(m).lan),range,name,idea,notes?.explanation,notes?.coaching];
+}
+function climb204(){
+ const root=el("climb204");
+ const passed=id=>!!state.wins[key204(id)];
+ const pending=stages204.findIndex(stage=>!stage[4].every(passed));
+ root.replaceChildren(node("small","LEARN CHESS   /   100–2400"),node("h2","Academy Climb"),
+  node("p","New to chess? Start with the first move. The numbers guide your study and do not change your Elo. Complete each board without mistakes to mark it mastered."));
+ const start=(i,ids)=>{
+   if(window.inMatch||!ids.length)return;
+   const [range,name]=stages204[i];
+   const rows=ids.map(id=>row204(id,range));
+   battle={climb:true,title:name,rows,onDone:()=>page("paths")};
+   chapter=-1;exam=rows.slice();item=exam[0];restart();page("lab");
+ };
+ if(pending>=0){
+   const ids=stages204[pending][4].filter(id=>!passed(id));
+   const go=node("button",(pending===0&&ids.length===9?"Start":"Continue")+" · "+lesson204(ids[0])[0],()=>start(pending,ids));
+   go.className="primary";root.append(go);
+ }else root.append(node("strong","All boards mastered. Review an online game to choose your next focus."));
+ for(const [i,[range,name,idea,practice,ids]] of stages204.entries()){
+   const box=document.createElement("details"),count=ids.filter(passed).length;
+   box.open=i===pending;
+   const head=node("summary","");
+   head.append(node("small",range),node("strong",name),node("span",count===ids.length?"✓ Done":count+" / "+ids.length));
+   box.append(head,node("p",idea));
+   const list=node("div","");
+   for(const id of ids)list.append(node("button",(passed(id)?"✓ ":"")+lesson204(id)[0],()=>start(i,[id])));
+   box.append(list,node("h3","Try it in a game"),node("p",practice),node("button","Practice arena",()=>page("arena")));
+   root.append(box);
+ }
+}
+
 function syllabus(){
   const b=el("syllabus");
   const overview=node("article","");
@@ -592,7 +500,7 @@ window.resumeLesson85=(bookmark)=>{
   step=bookmark.ply;
   assisted=bookmark.assisted;
   if(assisted)speed.invalidate();
-  if(step)el("outcome").textContent="Resumed · "+(chapter>=0 && !exam.length && item[7]?.[step/2-1] || "Find the continuation.");
+  if(step)el("outcome").textContent="Resumed · "+((chapter>=0 && !exam.length || battle?.climb) && item[7]?.[step/2-1] || "Find the continuation.");
   bookmark85();draw();
 };
 function unit(i) {
@@ -737,7 +645,7 @@ function restart(challenge = null) {
   if(!exam.length || !battle?.rows.includes(item)) battle=null;
   if (!labMode()) reviewing = false;
   const banner=el("battleBanner"); banner.hidden=!battle;
-  if(battle) banner.textContent=battle.title+" · "+exam.length+" remaining · Solve without hints";
+  if(battle?.climb)banner.hidden=true;else if(battle) banner.textContent=battle.title+" · "+exam.length+" remaining · Solve without hints";
   game = new Chess(item[1]);
   flipped = game.turn() === "b";
   assisted = finished = false;
@@ -768,6 +676,10 @@ function restart(challenge = null) {
   el("lessonIndex83").hidden=chapter<0&&!exam.length;
   el("continue").textContent=chapter<0?"Continue":"Next lesson";
   el("continue").hidden = true;
+  if(battle?.climb){
+    el("topic").textContent=item[4];el("idea").textContent=item[5];
+    el("level").textContent="Academy Climb · "+item[3];
+  }
   labStats();
   draw();
   speed.begin(timedEvent, key());
@@ -942,7 +854,7 @@ function submit(m) {
           " Approximate material gain over this sequence: " + balance + ".";
     }
     el("spar").hidden = false;
-    if (chapter<0) {
+    if (chapter<0 && !battle?.climb) {
       el("idea").textContent = tips[item[4]] || "";
       if (!exam.length) el("topic").textContent = title(item[4]);
     }
@@ -954,10 +866,14 @@ function submit(m) {
     el("outcome").textContent =
       (assisted
         ? chapter>=0 ? "Solved with help. Retry unaided for mastery." : "Solved on retry. "
-        : (fast ? "Clean solve. +5 speed XP! " : "Clean solve. ") + xp() + " XP total. ") +
+      : fast ? "Clean solve within 30 seconds. " : "Clean solve. ") +
       (game.isCheckmate() ? "Checkmate. " : "") +
       fact;
     el("continue").hidden = false;
+    if(battle?.climb){
+      el("outcome").textContent=assisted?"Good recovery. Repeat this board cleanly to move on.":(item[6]||"Board mastered. "+fact);
+      el("continue").textContent=assisted?"Try again":exam.length>1?"Next board":"Back to Climb";
+    }
     if (labMode()) {
       logLab("solved", "", line.map(move => move.lan));
       window.previousPuzzle97?.({fen:item[1],moves:line.map(move=>move.lan),title:title(item[4])});
@@ -1019,7 +935,7 @@ el("motif").onchange = el("labDifficulty").onchange = el("another").onclick = ()
   if (labMode() && !finished) logLab("skip");
   return next();
 };
-el("labReset").onclick=()=>{if(confirm("Reset puzzle rating to 1000? XP and completed puzzles are kept.")){state.rating=1000;el("labDifficulty").value="";persist();next();}};
+el("labReset").onclick=()=>{if(confirm("Reset puzzle rating to 1000? Completed puzzles are kept.")){state.rating=1000;el("labDifficulty").value="";persist();next();}};
 el("retryMiss").onclick = el("recovery97").onclick = () => next(true);
 window.addEventListener("liveStart", () => { labTurn++; });
 window.addEventListener("online", () => {
@@ -1029,7 +945,7 @@ window.addEventListener("visit", ({ detail }) => {
   inLab = detail === "lab";
   if (!inLab) labTurn++;
   speed.visibility(inLab && !document.hidden);
-  if (detail === "paths") syllabus();
+  if (detail === "paths") {climb204();syllabus();}
   if (detail === "progress") progress();
   if (detail === "coach") plan();
   if (detail === "lab" && !item && waitingTurn !== labTurn) next();

@@ -966,7 +966,7 @@ function pgn() {
   return board.pgn();
 }
 function review() {
-  window.academyReview(pgn(), game.side, game.rated === false ? game.id : undefined);
+  window.academyReview(pgn(), game.side, game.rated===false?game.id:undefined,game.id);
 }
 function download() {
   const a = document.createElement("a");

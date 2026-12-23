@@ -41,14 +41,14 @@ el("homePlan84").before(panel);
 const head=node(panel,"div","","journeyHead123");
 const toggle=button(head,"",()=>{body.hidden=!body.hidden;render();},"missionsToggle123");
 toggle.id="missionsToggle123";toggle.setAttribute("aria-controls","missions123");
-node(toggle,"strong","Daily missions");
+node(toggle,"strong","Today’s practice");
 const score=node(toggle,"span","","score123");
 const path=button(head,"Skill check",openCheck,"path123");
 const body=node(panel,"div");body.id="missions123";body.hidden=true;
 const rows=node(body,"div","","missionRows123");
 const foot=node(body,"div","","missionFoot123");
 const status=node(foot,"span");status.setAttribute("role","status");
-button(foot,"All quests",()=>window.page("progress"));
+button(foot,"Training history",()=>window.page("progress"));
 const intro=button(el("welcome84"),"Find my focus · 3 positions",openCheck,"intro123");
 intro.hidden=true;el("want84").before(intro);
 for(const id of ["skip84","take84"])el(id).addEventListener("click",()=>render());
@@ -150,9 +150,9 @@ function render(message=""){
   // Players who already finished every lesson can still complete all three.
   const tasks=[course.count||!nextLesson().done?course:challenge,practice,trio];
   const earned=tasks.filter(m=>m.count===m.target).length;
-  const pending=tasks.filter(m=>m.count===m.target&&!m.claimed).length;
+
   toggle.setAttribute("aria-expanded",String(!body.hidden));
-  score.textContent=earned+"/3"+(pending?" · "+pending+" to claim":"");
+  score.textContent=earned+"/3";
   if(body.hidden)return;
   rows.replaceChildren();
   for(const task of tasks){
@@ -161,24 +161,18 @@ function render(message=""){
     const copy=node(row,"div");
     const names={course:"Master a new lesson",practice:"Master 3 new exercises",challenge:"Master 5 new exercises",trio:"Solve the daily trio"};
     node(copy,"strong",names[task.id]);
-    const info=node(copy,"small",task.unavailable||task.count+"/"+task.target+" · "+task.reward+" XP");
+    const info=node(copy,"small",task.unavailable||task.count+"/"+task.target);
     info.id="missionInfo123-"+task.id;
     const done=task.count===task.target;
-    const action=button(row,task.claimed?"Claimed":done?"Claim":"Start",()=>{
-      if(task.day!==dailyQuests123()[0].day)return render("A new day has started.");
-      if(!done)return task.start();
-      const ok=task.claim();
-      render(ok?"+"+task.reward+" training XP added.":"");
-      toggle.focus({preventScroll:true});
-    },done&&!task.claimed?"gold123":"");
+    const action=button(row,done?"Complete":"Start",()=>task.start());
     action.setAttribute("aria-label",action.textContent+" · "+names[task.id]);
     action.setAttribute("aria-describedby",info.id);
-    action.disabled=task.claimed||!!task.unavailable;
+    action.disabled=done||!!task.unavailable;
     const progress=node(row,"progress");
     progress.max=task.target;progress.value=task.count;
     progress.setAttribute("aria-label",names[task.id]);
   }
-  status.textContent=message||"New clean solves earn training XP. Resets at local midnight.";
+  status.textContent="Resets at local midnight.";
 }
 function refresh(){
   if(!active()||document.hidden||el("home").classList.contains("hidden"))return;

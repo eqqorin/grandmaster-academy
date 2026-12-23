@@ -1,6 +1,6 @@
-importScripts("./worker118.js?v=119");
+importScripts("./worker118.js?v=204");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "203-brand1";
+const cacheName = prefix + "204";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,7 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "fit203.js","fit203.css","access202.js","access202.css",
+  "climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css",
   "metrics200.js","progress200.js","release200.css",
   "connection146.js", "connection146.css", "studio184.css?v=193", "analysis144.js", "decision194.js", "multi-engine144.js", "board-access144.js?v=180", "board-access144.css?v=167", "archive142.js?v=165", "tablebase-drill161.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json?v=160", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",
@@ -76,8 +76,8 @@ const files = [
   "sound.js?v=196", "state84.js?v=84",
   "study.js?v=140", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=170",
-  "ui68.js?v=125", "voice96.js?v=131", "weekly115.js?v=185",
-  "worker118.js?v=119", "assets/180.png",
+  "ui68.js?v=125", "voice96.js?v=131",
+  "worker118.js?v=204", "assets/180.png",
   "assets/192.png", "assets/512.png", "assets/64.png",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png", "assets/court94.webp", "assets/emblems94.webp",
   "assets/flags80.svg", "assets/kingdom/badges.webp", "assets/kingdom/guardian.webp",
@@ -89,7 +89,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
-  "fit203.js","fit203.css","access202.js","access202.css",
+  "climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css",
   "metrics200.js","progress200.js","release200.css",
   "speed196.js","sound.js","navigation.js","online.js","live-input.js","live-stream.js","assets/chess.mjs",
@@ -112,7 +112,7 @@ const packUrls = new Set(packFiles.map(absolute));
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
   const {pathname, searchParams} = new URL(url);
-  return !searchParams.has("v") || /\/(?:account|sound|queue99|board-colors|profiles124|puzzle|experience85|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97|coach140)\.js$/.test(pathname)
+  return ["growth115.js","rewards115.js","navigation.js","royal124.js","coach.js","referral115.js","journey123.js","account.js","campaign-clock.js","puzzle-flow97.js","rush.js","openings.js","entry.js","fair126.js","puzzle-log99.js","queue99.js","race99.js","routes118.js","push118.js","worker118.js","review.js","online.js","dashboard.js","journal84.js","academy.js","custom82.js"].some(name=>pathname.endsWith("/"+name)) || !searchParams.has("v") || /\/(?:account|sound|queue99|board-colors|profiles124|puzzle|experience85|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97|coach140)\.js$/.test(pathname)
     ? "reload" : "default";
 }
 self.addEventListener("install", event => {

@@ -2,7 +2,7 @@
   const nav = document.getElementById("nav");
   const groups = [
     ["Play", ["online","arena"]],
-    ["Puzzles", ["lab","double97","rush","dailyThree","guessElo","captures","tactics"]],
+    ["Puzzles", ["lab","double97","rush","dailyThree","guessElo","captures"]],
     ["Learn", ["coach","paths","study","creator"]],
     ["Games & review", ["journal84","watch","gameReview","analysisBoard","review"]],
     ["Community", ["players","circle"]],
@@ -449,31 +449,5 @@
   });
   sync();
   markRoute(nav.querySelector(".active")?.dataset.page || "home");
-  let lastScore='',scoreFrame;
-  function refreshScore() {
-    const data = window.academyScore?.();
-    if (!data || !Number.isFinite(data.xp)) return;
-    const signature=JSON.stringify([data.xp,data.rank,data.level]);
-    if(signature===lastScore)return;
-    lastScore=signature;
-    document.getElementById("royalXP").textContent =
-      data.xp.toLocaleString() + " XP";
-    document.getElementById("royalRank").textContent = data.rank;
-    document.getElementById("royalXPBar").value = data.xp % 100;
-    document.getElementById("royalLevel").textContent =
-      "Level " +
-      (Math.floor(data.xp / 100) + 1) +
-      " · " +
-      (100 - (data.xp % 100)) +
-      " XP to next level";
-  }
-  window.addEventListener("load", refreshScore);
-  window.addEventListener("refreshScore115", refreshScore);
-  document.addEventListener("visibilitychange", refreshScore);
-  document.addEventListener("click", event=>{
-    if(scoreFrame||event.target.closest?.('.board,#liveBoard,#aboard'))return;
-    scoreFrame=requestAnimationFrame(()=>{scoreFrame=0;refreshScore()});
-  });
-  window.addEventListener('visit',refreshScore);
-  refreshScore();
+
 })();

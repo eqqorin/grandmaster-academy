@@ -392,10 +392,10 @@ function pristine(data) {
 }
 function progressLabel(data) {
   const study = data["gm-study"];
-  if (!study?.wins) return "XP unavailable";
+  if (!study?.wins) return "No recorded training";
   const wins = Object.keys(study.wins);
   const lessons = wins.filter(k => /^unit[0-9]+$/.test(k)).length;
-  return (wins.length * 10 + (study.bonus || 0)) + " XP, " + lessons + " course lessons";
+  return wins.length+" mastered exercises, "+lessons+" course lessons";
 }
 // This field is re-created on page load even when no training occurred.
 function comparable(data) {

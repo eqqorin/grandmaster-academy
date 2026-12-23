@@ -151,22 +151,10 @@
   }
   function render() {
     let m = metrics(),
-      score = s.assessment || [],
-      xp =
-        window.academyScore?.().xp ??
-        m.open * 25 + m.tac * 30 + (score.length ? 50 : 0),
-      rank =
-        xp >= 1500
-          ? "Strategist"
-          : xp >= 750
-            ? "Knight"
-            : xp >= 250
-              ? "Scholar"
-              : "Apprentice";
+    score = s.assessment || [];
     E("coachStats").replaceChildren();
     for (let [v, l] of [
-      [rank, "Academy rank"],
-      [xp, "Achievement XP"],
+
       [m.open, "Lines recalled"],
       [m.tac, "Clean tactical solves"],
     ]) {
@@ -210,7 +198,7 @@
       E("coachMission").append(b);
     }
     E("coachNotice").textContent =
-      "XP reflects recorded achievements, not Elo. Daily goals use new clean solves and recalled lines.";
+      "Daily goals use new clean solves and recalled lines.";
   }
   function quiz() {
     let q = questions[i];

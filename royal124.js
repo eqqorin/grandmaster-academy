@@ -93,17 +93,17 @@ function activity124(){
     if(!panel.hidden)counts();
   };
   el("liveGames124").onclick=()=>window.page("watch");
-  el("weekly124").onclick=()=>document.querySelector("#ways115 [data-open115=weekly]").click();
+
   el("pulsePeople124").onclick=()=>el("activityBell").click();
   window.addEventListener("identityChanged",()=>{completed="";changes=0;});
   for(const event of ["academyCounts","offline","academyReady"])window.addEventListener(event,counts);
   counts();
 }
 function awards124(){
-  const meter=el("xpFill124"),toast=document.createElement("div");
+  const toast=document.createElement("div");
   toast.id="award124";toast.hidden=true;toast.setAttribute("role","status");
   document.body.append(toast);
-  let firstRewards=true;
+
   const seen=get("earned124",[]);
   let previous,ready=false,timer,rewards=new Set(Array.isArray(seen)?seen:[]);
   function celebrate(text){
@@ -115,24 +115,10 @@ function awards124(){
       toast.animate?.([{opacity:0,translate:"0 8px"},{opacity:1,translate:"0 0"}],{duration:220});
     timer=setTimeout(()=>{toast.hidden=true;toast.remove()},2850);
   }
-  function refresh(){
-    const data=window.academyScore?.();
-    if(!data||!Number.isFinite(data.xp))return;
-    const {xp}=data,level=1+Math.floor(xp/100);
-    el("xpLevel124").textContent="Level "+level;
-    el("xpTotal124").textContent=xp.toLocaleString()+" XP";
-    el("xp124").title=(100-xp%100)+" XP to level "+(level+1);
-    meter.style.width=xp%100+"%";
-    if(previous!=null&&xp>previous){
-      const up=Math.floor(xp/100)>Math.floor(previous/100);
-      celebrate("+"+(xp-previous)+" XP"+(up?" · Level "+level:""));
-      if(up)window.buzz85?.();
-    }
-    previous=xp;
-  }
+
   window.addEventListener("earned124",({detail})=>{
     if(!Array.isArray(detail?.items))return;
-    const list=detail.items.filter(item=>item.unlocked);
+    const list=detail.items.filter(item=>item.kind==="frame"&&item.unlocked);
     const newItems=list.filter(item=>!rewards.has(item.id));
     const initialized=get("earned124",null)!==null;
     rewards=new Set(list.map(item=>item.id));save("earned124",[...rewards]);
@@ -141,26 +127,21 @@ function awards124(){
       celebrate("Unlocked · "+newItems[0].name+(extra?" +"+extra:""));
       window.buzz85?.();
     }
-    // Login bonuses include past days. Don't present the whole balance as a new gain.
-    if(firstRewards&&detail.bonus)previous=undefined;
-    firstRewards=false;
+
   });
   window.addEventListener("rushRecord124",({detail})=>{celebrate("New Tactics Trial best · "+detail+" solved");window.buzz85?.();});
   window.addEventListener("identityChanged",()=>{previous=undefined;toast.hidden=true;ready=false;});
-  window.addEventListener("academyReady",()=>{refresh();ready=true;});
-  window.addEventListener("refreshScore115",refresh);
-  window.addEventListener("score124",refresh);
-  refresh();
+  window.addEventListener("academyReady",()=>{ready=true;});
 }
 export function mountRoyal124(){
   const root=el("dashboard62"),top=root.querySelector(".top78"),ways=el("ways115");
   const gate=document.createElement("div");
   gate.id="gate124";
   top.before(gate);gate.append(top,ways);
-  el("streak78").insertAdjacentHTML("beforebegin",'<button id="xp124" data-go="progress"><span><b id="xpLevel124"></b><span id="xpTotal124"></span></span><i><i id="xpFill124"></i></i></button>');
+
   top.insertAdjacentHTML("beforeend",'<button id="adjust124" title="Customize home" aria-label="Customize home">'+icon("adjust")+'</button>');
   ways.insertAdjacentHTML("beforeend",'<button type="button" aria-controls="pulse124" aria-expanded="false" id="live124"><span id="presence124"></span>'+icon("chevron")+'</button>');
-  gate.insertAdjacentHTML("beforeend",'<section id="pulse124" hidden aria-label="Live community activity"><div><h2>Community</h2><p id="games124"></p><button id="liveGames124">Watch games</button><button id="pulsePeople124">Player alerts</button><button id="weekly124">Cup standings</button></div><small id="pulseStatus124"></small></section>');
+  gate.insertAdjacentHTML("beforeend",'<section id="pulse124" hidden aria-label="Live community activity"><div><h2>Community</h2><p id="games124"></p><button id="liveGames124">Watch games</button><button id="pulsePeople124">Player alerts</button></div><small id="pulseStatus124"></small></section>');
   function greeting(){
     const h=new Date().getHours();
     root.querySelector(".greeting94 .only94").textContent=h<12?"Good morning, ":h<18?"Good afternoon, ":"Good evening, ";

@@ -18,7 +18,7 @@ export function campaignClock(root, state) {
     root.dataset.urgent = "false";
     bar.hidden = true;
     readout.textContent = (record.ms / 1000).toFixed(3) + "s";
-    const result = record.bonus ? "+5 XP" : record.assisted ? "Assisted" : "Over time";
+    const result = record.bonus ? "On time" : record.assisted ? "Assisted" : "Over time";
     note.textContent = (replay ? "Practice only · " : "") + "Time locked · " + result;
   }
   function update() {
@@ -49,14 +49,14 @@ export function campaignClock(root, state) {
       wall = Date.now();
       bar.hidden = false;
       root.dataset.done = "false";
-      note.textContent = "First solve counts · +5 XP if clean";
+      note.textContent = "First solve counts · 30 seconds";
       update();
       job = setInterval(update, 100);
     },
     invalidate() {
       if (!claim) return;
       eligible = false;
-      note.textContent = "Assisted · No speed bonus";
+      note.textContent = "Assisted · Practice only";
     },
     finish(assisted) {
       if (!claim) return false;
@@ -68,10 +68,10 @@ export function campaignClock(root, state) {
       }
       const ms = elapsed();
       const helped = assisted || !eligible;
-      const bonus = !expired && ms < 30000 && !helped ? 5 : 0;
+      const bonus = !expired && ms < 30000 && !helped ? 1 : 0;
       const record = {ms, assisted:helped, bonus};
       state.questClaims[claim] = record;
-      if (bonus) state.bonus = (state.bonus || 0) + bonus;
+
       locked(record, false);
       return bonus > 0;
     },

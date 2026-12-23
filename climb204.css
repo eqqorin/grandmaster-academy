@@ -1,0 +1,41 @@
+#climb204{padding:clamp(14px,3vw,30px);margin-bottom:18px}
+#climb204>small,#climb204 summary small{font-weight:700;color:var(--ui-accent);letter-spacing:.06em}
+#climb204>button{margin:4px 0 18px}
+#climb204 details{border-top:1px solid var(--ui-line);padding:4px 0}
+#climb204 summary{display:grid;align-items:center;grid-template-columns:7rem 1fr auto;gap:10px;min-height:52px;cursor:pointer}
+#climb204 summary span{font-size:13px;color:var(--ui-muted);font-variant-numeric:tabular-nums}
+#climb204 summary::after{display:none}
+#climb204 details[open]{padding-bottom:16px}
+#climb204 details[open] summary strong{color:var(--ui-accent)}
+#climb204 details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:7px}
+#climb204 details button{text-align:left;min-height:46px;white-space:normal}
+#climb204 p{max-width:76ch;line-height:1.55;margin:6px 0 16px}
+#rewards115 .filters115{display:flex;flex-wrap:wrap;gap:6px}
+#rewards115 .filters115 button{flex:1 1 112px;min-height:44px}
+#rewards115 .guide117{margin:14px 0;line-height:1.5}
+#rewards115 .awardInfo115{overflow-wrap:anywhere}
+#unlock204{position:fixed;inset:0;margin:auto;isolation:isolate;border:1px solid #edc677;border-radius:22px;padding:32px 24px 24px;width:min(92vw,410px);box-sizing:border-box;max-height:92dvh;overflow:auto;background:radial-gradient(ellipse at 50% 21%,#554323 0%,#202126 39%,#101319 80%);color:#fff6da;text-align:center;box-shadow:0 20px 90px #000a,0 0 42px #dfa84430}
+#unlock204::backdrop{background:#080910bf;backdrop-filter:blur(5px)}
+#unlock204[open]{animation:arrive204 .46s cubic-bezier(.18,.82,.27,1.16)}
+#unlock204 .seal204{margin:4px auto 28px;width:96px;height:96px;display:grid;place-items:center;font:66px Georgia,serif;border-radius:50%;color:#382105;background:linear-gradient(135deg,#a96d18,#ffe8a6 47%,#ba7920);box-shadow:inset 0 0 0 4px #fce6ad,0 0 0 6px #1c1912,0 0 0 7px #c79341,0 0 45px #ffcb5177;animation:seal204 .85s ease-out}
+#unlock204 small{color:#ebc17c;letter-spacing:.18em;font:700 12px system-ui}
+#unlock204 h2{margin:9px auto;color:#fff3cf;font:600 clamp(25px,6vw,34px)/1.14 Georgia,serif;text-wrap:balance}
+#unlock204 p{color:#d0c9bb;line-height:1.4;margin:12px 0 22px}
+#unlock204 button{width:100%;min-height:45px;background:transparent;color:#f5dea9;border:0}
+#unlock204 button.primary{background:linear-gradient(110deg,#d5a24c,#fff0b9,#e2b460);color:#201705;border-radius:10px;font-weight:750}
+.rays204{position:absolute;top:84px;left:50%;pointer-events:none;z-index:-1}
+.rays204 i{position:absolute;width:3px;height:12px;border-radius:80%;background:#ffe199;opacity:0;animation:spark204 1.25s var(--delay) ease-out}
+@keyframes arrive204{from{opacity:0;transform:translateY(20px) scale(.9)}}
+@keyframes seal204{from{transform:rotateY(150deg) scale(.45)}}
+@keyframes spark204{0%{transform:rotate(var(--turn)) translateY(42px);opacity:0}35%{opacity:1}100%{transform:rotate(var(--turn)) translateY(150px);opacity:0}}
+@media(max-width:560px){#climb204 summary{grid-template-columns:1fr auto;gap:4px;padding:9px 0}#climb204 summary small{grid-column:1/-1}#climb204 details>div{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#unlock204[open],#unlock204 *{animation:none!important}}
+
+@media(max-height:490px) and (orientation:landscape){
+ #unlock204{padding:14px 18px 12px;width:min(94vw,530px)}
+ #unlock204 .seal204{width:48px;height:48px;font-size:34px;margin:6px auto 15px}
+ #unlock204 .rays204{top:44px}
+ #unlock204 h2{font-size:24px;margin:5px auto}
+ #unlock204 p{margin:5px 0 10px}
+ #unlock204 button{width:47%}
+}

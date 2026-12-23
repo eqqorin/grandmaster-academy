@@ -239,7 +239,7 @@ async function readGame(id, rated) {
   return entry;
 }
 function reviewMatch(game) {
-  window.academyReview(game.pgn, game.side, game.rated === false ? game.id : undefined);
+  window.academyReview(game.pgn, game.side, game.rated===false?game.id:undefined,game.id);
 }
 function preview(game) {
   board("reviewBoard78",game.fen,game.side==="b");

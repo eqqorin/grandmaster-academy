@@ -4,20 +4,18 @@ import { rpc } from "./gallery.js?v=123";
 import { signedIn } from "./account.js?v=123";
 import { initReferral115, mountReferral115 } from "./referral115.js?v=123";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=125";
-import { mountWeekly115 } from "./weekly115.js?v=185";
+
 import { mountRewards115 } from "./rewards115.js?v=128";
 import { mountBeta115 } from "./beta115.js?v=123";
 
 const el=id=>document.getElementById(id);
 const player=el("growth115"), admin=el("admin115"), socials=el("socials138");
 const dialogs=[player,admin,socials];
-const headings={rewards:"Player rewards",weekly:"Weekly Puzzle Cup",referrals:"Invite friends",
+const headings={rewards:"Academy titles",referrals:"Invite friends",
   beta:"Beta dashboard",analytics:"Player analytics"};
-const playerTabs={rewards:"Rewards",weekly:"Weekly Cup",referrals:"Invites"};
+const playerTabs={rewards:"Titles",referrals:"Invites"};
 const adminTabs={beta:"Beta testing",analytics:"Analytics"};
-const titles={starlit:"Star Collector",oracle:"Royal Oracle",premiere:"Premiere Player",headliner:"Headliner",arrival:"First Light",steadfast:"Steadfast",sentinel:"Dawn Sentinel",contender:"Contender",
-  finisher:"Finisher",shorts:"Under Pressure",veteran:"Academy Veteran",scout:"Talent Scout",
-  ambassador:"Ambassador",champion:"Weekly Champion"};
+const titles={"trial5":"Fork Scout","trial15":"Pin Collector","trial25":"Skewer Smith","trial50":"Tempo Thief","trial75":"Keeper of the Initiative","trial100":"The Hundredfold Crown","mate1":"First Coronation","mate5":"Escape Artist’s Bane","mate15":"Back Rank Warden","mate25":"Builder of Mating Nets","mate50":"The King’s Last Witness","mate100":"Crownfall Centurion","oops1":"The Accidental Gambit","oops5":"Piece Donation Society","oops15":"Knight Shift Mishap","oops25":"Minister of Loose Pieces","oops50":"Patron of Lost Causes","oops100":"Grandmaster of Second Chances"};
 const pacific=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",dateStyle:"short"});
 const session=()=>window.academyLocalProfile;
 let ready=false, version=0, checked="", current, flight, retryAt=0;
@@ -42,14 +40,14 @@ function titleIn(area,data){
 }
 function apply(data){
   current=data;
-  el("login115").textContent=data?.todayXP?"+"+data.todayXP+" XP":"";
+
   for(const face of document.querySelectorAll("#me78 .avatar78,#avatar79,#portrait82")){
     if(data?.frame)face.dataset.frame115=data.frame;
     else delete face.dataset.frame115;
   }
   for(const key of ["myTitle86","lobbyTitle86"])titleIn(el(key)?.parentElement,data);
   if(data)window.dispatchEvent(new CustomEvent("earned124",{detail:data}));
-  window.dispatchEvent(new CustomEvent("loginBonus115",{detail:data?.bonus||0}));
+
 }
 window.addEventListener("rewardsChanged115",({detail})=>{
   if(current&&signedIn()&&detail?.handle===current.handle){version++;flight=null;apply(detail);}
@@ -80,7 +78,7 @@ function checkin(force=false){
   retryAt=Date.now()+60000;
   flight=rpc("academy_rewards115",{op:"checkin",payload:{}}).then(data=>{
     if(request!==version||owner!==session()||!signedIn())return;
-    if(!Array.isArray(data?.items)||!data.handle||!Number.isSafeInteger(data.bonus))return;
+    if(!Array.isArray(data?.items)||!data.handle)return;
     checked=day;
     apply(data);
     return data;
@@ -95,7 +93,7 @@ async function rewards(root){
   root.textContent="Couldn’t load rewards. Your training is still available. ";
   add(root,"button","","Try again").onclick=()=>rewards(root);
 }
-const renderers={rewards,weekly:mountWeekly115,referrals:mountReferral115,beta:mountBeta115,analytics:mountAnalytics115};
+const renderers={rewards,referrals:mountReferral115,beta:mountBeta115,analytics:mountAnalytics115};
 function dialogHeading(dlg,closeLabel){
   const top=add(dlg,"div","heading115");
   const line=add(top,"div","titleLine115");
@@ -203,3 +201,68 @@ document.addEventListener("pointerdown",active,{passive:true});
 document.addEventListener("keydown",active);
 initReferral115();
 initAnalytics115();
+
+for(const event of ["matchFinished125","trialMilestone204"])window.addEventListener(event,()=>{checked="";retryAt=0;setTimeout(()=>checkin(true),400);});
+window.addEventListener("reviewMilestone204",async({detail})=>{
+  if(!ready||!signedIn()||window.inMatch)return;
+  try{
+    const result=await rpc("academy_rewards115",{op:"review204",payload:detail});
+    if(result?.recorded)await checkin(true);
+  }catch{}
+});
+
+// Only celebrate earned account titles. Wait for live games, timers and modal dialogs to clear.
+const queue204=[];
+let reveal204, timer204;
+const seen204=()=>"gma-title-reveals204:"+session();
+function seenIds204(){
+  try{return new Set(JSON.parse(localStorage.getItem(seen204())||"[]"));}catch{return new Set();}
+}
+function show204(){
+ clearTimeout(timer204);
+ if(!queue204.length||reveal204?.open)return;
+ if(!ready||document.hidden||window.inMatch||document.querySelector('dialog[open],#rush.running88,#lab:not(.hidden),#online:not(.hidden) #match:not([hidden]) #gameStatus:empty')){
+   timer204=setTimeout(show204,1500);return;
+ }
+ const item=queue204.shift(),owner=session();
+ const dlg=document.createElement("dialog");reveal204=dlg;dlg.id="unlock204";
+ dlg.setAttribute("aria-labelledby","newTitle204");
+ const rays=add(dlg,"div","rays204");rays.setAttribute("aria-hidden","true");
+ for(let i=0;i<24;i++){
+   const spark=add(rays,"i");spark.style.setProperty("--turn",15*i+"deg");spark.style.setProperty("--delay",i%5*65+"ms");
+ }
+ const seal=add(dlg,"div","seal204","♛");seal.setAttribute("aria-hidden","true");
+ add(dlg,"small","","NEW TITLE UNLOCKED");
+ add(dlg,"h2","",item.name).id="newTitle204";
+ add(dlg,"p","",item.group==="trial"?item.goal+" puzzles solved in one ranked Tactics Trial":
+    item.group==="mate"?item.goal+" online "+(item.goal===1?"checkmate":"checkmates"):
+    item.goal+" "+(item.goal===1?"blunder":"blunders")+" in reviewed online games");
+ const status=add(dlg,"div");status.setAttribute("role","status");
+ const wear=add(dlg,"button","primary","Equip title"),later=add(dlg,"button","","Maybe later");
+ later.onclick=()=>dlg.close();
+ wear.onclick=async()=>{
+   if(session()!==owner||window.inMatch)return;
+   wear.disabled=true;
+   try{
+     const result=await rpc("academy_rewards115",{op:"equip",payload:{kind:"title",id:item.id}});
+     if(owner!==session())return;
+     if(result?.title!==item.id)throw Error();
+     apply(result);dlg.close();
+   }catch{wear.disabled=false;status.textContent="Couldn’t equip this title. Try again from Titles.";}
+ };
+ dlg.onclose=()=>{dlg.remove();timer204=setTimeout(show204,300);};
+ document.body.append(dlg);dlg.showModal();
+ const seen=seenIds204();seen.add(item.id);
+ try{localStorage.setItem(seen204(),JSON.stringify([...seen]));}catch{}
+ window.buzz85?.();
+}
+const queued204=new Set();
+window.addEventListener("earned124",({detail})=>{
+ const seen=seenIds204();
+ for(const item of detail.items||[])if(item.kind==="title"&&item.unlocked&&titles[item.id]&&!seen.has(item.id)&&!queued204.has(item.id)){
+   queued204.add(item.id);queue204.push(item);
+ }
+ if(queue204.length){clearTimeout(timer204);timer204=setTimeout(show204,650);}
+});
+window.addEventListener("liveStart",()=>reveal204?.close());
+window.addEventListener("identityChanged",()=>{queue204.length=0;queued204.clear();reveal204?.close();});

@@ -110,7 +110,7 @@
     window.dispatchEvent(new CustomEvent("playtestReview104", {detail:{id}}));
   }
   // Analyze only after an explicit review request, never during live play.
-  window.academyReview = (pgn, side, id) => {
+  window.academyReview = (pgn, side, id, onlineId=id) => {
     if (window.inMatch) return;
     // History and post-game buttons never trigger a large network transfer.
     chooseEngine(false);
@@ -122,7 +122,8 @@
     if (reuse) {
       E("trainingSide").dispatchEvent(new Event("change"));
       reviewOpened(id);
-    } else startReview(id);
+      if(complete)report204(onlineId);
+    } else startReview(id,false,onlineId);
     E("gameReview").scrollIntoView({ block: "start" });
   };
   if (!temporary) E("reviewCurrent").onclick = () => {
@@ -686,7 +687,7 @@
     if (chosen === i) board(r);
   }
   E("reviewStart").onclick = () => startReview(undefined,requestedFull && variant.value==="full");
-  async function startReview(id,full=false) {
+  async function startReview(id,full=false,onlineId=id) {
     if (window.inMatch) return;
     reset();
     const token = run;
@@ -718,7 +719,7 @@
         rows=hit.rows;E("reviewWorkspace").hidden=false;setup(false);rows.forEach(addMove);
         refreshCounts();select(preferred(),false);
         reviewOpened(id);
-        finish(true);return;
+        finish(true,onlineId);return;
       }
       replay(moves);
       reviewOpened(id);
@@ -939,7 +940,7 @@
         display(i);past.push(played);
       }
       storeReview(cacheID);
-      finish(false);
+      finish(false,onlineId);
     } catch (e) {
       if (token!==run)return;
       stop();
@@ -948,7 +949,14 @@
       if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
     }
   }
-  function finish(cached) {
+  function report204(id){
+    if(temporary||!id||!rows.length||rows.some(r=>!r.label))return;
+    const detail={game:id,moves:rows.map(r=>r.played),w:0,b:0};
+    for(const row of rows)if(row.label==="Blunder")detail[row.side]++;
+    window.dispatchEvent(new CustomEvent("reviewMilestone204",{detail}));
+  }
+  function finish(cached,onlineId) {
+    report204(onlineId);
       complete = true;
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();
