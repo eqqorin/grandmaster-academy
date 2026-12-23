@@ -1,19 +1,19 @@
-/* Academy Studio — restrained, original visual language.  Layout behavior,
+/* Academy Match Desk — restrained, original blue and graphite visual language.  Layout behavior,
    game boards, coordinates, legal-move indicators and game state remain owned
    by their original components.  This final sheet deliberately sits after
    the generated legacy bundles so it can replace their ornamental styling. */
 body[data-ui],
 body.member94[data-ui] {
   --studio-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --ui-bg: #171c20;
-  --ui-panel: #20282c;
-  --ui-line: #3c494e;
-  --ui-text: #f2f0e9;
-  --ui-muted: #b4c1c3;
-  --ui-accent: #83c6b8;
-  --ui-action: #76b8a9;
-  --ui-ink: #102723;
-  --control78: #293338;
+  --ui-bg: #101720;
+  --ui-panel: #17212d;
+  --ui-line: #364556;
+  --ui-text: #eef2f6;
+  --ui-muted: #aebdcb;
+  --ui-accent: #95c6f3;
+  --ui-action: #366da5;
+  --ui-ink: #ffffff;
+  --control78: #243241;
   --title92: var(--studio-font);
   --title94: var(--studio-font);
   --sans94: var(--studio-font);
@@ -30,15 +30,15 @@ body.member94[data-ui] {
 }
 body[data-ui="light"],
 body.member94[data-ui="light"] {
-  --ui-bg: #f3f4f0;
+  --ui-bg: #eef2f6;
   --ui-panel: #fff;
-  --ui-line: #c9d0ce;
-  --ui-text: #243233;
-  --ui-muted: #526364;
-  --ui-accent: #246b62;
-  --ui-action: #2b756b;
+  --ui-line: #c2cfdc;
+  --ui-text: #1c2834;
+  --ui-muted: #506275;
+  --ui-accent: #245d92;
+  --ui-action: #275d92;
   --ui-ink: #fff;
-  --control78: #e8eeeb;
+  --control78: #e2e9f0;
 }
 body[data-ui]:not(.locked81,[data-focus84]),
 body.member94[data-ui]:not(.locked81,[data-focus84]):has(main>section:not(.hidden)),
@@ -260,68 +260,108 @@ body.member94[data-ui] #dashboard62 #recommend78 #recName78 {font-family:var(--s
   body[data-ui] nav.royal-bottom .royal-bottom-icon {color:inherit;text-shadow:none}
   body[data-ui] #dashboard62 .playStage184 .quickEntry79 {gap:0}
 }
-@media(min-width:1280px) {
+/* Match Desk: a horizontal command bar leaves the board its full space. */
+@media(min-width:721px) {
   body.member94[data-ui]:not(.locked81,[data-focus84]) {
-    --studio-rail:202px;
-    padding-inline-start:var(--studio-rail)!important;
+    padding-inline-start:0!important;
   }
   body.member94[data-ui]:not(.locked81,[data-focus84]) .academy-install-bar {
-    position:fixed;inset-block:0;inset-inline-start:0;inset-inline-end:auto;
-    width:var(--studio-rail);height:100vh;height:100dvh;
-    padding:18px 10px!important;
-    display:flex!important;flex-direction:column;align-items:stretch!important;
-    justify-content:flex-start!important;gap:12px!important;
-    border:0!important;border-inline-end:1px solid var(--ui-line)!important;
-    overflow-y:auto;overscroll-behavior:contain;
+    position:sticky;top:0;inset-inline:0;z-index:30;
+    width:100%;height:64px;display:flex!important;flex-direction:row;
+    align-items:center!important;justify-content:space-between!important;
+    gap:clamp(6px,1vw,16px)!important;padding:0 clamp(12px,1.8vw,28px)!important;
+    border:0!important;border-bottom:1px solid var(--ui-line)!important;
   }
-  body.member94[data-ui] .academy-install-bar .homeLink77 strong {
-    display:flex!important;width:auto!important;gap:8px!important;
-    font-size:15px!important;line-height:1.18;white-space:normal;
-  }
-  body.member94[data-ui] .academy-install-bar .homeLink77 .gmMark {width:42px;height:42px}
   body.member94[data-ui] .academy-install-bar :is(.rail77,.utilities78,.railActions77) {
-    display:flex!important;flex-direction:column;align-items:stretch;
-    gap:3px;margin:0;min-width:0;
+    flex-direction:row;align-items:center;min-width:0;gap:4px;margin:0;
   }
-  body.member94[data-ui] .academy-install-bar .rail77 {margin-top:6px}
-  body.member94[data-ui] .academy-install-bar .utilities78 {margin-top:auto}
+  body.member94[data-ui] .academy-install-bar .rail77 {margin-inline:auto;flex:0 1 auto}
+  body.member94[data-ui] .academy-install-bar .utilities78 .railItem77 {display:none!important}
   body.member94[data-ui] .academy-install-bar .railItem77 {
-    width:100%;display:flex!important;justify-content:flex-start!important;
-    align-items:center;min-height:44px;gap:10px;padding:8px 12px!important;
-    font-size:14px;line-height:1.25;max-width:none!important;
-    border-radius:7px;white-space:normal;text-align:start;
+    min-height:44px;border-radius:7px;white-space:nowrap;
+    font-size:14px;padding-inline:10px!important;
   }
-  body.member94[data-ui] .academy-install-bar .rail77 button[data-route] svg,
-  body.member94[data-ui] .academy-install-bar .railItem77 svg {
-    display:block!important;width:20px;height:20px;order:0;
-  }
-  body.member94[data-ui] .academy-install-bar .railItem77 span {
-    display:block!important;min-width:0;overflow-wrap:anywhere;
+  body.member94[data-ui] .academy-install-bar .rail77 button[data-route] svg {
+    display:block!important;width:18px;height:18px;color:inherit;
   }
   body.member94[data-ui] .academy-install-bar .railItem77[aria-current] {
-    border-inline-start:3px solid var(--ui-accent)!important;
-    padding-inline-start:9px!important;
+    background:var(--ui-action)!important;color:var(--ui-ink)!important;
   }
-  body.member94[data-ui] .academy-install-bar #activityBell {
-    align-self:flex-start;margin-inline-start:8px;
+  body.member94[data-ui] .academy-install-bar .homeLink77 .gmMark {width:42px;height:42px;box-shadow:none}
+  body.member94[data-ui] .academy-install-bar .railActions77 .join77 {max-width:120px}
+  body.member94[data-ui] .academy-install-bar #activityBell {margin:0}
+  body.member94[data-ui]:not(.locked81,[data-focus84]) main {min-width:0;width:100%}
+}
+@media(min-width:1200px) {
+  body.member94[data-ui] .academy-install-bar .homeLink77 strong {
+    width:auto!important;font-size:17px!important;white-space:nowrap;gap:9px!important;
   }
-  body.member94[data-ui]:not(.locked81,[data-focus84]) main {
-    width:100%;min-width:0;
+  body.member94[data-ui] .academy-install-bar .rail77 button[data-route] span {display:block!important}
+}
+@media(min-width:721px) and (max-width:1199px) {
+  body.member94[data-ui] .academy-install-bar .homeLink77 strong {font-size:0!important;width:44px!important;gap:0}
+  body.member94[data-ui] .academy-install-bar .rail77 button[data-route] span {display:none!important}
+  body.member94[data-ui] .academy-install-bar .rail77 button[data-route] {
+    width:42px;min-width:42px;justify-content:center;padding:0!important;
   }
+  body.member94[data-ui] .academy-install-bar .railActions77 .join77 {max-width:100px;font-size:13px}
+}
+/* A consistent match room with the live board, player strips and distinct
+   move history. Do not restyle low-time warnings or override resized boards. */
+body[data-ui]:not([data-focus84]) #online #match :is(#boardPanel,.matchDesk191) {
+  min-width:0;background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;
+  border-radius:10px!important;box-shadow:none!important;
+}
+body[data-ui] #online #match .playerStrip {
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:7px 9px;background:var(--ui-bg)!important;border:1px solid var(--ui-line);border-radius:7px;
+  min-height:46px;
+}
+body[data-ui] #online #boardPanel :is(#opName,#myName) {min-width:0;color:var(--ui-text)!important}
+body[data-ui] #online #match output:not(.running,.warning85,.low) {background:var(--control78)!important;color:var(--ui-text)!important}
+body[data-ui] #online #match output.running:not(.warning85,.low) {
+  background:var(--ui-accent)!important;color:#101720!important;font-variant-numeric:tabular-nums;
+}
+body[data-ui] #online #match output {flex:none}
+body[data-ui] #online #match .matchDesk191 {padding:clamp(12px,1.6vw,22px)}
+body[data-ui] #online #match .matchDesk191 h3.matchTitle191 {
+  font:700 clamp(21px,2vw,28px)/1.2 var(--studio-font)!important;color:var(--ui-text)!important;
+  margin:0 0 6px!important;letter-spacing:-.02em;
+}
+body[data-ui] #match .matchHistory191 {
+  margin:12px 0;padding:12px;background:var(--ui-bg);
+  border:1px solid var(--ui-line);border-radius:8px;min-width:0;
+}
+body[data-ui] #match .matchHistory191 h4 {margin:0;color:var(--ui-text);font-size:14px;font-weight:650}
+body[data-ui] #match #liveMoves {margin:8px 0 0;color:var(--ui-muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body[data-ui] #match #gameActions button {min-height:44px}
+body[data-ui] #match #clockInfo {display:block;color:var(--ui-muted);line-height:1.5;margin-top:12px}
+@media(min-width:981px) {
+  html:not([data-sized123]) body[data-ui]:not([data-focus84]) #online #match {
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:16px;
+  }
+  html:not([data-sized123]) body[data-ui]:not([data-focus84]) #online #liveBoard {max-width:620px}
+  body[data-ui] #match .matchHistory191 {min-height:150px}
+}
+@media(max-width:720px) {
+  body[data-ui] #online #match .matchDesk191 {padding:12px}
+  body[data-ui] #match .matchHistory191 {margin:10px 0;padding:10px}
+  body[data-ui] #match .matchHistory191 #liveMoves {max-height:132px}
+  body[data-ui] #match .playerStrip {min-height:44px}
 }
 @media(prefers-reduced-motion:reduce) {
   body[data-ui] :is(.academy-install-bar,.royal-bottom,.playStage184) button {transition:none!important}
 }
 /* Public landing keeps all of its localized content and demonstrations. */
 body.locked81.visit86 {
-  --paper:#171c20;--panel:#20282c;--cream:#f2f0e9;--muted:#b4c1c3;
-  --rule:#3c494e;--tint:#293338;--gold:#83c6b8;--ink:#102723;
+  --paper:#101720;--panel:#17212d;--cream:#eef2f6;--muted:#aebdcb;
+  --rule:#364556;--tint:#243241;--gold:#95c6f3;--ink:#ffffff;
   --title92:system-ui,sans-serif;--edge92:none;--lift92:none;--glaze92:none;
   background:var(--paper)!important;
 }
 body.locked81.visit86[data-public-theme="light"] {
-  --paper:#f3f4f0;--panel:#fff;--cream:#243233;--muted:#526364;
-  --rule:#c9d0ce;--tint:#e8eeeb;--gold:#246b62;--ink:#fff;
+  --paper:#eef2f6;--panel:#fff;--cream:#1c2834;--muted:#506275;
+  --rule:#c2cfdc;--tint:#e2e9f0;--gold:#245d92;--ink:#fff;
   background:var(--paper)!important;
 }
 body.locked81.visit86 #landing86 :is(.hero86,.pitch86)::before {background:none!important}
@@ -334,7 +374,7 @@ body.locked81.visit86 #landing86 button.gold86 {
 }
 body.locked81.visit86 #landing86 :is(#filmBoard90,.diagram86) {box-shadow:none!important}
 body.locked81 #access90 #credentials :is(#registerPlayer,#passwordLogin) {
-  background:#76b8a9!important;color:#102723!important;box-shadow:none!important;
+  background:#366da5!important;color:#ffffff!important;box-shadow:none!important;
 }
 
 /* Visual QA: replace remaining legacy bot artwork surface and keep labels outside pieces. */

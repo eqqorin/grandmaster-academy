@@ -44,8 +44,8 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   await send('install');await send('activate');
   assert.deepEqual(removed,oldNames.map(n=>prefix+n));
   assert.ok(installed.includes('workspace140.css?v=154'));
-  assert.ok(installed.includes('studio184.css?v=185')&&read('index.html').includes('studio184.css?v=185'));
-  assert.ok(files.includes('navigation.js?v=184')&&read('index.html').includes('navigation.js?v=184'));
+  assert.ok(installed.includes('studio184.css?v=191')&&read('index.html').includes('studio184.css?v=191'));
+  assert.ok(files.includes('navigation.js?v=191')&&read('index.html').includes('navigation.js?v=191'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
