@@ -1,3 +1,4 @@
+import {dialog, show as showDialog} from "./dialogs216.js";
 import { renderShowcase123 } from "./showcase123.js?v=124";
 import { styleTitle123 } from "./titles123.js?v=123";
 import { rpc } from "./gallery.js?v=123";
@@ -6,10 +7,14 @@ import { initReferral115, mountReferral115 } from "./referral115.js?v=123";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=125";
 
 import { mountRewards115 } from "./rewards115.js?v=128";
-import { mountBeta115 } from "./beta115.js?v=123";
+async function mountBeta115(root) {
+  const beta = await import("./beta115.js?v=123");
+  if (root.isConnected && signedIn() && !el("adminPanel").hidden && admin.open)
+    return beta.mountBeta115(root);
+}
 
 const el=id=>document.getElementById(id);
-const player=el("growth115"), admin=el("admin115"), socials=el("socials138");
+const player=dialog("growth115", "growthHeading115"), admin=dialog("admin115", "adminHeading115"), socials=dialog("socials138", "socialsTitle138");
 const dialogs=[player,admin,socials];
 const headings={rewards:"Academy titles",referrals:"Invite friends",
   beta:"Beta dashboard",analytics:"Player analytics"};
@@ -110,7 +115,7 @@ el("openSocials138").onclick=()=>{
   socials.replaceChildren();
   dialogHeading(socials,"Close socials").querySelector("h2").textContent="Socials";
   socials.append(document.querySelector("footer .social136").cloneNode(true));
-  socials.showModal();
+  showDialog(socials);
   socials.scrollTop=0;
 };
 function open(tab,studio=false){
@@ -133,7 +138,7 @@ function open(tab,studio=false){
   for(const b of top.querySelectorAll("[data-tab]"))b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
   dlg.querySelector(".content115")?.remove();
   const root=add(dlg,"div","content115");
-  if(!dlg.open)dlg.showModal();
+  if(!dlg.open)showDialog(dlg);
   dlg.scrollTop=0;
   Promise.resolve().then(()=>renderers[tab](root)).then(()=>{
     const editor=studio&&root.querySelector("#titleStudio123");
@@ -251,7 +256,7 @@ function show204(){
    }catch{wear.disabled=false;status.textContent="Couldn’t equip this title. Try again from Titles.";}
  };
  dlg.onclose=()=>{dlg.remove();timer204=setTimeout(show204,300);};
- document.body.append(dlg);dlg.showModal();
+ document.body.append(dlg);showDialog(dlg);
  const seen=seenIds204();seen.add(item.id);
  try{localStorage.setItem(seen204(),JSON.stringify([...seen]));}catch{}
  window.buzz85?.();

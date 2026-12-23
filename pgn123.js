@@ -177,6 +177,9 @@ export function installPgn123({checkPosition,hasLine,loadLine,isActive}){
   picker({root:el("workbench66"),id:"analysisFile123",limit:240,checkPosition,
     busy:()=>!isActive(),hasWork:hasLine,apply:loadLine,
     success:"Use Start to replay from the beginning."});
+}
+
+export function installReviewPgn(checkPosition){
   const input=el("reviewPGN");
   picker({root:el("reviewSetup").querySelector('label[for="reviewPGN"]'),id:"reviewFile123",
     limit:600,checkPosition,busy:()=>input.disabled||el("gameReview").classList.contains("hidden"),

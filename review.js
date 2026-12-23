@@ -1,5 +1,6 @@
-(() => {
-  const E = (id) => document.getElementById(id);
+function mountReview216(register) {
+  const layout = document.querySelector("#reviewWorkspace .layout70");
+  const E = (id) => document.getElementById(id) || layout?.querySelector("#"+id);
   // The isolated reviewer page owns no member preferences, history or account.
   const temporary = E("gameReview").hasAttribute("data-temporary-review");
   const status = (s) => (E("reviewStatus").textContent = s);
@@ -110,7 +111,7 @@
     window.dispatchEvent(new CustomEvent("playtestReview104", {detail:{id}}));
   }
   // Analyze only after an explicit review request, never during live play.
-  window.academyReview = (pgn, side, id, onlineId=id) => {
+  const openGame = (pgn, side, id, onlineId=id) => {
     if (window.inMatch) return;
     // History and post-game buttons never trigger a large network transfer.
     chooseEngine(false);
@@ -118,7 +119,7 @@
       (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
-    page("gameReview");
+    if (temporary) page("gameReview");
     if (reuse) {
       E("trainingSide").dispatchEvent(new Event("change"));
       reviewOpened(id);
@@ -126,12 +127,8 @@
     } else startReview(id,false,onlineId);
     E("gameReview").scrollIntoView({ block: "start" });
   };
-  if (!temporary) E("reviewCurrent").onclick = () => {
-    E("pgnout").click();
-    input.value = E("pgnbox").value;
-    E("trainingSide").value = E("aside").value;
-    page("gameReview");
-  };
+  register(openGame);
+  if (!temporary) window.addEventListener("leaveReview216", interrupt);
   window.addEventListener("visit", ({ detail }) => {
     if (detail === "gameReview" && analyzed !== input.value) reset();
   });
@@ -752,9 +749,10 @@
         });
       }
       async function startEngine(){
+        const {createAnalysisWorker} = await import("./engine216.js");
         if(token!==run)throw Error("Review stopped.");
         size=1;
-        w = worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
+        w = worker = createAnalysisWorker(full);
         let name="";
         await wait("uci", (s) => {
           if(s.startsWith("id name "))name=s.slice(8);
@@ -1044,4 +1042,11 @@
       b.onclick=()=>{if(filter!=="All")filters[0].click();select(i,true,true);};
     }
   }
-})();
+}
+
+// The standalone temporary reviewer still loads this as a classic script.
+if (document.getElementById("gameReview")?.hasAttribute("data-temporary-review")) {
+  mountReview216(callback => { window.academyReview = callback; });
+} else {
+  window.addEventListener("mountReview216", event => mountReview216(event.detail), {once:true});
+}

@@ -569,10 +569,12 @@ function reviewPosition(action){
     if(p?.current&&p.fen)action(p);else throw Error();
   }catch{el('reviewStatus').textContent='Review a completed game and select a position first.'}
 }
+window.addEventListener("reviewLayoutReady", () => {
 el('explain140').onclick=()=>reviewPosition(ask);
 el('pin140').onclick=()=>reviewPosition(p=>create({title:'Position · '+p.title,folder:'Saved positions',chapters:[chapter(p.title,p.current)]}));
 el('reviewAnalysis144').onclick=()=>reviewPosition(p=>analyzePosition({...p,fen:p.current}));
 el('reviewExplorer144').onclick=()=>reviewPosition(p=>explorePosition({...p,fen:p.current}));
+}, {once:true});
 function courses(){
   learn.path();
   mountCurriculum(el('curriculum142'),{view,create,train});

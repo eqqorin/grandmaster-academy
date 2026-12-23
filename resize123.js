@@ -111,6 +111,11 @@
     layouts.delete(item.box);
     if(drag?.item===item)cancel();
     if(item.box.isConnected&&!item.box.contains(item.board))item.bar.remove();
+    // A parked view may return. Remove its stale grip so mount observes it again.
+    if(!item.box.isConnected&&item.box.contains(item.board)&&item.box.parentNode){
+      const surface=item.board.closest(".position70,.surface119")||item.board;
+      item.box.replaceWith(surface);
+    }
   }
   function mount(board){
     if(!board.isConnected||board.closest("button,a")||board.hidden)return;

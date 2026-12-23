@@ -117,6 +117,7 @@ el("branch140").onclick = () => {
   notes.push(saved.notes[book.key+":"+moves.length]||"");
   window.dispatchEvent(new CustomEvent("copyStudy140",{detail:{...book,moves,initial,notes}}));
 };
+window.addEventListener("reviewLayoutReady", () => {
 el("fromReview71").onclick = () => {
   if (window.reviewToStudio140) return window.reviewToStudio140();
   if (window.inMatch) return;
@@ -134,6 +135,7 @@ el("fromReview71").onclick = () => {
   page("study");
   prepareStudy(g.pgn(), title);
 };
+}, {once:true});
 el("newStudy71").onclick = () => prepareStudy();
 el("authors71").onclick = () => page("creator");
 function resetList() {

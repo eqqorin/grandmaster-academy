@@ -1,10 +1,12 @@
 import { mountTraining117 } from "./training117.js?v=170";
+import {dialog, show as showDialog} from "./dialogs216.js";
+
 import { signedIn } from "./account.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { challenge112 } from "./challenge112.js?v=123";
 
 const byId=id=>document.getElementById(id);
-const dlg=byId("club117"), notice=byId("notices117"), admin=byId("adminPanel");
+const dlg=dialog("club117", "clubTitle117"), notice=byId("notices117"), admin=byId("adminPanel");
 const request=(op,payload={})=>rpc("academy_club117",{op,payload});
 const title={session:"Founder’s Challenge",training:"Training"};
 const tabs={session:"Sessions",training:"Training"};
@@ -117,7 +119,7 @@ async function open(tab){
   for(const btn of picker.children)btn.setAttribute("aria-pressed",String(btn.dataset.target===tab));
   dlg.querySelector(".content115")?.remove();
   const root=add(dlg,"div","Loading…","content115");
-  if(!dlg.open)dlg.showModal();
+  if(!dlg.open)showDialog(dlg);
   dlg.scrollTop=0;
   try{
     if(tab==="training"){

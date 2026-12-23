@@ -189,9 +189,48 @@ el("watchPrev").onclick=()=>{pageIndex=Math.max(0,pageIndex-1);openBoard(null);}
 el("watchNext").onclick=()=>{pageIndex++;openBoard(null);};
 el("watchFlip").onclick=()=>{if(current){flip=!flip;draw(current);tick();}};
 
-let adminTicket=0;
+let adminTicket=0, summary;
+const dashboard=el("adminPanel");
+let installed=false, pendingTab, renderTicket=0;
+async function showDashboard(){
+  const ticket=adminTicket, render=++renderTicket;
+  if(!summary || !dashboard.open || !signedIn() || window.inMatch)return;
+  const status=el("adminStatus");
+  status.textContent="Loading dashboard…";
+  try{
+    const [admin]=await Promise.all([import("./admin116.js?v=216"),
+      import("./discord-admin.js?v=123"),import("./fair-admin216.js")]);
+    if(render!==renderTicket || ticket!==adminTicket || !dashboard.open || dashboard.hidden || !signedIn() || window.inMatch)return;
+    installed=true;
+    admin.renderSummary(summary,{node,flag,country});
+    pendingTab?.click();
+    pendingTab=null;
+  }catch(error){
+    if(render!==renderTicket || ticket!==adminTicket || !dashboard.open)return;
+    status.textContent="Could not load dashboard. Use Refresh to retry.";
+    console.error(error);
+  }
+}
+dashboard.addEventListener("toggle",()=>{
+  if(dashboard.open)void showDashboard();
+  else {
+    renderTicket++;
+    pendingTab=null;
+    el("adminStats").replaceChildren();
+    el("breakdown116").replaceChildren();
+  }
+});
+// Push alerts and the inbox shortcut select a tab immediately after opening.
+dashboard.addEventListener("click",event=>{
+  if(installed || !dashboard.open || dashboard.hidden)return;
+  const tab=event.target.closest("[data-tab116],#goBeta116,#openFair126");
+  if(tab){event.stopImmediatePropagation();pendingTab=tab;void showDashboard();}
+},true);
+
 function clearAdmin(){
   adminTicket++;
+  summary=null; pendingTab=null;
+  dashboard.open=false;
   el("adminPanel").hidden=true;
   el("adminStats").replaceChildren();
   el("breakdown116")?.replaceChildren();
@@ -207,31 +246,11 @@ async function admin(){
     const d=await rpc("academy_admin_summary",{},token);
     if(ticket!==adminTicket)return;
     if(!d)return clearAdmin();
-    const root=el("adminStats"), extra=el("breakdown116")||root;
-    root.replaceChildren();
-    extra.replaceChildren();
-    function group(label,values,target=extra){
-      const block=node("section","","statBlock116");
-      const grid=node("div","","adminGrid");
-      for(const [name,value,code] of values){
-        const metric=node("div","","adminMetric");
-        const caption=node("span",name);
-        if(code)caption.prepend(flag(code));
-        metric.append(caption,node("strong",value.toLocaleString()));
-        grid.append(metric);
-      }
-      block.append(node("h3",label),grid);
-      target.append(block);
-      return block;
-    }
-    group("Right now",[["Online",d.online],["Signed in",d.members],["Live games",d.playing],["In queue",d.waiting]],root);
-    group("Last 24 hours",[["New verified accounts",d.newAccounts],["Accounts synced",d.synced],["Games completed",d.results.today]]);
-    group("Community",[["Verified accounts",d.accounts],["Player profiles",d.profiles],["Cloud saves",d.saved]]);
-    group("Completed games",[["All games",d.results.total],["Rated",d.results.rated],["Draws",d.results.draws],["Checkmates",d.results.mates],["Timeouts",d.results.timeouts]]);
-    const regions=Object.entries(d.regions||{}).sort((a,b)=>b[1]-a[1]).map(([code,n])=>[country(code),n,code]);
-    const section=group("Player regions",regions);
-    section.append(node("small",regions.length?"Self-reported by players":"No regions shared yet."));
-    el("adminStatus").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+    const panel=el("adminPanel");
+    // Existing role-gated RPC doubles as the visibility check. Never render
+    // metrics or load dashboard modules before the user opens the panel.
+    summary=d;
+    if(panel.open) void showDashboard();
     el("adminPanel").hidden=false;
   }catch{ if(ticket===adminTicket)clearAdmin(); }
 }

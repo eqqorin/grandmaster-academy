@@ -908,40 +908,7 @@
       <small id="storage67" role="status"></small>
     </section>
     <section class="hidden feature66" id="importGame"><h2>Import PGN</h2></section>
-    <section class="hidden feature66" id="analysisBoard"><h2>Analysis board</h2><div id="workbench66" class="layout">
- <div class="panel">
-  <div id="turn66" class="bar66"></div>
-  <div class="board" id="board66" role="group" aria-label="Interactive chess position"></div>
-  <div id="tools185" hidden>
-    <div class="controls"><select id="ink185" aria-label="Board tool">
-      <option value="move">Move pieces</option><option value="G">Draw · Green</option>
-      <option value="R">Draw · Red</option><option value="B">Draw · Blue</option>
-    </select><button type="button" id="clear185">Clear marks</button></div>
-    <small>Choose Draw or right-click. Tap a square or drag an arrow. Repeat to erase. Shift for red, Alt for blue.</small>
-  </div>
-  <div id="promo66" class="controls"></div>
-  <div class="controls" id="steps66">
-   <button id="reset66">Start</button><button id="prev66">Back</button><button id="next66">Next</button><button id="flip66">Flip</button>
-  </div>
-  <div id="message66" role="status"></div>
-  <div id="moves66" class="moves66"></div>
- </div>
- <div class="panel stack66">
-  <div id="edit66" hidden>
-   <h3>Set up a position</h3><p>Choose a piece, then tap squares to place it. Tap the same piece again to remove it.</p>
-   <div id="box66"></div>
-   <div class="controls"><button id="erase66">Erase</button><button id="clear66">Clear board</button><button id="initial66">Starting position</button></div>
-   <label>Side to move<select id="color66"><option value="w">White</option><option value="b">Black</option></select></label>
-   <details><summary>Castling rights</summary><div id="castle66" class="controls"></div></details>
-   <button type="button" data-custom119="editor" class="link115">Play this position with a friend</button>
-  </div>
-  <div id="insight66" class="stack66"></div>
-  <div id="fenGroup66"><label>Position (FEN)<textarea id="fen66" rows="2" maxlength="110" spellcheck="false"></textarea></label>
-   <div class="controls"><button id="load66">Load FEN</button><button id="copy66">Copy</button></div>
-  </div>
-  <div id="bridge66" class="controls"></div>
- </div>
-</div>
+    <section class="hidden feature66" id="analysisBoard"><h2>Analysis board</h2>
 </section>
     <section class="hidden feature66" id="explorer"><h2>Opening explorer</h2></section>
     <section class="hidden feature66" id="editor"><h2>Board editor</h2></section>
@@ -1865,55 +1832,6 @@
       </div>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
       <div id="reviewWorkspace" hidden>
-        <div class="layout70">
-          <div id="stage70">
-            <div class="player70" id="top70"></div>
-            <div class="position70">
-              <div class="frame70">
-                <div id="reviewBoard" class="board" role="group" aria-label="Reviewed position"></div>
-                <svg id="arrow70" viewBox="0 0 800 800" aria-hidden="true"><path/></svg>
-              </div>
-              <div id="meter70" role="button" tabindex="0" title="Compare evaluation before and after the move"><div></div><span></span></div>
-            </div>
-            <div class="player70" id="bottom70"></div>
-            <div class="steps70">
-              <button id="first71" aria-label="Starting position" title="Starting position"><svg viewBox="0 0 24 24"><path d="M4 5v14M12 6l-6 6 6 6M20 6l-6 6 6 6"/></svg></button>
-              <button id="reviewPrev" aria-label="Previous move" title="Previous move"><svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8"/></svg></button>
-              <button id="reviewNext" aria-label="Next move" title="Next move"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button>
-              <button id="last71" aria-label="Last move" title="Last move"><svg viewBox="0 0 24 24"><path d="M20 5v14M4 6l6 6-6 6M12 6l6 6-6 6"/></svg></button>
-            </div>
-            <div class="dock71">
-              <button id="eval71" aria-label="Evaluation bar" aria-pressed="true"><span aria-hidden="true" class="switch71"></span><span id="score70"></span></button>
-              <button id="fromReview71" title="Create a study from this game"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>Study</button>
-              <button id="flip70" aria-label="Flip board"><svg viewBox="0 0 24 24"><path d="M2 8h19l-5-5m6 13H3l5 5"/></svg>Flip</button>
-              <button id="filters71" aria-label="Move filters" title="Move filters" aria-controls="reviewSummary" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></svg></button>
-            </div>
-          </div>
-          <div class="sheet70">
-            <div id="analysis70" aria-live="polite">
-              <div class="reading70"><strong id="reviewPosition"></strong></div>
-              <p id="reason70"></p>
-              <div id="compare70" role="group" aria-label="Compare moves">
-                <button id="before70">Before</button>
-                <button id="played70"></button>
-                <button id="reviewAlternative"></button>
-              </div>
-            </div>
-            <div id="review140" class="row140"><button id="explain140">Ask coach</button><button id="reviewAnalysis144">Analyze position</button><button id="reviewExplorer144">Position explorer</button><button id="pin140">Save position</button></div>
-            <div id="consequence85" hidden></div>
-            <section id="turn85" hidden></section>
-            <div id="reviewSummary" role="group" aria-label="Filter moves">
-              <button data-filter="All">All <strong>0</strong></button>
-              <button data-filter="Blunder">Blunders <strong>0</strong></button>
-              <button data-filter="Mistake">Mistakes <strong>0</strong></button>
-              <button data-filter="Inaccuracy">Inaccuracies <strong>0</strong></button>
-            </div>
-            <div class="columns70" aria-hidden="true"><span>#</span><span>White</span><span>Black</span></div>
-            <div id="reviewRows" role="group" aria-label="Reviewed moves"></div>
-            <details id="alts84" class="fold78" hidden><summary>Candidate lines</summary><div></div></details>
-            <details id="line70"><summary>Engine line</summary><p id="variation70"></p><p id="note70"></p></details>
-          </div>
-        </div>
         <section id="trainSummary" aria-label="Review highlights" hidden>
           <article id="book141" class="panel141" aria-live="polite"></article>
           <article class="panel" id="results94">
@@ -2382,12 +2300,6 @@
     <div id="customBoard119" class="board" hidden></div>
     <div id="customSetupBoard119" class="board" hidden></div>
   </dialog>
-  <dialog id="push118" class="shell115" aria-labelledby="pushTitle118"></dialog>
-  <dialog id="club117" class="shell115" aria-labelledby="clubTitle117"></dialog>
-  <dialog id="socials138" class="shell115" aria-labelledby="socialsTitle138"></dialog>
-  <dialog id="growth115" class="shell115" aria-labelledby="growthHeading115"></dialog>
-  <dialog id="fair126" class="shell115" aria-labelledby="fairTitle126"></dialog>
-  <dialog id="admin115" class="shell115" aria-labelledby="adminHeading115"></dialog>
   <dialog id="duel113" aria-labelledby="duelTitle113"><div id="duelBoard113" class="board"></div></dialog>
   <dialog id="pos113" aria-labelledby="posTitle113"><div id="posBoard113" class="board"></div></dialog>
   <dialog id="share112" aria-labelledby="shareTitle112"><div class="board" id="shareBoard112"></div></dialog>
@@ -2481,16 +2393,14 @@
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=185"></script>
   <script defer src="coach.js?v=97"></script>
-  <script defer src="review.js?v=195"></script>
   <script defer src="navigation.js?v=206"></script>
   <script type="module" src="academy.js?v=170"></script>
   <script type="module" src="online.js?v=125"></script>
   <script type="module" src="gallery.js?v=123"></script>
   <script type="module" src="adult131.js?v=131"></script>
   <script type="module" src="players.js?v=170"></script>
-<script type="module" src="discord-admin.js?v=123"></script>
-<script type="module" src="study.js?v=140"></script>
-<script type="module" src="boards.js?v=185"></script>
+<script type="module" src="study.js?v=216"></script>
+<script type="module" src="features216.js"></script>
 <script type="module" src="community.js?v=125"></script>
 <script type="module" src="daily.js?v=185"></script>
 <script type="module" src="hub.js?v=125"></script>
@@ -2505,18 +2415,17 @@
   <script type="module" src="progress200.js"></script>
   <script type="module" src="ghost99.js?v=99"></script>
   <script type="module" src="race99.js?v=129"></script>
-  <script type="module" src="growth115.js?v=185"></script>
-  <script type="module" src="admin116.js?v=130"></script>
-  <script type="module" src="fair126.js?v=186"></script>
-  <script type="module" src="club117.js?v=170"></script>
-  <script type="module" src="push118.js?v=128"></script>
+  <script type="module" src="growth115.js?v=216"></script>
+  <script type="module" src="fair126.js?v=216"></script>
+  <script type="module" src="club117.js?v=216"></script>
+  <script type="module" src="push118.js?v=216"></script>
   <script type="module" src="custom119.js?v=123"></script>
   <script type="module" src="routes118.js?v=128"></script>
   <script type="module" src="competition123.js?v=125"></script>
   <script type="module" src="journey123.js?v=170"></script>
   <script type="module" src="highlights123.js?v=123"></script>
-  <script defer src="resize123.js?v=158"></script>
-  <script type="module" src="workspace140.js?v=195"></script>
+  <script defer src="resize123.js?v=216"></script>
+  <script type="module" src="workspace140.js?v=216"></script>
   <script type="module" src="board-access144.js?v=180"></script>
   <script type="module" src="access202.js"></script>
   <script type="module" src="entry.js?v=206"></script>

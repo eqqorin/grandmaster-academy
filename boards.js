@@ -1,13 +1,56 @@
+import { createAnalysisWorker } from "./engine216.js";
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
-import { installPgn123 } from "./pgn123.js?v=123";
+import { installPgn123 } from "./pgn123.js?v=216";
+import { checked } from "./position216.js";
 import { saveImport } from "./match-history97.js?v=97";
 import { request } from "./online.js?v=125";
-import { nextDrills, record, complete, initTraining } from "./training.js?v=123";
-const el = (id) => document.getElementById(id);
+import { nextDrills, record, complete } from "./training.js?v=123";
+import {marks} from "./studio140.js?v=185";
+
+// Mount once per document. Navigation parks the workbench without losing drafts.
+export function mount() {
+const template = document.createElement("template");
+template.innerHTML = `<div id="workbench66" class="layout">
+ <div class="panel">
+  <div id="turn66" class="bar66"></div>
+  <div class="board" id="board66" role="group" aria-label="Interactive chess position"></div>
+  <div id="tools185" hidden>
+    <div class="controls"><select id="ink185" aria-label="Board tool">
+      <option value="move">Move pieces</option><option value="G">Draw · Green</option>
+      <option value="R">Draw · Red</option><option value="B">Draw · Blue</option>
+    </select><button type="button" id="clear185">Clear marks</button></div>
+    <small>Choose Draw or right-click. Tap a square or drag an arrow. Repeat to erase. Shift for red, Alt for blue.</small>
+  </div>
+  <div id="promo66" class="controls"></div>
+  <div class="controls" id="steps66">
+   <button id="reset66">Start</button><button id="prev66">Back</button><button id="next66">Next</button><button id="flip66">Flip</button>
+  </div>
+  <div id="message66" role="status"></div>
+  <div id="moves66" class="moves66"></div>
+ </div>
+ <div class="panel stack66">
+  <div id="edit66" hidden>
+   <h3>Set up a position</h3><p>Choose a piece, then tap squares to place it. Tap the same piece again to remove it.</p>
+   <div id="box66"></div>
+   <div class="controls"><button id="erase66">Erase</button><button id="clear66">Clear board</button><button id="initial66">Starting position</button></div>
+   <label>Side to move<select id="color66"><option value="w">White</option><option value="b">Black</option></select></label>
+   <details><summary>Castling rights</summary><div id="castle66" class="controls"></div></details>
+   <button type="button" data-custom119="editor" class="link115">Play this position with a friend</button>
+  </div>
+  <div id="insight66" class="stack66"></div>
+  <div id="fenGroup66"><label>Position (FEN)<textarea id="fen66" rows="2" maxlength="110" spellcheck="false"></textarea></label>
+   <div class="controls"><button id="load66">Load FEN</button><button id="copy66">Copy</button></div>
+  </div>
+  <div id="bridge66" class="controls"></div>
+ </div>
+</div>`;
+const work = template.content.firstElementChild;
+document.getElementById("analysisBoard").append(work);
+let form;
+const el = (id) => document.getElementById(id) || work.querySelector("#"+id) || form?.querySelector("#"+id);
 const info = el("insight66"),
-  bridge = el("bridge66"),
-  work = el("workbench66");
+  bridge = el("bridge66");
 const glyphs = "♔♕♖♗♘♙♚♛♜♝♞♟",
   types = "KQRBNPkqrbnp",
   start = new Chess().fen();
@@ -74,56 +117,6 @@ function setPath(node) {
   cursor = node;
   render();
 }
-function checked(fen) {
-  const fields = fen.trim().split(/\s+/);
-  if (
-    fields.length !== 6 ||
-    fields[0].split("/").length !== 8 ||
-    !/^(-|K?Q?k?q?)$/.test(fields[2])
-  )
-    throw Error("Use a six-field FEN position.");
-  const g = new Chess(fields.join(" ")),
-    list = expand(fields[0]);
-  for (const side of ["w", "b"]) {
-    const kings = side === "w" ? "K" : "k",
-      mine = list.filter(
-        (m) => m !== "." && (m === m.toUpperCase()) === (side === "w"),
-      );
-    if (
-      mine.length > 16 ||
-      mine.filter((m) => m.toLowerCase() === "p").length > 8
-    )
-      throw Error("Too many pieces for one side.");
-    if (
-      side !== g.turn() &&
-      g.isAttacked(square(list.indexOf(kings)), g.turn())
-    )
-      throw Error("The side that just moved cannot be in check.");
-  }
-  for (const [ch, a, b] of [
-    ["K", 60, 63],
-    ["Q", 60, 56],
-    ["k", 4, 7],
-    ["q", 4, 0],
-  ])
-    if (
-      fields[2].includes(ch) &&
-      (list[a] !== (a === 60 ? "K" : "k") || list[b] !== (a === 60 ? "R" : "r"))
-    )
-      throw Error("Remove castling rights for missing kings or rooks.");
-  if (fields[3] !== "-") {
-    const ep = fields[3],
-      dir = g.turn() === "w" ? -1 : 1;
-    if (
-      g.get(ep) ||
-      g.get(ep[0] + (+ep[1] + dir))?.type !== "p" ||
-      g.get(ep[0] + (+ep[1] + dir)).color === g.turn() ||
-      g.get(ep[0] + (+ep[1] - dir))
-    )
-      throw Error("Check the en passant square.");
-  }
-  return g.fen();
-}
 function edited() {
   return (
     pack(editor) +
@@ -164,6 +157,13 @@ function stopBoardEngine() {
   engine = null;
 }
 function visit(id) {
+  cancelGesture();
+  if (id === "importGame") el(id).append(form);
+  else form.remove();
+  if (active === "endings" && id !== active) {
+    table?.terminate();
+    table = null;
+  }
   if(id==="scanner"||id==="chessClock")loadTool(id);
   if (["analysisBoard", "explorer", "endings"].includes(active))
     sessions.set(active, snapshot());
@@ -175,7 +175,7 @@ function visit(id) {
       id,
     )
   )
-    return;
+    return work.remove();
   el(id).append(work);
   if (id === "retryGames") {
     queue = nextDrills();
@@ -212,7 +212,7 @@ function loadQuiz() {
   init(queue[quiz].fen);
   render();
 }
-import {marks} from "./studio140.js?v=185";
+
 const surface=el("board66");
 const tools185=el("tools185");
 let gesture, suppress=false;
@@ -632,7 +632,7 @@ function analyze(rev) {
       " · Positive scores favor White. Select a line to play its first move.";
   }
   try {
-    w=engine=new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+    w=engine=createAnalysisWorker();
   } catch { return failure(); }
   engineTimer=setTimeout(()=>failure(true),60000);
   w.onerror=w.onmessageerror=()=>failure();
@@ -902,6 +902,7 @@ el("importGame").insertAdjacentHTML(
   "beforeend",
   '<form class="panel stack66" id="paste66"><label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label><label>Or paste one game<textarea id="text66" required maxlength="32000" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label><small>Up to 240 half-moves. The main line is imported without comments or variations.</small><button class="primary" value="analysis">Open in analysis</button><label>My side for review<select id="importSide79"><option value="w">White</option><option value="b">Black</option></select></label><button value="review">Review and find turning points</button><p id="error66" role="status"></p></form>',
 );
+form = el("paste66");
 const keepImport = el("paste66").insertBefore(document.createElement("label"),el("paste66").querySelector('button[value="analysis"]'));
 const keepBox = document.createElement("input");
 keepBox.type = "checkbox";
@@ -966,11 +967,13 @@ async function loadTool(id){
     retry.onclick=()=>{status.remove();loadTool(id);};status.append(retry);
   }
 }
-initTraining();
-window.addEventListener("visit", (e) => visit(e.detail));
+
+
 window.addEventListener("liveStart", () => {
   revision++;
   stopBoardEngine();
   table?.terminate();
   table = null;
 });
+return visit;
+}

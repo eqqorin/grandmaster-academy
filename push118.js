@@ -1,8 +1,9 @@
+import {dialog, show as showDialog} from "./dialogs216.js";
 import { signedIn } from "./account.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 
 const el=id=>document.getElementById(id);
-const panel=el("push118"),admin=el("adminPanel");
+const panel=dialog("push118", "pushTitle118"),admin=el("adminPanel");
 const owner=window.academyLocalProfile;
 const marker="gm-push-device118";
 const service=navigator.serviceWorker;
@@ -441,7 +442,7 @@ async function open(broadcast){
   panel.setAttribute("aria-labelledby","pushTitle118");
   button(line,"×",hide,"close115").setAttribute("aria-label","Close notifications");
   const root=add(panel,"div","","content115");
-  if(!panel.open)panel.showModal();
+  if(!panel.open)showDialog(panel);
   panel.scrollTop=0;
   if(!broadcast&&(!supported||Notification.permission==="denied"))return blocked(root);
   const state=status(root,"Checking settings…");
