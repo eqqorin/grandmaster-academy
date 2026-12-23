@@ -37,11 +37,28 @@ async function loadGame(d,i){
   }
   return describeGame(d,i,(await parts.get(k))[i%d.per]);
 }
+// Sort the immutable public index once per ordering mode. A 120,000-entry
+// Uint32Array is ~480 KB; four cached orderings are bounded below 2 MB.
+// Filtering thereafter traverses the same order without sorting every match.
+const orderCache=new WeakMap();
+function orderedIds(d,order){
+  const rows=d.rows;
+  const orders={newest:(a,b)=>b[2]-a[2],oldest:(a,b)=>a[2]-b[2],strength:(a,b)=>b[3]+b[4]-a[3]-a[4],short:(a,b)=>a[9]-b[9]};
+  const mode=Object.hasOwn(orders,order)?order:'newest';
+  let cache=orderCache.get(d);
+  if(!cache){cache=new Map();orderCache.set(d,cache);}
+  if(!cache.has(mode)){
+    const cmp=orders[mode],ids=Uint32Array.from({length:rows.length},(_,i)=>i);
+    ids.sort((a,b)=>cmp(rows[a],rows[b])||a-b);
+    cache.set(mode,ids);
+  }
+  return cache.get(mode);
+}
 export function searchGames({d,players,events,openings},filter={}){
   const {q='',field='all',color='both',result='',year='',min=0,order='newest',playerId=null,openingId=null}=filter;
   const terms=fold(q).trim().split(/\s+/).filter(Boolean);
   const found=[];
-  for(let i=0;i<d.rows.length;i++){
+  for(const i of orderedIds(d,order)){
     const [w,b,day,wr,br,res,o,eco,event]=d.rows[i];
     if(year&&Math.floor(day/10000)!==+year||result!==''&&+result!==res||Math.min(wr,br)<+min)continue;
     if(playerId!==null&&!(color!=='black'&&w===playerId||color!=='white'&&b===playerId)||openingId!==null&&o!==openingId)continue;
@@ -57,9 +74,7 @@ export function searchGames({d,players,events,openings},filter={}){
     }))continue;
     found.push(i);
   }
-  const rows=d.rows;
-  const cmp={newest:(a,b)=>b[2]-a[2],oldest:(a,b)=>a[2]-b[2],strength:(a,b)=>b[3]+b[4]-a[3]-a[4],short:(a,b)=>a[9]-b[9]}[order];
-  return found.sort((a,b)=>cmp(rows[a],rows[b])||a-b);
+  return found;
 }
 // Exact archive identity and color, not a guess from a partial name.
 export function playerCandidates(index,query){

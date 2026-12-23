@@ -61,3 +61,29 @@ for(let page=0;page<d.rows.length/d.per;page++){
 assert.equal(plies,d.totalMoves);assert.equal(seen.size,modernCount);
 console.log('Modern game index, filters, metadata, varied Academy replays and PGN roundtrips passed',{games:seen.size,plies,replays,years:index.years});
 
+
+// Verify order caching by counting real typed-array sorts, not imposing a
+// machine-dependent timing threshold. Every ordering retains stable ID ties.
+const small={d:{rows:[
+ [0,1,20260101,2400,2400,1,0,'A00',0,30],
+ [0,1,20260103,2300,2300,0,0,'A00',0,16],
+ [1,0,20260103,2500,2500,-1,0,'A00',0,20],
+ [1,0,20260102,2400,2400,1,0,'A00',0,25]
+]},players:['alice','bob'],events:['event'],openings:['opening']};
+const originalSort=Uint32Array.prototype.sort;let sortCalls=0;
+try{
+ Uint32Array.prototype.sort=function(...args){sortCalls++;return originalSort.apply(this,args)};
+ assert.deepEqual(searchGames(small,{order:'newest'}),[1,2,3,0]);
+ assert.deepEqual(searchGames(small,{order:'newest',result:'1'}),[3,0]);
+ assert.deepEqual(searchGames(small,{order:'unknown'}),[1,2,3,0]);
+ assert.equal(sortCalls,1);
+ assert.deepEqual(searchGames(small,{order:'strength'}),[2,0,3,1]);
+ assert.deepEqual(searchGames(small,{order:'strength',color:'black',field:'player',q:'alice'}),[2,3]);
+ assert.equal(sortCalls,2);
+ assert.deepEqual(searchGames(small,{order:'oldest'}),[0,3,1,2]);
+ assert.deepEqual(searchGames(small,{order:'short'}),[1,2,3,0]);
+ assert.equal(sortCalls,4);
+ for(const order of ['newest','oldest','strength','short'])searchGames(small,{order,q:'absent'});
+ assert.equal(sortCalls,4);
+}finally{Uint32Array.prototype.sort=originalSort}
+console.log('Stable archive order cached once per mode, filtering reuses the ordering.');
