@@ -193,12 +193,15 @@ export async function request(op, args = {}, controller = new AbortController())
       body: JSON.stringify(body),
     });
     const data = await result.json();
-    if (!result.ok)
-      throw Error(
+    if (!result.ok) {
+      const error = Error(
         data.error === "Development access required"
           ? "Multiplayer is in private testing. Open the development server to play."
           : data.error || "Online service unavailable",
       );
+      error.unconfirmed = result.status >= 500;
+      throw error;
+    }
     return data;
   } finally {
     clearTimeout(timer);
@@ -398,7 +401,9 @@ async function run(op, args = {}, reconnect = false) {
     if(!busy&&visible&&navigator.onLine!==false)schedule(0);
     return;
   }
-  if(trackingSearch()&&["queue","friend","join"].includes(op))return;
+  // A lost queue acknowledgement may hide an already-created server match.
+  // Reconcile it through the authenticated lobby before sending another join.
+  if((trackingSearch()||uncertainSearch)&&["queue","friend","join"].includes(op))return;
   if (op === "cancel" || op === "lobby") disposePractice99();
   if (busy) {
     if ((op === "move" || (reconnect && op === "read" && args.id === game?.id)) && canSend()) {
@@ -436,7 +441,7 @@ async function run(op, args = {}, reconnect = false) {
       if(seq!==epoch||ticket!==flight||(!visible&&!trackingSearch()))return;
       if(pairedId){disposePractice99();args={id:pairedId};pendingRead.id=pairedId;}
     }
-    const network = op==="lobby" && resumeId && !game && !searchPreset
+    const network = op==="lobby" && resumeId && !game && !searchPreset && !uncertainSearch
       ? Promise.resolve({active:resumeId})
       : request(op,args,pendingRead?.controller);
     const listen = seat && seat.id === args.id && (op === "move" || op === "read");
@@ -499,6 +504,17 @@ async function run(op, args = {}, reconnect = false) {
     }
     disposePractice99();
     searchPreset = null;
+    const lostSearch = op==="queue" && (err.unconfirmed || err.name==="AbortError" ||
+      err.name==="TypeError" || err.name==="SyntaxError" || err.message==="Failed to fetch" ||
+      /resume your existing game|already in this queue/i.test(err.message));
+    if(lostSearch){
+      uncertainSearch=true;
+      searchBadge();
+      clocks.disconnect();
+      retry=true;
+      status("Search not confirmed. Checking the server for your match…");
+      return;
+    }
     if(live()&&(positionWrites.has(op)||op==="read"))restrictUntilSnapshot();
     cancelPickup();
     pre.clear();
@@ -550,10 +566,11 @@ async function run(op, args = {}, reconnect = false) {
     // The mover often receives their own notification before the POST completes.
     // Read again only if the response has not already confirmed that version.
     if (hintedVersion <= (game?.version ?? 0)) hintedVersion = 0;
-    if (retry && visible && !game && op==="lobby"){
+    if (retry && visible && !game && (op==="lobby"||uncertainSearch)){
       lobbyRetry = true;
       poll.cancel();
-      poll.schedule(5000,()=>{if(seq===epoch&&visible&&!game&&!busy&&!document.hidden&&navigator.onLine)run("lobby");},{key:"lobby"});
+      // Recover a lost search promptly, but back off if the lobby is also unavailable.
+      poll.schedule(op==="queue"?700:5000,()=>{if(seq===epoch&&visible&&!game&&!busy&&!document.hidden&&navigator.onLine)run("lobby");},{key:"lobby"});
     }
     else if (retry) {
       if (navigator.onLine!==false && positionWrites.has(op)) schedule(200);
