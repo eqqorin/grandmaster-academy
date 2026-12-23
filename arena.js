@@ -205,7 +205,7 @@ try {
     el("responses").replaceChildren();
     el("resample").hidden = true;
     el("simStatus").textContent = "Make a move to compare counters.";
-    el("engineinfo").textContent = "Engine not started.";
+    el("engineinfo").textContent = practiceLocked() ? "Practice paused." : "No evaluation for this position.";
     el("enginebar").firstElementChild.style.width = "50%";
   }
   function compare(exclude = null) {

@@ -182,6 +182,7 @@ async function check(browser,w,homeOnly=false){
     await pace172.getByText(/Stronger when/).waitFor();
     await input167.fill('e4');await input167.press('Enter');
     await info167.getByText(/Black played .+\. White to move\./).waitFor({timeout:45000});
+    assert.equal(await arena167.locator('#engineinfo').innerText(),'No evaluation for this position.');
     assert.match(await pace172.innerText(),/Skill (0|2|5|9|14)\/20/);
     assert.match(await arena167.locator('#ahistory').textContent(),/^1\. e4 \S+$/);
     assert.equal(await arena167.locator('#strength').inputValue(),fixed172);
@@ -189,6 +190,7 @@ async function check(browser,w,homeOnly=false){
     assert.equal(await arena167.locator('#ahistory').textContent(),'');
     await arena167.locator('#aside').selectOption('b');
     await info167.getByText(/White played .+\. Black to move\./).waitFor({timeout:30000});
+    assert.equal(await arena167.locator('#engineinfo').innerText(),'No evaluation for this position.');
     assert.match(await pace172.innerText(),/Skill (0|2|5|9|14)\/20/);
     assert.match(await arena167.locator('#ahistory').textContent(),/^1\. \S+$/);
     await arena167.locator('#aside').selectOption('w');
