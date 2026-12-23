@@ -101,3 +101,15 @@ body.member94[data-ui] main #career #realmContent .careerCard :is(h3,p,b,strong)
   color:var(--ui-text)!important;text-shadow:none;
 }
 body.member94[data-ui] main #career #realmContent .careerCard small {color:var(--ui-muted)!important}
+
+#landing86 .info131 {
+  justify-content:center;
+  gap:0 clamp(10px,3vw,24px);
+  padding-inline:10px;
+  font-size:14px;
+}
+#landing86 .info131 a:is(:hover,:focus-visible) {color:var(--gold);text-decoration:underline}
+#landing86 footer.info131 {border-top:1px solid var(--rule);padding-block:14px}
+@media(max-width:360px) {
+  #landing86 .info131 {display:grid;grid-template-columns:repeat(2,auto)}
+}

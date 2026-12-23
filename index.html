@@ -586,7 +586,7 @@
   <script defer src="locale90.js?v=105"></script>
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="referral115.js?v=123"></script>
-  <script defer src="landing86.js?v=129"></script>
+  <script defer src="landing86.js?v=219"></script>
   <script type="module" src="account.js?v=123"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
   <link rel="stylesheet" href="features123.css?v=169" />
@@ -595,7 +595,7 @@
   <link rel="stylesheet" href="connection146.css" />
   <link rel="stylesheet" href="studio184.css?v=193" />
   <link rel="stylesheet" href="release200.css">
-  <link rel="stylesheet" href="layout201.css">
+  <link rel="stylesheet" href="layout201.css?v=219">
   <link rel="stylesheet" href="access202.css">
   <link rel="stylesheet" href="fit203.css">
   <script defer src="home208.js?v=210"></script>
@@ -605,6 +605,7 @@
 </head>
   <body class="locked81 visit86">
   <div id="landing86">
+    <div role="banner">
     <div id="bar90" class="mast86 shell86">
       <div class="word86" dir="ltr"><img src="assets/192.png" width="48" height="48" alt=""><strong>Grandmaster Academy</strong></div>
       <div class="links86" role="navigation" aria-label="Grandmaster Academy">
@@ -624,6 +625,8 @@
         <div id="languageList90"></div>
         <p id="message90" role="status"></p>
       </dialog>
+    </div>
+      <div class="info131" role="navigation" aria-label="Academy information"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></div>
     </div>
     <div role="main">
       <div class="hero86 shell86">
@@ -659,12 +662,6 @@
               <a href="https://www.tiktok.com/@eqqorin" target="_blank" rel="noopener noreferrer" title="@eqqorin" aria-label="TikTok · @eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.1 2h3.6a5.7 5.7 0 0 0 5 5.1v3.7a9.3 9.3 0 0 1-5-1.6v6.4a6.9 6.9 0 1 1-6-6.9v3.8a3.15 3.15 0 1 0 2.4 3.1Z"/></svg><span>TikTok</span></a>
               <a href="https://www.facebook.com/people/Grandmaster-Academy/61597943518795/" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Facebook · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22.5 12A10.5 10.5 0 1 0 10.2 22.35V15H7.6v-3h2.6V9.6c0-2.7 1.6-4.2 4.2-4.2 1.2 0 2.5.2 2.5.2v2.7h-1.5c-1.2 0-1.8.7-1.8 1.7v2h3.1l-.5 3h-2.6v7.38A10.5 10.5 0 0 0 22.5 12Z"/></svg><span>Facebook</span></a>
               <a href="https://www.youtube.com/@Eqqorin" target="_blank" rel="noopener noreferrer" title="@Eqqorin" aria-label="YouTube · @Eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4.2c-2.7 0-7.4.1-8.7.7a3.5 3.5 0 0 0-2 2.3A25 25 0 0 0 .8 12c0 1.4.2 3.7.5 4.8a3.5 3.5 0 0 0 2 2.3c1.3.6 6 .7 8.7.7s7.4-.1 8.7-.7a3.5 3.5 0 0 0 2-2.3c.3-1.1.5-3.4.5-4.8a25 25 0 0 0-.5-4.8 3.5 3.5 0 0 0-2-2.3c-1.3-.6-6-.7-8.7-.7ZM10 8.5l6 3.5-6 3.5Z"/></svg><span>YouTube</span></a>
-            </div>
-            <div role="navigation" aria-label="About and policies" class="info131">
-              <a href="/about/">About</a>
-              <a href="/demo/">Game demo</a>
-              <a href="/privacy/">Privacy</a>
-              <a href="/terms/">Terms</a>
             </div>
           </div>
         </div>
@@ -749,7 +746,7 @@
             <button id="zoom86" aria-controls="pan86"><span data-t="zoom">Zoom in</span></button>
             <button id="close86" data-label="close" aria-label="Close screenshot">✕</button>
           </div>
-          <div id="pan86" tabindex="0"><img alt=""></div>
+          <div id="pan86" tabindex="0"></div>
         </dialog>
       </div>
       <div class="band86">
@@ -761,6 +758,7 @@
         </div>
       </div>
     </div>
+    <footer class="info131" aria-label="Academy information"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></footer>
   </div>
   <dialog id="access90" aria-labelledby="authTitle90">
     <div class="authTop90">
@@ -2191,7 +2189,7 @@
         <div id="retry81" hidden><button type="button" id="retryLogin81">Try again</button> <button type="button" id="leave81">Sign out</button></div>
         <div id="cloud" hidden>
           <div id="credentials">
-            <div class="rules131">Read our <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a> before signing up.</div>
+            <div class="rules131">Read our <a href="/terms/" target="_blank" rel="noopener">Terms of use</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a> before signing up.<br><a target="_blank" rel="noopener" href="/about/">About</a> · <a target="_blank" rel="noopener" href="/demo/">Game demo</a></div>
             <form id="ageGate131" hidden autocomplete="off">
               <label for="years131">How old are you?</label>
               <input id="years131" type="text" maxlength="3" pattern="[0-9]{1,3}" inputmode="numeric" autocomplete="off" required aria-describedby="ageNote131" placeholder="Age in years">
@@ -2299,7 +2297,7 @@
             <button id="pushData">Upload device progress</button
             ><button id="pullData">Restore cloud copy</button></div><button id="logout">Sign out</button
             ><details id="privacy202"><summary>Privacy &amp; account management</summary>
-              <p class="rules131"><a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
+              <p class="rules131"><a href="/terms/" target="_blank" rel="noopener">Terms of use</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
               <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Stockfish. Review flags alone never cause a penalty.</p>
               <p class="privacy115">The Academy saves title and frame choices, referral credit and a count of your blunders per reviewed online game. Your title style, equipped titles, avatar frame and featured achievements are visible to other members.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><p class="privacy115" id="backupScope202">This download contains saved training progress and preferences on this device. For other account records, <a href="/privacy/#contact" target="_blank" rel="noopener">contact support</a>.</p>
               <button id="exportData" aria-describedby="backupScope202">Download my data</button><button id="erase">Delete cloud account</button></details>
@@ -2345,7 +2343,7 @@
         <label><input type="radio" name="skill" value="1600"> Advanced <b>1600</b></label>
       </fieldset>
       <small>Eqqo, our founder, will be your first friend and send you a welcome message. You can unfollow anytime in Friends.</small>
-      <label class="affirm131"><input type="checkbox" name="age13" autocomplete="off" required><span>I am at least 13 years old and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
+      <label class="affirm131"><input type="checkbox" name="age13" autocomplete="off" required><span>I am at least 13 years old and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of use</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <p id="setupStatus81" role="alert"></p>
       <button type="submit" class="primary">Continue to Home</button>
       <button type="button" id="later81">Sign out</button>
@@ -2399,7 +2397,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v218 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v219 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></span> <button data-go="support">Feedback &amp; support</button>
     <div class="social136" role="navigation" aria-label="Grandmaster Academy social profiles" dir="ltr">
       <a href="https://www.reddit.com/r/GrandmasterAcademy/" target="_blank" rel="noopener noreferrer" title="r/GrandmasterAcademy" aria-label="Reddit · r/GrandmasterAcademy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8 13.4 3.5l4 1"/><circle cx="19" cy="5" r="1.7"/><path d="M4 10.7a2.5 2.5 0 1 0-1.2 4.5C3 18.4 7 21 12 21s9-2.6 9.2-5.8a2.5 2.5 0 1 0-1.2-4.5C18.3 9 15.4 8 12 8s-6.3 1-8 2.7Z"/><path d="M9.1 17.2a6 6 0 0 0 5.8 0"/></g><circle cx="8.6" cy="13.3" r="1.45"/><circle cx="15.4" cy="13.3" r="1.45"/></svg><span>Reddit</span></a>
       <a href="https://discord.gg/VrzUCNQnGS" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Discord · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.3 4.3A18 18 0 0 0 15.9 3l-.6 1.3a16.5 16.5 0 0 0-6.6 0L8.1 3a18 18 0 0 0-4.4 1.3A19 19 0 0 0 .8 17.7a17.4 17.4 0 0 0 5.5 2.8l1.2-1.9a11 11 0 0 1-2.1-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a11 11 0 0 1-2.1 1l1.2 1.9a17.4 17.4 0 0 0 5.5-2.8 19 19 0 0 0-2.9-13.4ZM8.2 14.8a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Zm7.6 0a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Z"/></svg><span>Discord</span></a>

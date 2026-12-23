@@ -240,8 +240,10 @@
   root.querySelectorAll("[data-shot86]").forEach(btn=>btn.onclick=()=>{
     const image=btn.querySelector("img");
     el("shotName86").textContent=btn.querySelector("[data-t]").textContent;
-    dialog.querySelector("img").src=image.src;
-    dialog.querySelector("img").alt=image.alt;
+    const preview=new Image();
+    preview.alt=image.alt;
+    preview.src=image.src;
+    pan.replaceChildren(preview);
     dialog.showModal();
   });
   const zoom=el("zoom86"),pan=el("pan86");
