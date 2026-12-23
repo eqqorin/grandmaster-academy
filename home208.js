@@ -3,7 +3,6 @@
   const dash = document.getElementById("dashboard62");
   const stage = dash?.querySelector(".playStage184");
   if (!stage) return;
-  const deck = dash.querySelector(".deck78");
   const card = stage.closest(".play78");
   const preview = stage.querySelector(".preview184");
   const shortcuts = card.querySelector(".links78");
@@ -13,10 +12,7 @@
     if (!dash.clientWidth) return;
     const coach = document.getElementById("coach124");
     const stacked = getComputedStyle(preview).gridRowStart === "2";
-    if (coach) {
-      if (stacked && coach.parentElement !== card) card.append(coach);
-      if (!stacked && coach.parentElement === card) deck.before(coach);
-    }
+    if (coach && coach.parentElement !== card) card.append(coach);
     if (!stacked) {
       preview.style.removeProperty("--reserved208");
       return;

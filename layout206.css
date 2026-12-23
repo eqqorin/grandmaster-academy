@@ -65,7 +65,6 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
    width:min(100%,460px,max(112px,100svh - var(--reserved208,500px)));
  }
  #home #dashboard62 .preview184 figcaption {display:none}
- #home #dashboard62 .play78 #coach124 {margin:0;border:0;border-top:1px solid var(--ui-line);border-radius:0;text-align:start}
  @media (max-height:740px) {
    #home #dashboard62 .playStage184 {padding-block:8px;row-gap:6px}
    #home #dashboard62 .playStage184 .quickEntry79 {row-gap:5px}
@@ -75,3 +74,5 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
    body.member94 #home #dashboard62 #gate124 .top78 {padding-block:4px}
  }
 }
+
+#home #dashboard62 .play78 #coach124 {margin:0;border:0;border-top:1px solid var(--ui-line);border-radius:0;text-align:start}
