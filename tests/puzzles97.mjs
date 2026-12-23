@@ -127,11 +127,15 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   globalThis.glyph={};
   globalThis.localStorage={getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)};
   globalThis.page=detail=>bus.dispatchEvent(new CustomEvent("visit",{detail}));
-  t.mock.method(globalThis,"fetch",async url=>({ok:true,json:async()=>{
-    if(String(url).includes("index.json"))return {schema:1,sets,total};
-    if(String(url).includes("packs97/"))return lastPack=read("assets/packs97/"+String(url).split("/").at(-1));
-    return base;
-  }}));
+  t.mock.method(globalThis,"fetch",async url=>{
+    if(String(url).includes("index.json"))return new Response(JSON.stringify({schema:1,sets,total}));
+    if(String(url).includes("packs97/")){
+      const file="assets/packs97/"+String(url).split("/").at(-1);
+      lastPack=read(file);
+      return new Response(readFileSync(new URL("../"+file,import.meta.url)));
+    }
+    return new Response(JSON.stringify(base));
+  });
   t.mock.method(globalThis,"setTimeout",(fn,delay)=>{timers.set(++timerId,{fn,delay});return timerId});
   t.mock.method(globalThis,"clearTimeout",id=>timers.delete(id));
   const academy=await import("../academy.js");
