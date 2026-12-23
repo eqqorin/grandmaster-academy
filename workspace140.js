@@ -338,7 +338,7 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
   }
   sharing();
   try{
-    const {mountStudio}=await import('./studio140.js?v=144');
+    const {mountStudio}=await import('./studio140.js?v=162');
     if(run!==epoch)return;
     s.refresh=()=>{title.value=doc.title;folder.value=doc.folder||'';sharing();s.note.textContent=message()};
     s.render=initialPath=>{
