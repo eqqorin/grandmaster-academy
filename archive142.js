@@ -54,25 +54,59 @@ function orderedIds(d,order){
   }
   return cache.get(mode);
 }
-export function searchGames({d,players,events,openings},filter={}){
+// Resolve text against the small name dictionaries once per query. Within a
+// block, one bit represents one word. Across blocks every term must match.
+// Never combine two players' names in player-only mode.
+function matcher({players,openings,events},terms,field,color){
+  const white=color!=='black',black=color!=='white';
+  if(field==='player'||field==='event'){
+    const names=field==='player'?players:events;
+    const eligible=Uint8Array.from(names,name=>terms.every(t=>name.includes(t)));
+    return field==='event'?r=>eligible[r[8]]:r=>(white&&eligible[r[0]])||(black&&eligible[r[1]]);
+  }
+  const all=field!=='opening',blocks=[];
+  for(let off=0;off<terms.length;off+=30){
+    const words=terms.slice(off,off+30);
+    function mask(name){
+      let bits=0;
+      for(let j=0;j<words.length;j++)if(name.includes(words[j]))bits|=1<<j;
+      return bits;
+    }
+    const full=(1<<words.length)-1;
+    const op=Uint32Array.from(openings,mask);
+    const pl=all&&Uint32Array.from(players,mask),ev=all&&Uint32Array.from(events,mask);
+    const eco=new Map(),dates=[];
+    words.forEach((word,j)=>{
+      if(/^[a-e]\d\d$/.test(word))eco.set(word,1<<j);
+      if(all&&/^\d{1,8}$/.test(word))dates.push([word,1<<j]);
+    });
+    blocks.push(r=>{
+      let found=op[r[6]];
+      if(all)found|=ev[r[8]]|(white?pl[r[0]]:0)|(black?pl[r[1]]:0);
+      if(found===full)return true;
+      if(eco.size)found|=eco.get(r[7].toLowerCase())||0;
+      if(dates.length){
+        const day=String(r[2]);
+        for(const [prefix,bit] of dates)if(day.startsWith(prefix))found|=bit;
+      }
+      return found===full;
+    });
+  }
+  return blocks.length===1?blocks[0]:r=>blocks.every(matches=>matches(r));
+}
+export function searchGames(index,filter={}){
+  const {d}=index;
   const {q='',field='all',color='both',result='',year='',min=0,order='newest',playerId=null,openingId=null}=filter;
-  const terms=fold(q).trim().split(/\s+/).filter(Boolean);
-  const found=[];
-  for(const i of orderedIds(d,order)){
-    const [w,b,day,wr,br,res,o,eco,event]=d.rows[i];
-    if(year&&Math.floor(day/10000)!==+year||result!==''&&+result!==res||Math.min(wr,br)<+min)continue;
-    if(playerId!==null&&!(color!=='black'&&w===playerId||color!=='white'&&b===playerId)||openingId!==null&&o!==openingId)continue;
-    // In player mode all words must belong to the same eligible name.
-    if(field==='player'&&terms.length&&!(color!=='black'&&terms.every(t=>players[w].includes(t))||color!=='white'&&terms.every(t=>players[b].includes(t))))continue;
-    if(field!=='player'&&terms.length&&!terms.every(t=>{
-      const player=color!=='black'&&players[w].includes(t)||color!=='white'&&players[b].includes(t);
-      if(field==='player')return player;
-      if(field==='event')return events[event].includes(t);
-      const opening=openings[o].includes(t)||eco.toLowerCase()===t;
-      if(field==='opening')return opening;
-      return player||events[event].includes(t)||opening||String(day).startsWith(t);
-    }))continue;
-    found.push(i);
+  const terms=[...new Set(fold(q).trim().split(/\s+/).filter(Boolean))];
+  const match=terms.length?matcher(index,terms,field,color):null;
+  const ids=orderedIds(d,order),found=[];
+  const start=year?+year*10000:0,end=start+10000,atLeast=+min,score=+result;
+  const white=color!=='black',black=color!=='white';
+  for(let k=0;k<ids.length;k++){
+    const i=ids[k],r=d.rows[i];
+    if(year&&!(r[2]>=start&&r[2]<end)||result!==''&&score!==r[5]||r[3]<atLeast||r[4]<atLeast)continue;
+    if(playerId!==null&&!(white&&r[0]===playerId||black&&r[1]===playerId)||openingId!==null&&r[6]!==openingId)continue;
+    if(!match||match(r))found.push(i);
   }
   return found;
 }
@@ -267,13 +301,14 @@ export function mountModern(host,{view,create,initialFen='',allowed=async()=>!wi
     const previous=button(bar,'Previous games',()=>{current.page--;render()});
     const next=button(bar,'More games',()=>{current.page++;render()});
     button(inputs,'Reset',()=>{
-      query.value='';current={q:'',field:'all',color:'both',result:'',year:'',order:'newest',min:0,page:0};
+      move='';query.value='';current={q:'',field:'all',color:'both',result:'',year:'',order:'newest',min:0,page:0};
       for(const k in fields)fields[k].value=current[k];
       reset();
     });
     const list=add(content,'div','','matches142');
     let found,timer,run=0;
     function reset(){
+      clearTimeout(timer);
       current.page=0;
       const candidates=searchGames(index,current);
       if(matches===null){stats.replaceChildren();found=candidates;}
@@ -281,6 +316,8 @@ export function mountModern(host,{view,create,initialFen='',allowed=async()=>!wi
         const map=new Map(matches.map(r=>[r.id,r]));
         const rows=candidates.filter(id=>map.has(id));
         const totals=continuations(matches,d.rows,rows);
+        // A move absent from the new filters would leave an invisible filter.
+        if(move&&!totals.some(r=>r.move===move))move='';
         stats.replaceChildren();add(stats,'strong','Continuations in '+rows.length.toLocaleString('en-US')+' filtered games');
         if(totals.length){
           const controls=add(stats,'div','','row140');

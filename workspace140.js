@@ -60,7 +60,7 @@ async function explorePosition(p){
   const allowed=async()=>coach===body&&await permitStudy()&&coach===body;
   if(!await allowed()){if(coach===body)body.textContent='Finish online games and reconnect to use the position explorer.';return}
   try{
-    const [{mountModern,mountEndgame},{mountPersonal}]=await Promise.all([import('./archive142.js?v=164'),import('./my-positions143.js')]);
+    const [{mountModern,mountEndgame},{mountPersonal}]=await Promise.all([import('./archive142.js?v=165'),import('./my-positions143.js')]);
     if(!await allowed())return;
     body.replaceChildren();
     const clean=[mountEndgame(body,{fen:p.fen,allowed})];
@@ -390,7 +390,7 @@ function templateList(parent){
   const grid=add(parent,'div','','grid140');
   if(tab==='masters'){
     const modern=add(parent,'div');grid.before(modern);
-    const search=()=>import('./archive142.js?v=164').then(({mountModern})=>{
+    const search=()=>import('./archive142.js?v=165').then(({mountModern})=>{
       if(modern.isConnected){modern.replaceChildren();mountModern(modern,{view,create,allowed:permitStudy})}
     }).catch(()=>{modern.textContent='Modern games unavailable. ';button(modern,'Retry',search)});
     search();
