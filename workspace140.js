@@ -118,14 +118,16 @@ async function ask(ctx){
   }
   if(!await permit())return;
   try{
-    const {mountCoach}=await import('./coach140.js?v=144');
+    const {mountCoach}=await import('./coach140.js?v=153');
     if(body!==coach||locked())return;
     check=setInterval(permit,15000);
     body.replaceChildren();
     closing=mountCoach(body,{...ctx,allowed:()=>coach===body&&!locked()&&Date.now()<deadline,
-      onPractice:id=>{
+      rating:get('rating',800),
+      onMistakes:()=>{dismiss();listed('practice')},
+      onPractice:(id,recall=false)=>{
         dismiss();
-        if(id){startLesson(id,train);return}
+        if(id){startLesson(id,train,{recall});return}
         if(section!=='coach')page('coach');
         const plan=el('weekly142');plan.querySelector('details').open=true;
         plan.scrollIntoView({block:'start'});
