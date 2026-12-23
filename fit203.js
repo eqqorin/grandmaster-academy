@@ -1,0 +1,51 @@
+// Keep normal document flow for menus, setup, and the full-page view.
+(() => {
+  const mobile = matchMedia('(max-width: 760px), (max-height: 500px) and (max-width: 960px) and (pointer: coarse)');
+  const body = document.body;
+  const daily = body.classList.contains('puzzle201');
+  const candidates = daily ? ['board'] : ['studyBoard','tboard','board','ctboard','rushBoard','liveBoard'];
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'fit203';
+  toggle.hidden = true;
+  body.append(toggle);
+  let current, expanded = false;
+  function sync() {
+    const board = mobile.matches && !body.matches('.locked81,[hidden],[data-focus84]') &&
+      candidates.map(id => document.getElementById(id)).find(b => b &&
+        (daily || b.closest('main > section:not(.hidden,[hidden])')) &&
+        (b.id !== 'liveBoard' || b.closest('#match:not([hidden])')) &&
+        (b.id !== 'rushBoard' || b.closest('.running88')));
+    const pane = board && board.closest('.layout,.rushWrap88,.play');
+    if (current !== pane) {
+      current?.removeAttribute('data-fit203');
+      current = pane || undefined;
+      expanded = false;
+    }
+    toggle.hidden = !pane;
+    toggle.textContent = expanded ? 'Fit board' : 'Full page';
+    document.documentElement.toggleAttribute('data-play203', !!pane && !expanded);
+    if (!pane) return;
+    if (expanded) {
+      pane.removeAttribute('data-fit203');
+      pane.before(toggle);
+    }
+    else {
+      if (toggle.parentNode !== body) body.append(toggle);
+      pane.dataset.fit203 = board.id;
+    }
+  }
+  toggle.onclick = () => {
+    expanded = !expanded;
+    sync();
+    if (expanded) toggle.scrollIntoView({block:"center"});
+    else window.scrollTo(0,0);
+  };
+  const observer = new MutationObserver(sync);
+  for (const node of document.querySelectorAll('body,main > section,#match,#rushMode'))
+    observer.observe(node,{attributes:true,attributeFilter:['class','hidden','disabled','data-focus84']});
+  const rush = document.getElementById('rushBoard');
+  if (rush) observer.observe(rush,{childList:true});
+  mobile.addEventListener('change',sync);
+  sync();
+})();
