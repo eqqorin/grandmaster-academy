@@ -53,7 +53,7 @@ async function main(){
         if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
           const body=req.postDataJSON();
-          if(['lobby','read','move','offer','accept','resign','cancel','rematch'].includes(body.op)){
+          if(['lobby','read','move','offer','accept','decline','resign','cancel','rematch'].includes(body.op)){
             if(body.op==='read'&&who===white&&holdReads)await readGate;
             const reply=await rpc(who,body);
             if(body.op==="read"&&!reply.error)readCounts.set(who,(readCounts.get(who)||0)+1);
