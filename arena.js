@@ -1,6 +1,6 @@
 import { probeScore, replyBand } from "./adaptive172.js";
 import {legalPosition} from "./engine140.js";
-import { mountPracticeEntry } from "./practice-entry167.js?v=173";
+import { mountPracticeEntry } from "./practice-entry167.js?v=196";
 import { choosePracticeMove } from "./practice-bot139.js?v=177";
 import { practiceSnapshot, uciPosition, restorePractice } from "./practice-history177.js";
 import { liveInput } from "./live-input.js?v=196";

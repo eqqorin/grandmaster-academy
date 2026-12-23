@@ -67,3 +67,15 @@ test('board reader calls out castling, en passant, checks, promotions and pinned
  const check=new Chess('k3r3/8/8/8/8/8/8/4K3 w - - 0 1');
  assert.match(inspectPractice(check,'?turn'),/In check/);
 });
+
+test('late opening event preserves a fast first move, but never carries it over to another ply',()=>{
+ const game=new Chess();
+ let toggle;
+ const panel={open:false,addEventListener:(event,fn)=>{if(event==='toggle')toggle=fn}};
+ const field={value:'',removeAttribute(){},addEventListener(){}};
+ const form={closest:()=>panel,addEventListener(){}};
+ const sync=mountPracticeEntry({field,form,status:{},button:{},state:()=>({game,ply:game.history().length})});
+ panel.open=true;field.value='e4';toggle();assert.equal(field.value,'e4');
+ game.move('e4');sync();assert.equal(field.value,'');
+ field.value='e5';panel.open=false;toggle();assert.equal(field.value,'');
+});

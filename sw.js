@@ -57,7 +57,7 @@ const files = [
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=185", "player113.js?v=125",
   "players.js?v=170", "playtest104.js?v=105", "positions113.js?v=113",
-  "posters.js?v=91", "premove.js?v=139", "practice-bot139.js?v=177", "practice-history177.js", "practice-entry167.js?v=173", "adaptive172.js", "previous97.js?v=170",
+  "posters.js?v=91", "premove.js?v=139", "practice-bot139.js?v=177", "practice-history177.js", "practice-entry167.js?v=196", "adaptive172.js", "previous97.js?v=170",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=170",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
   "puzzle-coordinates121.css?v=121", "puzzle-flow97.js?v=156", "puzzle-log99.js?v=170",

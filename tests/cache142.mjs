@@ -60,7 +60,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));
   assert.ok(read('features123.css').includes(read('unread124.css')));
   assert.ok(files.includes('move-coach.js?v=176')&&read('arena.js').includes('move-coach.js?v=176'));
-  assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=173')&&files.includes('adaptive172.js'));
+  assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));
   assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('practice-bot139.js').includes('./practice-history177.js'));
   assert.ok(files.includes('arena.js?v=196')&&html.includes('arena.js?v=196'));
