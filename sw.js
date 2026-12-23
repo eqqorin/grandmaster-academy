@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "146";
+const cacheName = prefix + "147";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
@@ -98,7 +98,7 @@ const urls = new Set(files.map(absolute));
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
   const {pathname, searchParams} = new URL(url);
-  return !searchParams.has("v") || /\/(?:account|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97)\.js$/.test(pathname)
+  return !searchParams.has("v") || /\/(?:account|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97)\.js$/.test(pathname)
     ? "reload" : "default";
 }
 self.addEventListener("install", event => {

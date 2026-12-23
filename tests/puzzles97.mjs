@@ -127,11 +127,15 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   globalThis.glyph={};
   globalThis.localStorage={getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)};
   globalThis.page=detail=>bus.dispatchEvent(new CustomEvent("visit",{detail}));
-  t.mock.method(globalThis,"fetch",async url=>({ok:true,json:async()=>{
-    if(String(url).includes("index.json"))return {schema:1,sets,total};
-    if(String(url).includes("packs97/"))return lastPack=read("assets/packs97/"+String(url).split("/").at(-1));
-    return base;
-  }}));
+  t.mock.method(globalThis,"fetch",async url=>{
+    if(String(url).includes("index.json"))return new Response(JSON.stringify({schema:1,sets,total}));
+    if(String(url).includes("packs97/")){
+      const file="assets/packs97/"+String(url).split("/").at(-1);
+      lastPack=read(file);
+      return new Response(readFileSync(new URL("../"+file,import.meta.url)));
+    }
+    return new Response(JSON.stringify(base));
+  });
   t.mock.method(globalThis,"setTimeout",(fn,delay)=>{timers.set(++timerId,{fn,delay});return timerId});
   t.mock.method(globalThis,"clearTimeout",id=>timers.delete(id));
   const academy=await import("../academy.js");
@@ -282,14 +286,13 @@ test("Lab advances immediately and preserves the prior solution across mode chan
     local.set("gm84:exhausted:lab97",JSON.stringify(q.snapshot));
     globalThis.window=Object.assign(new EventTarget(),{academyLocalProfile:"exhausted"});
     globalThis.page=detail=>window.dispatchEvent(new CustomEvent("visit",{detail}));
-    let refreshed=false;
-    window.addEventListener("puzzleReady97",()=>{refreshed=true});
+    const {once}=await import("node:events");
+    const refreshed=once(window,"puzzleReady97",{signal:AbortSignal.timeout(5000)});
     const other=await import("../academy.js?exhausted");
     await settle();
     const preview=other.homePuzzle(1000);
     preview.open();
-    await settle();
-    assert.equal(refreshed,true);
+    await refreshed;
     assert.ok(lastPack.some(row=>row[0]===current()));
     assert.ok(!base.some(row=>row[0]===current()));
     const restored=JSON.parse(local.get("gm84:exhausted:lab97"));

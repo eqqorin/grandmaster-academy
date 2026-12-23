@@ -1,4 +1,4 @@
-name: v146 release parity checks
+name: v147 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -76,3 +76,20 @@ jobs:
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1 @electric-sql/pglite@0.6.3
           npx playwright install --with-deps chrome
           node tests/online144.cjs
+  puzzle-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check --no-deps chess==1.11.2
+          node tests/packs97.test.mjs
+          python tests/puzzles147.py

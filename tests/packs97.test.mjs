@@ -16,11 +16,19 @@ const chess = new Chess();
 const replay = process.argv.includes("--replay");
 let offline = true;
 let moves = 0;
+let corrupt = null;
+let persistent = false;
 try {
   globalThis.fetch = async (url,options) => {
     assert.equal(options.mode,"same-origin");
     assert.equal(url.href.startsWith(folder.href),true);
     requested.push(url.href);
+    if (corrupt===url.href && (persistent || options.cache!=="reload")) {
+      const rows = JSON.parse(await readFile(url));
+      // Still valid JSON and valid-shaped moves, but not the published bytes.
+      rows[0][1] = rows[1][1];
+      return new Response(JSON.stringify(rows)+"\n");
+    }
     if(offline) throw Error("Offline");
     return new Response(await readFile(url));
   };
@@ -66,6 +74,16 @@ try {
     assert.deepEqual(found,motifs,name);
   }
   assert.equal(requested.length,index.sets.length+3);
+  const first = index.sets[0];
+  corrupt = new URL(first.name+".json",folder).href;
+  persistent = true;
+  const before = requested.length;
+  assert.deepEqual(await loadExtra97(first.name),[],"Repeated corrupt bytes must never be accepted");
+  assert.equal(requested.length,before+2,"Exactly one integrity retry");
+  persistent = false;
+  assert.equal((await loadExtra97(first.name)).length,first.count,"A fresh valid response restores the pack");
+  assert.equal(requested.length,before+4);
+  corrupt = null;
   assert.equal(positions.size,104213);
   console.log("Position checks passed:",positions.size,"unique positions,",index.total,
     "in lazy packs,",moves,"solution moves",replay?"replayed":"indexed");
