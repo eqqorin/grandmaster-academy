@@ -1,4 +1,4 @@
-name: v183 release parity checks
+name: v184 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -69,6 +69,13 @@ jobs:
           if [ "${{ matrix.engine }}" = webkit ]; then npx playwright install --with-deps webkit; else npx playwright install --with-deps chrome; fi
       - run: ENGINE=${{ matrix.engine }} node tests/workspace140.cjs
       - run: ENGINE=${{ matrix.engine }} node tests/mobile158.cjs
+      - name: Upload fixture-only responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-preview-${{ matrix.engine }}
+          path: test-artifacts/*.png
+          if-no-files-found: ignore
   online-pair:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

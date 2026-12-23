@@ -178,3 +178,9 @@ h3 { font-size: 16px; margin-bottom: 10px; }
   header a:last-child{white-space:nowrap}
   .brand{min-width:0}
 }
+
+/* Academy Studio */
+:root {--gold:#83c6b8;--ink:#f2f0e9;--muted:#b4c1c3;--line:#3c494e;--surface:#20282c;--display:Academy,system-ui,sans-serif;--heading:Academy,system-ui,sans-serif}
+body {background:#171c20;color:var(--ink)}
+:focus-visible {outline-color:var(--gold)}
+button,select {border-color:var(--line)}

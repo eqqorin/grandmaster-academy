@@ -308,7 +308,8 @@
     train: "M3 8v8M6 5v14m12-14v14m3-11v8M6 12h12",
     watch: "M3 5h18v13H3zM10 9l5 3-5 3zm-2 12h8",
     community: "M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 4q4 0 4 5",
-    more: "M6 9l6 6 6-6",
+    analysis: "M3 4v16h18M6 15l4-5 4 2 6-8",
+    more: "M4 12h.1m7.9 0h.1m7.9 0h.1",
     search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6",
     help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1",
     settings: "M3 7h5m5 0h8M3 17h9m5 0h4M13 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m4 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
@@ -344,15 +345,18 @@
   rail.setAttribute("role", "navigation");
   rail.setAttribute("aria-label", "Main");
   const routes = [
+    ["Home", "home", "home"],
     ["Play", "play", "online"],
     ["Puzzles", "puzzle", "lab"],
-    ["Learn", "learn", "paths"],
     ["Study", "study", "study"],
-    ["My coach", "coach", "coach"],
-    ["Live Games", "watch", "watch"],
+    ["My Coach", "coach", "coach"],
+    ["Analysis", "analysis", "analysisBoard"],
   ];
   for (const [label, icon, id] of routes) {
-    const btn = railButton(label, icon, () => openDestination97(id));
+    const btn = railButton(label, icon, () => {
+      if(id==="home"||id==="analysisBoard") page(id);
+      else openDestination97(id);
+    });
     btn.dataset.route = id;
     rail.append(btn);
   }
@@ -386,10 +390,10 @@
   placeBell();
   function markRoute(id) {
     const route = ({
-      variants:"online",vision:"paths",captures:"lab",guessElo:"lab",double97:"lab",
-      arena:"online",
-      tactics:"lab", dailyThree:"lab", rush:"lab", library:"paths", creator:"paths",
-      course:"paths", circle:"players", career:"players",
+      variants:"online",vision:"study",captures:"lab",guessElo:"lab",double97:"lab",
+      arena:"online",tactics:"lab",dailyThree:"lab",rush:"lab",
+      library:"study",creator:"study",paths:"study",course:"study",train:"study",endings:"study",
+      gameReview:"analysisBoard",review:"analysisBoard",importGame:"analysisBoard",editor:"analysisBoard",
     })[id] || id;
     for (const b of rail.querySelectorAll("[data-route]")) {
       if (b.dataset.route === route) b.setAttribute("aria-current","page");
@@ -404,7 +408,7 @@
     ["home", "Home", "home"],
     ["online", "Play", "play"],
     ["lab", "Puzzles", "puzzle"],
-    ["paths", "Learn", "learn"],
+    ["study", "Study", "study"],
     ["more", "More", "menu"],
   ];
   for (const [page, label, glyph] of destinations) {
@@ -430,7 +434,8 @@
   const sync = () => {
     for (const b of bottom.querySelectorAll("button")) {
       const page = nav.querySelector(".active")?.dataset.page;
-      const active = (["guessElo","double97","tactics","dailyThree","rush","captures"].includes(page) ? "lab" : page) === b.dataset.destination;
+      const category = ({guessElo:"lab",double97:"lab",tactics:"lab",dailyThree:"lab",rush:"lab",captures:"lab",arena:"online",variants:"online",paths:"study",creator:"study",library:"study",course:"study",train:"study",endings:"study"})[page] || page;
+      const active = category === b.dataset.destination || (b.dataset.destination==="more" && !["home","online","lab","study"].includes(category));
       b.classList.toggle("active", active);
       if (active) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
@@ -442,6 +447,7 @@
     attributeFilter: ["class"],
   });
   sync();
+  markRoute(nav.querySelector(".active")?.dataset.page || "home");
   function refreshScore() {
     const data = window.academyScore?.();
     if (!data || !Number.isFinite(data.xp)) return;

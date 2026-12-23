@@ -1,0 +1,345 @@
+/* Academy Studio — restrained, original visual language.  Layout behavior,
+   game boards, coordinates, legal-move indicators and game state remain owned
+   by their original components.  This final sheet deliberately sits after
+   the generated legacy bundles so it can replace their ornamental styling. */
+body[data-ui],
+body.member94[data-ui] {
+  --studio-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-bg: #171c20;
+  --ui-panel: #20282c;
+  --ui-line: #3c494e;
+  --ui-text: #f2f0e9;
+  --ui-muted: #b4c1c3;
+  --ui-accent: #83c6b8;
+  --ui-action: #76b8a9;
+  --ui-ink: #102723;
+  --control78: #293338;
+  --title92: var(--studio-font);
+  --title94: var(--studio-font);
+  --sans94: var(--studio-font);
+  --glaze92: none;
+  --gilt92: linear-gradient(var(--ui-action),var(--ui-action));
+  --lift92: none;
+  --edge92: none;
+  --press92: none;
+  --surface94: var(--ui-panel);
+  --hair94: var(--ui-line);
+  --soft94: color-mix(in srgb,var(--ui-accent) 12%,transparent);
+  --glow94: var(--ui-line);
+  font-family: var(--studio-font);
+}
+body[data-ui="light"],
+body.member94[data-ui="light"] {
+  --ui-bg: #f3f4f0;
+  --ui-panel: #fff;
+  --ui-line: #c9d0ce;
+  --ui-text: #243233;
+  --ui-muted: #526364;
+  --ui-accent: #246b62;
+  --ui-action: #2b756b;
+  --ui-ink: #fff;
+  --control78: #e8eeeb;
+}
+body[data-ui]:not(.locked81,[data-focus84]),
+body.member94[data-ui]:not(.locked81,[data-focus84]):has(main>section:not(.hidden)),
+body[data-ui]:not(.locked81,[data-focus84]):has(main>:is(#home,#paths,#coach,#rush):not(.hidden)) {
+  background: var(--ui-bg) !important;
+  color: var(--ui-text);
+}
+body[data-ui] :is(main,.academy-install-bar,.royal-bottom,dialog,footer) {
+  font-family:var(--studio-font);
+}
+body[data-ui] main>section:not(#home) h2,
+body[data-ui] main :is(.panel,.matchHeader,.head70) h2,
+body.member94[data-ui] #dashboard62 h2,
+body[data-ui] #mateResult h2 {
+  font-family:var(--studio-font)!important;
+  letter-spacing:-.028em!important;
+  font-weight:700;
+}
+body[data-ui] main>section:not(#home) h2 {font-size:clamp(23px,3vw,32px)}
+body[data-ui] :is(main,.academy-install-bar,.royal-bottom,dialog) :focus-visible {
+  outline-color:var(--ui-accent)!important;
+}
+body[data-ui] .academy-install-bar,
+body.member94[data-ui] .academy-install-bar,
+body[data-ui] nav.royal-bottom {
+  background:var(--ui-panel)!important;
+  box-shadow:none!important;
+  border-color:var(--ui-line)!important;
+}
+body[data-ui] .academy-install-bar .homeLink77 strong {
+  color:var(--ui-text)!important;
+  font-family:var(--studio-font);
+  letter-spacing:-.02em;
+}
+body[data-ui] .academy-install-bar .railItem77 {
+  color:var(--ui-text)!important;
+  font-family:var(--studio-font);
+  border-radius:7px;
+}
+body[data-ui] .academy-install-bar .railItem77[aria-current],
+body.member94[data-ui] .academy-install-bar .rail77 button[aria-current] {
+  color:var(--ui-accent)!important;
+  background:var(--soft94)!important;
+  box-shadow:none!important;
+}
+body[data-ui] .academy-install-bar .railItem77.join77,
+body.member94[data-ui] #myAccount78 {
+  background:var(--control78)!important;
+  color:var(--ui-text)!important;
+  box-shadow:none!important;
+  border-radius:7px;
+}
+body[data-ui] #tools62 {
+  background:var(--ui-panel)!important;
+  color:var(--ui-text)!important;
+  border-color:var(--ui-line)!important;
+  box-shadow:none!important;
+}
+body[data-ui] #tools62 .toolsHead62 {
+  background:var(--ui-panel)!important;
+  color:var(--ui-text)!important;
+  border-color:var(--ui-line)!important;
+}
+body[data-ui] #tools62 :is(summary,input,button) {
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+body[data-ui] #tools62 summary {color:var(--ui-text)!important}
+body[data-ui] #tools62 summary:hover,
+body[data-ui] #tools62 button:hover {background:var(--control78)!important}
+body[data-ui] #tools62 #nav button.active {color:var(--ui-accent)!important}
+body[data-ui] main>section:not(#home) :is(.panel,.training62,.lesson62),
+body[data-ui]:not(.economy84) #online #lobby .panel,
+body.member94[data-ui] #dashboard62 :is(.block78,.card78,#focus79),
+body[data-ui]:not(.economy84) #paths .topics83 details {
+  background-image:none!important;
+  box-shadow:none!important;
+  border-radius:10px!important;
+}
+body[data-ui] main :is(.panel,.training62,.lesson62) {border-color:var(--ui-line)!important}
+body[data-ui] main :is(button.primary,.green78):not(.sq,#casual,#rated),
+body[data-ui] #dashboard62 :is(#start78,#begin67,#homePrimary84),
+body[data-ui] #rush #rushStart {
+  background:var(--ui-action)!important;
+  color:var(--ui-ink)!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  border-color:transparent!important;
+}
+body[data-ui] main :is(button.primary,.green78):not(.sq):hover,
+body[data-ui] #dashboard62 :is(#start78,#begin67):hover {
+  filter:brightness(1.07);
+}
+body[data-ui] main button:not(.sq):disabled {filter:none}
+body[data-ui] main .board {box-shadow:none!important}
+body[data-ui] #dashboard62 :is(.play78,.quickEntry79),
+body.member94[data-ui] #dashboard62 :is(.play78,.quickEntry79) {
+  background:var(--ui-panel)!important;
+  color:var(--ui-text)!important;
+  border-color:var(--ui-line)!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+}
+.playStage184 {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  gap:clamp(16px,2cqw,28px);
+  padding:clamp(12px,2cqw,24px);
+  min-width:0;
+}
+.preview184 {
+  margin:0 auto;
+  width:min(100%,460px);
+  min-width:0;
+}
+#dashboard62 #homePreview184 {
+  border-radius:5px;
+  box-shadow:none!important;
+  container-type:inline-size;
+}
+.previewGrid184 {
+  display:grid;grid-template-columns:14px minmax(0,1fr);
+  grid-template-rows:auto 15px;gap:2px;min-width:0;
+  direction:ltr;
+}
+.previewRanks184,.previewFiles184 {
+  color:var(--ui-muted);font:600 11px/1 var(--studio-font);
+  display:grid;place-items:center;
+}
+.previewRanks184 {grid-column:1;grid-row:1;grid-template-rows:repeat(8,minmax(0,1fr))}
+.previewFiles184 {grid-column:2;grid-row:2;grid-template-columns:repeat(8,minmax(0,1fr))}
+#dashboard62 #homePreview184 {grid-column:2;grid-row:1}
+.preview184 figcaption {color:var(--ui-muted);font-size:12px;margin-top:6px;text-align:center}
+body[data-ui] #dashboard62 .playStage184 .quickEntry79 {
+  padding:0!important;min-height:0!important;background:none!important;
+  text-align:left;min-width:0;
+}
+body[data-ui] #dashboard62 .play78 h1 {
+  color:var(--ui-text)!important;
+  font:700 clamp(27px,4.4cqw,43px)/1.1 var(--studio-font)!important;
+  margin:5px 0 18px!important;
+  letter-spacing:-.035em!important;
+}
+body[data-ui] #dashboard62 .word94 {color:inherit;font:inherit}
+body[data-ui] #dashboard62 .label79 {
+  color:var(--ui-muted);
+  font-size:12px;letter-spacing:0;text-transform:none;
+}
+body[data-ui] #dashboard62 .label79::before {display:none}
+body[data-ui] #dashboard62 :is(.clocks78,#start78) {
+  width:100%;min-width:0;max-width:none;
+}
+body[data-ui] #dashboard62 .clocks78 button {
+  background:var(--control78)!important;
+  color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;
+  border-radius:7px;box-shadow:none!important;
+}
+body[data-ui] #dashboard62 .clocks78 button[aria-pressed=true] {
+  background:var(--soft94)!important;
+  color:var(--ui-accent)!important;
+  border-color:var(--ui-accent)!important;
+}
+body[data-ui] #dashboard62 .links78 {
+  background:var(--ui-panel)!important;
+  border-color:var(--ui-line);
+}
+body[data-ui] #dashboard62 .links78 button {
+  color:var(--ui-text)!important;
+  border-color:var(--ui-line)!important;
+}
+body[data-ui] #dashboard62 .links78 .icon78 {color:var(--ui-accent)}
+body[data-ui] #dashboard62 #start78::after {content:none}
+body.member94[data-ui] #dashboard62 :is(#gate124,.block78,.card78,#focus79) {
+  background:var(--ui-panel)!important;
+  border-color:var(--ui-line)!important;
+  box-shadow:none!important;
+  border-radius:10px!important;
+}
+body.member94[data-ui] #dashboard62 #gate124 #user78 {
+  font-family:var(--studio-font);font-size:clamp(19px,3cqw,28px);
+}
+body.member94[data-ui] #dashboard62 #homePlan84::before,
+body.member94[data-ui] #dashboard62 .medal94 {display:none!important}
+body.member94[data-ui] #dashboard62 #homePlan84 {background:var(--ui-panel)!important;padding:var(--edge)}
+body.member94[data-ui] #dashboard62 .deck78 #recommend78 {
+  --ui-text:inherit;
+  background:var(--ui-panel)!important;
+  color:var(--ui-text);
+}
+body.member94[data-ui] #dashboard62 .deck78 #recommend78::before,
+body.member94[data-ui] #dashboard62 .deck78 #recommend78::after {display:none!important}
+body.member94[data-ui] #dashboard62 #recommend78 .info78 {width:100%;text-shadow:none}
+body.member94[data-ui] #dashboard62 #recommend78 .heading78 button {
+  background:var(--control78)!important;color:var(--ui-text)!important;
+}
+body.member94[data-ui] #dashboard62 #recommend78 #recHeading78 {color:var(--ui-accent)!important}
+body.member94[data-ui] #dashboard62 #recommend78 #recName78 {font-family:var(--studio-font)}
+@container(min-width:720px) {
+  .playStage184 {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media(max-width:720px) {
+  body[data-ui] nav.royal-bottom {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    padding-inline:4px;
+  }
+  body[data-ui] nav.royal-bottom button {
+    color:var(--ui-muted)!important;
+    background:transparent!important;
+    min-height:49px;
+    font-size:clamp(10px,3.1vw,12px);
+    box-shadow:none!important;
+  }
+  body[data-ui] nav.royal-bottom button.active {
+    color:var(--ui-accent)!important;
+    background:var(--soft94)!important;
+  }
+  body[data-ui] nav.royal-bottom .royal-bottom-icon {color:inherit;text-shadow:none}
+  body[data-ui] #dashboard62 .playStage184 .quickEntry79 {gap:0}
+}
+@media(min-width:1280px) {
+  body.member94[data-ui]:not(.locked81,[data-focus84]) {
+    --studio-rail:202px;
+    padding-inline-start:var(--studio-rail)!important;
+  }
+  body.member94[data-ui]:not(.locked81,[data-focus84]) .academy-install-bar {
+    position:fixed;inset-block:0;inset-inline-start:0;inset-inline-end:auto;
+    width:var(--studio-rail);height:100vh;height:100dvh;
+    padding:18px 10px!important;
+    display:flex!important;flex-direction:column;align-items:stretch!important;
+    justify-content:flex-start!important;gap:12px!important;
+    border:0!important;border-inline-end:1px solid var(--ui-line)!important;
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  body.member94[data-ui] .academy-install-bar .homeLink77 strong {
+    display:flex!important;width:auto!important;gap:8px!important;
+    font-size:15px!important;line-height:1.18;white-space:normal;
+  }
+  body.member94[data-ui] .academy-install-bar .homeLink77 .gmMark {width:42px;height:42px}
+  body.member94[data-ui] .academy-install-bar :is(.rail77,.utilities78,.railActions77) {
+    display:flex!important;flex-direction:column;align-items:stretch;
+    gap:3px;margin:0;min-width:0;
+  }
+  body.member94[data-ui] .academy-install-bar .rail77 {margin-top:6px}
+  body.member94[data-ui] .academy-install-bar .utilities78 {margin-top:auto}
+  body.member94[data-ui] .academy-install-bar .railItem77 {
+    width:100%;display:flex!important;justify-content:flex-start!important;
+    align-items:center;min-height:44px;gap:10px;padding:8px 12px!important;
+    font-size:14px;line-height:1.25;max-width:none!important;
+    border-radius:7px;white-space:normal;text-align:start;
+  }
+  body.member94[data-ui] .academy-install-bar .rail77 button[data-route] svg,
+  body.member94[data-ui] .academy-install-bar .railItem77 svg {
+    display:block!important;width:20px;height:20px;order:0;
+  }
+  body.member94[data-ui] .academy-install-bar .railItem77 span {
+    display:block!important;min-width:0;overflow-wrap:anywhere;
+  }
+  body.member94[data-ui] .academy-install-bar .railItem77[aria-current] {
+    border-inline-start:3px solid var(--ui-accent)!important;
+    padding-inline-start:9px!important;
+  }
+  body.member94[data-ui] .academy-install-bar #activityBell {
+    align-self:flex-start;margin-inline-start:8px;
+  }
+  body.member94[data-ui]:not(.locked81,[data-focus84]) main {
+    width:100%;min-width:0;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body[data-ui] :is(.academy-install-bar,.royal-bottom,.playStage184) button {transition:none!important}
+}
+/* Public landing keeps all of its localized content and demonstrations. */
+body.locked81.visit86 {
+  --paper:#171c20;--panel:#20282c;--cream:#f2f0e9;--muted:#b4c1c3;
+  --rule:#3c494e;--tint:#293338;--gold:#83c6b8;--ink:#102723;
+  --title92:system-ui,sans-serif;--edge92:none;--lift92:none;--glaze92:none;
+  background:var(--paper)!important;
+}
+body.locked81.visit86[data-public-theme="light"] {
+  --paper:#f3f4f0;--panel:#fff;--cream:#243233;--muted:#526364;
+  --rule:#c9d0ce;--tint:#e8eeeb;--gold:#246b62;--ink:#fff;
+  background:var(--paper)!important;
+}
+body.locked81.visit86 #landing86 :is(.hero86,.pitch86)::before {background:none!important}
+body.locked81.visit86 #landing86 :is(.pitch86,.pitch86 h1,.pitch86 h1 em,.area90 h2) {
+  font-family:system-ui,sans-serif!important;text-shadow:none!important;
+}
+body.locked81.visit86 #landing86 :is(.band86,.gallery86,.founding86) {background-image:none!important}
+body.locked81.visit86 #landing86 button.gold86 {
+  background:var(--gold)!important;color:var(--ink)!important;box-shadow:none!important;
+}
+body.locked81.visit86 #landing86 :is(#filmBoard90,.diagram86) {box-shadow:none!important}
+body.locked81 #access90 #credentials :is(#registerPlayer,#passwordLogin) {
+  background:#76b8a9!important;color:#102723!important;box-shadow:none!important;
+}
+
+/* Visual QA: replace remaining legacy bot artwork surface and keep labels outside pieces. */
+body.member94[data-ui] #dashboard62 .deck78 #recommend78:is([data-bot124]):not([data-bot124=""]) {
+  --ui-text:inherit;--ui-muted:inherit;--ui-accent:inherit;
+  background:var(--ui-panel)!important;min-height:0;color:var(--ui-text);
+}
+body.member94[data-ui] #dashboard62 #gate124 {background:var(--ui-panel)!important}
