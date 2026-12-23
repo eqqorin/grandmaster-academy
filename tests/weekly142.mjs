@@ -116,3 +116,15 @@ test('weekly coach end-to-end from starting check to two lessons, follow-up, his
   run(/^Review follow-up$/,false);assert.equal(weeklyResults142()[0].after,3);
 });
 
+
+test('repeated weaknesses outrank an isolated miss and phase sample excludes invalid accuracy',()=>{
+ const records=Array.from({length:4},(_,i)=>sample('repeated'+i,{blunders:5,coach99:i===0?{mate:[1,1]}:undefined}));
+ const a=assess(records,now,900);
+ assert.equal(a.focus,'defense');
+ assert.match(a.reason,/4 different reviews/);
+ assert.equal(a.candidates.find(c=>c.focus==='mates').affected,1);
+ const b=assess([sample('valid',{opening:{n:8,score:45}}),sample('bad',{opening:{n:20,score:105}})],now,1000);
+ assert.equal(b.focus,'opening');
+ assert.match(b.reason,/across 8 moves/);
+ assert.doesNotMatch(b.reason,/across 28 moves/);
+});
