@@ -78,7 +78,7 @@ const template = `<section id="gameReview" data-temporary-review aria-label="Gam
         <details class="fold78" hidden id="performance84">
           <summary>Missed opportunities</summary>
           <div id="missed84"></div>
-          <small>Estimates use Stockfish evaluation loss. Playing strength describes this game only.</small>
+          <small>Accuracy estimates use evaluation loss at the chosen depth, not an Elo or skill estimate.</small>
         </details>
       </article>
       <article class="panel" id="practice94">
@@ -100,7 +100,7 @@ async function initialize() {
   // These names normally come from the signed-in opening trainer.
   window.openingPieceNames = {k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn"};
   for (let i = 1; i <= 10; i++) el("reviewLines123").add(new Option(String(i), String(i)));
-  await import("../review.js?v=134");
+  await import("../review.js?v=145");
 
   window.addEventListener("review66", () => {
     if (el("gameReview").hidden) return;

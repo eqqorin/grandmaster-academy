@@ -90,7 +90,7 @@ export function enter(pass, closed) {
     el("issue134").hidden = false;
     el("issue134").textContent = "Opening Game Review…";
     try {
-      review = await import("./review.js?v=134");
+      review = await import("./review.js?v=145");
       if (thisView !== change || !active()) return;
       el("issue134").hidden = true;
       el("reviewHost").hidden = false;

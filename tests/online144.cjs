@@ -1,0 +1,99 @@
+// Two real browser clients against the disposable chess-rules/clock database.
+// Every remote host is intercepted. No production sign-in or match traffic.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {spawn}=require('node:child_process'),{createInterface}=require('node:readline');
+const {chromium}=require('playwright');
+const base=path.resolve(__dirname,'..');
+const mime={html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'text/css',wasm:'application/wasm',woff2:'font/woff2',svg:'image/svg+xml',png:'image/png',webp:'image/webp',json:'application/json'};
+const server=http.createServer((req,res)=>{
+  let file=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(file.endsWith('/'))file+='index.html';
+  const full=path.resolve(base,'.'+file);
+  if(!full.startsWith(base+path.sep)||req.method!=='GET'){res.writeHead(403).end();return}
+  fs.readFile(full,(err,body)=>{if(err){res.writeHead(404).end();return}res.writeHead(200,{'Content-Type':mime[path.extname(full).slice(1)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body)});
+});
+const child=spawn(process.execPath,['tests/clocks.mjs','--browser'],{cwd:base,stdio:['pipe','pipe','inherit']});
+let queue=[],readyResolve,readyReject;
+const ready=new Promise((res,rej)=>{readyResolve=res;readyReject=rej});
+createInterface({input:child.stdout}).on('line',line=>{
+  if(line==='ready'){readyResolve();return}
+  const waiter=queue.shift();if(!waiter)return;
+  try{waiter.resolve(JSON.parse(line))}catch(e){waiter.reject(e)}
+});
+child.on('exit',()=>{readyReject(Error('Rules database exited'));queue.splice(0).forEach(x=>x.reject(Error('Rules database exited')))});
+function rpc(who,fields){
+  return new Promise((resolve,reject)=>{queue.push({resolve,reject});child.stdin.write(JSON.stringify({...fields,who})+'\n')});
+}
+async function main(){
+  await ready;await new Promise(res=>server.listen(0,'127.0.0.1',res));
+  const origin='http://127.0.0.1:'+server.address().port;
+  const first=await rpc(0,{op:'queue',rated:true,seconds:180,inc:2});
+  const paired=await rpc(1,{op:'queue',rated:true,seconds:180,inc:2});
+  assert.equal(paired.id,first.id);assert(!paired.waiting);
+  const white=paired.side==='w'?1:0,black=1-white;
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  const errors=[],writes=[],pages=new Map();
+  try{
+    async function player(who){
+      const touch=who===black;
+      const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:1365,height:850},hasTouch:touch,reducedMotion:'reduce',serviceWorkers:'block'});
+      const user={id:'00000000-0000-4000-8000-00000000014'+who,email:'player'+who+'@fixture.invalid',email_confirmed_at:new Date().toISOString()};
+      await ctx.addInitScript(user=>{
+        sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'two-client-fixture-'+user.id,refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,user}));
+      },user);
+      await ctx.routeWebSocket(/.*/,ws=>ws.close());
+      await ctx.route('**/*',async route=>{
+        const req=route.request(),url=new URL(req.url());
+        if(url.origin===origin)return route.continue();
+        const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS,PATCH'};
+        const send=(json,status=200)=>route.fulfill({json,status,headers});
+        if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+        if(!url.hostname.endsWith('.supabase.co'))return route.abort();
+        if(url.pathname==='/auth/v1/user')return send(user);
+        if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
+        if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
+          const body=req.postDataJSON();
+          if(['lobby','read','move','offer','accept','resign','cancel','rematch'].includes(body.op)){
+            const reply=await rpc(who,body);
+            if(body.op==='move')writes.push({who,body,reply});
+            return send(reply,reply.error?400:200);
+          }
+        }
+        return send([]);
+      });
+      const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>errors.push(e.message));
+      const url=origin+'/?go=online';await page.goto(url);
+      await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
+      await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
+      assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
+      pages.set(who,{ctx,page,url,touch});return pages.get(who);
+    }
+    const w=await player(white),b=await player(black);
+    const square=(client,s)=>client.page.locator('#liveBoard [data-square="'+s+'"]');
+    async function move(client,uci){for(const s of [uci.slice(0,2),uci.slice(2)]){const c=square(client,s);if(client.touch)await c.tap();else await c.click()}}
+    async function notation(client,san){await client.page.waitForFunction(s=>document.getElementById('liveMoves').textContent.includes(s),san)}
+    // Black's premove is stored locally, not sent to the server before White moves.
+    await move(b,'e7e5');assert.equal(writes.length,0);
+    // White makes the first move entirely with keyboard navigation.
+    await square(w,'e2').focus();await w.page.keyboard.press('Enter');await w.page.keyboard.press('ArrowUp');await w.page.keyboard.press('ArrowUp');
+    assert.equal(await w.page.evaluate(()=>document.activeElement.dataset.square),'e4');await w.page.keyboard.press('Enter');
+    await notation(w,'e4');await notation(b,'e5');await notation(w,'e5');
+    assert.equal(writes.length,2);assert.deepEqual(writes.map(x=>x.body.move),['e2e4','e7e5']);
+    const stale=await rpc(white,writes[0].body);assert.match(stale.error,/Stale/i);
+    // Reload both clients after confirmed moves; the server remains authoritative.
+    await w.page.reload();await w.page.locator('#liveBoard [data-square=e4]').waitFor();await notation(w,'e5');
+    assert.equal(await square(w,'e4').getAttribute('data-piece-signature'),'wp');
+    assert.equal(await square(w,'e5').getAttribute('data-piece-signature'),'bp');
+    const tail=[[w,b,'d1h5','Qh5'],[b,w,'b8c6','Nc6'],[w,b,'f1c4','Bc4'],[b,w,'g8f6','Nf6'],[w,b,'h5f7','Qxf7#']];
+    for(const [actor,other,uci,san] of tail){await move(actor,uci);await notation(actor,san);await notation(other,san)}
+    const final=await rpc(white,{op:'read',id:paired.id});
+    assert.equal(final.result,'1-0');assert.equal(writes.length,7);
+    for(const client of [w,b]){
+      await client.page.locator('#mateResult[open]').waitFor();
+      assert.equal(await client.page.locator('#match output.running').count(),0);
+      const state=await client.page.evaluate(()=>window.inMatch);assert.equal(state,false);
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, reconnect, checkmate and frozen clocks.');
+  }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{child.stdin.end();server.close()});

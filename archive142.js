@@ -1,6 +1,8 @@
 // The broadcast database has a separate CC BY-SA 4.0 license.
 // No index or move data is requested until the player opens this search.
+import {Chess} from './assets/chess.mjs';
 import {masterStudy} from './masters141.js?v=142';
+import {canonicalPosition,searchPosition,continuations,getTablebase,outcome,tablebasePosition} from './positions143.js';
 export const modernCount=102000;
 const base=new URL('./assets/masters142/',import.meta.url);
 const fold=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f’'.,]/g,'').toLowerCase();
@@ -68,6 +70,14 @@ export function describeGame(d,id,record){
   }
   return game;
 }
+export function historyAtPosition(line,fen){
+  const g=new Chess(),target=canonicalPosition(fen).fen.split(' ',4).join(' ');
+  for(let i=0;i<=line.length;i++){
+    if(g.fen().split(' ',4).join(' ')===target)return {index:0,history:line.slice(0,i)};
+    if(i<line.length)g.move(line[i]);
+  }
+  throw Error('The selected position could not be verified in this game.');
+}
 export function replay(game){
   const doc=masterStudy(game);
   const root=doc.chapters[0].root;
@@ -92,7 +102,7 @@ function add(p,tag,text='',cls=''){
 function button(p,name,action,cls=''){
   const b=add(p,'button',name,cls);b.type='button';b.onclick=action;return b;
 }
-export function mountModern(host,{view,create}){
+export function mountModern(host,{view,create,initialFen='',allowed=async()=>!window.inMatch}){
   const box=add(host,'section','','modern142 panel141');
   const heading=add(box,'div','','row140');
   add(heading,'strong','Modern master games','heading141');
@@ -110,15 +120,45 @@ export function mountModern(host,{view,create}){
   async function open(){
     load.disabled=true;message.textContent='Loading search index…';
     try{
+      if(!await allowed())throw Error('Finish online games first.');
       const index=await getIndex();
       if(!host.isConnected)return;
       load.remove();message.textContent='';
       about.textContent=index.years.at(-1)+'–'+index.years[0]+' · '+index.d.players.length.toLocaleString('en-US')+' players · Scores load when you select a game.';
       browse(index);
-    }catch{load.disabled=false;message.textContent='The game index could not load. Check your connection and try again.'}
+    }catch(e){load.disabled=false;message.textContent=e.message==='Finish online games first.'?e.message:'The game index could not load. Check your connection and try again.'}
   }
   function browse(index){
     const {d}=index;
+    const position=add(content,'section','','position143');
+    add(position,'strong','Find games from a position');
+    add(position,'p','View real continuations and outcomes from the Academy tournament archive. Results include transpositions and count each game once.');
+    const line=add(position,'form','','row140');
+    const fen=add(line,'input');fen.value=initialFen;fen.maxLength=120;fen.placeholder='Paste FEN, or use starting position';fen.setAttribute('aria-label','Position FEN');
+    const lookup=add(line,'button','Find position','primary');lookup.type='submit';
+    const clear=button(line,'Clear position',()=>{++posRun;lookup.disabled=false;fen.value='';matches=null;move='';posMessage.textContent='';reset()});
+    const posMessage=add(position,'small');posMessage.setAttribute('role','status');
+    const stats=add(position,'div','','continuations143');
+    let matches=null,move='',posRun=0;
+    async function find(){
+      const job=++posRun;
+      lookup.disabled=true;matches=null;move='';reset();
+      posMessage.textContent='Loading position index…';
+      try{
+        if(!await allowed())throw Error('Finish online games first.');
+        const value=fen.value.trim()||'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+        const canonical=canonicalPosition(value).fen;
+        const records=await searchPosition(canonical);
+        if(!box.isConnected||job!==posRun)return;
+        if(!await allowed())throw Error('Finish online games first.');
+        if(!box.isConnected||job!==posRun)return;
+        fen.value=canonical;matches=records;posMessage.textContent=records.length.toLocaleString('en-US')+' distinct games in the archive contain this position.';
+        reset();
+      }catch(e){if(box.isConnected&&job===posRun)posMessage.textContent=e.message||'Position search unavailable. Try again.'}
+      finally{if(job===posRun)lookup.disabled=false}
+    }
+    line.onsubmit=e=>{e.preventDefault();find()};
+    fen.oninput=()=>{++posRun;lookup.disabled=false;if(matches){matches=null;move='';reset()}posMessage.textContent='Find position to apply this FEN.'};
     const inputs=add(content,'div','','row140');
     const query=add(inputs,'input');query.type='search';query.value=current.q;query.maxLength=80;
     query.placeholder='Player, opening, ECO or tournament';query.setAttribute('aria-label','Search modern master games');
@@ -146,7 +186,30 @@ export function mountModern(host,{view,create}){
     });
     const list=add(content,'div','','matches142');
     let found,timer,run=0;
-    function reset(){current.page=0;found=searchGames(index,current);render()}
+    function reset(){
+      current.page=0;
+      const candidates=searchGames(index,current);
+      if(matches===null){stats.replaceChildren();found=candidates;}
+      else{
+        const map=new Map(matches.map(r=>[r.id,r]));
+        const rows=candidates.filter(id=>map.has(id));
+        const totals=continuations(matches,d.rows,rows);
+        stats.replaceChildren();add(stats,'strong','Continuations in '+rows.length.toLocaleString('en-US')+' filtered games');
+        if(totals.length){
+          const controls=add(stats,'div','','row140');
+          const all=button(controls,'All moves',()=>{move='';reset()});all.setAttribute('aria-pressed',String(!move));
+          const table=add(stats,'div','','positionRows143');
+          for(const r of totals){
+            const item=add(table,'div','','row140');
+            const pick=button(item,r.san,()=>{move=move===r.move?'':r.move;reset()});pick.setAttribute('aria-pressed',String(move===r.move));
+            add(item,'span',r.total.toLocaleString('en-US')+' games');
+            add(item,'small','White '+r.white+' · Draw '+r.draw+' · Black '+r.black);
+          }
+        }else add(stats,'small','No recorded continuations match these filters.');
+        found=move?rows.filter(id=>map.get(id).move===move):rows;
+      }
+      render();
+    }
     query.oninput=()=>{
       clearTimeout(timer);current.q=query.value;
       timer=setTimeout(()=>{if(box.isConnected)reset()},180);
@@ -167,11 +230,14 @@ export function mountModern(host,{view,create}){
         async function launch(mode){
           const job=++run;note.textContent='Loading score…';
           try{
+            if(!await allowed())throw Error('Finish online games first.');
             const game=await loadGame(d,id);
+            if(!box.isConnected||job!==run||window.inMatch||!await allowed())return;
             if(!box.isConnected||job!==run||window.inMatch)return;
+            const path=matches===null?undefined:historyAtPosition(game.line,fen.value);
             if(mode==='pgn')download(game,id);
-            else if(mode==='copy')create(replay(game));
-            else view(replay(game),mode==='predict');
+            else if(mode==='copy')create(replay(game),path);
+            else view(replay(game),mode==='predict',path);
           }catch{note.textContent='Could not open the score. Reconnect and try again.';return}
           finally{if(note.textContent==='Loading score…')note.textContent=''}
         }
@@ -183,6 +249,37 @@ export function mountModern(host,{view,create}){
     }
     found=searchGames(index,current);if(current.page*pageSize>=found.length)current.page=0;
     render();
+    if(initialFen)find();
   }
-  if(pending)open();
+  if(pending||initialFen)open();
+}
+
+export function mountEndgame(host,{fen,allowed=async()=>!window.inMatch}){
+  const section=add(host,'section','','position143');
+  add(section,'strong','Endgame tablebase');
+  try{tablebasePosition(fen)}catch(e){add(section,'small',e.message);return ()=>{}}
+  add(section,'p','Check the theoretical outcome and every legal move for this position. The free Lichess tablebase service receives the board FEN and your connection’s IP address, not your Academy account token.');
+  const note=add(section,'small');note.setAttribute('role','status');
+  const result=add(section,'div','','continuations143');
+  let abort,closed=false;
+  const check=button(section,'Check tablebase',async()=>{
+    check.disabled=true;note.textContent='Checking tablebase…';result.replaceChildren();
+    abort?.abort();abort=new AbortController();
+    try{
+      if(!await allowed())throw Error('Finish online games first.');
+      if(closed||!section.isConnected)return;
+      const data=await getTablebase(fen,{signal:abort.signal});
+      if(closed||!section.isConnected||!await allowed())return;
+      if(closed||!section.isConnected)return;
+      note.textContent='Outcome for side to move: '+outcome[data.category]+'.'+(data.claim?' The 50-move rule may allow a draw claim.':'');
+      add(result,'small','Each move is shown from your side’s perspective. DTZ describes distance to the next zeroing move or mate (may be rounded).');
+      for(const m of data.moves){
+        const row=add(result,'div','','row140');
+        add(row,'strong',m.san);add(row,'span',outcome[m.category]);
+        if(m.dtz!==null)add(row,'small','DTZ '+m.dtz);
+      }
+    }catch(e){if(!closed&&section.isConnected)note.textContent=e.message==='Finish online games first.'?e.message:'Tablebase unavailable. Reconnect and try again.'}
+    finally{if(!closed)check.disabled=false}
+  },'primary');
+  return ()=>{closed=true;abort?.abort()};
 }

@@ -1,4 +1,6 @@
 // Shared by the Deno endpoint and the integration suite. Forward only allowlisted input.
+import {createPositionCache} from './position-cache145.js';
+const livePositions=createPositionCache();
 export async function command(Chess, rpc, actor, input) {
   const { op, id, version, move, seconds, inc, rated, name, period } = input;
   if (
@@ -67,28 +69,7 @@ export async function command(Chess, rpc, actor, input) {
     const game = await rpc(actor, "read", { id });
     if (game.result) return game;
     if (game.waiting || game.version !== version) throw Error("Stale game");
-    const board = new Chess();
-    for (const u of game.moves) board.move(u);
-    if (board.turn() !== game.side) throw Error("Wait for your turn");
-    const legal = board
-      .moves({ verbose: true, square: move.slice(0, 2) })
-      .find((m) => m.lan === move);
-    if (!legal) throw Error("Invalid move");
-    board.move(legal);
-    args.move = move;
-    if (board.isCheckmate()) {
-      args.outcome = game.side === "w" ? "1-0" : "0-1";
-      args.reason = "Checkmate";
-    } else if (board.isDraw()) {
-      args.outcome = "1/2-1/2";
-      args.reason = board.isStalemate()
-        ? "Stalemate"
-        : board.isThreefoldRepetition()
-          ? "Threefold repetition"
-          : board.isInsufficientMaterial()
-            ? "Insufficient material"
-            : "Fifty moves";
-    }
+    Object.assign(args,livePositions.validate(Chess,id,game.moves,game.side,move),{move});
   }
   return rpc(actor, op, args);
 }

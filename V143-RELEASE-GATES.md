@@ -1,0 +1,50 @@
+# v143 competitive parity release gates
+
+This is a candidate, not a declaration that the Academy has achieved 10/10 parity. Do not publish until the release checks pass and the owner approves. The product remains free, ad-free, with no subscription or premium-only tools.
+
+## Included in this candidate
+- Bring forward the independently verified 102,000-game position index (9,111,710 distinct game/position pairs).
+- Search by legal board position, including transpositions, combine with the existing archive filters, and filter by recorded continuation.
+- Opening/position explorer shows actual tournament outcomes and counts, never invented engine probabilities.
+- Replay or copy a found game at the verified position, not merely at move one.
+- Private positional history of up to 200 completed account games, with player-perspective outcome statistics and review actions. No additional player identifiers or public game history are requested.
+- Open the explorer directly from Study without losing the current board.
+- Optional seven-piece endgame lookup with a clear third-party FEN disclosure, local legal-move validation, explicit unavailable states and no paid service.
+- Prevent these new study tools from querying or displaying new assistance during active online games.
+- Lazy-load only the required binary shard, with a bounded in-memory cache; do not pre-cache 109 MB of shards on devices.
+
+## Remaining competitive gates
+| Area | Required evidence before declaring parity |
+|---|---|
+| Online play and ratings | Two-client rated/unrated, clock, reconnect, promotion, premove, repetition, draw, abandonment and rematch checks; load, latency and concurrency benchmarks against defined targets; meaningful human matchmaking availability |
+| Analysis and coach | Legal engine lines, honest uncertainty, multiple levels, historical personalization, practical training follow-ups, privacy and isolation from ongoing games |
+| Study and openings | Reliable PGN/FEN, synchronized sharing and permissions, position/continuation search, endgame tools, conflict recovery, browser and mobile regressions |
+| Puzzles and learning | Verified legal and correct solutions, difficulty calibration, accessibility, curriculum depth, adaptive practice and progress sync |
+| Performance and accessibility | Touch/keyboard flows on desktop and phones; visual and assistive-technology audits; real-user slow-network and low-memory checks |
+| Safety and moderation | Authorization/RLS, reporting, anti-cheat review accuracy and appeal flow, age and consent enforcement, data protection |
+| Reliability | Availability, restore tests, operational monitoring, secure updates, no loss of player progress, measured production capacity |
+| Community | Real participation and queue liquidity; never misrepresent artificial traffic as human players |
+
+Chess.com and Lichess have years of player activity, content, infrastructure, and moderation experience. Feature count alone does not establish parity. Measure the Academy against outcomes, not invented scores. Preserve the owner's prior decision to keep retired modes removed.
+
+## Verification
+The previous independent QA run on commit 61db808415dd57b4785f307e95ad7dec8f2f7546 completed successfully. This candidate adds contract tests and desktop/mobile browser checks on a separate branch. Its own CI and live regression status must be confirmed before any production deployment.
+
+## v144 next competitive phase
+- Dedicated on-device Stockfish 19 analysis in Study and Game Review: one to ten legal variations, configurable depth, opt-in larger Full network, cancellation and honest partial-depth state.
+- Verified same-depth variation groups with unique root moves and replayable SAN. Save a selected variation into a private or currently editable study, or ask the coach about the candidate move.
+- Direct position explorer from Game Review. No board assistance started in active online games.
+- Roving keyboard focus on interactive chess boards, orientation-aware arrows, Home/End, native Enter/Space moves and visible focus. No new move dispatch path.
+- Additional automated checks for keyboard play, real bundled Lite and Full engines, and isolated two-client rated play against ephemeral database rules. No claims about production server capacity from fixture timing.
+
+### Repeatable competitive quality gates
+Run `Competitive capacity and security` in GitHub Actions after changes to backend logic. The isolated 100/500/1,000-client fixture validates move and push completeness with the real rules validator; report timing distributions without treating loopback measurements as production SLAs. PostgreSQL 16 checks existing fair-play worker authorization and review flow, private reviewer access and chat moderation with synthetic records and a disposable database. Neither runs against production.
+
+Local benchmark baseline on v144: 100/500/1,000 simulated clients, 700/3,500/7,000 confirmed stream updates respectively, zero errors; move acknowledgement p95 47.8/235.1/537.3 ms and p99 66.5/330.5/733.4 ms. Synchronized waves and an in-memory match store are not representative of real traffic. A 537 ms p95 at 1,000 clients does not meet a desirable blitz responsiveness target. Production latency, capacity and user availability need separately authorized, controlled evidence.
+
+## v145 development gates
+- Bounded canonical-history cache in the authenticated move validator. Each request still reads the database, checks the version and turn, and commits through the same authoritative RPC. No speculative moves survive validation. Full historical repetition information is retained; divergent or rewound history is replayed from the original start.
+- Benchmark identical legal histories against the previous validator, and repeat isolated connection simulation. Neither benchmark guarantees production network latency.
+- Game Review passes the complete played prefix to Stockfish, including custom PGN starts, validates exact-depth alternatives as legal, and refuses a missing, duplicate, mixed-depth or mismatched best move. Accuracy remains explicitly depth-dependent, not an Elo or skill estimate. Old cached review results are invalidated.
+
+Local validator benchmark: 1,493 deterministic legal moves over 15 games; previous validation 9,571 ms total versus bounded-cache validation 271 ms total (35.28× faster in this isolated CPU test). This excludes authentication, database and transport; no claim of equivalent end-to-end speedup.

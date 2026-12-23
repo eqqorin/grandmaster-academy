@@ -114,3 +114,32 @@ body .stats141 .up141{color:var(--ui-accent);font-weight:650}
 .matches142>article>.row140 button{padding-inline:10px}
 .matches142>article>small:empty{display:none}
 @media(max-width:540px){.modern142 .row140 button{padding-inline:9px;font-size:13px}.matches142>article>.row140 button{flex-grow:1}}
+
+.position143{border:1px solid var(--ui-line);border-radius:12px;padding:12px;margin:12px 0;min-width:0;overflow-wrap:anywhere}
+.position143>strong,.continuations143>strong{display:block;font-size:16px;margin-bottom:6px}
+.position143>p{margin:4px 0 10px}
+.position143 .row140 input{flex:1 1 220px;min-width:0}
+.position143 .row140 button{min-height:42px}
+.positionRows143{max-height:260px;overflow:auto;overscroll-behavior:contain}
+.positionRows143 .row140,.continuations143>.row140{border-top:1px solid var(--ui-line);padding:4px 0;gap:8px;flex-wrap:wrap}
+.positionRows143 button{min-width:56px}
+.position143 button[aria-pressed="true"]{outline:2px solid var(--ui-accent);outline-offset:-2px}
+
+.enginePanel144{min-width:0;padding:8px}
+.analysisSetting144{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 130px}
+.analysisSetting144 select{width:100%;min-height:42px}
+.engineStatus144{color:var(--ui-accent);min-height:1.5em}
+.engineGrid144{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.engineGrid144>div{min-width:0}
+.engineBoard144{aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);overflow:hidden;border:1px solid var(--ui-line);border-radius:6px}
+.engineSquare144{position:relative;aspect-ratio:1;display:grid;place-items:center;background:var(--light,#eee6ce);color:#302b24;min-width:0;font-size:clamp(20px,5vw,44px)}
+.engineSquare144.dark{background:var(--dark,#72906b);color:#fff}
+.engineSquare144.last144{box-shadow:inset 0 0 0 4px #e6aa28}
+.engineSquare144 svg{width:92%;height:92%}
+.engineSquare144 small{position:absolute;font:bold 10px system-ui;pointer-events:none;color:inherit}
+.rank144{left:2px;top:2px}.file144{right:2px;bottom:2px}
+.engineVariation144{padding:10px 0;border-bottom:1px solid var(--ui-line);overflow-wrap:anywhere}
+.engineVariation144 button{min-height:42px;text-align:left;width:100%}
+.engineVariation144 button[aria-pressed="true"]{outline:2px solid var(--ui-accent);outline-offset:-2px}
+.engineVariation144 p{margin:6px 0;line-height:1.5;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.engineGrid144{grid-template-columns:1fr}.engineBoard144{max-width:440px;margin:auto}.enginePanel144{padding:4px}.engineGrid144 .row140 button{flex:1 1 auto}}
