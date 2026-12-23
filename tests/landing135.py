@@ -33,11 +33,11 @@ def check(engine, base):
         page.goto(base)
         links = page.locator("#landing86 .info131 a")
         socials = page.locator("#landing86 .social136 a")
-        expect(links).to_have_text(["About","Game demo","Privacy","Terms"])
+        expect(links).to_have_text(["About","Privacy policy","Terms of use"])
         expect(socials).to_have_text(list(targets))
         page.evaluate("document.fonts.ready")
         def measure_rows():
-            return page.locator("#landing86 .linkRows136 a").evaluate_all("""list => list.map(el => {
+            return page.locator("#landing86 footer a").evaluate_all("""list => list.map(el => {
               const r = el.getBoundingClientRect();
               const style = getComputedStyle(el);
               const label = el.querySelector('span') || el;
@@ -59,11 +59,11 @@ def check(engine, base):
             page.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(1))))")
             # Both rows must be measured in the same frame while the board resizes.
             boxes=measure_rows()
-            assert len(boxes)==len(targets)+4
-            row,info=boxes[:len(targets)],boxes[len(targets):]
+            assert len(boxes)==len(targets)+3
+            info,row=boxes[:3],boxes[3:]
             mid=check_row(row,3,min_width=43.9)
             other=check_row(info,8)
-            assert other-mid>=43 and other-info[0]["h"]/2 >= mid+row[0]["h"]/2-0.1,(width,boxes)
+            assert mid-other>=43 and mid-row[0]["h"]/2 >= other+info[0]["h"]/2-0.1,(width,boxes)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             print(engine.name,width,"aligned, center",round(mid), flush=True)
         for i,(name,url) in enumerate(targets.items()):

@@ -8,7 +8,6 @@
   "honors": "Academy Honors",
   "login": "Sign in",
   "language": "Language",
-  "langNote": "Homepage and sign-in",
   "play": "Play chess.",
   "improve": "Get better.",
   "intro": "Find the move that changed your game. Try it again with your personal coach.",
@@ -97,7 +96,6 @@
   "op17": "Nimzo-Indian Defense",
   "op21": "Réti Opening",
   "op6": "Sicilian Najdorf",
-  "explore": "Explore the Academy",
   "puzzles": "Puzzles"
 };
   const languages={"en": "English", "ar": "العربية", "bn": "বাংলা", "de": "Deutsch", "es": "Español", "fa": "فارسی", "fil": "Filipino", "fr": "Français", "he": "עברית", "hi": "हिन्दी", "id": "Bahasa Indonesia", "it": "Italiano", "ja": "日本語", "ko": "한국어", "nb": "Norsk bokmål", "nl": "Nederlands", "pl": "Polski", "pt-BR": "Português (Brasil)", "ru": "Русский", "sv": "Svenska", "tr": "Türkçe", "uk": "Українська", "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"};
@@ -111,9 +109,7 @@
   const get=k=>{try{return localStorage.getItem("academy-public-"+k);}catch{return null;}};
   const save=(k,value)=>{try{localStorage.setItem("academy-public-"+k,value);}catch{}};
   let current="en",strings=en,request=0,loading;
-  const t=k=>k==="returning"
-    ? (current==="en"?"Already have an account? Sign in":strings.existing)
-    : strings[k]||en[k];
+  const t=k=>strings[k]||en[k];
   function label(b,k){
     b.dataset.label=k;b.title=t(k);b.setAttribute("aria-label",t(k));
   }

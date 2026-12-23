@@ -28,11 +28,15 @@ with sync_playwright() as playwright:
         assert not set(loads).intersection({'account.js','auth220.html','members81.js'})
         expect(tab.locator('dialog')).to_have_count(0)
         expect(tab.locator('#landing86 a[href="/demo/"]')).to_have_count(0)
-        expect(tab.locator('.actions86 > button')).to_have_text(['Try Interactive Demo','Explore the Academy'])
+        expect(tab.locator('.actions86 > button')).to_have_text(['Try Interactive Demo'])
         expect(tab.locator('.actions86 .gold86')).to_have_id('tryMate')
         expect(tab.locator('#landing86 [data-auth=join]')).to_have_count(1)
         expect(tab.locator('#founding86 .gold86')).to_have_text('Create free account')
-        expect(tab.locator('#founding86 a[data-auth=login]')).to_have_text('Already have an account? Sign in')
+        expect(tab.locator('#landing86 [data-auth=login]')).to_have_count(1)
+        expect(tab.locator('#bar90 .links86')).to_be_visible()
+        expect(tab.locator('#landing86 .quick90')).to_have_count(0)
+        expect(tab.locator('footer .social136 a[href^="https://"][target="_blank"][rel="noopener noreferrer"]')).to_have_count(5)
+        expect(tab.locator('footer a')).to_have_count(8)
         controls = tab.locator('#closeMate,#close86,#zoom86')
         expect(controls).to_have_count(0)
         for i in range(2):
@@ -77,11 +81,17 @@ with sync_playwright() as playwright:
         expect(controls).to_have_count(0)
         expect(tab.locator('dialog')).to_have_count(0)
         assert not set(loads).intersection({'account.js','auth220.html','members81.js'})
+        for target in ['openings90','lesson86']:
+            tab.click('#tryMate')
+            expect(tab.locator('#mateDemo .quick90 button')).to_have_count(3)
+            tab.click(f'#mateDemo [data-visit="{target}"]')
+            expect(tab.locator('#'+target)).to_be_focused()
+            expect(tab.locator('dialog')).to_have_count(0)
         tab.click('#language90')
         tab.click('#dismiss90')
         expect(tab.locator('dialog')).to_have_count(0)
-        for selector, action in [('.required86 a','login'),('#founding86 button[data-auth=join]','join'),
-                                 ('#login86','login'),('.required86 a','login')]:
+        for selector, action in [('#login86','login'),('#founding86 button[data-auth=join]','join'),
+                                 ('#login86','login'),('#founding86 button[data-auth=join]','join')]:
             tab.click(selector)
             expect(tab).to_have_url(BASE)
             expect(tab.locator('#access90[open]')).to_be_visible()

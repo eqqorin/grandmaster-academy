@@ -52,8 +52,12 @@
     if(cls)item.className=cls;
     return item;
   };
-  root.querySelectorAll("[data-practice]").forEach(btn=>btn.onclick=()=>location.assign("?go="+btn.dataset.practice));
-  root.querySelectorAll("[data-visit]").forEach(btn=>btn.onclick=()=>{
+  // The puzzle shortcuts are mounted only while its dialog is open.
+  root.addEventListener("click",event=>{
+    const btn=event.target.closest("[data-visit],[data-practice]");
+    if(!btn)return;
+    btn.closest("dialog")?.close();
+    if(btn.dataset.practice)return location.assign("?go="+btn.dataset.practice);
     const section=el(btn.dataset.visit);
     section.focus({preventScroll:true});
     section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
@@ -251,7 +255,13 @@
       draw(false);
       board.querySelector('[tabindex="0"]').focus({preventScroll:true});
     };
-    dialog.querySelector("#closeMate").onclick=()=>dialog.close();
+    dialog.querySelector("#closeMate").onclick=async()=>{
+      if(!reduced.matches && dialog.animate){
+        const exit=dialog.animate([{opacity:1},{opacity:0,transform:"translateY(6px)"}],120);
+        await exit.finished.catch(()=>{});
+      }
+      if(dialog.open)dialog.close();
+    };
     dialog.onclose=()=>dialog.remove();
     draw(false);
     refresh(dialog);
