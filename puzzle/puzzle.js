@@ -258,6 +258,8 @@ async function action(kind,uci){
 function play(m){
   if(done||busy)return;
   track("puzzles");
+  window.academySound?.move(m);
+  const before=current.path.length, started=performance.now();
   // Show the player's legal move while the server checks it. Only its response scores.
   if(!practice){
     from="";
@@ -267,7 +269,11 @@ function play(m){
     feedback("Checking…");
   }
   action("move",m.lan).then(solved=>{
+    const delay=Math.max(0,155-(performance.now()-started));
+    if(current.path.length===before+2)window.academySound?.move(last,delay);
+    if(current.verdict==="miss")setTimeout(()=>window.academySound?.play("incorrect"),delay);
     if(!solved || !done || busy || window.inMatch)return;
+    setTimeout(()=>window.academySound?.play("win"),delay);
     track("completed");
     window.previousPuzzle97?.({fen:current.fen,moves:current.path,title:document.querySelector("h1").textContent},"daily");
     // A challenge link identifies one specific position. Keep its result visible.

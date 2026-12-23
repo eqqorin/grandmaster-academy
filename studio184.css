@@ -343,3 +343,10 @@ body.member94[data-ui] #dashboard62 .deck78 #recommend78:is([data-bot124]):not([
   background:var(--ui-panel)!important;min-height:0;color:var(--ui-text);
 }
 body.member94[data-ui] #dashboard62 #gate124 {background:var(--ui-panel)!important}
+
+#analysisBoard #board66 {position:relative;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#board66 > svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.84;z-index:8}
+#tools185 {margin-block:10px}
+#tools185 .controls {display:flex;flex-wrap:wrap;gap:6px}
+#tools185 :is(button,select) {flex:1 1 auto;width:auto;min-height:44px}
+#tools185 small {display:block;line-height:1.4;margin-top:6px}

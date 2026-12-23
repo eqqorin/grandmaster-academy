@@ -478,7 +478,7 @@ function play(m) {
     return;
   }
   game.move(m.lan);
-  window.academySound?.play(m.captured ? "capture" : "move");
+  window.academySound?.move(m);
   if (game.isCheckmate() || game.history().length === card.line.length) {
     solve();
     return;
@@ -492,7 +492,8 @@ function play(m) {
   for (const b of actions.querySelectorAll("button")) b.disabled = true;
   timer = setTimeout(() => {
     if (!active) return;
-    game.move(reply);
+    const response=game.move(reply);
+    window.academySound?.move(response);
     waiting = false;
     draw();
     note("Your turn. Finish the line.");
@@ -500,6 +501,7 @@ function play(m) {
   }, 390);
 }
 function solve() {
+  window.academySound?.delayed?.("win",160);
   const result = {
     moves: game.history({ verbose: true }).map((m) => m.lan),
     first: attempt.first,

@@ -91,6 +91,7 @@
     span.style.position="";span.style.inset="";span.style.width="";span.style.height="";span.style.pointerEvents="";
     if(cfg.piece==="royalStaunton"){if(span.dataset.vector!=="royal"+ix){span.dataset.vector="royal"+ix;span.style.filter="none";span.replaceChildren(royalPiece(ix));}return;}
     if (
+      Object.hasOwn(window.academyFamilies,cfg.piece) ||
       cfg.piece === "sculpt93" ||
       cfg.piece === "etched" ||
       cfg.piece === "vector" ||
@@ -167,6 +168,7 @@
   }
   E("pieceChoice").add(new Option("Royal Staunton 3D","royal3d"));
   E("pieceChoice").add(new Option("Royal Staunton — Gold & Obsidian","royalStaunton"));
+  for(const [key,name] of Object.entries(window.academyFamilies)) E("pieceChoice").add(new Option(name+" · 2D",key));
   let p = E("appearancePreview");
   let rows = ["♜♞♝♛♚♝♞♜", "♟♟♟♟♟♟♟♟", "", "", "", "", "♙♙♙♙♙♙♙♙", "♖♘♗♕♔♗♘♖"];
   for (let i = 0; i < 64; i++) {

@@ -879,15 +879,17 @@ function submit(m) {
     draw();
     return;
   }
-  window.academySound?.play(step + 1 >= item[2].length || game.isGameOver() ? "win" : m.captured ? "capture" : "move");
+  window.academySound?.move(m);
   step++;
   if (step < item[2].length && !game.isGameOver()) {
     let reply = game.move(item[2][step++]);
+    window.academySound?.move(reply,165);
     bookmark85();
     el("outcome").textContent =
       "Opponent played " + reply.san + ". " + (chapter>=0 && !exam.length && item[7]?.[step/2-1] || "Find the continuation.");
   } else {
     finished = true;
+    window.academySound?.delayed?.("win",160);
     bookmark85(true);
     // Ordinary Lab solves already emit solved123 through previousPuzzle97.
     if (!labMode()) window.dispatchEvent(new Event(chapter>=0 || exam.length ? "lessonFinished125" : "puzzleSolved125"));

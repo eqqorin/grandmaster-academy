@@ -78,7 +78,12 @@
       }
     } catch {}
   }
-  window.academySound={play,finish, getSettings:()=>({...settings}), configure(next){
+  window.academySound={play,finish,delayed(cue,ms){if(settings.enabled&&settings.volume)setTimeout(()=>play(cue),ms)},move(m,delay=0){
+    if(!m || !settings.enabled || !settings.volume)return;
+    const cue=/[+#]$/.test(m.san)?"check":m.san.startsWith("O-O")?"castle":m.captured?"capture":"move";
+    if(delay)setTimeout(()=>play(cue),delay);
+    else play(cue);
+  }, getSettings:()=>({...settings}), configure(next){
     if(typeof next.enabled==="boolean")settings.enabled=next.enabled;
     if(Number.isFinite(next.volume))settings.volume=Math.max(0,Math.min(1,next.volume));
     try{localStorage.setItem(key,JSON.stringify(settings));}catch{}

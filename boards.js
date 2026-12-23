@@ -212,6 +212,76 @@ function loadQuiz() {
   init(queue[quiz].fen);
   render();
 }
+import {marks} from "./studio140.js?v=185";
+const surface=el("board66");
+const tools185=el("tools185");
+let gesture, suppress=false;
+function cancelGesture(){
+  if(gesture?.ghost)gesture.ghost.remove();
+  gesture=null;
+}
+surface.oncontextmenu=e=>{if(active==="analysisBoard")e.preventDefault()};
+surface.addEventListener("click",e=>{
+  if(suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+surface.onpointerdown=e=>{
+  if(active!=="analysisBoard"||!e.isPrimary||![0,2].includes(e.button))return;
+  suppress=false;
+  const tile=e.target.closest("[data-square]");
+  if(!tile)return;
+  const from=tile.dataset.square;
+  const drawMode=e.button===2||el("ink185").value!=="move";
+  if(!drawMode&&game.get(from)?.color!==game.turn())return;
+  gesture={from,tile,x:e.clientX,y:e.clientY,id:e.pointerId,drawMode,node:cursor};
+  if(drawMode)e.preventDefault();
+};
+surface.onpointercancel=cancelGesture;
+window.addEventListener("blur",cancelGesture);
+surface.onpointermove=e=>{
+  const g=gesture;
+  if(!g||g.id!==e.pointerId)return;
+  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<5&&!g.drag)return;
+  if(!g.drag){
+    surface.setPointerCapture(e.pointerId);
+    g.drag=true;
+    if(!g.drawMode){
+      const size=g.tile.getBoundingClientRect().width;
+      const ghost=g.ghost=document.createElement("div");
+      ghost.setAttribute("aria-hidden","true");
+      ghost.append(window.academyPiece(types.indexOf(expand(game.fen())[squareIndex(g.from)])));
+      ghost.style.cssText='position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);width:'+size+'px;height:'+size+'px';
+      ghost.firstChild.style.width="100%";
+      document.body.append(ghost);
+    }
+  }
+  if(g.ghost){g.ghost.style.left=e.clientX+"px";g.ghost.style.top=e.clientY+"px"}
+};
+function squareIndex(s){return (8-Number(s[1]))*8+"abcdefgh".indexOf(s[0])}
+window.addEventListener("pointerup",e=>{
+  const g=gesture;
+  if(!g||e.pointerId!==g.id)return;
+  cancelGesture();
+  if(!g.drawMode&&!g.drag)return;
+  suppress=true;
+  const dest=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-square]");
+  if(!dest||!surface.contains(dest)||cursor!==g.node||active!=="analysisBoard")return;
+  const to=dest.dataset.square;
+  if(g.drawMode){
+    const color=e.shiftKey?"R":e.altKey?"B":e.button===2?"G":el("ink185").value;
+    const id=color+g.from+(to===g.from?"":to);
+    const list=cursor.marks??=[];
+    if(list.includes(id))cursor.marks=list.filter(mark=>mark!==id);
+    else if(list.length<128)list.push(id);
+    selection="";draw();
+  }else if(g.from!==to){
+    const legal=game.moves({square:g.from,verbose:true});
+    if(!legal.some(m=>m.to===to))return;
+    selection=g.from;tap(squareIndex(to),legal);
+  }
+},true);
+el("clear185").onclick=()=>{delete cursor.marks;draw()};
+el("ink185").onchange=()=>{selection="";draw()};
+
 function draw() {
   const root = el("board66"),
     edit = active === "editor",
@@ -252,6 +322,8 @@ function draw() {
     );
     if (k % 8 === 0 || k >= 56) add(b, "span", s).className = "coord";
   }
+  tools185.hidden=active!=="analysisBoard";
+  if(!tools185.hidden)marks(root,cursor,flipped);
 }
 function tap(i, targets) {
   if (active === "editor") {
@@ -305,6 +377,7 @@ function play(m) {
     return;
   }
   game.move(m.lan);
+  window.academySound?.move(m);
   let child = cursor.next.find((n) => n.move === m.lan);
   if (!child) {
     child = { parent: cursor, move: m.lan, san: m.san, next: [] };

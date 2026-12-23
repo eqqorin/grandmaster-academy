@@ -201,7 +201,7 @@ function commitMove(m) {
   if (!active) return;
   tick();
   if (!active || busy) return;
-  if (ranked) return server("move", m.lan);
+  if (ranked) {window.academySound?.move(m);return server("move", m.lan);}
   // The board may offer another immediate mate besides the published line.
   // SAN comes from the legal moves generated for this exact position.
   const mate = m.san.endsWith("#");
@@ -212,15 +212,16 @@ function commitMove(m) {
     return next();
   }
   game.move(m.lan);
-  window.academySound?.play("move");
+  window.academySound?.move(m);
   step = mate ? row[2].length : step + 1;
   if (step < row[2].length) {
-    game.move(row[2][step++]);
+    const reply=game.move(row[2][step++]);
+    window.academySound?.move(reply,165);
   }
   if (step === row[2].length) {
     score++;
     window.dispatchEvent(new Event("rushSolved125"));
-    window.academySound?.play("win");
+    window.academySound?.delayed?.("win",160);
     return next();
   }
   from = null;
@@ -330,7 +331,7 @@ async function server(action, uci = null) {
     score = data.score;
     misses = data.strikes;
     if (action === "move" && data.result === "solved") window.dispatchEvent(new Event("rushSolved125"));
-    const sound = { solved: "win", miss: "incorrect", reply: "move" }[
+    const sound = { solved: "win", miss: "incorrect" }[
       data.result
     ];
     if (sound) window.academySound?.play(sound);
@@ -353,6 +354,7 @@ async function server(action, uci = null) {
     game = new Chess(data.fen);
     if (action === "start" || action === "resume") window.dispatchEvent(new Event("rushStarted125"));
     for (const move of data.history || []) game.move(move);
+    if(action==="move"&&data.result==="reply")window.academySound?.move(game.history({verbose:true}).at(-1),100);
     row = [null, data.fen];
     run = data;
     active = ranked = true;

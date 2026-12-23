@@ -15,7 +15,7 @@ function choices(el,title,pairs,value,fn){
   for(const [key,name] of pairs)n.add(new Option(name,key));
   n.value=value;n.onchange=()=>fn(n.value);return n;
 }
-function marks(el,node,flipped){
+export function marks(el,node,flipped){
   if(!node.marks?.length)return;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 800 800');svg.setAttribute('aria-hidden','true');el.append(svg);
@@ -26,7 +26,8 @@ function marks(el,node,flipped){
   for(const mark of node.marks){
     const [x,y]=point(mark.slice(1)),arrow=mark.length===5;
     const shape=document.createElementNS(svg.namespaceURI,arrow?'path':'circle');
-    shape.setAttribute('fill',arrow?colors[mark[0]]:'none');
+    shape.setAttribute('fill',colors[mark[0]]);
+    if(!arrow)shape.setAttribute('fill-opacity','.23');
     if(arrow){
       const [a,b]=point(mark.slice(3)),d=Math.hypot(a-x,b-y);
       shape.setAttribute('transform','translate('+x+' '+y+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')');
@@ -105,26 +106,39 @@ export function mountStudio(host,book,options={}){
     }
     if(!quiz||quiz.answered)marks(board,node,flipped);
   }
-  board.onpointerdown=e=>{down=e.button===0?e.target.closest('[data-st-square]')?.dataset.stSquare:''};
-  board.onpointercancel=()=>down='';
+  let right='';
+  board.oncontextmenu=e=>{if(editable&&!quiz)e.preventDefault()};
+  board.onpointerdown=e=>{
+    right=editable&&!quiz&&e.button===2?e.target.closest('[data-st-square]')?.dataset.stSquare:'';
+    down=e.button===0?e.target.closest('[data-st-square]')?.dataset.stSquare:''};
+  board.onpointercancel=()=>right=down='';
   board.onpointerup=e=>{
     const dest=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-st-square]')?.dataset.stSquare;
+    const start=right;right='';
+    if(start&&editable&&!quiz&&e.button===2){
+      if(!dest||!board.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
+      const id=(e.shiftKey?'R':e.altKey?'B':'G')+start+(dest===start?'':dest);
+      toggleMark(id);source='';draw();return;
+    }
     const origin=down;down='';
     if(origin&&dest&&origin!==dest&&(tool==='arrow'||(tool==='move'&&game.get(origin)?.color===game.turn()))){
       source=origin;select(dest);
     }
   };
+  function toggleMark(id){
+    node.marks??=[];
+    if(node.marks.includes(id))node.marks=node.marks.filter(m=>m!==id);
+    else if(node.marks.length<128)node.marks.push(id);
+    if(!node.marks.length)delete node.marks;
+    change();
+  }
   function select(s){
     if(promotion||quiz?.answered)return;
     if(tool!=='move'){
       if(tool==='arrow'&&!source){source=s;draw();tell('Choose the arrow tip.');return}
       const id=color+(tool==='arrow'?source:'')+s;
       if(source!==s){
-        node.marks??=[];
-        if(node.marks.includes(id))node.marks=node.marks.filter(m=>m!==id);
-        else if(node.marks.length<128)node.marks.push(id);
-        if(!node.marks.length)delete node.marks;
-        change();
+        toggleMark(id);
       }
       source='';draw();tell('');return;
     }
@@ -158,6 +172,7 @@ export function mountStudio(host,book,options={}){
     const existing=node.kids.find(k=>k.san===m.san);
     if(!existing&&!editable){draw();tell('This line is outside the shared study.');return}
     const next=existing||append(node,m.san);
+    window.academySound?.move(m);
     if(!existing)change();
     jump([...path,next]);
   }

@@ -44,7 +44,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   await send('install');await send('activate');
   assert.deepEqual(removed,oldNames.map(n=>prefix+n));
   assert.ok(installed.includes('workspace140.css?v=154'));
-  assert.ok(installed.includes('studio184.css?v=184')&&read('index.html').includes('studio184.css?v=184'));
+  assert.ok(installed.includes('studio184.css?v=185')&&read('index.html').includes('studio184.css?v=185'));
   assert.ok(files.includes('navigation.js?v=184')&&read('index.html').includes('navigation.js?v=184'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
@@ -61,7 +61,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));
   assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('practice-bot139.js').includes('./practice-history177.js'));
   assert.ok(files.includes('arena.js?v=177')&&html.includes('arena.js?v=177'));
-  for(const name of ['workspace140.js?v=170','workspace140.css?v=154']){
+  for(const name of ['workspace140.js?v=185','workspace140.css?v=154']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
   for(const path of ['workspace140.js','workspace140.css','coach140.js','opening-coach182.js','coach-focus153.js','weekly142.js','archive142.js','tablebase-drill161.js','curriculum142.js','positions143.js','my-positions143.js','analysis144.js','multi-engine144.js','review145.js']){

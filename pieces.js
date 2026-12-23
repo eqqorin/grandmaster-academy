@@ -65,3 +65,44 @@ const heritagePiece = (ix, minimal) => {
     return templates.get(ix).cloneNode(true);
   };
 })();
+// Original 48-unit silhouettes. Each family defines its own crown, foot and cut.
+(() => {
+  const families={
+    spire:["Spire",.86,1.8,"M8 44L13 37H35L40 44Z","M9 10L18 19L24 4L30 19L39 10L33 28H15Z"],
+    bastion:["Bastion",1.06,2.4,"M7 44V39H11V36H37V39H41V44Z","M9 9H14V17H20V6H28V17H34V9H39L34 28H14Z"],
+    harbor:["Harbor",1,1.65,"M7 44Q6 36 17 36H31Q42 36 41 44Z","M14 28Q3 7 13 9Q19 9 19 18Q16 6 24 5Q32 6 29 18Q29 9 35 9Q45 7 34 28Z"],
+    facet:["Facet",.98,2,"M6 42L15 35H33L42 42L38 45H10Z","M8 13L13 7L19 17L24 4L29 17L35 7L40 13L33 28H15Z"],
+    ribbon:["Ribbon",.94,1.9,"M8 44Q7 40 14 39L11 36H37L34 39Q41 40 40 44Z","M9 7Q10 21 19 17L24 4L29 17Q38 21 39 7Q44 16 33 28H15Q4 16 9 7Z"]
+  };
+  window.academyFamilies=Object.fromEntries(Object.entries(families).map(([k,v])=>[k,v[0]]));
+  const original=window.academyPiece, cache=new Map();
+  const initial=window.academyBoardTheme?.read().piece;
+  window.academyPiece=(ix,...args)=>{
+    const style=document.body?.dataset.pieceStyle||initial;
+    if(!Object.hasOwn(families,style))return original(ix,...args);
+    const key=style+ix;
+    if(!cache.has(key)){
+      const [,width,weight,foot,crown]=families[style],dark=ix>=6;
+      const ink=dark?'#f2eada':'#202531',fill=dark?'#202531':'#fffaf0';
+      const sharp=style==='facet'||style==='bastion';
+      const neck=sharp?'M11 38L17 30V20H31V30L37 38Z':'M11 38Q20 31 16 20H32Q28 31 37 38Z';
+      const heads=[
+        'M22 4H26V8H31V12H26V18H22V12H17V8H22ZM24 19C10 7 4 20 15 27H33C44 20 38 7 24 19Z',
+        crown,
+        sharp?'M24 4L36 19L30 27H18L12 19Z':'M24 4C16 11 7 20 18 27H30C41 20 32 11 24 4Z',
+        'M11 23V7H17V13H21V7H27V13H31V7H37V23Z',
+        sharp?'M11 37L23 24L12 28L7 22L17 12L15 5L24 10L31 9L38 21L37 37Z':'M11 37Q13 32 24 23L12 28L7 22L17 12L15 5L24 10Q40 9 37 37Z',
+        sharp?'M24 10L33 19L24 28L15 19Z':'M24 10A8 8 0 1 1 23.99 10Z'
+      ];
+      const kind=ix%6;
+      const details=['M24 19V25','M19 21L21 25M29 21L27 25','M29 12L23 20','M15 19H33','M18 17H20M27 14Q34 19 32 31','M19 27H29'];
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true');svg.dataset.family=style;
+      svg.innerHTML='<g transform="translate('+(24-24*width)+' 0) scale('+width+' 1)" fill="'+fill+'" stroke="#151923" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+weight+'">'+
+        (kind===4?'':'<path d="'+neck+'"/>')+'<path d="'+heads[kind]+'"/><path d="'+foot+'"/>'+
+        '<path fill="none" stroke="'+ink+'" d="'+details[kind]+(kind===4?'':'M17 29H31')+(style==='ribbon'?'M15 39Q24 34 33 39M15 39Q24 44 33 39':'M14 40H34')+'"/></g>';
+      cache.set(key,svg);
+    }
+    return cache.get(key).cloneNode(true);
+  };
+})();
