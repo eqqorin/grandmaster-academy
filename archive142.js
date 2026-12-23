@@ -37,13 +37,16 @@ async function loadGame(d,i){
   return describeGame(d,i,(await parts.get(k))[i%d.per]);
 }
 export function searchGames({d,players,events,openings},filter={}){
-  const {q='',field='all',color='both',result='',year='',min=0,order='newest'}=filter;
+  const {q='',field='all',color='both',result='',year='',min=0,order='newest',playerId=null,openingId=null}=filter;
   const terms=fold(q).trim().split(/\s+/).filter(Boolean);
   const found=[];
   for(let i=0;i<d.rows.length;i++){
     const [w,b,day,wr,br,res,o,eco,event]=d.rows[i];
     if(year&&Math.floor(day/10000)!==+year||result!==''&&+result!==res||Math.min(wr,br)<+min)continue;
-    if(terms.length&&!terms.every(t=>{
+    if(playerId!==null&&!(color!=='black'&&w===playerId||color!=='white'&&b===playerId)||openingId!==null&&o!==openingId)continue;
+    // In player mode all words must belong to the same eligible name.
+    if(field==='player'&&terms.length&&!(color!=='black'&&terms.every(t=>players[w].includes(t))||color!=='white'&&terms.every(t=>players[b].includes(t))))continue;
+    if(field!=='player'&&terms.length&&!terms.every(t=>{
       const player=color!=='black'&&players[w].includes(t)||color!=='white'&&players[b].includes(t);
       if(field==='player')return player;
       if(field==='event')return events[event].includes(t);
@@ -56,6 +59,29 @@ export function searchGames({d,players,events,openings},filter={}){
   const rows=d.rows;
   const cmp={newest:(a,b)=>b[2]-a[2],oldest:(a,b)=>a[2]-b[2],strength:(a,b)=>b[3]+b[4]-a[3]-a[4],short:(a,b)=>a[9]-b[9]}[order];
   return found.sort((a,b)=>cmp(rows[a],rows[b])||a-b);
+}
+// Exact archive identity and color, not a guess from a partial name.
+export function playerCandidates(index,query){
+  const terms=fold(query).trim().split(/\s+/).filter(Boolean);
+  if(terms.join('').length<2)return [];
+  return index.players.map((name,id)=>({id,name: index.d.players[id],folded:name}))
+    .filter(p=>terms.every(t=>p.folded.includes(t)))
+    .sort((a,b)=>Number(b.folded===terms.join(' '))-Number(a.folded===terms.join(' '))||a.folded.localeCompare(b.folded)||a.id-b.id);
+}
+export function openingProfile(index,id,color='white',year=''){
+  const d=index.d;
+  if(!Number.isInteger(id)||id<0||id>=d.players.length||!['white','black'].includes(color))throw Error('Select an exact player and color.');
+  let total=0,first=null,last=null;
+  const groups=new Map();
+  for(const r of d.rows){
+    if(r[color==='white'?0:1]!==id||year&&Math.floor(r[2]/10000)!==Number(year))continue;
+    const opening=r[6],group=groups.get(opening)||{id:opening,name:d.openings[opening],games:0,wins:0,draws:0,losses:0};
+    group.games++;total++;
+    if(r[5]===0)group.draws++;else if(r[5]===(color==='white'?1:-1))group.wins++;else group.losses++;
+    first=first===null?r[2]:Math.min(first,r[2]);last=last===null?r[2]:Math.max(last,r[2]);
+    groups.set(opening,group);
+  }
+  return {id,name:d.players[id],color,year,total,first,last,openings:[...groups.values()].sort((a,b)=>b.games-a.games||a.name.localeCompare(b.name)||a.id-b.id)};
 }
 export function describeGame(d,id,record){
   const [w,b,day,wr,br,res,o,eco,e,len]=d.rows[id];
@@ -159,6 +185,51 @@ export function mountModern(host,{view,create,initialFen='',allowed=async()=>!wi
     }
     line.onsubmit=e=>{e.preventDefault();find()};
     fen.oninput=()=>{++posRun;lookup.disabled=false;if(matches){matches=null;move='';reset()}posMessage.textContent='Find position to apply this FEN.'};
+    const prep=add(content,'details','','prep154 position143');
+    add(prep,'summary','Opponent preparation');
+    add(prep,'p','Find a named player in this tournament archive and inspect their recorded openings and results by color and year. This is historical evidence, not a prediction.');
+    const playerForm=add(prep,'div','','row140');
+    const playerName=add(playerForm,'input');playerName.type='search';playerName.maxLength=80;playerName.placeholder='Search player name';playerName.setAttribute('aria-label','Preparation player name');
+    const pickPlayer=add(playerForm,'select');pickPlayer.setAttribute('aria-label','Exact archive player');
+    const prepColor=add(playerForm,'select');prepColor.setAttribute('aria-label','Preparation player color');
+    for(const value of ['white','black'])prepColor.add(new Option(value[0].toUpperCase()+value.slice(1),value));
+    const prepYear=add(playerForm,'select');prepYear.setAttribute('aria-label','Preparation year');
+    prepYear.add(new Option('All years',''));for(const y of index.years)prepYear.add(new Option(String(y),String(y)));
+    const prepMessage=add(prep,'small');prepMessage.setAttribute('role','status');
+    const prepResults=add(prep,'div','','positionRows143');
+    function prepMatches(){
+      const matches=window.inMatch?[]:playerCandidates(index,playerName.value);
+      pickPlayer.replaceChildren();pickPlayer.add(new Option('Choose exact archive player',''));
+      for(const p of matches.slice(0,30))pickPlayer.add(new Option(p.name,String(p.id)));
+      pickPlayer.value='';prepResults.replaceChildren();prepMessage.textContent=matches.length?
+        matches.length+' matching archive names. Choose the exact player.'+(matches.length>30?' Showing 30; refine the name.':''):
+        window.inMatch?'Finish online games first.':playerName.value.trim().length>=2?'No matching archive names.':'Enter at least two characters of a player name.';
+    }
+    function prepReport(){
+      prepResults.replaceChildren();
+      if(window.inMatch){prepMessage.textContent='Finish online games first.';return}
+      if(pickPlayer.value===''){prepMessage.textContent='Choose the exact player.';return}
+      const p=openingProfile(index,Number(pickPlayer.value),prepColor.value,prepYear.value);
+      prepMessage.textContent=p.name+' as '+p.color+' · '+p.total+' recorded game'+(p.total===1?'':'s')+
+        (p.total?' · '+date(p.first)+' to '+date(p.last):'');
+      if(!p.total)return;
+      for(const o of p.openings.slice(0,10)){
+        const row=add(prepResults,'div','','row140');
+        const detail=add(row,'div');add(detail,'strong',o.name);
+        add(detail,'small',o.games+' games · '+Math.round(100*o.games/p.total)+'% of sample · '+o.wins+' W / '+o.draws+' D / '+o.losses+' L');
+        const use=button(row,'View games',()=>{
+          if(window.inMatch)return;
+          clearTimeout(timer);++posRun;lookup.disabled=false;matches=null;move='';fen.value='';posMessage.textContent='';
+          current={q:p.name,field:'player',color:p.color,result:'',year:p.year,order:'newest',min:0,page:0,playerId:p.id,openingId:o.id};
+          query.value=current.q;for(const k in fields)fields[k].value=current[k];
+          reset();bar.scrollIntoView?.({block:'nearest'});
+        });use.setAttribute('aria-label','View games · '+o.name);
+      }
+      if(p.openings.length>10)add(prepResults,'small','Top ten of '+p.openings.length+' recorded opening names.');
+      if(p.total<10)add(prepResults,'small','Small sample; do not treat these frequencies as reliable predictions.');
+    }
+    playerName.oninput=prepMatches;pickPlayer.onchange=prepColor.onchange=prepYear.onchange=prepReport;
+    prepMatches();
     const inputs=add(content,'div','','row140');
     const query=add(inputs,'input');query.type='search';query.value=current.q;query.maxLength=80;
     query.placeholder='Player, opening, ECO or tournament';query.setAttribute('aria-label','Search modern master games');
@@ -167,7 +238,7 @@ export function mountModern(host,{view,create,initialFen='',allowed=async()=>!wi
     function choices(key,label,pairs){
       const s=add(selects,'select');fields[key]=s;s.setAttribute('aria-label',label);
       for(const [value,name] of pairs)s.add(new Option(name,value));
-      s.value=current[key];s.onchange=()=>{current[key]=s.value;reset()};
+      s.value=current[key];s.onchange=()=>{current[key]=s.value;if(key==='field'){delete current.playerId;delete current.openingId;}reset()};
     }
     choices('field','Search in',[['all','All fields'],['player','Player name'],['event','Tournament'],['opening','Opening or ECO']]);
     choices('color','Player color',[['both','Either color'],['white','White'],['black','Black']]);
@@ -211,14 +282,15 @@ export function mountModern(host,{view,create,initialFen='',allowed=async()=>!wi
       render();
     }
     query.oninput=()=>{
-      clearTimeout(timer);current.q=query.value;
+      clearTimeout(timer);current.q=query.value;delete current.playerId;delete current.openingId;
       timer=setTimeout(()=>{if(box.isConnected)reset()},180);
     };
     function render(){
       run++;list.replaceChildren();
       const start=current.page*pageSize;
       previous.disabled=!start;next.disabled=start+pageSize>=found.length;
-      count.textContent=found.length?(start+1)+'–'+Math.min(start+pageSize,found.length)+' of '+found.length.toLocaleString('en-US'):'No matching games. Clear a filter to see more.';
+      count.textContent=(found.length?(start+1)+'–'+Math.min(start+pageSize,found.length)+' of '+found.length.toLocaleString('en-US'):'No matching games. Clear a filter to see more.')+
+        (current.playerId!=null?' · '+d.players[current.playerId]+(current.openingId!=null?' · '+d.openings[current.openingId]:''):'');
       for(const id of found.slice(start,start+pageSize)){
         const g=describeGame(d,id),article=add(list,'article');
         const copy=add(article,'div');

@@ -148,3 +148,9 @@ body .stats141 .up141{color:var(--ui-accent);font-weight:650}
 .position151 summary{cursor:pointer;color:var(--ui-accent);min-height:32px;padding:6px 0}
 .position151 p{overflow-wrap:anywhere}
 .enginePanel144 button:focus-visible,.enginePanel144 select:focus-visible,.position151 summary:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+
+.prep154>summary{color:var(--ui-text);font-size:16px;font-weight:700;min-height:42px;padding:7px 0;cursor:pointer}
+.prep154 .positionRows143 .row140>div{flex:1 1 170px;min-width:0}
+.prep154 .positionRows143 strong,.prep154 .positionRows143 small{display:block;overflow-wrap:anywhere}
+.prep154 .row140 select{min-width:0;max-width:100%;min-height:44px;text-overflow:ellipsis}
+.prep154 :is(summary,button,select,input):focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
