@@ -1,4 +1,4 @@
-name: v145 release parity checks
+name: v146 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -19,7 +19,7 @@ jobs:
           node-version: 24
       - run: |
           node tests/analysis144.mjs --real
-          node --test tests/review145.mjs
+          node --test tests/review145.mjs tests/connection146.mjs
           node tests/positions143.mjs --real
           node tests/archive142.mjs
           node tests/coach142.mjs

@@ -11,10 +11,10 @@ function make(){
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.equal(name,prefix+'145');
+        assert.equal(name,prefix+'146');
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
           put:async(r,res)=>saved.set(r.url,res),
@@ -33,11 +33,12 @@ function make(){
   }
   return {files:temp.files142,send,removed,installed,fetches};
 }
-test('v145 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v146 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144']);
+  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145']);
   assert.ok(installed.includes('workspace140.css?v=144'));
+  assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
   assert.ok(installed.includes('board-access144.js')&&installed.includes('board-access144.css'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
@@ -66,5 +67,6 @@ test('public game data caches on first use, credentials, peer information and no
   for(let i=0;i<2;i++)assert.equal(await (await get('assets/masters142/games-101.json')).text(),'test');
   assert.equal(fetches.length,1);assert.equal(fetches[0][1].credentials,'omit');
   await get('training.js?v=123');assert.equal(fetches.at(-1)[1].cache,'reload');
+  await get('online.js?v=125');assert.equal(fetches.at(-1)[1].cache,'reload');
 });
 

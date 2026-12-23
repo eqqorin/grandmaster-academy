@@ -8,6 +8,7 @@ import {premoves} from "./premove.js?v=139";
 import { Chess } from "./assets/chess.mjs";
 import { access, currentAccess, signedIn } from "./account.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
+import {createMatchConnection} from "./connection146.js";
 
 const endpoint = project + "/functions/v1/academy-public";
 // Co-locate the match handler with its database for the auth, budget and game calls.
@@ -75,6 +76,26 @@ window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("re
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
+const connection=createMatchConnection();
+function inputBlocked(){return connection.blocked(game?.id,navigator.onLine!==false)}
+function updateConnection(){
+  const panel=el("matchConnection146");
+  if(!panel)return;
+  const next=connection.describe(game?.id,{reachable:navigator.onLine!==false,stream:online,
+    preview:!!preview,waiting:!!game?.waiting,result:!!game?.result});
+  panel.hidden=!game||!!game.waiting||!!game.result;
+  if(panel.dataset.state!==next.state)panel.dataset.state=next.state;
+  const label=el("connectionMode146"),detail=el("connectionDetail146");
+  if(label.textContent!==next.text)label.textContent=next.text;
+  if(detail.textContent!==next.details)detail.textContent=next.details;
+  const blocked=!!live()&&inputBlocked();
+  if(liveRoot.getAttribute("aria-disabled")!==String(blocked))liveRoot.setAttribute("aria-disabled",String(blocked));
+  if(liveRoot.getAttribute("aria-busy")!==String(blocked))liveRoot.setAttribute("aria-busy",String(blocked));
+}
+function restrictUntilSnapshot(){
+  if(!live())return;
+  connection.requireSnapshot(game.id);cancelPickup();cancelSelection();updateConnection();
+}
 // The waiting room outlives individual polls. A stale import must never
 // attach a puzzle to another search or to a game that already started.
 let practice99;
@@ -149,7 +170,7 @@ export async function request(op, args = {}, controller = new AbortController())
     headers = { apikey: publishable, "Content-Type": "application/json" };
   if (!token) throw Error("Sign in to continue.");
   headers.Authorization = "Bearer " + token;
-  const timer = setTimeout(() => controller.abort(), 14000);
+  const timer = setTimeout(() => controller.abort(), op==="move"?5000:14000);
   try {
     const target = ["realm","kingdom"].includes(op) ? project+"/functions/v1/academy-kingdom"
       : matchOps.has(op) ? matchEndpoint : endpoint;
@@ -294,6 +315,7 @@ function watch(id) {
     if (packet?.topic !== channel || !packet.payload || game?.id !== id) return;
     if (!online && packet.event === "phx_reply" && packet.payload.status === "ok") {
       online = true;
+      updateConnection();
       reconnectDelay = 1000;
       // Catch changes between the original snapshot and joining the channel.
       if (busy) refreshDue = true;
@@ -310,10 +332,11 @@ function watch(id) {
     if (ws === socket) {
       clearInterval(heartbeat);
       online = false;
+      updateConnection();
       // A blocked socket must not start a tight reconnect loop. Poll independently.
       nextSocketAt = performance.now() + reconnectDelay;
       reconnectDelay = Math.min(reconnectDelay * 2, 30000);
-      schedule(game?.seconds >= 86400 ? 1500 : 750);
+      if(navigator.onLine!==false)schedule(game?.seconds >= 86400 ? 1500 : 750);
     }
   };
 }
@@ -329,6 +352,7 @@ function interval() {
   if (!visible || !live()) return online ? 4000 : 1200;
   const turn = board.turn(), waiting = turn !== game.side;
   const now = performance.now();
+  if (inputBlocked()) return 1000;
   if (!online || now - lastHeartbeat > 26000) return waiting ? 900 : 1200;
   if (document.hidden) return 30000; // visibilitychange requests an immediate snapshot
   const remaining = (turn === "w" ? game.white_ms : game.black_ms) - (now - displayedAt);
@@ -355,7 +379,13 @@ function schedule(delay) {
 function canSend() {
   return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
 }
+const positionWrites=new Set(["move","resign","offer","accept","decline"]);
 async function run(op, args = {}, reconnect = false) {
+  if(live()&&positionWrites.has(op)&&inputBlocked()){
+    status("Reconnect to confirm the position first.");
+    if(!busy&&visible&&navigator.onLine!==false)schedule(0);
+    return;
+  }
   if(trackingSearch()&&["queue","friend","join"].includes(op))return;
   if (op === "cancel" || op === "lobby") disposePractice99();
   if (busy) {
@@ -383,7 +413,8 @@ async function run(op, args = {}, reconnect = false) {
   busy = true;
   clearTimeout(poll);
   const seq = epoch,
-    start = performance.now();
+    start = performance.now(),
+    requestedPly=game?.id===args.id?game.moves.length:null;
   let retry = false, prepared;
   if (op === "lobby") clocks.disconnect();
   if (op !== "read" && op !== "move") status("Connecting…");
@@ -431,14 +462,15 @@ async function run(op, args = {}, reconnect = false) {
     if (["profile", "leaders", "lobby"].includes(op)) {
       if (data.active && op !== "leaders") {
         const current = await request("read", { id: data.active });
-        if (seq === epoch && visible) { showGame(current, 0); if(!current.waiting)loadMatchFlags(current); }
+        if (seq === epoch && ticket===flight && visible) { showGame(current, 0); if(!current.waiting)loadMatchFlags(current); }
       } else showLobby({ ...data, period: args.period });
     } else {
       const first = data.id !== game?.id;
       const joined = game?.waiting && !data.waiting;
       // A notification can arrive during an older background request. Its age
       // is unrelated to that request, especially during a blitz time scramble.
-      prepared = showGame(data, pushed ? 0 : Math.min(1500, (performance.now() - start) / 2));
+      prepared = showGame(data, pushed ? 0 : Math.min(1500, (performance.now() - start) / 2),
+        {kind:op,started:start,move:args.move,ply:requestedPly,pushed});
       if ((first || joined) && !data.waiting) loadMatchFlags(data);
     }
   } catch (err) {
@@ -455,11 +487,14 @@ async function run(op, args = {}, reconnect = false) {
     }
     disposePractice99();
     searchPreset = null;
+    if(live()&&(positionWrites.has(op)||op==="read"))restrictUntilSnapshot();
     cancelPickup();
     pre.clear();
     retry = true;
     if (!el("lobby").hidden && (err.message === "Failed to fetch" || err.name === "AbortError")) clocks.disconnect();
     status(
+      op==="move"&&live() ? "Move not confirmed. Checking the server position…" :
+      positionWrites.has(op)&&live() ? "Action not confirmed. Checking the server position…" :
       err.message === "Failed to fetch" || err.name === "AbortError"
         ? "Connection interrupted. Reconnect to check the position."
         : err.message,
@@ -509,7 +544,7 @@ async function run(op, args = {}, reconnect = false) {
       poll=setTimeout(()=>{if(visible && !game && !busy && !document.hidden && navigator.onLine)run("lobby");},5000);
     }
     else if (retry) {
-      if (op === "move") schedule(200);
+      if (navigator.onLine!==false && positionWrites.has(op)) schedule(200);
       else if (navigator.onLine !== false) schedule(3500);
     }
     else if (refreshDue) schedule(0);
@@ -572,6 +607,7 @@ function showLobby(data) {
   disconnect();
   preview = null;
   game = board = null;
+  connection.reset();updateConnection();
   window.inMatch = false;
   el("match").hidden = true;
   el("lobby").hidden = false;
@@ -646,7 +682,7 @@ function syncBoard(next) {
     throw err;
   }
 }
-function showGame(next, latency) {
+function showGame(next, latency, measurement={}) {
   if (!publicSearch99(next) || practice99?.id !== next.id) disposePractice99();
   bindSeat(next);
   searchPreset = null;
@@ -672,6 +708,8 @@ function showGame(next, latency) {
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
+  connection.accept(next,measurement);
+  updateConnection();
   uncertainSearch=false;
   searchBadge();
   displayedAt = performance.now() - latency;
@@ -680,7 +718,7 @@ function showGame(next, latency) {
   if (!changed && !hadPreview && live() && socket?.readyState === 1 &&
       !el("match").hidden && el("lobby").hidden) {
     chat(game);
-    status(online ? "Live · Server clock" : "Connected · Synchronizing");
+    status(online ? "Live · Server clock" : "Connected · Server clock");
     tick();
     return;
   }
@@ -755,7 +793,7 @@ function showGame(next, latency) {
         ? "Connected · Waiting"
         : online
           ? "Live · Server clock"
-          : "Connected · Synchronizing",
+          : "Connected · Server clock",
   );
   const actions = el("gameActions");
   if((paired || runningOp==="queue"&&live()) && game.seconds<86400){
@@ -776,7 +814,7 @@ function showGame(next, latency) {
   const priorCancel = !switched && publicSearch99(game) && actions.querySelector("[data-cancel99]");
   if (!priorCancel) actions.replaceChildren();
   if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
-  const act=op=>{if(game?.id===next.id)run(op,{id:game.id,version:game.version});};
+  const act=op=>{if(game?.id===next.id){if(live()&&inputBlocked()){status("Reconnect to confirm the position first.");return;}run(op,{id:game.id,version:game.version});}};
   if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
     el("sharing").hidden = true;
     el("shareUrl").value = "";
@@ -882,6 +920,7 @@ function download() {
 }
 function tick() {
   if (!visible || !game) return;
+  updateConnection();
   if (preview && performance.now() - previewAt >= 500 && el("netState").textContent !== "Confirming move…")
     status("Confirming move…");
   for (const color of ["w", "b"]) {
@@ -904,6 +943,7 @@ function tick() {
     clock.classList.toggle("warning85",warning);
     if (
       running &&
+      navigator.onLine!==false &&
       ms <= 0 &&
       !busy &&
       performance.now() - displayedAt > 1600 &&
@@ -974,7 +1014,7 @@ function paint() {
   else if(position.turn()!==game.side)pre.waiting(true);
 }
 function sendMove(m) {
-  if (preview || !live() || board.turn() !== game.side || !canSend()) return;
+  if (inputBlocked() || preview || !live() || board.turn() !== game.side || !canSend()) return;
   // Both input paths supply a legal verbose chess.js Move. Drop stale
   // promotion callbacks and reuse its FEN instead of parsing the move twice.
   if (m.before !== board.fen()) return;
@@ -1020,7 +1060,7 @@ function takeReply() {
   return reply;
 }
 function pressSquare(square) {
-  if (!live() || !visible) return null;
+  if (!live() || !visible || inputBlocked()) return null;
   const g = preview || board, own = g.get(square)?.color === game.side;
   const waiting = g.turn() !== game.side;
   if (!waiting && (preview || !canSend())) return null;
@@ -1038,7 +1078,7 @@ function pressSquare(square) {
   return context;
 }
 function releaseSquare(start, square) {
-  if (!live() || !visible || start.id !== game.id || start.side !== game.side) return;
+  if (!live() || !visible || inputBlocked() || start.id !== game.id || start.side !== game.side) return;
   const g = preview || board, p = g.get(start.from);
   const delta = game.moves.length + Number(!!preview) - start.ply;
   // Acknowledging our preview doesn't change the displayed position. An opponent
@@ -1064,6 +1104,7 @@ function releaseSquare(start, square) {
   tap(square);
 }
 function tap(square) {
+  if(inputBlocked())return;
   if(live() && (preview||board).turn()!==game.side){
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
   }
@@ -1136,6 +1177,7 @@ window.addEventListener("identityChanged", () => {
   disconnect();
   preview = null;
   game = board = null;
+  connection.reset();updateConnection();
   window.inMatch = false;
   if (visible) run("lobby");
 });
@@ -1155,18 +1197,33 @@ window.addEventListener("visit", ({ detail }) => {
     selected = "";
     disconnect();
     game = null;
+    connection.reset();updateConnection();
+  }
+});
+window.addEventListener("offline",()=>{
+  if(live()){
+    restrictUntilSnapshot();
+    status("Offline. Server clock continues; reconnect to sync the game.");
   }
 });
 window.addEventListener("online", () => {
+  if(live())restrictUntilSnapshot();
   nextSocketAt = 0;
   searchBadge();
   if (visible||trackingSearch()) el("reconnect").click();
 });
+let matchHiddenAt=0;
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden || (!visible&&!trackingSearch()) || !navigator.onLine) return;
+  if(document.hidden){matchHiddenAt=performance.now();return}
+  if((!visible&&!trackingSearch())||!navigator.onLine)return;
+  if(live()&&matchHiddenAt&&performance.now()-matchHiddenAt>5000)restrictUntilSnapshot();
+  matchHiddenAt=0;
   if (game && !game.result) schedule(0);
   // The background tab can miss the one-shot lobby retry while hidden.
   else if (lobbyRetry && !game && !busy) run("lobby");
+});
+window.addEventListener("pageshow",e=>{
+  if(e.persisted&&live()&&visible){restrictUntilSnapshot();if(navigator.onLine!==false)run("read",{id:game.id},true)}
 });
 function invitation() {
   if (location.hash.startsWith("#play=") && code.test(idFrom(location.hash))) {
