@@ -1,3 +1,4 @@
+import {onDashboard} from "./bindings218.js";
 import {setupVoice} from "./voice96.js?v=131";
 const el = (id) => document.getElementById(id);
 function node(tag, text, parent, click) {
@@ -318,12 +319,11 @@ export function setupContact(request) {
   let owner = 0,
     pending = null;
   const my = el("myTickets"),
-    inbox = el("ticketInbox"),
+
     feedback = el("feedbackText");
   let mineRequest = 0,
     adminRequest = 0;
-  const filter=el("searchTickets116"), count=el("ticketCount116"), notice=el("ticketNotice116");
-  const refreshInbox=el("refreshInbox");
+  let filter,count,notice,refreshInbox,inbox;
   function filterInbox() {
     if (!filter) return;
     const q=filter.value.trim().toLowerCase();
@@ -339,9 +339,10 @@ export function setupContact(request) {
     count.textContent=q ? shown+" of "+tickets.length : tickets.length+" open";
     inbox.classList.toggle("noMatch116",!!tickets.length&&!shown);
   }
-  if(filter)filter.oninput=filterInbox;
+
   function clearInbox() {
     adminRequest++;
+    if(!inbox?.isConnected)return;
     inbox.replaceChildren();
     if(filter)filter.value="";
     if(notice)notice.textContent="";
@@ -476,10 +477,20 @@ export function setupContact(request) {
     }
   };
   el("refreshTickets").onclick = () => load();
-  el("refreshInbox").onclick = () => load(true);
-  el("ticketPanel").ontoggle = () => {
-    if (el("ticketPanel").open) load(true);
-  };
+  onDashboard(panel=>{
+    inbox=el("ticketInbox");
+    filter=el("searchTickets116");
+    count=el("ticketCount116");
+    notice=el("ticketNotice116");
+    refreshInbox=el("refreshInbox");
+    filter.oninput=filterInbox;
+    refreshInbox.onclick=()=>load(true);
+    const tickets=el("ticketPanel");
+    tickets.ontoggle=()=>{
+      if(tickets.open && panel.isConnected && !panel.hidden)load(true);
+    };
+    panel.addEventListener("clearDashboard",clearInbox);
+  });
   window.addEventListener("visit", ({ detail }) => {
     if (detail !== "online") reset();
     if (detail === "support") load();

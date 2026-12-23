@@ -1,8 +1,10 @@
+import {onDashboard} from "./bindings218.js";
 import { signedIn } from "./account.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 
 const el=id=>document.getElementById(id);
-const panel=el("push118"),admin=el("adminPanel");
+const panel=el("push118");
+let admin;
 const owner=window.academyLocalProfile;
 const marker="gm-push-device118";
 const service=navigator.serviceWorker;
@@ -100,8 +102,11 @@ window.addEventListener("storage",e=>{
   }
 });
 for(const name of ["visit","liveStart","pagehide"])window.addEventListener(name,hide);
-new MutationObserver(()=>{if(admin.hidden&&posting)hide()})
-  .observe(admin,{attributes:true,attributeFilter:["hidden"]});
+onDashboard(root=>{
+  admin=root;
+  root.addEventListener("clearDashboard",()=>{if(posting)hide()});
+  el("broadcast118").onclick=()=>open(true);
+});
 panel.addEventListener("close",()=>{if(!panel.open){revision++;panel.replaceChildren()}});
 function valid(answer){
   return !!answer&&!answer.error&&typeof answer.admin==="boolean"&&
@@ -460,5 +465,4 @@ async function open(broadcast){
   }
 }
 for(const id of ["pushAccount118","pushOpen118"])el(id).onclick=()=>open(false);
-el("broadcast118").onclick=()=>open(true);
 

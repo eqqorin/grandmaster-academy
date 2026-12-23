@@ -1,3 +1,4 @@
+import {onDashboard} from "./bindings218.js";
 // These samples stay in memory and contain no user, game, or position data.
 export function measurements(){
   const series=new Map();
@@ -28,7 +29,11 @@ export function clockFilter(){
   };
 }
 export function monitor(){
-  const metrics=measurements(),root=document.getElementById('metrics196');
+  const metrics=measurements();
+  let animation=0,until=0,start,frames=0,generation=0;
+  window.addEventListener('identityChanged',()=>{generation++;metrics.clear()});
+  onDashboard(()=>{
+  const root=document.getElementById('metrics196');
   const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
   const list={local:'Move to DOM',frame:'Move to next frame',ack:'Move confirmation',sync:'Server sync',recover:'Recovery',fps:'Frame rate',nav:'Section to frame',reply:'Premove dispatch'};
   const cards=[];
@@ -46,14 +51,16 @@ export function monitor(){
       sub.textContent=count?(key==='fps'?'':('P95 '+p95.toFixed(1)+' ms · '))+count+' samples':'No samples yet';
     }
   }
-  let timer,animation=0,until=0,start,frames=0,generation=0;
+  let timer;
   function refresh(){
     clearInterval(timer);
     if(panel?.open&&!panel.hidden&&box?.open&&!document.hidden){draw();timer=setInterval(draw,1000)}
   }
   panel?.addEventListener('toggle',refresh);box?.addEventListener('toggle',refresh);
   document.addEventListener('visibilitychange',refresh);
-  window.addEventListener('identityChanged',()=>{generation++;metrics.clear();draw()});
+  window.addEventListener('identityChanged',draw);
+  refresh();
+  });
   function frame(t){
     if(document.hidden){animation=0;return}
     if(!frames)start=t;
@@ -73,6 +80,5 @@ export function monitor(){
   }
   window.addEventListener('visit',()=>next('nav',performance.now()));
   document.addEventListener('pointerdown',e=>{if(e.target.closest?.('.sq'))moving()},{passive:true,capture:true});
-  refresh();
   return {note:metrics.note,moving,next};
 }

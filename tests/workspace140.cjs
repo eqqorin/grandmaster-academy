@@ -37,7 +37,7 @@ async function check(browser,w,homeOnly=false){
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test'}],more:false};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
-    if(process.env.LAYOUT201&&p.endsWith('academy_admin_summary'))json=fixtureAdmin?{
+    if(process.env.LAYOUT201&&p.endsWith('academy_admin_summary'))json=fixtureAdmin?{role:"admin",
       online:13,members:11,playing:2,waiting:1,newAccounts:9,synced:8,accounts:180,profiles:176,saved:170,
       results:{today:5,total:522,rated:399,draws:17,mates:73,timeouts:21},regions:{US:11,FR:3}
     }:null;

@@ -69,7 +69,8 @@ export function setupLounge(rpc, request, signedIn) {
     b.type="button";b.onclick=fn;
     return b;
   }
-  const actions=byId("chatActions112"),pin=byId("pin112"),manage=byId("managePin112");
+  const actions=byId("chatActions112"),pin=byId("pin112"),slot=byId("pinSlot218");
+  let manage;
   const attach=byId("attach112");
   const languages={"en": "English", "ar": "العربية", "bn": "বাংলা", "de": "Deutsch", "es": "Español", "fa": "فارسی", "fil": "Filipino", "fr": "Français", "he": "עברית", "hi": "हिन्दी", "id": "Bahasa Indonesia", "it": "Italiano", "ja": "日本語", "ko": "한국어", "nb": "Norsk bokmål", "nl": "Nederlands", "pl": "Polski", "pt-BR": "Português (Brasil)", "ru": "Русский", "sv": "Svenska", "tr": "Türkçe", "uk": "Українська", "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"};
   const globalTab=byId("global113"),localTab=byId("local113"),settings=byId("settings113");
@@ -314,7 +315,13 @@ export function setupLounge(rpc, request, signedIn) {
     field.oninput();
     if(currentPin)action("Unpin",()=>confirmTask("Unpin announcement?","It will disappear from the lobby.","Unpin","unpin",{}),true);
   }
-  manage.onclick=()=>editPin();
+  function showManager(authorized){
+    if(!authorized){manage?.remove();manage=null;return}
+    if(manage)return;
+    slot.insertAdjacentHTML("afterend",`<button id="managePin112" type="button" aria-label="Manage announcement" title="Manage announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3l6 6-2 1-4 4-1 5-9-9 5-1 4-4z M10 14l-7 7"/></svg></button>`);
+    manage=byId("managePin112");
+    manage.onclick=()=>editPin();
+  }
   byId("lobbyMail112").onclick=()=>{leavePanel();messages112();};
   async function pick(type){
     closeActions();
@@ -549,7 +556,7 @@ export function setupLounge(rpc, request, signedIn) {
     if(connected && !changed && canPin===!!data.admin && cards.size===data.items.length &&
       data.items.every((item,i)=>cards.get(item.id)===feed.children[i] && cards.get(item.id)?.chatState===states[i]))return;
     currentPin=data.pin||null;
-    manage.hidden=!(canPin=!!data.admin);
+    showManager(canPin=data.admin===true);
     pin.hidden=!currentPin;
     if(currentPin && changed){
       pin.querySelector("strong").textContent=currentPin.handle;
@@ -587,7 +594,7 @@ export function setupLounge(rpc, request, signedIn) {
   function controls(){
     globalTab.disabled=localTab.disabled=settings.disabled=busy;
     attach.disabled=busy||!connected;
-    manage.disabled=busy;
+    if(manage)manage.disabled=busy;
     send.disabled=busy||!input.value.trim()||!connected||!navigator.onLine;
   }
   async function sync(task="lobby", payload={}) {
@@ -732,7 +739,7 @@ export function setupLounge(rpc, request, signedIn) {
     clearTimeout(timer);generation++;busy=enabled=connected=opened=deferred=false;
     resetUnread();lastRead=lastUse=failures=0;
     drafts.clear();edits.clear();rejections.clear();room="global";language=preference();labelRoom();
-    closeActions();pin.hidden=manage.hidden=true;canPin=false; currentPin=null;
+    closeActions();pin.hidden=true;showManager(false);canPin=false; currentPin=null;
     input.value=notice.textContent="";
     outbox.clear();posting.clear();known.clear();burstUntil.clear();cards.clear();feed.replaceChildren();
     if(sheet.open)sheet.close();

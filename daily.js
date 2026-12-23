@@ -1,3 +1,4 @@
+import {onDashboard} from "./bindings218.js";
 import { puzzles } from "./library-data.js?v=76";
 import { addPosters } from "./posters.js?v=91";
 // Private practice and public voting are separate. Only a fixed public puzzle can be shared.
@@ -883,7 +884,7 @@ async function metrics() {
   const admin = document.getElementById("adminPanel"),
     output = el("metric");
   if (
-    !admin.open ||
+    !admin?.open ||
     admin.hidden ||
     !document.getElementById("pickMetrics").open
   )
@@ -907,11 +908,9 @@ async function metrics() {
     output.textContent = admin.hidden ? "" : "Participation data unavailable.";
   }
 }
+onDashboard(()=>{
 el("refresh").onclick = metrics;
 document.getElementById("pickMetrics").ontoggle = metrics;
-window.addEventListener("identityChanged", () => {
-  el("metric").textContent = "";
-  document.getElementById("pickMetrics").open = false;
 });
 el("exit").onclick = () => page("home");
 window.addEventListener("visit", ({ detail }) => {

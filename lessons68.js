@@ -1,3 +1,4 @@
+import {onDashboard} from "./bindings218.js";
 import {
   Chess,
   add,
@@ -23,10 +24,12 @@ const area = () => root("creator");
 export function leaveLessons() {
   version++;
 }
+onDashboard(()=>{
 el("moderation68").onclick = () => {
   reviewMode = true;
   page("creator");
 };
+});
 function parse(text) {
   if (text.length > 12000) throw Error("Use a shorter PGN.");
   const g = new Chess();

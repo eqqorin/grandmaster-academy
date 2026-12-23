@@ -26,6 +26,7 @@ module.exports=async (p,fit,role)=>{
   assert.ok('gm-ui-mode' in data);
   assert.doesNotMatch(JSON.stringify(data),/access_token|refresh_token|gm-auth-tab/);
   assert.ok(await p.locator('#adminPanel').isHidden());
+  assert.equal(await p.locator('#adminPanel,#ticketInbox,#broadcast118,#admin115,#fair126,[data-jump202="adminPanel"]').count(),0);
   await go('settings');
   await jump('support');
   await p.locator('#feedbackForm').waitFor();
@@ -51,6 +52,7 @@ module.exports=async (p,fit,role)=>{
   role(false);
   await go('home');await go('account');
   assert.ok(await p.locator('#adminPanel').isHidden());
+  assert.equal(await p.locator('#adminPanel,#ticketInbox,#broadcast118,#admin115,#fair126,[data-jump202="adminPanel"]').count(),0);
   assert.ok(await p.locator('[data-jump202="adminPanel"]').isHidden());
   console.log('PASS 202 admin role, tabs, server sample, alerts, privacy, download, sound and support');
 };
