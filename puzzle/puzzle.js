@@ -87,6 +87,7 @@ function feedback(text,state=""){
 function draw() {
   const board = el("board");
   board.replaceChildren();
+  window.academyDrag?.(board,game,()=>from,()=>!busy&&!done);
   for (let i = 0; i < 64; i++) {
     const j = side === "w" ? i : 63 - i,
       s = "abcdefgh"[j % 8] + (8 - (j >> 3)),

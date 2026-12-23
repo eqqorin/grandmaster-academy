@@ -397,6 +397,7 @@ function show() {
 function draw() {
   board.replaceChildren();
   el("choices").replaceChildren();
+  window.academyDrag?.(board,game,()=>from,()=>active&&!waiting&&!run.results[index]);
   const moves = from ? game.moves({ square: from, verbose: true }) : [];
   const last = game.history({ verbose: true }).at(-1);
   el("side").textContent = game.isCheckmate()

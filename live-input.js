@@ -1,5 +1,5 @@
-// Keep the piece in its original square until release. Moving the real span also
-// works for canvas pieces, which lose their pixels when cloned.
+// Preserve live clocks, taps and premoves while the shared layer follows the pointer.
+// Fall back to translating the original piece if the layer is unavailable.
 export function liveInput(root, { press, release, cancel }) {
   if (!window.PointerEvent) return () => {};
   let held = null;
@@ -18,7 +18,8 @@ export function liveInput(root, { press, release, cancel }) {
     window.removeEventListener("pointercancel",cancelled,true);
     if (g.hover) g.hover.removeAttribute("data-drop");
     if (g.dragging) {
-      g.piece.style.removeProperty("transform");
+      if(g.ghost)g.ghost.remove();
+      else g.piece.style.removeProperty("transform");
       g.tile.removeAttribute("data-lifted");
       root.removeAttribute("data-dragging");
     }
@@ -43,6 +44,7 @@ export function liveInput(root, { press, release, cancel }) {
     if (!g.dragging) {
       if (!travelled(g, e)) return;
       g.dragging = true;
+      g.ghost=window.academyLift?.(g.tile);
       g.tile.dataset.lifted = "";
       root.dataset.dragging = "";
     }
@@ -56,7 +58,8 @@ export function liveInput(root, { press, release, cancel }) {
     const e=g;
     // All geometry was measured once at pickup. No layout reads per frame.
     const dx = e.clientX - g.cx, dy = e.clientY - g.cy - g.lift;
-    g.piece.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
+    if(g.ghost)g.ghost.move(e.clientX,e.clientY-g.lift);
+    else g.piece.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
     const x = Math.floor((e.clientX - g.left) / g.size);
     const y = Math.floor((e.clientY - g.top) / g.height);
     const over = x >= 0 && x < 8 && y >= 0 && y < 8 ? root.children[y * 8 + x] : null;
@@ -84,7 +87,7 @@ export function liveInput(root, { press, release, cancel }) {
       context, tile, id:e.pointerId, x:e.clientX, y:e.clientY,
       threshold:e.pointerType === "touch" ? 8 : 4,
       lift:e.pointerType === "touch" ? Math.min(32,rect.height*.62) : 0,
-      piece:context.own ? tile.querySelector(".piece-custom") : null,
+      piece:context.own ? tile.querySelector(".piece-custom,svg,canvas,img") || tile : null,
       cx:rect.left + rect.width / 2, cy:rect.top + rect.height / 2,
       left:first.left, top:first.top, size:(last.right-first.left)/8, height:(last.bottom-first.top)/8,
     };
@@ -99,12 +102,13 @@ export function liveInput(root, { press, release, cancel }) {
   function up(e) {
     const g = held;
     if (!g || g.id !== e.pointerId) return;
+    if(g.dragging&&(!g.piece.isConnected||!root.contains(g.piece)))return abort();
     // Pointer capture retargets the event. Hit-test the actual release, even
     // for a fast flick with no intervening pointermove events.
     const hit = cell(document.elementFromPoint(e.clientX,e.clientY));
     const drag = g.dragging || travelled(g,e);
     clear();
-    if (!hit || (!g.context.own && drag && hit !== g.tile)) return cancel();
+    if (e.button!==0 || !hit || (!g.context.own && drag && hit !== g.tile)) return cancel();
     if(drag)root.dataset.dragRelease="1";
     try{release(g.context, (drag ? hit : g.tile).dataset.square);}
     finally{delete root.dataset.dragRelease;}
@@ -126,7 +130,7 @@ export function liveInput(root, { press, release, cancel }) {
       else cancel();
     }
   });
-  for (const event of ["blur","identityChanged","offline","visit"])
+  for (const event of ["blur","identityChanged","offline","visit","pagehide"])
     window.addEventListener(event,abort);
   document.addEventListener("visibilitychange",()=>{ if (document.hidden) abort(); });
   function layoutChanged() {

@@ -680,6 +680,7 @@ function draw() {
   const board = el("studyBoard"),
     last = game.history({ verbose: true }).at(-1);
   board.replaceChildren();
+  window.academyDrag?.(board,game,()=>selected,()=>!finished);
   el("promote").replaceChildren();
   el("toMove").textContent = finished
     ? "Complete"

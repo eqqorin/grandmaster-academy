@@ -91,6 +91,7 @@ export function mountQueue99(actions, current, search) {
 
   function render(message) {
     status.textContent = message;
+    window.academyDrag?.(board,game,()=>selected,()=>active()&&!panel.hidden&&!timer);
     const black = puzzle[1].split(" ")[1] === "b";
     tiles.forEach((tile,i) => {
       const index = black ? 63 - i : i;

@@ -471,6 +471,7 @@ function draw() {
   el("readerStatus").textContent = feedback;
   const root = el("readerBoard");
   root.replaceChildren();
+  window.academyDrag?.(root,game,()=>from);
   el("readerPromotion").replaceChildren();
   const targets = from ? game.moves({ square: from, verbose: true }) : [],
     last = game.history({ verbose: true }).at(-1);

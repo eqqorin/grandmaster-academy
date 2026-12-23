@@ -295,6 +295,7 @@ export function mountCoach(host,options={}){
     board.replaceChildren();
     const last=game.history({verbose:true}).at(-1);
     const marks=!selected && focus?.fen===game.fen()?focus.marks:[];
+    window.academyDrag?.(board,game,()=>selected,()=>safe()&&!game.isGameOver());
     const moves=selected?game.moves({square:selected,verbose:true}):[];
     const color=game.turn();
     back.disabled=ply===0;next.disabled=ply===line.length;

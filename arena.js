@@ -14,6 +14,7 @@ const el = (x) => document.getElementById(x);
 try {
   const { Chess } = await import("./assets/chess.mjs");
   window.AcademyRules = Chess;
+  window.dispatchEvent(new Event("academyRulesReady"));
   const enginePath="./assets/sf19/stockfish-19-lite-single.js";
   let worker = null, deadline,
     request = 0;
@@ -1075,6 +1076,7 @@ try {
         ? ctgame.moves({ square: ctsel, verbose: true }).map((x) => x.to)
         : [];
     el("ctboard").replaceChildren();
+    window.academyDrag?.(el("ctboard"),ctgame,()=>ctsel,()=>!ctdone&&(mode==="learn"||ctgame.turn()===side));
     for (let i = 0; i < 64; i++) {
       let j = side === "b" ? 63 - i : i,
         s = "abcdefgh"[j % 8] + (8 - Math.floor(j / 8)),
@@ -1089,6 +1091,7 @@ try {
       b.textContent = p
         ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
         : "";
+      b.dataset.square=s;
       b.setAttribute("aria-label", squareLabel(s, p));
       if (targets.includes(s)) b.classList.add("legal");
       if (last && [last.from, last.to].includes(s)) b.classList.add("last");

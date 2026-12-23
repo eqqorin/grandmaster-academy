@@ -467,6 +467,7 @@ function render() {
         : [];
   let b = position(),
     expected = lesson.line[step] || "";
+  window.academyDrag?.($("board"),g,()=>selected,()=>!finished&&(mode!=="drill"||turn()===color));
   $("board").innerHTML = Array.from({ length: 64 }, (_, i) => {
     if (color === "b") i = 63 - i;
     let f = files[i % 8],
@@ -545,6 +546,8 @@ $("color").onchange = (e) => {
 };
 dashboard();
 render();
+// The default lesson can render before the rules module finishes loading.
+if(!window.AcademyRules)window.addEventListener("academyRulesReady",render,{once:true});
 document.addEventListener("click", (e) => {
   const button = e.target.closest("button[data-go],button[data-lesson]");
   if (!button) return;

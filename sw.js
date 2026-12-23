@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=206");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "216";
+const cacheName = prefix + "217";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,6 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "board-drag.js?v=217","board-drag.css?v=217",
   "home208.js?v=210","layout206.css?v=215","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css",
   "metrics200.js","progress200.js","release200.css",
@@ -89,6 +90,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
+  "board-drag.js","board-drag.css",
   "home208.js?v=210","layout206.css?v=215","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css",
   "metrics200.js","progress200.js","release200.css",
@@ -112,6 +114,8 @@ const packUrls = new Set(packFiles.map(absolute));
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
   const {pathname, searchParams} = new URL(url);
+  if(["boards.js","coach140.js","daily.js","duel113.js","positions113.js","puzzle.js",
+      "share112.js","studio140.js","study.js","ui68.js"].some(name=>pathname.endsWith("/"+name)))return "reload";
   return ["speed196.js","club117.js","daily.js","lessons68.js","health123.js","playtest104.js","beta-account100.js","entry.js","openings.js","dashboard.js","games78.js","growth115.js","rewards115.js","navigation.js","royal124.js","coach.js","referral115.js","journey123.js","account.js","campaign-clock.js","puzzle-flow97.js","rush.js","openings.js","entry.js","fair126.js","puzzle-log99.js","queue99.js","race99.js","routes118.js","push118.js","worker118.js","review.js","online.js","dashboard.js","journal84.js","academy.js","custom82.js","app.webmanifest","arena.js","analytics115.js","board-access144.js","resize123.js","resize123.css","double97.js","community122.css","features123.css","base122.css","academy122.css","layout201.css","studio184.css","home208.js","fit203.js","fit203.css","layout206.css"].some(name=>pathname.endsWith("/"+name)) || !searchParams.has("v") || /\/(?:account|sound|queue99|board-colors|profiles124|puzzle|experience85|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97|coach140)\.js$/.test(pathname)
     ? "reload" : "default";
 }

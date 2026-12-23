@@ -85,6 +85,7 @@ export function mountStudio(host,book,options={}){
   const tell=s=>{message.textContent=s};
   function draw(){
     const focus=document.activeElement?.dataset?.stSquare;
+    window.academyDrag?.(board,game,()=>source,()=>!destroyed&&tool==="move"&&!promotion&&!quiz?.answered);
     board.replaceChildren();
     const targets=source&&tool==='move'?game.moves({square:source,verbose:true}):[];
     const prev=game.history({verbose:true}).at(-1);
@@ -110,7 +111,7 @@ export function mountStudio(host,book,options={}){
   board.oncontextmenu=e=>{if(editable&&!quiz)e.preventDefault()};
   board.onpointerdown=e=>{
     right=editable&&!quiz&&e.button===2?e.target.closest('[data-st-square]')?.dataset.stSquare:'';
-    down=e.button===0?e.target.closest('[data-st-square]')?.dataset.stSquare:''};
+    down=tool==='arrow'&&e.button===0?e.target.closest('[data-st-square]')?.dataset.stSquare:''};
   board.onpointercancel=()=>right=down='';
   board.onpointerup=e=>{
     const dest=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-st-square]')?.dataset.stSquare;
@@ -121,7 +122,7 @@ export function mountStudio(host,book,options={}){
       toggleMark(id);source='';draw();return;
     }
     const origin=down;down='';
-    if(origin&&dest&&origin!==dest&&(tool==='arrow'||(tool==='move'&&game.get(origin)?.color===game.turn()))){
+    if(origin&&dest&&origin!==dest&&tool==='arrow'&&board.contains(document.elementFromPoint(e.clientX,e.clientY))){
       source=origin;select(dest);
     }
   };

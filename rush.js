@@ -135,6 +135,7 @@ function next() {
 function draw() {
   const black = row[1].split(" ")[1] === "b";
   const orientation=black?"b":"w";
+  window.academyDrag?.(root,game,()=>from,()=>active&&!busy&&!promotion);
   if(root.children.length!==64||root.dataset.rushOrientation187!==orientation){
     const fragment=document.createDocumentFragment();
     for(let i=0;i<64;i++){
