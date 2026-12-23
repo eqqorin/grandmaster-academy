@@ -11,10 +11,10 @@ function make(){
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.equal(name,prefix+'147');
+        assert.equal(name,prefix+'148');
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
           put:async(r,res)=>saved.set(r.url,res),
@@ -33,10 +33,10 @@ function make(){
   }
   return {files:temp.files142,send,removed,installed,fetches};
 }
-test('v147 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v148 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146']);
+  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147']);
   assert.ok(installed.includes('workspace140.css?v=144'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));

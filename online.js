@@ -810,10 +810,15 @@ function showGame(next, latency, measurement={}) {
     searchNote.textContent=game.seconds<86400 ? liveNote :
       game.rated ? "All ratings welcome. Gaps over 400 Elo play unrated." : "All ratings welcome. This game is unrated.";
   }
+  // An unchanged fallback poll (or a move with no draw-offer change) must
+  // not replace active controls and steal focus or invalidate a pointer press.
+  const controlsKey=live()?game.id+":"+String(game.offer||"none"):"";
+  const keepLiveControls=!!controlsKey && actions.dataset.liveKey148===controlsKey;
+  actions.dataset.liveKey148=controlsKey;
   // Keep keyboard focus and pointer presses on Cancel across queue polls.
   const priorCancel = !switched && publicSearch99(game) && actions.querySelector("[data-cancel99]");
-  if (!priorCancel) actions.replaceChildren();
-  if(game.seconds>=86400 && !game.result)button(actions,"Back to Daily games",()=>run("lobby"));
+  if (!priorCancel && !keepLiveControls) actions.replaceChildren();
+  if(game.seconds>=86400 && !game.result && !keepLiveControls)button(actions,"Back to Daily games",()=>run("lobby"));
   const act=op=>{if(game?.id===next.id){if(live()&&inputBlocked()){status("Reconnect to confirm the position first.");return;}run(op,{id:game.id,version:game.version});}};
   if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
     el("sharing").hidden = true;
@@ -878,6 +883,7 @@ function showGame(next, latency, measurement={}) {
     el("gameStatus").textContent =
       (board.turn() === myColor ? "Your move" : "Opponent’s move") +
       (board.isCheck() ? " · Check" : "");
+    if (!keepLiveControls) {
     if (game.offer === "received") {
       button(actions, "Accept draw", () => act("accept"));
       button(actions, "Decline draw", () => act("decline"));
@@ -887,6 +893,7 @@ function showGame(next, latency, measurement={}) {
     button(actions, "Resign", () => {
       if (confirm("Resign this game?")) act("resign");
     });
+    }
   }
   tick();
   return prepared;
@@ -1114,9 +1121,15 @@ function tap(square) {
   const moves = choices.filter(m => m.to === square);
   if (moves.length === 1) sendMove(moves[0]);
   else if (moves.length > 1) {
-    el("upgrade").replaceChildren();
-    for (const m of moves)
-      button(el("upgrade"), piece[m.promotion], () => sendMove(m));
+    const upgrade=el("upgrade");
+    upgrade.replaceChildren();
+    const returnFocus=()=>liveRoot.querySelector('[data-square="'+square+'"]')?.focus?.({preventScroll:true});
+    const dismiss=()=>{unselect();returnFocus();};
+    for (const m of [...moves].sort((a,b)=>"qrbn".indexOf(a.promotion)-"qrbn".indexOf(b.promotion)))
+      button(upgrade, "Promote to "+piece[m.promotion], () => {sendMove(m);returnFocus();});
+    button(upgrade,"Cancel promotion",dismiss);
+    upgrade.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();dismiss();}};
+    upgrade.children[0]?.focus?.({preventScroll:true});
   } else status("Choose a marked legal square.");
 }
 for (const [id, op] of [

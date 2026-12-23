@@ -31,7 +31,7 @@ async function main(){
   assert.equal(paired.id,first.id);assert(!paired.waiting);
   const white=paired.side==='w'?1:0,black=1-white;
   const browser=await chromium.launch({channel:'chrome',headless:true});
-  const errors=[],writes=[],pages=new Map();
+  const errors=[],writes=[],pages=new Map(),readCounts=new Map();
   let loseAck=false,holdReads=false,releaseReads,readGate;
   try{
     async function player(who){
@@ -53,9 +53,10 @@ async function main(){
         if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
           const body=req.postDataJSON();
-          if(['lobby','read','move','offer','accept','resign','cancel','rematch'].includes(body.op)){
+          if(['lobby','read','move','offer','accept','decline','resign','cancel','rematch'].includes(body.op)){
             if(body.op==='read'&&who===white&&holdReads)await readGate;
             const reply=await rpc(who,body);
+            if(body.op==="read"&&!reply.error)readCounts.set(who,(readCounts.get(who)||0)+1);
             if(body.op==='move'){
               writes.push({who,body,reply});
               if(who===white&&loseAck&&!reply.error){
@@ -123,7 +124,63 @@ async function main(){
       assert.equal(await client.page.locator('#match output.running').count(),0);
       const state=await client.page.evaluate(()=>window.inMatch);assert.equal(state,false);
     }
+    // Start an unrated game through the same authoritative rules. Reloading the
+    // same two accounts must restore the new match without a stale result.
+    const ratingsBefore=await Promise.all([rpc(0,{op:'lobby'}),rpc(1,{op:'lobby'})]);
+    const casualFirst=await rpc(0,{op:'queue',rated:false,seconds:180,inc:2});
+    const casualPair=await rpc(1,{op:'queue',rated:false,seconds:180,inc:2});
+    assert.equal(casualFirst.id,casualPair.id);assert.equal(casualPair.rated,false);assert.equal(casualPair.waiting,false);
+    for(const who of [0,1])assert.equal((await rpc(who,{op:'lobby'})).active,casualPair.id);
+    const cw=pages.get(casualPair.side==='w'?1:0),cb=pages.get(casualPair.side==='w'?0:1);
+    for(const client of [cw,cb]){
+      // Use the explicit Online Play entry point rather than reloading a postgame route.
+      await client.page.goto(client.url);
+      try{await client.page.locator('#liveBoard [data-square=a2][data-piece-signature=wp]').waitFor({state:'visible'});}
+      catch(e){console.log('Resume evidence',await client.page.evaluate(()=>({url:location.href,match:document.getElementById('match')?.hidden,net:document.getElementById('netState')?.textContent,lobby:document.getElementById('lobby')?.hidden,a2:document.querySelector('#liveBoard [data-square=a2]')?.dataset.pieceSignature,inMatch:window.inMatch})));throw e;}
+      await client.page.locator('#gameActions').getByRole('button',{name:'Offer draw',exact:true}).waitFor();
+    }
+    // A fallback read must not destroy a focused button or lose an Enter.
+    const desktop=pages.get(white),other=pages.get(black);
+    const actions=client=>client.page.locator('#gameActions');
+    const offer=actions(desktop).getByRole('button',{name:'Offer draw',exact:true});
+    await offer.focus();
+    const startReads=readCounts.get(white)||0,until=Date.now()+12000;
+    while((readCounts.get(white)||0)<startReads+2 && Date.now()<until)
+      await new Promise(resolve=>setTimeout(resolve,35));
+    assert.ok((readCounts.get(white)||0)>=startReads+2,'Observed at least two fresh fallback reads');
+    assert.equal(await desktop.page.evaluate(()=>document.activeElement?.textContent),'Offer draw');
+    await desktop.page.keyboard.press('Enter');
+    await actions(other).getByRole('button',{name:'Decline draw',exact:true}).click();
+    await offer.waitFor();
+    // Play a legal underpromotion, cancel the picker once, then use the
+    // knight option. Both clients independently observe the confirmed piece.
+    const advance=[[cw,cb,'a2a4','a4'],[cb,cw,'h7h5','h5'],[cw,cb,'a4a5','a5'],[cb,cw,'h5h4','h4'],
+      [cw,cb,'a5a6','a6'],[cb,cw,'h4h3','h3'],[cw,cb,'a6b7','axb7'],[cb,cw,'h3g2','hxg2']];
+    for(const [actor,otherClient,uci,san] of advance){
+      await move(actor,uci);await notation(actor,san);await notation(otherClient,san);
+    }
+    await move(cw,'b7a8');
+    const promote=cw.page.locator('#upgrade');
+    await promote.getByRole('button',{name:'Promote to knight',exact:true}).waitFor();
+    assert.equal(await cw.page.evaluate(()=>document.activeElement?.textContent),'Promote to queen');
+    await cw.page.keyboard.press('Escape');
+    assert.equal(await promote.locator('button').count(),0);
+    assert.equal(await cw.page.evaluate(()=>document.activeElement?.dataset.square),'a8');
+    await move(cw,'b7a8');
+    await promote.getByRole('button',{name:'Promote to knight',exact:true}).click();
+    for(const client of [cw,cb]){
+      await notation(client,'bxa8=N');
+      assert.equal(await square(client,'a8').getAttribute('data-piece-signature'),'wn');
+    }
+    await actions(cw).getByRole('button',{name:'Offer draw',exact:true}).click();
+    await actions(cb).getByRole('button',{name:'Accept draw',exact:true}).click();
+    for(const client of [cw,cb]) await client.page.locator('#mateResult[open]').waitFor();
+    const drawn=await rpc(0,{op:'read',id:casualPair.id});
+    assert.equal(drawn.result,'1/2-1/2');assert.equal(drawn.delta,0);
+    const ratingsAfter=await Promise.all([rpc(0,{op:'lobby'}),rpc(1,{op:'lobby'})]);
+    assert.deepEqual(ratingsAfter.map(r=>r.ratings),ratingsBefore.map(r=>r.ratings));
     assert.deepEqual(errors,[]);
+    console.log('PASS stable draw controls during polling, explicit underpromotion with Escape and focus restoration, casual draw, protected Elo.');
     console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, lost acknowledgement, offline recovery, reconnect, checkmate and frozen clocks.');
   }finally{await browser.close()}
 }
