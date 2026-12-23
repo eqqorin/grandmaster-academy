@@ -7,15 +7,28 @@ const movePattern = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 let current;
 const loading = new Map();
 
-async function get(file) {
+async function get(file, {digest, reload=false}={}) {
   const ctrl = new AbortController();
   const deadline = setTimeout(() => ctrl.abort(), 10000);
   try {
     const r = await fetch(new URL(file,base), {
-      signal:ctrl.signal, mode:"same-origin", credentials:"omit", redirect:"error"
+      signal:ctrl.signal, mode:"same-origin", credentials:"omit", redirect:"error",
+      cache:reload?"reload":"default"
     });
     if (!r.ok) throw Error("Pack unavailable");
-    return await r.json();
+    if (!digest) return await r.json();
+    const bytes = await r.arrayBuffer();
+    // Content-addressed packs must match their published filename before use.
+    if (bytes.byteLength>1000000) throw Error("Pack too large");
+    if (!globalThis.crypto?.subtle) throw Error("Pack verification unavailable");
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+    const actual = Array.from(hash.slice(0,6),b=>b.toString(16).padStart(2,"0")).join("");
+    if (actual!==digest) {
+      const error = Error("Pack checksum mismatch");
+      error.integrity = true;
+      throw error;
+    }
+    return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
   } finally {
     clearTimeout(deadline);
   }
@@ -47,7 +60,15 @@ export function catalog97(){
 async function readPack(name) {
   const metadata = (await catalog97()).sets.find(s=>s.name===name);
   if (!metadata) return [];
-  const rows = await get(name+".json");
+  const digest = name.slice(-12);
+  let rows;
+  try { rows = await get(name+".json",{digest}); }
+  catch (error) {
+    // Recover once from a stale/corrupted HTTP-cache entry, never loop or
+    // automatically retry offline/network errors.
+    if (!error.integrity) throw error;
+    rows = await get(name+".json",{digest,reload:true});
+  }
   if (!Array.isArray(rows) || rows.length!==metadata.count) return [];
   const left = new Map(Object.entries(metadata.motifs));
   for (const row of rows) {
