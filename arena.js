@@ -36,6 +36,7 @@ try {
     }
   }
   function engineSearch(fen, playMove) {
+    if(practiceLocked())return;
     cancelSearch();
     const token=request, warm=!!idleEngine;
     clearTimeout(retireEngine);
@@ -58,6 +59,7 @@ try {
       deadline=setTimeout(w.onerror,60000);
       w.onmessage = (e) => {
         if (token !== request) return;
+        if (practiceLocked())return stopEngine();
         let line = String(e.data).trim();
         if(line==="id name Stockfish 19 Lite WASM")identified=true;
         if (line === "uciok") {
@@ -164,14 +166,10 @@ try {
     pausedTurn=undefined;
     schedule();
   }
-  window.addEventListener("liveStart",pauseTurn);
+
   window.addEventListener("identityChanged",stopEngine);
   window.addEventListener("pagehide",pauseTurn);
-  window.addEventListener("pageshow",resumeTurn);
-  window.addEventListener("visit",({detail})=>{
-    if(detail==="arena")resumeTurn();
-    else dropIdle();
-  });
+
   let variations = [],
     replyFen = "",
     suggestion = null;
@@ -186,7 +184,7 @@ try {
     el("enginebar").firstElementChild.style.width = "50%";
   }
   function compare(exclude = null) {
-    if (!sim() || replyFen !== g.fen() || !variations.length) return;
+    if (practiceLocked() || !sim() || replyFen !== g.fen() || !variations.length) return;
     const rating = Number(el("elo").value);
     // Sample by engine rank and score loss. The scale is illustrative, not fitted to games.
     const strength = (rating - 400) / 2200;
@@ -239,7 +237,7 @@ try {
       button.append(heading, line, evaluation);
       const position = replyFen;
       button.onclick = () => {
-        if (!sim() || position !== g.fen() || !bot()) return;
+        if (practiceLocked() || !sim() || position !== g.fen() || !bot()) return;
         if(play(move))return;
         if (!g.isGameOver()) {
           suggestion = answer;
@@ -264,6 +262,7 @@ try {
     }
   }
   function simulate() {
+    if(practiceLocked())return;
     stopEngine();
     clearComparison();
     const token = request,
@@ -286,7 +285,7 @@ try {
       w.onerror = w.onmessageerror = fail;
       let identified=false;
       w.onmessage = ({ data }) => {
-        if (token !== request || g.fen() !== fen || !sim()) return;
+        if (token !== request || g.fen() !== fen || !sim() || practiceLocked()) return;
         const s = String(data).trim();
         if(s==="id name Stockfish 19 Lite WASM")identified=true;
         if (s === "uciok") {
@@ -368,7 +367,7 @@ try {
   arrangePractice();
   let prompt, coachedFen = "", revealed = false;
   function drawCoach(outcome) {
-    coach.hidden = !!comeback || !!outcome || sim() || !!pending.length || !!window.inMatch;
+    coach.hidden = !!comeback || !!outcome || sim() || !!pending.length || practiceLocked();
     const fen = g.fen();
     if (coachedFen !== fen || coach.hidden || !coach.open) {
       coachedFen = fen;
@@ -427,12 +426,14 @@ try {
     }
   };
   let announced = false;
+  let matchPaused=false;
+  const practiceLocked=()=>matchPaused||!!window.inMatch;
   const syncEntry=mountPracticeEntry({
     form:el('entryForm167'),field:el('entryField167'),button:el('entrySubmit167'),status:el('entryStatus167'),
-    state:()=>({game:g,ply:played.length,last:played.at(-1),bot:bot(),over:announced,choosing:!!pending.length,live:!!window.inMatch}),
+    state:()=>({game:g,ply:played.length,last:played.at(-1),bot:bot(),over:announced,choosing:!!pending.length,live:practiceLocked()}),
     commit:move=>{pre.clear();play(move)}
   });
-  for(const event of ['visit','liveStart','liveEnd','identityChanged','pageshow'])window.addEventListener(event,()=>syncEntry(true));
+  for(const event of ['visit','identityChanged','pageshow'])window.addEventListener(event,()=>syncEntry(true));
 
   const portrait=document.createElement("div");
   portrait.id="opponent124";
@@ -559,8 +560,8 @@ try {
         " to move" + (g.isCheck() ? " · Check" : "") +
         (bot() ? " · Computer" : "");
     drawCoach(outcome);
-    el("analyze").disabled = !!comeback || !!outcome || bot();
-    el("startSim").disabled = !!comeback || !!outcome;
+    el("analyze").disabled = practiceLocked() || !!comeback || !!outcome || bot();
+    el("startSim").disabled = practiceLocked() || !!comeback || !!outcome;
     el("arenaMoves").hidden = !last;
     el("aundo").disabled = !!comeback || !last;
     el("ahistory").textContent = played
@@ -583,6 +584,7 @@ try {
     window.ghostDraw99?.(g);
   }
   function play(m) {
+    if(practiceLocked())return;
     cancelSearch();
     const wasBot=bot();
     const confirmed=g.move(m);
@@ -606,6 +608,7 @@ try {
     }
   }
   window.practiceFen = (fen) => {
+    if(window.inMatch)return;
     clearChallenge();
     pre.clear();
     bossEligible=false;
@@ -741,7 +744,7 @@ try {
     clearComparison();
     clearTimeout(timer);
     if(announced)el("simStatus").textContent=el("astatus").textContent;
-    if(!bot() || announced || window.inMatch)return;
+    if(!bot() || announced || practiceLocked())return;
     if(sim())return simulate();
     if(el("amode").value==="engine")return engineSearch(g.fen(),true);
     // Start calculating now, overlapping the selected piece animation.
@@ -819,6 +822,7 @@ try {
     schedule();
   };
   el("analyze").onclick = () => {
+    if(practiceLocked())return;
     if (bot() || g.isGameOver()) {
       el("engineinfo").textContent = "Analyze a position on your turn before the game ends.";
       return;
@@ -845,6 +849,43 @@ try {
     }
   };
   reset();
+  // The live-start event is delivered just before the global flag changes.
+  // Hide stale practice advice immediately, including on a match restored
+  // before this module loaded. Only resume on a later visit to Practice.
+  function lockPractice(){
+    if(matchPaused)return;
+    matchPaused=true;
+    const pendingComparison=sim()&&bot()&&variations.length>0;
+    pauseTurn();
+    if(pendingComparison)pausedTurn=request;
+    pre.clear();sel='';clearComparison();highlightSelection();
+    prompt=null;revealed=false;coachedFen='';
+    for(const tile of el('aboard').querySelectorAll('.coachSquare'))tile.classList.remove('coachSquare');
+    el('learnTip').textContent='';hint.setAttribute('aria-pressed','false');
+    coach.hidden=true;el('analyze').disabled=true;el('startSim').disabled=true;
+    el('arena').inert=true;
+    syncEntry(true);
+  }
+  function unlockPractice(){
+    if(window.inMatch)return;
+    if(matchPaused){
+      matchPaused=false;el('arena').inert=false;
+      if(!announced)draw();
+      syncEntry(true);
+    }
+    resumeTurn();
+  }
+  window.addEventListener('liveStart',lockPractice);
+  window.addEventListener('visit',({detail})=>{
+    if(detail==='arena')unlockPractice();
+    else dropIdle();
+  });
+  window.addEventListener('pageshow',()=>{
+    if(window.inMatch)lockPractice();
+    else if(!el('arena').classList.contains('hidden'))unlockPractice();
+    else if(!matchPaused)resumeTurn();
+  });
+  if(window.inMatch)lockPractice();
 
   let ct,
     ctline = [],
