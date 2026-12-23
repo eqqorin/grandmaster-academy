@@ -7,7 +7,7 @@ import {cloud} from './sync140.js?v=141';
 import {watchStudy,showTrends,moderateReviews} from './social141.js';
 import {learning} from './learn141.js?v=170';
 import {books} from './books.js?v=65';
-import {drills} from './training.js?v=123';
+import {drills,decisionResults194} from './training.js?v=123';
 import {chapter,parsePGN} from './studio-tree140.js';
 import {classicBook,collections,repertoire,personalOnly} from './notebooks140.js';
 
@@ -92,6 +92,21 @@ async function analyzePosition(p){
       },
       onCoach:ctx=>{dismiss();ask(ctx)},
       onAnalyze:ctx=>{dismiss();analyzePosition({fen:ctx.fen,title:ctx.title})}});
+    check=setInterval(async()=>{if(!await allowed()&&coach===body)dismiss()},10000);
+  }catch(e){if(coach===body)body.textContent=report(e)}
+}
+async function decisionLab(){
+  if(locked()||modal.open)return;
+  modal.setAttribute('aria-label','Decision Lab');
+  const h=row(modal);add(h,'strong','Decision Lab');button(h,'Close',dismiss);
+  const body=add(modal,'div','Checking training access…');modal.showModal();coach=body;
+  const allowed=async()=>coach===body&&await permitStudy()&&coach===body;
+  if(!await allowed()){if(coach===body)body.textContent='Finish online games and reconnect to use Decision Lab.';return}
+  try{
+    const {mountDecisionLab}=await import('./decision194.js');
+    if(!await allowed()){if(coach===body)body.textContent='Decision Lab unavailable during an online game.';return}
+    body.replaceChildren();
+    closing=mountDecisionLab(body,{allowed,read:()=>decisionResults194(),write:next=>decisionResults194(next),blocked:dismiss});
     check=setInterval(async()=>{if(!await allowed()&&coach===body)dismiss()},10000);
   }catch(e){if(coach===body)body.textContent=report(e)}
 }
@@ -552,6 +567,7 @@ function coachHome(){
   add(t,'p',personalCards().length?'Compare your last missed move with Stockfish’s line, or try another reply.':'Try a practice position. After your first review, ask about your own moves.');
   const group=row(hero);button(group,'Ask coach',()=>ask(),'primary');
   button(group,'From my games',()=>listed('practice'));
+  button(group,'Decision Lab',()=>decisionLab());
   mountLessonReview(box,{train});
 }
 window.addEventListener('visit',({detail})=>{
