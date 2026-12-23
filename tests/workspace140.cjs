@@ -133,7 +133,8 @@ async function check(browser,w,homeOnly=false){
       const bounds=await masthead.boundingBox(),stage=await page.locator('.playStage184').boundingBox();
       assert.ok(bounds.width>=1400&&bounds.height<85&&stage.y>=bounds.y+bounds.height-2,'Desktop command bar overlaps content');
       assert.ok(await page.locator('.rail77 [data-route=progress]').isVisible());
-      assert.equal(await page.locator('.rail77 [data-route=lab]').innerText(),'Train');
+      assert.equal((await page.locator('.rail77 [data-route=lab]').innerText()).trim(),'Train');
+      assert.equal(await page.locator('.rail77 [data-route=lab]').getAttribute('aria-label'),'Train');
       await page.locator('.rail77 [data-route=progress]').click();
       await page.locator('#progress').waitFor({state:'visible'});
       await page.locator('.rail77 [data-route=home]').click();
