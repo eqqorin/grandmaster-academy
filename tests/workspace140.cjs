@@ -13,7 +13,7 @@ async function check(browser,w,homeOnly=false){
     sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600,user}));
     localStorage.setItem('gm84:'+user.id+':intro','false');
   },user);
-  let active=false;const db=new Map();
+  let active=false,fixtureAdmin=false;const db=new Map();
   const moduleLoads170=[];
   page.on('request',req=>{const u=new URL(req.url());if(u.host==='academy.test'&&req.resourceType()==='script')moduleLoads170.push(u)});
   await page.routeWebSocket(/.*/, ws=>ws.close());
@@ -37,6 +37,12 @@ async function check(browser,w,homeOnly=false){
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test'}],more:false};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
+    if(process.env.LAYOUT201&&p.endsWith('academy_admin_summary'))json=fixtureAdmin?{
+      online:13,members:11,playing:2,waiting:1,newAccounts:9,synced:8,accounts:180,profiles:176,saved:170,
+      results:{today:5,total:522,rated:399,draws:17,mates:73,timeouts:21},regions:{US:11,FR:3}
+    }:null;
+    if(process.env.LAYOUT201&&p.endsWith('academy_server130'))json={maxClients:100,clients:11,age:5,
+      sample:new Date().toISOString(),lastScanTick:new Date().toISOString(),dbBytes:10485760,pending:0};
     if(p.endsWith('academy_study140')&&req.method()==='POST'){
       const {action,args}=req.postDataJSON();
       json={active,admin:false};
@@ -71,7 +77,7 @@ async function check(browser,w,homeOnly=false){
     // Keep orientation and breakpoint changes in a separate browser context.
     // The study/coach flow still runs at every original, fixed viewport.
     if(process.env.LAYOUT201){
-      await require('./layout201.cjs')(page,w,fit,errors);
+      await require('./layout201.cjs')(page,w,fit,errors,value=>{fixtureAdmin=value});
       return;
     }
     if(homeOnly){

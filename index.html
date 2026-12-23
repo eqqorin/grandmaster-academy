@@ -598,6 +598,7 @@
   <link rel="stylesheet" href="studio184.css?v=193" />
   <link rel="stylesheet" href="release200.css">
   <link rel="stylesheet" href="layout201.css">
+  <link rel="stylesheet" href="access202.css">
 </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1645,6 +1646,15 @@
     <section id="settings" class="hidden">
       <div class="panel" id="prefs84">
         <h2>Your experience</h2>
+        <div class="shortcuts202" role="group" aria-label="Settings shortcuts">
+          <button type="button" data-jump202="audio196">Sound</button>
+          <button type="button" data-jump202="keyboard202">Accessibility</button>
+          <button type="button" data-jump202="alerts" aria-haspopup="dialog">Alerts</button>
+          <button type="button" data-jump202="push" aria-haspopup="dialog">Push notifications</button>
+          <button type="button" data-jump202="privacy202">Account privacy</button>
+          <button type="button" data-jump202="support">Get help</button>
+        </div>
+        <div class="links202"><a href="/terms/" target="_blank" rel="noopener">Terms of use</a><a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></div>
         <div class="pair84">
           <label>Home layout<select id="layout84"><option value="auto">Automatic · match my Elo</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
           <label>Training goal<select id="goal84"></select></label>
@@ -1655,7 +1665,7 @@
         </div>
         <label class="check84 only94"><input type="checkbox" id="mini94"> Show extra board previews on Home on this device</label>
         <label class="check84"><input type="checkbox" id="eco84"> Low power · fewer updates and reduced motion</label>
-        <details class="fold78"><summary>Board and keyboard</summary>
+        <details class="fold78" id="keyboard202"><summary>Board and keyboard</summary>
           <label class="check84"><input type="checkbox" id="assist84"> Offer conditional premoves</label>
           <label class="check84"><input type="checkbox" id="blind84"> Blindfold practice · hide the pieces in Practice arena</label>
           <label class="check84"><input type="checkbox" id="boardReader152"> Accessible board controls on this device</label>
@@ -1742,6 +1752,7 @@
           <button id="soundTest" type="button">Test standard</button>
           <button id="fastTest196" type="button">Test fast</button>
           <small>Sound choices are saved on this device.</small>
+          <small id="soundStatus202" role="status"></small>
         </details>
         <p id="appearanceStatus" class="settings-note" role="status"></p>
       </div>
@@ -2247,7 +2258,11 @@
           </div>
           <div id="sync" hidden>
             <div id="device109" hidden><p id="deviceText109" role="status"></p><button type="button" id="keep109">Stay signed in on this app</button></div>
-            <button type="button" id="pushAccount118">Push notifications</button>
+            <div class="shortcuts202" role="group" aria-label="Account shortcuts">
+              <button type="button" id="pushAccount118">Push notifications</button>
+              <button type="button" data-jump202="privacy202">Privacy controls</button>
+              <button type="button" data-jump202="adminPanel" hidden>Open dashboard</button>
+            </div>
             <details id="adult131">
               <summary>Adult verification &amp; voice chat</summary>
               <p>Voice chat requires two ID-verified adults and agreement from both players. Verification is optional. You can play without it.</p>
@@ -2370,10 +2385,11 @@
             <div id="cloudRecovery" hidden><p id="revision"></p>
             <button id="pushData">Upload device progress</button
             ><button id="pullData">Restore cloud copy</button></div><button id="logout">Sign out</button
-            ><details><summary>Privacy &amp; account management</summary>
+            ><details id="privacy202"><summary>Privacy &amp; account management</summary>
               <p class="rules131"><a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
               <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Stockfish. Review flags alone never cause a penalty.</p>
-              <p class="privacy115">The Academy saves sign-in streaks, reward choices and referral credit with your account. Your title style, equipped titles, avatar frame and featured achievements are visible to other members. Ranked three-minute Mixed Rush scores also count toward the Weekly Cup.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><button id="exportData">Download my data</button><button id="erase">Delete cloud account</button></details>
+              <p class="privacy115">The Academy saves sign-in streaks, reward choices and referral credit with your account. Your title style, equipped titles, avatar frame and featured achievements are visible to other members. Ranked three-minute Mixed Rush scores also count toward the Weekly Cup.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><p class="privacy115" id="backupScope202">This download contains saved training progress and preferences on this device. For other account records, <a href="/privacy/#contact" target="_blank" rel="noopener">contact support</a>.</p>
+              <button id="exportData" aria-describedby="backupScope202">Download my data</button><button id="erase">Delete cloud account</button></details>
           </div>
         </div>
       </div>
@@ -2470,7 +2486,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v201 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
+    Grandmaster Academy · v202 <span class="info131"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span> <button data-go="support">Feedback &amp; support</button>
     <div class="social136" role="navigation" aria-label="Grandmaster Academy social profiles" dir="ltr">
       <a href="https://www.reddit.com/r/GrandmasterAcademy/" target="_blank" rel="noopener noreferrer" title="r/GrandmasterAcademy" aria-label="Reddit · r/GrandmasterAcademy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8 13.4 3.5l4 1"/><circle cx="19" cy="5" r="1.7"/><path d="M4 10.7a2.5 2.5 0 1 0-1.2 4.5C3 18.4 7 21 12 21s9-2.6 9.2-5.8a2.5 2.5 0 1 0-1.2-4.5C18.3 9 15.4 8 12 8s-6.3 1-8 2.7Z"/><path d="M9.1 17.2a6 6 0 0 0 5.8 0"/></g><circle cx="8.6" cy="13.3" r="1.45"/><circle cx="15.4" cy="13.3" r="1.45"/></svg><span>Reddit</span></a>
       <a href="https://discord.gg/VrzUCNQnGS" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Discord · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.3 4.3A18 18 0 0 0 15.9 3l-.6 1.3a16.5 16.5 0 0 0-6.6 0L8.1 3a18 18 0 0 0-4.4 1.3A19 19 0 0 0 .8 17.7a17.4 17.4 0 0 0 5.5 2.8l1.2-1.9a11 11 0 0 1-2.1-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a11 11 0 0 1-2.1 1l1.2 1.9a17.4 17.4 0 0 0 5.5-2.8 19 19 0 0 0-2.9-13.4ZM8.2 14.8a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Zm7.6 0a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Z"/></svg><span>Discord</span></a>
@@ -2525,6 +2541,7 @@
   <script defer src="resize123.js?v=158"></script>
   <script type="module" src="workspace140.js?v=195"></script>
   <script type="module" src="board-access144.js?v=180"></script>
+  <script type="module" src="access202.js"></script>
   <script type="module" src="entry.js?v=123"></script>
   </template>
 </body>

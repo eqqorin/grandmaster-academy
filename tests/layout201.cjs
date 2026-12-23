@@ -34,7 +34,7 @@ function inspect(id){
   }
   return {id,visible:visible(root),overflow,bad,contrast:[...contrast],surface:bg(document.body)+'/'+bg(panel),heading:title?getComputedStyle(title).fontSize+' '+color(getComputedStyle(title).color):'-',x:Math.round(bounds.left),w:Math.round(bounds.width)};
 }
-module.exports=async(page,w,fit,errors)=>{
+module.exports=async(page,w,fit,errors,role)=>{
   const results=[];
   fs.mkdirSync('test-artifacts',{recursive:true});
   for(const mode of ['dark','light']){
@@ -51,6 +51,7 @@ module.exports=async(page,w,fit,errors)=>{
       }
     }
   }
+  await require('./controls202.cjs')(page,fit,role);
   for(const mode of ['dark','light']){
     await page.emulateMedia({colorScheme:mode});
     await page.evaluate(mode=>localStorage.setItem('gm-ui-mode',mode),mode);
@@ -78,6 +79,13 @@ module.exports=async(page,w,fit,errors)=>{
       if(id==='access90')await page.locator('#dismissAccount90').click();
     }
   }
+  await page.goto('https://academy.test/reviewer/index.html');
+  await page.locator('#gate134 a[href="demo/"]').waitFor();
+  assert.equal(await page.locator('#gate134 a[href="demo/"]').evaluate(a=>a.href),'https://academy.test/demo/');
+  await fit('Reviewer gate');
+  await page.goto('https://academy.test/beta/index.html',{waitUntil:'commit'});
+  await page.locator('#access90[open]').waitFor();
+  await fit('Beta signup redirect');
   const issues=results.filter(x=>x.overflow>2||!x.visible||x.bad.length||x.contrast.length);
   console.log('RESULT201',w,results.length,'issues',issues.map(x=>x.id),'errors',errors);
   assert.deepEqual(errors,[]);

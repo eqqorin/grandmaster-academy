@@ -19,9 +19,9 @@ module.exports=async function push118(browser,baseURL,width){
     if(url.pathname==="/gallery.js")return script("export const rpc=window.api;");
     if(url.pathname==="/fixture118")return route.fulfill({contentType:"text/html",body:`
       <!doctype html><html><head>
-      <meta charset="utf-8"><link rel="stylesheet" href="/academy.css">
-      <link rel="stylesheet" href="/members94.css"><link rel="stylesheet" href="/growth115.css">
-      <link rel="stylesheet" href="/push118.css"></head>
+      <meta charset="utf-8"><link rel="stylesheet" href="/base122.css">
+      <link rel="stylesheet" href="/academy122.css"><link rel="stylesheet" href="/community122.css">
+      <link rel="stylesheet" href="/features123.css"><link rel="stylesheet" href="/studio184.css"><link rel="stylesheet" href="/access202.css"></head>
       <body class="member94" data-ui="dark"><button id="pushAccount118">Device</button>
       <button id="pushOpen118">Alerts</button><details id="adminPanel" open>
       <summary>Admin</summary><button id="broadcast118">Announcement</button></details>
@@ -29,7 +29,7 @@ module.exports=async function push118(browser,baseURL,width){
       <button id="activityBell">Bell</button><dialog id="activityPanel">
       <details id="activityPrefs"><summary>Alerts</summary><input type="checkbox" id="found85"></details></dialog>
       <script type="module" src="/push118.js"></script></body></html>`});
-    if(/^\/(push118\.js|push118\.css|academy\.css|members94\.css|growth115\.css)$/.test(url.pathname))
+    if(/^\/(push118\.js|[a-zA-Z0-9-]+\.css)$/.test(url.pathname))
       return route.continue();
     return route.abort();
   });

@@ -152,9 +152,27 @@
       try{localStorage.setItem('gm-packs196',JSON.stringify({standard:main.value,fast:speed.value}))}catch{}
     }
     main.onchange=speed.onchange=save;
-    test.onclick=()=>play(cue.value,standard);
-    document.getElementById('fastTest196').onclick=()=>play(cue.value,fast);
-    function sync(){test.disabled=document.getElementById('fastTest196').disabled=!settings.enabled||!settings.volume}
+    const status=document.getElementById("soundStatus202");
+    let lastPreview;
+    function preview(pack){
+      clearTimeout(lastPreview);
+      const title=names[pack]+" · "+labels[cue.value];
+      play(cue.value,pack);
+      if(!status)return;
+      status.textContent=title;
+      lastPreview=setTimeout(()=>{
+        if(!ctx)status.textContent="Audio is unavailable. Check browser audio support.";
+        else if(ctx.state!=="running")status.textContent="Audio is paused. Tap Test again to resume.";
+        else status.textContent=title+" · If silent, check the tab and device volume.";
+      },650);
+    }
+    test.onclick=()=>preview(standard);
+    document.getElementById('fastTest196').onclick=()=>preview(fast);
+    function sync(){
+      clearTimeout(lastPreview);
+      test.disabled=document.getElementById('fastTest196').disabled=!settings.enabled||!settings.volume;
+      if(status)status.textContent=!settings.enabled?"Sounds are off.":!settings.volume?"Volume is at zero.":"";
+    }
     enabled.addEventListener('change',sync);volume.addEventListener('input',sync);sync();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attachControls);

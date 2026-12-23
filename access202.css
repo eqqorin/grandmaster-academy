@@ -1,0 +1,23 @@
+body[data-ui] main :is(#settings,#account) .shortcuts202 {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));
+  gap:8px;margin:12px 0;
+}
+body[data-ui] main :is(#settings,#account) .shortcuts202 button {
+  background:var(--control78)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-line)!important;border-radius:8px;
+  min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere;
+  font:600 14px/1.35 var(--studio-font);padding:8px 10px;margin:0;box-shadow:none!important;
+}
+body[data-ui] main .shortcuts202 [hidden] {display:none!important}
+body[data-ui] main .shortcuts202 button:hover {border-color:var(--ui-accent)!important}
+body[data-ui] main .links202 {display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:10px}
+body[data-ui] main .links202 a {min-height:44px;display:inline-flex;align-items:center;color:var(--ui-accent);text-decoration:underline;text-underline-offset:3px}
+:is(#privacy202,#audio196,#keyboard202,#activityPrefs,#adminPanel)>summary,#adminPanel {scroll-margin-block-start:84px}
+#soundStatus202:empty {display:none}
+#soundStatus202:not(:empty){display:block;margin-top:8px;color:var(--ui-muted)}
+body[data-ui] #account #adminPanel .tabs116 [role=tab] {min-height:44px}
+@media(max-width:520px){
+  body[data-ui] main :is(#settings,#account) .shortcuts202 {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-ui] #adminPanel .tabs116 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  body[data-ui] #adminPanel .tabs116 [role=tab] {min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
