@@ -1,9 +1,9 @@
+import {Chess} from "./assets/chess.mjs";
 // Short practice prompts. Each example comes from the legal moves of this
 // position. These illustrate one idea, without claiming an engine evaluation.
 const names = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
 const value = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-export function ideaFor(game) {
-  const legal = game.moves({ verbose: true });
+function exampleFor(game,legal) {
   if (!legal.length) return null;
   const side = game.turn(), other = side === "w" ? "b" : "w";
   const rank = side === "w" ? "1" : "8";
@@ -50,4 +50,59 @@ export function ideaFor(game) {
   return idea(move, "Picture a move, then look for your opponent’s strongest reply.",
     "Try moving the " + names[move.piece] + " to " + move.to +
     ". What was it defending on " + move.from + "?");
+}
+
+// Check the actual opponent's legal replies before recommending an idea.
+// Private positions keep the board history and pending input untouched.
+function inspect(move){
+  const next=new Chess(move.after);
+  const replies=next.moves();
+  const mate=replies.find(san=>san.endsWith('#'));
+  const draw=!replies.length?'stalemate':next.isInsufficientMaterial()?'insufficient material':
+    next.isDrawByFiftyMoves()?'the fifty-move rule':'';
+  const hanging=replies.some(san=>san.includes('x'+move.to));
+  return {mate,draw,hanging};
+}
+export function ideaFor(game){
+  const legal=game.moves({verbose:true});
+  if(!legal.length||game.isInsufficientMaterial()||game.isDrawByFiftyMoves()||game.isThreefoldRepetition())return null;
+  const original=exampleFor(game,legal),candidate=original.move;
+  if(candidate.san.endsWith('#'))return original;
+  const warning=inspect(candidate);
+  if(!warning.mate&&!warning.draw)return original;
+  const side=game.turn()==='w'?'Black':'White';
+  const idea=(move,question,why)=>({move,question,answer:move.san+' · '+why});
+  if(warning.draw){
+    let margin=0;
+    for(const row of game.board())for(const p of row)if(p)margin+=(p.color===game.turn()?1:-1)*value[p.type];
+    if(margin<0&&!candidate.promotion)return idea(candidate,'Can you secure a draw while down material?','This move draws by '+warning.draw+'.');
+  }
+  // Look first for another promotion on the same square, then a safe
+  // capture or development move. A legal drawing option beats mate.
+  const weight=m=>(m.promotion&&m.to===candidate.to?100+value[m.promotion]:0)+
+    (value[m.captured]||0)+('nb'.includes(m.piece)?0.5:0)+(m.san.endsWith('+')?0.25:0);
+  const alternatives=legal.filter(m=>m!==candidate).sort((a,b)=>weight(b)-weight(a));
+  let fallback=null,draw=null;
+  for(const move of alternatives){
+    const check=inspect(move);
+    if(check.draw){draw??={move,reason:check.draw};continue}
+    if(check.mate)continue;
+    fallback??=move;
+    if(check.hanging&&(value[move.captured]||0)<value[move.promotion||move.piece])continue;
+    fallback=move;break;
+  }
+  if(warning.mate){
+    if(fallback)return idea(fallback,'Which move avoids checkmate on the next turn?',
+      'After '+candidate.san+', '+side+' has '+warning.mate+'. With '+fallback.san+', '+side+' has no mate in one.');
+    if(draw)return idea(draw.move,'Can you save a draw?',candidate.san+' allows '+warning.mate+'. '+draw.move.san+' draws by '+draw.reason+'.');
+    return idea(candidate,'Can you spot the mating threat?',
+      'After '+candidate.san+', '+side+' has '+warning.mate+'. No defense was found here. Try undoing the previous move.');
+  }
+  if(fallback?.promotion&&candidate.promotion&&fallback.to===candidate.to){
+    return idea(fallback,'Which promotion keeps the game going?',
+      candidate.san+' draws by '+warning.draw+'. Promote to a '+names[fallback.promotion]+' so the opponent still has a legal move.');
+  }
+  if(fallback)return idea(fallback,'Can you avoid an immediate draw?',
+    candidate.san+' would draw by '+warning.draw+'. '+fallback.san+' keeps the game going.');
+  return idea(candidate,'How can you secure a draw?','This move draws by '+warning.draw+'.');
 }

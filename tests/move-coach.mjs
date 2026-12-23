@@ -27,3 +27,30 @@ assert.equal(ideaFor(g).move.san, "Qh4#");
 g.move("Qh4#");
 checkIdea(g, null);
 console.log("PASS legal practice examples, both sides, no mutations or terminal moves");
+
+// A plausible development move can lose on the next ply. Verify the move
+// itself, the concrete counterexample and the absence of UI-game mutation.
+for(const line of [
+  ['e4','e5','Qh5','Nc6','Bc4'],
+  ['e4','e5','Bc4','Nc6','Qf3'],
+  ['a3','e5','e4','Qh4','Nc3','Bc5']
+]){
+  const position=new Chess();for(const san of line)position.move(san);
+  const fen=position.fen(),history=position.history();
+  const tip=ideaFor(position);
+  assert.equal(position.fen(),fen);assert.deepEqual(position.history(),history);
+  assert.match(tip.answer,/Qxf[27]#/);
+  const example=new Chess(fen);example.move(tip.move);
+  assert.equal(example.moves().some(m=>m.endsWith('#')),false);
+  const refuted=tip.answer.match(/After ([^,]+), (White|Black) has (\S+#)\./);
+  assert.ok(refuted);position.move(refuted[1]);position.move(refuted[3]);assert.ok(position.isCheckmate());
+}
+const rook=new Chess('8/k1P5/2K5/8/8/8/8/8 w - - 0 1');
+const promo=ideaFor(rook);
+assert.equal(promo.move.lan,'c7c8r');assert.match(promo.answer,/c8=Q draws by stalemate/);
+rook.move(promo.move);assert.equal(rook.isGameOver(),false);
+const drawn=new Chess();
+for(const san of ['Nf3','Nf6','Ng1','Ng8','Nf3','Nf6','Ng1','Ng8'])drawn.move(san);
+assert.equal(ideaFor(drawn),null);
+assert.equal(ideaFor(new Chess('4k3/8/8/8/8/8/8/4K3 w - - 0 1')),null);
+console.log('PASS mate-threat defenses, verified counterexamples, underpromotion and terminal draws');
