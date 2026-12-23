@@ -100,7 +100,7 @@ test("Two legacy IDs for a shared position cannot earn double credit", () => {
   assert.equal(q.choose({theme:"pawnEndgame",target:1074})[0]==="01Me6",false);
 });
 
-test("Expansion selects a relevant real pack, persists misses and awards XP once", () => {
+test("Expansion selects a relevant real pack, persists misses and credits each clean solve once", () => {
   const profile=state(), q=new PuzzleFlow(base,profile);
   q.catalog=sets;
   assert.equal(q.report().total,total+1394);
@@ -127,7 +127,8 @@ test("Expansion selects a relevant real pack, persists misses and awards XP once
   restored.recovery(id,false);
   assert.equal(restored.creditExtra(id,"today"),true);
   assert.equal(restored.creditExtra(id,"today"),false);
-  assert.equal(profile.bonus,10);
+  assert.equal(profile.tries[q.recordKey(id)].mastered,1);
+  assert.equal(profile.bonus,undefined);
   assert.equal(profile.days.today,1);
   assert.equal(restored.report().mastered,1);
   assert.equal(restored.report().recovery,0);
@@ -141,19 +142,19 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   const elem=id=>{
     if(!dom.has(id))dom.set(id,{
       id,value:"",textContent:"",hidden:false,dataset:{},children:[],style:{},parentElement:{},
-      add(){},addEventListener(){},setAttribute(){},querySelector(){return null},
+      add(){},addEventListener(){},setAttribute(){},querySelector(sel){return sel==="summary"?this.children.find(n=>n.tag===sel):null},
       toggleAttribute(key,force){
         if(force)this[key]="";else delete this[key];
         return !!force;
       },
       classList:{contains(){return true},add(){},remove(){},toggle(key,force){return !!force}},
-      before(){},after(){},querySelectorAll(){return []},
-      replaceChildren(){this.children=[]},append(...children){this.children.push(...children)}
+      prepend(...nodes){this.children.unshift(...nodes)},before(){},after(){},querySelectorAll(){return []},
+      replaceChildren(...nodes){this.children=nodes},append(...children){this.children.push(...children)}
     });
     return dom.get(id);
   };
   globalThis.document={hidden:false,getElementById:elem,addEventListener(){},querySelector:elem,
-    createElement:tag=>elem(Symbol(tag))};
+    createElement:tag=>Object.assign(elem(Symbol(tag)),{tag})};
   globalThis.window=Object.assign(bus,{academyLocalProfile:"guest",previousPuzzle97:entry=>solved.push(entry)});
   globalThis.Option=class { dataset={}; };
   globalThis.glyph={};
@@ -175,6 +176,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   await settle();
   assert.equal(window.academyPuzzle97().total,total+1394);
   const current=()=>elem("level").textContent.split(" ")[1];
+  const credits=()=>Object.values(JSON.parse(local.get("gm-study")).days).reduce((a,b)=>a+b,0);
   const history=()=>JSON.parse(local.get("gm84:guest:puzzles99")).entries;
   const play=move=>{
     for(const s of [move.slice(0,2),move.slice(2,4)])
@@ -211,7 +213,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.equal(timers.size,0);
   await Promise.resolve();
   assert.notEqual(current(),row[0]);
-  assert.equal(window.academyScore().xp,0);
+  assert.equal(credits(),0);
   elem("recovery97").onclick();
   assert.equal(current(),row[0]);
   solve(row);
@@ -221,7 +223,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.equal(history()[0].mode,"Recovery");
   assert.equal(history().length,21);
   assert.equal(window.academyPuzzle97().recovery,0);
-  assert.equal(window.academyScore().xp,10);
+  assert.equal(credits(),1);
   assert.equal(window.academyPuzzle97().rating,afterMiss);
   elem("continue").onclick();
   const next=base.find(r=>r[0]===current());
@@ -229,7 +231,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.equal(timers.size,0);
   await Promise.resolve();
   assert.notEqual(current(),next[0]);
-  assert.equal(window.academyScore().xp,20);
+  assert.equal(credits(),2);
   const afterWin=puzzleRatingAfter(afterMiss,next[3],true);
   assert.equal(window.academyPuzzle97().rating,afterWin);
   academy.startPlan84([row],()=>{},()=>{});
@@ -240,7 +242,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.equal(solved.at(-1).fen,next[1]);
   assert.equal(history()[0].fen,next[1]);
   assert.equal(timers.size,0);
-  assert.equal(window.academyScore().xp,20);
+  assert.equal(credits(),2);
   assert.equal(window.academyPuzzle97().rating,afterWin);
   academy.nextLesson().open();
   assert.equal(elem("puzzleModes97").hidden,true);
@@ -258,50 +260,40 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   await Promise.resolve();
   assert.equal(current(),extra[0]);
   assert.equal(timers.size,0);
-  assert.equal(window.academyScore().xp,30);
+  assert.equal(credits(),3);
   assert.ok(local.has("gm84:guest:lab97"));
-  await t.test("Starter progresses despite a mistake and opens the lab at 6/6 without clicks",async()=>{
-    globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
-    globalThis.requestAnimationFrame=()=>1;
-    globalThis.cancelAnimationFrame=()=>{};
-    Object.assign(window,{academyOutcome(){},academyMark(){},academyBrilliance(){}});
-    elem("enginebar").firstElementChild={style:{}};
-    elem("apos").value="start";
-    elem("amode").value="free";
-    elem("aside").value="w";
-    await import("../arena.js");
-    assert.equal(elem("aboard").children.length,64,"Practice board should be ready before Starter");
-    const solutions=["e1e8","g5g7","d5f6","e4d5","e8e1","a1e1"];
-    for(let round=0;round<2;round++){
-      page("tactics");
-      if(round)elem("replay97").onclick();
-      let visit;
-      bus.addEventListener("visit",e=>{visit=e.detail},{once:true});
-      for(const [i,move] of solutions.entries()){
-        assert.equal(elem("ttitle").textContent,"Puzzle "+(i+1));
-        if (!round && !i) {
-          for(const s of ["e1","e2"]) elem("tboard").children.find(b=>b.dataset.square===s).onclick();
-          assert.match(elem("tfeedback").textContent,/Try again/);
-          assert.equal(history()[0].mode,"Starter");
-          assert.equal(history()[0].mistakes,1);
-          assert.equal(history()[0].solved,false);
-        }
-        for(const s of [move.slice(0,2),move.slice(2)])
-          elem("tboard").children.find(b=>b.dataset.square===s).onclick();
-        assert.equal(elem("tturn").textContent,"Solved");
-        assert.deepEqual(solved.at(-1).moves,[move]);
-        assert.deepEqual(history()[0].moves,[move]);
-        assert.equal(history()[0].solved,true);
-        assert.ok(new Chess(solved.at(-1).fen).move(move));
-        await Promise.resolve();
-      }
-      assert.match(elem("tstats").textContent,/6\/6 solved/);
-      assert.ok(elem("tstats").textContent.includes((round?6:5)+"/6 clean solves"));
-      assert.equal(elem("replay97").hidden,false);
-      assert.equal(elem("tnext").textContent,"Continue to Puzzle Lab");
-      assert.equal(visit,"lab");
-      assert.equal(window.academyScore().xp,round?90:80);
+  await t.test("Academy Climb requires a clean retry, unlocks the next stage and keeps mastery on replay",async()=>{
+    const moves=["e2e4","e4d5","a2a7","c1g5","g1f3","d1h5","e1d1","e1g1","g6g7"];
+    const root=elem("climb204");
+    window.academyPiece=()=>document.createElement("span");
+    const study=()=>JSON.parse(local.get("gm-study"));
+    page("paths");
+    const first=()=>root.children.find(n=>n.className==="primary");
+    assert.match(first().textContent,/Your first move/);
+    first().onclick();
+    play("e2e3");
+    play(moves[0]);
+    assert.equal(elem("continue").textContent,"Try again");
+    assert.equal(credits(),3);
+    assert.ok(!study().wins["climb204-a0"]);
+    elem("continue").onclick();
+    for(const [i,move] of moves.entries()){
+      assert.match(elem("level").textContent,/100–299/);
+      play(move);
+      assert.equal(credits(),4+i);
+      assert.ok(study().wins["climb204-a"+i]);
+      assert.equal(elem("continue").textContent,i===8?"Back to Climb":"Next board");
+      elem("continue").onclick();
     }
+    assert.equal(root.children[4].open,false);
+    assert.equal(root.children[5].open,true);
+    assert.match(root.children[4].children[0].children[2].textContent,/Done/);
+    root.children[4].children[2].children[0].onclick();
+    play(moves[0]);
+    assert.equal(credits(),12);
+    elem("continue").onclick();
+    window.openPuzzleLab97();
+    await settle();
   });
   await t.test("Recovery advances until the last mistake, then keeps its recap",async()=>{
     elem("motif").value="";

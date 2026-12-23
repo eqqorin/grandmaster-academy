@@ -79,7 +79,7 @@ test("Tabs isolate guest and member records, including legacy starter progress",
   assert.doesNotMatch(JSON.stringify(data),/access_token|test-only|private practice|privateQueue|privateDraft/);
 });
 
-test("Expansion rewards, missed puzzles, Double Take XP and Chess DNA survive a fresh-device restore",()=>{
+test("Expansion mastery, missed puzzles, Double Take wins and Chess DNA survive a fresh-device restore",()=>{
   const tab1=tab(new Map(),alpha),tab2=tab(new Map(),alpha);
   const study=baseStudy(),index=JSON.parse(source("assets/packs97/index.json"));
   const pack=index.sets.find(s=>s.count===1000);
@@ -109,7 +109,8 @@ test("Expansion rewards, missed puzzles, Double Take XP and Chess DNA survive a 
   assert.equal(again.report().mastered,2);
   assert.equal(again.report().recovery,1);
   assert.equal(again.creditExtra(rows[999][0],date),false);
-  assert.equal(restored.bonus,20);
+  assert.equal(restored.bonus,0);
+  assert.equal(restored.tries[again.recordKey(rows[999][0])].mastered,2);
   assert.equal(restored.days[date],2);
   assert.equal(restored.wins["double97-example"],date);
 });

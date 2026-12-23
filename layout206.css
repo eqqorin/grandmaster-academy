@@ -62,7 +62,7 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
    #home #dashboard62 .play78 .playStage184 {padding-bottom:28px}
  }
  #home #dashboard62 .preview184 {
-   width:min(100%,460px,max(112px,100svh - var(--reserved208,500px)));
+   width:min(100%,460px,max(238px,100svh - var(--reserved208,500px)));
  }
  #home #dashboard62 .preview184 figcaption {display:none}
  @media (max-height:740px) {
@@ -201,3 +201,12 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
  #online #lobby .matchStart>.matchChoices {margin-bottom:0}
  #online #lobby .matchStart #other79 {margin-top:6px}
 }
+
+/* The recommendation now sits on the light Home panel, without the portrait overlay. */
+body.member94[data-ui="light"] #home #dashboard62 #recommend78 {
+  --ui-accent:#245d92;
+  --ui-muted:#506275;
+  --ui-text:#1c2834;
+}
+body.member94[data-ui="light"] #home #dashboard62 #recommend78 :is(#recHeading78,#recTag78) {color:var(--ui-accent)!important}
+body.member94[data-ui="light"] #home #dashboard62 #recommend78 #recClock78 {color:var(--ui-muted)!important}
