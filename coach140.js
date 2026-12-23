@@ -320,6 +320,7 @@ export function mountCoach(host,options={}){
         }else selected=p?.color===color && s!==selected?s:"";
         draw();
       },((j%8)+(j>>3))%2?"c14-d":"c14-l");
+      b.setAttribute('data-square',s);
       b.setAttribute("aria-label",s+(p?" "+side(p.color)+" "+names[p.type]:""));
       if(p){
         const ix="kqrbnp".indexOf(p.type)+(p.color==="b"?6:0);

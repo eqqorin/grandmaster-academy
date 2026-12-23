@@ -72,7 +72,17 @@ async function check(browser,w){
     await click(hub,'Create study');
     await edit.locator('[data-st-square="e2"]').waitFor();await fit('Editor');
     assert.equal(await edit.locator('[data-st-square]').count(),64);
-    await click(edit,'Next →');
+    const studioBoard=edit.locator('.st-board');
+    await studioBoard.locator('[tabindex="0"]').waitFor();
+    assert.equal(await studioBoard.locator('[tabindex="0"]').count(),1);
+    await studioBoard.locator('[data-st-square="e2"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>document.activeElement?.dataset.stSquare==='e2');
+    await page.keyboard.press('ArrowUp');await page.keyboard.press('ArrowUp');
+    await page.waitForFunction(()=>document.activeElement?.dataset.stSquare==='e4');
+    await page.keyboard.press('Enter');
+    await edit.getByRole('button',{name:'e4 white pawn',exact:true}).waitFor();
+    assert.equal(await studioBoard.locator('[tabindex="0"]').count(),1);
     for(const sq of ['d7','d5']){
       const square=edit.locator('[data-st-square="'+sq+'"]');
       if(w<800)await square.tap();else await square.click();
@@ -80,6 +90,18 @@ async function check(browser,w){
     await edit.getByText(/Synced/).first().waitFor();
     assert.equal(db.get('1').doc.chapters[0].root.kids[0].kids.length,3);
     const modal=page.locator('.dialog140[open]');
+    await click(edit,'Analyze position');
+    await modal.getByLabel('Search depth').selectOption('8');
+    await click(modal,'Start analysis');
+    await modal.getByText(/3 legal variations · depth/).waitFor({timeout:70000});
+    await fit('Position analysis');
+    await click(modal,'Next →');
+    await modal.getByText(/Variation 1 · 1 \/ /).waitFor();
+    await modal.getByLabel('Variations').selectOption('10');
+    await modal.getByLabel('Search depth').selectOption('18');
+    await click(modal,'Start analysis');await click(modal,'Stop analysis');
+    await modal.getByText('Analysis stopped.',{exact:true}).waitFor();
+    await click(modal,'Close');
     await click(edit,'Position explorer');
     await modal.getByText('Find games from a position',{exact:true}).waitFor({timeout:30000});
     await modal.getByText(/distinct games in the archive contain this position/).waitFor({timeout:45000});

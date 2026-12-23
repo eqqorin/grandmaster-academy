@@ -72,6 +72,28 @@ async function explorePosition(p){
     check=setInterval(async()=>{if(!await allowed()&&coach===body)dismiss()},15000);
   }catch(e){if(coach===body)body.textContent=report(e)}
 }
+async function analyzePosition(p){
+  if(locked()||modal.open||p.practicing)return;
+  modal.setAttribute('aria-label','Position analysis');
+  const h=row(modal);add(h,'strong','Position analysis');button(h,'Close',dismiss);
+  const body=add(modal,'div','Checking position…');modal.showModal();coach=body;
+  const allowed=async()=>coach===body&&await permitStudy()&&coach===body;
+  if(!await allowed()){if(coach===body)body.textContent='Finish online games and reconnect to use position analysis.';return}
+  try{
+    const {mountAnalysis}=await import('./analysis144.js');
+    if(!await allowed()){if(coach===body)body.textContent='Position analysis unavailable during an online game.';return}
+    body.replaceChildren();
+    closing=mountAnalysis(body,{fen:p.fen,title:p.chapter||p.title,allowed,
+      onSave:({fen,line,title,note})=>{
+        const c=chapter(title,fen,line);(c.root.kids[0]||c.root).note=note;dismiss();
+        if(session&&!session.readonly){
+          const s=session;s.doc.chapters.push(c);s.changed();s.render({index:s.doc.chapters.length-1,history:[]});
+        }else create({title,folder:'Engine lines',chapters:[c]});
+      },
+      onCoach:ctx=>{dismiss();ask(ctx)}});
+    check=setInterval(async()=>{if(!await allowed()&&coach===body)dismiss()},10000);
+  }catch(e){if(coach===body)body.textContent=report(e)}
+}
 async function ask(ctx){
   if(locked()||modal.open)return;
   modal.setAttribute('aria-label','Academy coach');
@@ -96,7 +118,7 @@ async function ask(ctx){
   }
   if(!await permit())return;
   try{
-    const {mountCoach}=await import('./coach140.js?v=142');
+    const {mountCoach}=await import('./coach140.js?v=144');
     if(body!==coach||locked())return;
     check=setInterval(permit,15000);
     body.replaceChildren();
@@ -314,7 +336,7 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
   }
   sharing();
   try{
-    const {mountStudio}=await import('./studio140.js?v=143');
+    const {mountStudio}=await import('./studio140.js?v=144');
     if(run!==epoch)return;
     s.refresh=()=>{title.value=doc.title;folder.value=doc.folder||'';sharing();s.note.textContent=message()};
     s.render=initialPath=>{
@@ -322,7 +344,7 @@ async function open(record,{fresh=false,draft='',practice=false,quizOnly=false,o
       s.editor=mountStudio(host,doc,{readonly:s.readonly,change:s.changed,
         initialPath,position:p=>s.broadcast?.(p),quizOnly,onAnswer,exitCheck:checkOnly?back:null,
         practiceKey:quizOnly?null:profile+':'+(s.id||doc.title),practice,promptOnly:quizOnly||['From my games','Master games','Academy studies'].includes(doc.folder),
-        analyze:p=>ask({fen:p.fen,title:p.chapter}),
+        analyze:analyzePosition,
         explore:explorePosition,
         ask:p=>ask({fen:p.previousFen||p.fen,played:p.san||undefined,title:p.chapter})});
     };
@@ -502,11 +524,16 @@ window.reviewToStudio140=()=>{
     create({title:chapters[0].title,folder:'Game reviews',chapters});
   }catch(e){el('reviewStatus').textContent=report(e)}
 };
-el('explain140').onclick=()=>ask(JSON.parse(el('review140').dataset.position));
-el('pin140').onclick=()=>{
-  const p=JSON.parse(el('review140').dataset.position);
-  create({title:'Position · '+p.title,folder:'Saved positions',chapters:[chapter(p.title,p.current)]});
-};
+function reviewPosition(action){
+  try{
+    const p=JSON.parse(el('review140').dataset.position);
+    if(p?.current&&p.fen)action(p);else throw Error();
+  }catch{el('reviewStatus').textContent='Review a completed game and select a position first.'}
+}
+el('explain140').onclick=()=>reviewPosition(ask);
+el('pin140').onclick=()=>reviewPosition(p=>create({title:'Position · '+p.title,folder:'Saved positions',chapters:[chapter(p.title,p.current)]}));
+el('reviewAnalysis144').onclick=()=>reviewPosition(p=>analyzePosition({...p,fen:p.current}));
+el('reviewExplorer144').onclick=()=>reviewPosition(p=>explorePosition({...p,fen:p.current}));
 function courses(){
   learn.path();
   mountCurriculum(el('curriculum142'),{view,create,train});

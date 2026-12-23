@@ -1,17 +1,17 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "143";
+const cacheName = prefix + "144";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "archive142.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json", "weekly142.js", "analytics142.js", "analytics142.css", "dialogue142.js",
+  "analysis144.js", "multi-engine144.js", "board-access144.js", "board-access144.css", "archive142.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json", "weekly142.js", "analytics142.js", "analytics142.css", "dialogue142.js",
   "curriculum142.js", "curriculum142.css", "opening-guide142.js", "curriculum-bank142.js",
   "assets/masters142/index.json", "assets/masters142/sources.json",
   ...Array.from({length:102},(_,i)=>"assets/masters142/games-"+i+".json"),
   "learn141.js", "progress141.js", "strategy141.js", "social141.js", "social141.css",
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
-  "workspace140.js?v=143", "workspace140.css?v=143", "sync140.js?v=141", "studio140.js?v=143", "studio140.css",
-  "studio-tree140.js", "coach140.js?v=142", "coach140.css?v=142", "engine140.js", "notebooks140.js",
+  "workspace140.js?v=144", "workspace140.css?v=144", "sync140.js?v=141", "studio140.js?v=144", "studio140.css",
+  "studio-tree140.js", "coach140.js?v=144", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=133", "fair-engine126.mjs?v=133",
   "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
@@ -83,7 +83,7 @@ const files = [
 const shell = new Set([
   "return131.js", "age131.js",
   "index.html", "puzzle/", "app.webmanifest", "assets/192.png", "assets/64.png",
-  "workspace140.css", "base122.css", "academy122.css", "community122.css", "features123.css",
+  "workspace140.css", "board-access144.css", "board-access144.js", "base122.css", "academy122.css", "community122.css", "features123.css",
   "puzzle/puzzle.css", "puzzle-analysis97.css", "puzzle-coordinates121.css", "resize123.css",
   "profile-storage.js", "board-colors.js", "pieces.js", "locale90.js", "languages90.json",
   "table93.js", "referral115.js", "landing86.js", "account.js", "members81.js",

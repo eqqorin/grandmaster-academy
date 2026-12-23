@@ -29,3 +29,10 @@ Chess.com and Lichess have years of player activity, content, infrastructure, an
 
 ## Verification
 The previous independent QA run on commit 61db808415dd57b4785f307e95ad7dec8f2f7546 completed successfully. This candidate adds contract tests and desktop/mobile browser checks on a separate branch. Its own CI and live regression status must be confirmed before any production deployment.
+
+## v144 next competitive phase
+- Dedicated on-device Stockfish 19 analysis in Study and Game Review: one to ten legal variations, configurable depth, opt-in larger Full network, cancellation and honest partial-depth state.
+- Verified same-depth variation groups with unique root moves and replayable SAN. Save a selected variation into a private or currently editable study, or ask the coach about the candidate move.
+- Direct position explorer from Game Review. No board assistance started in active online games.
+- Roving keyboard focus on interactive chess boards, orientation-aware arrows, Home/End, native Enter/Space moves and visible focus. No new move dispatch path.
+- Additional automated checks for keyboard play, real bundled Lite and Full engines, and isolated two-client rated play against ephemeral database rules. No claims about production server capacity from fixture timing.
