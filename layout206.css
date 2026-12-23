@@ -76,3 +76,7 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
 }
 
 #home #dashboard62 .play78 #coach124 {margin:0;border:0;border-top:1px solid var(--ui-line);border-radius:0;text-align:start}
+
+@container (min-width:720px) {
+  #home #dashboard62 .play78 #coach124 {margin-top:12px}
+}
