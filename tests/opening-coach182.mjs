@@ -46,3 +46,23 @@ test('unverified decision counts cannot inflate the reported opening accuracy',(
   assert.equal(p.lesson,'opening-7-a');assert.match(p.text,/2 reviewed games · limited evidence/);
   assert.doesNotMatch(p.text,/opening move accuracy/);
 });
+
+test('legal transpositions map to the same model and repeated opponent replies are counted only from the same position',()=>{
+  const cards=[
+    rec('italian-a','w','e4 e5 Nf3 Nc6 Bc4 Nf6'),
+    rec('italian-b','w','Nf3 Nc6 e4 e5 Bc4 Nf6'),
+    rec('italian-c','w','e4 e5 Nf3 Nc6 Bc4 Bc5')
+  ];
+  const p=openingCoachPlan(cards,today);
+  assert.equal(p.lesson,'opening-1-a');
+  assert.match(p.text,/Italian Game in 3 reviewed games/);
+  assert.match(p.text,/1 of these reviewed games reached the model position by a different move order/);
+  assert.equal(p.reply.san,'Nf6');assert.equal(p.reply.uci,'g8f6');assert.equal(p.reply.count,2);assert.equal(p.reply.total,3);
+  const end=new Chess();for(const m of 'e4 e5 Nf3 Nc6 Bc4 Nf6'.split(' '))end.move(m);
+  assert.equal(new Chess(p.reply.fen).fen().split(' ').slice(0,4).join(' '),end.fen().split(' ').slice(0,4).join(' '));
+});
+test('a single opponent reply is not described as a recurring recommendation',()=>{
+  const p=openingCoachPlan([rec('solo','w','e4 e5 Nf3 Nc6 Bc4 Nf6')],today);
+  assert.equal(p.reply,null);
+  assert.doesNotMatch(p.text,/Repeated opponent reply/);
+});
