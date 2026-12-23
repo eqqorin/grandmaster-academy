@@ -12,7 +12,7 @@
   ];
   const rush = document.createElement("button");
   rush.dataset.page = "rush";
-  rush.textContent = "Puzzle Rush";
+  rush.textContent = "Tactics Trial";
   rush.onclick = () => page("rush");
   nav.append(rush);
   let tools = document.createElement("div");

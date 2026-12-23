@@ -802,7 +802,7 @@
       ><button data-page="progress">Progress</button
       ><button data-page="account">Account</button>
       <button data-page="dailyThree">Your Daily Three</button>
-      <button data-page="guessElo">Guess the Elo</button>
+      <button data-page="guessElo">Rating Reveal</button>
       <button data-page="importGame">Import PGN</button>
       <button data-page="analysisBoard">Analysis board</button>
       <button data-page="editor">Board editor</button>
@@ -822,7 +822,7 @@
     <section class="hidden" id="guessElo">
       <div class="guessHead88">
         <small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg> Daily challenge</small>
-        <h2>Guess the <i>Elo</i></h2>
+        <h2>Academy Rating <i>Reveal</i></h2>
         <p class="memberNote90">Watch the game and guess both players’ ratings.</p>
       </div>
       <p id="guessStatus88" role="status">Loading today’s game…</p>
@@ -1523,7 +1523,7 @@
       </div>
     </section>
     <section id="tactics" class="hidden">
-      <div class="switch78 modes97" aria-label="Puzzle modes" role="group"><button data-go="lab">Puzzle Lab</button><button data-go="double97">Double Take</button><button data-go="rush">Puzzle Rush</button><a href="puzzle/">Daily puzzle</a><button data-go="guessElo">Guess the Elo</button></div>
+      <div class="switch78 modes97" aria-label="Puzzle modes" role="group"><button data-go="lab">Puzzle Lab</button><button data-go="double97">Double Take</button><button data-go="rush">Tactics Trial</button><a href="puzzle/">Daily puzzle</a><button data-go="guessElo">Rating Reveal</button></div>
       <div class="layout">
         <div class="panel">
           <p id="tturn">Loading chess rules…</p>
@@ -1748,7 +1748,7 @@
           <label>Volume <input id="soundVolume" type="range" min="0" max="100" step="5"></label>
           <div class="settings-grid">
             <label>Standard &amp; practice<select id="standard196"></select></label>
-            <label>Bullet, Blitz &amp; Puzzle Rush<select id="fast196"></select></label>
+            <label>Bullet, Blitz &amp; Tactics Trial<select id="fast196"></select></label>
             <label>Preview cue<select id="cue196"></select></label>
           </div>
           <button id="soundTest" type="button">Test standard</button>
@@ -1972,7 +1972,7 @@
       <div class="rushWrap88">
         <div class="rushHead88">
           <small class="over88">Tactics challenge</small>
-          <h2>Puzzle Rush</h2>
+          <h2>Academy Tactics Trial</h2>
           <p>Solve harder puzzles as you go. Three strikes end the run.</p>
         </div>
         <form id="rushSetup88">
@@ -2001,7 +2001,7 @@
             </div>
           </fieldset>
         </form>
-        <p id="rushStats"></p><p id="rushStatus" role="status">Loading Puzzle Rush…</p>
+        <p id="rushStats"></p><p id="rushStatus" role="status">Loading Academy Tactics Trial…</p>
         <div id="rushActions88">
           <button id="rushStart" class="primary" disabled>Start run</button>
           <button id="rushResume" hidden>Resume ranked</button>
@@ -2020,9 +2020,9 @@
       <div class="switch78 modes97" id="puzzleModes97" aria-label="Puzzle modes" role="group">
         <button id="myPuzzles141" type="button">My puzzles</button>
         <button data-go="double97">Double Take</button>
-        <button data-go="rush">Puzzle Rush</button>
+        <button data-go="rush">Tactics Trial</button>
         <a href="puzzle/">Daily puzzle</a>
-        <button data-go="guessElo">Guess the Elo</button>
+        <button data-go="guessElo">Rating Reveal</button>
         <button data-go="tactics">Starter puzzles</button>
       </div>
       <div class="layout">
@@ -2390,7 +2390,7 @@
             ><details id="privacy202"><summary>Privacy &amp; account management</summary>
               <p class="rules131"><a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
               <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Stockfish. Review flags alone never cause a penalty.</p>
-              <p class="privacy115">The Academy saves sign-in streaks, reward choices and referral credit with your account. Your title style, equipped titles, avatar frame and featured achievements are visible to other members. Ranked three-minute Mixed Rush scores also count toward the Weekly Cup.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><p class="privacy115" id="backupScope202">This download contains saved training progress and preferences on this device. For other account records, <a href="/privacy/#contact" target="_blank" rel="noopener">contact support</a>.</p>
+              <p class="privacy115">The Academy saves sign-in streaks, reward choices and referral credit with your account. Your title style, equipped titles, avatar frame and featured achievements are visible to other members. Ranked three-minute Tactics Trial scores in Mixed mode also count toward the Weekly Cup.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><p class="privacy115" id="backupScope202">This download contains saved training progress and preferences on this device. For other account records, <a href="/privacy/#contact" target="_blank" rel="noopener">contact support</a>.</p>
               <button id="exportData" aria-describedby="backupScope202">Download my data</button><button id="erase">Delete cloud account</button></details>
           </div>
         </div>

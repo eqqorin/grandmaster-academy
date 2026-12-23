@@ -7,7 +7,7 @@ import { signedIn } from "./account.js?v=123";
 
 const features = new Map([
   ["online","Play online"],["match","Online games"],["practice","Practice arena"],
-  ["puzzles","Puzzle boards"],["daily","Your Daily Three"],["rush","Puzzle Rush"],
+  ["puzzles","Puzzle boards"],["daily","Your Daily Three"],["rush","Academy Tactics Trial"],
   ["lessons","Lessons"],["openings","Opening drills"],["youtube","Daily Sprint"],
   ["friends","Friends"],["watch","Live Games"],["review","Game review"],
   ["chat","Chat sends"],["weekly","Weekly events"],["referrals","Referrals"],["rewards","Rewards"]

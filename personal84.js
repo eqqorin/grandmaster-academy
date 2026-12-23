@@ -289,7 +289,7 @@ window.addEventListener("visit",({detail})=>{
   if(detail==="rush" && !el("rushStart").onclick){
     import("./rush.js?v=185").then(()=>{
       el("rushStart").disabled=false;
-    }).catch(()=>{el("rushStatus").textContent="Puzzle Rush unavailable. Reconnect and reopen this page.";});
+    }).catch(()=>{el("rushStatus").textContent="Academy Tactics Trial unavailable. Reconnect and reopen this page.";});
   }
   if(detail==="home")home();
   if(detail==="journal84")import("./journal84.js?v=123").then(m=>m.show()).catch(()=>{

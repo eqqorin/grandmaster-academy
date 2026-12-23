@@ -69,7 +69,7 @@ function shareScore117(kind){
   const share=document.createElement("button");
   share.type="button";share.id="rushShare117";share.textContent="Share score";
   const heading=score+" solved";
-  const label=kind+" · "+(mode==="survival"?"Survival":mode+"-minute Rush")+" · "+misses+" mistakes";
+  const label="Academy Tactics Trial · "+kind+" · "+(mode==="survival"?"Survival":mode+"-minute")+" · "+misses+" mistakes";
   share.onclick=async()=>{
     const {shareCard}=await import("./training.js?v=123");
     shareCard(heading,label,new URL("./?go=rush",location.href).href,status);

@@ -55,7 +55,7 @@ async function play(panel,button,feedback){
     setup.querySelector('[value="ranked"]').dispatchEvent(new Event("change",{bubbles:true}));
     if(!start.disabled)start.click();
   }catch{
-    if(panel.isConnected)feedback.textContent="Couldn’t open Puzzle Rush. Reconnect and try again.";
+    if(panel.isConnected)feedback.textContent="Couldn’t open Academy Tactics Trial. Reconnect and try again.";
   }finally{
     button.disabled=false;
   }
@@ -124,9 +124,9 @@ function content(panel,data,reload){
     add(cell,"small","",day);
     add(cell,"strong","",data.bests[i+1]??"–");
   });
-  add(card,"p","","Play ranked 3-minute Rush with mixed puzzles. Each solve earns one point. Only your best run each day counts.");
+  add(card,"p","","Play ranked 3-minute Tactics Trial with mixed puzzles. Each solve earns one point. Only your best run each day counts.");
   const active=document.getElementById("rush")?.classList.contains("running88");
-  const label=active?"Return to run":data.active?"Resume ranked run":"Play 3-minute Rush";
+  const label=active?"Return to run":data.active?"Resume ranked run":"Play 3-minute Tactics Trial";
   const button=add(card,"button","cupPlay115",label);
   const feedback=add(card,"p","cupFeedback115",data.active==="other"?"Finish your other ranked run before starting a Cup run.":"");
   feedback.setAttribute("role","status");

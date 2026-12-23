@@ -27,7 +27,7 @@ window.addEventListener("visit",({detail})=>{
   if(detail==="guessElo")import("./guess88.js?v=123").then(m=>{
     if(currentPage==="guessElo")m.openGuess();
   }).catch(()=>{
-    document.getElementById("guessStatus88").textContent="Reconnect and reopen Guess the Elo.";
+    document.getElementById("guessStatus88").textContent="Reconnect and reopen Academy Rating Reveal.";
   });
 });
 const params = new URLSearchParams(location.search);

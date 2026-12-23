@@ -246,7 +246,7 @@ el("estimates").onsubmit=e=>{
 el("share").onclick=async()=>{
   if(!current?.answer)return;
   const label=window.academyLocalProfile==="guest"?"Guest practice · ":"";
-  const text=label+"I scored "+current.answer.points+"/1,000 on Guess the Elo · "+current.day+
+  const text=label+"I scored "+current.answer.points+"/1,000 on Academy Rating Reveal · "+current.day+
     " at Grandmaster Academy. Can you beat my score?";
   const url=new URL("?go=guessElo",location.href).href;
   try{

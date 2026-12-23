@@ -100,7 +100,7 @@ function schedule(root,data){
       if(confirm("Publish "+when({starts:begins})+" for "+minutes.value+" minutes?"))
         change("schedule",{starts:begins.toISOString(),minutes:Number(minutes.value)});
     };
-  }else add(card,"p","Check back here for the founder’s next live session. You can compete on today’s Puzzle Rush board anytime.");
+  }else add(card,"p","Check back here for the founder’s next live session. You can compete on today’s Academy Tactics Trial board anytime.");
   card.append(status);
 }
 let boundary;

@@ -145,7 +145,7 @@ function awards124(){
     if(firstRewards&&detail.bonus)previous=undefined;
     firstRewards=false;
   });
-  window.addEventListener("rushRecord124",({detail})=>{celebrate("New Rush best · "+detail+" solved");window.buzz85?.();});
+  window.addEventListener("rushRecord124",({detail})=>{celebrate("New Tactics Trial best · "+detail+" solved");window.buzz85?.();});
   window.addEventListener("identityChanged",()=>{previous=undefined;toast.hidden=true;ready=false;});
   window.addEventListener("academyReady",()=>{refresh();ready=true;});
   window.addEventListener("refreshScore115",refresh);
