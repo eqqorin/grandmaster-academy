@@ -227,32 +227,55 @@ function progress(){
   try{return training.curriculumProgress142?.()??JSON.parse(localStorage.getItem(scope())||'{}')}catch{return {}}
 }
 const passed=(data,id)=>data[id]?.[4]===1;
-function noteScore(id,correct,total){
+// Spaced recall advances only when the learner passes an actual no-hint
+// review on or after its due date, never by repeating a guided lesson.
+export const reviewIntervals=[1,3,7,14,30,60];
+function priorSchedule(last,today){
+  if(!Array.isArray(last)||!Number.isInteger(last[0])||last[0]<0||
+    !Number.isInteger(last[2])||!Number.isInteger(last[3])||last[3]<=0||last[2]<0||last[2]>last[3])return null;
+  const attempted=Math.min(today,last[0]);
+  if(last[2]!==last[3])return {stage:0,due:attempted,retry:true};
+  const stage=last[6],due=last[7];
+  if(last[0]<=today&&Number.isInteger(stage)&&stage>=0&&stage<reviewIntervals.length&&
+    Number.isInteger(due)&&due>=0&&due<=attempted+reviewIntervals[stage])return {stage,due,retry:false};
+  // Preserve the prior release's seven-day due date for existing clean records.
+  return {stage:2,due:attempted+7,retry:false};
+}
+export function nextReviewSchedule(last,today,clear,recall){
+  const old=priorSchedule(last,today);
+  if(!clear)return {stage:0,due:today};
+  if(!old||old.retry)return {stage:0,due:today+reviewIntervals[0]};
+  if(recall&&old.due<=today){
+    const stage=Math.min(reviewIntervals.length-1,old.stage+1);
+    return {stage,due:today+reviewIntervals[stage]};
+  }
+  return {stage:old.stage,due:old.due};
+}
+function noteScore(id,correct,total,recall=false){
   const data=progress();
   const old=data[id],clear=correct===total;
   // Keep the most recent clean pass independent of the latest attempt so
   // practising again cannot undo a completed weekly coaching assignment.
   const day=Math.floor(Date.now()/86400000);
   const lastPass=clear?day:old?.[5]??(passed(data,id)&&old[2]===old[3]?old[0]:null);
-  const next={...data,[id]:[day,(old?.[1]||0)+1,correct,total,Number(clear||passed(data,id)),lastPass]};
+  const schedule=nextReviewSchedule(old,day,clear,recall);
+  const next={...data,[id]:[day,(old?.[1]||0)+1,correct,total,Number(clear||passed(data,id)),lastPass,schedule.stage,schedule.due]};
   try{
     if(training.curriculumProgress142)training.curriculumProgress142(next);
     else localStorage.setItem(scope(),JSON.stringify(next));
   }catch{return 'Practice complete. Progress could not be saved.'}
-  return clear?'Lesson passed. '+correct+' of '+total+' correct on the first try.':
+  return clear?'Lesson passed. '+correct+' of '+total+' correct on the first try. '+(schedule.due<=day?'No-hint recall is ready.':'Next recall in '+(schedule.due-day)+' day'+(schedule.due-day===1?'':'s')+'.'):
     correct+' of '+total+' first try. Try the lesson again for a clean pass.';
 }
 // Schedule recall from the actual latest result, not the permanent pass badge.
-// A miss is eligible immediately; a clean attempt gets a seven-day interval.
+// Misses become ready immediately; successful spaced recall lengthens the interval.
 // This uses the same compact, synced records as the existing lesson library.
 export function lessonReviews(data=progress(),today=Math.floor(Date.now()/86400000)){
   const rows=[];
   for(const lesson of lessonList){
-    const last=data?.[lesson.id];
-    if(!Array.isArray(last)||!Number.isInteger(last[0])||last[0]<0||
-      !Number.isInteger(last[2])||!Number.isInteger(last[3])||last[3]<=0||last[2]<0||last[2]>last[3])continue;
-    const attempted=Math.min(today,last[0]),retry=last[2]<last[3];
-    const due=retry?attempted:attempted+7;
+    const last=data?.[lesson.id],schedule=priorSchedule(last,today);
+    if(!schedule)continue;
+    const {due,retry}=schedule;
     rows.push({lesson,due,retry,ready:due<=today,correct:last[2],total:last[3]});
   }
   return rows.sort((a,b)=>Number(b.retry)-Number(a.retry)||a.due-b.due||a.lesson.rating-b.lesson.rating);
@@ -285,7 +308,7 @@ export function startLesson(id,train,{recall=false}={}){
     const current=queue[done];
     if(a.chapterIndex!==current.chapterIndex||a.fen!==current.fen||!current.answers.includes(a.san))return;
     done++;if(a.success===true)correct++;
-    if(done===queue.length)return noteScore(id,correct,done);
+    if(done===queue.length)return noteScore(id,correct,done,recall);
   });
 }
 function preferences(focus){
@@ -350,7 +373,7 @@ export function mountLessonReview(parent,api){
     'Complete a lesson to start your review schedule.');
   status.setAttribute('role','status');
   if(!reviews.length||!due.length)return box;
-  add(box,'small','Recall the moves without the original prompts. Missed lessons can be retried now; clean attempts return in seven days.');
+  add(box,'small','Recall the moves without the original prompts. Misses can be retried now. Successful scheduled recall increases the interval from one day to sixty days. Early replays do not postpone a review.');
   const list=add(box,'div','','recall150-list');
   for(const r of due.slice(0,3)){
     const row=add(list,'div','','row140 recall150-row');
