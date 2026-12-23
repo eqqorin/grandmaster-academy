@@ -28,7 +28,24 @@ export function variationSteps(fen,pv){
   }
   return out;
 }
-export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,search=searchLines}){
+// Compare only like-depth root scores. A mate result is not a centipawn
+// number and must never be displayed as a fabricated numeric deficit.
+export function comparisonLabel(best,line){
+  if(!best||!line)return '';
+  if(best.rank===line.rank)return 'Top engine line';
+  if(best.kind==='cp'&&line.kind==='cp'){
+    const delta=best.value-line.value;
+    return delta>0?(delta/100).toFixed(2)+' pawn evaluation gap from top line':
+      delta===0?'Same evaluation as top line':'Higher score at this depth; verify with a deeper search';
+  }
+  if(best.kind==='mate'&&line.kind==='mate'){
+    if(Math.sign(best.value)!==Math.sign(line.value))return 'Different mate outcome from top line';
+    const difference=Math.abs(line.value)-Math.abs(best.value);
+    return difference===0?'Same mate distance as top line':Math.abs(difference)+' move difference in mate distance';
+  }
+  return 'Different score type from top line; compare the actual continuations';
+}
+export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,onAnalyze,search=searchLines}){
   const original=legalPosition(fen),canonical=original.fen(),side=original.turn();
   const section=add(host,'section','','enginePanel144');
   add(section,'p','Compare legal Stockfish variations on your device. Evaluation is from the side to move: '+(side==='w'?'White':'Black')+'.');
@@ -49,7 +66,7 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
   const boardStatus=add(left,'small');boardStatus.setAttribute('role','status');
   const jump=select(add(left,'div','','row140'),'Go to move',[[0,'Starting position']],0);
   jump.disabled=true;
-  jump.onchange=()=>{ply=Number(jump.value);draw()};
+  jump.onchange=()=>{ply=Number(jump.value);draw();if(tools&&result?.lines.length)renderTools()};
   const position=add(left,'details','','position151');add(position,'summary','Read board position');
   const white=add(position,'p'),black=add(position,'p');
   let result=null,chosen=0,ply=0,flipped=side==='b',closed=false,controller=null,run=0,steps=[],lineButtons=[],tools;
@@ -86,7 +103,7 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
     boardStatus.textContent=(line?'Variation '+(chosen+1)+' · '+ply+' / '+line.pv.length+' half-moves':'Starting position')+
       (ply?' · '+steps[ply-1].label+' · '+steps[ply-1].description:'')+' · '+turn;
   }
-  function step(delta){ply=Math.max(0,Math.min(result?.lines[chosen]?.pv.length||0,ply+delta));draw()}
+  function step(delta){ply=Math.max(0,Math.min(result?.lines[chosen]?.pv.length||0,ply+delta));draw();if(tools&&result?.lines.length)renderTools()}
   function render(){
     right.replaceChildren();lineButtons=[];choices();draw();
     if(!result?.lines.length)return;
@@ -99,6 +116,7 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
         renderTools();
       });
       lineButtons.push(open);open.setAttribute('aria-pressed',String(i===chosen));
+      add(card,'small',comparisonLabel(result.lines[0],line));
       add(card,'p',variationSteps(canonical,line.pv).map(s=>s.label).join(' '));
     }
     tools=add(right,'div','','row140');renderTools();
@@ -111,6 +129,13 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
       onSave({title:'Engine line · '+line.san[0],fen:canonical,line:line.pv,
         note:'Stockfish 19 '+snapshot.engine+' · depth '+snapshot.depth+' · '+scoreLabel(line,side)+' from the '+(side==='w'?'White':'Black')+' perspective.'});
     },'primary');
+    if(onAnalyze&&ply>0){
+      const selected=steps[ply-1],selectedPly=ply;
+      button(tools,'Analyze from this position',async()=>{
+        if(closed||!selected||!await allowed()||closed||result!==snapshot||ply!==selectedPly||steps[ply-1]!==selected)return;
+        onAnalyze({fen:selected.fen,title:title+' · after '+selected.label});
+      });
+    }
     if(onCoach)button(tools,'Ask coach about this move',async()=>{
       const selected=steps[Math.max(0,ply-1)];
       if(closed||!selected||!await allowed()||closed||result!==snapshot)return;

@@ -53,6 +53,8 @@ export function coachDailyPlan({records=[],cards=[],rating=800,today=Math.floor(
     const unit=current.kind==='blunders'?'':'%';
     lines.push('Recent 14 days: '+metric+' '+fmt(current.rate)+unit+' ('+current.opportunities+' decisions, '+current.games+' games); previous 14 days: '+fmt(previous.rate)+unit+' ('+previous.opportunities+' decisions, '+previous.games+' games). These are engine-review estimates, not proof of improvement.');
   }
+  const secondary=data.candidates?.find(c=>c.focus!==focus&&c.affected>=3&&c.opportunities>=10);
+  if(secondary)lines.push('Next focus: '+focusNames[secondary.focus]+' ('+secondary.affected+' different reviewed games). Keep today’s plan on one skill.');
   const practice=lesson?(recall?'Recall ':'Practice ')+lesson.title:'Choose a lesson near your current level.';
   lines.push('\nToday · 8 minutes\n3 min · '+practice+'\n3 min · '+(pending?'Retry one of your '+pending+' pending review position'+(pending===1?'':'s'):'Solve a fresh position on this theme')+' without hints.\n2 min · Explain the strongest reply before making your move.');
   return {focus,lesson:lesson?.id||null,recall:!!recall,pending,text:lines.join(' ')};

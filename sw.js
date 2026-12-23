@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "191";
+const cacheName = prefix + "192";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -15,7 +15,7 @@ const files = [
   ...Array.from({length:120},(_,i)=>"assets/masters142/games-"+i+".json"),
   "learn141.js?v=170", "progress141.js", "strategy141.js", "social141.js", "social141.css",
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
-  "workspace140.js?v=185", "workspace140.css?v=154", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
+  "workspace140.js?v=192", "workspace140.css?v=154", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
   "studio-tree140.js", "coach140.js?v=153", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",

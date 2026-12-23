@@ -5,7 +5,7 @@ import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {Chess} from '../assets/chess.mjs';
 import {analysisInfo,verifyGroup,scoreLabel,searchLines} from '../multi-engine144.js';
-import {mountAnalysis,variationSteps} from '../analysis144.js';
+import {mountAnalysis,variationSteps,comparisonLabel} from '../analysis144.js';
 import {nextBoardIndex,boardTiles,squareContent,positionReadout} from '../board-access144.js';
 
 const start=new Chess().fen();
@@ -133,9 +133,9 @@ test('analysis jump keeps chosen move and opens coaching at its actual preceding
   globalThis.document={createElement:tag=>new El(tag)};
   globalThis.Option=class extends El{constructor(label,value){super('option');this.textContent=label;this.value=value}};
   const input=verifyGroup(start,[analysisInfo(a,2),analysisInfo(b,2)],2);
-  let coached,access=true;
+  let coached,analyzed,access=true;
   const host=new El('div');
-  const close=mountAnalysis(host,{fen:start,allowed:async()=>access,onCoach:ctx=>coached=ctx,
+  const close=mountAnalysis(host,{fen:start,allowed:async()=>access,onCoach:ctx=>coached=ctx,onAnalyze:ctx=>analyzed=ctx,
     search:async()=>({...input,engine:'Lite',requestedDepth:8,complete:true})});
   const jump=host.field('Go to move');assert.equal(jump.disabled,true);
   await host.button('Start analysis').onclick();
@@ -146,6 +146,13 @@ test('analysis jump keeps chosen move and opens coaching at its actual preceding
   const g=new Chess();g.move('e4');
   assert.equal(coached.fen,g.fen());assert.equal(coached.played,'e5');
   assert.match(coached.title,/1\.\.\. e5/);
+  assert.ok(host.all.some(el=>el.textContent?.includes('0.23 pawn evaluation gap')));
+  await host.button('Analyze from this position').onclick();
+  g.move('e5');assert.equal(analyzed.fen,g.fen());
+  assert.match(analyzed.title,/after 1\.\.\. e5/);
+  access=false;analyzed=null;
+  await host.button('Analyze from this position').onclick();assert.equal(analyzed,null);
+  access=true;
   const line2=host.all.find(e=>e.tag==='button'&&e.textContent.startsWith('2. d4'));
   line2.onclick();assert.equal(line2.attributes['aria-pressed'],'true');
   assert.equal(jump.value,'0');assert.ok(jump.children[1].textContent.includes('1. d4'));
@@ -184,3 +191,11 @@ test('accessible position reader is orientation independent and rejects ambiguou
   assert.match(next.white,/pawns a2, b2, c2, d2, e4, f2, g2, h2/);
 });
 
+
+test('comparison labels never invent a centipawn gap for mating scores',()=>{
+ const a={rank:1,kind:'cp',value:47};
+ assert.equal(comparisonLabel(a,{rank:2,kind:'cp',value:24}),'0.23 pawn evaluation gap from top line');
+ assert.match(comparisonLabel(a,{rank:2,kind:'mate',value:-3}),/Different score type/);
+ assert.match(comparisonLabel({rank:1,kind:'mate',value:2},{rank:2,kind:'mate',value:5}),/3 move difference/);
+ assert.match(comparisonLabel(a,a),/Top engine/);
+});
