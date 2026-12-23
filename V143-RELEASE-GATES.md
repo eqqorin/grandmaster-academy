@@ -57,3 +57,7 @@ Local validator benchmark: 1,493 deterministic legal moves over 15 games; previo
 ## v147 puzzle-bank integrity gates
 - Verify each expansion pack's content-addressed SHA-256 prefix before the learner can use its rows. Retry once with a fresh HTTP cache after a checksum mismatch. Persistent corruption fails closed; existing offline/base practice remains available. No pack is downloaded just to display the catalog.
 - Mandatory independent Python chess replay of every stored solution in the base and all 104 expansion packs; validate FEN, each UCI ply, mate-tag terminal positions, uniqueness and the historical core alias, along with file digests and JavaScript loader corruption/recovery tests. This is validation of stored legal lines, not proof that every non-mate tactic is uniquely best or that puzzle ratings are statistically calibrated.
+
+## v148 resilient live controls and promotion
+- Keep live match action buttons stable across unchanged fallback polls and moves that do not change draw-offer state. This preserves focus and pointer presses without changing server authorization or the canonical game version used when clicked.
+- Label each legal promotion explicitly, focus the first choice, support cancellation and Escape, and restore focus to the destination square. Verify a real underpromotion, offer/decline/accept of a draw in an unrated game and unchanged Elo in the isolated two-client fixture.
