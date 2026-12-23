@@ -127,3 +127,64 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
  #home #dashboard62 .tools213 .pair213 {gap:8px}
  #home #dashboard62 .tools213 summary {min-height:50px;padding-inline:12px;font-size:14px}
 }
+
+/* Play online setup only. Active games use the separate match layout. */
+#online #lobby .matchStart {padding:clamp(14px,1.6vw,22px);border-radius:12px}
+#online #lobby .matchStart .head79 {margin:0;padding:0 0 8px}
+#online #lobby .matchStart .head79 h3 {font-size:18px}
+#online #lobby #quick79 {gap:8px}
+#online #lobby #quick79 .clock79 button {min-height:clamp(44px,5vh,50px);font-size:15px;border-radius:8px}
+#online #lobby #other79 {margin:2px 0}
+#online #lobby #clockRating:not(:empty) {font-size:13px;font-weight:650;color:var(--ui-text);margin-bottom:4px}
+#online #lobby #clockNote:not(:empty) {font-size:13px;line-height:1.4;margin-bottom:14px}
+#online #lobby #smart123:not(.open123) {display:none!important}
+#online #lobby :is(#casual,#rated) {min-height:52px;font-size:16px}
+#online #lobby .matchStart>.matchChoices {margin-bottom:14px}
+#online #lobby #alternatives214 .matchChoices {padding:0 0 12px}
+#online #lobby #alternatives214 [data-custom119] {grid-column:1/-1}
+#online #lobby #alternatives214 .matchChoices button {min-height:44px}
+#online #lobby #alternatives214 [data-count119]:not([hidden]) {padding:2px 7px;border-radius:10px;background:var(--control78);color:var(--ui-accent)}
+#online #lobby .records214 {
+ margin-top:18px;min-width:0;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:12px;
+}
+#online #lobby .records214>details,
+#online #lobby .matchStart>details {
+ margin:0;padding:0;border:0;border-top:1px solid var(--ui-line);min-width:0;
+}
+#online #lobby .records214>details {padding-inline:16px}
+#online #lobby .records214>details:first-child {border-top:0}
+#online #lobby .records214>details[open] {padding-bottom:14px}
+#online #lobby .records214>details>summary,
+#online #lobby .matchStart>details>summary {
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;list-style:none;cursor:pointer;
+ min-height:48px;font:600 14px/1.35 var(--studio-font,system-ui);padding:4px 0;color:var(--ui-text);
+}
+#online #lobby :is(.matchStart,.records214)>details>summary::-webkit-details-marker {display:none}
+#online #lobby :is(.matchStart,.records214)>details>summary:after {
+ content:"";width:7px;height:7px;flex:none;border:solid var(--ui-accent);border-width:0 1.6px 1.6px 0;
+ margin:0 5px 4px auto;transform:rotate(45deg);
+}
+#online #lobby :is(.matchStart,.records214)>details[open]>summary:after {transform:rotate(225deg);margin-bottom:-3px}
+#online #lobby :is(.matchStart,.records214)>details[open]>summary,
+#online #lobby :is(.matchStart,.records214)>details>summary:hover {color:var(--ui-accent)}
+#online #lobby #results214 .lists79 {margin:0;gap:12px}
+#online #lobby #results214 .lists79>.panel {min-width:0;border:1px solid var(--ui-line);padding:14px}
+#online #lobby #results214 .lists79 h3 {font-size:16px}
+#online #lobby #join79:has(.incoming) {order:-1;border-top:0;border-bottom:1px solid var(--ui-line);padding-bottom:10px;margin-bottom:10px}
+@media(max-width:720px){
+ #online #lobby .matchStart {padding:12px 14px 5px}
+ #online #lobby .matchStart .head79 {padding-bottom:4px}
+ #online #lobby .matchStart .head79 h3 {font-size:16px}
+ #online #lobby #quick79 .clock79 button {font-size:14px}
+ #online #lobby #quick79 .clock79 {gap:5px}
+ #online #lobby :is(#casual,#rated) {font-size:15px;min-height:48px}
+ #online #lobby .records214>details {padding-inline:12px}
+ #online #lobby #results214 .lists79>.panel {padding:10px}
+}
+@media(max-width:380px){
+ #online #lobby #quick79 .clock79 {grid-template-columns:60px repeat(3,minmax(0,1fr))}
+ #online #lobby #quick79 .clock79 svg {display:none}
+ #online #lobby #quick79 .clock79 button {font-size:13px}
+ #online #lobby :is(#moreClocks79,#customClock summary) {font-size:12px;gap:4px}
+ #online #lobby .matchStart>details>summary {font-size:13px}
+}
