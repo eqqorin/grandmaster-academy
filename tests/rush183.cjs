@@ -187,6 +187,7 @@ for(const row of rows){
     await page.locator('#rushRanks88 summary').click();
     await option('kind','practice');await option('mode','3');await option('phase','mixed');
     await page.clock.install();await start.click();await onBoard();
+    assert.match(await text(stats),/Best pace/);
     await page.clock.fastForward(181000);await done();
     assert.match(await text(status),/Time expired/);
     console.log('PASS 24 combinations, ranked score persistence, lost acknowledgement resume, three strikes, all ranking periods, no Elo changes, practice timeout',process.env.ENGINE);
