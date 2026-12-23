@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {Chess} from '../assets/chess.mjs';
 import {analysisInfo,verifyGroup,scoreLabel,searchLines} from '../multi-engine144.js';
 import {mountAnalysis,variationSteps} from '../analysis144.js';
-import {nextBoardIndex,boardTiles} from '../board-access144.js';
+import {nextBoardIndex,boardTiles,squareContent,positionReadout} from '../board-access144.js';
 
 const start=new Chess().fen();
 const a='info depth 8 seldepth 11 multipv 1 score cp 47 nodes 100 pv e2e4 e7e5';
@@ -138,4 +138,22 @@ test('analysis jump keeps chosen move and opens coaching at its actual preceding
   assert.equal(coached.fen,start);assert.equal(coached.played,'d4');
   close();
   delete globalThis.document;delete globalThis.Option;delete globalThis.window;
+});
+
+test('accessible position reader is orientation independent and rejects ambiguous or incomplete tile labels',()=>{
+  const g=new Chess();
+  const rows=g.board().flat().map((p,i)=>({square:'abcdefgh'[i%8]+(8-(i>>3)),label:'abcdefgh'[i%8]+(8-(i>>3))+(p?' '+p.color+' '+p.type:'')}));
+  const white=positionReadout(rows);
+  assert.equal(white.white,'White: king e1; queen d1; rooks a1, h1; bishops c1, f1; knights b1, g1; pawns a2, b2, c2, d2, e2, f2, g2, h2.');
+  assert.equal(white.black,'Black: king e8; queen d8; rooks a8, h8; bishops c8, f8; knights b8, g8; pawns a7, b7, c7, d7, e7, f7, g7, h7.');
+  assert.deepEqual(positionReadout(rows.slice().reverse()),white);
+  assert.deepEqual(squareContent('e4','E4 White Pawn'),{square:'e4',color:'white',piece:'pawn'});
+  assert.deepEqual(squareContent('e4','e4 empty'),{square:'e4',empty:true});
+  assert.equal(squareContent('e4','e5 white pawn'),null);
+  assert.equal(positionReadout(rows.slice(1)),null);
+  assert.equal(positionReadout([rows[0],...rows.slice(0,63)]),null);
+  assert.equal(positionReadout([{...rows[0],label:'Unknown piece'},...rows.slice(1)]),null);
+  const after=rows.map(r=>r.square==='e2'?{...r,label:'e2 empty'}:r.square==='e4'?{...r,label:'e4 White pawn'}:r);
+  const next=positionReadout(after);assert.notEqual(next.signature,white.signature);
+  assert.match(next.white,/pawns a2, b2, c2, d2, e4, f2, g2, h2/);
 });
