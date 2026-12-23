@@ -8,7 +8,6 @@ export function ageScreen(el) {
   function display(on) {
     gate.hidden=!on;
     credentials.classList.toggle("ageOnly131",on);
-    if(on||!approved) credentials.classList.remove("betaNoticeAllowed131");
     if(on && restricted){
       years.disabled=true;
       gate.querySelector("button").hidden=true;
@@ -35,9 +34,6 @@ export function ageScreen(el) {
       return;
     }
     approved=true;
-    // Only controls the optional paid testing notice on this form.
-    // Neither voice nor a badge accepts a self-declared age.
-    credentials.classList.toggle("betaNoticeAllowed131",Number(answer)>=18);
     display(false);
     if(next) el(next).click();
     else el("email").focus();

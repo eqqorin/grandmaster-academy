@@ -23,8 +23,8 @@ const groups=[
     ["announcement","Academy announcements"]
   ]],
   ["Admin only",[
-    ["registration","New registrations"],["application","Beta applications"],
-    ["test","Completed tests"],["ticket","Support tickets and reports"]
+    ["registration","New registrations"],
+    ["ticket","Support tickets and reports"]
   ]]
 ];
 const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);

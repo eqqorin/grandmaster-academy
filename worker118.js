@@ -4,7 +4,7 @@
   const scope=self.registration.scope;
   const cacheName="academy-device118:"+scope;
   const key=new URL(".device118",scope).href;
-  const admin=new Set(["registration","application","test","ticket"]);
+  const admin=new Set(["registration","ticket"]);
   const topics=new Set(["search","challenge","match","turn","dm","friend","support","founder",
     "youtube","report","announcement",...admin]);
   const uuid=x=>typeof x==="string" && /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(x);
@@ -94,9 +94,7 @@
         dm:["New message","Open your Academy inbox to read it."],
         support:["Support update","Open My requests to see the update."],
         ticket:["New support ticket","Open the admin inbox to review it."],
-        application:["New beta application","Open the beta dashboard to review it."],
         registration:["New player registered","Open the admin dashboard to see registrations."],
-        test:["Playtest completed","Open the beta dashboard to review feedback."]
       }[p.kind];
       const text=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"";
       const [title,body]=privateText || [text(p.title,90)||"Grandmaster Academy",text(p.body,200)];

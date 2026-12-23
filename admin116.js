@@ -1,11 +1,7 @@
 // The launch sequence loads the existing admin features before this module.
-// Keep each control and its listeners intact, including the beta review handoff.
 const el = id => document.getElementById(id);
 const panel = el("adminPanel"), tabs = [...panel.querySelectorAll("[data-tab116]")];
-const queue = el("queue116"), inbox = el("ticketPanel");
-const applications = el("betaAdmin100");
-if (applications) queue.append(applications);
-queue.before(el("adminButtons115"));
+const inbox = el("ticketPanel");
 const discord = el("discord-channel")?.closest("section");
 if (discord) el("discord116").append(discord);
 else el("discord116").hidden = true;
@@ -34,13 +30,6 @@ for (const [index, button] of tabs.entries()) {
     select(tabs[next].dataset.tab116, true);
   });
 }
-el("goBeta116").onclick = () => {
-  select("beta", true);
-  panel.scrollIntoView({block:"start"});
-};
-window.addEventListener("betaReview115", () => {
-  if (panel.open && !panel.hidden && el("admin115").open) select("beta");
-}, {capture:true});
 panel.addEventListener("toggle", () => {
   if (!panel.open) select("overview");
   else if (!panel.hidden) panel.scrollIntoView({block:"start"});

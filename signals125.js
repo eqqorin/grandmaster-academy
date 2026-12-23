@@ -41,7 +41,7 @@ export function enabled() {
   try { return localStorage.getItem(preference) !== "1"; } catch { return false; }
 }
 
-// Shared by the main app and the separately loaded daily and playtest puzzles.
+// Shared by the main app and the separately loaded daily puzzles.
 // Never use a URL, client clock or application form to assign a player's group.
 export function usage125(request, allowed) {
   let day, sent=new Set(), open, lastSent=0, lastArea="";

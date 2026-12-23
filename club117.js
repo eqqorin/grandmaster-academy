@@ -160,15 +160,10 @@ function jump(id,tab){
     if(owner()!==member||!signedIn()||byId("account").classList.contains("hidden")||++attempts>80){
       clearInterval(panelTimer);return;
     }
-    if(!node||node.hidden||(!tab&&!node.querySelector("#betaApply100")))return;
+    if(!node||node.hidden)return;
     clearInterval(panelTimer);
-    if(tab){
-      admin.open=true;
-      const button=byId(tab+"Tab116");button.click();button.focus({preventScroll:true});
-    }else{
-      node.querySelector("h3").tabIndex=-1;
-      node.querySelector("h3").focus({preventScroll:true});
-    }
+    admin.open=true;
+    const button=byId(tab+"Tab116");button.click();button.focus({preventScroll:true});
     node.scrollIntoView({block:"start"});
   },100);
 }
@@ -180,23 +175,6 @@ function showHome(data){
   byId("host117").hidden=!data.host;
   if(data.admin){
     if(data.tickets)action(notice,data.tickets+" open ticket"+(data.tickets===1?"":"s"),()=>jump("adminPanel","inbox"));
-    if(data.pending)action(notice,data.pending+" beta application"+(data.pending===1?"":"s"),()=>jump("adminPanel","beta"));
-  }
-  if(data.apply){
-    const key="gm-hide-offer117:"+owner();
-    let hidden=false;
-    try{hidden=localStorage.getItem(key)==="1";}catch{}
-    if(!hidden){
-      const prompt=add(notice,"div","","apply117");
-      const details=add(prompt,"div");
-      add(details,"strong","Earn $5 for a playtest");
-      add(details,"small","Apply for one of 10 spots. Approval and test completion required. PayPal payout.");
-      action(prompt,"View application",()=>jump("betaMember100"));
-      action(prompt,"×",()=>{
-        try{localStorage.setItem(key,"1");}catch{}
-        prompt.remove();
-      },"dismiss117").setAttribute("aria-label","Dismiss playtest offer");
-    }
   }
   const ev=data.event;
   if(ev)action(notice,"Founder’s Challenge · "+(ev.live?"Live now":when(ev))+(ev.joined?" · Joined":""),()=>open("session"));

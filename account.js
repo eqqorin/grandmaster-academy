@@ -1,6 +1,6 @@
 import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=131";
 import { ageScreen } from "./age131.js?v=132";
-import { project, publishable, registrationEnabled } from "./config.js?v=warm1";
+import { project, publishable } from "./config.js?v=warm1";
 // The public login form never needs the chess library or opening editor.
 let normalize;
 const el = (id) => document.getElementById(id);
@@ -659,7 +659,6 @@ if (
   publishable.startsWith("sb_publishable_")
 ) {
   el("cloud").hidden = false;
-  el("registerPlayer").hidden = !registrationEnabled;
   // The same form handles direct sign-in, registration and protected links.
   // Keep its native Enter action in sync with the visible primary button.
   const login = el("passwordLogin"), signup = el("registerPlayer");
@@ -703,7 +702,7 @@ if (
     else password.removeAttribute("minlength");
     el("registration81").hidden = !joining;
     el("registration81").textContent = "Use at least 12 characters and confirm your email.";
-    switcher.hidden = !registrationEnabled;
+    switcher.hidden = false;
     switcher.textContent = joining ? "Already a member? Sign in" : "New here? Create a free account";
     switcher.onclick = () => {
       if(!popup)return location.assign(joining ? "?account=1" : "?join=1");
@@ -725,7 +724,7 @@ if (
       pendingPage=returnPage;
       clearSecret();
       popup.append(panel);
-      showAuthForm(joining && registrationEnabled);
+      showAuthForm(joining);
       popup.showModal();
       popup.scrollTop=0;
     };
@@ -782,7 +781,7 @@ if (
   if (window.academyLocalProfile === "guest" &&
       (/^\?(account|join)=1$/.test(location.search) || fragment.has("access_token"))) {
     if(popup)window.openAccess90(query.has("join"));
-    else showAuthForm(registrationEnabled && query.has("join") && !location.hash);
+    else showAuthForm(query.has("join") && !location.hash);
   }
   el("retryLogin81").onclick=()=>location.reload();
   el("leave81").onclick=()=>el("logout").click();

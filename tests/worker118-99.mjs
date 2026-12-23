@@ -199,9 +199,9 @@ test("all topic destinations use existing in-app controls and read-only game loo
   a.windows.academyReady();
   for(const [kind,target] of Object.entries({
     search:"activityBell",challenge:"online",match:"online",turn:"online",dm:"Knight",friend:"circle",
-    support:"support",founder:"session",youtube:"lab",chest:'[data-open115="rewards"]',
-    streak:'[data-open115="rewards"]',overtaken:'[data-open115="weekly"]',report:"training",
-    registration:'[data-open115="analytics"]',application:"betaTab116",test:'[data-open115="beta"]',
+    support:"support",founder:"session",youtube:"lab",
+    report:"training",
+    registration:'[data-open115="analytics"]',
     ticket:"inboxTab116",announcement:"home"
   })){
     a.calls.length=0;
@@ -215,6 +215,9 @@ test("all topic destinations use existing in-app controls and read-only game loo
       a.flush();
       assert.equal(a.calls.at(-1),ref);
     }
+  }
+  for(const kind of ["application","test","chest","streak","overtaken"]){
+    a.calls.length=0; a.route(kind); assert.deepEqual(a.calls,[],kind);
   }
   a.element("adminPanel").hidden=true;
   a.calls.length=0;

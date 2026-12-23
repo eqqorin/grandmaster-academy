@@ -34,9 +34,6 @@ body #dashboard62 #ways115 button:hover {border-color:var(--ui-accent)}
 }
 body .link115 {padding:9px 13px;margin:8px 0;min-height:43px}
 #account .privacy115 {font-size:14px;line-height:1.5;color:var(--ui-muted)}
-#account #adminButtons115 {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-#adminButtons115 button {flex:1 1 145px;min-height:44px}
-#betaAdmin100 {scroll-margin-top:90px}
 body:has(.shell115[open]) {overflow:hidden}
 body dialog.shell115 {
   --pad115:clamp(12px,3vw,22px);

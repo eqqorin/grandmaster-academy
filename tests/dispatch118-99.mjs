@@ -34,7 +34,8 @@ test("Provider destinations, expiry, approved copy and routing references",()=>{
    "https://web.push.apple.com/ab","https://abc.notify.windows.com/w/?token=d%3D"])
    assert.equal(prepare(fake,{},{...item,endpoint}).endpoint,endpoint);
  assert.throws(()=>prepare(fake,{},{...item,expires:0}));
- for(const kind of "search challenge match turn dm friend support founder youtube chest streak overtaken report registration application test ticket announcement".split(" ")){
+ for(const kind of ["application","test"])assert.throws(()=>prepare(fake,{},{...item,kind}));
+ for(const kind of "search challenge match turn dm friend support founder youtube chest streak overtaken report registration ticket announcement".split(" ")){
    const details=prepare(fake,fake.generateVAPIDKeys(),{...item,kind,title:"Example title",body:"Custom content"});
    const payload=JSON.parse(details.body);
    assert.ok(payload.title&&payload.body);

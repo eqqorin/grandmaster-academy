@@ -1,6 +1,6 @@
-importScripts("./worker118.js?v=206");
+importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "215";
+const cacheName = prefix + "216";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -34,8 +34,8 @@ const files = [
   "assets/problems.json", "assets/review86.png?v=92",
   "assets/sf19/stockfish-19-lite-single.js", "assets/sf19/stockfish-19-lite-single.wasm",
   "assets/sf19/stockfish-19-single.js", "assets/sf19/stockfish-19-single.wasm",
-  "base122.css?v=122", "beta-account100.js?v=123", "beta-status100.js?v=132",
-  "beta115.js?v=123", "board-colors.js?v=191", "boards.js?v=185",
+  "base122.css?v=122",
+  "board-colors.js?v=191", "boards.js?v=185",
   "books.js?v=65", "campaign-clock.js", "catalog.js?v=76",
   "challenge112.js?v=123", "cinematic.js", "clocks.js?v=94",
   "club117.js?v=170", "coach.js?v=97", "coach124.js?v=170",
@@ -59,7 +59,7 @@ const files = [
   "move-coach.js?v=176", "navigation.js?v=206", "online.js?v=125", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=185", "player113.js?v=125",
-  "players.js?v=170", "playtest104.js?v=105", "positions113.js?v=113",
+  "players.js?v=170", "positions113.js?v=113",
   "posters.js?v=91", "premove.js?v=139", "practice-bot139.js?v=177", "practice-history177.js", "practice-entry167.js?v=196", "adaptive172.js", "previous97.js?v=170",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=170",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
@@ -77,7 +77,7 @@ const files = [
   "study.js?v=140", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=170",
   "ui68.js?v=125", "voice96.js?v=131",
-  "worker118.js?v=206", "assets/180.png",
+  "worker118.js?v=216", "assets/180.png",
   "assets/192.png", "assets/512.png", "assets/64.png",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png", "assets/court94.webp", "assets/emblems94.webp",
   "assets/flags80.svg", "assets/kingdom/badges.webp", "assets/kingdom/guardian.webp",
@@ -100,7 +100,7 @@ const shell = new Set([
   "puzzle/puzzle.css", "puzzle-analysis97.css", "puzzle-coordinates121.css", "resize123.css",
   "profile-storage.js", "board-colors.js", "pieces.js", "locale90.js", "languages90.json",
   "table93.js", "referral115.js", "landing86.js", "account.js", "members81.js",
-  "beta-account100.js", "beta-status100.js", "playtest104.js", "config.js",
+  "config.js",
   "puzzle/member.js", "resize123.js",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2",
   "assets/academy-sans-400-90.woff2", "assets/academy-sans-700-90.woff2"
