@@ -1,6 +1,11 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "156";
+const cacheName = prefix + "157";
+// Immutable, content-addressed public puzzles are reusable across app updates.
+// Keep the list tied to the published dataset; never cache arbitrary URL patterns.
+const packCache = prefix + "puzzle-packs-v1";
+const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-c17a9fe9867a.json","assets/packs97/p003-af60e72c8962.json","assets/packs97/p004-aa114c4b7337.json","assets/packs97/p005-c9f725e893b6.json","assets/packs97/p006-0a9e026d9257.json","assets/packs97/p007-544e47ba7adf.json","assets/packs97/p008-15cdeb428386.json","assets/packs97/p009-9d7a2bdf9405.json","assets/packs97/p010-463b1005d289.json","assets/packs97/p011-262ef77baf9d.json","assets/packs97/p012-d68c14abb3ca.json","assets/packs97/p013-69ef80fb69d1.json","assets/packs97/p014-a54636e7b61d.json","assets/packs97/p015-01fe293704ea.json","assets/packs97/p016-2d46f10ca690.json","assets/packs97/p017-71d638538fd4.json","assets/packs97/p018-9573970a302c.json","assets/packs97/p019-d350b2d4d31f.json","assets/packs97/p020-8d1b97872394.json","assets/packs97/p021-2114ed01c02e.json","assets/packs97/p022-e5e4f033c26e.json","assets/packs97/p023-4813f2d6652e.json","assets/packs97/p024-7aaf4f1b88f4.json","assets/packs97/p025-fb35d0700834.json","assets/packs97/p026-c361fe1f6d8e.json","assets/packs97/p027-23ba28056ca7.json","assets/packs97/p028-ea3c66722ccc.json","assets/packs97/p029-aac64a22c452.json","assets/packs97/p030-744dcea90d62.json","assets/packs97/p031-2f6f7fc84aaf.json","assets/packs97/p032-a075e7ff6d45.json","assets/packs97/p033-23d5cabbcaf1.json","assets/packs97/p034-8e11806013c6.json","assets/packs97/p035-4b3f7445aeeb.json","assets/packs97/p036-9fdc0cd6695e.json","assets/packs97/p037-fc827962edb8.json","assets/packs97/p038-c50a99782e7e.json","assets/packs97/p039-3b508f81ebdc.json","assets/packs97/p040-5f2f808265f3.json","assets/packs97/p041-fe8f7f21f275.json","assets/packs97/p042-234af8399813.json","assets/packs97/p043-2bd83f9a3822.json","assets/packs97/p044-dff2d0f371c0.json","assets/packs97/p045-8021deb8c8a6.json","assets/packs97/p046-85269ab4f525.json","assets/packs97/p047-929303cdcd31.json","assets/packs97/p048-9d8436519d5c.json","assets/packs97/p049-2dd1cefe61c0.json","assets/packs97/p050-3d4f7719b671.json","assets/packs97/p051-4147f740f98f.json","assets/packs97/p052-7d883f0dd89f.json","assets/packs97/p053-bd79bac10d6a.json","assets/packs97/p054-8f5effda99f5.json","assets/packs97/p055-61b62b745ece.json","assets/packs97/p056-edda6c108c7c.json","assets/packs97/p057-4bf26384372f.json","assets/packs97/p058-e6c18f5456a1.json","assets/packs97/p059-d05d8729a877.json","assets/packs97/p060-a85691ffded1.json","assets/packs97/p061-c0f46acefa51.json","assets/packs97/p062-edcabb6531bd.json","assets/packs97/p063-74efc10d5acb.json","assets/packs97/p064-44aeeababeb9.json","assets/packs97/p065-f2354c76c0e4.json","assets/packs97/p066-93b52be733e9.json","assets/packs97/p067-17a78d81a545.json","assets/packs97/p068-ec723feff1d7.json","assets/packs97/p069-07c8c5293536.json","assets/packs97/p070-6937ffa96d5f.json","assets/packs97/p071-b0bffe46cddd.json","assets/packs97/p072-8d0868416918.json","assets/packs97/p073-a0825b9cecd9.json","assets/packs97/p074-69329ac79c4c.json","assets/packs97/p075-cf6b4bbb492c.json","assets/packs97/p076-5d194ec0cd3c.json","assets/packs97/p077-f0aa82b81d9a.json","assets/packs97/p078-da21a4d2f29c.json","assets/packs97/p079-d2221a909672.json","assets/packs97/p080-b894b60023b1.json","assets/packs97/p081-6c63607c584f.json","assets/packs97/p082-5e0e603c2eb7.json","assets/packs97/p083-8c7dd2cdda0c.json","assets/packs97/p084-74901edec38c.json","assets/packs97/p085-610685f3d3ee.json","assets/packs97/p086-29b4bfe2d02c.json","assets/packs97/p087-8381e3758d46.json","assets/packs97/p088-62840211b62e.json","assets/packs97/p089-89252cb19be5.json","assets/packs97/p090-ed3d550d7925.json","assets/packs97/p091-f3cff9c2e044.json","assets/packs97/p092-74ebd26c3558.json","assets/packs97/p093-fd773d0945f3.json","assets/packs97/p094-fe3f00b7785b.json","assets/packs97/p095-d029e35273a0.json","assets/packs97/p096-98991428cd7b.json","assets/packs97/p097-7b20e3e374b8.json","assets/packs97/p098-19d0ba2ade9d.json","assets/packs97/p099-33e51d37425a.json","assets/packs97/p100-d6a306a8b311.json","assets/packs97/p101-110f53f724f3.json","assets/packs97/p102-64fce24c7ceb.json","assets/packs97/p103-e78a68cba8c7.json","assets/packs97/p104-7d4dfa6f39e1.json"];
+
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
@@ -94,6 +99,7 @@ const shell = new Set([
 ]);
 const absolute = file => new URL(file, self.registration.scope).href;
 const urls = new Set(files.map(absolute));
+const packUrls = new Set(packFiles.map(absolute));
 // Some modules share their import URLs across releases. On the first miss
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
@@ -116,8 +122,13 @@ self.addEventListener("activate", (event) =>
   event.waitUntil(
     (async () => {
       for (const name of await caches.keys())
-        if (name.startsWith(prefix) && name !== cacheName)
+        if (name.startsWith(prefix) && name !== cacheName && name !== packCache)
           await caches.delete(name);
+      try {
+        const cache = await caches.open(packCache);
+        for (const request of await cache.keys())
+          if (!packUrls.has(request.url)) await cache.delete(request);
+      } catch { /* Offline pack storage is optional. */ }
       await self.clients.claim();
     })(),
   ),
@@ -164,14 +175,18 @@ async function documentOrShell(request, path) {
 }
 // Store only complete responses for requested public assets. Cloning once
 // lets the original stream reach the page while the cache write finishes.
-async function asset(request) {
+async function asset(request, immutable=false) {
   let cache;
   try {
-    cache = await caches.open(cacheName);
-    const hit = await cache.match(request);
-    if (hit) return {response:hit};
+    cache = await caches.open(immutable ? packCache : cacheName);
+    // The pack reader rechecks SHA-256 on every read. Its checksum recovery
+    // request must bypass any broken worker-cache entry as well as HTTP cache.
+    if (!immutable || request.cache !== "reload") {
+      const hit = await cache.match(request);
+      if (hit) return {response:hit};
+    }
   } catch { /* Storage can be unavailable in a private session. */ }
-  const response = await fetch(request, {credentials:"omit", cache:policy(request.url)});
+  const response = await fetch(request, {credentials:"omit", cache:immutable && request.cache === "reload" ? "reload" : policy(request.url)});
   if (!cache || response.status !== 200 || response.redirected ||
       /\bprivate\b/i.test(response.headers.get("cache-control") || "")) return {response};
   return {response, saved:cache.put(request,response.clone())};
@@ -186,10 +201,10 @@ self.addEventListener("fetch", (event) => {
     }
   }
   const request = event.request;
-  if (request.method !== "GET" || request.mode === "navigate" || !urls.has(request.url) ||
+  if (request.method !== "GET" || request.mode === "navigate" || (!urls.has(request.url) && !packUrls.has(request.url)) ||
       request.headers.has("authorization") || request.headers.has("range") ||
       request.headers.has("apikey")) return;
-  const pending = asset(request);
+  const pending = asset(request,packUrls.has(request.url));
   event.respondWith(pending.then(result => result.response));
   // A quota failure must never prevent a game or an analysis from starting.
   event.waitUntil(pending.then(result => result.saved).catch(() => {}));
