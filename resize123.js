@@ -25,7 +25,7 @@
   }
   function bounds(box){
     const layout=box.closest(".layout");
-    const wide=layout&&layout.matches("#lab .layout,#arena .layout,#match,#train .layout,#tactics .layout,#catalogtrain .layout,#workbench66")&&
+    const wide=layout&&layout.matches("#lab .layout,#arena .layout,#match,#train .layout,#catalogtrain .layout,#workbench66")&&
       box.parentElement===layout.firstElementChild&&innerWidth>=981&&!document.body.dataset.focus84;
     const review=box.closest(".layout70");
     const width=review?review.clientWidth-(innerWidth>800?379:0)-(box.closest(".wide71")?0:29):

@@ -34,7 +34,7 @@ html[data-sized123] body[data-focus84] .resizeBox123 :is(#aboard,#liveBoard) {
   }
 }
 @media(min-width:981px){
-  html[data-sized123] body:not([data-focus84]) main :is(#workbench66,#train .layout,#lab .layout,#arena .layout,#tactics .layout,#catalogtrain .layout,#match):has(> :first-child > .resizeBox123){
+  html[data-sized123] body:not([data-focus84]) main :is(#workbench66,#train .layout,#lab .layout,#arena .layout,#catalogtrain .layout,#match):has(> :first-child > .resizeBox123){
     grid-template-columns:minmax(0,min(calc(100% - 390px),max(560px,calc(var(--boardSize123) + 44px)))) minmax(0,1fr);
   }
 }

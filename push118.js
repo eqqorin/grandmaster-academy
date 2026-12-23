@@ -19,7 +19,7 @@ const groups=[
   ["Academy",[
     ["founder","Founder’s Challenge"],
 
-    ["overtaken","Leaderboard changes"],["report","Weekly report"],
+    ["report","Weekly report"],
     ["announcement","Academy announcements"]
   ]],
   ["Admin only",[

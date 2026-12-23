@@ -1,0 +1,44 @@
+/* Keep the member's name prominent at all dashboard widths. */
+body.member94 #home #dashboard62 #gate124 .top78 {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;
+ align-items:center;padding-block:12px;margin:0;
+}
+#home #dashboard62 #gate124 #me78 {
+ display:flex;grid-area:1/1;align-items:center;min-width:0;justify-self:start;max-width:100%;gap:10px;text-align:start;
+}
+#home #gate124 #me78 .avatar78 {flex:none}
+#home #gate124 #me78 .greeting94 {display:grid;gap:2px;min-width:0;line-height:1.2}
+#home #gate124 #me78 .welcome206 {font:500 13px/1.3 var(--studio-font,system-ui);color:var(--ui-muted);text-overflow:ellipsis;overflow:hidden}
+#home #dashboard62 #gate124 #me78 #user78 {display:block;color:var(--ui-text);font-size:clamp(19px,2.4cqw,25px);line-height:1.16;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis}
+#home #dashboard62 #gate124 #me78 :is(#flag78,#elo94) {align-self:center;flex:none;margin:0}
+#home #dashboard62 #gate124 #me78 #flag78:empty {display:none}
+body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44px;justify-self:end}
+@container(max-width:715px){
+ body.member94 #home #dashboard62 #gate124 .top78 {padding-block:9px;column-gap:8px}
+ body #home #dashboard62 #gate124 #ways115 #live124 {position:static;inset:auto}
+}
+@container(max-width:525px){
+ body.member94 #home #dashboard62 #gate124 .top78 {grid-template-columns:minmax(0,1fr) auto;gap:4px;padding-block:9px}
+ body.member94 #home #dashboard62 #gate124 #me78 {grid-column:1;gap:6px}
+ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;justify-self:end;min-height:44px;white-space:normal;max-width:96px}
+ #home #gate124 #me78 .welcome206 {font-size:12px}
+ body.member94 #home #dashboard62 #gate124 #ways115:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
+ body.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not(#live124):not(#showLobby96){grid-column:span 2}
+ body.member94 #home #dashboard62 #gate124 #ways115 #live124 {grid-column:1/4;grid-row:2}
+ body.member94 #home #dashboard62 #gate124 #ways115 #showLobby96 {grid-column:4/-1;grid-row:2}
+ body.member94 #home #dashboard62 #gate124 #ways115:not(:has(#showLobby96:not([hidden]))) #live124{grid-column:1/-1}
+}
+@container(max-width:525px){
+ body.member94 #home #dashboard62 #gate124 #me78 {display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;gap:4px 8px;width:100%}
+ #home #gate124 #me78 .avatar78 {grid-area:1/1/3/2}
+ #home #dashboard62 #gate124 #me78 .greeting94 {grid-area:1/2}
+ #home #dashboard62 #gate124 #me78 #flag78 {grid-area:2/2;justify-self:start}
+ #home #dashboard62 #gate124 #me78 #elo94 {grid-area:2/2;justify-self:start}
+ #home #dashboard62 #gate124 #me78 #flag78:not(:empty)+#elo94 {margin-inline-start:33px}
+}
+
+#settings #prefs84 #adjust124{min-height:44px}
+@container(max-width:340px){
+ body.member94 #home #dashboard62 #gate124 #streak78{max-width:78px;font-size:12px;gap:3px}
+ #home #gate124 #me78 .welcome206{font-size:11px}
+}

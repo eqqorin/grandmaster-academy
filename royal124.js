@@ -27,7 +27,7 @@ function layout124(root){
   editor.id="layout124";
   editor.setAttribute("aria-labelledby","editTitle124");
   editor.innerHTML='<form method="dialog"><header><h2 id="editTitle124">Customize home</h2><button aria-label="Close" value="cancel">×</button></header>'+
-    '<p>Choose what to show on this device.</p><label>First section<select id="first124"><option value="play">Play online</option><option value="training">Daily training</option><option value="missions">Daily missions</option></select></label>'+
+    '<p>Choose what to show on this device.</p><label>First section<select id="first124"><option value="play">Play online</option><option value="training">Daily training</option><option value="missions">Daily practice</option></select></label>'+
     '<label><input type="checkbox" name="coach"> Personal coach</label>'+
     '<label><input type="checkbox" name="recent"> Recent matches and study shortcuts</label>'+
     '<label><input type="checkbox" name="more"> Extra puzzles and practice</label>'+
@@ -138,7 +138,6 @@ export function mountRoyal124(){
   gate.id="gate124";
   top.before(gate);gate.append(top,ways);
 
-  top.insertAdjacentHTML("beforeend",'<button id="adjust124" title="Customize home" aria-label="Customize home">'+icon("adjust")+'</button>');
   ways.insertAdjacentHTML("beforeend",'<button type="button" aria-controls="pulse124" aria-expanded="false" id="live124"><span id="presence124"></span>'+icon("chevron")+'</button>');
   gate.insertAdjacentHTML("beforeend",'<section id="pulse124" hidden aria-label="Live community activity"><div><h2>Community</h2><p id="games124"></p><button id="liveGames124">Watch games</button><button id="pulsePeople124">Player alerts</button></div><small id="pulseStatus124"></small></section>');
   layout124(root);activity124();awards124();

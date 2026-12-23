@@ -26,7 +26,7 @@ export function boardTiles(root){
 
 // Position reader uses only the labels of the player's existing board tiles.
 // No engine, legal move generation, network, or hidden state is consulted.
-const readerSelector='#liveBoard,#aboard,#board,#studyBoard,#tboard,#ctboard,#rushBoard,#board66,#board67,#customBoard119,#duelBoard113,.st-board,.c14-board,.dailyPuzzle121';
+const readerSelector='#liveBoard,#aboard,#board,#studyBoard,#ctboard,#rushBoard,#board66,#board67,#customBoard119,#duelBoard113,.st-board,.c14-board,.dailyPuzzle121';
 const pieceOrder=['king','queen','rook','bishop','knight','pawn'];
 const readerKey='gm-board-reader152';
 export function squareContent(square,label){

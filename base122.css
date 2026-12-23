@@ -776,15 +776,10 @@ body main:has(#home.hidden) :is(#dashboard62,.activity62){display:none!important
 #dashboard62,#home,.activity62 {max-width:930px;margin-inline:auto;clear:both}
 #dashboard62 {padding-top:8px}
 body #nav button:not(.active) {background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ui-text)!important}
-.training62,.lesson62 {padding:20px 24px;background:#22252a;border:1px solid #ffffff10;border-radius:16px;margin-top:16px}
-.rank62,.activity62 {display:flex;align-items:center;gap:12px}
+.lesson62 {padding:20px 24px;background:#22252a;border:1px solid #ffffff10;border-radius:16px;margin-top:16px}
+.activity62 {display:flex;align-items:center;gap:12px}
 .activity62 {justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-.rank62 strong {display:block;font-size:20px}
-body #royalXP {margin-left:auto;background:transparent!important;box-shadow:none!important;border:none!important;color:#ecc47a!important;font-weight:700;font-size:17px}
-.training62 progress {display:block;width:100%;height:7px;margin:14px 0 7px;accent-color:#edc77d;border:none;background:#111317;border-radius:6px;overflow:hidden}
-.training62 progress::-webkit-progress-bar{background:#101316}
-.training62 progress::-webkit-progress-value{background:#edc77d}
-.training62 small,.lesson62 p,.activity62 {color:#b3b8c3;font-size:14px}
+.lesson62 p,.activity62 {color:#b3b8c3;font-size:14px}
 .lesson62 {display:grid;align-items:center;grid-template-columns:1fr auto;gap:14px}
 body .lesson62 h2 {margin:0!important;font-size:19px!important}
 .lesson62 p {margin:4px 0 0}
@@ -807,17 +802,14 @@ body #tools62 #nav.royal-open {display:block!important;position:static;overflow:
 #tools62 h3 {font:700 12px system-ui!important;letter-spacing:.1em;color:#e5c384!important;text-transform:uppercase;margin:18px 10px 4px}
 body #tools62 #nav.royal-open button {width:100%;padding:10px;justify-content:flex-start;border-radius:8px;font-size:15px;letter-spacing:0}
 body #tools62 #nav.royal-open [hidden],body #tools62 #nav.royal-open [data-page=home]{display:none!important}
-body[data-ui=light] :is(.lesson62,.training62,#tools62){background:#fff!important;color:#25252a!important}
-body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,#tools62 h3){color:#795116!important}
+body[data-ui=light] :is(.lesson62,#tools62){background:#fff!important;color:#25252a!important}
+body[data-ui=light] :is(.lesson62 p,.activity62,#tools62 h3){color:#795116!important}
 @media(max-width:720px){
  .academy-install-bar strong {font-size:14px;gap:6px}
  .academy-install-bar .gmMark {width:34px;height:34px}
- .lesson62,.training62 {padding:15px;margin-top:12px}
+ .lesson62 {padding:15px;margin-top:12px}
  body .activity62 {gap:8px;font-size:12px}
- .rank62 strong {font-size:17px}
- body #royalXP {font-size:15px;padding:4px}
 }
-.rankIcon62 {display:grid;place-items:center;width:42px;height:42px;color:#eac580;background:#352f26;border:1px solid #75613f;border-radius:50%;font:24px Georgia}
 .help62 {margin-top:14px}
 .help62 summary {cursor:pointer;color:var(--ui-accent)}
 body[data-ui=light] main:has(#home:not(.hidden)) {color:#25272a}
@@ -1551,7 +1543,6 @@ body .homeLink77 strong {font:700 19px/1.08 Georgia,serif;letter-spacing:-.02em}
 body .homeLink77:focus-visible,body .railItem77:focus-visible,
 body #dashboard62 :is(button,a):focus-visible {outline:3px solid var(--ui-accent);outline-offset:2px}
 #openingDrills .lesson62 {margin:0 0 16px}
-#progress .training62 {margin-bottom:16px}
 body[data-ui] .academy-install-bar {
   background:var(--ui-panel)!important;border-bottom:1px solid var(--ui-line)!important;
   box-shadow:none!important;color:var(--ui-text)
@@ -1776,7 +1767,7 @@ body[data-ui=dark] {
 }
 body[data-ui=light] {--control78:#f5f6f4}
 body main>section:not(#home) {line-height:1.45;min-width:0}
-body main>section:not(#home) :is(.panel,.training62,.lesson62) {
+body main>section:not(#home) :is(.panel,.lesson62) {
   background:var(--ui-panel)!important;color:var(--ui-text);border:0!important;
   box-shadow:none!important;border-radius:10px!important;
 }
@@ -1857,7 +1848,6 @@ body main #metrics .panel {padding:16px;margin-bottom:10px}
 #metrics>article:first-child p:nth-of-type(5) {grid-column:1/-1;margin-top:10px}
 #metrics .fold78>article {padding-inline:0!important}
 #metrics .fold78 button {margin:3px}
-#progress .training62 {padding:16px}
 #account:has(#credentials:not([hidden])) {max-width:480px!important}
 #loginForm {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
 #loginForm :is(label,.passwordField,input,.passwordRow),#credentials #google {width:100%;min-width:0;max-width:none}
@@ -1892,7 +1882,7 @@ body #online .matchHeader {margin:0 0 4px}
 #online #invitationForm {margin:12px 0 0}
 body #online #ratingPools {font-size:13px}
 #arena #arenaTools h2 {font-size:19px!important}
-body main :is(#lab,#rush,#train,#tactics,#arena,#catalogtrain,.extra78) .controls {gap:7px}
+body main :is(#lab,#rush,#train,#arena,#catalogtrain,.extra78) .controls {gap:7px}
 #lab .fold78,.setup78+.fold78,#rush .fold78 {margin-top:12px;border-top:1px solid var(--ui-line)}
 #lab .fold78 .controls {margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #lab .fold78 :is(label,select) {display:block;width:100%;font-size:14px}
@@ -1900,7 +1890,6 @@ body main :is(#lab,#rush,#train,#tactics,#arena,#catalogtrain,.extra78) .control
 #lab #topic {margin-top:6px}
 #lab #toMove {font-size:16px;color:var(--ui-accent)!important}
 #lab #outcome:not(:empty) {padding:10px 0;border-block:1px solid var(--ui-line)}
-#tactics .switch78 {margin-inline:auto}
 #rush>.panel {max-width:680px}
 #rush .setup78 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #rush .setup78 label {display:block;font-size:14px;font-weight:600;color:var(--ui-muted)}
@@ -1954,7 +1943,7 @@ body #tools62 .toolsHead62 {box-shadow:none}
   body main #lab .fold78 {order:5}
   body main #lab #idea {margin-bottom:9px}
   body main #lab .controls:not(:empty) {margin:4px 0}
-  body main :is(#lab,#train,#tactics,#catalogtrain) .controls button {padding-inline:9px;font-size:14px}
+  body main :is(#lab,#train,#catalogtrain) .controls button {padding-inline:9px;font-size:14px}
   #rush .setup78 {grid-template-columns:1fr;gap:9px}
   #rush .setup78 label {display:grid;grid-template-columns:1fr 2fr;align-items:center}
   #rush .setup78 select {margin:0}

@@ -2,7 +2,7 @@
   const nav = document.getElementById("nav");
   const groups = [
     ["Play", ["online","arena"]],
-    ["Puzzles", ["lab","double97","rush","dailyThree","guessElo","captures"]],
+    ["Puzzles", ["lab","double97","rush","dailyThree","guessElo"]],
     ["Learn", ["coach","paths","study","creator"]],
     ["Games & review", ["journal84","watch","gameReview","analysisBoard","review"]],
     ["Community", ["players","circle"]],
@@ -390,8 +390,8 @@
   placeBell();
   function markRoute(id) {
     const route = ({
-      variants:"online",vision:"study",captures:"lab",guessElo:"lab",double97:"lab",
-      arena:"online",watch:"online",tactics:"lab",dailyThree:"lab",rush:"lab",coach:"lab",activity66:"progress",journal84:"progress",
+      variants:"online",vision:"study",guessElo:"lab",double97:"lab",
+      arena:"online",watch:"online",dailyThree:"lab",rush:"lab",coach:"lab",activity66:"progress",journal84:"progress",
       library:"study",creator:"study",paths:"study",course:"study",train:"study",endings:"study",
       gameReview:"analysisBoard",review:"analysisBoard",importGame:"analysisBoard",editor:"analysisBoard",
     })[id] || id;
@@ -435,7 +435,7 @@
   const sync = () => {
     const page = nav.querySelector(".active")?.dataset.page;
     for (const b of bottomButtons) {
-      const category = ({guessElo:"lab",double97:"lab",tactics:"lab",dailyThree:"lab",rush:"lab",captures:"lab",coach:"lab",arena:"online",watch:"online",variants:"online",paths:"study",creator:"study",library:"study",course:"study",train:"study",endings:"study"})[page] || page;
+      const category = ({guessElo:"lab",double97:"lab",dailyThree:"lab",rush:"lab",coach:"lab",arena:"online",watch:"online",variants:"online",paths:"study",creator:"study",library:"study",course:"study",train:"study",endings:"study"})[page] || page;
       const active = category === b.dataset.destination || (b.dataset.destination==="more" && !["home","online","lab","study"].includes(category));
       b.classList.toggle("active", active);
       if (active) b.setAttribute("aria-current", "page");

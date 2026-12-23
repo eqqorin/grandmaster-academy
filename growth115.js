@@ -119,7 +119,7 @@ function open(tab,studio=false){
   const dlg=manager?admin:player;
   let top=dlg.querySelector(".heading115");
   if(!top){
-    top=dialogHeading(dlg,manager?"Close admin dashboard":"Close player rewards");
+    top=dialogHeading(dlg,manager?"Close admin dashboard":"Close titles");
     const tabs=add(top,"div","tabs115");
     tabs.setAttribute("role","group");
     tabs.setAttribute("aria-label",manager?"Admin tools":"Player tools");

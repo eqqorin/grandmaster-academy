@@ -12,7 +12,7 @@ import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
 import { flag,rpc } from "./gallery.js?v=123";
 
-import {mountRoyal124,dailyBot124} from "./royal124.js?v=128";
+import {mountRoyal124,dailyBot124} from "./royal124.js?v=206";
 import {setupLounge} from "./lounge96.js?v=169";
 
 const el = id => document.getElementById(id);
@@ -365,11 +365,11 @@ window.addEventListener("pageshow",()=>reloadHome());
 window.addEventListener("academyReady",()=>reloadHome());
 window.addEventListener("puzzleReady97",()=>{if(homeVisible())training();});
 setInterval(()=>{if (homeVisible() && !document.hidden && !window.inMatch && !window.academyEco) {training();recommend();}},60000);
-for (const view of ["vision","captures","variants"]) {
+for (const view of ["vision","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=125");
+      const {show} = await import("./games78.js?v=206");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });

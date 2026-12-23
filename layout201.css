@@ -22,7 +22,7 @@ body[data-ui] dialog.shell115 :is(h2,h3) {
   font-family:var(--studio-font)!important;letter-spacing:-.02em;
   text-shadow:none;
 }
-body.member94[data-ui] main>section:not(#home) :is(.panel,.panel141,.training62,.lesson62),
+body.member94[data-ui] main>section:not(#home) :is(.panel,.panel141,.lesson62),
 body[data-ui] dialog.shell115 {
   background:var(--ui-panel)!important;color:var(--ui-text);
   border-color:var(--ui-line)!important;border-radius:10px!important;

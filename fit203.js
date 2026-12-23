@@ -1,9 +1,9 @@
 // Keep normal document flow for menus, setup, and the full-page view.
 (() => {
-  const mobile = matchMedia('(max-width: 760px), (max-height: 500px) and (max-width: 960px) and (pointer: coarse)');
+  const mobile = matchMedia('(max-width: 760px), (max-height: 500px) and (max-width: 960px)');
   const body = document.body;
   const daily = body.classList.contains('puzzle201');
-  const candidates = daily ? ['board'] : ['studyBoard','tboard','board','ctboard','rushBoard','liveBoard'];
+  const candidates = daily ? ['board'] : ['studyBoard','board','ctboard','rushBoard','liveBoard'];
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.id = 'fit203';
@@ -12,7 +12,7 @@
   let current, expanded = false;
   function sync() {
     const board = mobile.matches && !body.matches('.locked81,[hidden],[data-focus84]') &&
-      candidates.map(id => document.getElementById(id)).find(b => b &&
+      [...candidates.map(id => document.getElementById(id)),document.querySelector('main > .extra78:not(.hidden) .playArea78 .board')].find(b => b &&
         (daily || b.closest('main > section:not(.hidden,[hidden])')) &&
         (b.id !== 'liveBoard' || b.closest('#match:not([hidden])')) &&
         (b.id !== 'rushBoard' || b.closest('.running88')));
@@ -28,11 +28,11 @@
     if (!pane) return;
     if (expanded) {
       pane.removeAttribute('data-fit203');
-      pane.before(toggle);
+      if (pane.previousElementSibling !== toggle) pane.before(toggle);
     }
     else {
       if (toggle.parentNode !== body) body.append(toggle);
-      pane.dataset.fit203 = board.id;
+      pane.dataset.fit203 = board.id || 'drill';
     }
   }
   toggle.onclick = () => {
@@ -44,6 +44,9 @@
   const observer = new MutationObserver(sync);
   for (const node of document.querySelectorAll('body,main > section,#match,#rushMode'))
     observer.observe(node,{attributes:true,attributeFilter:['class','hidden','disabled','data-focus84']});
+  const drillObserver=new MutationObserver(sync);
+  for (const section of document.querySelectorAll('main > .extra78'))
+    drillObserver.observe(section,{childList:true});
   const rush = document.getElementById('rushBoard');
   if (rush) observer.observe(rush,{childList:true});
   mobile.addEventListener('change',sync);

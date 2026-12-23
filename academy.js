@@ -18,7 +18,6 @@ const day = (offset = 0) => {
   d.setDate(d.getDate() - offset);
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
 };
-const weekStart=()=>day((new Date().getDay()+6)%7);
 const state = { wins: {}, tries: {}, days: {}, rating: 1000 };
 let flow, reviewing = false, loadingPack, waitingTurn, labTurn = 0, puzzleLoadFailed=false;
 const queueKey = "gm84:" + window.academyLocalProfile + ":lab97";
@@ -318,19 +317,7 @@ function dailyTrial(){
  const seed=day().split("-").reduce((v,n)=>v*100+Number(n),0);
  return pool.length<3?[]:Array.from({length:3},(_,i)=>pool[(seed*19+i*131)%pool.length]);
 }
-function weeklyTrial(){
- const seed=weekStart().split("-").reduce((v,n)=>v*100+Number(n),0);
- return pool.length<5?[]:Array.from({length:5},(_,i)=>pool[(seed*17+i*97)%pool.length]);
-}
 let battle=null;
-function weeklyFive() {
-  const rows=weeklyTrial(), week=weekStart();
-  if (!rows.length || window.inMatch) return;
-  const pending=rows.filter(r=>!state.questClaims?.[week+":guard:"+r[0]]);
-  exam=pending.length ? pending : rows.slice();
-  battle={title:"Weekly five",weekly:true,week,rows};
-  chapter=-1; item=exam[0]; restart("weekly:"+week); page("lab");
-}
 const trackOrder=sections.flatMap(({groups})=>groups.flatMap(([,ids])=>ids));
 const mastered=id=>!!state.wins["unit"+id];
 const nextCourse=()=>trackOrder.find(id=>!mastered(id))??-1;
@@ -817,16 +804,11 @@ function submit(m) {
         state.questClaims[battle.date+":daily:"+item[0]]=true;
         persist();
       }
-      if(battle?.weekly && battle.week===weekStart()){
-        state.questClaims ||= {};
-        state.questClaims[battle.week+":guard:"+item[0]]=true;
-        persist();
-      }
       battle?.onPass?.(key());
       window.dispatchEvent?.(new Event("mastery84"));
       if (flow?.creditExtra(key(), day())) unlock();
       else window.reward(key());
-      if (fast) unlock();
+      
     }
     const line = game.history({ verbose: true }),
       last = line.at(-1);
@@ -897,7 +879,7 @@ el("continue").onclick = () => {
   if (exam.length) {
     if (!assisted) exam.shift();
     if (!exam.length) {
-      const destination=battle?.weekly||battle?.daily?"progress":"paths";
+      const destination=battle?.daily?"progress":"paths";
       const finish=battle?.onDone;
       battle=null;
       if(finish)return finish();

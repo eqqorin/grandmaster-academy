@@ -871,15 +871,6 @@ body [data-frame115=laurel] {outline:3px double var(--ring115)}
 #rewards115 button:hover:not(:disabled) {border-color:var(--ui-accent)}
 #rewards115 button:focus-visible {outline:2px solid var(--ui-accent);outline-offset:1px}
 #rewards115 button:disabled {opacity:.66;cursor:wait}
-#rewards115 .overview115 {
-  display:grid;border:1px solid var(--edge115);border-radius:16px;
-  background:linear-gradient(125deg,#9278c621,transparent 53%,var(--tint115)),var(--ui-panel);
-  margin-bottom:18px
-}
-#rewards115 .training115,#rewards115 .daily115 {
-  display:grid;align-content:center;gap:8px;padding:clamp(13px,3cqw,20px);min-width:0
-}
-#rewards115 .daily115 {border-top:1px solid var(--ui-line)}
 #rewards115 .between115 {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px}
 #rewards115 .identity115 {display:flex;gap:14px;align-items:center;margin-bottom:4px}
 #rewards115 .monogram115,#rewards115 .titleIcon115 {
@@ -891,13 +882,9 @@ body [data-frame115=laurel] {outline:3px double var(--ring115)}
 #rewards115 .name115>strong,#rewards115 h3 {
   display:block;margin:0;font:700 clamp(19px,4cqw,23px)/1.2 var(--title94,Georgia)
 }
-#rewards115 :is(.rank115,.earned115,.kind115,.record115) {
+#rewards115 .kind115 {
   display:inline-flex;align-items:center;gap:5px;color:var(--ui-accent)
 }
-#rewards115 .rank115 {font-size:15px}
-#rewards115 .earned115 {font-size:12px}
-#rewards115 .earned115 svg {width:15px;height:15px}
-#rewards115 button.record115 {color:var(--ui-accent)!important;border-color:var(--edge115);justify-content:center}
 #rewards115 progress {
   appearance:none;-webkit-appearance:none;width:100%;overflow:hidden;height:8px;
   background:var(--ui-line);border:none;border-radius:8px;margin:0
@@ -941,8 +928,6 @@ body [data-frame115=laurel] {outline:3px double var(--ring115)}
 #rewards115 .count115 {font-weight:700;color:var(--ui-text)}
 #rewards115 .award115 progress {grid-column:1/-1;height:5px}
 @container rewards (min-width:570px) {
-  #rewards115 .overview115 {grid-template-columns:1fr 1.2fr}
-  #rewards115 .daily115 {border-top:none;border-left:1px solid var(--ui-line)}
   #rewards115 .rewardsList115 {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container rewards (max-width:319px) {
@@ -951,23 +936,6 @@ body [data-frame115=laurel] {outline:3px double var(--ring115)}
   #rewards115 button.equip115 {padding:6px}
   #rewards115 .filters115 button {font-size:12px}
 }
-/* Free daily chest, challenge streaks, and permanent prestige borders. */
-#rewards115 .chest117:not(:empty) {
-  display:grid;align-items:center;gap:11px;grid-template-columns:auto minmax(0,1fr) auto;
-  margin-bottom:12px;padding:clamp(12px,2.6cqw,17px);border:1px solid var(--edge115);
-  border-radius:16px;background:linear-gradient(115deg,var(--tint115),transparent),var(--ui-panel)
-}
-#rewards115 .chestArt117 {
-  display:grid;place-items:center;border-radius:13px;background:var(--tint115);
-  color:var(--ui-accent);width:45px;height:45px
-}
-#rewards115 .chestArt117 svg {width:26px;height:26px;stroke-width:1.5}
-#rewards115 .chestInfo117 strong {font:700 18px/1.25 var(--title94,Georgia,serif)}
-#rewards115 .chestInfo117 div {margin-top:3px}
-#rewards115 button.chestAction117 {
-  background:var(--ui-action)!important;color:var(--ui-ink)!important;
-  padding-inline:15px;min-height:44px;border-color:transparent
-}
 #rewards115 .notice117:not(:empty) {margin:8px 0 14px;color:var(--ui-text)}
 #rewards115 .notice117.read117 {width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);margin:0}
 #rewards115 .guide117:not(:empty) {
@@ -975,16 +943,6 @@ body [data-frame115=laurel] {outline:3px double var(--ring115)}
   background:var(--tint115);border:1px solid var(--edge115)
 }
 #rewards115 .guide117 strong {font-size:15px}
-#rewards115 .filters115.extended117 {grid-template-columns:repeat(7,minmax(0,1fr))}
-@container rewards (max-width:585px) {
-  #rewards115 .filters115.extended117 {grid-template-columns:repeat(12,minmax(0,1fr))}
-  #rewards115 .extended117 button {grid-column:span 3}
-  #rewards115 .extended117 button:nth-child(n+5) {grid-column:span 4}
-}
-@container rewards (max-width:434px) {
-  #rewards115 .chest117:not(:empty) {grid-template-columns:auto minmax(0,1fr)}
-  #rewards115 button.chestAction117 {grid-column:1/-1}
-}
 [data-frame115=jade] {--ring115:#40a884;--shine115:#bdffe4}
 [data-frame115=nebula] {--ring115:#cc6ee5;--shine115:#94d7fc}
 [data-frame115=scarlet] {--ring115:#da415b;--shine115:#ffd4a1}
@@ -1073,76 +1031,6 @@ body [data-frame115$="117"]:not([data-frame115=""]) {
   .referrals115 .refStep115 {padding-top:4px}
 }
 
-/* weekly115.css */
-.weekly115 {
-  --cup-tint:color-mix(in srgb,var(--ui-accent) 9%,var(--ui-panel));
-  --cup-edge:color-mix(in srgb,var(--ui-accent) 38%,var(--ui-line));
-  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;
-  font:400 14px/1.45 var(--sans94,system-ui);font-variant-numeric:tabular-nums;
-  color:var(--ui-text);text-align:left;overflow-wrap:anywhere
-}
-.weekly115 * {box-sizing:border-box;min-width:0}
-.weekly115 :is(p,small) {margin:0;color:var(--ui-muted);font:inherit}
-.weekly115 small {font-size:13px}
-.weekly115 .cupCard115 {
-  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
-  padding:clamp(11px,3vw,18px);border:1px solid var(--cup-edge);border-radius:16px;
-  background:linear-gradient(115deg,var(--cup-tint),var(--ui-panel) 85%)
-}
-.weekly115 :is(.cupHeading115,.cupWinners115) {display:flex;align-items:center;gap:12px}
-.weekly115 :is(.cupHeading115,.cupWinners115) svg {
-  flex:none;width:38px;height:38px;fill:none;stroke:var(--ui-accent);stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round
-}
-.weekly115 .cupHeading115 strong {display:block;font:700 clamp(21px,4vw,26px)/1.25 var(--title94,Georgia)}
-.weekly115 .cupWinners115 {padding:11px 12px;margin-bottom:8px;background:var(--cup-tint);border-radius:12px}
-.weekly115 .cupWinners115 strong {display:block;font-size:16px;color:var(--ui-accent)}
-.weekly115 .cupStrip115 {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.weekly115 .cupStrip115>div {
-  display:grid;gap:4px;justify-items:center;padding:7px 0;
-  border:1px solid var(--ui-line);border-radius:9px;background:var(--ui-panel)
-}
-.weekly115 .cupStrip115 small {font-size:12px}
-.weekly115 .cupStrip115 strong {font-weight:700;font-size:16px}
-.weekly115 .cupStrip115 [aria-current] {border-color:var(--ui-accent);background:var(--cup-tint)}
-.weekly115 .cupStrip115 [aria-current] :is(small,strong) {color:var(--ui-accent);font-weight:700}
-.weekly115 .cupFeedback115:empty {display:none}
-.weekly115 .cupRules115 strong {color:var(--ui-accent)}
-.weekly115 .cupTools115 {display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
-body dialog .weekly115 button {
-  display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;margin:0;
-  padding:8px;cursor:pointer;white-space:normal;overflow-wrap:normal;border-radius:10px;
-  font:600 14px/1.25 var(--sans94,system-ui);border:1px solid var(--ui-line);
-  color:var(--ui-text)!important;background:var(--soft94,var(--ui-bg))!important;box-shadow:none
-}
-body dialog .weekly115 button[aria-pressed=true] {
-  background:var(--cup-tint)!important;color:var(--ui-accent)!important;border-color:var(--cup-edge)
-}
-body dialog .weekly115 button.cupRefresh115 {background:none!important;border-color:transparent;color:var(--ui-muted)!important}
-body dialog .weekly115 button.cupPlay115 {
-  background:var(--gilt92,var(--ui-action))!important;color:var(--ui-ink)!important;
-  border-color:transparent;font-size:16px;font-weight:700;min-height:47px;width:100%
-}
-body[data-ui=light] dialog .weekly115 button.cupPlay115 {background:var(--ui-action)!important}
-body dialog .weekly115 button:disabled {cursor:wait;opacity:.7}
-body dialog .weekly115 button:hover:not(:disabled) {border-color:var(--ui-accent);filter:brightness(1.05)}
-body dialog .weekly115 button:focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
-.weekly115 .cupEmpty115 {padding:15px 10px;text-align:center;border-radius:12px;background:var(--soft94,var(--ui-bg))}
-.weekly115 table {border-collapse:collapse;width:100%;margin:0;font:inherit}
-.weekly115 :is(td,th) {padding:11px 6px;text-align:right;border:0;border-bottom:1px solid var(--ui-line)}
-.weekly115 th {font-size:13px;color:var(--ui-muted);font-weight:600;padding-top:4px}
-.weekly115 :is(td,th):nth-child(2) {text-align:left;width:100%;overflow-wrap:anywhere}
-.weekly115 :is(td,th):not(:nth-child(2)) {white-space:nowrap}
-.weekly115 td:last-child,.weekly115 td:nth-child(2) {font-weight:700}
-.weekly115 .cupMine115 {background:var(--cup-tint)}
-.weekly115 .cupFirst115 td:first-child,.weekly115 .cupMine115 span {color:var(--ui-accent);font-weight:700}
-.weekly115 .cupLimit115 {display:block;text-align:center;margin-top:10px}
-@media(max-width:430px) {
-  body dialog .weekly115 .cupTools115 button {font-size:13px;padding:6px 3px}
-  .weekly115 .cupStrip115 small {font-size:11px}
-  .weekly115 .cupStrip115 strong {font-size:14px}
-  .weekly115 :is(td,th) {padding-left:4px;padding-right:4px}
-}
 
 /* analytics115.css */
 #account .privacyAnalytics115 {
@@ -1885,7 +1773,7 @@ body #custom119.shell115{width:min(calc(100vw - 20px),760px);max-height:min(95dv
 /* Keep notation outside the playing area, including on occupied corners.
    The equal left and bottom gutters keep the 64 targets square. */
 body[data-coords=on] :is(
-  #studyBoard, #tboard, #rushBoard, #board67, #board66, #duelBoard113,
+  #studyBoard, #rushBoard, #board67, #board66, #duelBoard113,
   .yt-board, .sc-board-panel .board, #shareBoard112,
   #puzzle78, #dailyBoard78, #peek67, .trainingMini117,
   #board.dailyPuzzle121, #pa97board, #raceBoard99, #phBoard99, #queueBoard99, #double97 .dtBoard

@@ -275,7 +275,7 @@ function position() {
   return b;
 }
 function page(p) {
-  if(p==="tactics"||p==="starter97")p="paths";
+  if(p==="tactics"||p==="starter97"||p==="captures")p="paths";
   if(window.academyLocalProfile==="guest" && window.openAccess90 && ["online","account","circle"].includes(p)){
     window.openAccess90(false,p);
     return;

@@ -110,7 +110,7 @@ body[data-ui] #tools62 summary {color:var(--ui-text)!important}
 body[data-ui] #tools62 summary:hover,
 body[data-ui] #tools62 button:hover {background:var(--control78)!important}
 body[data-ui] #tools62 #nav button.active {color:var(--ui-accent)!important}
-body[data-ui] main>section:not(#home) :is(.panel,.training62,.lesson62),
+body[data-ui] main>section:not(#home) :is(.panel,.lesson62),
 body[data-ui]:not(.economy84) #online #lobby .panel,
 body.member94[data-ui] #dashboard62 :is(.block78,.card78,#focus79),
 body[data-ui]:not(.economy84) #paths .topics83 details {
@@ -118,7 +118,7 @@ body[data-ui]:not(.economy84) #paths .topics83 details {
   box-shadow:none!important;
   border-radius:10px!important;
 }
-body[data-ui] main :is(.panel,.training62,.lesson62) {border-color:var(--ui-line)!important}
+body[data-ui] main :is(.panel,.lesson62) {border-color:var(--ui-line)!important}
 body[data-ui] main :is(button.primary,.green78):not(.sq,#casual,#rated),
 body[data-ui] #dashboard62 :is(#start78,#begin67,#homePrimary84),
 body[data-ui] #rush #rushStart {

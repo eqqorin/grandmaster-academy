@@ -6,7 +6,7 @@
   const key=new URL(".device118",scope).href;
   const admin=new Set(["registration","application","test","ticket"]);
   const topics=new Set(["search","challenge","match","turn","dm","friend","support","founder",
-    "youtube","overtaken","report","announcement",...admin]);
+    "youtube","report","announcement",...admin]);
   const uuid=x=>typeof x==="string" && /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(x);
   const app=client=>{
     if(!client?.url)return false;

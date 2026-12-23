@@ -113,7 +113,7 @@ export function challengeLink(address, id) {
 
 // Each pair has exactly two choices. "clean" preserves a correct first pick,
 // "miss" a wrong one, and "fixed" a wrong first pick followed by a solution.
-// Keep the same permanent IDs for the score, practice queue and XP.
+// Keep the same permanent IDs for the score and practice queue.
 export function doubleProgress(storage, profile) {
   const owner=profile||"guest";
   const key="gm84:"+owner+":double99", legacy="gm-double97:"+owner+":";
@@ -171,8 +171,7 @@ export function doubleProgress(storage, profile) {
     state.rows[id]=!correct ? "miss" : before ? "fixed" : "clean";
     state.changed=true;
     if (!persist(state)) memory.set(id,state.rows[id]);
-    // XP has been synced since v97. A device restored from an older backup
-    // may already have a reward even when the original first pick is unknown.
+    // A restored backup can already contain the first correct answer.
     if (correct) {
       try { if (JSON.parse(storage.getItem("gm-study"))?.wins?.["double97-"+id]) return false; }
       catch {}

@@ -36,7 +36,7 @@ const pair97=destination==="double97" && params.size===2 && /^(?:[1-9]|1[0-9]|2[
 const race99=destination==="lab" && params.size===2 && params.has("race");
 if (!location.hash && (params.size === 1 || pair97 || race99) && routes.has(destination)) {
   // Legacy public puzzle links now land in the full training pool.
-  openDestination97(destination==="tactics"?"lab":destination==="starter97"?"paths":destination);
+  openDestination97(destination==="tactics"?"lab":["starter97","captures"].includes(destination)?"paths":destination);
   if(!race99 && window.academyLocalProfile!=="guest")history.replaceState(null, "", location.pathname);
 }
 // Opening drills are available to both guests and members.

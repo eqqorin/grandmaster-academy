@@ -25,7 +25,7 @@ html[data-play203] body main [data-fit203] > div:not([hidden]) {
 html[data-play203] body main [data-fit203] > :first-child {
   max-height:calc(var(--room) - 106px); 
 }
-html[data-play203] body main :is(.layout,.rushWrap88,.play)[data-fit203] :is(#studyBoard,#board,#tboard,#ctboard,#rushBoard,#liveBoard) {
+html[data-play203] body main :is(.layout,.rushWrap88,.play)[data-fit203] :is(#studyBoard,#board,#ctboard,#rushBoard,#liveBoard,.playArea78 .board) {
   width:min(100%,max(140px,var(--room) - var(--reserve)))!important;
   min-height:0!important; height:auto!important; min-width:0!important; max-width:min(100%,max(140px,var(--room) - var(--reserve)))!important; aspect-ratio:1!important;
   margin:0 auto!important; transition:none!important; touch-action:none; grid-template-rows:repeat(8,minmax(0,1fr))!important;
@@ -57,7 +57,7 @@ html[data-play203] body main [data-fit203] > .actions > * {flex-shrink:0}
 
 @media (orientation:landscape) {
   html[data-play203] body main [data-fit203] > :first-child:has(#studyBoard) {--reserve:20px!important}
-  html[data-play203] body main [data-fit203] > :first-child:has(:is(#tboard,#ctboard,#board)) {--reserve:56px!important}
+  html[data-play203] body main [data-fit203] > :first-child:has(:is(#ctboard,#board,.playArea78 .board)) {--reserve:56px!important}
   html[data-play203] body main [data-fit203] > #boardPanel {--reserve:118px!important}
   html[data-play203] body main #rush.running88 [data-fit203] {
     grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
@@ -70,4 +70,9 @@ html[data-play203] body main [data-fit203] > .actions > * {flex-shrink:0}
 }
 html[data-play203] .puzzle201 #side:not([hidden]) {
   position:fixed;top:calc(8px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:51;
+}
+
+html[data-play203] body main [data-fit203="drill"] > .playArea78 {--reserve:178px;min-width:0!important}
+@media(orientation:landscape){
+ html[data-play203] body main [data-fit203="drill"] > .playArea78 {--reserve:66px!important}
 }

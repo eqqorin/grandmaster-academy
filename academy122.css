@@ -1204,7 +1204,7 @@ body nav.royal-bottom .royal-bottom-icon svg {
 }
 
 /* Signed-in and guest practice use the same board frames and controls. */
-body[data-ui]:not(.locked81,.economy84,[data-focus84]) main>section:not(#home,#online,#guessElo) :is(.panel,.training62,.lesson62),
+body[data-ui]:not(.locked81,.economy84,[data-focus84]) main>section:not(#home,#online,#guessElo) :is(.panel,.lesson62),
 body[data-ui]:not(.economy84) #online #lobby .panel,
 body[data-ui]:not(.economy84) #dashboard62 :is(.card78,.play78,.block78,#focus79),
 body[data-ui]:not(.economy84) :is(#rush .rushWrap88,#paths .topics83 details,#paths #syllabus>article) {
@@ -1636,7 +1636,7 @@ body main #gameReview #trainSummary #practice94 .follow94 button {
 }
 
 /* Shared hierarchy for signed-in destinations. Keep ornament outside play. */
-body.member94[data-ui] main>section:not(#home,#online,#guessElo,#rush) :is(.panel,.lesson62,.training62),
+body.member94[data-ui] main>section:not(#home,#online,#guessElo,#rush) :is(.panel,.lesson62),
 body.member94[data-ui] main #online #lobby .panel {
   background-color:var(--ui-panel)!important;border-color:var(--ui-line)!important;border-radius:16px
 }
@@ -1664,12 +1664,12 @@ body.member94:not(.economy84) main :is(#accountTitle81,#openingDrills h2) {
   content:"";background:url(assets/emblems94.webp) var(--art94,0 0)/200% 200% no-repeat;
   width:clamp(42px,4.5vw,62px);aspect-ratio:1;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--glow94)
 }
-body.member94 main :is(#paths,#tactics) .switch78 {
+body.member94 main #paths .switch78 {
   justify-content:center;gap:4px;padding:4px;width:fit-content;max-width:100%;margin:0 auto 18px;
   background-color:var(--ui-panel);border:1px solid var(--ui-line);border-radius:14px
 }
-body.member94 main :is(#paths,#tactics) .switch78 :is(button,a) {border-radius:9px;font-size:14px}
-body.member94 main :is(#paths,#tactics) .switch78 :is(button,a):hover {background:var(--soft94)!important;color:var(--ui-accent)!important}
+body.member94 main #paths .switch78 :is(button,a) {border-radius:9px;font-size:14px}
+body.member94 main #paths .switch78 :is(button,a):hover {background:var(--soft94)!important;color:var(--ui-accent)!important}
 body.member94 main :is(#paths,#study,#coach,#progress,#journal84,#library,#settings,#circle,#activity66) .fold78 {
   background:var(--ui-panel)!important;border-color:var(--ui-line)!important;border-radius:14px
 }
@@ -1703,33 +1703,17 @@ body.member94[data-ui] #online #lobby #quick79 button[aria-pressed=true] {
 }
 body.member94[data-ui] #online #lobby .player79 {padding:12px 0;gap:12px}
 .member94 #record79 {color:var(--ui-muted)}
-.member94 #tactics #tturn,.member94 #arena #aturn {margin:0 0 10px;font-weight:700}
-.member94 #tactics #tstats {font-weight:650;color:var(--ui-accent);margin:14px 0 6px}
-.member94 #tactics #tfeedback:empty {min-height:0;margin:0}
-body.member94 #tactics .layout>.panel:first-child .controls {display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
-body.member94 main #tactics .layout .controls #tnext {background:var(--ui-action)!important;color:var(--ui-ink)!important}
+.member94 #arena #aturn {margin:0 0 10px;font-weight:700}
 body.member94 #arena #arenaTools h2 {margin-top:16px}
 @media(min-width:850px) {
   body.member94 main #settings #prefs84 .pair84 {max-width:none;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .member94 #tactics .layout,.member94 #arena .layout {gap:20px}
-  body.member94[data-ui]:not(.economy84) main #tactics .layout>.panel:last-child {
-    padding:30px;position:relative;isolation:isolate;overflow:hidden;min-height:245px;
-    background:linear-gradient(115deg,var(--ui-panel),transparent 110%),var(--ui-panel)!important
-  }
-  .member94:not(.economy84) #tactics .layout>.panel:last-child::after {
-    content:"";position:absolute;inset:0 0 0 auto;width:min(42%,190px);pointer-events:none;
-    background:url(assets/emblems94.webp) right top/200% auto no-repeat;z-index:-1;
-    mask-image:linear-gradient(90deg,transparent,#000),linear-gradient(#000 42%,transparent 70%);mask-composite:intersect;opacity:.55
-  }
-  .member94:not(.economy84) #tactics #ttask {max-width:70%}
+  .member94 #arena .layout {gap:20px}
   .member94 #coach #plan84 {padding:clamp(26px,3vw,45px)}
   body.member94 main #coach #plan84 #goalTitle84 {font-size:clamp(25px,2.8vw,36px)}
   body.member94 main #reviewSetup {padding:26px}
   body.member94 main #reviewSetup #reviewStart {margin-left:auto}
 }
 @media(max-width:680px) {
-  body.member94 main #tactics .switch78 {display:grid;grid-template-columns:repeat(2,1fr);width:100%}
-  body.member94 main #tactics .switch78 :is(button,a) {min-height:40px;display:flex;align-items:center;justify-content:center}
   .member94 #studyChooser #studyShelf {padding:0 9px}
   .member94 #studyShelf .badge71 {font-size:21px}
   .member94 #gameReview .head70 {gap:5px;margin-bottom:10px}
@@ -1742,7 +1726,6 @@ body.member94 #arena #arenaTools h2 {margin-top:16px}
 .member94 #settings #prefs84 .pair84:not(#keys84) select {width:100%;max-width:none}
 body.member94 main #paths .switch78 {width:min(100%,315px)}
 @media(min-width:681px) {
-  body.member94 main #tactics .switch78 {width:min(100%,525px)}
 }
 body.member94 main #settings .settings-grid :is(input,select) {min-width:0;max-width:100%}
 @media(max-width:370px) {
@@ -1837,8 +1820,6 @@ body:has(#sheet96[open]) {overflow:hidden}
 /* academy97.css */
 /* Keep puzzle choices together without changing the lesson board layout. */
 body main #lab .modes97,
-body.member94 main #tactics .modes97,
-body main #tactics .modes97,
 body.member94 main #paths .switch78,
 body main #paths .switch78 {
   display:grid;
@@ -1852,7 +1833,7 @@ body main #paths .switch78,body.member94 main #paths .switch78 {
   width:min(100%,640px);
   grid-template-columns:repeat(4,minmax(0,1fr));
 }
-body main #lab .modes97 :is(button,a),body main #tactics .modes97 :is(button,a) {
+body main #lab .modes97 :is(button,a) {
   font-size:14px;
   white-space:normal;
   min-width:0;
@@ -1872,7 +1853,7 @@ body #flow97 #rating97 {color:var(--ui-text)!important;font-size:15px;font-weigh
 #recovery97 {grid-column:1 / -1;margin-top:8px}
 #starterNote97 {display:block}
 #replay97 {margin-top:12px}
-body #lab #flow97[hidden],body main #lab #puzzleModes97[hidden],body main #lab #recovery97[hidden],body main #tactics #replay97[hidden] {display:none!important}
+body #lab #flow97[hidden],body main #lab #puzzleModes97[hidden],body main #lab #recovery97[hidden] {display:none!important}
 body main #practiceRows97 {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
 body main #practiceRows97 button {white-space:normal;text-align:left;overflow-wrap:anywhere;min-width:0;padding:10px 12px}
 body #matches84 .journalRow88 .second97 {grid-column:1/-1;justify-self:start;display:block;padding:8px 12px;font-size:14px}
@@ -1882,18 +1863,18 @@ body main #today67 .sub67 {display:flex;gap:8px;align-items:center;flex-wrap:wra
 body main #today67 .sub67 label {flex:1 1 140px;min-width:0}
 body main #today67 .sub67 select {max-width:100%}
 @media (max-width:640px) {
-  body main #lab .modes97,body.member94 main #tactics .modes97,body main #tactics .modes97 {
+  body main #lab .modes97 {
     grid-template-columns:repeat(6,minmax(0,1fr));
     gap:3px;
     margin-bottom:10px;
   }
-  body main #lab .modes97 :is(button,a),body main #tactics .modes97 :is(button,a) {
+  body main #lab .modes97 :is(button,a) {
     grid-column:span 2;
     font-size:13px;
     min-height:44px;
     padding:4px 2px;
   }
-  body main #lab .modes97 :nth-child(n+4),body main #tactics .modes97 :nth-child(n+4) {grid-column:span 3}
+  body main #lab .modes97 :nth-child(n+4) {grid-column:span 3}
   body main #paths .switch78,body.member94 main #paths .switch78 {grid-template-columns:repeat(2,minmax(0,1fr))}
   body #journal84 #mode84 {flex-basis:100%}
   body main #flow97 {gap:4px 7px}

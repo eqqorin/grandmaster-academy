@@ -93,84 +93,6 @@ function vision(root) {
   reset();
   cleanup=()=>clearInterval(timer);
 }
-const coord=s=>[s.charCodeAt(0)-97,Number(s[1])-1];
-function canCapture(pos,a,b) {
-  if (!pos[a] || !pos[b] || a===b) return false;
-  const [x,y]=coord(a),[u,v]=coord(b), dx=u-x,dy=v-y;
-  if(pos[a]==="n")return Math.abs(dx*dy)===2;
-  if(pos[a]==="r"?dx*dy!==0:Math.abs(dx)!==Math.abs(dy))return false;
-  for (let i=1;i<Math.max(Math.abs(dx),Math.abs(dy));i++)
-    if (pos["abcdefgh"[x+i*Math.sign(dx)]+(y+i*Math.sign(dy)+1)])return false;
-  return true;
-}
-function take(pos,a,b) {
-  const copy={...pos,[b]:pos[a]};
-  delete copy[a];
-  return copy;
-}
-// Reverse a legal capture at each step, leaving a guaranteed way back.
-export function makeDrill(size) {
-  const pos={[random(all)]:random(["r","b","n"])};
-  while (Object.keys(pos).length<size) {
-    const options=[];
-    for(const dst of Object.keys(pos))
-      for(const src of all)
-        if(!pos[src] && canCapture({...pos,[src]:pos[dst]},src,dst))options.push([src,dst]);
-    if(!options.length)break;
-    const [a,b]=random(options);
-    pos[a]=pos[b];pos[b]=random(["r","b","n"]);
-  }
-  return pos;
-}
-export function solution(pos) {
-  const keys=Object.keys(pos);
-  if (keys.length===1) return [];
-  for(const a of keys)for(const b of keys)if(canCapture(pos,a,b)) {
-    const rest=solution(take(pos,a,b));
-    if(rest)return [[a,b],...rest];
-  }
-  return null;
-}
-function captures(root) {
-  const ui=layout(root,"Capture Drill");
-  add(ui.right,"p","Move one piece onto another using its normal moves. Keep capturing until one piece remains.");
-  const bar=controls(ui.right);
-  const pick=add(bar,"select","");
-  pick.setAttribute("aria-label","Number of pieces");
-  for(const n of [3,4,5,6,7])pick.add(new Option(n+" pieces",n));
-  let history=[],pos,from="",won=false;
-  const message=add(ui.right,"p");
-  message.setAttribute("role","status");
-  const reset=()=>{history=[];pos=makeDrill(Number(pick.value));won=false;draw();};
-  const undo=button(bar,"Undo",()=>{if(history.length){pos=history.pop();draw();}});
-  button(bar,"New puzzle",reset,true);
-  pick.onchange=reset;
-  function draw(){
-    from="";
-    const count=Object.keys(pos).length;
-    ui.turn.textContent=count===1?"Solved!":count+" pieces left";
-    undo.disabled=!history.length;
-    message.textContent="";
-    if(count===1&&!won){record("captures");won=true;}
-    const tiles=squares(ui,false,s=>{
-      if(from && canCapture(pos,from,s)) {
-        history.push(pos);pos=take(pos,from,s);draw();return;
-      }
-      from=pos[s]&&s!==from?s:"";
-      for(const [sq,b] of tiles) {
-        b.classList.toggle("selected",sq===from);
-        b.classList.toggle("legal",canCapture(pos,from,sq));
-      }
-    });
-    for (const [sq,piece] of Object.entries(pos)) {
-      const b=tiles.get(sq);
-      b.setAttribute("aria-label",sq+" "+({n:"Knight",r:"Rook",b:"Bishop"})[piece]);
-      b.prepend(window.academyPiece("kqrbnp".indexOf(piece)));
-    }
-  }
-  reset();
-}
-
 const hill = ["d4","d5","e4","e5"];
 function variants(root){
   const ui=layout(root,"Chess variants");
@@ -233,5 +155,5 @@ function variants(root){
 export function show(id) {
   const root=document.getElementById(id);
   root.replaceChildren();
-  ({vision,captures,variants})[id](root);
+  ({vision,variants})[id](root);
 }

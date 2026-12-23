@@ -340,10 +340,6 @@ function open99(survival,current) {
   else history();
 }
 
-export function starterHistory99(current) {
-  const panel = document.getElementById("starterNote97")?.parentElement;
-  if (panel?.append) button(panel,"Puzzle history",() => open99(false,current),"starterHistory99");
-}
 export function mountPuzzles99(current) {
   window.puzzleStats99 = () => {
     const {best,total} = new PuzzleArchive99(profile()).snapshot();

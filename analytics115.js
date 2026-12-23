@@ -14,12 +14,12 @@ const features = new Map([
 ]);
 const screens = new Map([
   ["online","online"],["circle","friends"],["watch","watch"],["gameReview","review"],["second97","review"],
-  ...["lab","tactics","dailyThree","rush","double97"].map(id=>[id,"puzzlelist"]),
+  ...["lab","dailyThree","rush","double97"].map(id=>[id,"puzzlelist"]),
   ...["library","train","road","study","coach","paths","endings","catalog","catalogtrain","course"].map(id=>[id,"training"]),
   ["arena","playmenu"]
 ]);
 const boards = new Map([
-  ["readerBoard","lessons"],["aboard","practice"],["board67","daily"],["rushBoard","rush"],["tboard","puzzles"],
+  ["readerBoard","lessons"],["aboard","practice"],["board67","daily"],["rushBoard","rush"],
   ["ctboard","openings"],["board","openings"],["duelBoard113","puzzles"],
   ["queueBoard99","puzzles"],["phBoard99","puzzles"],["raceBoard99","puzzles"]
 ]);
