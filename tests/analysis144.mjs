@@ -5,6 +5,7 @@ import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {Chess} from '../assets/chess.mjs';
 import {analysisInfo,verifyGroup,scoreLabel,searchLines} from '../multi-engine144.js';
+import {mountAnalysis,variationSteps} from '../analysis144.js';
 import {nextBoardIndex,boardTiles} from '../board-access144.js';
 
 const start=new Chess().fen();
@@ -83,4 +84,58 @@ if(process.argv.includes('--real'))test('bundled Stockfish Lite and Full return 
     const result=await searchLines(start,{full,depth:6,count:3,workerFactory:factory,timeout:90000});
     assert.equal(result.lines.length,3);assert(result.depth>=6);assert(result.complete);assert(ended);
   }
+});
+
+test('move jump uses real FEN turn and move number, with accessible capture and promotion descriptions',()=>{
+  const g=new Chess();g.move('e4');
+  const steps=variationSteps(g.fen(),['d7d5','e4d5','d8d5']);
+  assert.deepEqual(steps.map(s=>s.label),['1... d5','2. exd5','2... Qxd5']);
+  assert.match(steps[0].description,/Black pawn d7 to d5/);
+  assert.match(steps[1].description,/captures pawn/);
+  assert.equal(steps[0].before,g.fen());
+  assert.equal(steps[1].before,steps[0].fen);
+  const promotion=variationSteps('4k3/P7/8/8/8/8/8/4K3 w - - 0 17',['a7a8q']);
+  assert.deepEqual(promotion.map(s=>s.label),['17. a8=Q+']);
+  assert.match(promotion[0].description,/promotes to queen, check/);
+  const castle=variationSteps('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 22',['e1g1','e8c8']);
+  assert.match(castle[0].description,/castles kingside/);
+  assert.match(castle[1].description,/castles queenside/);
+  assert.throws(()=>variationSteps(g.fen(),['e2e4']));
+});
+
+test('analysis jump keeps chosen move and opens coaching at its actual preceding FEN',async()=>{
+  class El{
+    constructor(tag){this.tag=tag;this.children=[];this.attributes={};this.classList={add(){}};this.value=''}
+    append(...kids){this.children.push(...kids)}
+    add(child){this.append(child)}
+    replaceChildren(){this.children=[]}
+    setAttribute(k,v){this.attributes[k]=v}
+    get all(){return [this,...this.children.flatMap(k=>k.all||[])]}
+    button(name){return this.all.find(e=>e.tag==='button'&&e.textContent===name)}
+    field(name){return this.all.find(e=>e.attributes?.['aria-label']===name)}
+  }
+  globalThis.window=globalThis;
+  globalThis.document={createElement:tag=>new El(tag)};
+  globalThis.Option=class extends El{constructor(label,value){super('option');this.textContent=label;this.value=value}};
+  const input=verifyGroup(start,[analysisInfo(a,2),analysisInfo(b,2)],2);
+  let coached;
+  const host=new El('div');
+  const close=mountAnalysis(host,{fen:start,allowed:async()=>true,onCoach:ctx=>coached=ctx,
+    search:async()=>({...input,engine:'Lite',requestedDepth:8,complete:true})});
+  const jump=host.field('Go to move');assert.equal(jump.disabled,true);
+  await host.button('Start analysis').onclick();
+  assert.equal(jump.disabled,false);assert.equal(jump.children.length,3);
+  jump.value='2';jump.onchange();
+  assert.ok(host.all.some(el=>el.textContent?.includes('Variation 1 · 2 / 2')));
+  await host.button('Ask coach about this move').onclick();
+  const g=new Chess();g.move('e4');
+  assert.equal(coached.fen,g.fen());assert.equal(coached.played,'e5');
+  assert.match(coached.title,/1\.\.\. e5/);
+  const line2=host.all.find(e=>e.tag==='button'&&e.textContent.startsWith('2. d4'));
+  line2.onclick();assert.equal(line2.attributes['aria-pressed'],'true');
+  assert.equal(jump.value,'0');assert.ok(jump.children[1].textContent.includes('1. d4'));
+  await host.button('Ask coach about this move').onclick();
+  assert.equal(coached.fen,start);assert.equal(coached.played,'d4');
+  close();
+  delete globalThis.document;delete globalThis.Option;delete globalThis.window;
 });

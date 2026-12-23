@@ -11,6 +11,23 @@ function select(p,label,options,value){
   s.value=String(value);return s;
 }
 const names={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
+// Reconstruct move numbers and verbal descriptions from legal moves, not
+// from an assumed starting turn or an engine's unverified prose.
+export function variationSteps(fen,pv){
+  const g=legalPosition(fen),out=[];
+  for(const uci of pv){
+    const before=g.fen(),number=Number(before.split(' ')[5]),m=g.move(uci);
+    const label=number+(m.color==='w'?'. ':'... ')+m.san;
+    const piece=(m.color==='w'?'White ':'Black ')+names[m.piece];
+    const castle=m.san.startsWith('O-O');
+    let description=castle?piece+' castles '+(m.san.startsWith('O-O-O')?'queenside':'kingside'):
+      piece+' '+m.from+' to '+m.to+(m.captured?', captures '+names[m.captured]:'')+(m.promotion?', promotes to '+names[m.promotion]:'');
+    if(g.isCheckmate())description+=', checkmate';
+    else if(g.inCheck())description+=', check';
+    out.push({label,description,before,fen:g.fen(),san:m.san});
+  }
+  return out;
+}
 export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,search=searchLines}){
   const original=legalPosition(fen),canonical=original.fen(),side=original.turn();
   const section=add(host,'section','','enginePanel144');
@@ -30,10 +47,22 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
   const prev=button(nav,'← Previous',()=>step(-1)),next=button(nav,'Next →',()=>step(1));
   const flip=button(nav,'Flip board',()=>{flipped=!flipped;draw()});
   const boardStatus=add(left,'small');boardStatus.setAttribute('role','status');
-  let result=null,chosen=0,ply=0,flipped=side==='b',closed=false,controller=null,run=0;
+  const jump=select(add(left,'div','','row140'),'Go to move',[[0,'Starting position']],0);
+  jump.disabled=true;
+  jump.onchange=()=>{ply=Number(jump.value);draw()};
+  const position=add(left,'details','','position151');add(position,'summary','Read board position');
+  const white=add(position,'p'),black=add(position,'p');
+  let result=null,chosen=0,ply=0,flipped=side==='b',closed=false,controller=null,run=0,steps=[],lineButtons=[],tools;
+  function choices(){
+    steps=result?.lines[chosen]?variationSteps(canonical,result.lines[chosen].pv):[];
+    jump.replaceChildren();
+    jump.add(new Option('Starting position','0'));
+    steps.forEach((s,i)=>jump.add(new Option(s.label+' · '+s.description,String(i+1))));
+    jump.disabled=!steps.length;
+    jump.value=String(ply);
+  }
   function draw(){
-    const g=new Chess(canonical),line=result?.lines[chosen];
-    for(const m of line?.pv.slice(0,ply)||[])g.move(m);
+    const g=new Chess(steps[ply-1]?.fen||canonical),line=result?.lines[chosen];
     board.replaceChildren();
     for(let i=0;i<64;i++){
       const j=flipped?63-i:i,s='abcdefgh'[j%8]+(8-(j>>3)),piece=g.get(s);
@@ -49,31 +78,43 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
       const m=line?.pv[ply-1];if(m&&(s===m.slice(0,2)||s===m.slice(2,4)))cell.classList.add('last144');
     }
     const pieces=g.board().flat().filter(Boolean);
-    board.setAttribute('aria-label',(g.turn()==='w'?'White':'Black')+' to move. '+['w','b'].map(color=>(color==='w'?'White: ':'Black: ')+pieces.filter(p=>p.color===color).map(p=>names[p.type]+' '+p.square).join(', ')).join('. '));
-    prev.disabled=!ply;next.disabled=!line||ply>=line.pv.length;
-    boardStatus.textContent=line?'Variation '+(chosen+1)+' · '+ply+' / '+line.pv.length+' half-moves':'Starting position';
+    const describe=color=>(color==='w'?'White: ':'Black: ')+pieces.filter(p=>p.color===color).map(p=>names[p.type]+' '+p.square).join(', ');
+    const turn=g.isCheckmate()?'Checkmate':g.isStalemate()?'Stalemate':(g.turn()==='w'?'White':'Black')+' to move'+(g.inCheck()?' · Check':'');
+    white.textContent=describe('w');black.textContent=describe('b');
+    board.setAttribute('aria-label',turn+'. '+white.textContent+'. '+black.textContent);
+    prev.disabled=!ply;next.disabled=!line||ply>=line.pv.length;jump.value=String(ply);
+    boardStatus.textContent=(line?'Variation '+(chosen+1)+' · '+ply+' / '+line.pv.length+' half-moves':'Starting position')+
+      (ply?' · '+steps[ply-1].label+' · '+steps[ply-1].description:'')+' · '+turn;
   }
   function step(delta){ply=Math.max(0,Math.min(result?.lines[chosen]?.pv.length||0,ply+delta));draw()}
   function render(){
-    right.replaceChildren();draw();
+    right.replaceChildren();lineButtons=[];choices();draw();
     if(!result?.lines.length)return;
     add(right,'strong','Verified variations · depth '+result.depth);
     for(const [i,line] of result.lines.entries()){
       const card=add(right,'article','','engineVariation144');
       const open=button(card,(i+1)+'. '+line.san[0]+' · '+scoreLabel(line,side),()=>{
-        chosen=i;ply=0;render();
+        chosen=i;ply=0;choices();draw();
+        for(const [j,b] of lineButtons.entries())b.setAttribute('aria-pressed',String(j===chosen));
+        renderTools();
       });
-      open.setAttribute('aria-pressed',String(i===chosen));
-      add(card,'p',line.san.join(' '));
+      lineButtons.push(open);open.setAttribute('aria-pressed',String(i===chosen));
+      add(card,'p',variationSteps(canonical,line.pv).map(s=>s.label).join(' '));
     }
-    const snapshot=result,line=snapshot.lines[chosen],tools=add(right,'div','','row140');
+    tools=add(right,'div','','row140');renderTools();
+  }
+  function renderTools(){
+    tools.replaceChildren();
+    const snapshot=result,line=snapshot.lines[chosen];
     if(onSave)button(tools,'Save variation',async()=>{
       if(closed||!await allowed()||closed||result!==snapshot)return;
       onSave({title:'Engine line · '+line.san[0],fen:canonical,line:line.pv,
         note:'Stockfish 19 '+snapshot.engine+' · depth '+snapshot.depth+' · '+scoreLabel(line,side)+' from the '+(side==='w'?'White':'Black')+' perspective.'});
     },'primary');
     if(onCoach)button(tools,'Ask coach about this move',async()=>{
-      if(closed||!await allowed()||closed||result!==snapshot)return;onCoach({fen:canonical,played:line.san[0],title});
+      const selected=steps[Math.max(0,ply-1)];
+      if(closed||!selected||!await allowed()||closed||result!==snapshot)return;
+      onCoach({fen:selected.before,played:selected.san,title:title+' · '+selected.label});
     });
   }
   function busy(value){model.disabled=count.disabled=depth.disabled=go.disabled=value;stop.disabled=!value}
