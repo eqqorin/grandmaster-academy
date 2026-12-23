@@ -66,7 +66,7 @@ function board(id, fen, black = false) {
     const sq = "abcdefgh"[i % 8] + (8 - (i >> 3));
     const tile = document.createElement("span"), piece = g.get(sq);
     tile.dataset.square = sq;
-    if (id === "puzzle78" || id === "dailyBoard78") {
+    if (id === "puzzle78" || id === "dailyBoard78" || id === "homePreview184") {
       if (n % 8 === 0) tile.dataset.rank = sq[1];
       if (n >= 56) tile.dataset.file = sq[0];
     }
@@ -343,6 +343,7 @@ async function reloadHome(force=false) {
     }
   } finally {if(rev===generation)el("recent78").removeAttribute("aria-busy");}
 }
+board("homePreview184",new Chess().fen());
 board("recBoard78",new Chess().fen());
 identity();
 setClock(clock);

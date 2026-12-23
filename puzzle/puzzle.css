@@ -84,3 +84,12 @@ body.member94 {background:radial-gradient(ellipse 80% 520px at 50% 0,#42265564,t
 .member94 #side {background:#ffda9312;color:var(--gold);padding:9px 12px;border-radius:20px}
 .member94 .actions {border-radius:16px}
 .member94 .actions button {border-radius:11px}
+
+/* Studio palette; board square and feedback states are left intact. */
+:root {--text:#f2f0e9;--gold:#83c6b8;--muted:#b4c1c3;--stroke:#3c494e;--panel:#20282c}
+body {background:#171c20}
+body.member94 {background:#171c20;--panel:#20282c;--gold:#83c6b8;--muted:#b4c1c3;--stroke:#3c494e}
+.actions :is(button,.button):not(.gold) {background:#293338;border-color:var(--stroke);border-radius:7px}
+.actions .gold {background:#76b8a9;color:#102723;box-shadow:none;border-radius:7px}
+:focus-visible {outline-color:var(--gold)}
+#board {border-radius:5px}

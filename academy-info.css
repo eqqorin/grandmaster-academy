@@ -132,3 +132,9 @@ dl div + div { border-top: 1px solid var(--line); }
   h2 { font-size: 17pt; break-after: avoid; }
   dl div, li { break-inside: avoid; }
 }
+
+/* Academy Studio */
+:root {--gold:#83c6b8;--ink:#f2f0e9;--muted:#b4c1c3;--line:#3c494e;--surface:#20282c;--display:Academy,system-ui,sans-serif;--heading:Academy,system-ui,sans-serif}
+body {background:#171c20;color:var(--ink)}
+:focus-visible {outline-color:var(--gold)}
+button,select {border-color:var(--line)}

@@ -77,6 +77,23 @@ async function check(browser,w,homeOnly=false){
       for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
         await page.setViewportSize({width,height});
         await fit('Home '+width);
+        const preview=page.locator('#homePreview184');
+        await preview.waitFor({state:'visible'});
+        assert.equal(await preview.locator('[data-square]').count(),64);
+        assert.equal(await preview.locator('[data-rank]').count(),8);
+        assert.equal(await preview.locator('[data-file]').count(),8);
+        const box=await preview.boundingBox();
+        assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
+        if(width<=720){
+          assert.equal(await page.locator('.royal-bottom button').count(),5);
+          assert.ok(await page.locator('.royal-bottom [data-destination=study]').isVisible());
+          const studyTap=await page.locator('.royal-bottom [data-destination=study]').boundingBox();
+          assert.ok(studyTap.width>=44&&studyTap.height>=44);
+        }
+        if(width===390){
+          fs.mkdirSync('test-artifacts',{recursive:true});
+          await page.screenshot({path:'test-artifacts/home-mobile-'+process.env.ENGINE+'.png',fullPage:true,animations:'disabled'});
+        }
         assert.equal(await page.locator('#showLobby96').count(),1);
         assert.equal(await lobby169.evaluate(el=>getComputedStyle(el).position),'static');
         assert.ok((await lobby169.boundingBox()).height>=44);
@@ -106,7 +123,24 @@ async function check(browser,w,homeOnly=false){
       assert.ok(await lobby169.evaluate(e=>document.activeElement===e));
       await page.setViewportSize({width:1280,height:850});
       await page.waitForFunction(()=>!document.querySelector('#ways115 #showLobby96'));
+      await page.setViewportSize({width:1440,height:900});
+      await fit('Studio desktop home');
+      const sidebar=page.locator('.academy-install-bar');
+      assert.equal(await sidebar.evaluate(e=>getComputedStyle(e).position),'fixed');
+      const bounds=await sidebar.boundingBox(),stage=await page.locator('.playStage184').boundingBox();
+      assert.ok(bounds.width>=180&&bounds.width<=230&&stage.x>=bounds.x+bounds.width-2,'Desktop sidebar overlaps content');
+      assert.ok(await page.locator('.rail77 [data-route=analysisBoard]').isVisible());
+      assert.equal(await page.locator('.rail77 [data-route=home]').getAttribute('aria-current'),'page');
+      fs.mkdirSync('test-artifacts',{recursive:true});
+      await page.screenshot({path:'test-artifacts/home-desktop-'+process.env.ENGINE+'.png',fullPage:true,animations:'disabled'});
+      await page.locator('.rail77 [data-route=study]').click();
+      await btn(hub,'+ New study').waitFor({state:'visible'});
+      await page.locator('.rail77 [data-route=home]').click();
       await page.setViewportSize({width:w,height:875});await lobby169.waitFor();
+      await page.locator('.royal-bottom [data-destination=study]').click();
+      await btn(hub,'+ New study').waitFor({state:'visible'});
+      await page.locator('.royal-bottom [data-destination=home]').click();
+      await lobby169.waitFor();
       await page.locator('.clocks78 button[data-seconds="600"]').click();
       await page.evaluate(()=>page('study'));
       await btn(hub,'+ New study').waitFor({state:'visible'});
