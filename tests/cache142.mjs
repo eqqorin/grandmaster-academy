@@ -11,10 +11,10 @@ function make(){
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.equal(name,prefix+'142');
+        assert.equal(name,prefix+'143');
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
           put:async(r,res)=>saved.set(r.url,res),
@@ -33,28 +33,31 @@ function make(){
   }
   return {files:temp.files142,send,removed,installed,fetches};
 }
-test('v142 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v143 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141']);
-  assert.ok(installed.includes('workspace140.css?v=142'));
-  assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')));
+  assert.deepEqual(removed,[prefix+'141',prefix+'142']);
+  assert.ok(installed.includes('workspace140.css?v=143'));
+  assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html');
-  for(const name of ['workspace140.js?v=142','workspace140.css?v=142']){
+  for(const name of ['workspace140.js?v=143','workspace140.css?v=143']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
-  for(const path of ['workspace140.js','workspace140.css','coach140.js','weekly142.js','archive142.js','curriculum142.js']){
+  for(const path of ['workspace140.js','workspace140.css','coach140.js','weekly142.js','archive142.js','curriculum142.js','positions143.js']){
     for(const [,url] of read(path).matchAll(/['"]\.\/([^'"]+\.(?:m?js|css)(?:\?v=\d+)?)['"]/g)){
       assert.ok(files.includes(url),path+' missing '+url);
     }
   }
   assert.equal(files.filter(v=>v.startsWith('assets/masters142/games-')).length,102);
+  assert.ok(files.includes('assets/positions143/manifest.json'));
+  assert.ok(!files.some(v=>v.endsWith('.bin')));
 });
 test('public game data caches on first use, credentials, peer information and non-public data bypass cache',async()=>{
   const {send,fetches}=make();
   const get=(url,headers={})=>send('fetch',new Request(scope+url,{headers}));
   assert.equal(await get('rest/v1/rpc/academy_peers142'),null);
   assert.equal(await get('assets/masters142/games-102.json'),null);
+  assert.equal(await get('assets/positions143/0.bin'),null);
   assert.equal(await get('assets/masters142/index.json',{authorization:'fixture'}),null);
   assert.equal(await get('assets/masters142/index.json',{apikey:'fixture'}),null);
   assert.equal(fetches.length,0);

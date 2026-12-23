@@ -26,6 +26,21 @@ jobs:
           node tests/analytics142.mjs
           node studio140.test.mjs
           node tests/progress141.mjs
+          node --test tests/cache142.mjs
+  platform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --test tests/play139.mjs tests/puzzles97.mjs tests/queue99.mjs tests/sync98.mjs tests/fair-engine126-99.mjs
+          npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
+          node tests/clocks.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 18

@@ -23,6 +23,12 @@ async function check(browser,w){
       return route.fulfill({status:404});
     }
     let json=[];
+    if(url.host==='tablebase.lichess.ovh'){
+      const {Chess}=await import('../assets/chess.mjs');
+      assert.equal(p,'/standard');assert.deepEqual([...url.searchParams.keys()],['fen']);
+      const game=new Chess(url.searchParams.get('fen'));
+      json={category:'win',moves:game.moves({verbose:true}).map(m=>({uci:m.lan,category:'loss',dtz:-2}))};
+    }
     if(p==='/auth/v1/user')json=user;
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
@@ -130,7 +136,6 @@ async function check(browser,w){
     await click(edit,'Show answer');
     await edit.locator('.st-board svg').first().waitFor();
     await click(edit,'End practice');await click(edit,'‹ Study');
-    await click(hub,'Search modern games');
     await hub.getByLabel('Search in',{exact:true}).selectOption('player',{timeout:40000});
     await hub.getByLabel('Search modern master games').fill('Carlsen',{timeout:40000});
     const top=hub.locator('.matches142 article').first();
@@ -138,6 +143,13 @@ async function check(browser,w){
     await hub.getByLabel('Game outcome').selectOption('0');
     await top.locator('strong').filter({hasText:/Carlsen/i}).waitFor();
     await fit('Modern');
+    await hub.getByLabel('Position FEN').fill('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1');
+    await click(hub,'Find position');
+    await hub.getByText(/distinct games in the archive contain this position/).waitFor({timeout:45000});
+    await top.getByRole('button',{name:/^Replay ·/}).click();
+    await edit.getByRole('button',{name:'e4 white pawn',exact:true}).waitFor();
+    await click(edit,'‹ Study');
+    await hub.getByLabel('Search modern master games').waitFor();
     await top.getByRole('button',{name:/^Predict ·/}).click();
     await click(edit,'Show answer');await click(edit,'End practice');await click(edit,'‹ Study');
     await click(hub,'Academy');
@@ -252,6 +264,17 @@ async function check(browser,w){
     await answer.getByText(/Bb5 · Your bishop/).first().waitFor({timeout:65000});await fit('Dialogue');
     await page.evaluate(()=>window.dispatchEvent(new Event('liveStart')));
     assert.equal(await modal.count(),0);
+    await page.evaluate(()=>page('study'));
+    await click(hub,'+ New study');
+    await page.getByPlaceholder('Study name',{exact:true}).fill('Endgame lookup test');
+    await page.locator('#new140 textarea').fill('7k/8/8/8/8/4K3/5PP1/1R6 w - - 0 1');
+    await click(hub,'Create study');
+    await btn(edit,'Position explorer').waitFor();
+    await click(edit,'Position explorer');
+    await click(modal,'Check tablebase');
+    await modal.getByText('Outcome for side to move: Win.',{exact:true}).waitFor();
+    await fit('Endgame tablebase');
+    await click(modal,'Close');
     assert.deepEqual(errors,[]);
     console.log('PASS width',w);
   }catch(e){
