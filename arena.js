@@ -1,4 +1,4 @@
-import { choosePracticeMove } from "./practice-bot139.js";
+import { choosePracticeMove } from "./practice-bot139.js?v=166";
 import { liveInput } from "./live-input.js?v=117";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=125";
 import { ideaFor } from "./move-coach.js?v=75";
@@ -721,7 +721,7 @@ try {
       if(current())finish(choosePracticeMove(fen,style));
     }
     try{
-      worker=new Worker(new URL("./practice-bot139.js",import.meta.url),{type:"module"});
+      worker=new Worker(new URL("./practice-bot139.js?v=166",import.meta.url),{type:"module"});
       worker.onmessage=({data})=>finish(data);
       worker.onerror=worker.onmessageerror=fallback;
       deadline=setTimeout(fallback,2500);

@@ -65,6 +65,26 @@ async function check(browser,w){
     await page.goto('https://academy.test/?go=study');
     const hub=page.locator('#hub140'),edit=page.locator('#edit140');
     await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
+    if(w===390||w===430){
+      const replies166=await page.evaluate(async()=>{
+        const worker=new Worker(new URL('./practice-bot139.js?v=166',location.href),{type:'module'});
+        try{
+          const choose=(fen,style)=>new Promise((resolve,reject)=>{
+            const timeout=setTimeout(()=>reject(new Error('Practice worker timed out')),10000);
+            worker.onerror=e=>{clearTimeout(timeout);reject(new Error(e.message||'Practice worker error'))};
+            worker.onmessage=e=>{clearTimeout(timeout);resolve(e.data)};
+            worker.postMessage({fen,style});
+          });
+          const defense=await choose('r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3','raider');
+          const rook=await choose('8/k1P5/2K5/8/8/8/8/8 w - - 0 1','strategist');
+          return {defense,rook};
+        }finally{worker.terminate()}
+      });
+      const {Chess}=await import('../assets/chess.mjs');
+      const position=new Chess('r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3');
+      assert(position.move(replies166.defense));assert(!position.moves().some(m=>m.endsWith('#')));
+      assert.equal(replies166.rook,'c7c8r');
+    }
     if(w===768)await page.evaluate(()=>document.body.dataset.ui='light');
     await page.evaluate(()=>page('settings'));
     const settings=page.locator('#settings');
