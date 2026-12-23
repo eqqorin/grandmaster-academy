@@ -31,6 +31,7 @@ async function check(browser,w){
     }
     if(p==='/auth/v1/user')json=user;
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
+    if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test'}],more:false};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
     if(p.endsWith('academy_study140')&&req.method()==='POST'){
       const {action,args}=req.postDataJSON();
@@ -83,6 +84,11 @@ async function check(browser,w){
     await modal.getByText('Find games from a position',{exact:true}).waitFor({timeout:30000});
     await modal.getByText(/distinct games in the archive contain this position/).waitFor({timeout:45000});
     await fit('Position explorer');
+    await click(modal,'Load my games');
+    await modal.getByText('1 completed game searched · 1 reached this position',{exact:true}).waitFor();
+    await modal.getByText('1 game · 1 W / 0 D / 0 L',{exact:true}).waitFor();
+    await click(modal,'My moves only');
+    await modal.getByText('1 game · 1 W / 0 D / 0 L',{exact:true}).waitFor();
     await click(modal,'Clear position');
     await modal.getByLabel('Position FEN').fill('invalid FEN');
     await click(modal,'Find position');

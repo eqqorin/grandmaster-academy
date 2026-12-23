@@ -4,7 +4,7 @@ const cacheName = prefix + "143";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "archive142.js", "positions143.js", "position-key143.js", "assets/positions143/manifest.json", "weekly142.js", "analytics142.js", "analytics142.css", "dialogue142.js",
+  "archive142.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json", "weekly142.js", "analytics142.js", "analytics142.css", "dialogue142.js",
   "curriculum142.js", "curriculum142.css", "opening-guide142.js", "curriculum-bank142.js",
   "assets/masters142/index.json", "assets/masters142/sources.json",
   ...Array.from({length:102},(_,i)=>"assets/masters142/games-"+i+".json"),

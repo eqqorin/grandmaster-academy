@@ -258,7 +258,7 @@ export function mountEndgame(host,{fen,allowed=async()=>!window.inMatch}){
   const section=add(host,'section','','position143');
   add(section,'strong','Endgame tablebase');
   try{tablebasePosition(fen)}catch(e){add(section,'small',e.message);return ()=>{}}
-  add(section,'p','Check the theoretical outcome and every legal move for this position. This sends the board FEN, not your account details, to the free Lichess tablebase service.');
+  add(section,'p','Check the theoretical outcome and every legal move for this position. The free Lichess tablebase service receives the board FEN and your connection’s IP address, not your Academy account token.');
   const note=add(section,'small');note.setAttribute('role','status');
   const result=add(section,'div','','continuations143');
   let abort,closed=false;

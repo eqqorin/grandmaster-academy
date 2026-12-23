@@ -60,10 +60,12 @@ async function explorePosition(p){
   const allowed=async()=>coach===body&&await permitStudy()&&coach===body;
   if(!await allowed()){if(coach===body)body.textContent='Finish online games and reconnect to use the position explorer.';return}
   try{
-    const {mountModern,mountEndgame}=await import('./archive142.js');
+    const [{mountModern,mountEndgame},{mountPersonal}]=await Promise.all([import('./archive142.js'),import('./my-positions143.js')]);
     if(!await allowed())return;
     body.replaceChildren();
-    const end=mountEndgame(body,{fen:p.fen,allowed});closing=end;
+    const clean=[mountEndgame(body,{fen:p.fen,allowed})];
+    if(member)clean.push(mountPersonal(body,{fen:p.fen,allowed,review:(pgn,side,id)=>{dismiss();window.academyReview(pgn,side,id)}}));
+    closing=()=>clean.forEach(fn=>fn());
     mountModern(body,{initialFen:p.fen,allowed,
       view:(doc,practice,path)=>{dismiss();view(doc,practice,path)},
       create:(doc,path)=>{dismiss();create(doc,path)}});

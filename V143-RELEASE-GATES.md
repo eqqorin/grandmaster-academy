@@ -7,6 +7,7 @@ This is a candidate, not a declaration that the Academy has achieved 10/10 parit
 - Search by legal board position, including transpositions, combine with the existing archive filters, and filter by recorded continuation.
 - Opening/position explorer shows actual tournament outcomes and counts, never invented engine probabilities.
 - Replay or copy a found game at the verified position, not merely at move one.
+- Private positional history of up to 200 completed account games, with player-perspective outcome statistics and review actions. No additional player identifiers or public game history are requested.
 - Open the explorer directly from Study without losing the current board.
 - Optional seven-piece endgame lookup with a clear third-party FEN disclosure, local legal-move validation, explicit unavailable states and no paid service.
 - Prevent these new study tools from querying or displaying new assistance during active online games.

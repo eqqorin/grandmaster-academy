@@ -43,7 +43,7 @@ test('v143 shell warms only essential assets, leaves unrelated caches alone and 
   for(const name of ['workspace140.js?v=143','workspace140.css?v=143']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
-  for(const path of ['workspace140.js','workspace140.css','coach140.js','weekly142.js','archive142.js','curriculum142.js','positions143.js']){
+  for(const path of ['workspace140.js','workspace140.css','coach140.js','weekly142.js','archive142.js','curriculum142.js','positions143.js','my-positions143.js']){
     for(const [,url] of read(path).matchAll(/['"]\.\/([^'"]+\.(?:m?js|css)(?:\?v=\d+)?)['"]/g)){
       assert.ok(files.includes(url),path+' missing '+url);
     }

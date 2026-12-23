@@ -215,6 +215,8 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.ok(local.has("gm84:guest:lab97"));
   await t.test("Starter progresses despite a mistake and opens the lab at 6/6 without clicks",async()=>{
     globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
+    globalThis.requestAnimationFrame=()=>1;
+    globalThis.cancelAnimationFrame=()=>{};
     Object.assign(window,{academyOutcome(){},academyMark(){},academyBrilliance(){}});
     elem("enginebar").firstElementChild={style:{}};
     elem("apos").value="start";
