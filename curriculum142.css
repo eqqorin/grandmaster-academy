@@ -39,3 +39,13 @@ body :is(.academy142,.curriculum142) a{color:var(--ui-accent)}
   body .unit142 .row140 button{flex:1}
 }
 
+
+/* A compact, keyboard-accessible recall queue shared by Learn and My Coach. */
+body .recall150{margin:12px 0;padding:14px;border:1px solid var(--ui-line);border-radius:12px;background:var(--ui-panel);color:var(--ui-text);min-width:0;overflow-wrap:anywhere;text-align:left}
+body .recall150 h3{font-size:17px;line-height:1.4;margin:0 0 6px}
+body .recall150 p{margin:0 0 6px;line-height:1.5;font-size:14px;color:var(--ui-muted)}
+body .recall150 small{display:block;line-height:1.45;font-size:13px;color:var(--ui-muted)}
+body .recall150-row{justify-content:space-between;align-items:center;gap:8px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--ui-line)}
+body .recall150-row>div{flex:1 1 160px;min-width:0}
+body .recall150-row button{min-height:44px}
+body .recall150 button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}

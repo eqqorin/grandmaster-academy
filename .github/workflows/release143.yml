@@ -1,4 +1,4 @@
-name: v149 infrastructure parity parity checks
+name: v150 release parity checks
 on:
   push:
     branches: [release-v143-parity]

@@ -5,7 +5,7 @@ import {normalizeChapter,exportPGN,parsePGN} from '../studio-tree140.js';
 import {courses} from '../courses.js?v=83';
 import {master} from '../progress141.js';
 import {bank} from '../curriculum-bank142.js';
-import {lessonList,studyList,studyDoc,lessonDoc,startLesson,recommendLesson,mountAcademyStudies,mountCurriculum} from '../curriculum142.js';
+import {lessonList,studyList,studyDoc,lessonDoc,startLesson,recommendLesson,lessonReviews,mountLessonReview,mountAcademyStudies,mountCurriculum} from '../curriculum142.js';
 
 test('108 multi-chapter guides, 216 distinct interactive lessons and 268 total course lessons',()=>{
   assert.equal(lessonList.length,216);
@@ -244,4 +244,63 @@ test('library navigation, search, reset, saving and replay work without an accou
   back.field('Lesson status').fill('passed');
   assert.equal(back.cards.length,0);
   back.button('Clear filters').onclick();
+});
+
+test('recall uses latest results, preserves historical passes, and orders misses before overdue clean lessons',()=>{
+  const day=22000,records={
+    'opening-1-a':[day-10,3,4,4,1,day-10],
+    'opening-1-b':[day,2,1,3,1,day-4],
+    'fork-1-a':[day-6,1,3,3,1,day-6],
+    'mateIn1-1-a':[day-7,1,1,1,1,day-7],
+    'fork-2-a':[day,4,8,2,1,day],
+    'unknown':[day,1,0,1,0,null]
+  };
+  const rows=lessonReviews(records,day);
+  assert.deepEqual(rows.map(r=>r.lesson.id),['opening-1-b','opening-1-a','mateIn1-1-a','fork-1-a']);
+  assert.deepEqual(rows.map(r=>[r.retry,r.ready,r.due]),[[true,true,day],[false,true,day-3],[false,true,day],[false,false,day+1]]);
+  assert.equal(records['opening-1-b'][4],1);
+  assert.deepEqual(lessonReviews({},day),[]);
+  assert.equal(lessonReviews({'opening-1-a':[day+30,1,4,4,1,day]},day)[0].due,day+7);
+});
+
+test('recall hides leading hints, accepts the original legal answers, saves scores and guards identity changes',async t=>{
+  const day=22001;
+  t.mock.method(Date,'now',()=>day*86400000+100);
+  globalThis.window=globalThis;globalThis.inMatch=false;
+  const saved=new Map();
+  globalThis.localStorage={getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)};
+  globalThis.academyLocalProfile='recall-fixture';
+  const training=await import('../training.js?v=123');
+  const id='opening-1-a';
+  const original=lessonDoc(id);
+  function run(complete){
+    startLesson(id,(doc,answer)=>{
+      const events=[];
+      for(const [chapterIndex,c] of doc.chapters.entries()){
+        assert.equal(c.root.note,undefined);
+        assert.match(c.root.question,/Recall the continuation/);
+        const g=new Chess(c.fen);
+        for(let node=c.root;node.kids.length;node=node.kids[0]){
+          const san=node.kids[0].san;
+          if(node.question)events.push({chapterIndex,fen:g.fen(),san,success:true});
+          g.move(san);assert.ok(node.kids[0].note);
+        }
+      }
+      assert.equal(doc.chapters[0].fen,original.chapters[0].fen);
+      if(!complete){
+        globalThis.academyLocalProfile='another-fixture';
+        events.forEach(e=>assert.equal(answer(e),undefined));
+        globalThis.academyLocalProfile='recall-fixture';return;
+      }
+      let result;for(const e of events)result=answer(e);
+      assert.match(result,/Lesson passed/);
+    },{recall:true});
+  }
+  run(false);assert.equal(training.curriculumProgress142()[id],undefined);
+  run(true);
+  const data=training.curriculumProgress142();
+  assert.deepEqual(data[id].slice(2),[4,4,1,day]);
+  assert.equal(lessonReviews(data,day)[0].ready,false);
+  assert.equal(lessonReviews(data,day+7)[0].ready,true);
+  delete globalThis.academyLocalProfile;
 });
