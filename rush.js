@@ -3,6 +3,7 @@ import { positionKey } from "./puzzle-flow97.js?v=156";
 import { rpc, flag } from "./gallery.js?v=123";
 import { access } from "./account.js?v=123";
 import { Chess } from "./assets/chess.mjs";
+import {choosePractice187,rememberPractice187} from "./rush-practice187.js";
 const el = (id) => document.getElementById(id);
 let pool = [],
   game,
@@ -31,6 +32,15 @@ function best() {
   } catch {
     return 0;
   }
+}
+let recentPractice=[];
+const recentKey="gm-rush-practice-recent-v187";
+function getRecent(){
+  try{
+    const rows=JSON.parse(localStorage.getItem(recentKey)||"[]");
+    if(Array.isArray(rows))return rows.filter(x=>typeof x==="string"&&x.length<=180).slice(-100);
+  }catch{}
+  return [];
 }
 let promotion = null;
 function closePromotion() {
@@ -86,15 +96,11 @@ function tick() {
 function next() {
   closePromotion();
   if (!active) return;
-  const target = 400 + score * 75;
-  const candidates = pool.filter(
-    (p) => !used.has(p[6]) && (phase.value === "mixed" || phase.value === p[5]),
-  );
-  if (!candidates.length) return finish("All puzzles completed");
-  candidates.sort((a, b) => Math.abs(a[3] - target) - Math.abs(b[3] - target));
-  const near = candidates.slice(0, Math.min(8, candidates.length));
-  row = near[Math.floor(Math.random() * near.length)];
+  row=choosePractice187(pool,{phase:phase.value,score,used,recent:recentPractice});
+  if(!row)return finish("All puzzles completed");
   used.add(row[6]);
+  recentPractice=rememberPractice187(recentPractice,row[6]);
+  try{localStorage.setItem(recentKey,JSON.stringify(recentPractice));}catch{}
   game = new Chess(row[1]);
   step = 0;
   from = null;
@@ -108,30 +114,37 @@ function next() {
   tick();
 }
 function draw() {
-  root.replaceChildren();
   const black = row[1].split(" ")[1] === "b";
-  for (let i = 0; i < 64; i++) {
-    const j = black ? 63 - i : i,
-      s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
-      p = game.get(s),
-      b = document.createElement("button");
-    b.dataset.square = s;
-    b.className =
-      "sq " +
-      (((j % 8) + (j >> 3)) % 2 ? "dark" : "light") +
-      (p?.color === "w" ? " white" : " black");
-    b.textContent = p
-      ? (p.color === "w" ? "♔♕♖♗♘♙" : "♚♛♜♝♞♟")["kqrbnp".indexOf(p.type)]
-      : "";
-    b.setAttribute("aria-label", s + (p ? " " + p.color + " " + p.type : ""));
-    if (i % 8 === 0 || i >= 56) {
-      const label = document.createElement("span");
-      label.className = "coord";
-      label.textContent = s;
+  const orientation=black?"b":"w";
+  if(root.children.length!==64||root.dataset.rushOrientation187!==orientation){
+    const fragment=document.createDocumentFragment();
+    for(let i=0;i<64;i++){
+      const j=black?63-i:i,b=document.createElement("button");
+      b.type="button";
+      b.dataset.square="abcdefgh"[j%8]+(8-(j>>3));
+      b.onclick=()=>select(b.dataset.square);
+      fragment.append(b);
+    }
+    root.dataset.rushOrientation187=orientation;
+    root.replaceChildren(fragment);
+  }
+  // Keep stable tile identity and focus, repaint only pieces that changed.
+  // The appearance renderer replaces glyphs with the player's selected artwork.
+  for(let i=0;i<64;i++){
+    const j=black?63-i:i,b=root.children[i],s=b.dataset.square,p=game.get(s);
+    const signature=p?p.color+p.type:"";
+    const cls="sq "+(((j%8)+(j>>3))%2?"dark":"light")+(p?.color==="w"?" white":" black");
+    if(b.className!==cls)b.className=cls;
+    if(b.dataset.rushPiece187===signature)continue;
+    b.dataset.rushPiece187=signature;
+    b.textContent=p?(p.color==="w"?"♔♕♖♗♘♙":"♚♛♜♝♞♟")["kqrbnp".indexOf(p.type)]:"";
+    b.setAttribute("aria-label",s+(p?" "+p.color+" "+p.type:""));
+    if(i%8===0||i>=56){
+      const label=document.createElement("span");
+      label.className="coord";label.textContent=s;
+      label.dataset.letter=s[0];label.dataset.number=s[1];
       b.append(label);
     }
-    b.onclick = () => select(s);
-    root.append(b);
   }
 }
 function select(s) {
@@ -413,6 +426,7 @@ start.onclick = async () => {
     mode = choice.value;
     score = misses = 0;
     used = new Set();
+    recentPractice=getRecent();
     active = true;
     window.dispatchEvent(new Event("rushStarted125"));
     deadline = mode === "survival" ? 0 : Date.now() + Number(mode) * 60000;
