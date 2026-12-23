@@ -7,36 +7,39 @@ import {readFileSync} from 'node:fs';
 const scope='https://academy.test/',prefix='gm-academy:'+scope+':';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 function make(){
-  const events={},removed=[],installed=[],saved=new Map(),fetches=[];
+  const events={},removed=[],installed=[],saved=new Map(),packs=new Map([[scope+'assets/packs97/p000-000000000000.json',new Response('retired')]]),fetches=[];
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'puzzle-packs-v1','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.equal(name,prefix+'156');
+        assert.ok([prefix+'157',prefix+'puzzle-packs-v1'].includes(name));
+        const entries = name.endsWith('puzzle-packs-v1') ? packs : saved;
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
-          put:async(r,res)=>saved.set(r.url,res),
-          match:async r=>saved.get(r.url)?.clone()
+          put:async(r,res)=>entries.set(r.url,res),
+          match:async r=>entries.get(r.url)?.clone(),
+          keys:async()=>[...entries.keys()].map(url=>new Request(url)),
+          delete:async r=>entries.delete(r.url)
         };
       }
     },
     importScripts(){},URL,Request,Response,AbortController,clearTimeout,setTimeout,
     fetch:async(r,args)=>{fetches.push([r.url,args]);return new Response('test')}
   };
-  vm.runInNewContext(read('sw.js')+';globalThis.files142=files;',temp);
+  vm.runInNewContext(read('sw.js')+';globalThis.files142=files;globalThis.packs157=packFiles;',temp);
   async function send(key,request){
     const wait=[];let result=null;
     events[key]({waitUntil:p=>wait.push(p),request,respondWith:p=>result=p});
     await Promise.all(wait);return result;
   }
-  return {files:temp.files142,send,removed,installed,fetches};
+  return {files:temp.files142,packFiles:temp.packs157,send,removed,installed,fetches,packs};
 }
-test('v156 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v157 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155']);
+  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156']);
   assert.ok(installed.includes('workspace140.css?v=154'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
@@ -71,3 +74,29 @@ test('public game data caches on first use, credentials, peer information and no
   await get('extra97.js?v=97');assert.equal(fetches.at(-1)[1].cache,'reload');
 });
 
+
+test('hashed expansion packs remain cached across releases, with bounded allowlist and retry bypass',async()=>{
+  const {send,fetches,packFiles,packs,installed}=make();
+  assert.equal(packFiles.length,104);
+  assert.equal(new Set(packFiles).size,104);
+  assert.ok(packFiles.every(p=>/^assets\/packs97\/p\d{3}-[0-9a-f]{12}\.json$/.test(p)));
+  const [pack]=packFiles,url=scope+pack;
+  const request=(options={})=>new Request(url,options);
+  await send('install');
+  assert.ok(installed.every(path=>!packFiles.includes(path)));
+  assert.equal(await send('fetch',request({headers:{authorization:'test'}})),null);
+  assert.equal(await send('fetch',request({headers:{range:'bytes=0-10'}})),null);
+  assert.equal(await send('fetch',new Request(scope+'assets/packs97/p000-000000000000.json')),null);
+  assert.equal(await (await send('fetch',request())).text(),'test');
+  assert.equal(fetches.length,1);
+  await send('activate');
+  assert.ok(packs.has(url));assert.equal(packs.size,1);
+  assert.equal(await (await send('fetch',request())).text(),'test');
+  assert.equal(fetches.length,1);
+  packs.set(url,new Response('corrupt'));
+  assert.equal(await (await send('fetch',request({cache:'reload'}))).text(),'test');
+  assert.equal(fetches.length,2);
+  assert.equal(fetches.at(-1)[1].cache,'reload');
+  assert.equal(await (await send('fetch',request())).text(),'test');
+  assert.equal(fetches.length,2);
+});
