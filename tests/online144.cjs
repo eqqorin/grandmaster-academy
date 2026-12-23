@@ -69,7 +69,7 @@ async function main(){
         }
         return send([]);
       });
-      const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>errors.push(e.message));
+      const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>{errors.push(e.message);console.log('page error',e.stack)});
       const url=origin+'/?go=online';await page.goto(url);
       await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});

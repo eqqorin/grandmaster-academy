@@ -414,7 +414,7 @@ async function run(op, args = {}, reconnect = false) {
   clearTimeout(poll);
   const seq = epoch,
     start = performance.now(),
-    requestedPly=game?.id===args.id?game.moves.length:null;
+    requestedPly=game&&game.id===args.id?game.moves.length:null;
   let retry = false, prepared;
   if (op === "lobby") clocks.disconnect();
   if (op !== "read" && op !== "move") status("Connecting…");
