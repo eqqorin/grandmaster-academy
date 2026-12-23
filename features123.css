@@ -782,6 +782,40 @@ body [data-bot124]:not([data-bot124=""])::before{background-image:url("data:imag
   }
 }
 
+/* Keep lobby access in the signed-in toolbar. A floating button can cover
+   the time controls, the play action or a game review at short heights. */
+@media(max-width:1049px){
+  body.member94 #home #dashboard62 #gate124 #ways115:not([hidden]){
+    display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;
+    gap:0;padding:3px 0
+  }
+  body.member94 #home #dashboard62 #gate124 #ways115>button{
+    grid-column:span 2;min-width:0;min-height:44px;justify-content:center;
+    white-space:normal;overflow-wrap:anywhere;line-height:1.25;
+    border-radius:9px;padding:6px 2px;gap:4px
+  }
+  body.member94 #home #dashboard62 #gate124 #ways115 #live124{
+    position:static;grid-column:1/6;grid-row:2;align-self:stretch;justify-self:stretch;
+    margin:0;width:auto;flex-direction:row;gap:7px;padding:6px 5px;font-size:12px
+  }
+  body.member94 #home #dashboard62 #gate124 #ways115 #showLobby96{
+    position:static;grid-column:6/-1;grid-row:2;width:auto;height:auto;margin:0;
+    flex-direction:row;flex-wrap:wrap;color:var(--ui-accent)!important;
+    background:var(--soft94)!important;font-size:13px;box-shadow:none
+  }
+  #home #ways115 #showLobby96 .arrow113{display:none}
+  #home #ways115 #showLobby96 :is(.badge112,#roomUnread124){position:static;margin:0;line-height:20px;font-size:12px}
+  #home #ways115 #showLobby96 svg{width:18px;height:18px}
+  #home #ways115 #showLobby96:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-2px}
+  #home #dashboard62 #gate124 #ways115 #live124:before{flex:none}
+  #home #dashboard62 #gate124 #ways115 #presence124{min-width:0;white-space:normal}
+}
+@media(max-width:380px){
+  body.member94 #home #dashboard62 #gate124 .greeting94 .only94{display:none!important}
+  body.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not(#live124):not(#showLobby96){font-size:12px;flex-direction:column}
+  #home #ways115 #showLobby96:is(:has(.badge112:not([hidden])),:has(#roomUnread124:not([hidden]))) b{display:none}
+}
+
 /* fair126.css */
 #fair126 {width:min(calc(100vw - 22px),840px);font-variant-numeric:tabular-nums}
 #fair126 * {box-sizing:border-box;min-width:0}

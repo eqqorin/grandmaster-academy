@@ -686,8 +686,11 @@ export function setupLounge(rpc, request, signedIn) {
       if(!sheet.open)sheet.showModal();
       resizeSheet();
     }else if(panel.parentElement!==home)home.insertBefore(panel,sheet);
-    if(!wide.matches && show.parentElement!==home)home.append(show);
-    else if(wide.matches && show.parentElement===home)desktopSlot.after(show);
+    // Keep a single button (and its two unread counters) across breakpoints.
+    const tools=byId('ways115');
+    if(!wide.matches&&tools){
+      if(tools.lastElementChild!==show)tools.append(show);
+    }else if(show.previousSibling!==desktopSlot)desktopSlot.after(show);
     show.hidden=!here||desktop||mobile;
     show.setAttribute("aria-expanded",String(mobile||desktop));
     panel.hidden=!(desktop||mobile);

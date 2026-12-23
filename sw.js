@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "168";
+const cacheName = prefix + "169";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -40,10 +40,10 @@ const files = [
   "community122.css?v=129", "competition123.js?v=125", "config.js?v=warm1",
   "contact.js?v=123", "courses.js?v=83", "custom-board119.js?v=122",
   "custom-rules119.mjs?v=119", "custom-setup119.js?v=120", "custom119.js?v=123",
-  "custom82.js?v=124", "daily.js?v=125", "dashboard.js?v=139",
+  "custom82.js?v=124", "daily.js?v=125", "dashboard.js?v=169",
   "desk.js?v=66", "discord-admin.js?v=123", "dna97.js?v=125",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=123",
-  "experience85.js?v=125", "extra97.js?v=97", "features123.css?v=158",
+  "experience85.js?v=125", "extra97.js?v=97", "features123.css?v=169",
   "gallery.js?v=123", "games78.js?v=125", "ghost99.js?v=99",
   "growth115.js?v=138", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
@@ -51,7 +51,7 @@ const files = [
   "journey123.js?v=125", "landing86.js?v=129", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=117",
   "live-stream.js?v=73", "lobby.js?v=123", "locale90.js?v=105",
-  "lounge96.js?v=125", "match-history97.js?v=97", "mate.js?v=123",
+  "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=131", "mentor80.js?v=125", "messages112.js?v=125",
   "move-coach.js?v=168", "navigation.js?v=140", "online.js?v=125",
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=125",

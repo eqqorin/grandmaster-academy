@@ -132,6 +132,48 @@ async function check(browser,w){
     await arena167.getByText('Type a move',{exact:true}).click();
     await page.evaluate(()=>page('study'));
     await btn(hub,'+ New study').waitFor({state:'visible'});
+
+    if(w===390||w===430){
+      await page.evaluate(()=>page('home'));
+      const lobby169=page.locator('#ways115 #showLobby96');
+      await lobby169.waitFor();
+      for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
+        await page.setViewportSize({width,height});
+        await fit('Home '+width);
+        assert.equal(await page.locator('#showLobby96').count(),1);
+        assert.equal(await lobby169.evaluate(el=>getComputedStyle(el).position),'static');
+        assert.ok((await lobby169.boundingBox()).height>=44);
+        const controls=page.locator('.clocks78 button');
+        assert.equal(await controls.count(),3);
+        for(const clock of await controls.all()){
+          await clock.scrollIntoViewIfNeeded();
+          await clock.click();
+          assert.equal(await clock.getAttribute('aria-pressed'),'true');
+        }
+        const pass=await page.evaluate(()=>{
+          const chat=document.querySelector('#showLobby96').getBoundingClientRect();
+          const panel=document.querySelector('#gate124').getBoundingClientRect();
+          return chat.left>=panel.left&&chat.right<=panel.right&&chat.bottom<=panel.bottom&&
+            [...document.querySelectorAll('.clocks78 button,#start78,#live124,#ways115 button:not(#showLobby96)')].every(b=>{
+              const r=b.getBoundingClientRect();
+              return r.left>=chat.right||r.right<=chat.left||r.top>=chat.bottom||r.bottom<=chat.top;
+            });
+        });
+        assert.ok(pass,'Lobby overlap at '+width);
+      }
+      await page.setViewportSize({width:320,height:620});
+      await lobby169.click();
+      await page.locator('#sheet96[open] #lounge96').waitFor();
+      await page.locator('#hideLobby96').click();
+      await lobby169.waitFor();
+      assert.ok(await lobby169.evaluate(e=>document.activeElement===e));
+      await page.setViewportSize({width:1280,height:850});
+      await page.waitForFunction(()=>!document.querySelector('#ways115 #showLobby96'));
+      await page.setViewportSize({width:w,height:875});await lobby169.waitFor();
+      await page.locator('.clocks78 button[data-seconds="600"]').click();
+      await page.evaluate(()=>page('study'));
+      await btn(hub,'+ New study').waitFor({state:'visible'});
+    }
     if(w===768)await page.evaluate(()=>document.body.dataset.ui='light');
     await page.evaluate(()=>page('settings'));
     const settings=page.locator('#settings');
