@@ -1,0 +1,92 @@
+/* Extend the existing Match Desk surfaces to guest, member and utility pages.
+   Never recolor board squares, result markers, warnings or custom piece sets. */
+body[data-ui]:not(.locked81) {
+  font-family:var(--studio-font);
+  color-scheme:dark;
+  accent-color:var(--ui-action);
+}
+body[data-ui=light]:not(.locked81) {color-scheme:light}
+body.locked81.visit86 #landing86 button.gold86 {
+  background:#366da5!important;color:white!important;
+}
+body.locked81.visit86[data-public-theme=light] #landing86 button.gold86 {background:#275d92!important}
+body.locked81.visit86 #access90 {
+  --surface:var(--panel);--letter:var(--cream);--tone:var(--muted);
+  --highlight:var(--gold);--copy:var(--paper);--base:var(--paper);
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+body[data-ui] :is(main,main>section,.layout,.layout70,.settings-grid,.pair84,.controls)>* {min-width:0}
+body[data-ui] main :is(h1,h2,h3,h4,summary,legend) {overflow-wrap:anywhere}
+body[data-ui] main>section:not(#home) :is(h2,h3,h4),
+body[data-ui] dialog.shell115 :is(h2,h3) {
+  font-family:var(--studio-font)!important;letter-spacing:-.02em;
+  text-shadow:none;
+}
+body.member94[data-ui] main>section:not(#home) :is(.panel,.panel141,.training62,.lesson62),
+body[data-ui] dialog.shell115 {
+  background:var(--ui-panel)!important;color:var(--ui-text);
+  border-color:var(--ui-line)!important;border-radius:10px!important;
+  box-shadow:none!important;
+}
+body[data-ui] :is(main,dialog.shell115) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea) {
+  box-sizing:border-box;max-width:100%;min-width:0;
+  background-color:var(--ui-bg);color:var(--ui-text);
+  border-color:var(--ui-line);font-family:var(--studio-font);
+}
+body[data-ui] :is(main,dialog.shell115) :is(input,textarea)::placeholder {color:var(--ui-muted);opacity:1}
+body[data-ui] main :is(.controls,.pair84,.settings-grid) button:not(.sq) {
+  white-space:normal;overflow-wrap:anywhere;
+}
+body[data-ui=light] #online #match output.running:not(.warning85,.low){color:white!important}
+body[data-ui] :is(main,dialog.shell115) :is(a,button,input,select,summary,textarea):focus-visible {
+  outline:2px solid var(--ui-accent);outline-offset:2px;
+}
+@media(max-width:720px){
+  body[data-ui] main :is(.controls,.settings-grid,.pair84) :is(button:not(.sq),select,input:not([type=radio],[type=checkbox],[type=range])) {min-height:44px}
+  body[data-ui] :is(main,dialog.shell115) :is(textarea,select,input:not([type=checkbox],[type=radio],[type=range])) {font-size:16px}
+  body[data-ui] :is(main,dialog.shell115) :is(button,summary,a,input,select,textarea) {scroll-margin-block:70px calc(86px + env(safe-area-inset-bottom))}
+}
+
+/* Shared headings and status copy. Keep destructive and success colors intact. */
+body.member94[data-ui] main :is(#watch #watchStatus,#players #playersStatus,#settings .settings-note) {
+  color:var(--ui-muted)!important;line-height:1.5;
+}
+body.member94[data-ui] main :is(#circle,#progress,#activity66)>h2,
+body.member94[data-ui] main :is(#guessElo .guessHead88,#rush .rushHead88) h2 {
+  font:700 clamp(22px,2.25vw,32px)/1.18 var(--studio-font)!important;
+  letter-spacing:-.028em!important;color:var(--ui-text)!important;
+}
+body.member94[data-ui] main :is(#guessElo .guessHead88,#rush .rushHead88,#paths #syllabus>article,#coach #plan84) {
+  --ui-text:inherit;--ui-muted:inherit;--ui-accent:inherit;
+  color:var(--ui-text)!important;position:relative;isolation:isolate;
+  background:var(--ui-panel)!important;border-color:var(--ui-line)!important;
+  box-shadow:none!important;
+}
+body.member94[data-ui] main :is(#guessElo .guessHead88,#rush .rushWrap88,#paths #syllabus>article){border-radius:10px!important}
+body.member94[data-ui] main #guessElo .guessHead88 :is(i,small),
+body.member94[data-ui] #rush .rushHead88 small {color:var(--ui-accent)!important;font-family:var(--studio-font)}
+body.member94[data-ui] main #guessElo .guessHead88 p {color:var(--ui-muted)!important}
+body.member94[data-ui] main #guessElo .guessHead88 h2 {max-width:56%}
+body.member94[data-ui] main #guessElo .guessHead88::before {width:42%;mask-image:linear-gradient(90deg,transparent,#000 45%)}
+body.member94[data-ui]:not(.economy84) main #rush .rushHead88::after,
+body.member94[data-ui]:not(.economy84) main #coach #plan84::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 0 auto;width:31%;
+  background:url("assets/knight92.webp") right center/cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 54%);
+}
+body.member94[data-ui]:not(.economy84) main #coach #plan84::after {
+  background-image:url("assets/study92.webp");width:36%;border-radius:0 10px 10px 0;
+}
+body.member94[data-ui] main #paths #syllabus>article {padding:clamp(16px,2vw,28px)}
+body.member94[data-ui] main #paths #syllabus>article :is(h2,h3,p) {max-width:none;color:var(--ui-text)}
+@media(max-width:720px){
+  body.member94[data-ui]:not(.economy84) main #coach #plan84::after {
+    max-height:94px;mask-image:linear-gradient(90deg,transparent,#000 54%),linear-gradient(0deg,transparent,#000 35%);mask-composite:intersect;
+  }
+  body.member94[data-ui] main #guessElo .guessHead88 {padding:16px}
+  body.member94[data-ui] main #guessElo .guessHead88 small {letter-spacing:.08em;font-size:11px}
+}
+@media(max-width:400px){
+  body.member94[data-ui] main #guessElo .guessHead88::before {width:32%;opacity:.78}
+  body.member94[data-ui] main #guessElo .guessHead88 :is(h2,p) {max-width:70%}
+}

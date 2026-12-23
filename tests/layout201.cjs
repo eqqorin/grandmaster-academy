@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const routes=[...new Set([...fs.readFileSync('index.html','utf8').matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]).concat(['rush','retryGames','explorer','vision','variants']))];
+const routes=[...new Set([...fs.readFileSync('index.html','utf8').matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]).concat(['rush','retryGames','explorer','vision','variants','career','course','catalog','catalogtrain','book','road','second97']))];
 
 function inspect(id){
   const root=id?document.getElementById(id):document.body;
@@ -15,7 +15,7 @@ function inspect(id){
   const bad=[],contrast=new Set();
   const lum=s=>s.match(/[\d.]+/g).slice(0,3).reduce((a,v,i)=>a+[.2126,.7152,.0722][i]*(v/255<=.04045?v/3294.6:((v/255+.055)/1.055)**2.4),.05);
   for(const e of root.querySelectorAll('h1,h2,h3,h4,p,small,summary,button,a,select,label,span,b,strong,input,textarea,.board,.panel')){
-    if(e.closest('.board,.sq,svg,[hidden]')||!visible(e))continue;
+    if(e.closest('.board,.sq,svg,[hidden],.skip:not(:focus)')||!visible(e))continue;
     const r=e.getBoundingClientRect();
     if((r.left< -2||r.right>innerWidth+2)&&bad.length<5){
       let parent=e.parentElement;
@@ -59,5 +59,22 @@ module.exports=async(page,w,fit,errors)=>{
     results.push(row);
     console.log('UI201',w,'public',JSON.stringify(row));
   }
-  console.log('RESULT201',w,results.length,'issues',results.filter(x=>x.overflow>2||!x.visible).map(x=>x.id),'errors',errors);
+  await page.evaluate(()=>{window.name='guest201';sessionStorage.clear();localStorage.clear()});
+  await page.goto('https://academy.test/');
+  await page.locator('#login86').waitFor();
+  for(const mode of ['dark','light']){
+    if(await page.evaluate(()=>document.body.dataset.publicTheme)!==mode)await page.locator('#theme90').click();
+    for(const id of ['landing86','access90']){
+      if(id==='access90')await page.locator('#login86').click();
+      await page.locator('#'+id).waitFor({state:'visible'});
+      const row=await page.evaluate(inspect,id);
+      results.push(row);
+      console.log('UI201',w,mode,JSON.stringify(row));
+      if(id==='access90')await page.locator('#dismissAccount90').click();
+    }
+  }
+  const issues=results.filter(x=>x.overflow>2||!x.visible||x.bad.length||x.contrast.length);
+  console.log('RESULT201',w,results.length,'issues',issues.map(x=>x.id),'errors',errors);
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(issues,[]);
 };

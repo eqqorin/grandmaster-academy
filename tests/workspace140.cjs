@@ -9,6 +9,7 @@ async function check(browser,w,homeOnly=false){
   page.on('pageerror',e=>{console.log('page error',e.stack);errors.push(e.message)});
   const user={id:'00000000-0000-4100-8100-000000000140',email:'player@example.invalid',email_confirmed_at:new Date().toISOString()};
   await page.addInitScript(user=>{
+    if(window.name==='guest201')return;
     sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600,user}));
     localStorage.setItem('gm84:'+user.id+':intro','false');
   },user);
