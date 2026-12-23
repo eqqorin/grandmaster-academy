@@ -134,7 +134,7 @@ async function ask(ctx){
   }
   if(!await permit())return;
   try{
-    const {mountCoach}=await import('./coach140.js?v=193');
+    const {mountCoach}=await import('./coach140.js?v=195');
     if(body!==coach||locked())return;
     check=setInterval(permit,15000);
     body.replaceChildren();
@@ -142,6 +142,26 @@ async function ask(ctx){
       rating:get('rating',800),
       onMistakes:()=>{dismiss();listed('practice')},
       onOpeningPosition:ctx=>{dismiss();analyzePosition(ctx)},
+      onOpeningSpar:async ctx=>{
+        const trigger=document.activeElement;
+        async function launch(replace){
+          if(coach!==body||body.hidden)return;
+          if(!await permitStudy()||coach!==body){if(coach===body)dismiss();return}
+          if(body.hidden)return;
+          const result=window.practiceFen?.(ctx.fen,{adaptive:true,side:ctx.side,replace});
+          if(result===true){dismiss();return}
+          if(!result?.confirmFen)return;
+          body.hidden=true;
+          const prompt=add(modal,'div');
+          add(prompt,'p','Replace your unfinished practice game with opening practice after '+ctx.san+'?');
+          const actions=row(prompt);
+          function restore(){prompt.remove();body.hidden=false;trigger?.focus()}
+          const keep=button(actions,'Keep game',restore);
+          button(actions,'Replace game',()=>{restore();return launch(result.confirmFen)});
+          keep.focus();
+        }
+        await launch();
+      },
       onPractice:(id,recall=false)=>{
         dismiss();
         if(id){startLesson(id,train,{recall});return}

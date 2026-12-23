@@ -660,6 +660,46 @@ async function check(browser,w,homeOnly=false){
     await btn(edit,'Show answer').waitFor();
     await edit.getByText(/Develop the Caro-Kann bishop/i).first().waitFor();
     await click(edit,'‹ Lessons');
+    // Start a disposable unfinished practice game. Cancel must retain it;
+    // accept must enter the exact evidence-linked position as Black.
+    await page.evaluate(()=>{window.practiceFen(new window.AcademyRules().fen());});
+    const sparArena=page.locator('#arena');
+    await sparArena.locator('#amode').selectOption('free');
+    if(!await sparArena.locator('#moveEntry167').evaluate(e=>e.open))await sparArena.getByText('Type a move',{exact:true}).click();
+    await sparArena.locator('#entryField167').fill('e4');
+    await sparArena.locator('#entryField167').press('Enter');
+    assert.equal(await sparArena.locator('#ahistory').textContent(),'1. e4');
+    await page.evaluate(()=>page('coach'));
+    await click(page.locator('#ask140'),'Ask coach');
+    await click(modal,'Openings');
+    await modal.getByRole('button',{name:'Spar after d4',exact:true}).waitFor();
+    active=true;
+    await click(modal,'Spar after d4');
+    await modal.waitFor({state:'hidden'});
+    assert.equal(await sparArena.locator('#ahistory').textContent(),'1. e4');
+    active=false;
+    await click(page.locator('#ask140'),'Ask coach');
+    await click(modal,'Openings');
+    await click(modal,'Spar after d4');
+    await click(modal,'Keep game');
+    await modal.getByRole('button',{name:'Spar after d4',exact:true}).waitFor();
+    assert.equal(await sparArena.locator('#ahistory').textContent(),'1. e4');
+    await click(modal,'Spar after d4');
+    await click(modal,'Replace game');
+    await sparArena.locator('#aboard [data-square="d4"]').waitFor();
+    assert.equal(await sparArena.locator('#amode').inputValue(),'adaptive');
+    assert.equal(await sparArena.locator('#aside').inputValue(),'b');
+    assert.equal(await sparArena.locator('#apos option:checked').textContent(),'Opening reply practice');
+    assert.equal(await sparArena.locator('#ahistory').textContent(),'');
+    assert.equal(await sparArena.locator('#aboard [data-square="d4"]').getAttribute('aria-label'),'d4 White pawn');
+    assert.equal(await page.evaluate(()=>!!window.inMatch),false);
+    await fit('Adaptive opening reply');
+    if(!await sparArena.locator('#moveEntry167').evaluate(e=>e.open))await sparArena.getByText('Type a move',{exact:true}).click();
+    await sparArena.locator('#entryField167').fill('d5');
+    await sparArena.locator('#entryField167').press('Enter');
+    await sparArena.locator('#entryStatus167').getByText(/White played .+\. Black to move\./).waitFor({timeout:45000});
+    assert.match(await sparArena.locator('#pace172').innerText(),/Skill (0|2|5|9|14)\/20/);
+    await sparArena.locator('#amode').selectOption('free');
     await page.evaluate(({key,backup})=>{if(backup===null)localStorage.removeItem(key);else localStorage.setItem(key,backup)},memoryBackup);
     await page.evaluate(()=>page('coach'));
     await click(page.locator('#ask140'),'Ask coach');
@@ -699,9 +739,12 @@ async function check(browser,w,homeOnly=false){
     console.log('PASS single training and puzzle module instances');
     console.log('PASS width',w);
   }catch(e){
-    console.log('Study', (await page.locator('#study').innerText()).slice(0,850));
+    console.error('Original failure', e);
+    try {
     console.log('Page excerpt', (await page.locator('body').innerText()).slice(-1100));
-    console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));throw e;
+    console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));
+    }catch(logError){console.error(logError)}
+    throw e;
   }finally{await context.close()}
 }
 (async()=>{const safari=process.env.ENGINE==='webkit';

@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "194";
+const cacheName = prefix + "195";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -15,14 +15,14 @@ const files = [
   ...Array.from({length:120},(_,i)=>"assets/masters142/games-"+i+".json"),
   "learn141.js?v=170", "progress141.js", "strategy141.js", "social141.js", "social141.css",
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
-  "workspace140.js?v=194", "workspace140.css?v=194", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
-  "studio-tree140.js", "coach140.js?v=193", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
+  "workspace140.js?v=195", "workspace140.css?v=194", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
+  "studio-tree140.js", "coach140.js?v=195", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
   "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=185",
-  "arena.js?v=177", "assets/a.tsv", "assets/academy-display-OFL.txt",
+  "arena.js?v=195", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
@@ -47,7 +47,7 @@ const files = [
   "gallery.js?v=123", "games78.js?v=125", "ghost99.js?v=99",
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
-  "index.html", "insights85.js?v=170", "journal84.js?v=123",
+  "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
   "journey123.js?v=170", "landing86.js?v=129", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=117",
   "live-stream.js?v=73", "lobby.js?v=123", "locale90.js?v=105",
@@ -65,7 +65,7 @@ const files = [
   "puzzle/member.js?v=185", "puzzle/puzzle.css?v=184", "puzzle/puzzle.js?v=185",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
   "referral115.js?v=123", "repertoire.js", "resize123.css?v=158",
-  "resize123.js?v=158", "result117.js?v=123", "review.js?v=145", "review145.js",
+  "resize123.js?v=158", "result117.js?v=123", "review.js?v=195", "review145.js",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=128",
   "rush.js?v=185", "rush-practice187.js", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",

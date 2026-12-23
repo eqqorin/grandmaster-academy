@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../assets/chess.mjs';
-import {openingCoachPlan} from '../opening-coach182.js';
+import {openingCoachPlan,openingSparringContext} from '../opening-coach182.js';
 import {lessonList} from '../curriculum142.js';
 const today=22008,initial=new Chess().fen();
 function rec(id,side,san,score=80,day=today,fen=initial){
@@ -65,4 +65,16 @@ test('a single opponent reply is not described as a recurring recommendation',()
   const p=openingCoachPlan([rec('solo','w','e4 e5 Nf3 Nc6 Bc4 Nf6')],today);
   assert.equal(p.reply,null);
   assert.doesNotMatch(p.text,/Repeated opponent reply/);
+});
+
+test('sparring starts from the legal recorded reply with the player on move; sparse or invalid evidence is rejected',()=>{
+  const plan=openingCoachPlan([rec('a','b','e4 c6 d4 d5 e5 Bf5'),rec('b','b','e4 c6 d4 d5 Nc3 dxe4')],today);
+  const ctx=openingSparringContext(plan);
+  assert(ctx);assert.equal(ctx.side,'b');assert.equal(ctx.san,'d4');
+  const g=new Chess(ctx.fen);assert.equal(g.turn(),'b');assert.equal(g.get('d4').type,'p');
+  assert(!g.isGameOver());assert(g.moves().includes('d5'));
+  assert.equal(openingSparringContext({...plan,side:'w'}),null);
+  assert.equal(openingSparringContext({...plan,reply:{...plan.reply,count:1}}),null);
+  assert.equal(openingSparringContext({...plan,reply:{...plan.reply,fen:'bogus'}}),null);
+  assert.equal(openingSparringContext({...plan,reply:null}),null);
 });
