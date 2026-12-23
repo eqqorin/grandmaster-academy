@@ -1,6 +1,7 @@
 import { probeScore, replyBand } from "./adaptive172.js";
 import { mountPracticeEntry } from "./practice-entry167.js?v=173";
-import { choosePracticeMove } from "./practice-bot139.js?v=166";
+import { choosePracticeMove } from "./practice-bot139.js?v=177";
+import { practiceSnapshot, uciPosition, restorePractice } from "./practice-history177.js";
 import { liveInput } from "./live-input.js?v=117";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=170";
 import { ideaFor } from "./move-coach.js?v=176";
@@ -50,6 +51,7 @@ try {
     clearTimeout(retireEngine);
     el("engineinfo").textContent = warm ? "Stockfish is thinking…" : "Loading Stockfish 19 Lite…";
     try {
+      const positionCommand=uciPosition(practiceSnapshot(fen,played));
       const w=worker=idleEngine || new Worker(enginePath);
       idleEngine=null;
       const adjust=playMove && adaptive();
@@ -80,7 +82,7 @@ try {
         if (line === "readyok") {
           clearTimeout(deadline);
           deadline=setTimeout(w.onerror,15000);
-          w.postMessage("position fen " + fen);
+          w.postMessage(positionCommand);
           w.postMessage(probing?"go depth 8 movetime 250":"go movetime " + (playMove ? 700 : 1800));
         }
         // The probe only selects a band. Its best move must never reach the board.
@@ -305,6 +307,7 @@ try {
       el("responses").replaceChildren(retry);
     }
     try {
+      const position=practiceSnapshot(fen,played),positionCommand=uciPosition(position);
       const w = (worker = new Worker(enginePath));
       deadline = setTimeout(fail, 60000);
       w.onerror = w.onmessageerror = fail;
@@ -321,7 +324,7 @@ try {
         } else if (s === "readyok") {
           clearTimeout(deadline);
           deadline=setTimeout(fail,20000);
-          w.postMessage("position fen " + fen);
+          w.postMessage(positionCommand);
           w.postMessage("go depth 11 movetime 2500");
         }
         const match = s.match(
@@ -343,12 +346,13 @@ try {
         clearTimeout(deadline);
         const primary = s.split(" ")[1],
           seen = new Set();
+        let board;
+        try{board=restorePractice(Chess,position)}catch{return fail()}
         for (const entry of [...lines.values()].sort(
           (a, b) =>
             Number(b.pv.startsWith(primary)) - Number(a.pv.startsWith(primary)),
         )) {
-          const board = new Chess(fen),
-            moves = [];
+          const moves = [];
           for (const u of entry.pv.trim().split(/\s+/).slice(0, 4)) {
             try {
               moves.push(board.move(u));
@@ -357,6 +361,7 @@ try {
             }
             if (board.isGameOver()) break;
           }
+          for(let i=moves.length;i>0;i--)board.undo();
           if (!moves.length || seen.has(moves[0].lan)) continue;
           seen.add(moves[0].lan);
           variations.push({ ...entry, moves });
@@ -742,6 +747,11 @@ try {
   }
   function tacticalReply(delay){
     const fen=g.fen(),style=boss(),token=request,started=performance.now();
+    let snapshot;
+    try{snapshot=practiceSnapshot(fen,played)}catch{
+      el("engineinfo").textContent="Practice history could not be verified. Undo or restart.";
+      return;
+    }
     let finished=false;
     const current=()=>token===request && !finished && !window.inMatch && bot() && g.fen()===fen;
     function finish(lan){
@@ -757,14 +767,14 @@ try {
       },Math.max(0,delay-(performance.now()-started)));
     }
     function fallback(){
-      if(current())finish(choosePracticeMove(fen,style));
+      if(current())finish(choosePracticeMove(fen,style,Math.random,snapshot));
     }
     try{
-      worker=new Worker(new URL("./practice-bot139.js?v=166",import.meta.url),{type:"module"});
+      worker=new Worker(new URL("./practice-bot139.js?v=177",import.meta.url),{type:"module"});
       worker.onmessage=({data})=>finish(data);
       worker.onerror=worker.onmessageerror=fallback;
       deadline=setTimeout(fallback,2500);
-      worker.postMessage({fen,style});
+      worker.postMessage({fen,style,snapshot});
     }catch{fallback();}
   }
   function schedule() {
@@ -1320,3 +1330,4 @@ try {
   el("astatus").textContent =
     "Chess rules could not load. Check internet and refresh.";
 }
+

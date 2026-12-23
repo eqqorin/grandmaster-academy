@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Chess } from "../assets/chess.mjs";
 import { choosePracticeMove } from "../practice-bot139.js";
+import {practiceSnapshot,uciPosition,restorePractice} from '../practice-history177.js';
 
 // Compare the worker to the independent verbose legal-reply calculation. Each
 // candidate gets identical jitter so ties resolve in move-generation order.
@@ -84,3 +85,40 @@ test('promotes with check instead of allowing a rival promotion and stops on a d
     assert.equal(choosePracticeMove("4k3/8/8/8/8/8/8/R3K3 w - - 100 65",style),null);
   }
 });
+test('practice engine command and fallback retain exact repetition history on both sides',()=>{
+  for(const [start,cycle,check] of [
+    ['R3k3/8/8/8/8/8/8/4K3 b - - 1 1',['Kd7','Ra1','Ke8'],'Ra8+'],
+    ['4k3/8/8/8/8/8/8/r3K3 w - - 1 1',['Kd2','Ra8','Ke1'],'Ra1+'],
+  ]){
+    const g=new Chess(start);
+    const played=[...cycle,check,...cycle].map(s=>g.move(s));
+    const fen=g.fen(),pgn=g.pgn(),snapshot=practiceSnapshot(fen,played);
+    assert.equal(uciPosition(snapshot),'position fen '+start+' moves '+played.map(m=>m.lan).join(' '));
+    assert.equal(restorePractice(Chess,snapshot).pgn(),pgn);
+    const repeat=g.move(check).lan;assert(g.isThreefoldRepetition());g.undo();
+    for(const style of styles){
+      const reply=choosePracticeMove(fen,style,()=>.5,snapshot);
+      assert.notEqual(reply,repeat);assert(g.moves({verbose:true}).some(m=>m.lan===reply));
+    }
+    assert.equal(g.fen(),fen);assert.equal(g.pgn(),pgn);
+    assert.throws(()=>practiceSnapshot(fen,played.slice(1,-1)),/history/);
+    assert.throws(()=>restorePractice(Chess,{...snapshot,fen:start}),/history/);
+    assert.equal(uciPosition(practiceSnapshot(fen,[])),'position fen '+fen);
+  }
+});
+test('custom positions, castling, en passant, underpromotion and undo retain exact UCI moves',()=>{
+  for(const [fen,line,expected] of [
+    ['r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1',['O-O','O-O-O'],['e1g1','e8c8']],
+    ['4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2',['exd6'],['e5d6']],
+    ['4k3/P7/8/8/8/8/8/4K3 w - - 0 1',['a8=N'],['a7a8n']],
+  ]){
+    const g=new Chess(fen),played=line.map(s=>g.move(s));
+    let snapshot=practiceSnapshot(g.fen(),played);
+    assert.deepEqual(snapshot.moves,expected);
+    assert.equal(restorePractice(Chess,snapshot).fen(),g.fen());
+    g.undo();played.pop();snapshot=practiceSnapshot(g.fen(),played);
+    assert.deepEqual(snapshot.moves,expected.slice(0,-1));
+    assert.equal(restorePractice(Chess,snapshot).fen(),g.fen());
+  }
+});
+

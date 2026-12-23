@@ -1,5 +1,6 @@
 // Local practice only. Compute on a private position, never on the UI's game.
 import { Chess } from "./assets/chess.mjs";
+import { restorePractice } from "./practice-history177.js";
 const value={p:1,n:3,b:3,r:5,q:9,k:0};
 function material(game){
   let score=0;
@@ -12,7 +13,7 @@ function material(game){
 // replies even after a queen capture: a different reply can be checkmate.
 function replyRisk(position){
   const replies=position.moves();
-  if(!replies.length||position.isInsufficientMaterial()||position.isDrawByFiftyMoves())return 'draw';
+  if(!replies.length||position.isInsufficientMaterial()||position.isDrawByFiftyMoves()||position.isThreefoldRepetition())return 'draw';
   let worst=0;
   for(const san of replies){
     if(san.endsWith("#"))return 'mate';
@@ -26,16 +27,18 @@ function replyRisk(position){
   }
   return worst;
 }
-export function choosePracticeMove(fen,style,random=Math.random){
-  const game=new Chess(fen);
-  if(game.isInsufficientMaterial()||game.isDrawByFiftyMoves())return null;
+export function choosePracticeMove(fen,style,random=Math.random,snapshot=null){
+  const game=snapshot?restorePractice(Chess,snapshot):new Chess(fen);
+  if(game.fen()!==fen||game.isGameOver())return null;
   const moves=game.moves({verbose:true});
   const mate=moves.find(m=>m.san.endsWith("#"));
   if(mate)return mate.lan;
   const balance=material(game);
   let best=null,score=-Infinity;
   for(const m of moves){
-    const risk=replyRisk(new Chess(m.after));
+    game.move(m.lan);
+    let risk;
+    try{risk=replyRisk(game)}finally{game.undo()}
     const taken=value[m.captured]||0;
     const promotion=m.promotion?value[m.promotion]-1:0;
     const check=m.san.endsWith("+");
@@ -55,5 +58,6 @@ export function choosePracticeMove(fen,style,random=Math.random){
   return best;
 }
 if(typeof WorkerGlobalScope!=="undefined" && self instanceof WorkerGlobalScope){
-  self.onmessage=({data})=>self.postMessage(choosePracticeMove(data.fen,data.style));
+  self.onmessage=({data})=>self.postMessage(choosePracticeMove(data.fen,data.style,Math.random,data.snapshot));
 }
+
