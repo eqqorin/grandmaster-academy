@@ -42,3 +42,17 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
  body.member94 #home #dashboard62 #gate124 #streak78{max-width:78px;font-size:12px;gap:3px}
  #home #gate124 #me78 .welcome206{font-size:11px}
 }
+
+/* Prioritize matchmaking when the home card stacks. */
+@container (width < 720px) {
+ #home #dashboard62 .playStage184 .quickEntry79 {grid-row:1}
+ #home #dashboard62 .playStage184 .preview184 {grid-row:2}
+ @media (max-height:660px) {
+  #home #dashboard62 #coach124 #coachToggle124[aria-expanded=false] {padding:6px 10px;min-height:48px}
+  #home #dashboard62 #coach124 #coachToggle124[aria-expanded=false] .facts124 {display:none}
+  #home #dashboard62 .playStage184 .quickEntry79 {display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+  body[data-ui] #home #dashboard62 .playStage184 .quickEntry79 h1 {grid-area:1/1;margin:0!important;font-size:21px!important}
+  #home #dashboard62 .playStage184 .label79 {grid-area:1/2}
+  #home #dashboard62 .playStage184 :is(.clocks78,#start78) {grid-column:1/-1;margin:0!important}
+ }
+}
