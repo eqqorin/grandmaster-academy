@@ -194,7 +194,7 @@ let adminTicket=0, dashboard, expiry;
 function clearAdmin(){
   adminTicket++;
   clearTimeout(expiry);
-  if(!dashboard?.panel.isConnected)return;
+  if(!dashboard?.panel.parentNode)return;
   dashboard.panel.dispatchEvent(new Event("clearDashboard"));
   dashboard.remove();
 }

@@ -94,6 +94,7 @@ const shell = new Set([
   // imports the controller and requests the dialog on an auth trigger.
   "puzzle/","puzzle/member.js","auth220.html","account.js","config.js","members81.js","age131.js",
   "features123.css","community122.css","studio184.css","layout201.css",
+  "workspace140.css","connection146.css","board-access144.css",
   "return131.js", "index.html", "app.webmanifest", "assets/192.png", "assets/64.png",
   "base122.css","academy122.css","profile-storage.js","board-colors.js","pieces.js",
   "locale90.js","languages90.json","table93.js","referral115.js","landing86.js",

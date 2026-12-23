@@ -108,9 +108,9 @@ async function main(){
     // Both actual live clients must suspend the practice helper, including
     // on reload, with no queued engine or notation suggestion.
     async function assertSuspended171(client){
-      await client.page.waitForFunction(()=>document.getElementById('arena').inert);
+      await client.page.waitForFunction(()=>!document.getElementById('arena') && window.academyViews.parked.getElementById('arena').inert);
       const flags=await client.page.evaluate(()=>{
-        const el=id=>document.getElementById(id);
+        const el=id=>window.academyViews.parked.getElementById(id);
         return [window.inMatch,el('analyze').disabled,el('startSim').disabled,el('learnPanel').hidden,
           el('entryField167').readOnly,el('entrySubmit167').disabled,el('entryField167').value,
           el('learnTip').textContent,el('responses').childElementCount,el('aboard').querySelectorAll('.coachSquare').length];
@@ -179,7 +179,7 @@ async function main(){
       const staffUI=client.page.locator('#adminPanel,#ticketInbox,#broadcast118,#fair126,#admin115');
       assert.equal(await staffUI.count(),0);
       client.staff.enabled=true;
-      await client.page.evaluate(()=>dispatchEvent(new CustomEvent('visit',{detail:'account'})));
+      await client.page.evaluate(()=>window.page('account'));
       await client.page.waitForSelector('#adminPanel:not([hidden])',{state:'attached'});
       assert.equal(await staffUI.count(),5);
       const metrics=await client.page.evaluate(()=>{
@@ -197,6 +197,8 @@ async function main(){
       assert.equal(await staffUI.count(),0);
       console.log('Metrics196',client.touch?'touch':'desktop',JSON.stringify(metrics));
       assert.equal(metrics.length,8);assert.match(metrics[0],/ms/);assert.match(metrics[2],/ms/);
+      await client.page.evaluate(()=>window.page('online'));
+      await client.page.waitForSelector('#match',{state:'attached'});
       assert.equal(await client.page.locator('#match output.running').count(),0);
       const state=await client.page.evaluate(()=>window.inMatch);assert.equal(state,false);
     }

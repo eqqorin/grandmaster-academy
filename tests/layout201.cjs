@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const routes=[...new Set([...fs.readFileSync('index.html','utf8').matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]).concat(['rush','retryGames','explorer','vision','variants','career','course','catalog','catalogtrain','book','road','second97']))];
+const routes=[...new Set([...fs.readFileSync('member220.html','utf8').matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]).concat(['rush','retryGames','explorer','vision','variants','career','course','catalog','catalogtrain','book','road','second97']))];
 
 function inspect(id){
   const root=id?document.getElementById(id):document.body;
