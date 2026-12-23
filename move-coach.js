@@ -54,21 +54,36 @@ function exampleFor(game,legal) {
 
 // Check the actual opponent's legal replies before recommending an idea.
 // Private positions keep the board history and pending input untouched.
-function inspect(move){
-  const next=new Chess(move.after);
-  const replies=next.moves();
-  const mate=replies.find(san=>san.endsWith('#'));
-  const draw=!replies.length?'stalemate':next.isInsufficientMaterial()?'insufficient material':
-    next.isDrawByFiftyMoves()?'the fifty-move rule':'';
-  const hanging=replies.some(san=>san.includes('x'+move.to));
-  return {mate,draw,hanging};
+function inspect(move,historyPosition){
+  const next=historyPosition||new Chess(move.after);
+  if(historyPosition)next.move(move.lan);
+  try{
+    const replies=next.moves();
+    const mate=replies.find(san=>san.endsWith('#'));
+    const draw=!replies.length?'stalemate':next.isInsufficientMaterial()?'insufficient material':
+      next.isDrawByFiftyMoves()?'the fifty-move rule':next.isThreefoldRepetition()?'threefold repetition':'';
+    const hanging=replies.some(san=>san.includes('x'+move.to));
+    return {mate,draw,hanging};
+  }finally{if(historyPosition)next.undo()}
+}
+function reversibleHistory(game){
+  // Three occurrences need at least eight reversible half-moves. A pawn
+  // move or capture resets the counter, so earlier positions are irrelevant.
+  const halfmoves=Number(game.fen().split(' ')[4]);
+  if(halfmoves<7)return null;
+  const history=game.history({verbose:true}).slice(-halfmoves);
+  if(history.length<7)return null;
+  const copy=new Chess(history[0].before);
+  for(const m of history)copy.move(m.lan);
+  return copy;
 }
 export function ideaFor(game){
   const legal=game.moves({verbose:true});
   if(!legal.length||game.isInsufficientMaterial()||game.isDrawByFiftyMoves()||game.isThreefoldRepetition())return null;
   const original=exampleFor(game,legal),candidate=original.move;
   if(candidate.san.endsWith('#'))return original;
-  const warning=inspect(candidate);
+  const historyPosition=reversibleHistory(game);
+  const warning=inspect(candidate,historyPosition);
   if(!warning.mate&&!warning.draw)return original;
   const side=game.turn()==='w'?'Black':'White';
   const idea=(move,question,why)=>({move,question,answer:move.san+' · '+why});
@@ -84,7 +99,7 @@ export function ideaFor(game){
   const alternatives=legal.filter(m=>m!==candidate).sort((a,b)=>weight(b)-weight(a));
   let fallback=null,draw=null;
   for(const move of alternatives){
-    const check=inspect(move);
+    const check=inspect(move,historyPosition);
     if(check.draw){draw??={move,reason:check.draw};continue}
     if(check.mate)continue;
     fallback??=move;
@@ -106,3 +121,4 @@ export function ideaFor(game){
     candidate.san+' would draw by '+warning.draw+'. '+fallback.san+' keeps the game going.');
   return idea(candidate,'How can you secure a draw?','This move draws by '+warning.draw+'.');
 }
+
