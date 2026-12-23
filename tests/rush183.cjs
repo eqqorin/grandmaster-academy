@@ -27,7 +27,7 @@ for(const row of rows){
     await db.exec(fs.readFileSync('supabase/migrations/202612190005_rush.sql','utf8'));
     await db.exec(execFileSync('node',['tools/rush-bank.mjs'],{encoding:'utf8',maxBuffer:8*1024*1024}));
     await db.exec(fs.readFileSync('supabase/migrations/202612190006_phases.sql','utf8'));
-    await db.exec(fs.readFileSync('tests/fixtures/rush-fair183.sql','utf8'));
+    await db.exec(fs.readFileSync('supabase/migrations/20261223061901_rush_fair183.sql','utf8'));
     await db.query('select setseed(0.42)');
     assert.equal((await db.query('select count(*)::int n from academy.rush_bank')).rows[0].n,1395);
     browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});

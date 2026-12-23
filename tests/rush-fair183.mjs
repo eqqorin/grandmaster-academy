@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {Chess} from '../assets/chess.mjs';
 const rows=JSON.parse(readFileSync('assets/problems.json','utf8'));
-const sql=readFileSync('tests/fixtures/rush-fair183.sql','utf8');
+const sql=readFileSync('supabase/migrations/20261223061901_rush_fair183.sql','utf8');
 test('all alternate mates score, duplicate positions cannot recur, and private solution data is inaccessible',async()=>{
  const db=new PGlite();
  try{
