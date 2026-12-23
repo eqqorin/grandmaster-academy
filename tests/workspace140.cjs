@@ -140,6 +140,14 @@ async function check(browser,w,homeOnly=false){
     await arena167.getByText('Type a move',{exact:true}).click();
     const input167=arena167.getByLabel('Practice move',{exact:true}),info167=arena167.locator('#entryStatus167');
     await info167.getByText('White to move.',{exact:true}).waitFor();
+    for(const [query,expect] of [['?e2',/White pawn on e2.*e3.*e4/],['?black',/king on e8/],['?last',/No moves yet/],['?e4',/e4 is empty/]]){
+      await input167.fill(query);await input167.press('Enter');
+      await info167.getByText(expect).waitFor();
+      assert.equal(await arena167.locator('#ahistory').textContent(),'');
+      assert.equal(await input167.inputValue(),'');
+      assert(await input167.evaluate(e=>e===document.activeElement));
+    }
+    await fit('Practice board reader');
     await input167.fill('e5');await input167.press('Enter');
     await info167.getByText(/No matching legal move/).waitFor();
     assert.equal(await input167.getAttribute('aria-invalid'),'true');
@@ -147,12 +155,17 @@ async function check(browser,w,homeOnly=false){
     await input167.fill('e4');await input167.press('Enter');
     await info167.getByText('White played e4. Black to move.',{exact:true}).waitFor();
     assert(await input167.evaluate(e=>e===document.activeElement));
+    await input167.fill('?last');await input167.press('Enter');
+    await info167.getByText(/White pawn from e2 to e4.*Black to move/).waitFor();
+    assert.equal(await arena167.locator('#ahistory').textContent(),'1. e4');
     await input167.fill('c7c5');await arena167.locator('#entrySubmit167').click();
     await info167.getByText('Black played c5. White to move.',{exact:true}).waitFor();
     assert.equal(await arena167.locator('#ahistory').textContent(),'1. e4 c5');
     await input167.fill('Nf3');await arena167.locator('#aundo').click();
     assert.equal(await input167.inputValue(),'');
     await arena167.locator('#aflip').click();
+    await input167.fill('?e7');await input167.press('Enter');
+    await info167.getByText(/Black pawn on e7.*e6.*e5/).waitFor();
     await input167.fill('e5');await input167.press('Enter');
     assert.equal(await arena167.locator('#ahistory').textContent(),'1. e4 e5');
     await fit('Practice keyboard moves');

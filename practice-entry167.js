@@ -11,6 +11,51 @@ export function parsePracticeMove(game,raw){
     m.lan===input:m.san===input||m.san.replace(/[+#]$/,'')===input);
   return match.length===1?match[0]:null;
 }
+// Read-only queries share the keyboard move form. Only an explicit question
+// mark selects this path, so a bare pawn move such as e4 keeps its meaning.
+const pieceNames={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+const sideName=c=>c==='w'?'White':'Black';
+function moveText(m){
+  let label=m.flags.includes('k')?'castle kingside':m.flags.includes('q')?'castle queenside':
+    (m.captured?'capture on ':'')+m.to;
+  if(m.flags.includes('e'))label+=' en passant';
+  if(m.promotion)label+=' promote to '+pieceNames[m.promotion];
+  if(m.san.endsWith('#'))label+=' checkmate';
+  else if(m.san.endsWith('+'))label+=' check';
+  return label;
+}
+export function inspectPractice(game,raw){
+  const q=String(raw??'').trim().toLowerCase();
+  if(!q.startsWith('?'))return null;
+  const turn=sideName(game.turn())+' to move.'+(game.isCheck()?' In check.':'');
+  if(q==='?turn')return turn;
+  if(q==='?last'){
+    const m=game.history({verbose:true}).at(-1);
+    if(!m)return 'No moves yet. '+turn;
+    if(m.flags.includes('k')||m.flags.includes('q'))return sideName(m.color)+' castled '+(m.flags.includes('k')?'kingside':'queenside')+'. '+turn;
+    const action=m.captured?' captured a '+pieceNames[m.captured]+' on ':' to ';
+    const detail=m.promotion?' and promoted to '+pieceNames[m.promotion]:m.flags.includes('e')?' en passant':'';
+    return sideName(m.color)+' '+pieceNames[m.piece]+' from '+m.from+action+m.to+detail+'. '+turn;
+  }
+  if(q==='?white'||q==='?black'){
+    const color=q[1],pieces=game.board().flat().filter(p=>p?.color===color);
+    const groups=[];
+    for(const [type,label] of Object.entries(pieceNames)){
+      const squares=pieces.filter(p=>p.type===type).map(p=>p.square).sort();
+      if(squares.length)groups.push((squares.length>1?label+'s':'a '+label)+' on '+squares.join(', '));
+    }
+    return sideName(color)+' has '+groups.join(', ')+'.';
+  }
+  if(/^\?[a-h][1-8]$/.test(q)){
+    const sq=q.slice(1),p=game.get(sq);
+    if(!p)return sq+' is empty. '+turn;
+    const description=sideName(p.color)+' '+pieceNames[p.type]+' on '+sq+'. ';
+    if(p.color!==game.turn())return description+turn;
+    const moves=game.moves({square:sq,verbose:true}).map(moveText);
+    return description+(moves.length?'Legal moves include '+moves.join(', ')+'.':'No legal moves for this piece.');
+  }
+  return 'Use ?e2 for a square and legal moves, ?white or ?black for pieces, ?turn for check and turn, or ?last for the last move.';
+}
 export function mountPracticeEntry({form,field,button,status,state,commit}){
   // The move form is optional. A stale shell or embedded practice board
   // should still initialize its chess and puzzle controls without it.
@@ -45,6 +90,12 @@ export function mountPracticeEntry({form,field,button,status,state,commit}){
     const s=state();
     if(!panel.open||form.closest('[hidden],.hidden,[inert]')||form.ownerDocument.querySelector('dialog[open]'))return;
     if(blocked(s)||previousGame!==s.game||previousPly!==s.ply){sync(true);return}
+    const answer=inspectPractice(s.game,field.value);
+    if(answer!==null){
+      field.value='';field.removeAttribute('aria-invalid');
+      status.textContent=answer;
+      field.focus({preventScroll:true});return;
+    }
     const move=parsePracticeMove(s.game,field.value);
     if(!move){
       status.textContent='No matching legal move. Use Nf3 or g1f3. Include the piece for promotion, such as e8=Q.';

@@ -1,5 +1,5 @@
 import { probeScore, replyBand } from "./adaptive172.js";
-import { mountPracticeEntry } from "./practice-entry167.js";
+import { mountPracticeEntry } from "./practice-entry167.js?v=173";
 import { choosePracticeMove } from "./practice-bot139.js?v=166";
 import { liveInput } from "./live-input.js?v=117";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=170";

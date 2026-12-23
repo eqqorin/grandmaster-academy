@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../assets/chess.mjs';
-import {parsePracticeMove,mountPracticeEntry} from '../practice-entry167.js';
+import {inspectPractice,parsePracticeMove,mountPracticeEntry} from '../practice-entry167.js';
 test('accepts one legal SAN or coordinate move, without changing the board',()=>{
  const game=new Chess(),fen=game.fen();
  for(const input of ['Nf3',' g1f3 ','G1F3'])assert.equal(parsePracticeMove(game,input).lan,'g1f3');
@@ -33,4 +33,37 @@ test('special moves, checks and underpromotions are explicit',()=>{
 
 test('older shells without the optional form still mount practice safely',()=>{
   for(const form of [null,{}, {closest:()=>null}])assert.doesNotThrow(()=>mountPracticeEntry({form})());
+});
+
+test('board queries give color, squares, legal moves and last move without moving',()=>{
+ const g=new Chess();
+ for(const input of ['','Nf3','e4','g1f3','Bxc3'])assert.equal(inspectPractice(g,input),null);
+ assert.match(inspectPractice(g,'?'),/\?white/);
+ assert.match(inspectPractice(g,'?g1'),/White knight on g1.*f3.*h3|White knight on g1.*h3.*f3/);
+ assert.match(inspectPractice(g,' ?WHITE '),/king on e1.*knights on b1, g1.*pawns on a2/);
+ assert.match(inspectPractice(g,'?black'),/queen on d8/);
+ assert.equal(inspectPractice(g,'?e4'),'e4 is empty. White to move.');
+ assert.match(inspectPractice(g,'?last'),/No moves yet/);
+ assert.match(inspectPractice(g,'?a1'),/No legal moves/);
+ assert.match(inspectPractice(g,'?a7'),/Black pawn on a7. White to move/);
+ assert.equal(g.history().length,0);
+ g.move('e4');const fen=g.fen();
+ assert.match(inspectPractice(g,'?last'),/White pawn from e2 to e4.*Black to move/);
+ assert.equal(inspectPractice(g,'?turn'),'Black to move.');
+ assert.equal(g.fen(),fen);assert.deepEqual(g.history(),['e4']);
+});
+test('board reader calls out castling, en passant, checks, promotions and pinned pieces',()=>{
+ const c=new Chess('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1');
+ assert.match(inspectPractice(c,'?e1'),/castle kingside/);
+ assert.match(inspectPractice(c,'?e1'),/castle queenside/);
+ c.move('O-O-O');assert.match(inspectPractice(c,'?last'),/White castled queenside/);
+ const ep=new Chess('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2');
+ assert.match(inspectPractice(ep,'?e5'),/capture on d6 en passant/);
+ ep.move('exd6');assert.match(inspectPractice(ep,'?last'),/captured a pawn on d6 en passant/);
+ const p=new Chess('8/k1P5/2K5/8/8/8/8/8 w - - 0 1');
+ assert.match(inspectPractice(p,'?c7'),/promote to knight check/);
+ const pin=new Chess('k3r3/8/8/8/8/8/4N3/4K3 w - - 0 1');
+ assert.match(inspectPractice(pin,'?e2'),/No legal moves/);
+ const check=new Chess('k3r3/8/8/8/8/8/8/4K3 w - - 0 1');
+ assert.match(inspectPractice(check,'?turn'),/In check/);
 });
