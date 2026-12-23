@@ -55,6 +55,10 @@ async function main(){
         if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
         if(!url.hostname.endsWith('.supabase.co'))return route.abort();
         if(url.pathname==='/auth/v1/user')return send(user);
+        if(url.pathname.endsWith('academy_admin_summary'))return send({
+          role:'admin',online:2,members:2,playing:0,waiting:0,newAccounts:0,synced:0,
+          accounts:2,profiles:2,saved:0,results:{today:1,total:1,rated:1,draws:0,mates:1,timeouts:0}
+        });
         if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
           const body=req.postDataJSON();
@@ -171,13 +175,18 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      assert.equal(await client.page.locator('#adminPanel,#metrics196,#ticketInbox').count(),0);
+      assert.equal(await client.page.locator('#match output.running').count(),0);
+      assert.equal(await client.page.evaluate(()=>window.inMatch),false);
+      await client.page.evaluate(()=>window.dispatchEvent(new CustomEvent('visit',{detail:'account'})));
+      await client.page.locator('#adminStats .adminMetric').first().waitFor({state:'attached'});
       const metrics=await client.page.evaluate(()=>{
         const root=document.getElementById('metrics196');
         const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
-        const open=panel.open,hidden=panel.hidden,prior=box.open;
-        panel.hidden=false;panel.open=box.open=true;box.dispatchEvent(new Event('toggle'));
+        if(panel.hidden)throw Error('Verified dashboard was not mounted');
+        panel.open=box.open=true;box.dispatchEvent(new Event('toggle'));
         const data=[...root.children].map(el=>el.innerText||el.textContent);
-        panel.hidden=hidden;panel.open=open;box.open=prior;box.dispatchEvent(new Event('toggle'));
+        window.dispatchEvent(new CustomEvent('visit',{detail:'online'}));
         return data;
       });
       console.log('Metrics196',client.touch?'touch':'desktop',JSON.stringify(metrics));
