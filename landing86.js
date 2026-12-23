@@ -176,6 +176,87 @@
     "r1b1kbnr/ppppqppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
     "r1b1kbnr/ppppqppp/8/n3p2Q/2B1P3/2P5/PP1P1PPP/RNB1K1NR"
   ];
+  // Reuse the review positions from White's side without loading the member app.
+  el("tryMate").onclick=()=>{
+    const template=el("mateTemplate");
+    const dialog=template.content.firstElementChild.cloneNode(true);
+    const board=dialog.querySelector("#mateBoard");
+    const status=dialog.querySelector("#mateStatus");
+    const reset=dialog.querySelector("#resetMate");
+    const names=["king","queen","rook","bishop","knight","pawn"];
+    let selected,solved;
+
+    function play(button){
+      if(solved)return;
+      const square=button.parentElement.dataset.at;
+      if(selected)selected.setAttribute("aria-pressed","false");
+      if(button.dataset.white){
+        selected=button===selected?null:button;
+        if(selected)selected.setAttribute("aria-pressed","true");
+        status.textContent=selected?square+" selected. Choose a destination.":"Choose a white piece.";
+        return;
+      }
+      if(!selected){
+        status.textContent="Choose a white piece first.";
+        return;
+      }
+      if(selected.parentElement.dataset.at==="h5" && square==="f7"){
+        draw(true);
+        reset.focus({preventScroll:true});
+      }else{
+        selected=null;
+        status.textContent="Try again. Which piece can give mate?";
+      }
+    }
+
+    function draw(won){
+      solved=won;
+      selected=null;
+      fill(board,diagrams[won?2:1],won?"h5f7":"g8f6",false);
+      status.textContent=won?"4. Qxf7# · "+t("mate")+"!":"Choose a white piece, then its destination.";
+      for(const cell of board.children){
+        const piece=cell.querySelector("svg");
+        const index=piece?Number(piece.dataset.sculpt):-1;
+        const white=index>=0 && index<6;
+        const button=node("button");
+        const description=piece?(white?"White ":"Black ")+names[index%6]:"empty";
+        button.setAttribute("aria-label",cell.dataset.at+" "+description);
+        if(white){
+          button.dataset.white="true";
+          button.setAttribute("aria-pressed","false");
+        }
+        button.disabled=won;
+        button.tabIndex=cell.dataset.at==="e4"?0:-1;
+        button.onclick=()=>play(button);
+        cell.append(button);
+      }
+    }
+    // One tab stop for the board. Arrow keys move between squares.
+    board.onkeydown=event=>{
+      const delta={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1}[event.key];
+      if(!delta)return;
+      event.preventDefault();
+      const cells=Array.from(board.children);
+      const i=cells.indexOf(event.target.parentElement);
+      if((delta===1 && i%8===7)||(delta===-1 && i%8===0))return;
+      cells[i+delta]?.querySelector("button").focus();
+    };
+    board.onfocusin=event=>{
+      board.querySelector('[tabindex="0"]').tabIndex=-1;
+      event.target.tabIndex=0;
+    };
+    reset.onclick=()=>{
+      draw(false);
+      board.querySelector('[tabindex="0"]').focus({preventScroll:true});
+    };
+    dialog.querySelector("#closeMate").onclick=()=>dialog.close();
+    dialog.onclose=()=>dialog.remove();
+    draw(false);
+    refresh(dialog);
+    template.after(dialog);
+    dialog.showModal();
+  };
+
   // Black is at the bottom, as in the corresponding member review.
   function diagram(id,n,move,caption,lines,mark=""){
     const board=el(id);

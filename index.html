@@ -584,7 +584,7 @@
   <script defer src="locale90.js?v=220"></script>
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="referral115.js?v=220"></script>
-  <script defer src="landing86.js?v=220"></script>
+  <script defer src="landing86.js?v=222"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
   <link rel="stylesheet" href="features123.css?v=169" />
   <link rel="stylesheet" href="workspace140.css?v=212" />
@@ -602,6 +602,25 @@
     #welcomeIssue221 {padding:12px; border:1px solid var(--ui-line);border-radius:12px;overflow-wrap:anywhere}
     #welcomeIssue221 button {margin:4px}
     #guessStatus88 progress,#empty96 progress {max-width:100%;accent-color:var(--ui-accent)}
+    #landing86 #tryMate {
+      color:var(--gold);border:1px solid currentColor;padding:9px 16px;min-height:50px;
+    }
+    #landing86 #tryMate:hover {background:var(--tint)}
+    #landing86 #mateDemo {
+      box-sizing:border-box;width:min(94vw,560px,calc(100dvh - 120px));min-width:min(94vw,260px);
+      margin:auto;padding:0 12px;background:var(--panel);color:var(--cream);
+      border:1px solid var(--rule);border-radius:16px;font:600 15px/1.4 var(--sans);
+    }
+    #mateDemo::backdrop {background:#080713bf}
+    #mateDemo .mateRow {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}
+    #landing86 #mateDemo .mateRow button {min-width:44px;color:var(--gold)}
+    #landing86 #closeMate {font-size:24px}
+    #landing86 #mateBoard button {
+      position:absolute;inset:0;width:100%;height:100%;min-height:0;min-width:0;
+      border-radius:0;outline-offset:-4px;touch-action:manipulation;
+    }
+    #landing86 #mateBoard button:focus-visible {outline:3px solid #15294a}
+    #mateBoard button[aria-pressed=true] {background:#ffe60055;box-shadow:inset 0 0 0 4px #865200}
   </style>
 </head>
   <body class="locked81 visit86">
@@ -627,7 +646,6 @@
         <p id="message90" role="status"></p>
       </dialog></template>
     </div>
-      <div class="info131" role="navigation" aria-label="Academy information"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></div>
     </div>
     <div role="main">
       <div class="hero86 shell86">
@@ -648,6 +666,20 @@
           <p><span data-t="intro">Find the move that changed your game. Try it again with your personal coach.</span></p>
           <div class="actions86">
             <button class="gold86" id="explore90" data-practice="home"><span data-t="explore">Explore the Academy</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button id="tryMate" aria-haspopup="dialog" lang="en">Try Interactive Demo</button>
+            <template id="mateTemplate">
+              <dialog id="mateDemo" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
+                <div class="mateRow">
+                  <strong id="mateTitle">White to move · Mate in one</strong>
+                  <button id="closeMate" aria-label="Close" data-label="close">×</button>
+                </div>
+                <div id="mateBoard" class="diagram86" role="group" aria-labelledby="mateTitle"></div>
+                <div class="mateRow">
+                  <span id="mateStatus" role="status"></span>
+                  <button id="resetMate">Reset</button>
+                </div>
+              </dialog>
+            </template>
             <button class="link86" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
           <div class="quick90">
