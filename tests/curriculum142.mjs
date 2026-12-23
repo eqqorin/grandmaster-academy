@@ -7,10 +7,10 @@ import {master} from '../progress141.js';
 import {bank} from '../curriculum-bank142.js';
 import {lessonList,studyList,studyDoc,lessonDoc,startLesson,recommendLesson,lessonReviews,nextReviewSchedule,mountLessonReview,mountAcademyStudies,mountCurriculum} from '../curriculum142.js';
 
-test('108 multi-chapter guides, 216 distinct interactive lessons and 268 total course lessons',()=>{
-  assert.equal(lessonList.length,216);
-  assert.equal(studyList.length,108);
-  assert.equal(courses.length+master.length+lessonList.length,268);
+test('112 multi-chapter guides, 224 distinct interactive lessons and 276 total course lessons',()=>{
+  assert.equal(lessonList.length,224);
+  assert.equal(studyList.length,112);
+  assert.equal(courses.length+master.length+lessonList.length,276);
   assert.equal(new Set(studyList.map(t=>t.focus)).size,18);
   const items=[...studyList,...lessonList];
   assert.equal(new Set(items.map(t=>t.id)).size,items.length);
@@ -82,12 +82,12 @@ test('every position is distinct, every move is legal, every question has feedba
       if(unit.focus.startsWith('mateIn'))assert.equal(g.isCheckmate(),true);
     }
   }
-  assert.equal(roots.size,756);
+  assert.equal(roots.size,784);
   assert.equal(alternates,14);
   console.log({plies,alternates,questions,positions:roots.size});
 });
 test('opening and tactical guide PGN round trip preserves notes, arrows and all moves',()=>{
-  for(const id of ['opening-1','fork-2','pawnEndgame-6','mateIn3-2']){
+  for(const id of ['opening-1','opening-7','opening-8','opening-9','opening-10','fork-2','pawnEndgame-6','mateIn3-2']){
     const doc=studyDoc(id);
     const read=parsePGN(exportPGN(doc));
     assert.deepEqual(read.map(c=>c.root),doc.chapters.map(c=>c.root));
@@ -322,4 +322,10 @@ test('spaced review advances only on a due no-hint pass, caps at 60 days, and re
   assert.deepEqual(nextReviewSchedule(legacy,day+7,true,true),{stage:3,due:day+21});
   const corrupt=[day,3,4,4,1,day,5,999999];
   assert.equal(lessonReviews({'opening-1-a':corrupt},day)[0].due,day+7);
+});
+
+test('four added opening tracks preserve the six original IDs and expose both lessons',()=>{
+  const expected=['Italian Game','Ruy Lopez','Open Sicilian','French Defense','Queen’s Gambit','King’s Indian Defense','Caro-Kann Defense','Scotch Game','London System','English Opening'];
+  assert.deepEqual(studyList.filter(x=>x.focus==='opening').map(x=>[x.id,x.title]),expected.map((title,i)=>['opening-'+(i+1),title]));
+  for(let i=7;i<=10;i++){const id='opening-'+i;assert.equal(lessonDoc(id+'-a').chapters.length,2);assert.equal(lessonDoc(id+'-b').chapters.length,2)}
 });

@@ -48,7 +48,7 @@ const side=c=>c==='w'?'White':'Black';
 const other=c=>c==='w'?'b':'w';
 const level=r=>r<1000?'Beginner':r<1500?'Intermediate':r<2100?'Advanced':'Master';
 const levels=['Beginner','Intermediate','Advanced','Master'];
-const openingRatings=[600,850,1100,1250,1500,1650];
+const openingRatings=[600,850,1100,1250,1500,1650,850,900,750,1350];
 const cues={
   long:'Calculate at least four moves of your own.',longer:'Calculate at least five moves of your own.',
   short:'Find two precise moves of your own.'
@@ -60,7 +60,7 @@ function idea(tag){
 }
 export const studyList=[],lessonList=[];
 for(const [focus,[track,theme,a,b,topics]] of Object.entries(tracks)){
-  for(let index=0;index<6;index++){
+  for(let index=0;index<(focus==='opening'?openings.length:bank[focus].length);index++){
     const intro=focus==='opening'?openings[index]:null;
     const [tag,rows]=intro?['',intro[4]]:bank[focus][index];
     const id=focus+'-'+(index+1),title=intro?intro[0]:topics[index];
@@ -395,7 +395,7 @@ function catalogue(parent,api,study){
   const header=add(box,'div','','head142');
   add(header,'h3',study?'Academy studies':'Lesson library');
   const passedCount=lessonList.filter(l=>passed(data,l.id)).length;
-  add(header,'small',study?'108 guides · 18 topics':passedCount+' of '+items.length+' passed');
+  add(header,'small',study?studyList.length+' guides · '+Object.keys(tracks).length+' topics':passedCount+' of '+items.length+' passed');
   if(study)add(box,'p','Three annotated positions in each guide. Explore the moves or try them on the board.');
   else{
     const meter=add(box,'progress');meter.max=items.length;meter.value=passedCount;
@@ -448,7 +448,7 @@ function catalogue(parent,api,study){
       if(!study){
         const last=data[t.id];
         add(text,'small',last?(passed(data,t.id)?'✓ Passed':'Retry')+' · Last run '+last[2]+'/'+last[3]:
-          'Lesson '+(t.index*2+t.part+1)+' of 12 · '+(t.part?'Apply':'Learn'));
+          'Lesson '+(t.index*2+t.part+1)+' of '+(2*(t.focus==='opening'?openings.length:bank[t.focus].length))+' · '+(t.part?'Apply':'Learn'));
       }
       add(card,'p',t.goal);
       const actions=add(card,'div','','row140');

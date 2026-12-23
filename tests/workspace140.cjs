@@ -536,7 +536,7 @@ async function check(browser,w,homeOnly=false){
       await click(edit,move==='c1d2'?'Finish':'Next position');
     }
     await click(edit,'‹ Lessons');
-    await practice.getByText(/1 of 216 passed/).waitFor();
+    await practice.getByText(/1 of 224 passed/).waitFor();
     const recall=practice.locator('.recall150');
     await recall.getByText(/All caught up. Next review in 1 day/).waitFor();
     await page.evaluate(async()=>{
@@ -557,7 +557,7 @@ async function check(browser,w,homeOnly=false){
     }
     await click(edit,'‹ Lessons');
     await recall.getByText(/Retry · Last run 0\/4/).waitFor();
-    await practice.getByText(/1 of 216 passed/).waitFor();
+    await practice.getByText(/1 of 224 passed/).waitFor();
 
     await page.evaluate(()=>page('coach'));
     active=true;
