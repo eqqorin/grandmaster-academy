@@ -46,7 +46,8 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
       tiles.find(t=>t.dataset.square===(tiles[0].dataset.square==='a8'?'e2':'e7')&&!t.disabled)||tiles.find(t=>!t.disabled);
     if(!previous)return;
     for(const t of tiles){
-      if(t.tabIndex!==(t===previous?0:-1))t.tabIndex=t===previous?0:-1;
+      const index=t===previous?'0':'-1';
+      if(t.getAttribute('tabindex')!==index)t.setAttribute('tabindex',index);
       describe(t);
     }
     if(!root.hasAttribute('data-keyboard144')){
