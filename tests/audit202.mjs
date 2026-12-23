@@ -51,6 +51,11 @@ for(const file of files){
     console.log('HTML202',file);
     const base=s.match(/<base\s+href=["']([^"']+)["']/i)?.[1]||file;
     for(const [,url] of s.matchAll(/\s(?:src|href|poster)=["']([^"']+)["']/gi))check(base,url);
+    for(const [tag] of s.matchAll(/<img\b[^>]*>/gi)){
+      const src=tag.match(/\ssrc\s*=\s*["']([^"']*)["']/i)?.[1]?.trim();
+      if(!src || new URL(src,new URL(base,'https://gmacademy.app/')).pathname.endsWith('/'))
+        failures.push(file+' invalid image: '+tag);
+    }
     const seen=new Set();
     for(const [,id] of s.matchAll(/\sid=["']([^"']+)["']/g)){
       if(seen.has(id))failures.push(file+' duplicate ID '+id);seen.add(id);
