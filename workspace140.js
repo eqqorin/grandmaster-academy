@@ -119,13 +119,14 @@ async function ask(ctx){
   }
   if(!await permit())return;
   try{
-    const {mountCoach}=await import('./coach140.js?v=153');
+    const {mountCoach}=await import('./coach140.js?v=193');
     if(body!==coach||locked())return;
     check=setInterval(permit,15000);
     body.replaceChildren();
     closing=mountCoach(body,{...ctx,allowed:()=>coach===body&&!locked()&&Date.now()<deadline,
       rating:get('rating',800),
       onMistakes:()=>{dismiss();listed('practice')},
+      onOpeningPosition:ctx=>{dismiss();analyzePosition(ctx)},
       onPractice:(id,recall=false)=>{
         dismiss();
         if(id){startLesson(id,train,{recall});return}

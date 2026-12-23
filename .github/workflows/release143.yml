@@ -1,4 +1,4 @@
-name: v192 coaching and analysis parity checks
+name: v193 opening evidence and Match Desk polish
 on:
   push:
     branches: [release-v143-parity]

@@ -429,6 +429,9 @@ export function mountCoach(host,options={}){
         const group=add(parent,"div",null,"c14-tools");
         if(daily?.lesson)button(group,"Train this focus",()=>{if(safe())options.onPractice(daily.lesson,daily.recall);});
         if(daily?.pending&&options.onMistakes)button(group,"Open my review positions",()=>{if(safe())options.onMistakes();});
+        if(repertoire?.reply&&options.onOpeningPosition)button(group,"Analyze after "+repertoire.reply.san,()=>{
+          if(safe())options.onOpeningPosition({fen:repertoire.reply.fen,title:repertoire.title+" · after "+repertoire.reply.san});
+        });
         button(group,label,()=>{
           if(safe())options.onPractice(repertoire?.lesson??null);
         });

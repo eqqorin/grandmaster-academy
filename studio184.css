@@ -390,3 +390,28 @@ body.member94[data-ui] #dashboard62 #gate124 {background:var(--ui-panel)!importa
 #tools185 .controls {display:flex;flex-wrap:wrap;gap:6px}
 #tools185 :is(button,select) {flex:1 1 auto;width:auto;min-height:44px}
 #tools185 small {display:block;line-height:1.4;margin-top:6px}
+
+/* Final legacy-accent cleanup after inspecting the live Match Desk. */
+body[data-ui] #online #lobby #casual.primary:not([hidden]) {
+  background:var(--ui-action)!important;color:var(--ui-ink)!important;
+  background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;
+}
+body[data-ui] #online #lobby #rated:not([hidden]) {
+  background:var(--control78)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;
+}
+body[data-ui] #online #lobby #quick79 .clock79 button[aria-pressed=true] {
+  border-color:var(--ui-accent)!important;box-shadow:none!important;
+}
+body[data-ui] #online #lobby .clock79.Blitz svg {color:var(--ui-accent)!important}
+body[data-ui] main .board {border-color:var(--ui-line)!important}
+body.member94[data-ui] main :is(.libraryHead71,.head70,.matchHeader) h2::before,
+body.member94[data-ui] main :is(#watch,#players,#settings,#support) .panel:first-child>h2:first-child::before,
+body.member94[data-ui] main :is(#progress,#circle,#activity66)>h2::before,
+body.member94[data-ui] main :is(#accountTitle81,#openingDrills h2)::before {
+  content:none!important;
+}
+@media(min-width:981px){
+  body[data-ui] #lobby .setup79 {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  body[data-ui] #lobby .seat79 {grid-column:1;grid-row:1}
+  body[data-ui] #lobby .matchStart {grid-column:2;grid-row:1}
+}
