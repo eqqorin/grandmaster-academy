@@ -38,13 +38,20 @@ export function positionSearch(load=fetchAsset){
     const {game,key}=canonicalPosition(fen);
     const m=await (manifest??=load('manifest.json','json').then(validateManifest).catch(e=>{manifest=null;throw e}));
     const i=part(key);
-    if(!cache.has(i)){
+    let job=cache.get(i);
+    if(job){
+      // Refresh recency even for an in-flight hit. Keep popular opening
+      // shards warm and let simultaneous requests share the same download.
+      cache.delete(i);cache.set(i,job);
+    }else{
       if(cache.size>=4)cache.delete(cache.keys().next().value);
-      const job=load(i+'.bin','arrayBuffer').catch(e=>{if(cache.get(i)===job)cache.delete(i);throw e});
+      job=load(i+'.bin','arrayBuffer');
       cache.set(i,job);
     }
-    try{return readMatches(await cache.get(i),m.sizes[i],key,game)}
-    catch(e){cache.delete(i);throw e}
+    try{return readMatches(await job,m.sizes[i],key,game)}
+    // A slow, evicted request may finish after a newer request for the same
+    // shard. A failure must only discard the exact failed cache entry.
+    catch(e){if(cache.get(i)===job)cache.delete(i);throw e}
   };
 }
 export const searchPosition=positionSearch();
@@ -94,3 +101,4 @@ export async function getTablebase(fen,{signal,request=fetch}={}){
     return interpretTablebase(game,await r.json());
   }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
 }
+
