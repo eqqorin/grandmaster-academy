@@ -1,10 +1,10 @@
 import {onDashboard} from "./bindings218.js";
 import { mountTraining117 } from "./training117.js?v=170";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 import { rpc } from "./gallery.js?v=123";
 import { challenge112 } from "./challenge112.js?v=123";
 
-const byId=id=>document.getElementById(id);
+const byId=id=>(globalThis.academyViews ?? document).getElementById(id);
 const dlg=byId("club117"), notice=byId("notices117");
 const request=(op,payload={})=>rpc("academy_club117",{op,payload});
 const title={session:"Founder’s Challenge",training:"Training"};
@@ -144,7 +144,7 @@ async function open(tab){
 }
 dlg.addEventListener("close",()=>{if(!dlg.open){clearTimeout(boundary);dlg.querySelector(".content115")?.remove();}});
 window.addEventListener("club117",e=>open(e.detail));
-for(const b of document.querySelectorAll("[data-club117]"))b.onclick=()=>open(b.dataset.club117);
+for(const b of (globalThis.academyViews ?? document).querySelectorAll("[data-club117]"))b.onclick=()=>open(b.dataset.club117);
 for(const name of ["visit","identityChanged","liveStart","pagehide"])window.addEventListener(name,()=>dlg.close());
 
 // Lightweight, count-only notifications. Never cache another member's inbox.

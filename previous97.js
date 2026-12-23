@@ -12,7 +12,7 @@ window.previousPuzzle97 = function ({fen, moves, title}, group = "regular") {
   if (group === "daily" || group === "trio") {
     recordPuzzle99({...puzzle, mode:group === "daily" ? "Daily puzzle" : "Daily Three"}, "solved");
   }
-  for (const slot of document.querySelectorAll("[data-previous97]")) {
+  for (const slot of (globalThis.academyViews ?? document).querySelectorAll("[data-previous97]")) {
     if (slot.dataset.previous97 !== group) continue;
     const status = document.createElement("span");
     status.setAttribute("role","status");
@@ -39,7 +39,7 @@ window.previousPuzzle97 = function ({fen, moves, title}, group = "regular") {
   }));
 };
 window.addEventListener("identityChanged", () => {
-  for (const slot of document.querySelectorAll("[data-previous97]")) {
+  for (const slot of (globalThis.academyViews ?? document).querySelectorAll("[data-previous97]")) {
     slot.hidden = true;
     slot.replaceChildren();
   }

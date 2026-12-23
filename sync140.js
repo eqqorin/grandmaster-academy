@@ -1,6 +1,6 @@
 // Cloud access is opt-in, through the same verified session as Academy accounts.
 // No service keys, browser-supplied actor IDs or writes on a failed read.
-import { access } from './account.js?v=123';
+import { access } from './account.js?v=220';
 import { project, publishable } from './config.js?v=warm1';
 
 const messages = {

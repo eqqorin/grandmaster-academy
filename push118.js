@@ -1,8 +1,8 @@
 import {onDashboard} from "./bindings218.js";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 import { rpc } from "./gallery.js?v=123";
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const panel=el("push118");
 let admin;
 const owner=window.academyLocalProfile;

@@ -3,7 +3,7 @@ import {rpc} from "./gallery.js?v=123";
 // Only a mutually accepted live game may exchange connection descriptions.
 // Audio goes directly to the opponent. Microphone access always needs a separate tap.
 export function setupVoice(){
-  const el=id=>document.getElementById(id);
+  const el=id=>(globalThis.academyViews ?? document).getElementById(id);
   const box=el("voice96"), title=el("voiceTitle96"), info=el("voiceInfo96"),
         controls=el("voiceControls96"), status=el("voiceStatus96"), audio=el("peer96");
   const supported=window.isSecureContext && crypto.randomUUID && window.RTCPeerConnection && navigator.mediaDevices?.getUserMedia;

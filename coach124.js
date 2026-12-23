@@ -110,7 +110,7 @@ export function mountCoach124(active,startPlan84,safetyIds){
   const root=document.createElement("article");
   root.id="coach124";root.className="block78";root.hidden=true;
   root.setAttribute("aria-label","Your coaching plan");
-  document.querySelector("#dashboard62 .deck78").before(root);
+  (globalThis.academyViews ?? document).querySelector("#dashboard62 .deck78").before(root);
   const toggle=add(root,"button","");toggle.type="button";toggle.id="coachToggle124";
   toggle.setAttribute("aria-controls","coachSteps124");toggle.setAttribute("aria-expanded","false");
   const title=add(toggle,"span",""),label=add(title,"small",""),heading=add(title,"strong","");

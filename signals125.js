@@ -26,7 +26,7 @@ export function initSignals125(track) {
   // Correspondence games don't fire liveStart, which locks the real-time UI.
   window.addEventListener("dailyMatchStarted125",()=>track("match"));
   // Dragging in the practice arena can suppress the normal board click.
-  document.getElementById("aboard")?.addEventListener("pointerdown",e=>{
+  (globalThis.academyViews ?? document).getElementById("aboard")?.addEventListener("pointerdown",e=>{
     if(e.isPrimary && e.button===0) track("practice");
   },{passive:true});
 }

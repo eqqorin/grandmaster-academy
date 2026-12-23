@@ -1,12 +1,12 @@
 import {onDashboard} from "./bindings218.js";
 import {rpc,renderBoard} from "./gallery.js?v=123";
-import {signedIn} from "./account.js?v=123";
+import {signedIn} from "./account.js?v=220";
 import {Chess} from "./assets/chess.mjs";
 import {createFairReports} from "./fair-report186.js";
 
 const currentEngine="stockfish-19.0.2-lite-single";
 const engineLabel=id=>id===currentEngine?"Stockfish 19 Lite":id==="legacy"?"Stockfish 10 (previous)":"Earlier scan";
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 
 const call=(op,payload={})=>rpc("academy_fair126",{op,payload});
 function add(root,tag,text,cls){
@@ -34,7 +34,7 @@ function reportState(control,id){
   control.setAttribute("aria-busy",String(state==="pending"));
 }
 function updateReportControls(id){
-  for(const control of document.querySelectorAll("[data-fair126]"))
+  for(const control of (globalThis.academyViews ?? document).querySelectorAll("[data-fair126]"))
     if(control.dataset.fair126===id)reportState(control,id);
 }
 window.addEventListener("completed68",({detail:{game,actions}})=>{

@@ -11,7 +11,7 @@ import {drills,decisionResults194} from './training.js?v=123';
 import {chapter,parsePGN} from './studio-tree140.js';
 import {classicBook,collections,repertoire,personalOnly} from './notebooks140.js';
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const hub=el('hub140'),edit=el('edit140'),classic=el('classic140');
 const profile=window.academyLocalProfile||'guest',member=profile!=='guest';
 const personalCards=()=>{

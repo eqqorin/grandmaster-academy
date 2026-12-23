@@ -7,6 +7,8 @@ module.exports=function component(file,body){
       throw Error("Unexpected component test environment");
     // Keep the account dialog available to the navigation tests.
     document.getElementById("landing86").hidden=true;
+    if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
+    import("./account.js?v=220");
     document.body.classList.remove("visit86");
     document.body.classList.add("guestStudy90");
     if(["sprint","youtube"].includes(new URLSearchParams(location.search).get("go")))
@@ -15,6 +17,12 @@ module.exports=function component(file,body){
   if(file==="/account.js")return body.toString()+`
     if(document.body.classList.contains("guestStudy90")){
       document.getElementById("landing86").remove();
+      const status=document.createElement("main");
+      status.id="checking220";
+      status.append(el("cloudInfo"),el("retry81"));
+      document.body.append(status);
+      await prepareViews(auth);
+      bindMemberControls();
       startAcademy();
     }
   `;

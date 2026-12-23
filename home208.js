@@ -1,6 +1,6 @@
 // Keep the preview inside the first phone screen without locking dashboard scroll.
 (() => {
-  const dash = document.getElementById("dashboard62");
+  const dash = (globalThis.academyViews ?? document).getElementById("dashboard62");
   const stage = dash?.querySelector(".playStage184");
   if (!stage) return;
   const card = stage.closest(".play78");
@@ -10,7 +10,7 @@
   function layout() {
     frame = 0;
     if (!dash.clientWidth) return;
-    const coach = document.getElementById("coach124");
+    const coach = (globalThis.academyViews ?? document).getElementById("coach124");
     const stacked = getComputedStyle(preview).gridRowStart === "2";
     if (coach && coach.parentElement !== card) card.append(coach);
     if (!stacked) {

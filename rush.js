@@ -1,7 +1,7 @@
 import { puzzles } from "./library-data.js?v=76";
 import { positionKey } from "./puzzle-flow97.js?v=156";
 import { rpc, flag } from "./gallery.js?v=123";
-import { access } from "./account.js?v=123";
+import { access } from "./account.js?v=220";
 import { Chess } from "./assets/chess.mjs";
 import {choosePractice187,rememberPractice187} from "./rush-practice187.js";
 import {ghostScore,readGhost} from "./metrics200.js";
@@ -21,7 +21,7 @@ function saveTrace(){
   }catch{}
   trace=null;
 }
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 let pool = [],
   game,
   row,

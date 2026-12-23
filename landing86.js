@@ -13,21 +13,36 @@
     params=new URLSearchParams({go:"lab"});
     history.replaceState(history.state,"","?"+params);
   }
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
   const member=window.academyLocalProfile && window.academyLocalProfile!=="guest";
-  const join=params.get("join")==="1"&&params.size===1&&!location.hash;
-  const publicHome=!member && (join||!reserved.some(k=>params.has(k)||fragment.has(k)));
-  if(!publicHome){
-    if(!member){
-      el("account").prepend(el("bar90"));
-      el("bar90").querySelector(".links86").remove();
-      el("login86").remove();
-      el("back86").hidden=false;
-      el("back86").onclick=()=>location.assign(location.pathname);
-    }
+
+  const protectedLink=reserved.some(k=>params.has(k)||fragment.has(k));
+  let loading;
+  function loadAccount(){
+    return loading ??= import("./account.js?v=220").catch(error=>{
+      const notice=document.createElement(member?"main":"p");
+      notice.textContent="Could not load sign-in. Reload to try again.";
+      notice.setAttribute("role","alert");
+      (member?document.body:root).prepend(notice);
+      throw error;
+    });
+  }
+  if(member){
     root.remove();
     document.body.classList.remove("visit86");
+    loadAccount();
     return;
   }
+  root.querySelectorAll("[data-auth]").forEach(button=>{
+    button.onclick=async()=>{
+      await loadAccount();
+      window.openAccess90(button.dataset.auth==="join");
+    };
+  });
+  if(protectedLink)loadAccount();
+  window.addEventListener("hashchange",()=>{
+    if(!loading && /(?:access_token|error)=/.test(location.hash))location.reload();
+  });
   const {t,label,refresh}=window.publicLocale90;
   const node=(tag,value,cls)=>{
     const item=document.createElement(tag);

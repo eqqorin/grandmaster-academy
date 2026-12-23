@@ -2,7 +2,7 @@ import {historyRow,showMyFlag} from "./history80.js?v=123";
 import {isMatch} from "./match-history97.js?v=97";
 // A position preview in the lobby is independent of the match and its move handlers.
 import { Chess } from "./assets/chess.mjs";
-const el = id => document.getElementById(id);
+const el = id => (globalThis.academyViews ?? document).getElementById(id);
 function node(tag, text, cls) {
   const n = document.createElement(tag);
   if (text != null) n.textContent = text;

@@ -4,7 +4,7 @@ import {puzzles} from "./library-data.js?v=76";
 import {renderBoard} from "./gallery.js?v=123";
 import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=123";
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const key="gm-coach80:"+(window.academyLocalProfile||"guest");
 const advice=new Map([
   ["Prevent checkmate",["Keep your king safe","Imagine your move on the board. What checks would your opponent have? Leave your king a way out or close the line first.","mateIn1"]],

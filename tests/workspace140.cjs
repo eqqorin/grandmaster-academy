@@ -537,6 +537,7 @@ async function check(browser,w,homeOnly=false){
     await click(edit,'‹ Study');await click(hub,'Classic library');
     await page.locator('#studyShelf button').first().waitFor();
     await page.evaluate(()=>{
+      window.page("settings");
       document.getElementById('pv84').value='3';
       window.addEventListener('review66',e=>{window.__verifiedReview145=e.detail},{once:true});
       window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w');
@@ -718,14 +719,14 @@ async function check(browser,w,homeOnly=false){
     active=true;
     await click(modal,'Spar after d4');
     await modal.waitFor({state:'hidden'});
-    assert.equal(await sparArena.locator('#ahistory').textContent(),'1. e4');
+    assert.equal(await page.evaluate(()=>window.academyViews.parked.getElementById('ahistory').textContent),'1. e4');
     active=false;
     await click(page.locator('#ask140'),'Ask coach');
     await click(modal,'Openings');
     await click(modal,'Spar after d4');
     await click(modal,'Keep game');
     await modal.getByRole('button',{name:'Spar after d4',exact:true}).waitFor();
-    assert.equal(await sparArena.locator('#ahistory').textContent(),'1. e4');
+    assert.equal(await page.evaluate(()=>window.academyViews.parked.getElementById('ahistory').textContent),'1. e4');
     await click(modal,'Spar after d4');
     await click(modal,'Replace game');
     await sparArena.locator('#aboard [data-square="d4"]').waitFor();

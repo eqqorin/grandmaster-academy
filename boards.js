@@ -4,7 +4,7 @@ import { installPgn123 } from "./pgn123.js?v=123";
 import { saveImport } from "./match-history97.js?v=97";
 import { request } from "./online.js?v=125";
 import { nextDrills, record, complete, initTraining } from "./training.js?v=123";
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 const info = el("insight66"),
   bridge = el("bridge66"),
   work = el("workbench66");

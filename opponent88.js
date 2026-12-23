@@ -87,7 +87,7 @@ function show(handle){
   }
   clock.hidden=!window.inMatch;
   if(window.inMatch){
-    const mine=document.getElementById("myTime");
+    const mine=(globalThis.academyViews ?? document).getElementById("myTime");
     const sync=()=>{clock.textContent="Game in progress · Your clock "+mine.textContent;};
     observer=new MutationObserver(sync);observer.observe(mine,{subtree:true,childList:true,characterData:true});
     sync();

@@ -33,8 +33,8 @@ export function monitor(){
   let animation=0,until=0,start,frames=0,generation=0;
   window.addEventListener('identityChanged',()=>{generation++;metrics.clear()});
   onDashboard(()=>{
-  const root=document.getElementById('metrics196');
-  const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
+  const root=(globalThis.academyViews ?? document).getElementById('metrics196');
+  const box=(globalThis.academyViews ?? document).getElementById('server130'),panel=(globalThis.academyViews ?? document).getElementById('adminPanel');
   const list={local:'Move to DOM',frame:'Move to next frame',ack:'Move confirmation',sync:'Server sync',recover:'Recovery',fps:'Frame rate',nav:'Section to frame',reply:'Premove dispatch'};
   const cards=[];
   if(root)for(const [key,label] of Object.entries(list)){

@@ -1,5 +1,5 @@
 import { Chess, DEFAULT_POSITION } from "./assets/chess.mjs";
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 let lines = [],
   editing = -1;
 try {

@@ -1,5 +1,5 @@
 (() => {
-  const E = (id) => document.getElementById(id),
+  const E = (id) => (globalThis.academyViews ?? document).getElementById(id),
     key = "gm-coach-v1";
   const read = (k) => {
     try {

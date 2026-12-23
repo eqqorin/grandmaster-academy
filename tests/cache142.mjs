@@ -6,7 +6,8 @@ import {readFileSync} from 'node:fs';
 
 const scope='https://academy.test/',prefix='gm-academy:'+scope+':';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
-const version=read('index.html').match(/Grandmaster Academy · v(\d+) /)?.[1];
+const member=read('member220.html');
+const version=member.match(/Grandmaster Academy · v(\d+) /)?.[1];
 assert.ok(version,'release version must be visible in the shell');
 const oldNames=['141','142','143','144','145','146','147','148','150','151','152','153','154','155','156','157','158','159','160','161','162','163','164','165','166','167','168','169','170','171','172','173','174','175','176','177',...Array.from({length:Math.max(0,Number(version)-178)},(_,i)=>String(178+i))];
 function make(){
@@ -40,23 +41,31 @@ function make(){
   return {files:temp.files142,packFiles:temp.packs157,send,removed,installed,fetches,packs};
 }
 test('Current release shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
-  const {files,send,removed,installed}=make();
+  const {files,send,removed,installed,fetches}=make();
   await send('install');await send('activate');
   assert.deepEqual(removed,oldNames.map(n=>prefix+n));
-  for(const path of ['sound','live-input','live-stream'])assert.ok(installed.includes(path+'.js?v=196'));
-  assert.ok(installed.includes('navigation.js?v=206'));
+  // Preloading game code during a logged-out visit would defeat the route split.
+  // Verify the same assets are cached on first use and reused on second use.
+  for(const path of ['sound.js?v=196','live-input.js?v=196','live-stream.js?v=196',
+      'navigation.js?v=206','online.js?v=125','speed196.js','board-access144.js?v=180',
+      'member220.html','setup220.html']){
+    assert.ok(!installed.includes(path),path);
+    assert.ok(files.includes(path),path);
+    const before=fetches.length;
+    for(let i=0;i<2;i++)assert.equal(await (await send('fetch',new Request(scope+path))).text(),'test');
+    assert.equal(fetches.length,before+1,path);
+  }
   assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
-  assert.ok(installed.includes('online.js?v=125'));
-  assert.ok(installed.includes('speed196.js'));
+  assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('workspace140.css?v=212'));
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
-  assert.ok(files.includes('navigation.js?v=206')&&read('index.html').includes('navigation.js?v=206'));
+  assert.ok(files.includes('navigation.js?v=206')&&member.includes('navigation.js?v=206'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=195')&&files.includes('review145.js'));
-  assert.ok(installed.includes('board-access144.js?v=180')&&installed.includes('board-access144.css?v=167'));
+  assert.ok(installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
-  const html=read('index.html');
+  const html=read('index.html')+member;
   assert.ok(files.includes('dashboard.js?v=213')&&html.includes('dashboard.js?v=213'));
   assert.ok(files.includes('lounge96.js?v=169')&&read('dashboard.js').includes('lounge96.js?v=169'));
   assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));
@@ -143,7 +152,7 @@ test('each training entry and static dependency resolves to the same version as 
       if(tracked.has(path))assert.equal(name,versions.get(path),file+' must resolve '+path+' once');
     }
   }
-  for(const [,name,path] of read('index.html').matchAll(/src="(([\w-]+\.js)(?:\?v=[\w.-]+)?)"/g)){
+  for(const [,name,path] of (read('index.html')+member).matchAll(/src="(([\w-]+\.js)(?:\?v=[\w.-]+)?)"/g)){
     if(tracked.has(path))assert.equal(name,versions.get(path),'shell '+path);
   }
 });

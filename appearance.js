@@ -1,5 +1,5 @@
 (() => {
-  const E = id => document.getElementById(id);
+  const E = id => (globalThis.academyViews ?? document).getElementById(id);
   const board = window.academyBoardTheme;
   const defaults = {...board.defaults, piece:"vector", coords:"on", palette:"standard"};
   let cfg = {...defaults, ...board.read()};
@@ -130,10 +130,10 @@
       .forEach(labelEdges);
   }
   function all() {
-    document.querySelectorAll(".board").forEach(edges);
-    document.querySelectorAll(".board .sq").forEach(paint);
+    (globalThis.academyViews ?? document).querySelectorAll(".board").forEach(edges);
+    (globalThis.academyViews ?? document).querySelectorAll(".board .sq").forEach(paint);
   }
-  window.academyPaintBoard = () => document.querySelectorAll("#variants .board .sq").forEach(paint);
+  window.academyPaintBoard = () => (globalThis.academyViews ?? document).querySelectorAll("#variants .board .sq").forEach(paint);
   // The normal vector set remains visible until the whole atlas has decoded.
   const sculpt = new Image();
   sculpt.onload=()=>document.body.classList.add("sculptReady93");
@@ -226,7 +226,7 @@
     }
     paint(cell);
   };
-  for (let b of document.querySelectorAll(".board"))
+  for (let b of (globalThis.academyViews ?? document).querySelectorAll(".board"))
     new MutationObserver(records => {
       if (b === setup) {
         if (records.some(r => r.target === b)) edges(b);

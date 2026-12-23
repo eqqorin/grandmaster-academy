@@ -312,7 +312,7 @@ export function mountProfile124(head,p,verified,donut,rpc,page){
   verified.then(async mine=>{
     if(!mine||!active()||!owner||owner==="guest"||scope!=="gm84:"+owner+":")return;
     fallback.textContent="Choose up to three rewards to feature here.";
-    add(label,"button","Manage rewards").onclick=()=>document.querySelector('[data-open115="rewards"]')?.click();
+    add(label,"button","Manage rewards").onclick=()=>(globalThis.academyViews ?? document).querySelector('[data-open115="rewards"]')?.click();
     tactics(skills,p,true);
     try{
       const data=await rpc("academy_game_log",{mode:"rated"});

@@ -2,7 +2,7 @@ import { Chess } from "./assets/chess.mjs";
 
 const maxBytes=1_000_000;
 const result=/^(?:1-0|0-1|1\/2-1\/2|\*)$/;
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 
 // Locate game boundaries without interpreting the moves. Header-like text in
 // a multiline comment, engine tags and results in variations are not games.

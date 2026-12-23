@@ -2,7 +2,7 @@ import {Chess, DEFAULT_POSITION} from "./assets/chess.mjs";
 import {check119} from "./custom-rules119.mjs?v=119";
 
 // Keep the element observed by appearance.js when switching between dialog views.
-const board=document.getElementById("customSetupBoard119");
+const board=(globalThis.academyViews ?? document).getElementById("customSetupBoard119");
 const pieces="KQRBNPkqrbnp",glyphs="♔♕♖♗♘♙♚♛♜♝♞♟";
 const names=["king","queen","rook","bishop","knight","pawn"];
 const square=i=>"abcdefgh"[i%8]+(8-Math.floor(i/8));

@@ -1,4 +1,4 @@
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 const day = 86400;
 const groups = {
   Bullet: [

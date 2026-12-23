@@ -127,8 +127,8 @@ export function mountTitles123(panel,data,save){
   };
   function render(message){
     const selected=record.items?.find(i=>i.id===record.title)?.name ||
-      document.getElementById("title82")?.textContent || document.getElementById("myTitle86")?.textContent ||
-      document.querySelector("#myTitle86 + .playtestAward104")?.textContent;
+      (globalThis.academyViews ?? document).getElementById("title82")?.textContent || (globalThis.academyViews ?? document).getElementById("myTitle86")?.textContent ||
+      (globalThis.academyViews ?? document).querySelector("#myTitle86 + .playtestAward104")?.textContent;
     const title=selected||"Royal Knight";
     if(sample.textContent!==title)sample.textContent=title;
     if(summaryTitle.textContent!==(selected||"Preview"))summaryTitle.textContent=selected||"Preview";

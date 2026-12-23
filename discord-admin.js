@@ -1,8 +1,8 @@
-import { access } from "./account.js?v=123";
+import { access } from "./account.js?v=220";
 import { project, publishable } from "./config.js?v=warm1";
 
 export function bindDiscord(){
-const admin = document.getElementById("adminPanel");
+const admin = (globalThis.academyViews ?? document).getElementById("adminPanel");
 if (admin) {
   const panel = document.createElement("section");
   panel.className = "panel";

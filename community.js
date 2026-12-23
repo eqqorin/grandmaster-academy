@@ -6,8 +6,8 @@ import { challenge112 } from "./challenge112.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { setupActivity } from "./activity.js?v=122";
 import { request, prepareSearch } from "./online.js?v=125";
-import { signedIn } from "./account.js?v=123";
-const el = (id) => document.getElementById(id);
+import { signedIn } from "./account.js?v=220";
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 const call = (task, params = {}) => request("social", { task, ...params });
 function add(root, tag, text = "", cls = "") {
   const n = document.createElement(tag);

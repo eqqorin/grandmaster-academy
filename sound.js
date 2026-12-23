@@ -136,14 +136,14 @@
     if(e.detail!=='online')quick=e.detail==='rush';
   });
   function attachControls(){
-    const enabled=document.getElementById("soundEnabled"), volume=document.getElementById("soundVolume"), test=document.getElementById("soundTest");
+    const enabled=(globalThis.academyViews ?? document).getElementById("soundEnabled"), volume=(globalThis.academyViews ?? document).getElementById("soundVolume"), test=(globalThis.academyViews ?? document).getElementById("soundTest");
     if(!enabled||!volume||!test)return;
     enabled.checked=settings.enabled;volume.value=Math.round(settings.volume*100);
     enabled.addEventListener("change",()=>window.academySound.configure({enabled:enabled.checked}));
     volume.addEventListener("input",()=>window.academySound.configure({volume:Number(volume.value)/100}));
     const labels={move:'Move',capture:'Capture',castle:'Castle',check:'Check',warning:'Low time',mateWin:'Mate · win',mateLoss:'Mate · loss',draw:'Draw',correct:'Correct',incorrect:'Incorrect',message:'Message',win:'Win',loss:'Loss',resignWin:'Resignation · win',resignLoss:'Resignation · loss',timeWin:'Time · win',timeLoss:'Time · loss',timeDraw:'Time · draw'};
 
-    const main=document.getElementById('standard196'), speed=document.getElementById('fast196'),cue=document.getElementById('cue196');
+    const main=(globalThis.academyViews ?? document).getElementById('standard196'), speed=(globalThis.academyViews ?? document).getElementById('fast196'),cue=(globalThis.academyViews ?? document).getElementById('cue196');
     for(const name of names)for(const sel of [main,speed])sel.add(new Option(name,name));
     main.value=names[standard];speed.value=names[fast];
     for(const [id,name] of Object.entries(labels))cue.add(new Option(name,id));
@@ -152,7 +152,7 @@
       try{localStorage.setItem('gm-packs196',JSON.stringify({standard:main.value,fast:speed.value}))}catch{}
     }
     main.onchange=speed.onchange=save;
-    const status=document.getElementById("soundStatus202");
+    const status=(globalThis.academyViews ?? document).getElementById("soundStatus202");
     let lastPreview;
     function preview(pack){
       clearTimeout(lastPreview);
@@ -167,10 +167,10 @@
       },650);
     }
     test.onclick=()=>preview(standard);
-    document.getElementById('fastTest196').onclick=()=>preview(fast);
+    (globalThis.academyViews ?? document).getElementById('fastTest196').onclick=()=>preview(fast);
     function sync(){
       clearTimeout(lastPreview);
-      test.disabled=document.getElementById('fastTest196').disabled=!settings.enabled||!settings.volume;
+      test.disabled=(globalThis.academyViews ?? document).getElementById('fastTest196').disabled=!settings.enabled||!settings.volume;
       if(status)status.textContent=!settings.enabled?"Sounds are off.":!settings.volume?"Volume is at zero.":"";
     }
     enabled.addEventListener('change',sync);volume.addEventListener('input',sync);sync();

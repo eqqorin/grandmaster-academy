@@ -72,7 +72,7 @@ export function startScanner(root, accept) {
   );
   const canvas = root.querySelector("canvas"),
     ctx = canvas.getContext("2d"),
-    el = (id) => document.getElementById(id),
+    el = (id) => (globalThis.academyViews ?? document).getElementById(id),
     note = el("scanNote66"),
     labels = el("labels66"),
     file = el("scanImage66");

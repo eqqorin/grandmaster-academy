@@ -4,7 +4,7 @@ import {Chess} from "./assets/chess.mjs";
 import {rpc,renderBoard,flag} from "./gallery.js?v=123";
 import {mountProfile124} from "./profiles124.js?v=170";
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const status=message=>{el("playersStatus").textContent=message};
 const result={W:"Win",D:"Draw",L:"Loss"};
 const clock=g=>(g.rated?"Rated":"Casual")+" · "+(g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60+" min + "+g.inc+" sec");

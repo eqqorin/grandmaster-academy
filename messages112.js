@@ -1,5 +1,5 @@
 import {rpc} from "./gallery.js?v=123";
-import {signedIn} from "./account.js?v=123";
+import {signedIn} from "./account.js?v=220";
 import {request} from "./online.js?v=125";
 import {challenge112} from "./challenge112.js?v=123";
 import {pickShare112,shareCard112} from "./share112.js?v=123";

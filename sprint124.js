@@ -56,7 +56,7 @@ export function summary124(root,data,home=false){
 }
 export function updateClocks124(){
   if(document.hidden)return;
-  for(const clock of document.querySelectorAll(".sprintClock124")){
+  for(const clock of (globalThis.academyViews ?? document).querySelectorAll(".sprintClock124")){
     const next=clock124(Number(clock.dataset.resetAt)-Date.now());
     if(clock.textContent!==next)clock.textContent=next;
   }

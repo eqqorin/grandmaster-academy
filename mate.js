@@ -79,7 +79,7 @@ window.academyResult = ({
     }
   }
   if (!announce || board.closest(".hidden, [hidden]") ||
-      document.getElementById("mateResult")) return;
+      (globalThis.academyViews ?? document).getElementById("mateResult")) return;
   const dialog = document.createElement("dialog");
   dialog.id = "mateResult";
   dialog.setAttribute("aria-labelledby", "mateHeading");

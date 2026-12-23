@@ -2,13 +2,13 @@ import {onDashboard} from "./bindings218.js";
 import { renderShowcase123 } from "./showcase123.js?v=124";
 import { styleTitle123 } from "./titles123.js?v=123";
 import { rpc } from "./gallery.js?v=123";
-import { signedIn } from "./account.js?v=123";
-import { initReferral115, mountReferral115 } from "./referral115.js?v=123";
+import { signedIn } from "./account.js?v=220";
+import { initReferral115, mountReferral115 } from "./referral115.js?v=220";
 import { initAnalytics115, mountAnalytics115 } from "./analytics115.js?v=125";
 
 import { mountRewards115 } from "./rewards115.js?v=128";
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const player=el("growth115"), socials=el("socials138");
 let admin;
 const dialogs=[player,socials];
@@ -42,7 +42,7 @@ function titleIn(area,data){
 function apply(data){
   current=data;
 
-  for(const face of document.querySelectorAll("#me78 .avatar78,#avatar79,#portrait82")){
+  for(const face of (globalThis.academyViews ?? document).querySelectorAll("#me78 .avatar78,#avatar79,#portrait82")){
     if(data?.frame)face.dataset.frame115=data.frame;
     else delete face.dataset.frame115;
   }
@@ -110,7 +110,7 @@ el("openSocials138").onclick=()=>{
   // Share the signed-in footer's destinations, icons and accessible link labels.
   socials.replaceChildren();
   dialogHeading(socials,"Close socials").querySelector("h2").textContent="Socials";
-  socials.append(document.querySelector("footer .social136").cloneNode(true));
+  socials.append((globalThis.academyViews ?? document).querySelector("footer .social136").cloneNode(true));
   socials.showModal();
   socials.scrollTop=0;
 };
@@ -169,10 +169,10 @@ onDashboard(panel=>{
   panel.querySelector('[data-open115="analytics"]').onclick=()=>open("analytics");
 });
 el("styleProfile123").onclick=()=>open("rewards",true);
-for(const b of document.querySelectorAll("[data-open115]"))b.onclick=()=>open(b.dataset.open115);
+for(const b of (globalThis.academyViews ?? document).querySelectorAll("[data-open115]"))b.onclick=()=>open(b.dataset.open115);
 function entries(active){
   el("ways115").hidden=!active;
-  for(const b of document.querySelectorAll(".link115"))b.hidden=!active;
+  for(const b of (globalThis.academyViews ?? document).querySelectorAll(".link115"))b.hidden=!active;
 }
 window.addEventListener("academyReady",()=>{
   ready=true;
@@ -216,7 +216,7 @@ function seenIds204(){
 function show204(){
  clearTimeout(timer204);
  if(!queue204.length||reveal204?.open)return;
- if(!ready||document.hidden||window.inMatch||document.querySelector('dialog[open],#rush.running88,#lab:not(.hidden),#online:not(.hidden) #match:not([hidden]) #gameStatus:empty')){
+ if(!ready||document.hidden||window.inMatch||(globalThis.academyViews ?? document).querySelector('dialog[open],#rush.running88,#lab:not(.hidden),#online:not(.hidden) #match:not([hidden]) #gameStatus:empty')){
    timer204=setTimeout(show204,1500);return;
  }
  const item=queue204.shift(),owner=session();

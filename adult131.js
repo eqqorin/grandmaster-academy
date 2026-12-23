@@ -1,8 +1,8 @@
 import {rpc} from "./gallery.js?v=123";
-import {access,signedIn} from "./account.js?v=123";
+import {access,signedIn} from "./account.js?v=220";
 import {project,publishable} from "./config.js?v=warm1";
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const box=el("adult131"), state=el("idState131"), enroll=el("idEnroll131"),
       consent=el("idConsent131"), start=el("idStart131"), check=el("idCheck131");
 const locked="Voice chat is locked. ID checks are currently unavailable.";
@@ -118,7 +118,7 @@ function schedule(){
 function refreshBadges(){
   generation++;
   cache.clear();
-  document.querySelectorAll(".badge131").forEach(node=>node.remove());
+  (globalThis.academyViews ?? document).querySelectorAll(".badge131").forEach(node=>node.remove());
   schedule();
 }
 async function scan(){
@@ -127,7 +127,7 @@ async function scan(){
   const now=Date.now(), seq=generation;
   for(const [key,value] of cache)if(value.until<=now)cache.delete(key);
   const missing=new Set();
-  for(const node of document.querySelectorAll(selector)){
+  for(const node of (globalThis.academyViews ?? document).querySelectorAll(selector)){
     const handle=label(node);
     paint(node,handle);
     if(!cache.has(handle) && /^[a-zA-Z][a-zA-Z0-9_]{2,19}$/.test(handle) && node.getClientRects().length)

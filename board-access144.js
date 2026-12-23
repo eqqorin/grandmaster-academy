@@ -82,7 +82,7 @@ function describe(t){
 export function installBoardAccessibility(doc=document,Observer=MutationObserver){
   const states=new WeakMap(),readers=new Map();let lastBoard=null,keyboard=true,enabled=setting(doc),spoken=null;
   const win=doc.defaultView||globalThis;
-  const checkbox=doc.getElementById('boardReader152');
+  const checkbox=(win.academyViews ?? doc).getElementById('boardReader152');
   if(checkbox)checkbox.checked=enabled;
   function stopVoice(root){
     if(!spoken||root&&spoken.root!==root)return;

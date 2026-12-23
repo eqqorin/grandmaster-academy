@@ -46,8 +46,13 @@ test("new profile requires explicit eligibility, existing profile remains access
   const modal=el("welcome81");
   modal.showModal=()=>modal.open=true;
   modal.close=()=>modal.open=false;
-  const src=read("members81.js").split("// Overlap fetching")[0].replaceAll("export ","");
-  const verify=runInNewContext(src+"\nverifyProfile",{document:{getElementById:el}});
+  const src=read("members81.js").split("// Parse only trusted")[0].replaceAll("export ","");
+  modal.remove=()=>modal.removed=true;
+  const verify=runInNewContext(src+"\nverifyProfile",{
+    document:{getElementById:el,body:{append(node){assert.equal(node,modal);}}},
+    fragment:async path=>{assert.equal(path,"setup220.html");return modal;},
+    window:{dispatchEvent(){}},Event
+  });
   await verify(async()=>({verified:true,handle:"Returning"}));
   assert.ok(!modal.open);
   const calls=[];
@@ -62,6 +67,7 @@ test("new profile requires explicit eligibility, existing profile remains access
   assert.equal(calls.length,2);
   assert.deepEqual({...calls[1].args},{player_name:"ExamplePlayer",starting_rating:800,age_13_plus:true});
   assert.equal(modal.open,false);
+  assert.equal(modal.removed,true);
 });
 test("redirect drops provider query data and never accepts a result from the URL",()=>{
   let clean;

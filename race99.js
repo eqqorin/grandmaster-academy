@@ -237,9 +237,9 @@ function race(invite) {
 if(typeof document!=="undefined"){
   const params=new URLSearchParams(location.search);
   const invited=!location.hash&&params.get("go")==="lab"&&params.size===2&&params.has("race");
-  document.getElementById("raceLaunch99").onclick=()=>race(null);
+  (globalThis.academyViews ?? document).getElementById("raceLaunch99").onclick=()=>race(null);
   if(invited)window.addEventListener("academyReady",()=>{
-    if(!document.getElementById("lab").classList.contains("hidden")&&!window.inMatch)race(params.get("race"));
+    if(!(globalThis.academyViews ?? document).getElementById("lab").classList.contains("hidden")&&!window.inMatch)race(params.get("race"));
   },{once:true});
   for(const key of ["pagehide","liveStart","visit","identityChanged"])window.addEventListener(key,()=>active?.());
 }

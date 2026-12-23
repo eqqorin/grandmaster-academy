@@ -59,7 +59,7 @@ export function createDashboard() {
   return {
     panel,
     mount() {
-      nodes.forEach((node,i)=>document.getElementById("slot218-"+(i+1)).after(node));
+      nodes.forEach((node,i)=>(globalThis.academyViews ?? document).getElementById("slot218-"+(i+1)).after(node));
     },
     bind() {
       bindDiscord();

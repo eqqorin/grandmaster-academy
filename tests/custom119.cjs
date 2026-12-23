@@ -4,7 +4,7 @@ const fs=require("node:fs"),path=require("node:path"),assert=require("node:asser
 module.exports=async(browser,baseURL,width)=>{
   const origin=new URL(baseURL).origin;
   assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin));
-  const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+  const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8")+fs.readFileSync(path.join(__dirname,"../member220.html"),"utf8");
   const dialog=html.match(/<dialog id="custom119"[\s\S]*?<\/dialog>/)[0];
   const appearance='<div hidden><select id="pieceChoice"></select><div class="board" id="appearancePreview"></div>'+
     ["themeChoice","lightChoice","darkChoice","coordChoice","paletteChoice","appearanceReset","appearanceStatus"]

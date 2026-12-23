@@ -3,7 +3,7 @@ import {history99,summarize} from "./coach99.js?v=170";
 import {drills,trainFocus200} from "./training.js?v=123";
 import {compareTen,recurring} from "./metrics200.js";
 
-const root=document.getElementById("progress200");
+const root=(globalThis.academyViews ?? document).getElementById("progress200");
 const pct=x=>x.toFixed(1)+"%";
 function show(){
   if(!root||window.inMatch)return;

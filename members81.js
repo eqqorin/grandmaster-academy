@@ -16,13 +16,18 @@ export function loginRoute(remember=false,here=location.search+location.hash) {
 }
 export function lockScreen(){
   document.body.classList.add("locked81");
-  el("welcome81").close();
-  el("retry81").hidden=true;
+  el("welcome81")?.close();
+  window.academyViews?.dispose();
+  const retry=el("retry81");
+  if(retry)retry.hidden=true;
 }
 export async function verifyProfile(api,clear) {
   const member=await api("/rest/v1/rpc/academy_membership",{});
   if(member?.verified!==true)throw Error("Please confirm your email.");
   if(member.handle)return;
+  const setup=await fragment("setup220.html");
+  document.body.append(setup);
+  window.dispatchEvent(new Event("profileSetup"));
   const modal=el("welcome81"), form=el("profile81"), name=el("name81"), notice=el("setupStatus81");
   const save=form.querySelector('[type="submit"]');
   modal.oncancel=e=>e.preventDefault();
@@ -32,6 +37,7 @@ export async function verifyProfile(api,clear) {
     const finish=created=>{
       form.onsubmit=leave.onclick=null;
       modal.close();
+      modal.remove();
       resolve(created);
     };
     leave.onclick=async()=>{
@@ -84,8 +90,68 @@ export async function verifyProfile(api,clear) {
     modal.showModal();
   });
 }
-// Overlap fetching public scripts with account checks. The modules only
-// execute after membership and the saved position have been verified.
+// Parse only trusted, same-origin static templates. Never attach the complete
+// dashboard to the page, even for a single frame during initialization.
+export async function fragment(path){
+  const response=await fetch(path,{mode:"same-origin"});
+  if(!response.ok)throw Error("Could not load this view.");
+  const source=document.createElement("template");
+  source.innerHTML=await response.text();
+  return document.importNode(source.content.querySelector("template").content,true);
+}
+export async function prepareViews(auth){
+  const shell=await fragment("member220.html");
+  const main=shell.querySelector("main");
+  const account=auth.getElementById("account");
+  const status=el("checking220");
+  const parked=document.createDocumentFragment();
+  const routes=new Map();
+  for(const section of main.querySelectorAll(":scope > section")){
+    routes.set(section.id,section);
+    parked.append(section);
+  }
+  routes.set("account",account);
+  const sync=main.querySelector("#sync");
+  auth.getElementById("cloud").append(sync);
+  const home=routes.get("home");
+  parked.append(home.querySelector("#lounge96"),home.querySelector("#sheet96"));
+  let current, disposed=false;
+  function mount(id){
+    const next=routes.get(id);
+    if(disposed||!next)return false;
+    if(current!==next){
+      if(current){
+        current.classList.add("hidden");
+        parked.append(current);
+      }
+      main.append(next);
+      next.classList.remove("hidden");
+      current=next;
+    }
+    return true;
+  }
+  // Existing features bind controls across routes and update inactive games.
+  // Keep their lookups explicit and leave native document selectors untouched.
+  window.academyViews={
+    getElementById:id=>el(id)??parked.getElementById(id),
+    querySelector:selector=>document.querySelector(selector)??parked.querySelector(selector),
+    querySelectorAll:selector=>[...document.querySelectorAll(selector),...parked.querySelectorAll(selector)],
+    mount, parked,
+    start(){
+      account.querySelector("#cloud").before(...status.children);
+      parked.append(account);
+      status.replaceWith(shell);
+      const query=new URLSearchParams(location.search);
+      const destination=!location.hash && query.size===1 && query.get("go");
+      mount(location.search==="?account=1"?"account":routes.has(destination)?destination:"home");
+    },
+    dispose(){
+      disposed=true;
+      main.remove();
+      document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());
+    }
+  };
+}
 let launched, prepared;
 function prepareAcademy(){
   if(prepared)return prepared;
@@ -101,9 +167,6 @@ function prepareAcademy(){
   document.head.append(links);
   return prepared;
 }
-if(window.academyLocalProfile && window.academyLocalProfile!=="guest" &&
-   !new URLSearchParams(location.search).has("puzzle") && !navigator.connection?.saveData)
-  prepareAcademy();
 export function startAcademy(){
   return launched??=launch();
 }
@@ -114,6 +177,7 @@ async function launch(){
     location.replace("./puzzle/"+(/^[\w-]{1,50}$/.test(id)?"?id="+encodeURIComponent(id):""));
     return;
   }
+  window.academyViews.start();
   const files=prepareAcademy();
   for(const source of files){
     await new Promise((resolve,reject)=>{
@@ -131,5 +195,4 @@ async function launch(){
   if(search.has("account"))page("account");
   window.dispatchEvent(new Event("resize"));
 }
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
 window.addEventListener("pageshow",event=>{if(event.persisted&&ready)location.reload();});

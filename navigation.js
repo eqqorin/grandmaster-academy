@@ -1,5 +1,5 @@
 (() => {
-  const nav = document.getElementById("nav");
+  const nav = (globalThis.academyViews ?? document).getElementById("nav");
   const groups = [
     ["Play", ["online","arena"]],
     ["Puzzles", ["lab","double97","rush","dailyThree","guessElo"]],
@@ -138,7 +138,7 @@
   menu.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
   menu.onclick = openTools;
   homeInstall.setAttribute("aria-label","Install App");
-  installBar.append(menu,brand, homeInstall, document.getElementById("activityBell"));
+  installBar.append(menu,brand, homeInstall, (globalThis.academyViews ?? document).getElementById("activityBell"));
   document.body.prepend(installBar);
   Object.assign(installBar.style, {
     display: "flex",
@@ -161,7 +161,7 @@
   homeInstall.style.setProperty("display", installed() ? "none" : "block");
   refreshInstall();
   tools.append(theme, install);
-  document.getElementById("settings").append(tools);
+  (globalThis.academyViews ?? document).getElementById("settings").append(tools);
   const drawer = document.createElement("dialog");
   drawer.id = "tools62";
   drawer.setAttribute("aria-label", "Academy tools");
@@ -380,7 +380,7 @@
     utilities.append(item);
   }
   brandButton.after(rail, utilities, actions);
-  const bell = document.getElementById("activityBell");
+  const bell = (globalThis.academyViews ?? document).getElementById("activityBell");
   const layout = matchMedia("(min-width:721px)");
   const placeBell = () => {
     if (layout.matches) utilities.lastChild.before(bell);
