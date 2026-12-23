@@ -1,0 +1,67 @@
+/* Match Desk palette for the standalone pages. Keep the script-free
+   legal pages independent of account state and respect OS preferences. */
+@media screen {
+  :root {
+    color-scheme:dark;
+    --bg201:#101720; --paper201:#17212d; --field201:#243241;
+    --ink201:#eef2f6; --muted201:#aebdcb; --line201:#364556;
+    --link201:#95c6f3; --action201:#366da5;
+    --ok201:#aee7bf; --error201:#ffbcab;
+  }
+  :root[data-theme201=light] { color-scheme:light }
+  @media (prefers-color-scheme:light) {
+    :root:not([data-theme201]) { color-scheme:light }
+  }
+  @supports (color:light-dark(white,black)) {
+    :root {
+      --bg201:light-dark(#eef2f6,#101720); --paper201:light-dark(#fff,#17212d);
+      --field201:light-dark(#e2e9f0,#243241); --line201:light-dark(#c2cfdc,#364556);
+      --ink201:light-dark(#1c2834,#eef2f6); --muted201:light-dark(#506275,#aebdcb);
+      --link201:light-dark(#245d92,#95c6f3); --action201:light-dark(#275d92,#366da5);
+      --ok201:light-dark(#176133,#aee7bf); --error201:light-dark(#982f21,#ffbcab);
+    }
+  }
+  body.page201,body.page201.member94 {
+    --display:"Segoe UI",system-ui,-apple-system,sans-serif; --heading:var(--display);
+    --panel:var(--paper201); --surface:var(--paper201); --stroke:var(--line201);
+    --line:var(--line201); --gold:var(--link201); --text:var(--ink201);
+    --ink:var(--ink201); --muted:var(--muted201);
+    background:var(--bg201); color:var(--ink); font-family:var(--display);
+  }
+  .page201 :is(h1,h2,h3,.brand){font-family:var(--display);letter-spacing:-.025em}
+  .page201 h1 {font-size:clamp(26px,3.4vw,40px);line-height:1.16}
+  .page201 header {border-bottom:1px solid var(--line);flex-wrap:wrap;row-gap:6px}
+  .page201 header a,.page201 footer a {display:inline-flex;align-items:center;min-height:44px}
+  .page201 .brand {font-size:clamp(16px,3vw,20px)}
+  .page201 a:hover {color:var(--ink)}
+  .page201 :focus-visible {outline:3px solid var(--gold);outline-offset:2px}
+  .page201 :is(.analysis,dl,.actions,.diagram){border-radius:10px;box-shadow:none}
+  .page201 :is(article,section,main,.analysis,.picker,.actions){min-width:0;overflow-wrap:anywhere}
+  .page201 button:not(.sq),.page201 select,.page201 .button {font-family:var(--display)}
+  .page201.demo201 :is(button,select,.pgn,#key,.engine select,#moves button),
+  .page201.member94 .actions :is(button,.button):not(.gold) {
+    background:var(--field201);color:var(--ink);border-color:var(--line);border-radius:7px;
+  }
+  .page201.demo201 #moves button:not([aria-current]):hover,
+  .page201.demo201 button:not([aria-disabled=true]):hover {border-color:var(--gold)}
+  .page201.demo201 #board,.page201.puzzle201 #board {box-shadow:0 0 0 1px var(--line);border-radius:5px}
+  .page201.demo201 #board {background:#e9e6d8}
+  .demo201 .square:not(.dark,.check){color:#334b61}
+  .demo201 .square.dark:not(.check,.recent){background:#607e9d;color:white}
+  .demo201 .square.dark.recent:not(.check){background:#becb82;color:#17212d}
+  .page201.member94 header {background:var(--panel)}
+  .page201.member94 #side {background:var(--field201);border-radius:7px}
+  .page201.member94 #feedback[data-state=win]{color:var(--ok201)}
+  .page201.member94 #feedback[data-state=miss]{color:var(--error201)}
+  .page201.demo201 #analyze,.page201.demo201 #next[aria-disabled=false],
+  .page201.demo201 #moves button[aria-current=step],.page201.member94 .actions .gold,
+  .page201:not(.puzzle201) .button {
+    background:var(--action201);color:white;border-color:transparent;box-shadow:none;border-radius:7px;
+  }
+  @media(max-width:720px){
+    .page201 header,.page201 footer {gap:4px 12px}
+    .page201.demo201 .controls button {min-width:0;padding-inline:4px}
+    .page201.puzzle201 .intro {flex-wrap:wrap}
+    .page201 .picker select {font-size:16px}
+  }
+}

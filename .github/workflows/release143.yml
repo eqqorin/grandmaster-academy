@@ -1,4 +1,4 @@
-name: v200 bundled Academy verification
+name: v201 responsive Academy verification
 on:
   push:
     branches: [release-v143-parity]
@@ -69,6 +69,7 @@ jobs:
       - run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
           if [ "${{ matrix.engine }}" = webkit ]; then npx playwright install --with-deps webkit; else npx playwright install --with-deps chrome; fi
+      - run: LAYOUT201=1 ENGINE=${{ matrix.engine }} node tests/workspace140.cjs
       - run: ENGINE=${{ matrix.engine }} node tests/workspace140.cjs
       - run: ENGINE=${{ matrix.engine }} node tests/mobile158.cjs
       - name: Upload fixture-only responsive screenshots
@@ -76,7 +77,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: studio-preview-${{ matrix.engine }}
-          path: test-artifacts/*.png
+          path: test-artifacts/
           if-no-files-found: ignore
   online-pair:
     runs-on: ubuntu-24.04
