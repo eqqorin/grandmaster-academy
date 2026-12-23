@@ -114,8 +114,11 @@ async function check(browser,w){
     await click(reader,'Read position');
     await reader.getByText(/pawns a2, b2, c2, d2, e4, f2, g2, h2/).waitFor();
     await page.evaluate(()=>{document.querySelector('#edit140 .st-board').hidden=true});
-    await reader.getByText('Position changed. Read the board again.',{exact:true}).waitFor();
+    // The resize wrapper intentionally hides the reader together with its
+    // board. Assert the stale content was replaced even while not visible.
+    await reader.getByText('Position changed. Read the board again.',{exact:true}).waitFor({state:'attached'});
     await page.evaluate(()=>{document.querySelector('#edit140 .st-board').hidden=false});
+    await reader.getByText('Position changed. Read the board again.',{exact:true}).waitFor();
     await reader.getByText('Accessible board controls',{exact:true}).click();
     assert.equal(await studioBoard.locator('[tabindex="0"]').count(),1);
     for(const sq of ['d7','d5']){
