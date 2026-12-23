@@ -1,4 +1,4 @@
-name: v164 release parity checks
+name: v165 release parity checks
 on:
   push:
     branches: [release-v143-parity]

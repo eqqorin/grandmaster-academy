@@ -87,3 +87,45 @@ try{
  assert.equal(sortCalls,4);
 }finally{Uint32Array.prototype.sort=originalSort}
 console.log('Stable archive order cached once per mode, filtering reuses the ordering.');
+
+// Cross-check the previous per-game implementation. Timings are diagnostic
+// only; pass/fail depends on the exact ordered IDs, not on shared runner load.
+const fold=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f’'.,]/g,'').toLowerCase();
+function reference165({d,players,events,openings},filter={}){
+  const {q='',field='all',color='both',result='',year='',min=0,order='newest',playerId=null,openingId=null}=filter;
+  const terms=fold(q).trim().split(/\s+/).filter(Boolean);
+  const found=[];
+  for(const i of orders165[order]){
+    const [w,b,day,wr,br,res,o,eco,event]=d.rows[i];
+    if(year&&Math.floor(day/10000)!==+year||result!==''&&+result!==res||Math.min(wr,br)<+min)continue;
+    if(playerId!==null&&!(color!=='black'&&w===playerId||color!=='white'&&b===playerId)||openingId!==null&&o!==openingId)continue;
+    // In player mode all words must belong to the same eligible name.
+    if(field==='player'&&terms.length&&!(color!=='black'&&terms.every(t=>players[w].includes(t))||color!=='white'&&terms.every(t=>players[b].includes(t))))continue;
+    if(field!=='player'&&terms.length&&!terms.every(t=>{
+      const player=color!=='black'&&players[w].includes(t)||color!=='white'&&players[b].includes(t);
+      if(field==='player')return player;
+      if(field==='event')return events[event].includes(t);
+      const opening=openings[o].includes(t)||eco.toLowerCase()===t;
+      if(field==='opening')return opening;
+      return player||events[event].includes(t)||opening||String(day).startsWith(t);
+    }))continue;
+    found.push(i);
+  }
+  return found;
+}
+
+const orders165=Object.fromEntries(['newest','strength','oldest','short'].map(order=>[order,searchGames(index,{order})]));
+const filters165=['Carlsen','Magnus Carlsen','B90','Nakamura Carlsen','2026','202601','Carlsen 2026','Queen’s Gambit','İstanbul','Open','Open open','Sicilian','notfound','Carlsen B90','Nakamura 2026','a b c d e f g h i j k l m n o p q r s t u v w x y z 1 2 3 4 5 6'].map((q,i)=>({q,order:['newest','short','strength','oldest'][i%4],color:['white','black','both'][i%3]}));
+for(const field of ['opening','event','player']){
+  for(const q of ['Carlsen','B90','Magnus Carlsen','Open','2026'])filters165.push({q,field,order:'newest'});
+}
+filters165.push({order:'newest',year:'2026',result:'0',min:2200},{order:'short',q:'Carlsen',playerId:exact.id,color:'black'},{order:'strength',q:'Open',result:'-1',min:2300});
+for(const filter of filters165)assert.deepEqual(searchGames(index,filter),reference165(index,filter),JSON.stringify(filter));
+const bench165=fn=>{
+  const start=performance.now();
+  for(const filter of filters165.slice(0,14))fn(index,filter);
+  return Math.round(performance.now()-start);
+};
+const timings165=[[],[]];
+for(let n=0;n<5;n++)for(const j of n%2?[1,0]:[0,1])timings165[j].push(bench165([reference165,searchGames][j]));
+console.log('Archive search equivalence and benchmark', JSON.stringify({games:index.d.rows.length,filters:filters165.length,queriesPerBatch:14,medianMs:timings165.map(a=>a.sort((x,y)=>x-y)[2])}));

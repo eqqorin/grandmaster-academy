@@ -166,6 +166,18 @@ async function check(browser,w){
     await modal.getByText('Find games from a position',{exact:true}).waitFor({timeout:30000});
     await modal.getByText(/distinct games in the archive contain this position/).waitFor({timeout:45000});
     await fit('Position explorer');
+    const continuations165=modal.locator('.continuations143');
+    await continuations165.locator('.positionRows143 button').first().click();
+    await continuations165.locator('.positionRows143 button[aria-pressed="true"]').waitFor();
+    const archiveSearch165=modal.getByLabel('Search modern master games');
+    await archiveSearch165.fill('zzzzzznotarealgame');
+    await continuations165.getByText('No recorded continuations match these filters.',{exact:true}).waitFor();
+    await archiveSearch165.fill('');
+    await continuations165.getByRole('button',{name:'All moves',exact:true,pressed:true}).waitFor();
+    await continuations165.locator('.positionRows143 button').first().click();
+    await click(modal,'Reset');
+    await continuations165.getByRole('button',{name:'All moves',exact:true,pressed:true}).waitFor();
+    await modal.locator('.matches142 article').first().waitFor();
     await click(modal,'Load my games');
     await modal.getByText('1 completed game searched · 1 reached this position',{exact:true}).waitFor();
     await modal.getByText('1 game · 1 W / 0 D / 0 L',{exact:true}).waitFor();
