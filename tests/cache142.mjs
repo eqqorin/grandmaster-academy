@@ -43,7 +43,7 @@ test('v163 shell warms only essential assets, leaves unrelated caches alone and 
   assert.ok(installed.includes('workspace140.css?v=154'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
-  assert.ok(installed.includes('board-access144.js')&&installed.includes('board-access144.css'));
+  assert.ok(installed.includes('board-access144.js?v=163')&&installed.includes('board-access144.css'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html');
   for(const name of ['workspace140.js?v=162','workspace140.css?v=154']){
