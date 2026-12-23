@@ -740,9 +740,12 @@ async function check(browser,w,homeOnly=false){
     console.log('PASS single training and puzzle module instances');
     console.log('PASS width',w);
   }catch(e){
-    console.log('Study', (await page.locator('#study').innerText()).slice(0,850));
+    console.error('Original failure', e);
+    try {
     console.log('Page excerpt', (await page.locator('body').innerText()).slice(-1100));
-    console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));throw e;
+    console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));
+    }catch(logError){console.error(logError)}
+    throw e;
   }finally{await context.close()}
 }
 (async()=>{const safari=process.env.ENGINE==='webkit';

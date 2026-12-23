@@ -724,12 +724,11 @@
       reviewOpened(id);
       const catalog=openingLine(moves,Chess);
       status("Loading "+title+(full?" · About 99 MB on first use":" · About 1.9 MB on first use"));
-      worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
-      let w = worker;
+      let w, size=1, retried=false;
       function wait(command, match, ms = 20000) {
         return new Promise((resolve, reject) => {
           const timer = setTimeout(
-            () => reject(Error("Engine timed out.")),
+            () => reject(Object.assign(Error("Engine timed out."),{timedOut:true})),
             ms,
           );
           cancelWait = () => {
@@ -751,19 +750,42 @@
           w.postMessage(command);
         });
       }
-      let name="";
-      await wait("uci", (s) => {
-        if(s.startsWith("id name "))name=s.slice(8);
-        return s==="uciok";
-      },full?180000:60000);
-      if(name!==(full?"Stockfish 19 WASM":"Stockfish 19 Lite WASM"))throw Error("Unexpected engine version. Reload the Academy.");
-      w.postMessage("setoption name Skill Level value 20");
-      await wait("isready", (s) => s === "readyok");
-      w.postMessage("ucinewgame");
+      async function startEngine(){
+        if(token!==run)throw Error("Review stopped.");
+        size=1;
+        w = worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
+        let name="";
+        await wait("uci", (s) => {
+          if(s.startsWith("id name "))name=s.slice(8);
+          return s==="uciok";
+        },full?180000:60000);
+        if(name!==(full?"Stockfish 19 WASM":"Stockfish 19 Lite WASM"))throw Error("Unexpected engine version. Reload the Academy.");
+        w.postMessage("setoption name Skill Level value 20");
+        await wait("isready", (s) => s === "readyok");
+        w.postMessage("ucinewgame");
+      }
+      async function recover(error){
+        if(full||retried||!error.timedOut||token!==run)throw error;
+        retried=true;
+        cancelWait=null;
+        w.onmessage=w.onerror=w.onmessageerror=null;
+        w.terminate();
+        status("Restarting Stockfish Lite…");
+        await startEngine();
+      }
+      try { await startEngine(); } catch(error){ await recover(error); }
       const theory=await catalog;
       if(token!==run)return;
-      let size=1;
+
       async function evaluate(fen, root, forced = "") {
+        try { return await search(fen,root,forced); }
+        catch(error){
+          await recover(error);
+          if(token!==run)throw Error("Review stopped.");
+          return search(fen,root,forced);
+        }
+      }
+      async function search(fen,root,forced){
         const collector=reviewCollector(fen,Number(analyzedDepth),Number(analyzedPV),forced);
         const target=collector.count;
         if(size!==target){

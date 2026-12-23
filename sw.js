@@ -65,7 +65,7 @@ const files = [
   "puzzle/member.js?v=185", "puzzle/puzzle.css?v=184", "puzzle/puzzle.js?v=185",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
   "referral115.js?v=123", "repertoire.js", "resize123.css?v=158",
-  "resize123.js?v=158", "result117.js?v=123", "review.js?v=145", "review145.js",
+  "resize123.js?v=158", "result117.js?v=123", "review.js?v=195", "review145.js",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=128",
   "rush.js?v=185", "rush-practice187.js", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",
