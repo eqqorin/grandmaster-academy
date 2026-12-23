@@ -90,7 +90,8 @@ async function analyzePosition(p){
           const s=session;s.doc.chapters.push(c);s.changed();s.render({index:s.doc.chapters.length-1,history:[]});
         }else create({title,folder:'Engine lines',chapters:[c]});
       },
-      onCoach:ctx=>{dismiss();ask(ctx)}});
+      onCoach:ctx=>{dismiss();ask(ctx)},
+      onAnalyze:ctx=>{dismiss();analyzePosition({fen:ctx.fen,title:ctx.title})}});
     check=setInterval(async()=>{if(!await allowed()&&coach===body)dismiss()},10000);
   }catch(e){if(coach===body)body.textContent=report(e)}
 }
