@@ -11,10 +11,10 @@ function make(){
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'puzzle-packs-v1','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169',prefix+'170',prefix+'puzzle-packs-v1','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.ok([prefix+'169',prefix+'puzzle-packs-v1'].includes(name));
+        assert.ok([prefix+'170',prefix+'puzzle-packs-v1'].includes(name));
         const entries = name.endsWith('puzzle-packs-v1') ? packs : saved;
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
@@ -36,25 +36,25 @@ function make(){
   }
   return {files:temp.files142,packFiles:temp.packs157,send,removed,installed,fetches,packs};
 }
-test('v169 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v170 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168']);
+  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'161',prefix+'162',prefix+'163',prefix+'164',prefix+'165',prefix+'166',prefix+'167',prefix+'168',prefix+'169']);
   assert.ok(installed.includes('workspace140.css?v=154'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
   assert.ok(installed.includes('board-access144.js?v=163')&&installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html');
-  assert.ok(files.includes('dashboard.js?v=169')&&html.includes('dashboard.js?v=169'));
+  assert.ok(files.includes('dashboard.js?v=170')&&html.includes('dashboard.js?v=170'));
   assert.ok(files.includes('lounge96.js?v=169')&&read('dashboard.js').includes('lounge96.js?v=169'));
   assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));
   assert.ok(read('features123.css').includes(read('unread124.css')));
   assert.ok(files.includes('move-coach.js?v=168')&&read('arena.js').includes('move-coach.js?v=168'));
   assert.ok(files.includes('practice-bot139.js?v=166')&&files.includes('practice-entry167.js'));
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=166'));
-  assert.ok(files.includes('arena.js?v=168')&&html.includes('arena.js?v=168'));
-  for(const name of ['workspace140.js?v=165','workspace140.css?v=154']){
+  assert.ok(files.includes('arena.js?v=170')&&html.includes('arena.js?v=170'));
+  for(const name of ['workspace140.js?v=170','workspace140.css?v=154']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
   for(const path of ['workspace140.js','workspace140.css','coach140.js','coach-focus153.js','weekly142.js','archive142.js','tablebase-drill161.js','curriculum142.js','positions143.js','my-positions143.js','analysis144.js','multi-engine144.js','review145.js']){
@@ -107,4 +107,26 @@ test('hashed expansion packs remain cached across releases, with bounded allowli
   assert.equal(fetches.at(-1)[1].cache,'reload');
   assert.equal(await (await send('fetch',request())).text(),'test');
   assert.equal(fetches.length,2);
+});
+
+test('each training entry and static dependency resolves to the same version as the offline cache',()=>{
+  const {files}=make(),versions=new Map();
+  const tracked=new Set(["coach99.js","dashboard.js","dna97.js","insights85.js","journey123.js","learn141.js","mentor80.js","personal84.js","puzzle-log99.js","rush.js","coach124.js","profiles124.js","training117.js","experience85.js","workspace140.js","academy.js","arena.js","previous97.js","weekly115.js","players.js","club117.js","growth115.js","puzzle-flow97.js"]);
+  for(const url of files){
+    const bare=url.split('?')[0];
+    if(!tracked.has(bare))continue;
+    assert.ok(!versions.has(bare),'multiple cache entries for '+bare);
+    versions.set(bare,url);
+  }
+  assert.equal(versions.size,tracked.size);
+  for(const url of files){
+    const file=url.split('?')[0];
+    if(!/^[a-zA-Z0-9-]+\.js$/.test(file))continue;
+    for(const [,name,path] of read(file).matchAll(/["']\.\/(([\w-]+\.js)(?:\?v=[\w.-]+)?)["']/g)){
+      if(tracked.has(path))assert.equal(name,versions.get(path),file+' must resolve '+path+' once');
+    }
+  }
+  for(const [,name,path] of read('index.html').matchAll(/src="(([\w-]+\.js)(?:\?v=[\w.-]+)?)"/g)){
+    if(tracked.has(path))assert.equal(name,versions.get(path),'shell '+path);
+  }
 });

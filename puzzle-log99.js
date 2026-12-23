@@ -1,6 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
 import { puzzles } from "./library-data.js?v=76";
-import { PuzzleFlow, positionKey } from "./puzzle-flow97.js?v=98";
+import { PuzzleFlow, positionKey } from "./puzzle-flow97.js?v=156";
 import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { analyzePuzzle97 } from "./puzzle-analysis97.js?v=97";
 

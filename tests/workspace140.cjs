@@ -13,6 +13,8 @@ async function check(browser,w,homeOnly=false){
     localStorage.setItem('gm84:'+user.id+':intro','false');
   },user);
   let active=false;const db=new Map();
+  const moduleLoads170=[];
+  page.on('request',req=>{const u=new URL(req.url());if(u.host==='academy.test'&&req.resourceType()==='script')moduleLoads170.push(u)});
   await page.routeWebSocket(/.*/, ws=>ws.close());
   await page.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname;
@@ -552,6 +554,11 @@ async function check(browser,w,homeOnly=false){
     await modal.getByText('Drill completed: checkmate.',{exact:true}).waitFor();
     await click(modal,'Close');
     assert.deepEqual(errors,[]);
+    for(const key of ['academy.js','puzzle-flow97.js','puzzle-log99.js']){
+      const urls=moduleLoads170.filter(url=>url.pathname==='/'+key);
+      assert.equal(urls.length,1,'Expected exactly one training module request for '+key+': '+urls.map(url=>url.href).join(', '));
+    }
+    console.log('PASS single training and puzzle module instances');
     console.log('PASS width',w);
   }catch(e){
     console.log('Study', (await page.locator('#study').innerText()).slice(0,850));

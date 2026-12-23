@@ -2,8 +2,8 @@ import { el, add, get, save } from "./state84.js?v=84";
 import { courses } from "./courses.js?v=83";
 import { puzzles } from "./library-data.js?v=76";
 import { isMatch } from "./match-history97.js?v=97";
-import { personalGames117 } from "./training117.js?v=125";
-import { summarize, workoutRows } from "./coach99.js?v=125";
+import { personalGames117 } from "./training117.js?v=170";
+import { summarize, workoutRows } from "./coach99.js?v=170";
 
 // Each focus connects a specific pattern to a matching lesson and sparring
 // partner. Result labels alone never imply a blunder or an engine evaluation.

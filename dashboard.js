@@ -6,7 +6,7 @@ import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=123";
 import { quickStart, request, prepareSearch } from "./online.js?v=125";
 import { formatClock, pool } from "./clocks.js?v=94";
-import { homePuzzle, nextLesson } from "./academy.js?v=125";
+import { homePuzzle, nextLesson } from "./academy.js?v=170";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
