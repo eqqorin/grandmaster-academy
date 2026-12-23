@@ -1,5 +1,5 @@
 import { puzzles } from "./library-data.js?v=76";
-import { mountPuzzles99, recordPuzzle99 } from "./puzzle-log99.js?v=125";
+import { mountPuzzles99, recordPuzzle99 } from "./puzzle-log99.js?v=170";
 import { PuzzleFlow } from "./puzzle-flow97.js?v=156";
 import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { campaignClock } from "./campaign-clock.js";

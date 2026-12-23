@@ -5,7 +5,7 @@ import {today,get,save as save142} from './state84.js?v=84';
 import {Chess} from './assets/chess.mjs';
 import {cloud} from './sync140.js?v=141';
 import {watchStudy,showTrends,moderateReviews} from './social141.js';
-import {learning} from './learn141.js';
+import {learning} from './learn141.js?v=170';
 import {books} from './books.js?v=65';
 import {drills} from './training.js?v=123';
 import {chapter,parsePGN} from './studio-tree140.js';

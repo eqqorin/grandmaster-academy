@@ -1,5 +1,5 @@
 import {courses} from './courses.js?v=83';
-import {startPlan84} from './academy.js?v=125';
+import {startPlan84} from './academy.js?v=170';
 import * as training from './training.js?v=123';
 import {get,save,today} from './state84.js?v=84';
 import {archive,stats,bookIndex,compareOpening,bookQuiz,puzzleSet,checkPuzzle,master,topics,tiers,pathPlan} from './progress141.js';

@@ -1,7 +1,7 @@
 import { mountPracticeEntry } from "./practice-entry167.js";
 import { choosePracticeMove } from "./practice-bot139.js?v=166";
 import { liveInput } from "./live-input.js?v=117";
-import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=125";
+import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=170";
 import { ideaFor } from "./move-coach.js?v=168";
 import {premoves} from "./premove.js?v=139";
 function squareLabel(s, p) {
