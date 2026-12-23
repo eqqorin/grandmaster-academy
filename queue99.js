@@ -23,7 +23,7 @@ function element(parent, type, id, text) {
 
 // Mount beside the live controls, which the online client rebuilds on polls.
 // Only this instance owns the practice position, selected squares and timers.
-export function mountQueue99(actions, current) {
+export function mountQueue99(actions, current, search) {
   const root = document.createElement("section");
   root.id = "queue99";
   root.setAttribute("aria-label","Queue practice");
@@ -31,6 +31,31 @@ export function mountQueue99(actions, current) {
   toggle.setAttribute("aria-controls","queuePanel99");
   toggle.setAttribute("aria-expanded","false");
   element(root,"small",null,"No XP or rating changes. Your match starts automatically.");
+  let ticker;
+  let auto;
+  if(search){
+    const clock=element(root,"small","elapsed197");
+    const started=performance.now();
+    const update=()=>{
+      if(!current()||window.inMatch)return;
+      const wait=window.wait197?.(search);
+      const elapsed=Math.floor((performance.now()-started)/1000);
+      clock.textContent="Waiting here "+Math.floor(elapsed/60)+":"+String(elapsed%60).padStart(2,"0")+
+        (wait?" · Typical total "+(wait.median<1?"<1":Math.round(wait.median))+"s · "+wait.samples+" matches":" · Too few recent matches to estimate");
+    };
+    update();
+    ticker=setInterval(update,1000);
+    const label=element(root,"label","auto197");
+    auto=element(label,"input");
+    auto.type="checkbox";
+    label.append(" Open puzzles automatically while searching");
+    const key="gm84:"+window.academyLocalProfile+":queuePractice";
+    try{auto.checked=localStorage.getItem(key)==="1"}catch{}
+    auto.onchange=()=>{
+      try{localStorage.setItem(key,auto.checked?"1":"0")}catch{}
+      if(auto.checked&&panel.hidden)toggle.click();
+    };
+  }
   const panel = element(root,"div","queuePanel99");
   panel.hidden = true;
   const status = element(panel,"p","queueStatus99");
@@ -152,6 +177,7 @@ export function mountQueue99(actions, current) {
       if (active()) status.textContent = "Puzzles unavailable. Your search is still active.";
     } finally { loading = false; }
   };
+  if(auto?.checked)toggle.click();
   skip.onclick = next;
   analyze.onclick = () => {
     if (!active() || !previous || !analyzePuzzle97(previous)) return;
@@ -164,6 +190,7 @@ export function mountQueue99(actions, current) {
     dialog.prepend(bar);
   };
   return () => {
+    if(ticker)clearInterval(ticker);
     disposed = true;
     clearTimeout(timer);
     if (dialog?.open) dialog.querySelector("#pa97close")?.click();

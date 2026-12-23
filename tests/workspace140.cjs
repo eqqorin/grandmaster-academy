@@ -287,6 +287,11 @@ async function check(browser,w,homeOnly=false){
     if(w===768)await page.evaluate(()=>document.body.dataset.ui='light');
     await page.evaluate(()=>page('settings'));
     const settings=page.locator('#settings');
+    const boardTheme=settings.locator('#themeChoice');
+    const originalTheme=await boardTheme.inputValue();
+    await boardTheme.selectOption('contrast');
+    assert.equal(await page.evaluate(()=>document.documentElement.style.getPropertyValue('--dark')),'#345d89');
+    await boardTheme.selectOption(originalTheme);
     const audio=settings.locator('#audio196');
     await audio.locator('summary').click();
     const standard=audio.locator('#standard196'),fast=audio.locator('#fast196');
@@ -555,6 +560,12 @@ async function check(browser,w,homeOnly=false){
     await click(hub,'Practice');
     await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
+    const progress=page.locator('#progress200');
+    await progress.waitFor();
+    assert.match(await progress.innerText(),/Monthly challenge/);
+    await progress.locator('summary').click();
+    await fit('Coach review comparison');
+    await progress.locator('summary').click();
     const report=page.locator('#report141');
     await report.getByText(/1 reviewed game/).waitFor();
     await report.getByLabel('Report period').selectOption('365');
@@ -757,6 +768,23 @@ async function check(browser,w,homeOnly=false){
       assert.equal(urls.length,1,'Expected exactly one training module request for '+key+': '+urls.map(url=>url.href).join(', '));
     }
     console.log('PASS single training and puzzle module instances');
+    await page.evaluate(async()=>{
+      const {mountProfile124}=await import('./profiles124.js?v=170');
+      const head=document.createElement('article');head.id='fixture200';
+      document.body.prepend(head);
+      const game={seconds:300,inc:0,white:true,rated:false,moves:['e2e4','c7c5'],result:'1-0',outcome:'W'};
+      const recent=[game,{...game,seconds:60,result:'0-1',outcome:'L'}];
+      mountProfile124(head,{games:2,wins:1,mates:0,recent},Promise.resolve(false),document.createElement('div'),null,0);
+    });
+    const preview=page.locator('#fixture200');
+    await click(preview,'Explore moves & time controls');
+    const explorer=preview.locator('.explore200');
+    await explorer.getByRole('button',{name:/e4.*50% wins/}).click();
+    await explorer.getByRole('button',{name:/c5.*50% wins/}).waitFor();
+    await explorer.getByLabel('All clocks').selectOption('5 + 0');
+    await explorer.getByRole('button',{name:/e4.*100% wins/}).waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('PASS v200 contrast, coach comparison, opening and clock exploration');
     console.log('PASS width',w);
   }catch(e){
     console.error('Original failure', e);

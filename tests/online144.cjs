@@ -264,7 +264,13 @@ async function main(){
       assert.equal(queueWrites.length,prior+1);
       assert.equal((await rpc(who,{op:'lobby'})).active,queueWrites[prior].reply.id);
       assert.equal(await client.page.locator('#gameStatus').innerText(),'Looking for a casual opponent… Up to 2 minutes.');
+      const practice=client.page.locator('#queue99');
+      await practice.locator('#elapsed197').waitFor();
+      await practice.locator('#auto197 input').check();
+      await practice.locator('#queueBoard99[data-puzzle]').waitFor();
+      assert.equal(await practice.locator('#queueBoard99 button').count(),64);
       await cancel.click();
+      await practice.waitFor({state:'detached'});
       await actions(client).getByRole('button',{name:'Back to lobby',exact:true}).click();
       await casual.waitFor({state:'visible'});
       assert.equal((await rpc(who,{op:'lobby'})).active,null);

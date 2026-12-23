@@ -4,6 +4,7 @@
   const key = "gm-appearance";
   const themes = {
     match: ["#e9e6d8", "#607e9d"],
+    contrast: ["#fff7d6", "#345d89"],
     forest: ["#eeeed2", "#769656"],
     amethyst: ["#ede5d9", "#927fa4"],
     obsidian: ["#d5c8df", "#393044"],
