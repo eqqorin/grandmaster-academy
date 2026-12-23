@@ -80,3 +80,50 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
 @container (min-width:720px) {
   #home #dashboard62 .play78 #coach124 {margin-top:12px}
 }
+
+/* Keep the home board first and group secondary activities by purpose. */
+#home #dashboard62:has(>.tools213) .deck78 {display:flex;flex-direction:column;gap:14px}
+#home #dashboard62 .pair213 {
+ display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;min-width:0;
+}
+#home #dashboard62 .pair213>* {grid-area:auto!important;min-width:0;margin:0}
+#home #dashboard62.hide-recent124:not([data-first124=training]) .deck78 .pair213 {grid-template-columns:minmax(0,1fr)}
+#home #dashboard62 .pair213 #today67 {align-content:center;row-gap:10px}
+#home #dashboard62 .pair213 #today67 .sub67 {flex-wrap:wrap;gap:4px 10px}
+#home #dashboard62 .pair213 #today67 .sub67 label {min-width:0;flex:1 1 155px}
+#home #dashboard62 .pair213 #today67 #goal67 {min-width:0;max-width:100%}
+#home #dashboard62 .tools213 {
+ margin-top:14px;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:12px;min-width:0;
+}
+#home #dashboard62 .tools213 details {min-width:0;background:none;margin:0;padding:0;border:0}
+#home #dashboard62 .tools213 details+details {border-top:1px solid var(--ui-line)}
+#home #dashboard62 .tools213 summary {
+ display:flex;align-items:center;gap:11px;min-height:54px;padding:0 16px;cursor:pointer;
+ list-style:none;color:var(--ui-text);font:600 15px/1.35 var(--studio-font,system-ui);
+}
+#home #dashboard62 .tools213 summary::-webkit-details-marker {display:none}
+#home #dashboard62 .tools213 summary:is(:hover,:focus-visible),#home #dashboard62 .tools213 details[open]>summary {color:var(--ui-accent)}
+#home #dashboard62 .tools213 summary:focus-visible {outline:2px solid var(--ui-accent);outline-offset:-3px}
+#home #dashboard62 .tools213 svg.royalIcon124 {width:19px;height:19px;fill:none;stroke:var(--ui-accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#home #dashboard62 .tools213 summary svg:last-child {margin-left:auto;transform:rotate(90deg);width:17px}
+#home #dashboard62 .tools213 details[open] summary svg:last-child {transform:rotate(-90deg)}
+#home #dashboard62 .tools213 details[open] {padding:0 12px 12px!important}
+#home #dashboard62 .tools213 details[open] summary {margin-inline:-12px;box-sizing:border-box}
+#home #dashboard62 .tools213 .pair213 {grid-template-columns:repeat(2,minmax(0,1fr))}
+#home #dashboard62 .tools213 .lower78 {margin:0;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#home #dashboard62 .tools213 .lower78 .stack78 {min-width:0}
+#home #dashboard62 .tools213 #recommend78 {margin:0;min-width:0;position:relative}
+#home #dashboard62 .tools213 #recommend78::before,
+#home #dashboard62 .tools213 #recommend78::after {display:none!important}
+#home #dashboard62 .tools213 details[hidden] {display:none!important}
+#home #dashboard62 .tools213 #homePlan84 {margin-bottom:0}
+#home #dashboard62.hide-recent124 .tools213 details:first-child:not(:has(>#journey123:not([hidden]),>#homePlan84:not([hidden]) #homeTag84:not(:empty))) {display:none}
+#home #dashboard62 .tools213:not(:has(details:not([hidden]))) {display:none}
+@container(max-width:840px) {
+ #home #dashboard62 .deck78 .pair213 {grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@container(max-width:720px) {
+ #home #dashboard62 .tools213 .lower78 {grid-template-columns:minmax(0,1fr)}
+ #home #dashboard62 .tools213 .pair213 {gap:8px}
+ #home #dashboard62 .tools213 summary {min-height:50px;padding-inline:12px;font-size:14px}
+}

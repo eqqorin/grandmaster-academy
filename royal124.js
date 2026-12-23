@@ -34,6 +34,46 @@ function layout124(root){
     '<footer><button value="reset">Restore defaults</button><button class="primary" value="apply">Apply</button></footer></form>';
   document.body.append(editor);
   const form=editor.firstChild;
+  const deck=root.querySelector(".deck78"), play=deck.querySelector(".play78");
+  const lower=root.querySelector(".lower78"), plan=el("homePlan84");
+  const pair=document.createElement("div");
+  pair.className="pair213";
+  const tools=document.createElement("div");
+  tools.className="tools213";
+  const group=(label,path)=>{
+    const section=document.createElement("details");
+    section.name="homeTools213";
+    section.innerHTML='<summary><svg aria-hidden="true" viewBox="0 0 24 24" class="royalIcon124"><path d="'+path+'"/></svg><span>'+label+'</span>'+icon("chevron")+'</summary>';
+    tools.append(section);
+    return section;
+  };
+  const lessons=group("Lessons & review","M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14");
+  const puzzles=group("Puzzles & practice","M12 2 22 12 12 22 2 12Z M9 12h6m-3-3v6");
+  const study=document.createElement("div");
+  study.className="pair213";
+  study.append(el("lesson78"),el("review78"));
+  deck.after(tools);
+  lessons.append(study,plan);
+  puzzles.append(lower);
+  const bot=el("recommend78"), daily=el("today67"), archive=el("archive78");
+  function placeOpponent(){
+    const training=root.dataset.first124==="training";
+    const compact=root.classList.contains("hide-more124");
+    const live=bot.dataset.bot124==="";
+    // A current game or an open challenge must remain visible without expanding a panel.
+    if(!training){
+      if(live){
+        if(play.nextElementSibling!==bot)play.after(bot);
+      }else if(compact){
+        if(bot.parentElement!==puzzles)puzzles.append(bot);
+      }else if(bot.parentElement!==lower.lastElementChild)lower.lastElementChild.prepend(bot);
+    }
+    puzzles.hidden=compact&&(training||live);
+    puzzles.querySelector("summary span").textContent=compact?"Daily opponent":"Puzzles & practice";
+  }
+  new MutationObserver(([change])=>{
+    if(change.oldValue!==bot.dataset.bot124)placeOpponent();
+  }).observe(bot,{attributes:true,attributeFilter:["data-bot124"],attributeOldValue:true});
   function apply(){
     const prefs=get("home124")||{};
     const first=["missions","training"].includes(prefs.first)?prefs.first:"play";
@@ -42,15 +82,16 @@ function layout124(root){
       form.elements[key].checked=prefs[key]!==false;
       root.classList.toggle("hide-"+key+"124",prefs[key]===false);
     }
-    const deck=root.querySelector(".deck78"), missions=el("journey123");
+    const missions=el("journey123");
     if(missions){
       if(first==="missions")deck.before(missions);
       else el("homePlan84").before(missions);
     }
-    // Keep keyboard traversal in visual order.
-    const order=[root.querySelector(".play78"),el("archive78"),el("lesson78"),el("review78")];
-    const practice=[el("today67"),el("recommend78")];
-    deck.append(...(first==="training"?practice.concat(order):order.concat(practice)));
+    const training=first==="training";
+    pair.replaceChildren(...(training?[daily,bot]:[archive,daily]));
+    if(training)deck.append(pair,play,archive);
+    else deck.append(play,pair);
+    placeOpponent();
   }
   el("adjust124").onclick=()=>{apply();editor.returnValue="";editor.showModal();};
   editor.onclose=()=>{
