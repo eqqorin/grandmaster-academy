@@ -47,7 +47,7 @@ const files = [
   "gallery.js?v=123", "games78.js?v=125", "ghost99.js?v=99",
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
-  "index.html", "insights85.js?v=170", "journal84.js?v=123",
+  "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
   "journey123.js?v=170", "landing86.js?v=129", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=117",
   "live-stream.js?v=73", "lobby.js?v=123", "locale90.js?v=105",

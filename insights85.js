@@ -1,4 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
+import {summarizeReviewSample195} from "./review-sample195.js";
 import {el,add,save,get,today} from "./state84.js?v=84";
 import {drills,openDrill,accuracy} from "./training.js?v=123";
 import {homePuzzle,guide84,startPlan84} from "./academy.js?v=170";
@@ -94,7 +95,7 @@ function describe(root,entry){
   root.hidden=!c;
   if(!c)return;
   const sample=history().slice(0,5);
-  const count=sample.filter(e=>e.themes.includes(c.theme)).length;
+  const count=sample.filter(e=>Array.isArray(e.themes)&&e.themes.includes(c.theme)).length;
   const recovered=drills(100).find(d=>d.fen===c.fen&&d.bestU===c.bestU&&d.solved);
   add(root,"small",c.theme+(recovered?recovered.lastHelp?" · Practiced with help":" · Solved on retry":" · Last review"));
   add(root,"h3",c.title);
@@ -106,13 +107,7 @@ function describe(root,entry){
 }
 function sample(period){
   const items=history().filter(e=>week(e.day)===period);
-  const avg=key=>{
-    const n=items.reduce((s,e)=>s+e[key].n,0);
-    return n?Math.round(items.reduce((s,e)=>s+e[key].n*e[key].score,0)/n):null;
-  };
-  return {games:items.length,accuracy:avg("all"),opening:avg("opening"),endgame:avg("endgame"),
-    blunders:items.length?+(items.reduce((s,e)=>s+e.blunders,0)/items.length).toFixed(1):null,
-    rating:get("ratings85",{})[period]??null};
+  return summarizeReviewSample195(items,get("ratings85",{})[period]??null);
 }
 function recentTrend(){
   const now=week(today()),a=sample(now-1),b=sample(now);

@@ -19,7 +19,7 @@ jobs:
           node-version: 24
       - run: |
           node tests/analysis144.mjs --real
-          node --test tests/review145.mjs tests/connection146.mjs tests/decision194.mjs
+          node --test tests/review145.mjs tests/connection146.mjs tests/decision194.mjs tests/review-sample195.mjs
           node tests/positions143.mjs --real
           node --test tests/position-shards175.mjs
           node --test tests/endgame161.mjs tests/access163.mjs
