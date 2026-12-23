@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "159";
+const cacheName = prefix + "160";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,10 +9,10 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "connection146.js", "connection146.css", "analysis144.js", "multi-engine144.js", "board-access144.js", "board-access144.css", "archive142.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",
+  "connection146.js", "connection146.css", "analysis144.js", "multi-engine144.js", "board-access144.js", "board-access144.css", "archive142.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json?v=160", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",
   "curriculum142.js", "curriculum142.css", "opening-guide142.js", "curriculum-bank142.js",
-  "assets/masters142/index.json", "assets/masters142/sources.json",
-  ...Array.from({length:102},(_,i)=>"assets/masters142/games-"+i+".json"),
+  "assets/masters142/index.json?v=160", "assets/masters142/sources.json?v=160",
+  ...Array.from({length:120},(_,i)=>"assets/masters142/games-"+i+".json"),
   "learn141.js", "progress141.js", "strategy141.js", "social141.js", "social141.css",
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
   "workspace140.js?v=153", "workspace140.css?v=154", "sync140.js?v=141", "studio140.js?v=144", "studio140.css",

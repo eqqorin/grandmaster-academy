@@ -11,10 +11,10 @@ function make(){
   const temp={
     self:{registration:{scope},clients:{claim(){}},skipWaiting(){},addEventListener:(name,cb)=>events[name]=cb},
     caches:{
-      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'puzzle-packs-v1','outside'],
+      keys:async()=>[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159',prefix+'160',prefix+'puzzle-packs-v1','outside'],
       delete:async name=>removed.push(name),
       open:async name=>{
-        assert.ok([prefix+'159',prefix+'puzzle-packs-v1'].includes(name));
+        assert.ok([prefix+'160',prefix+'puzzle-packs-v1'].includes(name));
         const entries = name.endsWith('puzzle-packs-v1') ? packs : saved;
         return {
           addAll:async requests=>installed.push(...requests.map(r=>r.url.slice(scope.length))),
@@ -36,10 +36,10 @@ function make(){
   }
   return {files:temp.files142,packFiles:temp.packs157,send,removed,installed,fetches,packs};
 }
-test('v159 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
+test('v160 shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
-  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158']);
+  assert.deepEqual(removed,[prefix+'141',prefix+'142',prefix+'143',prefix+'144',prefix+'145',prefix+'146',prefix+'147',prefix+'148',prefix+'150',prefix+'151',prefix+'152',prefix+'153',prefix+'154',prefix+'155',prefix+'156',prefix+'157',prefix+'158',prefix+'159']);
   assert.ok(installed.includes('workspace140.css?v=154'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('review.js?v=145')&&files.includes('review145.js'));
@@ -54,20 +54,20 @@ test('v159 shell warms only essential assets, leaves unrelated caches alone and 
       assert.ok(files.includes(url),path+' missing '+url);
     }
   }
-  assert.equal(files.filter(v=>v.startsWith('assets/masters142/games-')).length,102);
-  assert.ok(files.includes('assets/positions143/manifest.json'));
+  assert.equal(files.filter(v=>v.startsWith('assets/masters142/games-')).length,120);
+  assert.ok(files.includes('assets/positions143/manifest.json?v=160'));
   assert.ok(!files.some(v=>v.endsWith('.bin')));
 });
 test('public game data caches on first use, credentials, peer information and non-public data bypass cache',async()=>{
   const {send,fetches}=make();
   const get=(url,headers={})=>send('fetch',new Request(scope+url,{headers}));
   assert.equal(await get('rest/v1/rpc/academy_peers142'),null);
-  assert.equal(await get('assets/masters142/games-102.json'),null);
+  assert.equal(await get('assets/masters142/games-120.json'),null);
   assert.equal(await get('assets/positions143/0.bin'),null);
-  assert.equal(await get('assets/masters142/index.json',{authorization:'fixture'}),null);
-  assert.equal(await get('assets/masters142/index.json',{apikey:'fixture'}),null);
+  assert.equal(await get('assets/masters142/index.json?v=160',{authorization:'fixture'}),null);
+  assert.equal(await get('assets/masters142/index.json?v=160',{apikey:'fixture'}),null);
   assert.equal(fetches.length,0);
-  for(let i=0;i<2;i++)assert.equal(await (await get('assets/masters142/games-101.json')).text(),'test');
+  for(let i=0;i<2;i++)assert.equal(await (await get('assets/masters142/games-119.json')).text(),'test');
   assert.equal(fetches.length,1);assert.equal(fetches[0][1].credentials,'omit');
   await get('training.js?v=123');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('online.js?v=125');assert.equal(fetches.at(-1)[1].cache,'reload');
