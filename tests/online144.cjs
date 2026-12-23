@@ -113,7 +113,7 @@ async function main(){
     const tail=[[w,b,'d1h5','Qh5'],[b,w,'b8c6','Nc6'],[w,b,'f1c4','Bc4'],[b,w,'g8f6','Nf6'],[w,b,'h5f7','Qxf7#']];
     for(const [actor,other,uci,san] of tail){
       await move(actor,uci);await notation(actor,san);await notation(other,san);
-      if(uci==='d1h5')await w.page.waitForFunction(()=>/Last move \\d+ ms/.test(document.getElementById('connectionDetail146').textContent));
+      if(uci==='d1h5')await w.page.waitForFunction(()=>/Last move [0-9]+ ms/.test(document.getElementById('connectionDetail146').textContent));
     }
     assert.equal(await b.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     const final=await rpc(white,{op:'read',id:paired.id});
