@@ -1,9 +1,10 @@
 import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=123";
-import { liveInput } from "./live-input.js?v=117";
-import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=73";
+import { liveInput } from "./live-input.js?v=196";
+import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=196";
 import {shareCard} from "./training.js?v=123";
 import {setupContact} from "./contact.js?v=123";
-import {setupClocks,formatClock} from "./clocks.js?v=94";
+import {monitor,clockFilter} from "./speed196.js";
+import {pool,setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=139";
 import { Chess } from "./assets/chess.mjs";
 import { access, currentAccess, signedIn } from "./account.js?v=123";
@@ -79,13 +80,19 @@ const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
 const connection=createMatchConnection();
 const poll=createReadDeadline();
+const speed=monitor(),adjustClock=clockFilter();
+let recoveryAt=null,materialFrame=0,replyAt=null;
+function audioMode(match){
+  window.academySound?.setFast?.(!!match&&['Bullet','Blitz'].includes(pool(match.seconds,match.inc||0)));
+}
 function inputBlocked(){return connection.blocked(game?.id,navigator.onLine!==false)}
 function updateConnection(){
   const panel=el("matchConnection146");
   if(!panel)return;
   const next=connection.describe(game?.id,{reachable:navigator.onLine!==false,stream:online,
     preview:!!preview,waiting:!!game?.waiting,result:!!game?.result});
-  panel.hidden=!game||!!game.waiting||!!game.result;
+  const hidden=!game||!!game.waiting||!!game.result;
+  if(panel.hidden!==hidden)panel.hidden=hidden;
   if(panel.dataset.state!==next.state)panel.dataset.state=next.state;
   const label=el("connectionMode146"),detail=el("connectionDetail146");
   if(label.textContent!==next.text)label.textContent=next.text;
@@ -96,6 +103,7 @@ function updateConnection(){
 }
 function restrictUntilSnapshot(){
   if(!live())return;
+  recoveryAt??=performance.now();
   connection.requireSnapshot(game.id);cancelPickup();cancelSelection();updateConnection();
 }
 // The waiting room outlives individual polls. A stale import must never
@@ -307,10 +315,10 @@ function watch(id) {
     });
     lastHeartbeat = performance.now();
     heartbeat = setInterval(() => {
-      if (performance.now() - lastHeartbeat > 42000) {
+      if (performance.now() - lastHeartbeat > 22000) {
         ws.close();
       } else if (ws.readyState === 1) send("phoenix", "heartbeat", {});
-    }, 20000);
+    }, 10000);
   };
   ws.onmessage = (e) => {
     if (ws !== socket) return;
@@ -367,7 +375,7 @@ function interval() {
   const turn = board.turn(), waiting = turn !== game.side;
   const now = performance.now();
   if (inputBlocked()) return 1000;
-  if (!online || now - lastHeartbeat > 26000) return waiting ? 900 : 1200;
+  if (!online || now - lastHeartbeat > 15000) return waiting && game.seconds<600 ? 650 : waiting ? 900 : 1200;
   if (document.hidden) return 30000; // visibilitychange requests an immediate snapshot
   const remaining = (turn === "w" ? game.white_ms : game.black_ms) - (now - displayedAt);
   const delay = waiting ? 5000 : 12000;
@@ -625,6 +633,7 @@ export function quickStart(seconds, friend = false) {
   page("online");
 }
 function showLobby(data) {
+  audioMode(null);recoveryAt=null;
   uncertainSearch=false;
   queueButton.hidden=pairedNote.hidden=true;
   disposePractice99();
@@ -713,6 +722,7 @@ function syncBoard(next) {
 }
 function showGame(next, latency, measurement={}) {
   if (!publicSearch99(next) || practice99?.id !== next.id) disposePractice99();
+  const received=performance.now();
   bindSeat(next);
   searchPreset = null;
   const hadPreview = !!preview;
@@ -737,11 +747,18 @@ function showGame(next, latency, measurement={}) {
   const opponentMoved = !switched && next.moves.length > game.moves.length;
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
-  connection.accept(next,measurement);
+  audioMode(next);
+  if(connection.accept(next,measurement)){
+    if(!switched&&recoveryAt!==null)speed.note('recover',received-recoveryAt);
+    recoveryAt=null;
+    if(measurement.kind==='read'&&!measurement.pushed)speed.note('sync',received-measurement.started);
+    if(measurement.kind==='move'&&next.moves[measurement.ply]===measurement.move)
+      speed.note('ack',received-measurement.started);
+  }
   updateConnection();
   uncertainSearch=false;
   searchBadge();
-  displayedAt = performance.now() - latency;
+  displayedAt = received - adjustClock(latency,switched||paired,measurement.pushed);
   // An unchanged poll may update clocks or chat. Keep controls and any
   // ongoing pickup intact, but still run the reconnect path for a lost socket.
   if (!changed && !hadPreview && live() && socket?.readyState === 1 &&
@@ -755,6 +772,7 @@ function showGame(next, latency, measurement={}) {
   // once the current write is released. Paint the resulting position once.
   const prepared = opponentMoved && live() && !queued && board.turn() === game.side &&
     pre.ready() && pre.take(board,game.side,game.moves.length,lastPlayed);
+  replyAt=prepared?received:null;
   try{
     const key="gm-live84:"+window.academyLocalProfile;
     if(live() && game.seconds<86400) sessionStorage.setItem(key,game.id);
@@ -796,7 +814,12 @@ function showGame(next, latency, measurement={}) {
     if (confirmedPreview) window.academyMark(liveRoot,lastPlayed,lastBrilliant);
     else if (!waiting && !prepared) paint();
     if(!prepared && opponentMoved && !switched && !waiting && lastMove?.color!==game.side && lastMove)window.motion85?.("liveBoard",lastMove);
-    if(!waiting)window.material85?.("live",confirmedMoves,game.side,board);
+    cancelAnimationFrame(materialFrame);
+    if(!waiting){
+      const renderMaterial=()=>{if(game?.id===next.id)window.material85?.("live",confirmedMoves,game.side,board)};
+      if(prepared)materialFrame=requestAnimationFrame(renderMaterial);
+      else renderMaterial();
+    }
     el("liveMoves").textContent = notation.join(" ");
     // Reading scrollHeight here forced a layout before the premove could go out.
     cancelAnimationFrame(scrollMovesFrame);
@@ -955,7 +978,7 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function tick() {
-  if (!visible || !game) return;
+  if (!visible || !game || document.hidden) return;
   updateConnection();
   if (preview && performance.now() - previewAt >= 500 && el("netState").textContent !== "Confirming move…")
     status("Confirming move…");
@@ -1003,6 +1026,7 @@ function playComputer(){
   el("arena").scrollIntoView({block:"start"});
 }
 el("instantAI").onclick=el("galleryAI").onclick=playComputer;
+let matingPreview=false;
 function paint() {
   const position = preview || board;
   if(!position)return;
@@ -1046,22 +1070,28 @@ function paint() {
     if (b.className !== squareClass) b.className = squareClass;
   }
   window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
-  if(!live() || position.isGameOver())pre.waiting(false);
+  // Results come from the server. Avoid generating all legal moves on each repaint.
+  if(!live() || (preview&&matingPreview))pre.waiting(false);
   else if(position.turn()!==game.side)pre.waiting(true);
 }
 function sendMove(m) {
+  const at=performance.now();
   if (inputBlocked() || preview || !live() || board.turn() !== game.side || !canSend()) return;
   // Both input paths supply a legal verbose chess.js Move. Drop stale
   // promotion callbacks and reuse its FEN instead of parsing the move twice.
   if (m.before !== board.fen()) return;
   const played = m, candidate = new Chess(m.after);
+  matingPreview=played.san.endsWith('#');
   preview = candidate;
   previewMove = played.lan;
   previewAt = performance.now();
   selected = "";
+  if(replyAt!==null){speed.note('reply',at-replyAt);replyAt=null}
   run("move", { id: game.id, version: game.version, move: played.lan });
   window.motion85?.("liveBoard",played);
   paint();
+  speed.note('local',performance.now()-at);
+  speed.next('frame',at);speed.moving();
   tick();
   if(!played.san.endsWith("#"))
     window.academySound?.play(played.san.startsWith("O-O") ? "castle" : candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
@@ -1225,6 +1255,7 @@ window.addEventListener("identityChanged", () => {
 });
 window.addEventListener("visit", ({ detail }) => {
   visible = detail === "online";
+  if(visible)audioMode(game);
   searchBadge();
   if (!visible) disposePractice99();
   if (!visible) searchPreset = null;
@@ -1252,20 +1283,33 @@ window.addEventListener("online", () => {
   if(live())restrictUntilSnapshot();
   nextSocketAt = 0;
   searchBadge();
+  if(live()&&visible)restoreTransport();
   if (visible||trackingSearch()) el("reconnect").click();
 });
+function restoreTransport(){
+  if(!game||game.result||navigator.onLine===false)return;
+  pipe.resume();
+  nextSocketAt=0;
+  try{watch(game.id)}catch{online=false}
+}
 let matchHiddenAt=0;
 document.addEventListener("visibilitychange", () => {
   if(document.hidden){matchHiddenAt=performance.now();return}
   if((!visible&&!trackingSearch())||!navigator.onLine)return;
-  if(live()&&matchHiddenAt&&performance.now()-matchHiddenAt>5000)restrictUntilSnapshot();
+  if(live()&&matchHiddenAt&&performance.now()-matchHiddenAt>5000){
+    restrictUntilSnapshot();
+    if(!online||performance.now()-lastHeartbeat>15000)restoreTransport();
+    matchHiddenAt=0;
+    run("read",{id:game.id},true);
+    return;
+  }
   matchHiddenAt=0;
   if (game && !game.result) schedule(0);
   // The background tab can miss the one-shot lobby retry while hidden.
   else if (lobbyRetry && !game && !busy) run("lobby");
 });
 window.addEventListener("pageshow",e=>{
-  if(e.persisted&&live()&&visible){restrictUntilSnapshot();if(navigator.onLine!==false)run("read",{id:game.id},true)}
+  if(e.persisted&&live()&&visible){restrictUntilSnapshot();restoreTransport();if(navigator.onLine!==false)run("read",{id:game.id},true)}
 });
 function invitation() {
   if (location.hash.startsWith("#play=") && code.test(idFrom(location.hash))) {

@@ -43,9 +43,10 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   const {files,send,removed,installed}=make();
   await send('install');await send('activate');
   assert.deepEqual(removed,oldNames.map(n=>prefix+n));
+  for(const path of ['sound','navigation','online','live-input','live-stream'])assert.ok(installed.includes(path+'.js?v=196'));
   assert.ok(installed.includes('workspace140.css?v=194'));
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
-  assert.ok(files.includes('navigation.js?v=191')&&read('index.html').includes('navigation.js?v=191'));
+  assert.ok(files.includes('navigation.js?v=196')&&read('index.html').includes('navigation.js?v=196'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=195')&&files.includes('review145.js'));
@@ -60,7 +61,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=173')&&files.includes('adaptive172.js'));
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));
   assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('practice-bot139.js').includes('./practice-history177.js'));
-  assert.ok(files.includes('arena.js?v=195')&&html.includes('arena.js?v=195'));
+  assert.ok(files.includes('arena.js?v=196')&&html.includes('arena.js?v=196'));
   for(const name of ['workspace140.js?v=195','workspace140.css?v=194']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
@@ -85,7 +86,7 @@ test('public game data caches on first use, credentials, peer information and no
   for(let i=0;i<2;i++)assert.equal(await (await get('assets/masters142/games-119.json')).text(),'test');
   assert.equal(fetches.length,1);assert.equal(fetches[0][1].credentials,'omit');
   await get('training.js?v=123');assert.equal(fetches.at(-1)[1].cache,'reload');
-  await get('online.js?v=125');assert.equal(fetches.at(-1)[1].cache,'reload');
+  await get('online.js?v=196');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('coach140.js?v=195');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('extra97.js?v=97');assert.equal(fetches.at(-1)[1].cache,'reload');
   for(const module of ['analysis144.js','multi-engine144.js','positions143.js']){

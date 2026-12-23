@@ -3,7 +3,7 @@ import {legalPosition} from "./engine140.js";
 import { mountPracticeEntry } from "./practice-entry167.js?v=173";
 import { choosePracticeMove } from "./practice-bot139.js?v=177";
 import { practiceSnapshot, uciPosition, restorePractice } from "./practice-history177.js";
-import { liveInput } from "./live-input.js?v=117";
+import { liveInput } from "./live-input.js?v=196";
 import { recordPuzzle99, starterHistory99 } from "./puzzle-log99.js?v=170";
 import { ideaFor } from "./move-coach.js?v=176";
 import {premoves} from "./premove.js?v=139";

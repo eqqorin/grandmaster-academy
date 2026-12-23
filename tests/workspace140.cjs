@@ -287,6 +287,26 @@ async function check(browser,w,homeOnly=false){
     if(w===768)await page.evaluate(()=>document.body.dataset.ui='light');
     await page.evaluate(()=>page('settings'));
     const settings=page.locator('#settings');
+    const audio=settings.locator('#audio196');
+    await audio.locator('summary').click();
+    const standard=audio.locator('#standard196'),fast=audio.locator('#fast196');
+    assert.equal(await standard.inputValue(),'Walnut');
+    assert.equal(await fast.inputValue(),'Blitz');
+    assert.equal(await audio.locator('#cue196 option').count(),18);
+    await fit('Sound preferences');
+    for(const name of ['Glass','Blitz','Academy','Walnut']){
+      await standard.selectOption(name);
+      await audio.locator('#soundTest').click();
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('gm-packs196')).standard),name);
+    }
+    await fast.selectOption('Glass');await audio.locator('#cue196').selectOption('mateWin');
+    await audio.locator('#fastTest196').click();
+    await fast.selectOption('Blitz');
+    await audio.locator('#soundEnabled').uncheck();
+    assert.ok(await audio.locator('#fastTest196').isDisabled());
+    await audio.locator('#soundEnabled').check();
+    await audio.locator('summary').click();
+    console.log('PASS sound packs',w);
     await settings.getByText('Board and keyboard',{exact:true}).click();
     await settings.getByLabel('Accessible board controls on this device',{exact:true}).check();
     assert.equal(await page.evaluate(()=>localStorage.getItem('gm-board-reader152')),'1');

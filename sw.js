@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "195";
+const cacheName = prefix + "196";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -22,7 +22,7 @@ const files = [
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
   "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=185",
-  "arena.js?v=195", "assets/a.tsv", "assets/academy-display-OFL.txt",
+  "arena.js?v=196", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
@@ -49,11 +49,11 @@ const files = [
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
   "journey123.js?v=170", "landing86.js?v=129", "languages90.json?v=105",
-  "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=117",
-  "live-stream.js?v=73", "lobby.js?v=123", "locale90.js?v=105",
+  "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196",
+  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=105",
   "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=131", "mentor80.js?v=170", "messages112.js?v=125",
-  "move-coach.js?v=176", "navigation.js?v=191", "online.js?v=125", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=196", "online.js?v=196", "speed196.js", "read-deadline178.js",
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=185", "player113.js?v=125",
   "players.js?v=170", "playtest104.js?v=105", "positions113.js?v=113",
@@ -70,7 +70,7 @@ const files = [
   "rush.js?v=185", "rush-practice187.js", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",
   "showcase123.js?v=124", "signals125.js?v=125", "social113.js?v=113",
-  "sound.js?v=185", "state84.js?v=84",
+  "sound.js?v=196", "state84.js?v=84",
   "study.js?v=140", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=170",
   "ui68.js?v=125", "voice96.js?v=131", "weekly115.js?v=185",
@@ -86,6 +86,8 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
+  "speed196.js","sound.js","navigation.js","online.js","live-input.js","live-stream.js","assets/chess.mjs",
+  "clocks.js","premove.js","connection146.js","read-deadline178.js","rush.js","academy.js",
   "return131.js", "age131.js",
   "index.html", "puzzle/", "app.webmanifest", "assets/192.png", "assets/64.png",
   "workspace140.css", "connection146.css", "studio184.css", "board-access144.css", "board-access144.js", "base122.css", "academy122.css", "community122.css", "features123.css",

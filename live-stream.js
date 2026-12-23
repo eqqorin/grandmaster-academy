@@ -54,12 +54,19 @@ export function movePipe(url) {
     backoff = 1500;
   }
   function connect() {
-    if (!room || ws) return;
+    if (!room || ws || globalThis.navigator?.onLine===false) return;
     let link;
     try {
       link = ws = new WebSocket(url);
-    } catch { return; }
+    } catch {
+      retry=setTimeout(connect,backoff);
+      backoff=Math.min(30000,backoff*2);
+      return;
+    }
+    const opening=setTimeout(()=>{if(link===ws&&link.readyState===0)link.close()},5000);
+    link.onopen=()=>clearTimeout(opening);
     link.onclose = () => {
+      clearTimeout(opening);
       if (link !== ws) return;
       ws = null;
       lost();
@@ -108,5 +115,10 @@ export function movePipe(url) {
       catch { lost(); link.close(); }
     });
   }
-  return {close,warm,send};
+  function resume(){
+    if(!room||pending)return;
+    const id=room;
+    close();warm(id);
+  }
+  return {close,warm,send,resume};
 }

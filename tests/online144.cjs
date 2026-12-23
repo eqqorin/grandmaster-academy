@@ -82,7 +82,8 @@ async function main(){
       await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
-      const layout=await page.evaluate(()=>{
+      assert.equal(await page.evaluate(()=>window.academySound.pack()),'Blitz');
+    const layout=await page.evaluate(()=>{
         const b=document.querySelector('#liveBoard').getBoundingClientRect();
         const p=document.querySelector('.matchDesk191').getBoundingClientRect();
         return {square:Math.abs(b.width-b.height)<2,board:b.toJSON(),panel:p.toJSON(),width:innerWidth,scroll:document.documentElement.scrollWidth};
@@ -166,6 +167,17 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      const metrics=await client.page.evaluate(()=>{
+        const root=document.getElementById('metrics196');
+        const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
+        const open=panel.open,hidden=panel.hidden,prior=box.open;
+        panel.hidden=false;panel.open=box.open=true;box.dispatchEvent(new Event('toggle'));
+        const data=[...root.children].map(el=>el.innerText||el.textContent);
+        panel.hidden=hidden;panel.open=open;box.open=prior;box.dispatchEvent(new Event('toggle'));
+        return data;
+      });
+      console.log('Metrics196',client.touch?'touch':'desktop',JSON.stringify(metrics));
+      assert.equal(metrics.length,8);assert.match(metrics[0],/ms/);assert.match(metrics[2],/ms/);
       assert.equal(await client.page.locator('#match output.running').count(),0);
       const state=await client.page.evaluate(()=>window.inMatch);assert.equal(state,false);
     }
