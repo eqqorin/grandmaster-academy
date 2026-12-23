@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "155";
+const cacheName = prefix + "156";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
@@ -14,7 +14,7 @@ const files = [
   "studio-tree140.js", "coach140.js?v=153", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=133", "fair-engine126.mjs?v=133",
-  "LICENSES.md", "academy.js?v=125", "academy122.css?v=122",
+  "LICENSES.md", "academy.js?v=156", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
   "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=139",
   "arena.js?v=139", "assets/a.tsv", "assets/academy-display-OFL.txt",
@@ -55,7 +55,7 @@ const files = [
   "posters.js?v=91", "premove.js?v=139", "practice-bot139.js", "previous97.js?v=125",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=125",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
-  "puzzle-coordinates121.css?v=121", "puzzle-flow97.js?v=98", "puzzle-log99.js?v=125",
+  "puzzle-coordinates121.css?v=121", "puzzle-flow97.js?v=156", "puzzle-log99.js?v=125",
   "puzzle/", "puzzle/bank.js?v=65", "puzzle/guest90.js?v=93",
   "puzzle/member.js?v=129", "puzzle/puzzle.css?v=94", "puzzle/puzzle.js?v=125",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",

@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {PuzzleFlow,positionKey} from "../puzzle-flow97.js";
+import {PuzzleFlow,positionKey,puzzleRatingAfter} from "../puzzle-flow97.js";
 import {Chess} from "../assets/chess.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL("../" + path, import.meta.url)));
@@ -11,6 +11,38 @@ const {sets,total} = read("assets/packs97/index.json");
 const pack = set => read("assets/packs97/" + set.name + ".json");
 const state = () => ({wins:{}, tries:{}, days:{}, rating:1000});
 
+test("Puzzle rating respects relative difficulty and the existing range",()=>{
+  assert.equal(puzzleRatingAfter(1000,1000,true),1032);
+  assert.equal(puzzleRatingAfter(1000,1000,false),968);
+  assert.ok(puzzleRatingAfter(1000,1600,true)>puzzleRatingAfter(1000,600,true));
+  assert.ok(puzzleRatingAfter(1000,1600,false)>puzzleRatingAfter(1000,600,false));
+  assert.equal(puzzleRatingAfter(400,400,false),400);
+  assert.equal(puzzleRatingAfter(2600,2600,true),2600);
+  assert.equal(puzzleRatingAfter(1000,NaN,true),1000);
+});
+test("Rating eligibility follows existing mastery, unresolved misses and legacy aliases",()=>{
+  const profile=state(), q=new PuzzleFlow(base,profile);
+  const row=q.choose({target:1000}), id=row[0];
+  const after=q.rateFirst(id,false);
+  assert.ok(after<1000);
+  profile.tries[id]={theme:row[4],errors:1,clean:0,total:0};
+  q.recovery(id,true);
+  assert.equal(q.rateFirst(id,false),after);
+  assert.equal(q.rateFirst(id,true),after);
+  const restored=new PuzzleFlow(base,structuredClone(profile));
+  assert.equal(restored.rateFirst(id,true),after);
+  restored.recovery(id,false);restored.state.wins[id]="today";
+  assert.equal(restored.rateFirst(id,true),after);
+  restored.state.wins["05EX9"]="today";
+  assert.equal(restored.rateFirst("01Me6",true),after);
+  const set=sets[0];
+  restored.add(pack(set),set.name);
+  const extra=pack(set)[0], before=restored.state.rating;
+  const result=restored.rateFirst(extra[0],false);
+  assert.equal(result,puzzleRatingAfter(before,extra[3],false));
+  restored.recovery(extra[0],true);
+  assert.equal(restored.rateFirst(extra[0],true),result);
+});
 test("A full cycle of skips across reloads never repeats a position", () => {
   const profile = state();
   let q = new PuzzleFlow(base,profile);
@@ -158,13 +190,20 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.ok(history().every(p=>!p.solved && !p.mistakes));
   const row=base.find(r=>r[0]===current());
   const wrong=new Chess(row[1]).moves({verbose:true}).find(m=>m.lan!==row[2][0]&&!m.san.includes("#"));
+  const beforeMiss=window.academyPuzzle97().rating;
   play(wrong.lan);
+  const afterMiss=puzzleRatingAfter(beforeMiss,row[3],false);
+  assert.equal(window.academyPuzzle97().rating,afterMiss);
+  assert.equal(JSON.parse(local.get("gm-study")).rating,afterMiss);
+  play(wrong.lan);
+  assert.equal(window.academyPuzzle97().rating,afterMiss);
   assert.equal(history()[0].lastMiss,wrong.san);
   assert.equal(history()[0].solved,false);
   assert.equal(window.academyPuzzle97().recovery,1);
   solve(row);
   assert.deepEqual(history()[0].moves,row[2]);
-  assert.equal(history()[0].mistakes,1);
+  assert.equal(history()[0].mistakes,2);
+  assert.equal(window.academyPuzzle97().rating,afterMiss);
   assert.equal(history()[0].solved,true);
   assert.deepEqual(solved.at(-1).moves,row[2]);
   assert.equal(solved.at(-1).fen,row[1]);
@@ -183,6 +222,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.equal(history().length,21);
   assert.equal(window.academyPuzzle97().recovery,0);
   assert.equal(window.academyScore().xp,10);
+  assert.equal(window.academyPuzzle97().rating,afterMiss);
   elem("continue").onclick();
   const next=base.find(r=>r[0]===current());
   solve(next);
@@ -190,6 +230,8 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   await Promise.resolve();
   assert.notEqual(current(),next[0]);
   assert.equal(window.academyScore().xp,20);
+  const afterWin=puzzleRatingAfter(afterMiss,next[3],true);
+  assert.equal(window.academyPuzzle97().rating,afterWin);
   academy.startPlan84([row],()=>{},()=>{});
   assert.equal(elem("flow97").hidden,true);
   solve(row);
@@ -199,6 +241,7 @@ test("Lab advances immediately and preserves the prior solution across mode chan
   assert.equal(history()[0].fen,next[1]);
   assert.equal(timers.size,0);
   assert.equal(window.academyScore().xp,20);
+  assert.equal(window.academyPuzzle97().rating,afterWin);
   academy.nextLesson().open();
   assert.equal(elem("puzzleModes97").hidden,true);
   window.openPuzzleLab97();

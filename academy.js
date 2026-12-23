@@ -1,6 +1,6 @@
 import { puzzles } from "./library-data.js?v=76";
 import { mountPuzzles99, recordPuzzle99 } from "./puzzle-log99.js?v=125";
-import { PuzzleFlow } from "./puzzle-flow97.js?v=98";
+import { PuzzleFlow } from "./puzzle-flow97.js?v=156";
 import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";
@@ -642,6 +642,7 @@ function labStats() {
   const group = report.motifs.find(m => m.theme === theme);
   const stats = group || report;
   el("rating97").textContent = "Puzzle rating · " + report.rating;
+  el("rating97").setAttribute("title","Personal training estimate based on first attempts and puzzle difficulty; not competitive Elo.");
   el("mastery97").textContent = (group ? title(theme) : "All themes") + " · " +
     stats.mastered.toLocaleString() + " / " + stats.total.toLocaleString() + " mastered";
   el("recovery97").hidden = reviewing || !report.recovery;
@@ -865,6 +866,7 @@ function submit(m) {
     logLab("miss", m.san);
     game.undo();
     window.academySound?.play("incorrect");
+    if (labMode() && !reviewing) flow?.rateFirst(key(), false);
     r.errors++;
     flow?.recovery(key(), true);
     assisted = true;
@@ -892,11 +894,7 @@ function submit(m) {
     const fast = speed.finish(assisted);
     if (timedEvent) el("again").textContent = "Practice again";
     r.total++;
-    if (labMode() && !reviewing && !flow?.won(key()))
-      state.rating = Math.max(
-        400,
-        Math.min(2600, state.rating + (assisted ? -60 : 40)),
-      );
+    if (labMode() && !reviewing && !assisted) flow?.rateFirst(key(), true);
     if (!assisted) {
       r.clean++;
       flow?.recovery(key(), false);

@@ -1,6 +1,14 @@
 // Lab exercises are identified by their position. Keep the original bank intact
 // for lessons, dates and exams that already use its IDs and ordering.
 export const positionKey = fen => fen.trim().split(/\s+/).slice(0, 4).join(" ");
+// A personal training estimate, not a competitive or population-calibrated Elo.
+// Source puzzle difficulty affects the expected success rate; one first
+// result per position matters, not the number of mistakes or retries.
+export function puzzleRatingAfter(rating, difficulty, clean) {
+  if (!Number.isFinite(rating) || !Number.isFinite(difficulty) || typeof clean !== "boolean") return rating;
+  const expected = 1 / (1 + 10 ** ((difficulty - rating) / 400));
+  return Math.max(400, Math.min(2600, Math.round(rating + 64 * (Number(clean) - expected))));
+}
 const bits = "0123456789abcdef";
 function has(mask, index) {
   return !!(parseInt(mask?.[index >> 2], 16) & (1 << (index % 4)));
@@ -78,6 +86,15 @@ export class PuzzleFlow {
       const record = this.state.tries[alias];
       return record?.review97 ?? (!!record?.errors && !this.won(id));
     });
+  }
+  // Called immediately before recording the first clean win or first miss.
+  // Existing mastery/miss bits are the durable eligibility record, including
+  // expansion packs and aliases of the same board. No new sync fields.
+  rateFirst(id, clean) {
+    const e = this.entries.get(id);
+    if (!e || this.won(id) || this.missed(id)) return this.state.rating;
+    this.state.rating = puzzleRatingAfter(this.state.rating, e.row[3], clean);
+    return this.state.rating;
   }
   recordKey(id) {
     const e = this.entries.get(id);
