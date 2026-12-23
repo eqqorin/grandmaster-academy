@@ -27,7 +27,8 @@ async function check(browser,w){
       const {Chess}=await import('../assets/chess.mjs');
       assert.equal(p,'/standard');assert.deepEqual([...url.searchParams.keys()],['fen']);
       const game=new Chess(url.searchParams.get('fen'));
-      json={category:'win',moves:game.moves({verbose:true}).map(m=>({uci:m.lan,category:'loss',dtz:-2}))};
+      const drill=game.fen()==='7k/8/5KQ1/8/8/8/8/8 w - - 0 1';
+      json={category:'win',moves:game.moves({verbose:true}).map(m=>({uci:m.lan,category:!drill||m.san.endsWith('#')?'loss':'draw',dtz:-2}))};
     }
     if(p==='/auth/v1/user')json=user;
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
@@ -384,13 +385,23 @@ async function check(browser,w){
     await page.evaluate(()=>page('study'));
     await click(hub,'+ New study');
     await page.getByPlaceholder('Study name',{exact:true}).fill('Endgame lookup test');
-    await page.locator('#new140 textarea').fill('7k/8/8/8/8/4K3/5PP1/1R6 w - - 0 1');
+    await page.locator('#new140 textarea').fill('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');
     await click(hub,'Create study');
     await btn(edit,'Position explorer').waitFor();
     await click(edit,'Position explorer');
     await click(modal,'Check tablebase');
     await modal.getByText('Outcome for side to move: Win.',{exact:true}).waitFor();
     await fit('Endgame tablebase');
+    await click(modal,'Start tablebase drill');
+    await modal.getByText('Preserve the win.',{exact:true}).waitFor();
+    const drill=modal.getByLabel('Tablebase practice move',{exact:true});
+    const bad=await drill.locator('option').evaluateAll(opts=>opts.find(o=>o.value&&!o.textContent.endsWith('#')).value);
+    await drill.selectOption(bad);
+    await click(modal,'Play selected move');
+    await modal.getByText('That move changes the outcome to Draw. Try again.',{exact:true}).waitFor();
+    await drill.selectOption({label:'Qg7#'});
+    await click(modal,'Play selected move');
+    await modal.getByText('Drill completed: checkmate.',{exact:true}).waitFor();
     await click(modal,'Close');
     assert.deepEqual(errors,[]);
     console.log('PASS width',w);
