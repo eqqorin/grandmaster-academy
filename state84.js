@@ -1,5 +1,5 @@
 // Scoped to the verified player. These records are never uploaded as progress or Elo.
-export const el=id=>document.getElementById(id);
+export const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 export const today=()=>Math.floor(Date.now()/86400000);
 export const scope="gm84:"+window.academyLocalProfile+":";
 const volatile=new Map();

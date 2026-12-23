@@ -20,7 +20,7 @@ const prompts = [
   "Try a rapid game and pause before every capture. What can your opponent take back?",
   "Play one game, review one turning point, then try that position again."
 ];
-const byId = id => document.getElementById(id);
+const byId = id => (globalThis.academyViews ?? document).getElementById(id);
 const make = (tag, text, parent) => {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -36,7 +36,7 @@ export function setupLounge(rpc, request, signedIn) {
   // Keep the desktop position even when Home sections are reordered or hidden.
   const desktopSlot=document.createComment("Lobby button");
   show.before(desktopSlot);
-  let opened=false, compact=false, enabled=false, timer, generation=0, busy=false;
+  let opened=false, compact=true, enabled=false, timer, generation=0, busy=false;
   let lastSlot, connected=false, deferred=false, idle=true, lastUse=0, failures=0;
   const cards=new Map(), outbox=new Set(), posting=new Map(), known=new Map(), burstUntil=new Map();
   const active=()=>enabled && !document.hidden && !window.inMatch && signedIn();
@@ -53,7 +53,7 @@ export function setupLounge(rpc, request, signedIn) {
   for(const type of ["focusin","pointerdown","input","wheel"])
     panel.addEventListener(type,useLobby,{passive:true});
   const key="gm-lounge96:"+window.academyLocalProfile;
-  try { compact=localStorage.getItem(key)==="closed"; } catch {}
+  try { compact=localStorage.getItem(key)!=="open"; } catch {}
   function latest(){
     feed.scrollTop=feed.scrollHeight;
     more.hidden=true;
@@ -688,11 +688,17 @@ export function setupLounge(rpc, request, signedIn) {
     if(!mobile && sheet.open)sheet.close();
     if(!mobile && !desktop)closeActions();
     if(mobile){
+      home.append(sheet);
       sheet.append(panel);
       panel.hidden=false;
       if(!sheet.open)sheet.showModal();
       resizeSheet();
-    }else if(panel.parentElement!==home)home.insertBefore(panel,sheet);
+    }else {
+      const {parked}=window.academyViews;
+      if(sheet.parentNode!==parked)parked.append(sheet);
+      const target=desktop?home:parked;
+      if(panel.parentNode!==target)target.append(panel);
+    }
     // Keep a single button (and its two unread counters) across breakpoints.
     const tools=byId('ways115');
     if(!wide.matches&&tools){
@@ -724,7 +730,7 @@ export function setupLounge(rpc, request, signedIn) {
   sheet.oncancel=e=>{e.preventDefault();toggle(false);};
   sheet.onclick=e=>{if(e.target===sheet)toggle(false);};
   byId("queue96").onclick=()=>{opened=false;layout();window.page("online");};
-  wide.addEventListener("change",()=>{opened=false;layout();});
+  wide.addEventListener("change",()=>{if(wide.matches&&opened)compact=false;opened=false;layout();});
   window.addEventListener("visit",()=>{opened=false;queueMicrotask(layout);});
   window.addEventListener("academyReady",layout);
   function privacyChanged(){

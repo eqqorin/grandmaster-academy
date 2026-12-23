@@ -7,7 +7,7 @@ import {monitor,clockFilter} from "./speed196.js";
 import {pool,setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=139";
 import { Chess } from "./assets/chess.mjs";
-import { access, currentAccess, signedIn } from "./account.js?v=123";
+import { access, currentAccess, signedIn } from "./account.js?v=220";
 import { project, publishable } from "./config.js?v=warm1";
 import {createMatchConnection} from "./connection146.js";
 import {createReadDeadline} from "./read-deadline178.js";
@@ -19,7 +19,7 @@ const pipe = movePipe(matchEndpoint.replace("https:", "wss:"));
 let seat = null, signalWait = null;
 const matchOps = new Set(["lobby", "queue", "friend", "join", "read", "move",
   "rematch", "cancel", "resign", "offer", "accept", "decline"]);
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 function status(text) {
   el("netState").textContent = text;
   el("netState").classList.toggle("ready79", text === "Ready to play.");

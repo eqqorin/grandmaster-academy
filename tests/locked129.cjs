@@ -33,10 +33,12 @@ module.exports=async function locked(browser,baseURL,width,offline){
       assert.equal(await page.evaluate(()=>!!window.started129),false,page.url());
       assert.equal(await page.locator("body.locked81:not(.guestStudy90)").count(),1,page.url());
       assert.equal(await page.locator("#studyBoard [data-square],#board [data-square],#tboard [data-square],#puzzle78 [data-square]").count(),0,page.url());
-      assert.equal(await page.locator("main > section:not(#account):visible").count(),0,page.url());
+      assert.equal(await page.locator("main, #welcome81, #lounge96, #sheet96, #account, #sync, #coach, #settings, #gameReview").count(),0,page.url());
       assert.deepEqual(errors,[]);
     };
     const login=async()=>{
+      await see("#landing86");
+      await see("#access90[open]");
       await see("#passwordLogin");
       await see("#playerPassword");
       await noGame();
@@ -44,6 +46,7 @@ module.exports=async function locked(browser,baseURL,width,offline){
     const home=async()=>{
       await go("");
       await see("#landing86 #explore90");
+      assert.equal(await page.locator("#access90,#credentials").count(),0);
       await page.waitForFunction(()=>document.querySelectorAll("#filmBoard90 [data-at]").length===64);
       assert.equal(await page.locator(".required86 [data-t=prompt]").innerText(),"Sign in to play and train.");
       await noGame();
@@ -79,7 +82,7 @@ module.exports=async function locked(browser,baseURL,width,offline){
       for(const path of ["?go=sprint","?go=youtube&utm_source=youtube"])await lockedLink(path,"?go=lab");
       await lockedLink("puzzle/","?puzzle=");
       await lockedLink("puzzle/index.html?id=001KR","?puzzle=001KR");
-      await lockedLink("puzzle/?playtest=1","?account=1");
+      await lockedLink("puzzle/?playtest=1","?puzzle=");
     }
     console.log("Signed-out practice locked",offline?"offline and reconnected":"online",width);
   }finally{await ctx.close();}

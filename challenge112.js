@@ -1,5 +1,5 @@
 import { rpc } from "./gallery.js?v=123";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 import { formatClock, pool } from "./clocks.js?v=94";
 
 const clocks = [[60,0], [180,0], [180,2], [300,0], [600,0], [900,10]];
@@ -15,7 +15,7 @@ function make(root, tag, text = "") {
 // again and reserves both the recipient and the selected clock atomically.
 export function challenge112(handle) {
   if (typeof handle !== "string" || !/^[A-Za-z][A-Za-z0-9_]{2,19}$/.test(handle) ||
-      !signedIn() || window.inMatch || document.getElementById("challenge112")) {
+      !signedIn() || window.inMatch || (globalThis.academyViews ?? document).getElementById("challenge112")) {
     return Promise.resolve(false);
   }
   const dialog = make(document.body,"dialog");

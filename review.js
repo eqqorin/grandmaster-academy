@@ -1,5 +1,5 @@
 (() => {
-  const E = (id) => document.getElementById(id);
+  const E = (id) => (globalThis.academyViews ?? document).getElementById(id);
   // The isolated reviewer page owns no member preferences, history or account.
   const temporary = E("gameReview").hasAttribute("data-temporary-review");
   const status = (s) => (E("reviewStatus").textContent = s);

@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-const el = (id) => document.getElementById(id),
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id),
   kv = "gm-drills66:" + (globalThis.academyLocalProfile || "guest");
 const day = () => Math.floor(Date.now() / 86400000);
 const week = () => Math.floor((day() + 3) / 7);

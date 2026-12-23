@@ -1,8 +1,8 @@
 import {Chess} from "./assets/chess.mjs";
 import {renderBoard,rpc} from "./gallery.js?v=123";
 
-const el=id=>document.getElementById(id+"88");
-const page=document.getElementById("guessElo");
+const el=id=>(globalThis.academyViews ?? document).getElementById(id+"88");
+const page=(globalThis.academyViews ?? document).getElementById("guessElo");
 const node=(tag,text,cls="")=>{
   const n=document.createElement(tag);
   n.className=cls;n.textContent=text;

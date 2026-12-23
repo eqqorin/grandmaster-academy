@@ -1,6 +1,6 @@
 // Server results are only inserted through textContent.
 export function initRealms(request, signedIn, honor) {
-  const el = (id) => document.getElementById(id),
+  const el = (id) => (globalThis.academyViews ?? document).getElementById(id),
     content = el("realmContent"),
     message = el("realmMessage");
   let target = null, seq = 0, report;

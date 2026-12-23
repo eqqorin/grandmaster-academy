@@ -37,10 +37,10 @@ function status(root,text){
 
 // Reuse the original grid so the Academy's appearance observer continues
 // applying the member's current piece set, board colors and coordinates.
-const dialog=document.getElementById("share112")||add(document.body,"dialog");
+const dialog=(globalThis.academyViews ?? document).getElementById("share112")||add(document.body,"dialog");
 dialog.id="share112";
 dialog.setAttribute("aria-labelledby","shareTitle112");
-const board=document.getElementById("shareBoard112")||add(dialog,"div","","board");
+const board=(globalThis.academyViews ?? document).getElementById("shareBoard112")||add(dialog,"div","","board");
 board.id="shareBoard112";
 board.setAttribute("role","group");
 board.setAttribute("aria-label","Chess position");

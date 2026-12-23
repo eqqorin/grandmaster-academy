@@ -76,8 +76,8 @@ export function positionCard113({ref}){
   card.setAttribute("aria-label","Explore chess position. "+label+".");
   return card;
 }
-const dialog=document.getElementById("pos113")||node(document.body,"dialog");
-const board=document.getElementById("posBoard113")||node(dialog,"div","","board");
+const dialog=(globalThis.academyViews ?? document).getElementById("pos113")||node(document.body,"dialog");
+const board=(globalThis.academyViews ?? document).getElementById("posBoard113")||node(dialog,"div","","board");
 dialog.id="pos113";board.id="posBoard113";
 dialog.setAttribute("aria-labelledby","posTitle113");
 board.setAttribute("role","group");

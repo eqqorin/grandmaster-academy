@@ -1,9 +1,17 @@
-import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=217";
+import { fragment as loadFragment, prepareViews, verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=220";
 import { ageScreen } from "./age131.js?v=132";
 import { project, publishable } from "./config.js?v=warm1";
 // The public login form never needs the chess library or opening editor.
 let normalize;
-const el = (id) => document.getElementById(id);
+const auth = await loadFragment("auth220.html");
+window.publicLocale90?.bindAuth(auth);
+if(window.academyLocalProfile !== "guest"){
+  const status=document.createElement("main");
+  status.id="checking220";
+  status.append(auth.getElementById("cloudInfo"),auth.getElementById("retry81"));
+  document.body.append(status);
+}
+const el = id => (window.academyViews ?? document).getElementById(id) ?? auth.getElementById(id);
 const keys = [
   "gm-academy-v1",
   "gm-tactics-v3",
@@ -220,41 +228,6 @@ function action(id, fn, out = "cloudInfo") {
     }
   };
 }
-action(
-  "backupout",
-  () => {
-    el("backup").value = JSON.stringify(snapshot());
-    el("backupstatus").textContent = "Copy this backup somewhere private.";
-  },
-  "backupstatus",
-);
-action(
-  "backupin",
-  () => restore(JSON.parse(el("backup").value)),
-  "backupstatus",
-);
-const recover = document.createElement("button");
-recover.id = "recover";
-recover.textContent = "Undo last restore";
-el("backupin").after(recover);
-action(
-  "recover",
-  () => {
-    let data = localStorage.getItem("gm-recovery");
-    if (!data) throw Error("No recovery copy.");
-    restore(JSON.parse(data));
-  },
-  "backupstatus",
-);
-action("exportData", () => {
-  let a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(snapshot())], { type: "application/json" }),
-  );
-  a.download = "academy-backup.json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
 let session, remote, renewing;
 const sessionKey = "gm-auth-tab-v1";
 function cacheSession(value,persist) {
@@ -319,14 +292,6 @@ function sessionNotice(){
   keep.hidden=saved;
   el("deviceText109").textContent=saved?"Signed in on this Home Screen app.":"This sign-in is only saved for this window.";
 }
-if(homeApp&&el("keep109")){
-  el("keep109").onclick=()=>{
-    if(!session)return;
-    cacheSession(session,true);
-    sessionNotice();
-    if(!el("keep109").hidden)el("deviceText109").textContent="This app could not save your sign-in. Check available storage and allow website data.";
-  };
-}
 async function connected(value,persist=el("stay108")?.checked) {
   session = value;
   if(persist!==null)cacheSession(value,persist);
@@ -337,9 +302,12 @@ async function connected(value,persist=el("stay108")?.checked) {
   el("code").value = el("playerPassword").value = "";
   info("Signed in as " + session.user.email);
   el("credentials").hidden = true;
-  el("sync").hidden = false;
   const firstVisit=await verifyProfile(api,clear);
   if (session?.user?.id !== value.user.id) return;
+  await prepareViews(auth);
+  if (session?.user?.id !== value.user.id) return;
+  bindMemberControls();
+  el("sync").hidden=false;
   // Finish onboarding on Home, before entry scripts read the callback URL.
   if(firstVisit)history.replaceState(null,"",location.pathname);
   normalize ??= (await import("./repertoire.js")).normalize;
@@ -361,7 +329,7 @@ async function connected(value,persist=el("stay108")?.checked) {
 const info = (s) => {
   el("cloudInfo").textContent = s;
   const recovery = /choose|confirmation|paused|could not be confirmed/i.test(s);
-  el("cloudRecovery").hidden = !recovery;
+  if(el("cloudRecovery"))el("cloudRecovery").hidden = !recovery;
 };
 // Automatic saves use the existing revision-checked RPC. Never overwrite
 // a remote revision that this device has not explicitly loaded.
@@ -648,11 +616,9 @@ function clear() {
   window.dispatchEvent(new Event("identityChanged"));
   remote = undefined;
   el("credentials").hidden = false;
-  el("sync").hidden = true;
-  el("revision").textContent = "";
+
   el("email").value =
     el("code").value =
-    el("newPassword").value =
     el("playerPassword").value =
       "";
   info("Sign in to continue.");
@@ -726,7 +692,9 @@ if (
       loadProviders();
       pendingPage=returnPage;
       clearSecret();
+      document.body.append(popup);
       popup.append(panel);
+      window.publicLocale90.refresh(popup);
       showAuthForm(joining);
       popup.showModal();
       popup.scrollTop=0;
@@ -745,9 +713,10 @@ if (
       clearSecret();
       el("email").value="";
       original.prepend(panel);
+      auth.append(popup);
       if(pendingPage)loginRoute();
       pendingPage="";
-      if(location.search==="?join=1")history.replaceState(null,"",location.pathname);
+      if(location.search==="?join=1"||location.search==="?account=1")history.replaceState(null,"",location.pathname);
     };
   }
   const callback = location.origin + location.pathname;
@@ -782,12 +751,12 @@ if (
   });
   const code = query.get("code");
   if (window.academyLocalProfile === "guest" &&
-      (/^\?(account|join)=1$/.test(location.search) || fragment.has("access_token"))) {
+      (query.size || location.hash)) {
     if(popup)window.openAccess90(query.has("join"));
     else showAuthForm(query.has("join") && !location.hash);
   }
   el("retryLogin81").onclick=()=>location.reload();
-  el("leave81").onclick=()=>el("logout").click();
+  el("leave81").onclick=()=>clear();
   if (window.academyLocalProfile!=="guest") {
     el("credentials").hidden=true;
     info("Checking your account…");
@@ -955,6 +924,55 @@ if (
       el("cloudInfo").focus();
     });
   }
+} else
+  info(
+    "Sign-in is temporarily unavailable.",
+  );
+
+function bindMemberControls(){
+  action(
+    "backupout",
+    () => {
+      el("backup").value = JSON.stringify(snapshot());
+      el("backupstatus").textContent = "Copy this backup somewhere private.";
+    },
+    "backupstatus",
+  );
+  action(
+    "backupin",
+    () => restore(JSON.parse(el("backup").value)),
+    "backupstatus",
+  );
+  const recover = document.createElement("button");
+  recover.id = "recover";
+  recover.textContent = "Undo last restore";
+  el("backupin").after(recover);
+  action(
+    "recover",
+    () => {
+      let data = localStorage.getItem("gm-recovery");
+      if (!data) throw Error("No recovery copy.");
+      restore(JSON.parse(data));
+    },
+    "backupstatus",
+  );
+  action("exportData", () => {
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify(snapshot())], { type: "application/json" }),
+    );
+    a.download = "academy-backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  if(homeApp&&el("keep109")){
+    el("keep109").onclick=()=>{
+      if(!session)return;
+      cacheSession(session,true);
+      sessionNotice();
+      if(!el("keep109").hidden)el("deviceText109").textContent="This app could not save your sign-in. Check available storage and allow website data.";
+    };
+  }
   action("changePassword", async () => {
     if (!session) throw Error("Sign in with an email code first.");
     const password = el("newPassword").value;
@@ -1027,27 +1045,27 @@ if (
       info("Cloud account deleted. Local data retained.");
     }
   });
-} else
-  info(
-    "Sign-in is temporarily unavailable.",
-  );
-
-for (const button of document.querySelectorAll(".eyeToggle")) {
-  const field = el(button.getAttribute("aria-controls"));
-  function reveal(show) {
-    field.type = show ? "text" : "password";
-    button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  bindEyes(el("sync"));
+}
+bindEyes(el("credentials"));
+function bindEyes(root){
+  for (const button of root.querySelectorAll(".eyeToggle")) {
+    const field = el(button.getAttribute("aria-controls"));
+    function reveal(show) {
+      field.type = show ? "text" : "password";
+      button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    }
+    button.onclick = () => reveal(field.type === "password");
+    const mask = () => reveal(false);
+    document.addEventListener("visibilitychange", mask);
+    window.addEventListener("visit", mask);
+    window.addEventListener("pagehide", mask);
+    el("cloud").addEventListener(
+      "click",
+      (event) => {
+        if (event.target.closest("button:not(.eyeToggle)")) mask();
+      },
+      true,
+    );
   }
-  button.onclick = () => reveal(field.type === "password");
-  const mask = () => reveal(false);
-  document.addEventListener("visibilitychange", mask);
-  window.addEventListener("visit", mask);
-  window.addEventListener("pagehide", mask);
-  el("cloud").addEventListener(
-    "click",
-    (event) => {
-      if (event.target.closest("button:not(.eyeToggle)")) mask();
-    },
-    true,
-  );
 }

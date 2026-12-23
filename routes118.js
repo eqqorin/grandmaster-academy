@@ -1,7 +1,7 @@
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 import { messages112 } from "./messages112.js?v=125";
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const uuid=value=>typeof value==="string" && /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(value);
 const owner=()=>window.academyLocalProfile;
 let ready=false;

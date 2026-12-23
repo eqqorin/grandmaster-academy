@@ -153,7 +153,7 @@ function variants(root){
   cleanup=()=>clearTimeout(timer);
 }
 export function show(id) {
-  const root=document.getElementById(id);
+  const root=(globalThis.academyViews ?? document).getElementById(id);
   root.replaceChildren();
   ({vision,variants})[id](root);
 }

@@ -181,7 +181,7 @@ export function mountQueue99(actions, current, search) {
   skip.onclick = next;
   analyze.onclick = () => {
     if (!active() || !previous || !analyzePuzzle97(previous)) return;
-    dialog = document.getElementById("pa97");
+    dialog = (globalThis.academyViews ?? document).getElementById("pa97");
     const bar = element(dialog,"div","queueReview99");
     element(bar,"span",null,"Still searching for a match");
     element(bar,"button",null,"Cancel search").onclick = () => {

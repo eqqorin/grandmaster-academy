@@ -1,5 +1,5 @@
 (() => {
-const canvas=document.getElementById("cinematicScene");
+const canvas=(globalThis.academyViews ?? document).getElementById("cinematicScene");
 if(!canvas)return;
 try {
 const gl=canvas.getContext("webgl",{alpha:true,antialias:true});

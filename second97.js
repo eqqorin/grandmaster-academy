@@ -4,7 +4,7 @@ import {
 } from "./second97-core.js?v=97";
 import {Chess} from "./assets/chess.mjs";
 
-const el = id => document.getElementById(id);
+const el = id => (globalThis.academyViews ?? document).getElementById(id);
 const root = el("second97");
 const key = "gm97:second:" + (window.academyLocalProfile || "guest");
 const names = {k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"};

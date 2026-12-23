@@ -415,6 +415,6 @@ function mount(root) {
 }
 
 if (typeof document!=="undefined") {
-  const root=document.getElementById("double97");
+  const root=(globalThis.academyViews ?? document).getElementById("double97");
   if (root) mount(root);
 }

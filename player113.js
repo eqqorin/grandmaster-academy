@@ -1,5 +1,5 @@
 import { rpc, flag } from "./gallery.js?v=123";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 import { request } from "./online.js?v=125";
 import { challenge112 } from "./challenge112.js?v=123";
 
@@ -105,7 +105,7 @@ function trophies(root,p){
 
 export function profile113(handle){
   if(typeof handle!=="string"||!/^[a-zA-Z][a-zA-Z0-9_]{2,19}$/.test(handle)||
-    !signedIn()||window.inMatch||document.getElementById("player113"))return;
+    !signedIn()||window.inMatch||(globalThis.academyViews ?? document).getElementById("player113"))return;
   const dialog=add(document.body,"dialog");
   dialog.id="player113";
   dialog.setAttribute("aria-labelledby","playerTitle113");
@@ -178,7 +178,7 @@ export function profile113(handle){
     const earned=add(content,"div","awards113");
     add(earned,"small","","Checking achievements…");
     const actions=add(content,"div","personActions113");
-    const self=person.mine||document.getElementById("user78")?.textContent.trim()===person.handle;
+    const self=person.mine||(globalThis.academyViews ?? document).getElementById("user78")?.textContent.trim()===person.handle;
     const watchable=person.status==="playing"&&boardKey(person.game);
     if(watchable)button(actions,"Spectate",()=>{close();spectate113(person.game);},"primary113");
     if(!self){

@@ -6,7 +6,7 @@ import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";
 import { courses, sections, examPositions } from "./courses.js?v=83";
 import "./repertoire.js";
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 const node = (tag, text, click) => {
   let n = document.createElement(tag);
   n.textContent = text;

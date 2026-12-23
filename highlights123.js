@@ -3,7 +3,7 @@ import { openDrill } from "./training.js?v=123";
 
 const piece={k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"};
 const side=c=>c==="w"?"White":"Black";
-const byId=id=>document.getElementById(id);
+const byId=id=>(globalThis.academyViews ?? document).getElementById(id);
 const uci=/^[a-h][1-8][a-h][1-8][qrbn]?$/;
 const moves=n=>n+(n===1?" move":" moves");
 
@@ -312,7 +312,7 @@ if(typeof document!=="undefined"){
     if(window.inMatch)return;
     const card=puzzle123(detail);
     if(!card)return;
-    for(const slot of document.querySelectorAll('[data-previous97="regular"]')){
+    for(const slot of (globalThis.academyViews ?? document).querySelectorAll('[data-previous97="regular"]')){
       let share=slot.nextElementSibling;
       if(!share?.matches(".puzzleCard123")){
         share=add(slot.parentElement,"button","Share puzzle card","puzzleCard123");
@@ -322,7 +322,7 @@ if(typeof document!=="undefined"){
     }
   });
   window.addEventListener("identityChanged",()=>{
-    for(const share of document.querySelectorAll(".puzzleCard123"))share.remove();
+    for(const share of (globalThis.academyViews ?? document).querySelectorAll(".puzzleCard123"))share.remove();
     byId("mateResult")?.querySelector("[data-win123]")?.remove();
     byId("practice94")?.querySelectorAll(".picks123,.answer123").forEach(n=>n.remove());
   });

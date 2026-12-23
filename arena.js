@@ -10,7 +10,7 @@ function squareLabel(s, p) {
   const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
   return s + (p ? " " + (p.color === "w" ? "White " : "Black ") + names[p.type] : " empty");
 }
-const el = (x) => document.getElementById(x);
+const el = (x) => (globalThis.academyViews ?? document).getElementById(x);
 try {
   const { Chess } = await import("./assets/chess.mjs");
   window.AcademyRules = Chess;
@@ -384,7 +384,7 @@ try {
   // Keep coaching next to the position on a laptop, directly below it on a phone.
   const wide = matchMedia("(min-width: 801px)");
   function arrangePractice() {
-    const setup = document.querySelector(".arenaSetup");
+    const setup = (globalThis.academyViews ?? document).querySelector(".arenaSetup");
     if (wide.matches) {
       el("arenaTools").prepend(coach);
       el("arenaTools").querySelector("h2").after(setup);

@@ -3,7 +3,7 @@ import { puzzles } from "./library-data.js?v=76";
 import { addPosters } from "./posters.js?v=91";
 // Private practice and public voting are separate. Only a fixed public puzzle can be shared.
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 import { request } from "./online.js?v=125";
 import { drills, complete, record, shareCard } from "./training.js?v=123";
 import {
@@ -17,7 +17,7 @@ import {
   saveRound,
   posKey,
 } from "./comeback.js?v=67";
-const el = (id) => document.getElementById(id + "67");
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id + "67");
 const key = "gm-three-v1:" + (window.academyLocalProfile || "guest");
 const board = el("board"),
   actions = el("actions"),
@@ -75,7 +75,7 @@ function resumeClock() {
     index < run.cards.length &&
     !attempt.first &&
     !attempt.help &&
-    !document.getElementById("pa97") &&
+    !(globalThis.academyViews ?? document).getElementById("pa97") &&
     !document.hidden
   )
     thinking = performance.now();
@@ -93,7 +93,7 @@ window.addEventListener("pagehide", pauseClock);
 window.addEventListener("pageshow", resumeClock);
 window.addEventListener("trioAnalysis97", () => {
   pauseClock();
-  document.getElementById("pa97")?.addEventListener("close",resumeClock,{once:true});
+  (globalThis.academyViews ?? document).getElementById("pa97")?.addEventListener("close",resumeClock,{once:true});
 });
 function save() {
   try {
@@ -321,7 +321,7 @@ function enter() {
 function show() {
   requestAnimationFrame(() => {
     if (active)
-      document.getElementById("dailyThree").scrollIntoView({ block: "start" });
+      (globalThis.academyViews ?? document).getElementById("dailyThree").scrollIntoView({ block: "start" });
   });
   clearTimeout(timer);
   generation++;
@@ -690,7 +690,7 @@ function finished(r) {
       );
     button(info, branch ? "Play the new line" : "Play from here", () => {
       if (
-        !document.getElementById("ahistory").textContent.trim() ||
+        !(globalThis.academyViews ?? document).getElementById("ahistory").textContent.trim() ||
         confirm("Replace your current practice position?")
       )
         window.practiceFen(branch || card.fen);
@@ -881,12 +881,12 @@ async function poll(result, submit = false) {
   }
 }
 async function metrics() {
-  const admin = document.getElementById("adminPanel"),
+  const admin = (globalThis.academyViews ?? document).getElementById("adminPanel"),
     output = el("metric");
   if (
     !admin?.open ||
     admin.hidden ||
-    !document.getElementById("pickMetrics").open
+    !(globalThis.academyViews ?? document).getElementById("pickMetrics").open
   )
     return;
   output.textContent = "Loading…";
@@ -910,7 +910,7 @@ async function metrics() {
 }
 onDashboard(()=>{
 el("refresh").onclick = metrics;
-document.getElementById("pickMetrics").ontoggle = metrics;
+(globalThis.academyViews ?? document).getElementById("pickMetrics").ontoggle = metrics;
 });
 el("exit").onclick = () => page("home");
 window.addEventListener("visit", ({ detail }) => {

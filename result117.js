@@ -45,7 +45,7 @@ async function draw(title,detail){
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Image encoding failed")),"image/png"));
 }
 export async function showResult117(title,detail,url,render=draw){
-  if(document.getElementById("art117"))return;
+  if((globalThis.academyViews ?? document).getElementById("art117"))return;
   const dlg=add(document.body,"dialog","art117");
   dlg.setAttribute("aria-labelledby","artTitle117");
   const head=add(dlg,"div");head.className="artHeader117";

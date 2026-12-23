@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "219";
+const cacheName = prefix + "220";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,6 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "auth220.html", "member220.html", "setup220.html",
   "home208.js?v=210","layout206.css?v=217","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css?v=219",
   "metrics200.js","progress200.js","release200.css",
@@ -23,7 +24,7 @@ const files = [
   "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
-  "account.js?v=123", "activity.js?v=122", "bindings218.js",
+  "account.js?v=220", "activity.js?v=122", "bindings218.js",
   "analytics115.js?v=125", "app.webmanifest?v=206", "appearance.js?v=185",
   "arena.js?v=206", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
@@ -51,11 +52,11 @@ const files = [
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
-  "journey123.js?v=170", "landing86.js?v=219", "languages90.json?v=105",
+  "journey123.js?v=170", "landing86.js?v=220", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196",
-  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=105",
+  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=220",
   "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
-  "members81.js?v=217", "mentor80.js?v=170", "messages112.js?v=125",
+  "members81.js?v=220", "mentor80.js?v=170", "messages112.js?v=125",
   "move-coach.js?v=176", "navigation.js?v=206", "online.js?v=125", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=185", "player113.js?v=125",
@@ -67,7 +68,7 @@ const files = [
   "puzzle/", "puzzle/bank.js?v=65", "puzzle/guest90.js?v=93",
   "puzzle/member.js?v=185", "puzzle/puzzle.css?v=184", "puzzle/puzzle.js?v=185",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
-  "referral115.js?v=123", "repertoire.js", "resize123.css?v=158",
+  "referral115.js?v=220", "repertoire.js", "resize123.css?v=158",
   "resize123.js?v=158", "result117.js?v=123", "review.js?v=195", "review145.js",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=213",
   "rush.js?v=185", "rush-practice187.js", "scan.js?v=66", "scout84.js?v=84",
@@ -89,19 +90,13 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
-  "home208.js?v=210","layout206.css?v=217","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
-  "public201.css","theme201.js","layout201.css",
-  "metrics200.js","progress200.js","release200.css",
-  "speed196.js","sound.js","navigation.js","online.js","live-input.js","live-stream.js","assets/chess.mjs",
-  "clocks.js","premove.js","connection146.js","read-deadline178.js","rush.js","academy.js",
-  "return131.js", "age131.js",
-  "index.html", "puzzle/", "app.webmanifest", "assets/192.png", "assets/64.png",
-  "workspace140.css", "connection146.css", "studio184.css", "board-access144.css", "board-access144.js", "base122.css", "academy122.css", "community122.css", "features123.css",
-  "puzzle/puzzle.css", "puzzle-analysis97.css", "puzzle-coordinates121.css", "resize123.css",
-  "profile-storage.js", "board-colors.js", "pieces.js", "locale90.js", "languages90.json",
-  "table93.js", "referral115.js", "landing86.js", "account.js", "members81.js",
-  "config.js",
-  "puzzle/member.js", "resize123.js",
+  // Cache public sign-in assets for offline protected links. The page only
+  // imports the controller and requests the dialog on an auth trigger.
+  "puzzle/","puzzle/member.js","auth220.html","account.js","config.js","members81.js","age131.js",
+  "features123.css","community122.css","studio184.css","layout201.css",
+  "return131.js", "index.html", "app.webmanifest", "assets/192.png", "assets/64.png",
+  "base122.css","academy122.css","profile-storage.js","board-colors.js","pieces.js",
+  "locale90.js","languages90.json","table93.js","referral115.js","landing86.js",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2",
   "assets/academy-sans-400-90.woff2", "assets/academy-sans-700-90.woff2"
 ]);
@@ -112,8 +107,7 @@ const packUrls = new Set(packFiles.map(absolute));
 // in a new worker version, bypass the browser's older HTTP cache for these.
 function policy(url) {
   const {pathname, searchParams} = new URL(url);
-  return ["daily.js","lessons68.js","club117.js","speed196.js","entry.js","openings.js","dashboard.js","games78.js","growth115.js","rewards115.js","navigation.js","royal124.js","coach.js","referral115.js","journey123.js","account.js","campaign-clock.js","puzzle-flow97.js","rush.js","openings.js","entry.js","fair126.js","puzzle-log99.js","queue99.js","race99.js","routes118.js","push118.js","worker118.js","review.js","online.js","dashboard.js","journal84.js","academy.js","custom82.js","app.webmanifest","arena.js","analytics115.js","board-access144.js","resize123.js","resize123.css","double97.js","community122.css","features123.css","base122.css","academy122.css","layout201.css","studio184.css","home208.js","fit203.js","fit203.css","layout206.css"].some(name=>pathname.endsWith("/"+name)) || !searchParams.has("v") || /\/(?:account|sound|queue99|board-colors|profiles124|puzzle|experience85|online|live-input|lounge96|messages112|contact|gallery|arena|training|rush|academy|custom82|player113|puzzle-analysis97|extra97|coach140)\.js$/.test(pathname)
-    ? "reload" : "default";
+  return pathname.endsWith(".js") || !searchParams.has("v") ? "reload" : "default";
 }
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

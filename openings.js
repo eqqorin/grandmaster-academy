@@ -183,7 +183,7 @@ lessons.push(
     desc: "Study this variation, then recall the move order.",
   })),
 );
-const $ = (id) => document.getElementById(id);
+const $ = (id) => (globalThis.academyViews ?? document).getElementById(id);
 let saved = {};
 try {
   saved = JSON.parse(localStorage.getItem("gm-academy-v1") || "{}");
@@ -286,10 +286,8 @@ function page(p) {
     return;
   }
   if ($(p)?.classList.contains("hidden") || p === "home") window.scrollTo(0, 0);
+  if (!window.academyViews.mount(p)) return;
   window.dispatchEvent(new CustomEvent("visit", { detail: p }));
-  document
-    .querySelectorAll("main>section")
-    .forEach((e) => e.classList.toggle("hidden", e.id !== p));
   document
     .querySelectorAll("nav button")
     .forEach((e) => e.classList.toggle("active", e.dataset.page === p));

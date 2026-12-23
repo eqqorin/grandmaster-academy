@@ -3,7 +3,7 @@ import {historyRow,showMyFlag} from "./history80.js?v=123";
 import {isMatch,savePractice} from "./match-history97.js?v=97";
 import { recallQueue,openDrill,recallStatus } from "./training.js?v=123";
 import { Chess } from "./assets/chess.mjs";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 import { quickStart, request, prepareSearch } from "./online.js?v=125";
 import { formatClock, pool } from "./clocks.js?v=94";
 import { homePuzzle, nextLesson } from "./academy.js?v=170";
@@ -15,7 +15,7 @@ import { flag,rpc } from "./gallery.js?v=123";
 import {mountRoyal124,dailyBot124} from "./royal124.js?v=213";
 import {setupLounge} from "./lounge96.js?v=169";
 
-const el = id => document.getElementById(id);
+const el = id => (globalThis.academyViews ?? document).getElementById(id);
 // The signed-out landing page and guest dashboard keep their existing layout.
 if (signedIn()) {
   document.body.classList.add("member94");
@@ -54,8 +54,8 @@ function icon(name) {
   svg.append(path);span.append(svg);
   return span;
 }
-for (const target of document.querySelectorAll("[data-art]")) target.replaceWith(icon(target.dataset.art));
-for (const avatar of document.querySelectorAll(".avatar78")) avatar.append(window.academyPiece(4));
+for (const target of (globalThis.academyViews ?? document).querySelectorAll("[data-art]")) target.replaceWith(icon(target.dataset.art));
+for (const avatar of (globalThis.academyViews ?? document).querySelectorAll(".avatar78")) avatar.append(window.academyPiece(4));
 
 function board(id, fen, black = false) {
   const root = el(id);
@@ -84,7 +84,7 @@ const local = key => {
 let clock = 600, active = false, queues = [], named = false, player = "";
 function setClock(seconds) {
   clock = seconds;
-  for (const b of document.querySelectorAll(".clocks78 button"))
+  for (const b of (globalThis.academyViews ?? document).querySelectorAll(".clocks78 button"))
     b.setAttribute("aria-pressed", String(+b.dataset.seconds === clock));
   const guest = !signedIn();
   el("start78").textContent = active ? "Return to Game" : guest ? "Sign in to play online" : "Find opponent";
@@ -92,7 +92,7 @@ function setClock(seconds) {
   el("friend78").title = "Create a private link · " + formatClock(clock, 0);
   recommend();
 }
-for (const b of document.querySelectorAll(".clocks78 button"))
+for (const b of (globalThis.academyViews ?? document).querySelectorAll(".clocks78 button"))
   b.onclick = () => setClock(+b.dataset.seconds);
 el("start78").onclick = () => active ? page("online") : quickStart(clock);
 el("friend78").onclick = () => quickStart(clock, true);

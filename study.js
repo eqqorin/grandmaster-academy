@@ -1,7 +1,7 @@
 import { request } from "./online.js?v=125";
 import { Chess } from "./assets/chess.mjs";
 import { books } from "./books.js?v=65";
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 const key = "gm-library65:" + (window.academyLocalProfile || "guest");
 const glyphs = "♔♕♖♗♘♙♚♛♜♝♞♟",
   pieces = "kqrbnp";
@@ -140,7 +140,7 @@ function resetList() {
   limit = 12;
   shelf();
 }
-for (const b of document.querySelectorAll("[data-shelf]"))
+for (const b of (globalThis.academyViews ?? document).querySelectorAll("[data-shelf]"))
   b.onclick = () => {
     tab = b.dataset.shelf;
     topic = "Any";
@@ -234,7 +234,7 @@ function shelf() {
       b.setAttribute("aria-pressed", String(group === topic));
     }
   }
-  for (const b of document.querySelectorAll("[data-shelf]"))
+  for (const b of (globalThis.academyViews ?? document).querySelectorAll("[data-shelf]"))
     b.setAttribute("aria-pressed", String(b.dataset.shelf === tab));
   const items = entries.filter((b) => topic === "Any" || category(b) === topic);
   if (order.value === "az")

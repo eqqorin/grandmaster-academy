@@ -1,9 +1,9 @@
 import {bindFeatures} from "./bindings218.js";
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=123";
+import { access, signedIn } from "./account.js?v=220";
 import { project, publishable } from "./config.js?v=warm1";
 
-const el = id => document.getElementById(id);
+const el = id => (globalThis.academyViews ?? document).getElementById(id);
 function node(tag, text, cls = "") {
   const n = document.createElement(tag);
   n.textContent = text;

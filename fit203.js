@@ -12,7 +12,7 @@
   let current, expanded = false;
   function sync() {
     const board = mobile.matches && !body.matches('.locked81,[hidden],[data-focus84]') &&
-      [...candidates.map(id => document.getElementById(id)),document.querySelector('main > .extra78:not(.hidden) .playArea78 .board')].find(b => b &&
+      [...candidates.map(id => (globalThis.academyViews ?? document).getElementById(id)),(globalThis.academyViews ?? document).querySelector('main > .extra78:not(.hidden) .playArea78 .board')].find(b => b &&
         (daily || b.closest('main > section:not(.hidden,[hidden])')) &&
         (b.id !== 'liveBoard' || b.closest('#match:not([hidden])')) &&
         (b.id !== 'rushBoard' || b.closest('.running88')));
@@ -42,12 +42,12 @@
     else window.scrollTo(0,0);
   };
   const observer = new MutationObserver(sync);
-  for (const node of document.querySelectorAll('body,main > section,#match,#rushMode'))
+  for (const node of (globalThis.academyViews ?? document).querySelectorAll('body,main > section,#match,#rushMode'))
     observer.observe(node,{attributes:true,attributeFilter:['class','hidden','disabled','data-focus84']});
   const drillObserver=new MutationObserver(sync);
-  for (const section of document.querySelectorAll('main > .extra78'))
+  for (const section of (globalThis.academyViews ?? document).querySelectorAll('main > .extra78'))
     drillObserver.observe(section,{childList:true});
-  const rush = document.getElementById('rushBoard');
+  const rush = (globalThis.academyViews ?? document).getElementById('rushBoard');
   if (rush) observer.observe(rush,{childList:true});
   mobile.addEventListener('change',sync);
   sync();

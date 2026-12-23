@@ -3,7 +3,7 @@ import { liveInput } from "./live-input.js?v=117";
 
 // appearance.js observes this board at startup. Reuse the same node and
 // pointer listeners when the dialog switches between invitations and games.
-const board=document.getElementById("customBoard119");
+const board=(globalThis.academyViews ?? document).getElementById("customBoard119");
 let current;
 const abortDrag=liveInput(board,{
   press:s=>current?.press(s),

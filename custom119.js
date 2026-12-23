@@ -1,10 +1,10 @@
-import { signedIn, access } from "./account.js?v=123";
+import { signedIn, access } from "./account.js?v=220";
 import { rpc } from "./gallery.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
 import { setup119 } from "./custom-setup119.js?v=120";
 import { render119 } from "./custom-board119.js?v=122";
 
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const dialog=el("custom119"),root=el("customBody119"),title=el("customTitle119");
 const status=el("customError119"),notice=el("customNotice119");
 const read=(op,args={})=>rpc("academy_custom_read119",{op,args});
@@ -56,7 +56,7 @@ function updateNotice(){
   notice.hidden=!first;
   notice.textContent=first?(waiting.length?"Custom invitation from ":"Resume custom match with ")+first.opponent+" →":"";
   notice.onclick=first?()=>open({id:first.id}):null;
-  for(const badge of document.querySelectorAll("[data-count119]")){
+  for(const badge of (globalThis.academyViews ?? document).querySelectorAll("[data-count119]")){
     const count=waiting.length+ongoing.length;
     badge.hidden=!count;
     badge.textContent=String(count);

@@ -84,7 +84,7 @@ function installEntry() {
   },true);
 }
 captureInvitation();
-installEntry();
+window.addEventListener("profileSetup",installEntry);
 
 async function request(op,payload={}) {
   const {rpc} = await import("./gallery.js?v=123");

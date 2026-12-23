@@ -3,7 +3,7 @@ import { startHealth123, mountHealth123 } from "./health123.js?v=123";
 const health=(op,payload)=>rpc("academy_health123",{op,payload});
 let syncHealth;
 import { rpc } from "./gallery.js?v=123";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 
 const features = new Map([
   ["online","Play online"],["match","Online games"],["practice","Practice arena"],
@@ -37,8 +37,8 @@ function add(parent,tag,cls,text) {
   return el;
 }
 function privacy() {
-  const parent = document.getElementById("exportData")?.closest("details");
-  if (!parent || document.getElementById("allowAnalytics115")) return;
+  const parent = (globalThis.academyViews ?? document).getElementById("exportData")?.closest("details");
+  if (!parent || (globalThis.academyViews ?? document).getElementById("allowAnalytics115")) return;
   const box = add(parent,"div","privacyAnalytics115");
   parent.querySelector("summary")?.after(box);
   const label = add(box,"label");
@@ -86,10 +86,10 @@ export function initAnalytics115() {
     track("active");
     // A shared link can route the app before academyReady fires.
     for (const [id,code] of screens) {
-      const page = document.getElementById(id);
+      const page = (globalThis.academyViews ?? document).getElementById(id);
       if (page && !page.hidden && !page.classList.contains("hidden")) track(code);
     }
-    if (document.getElementById("yt106")?.open) track("puzzlelist");
+    if ((globalThis.academyViews ?? document).getElementById("yt106")?.open) track("puzzlelist");
     if (window.inMatch) track("match");
   },{once:true});
   window.addEventListener("identityChanged",() => { ready = false; });
@@ -106,7 +106,7 @@ export function initAnalytics115() {
     const board = e.target.closest?.(".board,#queueBoard99,#phBoard99,#raceBoard99");
     if (!board) return;
     if (board.id === "studyBoard") {
-      track(document.getElementById("lessonIndex83")?.hidden === false ? "lessons" : "puzzles");
+      track((globalThis.academyViews ?? document).getElementById("lessonIndex83")?.hidden === false ? "lessons" : "puzzles");
     } else if (board.matches("#yt106 .yt-board") && e.target.closest("button")) {
       track("youtube");
     } else if (boards.has(board.id)) {

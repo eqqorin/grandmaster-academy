@@ -1,6 +1,6 @@
 import { Chess } from "./assets/chess.mjs";
 import { rpc } from "./gallery.js?v=123";
-import { signedIn } from "./account.js?v=123";
+import { signedIn } from "./account.js?v=220";
 
 function add(parent,tag,text="",cls=""){
   const node=document.createElement(tag);
@@ -15,8 +15,8 @@ function button(root,label,onClick,cls=""){
   b.onclick=onClick;
   return b;
 }
-const modal=document.getElementById("duel113")||add(document.body,"dialog");
-const board=document.getElementById("duelBoard113")||add(modal,"div","","board");
+const modal=(globalThis.academyViews ?? document).getElementById("duel113")||add(document.body,"dialog");
+const board=(globalThis.academyViews ?? document).getElementById("duelBoard113")||add(modal,"div","","board");
 modal.id="duel113";
 modal.setAttribute("aria-labelledby","duelTitle113");
 board.id="duelBoard113";

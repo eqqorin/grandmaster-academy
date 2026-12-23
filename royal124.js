@@ -1,5 +1,5 @@
 import {get,save} from "./state84.js?v=84";
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const icons={
   adjust:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   chevron:"m9 6 6 6-6 6"

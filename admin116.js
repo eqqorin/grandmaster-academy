@@ -1,7 +1,7 @@
 import {rpc} from "./gallery.js?v=123";
 export function bindDashboard(){
 // The launch sequence loads the existing admin features before this module.
-const root=document.getElementById("adminPanel");
+const root=(globalThis.academyViews ?? document).getElementById("adminPanel");
 const el = id => id==="adminPanel"?root:root.querySelector("#"+id);
 const panel = el("adminPanel"), tabs = [...panel.querySelectorAll("[data-tab116]")];
 const inbox = el("ticketPanel");

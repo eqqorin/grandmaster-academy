@@ -1,6 +1,6 @@
 import {onDashboard} from "./bindings218.js";
 import {setupVoice} from "./voice96.js?v=131";
-const el = (id) => document.getElementById(id);
+const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 function node(tag, text, parent, click) {
   const n = document.createElement(tag);
   n.textContent = text;

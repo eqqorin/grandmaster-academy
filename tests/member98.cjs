@@ -358,7 +358,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
   const signedOutHistory=async()=>{
     const priorRequests=modes.length;
     await go("?go=journal84");
-    await visible("#account #passwordLogin");
+    await visible("#access90[open] #passwordLogin");
     assert.equal(await el("head script[src*='dashboard.js'], #board [data-square], body.guestStudy90").count(),0,
       "A signed-out history link must not start the Academy");
     assert.equal(modes.length,priorRequests,"Guests must not request private game logs");

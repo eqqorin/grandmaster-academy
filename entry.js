@@ -27,7 +27,7 @@ window.addEventListener("visit",({detail})=>{
   if(detail==="guessElo")import("./guess88.js?v=123").then(m=>{
     if(currentPage==="guessElo")m.openGuess();
   }).catch(()=>{
-    document.getElementById("guessStatus88").textContent="Reconnect and reopen Academy Rating Reveal.";
+    (globalThis.academyViews ?? document).getElementById("guessStatus88").textContent="Reconnect and reopen Academy Rating Reveal.";
   });
 });
 const params = new URLSearchParams(location.search);
@@ -42,7 +42,7 @@ if (!location.hash && (params.size === 1 || pair97 || race99) && routes.has(dest
 // Opening drills are available to both guests and members.
 const training=/^opening-(\d{1,2})-([wb])$/.exec(destination||"");
 if(!location.hash&&params.size===1&&training&&lessons[+training[1]]&&!window.inMatch){
-  const side=document.getElementById("color");
+  const side=(globalThis.academyViews ?? document).getElementById("color");
   side.value=training[2];
   side.dispatchEvent(new Event("change"));
   openLesson(+training[1],true);

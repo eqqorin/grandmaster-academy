@@ -18,7 +18,7 @@ with sync_playwright() as p:
         calls.append(name)
         if name=='settings':return r.fulfill(json=dict(external=dict(google=True)),headers=headers)
         if name=='signup':
-            assert set(req.post_data_json)=={'email','password'}
+            assert set(req.post_data_json)=={'email','password','code_challenge','code_challenge_method'}
             if req.post_data_json['email']=='error@example.invalid':
                 return r.fulfill(status=429,json={'code':'rate_limit'},headers=headers)
             return r.fulfill(json={},headers=headers)
@@ -33,7 +33,8 @@ with sync_playwright() as p:
     expect(a.locator('#landing86')).to_be_visible()
     expect(a.locator('#loginForm')).to_be_hidden()
     expect(a.locator('.free86')).to_have_text('100% free. No subscriptions. No advertisements.')
-    expect(a.locator('.honors86 strong')).to_have_text(['Founding Member','Academy Pioneer','First Generation'])
+    expect(a.locator('.medals90 [data-honor]')).to_have_count(6)
+    expect(a.locator('#award90')).to_have_text('Win your first rated game.')
     assert a.locator('.word86 img').evaluate('img=>img.naturalWidth===192')
     locked()
     # Let the next frame apply even the 0.01 ms reduced-motion layout changes.
@@ -84,10 +85,12 @@ with sync_playwright() as p:
             expect(a.locator('#shot86')).to_be_hidden()
         locked()
     assert not any(s.startswith(('arena.js','online.js','review.js','stockfish.js')) for s in scripts)
-    assert set(calls)=={'settings'},calls
+    assert calls==[],calls
     print("PASS preview, diagrams, controls, screenshots, pricing, nine viewport widths, no gameplay or member requests")
     a.locator('[data-auth=join]').first.click()
     expect(a.locator('#access90')).to_be_visible()
+    a.fill('#years131','20')
+    a.press('#years131','Enter')
     expect(a.locator('#registerPlayer')).to_be_visible()
     expect(a.locator('#google')).to_be_visible()
     expect(a.locator('#passwordLogin')).to_be_hidden()
@@ -100,7 +103,7 @@ with sync_playwright() as p:
     expect(a.locator('#passwordLogin')).to_be_hidden()
     a.fill('#email','example@example.invalid')
     a.press('#playerPassword','Enter')
-    expect(a.locator('#cloudInfo')).to_contain_text('inbox')
+    expect(a.locator('#cloudInfo')).to_contain_text('Open the confirmation email')
     expect(a).to_have_url(url)
     expect(a.locator('#passwordLogin')).to_be_visible()
     expect(a.locator('#registerPlayer')).to_be_hidden()
@@ -123,7 +126,9 @@ with sync_playwright() as p:
     expect(a.locator('#passwordLogin')).to_be_visible()
     expect(a.locator('#registerPlayer')).to_be_hidden()
     a.click('#switchAuth')
-    expect(a.locator('#registerPlayer')).to_be_visible()
+    a.fill('#years131','20')
+    a.press('#years131','Enter')
+    expect(a.locator("#registerPlayer")).to_be_visible()
     a.get_by_text('Already a member? Sign in').click()
     expect(a.locator('#passwordLogin')).to_be_visible()
     a.goto(url+'#access_token=example&type=signup')
@@ -133,13 +138,13 @@ with sync_playwright() as p:
     expect(a.locator('#cloudInfo')).to_contain_text('Email link opened')
     locked()
     print("PASS failed signup, automatic sign-in form, email retained, password cleared, Enter, verification link and pending account lock")
-    a.click('#back86')
+    a.click('#dismissAccount90')
     expect(a.locator('#landing86')).to_be_visible()
     a.click('#login86')
     expect(a.locator('#credentials')).to_be_visible()
     for link in ['?account=1','?go=online','?play=test','#study=test','?error=access_denied']:
         a.goto(url+link)
-        expect(a.locator('#landing86')).to_have_count(0)
+        expect(a.locator('#landing86')).to_be_visible()
         expect(a.locator('#credentials')).to_be_visible()
         locked()
     a.goto(url+'?utm_source=tiktok&utm_campaign=first')

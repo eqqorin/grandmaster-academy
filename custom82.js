@@ -1,6 +1,6 @@
 import {styleTitle123} from "./titles123.js?v=123";
 import {rpc} from "./gallery.js?v=123";
-const el=id=>document.getElementById(id);
+const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const fonts=[["classic","Classic",0],["book","Book",0],["mono","Notation",1],["rounded","Rounded",10],["display","Royal",30]];
 
 const say=msg=>{el("notice82").textContent=msg;};

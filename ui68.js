@@ -1,7 +1,7 @@
 import { request } from "./online.js?v=125";
 import { Chess } from "./assets/chess.mjs";
 export { Chess, request };
-export const el = (id) => document.getElementById(id);
+export const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 export const events = (task, args = {}) => request("events", { task, ...args });
 export const sideName = (s) => (s === "w" ? "White" : "Black");
 export const root = (id) => el(id).querySelector(".body68");
@@ -103,7 +103,7 @@ export function savePGN(parent, g, name) {
   });
 }
 const permanent = new Map(
-  [...document.querySelectorAll(".hub68 .board")].map((n) => [n.id, n]),
+  [...(globalThis.academyViews ?? document).querySelectorAll(".hub68 .board")].map((n) => [n.id, n]),
 );
 export function mount(id) {
   const r = root(id);

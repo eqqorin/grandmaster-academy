@@ -346,7 +346,7 @@ export function mountPuzzles99(current) {
     return {streak:activeRun?.streak || 0,best,total};
   };
   if (!document.body) return;
-  const panel = add(document.getElementById("flow97"),"div","","phTools99");
+  const panel = add((globalThis.academyViews ?? document).getElementById("flow97"),"div","","phTools99");
   button(panel,"Puzzle history",() => open99(false,current),"puzzleLog99");
   button(panel,"Puzzle Survival",() => open99(true,current),"survival99");
   const detail = add(panel,"small");

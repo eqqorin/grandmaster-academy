@@ -122,7 +122,7 @@
   // Auth writes these prompts after the document has loaded. Match a fixed set
   // of UI messages only. Never read an input, error payload, or email address.
   const prompts=['new','existing','auth','start','prompt','minimum','minimum2','check'];
-  const watched=['switchAuth','registration81','authPrompt','cloudInfo'].map(el);
+  const watched=[];
   const last=new WeakMap();
   function update(n){
     const before=last.get(n);
@@ -133,7 +133,13 @@
     if(n.textContent!==value)n.textContent=value;
   }
   const observer=new MutationObserver(records=>records.forEach(r=>update(r.target)));
-  watched.forEach(n=>observer.observe(n,{childList:true}));
+  window.publicLocale90.bindAuth=auth=>{
+    for(const id of ["switchAuth","registration81","authPrompt","cloudInfo"]){
+      const prompt=auth.getElementById(id);
+      watched.push(prompt);
+      observer.observe(prompt,{childList:true});
+    }
+  };
   function theme(mode){
     document.body.dataset.publicTheme=mode;
     label(el("theme90"),mode==="dark"?"light":"dark");
