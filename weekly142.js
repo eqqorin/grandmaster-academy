@@ -21,20 +21,46 @@ export function assess(records,today,rating){
   const prior=summarizeRows(rows.filter(({r})=>r.day>=week-7&&r.day<week));
   const recent=rows.filter(({r})=>r.day>=today-27).slice(0,20),s=summarizeRows(recent);
   const options=[];
-  function candidate(focus,priority,text){options.push({focus,priority,text})}
+  const repeat=games=>Math.min(2,Math.max(0,games-1)*.7);
+  const validPair=(pair,n)=>Array.isArray(pair)&&pair.length===2&&
+    pair.every(x=>Number.isSafeInteger(x)&&x>=0)&&pair[1]<=pair[0]&&pair[0]<=n;
+  const tacticalGames=key=>recent.filter(({r})=>validPair(r.coach99?.[key],r.all.n)&&r.coach99[key][1]>0).length;
+  function candidate(focus,priority,text,affected,opportunities){
+    options.push({focus,priority,text:text+(affected>=2?" Observed in "+affected+" different reviews.":""),affected,opportunities});
+  }
   const {mate,capture,check}=s.tactics;
-  if(mate.missed)candidate('mates',10,'You missed '+mate.missed+' of '+mate.available+' immediate mates.');
-  if(capture.missed)candidate('hanging',4+3*capture.missed/capture.available,'You missed '+capture.missed+' of '+capture.available+' recommended captures.');
-  if(check.missed)candidate('tactics',4+3*check.missed/check.available,'You missed '+check.missed+' of '+check.available+' recommended checks.');
-  if(s.blunders)candidate('defense',3+Math.min(4,s.per100/3),s.blunders+' blunder'+(s.blunders===1?'':'s')+' across '+s.moves+' reviewed moves.');
+  if(mate.missed){
+    const affected=tacticalGames('mate');
+    // A missed mate is high value but a lone miss shouldn't automatically
+    // displace a pattern supported by numerous independent games.
+    candidate('mates',6+2*mate.missed/mate.available+repeat(affected),
+      'You missed '+mate.missed+' of '+mate.available+' immediate mates.',affected,mate.available);
+  }
+  for(const [focus,key,metric,label] of [['hanging','capture',capture,'recommended captures'],['tactics','check',check,'recommended checks']]){
+    if(!metric.missed)continue;
+    const affected=tacticalGames(key);
+    const strength=Math.min(1,metric.available/6)*Math.min(1,affected/2);
+    candidate(focus,4+3*metric.missed/metric.available*(.4+.6*strength)+repeat(affected),
+      'You missed '+metric.missed+' of '+metric.available+' '+label+'.',affected,metric.available);
+  }
+  if(s.blunders){
+    const affected=recent.filter(({r})=>r.blunders>0).length;
+    candidate('defense',3+Math.min(4,s.per100/3)+repeat(affected),
+      s.blunders+' blunder'+(s.blunders===1?'':'s')+' across '+s.moves+' reviewed moves.',affected,s.moves);
+  }
   for(const k of ['opening','endgame']){
-    const n=recent.reduce((total,{r})=>total+(Number.isInteger(r[k]?.n)&&r[k].n>0&&r[k].n<=r.all.n?r[k].n:0),0);
-    if(n>=8&&s[k]!=null&&s[k]+5<s.accuracy)candidate(k,4+Math.min(5,(s.accuracy-s[k])/5),
-      'Your '+k+' accuracy was '+s[k]+'% across '+n+' moves, compared with '+s.accuracy+'% overall.');
+    const phaseValid=r=>Number.isInteger(r[k]?.n)&&r[k].n>0&&r[k].n<=r.all.n&&
+      Number.isFinite(r[k].score)&&r[k].score>=0&&r[k].score<=100;
+    const relevant=recent.filter(({r})=>phaseValid(r));
+    const n=relevant.reduce((total,{r})=>total+r[k].n,0);
+    const affected=relevant.filter(({r})=>r[k].score+5<r.all.score).length;
+    if(n>=8&&s[k]!=null&&s[k]+5<s.accuracy)candidate(k,4+Math.min(5,(s.accuracy-s[k])/5)+repeat(affected),
+      'Your '+k+' accuracy was '+s[k]+'% across '+n+' moves, compared with '+s.accuracy+'% overall.',affected,n);
   }
   const fallback=rating<700?'hanging':rating<1200?'tactics':rating<1600?'opening':'endgame';
-  const target=options.sort((a,b)=>b.priority-a.priority)[0]||{focus:fallback,text:s.games?'No clear recurring miss yet. Try a skill near your current level.':'Start with a short check at your level. Review a game to personalize next week’s plan.'};
-  return {now,prior,sample:s.games,week,focus:target.focus,reason:target.text};
+  const ranked=options.sort((a,b)=>b.priority-a.priority||b.affected-a.affected||b.opportunities-a.opportunities);
+  const target=ranked[0]||{focus:fallback,text:s.games?'No clear recurring miss yet. Try a skill near your current level.':'Start with a short check at your level. Review a game to personalize next week’s plan.'};
+  return {now,prior,sample:s.games,week,focus:target.focus,reason:target.text,candidates:ranked.map(({focus,affected,opportunities})=>({focus,affected,opportunities}))};
 }
 // Six unseen quiz positions come from other lessons in the same skill group.
 // Alternate which half is used for the opening and closing checks every week.

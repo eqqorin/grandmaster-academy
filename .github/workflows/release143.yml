@@ -1,4 +1,4 @@
-name: v191 Match Desk and release parity checks
+name: v192 coaching and analysis parity checks
 on:
   push:
     branches: [release-v143-parity]
