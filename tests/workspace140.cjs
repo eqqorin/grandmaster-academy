@@ -665,6 +665,7 @@ async function check(browser,w,homeOnly=false){
     await page.evaluate(()=>{window.practiceFen(new window.AcademyRules().fen());});
     const sparArena=page.locator('#arena');
     await sparArena.locator('#amode').selectOption('free');
+    if(!await sparArena.locator('#moveEntry167').evaluate(e=>e.open))await sparArena.getByText('Type a move',{exact:true}).click();
     await sparArena.locator('#entryField167').fill('e4');
     await sparArena.locator('#entryField167').press('Enter');
     assert.equal(await sparArena.locator('#ahistory').textContent(),'1. e4');
@@ -694,6 +695,7 @@ async function check(browser,w,homeOnly=false){
     assert.equal(await sparArena.locator('#aboard [data-square="d4"]').getAttribute('aria-label'),'d4 White pawn');
     assert.equal(await page.evaluate(()=>!!window.inMatch),false);
     await fit('Adaptive opening reply');
+    if(!await sparArena.locator('#moveEntry167').evaluate(e=>e.open))await sparArena.getByText('Type a move',{exact:true}).click();
     await sparArena.locator('#entryField167').fill('d5');
     await sparArena.locator('#entryField167').press('Enter');
     await sparArena.locator('#entryStatus167').getByText(/White played .+\. Black to move\./).waitFor({timeout:45000});
