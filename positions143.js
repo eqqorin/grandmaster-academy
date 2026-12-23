@@ -4,7 +4,7 @@ import { positionKey,part,shards,stride,lookup } from './position-key143.js';
 
 const archive = new URL('./assets/positions143/',import.meta.url);
 const maxShard=4_000_000;
-export const gameCount=102000;
+export const gameCount=120000;
 export function canonicalPosition(fen){
   const game=legalPosition(String(fen).trim());
   return {game,fen:game.fen(),key:positionKey(game.fen())};
@@ -27,7 +27,7 @@ export function readMatches(bytes,expected,key,game){
 async function fetchAsset(name,kind){
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),25000);
   try{
-    const r=await fetch(new URL(name,archive),{signal:ctrl.signal,credentials:'omit',mode:'same-origin',redirect:'error'});
+    const r=await fetch(new URL(name+'?v=160',archive),{signal:ctrl.signal,credentials:'omit',mode:'same-origin',redirect:'error'});
     if(!r.ok)throw Error('Position data unavailable.');
     return await r[kind]();
   }finally{clearTimeout(timer)}

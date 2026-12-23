@@ -11,11 +11,11 @@ const raw=(id,code,key=positionKey(fen))=>{
   v.setUint32(0,key[0],true);v.setUint32(4,key[1],true);v.setUint32(8,(id|(code<<17))>>>0,true);return b;
 };
 const coded=12|(28<<6),record=raw(7,coded),sizes=Array(128).fill(12);
-const mockManifest={version:143,games:102000,license:'CC BY-SA 4.0',sizes,positions:128};
+const mockManifest={version:143,games:120000,license:'CC BY-SA 4.0',sizes,positions:128};
 assert.deepEqual(readMatches(record,12,positionKey(fen),start),[{id:7,move:'e2e4',san:'e4'}]);
 assert.throws(()=>readMatches(record,24,positionKey(fen),start));
 assert.deepEqual(readMatches(record,12,[0,0],start),[]);
-assert.throws(()=>readMatches(raw(102000,coded),12,positionKey(fen),start));
+assert.throws(()=>readMatches(raw(120000,coded),12,positionKey(fen),start));
 assert.throws(()=>readMatches(raw(7,1|(17<<6)),12,positionKey(fen),start));
 assert.throws(()=>validateManifest({...mockManifest,sizes:[12]}));
 assert.throws(()=>canonicalPosition('not a FEN'));
@@ -48,7 +48,7 @@ if(process.argv.includes('--real')){
     const b=readFileSync(new URL('../assets/positions143/'+name,import.meta.url));
     return kind==='json'?JSON.parse(b.toString()):b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);
   };
-  const real=positionSearch(loader),all=await real(fen);assert.equal(all.length,102000);
+  const real=positionSearch(loader),all=await real(fen);assert.equal(all.length,120000);
   assert(all.filter(r=>r.move==='e2e4').length>20000);
   const opening=await real(start.fen());assert(opening.length>1000&&opening.length<all.length);
   assert.equal(new Set(opening.map(r=>r.id)).size,opening.length);

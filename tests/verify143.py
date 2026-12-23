@@ -42,8 +42,8 @@ if __name__=='__main__':
     print('Checking',len(items),'records',flush=True)
     with multiprocessing.get_context('fork').Pool(4) as pool:
         counts=[]
-        for i,n in enumerate(pool.imap_unordered(verify,range(102))):
+        for i,n in enumerate(pool.imap_unordered(verify,range(120))):
             counts.append(n)
             if (i+1)%10==0: print(i+1,'batches verified',flush=True)
-    assert len(counts)==102 and sum(counts)==len(items)
+    assert len(counts)==120 and sum(counts)==len(items)
     print('All',sum(counts),'distinct game positions and first continuations verified.')

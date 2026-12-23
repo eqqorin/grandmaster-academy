@@ -1,4 +1,4 @@
-name: v159 release parity checks
+name: v160 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -96,3 +96,16 @@ jobs:
           python -m pip install --disable-pip-version-check --no-deps chess==1.11.2
           node tests/packs97.test.mjs
           python tests/puzzles147.py
+  archive-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check --no-deps chess==1.11.2
+          python tests/verify143.py
