@@ -1,4 +1,4 @@
-name: v162 release parity checks
+name: v163 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -21,7 +21,7 @@ jobs:
           node tests/analysis144.mjs --real
           node --test tests/review145.mjs tests/connection146.mjs
           node tests/positions143.mjs --real
-          node --test tests/endgame161.mjs
+          node --test tests/endgame161.mjs tests/access163.mjs
           node tests/archive142.mjs
           node tests/coach142.mjs
           node --test tests/coach-focus153.mjs
