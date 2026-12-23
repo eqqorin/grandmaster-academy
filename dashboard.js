@@ -13,7 +13,7 @@ import { bank } from "./puzzle/bank.js?v=65";
 import { flag,rpc } from "./gallery.js?v=123";
 
 import {mountRoyal124,dailyBot124} from "./royal124.js?v=128";
-import {setupLounge} from "./lounge96.js?v=125";
+import {setupLounge} from "./lounge96.js?v=169";
 
 const el = id => document.getElementById(id);
 // The signed-out landing page and guest dashboard keep their existing layout.
