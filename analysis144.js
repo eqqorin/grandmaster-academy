@@ -127,7 +127,8 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
       status.textContent='Starting Stockfish '+(model.value==='full'?'Full':'Lite')+'…';
       const data=await search(canonical,{depth:Number(depth.value),count:Number(count.value),full:model.value==='full',signal,
         onProgress:(d,target)=>{if(!closed&&job===run&&!signal.aborted&&!window.inMatch)status.textContent='Searching · depth '+d+' / '+target}});
-      if(closed||signal.aborted||job!==run||!await allowed())return;
+      if(closed||signal.aborted||job!==run)return;
+      if(!await allowed())throw Error('Finish online games to use analysis.');
       if(closed||signal.aborted||job!==run)return;
       result=data;status.textContent=data.terminal||('Stockfish 19 '+data.engine+' · '+data.lines.length+' legal variations · depth '+data.depth+'/'+data.requestedDepth+(data.timedOut?' · time limit reached':data.complete?'':' · search ended before requested depth'));
       render();
@@ -137,3 +138,4 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
   draw();
   return ()=>{closed=true;run++;controller?.abort()};
 }
+
