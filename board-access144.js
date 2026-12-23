@@ -89,6 +89,16 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
   }
   function addReader(root){
     if(!enabled||!root.matches(readerSelector)||readers.has(root)||!root.parentElement)return;
+    // The Study editor replaces its whole board on a committed move. Keep
+    // the same open reader within that editor, but never carry old piece data.
+    const slot=root.id|| (root.matches('.st-board')?root.closest('#edit140'):null);
+    let priorOpen=false,priorSnapshot=false;
+    if(slot)for(const [old,record] of readers){
+      if(old!==root&&record.slot===slot&&!old.isConnected){
+        priorOpen=record.panel.open;priorSnapshot=!!record.signature;
+        removeReader(old);break;
+      }
+    }
     const panel=doc.createElement('details');panel.className='board-reader152';
     root.insertAdjacentElement('afterend',panel);
     element(doc,panel,'summary','Accessible board controls');
@@ -105,7 +115,8 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
     speak.hidden=!(typeof win.SpeechSynthesisUtterance==='function'&&win.speechSynthesis);
     const output=element(doc,panel,'div');output.className='reader152-output';
     output.setAttribute('role','status');output.setAttribute('aria-live','polite');output.setAttribute('aria-atomic','true');
-    const r={panel,output,signature:null};readers.set(root,r);
+    const r={panel,output,signature:null,slot};readers.set(root,r);
+    if(priorOpen){panel.open=true;if(priorSnapshot)output.textContent='Position changed. Read the board again.';}
     const tell=msg=>{output.replaceChildren();output.textContent=msg;};
     form.onsubmit=e=>{
       e.preventDefault();
