@@ -36,3 +36,8 @@ The previous independent QA run on commit 61db808415dd57b4785f307e95ad7dec8f2f75
 - Direct position explorer from Game Review. No board assistance started in active online games.
 - Roving keyboard focus on interactive chess boards, orientation-aware arrows, Home/End, native Enter/Space moves and visible focus. No new move dispatch path.
 - Additional automated checks for keyboard play, real bundled Lite and Full engines, and isolated two-client rated play against ephemeral database rules. No claims about production server capacity from fixture timing.
+
+### Repeatable competitive quality gates
+Run `Competitive capacity and security` in GitHub Actions after changes to backend logic. The isolated 100/500/1,000-client fixture validates move and push completeness with the real rules validator; report timing distributions without treating loopback measurements as production SLAs. PostgreSQL 16 checks existing fair-play worker authorization and review flow, private reviewer access and chat moderation with synthetic records and a disposable database. Neither runs against production.
+
+Local benchmark baseline on v144: 100/500/1,000 simulated clients, 700/3,500/7,000 confirmed stream updates respectively, zero errors; move acknowledgement p95 47.8/235.1/537.3 ms and p99 66.5/330.5/733.4 ms. Synchronized waves and an in-memory match store are not representative of real traffic. A 537 ms p95 at 1,000 clients does not meet a desirable blitz responsiveness target. Production latency, capacity and user availability need separately authorized, controlled evidence.
