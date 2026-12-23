@@ -129,11 +129,14 @@ async function main(){
     const ratingsBefore=await Promise.all([rpc(0,{op:'lobby'}),rpc(1,{op:'lobby'})]);
     const casualFirst=await rpc(0,{op:'queue',rated:false,seconds:180,inc:2});
     const casualPair=await rpc(1,{op:'queue',rated:false,seconds:180,inc:2});
-    assert.equal(casualFirst.id,casualPair.id);assert.equal(casualPair.rated,false);
+    assert.equal(casualFirst.id,casualPair.id);assert.equal(casualPair.rated,false);assert.equal(casualPair.waiting,false);
+    for(const who of [0,1])assert.equal((await rpc(who,{op:'lobby'})).active,casualPair.id);
     const cw=pages.get(casualPair.side==='w'?1:0),cb=pages.get(casualPair.side==='w'?0:1);
     for(const client of [cw,cb]){
-      await client.page.reload();
-      await client.page.locator('#liveBoard [data-square=a2][data-piece-signature=wp]').waitFor({state:'visible'});
+      // Use the explicit Online Play entry point rather than reloading a postgame route.
+      await client.page.goto(client.url);
+      try{await client.page.locator('#liveBoard [data-square=a2][data-piece-signature=wp]').waitFor({state:'visible'});}
+      catch(e){console.log('Resume evidence',await client.page.evaluate(()=>({url:location.href,match:document.getElementById('match')?.hidden,net:document.getElementById('netState')?.textContent,lobby:document.getElementById('lobby')?.hidden,a2:document.querySelector('#liveBoard [data-square=a2]')?.dataset.pieceSignature,inMatch:window.inMatch})));throw e;}
       await client.page.locator('#gameActions').getByRole('button',{name:'Offer draw',exact:true}).waitFor();
     }
     // A fallback read must not destroy a focused button or lose an Enter.
