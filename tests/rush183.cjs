@@ -111,7 +111,13 @@ for(const row of rows){
       if(mode==='survival')assert.doesNotMatch(await text(stats),/\d:\d\d/);
       else assert.match(await text(stats),mode==='3'?/(3:00|2:\d\d)/:/(5:00|4:\d\d)/);
       const row=await practicePosition(phase);
-      for(let i=0;i<row[2].length;i+=2)await move(row[2][i]);
+      // A move within the same puzzle must preserve all tile identities.
+      const originals=await board.locator('[data-square]').elementHandles();
+      for(let i=0;i<row[2].length;i+=2){
+        await move(row[2][i]);
+        if(i+2<row[2].length)assert.ok(await originals[0].evaluate(n=>n.isConnected&&n===document.querySelector('#rushBoard [data-square]')));
+      }
+      await Promise.all(originals.map(n=>n.dispose()));
       assert.match(await text(stats),/1 solved · 0\/3 mistakes/);
       const next=await practicePosition(phase);
       assert.notEqual(next[1].split(' ').slice(0,4).join(' '),row[1].split(' ').slice(0,4).join(' '));
