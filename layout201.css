@@ -90,3 +90,14 @@ body.member94[data-ui] main #paths #syllabus>article :is(h2,h3,p) {max-width:non
   body.member94[data-ui] main #guessElo .guessHead88::before {width:32%;opacity:.78}
   body.member94[data-ui] main #guessElo .guessHead88 :is(h2,p) {max-width:70%}
 }
+
+/* Switch foreground and background together so light labels never
+   linger over a light surface during a theme change. */
+body.locked81.visit86 :is(#landing86,#bar90) button {transition-property:transform,box-shadow}
+body.member94[data-ui] main #career #realmContent .careerCard {
+  background:var(--ui-panel)!important;color:var(--ui-text)!important;text-shadow:none;
+}
+body.member94[data-ui] main #career #realmContent .careerCard :is(h3,p,b,strong) {
+  color:var(--ui-text)!important;text-shadow:none;
+}
+body.member94[data-ui] main #career #realmContent .careerCard small {color:var(--ui-muted)!important}

@@ -51,13 +51,18 @@ module.exports=async(page,w,fit,errors)=>{
       }
     }
   }
-  for(const path of ['about','demo','privacy','terms','puzzle']){
-    await page.goto('https://academy.test/'+path+'/index.html');
-    await page.locator('body').waitFor({state:'visible'});
-    const row=await page.evaluate(inspect,'');
-    row.id=path;
-    results.push(row);
-    console.log('UI201',w,'public',JSON.stringify(row));
+  for(const mode of ['dark','light']){
+    await page.emulateMedia({colorScheme:mode});
+    await page.evaluate(mode=>localStorage.setItem('gm-ui-mode',mode),mode);
+    for(const path of ['about','demo','privacy','terms','puzzle']){
+      await page.goto('https://academy.test/'+path+'/index.html');
+      await page.locator('body.page201').waitFor({state:'visible'});
+      const row=await page.evaluate(inspect,'');
+      row.id=path;
+      results.push(row);
+      console.log('UI201',w,mode,JSON.stringify(row));
+      assert.equal(row.surface.split('/')[0],mode==='light'?'eef2f6':'101720');
+    }
   }
   await page.evaluate(()=>{window.name='guest201';sessionStorage.clear();localStorage.clear()});
   await page.goto('https://academy.test/');
