@@ -32,6 +32,7 @@ async function main(){
   const white=paired.side==='w'?1:0,black=1-white;
   const browser=await chromium.launch({channel:'chrome',headless:true});
   const errors=[],writes=[],pages=new Map();
+  let loseAck=false,holdReads=false,releaseReads,readGate;
   try{
     async function player(who){
       const touch=who===black;
@@ -53,14 +54,22 @@ async function main(){
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
           const body=req.postDataJSON();
           if(['lobby','read','move','offer','accept','resign','cancel','rematch'].includes(body.op)){
+            if(body.op==='read'&&who===white&&holdReads)await readGate;
             const reply=await rpc(who,body);
-            if(body.op==='move')writes.push({who,body,reply});
+            if(body.op==='move'){
+              writes.push({who,body,reply});
+              if(who===white&&loseAck&&!reply.error){
+                loseAck=false;holdReads=true;readGate=new Promise(resolve=>releaseReads=resolve);
+                // The DB committed the move, but the transport lost its acknowledgement.
+                return route.abort('failed');
+              }
+            }
             return send(reply,reply.error?400:200);
           }
         }
         return send([]);
       });
-      const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>errors.push(e.message));
+      const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>{errors.push(e.message);console.log('page error',e.stack)});
       const url=origin+'/?go=online';await page.goto(url);
       await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
@@ -73,18 +82,40 @@ async function main(){
     async function notation(client,san){await client.page.waitForFunction(s=>document.getElementById('liveMoves').textContent.includes(s),san)}
     // Black's premove is stored locally, not sent to the server before White moves.
     await move(b,'e7e5');assert.equal(writes.length,0);
-    // White makes the first move entirely with keyboard navigation.
+    // White makes the first move entirely with keyboard navigation; lose its acknowledgement after commit.
+    loseAck=true;
     await square(w,'e2').focus();await w.page.keyboard.press('Enter');await w.page.keyboard.press('ArrowUp');await w.page.keyboard.press('ArrowUp');
     assert.equal(await w.page.evaluate(()=>document.activeElement.dataset.square),'e4');await w.page.keyboard.press('Enter');
+    await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='recovering');
+    assert.equal(await w.page.locator('#liveBoard').getAttribute('aria-disabled'),'true');
+    assert.match(await w.page.locator('#netState').innerText(),/Move not confirmed/);
+    // Even keyboard activation of the stale board cannot send a second move.
+    await square(w,'d2').focus();await w.page.keyboard.press('Enter');await square(w,'d4').focus();await w.page.keyboard.press('Enter');
+    assert.equal(writes.filter(x=>x.who===white).length,1);
+    holdReads=false;releaseReads();
     await notation(w,'e4');await notation(b,'e5');await notation(w,'e5');
+    await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='polling');
+    assert.equal(await w.page.locator('#liveBoard').getAttribute('aria-disabled'),'false');
     assert.equal(writes.length,2);assert.deepEqual(writes.map(x=>x.body.move),['e2e4','e7e5']);
     const stale=await rpc(white,writes[0].body);assert.match(stale.error,/Stale/i);
     // Reload both clients after confirmed moves; the server remains authoritative.
     await w.page.reload();await w.page.locator('#liveBoard [data-square=e4]').waitFor();await notation(w,'e5');
     assert.equal(await square(w,'e4').getAttribute('data-piece-signature'),'wp');
     assert.equal(await square(w,'e5').getAttribute('data-piece-signature'),'bp');
+    // Browser offline-to-online transition also requires a fresh snapshot.
+    await w.ctx.setOffline(true);
+    await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='offline');
+    assert.equal(await w.page.locator('#liveBoard').getAttribute('aria-disabled'),'true');
+    await square(w,'d2').focus();await w.page.keyboard.press('Enter');await square(w,'d4').focus();await w.page.keyboard.press('Enter');
+    assert.equal(writes.length,2);
+    await w.ctx.setOffline(false);
+    await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='polling'&&document.getElementById('liveBoard').getAttribute('aria-disabled')==='false');
     const tail=[[w,b,'d1h5','Qh5'],[b,w,'b8c6','Nc6'],[w,b,'f1c4','Bc4'],[b,w,'g8f6','Nf6'],[w,b,'h5f7','Qxf7#']];
-    for(const [actor,other,uci,san] of tail){await move(actor,uci);await notation(actor,san);await notation(other,san)}
+    for(const [actor,other,uci,san] of tail){
+      await move(actor,uci);await notation(actor,san);await notation(other,san);
+      if(uci==='d1h5')await w.page.waitForFunction(()=>/Last move [0-9]+ ms/.test(document.getElementById('connectionDetail146').textContent));
+    }
+    assert.equal(await b.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     const final=await rpc(white,{op:'read',id:paired.id});
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
@@ -93,7 +124,7 @@ async function main(){
       const state=await client.page.evaluate(()=>window.inMatch);assert.equal(state,false);
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, reconnect, checkmate and frozen clocks.');
+    console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, lost acknowledgement, offline recovery, reconnect, checkmate and frozen clocks.');
   }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{child.stdin.end();server.close()});

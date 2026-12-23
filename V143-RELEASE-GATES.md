@@ -48,3 +48,8 @@ Local benchmark baseline on v144: 100/500/1,000 simulated clients, 700/3,500/7,0
 - Game Review passes the complete played prefix to Stockfish, including custom PGN starts, validates exact-depth alternatives as legal, and refuses a missing, duplicate, mixed-depth or mismatched best move. Accuracy remains explicitly depth-dependent, not an Elo or skill estimate. Old cached review results are invalidated.
 
 Local validator benchmark: 1,493 deterministic legal moves over 15 games; previous validation 9,571 ms total versus bounded-cache validation 271 ms total (35.28× faster in this isolated CPU test). This excludes authentication, database and transport; no claim of equivalent end-to-end speedup.
+
+## v146 online recovery and connection quality
+- Lock board input and live position writes after an ambiguous move/action, a failed snapshot or a network transition until a new authorized snapshot (or verified sealed stream update) confirms the position. Never automatically resend the mutation. Shorten HTTP move acknowledgement deadline to 5s; existing socket move deadline remains 2.8s. Server clocks remain authoritative.
+- Local-only connection indicators (live stream, polling, offline, recovering, confirming) and latest successful measured snapshot/confirmed-move durations. No added probes or transmitted telemetry. Expire timings after 60 seconds and clear on identity or match changes. Text and ARIA accompany the color indicator.
+- Recover after long tab suspension and BFCache restore. Test an actually committed move with dropped HTTP acknowledgement, rejected stale keyboard attempts, offline/online transition, premove, reload and confirmed checkmate against disposable PostgreSQL-compatible rules.

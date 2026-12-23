@@ -5,6 +5,7 @@ import {readFileSync} from "node:fs";
 import vm from "node:vm";
 import {Chess} from "../assets/chess.mjs";
 import {formatClock,pool} from "../clocks.js";
+import {createMatchConnection} from "../connection146.js";
 
 const source=name=>readFileSync(new URL("../"+name+".js",import.meta.url),"utf8");
 const mate=source("mate");
@@ -31,7 +32,8 @@ class Element extends EventTarget {
   append(...kids){for(const c of kids){if(typeof c==="object")c.parentElement=this;this.children.push(c)}}
   replaceChildren(...kids){this.textContent="";this.append(...kids)}
   remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(c=>c!==this)}
-  setAttribute(k,v){this.attrs[k]=v}
+  setAttribute(k,v){this.attrs[k]=String(v)}
+  getAttribute(k){return this.attrs[k]??null}
   toggleAttribute(k,v){if(v)this.attrs[k]=true;else delete this.attrs[k]}
   closest(){return null}
   click(){return this.onclick?.({detail:0})}
@@ -65,7 +67,7 @@ function fixture() {
   Object.assign(window,{academyFlag:()=>new Element(),academyPiece:()=>new Element(),buzz85:()=>buzzes++});
   const ctx=vm.createContext({
     window,document,Chess,formatClock,Event,CustomEvent,AbortController,WebSocket:Socket,
-    performance:{now:()=>time},location:{hash:"",search:""},navigator:{onLine:false},
+    createMatchConnection:()=>createMatchConnection(()=>time),performance:{now:()=>time},location:{hash:"",search:""},navigator:{onLine:false},
     project:"https://example.invalid",publishable:"",glyph:{},initRealms:()=>noop,signedIn:()=>true,
     sessionStorage:{setItem:noop,removeItem:noop},requestAnimationFrame:f=>f(),cancelAnimationFrame:noop,
     setInterval:noop,clearInterval:noop,setTimeout:(fn,ms)=>{timeouts.set(fn,ms);return fn},
@@ -77,7 +79,7 @@ function fixture() {
   vm.runInContext(mate,ctx);
   // Retain the actual run, showGame, board and tick functions. The two
   // transports, timers and UI dependencies never access external resources.
-  vm.runInContext(client+'\nrequest=send; visible=true; globalThis.api={showGame,tick,run,sendMove,tap,board:()=>board,current:()=>game,preview:()=>preview};',ctx);
+  vm.runInContext(client+'\nrequest=send; navigator.onLine=true; visible=true; globalThis.api={showGame,tick,run,sendMove,tap,board:()=>board,current:()=>game,preview:()=>preview};',ctx);
   return {...ctx.api,window,get,timeouts,requests,sockets,advance:ms=>time+=ms,buzzes:()=>buzzes,
     reply:data=>response=data};
 }
@@ -168,10 +170,13 @@ test("failed move clears preview and resyncs without repeating the move",async()
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(f.preview(),null);assert.equal(f.board().get("e2").type,"p");
   assert.deepEqual([...f.timeouts.values()],[200]);
+  assert.equal(f.get("liveBoard").getAttribute("aria-disabled"),"true");
+  f.tap("d2");f.tap("d4");assert.equal(f.requests.length,1);
   f.reply(snapshot({version:2,moves:["e2e4"]}));
   await f.run("read",{id:f.current().id});
   assert.deepEqual(f.requests.map(r=>r[0]),["move","read"]);
   assert.equal(f.board().history().join(" "),"e4");
+  assert.equal(f.get("liveBoard").getAttribute("aria-disabled"),"false");
 });
 test("online board restores castling, en passant and repetition history from move lists",()=>{
   const f=fixture();

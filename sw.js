@@ -1,10 +1,10 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "145";
+const cacheName = prefix + "146";
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "analysis144.js", "multi-engine144.js", "board-access144.js", "board-access144.css", "archive142.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json", "weekly142.js", "analytics142.js", "analytics142.css", "dialogue142.js",
+  "connection146.js", "connection146.css", "analysis144.js", "multi-engine144.js", "board-access144.js", "board-access144.css", "archive142.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json", "weekly142.js", "analytics142.js", "analytics142.css", "dialogue142.js",
   "curriculum142.js", "curriculum142.css", "opening-guide142.js", "curriculum-bank142.js",
   "assets/masters142/index.json", "assets/masters142/sources.json",
   ...Array.from({length:102},(_,i)=>"assets/masters142/games-"+i+".json"),
@@ -83,7 +83,7 @@ const files = [
 const shell = new Set([
   "return131.js", "age131.js",
   "index.html", "puzzle/", "app.webmanifest", "assets/192.png", "assets/64.png",
-  "workspace140.css", "board-access144.css", "board-access144.js", "base122.css", "academy122.css", "community122.css", "features123.css",
+  "workspace140.css", "connection146.css", "board-access144.css", "board-access144.js", "base122.css", "academy122.css", "community122.css", "features123.css",
   "puzzle/puzzle.css", "puzzle-analysis97.css", "puzzle-coordinates121.css", "resize123.css",
   "profile-storage.js", "board-colors.js", "pieces.js", "locale90.js", "languages90.json",
   "table93.js", "referral115.js", "landing86.js", "account.js", "members81.js",
