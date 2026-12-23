@@ -4,6 +4,7 @@ import {spawn} from "node:child_process";
 import {createInterface} from "node:readline";
 import {fileURLToPath} from "node:url";
 import {analyze126} from "../fair-engine126.mjs";
+import {Chess} from "../assets/chess.mjs";
 
 const moves=("e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 "+
   "f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3 c6b8 d2d4 b8d7 "+
@@ -34,6 +35,9 @@ class Fake {
   postMessage(line) {
     if(line==="uci"){this.send("id name Stockfish 19 Lite WASM");this.send("uciok");}
     if(line==="isready")this.send("readyok");
+    if(line.startsWith("position startpos moves ")){
+      this.board=new Chess();for(const move of line.slice("position startpos moves ".length).trim().split(" ").filter(Boolean))this.board.move(move);
+    }
     if(line==="go depth 9")this.go();
   }
   send(data){queueMicrotask(()=>this.onmessage?.({data}));}
@@ -51,10 +55,12 @@ test("only comparable, full-depth choices enter the denominator for each color",
         ["cp 100","cp 85"],["cp -10","cp -90"]
       ][i];
       const played=moves[20+i],match=i%2===0;
-      const top=match?played:"a7a5";
+      const previous=this.board.history({verbose:true}).at(-1);
+      const alternative=this.board.moves({verbose:true}).find(m=>m.lan!==played&&(!previous?.captured||m.to!==previous.to)).lan;
+      const top=match?played:alternative;
       this.send("info depth 8 multipv 1 score cp 400 pv a7a5");
       this.send("info depth 9 multipv 1 score "+best+" pv "+top);
-      this.send("info depth 9 multipv 2 score "+second+" pv "+(match?"b1a3":played));
+      this.send("info depth 9 multipv 2 score "+second+" pv "+(match?alternative:played));
       this.send("bestmove "+top);
     }
     terminate(){stopped=true;}
@@ -120,4 +126,20 @@ test("the scanner refuses an unrecognized or missing engine ID",async t=>{
     await assert.rejects(analyze126(moves),/fair-play engine/);
     assert.equal(closed,true);
   }
+});
+
+test("an illegal engine PV cannot become a fair-play signal",async t=>{
+  let stopped=false;
+  install(t,class extends Fake {
+    go(){
+      const legal=this.board.moves({verbose:true})[0].lan;
+      const illegal=["a1a8","h1h8","a8a1","h8h1"].find(m=>!this.board.moves({verbose:true}).some(l=>l.lan===m));
+      this.send("info depth 9 multipv 1 score cp 110 pv "+legal);
+      this.send("info depth 9 multipv 2 score cp 0 pv "+illegal);
+      this.send("bestmove "+legal);
+    }
+    terminate(){stopped=true}
+  });
+  await assert.rejects(analyze126(moves),/Illegal engine comparison move/);
+  assert.equal(stopped,true);
 });
