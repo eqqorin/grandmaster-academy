@@ -114,6 +114,21 @@ async function check(browser,w){
     await info167.getByText(/Black played .+\. White to move\./).waitFor();
     assert.equal(await input167.evaluate(e=>e.readOnly),false);
     await arena167.locator('#amode').selectOption('free');
+    // Use actual typed moves so the coach sees the same board as a player.
+    const coach168=arena167.locator('#learnPanel');
+    if(!await coach168.evaluate(e=>e.open))await coach168.locator('summary').click();
+    for(const move of ['e4','e5','Qh5','Nc6','Bc4']){
+      await input167.fill(move);await input167.press('Enter');
+    }
+    const tip168=arena167.locator('#learnTip');
+    await tip168.getByText(/Which move avoids checkmate/).waitFor();
+    await arena167.locator('#learnIdea').click();
+    await tip168.getByText(/White has Qxf7#/).waitFor();
+    const defense168=(await tip168.innerText()).split(' · ')[0];
+    await input167.fill(defense168);await input167.press('Enter');
+    assert.equal(await arena167.locator('#learnIdea').getAttribute('aria-pressed'),'false');
+    assert.doesNotMatch(await tip168.innerText(),/White has Qxf7#/);
+    await arena167.locator('#areset').click();
     await arena167.getByText('Type a move',{exact:true}).click();
     await page.evaluate(()=>page('study'));
     await btn(hub,'+ New study').waitFor({state:'visible'});
