@@ -79,6 +79,14 @@ const mocks={
   });
   root=".st-board";
   const history=()=>page.evaluate(()=>studio.position().history);
+  await page.evaluate(()=>{
+    const animate=Element.prototype.animate;
+    window.animations=[];
+    Element.prototype.animate=function(frames,opts){
+      if(this.classList.contains("piece-custom"))window.animations.push(frames);
+      return animate.call(this,frames,opts);
+    };
+  });
   await pickup("e2","h8");
   assert.deepEqual(await history(),[]);
   await page.mouse.move(...await point("e5"));
@@ -92,8 +100,16 @@ const mocks={
   assert.deepEqual(await history(),["e4"]);
   await drop("d7","d5");await drop("e4","d5");
   assert.deepEqual(await history(),["e4","d5","exd5"]);
+  assert.equal(await page.evaluate(()=>animations.length),0);
   await cell("b8").click();await cell("c6").click();
   assert.deepEqual(await history(),["e4","d5","exd5","Nc6"]);
+  await page.waitForFunction(()=>animations.length===1);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await cell("g1").click();await cell("f3").click();
+  await page.waitForTimeout(160);
+  assert.equal(await page.evaluate(()=>animations.length),1);
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  console.log(width,"tap movement and reduced motion passed");
   await page.evaluate(()=>{start("k3r3/8/8/8/8/8/4R3/4K3 w - - 0 1")});
   await drop("e2","f2");assert.deepEqual(await history(),[]);
   await page.evaluate(()=>{start("4k3/8/8/8/8/8/8/4K2R w K - 0 1")});
