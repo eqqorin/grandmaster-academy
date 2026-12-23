@@ -65,6 +65,13 @@ async function check(browser,w){
     const hub=page.locator('#hub140'),edit=page.locator('#edit140');
     await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
     if(w===768)await page.evaluate(()=>document.body.dataset.ui='light');
+    await page.evaluate(()=>page('settings'));
+    const settings=page.locator('#settings');
+    await settings.getByText('Board and keyboard',{exact:true}).click();
+    await settings.getByLabel('Accessible board controls on this device',{exact:true}).check();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('gm-board-reader152')),'1');
+    await page.evaluate(()=>page('study'));
+    await btn(hub,'+ New study').waitFor({state:'visible'});
     await click(hub,'+ New study');
     await page.getByPlaceholder('Study name',{exact:true}).fill('Test Italian');
     await page.getByPlaceholder('Folder (optional)').fill('Repertoire');
@@ -75,6 +82,19 @@ async function check(browser,w){
     const studioBoard=edit.locator('.st-board');
     await studioBoard.locator('[tabindex="0"]').waitFor();
     assert.equal(await studioBoard.locator('[tabindex="0"]').count(),1);
+    const reader=edit.locator('.board-reader152');
+    await reader.getByText('Accessible board controls',{exact:true}).click();
+    await click(reader,'Read position');
+    await reader.getByText(/White: king e1; queen d1/).waitFor();
+    await reader.getByText(/Black: king e8; queen d8/).waitFor();
+    await fit('Accessible board reader');
+    const squareInput=reader.getByLabel('Board square, for example e4',{exact:true});
+    await squareInput.fill('z9');await click(reader,'Focus square');
+    await reader.getByText(/Enter a square from a1 to h8/).waitFor();
+    await squareInput.fill('e2');await click(reader,'Focus square');
+    await page.waitForFunction(()=>document.activeElement?.dataset.stSquare==='e2');
+    assert.equal(await studioBoard.locator('[data-st-square="e2"]').getAttribute('aria-label'),'e2 white pawn');
+    await click(reader,'Read position');
     await studioBoard.locator('[data-st-square="e2"]').focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(()=>document.activeElement?.dataset.stSquare==='e2');
@@ -82,6 +102,10 @@ async function check(browser,w){
     await page.waitForFunction(()=>document.activeElement?.dataset.stSquare==='e4');
     await page.keyboard.press('Enter');
     await edit.getByRole('button',{name:'e4 white pawn',exact:true}).waitFor();
+    await reader.getByText('Position changed. Read the board again.',{exact:true}).waitFor();
+    await click(reader,'Read position');
+    await reader.getByText(/pawns a2, b2, c2, d2, e4, f2, g2, h2/).waitFor();
+    await reader.getByText('Accessible board controls',{exact:true}).click();
     assert.equal(await studioBoard.locator('[tabindex="0"]').count(),1);
     for(const sq of ['d7','d5']){
       const square=edit.locator('[data-st-square="'+sq+'"]');

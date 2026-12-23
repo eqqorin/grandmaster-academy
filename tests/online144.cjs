@@ -39,6 +39,7 @@ async function main(){
       const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:1365,height:850},hasTouch:touch,reducedMotion:'reduce',serviceWorkers:'block'});
       const user={id:'00000000-0000-4000-8000-00000000014'+who,email:'player'+who+'@fixture.invalid',email_confirmed_at:new Date().toISOString()};
       await ctx.addInitScript(user=>{
+        localStorage.setItem('gm-board-reader152','1');
         sessionStorage.setItem('gm-auth-tab-v1',JSON.stringify({access_token:'two-client-fixture-'+user.id,refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,user}));
       },user);
       await ctx.routeWebSocket(/.*/,ws=>ws.close());
@@ -78,6 +79,17 @@ async function main(){
       pages.set(who,{ctx,page,url,touch});return pages.get(who);
     }
     const w=await player(white),b=await player(black);
+    const reader=w.page.locator('#liveBoard + .board-reader152');
+    await reader.getByText('Accessible board controls',{exact:true}).click();
+    await reader.getByRole('button',{name:'Read position',exact:true}).click();
+    await reader.getByText(/White: king e1; queen d1/).waitFor();
+    const squareInput=reader.getByLabel('Board square, for example e4',{exact:true});
+    await squareInput.fill('e2');
+    await reader.getByRole('button',{name:'Focus square',exact:true}).click();
+    assert.equal(await w.page.evaluate(()=>document.activeElement.dataset.square),'e2');
+    assert.equal(writes.length,0);
+    await reader.getByRole('button',{name:'Read position',exact:true}).click();
+
     const square=(client,s)=>client.page.locator('#liveBoard [data-square="'+s+'"]');
     async function move(client,uci){for(const s of [uci.slice(0,2),uci.slice(2)]){const c=square(client,s);if(client.touch)await c.tap();else await c.click()}}
     async function notation(client,san){await client.page.waitForFunction(s=>document.getElementById('liveMoves').textContent.includes(s),san)}
@@ -90,6 +102,10 @@ async function main(){
     await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='recovering');
     assert.equal(await w.page.locator('#liveBoard').getAttribute('aria-disabled'),'true');
     assert.match(await w.page.locator('#netState').innerText(),/Move not confirmed/);
+    await reader.getByText('Position changed. Read the board again.',{exact:true}).waitFor();
+    await reader.getByRole('button',{name:'Read position',exact:true}).click();
+    await reader.getByText('Position reading is unavailable for this board.',{exact:true}).waitFor();
+    await reader.getByText('Accessible board controls',{exact:true}).click();
     // Even keyboard activation of the stale board cannot send a second move.
     await square(w,'d2').focus();await w.page.keyboard.press('Enter');await square(w,'d4').focus();await w.page.keyboard.press('Enter');
     assert.equal(writes.filter(x=>x.who===white).length,1);

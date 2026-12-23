@@ -1,2 +1,16 @@
 .board[data-keyboard144] button[data-square]:focus-visible,.dailyPuzzle121[data-keyboard144] button[data-square]:focus-visible,.c14-board[data-keyboard144] button[data-square]:focus-visible{outline:3px solid #fff!important;outline-offset:-4px;box-shadow:inset 0 0 0 6px #111!important;position:relative;z-index:3}
 @media(forced-colors:active){[data-keyboard144] button[data-square]:focus-visible{outline:3px solid Highlight!important;box-shadow:none!important}}
+
+/* Optional, device-local accessible board controls. The board is unchanged. */
+body .board-reader152{margin:10px 0;max-width:100%;min-width:0;padding:10px 12px;border:1px solid var(--ui-line);border-radius:9px;background:var(--ui-panel);color:var(--ui-text);text-align:left;overflow-wrap:anywhere;line-height:1.5}
+body .board-reader152>summary{cursor:pointer;font-weight:700;min-height:40px;display:list-item;padding:8px 0;color:var(--ui-text)}
+body .board-reader152 .reader152-form,body .board-reader152 .reader152-actions{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:8px 0}
+body .board-reader152 label{display:flex;flex-direction:column;gap:3px;flex:1 1 110px;min-width:0;font-size:14px;color:var(--ui-text)}
+body .board-reader152 input{max-width:100%;width:100%;min-height:44px;min-width:0;font-size:16px}
+body .board-reader152 button{min-height:44px;max-width:100%;flex:1 1 110px;white-space:normal}
+body .board-reader152 small{display:block;color:var(--ui-text);font-size:13px}
+body .reader152-output{font-size:14px;line-height:1.5}
+body .reader152-output p{margin:6px 0;color:var(--ui-text)}
+body .board-reader152 :is(button,input,summary):focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+body :is(.board,.dailyPuzzle121,.c14-board):is([hidden],.hidden)+.board-reader152{display:none}
+@media(forced-colors:active){body .board-reader152 :is(button,input,summary):focus-visible{outline:3px solid Highlight!important}}
