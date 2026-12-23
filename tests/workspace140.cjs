@@ -346,6 +346,13 @@ async function check(browser,w){
     await modal.locator('.coach140').waitFor();
     await click(modal,'My focus');
     await modal.getByText(/8 minutes/).first().waitFor();
+    await click(modal,'Train this focus');
+    await edit.getByRole('button',{name:'Show answer',exact:true}).waitFor();
+    await click(edit,'‹ Lessons');
+    await page.evaluate(()=>page('coach'));
+    await click(page.locator('#ask140'),'Ask coach');
+    await click(modal,'My focus');
+    await modal.getByText(/8 minutes/).first().waitFor();
     await click(modal,'Open weekly coaching');
     assert(await page.locator('#weekly142 details').first().evaluate(d=>d.open));
     await click(page.locator('#ask140'),'Ask coach');

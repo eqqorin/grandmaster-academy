@@ -3,6 +3,7 @@ import { analyze, legalPosition } from "./engine140.js";
 import { strategyIntent, strategy, lineInsight } from "./strategy141.js";
 import { dialogueMemory, dialogueRequest, localInterpret, contrast } from "./dialogue142.js";
 import { books } from "./books.js?v=65";
+import { coachDailyPlan } from "./coach-focus153.js";
 
 // Local coaching combines a legal move tree, engine comparisons, and the
 // Academy's existing per-profile records. Chat text never goes to an API.
@@ -428,13 +429,17 @@ export function mountCoach(host,options={}){
     }
     if(type==="personal"||type==="openings"){
       shortcuts.replaceChildren();
-      const plan=personalPlan(memory(),type==="openings");
+      const saved=memory(),opening=type==="openings";
+      const daily=opening?null:coachDailyPlan({records:saved.games,cards:saved.cards,rating:options.rating});
+      const plan=opening?personalPlan(saved,true):daily.text;
       const parent=message(q,plan);
       if(parent&&options.onPractice){
-        const opening=type==="openings";
         const italian=opening&&plan.includes("Italian Game");
         const label=opening?(italian?"Practice the Italian":"Practice the Queen’s Gambit"):"Open weekly coaching";
-        button(add(parent,"div",null,"c14-tools"),label,()=>{
+        const group=add(parent,"div",null,"c14-tools");
+        if(daily?.lesson)button(group,"Train this focus",()=>{if(safe())options.onPractice(daily.lesson,daily.recall);});
+        if(daily?.pending&&options.onMistakes)button(group,"Open my review positions",()=>{if(safe())options.onMistakes();});
+        button(group,label,()=>{
           if(safe())options.onPractice(opening?(italian?"opening-1-a":"opening-5-a"):null);
         });
         log.scrollTop=log.scrollHeight;

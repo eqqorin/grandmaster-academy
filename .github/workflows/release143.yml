@@ -1,4 +1,4 @@
-name: v152 release parity checks
+name: v153 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -23,6 +23,7 @@ jobs:
           node tests/positions143.mjs --real
           node tests/archive142.mjs
           node tests/coach142.mjs
+          node --test tests/coach-focus153.mjs
           node tests/curriculum142.mjs
           node tests/weekly142.mjs
           node tests/analytics142.mjs
