@@ -581,10 +581,10 @@
   <link rel="stylesheet" href="academy122.css?v=122" />
   <script defer src="board-colors.js?v=191"></script>
   <script defer src="pieces.js?v=185"></script>
-  <script defer src="locale90.js?v=220"></script>
+  <script defer src="locale90.js?v=223"></script>
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="referral115.js?v=220"></script>
-  <script defer src="landing86.js?v=222"></script>
+  <script defer src="landing86.js?v=223"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
   <link rel="stylesheet" href="features123.css?v=169" />
   <link rel="stylesheet" href="workspace140.css?v=212" />
@@ -602,10 +602,12 @@
     #welcomeIssue221 {padding:12px; border:1px solid var(--ui-line);border-radius:12px;overflow-wrap:anywhere}
     #welcomeIssue221 button {margin:4px}
     #guessStatus88 progress,#empty96 progress {max-width:100%;accent-color:var(--ui-accent)}
-    #landing86 #tryMate {
+    #landing86 #explore90 {
       color:var(--gold);border:1px solid currentColor;padding:9px 16px;min-height:50px;
     }
-    #landing86 #tryMate:hover {background:var(--tint)}
+    #landing86 #explore90:hover {background:var(--tint)}
+    #landing86 .required86 a {display:inline-block;padding:12px 0;color:inherit;text-underline-offset:3px}
+    #landing86 .required86 a:is(:hover,:focus-visible) {color:var(--gold)}
     #landing86 #mateDemo {
       box-sizing:border-box;width:min(94vw,560px,calc(100dvh - 120px));min-width:min(94vw,260px);
       margin:auto;padding:0 12px;background:var(--panel);color:var(--cream);
@@ -665,8 +667,8 @@
           <h1><span data-t="play">Play chess.</span><br><em><span data-t="improve">Get better.</span></em></h1>
           <p><span data-t="intro">Find the move that changed your game. Try it again with your personal coach.</span></p>
           <div class="actions86">
-            <button class="gold86" id="explore90" data-practice="home"><span data-t="explore">Explore the Academy</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-            <button id="tryMate" aria-haspopup="dialog" lang="en">Try Interactive Demo</button>
+            <button class="gold86" id="tryMate" aria-haspopup="dialog" lang="en">Try Interactive Demo</button>
+            <button id="explore90" data-practice="home"><span data-t="explore">Explore the Academy</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             <template id="mateTemplate">
               <dialog id="mateDemo" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
                 <div class="mateRow">
@@ -680,7 +682,6 @@
                 </div>
               </dialog>
             </template>
-            <button class="link86" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
           <div class="quick90">
             <button data-practice="lab"><span data-t="puzzles">Puzzles</span></button>
@@ -777,7 +778,7 @@
         <template id="previewTemplate"><dialog id="shot86" aria-labelledby="shotName86">
           <div><strong id="shotName86"></strong>
             <button id="zoom86" aria-controls="pan86"><span data-t="zoom">Zoom in</span></button>
-            <button id="close86" data-label="close" aria-label="Close screenshot">✕</button>
+            <button id="close86" data-label="close" aria-label="Close">✕</button>
           </div>
           <div id="pan86" tabindex="0"></div>
         </dialog></template>
@@ -787,11 +788,11 @@
           <h2>Choose your Academy title</h2>
           <p>Set a personal best in ranked Tactics Trial, deliver checkmate online or turn a blunder into a story with game review.</p>
           <button class="gold86" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-          <p class="required86"><span data-t="prompt">Sign in to play and train.</span> <button data-auth="login"><span data-t="login">Sign in</span></button></p>
+          <p class="required86"><a href="?go=home" data-auth="login" data-t="returning" aria-haspopup="dialog">Already have an account? Sign in</a></p>
         </div>
       </div>
     </div>
-    <footer class="info131" aria-label="Academy information"><a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></footer>
+    <footer class="info131" aria-label="Academy information"><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></footer>
   </div>
 </body>
 </html>
