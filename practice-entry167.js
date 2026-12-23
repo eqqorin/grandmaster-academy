@@ -12,7 +12,10 @@ export function parsePracticeMove(game,raw){
   return match.length===1?match[0]:null;
 }
 export function mountPracticeEntry({form,field,button,status,state,commit}){
-  const panel=form.closest('details');
+  // The move form is optional. A stale shell or embedded practice board
+  // should still initialize its chess and puzzle controls without it.
+  const panel=form?.closest?.('details');
+  if(!panel||!field||!button||!status)return ()=>{};
   let previousGame,previousPly;
   function blocked(s){
     if(s.live)return 'Finish your online game first.';

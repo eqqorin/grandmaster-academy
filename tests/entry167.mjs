@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../assets/chess.mjs';
-import {parsePracticeMove} from '../practice-entry167.js';
+import {parsePracticeMove,mountPracticeEntry} from '../practice-entry167.js';
 test('accepts one legal SAN or coordinate move, without changing the board',()=>{
  const game=new Chess(),fen=game.fen();
  for(const input of ['Nf3',' g1f3 ','G1F3'])assert.equal(parsePracticeMove(game,input).lan,'g1f3');
@@ -29,4 +29,8 @@ test('special moves, checks and underpromotions are explicit',()=>{
  const g=new Chess();for(const m of ['f3','e5','g4'])g.move(m);
  assert.equal(parsePracticeMove(g,'Qh4#').lan,'d8h4');assert.equal(parsePracticeMove(g,'Qh4').lan,'d8h4');
  g.move('Qh4#');assert.equal(parsePracticeMove(g,'e4'),null);
+});
+
+test('older shells without the optional form still mount practice safely',()=>{
+  for(const form of [null,{}, {closest:()=>null}])assert.doesNotThrow(()=>mountPracticeEntry({form})());
 });
