@@ -169,7 +169,7 @@ async function scan(selected){
   stop.hidden=false;bar.inert=results.inert=true;
   try{
     status.textContent="Preparing Stockfish 19 Lite…";
-    const {analyze126}=await import("./fair-engine126.mjs?v=159");
+    const {analyze126}=await import("./fair-engine126.mjs?v=179");
     const rows=selected || (await call("dashboard",{filter:"unscanned",page:0})).games.slice(0,5);
     for(const g of rows){
       if(!current()||signal.aborted)break;
@@ -242,7 +242,7 @@ function render(data,openId){
   subtitle(guide,"Timing.","Regular intervals can occur naturally. SD measures how much move times vary. Timing checks skip opening moves, very fast moves, short clocks, correspondence games and time pressure.");
   subtitle(guide,"Repeated matchups.","The last 24 hours are checked for repeated early resignations, early timeouts or large one-sided rating changes between the same players.");
   subtitle(guide,"Stockfish 19 Lite.","The server checks every minute for finished rated games. If a search exceeds its time budget, the server retries and skips incomplete comparisons. You can recheck games here without the server limit. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. 30-day totals keep different engine versions separate. Rechecking a game replaces its earlier comparison.");
-  add(guide,"p","Games with 32 to 600 plies can be scanned. A ply is one move by one side. A pattern of high agreement requires samples across multiple games. It cannot establish whether a player used outside help.");
+  add(guide,"p","Games with 32 to 600 plies can be scanned. A ply is one move by one side. On-device rechecks validate the full engine variation before counting a choice. A pattern of high agreement requires samples across multiple games. It cannot establish whether a player used outside help.");
   add(guide,"p","Ranked Rush includes Weekly Cup runs. Sprint pace excludes one-move puzzles. Puzzle patterns and game reports stay private.");
 }
 async function load(message="",openId){

@@ -35,10 +35,13 @@ function sample(moves) {
 
 function exchange(worker,commands,read,signal) {
   return new Promise((resolve,reject)=>{
+    let settled=false;
     const timeout=setTimeout(()=>done(Error("Engine timed out.")),15000);
     const abort=()=>done(new DOMException("Review stopped.","AbortError"));
     const fail=()=>done(Error("Stockfish could not analyze this game."));
     function done(error) {
+      if(settled)return;
+      settled=true;
       clearTimeout(timeout);
       signal?.removeEventListener("abort",abort);
       worker.onmessage=worker.onerror=worker.onmessageerror=null;
@@ -75,7 +78,22 @@ async function initialize133(worker,signal) {
 async function compare(worker,moves,row,signal,nodeBudget=0) {
   let limited=false;
   const ranks=[];
-  const legal = new Set(new Chess(row.fen).moves({verbose:true}).map(move=>move.lan));
+  // Treat an entire exact-depth variation as evidence only after replaying it.
+  // A legal root with an impossible continuation is not a valid comparison.
+  function legalVariation(line){
+    const suffix=line.match(/\bpv (.+)$/)?.[1];
+    const pv=suffix?.trim().split(/\s+/);
+    if(!pv?.length||pv.length>96||pv.some(move=>!movePattern.test(move)))
+      throw Error("Invalid engine comparison variation.");
+    const board=new Chess(row.fen);
+    try{
+      for(const u of pv){
+        const played=board.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
+        if(played.lan!==u)throw Error();
+      }
+    }catch{throw Error("Illegal engine comparison move.");}
+    return pv[0];
+  }
   await exchange(worker,[
     "ucinewgame",
     "position startpos moves "+moves.slice(0,row.ply-1).join(" "),
@@ -92,15 +110,13 @@ async function compare(worker,moves,row,signal,nodeBudget=0) {
     if(nodeBudget && Number(line.match(/\bnodes (\d+)/)?.[1])>=nodeBudget)limited=true;
     const rank=Number(line.match(/\bmultipv ([12])\b/)?.[1]);
     if(!rank||Number(line.match(/\bdepth (\d+)/)?.[1])!==depth)return;
-    const score=line.match(/\bscore (cp|mate) (-?\d+)/),move=line.match(/\bpv (\S+)/)?.[1];
+    const score=line.match(/\bscore (cp|mate) (-?\d+)/);
     // Mate distances and bounds are not exact centipawn comparisons.
     const exact=score?.[1]==="cp"&&!/\b(upperbound|lowerbound)\b/.test(line);
-    if(score&&movePattern.test(move)){
-      if(!legal.has(move))throw Error("Illegal engine comparison move.");
-      const cp=Number(score[2]);
-      if(!Number.isSafeInteger(cp))throw Error("Invalid engine comparison score.");
-      ranks[rank]={move,cp:exact?cp:null};
-    }
+    if(!score)throw Error("Invalid engine comparison score.");
+    const move=legalVariation(line),cp=Number(score[2]);
+    if(!Number.isSafeInteger(cp))throw Error("Invalid engine comparison score.");
+    ranks[rank]={move,cp:exact?cp:null};
   },signal);
   if(limited)return null;
   const [,top,second]=ranks;
@@ -135,5 +151,5 @@ export async function analyze126(moves,{signal,onProgress}={}) {
     }
     signal?.throwIfAborted();
     return result;
-  } finally { worker.terminate(); }
+  } finally { try{worker.terminate();}catch{} }
 }

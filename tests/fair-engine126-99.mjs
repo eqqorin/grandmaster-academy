@@ -143,3 +143,26 @@ test("an illegal engine PV cannot become a fair-play signal",async t=>{
   await assert.rejects(analyze126(moves),/Illegal engine comparison move/);
   assert.equal(stopped,true);
 });
+
+test("legal root with illegal continuation cannot contribute evidence",async t=>{
+  let stopped=false;
+  install(t,class extends Fake {
+    go(){
+      const [a,b]=this.board.moves({verbose:true});
+      this.send("info depth 9 multipv 1 score cp 120 pv "+a.lan+" a1a1");
+      this.send("info depth 9 multipv 2 score cp 0 pv "+b.lan);
+      this.send("bestmove "+a.lan);
+    }
+    terminate(){stopped=true;}
+  });
+  await assert.rejects(analyze126(moves),/Illegal engine comparison move/);
+  assert.equal(stopped,true);
+});
+test("exact-depth evidence requires a score and syntactically valid variation",async t=>{
+  for(const broken of ["score cp 120","score cp 120 pv invalid","pv b1d2"]){
+    install(t,class extends Fake {
+      go(){this.send("info depth 9 multipv 1 "+broken);this.send("bestmove b1d2")}
+    });
+    await assert.rejects(analyze126(moves),/Invalid engine comparison/);
+  }
+});

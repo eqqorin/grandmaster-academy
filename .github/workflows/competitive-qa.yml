@@ -12,6 +12,18 @@ on:
       - 'tests/moderation135.sql'
       - 'tests/reviewer134.sql'
       - 'tests/server130.sql'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/competitive-qa.yml'
+      - 'supabase/**'
+      - 'fair126.js'
+      - 'fair-engine126.mjs'
+      - 'tests/fair*'
+      - 'tests/moderation135.sql'
+      - 'tests/reviewer134.sql'
+      - 'tests/server130.sql'
+      - 'tests/socket.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +40,8 @@ jobs:
           node-version: 24
       - name: Compare chess validation cost on identical legal histories
         run: node tests/position-bench145.mjs
+      - name: Verify websocket authorization and stale move rejection
+        run: node tests/socket.mjs
       - name: Verify 100, 500 and 1,000 isolated clients
         run: |
           set -o pipefail
