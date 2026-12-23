@@ -27,6 +27,36 @@ with sync_playwright() as playwright:
         expect(tab.locator('#access90,#credentials,'+PRIVATE)).to_have_count(0)
         assert not set(loads).intersection({'account.js','auth220.html','members81.js'})
         expect(tab.locator('dialog')).to_have_count(0)
+        for path in ['about','demo','privacy','terms']:
+            link = f'a[href="/{path}/"]'
+            expect(tab.locator('#landing86 '+link)).to_have_count(1)
+            expect(tab.locator('footer '+link)).to_have_count(1)
+        tab.click('#tryMate')
+        board = tab.locator('#mateBoard')
+        expect(board.locator('button')).to_have_count(64)
+        bounds = board.bounding_box()
+        assert bounds['x'] >= 0 and bounds['x'] + bounds['width'] <= width
+        assert bounds['y'] >= 0 and bounds['y'] + bounds['height'] <= 850
+        board.locator('[data-at=c4] button').click()
+        board.locator('[data-at=f7] button').click()
+        expect(tab.locator('#mateStatus')).to_contain_text('Try again')
+        board.locator('[data-at=h5] button').click()
+        board.locator('[data-at=f7] button').click()
+        expect(tab.locator('#mateStatus')).to_contain_text('Qxf7#')
+        expect(board.locator('[data-at=f7] button')).to_have_attribute('aria-label','f7 White queen')
+        tab.click('#resetMate')
+        expect(board.locator('[data-at=h5] button')).to_have_attribute('aria-label','h5 White queen')
+        for key in ['ArrowUp','ArrowRight','ArrowRight','ArrowRight','Enter',
+                    'ArrowUp','ArrowUp','ArrowLeft','ArrowLeft','Enter']:
+            tab.keyboard.press(key)
+        expect(tab.locator('#mateStatus')).to_contain_text('Qxf7#')
+        tab.keyboard.press('Escape')
+        expect(tab.locator('dialog')).to_have_count(0)
+        tab.click('#tryMate')
+        expect(tab.locator('#mateStatus')).to_contain_text('Choose a white piece')
+        tab.click('#closeMate')
+        expect(tab.locator('dialog')).to_have_count(0)
+        assert not set(loads).intersection({'account.js','auth220.html','members81.js'})
         tab.click('#language90')
         tab.click('#dismiss90')
         expect(tab.locator('dialog')).to_have_count(0)
