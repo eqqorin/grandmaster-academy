@@ -46,6 +46,7 @@ async function main(){
       },user);
       await ctx.routeWebSocket(/.*/,ws=>ws.close());
       const onlineLoads=[];
+      const staff={enabled:false};
       await ctx.route('**/*',async route=>{
         const req=route.request(),url=new URL(req.url());
         if(url.origin===origin&&url.pathname==='/online.js')onlineLoads.push(url.search);
@@ -54,6 +55,10 @@ async function main(){
         const send=(json,status=200)=>route.fulfill({json,status,headers});
         if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
         if(!url.hostname.endsWith('.supabase.co'))return route.abort();
+        if(url.pathname.endsWith('/academy_admin_summary'))return send(staff.enabled?{
+          role:'admin',online:2,members:2,playing:0,waiting:0,newAccounts:0,synced:0,accounts:2,profiles:2,saved:0,
+          results:{today:1,total:1,rated:1,draws:0,mates:1,timeouts:0}
+        }:null);
         if(url.pathname==='/auth/v1/user')return send(user);
         if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
@@ -97,7 +102,7 @@ async function main(){
       else assert.ok(layout.panel.left>=layout.board.right-2,'Match room overlaps board');
       fs.mkdirSync('test-artifacts',{recursive:true});
       await page.screenshot({path:'test-artifacts/match-desk-'+(touch?'mobile':'desktop')+'.png',fullPage:true,animations:'disabled'});
-      pages.set(who,{ctx,page,url,touch});return pages.get(who);
+      pages.set(who,{ctx,page,url,touch,staff});return pages.get(who);
     }
     const w=await player(white),b=await player(black);
     // Both actual live clients must suspend the practice helper, including
@@ -171,6 +176,12 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      const staffUI=client.page.locator('#adminPanel,#ticketInbox,#broadcast118,#fair126,#admin115');
+      assert.equal(await staffUI.count(),0);
+      client.staff.enabled=true;
+      await client.page.evaluate(()=>dispatchEvent(new CustomEvent('visit',{detail:'account'})));
+      await client.page.waitForSelector('#adminPanel:not([hidden])',{state:'attached'});
+      assert.equal(await staffUI.count(),5);
       const metrics=await client.page.evaluate(()=>{
         const root=document.getElementById('metrics196');
         const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
@@ -180,6 +191,10 @@ async function main(){
         panel.hidden=hidden;panel.open=open;box.open=prior;box.dispatchEvent(new Event('toggle'));
         return data;
       });
+      client.staff.enabled=false;
+      await client.page.evaluate(()=>document.getElementById('adminRefresh').click());
+      await client.page.waitForSelector('#adminPanel',{state:'detached'});
+      assert.equal(await staffUI.count(),0);
       console.log('Metrics196',client.touch?'touch':'desktop',JSON.stringify(metrics));
       assert.equal(metrics.length,8);assert.match(metrics[0],/ms/);assert.match(metrics[2],/ms/);
       assert.equal(await client.page.locator('#match output.running').count(),0);

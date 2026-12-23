@@ -6,13 +6,14 @@ const user={id:"00000000-0000-4100-8100-000000000217",email:"test@example.invali
 const session={user,access_token:"fixture",refresh_token:"fixture-refresh",expires_at:Math.floor(Date.now()/1000)+3600};
 async function check(browser,width,provider,rating){
   const context=await browser.newContext({viewport:{width,height:844},hasTouch:width<600,serviceWorkers:"block"});
-  const errors=[],writes=[];
+  const errors=[],writes=[],staffAssets=[];
   let handle=null,challenge,exchange=0;
   context.on("page",p=>p.on("pageerror",e=>errors.push(e.message)));
   context.setDefaultTimeout(12000);
   await context.routeWebSocket(/.*/,ws=>ws.close());
   await context.route("**/*",async route=>{
     const req=route.request(),url=new URL(req.url()),key=url.pathname.split("/").pop();
+    if(/^\/(dashboard218|admin116|discord-admin)\.js$/.test(url.pathname))staffAssets.push(url.pathname);
     if(url.origin+"/"===root){
       const file=path.resolve("."+(url.pathname==="/"?"/index.html":url.pathname));
       if(file.startsWith(process.cwd()+"/")&&fs.existsSync(file)&&fs.statSync(file).isFile())
@@ -100,6 +101,12 @@ async function check(browser,width,provider,rating){
     await p.waitForSelector(home);
     assert.equal(writes.length,provider==="google"?3:2);
     assert.equal(exchange,1);
+    const checked=p.waitForResponse(r=>r.url().endsWith("/academy_admin_summary")&&r.request().method()==="POST");
+    await p.evaluate(()=>dispatchEvent(new CustomEvent("visit",{detail:"account"})));
+    await (await checked).finished();
+    await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))));
+    assert.equal(await p.locator("#adminPanel,#ticketInbox,#admin115,#fair126,#broadcast118,#managePin112").count(),0);
+    assert.deepEqual(staffAssets,[]);
     assert.deepEqual(errors,[]);
     console.log("PASS",provider,width,rating);
   }catch(e){

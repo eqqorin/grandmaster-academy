@@ -15,6 +15,7 @@ module.exports=async function push118(browser,baseURL,width){
     const url=new URL(route.request().url());
     if(url.origin!==origin)return route.abort();
     const script=body=>route.fulfill({contentType:"text/javascript",body});
+    if(url.pathname==="/bindings218.js")return script(require("node:fs").readFileSync("bindings218.js","utf8"));
     if(url.pathname==="/account.js")return script("export const signedIn=()=>window.member;");
     if(url.pathname==="/gallery.js")return script("export const rpc=window.api;");
     if(url.pathname==="/fixture118")return route.fulfill({contentType:"text/html",body:`
@@ -152,7 +153,11 @@ module.exports=async function push118(browser,baseURL,width){
     assert.equal(data.messages.at(-1).owner,null);
     await close();
 
-    await page.evaluate(()=>{metrics.admin=true;metrics.failOnce=true});
+    await page.evaluate(async()=>{
+      metrics.admin=true;metrics.failOnce=true;
+      const {bindFeatures}=await import("/bindings218.js");
+      bindFeatures(document.getElementById("adminPanel"));
+    });
     await page.click("#broadcast118");
     await dialog.locator("input").fill("Puzzle day");
     await dialog.locator("textarea").fill("Find the <b>best move</b>.");
