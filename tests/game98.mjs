@@ -6,6 +6,7 @@ import vm from "node:vm";
 import {Chess} from "../assets/chess.mjs";
 import {formatClock,pool} from "../clocks.js";
 import {createMatchConnection} from "../connection146.js";
+import {createReadDeadline} from "../read-deadline178.js";
 
 const source=name=>readFileSync(new URL("../"+name+".js",import.meta.url),"utf8");
 const mate=source("mate");
@@ -61,13 +62,16 @@ function fixture() {
   const timeouts=new Map(),requests=[],sockets=[];
   class Socket{
     readyState=1;
+    sent=[];
     constructor(){sockets.push(this)}
+    send(value){this.sent.push(JSON.parse(value))}
     close(){this.readyState=3;this.onclose?.()}
   }
   Object.assign(window,{academyFlag:()=>new Element(),academyPiece:()=>new Element(),buzz85:()=>buzzes++});
   const ctx=vm.createContext({
     window,document,Chess,formatClock,Event,CustomEvent,AbortController,WebSocket:Socket,
-    createMatchConnection:()=>createMatchConnection(()=>time),performance:{now:()=>time},location:{hash:"",search:""},navigator:{onLine:false},
+    createMatchConnection:()=>createMatchConnection(()=>time),
+    createReadDeadline:()=>createReadDeadline(()=>time,(fn,ms)=>{timeouts.set(fn,ms);return fn},fn=>timeouts.delete(fn)),performance:{now:()=>time},location:{hash:"",search:""},navigator:{onLine:false},
     project:"https://example.invalid",publishable:"",glyph:{},initRealms:()=>noop,signedIn:()=>true,
     sessionStorage:{setItem:noop,removeItem:noop},requestAnimationFrame:f=>f(),cancelAnimationFrame:noop,
     setInterval:noop,clearInterval:noop,setTimeout:(fn,ms)=>{timeouts.set(fn,ms);return fn},
@@ -169,7 +173,7 @@ test("failed move clears preview and resyncs without repeating the move",async()
   assert.equal(f.preview().get("e4").type,"p");
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(f.preview(),null);assert.equal(f.board().get("e2").type,"p");
-  assert.deepEqual([...f.timeouts.values()],[200]);
+  assert.deepEqual([...f.timeouts.values()].sort((a,b)=>a-b),[200,8000]);
   assert.equal(f.get("liveBoard").getAttribute("aria-disabled"),"true");
   f.tap("d2");f.tap("d4");assert.equal(f.requests.length,1);
   f.reply(snapshot({version:2,moves:["e2e4"]}));
@@ -244,4 +248,24 @@ test("live action controls retain identity across canonical moves but refresh wh
   f.showGame(snapshot({version:3,moves:["e2e4"],offer:"received"}),0);
   assert.ok(actions.children.find(n=>n.textContent==="Accept draw"));
   assert.ok(!actions.children.includes(offer));
+});
+
+test("a stalled subscription closes and falls back to a timely read",()=>{
+  const f=fixture();f.showGame(snapshot(),0);
+  const socket=f.sockets[0];socket.onopen();
+  const watchdog=[...f.timeouts].find(([,ms])=>ms===8000);
+  assert.ok(watchdog);
+  const [fn]=watchdog;f.timeouts.delete(fn);f.advance(8000);fn();
+  assert.equal(socket.readyState,3);
+  assert.deepEqual([...f.timeouts.values()],[750]);
+});
+test("only a matching join acknowledgment stops the subscription watchdog",()=>{
+  const f=fixture();f.showGame(snapshot(),0);
+  const socket=f.sockets[0];socket.onopen();
+  const join=socket.sent[0];
+  socket.onmessage({data:JSON.stringify({topic:join.topic,event:"phx_reply",ref:"unrelated",payload:{status:"ok"}})});
+  assert.ok([...f.timeouts.values()].includes(8000));
+  socket.onmessage({data:JSON.stringify({topic:join.topic,event:"phx_reply",ref:join.ref,payload:{status:"ok"}})});
+  assert.ok(![...f.timeouts.values()].includes(8000));
+  assert.ok([...f.timeouts.values()].includes(0));
 });
