@@ -44,5 +44,30 @@ assert.ok(fs.readFileSync('features123.css','utf8').includes(css));
   await page.evaluate(()=>document.getElementById('host').replaceChildren());
   await page.waitForFunction(()=>observed158.size===0);
   assert.deepEqual(errors,[]);
+  // A phone/landscape viewport may show only a portion of a large board.
+  // Explicit keyboard/reader focus must bring the active square into view.
+  const access=await browser.newPage({viewport:{width:320,height:400},hasTouch:true,isMobile:true});
+  const accessErrors=[];access.on('pageerror',e=>accessErrors.push(e.message));
+  await access.setContent('<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}.board{display:grid;grid-template-columns:repeat(8,40px);width:320px;height:320px}.sq{height:40px;min-width:0}.reader152-output{min-height:20px}#spacer{height:240px}</style><div id="spacer"></div><input id="boardReader152" type="checkbox"><div id="liveBoard" class="board"></div>');
+  await access.evaluate(()=>{
+    for(let i=0;i<64;i++){const tile=document.createElement('button'),sq='abcdefgh'[i%8]+(8-(i>>3));tile.className='sq';tile.dataset.square=sq;tile.setAttribute('aria-label',sq);tile.textContent=sq;document.getElementById('liveBoard').append(tile)}
+    window.scrollTo(0,0);
+  });
+  await access.addScriptTag({type:'module',content:fs.readFileSync('board-access144.js','utf8')});
+  await access.waitForFunction(()=>document.getElementById('liveBoard').hasAttribute('data-keyboard144'));
+  await access.locator('#boardReader152').check();
+  const control=access.locator('.board-reader152');
+  await control.getByText('Accessible board controls').click();
+  const square=control.getByLabel('Board square, for example e4');
+  await square.fill('a8');await control.getByRole('button',{name:'Focus square'}).click();
+  assert.equal(await access.evaluate(()=>document.activeElement.dataset.square),'a8');
+  await access.waitForFunction(()=>{const r=document.activeElement.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});
+  await access.locator('[data-square="a8"]').press('Control+End');
+  assert.equal(await access.evaluate(()=>document.activeElement.dataset.square),'h1');
+  await access.waitForFunction(()=>{const r=document.activeElement.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});
+  await access.evaluate(()=>document.getElementById('liveBoard').setAttribute('aria-disabled','true'));
+  await square.fill('a8');await control.getByRole('button',{name:'Focus square'}).click();
+  assert.equal(await access.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Board square, for example e4');
+  assert.deepEqual(accessErrors,[]);await access.close();
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

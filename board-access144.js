@@ -92,6 +92,16 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
     return root.isConnected&&root.getClientRects().length>0&&!root.closest('[hidden],.hidden,[inert]')&&
       (!doc.querySelector('dialog[open]')||doc.querySelector('dialog[open]').contains(root));
   }
+  // A keyboard or reader-driven focus must be discoverable on a narrow,
+  // scrolled or zoomed viewport. Passive board redraws still never scroll.
+  function focusSquare(tile){
+    tile.focus({preventScroll:true});
+    const r=tile.getBoundingClientRect(),v=win.visualViewport;
+    const left=v?.offsetLeft??0, top=v?.offsetTop??0;
+    const right=left+(v?.width??win.innerWidth),bottom=top+(v?.height??win.innerHeight);
+    if(r.left<left||r.right>right||r.top<top||r.bottom>bottom)
+      tile.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  }
   function snapshot(root){
     if(!visible(root)||root.getAttribute('aria-disabled')==='true'||root.id==='aboard'&&doc.body.classList.contains('blind84'))return null;
     return positionReadout(boardTiles(root).map(t=>({square:t.dataset.square,label:t.getAttribute('aria-label')||''})));
@@ -133,10 +143,11 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
     const tell=msg=>{output.replaceChildren();output.textContent=msg;};
     form.onsubmit=e=>{
       e.preventDefault();
-      const square=input.value.trim().toLowerCase(),tile=visible(root)&&boardTiles(root).find(t=>t.dataset.square===square&&!t.disabled);
       stopVoice(root);
+      if(!visible(root)||root.getAttribute('aria-disabled')==='true'){tell('The active board is unavailable. Try again when the position is confirmed.');input.focus();return;}
+      const square=input.value.trim().toLowerCase(),tile=boardTiles(root).find(t=>t.dataset.square===square&&!t.disabled);
       if(!tile){tell('Enter a square from a1 to h8 on the active board.');input.focus();return}
-      input.value='';output.textContent='';r.signature=null;tile.focus({preventScroll:true});
+      input.value='';output.textContent='';r.signature=null;focusSquare(tile);
     };
     function show(speech){
       const data=snapshot(root);
@@ -233,7 +244,7 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
     const i=tiles.indexOf(cell),next=nextBoardIndex(i,e.key,e.ctrlKey);
     if(next===null)return;
     e.preventDefault();e.stopPropagation();
-    if(!tiles[next]?.disabled)tiles[next]?.focus({preventScroll:true});
+    if(tiles[next]&&!tiles[next].disabled)focusSquare(tiles[next]);
   }
   doc.addEventListener('focusin',focusin);
   doc.addEventListener('pointerdown',pointerdown,true);
