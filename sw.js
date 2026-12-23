@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "216";
+const cacheName = prefix + "217";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -55,7 +55,7 @@ const files = [
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196",
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=105",
   "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
-  "members81.js?v=131", "mentor80.js?v=170", "messages112.js?v=125",
+  "members81.js?v=217", "mentor80.js?v=170", "messages112.js?v=125",
   "move-coach.js?v=176", "navigation.js?v=206", "online.js?v=125", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=185", "player113.js?v=125",

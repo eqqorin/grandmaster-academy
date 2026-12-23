@@ -1,4 +1,4 @@
-import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=131";
+import { verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=217";
 import { ageScreen } from "./age131.js?v=132";
 import { project, publishable } from "./config.js?v=warm1";
 // The public login form never needs the chess library or opening editor.
@@ -338,8 +338,10 @@ async function connected(value,persist=el("stay108")?.checked) {
   info("Signed in as " + session.user.email);
   el("credentials").hidden = true;
   el("sync").hidden = false;
-  await verifyProfile(api,clear);
+  const firstVisit=await verifyProfile(api,clear);
   if (session?.user?.id !== value.user.id) return;
+  // Finish onboarding on Home, before entry scripts read the callback URL.
+  if(firstVisit)history.replaceState(null,"",location.pathname);
   normalize ??= (await import("./repertoire.js")).normalize;
   sessionNotice();
   if (session?.user?.id !== value.user.id) return;
@@ -580,9 +582,10 @@ async function api(path, body, method = body ? "POST" : "GET") {
     method,
     cache: "no-store",
     redirect: "error",
-    // Let an unresponsive account read reach the existing retry UI. Don't
-    // interrupt session rotation, progress writes or account mutations.
-    signal: method==="GET" && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
+    // A timed-out profile write is reconciled through membership, never replayed.
+    signal: (method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
+      path==="/rest/v1/rpc/academy_first_profile") && AbortSignal.timeout
+      ? AbortSignal.timeout(15000) : undefined,
     headers: {
       apikey: publishable,
       "Content-Type": "application/json",
@@ -749,7 +752,7 @@ if (
   }
   const callback = location.origin + location.pathname;
   const key = "academy.oauth." + location.pathname;
-  // A Home Screen OAuth return can get a new sessionStorage namespace.
+  // Email links and installed-app callbacks may open a separate tab.
   // Only use the short-lived verifier inside the same app storage container.
   const handoffKey="gm-oauth-pending109";
   function pendingOAuth(){
@@ -760,8 +763,8 @@ if (
     }catch{}
     return null;
   }
+  pendingOAuth();
   if(homeApp){
-    pendingOAuth();
     const support=el("emailAccess109");
     if(support){
       support.querySelector("summary").textContent="Sign in with an email code";
@@ -824,13 +827,15 @@ if (
     history.replaceState(null, "", location.pathname + "?account=1");
     if (code) info("Completing sign-in…");
     if (code) {
-      // The verifier stays in this tab and is consumed only once.
+      // Use the initiating tab or its short-lived, same-browser handoff.
       (async () => {
         const tab=JSON.parse(sessionStorage.getItem(key)||"null");
-        const saved=tab||pendingOAuth();
+        const shared=pendingOAuth();
+        const saved=tab?.until>Date.now()?tab:shared;
+        if(!homeApp&&saved!==tab&&saved?.kind!=="email")throw Error();
         sessionStorage.removeItem(key);
         if (!saved?.verifier || !(saved.until>Date.now())) throw Error();
-        if(pendingOAuth()?.verifier===saved.verifier)localStorage.removeItem(handoffKey);
+        if(shared?.verifier===saved.verifier)localStorage.removeItem(handoffKey);
         await connected(
           await api("/auth/v1/token?grant_type=pkce", {
             auth_code: code,
@@ -838,7 +843,7 @@ if (
           }),saved.persist===true
         );
       })().catch(() =>
-        info(homeApp?"Sign-in could not return to this app. Try the email code option here.":"Could not complete sign-in. Try again in the same tab."),
+        info(homeApp?"Sign-in could not return to this app. Try the email code option here.":"Could not complete sign-in here. For a confirmed email, sign in below. Otherwise retry in the original browser."),
       );
     } else if (fragment.has("error") || query.has("error")) {
       info("The link expired or sign-in was cancelled. Please try again.");
@@ -851,6 +856,20 @@ if (
       .replaceAll("+", "-")
       .replaceAll("/", "_")
       .replace(/=+$/, "");
+  async function beginSignIn(kind){
+    const verifier=encode(crypto.getRandomValues(new Uint8Array(48)));
+    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));
+    const persist=el("stay108")?.checked===true;
+    const pending=JSON.stringify({kind,verifier,persist,path:location.pathname,
+      until:Date.now()+(kind==="email"?3600000:600000)});
+    sessionStorage.setItem(key,pending);
+    // Confirmation emails often open a separate tab. Respect device opt-out.
+    try{
+      if(persist&&(kind==="email"||homeApp))localStorage.setItem(handoffKey,pending);
+      else localStorage.removeItem(handoffKey);
+    }catch{/* Same-tab confirmation still works. */}
+    return encode(new Uint8Array(digest));
+  }
   async function providers() {
     const { external } = await api("/auth/v1/settings");
     // Reveal each provider only when the live Auth project advertises it.
@@ -861,24 +880,11 @@ if (
         if (session) throw Error("Please sign out first.");
         if (!age.permit(provider)) return;
         loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
-        const verifier = encode(crypto.getRandomValues(new Uint8Array(48)));
-        const digest = await crypto.subtle.digest(
-          "SHA-256",
-          new TextEncoder().encode(verifier),
-        );
-        const persist=el("stay108")?.checked===true;
-        const pending=JSON.stringify({verifier,persist,path:location.pathname,until:Date.now()+600000});
-        sessionStorage.setItem(key,pending);
-        if(homeApp){
-          try{
-            if(persist)localStorage.setItem(handoffKey,pending);
-            else localStorage.removeItem(handoffKey);
-          }catch{}
-        }
+        const challenge=await beginSignIn(provider);
         const params = new URLSearchParams({
           provider,
           redirect_to: callback,
-          code_challenge: encode(new Uint8Array(digest)),
+          code_challenge: challenge,
           code_challenge_method: "s256",
         });
         location.assign(project + "/auth/v1/authorize?" + params);
@@ -933,7 +939,8 @@ if (
         register
           ? "/auth/v1/signup?redirect_to=" + encodeURIComponent(callback)
           : "/auth/v1/token?grant_type=password",
-        {email,password},
+        register ? {email,password,code_challenge:await beginSignIn("email"),code_challenge_method:"s256"}
+          : {email,password},
       );
       el("playerPassword").value = "";
       if (data.access_token) return await connected(data);
@@ -944,7 +951,7 @@ if (
       else if(query.has("join"))history.replaceState(null,"",location.pathname);
       showAuthForm(false);
       el("email").value = email;
-      info("Check your inbox and verify your email, then sign in below.");
+      info("Open the confirmation email in this browser to continue. If it opens elsewhere, sign in here after confirming.");
       el("cloudInfo").focus();
     });
   }

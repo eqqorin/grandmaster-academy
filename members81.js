@@ -27,37 +27,59 @@ export async function verifyProfile(api,clear) {
   const save=form.querySelector('[type="submit"]');
   modal.oncancel=e=>e.preventDefault();
   if(member.reserved)name.value=member.reserved;
-  await new Promise(resolve=>{
-    el("later81").onclick=async()=>{
-      try{await api("/auth/v1/logout?scope=local",{});}finally{clear();resolve();}
+  const leave=el("later81");
+  return new Promise(resolve=>{
+    const finish=created=>{
+      form.onsubmit=leave.onclick=null;
+      modal.close();
+      resolve(created);
+    };
+    leave.onclick=async()=>{
+      if(save.disabled)return;
+      leave.disabled=save.disabled=true;
+      try{await api("/auth/v1/logout?scope=local",{});}catch{/* Still clear this device. */}
+      finally{clear();finish(false);}
     };
     form.onsubmit=async event=>{
       event.preventDefault();
       if(save.disabled||!form.reportValidity()||!form.elements.age13.checked)return;
       const rating=Number(form.elements.skill.value);
+      const handle=name.value.trim();
       if(![400,800,1200,1600].includes(rating))return;
-      if(/^guest/i.test(name.value)){notice.textContent="Choose a name that doesn’t start with Guest.";return;}
-      save.disabled=true;
+      if(/^guest/i.test(handle)){notice.textContent="Choose a name that doesn’t start with Guest.";name.focus();return;}
+      save.disabled=leave.disabled=true;
       notice.textContent="Creating your player profile…";
       try{
-        const ok=await api("/rest/v1/rpc/academy_first_profile",{player_name:name.value.trim(),starting_rating:rating,age_13_plus:form.elements.age13.checked});
-        // Another tab may already have committed the profile.
-        if(ok!==true && !(await api("/rest/v1/rpc/academy_membership",{}))?.handle){
-          notice.textContent="This name is unavailable. Try another username.";
-          name.focus();
-          return;
+        let created=false, uncertain=false;
+        try{
+          created=await api("/rest/v1/rpc/academy_first_profile",{
+            player_name:handle,starting_rating:rating,age_13_plus:form.elements.age13.checked
+          });
+        }catch(error){
+          if(error.expired)throw error;
+          uncertain=true;
         }
-        if(ok===true)try {
+        // Never replay a write after a timeout. Check the authenticated
+        // membership, including when another tab finished setup first.
+        if(created!==true){
+          const current=await api("/rest/v1/rpc/academy_membership",{});
+          if(current?.verified!==true||!current.handle){
+            if(uncertain||current?.verified!==true||created!==false)throw Error();
+            notice.textContent="This name is unavailable. Try another username.";
+            name.focus();
+            return;
+          }
+        }
+        if(created===true)try{
           const prefix="gm84:"+window.academyLocalProfile+":";
           localStorage.setItem(prefix+"intro","true");
           localStorage.setItem(prefix+"rating",String(rating));
         }catch{}
-        modal.close();
-        resolve();
+        finish(true);
       }catch(error){
-        notice.textContent="Couldn’t save your profile. Check your connection and try again.";
-        if(error.expired){clear();resolve();}
-      }finally{save.disabled=false;}
+        if(error.expired){clear();finish(false);return;}
+        notice.textContent="We couldn’t confirm your profile. Check your connection and try again. Your choices are still here.";
+      }finally{save.disabled=leave.disabled=false;}
     };
     modal.showModal();
   });
