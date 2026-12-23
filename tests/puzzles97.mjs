@@ -286,14 +286,13 @@ test("Lab advances immediately and preserves the prior solution across mode chan
     local.set("gm84:exhausted:lab97",JSON.stringify(q.snapshot));
     globalThis.window=Object.assign(new EventTarget(),{academyLocalProfile:"exhausted"});
     globalThis.page=detail=>window.dispatchEvent(new CustomEvent("visit",{detail}));
-    let refreshed=false;
-    window.addEventListener("puzzleReady97",()=>{refreshed=true});
+    const {once}=await import("node:events");
+    const refreshed=once(window,"puzzleReady97",{signal:AbortSignal.timeout(5000)});
     const other=await import("../academy.js?exhausted");
     await settle();
     const preview=other.homePuzzle(1000);
     preview.open();
-    await settle();
-    assert.equal(refreshed,true);
+    await refreshed;
     assert.ok(lastPack.some(row=>row[0]===current()));
     assert.ok(!base.some(row=>row[0]===current()));
     const restored=JSON.parse(local.get("gm84:exhausted:lab97"));
