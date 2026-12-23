@@ -5,6 +5,7 @@ import {readFileSync} from "node:fs";
 import vm from "node:vm";
 import {Chess} from "../assets/chess.mjs";
 import {formatClock,pool} from "../clocks.js";
+import {clockFilter,measurements} from "../speed196.js";
 import {createMatchConnection} from "../connection146.js";
 import {createReadDeadline} from "../read-deadline178.js";
 
@@ -69,13 +70,13 @@ function fixture() {
   }
   Object.assign(window,{academyFlag:()=>new Element(),academyPiece:()=>new Element(),buzz85:()=>buzzes++});
   const ctx=vm.createContext({
-    window,document,Chess,formatClock,Event,CustomEvent,AbortController,WebSocket:Socket,
+    window,document,Chess,formatClock,pool,clockFilter,monitor:()=>({...measurements(),moving:noop,next:noop}),Event,CustomEvent,AbortController,WebSocket:Socket,
     createMatchConnection:()=>createMatchConnection(()=>time),
     createReadDeadline:()=>createReadDeadline(()=>time,(fn,ms)=>{timeouts.set(fn,ms);return fn},fn=>timeouts.delete(fn)),performance:{now:()=>time},location:{hash:"",search:""},navigator:{onLine:false},
     project:"https://example.invalid",publishable:"",glyph:{},initRealms:()=>noop,signedIn:()=>true,
     sessionStorage:{setItem:noop,removeItem:noop},requestAnimationFrame:f=>f(),cancelAnimationFrame:noop,
     setInterval:noop,clearInterval:noop,setTimeout:(fn,ms)=>{timeouts.set(fn,ms);return fn},
-    clearTimeout:fn=>timeouts.delete(fn),movePipe:()=>({close:noop}),liveInput:()=>noop,
+    clearTimeout:fn=>timeouts.delete(fn),movePipe:()=>({close:noop,resume:noop}),liveInput:()=>noop,
     premoves:()=>({clear:noop,ready:()=>false,waiting:noop,source:noop,take:noop}),
     setupContact:()=>noop,setupClocks:()=>({disconnect:noop}),
     send:async(op,args)=>{requests.push([op,args]);if(response instanceof Error)throw response;return response}

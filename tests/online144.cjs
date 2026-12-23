@@ -66,6 +66,7 @@ async function main(){
             }
             if(body.op==='move'){
               writes.push({who,body,reply});
+              console.log('Fixture move',who,body.version,body.move,reply.error||'ok');
               if(who===white&&loseAck&&!reply.error){
                 loseAck=false;holdReads=true;readGate=new Promise(resolve=>releaseReads=resolve);
                 // The DB committed the move, but the transport lost its acknowledgement.

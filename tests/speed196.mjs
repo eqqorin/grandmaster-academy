@@ -43,3 +43,26 @@ test('72 cue renders, volume, preference restoration and warm buffer reuse',()=>
  assert.equal(allocations,32);
  for(const a of samples){assert.ok(a.every(Number.isFinite));assert.ok(a.some(x=>Math.abs(x)>.05))}
 });
+import {movePipe} from '../live-stream.js';
+test('WebSocket resume never duplicates an in-flight or uncertain move',async()=>{
+
+const links=[];
+class Socket {
+  readyState=0;sent=[];
+  constructor(url){links.push(this)}
+  open(){this.readyState=1;this.onopen()}
+  send(s){this.sent.push(JSON.parse(s))}
+  close(){this.readyState=3;this.onclose()}
+}
+globalThis.WebSocket=Socket;
+const pipe=movePipe('wss://fixture.invalid');
+pipe.warm('game');links[0].open();const request={id:'game',move:'e2e4',op:'move'};
+const ack=pipe.send(request,'fixture');pipe.resume();assert.equal(links.length,1);
+assert.equal(pipe.send(request,'fixture'),null);
+let n=links[0].sent[0].n;links[0].onmessage({data:JSON.stringify({n,data:{id:'game'}})});
+assert.equal((await ack).id,'game');
+pipe.resume();assert.equal(links.length,2);links[1].open();
+const lost=pipe.send(request,'fixture');links[1].close();await assert.rejects(lost,/delayed/);
+pipe.resume();links[2].open();assert.equal(links[2].sent.length,0);pipe.close();
+
+});
