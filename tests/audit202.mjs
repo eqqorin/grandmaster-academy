@@ -10,7 +10,7 @@ const source=f=>fs.readFileSync(f,'utf8');
 const targets=new Map();
 function check(from,url){
   if(!url||/^(data:|mailto:|tel:|blob:)/i.test(url))return;
-  const parsed=new URL(url,'https://gmacademy.app/'+from);
+  const parsed=new URL(url,new URL(from,'https://gmacademy.app/'));
   if(parsed.origin!=='https://gmacademy.app'){external.add(parsed.origin);return}
   let name=decodeURIComponent(parsed.pathname.slice(1));
   if(!name||name.endsWith('/'))name+='index.html';

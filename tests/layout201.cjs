@@ -79,6 +79,13 @@ module.exports=async(page,w,fit,errors,role)=>{
       if(id==='access90')await page.locator('#dismissAccount90').click();
     }
   }
+  await page.goto('https://academy.test/reviewer/index.html');
+  await page.locator('#gate134 a[href="demo/"]').waitFor();
+  assert.equal(await page.locator('#gate134 a[href="demo/"]').evaluate(a=>a.href),'https://academy.test/demo/');
+  await fit('Reviewer gate');
+  await page.goto('https://academy.test/beta/index.html',{waitUntil:'commit'});
+  await page.locator('#access90[open]').waitFor();
+  await fit('Beta signup redirect');
   const issues=results.filter(x=>x.overflow>2||!x.visible||x.bad.length||x.contrast.length);
   console.log('RESULT201',w,results.length,'issues',issues.map(x=>x.id),'errors',errors);
   assert.deepEqual(errors,[]);
