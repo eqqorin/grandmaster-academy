@@ -3,7 +3,7 @@
 (()=>{
   const selector=".board:not(#appearancePreview,#preview79,#mentorBoard80),#board.dailyPuzzle121,#phBoard99,#pa97board,#queueBoard99,#raceBoard99";
   const storage="gm-board-size123", html=document.documentElement;
-  const layouts=new WeakMap();
+  const layouts=new WeakMap(), active=new Set();
   let preferred=0, drag=null;
   try{
     const saved=Number(localStorage.getItem(storage));
@@ -104,11 +104,21 @@
   window.addEventListener("visit",cancel);
   window.addEventListener("resize",cancel);
   document.addEventListener("visibilitychange",cancel);
+  function detach(item){
+    observer.unobserve(item.board);observer.unobserve(item.box);
+    active.delete(item);pending.delete(item);
+    if(layouts.get(item.board)===item)layouts.delete(item.board);
+    layouts.delete(item.box);
+    if(drag?.item===item)cancel();
+    if(item.box.isConnected&&!item.box.contains(item.board))item.bar.remove();
+  }
   function mount(board){
     if(!board.isConnected||board.closest("button,a")||board.hidden)return;
     // These wrappers contain coordinate-aligned overlays (arrows and promotion).
     const surface=board.closest(".position70,.surface119")||board;
     if(surface.parentElement?.classList.contains("resizeBox123"))return;
+    const previous=layouts.get(board);
+    if(previous)detach(previous);
     const box=document.createElement("div");
     box.className="resizeBox123";
     const bar=document.createElement("div");
@@ -167,7 +177,7 @@
     box.append(surface,bar);
     bar.append(reset,grip);
     surface.classList.add("resizeSurface123");
-    layouts.set(board,item);layouts.set(box,item);
+    layouts.set(board,item);layouts.set(box,item);active.add(item);
     observer.observe(board);observer.observe(box);
   }
   function scan(root){
@@ -186,6 +196,9 @@
       if(target.closest(".sq,.resizeBar123"))continue;
       for(const n of addedNodes)if(n.nodeType===1&&!n.matches("svg,.sq,.resizeBox123"))scan(n);
     }
+    // A dialog/study may replace the entire board. ResizeObserver retains
+    // observed elements until unobserved; release detached boards and wrappers.
+    for(const item of active)if(!item.board.isConnected||!item.box.isConnected||!item.box.contains(item.board))detach(item);
     if(drag&&!drag.item.grip.isConnected)cancel();
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 })();

@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "157";
+const cacheName = prefix + "158";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -43,7 +43,7 @@ const files = [
   "custom82.js?v=124", "daily.js?v=125", "dashboard.js?v=139",
   "desk.js?v=66", "discord-admin.js?v=123", "dna97.js?v=125",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=123",
-  "experience85.js?v=125", "extra97.js?v=97", "features123.css?v=138",
+  "experience85.js?v=125", "extra97.js?v=97", "features123.css?v=158",
   "gallery.js?v=123", "games78.js?v=125", "ghost99.js?v=99",
   "growth115.js?v=138", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
@@ -64,8 +64,8 @@ const files = [
   "puzzle/", "puzzle/bank.js?v=65", "puzzle/guest90.js?v=93",
   "puzzle/member.js?v=129", "puzzle/puzzle.css?v=94", "puzzle/puzzle.js?v=125",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
-  "referral115.js?v=123", "repertoire.js", "resize123.css?v=123",
-  "resize123.js?v=123", "result117.js?v=123", "review.js?v=145", "review145.js",
+  "referral115.js?v=123", "repertoire.js", "resize123.css?v=158",
+  "resize123.js?v=158", "result117.js?v=123", "review.js?v=145", "review145.js",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=128",
   "rush.js?v=125", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",

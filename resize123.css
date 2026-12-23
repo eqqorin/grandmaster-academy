@@ -63,5 +63,5 @@ html[data-sized123] body[data-focus84] .resizeBox123 :is(#aboard,#liveBoard) {
 .resizeBar123:is(.drag123,:focus-within)::before{content:attr(data-size);margin-right:auto}
 html[data-resizing123],html[data-resizing123] *{cursor:nwse-resize!important;user-select:none!important;-webkit-user-select:none!important}
 @media(pointer:coarse){
-  .resizeBox123 .resizeGrip123,.resizeBox123 .resizeReset123{min-height:36px;min-width:42px}
+  .resizeBox123 .resizeGrip123,.resizeBox123 .resizeReset123{min-height:44px;min-width:44px}
 }
