@@ -1,4 +1,4 @@
-name: v194 verified decision lab
+name: v195 evidence-linked adaptive opening sparring
 on:
   push:
     branches: [release-v143-parity]

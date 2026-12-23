@@ -4,7 +4,7 @@ import { strategyIntent, strategy, lineInsight } from "./strategy141.js";
 import { dialogueMemory, dialogueRequest, localInterpret, contrast } from "./dialogue142.js";
 import { books } from "./books.js?v=65";
 import { coachDailyPlan } from "./coach-focus153.js";
-import { openingCoachPlan } from "./opening-coach182.js";
+import { openingCoachPlan, openingSparringContext } from "./opening-coach182.js";
 
 // Local coaching combines a legal move tree, engine comparisons, and the
 // Academy's existing per-profile records. Chat text never goes to an API.
@@ -431,6 +431,10 @@ export function mountCoach(host,options={}){
         if(daily?.pending&&options.onMistakes)button(group,"Open my review positions",()=>{if(safe())options.onMistakes();});
         if(repertoire?.reply&&options.onOpeningPosition)button(group,"Analyze after "+repertoire.reply.san,()=>{
           if(safe())options.onOpeningPosition({fen:repertoire.reply.fen,title:repertoire.title+" · after "+repertoire.reply.san});
+        });
+        const sparring=openingSparringContext(repertoire);
+        if(sparring&&options.onOpeningSpar)button(group,"Spar after "+sparring.san,()=>{
+          if(safe())options.onOpeningSpar(sparring);
         });
         button(group,label,()=>{
           if(safe())options.onPractice(repertoire?.lesson??null);

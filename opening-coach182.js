@@ -1,4 +1,5 @@
 import {Chess} from './assets/chess.mjs';
+import {legalPosition} from './engine140.js';
 import {reviewRows} from './analytics142.js';
 
 const start=new Chess().fen(),uci=/^[a-h][1-8][a-h][1-8][qrbn]?$/;
@@ -99,4 +100,16 @@ export function openingCoachPlan(records=[],today=Math.floor(Date.now()/86400000
   if(reply)lines.push('Repeated opponent reply: '+reply.san+' in '+reply.count+' of '+reply.total+' reviewed games that reached the same position. Explore the position after this reply.');
   lines.push('This is a model-line practice suggestion based on sampled, verified opening positions, not a measured opening weakness or playing-style diagnosis.');
   return {lesson,title,side,text:lines.join(' '),reply:reply?{fen:reply.after,uci:reply.uci,san:reply.san,count:reply.count,total:reply.total}:null};
+}
+
+// Only offer sparring after a verified repeated opponent reply, with the
+// player's side to move. Never turn a sparse sample into a rating estimate.
+export function openingSparringContext(plan){
+  const reply=plan?.reply;
+  if(!reply||!Number.isInteger(reply.count)||reply.count<2||!Number.isInteger(reply.total)||reply.total<reply.count||!['w','b'].includes(plan.side))return null;
+  try{
+    const pos=legalPosition(reply.fen);
+    if(pos.turn()!==plan.side||pos.isGameOver())return null;
+    return {fen:pos.fen(),side:plan.side,san:reply.san,title:plan.title+' · after '+reply.san};
+  }catch{return null;}
 }

@@ -1,4 +1,5 @@
 import { probeScore, replyBand } from "./adaptive172.js";
+import {legalPosition} from "./engine140.js";
 import { mountPracticeEntry } from "./practice-entry167.js?v=173";
 import { choosePracticeMove } from "./practice-bot139.js?v=177";
 import { practiceSnapshot, uciPosition, restorePractice } from "./practice-history177.js";
@@ -639,14 +640,24 @@ try {
       engineSearch(g.fen(),false);
     }
   }
-  window.practiceFen = (fen) => {
-    if(window.inMatch)return;
+  window.practiceFen = (fen,options={}) => {
+    if(window.inMatch)return false;
+    let position;
+    try { position=legalPosition(fen); } catch { return false; }
+    // Keep the existing study-position path, but ask before replacing an
+    // unfinished practice game when opening evidence launches adaptive play.
+    const spar=options.adaptive===true;
+    if(spar){
+      if(document.hidden||position.turn()!==options.side||position.isGameOver())return false;
+      if(!g.isGameOver()&&played.length&&!confirm("Replace the current practice position?"))return false;
+      if(window.inMatch||document.hidden)return false;
+    }
     clearChallenge();
     pre.clear();
     bossEligible=false;
     stopEngine();
     clearTimeout(timer);
-    g = new Chess(fen);
+    g = position;
     played=[];
     sel = "";
     pending = [];
@@ -657,13 +668,15 @@ try {
       opt.dataset.study = "1";
       el("apos").add(opt);
     }
-    opt.value = fen;
-    el("apos").value = fen;
+    opt.textContent = spar ? "Opening reply practice" : "Study position";
+    opt.value = position.fen();
+    el("apos").value = position.fen();
     el("aside").value = g.turn();
-    el("amode").value = "engine";
+    el("amode").value = spar ? "adaptive" : "engine";
     page("arena");
     draw();
-    el("engineinfo").textContent = "Play this position against Stockfish.";
+    el("engineinfo").textContent = spar ? "Unrated opening practice against Adaptive Stockfish." : "Play this position against Stockfish.";
+    return true;
   };
   // A drag started while Stockfish was thinking may span its reply. Only the
   // same player, piece and game may complete it. Tap rechecks legality below.

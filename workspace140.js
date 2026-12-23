@@ -134,7 +134,7 @@ async function ask(ctx){
   }
   if(!await permit())return;
   try{
-    const {mountCoach}=await import('./coach140.js?v=193');
+    const {mountCoach}=await import('./coach140.js?v=195');
     if(body!==coach||locked())return;
     check=setInterval(permit,15000);
     body.replaceChildren();
@@ -142,6 +142,10 @@ async function ask(ctx){
       rating:get('rating',800),
       onMistakes:()=>{dismiss();listed('practice')},
       onOpeningPosition:ctx=>{dismiss();analyzePosition(ctx)},
+      onOpeningSpar:async ctx=>{
+        if(coach!==body||!await permitStudy()||coach!==body){if(coach===body)dismiss();return}
+        if(window.practiceFen?.(ctx.fen,{adaptive:true,side:ctx.side}))dismiss();
+      },
       onPractice:(id,recall=false)=>{
         dismiss();
         if(id){startLesson(id,train,{recall});return}
