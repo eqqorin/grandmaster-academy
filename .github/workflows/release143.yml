@@ -1,4 +1,4 @@
-name: v186 release parity checks
+name: v187 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -49,7 +49,7 @@ jobs:
           npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
           node tests/clocks.mjs
           node tests/fair-access186.mjs
-          node --test tests/fair-report186.mjs
+          node --test tests/fair-report186.mjs tests/rush-practice187.mjs
           node --test tests/position-cache145.mjs
           node --test tests/indexes149.mjs
   browser:
