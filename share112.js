@@ -46,6 +46,7 @@ board.setAttribute("role","group");
 board.setAttribute("aria-label","Chess position");
 function draw(game,black,last,tap,from=""){
   const target=board.contains(document.activeElement)?document.activeElement.dataset.square:"";
+  window.academyDrag?.(board,tap?game:null,()=>from);
   const choices=from?game.moves({square:from,verbose:true}):[];
   const frag=document.createDocumentFragment();
   for(let i=0;i<64;i++){

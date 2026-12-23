@@ -90,6 +90,7 @@ function race(invite) {
     note.setAttribute("role","status");
     function draw() {
       board.replaceChildren();
+      window.academyDrag?.(board,game,()=>from,()=>!finished&&!window.inMatch&&active===close);
       const choices=from?game.moves({square:from,verbose:true}):[];
       for(let i=0;i<64;i++){
         const pos=black?63-i:i;

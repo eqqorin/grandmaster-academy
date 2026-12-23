@@ -127,6 +127,7 @@ export function paint(ui, g, flipped, act = null, mark = null) {
     names = ["king", "queen", "rook", "bishop", "knight", "pawn"];
   function draw() {
     ui.board.replaceChildren();
+    window.academyDrag?.(ui.board,act?g:null,()=>selected);
     ui.promotion.replaceChildren();
     const moves = selected ? g.moves({ square: selected, verbose: true }) : [];
     for (let i = 0; i < 64; i++) {

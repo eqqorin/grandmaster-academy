@@ -201,6 +201,7 @@ function open(initial,creating){
     const focus=board.contains(document.activeElement)?document.activeElement.dataset.square:null;
     const tabStop=focus||selected||(black?"e7":"e2");
     from=selected;
+    window.academyDrag?.(board,draft?null:game,()=>from);
     promote.replaceChildren();hideFen();
     setup.hidden=!draft;tools.hidden=!!draft;
     const state=draft?"Set up board":turnLabel(game);

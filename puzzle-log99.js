@@ -263,6 +263,7 @@ function open99(survival,current) {
     function draw() {
       grid.replaceChildren();
       const moves = selected ? game.moves({square:selected,verbose:true}) : [];
+      window.academyDrag?.(grid,game,()=>selected,()=>open()&&id===generation&&!pending&&!attempt.done);
       const last = game.history({verbose:true}).at(-1);
       for (let i=0; i<64; ++i) {
         const index = black ? 63-i : i;

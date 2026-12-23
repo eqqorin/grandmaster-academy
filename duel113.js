@@ -99,6 +99,7 @@ function draw(s,state,until){
   }
   function paint(){
     const focus=board.contains(document.activeElement)?document.activeElement.dataset.square:"";
+    window.academyDrag?.(board,game,()=>from,()=>!s.busy&&valid(s));
     const choices=from?game.moves({square:from,verbose:true}):[];
     const cells=document.createDocumentFragment();
     for(let i=0;i<64;i++){

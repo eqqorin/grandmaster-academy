@@ -1,5 +1,5 @@
 import { Chess } from "./assets/chess.mjs";
-import { liveInput } from "./live-input.js?v=117";
+import { liveInput } from "./live-input.js?v=196";
 
 // appearance.js observes this board at startup. Reuse the same node and
 // pointer listeners when the dialog switches between invitations and games.
