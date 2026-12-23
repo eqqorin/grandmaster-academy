@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "218";
+const cacheName = prefix + "219";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -10,7 +10,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
   "home208.js?v=210","layout206.css?v=217","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
-  "public201.css","theme201.js","layout201.css",
+  "public201.css","theme201.js","layout201.css?v=219",
   "metrics200.js","progress200.js","release200.css",
   "connection146.js", "connection146.css", "studio184.css?v=193", "analysis144.js", "decision194.js", "multi-engine144.js", "board-access144.js?v=180", "board-access144.css?v=167", "archive142.js?v=165", "tablebase-drill161.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json?v=160", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",
   "curriculum142.js", "curriculum142.css", "opening-guide142.js", "curriculum-bank142.js",
@@ -51,7 +51,7 @@ const files = [
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
-  "journey123.js?v=170", "landing86.js?v=129", "languages90.json?v=105",
+  "journey123.js?v=170", "landing86.js?v=219", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196",
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=105",
   "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
