@@ -1,4 +1,4 @@
-name: v182 release parity checks
+name: v183 release parity checks
 on:
   push:
     branches: [release-v143-parity]
@@ -45,7 +45,7 @@ jobs:
         with:
           node-version: 24
       - run: |
-          node --test tests/read-deadline178.mjs tests/adaptive172.mjs tests/entry167.mjs tests/play139.mjs tests/puzzles97.mjs tests/queue99.mjs tests/sync98.mjs tests/fair-engine126-99.mjs tests/game98.mjs
+          node --test tests/read-deadline178.mjs tests/adaptive172.mjs tests/entry167.mjs tests/play139.mjs tests/puzzles97.mjs tests/queue99.mjs tests/sync98.mjs tests/fair-engine126-99.mjs tests/game98.mjs tests/double97.test.mjs tests/custom119-99.mjs tests/race99.mjs
           npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
           node tests/clocks.mjs
           node --test tests/position-cache145.mjs
@@ -100,3 +100,58 @@ jobs:
           python -m pip install --disable-pip-version-check --no-deps chess==1.11.2
           node tests/packs97.test.mjs
           python tests/puzzles147.py
+
+  game-mode-database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
+      - name: Ranked Rush rules, deadlines, phase selection, score integrity
+        run: node tests/rush.mjs
+      - name: Daily challenge and Guess the Elo
+        run: |
+          node tests/daily.mjs
+          node tests/guess88.mjs
+      - name: Private custom and friend puzzle duel SQL
+        run: |
+          [[ "$PGHOST" == "127.0.0.1" && "$GITHUB_ACTIONS" == "true" ]]
+          psql -X -v ON_ERROR_STOP=1 -f tests/custom119.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/duel113.sql
+  game-mode-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1 @electric-sql/pglite@0.6.3
+          if [ "${{ matrix.engine }}" = webkit ]; then npx playwright install --with-deps webkit; else npx playwright install --with-deps chrome; fi
+      - run: ENGINE=${{ matrix.engine }} node tests/rush183.cjs
+      - run: ENGINE=${{ matrix.engine }} node tests/game-modes183.cjs
