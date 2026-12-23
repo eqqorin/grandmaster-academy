@@ -9,6 +9,7 @@ import { Chess } from "./assets/chess.mjs";
 import { access, currentAccess, signedIn } from "./account.js?v=123";
 import { project, publishable } from "./config.js?v=warm1";
 import {createMatchConnection} from "./connection146.js";
+import {createReadDeadline} from "./read-deadline178.js";
 
 const endpoint = project + "/functions/v1/academy-public";
 // Co-locate the match handler with its database for the auth, budget and game calls.
@@ -49,8 +50,8 @@ let scrollMovesFrame, runningOp,
   previewMove = "",
   preview = null,
   displayedAt = 0,
-  poll,
   heartbeat,
+  joinTimeout,
   socket,
   lobbyRetry = false,
   refreshDue = false,
@@ -77,6 +78,7 @@ const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
 const connection=createMatchConnection();
+const poll=createReadDeadline();
 function inputBlocked(){return connection.blocked(game?.id,navigator.onLine!==false)}
 function updateConnection(){
   const panel=el("matchConnection146");
@@ -263,7 +265,8 @@ async function receiveChange(ws, packet) {
 }
 function disconnect() {
   clearInterval(heartbeat);
-  clearTimeout(poll);
+  clearTimeout(joinTimeout);
+  poll.cancel();
   const old = socket;
   socket = null;
   refreshDue = false;
@@ -281,12 +284,17 @@ function watch(id) {
       encodeURIComponent(publishable) +
       "&vsn=1.0.0",
   ));
-  let counter = 0;
-  const send = (topic, event, payload) =>
-    ws.send(JSON.stringify({ topic, event, payload, ref: String(++counter) }));
+  let counter = 0, joinRef;
+  const send = (topic, event, payload) => {
+    const ref=String(++counter);
+    ws.send(JSON.stringify({ topic, event, payload, ref }));
+    return ref;
+  };
+  // A half-open socket or unacknowledged subscription cannot strand the stream.
+  joinTimeout=setTimeout(()=>{if(ws===socket&&!online)ws.close();},8000);
   ws.onopen = () => {
     if (ws !== socket) return;
-    send(channel, "phx_join", {
+    joinRef=send(channel, "phx_join", {
       config: {
         broadcast: { ack: false, self: false },
         presence: { enabled: false },
@@ -313,7 +321,9 @@ function watch(id) {
         (packet.topic === "phoenix" || packet.topic === channel))
       lastHeartbeat = performance.now();
     if (packet?.topic !== channel || !packet.payload || game?.id !== id) return;
-    if (!online && packet.event === "phx_reply" && packet.payload.status === "ok") {
+    if (!online && packet.event === "phx_reply" && packet.ref === joinRef) {
+      if(packet.payload.status!=="ok"){ws.close();return;}
+      clearTimeout(joinTimeout);
       online = true;
       updateConnection();
       reconnectDelay = 1000;
@@ -331,6 +341,7 @@ function watch(id) {
   ws.onclose = () => {
     if (ws === socket) {
       clearInterval(heartbeat);
+      clearTimeout(joinTimeout);
       online = false;
       updateConnection();
       // A blocked socket must not start a tight reconnect loop. Poll independently.
@@ -364,17 +375,18 @@ function interval() {
   return delay + Math.floor(Math.random() * delay * 0.1);
 }
 function schedule(delay) {
-  clearTimeout(poll);
-  if ((!visible && !trackingSearch()) || !game || game.result) return;
+  if ((!visible && !trackingSearch()) || !game || game.result) {poll.cancel();return;}
   // Browser reachability is a hint. Pause only periodic checks, never an
   // explicit read triggered by a lost acknowledgement or a reconnect.
   const periodic = delay === undefined;
   if (periodic && navigator.onLine === false) return;
-  poll = setTimeout(() => {
+  const id=game.id, generation=epoch;
+  poll.schedule(delay ?? interval(),()=>{
+    if(id!==game?.id||generation!==epoch||game.result||(!visible&&!trackingSearch()))return;
     if (periodic && navigator.onLine === false) return;
     if (busy) refreshDue = true;
-    else run("read", { id: game.id });
-  }, delay ?? interval());
+    else run("read", { id });
+  },{key:id,urgent:!periodic});
 }
 function canSend() {
   return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
@@ -411,7 +423,7 @@ async function run(op, args = {}, reconnect = false) {
   }
   runningOp = op;
   busy = true;
-  clearTimeout(poll);
+  poll.cancel();
   const seq = epoch,
     start = performance.now(),
     requestedPly=game&&game.id===args.id?game.moves.length:null;
@@ -540,8 +552,8 @@ async function run(op, args = {}, reconnect = false) {
     if (hintedVersion <= (game?.version ?? 0)) hintedVersion = 0;
     if (retry && visible && !game && op==="lobby"){
       lobbyRetry = true;
-      clearTimeout(poll);
-      poll=setTimeout(()=>{if(visible && !game && !busy && !document.hidden && navigator.onLine)run("lobby");},5000);
+      poll.cancel();
+      poll.schedule(5000,()=>{if(seq===epoch&&visible&&!game&&!busy&&!document.hidden&&navigator.onLine)run("lobby");},{key:"lobby"});
     }
     else if (retry) {
       if (navigator.onLine!==false && positionWrites.has(op)) schedule(200);
