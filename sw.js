@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=204");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "204";
+const cacheName = prefix + "205";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";

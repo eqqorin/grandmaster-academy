@@ -22,7 +22,6 @@ export function dailyBot124(){
   }
   return featured;
 }
-const visible=()=>!document.hidden&&!el("home").classList.contains("hidden")&&!window.inMatch;
 function layout124(root){
   const editor=document.createElement("dialog");
   editor.id="layout124";
@@ -142,18 +141,12 @@ export function mountRoyal124(){
   top.insertAdjacentHTML("beforeend",'<button id="adjust124" title="Customize home" aria-label="Customize home">'+icon("adjust")+'</button>');
   ways.insertAdjacentHTML("beforeend",'<button type="button" aria-controls="pulse124" aria-expanded="false" id="live124"><span id="presence124"></span>'+icon("chevron")+'</button>');
   gate.insertAdjacentHTML("beforeend",'<section id="pulse124" hidden aria-label="Live community activity"><div><h2>Community</h2><p id="games124"></p><button id="liveGames124">Watch games</button><button id="pulsePeople124">Player alerts</button></div><small id="pulseStatus124"></small></section>');
-  function greeting(){
-    const h=new Date().getHours();
-    root.querySelector(".greeting94 .only94").textContent=h<12?"Good morning, ":h<18?"Good afternoon, ":"Good evening, ";
-  }
-  greeting();layout124(root);activity124();awards124();
+  layout124(root);activity124();awards124();
   window.addEventListener("visit",({detail})=>{
-    if(detail==="home")greeting();
     if(window.academyEco||window.inMatch||detail==="online"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     requestAnimationFrame(()=>{
       const section=el(detail);
       if(section?.matches("main>section:not(.hidden)"))section.animate?.([{opacity:.7},{opacity:1}],{duration:145,easing:"ease-out"});
     });
   });
-  document.addEventListener("visibilitychange",()=>{if(visible())greeting()});
 }
