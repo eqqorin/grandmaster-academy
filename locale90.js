@@ -111,7 +111,9 @@
   const get=k=>{try{return localStorage.getItem("academy-public-"+k);}catch{return null;}};
   const save=(k,value)=>{try{localStorage.setItem("academy-public-"+k,value);}catch{}};
   let current="en",strings=en,request=0,loading;
-  const t=k=>strings[k]||en[k];
+  const t=k=>k==="returning"
+    ? (current==="en"?"Already have an account? Sign in":strings.existing)
+    : strings[k]||en[k];
   function label(b,k){
     b.dataset.label=k;b.title=t(k);b.setAttribute("aria-label",t(k));
   }

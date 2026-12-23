@@ -27,11 +27,30 @@ with sync_playwright() as playwright:
         expect(tab.locator('#access90,#credentials,'+PRIVATE)).to_have_count(0)
         assert not set(loads).intersection({'account.js','auth220.html','members81.js'})
         expect(tab.locator('dialog')).to_have_count(0)
-        for path in ['about','demo','privacy','terms']:
+        expect(tab.locator('#landing86 a[href="/demo/"]')).to_have_count(0)
+        expect(tab.locator('.actions86 > button')).to_have_text(['Try Interactive Demo','Explore the Academy'])
+        expect(tab.locator('.actions86 .gold86')).to_have_id('tryMate')
+        expect(tab.locator('#landing86 [data-auth=join]')).to_have_count(1)
+        expect(tab.locator('#founding86 .gold86')).to_have_text('Create free account')
+        expect(tab.locator('#founding86 a[data-auth=login]')).to_have_text('Already have an account? Sign in')
+        controls = tab.locator('#closeMate,#close86,#zoom86')
+        expect(controls).to_have_count(0)
+        for i in range(2):
+            tab.locator('[data-shot86]').nth(i).click()
+            expect(tab.locator('#close86')).to_have_accessible_name('Close')
+            tab.click('#zoom86')
+            expect(tab.locator('#pan86.enlarge86')).to_be_visible()
+            if i:
+                tab.keyboard.press('Escape')
+            else:
+                tab.click('#close86')
+            expect(controls).to_have_count(0)
+        for path in ['about','privacy','terms']:
             link = f'a[href="/{path}/"]'
             expect(tab.locator('#landing86 '+link)).to_have_count(1)
             expect(tab.locator('footer '+link)).to_have_count(1)
         tab.click('#tryMate')
+        expect(tab.locator('#closeMate')).to_have_accessible_name('Close')
         board = tab.locator('#mateBoard')
         expect(board.locator('button')).to_have_count(64)
         bounds = board.bounding_box()
@@ -55,13 +74,16 @@ with sync_playwright() as playwright:
         tab.click('#tryMate')
         expect(tab.locator('#mateStatus')).to_contain_text('Choose a white piece')
         tab.click('#closeMate')
+        expect(controls).to_have_count(0)
         expect(tab.locator('dialog')).to_have_count(0)
         assert not set(loads).intersection({'account.js','auth220.html','members81.js'})
         tab.click('#language90')
         tab.click('#dismiss90')
         expect(tab.locator('dialog')).to_have_count(0)
-        for action in ['login','join','login']:
-            tab.locator('[data-auth='+action+']').first.click()
+        for selector, action in [('.required86 a','login'),('#founding86 button[data-auth=join]','join'),
+                                 ('#login86','login'),('.required86 a','login')]:
+            tab.click(selector)
+            expect(tab).to_have_url(BASE)
             expect(tab.locator('#access90[open]')).to_be_visible()
             expect(tab.locator('#years131' if action=='join' else '#passwordLogin')).to_be_visible()
             expect(tab.locator(PRIVATE)).to_have_count(0)

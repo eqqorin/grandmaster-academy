@@ -34,6 +34,8 @@
     return;
   }
   root.querySelectorAll("[data-auth]").forEach(button=>{
+    // Account initialization replaces onclick. Keep the link on this page on subsequent opens too.
+    if(button.matches("a"))button.addEventListener("click",event=>event.preventDefault());
     button.onclick=async()=>{
       await loadAccount();
       window.openAccess90(button.dataset.auth==="join");
