@@ -83,7 +83,9 @@ export function mountPracticeEntry({form,field,button,status,state,commit}){
       status.textContent=last+(reason||(s.game.turn()==='w'?'White':'Black')+' to move.');
     }
   }
-  panel.addEventListener('toggle',()=>sync(true));
+  // A queued opening toggle can run after the first keypress. Preserve input
+  // for the current position only. Closing, blocking and a new ply still clear.
+  panel.addEventListener('toggle',()=>sync(!panel.open));
   field.addEventListener('input',()=>field.removeAttribute('aria-invalid'));
   form.addEventListener('submit',event=>{
     event.preventDefault();

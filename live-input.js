@@ -12,6 +12,7 @@ export function liveInput(root, { press, release, cancel }) {
     const g = held;
     if (!g) return;
     held = null;
+    if(g.frame)cancelAnimationFrame(g.frame);
     window.removeEventListener("pointermove",move,true);
     window.removeEventListener("pointerup",up,true);
     window.removeEventListener("pointercancel",cancelled,true);
@@ -45,6 +46,14 @@ export function liveInput(root, { press, release, cancel }) {
       g.tile.dataset.lifted = "";
       root.dataset.dragging = "";
     }
+    // Draw the first change immediately. Coalesce subsequent stylus or touch
+    // events into a single transform per display frame. Release uses its own hit.
+    g.clientX=e.clientX;g.clientY=e.clientY;
+    if(!g.drawn){g.drawn=true;render(g);return}
+    if(!g.frame)g.frame=requestAnimationFrame(()=>{g.frame=0;if(held===g)render(g)});
+  }
+  function render(g){
+    const e=g;
     // All geometry was measured once at pickup. No layout reads per frame.
     const dx = e.clientX - g.cx, dy = e.clientY - g.cy - g.lift;
     g.piece.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
@@ -81,7 +90,7 @@ export function liveInput(root, { press, release, cancel }) {
     };
     // Handle release in the window even if pointer capture is unavailable.
     // Scope these listeners to a single gesture and its exact pointer ID.
-    window.addEventListener("pointermove",move,true);
+    window.addEventListener("pointermove",move,{capture:true,passive:true});
     window.addEventListener("pointerup",up,true);
     window.addEventListener("pointercancel",cancelled,true);
     try { root.setPointerCapture(e.pointerId); } catch { /* Window fallback. */ }

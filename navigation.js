@@ -431,9 +431,10 @@
     bottom.append(b);
   }
   document.body.append(bottom);
+  const bottomButtons=bottom.querySelectorAll("button");
   const sync = () => {
-    for (const b of bottom.querySelectorAll("button")) {
-      const page = nav.querySelector(".active")?.dataset.page;
+    const page = nav.querySelector(".active")?.dataset.page;
+    for (const b of bottomButtons) {
       const category = ({guessElo:"lab",double97:"lab",tactics:"lab",dailyThree:"lab",rush:"lab",captures:"lab",coach:"lab",arena:"online",watch:"online",variants:"online",paths:"study",creator:"study",library:"study",course:"study",train:"study",endings:"study"})[page] || page;
       const active = category === b.dataset.destination || (b.dataset.destination==="more" && !["home","online","lab","study"].includes(category));
       b.classList.toggle("active", active);
@@ -448,9 +449,13 @@
   });
   sync();
   markRoute(nav.querySelector(".active")?.dataset.page || "home");
+  let lastScore='',scoreFrame;
   function refreshScore() {
     const data = window.academyScore?.();
     if (!data || !Number.isFinite(data.xp)) return;
+    const signature=JSON.stringify([data.xp,data.rank,data.level]);
+    if(signature===lastScore)return;
+    lastScore=signature;
     document.getElementById("royalXP").textContent =
       data.xp.toLocaleString() + " XP";
     document.getElementById("royalRank").textContent = data.rank;
@@ -465,6 +470,10 @@
   window.addEventListener("load", refreshScore);
   window.addEventListener("refreshScore115", refreshScore);
   document.addEventListener("visibilitychange", refreshScore);
-  document.addEventListener("click", () => queueMicrotask(refreshScore));
+  document.addEventListener("click", event=>{
+    if(scoreFrame||event.target.closest?.('.board,#liveBoard,#aboard'))return;
+    scoreFrame=requestAnimationFrame(()=>{scoreFrame=0;refreshScore()});
+  });
+  window.addEventListener('visit',refreshScore);
   refreshScore();
 })();
