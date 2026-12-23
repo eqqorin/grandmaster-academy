@@ -38,7 +38,7 @@ for(let batch=0;batch<rows.length/per;batch++){
   }
   if(!(batch%20))console.log(id,moves,positions);
 }
-assert.equal(id,102000);assert.equal(moves,totalMoves);
+assert.equal(id,120000);assert.equal(moves,totalMoves);
 const key=positionKey(makeFen(Chess.default().toSetup(),{epd:true}));
 const start=lookup(buffers[part(key)].buffer.slice(0,sizes[part(key)]),key);
 assert.equal(start.length,id);assert.equal(new Set(start.map(r=>r.id)).size,id);

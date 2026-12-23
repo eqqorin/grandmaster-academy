@@ -11,7 +11,13 @@ import assert from 'node:assert/strict';
 const base='https://database.lichess.org/broadcast/';
 const tmp=mkdtempSync(join(tmpdir(),'academy-archive-'));
 const dest='assets/masters142';
-const target=102000,per=1000,players=[],openings=[],events=[],rows=[],months=[];
+// Append to the verified archive instead of renumbering existing game IDs.
+const prior=JSON.parse(readFileSync(dest+'/index.json','utf8'));
+const priorSources=JSON.parse(readFileSync(dest+'/sources.json','utf8'));
+const target=120000,per=1000,{players,openings,events,rows}=prior,months=priorSources.months.slice();
+assert.equal(prior.per,per);assert.equal(rows.length,102000);
+const oldest=months.at(-1).file;
+assert.equal(rows.length%per,0);
 const scores=new Set(),indices=new Map();
 const dir=tag=>join(tmp,tag);
 const digest=content=>createHash('sha256').update(content).digest('hex');
@@ -24,7 +30,15 @@ function index(table,v){
 }
 const title=/^(GM|IM|WGM)$/;
 const clean=(v,k=120)=>String(v||'').trim().replace(/[\x00-\x1f]/g,' ').slice(0,k);
-let chunk=[],totalMoves=0,top=0;
+for(const table of [players,openings,events])
+  indices.set(table,new Map(table.map((value,id)=>[value,id])));
+let chunk=[],totalMoves=prior.totalMoves,top=prior.top;
+for(let i=0;i<rows.length/per;i++){
+  const batch=JSON.parse(readFileSync(dest+'/games-'+i+'.json','utf8'));
+  assert.equal(batch.length,per);
+  for(const [line] of batch)scores.add(line);
+}
+assert.equal(scores.size,rows.length);
 function score(h,body){
   if(h.Variant&&h.Variant!=='Standard'||h.FEN||!h.White||!h.Black||!h.Event||!h.Date||!/^(1-0|0-1|1\/2-1\/2)$/.test(h.Result))return;
   if(!title.test(h.WhiteTitle)&&!title.test(h.BlackTitle))return;
@@ -61,7 +75,7 @@ mkdirSync(dest,{recursive:true});
 try{
   download('sha256sums.txt');
   const sums=readFileSync(dir('sha256sums.txt'),'utf8').trim().split(/\r?\n/).map(s=>s.split(/\s+/))
-    .filter(([,f])=>/^lichess_db_broadcast_202[3456]-\d\d\.pgn\.zst$/.test(f)&&f<='lichess_db_broadcast_2026-11.pgn.zst')
+    .filter(([,f])=>/^lichess_db_broadcast_202[3456]-\d\d\.pgn\.zst$/.test(f)&&f<oldest)
     .sort((a,b)=>b[1].localeCompare(a[1]));
   for(const [sha,f] of sums){
     if(rows.length===target)break;
@@ -79,7 +93,7 @@ try{
     months.push({file:f,sha256:sha,count:rows.length-begin});
     rmSync(dir(f));rmSync(dir('games.pgn'));
     console.log(f,rows.length-begin,'new,',rows.length,'total');
-    if(months.length===2&&rows.length<50)throw Error('Unexpected input schema');
+    assert.ok(rows.length>=begin);
   }
   assert.equal(scores.size,target);assert.equal(rows.length,target);assert.equal(chunk.length,0);
   const license='https://creativecommons.org/licenses/by-sa/4.0/';
