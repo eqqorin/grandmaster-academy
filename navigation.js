@@ -414,6 +414,8 @@
   layout.addEventListener("change",placeBell);
   placeBell();
   function markRoute(id) {
+    if(id==="home")brandButton.setAttribute("aria-current","page");
+    else brandButton.removeAttribute("aria-current");
     const route = categoryFor(id);
     for (const b of rail.querySelectorAll("[data-route]")) {
       if (b.dataset.route === route) b.setAttribute("aria-current","page");

@@ -81,6 +81,8 @@ async function check(browser,w,homeOnly=false){
       return;
     }
     if(homeOnly){
+      // Scan the complete CI checkout, including standalone pages and worker assets.
+      require('node:child_process').execFileSync('python3',['tests/assets221.py'],{stdio:'inherit'});
 
       await page.evaluate(()=>page('home'));
       const lobby169=page.locator('#ways115 #showLobby96');
@@ -143,25 +145,29 @@ async function check(browser,w,homeOnly=false){
       assert.equal(await masthead.evaluate(e=>getComputedStyle(e).position),'sticky');
       const bounds=await masthead.boundingBox(),stage=await page.locator('.playStage184').boundingBox();
       assert.ok(bounds.width>=1400&&bounds.height<85&&stage.y>=bounds.y+bounds.height-2,'Desktop command bar overlaps content');
-      assert.ok(await page.locator('.rail77 [data-route=progress]').isVisible());
-      assert.equal((await page.locator('.rail77 [data-route=lab]').innerText()).trim(),'Train');
-      assert.equal(await page.locator('.rail77 [data-route=lab]').getAttribute('aria-label'),'Train');
-      await page.locator('.rail77 [data-route=progress]').click();
+      assert.deepEqual(await page.locator('.rail77 button').allTextContents(),['Play','Puzzles','Learn','Tools','Community']);
+      assert.ok(await page.locator('#myAccount78').isVisible());
+      assert.equal((await page.locator('.rail77 [data-route=lab]').innerText()).trim(),'Puzzles');
+      assert.equal(await page.locator('.rail77 [data-route=lab]').getAttribute('aria-label'),'Puzzles');
+      await page.locator('#myAccount78').click();
+      await page.locator('#tools62 [data-group=Profile][open] [data-page=progress]').click();
       await page.locator('#progress').waitFor({state:'visible'});
-      await page.locator('.rail77 [data-route=home]').click();
+      await page.locator('.homeLink77').click();
       await page.locator('.playStage184').waitFor({state:'visible'});
       assert.ok(await page.locator('.rail77 [data-route=analysisBoard]').isVisible());
-      assert.equal(await page.locator('.rail77 [data-route=home]').getAttribute('aria-current'),'page');
+      assert.equal(await page.locator('.homeLink77').getAttribute('aria-current'),'page');
       fs.mkdirSync('test-artifacts',{recursive:true});
       await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:'test-artifacts/home-desktop-'+process.env.ENGINE+'.png',fullPage:true,animations:'disabled'});
       await page.locator('.rail77 [data-route=study]').click();
+      await page.locator('#tools62 [data-group=Learn][open] [data-page=study]').click();
       await btn(hub,'+ New study').waitFor({state:'visible'});
-      await page.locator('.rail77 [data-route=home]').click();
+      await page.locator('.homeLink77').click();
       await page.setViewportSize({width:w,height:875});await lobby169.waitFor();
       await page.locator('.royal-bottom [data-destination=study]').click();
+      await page.locator('#tools62 [data-group=Learn][open] [data-page=study]').click();
       await btn(hub,'+ New study').waitFor({state:'visible'});
-      await page.locator('.royal-bottom [data-destination=home]').click();
+      await page.locator('.homeLink77').click();
       await lobby169.waitFor();
       await page.locator('.clocks78 button[data-seconds="600"]').click();
       await page.evaluate(()=>page('study'));
