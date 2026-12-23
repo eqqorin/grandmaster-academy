@@ -59,10 +59,23 @@ function element(doc,parent,tag,text=''){
   const node=doc.createElement(tag);node.textContent=text;parent.append(node);return node;
 }
 
-function describe(t){
-  const name=t.getAttribute('aria-label')||'';
+// Report only states already drawn on the existing square. Never compute
+// moves or expose the engine's knowledge; blindfold mode suppresses the hints.
+export function squareDescription(square,name,classes,blind=false){
   const short=name.match(/^[a-h][1-8] ([wb]) ([pnbrqk])$/);
-  const description=short?(short[1]==='w'?'White ':'Black ')+pieces[short[2]]:name===t.dataset.square?'Empty square':null;
+  const text=[];
+  if(short)text.push((short[1]==='w'?'White ':'Black ')+pieces[short[2]]);
+  else if(name===square)text.push('Empty square');
+  if(!blind){
+    if(classes.includes('selected')||classes.includes('chosen'))text.push('Selected square');
+    if(classes.includes('legal')||classes.includes('st-legal')||classes.includes('target'))text.push('Legal move target');
+    if(classes.includes('last'))text.push('Last move square');
+  }
+  return text.join('. ');
+}
+function describe(t){
+  const root=t.parentElement,blind=root?.id==='aboard'&&t.ownerDocument.body.classList.contains('blind84');
+  const description=squareDescription(t.dataset.square,t.getAttribute('aria-label')||'',Array.from(t.classList),blind);
   if(description){if(t.getAttribute('aria-description')!==description)t.setAttribute('aria-description',description);}
   else if(t.hasAttribute('aria-description'))t.removeAttribute('aria-description');
 }
@@ -232,7 +245,18 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
       const target=r.target;
       if(r.type==='attributes'){
         if(target.matches(cellSelector)&&target.parentElement?.hasAttribute('data-keyboard144')){describe(target);if(readers.has(target.parentElement))changed.add(target.parentElement)}
-        else if(readers.has(target))changed.add(target);
+        else {
+          if(readers.has(target))changed.add(target);
+          // A board can become hidden/inert or be covered by a new dialog
+          // without changing any square. Expire previously read/speaking data.
+          if(r.attributeName==='open'||r.attributeName==='hidden'||r.attributeName==='inert'||r.attributeName==='class'){
+            if(r.attributeName==='class'&&target===doc.body){
+              const practice=doc.getElementById('aboard');
+              if(practice)for(const tile of boardTiles(practice))describe(tile);
+            }
+            for(const root of readers.keys())if(r.attributeName==='open'||target.contains(root))changed.add(root);
+          }
+        }
         continue;
       }
       if(target.nodeType===1&&target.matches(SELECTOR)){roots.add(target);continue}
@@ -249,7 +273,7 @@ export function installBoardAccessibility(doc=document,Observer=MutationObserver
     for(const root of changed)invalidate(root);
     for(const root of readers.keys())if(!root.isConnected||!readers.get(root).panel.isConnected)removeReader(root);
   });
-  observer.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label','aria-disabled']});
+  observer.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label','aria-disabled','class','hidden','inert','open']});
   return ()=>{observer.disconnect();doc.removeEventListener('focusin',focusin);doc.removeEventListener('pointerdown',pointerdown,true);doc.removeEventListener('keydown',keydown,true);doc.removeEventListener('visibilitychange',visibility);win.removeEventListener?.('visit',visit);checkbox?.removeEventListener('change',toggle);for(const root of [...readers.keys()])removeReader(root);stopVoice()};
 }
 if(typeof document!=='undefined'&&document.body&&typeof MutationObserver!=='undefined')installBoardAccessibility();

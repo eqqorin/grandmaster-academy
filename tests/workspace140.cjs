@@ -104,13 +104,18 @@ async function check(browser,w){
     await studioBoard.locator('[data-st-square="e2"]').focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(()=>document.activeElement?.dataset.stSquare==='e2');
+    await page.waitForFunction(()=>document.querySelector('#edit140 [data-st-square="e2"]').getAttribute('aria-description')?.includes('Selected square')&&document.querySelector('#edit140 [data-st-square="e4"]').getAttribute('aria-description')?.includes('Legal move target'));
     await page.keyboard.press('ArrowUp');await page.keyboard.press('ArrowUp');
     await page.waitForFunction(()=>document.activeElement?.dataset.stSquare==='e4');
     await page.keyboard.press('Enter');
     await edit.getByRole('button',{name:'e4 white pawn',exact:true}).waitFor();
+    await page.waitForFunction(()=>document.querySelector('#edit140 [data-st-square="e4"]').getAttribute('aria-description')?.includes('Last move square'));
     await reader.getByText('Position changed. Read the board again.',{exact:true}).waitFor();
     await click(reader,'Read position');
     await reader.getByText(/pawns a2, b2, c2, d2, e4, f2, g2, h2/).waitFor();
+    await page.evaluate(()=>{document.querySelector('#edit140 .st-board').hidden=true});
+    await reader.getByText('Position changed. Read the board again.',{exact:true}).waitFor();
+    await page.evaluate(()=>{document.querySelector('#edit140 .st-board').hidden=false});
     await reader.getByText('Accessible board controls',{exact:true}).click();
     assert.equal(await studioBoard.locator('[tabindex="0"]').count(),1);
     for(const sq of ['d7','d5']){
