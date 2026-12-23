@@ -269,3 +269,19 @@ test("only a matching join acknowledgment stops the subscription watchdog",()=>{
   assert.ok(![...f.timeouts.values()].includes(8000));
   assert.ok([...f.timeouts.values()].includes(0));
 });
+
+test("a lost queue acknowledgement waits for lobby recovery instead of repeating the queue write",async()=>{
+  const f=fixture();
+  f.reply(new Error("Failed to fetch"));
+  await f.run("queue",{seconds:300,inc:0,rated:false});
+  assert.match(f.get("netState").textContent,/Search not confirmed/);
+  assert.deepEqual([...f.timeouts.values()],[700]);
+  await f.run("queue",{seconds:300,inc:0,rated:false});
+  await f.run("friend",{seconds:300,inc:0,rated:false});
+  assert.equal(f.requests.length,1);
+  // Explicit reconnect checks the lobby, not a second write.
+  f.reply(new Error("Failed to fetch"));
+  await f.get("reconnect").click();
+  assert.deepEqual(f.requests.map(x=>x[0]),["queue","lobby"]);
+  assert.deepEqual([...f.timeouts.values()],[5000]);
+});

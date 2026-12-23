@@ -33,6 +33,8 @@ async function main(){
   const browser=await chromium.launch({channel:'chrome',headless:true});
   const errors=[],writes=[],pages=new Map(),readCounts=new Map();
   let loseAck=false,holdReads=false,releaseReads,readGate;
+  let loseQueueFor=null;
+  const queueWrites=[];
   try{
     async function player(who){
       const touch=who===black;
@@ -54,10 +56,14 @@ async function main(){
         if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
           const body=req.postDataJSON();
-          if(['lobby','read','move','offer','accept','decline','resign','cancel','rematch'].includes(body.op)){
+          if(['lobby','read','move','offer','accept','decline','resign','cancel','rematch','queue'].includes(body.op)){
             if(body.op==='read'&&who===white&&holdReads)await readGate;
             const reply=await rpc(who,body);
             if(body.op==="read"&&!reply.error)readCounts.set(who,(readCounts.get(who)||0)+1);
+            if(body.op==='queue'){
+              queueWrites.push({who,reply});
+              if(who===loseQueueFor&&!reply.error){loseQueueFor=null;return route.abort('failed');}
+            }
             if(body.op==='move'){
               writes.push({who,body,reply});
               if(who===white&&loseAck&&!reply.error){
@@ -208,6 +214,31 @@ async function main(){
     assert.equal(drawn.result,'1/2-1/2');assert.equal(drawn.delta,0);
     const ratingsAfter=await Promise.all([rpc(0,{op:'lobby'}),rpc(1,{op:'lobby'})]);
     assert.deepEqual(ratingsAfter.map(r=>r.ratings),ratingsBefore.map(r=>r.ratings));
+    // Queue POST committed but the response was lost. Both desktop and
+    // touch clients must restore the original search without another POST.
+    for(const client of [desktop,other]){
+      await client.page.locator('#mateResult').getByRole('button',{name:'New game',exact:true}).click();
+      await client.page.locator('#lobby').waitFor({state:'visible'});
+    }
+    for(const who of [white,black]){
+      const client=pages.get(who);
+      const prior=queueWrites.length;loseQueueFor=who;
+      const casual=client.page.locator('#casual');
+      await casual.click();
+      await client.page.waitForFunction(()=>/Search not confirmed|Looking for a casual opponent/.test(document.getElementById('netState').textContent+' '+document.getElementById('gameStatus').textContent));
+      // Repeated programmatic taps cannot submit a second queue write.
+      await casual.evaluate(el=>{el.click();el.click()});
+      const cancel=actions(client).getByRole('button',{name:'Cancel',exact:true});
+      await cancel.waitFor({state:'visible'});
+      assert.equal(queueWrites.length,prior+1);
+      assert.equal((await rpc(who,{op:'lobby'})).active,queueWrites[prior].reply.id);
+      assert.equal(await client.page.locator('#gameStatus').innerText(),'Looking for a casual opponent… Up to 2 minutes.');
+      await cancel.click();
+      await actions(client).getByRole('button',{name:'Back to lobby',exact:true}).click();
+      await casual.waitFor({state:'visible'});
+      assert.equal((await rpc(who,{op:'lobby'})).active,null);
+    }
+    console.log('PASS desktop and touch lost matchmaking acknowledgement recovery without duplicate queue writes.');
     assert.deepEqual(errors,[]);
     console.log('PASS stable draw controls during polling, explicit underpromotion with Escape and focus restoration, casual draw, protected Elo.');
     console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, lost acknowledgement, offline recovery, reconnect, checkmate and frozen clocks.');
