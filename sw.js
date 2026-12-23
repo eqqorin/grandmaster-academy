@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=119");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "165";
+const cacheName = prefix + "166";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -22,7 +22,7 @@ const files = [
   "LICENSES.md", "academy.js?v=156", "academy122.css?v=122",
   "account.js?v=123", "activity.js?v=122", "admin116.js?v=130",
   "analytics115.js?v=125", "app.webmanifest?v=60", "appearance.js?v=139",
-  "arena.js?v=139", "assets/a.tsv", "assets/academy-display-OFL.txt",
+  "arena.js?v=166", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
@@ -57,7 +57,7 @@ const files = [
   "openings.js?v=125", "opponent88.js?v=123", "personal84.js?v=125",
   "pgn123.js?v=123", "pieces.js?v=93", "player113.js?v=125",
   "players.js?v=131", "playtest104.js?v=105", "positions113.js?v=113",
-  "posters.js?v=91", "premove.js?v=139", "practice-bot139.js", "previous97.js?v=125",
+  "posters.js?v=91", "premove.js?v=139", "practice-bot139.js?v=166", "previous97.js?v=125",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=125",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
   "puzzle-coordinates121.css?v=121", "puzzle-flow97.js?v=156", "puzzle-log99.js?v=125",
