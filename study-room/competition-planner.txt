@@ -1,0 +1,83 @@
+GRANDMASTER ACADEMY     /     FREE STUDY GUIDE
+
+COMPETITION PLANNER
+
+Prepare a position for each color and note the first unfamiliar move after
+your practice game.
+
+1. Prepare for a tournament opponent
+
+Opening preparation is most useful when it leaves you with a position you
+understand even after a surprise.
+
+Choose one likely opening as each color. For each, record the pawn break
+you want, the opponent’s most active piece and one ending you would
+accept. Play a training game from the first position where you usually
+stop remembering moves.
+
+Use the event time control. After the game, reconstruct the first
+unfamiliar position and write down what you knew from the structure alone.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/deflection/
+
+2. Time a pawn break in the Carlsbad structure
+
+A pawn break changes which pieces are good. Decide who benefits from the
+newly opened line before pushing.
+
+When White prepares b4–b5 against a pawn on c6, the target may disappear
+if Black can play ...c5 safely. Calculate what follows ...c5, including an
+exchange on d4. Compare the activity of both rooks and whether a central
+pawn needs permanent protection.
+
+In a game with a fixed pawn chain, name the pawn at the base. Find one
+break for each side and compare which player can prepare theirs first.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/deflection/
+
+3. Give your worst piece a job
+
+The piece with the fewest moves may already be doing important work.
+Identify its current duty before improving it.
+
+A knight on f3 might defend h2 and d4 while blocking an f-pawn advance. A
+route to e5 may create pressure, but leaves h2 behind. Check whether the
+opponent’s queen and bishop can exploit the change. If needed, arrange a
+replacement defender first.
+
+Write a current job and a new job for each minor piece. Improve the piece
+whose move creates the largest gain without leaving a tactical hole.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/black-counter/
+
+4. Find an entry square for a rook
+
+An open file is useful when it leads somewhere. Check the destination
+before doubling rooks.
+
+Imagine a white rook on e1 and an empty e-file. On e7 it might attack
+pawns on both wings. On e8 it might check the king. If a black knight
+guards e7, decide whether chasing the knight creates a bigger weakness
+elsewhere.
+
+Choose a position with a rook behind a pawn. Trace a route up a file, then
+a route across the third rank. Count the moves until the rook creates a
+concrete threat.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/back-rank/
+
+DELAYED REVIEW
+
+Tomorrow, then after 3 and 7 days, cover your answers and try again.
+
+Date __________   Solved unaided ______   Revisit ______________
+
+https://gmacademy.app/study-room/

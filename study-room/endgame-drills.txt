@@ -1,0 +1,83 @@
+GRANDMASTER ACADEMY     /     FREE STUDY GUIDE
+
+ENDGAME DRILLS
+
+Set every position up from both sides. Mark each legal king square before
+you move.
+
+1. Use opposition to win a square
+
+Two kings facing each other with one empty square between them cannot move
+directly toward each other. The player who moves may have to yield ground.
+
+Place the white king on e4 and the black king on e6. If Black plays
+...Kd6, White can step to f5. If Black plays ...Kf6, White can enter d5.
+Those diagonals explain why the move order matters. A spare pawn move can
+transfer the obligation to move.
+
+Add a white pawn on e3. Identify when advancing it would take away a
+useful square or spend a waiting move too soon.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/promotion/
+
+2. Check for stalemate before promotion
+
+A player who has no legal move and is not in check draws immediately. The
+stronger your new piece, the more escape squares it may accidentally
+remove.
+
+White has Kc6 and a pawn on c7 against Ka7. After c8=Q, the queen covers
+a8, b8, b7 and a6. The white king covers b6. Black is not in check. A rook
+on c8 leaves a6 free while preserving enough material to mate.
+
+Draw the five squares around a7. Cross out each square once for the queen
+and once for the rook. Compare the two diagrams.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/promotion/
+
+3. When a knight is the right promotion
+
+Before promoting, ask which square needs to be attacked immediately. A
+queen controls more squares but cannot imitate a knight.
+
+On b8 a knight attacks a6, c6 and d7. With a black king on d7 and rook on
+a6, b8=N is a checking fork. A queen on b8 attacks neither target. That
+observation proves the fork exists. Deciding the best game result requires
+checking all promotions.
+
+Compare queen and knight promotions in the exercise. Write Black’s first
+legal reply to each and count the material two moves later.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/underpromotion/
+
+4. Count exchanges without losing the position
+
+Counting attackers and defenders is a starting estimate. A pinned
+defender, a checking capture or an apparently hidden rook can reverse it.
+
+Write down pieces removed in order. If your bishop takes a knight, a pawn
+takes your bishop and your queen takes that pawn, you have won a pawn in
+material terms. Before accepting that result, check whether the queen can
+be trapped or the opponent has a forcing reply.
+
+Pick one crowded square. Calculate the exchange twice, first with the
+cheapest attacker and then with a checking capture. Stop only when neither
+side has a useful continuation.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/remove-guard/
+
+DELAYED REVIEW
+
+Tomorrow, then after 3 and 7 days, cover your answers and try again.
+
+Date __________   Solved unaided ______   Revisit ______________
+
+https://gmacademy.app/study-room/

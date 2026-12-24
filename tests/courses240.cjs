@@ -7,7 +7,7 @@ module.exports=async function courses(browser,width){
     await page.route('**/*',route=>{
       const u=new URL(route.request().url());
       const path=u.pathname.slice(1)+(u.pathname.endsWith('/')?'index.html':'');
-      if(u.origin!==origin||!/^(?:[\w-]+\/)?[\w.-]+$/.test(path)||!fs.existsSync(path))return route.abort();
+      if(u.origin!==origin||!/^(?:[\w-]+\/){0,2}[\w.-]+$/.test(path)||!fs.existsSync(path))return route.abort();
       return route.fulfill({path});
     });
     await page.goto(origin+'/');
@@ -15,7 +15,7 @@ module.exports=async function courses(browser,width){
     assert.equal(await join.locator('[data-t="join"]').textContent(),'Start Learning Free');
     assert.ok(await join.isVisible());
     const links=await page.locator('#bar90 .links86 a,.pathStrip a').evaluateAll(nodes=>nodes.map(n=>n.pathname).filter(p=>!['/about/','/demo/'].includes(p)));
-    assert.equal(new Set(links).size,6);
+    assert.deepEqual([...new Set(links)].sort(),["/advanced-chess-strategy/","/beginner-chess-lessons/","/chess-tactics-course/","/curriculum/","/intermediate-chess-training/","/online-chess-academy/","/study-room/","/study-room/chess-improvement/"]);
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+page.url());
     await fits();
     if(width<800)await join.tap();else await join.click();
@@ -34,6 +34,6 @@ module.exports=async function courses(browser,width){
         assert.ok(await page.locator('details p').isVisible());
       }
     }
-    assert.equal(titles.size,6);
+    assert.equal(titles.size,8);
   }finally{await page.close()}
 };

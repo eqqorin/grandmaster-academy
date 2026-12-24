@@ -1,0 +1,85 @@
+GRANDMASTER ACADEMY     /     FREE STUDY GUIDE
+
+GAME REVIEW JOURNAL
+
+Record the time control, move number, expected reply, actual reply and
+your new practice cue.
+
+1. Review a loss without memorizing the engine
+
+The most useful line is often the first one that contradicts what you
+expected. Start from that surprise.
+
+Stop one move before a large evaluation change. Write your intended move
+and the reply you expected. Reveal Stockfish’s reply. If it is a check you
+missed, practice scanning checks. If you saw it but judged the resulting
+position incorrectly, practice comparing the endings instead.
+
+Save a position in My Coach. Return after a day and explain the key reply
+before moving. A correct move without the idea still deserves another
+look.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/knight-fork/
+
+2. Build a two-move shortlist
+
+Two candidates are enough to expose a blind spot if they solve different
+problems. Choose a forcing idea and a move that improves your worst piece.
+
+For the forcing idea, look for the reply that changes your intended move
+order. For the quiet move, imagine giving your opponent a free attack. If
+you cannot survive it, the quiet move is too slow. Compare both positions
+after the immediate danger has passed.
+
+Hide the suggested move in a finished game. Write both choices and one
+reply each. Reveal the engine line and mark the first move you did not
+consider.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/black-counter/
+
+3. Budget thinking time in rapid chess
+
+Spend extra time where the position is about to change permanently. A pawn
+break, a king move and a transition to a pawn ending deserve different
+attention from a forced recapture.
+
+In a ten-minute game, note your clock after moves 10 and 20. Afterward
+compare the longest think with the biggest evaluation change. If they
+occurred far apart, ask what made the critical decision seem routine.
+
+For the next three games, record one decision you rushed and one you
+overthought. Look for a repeated trigger before changing your pace.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/black-counter/
+
+4. Space out tactical practice
+
+Solving the same diagram five times in a row can measure recognition of
+its layout. A delayed attempt asks whether the idea survived.
+
+On the first attempt, name the threat and choose a move. If you needed a
+hint, take a short break before trying again. When you succeed unaided,
+return after a day and then after several days. Mix in a different
+position with the same theme.
+
+Use the practice plan to compare assisted and independent solves. On the
+next review, say what would change if the defender stood one square
+closer.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/smother/
+
+DELAYED REVIEW
+
+Tomorrow, then after 3 and 7 days, cover your answers and try again.
+
+Date __________   Solved unaided ______   Revisit ______________
+
+https://gmacademy.app/study-room/
