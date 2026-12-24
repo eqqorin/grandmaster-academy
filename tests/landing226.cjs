@@ -30,10 +30,12 @@ module.exports = async function landingDialogs(browser, width) {
     for (let i = 0; i < 3; i++) {
       const trigger = triggers.nth(i);
       for (const escape of [false, true]) {
+        console.log('Preview',width,i,escape?'Escape':'backdrop');
         await trigger.focus();
         if (touch) await trigger.tap();
         else await trigger.click();
         await dialogs.waitFor({state: 'visible', timeout: 5000});
+        assert.equal(await dialogs.count(),1,'One activation opens exactly one dialog');
         if (i > 0) {
           await page.locator('#pan86 img').evaluate(img=>img.decode());
           await page.locator('#zoom86').click();

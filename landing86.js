@@ -139,7 +139,7 @@
   }
   function schedule(){
     clearTimeout(timer);
-    if(!paused&&visible&&!document.hidden)timer=setTimeout(tick,step===moves90.length?2500:step===6?1350:1000);
+    if(!paused&&visible&&!document.hidden&&!document.querySelector("dialog[open]"))timer=setTimeout(tick,step===moves90.length?2500:step===6?1350:1000);
   }
   function tick(jump=false){
     if(step===moves90.length)start(0);
@@ -166,6 +166,11 @@
     if(!paused&&step===moves90.length)return start(1);
     describe();schedule();
   };
+  // Pause animation behind dialogs. Resume only when the last one closes,
+  // respecting the player's pause setting and the replay's viewport state.
+  const overlays=new MutationObserver(schedule);
+  overlays.observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
+  window.addEventListener("pagehide",()=>clearTimeout(timer));
   document.addEventListener("visibilitychange",schedule);
   if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(film);
   // Reduced motion shows successive still diagrams, with no sliding or rotation.
@@ -238,6 +243,30 @@
     "r1b1kbnr/ppppqppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
     "r1b1kbnr/ppppqppp/8/n3p2Q/2B1P3/2P5/PP1P1PPP/RNB1K1NR"
   ];
+  // On touch screens a synthesized mouse click can be delayed or lost as
+  // focus moves between the page and a dialog. Activate on a completed tap.
+  for(const trigger of root.querySelectorAll("#tryMate,[data-shot86]")){
+    let start;
+    trigger.addEventListener("touchstart",event=>{
+      start=event.touches.length===1?event.touches[0]:null;
+    },{passive:true});
+    trigger.addEventListener("touchcancel",()=>{start=null},{passive:true});
+    trigger.addEventListener("touchmove",event=>{
+      const point=event.touches[0];
+      if(start && (!point || event.touches.length!==1 ||
+        Math.hypot(point.clientX-start.clientX,point.clientY-start.clientY)>10))start=null;
+    },{passive:true});
+    trigger.addEventListener("touchend",event=>{
+      const point=event.changedTouches[0],first=start;
+      start=null;
+      if(!first||!point||first.identifier!==point.identifier||event.touches.length||
+         !event.cancelable||event.defaultPrevented||
+         Math.hypot(point.clientX-first.clientX,point.clientY-first.clientY)>10)return;
+      event.preventDefault();
+      trigger.focus({preventScroll:true});
+      trigger.click();
+    },{passive:false});
+  }
   // Native dialogs handle Escape and focus containment. Only dismiss a gesture
   // that starts and ends outside, so dragging a zoomed image never closes it.
   function openPreview(panel, trigger, cleanup){
@@ -266,6 +295,7 @@
 
   // Reuse the review positions from White's side without loading the member app.
   el("tryMate").onclick=()=>{
+    if(document.querySelector("dialog[open]"))return;
     const template=el("mateTemplate");
     const dialog=template.content.firstElementChild.cloneNode(true);
     const board=dialog.querySelector("#mateBoard");
@@ -453,6 +483,7 @@
   el("watch90").onclick=()=>mode(false);
   el("retry90").onclick=()=>mode(true);
   root.querySelectorAll("[data-shot86]").forEach(btn=>btn.onclick=()=>{
+    if(document.querySelector("dialog[open]"))return;
     const image=btn.querySelector("img");
     const dialog=document.createElement("dialog");
     dialog.id="shot86";
