@@ -47,7 +47,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   // Preloading game code during a logged-out visit would defeat the route split.
   // Verify the same assets are cached on first use and reused on second use.
   for(const path of ['sound.js?v=234','live-input.js?v=196','live-stream.js?v=196',
-      'navigation.js?v=206','online.js?v=125','speed196.js','board-access144.js?v=180',
+      'navigation.js?v=267','online.js?v=125','speed196.js','board-access144.js?v=180',
       'member220.html','setup220.html']){
     assert.ok(!installed.includes(path),path);
     assert.ok(files.includes(path),path);
@@ -59,7 +59,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('workspace140.css?v=212'));
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
-  assert.ok(files.includes('navigation.js?v=206')&&member.includes('navigation.js?v=206'));
+  assert.ok(files.includes('navigation.js?v=267')&&member.includes('navigation.js?v=267'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=195')&&files.includes('review145.js'));
@@ -73,7 +73,8 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   }
   assert.doesNotMatch(member,/id="(?:adult131|voice96|lounge96|showLobby96|chatActions112|sheet96)"/);
   assert.ok(member.includes('id="chatBox"')&&files.includes('contact.js?v=123')&&read('online.js').includes('contact.js?v=123'));
-  for(const name of ['friends266.js','friends266.css','grades266.mjs','comparison266.mjs','comparison266.css'])assert.ok(files.includes(name),name);
+  for(const name of ['friends266.js','friends266.css?v=267','grades266.mjs','comparison266.mjs','comparison266.css'])assert.ok(files.includes(name),name);
+  assert.ok(read('index.html').includes('href="/friends266.css?v=267"'));
   assert.ok(read('navigation.js').includes('friendsTab266')&&read('community.js').includes('friends266.js'));
   assert.ok(member.includes('id="weeklyShortcut265"')&&files.includes('engage265.js')&&read('dashboard.js').includes('studyLink265'));
   assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));

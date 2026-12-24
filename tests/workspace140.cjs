@@ -211,12 +211,20 @@ async function check(browser,w,homeOnly=false){
       await shortcut265.waitFor();
       for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
         await page.setViewportSize({width,height});
+        await page.locator(width<=720?'.royal-bottom':'.rail77').waitFor();
         await fit('Home '+width);
         assert.equal(await page.locator('.rail77,.royal-bottom').count(),1);
         const friendTab=page.locator('#friendsTab266');
         const friendsRect=await friendTab.boundingBox();
         assert.ok(friendsRect?.width>=44&&friendsRect.height>=44&&friendsRect.x>=0&&friendsRect.x+friendsRect.width<=width+1);
-        assert.ok(await friendTab.evaluate(el=>el.innerText.includes('Friends') || el.querySelector('svg').getBoundingClientRect().width>=16));
+        assert.equal(await page.locator('.academy-install-bar #friendsTab266 + #activityBell').count(),1);
+        assert.equal(await page.locator('.rail77 #friendsTab266,.royal-bottom #friendsTab266').count(),0);
+        assert.ok(await friendTab.evaluate(el=>{
+          const r=el.getBoundingClientRect(),bell=el.nextElementSibling.getBoundingClientRect();
+          return el.querySelector('svg').getBoundingClientRect().width>=16 && !el.textContent.trim() &&
+            bell.width>=44 && bell.height>=44 && bell.right<=innerWidth+1 &&
+            Math.abs(r.top-bell.top)<=1 && bell.left>=r.right-1 && bell.left-r.right<=10;
+        }),'Icon and bell should be visible in the same row at '+width);
         assert.equal(await page.locator('main > section').count(),1);
         assert.equal(await page.locator('h1').count(),1);
         const preview=page.locator('#homePreview184');
@@ -229,7 +237,7 @@ async function check(browser,w,homeOnly=false){
         const box=await preview.boundingBox();
         assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
         if(width<=720){
-          assert.equal(await page.locator('.royal-bottom button').count(),5);
+          assert.deepEqual(await page.locator('.royal-bottom button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);
           assert.ok(await page.locator('.royal-bottom [data-destination=study]').isVisible());
           const studyTap=await page.locator('.royal-bottom [data-destination=study]').boundingBox();
           assert.ok(studyTap.width>=44&&studyTap.height>=44);
@@ -314,7 +322,8 @@ async function check(browser,w,homeOnly=false){
       assert.equal(await masthead.evaluate(e=>getComputedStyle(e).position),'sticky');
       const bounds=await masthead.boundingBox(),stage=await page.locator('.playStage184').boundingBox();
       assert.ok(bounds.width>=1400&&bounds.height<85&&stage.y>=bounds.y+bounds.height-2,'Desktop command bar overlaps content');
-      assert.deepEqual(await page.locator('.rail77 button').allTextContents(),['Play','Learn','Train','Compete & Analyze','Friends']);
+      assert.deepEqual(await page.locator('.rail77 button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);
+      assert.ok(await page.locator('.utilities78').getByRole('button',{name:'Friends',exact:true}).isVisible());
       assert.ok(await page.locator('#myAccount78').isVisible());
       assert.equal((await page.locator('.rail77 [data-route=lab]').innerText()).trim(),'Train');
       assert.equal(await page.locator('.rail77 [data-route=lab]').getAttribute('aria-label'),'Train');

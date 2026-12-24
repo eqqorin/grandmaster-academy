@@ -433,15 +433,16 @@
     btn.prepend(iconBox);
     rail.append(btn);
   }
-  const friends=railButton("Friends","community",()=>{
-    if(!window.inMatch)openDestination97("circle");
-  });
+  const friends=document.createElement("button");
+  friends.type="button";
   friends.id="friendsTab266";
-  friends.dataset.route=friends.dataset.destination="circle";
-  const friendsIcon=element("span","royal-bottom-icon");
-  friendsIcon.append(friends.querySelector("svg"));
-  friends.prepend(friendsIcon);
-  rail.append(friends);
+  friends.title="Friends";
+  friends.setAttribute("aria-label","Friends");
+  friends.dataset.route="circle";
+  friends.append(navigationIcon("community"));
+  friends.onclick=()=>{
+    if(!window.inMatch)openDestination97("circle");
+  };
   const actions=element("div","railActions77");
   const find=popupButton(railButton("Search","search",()=>openTools("",find)));
   const progress=railButton("Progress","",()=>openDestination97("progress"));
@@ -455,17 +456,17 @@
   brandButton.after(rail,utilities,actions);
   const bell=byId("activityBell");
   const layout=matchMedia("(min-width:721px)");
-  // Move the same five controls at the breakpoint. Never build a second menu.
+  // Keep the same Friends button and unread count beside the bell at both sizes.
   const placeBell=()=>{
     rail.className=layout.matches?"rail77":"royal-bottom";
     if(layout.matches){
       brandButton.after(rail);
-      utilities.append(bell);
+      utilities.append(friends,bell);
       actions.prepend(progress);
       actions.append(account);
     }else{
       document.body.append(rail);
-      installBar.append(progress,account,bell);
+      installBar.append(progress,account,friends,bell);
     }
   };
   layout.addEventListener("change",placeBell);
@@ -474,7 +475,7 @@
     if(id==="home")brandButton.setAttribute("aria-current","page");
     else brandButton.removeAttribute("aria-current");
     const route = categoryFor(id);
-    for (const b of rail.querySelectorAll("[data-route]")) {
+    for (const b of [...rail.querySelectorAll("[data-route]"),friends]) {
       b.classList.toggle("active",b.dataset.route===route);
       if (b.dataset.route === route) b.setAttribute("aria-current","page");
       else b.removeAttribute("aria-current");

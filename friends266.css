@@ -1,6 +1,16 @@
-/* A single direct destination in the primary desktop rail and mobile bar. */
+/* Match the adjacent alerts control. Both move together at the tablet breakpoint. */
+body.member94 .academy-install-bar #friendsTab266 {
+ display:grid;place-items:center;box-sizing:border-box;flex:0 0 44px;
+ width:44px;height:44px;margin:0;padding:0;cursor:pointer;
+ border:1px solid var(--ui-line)!important;border-radius:50%;box-shadow:none!important;
+ color:var(--ui-text)!important;background:transparent!important
+}
+body.member94 .academy-install-bar #friendsTab266:has(+ #activityBell[hidden]){display:none}
+body.member94 .academy-install-bar #friendsTab266:is(:hover,[aria-current]){
+ background:var(--soft94)!important;color:var(--ui-accent)!important;border-color:currentColor!important
+}
+#friendsTab266 svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 body.member94 #friendsTab266, #circle .write266 {position:relative;isolation:isolate;overflow:visible!important}
-body.member94[data-ui] :is(.rail77,.royal-bottom) #friendsTab266{min-height:44px;min-width:44px}
 body.member94 #friendsTab266[data-unread]::after,#circle .write266[data-unread]::after{
  content:attr(data-unread);position:absolute;z-index:1;top:-4px;right:-3px;
  display:grid;place-items:center;min-width:19px;height:19px;padding-inline:4px;
@@ -8,7 +18,9 @@ body.member94 #friendsTab266[data-unread]::after,#circle .write266[data-unread]:
 }
 @media(max-width:720px){
  body.member94[data-ui] nav.royal-bottom button[data-destination]{font-size:clamp(10px,2.95vw,12px);min-width:0;padding-inline:1px!important;letter-spacing:normal;gap:2px}
- body.member94[data-ui] nav.royal-bottom #friendsTab266[data-unread]::after{top:0;right:3px}
+ body.member94 .academy-install-bar .homeLink77{min-width:36px}
+ body.member94 .academy-install-bar #progress227{flex-shrink:0}
+ body.member94 .academy-install-bar #myAccount78{min-height:44px}
 }
 @media(min-width:721px) and (max-width:1199px){
  body.member94[data-ui] .academy-install-bar .rail77 button[data-route] span.royal-bottom-icon{display:inline-flex!important}
