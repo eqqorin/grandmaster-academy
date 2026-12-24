@@ -56,7 +56,6 @@ module.exports = async function homepage(browser, width) {
       assert.match(row.title,/GM268Serif/);
       assert.ok(await page.locator(control).evaluate(b=>getComputedStyle(b).backgroundImage.includes('linear-gradient') && getComputedStyle(b).color==='rgb(33, 24, 9)'),control+' Academy action');
     };
-    await authTheme('#ageGate131 button');
     assert.equal(await paths.count(), 0);
     assert.match(await turn.innerText(), /Openings/);
     if (width <= 768) {
@@ -100,6 +99,7 @@ module.exports = async function homepage(browser, width) {
     await click(start);
     await click(paths.locator('#join240'));
     await page.locator('#access90[open] #years131').waitFor();
+    await authTheme('#ageGate131 button');
     assert.equal(await paths.count(), 0);
     await click(page.locator('#dismissAccount90'));
     await page.locator('#access90[open]').waitFor({state:'detached'});

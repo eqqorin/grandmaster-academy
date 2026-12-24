@@ -60,7 +60,7 @@ const files = [
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
   "journey123.js?v=170", "landing86.js?v=240", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
-  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=240",
+  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=271",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
   "move-coach.js?v=176", "navigation.js?v=271", "online.js?v=125", "speed196.js", "read-deadline178.js",
