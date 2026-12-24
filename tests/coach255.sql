@@ -1,0 +1,32 @@
+begin;
+do $test$
+declare c uuid:=gen_random_uuid(); s uuid:=gen_random_uuid(); u uuid:=gen_random_uuid(); sid uuid:=gen_random_uuid(); rev uuid; data jsonb;
+begin
+ insert into auth.users(id,email_confirmed_at) values(c,now()),(s,now()),(u,now());
+ insert into auth.sessions(id,user_id) values(sid,c);
+ insert into academy.players(id,handle) values('u:'||s,'DeskTest255');
+ insert into gma_access.roles values(c,'coach',true);
+ insert into gma_access.links(adult,kind,pupil,adult_ok,pupil_ok) values(c,'coach',s,true,false);
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',c,'aal','aal2','session_id',sid)::text,true);
+ set local role authenticated;
+ if public.academy_desk255('read','{}')<>'[]'::jsonb then raise exception 'pending';end if;
+ select revision into strict rev from public.coach_signal255 where coach=c;
+ reset role;
+ update gma_access.links set pupil_ok=true where adult=c;
+ if (select revision from public.coach_signal255 where coach=c)=rev then raise exception 'signal';end if;
+ select revision into rev from public.coach_signal255 where coach=c;
+ insert into gm.activity246(owner,kind,event_key,body) values(s,'review','fake','{"private":"hidden"}');
+ set local role authenticated;
+ data:=public.academy_desk255('read','{}');
+ if jsonb_array_length(data)<>1 or data->0->>'review' is null or data::text like '%hidden%' then raise exception 'invalid summary';end if;
+ if (select revision from public.coach_signal255 where coach=c)=rev then raise exception 'review signal';end if;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'aal','aal2','session_id',sid)::text,true);
+ if exists(select from public.coach_signal255 where coach=c) then raise exception 'other coach';end if;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',c,'aal','aal1','session_id',sid)::text,true);
+ begin perform public.academy_desk255('read','{}');raise exception 'aal1 accepted';exception when others then if sqlerrm<>'Verified coach required' then raise;end if;end;
+ reset role;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',c,'aal','aal2','session_id',sid)::text,true);
+ delete from gma_access.links where adult=c;
+ if public.academy_desk255('read','{}')<>'[]'::jsonb then raise exception 'revoked';end if;
+end $test$;
+rollback;

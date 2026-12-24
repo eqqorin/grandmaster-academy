@@ -9,12 +9,21 @@ module.exports=async browser=>{
    const model={strong:true,staff:false,name:'Tutor',summary,
     roles:['parent','coach'].map(kind=>({mine:true,approved:true,kind})),
     links:['parent','coach'].map(kind=>({id:kind,student:'Learner',owner:true,kind,active:true,summary,tasks:[]}))};
+   let correct255=3;
+   await page.addInitScript(()=>{
+    window.WebSocket=class{
+     constructor(){window.deskSocket=this;this.readyState=1;setTimeout(()=>this.onopen?.(),0)}
+     send(data){if(JSON.parse(data).event==='phx_join')this.onmessage({data:JSON.stringify({event:'system',payload:{extension:'postgres_changes',status:'ok'}})})}
+     close(){this.readyState=3}
+    };
+   });
    const ops=[],objects=new Map();
    await page.route('https://test.invalid/**',async route=>{
     const path=new URL(route.request().url()).pathname.slice(1);
     if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-records245>Records</button><button data-learning244>Open</button><script>window.academyLocalProfile="fixture";window.academyReview=(pgn,side)=>window.review250={pgn,side}</script><script type="module" src="/learning244.js"></script>'});
     if(path==='account.js')return route.fulfill({contentType:'text/javascript',body:'export const access=async()=>"fixture",signedIn=()=>true,beginLearningFactor=async()=>({id:"factor"}),verifyLearningFactor=async()=>{}'});
     if(path==='config.js')return route.fulfill({contentType:'text/javascript',body:'export const project="https://test.invalid",publishable="fixture"'});
+    if(path==='rest/v1/rpc/academy_desk255')return route.fulfill({json:model.links.filter(l=>l.owner&&l.active&&l.kind==='coach').map(l=>({...l,attempts:5,correct:correct255,rating:1250,topic:'pins',review:new Date().toISOString()}))});
     if(path==='rest/v1/rpc/academy_files247'){
       const {bucket}=route.request().postDataJSON();
       return route.fulfill({json:[...objects.keys()].filter(k=>k.startsWith(bucket+'/')).map(k=>({path:k.slice(bucket.length+1),mine:true,bytes:6,added:'2026-12-23'}))});
@@ -107,11 +116,17 @@ module.exports=async browser=>{
    await click('Parent');await page.getByText('Learner').waitFor();
    assert.equal(await page.locator('select').count(),0);await fit();
    await click('Coach');await page.getByText('Coach dashboard').waitFor();await fit();
+   await page.getByText('3 / 5 correct',{exact:false}).waitFor();await fit();
+   await page.getByText('Live · Connected').waitFor();
+   correct255=4;
+   await page.evaluate(()=>deskSocket.onmessage({data:JSON.stringify({event:'postgres_changes'})}));
+   await page.getByText('4 / 5 correct',{exact:false}).waitFor();
+   await click('Needs review');await fit();
    await click('Assign lesson');await page.getByText('Edit assignment').waitFor();assert(ops.includes('assign'));
    await page.getByText('Edit assignment').click();await click('Save changes');
    await page.getByText('Assignment saved.').waitFor();assert(ops.includes('edit'));
    model.links=[{...model.links[1],owner:false,mine:true,adult:'Tutor'}];
-   await click('Student');await click('Start lesson');await page.locator('[data-cell="d2"]').waitFor();await fit();
+   await click('Student');assert.equal(await page.evaluate(()=>deskSocket.readyState),3);await click('Start lesson');await page.locator('[data-cell="d2"]').waitFor();await fit();
    await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
    await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('solve'));
    await click('Back to assignments');await click('Close');
