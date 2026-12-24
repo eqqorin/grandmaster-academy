@@ -73,6 +73,8 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   }
   assert.doesNotMatch(member,/id="(?:adult131|voice96|lounge96|showLobby96|chatActions112|sheet96)"/);
   assert.ok(member.includes('id="chatBox"')&&files.includes('contact.js?v=123')&&read('online.js').includes('contact.js?v=123'));
+  for(const name of ['friends266.js','friends266.css','grades266.mjs','comparison266.mjs','comparison266.css'])assert.ok(files.includes(name),name);
+  assert.ok(read('navigation.js').includes('friendsTab266')&&read('community.js').includes('friends266.js'));
   assert.ok(member.includes('id="weeklyShortcut265"')&&files.includes('engage265.js')&&read('dashboard.js').includes('studyLink265'));
   assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));
   assert.ok(read('features123.css').includes(read('unread124.css')));

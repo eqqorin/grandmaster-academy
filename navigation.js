@@ -415,6 +415,7 @@
     ["Compete & Analyze","analysis","analysisBoard"]
   ];
   const categoryFor=id=>{
+    if(id==="circle")return "circle";
     const index=groups.findIndex(([,ids])=>ids.includes(id));
     return routes[index]?.[2];
   };
@@ -432,6 +433,15 @@
     btn.prepend(iconBox);
     rail.append(btn);
   }
+  const friends=railButton("Friends","community",()=>{
+    if(!window.inMatch)openDestination97("circle");
+  });
+  friends.id="friendsTab266";
+  friends.dataset.route=friends.dataset.destination="circle";
+  const friendsIcon=element("span","royal-bottom-icon");
+  friendsIcon.append(friends.querySelector("svg"));
+  friends.prepend(friendsIcon);
+  rail.append(friends);
   const actions=element("div","railActions77");
   const find=popupButton(railButton("Search","search",()=>openTools("",find)));
   const progress=railButton("Progress","",()=>openDestination97("progress"));
@@ -445,7 +455,7 @@
   brandButton.after(rail,utilities,actions);
   const bell=byId("activityBell");
   const layout=matchMedia("(min-width:721px)");
-  // Move the same four controls at the breakpoint. Never build a second menu.
+  // Move the same five controls at the breakpoint. Never build a second menu.
   const placeBell=()=>{
     rail.className=layout.matches?"rail77":"royal-bottom";
     if(layout.matches){

@@ -31,6 +31,11 @@ export function reviewCollector(fen,requestedDepth,requestedLines,forced=''){
     const top=group.lines[0];
     return {score:top.kind==='mate'?Math.sign(top.value)*100:top.value/100,
       mate:top.kind==='mate'?top.value:null,best:top.san[0],u:best,pv:top.pv.join(' '),
+      depth:group.depth,runner:count>1?{
+        u:group.lines[1].pv[0],depth:group.depth,
+        score:group.lines[1].kind==='mate'?Math.sign(group.lines[1].value)*100:group.lines[1].value/100,
+        mate:group.lines[1].kind==='mate'?group.lines[1].value:null
+      }:null,
       lines:count>1?group.lines.map(r=>r.san.slice(0,7).join(' ')):[]};
   }};
 }

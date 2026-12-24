@@ -121,6 +121,11 @@ export function complete(card, assisted=false) {
   return days===1 ? "Try this again tomorrow." : "Try this again in "+days+" days.";
 }
 export function accuracy(rows) {
+  const scored=rows.filter(r=>r.quality!==null);
+  if(!scored.length)return 0;
+  if(scored.every(r=>Number.isFinite(r.quality)))
+    return Math.round(scored.reduce((sum,r)=>sum+r.quality,0)/scored.length);
+  rows=scored;
   return Math.round(
     (100 *
       rows.reduce(
@@ -174,7 +179,7 @@ function update() {
   const source=reviewKey(recent);
   const mine = el("trainingSide").value;
   const rows = recent.filter((r) => r.fen.split(" ")[1] === mine);
-  const bad = rows.filter((r) => r.loss >= 0.65 && r.played !== r.bestU);
+  const bad = rows.filter((r) => (r.needsReview ?? r.loss >= 0.65) && r.played !== r.bestU);
   const cards = [];
   for (const r of bad) {
     try {

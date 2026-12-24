@@ -301,5 +301,40 @@ begin
     values(member135(10),member135(9),gen_random_uuid(),'text','One more?');
   assert (select hits=1 from academy.guest_limits where bucket='chatburst135:'||member135(10));
 end $$;
+-- Exercise the Friends RPC with the actual 112/113 constraints, moderation
+-- and shared burst counter. Only the account gate and old push sink are stubs.
+create schema gma_access;
+create function gma_access.valid_user() returns boolean language sql stable as $$
+ select exists(select from auth.users where id=auth.uid() and email_confirmed_at is not null)
+$$;
+create function academy.forbid_push266() returns trigger language plpgsql as $$
+ begin raise exception 'Unexpected message push'; end $$;
+create trigger dm118 after insert on academy.dm112 for each row execute function academy.forbid_push266();
+\ir ../database/friends266.sql
+insert into academy.connections(src,dst) values(member135(1),member135(7)),(member135(7),member135(1));
+set local role authenticated;
+do $$
+declare
+  req jsonb:=jsonb_build_object('owner',substr(member135(1),3),'handle','Rook7','topic','age13_266',
+    'nonce',gen_random_uuid(),'body','Try a knight fork');
+  outbox jsonb;
+begin
+  perform as135(1);
+  assert academy_friends266('send',req||'{"body":"name@example.net"}')->>'error'='blocked';
+  outbox:=academy_friends266('send',req);
+  assert outbox->'items'->0->>'body'='Try a knight fork',outbox;
+  assert jsonb_array_length(academy_friends266('send',req)->'items')=1;
+  perform as135(7);
+  assert academy_friends266('read',jsonb_build_object('owner',auth.uid()))->>'unread'='1';
+  assert academy_friends266('mute',jsonb_build_object('owner',auth.uid(),'handle','Rook1','muted',true))->>'muted'='true';
+  perform as135(1);
+  assert academy_friends266('send',req||jsonb_build_object('nonce',gen_random_uuid()))->>'error'='unavailable';
+end $$;
+reset role;
+do $$
+begin
+  assert (select hits=1 from academy.guest_limits where bucket='chatburst135:'||member135(1));
+  assert (select count(*)=1 from academy.dm112 where sender=member135(1));
+end $$;
 rollback;
 \echo Chat moderation checks passed

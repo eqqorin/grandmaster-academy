@@ -3,6 +3,10 @@
 // with synthetic tabs. No sign-in, real browser storage or network calls.
 import test from "node:test";
 import {execFileSync as check265} from "node:child_process";
+for(const name of ["grades266","comparison266"])test(name+" move review",()=>{
+ const env={...process.env};delete env.NODE_TEST_CONTEXT;
+ check265(process.execPath,["tests/"+name+".mjs"],{stdio:"inherit",env});
+});
 for(const name of ["campaigns","league","retention","mailer"])test(name+" v265",()=>{
  const env={...process.env};delete env.NODE_TEST_CONTEXT;
  check265(process.execPath,["tests/"+name+"265.mjs"],{stdio:"inherit",env});

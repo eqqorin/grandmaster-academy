@@ -103,7 +103,7 @@ export function analyze(rows,own,r,index,depth,engine){
   const mate=a.replies.find(s=>s.endsWith("#"));
   const book=rows.map(x=>x.note?.match(/^Opening line · (.+?)(?: The moved piece|$)/)?.[1])
     .find(s=>s&&s!=="the opening catalogue");
-  const errors=own.filter(x=>x.loss>=0.65);
+  const errors=own.filter(x=>x.needsReview ?? x.loss>=0.65);
   const matches=own.filter(x=>x.played===x.bestU);
   const focus=mate?"mate prevention":start.inCheck()?"escaping check":b.g.isCheckmate()?"finishing the attack":
     b.targets.length>1?"double attacks":a.attacks.length&&!a.guards.length?"loose pieces":
@@ -165,7 +165,7 @@ export function lesson253(rows,side,index,depth){
   const own=decisions(rows,side);
   if(!own.length)return null;
   const [range,skill,,exercise,n]=levels[index];
-  const missed=own.filter(r=>r.loss>=.65 && r.bestU!==r.played);
+  const missed=own.filter(r=>(r.needsReview ?? r.loss>=.65) && r.bestU!==r.played);
   const matches=own.filter(r=>r.bestU===r.played);
   const picks=missed.length?missed:matches.length?matches:own;
   const moments=[];

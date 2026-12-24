@@ -100,7 +100,7 @@ async function initialize() {
   // These names normally come from the signed-in opening trainer.
   window.openingPieceNames = {k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn"};
   for (let i = 1; i <= 10; i++) el("reviewLines123").add(new Option(String(i), String(i)));
-  await import("../review.js?v=145");
+  await import("../review.js?v=239");
 
   window.addEventListener("review66", () => {
     if (el("gameReview").hidden) return;
