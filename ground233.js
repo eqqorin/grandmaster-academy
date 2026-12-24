@@ -280,7 +280,7 @@ function openDrawer(){
       try{localStorage.setItem(theme.key,JSON.stringify(value))}catch{status.textContent="Storage unavailable."}
       document.body.dataset.pieceStyle=value.piece;
       theme.apply(value);
-      refresh(true);
+      window.refreshGround233();
     }
     paint();
   }
