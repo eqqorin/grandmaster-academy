@@ -98,7 +98,7 @@ body .gmFoot269,body #landing86 .gmFoot269,body.gm-public .gmFoot269,body.gm-mem
 .gmFoot269 .gmFootLinks{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:18px 36px;max-width:1220px;margin:auto}
 body .gmFoot269 .gmFootLinks>div{display:flex;flex-direction:column;min-width:0;align-items:flex-start}
 body .gmFoot269 .gmFootLinks b{font:540 21px/1.2 var(--gm-serif);color:#f2cd8d;letter-spacing:-.02em;padding-bottom:9px}
-body .gmFoot269 .gmFootLinks p{font:400 15px/1.6 var(--gm-sans);margin:10px 0;color:#d7d3ca;max-width:30ch}
+body #landing86 .gmFoot269 .gmFootLinks p,body .gmFoot269 .gmFootLinks p{font:400 15px/1.6 var(--gm-sans);margin:10px 0;color:#d7d3ca;max-width:30ch}
 body .gmFoot269 .gmFootLinks a,body #landing86 .gmFoot269 .gmFootLinks a{display:inline-flex;align-items:center;min-height:36px;max-width:100%;color:#f2efe8!important;background:none!important;font:490 15px/1.35 var(--gm-sans);text-decoration:none;text-align:left;overflow-wrap:anywhere;border:0;padding:5px 0}
 body .gmFoot269 .gmFootLinks a:hover,body #landing86 .gmFoot269 .gmFootLinks a:hover{text-decoration:underline;color:var(--gm-gold)!important}
 body .gmFoot269 .gmFootLinks .word269,body #landing86 .gmFoot269 .gmFootLinks .word269{font:590 26px/1 var(--gm-serif);letter-spacing:-.048em;gap:8px}
@@ -263,7 +263,7 @@ body #appearance233 :is(label,small){color:var(--ui-muted)!important}
 body #appearance233 :is(.studio234,[name=zoom]){font-family:var(--gm-sans);color:var(--ui-accent)!important}
 body #appearance233 .packs234{border-color:var(--ui-line)}
 body #appearance233 input{accent-color:var(--ui-accent)}
-body #appearance233[open] :is(select,.packs234 button,.header233 button){
+body #appearance233[open] :is(select,.packs234 button,.header233 button,.listen233 button[name=preview]){
  background:var(--control78)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;font-family:var(--gm-sans)!important
 }
 body #appearance233[open] :is(.done233,.packs234 button[aria-pressed=true]){

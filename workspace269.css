@@ -726,6 +726,8 @@ body.locked81.visit86[data-public-theme=light]{
  --paper:var(--gm-paper);--panel:#fffefa;--cream:var(--gm-text);--muted:#595448;--rule:#d9d3c7;
  --tint:#eee8da;--gold:#805318;--ink:#fff;color-scheme:light
 }
+body.locked81.visit86 #landing86 #practice227 #practiceTitle227,
+body.locked81.visit86 #landing86 #practice227 h2,
 body.locked81.visit86 #landing86 #study268 :is(.area90 h2,h2 span){font-family:var(--gm-serif)!important}
 body.locked81.visit86 #landing86 #study268 :is(.pitch86,button,select,a,summary),
 body.locked81.visit86 #landing86 #bar90 :is(button,input,a){font-family:var(--gm-sans)!important}
@@ -763,7 +765,9 @@ body.gm-member.member94[data-ui] main #guessElo{
 }
 body.gm-member.member94[data-ui] main #guessElo :is(.prediction89,.actual88):last-child .token89{background:#d8c7aa}
 body.gm-member.member94[data-ui] main #guessElo .guessHead88,
-body.gm-member.member94[data-ui] main #rush .rushHead88{background:#080704!important;color:#faf8f2!important;border-color:#3d3426!important}
+body.gm-member.member94[data-ui] main #rush .rushHead88{
+ --ui-panel:#080704;--ui-line:#3d3426;--ui-text:#faf8f2;--ui-muted:#ebe7df;--ui-accent:var(--gm-gold)
+}
 body.gm-member.member94[data-ui] main :is(#guessElo .guessHead88,#rush .rushHead88) :is(h2,p){color:#faf8f2!important}
 body.gm-member.member94[data-ui] main :is(#guessElo .guessHead88,#rush .rushHead88) :is(i,small){color:var(--gm-gold)!important}
 body.gm-member.member94[data-ui] main :is(#guessElo .guessHead88,#rush .rushHead88) h2 i{font-family:var(--gm-serif)!important}
