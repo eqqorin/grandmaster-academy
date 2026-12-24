@@ -57,17 +57,20 @@ module.exports=async browser=>{
    await click('Review due · Take an undefended queen');await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
    await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('attempt'));
    await click('Back to records');await click('Close');
-   await click('Open');await click('Files');
+   model.staff=true;await click('Open');await click('Files');
    for(const name of ['Lessons','Puzzles','Coach materials','Student uploads']){
      await click(name);await page.getByText('No files here yet.').waitFor();await fit();
-   }
    await page.locator('input[type=file]').setInputFiles({name:'game.pgn',mimeType:'text/plain',buffer:Buffer.from('1. e4 *')});
    await click('Upload');await page.getByText(/^Uploaded game-/).waitFor();await fit();
    assert.equal([...objects.values()][0],'1. e4 *');
    const download=page.waitForEvent('download');await click('Download');
-   assert.match((await download).suggestedFilename(),/^game-.*pgn$/);
+   const saved=await download;
+   assert.match(saved.suggestedFilename(),/^game-.*pgn$/);
+   assert.equal(fs.readFileSync(await saved.path(),'utf8'),'1. e4 *');
    page.once('dialog',d=>d.accept());await click('Delete');await page.getByText(/^Deleted game-/).waitFor();
    assert.equal(objects.size,0);
+   }
+   model.staff=false;
    await click('Parent');await page.getByText('Learner').waitFor();
    assert.equal(await page.locator('select').count(),0);await fit();
    await click('Coach');await page.getByText('Coach dashboard').waitFor();await fit();

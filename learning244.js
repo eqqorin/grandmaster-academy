@@ -232,7 +232,7 @@ function files(d){
      const token=await access();
      if(!token||!live())throw Error();
      const res=await fetch(project+path,{method,body,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(90000),
-      headers:{apikey:publishable,Authorization:'Bearer '+token,...(mime?{'Content-Type':mime}:{})}});
+      headers:{apikey:publishable,Authorization:'Bearer '+token,...(mime?{'Content-Type':mime}:{}),...(path.startsWith('/storage/')?{'Cache-Control':'no-store'}:{})}});
      if(!res.ok||!live())throw Error();
      return res;
    }
@@ -263,10 +263,10 @@ function files(d){
      const stem=f.name.replace(/\.[^.]*$/,'').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,60)||'chess';
      const name=stem+'-'+crypto.randomUUID().slice(0,12).replace('-','')+'.'+ext;
      const path=(library?'':user+'/')+target+'/'+name;
-     await send(base+'/'+path,'POST',f,types[ext]);
+     await send(base+'/'+path,'POST',f.size<=1048576?await f.arrayBuffer():f,types[ext]);
      if(live())show(bucket,[''],'Uploaded '+name);
     },'primary');
-   }else if(library&&d.staff)button(panel,'Verify to publish',verify);
+   }else if(library&&!d.strong)button(panel,'Staff · Verify to publish',verify);
    const list=add(panel,'div');
    const refresh=()=>show(bucket,cursors);
    try{
@@ -281,7 +281,7 @@ function files(d){
      add(card,'strong',name);add(card,'small',who+' · '+Math.ceil(row.bytes/1024)+' KB · '+new Date(row.added).toLocaleDateString());
      const bar=controls(card);
      action(bar,'Download',async()=>{
-      const data=await (await send(base+'/'+path,'GET')).blob();
+      const data=await (await send(base+'/'+path+'?request='+crypto.randomUUID(),'GET')).blob();
       if(!live())return;
       const a=add(card,'a');a.href=URL.createObjectURL(data);a.download=name;a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);notice.textContent='Download started.';
