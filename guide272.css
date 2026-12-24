@@ -114,7 +114,7 @@ textarea{display:block;resize:vertical;min-height:130px}
 .small,#contactStatus269{font-size:.94rem!important;line-height:1.5;margin:12px 0 20px}
 #draft{background:var(--tint);border-radius:10px;padding:24px}
 #draft h3{margin:0}#draftText{white-space:pre-wrap;overflow-wrap:anywhere}
-.ending{background:#201d18;color:var(--paper)}
+.ending{background:#201d18;color:#faf8f2}
 .ending .wrap{display:flex;align-items:center;gap:32px;padding-block:58px}
 .ending img{width:67px;flex-shrink:0}
 .ending h2{font-size:clamp(2rem,3.1vw,3rem)}
