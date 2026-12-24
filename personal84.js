@@ -1,5 +1,5 @@
 import {connectRecall} from "./recall258.js";
-import {renderWeekly,dailyGoals259,renderGoals259} from "./weekly257.mjs";
+import {renderMonthly262,renderWeekly,dailyGoals259,renderGoals259} from "./weekly257.mjs";
 import {mergeCoach254} from "./devices246.js";
 import {calendarDay,selectDaily} from "./daily254.mjs";
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
@@ -336,10 +336,14 @@ async function workout(){
     seedCoach254();
     const data=get("coach254")||{};
     const known=new Set([...(data.games||[]),...(data.weeks257||[])].map(g=>g.id));
-    const legacy=get("reviews",[]).filter(r=>!known.has(r.id)&&r.day>=today()-36)
+    const legacy=get("reviews",[]).filter(r=>!known.has(r.id)&&r.day>=today()-100)
       .map(r=>({id:r.id,at:r.day*86400000,themes:r.themes}));
     const history={...data,weeks257:[...legacy,...(data.weeks257||[])]};
     renderWeekly(el("summary257"),history);
+    renderMonthly262(el("monthly262"),history,async(name,args)=>{
+      const {rpc}=await import("./gallery.js?v=123");
+      if(current254()&&active("coach"))return rpc(name,args);
+    },()=>current254()&&active("coach"));
     goals=dailyGoals259(history);
     renderGoals259(el("goals259"),goals);
     el("goals259").hidden=false;

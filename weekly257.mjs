@@ -83,20 +83,7 @@ export function weeklyReport(history={},today=calendarDay(),offset=0){
 }
 function compute(history,today,offset){
  const start=monday(today)-7*offset,end=Math.min(today,start+6);
- const distinct=new Map();
- for(const g of [...(history.weeks257||[]),...(history.games||[])]){
-  const at=g.first??g.at;
-  // Older history seeds stored a UTC day with a small ordering suffix.
-  const day=at%dayMs<150?Math.floor(at/dayMs):calendarDay(new Date(at));
-  if(Number.isInteger(day)&&Array.isArray(g.themes))distinct.set(g.id,{day,themes:g.themes});
- }
- const games=[...distinct.values()];
- const byPuzzle=new Map();
- for(const t of history.trials||[]){
-  const key=t.day+"-"+t.id;
-  if(!byPuzzle.has(key)||byPuzzle.get(key).at>t.at)byPuzzle.set(key,t);
- }
- const trials=[...byPuzzle.values()];
+ const {games,trials}=events262(history);
  const current=period(games,trials,start,end),prior=period(games,trials,start-7,start-1);
  const improvements=[],weaknesses=[];
  const enough=current.n>=3&&prior.n>=3;
@@ -247,4 +234,151 @@ export function renderGoals259(root,plan){
   if(r.note)put(item,"small",r.note,"reason261");
   put(item,"span",r.action);
  }
+}
+
+function events262(history){
+ const distinct=new Map();
+ for(const g of [...(history.weeks257||[]),...(history.games||[])]){
+  const at=g.first??g.at;
+  // Older history seeds stored a UTC day with a small ordering suffix.
+  const day=at%dayMs<150?Math.floor(at/dayMs):calendarDay(new Date(at));
+  if(Number.isInteger(day)&&Array.isArray(g.themes))distinct.set(g.id,{day,themes:g.themes});
+ }
+ const games=[...distinct.values()];
+ const byPuzzle=new Map();
+ for(const t of history.trials||[]){
+  const key=t.day+"-"+t.id;
+  if(!byPuzzle.has(key)||byPuzzle.get(key).at>t.at)byPuzzle.set(key,t);
+ }
+ const trials=[...byPuzzle.values()];
+ return {games,trials};
+}
+
+// Assign each weekly result to its closing Sunday. Use calendar-day numbers
+// throughout so a daylight-saving change cannot shift the month boundary.
+const monthFormat=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"});
+export function monthlyReport(history={},today=calendarDay(),offset=0){
+ const date=new Date(today*dayMs);
+ const first=i=>Date.UTC(date.getUTCFullYear(),date.getUTCMonth()-offset+i,1)/dayMs;
+ const start=first(0),end=Math.min(today,first(1)-1);
+ const {games,trials}=events262(history);
+ const w=period(games,trials,start,end);
+ const recurring=w.topics.filter(t=>w.counts.get(t)>=2);
+ const mistakes=recurring.map(t=>labels[t][0]+" · "+ratio(w.counts.get(t),w.n)+" reviewed games. "+labels[t][1]);
+ const weeks=[];
+ let met=0,total=0;
+ for(let sun=monday(start)+6;sun<=end;sun+=7){
+  const stats=period(games,trials,sun-6,sun);
+  const goals=targets(games,trials,sun-6,sun);
+  if(!stats.n&&!stats.tries&&!goals[0].note)continue;
+  const completed=goals.filter(g=>g.met(stats)).map(g=>g.text);
+  met+=completed.length;total+=goals.length;
+  weeks.push({dates:range(sun-6,sun),completed,total:goals.length});
+ }
+ const live=offset===0&&monday(end)+6>end?dailyGoals259(history,today).rows.filter(r=>r.met).map(r=>r.goal):[];
+ const focus=recurring[0],other=recurring[1];
+ const [reviews,practice,skill]=targets(games,trials,monday(end)+7,end);
+ const theme=focus||skill.topic;
+ const cue=theme?labels[theme][1]:"Before moving, check what your opponent threatens.";
+ const drill=theme?labels[theme][0].toLowerCase():"checks and captures";
+ const plan=[
+  "Week 1 · Review "+count(reviews.target,"different game")+" and mark one critical position per game. "+cue,
+  "Week 2 · Train "+drill+" on "+practice.target+" days in My Coach. "+
+   (w.tries&&w.clean/w.tries<.5?"Pause and explain the reply before each move.":"Calculate the strongest reply before moving."),
+  "Week 3 · Play slower games and apply "+(other?labels[other][0].toLowerCase():drill)+". "+(other?labels[other][1]:"Replay each missed position the next day without hints."),
+  "Week 4 · "+(focus?"Check at least "+reviews.target+" fresh reviews. Aim for "+labels[focus][0].toLowerCase()+" flags below "+(100*w.counts.get(focus)/w.n).toFixed(1)+"%"+" of games.":skill.text)+" Compare your first tries with this month’s results."
+ ];
+ return {start,end,month:monthFormat.format(start*dayMs),next:monthFormat.format(first(1)*dayMs),
+  n:w.n,days:w.days,clean:w.clean,tries:w.tries,met,total,weeks,mistakes,plan,live};
+}
+const pools262=["Bullet","Blitz","Rapid","Classical","Daily"];
+export async function ratingGrowth262(report,request,valid){
+ const {start,end}=report,seen=new Set(),changes=new Map();
+ let cursor,trends;
+ // Read rated games only on demand. The journal chart alone stops at 40
+ // results per clock. Sum the signed changes across cursor pages instead.
+ const since_day=new Date(start*dayMs-86400000).toISOString().slice(0,10);
+ for(let page=0;page<10;page++){
+  if(!valid())return [];
+  const data=await request("academy_game_log",{mode:"rated",since_day,before_time:cursor?.stamp||null,before_id:cursor?.id||null});
+  if(!valid())return [];
+  if(!Array.isArray(data?.games))throw Error("History unavailable");
+  if(!page)trends=data.trends;
+  for(const g of data.games){
+   if(!g.rated||seen.has(g.id))continue;
+   if(!pools262.includes(g.pool))throw Error("Unknown clock");
+   const day=calendarDay(new Date(g.stamp));
+   if(!Number.isFinite(day)||!Number.isFinite(g.change)||!g.id)throw Error("Incomplete result");
+   if(day<start)continue;
+   seen.add(g.id);
+   const row=changes.get(g.pool)||{delta:0,later:0,n:0};
+   if(day>end)row.later+=g.change;
+   else{row.delta+=g.change;row.n++}
+   changes.set(g.pool,row);
+  }
+  if(!data.more)break;
+  cursor=data.games.at(-1);
+  if(!cursor||page===9)throw Error("Partial history");
+ }
+ const lines=[];
+ for(const pool of pools262){
+  const row=changes.get(pool);
+  if(!row?.n)continue;
+  const last=trends?.[pool]?.rating;
+  const closing=last-row.later;
+  const span=Number.isFinite(last)?(closing-row.delta)+" → "+closing+" · ":"";
+  lines.push(pool+" · "+span+(row.delta>0?"+":"")+row.delta+" Elo · "+count(row.n,"rated game"));
+ }
+ return lines;
+}
+export function renderMonthly262(root,history,request,valid){
+ const picker=root.querySelector("select"),body=root.querySelector(".month262");
+ const today=calendarDay();
+ let version=0;
+ function show(){
+  const month=monthlyReport(history,today,Number(picker.value));
+  const ticket=++version;
+  const current=()=>root.ontoggle===toggle&&root.open&&ticket===version&&valid();
+  root.querySelector("small").textContent=month.month+" · "+count(month.n,"review")+" · "+count(month.days,"practice day");
+  body.replaceChildren();
+  if(!root.open||!valid())return;
+  const heading=text=>put(body,"h4",text);
+  function list(items){
+   const ul=put(body,"ul","");
+   for(const item of items)put(ul,"li",item);
+  }
+  put(body,"small",range(month.start,month.end)+" · "+month.clean+" of "+month.tries+" puzzles solved on the first try");
+  heading("Rating growth");
+  const rating=put(body,"div","Loading rated results…");
+  heading("Recurring mistakes");
+  if(month.mistakes.length)list(month.mistakes);
+  else put(body,"p",month.n?"No theme appeared in two different reviews.":"Review finished games to find repeated mistakes.");
+  heading("Goals completed"+(month.total?" · "+month.met+" of "+month.total:""));
+  put(body,"small",month.total?"Weeks ending this month, counted on Sunday.":"No finished training weeks recorded for this month.");
+  for(const week of month.weeks){
+   const block=put(body,"details","");
+   put(block,"summary",week.dates+" · "+week.completed.length+" of "+week.total+" met");
+   for(const goal of week.completed)put(block,"p",goal);
+   if(!week.completed.length)put(block,"p","No goals met this week.");
+  }
+  if(month.live.length){
+   put(body,"strong","Met so far this week · Counted on Sunday");
+   list(month.live);
+  }
+  heading("Training plan · "+month.next);
+  list(month.plan);
+  put(body,"small","Based on available synced activity. Older months may be incomplete. Up to 500 reviews and 540 puzzle attempts are retained for coaching.");
+  ratingGrowth262(month,request,current).then(lines=>{
+   if(!current())return;
+   rating.replaceChildren();
+   for(const line of lines)put(rating,"p",line);
+   if(!lines.length)rating.textContent="No rated games recorded this month.";
+  }).catch(e=>{
+   if(current())rating.textContent=e.message==="Partial history"?"Too many rated games for a complete comparison.":"Ratings unavailable. Reopen this report when connected.";
+  });
+ }
+ function toggle(){show()}
+ picker.onchange=show;
+ root.ontoggle=toggle;
+ show();
 }
