@@ -29,6 +29,11 @@ module.exports=async browser=>{
       }
       return route.fulfill({body:objects.get(key)});
     }
+    if(path==='functions/v1/pgn-feedback'){
+     const args=route.request().postDataJSON();
+     ops.push(args.data.feedback);
+     return route.fulfill({json:{ack:args.key}});
+    }
     if(path.startsWith('rest/')){
      const {op,args}=route.request().postDataJSON();ops.push(op);
      if(path.endsWith('sync246'))return route.fulfill({json:{ack:args.key,rows:[]}});
@@ -37,7 +42,7 @@ module.exports=async browser=>{
      if(op==='assign')model.links[1].tasks=[{...args,id:'task'}];
      return route.fulfill({json:model});
     }
-    if(!['devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
+    if(!['report239.js','devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
     return route.fulfill({contentType:path.endsWith('css')?'text/css':'text/javascript',body:fs.readFileSync(path)});
    });
    page.setDefaultTimeout(6000);
@@ -53,6 +58,28 @@ module.exports=async browser=>{
    await page.waitForFunction(()=>!Object.keys(localStorage).some(k=>k.includes(':out:')));
    assert(ops.includes('review'));
    await click('Save review to my records');await page.getByText('Review saved').waitFor();assert(ops.includes('review'));
+   await page.evaluate(async()=>{
+    const {mount}=await import('/report239.js');
+    const {Chess}=await import('/assets/chess.mjs');
+    const g=new Chess(),rows=['f3','e5','g4','Qh4#'].map((san,i)=>{
+     const m=g.move(san);
+     return {fen:m.before,side:m.color,played:m.lan,san,number:['1.','1…','2.','2…'][i],label:'Test',
+      turn:String(1+Math.floor(i/2)),loss:i===2?20:0,bestU:i===2?'e2e4':m.lan,best:i===2?'e4':san,line:i===2?['e4','Nc6']:[san]};
+    });
+    const root=document.createElement('article');root.id='report239';document.body.append(root);
+    mount(root,{rows,side:'w',academy:700,depth:12,engine:'Lite',jump:i=>window.jump253=i});
+    window.dispatchEvent(new CustomEvent('completed246',{detail:{rows,side:'w',elo:'700',result:'0-1',engine:'Lite',depth:12}}));
+   });
+   await click('Review 2.g4');
+   assert.equal(await page.evaluate(()=>window.jump253),2);
+   await page.locator('.brief253 summary').click();
+   assert.match(await page.locator('.brief253').innerText(),/Qh4#/);
+   await page.getByLabel('Coaching level').selectOption('4');
+   assert.match(await page.locator('.brief253').innerText(),/Critical evaluation/);
+   assert(await page.locator('#report239').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+   await page.waitForFunction(()=>!Object.keys(localStorage).some(k=>k.includes(':out:')));
+   assert(ops.some(o=>o?.range==='Under 800'&&o.moments[0].ply===3));
+   await page.locator('#report239').evaluate(el=>el.remove());
    await click('Records');await click('Show moves');await page.getByText('1. e4 e5').waitFor();await fit();
    await click('Review game');
    const replay=await page.evaluate(()=>window.review250);

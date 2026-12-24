@@ -1042,7 +1042,7 @@
     if(temporary||!rows.length||!rows.every(r=>r.label))return;
     const side=E("trainingSide").value;
     if(side!=="w"&&side!=="b")return;
-    window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,depth:analyzedDepth}}));
+    window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,depth:analyzedDepth,elo:headers[side==="w"?"WhiteElo":"BlackElo"],result:headers.Result,engine:analyzedEngine}}));
   }
   function finish(cached,onlineId) {
     report204(onlineId);
