@@ -368,8 +368,8 @@ test('two devices merge independent lessons, masks, and verified counter deltas'
 });
 
 test('outbox survives restart, offline writes, lost replies, duplicate delivery and account switches',async()=>{
- const code=source('devices246.js').replace('export function linkDevices','function linkDevices');
- const env={crypto:globalThis.crypto,window:{},document:{},navigator:{onLine:false}};
+ const code=source('devices246.js').replaceAll('export function ','function ');
+ const env={crypto:globalThis.crypto,window:new EventTarget(),CustomEvent,document:{},navigator:{onLine:false}};
  const link=runInNewContext(code+';linkDevices',env);
  class Store extends Map{
   get length(){return this.size} key(i){return [...this.keys()][i]}
@@ -399,6 +399,13 @@ test('outbox survives restart, offline writes, lost replies, duplicate delivery 
  assert.equal(JSON.parse(pc.get('gm-lessons243:'+alpha)).progress.castle.due,55);
  assert.equal(events.size,3);
  await device(beta,pc).sync();assert.equal(pc.get('gm-practice78:'+beta),undefined);
+ const gameFocus={id:'x.1',at:Date.now(),themes:['Knight fork','Knight fork']};
+ await two.submit('plan',{coach254:{games:[gameFocus]}});
+ await three.pull();await three.pull();
+ const memory=JSON.parse(pc.get('gm84:'+alpha+':coach254'));
+ assert.deepEqual(memory.games,[{...gameFocus,themes:['Knight fork']}]);
+ await device(beta,pc).sync();
+ assert.equal(pc.get('gm84:'+beta+':coach254'),undefined);
 });
 
 test('daily practice and personal rush records survive a signed-in device change',async()=>{
