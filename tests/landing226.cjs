@@ -100,11 +100,11 @@ module.exports = async function landingDialogs(browser, width) {
     await dialogs.waitFor({state:'detached'});
     await page.locator('#casual227').click();
     const board=page.locator('#practice227');
-    await board.locator('select').selectOption('local');
+    await board.locator('select[aria-label=Opponent]').selectOption('local');
     for(const square of ['e2','e4','e7','e5'])await board.locator('[data-at="'+square+'"] button').click();
-    assert.equal(await board.locator('[role=status]').innerText(),'White to move');
+    assert.equal(await board.locator('.guestRow [role=status]').innerText(),'White to move');
     await board.locator('[data-undo]').click();
-    assert.equal(await board.locator('[role=status]').innerText(),'Black to move');
+    assert.equal(await board.locator('.guestRow [role=status]').innerText(),'Black to move');
     await page.keyboard.press('Escape');
     await board.waitFor({state:'detached'});
     await page.locator('#choices90 button').first().click();

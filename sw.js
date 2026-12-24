@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "236";
+const cacheName = prefix + "237";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,7 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "assets/ground233.js?v=234","assets/ground233.css?v=234","launch230.js","launch230.css","move-guides225.js","move-guides225.css",
+  "assets/ground233.js?v=237","assets/ground233.css?v=234","launch230.js","launch230.css","move-guides225.js","move-guides225.css",
   "auth220.html", "member220.html", "setup220.html",
   "home208.js?v=210","layout206.css?v=236","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css?v=219",

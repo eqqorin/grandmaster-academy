@@ -58,7 +58,7 @@ function render(root,force=false){
   const state=boards.get(root);
   if(!state || !root.isConnected || !root.clientWidth || document.hidden ||
     !Object.hasOwn(sets,current()) || state.passthrough ||
-    root.matches('#aboard:is(.blind84 *),[data-drawing],[data-sketch],:has(.coachSquare,.preSquare,.mateCrown)'))
+    root.matches('#aboard:is(.blind84 *),:has(.coachSquare,.preSquare,.mateCrown)'))
     return release(root);
   const {game,flip,last,locked,fen}=state;
   let live=active.get(root);
@@ -68,6 +68,9 @@ function render(root,force=false){
   const turnColor=colors(game.turn());
   const dests=locked?new Map():targets(game);
   const config={
+    // A reply can arrive between the two taps of a premove. Restore only
+    // a playable source, never a destination or an unconfirmed move.
+    selected:dests.has(state.selected)?state.selected:undefined,
     highlight: {lastMove:true,check:true,custom:new Map((state.hint||[]).map(s=>[s,"hint233"]))},
     fen,turnColor,orientation:flip?'black':'white',check:game.isCheck(),
     lastMove:last?.from && last?.to?[last.from,last.to]:undefined,
@@ -121,6 +124,9 @@ function render(root,force=false){
   function begin(e){
     if(!e.isTrusted)return;
     const s=api.state;
+    // A dialog can shift without resizing its board. Re-read its origin
+    // once for the gesture rather than using bounds from the previous turn.
+    if(!window.PointerEvent)s.dom.bounds.clear();
     if(s.draggable.current)drag.cancel(s);
     if(s.drawable.current)draw.cancel(s);
     if(e.button===2 || e.shiftKey)draw.start(s,e);
@@ -162,6 +168,7 @@ function render(root,force=false){
   let source;
   root.addEventListener('pointerdown',e=>{
     e.stopImmediatePropagation();
+    api.state.dom.bounds.clear();
     if(e.button!==0)return;
     const key=api.getKeyAtDomPos([e.clientX,e.clientY]);
     source=api.state.movable.dests?.has(key)?key:api.state.selected;
@@ -199,7 +206,7 @@ window.ground233=(root,game,flip,last,options={})=>{
     return;
   }
   const fen=game.fen();
-  const key=[fen,flip,options.locked,options.passthrough,options.hint,last?.from,last?.to].join('|');
+  const key=[fen,flip,options.locked,options.passthrough,options.hint,options.selected,last?.from,last?.to].join('|');
   boards.set(root,{game,fen,flip,last,key,...options});
   root.dataset.ground233='';
   render(root);
@@ -217,7 +224,7 @@ new MutationObserver(records=>{
       if(n.nodeType===1 && (n.hasAttribute('data-ground233')||n.querySelector('[data-ground233]')))return schedule();
   }
 }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeOldValue:true,
-  attributeFilter:['class','hidden','open','data-drawing','data-sketch']});
+  attributeFilter:['class','hidden','open']});
 for(const name of ['visit','resize','pageshow'])window.addEventListener(name,schedule);
 window.addEventListener('pagehide',()=>active.forEach((_,root)=>release(root)));
 document.addEventListener('visibilitychange',()=>refresh());

@@ -19,6 +19,7 @@ async function check(browser,w,homeOnly=false){
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
   let offline=homeOnly, dailyTurns=0, queuedClock=null;
   const dailyIds=[1,2,3].map(n=>'00000000-0000-4000-8000-00000000023'+n);
+  const moves237=[],writes237=[];
   if(homeOnly)await page.addInitScript(({id,audio})=>{
     localStorage.setItem('gm-profile-v81:'+id+':gm-appearance',JSON.stringify({theme:'green',piece:'wood',audio}));
   },{id:user.id,audio:oldAudio});
@@ -56,10 +57,12 @@ async function check(browser,w,homeOnly=false){
           {id:dailyIds[0],opponent:'First',mine:true,seconds:86400,due:Date.now()+3600000},
           {id:dailyIds[1],opponent:'Second',mine:dailyTurns===2,seconds:259200,due:Date.now()+86400000}
         ]:[]};
-      if(body.op==='read' && dailyIds.includes(body.id)){
+      if(['read','move'].includes(body.op) && dailyIds.includes(body.id)){
+        const moves=body.id===dailyIds[0]?moves237:[];
+        if(body.op==='move'){writes237.push(body.move);moves.push(body.move);}
         json={id:body.id,kind:'queue',side:'w',seconds:body.id===dailyIds[0]?86400:259200,inc:0,
           white_ms:3600000,black_ms:3600000,white:'Tester',black:body.id===dailyIds[0]?'First':'Second',
-          pool:'Daily',version:1,moves:[],waiting:false,result:null};
+          pool:'Daily',version:moves.length+1,moves,waiting:false,result:null};
       }
       if(body.op==='queue'){
         queuedClock=body;
@@ -318,6 +321,24 @@ async function check(browser,w,homeOnly=false){
       };
       await onBoard('First');
       assert.ok(await dot.isVisible());
+      const live237=page.locator('#liveBoard');
+      const sq237=s=>live237.locator('[data-square='+s+']');
+      const mark237=()=>live237.getAttribute('data-sketch');
+      const rightDrag=async(from,to)=>{
+        const a=await sq237(from).boundingBox(),b=await sq237(to).boundingBox();
+        await page.mouse.move(a.x+a.width/2,a.y+a.height/2);
+        await page.mouse.down({button:'right'});
+        await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
+        await page.mouse.up({button:'right'});
+      };
+      await rightDrag('e2','e4');
+      await rightDrag('g1','f3');
+      assert.equal(await mark237(),'52-36 62-45');
+      await rightDrag('e2','e4');
+      assert.equal(await mark237(),'62-45');
+      await page.keyboard.press('Escape');
+      assert.equal(await mark237(),null);
+      assert.deepEqual(writes237,[]);
       dailyTurns=2;
       await page.evaluate(id=>{
         academyViews.getElementById('roomCode').value=crypto.randomUUID();
@@ -332,6 +353,27 @@ async function check(browser,w,homeOnly=false){
       await onBoard('First');
       await page.setViewportSize({width:844,height:390});
       await onBoard('First');
+      await page.locator('[data-draw-for=liveBoard]').tap();
+      await sq237('e2').tap();
+      await sq237('e4').tap();
+      assert.equal(await mark237(),'52-36');
+      assert.deepEqual(writes237,[]);
+      await sq237('e2').tap();
+      await sq237('e4').tap();
+      await sq237('e4').and(page.locator('[data-piece-signature=wp]')).waitFor();
+      assert.equal(await mark237(),null);
+      // A confirmed reply between taps must transfer the selected source
+      // into Chessground without sending anything for the unfinished gesture.
+      await sq237('g1').tap();
+      await live237.locator('.preSquare[data-square=g1]').waitFor();
+      assert.deepEqual(writes237,['e2e4']);
+      moves237.push('e7e5');
+      await page.evaluate(id=>lobby85.read(id),dailyIds[0]);
+      await sq237('e5').and(page.locator('[data-piece-signature=bp]')).waitFor();
+      await sq237('f3').tap();
+      await sq237('f3').and(page.locator('[data-piece-signature=wn]')).waitFor();
+      assert.deepEqual(writes237,['e2e4','g1f3']);
+      console.log('PASS desktop annotations, mobile two-tap arrows and premove across a reply');
       await page.getByRole('button',{name:'Back to Daily games'}).click();
       await page.setViewportSize({width:1366,height:768});
       await page.locator('#dailyCards button').filter({hasText:'Your turn'}).first().waitFor();

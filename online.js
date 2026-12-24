@@ -1162,7 +1162,10 @@ function paint() {
     const squareClass = "sq " + (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") + (p?.color === "w" ? " white" : " black") + ((s === from || s === to) ? " last" : "") + (selected === s ? " selected" : "") + (targets.some(m => m.to === s) ? " legal" : "");
     if (b.className !== squareClass) b.className = squareClass;
   }
-  window.ground233?.(root,position,flipped,{from,to},{locked:!live(),passthrough:live() && position.turn()!==game.side});
+  window.ground233?.(root,position,flipped,{from,to},{
+    locked:!live(),passthrough:live() && position.turn()!==game.side,
+    selected:position.turn()===game.side ? pre.source() || selected : ""
+  });
   window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
   // Results come from the server. Avoid generating all legal moves on each repaint.
   if(!live() || (preview&&matingPreview))pre.waiting(false);
