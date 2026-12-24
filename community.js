@@ -351,8 +351,9 @@ window.addEventListener(
     }
   },
 );
+let hasDailyTurn = false;
 const alertButton = button(el("dashboard62") || el("home"), "", () =>
-  page("online"),
+  hasDailyTurn ? window.lobby85.openNotification() : page("online"),
 );
 alertButton.id = "turnAlert66";
 el("times232").before(alertButton);
@@ -360,6 +361,7 @@ alertButton.hidden = true;
 alertButton.setAttribute("aria-live", "polite");
 const playNav = document.querySelector('[data-destination="online"]');
 function alerts(turns, invites) {
+  hasDailyTurn = turns > 0;
   alertButton.hidden = !turns && !invites;
   alertButton.textContent =
     [

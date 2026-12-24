@@ -74,7 +74,7 @@ let scrollMovesFrame, runningOp,
   online = false;
 const chat=setupContact(request);
 const clocks=setupClocks(id=>run("read",{id}),()=>run("lobby"));
-window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("read",{id})};
+window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("read",{id}),openNotification};
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
@@ -511,10 +511,30 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
       page("online");
     }
     if (["profile", "leaders", "lobby"].includes(op)) {
-      if (data.active && op !== "leaders") {
-        const current = await request("read", { id: data.active });
-        if (seq === epoch && ticket===flight && visible) { showGame(current, 0); if(!current.waiting)loadMatchFlags(current); }
-      } else showLobby({ ...data, period: args.period });
+      const alert = op === "lobby" ? gameAlert : null;
+      const target = data.active || (alert && dailyTarget(data.daily, alert));
+      if (target && op !== "leaders") {
+        const current = await request("read", { id: target });
+        if (seq !== epoch || ticket !== flight || !visible) return;
+        if (alert && !data.active && alert !== gameAlert) {
+          if (gameAlert) queued = {op:"lobby", args:{}, epoch};
+          return;
+        }
+        if (alert && (current.id !== target || alert.owner !== window.academyLocalProfile || !signedIn())) {
+          clearGameAlert();
+          return;
+        }
+        clearGameAlert();
+        showGame(current, 0);
+        if (!current.waiting) loadMatchFlags(current);
+      } else {
+        if (alert) clearGameAlert();
+        showLobby({ ...data, period: args.period });
+        if (alert) {
+          status(alert.ref ? "This game is no longer active." : "No Daily games are waiting for your move.");
+          window.dispatchEvent(new Event("dailyPosition235"));
+        }
+      }
     } else {
       const first = data.id !== game?.id;
       const joined = game?.waiting && !data.waiting;
@@ -544,6 +564,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     }
     disposePractice99();
     searchPreset = null;
+    if (op === "lobby") clearGameAlert();
     const lostSearch = op==="queue" && (err.unconfirmed || err.name==="AbortError" ||
       err.name==="TypeError" || err.name==="SyntaxError" || err.message==="Failed to fetch" ||
       /resume your existing game|already in this queue/i.test(err.message));
@@ -651,6 +672,32 @@ window.addEventListener("home84",({detail})=>{
   queueMicrotask(()=>{resumeId=null});
 });
 let searchPreset = null;
+// A notification only requests a read. Resolve it from the authenticated
+// lobby so a current live match always takes priority over correspondence.
+let gameAlert = null;
+function clearGameAlert() {
+  if (!gameAlert) return;
+  gameAlert = null;
+  if (el("match").hidden) el("lobby").hidden = false;
+}
+function dailyTarget(rows, alert) {
+  if (!signedIn() || alert.owner !== window.academyLocalProfile || !Array.isArray(rows)) return;
+  const games = rows.filter(g => code.test(g.id) && g.seconds >= 86400 &&
+    !g.waiting && !g.invited && !g.result);
+  // The server lists Daily games by earliest deadline. Never substitute
+  // another game when the tapped push identified a particular board.
+  return games.find(g => alert.ref ? g.id === alert.ref : g.mine)?.id;
+}
+function openNotification(ref = null) {
+  if (window.inMatch || !signedIn() || (ref !== null && !code.test(ref))) return;
+  if (busy && !["read","lobby"].includes(runningOp)) return;
+  searchPreset = null;
+  gameAlert = {ref, owner:window.academyLocalProfile};
+  el("lobby").hidden = true;
+  status("Opening game…");
+  if (visible) run("lobby");
+  else page("online");
+}
 export function prepareSearch({seconds,inc,rated}) {
   if (window.inMatch || (visible && game && !game.result)) return;
   searchPreset = {seconds,inc,rated};
@@ -1285,6 +1332,7 @@ el("copyInvite").onclick = async () => {
 el("reconnect").onclick = () =>
   game && !game.result ? run("read", { id: game.id }, true) : run("lobby");
 window.addEventListener("identityChanged", () => {
+  clearGameAlert();
   clearBotOffer();
   lobbyRating = null;
   disposePractice99();
@@ -1306,10 +1354,13 @@ window.addEventListener("visit", ({ detail }) => {
   if(visible)audioMode(game);
   searchBadge();
   if (!visible) disposePractice99();
-  if (!visible) searchPreset = null;
+  if (!visible) {
+    searchPreset = null;
+    clearGameAlert();
+  }
   if (visible) {
     el("period").value = "all";
-    if (game && !game.result) run("read", { id: game.id });
+    if (!gameAlert && game && !game.result) run("read", { id: game.id });
     else run("lobby");
   } else if (!window.inMatch) {
     if(trackingSearch() || runningOp==="queue"&&busy)return;

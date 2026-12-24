@@ -11,6 +11,7 @@ const params=new URLSearchParams(location.search);
 const cold=!location.hash && params.size===1 && /^alert-/.test(params.get("go"))
   ? params.get("go").slice(6) : "";
 let stopWaiting=()=>{};
+let pendingClick=uuid(cold)?cold:"";
 
 // Do not redirect a player away from a live board, or follow a stale
 // asynchronous dashboard response after they have changed tabs.
@@ -38,6 +39,10 @@ function admin(kind){
   check();
 }
 function online(kind,ref){
+  if(kind==="match" || kind==="turn"){
+    if(uuid(ref))window.lobby85.openNotification(ref.toLowerCase());
+    return;
+  }
   // Reset an already open Daily board before requesting a different one.
   if(!el("online").classList.contains("hidden") && !el("match").hidden)window.page("home");
   if(kind==="challenge" && uuid(ref)){
@@ -53,13 +58,8 @@ function online(kind,ref){
   waitFor(el("online"),()=>{
     if(!active() || window.inMatch || !el("match").hidden)return stopWaiting();
     if(el("lobby").hidden)return;
-    if(kind==="challenge"){
-      stopWaiting();
-      el("join79").scrollIntoView({block:"center"});
-    }else if(el("netState").classList.contains("ready79")){
-      stopWaiting();
-      window.lobby85.read(ref);
-    }
+    stopWaiting();
+    el("join79").scrollIntoView({block:"center"});
   });
 }
 function announcement(title,body){
@@ -131,19 +131,28 @@ worker?.addEventListener?.("message",e=>{
   if(!e.source || (worker.controller && e.source!==worker.controller))return;
   const m=e.data;
   if(m?.type==="profile118")return e.ports[0]?.postMessage(active()?owner():null);
-  if(!active() || !uuid(m?.id))return;
-  if(m.type==="open118")send("claim118",m.id);
-  if(m.type==="route118" && m.owner===owner() && Number.isSafeInteger(m.expires) && m.expires>Date.now())route(m);
+  if(!uuid(m?.id))return;
+  if(m.type==="open118"){
+    pendingClick=m.id;
+    if(active())send("claim118",pendingClick);
+  }
+  if(active() && m.type==="route118" && m.owner===owner() && Number.isSafeInteger(m.expires) && m.expires>Date.now()){
+    pendingClick="";
+    route(m);
+  }
+});
+worker?.addEventListener?.("controllerchange",()=>{
+  if(active() && pendingClick)send("claim118",pendingClick);
 });
 window.addEventListener("academyReady",()=>{
   ready=true;
   seen();
-  if(active() && uuid(cold)){
-    history.replaceState(null,"",location.pathname);
-    send("claim118",cold);
+  if(active() && pendingClick){
+    if(uuid(cold))history.replaceState(null,"",location.pathname);
+    send("claim118",pendingClick);
   }
 },{once:true});
-window.addEventListener("identityChanged",()=>{ready=false;stopWaiting();el("announcement118")?.remove();});
+window.addEventListener("identityChanged",()=>{ready=false;pendingClick="";stopWaiting();el("announcement118")?.remove();});
 for(const name of ["visit","liveStart","pagehide"])window.addEventListener(name,()=>stopWaiting());
 window.addEventListener("focus",seen);
 document.addEventListener("visibilitychange",seen);
