@@ -28,3 +28,12 @@
 #plan84 .dailyActions254 button,#report239 .dailyLink254{min-height:48px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
 #plan84 #replay254[hidden]{display:none}
 @media(max-width:600px){#plan84 .dailyActions254 button{width:100%}}
+
+#plan84 #trendLead256{display:block;line-height:1.5;margin-top:.65rem}
+#trend256{max-width:66ch;line-height:1.5;overflow-wrap:anywhere}
+#trend256 p{margin:.3rem 0 .55rem}
+#trend256 summary{cursor:pointer;min-height:46px;padding-block:.75rem;font-weight:650}
+#trend256 .trendRow256{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.2rem .8rem;padding:.65rem 0;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+#trend256 small{display:block;grid-column:1/-1;font-size:.92rem;line-height:1.5}
+#trend256 details>strong{display:block;margin-top:.8rem}
+@media(max-width:500px){#trend256 .trendRow256{grid-template-columns:minmax(0,1fr)}}

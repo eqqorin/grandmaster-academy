@@ -8,9 +8,20 @@ export function mergeCoach254(previous,delta,now=Date.now()){
   if(typeof g?.id!=="string"||!/^[a-z0-9]{1,8}\.[a-z0-9]{1,8}$/.test(g.id)||
      !Number.isSafeInteger(g.at)||g.at<0||g.at>now+300000||!Array.isArray(g.themes))continue;
   const prev=games.get(g.id);
-  if(prev&&prev.at>g.at)continue;
-  games.set(g.id,{id:g.id,at:g.at,themes:[...new Set(g.themes.filter(t=>coachThemes254.has(t)))].sort()});
+  const updated=Number.isSafeInteger(g.updated)&&g.updated>=g.at&&g.updated<=now+300000?g.updated:g.at;
+  if(prev&&(prev.updated??prev.at)>updated)continue;
+  games.set(g.id,{id:g.id,at:g.at,...(updated!==g.at?{updated}:{}),themes:[...new Set(g.themes.filter(t=>coachThemes254.has(t)))].sort()});
  }
+ // A later clean retry earns completion but cannot overwrite a first miss.
+ const attempts=new Map(),today=Math.floor(now/86400000);
+ for(const t of [...(previous?.trials||[]),...(Array.isArray(delta?.trials)?delta.trials.slice(0,80):[])]){
+  if(!Number.isSafeInteger(t?.day)||t.day<today-15||t.day>today+1||
+     !Number.isSafeInteger(t.at)||t.at<0||t.at>now+300000||Math.abs(Math.floor(t.at/86400000)-t.day)>1||
+     typeof t.id!=="string"||!/^[a-zA-Z0-9_-]{1,40}$/.test(t.id)||typeof t.ok!=="boolean")continue;
+  const key=t.day+"-"+t.id,prior=attempts.get(key);
+  if(!prior||t.at<prior.at||(t.at===prior.at&&!t.ok))attempts.set(key,{day:t.day,id:t.id,at:t.at,ok:t.ok});
+ }
+ const trials=[...attempts.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,80);
  let workout=previous?.workout;
  const w=delta?.workout;
  if(Number.isSafeInteger(w?.day)&&Math.abs(w.day-Math.floor(now/86400000))<=1&&
@@ -25,7 +36,7 @@ export function mergeCoach254(previous,delta,now=Date.now()){
   const solved=new Set([...(same?workout.done:[]),...w.done]);
   workout={day:w.day,start:priorWins?workout.start:start,ids,done:ids.filter(id=>solved.has(id)),focus:priorWins?workout.focus:coachThemes254.has(w.focus)?w.focus:null};
  }
- return {games:[...games.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,20),workout};
+ return {games:[...games.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,20),workout,trials};
 }
 
 // Device-local outbox. A separate storage key per write avoids cross-tab array overwrites.

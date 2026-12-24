@@ -419,3 +419,26 @@ test('daily practice and personal rush records survive a signed-in device change
  assert.equal(pc.read('gm-three-v1:'+alpha).history[0].day,3);
  assert.equal(pc.read('gm-rush-v1').personal,6);
 });
+
+test('coach progress compares distinct games and adapts tomorrow without changing a started set',async()=>{
+ const {calendarDay,selectDaily}=await import('../daily254.mjs');
+ const {mergeCoach254}=await import('../devices246.js');
+ const day=calendarDay(),now=Date.now(),topic='Knight fork';
+ const games=Array.from({length:6},(_,i)=>({id:i+'.ab',at:now-i,themes:i<3?[topic,topic]:[]}));
+ const bank=JSON.parse(source('assets/problems.json'));
+ const history=mergeCoach254(null,{games:[...games,games[0]]});
+ const context={bank,day,history,rating:1200,queue:[],primary:'pin',secondary:'mateIn1'};
+ const plan=selectDaily(context);
+ assert.equal(plan.share,4);
+ assert.equal(plan.ranked[0].recent,3);
+ assert.equal(plan.ranked[0].before,0);
+ const newGames=[0,1,2].map(i=>({id:'f.'+i,at:now+1+i,themes:[]}));
+ const attempt={id:plan.ids[0],at:now,ok:false,day};
+ const saved=mergeCoach254(history,{games:newGames,workout:{...plan,start:now},trials:[attempt]});
+ const retry=mergeCoach254(saved,{trials:[{...attempt,at:now+10,ok:true}]});
+ assert.equal(retry.trials[0].ok,false);
+ const locked=selectDaily({...context,history:retry});
+ assert.deepEqual(locked.ids,plan.ids);
+ assert.equal(locked.nextShare,2);
+ assert.equal(selectDaily({...context,history:retry,day:day+1}).share,2);
+});
