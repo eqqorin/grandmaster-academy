@@ -40,6 +40,61 @@ const go=async(p,id)=>{await p.evaluate(id=>window.page(id),id);await p.locator(
 async function members(p,w,fit,errors,role){
  p.setDefaultTimeout(4500);
  await p.evaluate(mode=>{document.body.dataset.ui=mode;localStorage.setItem('gm-ui-mode',mode)},scene==='night'?'dark':'light');
+
+ if(scene==='extra'){
+   await p.route('**/rest/v1/rpc/academy_challenge*',r=>r.fulfill({headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'},json:{id:'rook1',fen:'4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1',rating:800,difficulty:790,ticket:'first',seq:0,path:[],ordinal:1,done:false,attempts:0,streak:0,solved:0}}));
+   for(const mode of ['light','dark']){
+    await p.evaluate(mode=>{document.body.dataset.ui=mode;localStorage.setItem('gm-ui-mode',mode)},mode);
+    await attempt('creator-'+mode,async()=>{await go(p,'creator');await p.getByText('Free lessons',{exact:true}).first().waitFor();await shoot(p,'creator-'+mode)});
+    await attempt('support-'+mode,async()=>{await go(p,'support');await p.locator('#feedbackForm').waitFor();await shoot(p,'support-'+mode)});
+   }
+   const fresh=async()=>{await visit(p,'/?go=study','#hub140');await go(p,'home')};
+   await p.evaluate(()=>localStorage.setItem('gm-ui-mode','light'));
+   for(const [id,selector] of [['titles','#ways115 [data-open115=rewards]'],['invite','#ways115 [data-open115=referrals]'],['socials','#openSocials138'],['weekly','#weeklyShortcut265']]){
+    await attempt(id,async()=>{
+      await fresh();await p.locator(selector).click();
+      await p.locator(id==='weekly'?'#weeklyFive265 details[open]':'dialog[open]').first().waitFor();
+      await p.waitForTimeout(450);await shoot(p,id,'panel');
+    })
+   }
+   await attempt('admin-inbox',async()=>{
+    await fresh();role(true);await go(p,'account');await p.locator('#adminPanel > summary').click();
+    await p.locator('#inboxTab116').click();await p.locator('#inboxTab116[aria-selected=true]').waitFor();
+    await p.locator('#adminPanel').evaluate(el=>{el.scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-78,behavior:'instant'})});
+    await shoot(p,'admin-inbox','panel');
+   });
+   await attempt('puzzle',async()=>{
+     await visit(p,'/puzzle/','body.puzzle201');await p.locator('#board [data-square]').first().waitFor();await shoot(p,'/puzzle/');
+   });
+   await p.evaluate(()=>{window.name='guest201';sessionStorage.clear();localStorage.clear()});
+   const reset=async()=>visit(p,'/','#gm-board [data-square]');
+   await attempt('guestplay',async()=>{
+     await reset();await p.locator('#casual227').click();await p.locator('#practice227 select[aria-label=Opponent]').waitFor();
+     await shoot(p,'guestPlay','panel','out')
+   });
+   await attempt('mate',async()=>{
+     await reset();await p.locator('#tryMate').click();await p.locator('#mateDemo[open]').waitFor();
+     await shoot(p,'guestMate','panel','out');await p.locator('#mateDemo [data-appearance233]').click();
+     await p.locator('#appearance233[open]').waitFor();await shoot(p,'guestStudio','panel','out')
+   });
+   await attempt('recovery',async()=>{
+     await reset();await p.locator('#login86').evaluate(el=>el.click());await p.locator('#access90[open] #emailAccess109 summary').click();
+     await p.locator('#emailAccess109[open]').waitFor();await shoot(p,'recovery','panel','out')
+   });
+   await attempt('article menu',async()=>{
+     await visit(p,'/study-room/','header .brand');await p.locator(mobile?'header .mobileMenu summary':'header .more summary').click();await shoot(p,'readMenu','panel','out');
+   });
+   await attempt('blog',async()=>{
+     await visit(p,'/blog/','button[data-filter]');
+     for(const btn of await p.locator('button[data-filter]').all()){
+       await btn.click();
+       await p.locator('button[data-filter="0"]').evaluate(el=>{el.scrollIntoView({block:'start',behavior:'instant'});scrollBy({top:-110,behavior:'instant'})});
+       await shoot(p,'blog-'+await btn.getAttribute('data-filter'),'panel','out');
+     }
+   });
+   return;
+ }
+
  if(['member','night'].includes(scene)){
   for(const id of list)await attempt(id,async()=>{
    await go(p,id);
@@ -158,7 +213,7 @@ async function dashboards(browser){
  }finally{await page.close()}
 }
 async function run(){
- const code=dataFile('tests/workspace140.cjs').replaceAll("if(homeOnly && p.endsWith","if(p.endsWith").replaceAll("if(homeOnly&&fixtureAdmin","if(fixtureAdmin").replace("if(homeOnly&&p.endsWith('/academy_chat113')","if(p.endsWith('/academy_chat113')").replace("let json=[];","let json=[];"+"\n if(p.endsWith('/academy_guess_elo'))json={day:'2026-12-24',kind:'Blitz',clock:'180+0',result:'1-0',line:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5',stats:{played:0,best:null,streak:0},secondsLeft:12860,answer:null};\n if(p.endsWith('/academy_watch'))json={count:2,games:[{key:'a03173ab-72f0-4b40-992a-000000000001',white:'QueenLake',black:'QuietKnight',whiteRegion:'US',blackRegion:'CA',seconds:300,inc:3,rated:true,ply:3},{key:'a03173ab-72f0-4b40-992a-000000000002',white:'FastFile',black:'BlueBishop',whiteRegion:'GB',blackRegion:'FR',seconds:600,inc:0,rated:false,ply:2}]};\n if(p.endsWith('/academy_players'))json={players:[{handle:'QueenLake',rating:1470,code:'US'},{handle:'QuietKnight',rating:1390,code:'CA'},{handle:'FastFile',rating:1290,code:'GB'},{handle:'BlueBishop',rating:1222,code:'FR'}]};\n if(p.endsWith('/academy_custom_read119'))json={friends:['TestFriend'],games:[]};\n if(p.endsWith('/academy_friends266'))json={items:[{handle:'TestFriend',muted:false,unread:1}],unread:1};\n").replace("if(body.op==='lobby')","if(body.op==='lobby')").replace("history:[],leaders:[]","history:[],leaders:[{name:'QueenLake',rating:1470},{name:'QuietKnight',rating:1390}]");
+ const code=dataFile('tests/workspace140.cjs').replaceAll("if(homeOnly && p.endsWith","if(p.endsWith").replaceAll("if(homeOnly&&fixtureAdmin","if(fixtureAdmin").replace("if(homeOnly&&p.endsWith('/academy_chat113')","if(p.endsWith('/academy_chat113')").replace("let json=[];","let json=[];"+"\n if(p.endsWith('/academy_rewards115'))json={handle:'Tester',day:'2026-12-24',days:1,streak:1,best:1,title:'',frame:'',items:[{id:'arrival',kind:'title',group:'login',name:'First Light',label:'Days signed in',value:1,goal:1,unlocked:true},{id:'steadfast',kind:'title',group:'login',name:'Steadfast',label:'Consecutive days',value:1,goal:7,unlocked:false},{id:'dusk',kind:'frame',group:'play',name:'Dusk',label:'Games played',value:2,goal:1,unlocked:true}]};\n if(p.endsWith('/academy_referral115'))json={code:'AABBCCDDEEFF',pending:2,qualified:1,claimed:false,canClaim:true};\n if(p.endsWith('/academy-public')&&req.method()==='POST'){\n   const {op,task}=req.postDataJSON();\n   if(op==='contact')json={items:task==='inbox'?[{id:'deffe7ad-ebe1-462a-a3c4-e4363d286162',topic:'suggestion',body:'More rook endings, please.',created:'2026-12-21T14:00:00Z'}]:[],more:false};\n   if(op==='events')json={named:true,items:[{handle:'QuietKnight',title:'Control the open file',status:'Published',prompt:'Where would you put your rook?'}]};\n }\n"+"\n if(p.endsWith('/academy_guess_elo'))json={day:'2026-12-24',kind:'Blitz',clock:'180+0',result:'1-0',line:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5',stats:{played:0,best:null,streak:0},secondsLeft:12860,answer:null};\n if(p.endsWith('/academy_watch'))json={count:2,games:[{key:'a03173ab-72f0-4b40-992a-000000000001',white:'QueenLake',black:'QuietKnight',whiteRegion:'US',blackRegion:'CA',seconds:300,inc:3,rated:true,ply:3},{key:'a03173ab-72f0-4b40-992a-000000000002',white:'FastFile',black:'BlueBishop',whiteRegion:'GB',blackRegion:'FR',seconds:600,inc:0,rated:false,ply:2}]};\n if(p.endsWith('/academy_players'))json={players:[{handle:'QueenLake',rating:1470,code:'US'},{handle:'QuietKnight',rating:1390,code:'CA'},{handle:'FastFile',rating:1290,code:'GB'},{handle:'BlueBishop',rating:1222,code:'FR'}]};\n if(p.endsWith('/academy_custom_read119'))json={friends:['TestFriend'],games:[]};\n if(p.endsWith('/academy_friends266'))json={items:[{handle:'TestFriend',muted:false,unread:1}],unread:1};\n").replace("if(body.op==='lobby')","if(body.op==='lobby')").replace("history:[],leaders:[]","history:[],leaders:[{name:'QueenLake',rating:1470},{name:'QuietKnight',rating:1390}]");
  const prefix=before(code,'    if(process.env.LAYOUT201){\n      await require(\'./layout201.cjs\')').replace('viewport:{width:w,height:875}',"viewport:{width:w,height:"+height+"},reducedMotion:'reduce',colorScheme:'light'");
  const fixture=new Function('require','members',prefix+'    await members(page,w,fit,errors,value=>{fixtureAdmin=value});\n  }finally{await context.close()}\n}\nreturn check')(require,members);
  const browser=await chromium.launch({headless:true});
