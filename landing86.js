@@ -195,7 +195,7 @@
     notice.hidden=true;
     trigger.setAttribute("aria-busy","true");
     try{
-      const {practice}=await import("./guest227.js");
+      const {practice}=await import("./guest227.js?v=238");
       if(root.isConnected&&!document.querySelector("dialog[open]"))practice({root,fill,openPreview,trigger,line});
     }catch{
       notice.textContent="Couldn’t open the board. Check your connection and try again.";
