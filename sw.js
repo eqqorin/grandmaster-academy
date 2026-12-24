@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "273";
+const cacheName = prefix + "274";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,7 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "home268.css?v=272", "home268.js?v=272", "academy269.css?v=273", "workspace269.css?v=273", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg",
+  "home268.css?v=272", "home268.js?v=272", "academy269.css?v=274", "workspace269.css?v=273", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
