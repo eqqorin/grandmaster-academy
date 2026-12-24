@@ -718,7 +718,7 @@
     }
   }
   function applyFilter(category,side=""){
-    // A count below the practice board should bring the game back into view.
+    // Selecting a grade during practice must also reveal the game board.
     if(E("gameReview").classList.contains("try264"))
       E("gameReview").querySelector("#moment264 .bar264 button[aria-expanded=true]")?.click();
     const prior=chosen;

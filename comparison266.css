@@ -1,6 +1,7 @@
 /* The same scorecard opens above the move list or inline under Game accuracy. */
 #gameReview #both84:has(.matrix266){display:block;margin:6px 0;min-width:0}
 @media(min-width:801px){body.member94 #gameReview #stage70{scroll-margin-top:74px;top:74px}}
+#gameReview:not(.try264) #moment264 .practiceGrades266{display:none!important}
 #gameReview .bar266{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:4px 8px}
 #gameReview .bar266 [hidden]{display:none!important}
 #gameReview .bar266 button{min-height:44px;white-space:normal}

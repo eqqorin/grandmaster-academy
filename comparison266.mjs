@@ -40,6 +40,11 @@ export function mountComparison266({root,summary,rows,headers,depth,apply}){
  const pop=action(holder,"",show,"open266");
  pop.id="compareGrades266";pop.setAttribute("aria-haspopup","dialog");
  pop.setAttribute("aria-label","Compare move grades and accuracy");
+ // Practice intentionally hides the entire workspace, including the inline
+ // comparison. Offer the same dialog there without revealing the answer.
+ const practiceBar=root.closest("#gameReview")?.querySelector("#moment264 .bar264");
+ const peek=practiceBar && action(practiceBar,"Move grades",show,"practiceGrades266");
+ peek?.setAttribute("aria-haspopup","dialog");
  const grid=node(matrix,"div",undefined,"scores266");
  for(const p of players){
   const item=node(grid,"div",undefined,"player266");
@@ -120,6 +125,6 @@ export function mountComparison266({root,summary,rows,headers,depth,apply}){
  return {update,remove(){
   window.removeEventListener("liveStart",closeDialog);
   window.removeEventListener("visit",closeDialog);
-  closeDialog();holder.remove();matrix.remove();
+  closeDialog();peek?.remove();holder.remove();matrix.remove();
  }};
 }

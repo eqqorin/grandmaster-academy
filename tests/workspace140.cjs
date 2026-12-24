@@ -949,8 +949,15 @@ async function check(browser,w,homeOnly=false){
     assert.equal(await filtered.count(),4);
     await click(moment264,'Try on the board');
     await page.locator('#reviewWorkspace').waitFor({state:'hidden'});
-    await page.locator('#both84 button[data-side=b][data-label="Best move"]').click();
+    await moment264.getByRole('button',{name:'Move grades',exact:true}).click();
+    await matrix.locator('button[data-side=b][data-label="Best move"]').click();
+    await matrix.waitFor({state:'hidden'});
     await page.locator('#reviewWorkspace').waitFor();
+    assert.equal(await filtered.first().getAttribute('aria-current'),'true');
+    assert.ok(await filtered.evaluateAll(moves=>moves.length>0&&moves.every(m=>m.dataset.color==='b'&&m.dataset.grade==='Best move')));
+    await page.locator('.selection266 button').click();
+    assert.equal(await filtered.count(),4);
+    await page.locator('#both84 button[data-side=b][data-label="Best move"]').click();
     assert.ok(await filtered.evaluateAll(moves=>moves.length>0&&moves.every(m=>m.dataset.color==='b'&&m.dataset.grade==='Best move')));
     await page.locator('[data-filter="All"]').click();
     assert.equal(await filtered.count(),4);
