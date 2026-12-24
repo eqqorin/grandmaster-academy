@@ -171,6 +171,7 @@ export function coach(root){
       read();
       const next=nextRecord(state.progress[c.slug],clean,Date.now());
       state.progress[c.slug]=next;
+      if(lessons.includes(c))window.dispatchEvent(new CustomEvent('lessonSolved244',{detail:{slug:c.slug,actions}}));
       if(auto>=100&&auto<=4000){
         const day=new Date().toLocaleDateString();
         if(state.history.at(-1)?.day!==day)state.history.push({day,value:auto});
