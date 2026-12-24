@@ -50,6 +50,18 @@ module.exports = async function landingDialogs(browser, width) {
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('#account,#settings,#adminPanel,#online,#watch').count(),0);
     assert.ok(!requests.some(u=>u.includes('guest227.js')));
+    await page.locator('#tryMate').click();
+    const invite = page.locator('#invite230');
+    assert.equal(await invite.count(),0);
+    assert.equal(await page.locator('#mateBoard').evaluate(b=>getComputedStyle(b).touchAction),'none');
+    for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
+    assert.equal(await invite.locator('a').getAttribute('href'),'/?join=1');
+    await invite.locator('button').click();
+    await page.locator('#resetMate').click();
+    for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
+    assert.equal(await invite.count(),0);
+    await page.keyboard.press('Escape');
+    await dialogs.waitFor({state:'detached'});
     await page.locator('#casual227').click();
     const board=page.locator('#practice227');
     await board.locator('select').selectOption('local');

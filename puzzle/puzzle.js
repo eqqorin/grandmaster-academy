@@ -232,6 +232,7 @@ function play(m){
     if(current.verdict==="miss")setTimeout(()=>window.academySound?.play("incorrect"),delay);
     if(!solved || !done || busy || window.inMatch)return;
     setTimeout(()=>window.academySound?.play("win"),delay);
+    if(local && !requested && current.ordinal===1)window.inviteGuest230?.(el("feedback"));
     track("completed");
     window.previousPuzzle97?.({fen:current.fen,moves:current.path,title:document.querySelector("h1").textContent},"daily");
     // A challenge link identifies one specific position. Keep its result visible.

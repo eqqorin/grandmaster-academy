@@ -272,6 +272,7 @@
       }
       if(selected.parentElement.dataset.at==="h5" && square==="f7"){
         draw(true);
+        window.inviteGuest230?.(status.parentElement);
         reset.focus({preventScroll:true});
       }else{
         selected=null;
@@ -393,6 +394,7 @@
   ];
   function teach(n){
     lessonStep=n;
+    if(n===lesson.length-1)window.inviteGuest230?.(el("advance86"));
     const [position,move,lines,title,detail,action]=lesson[n];
     diagram("retry86",position,move,t(title)+" "+t(detail),lines);
     el("tip86").replaceChildren(node("strong",t(title)),node("p",t(detail)));

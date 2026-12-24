@@ -178,6 +178,7 @@ try {
   for(const [id,[name,desc]] of Object.entries(bosses))el("amode").add(new Option(name+" — "+desc,"boss-"+id));
   const boss=()=>bosses[el("amode").value.slice(5)] && el("amode").value.startsWith("boss-") ? el("amode").value.slice(5):null;
   let bossEligible=false;
+  const casualGames = new WeakSet();
   const sim = () => el("amode").value === "sim";
   // A suspended page or live match may interrupt a bot turn. Resume only
   // that same turn, never a discarded game or a previous player's search.
@@ -206,7 +207,9 @@ try {
     suggestion = null;
     el("responses").replaceChildren();
     el("resample").hidden = true;
-    el("simStatus").textContent = "Make a move to compare counters.";
+    el("simStatus").textContent = casualGames.has(g)
+      ? "Casual Stockfish game · Your move. Online Elo is unchanged."
+      : "Make a move to compare counters.";
     el("engineinfo").textContent = practiceLocked() ? "Practice paused." : "No evaluation for this position.";
     el("enginebar").firstElementChild.style.width = "50%";
   }
@@ -227,6 +230,12 @@ try {
     );
     let roll = Math.random() * weights.reduce((sum, n) => sum + n, 0);
     const sample = variations.find((_, i) => (roll -= weights[i]) <= 0) || best;
+    // The ordinary simulator lets the learner pick a reply. A queue game
+    // uses the same strength model but plays the sampled move immediately.
+    if (casualGames.has(g)) {
+      if (bot()) play(sample.moves[0]);
+      return;
+    }
     const side = g.turn() === "w" ? "White" : "Black";
     el("responses").replaceChildren();
     el("resample").hidden = variations.length < 2;
@@ -539,6 +548,8 @@ try {
       if(challenge&&!announced&&last){
         const saved=outcome.result==="1/2-1/2"||outcome.result===(user==="w"?"1-0":"0-1");
         window.saveRecovery85(challenge,saved);
+        if(saved)queueMicrotask(()=>window.inviteGuest230?.(
+          document.querySelector("#mateResult[open] > :last-child") || el("astatus")));
         feedback=saved?"Position recovered · Comeback Challenge":"Comeback Challenge · Try a different defense";
         clearChallenge();
       }
@@ -830,6 +841,23 @@ try {
     draw();
     schedule();
   }
+  // Prepare before leaving the queue so an unfinished practice game is safe.
+  window.prepareStockfish230 = rating => {
+    if(window.inMatch || (!g.isGameOver() && played.length &&
+        !confirm("Replace your current practice game with a new casual Stockfish game?")))return;
+    const position=g, fen=g.fen();
+    return () => {
+      if(window.inMatch || position!==g || g.fen()!==fen)return;
+      el("apos").value="start";
+      el("aside").value="w";
+      el("amode").value="sim";
+      el("elo").value=String(rating);
+      page("arena");
+      reset();
+      casualGames.add(g);
+      clearComparison();
+    };
+  };
   el("startSim").onclick = () => {
     el("amode").value = "sim";
     el("amode").onchange();

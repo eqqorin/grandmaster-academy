@@ -1,7 +1,7 @@
 import { Chess } from "../assets/chess.mjs";
 import "../pieces.js?v=93";
 
-// Fixed teaching lines. No account, player data, storage or API.
+// Fixed teaching lines. No account or game API required.
 const games = [
   {
     title: "The attack on f7", key: 6,
@@ -211,6 +211,7 @@ function show(target) {
   stopAnalysis(ply === end ? "Game over. Step back to analyze a position." : "");
   const position = positions[ply];
   drawBoard(position);
+  if (ply === end) window.inviteGuest230?.(byId("last").parentElement);
   byId("turn").textContent = ply === end ? result : side(position.turn) + " to move" + (position.check ? " · Check" : "");
   byId("move").textContent = ply ? label(position.move, ply) : "Starting position";
   byId("note").textContent = game.notes[ply];
