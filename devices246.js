@@ -6,7 +6,7 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
  const drills='gm-review-practice:'+owner,library='gm-library65:'+owner;
  const read=(k,d)=>JSON.parse(store.getItem(k)||'null')??d;
  const write=(k,d)=>store.setItem(k,JSON.stringify(d));
- const memory=new Map();
+ const memory=new Map(),watchers=new Map();
  let running,reading,again=false,warning='';
  const validRow=r=>r&&typeof r.pgn==='string'&&r.pgn&&Number.isFinite(r.stamp);
  const keys=()=>{const all=new Set(memory.keys());for(let i=0;i<store.length;i++){
@@ -34,6 +34,8 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
       const r=await send(x.op,x.args);
       if(!active()||r?.ack!==x.args.key)continue;
       store.removeItem(id);memory.delete(id);
+      const observer=watchers.get(id);
+      if(observer)observer.confirmed=true;
       acknowledge(x.args.key);
       if(!memory.size)warning='';
      }catch{if(!navigator.onLine)return}
@@ -45,8 +47,19 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
  async function submit(op,data,key){
   if(!active())return false;
   const id=put(op,data,key);
-  await flush();
-  return !pending(id);
+  const watcher={confirmed:false};
+  watchers.set(id,watcher);
+  try{
+   await flush();
+   // Absence from storage alone is not proof of a commit. Another tab may
+   // have consumed the queue or cleared storage while this tab was waiting.
+   if(!watcher.confirmed&&!pending(id)&&active()&&navigator.onLine&&!window.inMatch){
+    const eventKey=id.slice(out.length);
+    const reply=await send(op,{owner,key:eventKey,data});
+    watcher.confirmed=active()&&reply?.ack===eventKey;
+   }
+   return watcher.confirmed;
+  }finally{if(watchers.get(id)===watcher)watchers.delete(id)}
  }
  function restore(kind,b){
   if(kind==='library'&&b.done&&typeof b.done==='object'){

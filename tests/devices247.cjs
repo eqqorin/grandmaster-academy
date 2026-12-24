@@ -1,6 +1,7 @@
 // Exercise two isolated browser stores against one account, with a real offline context.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 module.exports=async browser=>{
+ await require('./challenge247.cjs')(browser);
  const events=new Map(),lessons=new Set(),errors=[];
  let dropped=false;
  const make=async width=>{
