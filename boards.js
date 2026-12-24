@@ -267,7 +267,7 @@ window.addEventListener("pointerup",e=>{
   if(!dest||!surface.contains(dest)||cursor!==g.node||active!=="analysisBoard")return;
   const to=dest.dataset.square;
   if(g.drawMode){
-    const color=e.shiftKey?"R":e.altKey?"B":e.button===2?"G":el("ink185").value;
+    const color=e.shiftKey?"R":e.altKey?"B":e.button===2?"Y":el("ink185").value;
     const id=color+g.from+(to===g.from?"":to);
     const list=cursor.marks??=[];
     if(list.includes(id))cursor.marks=list.filter(mark=>mark!==id);

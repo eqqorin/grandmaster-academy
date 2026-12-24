@@ -322,6 +322,8 @@ export function mountCoach(host,options={}){
       if(i>55)add(b,"span",s[0],"c14-file");
       b.classList.toggle("c14-focus",marks.includes(s));
       b.classList.toggle("c14-target",targets.length>0);
+      b.classList.toggle("selected",s===selected);
+      b.classList.toggle("last",s===last?.from||s===last?.to);
       b.classList.toggle("c14-hl",s===selected||(!selected&&[last?.from,last?.to].includes(s)));
     }
     if(marks.length)status.textContent+=" · Focus on "+marks.join(", ");

@@ -134,6 +134,7 @@ function next() {
 }
 function draw() {
   const black = row[1].split(" ")[1] === "b";
+  const last=game.history({verbose:true}).at(-1);
   const orientation=black?"b":"w";
   if(root.children.length!==64||root.dataset.rushOrientation187!==orientation){
     const fragment=document.createDocumentFragment();
@@ -152,7 +153,8 @@ function draw() {
   for(let i=0;i<64;i++){
     const j=black?63-i:i,b=root.children[i],s=b.dataset.square,p=game.get(s);
     const signature=p?p.color+p.type:"";
-    const cls="sq "+(((j%8)+(j>>3))%2?"dark":"light")+(p?.color==="w"?" white":" black");
+    const cls="sq "+(((j%8)+(j>>3))%2?"dark":"light")+(p?.color==="w"?" white":" black")+
+      (s===last?.from||s===last?.to?" last":"");
     if(b.className!==cls)b.className=cls;
     if(b.dataset.rushPiece187===signature)continue;
     b.dataset.rushPiece187=signature;

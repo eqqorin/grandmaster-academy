@@ -1,0 +1,35 @@
+#arrow70 > path:first-child {fill:#ffda19!important}
+#online #queueBoard99 > button.q-last:not(.q-target),
+#puzzleHistory99 #phBoard99 button.moved:not(.target){
+  background-image:linear-gradient(#ffe52f91,#ffe52f91)!important;
+}
+/* Keep the grid at 64 cells. Both arrows are paint-only and scale with the board. */
+[data-trace],
+[data-sketch], [data-drawing] {position:relative;isolation:isolate}
+[data-trace]::after,[data-sketch]::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:#ffda19;clip-path:var(--trace);opacity:.84;
+}
+[data-sketch]::before {clip-path:var(--sketch);opacity:.96}
+[data-trace]:is([data-sketch],[data-drawing],[data-dragging],:has(>.selected,>.chosen,>.st-selected,>svg,button[aria-pressed=true]))::after,
+body.blind84 #aboard::after,body.blind84 #aboard>.legal::after {display:none}
+[data-drawing], [data-drawing] > button {touch-action:none!important;cursor:crosshair!important}
+button[data-draw-for][aria-pressed=true] {background:#ffdc48!important;color:#241b03!important}
+
+#reviewBoard .move70,
+:is(.board,.dailyPuzzle121,.c14-board) > :is(.sq,button).last,
+#landing86 #mateBoard > div.last86 {
+  background-image:linear-gradient(#ffe52f91,#ffe52f91)!important;
+}
+:is(.board,.st-board,.dailyPuzzle121,.c14-board) > button:is(.legal,.st-legal,.target,.c14-target)::after,
+#landing86 #mateBoard button.legal::after {
+  content:"";position:absolute;pointer-events:none;box-sizing:border-box;
+  inset:34%!important;border-radius:50%;z-index:3;
+  background:#13281ee0!important;box-shadow:0 0 0 1.5px #ffffffe0!important;
+}
+:is(.board,.st-board,.dailyPuzzle121,.c14-board) > button:is(.legal,.st-legal,.target,.c14-target):has(.piece-custom,svg)::after,
+#landing86 #mateBoard div:has(svg)>button.legal::after {
+  inset:5%!important;background:transparent!important;
+  border:clamp(3px,.5vw,5px) solid #13281ed9!important;
+  box-shadow:0 0 0 1px #fff9,inset 0 0 0 1px #fff9!important;
+}

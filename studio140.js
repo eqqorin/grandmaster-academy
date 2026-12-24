@@ -2,7 +2,7 @@ import {Chess} from './assets/chess.mjs';
 import {initial,append,chapter,normalizeChapter,legal,moveNumber,symbols,parsePGN,exportPGN} from './studio-tree140.js';
 export {parsePGN,exportPGN};
 const files='abcdefgh', letters='kqrbnp', names=['king','queen','rook','bishop','knight','pawn'];
-const colors={G:'#018136',B:'#1964de',R:'#d52929',Y:'#ef9b00'};
+const colors={G:'#018136',B:'#1964de',R:'#d52929',Y:'#ffda19'};
 const add=(el,tag,str='',cls='')=>{
   const n=document.createElement(tag);if(cls)n.className=cls;
   n.textContent=str;el.append(n);return n;
@@ -68,7 +68,7 @@ export function mountStudio(host,book,options={}){
   book.chapters=chapters;
   const guided=Boolean(options.quizOnly),editable=!options.readonly&&!guided;
   let destroyed=false,credit=true,undoDeletion=null;
-  let ci=0,c=chapters[0],game=new Chess(c.fen),path=[c.root],node=c.root,flipped=false,source='',tool='move',color='G';
+  let ci=0,c=chapters[0],game=new Chess(c.fen),path=[c.root],node=c.root,flipped=false,source='',tool='move',color='Y';
   let quiz=null,side='both',promptOnly=guided||Boolean(options.promptOnly),down='',promotion=null;
   const key='studio140-recall:'+options.practiceKey;
   let records={};
@@ -117,7 +117,7 @@ export function mountStudio(host,book,options={}){
     const start=right;right='';
     if(start&&editable&&!quiz&&e.button===2){
       if(!dest||!board.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
-      const id=(e.shiftKey?'R':e.altKey?'B':'G')+start+(dest===start?'':dest);
+      const id=(e.shiftKey?'R':e.altKey?'B':'Y')+start+(dest===start?'':dest);
       toggleMark(id);source='';draw();return;
     }
     const origin=down;down='';
@@ -273,7 +273,7 @@ export function mountStudio(host,book,options={}){
       });
       b.setAttribute('aria-pressed',String(key===tool));
     }
-    choices(row,'Annotation color',[['G','Green'],['B','Blue'],['R','Red'],['Y','Gold']],color,v=>color=v);
+    choices(row,'Annotation color',[['G','Green'],['B','Blue'],['R','Red'],['Y','Yellow']],color,v=>color=v);
     button(row,'Clear marks',()=>{delete node.marks;source='';change();draw()});
   }
   function chapterTools(){
