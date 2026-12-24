@@ -294,6 +294,7 @@ function sessionNotice(){
 }
 async function connected(value,persist=el("stay108")?.checked) {
   session = value;
+  import("./video228.js").then(m=>m.creditVideo(value.access_token)).catch(()=>{});
   if(persist!==null)cacheSession(value,persist);
   if (window.academyLocalProfile !== value.user.id) {
     location.replace(loginRoute());
