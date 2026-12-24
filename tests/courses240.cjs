@@ -12,7 +12,7 @@ module.exports=async function courses(browser,width){
     });
     await page.goto(origin+'/');
     const join=page.locator('.pitch86 [data-auth="join"]');
-    assert.equal(await join.innerText(),'Start Learning Free');
+    assert.equal(await join.locator('[data-t="join"]').textContent(),'Start Learning Free');
     assert.ok(await join.isVisible());
     const links=await page.locator('#bar90 .links86 a,.pathStrip a').evaluateAll(nodes=>nodes.map(n=>n.pathname).filter(p=>!['/about/','/demo/'].includes(p)));
     assert.equal(new Set(links).size,6);
