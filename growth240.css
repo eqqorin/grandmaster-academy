@@ -1,0 +1,49 @@
+#landing86 #challenge240{padding-block:clamp(16px,3vw,44px);grid-template-columns:minmax(0,45%) minmax(0,53%);gap:2%}
+#landing86 #challenge240>:not(.pitch86){grid-area:1/2;min-width:0}
+#landing86 #promise240{font-size:clamp(36px,4.6vw,70px)!important;text-wrap:balance;letter-spacing:-.05em!important}
+#landing86 #mateDemo{width:min(100%,520px,max(300px,100svh - 290px));min-width:0;padding-inline:10px;box-shadow:0 18px 50px #0002}
+#landing86 #mateDemo .mateRow{min-height:46px;text-align:left;line-height:1.32;font-size:14px}
+#landing86 #mateDemo button{min-height:44px}
+#landing86 #mateDemo #mateBoard button{min-height:0}
+#landing86 #mateDemo .quick90{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#landing86 #mateDemo .quick90 button{font-size:13px}
+#landing86 #mateDemo #start240{color:var(--gold)}
+#landing86 #figures240{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:12px;color:var(--gold);font-size:15px;font-weight:700}
+#landing86 #figures240:not(:empty){border-block:1px solid var(--rule);padding:20px 0}
+#landing86 .grid240,.experiment240 .grid240{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:20px;margin-block:24px}
+#landing86 .grid240 article{border-top:1px solid var(--rule);padding-top:16px}
+#landing86 .grid240 h3{font-size:21px;color:var(--cream);margin-bottom:8px}
+#landing86 .grid240 p,#landing86 .faq240,#landing86 blockquote{font:400 16px/1.6 var(--sans);margin:0}
+#landing86 blockquote{border-inline-start:3px solid var(--gold);padding-inline:18px;margin-block:16px;overflow-wrap:anywhere}
+#landing86 #replay240{max-width:365px;margin:0 auto 32px}
+#landing86 #replay240 .film90{width:100%}
+#landing86 .faq240{text-align:start;max-width:680px;margin:0 auto 42px}
+#landing86 .faq240 details{border-top:1px solid var(--rule);padding:10px 0}
+#landing86 .faq240 summary,.experiment240 summary{cursor:pointer;font-weight:bold;padding:12px 0}
+#landing86 .faq240 a,#landing86 #coachLink240{color:var(--gold)}
+#landing86 #challenge240 .area90{width:100%;padding:10px 0;grid-template-columns:100%}
+#landing86 #challenge240 .grid240{grid-template-columns:1fr;gap:8px}
+#landing86 #challenge240[data-layout="5"]{grid-template-columns:1fr;text-align:center}
+#landing86 #challenge240[data-layout="5"] .pitch86{grid-area:2/1;justify-self:center}
+#landing86 #challenge240[data-layout="5"] #mateDemo{grid-area:1/1}
+.experiment240,.plan240{min-width:0;overflow-wrap:anywhere;grid-column:1/-1}
+.experiment240 :is(select,textarea),#profile81 select{display:block;width:100%;max-width:100%;font-size:16px;min-height:44px;margin:6px 0}
+.experiment240 table{table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+.experiment240 th:first-child{width:54%;text-align:start}
+.experiment240 :is(td,th){padding:6px 2px;text-align:end;white-space:normal}
+.experiment240 button{min-height:44px;max-width:100%;white-space:normal;margin-block:6px}
+@media(max-width:760px){
+ #landing86 #challenge240{grid-template-columns:100%;gap:10px;padding-top:10px;text-align:center}
+ #landing86 #challenge240 .pitch86{display:contents}
+ #landing86 #challenge240 .eyebrow86{display:none}
+ #landing86 #promise240{font-size:clamp(27px,7.4vw,38px)!important;grid-row:1}
+ #landing86 #challenge240 .pitch86>p:not(.free86){font-size:15px;margin:0 auto;line-height:1.35;grid-row:2}
+ #landing86 #challenge240 #guestNotice227[hidden]{display:none}
+ #landing86 #challenge240>:not(.pitch86){grid-area:3/1}
+ #landing86 #challenge240 .actions86{margin:0;justify-content:center}
+ #landing86 #challenge240 .free86{margin:0}
+ #landing86 #mateDemo{width:min(100%,max(270px,100svh - 345px),420px)}
+ #landing86 #mateDemo .mateRow{font-size:13px;gap:2px}
+ #landing86 #challenge240[data-layout="5"] #promise240{grid-row:2}
+ #landing86 #challenge240[data-layout="5"] .pitch86>p:not(.free86){grid-row:3}
+}

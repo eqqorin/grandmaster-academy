@@ -597,7 +597,7 @@
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="video228.js"></script>
   <script type="module" src="referral115.js?v=220"></script>
-  <script defer src="landing86.js?v=238"></script>
+  <script defer src="landing86.js?v=240"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
   <link rel="stylesheet" href="features123.css?v=169" />
   <link rel="stylesheet" href="workspace140.css?v=212" />
@@ -703,6 +703,7 @@
   <link rel="stylesheet" href="move-guides225.css?v=238">
   <script type="module" src="move-guides225.js?v=238"></script>
   <link rel="stylesheet" href="assets/ground233.css?v=234">
+<link rel="stylesheet" href="growth240.css">
 </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -728,33 +729,12 @@
     </div>
     </div>
     <div role="main">
-      <div class="hero86 shell86">
-        <div class="film90">
-          <div class="stage93">
-            <div class="diagram86" id="filmBoard90" role="img" aria-label="Scholar’s mate"></div>
-            <canvas id="table93" tabindex="0" role="img" aria-label="3D · ↔"></canvas>
-          </div>
-          <div class="filmBar90" dir="ltr">
-            <button id="motion90" data-label="pause" aria-label="Pause replay"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
-            <div class="line90" aria-hidden="true"></div>
-            <strong id="move90"></strong>
-            <button hidden id="view93" aria-controls="table93 filmBoard90"></button>
-          </div>
-        </div>
-        <div class="pitch86">
-          <h1><span data-t="play">Play chess.</span><br><em><span data-t="improve">Get better.</span></em></h1>
-          <p><span data-t="intro">Find the move that changed your game. Try it again with your personal coach.</span></p>
-          <div class="actions86">
-            <button class="gold86" id="tryMate" aria-haspopup="dialog" lang="en">Try Interactive Demo</button>
-            <div class="guestLinks227" lang="en">
-              <button id="casual227" aria-haspopup="dialog">Play as guest</button>
-              <a href="/puzzle/">Daily puzzle</a>
-            </div>
-            <template id="mateTemplate">
-              <dialog id="mateDemo" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
+      <div class="hero86 shell86" id="challenge240">
+
+              <section id="mateDemo" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
                 <div class="mateRow">
                   <strong id="mateTitle">White to move · Mate in one</strong>
-                  <button type="button" data-appearance233 aria-label="Board, Pieces &amp; Sound">⚙</button><button id="closeMate" aria-label="Close" data-label="close">×</button>
+                  <button type="button" data-appearance233 aria-label="Board, Pieces &amp; Sound">⚙</button><button id="hint240">Hint</button>
                 </div>
                 <div id="mateBoard" class="diagram86" role="group" aria-labelledby="mateTitle"></div>
                 <div class="mateRow">
@@ -762,17 +742,39 @@
                   <button id="resetMate">Reset</button>
                 </div>
                 <div class="quick90">
-                  <button data-practice="lab"><span data-t="puzzles">Puzzles</span></button>
-                  <button data-visit="openings90"><span data-t="opening">Openings</span></button>
+                  <button data-practice="lab"><span >Try another puzzle</span></button>
+                  <button id="start240" data-auth="join" hidden>Start my free training</button>
                   <button class="link86" data-visit="lesson86"><span data-t="demo">See how it works</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
                 </div>
-              </dialog>
-            </template>
+              </section>
+            
+        <div class="pitch86">
+          <div class="eyebrow86" lang="en">Free personalized chess training</div>
+          <h1 id="promise240"><span data-t="play">Stop making the same</span> <em><span data-t="improve">chess mistakes.</span></em></h1>
+          <p><span data-t="intro">Find the move that changed your game, learn why it mattered and try again with your personal coach.</span></p>
+          <div class="actions86">
+            <button class="gold86" id="tryMate" aria-controls="mateBoard" lang="en">Try a free puzzle</button>
+            <div class="guestLinks227" lang="en">
+              <button id="casual227" aria-haspopup="dialog">Play as guest</button>
+              <a href="/puzzle/">Daily puzzle</a>
+            </div>
+            
           </div>
           <p id="guestNotice227" role="status" hidden></p>
-          <p class="free86"><strong><span data-t="free">100% free.</span></strong> <span data-t="ads">No subscriptions. No advertisements.</span></p>
+          <p class="free86">No account needed for this puzzle. <strong><span data-t="free">100% free.</span></strong> <span data-t="ads">No subscriptions. No advertisements.</span></p>
         </div>
       </div>
+      <div class="shell86" id="figures240"></div>
+      <section class="shell86 area90" id="benefits240" lang="en">
+        <div class="eyebrow86">How you improve</div>
+        <h2>Turn one mistake into your next lesson.</h2>
+        <div class="grid240">
+          <article><h3>Find the turning point</h3><p>See where the game changed. Compare your move with a Stockfish 19 recommendation in Game Review.</p></article>
+          <article><h3>Practice a better reply</h3><p>Replay a loss against Stockfish. Try to save the draw or turn the position around.</p></article>
+          <article><h3>Know what to work on</h3><p>Use My Coach to choose your next exercise based on patterns in your play.</p></article>
+        </div>
+        <button class="link86" id="coachLink240" data-visit="lesson86">Explore a sample game review →</button>
+      </section>
       <div class="band86">
         <div class="shell86 area90" id="openings90" tabindex="-1">
           <h2><span data-t="byrating">Openings by rating</span></h2>
@@ -821,6 +823,15 @@
         </div>
       </div>
       <div class="band86">
+        <section class="shell86 area90" lang="en" id="training240">
+          <h2>Choose your next skill</h2>
+          <div class="grid240">
+            <article><h3>Starting out</h3><p>Learn to spot threats and protect loose pieces with step-by-step Academy Climb lessons.</p></article>
+            <article><h3>Building consistency</h3><p>Practice forks, pins and forcing moves in Puzzle Lab. Check your progress as you go.</p></article>
+            <article><h3>Preparing to compete</h3><p>Build a repertoire, test a critical variation and review your decisions after each game.</p></article>
+          </div>
+          <div id="quotes240"></div>
+        </section>
         <div class="shell86 area90" id="honors90" tabindex="-1">
           <div class="eyebrow86"><span data-t="honors">Academy Honors</span></div>
           <h2><span data-t="medals">A medal for every milestone.</span></h2>
@@ -851,9 +862,27 @@
       </div>
       <div class="band86">
         <div class="shell86 area90 founding86" id="founding86" tabindex="-1">
-          <h2>Choose your Academy title</h2>
-          <p>Set a personal best in ranked Tactics Trial, deliver checkmate online or turn a blunder into a story with game review.</p>
-          <button class="gold86" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <div id="replay240">        <div class="film90">
+          <div class="stage93">
+            <div class="diagram86" id="filmBoard90" role="img" aria-label="Scholar’s mate"></div>
+            <canvas id="table93" tabindex="0" role="img" aria-label="3D · ↔"></canvas>
+          </div>
+          <div class="filmBar90" dir="ltr">
+            <button id="motion90" data-label="pause" aria-label="Pause replay"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
+            <div class="line90" aria-hidden="true"></div>
+            <strong id="move90"></strong>
+            <button hidden id="view93" aria-controls="table93 filmBoard90"></button>
+          </div>
+        </div>
+</div>
+          <div class="faq240">
+            <details><summary>Why is the Academy free?</summary>We want anyone to be able to study chess. All training is free, with no ads, subscriptions or credit card. <a href="/about/">About the Academy</a></details>
+            <details><summary>Do I need an account?</summary>Try the puzzle and guest practice right away. Players aged 13 and up can create an account for personalized training. Progress tracking starts after signup. Guest scores stay separate.</details>
+            <details><summary>What does the coach do?</summary>My Coach uses your play to recommend practice. Game Review uses Stockfish 19 to compare moves. You can replay the position yourself.</details>
+          </div>
+          <h2>What will you work on next?</h2>
+          <p>Create your free profile to get a training plan, track improvement and earn Academy Honors.</p>
+          <button class="gold86" id="join240" data-auth="join"><span data-t="join">Create free account</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </div>
       </div>
     </div>
@@ -866,7 +895,7 @@
         <a href="https://www.facebook.com/people/Grandmaster-Academy/61597943518795/" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Facebook · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22.5 12A10.5 10.5 0 1 0 10.2 22.35V15H7.6v-3h2.6V9.6c0-2.7 1.6-4.2 4.2-4.2 1.2 0 2.5.2 2.5.2v2.7h-1.5c-1.2 0-1.8.7-1.8 1.7v2h3.1l-.5 3h-2.6v7.38A10.5 10.5 0 0 0 22.5 12Z"/></svg><span>Facebook</span></a>
         <a href="https://www.youtube.com/@Eqqorin" target="_blank" rel="noopener noreferrer" title="@Eqqorin" aria-label="YouTube · @Eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4.2c-2.7 0-7.4.1-8.7.7a3.5 3.5 0 0 0-2 2.3A25 25 0 0 0 .8 12c0 1.4.2 3.7.5 4.8a3.5 3.5 0 0 0 2 2.3c1.3.6 6 .7 8.7.7s7.4-.1 8.7-.7a3.5 3.5 0 0 0 2-2.3c.3-1.1.5-3.4.5-4.8a25 25 0 0 0-.5-4.8 3.5 3.5 0 0 0-2-2.3c-1.3-.6-6-.7-8.7-.7ZM10 8.5l6 3.5-6 3.5Z"/></svg><span>YouTube</span></a>
       </div>
-      <small dir="ltr">Grandmaster Academy · v239</small>
+      <small dir="ltr">Grandmaster Academy · v240</small>
     </footer>
   </div>
 </body>

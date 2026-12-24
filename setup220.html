@@ -3,7 +3,7 @@
     <form id="profile81">
       <small>Welcome to Grandmaster Academy</small>
       <h2 id="setupTitle81">Set up your player profile</h2>
-      <p>Choose a permanent username and a starting Elo. Your ratings will adjust as you play.</p>
+      <p>Other players see your permanent username. Pick the closest starting Elo. Your rating adjusts as you play.</p>
       <label for="name81">Public username</label>
       <input id="name81" maxlength="20" minlength="3" pattern="[a-zA-Z][a-zA-Z0-9_]{2,19}" placeholder="Your chess name" autocomplete="nickname" required>
       <small>Use 3–20 letters, digits or underscores. Start with a letter and avoid names beginning with Guest.</small>
@@ -14,6 +14,18 @@
         <label><input type="radio" name="skill" value="1200"> Experienced <b>1200</b></label>
         <label><input type="radio" name="skill" value="1600"> Advanced <b>1600</b></label>
       </fieldset>
+      <small>New to chess? Start at 400. Choose 800 if you know the rules, 1200 if you regularly spot tactics or 1600 for advanced play.</small>
+      <label>What would you like to improve?
+        <select name="goal240">
+          <option value="">Choose for my level (optional)</option>
+          <option value="basics">Stop losing pieces</option>
+          <option value="tactics">Calculate tactics</option>
+          <option value="openings">Learn openings</option>
+          <option value="strategy">Understand strategy</option>
+          <option value="endings">Practice endgames</option>
+          <option value="balanced">All-around play</option>
+        </select>
+      </label>
       <small>Eqqo, our founder, will be your first friend and send you a welcome message. You can unfollow anytime in Friends.</small>
       <label class="affirm131"><input type="checkbox" name="age13" autocomplete="off" required><span>I am at least 13 years old and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of use</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <p id="setupStatus81" role="alert"></p>

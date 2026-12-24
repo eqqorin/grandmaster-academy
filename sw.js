@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "239";
+const cacheName = prefix + "240";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,6 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "growth240.css","growth240.js","options240.js","plan240.js",
   "assets/ground233.js?v=237","assets/ground233.css?v=234","launch230.js","launch230.css","move-guides225.js?v=238","move-guides225.css?v=238",
   "auth220.html", "member220.html", "setup220.html",
   "home208.js?v=210","layout206.css?v=236","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
@@ -53,7 +54,7 @@ const files = [
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
-  "journey123.js?v=170", "landing86.js?v=238", "languages90.json?v=105",
+  "journey123.js?v=170", "landing86.js?v=240", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=224",
   "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
@@ -91,6 +92,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
+  "growth240.css",
   "assets/ground233.js","assets/ground233.css","launch230.js","launch230.css","move-guides225.js","move-guides225.css",
   // Cache public sign-in assets for offline protected links. The page only
   // imports the controller and requests the dialog on an auth trigger.

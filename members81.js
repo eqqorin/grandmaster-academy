@@ -21,7 +21,7 @@ export function lockScreen(){
   const retry=el("retry81");
   if(retry)retry.hidden=true;
 }
-export async function verifyProfile(api,clear) {
+export async function verifyProfile(api,clear,onPlan) {
   const member=await api("/rest/v1/rpc/academy_membership",{});
   if(member?.verified!==true)throw Error("Please confirm your email.");
   if(member.handle)return;
@@ -81,6 +81,7 @@ export async function verifyProfile(api,clear) {
           localStorage.setItem(prefix+"intro","true");
           localStorage.setItem(prefix+"rating",String(rating));
         }catch{}
+        onPlan?.({rating,goal:form.elements.goal240?.value||({400:"basics",800:"tactics",1200:"openings",1600:"strategy"})[rating]});
         finish(true);
       }catch(error){
         if(error.expired){clear();finish(false);return;}

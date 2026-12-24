@@ -3,6 +3,9 @@ import { ageScreen } from "./age131.js?v=132";
 import { project, publishable } from "./config.js?v=warm1";
 // The public login form never needs the chess library or opening editor.
 let normalize;
+function funnel240(step,token){
+  import("./growth240.js").then(m=>m.log(step,token)).catch(()=>{});
+}
 const auth = await loadFragment("auth220.html");
 window.publicLocale90?.bindAuth(auth);
 if(window.academyLocalProfile !== "guest"){
@@ -312,11 +315,14 @@ async function connected(value,persist=el("stay108")?.checked) {
   el("code").value = el("playerPassword").value = "";
   info("Signed in as " + session.user.email);
   el("credentials").hidden = true;
-  const firstVisit=await verifyProfile(api,clear);
+  funnel240("verified",value.access_token);
+  let plan;
+  const firstVisit=await verifyProfile(api,clear,choice=>{plan=choice});
   if (session?.user?.id !== value.user.id) return;
   await prepareViews(auth,firstVisit===true);
   el("authPrompt").hidden=true;
   if (session?.user?.id !== value.user.id) return;
+  import("./plan240.js").then(m=>m.initPlan(firstVisit,plan)).catch(()=>{});
   bindMemberControls();
   el("sync").hidden=false;
   // Finish onboarding on Home, before entry scripts read the callback URL.
@@ -681,6 +687,7 @@ if (
   }
   function showAuthForm(joining) {
     age.show(joining);
+    if(joining)funnel240("signup");
     if(popup){
       const title=el("authTitle90");
       title.dataset.t=joining?"register":"login";
@@ -688,7 +695,7 @@ if (
     }
     const password = el("playerPassword"), switcher = el("switchAuth");
     el("authPrompt").textContent = joining
-      ? "Create your free account to play and train."
+      ? "Get training matched to your level and track progress from your first signed-in session. Free, no card required."
       : "Sign in to play and train.";
     login.hidden = joining;
     login.type = joining ? "button" : "submit";
@@ -884,6 +891,7 @@ if (
         if (session) throw Error("Please sign out first.");
         if (!age.permit(provider)) return;
         loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
+        if(login.hidden)funnel240("submitted");
         const challenge=await beginSignIn(provider);
         const params = new URLSearchParams({
           provider,
@@ -947,6 +955,7 @@ if (
           : {email,password},
       );
       el("playerPassword").value = "";
+      if(register)funnel240("submitted");
       if (data.access_token) return await connected(data);
       if (!register) throw Error("Sign-in failed. Please try again.");
       // loginRoute(true) preserved any invitation before the request. Replace
