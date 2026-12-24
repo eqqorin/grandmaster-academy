@@ -24,6 +24,7 @@ export function setupActivity({
     feedback = el("scopeFeedback"),
     refreshButton = el("refreshActivity"),
     status = el("activityStatus"),
+    daily = el("dailyTurns235"),
     data = el("activityData"),
     prefs = el("activityPrefs"),
     notifyPeople = el("notifyPeople"),
@@ -41,6 +42,12 @@ export function setupActivity({
     dismiss,
     mutedUntil = 0;
   const unread = new Set();
+  // Pending moves are obligations, not transient roster messages. Reading
+  // the panel must leave them visible until the server confirms a move.
+  function pendingTurns() {
+    return signedIn() && Number.isSafeInteger(current?.turns) && current.turns > 0 ? current.turns : 0;
+  }
+  const turnLabel = count => "Your move · " + count + " Daily game" + (count === 1 ? "" : "s");
   const storage = "gm-alerts-v1:" + window.academyLocalProfile;
   let options = {};
   try {
@@ -54,8 +61,10 @@ export function setupActivity({
     shown = "";
   };
   function badge() {
-    dot.hidden = !unread.size;
-    dot.textContent = unread.size > 9 ? "9+" : String(unread.size);
+    const turns = pendingTurns(), count = unread.size + turns;
+    dot.hidden = !count;
+    dot.textContent = count > 9 ? "9+" : String(count);
+    dot.toggleAttribute("data-turn", turns > 0);
     const state=!current ? "unknown" : current.queues.length ? "queue" :
       current.availability || (current.people.some(p=>!p.away)?"active":current.people.length?"away":"empty");
     const label=!signedIn() ? "Sign in to see player alerts" :
@@ -67,8 +76,8 @@ export function setupActivity({
     const ready=signedIn() && navigator.onLine && value!=="—";
     const summary=ready ? value+" online" : navigator.onLine ? "Count unavailable" : "Offline";
     const detail=ready && (state==="queue" || state==="away") ? summary+" · "+label : ready ? summary : label;
-    bell.title=detail;
-    bell.setAttribute("aria-label","Player alerts · "+detail+(unread.size?" · "+unread.size+" new":""));
+    bell.title=(turns ? turnLabel(turns)+" · " : "")+detail;
+    bell.setAttribute("aria-label","Player alerts · "+bell.title+(unread.size?" · "+unread.size+" new":""));
     const total=el("presence81");
     total.textContent=summary;
     total.toggleAttribute("data-count",ready);
@@ -161,6 +170,9 @@ export function setupActivity({
   function draw() {
     if (!current || !panel.open) return;
     const { people, queues, named } = current;
+    const turns = pendingTurns();
+    daily.hidden = !turns;
+    daily.textContent = turns ? turnLabel(turns) + " →" : "";
     const wait = el("waitingList"),
       online = el("onlineList");
     const oldFocus = document.activeElement?.getAttribute("data-alert-key");
@@ -266,6 +278,9 @@ export function setupActivity({
   function clear() {
     clearTimeout(expiry);
     current = null;
+    daily.hidden = true;
+    daily.textContent = "";
+    alerts(0, 0);
     window.dispatchEvent(new Event("queueSnapshot"));
     showStatus();
     read();
@@ -400,6 +415,12 @@ export function setupActivity({
     }
   };
   bell.onclick = el("activityOpen").onclick = () => open();
+  daily.onclick = () => {
+    if (!pendingTurns() || window.inMatch) return;
+    panel.close();
+    if (view === "online") el("dailyRefresh").click();
+    else page("online");
+  };
   el("activityDismiss").onclick = hide;
   el("closeActivity").onclick = () => panel.close();
   refreshButton.onclick = refresh;
@@ -442,6 +463,7 @@ export function setupActivity({
     pause();
   });
   window.addEventListener("online", refresh);
+  window.addEventListener("dailyPosition235", refresh);
   window.addEventListener("offline", () => {
     pause();
     status.textContent = "Offline. Reconnect to refresh.";

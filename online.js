@@ -659,7 +659,11 @@ export function prepareSearch({seconds,inc,rated}) {
 // Quick starts require an explicit Home action. Refresh the lobby first so a
 // pending match or an invitation takes priority. Never auto-queue on a URL.
 export function quickStart(seconds, friend = false, inc = 0, rated = false) {
-  if (window.inMatch || visible || !clockGroups[pool(seconds,inc)]?.some(([s,i])=>s===seconds && i===inc)) return;
+  if (window.inMatch || visible) return;
+  // Match the lobby's half-minute live clock steps and exact Daily presets.
+  const live = Number.isInteger(seconds) && seconds >= 30 && seconds <= 10800 &&
+    seconds % 30 === 0 && Number.isInteger(inc) && inc >= 0 && inc <= 60;
+  if (!live && !clockGroups.Daily.some(([s,i])=>s===seconds && i===inc)) return;
   if (!signedIn()) return page("account");
   const ranked = !friend && rated === true;
   searchPreset = { seconds, inc, rated: ranked, start: friend ? "invite" : ranked ? "rated" : "casual",
@@ -831,6 +835,8 @@ function showGame(next, latency, measurement={}) {
     el("invitationForm").classList.remove("incoming");
   }
   window.inMatch = !!live() && game.seconds<86400;
+  if (game.seconds >= 86400 && (switched || paired || opponentMoved || endedNow))
+    window.dispatchEvent(new Event("dailyPosition235"));
   if (switched) reconnectDelay = 1000;
   if (game.result) disconnect();
   else if (switched || ((!socket || socket.readyState === 3) && performance.now() >= nextSocketAt)) {

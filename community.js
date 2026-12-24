@@ -355,6 +355,7 @@ const alertButton = button(el("dashboard62") || el("home"), "", () =>
   page("online"),
 );
 alertButton.id = "turnAlert66";
+el("times232").before(alertButton);
 alertButton.hidden = true;
 alertButton.setAttribute("aria-live", "polite");
 const playNav = document.querySelector('[data-destination="online"]');
@@ -363,7 +364,7 @@ function alerts(turns, invites) {
   alertButton.textContent =
     [
       turns
-        ? "Your turn · " + turns + " Daily game" + (turns === 1 ? "" : "s")
+        ? "Your move · " + turns + " Daily game" + (turns === 1 ? "" : "s")
         : "",
       invites ? invites + " new invitation" + (invites === 1 ? "" : "s") : "",
     ]
@@ -437,7 +438,6 @@ window.addEventListener("visit", ({ detail }) => {
   if (detail !== "online") clearInvite();
   if (detail === "circle") friends();
   if (detail === "home") activity.refresh();
-  if (detail === "online") alerts(0, 0);
 });
 window.addEventListener("identityChanged", () => {
   verifyWelcome=false;

@@ -59,7 +59,9 @@ for (const avatar of (globalThis.academyViews ?? document).querySelectorAll(".av
 
 function board(id, fen, black = false) {
   const root = el(id);
-  if (root.dataset.fen === fen && root.dataset.side === (black ? "b" : "w")) return;
+  const style = document.body.dataset.pieceStyle || "";
+  if (root.dataset.fen === fen && root.dataset.side === (black ? "b" : "w") &&
+      root.dataset.pieceStyle === style) return;
   const g = new Chess(fen), frag = document.createDocumentFragment();
   for (let n = 0; n < 64; n++) {
     const i = black ? 63 - n : n;
@@ -77,12 +79,47 @@ function board(id, fen, black = false) {
   root.replaceChildren(frag);
   root.dataset.fen = g.fen();
   root.dataset.side = black ? "b" : "w";
+  root.dataset.pieceStyle = style;
 }
 const local = key => {
   try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
 };
 let clock = 600, increment = 0, active = false, queues = [], named = false, player = "";
 const times = el("times232"), mode = el("mode232"), expand = el("expand232");
+const custom = el("customTime235"), clockForm = el("timeForm235");
+const minutes = el("minutes235"), extraSeconds = el("increment235");
+function showCustom(show) {
+  clockForm.hidden = !show;
+  custom.setAttribute("aria-expanded", String(show));
+  if (show) {
+    minutes.value = clock < 86400 ? clock / 60 : 10;
+    extraSeconds.value = increment;
+    minutes.focus();
+  }
+}
+function selectClock(seconds, inc) {
+  showCustom(false);
+  setClock(seconds, inc);
+  if (!active && !window.inMatch) window.lobby85?.choose(seconds, inc, false);
+}
+function applyCustom() {
+  if (clockForm.hidden) return true;
+  if (!clockForm.reportValidity()) return false;
+  selectClock(minutes.valueAsNumber * 60, extraSeconds.valueAsNumber);
+  return true;
+}
+custom.onclick = () => showCustom(clockForm.hidden);
+clockForm.onsubmit = event => {
+  event.preventDefault();
+  if (applyCustom()) custom.focus({preventScroll:true});
+};
+clockForm.onkeydown = event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    showCustom(false);
+    custom.focus();
+  }
+};
 const presets = [];
 for(const [label,slots] of Object.entries(clockGroups)){
   const row=document.createElement("div"), title=document.createElement("strong");
@@ -100,7 +137,7 @@ for(const [label,slots] of Object.entries(clockGroups)){
     button.textContent=s>=86400?s/86400+"d":s===30?"30s":s/60+(i?"+"+i:"");
     button.title=label+" · "+formatClock(s,i);
     button.setAttribute("aria-label",button.title);
-    button.onclick=()=>setClock(s,i);
+    button.onclick=()=>selectClock(s,i);
     presets.push([button,s,i]);
     row.append(button);
   }
@@ -125,8 +162,13 @@ function setClock(seconds,inc=increment) {
   recommend();
 }
 mode.onchange=()=>setClock(clock);
-el("start78").onclick = () => active ? page("online") : quickStart(clock,false,increment,mode.value==="rated");
-el("friend78").onclick = () => quickStart(clock,true,increment);
+el("start78").onclick = () => {
+  if (active) return page("online");
+  if (applyCustom()) quickStart(clock,false,increment,mode.value==="rated");
+};
+el("friend78").onclick = () => {
+  if (applyCustom()) quickStart(clock,true,increment);
+};
 el("me78").onclick = () => player ? window.openAcademyPlayer(player) : page("account");
 
 function recommend() {
@@ -376,6 +418,16 @@ async function reloadHome(force=false) {
 }
 board("homePreview184",new Chess().fen());
 board("recBoard78",new Chess().fen());
+// Settings can change while the Home view is detached. Preserve each preview's
+// position and orientation, and leave player photos intact.
+window.addEventListener("save85", () => {
+  if (el("homePreview184").dataset.pieceStyle === (document.body.dataset.pieceStyle || "")) return;
+  const home = el("home");
+  for (const preview of home.querySelectorAll(".wood78[data-fen]"))
+    board(preview.id, preview.dataset.fen, preview.dataset.side === "b");
+  for (const piece of home.querySelectorAll(".avatar78 > svg"))
+    piece.replaceWith(window.academyPiece(4));
+});
 identity();
 setClock(clock);
 window.addEventListener("visit",({detail})=>{

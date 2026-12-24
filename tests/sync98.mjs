@@ -251,6 +251,56 @@ test("Single training records restore on an otherwise unused returning profile e
   }
 });
 
+test("Studio edits survive an immediate reload and a second device update before any lessons",async()=>{
+  const shared=new Map(), first=tab(shared,alpha);
+  first.write("gm-study",baseStudy());
+  await first.logic.enableAutoSync();await first.logic.autoSave();
+  assert.equal(first.calls.length,1);
+  const sound={names:["Zen Focus","Academy Hall"]};
+  const edits={theme:"sage",piece:"frost",audio:{pack:"Zen Focus",fast:"Zen Focus",muted:true,volume:.3}};
+  first.write("gm-appearance",edits); // Reload before the debounced upload.
+  const reloaded=tab(shared,alpha,plain(first.env.remote));
+  reloaded.env.window.academySound=sound;
+  assert.equal(reloaded.logic.prepareProfile98(alpha),false);
+  await reloaded.logic.enableAutoSync();await reloaded.logic.autoSave();
+  assert.equal(reloaded.calls.length,1);
+  assert.deepEqual(reloaded.calls[0]["gm-appearance"],edits);
+  const remote=plain(reloaded.env.remote);
+  remote.revision++;
+  const updated={theme:"crimson",piece:"sovereign",audio:{...edits.audio,pack:"Academy Hall",muted:false}};
+  remote.payload["gm-appearance"]=updated;
+  const linked=tab(shared,alpha,remote);
+  linked.env.window.academySound=sound;
+  assert.equal(linked.logic.prepareProfile98(alpha),false);
+  await linked.logic.enableAutoSync();await linked.logic.autoSave();
+  assert.equal(linked.calls.length,0);
+  assert.equal(linked.env.reloads,1);
+  assert.deepEqual(linked.read("gm-appearance"),updated);
+  assert.deepEqual(linked.read("gm-study"),baseStudy());
+  const again=tab(shared,alpha,remote);
+  again.env.window.academySound=sound;
+  await again.logic.enableAutoSync();await again.logic.autoSave();
+  assert.equal(again.env.reloads,0);
+  assert.equal(again.calls.length,0);
+  assert.match(again.info.cloudInfo.textContent,/synced/i);
+});
+
+test("Simultaneous Studio edits on two devices pause without overwriting either copy",async()=>{
+  const shared=new Map(), first=tab(shared,alpha);
+  await first.logic.enableAutoSync();await first.logic.autoSave();
+  first.write("gm-appearance",{piece:"frost"});
+  const remote=plain(first.env.remote);
+  remote.revision++;
+  remote.payload["gm-appearance"]={piece:"artisan"};
+  const other=tab(shared,alpha,remote);
+  await other.logic.enableAutoSync();await other.logic.autoSave();
+  assert.equal(other.calls.length,0);
+  assert.equal(other.env.reloads,0);
+  assert.match(other.info.cloudInfo.textContent,/paused/i);
+  assert.equal(other.read("gm-appearance").piece,"frost");
+  assert.equal(remote.payload["gm-appearance"].piece,"artisan");
+});
+
 test("Revision checks preserve newer remote progress and skip autosaves in a live game",async()=>{
   const shared=new Map(),t=tab(shared,alpha);
   t.write("gm-study",baseStudy());

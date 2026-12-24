@@ -445,11 +445,20 @@ async function enableAutoSync() {
   if (remote) {
     const cloud = validate(remote.payload);
     const last = prior(owner);
-    if (comparable(cloud) !== comparable(local)) {
-      if (last && remote.revision > last.revision && last.content === comparable(local) &&
-          keys.every(k => k in cloud) && !pristine(cloud)) {
+    const cloudContent = comparable(cloud), localContent = comparable(local);
+    if (cloudContent !== localContent) {
+      // A player can customize the board before completing any training.
+      // Only accept a one-sided change against a confirmed revision.
+      const appearanceOnly = Object.hasOwn(cloud, "gm-appearance") &&
+        comparable({...local, "gm-appearance":cloud["gm-appearance"]}) === cloudContent;
+      if (last && remote.revision > last.revision && last.content === localContent &&
+          keys.every(k => k in cloud) && (appearanceOnly || !pristine(cloud))) {
         resetAutoSync();
-        restore(cloud, owner, true);
+        if (appearanceOnly) {
+          localStorage.setItem("gm-appearance", JSON.stringify(cloud["gm-appearance"]));
+          remember(owner, remote);
+          location.reload();
+        } else restore(cloud, owner, true);
         return;
       }
       // A new member's first rating may arrive between the initial backup and
@@ -457,9 +466,9 @@ async function enableAutoSync() {
       // confirmed snapshot. Never replace existing training with an empty copy.
       const firstRating = !cloud.training85 && local.training85?.ratings85 &&
         Object.keys(local.training85).length===1 &&
-        comparable({...local,training85:undefined})===comparable(cloud);
-      if (!last || last.revision !== remote.revision || last.content !== comparable(cloud) ||
-          (pristine(local) && !firstRating)) return conflict(local, cloud);
+        comparable({...local,training85:undefined})===cloudContent;
+      if (!last || last.revision !== remote.revision || last.content !== cloudContent ||
+          (pristine(local) && !firstRating && !appearanceOnly)) return conflict(local, cloud);
       syncOwner = owner;
       syncBase = syncJSON(cloud);
       if(firstRating)soon85();
