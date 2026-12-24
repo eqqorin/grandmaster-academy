@@ -506,7 +506,7 @@ async function send246(op,args){
     headers:{apikey:publishable,Authorization:'Bearer '+token,'Content-Type':'application/json'},
     body:JSON.stringify(args)
    });
-   if(response.ok)return await response.json();
+   if(response.ok){const receipt=await response.json();if(receipt?.ack===args.key)return receipt;throw Error()}
    if(response.status!==404&&response.status<500)throw new RangeError('Review rejected');
   }catch(e){if(e instanceof RangeError)throw e}
   if(!signedIn()||window.inMatch||window.academyLocalProfile!==owner)throw Error();
@@ -524,7 +524,7 @@ if(devices){
  window.addEventListener('archive246',({detail})=>{
    if(detail.owner===owner)devices.submit(detail.op,detail.data,detail.key).catch(()=>{});
  });
- window.addEventListener('completed246',async({detail:{rows,side,depth,elo,result,engine}})=>{
+ window.addEventListener('completed246',async({detail:{rows,side,depth,elo,result,engine,cached}})=>{
    if(!signedIn()||!rows?.length||window.inMatch)return;
    try{
     const game=new Chess(rows[0].fen);
@@ -539,8 +539,9 @@ if(devices){
        data.feedback=feedback;
        data.engine='Stockfish 19 '+engine;
        data.start=rows[0].fen;
-       if(['1-0','0-1','1/2-1/2'].includes(result))data.result=result;
-       data.summary=[feedback.range+' · '+feedback.skill,feedback.summary,...feedback.moments.map(m=>m.number+m.san+' · '+m.question+' '+m.lesson),'Practice · '+feedback.drill].join('\n');
+       // Cached reviews must sync directly, including on a device without the Edge service.
+       if(!cached&&['1-0','0-1','1/2-1/2'].includes(result))data.result=result;
+       data.summary=[rows.filter(r=>r.side===side).length+' moves reviewed · '+feedback.range+' · '+feedback.skill,feedback.summary,...feedback.moments.map(m=>m.number+m.san+' · '+m.question+' '+m.lesson),'Practice · '+feedback.drill].join('\n');
       }
      }catch{/* Retain the standard engine note if the optional module is offline. */}
     }
