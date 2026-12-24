@@ -871,6 +871,16 @@ async function check(browser,w,homeOnly=false){
       const plan=JSON.parse(localStorage.getItem(key+'session'));
       return history.games.some(g=>g.themes.includes('Prevent checkmate'))&&new Set(plan.ids).size===5;
     }));
+    const report257=page.locator('#summary257');
+    await report257.locator('summary').first().click();
+    await report257.getByText('Improvements',{exact:true}).waitFor();
+    assert.match(await report257.innerText(),/Remaining weaknesses/);
+    assert.match(await report257.innerText(),/Next week’s goals/);
+    await report257.getByLabel('Report week').selectOption('1');
+    assert.match(await report257.innerText(),/Completed week/);
+    assert(await report257.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await report257.getByLabel('Report week').selectOption('0');
+    await report257.locator('summary').first().click();
     await page.locator('#plan243 summary').first().click();
     await page.locator('#myStudy243').getByText(/1 · Move/).first().click({timeout:5500});
     assert.equal(await page.locator('#myStudy243 [data-cell]').count(),64);

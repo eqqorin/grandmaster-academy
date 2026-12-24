@@ -442,3 +442,37 @@ test('coach progress compares distinct games and adapts tomorrow without changin
  assert.equal(locked.nextShare,2);
  assert.equal(selectDaily({...context,history:retry,day:day+1}).share,2);
 });
+
+test('weekly report compares distinct games by first review, tracks goals and handles sparse history',async()=>{
+ const {weeklyReport,monday}=await import('../weekly257.mjs');
+ const {mergeCoach254}=await import('../devices246.js');
+ const start=Date.UTC(2026,11,21)/86400000;
+ assert.equal(monday(start+6),start);
+ assert.equal(monday(start+7),start+7);
+ const game=(day,i,themes)=>({id:'a.'+i,at:new Date(2026,11,21+day,12).getTime(),themes});
+ const mate='Prevent checkmate',fork='Knight fork';
+ const games=[game(-7,1,[mate,mate]),game(-4,2,[mate]),game(-1,3,[mate]),
+   game(0,4,[fork]),game(1,5,[fork]),game(2,6,[mate])];
+ const trials=Array.from({length:10},(_,i)=>({id:'p'+i,day:start+(i<5?-1:i%3),ok:i>=3,at:i}));
+ const report=weeklyReport({games:[...games,games[5]],trials:[...trials,trials[9]]},start+3);
+ assert.equal(report.current.n,3);assert.equal(report.prior.n,3);
+ assert.equal(report.current.days,3);assert.equal(report.current.clean,5);
+ assert.match(report.improvements.join(' '),/Mate prevention.*100%.*33%/);
+ assert.match(report.improvements.join(' '),/First-try puzzle solves rose/);
+ assert.match(report.weaknesses[0],/Knight forks.*2 of 3.*More frequent/);
+ assert.match(report.goals[2],/Knight forks/);
+ assert(report.progress.every(g=>g.met===undefined&&g.status==='Met'));
+ assert.equal(weeklyReport({games},start+3,1).current.n,3);
+ assert.equal(weeklyReport({games},start+7).current.n,0);
+ assert.equal(weeklyReport({games},start+1).current.n,2);
+ assert.match(weeklyReport({games},start+1).improvements[0],/three different games/);
+ assert.equal(weeklyReport({},start).goals.length,3);
+ const now=new Date(2026,11,25,18).getTime();
+ const batch=Array.from({length:20},(_,i)=>game(3,i+7,[mate]));
+ const merged=mergeCoach254(mergeCoach254(null,{games},now),{games:batch},now);
+ assert.equal(merged.games.length,20);
+ assert.equal(weeklyReport(merged,start+4).current.n,23);
+ const revised=mergeCoach254(merged,{games:[game(4,1,[fork])]},now);
+ assert.equal(weeklyReport(revised,start+4).prior.n,3);
+ assert.equal(weeklyReport(revised,start+4).current.n,23);
+});
