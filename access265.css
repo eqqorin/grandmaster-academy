@@ -1,0 +1,11 @@
+#coach :is(#weeklyFive265,#coachMail265,#studyTest265),#accountMail265{min-width:0;scroll-margin-top:85px}
+#coach :is(#weeklyFive265,#coachMail265){margin:12px 0}
+#coach #studyTest265:empty,#accountMail265:empty{display:none}
+#coach :is(#weeklyFive265,#coachMail265) summary,#accountMail265 summary,.reviewAdults265 summary{cursor:pointer;min-height:44px;line-height:1.45;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
+.reviewAdults265,.reviewAdults265 *{max-width:100%;overflow-wrap:anywhere;min-width:0}
+.reviewAdults265 label{display:block;margin:12px 0}
+.reviewAdults265 button{min-height:44px;white-space:normal;height:auto;margin:4px 6px 4px 0}
+.reviewAdults265 .decision265{padding:16px 0;border-top:1px solid var(--ui-line)}
+#coach #weeklyFive265{container-type:inline-size}
+#coach :is(#summary257,#plan84,#apply264){scroll-margin-top:84px}
+@media(max-width:600px){.reviewAdults265 button{display:block;width:100%}}

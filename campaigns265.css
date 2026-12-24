@@ -1,0 +1,85 @@
+/* Scoped to the two opt-in surfaces. Use each host's existing palette. */
+.campaigns265 {
+  --mail-line:var(--ui-line,#425463);
+  --mail-text:var(--ui-text,#f3f6f0);
+  --mail-tone:var(--ui-muted,#bfcec9);
+  --mail-panel:var(--ui-panel,#192831);
+  --mail-action:var(--ui-accent,#f0d194);
+  color:var(--mail-text);font:400 16px/1.5 var(--studio-font,system-ui,sans-serif);
+  border-block:1px solid var(--mail-line);margin-block:12px;
+  min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:start;container-type:inline-size
+}
+.learning244 .campaigns265 {
+  --mail-line:#48615b;--mail-text:#f3f6f0;--mail-tone:#bfd1c9;
+  --mail-panel:#1b302c;--mail-action:#f0d194
+}
+.campaigns265 *{box-sizing:border-box;min-width:0}
+.campaigns265 summary {
+  cursor:pointer;display:list-item;min-height:46px;line-height:1.4;
+  padding:12px 2px;color:var(--mail-action);font-weight:700;touch-action:manipulation
+}
+.campaigns265 summary::marker{color:var(--mail-action)}
+.campaigns265 .mailTitle265{font-size:16px;line-height:1.4;color:var(--mail-text)}
+.campaigns265 .mailMeta265 {
+  color:var(--mail-tone);font-size:14px;font-weight:500;
+  display:inline-block;margin-inline-start:12px
+}
+.campaigns265 .mailBody265{padding:0 2px 16px}
+.campaigns265 .mailStatus265:not(:empty),.campaigns265 .mailBody265 p.mailNotice265 {
+  padding:10px 14px;margin:4px 0 14px;line-height:1.5;border-inline-start:3px solid var(--mail-action);
+  color:var(--mail-text);background:var(--mail-panel);font-size:15px
+}
+.campaigns265 .mailBody265 p{font:inherit;color:var(--mail-text);margin:0 0 8px;max-width:64ch}
+.campaigns265 .mailBody265 small,.campaigns265 .mailBody265 .mailLimit265 {
+  display:block;color:var(--mail-tone);font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal
+}
+.campaigns265 .mailBody265 fieldset{border:0;padding:0;margin:16px 0 0;min-inline-size:0}
+.campaigns265 .mailBody265 legend,.campaigns265 .mailBody265 .zone265>span {
+  color:var(--mail-text);font-size:15px;line-height:1.5;font-weight:650;padding:0;margin:0 0 8px
+}
+.campaigns265 .topics265{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,266px),1fr))}
+.campaigns265 .topic265 {
+  background:var(--mail-panel);border:1px solid var(--mail-line);border-radius:12px;
+  display:flex;flex-direction:column;justify-content:space-between;padding:0 14px
+}
+.campaigns265 .topic265:has(input:checked){border-color:var(--mail-action);box-shadow:inset 0 0 0 1px var(--mail-action)}
+.campaigns265 .topic265 .choice265 {
+  display:flex;align-items:flex-start;gap:12px;min-height:48px;
+  padding:15px 0 12px;margin:0;flex:1;font-size:16px;color:var(--mail-text)
+}
+.campaigns265 .topic265 label.choice265{cursor:pointer}
+.campaigns265 .topic265 strong{display:block;font-weight:700;font-size:16px;line-height:1.4;color:var(--mail-text);margin:0 0 4px}
+.campaigns265 .topic265 label input[type=checkbox] {
+  appearance:auto!important;display:block;flex:0 0 21px;width:21px!important;
+  height:21px!important;min-height:21px!important;margin:1px 0 0!important;
+  padding:0!important;accent-color:var(--mail-action);cursor:pointer;opacity:1
+}
+.campaigns265 .mailPreview265{border-top:1px solid var(--mail-line);margin:0;padding:0}
+.campaigns265 .mailPreview265 summary{font-size:14px;padding:12px 0}
+.campaigns265 .sample265{padding:12px 0 15px;border-top:1px solid var(--mail-line)}
+.campaigns265 .mailBody265 .sample265 p{font-size:15px;margin:6px 0 8px}
+.campaigns265 .mailBody265 .zone265{display:grid;gap:4px;margin:18px 0 14px;max-width:100%}
+.campaigns265 .zone265 select {
+  display:block;width:min(100%,380px);min-height:46px;max-width:100%;margin:0;
+  font-size:16px;padding:8px 12px;border-radius:8px;color:var(--mail-text);
+  background:var(--mail-panel);border:1px solid var(--mail-line)
+}
+.campaigns265 .mailActions265{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.campaigns265 .mailEligibility265{padding:12px;margin:12px 0;border:1px solid var(--mail-line);border-radius:10px}
+body .campaigns265 .mailBody265 button {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;margin:0;padding:10px 16px;max-width:100%;height:auto;
+  border-radius:9px;white-space:normal;overflow-wrap:anywhere;font:inherit;font-weight:650;
+  color:var(--mail-text);background:var(--mail-panel);border:1px solid var(--mail-line)
+}
+body .campaigns265 .mailBody265 button.mailSave265:enabled {
+  background:#f1cf8d!important;color:#17212b!important;border-color:transparent!important
+}
+body .campaigns265 .mailBody265 button:disabled{opacity:.7;cursor:default}
+body .campaigns265 .mailBody265 button:enabled:hover {border-color:var(--mail-action)}
+body .campaigns265 :is(button,input,select,summary):focus-visible{outline:3px solid var(--mail-action);outline-offset:2px}
+@container(max-width:480px){
+  .campaigns265 .mailMeta265{display:block;margin:2px 0 0 18px}
+  .campaigns265 .mailActions265 button{width:100%}
+}
+@media(forced-colors:active){.campaigns265 .topic265:has(input:checked){outline:2px solid Highlight}}

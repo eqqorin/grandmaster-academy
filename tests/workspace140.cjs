@@ -16,6 +16,7 @@ async function check(browser,w,homeOnly=false){
   let active=false,fixtureAdmin=false;const db=new Map();
   let delayed264=null;
   const requests264=[];
+  let topics265=[],league265=false,study265='active';
   // A remembered v233 sound setting used to fail backup validation before
   // the dashboard could open. Simulate a temporary outage on the first load.
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
@@ -44,6 +45,27 @@ async function check(browser,w,homeOnly=false){
         {id:2,theme:'Prevent checkmate',tier:1,prompt:'A knight checks. What can save the king?',options:['Capture','Block'],retained:0};
     }
     if(p.endsWith('/academy_save246')&&req.method()==='POST')json=req.postDataJSON().expected+1;
+    if(p.endsWith('/academy_campaigns265')&&req.method()==='POST'){
+      const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
+      if(op==='save')topics265=args.topics;
+      if(op==='off')topics265=[];
+      json={eligible:true,parent:true,topics:topics265,zone:'UTC',blocked:false,delivery:false};
+    }
+    if(p.endsWith('/academy_retention265')&&req.method()==='POST'){
+      const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
+      if(op==='leave')study265='off';
+      json=op==='stats'?{runs:[],day:'2026-12-24'}:{state:study265,test:'practice',show:false};
+    }
+    if(p.endsWith('/academy_eligibility265')&&req.method()==='POST')json={rows:[],delivery:false};
+    if(p.endsWith('/academy_league265')&&req.method()==='POST'){
+      const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
+      if(op==='join')league265=args.share;
+      if(op==='withdraw')league265=false;
+      if(op==='play'){assert.equal(args.step,1);assert.equal(args.move,'d1d8')}
+      json={week:'2026-12-21',eligible:true,joined:op!=='read',live:false,
+        attempts:op==='play'?1:0,score:op==='play'?1:0,correct:op==='play'?true:undefined,
+        sharing:league265,alias:'Knight Example',prompt:'Find mate in one.',fen:'6k1/5ppp/8/8/8/8/2K5/3R4 w - - 0 1'};
+    }
     if(p.endsWith('/academy_progress263')&&req.method()==='POST'){
       const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
       requests264.push({op,args});
@@ -310,6 +332,9 @@ async function check(browser,w,homeOnly=false){
         const score=page.locator('#admin115[open] .outcomes264');
         await score.getByText('24 / 100',{exact:true}).waitFor();
         await score.getByText('24 / 40',{exact:true}).waitFor();
+        await page.locator('#admin115 .results265').getByText('Coaching studies',{exact:true}).waitFor();
+        await page.locator('#admin115 .reviewAdults265 summary').click();
+        await page.locator('#admin115 .reviewAdults265').getByText(/No pending requests/).waitFor();
         assert(await score.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         assert(await learning.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         await page.keyboard.press('Escape');
@@ -1212,6 +1237,34 @@ async function check(browser,w,homeOnly=false){
     assert.equal(await page.locator('#reviewWorkspace').isVisible(),true);
     assert.deepEqual(errors,[]);
     console.log('PASS collection picker, side confirmation and immediate review exercise');
+    await page.evaluate(()=>window.page('coach'));
+    const mail265=page.locator('#coachMail265'),league=page.locator('#weeklyFive265');
+    await mail265.locator('summary').first().click();
+    await mail265.getByText(/Delivery is paused. No study/).waitFor();
+    assert.equal(await mail265.locator('input:checked').count(),0);
+    await mail265.locator('input[value="weekly"]').check();
+    await click(mail265,'Save email preferences');
+    await mail265.getByText('Preferences saved. Delivery is paused.',{exact:true}).waitFor();
+    assert.deepEqual(topics265,['weekly']);
+    await click(mail265,'Turn off all study emails');
+    await mail265.getByText('All study emails are off.',{exact:true}).waitFor();
+    assert.deepEqual(topics265,[]);
+    await fit('Email controls');
+    await league.locator('summary').click();
+    await click(league,'Join weekly standings');
+    await league.locator('[data-sq="d1"]').click();
+    await league.locator('[data-sq="d8"]').click();
+    await click(league,'Submit move');
+    await league.getByText('Correct. One point earned.',{exact:true}).waitFor();
+    await fit('Weekly Five');
+    const shape265=await league.locator('.board265').boundingBox();
+    assert(shape265.width>220&&Math.abs(shape265.height-shape265.width)<3,JSON.stringify(shape265));
+    await click(league,'Withdraw from standings');
+    await league.getByText(/Only you can see it|Your result stays private|Join before your first move/).waitFor();
+    assert.equal(league265,false);
+    await page.locator('#studyTest265 summary').waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('PASS opt-in email settings, pause, unsubscribe, rank submission, withdrawal and coach studies');
     console.log('PASS width',w);
   }catch(e){
     console.error('Original failure', e);
