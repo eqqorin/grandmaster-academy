@@ -1,0 +1,40 @@
+GRANDMASTER ACADEMY     /     DEFENDING f7
+Classroom worksheet     /     10 minutes
+
+Set up 1.e4 e5 2.Qh5 Nc6 3.Bc4. Black moves next.
+
+1. If Black ignored White’s attack, which move would end the game?
+
+   ______________________________________________________________
+
+2. Write two ways to prevent that move. Draw a line to the square
+   each defender needs to guard or block.
+
+   A ______________________   B _________________________________
+
+3. Test 3...g6 4.Qf3. What changed? Which move blocks the new line?
+
+   ______________________________________________________________
+
+4. Explain the idea without using chess notation.
+
+   ______________________________________________________________
+
+   ______________________________________________________________
+
+After class, try a new position first without a hint.
+Free board at https://gmacademy.app/game-review/#defend
+
+Fold here before handing out the worksheet.
+------------------------------------------------------------------
+
+Teaching notes
+
+1. 3...Nf6? allows 4.Qxf7#.
+2. Among other legal defenses, 3...g6 closes a diagonal and 3...Qe7
+   guards f7. Accept any move that prevents every immediate mate.
+3. After 3...g6 4.Qf3, Black can play 4...Nf6 to block the f-file.
+4. A good answer names the threat and explains why it no longer works.
+
+Give one point each for the threat, a legal defense and its reason.
+Keep any notes local. No student names or accounts are required.

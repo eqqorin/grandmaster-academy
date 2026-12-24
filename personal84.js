@@ -1,7 +1,7 @@
 import {connectRecall} from "./recall258.js";
 import {renderMonthly262,renderWeekly,dailyGoals259,renderGoals259} from "./weekly257.mjs";
 import {mergeCoach254} from "./devices246.js";
-import {calendarDay,selectDaily} from "./daily254.mjs";
+import {calendarDay,selectDaily,dailyBank264,topicMotifs264,motifNames264} from "./daily254.mjs";
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
 import {guide84,startPlan84} from "./academy.js?v=170";
 import {puzzles} from "./library-data.js?v=76";
@@ -233,14 +233,9 @@ window.addEventListener("home84",({detail:data})=>{
 });
 home();
 
-const target={
-  "Prevent checkmate":"mateIn1","Missed checkmate":"mateIn2","Knight fork":"fork",
-  "Protect your pieces":"pin","Piece safety":"pin","Promotion":"pawnEndgame","King safety":"mateIn1",
-  "Find the capture":"skewer","Find a forcing check":"mateIn2","Endgame technique":"rookEndgame",
-  "Endgames":"pawnEndgame","Tactics":"fork","Openings":"discoveredAttack"
-};
+const target=topicMotifs264;
 const names={mateIn1:"mates in one",mateIn2:"mates in two",mateIn3:"mates in three",rookEndgame:"rook endings",
-  pawnEndgame:"pawn endings",fork:"forks",pin:"pins",skewer:"skewers",discoveredAttack:"discovered attacks",sacrifice:"sacrifices"};
+  pawnEndgame:"pawn endings",fork:"forks",pin:"pins",skewer:"skewers",discoveredAttack:"discovered attacks",sacrifice:"sacrifices",...motifNames264};
 function build(bank,weeklyTopic,supportTopic){
   seedCoach254();
   const [defaultTopic,defaultWhy]=insight(),t=tier();
@@ -352,7 +347,7 @@ async function workout(){
   }
   el("start84").disabled=true;
   try{
-    const bank=await puzzles();
+    const bank=dailyBank264(await puzzles());
     if(ticket!==serial)return;
     const plan=build(bank,goals?.weeklyTopic,goals?.supportTopic);
     const pending=plan.ids.filter(id=>!plan.done.includes(id)).map(id=>bank.find(r=>r[0]===id));

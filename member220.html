@@ -452,6 +452,10 @@
                 <button type="submit">Apply</button>
               </form>
               <button id="start78" class="green78" title="Find a casual match">Find opponent</button>
+              <div class="quick264" aria-label="Review and practice" role="group">
+                <button id="continue264" type="button" data-go="coach">Today’s training</button>
+                <button id="review264" type="button" data-go="importGame">Review a game</button>
+              </div>
             </div>
             </div>
             <div class="links78">
@@ -998,17 +1002,18 @@
         <small id="day84">Today’s training</small>
         <h3 id="goalTitle84">Building your plan…</h3>
         <progress id="dailyMeter254" aria-label="Daily puzzles solved" max="5" value="0"></progress>
-        <p id="why84"></p>
-        <section id="goals259" aria-label="Weekly goals and today’s actions" hidden></section>
-        <strong id="trendLead256"></strong>
-        <div id="trend256"></div>
-        <ol id="session84"></ol>
-        <small id="tomorrow254"></small>
         <div class="dailyActions254">
           <button class="primary" id="start84" disabled>Start training</button>
           <button type="button" id="review259" hidden>Choose a game to review</button>
           <button type="button" id="replay254" hidden>Replay my mistake</button>
         </div>
+        <p id="why84"></p>
+        <div id="apply264" hidden></div>
+        <section id="goals259" aria-label="Weekly goals and today’s actions" hidden></section>
+        <strong id="trendLead256"></strong>
+        <div id="trend256"></div>
+        <ol id="session84"></ol>
+        <small id="tomorrow254"></small>
       </article>
       <details id="recall258" class="panel" hidden>
         <summary>Quick lesson · Test your thinking</summary>
@@ -1132,6 +1137,7 @@
         <small>Choose your side to save missed moves for practice. Positive scores favor White.</small>
       </div>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
+      <article id="moment264" class="panel" hidden></article>
       <div id="reviewWorkspace" hidden>
         <div class="layout70">
           <div id="stage70">
@@ -1617,7 +1623,7 @@
     <button type="button" id="activityAccount" hidden></button>
   </dialog>
   <footer>
-    Grandmaster Academy · v263 <span class="info131"><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></span>
+    Grandmaster Academy · v264 <span class="info131"><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></span>
     <div class="social136" role="navigation" aria-label="Grandmaster Academy social profiles" dir="ltr">
       <a href="https://www.reddit.com/r/GrandmasterAcademy/" target="_blank" rel="noopener noreferrer" title="r/GrandmasterAcademy" aria-label="Reddit · r/GrandmasterAcademy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8 13.4 3.5l4 1"/><circle cx="19" cy="5" r="1.7"/><path d="M4 10.7a2.5 2.5 0 1 0-1.2 4.5C3 18.4 7 21 12 21s9-2.6 9.2-5.8a2.5 2.5 0 1 0-1.2-4.5C18.3 9 15.4 8 12 8s-6.3 1-8 2.7Z"/><path d="M9.1 17.2a6 6 0 0 0 5.8 0"/></g><circle cx="8.6" cy="13.3" r="1.45"/><circle cx="15.4" cy="13.3" r="1.45"/></svg><span>Reddit</span></a>
       <a href="https://discord.gg/VrzUCNQnGS" target="_blank" rel="noopener noreferrer" title="Grandmaster Academy" aria-label="Discord · Grandmaster Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.3 4.3A18 18 0 0 0 15.9 3l-.6 1.3a16.5 16.5 0 0 0-6.6 0L8.1 3a18 18 0 0 0-4.4 1.3A19 19 0 0 0 .8 17.7a17.4 17.4 0 0 0 5.5 2.8l1.2-1.9a11 11 0 0 1-2.1-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a11 11 0 0 1-2.1 1l1.2 1.9a17.4 17.4 0 0 0 5.5-2.8 19 19 0 0 0-2.9-13.4ZM8.2 14.8a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Zm7.6 0a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Z"/></svg><span>Discord</span></a>
@@ -1678,6 +1684,7 @@
   <script type="module" src="workspace140.js?v=195"></script>
   <script type="module" src="board-access144.js?v=180"></script>
   <script type="module" src="access202.js"></script>
+  <script type="module" src="replay264.js"></script>
   <script type="module" src="entry.js?v=206"></script>
   </template>
 </template>

@@ -2,6 +2,10 @@
 (() => {
   const el=id=>document.getElementById(id), root=el('landing86');
   let params=new URLSearchParams(location.search);
+  // A short-lived, same-tab intent survives email or OAuth callbacks without an open redirect.
+  if(params.get("next")==="gameReview"&&(params.has("account")||params.has("join"))&&!location.hash){
+    try{sessionStorage.setItem("reviewIntent264",String(Date.now()+30*60*1000))}catch{}
+  }
   const fragment=new URLSearchParams(location.hash.slice(1));
   // Route by known app destinations. Social apps add arbitrary tracking parameters.
   const reserved=["account","join","go","play","study","puzzle","lesson","player","friend","pick","daily",

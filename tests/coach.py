@@ -67,7 +67,28 @@ with sync_playwright() as pw:
     expect(a.locator('#trend80')).to_contain_text('tomorrow')
     a.click('#extra80')
     expect(a.locator('#lab')).to_be_visible()
-    expect(a.locator('#motif')).to_have_value('mateIn1')
+    def expect_defense():
+        expect(a.locator('#topic')).to_have_text('Prevent Mate')
+        expect(a.locator('#idea')).to_contain_text('Stop the immediate mate')
+        expect(a.locator('#battleBanner')).to_contain_text('Extra practice · Prevent checkmate')
+        assert a.evaluate("""async () => {
+          const {drills264}=await import('/drills264.mjs');
+          const {Chess}=await import('/assets/chess.mjs');
+          const row=drills264.find(r=>document.querySelector('#level').textContent.includes(r[0]));
+          if(!row||row[4]!=='preventMate')return false;
+          const board=new Chess(row[1]),fields=row[1].split(' ');
+          fields[1]=board.turn()==='w'?'b':'w';
+          fields[3]='-';
+          const mate=g=>g.moves().some(s=>s.endsWith('#'));
+          if(!mate(new Chess(fields.join(' '))))return false;
+          board.move(row[2][0]);
+          return !mate(board)&&!board.isCheckmate();
+        }""")
+    expect_defense()
+    a.evaluate("page('coach')")
+    a.locator('#coachTurn85').get_by_role('button',name='Practice weakness').click()
+    expect(a.locator('#lab')).to_be_visible()
+    expect_defense()
     print('PASS persisted plan, matched retry, spaced recall and targeted tactical exercise')
     a.evaluate("page('settings')")
     expect(a.locator('#pieceChoice')).to_have_value('vector')

@@ -1,17 +1,32 @@
+import {drills264} from "./drills264.mjs";
+
 // Calendar dates follow the player's device, even across daylight saving changes.
 export function calendarDay(date=new Date()){
  return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
 }
 const themes={
- "Prevent checkmate":["mateIn1","Before you move, look for the other side’s mating checks. Count your escape squares."],
+ "Prevent checkmate":["preventMate","Before you move, look for the other side’s mating checks. Count your escape squares."],
  "Missed checkmate":["mateIn1","Try each check. Can the king move, the attacker be captured or the check be blocked?"],
- "Knight fork":["fork","Look for a knight square that attacks two valuable pieces at once."],
- "Promotion":["pawnEndgame","Count the moves to promotion and check whether the king can catch the pawn."],
- "Find the capture":["skewer","List the captures on both sides. Look through a valuable piece to the target behind it."],
- "Find a forcing check":["mateIn2","List the checks first. Predict the strongest reply before choosing one."],
- "Endgame technique":["rookEndgame","Compare king activity and passed pawns before exchanging pieces."],
- "Improve the position":["pin","Look for a pinned defender. Which of your pieces can put more pressure on it?"]
+ "Knight fork":["knightFork","Look for a knight square that attacks two valuable pieces at once."],
+ "Promotion":["promotion","Compare your promotion choices and check the strongest reply."],
+ "Find the capture":["capture","List the captures on both sides. Check the strongest recapture before choosing."],
+ "Find a forcing check":["forcingCheck","List the checks first. Predict the strongest reply before choosing one."],
+ "Endgame technique":["endgame","Compare king activity and passed pawns before exchanging pieces."],
+ "Improve the position":["quietMove","Find a quiet move that improves a piece or creates a threat."]
 };
+export const topicMotifs264=Object.freeze({
+ ...Object.fromEntries(Object.entries(themes).map(([topic,[motif]])=>[topic,motif])),
+ "Protect your pieces":"pieceSafety","Piece safety":"pieceSafety","King safety":"preventMate",
+ Endgames:"endgame",Tactics:"fork",Openings:"openingTactic"
+});
+export const motifNames264=Object.freeze({
+ preventMate:"stopping mate",knightFork:"knight forks",promotion:"promotions",
+ capture:"captures",forcingCheck:"forcing checks",endgame:"endgames",quietMove:"quiet moves",
+ pieceSafety:"saving attacked pieces",openingTactic:"opening tactics",mateIn1:"mates in one"
+});
+// Keep the base bank available so an in-progress workout from a previous
+// release can still finish with exactly its five original IDs.
+export const dailyBank264=bank=>bank.concat(drills264);
 export function rankMistakes(games){
  const tally=new Map();
  for(const game of games.slice(0,20)){
@@ -64,18 +79,22 @@ export function explanation(focus,rating){
   rating<1600?"Compare two candidates and their replies.":rating<2000?"Calculate the best defense against each candidate.":"Evaluate the resulting positions before checking the solution.";
  return (count>1?"Recurring mistake":"First signal")+" · "+count+" of "+total+" reviewed "+(total===1?"game":"games")+". "+themes[topic][1]+" "+cue;
 }
-export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue,saved,weeklyTopic,supportTopic}){
+export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue=[],saved,weeklyTopic,supportTopic}){
  const ranked=trends256(history.games),focus=Object.hasOwn(themes,weeklyTopic)?{topic:weeklyTopic}:ranked[0];
  const puzzleMap=new Map(bank.map(row=>[row[0],row]));
  const usable=ids=>Array.isArray(ids)&&ids.length===5&&new Set(ids).size===5&&ids.every(id=>puzzleMap.has(id));
  const remote=history.workout?.day===day&&usable(history.workout.ids)?history.workout:null;
  const local=saved?.key==="daily254-"+day&&usable(saved.ids)?saved:null;
- const started=local?.started||local?.done.length;
+ const started=local?.started||local?.done?.length;
  const resume=remote|| (started?local:null);
- const topic=resume?resume.focus||local?.topic||"Daily practice":focus?.topic||defaultTopic;
+ const requested=resume?resume.focus||local?.topic||"Daily practice":focus?.topic||defaultTopic;
+ const priorMotif=resume&&puzzleMap.get(resume.ids[0])[4];
+ // A pre-upgrade attacking set must never be advertised as defensive practice.
+ const legacy=resume&&Object.hasOwn(topicMotifs264,requested)&&priorMotif!==topicMotifs264[requested];
+ const topic=legacy?"Saved practice":requested;
  const evidence=ranked.find(r=>r.topic===topic);
- const why=topic===weeklyTopic?"Weekly focus · "+themes[topic][1]:evidence?explanation(evidence,rating):resume?"Finish the set you started today. New reviews inform tomorrow’s set.":defaultWhy;
- let first=themes[topic]?.[0]||primary;
+ const why=topic===weeklyTopic&&themes[topic]?"Weekly focus · "+themes[topic][1]:evidence?explanation(evidence,rating):resume?"Finish the set you started today. New reviews inform tomorrow’s set.":defaultWhy;
+ let first=Object.hasOwn(topicMotifs264,topic)?topicMotifs264[topic]:primary;
  let second=ranked.map(r=>themes[r.topic][0]).find(m=>m!==first) || (secondary===first?(first==="fork"?"pin":"fork"):secondary);
  const support=themes[supportTopic]?.[0];
  if(support&&support!==first)second=support;
@@ -85,16 +104,31 @@ export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,pri
   first=puzzleMap.get(ids[0])[4];second=puzzleMap.get(ids[4])[4];
   share=ids.filter(id=>puzzleMap.get(id)[4]===first).length;
  }else{
+  const seen=new Set((history.trials||[]).filter(t=>t.day>=day-14).map(t=>t.id));
+  for(const id of history.workout?.ids||[])seen.add(id);
   for(const [motif,n] of [[first,share],[second,5-share]]){
    const target=Math.max(100,rating+difficulty256(history,puzzleMap,motif,day).adjustment);
-   const pool=bank.filter(r=>r[4]===motif).sort((a,b)=>Math.abs(a[3]-target)-Math.abs(b[3]-target)).slice(0,24);
-   if(pool.length<n)throw Error("Missing daily puzzle theme");
-   for(let i=0;i<n;i++)ids.push(pool[(day*5+i)%pool.length][0]);
+   const distance=r=>Math.abs(r[3]-target);
+   const rows=bank.filter(r=>r[4]===motif).sort((a,b)=>distance(a)-distance(b));
+   // Rotate among near-level options. Widen only enough to fill a sparse band.
+   if(rows.length<n)throw Error("Missing daily puzzle theme");
+   const limit=Math.max(150,distance(rows[n-1]));
+   const pool=rows.filter(r=>distance(r)<=limit||(!seen.has(r[0])&&distance(r)<=300))
+    .slice(0,24);
+   const priority=r=>(seen.has(r[0])?2:0)+(distance(r)>limit?1:0);
+   const rotated=[];
+   for(const rank of [0,1,2]){
+    const band=pool.filter(r=>priority(r)===rank);
+    if(!band.length)continue;
+    const offset=((day%band.length)+band.length)%band.length;
+    rotated.push(...band.slice(offset),...band.slice(0,offset));
+   }
+   for(const row of rotated.slice(0,n))ids.push(row[0]);
   }
  }
  const solved=new Set([...(local?.done||[]),...(remote?.done||[])]);
- const retry=queue.find(c=>c.theme===topic)||queue.find(c=>c.lost)||queue[0];
- const prior=local?.retry && (resume||local.topic===topic)?local.retry:null;
+ const retry=queue.find(c=>c.theme===topic)||(!themes[topic]&&!legacy&&(queue.find(c=>c.lost)||queue[0]));
+ const prior=local?.topic===topic&&queue.some(c=>c.fen===local.retry&&c.theme===topic)?local.retry:null;
  const difficulty=difficulty256(history,puzzleMap,first,day);
  return {ranked,share,difficulty,nextTopic:focus?.topic,nextShare:allocation256(ranked.find(r=>r.topic===focus?.topic)),day,key:"daily254-"+day,ids,done:ids.filter(id=>solved.has(id)),first,secondary:second,
   topic,focus:resume?resume.focus:focus?.topic||null,why,started:!!resume,start:resume?.start,

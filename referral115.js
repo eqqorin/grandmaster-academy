@@ -132,6 +132,11 @@ function sharing(card,data) {
   link.value=url.href;
   link.setAttribute("aria-label","Personal invitation link");
   link.onclick=()=>link.select();
+  const message="Join me for a game of chess at Grandmaster Academy!";
+  const preview=node(card,"details","refManual115");
+  node(preview,"summary","","Preview invitation");
+  node(preview,"p","",message);
+  node(preview,"small","refHint115","Sharing includes the personal link above. Your friend can remove the code before joining. Only share it with someone who wants an invitation.");
   const actions=node(card,"div","refActions115");
   const copy=node(actions,"button","primary","Copy link");
   const key=node(card,"div","refCode115");
@@ -161,7 +166,7 @@ function sharing(card,data) {
     const share=node(actions,"button","","Share");
     share.onclick=async()=>{
       try {
-        await navigator.share({title:"Grandmaster Academy",text:"Join me for a game of chess at Grandmaster Academy!",url:url.href});
+        await navigator.share({title:"Grandmaster Academy",text:message,url:url.href});
       } catch (error) {
         if (error.name!=="AbortError") status.textContent="Sharing is unavailable. Copy the link instead.";
       }
@@ -176,7 +181,8 @@ function milestones(card,data) {
     node(block,"strong","",count.toLocaleString());
     node(block,"span","",label);
   }
-
+  if (data.pending>0) node(card,"p","refHint115","Pending means the code is linked and a qualifying game has not been confirmed. Account verification and a public match are required. Practice and lesson activity stay separate.");
+  if (data.qualified>0) node(card,"p","refHint115","Qualified invitations have a confirmed public game. Refresh after play to check for updates.");
 }
 function manual(parent,reload) {
   const box=node(parent,"details","refManual115");

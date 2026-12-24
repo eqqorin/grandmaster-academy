@@ -247,7 +247,17 @@ async function launch(){
   document.body.classList.remove("locked81");
   ready=true;
   window.dispatchEvent(new Event("academyReady"));
-  if(search.has("account"))page("account");
+  let reviewIntent=false;
+  try{
+    reviewIntent=Number(sessionStorage.getItem("reviewIntent264"))>Date.now();
+    if(window.academyLocalProfile&&window.academyLocalProfile!=="guest")sessionStorage.removeItem("reviewIntent264");
+  }catch{}
+  if(reviewIntent&&!window.inMatch&&window.academyLocalProfile&&window.academyLocalProfile!=="guest"&&
+     !["go","play","friend","puzzle","daily","study","lesson","error","race","rescue","exhibition"].some(k=>search.has(k))&&
+     !document.querySelector('dialog[open]')&&document.querySelector('#home:not(.hidden),#account:not(.hidden)')){
+    page("importGame");
+    if(search.get("next")==="gameReview")history.replaceState(null,"",location.pathname);
+  }else if(search.has("account"))page("account");
   window.dispatchEvent(new Event("resize"));
 }
 window.addEventListener("pageshow",event=>{if(event.persisted&&ready)location.reload();});

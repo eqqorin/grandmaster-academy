@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Free Chess Game Review – Replay Your Critical Move | Grandmaster Academy</title>
+<meta name="description" content="Play a turning point on a free chessboard, compare replies and learn how to review a finished PGN with Stockfish 19. Try the sample without an account.">
+<link rel="canonical" href="https://gmacademy.app/game-review/">
+<meta property="og:url" content="https://gmacademy.app/game-review/">
+<meta property="og:title" content="Free Chess Game Review – Replay Your Critical Move">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Play a turning point on a free chessboard, compare replies and learn how to review a finished PGN with Stockfish 19. Try the sample without an account.">
+<meta property="og:site_name" content="Grandmaster Academy">
+<meta property="og:image" content="https://gmacademy.app/assets/review86.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Chess Game Review – Replay Your Critical Move">
+<meta name="twitter:description" content="Play a turning point on a free chessboard, compare replies and learn how to review a finished PGN with Stockfish 19. Try the sample without an account.">
+<meta name="twitter:image" content="https://gmacademy.app/assets/review86.png">
+<link rel="icon" href="/assets/64.png">
+<link rel="stylesheet" href="/study-paths.css">
+
+<link rel="stylesheet" href="/game-review/review.css">
+<script type="module" src="/game-review/campaign.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#reading">Skip to content</a>
+<header><a href="/"><img src="/assets/192.png" width="38" height="38" alt="">Grandmaster Academy</a>
+<nav aria-label="Academy"><a href="/study-room/">Study room</a><a href="/curriculum/">Curriculum</a><a href="/?account=1&amp;next=gameReview">Sign in</a></nav></header>
+<main id="reading">
+<div class="intro263">
+  <h1>Free chess game review</h1>
+  <a class="start" href="/?join=1&amp;next=gameReview">Review my PGN <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div>
+<section id="exercise" aria-labelledby="question">
+  <div class="tasks" role="group" aria-label="Sample exercises">
+    <button id="attack" data-task="attack">Find mate</button>
+    <button id="defend" data-task="defend">Defend</button>
+    <button id="skewer" data-task="skewer">Skewer</button>
+    <button id="loose" data-task="loose">Loose piece</button>
+    <button id="compare" data-task="compare">Candidates</button>
+  </div>
+  <div class="prompt">
+    <strong id="side">White to move</strong>
+    <h2 id="question" tabindex="-1">Your queen is under attack. Can you give checkmate in one?</h2>
+  </div>
+  <div class="diagram">
+    <div id="position" role="group" aria-label="Practice board" aria-describedby="instructions"></div>
+    <div id="ranks" aria-hidden="true"></div><div id="files" aria-hidden="true"></div>
+  </div>
+  <div class="work">
+    <div id="thinking" hidden>
+      <div class="row"><button id="timer">Start 90 seconds</button><small id="elapsed"></small></div>
+      <label for="notes">Write a reply to each candidate and your evaluation.</label>
+      <textarea id="notes" autocomplete="off" rows="3" maxlength="1000" placeholder="If I take the rook… If I take the queen…"></textarea>
+      <div class="row"><small>Private draft · cleared on exit</small><button id="clear">Clear</button></div>
+    </div>
+    <p id="response" role="status" aria-live="polite" aria-atomic="true">Loading the practice position…</p>
+    <div class="actions"><button id="hint">Hint</button><button id="reveal">Show move</button><button id="reset">Retry</button><button id="next" hidden></button></div>
+    <div id="rubric" hidden>
+      <h3>Check your calculation</h3>
+      <p>Give yourself one point each for comparing both captures, finding …Qxd1# and explaining the material gain after Qxd6. A 3/3 includes all three in your original notes.</p>
+      <a href="/study-room/candidates/">Read the comparison guide</a>
+    </div>
+    <p id="sequence">1.e4 c5 2.Bc4 Nc6 3.Qh5 Nf6</p>
+    <p id="instructions">Tap a piece and a square, or use arrow keys and Enter. Escape cancels a selection.</p>
+    <small>Free sample · No account or score</small>
+    <noscript><p>Enable JavaScript to play. You can also <a href="/study-room/attacked-queen/">work through the example in text</a>.</p></noscript>
+  </div>
+</section>
+<section class="guide263">
+  <h2>Bring a finished game</h2>
+  <div class="steps263">
+    <div><h3>1. Choose your side</h3><p>Sign in or create a free account. In Game Review, paste moves or open a PGN or text file up to 1 MB. Select one game and your color.</p></div>
+    <div><h3>2. Replay a decision</h3><p>Stockfish 19 Lite analyzes on your device. Stop before a turning point. Predict the opponent’s reply before comparing your move with the engine line.</p></div>
+    <div><h3>3. Return to the idea</h3><p>Check that your review synced. Open My Coach to revisit the position and practice a related skill. Come back in two days and try a fresh example.</p></div>
+  </div>
+  <p>This sample never uploads a game. Signed-in reviews can sync game moves and feedback to your account. <a href="/privacy/">Read about saved records</a></p>
+  <a href="/?account=1&amp;next=gameReview">Sign in to Game Review →</a>
+</section>
+<section id="practice-notes" class="guide263"><h2>Six decisions to practice</h2>
+<ol><li><a href="/study-room/attacked-queen/">Should your attacked queen move? →</a></li>
+<li><a href="/study-room/scholars-mate-defense/">Defend f7 without memorizing a trap →</a></li>
+<li><a href="/study-room/skewer-or-loose-piece/">A skewer or a loose piece? →</a></li>
+<li><a href="/study-room/candidates/">Compare two candidate moves →</a></li>
+<li><a href="/study-room/puzzle-sample/">What can twelve puzzle attempts tell you? →</a></li>
+<li><a href="/study-room/review/">Review a loss in ten minutes →</a></li></ol></section>
+<nav class="related263" aria-label="More practice">
+  <a href="/demo/">Replay three complete games</a>
+  <a href="/study-room/">Open the study room</a>
+  <a href="/curriculum/">Return to the curriculum</a>
+</nav>
+<script type="module" src="./board.js"></script>
+</main>
+<footer><a href="/">Home</a><a href="/online-chess-academy/">Courses</a><a href="/game-review/">Game review</a><a href="/families/">Families</a><a href="/coaches/">Coaches</a><a href="/privacy/">Privacy</a><a href="/about/#contact">Contact</a></footer>
+</body>
+</html>

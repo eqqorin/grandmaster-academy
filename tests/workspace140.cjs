@@ -812,6 +812,13 @@ async function check(browser,w,homeOnly=false){
     assert.equal(saved250.owner,user.id);
     assert.deepEqual(saved250.data.moves.map(x=>x.uci),['f2f3','e7e5','g2g4','d8h4']);
     assert.match(saved250.data.summary,/moves reviewed/);
+    const moment264=page.locator('#moment264');
+    await click(moment264,'Try on the board');
+    await moment264.locator('[data-cell="g2"]').waitFor();
+    assert.equal(await moment264.locator('[data-cell]').count(),64);
+    await click(moment264,'Show answer');
+    await moment264.locator('.evidence264 strong').waitFor();
+    await click(moment264,'Full report');
     const analysis239=page.locator('#report239');
     await analysis239.locator('summary').first().waitFor();
     assert.equal(await analysis239.locator('details').count(),11);
@@ -1177,6 +1184,7 @@ try{
   if(process.env.LAYOUT201){
     for(const w of safari?[390,1280]:[320,768,1440])await check(browser,w);
   }else{
+    await require('./public263.cjs')(browser);
     await check(browser,safari?430:390,true);
     for(const w of safari?[430]:[390,1440,768])await check(browser,w);
   }

@@ -1,4 +1,6 @@
 import {Chess} from "./assets/chess.mjs";
+import {topicMotifs264,motifNames264} from "./daily254.mjs";
+import {drills264} from "./drills264.mjs";
 import {summarizeReviewSample195} from "./review-sample195.js";
 import {el,add,save,get,today} from "./state84.js?v=84";
 import {drills,openDrill,accuracy} from "./training.js?v=123";
@@ -46,9 +48,31 @@ function diagnosis(row,card){
   }[theme]||"Compare checks, captures and direct threats before committing.";
   return {title,theme,tip};
 }
-const motifs={"Missed checkmate":"mateIn1","Prevent checkmate":"mateIn1","Piece safety":"pin",
-  "Promotion":"pawnEndgame","Endgame technique":"rookEndgame","Find the capture":"skewer",
-  "Find a forcing check":"mateIn2","Improve the position":"discoveredAttack","Knight fork":"fork"};
+// Both coach entry points use the same objectives as the five-puzzle plan.
+// Prefer an unpracticed board at a comparable level. A one-board exercise
+// does not consume attempts from the student's daily or competitive set.
+export function matchedExercise264(topic,rating){
+  if(!Object.hasOwn(topicMotifs264,topic))return null;
+  const motif=topicMotifs264[topic];
+  if(motif==="mateIn1")return homePuzzle(rating,motif);
+  const candidates=drills264.filter(r=>r[4]===motif);
+  if(!candidates.length)return null;
+  const history=get("coach254",{});
+  const recent=new Set([...(history?.workout?.ids||[]),...(history?.trials||[]).map(t=>t.id)]);
+  try{
+    const study=JSON.parse(localStorage.getItem("gm-study"));
+    for(const row of candidates)if(study?.tries?.[row[0]]||study?.wins?.[row[0]])recent.add(row[0]);
+  }catch{}
+  const level=Number(rating)||Number(window.academyHome84?.rating)||get("rating",800);
+  const cost=row=>Math.abs(row[3]-level)+(recent.has(row[0])?300:0);
+  candidates.sort((a,b)=>cost(a)-cost(b));
+  const row=candidates[0];
+  return {fen:row[1],rating:row[3],topic:motifNames264[motif],open(){
+    if(window.inMatch||el("coach").classList.contains("hidden"))return;
+    el("motif").value="";
+    startPlan84([row],()=>{},()=>page("coach"),"Extra practice · "+topic);
+  }};
+}
 function replay(entry){
   if(window.inMatch)return;
   try{
@@ -79,14 +103,13 @@ async function safetyPractice(){
   }catch{if(!window.inMatch)guide84("Beginner",2).open();}
 }
 function practice(c){
-  if(c.theme==="Piece safety" || c.theme==="Prevent checkmate"){
+  if(c.theme==="Piece safety"){
     // Use real prior mistakes to teach defensive choices before generic tactics.
     const similar=history().find(e=>e.turn?.theme===c.theme && e.turn.fen!==c.fen);
     if(similar)return tryPosition(similar.turn);
-    if(c.theme==="Prevent checkmate")return guide84("Beginner",2).open();
     return safetyPractice();
   }
-  const puzzle=homePuzzle(get("rating",800),motifs[c.theme]||"fork");
+  const puzzle=matchedExercise264(c.theme,get("rating",800));
   if(puzzle)puzzle.open();else tryPosition(c);
 }
 function describe(root,entry){

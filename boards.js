@@ -1,6 +1,6 @@
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
-import { installPgn123 } from "./pgn123.js?v=123";
+import { installPgn123, parsePgn123, readPgn123, splitPgn123 } from "./pgn123.js?v=123";
 import { saveImport } from "./match-history97.js?v=97";
 import { request } from "./online.js?v=125";
 import { nextDrills, record, complete, initTraining } from "./training.js?v=123";
@@ -899,47 +899,73 @@ installPgn123({
     loadLine(history);
   },
 });
-el("importGame").insertAdjacentHTML(
-  "beforeend",
-  '<form class="panel stack66" id="paste66"><label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label><label>Or paste one game<textarea id="text66" required maxlength="32000" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label><small>Up to 240 half-moves. The main line is imported without comments or variations.</small><button class="primary" value="analysis">Open in analysis</button><label>My side for review<select id="importSide79"><option value="w">White</option><option value="b">Black</option></select></label><button value="review">Review and find turning points</button><p id="error66" role="status"></p></form>',
-);
-const keepImport = el("paste66").insertBefore(document.createElement("label"),el("paste66").querySelector('button[value="analysis"]'));
-const keepBox = document.createElement("input");
-keepBox.type = "checkbox";
-keepBox.checked = window.academyLocalProfile !== "guest";
-keepImport.className = "check84";
-keepImport.append(keepBox," Keep the moves in Practice & imports on this device");
-el("file66").onchange = async (e) => {
-  const f = e.target.files[0];
-  if (!f) return;
-  if (f.size > 32000) {
-    el("error66").textContent = "File too large. Choose a game under 32 KB.";
-    return;
-  }
-  el("text66").value = await f.text();
-  el("error66").textContent = "";
+el("importGame").insertAdjacentHTML("beforeend", `
+  <form class="panel stack66" id="paste66">
+    <strong>Find one move worth practicing</strong>
+    <label>Choose a PGN file<input type="file" id="file66" accept=".txt,.pgn"></label>
+    <label hidden id="pick264">Game in file<select id="games264"></select></label>
+    <label>Or paste one game<textarea id="text66" required maxlength="100000" rows="4" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label>
+    <small>Standard chess · up to 600 half-moves in review, 240 in analysis. Only moves and the starting position are used for coaching.</small>
+    <label>My side for review<select id="importSide79"><option value="">Choose your side</option><option value="w">White</option><option value="b">Black</option></select></label>
+    <label class="check84"><input type="checkbox" id="keep264"> Keep a copy in Practice &amp; imports on this device</label>
+    <button class="primary" value="review">Review and find turning points</button>
+    <small>Game Review syncs moves and feedback to your account. For local analysis only, use the analysis board.</small>
+    <button type="submit" value="analysis">Open in analysis</button>
+    <p id="error66" role="status"></p>
+  </form>`);
+const keepBox=el("keep264"),side264=el("importSide79"),text264=el("text66");
+keepBox.checked=window.academyLocalProfile!=="guest";
+const picker264=el("games264");
+let importTicket264=0,collection264=[];
+function pickGame264(){
+ const game=collection264[Number(picker264.value||0)];
+ if(!game)return;
+ text264.value=game;
+ side264.value="";
+ el('error66').textContent=game.length>100000?"This game exceeds 100,000 characters. Choose a shorter one.":"";
+}
+picker264.onchange=pickGame264;
+el("file66").onchange=async e=>{
+ const file=e.target.files[0],ticket=++importTicket264;
+ if(!file)return;
+ collection264=[];picker264.replaceChildren();el("pick264").hidden=true;
+ text264.value="";el("error66").textContent="Reading PGN…";
+ try{
+   const list=await readPgn123(file);
+   if(ticket!==importTicket264||window.inMatch)return;
+   collection264=list;
+   list.forEach((s,i)=>{
+     const name=k=>s.match(new RegExp('^\\['+k+'\\s+"([^"]{1,64})"','mi'))?.[1]?.replace(/[\u202a-\u202e\u2066-\u2069]/g,'');
+     const a=name('White'),b=name('Black');
+     picker264.add(new Option((i+1)+'. '+(a&&b?a+' vs '+b:'Game '+(i+1)),String(i)));
+   });
+   el('pick264').hidden=list.length<2;pickGame264();
+ }catch(err){if(ticket===importTicket264)el("error66").textContent=err.message}
 };
-el("paste66").onsubmit = (e) => {
-  e.preventDefault();
-  try {
-    const g = new Chess();
-    g.loadPgn(el("text66").value);
-    const history = g.history({ verbose: true });
-    if (!history.length || history.length > 240) throw Error();
-    const fen = checked(history[0].before);
-    if (window.inMatch) return;
-    if (keepBox.checked) saveImport(g,el("importSide79").value,history);
-    if (e.submitter?.value==="review") {
-      window.academyReview(g.pgn(),el("importSide79").value);
-      record("import");
-      return;
-    }
-    setTool("analysisBoard", fen);
-    loadLine(history);
-  } catch {
-    el("error66").textContent =
-      "Check the PGN. Use one legal game with 1 to 240 half-moves.";
-  }
+text264.addEventListener('input',()=>{importTicket264++;el('error66').textContent=''});
+for(const event of ['identityChanged','liveStart'])window.addEventListener(event,()=>{
+ importTicket264++;collection264=[];text264.value='';side264.value='';el('file66').value='';picker264.replaceChildren();el('pick264').hidden=true;
+});
+el("paste66").onsubmit=e=>{
+ e.preventDefault();
+ if(window.inMatch)return;
+ const review=e.submitter?.value!=="analysis",side=side264.value;
+ const error=el("error66");error.textContent="";
+ try{
+   const games=splitPgn123(text264.value);
+   if(games.length!==1)throw Error("Paste one game, or use the file picker to choose from a collection.");
+   const {game,history}=parsePgn123(games[0],600,checked);
+   if(!review&&history.length>240)throw Error("This game is too long for the analysis board. Game Review supports 600 half-moves.");
+   if(review&&!side){side264.focus();throw Error("Choose White or Black before reviewing.")}
+   if(keepBox.checked)saveImport(game,side||"w",history);
+   if(review){
+     window.dispatchEvent(new Event("beginReview264"));
+     window.academyReview(game.pgn(),side);
+     record("import");return;
+   }
+   setTool("analysisBoard",history[0].before);
+   loadLine(history);
+ }catch(err){error.textContent=err.message||"Check your PGN and try again."}
 };
 // Load independent tools only on first entry. Keep the mounted clock so its
 // pause-on-leave handler and user settings survive navigation.

@@ -38,10 +38,10 @@ function input(root,label,type='text'){
 }
 function metric(root,s){
   const grid=add(root,'dl',null,'metrics');
-  for(const [name,value] of [['Lessons',s.lessons+' / '+lessons.length],['Puzzles solved',s.puzzles],['Last study',s.last||'No activity']]){
+  for(const [name,value] of [['Lessons',s.lessons+' / '+lessons.length],['Timed score',s.puzzles],['Last study',s.last||'No activity']]){
     const pair=add(grid,'div');add(pair,'dt',name);add(pair,'dd',value);
   }
-  add(root,'small','Counts lesson quizzes and puzzles from finished timed runs. Dates use UTC.');
+  add(root,'small','Lesson quizzes and total score from completed timed runs. Last study includes only those activities. Dates use UTC.');
 }
 function controls(root){return add(root,'div',null,'actions')}
 let dialog,content,status,tab,sequence=0,timeout;
@@ -302,10 +302,12 @@ function linkCard(l,admin=false,root=content){
     else button(card,'Accept invitation',()=>load('accept',{id:l.id},'Invitation accepted.'),'primary');
   }
   if(!admin&&l.summary)metric(card,l.summary);
+  const tasks=new Map();
   if(!admin&&l.active&&l.kind==='coach'){
     for(const t of l.tasks||[]){
       const c=lessonFor(t.lesson);if(!c)continue;
       const row=add(card,'section',null,'task244');
+      tasks.set(t.id,row);
       add(row,'strong',c.title);add(row,'small',t.done?'Completed':'Due '+t.due);
       if(l.mine)button(row,t.done?'Practice again':'Start lesson',()=>practice(c),'primary');
       else if(!t.done){
@@ -314,6 +316,14 @@ function linkCard(l,admin=false,root=content){
     }
     if(l.owner)assignment(card,l);
     else if(!l.tasks?.length)add(card,'p','No lessons assigned yet.');
+  }
+  if(!admin&&l.active&&(l.mine||l.owner)){
+    const host=add(card,'div',null,'family263');
+    const current=()=>host.isConnected&&signedIn()&&!window.inMatch&&window.academyLocalProfile===owner;
+    import('./family263.mjs').then(({mount})=>{
+      if(current())mount(host,l,{add,button,lessonFor,tasks,current,
+        rpc:(op,args={})=>request(op,{...args,id:l.id,owner},'family263')});
+    }).catch(()=>{if(current())add(host,'small','Reconnect to open sharing settings and progress details.')});
   }
   button(card,l.active?'Disconnect':'Cancel invitation',()=>{
     if(confirm('End this connection? Shared access and its assignments will be removed.'))load('unlink',{id:l.id},'Connection removed.');
@@ -616,7 +626,18 @@ window.addEventListener('review245',e=>{
 });
 
 const owner=window.academyLocalProfile;
+export async function progress263(op,args={}){
+ if(!owner||owner==='guest'||!signedIn()||window.inMatch||window.academyLocalProfile!==owner)throw Error('Sign in again.');
+ const data=await request(op,{...args,owner},'progress263');
+ if(!signedIn()||window.inMatch||window.academyLocalProfile!==owner)throw Error('Account changed.');
+ return data;
+}
 async function send246(op,args){
+ const confirmed=receipt=>{
+  if(op==='review'&&receipt?.ack===args.key&&signedIn()&&owner===window.academyLocalProfile)
+   window.dispatchEvent(new CustomEvent('savedDecision264',{detail:{key:args.key,data:args.data,receipt}}));
+  return receipt;
+ };
  // The existing outbox remains usable on older deployments and during Edge outages.
  if(op==='review'&&args.data?.feedback?.version===1&&args.data.result){
   try{
@@ -627,12 +648,12 @@ async function send246(op,args){
     headers:{apikey:publishable,Authorization:'Bearer '+token,'Content-Type':'application/json'},
     body:JSON.stringify(args)
    });
-   if(response.ok){const receipt=await response.json();if(receipt?.ack===args.key)return receipt;throw Error()}
+   if(response.ok){const receipt=await response.json();if(receipt?.ack===args.key)return confirmed(receipt);throw Error()}
    if(response.status!==404&&response.status<500)throw new RangeError('Review rejected');
   }catch(e){if(e instanceof RangeError)throw e}
   if(!signedIn()||window.inMatch||window.academyLocalProfile!==owner)throw Error();
  }
- return request(op,args,'sync246');
+ return confirmed(await request(op,args,'sync246'));
 }
 const devices=owner&&owner!=='guest'?linkDevices(owner,send246,()=>signedIn()&&window.academyLocalProfile===owner,localStorage,confirmLesson):null;
 if(devices){
