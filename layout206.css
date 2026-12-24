@@ -22,10 +22,10 @@ body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;min-height:44
  body.member94 #home #dashboard62 #gate124 #me78 {grid-column:1;gap:6px}
  body.member94 #home #dashboard62 #gate124 #streak78 {grid-area:1/2;justify-self:end;min-height:44px;white-space:normal;max-width:96px}
  #home #gate124 #me78 .welcome206 {font-size:12px}
- body.member94 #home #dashboard62 #gate124 #ways115:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
+ body.member94 #home #dashboard62 #gate124 #ways115:not([hidden]){grid-template-columns:repeat(8,minmax(0,1fr))}
  body.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not(#live124):not(#showLobby96){grid-column:span 2}
- body.member94 #home #dashboard62 #gate124 #ways115 #live124 {grid-column:1/4;grid-row:2}
- body.member94 #home #dashboard62 #gate124 #ways115 #showLobby96 {grid-column:4/-1;grid-row:2}
+ body.member94 #home #dashboard62 #gate124 #ways115 #live124 {grid-column:1/5;grid-row:2}
+ body.member94 #home #dashboard62 #gate124 #ways115 #showLobby96 {grid-column:5/-1;grid-row:2}
  body.member94 #home #dashboard62 #gate124 #ways115:not(:has(#showLobby96:not([hidden]))) #live124{grid-column:1/-1}
 }
 @container(max-width:525px){
@@ -210,3 +210,4 @@ body.member94[data-ui="light"] #home #dashboard62 #recommend78 {
 }
 body.member94[data-ui="light"] #home #dashboard62 #recommend78 :is(#recHeading78,#recTag78) {color:var(--ui-accent)!important}
 body.member94[data-ui="light"] #home #dashboard62 #recommend78 #recClock78 {color:var(--ui-muted)!important}
+#settings #appearance231 {scroll-margin-block-start:96px}
