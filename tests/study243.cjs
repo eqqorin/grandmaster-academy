@@ -10,7 +10,11 @@ module.exports=async function study(browser){
     const m=play(g,c.uci);
     assert.ok(m,c.slug);
     if(c.theme==='Mate')assert.ok(g.isCheckmate(),c.slug);
-    if(c.theme==='Fork')assert.ok(g.isCheck(),c.slug);
+    if(c.theme==='Fork'){
+      assert.ok(g.isCheck(),c.slug);
+      const rook=g.board().flat().find(p=>p?.type==='r');
+      assert.ok(g.attackers(rook.square,m.color).includes(m.to),c.slug);
+    }
     if(c.slug==='promotion'){
       assert.deepEqual(g.moves(),['Ka6']);
       g.undo();play(g,'c7c8q');assert.ok(g.isStalemate());

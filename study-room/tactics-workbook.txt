@@ -26,9 +26,9 @@ Practice board: https://gmacademy.app/lessons/back-rank/
 Start with the targets. A knight always lands on the opposite color, so
 both targets of a knight fork must stand on the same color.
 
-A king on g8 and rook on d8 are both attacked from f7. From e5 a white
-knight can reach f7 in one move. The black king could take a loose knight
-there, which is why a white king on e6 changes the calculation.
+A king on h8 and rook on d8 are both attacked from f7. From e5 a white
+knight can reach f7 in one move. Move the king to g8 and the fork
+disappears. A knight on f7 does not attack the neighboring square g8.
 
 Find another target pair by placing a knight on d5. List all eight
 destinations. Pick two, remove the knight and reconstruct where it came
