@@ -119,7 +119,9 @@ module.exports=async browser=>{
    await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
    await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('attempt'));
    await click('Back to records');await click('Close');
-   model.staff=true;await click('Open');await click('Files');
+   model.staff=true;await click('Open');await click('Manage access');
+   await page.getByText('Verify to manage access',{exact:true}).waitFor();await fit();
+   await click('Files');
    for(const name of ['Lessons','Puzzles','Coach materials','Student uploads']){
      await click(name);await page.getByText('No files here yet.').waitFor();await fit();
    await page.locator('input[type=file]').setInputFiles({name:'game.pgn',mimeType:'text/plain',buffer:Buffer.from('1. e4 *')});

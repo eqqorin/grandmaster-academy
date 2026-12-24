@@ -57,7 +57,53 @@ async function directory(page,w,member) {
     if(row.width>2 || row.bar!=='rgb(13, 13, 12)' || !/GM268Serif/.test(row.title)) faults.push([file,row]);
   }
   console.log('DIRECTORY271',w,state,files.length,'exceptions',JSON.stringify(faults.slice(0,8)));
+  assert.ok(files.length>=59,'All standalone content pages included');
   assert.deepEqual(faults,[]);
 }
 
-module.exports={inspect,directory};
+// Exercise the real menu affordances as well as the independently mounted routes.
+async function menus(page,w,routes) {
+  const open=async id=>{
+    const item=page.locator((w<=720?'.royal-bottom':'.rail77')+' [data-destination="'+id+'"]');
+    await item.click();
+    const group=page.locator('#tools62[open] #nav [data-group][open]');
+    await group.waitFor();
+    const menu=await inspect(page,'#tools62','menu '+id);
+    assert.ok(menu.width<=2,'Menu fits '+id);
+    const items=await group.locator('[data-page]').evaluateAll(nodes=>nodes.map(n=>n.dataset.page));
+    assert.ok(items.length,'Empty '+id+' menu');
+    return items;
+  };
+  const actions=['friend','stockfish','guided','custom','dailyPuzzle','leaders221'];
+  const contents=new Map();
+  for(const name of ['online','study','lab','analysisBoard']){
+    for(const id of await open(name)){
+      assert.ok(routes.includes(id)||actions.includes(id),'Test missing for destination '+id);
+      contents.set(id,name);
+    }
+    await page.locator('#tools62 [aria-label="Close menu"]').click();
+  }
+  const visit=async id=>{
+    await open(contents.get(id));
+    await page.locator('#tools62 [data-group][open] [data-page="'+id+'"]').click();
+    await page.locator('#tools62[open]').waitFor({state:'detached'});
+  };
+  for(const [id,selector] of [['friend','#alternatives214[open]'],['leaders221','#results214[open]'],['custom','#custom119[open]'],['guided','#arena'],['stockfish','#arena']]){
+    await page.evaluate(()=>window.page('home'));
+    await visit(id);
+    await page.locator(selector).waitFor();
+    await inspect(page,selector,'shortcut '+id);
+    if(id==='custom')await page.locator('#closeCustom119').click();
+  }
+  await page.evaluate(()=>window.page('home'));
+  console.log('MENUS271',w,contents.size,[...contents.keys()].join(','));
+  return async ()=>{
+    await open(contents.get('dailyPuzzle'));
+    await page.locator('#tools62 [data-group][open] [data-page=dailyPuzzle]').click();
+    await page.locator('body.puzzle201').waitFor();
+    await inspect(page,'body','Daily Puzzle');
+    await require('./footer270.cjs')(page,'Daily Puzzle');
+  };
+}
+
+module.exports={inspect,directory,menus};

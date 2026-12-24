@@ -32,7 +32,7 @@ async function check(browser,w,homeOnly=false){
   await page.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname;
     if(url.host==='academy.test'){
-      const file=path.resolve('.'+(p==='/'?'/index.html':p));
+      const file=path.resolve('.'+(p.endsWith('/')?p+'index.html':p));
       if(file.startsWith(process.cwd()+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile())
         return route.fulfill({path:file,contentType:types[path.extname(file)]||'text/plain'});
       return route.fulfill({status:404});

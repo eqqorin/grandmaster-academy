@@ -693,8 +693,8 @@ body.gm-member[data-ui] :is(#players .playerTile,#watchList button,#watchMatch .
 body.gm-member[data-ui] :is(#players .playerTile,#watchList button,#watchMatch .playerStrip,#players .recordMetric) :is(strong,small,span){
  color:var(--ui-accent)!important
 }
-body.gm-member[data-ui] :is(dialog.learning244,#appearance233),
-body.gm-member[data-ui] :is(dialog.learning244,#appearance233)>header{
+body.gm-member[data-ui] dialog.learning244,
+body.gm-member[data-ui] dialog.learning244>header{
  color-scheme:inherit;background:var(--ui-panel)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important;font-family:var(--gm-sans)!important
 }
 body.gm-member[data-ui] .learning244 :is(article,.family263,.task244),
@@ -706,9 +706,7 @@ body.gm-member[data-ui] :is(.learning244,.retention265) :is(small,dt,label){colo
 body.gm-member[data-ui] .learning244 :is(.notice:not(:empty),.family263 summary,code){color:var(--ui-accent)}
 body.gm-member[data-ui] .learning244 .family263 h4{color:var(--ui-text);font-family:var(--gm-serif)}
 body.gm-member[data-ui] .learning244 .trend263 svg{stroke:var(--ui-accent)}
-body.gm-member[data-ui] #appearance233 #title233{font-family:var(--gm-serif)!important;color:var(--ui-text)!important}
-body.gm-member[data-ui] :is(.learning244,.retention265) :is(button:not(.primary,[data-cell]),input,select,textarea),
-body.gm-member[data-ui] #appearance233 :is(select,.packs234 button,button[aria-label="Close"]){
+body.gm-member[data-ui] :is(.learning244,.retention265) :is(button:not(.primary,[data-cell]),input,select,textarea){
  background:var(--control78)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;font-family:var(--gm-sans)!important
 }
 body.gm-member[data-ui] .learning244 button[aria-pressed=true]:not(.primary,[data-cell]),body.gm-member[data-ui] .retention265 .cue265 button:not(.primary){
@@ -754,7 +752,6 @@ body.gm-member.member94[data-ui] :is(#award124,#paired124,#mateResult[open]){
  background:var(--ui-panel)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;font-family:var(--gm-sans)!important
 }
 body.gm-member.member94[data-ui] :is(#activityPanel .set69,#activityPanel #activityAccount,#push118 .content115 button.primary,#messages112 #dmSend112),
-body.gm-member.member94[data-ui] main #online #lobby #casual.primary:not([hidden],:disabled),
 body.gm-member.member94[data-ui] main #rush #rushStart:not(:disabled),
 body.gm-member.member94[data-ui] main #guessElo .action89:not(:disabled),
 body.gm-member.member94[data-ui] main #chessClock .clock66>button:enabled:not(.flag66){
@@ -778,3 +775,12 @@ body.gm-member.member94[data-ui]:not(.economy84) main #coach #plan84:after{
 }
 body.gm-member.member94[data-ui] main :is(.matrix266 .center266,#gameReview .side94 strong,#gameReview .eyebrow94,#puzzleHistory99,#guessElo .guessHead88 small){font-family:var(--gm-sans)!important}
 body.gm-member.member94[data-ui] main #double97 .dtQuestion{font-family:var(--gm-serif)!important}
+
+/* The lobby keeps its bronze base color while using the same active gold face as Home. */
+@supports (background-image:linear-gradient(black,white)){
+ body.gm-member.member94[data-ui] main #online #lobby #casual.primary:not([hidden],:disabled){
+  background-image:var(--gm-btn)!important;color:#211809!important;box-shadow:none!important;text-shadow:none!important
+ }
+}
+body.gm-member.member94[data-ui] #server130>summary{font-family:var(--gm-serif)!important}
+body.gm-member.member94[data-ui] #library .muted{color:var(--ui-muted)!important}

@@ -100,6 +100,7 @@ async function check(browser,width,provider,rating){
       await p.getByText("Return",{exact:true}).click();
     }
     await p.waitForSelector("#welcome81[open]");
+    await require("./theme271.cjs").inspect(p,"#welcome81","Setup");
     assert.equal(exchange,1);
     assert.ok(!p.url().includes("code="));
     assert.equal(writes.length,0);

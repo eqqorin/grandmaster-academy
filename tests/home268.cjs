@@ -51,6 +51,12 @@ module.exports = async function homepage(browser, width) {
     await paths.waitFor();
     await fits('Learning paths');
     await click(paths.locator('[data-lesson="0"]'));
+    const authTheme=async control=>{
+      const row=await require('./theme271.cjs').inspect(page,'#access90','Guest '+control);
+      assert.match(row.title,/GM268Serif/);
+      assert.ok(await page.locator(control).evaluate(b=>getComputedStyle(b).backgroundImage.includes('linear-gradient') && getComputedStyle(b).color==='rgb(33, 24, 9)'),control+' Academy action');
+    };
+    await authTheme('#ageGate131 button');
     assert.equal(await paths.count(), 0);
     assert.match(await turn.innerText(), /Openings/);
     if (width <= 768) {
@@ -99,6 +105,7 @@ module.exports = async function homepage(browser, width) {
     await page.locator('#access90[open]').waitFor({state:'detached'});
     await click(page.locator('#login86'));
     await page.locator('#access90[open] #email').waitFor();
+    await authTheme('#passwordLogin');
     assert.equal(await page.locator('#years131').isVisible(), false);
     assert.deepEqual(errors, []);
     console.log('PASS homepage, navigation, five lessons, hints, reset, signup and login', width);

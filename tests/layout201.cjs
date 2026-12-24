@@ -47,7 +47,9 @@ module.exports=async(page,w,fit,errors,role)=>{
       assert.equal(await page.locator("h1").count(),1,id+" heading");
       assert.equal(await page.locator("#adminPanel").count(),0,id+" regular user");
       const row=await page.evaluate(inspect,id);
-      if(w===390 || w===1440 || w===1280 || w===320) await theme(page,'#'+id,mode+' '+id);
+      const tab=await theme(page,'#'+id,mode+' '+id);
+      assert.equal(tab.bar,'rgb(13, 13, 12)',id+' Academy header');
+      assert.equal(row.surface.split('/')[0],mode==='light'||id==='home'?'faf8f2':'151411',id+' workspace palette');
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
       if((w===390||w===1440)&&row.visible){
@@ -57,6 +59,11 @@ module.exports=async(page,w,fit,errors,role)=>{
     }
   }
   await require('./controls202.cjs')(page,fit,role);
+  const full=[320,390,1280,1440].includes(w);
+  if(full){
+    const daily=await require('./theme271.cjs').menus(page,w,routes);
+    await daily();
+  }
   for(const mode of ['dark','light']){
     await page.emulateMedia({colorScheme:mode});
     await page.evaluate(mode=>localStorage.setItem('gm-ui-mode',mode),mode);
@@ -70,7 +77,6 @@ module.exports=async(page,w,fit,errors,role)=>{
       assert.equal(row.surface.split('/')[0],mode==='light'?'faf8f2':'151411');
     }
   }
-  const full=[320,390,1280,1440].includes(w);
   if(full)await directory(page,w,true);
   await page.evaluate(()=>{window.name='guest201';sessionStorage.clear();localStorage.clear()});
   if(full)await directory(page,w,false);
@@ -88,6 +94,10 @@ module.exports=async(page,w,fit,errors,role)=>{
       if(id==='access90')await page.locator('#dismissAccount90').click();
     }
   }
+  await page.goto('https://academy.test/puzzle/',{waitUntil:'commit'});
+  await page.waitForURL(url=>url.pathname==='/' && url.searchParams.has('puzzle'));
+  await page.locator('#access90[open],#landing86:visible').first().waitFor();
+  await fit('Signed-out daily puzzle redirect');
   await page.goto('https://academy.test/reviewer/index.html');
   await page.locator('#gate134 a[href="demo/"]').waitFor();
   assert.equal(await page.locator('#gate134 a[href="demo/"]').evaluate(a=>a.href),'https://academy.test/demo/');

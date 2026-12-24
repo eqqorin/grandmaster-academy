@@ -186,4 +186,87 @@ body.gm-public.puzzle201 .actions :is(button,.button):not(.gold){background:var(
 body.gm-public.puzzle201 #feedback[data-state=win]{color:var(--ok201)}
 body.gm-public.puzzle201 #feedback[data-state=miss]{color:var(--error201)}
 body #invite230{background:#211f1a;color:#faf8f2;border-color:#50493b}
+
+/* Reading pages and legal navigation share the same header geometry. */
+body.gm-public>header nav[aria-label=Academy]{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(12px,2.4vw,34px)}
+body.gm-public>header nav[aria-label=Academy] a{display:inline-flex;align-items:center;font:550 1rem/1.2 var(--gm-sans)}
+body.gm-public>header nav[aria-label=Academy] a:last-child{color:var(--gm-gold)}
+body.gm-public>header nav[aria-label=Academy] a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:740px){
+ body.gm-public>header:has(nav[aria-label=Academy]){padding:7px 4% 3px;gap:0;justify-content:center}
+ body.gm-public>header nav[aria-label=Academy]{width:100%;justify-content:space-between;gap:0 6px;max-width:490px}
+ body.gm-public>header nav[aria-label=Academy] a{font-size:clamp(12px,3.55vw,15px);white-space:nowrap}
+}
+body.gm-public:is(.about201,.privacy201,.terms201) main>.intro{
+ color:#faf8f2;background:#080704;box-shadow:0 0 0 100vmax #080704;clip-path:inset(0 -100vmax);
+ border:0;padding-block:clamp(32px,5vw,64px)
+}
+body.gm-public:is(.privacy201,.terms201) main>.intro{
+ background:linear-gradient(90deg,#080704 35%,transparent 82%,#080704),#080704 url(/assets/gm268-knight.jpg) right center/auto 100% no-repeat;
+ padding-right:34%
+}
+body.gm-public.page201 main>.intro:is(.overview,.intro:has(.eyebrow)) h1{
+ font:490 clamp(36px,4.2vw,62px)/1.06 var(--gm-serif);letter-spacing:-.043em;color:#fff
+}
+body.gm-public.page201 main>.intro :is(.lead,.note){color:#ebe7df}
+body.gm-public.page201 main>.intro :is(.eyebrow,.lead a:not(.button),.note a){color:var(--gm-gold)}
+body.gm-public.about201 .diagram #squares path:first-child{fill:#efdec1}
+body.gm-public.about201 .diagram #squares path+path{fill:#a57956}
+@media(max-width:680px){
+ body.gm-public:is(.privacy201,.terms201) main>.intro{
+  padding-right:0;background:linear-gradient(#08070466,#080704 142px),linear-gradient(90deg,#080704 42%,transparent),
+  #080704 url(/assets/gm268-knight.jpg) right top/auto 146px no-repeat
+ }
+}
+body.gm-public .study243 .choices243 button{
+ background:#f4efe5;color:#51360e;border:1px solid #c5b596;
+ font:630 16px/1.35 var(--gm-sans);border-radius:8px
+}
+body.gm-public .study243 .choices243 button:enabled:hover{background:#eee0c6;border-color:#855d23}
+body.gm-public .study243 :focus-visible{outline-color:#855d23!important}
+body.gm-public.reader134{--paper:#faf8f2;--ui-text:#faf8f2;--ui-bg:#151411;--control78:#322e26;background:var(--ui-bg)!important;font-family:var(--gm-sans)!important}
+body.gm-public.reader134 #rdMain :is(h1,h2,h3){font-family:var(--gm-serif)!important}
+body.gm-public.reader134 #rdMain :is(.rd-label,.rd-button,select,input,textarea,button){font-family:var(--gm-sans)!important}
+body.gm-public.reader134 .rd-gate{padding:clamp(24px,4vw,42px) 5%;border:1px solid var(--ui-line);border-radius:12px}
+body.gm-public.reader134 :focus-visible{outline-color:var(--gm-gold)}
+body.gm-public :is(#ranks,#files){font-family:var(--gm-sans)}
+body.gm-public.reader134 :is(.rd-task,.rd-card,.rd-gate){background:#211f1a;border-color:#50493b;color:#faf8f2}
+body.gm-public.reader134 :is(.rd-button,.rd-task,.rd-label,button){font-family:var(--gm-sans)}
+body.gm-public.reader134 .rd-gate a.rd-button,body.gm-public.reader134 button.rd-button{background:var(--gm-btn);color:#211809;border-color:#c29448}
+body.gm-public.page201.demo201 #next[aria-disabled=false],
+body.gm-public.page201.demo201 #moves button[aria-current=step]{background:var(--gm-btn);color:#211809}
+body.gm-public.page201 .intro :is(#side,#edition){font-family:var(--gm-sans)}
+body.gm-public.puzzle201{
+ --ui-panel:var(--paper201);--ui-text:var(--ink201);--ui-line:var(--line201);--ui-bg:var(--bg201);
+ --ui-muted:var(--muted201);--ui-accent:var(--link201);--control78:var(--field201)
+}
+body:is(.gm-public,.gm-member) #pa97{
+ --pa-base:var(--ui-panel);--pa-ink:var(--ui-text);--pa-panel:var(--control78);
+ --pa-line:var(--ui-line);--pa-sub:var(--ui-muted);--pa-title:var(--ui-accent);--pa-gold:var(--gm-gold);
+ color-scheme:inherit;font-family:var(--gm-sans)
+}
+body #pa97 :is(#pa97title,h3){font-family:var(--gm-serif)}
+body #pa97 :is(select,button:not(.sq)){font-family:var(--gm-sans)}
+body #invite230,body #invite230 button{font-family:var(--gm-sans)}
+body #invite230 a{color:var(--gm-gold)}
+/* Board options are also available without loading the signed-in workspace. */
+body.locked81 #appearance233,body.guestStudy90 #appearance233{
+ --ui-panel:var(--panel,#211f1a);--ui-text:var(--cream,#faf8f2);--ui-line:var(--rule,#50493b);
+ --ui-muted:var(--muted,#d2cabb);--ui-accent:var(--gold,#efc787);--control78:var(--tint,#322e26)
+}
+body #appearance233[open]{
+ color-scheme:inherit;background:var(--ui-panel)!important;color:var(--ui-text)!important;
+ border-color:var(--ui-line)!important;font-family:var(--gm-sans)!important
+}
+body #appearance233 #title233{font-family:var(--gm-serif)!important;color:var(--ui-text)!important}
+body #appearance233 :is(label,small){color:var(--ui-muted)!important}
+body #appearance233 :is(.studio234,[name=zoom]){font-family:var(--gm-sans);color:var(--ui-accent)!important}
+body #appearance233 .packs234{border-color:var(--ui-line)}
+body #appearance233 input{accent-color:var(--ui-accent)}
+body #appearance233[open] :is(select,.packs234 button,.header233 button){
+ background:var(--control78)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;font-family:var(--gm-sans)!important
+}
+body #appearance233[open] :is(.done233,.packs234 button[aria-pressed=true]){
+ background:var(--gm-btn)!important;color:#211809!important;border-color:#c29448!important;font-family:var(--gm-sans)!important
+}
 }
