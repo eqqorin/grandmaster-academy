@@ -69,6 +69,44 @@ module.exports = async function landingDialogs(browser, width) {
     assert.equal(await page.locator('h1').count(),1);
     assert.ok(!requests.some(u=>u.includes('supabase.co') || u.includes('account.js') || u.includes('member220.html')));
     assert.deepEqual(errors,[]);
+
+    const events=[];
+    await page.route('**/rpc/academy_video_*', route=>{
+      const req=route.request();
+      if (req.method()==='POST') events.push([req.url().split('/').pop(),req.postDataJSON()]);
+      return route.fulfill({status:200,headers:{
+        'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST,OPTIONS',
+        'Access-Control-Allow-Headers':'apikey,content-type,authorization'
+      },body:'null'});
+    });
+    const tagged=origin+'/?utm_source=youtube&utm_medium=organic_social&utm_campaign=academy_chess&utm_content=20261223_08_mate';
+    async function openVideo(url) {
+      await page.goto(url);
+      await page.evaluate(async()=> (await import('/video228.js')).creditVideo(null));
+    }
+    await openVideo(tagged);
+    await openVideo(tagged);
+    assert.equal(events.length,2);
+    assert.deepEqual(events[0],events[1]);
+    await openVideo(tagged.replace('youtube','tiktok'));
+    await page.evaluate(async()=> (await import('/video228.js')).creditVideo('test'));
+    assert.equal(events[3][0],'academy_video_signup228');
+    assert.equal(events[3][1].platform,'tiktok');
+    assert.deepEqual(events[2][1],events[3][1]);
+    await openVideo(tagged.replace('mate','invalid'));
+    await page.evaluate(()=>localStorage.setItem('gm-analytics115-off','1'));
+    await openVideo(tagged);
+    assert.equal(events.length,4);
+    assert.ok(!requests.some(u=>u.includes('adminVideo228.js')));
+    await page.evaluate(async()=>{
+      const fixture=document.createElement('div');
+      document.body.replaceChildren(fixture);
+      await (await import('/adminVideo228.js')).showVideos(fixture,async()=>[
+        {platform:'youtube',tag:'20261223_08_mate',visitors:40,signups:3}
+      ],'fixture');
+    });
+    assert.match(await page.locator('table').innerText(),/7\.5%/);
+    assert.deepEqual(errors,[]);
   } finally {
     await page.close();
   }
