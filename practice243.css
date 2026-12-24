@@ -65,3 +65,11 @@
 #recall258 :is(h3,p){margin:0;line-height:1.5}
 #recall258 button{min-height:48px;height:auto;text-align:start;white-space:normal;overflow-wrap:anywhere;padding:.8rem;line-height:1.45}
 #recall258 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+#plan84 :is(#review259,#goals259)[hidden]{display:none}
+#goals259{margin:1rem 0;line-height:1.45;overflow-wrap:anywhere}
+#goals259 h4{font-size:1.1rem;margin:0}
+#goals259 .grid259{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.85rem;margin-top:.65rem}
+#goals259 .grid259 div{border-top:2px solid var(--ui-accent,currentColor);padding-top:.55rem;font-variant-numeric:tabular-nums}
+#goals259 progress{display:block;width:100%;height:.6rem;accent-color:var(--ui-accent);margin:.35rem 0}
+#goals259 span{display:block;font-size:.95rem}

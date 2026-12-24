@@ -885,6 +885,12 @@ async function check(browser,w,homeOnly=false){
     await lesson258.getByRole('button',{name:'Next question'}).click();
     await lesson258.getByText('A knight checks. What can save the king?').waitFor();
     await lesson258.locator('summary').click();
+    const goals259=daily254.locator('#goals259');
+    await goals259.waitFor({state:'visible'});
+    assert.equal(await goals259.locator('.grid259 strong').count(),3);
+    assert.match(await goals259.innerText(),/Games reviewed.*\d+ \/ \d+/);
+    assert.match(await goals259.innerText(),/Practice days/);
+    assert(await goals259.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     const report257=page.locator('#summary257');
     await report257.locator('summary').first().click();
     await report257.getByText('Improvements',{exact:true}).waitFor();

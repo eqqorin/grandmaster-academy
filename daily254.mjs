@@ -64,8 +64,8 @@ export function explanation(focus,rating){
   rating<1600?"Compare two candidates and their replies.":rating<2000?"Calculate the best defense against each candidate.":"Evaluate the resulting positions before checking the solution.";
  return (count>1?"Recurring mistake":"First signal")+" · "+count+" of "+total+" reviewed "+(total===1?"game":"games")+". "+themes[topic][1]+" "+cue;
 }
-export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue,saved}){
- const ranked=trends256(history.games),focus=ranked[0];
+export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue,saved,weeklyTopic}){
+ const ranked=trends256(history.games),focus=Object.hasOwn(themes,weeklyTopic)?{topic:weeklyTopic}:ranked[0];
  const puzzleMap=new Map(bank.map(row=>[row[0],row]));
  const usable=ids=>Array.isArray(ids)&&ids.length===5&&new Set(ids).size===5&&ids.every(id=>puzzleMap.has(id));
  const remote=history.workout?.day===day&&usable(history.workout.ids)?history.workout:null;
@@ -74,7 +74,7 @@ export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,pri
  const resume=remote|| (started?local:null);
  const topic=resume?resume.focus||local?.topic||"Daily practice":focus?.topic||defaultTopic;
  const evidence=ranked.find(r=>r.topic===topic);
- const why=evidence?explanation(evidence,rating):resume?"Finish the set you started today. New reviews inform tomorrow’s set.":defaultWhy;
+ const why=topic===weeklyTopic?"Weekly focus · "+themes[topic][1]:evidence?explanation(evidence,rating):resume?"Finish the set you started today. New reviews inform tomorrow’s set.":defaultWhy;
  let first=themes[topic]?.[0]||primary;
  let second=ranked.map(r=>themes[r.topic][0]).find(m=>m!==first) || (secondary===first?(first==="fork"?"pin":"fork"):secondary);
  let share=allocation256(evidence);
@@ -94,7 +94,7 @@ export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,pri
  const retry=queue.find(c=>c.theme===topic)||queue.find(c=>c.lost)||queue[0];
  const prior=local?.retry && (resume||local.topic===topic)?local.retry:null;
  const difficulty=difficulty256(history,puzzleMap,first,day);
- return {ranked,share,difficulty,nextShare:allocation256(focus),day,key:"daily254-"+day,ids,done:ids.filter(id=>solved.has(id)),first,secondary:second,
-  topic,focus:resume?resume.focus:evidence?.topic||null,why,started:!!resume,start:resume?.start,
+ return {ranked,share,difficulty,nextTopic:focus?.topic,nextShare:allocation256(ranked.find(r=>r.topic===focus?.topic)),day,key:"daily254-"+day,ids,done:ids.filter(id=>solved.has(id)),first,secondary:second,
+  topic,focus:resume?resume.focus:focus?.topic||null,why,started:!!resume,start:resume?.start,
   retry:prior||retry?.fen,upcoming:resume&&focus&&focus.topic!==topic?focus.topic:null};
 }
