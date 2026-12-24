@@ -36,7 +36,16 @@ module.exports = async function homepage(browser, width) {
     await cell('e1').waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => true));
     assert.equal(await page.locator('h1:visible').count(), 1);
-    assert.match(await home.locator('#gm-title').innerText(), /Read the board\.\s*Find your move\./i);
+    const headline = home.locator('#gm-title');
+    assert.equal((await headline.innerText()).replace(/\s+/g, ' ').trim(), 'Master Your Chess. Unlock Your Potential.');
+    const lines = await headline.locator('#promise240 > span, #promise240 > em').evaluateAll(nodes =>
+      nodes.map(node => {
+        const box = node.getBoundingClientRect(), hero = node.closest('.hero').getBoundingClientRect();
+        return box.width > 0 && box.height > 0 && box.left >= Math.max(0, hero.left) - 1 &&
+          box.right <= Math.min(innerWidth, hero.right) + 1 && box.top >= hero.top - 1 && box.bottom <= hero.bottom + 1;
+      })
+    );
+    assert.deepEqual(lines, [true, true], 'Both headline lines fit the homepage hero at ' + width);
     assert.equal(await home.locator('[data-pop],#gm-member,#gm-guestView,#gm-mode').count(), 0);
     assert.equal(await board.locator('[data-square]').count(), 64);
     assert.equal(await board.evaluate(el => getComputedStyle(el).touchAction), 'none');
