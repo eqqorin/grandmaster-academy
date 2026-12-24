@@ -9,7 +9,8 @@ module.exports=async browser=>{
  await page.route('**/*',async route=>{
   const req=route.request(),p=new URL(req.url()).pathname.slice(1);
   const js=body=>route.fulfill({contentType:'application/javascript',body});
-  if(p==='puzzle/')return route.fulfill({contentType:'text/html',body:fs.readFileSync('puzzle/index.html','utf8').replace(/<script[^>]*><\/script>/g,'').replace('<body class="page201 puzzle201" hidden>',`<body><script>window.academyLocalProfile="player";sessionStorage.setItem("gm-auth-tab-v1",JSON.stringify({user:{id:"player"},access_token:"fixture"}));window.academyBoardTheme={read:()=>({})};window.academyPiece=()=>document.createElement('span');</script><script type="module" src="puzzle.js"></script>`)});
+  if(p==='puzzle/')return route.fulfill({contentType:'text/html',body:fs.readFileSync('puzzle/index.html','utf8').replace(/<script[^>]*><\/script>/g,'').replace('<body class="page201 puzzle201" hidden>',`<body><script src="fixture247.js"></script><script type="module" src="puzzle.js"></script>`)});
+  if(p==='puzzle/fixture247.js')return js("window.academyLocalProfile=\"player\";sessionStorage.setItem(\"gm-auth-tab-v1\",JSON.stringify({user:{id:\"player\"},access_token:\"fixture\"}));window.academyBoardTheme={read:()=>({})};window.academyPiece=()=>document.createElement('span');");
   if(p==='config.js')return js('export const project="https://fixture.invalid",publishable="fixture"');
   if(p==='signals125.js')return js('export const usage125=()=>()=>{}');
   if(p==='previous97.js')return js('');
