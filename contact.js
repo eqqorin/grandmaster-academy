@@ -323,7 +323,18 @@ export function setupContact(request) {
     feedback = el("feedbackText");
   let mineRequest = 0,
     adminRequest = 0;
-  let filter,count,notice,refreshInbox,inbox;
+  let filter,count,notice,refreshInbox,inbox,more,tabs;
+  let scope="open", rows=[], resolving=false;
+  const drafts=new Map();
+  function selectFeedback(value) {
+    scope=value;
+    for(const tab of tabs){
+      const active=tab.dataset.feedback===scope;
+      tab.tabIndex=active?0:-1;
+      tab.setAttribute("aria-selected",String(active));
+      if(active)inbox.parentElement.setAttribute("aria-label",tab.textContent);
+    }
+  }
   function filterInbox() {
     if (!filter) return;
     const q=filter.value.trim().toLowerCase();
@@ -336,32 +347,37 @@ export function setupContact(request) {
       if(match)shown++;
     }
     filter.parentElement.hidden=!tickets.length;
-    count.textContent=q ? shown+" of "+tickets.length : tickets.length+" open";
+    count.textContent=q ? shown+" of "+tickets.length : tickets.length+" loaded";
     inbox.classList.toggle("noMatch116",!!tickets.length&&!shown);
   }
 
   function clearInbox() {
     adminRequest++;
-    if(!inbox?.isConnected)return;
+    drafts.clear();
+    rows=[];
+    resolving=false;
+    if(!inbox)return;
+    selectFeedback("open");
+    more.hidden=true;
     inbox.replaceChildren();
     if(filter)filter.value="";
     if(notice)notice.textContent="";
     refreshInbox.disabled=false;
     filterInbox();
-    el("ticketPanel").open=false;
+    inbox.closest("#ticketPanel").open=false;
   }
   function renderTickets(items, admin) {
     if(!Array.isArray(items) || items.some(t=>typeof t?.id!=="string" || typeof t.body!=="string"))
       throw Error("Incomplete ticket list");
     const root = admin ? inbox : my;
-    // Keep drafts only for tickets still on screen in this admin session.
+    // Preserve expanded rows on refresh. Drafts are cleared on session exit.
     const previous=new Map();
     if(admin)for(const item of root.querySelectorAll(".ticket116")){
-      previous.set(item.dataset.id,{open:item.open,body:item.querySelector("textarea").value});
+      previous.set(item.dataset.id,{open:item.open});
     }
     root.replaceChildren();
     if (!items.length) {
-      root.textContent = admin ? "No open tickets." : "No requests yet.";
+      root.textContent = admin ? ({open:"No open tickets.",resolved:"No resolved tickets.",all:"No feedback yet."})[scope] : "No requests yet.";
       if(admin)filterInbox();
       return;
     }
@@ -382,7 +398,7 @@ export function setupContact(request) {
       ticket.open=!!last?.open;
       const top=node("summary","",ticket);
       const title=node("span","",top);
-      node("strong",topic,title);
+      node("strong",topic+(t.resolved?" · Resolved":" · Open"),title);
       const stamp=node("time",date.toLocaleDateString(undefined,{month:"short",day:"numeric"}),title);
       stamp.title=date.toLocaleString();
       node("span",t.body.slice(0,160),top).className="preview116";
@@ -391,9 +407,14 @@ export function setupContact(request) {
       if(t.game)node("small","Match "+t.game+" · "+(t.reported_white?"White":"Black"),row);
       node("p",t.body,row).className="message116";
       if(t.reply)node("p","Academy reply · "+t.reply,row);
+      if(t.resolved){
+        drafts.delete(t.id);
+        node("small","Resolved "+new Date(t.resolved).toLocaleString(),row);
+        continue;
+      }
       const answer=node("textarea","",row);
       answer.maxLength=1000;
-      answer.value=last?.body||"";
+      answer.value=drafts.get(t.id)||"";
       answer.placeholder="Optional reply shown to the sender";
       answer.setAttribute("aria-label","Reply to "+id);
       const error=node("small","",row);
@@ -401,22 +422,25 @@ export function setupContact(request) {
       const resolve=node("button","Resolve ticket",row,async()=>{
         const request=adminRequest;
         if(refreshInbox.disabled || resolve.disabled)return;
-        resolve.disabled=answer.disabled=refreshInbox.disabled=true;
+        resolving=resolve.disabled=answer.disabled=refreshInbox.disabled=true;
         error.textContent="";
         try {
           await call("resolve",{id:t.id,body:answer.value.trim()});
           if(request!==adminRequest)return;
+          drafts.delete(t.id);
+          resolving=false;
           ticket.remove();
           window.dispatchEvent(new Event('queueUpdate117'));
-          filterInbox();
-          if(!inbox.children.length)await load(true);
+          await load(true);
         } catch {
           if(request===adminRequest)error.textContent="Could not resolve. Refresh and retry.";
         } finally {
-          if(request===adminRequest)resolve.disabled=answer.disabled=refreshInbox.disabled=false;
+          if(request===adminRequest)resolving=resolve.disabled=answer.disabled=refreshInbox.disabled=false;
         }
       });
       answer.oninput=()=>{
+        if(answer.value)drafts.set(t.id,answer.value);
+        else drafts.delete(t.id);
         resolve.textContent=answer.value.trim()?"Send reply & resolve":"Resolve ticket";
         ticket.classList.toggle("draft116",!!answer.value.trim());
       };
@@ -424,23 +448,32 @@ export function setupContact(request) {
     }
     if(admin)filterInbox();
   }
-  async function load(admin = false) {
+  async function load(admin = false, append = false) {
+    if(admin && resolving)return;
     const ticket = admin ? ++adminRequest : ++mineRequest;
     const current = () => ticket === (admin ? adminRequest : mineRequest);
     const root = admin ? inbox : my;
     const status = admin && notice ? notice : root;
-    if(admin)refreshInbox.disabled=true;
+    if(admin)more.disabled=refreshInbox.disabled=true;
     status.textContent="Loading…";
     try {
-      const data = await call(admin ? "inbox" : "my_tickets");
+      const data = admin
+        ? await call("inbox",{topic:scope,...(append?{id:rows.at(-1).id}:{})})
+        : await call("my_tickets");
       if (current()) {
         status.textContent="";
-        renderTickets(data.items,admin);
+        if(admin){
+          if(typeof data.more!=="boolean")throw Error("History unavailable");
+          const next=append?rows.concat(data.items):data.items;
+          renderTickets(next,true);
+          rows=next;
+          more.hidden=!data.more;
+        }else renderTickets(data.items,false);
       }
     } catch {
       if (current()) status.textContent="Requests unavailable. Please refresh.";
     } finally {
-      if(admin&&current())refreshInbox.disabled=false;
+      if(admin&&current())more.disabled=refreshInbox.disabled=false;
     }
   }
   el("feedbackForm").onsubmit = async (e) => {
@@ -483,6 +516,29 @@ export function setupContact(request) {
     count=el("ticketCount116");
     notice=el("ticketNotice116");
     refreshInbox=el("refreshInbox");
+    more=el("moreTickets");
+    more.onclick=()=>load(true,true);
+    tabs=[...panel.querySelectorAll("[data-feedback]")];
+    tabs.forEach((tab,i)=>{
+      tab.onclick=()=>{
+        if(resolving || tab.dataset.feedback===scope)return;
+        selectFeedback(tab.dataset.feedback);
+        rows=[];
+        inbox.replaceChildren();
+        more.hidden=true;
+        filter.value="";
+        filterInbox();
+        load(true);
+      };
+      tab.onkeydown=e=>{
+        const n=tabs.length;
+        const next={Home:0,End:n-1,ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n}[e.key];
+        if(!Number.isInteger(next)||resolving)return;
+        e.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+      };
+    });
     filter.oninput=filterInbox;
     refreshInbox.onclick=()=>load(true);
     const tickets=el("ticketPanel");

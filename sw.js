@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "230";
+const cacheName = prefix + "231";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -11,7 +11,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 const files = [
   "launch230.js","launch230.css","move-guides225.js","move-guides225.css",
   "auth220.html", "member220.html", "setup220.html",
-  "home208.js?v=210","layout206.css?v=217","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
+  "home208.js?v=210","layout206.css?v=231","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css?v=219",
   "metrics200.js","progress200.js","release200.css",
   "connection146.js", "connection146.css", "studio184.css?v=193", "analysis144.js", "decision194.js", "multi-engine144.js", "board-access144.js?v=180", "board-access144.css?v=167", "archive142.js?v=165", "tablebase-drill161.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json?v=160", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",

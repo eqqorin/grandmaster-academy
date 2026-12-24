@@ -22,6 +22,10 @@ await db.exec(`create schema academy;create schema auth;
 for (const file of ["202610010004_guest_limits", "202612190009_contact"]) {
   await db.exec(readFileSync("supabase/migrations/" + file + ".sql", "utf8"));
 }
+// Reproduce the schema move in the community migration in this isolated fixture.
+await db.exec("alter function public.academy_contact(text,text,text,jsonb) set schema academy");
+await db.exec(readFileSync("supabase/migrations/20261224020000_feedback_history.sql","utf8"));
+await db.exec("alter function academy.academy_contact(text,text,text,jsonb) set schema public");
 const contact = async (actor, task, payload = {}) =>
   (
     await db.query("select public.academy_contact($1,$2,$3,$4) as result", [
@@ -150,6 +154,23 @@ assert.equal(
     .rows.length,
   0,
 );
+const history = async (actor,topic,id) => (await db.query(
+  "select public.academy_contact($1,$2,'inbox',$3) as result",
+  [actor,net,{topic,id}])).rows[0].result;
+await db.exec(`insert into academy.tickets(owner_key,nonce,topic,body,resolved,reply)
+  select 'test',gen_random_uuid(),'help','message',now(),'answered' from generate_series(1,41);
+  insert into academy.tickets(owner_key,nonce,topic,body) values('test',gen_random_uuid(),'bug','open')`);
+await assert.rejects(history(b,"all"), /Access denied/);
+assert.equal((await history(admin)).items.length,1);
+assert.equal((await history(admin,"open")).items.length,1);
+const first=await history(admin,"resolved");
+assert.equal(first.items.length,40);
+assert.equal(first.more,true);
+assert.ok(first.items.every(t=>t.resolved && t.reply==="answered" && !("owner_key" in t)));
+const next=await history(admin,"resolved",first.items.at(-1).id);
+assert.equal(next.more,false);
+assert.equal(new Set([...first.items,...next.items].map(t=>t.id)).size,41);
+assert.equal((await history(admin,"all")).items.filter(t=>!t.resolved).length,1);
 await db.close();
 console.log(
   "PASS chat consent, privacy, replay, rematch, reports, support, admin rights, rate limits and cleanup",

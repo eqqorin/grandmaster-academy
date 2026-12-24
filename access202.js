@@ -24,6 +24,16 @@ for(const b of (globalThis.academyViews ?? document).querySelectorAll('[data-jum
   b.addEventListener('click',()=>{
     if(window.inMatch||b.hidden)return;
     const id=b.dataset.jump202;
+    if(id==='appearance231'){
+      if(!b.closest('#settings'))window.page('settings');
+      requestAnimationFrame(()=>{
+        const heading=el(id);
+        if(!heading?.isConnected)return;
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start'});
+      });
+      return;
+    }
     if(id==='support'){
       window.page('support');
       el('feedbackType').focus();
