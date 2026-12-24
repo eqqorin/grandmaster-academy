@@ -418,8 +418,7 @@ export function setupActivity({
   daily.onclick = () => {
     if (!pendingTurns() || window.inMatch) return;
     panel.close();
-    if (view === "online") el("dailyRefresh").click();
-    else page("online");
+    window.lobby85.openNotification();
   };
   el("activityDismiss").onclick = hide;
   el("closeActivity").onclick = () => panel.close();

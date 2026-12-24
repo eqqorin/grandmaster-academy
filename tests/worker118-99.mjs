@@ -162,7 +162,7 @@ function app(){
   const worker={controller:{postMessage:m=>sent.push(m)},addEventListener:(key,fn)=>{listeners[key]=fn;}};
   const window={academyLocalProfile:owner,addEventListener:(key,fn)=>{windows[key]=fn;},
     page:name=>{windows.visit();calls.push(name);},dispatchEvent:e=>calls.push(e.detail),
-    lobby85:{read:key=>calls.push(key)}
+    lobby85:{openNotification:key=>calls.push(["openGame",key])}
   };
   const context={window,document:{getElementById:element,createElement:element,querySelector:element,
       addEventListener(){}},navigator:{serviceWorker:worker},URLSearchParams,
@@ -174,7 +174,9 @@ function app(){
   const route=(kind,extra={})=>listeners.message({source:worker.controller,data:{
     type:"route118",kind,owner,id,expires:Date.now()+60000,...extra
   }});
-  return {id,window,windows,calls,sent,route,element,flush:()=>observe?.(),logout:()=>{signed=false;}};
+  const open=id=>listeners.message({source:worker.controller,data:{type:"open118",id}});
+  return {id,window,windows,calls,sent,route,element,open,replaceWorker:()=>listeners.controllerchange(),
+    flush:()=>observe?.(),logout:()=>{signed=false;}};
 }
 test("cold-start claims wait for verified member startup and are ignored for a stale or different session",()=>{
   const a=app();
@@ -194,6 +196,29 @@ test("cold-start claims wait for verified member startup and are ignored for a s
   a.route("ticket");
   assert.deepEqual(a.calls,["/"]);
 });
+test("early taps wait for sign-in, retry worker handoff and reject stale game routes",()=>{
+  const a=app(),id=uuid(),ref=uuid();
+  a.open(id);
+  assert.equal(a.sent.length,0);
+  a.windows.academyReady();
+  assert.equal(a.sent.at(-1).id,id);
+  a.replaceWorker();
+  assert.equal(a.sent.at(-1).id,id);
+  a.calls.length=0;
+  a.route("turn",{id,ref,owner:uuid()});
+  a.route("turn",{id,ref,expires:Date.now()-1});
+  a.window.inMatch=true;
+  a.route("turn",{id,ref});
+  a.window.inMatch=false;
+  a.route("turn",{id,ref:"invalid"});
+  assert.deepEqual(a.calls,[]);
+  a.open(id);
+  a.route("turn",{id,ref});
+  assert.deepEqual(a.calls,[["openGame",ref]]);
+  const n=a.sent.length;
+  a.replaceWorker();
+  assert.equal(a.sent.length,n);
+});
 test("all topic destinations use existing in-app controls and read-only game lookup",()=>{
   const a=app();
   a.windows.academyReady();
@@ -207,14 +232,11 @@ test("all topic destinations use existing in-app controls and read-only game loo
     a.calls.length=0;
     const ref=kind==="dm"?"Knight":uuid();
     a.route(kind,{ref,title:"Today",body:"<b>Hello</b>"});
-    assert.equal(a.calls.at(-1),target,kind);
+    if(kind==="match"||kind==="turn"){
+      assert.deepEqual(a.calls,[["openGame",ref]],kind);
+    }else assert.equal(a.calls.at(-1),target,kind);
     if(kind==="announcement")assert.equal(a.element("p").textContent,"<b>Hello</b>");
     if(kind==="challenge")assert.equal(a.element("roomCode").value,ref);
-    if(kind==="match"||kind==="turn"){
-      a.element("match").hidden=true;
-      a.flush();
-      assert.equal(a.calls.at(-1),ref);
-    }
   }
   for(const kind of ["application","test","chest","streak","overtaken"]){
     a.calls.length=0; a.route(kind); assert.deepEqual(a.calls,[],kind);

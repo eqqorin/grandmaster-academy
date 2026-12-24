@@ -18,6 +18,7 @@ async function check(browser,w,homeOnly=false){
   // the dashboard could open. Simulate a temporary outage on the first load.
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
   let offline=homeOnly, dailyTurns=0, queuedClock=null;
+  const dailyIds=[1,2,3].map(n=>'00000000-0000-4000-8000-00000000023'+n);
   if(homeOnly)await page.addInitScript(({id,audio})=>{
     localStorage.setItem('gm-profile-v81:'+id+':gm-appearance',JSON.stringify({theme:'green',piece:'wood',audio}));
   },{id:user.id,audio:oldAudio});
@@ -50,7 +51,16 @@ async function check(browser,w,homeOnly=false){
       const body=req.postDataJSON();
       if(body.task==='activity')json={named:true,people:[],queues:[],turns:dailyTurns,invites:0};
       if(body.op==='lobby')json={name:'Tester',rating:1250,stats:{wins:0,games:0,draws:0},history:[],leaders:[],
-        daily:dailyTurns?[{id:'test-daily',opponent:'Rival',mine:true,seconds:86400,due:Date.now()+86400000}]:[]};
+        daily:dailyTurns?[
+          {id:dailyIds[2],opponent:'Invitation',invited:true,waiting:true,mine:false,seconds:86400,due:Date.now()+1000},
+          {id:dailyIds[0],opponent:'First',mine:true,seconds:86400,due:Date.now()+3600000},
+          {id:dailyIds[1],opponent:'Second',mine:dailyTurns===2,seconds:259200,due:Date.now()+86400000}
+        ]:[]};
+      if(body.op==='read' && dailyIds.includes(body.id)){
+        json={id:body.id,kind:'queue',side:'w',seconds:body.id===dailyIds[0]?86400:259200,inc:0,
+          white_ms:3600000,black_ms:3600000,white:'Tester',black:body.id===dailyIds[0]?'First':'Second',
+          pool:'Daily',version:1,moves:[],waiting:false,result:null};
+      }
       if(body.op==='queue'){
         queuedClock=body;
         return route.fulfill({status:400,json:{error:'End of test search'},headers:{'Access-Control-Allow-Origin':'*'}});
@@ -280,6 +290,7 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await page.evaluate(()=>academySound.pack()),pack);
       }
       console.log('PASS signed-in Studio changes on mobile and desktop');
+      await page.setViewportSize({width:1366,height:768});
       dailyTurns=1;
       await page.locator('#activityBell').click();
       await page.locator('#dailyTurns235').waitFor({state:'visible'});
@@ -290,7 +301,42 @@ async function check(browser,w,homeOnly=false){
       assert.ok(await page.locator('#turnAlert66').isVisible());
       await page.locator('#activityBell').click();
       await page.locator('#dailyTurns235').click();
-      await page.locator('#dailyCards button').filter({hasText:'Your turn'}).waitFor();
+      const onBoard=async opponent=>{
+        await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
+        await page.locator('#opName').filter({hasText:opponent}).waitFor({state:'visible'});
+        await page.waitForFunction(()=>['liveBoard','opTime','myTime','gameStatus'].every(id=>{
+          const el=document.getElementById(id),r=el?.getBoundingClientRect();
+          return r?.width>0 && r.top>=0 && r.bottom<=innerHeight+1 &&
+            el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+        }));
+        assert.equal(await page.locator('#liveBoard [data-square]').count(),64);
+        assert.equal(await page.locator('#liveBoard').evaluate(el=>getComputedStyle(el).touchAction),'none');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        assert.equal(await page.locator('#gameStatus').innerText(),'Your move');
+        assert.ok(!await page.locator('#lobby').isVisible());
+        assert.equal(queuedClock,null);
+      };
+      await onBoard('First');
+      assert.ok(await dot.isVisible());
+      dailyTurns=2;
+      await page.evaluate(id=>{
+        academyViews.getElementById('roomCode').value=crypto.randomUUID();
+        lobby85.openNotification(id);
+      },dailyIds[1]);
+      await onBoard('Second');
+      await page.getByRole('button',{name:'Back to Daily games'}).click();
+      await page.locator('#dailyCards button').filter({hasText:'First'}).waitFor();
+      await page.locator('.homeLink77').click();
+      await page.setViewportSize({width:375,height:667});
+      await page.locator('#turnAlert66').click();
+      await onBoard('First');
+      await page.setViewportSize({width:844,height:390});
+      await onBoard('First');
+      await page.getByRole('button',{name:'Back to Daily games'}).click();
+      await page.setViewportSize({width:1366,height:768});
+      await page.locator('#dailyCards button').filter({hasText:'Your turn'}).first().waitFor();
+      assert.equal(await page.locator('#dailyCards button').filter({hasText:'Your turn'}).count(),2);
+      console.log('PASS direct Daily alert opens the right board from Home, bell and game notifications');
       assert.ok(await dot.isVisible());
       dailyTurns=0;
       await page.evaluate(()=>dispatchEvent(new Event('dailyPosition235')));
