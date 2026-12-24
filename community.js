@@ -1,3 +1,4 @@
+import { friendMessages266 } from "./friends266.js";
 import { profile113 } from "./player113.js?v=125";
 import { createDuel113, openDuel265 } from "./duel113.js?v=125";
 import { challenge112 } from "./challenge112.js?v=123";
@@ -43,6 +44,10 @@ let version = 0,
   view = "",
   authRev = 0;
 const friendsRoot = el("circle");
+const direct266=friendMessages266({
+  block:handle=>call("block",{name:handle}),
+  refreshFriends:()=>{activity.refresh();if(view==="circle")friends()}
+});
 // Welcome delivery is part of profile creation. This client can only read its own.
 const welcome = add(friendsRoot, "details", "", "welcome111");
 welcome.hidden = true;
@@ -129,7 +134,8 @@ window.addEventListener("friendBlocked112",()=>{
   if(view==="circle")friends();
   else loadWelcome();
 });
-const cards = add(friendsRoot, "div", "", "panel stack66");
+const cards = add(friendsRoot, "div", "", "panel stack66 friends266");
+friendsRoot.querySelector("h2").after(cards);
 // Show only structured game invitations. No inbox, free text, or chat polling.
 async function loadDuels265(root,ticket){
   const current=()=>ticket===version && signedIn() && root.isConnected && view==="circle" && !window.inMatch;
@@ -167,19 +173,22 @@ async function friends() {
     if (ticket !== version) return;
     cards.replaceChildren();
     const header = row(cards);
-    add(header, "strong", "My circle");
+    add(header, "strong", "Friends & messages");
     button(header, "Find players", () => page("players"), "primary");
     button(header, "Refresh", friends);
-    const check = add(cards, "label"),
+    const options=document.createElement("details");
+    options.className="settings266";
+    add(options,"summary","Status & alerts");
+    const check = add(options, "label"),
       visible = add(check, "input");
     visible.type = "checkbox";
     visible.checked = data.visible;
     check.append(data.listed ? "Show my online and queue status to all named players" : "Show my online and queue status to mutual friends");
-    button(cards, "Alerts & privacy", () => activity.open(true));
+    button(options, "Alerts & privacy", () => activity.open(true));
     add(
       cards,
       "small",
-      "Challenge a friend to a game or puzzle duel. Text chat is available only during games, with both players’ consent.",
+      "Message mutual friends here. To connect, follow a player and have them follow you back.",
     );
     const invites = add(cards,"section","","invites265");
     invites.hidden=true;
@@ -199,6 +208,23 @@ async function friends() {
         visible.disabled = false;
       }
     };
+    const friends266=data.items.filter(p=>p.friend&&!p.blocked);
+    const roster=add(cards,"div","","roster266");
+    if(friends266.length){
+      const find=add(roster,"input");
+      find.type="search";find.placeholder="Search friends";find.setAttribute("aria-label","Search friends");
+      const empty=add(roster,"small","No friends match that name.");
+      empty.hidden=true;
+      find.oninput=()=>{
+        const query=find.value.trim().toLowerCase();
+        let shown=0;
+        for(const item of roster.querySelectorAll("[data-handle266]")){
+          item.hidden=!item.dataset.handle266.toLowerCase().includes(query);
+          if(!item.hidden)shown++;
+        }
+        empty.hidden=shown>0;
+      };
+    }
     if (!data.items.length)
       add(
         cards,
@@ -206,31 +232,41 @@ async function friends() {
         "No connections yet. Open a player profile to follow someone.",
       );
     for (const [name, check] of [
-      ["Friends", (x) => x.friend],
+      ["Friends", (x) => x.friend && !x.blocked],
       ["Following", (x) => x.following && !x.friend],
       ["Followers", (x) => x.follows && !x.friend],
       ["Blocked", (x) => x.blocked],
     ]) {
       const list = data.items.filter(check);
       if (!list.length) continue;
-      add(cards, "h3", name);
+      const parent=name==="Friends"?roster:cards;
+      add(parent, "h3", name+" · "+list.length);
       for (const p of list) {
-        const r = row(cards);
+        const r = row(parent);
         button(r, p.handle + (p.online ? " · Online" : ""), () =>
           p.blocked?window.openAcademyPlayer(p.handle):profile113(p.handle),
         );
-        if(p.friend){
-          button(r,"Challenge",()=>challenge112(p.handle));
-          button(r,"Puzzle duel",async()=>{
+        let actions=r;
+        if(p.friend&&!p.blocked){
+          r.dataset.handle266=p.handle;
+          r.classList.add("friend266");
+          r.firstElementChild.classList.add("handle266");
+          direct266.attach(r,p.handle);
+          const extra=add(r,"details","","actions266");
+          const summary=add(extra,"summary","•••");
+          summary.setAttribute("aria-label","More actions for "+p.handle);
+          actions=add(extra,"div");
+          button(actions,"Challenge",()=>challenge112(p.handle));
+          button(actions,"Puzzle duel",async()=>{
             if(await createDuel113(p.handle) && ticket===version && view==="circle")await friends();
           });
         }
         const op = p.blocked ? "unblock" : p.following ? "unfollow" : "follow";
         button(
-          r,
+          actions,
           p.blocked ? "Unblock" : p.following ? "Unfollow" : "Follow back",
           async () => {
-            if(p.friend && op==="unfollow" && !confirm("Unfollow "+p.handle+"? This clears shared puzzle invitations and any past direct messages for both players."))return;
+            if(p.friend && op==="unfollow" && !confirm("Unfollow "+p.handle+"? This clears shared puzzle invitations and direct messages for both players."))return;
             await call(op, { name: p.handle });
             activity.refresh();
             await friends();
@@ -238,6 +274,7 @@ async function friends() {
         );
       }
     }
+    cards.append(options);
   } catch (e) {
     if (ticket === version) {
       cards.replaceChildren();
@@ -261,7 +298,7 @@ window.addEventListener(
         r = row(root);
       const action = (text, task) =>
         button(r, text, async () => {
-          if(rel?.friend && task==="unfollow" && !confirm("Unfollow "+handle+"? This clears shared puzzle invitations and any past direct messages for both players."))return;
+          if(rel?.friend && task==="unfollow" && !confirm("Unfollow "+handle+"? This clears shared puzzle invitations and direct messages for both players."))return;
           await call(task, { name: handle });
           if(view==="circle")friends();else loadWelcome();
           activity.refresh();
@@ -278,7 +315,7 @@ window.addEventListener(
             confirm(
               "Block " +
                 handle +
-                "? This removes follows, clears past direct messages for both players and prevents private invitations. Public matches can still pair you.",
+                "? This removes follows, clears direct messages for both players and prevents private invitations. Public matches can still pair you.",
             )
           ) {
             await call("block", { name: handle });

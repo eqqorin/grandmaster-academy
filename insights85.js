@@ -18,7 +18,7 @@ function phase(r){
   return material<=4?"endgame":+r.turn<=12?"opening":"middle";
 }
 function focus(rows){
-  return rows.filter(r=>r.played!==r.bestU && r.loss>=0.65)
+  return rows.filter(r=>r.played!==r.bestU && (r.needsReview ?? r.loss>=0.65))
     .sort((a,b)=>Math.min(b.loss,100)-Math.min(a.loss,100))[0];
 }
 function diagnosis(row,card){
@@ -198,7 +198,10 @@ window.addEventListener("reviewCardsChanged",({detail:{source,rows,cards,all:cur
   const worst=focus(rows),side=rows[0].side,result=el("trainingSide").dataset.result||"*";
   const lost=result===(side==="w"?"0-1":"1-0");
   const old=history(),prior=old.find(x=>x.source===source);
-  const stats=group=>({n:group.length,score:group.length?accuracy(group):0});
+  const stats=group=>{
+    const scored=group.filter(r=>r.quality!==null);
+    return {n:scored.length,score:scored.length?accuracy(scored):0};
+  };
   const card=r=>cards.find(c=>c.fen===r.fen);
   const themes=[...new Set(rows.filter(r=>card(r)).map(r=>diagnosis(r,card(r)).theme))];
   const turn=worst?{...diagnosis(worst,card(worst)),fen:worst.fen,bestU:worst.bestU,

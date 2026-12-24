@@ -213,6 +213,10 @@ async function check(browser,w,homeOnly=false){
         await page.setViewportSize({width,height});
         await fit('Home '+width);
         assert.equal(await page.locator('.rail77,.royal-bottom').count(),1);
+        const friendTab=page.locator('#friendsTab266');
+        const friendsRect=await friendTab.boundingBox();
+        assert.ok(friendsRect?.width>=44&&friendsRect.height>=44&&friendsRect.x>=0&&friendsRect.x+friendsRect.width<=width+1);
+        assert.ok(await friendTab.evaluate(el=>el.innerText.includes('Friends') || el.querySelector('svg').getBoundingClientRect().width>=16));
         assert.equal(await page.locator('main > section').count(),1);
         assert.equal(await page.locator('h1').count(),1);
         const preview=page.locator('#homePreview184');
@@ -225,7 +229,7 @@ async function check(browser,w,homeOnly=false){
         const box=await preview.boundingBox();
         assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
         if(width<=720){
-          assert.equal(await page.locator('.royal-bottom button').count(),4);
+          assert.equal(await page.locator('.royal-bottom button').count(),5);
           assert.ok(await page.locator('.royal-bottom [data-destination=study]').isVisible());
           const studyTap=await page.locator('.royal-bottom [data-destination=study]').boundingBox();
           assert.ok(studyTap.width>=44&&studyTap.height>=44);
@@ -292,6 +296,7 @@ async function check(browser,w,homeOnly=false){
       await fit('Private game invitations');
       await page.locator('#circle .invites265 button').click();
       await page.locator('#duel113[open]').getByRole('button',{name:'Back to Friends'}).click();
+      await require('./friends266.cjs')(page,fit);
       assert.equal(await page.locator('#lounge96,#sheet96,#chatActions112,#messages112').count(),0);
       await page.evaluate(()=>page('home'));
       await shortcut265.waitFor();
@@ -309,7 +314,7 @@ async function check(browser,w,homeOnly=false){
       assert.equal(await masthead.evaluate(e=>getComputedStyle(e).position),'sticky');
       const bounds=await masthead.boundingBox(),stage=await page.locator('.playStage184').boundingBox();
       assert.ok(bounds.width>=1400&&bounds.height<85&&stage.y>=bounds.y+bounds.height-2,'Desktop command bar overlaps content');
-      assert.deepEqual(await page.locator('.rail77 button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);
+      assert.deepEqual(await page.locator('.rail77 button').allTextContents(),['Play','Learn','Train','Compete & Analyze','Friends']);
       assert.ok(await page.locator('#myAccount78').isVisible());
       assert.equal((await page.locator('.rail77 [data-route=lab]').innerText()).trim(),'Train');
       assert.equal(await page.locator('.rail77 [data-route=lab]').getAttribute('aria-label'),'Train');
@@ -922,6 +927,32 @@ async function check(browser,w,homeOnly=false){
     const verified=await page.evaluate(()=>window.__verifiedReview145.map(r=>({label:r.label,lines:r.candidates,best:r.best})));
     assert.ok(verified.every(r=>r.label&&r.lines.length===3&&new Set(r.lines.map(v=>v.split(' ')[0])).size===3&&r.lines[0].split(' ')[0]===r.best));
     await page.locator('#both84').getByText(/not a rating estimate/).first().waitFor();
+    await page.locator('#compareGrades266').click();
+    const matrix=page.locator('#scoreSheet266[open]');
+    await matrix.waitFor();
+    assert.equal(await matrix.locator('.grade266').count(),11);
+    assert.equal(await matrix.locator('.player266 strong').count(),2);
+    for(const side of ['w','b']){
+      const cells=await matrix.locator('button[data-side="'+side+'"]').evaluateAll(buttons=>buttons.map(b=>[b.dataset.label,Number(b.innerText),b.disabled]));
+      assert.equal(cells.reduce((n,[,m])=>n+m,0),2);
+      assert.ok(cells.every(([,n,d])=>d===(n===0)));
+    }
+    assert.ok(await matrix.evaluate(m=>m.scrollWidth<=m.clientWidth+1&&m.getBoundingClientRect().right<=innerWidth+1));
+    await matrix.locator('button[data-side=w][data-label=Blunder]').click();
+    await matrix.waitFor({state:'hidden'});
+    const filtered=page.locator('#reviewRows .moveButton70');
+    assert.equal(await filtered.count(),1);
+    assert.equal(await filtered.getAttribute('data-ply'),'2');
+    assert.equal(await filtered.getAttribute('aria-current'),'true');
+    assert.match(await page.locator('#reviewPosition').innerText(),/g4/);
+    await page.locator('.selection266 button').click();
+    assert.equal(await filtered.count(),4);
+    await page.locator('#both84 button[data-side=b][data-label="Best move"]').click();
+    assert.ok(await filtered.evaluateAll(moves=>moves.length>0&&moves.every(m=>m.dataset.color==='b'&&m.dataset.grade==='Best move')));
+    await page.locator('[data-filter="All"]').click();
+    assert.equal(await filtered.count(),4);
+    await fit('Interactive move comparison');
+    console.log('PASS both colors, grade totals, move selection and reset');
 
     const book=page.locator('#book141');
     await book.getByText(/You departed.*f3/).waitFor();

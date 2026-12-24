@@ -3,11 +3,12 @@
   // The isolated reviewer page owns no member preferences, history or account.
   const temporary = E("gameReview").hasAttribute("data-temporary-review");
   const status = (s) => (E("reviewStatus").textContent = s);
-  const symbols = { Brilliant: "!!", "Great move":"!", "Best move":"★", Excellent:"✓", "Opening theory":"📖", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
+  const symbols = { Miss:"×", Good:"•", Forced:"", Brilliant: "!!", "Great move":"!", "Best move":"★", Excellent:"✓", "Opening theory":"📖", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
   const filters = [...E("reviewSummary").querySelectorAll("button")];
   const list = E("reviewRows"),
     input = E("reviewPGN"),
     stage = E("stage70");
+  let comparison, mountComparison266, filterSide="";
   let worker,
     run = 0,
     rows = [],
@@ -160,6 +161,9 @@
     chosen = -1;
     branch = -1;
     touched = false;
+    comparison?.remove();
+    comparison=null;
+    filterSide="";
     filter = "All";
     E("reviewSummary").hidden = false;
     E("filters71").setAttribute("aria-expanded", "true");
@@ -333,7 +337,7 @@
     const lesson=E("consequence85");lesson.replaceChildren();
     lesson.hidden=!r.label;
     if(r.label){
-      if(mode==="played" && branch<0 && r.loss>=0.65 && r.refutation){
+      if(mode==="played" && branch<0 && r.needsReview && r.refutation){
         try{
           const test=new ChessRules(g.fen()),move=test.move(r.refutation);
           drawArrow(move,true);
@@ -470,7 +474,7 @@
       r.note;
   }
   function matches(r) {
-    return filter === "All" || r.label === filter;
+    return filter === "All" || (r.label === filter && (!filterSide||filterSide===r.side));
   }
   function updateSteps() {
     const atStart = chosen === 0 && mode === "before";
@@ -490,6 +494,7 @@
     if (!rows[i] || !matches(rows[i])) return;
     touched ||= manual;
     chosen = i;
+    comparison?.update(filter,filterSide,chosen);
     branch = -1;
     mode = "played";
     board(rows[i]);
@@ -682,7 +687,7 @@
       ? ", " + r.label + ", White evaluation " + r.afterText
       : ", not evaluated";
     move.setAttribute("aria-label", r.number + " " + r.san + evaluation);
-    if (["Brilliant","Inaccuracy","Mistake","Blunder"].includes(r.label)) {
+    if (["Brilliant","Miss","Inaccuracy","Mistake","Blunder"].includes(r.label)) {
       const pair = move.parentElement;
       // An inline explanation goes between White and Black. Keep the
       // existing black button alive if both moves were already visible.
@@ -711,18 +716,16 @@
       advice.onclick = move.onclick;
     }
   }
-  for (const b of filters)
-    b.onclick = () => {
-      filter = b.dataset.filter;
-      list.replaceChildren();
-      rows.forEach(addMove);
-      refreshCounts();
-      select(
-        filter === "All" && chosen >= 0 ? chosen : rows.findIndex(matches),
-        true,
-        true,
-      );
-    };
+  function applyFilter(category,side=""){
+    const prior=chosen;
+    filter=category;
+    filterSide=side;
+    list.replaceChildren();rows.forEach(addMove);
+    refreshCounts();
+    select(filter==="All"&&prior>=0?prior:rows.findIndex(matches),true,true);
+    if(side)list.querySelector("[aria-current]")?.focus({preventScroll:true});
+  }
+  for (const b of filters)b.onclick=()=>applyFilter(b.dataset.filter);
   function refreshCounts() {
     for (const b of filters) {
       const category = b.dataset.filter;
@@ -732,13 +735,13 @@
           : rows.filter((r) => r.label === category).length;
       b.querySelector("strong").textContent = n;
       b.disabled = !n;
-      b.setAttribute("aria-pressed", String(filter === category));
+      b.setAttribute("aria-pressed", String(!filterSide&&filter === category));
     }
     updateSteps();
   }
   function preferred() {
     const side = E("trainingSide").value;
-    for (const label of ["Blunder", "Mistake", "Inaccuracy"]) {
+    for (const label of ["Blunder", "Miss", "Mistake", "Inaccuracy"]) {
       const own = rows.findIndex((r) => r.label === label && r.side === side);
       if (own !== -1) return own;
       const any = rows.findIndex((r) => r.label === label);
@@ -791,9 +794,12 @@
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
       status("Opening game…");
-      const [{Chess},{reviewRoot,reviewCollector}]=await Promise.all([import("./assets/chess.mjs"),import("./review145.js")]);
+      const [{Chess},{reviewRoot,reviewCollector},{grade266},ui]=await Promise.all([
+        import("./assets/chess.mjs"),import("./review145.js"),import("./grades266.mjs"),import("./comparison266.mjs")
+      ]);
       if (token !== run) return;
       ChessRules = Chess;
+      mountComparison266=ui.mountComparison266;
       const game = new Chess();
       if (E("reviewPGN").value.length > 100000)
         throw Error("PGN exceeds 100,000 characters.");
@@ -802,7 +808,7 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
-      const cacheID=JSON.stringify(["analysis145","stockfish@19.0.2",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const cacheID=JSON.stringify(["analysis266","stockfish@19.0.2",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
       const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
         c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
       if(hit){
@@ -901,20 +907,10 @@
         if (token !== run) return;
         let loss = Math.max(0, prev.score - next.score),
           book = loss<0.65 && i<theory.length && !m.san.endsWith("#") && !(prev.mate>0);
-        let label = book
-          ? "Opening theory"
-          : played === prev.u
-            ? "Best move"
-            : loss >= 2.5
-              ? "Blunder"
-              : loss >= 1.25
-                ? "Mistake"
-                : loss >= 0.65
-                  ? "Inaccuracy"
-                  : "Excellent";
-        let note = book ? "Opening line · "+theory.name : "";
+        let note="";
         let line = new Chess(m.before),
           variation = [];
+        const legalCount=line.moves().length;
         for (let u of prev.pv.trim().split(/\s+/).slice(0, 12)) {
           try {
             variation.push(line.move(u).san);
@@ -942,32 +938,20 @@
             note +=
               " The moved piece is attacked and has no direct defender. Check whether tactics justify leaving it there.";
         }
-        // Review can also recognize a sacrifice on the move it was offered.
-        // Require the engine's top choice and a positive evaluation.
-        let highlight=window.academyBrilliance(moves,i);
-        if(!highlight && played===prev.u && prev.score>0 && m.san.endsWith("+")){
-          const values={q:9,r:5,b:3,n:3,p:1};
-          const reply=moves[i+1];
-          if(reply?.to===m.to && reply.captured===m.piece &&
-            values[m.piece]>(values[m.captured]||0) &&
-            (prev.mate>0 || (prev.score>=1.5 && variation[1]===reply.san))) {
-            highlight="A checking sacrifice that matches Stockfish’s top move";
-          }
+        const {label,quality,reason:explanation}=grade266({
+          prev,next,played,move:m,book,legalCount,
+          highlight:window.academyBrilliance?.(moves,i),
+          checkmate:after.isCheckmate(),stalemate:after.isStalemate(),draw:after.isDraw()
+        });
+        if(label==="Opening theory"){
+          reason="Follows a known line in "+theory.name+".";
+          note="Opening line · "+theory.name+note;
         }
-        if(played!==prev.u && prev.mate>0 && !(next.mate>0))reason+=" "+prev.best+" had a forced mate in "+prev.mate+".";
-        if(book)reason="Follows a known line in "+theory.name+".";
-        if(label==="Excellent")reason="Close to the engine’s first choice, "+prev.best+".";
-        if(label==="Best move" && prev.mate>1 && prev.mate<=5 &&
-            new Chess(m.before).moves().length>1 && !m.captured){
-          label="Great move";reason="This finds a forced mate in "+prev.mate+". Follow the engine line to see how.";
-        }
-        if(highlight && (played===prev.u || after.isCheckmate())){
-          reason=highlight+".";
-          note="";
-          label="Brilliant";
-        }
+        if(explanation)reason=explanation;
+        if(label==="Brilliant"||label==="Forced")note="";
+        const needsReview=["Inaccuracy","Mistake","Miss","Blunder"].includes(label);
         let refutation=null;
-        if(loss>=0.65 && played!==prev.u){
+        if(needsReview && played!==prev.u){
           const uci=next.pv.trim().split(/\s+/);
           if(uci[0]===played&&uci[1]){
             try{refutation=new Chess(m.after).move(uci[1]).lan;}catch{}
@@ -1013,7 +997,7 @@
           bestText: resultText(prev),
           number: turn + (m.color === "w" ? "." : "…"),
           san: m.san,
-          label,
+          label,quality,needsReview,
           loss,
           best: prev.best,
           bestU: prev.u,
@@ -1114,23 +1098,9 @@
   function summary84(){
     const root=E("performance84"),both=E("both84"),miss=E("missed84");
     root.hidden=false;both.replaceChildren();miss.replaceChildren();
-    for(const side of ["w","b"]){
-      const sample=rows.filter(r=>r.side===side);
-      if(!sample.length)continue;
-      const color=side==="w"?"White":"Black";
-      const quality=Math.round(100*sample.reduce((n,r)=>n+Math.exp(-Math.min(r.loss,10)/3),0)/sample.length);
-      const stat = add(both,"div","","side94");
-      stat.dataset.color=side;
-      add(stat,"span",color);
-      add(stat,"strong",quality+"%");
-      const meter = add(stat,"progress","");
-      meter.max=100;
-      meter.value=quality;
-      meter.setAttribute("aria-label",color+" accuracy");
-      add(stat,"small","Estimated accuracy · "+sample.length+(sample.length===1?" move":" moves"));
-      add(stat,"small","Depth "+analyzedDepth+" · not a rating estimate");
-    }
-    const lost=rows.map((r,i)=>({r,i})).filter(({r})=>r.loss>=0.65&&r.played!==r.bestU).sort((a,b)=>b.r.loss-a.r.loss);
+    comparison=mountComparison266({root:both,summary:E("reviewSummary"),rows,headers,depth:analyzedDepth,apply:applyFilter});
+    comparison.update(filter,filterSide,chosen);
+    const lost=rows.map((r,i)=>({r,i})).filter(({r})=>r.needsReview&&r.played!==r.bestU).sort((a,b)=>b.r.loss-a.r.loss);
     root.querySelector("summary").textContent=lost.length ?
       "Missed opportunities · "+lost.length : "How accuracy works";
     if(!lost.length) add(miss,"p","No significant opportunities missed at this depth.");

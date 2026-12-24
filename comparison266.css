@@ -1,0 +1,56 @@
+/* The same scorecard opens above the move list or inline under Game accuracy. */
+#gameReview #both84:has(.matrix266){display:block;margin:6px 0;min-width:0}
+#gameReview .bar266{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:4px 8px}
+#gameReview .bar266 [hidden]{display:none!important}
+#gameReview .bar266 button{min-height:44px;white-space:normal}
+#gameReview .open266{display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;font-size:clamp(12px,1vw,14px);padding:6px 9px;font-variant-numeric:tabular-nums;border:1px solid var(--ui-line)}
+#gameReview .open266 b{color:var(--ui-accent)}
+#gameReview .selection266{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+#gameReview .selection266 button{color:var(--ui-accent);font-size:13px}
+body dialog#scoreSheet266[open]{display:block;position:fixed;margin:auto;inset:0;box-sizing:border-box;width:min(464px,100vw - 16px);height:fit-content;max-height:calc(100dvh - 16px);padding:0 14px 14px;border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-panel,#182330);color:var(--ui-text,#ecf0f5);overflow:auto;overscroll-behavior:contain;box-shadow:0 16px 70px #0007}
+#scoreSheet266::backdrop{background:#080d15b8}
+#scoreSheet266 header{position:sticky;inset:auto;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--ui-panel,#182330);padding:4px 0;border-bottom:1px solid var(--ui-line)}
+#scoreSheet266 header strong{font-size:18px}
+#scoreSheet266 header button{min-width:44px;min-height:44px;font-size:23px;padding:4px;cursor:pointer}
+:is(#gameReview,#scoreSheet266) .matrix266{display:block;min-width:0;max-width:100%;margin:0 auto;border:0;box-shadow:none;background:none;padding:0;container-type:inline-size}
+.matrix266 .scores266,.matrix266 .grade266{display:grid;grid-template-columns:minmax(44px,1fr) minmax(135px,1.45fr) minmax(44px,1fr);align-items:center;text-align:center;gap:6px;font-variant-numeric:tabular-nums}
+.matrix266 .scores266{padding:11px 0 5px;grid-template-columns:minmax(0,1fr) minmax(68px,.7fr) minmax(0,1fr)}
+.matrix266 .player266{display:grid;gap:3px;min-width:0}
+.matrix266 [data-side=w]{grid-column:1;grid-row:1}
+.matrix266 [data-side=b]{grid-column:3;grid-row:1}
+.matrix266 .center266{grid-column:2;grid-row:1;font:600 13px/1.4 system-ui}
+.matrix266 .center266 small{display:block}
+.matrix266 .name266{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:14px}
+.matrix266 .player266 strong{font-size:clamp(18px,6cqi,26px);line-height:1.4;border:1px solid #8886;border-radius:8px}
+.matrix266 .player266[data-side=w] strong{background:#f5f3e9;color:#1d2530}
+.matrix266 .player266[data-side=b] strong{background:#0d1722;color:#f1f4fd}
+.matrix266 .player266 small,.matrix266 .center266 small{color:var(--ui-muted);font-size:12px;overflow-wrap:anywhere}
+#scoreSheet266 .intro266,#gameReview .intro266{margin:6px 0 12px;font-size:13px;line-height:1.4;text-align:center;color:var(--ui-muted)}
+.matrix266 .grade266{--tone:#91d696;border-top:1px solid var(--ui-line,#8595ab40);padding:2px 0}
+.matrix266 [data-kind="Brilliant"]{--tone:#51ddce}
+.matrix266 [data-kind="Great move"]{--tone:#76c3fc}
+.matrix266 [data-kind="Opening theory"]{--tone:#e9bc86}
+.matrix266 [data-kind="Best move"]{--tone:#a4da60}
+.matrix266 [data-kind="Excellent"]{--tone:#abe3aa}
+.matrix266 [data-kind="Good"]{--tone:#a7caba}
+.matrix266 [data-kind="Inaccuracy"]{--tone:#ffdb67}
+.matrix266 [data-kind="Mistake"]{--tone:#ffad5e}
+.matrix266 [data-kind="Miss"]{--tone:#ff956f}
+.matrix266 [data-kind="Blunder"]{--tone:#ff7769}
+.matrix266 [data-kind="Forced"]{--tone:#b0b6c9}
+.matrix266 .kind266{grid-column:2;grid-row:1;display:flex;gap:7px;align-items:center;text-align:start;min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:650}
+.matrix266 .kind266 b{display:grid;place-items:center;flex:0 0 25px;aspect-ratio:1;border-radius:50%;font:800 14px/1 system-ui;background:var(--tone);color:#102031}
+:is(#gameReview,#scoreSheet266) .matrix266 .grade266 button{
+ box-sizing:border-box;display:block;min-width:44px;width:100%;min-height:44px;cursor:pointer;line-height:1.15;font-size:17px;font-weight:750;padding:4px;margin:0;
+ border:1px solid transparent;border-radius:8px;color:var(--ui-text,#ecf0f5)!important;box-shadow:none;
+ background:color-mix(in srgb,var(--tone) 13%,transparent)!important
+}
+:is(#gameReview,#scoreSheet266) .matrix266 .grade266 button:is([aria-pressed=true],:focus-visible,:hover):enabled{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 28%,transparent)!important}
+:is(#gameReview,#scoreSheet266) .matrix266 .grade266 button:disabled{cursor:default;background:transparent!important;opacity:.56;font-weight:450}
+.matrix266 .guide266{margin-top:9px;border-top:1px solid var(--ui-line)}
+.matrix266 .guide266 summary{cursor:pointer;min-height:44px;padding:12px 0;box-sizing:border-box;color:var(--ui-accent);font-size:14px}
+.matrix266 .guide266 p{font-size:14px;line-height:1.45;overflow-wrap:anywhere;margin:8px 0}
+#gameReview [data-grade="Miss"]{--signal:#cd5438}
+#gameReview [data-grade="Good"]{--signal:#308654}
+#gameReview [data-grade="Forced"]{--signal:#637695}
+@container(max-width:340px){.matrix266 .kind266{font-size:12px;gap:4px}.matrix266 .player266 small{font-size:11px}}
