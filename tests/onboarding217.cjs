@@ -25,6 +25,7 @@ async function check(browser,width,provider,rating){
     if(req.method()==="OPTIONS")return send({});
     if(key==="academy_landing240")return send({test:{kind:"headline",a:1,b:2,id:1},games:4});
     if(key==="academy_event240"){events.push(req.postDataJSON());return send({})}
+    if(key==="academy_sync246")return send({rows:[]});
     if(key==="academy_learning244")return send({name:"NewKnight",strong:req.headers().authorization==="Bearer second-factor",roles:[],links:[],summary:{lessons:0,puzzles:0}});
     if(key==="factors")return send({id:"test-factor",totp:{secret:"test-key"}});
     if(key==="challenge")return send({id:"test-challenge"});

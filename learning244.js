@@ -1,3 +1,5 @@
+import {linkDevices} from './devices246.js';
+import {extract} from './study243.mjs';
 import {access,signedIn,beginLearningFactor,verifyLearningFactor} from './account.js?v=220';
 import {project,publishable} from './config.js?v=warm1';
 import {lessons,play} from './study243.mjs';
@@ -134,15 +136,15 @@ async function practice(c,personal=false){
     drill(root,c,(_,actions)=>save(c,actions));
   }catch{if(ticket===sequence)status.textContent='Lesson unavailable. Reconnect and try again.'}
 }
-async function save(c,actions){
+async function save(c,actions,id=crypto.randomUUID()){
   if(!c||!signedIn())return;
   const feedback=add(actions,'span','Saving lesson…');
   try{
-    await request('solve',{lesson:c.slug,move:c.uci,answer:c.right});
+    if(!await devices.submit('solve',{lesson:c.slug,move:c.uci,answer:c.right},id))throw Error();
     feedback.textContent='Lesson recorded.';
   }catch{
-    feedback.textContent='Lesson did not sync.';
-    const retry=button(actions,'Retry sync',()=>{feedback.remove();retry.remove();save(c,actions)});
+    feedback.textContent=devices.status()||'Lesson did not sync.';
+    const retry=button(actions,'Retry sync',()=>{feedback.remove();retry.remove();save(c,actions,id)});
   }
 }
 function linkCard(l,admin=false){
@@ -243,9 +245,11 @@ async function records(op='read',args={},message=''){
  reset();const ticket=sequence;
  status.textContent='Loading your records…';
  try{
-  const d=await request(op,args,'records245');
+  if(devices)await devices.sync();
   if(ticket!==sequence)return;
-  status.textContent=message;
+  const [d,activity]=await Promise.all([request(op,args,'records245'),devices?send246('recent',{owner}).catch(()=>null):null]);
+  if(ticket!==sequence)return;
+  status.textContent=[message,devices?.status()].filter(Boolean).join(' ');
   const topics=d.topics||[];
   const course=d.progress;
   add(content,'h2','Practice plan');
@@ -267,6 +271,12 @@ async function records(op='read',args={},message=''){
   button(row,(due.length?'Review due · ':'Practice · ')+recommended.title,()=>start(recommended),'primary');
   const more=add(content,'details');add(more,'summary','All practice lessons');
   for(const c of lessons)button(controls(more),c.title,()=>start(c));
+  if(activity){
+   const log=add(content,'details');
+   add(log,'summary','Recent puzzle and lesson attempts');
+   for(const item of activity.recent||[])add(log,'p',new Date(item.received).toLocaleString()+' · '+(lessonFor(item.title)?.title||item.title||'Puzzle')+' · '+(item.solved==='true'?'Correct':'Tried'));
+   if(!activity.recent?.length)add(log,'p','Your next attempts will appear here.');
+  }
   add(content,'h2','Recent online games');
   if(!d.games?.length)add(content,'p','Completed online games will appear here.');
   for(const g of d.games||[]){
@@ -287,7 +297,7 @@ async function records(op='read',args={},message=''){
    });
   }
   add(content,'h2','Saved engine reviews');
-  if(!d.notes?.length)add(content,'p','In Game Review, build a practice set and save the review to your account.');
+  if(!d.notes?.length)add(content,'p','Completed game reviews sync here automatically.');
   for(const n of d.notes||[]){
    const card=add(content,'article');add(card,'small',new Date(n.created_at).toLocaleDateString());add(card,'p',n.advice);
   }
@@ -307,7 +317,7 @@ async function records(op='read',args={},message=''){
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-records245]'))open(true)});
 window.addEventListener('move245',e=>{
- if(signedIn()&&lessonFor(e.detail.slug))request('attempt',e.detail,'records245').catch(()=>{});
+ if(signedIn()&&lessonFor(e.detail.slug))devices?.submit('attempt',e.detail,e.detail.id).catch(()=>{});
 });
 window.addEventListener('review245',e=>{
  if(!signedIn())return;
@@ -321,8 +331,32 @@ window.addEventListener('review245',e=>{
     if(!move)throw Error();
     return {uci:r.played,san:move.san};
    });
-   await request('review',{moves,pgn:game.pgn(),side:side==='w'?'white':'black',summary},'records245');
+   if(!await devices.submit('review',{moves,pgn:game.pgn(),side:side==='w'?'white':'black',summary}))throw Error();
    save.textContent='Review saved';
   }catch{save.disabled=false;save.textContent='Review not saved · Retry'}
  });
 });
+
+const owner=window.academyLocalProfile;
+const send246=(op,args)=>request(op,args,'sync246');
+const devices=owner&&owner!=='guest'?linkDevices(owner,send246,()=>signedIn()&&window.academyLocalProfile===owner):null;
+if(devices){
+ const resume=()=>{if(!document.hidden&&!window.inMatch)devices.sync()};
+ window.addEventListener('archive246',({detail})=>{
+   if(detail.owner===owner)devices.submit(detail.op,detail.data,detail.key).catch(()=>{});
+ });
+ window.addEventListener('completed246',({detail:{rows,side,depth}})=>{
+   if(!signedIn()||!rows?.length||window.inMatch)return;
+   try{
+    const game=new Chess(rows[0].fen);
+    const moves=rows.map(r=>({uci:r.played,san:play(game,r.played).san}));
+    const {summary}=extract(rows,side,depth);
+    devices.submit('review',{moves,pgn:game.pgn(),side:side==='w'?'white':'black',summary}).catch(()=>{});
+   }catch{}
+ });
+ for(const event of ['online','focus','pageshow','syncReady99'])window.addEventListener(event,resume);
+ window.addEventListener('visit',e=>{if(e.detail==='home')resume()});
+ document.addEventListener('visibilitychange',resume);
+ setInterval(resume,45000);
+ resume();
+}

@@ -185,7 +185,7 @@ function validate(data) {
   }
   return data;
 }
-function restore(data, owner = null, freshDevice = false) {
+function restore(data, owner = null, freshDevice = false, accepted246 = null) {
   validate(data);
   if (
     !freshDevice && !confirm(
@@ -221,6 +221,7 @@ function restore(data, owner = null, freshDevice = false) {
   }
   if (owner) localStorage.setItem("gm-sync-owner", owner);
   else localStorage.removeItem("gm-sync-owner");
+  if(accepted246)remember(owner,accepted246);
   location.reload();
 }
 function action(id, fn, out = "cloudInfo") {
@@ -429,6 +430,69 @@ function prior(owner) {
   } catch {}
   return null;
 }
+// Merge only edits with a verified common ancestor. Never infer ownership.
+function reconcile246(base,left,right){
+ const equal=(a,b)=>syncJSON(a)===syncJSON(b);
+ function combine(b,l,r,path){
+  if(equal(b,l))return r;
+  if(equal(b,r))return l;
+  if(l===undefined||r===undefined)throw Error('Concurrent deletion');
+  if(/^(gm-study\.(tries\.[^.]+\.(clean|total|errors)|days\.[^.]+)|gm-(academy-v1|tactics-v3)\.[^.]+\.attempts)$/.test(path)&&
+    [b??0,l,r].every(Number.isSafeInteger)&&Math.min(l,r)>=(b??0))return l+r-(b??0);
+  if(equal(l,r)&&!obj(l))return l;
+  if(/^gm-study\.puzzle97\.[^.]+\.(wins|misses)$/.test(path)){
+   return Array.from({length:Math.max(l.length,r.length)},(_,i)=>
+    (parseInt(l[i]||'0',16)|parseInt(r[i]||'0',16)).toString(16)).join('');
+  }
+  if(path==='gm-daily-plan'&&l.day!==r.day)return l.day>r.day?l:r;
+  if(path==='gm-coach-v1.daily'||path==='training85.session')return l;
+  if(path==='gm-study.rating'||path==='gm-study.bonus'){
+   if([b,l,r].every(Number.isFinite))return Math.max(0,r+(l-b));
+   return r;
+  }
+  if(/^gm-study\.wins\./.test(path))return l<r?l:r;
+  if(path.startsWith('training85.double99.'))return l==='fixed'||r==='fixed'?'fixed':'clean';
+  if(obj(l)&&obj(r)&&(obj(b)||b===undefined)){
+   const result={};
+   for(const k of new Set([...Object.keys(l),...Object.keys(r)])){
+    if(['constructor','prototype','__proto__'].includes(k))throw Error('Invalid key');
+    const value=combine(b?.[k],l[k],r[k],path?path+'.'+k:k);
+    if(value!==undefined)result[k]=value;
+   }
+   return result;
+  }
+  if(Array.isArray(l)&&Array.isArray(r)){
+   if(path==='gm-lines')throw Error('Concurrent repertoire edit');
+   const rows=new Map();
+   for(const row of [...l,...r]){
+    const key=obj(row)?(row.id??row.source??syncJSON(row)):syncJSON(row);
+    if(!rows.has(key))rows.set(key,row);
+   }
+   return [...rows.values()];
+  }
+  if(typeof l==='number'&&typeof r==='number'&&!/goal|layout|depth|appearance/.test(path))return Math.max(l,r);
+  if(/^training85\.(reviews|patterns|drills|cache|follow99|bookmark)\./.test(path))return l;
+  throw Error('Conflicting preferences');
+ }
+ if(equal(left,right))return left;
+ return validate(combine(base,left,right,''));
+}
+function mergeRevision246(owner,local,cloud,last){
+ if(!last||!remote||remote.revision<=last.revision||pristine(local)||pristine(cloud))return false;
+ try{
+  const merged=reconcile246(JSON.parse(last.content),local,cloud);
+  // Preserve the last accepted base for the next CAS, even after an offline restart.
+  if(comparable(merged)!==comparable(local)){
+   if(window.inMatch||document.hidden||el('home')?.classList?.contains('hidden')||document.querySelector?.('dialog[open]'))return false;
+   localStorage.setItem('gm-recovery',JSON.stringify(local));
+   restore(merged,owner,true,remote);
+  }else{
+   remember(owner,remote);
+   syncOwner=owner;syncBase=syncJSON(cloud);
+  }
+  return true;
+ }catch{return false}
+}
 function conflict(local, cloud) {
   resetAutoSync();
   info("Automatic saving paused. This device has " + progressLabel(local) +
@@ -473,6 +537,7 @@ async function enableAutoSync() {
       const firstRating = !cloud.training85 && local.training85?.ratings85 &&
         Object.keys(local.training85).length===1 &&
         comparable({...local,training85:undefined})===cloudContent;
+      if(mergeRevision246(owner,local,cloud,last))return;
       if (!last || last.revision !== remote.revision || last.content !== cloudContent ||
           (pristine(local) && !firstRating && !appearanceOnly)) return conflict(local, cloud);
       syncOwner = owner;
@@ -520,7 +585,29 @@ async function autoSave() {
     if (remote && pristine(data) && !pristine(validate(remote.payload)))
       return conflict(data, remote.payload);
     const expected = remote?.revision || 0;
-    await api("/rest/v1/rpc/save_academy_v81", {expected, snapshot:data});
+    const previous=remote;
+    try{
+      const rev=await api("/rest/v1/rpc/save_academy_v81", {expected, snapshot:data});
+      if(session?.user?.id!==owner||syncOwner!==owner)return;
+      if(rev===expected+1){
+        remote={revision:rev,payload:data};
+        remember(owner,remote);syncBase=raw;
+        info("Progress automatically saved.");return;
+      }
+    }catch(err){
+      if(session?.user?.id!==owner||syncOwner!==owner)return;
+      try{await refresh()}catch{remote=previous;throw err}
+      if(session?.user?.id!==owner||syncOwner!==owner)return;
+      if(!remote||remote.revision<=expected){remote=previous;throw err}
+      if(comparable(remote.payload)===comparable(data)){
+        remember(owner,remote);syncBase=raw;return;
+      }
+      if(document.hidden||window.inMatch||el('home')?.classList?.contains('hidden')||document.querySelector?.('dialog[open]')){
+        remote=previous;return;
+      }
+      if(mergeRevision246(owner,validate(snapshot()),validate(remote.payload),prior(owner)))return;
+      return conflict(snapshot(),remote.payload);
+    }
     if (session?.user?.id !== owner) return;
     await refresh();
     if (session?.user?.id !== owner) return;
@@ -533,13 +620,12 @@ async function autoSave() {
     syncBase = raw;
     info("Progress automatically saved.");
   } catch {
-    resetAutoSync();
-    info("Automatic save paused. Local progress retained. Check cloud revision before uploading.");
+    info("Local progress retained. Automatic sync will retry.");
   } finally { syncing = false; }
 }
 // Recheck on return to the dashboard. Avoid reloading an active game or lesson.
 async function checkDashboard() {
-  if (syncing || !syncOwner || !remote || !navigator.onLine || document.hidden ||
+  if (window.inMatch || document.querySelector?.('dialog[open]') || syncing || !syncOwner || !remote || !navigator.onLine || document.hidden ||
       el("home")?.classList?.contains("hidden")) return;
   const owner = syncOwner;
   const old = remote;
@@ -547,13 +633,15 @@ async function checkDashboard() {
   try {
     await refresh();
     if (session?.user?.id !== owner || owner !== syncOwner) return;
-    if (!remote || el("home")?.classList?.contains("hidden")) {
+    if (window.inMatch || document.querySelector?.("dialog[open]") || !remote || el("home")?.classList?.contains("hidden")) {
       remote = old;
       return;
     }
     if (old.revision !== remote.revision) {
-      if (comparable(validate(snapshot())) !== comparable(old.payload))
+      if (comparable(validate(snapshot())) !== comparable(old.payload)){
+        if(mergeRevision246(owner,snapshot(),validate(remote.payload),prior(owner)))return;
         return conflict(snapshot(), validate(remote.payload));
+      }
       await enableAutoSync();
     }
   } catch {
@@ -565,14 +653,24 @@ window.addEventListener("visit", ({detail}) => {
   if (detail === "home") queueMicrotask(checkDashboard);
 });
 setInterval(autoSave, 15000);
+setInterval(checkDashboard,45000);
+window.addEventListener("focus",checkDashboard);
+window.addEventListener("online",async()=>{
+ const id=session?.user?.id;
+ if(!id||id!==window.academyLocalProfile||syncing||window.inMatch)return;
+ if(remote===undefined){
+  try{await refresh();if(session?.user?.id===id)await enableAutoSync()}catch{return}
+ }
+ await checkDashboard();await autoSave();
+});
 let pendingSync85;
 function soon85(){
   clearTimeout(pendingSync85);
   pendingSync85=setTimeout(autoSave,1800);
 }
-for(const event of ["reviewCardsChanged","recallChanged","lessonStep85","save85"])
+for(const event of ["reviewCardsChanged","recallChanged","lessonStep85","save85","review66","practiceFinished","puzzleSolved125","lessonSolved244","move245","archive246"])
   window.addEventListener(event,soon85);
-window.addEventListener("online", autoSave);
+window.addEventListener("storage",e=>{if(e.key===baselineKey(syncOwner))checkDashboard()});
 
 async function api(path, body, method = body ? "POST" : "GET") {
   if (
@@ -586,7 +684,7 @@ async function api(path, body, method = body ? "POST" : "GET") {
     cache: "no-store",
     redirect: "error",
     // A timed-out profile write is reconciled through membership, never replayed.
-    signal: (method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
+    signal: (path==="/rest/v1/rpc/save_academy_v81" || method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
       path==="/rest/v1/rpc/academy_first_profile") && AbortSignal.timeout
       ? AbortSignal.timeout(15000) : undefined,
     headers: {

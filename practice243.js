@@ -29,7 +29,10 @@ function read(){
 read();
 function save(){
   stored=false;
-  if(key)try{localStorage.setItem(key,JSON.stringify(state));stored=true}catch{}
+  if(key){
+    try{localStorage.setItem(key,JSON.stringify(state));stored=true}catch{}
+    window.dispatchEvent(new CustomEvent('archive246',{detail:{owner:player,op:'plan',data:state}}));
+  }
 }
 const names={k:'king',q:'queen',b:'bishop',n:'knight',p:'pawn',r:'rook'};
 export function drill(root,c,onDone){
@@ -167,7 +170,7 @@ export function coach(root){
     const first=state.history[0],last=state.history.at(-1);
     add(root,'p','Academy rating on practice days · '+first.day+' '+first.value+' → '+last.day+' '+last.value);
   }
-  add(root,'small',stored?'Progress saved on this device for this account.':'Progress is saved on this device when storage is available.');
+  add(root,'small',stored?'Saved on this device · Syncs when connected.':'Progress is saved on this device when storage is available.');
   add(root,'h3','Today’s 10 minutes');
   add(root,'p','Start with '+order[0].theme.toLowerCase()+(due.length?' — review due.':state.cards.includes(order[0])?' from your game.':' at your practice level.')+' Spend three minutes per position, then explain one idea from memory.');
   const list=add(root,'div',null,'choices243'),body=add(root,'div');
@@ -175,7 +178,7 @@ export function coach(root){
     drill(body,c,(clean,actions)=>{
       read();
       const next=nextRecord(state.progress[c.slug],clean,Date.now());
-      state.progress[c.slug]=next;
+      next.updated=Date.now();state.progress[c.slug]=next;
       if(lessons.includes(c))window.dispatchEvent(new CustomEvent('lessonSolved244',{detail:{slug:c.slug,actions}}));
       if(auto>=100&&auto<=4000){
         const day=new Date().toLocaleDateString();
@@ -204,7 +207,7 @@ export function prepare(root,rows,side,depth){
     for(const id of Object.keys(state.progress))if(!valid.has(id))delete state.progress[id];
     state.summary=summary;save();
   }
-  root.textContent=summary+(cards.length?' '+cards.length+' positions ready in My coach → Practice plan.'+(stored?' Saved on this device.':' Session only.'):'');
+  root.textContent=summary+(cards.length?' '+cards.length+' positions ready in My coach → Practice plan.'+(stored?' Syncs when connected.':' Session only.'):'');
   if(rows.length)window.dispatchEvent(new CustomEvent('review245',{detail:{root,rows,side,summary}}));
   const active=document.getElementById('myStudy243');
   if(active?.parentElement.open)coach(active);
