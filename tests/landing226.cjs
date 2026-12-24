@@ -19,7 +19,10 @@ module.exports = async function landingDialogs(browser, width) {
       }
       return route.fulfill({path});
     });
+    // Guests opting out must still have the complete playable preview without backend calls.
+    await page.addInitScript(()=>{if(!location.search)localStorage.setItem('gm-analytics115-off','1')});
     await page.goto(origin + '/');
+    assert.equal(await page.locator('#inline240 #mateBoard button').count(),64);
     assert.doesNotMatch(await page.content(), /id="(?:shot86|zoom86|close86)"|Zoom in|http:\/\/gmacademy\.app/i);
     assert.ok(await page.locator('#landing86 .word86 img, [data-shot86] img').evaluateAll(images=>images.every(img=>img.src.startsWith('https://') && img.getAttribute('src').startsWith('/assets/'))));
     const dialogs = page.locator('#mateDemo, #shot86');
@@ -54,7 +57,11 @@ module.exports = async function landingDialogs(browser, width) {
     assert.ok(!requests.some(u=>u.includes('guest227.js')));
     await page.locator('#tryMate').click();
     const ground=page.locator('#mateDemo .cg-wrap');
-    await ground.locator('cg-board piece.white.queen').waitFor();
+    await ground.locator('cg-board piece.white.queen').waitFor().catch(async error=>{
+      console.error("Focus view",errors,await page.evaluate(()=>['#mateDemo','#inline240','#mateBoard','.cg-wrap','piece.white.queen'].map(q=>{
+        const el=document.querySelector(q);return [q,el?.clientWidth,el?.clientHeight,el?.isConnected];
+      })));throw error;
+    });
     assert.equal(await ground.evaluate(g=>getComputedStyle(g).touchAction),'none');
     assert.equal(await ground.locator('square.last-move').count(),2);
     assert.equal(await ground.locator('.cg-shapes line').count(),0);
@@ -118,6 +125,7 @@ module.exports = async function landingDialogs(browser, width) {
     assert.ok(!requests.some(u=>u.includes('supabase.co') || u.includes('account.js') || u.includes('member220.html')));
     assert.deepEqual(errors,[]);
 
+    await page.evaluate(()=>localStorage.removeItem('gm-analytics115-off'));
     const events=[];
     await page.route('**/rpc/academy_video_*', route=>{
       const req=route.request();

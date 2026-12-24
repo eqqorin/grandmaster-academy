@@ -73,6 +73,10 @@ async function check(browser,w,homeOnly=false){
       online:13,members:11,playing:2,waiting:1,newAccounts:9,synced:8,accounts:180,profiles:176,saved:170,
       results:{today:5,total:522,rated:399,draws:17,mates:73,timeouts:21},regions:{US:11,FR:3}
     }:null;
+    if(homeOnly&&fixtureAdmin&&p.endsWith('academy_tests240'))json={tests:[{id:1,kind:'headline',a:1,b:2,started:'2026-12-23'}],rows:[
+      {test:1,arm:0,device:'mobile',campaign:'none',source:'direct',visitors:10,mature:10,activated:2},
+      {test:1,arm:0,device:'desktop',campaign:'none',source:'reddit',visitors:10,mature:10,activated:4}
+    ]};
     if(homeOnly&&fixtureAdmin&&p.endsWith('academy_retention125'))json={
       from:'2026-12-01',to:'2026-12-23',active:4,today:1,returning:2,features:[],returnFeatures:[],exits:[],
       session:{ongoing:0,home:0,browsed:2,started:1,completed:1}
@@ -261,6 +265,10 @@ async function check(browser,w,homeOnly=false){
       fixtureAdmin=true;
       await page.evaluate(()=>page('account'));
       await page.locator('#adminPanel > summary').click();
+      const ab=page.locator('#adminPanel .experiment240');
+      await ab.getByText('30.0%',{exact:true}).waitFor();
+      await ab.getByLabel('device').selectOption('mobile');
+      await ab.getByText('20.0%',{exact:true}).waitFor();
       for(const size of [390,1280]){
         await page.setViewportSize({width:size,height:850});
         await page.locator('[data-open115=analytics]').click();

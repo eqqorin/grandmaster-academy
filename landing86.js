@@ -87,7 +87,7 @@
     if(cls)item.className=cls;
     return item;
   };
-  // The puzzle shortcuts are mounted only while its dialog is open.
+  // Route preview shortcuts without loading the member application.
   root.addEventListener("click",event=>{
     const btn=event.target.closest("[data-visit],[data-practice]");
     if(!btn)return;
@@ -294,10 +294,40 @@
   }
 
   // Reuse the review positions from White's side without loading the member app.
-  el("tryMate").onclick=()=>{
-    if(document.querySelector("dialog[open]"))return;
-    const template=el("mateTemplate");
-    const dialog=template.content.firstElementChild.cloneNode(true);
+  {
+    const dialog=el("inline240");
+    const track=step=>import("./growth240.js").then(m=>m.log(step)).catch(()=>{});
+    if(!protectedLink&&!location.hash)import("./growth240.js").then(m=>m.start()).catch(()=>{});
+    el("tryMate").addEventListener("click",()=>track("cta"));
+    el("tryMate").onclick=()=>{
+      if(document.querySelector("dialog[open]"))return;
+      const panel=node("dialog"),spot=node("div");
+      // Preserve the trigger’s scroll position when moving the board into the top layer.
+      spot.style.height=dialog.offsetHeight+"px";
+      spot.setAttribute("aria-hidden","true");
+      window.ground233?.(board,null);
+      panel.id="mateDemo";
+      panel.setAttribute("aria-labelledby","mateTitle");
+      const close=node("button","×");
+      close.id="closeMate";close.setAttribute("aria-label","Close");
+      close.onclick=()=>panel.close();
+      dialog.querySelector(".mateRow").append(close);
+      dialog.before(spot);
+      root.append(panel);
+      panel.append(dialog);
+      openPreview(panel,el("tryMate"),()=>{
+        window.ground233?.(board,null);
+        close.remove();spot.replaceWith(dialog);panel.remove();
+        draw(solved);
+      });
+      // WebKit needs fresh Chessground bounds after crossing a dialog boundary.
+      draw(solved);
+      // Keep keyboard focus on the close control until the player tabs into the board.
+      // A focused square intentionally swaps Chessground for the keyboard layer.
+      close.focus({preventScroll:true});
+    };
+
+    el("start240").addEventListener("click",()=>dialog.closest("dialog")?.close());
     const board=dialog.querySelector("#mateBoard");
     const status=dialog.querySelector("#mateStatus");
     const reset=dialog.querySelector("#resetMate");
@@ -319,6 +349,7 @@
 
     function play(button){
       if(solved)return;
+      track("puzzle");
       const square=button.parentElement.dataset.at;
       if(selected)selected.setAttribute("aria-pressed","false");
       if(button.dataset.white){
@@ -335,12 +366,13 @@
       if(selected.parentElement.dataset.at==="h5" && square==="f7"){
         window.academySound?.play("win");
         draw(true);
+        track("solved");
         window.inviteGuest230?.(status.parentElement);
         reset.focus({preventScroll:true});
       }else{
         selected=null;
         showTargets(null);
-        status.textContent="Try again. Which piece can give mate?";
+        status.textContent="Try again. Which square near the king do your queen and bishop both attack?";
       }
     }
 
@@ -348,7 +380,9 @@
       solved=won;
       selected=null;
       fill(board,diagrams[won?2:1],won?"h5f7":"g8f6",false);
-      status.textContent=won?"4. Qxf7# · "+t("mate")+"!":"Choose a white piece, then its destination.";
+      status.textContent=won?"4. Qxf7# · "+t("mate")+"! The bishop on c4 protects your queen on f7. The king has no escape.":"Choose a white piece, then its destination.";
+      el("start240").hidden=!won;
+      el("hint240").disabled=won;
       const diagram=diagrams[won?2:1];
       const expanded=diagram.replaceAll("/","").replace(/\d/g,n=>".".repeat(+n));
       const expand233=Object.fromEntries([...expanded].map((v,i)=>["abcdefgh"[i%8]+(8-(i>>3)),v]));
@@ -392,18 +426,11 @@
       draw(false);
       board.querySelector('[tabindex="0"]').focus({preventScroll:true});
     };
-    dialog.querySelector("#closeMate").onclick=async()=>{
-      if(!reduced.matches && dialog.animate){
-        const exit=dialog.animate([{opacity:1},{opacity:0,transform:"translateY(6px)"}],120);
-        await exit.finished.catch(()=>{});
-      }
-      if(dialog.open)dialog.close();
+    el("hint240").onclick=()=>{
+      track("hint");
+      status.textContent="Your bishop on c4 points to f7. Which piece can join the attack with check?";
     };
-
     draw(false);
-    refresh(dialog);
-    template.after(dialog);
-    openPreview(dialog,el("tryMate"),()=>dialog.remove());
   };
 
   // Black is at the bottom, as in the corresponding member review.

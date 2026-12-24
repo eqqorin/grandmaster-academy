@@ -6,6 +6,7 @@ const user={id:"00000000-0000-4100-8100-000000000217",email:"test@example.invali
 const session={user,access_token:"fixture",refresh_token:"fixture-refresh",expires_at:Math.floor(Date.now()/1000)+3600};
 async function check(browser,width,provider,rating){
   const context=await browser.newContext({viewport:{width,height:844},hasTouch:width<600,serviceWorkers:"block"});
+  const events=[];
   const errors=[],writes=[],staffAssets=[];
   let handle=null,challenge,exchange=0;
   context.on("page",p=>p.on("pageerror",e=>errors.push(e.message)));
@@ -22,6 +23,8 @@ async function check(browser,width,provider,rating){
     }
     const send=json=>route.fulfill({json,headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"POST, GET, OPTIONS, PATCH"}});
     if(req.method()==="OPTIONS")return send({});
+    if(key==="academy_landing240")return send({test:{kind:"headline",a:1,b:2,id:1},games:4});
+    if(key==="academy_event240"){events.push(req.postDataJSON());return send({})}
     if(key==="settings")return send({external:{google:true,apple:true}});
     if(key==="signup"){
       const data=req.postDataJSON();
@@ -60,7 +63,21 @@ async function check(browser,width,provider,rating){
   });
   let p=await context.newPage();
   try{
-    await p.goto(root+"?join=1");
+    if(provider==="email"){
+      await p.goto(root);
+      await p.waitForFunction(()=>document.querySelector("#figures240")?.textContent.includes("completed games"));
+      const board=await p.locator("#mateBoard").boundingBox();
+      console.log("First screen",width,board);
+      assert(board.width>=225&&board.y+board.height<=844);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await p.click("#hint240");
+      await p.click('#mateBoard [data-at="h5"] button');
+      await p.click('#mateBoard [data-at="f7"] button');
+      await p.waitForSelector("#invite230 a");
+      assert.match(await p.innerText("#mateStatus"),/bishop/);
+      await p.click("#invite230 a");
+      assert(events.some(e=>e.step==="view"));
+    }else await p.goto(root+"?join=1");
     await p.fill("#years131","18");
     await p.click("#ageGate131 button");
     if(provider==="email"){
@@ -107,6 +124,10 @@ async function check(browser,width,provider,rating){
     await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))));
     assert.equal(await p.locator("#adminPanel,#ticketInbox,#admin115,#fair126,#broadcast118,#managePin112").count(),0);
     assert.deepEqual(staffAssets,[]);
+    if(provider==="email"){
+      for(const step of ["puzzle","hint","solved","signup","submitted","verified","onboarded"])assert(events.some(e=>e.step===step),step);
+      assert.equal(new Set(events.map(e=>e.v)).size,1);
+    }
     assert.deepEqual(errors,[]);
     console.log("PASS",provider,width,rating);
   }catch(e){

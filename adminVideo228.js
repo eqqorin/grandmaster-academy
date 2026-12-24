@@ -1,6 +1,7 @@
 const names = {mate:"Mate", tactic:"Tactic", elo:"Guess the Elo", lesson:"Lesson"};
 
 export async function showVideos(root, rpc, token) {
+  import("./admin240.js").then(m=>m.experiments(root,rpc,token)).catch(()=>{});
   const block = document.createElement("section");
   block.className = "statBlock116";
   root.append(block);

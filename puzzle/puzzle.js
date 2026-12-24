@@ -234,6 +234,10 @@ function play(m){
     if(!solved || !done || busy || window.inMatch)return;
     setTimeout(()=>window.academySound?.play("win"),delay);
     if(local && !requested && current.ordinal===1)window.inviteGuest230?.(el("feedback"));
+    if(!local)import("../growth240.js").then(m=>{
+      const session=JSON.parse(sessionStorage.getItem("gm-auth-tab-v1")||"null");
+      if(session?.access_token&&session.user?.id===window.academyLocalProfile)m.log("trained",session.access_token);
+    }).catch(()=>{});
     track("completed");
     window.previousPuzzle97?.({fen:current.fen,moves:current.path,title:document.querySelector("h1").textContent},"daily");
     // A challenge link identifies one specific position. Keep its result visible.

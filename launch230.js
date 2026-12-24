@@ -11,7 +11,7 @@
     card.id = "invite230";
     card.lang = "en";
     card.dir = "ltr";
-    card.setAttribute("aria-label", "Save your progress");
+    card.setAttribute("aria-label", "Start tracking your progress");
     card.setAttribute("aria-live", "polite");
     anchor.after(card);
     const link = document.createElement("a");
@@ -23,8 +23,9 @@
     close.textContent = "×";
     close.onclick = () => card.remove();
     const copy = document.createElement("span");
-    copy.append(link, " to save your progress and earn Academy Honors medals.");
+    copy.append(link, " for personalized training and Academy Honors. Tracking begins after signup. Guest scores stay separate.");
     card.append(copy, close);
+    import("./growth240.js").then(m=>m.log("prompt")).catch(()=>{});
     shown = true;
     try { sessionStorage.setItem(key, "1"); } catch {}
     try { localStorage.setItem(key, "1"); } catch {}
