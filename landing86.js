@@ -182,6 +182,32 @@
     "r1b1kbnr/ppppqppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
     "r1b1kbnr/ppppqppp/8/n3p2Q/2B1P3/2P5/PP1P1PPP/RNB1K1NR"
   ];
+  // Native dialogs handle Escape and focus containment. Only dismiss a gesture
+  // that starts and ends outside, so dragging a zoomed image never closes it.
+  function openPreview(panel, trigger, cleanup){
+    function outside(event){
+      if(event.target!==panel)return false;
+      const rect=panel.getBoundingClientRect();
+      return event.clientX<rect.left || event.clientX>rect.right ||
+             event.clientY<rect.top || event.clientY>rect.bottom;
+    }
+    let backdrop=false;
+    panel.onpointerdown=event=>{backdrop=event.isPrimary && event.button===0 && outside(event);};
+    panel.onpointercancel=()=>{backdrop=false;};
+    panel.onclick=event=>{
+      if(backdrop && outside(event))panel.close();
+      backdrop=false;
+    };
+    panel.onclose=()=>{
+      if(panel.open)return;
+      cleanup();
+      if(trigger.isConnected && document.activeElement===document.body){
+        trigger.focus({preventScroll:true});
+      }
+    };
+    panel.showModal();
+  }
+
   // Reuse the review positions from White's side without loading the member app.
   el("tryMate").onclick=()=>{
     const template=el("mateTemplate");
@@ -277,11 +303,11 @@
       }
       if(dialog.open)dialog.close();
     };
-    dialog.onclose=()=>dialog.remove();
+
     draw(false);
     refresh(dialog);
     template.after(dialog);
-    dialog.showModal();
+    openPreview(dialog,el("tryMate"),()=>dialog.remove());
   };
 
   // Black is at the bottom, as in the corresponding member review.
@@ -371,7 +397,11 @@
     preview.alt=image.alt;
     preview.src=image.src;
     pan.replaceChildren(preview);
-    dialog.showModal();
+    openPreview(dialog,btn,()=>{
+      resize(false);
+      pan.replaceChildren();
+      template.content.append(dialog);
+    });
   });
   const zoom=template.content.getElementById("zoom86"),pan=template.content.getElementById("pan86");
   function resize(enlarge){
@@ -380,9 +410,7 @@
     pan.scrollTo(0,0);
   }
   zoom.onclick=()=>resize(!pan.classList.contains("enlarge86"));
-  dialog.onclose=()=>{if(!dialog.open){resize(false);pan.replaceChildren();template.content.append(dialog);}};
   template.content.getElementById("close86").onclick=()=>dialog.close();
-  dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
   root.querySelectorAll("[data-crest]").forEach(crest=>crest.append(window.academyPiece(+crest.dataset.crest)));
   const paint=()=>{describe();select(current);teach(lessonStep);resize(false);};
   window.addEventListener("locale90",paint);
