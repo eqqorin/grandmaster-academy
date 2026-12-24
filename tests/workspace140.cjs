@@ -14,6 +14,13 @@ async function check(browser,w,homeOnly=false){
     localStorage.setItem('gm84:'+user.id+':intro','false');
   },user);
   let active=false,fixtureAdmin=false;const db=new Map();
+  // A remembered v233 sound setting used to fail backup validation before
+  // the dashboard could open. Simulate a temporary outage on the first load.
+  const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
+  let offline=homeOnly;
+  if(homeOnly)await page.addInitScript(({id,audio})=>{
+    localStorage.setItem('gm-profile-v81:'+id+':gm-appearance',JSON.stringify({theme:'green',piece:'wood',audio}));
+  },{id:user.id,audio:oldAudio});
   const moduleLoads170=[];
   page.on('request',req=>{const u=new URL(req.url());if(u.host==='academy.test'&&req.resourceType()==='script')moduleLoads170.push(u)});
   await page.routeWebSocket(/.*/, ws=>ws.close());
@@ -33,6 +40,8 @@ async function check(browser,w,homeOnly=false){
       const drill=game.fen()==='7k/8/5KQ1/8/8/8/8/8 w - - 0 1';
       json={category:'win',moves:game.moves({verbose:true}).map(m=>({uci:m.lan,category:!drill||m.san.endsWith('#')?'loss':'draw',dtz:-2}))};
     }
+    if(p==='/auth/v1/user' && offline && req.method()==='GET')
+      return route.fulfill({status:503,json:{},headers:{'Access-Control-Allow-Origin':'*'}});
     if(p==='/auth/v1/user')json=user;
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test'}],more:false};
@@ -76,6 +85,18 @@ async function check(browser,w,homeOnly=false){
   try{
     console.log('Starting viewport',w);
     await page.goto('https://academy.test/?go=study');
+    if(homeOnly){
+      const retry=page.locator('#startup234 #retryLogin81');
+      await retry.waitFor({state:'visible'});
+      assert.equal(await page.locator('#home,#account,#settings').count(),0);
+      assert.ok(await page.locator('#startup234 #leave81').isVisible());
+      offline=false;
+      const [sync]=await Promise.all([
+        page.waitForRequest(req=>req.method()==='POST' && req.url().endsWith('/save_academy_v81')),
+        retry.click()
+      ]);
+      assert.deepEqual(sync.postDataJSON().snapshot['gm-appearance'].audio,oldAudio);
+    }
     const hub=page.locator('#hub140'),edit=page.locator('#edit140');
     await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
     assert.equal(await page.locator('main > section').count(),1);
@@ -89,6 +110,10 @@ async function check(browser,w,homeOnly=false){
       return;
     }
     if(homeOnly){
+      assert.equal(await page.locator('#startup234').count(),0);
+      assert.deepEqual(await page.evaluate(()=>academyBoardTheme.read().audio),oldAudio);
+      assert.equal(await page.evaluate(()=>academySound.pack()),oldAudio.pack);
+      console.log('PASS visible reconnect, saved v233 audio and signed-in sync');
       // Scan the complete CI checkout, including standalone pages and worker assets.
       require('node:child_process').execFileSync('python3',['tests/assets221.py'],{stdio:'inherit'});
 

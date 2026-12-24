@@ -46,7 +46,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.deepEqual(removed,oldNames.map(n=>prefix+n));
   // Preloading game code during a logged-out visit would defeat the route split.
   // Verify the same assets are cached on first use and reused on second use.
-  for(const path of ['sound.js?v=196','live-input.js?v=196','live-stream.js?v=196',
+  for(const path of ['sound.js?v=234','live-input.js?v=196','live-stream.js?v=196',
       'navigation.js?v=206','online.js?v=125','speed196.js','board-access144.js?v=180',
       'member220.html','setup220.html']){
     assert.ok(!installed.includes(path),path);

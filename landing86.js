@@ -20,17 +20,49 @@
   let loading;
   function loadAccount(){
     return loading ??= import("./account.js?v=220").catch(error=>{
-      const notice=document.createElement(member?"main":"p");
+      if(member)throw error;
+      const notice=document.createElement("p");
       notice.textContent="Could not load sign-in. Reload to try again.";
       notice.setAttribute("role","alert");
-      (member?document.body:root).prepend(notice);
+      root.prepend(notice);
       throw error;
     });
   }
   if(member){
-    root.remove();
+    // Never paint private routes while the session is unverified. The
+    // account status moves into a detached view before feature scripts load.
+    const panel=document.createElement("aside");
+    panel.id="startup234";
+    panel.innerHTML=`<strong>Grandmaster Academy</strong>
+      <p role="status">Opening your Academy…</p>
+      <button type="button" hidden>Try again</button>`;
+    const message=panel.querySelector("p"),retry=panel.querySelector("button");
+    retry.onclick=()=>location.reload();
+    root.replaceWith(panel);
     document.body.classList.remove("visit86");
-    loadAccount();
+    const previousWorker=navigator.serviceWorker?.controller;
+    const slow=setTimeout(()=>{
+      // A v233 worker can answer the first import with the old validator.
+      // Retry only a failed plain launch after that worker has been replaced.
+      if(previousWorker && navigator.serviceWorker.controller!==previousWorker &&
+        !location.search && !location.hash && document.querySelector("#checking220 #retry81:not([hidden])"))
+        return location.reload();
+      message.textContent="This is taking longer than usual. Check your connection or try again.";
+      retry.hidden=false;
+    },8000);
+    function failed(event){
+      clearTimeout(slow);
+      message.textContent="The Academy couldn’t open. Check your connection and try again.";
+      if(event?.detail instanceof HTMLElement)retry.replaceWith(event.detail);
+      else retry.hidden=false;
+    }
+    window.addEventListener("startupFailed234",failed,{once:true});
+    window.addEventListener("academyReady",()=>{
+      clearTimeout(slow);
+      panel.remove();
+      window.removeEventListener("startupFailed234",failed);
+    },{once:true});
+    loadAccount().catch(()=>failed());
     return;
   }
   root.querySelectorAll("[data-auth]").forEach(button=>{
