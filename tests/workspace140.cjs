@@ -74,6 +74,10 @@ async function check(browser,w,homeOnly=false){
     await page.goto('https://academy.test/?go=study');
     const hub=page.locator('#hub140'),edit=page.locator('#edit140');
     await btn(hub,'+ New study').waitFor({state:'visible'});await fit('Study');
+    assert.equal(await page.locator('main > section').count(),1);
+    assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('#nav,#account,#settings,#playerRegion,#adminPanel').count(),0);
+    assert.equal(await page.evaluate(()=>academyViews.getElementById('playerRegion').options.length),1);
     // Keep orientation and breakpoint changes in a separate browser context.
     // The study/coach flow still runs at every original, fixed viewport.
     if(process.env.LAYOUT201){
@@ -90,6 +94,9 @@ async function check(browser,w,homeOnly=false){
       for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
         await page.setViewportSize({width,height});
         await fit('Home '+width);
+        assert.equal(await page.locator('.rail77,.royal-bottom').count(),1);
+        assert.equal(await page.locator('main > section').count(),1);
+        assert.equal(await page.locator('h1').count(),1);
         const preview=page.locator('#homePreview184');
         await preview.waitFor({state:'visible'});
         assert.equal(await preview.locator('[data-square]').count(),64);
@@ -100,7 +107,7 @@ async function check(browser,w,homeOnly=false){
         const box=await preview.boundingBox();
         assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
         if(width<=720){
-          assert.equal(await page.locator('.royal-bottom button').count(),5);
+          assert.equal(await page.locator('.royal-bottom button').count(),4);
           assert.ok(await page.locator('.royal-bottom [data-destination=study]').isVisible());
           const studyTap=await page.locator('.royal-bottom [data-destination=study]').boundingBox();
           assert.ok(studyTap.width>=44&&studyTap.height>=44);
@@ -145,12 +152,14 @@ async function check(browser,w,homeOnly=false){
       assert.equal(await masthead.evaluate(e=>getComputedStyle(e).position),'sticky');
       const bounds=await masthead.boundingBox(),stage=await page.locator('.playStage184').boundingBox();
       assert.ok(bounds.width>=1400&&bounds.height<85&&stage.y>=bounds.y+bounds.height-2,'Desktop command bar overlaps content');
-      assert.deepEqual(await page.locator('.rail77 button').allTextContents(),['Play','Puzzles','Learn','Tools','Community']);
+      assert.deepEqual(await page.locator('.rail77 button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);
       assert.ok(await page.locator('#myAccount78').isVisible());
-      assert.equal((await page.locator('.rail77 [data-route=lab]').innerText()).trim(),'Puzzles');
-      assert.equal(await page.locator('.rail77 [data-route=lab]').getAttribute('aria-label'),'Puzzles');
+      assert.equal((await page.locator('.rail77 [data-route=lab]').innerText()).trim(),'Train');
+      assert.equal(await page.locator('.rail77 [data-route=lab]').getAttribute('aria-label'),'Train');
       await page.locator('#myAccount78').click();
-      await page.locator('#tools62 [data-group=Profile][open] [data-page=progress]').click();
+      await page.locator('#account #playerRegion option:nth-child(2)').waitFor({state:'attached'});
+      assert.equal(await page.locator('#adminPanel').count(),0);
+      await page.locator('#progress227').click();
       await page.locator('#progress').waitFor({state:'visible'});
       await page.locator('.homeLink77').click();
       await page.locator('.playStage184').waitFor({state:'visible'});

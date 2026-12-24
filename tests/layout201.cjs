@@ -42,6 +42,9 @@ module.exports=async(page,w,fit,errors,role)=>{
     for(const id of routes){
       await page.evaluate(id=>window.page(id),id);
       await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+      assert.deepEqual(await page.locator("main > section").evaluateAll(nodes=>nodes.map(n=>n.id)),[id]);
+      assert.equal(await page.locator("h1").count(),1,id+" heading");
+      assert.equal(await page.locator("#adminPanel").count(),0,id+" regular user");
       const row=await page.evaluate(inspect,id);
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));

@@ -2,23 +2,28 @@
   const nav = (globalThis.academyViews ?? document).getElementById("nav");
   const byId=id=>window.academyViews.getElementById(id);
   const groups = [
-    ["Play", ["online","stockfish","custom","variants","arena"]],
-    ["Puzzles", ["rush","dailyThree","dailyPuzzle","double97","paths","guessElo","lab"]],
-    ["Learn", ["library","catalog","explorer","book","study","coach","guided","vision","train","review"]],
-    ["Tools", ["analysisBoard","gameReview","importGame","editor","scanner","endings","chessClock"]],
-    ["Community", ["watch","players","leaders221","circle","creator"]],
-    ["Profile", ["journal84","progress","settings","account","activity66","support"]],
+    ["Play", ["online","watch","stockfish","friend","custom","variants","circle","chessClock"]],
+    ["Learn", ["paths","library","catalog","book","study","explorer","guided","train","endings","creator"]],
+    ["Train", ["lab","rush","review","arena","coach","dailyPuzzle","dailyThree","double97","guessElo","vision"]],
+    ["Compete & Analyze", ["gameReview","leaders221","players","analysisBoard","journal84","importGame","editor","scanner","activity66"]]
   ];
+  const utilityIds=["settings","support"];
   const labels={
-    online:"Play Online", stockfish:"Play Stockfish", custom:"Custom Match", variants:"Variants",
+    friend:"Friend Challenge", paths:"Courses · Academy Climb", review:"Daily Reviews", online:"Play Online", stockfish:"Play Stockfish", custom:"Custom Match", variants:"Variants",
     arena:"Practice Arena", rush:"Tactics Trial", dailyPuzzle:"Daily Puzzle",
-    library:"Openings", catalog:"Opening Catalog", explorer:"Opening Explorer", book:"Repertoire",
-    study:"Study Library", coach:"My Coach", guided:"Guided Game", vision:"Vision Trainer",
+    library:"Opening Academy", catalog:"Opening Catalog", explorer:"Opening Explorer", book:"My Repertoire",
+    study:"Study Library", coach:"Study Plan · My Coach", guided:"Guided Game", vision:"Vision Trainer",
     analysisBoard:"Analysis Board", gameReview:"Game Review", editor:"Board Editor",
     scanner:"Scan a Board", endings:"Endgame Tablebase", chessClock:"Chess Clock",
     leaders221:"Leaderboards", journal84:"My Games"
   };
   const commands={
+    friend:()=>{
+      page("online");
+      byId("alternatives214").open=true;
+      byId("invite").scrollIntoView({block:"center"});
+      byId("invite").focus({preventScroll:true});
+    },
     stockfish:()=>byId("galleryAI").click(),
     guided:()=>{byId("learnPlay").click();page("arena");},
     dailyPuzzle:()=>location.assign("./puzzle/"),
@@ -150,6 +155,7 @@
   install.onclick = homeInstall.onclick = installApp;
   homeInstall.className = "royal-install";
   const installBar = document.createElement("div");
+  installBar.setAttribute("role","banner");
   installBar.className = "academy-install-bar";
   const brand = document.createElement("strong");
   brand.textContent = " Grandmaster Academy";
@@ -163,11 +169,11 @@
   menu.id = "drawer71";
   menu.setAttribute("aria-label","Open academy menu");
   menu.setAttribute("aria-haspopup","dialog");
-  menu.setAttribute("aria-controls","tools62");
+
   menu.setAttribute("aria-expanded","false");
   menu.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>';
-  menu.onclick = () => openTools("Profile");
-  menu.setAttribute("aria-label","Profile and academy menu");
+  menu.onclick = () => openTools();
+  menu.setAttribute("aria-label","Open academy menu");
   homeInstall.setAttribute("aria-label","Install App");
   installBar.append(menu,brand, homeInstall, (globalThis.academyViews ?? document).getElementById("activityBell"));
   document.body.prepend(installBar);
@@ -211,8 +217,8 @@
   drawer.append(top);
 
   const sections = [];
-  const anchor = document.createComment("desktop navigation");
-  nav.before(anchor);
+  const parked=window.academyViews.parked;
+  parked.append(nav);
   const buttons = [...nav.querySelectorAll("button[data-page]")];
   const marks = {
     importGame:"M12 2v13m-5-5 5 5 5-5M4 14v6h16v-6",
@@ -228,7 +234,7 @@
     support:"M5 18H3V4h18v14H10l-5 4zM8 9h8M8 13h4",
     settings:"M2 6h7m4 0h9M9 3v6M2 17h12m4 0h4M15 14v6"
   };
-  const groupIcons=["endings","study","explorer","gameReview","circle","settings"];
+  const groupIcons=["endings","study","explorer","gameReview"];
   const ns="http://www.w3.org/2000/svg";
   for(const button of buttons){
     const id=button.dataset.page;
@@ -237,12 +243,14 @@
     icon.setAttribute("viewBox","0 0 24 24");
     icon.setAttribute("aria-hidden","true");
     const path=document.createElementNS(ns,"path");
-    path.setAttribute("d",marks[id]||marks[groupIcons[groups.findIndex(([,ids])=>ids.includes(id))]]);
+    path.setAttribute("d",marks[id]||marks[groupIcons[groups.findIndex(([,ids])=>ids.includes(id))]]||marks.settings);
     icon.append(path);
     button.prepend(icon);
   }
   const empty = document.createElement("p");
   empty.textContent = "No matching tools";
+  const utilityRow=document.createElement("div");
+  utilityRow.className="toolRows66 utilityRow227";
   const filter = () => {
     const q = search.value.trim().toLowerCase();
     let count = 0;
@@ -254,30 +262,49 @@
           .includes(q);
         if (!button.hidden) hits++;
       }
-      section.hidden = !hits;
+      section.hidden = !hits || (!q && !!dropdown && section.dataset.group!==dropdown);
       section.open = !!q && !!hits;
       count += hits;
     }
+    for(const button of utilityRow.children){
+      button.hidden=(!q && !!dropdown) || !button.textContent.toLowerCase().includes(q);
+      if(!button.hidden)count++;
+    }
     empty.hidden = !!count;
   };
+  let dropdown="", trigger;
   function close() {
     if (!drawer.open) return;
     drawer.close();
+    trigger?.setAttribute("aria-expanded","false");
+    trigger?.focus({preventScroll:true});
+    dropdown="";
+    drawer.classList.remove("dropdown227");
+    drawer.style.removeProperty("--menu-left");
     drawer.remove();
     menu.setAttribute("aria-expanded","false");
     nav.replaceChildren(...buttons);
     for (const b of buttons) b.hidden = false;
     nav.classList.remove("royal-open");
-    anchor.after(nav);
+    parked.append(nav);
     document.body.classList.remove("toolsOpen62");
     sections.length = 0;
   }
-  function openTools(category = "") {
+  function openTools(category = "", opener=menu) {
     if (drawer.open) return;
+    trigger=opener;
+    trigger.setAttribute("aria-expanded","true");
+    dropdown=layout.matches?category:"";
+    if(dropdown){
+      drawer.classList.add("dropdown227");
+      const left=trigger.getBoundingClientRect().left;
+      drawer.style.setProperty("--menu-left",Math.max(8,Math.min(left,innerWidth-376))+"px");
+    }
     search.value = "";
     document.body.append(drawer);
     drawer.append(nav);
     nav.classList.add("royal-open");
+    nav.replaceChildren();
     for (const [label, ids] of groups) {
       const section = document.createElement("details");
       section.dataset.group = label;
@@ -293,12 +320,16 @@
       section.append(heading);
       const list=document.createElement("div");
       list.className="toolRows66";
-      for (const id of ids) list.append(buttons.find((b)=>b.dataset.page===id));
+      for (const id of ids) {
+        const button=buttons.find(b=>b.dataset.page===id);
+        if(button)list.append(button);
+      }
       section.append(list);
       sections.push(section);
       nav.append(section);
     }
-    nav.append(empty);
+    utilityRow.replaceChildren(...buttons.filter(b=>utilityIds.includes(b.dataset.page)));
+    nav.append(utilityRow,empty);
     filter();
     document.body.classList.add("toolsOpen62");
     dismiss.autofocus=true;
@@ -309,7 +340,6 @@
       nav.prepend(selected);
       selected.querySelector("summary").focus();
     }else search.focus();
-    menu.setAttribute("aria-expanded","true");
     drawer.scrollTop = 0;
   }
   search.oninput = () => {filter();drawer.scrollTop=0};
@@ -319,12 +349,10 @@
     e.preventDefault();
     close();
   };
-  drawer.onclick = (e) => {
-    if (
-      e.target === drawer &&
-      e.clientX >= drawer.getBoundingClientRect().right
-    )
-      close();
+  drawer.onclick = e => {
+    if(e.target!==drawer)return;
+    const r=drawer.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();
   };
   for (const b of buttons) b.addEventListener("click", close);
   matchMedia("(min-width:721px)").addEventListener("change", close);
@@ -379,12 +407,12 @@
   brandButton.onclick = () => page("home");
   brand.replaceWith(brandButton);
   brandButton.append(brand);
-  const rail = element("div", "rail77");
+  const rail = element("nav", "rail77");
   rail.setAttribute("role", "navigation");
   rail.setAttribute("aria-label", "Main");
   const routes = [
-    ["Play","play","online"], ["Puzzles","puzzle","lab"], ["Learn","learn","study"],
-    ["Tools","analysis","analysisBoard"], ["Community","community","watch"]
+    ["Play","play","online"], ["Learn","learn","study"], ["Train","train","lab"],
+    ["Compete & Analyze","analysis","analysisBoard"]
   ];
   const categoryFor=id=>{
     const index=groups.findIndex(([,ids])=>ids.includes(id));
@@ -392,25 +420,44 @@
   };
   function popupButton(button){
     button.setAttribute("aria-haspopup","dialog");
-    button.setAttribute("aria-controls","tools62");
+    button.setAttribute("aria-expanded","false");
     return button;
   }
   for(const [label,icon,id] of routes){
-    const btn=popupButton(railButton(label,icon,()=>openTools(label)));
+    const btn=popupButton(railButton(label,icon,()=>openTools(label,btn)));
     btn.dataset.route=id;
+    btn.dataset.destination=id;
+    const iconBox=element("span","royal-bottom-icon");
+    iconBox.append(btn.querySelector("svg"));
+    btn.prepend(iconBox);
     rail.append(btn);
   }
   const actions=element("div","railActions77");
-  const find=popupButton(railButton("Search","search",()=>openTools()));
-  const account=popupButton(railButton("Profile","",()=>openTools("Profile")));
+  const find=popupButton(railButton("Search","search",()=>openTools("",find)));
+  const progress=railButton("Progress","",()=>openDestination97("progress"));
+  progress.id="progress227";
+  const account=railButton("Account","",()=>openDestination97("account"));
+  account.setAttribute("aria-label","My account");
   account.id="myAccount78";
   account.classList.add("join77");
-  actions.append(find,account);
+  actions.append(progress,find,account);
   const utilities=element("div","utilities78");
   brandButton.after(rail,utilities,actions);
   const bell=byId("activityBell");
   const layout=matchMedia("(min-width:721px)");
-  const placeBell=()=> (layout.matches?utilities:installBar).append(bell);
+  // Move the same four controls at the breakpoint. Never build a second menu.
+  const placeBell=()=>{
+    rail.className=layout.matches?"rail77":"royal-bottom";
+    if(layout.matches){
+      brandButton.after(rail);
+      utilities.append(bell);
+      actions.prepend(progress);
+      actions.append(account);
+    }else{
+      document.body.append(rail);
+      installBar.append(progress,account,bell);
+    }
+  };
   layout.addEventListener("change",placeBell);
   placeBell();
   function markRoute(id) {
@@ -418,39 +465,11 @@
     else brandButton.removeAttribute("aria-current");
     const route = categoryFor(id);
     for (const b of rail.querySelectorAll("[data-route]")) {
+      b.classList.toggle("active",b.dataset.route===route);
       if (b.dataset.route === route) b.setAttribute("aria-current","page");
       else b.removeAttribute("aria-current");
     }
   }
   window.addEventListener("visit", e => markRoute(e.detail));
-  const bottom = document.createElement("nav");
-  bottom.className = "royal-bottom";
-  bottom.setAttribute("aria-label", "Quick navigation");
-  for (const [label, glyph, page] of routes) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.dataset.destination = page;
-    popupButton(b);
-    const mark = document.createElement("span");
-    mark.className = "royal-bottom-icon";
-    mark.setAttribute("aria-hidden", "true");
-    mark.append(navigationIcon(glyph));
-    b.append(mark, document.createTextNode(label));
-    b.onclick = () => openTools(label);
-    bottom.append(b);
-  }
-  document.body.append(bottom);
-  const bottomButtons=bottom.querySelectorAll("button");
-  const sync = id => {
-    for (const b of bottomButtons) {
-      const active = categoryFor(id) === b.dataset.destination;
-      b.classList.toggle("active", active);
-      if (active) b.setAttribute("aria-current", "page");
-      else b.removeAttribute("aria-current");
-    }
-  };
-  window.addEventListener("visit",e=>sync(e.detail));
-  const initial=document.querySelector("main>section")?.id;
-  sync(initial);
-  markRoute(initial);
+  markRoute(window.academyViews.current);
 })();

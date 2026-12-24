@@ -41,7 +41,10 @@
       window.openAccess90(button.dataset.auth==="join");
     };
   });
-  if(protectedLink)loadAccount();
+  const guestRoute=!location.hash && params.size===1 && params.get("go");
+  if(guestRoute==="lab")return location.replace("/puzzle/");
+  if(protectedLink && !["arena","library","catalog"].includes(guestRoute) &&
+     !/^opening-(0|1|2|6|8|9|17|21)-[wb]$/.test(guestRoute))loadAccount();
   window.addEventListener("hashchange",()=>{
     if(!loading && /(?:access_token|error)=/.test(location.hash))location.reload();
   });
@@ -57,7 +60,7 @@
     const btn=event.target.closest("[data-visit],[data-practice]");
     if(!btn)return;
     btn.closest("dialog")?.close();
-    if(btn.dataset.practice)return location.assign("?go="+btn.dataset.practice);
+    if(btn.dataset.practice==="lab")return location.assign("/puzzle/");
     const section=el(btn.dataset.visit);
     section.focus({preventScroll:true});
     section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
@@ -146,6 +149,26 @@
     [17,"Nimzo-Indian Defense","1. d4 Nf6 2. c4 e6 3. Nc3 Bb4","rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR","f8b4"],
     [21,"Réti Opening","1. Nf3 d5 2. c4","rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R","c2c4"],
     [6,"Sicilian Najdorf","1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6","rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R","a7a6"]];
+  const casual=el("casual227");
+  let starting=false;
+  async function startGuest(trigger,line){
+    if(starting || root.querySelector("dialog[open]"))return;
+    starting=true;
+    const notice=el("guestNotice227");
+    notice.hidden=true;
+    trigger.setAttribute("aria-busy","true");
+    try{
+      const {practice}=await import("./guest227.js");
+      if(root.isConnected&&!document.querySelector("dialog[open]"))practice({root,fill,openPreview,trigger,line});
+    }catch{
+      notice.textContent="Couldn’t open the board. Check your connection and try again.";
+      notice.hidden=false;
+    }finally{
+      trigger.removeAttribute("aria-busy");
+      starting=false;
+    }
+  }
+  casual.onclick=()=>startGuest(casual);
   const picks=root.querySelectorAll(".pickRating90 button");
   function showPair(n){
     const pair=el("choices90");
@@ -162,7 +185,8 @@
       const title=node("h3",name);title.dataset.t="op"+id;
       info.append(color,title,moves,action);
       btn.append(board,info);
-      btn.onclick=()=>location.assign("?go=opening-"+id+(i?"-b":"-w"));
+      btn.setAttribute("aria-haspopup","dialog");
+      btn.onclick=()=>startGuest(btn,{name,pgn,black:!!i});
       pair.append(btn);
     });
     refresh(pair);
@@ -415,4 +439,9 @@
   const paint=()=>{describe();select(current);teach(lessonStep);resize(false);};
   window.addEventListener("locale90",paint);
   paint();
+  if(guestRoute==="arena")startGuest(casual);
+  if(guestRoute==="library"||guestRoute==="catalog")el("openings90").scrollIntoView();
+  const routeLine=/^opening-(\d+)-([wb])$/.exec(guestRoute);
+  const entry=routeLine && suggestions90.find(row=>row[0]===Number(routeLine[1]));
+  if(entry)startGuest(casual,{name:entry[1],pgn:entry[2],black:routeLine[2]==="b"});
 })();

@@ -921,11 +921,12 @@ el("labReset").onclick=()=>{if(confirm("Reset puzzle rating to 1000? Completed p
 el("retryMiss").onclick = el("recovery97").onclick = () => next(true);
 window.addEventListener("liveStart", () => { labTurn++; });
 window.addEventListener("online", () => {
-  if (flow && !flow.catalog.length) { catalogReady = null; void catalog(); }
+  if (inLab && flow && !flow.catalog.length) { catalogReady = null; void catalog(); }
 });
 window.addEventListener("visit", ({ detail }) => {
   inLab = detail === "lab";
   if (!inLab) labTurn++;
+  else if(flow)void catalog();
   speed.visibility(inLab && !document.hidden);
   if (detail === "paths") {climb204();syllabus();}
   if (detail === "progress") progress();
@@ -935,7 +936,7 @@ window.addEventListener("visit", ({ detail }) => {
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
     .register("./sw.js", { updateViaCache: "none" })
-    .catch(() => el("cloudInfo").append(" Offline cache unavailable."));
+    .catch(() => { /* Optional cache registration does not establish offline status. */ });
 puzzles()
   .then((data) => {
     pool = data;
@@ -944,7 +945,7 @@ puzzles()
     flow = new PuzzleFlow(pool, state, snapshot);
     window.dispatchEvent(new Event("trainingReady123"));
     if (!item && (inLab || !el("lab").classList.contains("hidden"))) next();
-    void catalog();
+    if(inLab)void catalog();
     if (!el("paths").classList.contains("hidden")) syllabus();
     if (!el("progress").classList.contains("hidden")) progress();
   })

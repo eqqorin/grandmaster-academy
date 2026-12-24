@@ -12,9 +12,11 @@ async function member(){
   const user=await r.json();
   return user?.verified===true&&user.handle;
 }
-if(window.academyLocalProfile!=="guest"&&await member().catch(()=>false)){
+// Only the explicit local profile may use the offline practice branch.
+const guest=window.academyLocalProfile==="guest";
+if(guest || await member().catch(()=>false)){
   await import("./puzzle.js?v=185");
-  document.body.classList.add("member94");
+  if(!guest)document.body.classList.add("member94");
   document.body.hidden=false;
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
 }else location.replace(page);

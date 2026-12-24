@@ -1,6 +1,6 @@
 import {bindFeatures} from "./bindings218.js";
 import { Chess } from "./assets/chess.mjs";
-import { access, signedIn } from "./account.js?v=220";
+import { access, signedIn, currentAccess } from "./account.js?v=220";
 import { project, publishable } from "./config.js?v=warm1";
 
 const el = id => (globalThis.academyViews ?? document).getElementById(id);
@@ -207,11 +207,13 @@ async function admin(){
     if(!token)return clearAdmin();
     const d=await rpc("academy_admin_summary",{},token);
     if(ticket!==adminTicket)return;
-    if(d?.role!=="admin")return clearAdmin();
+    const authorized=()=>d?.role==="admin" && currentAccess()===token &&
+      tab==="account" && el("account").isConnected && !document.hidden;
+    if(!authorized())return clearAdmin();
     if(!dashboard){
       const {createDashboard}=await import("./dashboard218.js");
       if(ticket!==adminTicket)return;
-      if(document.hidden||tab!=="account"||!signedIn())return clearAdmin();
+      if(!authorized())return clearAdmin();
       dashboard=createDashboard();
       dashboard.mount();
       dashboard.bind();
@@ -250,7 +252,7 @@ async function admin(){
 }
 window.addEventListener("visit",({detail})=>{
   tab=detail;
-  region();
+  regionTicket++;
   stop();clearAdmin();
   if(tab==="watch"){
     const k=window.spectatorKey113;
@@ -258,9 +260,9 @@ window.addEventListener("visit",({detail})=>{
     pageIndex=0;
     openBoard(/^[0-9a-f]{64}$/.test(k)?k:null);
   }
-  if(tab==="account")admin();
+  if(tab==="account"){region();admin();}
 });
-window.addEventListener("identityChanged",()=>{region();clearAdmin();if(tab==="account")admin();});
+window.addEventListener("identityChanged",()=>{regionTicket++;clearAdmin();if(tab==="account"){region();admin();}});
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden){stop();clearAdmin();}
   else if(tab==="watch")poll();
@@ -276,19 +278,23 @@ window.academyFlags = async handles => {
 };
 window.academyFlag = flag;
 const picker=el("playerRegion"), save=el("saveRegion");
-for(const code of codes.sort((a,b)=>(labels?.of(a)||a).localeCompare(labels?.of(b)||b))){
-  const option=node("option",country(code));
-  option.value=code;
-  picker.append(option);
+function populateRegions(){
+  if(picker.options.length>1)return;
+  const options=document.createDocumentFragment();
+  for(const code of [...codes].sort((a,b)=>(labels?.of(a)||a).localeCompare(labels?.of(b)||b))){
+    options.append(new Option(country(code),code));
+  }
+  picker.append(options);
 }
 function regionIcon() { el("regionFlag80").replaceChildren(flag(picker.value)); }
 picker.onchange=regionIcon;
 let regionTicket=0;
 async function region(write=false){
+  if(tab!=="account"||!el("account").isConnected||!signedIn())return;
+  populateRegions();
   const ticket=++regionTicket, selection=write?picker.value:null;
   picker.disabled=save.disabled=true;
   if(!write){picker.value="";regionIcon();el("regionStatus").textContent="";}
-  if(tab!=="account"||!signedIn())return;
   try{
     const token=await access();
     if(!token||ticket!==regionTicket)return;
