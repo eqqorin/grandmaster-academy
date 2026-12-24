@@ -1,8 +1,6 @@
-// A provider redirect is just a cue to ask our server about the signed-in
-// account. Never use a URL, a client flag or a pasted reference as evidence.
+// Discard obsolete provider callbacks. They never open an account panel,
+// create state, or request a remote decision. Leave normal sign-in links alone.
 (() => {
-  const p=new URLSearchParams(location.search);
-  if(p.get("verify")!=="adult")return;
-  history.replaceState(null,"",location.pathname+"?account=1");
-  window.academyCheckReturn131=true;
+  const params=new URLSearchParams(location.search);
+  if (params.getAll('verify').includes('adult')) history.replaceState(null,'',location.pathname);
 })();

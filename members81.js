@@ -114,14 +114,11 @@ export async function prepareViews(auth,firstVisit=false){
   routes.set("account",account);
   const sync=main.querySelector("#sync");
   auth.getElementById("cloud").append(sync);
-  const home=routes.get("home");
-  parked.append(home.querySelector("#lounge96"),home.querySelector("#sheet96"));
   let current, disposed=false;
   // Retain bound controls outside the document. Only these member dialogs
   // opt in. Native prototypes and selectors are never changed.
   const registered=new WeakSet();
   function registerDialog(dialog,canOpen=()=>true){
-    if(dialog.id==="sheet96")return;
     if(registered.has(dialog)){
       if(!dialog.open)parked.append(dialog);
       return;

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createInterface } from "node:readline";
 const db = new PGlite();
 const uuid = () => crypto.randomUUID();
-const a = "g:" + "a".repeat(64),
+const a = process.argv.includes("--browser") ? "u:" + uuid() : "g:" + "a".repeat(64),
   b = "u:" + uuid(),
   admin = "u:" + uuid(),
   stranger = "g:" + "e".repeat(64);
@@ -36,6 +36,7 @@ const contact = async (actor, task, payload = {}) =>
     ])
   ).rows[0].result;
 if (process.argv.includes("--browser")) {
+  await db.exec(`insert into auth.users values('${a.slice(2)}',now());`);
   console.log(JSON.stringify({ id, rematch }));
   for await (const line of createInterface({ input: process.stdin })) {
     const { who, task, ...payload } = JSON.parse(line);

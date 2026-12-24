@@ -104,7 +104,7 @@ export function initAnalytics115() {
   window.addEventListener("liveStart",() => track("match"));
   window.addEventListener("lessonStep85",() => track("lessons"));
   document.addEventListener("submit",e => {
-    if (e.target.matches("#write96,#chatCompose,#messages112 form")) track("chat");
+    if (e.target.matches("#chatCompose")) track("chat");
   },true);
   // Board selection is a signal of starting practice, not a completed move.
   // Never read the square, a position, the message body or a player's name.

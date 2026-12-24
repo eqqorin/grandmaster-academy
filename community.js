@@ -1,6 +1,4 @@
 import { profile113 } from "./player113.js?v=125";
-import { notify113, soundEnabled113, toggleSound113 } from "./social113.js?v=113";
-import { messages112 } from "./messages112.js?v=125";
 import { createDuel113 } from "./duel113.js?v=125";
 import { challenge112 } from "./challenge112.js?v=123";
 import { rpc } from "./gallery.js?v=123";
@@ -52,7 +50,7 @@ const link = document.createElement("button");
 link.id = "welcomeLink111";
 link.type = "button";
 link.hidden = true;
-el("showLobby96").before(link);
+el("customNotice119").before(link);
 let openingWelcome = false, mailVersion = 0;
 let verifyWelcome = window.academyViews?.firstVisit === true;
 const issue = document.createElement("div");
@@ -105,7 +103,7 @@ async function loadWelcome(inFriends = false) {
     }
     add(welcome, "p", message.body);
     add(welcome, "small", "Private · Automatic welcome from the founder");
-    button(welcome,"Reply to "+message.sender,()=>messages112(message.sender)).id="reply112";
+    button(welcome,"Contact support",()=>page("support"));
     welcome.open = message.unread || openingWelcome;
     openingWelcome = false;
     welcome.hidden = false;
@@ -127,68 +125,10 @@ async function loadWelcome(inFriends = false) {
 }
 window.addEventListener("academyReady", () => loadWelcome(view === "circle"));
 window.addEventListener("online", () => loadWelcome(view === "circle"));
-const mailBar=add(friendsRoot,"div","","mail112");
-const inbox=button(mailBar,"Messages",()=>messages112(),"primary");
-const count=add(inbox,"span","","badge112");
-count.hidden=true;
-const mailNote=button(el("dashboard62"),"",()=>messages112());
-mailNote.id="unread112";
-mailNote.hidden=true;
-link.after(mailNote);
-const chime=button(mailBar,"",()=>toggleSound113(!soundEnabled113()));
-function soundLabel(){
-  const on=soundEnabled113();
-  chime.textContent=on?"Chat sound on":"Chat sound off";
-  chime.setAttribute("aria-pressed",String(on));
-}
-soundLabel();
-window.addEventListener("sound113",soundLabel);
-let badgeVersion=0, badgeTimer, lastCount, lastMessage;
-function showUnread(n,latest){
-  if(!Number.isSafeInteger(n)||n<0)return;
-  badgeVersion++;
-  if(latest && latest!==lastMessage && n>lastCount)notify113();
-  lastCount=n;
-  lastMessage=latest;
-  for(const badge of [count,el("lobbyMail112").querySelector(".badge112"),el("showLobby96").querySelector(".badge112")]){
-    badge.textContent=n>99?"99+":String(n);
-    badge.hidden=!n;
-  }
-  mailNote.hidden=!n;
-  mailNote.textContent=n+(n===1?" new message":" new messages")+" →";
-}
-function scheduleBadge() {
-  clearTimeout(badgeTimer);badgeTimer=null;
-  if(!signedIn()||document.hidden||!navigator.onLine)return;
-  badgeTimer=setTimeout(checkBadge,window.academyEco?60000:25000);
-}
-async function checkBadge(){
-  clearTimeout(badgeTimer);badgeTimer=null;
-  if(!signedIn()||document.hidden||!navigator.onLine)return;
-  // A long game mustn't permanently stop the inbox timer.
-  if(window.inMatch)return scheduleBadge();
-  if(!el("messages112")?.open && navigator.onLine){
-    const version=++badgeVersion;
-    try{
-      const data=await rpc("academy_chat113",{op:"unread",payload:{}});
-      if(version===badgeVersion && signedIn())showUnread(data?.unread,data?.latest);
-    }catch{}
-  }
-  scheduleBadge();
-}
-window.addEventListener("mail112",event=>showUnread(event.detail.unread,event.detail.latest));
-window.addEventListener("muted113",()=>{lastCount=undefined;checkBadge();});
-window.addEventListener("welcomeRead112",()=>{link.hidden=true;});
-window.addEventListener("academyReady",checkBadge);
-window.addEventListener("online",checkBadge);
-window.addEventListener("completed68",()=>{if(!window.inMatch)checkBadge()});
 window.addEventListener("friendBlocked112",()=>{
   if(view==="circle")friends();
   else loadWelcome();
-  checkBadge();
 });
-document.addEventListener("visibilitychange",checkBadge);
-window.addEventListener("visit",()=>{if(!window.inMatch&&!badgeTimer)scheduleBadge();});
 const cards = add(friendsRoot, "div", "", "panel stack66");
 async function friends() {
   const ticket = ++version;
@@ -255,7 +195,6 @@ async function friends() {
           p.blocked?window.openAcademyPlayer(p.handle):profile113(p.handle),
         );
         if(p.friend){
-          button(r,"Message",()=>messages112(p.handle));
           button(r,"Challenge",()=>challenge112(p.handle));
           button(r,"Puzzle duel",()=>createDuel113(p.handle));
         }
@@ -266,7 +205,6 @@ async function friends() {
           async () => {
             if(p.friend && op==="unfollow" && !confirm("Unfollow "+p.handle+"? This clears your direct messages for both players."))return;
             await call(op, { name: p.handle });
-            checkBadge();
             activity.refresh();
             await friends();
           },
@@ -298,7 +236,6 @@ window.addEventListener(
         button(r, text, async () => {
           if(rel?.friend && task==="unfollow" && !confirm("Unfollow "+handle+"? This clears your direct messages for both players."))return;
           await call(task, { name: handle });
-          checkBadge();
           if(view==="circle")friends();else loadWelcome();
           activity.refresh();
           await load();
@@ -446,10 +383,6 @@ window.addEventListener("identityChanged", () => {
   issue.hidden=true;
   authRev++;
   version++;
-  showUnread(0);
-  lastCount=undefined;
-  soundLabel();
-  checkBadge();
   clearWelcome();
   openingWelcome = false;
   if (view !== "circle") loadWelcome();

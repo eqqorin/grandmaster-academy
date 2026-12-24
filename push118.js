@@ -16,7 +16,7 @@ const groups=[
     ["match","Opponent found"],["turn","Your turn in a daily game"]
   ]],
   ["Friends & messages",[
-    ["dm","Private messages"],["friend","Friend activity"],["support","Support replies"]
+    ["friend","Friend activity"],["support","Support replies"]
   ]],
   ["Academy",[
     ["founder","Founder’s Challenge"],

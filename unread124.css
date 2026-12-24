@@ -1,17 +1,4 @@
-#home #showLobby96 #roomUnread124[hidden]{display:none!important}
-#home #showLobby96 #roomUnread124{
-  display:inline-grid;place-items:center;min-width:21px;padding:0 5px;margin:0;
-  border-radius:11px;box-sizing:border-box;background:#7150ab;color:white;
-  font:700 12px/21px var(--sans94,system-ui)
-}
-@media(max-width:1049px){
-  #home>#showLobby96 #roomUnread124{
-    position:absolute;bottom:-3px;left:-4px;box-shadow:0 0 0 2px var(--ui-panel)
-  }
-}
-
-/* Keep lobby access in the signed-in toolbar. A floating button can cover
-   the time controls, the play action or a game review at short heights. */
+/* Keep Weekly Five beside the live player count at compact widths. */
 @media(max-width:1049px){
   body.member94 #home #dashboard62 #gate124 #ways115:not([hidden]){
     display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;
@@ -26,19 +13,17 @@
     position:static;grid-column:1/6;grid-row:2;align-self:stretch;justify-self:stretch;
     margin:0;width:auto;flex-direction:row;gap:7px;padding:6px 5px;font-size:12px
   }
-  body.member94 #home #dashboard62 #gate124 #ways115 #showLobby96{
+  body.member94 #home #dashboard62 #gate124 #ways115 #weeklyShortcut265{
     position:static;grid-column:6/-1;grid-row:2;width:auto;height:auto;margin:0;
     flex-direction:row;flex-wrap:wrap;color:var(--ui-accent)!important;
     background:var(--soft94)!important;font-size:13px;box-shadow:none
   }
-  #home #ways115 #showLobby96 .arrow113{display:none}
-  #home #ways115 #showLobby96 :is(.badge112,#roomUnread124){position:static;margin:0;line-height:20px;font-size:12px}
-  #home #ways115 #showLobby96 svg{width:18px;height:18px}
-  #home #ways115 #showLobby96:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-2px}
+  #home #ways115 #weeklyShortcut265 .arrow113{display:none}
+  #home #ways115 #weeklyShortcut265 svg{width:18px;height:18px}
+  #home #ways115 #weeklyShortcut265:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-2px}
   #home #dashboard62 #gate124 #ways115 #live124:before{flex:none}
   #home #dashboard62 #gate124 #ways115 #presence124{min-width:0;white-space:normal}
 }
 @media(max-width:380px){
-  body.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not(#live124):not(#showLobby96){font-size:12px;flex-direction:column}
-  #home #ways115 #showLobby96:is(:has(.badge112:not([hidden])),:has(#roomUnread124:not([hidden]))) b{display:none}
+  body.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not(#live124):not(#weeklyShortcut265){font-size:12px;flex-direction:column}
 }

@@ -18,13 +18,15 @@ def backend(who):
     if not r.request.url.split('?')[0].endswith('academy-public'):return r.abort()
     data=r.request.post_data_json
     if data['op']=='contact':
+        if data['task'] in ('chat_ask','chat_accept','chat_send'):
+            assert data.get('topic') == 'age13_265'
         db.stdin.write(json.dumps({**data,'who':who})+'\n')
         db.stdin.flush()
         reply=json.loads(db.stdout.readline())
     elif data['op']=='lobby':
         reply={'active':game_id}
     else:
-        reply=dict(id=game_id,side='w' if who==0 else 'b',white='Guest',black='Member',seconds=600,inc=0,kind='queue',waiting=waiting,moves=[],version=0 if waiting else 1,white_ms=600000,black_ms=600000)
+        reply=dict(id=game_id,side='w' if who==0 else 'b',white='PlayerOne',black='Member',seconds=600,inc=0,kind='queue',waiting=waiting,moves=[],version=0 if waiting else 1,white_ms=600000,black_ms=600000)
     r.fulfill(json=reply,status=400 if 'error' in reply else 200,headers=headers)
  return route
 try:
@@ -50,6 +52,7 @@ try:
     waiting=False
     expect(one.locator('#liveBoard .sq')).to_have_count(64)
     one.click('#chatSummary')
+    expect(one.locator('#chatInfo')).to_contain_text('13 or older')
     one.click('button:text-is("Request chat")')
     expect(one.locator('#chatSummary')).to_contain_text('Invitation sent')
     expect(one.locator('#chatText')).to_be_hidden()
@@ -57,6 +60,7 @@ try:
     two.click('[data-destination=online]')
     expect(two.locator('#chatSummary')).to_contain_text('Invitation received')
     two.click('#chatSummary')
+    expect(two.locator('#chatInfo')).to_contain_text('13 or older')
     two.click('button:text-is("Accept chat")')
     two.fill('#chatText','Good luck! Ready for a rematch after this?')
     two.click('#chatCompose button')

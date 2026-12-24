@@ -148,6 +148,7 @@ end$$;
 reset role;
 \ir progress263.sql
 \ir engage265.sql
+\ir chat265.sql
 delete from auth.sessions;
 select login244(1);
 do $$begin assert reject244('read','{}');end$$;

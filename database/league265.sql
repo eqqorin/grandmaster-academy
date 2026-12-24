@@ -73,7 +73,7 @@ begin
   update gma_next.league_entries265 set sharing=false where week=wk and pupil=me;
  end if;
  permitted:=coalesce(gma_next.adult265(me),false);
- select exists(select from academy.games where result is null and b is not null and 'u:'||me::text in (w,b)) into live;
+ select exists(select from academy.games where result is null and b is not null and coalesce(seconds,0)<86400 and 'u:'||me::text in (w,b)) into live;
  merged:=jsonb_build_object('week',wk,'eligible',permitted,'live',live);
  if live then return merged;end if;
  if not permitted then

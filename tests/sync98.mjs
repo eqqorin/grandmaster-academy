@@ -7,6 +7,10 @@ for(const name of ["campaigns","league","retention","mailer"])test(name+" v265",
  const env={...process.env};delete env.NODE_TEST_CONTEXT;
  check265(process.execPath,["tests/"+name+"265.mjs"],{stdio:"inherit",env});
 });
+for(const name of ["account131","verify-adult","voice-client","contact-edge"])test(name+" match chat v265",()=>{
+ const env={...process.env};delete env.NODE_TEST_CONTEXT;
+ check265(process.execPath,["tests/"+name+".mjs"],{stdio:"inherit",env});
+});
 test("Academy practice, public study and transfer integrity",async()=>{
  await import("./decisions264.mjs");
  await import("./public263.mjs");

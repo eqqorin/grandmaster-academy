@@ -72,6 +72,8 @@ begin
  perform login244(203);
  p:=p||jsonb_build_object('owner',md5('203')::uuid);
  assert public.academy_league265('read',p)->'leaders'='[]'::jsonb;
+ insert into academy.games(id,w,b,stamp,seconds) values(gen_random_uuid(),'u:'||md5('203')::uuid,'u:'||md5('204')::uuid,now(),86400);
+ assert public.academy_league265('read',p) ? 'leaders';
  insert into academy.games(id,w,b,stamp) values(gen_random_uuid(),'u:'||md5('203')::uuid,'u:'||md5('204')::uuid,now());
  r:=public.academy_league265('read',p);
  assert r @> '{"live":true}'::jsonb and not r?'fen' and not r?'leaders';
