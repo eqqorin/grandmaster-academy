@@ -810,6 +810,7 @@ async function check(browser,w,homeOnly=false){
     await fit('Detailed game analysis');
     await analysis239.locator('details').evaluateAll(nodes=>nodes.forEach((node,i)=>node.open=i===0));
     await level239.selectOption('');
+    await analysis239.getByRole('button',{name:'Open today’s plan in My Coach'}).waitFor();
     const lab240=page.locator('#decisionLab');
     await lab240.getByText('Quick review',{exact:true}).click();
     const practice240=lab240.locator('dialog');
@@ -855,6 +856,16 @@ async function check(browser,w,homeOnly=false){
     await click(hub,'Practice');
     await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
+    const daily254=page.locator('#plan84');
+    await daily254.locator('#session84 li').first().waitFor();
+    assert.match(await daily254.innerText(),/5 puzzles/i);
+    assert(await daily254.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    assert(await page.evaluate(()=>{
+      const key='gm84:'+window.academyLocalProfile+':';
+      const history=JSON.parse(localStorage.getItem(key+'coach254'));
+      const plan=JSON.parse(localStorage.getItem(key+'session'));
+      return history.games.some(g=>g.themes.includes('Prevent checkmate'))&&new Set(plan.ids).size===5;
+    }));
     await page.locator('#plan243 summary').first().click();
     await page.locator('#myStudy243').getByText(/1 · Move/).first().click({timeout:5500});
     assert.equal(await page.locator('#myStudy243 [data-cell]').count(),64);
