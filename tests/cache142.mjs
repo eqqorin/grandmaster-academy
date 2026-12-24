@@ -47,7 +47,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   // Preloading game code during a logged-out visit would defeat the route split.
   // Verify the same assets are cached on first use and reused on second use.
   for(const path of ['sound.js?v=234','live-input.js?v=196','live-stream.js?v=196',
-      'navigation.js?v=267','online.js?v=125','speed196.js','board-access144.js?v=180',
+      'navigation.js?v=273','online.js?v=125','speed196.js','board-access144.js?v=180',
       'member220.html','setup220.html']){
     assert.ok(!installed.includes(path),path);
     assert.ok(files.includes(path),path);
@@ -58,8 +58,14 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('workspace140.css?v=212'));
+  for(const asset of ['home268.css?v=272','home268.js?v=272','base122.css?v=273','academy269.css?v=273','workspace269.css?v=273','locale90.js?v=273']){
+    assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
+  }
+  for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
+    assert.ok(installed.includes('assets/gm268-'+font+'.woff2'),font+' available offline');
+  }
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
-  assert.ok(files.includes('navigation.js?v=267')&&member.includes('navigation.js?v=267'));
+  assert.ok(files.includes('navigation.js?v=273')&&member.includes('navigation.js?v=273'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=195')&&files.includes('review145.js'));

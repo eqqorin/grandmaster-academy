@@ -31,8 +31,10 @@ module.exports=async function courses(browser,width){
       assert.equal(await page.locator('.start').getAttribute('href'),destination);
       assert.equal(await page.locator('h1').count(),1);
       if(path==='/chess-tactics-course/'){
-        await page.locator('summary').click();
-        assert.ok(await page.locator('details p').isVisible());
+        const solution=page.locator('main details');
+        assert.equal(await solution.locator('p').isVisible(),false);
+        await solution.locator('summary').click();
+        assert.ok(await solution.locator('p').isVisible());
       }
     }
     assert.equal(titles.size,11);

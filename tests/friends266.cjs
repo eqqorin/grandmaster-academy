@@ -86,6 +86,12 @@ module.exports = async function checkFriends(page, fit) {
       const open = await clickAndWait(message,'thread');
       assert.equal(open.handle,handle);
       await dialog.getByText(items[0].body).waitFor();
+      const threadStyle=await require('./theme271.cjs').inspect(page,'#thread266','#thread266');
+      assert.match(threadStyle.title,/GM268Serif/);
+      assert.ok(await dialog.evaluate(panel=>{
+        const header=panel.querySelector('header'),title=header.querySelector('#with266');
+        return getComputedStyle(title).color===getComputedStyle(panel).color;
+      }),'Thread title inherits the active palette');
       assert.equal(await dialog.locator('[data-test266]').count(),0,'Message must be plain text');
       assert.match(await dialog.innerText(),/13\s*(?:\+|or older|and older|or over)/i);
       assert.equal(await composer.evaluate(el => el.maxLength),280);

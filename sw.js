@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "272";
+const cacheName = prefix + "273";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,7 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "home268.css?v=272", "home268.js?v=272", "academy269.css?v=270", "workspace269.css?v=270", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg",
+  "home268.css?v=272", "home268.js?v=272", "academy269.css?v=273", "workspace269.css?v=273", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
@@ -41,7 +41,7 @@ const files = [
   "assets/problems.json", "assets/review86.png?v=92",
   "assets/sf19/stockfish-19-lite-single.js", "assets/sf19/stockfish-19-lite-single.wasm",
   "assets/sf19/stockfish-19-single.js", "assets/sf19/stockfish-19-single.wasm",
-  "base122.css?v=122",
+  "base122.css?v=273",
   "board-colors.js?v=234", "boards.js?v=185",
   "books.js?v=65", "campaign-clock.js", "catalog.js?v=76",
   "challenge112.js?v=123", "cinematic.js", "clocks.js?v=94",
@@ -60,10 +60,10 @@ const files = [
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
   "journey123.js?v=170", "landing86.js?v=240", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
-  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=240",
+  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=273",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
-  "move-coach.js?v=176", "navigation.js?v=267", "online.js?v=125", "speed196.js", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=273", "online.js?v=125", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=234", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",
@@ -96,7 +96,8 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
-  "home268.css?v=272", "home268.js?v=272", "academy269.css?v=270", "workspace269.css?v=270", "assets/gm268-mark.svg",
+  "home268.css", "home268.js", "academy269.css", "workspace269.css", "assets/gm268-mark.svg",
+  "assets/gm268-dm-sans-normal.woff2","assets/gm268-newsreader-normal.woff2","assets/gm268-newsreader-italic.woff2",
   "growth240.css",
   "assets/ground233.js","assets/ground233.css","launch230.js","launch230.css","move-guides225.js","move-guides225.css",
   // Cache public sign-in assets for offline protected links. The page only

@@ -24,7 +24,7 @@ module.exports=async browser=>{
    const ops=[],objects=new Map();
    await page.route('https://test.invalid/**',async route=>{
     const path=new URL(route.request().url()).pathname.slice(1);
-    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-records245>Records</button><button data-learning244>Open</button><script>window.academyLocalProfile="fixture";window.academyReview=(pgn,side)=>window.review250={pgn,side}</script><script type="module" src="/learning244.js"></script>'});
+    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><link rel="stylesheet" href="/academy269.css"><link rel="stylesheet" href="/workspace269.css"><script src="/pieces.js"></script><body class="gm-member member94" data-ui="' + (width===360?'light':'dark') + '"><button data-records245>Records</button><button data-learning244>Open</button><script>window.academyLocalProfile="fixture";window.academyReview=(pgn,side)=>window.review250={pgn,side}</script><script type="module" src="/learning244.js"></script>'});
     if(path==='account.js')return route.fulfill({contentType:'text/javascript',body:'export const access=async()=>"fixture",signedIn=()=>true,beginLearningFactor=async()=>({id:"factor"}),verifyLearningFactor=async()=>{}'});
     if(path==='config.js')return route.fulfill({contentType:'text/javascript',body:'export const project="https://test.invalid",publishable="fixture"'});
     if(path==='rest/v1/rpc/academy_desk255')return route.fulfill({json:model.links.filter(l=>l.owner&&l.active&&l.kind==='coach').map(l=>({...l,attempts:5,correct:correct255,rating:1250,topic:'pins',review:new Date().toISOString()}))});
@@ -63,13 +63,16 @@ module.exports=async browser=>{
      if(op==='assign')model.links[1].tasks=[{...args,id:'task'}];
      return route.fulfill({json:model});
     }
-    if(!['report239.js','devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','family263.mjs','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
+    if(!['academy269.css','workspace269.css','report239.js','devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','family263.mjs','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
     return route.fulfill({contentType:path.endsWith('css')?'text/css':'text/javascript',body:fs.readFileSync(path)});
    });
    page.setDefaultTimeout(6000);
    await page.goto('https://test.invalid/');
    const click=name=>page.getByRole('button',{name,exact:true}).click();
-   const fit=async()=>assert(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+   const fit=async()=>{
+    assert(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await require('./theme271.cjs').inspect(page,'dialog[open]','learning');
+   };
    await page.evaluate(()=>{
     const root=document.createElement('div');document.body.append(root);
     window.dispatchEvent(new CustomEvent('review245',{detail:{root,summary:'Engine review',side:'w',
@@ -108,10 +111,17 @@ module.exports=async browser=>{
    assert.equal(ops.filter(op=>op==='moves').length,1);
    await click('Records');
    await click('Weekly summary · Off');await page.getByText('Last 7 days').waitFor();await fit();
-   await click('Review due · Take an undefended queen');await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
+   await click('Review due · Take an undefended queen');
+   const squares=page.locator('.squares243 [data-cell]');
+   await squares.first().waitFor();
+   assert.equal(await squares.count(),64);
+   assert.equal(await squares.evaluateAll(cells=>new Set(cells.map(c=>getComputedStyle(c).backgroundColor)).size),2,'Board keeps both shades under the theme');
+   await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
    await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('attempt'));
    await click('Back to records');await click('Close');
-   model.staff=true;await click('Open');await click('Files');
+   model.staff=true;await click('Open');await click('Manage access');
+   await page.getByText('Verify to manage access',{exact:true}).waitFor();await fit();
+   await click('Files');
    for(const name of ['Lessons','Puzzles','Coach materials','Student uploads']){
      await click(name);await page.getByText('No files here yet.').waitFor();await fit();
    await page.locator('input[type=file]').setInputFiles({name:'game.pgn',mimeType:'text/plain',buffer:Buffer.from('1. e4 *')});

@@ -32,7 +32,7 @@ async function check(browser,w,homeOnly=false){
   await page.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname;
     if(url.host==='academy.test'){
-      const file=path.resolve('.'+(p==='/'?'/index.html':p));
+      const file=path.resolve('.'+(p.endsWith('/')?p+'index.html':p));
       if(file.startsWith(process.cwd()+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile())
         return route.fulfill({path:file,contentType:types[path.extname(file)]||'text/plain'});
       return route.fulfill({status:404});
@@ -391,6 +391,7 @@ async function check(browser,w,homeOnly=false){
         await page.setViewportSize({width:size,height:850});
         await page.locator('[data-open115=analytics]').click();
         await page.locator('#admin115[open] .usageResults115 .metric115').first().waitFor();
+        await require('./theme271.cjs').inspect(page,'#admin115','#admin115');
         const learning=page.locator('#admin115[open] section.usageCard115').filter({hasText:'Weekly learning'});
         await learning.getByText('Returning learners',{exact:true}).waitFor();
         await learning.getByText('3 / 8',{exact:true}).waitFor();
@@ -423,6 +424,7 @@ async function check(browser,w,homeOnly=false){
         await studio.locator('[name=boardTheme]').selectOption(theme);
         await studio.locator('[name=pieceSet]').selectOption(piece);
         await studio.locator('[name=pack]').selectOption(pack);
+        await require('./theme271.cjs').inspect(page,'#appearance233','#appearance233');
         await studio.locator('.done233').click();
         await page.locator('.homeLink77').click();
         await preview.waitFor({state:'visible'});

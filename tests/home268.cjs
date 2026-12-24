@@ -131,12 +131,19 @@ module.exports = async function homepage(browser, width) {
     // Sign-up must remain sign-up even after following a section link on a cold visit.
     await click(start);
     await click(paths.locator('#join240'));
+    const authTheme=async control=>{
+      const row=await require('./theme271.cjs').inspect(page,'#access90','Guest '+control);
+      assert.match(row.title,/GM268Serif/);
+      assert.ok(await page.locator(control).evaluate(b=>getComputedStyle(b).backgroundImage.includes('linear-gradient') && getComputedStyle(b).color==='rgb(33, 24, 9)'),control+' Academy action');
+    };
     await page.locator('#access90[open] #years131').waitFor();
+    await authTheme('#ageGate131 button');
     assert.equal(await paths.count(), 0);
     await click(page.locator('#dismissAccount90'));
     await page.locator('#access90[open]').waitFor({state:'detached'});
     await click(page.locator('#login86'));
     await page.locator('#access90[open] #email').waitFor();
+    await authTheme('#passwordLogin');
     assert.equal(await page.locator('#years131').isVisible(), false);
     assert.deepEqual(errors, []);
     console.log('PASS homepage, navigation, ten lessons, hints, reset, signup and login', width);

@@ -60,7 +60,7 @@
       localStorage.setItem("gm-ui-mode", v);
     } catch {}
   }
-  let v = "dark";
+  let v = "light";
   try {
     v = localStorage.getItem("gm-ui-mode") || v;
   } catch {}

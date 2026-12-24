@@ -523,36 +523,36 @@
       display: none;
     }
     body[data-ui="light"] {
-      background: #f4f2ed;
-      color: #25272c;
+      background: var(--ui-bg, #faf8f2);
+      color: var(--ui-text, #1a1815);
     }
     body[data-ui="light"] .panel,
     body[data-ui="light"] header,
     body[data-ui="light"] nav {
-      background: #fff;
-      color: #25272c;
-      border-color: #d5d1c7;
+      background: var(--ui-panel, #fffefa);
+      color: var(--ui-text, #1a1815);
+      border-color: var(--ui-line, #d9d3c7);
     }
     body[data-ui="light"] button:not(.sq),
     body[data-ui="light"] select,
     body[data-ui="light"] input,
     body[data-ui="light"] textarea {
-      background: #f5f3ef;
-      color: #25272c;
-      border-color: #ccc;
+      background: var(--control78, #eee8da);
+      color: var(--ui-text, #1a1815);
+      border-color: var(--ui-line, #d9d3c7);
     }
     body[data-ui="light"] .muted,
     body[data-ui="light"] small,
     body[data-ui="light"] footer {
-      color: #5b6068;
+      color: var(--ui-muted, #595448);
     }
     body[data-ui="light"] h1,
     body[data-ui="light"] .lesson b,
     body[data-ui="light"] .stat strong {
-      color: #806022;
+      color: var(--ui-accent, #805318);
     }
     body[data-ui="light"] button.active {
-      background: #eadab6 !important;
+      background: #ebd6ae !important;
     }
     .piece-custom svg {
       width: 88%;
@@ -586,13 +586,13 @@
         font-size: 13px;
       }
     }</style
-  ><link rel="stylesheet" href="base122.css?v=122" />
+  ><link rel="stylesheet" href="base122.css?v=273" />
   <link rel="stylesheet" href="academy122.css?v=122" />
   <script defer src="board-colors.js?v=234"></script>
   <script defer src="pieces.js?v=234"></script>
   <script defer src="sound.js?v=234"></script>
   <script defer src="assets/ground233.js?v=237"></script>
-  <script defer src="locale90.js?v=240"></script>
+  <script defer src="locale90.js?v=273"></script>
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="video228.js"></script>
   <script type="module" src="referral115.js?v=220"></script>
@@ -613,12 +613,12 @@
     body nav.royal-bottom button[data-destination="watch"] {font-size:clamp(9px,2.5vw,11px)}
     body.locked81>#startup234 {
       display:block!important;max-width:min(92vw,390px);padding:26px;
-      border:1px solid #465451;border-radius:16px;background:#162426;
+      border:1px solid #50493b;border-radius:12px;background:#211f1a;font-family:var(--gm-sans);
       color:#f3f1e6;text-align:center;line-height:1.5;
     }
-    #startup234 strong {font:600 23px Georgia,serif;color:#ebca83}
+    #startup234 strong {font:560 25px var(--gm-serif);color:var(--gm-gold)}
     #startup234 p {margin:12px 0}
-    #startup234 button {min-height:44px;margin:4px;background:#ebca83;color:#141d21}
+    #startup234 button {min-height:44px;margin:4px;background:var(--gm-btn);color:#211809}
     #startup234 #leave81 {background:transparent;color:#f3f1e6}
     #welcomeIssue221 {padding:12px; border:1px solid var(--ui-line);border-radius:12px;overflow-wrap:anywhere}
     #welcomeIssue221 button {margin:4px}
@@ -674,7 +674,7 @@
     body:has(#practice227[open]) {overflow:hidden}
     #landing86 #practice227 {box-sizing:border-box;width:min(96vw,580px,max(300px,100dvh - 180px));max-height:96dvh;margin:auto;padding:0 12px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:var(--cream)}
     #practice227::backdrop {background:#080713bf}
-    #landing86 #practice227 h2 {font:700 20px var(--sans);margin:0}
+    #landing86 #practice227 h2 {font:560 23px var(--gm-serif);margin:0}
     #practice227 .guestRow {display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:48px}
     #practice227 select {max-width:70%;min-height:42px;font-size:16px}
     #landing86 #practice227 button {min-width:44px;min-height:44px;color:var(--gold)}
@@ -738,8 +738,8 @@
 <link rel="stylesheet" href="/comparison266.css">
   <link rel="stylesheet" href="home268.css?v=272">
   <script defer src="home268.js?v=272"></script>
-<link rel="stylesheet" href="/academy269.css?v=270">
-<link rel="stylesheet" href="/workspace269.css?v=270">
+<link rel="stylesheet" href="/academy269.css?v=273">
+<link rel="stylesheet" href="/workspace269.css?v=273">
 </head>
   <body class="locked81 visit86">
   <div id="landing86">
@@ -1040,7 +1040,7 @@
 <div><a class="word269" href="/"><img src="/assets/gm268-mark.svg" width="29" height="33" alt="">GM Academy</a>
 <p>We help chess players understand their decisions and know what to practice next.</p>
 <a href="mailto:Eqqorin@gmail.com">Eqqorin@gmail.com</a>
-<small>© 2026 Grandmaster Academy. All rights reserved. · v272</small></div>
+<small>© 2026 Grandmaster Academy. All rights reserved. · v273</small></div>
 <div><b>Academy</b><a href="/">Home</a><a href="/about/">About</a><a href="/programs/">Programs</a><a href="/curriculum/">Curriculum</a><a href="/contact/">Contact</a></div>
 <div><b>Learn</b><a href="/learning-approach/">Our approach</a><a href="/coaches/">Coaches</a><a href="/features/">Features</a><a href="/resources/">Resources</a><a href="/blog/">Blog</a></div>
 <div><b>Explore</b><a href="/study-room/">Study room</a><a href="/game-review/">Game Review</a><a href="/families/">Families</a><a href="/demo/">Demo</a><a href="/online-chess-academy/">Courses</a></div>

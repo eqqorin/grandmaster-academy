@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {inspect:theme,directory}=require('./theme271.cjs');
 const routes=[...new Set([...fs.readFileSync('member220.html','utf8').matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]).concat(['rush','retryGames','explorer','vision','variants','career','course','catalog','catalogtrain','book','road','second97']))];
 
 function inspect(id){
@@ -46,6 +47,9 @@ module.exports=async(page,w,fit,errors,role)=>{
       assert.equal(await page.locator("h1").count(),1,id+" heading");
       assert.equal(await page.locator("#adminPanel").count(),0,id+" regular user");
       const row=await page.evaluate(inspect,id);
+      const tab=await theme(page,'#'+id,mode+' '+id);
+      assert.equal(tab.bar,'rgb(13, 13, 12)',id+' Academy header');
+      assert.equal(row.surface.split('/')[0],mode==='light'||id==='home'?'faf8f2':'151411',id+' workspace palette');
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
       if((w===390||w===1440)&&row.visible){
@@ -55,6 +59,11 @@ module.exports=async(page,w,fit,errors,role)=>{
     }
   }
   await require('./controls202.cjs')(page,fit,role);
+  const full=[320,390,1280,1440].includes(w);
+  if(full){
+    const daily=await require('./theme271.cjs').menus(page,w,routes);
+    await daily();
+  }
   for(const mode of ['dark','light']){
     await page.emulateMedia({colorScheme:mode});
     await page.evaluate(mode=>localStorage.setItem('gm-ui-mode',mode),mode);
@@ -68,7 +77,9 @@ module.exports=async(page,w,fit,errors,role)=>{
       assert.equal(row.surface.split('/')[0],mode==='light'?'faf8f2':'151411');
     }
   }
+  if(full)await directory(page,w,true);
   await page.evaluate(()=>{window.name='guest201';sessionStorage.clear();localStorage.clear()});
+  if(full)await directory(page,w,false);
   await page.goto('https://academy.test/');
   await page.locator('#login86').waitFor();
   for(const mode of ['dark','light']){
@@ -79,9 +90,16 @@ module.exports=async(page,w,fit,errors,role)=>{
       const row=await page.evaluate(inspect,id);
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
+      await theme(page,'#'+id,mode+' '+id);
       if(id==='access90')await page.locator('#dismissAccount90').click();
     }
   }
+  await page.goto('https://academy.test/puzzle/');
+  await page.locator('#board [data-square]').first().waitFor();
+  assert.equal(await page.locator('#board [data-square]').count(),64);
+  await fit('Signed-out Daily Puzzle');
+  await theme(page,'body','Guest Daily Puzzle');
+  await require('./footer270.cjs')(page,'Guest Daily Puzzle');
   await page.goto('https://academy.test/reviewer/index.html');
   await page.locator('#gate134 a[href="demo/"]').waitFor();
   assert.equal(await page.locator('#gate134 a[href="demo/"]').evaluate(a=>a.href),'https://academy.test/demo/');
@@ -89,6 +107,7 @@ module.exports=async(page,w,fit,errors,role)=>{
   await page.goto('https://academy.test/beta/index.html',{waitUntil:'commit'});
   await page.locator('#access90[open]').waitFor();
   await fit('Beta signup redirect');
+  await theme(page,'#access90','beta signup');
   const issues=results.filter(x=>x.overflow>2||!x.visible||x.bad.length||x.contrast.length);
   console.log('RESULT201',w,results.length,'issues',issues.map(x=>x.id),'errors',errors);
   assert.deepEqual(errors,[]);

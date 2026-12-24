@@ -5,19 +5,24 @@ module.exports=async (p,fit,role)=>{
   await go('settings');
   await jump('audio196');
   await p.locator('#audio196[open]').waitFor();
+  await require('./theme271.cjs').inspect(p,'#audio196','#audio196');
   await p.locator('#soundEnabled').uncheck();
   assert.ok(await p.locator('#fastTest196').isDisabled());
   await p.locator('#soundEnabled').check();
   await jump('keyboard202');
   await p.locator('#keyboard202[open]').waitFor();
+  await require('./theme271.cjs').inspect(p,'#keyboard202','#keyboard202');
   await jump('alerts');
   await p.locator('#activityPanel[open] #activityPrefs[open]').waitFor();
+  await require('./theme271.cjs').inspect(p,'#activityPanel','#activityPanel');
   await p.locator('#closeActivity').click();
   await jump('push');
   await p.locator('#push118[open]').waitFor();
+  await require('./theme271.cjs').inspect(p,'#push118','#push118');
   await p.locator('#push118 .close115').click();
   await jump('privacy202');
   await p.locator('#privacy202[open] #exportData').waitFor();
+  await require('./theme271.cjs').inspect(p,'#privacy202','#privacy202');
   const download=p.waitForEvent('download');
   await p.locator('#exportData').click();
   const file=await download;
@@ -46,6 +51,7 @@ module.exports=async (p,fit,role)=>{
     await p.locator('#'+name+'116').waitFor({state:'attached'});
     assert.equal(await p.locator('#'+name+'116').evaluate(n=>n.hidden),false);
     await fit('Admin '+name);
+    await require('./theme271.cjs').inspect(p,'#adminPanel','Admin '+name);
   }
   await p.locator('#toolsTab116').press('Home');
   await p.locator('#overviewTab116[aria-selected=true]').waitFor();
