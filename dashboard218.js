@@ -60,6 +60,7 @@ export function createDashboard() {
     panel,
     mount() {
       nodes.forEach((node,i)=>(globalThis.academyViews ?? document).getElementById("slot218-"+(i+1)).after(node));
+      for(const dialog of [analytics,fair])window.academyViews?.registerDialog(dialog,()=>panel.isConnected && !panel.hidden);
     },
     bind() {
       bindDiscord();

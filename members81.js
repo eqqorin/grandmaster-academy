@@ -119,26 +119,47 @@ export async function prepareViews(auth,firstVisit=false){
   // Retain bound controls outside the document. Only these member dialogs
   // opt in. Native prototypes and selectors are never changed.
   const registered=new WeakSet();
-  function registerDialog(dialog){
-    if(registered.has(dialog)||dialog.id==="sheet96")return;
+  function registerDialog(dialog,canOpen=()=>true){
+    if(dialog.id==="sheet96")return;
+    if(registered.has(dialog)){
+      if(!dialog.open)parked.append(dialog);
+      return;
+    }
     registered.add(dialog);
     const show=dialog.showModal.bind(dialog);
     dialog.showModal=()=>{
-      if(disposed)return;
+      if(disposed||!canOpen())return;
       if(!dialog.isConnected)document.body.append(dialog);
       show();
     };
-    const detach=()=>{if(!dialog.open)parked.append(dialog);};
+    const detach=()=>{if(!dialog.open && dialog.parentNode)parked.append(dialog);};
     dialog.addEventListener("close",detach);
     detach();
   }
-  shell.querySelectorAll("dialog").forEach(registerDialog);
+  shell.querySelectorAll("dialog").forEach(dialog=>registerDialog(dialog));
   // Feature modules also create reusable dialogs during initialization.
   const dialogs=new MutationObserver(records=>{
     for(const record of records)for(const node of record.addedNodes)
       if(node instanceof HTMLDialogElement && !node.open && node.parentNode===document.body)
         registerDialog(node);
   });
+  // Keep the route heading outside feature-owned containers that re-render
+  // their children during a game or when asynchronous results arrive.
+  const titles={
+    home:"Play online",online:"Play online",watch:"Live games",players:"Players",
+    library:"Opening Academy",train:"Opening training",review:"Daily reviews",
+    arena:"Practice Arena",course:"Study plan and progress backup",catalog:"Opening catalog",catalogtrain:"Opening drills",
+    account:"My account",settings:"Settings",coach:"My coach",book:"My repertoire",
+    paths:"Academy Climb courses",rush:"Tactics Trial",lab:"Puzzle Lab",gameReview:"Game review",
+    journal84:"My games",study:"Study library",progress:"Progress",support:"Support",
+    road:"Road to 1000",creator:"Creator Academy",guessElo:"Rating Reveal",dailyThree:"Your Daily Three",
+    double97:"Double Take",second97:"Second chance",importGame:"Import PGN",analysisBoard:"Analysis board",
+    explorer:"Opening explorer",editor:"Board editor",scanner:"Scan a board",chessClock:"Chess clock",
+    endings:"Endgame tablebase",retryGames:"Review mistakes",circle:"Friends",activity66:"Streaks and missions",
+    vision:"Vision training",variants:"Chess variants",career:"Career"
+  };
+  const heading=document.createElement("h1");
+  heading.className="routeTitle227";
   function mount(id){
     const next=routes.get(id);
     if(disposed||!next)return false;
@@ -147,6 +168,13 @@ export async function prepareViews(auth,firstVisit=false){
         current.classList.add("hidden");
         parked.append(current);
       }
+      heading.remove();
+      const title=titles[id] || next.querySelector("h2")?.textContent || "Grandmaster Academy";
+      if(!next.querySelector("h1")){
+        heading.textContent=title;
+        main.append(heading);
+      }
+      document.title=title+" | Grandmaster Academy";
       main.append(next);
       next.classList.remove("hidden");
       current=next;
@@ -159,7 +187,8 @@ export async function prepareViews(auth,firstVisit=false){
     getElementById:id=>el(id)??parked.getElementById(id),
     querySelector:selector=>document.querySelector(selector)??parked.querySelector(selector),
     querySelectorAll:selector=>[...document.querySelectorAll(selector),...parked.querySelectorAll(selector)],
-    mount, parked, firstVisit,
+    mount, parked, firstVisit, registerDialog,
+    get current(){return current?.id;},
     start(){
       account.querySelector("#cloud").before(...status.children);
       parked.append(account);

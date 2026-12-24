@@ -23,6 +23,7 @@
     rel="apple-touch-icon"
     href="/assets/180.png"
   /><link rel="canonical" href="https://gmacademy.app/">
+  <meta property="og:url" content="https://gmacademy.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Grandmaster Academy">
   <meta property="og:title" content="Grandmaster Academy · Play and learn chess for free">
@@ -584,7 +585,7 @@
   <script defer src="locale90.js?v=224"></script>
   <script defer src="table93.js?v=93"></script>
   <script type="module" src="referral115.js?v=220"></script>
-  <script defer src="landing86.js?v=226"></script>
+  <script defer src="landing86.js?v=227"></script>
   <link rel="stylesheet" href="community122.css?v=129" />
   <link rel="stylesheet" href="features123.css?v=169" />
   <link rel="stylesheet" href="workspace140.css?v=212" />
@@ -643,6 +644,38 @@
     }
     #landing86 #mateBoard button:focus-visible {outline:3px solid #15294a}
     #mateBoard button[aria-pressed=true] {background:#ffe60055;box-shadow:inset 0 0 0 4px #865200}
+    #tools62 #nav .utilityRow227 {display:flex;flex-wrap:wrap;gap:8px}
+    #tools62 #nav .utilityRow227 button {min-height:44px;flex:1}
+    .routeTitle227 {position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+    #landing86 .guestLinks227 {display:flex;align-items:center;gap:16px}
+    #landing86 .guestLinks227 :is(a,button) {display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--gold);font:600 15px var(--sans);text-decoration:underline;text-underline-offset:4px}
+    body:has(#practice227[open]) {overflow:hidden}
+    #landing86 #practice227 {box-sizing:border-box;width:min(96vw,580px,max(300px,100dvh - 180px));max-height:96dvh;margin:auto;padding:0 12px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:var(--cream)}
+    #practice227::backdrop {background:#080713bf}
+    #landing86 #practice227 h2 {font:700 20px var(--sans);margin:0}
+    #practice227 .guestRow {display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:48px}
+    #practice227 select {max-width:70%;min-height:42px;font-size:16px}
+    #landing86 #practice227 button {min-width:44px;min-height:44px;color:var(--gold)}
+    #landing86 #practice227 .diagram86 button {position:absolute;inset:0;border:0;border-radius:0;background:transparent;width:100%;height:100%;min-width:0;min-height:0;padding:0;outline-offset:-4px;touch-action:manipulation}
+    #landing86 #practice227 .diagram86 button[aria-pressed=true] {background:#ffda4655;box-shadow:inset 0 0 0 4px #875700}
+    #practice227 .target227::after {content:"";display:block;width:34%;aspect-ratio:1;margin:auto;background:#15392799;border-radius:50%;outline:2px solid #fff9}
+    #practice227 .promote227 {display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+    #practice227 .promote227[hidden] {display:none}
+    body .academy-install-bar nav.rail77 {position:static;flex-wrap:nowrap;width:auto;background:none;border:0;box-shadow:none;padding:0;overflow:visible}
+    body #tools62.dropdown227[open] {position:fixed;inset:72px auto auto var(--menu-left);margin:0;width:min(368px,94vw);max-height:calc(100dvh - 90px);height:auto;border-radius:14px;overflow:auto}
+    #tools62.dropdown227::backdrop {background:#070b112e}
+    @media(max-width:1080px){
+      body .academy-install-bar .rail77 .royal-bottom-icon {display:none}
+      body .academy-install-bar .railItem77 {gap:0;padding-inline:5px;font-size:13px}
+    }
+    @media(max-width:720px){
+      body[data-ui] nav.royal-bottom {grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.55fr)!important}
+      body[data-ui] nav.royal-bottom button {white-space:normal;line-height:1.1;font-size:12px}
+      body .academy-install-bar .homeLink77 strong {font-size:0;gap:0}
+      body .academy-install-bar .homeLink77 .gmMark {width:36px;height:36px}
+      body .academy-install-bar :is(#progress227,#myAccount78) {min-height:44px;min-width:44px;max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;padding:4px}
+      body .academy-install-bar .royal-install {display:none!important}
+    }
   </style>
   <link rel="stylesheet" href="move-guides225.css">
   <script type="module" src="move-guides225.js"></script>
@@ -689,6 +722,10 @@
           <p><span data-t="intro">Find the move that changed your game. Try it again with your personal coach.</span></p>
           <div class="actions86">
             <button class="gold86" id="tryMate" aria-haspopup="dialog" lang="en">Try Interactive Demo</button>
+            <div class="guestLinks227" lang="en">
+              <button id="casual227" aria-haspopup="dialog">Play as guest</button>
+              <a href="/puzzle/">Daily puzzle</a>
+            </div>
             <template id="mateTemplate">
               <dialog id="mateDemo" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
                 <div class="mateRow">
@@ -708,6 +745,7 @@
               </dialog>
             </template>
           </div>
+          <p id="guestNotice227" role="status" hidden></p>
           <p class="free86"><strong><span data-t="free">100% free.</span></strong> <span data-t="ads">No subscriptions. No advertisements.</span></p>
         </div>
       </div>

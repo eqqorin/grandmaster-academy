@@ -181,7 +181,15 @@ async function main(){
       client.staff.enabled=true;
       await client.page.evaluate(()=>window.page('account'));
       await client.page.waitForSelector('#adminPanel:not([hidden])',{state:'attached'});
-      assert.equal(await staffUI.count(),5);
+      // All five authorized controls exist, but closed dialogs are not live DOM.
+      assert.equal(await staffUI.count(),3);
+      assert.equal(await client.page.locator('#adminPanel,#ticketInbox,#broadcast118').count(),3);
+      assert.equal(await client.page.locator('#fair126,#admin115').count(),0);
+      assert.equal(await client.page.evaluate(()=>academyViews.parked.querySelectorAll('dialog#fair126,dialog#admin115').length),2);
+      await client.page.evaluate(()=>academyViews.getElementById('admin115').showModal());
+      await client.page.locator('#admin115[open]').waitFor({state:'attached'});
+      await client.page.evaluate(()=>document.getElementById('admin115').close());
+      await client.page.locator('#admin115').waitFor({state:'detached'});
       const metrics=await client.page.evaluate(()=>{
         const root=document.getElementById('metrics196');
         const box=document.getElementById('server130'),panel=document.getElementById('adminPanel');
@@ -195,6 +203,7 @@ async function main(){
       await client.page.evaluate(()=>document.getElementById('adminRefresh').click());
       await client.page.waitForSelector('#adminPanel',{state:'detached'});
       assert.equal(await staffUI.count(),0);
+      assert.equal(await client.page.evaluate(()=>academyViews.parked.querySelectorAll('#adminPanel,#ticketInbox,#broadcast118,#admin115,#fair126').length),0);
       console.log('Metrics196',client.touch?'touch':'desktop',JSON.stringify(metrics));
       assert.equal(metrics.length,8);assert.match(metrics[0],/ms/);assert.match(metrics[2],/ms/);
       await client.page.evaluate(()=>window.page('online'));
