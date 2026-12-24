@@ -233,6 +233,28 @@ async function check(browser,w,homeOnly=false){
       fixtureAdmin=false;
       await page.evaluate(()=>page('home'));
       await page.locator('#adminPanel').waitFor({state:'detached'});
+      // Change sets with Home detached. Both layouts must repaint on return
+      // without a page reload or a change of chess position.
+      for(const [width,theme,piece,pack] of [[390,'sage','frost','Zen Focus'],[1280,'brass','artisan','FIDE Broadcast']]){
+        await page.setViewportSize({width,height:850});
+        const preview=page.locator('#homePreview184');
+        const fen=await preview.getAttribute('data-fen');
+        await page.locator('#myAccount78').click();
+        await page.locator('#account [data-jump202="appearance231"]').click();
+        await page.locator('#settings [data-appearance233]').click();
+        const studio=page.locator('#appearance233');
+        await studio.locator('[name=boardTheme]').selectOption(theme);
+        await studio.locator('[name=pieceSet]').selectOption(piece);
+        await studio.locator('[name=pack]').selectOption(pack);
+        await studio.locator('.done233').click();
+        await page.locator('.homeLink77').click();
+        await preview.waitFor({state:'visible'});
+        assert.equal(await preview.getAttribute('data-fen'),fen);
+        assert.equal(await preview.locator('svg[data-family='+piece+']').count(),32);
+        assert.equal(await page.evaluate(()=>academyBoardTheme.read().theme),theme);
+        assert.equal(await page.evaluate(()=>academySound.pack()),pack);
+      }
+      console.log('PASS signed-in Studio changes on mobile and desktop');
       assert.deepEqual(errors,[]);
       console.log('PASS responsive home and chat',w);return;
     }

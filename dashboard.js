@@ -59,7 +59,9 @@ for (const avatar of (globalThis.academyViews ?? document).querySelectorAll(".av
 
 function board(id, fen, black = false) {
   const root = el(id);
-  if (root.dataset.fen === fen && root.dataset.side === (black ? "b" : "w")) return;
+  const style = document.body.dataset.pieceStyle || "";
+  if (root.dataset.fen === fen && root.dataset.side === (black ? "b" : "w") &&
+      root.dataset.pieceStyle === style) return;
   const g = new Chess(fen), frag = document.createDocumentFragment();
   for (let n = 0; n < 64; n++) {
     const i = black ? 63 - n : n;
@@ -77,6 +79,7 @@ function board(id, fen, black = false) {
   root.replaceChildren(frag);
   root.dataset.fen = g.fen();
   root.dataset.side = black ? "b" : "w";
+  root.dataset.pieceStyle = style;
 }
 const local = key => {
   try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
@@ -376,6 +379,16 @@ async function reloadHome(force=false) {
 }
 board("homePreview184",new Chess().fen());
 board("recBoard78",new Chess().fen());
+// Settings can change while the Home view is detached. Preserve each preview's
+// position and orientation, and leave player photos intact.
+window.addEventListener("save85", () => {
+  if (el("homePreview184").dataset.pieceStyle === (document.body.dataset.pieceStyle || "")) return;
+  const home = el("home");
+  for (const preview of home.querySelectorAll(".wood78[data-fen]"))
+    board(preview.id, preview.dataset.fen, preview.dataset.side === "b");
+  for (const piece of home.querySelectorAll(".avatar78 > svg"))
+    piece.replaceWith(window.academyPiece(4));
+});
 identity();
 setClock(clock);
 window.addEventListener("visit",({detail})=>{
