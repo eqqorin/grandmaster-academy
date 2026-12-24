@@ -58,7 +58,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['home268.css?v=272','home268.js?v=272','base122.css?v=273','academy269.css?v=273','workspace269.css?v=273','locale90.js?v=273']){
+  for(const asset of ['home268.css?v=272','home268.js?v=272','base122.css?v=273','academy269.css?v=274','workspace269.css?v=273','locale90.js?v=273']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){

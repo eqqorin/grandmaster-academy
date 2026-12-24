@@ -53,6 +53,29 @@ async function directory(page,w,member) {
     assert.ok(response.ok(),label);
     await page.locator('body.gm-public').waitFor({state:'visible'});
     await require('./footer270.cjs')(page,label);
+    // Article styles used to add padding to every span, filling the menu glyph
+    // and shrinking the Academy wordmark even on pages without any overflow.
+    const header=await page.evaluate(()=>{
+      const brand=document.querySelector('header .headerrow .brand');
+      if(!brand)return null;
+      const wordmark=brand.querySelector('span');
+      const stroke=document.querySelector('header .mobileMenu summary span');
+      return {
+        brand:getComputedStyle(brand).fontSize,
+        text:getComputedStyle(wordmark).fontSize,
+        line:stroke.getBoundingClientRect().height,
+        shadow:getComputedStyle(stroke).boxShadow
+      };
+    });
+    if(!['demo/index.html','reviewer/index.html'].includes(file)){
+      assert.ok(header,label+' Academy navigation');
+      assert.equal(header.text,header.brand,label+' header lettering');
+      assert.ok(parseFloat(header.text)>=20,label+' header size');
+      if(w<=960){
+        assert.equal(header.line,2,label+' mobile menu line thickness');
+        assert.notEqual(header.shadow,'none',label+' mobile menu outer lines');
+      }
+    }
     if (['about/index.html','study-room/index.html','privacy/index.html','programs/index.html','beginner-chess-lessons/index.html'].includes(file)) {
       const menu=page.locator(w<=960?'header .mobileMenu':'header .more');
       const toggle=menu.locator('summary');
