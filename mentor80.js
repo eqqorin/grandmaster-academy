@@ -1,5 +1,6 @@
 import {Chess} from "./assets/chess.mjs";
 import {homePuzzle,nextLesson} from "./academy.js?v=170";
+import {matchedExercise264} from "./insights85.js?v=170";
 import {puzzles} from "./library-data.js?v=76";
 import {renderBoard} from "./gallery.js?v=123";
 import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=123";
@@ -7,14 +8,14 @@ import {drills,openDrill,recallQueue,recallStatus} from "./training.js?v=123";
 const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const key="gm-coach80:"+(window.academyLocalProfile||"guest");
 const advice=new Map([
-  ["Prevent checkmate",["Keep your king safe","Imagine your move on the board. What checks would your opponent have? Leave your king a way out or close the line first.","mateIn1"]],
-  ["Missed checkmate",["Finish the attack","Count the king’s escape squares. Look for a check that covers the last one, then test every capture and block.","mateIn1"]],
-  ["Knight fork",["Spot the double attack","Trace the squares your knight can reach. Look for one that hits the king and another valuable piece at the same time.","fork"]],
-  ["Promotion",["Win the pawn race","Count moves to the last rank. Check whether a rook or knight promotion avoids a draw or wins with check.","pawnEndgame"]],
-  ["Find the capture",["Calculate the trade","List every capture, then play out the strongest recapture in your head. Which piece will be left undefended?","pin"]],
-  ["Find a forcing check",["Make the reply count","Look for checks first. Calculate the safest reply your opponent has before deciding what the check wins.","mateIn2"]],
-  ["Endgame technique",["Activate your king","Find your most dangerous passed pawn. Compare a pawn push with moving your king closer to the action.","pawnEndgame"]],
-  ["Improve the position",["Improve your quiet moves","Name the opponent’s threat, then find your least active piece. Can you improve it without leaving anything loose?","discoveredAttack"]]
+  ["Prevent checkmate",["Keep your king safe","Imagine your move on the board. What checks would your opponent have? Leave your king a way out or close the line first."]],
+  ["Missed checkmate",["Finish the attack","Count the king’s escape squares. Look for a check that covers the last one, then test every capture and block."]],
+  ["Knight fork",["Spot the double attack","Trace the squares your knight can reach. Look for one that hits the king and another valuable piece at the same time."]],
+  ["Promotion",["Win the pawn race","Count moves to the last rank. Check whether a rook or knight promotion avoids a draw or wins with check."]],
+  ["Find the capture",["Calculate the trade","List every capture, then play out the strongest recapture in your head. Which piece will be left undefended?"]],
+  ["Find a forcing check",["Make the reply count","Look for checks first. Calculate the safest reply your opponent has before deciding what the check wins."]],
+  ["Endgame technique",["Activate your king","Find your most dangerous passed pawn. Compare a pawn push with moving your king closer to the action."]],
+  ["Improve the position",["Improve your quiet moves","Name the opponent’s threat, then find your least active piece. Can you improve it without leaving anything loose?"]]
 ]);
 const phases=["Opening","Middlegame","Endgame"];
 function phase(fen) {
@@ -80,7 +81,7 @@ function plan(chosen) {
     topics.find(t=>t.ready.length) || topics[0];
   const card=focus?.ready[0] || focus?.positions[0];
   const level=Number(el("range79").value)||undefined;
-  const exercise=homePuzzle(level,card?advice.get(card.theme)[2]:"") || homePuzzle(level);
+  const exercise=card?matchedExercise264(card.theme,level):homePuzzle(level);
   const next=nextLesson();
   const position=card||exercise||next;
   const chess=new Chess(position.fen);

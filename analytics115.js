@@ -255,6 +255,7 @@ export function mountAnalytics115(root) {
       if (!Number.isInteger(data?.active) || !Array.isArray(data.features)) throw Error();
       render(results,data,group.value,Number(select.value));
       void learningStats(results,group.value,current);
+      if(group.value==="organic"||group.value==="all")void outcomes264(results,current);
       note.textContent = "";
     } catch {
       if (!current()) return;
@@ -332,4 +333,35 @@ async function learningStats(panel, group, current) {
   } catch {
     if (current()) status.textContent="Weekly data unavailable. Check admin verification and refresh.";
   }
+}
+
+async function outcomes264(parent,current){
+ const card=add(parent,"section","usageCard115 outcomes264");
+ card.style.overflowWrap="anywhere";
+ add(card,"h3","","Seven-day learning check · Organic");
+ const status=add(card,"p","","Checking completed observation windows…");
+ status.setAttribute("role","status");
+ try{
+  const r=await rpc("academy_outcomes264",{});
+  if(!current()||!card.isConnected)return;
+  if(typeof r?.suppressed!=="boolean")throw Error();
+  status.textContent="First registrations from "+r.from+" through "+r.through+" UTC · 28 days with a full seven days of follow-up. Independent of date range.";
+  if(r.suppressed){
+   add(card,"p","","Waiting for enough eligible reviews. Results stay private until each required group has at least "+r.minimum+" learners.");
+   return;
+  }
+  const metric=(label,n,d)=>{
+   if(!Number.isSafeInteger(d)||!Number.isSafeInteger(n)||n<0||d<n||d<r.minimum)return;
+   const row=add(card,"div","usageRow115");
+   add(row,"span","",label);add(row,"strong","",n+" / "+d);add(row,"span","share115",percent(n,d));
+   const p=add(row,"progress");p.max=d;p.value=n;p.setAttribute("aria-label",label);
+  };
+  metric("Applied without help",r.clean,r.eligible);
+  metric("Position available",r.available,r.eligible);
+  metric("Tried the position",r.attempted,r.eligible);
+  metric("Clean among attempts",r.clean,r.attempted);
+  metric("First review covered",r.covered,r.reviewers);
+  add(card,"p","","Application counts a first try without a hint 48–168 hours after the first eligible review. Learners who never returned or had no available position remain in the total.");
+  add(card,"p","","Coverage uses each player’s first registered review. A later review may be the first to match a skill. Counts require matching organic activity and analytics permission.");
+ }catch{if(current())status.textContent="Learning check unavailable. Verify your admin sign-in and refresh."}
 }

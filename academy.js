@@ -4,6 +4,7 @@ import { PuzzleFlow } from "./puzzle-flow97.js?v=156";
 import { catalog97, loadExtra97 } from "./extra97.js?v=97";
 import { campaignClock } from "./campaign-clock.js";
 import { Chess } from "./assets/chess.mjs";
+import { finals264, finalKey264, openFinal264, markFinal264, drillCues264 } from "./skills264.mjs";
 import { courses, sections, examPositions } from "./courses.js?v=83";
 import "./repertoire.js";
 const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
@@ -323,18 +324,17 @@ const mastered=id=>!!state.wins["unit"+id];
 const nextCourse=()=>trackOrder.find(id=>!mastered(id))??-1;
 let currentTier=null;
 
-// Academy Climb uses the existing study record. The final positions come from curriculum-bank142 (Lichess CC0).
+// Preserve earned study credit when the final assessment bank changes.
 const basics204=[["Your first move","White moves first. Letters along the bottom and numbers up the side name each square. Tap the pawn on e2, then e4. A pawn can move two squares on its first move if both are clear.",null,"e4"],["Capture diagonally","Pawns move straight forward but capture one square diagonally. Take the black pawn on d5 with your pawn on e4.","7k/8/8/3p4/4P3/8/8/K7 w - - 0 1","exd5"],["The rook","A rook slides straight along a row or column. It cannot jump. Move the rook from a2 up to a7 to capture the pawn.","7k/p7/8/8/8/8/R7/6K1 w - - 0 1","Rxa7"],["The bishop","A bishop travels diagonally and stays on its starting color. Trace the diagonal from c1 to the pawn on g5. Capture it.","7k/8/8/6p1/8/8/8/2B3K1 w - - 0 1","Bxg5"],["The knight","Knights jump over other pieces. Move two squares forward and one sideways. Bring the knight from g1 to f3.",null,"Nf3"],["The queen","The queen combines a rook’s straight lines with a bishop’s diagonals. Move the queen from d1 to h5 and capture the pawn.","6k1/8/8/7p/8/8/8/3Q2K1 w - - 0 1","Qxh5"],["Keep your king safe","The king moves one square in any direction, never into attack. The black rook attacks the e-file. Step from e1 to d1 to escape check.","4r2k/8/8/8/8/8/8/4K2R w - - 0 1","Kd1"],["Castle to safety","When the king and rook have never moved, the path is clear and the king starts, crosses and lands on safe squares, you can castle. Move the king from e1 to g1. The rook follows.","4k3/8/8/8/8/8/8/4K2R w K - 0 1","O-O"],["Your first checkmate","Checkmate wins the game. The king is attacked and there is no legal escape. Move the queen from g6 to g7. Your king on f6 protects her.","7k/8/5KQ1/8/8/8/8/8 w - - 0 1","Qg7#"]];
-const tests204=[["1wkce","r1kq3r/2p2p2/p1np1p2/1pb1p3/4P1p1/P2P4/BPPB1PPN/R2Q1RK1 b - - 1 15","f6f5 h2g4 d8h4 g4h6 c8b7 e4f5 h8h6",2969],["6ilrC","6rk/pQp1n1qp/3P4/4p1n1/1P1pPp1N/P2P1N2/5PPK/R1B2R2 b - - 0 25","g5f3 g2f3 g7g5 h2h3 e7g6 f1g1 g5g1",2908],["2qOQn","8/p4pk1/7p/3Pq1p1/2R2p2/2P3nP/PP4P1/3Q2K1 b - - 3 35","e5e3 g1h2 g3e2 d1e1 h6h5 d5d6 g5g4",2880],["5D5m8","1k1r2r1/pp6/3p4/8/4PQp1/1NP1q2p/PP4PP/R4R1K b - - 1 25","h3g2 h1g2 e3h3 g2g1 g4g3 h2g3 g8g4 f4g4 h3g4",2821],["5vrT7","r2q3r/ppp3kp/8/2b5/4P1N1/3P4/PP4PP/nN1Q1R1K w - - 0 18","g4e5 h8f8 d1g4 g7h8 f1f7 d8f6 f7f6",2812]];
-const stages204=[["100–299","Meet the pieces","Learn to move, capture, castle and give checkmate.","Play without a clock. Before every move, point out both kings and say which piece your opponent just attacked.",["a0","a1","a2","a3","a4","a5","a6","a7","a8"]],["300–499","Finish your first game","Open the center, get out of check and learn promotion.","Play three slow games. Check whether every piece you move is safe on its new square.",[0,6,5,7,18]],["500–699","Protect your king","Develop your knights and bishops. Stop early mates and convert a material lead.","Play 15+10. Review the first free piece you gave away and find a safer move.",[1,2,3,19,14]],["700–899","Win loose pieces","Scan for checks, captures and threats. Look for forks and skewers before you trade.","Review one missed tactic from each of five games and replay it the following day.",[28,29,9,4]],["900–1099","Calculate pawn races","Count moves to promotion and compare king routes before trading down.","Play a pawn ending from each side. Predict the result before your first move.",[12,11,8,13]],["1100–1299","Build mating nets","Remove escape squares and combine heavy pieces with knights.","Before sacrificing, write down the strongest defense. Compare it with game review.",[20,21,15,22]],["1300–1499","Create a second threat","Use decoys and deflections to overload a defender. Find counterplay when under pressure.","Annotate three critical positions without an engine, then check the missed replies.",[10,25,26,30]],["1500–1699","Defend difficult endings","Learn the Philidor defense and decide when to break a blockade or race a passer.","Practice a rook ending against a partner from both sides, then explain the defensive setup.",[16,17,35,36]],["1700–1899","Calculate forcing lines","Compare sacrifices with quiet alternatives. Verify the final position of each line.","Calculate three candidate moves on paper. Check the first move where your line and the engine diverged.",[27,31,32,37]],["1900–2099","Master precision","Coordinate bishop and knight. Learn when to allow a promotion and how to preserve a tempo.","Start from each final position with the board flipped and explain why the defense fails.",[23,24,33,34]],["2100–2299","Find the quiet resource","Improve your worst piece and restrict the opponent before committing to a forcing line.","Analyze a slow game without assistance. Record a positional plan, a tactical refutation and a better alternative.",[38,39]],["2300–2400","Prove the line","Five unseen calculation tests. Look for the strongest reply, including quiet defensive moves.","Play a serious classical game, annotate it independently and compare with a stronger player or engine. Repeat with your weakest phase.",["x0","x1","x2","x3","x4"]]];
+const stages204=[["100–299","Meet the pieces","Learn to move, capture, castle and give checkmate.","Play without a clock. Before every move, point out both kings and say which piece your opponent just attacked.",["a0","a1","a2","a3","a4","a5","a6","a7","a8"]],["300–499","Finish your first game","Open the center, get out of check and learn promotion.","Play three slow games. Check whether every piece you move is safe on its new square.",[0,6,5,7,18]],["500–699","Protect your king","Develop your knights and bishops. Stop early mates and convert a material lead.","Play 15+10. Review the first free piece you gave away and find a safer move.",[1,2,3,19,14]],["700–899","Win loose pieces","Scan for checks, captures and threats. Look for forks and skewers before you trade.","Review one missed tactic from each of five games and replay it the following day.",[28,29,9,4]],["900–1099","Calculate pawn races","Count moves to promotion and compare king routes before trading down.","Play a pawn ending from each side. Predict the result before your first move.",[12,11,8,13]],["1100–1299","Build mating nets","Remove escape squares and combine heavy pieces with knights.","Before sacrificing, write down the strongest defense. Compare it with game review.",[20,21,15,22]],["1300–1499","Create a second threat","Use decoys and deflections to overload a defender. Find counterplay when under pressure.","Annotate three critical positions without an engine, then check the missed replies.",[10,25,26,30]],["1500–1699","Defend difficult endings","Learn the Philidor defense and decide when to break a blockade or race a passer.","Practice a rook ending against a partner from both sides, then explain the defensive setup.",[16,17,35,36]],["1700–1899","Calculate forcing lines","Compare sacrifices with quiet alternatives. Verify the final position of each line.","Calculate three candidate moves on paper. Check the first move where your line and the engine diverged.",[27,31,32,37]],["1900–2099","Master precision","Coordinate bishop and knight. Learn when to allow a promotion and how to preserve a tempo.","Start from each final position with the board flipped and explain why the defense fails.",[23,24,33,34]],["2100–2299","Find the quiet resource","Improve your worst piece and restrict the opponent before committing to a forcing line.","Analyze a slow game without assistance. Record a positional plan, a tactical refutation and a better alternative.",[38,39]],["2300–2400","Prove the line","Five original mate-in-three studies. Your first attempt is recorded separately from practice replays.","Play a serious classical game, annotate it independently and compare with a stronger player or engine. Repeat with your weakest phase.",["x0","x1","x2","x3","x4"]]];
 function lesson204(id){
   if(typeof id==="number")return courses[id].slice(1);
   const index=Number(id.slice(1));
   if(id[0]==="a")return basics204[index];
-  const [code,fen,line]=tests204[index];
-  return ["Calculation test "+(index+1),"Find the strongest continuation. Consider checks, captures, threats and quiet moves.",fen,line];
+  const [,fen,line,explanation]=finals264[index];
+  return ["Calculation test "+(index+1),"Force mate in three moves. Calculate the strongest defense before you start.",fen,line,{explanation}];
 }
-const key204=id=>typeof id==="number"?"unit"+id:"climb204-"+id;
+const key204=id=>typeof id==="number"?"unit"+id:id[0]==="x"?finalKey264(Number(id.slice(1))):"climb204-"+id;
 function row204(id,range){
   const [name,idea,fen,line,notes]=lesson204(id);
   const g=new Chess(fen||undefined);
@@ -342,7 +342,7 @@ function row204(id,range){
 }
 function climb204(){
  const root=el("climb204");
- const passed=id=>!!state.wins[key204(id)];
+ const passed=id=>!!state.wins[key204(id)]||!!state.wins["climb204-"+id];
  const pending=stages204.findIndex(stage=>!stage[4].every(passed));
  root.replaceChildren(node("small","LEARN CHESS   /   100–2400"),node("h2","Academy Climb"),
   node("p","New to chess? Start with the first move. The numbers guide your study and do not change your Elo. Complete each board without mistakes to mark it mastered."));
@@ -365,7 +365,12 @@ function climb204(){
    head.append(node("small",range),node("strong",name),node("span",count===ids.length?"✓ Done":count+" / "+ids.length));
    box.append(head,node("p",idea));
    const list=node("div","");
-   for(const id of ids)list.append(node("button",(passed(id)?"✓ ":"")+lesson204(id)[0],()=>start(i,[id])));
+   for(const id of ids){
+     const key=key204(id),attempt=state.tries[key],isFinal=String(id).startsWith("x");
+     const label=!isFinal?"":attempt?.firstLook==="solved"?" · First try correct":
+       attempt?" · Practice replay":state.wins["climb204-"+id]?" · Prior credit":"";
+     list.append(node("button",(passed(id)?"✓ ":"")+lesson204(id)[0]+label,()=>start(i,[id])));
+   }
    box.append(list,node("h3","Try it in a game"),node("p",practice),node("button","Practice arena",()=>page("arena")));
    root.append(box);
  }
@@ -670,6 +675,14 @@ function restart(challenge = null) {
   if(battle?.climb){
     el("topic").textContent=item[4];el("idea").textContent=item[5];
     el("level").textContent="Academy Climb · "+item[3];
+    battle.fresh=openFinal264(state,key());
+    if(battle.fresh!==null){
+      el("level").textContent+=battle.fresh?" · First attempt":" · Practice replay";
+      if(battle.fresh)persist();
+    }
+  }else if(battle?.onPass&&item[0].startsWith("d264_")&&drillCues264[item[4]]){
+    el("topic").textContent=title(item[4]);
+    el("idea").textContent=drillCues264[item[4]];
   }
   labStats();
   draw();
@@ -766,6 +779,7 @@ function submit(m) {
   selected = "";
   game.move(m);
   if (m.lan !== item[2][step] && !game.isCheckmate()) {
+    if(battle?.climb)markFinal264(state,key(),battle.fresh,false);
     battle?.onMiss?.(key());
     logLab("miss", m.san);
     game.undo();
@@ -800,6 +814,7 @@ function submit(m) {
     const fast = speed.finish(assisted);
     if (timedEvent) el("again").textContent = "Practice again";
     r.total++;
+    if(battle?.climb)markFinal264(state,key(),battle.fresh,!assisted);
     if (labMode() && !reviewing && !assisted) flow?.rateFirst(key(), true);
     if (!assisted) {
       r.clean++;

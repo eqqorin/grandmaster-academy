@@ -1,0 +1,71 @@
+/* Compact action-first study surfaces. Inherit theme and custom chess pieces. */
+#home #dashboard62 .quick264{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1;min-width:0}
+body[data-ui] #home #dashboard62 .quick264 button{
+  min-width:0;min-height:44px;height:auto;padding:7px 8px;
+  font:650 14px/1.32 var(--studio-font);border:1px solid var(--ui-line)!important;
+  border-radius:9px;background:var(--ui-panel)!important;color:var(--ui-text)!important;
+  white-space:normal;overflow-wrap:anywhere
+}
+body[data-ui] #home #dashboard62 .quick264 button:is(:hover,:focus-visible){border-color:var(--ui-accent)!important;color:var(--ui-accent)!important}
+body[data-ui] #home #dashboard62 #continue264 {background:var(--soft94)!important;color:var(--ui-accent)!important}
+body[data-ui] main #coach #plan84 {padding:clamp(14px,3vw,26px)!important;min-width:0;max-width:100%}
+body[data-ui] main #coach #plan84>*{max-width:100%!important;min-width:0;overflow-wrap:anywhere}
+body[data-ui] main #coach #plan84 :is(#day84,#goalTitle84){display:block;max-width:66%!important}
+body[data-ui] main #coach #plan84 #goalTitle84 {font-size:clamp(20px,3vw,28px)!important;line-height:1.22;margin:6px 0}
+body[data-ui] main #coach #plan84 #dailyMeter254{width:60%;height:8px;margin:12px 0}
+body[data-ui] main #coach #plan84 .dailyActions254 {margin:12px 0;gap:8px}
+body[data-ui] main #coach #plan84 .dailyActions254 button{min-width:0;min-height:46px;margin:0;white-space:normal}
+body[data-ui] main #coach #plan84 #why84{font-size:16px;line-height:1.55;max-width:65ch!important}
+body[data-ui] main #coach #plan84 #goals259{border-top:1px solid var(--ui-line);padding-top:12px}
+body.member94[data-ui]:not(.economy84) main #coach #plan84::after{height:100px;max-width:31%;mask-image:linear-gradient(to right,transparent,#000 70%),linear-gradient(to top,transparent,#000 38%);mask-composite:intersect}
+body[data-ui] #coach #plan84 #apply264,#moment264{container-type:inline-size;text-align:start;scroll-margin-top:84px}
+#apply264[hidden],#moment264[hidden],#pick264[hidden],#gameReview.try264 #reviewWorkspace{display:none!important}
+#apply264{padding:16px 0;margin:12px 0;border-top:1px solid var(--ui-line)}
+#apply264 summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:650}
+#apply264 .skill264{display:grid;align-items:center;grid-template-columns:minmax(85px,1fr) minmax(44px,1fr) auto;gap:10px;margin:10px 0}
+#apply264 progress{width:100%;accent-color:var(--ui-accent)}
+#moment264{margin:12px auto;max-width:1080px}
+#moment264 #save264{display:block;margin-block:12px 0;font-size:14px;color:var(--ui-muted)}
+:is(#apply264,#moment264) :is(.bar264,.actions264){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+:is(#apply264,#moment264) .bar264{justify-content:space-between}
+body[data-ui] main :is(#apply264,#moment264) button:not([data-cell]){
+  min-height:44px;padding:9px 14px;height:auto;white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.35
+}
+body[data-ui] main :is(#apply264,#moment264) .squares243 button[data-cell]{
+  min-height:0!important;min-width:0!important;max-width:none!important;aspect-ratio:1;height:auto!important;
+  padding:0!important;border:0!important;border-radius:0!important;touch-action:none
+}
+body[data-ui] main :is(#apply264,#moment264) .squares243 button[data-cell][data-shade="0"]{background:#f0dcb9!important;color:#432d1a!important}
+body[data-ui] main :is(#apply264,#moment264) .squares243 button[data-cell][data-shade="1"]{background:#946547!important;color:#fff!important}
+body[data-ui] main :is(#apply264,#moment264) .squares243 button:is([aria-pressed=true],.last264){box-shadow:inset 0 0 0 4px #ffdf63!important}
+body[data-ui] main :is(#apply264,#moment264) .squares243 button:focus-visible{outline:3px solid #066fba!important;outline-offset:-3px}
+body[data-ui] main :is(#apply264,#moment264) :is(.exercise243,.question264,.squares243) {min-width:0;max-width:100%!important;box-sizing:border-box}
+body[data-ui] main :is(#apply264,#moment264) .question264 :is(h3,p,small,strong){width:auto!important;max-width:100%!important;overflow-wrap:anywhere}
+.response264{border-inline-start:3px solid var(--ui-accent);padding:6px 10px}
+.evidence264{margin-top:12px}
+body[data-ui] main #paste66{display:grid;gap:14px;width:min(100%,700px);margin-inline:auto;max-width:100%;padding:clamp(12px,2.4vw,24px);box-sizing:border-box}
+#paste66 label:not([hidden],.check84){display:grid;gap:6px}
+#paste66>*{margin:0;min-width:0;overflow-wrap:anywhere}
+#paste66 :is(select,textarea,input[type=file]){font-size:16px;width:100%;max-width:100%;min-width:0}
+#paste66 :is(button,select){min-height:44px}
+#paste66 small{font-size:14px;line-height:1.5}
+#paste66 #error66:empty{display:none}
+@media (min-width:901px) and (max-height:860px){
+ body[data-ui] #home #dashboard62 .playStage184 .quickEntry79{gap:6px}
+ body[data-ui] #home #dashboard62 .playStage184{padding-block:10px!important}
+ body[data-ui] #home #dashboard62 #times232{gap:4px}
+ body[data-ui] #home #dashboard62 .top78{padding-block:6px!important;margin:0!important}
+ body[data-ui] #home #dashboard62{row-gap:8px!important;padding-top:8px!important}
+ body[data-ui] #home #dashboard62 #ways115{margin-block:0!important;padding-block:4px!important}
+ body[data-ui] #home #dashboard62 #showLobby96{margin-block:0!important}
+}
+@media (max-width:720px){
+ body[data-ui] #home #dashboard62 .quick264 button{font-size:14px;padding:6px 3px}
+ body[data-ui] #home #dashboard62 .playStage184 .quickEntry79{gap:6px!important}
+ body[data-ui] #home #dashboard62 #ways115{padding-block:4px!important}
+ body[data-ui] #home #dashboard62 .top78{padding-block:6px!important}
+ #plan84 .dailyActions254 button:not(#start84){width:auto;flex:1 1 124px}
+ body[data-ui] main #coach #plan84 #start84{width:100%!important}
+ :is(#apply264,#moment264) .exercise243{margin-block:12px;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){:is(.quick264,#plan84,#moment264,#paste66) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

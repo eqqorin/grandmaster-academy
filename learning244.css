@@ -54,3 +54,16 @@ dialog.learning244 {
 
 .learning244 .enroll247 img{display:block;width:min(248px,100%);height:auto;aspect-ratio:1;object-fit:contain;background:white;padding:14px;margin:12px auto 18px;border-radius:12px;image-rendering:pixelated}
 .learning244 code{font-size:16px;overflow-wrap:anywhere;background:#0c1917;border-radius:8px;margin-bottom:12px}
+.learning244 .family263{margin:14px 0 0;border-top:1px solid #426056}
+.learning244 .family263 summary{cursor:pointer;color:#f4d898;padding-inline:0;font-weight:650}
+.learning244 .family263 h4{font:650 17px/1.35 system-ui;margin:22px 0 10px;color:#f4f6ed}
+.learning244 .family263 p{margin:8px 0 12px;font-size:15px;line-height:1.5}
+.learning244 .family263 button{margin:4px 6px 4px 0}
+.learning244 :is(.trend263,.month263,.entry263){padding:12px;margin:8px 0;background:#11251f;border-radius:10px;font-variant-numeric:tabular-nums}
+.learning244 .month263 progress{width:clamp(70px,38%,160px);height:12px;accent-color:#8bdbb0;margin-right:10px}
+.learning244 .month263 span{display:inline-block;font-size:14px}
+.learning244 .trend263 svg{display:block;width:100%;max-width:400px;margin:8px 0;stroke:#9be4bc;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.learning244 .entry263 strong{display:block;font-size:15px}
+.learning244 .moves263{display:flex;gap:4px 10px;flex-wrap:wrap;line-height:1.6;margin:10px 0;max-height:32dvh;overflow:auto}
+.learning244 .moves263 mark{background:#f0cf8d;color:#14251d;border-radius:4px;padding:0 4px}
+@media(max-width:500px){.learning244 .family263 button{width:100%;margin:5px 0}}

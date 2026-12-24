@@ -14,6 +14,8 @@ async function check(browser,w,homeOnly=false){
     localStorage.setItem('gm84:'+user.id+':intro','false');
   },user);
   let active=false,fixtureAdmin=false;const db=new Map();
+  let delayed264=null;
+  const requests264=[];
   // A remembered v233 sound setting used to fail backup validation before
   // the dashboard could open. Simulate a temporary outage on the first load.
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
@@ -42,6 +44,16 @@ async function check(browser,w,homeOnly=false){
         {id:2,theme:'Prevent checkmate',tier:1,prompt:'A knight checks. What can save the king?',options:['Capture','Block'],retained:0};
     }
     if(p.endsWith('/academy_save246')&&req.method()==='POST')json=req.postDataJSON().expected+1;
+    if(p.endsWith('/academy_progress263')&&req.method()==='POST'){
+      const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
+      requests264.push({op,args});
+      if(delayed264&&op==='start')delayed264.started=new Date().toISOString();
+      if(delayed264&&op==='result'){
+        assert.equal(args.move,'d1d8');
+        delayed264.outcome='clean';delayed264.resolved=new Date().toISOString();
+      }
+      json={checks:delayed264?[delayed264]:[],enabled:false,today:0,xp:0};
+    }
     if(p.endsWith('/academy_sync246')&&req.method()==='POST')json={rows:[],ack:req.postDataJSON().args.key};
     if(url.host==='tablebase.lichess.ovh'){
       const {Chess}=await import('../assets/chess.mjs');
@@ -85,6 +97,7 @@ async function check(browser,w,homeOnly=false){
       {test:1,arm:0,device:'mobile',campaign:'none',source:'direct',visitors:10,mature:10,activated:2},
       {test:1,arm:0,device:'desktop',campaign:'none',source:'reddit',visitors:10,mature:10,activated:4}
     ]};
+    if(homeOnly&&fixtureAdmin&&p.endsWith('academy_outcomes264'))json={suppressed:false,minimum:10,from:'2026-10-18',through:'2026-11-14',reviewers:120,covered:98,eligible:100,available:95,attempted:40,clean:24};
     if(homeOnly&&fixtureAdmin&&p.endsWith('academy_learning_stats')){
       const week={e:"2026-12-24",learners:8,returning_count:3,graded:6,solved:4,lessons:2,games:3,reviewed:1,eligible:0,followed:0};
       json={current:{weeks:[week,{...week,e:"2026-12-17",returning_count:1}],updated:"2026-12-24T00:07Z",activated:2,joins:3},
@@ -294,6 +307,10 @@ async function check(browser,w,homeOnly=false){
         await learning.getByText('3 / 8',{exact:true}).waitFor();
         await learning.getByText('No tagged visits recorded in this period.').waitFor();
         await learning.getByText('Small sample',{exact:true}).waitFor();
+        const score=page.locator('#admin115[open] .outcomes264');
+        await score.getByText('24 / 100',{exact:true}).waitFor();
+        await score.getByText('24 / 40',{exact:true}).waitFor();
+        assert(await score.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         assert(await learning.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         await page.keyboard.press('Escape');
         await page.locator('#admin115').waitFor({state:'detached'});
@@ -812,6 +829,13 @@ async function check(browser,w,homeOnly=false){
     assert.equal(saved250.owner,user.id);
     assert.deepEqual(saved250.data.moves.map(x=>x.uci),['f2f3','e7e5','g2g4','d8h4']);
     assert.match(saved250.data.summary,/moves reviewed/);
+    const moment264=page.locator('#moment264');
+    await click(moment264,'Try on the board');
+    await moment264.locator('[data-cell="g2"]').waitFor();
+    assert.equal(await moment264.locator('[data-cell]').count(),64);
+    await click(moment264,'Show answer');
+    await moment264.locator('.evidence264 strong').waitFor();
+    await click(moment264,'Full report');
     const analysis239=page.locator('#report239');
     await analysis239.locator('summary').first().waitFor();
     assert.equal(await analysis239.locator('details').count(),11);
@@ -1161,6 +1185,33 @@ async function check(browser,w,homeOnly=false){
     await explorer.getByRole('button',{name:/e4.*100% wins/}).waitFor();
     assert.deepEqual(errors,[]);
     console.log('PASS v200 contrast, coach comparison, opening and clock exploration');
+    delayed264={key:'sample',family:'fm1',skill:'finish.mate',opens:new Date(Date.now()-60000).toISOString(),closes:new Date(Date.now()+600000).toISOString()};
+    await page.evaluate(()=>window.page('coach'));
+    const task=page.locator('#apply264');
+    await click(task,'Try a new position');
+    await task.locator('[data-cell="d1"]').click();
+    await task.locator('[data-cell="d8"]').click();
+    await task.getByText('Solved on the first try without help.').waitFor();
+    await click(task,'See progress');
+    await task.getByText('1 / 1',{exact:true}).waitFor();
+    assert(requests264.some(x=>x.op==='review'&&x.args.side==='white'&&x.args.skill==='defend.mate'));
+    assert.deepEqual(errors,[]);
+    console.log('PASS confirmed review, delayed first try and skill progress');
+    await page.evaluate(()=>window.page('importGame'));
+    assert.equal(await page.locator('#keep264').isChecked(),false);
+    await page.locator('#file66').setInputFiles({name:'two.pgn',mimeType:'application/x-chess-pgn',buffer:Buffer.from('[White "One"]\n[Black "Two"]\n\n1. e4 e5 *\n\n[White "Three"]\n[Black "Four"]\n\n1. f3 e5 2. g4 Qh4# 0-1')});
+    await page.locator('#games264').selectOption('1');
+    assert.match(await page.locator('#games264 option:checked').textContent(),/Three vs Four/);
+    await click(page.locator('#paste66'),'Review and find turning points');
+    assert.match(await page.locator('#error66').textContent(),/Choose White or Black/);
+    await page.locator('#importSide79').selectOption('w');
+    await click(page.locator('#paste66'),'Review and find turning points');
+    await moment264.locator('[data-cell="g2"]').waitFor({timeout:90000});
+    assert.equal(await page.locator('#reviewWorkspace').isVisible(),false);
+    await click(moment264,'Full report');
+    assert.equal(await page.locator('#reviewWorkspace').isVisible(),true);
+    assert.deepEqual(errors,[]);
+    console.log('PASS collection picker, side confirmation and immediate review exercise');
     console.log('PASS width',w);
   }catch(e){
     console.error('Original failure', e);
@@ -1177,6 +1228,7 @@ try{
   if(process.env.LAYOUT201){
     for(const w of safari?[390,1280]:[320,768,1440])await check(browser,w);
   }else{
+    await require('./public263.cjs')(browser);
     await check(browser,safari?430:390,true);
     for(const w of safari?[430]:[390,1440,768])await check(browser,w);
   }

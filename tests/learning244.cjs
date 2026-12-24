@@ -9,7 +9,11 @@ module.exports=async browser=>{
    const model={strong:true,staff:false,name:'Tutor',summary,
     roles:['parent','coach'].map(kind=>({mine:true,approved:true,kind})),
     links:['parent','coach'].map(kind=>({id:kind,student:'Learner',owner:true,kind,active:true,summary,tasks:[]}))};
-   let correct255=3;
+   let correct255=3,shared=true;
+   const period={month:'2026-11',attempted:8,solved:5,lessons:2,games:3,reviews:1,transfers:2,clean:1};
+   const report={current:{...period,month:'2026-12'},closed:period,earlier:{...period,month:'2026-10'},
+    rates:[{pool:'rapid',rating:1050,day:'2026-11-02'},{pool:'rapid',rating:1074,day:'2026-11-04'}],
+    themes:[{slug:'castle',seen:8,solved:3}]};
    await page.addInitScript(()=>{
     window.WebSocket=class{
      constructor(){window.deskSocket=this;this.readyState=1;setTimeout(()=>this.onopen?.(),0)}
@@ -24,6 +28,14 @@ module.exports=async browser=>{
     if(path==='account.js')return route.fulfill({contentType:'text/javascript',body:'export const access=async()=>"fixture",signedIn=()=>true,beginLearningFactor=async()=>({id:"factor"}),verifyLearningFactor=async()=>{}'});
     if(path==='config.js')return route.fulfill({contentType:'text/javascript',body:'export const project="https://test.invalid",publishable="fixture"'});
     if(path==='rest/v1/rpc/academy_desk255')return route.fulfill({json:model.links.filter(l=>l.owner&&l.active&&l.kind==='coach').map(l=>({...l,attempts:5,correct:correct255,rating:1250,topic:'pins',review:new Date().toISOString()}))});
+    if(path==='rest/v1/rpc/academy_family263'){
+     const {op,args}=route.request().postDataJSON();
+     if(args.owner!=='fixture')return route.fulfill({status:403});
+     const g={id:'g1',mode:'online',side:'white',result:'1-0',day:'2026-11-04',expires:'2027-01-02'};
+     if(op==='game')return route.fulfill({json:{...g,date:g.day,moves:['e2e4','e7e5'],ply:1,skill:'improve.piece'}});
+     if(op==='scope')shared=args.enabled;
+     return route.fulfill({json:{monthly:shared,report:shared?report:null,games:[g],acks:[]}});
+    }
     if(path==='rest/v1/rpc/academy_files247'){
       const {bucket}=route.request().postDataJSON();
       return route.fulfill({json:[...objects.keys()].filter(k=>k.startsWith(bucket+'/')).map(k=>({path:k.slice(bucket.length+1),mine:true,bytes:6,added:'2026-12-23'}))});
@@ -51,7 +63,7 @@ module.exports=async browser=>{
      if(op==='assign')model.links[1].tasks=[{...args,id:'task'}];
      return route.fulfill({json:model});
     }
-    if(!['report239.js','devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
+    if(!['report239.js','devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','family263.mjs','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
     return route.fulfill({contentType:path.endsWith('css')?'text/css':'text/javascript',body:fs.readFileSync(path)});
    });
    page.setDefaultTimeout(6000);
@@ -114,6 +126,9 @@ module.exports=async browser=>{
    }
    model.staff=false;
    await click('Parent');await page.getByText('Learner').waitFor();
+   await page.getByText('Monthly report and ratings').click();
+   await page.getByText('Monthly report · 2026-11',{exact:true}).waitFor();
+   await page.getByText('+24 across 2 recorded ratings',{exact:false}).waitFor();
    assert.equal(await page.locator('select').count(),0);await fit();
    await click('Coach');await page.getByText('Coach dashboard').waitFor();await fit();
    await page.getByText('3 / 5 correct',{exact:false}).waitFor();await fit();
@@ -122,11 +137,20 @@ module.exports=async browser=>{
    await page.evaluate(()=>deskSocket.onmessage({data:JSON.stringify({event:'postgres_changes'})}));
    await page.getByText('4 / 5 correct',{exact:false}).waitFor();
    await click('Needs review');await fit();
+   await page.getByText('Training plan and shared games').click();
+   await click('Show shared moves');
+   await page.getByText('Discuss 1. e4 · Piece activity').waitFor();
+   await click('Prepare assignment');assert.equal(await page.locator('.editor select').inputValue(),'castle');await fit();
+   await page.locator('.editor select').selectOption('first-capture');
    await click('Assign lesson');await page.getByText('Edit assignment').waitFor();assert(ops.includes('assign'));
    await page.getByText('Edit assignment').click();await click('Save changes');
    await page.getByText('Assignment saved.').waitFor();assert(ops.includes('edit'));
    model.links=[{...model.links[1],owner:false,mine:true,adult:'Tutor'}];
-   await click('Student');assert.equal(await page.evaluate(()=>deskSocket.readyState),3);await click('Start lesson');await page.locator('[data-cell="d2"]').waitFor();await fit();
+   await click('Student');assert.equal(await page.evaluate(()=>deskSocket.readyState),3);
+   await page.getByText('Manage sharing and assignments').click();await click('Stop sharing monthly reports');
+   await page.getByRole('button',{name:'Share monthly reports',exact:true}).waitFor();
+   assert.equal(shared,false);await fit();
+   await click('Start lesson');await page.locator('[data-cell="d2"]').waitFor();await fit();
    await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
    await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('solve'));
    await click('Back to assignments');await click('Close');

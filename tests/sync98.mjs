@@ -2,6 +2,13 @@
 // Exercise the production storage shim, backup codec and revision checks
 // with synthetic tabs. No sign-in, real browser storage or network calls.
 import test from "node:test";
+test("Academy practice, public study and transfer integrity",async()=>{
+ await import("./decisions264.mjs");
+ await import("./public263.mjs");
+ await import("./skills264.mjs");
+ await import("./path264.mjs");
+ await import("./habits264.mjs");
+});
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
@@ -425,7 +432,7 @@ test('coach progress compares distinct games and adapts tomorrow without changin
  const {mergeCoach254}=await import('../devices246.js');
  const day=calendarDay(),now=Date.now(),topic='Knight fork';
  const games=Array.from({length:6},(_,i)=>({id:i+'.ab',at:now-i,themes:i<3?[topic,topic]:[]}));
- const bank=JSON.parse(source('assets/problems.json'));
+ const bank=(await import("../daily254.mjs")).dailyBank264(JSON.parse(source('assets/problems.json')));
  const history=mergeCoach254(null,{games:[...games,games[0]]});
  const context={bank,day,history,rating:1200,queue:[],primary:'pin',secondary:'mateIn1'};
  const plan=selectDaily(context);
@@ -515,10 +522,10 @@ test("Weekly targets become daily actions and survive duplicate deliveries",asyn
 });
 test("A weekly weakness guides fresh sets without replacing started puzzles",async()=>{
  const {selectDaily}=await import("../daily254.mjs");
- const bank=["pin","fork","mateIn1"].flatMap(m=>Array.from({length:8},(_,i)=>[m+i,null,null,800,m]));
+ const bank=["pin","fork","mateIn1","preventMate","knightFork"].flatMap(m=>Array.from({length:8},(_,i)=>[m+i,null,null,800,m]));
  const input={bank,history:{games:[],trials:[]},rating:800,day:20000,primary:"pin",secondary:"fork",queue:[],weeklyTopic:"Knight fork"};
  const first=selectDaily(input);
- assert.equal(first.first,"fork");assert.equal(first.focus,input.weeklyTopic);
+ assert.equal(first.first,"knightFork");assert.equal(first.focus,input.weeklyTopic);
  const resumed=selectDaily({...input,saved:{...first,started:true},weeklyTopic:"Prevent checkmate"});
  assert.deepEqual(resumed.ids,first.ids);assert.equal(resumed.upcoming,"Prevent checkmate");
 });
@@ -624,10 +631,10 @@ test("Monthly stages drive weekly goals, daily pacing and the puzzle mix",async(
  assert.equal(second.weeklyTopic,mate);
  assert.equal(second.supportTopic,fork);
  assert.match(second.monthly.reason,/Fewer/);
- const bank=["pin","fork","mateIn1"].flatMap(m=>Array.from({length:8},(_,i)=>[m+i,null,null,800,m]));
+ const bank=["pin","fork","mateIn1","preventMate","knightFork"].flatMap(m=>Array.from({length:8},(_,i)=>[m+i,null,null,800,m]));
  const input={bank,history:h,rating:800,day:start+7,primary:"pin",secondary:"fork",queue:[],weeklyTopic:second.weeklyTopic,supportTopic:second.supportTopic};
  const set=selectDaily(input);
- assert.equal(set.first,"mateIn1");assert.equal(set.secondary,"fork");
+ assert.equal(set.first,"preventMate");assert.equal(set.secondary,"knightFork");
  h.trials.push({id:set.ids[0],at:1,day:start+7,ok:false});
  assert.match(daily(7).monthly.status,/^1 /);
  assert(!daily(7).practiceToday);
