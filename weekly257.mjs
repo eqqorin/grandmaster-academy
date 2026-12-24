@@ -25,7 +25,9 @@ function period(games,trials,start,end){
   if(Object.hasOwn(labels,t))counts.set(t,(counts.get(t)||0)+1);
  }
  const topics=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b));
- return {n:reviews.length,topics,counts,days:new Set(attempts.map(t=>t.day)).size,
+ return {reviewsToday:reviews.filter(g=>g.day===end).length,
+  attemptsToday:attempts.filter(t=>t.day===end).length,
+  n:reviews.length,topics,counts,days:new Set(attempts.map(t=>t.day)).size,
   tries:attempts.length,clean:attempts.filter(t=>t.ok).length};
 }
 function goalsFor(week){
@@ -33,17 +35,17 @@ function goalsFor(week){
  const days=Math.min(7,Math.max(2,week.days+1));
  const topic=week.topics[0];
  const goals=[
-  {text:"Review "+reviews+" different games.",done:w=>Math.min(w.n,reviews)+" / "+reviews,met:w=>w.n>=reviews},
-  {text:"Attempt daily puzzles on "+days+" days.",done:w=>Math.min(w.days,days)+" / "+days,met:w=>w.days>=days}
+  {target:reviews,text:"Review "+reviews+" different games.",done:w=>Math.min(w.n,reviews)+" / "+reviews,met:w=>w.n>=reviews},
+  {target:days,text:"Attempt daily puzzles on "+days+" days.",done:w=>Math.min(w.days,days)+" / "+days,met:w=>w.days>=days}
  ];
  if(topic&&week.counts.get(topic)>=2&&week.n>=3){
   const limit=Math.max(1,Math.ceil(100*week.counts.get(topic)/week.n)-10);
-  goals.push({text:labels[topic][0]+" · Aim for this mistake in at most "+limit+"% of reviewed games. "+labels[topic][1],
+  goals.push({topic,limit,text:labels[topic][0]+" · Aim for this mistake in at most "+limit+"% of reviewed games. "+labels[topic][1],
     done:w=>w.n<reviews?"Needs "+reviews+" reviews":ratio(w.counts.get(topic)||0,w.n),
     met:w=>w.n>=reviews&&100*(w.counts.get(topic)||0)<=w.n*limit});
  }else{
   const target=week.tries>=5?Math.min(5,Math.floor(5*week.clean/week.tries)+1):3;
-  goals.push({text:"Solve "+target+" daily puzzles on the first try."+(topic?" "+labels[topic][1]:""),
+  goals.push({target,text:"Solve "+target+" daily puzzles on the first try."+(topic?" "+labels[topic][1]:""),
    done:w=>Math.min(target,w.clean)+" / "+target,met:w=>w.clean>=target});
  }
  return goals;
@@ -148,4 +150,65 @@ export function renderWeekly(root,history,today=calendarDay()){
  }
  picker.onchange=show;
  show();
+}
+
+// Use the previous report's targets for the entire week. A day earns credit
+// from the same deduplicated events as the report, including offline restores.
+export function dailyGoals259(history={},today=calendarDay()){
+ const {start,current:w,prior}=weeklyReport(history,today);
+ const goals=goalsFor(prior),left=start+7-today;
+ const rows=[],starter=!prior.n&&!prior.tries;
+ const pace=(target,total)=>{
+  // Spread sessions from Monday, catching up after a missed day.
+  const scheduled=Math.ceil(target*(8-left)/7);
+  return Math.max(0,Math.max(scheduled,target-left+1)-total);
+ };
+ const review=goals[0],practice=goals[1],skill=goals[2];
+ const flags=w.counts.get(skill.topic)||0;
+ const required=skill.limit?Math.max(review.target,Math.ceil(100*flags/skill.limit)):review.target;
+ const due=pace(review.target,w.n);
+ const extra=required>review.target?Math.max(0,Math.ceil((required-w.n+w.reviewsToday)/left)-w.reviewsToday):0;
+ const reviewsToday=Math.max(due,Math.min(3,extra));
+ const practiceToday=!w.attemptsToday&&pace(practice.target,w.days)>0;
+ const solves=skill.limit?0:pace(skill.target,w.clean);
+ const cleanToday=Math.min(solves,Math.max(0,5-w.attemptsToday));
+ const weeklyTopic=skill.limit&&!skill.met(w)?skill.topic:null;
+ function row(goal,label,value,action){
+  const met=goal.met(w);
+  rows.push({label,met,value,target:goal.target,goal:goal.text,
+    status:value+" / "+goal.target,action:met?"Goal met":action});
+ }
+ const rest=left===1?"Week ends today":"On pace today";
+ row(review,"Games reviewed",w.n,due?"Review "+count(reviewsToday,"new game")+" today.":rest);
+ const behind=practice.target-w.days>left-Number(!!w.attemptsToday);
+ row(practice,"Practice days",w.days,(w.attemptsToday?"Today counted.":practiceToday?"Try a daily puzzle today.":rest)+
+   (behind?" Too few days left to meet this goal.":""));
+ if(skill.limit){
+  const met=skill.met(w);
+  rows.push({label:labels[skill.topic][0]+" ≤ "+skill.limit+"%",met,goal:skill.text,
+   status:w.n?flags+"/"+w.n+" ("+(100*flags/w.n).toFixed(1)+"%)":"No reviews yet",
+   action:met?"Goal met":(w.n<review.target?"Need "+count(review.target-w.n,"more review")+". ":
+    !reviewsToday?"Keep practicing. ":"Review "+count(reviewsToday,"more game")+" today. ")+labels[skill.topic][1]});
+ }else{
+  row(skill,"First-try solves",w.clean,cleanToday?"Solve "+count(cleanToday,"daily puzzle")+" on your first try today.":
+    solves?(left===1?"No first tries left this week.":"Try again with tomorrow’s set."):rest);
+ }
+ return {dates:range(start,start+6),starter,rows,weeklyTopic,reviewsToday,practiceToday,cleanToday};
+}
+export function renderGoals259(root,plan){
+ root.replaceChildren();
+ const met=plan.rows.filter(r=>r.met).length;
+ put(root,"h4","This week · "+met+" of 3 goals met");
+ put(root,"small",plan.dates+(plan.starter?" · Starter goals":" · From last week’s report"));
+ const grid=put(root,"div","","grid259");
+ for(const r of plan.rows){
+  const item=put(grid,"div","");
+  put(item,"strong",r.label+" · "+r.status);
+  if(r.target){
+   const bar=put(item,"progress","");
+   bar.max=r.target;bar.value=Math.min(r.value,r.target);
+   bar.setAttribute("aria-label",r.label);
+  }
+  put(item,"span",r.action);
+ }
 }

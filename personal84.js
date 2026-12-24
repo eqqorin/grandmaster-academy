@@ -1,5 +1,5 @@
 import {connectRecall} from "./recall258.js";
-import {renderWeekly} from "./weekly257.mjs";
+import {renderWeekly,dailyGoals259,renderGoals259} from "./weekly257.mjs";
 import {mergeCoach254} from "./devices246.js";
 import {calendarDay,selectDaily} from "./daily254.mjs";
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
@@ -241,12 +241,12 @@ const target={
 };
 const names={mateIn1:"mates in one",mateIn2:"mates in two",mateIn3:"mates in three",rookEndgame:"rook endings",
   pawnEndgame:"pawn endings",fork:"forks",pin:"pins",skewer:"skewers",discoveredAttack:"discovered attacks",sacrifice:"sacrifices"};
-function build(bank){
+function build(bank,weeklyTopic){
   seedCoach254();
   const [defaultTopic,defaultWhy]=insight(),t=tier();
   const primary=target[defaultTopic]||(t==="Advanced"?"sacrifice":t==="Intermediate"?"pin":"mateIn1");
   const secondary=primary==="fork"?"pin":t==="Advanced"?"mateIn3":"fork";
-  const plan=selectDaily({bank,history:get("coach254",{games:[]}),day:calendarDay(),
+  const plan=selectDaily({bank,weeklyTopic,history:get("coach254",{games:[]}),day:calendarDay(),
     rating:window.academyHome84?.rating||level(),defaultTopic,defaultWhy,primary,secondary,
     queue:recallQueue(),saved:get("session")});
   save("session",plan);
@@ -292,9 +292,9 @@ function progress256(plan){
   const open=root.querySelector("details")?.open||false;
   root.replaceChildren();
   const mix=plan.share+" of 5 puzzles focus on "+names[plan.first]+". ";
-  const next=plan.ranked[0];
+  const next=plan.nextTopic;
   const reason=plan.started&&next&&(plan.upcoming||plan.nextShare!==plan.share)?
-    "Next set · "+plan.nextShare+" of 5 for "+next.topic.toLowerCase()+" if this trend holds.":
+    "Next set · "+plan.nextShare+" of 5 for "+next.toLowerCase()+" if this trend holds.":
     plan.share===4?"This mistake appeared more often.":plan.share===2?"You’re seeing this less often, so there’s more room for other skills.":
     plan.share===1?"One refresher keeps the idea familiar.":"The other two cover a second skill.";
   add(root,"p",mix+reason);
@@ -325,7 +325,11 @@ window.addEventListener("coachRestored254",e=>{if(e.detail===player254)refreshDa
 window.addEventListener("storage",e=>{if(e.key===scope+"coach254")refreshDaily254()});
 window.addEventListener("recallChanged",refreshDaily254);
 window.addEventListener("home84",refreshDaily254);
+let midnight259;
 async function workout(){
+  clearTimeout(midnight259);
+  let goals;
+  el("goals259").hidden=el("review259").hidden=true;
   const ticket=++serial;
   report();
   if(current254()){
@@ -334,13 +338,19 @@ async function workout(){
     const known=new Set([...(data.games||[]),...(data.weeks257||[])].map(g=>g.id));
     const legacy=get("reviews",[]).filter(r=>!known.has(r.id)&&r.day>=today()-36)
       .map(r=>({id:r.id,at:r.day*86400000,themes:r.themes}));
-    renderWeekly(el("summary257"),{...data,weeks257:[...legacy,...(data.weeks257||[])]});
+    const history={...data,weeks257:[...legacy,...(data.weeks257||[])]};
+    renderWeekly(el("summary257"),history);
+    goals=dailyGoals259(history);
+    renderGoals259(el("goals259"),goals);
+    el("goals259").hidden=false;
+    el("review259").hidden=!goals.reviewsToday;
+    midnight259=setTimeout(refreshDaily254,new Date().setHours(24,0,1,0)-Date.now());
   }
   el("start84").disabled=true;
   try{
     const bank=await puzzles();
     if(ticket!==serial)return;
-    const plan=build(bank);
+    const plan=build(bank,goals?.weeklyTopic);
     const pending=plan.ids.filter(id=>!plan.done.includes(id)).map(id=>bank.find(r=>r[0]===id));
     const retry=recallQueue().find(c=>c.fen===plan.retry);
     const n=pending.length+Number(!!retry);
@@ -378,6 +388,7 @@ async function workout(){
     el("why84").textContent="Reconnect and try again.";btn("start84","Retry",workout);
   }finally{if(ticket===serial)el("start84").disabled=false;}
 }
+el("review259").onclick=()=>{if(current254())page("journal84")};
 el("findGames84").onclick=()=>page("journal84");
 el("records84").onclick=()=>{el("trends84").open=true;page("journal84");};
 window.addEventListener("visit",({detail})=>{
