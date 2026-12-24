@@ -86,6 +86,7 @@ module.exports = async function checkFriends(page, fit) {
       const open = await clickAndWait(message,'thread');
       assert.equal(open.handle,handle);
       await dialog.getByText(items[0].body).waitFor();
+      await require('./theme271.cjs').inspect(page,'#thread266','#thread266');
       assert.equal(await dialog.locator('[data-test266]').count(),0,'Message must be plain text');
       assert.match(await dialog.innerText(),/13\s*(?:\+|or older|and older|or over)/i);
       assert.equal(await composer.evaluate(el => el.maxLength),280);

@@ -711,6 +711,9 @@ body.gm-member[data-ui] :is(.learning244,.retention265) :is(button:not(.primary)
 body.gm-member[data-ui] #appearance233 :is(select,.packs234 button,button[aria-label="Close"]){
  background:var(--control78)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;font-family:var(--gm-sans)!important
 }
-body.gm-member[data-ui] .learning244 button[aria-pressed=true]:not(.primary),body.gm-member[data-ui] .retention265 .cue265 button:not(.primary){
+body.gm-member[data-ui] .learning244 button[aria-pressed=true]:not(.primary,[data-cell]),body.gm-member[data-ui] .retention265 .cue265 button:not(.primary){
  background:var(--gm-btn)!important;color:#211809!important
 }
+
+body.gm-member[data-ui] .learning244 progress{accent-color:var(--ui-accent)}
+body.gm-member[data-ui] .learning244 .squares243 button[data-cell]{font-family:var(--gm-sans)}
