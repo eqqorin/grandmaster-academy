@@ -90,7 +90,8 @@ window.addEventListener('pointerdown',e=>{
   // Analysis and study editors own their persistent, multicolour annotations.
   if (board.matches('#board66,.st-board')) return;
   if (e.button===0 && armed?.board!==board) return clear(board);
-  if (![0,2].includes(e.button) || board.querySelector('.preSquare')) return;
+  if (![0,2].includes(e.button)) return;
+  if (e.button===2 && board.querySelector('.preSquare')) return;
   e.preventDefault();
   e.stopImmediatePropagation();
   suppressClick=board;
