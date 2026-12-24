@@ -1,0 +1,106 @@
+// Public homepage exercises use a local origin with synthetic storage and no member session.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+module.exports = async function homepage(browser, width) {
+  const origin = 'https://academy.test';
+  const touch = width < 800;
+  const page = await browser.newPage({
+    viewport: {width, height: width === 320 ? 700 : 875}, hasTouch: touch,
+    reducedMotion: 'reduce', serviceWorkers: 'block'
+  });
+  const errors = [], requests = [];
+  page.setDefaultTimeout(7000);
+  page.on('pageerror', e => errors.push(e.message));
+  const click = item => touch ? item.tap() : item.click();
+  const fits = async name => assert.ok(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+    name + ' overflow at ' + width
+  );
+  try {
+    await page.route('**/*', route => {
+      const req = route.request(), url = new URL(req.url());
+      const file = path.resolve('.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''));
+      requests.push(url.pathname);
+      if (url.origin !== origin || req.method() !== 'GET' ||
+          !file.startsWith(process.cwd() + path.sep) || !fs.existsSync(file)) return route.abort();
+      return route.fulfill({path: file});
+    });
+    await page.addInitScript(() => localStorage.setItem('gm-analytics115-off', '1'));
+    await page.goto(origin + '/');
+    const home = page.locator('#landing86 #academy268');
+    const nav = home.locator('#gm-navigation'), menu = home.locator('#gm-menu');
+    const board = home.locator('#gm-board'), turn = home.locator('#gm-turn');
+    const cell = sq => board.locator('[data-square="' + sq + '"]');
+    await cell('e5').waitFor();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    assert.equal(await page.locator('h1:visible').count(), 1);
+    assert.match(await home.locator('#gm-title').innerText(), /Master Your Chess\.\s*Unlock Your Potential\./i);
+    assert.equal(await home.locator('[data-pop],#gm-member,#gm-guestView,#gm-mode').count(), 0);
+    assert.equal(await board.locator('[data-square]').count(), 64);
+    assert.equal(await board.evaluate(el => getComputedStyle(el).touchAction), 'none');
+    const shape = await board.boundingBox();
+    assert.ok(shape.width >= 235 && Math.abs(shape.width - shape.height) < 3, JSON.stringify(shape));
+    await fits('Homepage');
+    fs.mkdirSync('test-artifacts', {recursive:true});
+    await page.screenshot({path: 'test-artifacts/home268-' + width + '.jpg', quality: 84, animations:'disabled'});
+    const start = home.locator('button[data-start]').filter({hasText:/Start Your Journey/i});
+    await click(start);
+    const paths = home.locator('#gm-paths[open]');
+    await paths.waitFor();
+    await fits('Learning paths');
+    await click(paths.locator('[data-lesson="0"]'));
+    assert.equal(await paths.count(), 0);
+    assert.match(await turn.innerText(), /Openings/);
+    if (width <= 768) {
+      await click(menu);
+      assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+    }
+    await click(nav.getByRole('link', {name:'Curriculum', exact:true}));
+    if (width <= 768) assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    await page.waitForFunction(() => {
+      const r = document.getElementById('gm-curriculum').getBoundingClientRect();
+      return r.top >= -2 && r.top < innerHeight / 2;
+    });
+    const subjects = home.locator('.subjects button[data-lesson]');
+    const moves = [
+      ['g1','f3','Nf3','knight'], ['c3','d5','Nd5','knight'], ['g7','g8','g8=Q+','queen'],
+      ['e5','f7','Nf7+','knight'], ['e1','e8','Re8#','rook']
+    ];
+    assert.equal(await subjects.count(), moves.length);
+    for (const [i,[from,to,san,piece]] of moves.entries()) {
+      await click(subjects.nth(i));
+      assert.match(await turn.innerText(), /White to move/);
+      if (i === 0) {
+        await click(cell('g1'));
+        await click(cell('h3'));
+        assert.doesNotMatch(await turn.innerText(), /Correct/);
+        assert.equal(await cell('g1').getAttribute('aria-label'), 'g1 white knight');
+        await click(home.locator('#gm-help'));
+        assert.match(await home.locator('#gm-feedback').innerText(), /f3/);
+        await click(home.locator('#gm-reset'));
+      }
+      await click(cell(from));
+      await click(cell(to));
+      const result = await turn.innerText();
+      assert.ok(result.includes(san) && result.includes('Correct'), width + ' ' + result);
+      assert.equal(await cell(from).getAttribute('aria-label'), from + ' empty');
+      assert.equal(await cell(to).getAttribute('aria-label'), to + ' white ' + piece);
+      await fits('Lesson ' + i);
+    }
+    assert.ok(!requests.some(p => /\/(?:account\.js|member220\.html)$/.test(p)), 'Public lessons must not load account code');
+    // Sign-up must remain sign-up even after following a section link on a cold visit.
+    await click(start);
+    await click(paths.locator('#join240'));
+    await page.locator('#access90[open] #years131').waitFor();
+    assert.equal(await paths.count(), 0);
+    await click(page.locator('#dismissAccount90'));
+    await page.locator('#access90[open]').waitFor({state:'detached'});
+    await click(page.locator('#login86'));
+    await page.locator('#access90[open] #email').waitFor();
+    assert.equal(await page.locator('#years131').isVisible(), false);
+    assert.deepEqual(errors, []);
+    console.log('PASS homepage, navigation, five lessons, hints, reset, signup and login', width);
+  } finally { await page.close(); }
+};

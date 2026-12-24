@@ -1,0 +1,394 @@
+@font-face{font-family:GM268Sans;src:url(assets/gm268-dm-sans-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:GM268Serif;src:url(assets/gm268-newsreader-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:GM268Serif;src:url(assets/gm268-newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+#landing86 :is(#academy268,#final268) { --a268-ink:#151512;--a268-paper:#faf8f2;--a268-gold:#e8be78;--a268-deep:#855d25;--a268-line:#dcd7cb;--a268-serif:GM268Serif,Georgia,serif;--a268-bar:80px; }
+#landing86 :is(#academy268,#final268) * { box-sizing:border-box }
+#landing86 :is(#academy268,#final268) { margin:0;overflow-wrap:normal;background:var(--a268-paper);color:var(--a268-ink);font:400 1rem/1.55 GM268Sans,Arial,sans-serif }
+#landing86 :is(#academy268,#final268) button:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) a:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) summary:not(:where(#challenge240 *)) { -webkit-tap-highlight-color:transparent;touch-action:manipulation }
+#landing86 :is(#academy268,#final268) button:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) summary:not(:where(#challenge240 *)) { cursor:pointer }
+#landing86 :is(#academy268,#final268) button:not(:where(#challenge240 *)) { display:inline-block;background:none;color:inherit;padding:0;border:0;font:inherit;gap:0;vertical-align:middle;overflow-wrap:normal }
+#landing86 :is(#academy268,#final268) a:not(:where(#challenge240 *)) { color:inherit;text-decoration:none }
+#landing86 :is(#academy268,#final268) [hidden] { display:none!important }
+#landing86 :is(#academy268,#final268) p:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) h1:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) h2:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) h3:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) ul:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) ol:not(:where(#challenge240 *)) { margin:0;color:inherit;padding:0 }
+#landing86 :is(#academy268,#final268) :focus-visible { outline:3px solid #b58938;outline-offset:5px }
+#landing86 :is(#academy268,#final268) h2[tabindex] { outline:none }
+#landing86 :is(#academy268,#final268) svg:not(:where(#challenge240 *)) { width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none }
+#landing86 :is(#academy268,#final268) .defs { position:absolute;width:0;height:0 }
+#landing86 :is(#academy268,#final268) .skip { position:fixed;z-index:99;top:-200px;left:1rem;background:white;padding:1rem }
+#landing86 :is(#academy268,#final268) .skip:focus { top:1rem }
+#landing86 :is(#academy268,#final268) .shell { width:min(86.5%,1340px);margin:auto }
+#landing86 :is(#academy268,#final268) .mast { background:#0d0d0c;color:#faf9f5;position:sticky;top:0;z-index:12;border-bottom:1px solid #ffffff1a }
+#landing86 :is(#academy268,#final268) .bar,
+#landing86 :is(#academy268,#final268) .brand,
+#landing86 :is(#academy268,#final268) nav,
+#landing86 :is(#academy268,#final268) .controls,
+#landing86 :is(#academy268,#final268) #gm-guest,
+#landing86 :is(#academy268,#final268) .actions,
+#landing86 :is(#academy268,#final268) .benefits,
+#landing86 :is(#academy268,#final268) .benefits li,
+#landing86 :is(#academy268,#final268) .icon,
+#landing86 :is(#academy268,#final268) .cta,
+#landing86 :is(#academy268,#final268) .kicker { display:flex;align-items:center }
+#landing86 :is(#academy268,#final268) .bar { height:calc(var(--a268-bar) - 1px);justify-content:space-between;position:relative }
+#landing86 :is(#academy268,#final268) .brand { gap:10px;white-space:nowrap;font:600 1.84rem/1 var(--a268-serif);letter-spacing:-.042em }
+#landing86 :is(#academy268,#final268) .brand span { padding-top:.22em }
+#landing86 :is(#academy268,#final268) .brand img { width:39px;height:auto }
+#landing86 :is(#academy268,#final268) nav { gap:clamp(20px,2.6vw,48px);height:100%;margin-right:3% }
+#landing86 :is(#academy268,#final268) nav a,
+#landing86 :is(#academy268,#final268) #gm-guest { font-size:.96rem;font-weight:500 }
+#landing86 :is(#academy268,#final268) nav a { color:#e5e3df;position:relative;line-height:2.5 }
+#landing86 :is(#academy268,#final268) nav a[aria-current],
+#landing86 :is(#academy268,#final268) nav a:hover,
+#landing86 :is(#academy268,#final268) .icon:hover { color:var(--a268-gold) }
+#landing86 :is(#academy268,#final268) nav a[aria-current]::after { content:'';position:absolute;inset:auto 0 -2px;background:var(--a268-gold);height:2px }
+#landing86 :is(#academy268,#final268) .icon { width:44px;height:44px;justify-content:center;color:#f2efe8;border-radius:50% }
+#landing86 :is(#academy268,#final268) .icon svg { width:23px;height:23px }
+#landing86 :is(#academy268,#final268) .icon[aria-expanded=true] { background:#ffffff17;color:var(--a268-gold) }
+#landing86 :is(#academy268,#final268) #gm-guest { gap:20px }
+#landing86 :is(#academy268,#final268) #gm-guest .cta { min-height:40px;padding:8px 19px;font-size:.94rem }
+#landing86 :is(#academy268,#final268) #gm-menu { display:none }
+#landing86 :is(#academy268,#final268) .hero { background:#030302;color:var(--a268-paper);position:relative;isolation:isolate;overflow:hidden }
+#landing86 :is(#academy268,#final268) .photo { position:absolute;inset:0;z-index:-1;background:url(assets/gm268-knight.jpg) 84% 45%/cover no-repeat }
+#landing86 :is(#academy268,#final268) .intro { display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-height:clamp(560px,45.5vw,730px);padding:clamp(62px,5vw,88px) 0 }
+#landing86 :is(#academy268,#final268) .kicker { gap:15px;text-transform:uppercase;color:var(--a268-deep);font-size:.795rem;font-weight:700;letter-spacing:.18em;line-height:1.45 }
+#landing86 :is(#academy268,#final268) .kicker::before,
+#landing86 :is(#academy268,#final268) .kicker.center::after { content:'';height:1px;background:currentColor;width:40px;opacity:.87 }
+#landing86 :is(#academy268,#final268) .hero .kicker,
+#landing86 :is(#academy268,#final268) .play .kicker { color:var(--a268-gold) }
+#landing86 :is(#academy268,#final268) h1:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) h2:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) h3:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) .subject { color:inherit!important;font-family:var(--a268-serif)!important;font-weight:500!important;line-height:1.06!important;letter-spacing:-.045em!important;text-wrap:balance }
+#landing86 :is(#academy268,#final268) h1:not(:where(#challenge240 *)) { font-size:clamp(3.6rem,5.82vw,5.75rem)!important;margin:29px 0 17px;line-height:1.035!important;white-space:nowrap;letter-spacing:-.047em!important }
+#landing86 :is(#academy268,#final268) em:not(:where(#challenge240 *)) { font-style:italic;font-weight:420;color:var(--a268-deep) }
+#landing86 :is(#academy268,#final268) h1 em { color:var(--a268-gold)!important }
+#landing86 :is(#academy268,#final268) .intro p { color:#d6d5d1;font-size:clamp(1.06rem,1.35vw,1.25rem);line-height:1.6;max-width:min(44vw,550px);text-wrap:pretty }
+#landing86 :is(#academy268,#final268) .actions { gap:15px;flex-wrap:wrap }
+#landing86 :is(#academy268,#final268) .intro .actions { margin-top:32px }
+#landing86 :is(#academy268,#final268) .cta { border:1px solid transparent;border-radius:8px;min-height:54px;justify-content:center;gap:10px;font-weight:650;font-size:1rem;padding:13px 28px;line-height:1.3;transition:background .2s,color .2s,border .2s,transform .2s }
+#landing86 :is(#academy268,#final268) .cta:active { transform:translateY(1px) }
+#landing86 :is(#academy268,#final268) .gold { color:#19130c;background:linear-gradient(105deg,#f2d099,#e7b76b);border-color:#ebc789 }
+#landing86 :is(#academy268,#final268) .gold:hover { background:#f8dca6 }
+#landing86 :is(#academy268,#final268) .glass { border-color:#ffffff5e;background:#14141355;color:#f8f7f5;font-weight:550 }
+#landing86 :is(#academy268,#final268) .glass:hover { border-color:var(--a268-gold);background:#262219 }
+#landing86 :is(#academy268,#final268) .glass svg { width:20px;height:20px }
+#landing86 :is(#academy268,#final268) .benefits { margin-top:23px;gap:23px;color:#d4d2ce;list-style:none;font-size:.9rem;letter-spacing:.005em }
+#landing86 :is(#academy268,#final268) .benefits li { gap:6px }
+#landing86 :is(#academy268,#final268) .benefits svg { width:17px;height:17px;color:var(--a268-gold);stroke-width:2.5 }
+#landing86 :is(#academy268,#final268) .curriculum { text-align:center;padding:clamp(54px,4.55vw,80px) 0 clamp(68px,6vw,104px) }
+#landing86 :is(#academy268,#final268) .center { justify-content:center }
+#landing86 :is(#academy268,#final268) .center::before,
+#landing86 :is(#academy268,#final268) .center::after { width:32px }
+#landing86 :is(#academy268,#final268) h2:not(:where(#challenge240 *)) { font-size:clamp(2.75rem,4.25vw,4.55rem)!important;margin-top:18px }
+#landing86 :is(#academy268,#final268) h3:not(:where(#challenge240 *)),
+#landing86 :is(#academy268,#final268) .subject { font-size:clamp(1.5rem,1.85vw,1.9rem)!important;letter-spacing:-.03em!important;font-weight:550!important }
+#landing86 :is(#academy268,#final268) .instruction { margin-top:10px;color:#5c5951 }
+#landing86 :is(#academy268,#final268) .subjects { display:grid;grid-template-columns:repeat(5,1fr);margin:36px -16px 0 }
+#landing86 :is(#academy268,#final268) .subjects button { padding:0 clamp(12px,1.55vw,30px);display:flex;flex-direction:column;align-items:center;position:relative;line-height:1.55 }
+#landing86 :is(#academy268,#final268) .subjects button+button { border-left:1px solid var(--a268-line) }
+#landing86 :is(#academy268,#final268) .art { font-size:100px;width:1em;height:1.3em;background:url(assets/gm268-curriculum-small.jpg) var(--pos) 72%/500% auto no-repeat;mix-blend-mode:multiply;transition:transform .24s }
+#landing86 :is(#academy268,#final268) .a0 { --pos:0% }
+#landing86 :is(#academy268,#final268) .a1 { --pos:25% }
+#landing86 :is(#academy268,#final268) .a2 { --pos:50% }
+#landing86 :is(#academy268,#final268) .a3 { --pos:75% }
+#landing86 :is(#academy268,#final268) .a4 { --pos:100% }
+#landing86 :is(#academy268,#final268) .a0 { width:1.12em;background-position-y:81% }
+#landing86 :is(#academy268,#final268) .a2 { width:.83em;background-position-y:48% }
+#landing86 :is(#academy268,#final268) .a4 { background-size:450% auto;width:1.2em;background-position-y:82% }
+#landing86 :is(#academy268,#final268) .a3 { clip-path:inset(0 3.4% 0 0) }
+#landing86 :is(#academy268,#final268) .subjects button:hover .art { transform:translateY(-5px) }
+#landing86 :is(#academy268,#final268) .subjects button:hover .subject,
+#landing86 :is(#academy268,#final268) .subjects button[aria-pressed=true] .subject { color:var(--a268-deep)!important;text-decoration:underline;text-decoration-color:#ceaa72;text-decoration-thickness:1px;text-underline-offset:5px }
+#landing86 :is(#academy268,#final268) .subject { display:block;margin:21px 0 10px }
+#landing86 :is(#academy268,#final268) .subjects button span:last-child { color:#5c5951;text-wrap:pretty }
+#landing86 :is(#academy268,#final268) #gm-lesson { background:#181918;color:#fffdf7 }
+#landing86 :is(#academy268,#final268) .play,
+#landing86 :is(#academy268,#final268) .spread { display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:10%;padding:clamp(68px,7vw,120px) 0 }
+#landing86 :is(#academy268,#final268) .play { max-width:1110px;gap:6% }
+#landing86 :is(#academy268,#final268) .brief>p,
+#landing86 :is(#academy268,#final268) .spread>div>p { font-size:1.13rem;line-height:1.65;color:#55544d;margin-top:16px;max-width:470px }
+#landing86 :is(#academy268,#final268) .brief>p,
+#landing86 :is(#academy268,#final268) .brief .task p { color:#d4d2cc }
+#landing86 :is(#academy268,#final268) .task { margin:28px 0 26px;border-left:2px solid var(--a268-gold);padding-left:17px }
+#landing86 :is(#academy268,#final268) .task strong { font-weight:600;color:var(--a268-gold);display:block;margin-bottom:4px }
+#landing86 :is(#academy268,#final268) .task p { min-height:3.1em;max-width:390px }
+#landing86 :is(#academy268,#final268) .chess { justify-self:end;width:min(100%,478px);padding:8px;border-radius:8px;background:#624c36;box-shadow:0 18px 65px #0005 }
+#landing86 :is(#academy268,#final268) #gm-board { aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);overflow:hidden;border-radius:3px;touch-action:none;user-select:none;-webkit-user-select:none;container-type:inline-size }
+#landing86 :is(#academy268,#final268) .square268 { min-height:0;min-width:0;width:100%;height:100%;padding:0;position:relative;display:grid;place-items:center;background:#eedec5;color:#745840;touch-action:none;border-radius:0 }
+#landing86 :is(#academy268,#final268) .square268.dark { background:#a47a59;color:#fff2d5 }
+#landing86 :is(#academy268,#final268) .square268[data-r]::before,
+#landing86 :is(#academy268,#final268) .square268[data-f]::after { position:absolute;font-size:max(9px,2.6cqw);line-height:1;font-weight:700;z-index:2 }
+#landing86 :is(#academy268,#final268) .square268[data-r]::before { content:attr(data-r);top:2px;left:2px }
+#landing86 :is(#academy268,#final268) .square268[data-f]::after { content:attr(data-f);bottom:1px;right:2px }
+#landing86 :is(#academy268,#final268) .square268 svg { pointer-events:none;width:88%;height:88%;stroke:none;position:absolute;filter:drop-shadow(0 1px 1px #0004) }
+#landing86 :is(#academy268,#final268) .square268.last { background:#ecc45a;color:#4e3923 }
+#landing86 :is(#academy268,#final268) .square268.last.dark { background:#d2a844 }
+#landing86 :is(#academy268,#final268) .square268.selected,
+#landing86 :is(#academy268,#final268) .square268.hint { box-shadow:inset 0 0 0 4px #8d5a00;background:#ffda6b;color:#4e3923 }
+#landing86 :is(#academy268,#final268) .square268:focus-visible { outline:3px solid #276385;outline-offset:-3px }
+#landing86 :is(#academy268,#final268) .square268.candidate:after { content:'';position:absolute;background:#201d1790;width:25%;height:25%;border-radius:50%;top:37.5%;left:37.5% }
+#landing86 :is(#academy268,#final268) .ghost { position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);stroke:none }
+#landing86 :is(#academy268,#final268) #gm-students .spread { align-items:start }
+#landing86 :is(#academy268,#final268) #gm-students h2 { font-size:clamp(3.2rem,5.1vw,5.4rem)!important;margin-top:25px }
+#landing86 :is(#academy268,#final268) .spread>div>.note { font-size:.935rem;color:#6e675d }
+#landing86 :is(#academy268,#final268) details { border-bottom:1px solid var(--a268-line);padding:0 0 20px }
+#landing86 :is(#academy268,#final268) details:not([open]) { padding:0 }
+#landing86 :is(#academy268,#final268) details:first-of-type { border-top:1px solid var(--a268-line) }
+#landing86 :is(#academy268,#final268) summary:not(:where(#challenge240 *)) { display:flex;align-items:center;justify-content:space-between;font:530 1.72rem/1.2 var(--a268-serif);letter-spacing:-.02em;padding:24px 0 19px;list-style:none }
+#landing86 :is(#academy268,#final268) summary::-webkit-details-marker { display:none }
+#landing86 :is(#academy268,#final268) summary::after { content:'+';font:300 1.7rem/1 GM268Sans;color:var(--a268-deep);margin-top:-5px }
+#landing86 :is(#academy268,#final268) details[open] summary::after { content:'−' }
+#landing86 :is(#academy268,#final268) details p,
+#landing86 :is(#academy268,#final268) .path p { color:#55544d;margin-bottom:12px }
+#landing86 :is(#academy268,#final268) .inline { color:#785017;font-weight:650;border-bottom:1px solid #9c7e52 }
+#landing86 :is(#academy268,#final268) #gm-approach { background:#f0ebe0 }
+#landing86 :is(#academy268,#final268) #gm-approach .spread { align-items:start }
+#landing86 :is(#academy268,#final268) .path { list-style:none;border-left:1px solid #c2af91;padding-left:34px }
+#landing86 :is(#academy268,#final268) .path li { position:relative }
+#landing86 :is(#academy268,#final268) .path li+li { margin-top:35px }
+#landing86 :is(#academy268,#final268) .path li:before { position:absolute;content:'';width:10px;height:10px;background:#ae7f39;transform:rotate(45deg);top:6px;left:-40px;outline:5px solid #f0ebe0 }
+#landing86 :is(#academy268,#final268) .path p { margin:7px 0 0 }
+#landing86 :is(#academy268,#final268) .final { background:#111210;color:var(--a268-paper) }
+#landing86 :is(#academy268,#final268) .final { text-align:center;padding:80px 0 }
+#landing86 :is(#academy268,#final268) .final .actions { justify-content:center;margin-top:28px }
+#landing86 :is(#academy268,#final268) dialog:not(:where(#challenge240 *)) { margin:auto;max-height:94dvh;overflow:auto;background:var(--a268-paper);color:var(--a268-ink);width:min(94%,500px);border:0;border-radius:18px;padding:36px }
+#landing86 :is(#academy268,#final268) dialog::backdrop { background:#020302b5;backdrop-filter:blur(4px) }
+#landing86 :is(#academy268,#final268) dialog .close { color:var(--a268-ink);position:absolute;right:10px;top:12px }
+#landing86 :is(#academy268,#final268) dialog h2 { font-size:2.5rem!important;margin-top:22px }
+#landing86 :is(#academy268,#final268) dialog p,
+#landing86 :is(#academy268,#final268) .levels span { color:#5d5951 }
+#landing86 :is(#academy268,#final268) .levels { display:grid;gap:10px;margin:20px 0 }
+#landing86 :is(#academy268,#final268) .levels button { text-align:left;border:1px solid #ccc2ae;padding:13px 16px;border-radius:8px }
+#landing86 :is(#academy268,#final268) .levels button:hover { background:#f1e9d8;border-color:#966526 }
+#landing86 :is(#academy268,#final268) .levels span,
+#landing86 :is(#academy268,#final268) dialog small { display:block;font-size:.94rem }
+#landing86 :is(#academy268,#final268) dialog small { text-align:center;color:#676256;margin-top:9px;font-size:.85rem }
+@media(min-width:1650px){#landing86 :is(#academy268,#final268) .photo { background-size:auto 100%;background-position:50%;mask-image:linear-gradient(to right,transparent,black calc(50% - 770px),black calc(50% + 700px),transparent calc(50% + 802px)) }
+}
+@media(max-width:1120px){#landing86 :is(#academy268,#final268) .shell { width:90% }
+#landing86 :is(#academy268,#final268) nav { gap:22px;margin:0 }
+#landing86 :is(#academy268,#final268) nav a { font-size:.91rem }
+#landing86 :is(#academy268,#final268) .intro p { max-width:47vw }
+#landing86 :is(#academy268,#final268) .photo { background-position:74% 50% }
+#landing86 :is(#academy268,#final268) .subject { font-size:1.4rem }
+#landing86 :is(#academy268,#final268) .subjects { margin-inline:-12px }
+#landing86 :is(#academy268,#final268) .play,
+#landing86 :is(#academy268,#final268) .spread { column-gap:6% }
+}
+@media(max-width:940px){
+#landing86 :is(#academy268,#final268) { --a268-bar:70px }
+#landing86 :is(#academy268,#final268) #gm-menu { display:flex;margin-left:10px;margin-right:-8px }
+#landing86 :is(#academy268,#final268) nav { display:none;height:auto;background:#10110f;position:absolute;top:100%;width:100vw;left:50%;transform:translateX(-50%);padding:15px 5vw 24px;border-top:1px solid #ffffff26;box-shadow:0 12px 16px #0003 }
+#landing86 :is(#academy268,#final268) nav.open { display:grid;gap:0 }
+#landing86 :is(#academy268,#final268) nav a { padding:6px 0;font-size:1rem }
+#landing86 :is(#academy268,#final268) nav a[aria-current]:after { display:none }
+#landing86 :is(#academy268,#final268) .intro { min-height:0;padding:57px 0 }
+#landing86 :is(#academy268,#final268) .intro p { font-size:1.02rem;max-width:49vw }
+#landing86 :is(#academy268,#final268) .intro .actions { gap:9px;margin-top:24px }
+#landing86 :is(#academy268,#final268) .cta { padding:12px 18px;min-height:48px;font-size:.94rem }
+#landing86 :is(#academy268,#final268) .benefits { gap:14px;margin-top:19px }
+#landing86 :is(#academy268,#final268) .hero h1 { font-size:5.94vw!important;margin-top:23px }
+#landing86 :is(#academy268,#final268) .photo { background-position:70% 50% }
+#landing86 :is(#academy268,#final268) .subjects { grid-template-columns:repeat(6,1fr);row-gap:38px;margin-top:20px }
+#landing86 :is(#academy268,#final268) .subjects button { grid-column:span 2 }
+#landing86 :is(#academy268,#final268) .subjects button:nth-child(4) { grid-column:2/span 2;border:0 }
+#landing86 :is(#academy268,#final268) .brief>p,
+#landing86 :is(#academy268,#final268) .spread>div>p { font-size:1rem }
+}
+@media(max-width:735px){
+#landing86 :is(#academy268,#final268) { --a268-bar:64px }
+#landing86 :is(#academy268,#final268) .shell { width:89.5% }
+#landing86 :is(#academy268,#final268) .brand { font-size:1.42rem;gap:5px }
+#landing86 :is(#academy268,#final268) .brand img { width:30px }
+#landing86 :is(#academy268,#final268) .bar { width:92% }
+#landing86 :is(#academy268,#final268) #gm-menu { margin-left:0 }
+#landing86 :is(#academy268,#final268) #gm-guest { gap:10px;font-size:.9rem }
+#landing86 :is(#academy268,#final268) #gm-guest .cta { padding:8px 10px;min-height:38px }
+#landing86 :is(#academy268,#final268) .intro { align-items:center;text-align:center;padding:43px 0 0;position:relative }
+#landing86 :is(#academy268,#final268) .hero { display:flex;flex-direction:column;background:#030302 }
+#landing86 :is(#academy268,#final268) .photo { position:relative;order:2;inset:auto;width:100%;height:min(78vw,410px);background-size:auto 100%;background-position:right center;mask-image:linear-gradient(transparent,#000 10%,#000);margin-top:5px }
+#landing86 :is(#academy268,#final268) .hero h1 { font-size:min(9.55vw,3.9rem)!important;margin:22px 0 13px;line-height:1.08!important;letter-spacing:-.047em!important }
+#landing86 :is(#academy268,#final268) .kicker { font-size:.74rem;letter-spacing:.14em;gap:10px }
+#landing86 :is(#academy268,#final268) .kicker::before,
+#landing86 :is(#academy268,#final268) .kicker.center::after,
+#landing86 :is(#academy268,#final268) .hero .kicker::after { width:22px }
+#landing86 :is(#academy268,#final268) .hero .kicker::after { content:'';height:1px;background:currentColor }
+#landing86 :is(#academy268,#final268) .intro p { font-size:1rem;max-width:415px;line-height:1.52;text-wrap:balance }
+#landing86 :is(#academy268,#final268) .intro .actions { flex-wrap:nowrap;width:100%;justify-content:center;margin-top:24px }
+#landing86 :is(#academy268,#final268) .intro .cta { padding:13px 14px;font-size:.92rem;min-height:49px }
+#landing86 :is(#academy268,#final268) .intro .glass svg { display:none }
+#landing86 :is(#academy268,#final268) .benefits { font-size:.82rem;gap:15px;justify-content:center;margin-top:17px }
+#landing86 :is(#academy268,#final268) .benefits li { gap:3px }
+#landing86 :is(#academy268,#final268) .benefits svg { width:15px }
+#landing86 :is(#academy268,#final268) .curriculum { padding:44px 0 48px }
+#landing86 :is(#academy268,#final268) h2:not(:where(#challenge240 *)) { font-size:2.57rem!important;margin-top:13px }
+#landing86 :is(#academy268,#final268) .subjects { display:block;margin:24px 0 0 }
+#landing86 :is(#academy268,#final268) .subjects button { width:100%;display:grid;grid-template-columns:73px 1fr;column-gap:15px;row-gap:6px;text-align:left;padding:16px 0;line-height:1.43 }
+#landing86 :is(#academy268,#final268) .subjects button+button,
+#landing86 :is(#academy268,#final268) .subjects button:nth-child(4) { border:0;border-top:1px solid var(--a268-line) }
+#landing86 :is(#academy268,#final268) .art { grid-row:1/3;font-size:61px;justify-self:center }
+#landing86 :is(#academy268,#final268) .subject { margin:0;align-self:end;font-size:1.54rem }
+#landing86 :is(#academy268,#final268) .subjects button span:last-child { align-self:start }
+#landing86 :is(#academy268,#final268) .play,
+#landing86 :is(#academy268,#final268) .spread { grid-template-columns:1fr;gap:29px;padding:54px 0 }
+#landing86 :is(#academy268,#final268) .brief>p { margin:8px 0 }
+#landing86 :is(#academy268,#final268) .task { margin:16px 0;padding-left:12px }
+#landing86 :is(#academy268,#final268) .task p { min-height:3em;line-height:1.5 }
+#landing86 :is(#academy268,#final268) .chess { justify-self:center;padding:5px }
+#landing86 :is(#academy268,#final268) .brief .actions { gap:10px }
+#landing86 :is(#academy268,#final268) .brief .cta { flex:1;white-space:nowrap;padding:11px }
+#landing86 :is(#academy268,#final268) #gm-students h2 { font-size:2.75rem!important;margin:18px 0 0 }
+#landing86 :is(#academy268,#final268) #gm-students br { display:none }
+#landing86 :is(#academy268,#final268) #gm-students br+em:before { content:" " }
+#landing86 :is(#academy268,#final268) summary:not(:where(#challenge240 *)) { font-size:1.48rem }
+#landing86 :is(#academy268,#final268) .path { margin-left:7px;padding-left:23px }
+#landing86 :is(#academy268,#final268) .path li:before { left:-29px }
+#landing86 :is(#academy268,#final268) .path li+li { margin-top:26px }
+#landing86 :is(#academy268,#final268) .final { padding:58px 0 }
+#landing86 :is(#academy268,#final268) .final .actions { display:grid;gap:12px }
+#landing86 :is(#academy268,#final268) .final h2 { font-size:2.35rem!important }
+#landing86 :is(#academy268,#final268) dialog:not(:where(#challenge240 *)) { padding:33px 22px 23px }
+#landing86 :is(#academy268,#final268) dialog h2 { font-size:2.08rem!important }
+}
+@media(max-width:410px){#landing86 :is(#academy268,#final268) .intro .cta { padding-inline:10px;font-size:.883rem }
+#landing86 :is(#academy268,#final268) .intro .actions { gap:8px }
+#landing86 :is(#academy268,#final268) .intro .kicker { font-size:.7rem }
+#landing86 :is(#academy268,#final268) .benefits { gap:11px }
+#landing86 :is(#academy268,#final268) .brand img { width:28px }
+#landing86 :is(#academy268,#final268) .brand { font-size:1.32rem }
+}
+@media(max-width:365px){#landing86 :is(#academy268,#final268) .hero .kicker::before,
+#landing86 :is(#academy268,#final268) .hero .kicker::after { display:none }
+#landing86 :is(#academy268,#final268) .benefits { gap:8px;font-size:.78rem }
+#landing86 :is(#academy268,#final268) .intro .actions { flex-direction:column }
+#landing86 :is(#academy268,#final268) .intro .cta { width:100% }
+#landing86 :is(#academy268,#final268) .bar { width:94% }
+}
+@media(prefers-reduced-motion:reduce){#landing86 :is(#academy268,#final268) * { transition:none!important;scroll-behavior:auto!important }
+}
+
+/* Keep public components independent from the playing board and account panels. */
+#landing86 #academy268 #promise240 { font:inherit!important;letter-spacing:inherit!important;color:inherit }
+#landing86 #academy268 .intro h1 em { color:var(--a268-gold)!important;font-style:italic!important }
+#landing86 #academy268 .intro h1 { max-width:100% }
+#landing86 #academy268 #gm-menu { min-width:44px }
+#landing86 #academy268 #login86 { font-weight:600;white-space:nowrap;min-width:44px;color:#faf8f2 }
+#landing86 #academy268 .levels button { width:100%;display:block;white-space:normal }
+#landing86 #academy268 .levels button strong { display:block }
+#landing86 #academy268 #gm-paths { box-sizing:border-box }
+#landing86 #academy268 #gm-paths .gold { width:100% }
+#landing86 #academy268 .subjects button { justify-content:start;white-space:normal }
+#landing86 #academy268 .subjects button span:last-child { font-size:1rem;line-height:1.55 }
+#landing86 #academy268 #gm-board { width:100%;min-width:0;max-width:none }
+#landing86 #academy268 #gm-board button { min-height:0;max-height:none;min-width:0;border:0;touch-action:none;outline-offset:-3px }
+#landing86 #academy268 .brief .task { min-height:92px }
+#landing86 #academy268 .audiences a { color:#79511b }
+#landing86 #academy268 .intro .cta { white-space:nowrap }
+#landing86 #academy268 .intro .actions { max-width:100% }
+#landing86 #academy268 #gm-title { text-align:inherit }
+#landing86 #academy268 .brand { color:#f9f6f0 }
+#landing86 #academy268 .brand img { object-fit:contain }
+#landing86 #academy268 #gm-navigation { background-image:none;box-shadow:none;border-radius:0;padding-block:0 }
+#landing86 #academy268 .intro { text-align:left }
+#landing86 #academy268 :is(.curriculum,.play,.spread,.brief,.chess,.path) { min-width:0 }
+#landing86 #academy268 #gm-lesson { overflow:hidden }
+#landing86 #academy268 .subjects .subject { font-weight:540!important }
+#landing86 #academy268 .path li { padding:0 }
+#landing86 #academy268 .path h3 { margin-block:0 }
+#landing86 #academy268 .levels button:focus-visible { outline-offset:2px }
+#landing86 #academy268 .gold:hover,#landing86 #final268 .gold:hover {color:#19130c}
+#landing86 #academy268 #gm-join {min-height:44px}
+body:has(#gm-paths[open]) { overflow:hidden }
+#landing86 #study268 { background:var(--paper);padding-block:0 44px }
+#landing86 #study268 .practice268 { text-align:center;padding:44px 0 0 }
+#landing86 #study268 .practice268 h2 { font:520 clamp(31px,3.25vw,48px)/1.06 GM268Serif,Georgia,serif!important }
+#landing86 #study268 :is(.pitch86,.guestLinks227) { display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 20px }
+#landing86 #study268 .pitch86 { margin:14px auto 6px }
+#landing86 #study268 #tryMate { color:var(--cream);border:1px solid var(--rule);padding:9px 18px }
+#landing86 #study268 .samples268 { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:start }
+#landing86 #study268 .samples268>.area90 { padding:30px 0 40px;width:100%;min-width:0 }
+#landing86 #study268 .samples268 h2 { font:550 1.7rem/1.12 GM268Serif,Georgia,serif!important;letter-spacing:-.02em!important }
+#landing86 #study268 #choices90 { grid-template-columns:1fr;margin-top:13px;gap:10px }
+#landing86 #study268 #choices90 button {grid-template-columns:minmax(70px,115px) 1fr;gap:18px;padding:10px 14px}
+#landing86 #study268 #choices90 h3 { font-size:1.1rem!important;margin:4px 0 }
+#landing86 #study268 #choices90 .train90 {margin:3px 0 0}
+#landing86 #study268 .pickRating90 { gap:4px;margin-top:12px;flex-wrap:wrap;justify-content:center }
+#landing86 #study268 .pickRating90 button { padding:6px 10px;min-width:0 }
+#landing86 #study268 .shots86 { margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px }
+#landing86 #study268 .shots86 button>span { font-size:1rem;padding:10px;gap:5px }
+#landing86 #study268 .shots86 img {padding:4px}
+#landing86 #study268 .library268>details {border-block-start:1px solid var(--rule)}
+#landing86 #study268 .library268>details>summary {cursor:pointer;padding:16px 4px;font:600 1rem/1.5 GM268Sans,system-ui,sans-serif;color:var(--cream)}
+#landing86 #study268 .library268 .shell86 {width:100%}
+#landing86 #study268 .library268 .area90 {padding:32px 0}
+#landing86 #bar90 {padding-block:14px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#landing86 #bar90 .links86 {flex-wrap:wrap;justify-content:center}
+#landing86 #bar90 .links86 a {font-size:14px}
+#landing86 #bar90 .options90 {display:flex;gap:5px}
+#landing86 #bar90 button {min-width:44px}
+#landing86 #bar90 .links86,#landing86 .academyFooter {font-family:GM268Sans,system-ui,sans-serif}
+body[data-public-theme=light] #landing86 #academy268 :is(.mast,#gm-navigation) {background:#f9f7f0;color:#221f1b;border-color:#d8d2c8}
+body[data-public-theme=light] #landing86 #academy268 :is(.brand,#login86,#gm-menu,#gm-navigation a) {color:#221f1b}
+body[data-public-theme=light] #landing86 #academy268 #gm-navigation a[aria-current] {color:#80581e}
+
+/* During an experiment, the existing public challenge shares the opening screen.
+   In the standard layout the same board is mounted by the puzzle dialog. */
+#landing86 #academy268 #challenge240 { display:none }
+#landing86 #academy268 .hero:has(#challenge240[data-layout]),
+#landing86 #academy268:not(:has(#promise240>span)) .hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#0e0f10;padding:24px 5vw;gap:3vw}
+#landing86 #academy268 .hero:has(#challenge240[data-layout]) .photo,
+#landing86 #academy268:not(:has(#promise240>span)) .photo {display:none}
+#landing86 #academy268 #challenge240[data-layout],
+#landing86 #academy268:not(:has(#promise240>span)) #challenge240 { display:block;grid-area:1/2;width:100%;min-width:0;margin:auto;padding:0 }
+#landing86 #academy268 #challenge240 #inline240 { max-width:min(100%,475px) }
+#landing86 #academy268 .hero:has(#challenge240[data-layout]) .intro,
+#landing86 #academy268:not(:has(#promise240>span)) .intro { width:100%;min-height:auto;padding:22px 0;grid-area:1/1 }
+#landing86 #academy268 .hero:has(#challenge240[data-layout]) h1,
+#landing86 #academy268:not(:has(#promise240>span)) h1,
+html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-width:min(100%,44vw);font-size:clamp(32px,4.6vw,72px)!important}
+@media(max-width:940px){
+ #landing86 #academy268 #gm-navigation {padding-block:12px 20px}
+ #landing86 #academy268 .bar {min-width:0}
+ #landing86 #study268 .samples268 {grid-template-columns:1fr;gap:0;max-width:600px}
+ #landing86 #study268 .samples268>.area90 {padding:28px 0}
+}
+@media(max-width:735px){
+ #landing86 #academy268 .intro {text-align:center}
+ #landing86 #academy268 .photo {background-image:url(assets/gm268-knight-mobile.jpg)}
+ #landing86 #academy268 .subjects .subject {font-size:1.47rem!important}
+ #landing86 #academy268 .intro .cta {max-width:100%}
+ #landing86 #academy268 .intro .actions {width:100%}
+ #landing86 #academy268 .hero:has(#challenge240[data-layout]),
+ #landing86 #academy268:not(:has(#promise240>span)) .hero {grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 4vw 20px}
+ #landing86 #academy268 #challenge240[data-layout],
+ #landing86 #academy268:not(:has(#promise240>span)) #challenge240 {grid-area:2/1}
+ #landing86 #academy268 .hero:has(#challenge240[data-layout]) .intro,
+ #landing86 #academy268:not(:has(#promise240>span)) .intro {padding:0}
+ #landing86 #academy268 .hero:has(#challenge240[data-layout]) .intro :is(.kicker,.benefits),
+ #landing86 #academy268:not(:has(#promise240>span)) .intro :is(.kicker,.benefits) {display:none}
+ #landing86 #academy268 .hero:has(#challenge240[data-layout]) h1,
+ #landing86 #academy268:not(:has(#promise240>span)) h1,
+ html:not(:lang(en)) #landing86 #academy268 .hero h1 {max-width:100%;font-size:clamp(28px,8.2vw,42px)!important;margin:8px 0}
+ #landing86 #academy268 #challenge240 #inline240 {max-width:min(100%,390px);margin:auto}
+ #landing86 #bar90 {flex-direction:column}
+ #landing86 #bar90 .links86 {gap:4px 14px}
+ #landing86 #study268 #choices90 button {grid-template-columns:32% 1fr;gap:10px;padding:10px}
+ #landing86 #study268 .shots86 button>span {font-size:.895rem}
+ #landing86 #study268 .guestLinks227 {gap:5px 12px}
+}
+@media(max-width:440px){
+ #landing86 #academy268 #gm-join {display:none}
+ #landing86 #academy268 .intro .cta {padding-inline:9px}
+ #landing86 #academy268 .brand {flex-shrink:0}
+ #landing86 #academy268 .intro .actions {flex-wrap:wrap}
+ #landing86 #study268 .pickRating90 button {font-size:.84rem;padding-inline:6px}
+ #landing86 #study268 .shots86 button>span {font-size:.835rem;padding:10px 6px}
+}
