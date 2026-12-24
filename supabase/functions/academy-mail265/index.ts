@@ -6,4 +6,4 @@ import {mailJob265} from '../../../mailer265.mjs';
 export const handle=(request:Request):Promise<Response> =>
   mailJob265(request,(name:string)=>Deno.env.get(name),fetch);
 
-if(import.meta.main)Deno.serve(handle);
+Deno.serve(handle);

@@ -11,10 +11,17 @@ $$;
 create function academy.consume(text,integer,interval) returns boolean language sql as $$select true$$;
 \ir ../supabase/migrations/202612190009_contact.sql
 alter function public.academy_contact(text,text,text,jsonb) set schema academy;
-create table academy.lobby_lines96(body text);
-create table academy.room_lines113(body text);
-create table academy.pin112(body text);
-create table academy.dm112(body text);
+-- Match every field used by chat_recent135 and screen_chat135, even for
+-- the retired sources. The shared trigger is installed on all five tables.
+create table academy.lobby_lines96(
+ id uuid primary key default gen_random_uuid(),author text not null,
+ body text,sent timestamptz not null default now());
+create table academy.room_lines113(
+ id uuid primary key references academy.lobby_lines96(id),room text not null,body text);
+create table academy.pin112(author text,body text);
+create table academy.dm112(
+ id uuid primary key default gen_random_uuid(),sender text not null,recipient text not null,
+ body text,sent timestamptz not null default now(),reported boolean not null default false);
 \ir ../supabase/migrations/20261222013500_chat_moderation.sql
 create function public.academy_id_begin131(uuid,text) returns jsonb language sql as $$select '{}'::jsonb$$;
 create function public.academy_id_bind131(uuid,uuid,uuid) returns jsonb language sql as $$select '{}'::jsonb$$;
@@ -49,6 +56,7 @@ set local role authenticated;
 do $$
 declare op text;
 begin
+ perform public.login244(1,'aal1');
  foreach op in array array['lobby','pin','unpin','post','dm','inbox','unread','thread','typing','react_lobby','react_dm'] loop
   assert public.academy_chat112(op)->>'error'='unavailable',op;
   assert public.academy_chat113(op)->>'error'='unavailable',op;
