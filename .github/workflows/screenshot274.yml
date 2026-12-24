@@ -1,0 +1,36 @@
+name: Academy screenshot gallery
+on:
+  push:
+    branches: [codex/v274-screenshot-gallery]
+permissions:
+  contents: read
+jobs:
+  portrait:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1440]
+        scene: [member,guest,articles,tools,night]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Capture screens using isolated fixtures only
+        run: node tests/screens274.cjs
+        env:
+          WIDTH: ${{ matrix.width }}
+          SCENE: ${{ matrix.scene }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-${{ matrix.scene }}-${{ matrix.width }}
+          path: gallery/
+          retention-days: 2
+          if-no-files-found: error
