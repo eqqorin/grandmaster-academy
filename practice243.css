@@ -58,3 +58,10 @@
  #summary257 .stats257 strong{grid-column:2;grid-row:1/3;font-size:1.35rem}
  #summary257 select{width:100%}
 }
+
+#recall258{min-width:0;overflow-wrap:anywhere;margin-block:1rem;border-inline-start:3px solid var(--ui-accent,currentColor);padding:clamp(.85rem,2vw,1.4rem)}
+#recall258 summary{font-weight:700;cursor:pointer;min-height:46px;padding:.6rem 0}
+#recall258>div{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;line-height:1.5;max-width:68ch}
+#recall258 :is(h3,p){margin:0;line-height:1.5}
+#recall258 button{min-height:48px;height:auto;text-align:start;white-space:normal;overflow-wrap:anywhere;padding:.8rem;line-height:1.45}
+#recall258 :focus-visible{outline:2px solid currentColor;outline-offset:3px}

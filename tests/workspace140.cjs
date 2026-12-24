@@ -35,6 +35,12 @@ async function check(browser,w,homeOnly=false){
       return route.fulfill({status:404});
     }
     let json=[];
+    if(p.endsWith('/academy-recall')&&req.method()==='POST'){
+      const d=req.postDataJSON();
+      assert(!('pupil' in d));
+      json=d.choice?{correct:d.choice===1,answer:'Capture',why:'Check the defender.',hits:1,tries:1,days:2}:
+        {id:2,theme:'Prevent checkmate',tier:1,prompt:'A knight checks. What can save the king?',options:['Capture','Block'],retained:0};
+    }
     if(p.endsWith('/academy_save246')&&req.method()==='POST')json=req.postDataJSON().expected+1;
     if(p.endsWith('/academy_sync246')&&req.method()==='POST')json={rows:[],ack:req.postDataJSON().args.key};
     if(url.host==='tablebase.lichess.ovh'){
@@ -871,6 +877,14 @@ async function check(browser,w,homeOnly=false){
       const plan=JSON.parse(localStorage.getItem(key+'session'));
       return history.games.some(g=>g.themes.includes('Prevent checkmate'))&&new Set(plan.ids).size===5;
     }));
+    const lesson258=page.locator('#recall258');
+    await lesson258.locator('summary').click();
+    await lesson258.getByRole('button',{name:'Capture',exact:true}).click();
+    await lesson258.getByText('Check the defender.').waitFor();
+    assert(await lesson258.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await lesson258.getByRole('button',{name:'Next question'}).click();
+    await lesson258.getByText('A knight checks. What can save the king?').waitFor();
+    await lesson258.locator('summary').click();
     const report257=page.locator('#summary257');
     await report257.locator('summary').first().click();
     await report257.getByText('Improvements',{exact:true}).waitFor();
