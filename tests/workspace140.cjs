@@ -54,7 +54,7 @@ async function check(browser,w,homeOnly=false){
       return route.fulfill({status:503,json:{},headers:{'Access-Control-Allow-Origin':'*'}});
     if(p==='/auth/v1/user')json=user;
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
-    if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test'}],more:false};
+    if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test',pool:'Rapid',change:12}],more:false};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
     if(homeOnly && p.endsWith('/academy-public') && req.method()==='POST'){
       const body=req.postDataJSON();
@@ -913,6 +913,17 @@ async function check(browser,w,homeOnly=false){
     assert(await report257.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
     await report257.getByLabel('Report week').selectOption('0');
     await report257.locator('summary').first().click();
+    const monthly=page.locator('#monthly262');
+    await monthly.locator('summary').first().click();
+    await monthly.getByText('Rapid · +12 Elo · 1 rated game').waitFor();
+    assert.match(await monthly.innerText(),/Recurring mistakes/);
+    assert.match(await monthly.innerText(),/Goals completed/);
+    assert.match(await monthly.innerText(),/Training plan/);
+    assert(await monthly.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await monthly.getByLabel("Report month").selectOption("1");
+    await monthly.getByText('No rated games recorded this month.').waitFor();
+    assert.match(await monthly.innerText(),/Week 4/);
+    await monthly.locator('summary').first().click();
     await page.locator('#plan243 summary').first().click();
     await page.locator('#myStudy243').getByText(/1 · Move/).first().click({timeout:5500});
     assert.equal(await page.locator('#myStudy243 [data-cell]').count(),64);

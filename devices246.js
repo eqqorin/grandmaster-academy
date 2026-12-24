@@ -17,13 +17,13 @@ export function mergeCoach254(previous,delta,now=Date.now()){
  // A later clean retry earns completion but cannot overwrite a first miss.
  const attempts=new Map(),today=Math.floor(now/86400000);
  for(const t of [...(previous?.trials||[]),...(Array.isArray(delta?.trials)?delta.trials.slice(0,80):[])]){
-  if(!Number.isSafeInteger(t?.day)||t.day<today-36||t.day>today+1||
+  if(!Number.isSafeInteger(t?.day)||t.day<today-100||t.day>today+1||
      !Number.isSafeInteger(t.at)||t.at<0||t.at>now+300000||Math.abs(Math.floor(t.at/86400000)-t.day)>1||
      typeof t.id!=="string"||!/^[a-zA-Z0-9_-]{1,40}$/.test(t.id)||typeof t.ok!=="boolean")continue;
   const key=t.day+"-"+t.id,prior=attempts.get(key);
   if(!prior||t.at<prior.at||(t.at===prior.at&&!t.ok))attempts.set(key,{day:t.day,id:t.id,at:t.at,ok:t.ok});
  }
- const trials=[...attempts.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,200);
+ const trials=[...attempts.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,540);
  let workout=previous?.workout;
  const w=delta?.workout;
  if(Number.isSafeInteger(w?.day)&&Math.abs(w.day-Math.floor(now/86400000))<=1&&
@@ -39,9 +39,9 @@ export function mergeCoach254(previous,delta,now=Date.now()){
   workout={day:w.day,start:priorWins?workout.start:start,ids,done:ids.filter(id=>solved.has(id)),focus:priorWins?workout.focus:coachThemes254.has(w.focus)?w.focus:null};
  }
  const ordered=[...games.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id));
- // Preserve the daily model's 20-game window. Older summaries support four
- // report weeks and the preceding comparison, without retaining board data.
- const weeks257=ordered.slice(20,500).filter(g=>g.at>=(today-36)*86400000);
+ // Preserve the daily model's 20-game window. Older summaries support two
+ // calendar months and the preceding goal baselines, without retaining board data.
+ const weeks257=ordered.slice(20,500).filter(g=>g.at>=(today-100)*86400000);
  return {games:ordered.slice(0,20),weeks257,workout,trials};
 }
 

@@ -562,3 +562,35 @@ test("Weekly goals retain unfinished work, progress independently and cap diffic
  assert.deepEqual(plan(3).rows.map(r=>r.goal),weeklyReport(h,week(3),1).goals);
  assert(dailyGoals259({},week(3)).starter);
 });
+
+test("Monthly coaching uses calendar boundaries, distinct mistakes and Sunday goal ownership",async()=>{
+ const {monthlyReport}=await import("../weekly257.mjs");
+ const jan=Date.UTC(2027,0,1)/86400000;
+ const g=(id,d)=>({id,at:(jan+d)*86400000,themes:["Knight fork","Knight fork"]});
+ const h={games:[g("a",-1),g("b",0),g("c",1),g("c",1),g("d",31)]};
+ const r=monthlyReport(h,jan+2),prev=monthlyReport(h,jan+2,1);
+ assert.equal(r.n,2);assert.equal(prev.n,1);
+ assert.equal(prev.next,r.month);assert.equal(r.month,"January 2027");
+ assert.equal(prev.mistakes.length,0);assert.match(r.mistakes[0],/Knight forks.*2\/2/);
+ assert.equal(r.met,1);assert.equal(r.total,3);assert.equal(prev.total,0);
+ assert.equal(r.weeks.length,1);assert.match(r.weeks[0].completed[0],/Review 3/);
+ assert.equal(r.plan.length,4);assert.match(r.plan[1],/knight forks/);
+ assert.equal(monthlyReport(h,jan+1).met,0);
+ assert.equal(monthlyReport({},Date.UTC(2024,2,1)/86400000,1).end,Date.UTC(2024,1,29)/86400000);
+});
+test("Monthly ratings isolate pools, reverse later changes and reject incomplete pages",async()=>{
+ const {ratingGrowth262}=await import("../weekly257.mjs");
+ const day=Date.UTC(2026,11,1)/86400000,report={start:day,end:day+30};
+ const game=(id,pool,change,d)=>({id,pool,change,rated:true,stamp:new Date(2026,11,1+d,12).toISOString()});
+ const last=game("b","Rapid",8,10);
+ const pages=[{trends:{Rapid:{rating:1230},Blitz:{rating:895}},games:[game("a","Rapid",20,31),last],more:true},
+ {games:[last,game("c","Rapid",2,0),game("d","Blitz",-5,3),game("e","Rapid",50,-1)]}];
+ const lines=await ratingGrowth262(report,async(name,args)=>{
+  assert.equal(name,"academy_game_log");assert.equal(args.mode,"rated");
+  if(pages.length===1)assert.equal(args.before_id,"b");
+  return pages.shift();
+ },()=>true);
+ assert.deepEqual(lines,["Blitz · 900 → 895 · -5 Elo · 1 rated game","Rapid · 1200 → 1210 · +10 Elo · 2 rated games"]);
+ await assert.rejects(ratingGrowth262(report,async()=>({games:[],more:true}),()=>true),/Partial/);
+ assert.deepEqual(await ratingGrowth262(report,()=>assert.fail(),()=>false),[]);
+});
