@@ -100,8 +100,10 @@ begin
        if not found then raise exception 'Already approved'; end if;
      else
        if not exists(select from gma_access.roles r where r.person=v_person and r.kind=k and approved) then raise exception 'Approval required'; end if;
-       select r.person into strict child from gma_access.roles r join academy.players p on p.id='u:'||r.person::text
-        where r.kind='student' and r.approved and lower(p.handle)=lower(trim(args->>'student')) and r.person not in (me,v_person);
+       select u.id into strict child from auth.users u join academy.players p on p.id='u:'||u.id::text
+        where u.email_confirmed_at is not null and not coalesce(u.is_anonymous,false) and u.deleted_at is null
+        and lower(p.handle)=lower(trim(args->>'student')) and u.id not in (me,v_person);
+       insert into gma_access.roles values(child,'student',true) on conflict do nothing;
        delete from gma_access.links where adult=v_person and pupil=child and kind=k and expires<=now() and not(adult_ok and pupil_ok);
        insert into gma_access.links(adult,kind,pupil) values(v_person, k,child);
      end if;

@@ -44,6 +44,7 @@ function controls(root){return add(root,'div',null,'actions')}
 let dialog,content,status,tab,sequence=0,timeout;
 function close(){
   sequence++;clearTimeout(timeout);
+  if(dialog?.open)dialog.close();
   dialog?.remove();dialog=content=status=null;
 }
 function reset(){
@@ -77,7 +78,7 @@ function open(){
   const top=add(dialog,'header');
   add(top,'strong','Family & coaching');
   button(top,'Close',close);
-  dialog.oncancel=close;
+  dialog.oncancel=e=>{e.preventDefault();close()};
   status=add(dialog,'p',null,'notice');status.setAttribute('role','status');
   content=add(dialog,'div',null,'body244');
   dialog.showModal();load();
@@ -129,7 +130,7 @@ async function practice(c){
   try{
     const {drill}=await import('./practice243.js');
     if(ticket!==sequence)return;
-    drill(root,c,(_,actions)=>save(c,actions));expire();
+    drill(root,c,(_,actions)=>save(c,actions));
   }catch{if(ticket===sequence)status.textContent='Lesson unavailable. Reconnect and try again.'}
 }
 async function save(c,actions){

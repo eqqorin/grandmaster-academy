@@ -11,7 +11,7 @@ module.exports=async browser=>{
    const ops=[];
    await page.route('https://test.invalid/**',async route=>{
     const path=new URL(route.request().url()).pathname.slice(1);
-    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/learning244.css"><button data-learning244>Open</button><script type="module" src="/learning244.js"></script>'});
+    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-learning244>Open</button><script type="module" src="/learning244.js"></script>'});
     if(path==='account.js')return route.fulfill({contentType:'text/javascript',body:'export const access=async()=>"fixture",signedIn=()=>true,beginLearningFactor=async()=>({id:"factor"}),verifyLearningFactor=async()=>{}'});
     if(path==='config.js')return route.fulfill({contentType:'text/javascript',body:'export const project="https://test.invalid",publishable="fixture"'});
     if(path.startsWith('rest/')){
@@ -19,7 +19,7 @@ module.exports=async browser=>{
      if(op==='assign')model.links[1].tasks=[{...args,id:'task'}];
      return route.fulfill({json:model});
     }
-    if(!['learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
+    if(!['practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
     return route.fulfill({contentType:path.endsWith('css')?'text/css':'text/javascript',body:fs.readFileSync(path)});
    });
    page.setDefaultTimeout(6000);
@@ -34,6 +34,8 @@ module.exports=async browser=>{
    await page.getByText('Assignment saved.').waitFor();assert(ops.includes('edit'));
    model.links=[{...model.links[1],owner:false,mine:true,adult:'Tutor'}];
    await click('Student');await click('Start lesson');await page.locator('[data-cell="d2"]').waitFor();await fit();
+   await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
+   await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('solve'));
    await click('Back to assignments');await click('Close');
    assert.equal(await page.locator('dialog').count(),0);
    model.strong=false;model.links=[];
