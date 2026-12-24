@@ -95,15 +95,15 @@ async function verify(){
     status.textContent='';
     add(content,'h2',factor.secret?'Set up your authenticator':'Verify your account');
     if(factor.secret){
-      const svg=factor.qr;
-      if(svg){
+      const source=factor.qr;
+      if(source){
         const box=add(content,'div',null,'enroll247');
         add(box,'p','On another device, open your authenticator app and scan this QR code.');
         const image=add(box,'img');
         image.alt='Scan with your authenticator to add GM Academy';
-        image.onerror=()=>box.remove();
-        image.src=svg;
-      }
+        image.onerror=()=>{box.textContent='QR unavailable. Use the manual key below.'};
+        image.src=source;
+      }else add(content,'p','QR unavailable. Use the manual key below.');
       add(content,'strong','Manual setup key');
       add(content,'p','On this device, add a time-based account in your authenticator and enter the key below. Keep the QR code, key and verification codes private.');
       add(content,'code',factor.secret);
@@ -421,14 +421,31 @@ async function records(op='read',args={},message=''){
   for(const g of d.games||[]){
    const line=add(content,'article');
    add(line,'strong',new Date(g.finished_at).toLocaleDateString()+' · '+g.side+' · '+g.result);
-   const toggle=button(controls(line),'Show moves',async()=>{
+   const buttons=controls(line);
+   let loaded=null;
+   async function replay(){
+    if(loaded)return loaded;
+    const moves=await request('moves',{id:g.id},'records245');
+    if(!Array.isArray(moves))throw Error();
+    const game=new Chess();
+    for(const move of moves)if(!play(game,move))throw Error();
+    loaded=game;return game;
+   }
+   if(typeof window.academyReview==='function')button(buttons,'Review game',async()=>{
+    try{
+     const game=await replay();
+     if(ticket!==sequence||window.inMatch||!signedIn())return;
+     if(!game.history().length){status.textContent='No moves to review.';return}
+     const pgn=game.pgn();
+     close();window.academyReview(pgn,g.side==='white'?'w':'b');
+    }catch{if(ticket===sequence)status.textContent='Game unavailable. Reconnect and try again.'}
+   });
+   const toggle=button(buttons,'Show moves',async()=>{
     if(line.querySelector('p')){line.querySelector('p').remove();toggle.textContent='Show moves';return}
     toggle.disabled=true;
     try{
-     const moves=await request('moves',{id:g.id},'records245');
+     const game=await replay();
      if(ticket!==sequence)return;
-     const game=new Chess();
-     for(const move of moves||[])if(!play(game,move))throw Error();
      add(line,'p',game.history().map((s,i)=>(i%2?'':(i/2+1)+'. ')+s).join(' ')||'No moves played.');
      toggle.textContent='Hide moves';
     }catch{if(ticket===sequence)status.textContent='Moves unavailable. Try again.'}

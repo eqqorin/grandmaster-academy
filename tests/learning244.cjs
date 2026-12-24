@@ -12,7 +12,7 @@ module.exports=async browser=>{
    const ops=[],objects=new Map();
    await page.route('https://test.invalid/**',async route=>{
     const path=new URL(route.request().url()).pathname.slice(1);
-    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-records245>Records</button><button data-learning244>Open</button><script>window.academyLocalProfile="fixture"</script><script type="module" src="/learning244.js"></script>'});
+    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-records245>Records</button><button data-learning244>Open</button><script>window.academyLocalProfile="fixture";window.academyReview=(pgn,side)=>window.review250={pgn,side}</script><script type="module" src="/learning244.js"></script>'});
     if(path==='account.js')return route.fulfill({contentType:'text/javascript',body:'export const access=async()=>"fixture",signedIn=()=>true,beginLearningFactor=async()=>({id:"factor"}),verifyLearningFactor=async()=>{}'});
     if(path==='config.js')return route.fulfill({contentType:'text/javascript',body:'export const project="https://test.invalid",publishable="fixture"'});
     if(path==='rest/v1/rpc/academy_files247'){
@@ -54,6 +54,11 @@ module.exports=async browser=>{
    assert(ops.includes('review'));
    await click('Save review to my records');await page.getByText('Review saved').waitFor();assert(ops.includes('review'));
    await click('Records');await click('Show moves');await page.getByText('1. e4 e5').waitFor();await fit();
+   await click('Review game');
+   const replay=await page.evaluate(()=>window.review250);
+   assert.equal(replay.side,'w');assert.match(replay.pgn,/1\. e4 e5/);
+   assert.equal(ops.filter(op=>op==='moves').length,1);
+   await click('Records');
    await click('Weekly summary · Off');await page.getByText('Last 7 days').waitFor();await fit();
    await click('Review due · Take an undefended queen');await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
    await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('attempt'));

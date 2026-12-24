@@ -1254,11 +1254,21 @@ export async function beginLearningFactor(){
   const verified=user.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified');
   if(verified)return {id:verified.id};
   const factor=await api('/auth/v1/factors',{factor_type:'totp',issuer:'GM Academy',friendly_name:'Academy '+Date.now()});
-  // Render only the enrollment response in an image context. Never load remote QR URLs.
-  const raw=String(factor.totp.qr_code||'').trim();
-  const qr=/^data:image\/svg\+xml(?:;[^,]*)?,/i.test(raw)?raw:
-    /^(?:<\?xml[^>]*>\s*)?<svg[\s>]/i.test(raw)?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw):null;
-  return {id:factor.id,secret:factor.totp.secret,qr};
+  // Generate from the same enrollment key shown manually. Never transmit the URI.
+  const {secret,uri,qr_code}=factor.totp;
+  let qr=null;
+  try{
+    let value='otpauth://totp/GM%20Academy:'+encodeURIComponent(user.email||user.id)+'?secret='+encodeURIComponent(secret)+'&issuer=GM%20Academy';
+    if(typeof uri==='string'&&uri.startsWith('otpauth://totp/')&&new URL(uri).searchParams.get('secret')===secret)value=uri;
+    const {enrollmentImage}=await import('./assets/auth-qr249.js');
+    qr=enrollmentImage(value);
+  }catch{
+    // Supabase SVG may include an XML declaration and generator comments.
+    const svg=String(qr_code||'').trim();
+    const start=svg.search(/<svg[\s>]/i);
+    if(start>=0)qr='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.slice(start));
+  }
+  return {id:factor.id,secret,qr};
 }
 export async function verifyLearningFactor(id,code){
   const uid=session?.user.id;
