@@ -24,6 +24,9 @@ function read(key) {
 }
 function addRecent(key, row, unique = false) {
   const old = read(key);
+  if(typeof window!=='undefined'&&window.dispatchEvent&&window.academyLocalProfile!=='guest'){
+    window.dispatchEvent(new CustomEvent('archive246',{detail:{owner:window.academyLocalProfile,op:'game',data:{...row,type:unique?'import':'practice'}}}));
+  }
   const rows = [row, ...(unique ? old.filter(g => g?.pgn !== row.pgn || g.side !== row.side) : old)].slice(0, 20);
   try {
     localStorage.setItem(key, JSON.stringify(rows));

@@ -1040,6 +1040,9 @@
   }
   function finish(cached,onlineId) {
     report204(onlineId);
+    if(!temporary&&!cached&&rows.length&&rows.every(r=>r.label)){
+      window.dispatchEvent(new CustomEvent('completed246',{detail:{rows,side:E('trainingSide').value,depth:analyzedDepth}}));
+    }
       complete = true;
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();

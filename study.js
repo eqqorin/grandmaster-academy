@@ -538,7 +538,11 @@ function play(m) {
   }
   if (m.san === moves[at]) {
     if (chapter) window.dispatchEvent(new Event("studySolved66"));
-    if (chapter) saved.done[book.key + ":" + at] = true;
+    if (chapter) {
+      const id=book.key+":"+at;
+      saved.done[id]=true;
+      window.dispatchEvent(new CustomEvent('archive246',{detail:{op:'library',owner:window.academyLocalProfile,data:{done:{[id]:true}}}}));
+    }
     jump(at + 1);
     feedback = "Correct · " + m.san;
     draw();

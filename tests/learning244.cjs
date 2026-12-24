@@ -11,17 +11,18 @@ module.exports=async browser=>{
    const ops=[];
    await page.route('https://test.invalid/**',async route=>{
     const path=new URL(route.request().url()).pathname.slice(1);
-    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-records245>Records</button><button data-learning244>Open</button><script type="module" src="/learning244.js"></script>'});
+    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-records245>Records</button><button data-learning244>Open</button><script>window.academyLocalProfile="fixture"</script><script type="module" src="/learning244.js"></script>'});
     if(path==='account.js')return route.fulfill({contentType:'text/javascript',body:'export const access=async()=>"fixture",signedIn=()=>true,beginLearningFactor=async()=>({id:"factor"}),verifyLearningFactor=async()=>{}'});
     if(path==='config.js')return route.fulfill({contentType:'text/javascript',body:'export const project="https://test.invalid",publishable="fixture"'});
     if(path.startsWith('rest/')){
      const {op,args}=route.request().postDataJSON();ops.push(op);
+     if(path.endsWith('sync246'))return route.fulfill({json:{ack:args.key,rows:[]}});
      if(path.endsWith('records245'))return route.fulfill({json:op==='moves'?['e2e4','e7e5']:{
      progress:{completed_lessons:1,total_lessons:10},games:[{side:'white',result:'1-0',finished_at:'2026-12-23',id:'test'}],solved:2,week:3,weeklyGames:1,topics:args.enabled?[args.topic]:[],due:['first-capture']}});
      if(op==='assign')model.links[1].tasks=[{...args,id:'task'}];
      return route.fulfill({json:model});
     }
-    if(!['practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
+    if(!['devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
     return route.fulfill({contentType:path.endsWith('css')?'text/css':'text/javascript',body:fs.readFileSync(path)});
    });
    page.setDefaultTimeout(6000);
@@ -33,6 +34,9 @@ module.exports=async browser=>{
     window.dispatchEvent(new CustomEvent('review245',{detail:{root,summary:'Engine review',side:'w',
      rows:[{fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',played:'e2e4'}]}}));
    });
+   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('completed246',{detail:{side:'w',depth:12,rows:[{side:'w',loss:0,fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',played:'e2e4'}]}})));
+   await page.waitForFunction(()=>!Object.keys(localStorage).some(k=>k.includes(':out:')));
+   assert(ops.includes('review'));
    await click('Save review to my records');await page.getByText('Review saved').waitFor();assert(ops.includes('review'));
    await click('Records');await click('Show moves');await page.getByText('1. e4 e5').waitFor();await fit();
    await click('Weekly summary · Off');await page.getByText('Last 7 days').waitFor();await fit();

@@ -1,0 +1,124 @@
+// Device-local outbox. A separate storage key per write avoids cross-tab array overwrites.
+// Only the server-confirmed owner can consume the queue. Never enqueue a token.
+export function linkDevices(owner,send,active,store=localStorage){
+ const prefix='gm246:'+owner+':',out=prefix+'out:',cursor=prefix+'cursor';
+ const practice='gm-practice78:'+owner,imports='gm-import97:'+owner,archive='gm84:'+owner+':puzzles99',plan='gm-lessons243:'+owner;
+ const drills='gm-review-practice:'+owner,library='gm-library65:'+owner;
+ const read=(k,d)=>JSON.parse(store.getItem(k)||'null')??d;
+ const write=(k,d)=>store.setItem(k,JSON.stringify(d));
+ const memory=new Map();
+ let running,reading,again=false,warning='';
+ const validRow=r=>r&&typeof r.pgn==='string'&&r.pgn&&Number.isFinite(r.stamp);
+ const keys=()=>{const all=new Set(memory.keys());for(let i=0;i<store.length;i++){
+  const k=store.key(i);if(k?.startsWith(out))all.add(k);
+ }return [...all]};
+ function put(op,data,key=crypto.randomUUID()){
+  const id=out+key;
+  const value={op,args:{owner,key,data},time:Date.now()};
+  try{write(id,value)}catch{memory.set(id,value);warning='Device storage full. Keep this page open until sync finishes.'}
+  return id;
+ }
+ function pending(id){return memory.get(id)||read(id,null)}
+ function status(){
+  try{return warning||(keys().length?'Changes waiting to sync.':'')}catch{return 'Storage is unavailable.'}
+ }
+ function flush(){
+  if(running){again=true;return running}
+  running=(async()=>{
+   do{
+    again=false;
+    const entries=keys().map(id=>[id,pending(id)]).filter(([,x])=>x).sort((a,b)=>a[1].time-b[1].time);
+    for(const [id,x] of entries){
+     if(!active()||!navigator.onLine||window.inMatch)return;
+     try{
+      const r=await send(x.op,x.args);
+      if(!active()||r?.ack!==x.args.key)continue;
+      store.removeItem(id);memory.delete(id);
+      if(!memory.size)warning='';
+     }catch{if(!navigator.onLine)return}
+    }
+   }while(again);
+  })().finally(()=>{running=null});
+  return running;
+ }
+ async function submit(op,data,key){
+  if(!active())return false;
+  const id=put(op,data,key);
+  await flush();
+  return !pending(id);
+ }
+ function restore(kind,b){
+  if(kind==='library'&&b.done&&typeof b.done==='object'){
+   const data=read(library,{own:[],notes:{},done:{},last:{},compact:true});
+   for(const [k,v] of Object.entries(b.done))if(v===true&&k.includes(':'))data.done[k]=true;
+   write(library,data);
+  }
+  if(kind==='drill'&&typeof b.row?.fen==='string'&&Number.isFinite(b.due)){
+   const rows=read(drills,[]),prior=rows.find(r=>r.row?.fen===b.row.fen);
+   if(!prior||(b.updated||0)>(prior.updated||0)){
+    write(drills,[b,...rows.filter(r=>r!==prior)].sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,80));
+   }
+  }
+  if(kind==='game'&&validRow(b)){
+   const k=b.type==='practice'?practice:imports;
+   const rows=read(k,[]);
+   if(rows.some(r=>r.pgn===b.pgn&&r.side===b.side&&(k===imports||r.stamp===b.stamp)))return;
+   const {type,...row}=b;
+   write(k,[row,...rows].sort((x,y)=>y.stamp-x.stamp).slice(0,20));
+  }
+  if(kind==='puzzle'&&typeof b.fen==='string'&&Array.isArray(b.moves)&&Number.isFinite(b.time)){
+   const state=read(archive,{}),rows=state.entries||[];
+   const pos=r=>r.fen.split(' ').slice(0,4).join(' ');
+   const old=rows.find(r=>pos(r)===pos(b));
+   if(old&&old.time>=b.time)return;
+   state.entries=[b,...rows.filter(r=>pos(r)!==pos(b))].sort((a,b)=>b.time-a.time).slice(0,50);
+   write(archive,state);
+  }
+  if(kind==='plan'&&Array.isArray(b.cards)&&Array.isArray(b.history)&&b.progress){
+   const state=read(plan,{cards:[],history:[],progress:{}});
+   for(const [k,v] of Object.entries(b.progress)){
+    if(!/^[a-z-]+$|^game:/.test(k)||!Number.isFinite(v?.due))continue;
+    const old=state.progress[k];
+    if(!old||(v.updated||0)>(old.updated||0)||(!old.updated&&!v.updated&&v.due>old.due))state.progress[k]=v;
+   }
+   for(const c of b.cards)if(typeof c?.slug==='string'&&!state.cards.some(x=>x.slug===c.slug))state.cards.push(c);
+   for(const r of b.history)if(r?.day&&!state.history.some(x=>x.day===r.day))state.history.push(r);
+   if(b.summary&&!state.summary)state.summary=b.summary;
+   write(plan,state);
+  }
+ }
+ function pull(){
+  if(reading)return reading;
+  reading=(async()=>{
+   while(active()&&navigator.onLine&&!window.inMatch&&!document.hidden){
+    const after=read(cursor,0),r=await send('pull',{owner,after});
+    if(!active()||window.inMatch||!Array.isArray(r?.rows)||!r.rows.length)return;
+    if(after!==read(cursor,0))continue;
+    let last=after;
+    for(const row of r.rows){
+     if(!Number.isSafeInteger(row.seq)||row.seq<=last)throw Error('Out of order');
+     restore(row.kind,row.body);last=row.seq;
+    }
+    write(cursor,last);
+    if(r.rows.length<16)return;
+   }
+  })().finally(()=>{reading=null});
+  return reading;
+ }
+ function seed(){
+  if(store.getItem(prefix+'seeded'))return;
+  for(const [k,type] of [[practice,'practice'],[imports,'import']])
+   for(const row of read(k,[]).filter(validRow))put('game',{...row,type});
+  for(const row of read(archive,{}).entries||[])put('puzzle',row,'legacy:'+crypto.randomUUID());
+  for(const row of read(drills,[]))if(row?.row?.fen)put('drill',row);
+  const done=read(library,null)?.done;
+  if(done&&Object.keys(done).length)put('library',{done});
+  const s=read(plan,null);if(s)put('plan',s);
+  if(!memory.size)write(prefix+'seeded',true);
+ }
+ async function sync(){
+  if(!active()||window.inMatch)return;
+  try{seed();await flush();await pull();if(!memory.size)warning=''}catch{warning='Sync interrupted. Retrying automatically.'}
+ }
+ return {submit,sync,status,flush,pull};
+}

@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "245";
+const cacheName = prefix + "246";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -71,7 +71,7 @@ const files = [
   "guest227.js?v=238", "puzzle/member.js?v=230", "puzzle/puzzle.css?v=184", "puzzle/puzzle.js?v=230",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
   "referral115.js?v=220", "repertoire.js", "resize123.css?v=158",
-  "resize123.js?v=158", "result117.js?v=123", "review.js?v=195", "review.js?v=239", "report239.js", "trainer.js", "learning244.js", "learning244.css", "open-study243.js", "practice243.js", "study243.mjs", "practice243.css", "review145.js",
+  "resize123.js?v=158", "result117.js?v=123", "review.js?v=195", "review.js?v=239", "report239.js", "trainer.js", "devices246.js", "learning244.js", "learning244.css", "open-study243.js", "practice243.js", "study243.mjs", "practice243.css", "review145.js",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=213",
   "rush.js?v=185", "rush-practice187.js", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",

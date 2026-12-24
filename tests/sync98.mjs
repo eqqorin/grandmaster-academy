@@ -42,11 +42,14 @@ function tab(shared=new Map(),profile=null,initial=null){
     document:{getElementById:id=>info[id]??={}},navigator:{onLine:true},
     location:{reload(){env.reloads++;}},reloads:0,confirm:()=>true,
     remote:initial,refresh:async()=>{},
-    api:async (path,{expected,snapshot})=>{
-      assert.equal(path,"/rest/v1/rpc/save_academy_v81");
+    api:async (path,{expected,snapshot,ticket_id,player})=>{
+      assert.equal(path,"/rest/v1/rpc/academy_save246");
+      assert.equal(player,profile);
+      assert.match(ticket_id,/^[0-9a-f-]{36}$/);
       assert.equal(expected,env.remote?.revision??0);
       calls.push(plain(snapshot));
       env.remote={revision:expected+1,payload:plain(snapshot)};
+      return expected+1;
     }
   };
   runInNewContext(storageSource,env);
@@ -345,4 +348,67 @@ test("Remembered sessions restore without profile or provider data and respect o
   assert.equal(tab(shared).env.window.academyLocalProfile,"guest");
   returning.env.window.academySession108.write(value);
   assert.equal(tab(shared).env.window.academyLocalProfile,"guest");
+});
+
+test('two devices merge independent lessons, masks, and verified counter deltas',async()=>{
+ const shared=new Map(),first=tab(shared,alpha);
+ const study={...baseStudy(),wins:{unit1:date},days:{[date]:1}};
+ first.write('gm-study',study);first.env.localStorage.setItem('gm-sync-owner',alpha);
+ await first.logic.enableAutoSync();await first.logic.autoSave();
+ const remote=plain(first.env.remote);remote.revision++;
+ remote.payload['gm-study']={...study,wins:{...study.wins,unit2:date},days:{[date]:3},puzzle97:{'s-one':{wins:'1'}}};
+ first.write('gm-study',{...study,wins:{...study.wins,unit3:date},days:{[date]:2},puzzle97:{'s-one':{wins:'4'}}});
+ const second=tab(shared,alpha,remote);await second.logic.enableAutoSync();
+ const merged=second.read('gm-study');
+ assert.equal(merged.days[date],4);
+ assert.equal(merged.puzzle97['s-one'].wins,'5');
+ assert.deepEqual(Object.keys(merged.wins).sort(),['unit1','unit2','unit3']);
+ const third=tab(shared,alpha,remote);await third.logic.enableAutoSync();await third.logic.autoSave();
+ assert.equal(third.calls.length,1);assert.equal(third.calls[0]['gm-study'].days[date],4);
+});
+
+test('outbox survives restart, offline writes, lost replies, duplicate delivery and account switches',async()=>{
+ const code=source('devices246.js').replace('export function linkDevices','function linkDevices');
+ const env={crypto:globalThis.crypto,window:{},document:{},navigator:{onLine:false}};
+ const link=runInNewContext(code+';linkDevices',env);
+ class Store extends Map{
+  get length(){return this.size} key(i){return [...this.keys()][i]}
+  getItem(k){return this.get(k)??null} setItem(k,v){this.set(k,v)} removeItem(k){this.delete(k)}
+ }
+ const phone=new Store(),pc=new Store(),events=new Map();let drop=true;
+ const send=async(op,a)=>{
+  if(op==='pull')return {rows:[...events.values()].filter(e=>e.owner===a.owner&&e.seq>a.after)};
+  if(!events.has(a.key))events.set(a.key,{owner:a.owner,seq:events.size+1,kind:op,body:a.data});
+  if(drop){drop=false;throw Error('Response lost')}
+  return {ack:a.key};
+ };
+ const device=(id,s)=>link(id,send,()=>true,s);
+ const game={stamp:42,pgn:'1. e4 *',side:'w',type:'practice'};
+ const one=device(alpha,phone);
+ assert.equal(await one.submit('game',game),false);
+ assert.equal(events.size,0);
+ env.navigator.onLine=true;
+ await device(beta,phone).sync();assert.equal(events.size,0);
+ await one.flush();assert.equal(events.size,1);assert.ok(one.status());
+ const two=device(alpha,phone);await two.sync();assert.equal(events.size,1);
+ await two.submit('puzzle',{fen:'position',moves:['a1a2'],time:50,solved:true});
+ await two.submit('plan',{cards:[],history:[],progress:{castle:{due:55}}});
+ const three=device(alpha,pc);await three.sync();await three.sync();
+ assert.equal(JSON.parse(pc.get('gm-practice78:'+alpha)).length,1);
+ assert.equal(JSON.parse(pc.get('gm84:'+alpha+':puzzles99')).entries.length,1);
+ assert.equal(JSON.parse(pc.get('gm-lessons243:'+alpha)).progress.castle.due,55);
+ assert.equal(events.size,3);
+ await device(beta,pc).sync();assert.equal(pc.get('gm-practice78:'+beta),undefined);
+});
+
+test('daily practice and personal rush records survive a signed-in device change',async()=>{
+ const phone=tab(new Map(),alpha);
+ phone.env.localStorage.setItem('gm-sync-owner',alpha);
+ phone.write('gm-three-v1:'+alpha,{memory:[],history:[{day:3}],focus:'auto'});
+ phone.write('gm-rush-v1',{personal:6});
+ await phone.logic.enableAutoSync();await phone.logic.autoSave();
+ const pc=tab(new Map(),alpha,plain(phone.env.remote));
+ assert.equal(pc.logic.prepareProfile98(alpha),true);
+ assert.equal(pc.read('gm-three-v1:'+alpha).history[0].day,3);
+ assert.equal(pc.read('gm-rush-v1').personal,6);
 });

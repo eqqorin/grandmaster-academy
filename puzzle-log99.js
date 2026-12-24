@@ -54,6 +54,9 @@ export class PuzzleArchive99 {
       data.best = Math.max(streak,data.best);
     }
     this.save(data);
+    if(this.store===device&&typeof window!=='undefined'&&window.dispatchEvent&&profile()!=='guest'&&this.key==='gm84:'+profile()+':puzzles99'){
+      window.dispatchEvent(new CustomEvent('archive246',{detail:{owner:profile(),op:'puzzle',data:row}}));
+    }
     return row;
   }
 }
