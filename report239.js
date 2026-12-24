@@ -210,7 +210,7 @@ export function lesson253(rows,side,index,depth){
   return {version:1,range,skill,summary,drill,moments};
 }
 
-export function mount(root,{rows,side,academy,elo,depth,engine,jump}){
+export function mount(root,{rows,side,academy,elo,depth,engine,jump,openDaily}){
   const own=decisions(rows,side);
   root.replaceChildren();
   const put=(parent,tag,value,cls)=>{
@@ -290,6 +290,11 @@ export function mount(root,{rows,side,academy,elo,depth,engine,jump}){
       }
       put(brief,"strong",lesson.skill+" drill");
       put(brief,"p",lesson.drill);
+      if(openDaily){
+        const train=put(brief,"button","Open today’s plan in My Coach","dailyLink254");
+        train.type="button";
+        train.onclick=openDaily;
+      }
       brief.dataset.level=String(index);
     }
     const expanded=Array.from(body.children,d=>d.open);

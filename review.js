@@ -111,6 +111,11 @@
       const side=E("trainingSide").value;
       mount(report,{rows,side,academy:temporary?null:window.academyHome84?.rating,
         elo:headers[side==="w"?"WhiteElo":"BlackElo"],depth:analyzedDepth,engine:analyzedEngine,
+        openDaily:temporary?null:()=>{
+          if(window.inMatch||source!==rows||!complete)return;
+          page("coach");
+          requestAnimationFrame(()=>E("plan84")?.scrollIntoView({block:"start"}));
+        },
         jump(i){
           if(window.inMatch||source!==rows)return;
           if(filter!=="All")filters[0].click();

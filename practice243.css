@@ -20,3 +20,11 @@
 #plan243{container-type:inline-size}
 @container(max-width:680px){.study243 .exercise243{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.study243 .exercise243{grid-template-columns:minmax(0,1fr)}.study243 .squares243{width:min(100%,410px)}}
+
+#plan84 #dailyMeter254{display:block;width:min(100%,32rem);height:.65rem;accent-color:var(--ui-accent);margin:.7rem 0}
+#plan84 #why84{max-width:66ch;line-height:1.55}
+#plan84 #session84{padding-inline-start:1.4rem;line-height:1.65}
+#plan84 .dailyActions254{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.9rem}
+#plan84 .dailyActions254 button,#report239 .dailyLink254{min-height:48px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#plan84 #replay254[hidden]{display:none}
+@media(max-width:600px){#plan84 .dailyActions254 button{width:100%}}

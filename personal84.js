@@ -1,3 +1,5 @@
+import {mergeCoach254} from "./devices246.js";
+import {calendarDay,selectDaily} from "./daily254.mjs";
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
 import {guide84,startPlan84} from "./academy.js?v=170";
 import {puzzles} from "./library-data.js?v=76";
@@ -99,7 +101,31 @@ function remember(key,id,summary){
   const old=get(key,[]),prior=old.find(x=>x.id===id);
   save(key,[{id,day:prior?.day??today(),...summary},...old.filter(x=>x.id!==id)].slice(0,120));
 }
+const player254=window.academyLocalProfile;
+const current254=()=>player254&&player254!=="guest"&&player254===window.academyLocalProfile&&!window.inMatch;
+function updateCoach254(delta){
+  if(!current254())return;
+  const prior=get("coach254"),next=mergeCoach254(prior,delta);
+  if(JSON.stringify(next)===JSON.stringify(prior))return;
+  save("coach254",next);
+  window.dispatchEvent(new CustomEvent("archive246",{detail:{owner:player254,op:"plan",data:{coach254:delta}}}));
+}
+function seedCoach254(){
+  if(!current254()||get("seed254"))return;
+  const known=new Set((get("coach254")?.games||[]).map(g=>g.id));
+  const games=get("reviews",[]).slice(0,20).filter(r=>!known.has(r.id)).map((r,i)=>({
+    id:r.id,at:r.day*86400000+20-i,themes:[...new Set(r.themes||[])]
+  }));
+  if(games.length)updateCoach254({games});
+  save("seed254",true);
+}
 window.addEventListener("reviewCardsChanged",({detail:{source,rows,cards}})=>{
+  if(!current254()||!rows.length)return;
+  seedCoach254();
+  const themes=[...new Set(cards.map(c=>c.theme))].sort();
+  const prior=get("coach254")?.games?.find(g=>g.id===source);
+  if(!prior||JSON.stringify(themes)!==JSON.stringify(prior.themes))
+    updateCoach254({games:[{id:source,at:Date.now(),themes}]});
   remember("reviews",source,{moves:rows.length,score:rows.length?accuracy(rows):null,
     themes:cards.map(c=>c.theme),blunders:rows.filter(r=>r.label==="Blunder").length});
 });
@@ -209,26 +235,23 @@ const target={
 const names={mateIn1:"mates in one",mateIn2:"mates in two",mateIn3:"mates in three",rookEndgame:"rook endings",
   pawnEndgame:"pawn endings",fork:"forks",pin:"pins",skewer:"skewers",discoveredAttack:"discovered attacks",sacrifice:"sacrifices"};
 function build(bank){
-  const day=today(),key=day+"-"+tier()+"-"+el("goal84").value;
-  const saved=get("session");
-  // Keep a started workout intact. A later review can add a personal retry.
-  const queue=recallQueue();
-  const c=queue.find(row=>row.lost)||queue[0];
-  if(saved?.key===key && saved.ids.every(id=>bank.some(row=>row[0]===id))){
-    if(!saved.retry && c){saved.retry=c.fen;save("session",saved);}
-    return saved;
-  }
-  const [topic,why]=insight(),t=tier();
-  const first=target[topic]||(t==="Advanced"?"sacrifice":t==="Intermediate"?"pin":"mateIn1");
-  const secondary=first==="fork"?"pin":t==="Advanced"?"mateIn3":"fork";
-  const plan={day,key,topic,why,ids:[],done:[],first,secondary};
-  const rating=level();
-  for(const motif of [first,secondary]){
-    const pool=bank.filter(r=>r[4]===motif).sort((a,b)=>Math.abs(a[3]-rating)-Math.abs(b[3]-rating)).slice(0,24);
-    for(let i=0;i<(motif===first?3:2);i++)plan.ids.push(pool[(day*5+i)%pool.length][0]);
-  }
-  if(c)plan.retry=c.fen;
-  save("session",plan);return plan;
+  seedCoach254();
+  const [defaultTopic,defaultWhy]=insight(),t=tier();
+  const primary=target[defaultTopic]||(t==="Advanced"?"sacrifice":t==="Intermediate"?"pin":"mateIn1");
+  const secondary=primary==="fork"?"pin":t==="Advanced"?"mateIn3":"fork";
+  const plan=selectDaily({bank,history:get("coach254",{games:[]}),day:calendarDay(),
+    rating:window.academyHome84?.rating||level(),defaultTopic,defaultWhy,primary,secondary,
+    queue:recallQueue(),saved:get("session")});
+  save("session",plan);
+  return plan;
+}
+function track254(plan){
+  if(!current254()||plan.day!==calendarDay()||get("session")?.key!==plan.key)return;
+  plan.started=true;
+  plan.start??=Date.now();
+  save("session",plan);
+  const {day,ids,done,focus}=plan;
+  updateCoach254({workout:{day,ids,start:plan.start,done:[...done],focus}});
 }
 function report(){
   const r=el("report84"),matches=week("played"),reviews=week("reviews").filter(x=>x.moves);
@@ -248,7 +271,15 @@ function report(){
   const rewards=add(r,"button","Profile rewards");
   rewards.onclick=()=>{page("account");el("custom82").open=true;el("custom82").scrollIntoView({block:"center"});};
 }
-let serial=0;
+let serial=0,refresh254;
+function refreshDaily254(){
+  clearTimeout(refresh254);
+  refresh254=setTimeout(()=>{if(current254()&&el("coach")?.isConnected&&active("coach"))workout()},100);
+}
+window.addEventListener("coachRestored254",e=>{if(e.detail===player254)refreshDaily254()});
+window.addEventListener("storage",e=>{if(e.key===scope+"coach254")refreshDaily254()});
+window.addEventListener("recallChanged",refreshDaily254);
+window.addEventListener("home84",refreshDaily254);
 async function workout(){
   const ticket=++serial;
   report();
@@ -260,22 +291,32 @@ async function workout(){
     const pending=plan.ids.filter(id=>!plan.done.includes(id)).map(id=>bank.find(r=>r[0]===id));
     const retry=recallQueue().find(c=>c.fen===plan.retry);
     const n=pending.length+Number(!!retry);
-    const name=window.academyHome84?.name;
-    el("day84").textContent=(name?"Welcome back, "+name:"Today’s training")+
+    el("day84").textContent="Today’s training · "+plan.done.length+" / 5 puzzles"+
       (n?" · ~"+(pending.length+3*Number(!!retry))+" min":" · Training complete ✓");
     el("goalTitle84").textContent=plan.topic;
+    el("dailyMeter254").value=plan.done.length;
+    el("tomorrow254").textContent=plan.upcoming?"Next focus from Game Review · "+plan.upcoming:"";
     el("why84").textContent=n?plan.why:"Come back tomorrow for a fresh set, or continue your lessons.";
     const list=el("session84");list.replaceChildren();
     for(const [motif,ids] of [[plan.first,plan.ids.slice(0,3)],[plan.secondary,plan.ids.slice(3)]]){
       add(list,"li",ids.filter(id=>plan.done.includes(id)).length+" / "+ids.length+" "+names[motif]);
     }
-    if(plan.retry)add(list,"li",(retry?"1":"✓")+" position from "+(retry?.lost?"a previous loss":"your game review"));
+    if(plan.retry)add(list,"li",retry?"Replay your game · "+retry.theme:"Game position no longer due");
+    const replay=el("replay254");
+    replay.hidden=!retry;
+    replay.onclick=()=>{if(retry&&current254())openDrill(retry)};
     const finish=()=>retry?openDrill(retry):page("coach");
     btn("start84",pending.length?(plan.done.length?"Resume training":"Start training"):retry?"Retry my position":"Next lesson",
-      ()=>pending.length?startPlan84(pending,id=>{
-        if(!plan.done.includes(id))plan.done.push(id);
-        if(get("session")?.key===plan.key)save("session",plan);
-      },finish):retry?finish():guide().open());
+      ()=>{
+        if(!current254())return;
+        if(plan.day!==calendarDay())return workout();
+        if(!pending.length)return retry?finish():guide().open();
+        track254(plan);
+        startPlan84(pending,id=>{
+          if(plan.ids.includes(id)&&!plan.done.includes(id))plan.done.push(id);
+          track254(plan);
+        },finish,"Today’s training · "+plan.topic);
+      });
   }catch{
     el("goalTitle84").textContent="Training set unavailable";
     el("why84").textContent="Reconnect and try again.";btn("start84","Retry",workout);
