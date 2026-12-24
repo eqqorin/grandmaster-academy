@@ -2,6 +2,8 @@
 -- predates clocks and Quick lessons, so supply only the columns used here.
 create table academy.clock_ratings(player text,pool text,rating int,played int,primary key(player,pool));
 create table gm.recall258(pupil uuid,card smallint,tries int,hits int,streak int,due timestamptz,answered timestamptz,primary key(pupil,card));
+create schema gma_stats;
+create table gma_stats.fact(uid uuid,ts timestamptz,kind text,segment text);
 \ir ../database/progress263.sql
 
 -- Account 1 already owns the sample review and one rated game.
@@ -29,6 +31,7 @@ begin
  assert not has_schema_privilege('authenticated','gma_next','usage');
  assert not has_function_privilege('anon','public.academy_progress263(text,jsonb)','execute');
  assert not has_function_privilege('anon','public.academy_family263(text,jsonb)','execute');
+ assert not has_function_privilege('anon','public.academy_outcomes264()','execute');
  perform login244(2);
  assert reject263(false,'review',x);
  assert reject263(false,'review',x||jsonb_build_object('owner',md5('2')::uuid));
@@ -117,7 +120,51 @@ begin
  assert exists(select from jsonb_array_elements(public.academy_progress263('result',x||'{"move":"c5d7","hint":false}')->'checks') h
     where h->>'key'='test2' and h->>'outcome'='assisted');
  assert public.academy_progress263('read',x)->>'today'='25';
+ -- An unsupported decision stays unsupported even if a later client
+ -- reclassifies that saved game. No transfer card is consumed.
+ perform public.academy_records245('review','{"side":"white","moves":[{"uci":"c2c4","san":"c4"}],"pgn":"1. c4 *","summary":"No topic"}');
+ perform public.academy_progress263('review',x||'{"key":"other","skill":"unsupported","pgn":"1. c4 *","side":"white","analytics":true}');
+ assert jsonb_array_length(public.academy_progress263('review',x||'{"key":"other","skill":"knight.fork","pgn":"1. c4 *","side":"white"}')->'checks')=2;
  perform login244(2);
  assert reject263(true,'read',jsonb_build_object('owner',md5('2')::uuid,'id',md5('coach263')::uuid));
+ begin perform public.academy_outcomes264();raise exception 'Non-admin accepted';
+ exception when insufficient_privilege then null;end;
+ perform login244(1,'aal1');
+ begin perform public.academy_outcomes264();raise exception 'Weak admin session accepted';
+ exception when insufficient_privilege then null;end;
+ perform login244(1);
+ assert public.academy_outcomes264()->>'suppressed'='true';
+ assert not (public.academy_outcomes264() ? 'reviewers');
+end $$;
+reset role;
+
+-- Synthetic cohort. Two unsupported, two supply failures, four nonreturns,
+-- one assisted and one missed, plus clean first attempts. Exclude a beta,
+-- an unconsented learner, an unobserved review and an immature window.
+create temp table sample264 as
+ select n,gen_random_uuid() as pupil,gen_random_uuid() as game,
+ now()-case when n=16 then interval '6 days' else interval '10 days' end as stamp
+ from generate_series(1,16) n;
+insert into auth.users(id,email_confirmed_at) select pupil,stamp from sample264;
+insert into gm.profiles(user_id,handle) select pupil,'Outcome'||n from sample264;
+insert into gm.games(id,user_id,match_key,side,mode,result,finished_at)
+ select game,pupil,'review:sample'||n,'white','import','*',stamp from sample264;
+insert into gma_stats.fact
+ select pupil,stamp,'review',case when n=13 then 'beta' else 'organic' end from sample264 where n<>15;
+insert into gma_next.review_registrations
+ select pupil,game,stamp,n not in (11,12),true,n not in (11,12),n<>14 from sample264;
+insert into gma_next.transfer_checks(pupil,ticket,game_id,skill,family,reviewed,opens,closes,started,hinted,outcome,correct,resolved)
+ select pupil,'sample',game,'finish.mate','fm1',stamp,stamp+interval '48 hours',stamp+interval '168 hours',
+ case when n<=4 then stamp+interval '48 hours' end,n=3,
+ case when n<=2 then 'clean' when n=3 then 'assisted' when n=4 then 'miss' end,
+ n<=3,case when n<=4 then stamp+interval '49 hours' end from sample264 where n<=8;
+set local role authenticated;
+do $$
+declare score jsonb;
+begin
+ perform login244(1);
+ score:=public.academy_outcomes264();
+ assert score @> '{"suppressed":false,"reviewers":12,"covered":10,"eligible":10,"available":8,"attempted":4,"clean":2}'::jsonb;
+ assert not (score ? 'pupil') and not (score ? 'game_id');
 end $$;
 reset role;

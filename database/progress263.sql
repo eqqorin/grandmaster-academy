@@ -52,6 +52,21 @@ create unique index reserved263 on gma_next.transfer_checks(pupil,family) where 
 create index source263 on gma_next.transfer_checks(game_id,ply);
 create index history263 on gma_next.transfer_checks(pupil,reviewed desc);
 
+-- Functional decision before supply selection. Reanalysis cannot replace an
+-- earlier registration or turn a missing task into a different denominator.
+create table gma_next.review_registrations(
+ pupil uuid not null, game_id uuid not null, registered timestamptz not null default now(),
+ supported boolean not null, first_review boolean not null, first_eligible boolean not null,
+ analytics boolean not null default false,
+ primary key(pupil,game_id),
+ foreign key(pupil,game_id) references gm.games(user_id,id) on delete cascade,
+ check (not first_eligible or supported)
+);
+create unique index first_review264 on gma_next.review_registrations(pupil) where first_review;
+create unique index first_eligible264 on gma_next.review_registrations(pupil) where first_eligible;
+create index cohort264 on gma_next.review_registrations(registered,pupil)
+ where analytics and (first_review or first_eligible);
+
 -- Opt-in is distinct from the earned ledger, so toggling never reissues points.
 create table gma_next.xp_preferences(
  pupil uuid primary key references auth.users(id) on delete cascade,
@@ -110,6 +125,7 @@ declare
  me uuid:=auth.uid(); k text:=args->>'key'; f text:=args->>'family'; theme text:=args->>'skill';
  gid uuid; move_no integer; rec gma_next.transfer_checks; available_family text;
  picked text; blocked text[]; ok boolean; accepted boolean:=false; rows_json jsonb;
+ new_registration boolean:=false;
 begin
  if me is null or not gma_access.valid_user() or (args->>'owner')::uuid is distinct from me
     or octet_length(args::text)>70000 then raise exception 'Check session'; end if;
@@ -123,7 +139,7 @@ begin
    on conflict(pupil) do update set enabled=excluded.enabled;
  elsif op in ('review','expose') then
   if op='review' then
-   if coalesce(k,'') !~ '^[A-Za-z0-9_-]{1,96}$' or not exists(select from gma_next.position_families where skill=theme)
+   if coalesce(k,'') !~ '^[A-Za-z0-9_-]{1,96}$' or (theme is distinct from 'unsupported' and not exists(select from gma_next.position_families where skill=theme))
     then raise exception 'Check review'; end if;
    -- Match the existing records245 content key and recheck exact ownership,
    -- side, source and saved feedback. Do not save a second copy of the PGN.
@@ -136,6 +152,13 @@ begin
    if gid is null then raise exception 'Saved review required'; end if;
    if exists(select from gma_next.transfer_checks t where t.pupil=me and t.ticket=k and t.game_id<>gid)
     then raise exception 'Review key in use';end if;
+   insert into gma_next.review_registrations(pupil,game_id,supported,first_review,first_eligible,analytics)
+   values(me,gid,theme<>'unsupported',
+     not exists(select from gma_next.review_registrations r where r.pupil=me and r.first_review),
+     theme<>'unsupported' and not exists(select from gma_next.review_registrations r where r.pupil=me and r.first_eligible),
+     coalesce((args->'analytics')='true'::jsonb,false))
+   on conflict(pupil,game_id) do nothing;
+   new_registration:=found;
    select coalesce(array_agg(value),'{}') into blocked from jsonb_array_elements_text(coalesce(args->'exclude','[]'));
   else
    if not exists(select from gma_next.position_families where family=f) then raise exception 'Check family'; end if;
@@ -154,7 +177,7 @@ begin
      update gma_next.transfer_checks set family=available_family where pupil=me and ticket=rec.ticket;
     end if;
   end loop;
-  if op='review' and not exists(select from gma_next.transfer_checks where pupil=me and game_id=gid) then
+  if new_registration and theme<>'unsupported' then
    available_family:=gma_next.available(me,theme);
    if available_family is not null then
     insert into gma_next.transfer_checks(pupil,ticket,game_id,ply,skill,family)
@@ -202,6 +225,47 @@ begin
 end $$;
 revoke all on function public.academy_progress263(text,jsonb) from public,anon,authenticated;
 grant execute on function public.academy_progress263(text,jsonb) to authenticated;
+
+-- Fixed UTC window and no filters, IDs, dates of individual activity or
+-- per-student detail. The original review must also appear in the existing
+-- consent-aware organic analytics view, on its original save timestamp.
+create function public.academy_outcomes264() returns jsonb
+language plpgsql stable security definer set search_path='' set timezone='UTC' as $$
+declare cutoff date:=(now() at time zone 'UTC')::date-7; counts record; shape jsonb;
+begin
+ if not exists(select from gma_access.staff where user_id=auth.uid())
+  or auth.jwt()->>'aal' is distinct from 'aal2' or not gma_access.valid_user()
+  then raise insufficient_privilege;end if;
+ with cohort as (
+  select r.first_review,r.first_eligible,r.supported,
+    t.reviewed=r.registered and not (t.outcome is not distinct from 'expired' and t.resolved<t.opens) as delivered,
+    t.started>=r.registered+interval '48 hours' and t.started<=r.registered+interval '168 hours'
+    and t.resolved>=t.started and t.resolved<=r.registered+interval '168 hours'
+    and t.outcome in ('clean','miss','assisted') as attempted,
+    t.outcome='clean' and not t.hinted and t.correct as clean
+  from gma_next.review_registrations r
+  join gm.games g on g.user_id=r.pupil and g.id=r.game_id
+  left join gma_next.transfer_checks t on t.pupil=r.pupil and t.game_id=r.game_id
+  where r.analytics and (r.first_review or r.first_eligible)
+   and r.registered>=(cutoff-28)::timestamptz and r.registered<cutoff::timestamptz
+   and exists(select from gma_stats.fact a where a.uid=r.pupil and a.ts=g.finished_at
+    and a.kind='review' and a.segment='organic')
+ )
+ select count(*) filter(where first_review) reviewers,
+  count(*) filter(where first_review and supported) covered,
+  count(*) filter(where first_eligible) eligible,
+  count(*) filter(where first_eligible and delivered) available,
+  count(*) filter(where first_eligible and attempted) attempted,
+  count(*) filter(where first_eligible and attempted and clean) clean
+ into counts from cohort;
+ shape:=jsonb_build_object('from',cutoff-28,'through',cutoff-1,'minimum',10);
+ if counts.reviewers<10 or counts.eligible<10 then
+  return shape||jsonb_build_object('suppressed',true);
+ end if;
+ return shape||jsonb_build_object('suppressed',false)||to_jsonb(counts);
+end $$;
+revoke all on function public.academy_outcomes264() from public,anon,authenticated;
+grant execute on function public.academy_outcomes264() to authenticated;
 
 -- Optional scopes. A new revision is issued on every change, and a closed
 -- relationship cascades through consent history, acknowledgments and grants.
@@ -389,6 +453,7 @@ grant execute on function public.academy_family263(text,jsonb) to authenticated;
 alter table gma_next.position_families enable row level security;
 alter table gma_next.family_exposures enable row level security;
 alter table gma_next.transfer_checks enable row level security;
+alter table gma_next.review_registrations enable row level security;
 alter table gma_next.xp_preferences enable row level security;
 alter table gma_next.xp_events enable row level security;
 alter table gma_next.link_scopes enable row level security;

@@ -20,6 +20,14 @@ Coach game reports require a separate 30-day grant per game. In Family and coach
 
 Historical ratings begin with new increases in the authoritative pool game counter. Reports show at most twelve samples per pool from the last 90 days. No history is inferred from current totals. Skill suggestions use up to 120 recorded practice attempts from the same period. Repeated attempts count as practice. The coach reviews the recommendation and confirms the assignment manually.
 
+## Seven-day application scorecard
+
+Register each completed standard review with the confirmed learner side, including `skill: "unsupported"` when the review has no matching objective. Only set `analytics: true` with consent. The functional registration remains necessary for deduplication and scheduling regardless of consent. The first registration fixes eligibility before supply selection. Reclassifying the same game later cannot change the first decision.
+
+The administrator calls `academy_outcomes264()` with an empty JSON object and an MFA-verified session. The response covers 28 complete UTC registration days, ending before the seven days needed for observation. Only opted-in registrations with an organic review in `gma_stats.fact` at the original save timestamp count. Unsynced reviews, missing analytics, administrators and beta participants are outside this measurement. The server suppresses all counts if either cohort has fewer than ten people. There are no per-student outputs or arbitrary filters.
+
+Coverage divides supported first registrations by all first registrations. A learner whose first supported review comes later enters the eligible cohort on that later date. Availability counts checks reserved at registration and still available at opening. Divide available, attempted and clean by all eligible first registrations, including those without tasks or return visits. Attempts include assisted and incorrect responses. Clean credit requires an unaided first answer within hours 48 through 168, excluding the closing instant. Only show accuracy among attempts when at least ten people attempted. Registration starts when the server receives the request, which can be later than offline play.
+
 ## Release checks and incident response
 
 Check duplicate events, session changes, access after revocation, stale permissions, disabled XP and monthly boundaries before widening. Monitor failures of both RPCs and verify clock writes, lesson saves and recall updates after applying the migration. Do not log PGNs, move arrays, session identifiers or private notes.

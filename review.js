@@ -1066,7 +1066,7 @@
             : " moves analyzed · Depth ") +
           analyzedDepth + (cached?" · Cached":""),
       );
-      if (!touched && !E("gameReview").classList.contains("hidden")) {
+      if (!touched && !E("gameReview").classList.contains("hidden") && !E("gameReview").classList.contains("try264")) {
         const mobile = matchMedia("(max-width:800px)").matches;
         revealMove(list.querySelector("[aria-current]"));
         const anchor = mobile ? stage : E("gameReview");

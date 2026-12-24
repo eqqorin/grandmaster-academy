@@ -687,7 +687,11 @@ if(devices){
       }
      }catch{/* Retain the standard engine note if the optional module is offline. */}
     }
-    if(signedIn()&&!window.inMatch&&window.academyLocalProfile===owner)devices.submit('review',data).catch(()=>{});
+    if(signedIn()&&!window.inMatch&&window.academyLocalProfile===owner){
+     const key=crypto.randomUUID();
+     window.dispatchEvent(new CustomEvent('reviewKey264',{detail:{key,data,result,rows,side}}));
+     devices.submit('review',data,key).catch(()=>{});
+    }
    }catch{}
  });
  for(const event of ['online','focus','pageshow','syncReady99'])window.addEventListener(event,resume);

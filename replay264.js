@@ -1,6 +1,9 @@
 import {Chess} from './assets/chess.mjs';
 import {progress263} from './learning244.js';
-import {catalog,pick,position,signature,seenIn,due,titles,label} from './decisions264.mjs';
+import {enabled} from './signals125.js?v=125';
+import {mountHabits} from './habits264.mjs';
+import {mountPath} from './path264.mjs';
+import {catalog,pick,seenIn,due,titles,label} from './decisions264.mjs';
 import {el,get,save} from './state84.js?v=84';
 
 const account=window.academyLocalProfile;
@@ -29,6 +32,7 @@ function clearReview(){
 }
 function stop(){
  revision++;request++;refresh++;clearReview();training.replaceChildren();training.hidden=true;summary=null;
+ el('habits264').replaceChildren();el('path264').replaceChildren();
 }
 for(const event of ['identityChanged','liveStart'])window.addEventListener(event,stop);
 function board(root,card,check){
@@ -208,6 +212,7 @@ async function drain(){
   for(const rec of pendingChecks()){
    if(!valid())break;
    const {at,...payload}=rec;
+   payload.analytics=payload.analytics===true&&enabled();
    try{
     const response=await progress263('review',payload);
     if(!valid()||!Array.isArray(response.checks))break;
@@ -215,34 +220,38 @@ async function drain(){
     save('ready264',pendingChecks().filter(r=>r.key!==payload.key));
     const check=response.checks.find(c=>c.key===payload.key||c.game===response.game);
     if(active?.key===payload.key&&check)updateStatus('Saved to your account · '+(check.outcome?'Check completed':('New position opens '+fmt(check.opens))));
+    if(active?.key===payload.key&&!check&&payload.skill!=='unsupported')updateStatus('Saved to your account. No fresh check for this skill yet. Continue with daily practice.');
     if(!training.querySelector('.exercise243'))renderProgress();
    }catch{if(valid()&&active?.key===payload.key)updateStatus('Review saved · follow-up waiting to sync.')}
   }
  }finally{syncing=false}
 }
+// Keep just the task metadata while the existing device outbox owns the PGN.
+// Both consent and review identity are checked again after its receipt arrives.
+function intents(){
+ const list=get('intent264',[]);
+ return Array.isArray(list)?list.filter(r=>r?.at>Date.now()-7*86400000):[];
+}
+window.addEventListener('reviewKey264',({detail:{key,data,result,rows,side}})=>{
+ if(!valid())return;
+ const current=!!active&&active.side===side&&active.moves===data.moves.map(m=>m.uci).join(',');
+ if(current)active.key=key;
+ if(!['1-0','0-1','1/2-1/2'].includes(result))return;
+ const card=current?active.card:null;
+ const supported=card?.skill&&!card.positive;
+ const intent={key,skill:supported?card.skill:'unsupported',ply:supported?card.ply:undefined,
+  analytics:enabled()&&rows[0].fen===new Chess().fen(),exclude:seenIn(rows),at:Date.now()};
+ save('intent264',[...intents(),intent].slice(-40));
+});
 window.addEventListener('savedDecision264',({detail})=>{
  if(!valid()||detail.receipt?.ack!==detail.key)return;
  const {key,data}=detail;
- const current=!!active&&active.side===data.side?.[0]&&active.moves===data.moves?.map(m=>m.uci).join(',');
- if(current){active.key=key;updateStatus('Saved to your account');}
- const result=current?active.result:data.result;
- if(!['1-0','0-1','1/2-1/2'].includes(result)){
-  if(current)updateStatus('Review saved · include a final game result to schedule a new position.');
-  return;
- }
- try{
-  let card=current&&active.card,exclude=current?active.exclude:[];
-  if(!current){
-   const m=data.feedback?.moments?.[0];if(!m||!data.start)return;
-   const game=new Chess(data.start),rows=[];
-   for(const item of data.moves){rows.push({fen:game.fen()});game.move(item.uci)}
-   const p=position(rows[m.ply-1].fen,m.san,m.best,m.san===m.best?0:1);
-   if(p)card={...p,ply:m.ply};exclude=seenIn(rows);
-  }
-  if(!card?.skill||card.positive)return;
-  queueReview({key,skill:card.skill,pgn:data.pgn,side:data.side,ply:card.ply,exclude});
-  drain();
- }catch{}
+ const info=intents().find(r=>r.key===key);
+ if(active?.key===key)updateStatus(info?'Saved to your account':'Review saved. Include a final game result to schedule a new position.');
+ if(!info)return;
+ queueReview({...info,pgn:data.pgn,side:data.side});
+ save('intent264',intents().filter(r=>r.key!==key));
+ drain();
 });
 function renderProgress(){
  if(!summary||!valid()||!Array.isArray(summary.checks))return;
@@ -251,6 +260,7 @@ function renderProgress(){
  const clean=count.filter(c=>c.outcome==='clean');
  message(el('continue264'),next?'Try a new position':waiting?'Practice · check scheduled':'Today’s training');
  if(!here('coach'))return;
+ mountHabits(el('habits264'),summary);
  training.hidden=false;training.replaceChildren();
  const top=node(training,'div',null,'bar264');
  node(top,'strong','From your reviews');
@@ -307,6 +317,7 @@ window.addEventListener('visit',e=>{
  request++;
  if(e.detail!=='gameReview'){opened=false;el('gameReview').classList.remove('try264');const box=panel.children[1];if(box){box.hidden=true;box.replaceChildren();const b=panel.querySelector('button');b.textContent='Try on the board';b.setAttribute('aria-expanded','false')}}
  if(e.detail!=='coach'){training.replaceChildren();training.hidden=true}
+ if(e.detail==='coach'&&valid()){mountPath(el('path264'));mountHabits(el('habits264'),summary||{checks:[]})}
  if(['home','coach'].includes(e.detail)){renderProgress();load();drain()}
 });
 window.addEventListener('online',()=>{drain();if(here('coach')&&!training.querySelector('.exercise243'))load()});

@@ -1,0 +1,28 @@
+#apply264 .habits264 {
+ display:grid;gap:10px;min-width:0;overflow-wrap:anywhere;
+ padding-block:14px;margin-block:12px;border-block:1px solid var(--ui-line);
+ font-variant-numeric:tabular-nums
+}
+#apply264 .habits264 small {display:block;font-size:13px;line-height:1.5;color:var(--ui-muted)}
+#apply264 .habitBar264,#apply264 .habitBar264 label {
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;font-weight:600
+}
+#apply264 .habitBar264 {justify-content:space-between}
+#apply264 .habitBar264 select {
+ width:auto;min-height:44px;max-width:100%;padding:7px 10px;
+ font-size:16px;color:var(--ui-text);background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:8px
+}
+#apply264 .habitBar264 :is(select,button):focus-visible {outline:3px solid var(--ui-accent);outline-offset:2px}
+#apply264 .habitDays264 {
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;
+ list-style:none;padding:0;margin:0
+}
+#apply264 .habitDays264 li {
+ display:grid;gap:2px;justify-items:center;min-width:0;margin:0;padding:5px 0;
+ font-size:13px;line-height:1.35;border:1px solid var(--ui-line);border-radius:7px
+}
+#apply264 .habitDays264 [aria-current] {border-color:currentColor;border-width:2px;padding-block:4px}
+#apply264 .habitDays264 .done264 {background:var(--soft94);color:var(--ui-accent)}
+#apply264 .habitBadges264 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+#apply264 .habitBadges264>div {padding-inline-start:10px;border-inline-start:3px solid var(--ui-line)}
+#apply264 .habitBadges264 .earned264 {border-color:var(--ui-accent)}

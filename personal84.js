@@ -1,5 +1,6 @@
 import {connectRecall} from "./recall258.js";
 import {renderMonthly262,renderWeekly,dailyGoals259,renderGoals259} from "./weekly257.mjs";
+import {studyRating264} from './path264.mjs';
 import {mergeCoach254} from "./devices246.js";
 import {calendarDay,selectDaily,dailyBank264,topicMotifs264,motifNames264} from "./daily254.mjs";
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
@@ -156,7 +157,7 @@ const sum=(list,k)=>list.reduce((n,r)=>n+Number(r[k]||0),0);
 const level=()=>get("rating",800);
 let focus258="";
 if(el("recall258"))connectRecall(el("recall258"),current254,()=>({
- focus:focus258,rating:Math.max(100,Math.min(4000,Math.round(window.academyHome84?.rating||level())||800))
+ focus:focus258,rating:Math.max(100,Math.min(4000,Math.round(studyRating264(window.academyHome84?.rating||level()))||800))
 }));
 function tier(){
   const v=el("layout84").value;
@@ -242,7 +243,7 @@ function build(bank,weeklyTopic,supportTopic){
   const primary=target[defaultTopic]||(t==="Advanced"?"sacrifice":t==="Intermediate"?"pin":"mateIn1");
   const secondary=primary==="fork"?"pin":t==="Advanced"?"mateIn3":"fork";
   const plan=selectDaily({bank,weeklyTopic,supportTopic,history:get("coach254",{games:[]}),day:calendarDay(),
-    rating:window.academyHome84?.rating||level(),defaultTopic,defaultWhy,primary,secondary,
+    rating:studyRating264(window.academyHome84?.rating||level()),defaultTopic,defaultWhy,primary,secondary,
     queue:recallQueue(),saved:get("session")});
   save("session",plan);
   return plan;
@@ -319,6 +320,7 @@ function refreshDaily254(){
 window.addEventListener("coachRestored254",e=>{if(e.detail===player254)refreshDaily254()});
 window.addEventListener("storage",e=>{if(e.key===scope+"coach254")refreshDaily254()});
 window.addEventListener("recallChanged",refreshDaily254);
+window.addEventListener("studyLevel264",refreshDaily254);
 window.addEventListener("home84",refreshDaily254);
 let midnight259;
 async function workout(){

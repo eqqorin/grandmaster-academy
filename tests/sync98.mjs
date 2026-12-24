@@ -6,6 +6,8 @@ test("Academy practice, public study and transfer integrity",async()=>{
  await import("./decisions264.mjs");
  await import("./public263.mjs");
  await import("./skills264.mjs");
+ await import("./path264.mjs");
+ await import("./habits264.mjs");
 });
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
