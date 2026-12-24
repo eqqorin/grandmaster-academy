@@ -64,6 +64,10 @@ test("mate length is separate from preserving the win or allowing mate", () => {
     assert.equal(row.label,n>3?"Excellent":"Best move");
     assert.match(row.reason,/mate in/);
   }
+  const winning=simple(0,10,{prev});
+  assert.equal(winning.label,"Excellent");
+  assert.match(winning.reason,/kept a winning advantage/);
+  assert.equal(simple(0,3,{prev}).label,"Good");
   const miss=simple(0,0,{prev});
   assert.equal(miss.label,"Miss");
   assert.match(miss.reason,/e4 forced mate in 3/);

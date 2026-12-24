@@ -44,7 +44,31 @@ let version = 0,
   view = "",
   authRev = 0;
 const friendsRoot = el("circle");
+let counts266 = new Map();
+function updateMessages266(peers) {
+  counts266 = peers;
+  if(view!=="circle")return;
+  const roster=cards.querySelector(".roster266"),extra=cards.querySelector(".extra266");
+  if(!roster || !extra)return;
+  // The standard social list is capped. Never show a badge for an unread
+  // conversation that can't be reached even on a large account.
+  const listed=new Set([...roster.querySelectorAll("[data-handle266]")].map(r=>r.dataset.handle266));
+  const missing=[...peers.values()].filter(p=>p.unread>0 && !listed.has(p.handle));
+  const key=JSON.stringify(missing.map(p=>p.handle));
+  if(extra.dataset.key===key)return;
+  extra.dataset.key=key;
+  extra.hidden=!missing.length;
+  extra.replaceChildren();
+  if(!missing.length)return;
+  add(extra,"h3","More unread conversations");
+  for(const p of missing){
+    const line=row(extra);
+    add(line,"strong",p.handle);
+    direct266.attach(line,p.handle);
+  }
+}
 const direct266=friendMessages266({
+  onCounts:updateMessages266,
   block:handle=>call("block",{name:handle}),
   refreshFriends:()=>{activity.refresh();if(view==="circle")friends()}
 });
@@ -136,7 +160,7 @@ window.addEventListener("friendBlocked112",()=>{
 });
 const cards = add(friendsRoot, "div", "", "panel stack66 friends266");
 friendsRoot.querySelector("h2").after(cards);
-// Show only structured game invitations. No inbox, free text, or chat polling.
+// Keep structured game invitations separate from private text messages.
 async function loadDuels265(root,ticket){
   const current=()=>ticket===version && signedIn() && root.isConnected && view==="circle" && !window.inMatch;
   try{
@@ -209,6 +233,8 @@ async function friends() {
       }
     };
     const friends266=data.items.filter(p=>p.friend&&!p.blocked);
+    const extra=add(cards,"section","","extra266");
+    extra.hidden=true;
     const roster=add(cards,"div","","roster266");
     if(friends266.length){
       const find=add(roster,"input");
@@ -275,6 +301,7 @@ async function friends() {
       }
     }
     cards.append(options);
+    updateMessages266(counts266);
   } catch (e) {
     if (ticket === version) {
       cards.replaceChildren();

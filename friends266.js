@@ -31,7 +31,7 @@ const notices={
   blocked:"Message blocked for safety. Leave out contact information and unsafe language.",
   unavailable:"This conversation is unavailable. You must both follow each other to message."
 };
-export function friendMessages266({block,refreshFriends}){
+export function friendMessages266({block,refreshFriends,onCounts}){
   const owner=window.academyLocalProfile;
   const active=()=>!!owner&&owner!=="guest"&&window.academyLocalProfile===owner&&signedIn()&&!window.inMatch;
   const visible=()=>active()&&!document.hidden&&navigator.onLine;
@@ -44,6 +44,7 @@ export function friendMessages266({block,refreshFriends}){
   let peers=new Map(),generation=0,timer,session,total=0;
   const paint=()=>{
     unread(document.getElementById("friendsTab266"),total);
+    onCounts?.(peers);
     for(const b of document.querySelectorAll("#circle button[data-dm266]")){
       const item=peers.get(b.dataset.dm266);
       unread(b,item?.unread);
@@ -83,13 +84,16 @@ export function friendMessages266({block,refreshFriends}){
     const tools=el(modal,"div",null,"privacy266");
     const mute=makeButton(tools,s.muted?"Unmute":"Mute",()=>execute("mute",{muted:!s.muted}));
     const stop=makeButton(tools,"Block",async()=>{
-      if(!valid()||s.busy||!confirm("Block "+handle+"? This ends the friendship and clears shared messages and puzzle invitations for both players."))return;
-      s.version++;s.busy=true;clearTimeout(s.poll);controls();
+      if(!valid()||!visible()||s.busy||!confirm("Block "+handle+"? This ends the friendship and clears shared messages and puzzle invitations for both players."))return;
+      const token=++s.version;
+      s.busy=true;clearTimeout(s.poll);controls();
       try{
         await block(handle);
-        if(valid()){modal.close();refreshFriends()}
+        if(valid()&&s.version===token){modal.close();refreshFriends()}
       }catch{
-        if(valid()){s.busy=false;note.textContent="Couldn’t confirm the block. Try again.";controls();poll()}
+        if(valid()&&s.version===token){
+          s.busy=false;conceal("Couldn't confirm the block. Try again.");controls();poll();
+        }
       }
     });
     const feed=el(modal,"div",null,"feed266");
@@ -125,10 +129,11 @@ export function friendMessages266({block,refreshFriends}){
     modal.onclose=dispose;
     function controls(){
       mute.textContent=s.muted?"Unmute":"Mute";
-      mute.disabled=stop.disabled=s.busy;
-      input.disabled=!s.ready||s.busy||s.muted;
+      stop.disabled=s.busy||!visible();
+      mute.disabled=stop.disabled||(!s.ready&&!s.muted);
+      input.disabled=!s.ready||s.busy||s.muted||!visible();
       send.disabled=input.disabled||!input.value.trim();
-      form.hidden=s.muted||!!s.unavailable;
+      form.hidden=!s.ready||s.muted||!!s.unavailable;
       for(const b of feed.querySelectorAll("button"))b.disabled=s.busy;
     }
     function draw(items,scroll){
@@ -164,21 +169,44 @@ export function friendMessages266({block,refreshFriends}){
       s.ready=false;s.key=undefined;
       feed.replaceChildren();note.textContent=copy;
     }
+    // Keep the draft and retry nonce only in this dialog. Late replies,
+    // including writes with an unknown outcome, must not repaint the feed.
+    s.pause=()=>{
+      ++s.version;clearTimeout(s.poll);s.busy=false;
+      conceal(navigator.onLine?"Checking conversation access.":"Offline. Messages will refresh when you reconnect.");
+      controls();
+    };
     async function execute(op,extra={},background=false){
       if(!valid()||s.busy)return;
+      if(!visible())return s.pause();
       clearTimeout(s.poll);
       const token=++s.version;
       if(!background){s.busy=true;controls()}
-      const current=()=>valid()&&s.version===token;
+      const current=()=>session===s&&modal.open&&s.version===token;
       let focus=false,reload=false;
       try{
+        if(op==="send")s.unconfirmed=true;
         const result=await api(op,{handle,...extra});
         if(!current())return;
+        if(!visible())return s.pause();
         if(result.error){
           const copy=notices[result.error]||"Try again in a moment.";
           if(result.error==="unavailable"){
-            s.unavailable=true;conceal(copy);
+            // A thread may open before the first badge refresh learns our
+            // mute state. Only the caller's own mute is disclosed.
+            conceal(copy);controls();
+            const roster=await api("read");
+            if(!current())return;
+            if(!visible())return s.pause();
+            if(!Array.isArray(roster.items))throw Error();
+            s.muted=roster.items.some(p=>p.handle===handle&&p.muted===true);
+            s.unavailable=!s.muted;
+            const peer=peers.get(handle);if(peer)peer.muted=s.muted;
+            if(s.muted)conceal("Muted. Unmute to reopen this conversation.");
+          }else if(op==="thread"){
+            conceal(copy);
           }else note.textContent=copy;
+          if(op==="send")s.unconfirmed=false;
           return;
         }
         if(op==="mute"){
@@ -190,19 +218,21 @@ export function friendMessages266({block,refreshFriends}){
           return;
         }
         if(result.handle!==handle||!Array.isArray(result.items))throw Error();
-        s.ready=true;
+        const refreshed=!s.ready;
+        s.ready=true;s.muted=false;s.unavailable=false;
         if(op==="send"){
-          input.value="";s.pending=null;focus=true;
+          input.value="";s.pending=null;s.unconfirmed=false;focus=true;
         }
-        if(!background||s.disconnected)note.textContent=op==="report"?"Reported to Academy support.":"";
-        s.disconnected=false;
+        if(!background||refreshed)note.textContent=op==="report"?"Reported to Academy support.":
+          s.unconfirmed?"Delivery unconfirmed. Retry unchanged to avoid a duplicate.":"";
         draw(result.items,op==="send");
         const peer=peers.get(handle);
+        if(peer)peer.muted=false;
         if(peer?.unread){total=Math.max(0,total-peer.unread);peer.unread=0;paint()}
       }catch{
         if(!current())return;
-        s.disconnected=true;
-        note.textContent=op==="send"?"Delivery unconfirmed. Retry unchanged to avoid a duplicate.":op==="thread"?"Can’t refresh messages. Reconnecting…":"Couldn’t confirm that change. Please retry.";
+        conceal(op==="send"?"Delivery unconfirmed. Retry unchanged to avoid a duplicate.":
+          op==="thread"?"Can't refresh messages. Reconnecting.":"Couldn't confirm that change. Please retry.");
       }finally{
         if(current()){
           s.busy=false;controls();poll();
@@ -211,7 +241,11 @@ export function friendMessages266({block,refreshFriends}){
         }
       }
     }
-    s.resume=()=>{if(valid()&&!s.muted&&!s.unavailable&&visible())execute("thread",{},true)};
+    s.resume=()=>{
+      if(!valid()||!visible()||s.busy)return;
+      s.muted=false;s.unavailable=false;
+      execute("thread");
+    };
     input.oninput=controls;
     input.onkeydown=e=>{
       if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){
@@ -228,8 +262,7 @@ export function friendMessages266({block,refreshFriends}){
     modal.showModal();
     keyboard?.addEventListener("resize",size);keyboard?.addEventListener("scroll",size);
     size();controls();
-    if(s.muted)conceal("Muted. Unmute to reopen this conversation.");
-    else execute("thread");
+    if(visible())s.resume();else s.pause();
   }
   function attach(root,handle){
     const b=makeButton(root,"Message",()=>open(handle,b),"write266");
@@ -243,11 +276,11 @@ export function friendMessages266({block,refreshFriends}){
     peers.clear();total=0;paint();
   }
   function foreground(){
-    if(!visible()){clearTimeout(timer);clearTimeout(session?.poll);return}
+    if(!visible()){++generation;clearTimeout(timer);session?.pause();return}
     if(session)session.resume();else read();
   }
   document.addEventListener("visibilitychange",foreground);
-  for(const event of ["academyReady","online","pageshow"])window.addEventListener(event,foreground);
+  for(const event of ["academyReady","online","offline","pageshow"])window.addEventListener(event,foreground);
   for(const event of ["liveStart","identityChanged","pagehide"])window.addEventListener(event,suspend);
   window.addEventListener("visit",e=>{
     if(e.detail!=="circle")session?.modal.close();

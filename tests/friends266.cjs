@@ -24,7 +24,7 @@ module.exports = async function checkFriends(page, fit) {
     const {op,args} = req.postDataJSON();
     requests.push({op,args});
     const reply = json => route.fulfill({headers,json});
-    if (op === 'read') return reply({items:[{handle,muted,unread}],unread});
+    if (op === 'read') return reply({items:[{handle,muted,unread},{handle:'OverflowFriend',muted:false,unread:1}],unread:unread+1});
     if (op === 'mute') {
       muted = args.muted;
       return reply({muted});
@@ -71,6 +71,8 @@ module.exports = async function checkFriends(page, fit) {
       assert.match(await tab.innerText(), /Friends/);
       await tab.click();
       await message.waitFor();
+      await friends.getByRole('button',{name:'Message OverflowFriend',exact:true}).waitFor();
+      await friends.locator('[data-dm266="TestFriend"][data-unread="1"]').waitFor();
       assert.equal(await tab.getAttribute('aria-current'),'page');
       assert.equal(await page.locator(retired).count(),0);
       await fit('Friends '+width);

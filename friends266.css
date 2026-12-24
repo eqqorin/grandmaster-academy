@@ -21,6 +21,7 @@ body #circle .friends266{margin-block:12px;max-width:100%;padding:clamp(10px,2.4
 body #circle .friends266 strong{margin-inline-end:auto;font-size:17px}
 body #circle .friends266 :is(button,input,summary){min-height:44px;box-sizing:border-box}
 body #circle .friends266 :is(.social66,.actions266>div){display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+body #circle .friends266 .extra266 strong{overflow-wrap:anywhere}
 body #circle .friends266 .roster266 input{width:100%;max-width:100%;font-size:16px;padding-inline:12px}
 body #circle .friends266 .roster266 h3{font:700 14px/1.4 system-ui;margin:12px 0 0;color:var(--ui-muted)}
 body #circle .friends266 .friend266:not([hidden]){

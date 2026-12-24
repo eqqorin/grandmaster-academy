@@ -85,7 +85,7 @@ export function mountComparison266({root,summary,rows,headers,depth,apply}){
  node(methodology,"summary","How grades and accuracy work");
  node(matrix,"small","Estimated accuracy at depth "+depth+" · not a rating estimate.");
  node(methodology,"p","We compare your move with the engine’s top move at the same depth. Changes near an even position matter more than similar changes in a decided game.");
- node(methodology,"p","The percentage averages move scores. Only legal choices count. A dash means there were no decisions to score. The grade can change with deeper analysis.");
+ node(methodology,"p","The percentage averages move scores. Moves with only one legal reply are excluded. A dash means there were no decisions to score. The grade can change with deeper analysis.");
  for(const [label,,copy] of labels266){
   const line=node(methodology,"p");node(line,"strong",label+"  ");line.append(copy);
  }

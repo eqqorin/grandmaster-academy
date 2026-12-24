@@ -517,7 +517,8 @@
   function showBoard() {
     if (E("gameReview").classList.contains("hidden")) return;
     const rect = stage.getBoundingClientRect();
-    if (rect.top < 0 || rect.bottom > innerHeight - 66)
+    const inset=parseFloat(getComputedStyle(stage).scrollMarginTop)||0;
+    if (rect.top < inset || rect.bottom > innerHeight - 66)
       stage.scrollIntoView({ block: "start" });
   }
   function changeMode(next) {
@@ -717,6 +718,9 @@
     }
   }
   function applyFilter(category,side=""){
+    // A count below the practice board should bring the game back into view.
+    if(E("gameReview").classList.contains("try264"))
+      E("gameReview").querySelector("#moment264 .bar264 button[aria-expanded=true]")?.click();
     const prior=chosen;
     filter=category;
     filterSide=side;

@@ -99,6 +99,10 @@ export function grade266({prev, next, played, move, book, highlight, legalCount,
 
   // Miss is reserved for a lost win or mating line with no clear disadvantage.
   // Throwing a won position into a losing one is instead a blunder.
+  if (mate && actual.score >= 2.5) {
+    return grade(loss < 0.15 ? "Excellent" : "Good",
+      "You kept a winning advantage. " + best + " forced mate in " + prev.mate + ".", loss);
+  }
   if ((mate || (prev.score >= 2.5 && actual.score <= 0.8)) && actual.score >= -0.35) {
     const reason = mate ? best + " forced mate in " + prev.mate + "." :
       best + " kept a winning advantage.";
