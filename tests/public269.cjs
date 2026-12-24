@@ -43,6 +43,15 @@ module.exports = async function public269(browser, width, base) {
       for (const path of ['/contact/', '/programs/', '/cookies/']) {
         assert.ok(result.links.includes(path), location + ' footer missing ' + path);
       }
+      if (route === '/blog/') {
+        const posts=page.locator('[data-post]:visible');
+        assert.equal(await posts.count(),6);
+        await page.locator('[data-filter="5"]').click();
+        assert.equal(await posts.count(),1);
+        assert.match(await posts.innerText(),/stalemate/);
+        await page.locator('[data-filter="0"]').click();
+        assert.equal(await posts.count(),6);
+      }
       if (route === '/coaches/') {
         const profile = page.locator('.coach-profile');
         assert.ok(await profile.isVisible(), location);
@@ -51,6 +60,18 @@ module.exports = async function public269(browser, width, base) {
       }
       if (route === '/contact/') {
         assert.ok(await page.locator('form#contact269').isVisible(), location + ' contact form');
+      }
+      if (route === '/contact/') {
+        await page.locator('#message').fill('Help with f7 & a club lesson');
+        await page.locator('#contact269 button[type=submit]').click();
+        const link=page.locator('#openMail');
+        assert.ok(await link.isVisible());
+        const email=new URL(await link.getAttribute('href'));
+        assert.equal(email.protocol,'mailto:');
+        assert.equal(email.pathname,'Eqqorin@gmail.com');
+        assert.equal(email.searchParams.get('body'),'Help with f7 & a club lesson');
+        await page.locator('#editMail').click();
+        assert.equal(await link.isVisible(),false);
       }
       if (route === '/resources/') {
         const link = page.locator('a[download][href="/resources/training-sheet.txt"]');
