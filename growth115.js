@@ -10,7 +10,7 @@ import { mountRewards115 } from "./rewards115.js?v=128";
 
 const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 const player=el("growth115"), socials=el("socials138");
-let admin;
+let admin,adminPanel;
 const dialogs=[player,socials];
 const headings={rewards:"Academy titles",referrals:"Invite friends",
   analytics:"Player analytics"};
@@ -116,7 +116,7 @@ el("openSocials138").onclick=()=>{
 };
 function open(tab,studio=false){
   const manager=Object.hasOwn(adminTabs,tab);
-  if(!ready||!signedIn()||window.inMatch||!Object.hasOwn(renderers,tab)||(manager&&(!admin?.isConnected||el("adminPanel").hidden)))return;
+  if(!ready||!signedIn()||window.inMatch||!Object.hasOwn(renderers,tab)||(manager&&(!admin || !adminPanel?.isConnected || adminPanel.hidden)))return;
   const dlg=manager?admin:player;
   let top=dlg.querySelector(".heading115");
   if(!top){
@@ -163,6 +163,7 @@ function closeDialogs(){
 }
 dialogs.forEach(bindDialog);
 onDashboard(panel=>{
+  adminPanel=panel;
   admin=el("admin115");
   bindDialog(admin);
   dialogs.push(admin);
