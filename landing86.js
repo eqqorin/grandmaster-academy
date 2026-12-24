@@ -295,15 +295,29 @@
 
   // Reuse the review positions from White's side without loading the member app.
   {
-    const dialog=el("mateDemo");
+    const dialog=el("inline240");
     const track=step=>import("./growth240.js").then(m=>m.log(step)).catch(()=>{});
     if(!protectedLink&&!location.hash)import("./growth240.js").then(m=>m.start()).catch(()=>{});
     el("tryMate").addEventListener("click",()=>track("cta"));
     el("tryMate").onclick=()=>{
-      dialog.scrollIntoView({block:"center"});
+      if(document.querySelector("dialog[open]"))return;
+      const panel=node("dialog"),spot=document.createComment("inline puzzle");
+      panel.id="mateDemo";
+      panel.setAttribute("aria-labelledby","mateTitle");
+      const close=node("button","×");
+      close.id="closeMate";close.setAttribute("aria-label","Close");
+      close.onclick=()=>panel.close();
+      dialog.querySelector(".mateRow").append(close);
+      dialog.before(spot);
+      root.append(panel);
+      panel.append(dialog);
+      openPreview(panel,el("tryMate"),()=>{
+        close.remove();spot.replaceWith(dialog);panel.remove();
+      });
       (solved?reset:board.querySelector('[tabindex="0"]')).focus({preventScroll:true});
     };
 
+    el("start240").addEventListener("click",()=>dialog.closest("dialog")?.close());
     const board=dialog.querySelector("#mateBoard");
     const status=dialog.querySelector("#mateStatus");
     const reset=dialog.querySelector("#resetMate");

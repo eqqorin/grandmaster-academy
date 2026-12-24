@@ -22,8 +22,7 @@ export function initPlan(first,plan){
  const done=()=>{card.remove();try{localStorage.removeItem(store)}catch{}};
  for(const e of ["solved123","puzzleSolved125","studySolved66","lessonFinished125","openingFinished125","trioSolved125","rushSolved125","botFinished125"])
   window.addEventListener(e,()=>{send("trained");done()},{once:true});
- const highlights=get("trainSummary");
- if(highlights)new MutationObserver(()=>{if(!highlights.hidden&&highlights.isConnected)send("reviewed")}).observe(highlights,{attributes:true,attributeFilter:["hidden"]});
+ window.addEventListener("review66",()=>send("reviewed"),{once:true});
  if(plan&&get("dashboard62")){
    const [route,title,tip]=goals[plan.goal]||goals.balanced;
    card.className="panel plan240";

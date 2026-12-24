@@ -114,7 +114,7 @@ test('a returning player gets compatible drawing controls before the new worker 
   await send('install');
   // The previous worker serves its cached, unversioned guide while the
   // browser is already rendering the new HTML. Give both entry points a new URL.
-  for(const path of ['move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=238']){
+  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=240']){
     assert.ok(installed.includes(path),path);
     assert.ok(read('index.html').includes('"'+path+'"'),path);
     if(path.startsWith('move-guides'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);

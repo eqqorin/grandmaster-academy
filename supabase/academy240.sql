@@ -63,7 +63,7 @@ end $$;
 create function public.academy_tests240(cmd jsonb) returns jsonb language plpgsql security definer set search_path='' as $$
 declare k text:=cmd->>'kind'; x int:=(cmd->>'a')::int; y int:=(cmd->>'b')::int;
 begin
- if auth.uid() is null or not exists(select from academy.dashboard_admins where user_id=auth.uid()) then raise exception 'Admin required';end if;
+ if (public.academy_admin_summary()->>'role') is distinct from 'admin' then raise exception 'Admin required';end if;
  if k is not null then
    lock table academy.tests240 in share row exclusive mode;
    if (cmd->>'current')::int is distinct from (select max(id) from academy.tests240) then raise exception 'Refresh first';end if;

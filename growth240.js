@@ -46,7 +46,7 @@ function display(t,arm){
    if(target){
      const spot=document.createComment("original position");
      target.before(spot);
-     const board=by("mateDemo");
+     const board=by("inline240");
      board.before(target);
      spot.after(board);
    }
@@ -56,6 +56,7 @@ export async function start(){
  let touched=false;
  const touch=()=>{touched=true};
  for(const n of ["pointerdown","keydown"])window.addEventListener(n,touch,{once:true});
+ if(!enabled())return;
  const {test,quotes,...stats}=await call("landing");
  for(const [k,label] of Object.entries({players:"player profiles",games:"completed games",puzzles:"ranked puzzle solves",reviews:"recorded reviews"})){
    if(stats[k]>0){

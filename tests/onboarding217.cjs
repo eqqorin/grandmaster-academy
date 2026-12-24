@@ -73,9 +73,9 @@ async function check(browser,width,provider,rating){
       await p.click("#hint240");
       await p.click('#mateBoard [data-at="h5"] button');
       await p.click('#mateBoard [data-at="f7"] button');
-      await p.waitForSelector("#start240");
+      await p.waitForSelector("#invite230 a");
       assert.match(await p.innerText("#mateStatus"),/bishop/);
-      await p.click("#start240");
+      await p.click("#invite230 a");
       assert(events.some(e=>e.step==="view"));
     }else await p.goto(root+"?join=1");
     await p.fill("#years131","18");
