@@ -574,3 +574,16 @@ body.gm-member:not(.gm-member-home)>.gmFoot269,body:is([data-focus84],.locked81)
 body.gm-member-home.member94 footer:not(.gmFoot269),body #landing86 .academyFooter{background:var(--gm-black)!important;color:#d7d3ca!important;border-color:#39342b!important}
 body.gm-member-home.member94 footer:not(.gmFoot269) :is(a,small),body #landing86 .academyFooter :is(a,small){color:#efc787!important}
 @media(max-width:720px){body.gm-member-home.member94 footer:not(.gmFoot269){padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}}
+
+/* These components have their own legacy dark palette, even on ivory. */
+body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78{
+ --ui-text:#1a1815;--ui-muted:#595448;--ui-accent:#805318;--ui-line:#d9d3c7;
+ background:#fffefa!important;color:var(--ui-text)!important
+}
+body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78 :is(#recHeading78,#recTag78){color:#805318!important}
+body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78 #recClock78{color:#595448!important}
+body.gm-member-home.member94[data-ui] #home #liveCounts98,
+body.gm-member-home.member94[data-ui] #home #liveCounts98 :is(span,button,strong,small){
+ --ui-text:#1a1815;--ui-accent:#805318;--ui-muted:#595448;color:#595448!important;background:transparent!important
+}
+body.gm-member-home.member94[data-ui] #home #liveCounts98 button{color:#805318!important;border-color:#c8bca6!important}

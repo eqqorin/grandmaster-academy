@@ -42,8 +42,8 @@ body.gm-public:not(.page201) .lead{
 }
 body.gm-public .lead>h1{font:490 clamp(36px,4.2vw,62px)/1.06 var(--gm-serif);margin:16px 0;letter-spacing:-.043em;color:white}
 body.gm-public:not(.page201) .lead:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080704 18%,#080704df 48%,#08070400 70%,#08070400 94%,#080704)}
-body.gm-public .lead :is(p,span){color:#ebe7df}
-body.gm-public .lead :is(strong,small,a:not(.start)){color:var(--gm-gold)}
+body.gm-public:not(.page201) .lead :is(p,span){color:#ebe7df}
+body.gm-public:not(.page201) .lead :is(strong,small,a:not(.start)){color:var(--gm-gold)}
 body.gm-public .lead p{font-size:clamp(17px,1.38vw,20px);line-height:1.55}
 body.gm-public .lead p+.start{margin-top:18px}
 body.gm-public .lead .start{margin-right:12px}
@@ -121,4 +121,9 @@ body .gmFoot269 .legal269 a:hover,body #landing86 .gmFoot269 .legal269 a:hover{c
 body.gm-public .gmFoot269{margin-top:28px}
 body.gm-public.reader134 .gmFoot269{grid-column:1/-1}
 body.gm-public:not(.page201,.reader134)>a[href="../?join=1"]{display:block;color:#805318;padding:2rem}
+}
+
+@media screen{
+ body.gm-public.page201 .lead a:not(.button){color:var(--link201)}
+ body.gm-public.reader134{--canvas:#151411;--ui-panel:#211f1a;--ui-line:#50493b;--ui-muted:#d6cebc}
 }
