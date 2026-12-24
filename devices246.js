@@ -1,12 +1,12 @@
 // Device-local outbox. A separate storage key per write avoids cross-tab array overwrites.
 // Only the server-confirmed owner can consume the queue. Never enqueue a token.
-export function linkDevices(owner,send,active,store=localStorage){
+export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=>{}){
  const prefix='gm246:'+owner+':',out=prefix+'out:',cursor=prefix+'cursor';
  const practice='gm-practice78:'+owner,imports='gm-import97:'+owner,archive='gm84:'+owner+':puzzles99',plan='gm-lessons243:'+owner;
  const drills='gm-review-practice:'+owner,library='gm-library65:'+owner;
  const read=(k,d)=>JSON.parse(store.getItem(k)||'null')??d;
  const write=(k,d)=>store.setItem(k,JSON.stringify(d));
- const memory=new Map();
+ const memory=new Map(),watchers=new Map();
  let running,reading,again=false,warning='';
  const validRow=r=>r&&typeof r.pgn==='string'&&r.pgn&&Number.isFinite(r.stamp);
  const keys=()=>{const all=new Set(memory.keys());for(let i=0;i<store.length;i++){
@@ -24,7 +24,7 @@ export function linkDevices(owner,send,active,store=localStorage){
  }
  function flush(){
   if(running){again=true;return running}
-  running=(async()=>{
+  running=Promise.resolve().then(async()=>{
    do{
     again=false;
     const entries=keys().map(id=>[id,pending(id)]).filter(([,x])=>x).sort((a,b)=>a[1].time-b[1].time);
@@ -34,18 +34,32 @@ export function linkDevices(owner,send,active,store=localStorage){
       const r=await send(x.op,x.args);
       if(!active()||r?.ack!==x.args.key)continue;
       store.removeItem(id);memory.delete(id);
+      const observer=watchers.get(id);
+      if(observer)observer.confirmed=true;
+      acknowledge(x.args.key);
       if(!memory.size)warning='';
      }catch{if(!navigator.onLine)return}
     }
    }while(again);
-  })().finally(()=>{running=null});
+  }).finally(()=>{running=null});
   return running;
  }
  async function submit(op,data,key){
   if(!active())return false;
   const id=put(op,data,key);
-  await flush();
-  return !pending(id);
+  const watcher={confirmed:false};
+  watchers.set(id,watcher);
+  try{
+   await flush();
+   // Absence from storage alone is not proof of a commit. Another tab may
+   // have consumed the queue or cleared storage while this tab was waiting.
+   if(!watcher.confirmed&&!pending(id)&&active()&&navigator.onLine&&!window.inMatch){
+    const eventKey=id.slice(out.length);
+    const reply=await send(op,{owner,key:eventKey,data});
+    watcher.confirmed=active()&&reply?.ack===eventKey;
+   }
+   return watcher.confirmed;
+  }finally{if(watchers.get(id)===watcher)watchers.delete(id)}
  }
  function restore(kind,b){
   if(kind==='library'&&b.done&&typeof b.done==='object'){
@@ -83,7 +97,9 @@ export function linkDevices(owner,send,active,store=localStorage){
    }
    for(const c of b.cards)if(typeof c?.slug==='string'&&!state.cards.some(x=>x.slug===c.slug))state.cards.push(c);
    for(const r of b.history)if(r?.day&&!state.history.some(x=>x.day===r.day))state.history.push(r);
-   if(b.summary&&!state.summary)state.summary=b.summary;
+   if(b.summary&&(!state.summary||(b.summaryAt||0)>(state.summaryAt||0))){
+    state.summary=b.summary;state.summaryAt=b.summaryAt||0;
+   }
    write(plan,state);
   }
  }

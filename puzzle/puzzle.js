@@ -82,7 +82,39 @@ function draw() {
   window.ground233?.(board,game,side==="b",last,{locked:done||game.turn()!==side});
   el("finish").hidden = !done;
 }
+// The server accepts a move once for a particular challenge ticket and revision.
+const pendingKey='gm247:challenge:'+window.academyLocalProfile;
+let pendingMove=null,volatileMove=false,retryTimer,delay247=2500;
+function keepMove(payload){
+  pendingMove=payload;
+  try{localStorage.setItem(pendingKey,JSON.stringify(payload));volatileMove=false}
+  catch{volatileMove=true}
+}
+function clearMove(){
+  try{if(localStorage.getItem(pendingKey)===JSON.stringify(pendingMove))localStorage.removeItem(pendingKey)}catch{}
+  pendingMove=null;volatileMove=false;clearTimeout(retryTimer);delay247=2500;
+  el('reconnect82').textContent='Reload challenge';
+}
+function queued(){
+  feedback((volatileMove?'Storage full. Keep this page open. ':'')+'Move '+pendingMove.move_uci+' waiting to sync. Your rating changes only after confirmation.');
+  el('reconnect82').textContent='Retry move';
+  el('reconnect82').hidden=false;
+  clearTimeout(retryTimer);
+  retryTimer=setTimeout(resumeMove,delay247);
+  delay247=Math.min(30000,delay247*2);
+}
+function resumeMove(){
+  if(local||practice||!pendingMove||busy||document.hidden)return;
+  if(!navigator.onLine){queued();return}
+  if(pendingMove.run_id!==assignment?.ticket||pendingMove.revision!==assignment.seq||assignment.done){
+    clearMove();el('message').textContent='The position changed on your account. No move was replayed.';return;
+  }
+  action('move',pendingMove.move_uci);
+}
+window.addEventListener('online',resumeMove);
+document.addEventListener('visibilitychange',resumeMove);
 function select(s) {
+  if(pendingMove){if(!busy)queued();return}
   if (busy || done) return;
   el("promotion").hidden = true;
   if (game.get(s)?.color === side) {
@@ -192,24 +224,33 @@ async function action(kind,uci){
     if(local){
       return await guestPuzzle(kind==="next");
     }
-    const token=JSON.parse(sessionStorage.getItem("gm-auth-tab-v1")||"null")?.access_token;
-    const payload={action:kind,run_id:assignment?.ticket,revision:assignment?.seq,move_uci:uci};
+    const session=JSON.parse(sessionStorage.getItem("gm-auth-tab-v1")||"null");
+    const token=session?.access_token;
+    let payload={action:kind,run_id:assignment?.ticket,revision:assignment?.seq,move_uci:uci};
+    if(kind==='move'){
+      if(!pendingMove)keepMove(payload);
+      payload=pendingMove;
+      if(!navigator.onLine){queued();return}
+    }
+    if(!token||session?.user?.id!==window.academyLocalProfile)throw Error('Sign in again');
     const res=await fetch(project+"/rest/v1/rpc/academy_challenge",{
       method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
       headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
       body:JSON.stringify(payload)
     });
-    if(res.status===401){location.reload();return;}
+    if(res.status===401){if(!volatileMove)location.reload();else queued();return;}
     if(!res.ok)throw Error();
     const s=await res.json();
-    if(s.error==="limit"){if(current)render(current);feedback("Please wait a minute before retrying.");el("reconnect82").hidden=false;return;}
+    if(s.error==="limit"){if(pendingMove){delay247=30000;queued();return}if(current)render(current);feedback("Please wait a minute before retrying.");el("reconnect82").hidden=false;return;}
     if(!s.ticket)throw Error();
+    if(kind==='move')clearMove();
     assignment=s;
     practice=null;
     render(s);
     return kind==="move" && s.done && s.verdict==="solved";
   }catch{
     if(current)render(current);
+    if(pendingMove){queued();return}
     feedback("Couldn’t sync. Reload to resume the last saved move.","miss");
     el("reconnect82").hidden=false;
   }finally{busy=false;}
@@ -244,7 +285,7 @@ function play(m){
     if(!requested)return action("next");
   });
 }
-el("reconnect82").onclick=()=>location.reload();
+el("reconnect82").onclick=()=>pendingMove?resumeMove():location.reload();
 el("next").onclick=()=>{
   if(requested)location.assign("./");
   else action("next");
@@ -326,6 +367,14 @@ async function start(){
     }
   }
   await action("open");
+  if(!local&&assignment){
+    try{
+      const saved=JSON.parse(localStorage.getItem(pendingKey));
+      if(saved?.action==='move'&&/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(saved.move_uci)){
+        pendingMove=saved;resumeMove();
+      }
+    }catch{}
+  }
 }
 start();
 track("puzzlelist");
