@@ -164,11 +164,16 @@ async function check(browser,w,homeOnly=false){
   const btn=(p,name)=>p.getByRole('button',{name,exact:true}).first();
   const click=(p,name)=>btn(p,name).click();
   const fit=async name=>{
-    const r=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
-    console.log(name,r);
-    if (r[0]>r[1]+2) console.log('Overflow sources',await page.evaluate(()=>Array.from(document.querySelectorAll('body *'))
-      .map(e=>[e.id||e.tagName+'.'+String(e.className).slice(0,50),e.getBoundingClientRect().right])
-      .filter(([,right])=>right>innerWidth+2).slice(0,12)));
+    const r=await page.evaluate(()=>{
+      const width=document.documentElement.scrollWidth;
+      if (width<=innerWidth+2) return [width,innerWidth];
+      const sources=Array.from(document.querySelectorAll('body *')).map(e=>{
+        const box=e.getBoundingClientRect(),end=Math.round(box.right+scrollX);
+        return [e.id||e.tagName+'.'+String(e.className).slice(0,42),end,e.clientWidth,e.scrollWidth];
+      }).filter(([,end,w,sw])=>w>0 && (end>innerWidth+2||sw>w+2)).slice(0,32);
+      return [width,innerWidth,scrollX,sources];
+    });
+    console.log(name,JSON.stringify(r));
     assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
   };
   try{
@@ -215,6 +220,12 @@ async function check(browser,w,homeOnly=false){
       for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
         await page.setViewportSize({width,height});
         await page.locator(width<=720?'.royal-bottom':'.rail77').waitFor();
+        // Home measures the live navigation and board in a ResizeObserver and
+        // the next frame. Check the resulting layout after rotating the device.
+        await page.evaluate(async()=>{
+          await document.fonts.ready;
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        });
         await fit('Home '+width);
         assert.equal(await page.locator('.rail77,.royal-bottom').count(),1);
         const friendTab=page.locator('#friendsTab266');
