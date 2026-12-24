@@ -72,7 +72,7 @@ module.exports=async browser=>{
    });
    await click('Review 2.g4');
    assert.equal(await page.evaluate(()=>window.jump253),2);
-   await page.locator('.brief253 summary').click();
+   await click('Show the idea');
    assert.match(await page.locator('.brief253').innerText(),/Qh4#/);
    await page.getByLabel('Coaching level').selectOption('4');
    assert.match(await page.locator('.brief253').innerText(),/Critical evaluation/);

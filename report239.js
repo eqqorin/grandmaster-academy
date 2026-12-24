@@ -275,9 +275,18 @@ export function mount(root,{rows,side,academy,elo,depth,engine,jump}){
         revisit.type="button";
         revisit.onclick=()=>{move.value=String(m.ply-1);render();jump(m.ply-1)};
         put(card,"p",m.question);
-        const answer=put(card,"details","");
-        put(answer,"summary","Show the idea");
-        put(answer,"p",m.lesson);
+        const reveal=put(card,"button","Show the idea");
+        reveal.type="button";
+        const answer=put(card,"p",m.lesson);
+        answer.hidden=true;
+        answer.id="lesson253-"+m.ply;
+        reveal.setAttribute("aria-controls",answer.id);
+        reveal.setAttribute("aria-expanded","false");
+        reveal.onclick=()=>{
+          answer.hidden=!answer.hidden;
+          reveal.setAttribute("aria-expanded",String(!answer.hidden));
+          reveal.textContent=answer.hidden?"Show the idea":"Hide the idea";
+        };
       }
       put(brief,"strong",lesson.skill+" drill");
       put(brief,"p",lesson.drill);
