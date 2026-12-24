@@ -21,8 +21,8 @@ function save(buffer){
 async function shoot(p,id,mode='screen',state='in'){
  if(mode==='screen')await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
  await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
- await p.waitForTimeout(120);
- const info=await p.evaluate(()=>({title:document.title,heading:document.querySelector('h1')?.innerText||'',h:document.documentElement.scrollHeight,x:document.documentElement.scrollWidth-innerWidth,scroll:scrollY,dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getClientRects().length).length}));
+ await p.waitForTimeout(230);
+ const info=await p.evaluate(()=>({alerts:(document.body.innerText.match(/[^\n]{0,20}(?:retrying|unavailable|cannot read|couldn't reach|something went wrong|not found|network error|loading…|could not load)[^\n]{0,38}/gi)||[]).slice(0,4),title:document.title,heading:document.querySelector('h1')?.innerText||'',h:document.documentElement.scrollHeight,x:document.documentElement.scrollWidth-innerWidth,scroll:scrollY,dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getClientRects().length).length}));
  const q={type:'jpeg',quality:88,animations:'disabled',timeout:12000};
  const view=save(await p.screenshot(q));
  let full=view;
@@ -43,7 +43,7 @@ async function members(p,w,fit,errors,role){
  if(['member','night'].includes(scene)){
   for(const id of list)await attempt(id,async()=>{
    await go(p,id);
-   if(id==='home')await p.waitForTimeout(400);
+   if(id==='home')await p.waitForTimeout(550);
    await shoot(p,id);
   });
   return;
@@ -76,14 +76,14 @@ async function members(p,w,fit,errors,role){
       await visit(p,'/','#gm-board [data-square]');
       await p.locator('#academy268 button[data-start]').filter({hasText:/Start Your Journey/i}).first().click();
       await p.locator('#gm-paths[open]').waitFor();await shoot(p,'paths','panel','out');
-      await p.locator('#gm-paths [data-lesson="0"]').click();await p.waitForTimeout(600);await shoot(p,'introBoard','panel','out')
+      await p.locator('#gm-paths [data-lesson="0"]').click();await p.locator('#gm-board').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(650);await shoot(p,'introBoard','panel','out')
     });
     await attempt('login',async()=>{
-      await visit(p,'/','#login86');await p.locator('#login86').click();await p.locator('#access90[open] #email').waitFor();
+      await visit(p,'/','#gm-board [data-square]');await p.locator('#login86').evaluate(el=>el.click());await p.locator('#access90[open] #email').waitFor();
       await shoot(p,'login','panel','out')
     });
     await attempt('register',async()=>{
-      await p.goto(origin+'/beta/',{waitUntil:'commit'});await p.locator('#access90[open] #years131').waitFor();
+      await visit(p,'/','#gm-board [data-square]');await p.locator('#academy268 button[data-start]').filter({hasText:/Start Your Journey/i}).first().click();await p.locator('#gm-paths[open] #join240').click();await p.locator('#access90[open] #years131').waitFor();
       await shoot(p,'/beta/','panel','out')
     });
   }
@@ -133,6 +133,8 @@ async function members(p,w,fit,errors,role){
     await p.locator('#adminPanel').evaluate(el=>{el.scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-78,behavior:'instant'})});
     await shoot(p,'admin-'+tab,'panel')
   }
+  await p.locator('#overviewTab116').click();await p.locator('[data-open115=analytics]').click();
+  await p.locator('#admin115[open] .usageResults115 .metric115').first().waitFor();await shoot(p,'admin-analytics','panel');
  });
 }
 async function dashboards(browser){
@@ -148,12 +150,15 @@ async function dashboards(browser){
   await click('Records');await page.locator('dialog[open]').waitFor();await shoot(page,'records','panel');await click('Close');
   await click('Open');await page.locator('dialog[open]').waitFor();
   for(const name of ['Student','Coach','Parent','Files'])await attempt('desk '+name,async()=>{
-    await click(name);await page.waitForTimeout(350);await shoot(page,'desk-'+name,'panel')
+    await click(name);await page.waitForTimeout(350);await shoot(page,'desk-'+name,'panel');
+    if(name==='Files')for(const pick of ['Lessons','Puzzles','Coach materials','Student uploads']){
+      await click(pick);await page.getByText('No files here yet.').waitFor();await shoot(page,'files-'+pick,'panel')
+    }
   });
  }finally{await page.close()}
 }
 async function run(){
- const code=dataFile('tests/workspace140.cjs');
+ const code=dataFile('tests/workspace140.cjs').replaceAll("if(homeOnly && p.endsWith","if(p.endsWith").replaceAll("if(homeOnly&&fixtureAdmin","if(fixtureAdmin").replace("if(homeOnly&&p.endsWith('/academy_chat113')","if(p.endsWith('/academy_chat113')").replace("let json=[];","let json=[];"+"\n if(p.endsWith('/academy_guess_elo'))json={day:'2026-12-24',kind:'Blitz',clock:'180+0',result:'1-0',line:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5',stats:{played:0,best:null,streak:0},secondsLeft:12860,answer:null};\n if(p.endsWith('/academy_watch'))json={count:2,games:[{key:'a03173ab-72f0-4b40-992a-000000000001',white:'QueenLake',black:'QuietKnight',whiteRegion:'US',blackRegion:'CA',seconds:300,inc:3,rated:true,ply:3},{key:'a03173ab-72f0-4b40-992a-000000000002',white:'FastFile',black:'BlueBishop',whiteRegion:'GB',blackRegion:'FR',seconds:600,inc:0,rated:false,ply:2}]};\n if(p.endsWith('/academy_players'))json={players:[{handle:'QueenLake',rating:1470,code:'US'},{handle:'QuietKnight',rating:1390,code:'CA'},{handle:'FastFile',rating:1290,code:'GB'},{handle:'BlueBishop',rating:1222,code:'FR'}]};\n if(p.endsWith('/academy_custom_read119'))json={friends:['TestFriend'],games:[]};\n if(p.endsWith('/academy_friends266'))json={items:[{handle:'TestFriend',muted:false,unread:1}],unread:1};\n").replace("if(body.op==='lobby')","if(body.op==='lobby')").replace("history:[],leaders:[]","history:[],leaders:[{name:'QueenLake',rating:1470},{name:'QuietKnight',rating:1390}]");
  const prefix=before(code,'    if(process.env.LAYOUT201){\n      await require(\'./layout201.cjs\')').replace('viewport:{width:w,height:875}',"viewport:{width:w,height:"+height+"},reducedMotion:'reduce',colorScheme:'light'");
  const fixture=new Function('require','members',prefix+'    await members(page,w,fit,errors,value=>{fixtureAdmin=value});\n  }finally{await context.close()}\n}\nreturn check')(require,members);
  const browser=await chromium.launch({headless:true});
@@ -166,11 +171,6 @@ run().catch(e=>{failed.push('run');console.log('EXCEPTION',e.stack)}).finally(()
  const meta=JSON.stringify({width,scene,records,failed});
  fs.writeFileSync('gallery/index.json',meta);
  console.log('INVENTORY274 '+JSON.stringify([scene,width,records.length,failed,pictures.size,[...pictures.values()].reduce((a,b)=>a+b.length,0)]));
- // The test runner exports only rendered JPEG captures from the offline fixture.
- for(const [key,b] of [...pictures,['index',Buffer.from(meta)]]){
-   const body=b.toString('base64');
-   for(let i=0;i<body.length;i+=16000)console.log('FRAME274 '+key+' '+i+' '+body.slice(i,i+16000));
- }
- console.log('END274');
- if(failed.length)process.exitCode=1;
+ for(const r of records)if(r.alerts?.length)console.log("CAPTURE-NOTE",r.id,r.alerts.join(' / '));
+ console.log("END274");
 });

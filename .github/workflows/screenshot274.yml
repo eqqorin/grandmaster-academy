@@ -34,3 +34,57 @@ jobs:
           path: gallery/
           retention-days: 2
           if-no-files-found: error
+  index:
+    needs: portrait
+    runs-on: ubuntu-24.04
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: galleries
+          pattern: screens-*
+      - id: plan
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),list=[];
+          for(const name of fs.readdirSync('galleries')){
+            const dir='galleries/'+name+'/';
+            let size=0,start=0;
+            const files=fs.readdirSync(dir).filter(f=>f.endsWith('.jpg')).sort();
+            for(let i=0;i<files.length;i++){
+              const next=fs.statSync(dir+files[i]).size;
+              if(size && size+next>3250000){list.push({name,start,end:i});start=i;size=0}
+              size+=next;
+            }
+            list.push({name,start,end:files.length})
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'parts='+JSON.stringify(list)+'\n');
+          NODE
+  export:
+    needs: index
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.index.outputs.parts) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: gallery
+      - name: Export rendered images in small batches
+        env:
+          FROM: ${{ matrix.start }}
+          TO: ${{ matrix.end }}
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'), data=JSON.parse(fs.readFileSync('gallery/index.json','utf8'));
+          const files=fs.readdirSync('gallery').filter(f=>/^[0-9a-f]{64}\.jpg$/.test(f)).sort().slice(+process.env.FROM,+process.env.TO);
+          console.log('INVENTORY274 '+JSON.stringify([data.scene,data.width,data.records.length,data.failed,files.length]));
+          for(const file of files.concat('index.json')){
+            const body=fs.readFileSync('gallery/'+file).toString('base64');
+            for(let i=0;i<body.length;i+=16000)console.log('FRAME274 '+file.split('.')[0]+' '+i+' '+body.slice(i,i+16000));
+          }
+          console.log('END274');
+          NODE
