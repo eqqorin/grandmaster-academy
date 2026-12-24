@@ -65,7 +65,7 @@ module.exports=async(page,w,fit,errors,role)=>{
       row.id=path;
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
-      assert.equal(row.surface.split('/')[0],mode==='light'?'eef2f6':'101720');
+      assert.equal(row.surface.split('/')[0],mode==='light'?'faf8f2':'151411');
     }
   }
   await page.evaluate(()=>{window.name='guest201';sessionStorage.clear();localStorage.clear()});

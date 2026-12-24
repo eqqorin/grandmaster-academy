@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101720",
-  "theme_color": "#101720",
+  "background_color": "#0d0d0c",
+  "theme_color": "#0d0d0c",
   "description": "Chess training, ranked Tactics Trial and live games",
   "icons": [
     { "src": "assets/192.png", "sizes": "192x192", "type": "image/png" },

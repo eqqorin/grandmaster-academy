@@ -164,8 +164,16 @@ async function check(browser,w,homeOnly=false){
   const btn=(p,name)=>p.getByRole('button',{name,exact:true}).first();
   const click=(p,name)=>btn(p,name).click();
   const fit=async name=>{
-    const r=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
-    console.log(name,r);
+    const r=await page.evaluate(()=>{
+      const width=document.documentElement.scrollWidth;
+      if (width<=innerWidth+2) return [width,innerWidth];
+      const sources=Array.from(document.querySelectorAll('body *')).map(e=>{
+        const box=e.getBoundingClientRect(),end=Math.round(box.right+scrollX);
+        return [e.id||e.tagName+'.'+String(e.className).slice(0,42),end,e.clientWidth,e.scrollWidth];
+      }).filter(([,end,w,sw])=>w>0 && (end>innerWidth+2||sw>w+2)).slice(0,32);
+      return [width,innerWidth,scrollX,sources];
+    });
+    console.log(name,JSON.stringify(r));
     assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
   };
   try{
@@ -212,6 +220,12 @@ async function check(browser,w,homeOnly=false){
       for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
         await page.setViewportSize({width,height});
         await page.locator(width<=720?'.royal-bottom':'.rail77').waitFor();
+        // Home measures the live navigation and board in a ResizeObserver and
+        // the next frame. Check the resulting layout after rotating the device.
+        await page.evaluate(async()=>{
+          await document.fonts.ready;
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        });
         await fit('Home '+width);
         assert.equal(await page.locator('.rail77,.royal-bottom').count(),1);
         const friendTab=page.locator('#friendsTab266');
@@ -236,6 +250,7 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await page.locator('.previewFiles184 span').count(),8);
         const box=await preview.boundingBox();
         assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
+        if(width===390||width===1024)await require("./member269.cjs")(page,assert);
         if(width<=720){
           assert.deepEqual(await page.locator('.royal-bottom button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);
           assert.ok(await page.locator('.royal-bottom [data-destination=study]').isVisible());
@@ -292,6 +307,14 @@ async function check(browser,w,homeOnly=false){
             });
         });
         assert.ok(pass,'Weekly Five overlap at '+width);
+        assert.ok(await page.locator('#ways115').evaluate(row=>{
+          const bounds=row.parentElement.getBoundingClientRect();
+          return [...row.querySelectorAll('button')].filter(e=>e.getClientRects().length).every(e=>{
+            const box=e.getBoundingClientRect();
+            return box.left>=bounds.left-1&&box.right<=bounds.right+1&&box.bottom<=bounds.bottom+1&&
+              box.top>=bounds.top-1&&e.scrollWidth<=e.clientWidth+2;
+          });
+        }),'All community controls fit at '+width);
       }
       await page.setViewportSize({width:320,height:620});
       await shortcut265.click();

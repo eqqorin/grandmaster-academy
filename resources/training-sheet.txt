@@ -1,0 +1,60 @@
+GM ACADEMY
+Ten-minute game review
+https://gmacademy.app/resources/
+
+Use one copy per finished game. Work from the position before a decision
+you found difficult. Save the engine check for the last two minutes.
+
+Date _____________   Color _____________   Time control _______________
+Move number ______   Time remaining ___________________________________
+
+MINUTES 1-2    Rebuild the position
+
+What did the opponent's last move change?
+______________________________________________________________________
+Which piece or square needs your attention?
+______________________________________________________________________
+
+MINUTES 3-6    Compare two moves
+
+Candidate A ____________________  Best reply _________________________
+My response ____________________  What changed? ______________________
+______________________________________________________________________
+Candidate B ____________________  Best reply _________________________
+My response ____________________  What changed? ______________________
+______________________________________________________________________
+
+MINUTES 7-8    Make the decision
+
+Which move would you play now? _______________________________________
+Why is it better than the alternative?
+______________________________________________________________________
+
+MINUTES 9-10   Check your reasoning
+
+Replay both lines. Compare your prediction with the game, a partner's
+reply or an engine suggestion. Which reply did you overlook?
+______________________________________________________________________
+Write one question to ask yourself in the next game.
+______________________________________________________________________
+
+WORKED EXAMPLE    Black to move after 1.e4 e5 2.Qh5 Nc6 3.Bc4
+
+White's queen and bishop both attack f7.
+
+A. 3...Nf6 attacks the queen, but White can play 4.Qxf7#.
+B. 3...g6 blocks the queen's diagonal. If 4.Qf3, then 4...Nf6 blocks
+   the new line of attack along the f-file.
+
+Choose B. The useful question is "Can my opponent give checkmate before
+I carry out my plan?"
+
+TWO DAYS LATER    Return without looking at your answers
+
+Find a fresh position with the same kind of threat. Try it once without
+help. Check one box and write the detail that gave the idea away.
+
+[ ] Solved on my first try   [ ] Needed a hint   [ ] Try again later
+______________________________________________________________________
+
+Practice online at https://gmacademy.app/game-review/#defend
