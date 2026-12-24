@@ -45,6 +45,16 @@ async function check(browser,w,homeOnly=false){
         {id:2,theme:'Prevent checkmate',tier:1,prompt:'A knight checks. What can save the king?',options:['Capture','Block'],retained:0};
     }
     if(p.endsWith('/academy_save246')&&req.method()==='POST')json=req.postDataJSON().expected+1;
+    if(homeOnly&&p.endsWith('/academy_chat113')&&req.method()==='POST'){
+      const {op}=req.postDataJSON();
+      assert.ok(['duels','mute','muted','person','game','games','challenge'].includes(op),'unexpected chat operation '+op);
+      if(op==='duels')json={items:[{id:dailyIds[0],handle:'TestFriend',mine:false,body:'DO_NOT_RENDER'}]};
+    }
+    if(homeOnly&&p.endsWith('/academy_duel113')&&req.method()==='POST'){
+      assert.equal(req.postDataJSON().op,'open');
+      assert.equal(req.postDataJSON().payload.id,dailyIds[0]);
+      json={error:'unavailable'};
+    }
     if(p.endsWith('/academy_campaigns265')&&req.method()==='POST'){
       const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
       if(op==='save')topics265=args.topics;
@@ -92,6 +102,7 @@ async function check(browser,w,homeOnly=false){
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
     if(homeOnly && p.endsWith('/academy-public') && req.method()==='POST'){
       const body=req.postDataJSON();
+      if(body.task==='friends')json={items:[{handle:'TestFriend',friend:true,following:true,online:true}],visible:true};
       if(body.task==='activity')json={named:true,people:[],queues:[],turns:dailyTurns,invites:0};
       if(body.op==='lobby')json={name:'Tester',rating:1250,stats:{wins:0,games:0,draws:0},history:[],leaders:[],
         daily:dailyTurns?[
@@ -274,6 +285,14 @@ async function check(browser,w,homeOnly=false){
       await shortcut265.click();
       await page.locator('#weeklyFive265 details[open] summary').waitFor();
       await fit('Weekly Five mobile shortcut');
+      await page.evaluate(()=>page('circle'));
+      await page.locator('#circle .invites265 summary').click();
+      assert.equal(await page.locator('#circle').getByText('DO_NOT_RENDER').count(),0);
+      assert.equal(await page.locator('#circle').getByRole('button',{name:/^Messages?$/}).count(),0);
+      await fit('Private game invitations');
+      await page.locator('#circle .invites265 button').click();
+      await page.locator('#duel113[open]').getByRole('button',{name:'Back to Friends'}).click();
+      assert.equal(await page.locator('#lounge96,#sheet96,#chatActions112,#messages112').count(),0);
       await page.evaluate(()=>page('home'));
       await shortcut265.waitFor();
       assert.equal(await page.locator('#showLobby96,#lounge96,#sheet96,#write96,#messages112,#voice96,#adult131,#chatActions112').count(),0);

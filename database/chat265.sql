@@ -22,7 +22,35 @@ begin
 end $$;
 create or replace function public.academy_chat113(op text,payload jsonb default '{}')
 returns jsonb language plpgsql security definer set search_path='' as $$
+declare viewer_id text:='u:'||auth.uid()::text;
 begin
+ if op='duels' then
+  -- Invitation IDs only. Never return message text, positions or answers.
+  -- All participant identity and activity checks use the signed-in account.
+  if viewer_id is null or not gma_access.valid_user() or not exists(
+   select from academy.players where id=viewer_id and handle is not null)
+   then raise insufficient_privilege;end if;
+  return jsonb_build_object('items',coalesce((
+   select jsonb_agg(jsonb_build_object('id',q.id,'handle',q.handle,'mine',q.mine)
+    order by q.sent desc,q.id desc)
+   from (
+    select m.id,p.handle,m.sender=viewer_id as mine,m.sent
+    from academy.dm112 m join academy.duels113 d on d.id=m.id
+    join academy.players p on p.id=case when m.sender=viewer_id then m.recipient else m.sender end
+    join auth.users u on u.id=case when p.id ~ '^u:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+      then substr(p.id,3)::uuid end
+    where m.kind='duel' and not m.reported and viewer_id in (m.sender,m.recipient)
+      and p.id<>viewer_id and p.handle is not null and u.email_confirmed_at is not null
+      and u.deleted_at is null and not coalesce(u.is_anonymous,false)
+      and (u.banned_until is null or u.banned_until<=statement_timestamp())
+      and exists(select from academy.connections c where c.src=viewer_id and c.dst=p.id and not c.blocked)
+      and exists(select from academy.connections c where c.src=p.id and c.dst=viewer_id and not c.blocked)
+      and not exists(select from academy.mutes113 x where (x.owner_id=viewer_id and x.peer=p.id)
+          or (x.owner_id=p.id and x.peer=viewer_id))
+    order by m.sent desc,m.id desc limit 20
+   ) q
+  ),'[]'::jsonb));
+ end if;
  if op in ('challenge','games','game','person','mute','muted') then return academy.chat113(op,payload);end if;
  return '{"error":"unavailable","items":[],"unread":0}';
 end $$;

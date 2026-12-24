@@ -16,3 +16,6 @@ body.member94 #home #dashboard62 #gate124 #ways115 #weeklyShortcut265{min-height
  body.member94 #home #dashboard62 #gate124 #ways115 #live124{position:static;grid-column:1/5;grid-row:2;justify-self:stretch;margin:0;width:auto}
  body.member94 #home #dashboard62 #gate124 #ways115 #weeklyShortcut265{grid-column:5/-1;grid-row:2;background:var(--soft94)!important}
 }
+#circle .invites265{min-width:0;max-width:100%}
+#circle .invites265 :is(summary,button){min-height:44px;box-sizing:border-box;padding:10px;cursor:pointer;white-space:normal;overflow-wrap:anywhere;text-align:start}
+#circle .invites265 button{display:block;width:100%;margin:5px 0}

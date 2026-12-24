@@ -1,5 +1,5 @@
 import { profile113 } from "./player113.js?v=125";
-import { createDuel113 } from "./duel113.js?v=125";
+import { createDuel113, openDuel265 } from "./duel113.js?v=125";
 import { challenge112 } from "./challenge112.js?v=123";
 import { rpc } from "./gallery.js?v=123";
 import { setupActivity } from "./activity.js?v=122";
@@ -130,6 +130,28 @@ window.addEventListener("friendBlocked112",()=>{
   else loadWelcome();
 });
 const cards = add(friendsRoot, "div", "", "panel stack66");
+// Show only structured game invitations. No inbox, free text, or chat polling.
+async function loadDuels265(root,ticket){
+  const current=()=>ticket===version && signedIn() && root.isConnected && view==="circle" && !window.inMatch;
+  try{
+    const data=await rpc("academy_chat113",{op:"duels",payload:{}});
+    if(!current())return;
+    if(!Array.isArray(data?.items))throw Error();
+    const items=data.items.filter(item=>typeof item?.handle==="string" && typeof item.mine==="boolean" && typeof item.id==="string");
+    if(!items.length)return;
+    const list=add(root,"details");
+    add(list,"summary","Recent puzzle duels ("+items.length+")");
+    for(const item of items){
+      const label=(item.mine?"Sent to ":"From ")+item.handle;
+      button(list,label+" · Open duel",()=>{if(current())return openDuel265(item.handle,item.id)});
+    }
+    root.hidden=false;
+  }catch{
+    if(!current())return;
+    add(root,"small","Puzzle duels are unavailable. Refresh to try again.");
+    root.hidden=false;
+  }
+}
 async function friends() {
   const ticket = ++version;
   if (!signedIn()) {
@@ -157,8 +179,11 @@ async function friends() {
     add(
       cards,
       "small",
-      "Mutual friends can message and challenge each other. Unfollowing clears the conversation for both players.",
+      "Challenge a friend to a game or puzzle duel. Text chat is available only during games, with both players’ consent.",
     );
+    const invites = add(cards,"section","","invites265");
+    invites.hidden=true;
+    if(data.items.some(p=>p.friend))loadDuels265(invites,ticket);
     const note = add(cards, "small");
     visible.onchange = async () => {
       visible.disabled = true;
@@ -196,14 +221,16 @@ async function friends() {
         );
         if(p.friend){
           button(r,"Challenge",()=>challenge112(p.handle));
-          button(r,"Puzzle duel",()=>createDuel113(p.handle));
+          button(r,"Puzzle duel",async()=>{
+            if(await createDuel113(p.handle) && ticket===version && view==="circle")await friends();
+          });
         }
         const op = p.blocked ? "unblock" : p.following ? "unfollow" : "follow";
         button(
           r,
           p.blocked ? "Unblock" : p.following ? "Unfollow" : "Follow back",
           async () => {
-            if(p.friend && op==="unfollow" && !confirm("Unfollow "+p.handle+"? This clears your direct messages for both players."))return;
+            if(p.friend && op==="unfollow" && !confirm("Unfollow "+p.handle+"? This clears shared puzzle invitations and any past direct messages for both players."))return;
             await call(op, { name: p.handle });
             activity.refresh();
             await friends();
@@ -234,7 +261,7 @@ window.addEventListener(
         r = row(root);
       const action = (text, task) =>
         button(r, text, async () => {
-          if(rel?.friend && task==="unfollow" && !confirm("Unfollow "+handle+"? This clears your direct messages for both players."))return;
+          if(rel?.friend && task==="unfollow" && !confirm("Unfollow "+handle+"? This clears shared puzzle invitations and any past direct messages for both players."))return;
           await call(task, { name: handle });
           if(view==="circle")friends();else loadWelcome();
           activity.refresh();
@@ -251,7 +278,7 @@ window.addEventListener(
             confirm(
               "Block " +
                 handle +
-                "? This removes follows, clears direct messages for both players and prevents private invitations. Public matches can still pair you.",
+                "? This removes follows, clears past direct messages for both players and prevents private invitations. Public matches can still pair you.",
             )
           ) {
             await call("block", { name: handle });

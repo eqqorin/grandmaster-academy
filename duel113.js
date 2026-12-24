@@ -156,7 +156,7 @@ function summary(s,data){
     add(s.body,"strong",{
       me:"You won!",friend:s.handle+" won",draw:"It’s a tie!",none:"Neither player solved it"
     }[data.winner],"duelResult113");
-    button(s.body,"Back to chat",close,"duelPrimary113");
+    button(s.body,"Back to Friends",close,"duelPrimary113");
   }
 }
 async function request(s,op,args={}){
@@ -176,7 +176,7 @@ async function request(s,op,args={}){
         unavailable:"This duel isn’t available. You need to be mutual friends.",
         invalid:"This challenge could not be loaded."
       })[data.error]||"Challenge unavailable.");
-      button(s.body,"Back to chat",close);
+      button(s.body,"Back to Friends",close);
       return;
     }
     if(op==="create"){
@@ -227,10 +227,11 @@ function open(handle,id=null){
       add(s.body,"strong","Challenge "+handle,"duelResult113");
       rules(s);
       button(s.body,"Send puzzle duel",()=>request(s,"create",{handle,nonce}),"duelPrimary113");
-      add(s.body,"small","Open the challenge in your chat when you’re ready to play.");
+      add(s.body,"small","Both players can open the challenge under Friends when ready.");
     }
   });
 }
+export function openDuel265(handle,id){return open(handle,id);}
 export function createDuel113(handle){return open(handle);}
 export function duelCard113(item,handle){
   const b=button(null,"",()=>open(handle,item.id),"duelCard113");

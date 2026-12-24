@@ -21,7 +21,18 @@ create table academy.room_lines113(
 create table academy.pin112(author text,body text);
 create table academy.dm112(
  id uuid primary key default gen_random_uuid(),sender text not null,recipient text not null,
- body text,sent timestamptz not null default now(),reported boolean not null default false);
+ kind text not null default 'text',body text,sent timestamptz not null default now(),reported boolean not null default false);
+create table academy.duels113(id uuid primary key references academy.dm112(id),fen text,line text[]);
+create table academy.connections(src text,dst text,blocked boolean default false,primary key(src,dst));
+insert into academy.connections(src,dst)
+ select 'u:'||md5(a::text)::uuid,'u:'||md5(b::text)::uuid from (values(1,2),(2,1),(1,3)) f(a,b);
+insert into academy.dm112(id,sender,recipient,kind,body,reported,sent)
+ select md5('invite'||n)::uuid,'u:'||md5(a::text)::uuid,'u:'||md5(b::text)::uuid,
+  kind,'Private message',reported,now()+n*interval '1 second'
+ from (values(1,1,2,'duel',false),(2,2,1,'duel',false),(3,1,2,'text',false),
+  (4,1,2,'duel',true),(5,1,2,'duel',false),(6,3,1,'duel',false)) f(n,a,b,kind,reported);
+insert into academy.duels113(id,fen,line) select id,'hidden position',array['hidden solution']
+ from academy.dm112 where id<>md5('invite5')::uuid;
 \ir ../supabase/migrations/20261222013500_chat_moderation.sql
 create function public.academy_id_begin131(uuid,text) returns jsonb language sql as $$select '{}'::jsonb$$;
 create function public.academy_id_bind131(uuid,uuid,uuid) returns jsonb language sql as $$select '{}'::jsonb$$;
@@ -61,6 +72,10 @@ begin
   assert public.academy_chat112(op)->>'error'='unavailable',op;
   assert public.academy_chat113(op)->>'error'='unavailable',op;
  end loop;
+ assert public.academy_chat113('lobby','{"room":"global"}')->'items'='[]'::jsonb;
+ assert public.academy_chat113('post','{"room":"global","body":"No delivery"}')->>'error'='unavailable';
+ assert public.academy_chat113('post','{"room":"en","body":"No delivery"}')->>'error'='unavailable';
+ assert public.academy_chat112('post','{"body":"No delivery"}')->>'error'='unavailable';
  foreach op in array array['challenge','games','game'] loop
   assert public.academy_chat112(op)->>'called'=op,op;
   assert public.academy_chat113(op)->>'called'=op,op;
@@ -68,8 +83,24 @@ begin
  foreach op in array array['person','mute','muted'] loop
   assert public.academy_chat113(op)->>'called'=op,op;
  end loop;
+ assert public.academy_chat113('duels','{"handle":"User3"}')=jsonb_build_object('items',jsonb_build_array(
+  jsonb_build_object('id',md5('invite2')::uuid,'handle','User2','mine',false),
+  jsonb_build_object('id',md5('invite1')::uuid,'handle','User2','mine',true)));
+ perform public.login244(3,'aal1');
+ assert public.academy_chat113('duels')='{"items":[]}'::jsonb;
+ perform public.login244(4,'aal1');
+ assert public.academy_chat113('duels','{"handle":"User1"}')='{"items":[]}'::jsonb;
 end $$;
 reset role;
+
+select public.login244(1,'aal1');
+update academy.connections set blocked=true where src='u:'||md5('2')::uuid;
+do $$ begin assert public.academy_chat113('duels')='{"items":[]}'::jsonb;end $$;
+update academy.connections set blocked=false;
+insert into academy.dm112(sender,recipient,kind,sent)
+ select 'u:'||md5('1')::uuid,'u:'||md5('2')::uuid,'duel',now()-i*interval '1 second' from generate_series(1,22) i;
+insert into academy.duels113(id) select id from academy.dm112 where body is null;
+do $$ begin assert jsonb_array_length(public.academy_chat113('duels')->'items')=20;end $$;
 
 insert into academy.games(id,w,b,stamp) values
  (md5('match265')::uuid,'u:'||md5('1')::uuid,'u:'||md5('2')::uuid,now()),
@@ -106,6 +137,7 @@ end $$;
 reset role;
 insert into academy.mutes113 values('u:'||md5('1')::uuid,'u:'||md5('2')::uuid);
 do $$ begin
+ assert public.academy_chat113('duels')='{"items":[]}'::jsonb;
  assert public.contact_fixture265(1,'read') @> '{"state":"closed","muted":true,"items":[]}';
  assert public.contact_fixture265(2,'send','{"body":"Hello"}')->>'state'='closed';
 end $$;
@@ -114,7 +146,10 @@ insert into academy.block_fixture265 values('u:'||md5('1')::uuid,'u:'||md5('2'):
 do $$ begin assert public.contact_fixture265(2,'read')->>'state'='closed';end $$;
 delete from academy.block_fixture265;
 update auth.users set banned_until=now()+interval '1 hour' where id=md5('2')::uuid;
-do $$ begin assert public.contact_fixture265(1,'read')->>'state'='closed';end $$;
+do $$ begin
+ assert public.contact_fixture265(1,'read')->>'state'='closed';
+ assert public.academy_chat113('duels')='{"items":[]}'::jsonb;
+end $$;
 update auth.users set banned_until=null where id=md5('2')::uuid;
 update academy.games set result='1-0' where id=md5('match265')::uuid;
 do $$ begin
