@@ -788,6 +788,7 @@ async function check(browser,w,homeOnly=false){
     await page.waitForFunction(()=>window.__verifiedReview145?.length===4);
     // A fresh device may only have cached analysis, with no cloud review yet.
     const cachedUpload=page.waitForRequest(req=>req.method()==='POST'&&req.url().endsWith('/academy_sync246')&&req.postDataJSON().op==='review');
+    await page.locator('#edit70').click();
     await page.locator('#reviewStart').click();
     await page.locator('#reviewStatus').filter({hasText:'Cached'}).waitFor();
     const saved250=(await cachedUpload).postDataJSON().args;
