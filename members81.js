@@ -148,7 +148,7 @@ export async function prepareViews(auth,firstVisit=false){
   const titles={
     home:"Play online",online:"Play online",watch:"Live games",players:"Players",
     library:"Opening Academy",train:"Opening training",review:"Daily reviews",
-    arena:"Practice Arena",course:"Courses",catalog:"Opening catalog",catalogtrain:"Opening drills",
+    arena:"Practice Arena",course:"Study plan and progress backup",catalog:"Opening catalog",catalogtrain:"Opening drills",
     account:"My account",settings:"Settings",coach:"My coach",book:"My repertoire",
     paths:"Academy Climb courses",rush:"Tactics Trial",lab:"Puzzle Lab",gameReview:"Game review",
     journal84:"My games",study:"Study library",progress:"Progress",support:"Support",

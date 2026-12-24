@@ -4,7 +4,7 @@
   const groups = [
     ["Play", ["online","watch","stockfish","friend","custom","variants","circle","chessClock"]],
     ["Learn", ["paths","library","catalog","book","study","explorer","guided","train","endings","creator"]],
-    ["Train", ["lab","rush","review","arena","coach","dailyPuzzle","dailyThree","double97","guessElo","vision"]],
+    ["Train", ["lab","rush","review","arena","course","coach","dailyPuzzle","dailyThree","double97","guessElo","vision"]],
     ["Compete & Analyze", ["gameReview","leaders221","players","analysisBoard","journal84","importGame","editor","scanner","activity66"]]
   ];
   const utilityIds=["settings","support"];
@@ -12,7 +12,7 @@
     friend:"Friend Challenge", paths:"Courses · Academy Climb", review:"Daily Reviews", online:"Play Online", stockfish:"Play Stockfish", custom:"Custom Match", variants:"Variants",
     arena:"Practice Arena", rush:"Tactics Trial", dailyPuzzle:"Daily Puzzle",
     library:"Opening Academy", catalog:"Opening Catalog", explorer:"Opening Explorer", book:"My Repertoire",
-    study:"Study Library", coach:"Study Plan · My Coach", guided:"Guided Game", vision:"Vision Trainer",
+    study:"Study Library", course:"Study Plan", coach:"My Coach", guided:"Guided Game", vision:"Vision Trainer",
     analysisBoard:"Analysis Board", gameReview:"Game Review", editor:"Board Editor",
     scanner:"Scan a Board", endings:"Endgame Tablebase", chessClock:"Chess Clock",
     leaders221:"Leaderboards", journal84:"My Games"
