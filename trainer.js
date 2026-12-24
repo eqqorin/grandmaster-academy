@@ -121,6 +121,18 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
 `);
   put(root,"strong",savedOnly?"From your game reviews":"Decision practice · "+(side==="w"?"White":"Black"));
   const actions=put(root,"div","","actions");
+  if(!savedOnly&&key){
+    const result=put(root,"p","");
+    result.setAttribute("role","status");
+    button(actions,"Build practice set",async()=>{
+      if(window.inMatch)return;
+      try{
+        const {prepare}=await import("./practice243.js");
+        prepare(result,rows,side,depth);
+      }catch{result.textContent="Practice could not load. Try again."}
+    });
+    result.textContent="Create up to five puzzles for this side from Stockfish analysis. Saved in My coach on this device.";
+  }
   const stats=put(root,"div");
   function update(){
     const sample=history.filter(x=>x.tested);

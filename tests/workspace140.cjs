@@ -811,6 +811,8 @@ async function check(browser,w,homeOnly=false){
     await practice240.getByText('Save for practice',{exact:true}).click();
     await practice240.getByText('Finish',{exact:true}).click();
     assert.match(await lab240.textContent(),/Practice focus/);
+    await lab240.getByText('Build practice set',{exact:true}).click({timeout:6000});
+    await lab240.getByText(/positions ready in My coach/).waitFor({timeout:6000});
     const verified=await page.evaluate(()=>window.__verifiedReview145.map(r=>({label:r.label,lines:r.candidates,best:r.best})));
     assert.ok(verified.every(r=>r.label&&r.lines.length===3&&new Set(r.lines.map(v=>v.split(' ')[0])).size===3&&r.lines[0].split(' ')[0]===r.best));
     await page.locator('#both84').getByText(/not a rating estimate/).first().waitFor();
@@ -839,6 +841,11 @@ async function check(browser,w,homeOnly=false){
     await click(hub,'Practice');
     await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
+    await page.locator('#plan243 summary').first().click();
+    await page.locator('#myStudy243').getByText(/1 · Move/).first().click({timeout:5500});
+    assert.equal(await page.locator('#myStudy243 [data-cell]').count(),64);
+    await fit('Practice plan');
+    await page.locator('#plan243 summary').first().click();
     await page.locator('#coach .practice240').getByText('Replay saved positions').click();
     await page.locator('#coach .practice240 dialog').getByText('Close',{exact:true}).click();
     const progress=page.locator('#progress200');

@@ -1,0 +1,82 @@
+GRANDMASTER ACADEMY     /     FREE STUDY GUIDE
+
+TACTICS WORKBOOK
+
+Record your candidate, the strongest reply, and what each side has left.
+
+1. Is your back rank actually weak?
+
+Three pawns in front of a castled king can be excellent shelter. When all
+three block escape and the last rank is undefended, the shelter can become
+a trap.
+
+Put the black king on g8 behind f7, g7 and h7. A rook check on e8 covers
+f8 and h8. Now move h7 to h6. The king has h7 only if that square is safe.
+A white bishop on d3 could cover it along e4, f5 and g6.
+
+Before pushing a pawn for breathing room, name the flight square and check
+every enemy diagonal reaching it.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/back-rank/
+
+2. Work backward to find a knight fork
+
+Start with the targets. A knight always lands on the opposite color, so
+both targets of a knight fork must stand on the same color.
+
+A king on g8 and rook on d8 are both attacked from f7. From e5 a white
+knight can reach f7 in one move. The black king could take a loose knight
+there, which is why a white king on e6 changes the calculation.
+
+Find another target pair by placing a knight on d5. List all eight
+destinations. Pick two, remove the knight and reconstruct where it came
+from.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/knight-fork/
+
+3. Absolute and relative pins in practice
+
+A pin restricts a piece because moving it exposes something behind it.
+What lies behind determines whether moving is legal.
+
+With a white rook on e1, a black knight on e7 and the black king on e8,
+clear e2 through e6. The knight cannot move. Replace the king with a queen
+and put the king safely on g8. Now a knight move is legal and might even
+give check.
+
+Find a pin in your game. Test what happens if the pinned piece moves with
+tempo. For a sliding piece, also test moves along the pin line.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/remove-guard/
+
+4. Before recapturing, look for an in-between move
+
+Automatic recaptures can miss a check or a larger threat. An intermediate
+move earns its place only if you can still finish the original sequence.
+
+After a capture, put the obvious recapture in one column. In a second
+column write every legal check. For each check, give the opponent their
+strongest answer. If their answer protects the piece you wanted to
+recapture, the detour may have cost you material.
+
+Take three exchanges from Game Review. Find the last point where the side
+to move could interrupt the exchange. Compare material at the end of both
+lines.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/remove-guard/
+
+DELAYED REVIEW
+
+Tomorrow, then after 3 and 7 days, cover your answers and try again.
+
+Date __________   Solved unaided ______   Revisit ______________
+
+https://gmacademy.app/study-room/

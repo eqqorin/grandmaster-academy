@@ -1,0 +1,82 @@
+GRANDMASTER ACADEMY     /     FREE STUDY GUIDE
+
+OPENING CHECKLIST
+
+After move ten, count the pieces you developed and name the threat your
+last move answered.
+
+1. When is castling legal?
+
+Castling is the one move that moves your king and a rook together. It is
+also a useful test of how well you read attacked squares.
+
+For White to castle short, the king on e1 and rook on h1 must never have
+moved. Empty f1 and g1, then check e1, f1 and g1 for enemy attacks. An
+attack on h1 alone does not forbid castling. Moving a king away and back
+permanently loses the right.
+
+Repeat on the queenside. Empty b1, c1 and d1. Which square can be attacked
+without stopping castling? The king never visits b1.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/castle/
+
+2. When moving a piece twice makes sense
+
+Development is about the work your pieces can do. Moving every piece once
+is a useful habit until the position gives you a more urgent job.
+
+After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4, the knight has moved twice. White can
+consider 4.Nxd4, also moving a knight twice. After ...exd4 White has
+exchanged the intruder and can castle. Check what the exchange cost before
+judging by move count.
+
+Mark every repeated move in your last opening. Label it forced, purposeful
+or avoidable. For one avoidable move, find a developing alternative.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/castle/
+
+3. Defend f7 against Scholar’s Mate
+
+A queen and bishop aimed at f7 are a warning. Look for the capture that
+would come next if you ignored them.
+
+After 1.e4 e5 2.Qh5 Nc6 3.Bc4, ...Nf6 attacks the queen but allows Qxf7
+mate. The knight on c6 supports e5, so 3...g6 can drive the queen away
+while blocking the diagonal. After 4.Qf3, the pressure returns along the
+f-file. Now ...Nf6 interposes.
+
+Replay the sequence as Black. Before each defense, point to the exact
+square the queen needs to cross.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/back-rank/
+
+4. How to spot loose pieces before you move
+
+A piece can be safe for five turns and become loose after one quiet move.
+The cause is often a defender leaving its post.
+
+Put a rook on d2, a queen on d5 and clear d3 and d4. Trace the rook’s path
+to the queen. Now add a black pawn on e6. The same capture invites
+...exd5. What changed was the value of the exchange.
+
+Replay ten moves of a game. Stop each time a defender moves and name the
+piece it used to guard. Circle the first moment an equal exchange became a
+loss.
+
+My answer ________________________________________________
+
+Practice board: https://gmacademy.app/lessons/first-capture/
+
+DELAYED REVIEW
+
+Tomorrow, then after 3 and 7 days, cover your answers and try again.
+
+Date __________   Solved unaided ______   Revisit ______________
+
+https://gmacademy.app/study-room/
