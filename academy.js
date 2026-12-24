@@ -546,6 +546,10 @@ function labStats() {
 window.academyPuzzle97 = () => flow?.report() || {
   rating:state.rating, mastered:0, total:0, recovery:0, motifs:[]
 };
+// The home preview and coaching reports share totals with Puzzle Lab.
+// Fetch only the manifest on these routes. Position packs stay on demand.
+const catalogViews=new Set(["home","lab","progress","coach","paths"]);
+const needsCatalog=()=>catalogViews.has(window.academyViews?.current ?? "home");
 let catalogReady;
 function catalog() {
   if (!catalogReady) catalogReady = catalog97().then(({sets}) => {
@@ -921,12 +925,12 @@ el("labReset").onclick=()=>{if(confirm("Reset puzzle rating to 1000? Completed p
 el("retryMiss").onclick = el("recovery97").onclick = () => next(true);
 window.addEventListener("liveStart", () => { labTurn++; });
 window.addEventListener("online", () => {
-  if (inLab && flow && !flow.catalog.length) { catalogReady = null; void catalog(); }
+  if (needsCatalog() && flow && !flow.catalog.length) { catalogReady = null; void catalog(); }
 });
 window.addEventListener("visit", ({ detail }) => {
   inLab = detail === "lab";
   if (!inLab) labTurn++;
-  else if(flow)void catalog();
+  if(flow && catalogViews.has(detail))void catalog();
   speed.visibility(inLab && !document.hidden);
   if (detail === "paths") {climb204();syllabus();}
   if (detail === "progress") progress();
@@ -945,7 +949,7 @@ puzzles()
     flow = new PuzzleFlow(pool, state, snapshot);
     window.dispatchEvent(new Event("trainingReady123"));
     if (!item && (inLab || !el("lab").classList.contains("hidden"))) next();
-    if(inLab)void catalog();
+    if(needsCatalog())void catalog();
     if (!el("paths").classList.contains("hidden")) syllabus();
     if (!el("progress").classList.contains("hidden")) progress();
   })
