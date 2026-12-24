@@ -8,19 +8,19 @@ const all = selector => Array.from(root.querySelectorAll(selector));
 const menu = $('menu'), nav = $('navigation'), dialog = $('paths');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clickTarget=link=>document.getElementById(link.hash.slice(1));
-const navLinks=all('#gm-navigation a');
+const more=nav.querySelector('.more');
 const track=step=>import("./growth240.js").then(m=>m.log(step)).catch(()=>{});
 function closeNav(){
- nav.classList.remove('open');
+ nav.classList.remove('open');more.open=false;
  menu.setAttribute('aria-expanded','false');
 }
 menu.onclick=()=>{
  const open=nav.classList.toggle('open');
  menu.setAttribute('aria-expanded',String(open));
 };
-document.addEventListener('click',e=>{if(!menu.contains(e.target))closeNav()});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!more.contains(e.target))closeNav()});
 document.addEventListener('keydown', e=>{
- if(e.key==='Escape' && nav.classList.contains('open')){closeNav();menu.focus()}
+ if(e.key==='Escape' && (more.open||nav.classList.contains('open'))){const dest=more.open?more.querySelector('summary'):menu;closeNav();dest.focus()}
 });
 document.addEventListener('focusin',e=>{if(!e.target.closest('#academy268 .bar'))closeNav()});
 for(const link of all('a[href^="#gm-"]')) link.onclick=e=>{
@@ -33,13 +33,7 @@ for(const link of all('a[href^="#gm-"]')) link.onclick=e=>{
  const top=target.getBoundingClientRect().top+scrollY-root.querySelector('.mast').offsetHeight;
  window.scrollTo({top:Math.max(0,top),behavior:reduced.matches?'instant':'smooth'});
 };
-function activeLink(){
- let active=navLinks[0];
- for(const link of navLinks.slice(1))if(clickTarget(link).getBoundingClientRect().top<=window.innerHeight*.36)active=link;
- for(const link of navLinks)if(active===link)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
-}
-window.addEventListener('scroll',activeLink,{passive:true});
-activeLink();
+
 for(const b of document.querySelectorAll('#landing86 [data-start]'))b.onclick=()=>{
  track('cta');
  dialog.showModal();
@@ -84,7 +78,13 @@ window.addEventListener('locale90',locale);
 locale();
 all('.audiences details').forEach(item=>item.ontoggle=()=>{if(item.open)all('.audiences details').forEach(other=>{if(item!==other)other.open=false})});
 
+// The first five topics use complete legal move lists. Extra drills retain their guided piece.
 const lessons=[
+ {"name":"Openings","slug":"openings","title":"Play the Italian Game.","question":"After 1.e4 e5 2.Nf3 Nc6, develop a bishop so it attacks the pawn on f7.","fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","from":"f1","to":"c4","legal":["f3g5","f3e5","f3h4","f3d4","f3g1","h1g1","f1a6","f1b5","f1c4","f1d3","f1e2","e1e2","d1e2","b1c3","b1a3","h2h3","g2g3","d2d3","c2c3","b2b3","a2a3","h2h4","g2g4","d2d4","c2c4","b2b4","a2a4"],"answer":"Bc4","hint":"Which bishop can target f7 in one move?","why":"3.Bc4 attacks f7, a pawn defended only by the king. The bishop also clears f1, so White can castle kingside on a later turn."},
+ {"name":"Middlegames","slug":"middlegames","title":"Find a knight outpost.","question":"Move your knight into Black’s half. Find a square where a white pawn protects it and no black pawn can drive it away.","fen":"r2q1rk1/pp2bppp/2np4/2p1p3/4P3/2N1B3/PPPQ1PPP/3R1RK1","from":"c3","to":"d5","legal":["e3h6","e3g5","e3c5","e3f4","e3d4","c3d5","c3b5","c3a4","c3e2","c3b1","d2d6","d2d5","d2d4","d2d3","d2e2","d2e1","d2c1","g1h1","f1e1","d1e1","d1c1","d1b1","d1a1","h2h3","g2g3","f2f3","b2b3","a2a3","h2h4","g2g4","f2f4","b2b4","a2a4"],"answer":"Nd5","hint":"Compare b5 and d5. Which square can a black pawn still attack?","why":"On d5 the knight attacks the bishop on e7. White’s e4-pawn supports the knight, and Black’s c5- and e5-pawns have advanced too far to drive it away."},
+ {"name":"Endgames","slug":"endgames","title":"Which promotion wins?","question":"Advance your last pawn and choose a piece. Watch out for stalemate.","fen":"8/k1P5/2K5/8/8/8/8/8","from":"c7","to":"c8","legal":["c6d7","c6d6","c6d5","c6c5","c6b5","c7c8q","c7c8r","c7c8b","c7c8n"],"answer":"c8=R","hint":"After you promote, leave Black just one legal move.","why":"A queen covers a6 and causes stalemate. A rook leaves a6 open, forcing the king there. After 1.c8=R Ka6, 2.Ra8 is checkmate."},
+ {"name":"Tactics","slug":"tactics","title":"Find the fork.","question":"Check the black king and attack the queen with the same move.","fen":"6k1/pp1q1p1p/2p3p1/3N4/8/6P1/PP3P1P/3Q2K1","from":"d5","to":"f6","legal":["d5e7","d5c7","d5f6","d5b6","d5f4","d5b4","d5e3","d5c3","g1g2","g1h1","g1f1","d1h5","d1g4","d1d4","d1a4","d1f3","d1d3","d1b3","d1e2","d1d2","d1c2","d1f1","d1e1","d1c1","d1b1","d1a1","g3g4","h2h3","f2f3","b2b3","a2a3","h2h4","f2f4","b2b4","a2a4"],"answer":"Nf6+","hint":"Look for a square one knight move from both g8 and d7.","why":"The knight on f6 attacks the king and queen at once. Black must move the king. After 22...Kh8, 23.Nxd7 wins the queen. The same fork works against ...Kf8 and ...Kg7."},
+ {"name":"Game analysis","slug":"analysis","title":"Checkmate in one.","question":"Black’s rook is attacking your pawns. Can you end the game before Black moves again?","fen":"6k1/pp3ppp/1bn5/3p4/3P4/2PB1N2/Pr3PPP/4R1K1","from":"e1","to":"e8","legal":["f3g5","f3e5","f3h4","f3d2","d3h7","d3g6","d3a6","d3f5","d3b5","d3e4","d3c4","d3e2","d3c2","d3f1","d3b1","g1h1","g1f1","e1e8","e1e7","e1e6","e1e5","e1e4","e1e3","e1e2","e1f1","e1d1","e1c1","e1b1","e1a1","c3c4","h2h3","g2g3","a2a3","h2h4","g2g4","a2a4"],"answer":"Re8#","hint":"Look at the three pawns in front of Black’s king. Where could the king escape?","why":"The rook controls the eighth rank. Black’s own pawns on f7, g7 and h7 block every escape. No black piece can capture the rook or block the check."},
  {name:'Openings',title:'Develop with tempo.',fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR',from:'g1',to:'f3',moves:'e2 f3 h3',
   question:'Both players have pushed their king’s pawn two squares. Develop a knight while attacking Black’s pawn on e5.',
   hint:'Move the knight on g1 toward the center. From f3 it will attack e5.',
@@ -106,6 +106,7 @@ const lessons=[
   hint:'Black’s own pawns block every escape to the seventh rank. Give check on the eighth rank.',
   answer:'Re8#',why:'The rook controls the back rank and the king is trapped behind its own pawns. Black’s rook cannot block the check.'}
 ];
+const promotion=$('promote');
 const board=$('board'), files='abcdefgh', cells=new Map();
 const pieceNames=['king','queen','rook','bishop','knight','pawn'];
 const firstTip='Select a white piece, then its destination. You can also drag it.';
@@ -132,7 +133,7 @@ function buildBoard(){
  }
 }
 function start(i,scroll=false){
- index=i;lesson=lessons[i];position={};selected=null;solved=hint=false;
+ release();promotion.hidden=true;board.inert=false;index=i;lesson=lessons[i];position={};selected=null;solved=hint=false;
  lesson.fen.split('/').forEach((row,r)=>{
   let f=0;
   for(const c of row){
@@ -141,7 +142,7 @@ function start(i,scroll=false){
  });
  $('puzzleTitle').textContent=lesson.title;$('prompt').textContent=lesson.question;
  $('turn').textContent=lesson.name+' · White to move';
- $('feedback').textContent=firstTip;$('help').textContent='Show hint';
+ $('feedback').textContent=firstTip;$('help').textContent='Show hint';$('help').disabled=false;
  all('.subjects button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.lesson)===i));
  for(const [id,cell] of cells)cell.tabIndex=id===lesson.from?0:-1;
  render();
@@ -159,28 +160,59 @@ function render(){
   cell.setAttribute('aria-label',id+(p===undefined?' empty':(p<6?' white ':' black ')+pieceNames[p%6]));
   cell.setAttribute('aria-pressed',String(selected===id));
   cell.classList.toggle('selected',selected===id);
-  cell.classList.toggle('candidate',!!selected && lesson.moves.split(' ').includes(id));
+  cell.classList.toggle('candidate',!!selected && canMove(selected,id));
   cell.classList.toggle('hint',hint && id===lesson.to);
   cell.classList.toggle('last',solved && [lesson.from,lesson.to].includes(id));
   cell.replaceChildren();
   if(p!==undefined)cell.append(window.academyPiece(p));
  }
 }
+function canMove(from,to){
+ return lesson.legal ? lesson.legal.some(m=>m.startsWith(from+to)) : from===lesson.from&&lesson.moves.split(' ').includes(to);
+}
+function movable(id){
+ return lesson.legal ? lesson.legal.some(m=>m.startsWith(id)) : id===lesson.from;
+}
+function finish(){
+ position[lesson.to]=index===2?2:index===7?1:position[lesson.from];
+ delete position[lesson.from];
+ solved=true;selected=null;hint=false;
+ track('solved');
+ $('turn').textContent=lesson.answer+' · Correct';
+ $('feedback').textContent=lesson.why;$('help').disabled=true;
+ render();
+}
+function closePromotion(){
+ promotion.hidden=true;board.inert=false;
+ cells.get('c7').focus({preventScroll:true});
+}
+for(const b of promotion.querySelectorAll('button'))b.onclick=()=>{
+ if(promotion.hidden||index!==2)return;
+ closePromotion();
+ if(b.dataset.promote==='r')return finish();
+ selected=null;hint=false;
+ $('help').textContent='Show hint';
+ $('feedback').textContent=b.dataset.promote==='q'?'Stalemate. The queen covers a6, leaving Black no legal move. Try another promotion.':'A king with just one bishop or knight cannot give mate. Try another promotion.';
+ render();
+};
+promotion.onkeydown=e=>{if(e.key==='Escape')closePromotion()};
 function choose(id){
- if(solved||!id)return;
+ if(solved||!id||!promotion.hidden)return;
  track('puzzle');
- if(selected&&id===lesson.to){
-  position[id]=index===2?1:position[selected];delete position[selected];
-  solved=true;selected=null;hint=false;
-  track('solved');
-  $('turn').textContent=lesson.answer+' · Correct';
-  $('feedback').textContent=lesson.why;$('help').textContent='Next lesson';
- } else if(id===lesson.from){
-  selected=selected&&!hint?null:id;
+ if(selected===lesson.from&&id===lesson.to){
+  if(index===2){
+   promotion.hidden=false;board.inert=true;
+   promotion.querySelector('button').focus({preventScroll:true});
+   return;
+  }
+  return finish();
+ }
+ if(movable(id)){
+  selected=selected===id&&!hint?null:id;
   $('feedback').textContent=hint?lesson.hint:selected?'Choose a destination for the '+pieceNames[position[id]%6]+'.':firstTip;
- } else if(selected){
-  $('feedback').textContent=lesson.moves.split(' ').includes(id)?'That move is legal. Try a different square to meet the goal.':'That piece can’t move there. Try one of the marked squares.';
- } else {
+ }else if(selected){
+  $('feedback').textContent=canMove(selected,id)?'That move is legal. Try another move to meet the goal.':'That piece can’t move there. Try one of the marked squares.';
+ }else{
   $('feedback').textContent='For this exercise, try the '+pieceNames[position[lesson.from]%6]+' on '+lesson.from+'.';
  }
  render();
@@ -196,7 +228,7 @@ board.onpointerdown=e=>{
  drag={cell,id:e.pointerId,x:e.clientX,y:e.clientY,from:cell.dataset.square};
 };
 board.onpointermove=e=>{
- if(!drag||drag.id!==e.pointerId||drag.from!==lesson.from)return;
+ if(!drag||drag.id!==e.pointerId||!movable(drag.from))return;
  if(!drag.icon){
   if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
   selected=drag.from;render();
@@ -216,13 +248,23 @@ board.onpointerup=e=>{
 board.onlostpointercapture=board.onpointercancel=release;
 board.oncontextmenu=e=>e.preventDefault();
 $('help').onclick=()=>{
- if(solved){start((index+1)%lessons.length,true);return}
+ if(solved)return;
  hint=!hint;if(hint)track('hint');selected=hint?lesson.from:null;
  $('feedback').textContent=hint?lesson.hint:firstTip;
  $('help').textContent=hint?'Hide hint':'Show hint';render();
 };
 $('reset').onclick=()=>start(index);
 all('[data-lesson]').forEach(b=>b.onclick=()=>start(+b.dataset.lesson,true));
-buildBoard();start(3);
+$('next').onclick=()=>start(index<5?(index+1)%5:5+(index-4)%5,true);
+$('finish').onclick=()=>start(4,true);
+function linkedLesson(){
+ const i=lessons.findIndex(l=>l.slug&&location.hash==='#'+l.slug);
+ if(i<0||!root.isConnected)return;
+ start(i,true);
+}
+buildBoard();start(4);
+window.addEventListener('hashchange',linkedLesson);
+if(document.readyState==='complete')linkedLesson();
+else window.addEventListener('load',linkedLesson,{once:true});
 
 })();

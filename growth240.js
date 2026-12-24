@@ -57,7 +57,7 @@ export async function start(){
  const touch=()=>{touched=true};
  for(const n of ["pointerdown","keydown"])window.addEventListener(n,touch,{once:true});
  if(!enabled())return;
- const {test,quotes,...stats}=await call("landing");
+ const {test,...stats}=await call("landing");
  for(const [k,label] of Object.entries({players:"player profiles",games:"completed games",puzzles:"ranked puzzle solves",reviews:"recorded reviews"})){
    if(stats[k]>0){
     const item=document.createElement("span");
@@ -65,11 +65,7 @@ export async function start(){
     by("figures240").append(item);
    }
  }
- for(const note of quotes||[]){
-   const quote=document.createElement("blockquote");
-   quote.textContent="“"+note+"” — Academy player";
-   by("quotes240").append(quote);
- }
+
  if(!enabled()||test.kind==="paused"||touched||document.documentElement.lang.split("-")[0]!=="en"||document.querySelector("dialog[open]"))return;
  let item=read();
  if(!item||item.data.tid!==test.id){

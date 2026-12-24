@@ -392,3 +392,52 @@ html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-widt
  #landing86 #study268 .pickRating90 button {font-size:.84rem;padding-inline:6px}
  #landing86 #study268 .shots86 button>span {font-size:.835rem;padding:10px 6px}
 }
+
+/* Academy navigation, guided lessons and progression. */
+#landing86 #academy268 #gm-navigation .all272{display:none}
+#landing86 #academy268 #gm-navigation .more{position:relative;background:none;border:0}
+#landing86 #academy268 #gm-navigation summary{display:flex;align-items:center;gap:9px;font-size:.96rem;list-style:none;line-height:2.5;font-weight:520}
+#landing86 #academy268 #gm-navigation summary::-webkit-details-marker{display:none}
+#landing86 #academy268 #gm-navigation summary:after{content:'';border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;width:7px;height:7px;transform:translateY(-2px) rotate(45deg)}
+#landing86 #academy268 #gm-navigation .more div{position:absolute;background:#1b1a18;left:-22px;top:100%;width:220px;padding:12px 20px;border-radius:8px;box-shadow:0 16px 28px #0003;border:1px solid #ffffff26}
+#landing86 #academy268 #gm-navigation .more a{display:block;min-height:44px}
+#landing86 #academy268 .intro .benefits{color:#d0c8bb;line-height:1.5}
+#landing86 #academy268 .intro #promise240:has(>span){letter-spacing:-.04em}
+#landing86 #academy268 .intro #promise240 em{letter-spacing:-.036em}
+#landing86 #academy268 .targets272{position:relative}
+#landing86 #academy268 .targets272 span{display:block;scroll-margin-top:var(--a268-bar)}
+#landing86 #academy268 .brief .actions{flex-wrap:wrap}
+#landing86 #academy268 .brief .actions .cta{padding:11px 16px;min-height:46px}
+#landing86 #academy268 #gm-help:disabled{opacity:.65;cursor:default}
+#landing86 #academy268 .extras272{margin-top:20px;font-size:1rem;background:none;color:#f1d59e;border:none}
+#landing86 #academy268 .extras272 summary{width:fit-content;font-weight:600}
+#landing86 #academy268 .extras272 button{display:block;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:#fff}
+#landing86 #academy268 .chess{position:relative}
+#landing86 #academy268 #gm-promote:not([hidden]){position:absolute;inset:0;display:grid;place-content:center;gap:20px;background:#100f0be6;color:white;text-align:center;border-radius:8px}
+#landing86 #academy268 #gm-promote div{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+#landing86 #academy268 #gm-promote button{background:#efc885;border-radius:6px;min-width:96px;padding:12px;color:#171510;font-weight:680}
+#landing86 #academy268 .levels272{padding:60px 0 76px}
+#landing86 #academy268 .levels272 h2{margin:18px 0 0}
+#landing86 #academy268 .levelList272{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:34px 0}
+#landing86 #academy268 .levelList272 h3{font:560 1.8rem/1.14 var(--a268-serif);letter-spacing:-.03em}
+#landing86 #academy268 .levelList272 p{margin:12px 0;color:#575248}
+#landing86 #academy268 :is(.levels272,.spread) .inline{display:inline-block;margin-top:14px;color:#80551d;border-bottom:0;text-decoration:underline;text-underline-offset:5px;font-weight:650}
+#landing86 #final268 .final p{margin:15px auto 0;color:#e3ded7;font-size:1.08rem}
+@media(max-width:1120px){#landing86 #academy268 #gm-navigation{gap:16px}}
+@media(max-width:940px){
+ #landing86 #academy268 #gm-navigation .more{display:none}
+ #landing86 #academy268 #gm-navigation .all272{display:contents}
+ #landing86 #academy268 #gm-navigation.open{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;max-height:calc(100dvh - var(--a268-bar));overflow:auto}
+ #landing86 #academy268 #gm-navigation.open a{min-height:46px;display:flex;align-items:center;line-height:1.3;font-size:.96rem}
+}
+@media(max-width:735px){
+ #landing86 #academy268 .intro .actions{flex-wrap:wrap;gap:9px}
+ #landing86 #academy268 .intro .benefits{display:block;font-size:.845rem}
+ #landing86 #academy268 .levelList272{grid-template-columns:1fr;gap:26px}
+ #landing86 #academy268 .levels272{padding:44px 0}
+ #landing86 #academy268 .brief .actions .cta{padding:10px;min-height:44px;font-size:.92rem}
+}
+@media(max-width:400px){
+ #landing86 #academy268 .intro .actions .cta{padding-inline:10px;font-size:.825rem}
+ #landing86 #academy268 .brief .actions .cta{padding-inline:7px;font-size:.83rem}
+}
