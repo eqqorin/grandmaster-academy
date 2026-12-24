@@ -539,6 +539,8 @@ try {
       if(challenge&&!announced&&last){
         const saved=outcome.result==="1/2-1/2"||outcome.result===(user==="w"?"1-0":"0-1");
         window.saveRecovery85(challenge,saved);
+        if(saved)queueMicrotask(()=>window.inviteGuest230?.(
+          document.querySelector("#mateResult[open] > :last-child") || el("astatus")));
         feedback=saved?"Position recovered · Comeback Challenge":"Comeback Challenge · Try a different defense";
         clearChallenge();
       }
@@ -830,6 +832,21 @@ try {
     draw();
     schedule();
   }
+  // Prepare before leaving the queue so an unfinished practice game is safe.
+  window.prepareStockfish230 = rating => {
+    if(window.inMatch || (!g.isGameOver() && played.length &&
+        !confirm("Replace your current practice game with a new casual Stockfish game?")))return;
+    const position=g, fen=g.fen();
+    return () => {
+      if(window.inMatch || position!==g || g.fen()!==fen)return;
+      el("apos").value="start";
+      el("aside").value="w";
+      el("amode").value="sim";
+      el("elo").value=String(rating);
+      page("arena");
+      reset();
+    };
+  };
   el("startSim").onclick = () => {
     el("amode").value = "sim";
     el("amode").onchange();

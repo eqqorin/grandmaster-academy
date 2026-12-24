@@ -143,6 +143,32 @@ function foundNotice(text){
   pairedNote.textContent=text;
   noteTimer=setTimeout(()=>pairedNote.hidden=true,2600);
 }
+let botOffer, lobbyRating;
+function clearBotOffer() {
+  clearTimeout(botOffer?.timer);
+  botOffer?.button?.remove();
+  botOffer = null;
+}
+function offerStockfish(actions) {
+  if (botOffer?.id === game.id) return;
+  clearBotOffer();
+  const offer = botOffer = {id:game.id};
+  const current = () => botOffer === offer && game?.id === offer.id &&
+    publicSearch99(game) && !window.inMatch;
+  offer.timer = setTimeout(() => {
+    if (!current()) return;
+    const elo = lobbyRating || window.academyHome84?.rating || 1200;
+    const level = Math.min(2600, Math.max(400, Math.round(elo / 200) * 200));
+    offer.button = button(actions, "Play Stockfish · ~" + level + " Elo · Casual", () => {
+      if (!visible || !current() || queued || (busy && runningOp !== "read")) return;
+      const start = window.prepareStockfish230?.(level);
+      if (!start) return;
+      offer.button.disabled = true;
+      // Keep the callback local, including when a read is in flight.
+      run("cancel", {id:game.id, version:game.version}, false, start);
+    });
+  }, 12000);
+}
 function offerPractice99(actions) {
   if (practice99 || runningOp === "cancel" || queued?.op === "cancel") return;
   const search = practice99 = { id:game.id };
@@ -403,7 +429,7 @@ function canSend() {
   return !busy || (runningOp === "read" && pendingRead?.id === game?.id && !queued);
 }
 const positionWrites=new Set(["move","resign","offer","accept","decline"]);
-async function run(op, args = {}, reconnect = false) {
+async function run(op, args = {}, reconnect = false, afterCancel = null) {
   if(live()&&positionWrites.has(op)&&inputBlocked()){
     status("Reconnect to confirm the position first.");
     if(!busy&&visible&&navigator.onLine!==false)schedule(0);
@@ -423,7 +449,7 @@ async function run(op, args = {}, reconnect = false) {
       refreshDue = true;
       return;
     } else {
-      if (runningOp === "read" && op !== "read" && !queued) queued = { op, args, epoch };
+      if (runningOp === "read" && op !== "read" && !queued) queued = { op, args, epoch, afterCancel };
       return;
     }
   }
@@ -496,6 +522,12 @@ async function run(op, args = {}, reconnect = false) {
       // is unrelated to that request, especially during a blitz time scramble.
       prepared = showGame(data, pushed ? 0 : Math.min(1500, (performance.now() - start) / 2),
         {kind:op,started:start,move:args.move,ply:requestedPly,pushed});
+      if (afterCancel && op === "cancel" && data.id === args.id && data.result === "cancelled" &&
+          game?.id === args.id && !window.inMatch) {
+        queueMicrotask(() => {
+          if (visible && epoch === seq && game?.id === args.id && game.result === "cancelled") afterCancel();
+        });
+      }
       if ((first || joined) && !data.waiting) loadMatchFlags(data);
     }
   } catch (err) {
@@ -543,6 +575,7 @@ async function run(op, args = {}, reconnect = false) {
   } finally {
     // An aborted fetch can still resolve. Never clear a newer request or roll it back.
     if (ticket !== flight) return;
+    if (afterCancel && botOffer?.button) botOffer.button.disabled = false;
     const follow = signalWait?.follow;
     pendingRead = null;
     signalWait = null;
@@ -552,7 +585,7 @@ async function run(op, args = {}, reconnect = false) {
     if (pending && (pending.op!=="cancel" || (pending.args.id===game?.id && game.waiting && !game.result)) &&
         (visible || (trackingSearch() && pending.op==="cancel")) && pending.epoch === epoch) {
       pre.clear();
-      run(pending.op, pending.args);
+      run(pending.op, pending.args, false, pending.afterCancel);
       return;
     }
     if (seq !== epoch && visible) {
@@ -633,6 +666,8 @@ export function quickStart(seconds, friend = false) {
   page("online");
 }
 function showLobby(data) {
+  clearBotOffer();
+  if (Number.isFinite(data.rating)) lobbyRating = data.rating;
   audioMode(null);recoveryAt=null;
   uncertainSearch=false;
   queueButton.hidden=pairedNote.hidden=true;
@@ -721,6 +756,7 @@ function syncBoard(next) {
   }
 }
 function showGame(next, latency, measurement={}) {
+  if (!publicSearch99(next) || botOffer?.id !== next.id) clearBotOffer();
   if (!publicSearch99(next) || practice99?.id !== next.id) disposePractice99();
   const received=performance.now();
   bindSeat(next);
@@ -929,6 +965,7 @@ function showGame(next, latency, measurement={}) {
     const cancel = priorCancel || button(actions, "Cancel", () => act("cancel"));
     if (publicSearch99(game)) {
       cancel.dataset.cancel99 = "1";
+      offerStockfish(actions);
       offerPractice99(actions);
     }
   } else {
@@ -1239,6 +1276,8 @@ el("copyInvite").onclick = async () => {
 el("reconnect").onclick = () =>
   game && !game.result ? run("read", { id: game.id }, true) : run("lobby");
 window.addEventListener("identityChanged", () => {
+  clearBotOffer();
+  lobbyRating = null;
   disposePractice99();
   searchPreset = null;
   epoch++;

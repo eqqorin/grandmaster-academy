@@ -1,0 +1,17 @@
+/* Leave page scrolling and zoom available outside the playing surface. */
+:is(.diagram86[role="group"], .board, .dailyPuzzle121, .c14-board, .st-board, .dtBoard, .sc-board,
+    .engineBoard144, .yt-board, #board, #mateBoard, #phBoard99, #queueBoard99,
+    #customSetupBoard119, #customBoard119, #posBoard113, #pa97board, #raceBoard99,
+    #dailyBoard78, #homePreview184, #puzzle78, #rushBoard, #duelBoard113, #studyBoard) {
+  touch-action: none !important;
+}
+#invite230 {
+  display:flex; align-items:center; gap:8px; padding:6px 6px 6px 14px;
+  margin:8px 0; background:#172533; color:#f5f2ea; border-radius:12px;
+  text-align:left; font:500 14px/1.45 system-ui,sans-serif; white-space:normal;
+}
+body #invite230 a {color:#ffda8c; text-decoration:underline; font-weight:700}
+body #invite230 button {
+  flex:0 0 44px; width:44px; height:44px; padding:0; font-size:22px;
+  background:transparent; color:#fff; border:0; cursor:pointer;
+}

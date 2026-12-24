@@ -15,7 +15,7 @@ async function member(){
 // Only the explicit local profile may use the offline practice branch.
 const guest=window.academyLocalProfile==="guest";
 if(guest || await member().catch(()=>false)){
-  await import("./puzzle.js?v=185");
+  await import("./puzzle.js?v=230");
   if(!guest)document.body.classList.add("member94");
   document.body.hidden=false;
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
