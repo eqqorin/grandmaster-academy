@@ -116,6 +116,7 @@ begin
  assert academy_records245()->>'topics' is null;
 end$$;
 reset role;
+create function public.save_academy_v81(expected bigint,snapshot jsonb) returns bigint language sql as $$select expected+1$$;
 \ir ../database/sync246.sql
 set local role authenticated;
 do $$
@@ -123,7 +124,10 @@ declare a jsonb; k uuid:=gen_random_uuid(); ev jsonb;
 begin
  perform login244(1);
  assert not has_function_privilege('anon','public.academy_sync246(text,jsonb)','execute');
- a:=jsonb_build_object('owner',auth.uid(),'key',k,'data',jsonb_build_object('id',k,'move','d2d5','ms',212,'slug','first-capture'));
+ a:=jsonb_build_object('owner',md5('1')::uuid,'key',k,'data',jsonb_build_object('id',k,'move','d2d5','ms',212,'slug','first-capture'));
+ assert academy_save246(md5('1')::uuid,k,5,'{}')=6;
+ assert academy_save246(md5('1')::uuid,k,6,'{}')=6;
+ assert academy_save246(md5('1')::uuid,k)=6;
  perform academy_sync246('attempt',a);
  perform academy_sync246('attempt',a);
  assert academy_records245()->>'solved'='2';
@@ -133,7 +137,7 @@ begin
  assert jsonb_array_length(academy_sync246('pull',a)->'rows')=1;
  assert jsonb_array_length(academy_sync246('recent',a)->'recent')=1;
  perform login244(2);
- assert academy_sync246('pull',jsonb_build_object('owner',auth.uid()))->'rows'='[]'::jsonb;
+ assert academy_sync246('pull',jsonb_build_object('owner',md5('2')::uuid))->'rows'='[]'::jsonb;
  begin
   perform academy_sync246('attempt',a);
   raise exception 'Unexpected owner access';

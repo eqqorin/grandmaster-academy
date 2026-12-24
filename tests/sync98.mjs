@@ -397,3 +397,15 @@ test('outbox survives restart, offline writes, lost replies, duplicate delivery 
  assert.equal(events.size,3);
  await device(beta,pc).sync();assert.equal(pc.get('gm-practice78:'+beta),undefined);
 });
+
+test('daily practice and personal rush records survive a signed-in device change',async()=>{
+ const phone=tab(new Map(),alpha);
+ phone.env.localStorage.setItem('gm-sync-owner',alpha);
+ phone.write('gm-three-v1:'+alpha,{memory:[],history:[{day:3}],focus:'auto'});
+ phone.write('gm-rush-v1',{personal:6});
+ await phone.logic.enableAutoSync();await phone.logic.autoSave();
+ const pc=tab(new Map(),alpha,plain(phone.env.remote));
+ assert.equal(pc.logic.prepareProfile98(alpha),true);
+ assert.equal(pc.read('gm-three-v1:'+alpha).history[0].day,3);
+ assert.equal(pc.read('gm-rush-v1').personal,6);
+});

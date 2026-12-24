@@ -131,7 +131,7 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
         prepare(result,rows,side,depth);
       }catch{result.textContent="Practice could not load. Try again."}
     });
-    result.textContent="Create up to five puzzles for this side from Stockfish analysis. Saved in My coach on this device.";
+    result.textContent="Create up to five puzzles for this side from Stockfish analysis. Saved in My coach and synced when connected.";
   }
   const stats=put(root,"div");
   function update(){
@@ -301,10 +301,13 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
             const when=schedule(prev,match&&cause==="Plan worked",Date.now());
             const tested=lines.find(c=>c.moves.length>1&&c.line?.length>1);
             const predicted=prev?prev.predicted:tested?tested.line[1]===tested.moves[1]:null;
-            const entry={predicted,row:{...r,depth:r.depth||depth},cause,...when,tested:true,match:prev?.match??match};
+            const entry={updated:Date.now(),predicted,row:{...r,depth:r.depth||depth},cause,...when,tested:true,match:prev?.match??match};
             history=[entry,...history.filter(x=>x!==prev)].slice(0,80);
             let stored=false;
-            if(key)try{localStorage.setItem(key,JSON.stringify(history));stored=true;}catch{}
+            if(key){
+              try{localStorage.setItem(key,JSON.stringify(history));stored=true;}catch{}
+              window.dispatchEvent(new CustomEvent('archive246',{detail:{op:'drill',owner:window.academyLocalProfile,data:entry}}));
+            }
             update();
             causes.replaceChildren();
             save.textContent=exercise+" "+(stored?"Saved on this device. Due "+new Date(when.due).toLocaleDateString():"Session only. Sign in and allow device storage to keep progress.");

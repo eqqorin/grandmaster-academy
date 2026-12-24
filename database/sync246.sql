@@ -3,7 +3,7 @@
 create table gm.activity246(
  owner uuid not null references auth.users(id) on delete cascade,
  seq bigint generated always as identity,
- kind text not null check(kind in ('game','puzzle','attempt','solve','review','plan')),
+ kind text not null check(kind in ('game','puzzle','attempt','solve','review','plan','drill','library')),
  event_key text not null,
  body jsonb not null check(jsonb_typeof(body)='object' and octet_length(body::text)<=196608),
  received timestamptz not null default now(),
@@ -24,7 +24,7 @@ begin
  if op='pull' then
   select coalesce(jsonb_agg(x order by x.seq),'[]') into batch from
   (select seq,kind,body from gm.activity246 where owner=me and seq>coalesce((args->>'after')::bigint,0)
-   and kind in ('game','puzzle','plan') order by seq limit 16) x;
+   and kind in ('game','puzzle','plan','drill','library') order by seq limit 16) x;
   return jsonb_build_object('rows',batch);
  elsif op='recent' then
   return jsonb_build_object('puzzles',(select count(*) from gm.activity246 where owner=me and kind='puzzle'),
@@ -47,7 +47,7 @@ begin
   if k like 'legacy:%' then k:='legacy:'||md5(payload::text);end if;
  elsif op='review' then
   k:=md5(jsonb_build_array(payload->>'side',payload->>'pgn',payload->>'summary')::text);
- elsif op='plan' then
+ elsif op in ('plan','drill','library') then
   k:=md5(payload::text);
  elsif op='attempt' then
   if (payload->>'id')::uuid is distinct from k::uuid then raise exception 'Invalid attempt';end if;
@@ -70,3 +70,26 @@ begin
 end $$;
 revoke all on function public.academy_sync246(text,jsonb) from public,anon;
 grant execute on function public.academy_sync246(text,jsonb) to authenticated;
+
+-- A short receipt proves whether a revision was ours after a lost HTTP response.
+create table gm.saves246(
+ owner uuid references auth.users(id) on delete cascade,
+ ticket uuid not null, revision bigint not null, primary key(owner,ticket), unique(owner,revision)
+);
+alter table gm.saves246 enable row level security;
+revoke all on gm.saves246 from public,anon,authenticated;
+create function public.academy_save246(player uuid,ticket_id uuid,expected bigint default null,snapshot jsonb default null)
+returns bigint language plpgsql security definer set search_path='' as $$
+declare rev bigint;
+begin
+ if player is null or player is distinct from auth.uid() or not coalesce(gma_access.valid_user(),false)
+ or ticket_id is null then raise exception 'Account changed';end if;
+ perform pg_advisory_xact_lock(hashtextextended(player::text,246));
+ select revision into rev from gm.saves246 where owner=player and ticket=ticket_id;
+ if rev is not null or expected is null then return rev;end if;
+ rev:=public.save_academy_v81(expected,snapshot);
+ insert into gm.saves246(owner,ticket,revision) values(player,ticket_id,rev);
+ return rev;
+end $$;
+revoke all on function public.academy_save246(uuid,uuid,bigint,jsonb) from public,anon;
+grant execute on function public.academy_save246(uuid,uuid,bigint,jsonb) to authenticated;

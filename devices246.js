@@ -3,6 +3,7 @@
 export function linkDevices(owner,send,active,store=localStorage){
  const prefix='gm246:'+owner+':',out=prefix+'out:',cursor=prefix+'cursor';
  const practice='gm-practice78:'+owner,imports='gm-import97:'+owner,archive='gm84:'+owner+':puzzles99',plan='gm-lessons243:'+owner;
+ const drills='gm-review-practice:'+owner,library='gm-library65:'+owner;
  const read=(k,d)=>JSON.parse(store.getItem(k)||'null')??d;
  const write=(k,d)=>store.setItem(k,JSON.stringify(d));
  const memory=new Map();
@@ -47,6 +48,17 @@ export function linkDevices(owner,send,active,store=localStorage){
   return !pending(id);
  }
  function restore(kind,b){
+  if(kind==='library'&&b.done&&typeof b.done==='object'){
+   const data=read(library,{own:[],notes:{},done:{},last:{},compact:true});
+   for(const [k,v] of Object.entries(b.done))if(v===true&&k.includes(':'))data.done[k]=true;
+   write(library,data);
+  }
+  if(kind==='drill'&&typeof b.row?.fen==='string'&&Number.isFinite(b.due)){
+   const rows=read(drills,[]),prior=rows.find(r=>r.row?.fen===b.row.fen);
+   if(!prior||(b.updated||0)>(prior.updated||0)){
+    write(drills,[b,...rows.filter(r=>r!==prior)].sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,80));
+   }
+  }
   if(kind==='game'&&validRow(b)){
    const k=b.type==='practice'?practice:imports;
    const rows=read(k,[]);
@@ -98,6 +110,9 @@ export function linkDevices(owner,send,active,store=localStorage){
   for(const [k,type] of [[practice,'practice'],[imports,'import']])
    for(const row of read(k,[]).filter(validRow))put('game',{...row,type});
   for(const row of read(archive,{}).entries||[])put('puzzle',row,'legacy:'+crypto.randomUUID());
+  for(const row of read(drills,[]))if(row?.row?.fen)put('drill',row);
+  const done=read(library,null)?.done;
+  if(done&&Object.keys(done).length)put('library',{done});
   const s=read(plan,null);if(s)put('plan',s);
   if(!memory.size)write(prefix+'seeded',true);
  }

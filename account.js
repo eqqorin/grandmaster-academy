@@ -31,7 +31,7 @@ const keys = [
 // current signed-in player, even when importing another device's backup.
 const profileKeys85=()=>{
   const id=window.academyLocalProfile;
-  return {drills:"gm-drills66:"+id,patterns:"gm-coach80:"+id,...Object.fromEntries(
+  return {daily246:"gm-three-v1:"+id,rush246:"gm-rush-v1",drills:"gm-drills66:"+id,patterns:"gm-coach80:"+id,...Object.fromEntries(
     ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","dna97","double99","follow99","cache",
       "goal","layout","depth","pv","assist","keys","motion"].map(k=>[k,"gm84:"+id+":"+k]))};
 };
@@ -154,6 +154,8 @@ function validate(data) {
       check(Object.hasOwn(profileKeys85(),k));
       if(["reviews","played","patterns","memory85","recoveries85","cache"].includes(k))
         check(Array.isArray(v)&&v.length<=120&&v.every(obj));
+      if(k==="daily246")check(obj(v)&&Array.isArray(v.history)&&Array.isArray(v.memory)&&typeof v.focus==="string");
+      if(k==="rush246")check(obj(v)&&Object.values(v).every(n=>Number.isFinite(n)&&n>=0));
       if(k==="drills")check(obj(v)&&(!v.cards||Array.isArray(v.cards)&&v.cards.every(c=>obj(c)&&typeof c.fen==="string"&&typeof c.bestU==="string")));
       if(k==="memory85")check(v.every(e=>typeof e.start==="string"&&typeof e.moves==="string"&&Number.isInteger(e.day)&&e.day>0&&e.day<100000&&
           Array.isArray(e.themes)&&obj(e.all)&&obj(e.opening)&&obj(e.endgame)&&["w","b"].includes(e.side)&&(!e.turn||typeof e.turn.fen==="string")));
@@ -208,7 +210,7 @@ function restore(data, owner = null, freshDevice = false, accepted246 = null) {
         );
     for(const [name,k] of companion){
       if(Object.hasOwn(data.training85,name))localStorage.setItem(k,JSON.stringify(data.training85[name]));
-      else localStorage.removeItem(k);
+      else if(!["daily246","rush246"].includes(name))localStorage.removeItem(k);
     }
   } catch (e) {
     allKeys.forEach((k, i) => {
@@ -444,6 +446,7 @@ function reconcile246(base,left,right){
    return Array.from({length:Math.max(l.length,r.length)},(_,i)=>
     (parseInt(l[i]||'0',16)|parseInt(r[i]||'0',16)).toString(16)).join('');
   }
+  if(path==='training85.daily246.daily'&&l.day!==r.day)return l.day>r.day?l:r;
   if(path==='gm-daily-plan'&&l.day!==r.day)return l.day>r.day?l:r;
   if(path==='gm-coach-v1.daily'||path==='training85.session')return l;
   if(path==='gm-study.rating'||path==='gm-study.bonus'){
@@ -465,7 +468,7 @@ function reconcile246(base,left,right){
    if(path==='gm-lines')throw Error('Concurrent repertoire edit');
    const rows=new Map();
    for(const row of [...l,...r]){
-    const key=obj(row)?(row.id??row.source??syncJSON(row)):syncJSON(row);
+    const key=obj(row)?(row.id??row.source??(path==='training85.daily246.history'?row.day:undefined)??syncJSON(row)):syncJSON(row);
     if(!rows.has(key))rows.set(key,row);
    }
    return [...rows.values()];
@@ -586,12 +589,29 @@ async function autoSave() {
       return conflict(data, remote.payload);
     const expected = remote?.revision || 0;
     const previous=remote;
+    const mark=baselineKey(owner)+":pending246",ticket=crypto.randomUUID();
+    if(localStorage.getItem(mark)){
+      try{await refresh()}catch{remote=previous;throw Error("Retry pending")}
+      if(session?.user?.id!==owner||syncOwner!==owner)return;
+      if(remote?.revision!==previous?.revision){
+        if(!remote){remote=previous;return}
+        if(prior(owner)?.revision===remote.revision&&prior(owner).content===comparable(remote.payload)){
+          syncBase=syncJSON(remote.payload);return;
+        }
+        if(comparable(data)===comparable(remote.payload)){remember(owner,remote);syncBase=raw;return}
+        if(window.inMatch||document.hidden||el("home")?.classList?.contains("hidden")||document.querySelector?.("dialog[open]")){remote=previous;return}
+        if(mergeRevision246(owner,validate(snapshot()),validate(remote.payload),prior(owner)))return;
+        return conflict(snapshot(),remote.payload);
+      }
+    }
+    localStorage.setItem(mark,JSON.stringify({ticket,expected,content:comparable(data)}));
     try{
-      const rev=await api("/rest/v1/rpc/save_academy_v81", {expected, snapshot:data});
+      const rev=await api("/rest/v1/rpc/save_academy_v81", {expected, snapshot:data,player:owner,ticket_id:ticket});
       if(session?.user?.id!==owner||syncOwner!==owner)return;
       if(rev===expected+1){
         remote={revision:rev,payload:data};
         remember(owner,remote);syncBase=raw;
+        if(JSON.parse(localStorage.getItem(mark))?.ticket===ticket)localStorage.removeItem(mark);
         info("Progress automatically saved.");return;
       }
     }catch(err){
@@ -599,6 +619,7 @@ async function autoSave() {
       try{await refresh()}catch{remote=previous;throw err}
       if(session?.user?.id!==owner||syncOwner!==owner)return;
       if(!remote||remote.revision<=expected){remote=previous;throw err}
+      if(prior(owner)?.revision===remote.revision&&prior(owner).content===comparable(remote.payload)){syncBase=syncJSON(remote.payload);return}
       if(comparable(remote.payload)===comparable(data)){
         remember(owner,remote);syncBase=raw;return;
       }
@@ -679,12 +700,13 @@ async function api(path, body, method = body ? "POST" : "GET") {
     !path.includes("/logout")
   )
     await access();
+  if(path==="/rest/v1/rpc/save_academy_v81"&&body?.ticket_id)path="/rest/v1/rpc/academy_save246";
   const r = await fetch(project + path, {
     method,
     cache: "no-store",
     redirect: "error",
     // A timed-out profile write is reconciled through membership, never replayed.
-    signal: (path==="/rest/v1/rpc/save_academy_v81" || method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
+    signal: (path==="/rest/v1/rpc/academy_save246" || path==="/rest/v1/rpc/save_academy_v81" || method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
       path==="/rest/v1/rpc/academy_first_profile") && AbortSignal.timeout
       ? AbortSignal.timeout(15000) : undefined,
     headers: {
@@ -725,6 +747,19 @@ async function refresh() {
   const rows = await api(
     "/rest/v1/academy_progress?select=revision,modified,payload",
   );
+  const owner=session?.user?.id;
+  if(owner&&window.academyLocalProfile===owner){
+    const mark=baselineKey(owner)+":pending246";
+    const pending=JSON.parse(localStorage.getItem(mark));
+    if(pending&&rows[0]?.revision>pending.expected){
+      const rev=await api("/rest/v1/rpc/academy_save246",{player:owner,ticket_id:pending.ticket});
+      if(session?.user?.id!==owner)return;
+      if(rev===pending.expected+1&&rev>(prior(owner)?.revision??0)){
+        localStorage.setItem(baselineKey(owner),JSON.stringify({revision:rev,content:pending.content}));
+      }
+      if(JSON.parse(localStorage.getItem(mark))?.ticket===pending.ticket)localStorage.removeItem(mark);
+    }
+  }
   remote = rows[0] || null;
   el("revision").textContent = remote
     ? "Cloud revision " +
