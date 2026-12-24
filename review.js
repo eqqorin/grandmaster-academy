@@ -58,7 +58,41 @@
     E("edit70").hidden = !rows.length;
     setup(!rows.length);
   }
-  let report;
+  let savedPanel;
+  function clearSaved(){
+    savedPanel?.querySelector("dialog")?.close();
+    savedPanel?.remove();
+    savedPanel=null;
+  }
+  if(!temporary){
+    window.addEventListener("liveStart",clearSaved);
+    window.addEventListener("visit",({detail})=>{
+      clearSaved();
+      if(!["coach","paths"].includes(detail)||window.inMatch)return;
+      const anchor=E(detail==="coach"?"plan84":"climb204");
+      if(!anchor)return;
+      const panel=savedPanel=document.createElement("article");
+      panel.className="panel";
+      panel.hidden=true;
+      anchor.after(panel);
+      import("./trainer.js").then(({mountTrainer})=>{
+        if(panel===savedPanel&&!window.inMatch)mountTrainer(panel,{
+          rows:[],savedOnly:true,academy:window.academyHome84?.rating
+        });
+      }).catch(()=>panel.remove());
+    });
+  }
+  let report,practice;
+  function removePractice(){
+    practice?.querySelector("dialog")?.close();
+    practice?.remove();
+    practice=null;
+  }
+  window.addEventListener("liveStart",removePractice);
+  window.addEventListener("visit",e=>{
+    if(e.detail!=="gameReview")practice?.querySelector("dialog")?.close();
+    else if(complete&&!practice&&!window.inMatch)refreshReport();
+  });
   async function refreshReport(){
     const source=rows;
     if(!complete||window.inMatch)return;
@@ -83,6 +117,28 @@
           select(i,true,true);
           changeMode("before");
         }});
+      removePractice();
+      const owner=report;
+      import("./trainer.js").then(({mountTrainer})=>{
+        if(owner!==report||source!==rows||!complete||window.inMatch||side!==E("trainingSide").value)return;
+        removePractice();
+        practice=document.createElement("section");
+        practice.id="decisionLab";
+        practice.className="panel";
+        E("reviewWorkspace").before(practice);
+        const selectors=owner.querySelectorAll("select");
+        if(selectors[1])selectors[1].addEventListener("change",()=>{
+          if(practice)practice.dataset.band=selectors[1].value;
+        });
+        mountTrainer(practice,{rows,side,temporary,depth:analyzedDepth,
+          academy:temporary?null:window.academyHome84?.rating,
+          elo:headers[side==="w"?"WhiteElo":"BlackElo"],
+          show(i){
+            selectors[0].value=String(i);
+            selectors[0].dispatchEvent(new Event("change"));
+            owner.scrollIntoView({block:"start"});
+          }});
+      }).catch(()=>{if(owner===report&&practice)practice.textContent="Decision practice unavailable. The full report is below.";});
     }catch{
       if(source!==rows||!complete)return;
       if(report)report.textContent="Detailed analysis unavailable. Move review is still available.";
@@ -90,6 +146,7 @@
     }
   }
   function reset() {
+    removePractice();
     report?.remove();
     report=null;
     complete = false;
