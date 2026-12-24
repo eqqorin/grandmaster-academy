@@ -1,3 +1,33 @@
+// Compact coach events travel in the existing private plan outbox. Keep
+// lesson progress and the daily puzzle session in separate account keys.
+const coachThemes254=new Set(["Prevent checkmate","Missed checkmate","Knight fork","Promotion",
+ "Find the capture","Find a forcing check","Endgame technique","Improve the position"]);
+export function mergeCoach254(previous,delta,now=Date.now()){
+ const games=new Map();
+ for(const g of [...(Array.isArray(previous?.games)?previous.games:[]),...(Array.isArray(delta?.games)?delta.games.slice(0,20):[])]){
+  if(typeof g?.id!=="string"||!/^[a-z0-9]{1,8}\.[a-z0-9]{1,8}$/.test(g.id)||
+     !Number.isSafeInteger(g.at)||g.at<0||g.at>now+300000||!Array.isArray(g.themes))continue;
+  const prev=games.get(g.id);
+  if(prev&&prev.at>g.at)continue;
+  games.set(g.id,{id:g.id,at:g.at,themes:[...new Set(g.themes.filter(t=>coachThemes254.has(t)))].sort()});
+ }
+ let workout=previous?.workout;
+ const w=delta?.workout;
+ if(Number.isSafeInteger(w?.day)&&Math.abs(w.day-Math.floor(now/86400000))<=1&&
+    Array.isArray(w.ids)&&w.ids.length===5&&new Set(w.ids).size===5&&
+    w.ids.every(id=>typeof id==="string"&&/^[a-zA-Z0-9_-]{1,40}$/.test(id))&&Array.isArray(w.done)&&
+    (!workout||w.day>=workout.day)){
+  const same=workout?.day===w.day;
+  // If two devices started offline, converge on the earliest session.
+  const start=Number.isSafeInteger(w.start)&&w.start>0?w.start:now;
+  const priorWins=same&&(workout.start<start||(workout.start===start&&workout.ids.join(" ")<=w.ids.join(" ")));
+  const ids=priorWins?workout.ids:w.ids;
+  const solved=new Set([...(same?workout.done:[]),...w.done]);
+  workout={day:w.day,start:priorWins?workout.start:start,ids,done:ids.filter(id=>solved.has(id)),focus:priorWins?workout.focus:coachThemes254.has(w.focus)?w.focus:null};
+ }
+ return {games:[...games.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,20),workout};
+}
+
 // Device-local outbox. A separate storage key per write avoids cross-tab array overwrites.
 // Only the server-confirmed owner can consume the queue. Never enqueue a token.
 export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=>{}){
@@ -62,6 +92,15 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
   }finally{if(watchers.get(id)===watcher)watchers.delete(id)}
  }
  function restore(kind,b){
+  if(kind==='plan'&&b?.coach254){
+   const k='gm84:'+owner+':coach254',prior=read(k,null);
+   const next=mergeCoach254(prior,b.coach254);
+   if(JSON.stringify(prior)!==JSON.stringify(next)){
+    write(k,next);
+    window.dispatchEvent(new CustomEvent('coachRestored254',{detail:owner}));
+   }
+   return;
+  }
   if(kind==='library'&&b.done&&typeof b.done==='object'){
    const data=read(library,{own:[],notes:{},done:{},last:{},compact:true});
    for(const [k,v] of Object.entries(b.done))if(v===true&&k.includes(':'))data.done[k]=true;
