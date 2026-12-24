@@ -125,7 +125,7 @@ window.addEventListener("reviewCardsChanged",({detail:{source,rows,cards}})=>{
   const themes=[...new Set(cards.map(c=>c.theme))].sort();
   const prior=get("coach254")?.games?.find(g=>g.id===source);
   if(!prior||JSON.stringify(themes)!==JSON.stringify(prior.themes))
-    updateCoach254({games:[{id:source,at:Date.now(),themes}]});
+    updateCoach254({games:[{id:source,at:prior?.at??Date.now(),updated:Date.now(),themes}]});
   remember("reviews",source,{moves:rows.length,score:rows.length?accuracy(rows):null,
     themes:cards.map(c=>c.theme),blunders:rows.filter(r=>r.label==="Blunder").length});
 });
@@ -245,13 +245,15 @@ function build(bank){
   save("session",plan);
   return plan;
 }
-function track254(plan){
+function track254(plan,id,ok){
   if(!current254()||plan.day!==calendarDay()||get("session")?.key!==plan.key)return;
   plan.started=true;
   plan.start??=Date.now();
   save("session",plan);
   const {day,ids,done,focus}=plan;
-  updateCoach254({workout:{day,ids,start:plan.start,done:[...done],focus}});
+  const trials=ids.includes(id)&&!(get("coach254")?.trials||[]).some(t=>t.day===day&&t.id===id)
+    ?[{day,id,at:Date.now(),ok}]:[];
+  updateCoach254({workout:{day,ids,start:plan.start,done:[...done],focus},trials});
 }
 function report(){
   const r=el("report84"),matches=week("played"),reviews=week("reviews").filter(x=>x.moves);
@@ -271,6 +273,42 @@ function report(){
   const rewards=add(r,"button","Profile rewards");
   rewards.onclick=()=>{page("account");el("custom82").open=true;el("custom82").scrollIntoView({block:"center"});};
 }
+function progress256(plan){
+  const root=el("trend256"),rows=plan.ranked.filter(r=>r.count>=2);
+  const active=rows.find(r=>r.topic===plan.topic);
+  const compare=r=>r.before+" of "+r.size+" earlier games → "+r.recent+" of "+r.size+" latest";
+  const total=plan.ranked[0]?.total||get("coach254")?.games?.length||0;
+  const line=active?.ready?active.status+" · "+compare(active):
+    total<6?"Review "+(6-total)+" more distinct "+(total===5?"game":"games")+" to compare two groups of three.":
+    rows.length?"See how your other mistakes are changing below.":"No repeated mistakes in these reviews yet.";
+  el("trendLead256").textContent=line;
+  const open=root.querySelector("details")?.open||false;
+  root.replaceChildren();
+  const mix=plan.share+" of 5 puzzles focus on "+names[plan.first]+". ";
+  const next=plan.ranked[0];
+  const reason=plan.started&&next&&(plan.upcoming||plan.nextShare!==plan.share)?
+    "Next set · "+plan.nextShare+" of 5 for "+next.topic.toLowerCase()+" if this trend holds.":
+    plan.share===4?"This mistake appeared more often.":plan.share===2?"You’re seeing this less often, so there’s more room for other skills.":
+    plan.share===1?"One refresher keeps the idea familiar.":"The other two cover a second skill.";
+  add(root,"p",mix+reason);
+  const panel=add(root,"details","");panel.open=open;
+  add(panel,"summary","Progress by mistake"+(rows.length?" · "+rows.length:""));
+  if(rows.length){
+    for(const r of rows){
+      const row=add(panel,"div","");row.className="trendRow256";
+      add(row,"strong",r.topic);
+      add(row,"span",r.status);
+      add(row,"small",r.ready?compare(r):r.count+" of "+r.total+" reviewed games");
+    }
+  }else add(panel,"p","A mistake needs to appear in two different games before it shows up here.");
+  add(panel,"small","Each game counts once per theme. I compare the latest 3–5 reviews with the same number before them. A game can have no opportunity for a particular tactic.");
+  const {n,clean,adjustment}=plan.difficulty;
+  add(panel,"strong","First tries · "+names[plan.first]);
+  add(panel,"p",n?clean+" of "+n+" solved on the first try over the previous 14 days. "+
+    (adjustment>0?"I’ll aim 100 puzzle rating points higher.":adjustment<0?"I’ll aim 100 puzzle rating points lower.":n<5?"I need five attempts before changing difficulty.":"Difficulty stays near your rating."):
+    "Practice results adjust difficulty after five attempts in this theme. Your player rating stays unchanged.");
+}
+
 let serial=0,refresh254;
 function refreshDaily254(){
   clearTimeout(refresh254);
@@ -294,11 +332,12 @@ async function workout(){
     el("day84").textContent="Today’s training · "+plan.done.length+" / 5 puzzles"+
       (n?" · ~"+(pending.length+3*Number(!!retry))+" min":" · Training complete ✓");
     el("goalTitle84").textContent=plan.topic;
+    progress256(plan);
     el("dailyMeter254").value=plan.done.length;
     el("tomorrow254").textContent=plan.upcoming?"Next focus from Game Review · "+plan.upcoming:"";
     el("why84").textContent=n?plan.why:"Come back tomorrow for a fresh set, or continue your lessons.";
     const list=el("session84");list.replaceChildren();
-    for(const [motif,ids] of [[plan.first,plan.ids.slice(0,3)],[plan.secondary,plan.ids.slice(3)]]){
+    for(const [motif,ids] of [[plan.first,plan.ids.slice(0,plan.share)],[plan.secondary,plan.ids.slice(plan.share)]]){
       add(list,"li",ids.filter(id=>plan.done.includes(id)).length+" / "+ids.length+" "+names[motif]);
     }
     if(plan.retry)add(list,"li",retry?"Replay your game · "+retry.theme:"Game position no longer due");
@@ -314,8 +353,8 @@ async function workout(){
         track254(plan);
         startPlan84(pending,id=>{
           if(plan.ids.includes(id)&&!plan.done.includes(id))plan.done.push(id);
-          track254(plan);
-        },finish,"Today’s training · "+plan.topic);
+          track254(plan,id,true);
+        },finish,"Today’s training · "+plan.topic,id=>track254(plan,id,false));
       });
   }catch{
     el("goalTitle84").textContent="Training set unavailable";

@@ -766,6 +766,7 @@ function submit(m) {
   selected = "";
   game.move(m);
   if (m.lan !== item[2][step] && !game.isCheckmate()) {
+    battle?.onMiss?.(key());
     logLab("miss", m.san);
     game.undo();
     window.academySound?.play("incorrect");
@@ -1011,9 +1012,9 @@ export function homePuzzle(level,theme="") {
 }
 
 // Use the same legal move checks, one-time rewards and hint rules as the lab.
-export function startPlan84(rows,onPass,onDone,title="Today’s training"){
+export function startPlan84(rows,onPass,onDone,title="Today’s training",onMiss){
   if(window.inMatch || !rows.length)return;
-  battle={title,rows,onPass,onDone};
+  battle={title,rows,onPass,onDone,onMiss};
   exam=rows.slice(); chapter=-1; item=exam[0]; restart(); page("lab");
 }
 export function guide84(tier,goal){

@@ -859,6 +859,11 @@ async function check(browser,w,homeOnly=false){
     const daily254=page.locator('#plan84');
     await daily254.locator('#session84 li').first().waitFor();
     assert.match(await daily254.innerText(),/5 puzzles/i);
+    const trends256=daily254.locator('#trend256');
+    await trends256.locator('summary').click();
+    assert.match(await trends256.innerText(),/First tries/);
+    assert(await trends256.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await trends256.locator('summary').click();
     assert(await daily254.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert(await page.evaluate(()=>{
       const key='gm84:'+window.academyLocalProfile+':';
