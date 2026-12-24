@@ -179,6 +179,12 @@
   E("pieceChoice").add(new Option("Royal Staunton 3D","royal3d"));
   E("pieceChoice").add(new Option("Royal Staunton — Gold & Obsidian","royalStaunton"));
   for(const [key,name] of Object.entries(window.academyFamilies)) E("pieceChoice").add(new Option(name+" · 2D",key));
+  for(const [key,name] of Object.entries(window.academyStudioSets).reverse()){
+    const select=E("pieceChoice");
+    const option=select.querySelector('option[value="'+key+'"]');
+    option.textContent=name;
+    select.prepend(option);
+  }
   let p = E("appearancePreview");
   let rows = ["♜♞♝♛♚♝♞♜", "♟♟♟♟♟♟♟♟", "", "", "", "", "♙♙♙♙♙♙♙♙", "♖♘♗♕♔♗♘♖"];
   for (let i = 0; i < 64; i++) {

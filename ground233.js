@@ -228,9 +228,12 @@ function openDrawer(){
   dialog.id='appearance233';
   dialog.setAttribute('aria-labelledby','title233');
   dialog.innerHTML=`<form method="dialog">
-    <div class="header233"><strong id="title233">Board &amp; Sound Appearance</strong><button aria-label="Close">×</button></div>
+    <div class="header233"><div><b class="studio234">Academy Studio</b><strong id="title233">Board, Pieces &amp; Sound</strong></div><button aria-label="Close">×</button></div>
     <div class="options233">
-      <div class="sample233" role="img" aria-label="Preview after White plays e4"></div>
+      <div class="board234">
+        <div class="sample233" role="group" aria-label="Inspect a piece"></div>
+        <button type="button" name="zoom">Full board</button>
+      </div>
       <div class="choices233">
         <label>Board theme<select name="boardTheme"></select></label>
         <label>Piece set<select name="pieceSet"></select></label>
@@ -239,14 +242,25 @@ function openDrawer(){
         <label>Volume<input name="level" type="range" min="0" max="100" step="5"></label>
       </div>
     </div>
+    <div class="packs234" aria-label="Audition sound packs"></div>
     <div class="listen233"><label>Preview sound<select name="cue"></select></label>
     <button type="button" name="preview">▶ Play</button><button class="done233">Done</button></div>
     <small role="status"></small></form>`;
   const f=dialog.querySelector('form').elements;
   const cfg=theme.read(),settings=sound.getSettings();
-  for(const [id,[name]] of Object.entries(theme.curated))f.boardTheme.add(new Option(name,id));
-  for(const [id,name] of Object.entries(sets))f.pieceSet.add(new Option(name,id));
-  for(const name of sound.names)f.pack.add(new Option(name,name));
+  function populate(select,featured,choices){
+    const previous=document.createElement('optgroup');
+    previous.label='Previous collection';
+    for(const [id,label] of Object.entries(choices)){
+      const option=new Option(Array.isArray(label)?label[0]:label,id);
+      (Object.hasOwn(featured,id)?select:previous).append(option);
+    }
+    select.append(previous);
+  }
+  populate(f.boardTheme,theme.studio,theme.curated);
+  populate(f.pieceSet,window.academyStudioSets,{...window.academyStudioSets,...sets});
+  const packs=Object.fromEntries(sound.studio.map(name=>[name,name]));
+  populate(f.pack,packs,{...packs,...Object.fromEntries(sound.names.map(name=>[name,name]))});
   for(const id of ['move','capture','check','castle','promote','illegal','start','win','loss','draw'])
     f.cue.add(new Option(id[0].toUpperCase()+id.slice(1),id));
   const choose=(select,value)=>{
@@ -258,20 +272,75 @@ function openDrawer(){
   f.mute.checked=!settings.enabled;
   f.level.value=Math.round(settings.volume*100);
   const sample=dialog.querySelector('.sample233'),status=dialog.querySelector('small');
+  const rack=dialog.querySelector('.packs234');
+  for(const name of sound.studio){
+    const row=document.createElement('div');
+    row.dataset.pack=name;
+    const pick=document.createElement('button');
+    pick.type='button';
+    pick.textContent=name;
+    pick.onclick=()=>{f.pack.value=name;f.pack.onchange()};
+    row.append(pick);
+    for(const [cue,label] of Object.entries({move:'Move',capture:'Capture',check:'Check',mateWin:'Checkmate'})){
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.cue=cue;
+      button.textContent=label;
+      button.setAttribute('aria-label',name+' · '+label);
+      button.onclick=()=>{
+        sound.play(cue,sound.names.indexOf(name));
+        status.textContent=name+' · '+label;
+      };
+      row.append(button);
+    }
+    rack.append(row);
+  }
+  function controls(){
+    const silent=f.mute.checked||+f.level.value===0;
+    f.preview.disabled=silent;
+    for(const row of rack.children){
+      row.firstChild.setAttribute('aria-pressed',row.dataset.pack===f.pack.value);
+      row.querySelectorAll('[data-cue]').forEach(b=>b.disabled=silent);
+    }
+    status.textContent=silent?'Sound previews are off.':'';
+  }
+  let full=false;
+  f.zoom.onclick=()=>{full=!full;paint()};
   function paint(){
-    const rows=['rnbqkbnr','pppppppp','','','    P','','PPPP PPP','RNBQKBNR'];
+    const rows=full?['rnbqkbnr','pppppppp','','','    P','','PPPP PPP','RNBQKBNR']:
+      ['rqkb','pn  ','  NP','BKQR'];
+    const size=rows.length;
+    sample.classList.toggle('mini234',!full);
+    f.zoom.textContent=full?'Piece close-up':'Full board';
     sample.replaceChildren();
-    for(let i=0;i<64;i++){
-      const square=document.createElement('span'), row=i>>3, col=i%8;
-      if(col===0)square.dataset.rank=8-row;
-      if(row===7)square.dataset.file="abcdefgh"[col];
+    for(let i=0;i<size*size;i++){
+      const square=document.createElement('span'),row=Math.floor(i/size),col=i%size;
+      const file='abcdefgh'[col],rank=size-row;
+      if(!col)square.dataset.rank=rank;
+      if(row===size-1)square.dataset.file=file;
       const ix='KQRBNPkqrbnp'.indexOf(rows[row][col]||' ');
       square.className=(row+col)%2?'dark233':'light233';
-      if(i===36||i===52)square.classList.add('recent233');
-      if(ix>=0)square.append(window.academyPiece(ix));
+      if((full?[36,52]:[7,11]).includes(i))square.classList.add('recent233');
+      if(ix>=0){
+        const svg=window.academyPiece(ix);
+        if(full)square.append(svg);
+        else{
+          const tile=document.createElement('button');
+          tile.type='button';
+          const label=(ix<6?'White ':'Black ')+roles[ix%6]+' · '+file+rank;
+          tile.setAttribute('aria-label',label);
+          tile.onclick=()=>{
+            sample.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+            tile.setAttribute('aria-pressed','true');
+            status.textContent=label;
+          };
+          tile.append(svg);
+          square.append(tile);
+        }
+      }
       sample.append(square);
     }
-    f.preview.disabled=f.mute.checked||+f.level.value===0;
+    controls();
   }
   function change(patch){
     if(window.saveAppearance233)window.saveAppearance233(patch);
@@ -286,10 +355,10 @@ function openDrawer(){
   }
   f.boardTheme.onchange=()=>change({theme:f.boardTheme.value,boardChoice:'player'});
   f.pieceSet.onchange=()=>change({piece:f.pieceSet.value});
-  f.pack.onchange=()=>sound.setPack(f.pack.value);
+  f.pack.onchange=()=>{sound.setPack(f.pack.value);controls()};
   f.level.oninput=f.mute.onchange=()=>{
     sound.configure({enabled:!f.mute.checked,volume:+f.level.value/100});
-    f.preview.disabled=f.mute.checked||+f.level.value===0;
+    controls();
   };
   f.preview.onclick=()=>sound.play(f.cue.value,sound.names.indexOf(f.pack.value));
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});

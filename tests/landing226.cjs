@@ -59,6 +59,18 @@ module.exports = async function landingDialogs(browser, width) {
     const boardHandle=await ground.elementHandle();
     await page.locator('#mateDemo [data-appearance233]').click();
     const drawer=page.locator('#appearance233');
+    assert.equal(await drawer.locator('[name=boardTheme]').inputValue(),'grandmaster');
+    assert.equal(await drawer.locator('[name=pack]').inputValue(),'Academy Hall');
+    assert.equal(await drawer.locator('[name=pieceSet]').inputValue(),'sovereign');
+    assert.equal(await drawer.locator('.sample233 > span').count(),16);
+    assert.equal(await drawer.locator('.packs234 [data-cue]').count(),16);
+    await drawer.locator('[data-pack="Zen Focus"] [data-cue=move]').click();
+    assert.equal(await drawer.locator('[name=pack]').inputValue(),'Academy Hall');
+    for(const id of ['sovereign','imperial','artisan','frost']){
+      await drawer.locator('[name=pieceSet]').selectOption(id);
+      assert.equal(await drawer.locator('.sample233 svg[data-family='+id+']').count(),12);
+    }
+    await drawer.locator('[name=zoom]').click();
     await drawer.locator('[name=pieceSet]').selectOption('marble');
     await drawer.locator('[name=boardTheme]').selectOption('green');
     await drawer.locator('[name=pack]').selectOption('Studio Crisp');
