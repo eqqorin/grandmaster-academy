@@ -205,7 +205,7 @@
     page("gameReview");
     if (reuse) {
       E("trainingSide").dispatchEvent(new Event("change"));
-      if(complete)report204(onlineId);
+      if(complete){report204(onlineId);saveReview250()}
     } else startReview(id,false,onlineId);
     E("gameReview").scrollIntoView({ block: "start" });
   };
@@ -1038,11 +1038,15 @@
     for(const row of rows)if(row.label==="Blunder")detail[row.side]++;
     window.dispatchEvent(new CustomEvent("reviewMilestone204",{detail}));
   }
+  function saveReview250(){
+    if(temporary||!rows.length||!rows.every(r=>r.label))return;
+    const side=E("trainingSide").value;
+    if(side!=="w"&&side!=="b")return;
+    window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,depth:analyzedDepth}}));
+  }
   function finish(cached,onlineId) {
     report204(onlineId);
-    if(!temporary&&!cached&&rows.length&&rows.every(r=>r.label)){
-      window.dispatchEvent(new CustomEvent('completed246',{detail:{rows,side:E('trainingSide').value,depth:analyzedDepth}}));
-    }
+    saveReview250();
       complete = true;
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();
