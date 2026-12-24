@@ -42,11 +42,14 @@ function tab(shared=new Map(),profile=null,initial=null){
     document:{getElementById:id=>info[id]??={}},navigator:{onLine:true},
     location:{reload(){env.reloads++;}},reloads:0,confirm:()=>true,
     remote:initial,refresh:async()=>{},
-    api:async (path,{expected,snapshot})=>{
-      assert.equal(path,"/rest/v1/rpc/save_academy_v81");
+    api:async (path,{expected,snapshot,ticket_id,player})=>{
+      assert.equal(path,"/rest/v1/rpc/academy_save246");
+      assert.equal(player,profile);
+      assert.match(ticket_id,/^[0-9a-f-]{36}$/);
       assert.equal(expected,env.remote?.revision??0);
       calls.push(plain(snapshot));
       env.remote={revision:expected+1,payload:plain(snapshot)};
+      return expected+1;
     }
   };
   runInNewContext(storageSource,env);

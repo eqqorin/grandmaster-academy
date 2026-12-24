@@ -35,6 +35,8 @@ async function check(browser,w,homeOnly=false){
       return route.fulfill({status:404});
     }
     let json=[];
+    if(p.endsWith('/academy_save246')&&req.method()==='POST')json=req.postDataJSON().expected+1;
+    if(p.endsWith('/academy_sync246')&&req.method()==='POST')json={rows:[],ack:req.postDataJSON().args.key};
     if(url.host==='tablebase.lichess.ovh'){
       const {Chess}=await import('../assets/chess.mjs');
       assert.equal(p,'/standard');assert.deepEqual([...url.searchParams.keys()],['fen']);
@@ -119,9 +121,12 @@ async function check(browser,w,homeOnly=false){
       assert.ok(await page.locator('#startup234 #leave81').isVisible());
       offline=false;
       const [sync]=await Promise.all([
-        page.waitForRequest(req=>req.method()==='POST' && req.url().endsWith('/save_academy_v81')),
+        page.waitForRequest(req=>req.method()==='POST' && req.url().endsWith('/academy_save246')),
         retry.click()
       ]);
+      assert.equal(sync.postDataJSON().player,user.id);
+      assert.match(sync.postDataJSON().ticket_id,/^[0-9a-f-]{36}$/);
+      assert.equal(sync.postDataJSON().expected,0);
       assert.deepEqual(sync.postDataJSON().snapshot['gm-appearance'].audio,oldAudio);
     }
     const hub=page.locator('#hub140'),edit=page.locator('#edit140');

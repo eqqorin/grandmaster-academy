@@ -606,7 +606,7 @@ async function autoSave() {
     }
     localStorage.setItem(mark,JSON.stringify({ticket,expected,content:comparable(data)}));
     try{
-      const rev=await api("/rest/v1/rpc/save_academy_v81", {expected, snapshot:data,player:owner,ticket_id:ticket});
+      const rev=await api("/rest/v1/rpc/academy_save246", {expected, snapshot:data,player:owner,ticket_id:ticket});
       if(session?.user?.id!==owner||syncOwner!==owner)return;
       if(rev===expected+1){
         remote={revision:rev,payload:data};
@@ -700,7 +700,6 @@ async function api(path, body, method = body ? "POST" : "GET") {
     !path.includes("/logout")
   )
     await access();
-  if(path==="/rest/v1/rpc/save_academy_v81"&&body?.ticket_id)path="/rest/v1/rpc/academy_save246";
   const r = await fetch(project + path, {
     method,
     cache: "no-store",
