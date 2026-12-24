@@ -786,6 +786,14 @@ async function check(browser,w,homeOnly=false){
     });
     await page.locator('#trainSummary').waitFor({timeout:90000});
     await page.waitForFunction(()=>window.__verifiedReview145?.length===4);
+    // A fresh device may only have cached analysis, with no cloud review yet.
+    const cachedUpload=page.waitForRequest(req=>req.method()==='POST'&&req.url().endsWith('/academy_sync246')&&req.postDataJSON().op==='review');
+    await page.locator('#reviewStart').click();
+    await page.locator('#reviewStatus').filter({hasText:'Cached'}).waitFor();
+    const saved250=(await cachedUpload).postDataJSON().args;
+    assert.equal(saved250.owner,user.id);
+    assert.deepEqual(saved250.data.moves.map(x=>x.uci),['f2f3','e7e5','g2g4','d8h4']);
+    assert.match(saved250.data.summary,/moves reviewed/);
     const analysis239=page.locator('#report239');
     await analysis239.locator('summary').first().waitFor();
     assert.equal(await analysis239.locator('details').count(),11);
