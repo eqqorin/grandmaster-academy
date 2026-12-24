@@ -100,6 +100,10 @@ async function check(browser,w,homeOnly=false){
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test',pool:'Rapid',change:12}],more:false};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
+    if(homeOnly && p.endsWith('/academy-kingdom') && req.method()==='POST'){
+      const body=req.postDataJSON();
+      if(body.op==='kingdom'&&['pulse','away'].includes(body.period))json={online:7,completed:4,active:1};
+    }
     if(homeOnly && p.endsWith('/academy-public') && req.method()==='POST'){
       const body=req.postDataJSON();
       if(body.task==='friends')json={items:[{handle:'TestFriend',friend:true,following:true,online:true}],visible:true};
@@ -341,6 +345,7 @@ async function check(browser,w,homeOnly=false){
       await shortcut265.waitFor();
       await page.setViewportSize({width:1440,height:900});
       await fit('Studio desktop home');
+      await require('./footer270.cjs')(page,'Home 1440px');
       const masthead=page.locator('.academy-install-bar');
       assert.equal(await masthead.evaluate(e=>getComputedStyle(e).position),'sticky');
       const bounds=await masthead.boundingBox(),stage=await page.locator('.playStage184').boundingBox();
