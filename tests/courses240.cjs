@@ -1,0 +1,39 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+module.exports=async function courses(browser,width){
+  const origin='https://academy.test';
+  const page=await browser.newPage({viewport:{width,height:844},hasTouch:width<800,serviceWorkers:'block',colorScheme:width===390?'light':'dark'});
+  try{
+    await page.route('**/*',route=>{
+      const u=new URL(route.request().url());
+      const path=u.pathname.slice(1)+(u.pathname.endsWith('/')?'index.html':'');
+      if(u.origin!==origin||!/^(?:[\w-]+\/)?[\w.-]+$/.test(path)||!fs.existsSync(path))return route.abort();
+      return route.fulfill({path});
+    });
+    await page.goto(origin+'/');
+    const join=page.locator('.pitch86 [data-auth="join"]');
+    assert.equal(await join.locator('[data-t="join"]').textContent(),'Start Learning Free');
+    assert.ok(await join.isVisible());
+    const links=await page.locator('#bar90 .links86 a,.pathStrip a').evaluateAll(nodes=>nodes.map(n=>n.pathname).filter(p=>!['/about/','/demo/'].includes(p)));
+    assert.equal(new Set(links).size,6);
+    const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+page.url());
+    await fits();
+    if(width<800)await join.tap();else await join.click();
+    await page.locator('#access90[open]').waitFor({timeout:8000});
+    const titles=new Set();
+    for(const path of links){
+      await page.goto(origin+path);
+      await fits();
+      titles.add(await page.title());
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://gmacademy.app'+path);
+      assert.ok(await page.locator('meta[name=description]').getAttribute('content'));
+      assert.equal(await page.locator('.start').getAttribute('href'),'/?join=1');
+      assert.equal(await page.locator('h1').count(),1);
+      if(path==='/chess-tactics-course/'){
+        await page.locator('summary').click();
+        assert.ok(await page.locator('details p').isVisible());
+      }
+    }
+    assert.equal(titles.size,6);
+  }finally{await page.close()}
+};

@@ -52,3 +52,5 @@
 #landing86 #inline240 #start240[hidden]{display:none}
 #landing86 #inline240:has(#invite230) #start240{display:none}
 #landing86 #inline240:has(#start240:not([hidden])) [data-visit]{display:none}
+
+#landing86 #challenge240 .guestLinks227{flex-wrap:wrap;gap:0 14px;justify-content:center}
