@@ -68,10 +68,15 @@ export function drill(root,c,onDone){
       if(+sq[1]===(black?8:1))add(b,'span',sq[0],'file243');
     }
   }
+  let started=performance.now();
   function attempt(u){
     const move=play(game,u);
     if(!move)return;
     controls.replaceChildren();
+    if(lessons.includes(c)&&crypto.randomUUID){
+      window.dispatchEvent(new CustomEvent('move245',{detail:{slug:c.slug,id:crypto.randomUUID(),move:u,ms:Math.min(2147483647,Math.round(performance.now()-started))}}));
+      started=performance.now();
+    }
     if(u!==c.uci){
       clean=false;
       const reply=game.moves({verbose:true}).find(m=>m.san.endsWith('#')||m.to===move.to&&m.captured);
@@ -200,6 +205,7 @@ export function prepare(root,rows,side,depth){
     state.summary=summary;save();
   }
   root.textContent=summary+(cards.length?' '+cards.length+' positions ready in My coach → Practice plan.'+(stored?' Saved on this device.':' Session only.'):'');
+  if(rows.length)window.dispatchEvent(new CustomEvent('review245',{detail:{root,rows,side,summary}}));
   const active=document.getElementById('myStudy243');
   if(active?.parentElement.open)coach(active);
 }

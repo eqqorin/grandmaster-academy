@@ -11,11 +11,13 @@ module.exports=async browser=>{
    const ops=[];
    await page.route('https://test.invalid/**',async route=>{
     const path=new URL(route.request().url()).pathname.slice(1);
-    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-learning244>Open</button><script type="module" src="/learning244.js"></script>'});
+    if(!path)return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/practice243.css"><link rel="stylesheet" href="/learning244.css"><script src="/pieces.js"></script><button data-records245>Records</button><button data-learning244>Open</button><script type="module" src="/learning244.js"></script>'});
     if(path==='account.js')return route.fulfill({contentType:'text/javascript',body:'export const access=async()=>"fixture",signedIn=()=>true,beginLearningFactor=async()=>({id:"factor"}),verifyLearningFactor=async()=>{}'});
     if(path==='config.js')return route.fulfill({contentType:'text/javascript',body:'export const project="https://test.invalid",publishable="fixture"'});
     if(path.startsWith('rest/')){
      const {op,args}=route.request().postDataJSON();ops.push(op);
+     if(path.endsWith('records245'))return route.fulfill({json:op==='moves'?['e2e4','e7e5']:{
+     progress:{completed_lessons:1,total_lessons:10},games:[{side:'white',result:'1-0',finished_at:'2026-12-23',id:'test'}],solved:2,week:3,weeklyGames:1,topics:args.enabled?[args.topic]:[],due:['first-capture']}});
      if(op==='assign')model.links[1].tasks=[{...args,id:'task'}];
      return route.fulfill({json:model});
     }
@@ -26,6 +28,17 @@ module.exports=async browser=>{
    await page.goto('https://test.invalid/');
    const click=name=>page.getByRole('button',{name,exact:true}).click();
    const fit=async()=>assert(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+   await page.evaluate(()=>{
+    const root=document.createElement('div');document.body.append(root);
+    window.dispatchEvent(new CustomEvent('review245',{detail:{root,summary:'Engine review',side:'w',
+     rows:[{fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',played:'e2e4'}]}}));
+   });
+   await click('Save review to my records');await page.getByText('Review saved').waitFor();assert(ops.includes('review'));
+   await click('Records');await click('Show moves');await page.getByText('1. e4 e5').waitFor();await fit();
+   await click('Weekly summary · Off');await page.getByText('Last 7 days').waitFor();await fit();
+   await click('Review due · Take an undefended queen');await page.locator('[data-cell="d2"]').click();await page.locator('[data-cell="d5"]').click();
+   await click('No black piece can recapture');await page.getByText('Lesson recorded.').waitFor();assert(ops.includes('attempt'));
+   await click('Back to records');await click('Close');
    await click('Open');await click('Parent');await page.getByText('Learner').waitFor();
    assert.equal(await page.locator('select').count(),0);await fit();
    await click('Coach');await page.getByText('Coach dashboard').waitFor();await fit();

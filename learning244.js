@@ -1,12 +1,13 @@
 import {access,signedIn,beginLearningFactor,verifyLearningFactor} from './account.js?v=220';
 import {project,publishable} from './config.js?v=warm1';
-import {lessons} from './study243.mjs';
+import {lessons,play} from './study243.mjs';
 
+import {Chess} from './assets/chess.mjs';
 const lessonFor=slug=>lessons.find(c=>c.slug===slug);
-async function request(op='read',args={}){
+async function request(op='read',args={},endpoint='learning244'){
   const token=await access();
   if(!token)throw Error('Sign in first.');
-  const response=await fetch(project+'/rest/v1/rpc/academy_learning244',{
+  const response=await fetch(project+'/rest/v1/rpc/academy_'+endpoint,{
     method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000),
     headers:{apikey:publishable,Authorization:'Bearer '+token,'Content-Type':'application/json'},
     body:JSON.stringify({op,args})
@@ -70,18 +71,18 @@ async function load(op='read',args={},message=''){
     button(content,'Refresh',()=>load());
   }
 }
-function open(){
+function open(personal=false){
   if(!signedIn()||window.inMatch||dialog)return;
   tab='student';
   dialog=add(document.body,'dialog',null,'learning244');
-  dialog.setAttribute('aria-label','Family and coaching');
+  dialog.setAttribute('aria-label',personal?'My records':'Family and coaching');
   const top=add(dialog,'header');
-  add(top,'strong','Family & coaching');
+  add(top,'strong',personal?'My records · Free':'Family & coaching');
   button(top,'Close',close);
   dialog.oncancel=e=>{e.preventDefault();close()};
   status=add(dialog,'p',null,'notice');status.setAttribute('role','status');
   content=add(dialog,'div',null,'body244');
-  dialog.showModal();load();
+  dialog.showModal();personal?records():load();
 }
 async function verify(){
   reset();const ticket=sequence;status.textContent='Checking authenticator…';
@@ -123,9 +124,9 @@ function assignment(root,l,t){
     load(t?'edit':'assign',{id:l.id,task:t?.id,due:due.value,lesson:select.value},'Assignment saved.');
   },'primary');
 }
-async function practice(c){
+async function practice(c,personal=false){
   reset();const ticket=sequence;
-  button(content,'Back to assignments',()=>load());
+  button(content,personal?'Back to records':'Back to assignments',()=>personal?records():load());
   const root=add(content,'div');
   try{
     const {drill}=await import('./practice243.js');
@@ -237,3 +238,91 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-learning244]'))
 window.addEventListener('lessonSolved244',e=>save(lessonFor(e.detail.slug),e.detail.actions));
 for(const event of ['visit','pagehide','identityChanged'])window.addEventListener(event,close);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!dialog?.querySelector('[autocomplete="one-time-code"]'))close()});
+
+async function records(op='read',args={},message=''){
+ reset();const ticket=sequence;
+ status.textContent='Loading your records…';
+ try{
+  const d=await request(op,args,'records245');
+  if(ticket!==sequence)return;
+  status.textContent=message;
+  const topics=d.topics||[];
+  const course=d.progress;
+  add(content,'h2','Practice plan');
+  add(content,'p',course.completed_lessons+' of '+course.total_lessons+' lessons complete · '+d.solved+' correct practice moves tracked');
+  const meter=add(content,'progress');
+  meter.max=course.total_lessons||1;meter.value=course.completed_lessons;
+  meter.setAttribute('aria-label','Course progress');
+  const due=(d.due||[]).map(lessonFor).filter(Boolean);
+  const daily=lessons[Math.floor(Date.now()/86400000)%lessons.length];
+  const recommended=due[0]||daily;
+  const start=c=>practice(c,true);
+  if(topics.includes('weekly_report')){
+   const week=add(content,'article');
+   add(week,'strong','Last 7 days');
+   add(week,'p',d.weeklyGames+' finished online games · '+d.week+' practice moves');
+  }
+  if(topics.includes('daily_puzzle'))button(content,'Today’s position · '+daily.title,()=>start(daily));
+  const row=controls(content);
+  button(row,(due.length?'Review due · ':'Practice · ')+recommended.title,()=>start(recommended),'primary');
+  const more=add(content,'details');add(more,'summary','All practice lessons');
+  for(const c of lessons)button(controls(more),c.title,()=>start(c));
+  add(content,'h2','Recent online games');
+  if(!d.games?.length)add(content,'p','Completed online games will appear here.');
+  for(const g of d.games||[]){
+   const line=add(content,'article');
+   add(line,'strong',new Date(g.finished_at).toLocaleDateString()+' · '+g.side+' · '+g.result);
+   const toggle=button(controls(line),'Show moves',async()=>{
+    if(line.querySelector('p')){line.querySelector('p').remove();toggle.textContent='Show moves';return}
+    toggle.disabled=true;
+    try{
+     const moves=await request('moves',{id:g.id},'records245');
+     if(ticket!==sequence)return;
+     const game=new Chess();
+     for(const move of moves||[])if(!play(game,move))throw Error();
+     add(line,'p',game.history().map((s,i)=>(i%2?'':(i/2+1)+'. ')+s).join(' ')||'No moves played.');
+     toggle.textContent='Hide moves';
+    }catch{if(ticket===sequence)status.textContent='Moves unavailable. Try again.'}
+    finally{toggle.disabled=false}
+   });
+  }
+  add(content,'h2','Saved engine reviews');
+  if(!d.notes?.length)add(content,'p','In Game Review, build a practice set and save the review to your account.');
+  for(const n of d.notes||[]){
+   const card=add(content,'article');add(card,'small',new Date(n.created_at).toLocaleDateString());add(card,'p',n.advice);
+  }
+  add(content,'h2','Free updates');
+  add(content,'p','Choose what appears here when you open your records. No emails or charges.');
+  for(const [topic,label] of [['weekly_report','Weekly summary'],['daily_puzzle','Daily practice']]){
+   const on=topics.includes(topic);
+   const b=button(controls(content),label+(on?' · On':' · Off'),()=>records('preference',{topic,enabled:!on},label+(!on?' enabled.':' disabled.')));
+   b.setAttribute('aria-pressed',String(on));
+  }
+  button(controls(content),'Refresh records',()=>records());
+ }catch{
+  if(ticket!==sequence)return;
+  status.textContent='Records unavailable. Your existing progress is unchanged.';
+  button(content,'Retry',()=>records());
+ }
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-records245]'))open(true)});
+window.addEventListener('move245',e=>{
+ if(signedIn()&&lessonFor(e.detail.slug))request('attempt',e.detail,'records245').catch(()=>{});
+});
+window.addEventListener('review245',e=>{
+ if(!signedIn())return;
+ const {root,rows,side,summary}=e.detail;
+ const save=button(root,'Save review to my records',async()=>{
+  save.disabled=true;
+  try{
+   const game=new Chess(rows[0].fen);
+   const moves=rows.map(r=>{
+    const move=play(game,r.played);
+    if(!move)throw Error();
+    return {uci:r.played,san:move.san};
+   });
+   await request('review',{moves,pgn:game.pgn(),side:side==='w'?'white':'black',summary},'records245');
+   save.textContent='Review saved';
+  }catch{save.disabled=false;save.textContent='Review not saved · Retry'}
+ });
+});
