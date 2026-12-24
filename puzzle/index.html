@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101720">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <!-- Chessground annotation SVGs set the single style attribute color-scheme:light only. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-hashes' 'sha256-SyXRxMCl6H7Kgy9uTmu1UZqVBsRmMBF4sHRiTO3FQc0='; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>Daily Chess Puzzle · Grandmaster Academy</title>
   <meta name="description" content="Build your challenge rating with puzzles matched to your level. Solve a free chess puzzle every day and share the same board with a friend. Sign in to practice and earn a rating.">
   <link rel="canonical" href="https://gmacademy.app/puzzle/">
@@ -35,6 +36,7 @@
   <script src="../board-colors.js?v=191" defer></script>
   <script src="../sound.js?v=196" defer></script>
   <script src="../pieces.js?v=185" defer></script>
+  <script defer src="../assets/ground233.js"></script>
   <link rel="stylesheet" href="../resize123.css?v=158">
   <link rel="stylesheet" href="../board-access144.css">
   <script src="../resize123.js?v=158" defer></script>
@@ -46,6 +48,7 @@
   <script defer src="../fit203.js"></script>
   <link rel="stylesheet" href="../move-guides225.css">
   <script type="module" src="../move-guides225.js"></script>
+  <link rel="stylesheet" href="../assets/ground233.css">
 </head>
 <body class="page201 puzzle201" hidden>
   <header>
@@ -77,7 +80,7 @@
           <button id="retry">Try again</button>
           <button class="gold" id="next">Next puzzle</button>
         </div>
-        <button type="button" data-draw-for="board" aria-pressed="false">Draw arrow</button>
+        <button type="button" data-appearance233>Appearance</button><button type="button" data-draw-for="board" aria-pressed="false">Draw arrow</button>
         <button id="share" hidden>Challenge a friend</button>
         <div id="manual" hidden><label>Puzzle link<input readonly id="link"></label></div>
         <p id="message" role="status"></p>

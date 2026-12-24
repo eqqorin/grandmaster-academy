@@ -479,6 +479,10 @@ function render() {
     .forEach((b) => {
       b.onclick = () => trainingSquareTap(b.dataset.square);
     });
+  if(g)window.ground233?.($("board"),g,color==="b",last,{
+    locked:finished || (mode==="drill" && turn()!==color),alwaysSelect:true,
+    hint:(mode==="learn"||hinted)&&expected?[expected.slice(0,2)]:[]
+  });
   $("name").textContent = lesson.name;
   $("eco").textContent = lesson.eco;
   $("desc").textContent = lesson.desc;

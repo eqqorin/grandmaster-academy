@@ -19,6 +19,11 @@ export function practice({root,fill,openPreview,trigger,line}){
   const board=dialog.querySelector(".diagram86"), mode=dialog.querySelector("select");
   const status=dialog.querySelector('[role="status"]'), promote=dialog.querySelector(".promote227");
   const undo=dialog.querySelector("[data-undo]");
+  board.id="guestBoard233";
+  const appearance=document.createElement("button");
+  appearance.type="button";appearance.dataset.appearance233="";appearance.textContent="⚙";
+  appearance.setAttribute("aria-label","Board & Sound Appearance");
+  mode.after(appearance);
   const game=new Chess(), names={p:"pawn",k:"king",q:"queen",b:"bishop",n:"knight",r:"rook"};
   const side=line?.black?"b":"w";
   dialog.querySelector("h2").textContent=line?.name||"Casual game";
@@ -71,10 +76,12 @@ export function practice({root,fill,openPreview,trigger,line}){
       };
       cell.append(button);
     }
+    window.ground233?.(board,game,side==="b",last,{locked:game.isGameOver() || (mode.value==="bot" && game.turn()!==side)});
     if(restore)board.querySelector('[tabindex="0"]').focus({preventScroll:true});
   }
   function play(move){
-    game.move(move);
+    const played=game.move(move);
+    window.academySound?.move(played);
     selected="";
     draw(true);
     reply();
@@ -96,7 +103,8 @@ export function practice({root,fill,openPreview,trigger,line}){
         if(worker!==task||!dialog.open)return;
         cancel();
         if(!game.moves({verbose:true}).some(m=>m.lan===data))return fallback();
-        game.move(data);
+        const response=game.move(data);
+        window.academySound?.move(response);
         draw(board.contains(document.activeElement));
       };
       task.postMessage({fen:game.fen(),style:"guardian"});

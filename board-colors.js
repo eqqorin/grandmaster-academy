@@ -2,7 +2,20 @@
 // profile-storage.js scopes this preference to the current guest or player.
 (() => {
   const key = "gm-appearance";
+  const curated={
+    brown:["Brown","#f0d9b5","#b58863","#ffbf368c"],
+    blue:["Blue","#dee3e6","#8ca2ad","#68d9ff8c"],
+    green:["Green","#ffffdd","#86a666","rgba(255,255,51,.45)"],
+    maple:["Wood / Maple","#e8cfa9","#b88762","#ffbb378c"],
+    graphite:["Dark Slate","#9e9e9e","#4a4a4a","#ffdd638c"],
+    emerald:["Academy Emerald","#eeeed2","#769656","rgba(255,255,51,.45)"],
+    heritage:["Walnut Heritage","#f0d9b5","#b58863","#ffb62f85"],
+    midnight:["Midnight Slate","#dee3e6","#4b6478","#55ddff88"],
+    luxury:["Royal Obsidian","#9ea6b2","#2b313a","#e7bb5d91"],
+    broadcast:["Classic Tournament Blue","#eae9d2","#4b7399","#ffe5588c"]
+  };
   const themes = {
+    ...Object.fromEntries(Object.entries(curated).map(([k,v])=>[k,v.slice(1)])),
     match: ["#e9e6d8", "#607e9d"],
     contrast: ["#fff7d6", "#345d89"],
     forest: ["#eeeed2", "#769656"],
@@ -15,7 +28,7 @@
     slate: ["#d9dce1", "#737c8b"],
     royal: ["#e9ddf4", "#48215f"],
   };
-  const defaults = {theme:"match", light:themes.match[0], dark:themes.match[1]};
+  const defaults = {theme:"brown", piece:"staunton", light:themes.brown[0], dark:themes.brown[1]};
   const valid = value => typeof value === "string" && /^#[\da-f]{6}$/i.test(value);
   function read() {
     let cfg = {...defaults};
@@ -35,8 +48,11 @@
     const style = document.documentElement.style;
     style.setProperty("--light",pair[0]);
     style.setProperty("--dark",pair[1]);
+    style.setProperty("--recent233",pair[2]||"#ffe52f91");
+    style.setProperty("--rank233","color-mix(in srgb,"+pair[1]+" 52%,black)");
+    style.setProperty("--file233","color-mix(in srgb,"+pair[0]+" 55%,white)");
     return pair;
   }
-  window.academyBoardTheme = {key, defaults, read, apply};
+  window.academyBoardTheme = {key, defaults, read, apply,curated};
   apply(read());
 })();

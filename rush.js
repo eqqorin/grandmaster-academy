@@ -167,6 +167,10 @@ function draw() {
       b.append(label);
     }
   }
+  // The first position unhides its resize box only once all cells exist.
+  window.ground233?.(root,game,black,last,{
+    locked:game.turn()!==(black?"b":"w"),onSquare:select
+  });
 }
 function select(s) {
   if (!active || busy || promotion) return;
@@ -289,6 +293,7 @@ function reset() {
   epoch++;
   closePromotion();
   clearInterval(timer);
+  window.ground233?.(root,null);
   root.replaceChildren();
   active = busy = ranked = false;
   run = from = null;

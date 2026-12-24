@@ -78,14 +78,18 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
   hint.setAttribute("role","status");
   const palette=node(editor,"div","","palette119");
   const style=document.body.dataset.pieceStyle;
-  const vector=window.academyPiece&&["vector","vector2","heritage","etched","sculpt93"].includes(style);
+  const craft=Object.hasOwn(window.academyCraft||{},style);
+  const vector=window.academyPiece&&(Object.hasOwn(window.academyFamilies||{},style) ||
+    ["vector","vector2","heritage","etched","sculpt93"].includes(style));
   for(const [i,p] of [...pieces].entries()){
     const b=button(palette,"",()=>choose(p));
     b.dataset.piece=p;b.title="Place "+name(p);
     b.setAttribute("aria-label",b.title);
     if(window.academyPiece){
       const svg=window.academyPiece(i,style==="vector2",style==="heritage");
-      svg.firstElementChild.id="setupArt119-"+i;
+      // Gradients live in defs. Reference only the painted group.
+      const art=svg.querySelector(":scope > g")||svg.firstElementChild;
+      art.id="setupArt119-"+i;
       b.append(svg);
     }else b.textContent=glyphs[i];
   }
@@ -109,7 +113,7 @@ export function setup119(root,{friends=[],fen,handle,side="w",seconds=0,invite,b
     }
     if(style==="etched")slot.style.filter="drop-shadow(1px 2px 0 #b08a43)";
     const svg=document.createElementNS(ns,"svg");
-    svg.setAttribute("viewBox","0 0 48 48");
+    svg.setAttribute("viewBox",craft?"0 0 45 45":"0 0 48 48");
     const group=document.createElementNS(ns,"g");
     const use=document.createElementNS(ns,"use");
     group.append(use);svg.append(group);slot.append(svg);

@@ -26,14 +26,9 @@ const marked = '.last,.last86,.moved,.q-last';
 const index = tile => Array.prototype.indexOf.call(tile.parentElement.children,tile);
 function refresh(board) {
   const pair = board.querySelectorAll(':scope > :is('+marked+')');
-  // The played piece occupies the destination even for castling and promotion.
-  const occupied = t => t.querySelector('.piece-custom,svg') ||
-    /[♔-♟]/.test(t.textContent);
-  const to = pair.length === 2 && Array.from(pair).find(occupied);
-  const from = to && (to === pair[0] ? pair[1] : pair[0]);
-  const old = board.dataset.trace;
-  arrow(board,'trace',from ? index(from) : null,to ? index(to) : null);
-  if (old !== board.dataset.trace) clear(board);
+  const state=Array.from(pair,t=>index(t)).join("-");
+  if(board.dataset.last233!==state)clear(board);
+  board.dataset.last233=state;
 }
 let armed, gesture, suppressClick;
 function disarm() {
@@ -87,6 +82,7 @@ window.addEventListener('pointerdown',e=>{
   const tile=tileAt(e.target);
   if (!tile || !e.isPrimary) return;
   const board=tile.parentElement;
+  if(board.classList.contains('under233'))return;
   // Analysis and study editors own their persistent, multicolour annotations.
   if (board.matches('#board66,.st-board')) return;
   if (e.button===0 && armed?.board!==board) return clear(board);

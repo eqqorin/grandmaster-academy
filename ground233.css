@@ -1,0 +1,102 @@
+@import "@lichess-org/chessground/assets/chessground.base.css";
+@import "@lichess-org/chessground/assets/chessground.brown.css";
+.relative233{position:relative}
+.cg-wrap{touch-action:none!important}
+.cg-wrap.surface233{position:absolute;z-index:3;isolation:isolate;direction:ltr;overflow:visible}
+.under233{opacity:0}
+.under233:focus-within:has(:focus-visible){opacity:1}
+.under233:has(:focus-visible)~.surface233{visibility:hidden}
+.surface233 cg-board{background:conic-gradient(var(--dark) 25%,var(--light) 0 50%,var(--dark) 0 75%,var(--light) 0) 0 0/25% 25%;touch-action:none}
+.surface233 cg-board square.last-move{background:var(--recent233)}
+.surface233 cg-board square.check{background:radial-gradient(#ff342b 8%,#f42b20aa 45%,transparent 72%)}
+.surface233 cg-board square.move-dest{background:radial-gradient(#12271fb8 20%,#ffffff80 21%,transparent 24%)}
+.surface233 cg-board square.move-dest.oc{background:radial-gradient(transparent 55%,#12271fb8 56% 66%,transparent 67%)}
+.surface233 piece,svg[data-man]{filter:drop-shadow(0 1px 1px #12131b66) drop-shadow(0 0 .5px #fff9)}
+.surface233 coords{font:700 clamp(9px,1.4vw,14px) system-ui}
+.surface233 coords.ranks{left:2px;right:auto;top:1px}
+.surface233 coords.files{bottom:1px}
+.surface233 coords coord{color:var(--rank233)!important}
+.surface233 coords.ranks coord:nth-child(even),.surface233 coords.files coord:nth-child(odd){color:var(--file233)!important;text-shadow:0 1px 2px #1119}
+.board .sq.light .coord{color:var(--rank233)!important}
+.board .sq.dark .coord{color:var(--file233)!important}
+.surface233 piece.white.king{background-image:var(--white-king)}
+.surface233 piece.white.queen{background-image:var(--white-queen)}
+.surface233 piece.white.rook{background-image:var(--white-rook)}
+.surface233 piece.white.bishop{background-image:var(--white-bishop)}
+.surface233 piece.white.knight{background-image:var(--white-knight)}
+.surface233 piece.white.pawn{background-image:var(--white-pawn)}
+.surface233 piece.black.king{background-image:var(--black-king)}
+.surface233 piece.black.queen{background-image:var(--black-queen)}
+.surface233 piece.black.rook{background-image:var(--black-rook)}
+.surface233 piece.black.bishop{background-image:var(--black-bishop)}
+.surface233 piece.black.knight{background-image:var(--black-knight)}
+.surface233 piece.black.pawn{background-image:var(--black-pawn)}
+.surface233 cg-board square.hint233{box-shadow:inset 0 0 0 3px #368456}
+.cg-wrap.surface233 coords.ranks coord{transform:none}
+.cg-wrap.surface233 coords.files{left:0;text-align:right;text-transform:none}
+.cg-wrap.surface233 coords.files coord{padding-right:3px;box-sizing:border-box}
+.surface233.orientation-white coords.ranks coord:nth-child(odd),
+.surface233.orientation-black coords.files coord:nth-child(even){color:var(--file233)!important;text-shadow:0 1px 2px #1119}
+.surface233.orientation-white coords.ranks coord:nth-child(even),
+.surface233.orientation-black coords.files coord:nth-child(odd){color:var(--rank233)!important;text-shadow:none}
+.board .sq.check233{background-image:radial-gradient(#f43729 6%,#f43729aa 42%,transparent 70%)!important}
+#appearance233{color-scheme:dark;background:#131d26;color:#eff3ef;border:1px solid #41505d;border-radius:18px;width:min(620px,94vw);max-height:92dvh;box-sizing:border-box;padding:clamp(14px,3vw,24px);overflow:auto;margin:auto;box-shadow:0 18px 80px #0007;font:500 15px/1.35 system-ui}
+#appearance233::backdrop{background:#060c14b8}
+#appearance233 .header233,#appearance233 .listen233{display:flex;align-items:center;gap:10px;justify-content:space-between;background:none;padding:0;position:static}
+#appearance233 #title233{color:#fff;font:650 clamp(17px,4vw,22px)/1.2 system-ui;margin:0}
+#appearance233 .options233{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:16px 0}
+#appearance233 .choices233,#appearance233 label{display:grid;gap:6px;min-width:0}
+#appearance233 label{font-size:13px;color:#c8d3de}
+#appearance233 .mute233{display:flex;align-items:center;min-height:34px}
+#appearance233 :is(select,button){width:auto;min-width:0;max-width:100%;border:1px solid #485563;border-radius:9px;background:#22303e;color:white;min-height:42px;font:500 15px system-ui;padding:6px 10px}
+#appearance233 button{cursor:pointer;min-width:42px}
+#appearance233 button:disabled{opacity:.45}
+#appearance233 .listen233{align-items:end}
+#appearance233 .listen233 label{flex:1}
+#appearance233 .done233{background:#ebca83;color:#171a1d}
+#appearance233 input{accent-color:#ebca83;margin:0}
+#appearance233 .sample233{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;overflow:hidden;border-radius:8px;direction:ltr}
+.sample233 span{min-width:0;min-height:0;background:var(--light)}
+.sample233 .dark233{background:var(--dark)}
+.sample233 .recent233{background-image:linear-gradient(var(--recent233),var(--recent233))}
+.sample233 svg{display:block;width:100%;height:100%}
+@media(max-width:550px){
+ #appearance233 .options233{grid-template-columns:1fr;gap:12px;margin:10px 0}
+ #appearance233 .sample233{width:min(45vw,24dvh);justify-self:center}
+ #appearance233 :is(select,button){font-size:16px}
+}
+body dialog#appearance233[open]{display:block!important}body[data-focus84] .surface233.cg-wrap{display:block!important}
+#appearance233 form{text-align:left;margin:0}
+#appearance233 .header233 button{width:42px;padding:0;font-size:22px}
+#appearance233 .choices233 label{font-weight:550}
+#appearance233 .choices233 select{width:100%}
+#appearance233 .choices233 input[type=range]{width:100%}
+body[data-focus84=arena] #arena .panel:has(#aboard)>.surface233.cg-wrap{display:block!important}
+
+.cg-wrap.surface233,.cg-wrap.surface233 *{pointer-events:none!important}
+.under233,.under233 button{touch-action:none!important}
+
+.sample233 span{position:relative;color:var(--rank233);font:700 9px/1 system-ui}
+.sample233 .dark233{color:var(--file233)}
+.sample233 [data-rank]::before{content:attr(data-rank);position:absolute;left:1px;top:1px}
+.sample233 [data-file]::after{content:attr(data-file);position:absolute;bottom:1px;right:1px}
+/* Chessground renders coordinates within its squares. Keep the native
+   hit grid aligned when a trainer normally reserves separate gutters. */
+body[data-coords] :is(#rushBoard,#board67,#board,#ctboard,#aboard,#liveBoard).under233:not(:has(:focus-visible)){
+  padding:0!important;
+}
+/* Keep SVG filter bounds within the preview and allow long native
+   select labels to use a full row on smaller WebKit screens. */
+body.member94 main #settings #appearancePreview{
+  contain:layout paint;min-width:0;max-width:100%;aspect-ratio:1;
+  grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr))
+}
+#appearancePreview .sq,#appearancePreview .piece-custom{min-width:0;min-height:0}
+@media(max-width:600px){
+  body.member94 main #settings .settings-grid,
+  body.member94 main #settings #prefs84 .pair84:not(#keys84){
+    grid-template-columns:minmax(0,1fr);max-width:100%;min-width:0
+  }
+  body.member94 main #settings .settings-grid label{display:grid;grid-template-columns:minmax(0,1fr)}
+  body.member94 main #settings :is(select,[data-appearance233]){box-sizing:border-box;width:100%;max-width:100%;min-width:0;white-space:normal}
+}

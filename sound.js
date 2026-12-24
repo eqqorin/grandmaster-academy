@@ -1,24 +1,35 @@
 (() => {
+  
   const key = "gm-sound-v1";
   let settings = { enabled: true, volume: 0.5 };
   try { const saved = JSON.parse(localStorage.getItem(key)); if(saved && typeof saved.enabled === "boolean" && Number.isFinite(saved.volume)) settings = {enabled:saved.enabled,volume:Math.max(0,Math.min(1,saved.volume))}; } catch {}
-  const names=['Academy','Walnut','Blitz','Glass'];
-  let standard=1,fast=2,quick=false;
-  try{
-    const saved=JSON.parse(localStorage.getItem('gm-packs196'));
-    if(names.includes(saved?.standard))standard=names.indexOf(saved.standard);
-    if(names.includes(saved?.fast))fast=names.indexOf(saved.fast);
-  }catch{}
+  const names=["Wood Tactile","Studio Crisp","Arcade Minimal","Academy","Walnut","Blitz","Glass"];
+  let quick=false,output;
+  const saved=window.academyBoardTheme?.read().audio;
+  let previous;
+  try{previous=JSON.parse(localStorage.getItem("gm-packs196"))}catch{}
+  const previousPack=names.includes(previous?.standard)?previous.standard:"Walnut";
+  const previousFast=names.includes(previous?.fast)?previous.fast:"Blitz";
+  let standard=names.indexOf(names.includes(saved?.pack)?saved.pack:previousPack);
+  let fast=names.includes(saved?.fast)?names.indexOf(saved.fast):names.indexOf(previousFast);
+  if(typeof saved?.muted==="boolean")settings.enabled=!saved.muted;
+  if(Number.isFinite(saved?.volume))settings.volume=Math.max(0,Math.min(1,saved.volume));
+  function persist(){
+    const audio={pack:names[standard],fast:names[fast],muted:!settings.enabled,volume:settings.volume};
+    try{localStorage.setItem("gm-packs196",JSON.stringify({standard:audio.pack,fast:audio.fast}))}catch{}
+    if(window.saveAppearance233)window.saveAppearance233({audio});
+    else try{localStorage.setItem("gm-appearance",JSON.stringify({...window.academyBoardTheme.read(),audio}))}catch{}
+  }
   const active=()=>quick?fast:standard;
   let ctx, buffers=new Map();
   function warm(){
     const audio=ctx;
     if(!audio)return;
-    const packs=[...new Set([active(),standard,fast,0,1,2,3])];
+    const packs=active()<3?[0,1,2]:[3,4,5,6];
     function next(){
       if(audio!==ctx||!packs.length)return;
       const p=packs.shift();
-      try{sample(p,false);sample(p,true)}catch{}
+      try{impact(p,false);impact(p,true)}catch{}
       if(packs.length)setTimeout(next,16);
     }
     setTimeout(next,0);
@@ -28,10 +39,11 @@
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
-      if(!ctx || ctx.state==="closed") {ctx = new Audio();buffers.clear();warm()}
+      if(!ctx || ctx.state==="closed") {ctx = new Audio({latencyHint:"interactive"});output=ctx.createGain();output.gain.value=settings.volume;output.connect(ctx.destination);buffers.clear();warm()}
       if(ctx.state === "suspended" || ctx.state==="interrupted") ctx.resume().catch(()=>{});
     } catch {}
   }
+  document.addEventListener("click",unlock,true);
   document.addEventListener("pointerdown",unlock,{capture:true,passive:true});
   // On iOS touch activation may first become available at release. Unlock
   // before the board's pointerup listener, also after calls or app switching.
@@ -59,8 +71,33 @@
       :cause?cause+(won?"Win":"Loss"):won?"win":"loss";
     window.academySound.play(cue);
   }
-  function sample(p,h){
-    const key=p*2+Number(h);
+  // Precompute the transient and swept resonance once per profile. Audio
+  // clock scheduling keeps the second impact independent of rendering.
+  function impact(p,heavy){
+    if(p>=3)return legacyImpact(p-3,heavy);
+    const key=2*p+Number(heavy);
+    if(buffers.has(key))return buffers.get(key);
+    const rate=ctx.sampleRate, length=[.17,.115,.09][p];
+    const buffer=ctx.createBuffer(1,Math.ceil(rate*length),rate);
+    const data=buffer.getChannelData(0);
+    let phase=0, filtered=0, low=0;
+    for(let i=0;i<data.length;i++){
+      const t=i/rate;
+      const hz=(heavy?80:65)+(heavy?140:75)*Math.exp(-t*47);
+      phase+=2*Math.PI*hz/rate;
+      const wave=Math.sin(phase);
+      const body=p===2?Math.asin(wave)*.72:wave+.18*Math.sin(phase*2.51);
+      low+=(body-low)*(1-Math.exp(-2*Math.PI*[780,1850,1250][p]/rate));
+      const noise=Math.random()*2-1;
+      filtered+=.48*(noise-filtered);
+      const snap=(noise-filtered)*(heavy?.58:.19)*[1,1.35,.3][p];
+      data[i]=Math.min(1,t*2600)*(.57*low*Math.exp(-6*t/length)+snap*Math.exp(-t*(heavy?115:240)));
+    }
+    buffers.set(key,buffer);
+    return buffer;
+  }
+  function legacyImpact(p,h){
+    const key=6+p*2+Number(h);
     if(buffers.has(key))return buffers.get(key);
     let sm=0, f=[[340,210],[240,155],[650,365],[1050,655]][p][+h];
     const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*[h?.095:.065,.16,.063,.24][p]),ctx.sampleRate);
@@ -79,13 +116,27 @@
     return b;
   }
 
-  function knock(t,p,heavy=false){
+
+  function knock(t,p,heavy=false,level=1){
     const src=ctx.createBufferSource(),gain=ctx.createGain();
-    src.buffer=sample(p,heavy);gain.gain.value=settings.volume;
-    src.connect(gain);gain.connect(ctx.destination);src.start(t);
+    src.buffer=impact(p,heavy);gain.gain.value=level;
+    src.connect(gain);gain.connect(output);src.start(t);
+  }
+  function ping(t,p,hz,duration,level=.16){
+    if(p>=3){
+      duration*=[1,1.18,.72,1.22][p-3];
+      p=[0,0,2,1][p-3];
+    }
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=["sine","triangle","square"][p];
+    o.frequency.value=hz;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(level*[1,.88,.38][p],t+.003);
+    g.gain.exponentialRampToValueAtTime(.0001,t+duration*[1,.82,.58][p]);
+    o.connect(g);g.connect(output);o.start(t);o.stop(t+duration+.01);
   }
   function play(type,p=active()){
-    if(!settings.enabled || !settings.volume || !tones[type] && type!=="castle") return;
+    if(!settings.enabled || !settings.volume) return;
     unlock();
     if(!ctx)return;
     if(ctx.state !== "running"){
@@ -96,40 +147,39 @@
       return;
     }
     try {
-      let t=ctx.currentTime;
-      if(["move","capture","check","castle"].includes(type)){knock(t,p,type==="capture"||type==="check");if(type==="castle"||type==="check")knock(t+[.075,.097,.062,.105][p],p);return;}
-      for(let [freq,duration] of tones[type]){
-        freq*=[1,.75,1.12,1.25][p];duration*=[1,1.18,.72,1.22][p];
-        if(p){
-          const overtone=ctx.createOscillator(), amp=ctx.createGain();
-          overtone.frequency.value=freq*[2,2,3,2.71][p];
-          amp.gain.setValueAtTime(.0001,t);
-          amp.gain.exponentialRampToValueAtTime(.18*settings.volume*[0,.3,.21,.24][p]+.0001,t+.005);
-          amp.gain.exponentialRampToValueAtTime(.0001,t+duration);
-          overtone.connect(amp);amp.connect(ctx.destination);overtone.start(t);overtone.stop(t+duration+.01);
-        }
-        const o=ctx.createOscillator(),g=ctx.createGain();
-        o.type=type==="move"||type==="capture"?"triangle":"sine";
-        o.frequency.setValueAtTime(freq,t);
-        g.gain.setValueAtTime(.0001,t);
-        g.gain.exponentialRampToValueAtTime(.18*settings.volume+.0001,t+.005);
-        g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.01);
-        t+=duration+.025;
+      const t=ctx.currentTime;
+      switch(type){
+        case "move": return knock(t,p);
+        case "capture": knock(t,p,true);return knock(t+.029,p,true,.55);
+        case "castle": knock(t,p);return knock(t+.075,p,false,.83);
+        case "check": ping(t,p,587,.33);return ping(t,p,880,.25,.11);
+        case "promote": return [523,659,784].forEach((hz,i)=>ping(t+i*.068,p,hz,.25));
+        case "illegal": case "incorrect": return ping(t,0,95,.135,.32);
+        case "start": knock(t,p,false,.55);return [523,784].forEach(hz=>ping(t,p,hz,.145,.1));
       }
+      // Reuse the Academy result tones as compact simultaneous alerts.
+      const result=/win|loss|draw/i.test(type);
+      tones[type]?.slice(0,3).forEach(([hz,d],i)=>ping(t+(result?0:i*.09),p,hz,result?.42:d,.12));
     } catch {}
   }
-  window.academySound={play,finish,
+  window.academySound=window.SoundEngine={play,finish,names,attachControls,
+    setPack(name){
+      if(!names.includes(name))return;
+      standard=fast=names.indexOf(name);
+      this.configure({});
+    },
     setFast(value){quick=!!value},
     pack:()=>names[active()],delayed(cue,ms){if(settings.enabled&&settings.volume)setTimeout(()=>play(cue),ms)},move(m,delay=0){
     if(!m || !settings.enabled || !settings.volume)return;
-    const cue=/[+#]$/.test(m.san)?"check":m.san.startsWith("O-O")?"castle":m.captured?"capture":"move";
+    const cue=m.promotion?"promote":/[+#]$/.test(m.san)?"check":m.san?.startsWith("O-O")?"castle":m.captured?"capture":"move";
     if(delay)setTimeout(()=>play(cue),delay);
     else play(cue);
   }, getSettings:()=>({...settings}), configure(next){
     if(typeof next.enabled==="boolean")settings.enabled=next.enabled;
     if(Number.isFinite(next.volume))settings.volume=Math.max(0,Math.min(1,next.volume));
-    try{localStorage.setItem(key,JSON.stringify(settings));}catch{}
+    if(output)output.gain.setValueAtTime(settings.enabled?settings.volume:0,ctx.currentTime);
+    persist();
+    window.dispatchEvent?.(new Event("soundChanged233"));
     unlock();
   }};
   window.addEventListener('visit',e=>{
@@ -137,11 +187,12 @@
   });
   function attachControls(){
     const enabled=(globalThis.academyViews ?? document).getElementById("soundEnabled"), volume=(globalThis.academyViews ?? document).getElementById("soundVolume"), test=(globalThis.academyViews ?? document).getElementById("soundTest");
-    if(!enabled||!volume||!test)return;
+    if(!enabled||!volume||!test||enabled.dataset.bound233)return;
+    enabled.dataset.bound233="1";
     enabled.checked=settings.enabled;volume.value=Math.round(settings.volume*100);
     enabled.addEventListener("change",()=>window.academySound.configure({enabled:enabled.checked}));
     volume.addEventListener("input",()=>window.academySound.configure({volume:Number(volume.value)/100}));
-    const labels={move:'Move',capture:'Capture',castle:'Castle',check:'Check',warning:'Low time',mateWin:'Mate · win',mateLoss:'Mate · loss',draw:'Draw',correct:'Correct',incorrect:'Incorrect',message:'Message',win:'Win',loss:'Loss',resignWin:'Resignation · win',resignLoss:'Resignation · loss',timeWin:'Time · win',timeLoss:'Time · loss',timeDraw:'Time · draw'};
+    const labels={start:'Start',promote:'Promotion',illegal:'Illegal move',move:'Move',capture:'Capture',castle:'Castle',check:'Check',warning:'Low time',mateWin:'Mate · win',mateLoss:'Mate · loss',draw:'Draw',correct:'Correct',incorrect:'Incorrect',message:'Message',win:'Win',loss:'Loss',resignWin:'Resignation · win',resignLoss:'Resignation · loss',timeWin:'Time · win',timeLoss:'Time · loss',timeDraw:'Time · draw'};
 
     const main=(globalThis.academyViews ?? document).getElementById('standard196'), speed=(globalThis.academyViews ?? document).getElementById('fast196'),cue=(globalThis.academyViews ?? document).getElementById('cue196');
     for(const name of names)for(const sel of [main,speed])sel.add(new Option(name,name));
@@ -149,7 +200,7 @@
     for(const [id,name] of Object.entries(labels))cue.add(new Option(name,id));
     function save(){
       standard=names.indexOf(main.value);fast=names.indexOf(speed.value);
-      try{localStorage.setItem('gm-packs196',JSON.stringify({standard:main.value,fast:speed.value}))}catch{}
+      persist();
     }
     main.onchange=speed.onchange=save;
     const status=(globalThis.academyViews ?? document).getElementById("soundStatus202");
@@ -170,9 +221,12 @@
     (globalThis.academyViews ?? document).getElementById('fastTest196').onclick=()=>preview(fast);
     function sync(){
       clearTimeout(lastPreview);
+      enabled.checked=settings.enabled;volume.value=Math.round(settings.volume*100);
+      main.value=names[standard];speed.value=names[fast];
       test.disabled=(globalThis.academyViews ?? document).getElementById('fastTest196').disabled=!settings.enabled||!settings.volume;
       if(status)status.textContent=!settings.enabled?"Sounds are off.":!settings.volume?"Volume is at zero.":"";
     }
+    window.addEventListener("soundChanged233",sync);
     enabled.addEventListener('change',sync);volume.addEventListener('input',sync);sync();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attachControls);

@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@lichess-org/chessground": "^10.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "name": "grandmaster-academy",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "esbuild ground233.js ground233.css --bundle --minify --outdir=assets --legal-comments=inline"
+  }
+}

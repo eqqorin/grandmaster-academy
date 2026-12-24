@@ -400,6 +400,7 @@ function draw() {
   el("choices").replaceChildren();
   const moves = from ? game.moves({ square: from, verbose: true }) : [];
   const last = game.history({ verbose: true }).at(-1);
+  window.ground233?.(board,game,black(card),last,{locked:!!waiting||!!run.results[index]});
   el("side").textContent = game.isCheckmate()
     ? "Checkmate"
     : (game.turn() === "w" ? "White" : "Black") + " to move";

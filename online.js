@@ -847,7 +847,7 @@ function showGame(next, latency, measurement={}) {
   if (changed || hadPreview) {
     selected = "";
     const lastMove = lastPlayed;
-    if(!game.result && opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.play(lastMove.san.startsWith("O-O")?"castle":board.isCheck()?"check":lastMove.captured?"capture":"move");
+    if(!game.result && opponentMoved && lastMove && lastMove.color!==game.side) window.academySound?.move(lastMove);
     if (confirmedPreview) window.academyMark(liveRoot,lastPlayed,lastBrilliant);
     else if (!waiting && !prepared) paint();
     if(!prepared && opponentMoved && !switched && !waiting && lastMove?.color!==game.side && lastMove)window.motion85?.("liveBoard",lastMove);
@@ -886,6 +886,7 @@ function showGame(next, latency, measurement={}) {
   );
   const actions = el("gameActions");
   if((paired || runningOp==="queue"&&live()) && game.seconds<86400){
+    window.academySound?.play("start");
     window.paired85?.(game.id);
     if(el("found85").checked)foundNotice("Match found · "+formatClock(game.seconds,game.inc)+" · You play "+sideName(game.side));
   }
@@ -1107,6 +1108,7 @@ function paint() {
     const squareClass = "sq " + (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") + (p?.color === "w" ? " white" : " black") + ((s === from || s === to) ? " last" : "") + (selected === s ? " selected" : "") + (targets.some(m => m.to === s) ? " legal" : "");
     if (b.className !== squareClass) b.className = squareClass;
   }
+  window.ground233?.(root,position,flipped,{from,to},{locked:!live(),passthrough:live() && position.turn()!==game.side});
   window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
   // Results come from the server. Avoid generating all legal moves on each repaint.
   if(!live() || (preview&&matingPreview))pre.waiting(false);
@@ -1132,7 +1134,7 @@ function sendMove(m) {
   speed.next('frame',at);speed.moving();
   tick();
   if(!played.san.endsWith("#"))
-    window.academySound?.play(played.san.startsWith("O-O") ? "castle" : candidate.isCheck() ? "check" : played.captured ? "capture" : "move");
+    window.academySound?.move(played);
 }
 function unselect() {
   selected = "";
@@ -1227,7 +1229,7 @@ function tap(square) {
     button(upgrade,"Cancel promotion",dismiss);
     upgrade.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();dismiss();}};
     upgrade.children[0]?.focus?.({preventScroll:true});
-  } else status("Choose a marked legal square.");
+  } else { window.academySound?.play("illegal");status("Choose a marked legal square."); }
 }
 for (const [id, op] of [
   ["invite", "friend"],

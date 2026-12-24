@@ -538,6 +538,7 @@ try {
       b.classList.toggle("last",!!last && (last.from===s || last.to===s));
     }
     highlightSelection();
+    window.ground233?.(root,g,flip,last,{locked:!!outcome,passthrough:bot()&&!outcome});
     window.academyMark(root,last,window.academyBrilliance(played));
     pre.waiting(bot() && !outcome);
     const user = el("aside").value;
@@ -636,7 +637,7 @@ try {
     const reply=wasBot && pre.take(g,el("aside").value,played.length,confirmed);
     const outcome=window.academyOutcome(g);
     if(outcome)window.academySound?.finish?.(outcome,el("amode").value==="free"?null:el("aside").value);
-    else window.academySound?.play(confirmed.san.startsWith("O-O") ? "castle" : g.isCheck() ? "check" : confirmed.captured ? "capture" : "move");
+    else window.academySound?.move(confirmed);
     if(boss() && bossEligible && outcome?.reason==="Checkmate" && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     sel = "";
     pending = [];
@@ -764,6 +765,7 @@ try {
       draw();
     } else if (m.length) play(m[0]);
     else {
+      window.academySound?.play("illegal");
       sel = "";
       highlightSelection();
     }
@@ -825,7 +827,8 @@ try {
       play(ms[Math.floor(Math.random()*ms.length)]);
     },delay);
   }
-  function reset() {
+  function reset(audible=true) {
+    if(audible)window.academySound?.play("start");
     clearChallenge();
     revealed = false;
     pre.clear();
@@ -926,7 +929,7 @@ try {
       el("engineinfo").textContent = "Invalid PGN: " + e.message;
     }
   };
-  reset();
+  reset(false);
   // The live-start event is delivered just before the global flag changes.
   // Hide stale practice advice immediately, including on a match restored
   // before this module loaded. Only resume on a later visit to Practice.
@@ -1040,7 +1043,7 @@ try {
     if (ctdone) return;
     let m = ctline[cti];
     ctgame.move({ from: m.from, to: m.to, promotion: m.promotion });
-    window.academySound?.play(m.captured ? "capture" : "move");
+    window.academySound?.move(m);
     cti++;
     ctsel = "";
     if (cti === ctline.length) {
@@ -1102,6 +1105,8 @@ try {
       targets = ctsel
         ? ctgame.moves({ square: ctsel, verbose: true }).map((x) => x.to)
         : [];
+    window.ground233?.(el("ctboard"),ctgame,side==="b",last,{locked:ctdone || (mode!=="learn" && ctgame.turn()!==side),
+      hint:m && mode!=="exam"?[m.from,m.to]:[]});
     el("ctboard").replaceChildren();
     for (let i = 0; i < 64; i++) {
       let j = side === "b" ? 63 - i : i,
