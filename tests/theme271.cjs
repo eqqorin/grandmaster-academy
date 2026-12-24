@@ -53,6 +53,29 @@ async function directory(page,w,member) {
     assert.ok(response.ok(),label);
     await page.locator('body.gm-public').waitFor({state:'visible'});
     await require('./footer270.cjs')(page,label);
+    if (['about/index.html','study-room/index.html','privacy/index.html','programs/index.html'].includes(file)) {
+      const menu=page.locator(w<=960?'header .mobileMenu':'header .more');
+      const toggle=menu.locator('summary');
+      await toggle.click();
+      const contact=menu.locator('a[href="/contact/"]');
+      await contact.waitFor({state:'visible'});
+      const box=await contact.boundingBox();
+      assert.ok(box && box.x>=-1 && box.x+box.width<=w+1,label+' contact fits menu at '+w);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),label+' open menu width');
+      await toggle.click();
+    }
+    if (file==='blog/index.html') {
+      const filters=page.locator('button[data-filter]');
+      assert.ok(await filters.count()>=7,label+' article sections');
+      for(const button of await filters.all()){
+        await button.click();
+        const id=await button.getAttribute('data-filter');
+        assert.equal(await button.getAttribute('aria-pressed'),'true',label+' filter '+id);
+        const visible=await page.locator('[data-post]:visible').evaluateAll(posts=>posts.map(post=>post.dataset.post));
+        assert.ok(visible.length && visible.every(value=>id==='0'||value===id),label+' articles '+id);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),label+' article width '+id);
+      }
+    }
     const row=await inspect(page,'body',label);
     if(row.width>2 || row.bar!=='rgb(13, 13, 12)' || !/GM268Serif/.test(row.title)) faults.push([file,row]);
   }
