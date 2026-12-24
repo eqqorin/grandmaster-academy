@@ -1,3 +1,4 @@
+import {renderWeekly} from "./weekly257.mjs";
 import {mergeCoach254} from "./devices246.js";
 import {calendarDay,selectDaily} from "./daily254.mjs";
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
@@ -123,7 +124,8 @@ window.addEventListener("reviewCardsChanged",({detail:{source,rows,cards}})=>{
   if(!current254()||!rows.length)return;
   seedCoach254();
   const themes=[...new Set(cards.map(c=>c.theme))].sort();
-  const prior=get("coach254")?.games?.find(g=>g.id===source);
+  const history=get("coach254");
+  const prior=history?.games?.find(g=>g.id===source)||history?.weeks257?.find(g=>g.id===source);
   if(!prior||JSON.stringify(themes)!==JSON.stringify(prior.themes))
     updateCoach254({games:[{id:source,at:prior?.at??Date.now(),updated:Date.now(),themes}]});
   remember("reviews",source,{moves:rows.length,score:rows.length?accuracy(rows):null,
@@ -321,6 +323,14 @@ window.addEventListener("home84",refreshDaily254);
 async function workout(){
   const ticket=++serial;
   report();
+  if(current254()){
+    seedCoach254();
+    const data=get("coach254")||{};
+    const known=new Set([...(data.games||[]),...(data.weeks257||[])].map(g=>g.id));
+    const legacy=get("reviews",[]).filter(r=>!known.has(r.id)&&r.day>=today()-36)
+      .map(r=>({id:r.id,at:r.day*86400000,themes:r.themes}));
+    renderWeekly(el("summary257"),{...data,weeks257:[...legacy,...(data.weeks257||[])]});
+  }
   el("start84").disabled=true;
   try{
     const bank=await puzzles();
