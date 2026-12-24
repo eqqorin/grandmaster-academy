@@ -796,6 +796,21 @@ async function check(browser,w,homeOnly=false){
     await fit('Detailed game analysis');
     await analysis239.locator('details').evaluateAll(nodes=>nodes.forEach((node,i)=>node.open=i===0));
     await level239.selectOption('');
+    const lab240=page.locator('#decisionLab');
+    await lab240.getByText('Quick review',{exact:true}).click();
+    const practice240=lab240.locator('dialog');
+    await practice240.locator('[data-sq="g2"]').click();
+    await practice240.locator('[data-sq="g4"]').click();
+    await practice240.getByText('+ Candidate',{exact:true}).click();
+    await practice240.locator('[data-sq="e2"]').click();
+    await practice240.locator('[data-sq="e4"]').click();
+    await practice240.getByText('Compare with Stockfish',{exact:true}).click();
+    assert.match(await practice240.textContent(),/Qh4#/);
+    assert.ok(await practice240.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await practice240.getByText('Missed threat',{exact:true}).click();
+    await practice240.getByText('Save for practice',{exact:true}).click();
+    await practice240.getByText('Finish',{exact:true}).click();
+    assert.match(await lab240.textContent(),/Practice focus/);
     const verified=await page.evaluate(()=>window.__verifiedReview145.map(r=>({label:r.label,lines:r.candidates,best:r.best})));
     assert.ok(verified.every(r=>r.label&&r.lines.length===3&&new Set(r.lines.map(v=>v.split(' ')[0])).size===3&&r.lines[0].split(' ')[0]===r.best));
     await page.locator('#both84').getByText(/not a rating estimate/).first().waitFor();
@@ -824,6 +839,8 @@ async function check(browser,w,homeOnly=false){
     await click(hub,'Practice');
     await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
+    await page.locator('#coach .practice240').getByText('Replay saved positions').click();
+    await page.locator('#coach .practice240 dialog').getByText('Close',{exact:true}).click();
     const progress=page.locator('#progress200');
     await progress.waitFor();
     assert.match(await progress.innerText(),/Monthly challenge/);
@@ -873,6 +890,7 @@ async function check(browser,w,homeOnly=false){
     await click(path,'First steps');
     await page.locator('#studyBoard [data-square="e2"]').waitFor();
     await page.evaluate(()=>page('paths'));
+    await page.locator('#paths .practice240').getByText('Replay saved positions').waitFor();
     await path.getByLabel('Learning level').selectOption('Master');
     await path.locator('summary').click();
     assert.equal(await path.locator('button:disabled').count(),3);

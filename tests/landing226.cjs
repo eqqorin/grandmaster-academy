@@ -57,7 +57,11 @@ module.exports = async function landingDialogs(browser, width) {
     assert.ok(!requests.some(u=>u.includes('guest227.js')));
     await page.locator('#tryMate').click();
     const ground=page.locator('#mateDemo .cg-wrap');
-    await ground.locator('cg-board piece.white.queen').waitFor();
+    await ground.locator('cg-board piece.white.queen').waitFor().catch(async error=>{
+      console.error("Focus view",errors,await page.evaluate(()=>['#mateDemo','#inline240','#mateBoard','.cg-wrap','piece.white.queen'].map(q=>{
+        const el=document.querySelector(q);return [q,el?.clientWidth,el?.clientHeight,el?.isConnected];
+      })));throw error;
+    });
     assert.equal(await ground.evaluate(g=>getComputedStyle(g).touchAction),'none');
     assert.equal(await ground.locator('square.last-move').count(),2);
     assert.equal(await ground.locator('.cg-shapes line').count(),0);

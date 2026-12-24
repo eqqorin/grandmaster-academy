@@ -301,7 +301,11 @@
     el("tryMate").addEventListener("click",()=>track("cta"));
     el("tryMate").onclick=()=>{
       if(document.querySelector("dialog[open]"))return;
-      const panel=node("dialog"),spot=document.createComment("inline puzzle");
+      const panel=node("dialog"),spot=node("div");
+      // Preserve the trigger’s scroll position when moving the board into the top layer.
+      spot.style.height=dialog.offsetHeight+"px";
+      spot.setAttribute("aria-hidden","true");
+      window.ground233?.(board,null);
       panel.id="mateDemo";
       panel.setAttribute("aria-labelledby","mateTitle");
       const close=node("button","×");
@@ -312,8 +316,12 @@
       root.append(panel);
       panel.append(dialog);
       openPreview(panel,el("tryMate"),()=>{
+        window.ground233?.(board,null);
         close.remove();spot.replaceWith(dialog);panel.remove();
+        draw(solved);
       });
+      // WebKit needs fresh Chessground bounds after crossing a dialog boundary.
+      draw(solved);
       (solved?reset:board.querySelector('[tabindex="0"]')).focus({preventScroll:true});
     };
 
