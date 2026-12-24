@@ -14,14 +14,14 @@ module.exports = async function landingDialogs(browser, width) {
     await page.route('**/*', route => {
       const url = new URL(route.request().url());
       const path = url.pathname==='/puzzle/'?'puzzle/index.html':url.pathname.slice(1) || 'index.html';
-      if ((url.origin !== origin && !(url.origin === "https://gmacademy.app" && path.startsWith("assets/"))) || !/^((?:assets|puzzle)\/)?[\w.-]+$/.test(path) || !fs.existsSync(path)) {
+      if (url.origin !== origin || !/^((?:assets|puzzle)\/)?[\w.-]+$/.test(path) || !fs.existsSync(path)) {
         return route.abort();
       }
       return route.fulfill({path});
     });
     await page.goto(origin + '/');
     assert.doesNotMatch(await page.content(), /id="(?:shot86|zoom86|close86)"|Zoom in|http:\/\/gmacademy\.app/i);
-    assert.ok(await page.locator('#landing86 img').evaluateAll(images=>images.every(img=>img.src.startsWith('https://'))));
+    assert.ok(await page.locator('#landing86 .word86 img, [data-shot86] img').evaluateAll(images=>images.every(img=>img.src.startsWith('https://') && img.getAttribute('src').startsWith('/assets/'))));
     const dialogs = page.locator('#mateDemo, #shot86');
     assert.equal(await dialogs.count(), 0);
     assert.equal(await page.locator('.social136 a[href^="https:"][target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 5);
