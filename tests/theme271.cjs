@@ -53,10 +53,12 @@ async function directory(page,w,member) {
     assert.ok(response.ok(),label);
     await page.locator('body.gm-public').waitFor({state:'visible'});
     await require('./footer270.cjs')(page,label);
-    if (['about/index.html','study-room/index.html','privacy/index.html','programs/index.html'].includes(file)) {
+    if (['about/index.html','study-room/index.html','privacy/index.html','programs/index.html','beginner-chess-lessons/index.html'].includes(file)) {
       const menu=page.locator(w<=960?'header .mobileMenu':'header .more');
       const toggle=menu.locator('summary');
       await toggle.click();
+      assert.equal(await page.locator('header .sign').isVisible(),w>520,label+' sign in placement');
+      if(w<=520)assert.ok(await menu.locator('.small-sign').isVisible(),label+' mobile sign in');
       const contact=menu.locator('a[href="/contact/"]');
       await contact.waitFor({state:'visible'});
       const box=await contact.boundingBox();
