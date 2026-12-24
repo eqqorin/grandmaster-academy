@@ -79,6 +79,43 @@ begin
  perform login244(3);assert academy_learning244()->'links'='[]'::jsonb;
 end $$;
 reset role;
+create role service_role;
+alter table academy.players add column rating integer default 1000;
+create table academy.games(id uuid,w text,b text,result text,moves text[],stamp timestamptz,rated boolean,seconds int,inc int);
+insert into academy.games select gen_random_uuid(),'u:'||md5('1')::uuid,'u:'||md5('2')::uuid,'1-0',array['e2e4','e7e5'],now(),true,180,2;
+create table academy.rush_bank(id text,fen text,rating integer,phase text,line text[]);
+insert into academy.rush_bank values('fixture','fixture',800,'test',array['a1a2']);
+\ir ../database/records245.sql
+do $begin
+ assert (select count(*) from gm.profiles)=6;
+ assert (select count(*) from gm.games)=2;
+ assert (select count(*) from gm.game_moves)=4;
+ assert (select count(*) from gm.lesson_progress)=(select count(*) from gma_access.results);
+ assert not has_schema_privilege('authenticated','gm','usage');
+ assert not has_function_privilege('anon','public.academy_records245(text,jsonb)','execute');
+end$;
+set local role authenticated;
+do $
+declare a jsonb; g text; x jsonb:=jsonb_build_object('id',gen_random_uuid(),'slug','first-capture','move','d2d5','ms',201);
+begin
+ perform login244(1);
+ a:=academy_records245();
+ assert a#>>'{progress,total_lessons}'='10';
+ g:=a#>>'{games,0,id}';
+ assert academy_records245('moves',jsonb_build_object('id',g))='["e2e4","e7e5"]'::jsonb;
+ assert academy_records245('attempt',x)->>'solved'='true';
+ perform academy_records245('attempt',x);
+ assert academy_records245()->>'solved'='1';
+ assert academy_records245('preference','{"enabled":true,"topic":"weekly_report"}')->'topics' ? 'weekly_report';
+ perform academy_records245('review','{"side":"white","moves":[{"uci":"e2e4","san":"e4"}],"pgn":"1. e4 *","summary":"Review"}');
+ assert academy_records245()#>>'{notes,0,advice}'='Review';
+ perform login244(3);
+ assert academy_records245('moves',jsonb_build_object('id',g)) is null;
+ assert academy_records245()->>'solved'='0';
+ assert academy_records245()->>'notes' is null;
+ assert academy_records245()->>'topics' is null;
+end$;
+reset role;
 delete from auth.sessions;
 select login244(1);
 do $$begin assert reject244('read','{}');end$$;
