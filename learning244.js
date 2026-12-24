@@ -45,12 +45,132 @@ function metric(root,s){
 }
 function controls(root){return add(root,'div',null,'actions')}
 let dialog,content,status,tab,sequence=0,timeout;
+
+// A signal contains no student data. Re-read permissions on every notification.
+let stopDesk;
+function watchDesk255(show,unavailable,state){
+ let socket,heartbeat,retry,debounce,closed=false,busy=false,again=false,revision=0,ref=0,live=false;
+ function refresh(invalidate=false){
+  if(closed)return;
+  if(invalidate){revision++;unavailable()}
+  clearTimeout(debounce);
+  debounce=setTimeout(read,140);
+ }
+ async function read(){
+  if(closed)return;
+  if(busy){again=true;return}
+  busy=true;
+  const ticket=revision;
+  try{
+   const rows=await request('read',{},'desk255');
+   if(!closed&&ticket===revision){
+    show(rows);
+    state(live?'Live · Connected':'Checking every 30 seconds');
+   }
+  }catch{
+   if(!closed){unavailable();state('Unable to verify access · Retrying')}
+  }finally{
+   busy=false;
+   if(again&&!closed){again=false;refresh()}
+  }
+ }
+ function lost(){
+  if(closed)return;
+  live=false;clearInterval(heartbeat);clearTimeout(retry);
+  if(socket){socket.onclose=null;socket.close();socket=null}
+  state('Reconnecting…');refresh(true);
+  retry=setTimeout(connect,6500);
+ }
+ async function connect(){
+  try{
+   const token=await access();
+   if(closed)return;
+   if(!token||!signedIn()||window.inMatch)throw Error();
+   const ws=socket=new WebSocket(project.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(publishable)+'&vsn=1.0.0');
+   const topic='realtime:coach255';
+   const send=(event,payload,channel=topic)=>ws.send(JSON.stringify({topic:channel,event,payload,ref:String(++ref)}));
+   let last=Date.now();
+   ws.onopen=()=>{
+    if(ws!==socket||closed)return;
+    send('phx_join',{access_token:token,config:{broadcast:{ack:false,self:false},presence:{key:'',enabled:false},postgres_changes:[
+     {event:'INSERT',schema:'public',table:'coach_signal255'},
+     {event:'UPDATE',schema:'public',table:'coach_signal255'}
+    ]}});
+   };
+   heartbeat=setInterval(()=>{
+    if(Date.now()-last>50000||ws.readyState!==1)return lost();
+    send('heartbeat',{},'phoenix');
+   },20000);
+   ws.onmessage=e=>{
+    if(closed||ws!==socket)return;
+    let m;try{m=JSON.parse(e.data)}catch{return}
+    last=Date.now();
+    if(m.event==='phx_error'||m.event==='phx_close'||m.payload?.status==='error')return lost();
+    if(m.event==='system'&&m.payload?.extension==='postgres_changes'&&m.payload.status==='ok'){
+     live=true;refresh();
+    }
+    if(m.event==='postgres_changes')refresh(true);
+   };
+   ws.onclose=lost;
+  }catch{lost()}
+ }
+ const tick=setInterval(()=>refresh(),30000);
+ const offline=()=>{refresh(true);state('Offline · Waiting for connection')};
+ window.addEventListener('offline',offline);
+ connect();refresh();
+ return ()=>{
+  closed=true;clearTimeout(debounce);clearInterval(tick);clearTimeout(retry);clearInterval(heartbeat);
+  window.removeEventListener('offline',offline);
+  if(socket){socket.onclose=null;socket.close()}
+ };
+}
+function desk255(){
+ const top=controls(content),badge=add(top,'small','Connecting…');
+ badge.setAttribute('role','status');
+ const filter=button(top,'Needs review',()=>{only=!only;render()});
+ const count=add(content,'small'),list=add(content,'div');
+ let only=false,rows=[],previous='';
+ function render(){
+  filter.setAttribute('aria-pressed',String(only));
+  const today=new Date().toISOString().slice(0,10);
+  const due=r=>r.tasks?.some(t=>!t.done&&t.due<=today);
+  const recent=r=>r.review&&Date.parse(r.review)>Date.now()-7*86400000;
+  const flagged=r=>Boolean(due(r)||recent(r));
+  const n=rows.filter(flagged).length;
+  count.textContent=rows.length+' connected · '+n+' with a lesson due or review saved in the last 7 days';
+  list.replaceChildren();
+  for(const r of rows.filter(x=>!only||flagged(x)).sort((a,b)=>Number(flagged(b))-Number(flagged(a))||String(b.last||'').localeCompare(String(a.last||'')))){
+   linkCard({...r,kind:'coach',active:true,owner:true},false,list);
+   const card=list.lastElementChild,box=document.createElement('section');
+   card.querySelector('small').after(box);
+   if(due(r))add(box,'strong','Assignment due');
+   if(r.review)add(box,'small','Latest review saved · '+new Date(r.review).toLocaleString());
+   if(r.attempts){
+    add(box,'strong',r.correct+' / '+r.attempts+' correct · Recent recorded puzzles');
+    const meter=add(box,'progress');meter.max=r.attempts;meter.value=r.correct;
+    meter.style.width='100%';meter.setAttribute('aria-label','Recent puzzle accuracy');
+    if(r.topic)add(box,'small','Practice theme · '+r.topic);
+   }else add(box,'small','No recorded puzzle attempts yet.');
+   const rating=r.rating;
+   add(box,'p','Discuss after play · '+(rating==null||rating<1000?'What was under attack? Which piece needed protection?':rating<1600?'Which two moves did you consider? What was the strongest reply to each?':'Where did your evaluation change? Test your line against the most forcing reply.'));
+  }
+  if(only&&!n)add(list,'p','No students need review right now.');
+ }
+ stopDesk=watchDesk255(data=>{
+  const next=JSON.stringify(data);
+  if(next===previous)return;
+  rows=data;previous=next;render();
+ },()=>{previous='';rows=[];count.textContent='';list.replaceChildren()},label=>{badge.textContent=label});
+}
+
 function close(){
+  stopDesk?.();stopDesk=null;
   sequence++;clearTimeout(timeout);
   if(dialog?.open)dialog.close();
   dialog?.remove();dialog=content=status=null;
 }
 function reset(){
+  stopDesk?.();stopDesk=null;
   sequence++;clearTimeout(timeout);
   delete content.dataset.practice247;
   content.replaceChildren();status.textContent='';
@@ -171,13 +291,13 @@ async function save(c,actions,id=crypto.randomUUID()){
     entry.retry=button(actions,'Retry sync',()=>{feedback.remove();entry.retry.remove();save(c,actions,id)});
   }
 }
-function linkCard(l,admin=false){
-  const card=add(content,'article');
+function linkCard(l,admin=false,root=content){
+  const card=add(root,'article');
   add(card,'h3',admin?l.adult+' → '+l.student:l.mine?l.adult:l.student);
   add(card,'small',l.kind+' · '+(l.active?'Connected':'Expires '+new Date(l.expires).toLocaleString()));
   if(!l.active&&!admin){
     add(card,'p',l.kind==='parent'?'Parents see learning totals, last study day and files you choose to share.':
-      'The coach can view learning totals, assign lessons and see completion of their own assignments and exchange selected files.');
+      'The coach can see live learning totals, recent puzzle accuracy, practice theme and saved review time, assign lessons and see completion of their own assignments and exchange selected files.');
     if(l.accepted)add(card,'p','Waiting for the other person to accept.');
     else button(card,'Accept invitation',()=>load('accept',{id:l.id},'Invitation accepted.'),'primary');
   }
@@ -358,7 +478,8 @@ function draw(d){
     else{
       const rows=d.links.filter(l=>l.owner&&l.kind===tab);
       if(!rows.length)add(content,'p','No students connected. Contact Academy support with the student username to request a reviewed invitation.');
-      rows.forEach(l=>linkCard(l));
+      if(tab==='coach')desk255();
+      rows.filter(l=>tab!=='coach'||!l.active).forEach(l=>linkCard(l));
     }
   }
   const foot=controls(content);button(foot,'Refresh',()=>load());
