@@ -455,7 +455,7 @@ async function records(op='read',args={},message=''){
   add(content,'h2','Saved engine reviews');
   if(!d.notes?.length)add(content,'p','Completed game reviews sync here automatically.');
   for(const n of d.notes||[]){
-   const card=add(content,'article');add(card,'small',new Date(n.created_at).toLocaleDateString());add(card,'p',n.advice);
+   const card=add(content,'article');add(card,'small',new Date(n.created_at).toLocaleDateString());const note=add(card,'p',n.advice);note.style.whiteSpace='pre-line';note.style.overflowWrap='anywhere';
   }
   add(content,'h2','Free updates');
   add(content,'p','Choose what appears here when you open your records. No emails or charges.');
@@ -495,7 +495,24 @@ window.addEventListener('review245',e=>{
 });
 
 const owner=window.academyLocalProfile;
-const send246=(op,args)=>request(op,args,'sync246');
+async function send246(op,args){
+ // The existing outbox remains usable on older deployments and during Edge outages.
+ if(op==='review'&&args.data?.feedback?.version===1&&args.data.result){
+  try{
+   const token=await access();
+   if(!token||!signedIn()||window.inMatch||window.academyLocalProfile!==owner)throw Error();
+   const response=await fetch(project+'/functions/v1/pgn-feedback',{
+    method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000),
+    headers:{apikey:publishable,Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify(args)
+   });
+   if(response.ok){const receipt=await response.json();if(receipt?.ack===args.key)return receipt;throw Error()}
+   if(response.status!==404&&response.status<500)throw new RangeError('Review rejected');
+  }catch(e){if(e instanceof RangeError)throw e}
+  if(!signedIn()||window.inMatch||window.academyLocalProfile!==owner)throw Error();
+ }
+ return request(op,args,'sync246');
+}
 const devices=owner&&owner!=='guest'?linkDevices(owner,send246,()=>signedIn()&&window.academyLocalProfile===owner,localStorage,confirmLesson):null;
 if(devices){
  const resume=()=>{
@@ -507,13 +524,28 @@ if(devices){
  window.addEventListener('archive246',({detail})=>{
    if(detail.owner===owner)devices.submit(detail.op,detail.data,detail.key).catch(()=>{});
  });
- window.addEventListener('completed246',({detail:{rows,side,depth}})=>{
+ window.addEventListener('completed246',async({detail:{rows,side,depth,elo,result,engine,cached}})=>{
    if(!signedIn()||!rows?.length||window.inMatch)return;
    try{
     const game=new Chess(rows[0].fen);
     const moves=rows.map(r=>({uci:r.played,san:play(game,r.played).san}));
-    const {summary}=extract(rows,side,depth);
-    devices.submit('review',{moves,pgn:game.pgn(),side:side==='w'?'white':'black',summary}).catch(()=>{});
+    const data={moves,pgn:game.pgn(),side:side==='w'?'white':'black',summary:extract(rows,side,depth).summary};
+    if(engine&&rows.every(r=>r.bestU)){
+     try{
+      const {lesson253,profile}=await import('./report239.js');
+      const {index}=profile(window.academyHome84?.rating,elo);
+      const feedback=lesson253(rows,side,index,depth);
+      if(feedback){
+       data.feedback=feedback;
+       data.engine='Stockfish 19 '+engine;
+       data.start=rows[0].fen;
+       // Cached reviews must sync directly, including on a device without the Edge service.
+       if(!cached&&['1-0','0-1','1/2-1/2'].includes(result))data.result=result;
+       data.summary=[rows.filter(r=>r.side===side).length+' moves reviewed · '+feedback.range+' · '+feedback.skill,feedback.summary,...feedback.moments.map(m=>m.number+m.san+' · '+m.question+' '+m.lesson),'Practice · '+feedback.drill].join('\n');
+      }
+     }catch{/* Retain the standard engine note if the optional module is offline. */}
+    }
+    if(signedIn()&&!window.inMatch&&window.academyLocalProfile===owner)devices.submit('review',data).catch(()=>{});
    }catch{}
  });
  for(const event of ['online','focus','pageshow','syncReady99'])window.addEventListener(event,resume);

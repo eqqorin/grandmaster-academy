@@ -160,6 +160,56 @@ export function analyze(rows,own,r,index,depth,engine){
   ];
 }
 
+// One compact, serializable lesson per reviewed side. No second engine search.
+export function lesson253(rows,side,index,depth){
+  const own=decisions(rows,side);
+  if(!own.length)return null;
+  const [range,skill,,exercise,n]=levels[index];
+  const missed=own.filter(r=>r.loss>=.65 && r.bestU!==r.played);
+  const matches=own.filter(r=>r.bestU===r.played);
+  const picks=missed.length?missed:matches.length?matches:own;
+  const moments=[];
+  const seen=new Set();
+  for(const r of picks){
+    const key=r.fen.split(" ").slice(0,4).join(" ");
+    if(seen.has(key))continue;
+    const position=new Chess(r.fen);
+    if(position.moves().length<2)continue;
+    const played=position.move(r.played);
+    const alternative=new Chess(r.fen);
+    const best=alternative.move(r.bestU);
+    const same=r.played===r.bestU;
+    const mate=position.moves().find(m=>m.endsWith("#"));
+    const theme=mate&&!alternative.moves().some(m=>m.endsWith("#"))?"Stop mate":
+      best.san.endsWith("#")?"Finish the attack":best.promotion?"Promotion":
+      best.captured?"Captures":best.san.endsWith("+")?"Forcing checks":
+      ["O-O","O-O-O"].includes(best.san)?"Castling":"Piece placement";
+    const question=theme==="Stop mate"&&index<2?"After "+played.san+", which enemy check leaves your king with no escape?":[
+      "Which enemy pieces can take the "+piece(played.piece)+" after it lands on "+played.to+"?",
+      "After "+played.san+", what checks and captures would you look for as "+names[position.turn()]+"?",
+      "What other candidate would you compare with "+played.san+"? Calculate a reply to each.",
+      "What is the strongest counterplay after "+played.san+", and how would you meet it?",
+      "Evaluate the position after "+played.san+". Which move order or transition would change your assessment?"
+    ][index];
+    const evidence=theme==="Stop mate"?played.san+" allows "+mate+". "+best.san+" removes the immediate mate.":
+      theme==="Finish the attack"?best.san+" is checkmate.":
+      best.captured?best.san+" takes the "+piece(best.captured)+" on "+best.to+". Check for a recapture.":
+      best.san.endsWith("+")?best.san+" forces a response to check.":
+      "Trace the "+piece(best.piece)+" from "+best.from+" to "+best.to+" and compare the squares it controls.";
+    const line=(r.line||[]).slice(0,n).join(" ");
+    const lesson=(same?"You found the engine’s first choice. ":"Stockfish preferred "+best.san+". ")+evidence+
+      (index>=2&&line?" Line at depth "+depth+" · "+line:"");
+    seen.add(key);
+    moments.push({ply:r.i+1,san:played.san,number:r.number,best:best.san,theme,question,lesson});
+    if(moments.length>=[1,2,3,3,4][index])break;
+  }
+  const first=moments[0];
+  const summary=names[side]+" · "+matches.length+" of "+own.length+" moves matched Stockfish’s first choice at depth "+depth+". "+
+    (first?(missed.length?"Revisit ":"Reconstruct ")+first.number+first.san+" · "+first.theme+".":"Only forced replies to study here.");
+  const drill=first?exercise:"Switch sides to look for a position with more than one legal move.";
+  return {version:1,range,skill,summary,drill,moments};
+}
+
 export function mount(root,{rows,side,academy,elo,depth,engine,jump}){
   const own=decisions(rows,side);
   root.replaceChildren();
@@ -172,6 +222,10 @@ export function mount(root,{rows,side,academy,elo,depth,engine,jump}){
   };
   put(root,"style",`
 #report239{margin-block:1rem;min-width:0;overflow-wrap:anywhere;line-height:1.55;text-align:left}
+#report239 .brief253{padding:1rem;border-radius:.8rem;background:color-mix(in srgb,currentColor 5%,transparent);margin-bottom:1rem}
+#report239 .brief253 .turns253{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.85rem}
+#report239 .brief253 p{margin:.35rem 0 .65rem}
+#report239 .brief253 button{min-height:48px;white-space:normal}
 #report239 h3{margin:0 0 .3rem;font-size:1.25rem}
 #report239 .choices239{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem;margin:.85rem 0}
 #report239 label{display:grid;gap:.25rem;flex:1 1 12rem;min-width:0;font-size:.9rem}
@@ -203,11 +257,41 @@ export function mount(root,{rows,side,academy,elo,depth,engine,jump}){
   const button=put(bar,"button","Show on board");
   button.type="button";
   button.onclick=()=>jump(+move.value);
+  const brief=put(root,"section","","brief253");
   const body=put(root,"div","");
   function render(){
     const {index,source}=profile(academy,elo,level.value);
     const current=own.find(r=>r.i===+move.value);
     info.textContent=source+" · "+(level.value?"Manual":source==="Rating unknown"?"Default":"Automatic")+" · "+levels[index][0]+" · "+levels[index][1];
+    if(brief.dataset.level!==String(index)){
+      const lesson=lesson253(rows,side,index,depth);
+      brief.replaceChildren();
+      put(brief,"h3","Your next practice");
+      put(brief,"p",lesson.summary);
+      const turns=put(brief,"div","","turns253");
+      for(const m of lesson.moments){
+        const card=put(turns,"div","");
+        const revisit=put(card,"button","Review "+m.number+m.san);
+        revisit.type="button";
+        revisit.onclick=()=>{move.value=String(m.ply-1);render();jump(m.ply-1)};
+        put(card,"p",m.question);
+        const reveal=put(card,"button","Show the idea");
+        reveal.type="button";
+        const answer=put(card,"p",m.lesson);
+        answer.hidden=true;
+        answer.id="lesson253-"+m.ply;
+        reveal.setAttribute("aria-controls",answer.id);
+        reveal.setAttribute("aria-expanded","false");
+        reveal.onclick=()=>{
+          answer.hidden=!answer.hidden;
+          reveal.setAttribute("aria-expanded",String(!answer.hidden));
+          reveal.textContent=answer.hidden?"Show the idea":"Hide the idea";
+        };
+      }
+      put(brief,"strong",lesson.skill+" drill");
+      put(brief,"p",lesson.drill);
+      brief.dataset.level=String(index);
+    }
     const expanded=Array.from(body.children,d=>d.open);
     body.replaceChildren();
     analyze(rows,own,current,index,depth,engine).forEach(([title,...entries],i)=>{
