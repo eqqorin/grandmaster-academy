@@ -269,4 +269,11 @@ body #appearance233[open] :is(select,.packs234 button,.header233 button){
 body #appearance233[open] :is(.done233,.packs234 button[aria-pressed=true]){
  background:var(--gm-btn)!important;color:#211809!important;border-color:#c29448!important;font-family:var(--gm-sans)!important
 }
+
+/* Coordinates sit on their own dark frame. The board squares retain the player's palette. */
+body:is(.gm-member,.gm-public)[data-coords=on] :is(
+ #studyBoard,#rushBoard,#board67,#board66,#duelBoard113,.yt-board,.sc-board-panel .board,#shareBoard112,
+ #puzzle78,#dailyBoard78,#peek67,#club117 .training117 .trainingMini117,
+ #board.dailyPuzzle121,#pa97board,#raceBoard99,#phBoard99,#queueBoard99,#double97 .dtBoard
+){background-color:#30271c!important}
 }

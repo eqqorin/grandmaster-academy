@@ -783,4 +783,4 @@ body.gm-member.member94[data-ui] main #double97 .dtQuestion{font-family:var(--gm
  }
 }
 body.gm-member.member94[data-ui] #server130>summary{font-family:var(--gm-serif)!important}
-body.gm-member.member94[data-ui] #library .muted{color:var(--ui-muted)!important}
+body.gm-member.member94[data-ui] #library :is(.muted,#cards p,#openingDrills p){color:var(--ui-muted)!important}

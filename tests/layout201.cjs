@@ -94,10 +94,12 @@ module.exports=async(page,w,fit,errors,role)=>{
       if(id==='access90')await page.locator('#dismissAccount90').click();
     }
   }
-  await page.goto('https://academy.test/puzzle/',{waitUntil:'commit'});
-  await page.waitForURL(url=>url.pathname==='/' && url.searchParams.has('puzzle'));
-  await page.locator('#access90[open],#landing86:visible').first().waitFor();
-  await fit('Signed-out daily puzzle redirect');
+  await page.goto('https://academy.test/puzzle/');
+  await page.locator('#board [data-square]').first().waitFor();
+  assert.equal(await page.locator('#board [data-square]').count(),64);
+  await fit('Signed-out Daily Puzzle');
+  await theme(page,'body','Guest Daily Puzzle');
+  await require('./footer270.cjs')(page,'Guest Daily Puzzle');
   await page.goto('https://academy.test/reviewer/index.html');
   await page.locator('#gate134 a[href="demo/"]').waitFor();
   assert.equal(await page.locator('#gate134 a[href="demo/"]').evaluate(a=>a.href),'https://academy.test/demo/');

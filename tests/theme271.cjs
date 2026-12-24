@@ -25,7 +25,7 @@ function sample(selector) {
     if (legacy(c.color)) record(e,'text '+c.color);
     if (!/GM268|mono/i.test(c.fontFamily)) record(e,'font '+c.fontFamily.split(',')[0]);
   }
-  const title = [...root.querySelectorAll('h1,h2,h3')].find(e=>e.getClientRects().length);
+  const title = [...root.querySelectorAll('h1,h2,h3,#title233')].find(e=>e.getClientRects().length);
   const bar = document.querySelector('body>header,.rd-top,.academy-install-bar');
   return {bg:getComputedStyle(root).backgroundColor, title:title && getComputedStyle(title).fontFamily.split(',')[0],
     bar:bar?.getClientRects().length ? getComputedStyle(bar).backgroundColor : null,

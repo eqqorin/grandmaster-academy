@@ -38,6 +38,7 @@ module.exports = async function landingDialogs(browser, width) {
         if (touch) await trigger.tap();
         else await trigger.click();
         await dialogs.waitFor({state: 'visible', timeout: 5000});
+        await require('./theme271.cjs').inspect(page,'#mateDemo[open],#shot86[open]','Guest dialog '+i);
         assert.equal(await dialogs.count(),1,'One activation opens exactly one dialog');
         if (i > 0) {
           await page.locator('#pan86 img').evaluate(img=>img.decode());
@@ -68,6 +69,9 @@ module.exports = async function landingDialogs(browser, width) {
     const boardHandle=await ground.elementHandle();
     await page.locator('#mateDemo [data-appearance233]').click();
     const drawer=page.locator('#appearance233');
+    await drawer.waitFor();
+    const studio=await require('./theme271.cjs').inspect(page,'#appearance233','Guest Studio');
+    assert.match(studio.title,/GM268Serif/);
     assert.equal(await drawer.locator('[name=boardTheme]').inputValue(),'grandmaster');
     assert.equal(await drawer.locator('[name=pack]').inputValue(),'Academy Hall');
     assert.equal(await drawer.locator('[name=pieceSet]').inputValue(),'sovereign');
@@ -108,6 +112,7 @@ module.exports = async function landingDialogs(browser, width) {
     await page.locator('#casual227').click();
     const board=page.locator('#practice227');
     await board.locator('select[aria-label=Opponent]').selectOption('local');
+    await require('./theme271.cjs').inspect(page,'#practice227','Guest practice');
     for(const square of ['e2','e4','e7','e5'])await board.locator('[data-at="'+square+'"] button').click();
     assert.equal(await board.locator('.guestRow [role=status]').innerText(),'White to move');
     await board.locator('[data-undo]').click();

@@ -96,7 +96,8 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
-  "home268.css", "home268.js", "academy269.css?v=271", "workspace269.css?v=271", "assets/gm268-mark.svg",
+  "home268.css", "home268.js", "academy269.css", "workspace269.css", "assets/gm268-mark.svg",
+  "assets/gm268-dm-sans-normal.woff2","assets/gm268-newsreader-normal.woff2","assets/gm268-newsreader-italic.woff2",
   "growth240.css",
   "assets/ground233.js","assets/ground233.css","launch230.js","launch230.css","move-guides225.js","move-guides225.css",
   // Cache public sign-in assets for offline protected links. The page only
