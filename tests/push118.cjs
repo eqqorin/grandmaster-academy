@@ -66,7 +66,7 @@ module.exports=async function push118(browser,baseURL,width){
     if(view==="resume"||view==="switch"){
       Notification.permission="granted";
       log.sub=sub;
-      log.device={id:"d444f07b-af22-4816-aa29-100beeeae861",topics:["dm"],quiet:false,start:"22:00",end:"08:00",zone:"UTC"};
+      log.device={id:"d444f07b-af22-4816-aa29-100beeeae861",topics:["friend"],quiet:false,start:"22:00",end:"08:00",zone:"UTC"};
       localStorage.setItem("gm-push-device118",JSON.stringify({
         device:log.device.id,owner:view==="resume"?window.academyLocalProfile:"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
       }));
@@ -109,10 +109,11 @@ module.exports=async function push118(browser,baseURL,width){
     assert.equal(await dialog.locator("input:checked").count(),0);
     assert.equal(await dialog.locator("#push118-ticket").count(),0);
     assert.equal(await dialog.locator("#push118-youtube").count(),0);
-    assert.equal(await dialog.locator(".choices118 input").count(),10);
+    assert.equal(await dialog.locator(".choices118 input").count(),9);
+    assert.equal(await dialog.locator("#push118-dm").count(),0);
     await enable.click();
     assert.equal((await state()).prompts,0);
-    await page.check("#push118-dm");
+    await page.check("#push118-friend");
     await page.check("#quiet118");
     const times=dialog.locator("input[type=time]");
     await times.last().fill("22:00");
@@ -125,19 +126,19 @@ module.exports=async function push118(browser,baseURL,width){
     let data=await state();
     assert.equal(data.prompts,1);
     assert.equal(data.subscriptions,1);
-    assert.deepEqual(data.device.topics,["dm"]);
+    assert.deepEqual(data.device.topics,["friend"]);
     assert.equal(data.device.zone,"America/Los_Angeles");
     assert.equal(data.device.start,"22:00");
     assert.equal(data.device.end,"08:00");
     assert.equal(data.device.quiet,true);
     assert.equal(data.messages.at(-1).device,data.device.id);
-    assert.deepEqual(data.messages.at(-1).topics,["dm"]);
+    assert.deepEqual(data.messages.at(-1).topics,["friend"]);
     await close();
     // An existing subscriber must be able to turn off the archived topic.
-    await page.evaluate(()=>metrics.device.topics.push("youtube"));
+    await page.evaluate(()=>metrics.device.topics.push("youtube","dm"));
     await page.click("#pushOpen118");
     await button("Save changes").waitFor();
-    assert.ok(await page.isChecked("#push118-dm"));
+    assert.ok(await page.isChecked("#push118-friend"));
     assert.ok(await page.isChecked("#push118-youtube"));
     await page.uncheck("#push118-youtube");
     await page.check("#push118-turn");
@@ -145,6 +146,7 @@ module.exports=async function push118(browser,baseURL,width){
     await dialog.getByText("Saved on this device.").waitFor();
     assert.equal((await state()).prompts,1);
     assert.ok(!(await state()).device.topics.includes("youtube"));
+    assert.ok(!(await state()).device.topics.includes("dm"));
     await button("Turn off").click();
     await enable.waitFor();
     data=await state();
@@ -190,7 +192,8 @@ module.exports=async function push118(browser,baseURL,width){
     await close();
     await page.click("#pushAccount118");
     await page.check("#push118-ticket");
-    assert.equal(await dialog.locator(".choices118 input").count(),12);
+    assert.equal(await dialog.locator(".choices118 input").count(),11);
+    assert.equal(await dialog.locator("#push118-dm").count(),0);
     assert.equal(await dialog.locator("#push118-registration").count(),1);
     assert.equal(await dialog.locator("#push118-test,#push118-application,#push118-chest,#push118-streak,#push118-overtaken").count(),0);
     await enable.click();

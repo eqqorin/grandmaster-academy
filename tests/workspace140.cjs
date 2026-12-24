@@ -16,6 +16,7 @@ async function check(browser,w,homeOnly=false){
   let active=false,fixtureAdmin=false;const db=new Map();
   let delayed264=null;
   const requests264=[];
+  let topics265=[],league265=false,study265='active';
   // A remembered v233 sound setting used to fail backup validation before
   // the dashboard could open. Simulate a temporary outage on the first load.
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
@@ -44,6 +45,37 @@ async function check(browser,w,homeOnly=false){
         {id:2,theme:'Prevent checkmate',tier:1,prompt:'A knight checks. What can save the king?',options:['Capture','Block'],retained:0};
     }
     if(p.endsWith('/academy_save246')&&req.method()==='POST')json=req.postDataJSON().expected+1;
+    if(homeOnly&&p.endsWith('/academy_chat113')&&req.method()==='POST'){
+      const {op}=req.postDataJSON();
+      assert.ok(['duels','mute','muted','person','game','games','challenge'].includes(op),'unexpected chat operation '+op);
+      if(op==='duels')json={items:[{id:dailyIds[0],handle:'TestFriend',mine:false,body:'DO_NOT_RENDER'}]};
+    }
+    if(homeOnly&&p.endsWith('/academy_duel113')&&req.method()==='POST'){
+      assert.equal(req.postDataJSON().op,'open');
+      assert.equal(req.postDataJSON().payload.id,dailyIds[0]);
+      json={error:'unavailable'};
+    }
+    if(p.endsWith('/academy_campaigns265')&&req.method()==='POST'){
+      const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
+      if(op==='save')topics265=args.topics;
+      if(op==='off')topics265=[];
+      json={eligible:true,parent:true,topics:topics265,zone:'UTC',blocked:false,delivery:false};
+    }
+    if(p.endsWith('/academy_retention265')&&req.method()==='POST'){
+      const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
+      if(op==='leave')study265='off';
+      json=op==='stats'?{runs:[],day:'2026-12-24'}:{state:study265,test:'practice',show:false};
+    }
+    if(p.endsWith('/academy_eligibility265')&&req.method()==='POST')json={rows:[],delivery:false};
+    if(p.endsWith('/academy_league265')&&req.method()==='POST'){
+      const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
+      if(op==='join')league265=args.share;
+      if(op==='withdraw')league265=false;
+      if(op==='play'){assert.equal(args.step,1);assert.equal(args.move,'d1d8')}
+      json={week:'2026-12-21',eligible:true,joined:op!=='read',live:false,
+        attempts:op==='play'?1:0,score:op==='play'?1:0,correct:op==='play'?true:undefined,
+        sharing:league265,alias:'Knight Example',prompt:'Find mate in one.',fen:'6k1/5ppp/8/8/8/8/2K5/3R4 w - - 0 1'};
+    }
     if(p.endsWith('/academy_progress263')&&req.method()==='POST'){
       const {op,args}=req.postDataJSON();assert.equal(args.owner,user.id);
       requests264.push({op,args});
@@ -70,6 +102,7 @@ async function check(browser,w,homeOnly=false){
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
     if(homeOnly && p.endsWith('/academy-public') && req.method()==='POST'){
       const body=req.postDataJSON();
+      if(body.task==='friends')json={items:[{handle:'TestFriend',friend:true,following:true,online:true}],visible:true};
       if(body.task==='activity')json={named:true,people:[],queues:[],turns:dailyTurns,invites:0};
       if(body.op==='lobby')json={name:'Tester',rating:1250,stats:{wins:0,games:0,draws:0},history:[],leaders:[],
         daily:dailyTurns?[
@@ -174,8 +207,8 @@ async function check(browser,w,homeOnly=false){
       require('node:child_process').execFileSync('python3',['tests/assets221.py'],{stdio:'inherit'});
 
       await page.evaluate(()=>page('home'));
-      const lobby169=page.locator('#ways115 #showLobby96');
-      await lobby169.waitFor();
+      const shortcut265=page.locator('#ways115 #weeklyShortcut265');
+      await shortcut265.waitFor();
       for(const [width,height] of [[320,620],[375,667],[390,844],[430,932],[768,875],[1024,768]]){
         await page.setViewportSize({width,height});
         await fit('Home '+width);
@@ -202,9 +235,9 @@ async function check(browser,w,homeOnly=false){
           await page.evaluate(()=>window.scrollTo(0,0));
           await page.screenshot({path:'test-artifacts/home-mobile-'+process.env.ENGINE+'.png',fullPage:true,animations:'disabled'});
         }
-        assert.equal(await page.locator('#showLobby96').count(),1);
-        assert.equal(await lobby169.evaluate(el=>getComputedStyle(el).position),'static');
-        assert.ok((await lobby169.boundingBox()).height>=44);
+        assert.equal(await page.locator('#weeklyShortcut265').count(),1);
+        assert.equal(await shortcut265.evaluate(el=>getComputedStyle(el).position),'static');
+        assert.ok((await shortcut265.boundingBox()).height>=44);
         const controls=page.locator('.clocks78 button');
         const custom=page.locator('#customTime235');
         assert.ok(await custom.isVisible());
@@ -238,24 +271,38 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await page.locator('.clocks78 button[aria-pressed=true]').count(),1);
         if(compact)await expand.click();
         const pass=await page.evaluate(()=>{
-          const chat=document.querySelector('#showLobby96').getBoundingClientRect();
+          const chat=document.querySelector('#weeklyShortcut265').getBoundingClientRect();
           const panel=document.querySelector('#gate124').getBoundingClientRect();
           return chat.left>=panel.left&&chat.right<=panel.right&&chat.bottom<=panel.bottom&&
-            [...document.querySelectorAll('.clocks78 button,#start78,#live124,#ways115 button:not(#showLobby96)')].every(b=>{
+            [...document.querySelectorAll('.clocks78 button,#start78,#live124,#ways115 button:not(#weeklyShortcut265)')].every(b=>{
               const r=b.getBoundingClientRect();
               return r.left>=chat.right||r.right<=chat.left||r.top>=chat.bottom||r.bottom<=chat.top;
             });
         });
-        assert.ok(pass,'Lobby overlap at '+width);
+        assert.ok(pass,'Weekly Five overlap at '+width);
       }
       await page.setViewportSize({width:320,height:620});
-      await lobby169.click();
-      await page.locator('#sheet96[open] #lounge96').waitFor();
-      await page.locator('#hideLobby96').click();
-      await lobby169.waitFor();
-      assert.ok(await lobby169.evaluate(e=>document.activeElement===e));
+      await shortcut265.click();
+      await page.locator('#weeklyFive265 details[open] summary').waitFor();
+      await fit('Weekly Five mobile shortcut');
+      await page.evaluate(()=>page('circle'));
+      await page.locator('#circle .invites265 summary').click();
+      assert.equal(await page.locator('#circle').getByText('DO_NOT_RENDER').count(),0);
+      assert.equal(await page.locator('#circle').getByRole('button',{name:/^Messages?$/}).count(),0);
+      await fit('Private game invitations');
+      await page.locator('#circle .invites265 button').click();
+      await page.locator('#duel113[open]').getByRole('button',{name:'Back to Friends'}).click();
+      assert.equal(await page.locator('#lounge96,#sheet96,#chatActions112,#messages112').count(),0);
+      await page.evaluate(()=>page('home'));
+      await shortcut265.waitFor();
+      assert.equal(await page.locator('#showLobby96,#lounge96,#sheet96,#write96,#messages112,#voice96,#adult131,#chatActions112').count(),0);
       await page.setViewportSize({width:1280,height:850});
-      await page.waitForFunction(()=>!document.querySelector('#ways115 #showLobby96'));
+      await shortcut265.waitFor();
+      assert.equal((await shortcut265.textContent()).trim(),'Weekly Five');
+      await shortcut265.click();
+      await page.locator('#weeklyFive265 details[open] summary').waitFor();
+      await page.evaluate(()=>page('home'));
+      await shortcut265.waitFor();
       await page.setViewportSize({width:1440,height:900});
       await fit('Studio desktop home');
       const masthead=page.locator('.academy-install-bar');
@@ -282,12 +329,12 @@ async function check(browser,w,homeOnly=false){
       await page.locator('#tools62 [data-group=Learn][open] [data-page=study]').click();
       await btn(hub,'+ New study').waitFor({state:'visible'});
       await page.locator('.homeLink77').click();
-      await page.setViewportSize({width:w,height:875});await lobby169.waitFor();
+      await page.setViewportSize({width:w,height:875});await shortcut265.waitFor();
       await page.locator('.royal-bottom [data-destination=study]').click();
       await page.locator('#tools62 [data-group=Learn][open] [data-page=study]').click();
       await btn(hub,'+ New study').waitFor({state:'visible'});
       await page.locator('.homeLink77').click();
-      await lobby169.waitFor();
+      await shortcut265.waitFor();
       await page.locator('.clocks78 button[data-seconds="600"][data-inc="0"]').click();
       await page.evaluate(()=>page('study'));
       await btn(hub,'+ New study').waitFor({state:'visible'});
@@ -310,6 +357,9 @@ async function check(browser,w,homeOnly=false){
         const score=page.locator('#admin115[open] .outcomes264');
         await score.getByText('24 / 100',{exact:true}).waitFor();
         await score.getByText('24 / 40',{exact:true}).waitFor();
+        await page.locator('#admin115 .results265').getByText('Coaching studies',{exact:true}).waitFor();
+        await page.locator('#admin115 .reviewAdults265 summary').click();
+        await page.locator('#admin115 .reviewAdults265').getByText(/No pending requests/).waitFor();
         assert(await score.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         assert(await learning.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         await page.keyboard.press('Escape');
@@ -443,7 +493,7 @@ async function check(browser,w,homeOnly=false){
       assert.deepEqual([request.seconds,request.inc,request.rated],[450,3,true]);
       console.log('PASS custom clock reaches matchmaking');
       assert.deepEqual(errors,[]);
-      console.log('PASS responsive home and chat',w);return;
+      console.log('PASS responsive home and Weekly Five',w);return;
     }
     if(w===390||w===430){
       const replies166=await page.evaluate(async()=>{
@@ -1212,6 +1262,34 @@ async function check(browser,w,homeOnly=false){
     assert.equal(await page.locator('#reviewWorkspace').isVisible(),true);
     assert.deepEqual(errors,[]);
     console.log('PASS collection picker, side confirmation and immediate review exercise');
+    await page.evaluate(()=>window.page('coach'));
+    const mail265=page.locator('#coachMail265'),league=page.locator('#weeklyFive265');
+    await mail265.locator('summary').first().click();
+    await mail265.getByText(/Delivery is paused. No study/).waitFor();
+    assert.equal(await mail265.locator('input:checked').count(),0);
+    await mail265.locator('input[value="weekly"]').check();
+    await click(mail265,'Save email preferences');
+    await mail265.getByText('Preferences saved. Delivery is paused.',{exact:true}).waitFor();
+    assert.deepEqual(topics265,['weekly']);
+    await click(mail265,'Turn off all study emails');
+    await mail265.getByText('All study emails are off.',{exact:true}).waitFor();
+    assert.deepEqual(topics265,[]);
+    await fit('Email controls');
+    await league.locator('summary').click();
+    await click(league,'Join weekly standings');
+    await league.locator('[data-sq="d1"]').click();
+    await league.locator('[data-sq="d8"]').click();
+    await click(league,'Submit move');
+    await league.getByText('Correct. One point earned.',{exact:true}).waitFor();
+    await fit('Weekly Five');
+    const shape265=await league.locator('.board265').boundingBox();
+    assert(shape265.width>220&&Math.abs(shape265.height-shape265.width)<3,JSON.stringify(shape265));
+    await click(league,'Withdraw from standings');
+    await league.getByText(/Only you can see it|Your result stays private|Join before your first move/).waitFor();
+    assert.equal(league265,false);
+    await page.locator('#studyTest265 summary').waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('PASS opt-in email settings, pause, unsubscribe, rank submission, withdrawal and coach studies');
     console.log('PASS width',w);
   }catch(e){
     console.error('Original failure', e);

@@ -69,50 +69,36 @@ test("new profile requires explicit eligibility, existing profile remains access
   assert.equal(modal.open,false);
   assert.equal(modal.removed,true);
 });
-test("redirect drops provider query data and never accepts a result from the URL",()=>{
-  let clean;
-  const window={};
-  runInNewContext(read("return131.js"),{window,URLSearchParams,
-    location:{search:"?verify=adult&verificationSessionId=test&status=Approved",pathname:"/"},
-    history:{replaceState(_a,_b,url){clean=url;}}});
-  assert.equal(clean,"/?account=1");
-  assert.deepEqual(window,{academyCheckReturn131:true});
+test("retired callbacks drop all provider data without opening a verification flow",()=>{
+  for(const search of [
+    "?verify=adult&verificationSessionId=synthetic&status=Approved",
+    "?verify=adult&status=Declined&redirect=https%3A%2F%2Fexample.invalid",
+    "?verify=adult&verify=other&code=ignored",
+    "?status=Pending&verify=adult"
+  ]){
+    const changes=[],window={};
+    runInNewContext(read("return131.js"),{window,URLSearchParams,
+      location:{search,pathname:"/"},
+      history:{replaceState(_a,_b,url){changes.push(url);}}});
+    assert.deepEqual(changes,["/"]);
+    assert.deepEqual(window,{});
+  }
+  for(const search of ["","?account=1","?code=synthetic","?verify=email","?join=1&next=gameReview"]){
+    runInNewContext(read("return131.js"),{URLSearchParams,location:{search,pathname:"/"}});
+  }
 });
-test("ID panel stays closed without configuration, checks consent, ignores malicious redirects and stale grants",async()=>{
-  const el=elements(), calls=[], redirects=[];
-  const box=el("adult131"),start=el("idStart131"),enroll=el("idEnroll131"),state=el("idState131");
-  let config=false,url="https://example.invalid/session/none",grant={status:"none",verified:false};
-  const context={document:{getElementById:el,querySelectorAll:()=>[],hidden:true},window:{addEventListener(){}},
-    location:{assign:v=>redirects.push(v)},AbortSignal,access:async()=>"test",project:"local",publishable:"test",
-    signedIn:()=>true,rpc:async()=>grant,
-    fetch:async(_,init)=>{
-      const action=JSON.parse(init.body);
-      assert.deepEqual(Object.keys(action),["action"]);
-      calls.push(action.action);
-      return Response.json(action.action==="status"?{configured:config}:{url});
-    }};
-  runInNewContext(read("adult131.js").replace(/^import .*;$/gm,""),context);
-  box.open=true;
-  const settle=()=>new Promise(resolve=>setImmediate(resolve));
-  box.ontoggle();await settle();
-  assert.ok(enroll.hidden);assert.match(state.textContent,/locked/);
-  config=true;
-  box.ontoggle();await settle();
-  assert.ok(!enroll.hidden);
-  await start.onclick();
-  assert.ok(!calls.includes("start"));
-  el("idConsent131").checked=true;
-  await start.onclick();
-  assert.equal(redirects.length,0);
-  url="https://verify.didit.me/session/hosted_session";
-  box.ontoggle();await settle();
-  el("idConsent131").checked=true;
-  await start.onclick();
-  assert.deepEqual(redirects,[url]);
-  grant={status:"verified",verified:true,expires:"2000-01-01"};
-  box.ontoggle();await settle();
-  assert.doesNotMatch(state.textContent,/ID verified/);
-  grant.expires="2099-01-01";
-  box.ontoggle();await settle();
-  assert.match(state.textContent,/ID verified/);
+test("cached controls and public marks are removed without requests or redirects",()=>{
+  const removed=[];
+  const mock=key=>({querySelectorAll(selector){
+    assert.equal(selector,"#adult131,.badge131");
+    return [{remove:()=>removed.push(key)}];
+  }});
+  const retired=read("adult131.js");
+  // No server helpers, URL access, timers or observers are provided.
+  runInNewContext(retired,{document:mock('document'),academyViews:mock('detached')});
+  assert.deepEqual(removed,['document','detached']);
+  assert.doesNotMatch(retired,/verify-adult|didit|academy_id_|\bfetch\b|\.addEventListener\(|MutationObserver/i);
+  assert.doesNotMatch(read("players.js"),/handle131|badge131|academy_id_/);
+  assert.doesNotMatch(read("account.js"),/verify-adult|academyCheckReturn131|academy_id_/);
+  assert.match(read("account.js"),/verifyLearningFactor/);
 });

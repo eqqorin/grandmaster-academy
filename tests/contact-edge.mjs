@@ -220,3 +220,9 @@ await post(
 console.log(
   "PASS exhibition identity and hidden result fields, legal moves and creator controls",
 );
+for (const task of ["chat_ask","chat_accept","chat_send"]) {
+  await post({...input,task,topic:"age13_265",body:"Good game",nonce:crypto.randomUUID()},200);
+  assert.equal(calls.at(-1).payload.topic,"age13_265");
+  assert.equal(calls.at(-1).payload.admin,undefined);
+}
+console.log("PASS signed match chat age acknowledgement reaches the server");

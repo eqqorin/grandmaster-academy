@@ -1,0 +1,21 @@
+#coach :is(#weeklyFive265,#coachMail265,#studyTest265),#accountMail265{min-width:0;scroll-margin-top:85px}
+#coach :is(#weeklyFive265,#coachMail265){margin:12px 0}
+#coach #studyTest265:empty,#accountMail265:empty{display:none}
+#coach :is(#weeklyFive265,#coachMail265) summary,#accountMail265 summary,.reviewAdults265 summary{cursor:pointer;min-height:44px;line-height:1.45;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
+.reviewAdults265,.reviewAdults265 *{max-width:100%;overflow-wrap:anywhere;min-width:0}
+.reviewAdults265 label{display:block;margin:12px 0}
+.reviewAdults265 button{min-height:44px;white-space:normal;height:auto;margin:4px 6px 4px 0}
+.reviewAdults265 .decision265{padding:16px 0;border-top:1px solid var(--ui-line)}
+#coach #weeklyFive265{container-type:inline-size}
+#coach :is(#summary257,#plan84,#apply264){scroll-margin-top:84px}
+@media(max-width:600px){.reviewAdults265 button{display:block;width:100%}}
+body.member94 #home #dashboard62 #gate124 #ways115 #weeklyShortcut265{min-height:44px;white-space:normal;line-height:1.25;color:var(--ui-accent)!important}
+@media(min-width:1050px){
+ body.member94 #home #dashboard62 #gate124 #ways115:not([hidden]){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+ body.member94 #home #dashboard62 #gate124 #ways115>button{grid-column:span 2;min-width:0;min-height:44px;justify-content:center;padding:6px 2px;white-space:normal;overflow-wrap:anywhere}
+ body.member94 #home #dashboard62 #gate124 #ways115 #live124{position:static;grid-column:1/5;grid-row:2;justify-self:stretch;margin:0;width:auto}
+ body.member94 #home #dashboard62 #gate124 #ways115 #weeklyShortcut265{grid-column:5/-1;grid-row:2;background:var(--soft94)!important}
+}
+#circle .invites265{min-width:0;max-width:100%}
+#circle .invites265 :is(summary,button){min-height:44px;box-sizing:border-box;padding:10px;cursor:pointer;white-space:normal;overflow-wrap:anywhere;text-align:start}
+#circle .invites265 button{display:block;width:100%;margin:5px 0}

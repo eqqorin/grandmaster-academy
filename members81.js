@@ -114,14 +114,11 @@ export async function prepareViews(auth,firstVisit=false){
   routes.set("account",account);
   const sync=main.querySelector("#sync");
   auth.getElementById("cloud").append(sync);
-  const home=routes.get("home");
-  parked.append(home.querySelector("#lounge96"),home.querySelector("#sheet96"));
   let current, disposed=false;
   // Retain bound controls outside the document. Only these member dialogs
   // opt in. Native prototypes and selectors are never changed.
   const registered=new WeakSet();
   function registerDialog(dialog,canOpen=()=>true){
-    if(dialog.id==="sheet96")return;
     if(registered.has(dialog)){
       if(!dialog.open)parked.append(dialog);
       return;
@@ -247,6 +244,13 @@ async function launch(){
   document.body.classList.remove("locked81");
   ready=true;
   window.dispatchEvent(new Event("academyReady"));
+  let learning265=null;
+  try{
+    const prior=JSON.parse(sessionStorage.getItem("learning265")||"null");
+    if(prior?.until>Date.now())learning265=prior.name;
+    sessionStorage.removeItem("learning265");
+  }catch{}
+  if(!location.hash&&search.size===1&&search.has("learning"))learning265=search.get("learning");
   let reviewIntent=false;
   try{
     reviewIntent=Number(sessionStorage.getItem("reviewIntent264"))>Date.now();
@@ -257,6 +261,11 @@ async function launch(){
      !document.querySelector('dialog[open]')&&document.querySelector('#home:not(.hidden),#account:not(.hidden)')){
     page("importGame");
     if(search.get("next")==="gameReview")history.replaceState(null,"",location.pathname);
+  }else if(["coach","due","weekly","family","league","emails"].includes(learning265)&&
+      !window.inMatch&&window.academyLocalProfile&&window.academyLocalProfile!=="guest"&&
+      ![...search.keys()].some(k=>!["account","learning"].includes(k))&&!location.hash&&!document.querySelector("dialog[open]")){
+    history.replaceState(null,"",location.pathname);
+    window.dispatchEvent(new CustomEvent("studyLink265",{detail:learning265}));
   }else if(search.has("account"))page("account");
   window.dispatchEvent(new Event("resize"));
 }

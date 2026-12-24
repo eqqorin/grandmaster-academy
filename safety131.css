@@ -1,5 +1,5 @@
 .info131 {display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 1.2em;font-size:14px;line-height:1.5}
-.info131 a,.rules131 a,#adult131 a,.affirm131 a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+.info131 a,.rules131 a,.affirm131 a {color:inherit;text-decoration:underline;text-underline-offset:3px}
 .info131 a {padding-block:8px;text-decoration-color:transparent}
 .info131 a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
 /* Small public link rows share the same type, alignment and touch targets. */
@@ -40,19 +40,12 @@ footer .info131 {margin-inline:10px;justify-content:center}
 .rules131 {font-size:14px;line-height:1.5;margin:4px 0 12px}
 #access90 .rules131 {color:var(--letter)}
 #credentials #ageGate131:not([hidden]) {display:grid;gap:10px;line-height:1.5}
-#credentials #ageGate131[hidden],#credentials.ageOnly131>:not(#ageGate131,.rules131,#switchAuth),#adult131 [hidden],#ageGate131 [hidden] {display:none!important}
+#credentials #ageGate131[hidden],#credentials.ageOnly131>:not(#ageGate131,.rules131,#switchAuth),#ageGate131 [hidden] {display:none!important}
 #credentials #ageGate131 input {width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px}
 #credentials #ageGate131 label {font-size:16px;font-weight:bold}
 #credentials:has(#years131:disabled) :is(#switchAuth,#years131,label[for="years131"]) {display:none!important}
 #publicGames131 {color:inherit;text-decoration:underline;text-underline-offset:3px}
 #credentials #ageGate131 small {font-size:14px;line-height:1.5}
 body #access90 #credentials #ageGate131 button {background:var(--highlight)!important;color:var(--copy)!important}
-#welcome81 .affirm131,#adult131 .affirm131 {display:flex;align-items:flex-start;gap:10px;margin:14px 0;line-height:1.5;font-size:14px;cursor:pointer}
-#welcome81 .affirm131 input,#adult131 .affirm131 input {flex:0 0 19px;width:19px;height:19px;margin:1px 0 0;accent-color:#d7af66}
-#sync #adult131 {text-align:start;margin-block:12px;padding:14px;border:1px solid #9995;border-radius:14px;line-height:1.5}
-#adult131 summary {cursor:pointer;font-weight:700}
-#adult131 p {margin:12px 0 0;font-size:14px;line-height:1.55}
-#adult131 #idState131 {font-weight:700}
-#adult131 button {margin-top:8px}
-.badge131 {display:inline-grid;vertical-align:middle;place-items:center;background:#22698e;color:#fff;outline:1px solid #89daf9;line-height:1;width:1.15em;height:1.15em;border-radius:50%;margin-inline-start:.42em;font-size:.86em}
-.badge131::after {content:"";width:.51em;height:.26em;border:solid currentColor;border-width:0 0 .13em .13em;transform:translateY(-.06em) rotate(-45deg)}
+#welcome81 .affirm131 {display:flex;align-items:flex-start;gap:10px;margin:14px 0;line-height:1.5;font-size:14px;cursor:pointer}
+#welcome81 .affirm131 input {flex:0 0 19px;width:19px;height:19px;margin:1px 0 0;accent-color:#d7af66}

@@ -2,6 +2,14 @@
 (() => {
   const el=id=>document.getElementById(id), root=el('landing86');
   let params=new URLSearchParams(location.search);
+  // Accept only first-party study destinations. Never store a URL or an identifier.
+  if(!location.hash&&params.size===1&&["coach","due","weekly","family","league","emails"].includes(params.get("learning"))){
+    try{sessionStorage.setItem("learning265",JSON.stringify({name:params.get("learning"),until:Date.now()+1800000}))}catch{}
+    if(!window.academyLocalProfile||window.academyLocalProfile==="guest"){
+      params=new URLSearchParams({account:"1"});
+      history.replaceState(history.state,"","?account=1");
+    }
+  }
   // A short-lived, same-tab intent survives email or OAuth callbacks without an open redirect.
   if(params.get("next")==="gameReview"&&(params.has("account")||params.has("join"))&&!location.hash){
     try{sessionStorage.setItem("reviewIntent264",String(Date.now()+30*60*1000))}catch{}

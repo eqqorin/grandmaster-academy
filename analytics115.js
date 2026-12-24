@@ -65,6 +65,12 @@ function privacy() {
       sync();
       syncHealth();
       if (check.checked) track("active");
+      if(!enabled()&&signedIn()&&window.academyLocalProfile&&!window.inMatch){
+        rpc("academy_retention265",{op:"leave",args:{owner:window.academyLocalProfile}}).catch(()=>{
+          note.textContent="Analytics are off on this device. Reconnect and open My Coach to confirm your account preference.";
+        });
+      }
+      window.dispatchEvent(new Event("analyticsChanged265"));
     } catch {
       check.checked = enabled();
       note.textContent = "Your browser could not save this preference.";
@@ -98,7 +104,7 @@ export function initAnalytics115() {
   window.addEventListener("liveStart",() => track("match"));
   window.addEventListener("lessonStep85",() => track("lessons"));
   document.addEventListener("submit",e => {
-    if (e.target.matches("#write96,#chatCompose,#messages112 form")) track("chat");
+    if (e.target.matches("#chatCompose")) track("chat");
   },true);
   // Board selection is a signal of starting practice, not a completed move.
   // Never read the square, a position, the message body or a player's name.
@@ -255,6 +261,11 @@ export function mountAnalytics115(root) {
       if (!Number.isInteger(data?.active) || !Array.isArray(data.features)) throw Error();
       render(results,data,group.value,Number(select.value));
       void learningStats(results,group.value,current);
+      if(group.value==="organic"||group.value==="all"){
+        import("./engage265.js").then(m=>m.mountStudiesAdmin(results,current)).catch(()=>{
+          if(current())add(results,"p","","Reconnect to view coaching studies.");
+        });
+      }
       if(group.value==="organic"||group.value==="all")void outcomes264(results,current);
       note.textContent = "";
     } catch {

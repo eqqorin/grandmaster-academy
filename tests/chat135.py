@@ -28,8 +28,6 @@ def check(browser, width, origin):
                "access-control-allow-headers": "authorization,apikey,content-type",
                "cache-control": "no-store"}
     writes, errors = Counter(), []
-    lobby = {"room": "global", "admin": True, "items": [], "slot": 1, "pin": None}
-    thread = {"handle": "TestRook", "items": [], "status": "online", "unread": 0}
     match = {"state": "open", "items": []}
     active = False
 
@@ -51,35 +49,21 @@ def check(browser, width, origin):
 
         if endpoint == "academy_chat113":
             payload = body.get("payload") or {}
-            if op == "lobby":
-                return reply(lobby)
-            if op == "thread":
-                return reply(thread)
-            if op in ("typing", "unread", "muted", "inbox"):
-                return reply({"unread": 0, "items": []})
-            if op in ("post", "pin", "dm"):
-                text = payload["body"]
-                writes[op, text] += 1
-                if text != "Nice move":
-                    reason = "Please try again later" if text == "slow" else "Chat message blocked"
-                    code = "P0002" if text == "unknown" else "P0001"
-                    return reply({"message": reason, "code": code}, 400)
-                item = {"id": payload.get("nonce"), "handle": "Member", "body": text,
-                        "mine": True, "kind": "text", "sent": DATE, "reactions": []}
-                if op == "dm":
-                    thread["items"].append(item)
-                    return reply(thread)
-                if op == "post":
-                    lobby["items"].append(item)
-                else:
-                    lobby["pin"] = item
-                return reply(lobby)
+            if op == "mute":
+                assert payload["handle"] == "TestRook"
+                writes["mute", str(payload["muted"])] += 1
+                return reply({"muted": payload["muted"]})
+            if op in ("post", "pin", "dm", "lobby", "thread"):
+                writes["retired", op] += 1
         if endpoint == "academy-public":
             if op == "contact" and body.get("task") == "chat_read":
                 return reply(match)
             if op == "contact" and body.get("task") == "chat_send":
+                assert body["topic"] == "age13_265"
                 text = body["body"]
                 writes["match", text] += 1
+                if text == "unknown":
+                    return reply({"error": "Temporary failure"}, 503)
                 if text != "Nice move":
                     return reply({"error": "Please try again later" if text == "slow" else "Invalid message"}, 400)
                 match["items"].append({"nonce": body["nonce"], "mine": True, "sent": DATE, "body": text})
@@ -92,6 +76,10 @@ def check(browser, width, origin):
                               "white": "Member", "black": "TestRook", "side": "w", "moves": [],
                               "seconds": 600, "inc": 0, "rated": False, "stamp": DATE,
                               "white_ms": 600000, "black_ms": 600000, "result": None})
+            if op == "social" and body.get("task") == "block":
+                assert body["name"] == "TestRook"
+                writes["match", "block"] += 1
+                return reply({"ok": True})
             if op == "social":
                 return reply({"me": "Member", "items": [], "people": [], "friends": [], "alerts": [],
                               "requests": [], "named": True, "scope": "hidden", "queues": []})
@@ -127,15 +115,11 @@ def check(browser, width, origin):
         draft, submit, feedback = el(field), el(button), el(status)
         expect(draft).to_be_editable(timeout=15000)
         for text, reason in (("blocked", BLOCKED), ("slow", SLOW), ("held", BLOCKED)):
-            if text == "held" and surface == "pin":
-                continue  # The announcement editor is read-only until acknowledged.
             draft.fill(text)
             submit.click()
             if text == "held":
                 page.wait_for_function("!!window.release135")
                 draft.fill("Next draft")
-                if surface == "dm":
-                    submit.click()  # A queued follow-up must stay in the composer.
                 page.evaluate("window.release135()")
             expect(feedback).to_be_visible()
             expect(feedback).to_have_text(reason)
@@ -152,39 +136,30 @@ def check(browser, width, origin):
 
     try:
         member_open(page, origin + "/?go=home")
-        if width < 1050:
-            el("#showLobby96").click()
-        expect(el("#managePin112")).to_be_visible(timeout=15000)
-        exercise("post", "#say96", "#send112", "#notice96", "#feed96 .pending123",
-                 "#feed96 article:not(.pending123)")
-        # Unknown server failures keep the original unconfirmed-delivery path.
-        el("#say96").fill("unknown")
-        el("#send112").click()
-        pending = el("#feed96 .pending123")
-        expect(pending).to_contain_text("Delivery unconfirmed")
-        expect(pending.get_by_role("button", name="Retry")).to_be_visible()
-        pending.get_by_role("button", name="Dismiss").click()
-        el("#managePin112").click()
-        exercise("pin", "#chatActions112 textarea", "#chatActions112 button.action112:first-of-type",
-                 "#pinNotice135", None, "#pin112 p")
-        if width < 1050:
-            el("#hideLobby96").click()
-        page.evaluate("""async () => {
-          const {messages112} = await import('./messages112.js?v=125');
-          messages112('TestRook');
-        }""")
-        exercise("dm", "#dmBody112", "#dmSend112", "#messages112 .mailStatus112 [role=status]",
-                 "#mailFeed112 .mine112, #messages112 .mailStatus112 button:visible", "#mailFeed112")
-        el("#mailClose112").click()
+        expect(el("#lounge96:visible, #messages112:visible, #voice96:visible")).to_have_count(0)
         active = True
         page.evaluate("window.page('online')")
         el("#chatSummary").click()
         exercise("match", "#chatText", "#chatCompose button", "#chatError", "#chatLog .ownLine", "#chatLog")
-        # Check the complete write history, including delayed or queued retries.
-        expected = Counter((surface, text) for surface in ("post", "pin", "dm", "match")
-                           for text in ("blocked", "slow", "held", "Nice move")
-                           if (surface, text) != ("pin", "held"))
-        expected["post", "unknown"] = 1
+        expect(el("#chatInfo")).to_contain_text("13 or older")
+        el("#chatText").fill("unknown")
+        el("#chatCompose button").click()
+        pending = el("#chatLog .ownLine").filter(has_text="Delivery unconfirmed")
+        expect(pending.get_by_role("button", name="Retry")).to_be_visible()
+        pending.get_by_role("button", name="Dismiss").click()
+        controls = el("#chatActions")
+        controls.get_by_role("button", name="Mute", exact=True).click()
+        expect(el("#chatText")).to_be_hidden()
+        expect(el("#chatLog")).to_be_empty()
+        controls.get_by_role("button", name="Unmute").click()
+        expect(el("#chatText")).to_be_editable()
+        page.on("dialog", lambda dialog: dialog.accept())
+        controls.get_by_role("button", name="Block player").click()
+        expect(el("#chatInfo")).to_contain_text("Player blocked")
+        expect(el("#chatText")).to_be_hidden()
+        expect(el("#chatLog")).to_be_empty()
+        expected = Counter(("match", text) for text in ("blocked", "slow", "held", "Nice move", "unknown", "block"))
+        expected["mute", "True"] = expected["mute", "False"] = 1
         assert writes == expected, writes
         assert not errors, errors
     finally:

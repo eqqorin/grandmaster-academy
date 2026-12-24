@@ -98,7 +98,10 @@ test("logout and account switches invalidate old clicks, deliveries and admin pr
 test("a cold start carries only a one-use id and survives worker restarts",async()=>{
   const w=worker(),id=uuid();
   await w.bind();
-  await w.push({kind:"dm",ref:"Knight",id,title:"PRIVATE",body:"PRIVATE",tag:"PRIVATE",url:"https://outside.invalid"});
+  await w.push({kind:"dm",ref:"Knight",id,title:"PRIVATE",body:"PRIVATE"});
+  assert.equal(w.shown.length,0);
+  assert.doesNotMatch([...w.storage.values()].join(""),/Knight|PRIVATE/);
+  await w.push({kind:"support",ref:"Knight",id,title:"PRIVATE",body:"PRIVATE",tag:"PRIVATE",url:"https://outside.invalid"});
   assert.doesNotMatch(JSON.stringify(w.shown[0]),/PRIVATE|Knight|outside/);
   assert.doesNotMatch([...w.storage.values()].join(""),/PRIVATE/);
   const next=worker(w.storage);
@@ -114,7 +117,8 @@ test("a cold start carries only a one-use id and survives worker restarts",async
   await app.claim(id);
   await app.claim(id);
   assert.equal(app.received.length,1);
-  assert.equal(app.received[0].ref,"Knight");
+  assert.equal(app.received[0].kind,"support");
+  assert.equal(app.received[0].ref,"");
   assert.equal(app.received[0].owner,owner);
   assert.equal(app.received[0].type,"route118");
 });
@@ -223,7 +227,7 @@ test("all topic destinations use existing in-app controls and read-only game loo
   const a=app();
   a.windows.academyReady();
   for(const [kind,target] of Object.entries({
-    search:"activityBell",challenge:"online",match:"online",turn:"online",dm:"Knight",friend:"circle",
+    search:"activityBell",challenge:"online",match:"online",turn:"online",dm:"circle",friend:"circle",
     support:"support",founder:"session",youtube:"lab",
     report:"training",
     registration:'[data-open115="analytics"]',
@@ -251,11 +255,11 @@ test("all topic destinations use existing in-app controls and read-only game loo
 });
 test("an in-flight push cannot bypass a changed selection of topics",async()=>{
   const w=worker();
-  await w.bind({topics:["dm","friend"]});
-  await w.push({kind:"dm"});
+  await w.bind({topics:["support","friend"]});
+  await w.push({kind:"support"});
   await w.bind({topics:["friend"]});
   assert.ok(w.shown[0].closed);
-  await w.push({kind:"dm"});
+  await w.push({kind:"support"});
   assert.equal(w.shown.length,1);
   await w.push({kind:"friend"});
   assert.equal(w.shown.length,2);

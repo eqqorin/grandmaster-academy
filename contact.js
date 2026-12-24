@@ -1,5 +1,6 @@
 import {onDashboard} from "./bindings218.js";
-import {setupVoice} from "./voice96.js?v=131";
+import {signedIn} from "./account.js?v=220";
+import {rpc} from "./gallery.js?v=123";
 const el = (id) => (globalThis.academyViews ?? document).getElementById(id);
 function node(tag, text, parent, click) {
   const n = document.createElement(tag);
@@ -18,7 +19,6 @@ const labels = {
   chat: "Chat report",
 };
 export function setupContact(request) {
-  const voice = setupVoice();
   const call = (task, payload = {}) => request("contact", { task, ...payload });
   const box = el("chatBox"),
     log = el("chatLog"),
@@ -99,9 +99,10 @@ export function setupContact(request) {
     open: "Connected",
     ended: "Game over",
     closed: "Closed",
+    muted: "Muted",
+    blocked: "Blocked",
   };
   function reset() {
-    voice(null);
     sequence++;
     clearTimeout(timer);
     room = null;
@@ -122,7 +123,8 @@ export function setupContact(request) {
     summary.textContent = "Match chat · Off";
   }
   function draw(data) {
-    const state = data.state;
+    const state = data.muted ? "muted" : data.blocked ? "blocked" :
+      room.ended ? (["open","ended"].includes(data.state) ? "ended" : "closed") : data.state;
     if (!Object.hasOwn(titles, state)) throw Error("Chat unavailable");
     const active = state === "open" || state === "ended";
     if(active&&!Array.isArray(data.items))throw Error("Incomplete chat");
@@ -132,12 +134,14 @@ export function setupContact(request) {
       actions.replaceChildren();
       el("chatCompose").hidden = state !== "open";
       el("chatInfo").textContent = {
-        off: "Both players must agree before any messages are sent.",
-        pending: "Waiting for the other player. You can withdraw now.",
+        off: "Text only. Requesting or accepting confirms you’re 13 or older. Both players must agree.",
+        pending: "Waiting for your opponent. You can withdraw the request.",
         invited:
-          "Your opponent wants to chat. Declining keeps chat off for this game.",
-        open: "Players only · Last 50 messages, up to 24 hours. Keep personal information private.",
+          "Accepting confirms you’re 13 or older. Decline to keep chat off for this game.",
+        open: "Sending confirms you’re 13 or older. Keep personal information private. Only the two players can send messages during this game.",
         ended: "Read only. You can still report a message for up to 24 hours.",
+        muted: "You muted this player. Unmute to check whether chat is available.",
+        blocked: "Player blocked. This chat is closed.",
         closed: data.id
           ? "Message reported. Chat is closed."
           : "Chat is closed for this game.",
@@ -147,7 +151,7 @@ export function setupContact(request) {
       if (state === "invited")
         node("button", "Accept chat", actions, () => sync("accept")).className =
           "primary";
-      if (state !== "closed")
+      if (["off","invited","pending","open"].includes(state))
         node(
           "button",
           { off: "Keep off", pending: "Withdraw", invited: "Decline" }[state] ||
@@ -155,6 +159,14 @@ export function setupContact(request) {
           actions,
           () => sync("close"),
         );
+      if(room.opponent&&state!=="blocked"){
+        if(state==="muted"||state==="open"||state==="invited"||state==="pending")
+          node("button",state==="muted"?"Unmute":"Mute",actions,()=>privacy(state==="muted"?"unmute":"mute"));
+        node("button","Block player",actions,()=>{
+          if(confirm("Block this opponent? This closes chat and prevents future invitations."))
+            privacy("block");
+        });
+      }
       if (!active) {
         draft.value = "";
         log.replaceChildren();
@@ -210,6 +222,42 @@ export function setupContact(request) {
       }
     }
   }
+  // These actions are scoped to the server-supplied opponent, never a typed
+  // handle. Invalidate the poll first so it cannot redisplay a muted message.
+  async function privacy(action){
+    if(!room?.opponent || sending || !signedIn())return;
+    const ticket=++sequence,handle=room.opponent;
+    clearTimeout(timer);
+    reading?.abort();reading=null;
+    busy(true);
+    let refresh=false;
+    try{
+      if(action==="block"){
+        const result=await request("social",{task:"block",name:handle});
+        if(result?.error)throw Error();
+        if(ticket!==sequence)return;
+        draw({state:"closed",blocked:true});
+      }else{
+        const muted=action==="mute";
+        const result=await rpc("academy_chat113",{op:"mute",payload:{handle,muted}});
+        if(ticket!==sequence)return;
+        if(result?.muted!==muted)throw Error();
+        if(muted)draw({state:"closed",muted:true});
+        else refresh=true;
+      }
+      el("chatError").textContent="";
+    }catch{
+      if(ticket!==sequence)return;
+      el("chatError").textContent="Could not confirm this change. Try again.";
+      if(view==="open")timer=setTimeout(()=>sync(),4000);
+    }finally{
+      if(ticket===sequence){
+        busy(false);
+        if(refresh)sync();
+      }
+    }
+  }
+  const polling=()=>!["closed","ended","muted","blocked"].includes(view);
   function chatDelay() {
     // The initial invitation can still arrive while chat is off. An open chat
     // or an invitation awaiting a reply should continue to refresh promptly.
@@ -219,7 +267,8 @@ export function setupContact(request) {
     return view==="off" && !box.open ? 20000 : 8500;
   }
   async function sync(action = "read", extra = {}) {
-    if (!room || sending) return;
+    if (!room || sending || !signedIn()) return;
+    if (room.ended && !["read","report"].includes(action)) return;
     const writing = action !== "read";
     if(!writing&&(reading||document.hidden||!navigator.onLine))return;
     const ticket = ++sequence;
@@ -231,7 +280,8 @@ export function setupContact(request) {
     }else reading=new AbortController();
     const line=action==="send"&&pendingLines.get(extra.nonce);
     try {
-      const data = await request("contact",{task:"chat_"+action,id:room.id,...extra},reading||undefined);
+      const age=["ask","accept","send"].includes(action)?{topic:"age13_265"}:{};
+      const data = await request("contact",{task:"chat_"+action,id:room.id,...extra,...age},reading||undefined);
       if (ticket !== sequence) return;
       draw(data);
       readFailures=0;
@@ -260,7 +310,7 @@ export function setupContact(request) {
       if (ticket === sequence) {
         reading=null;
         if(writing)busy(false);
-        if (room && !room.ended && view !== "closed" && !document.hidden && navigator.onLine){
+        if (room && !room.ended && polling() && !document.hidden && navigator.onLine){
           const delay=chatDelay();
           timer=setTimeout(()=>sync(),delay+Math.floor(Math.random()*delay*.1));
         }
@@ -268,7 +318,7 @@ export function setupContact(request) {
     }
   }
   function setMatch(game) {
-    if (!game || game.waiting || game.result === "cancelled") {
+    if (!game?.id || !signedIn() || !["w","b"].includes(game.side) || game.waiting || game.result === "cancelled") {
       if (room) reset();
       return;
     }
@@ -276,9 +326,8 @@ export function setupContact(request) {
     const same = room?.id === game.id;
     if (!same) reset();
     if (game.result && !same) return;
-    room = { id: game.id, ended: !!game.result };
+    room = { id: game.id, ended: !!game.result, opponent: game.side==="w"?game.black:game.white };
     box.hidden = false;
-    voice(!game.result && game.seconds < 86400 ? game.id : null);
     if (room.ended) {
       sequence++;
       reading?.abort();
@@ -297,7 +346,7 @@ export function setupContact(request) {
       box.classList.remove("attention");
     }
     log.scrollTop = log.scrollHeight;
-    if (view !== "closed") sync();
+    if (polling()) sync();
   };
   compose.onsubmit = (e) => {
     e.preventDefault();
@@ -311,7 +360,7 @@ export function setupContact(request) {
       clearTimeout(timer);
       // A delayed read must not block a fresh foreground read. Never cancel a send.
       if(reading){sequence++;reading.abort();reading=null;}
-    }else if(room && view!=="closed" && view!=="ended")sync();
+    }else if(room && polling())sync();
   }
   document.addEventListener("visibilitychange",refreshChat);
   window.addEventListener("online",refreshChat);

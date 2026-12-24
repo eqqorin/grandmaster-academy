@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "264";
+const cacheName = prefix + "265";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,6 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
   "growth240.css","growth240.js","options240.js","plan240.js",
   "assets/ground233.js?v=237","assets/ground233.css?v=234","launch230.js","launch230.css","move-guides225.js?v=238","move-guides225.css?v=238",
@@ -24,7 +25,7 @@ const files = [
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
   "workspace140.js?v=195", "workspace140.css?v=212", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
   "studio-tree140.js", "coach140.js?v=195", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
-  "return131.js?v=131", "adult131.js?v=131", "age131.js?v=132",
+  "return131.js?v=131", "age131.js?v=132",
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
   "account.js?v=220", "activity.js?v=122", "bindings218.js",
@@ -58,8 +59,8 @@ const files = [
   "journey123.js?v=170", "landing86.js?v=240", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=240",
-  "lounge96.js?v=169", "match-history97.js?v=97", "mate.js?v=123",
-  "members81.js?v=220", "mentor80.js?v=170", "messages112.js?v=125",
+  "match-history97.js?v=97", "mate.js?v=123",
+  "members81.js?v=220", "mentor80.js?v=170",
   "move-coach.js?v=176", "navigation.js?v=206", "online.js?v=125", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=234", "player113.js?v=125",
@@ -80,7 +81,7 @@ const files = [
   "sound.js?v=234", "state84.js?v=84",
   "study.js?v=140", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=170",
-  "ui68.js?v=125", "voice96.js?v=131",
+  "ui68.js?v=125",
   "worker118.js?v=216", "assets/180.png",
   "assets/192.png", "assets/512.png", "assets/64.png",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png", "assets/court94.webp", "assets/emblems94.webp",

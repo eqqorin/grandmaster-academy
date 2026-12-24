@@ -5,7 +5,7 @@
   const cacheName="academy-device118:"+scope;
   const key=new URL(".device118",scope).href;
   const admin=new Set(["registration","ticket"]);
-  const topics=new Set(["search","challenge","match","turn","dm","friend","support","founder",
+  const topics=new Set(["search","challenge","match","turn","friend","support","founder",
     "youtube","report","announcement",...admin]);
   const uuid=x=>typeof x==="string" && /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(x);
   const app=client=>{
@@ -18,7 +18,6 @@
     && Number.isSafeInteger(item.expires) && item.expires>Date.now();
   const reference=({kind,ref})=>{
     if(kind==="challenge" && typeof ref==="string" && ref.startsWith("custom:") && uuid(ref.slice(7)))return ref;
-    if(kind==="dm" && typeof ref==="string" && /^[a-z][a-z0-9_]{2,19}$/i.test(ref))return ref;
     return ["challenge","match","turn"].includes(kind) && uuid(ref)?ref:"";
   };
   async function badge(n){
@@ -91,7 +90,6 @@
       if(!s || s.device!==p.device || !allowed(s,p) || s.seen.includes(p.id))return;
       // Even a malformed server payload must not put a private message on a lock screen.
       const privateText={
-        dm:["New message","Open your Academy inbox to read it."],
         support:["Support update","Open My requests to see the update."],
         ticket:["New support ticket","Open the admin inbox to review it."],
         registration:["New player registered","Open the admin dashboard to see registrations."],

@@ -7,7 +7,7 @@ body.member94 #home #showLobby96 {
 #home #showLobby96 span {margin-left:auto;font-size:22px;color:var(--ui-accent);line-height:1}
 #home #showLobby96 svg,#lounge96 svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #home #showLobby96 svg,#lounge96 .heading96>svg {color:var(--ui-accent)}
-body.member94 #home #showLobby96[hidden],#lounge96[hidden],#lounge96 [hidden],#sheet96:not([open]),#voice96[hidden],#chatBox[hidden],#chatCompose[hidden] {display:none!important}
+body.member94 #home #showLobby96[hidden],#lounge96[hidden],#lounge96 [hidden],#sheet96:not([open]),#chatBox[hidden],#chatCompose[hidden] {display:none!important}
 @media(min-width:1050px){
   body.member94:has(#home.withChat96:not(.hidden)) main {max-width:1620px}
   body.member94 main #home.withChat96:not(.hidden){
@@ -27,7 +27,7 @@ body.member94 #home #showLobby96[hidden],#lounge96[hidden],#lounge96 [hidden],#s
   background:var(--surface94);box-shadow:var(--lift92);border-radius:18px;border:1px solid var(--ui-line);
   font:400 14px/1.46 var(--sans94);color:var(--ui-text);text-align:left;
 }
-#lounge96 button,#lounge96 summary,#voice96 summary,#chatBox summary {cursor:pointer}
+#lounge96 button,#lounge96 summary,#chatBox summary {cursor:pointer}
 #lounge96 .heading96,#lounge96 #prompt96>div,#lounge96 article>div,#write96 {display:flex;gap:9px;align-items:center}
 #lounge96 .heading96 {border-bottom:1px solid var(--ui-line);padding:8px 10px 8px 18px}
 #lounge96 .heading96 h2 {margin:0;flex:1;font:700 21px/1.2 var(--title94)!important;color:inherit!important}
@@ -63,15 +63,12 @@ body.member94 #home #showLobby96[hidden],#lounge96[hidden],#lounge96 [hidden],#s
 #sheet96::backdrop {background:#080610aa}
 body:has(#sheet96[open]) {overflow:hidden}
 #sheet96 #lounge96 {height:min(82dvh,var(--viewport96,82dvh),710px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
-#voice96,#online #chatBox {border:1px solid var(--ui-line);padding:4px 13px;background:var(--ui-bg);border-radius:13px;margin:10px 0}
-#voice96[open],#online #chatBox[open] {padding-bottom:13px}
-#voice96 summary,#online #chatBox summary {font-weight:700;font-size:15px;line-height:22px;padding:11px 0}
-#voice96.attention summary,#chatBox.attention summary,#voice96 #voiceStatus96 {color:var(--ui-accent)}
-#voice96 #voiceInfo96,#chatBox #chatInfo {font-size:13px;color:var(--ui-muted);margin:0}
-#voiceControls96 {display:flex;gap:7px;flex-wrap:wrap}
-#voiceControls96:not(:empty) {margin-top:10px}
-#voice96 button,#chatBox button {min-height:42px}
-#voice96 #voiceStatus96:not(:empty) {display:block;margin-top:7px}
+#online #chatBox {border:1px solid var(--ui-line);padding:4px 13px;background:var(--ui-bg);border-radius:13px;margin:10px 0}
+#online #chatBox[open] {padding-bottom:13px}
+#online #chatBox summary {font-weight:700;font-size:15px;line-height:22px;padding:11px 0}
+#chatBox.attention summary {color:var(--ui-accent)}
+#chatBox #chatInfo {font-size:13px;color:var(--ui-muted);margin:0}
+#chatBox button {min-height:42px}
 @media(max-height:600px){
   #lounge96 #prompt96 p,#lounge96 #prompt96 small,#lounge96 .policy96 {display:none}
   #lounge96 #prompt96 {display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 14px;border-radius:0}

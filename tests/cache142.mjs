@@ -67,7 +67,13 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html')+member;
   assert.ok(files.includes('dashboard.js?v=213')&&html.includes('dashboard.js?v=213'));
-  assert.ok(files.includes('lounge96.js?v=169')&&read('dashboard.js').includes('lounge96.js?v=169'));
+  for(const path of ['lounge96.js','messages112.js','adult131.js','voice96.js']){
+    assert.ok(!files.some(f=>f.split('?')[0]===path),path);
+    assert.ok(![member,read('dashboard.js'),read('community.js'),read('contact.js'),read('routes118.js')].some(source=>source.includes(path)),path);
+  }
+  assert.doesNotMatch(member,/id="(?:adult131|voice96|lounge96|showLobby96|chatActions112|sheet96)"/);
+  assert.ok(member.includes('id="chatBox"')&&files.includes('contact.js?v=123')&&read('online.js').includes('contact.js?v=123'));
+  assert.ok(member.includes('id="weeklyShortcut265"')&&files.includes('engage265.js')&&read('dashboard.js').includes('studyLink265'));
   assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));
   assert.ok(read('features123.css').includes(read('unread124.css')));
   assert.ok(files.includes('move-coach.js?v=176')&&read('arena.js').includes('move-coach.js?v=176'));
