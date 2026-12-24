@@ -907,14 +907,14 @@ el("importGame").insertAdjacentHTML("beforeend", `
     <label>Or paste one game<textarea id="text66" required maxlength="100000" rows="4" placeholder="1. e4 e5 2. Nf3 Nc6"></textarea></label>
     <small>Standard chess · up to 600 half-moves in review, 240 in analysis. Only moves and the starting position are used for coaching.</small>
     <label>My side for review<select id="importSide79"><option value="">Choose your side</option><option value="w">White</option><option value="b">Black</option></select></label>
-    <label class="check84"><input type="checkbox" id="keep264"> Keep a copy in Practice &amp; imports on this device</label>
+    <label class="check84"><input type="checkbox" id="keep264"> Also sync a copy to Practice &amp; imports on my account</label>
     <button class="primary" value="review">Review and find turning points</button>
-    <small>Game Review syncs moves and feedback to your account. For local analysis only, use the analysis board.</small>
+    <small>Game Review saves moves and feedback to your account. For local analysis, leave the box unchecked and choose Open in analysis.</small>
     <button type="submit" value="analysis">Open in analysis</button>
     <p id="error66" role="status"></p>
   </form>`);
 const keepBox=el("keep264"),side264=el("importSide79"),text264=el("text66");
-keepBox.checked=window.academyLocalProfile!=="guest";
+keepBox.checked=false;
 const picker264=el("games264");
 let importTicket264=0,collection264=[];
 function pickGame264(){
@@ -944,7 +944,7 @@ el("file66").onchange=async e=>{
 };
 text264.addEventListener('input',()=>{importTicket264++;el('error66').textContent=''});
 for(const event of ['identityChanged','liveStart'])window.addEventListener(event,()=>{
- importTicket264++;collection264=[];text264.value='';side264.value='';el('file66').value='';picker264.replaceChildren();el('pick264').hidden=true;
+ importTicket264++;collection264=[];keepBox.checked=false;text264.value='';side264.value='';el('file66').value='';picker264.replaceChildren();el('pick264').hidden=true;
 });
 el("paste66").onsubmit=e=>{
  e.preventDefault();
@@ -956,8 +956,8 @@ el("paste66").onsubmit=e=>{
    if(games.length!==1)throw Error("Paste one game, or use the file picker to choose from a collection.");
    const {game,history}=parsePgn123(games[0],600,checked);
    if(!review&&history.length>240)throw Error("This game is too long for the analysis board. Game Review supports 600 half-moves.");
-   if(review&&!side){side264.focus();throw Error("Choose White or Black before reviewing.")}
-   if(keepBox.checked)saveImport(game,side||"w",history);
+   if((review||keepBox.checked)&&!side){side264.focus();throw Error("Choose White or Black before reviewing or saving.")}
+   if(keepBox.checked)saveImport(game,side,history);
    if(review){
      window.dispatchEvent(new Event("beginReview264"));
      window.academyReview(game.pgn(),side);

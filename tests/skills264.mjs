@@ -119,6 +119,8 @@ function force(g,plies,attacking=true){
 }
 assert.equal(finals264.length,5);
 const heldOut=new Set();
+const {catalog}=await import("../decisions264.mjs");
+const reviewLayouts=new Set(catalog.map(c=>c.fen.split(" ")[0]));
 for(const [family,fen,line] of finals264){
  const g=new Chess(fen);
  assert.ok(!g.isCheck()&&!g.isAttacked(g.findPiece({type:"k",color:other(g.turn())})[0],g.turn()));
@@ -162,6 +164,7 @@ for(const file of ["assets/problems.json","drills264.mjs","curriculum-bank142.js
  if(partial&&!existsSync(path(file)))continue;
  const source=read(file);
  for(const layout of heldOut)assert.ok(!source.includes(layout+" "),file+" overlaps final exam");
+ for(const layout of reviewLayouts)assert.ok(!source.includes(layout+" "),file+" overlaps review position "+layout);
  checked++;
 }
 console.log("Proved all five quiet keys, defensive branches, first-attempt accounting and disjoint positions across",checked,"files.");

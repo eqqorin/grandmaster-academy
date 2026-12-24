@@ -1197,6 +1197,21 @@ async function check(browser,w,homeOnly=false){
     assert(requests264.some(x=>x.op==='review'&&x.args.side==='white'&&x.args.skill==='defend.mate'));
     assert.deepEqual(errors,[]);
     console.log('PASS confirmed review, delayed first try and skill progress');
+    await page.evaluate(()=>window.page('importGame'));
+    assert.equal(await page.locator('#keep264').isChecked(),false);
+    await page.locator('#file66').setInputFiles({name:'two.pgn',mimeType:'application/x-chess-pgn',buffer:Buffer.from('[White "One"]\n[Black "Two"]\n\n1. e4 e5 *\n\n[White "Three"]\n[Black "Four"]\n\n1. f3 e5 2. g4 Qh4# 0-1')});
+    await page.locator('#games264').selectOption('1');
+    assert.match(await page.locator('#games264 option:checked').textContent(),/Three vs Four/);
+    await click(page.locator('#paste66'),'Review and find turning points');
+    assert.match(await page.locator('#error66').textContent(),/Choose White or Black/);
+    await page.locator('#importSide79').selectOption('w');
+    await click(page.locator('#paste66'),'Review and find turning points');
+    await moment264.locator('[data-cell="g2"]').waitFor({timeout:90000});
+    assert.equal(await page.locator('#reviewWorkspace').isVisible(),false);
+    await click(moment264,'Full report');
+    assert.equal(await page.locator('#reviewWorkspace').isVisible(),true);
+    assert.deepEqual(errors,[]);
+    console.log('PASS collection picker, side confirmation and immediate review exercise');
     console.log('PASS width',w);
   }catch(e){
     console.error('Original failure', e);
