@@ -30,18 +30,20 @@ function period(games,trials,start,end){
   n:reviews.length,topics,counts,days:new Set(attempts.map(t=>t.day)).size,
   tries:attempts.length,clean:attempts.filter(t=>t.ok).length};
 }
-// Reconstruct from four completed local weeks, within the synced 36-day
+// Reconstruct from four completed local weeks, within the synced 100-day
 // window. Never add missed work to the following week's quota.
-function advance(previous,w,established=false){
+function advance(previous,w,established=false,step){
  const [review,practice,skill]=previous||[];
  const solve=skill?.limit?previous[3]:skill;
  const carry=goal=>goal&&!goal.met(w);
- const reviews=!review?3:carry(review)?review.target:
+ let reviews=!review?3:carry(review)?review.target:
    Math.min(7,Math.max(w.n,review.target+Number(established)));
- const days=!practice?2:carry(practice)?practice.target:Math.min(7,Math.max(w.days,practice.target+1));
+ let days=!practice?2:carry(practice)?practice.target:Math.min(7,Math.max(w.days,practice.target+1));
+ if(step?.metric==="reviews")reviews=Math.max(reviews,step.floor);
+ if(step?.metric==="practice")days=Math.max(days,step.floor);
  function note(goal,target){
   if(!goal)return "";
-  return carry(goal)?"Carried over":target>goal.target?"Raised from "+goal.target:"Maintained";
+  return target>goal.target?"Raised from "+goal.target:carry(goal)?"Carried over":"Maintained";
  }
  const goals=[
   {target:reviews,note:note(review,reviews),text:"Review "+reviews+" different games.",done:w=>Math.min(w.n,reviews)+" / "+reviews,met:w=>w.n>=reviews},
@@ -68,16 +70,86 @@ function advance(previous,w,established=false){
  for(const g of goals)if(g.note)g.text=g.note+" · "+g.text;
  return goals;
 }
-function targets(games,trials,start,through){
+function baseTargets(games,trials,start,through,step){
  let active=advance(null,{topics:[],tries:0}),started=false;
  for(let i=4;i>0;i--){
   const first=start-7*i,w=period(games,trials,first,Math.min(first+6,through));
   if(!started&&!w.n&&!w.tries)continue;
-  active=advance(active,w,started);
+  active=advance(active,w,started,step&&(i===1?step:schedule263(games,trials,first+7,through)));
   started=true;
  }
+ if(!started&&step)active=advance(null,{topics:[],tries:0},false,step);
  return active;
 }
+// Both the preview and the running plan use this same snapshot of the
+// preceding calendar month. Counts are floors, never added to weekly quotas.
+function blueprint263(games,trials,first,through){
+ const d=new Date(first*dayMs);
+ const from=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1)/dayMs;
+ const end=Math.min(first-1,through);
+ const baseline=period(games,trials,from,end);
+ const [review,practice,skill]=baseTargets(games,trials,monday(end)+7,end);
+ const recurring=baseline.topics.filter(t=>baseline.counts.get(t)>=2);
+ const main=recurring[0]||skill.topic,other=recurring[1];
+ const begin=monday(first+6);
+ const steps=[
+  {metric:"reviews",floor:review.target,topic:main,title:"Find critical positions"},
+  {metric:"practice",floor:practice.target,topic:main,title:"Drill the main weakness"},
+  {metric:"reviews",floor:review.target,topic:other||main,title:"Apply it in slower games"},
+  {metric:"reviews",floor:review.target,topic:main,title:"Recheck your progress"}
+ ];
+ if(new Date((begin+28)*dayMs).getUTCMonth()===d.getUTCMonth())
+  steps.push({...steps[3],title:"Confirm it in fresh games"});
+ for(const step of steps.slice(3))if(main&&baseline.counts.has(main))step.benchmark=pct(baseline.counts.get(main),baseline.n);
+ return {steps,begin,baseline,main,other,month:monthFormat.format(first*dayMs)};
+}
+function instruction263(step,n){
+ const topic=step.topic,skill=topic?labels[topic][0].toLowerCase():"checks and captures";
+ const cue=topic?labels[topic][1]:"Name your opponent’s threat before choosing a move.";
+ const action=step.metric==="practice"?"Practice "+skill+" on "+count(n,"day")+".":
+   "Review "+count(n,"different game")+".";
+ const check=step.benchmark?" Aim below last month’s "+step.benchmark+" for "+skill+".":"";
+ return step.title+" · "+action+check+" "+cue;
+}
+function schedule263(games,trials,start,through){
+ const d=new Date(start*dayMs);
+ const first=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)/dayMs;
+ const {steps,begin,baseline,main,other,month}=blueprint263(games,trials,first,through);
+ const index=(start-begin)/7;
+ const step={...steps[index],week:index+1,month,starter:!baseline.n&&!baseline.tries};
+ const recent=period(games,trials,begin,Math.min(through,start-1));
+ if(step.starter){
+  step.floor=0;
+  if(!recent.n&&!recent.tries)step.title="Build your baseline";
+  step.topic=recent.topics[0];
+  return step;
+ }
+ if(main&&recent.n>=3&&baseline.counts.has(main)){
+  const before=baseline.counts.get(main)/baseline.n;
+  const now=(recent.counts.get(main)||0)/recent.n;
+  if(now<=before/2){
+   step.topic=other||recent.topics.find(t=>t!==main)||main;
+   if(step.topic!==main)delete step.benchmark;
+   step.reason="Fewer "+labels[main][0].toLowerCase()+" flags. "+(step.topic===main?"Keep testing it.":"Shift the focus.");
+  }else if(now>=before){
+   step.topic=main;
+   step.reason="This pattern still needs practice.";
+  }
+ }
+ if(!step.topic)step.topic=recent.topics[0];
+ return step;
+}
+function targets(games,trials,start,through){
+ const step=schedule263(games,trials,start,through);
+ const goals=baseTargets(games,trials,start,through,step);
+ const goal=goals[step.metric==="practice"?1:0];
+ step.target=goal.target;
+ step.text=instruction263(step,goal.target);
+ if(!step.starter)goal.text+=" "+step.month+" · Week "+step.week+" · "+step.title+".";
+ goal.monthly=step;
+ return goals;
+}
+
 export function weeklyReport(history={},today=calendarDay(),offset=0){
  return compute(history,today,offset).report;
 }
@@ -105,11 +177,13 @@ function compute(history,today,offset){
  }
  if(!weaknesses.length)weaknesses.push(current.n?"No flagged mistakes in these reviews. Keep checking against new opponents.":"Review a finished game to identify a focus.");
  const active=targets(games,trials,start,end);
- const goals=targets(games,trials,start+7,end).map(g=>g.text);
+ const next=targets(games,trials,start+7,end);
+ const goals=next.map(g=>g.text);
+ const monthly=active.find(g=>g.monthly).monthly;
  const progress=active[0].note?active.map(g=>({text:g.text,status:g.met(current)?"Met":g.done(current)})):[];
  const headline=current.n?count(current.n,"review")+" · "+(current.topics.length?"Focus on "+labels[current.topics[0]][0].toLowerCase():"No flagged mistakes"):
    current.tries?count(current.tries,"puzzle attempt")+" · Review a game":"Your first review will start this report";
- return {active,report:{start,end,current,prior,headline,improvements,weaknesses,goals,progress,
+ return {active,report:{monthly,start,end,current,prior,headline,improvements,weaknesses,goals,progress,
   dates:range(start,end),previous:range(start-7,start-1),next:range(start+7,start+13)}};
 }
 
@@ -152,6 +226,7 @@ export function renderWeekly(root,history,today=calendarDay()){
    const list=put(block,numbered?"ol":"ul","");
    for(const item of items)put(list,"li",item);
   }
+  if(!report.monthly.starter)section("Monthly focus · Week "+report.monthly.week,[report.monthly.text]);
   section("Improvements",report.improvements);
   section("Remaining weaknesses",report.weaknesses);
   if(report.progress.length){
@@ -175,7 +250,7 @@ export function renderWeekly(root,history,today=calendarDay()){
 // Use the previous report's targets for the entire week. A day earns credit
 // from the same deduplicated events as the report, including offline restores.
 export function dailyGoals259(history={},today=calendarDay()){
- const {active:goals,report:{start,current:w}}=compute(history,today,0);
+ const {active:goals,report:{start,current:w,monthly}}=compute(history,today,0);
  const left=start+7-today;
  const rows=[],starter=!goals[0].note;
  const pace=(target,total)=>{
@@ -193,7 +268,9 @@ export function dailyGoals259(history={},today=calendarDay()){
  const solve=skill.limit?goals[3]:skill;
  const solves=solve?pace(solve.target,w.clean):0;
  const cleanToday=Math.min(solves,Math.max(0,5-w.attemptsToday));
- const weeklyTopic=skill.limit&&!skill.met(w)?skill.topic:null;
+ const pending=skill.limit&&!skill.met(w)?skill.topic:null;
+ const monthlyTopic=monthly.starter?null:monthly.topic;
+ const weeklyTopic=monthlyTopic||pending;
  function row(goal,label,value,action){
   const met=goal.met(w);
   rows.push({label,note:goal.note,met,value,target:goal.target,goal:goal.text,
@@ -215,13 +292,23 @@ export function dailyGoals259(history={},today=calendarDay()){
   row(solve,"First-try solves",w.clean,cleanToday?"Solve "+count(cleanToday,"daily puzzle")+" on your first try today.":
     solves?(left===1?"No first tries left this week.":"Try again with tomorrow’s set."):rest);
  }
- return {dates:range(start,start+6),starter,rows,weeklyTopic,reviewsToday,practiceToday,cleanToday};
+ const task=rows[monthly.metric==="practice"?1:0];
+ const action=task.met?"Weekly target met.":task.action;
+ return {monthly:{...monthly,topic:monthly.topic||w.topics[0],action,status:task.status,rate:monthly.benchmark&&w.n?ratio(w.counts.get(monthly.topic)||0,w.n):null},supportTopic:pending,dates:range(start,start+6),starter,rows,weeklyTopic,reviewsToday,practiceToday,cleanToday};
 }
 export function renderGoals259(root,plan){
  root.replaceChildren();
  const met=plan.rows.filter(r=>r.met).length;
  put(root,"h4","This week · "+met+" of "+plan.rows.length+" goals met");
  put(root,"small",plan.dates+(plan.starter?" · Starter goals":" · From last week’s report"));
+ const m=plan.monthly;
+ const card=put(root,"div","","focus263");
+ put(card,"strong",m.month+" · Week "+m.week+" · "+m.title);
+ put(card,"span",(m.metric==="practice"?"Practice days":"Games reviewed")+" · "+m.status+" · "+m.action);
+ if(m.benchmark)put(card,"small",labels[m.topic][0]+" · Aim below "+m.benchmark+" from last month. "+(m.rate?"This week · "+m.rate:""));
+ if(m.reason)put(card,"small",m.reason);
+ if(m.topic)put(card,"span",labels[m.topic][0]+" · "+labels[m.topic][1]);
+ else put(card,"small","Your reviews and first tries guide next month’s plan.");
  const grid=put(root,"div","","grid259");
  for(const r of plan.rows){
   const item=put(grid,"div","");
@@ -276,18 +363,8 @@ export function monthlyReport(history={},today=calendarDay(),offset=0){
   weeks.push({dates:range(sun-6,sun),completed,total:goals.length});
  }
  const live=offset===0&&monday(end)+6>end?dailyGoals259(history,today).rows.filter(r=>r.met).map(r=>r.goal):[];
- const focus=recurring[0],other=recurring[1];
- const [reviews,practice,skill]=targets(games,trials,monday(end)+7,end);
- const theme=focus||skill.topic;
- const cue=theme?labels[theme][1]:"Before moving, check what your opponent threatens.";
- const drill=theme?labels[theme][0].toLowerCase():"checks and captures";
- const plan=[
-  "Week 1 · Review "+count(reviews.target,"different game")+" and mark one critical position per game. "+cue,
-  "Week 2 · Train "+drill+" on "+practice.target+" days in My Coach. "+
-   (w.tries&&w.clean/w.tries<.5?"Pause and explain the reply before each move.":"Calculate the strongest reply before moving."),
-  "Week 3 · Play slower games and apply "+(other?labels[other][0].toLowerCase():drill)+". "+(other?labels[other][1]:"Replay each missed position the next day without hints."),
-  "Week 4 · "+(focus?"Check at least "+reviews.target+" fresh reviews. Aim for "+labels[focus][0].toLowerCase()+" flags below "+(100*w.counts.get(focus)/w.n).toFixed(1)+"%"+" of games.":skill.text)+" Compare your first tries with this month’s results."
- ];
+ const {steps,begin}=blueprint263(games,trials,first(1),end);
+ const plan=steps.map((step,i)=>"Week "+(i+1)+" · "+range(begin+7*i,begin+7*i+6)+" · "+instruction263(step,step.floor));
  return {start,end,month:monthFormat.format(start*dayMs),next:monthFormat.format(first(1)*dayMs),
   n:w.n,days:w.days,clean:w.clean,tries:w.tries,met,total,weeks,mistakes,plan,live};
 }
@@ -366,6 +443,7 @@ export function renderMonthly262(root,history,request,valid){
    list(month.live);
   }
   heading("Training plan · "+month.next);
+  put(body,"small","Starts on the first Monday. Each week updates your daily plan as your results change.");
   list(month.plan);
   put(body,"small","Based on available synced activity. Older months may be incomplete. Up to 500 reviews and 540 puzzle attempts are retained for coaching.");
   ratingGrowth262(month,request,current).then(lines=>{

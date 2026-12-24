@@ -64,7 +64,7 @@ export function explanation(focus,rating){
   rating<1600?"Compare two candidates and their replies.":rating<2000?"Calculate the best defense against each candidate.":"Evaluate the resulting positions before checking the solution.";
  return (count>1?"Recurring mistake":"First signal")+" · "+count+" of "+total+" reviewed "+(total===1?"game":"games")+". "+themes[topic][1]+" "+cue;
 }
-export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue,saved,weeklyTopic}){
+export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue,saved,weeklyTopic,supportTopic}){
  const ranked=trends256(history.games),focus=Object.hasOwn(themes,weeklyTopic)?{topic:weeklyTopic}:ranked[0];
  const puzzleMap=new Map(bank.map(row=>[row[0],row]));
  const usable=ids=>Array.isArray(ids)&&ids.length===5&&new Set(ids).size===5&&ids.every(id=>puzzleMap.has(id));
@@ -77,6 +77,8 @@ export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,pri
  const why=topic===weeklyTopic?"Weekly focus · "+themes[topic][1]:evidence?explanation(evidence,rating):resume?"Finish the set you started today. New reviews inform tomorrow’s set.":defaultWhy;
  let first=themes[topic]?.[0]||primary;
  let second=ranked.map(r=>themes[r.topic][0]).find(m=>m!==first) || (secondary===first?(first==="fork"?"pin":"fork"):secondary);
+ const support=themes[supportTopic]?.[0];
+ if(support&&support!==first)second=support;
  let share=allocation256(evidence);
  const ids=resume?[...resume.ids]:[];
  if(resume){

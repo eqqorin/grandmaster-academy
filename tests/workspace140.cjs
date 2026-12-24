@@ -902,6 +902,10 @@ async function check(browser,w,homeOnly=false){
     assert.match(await goals259.innerText(),/Games reviewed.*\d+ \/ \d+/);
     assert.match(await goals259.innerText(),/Practice days/);
     assert(await goals259.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    const focus263=goals259.locator('.focus263');
+    assert.match(await focus263.innerText(),/Week [1-5]/);
+    assert.match(await focus263.innerText(),/Games reviewed|Practice days/);
+    assert(await focus263.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
     const report257=page.locator('#summary257');
     await report257.locator('summary').first().click();
     await report257.getByText('Improvements',{exact:true}).waitFor();

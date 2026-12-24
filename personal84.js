@@ -241,12 +241,12 @@ const target={
 };
 const names={mateIn1:"mates in one",mateIn2:"mates in two",mateIn3:"mates in three",rookEndgame:"rook endings",
   pawnEndgame:"pawn endings",fork:"forks",pin:"pins",skewer:"skewers",discoveredAttack:"discovered attacks",sacrifice:"sacrifices"};
-function build(bank,weeklyTopic){
+function build(bank,weeklyTopic,supportTopic){
   seedCoach254();
   const [defaultTopic,defaultWhy]=insight(),t=tier();
   const primary=target[defaultTopic]||(t==="Advanced"?"sacrifice":t==="Intermediate"?"pin":"mateIn1");
   const secondary=primary==="fork"?"pin":t==="Advanced"?"mateIn3":"fork";
-  const plan=selectDaily({bank,weeklyTopic,history:get("coach254",{games:[]}),day:calendarDay(),
+  const plan=selectDaily({bank,weeklyTopic,supportTopic,history:get("coach254",{games:[]}),day:calendarDay(),
     rating:window.academyHome84?.rating||level(),defaultTopic,defaultWhy,primary,secondary,
     queue:recallQueue(),saved:get("session")});
   save("session",plan);
@@ -354,7 +354,7 @@ async function workout(){
   try{
     const bank=await puzzles();
     if(ticket!==serial)return;
-    const plan=build(bank,goals?.weeklyTopic);
+    const plan=build(bank,goals?.weeklyTopic,goals?.supportTopic);
     const pending=plan.ids.filter(id=>!plan.done.includes(id)).map(id=>bank.find(r=>r[0]===id));
     const retry=recallQueue().find(c=>c.fen===plan.retry);
     const n=pending.length+Number(!!retry);
