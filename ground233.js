@@ -1,4 +1,6 @@
 /*! Grandmaster Academy • Chessground 10.5.0, Lichess contributors, GPL-3.0-or-later. See LICENSES.md. */
+import * as drag from '@lichess-org/chessground/drag';
+import * as draw from '@lichess-org/chessground/draw';
 import {Chessground} from '@lichess-org/chessground';
 
 const theme=window.academyBoardTheme;
@@ -27,6 +29,9 @@ function artwork(){
 function release(root){
   const live=active.get(root);
   if(!live)return;
+  live.abort.abort();
+  drag.cancel(live.api.state);
+  draw.cancel(live.api.state);
   live.api.destroy();
   live.observer.disconnect();
   live.wrap.remove();
@@ -71,7 +76,7 @@ function render(root,force=false){
     premovable:{enabled:false},
     movable:{free:false,color:locked?undefined:turnColor,dests,showDests:true,rookCastle:false,
       events:{after(from,to){
-        if(!root.isConnected || active.get(root)!==live || boards.get(root)?.key!==state.key || game.fen()!==fen)return;
+        if(!root.isConnected || active.get(root)!==live || boards.get(root)?.key!==state.key || boards.get(root).game.fen()!==fen)return;
         const button=s=>root.querySelector('[data-square="'+s+'"],[data-at="'+s+'"] button');
         try{
           if(!button(from)?.matches('.selected,.chosen,[aria-pressed=true]') || root.id==='ctboard' || state.alwaysSelect)
@@ -104,22 +109,44 @@ function render(root,force=false){
   const api=Chessground(wrap,config);
   const observer=new ResizeObserver(()=>{if(!root.clientWidth)release(root);else place(root,wrap)});
   observer.observe(root);observer.observe(root.parentElement);
-  live={api,wrap,observer,key:state.key};
+  const abort=new AbortController(), {signal}=abort;
+  live={api,wrap,observer,key:state.key,abort};
   active.set(root,live);
   root.classList.add('under233');
+  // The accessible squares are the actual hit targets for mouse, touch
+  // and assistive technologies. Pass trusted starts to Chessground without
+  // synthesizing mouse events. Its document handlers finish the gesture.
+  function begin(e){
+    if(!e.isTrusted)return;
+    const s=api.state;
+    if(s.draggable.current)drag.cancel(s);
+    if(s.drawable.current)draw.cancel(s);
+    if(e.button===2 || e.shiftKey)draw.start(s,e);
+    else drag.start(s,e);
+  }
+  root.addEventListener('mousedown',begin,{signal});
+  root.addEventListener('touchstart',begin,{passive:false,signal});
+  root.addEventListener('contextmenu',e=>e.preventDefault(),{signal});
+  root.addEventListener('touchcancel',()=>{drag.cancel(api.state);draw.cancel(api.state)},{signal});
+  // Suppress the compatibility click only. Keyboard and accessibility
+  // clicks must still reach the existing per-square handlers.
+  root.addEventListener('click',e=>{
+    if(e.isTrusted && e.detail){e.preventDefault();e.stopImmediatePropagation()}
+  },{capture:true,signal});
   // Invalid drops do not trigger Chessground's successful-move callback.
   let source;
-  wrap.addEventListener('pointerdown',e=>{
+  root.addEventListener('pointerdown',e=>{
+    e.stopImmediatePropagation();
     if(e.button!==0)return;
     const key=api.getKeyAtDomPos([e.clientX,e.clientY]);
     source=api.state.movable.dests?.has(key)?key:api.state.selected;
-  });
-  wrap.addEventListener('pointerup',e=>{
+  },{capture:true,signal});
+  root.addEventListener('pointerup',e=>{
     const key=api.getKeyAtDomPos([e.clientX,e.clientY]), map=api.state.movable.dests;
-    if(source && key && source!==key && !map?.has(key) && !map?.get(source)?.includes(key))
+    if(map && source && key && source!==key && !map?.has(key) && !map?.get(source)?.includes(key))
       window.academySound?.play('illegal');
     source=null;
-  });
+  },{signal});
 }
 function refresh(force=false){
   for(const root of active.keys())if(!root.isConnected || !root.clientWidth)release(root);
@@ -222,7 +249,7 @@ function openDrawer(){
   f.preview.onclick=()=>sound.play(f.cue.value,sound.names.indexOf(f.pack.value));
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   window.addEventListener('visit',()=>dialog.close(),{once:true,signal:closeSignal(dialog)});
-  (document.querySelector('#mateDemo[open]')||document.body).append(dialog);
+  (document.querySelector('#mateDemo[open],#practice227[open]')||document.body).append(dialog);
   paint();
   dialog.showModal();
 }

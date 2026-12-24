@@ -350,9 +350,9 @@ async function check(browser,w,homeOnly=false){
     const standard=audio.locator('#standard196'),fast=audio.locator('#fast196');
     assert.equal(await standard.inputValue(),'Walnut');
     assert.equal(await fast.inputValue(),'Blitz');
-    assert.equal(await audio.locator('#cue196 option').count(),18);
+    assert.equal(await audio.locator('#cue196 option').count(),21);
     await fit('Sound preferences');
-    for(const name of ['Glass','Blitz','Academy','Walnut']){
+    for(const name of ['Wood Tactile','Studio Crisp','Arcade Minimal','Glass','Blitz','Academy','Walnut']){
       await standard.selectOption(name);
       await audio.locator('#soundTest').click();
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('gm-packs196')).standard),name);

@@ -82,6 +82,7 @@ window.addEventListener('pointerdown',e=>{
   const tile=tileAt(e.target);
   if (!tile || !e.isPrimary) return;
   const board=tile.parentElement;
+  if(board.classList.contains('under233'))return;
   // Analysis and study editors own their persistent, multicolour annotations.
   if (board.matches('#board66,.st-board')) return;
   if (e.button===0 && armed?.board!==board) return clear(board);

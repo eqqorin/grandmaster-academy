@@ -259,5 +259,6 @@
       }
       changed.forEach(paint);
     }).observe(b, { childList: true, subtree: true });
+  window.academySound?.attachControls?.();
   apply(false);
 })();

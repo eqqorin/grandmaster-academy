@@ -72,3 +72,6 @@ body dialog#appearance233[open]{display:block!important}body[data-focus84] .surf
 #appearance233 .choices233 select{width:100%}
 #appearance233 .choices233 input[type=range]{width:100%}
 body[data-focus84=arena] #arena .panel:has(#aboard)>.surface233.cg-wrap{display:block!important}
+
+.cg-wrap.surface233,.cg-wrap.surface233 *{pointer-events:none!important}
+.under233,.under233 button{touch-action:none!important}

@@ -1,17 +1,22 @@
 (() => {
-  if(window.SoundEngine){window.SoundEngine.attachControls();return;}
+  
   const key = "gm-sound-v1";
   let settings = { enabled: true, volume: 0.5 };
   try { const saved = JSON.parse(localStorage.getItem(key)); if(saved && typeof saved.enabled === "boolean" && Number.isFinite(saved.volume)) settings = {enabled:saved.enabled,volume:Math.max(0,Math.min(1,saved.volume))}; } catch {}
-  const names=["Wood Tactile","Studio Crisp","Arcade Minimal"];
+  const names=["Wood Tactile","Studio Crisp","Arcade Minimal","Academy","Walnut","Blitz","Glass"];
   let quick=false,output;
   const saved=window.academyBoardTheme?.read().audio;
-  let standard=Math.max(0,names.indexOf(saved?.pack));
-  let fast=names.includes(saved?.fast)?names.indexOf(saved.fast):standard;
+  let previous;
+  try{previous=JSON.parse(localStorage.getItem("gm-packs196"))}catch{}
+  const previousPack=names.includes(previous?.standard)?previous.standard:"Walnut";
+  const previousFast=names.includes(previous?.fast)?previous.fast:"Blitz";
+  let standard=names.indexOf(names.includes(saved?.pack)?saved.pack:previousPack);
+  let fast=names.includes(saved?.fast)?names.indexOf(saved.fast):names.indexOf(previousFast);
   if(typeof saved?.muted==="boolean")settings.enabled=!saved.muted;
   if(Number.isFinite(saved?.volume))settings.volume=Math.max(0,Math.min(1,saved.volume));
   function persist(){
     const audio={pack:names[standard],fast:names[fast],muted:!settings.enabled,volume:settings.volume};
+    try{localStorage.setItem("gm-packs196",JSON.stringify({standard:audio.pack,fast:audio.fast}))}catch{}
     if(window.saveAppearance233)window.saveAppearance233({audio});
     else try{localStorage.setItem("gm-appearance",JSON.stringify({...window.academyBoardTheme.read(),audio}))}catch{}
   }
@@ -20,7 +25,7 @@
   function warm(){
     const audio=ctx;
     if(!audio)return;
-    const packs=[...new Set([active(),standard,fast,0,1,2])];
+    const packs=active()<3?[0,1,2]:[3,4,5,6];
     function next(){
       if(audio!==ctx||!packs.length)return;
       const p=packs.shift();
@@ -69,6 +74,7 @@
   // Precompute the transient and swept resonance once per profile. Audio
   // clock scheduling keeps the second impact independent of rendering.
   function impact(p,heavy){
+    if(p>=3)return legacyImpact(p-3,heavy);
     const key=2*p+Number(heavy);
     if(buffers.has(key))return buffers.get(key);
     const rate=ctx.sampleRate, length=[.17,.115,.09][p];
@@ -90,12 +96,37 @@
     buffers.set(key,buffer);
     return buffer;
   }
+  function legacyImpact(p,h){
+    const key=6+p*2+Number(h);
+    if(buffers.has(key))return buffers.get(key);
+    let sm=0, f=[[340,210],[240,155],[650,365],[1050,655]][p][+h];
+    const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*[h?.095:.065,.16,.063,.24][p]),ctx.sampleRate);
+    const data=b.getChannelData(0);
+    const sin=(freq,x)=>Math.sin(2*Math.PI*freq*x),e=Math.exp;
+    for(let i=0;i<data.length;i++){
+      const x=i/ctx.sampleRate;
+      sm=.65*sm+.35*(Math.random()*2-1);
+      data[i]=Math.min(1,x*2000)*(
+        p===0?.65*(.55*sm*e(-95*x)+.32*sin(f,x)*e(-65*x)+.13*sin(1050,x)*e(-150*x)):
+        p===1?.29*sin(f,x)*e(-36*x)+.12*sin(f*2.54,x)*e(-60*x)+.26*sm*e(-100*x):
+        p===2?.24*sin(f,x)*e(-107*x)+.16*sin(2200,x)*e(-165*x)+.48*sm*e(-130*x):
+        .145*sin(f,x)*e(-24*x)+.055*sin(f*2.71,x)*e(-39*x)+.11*sm*e(-120*x));
+    }
+    buffers.set(key,b);
+    return b;
+  }
+
+
   function knock(t,p,heavy=false,level=1){
     const src=ctx.createBufferSource(),gain=ctx.createGain();
     src.buffer=impact(p,heavy);gain.gain.value=level;
     src.connect(gain);gain.connect(output);src.start(t);
   }
   function ping(t,p,hz,duration,level=.16){
+    if(p>=3){
+      duration*=[1,1.18,.72,1.22][p-3];
+      p=[0,0,2,1][p-3];
+    }
     const o=ctx.createOscillator(),g=ctx.createGain();
     o.type=["sine","triangle","square"][p];
     o.frequency.value=hz;
@@ -146,9 +177,9 @@
   }, getSettings:()=>({...settings}), configure(next){
     if(typeof next.enabled==="boolean")settings.enabled=next.enabled;
     if(Number.isFinite(next.volume))settings.volume=Math.max(0,Math.min(1,next.volume));
-    if(output)output.gain.value=settings.enabled?settings.volume:0;
+    if(output)output.gain.setValueAtTime(settings.enabled?settings.volume:0,ctx.currentTime);
     persist();
-    window.dispatchEvent(new Event("soundChanged233"));
+    window.dispatchEvent?.(new Event("soundChanged233"));
     unlock();
   }};
   window.addEventListener('visit',e=>{
