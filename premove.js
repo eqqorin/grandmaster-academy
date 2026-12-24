@@ -1,12 +1,13 @@
 // A premove is an intention for exactly the next ply. Only legal chess.js
 // moves from the confirmed position may be returned for execution.
-export function premoves(board) {
+export function premoves(board, {signal} = {}) {
   const bar = document.createElement("div"),
     cancel = document.createElement("button"),
     note = document.createElement("span"),
     promotion = document.createElement("select");
   bar.className = "premoveBar";
   note.setAttribute("role", "status");
+  cancel.type = "button";
   cancel.textContent = "Cancel";
   promotion.setAttribute("aria-label", "Premove promotion");
   for (const [code, name] of Object.entries({
@@ -28,7 +29,7 @@ export function premoves(board) {
     for (const tile of board.querySelectorAll(".preSquare"))
       tile.classList.remove("preSquare");
     for (const square of [from, to])
-      if (square) board.querySelector('[data-square="'+square+'"]')?.classList.add("preSquare");
+      if (square) board.querySelector('[data-square="'+square+'"],[data-at="'+square+'"]')?.classList.add("preSquare");
     // Avoid WebKit's synchronous layout on hidden changes during a move.
     // display:none also removes the inactive controls from keyboard navigation.
     bar.style.display = !enabled && !from ? "none" : "";
@@ -37,7 +38,7 @@ export function premoves(board) {
       ? "Premove · " + from + " → " + to
       : from
         ? "Choose a destination"
-        : "Premove · Tap your piece, then its destination";
+        : "Premove · Drag or tap two squares";
   }
   function clear() {
     from = to = "";
@@ -65,7 +66,9 @@ export function premoves(board) {
     }
     if (!from) return;
     if (to) return clear();
-    const type = g.get(from).type;
+    const piece = g.get(from);
+    if (piece?.color !== side) return clear();
+    const type = piece.type;
     const dx = Math.abs(s.charCodeAt(0) - from.charCodeAt(0)),
       dy = Math.abs(s[1] - from[1]);
     const advance = (s[1] - from[1]) * (side === "w" ? 1 : -1);
@@ -104,20 +107,21 @@ export function premoves(board) {
       : null;
   }
   cancel.onclick = clear;
+  board.addEventListener("cancelPremove", clear, {signal});
   board.addEventListener("contextmenu", (e) => {
     if (from) {
       e.preventDefault();
       clear();
     }
-  });
+  },{signal});
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && from) clear();
-  });
+  },{signal});
   for (const event of ["offline", "identityChanged", "visit"])
-    window.addEventListener(event, clear);
+    window.addEventListener(event, clear, {signal});
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clear();
-  });
+  },{signal});
   clear();
   // An unfinished two-click selection may span the opponent's move.
   const source = () => to ? "" : from;

@@ -1,11 +1,11 @@
 // Keep the piece in its original square until release. Moving the real span also
 // works for canvas pieces, which lose their pixels when cloned.
-export function liveInput(root, { press, release, cancel }) {
+export function liveInput(root, { press, release, cancel, signal }) {
   if (!window.PointerEvent) return () => {};
   let held = null;
 
   function cell(node) {
-    const tile = node?.closest(".sq[data-square]");
+    const tile = node?.closest(".sq[data-square],[data-at]");
     return tile?.parentElement === root ? tile : null;
   }
   function clear() {
@@ -77,14 +77,14 @@ export function liveInput(root, { press, release, cancel }) {
     // Measure the complete playing area once, for either board orientation.
     const first=root.firstElementChild.getBoundingClientRect();
     const last=root.lastElementChild.getBoundingClientRect();
-    const context = press(tile.dataset.square);
+    const context = press(tile.dataset.square || tile.dataset.at);
     if (!context) return;
     e.preventDefault();
     held = {
       context, tile, id:e.pointerId, x:e.clientX, y:e.clientY,
       threshold:e.pointerType === "touch" ? 8 : 4,
       lift:e.pointerType === "touch" ? Math.min(32,rect.height*.62) : 0,
-      piece:context.own ? tile.querySelector(".piece-custom") : null,
+      piece:context.own ? tile.querySelector(".piece-custom,svg") : null,
       cx:rect.left + rect.width / 2, cy:rect.top + rect.height / 2,
       left:first.left, top:first.top, size:(last.right-first.left)/8, height:(last.bottom-first.top)/8,
     };
@@ -95,7 +95,7 @@ export function liveInput(root, { press, release, cancel }) {
     window.addEventListener("pointercancel",cancelled,true);
     try { root.setPointerCapture(e.pointerId); } catch { /* Window fallback. */ }
     held?.piece?.getAnimations?.().forEach(a=>a.cancel());
-  });
+  },{signal});
   function up(e) {
     const g = held;
     if (!g || g.id !== e.pointerId) return;
@@ -106,7 +106,8 @@ export function liveInput(root, { press, release, cancel }) {
     clear();
     if (!hit || (!g.context.own && drag && hit !== g.tile)) return cancel();
     if(drag)root.dataset.dragRelease="1";
-    try{release(g.context, (drag ? hit : g.tile).dataset.square);}
+    const target = (drag ? hit : g.tile).dataset;
+    try{release(g.context, target.square || target.at);}
     finally{delete root.dataset.dragRelease;}
   }
   function cancelled(e) {
@@ -115,26 +116,27 @@ export function liveInput(root, { press, release, cancel }) {
   root.addEventListener("lostpointercapture",e=>{
     // Implicit touch capture may be transferred from the square to its board.
     if(e.target===root)cancelled(e);
-  });
-  root.addEventListener("dragstart",e=>e.preventDefault());
+  },{signal});
+  root.addEventListener("dragstart",e=>e.preventDefault(),{signal});
   root.addEventListener("contextmenu",e=>{
     if (held) { e.preventDefault(); if (!held.lift) abort(); }
-  });
+  },{signal});
   window.addEventListener("keydown",e=>{
     if (e.key === "Escape") {
       if (held) abort();
       else cancel();
     }
-  });
+  },{signal});
   for (const event of ["blur","identityChanged","offline","visit"])
-    window.addEventListener(event,abort);
-  document.addEventListener("visibilitychange",()=>{ if (document.hidden) abort(); });
+    window.addEventListener(event,abort,{signal});
+  document.addEventListener("visibilitychange",()=>{ if (document.hidden) abort(); },{signal});
   function layoutChanged() {
     if(!held)return;
     const r=held.tile.getBoundingClientRect();
     if(Math.abs(r.left+r.width/2-held.cx)>1 || Math.abs(r.top+r.height/2-held.cy)>1 ||
         Math.abs(r.width-held.size)>1 || Math.abs(r.height-held.height)>1)abort();
   }
-  for(const name of ["resize","scroll"])window.addEventListener(name,layoutChanged,{passive:true});
+  for(const name of ["resize","scroll"])window.addEventListener(name,layoutChanged,{passive:true,signal});
+  signal?.addEventListener("abort",clear,{once:true});
   return abort;
 }

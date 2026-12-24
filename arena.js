@@ -538,7 +538,7 @@ try {
       b.classList.toggle("last",!!last && (last.from===s || last.to===s));
     }
     highlightSelection();
-    window.ground233?.(root,g,flip,last,{locked:!!outcome,passthrough:bot()&&!outcome});
+    window.ground233?.(root,g,flip,last,{locked:!!outcome,passthrough:bot()&&!outcome,selected:sel});
     window.academyMark(root,last,window.academyBrilliance(played));
     pre.waiting(bot() && !outcome);
     const user = el("aside").value;
@@ -634,12 +634,15 @@ try {
     const confirmed=g.move(m);
     played.push(confirmed);
     window.motion85?.("aboard",confirmed);
+    const source=wasBot && pre.source();
     const reply=wasBot && pre.take(g,el("aside").value,played.length,confirmed);
     const outcome=window.academyOutcome(g);
     if(outcome)window.academySound?.finish?.(outcome,el("amode").value==="free"?null:el("aside").value);
     else window.academySound?.move(confirmed);
     if(boss() && bossEligible && outcome?.reason==="Checkmate" && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
-    sel = "";
+    // Keep an unfinished two-tap move through the bot's reply. A captured
+    // source is never transferred, and the next tap uses the new legal moves.
+    sel = source && !outcome && g.get(source)?.color===g.turn() ? source : "";
     pending = [];
     if(reply){play(reply);return true;}
     draw(outcome);
@@ -697,36 +700,37 @@ try {
       if (pending.length || announced || window.inMatch) return null;
       const tile = el("aboard").querySelector('[data-square="' + square + '"]');
       const own=tile.hasAttribute("data-own"), waiting=bot();
+      if(own && waiting)tap(square);
       if(own && !waiting){
         sel=square;
         highlightSelection();
       }
-      return { square, tile, own, position:g, signature:tile.dataset.pieceSignature,
+      return { square, tile, own, position:g, signature:tile.dataset.pieceSignature, source:waiting && pre.source(),
         waiting, ply:ply(), mode:el("amode").value };
     },
     release(start, end) {
       if (!start.tile.isConnected || window.inMatch || start.position!==g ||
           start.mode!==el("amode").value || pending.length || announced ||
-          start.signature!==start.tile.dataset.pieceSignature) return;
+          (start.own && start.signature!==start.tile.dataset.pieceSignature)) return;
       const delta=ply()-start.ply;
-      if(delta!==0 && !(delta===1 && start.waiting && start.own && !bot()))return;
+      if(delta!==0 && !(delta===1 && start.waiting && !bot() && (start.own || (start.source && start.source===sel))))return;
       if (start.own) {
-        if (start.square===end && !start.waiting)return;
-        if (start.square!==end) {
-          if (g.get(end)?.color===g.get(start.square)?.color) {
-            sel="";
-            highlightSelection();
-            return;
-          }
-          if (bot()) {
-            pre.clear();
-            tap(start.square);
-          } else sel = start.square;
+        if (start.square===end)return;
+        if (bot()) {
+          if(pre.source()!==start.square){pre.clear();tap(start.square);}
+          return pre.tap(g,el("aside").value,end,played.length+1,true);
         }
+        if (g.get(end)?.color===g.get(start.square)?.color) {
+          sel="";
+          highlightSelection();
+          return;
+        }
+        sel = start.square;
       }
       tap(end);
     },
     cancel() {
+      pre.clear();
       if (sel && !pending.length) {
         sel = "";
         highlightSelection();
