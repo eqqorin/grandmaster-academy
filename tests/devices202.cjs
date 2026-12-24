@@ -15,6 +15,7 @@ const server=http.createServer((req,res)=>{
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const base='http://127.0.0.1:'+server.address().port+'/';
     for(const w of [390,1440])await require('./push118.cjs')(browser,base,w);
+    for(const w of [390,1440])await require('./landing226.cjs')(browser,w);
     const p=await browser.newPage();
     await p.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<!DOCTYPE html><title>Audio test</title>'}));
     await p.goto(base);
