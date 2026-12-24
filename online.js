@@ -870,6 +870,7 @@ function showGame(next, latency, measurement={}) {
   const waiting = game.waiting || game.result === "cancelled";
   el("boardPanel").hidden = el("focusOnline84").hidden = waiting;
   el("match").classList.toggle("waitingRoom", waiting);
+  el("match").toggleAttribute("data-daily236", !waiting && game.seconds >= 86400);
   el("clockInfo").hidden = waiting;
   el("match").hidden = false;
   el("lobby").hidden = true;

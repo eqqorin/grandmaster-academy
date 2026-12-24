@@ -290,6 +290,7 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await page.evaluate(()=>academySound.pack()),pack);
       }
       console.log('PASS signed-in Studio changes on mobile and desktop');
+      await page.setViewportSize({width:1366,height:768});
       dailyTurns=1;
       await page.locator('#activityBell').click();
       await page.locator('#dailyTurns235').waitFor({state:'visible'});
@@ -303,6 +304,14 @@ async function check(browser,w,homeOnly=false){
       const onBoard=async opponent=>{
         await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
         await page.locator('#opName').filter({hasText:opponent}).waitFor({state:'visible'});
+        await page.waitForFunction(()=>['liveBoard','opTime','myTime','gameStatus'].every(id=>{
+          const el=document.getElementById(id),r=el?.getBoundingClientRect();
+          return r?.width>0 && r.top>=0 && r.bottom<=innerHeight+1 &&
+            el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+        }));
+        assert.equal(await page.locator('#liveBoard [data-square]').count(),64);
+        assert.equal(await page.locator('#liveBoard').evaluate(el=>getComputedStyle(el).touchAction),'none');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
         assert.equal(await page.locator('#gameStatus').innerText(),'Your move');
         assert.ok(!await page.locator('#lobby').isVisible());
         assert.equal(queuedClock,null);
@@ -318,9 +327,13 @@ async function check(browser,w,homeOnly=false){
       await page.getByRole('button',{name:'Back to Daily games'}).click();
       await page.locator('#dailyCards button').filter({hasText:'First'}).waitFor();
       await page.locator('.homeLink77').click();
+      await page.setViewportSize({width:375,height:667});
       await page.locator('#turnAlert66').click();
       await onBoard('First');
+      await page.setViewportSize({width:844,height:390});
+      await onBoard('First');
       await page.getByRole('button',{name:'Back to Daily games'}).click();
+      await page.setViewportSize({width:1366,height:768});
       await page.locator('#dailyCards button').filter({hasText:'Your turn'}).first().waitFor();
       assert.equal(await page.locator('#dailyCards button').filter({hasText:'Your turn'}).count(),2);
       console.log('PASS direct Daily alert opens the right board from Home, bell and game notifications');

@@ -260,6 +260,64 @@ body[data-ui] #home #dashboard62 #customTime235 {
 #home #timeForm235 label {min-width:0;display:grid;gap:5px;font-size:13px;color:var(--ui-muted)}
 #home #timeForm235 input {min-width:0;width:100%;padding:6px 8px;font-size:16px;min-height:44px}
 #home #timeForm235 button {padding:6px 12px;min-height:44px}
+
+/* Daily boards opened from a notification must clear the sticky header.
+   Keep explicit desktop board sizes and full-page resize controls available. */
+#online #match[data-daily236] {scroll-margin-top:74px}
+body[data-ui]:not([data-focus84]) #online #match[data-daily236] .playerStrip {
+ margin:3px auto;padding:3px 7px;min-height:44px
+}
+@media(min-width:761px) {
+ html:not([data-play203]):not([data-sized123]) body[data-ui]:not([data-focus84]) #online #match[data-daily236] {
+  --daily-edge:min(100%,max(240px,100dvh - 308px))
+ }
+ html:not([data-play203]):not([data-sized123]) body[data-ui]:not([data-focus84]) #online #match[data-daily236] #boardPanel {
+  padding-block:8px!important
+ }
+ html:not([data-play203]):not([data-sized123]) body[data-ui]:not([data-focus84]) #online #match[data-daily236] :is(#liveBoard,.playerStrip,.taken85) {
+  max-width:var(--daily-edge)!important;margin-inline:auto!important
+ }
+}
+@media(min-width:761px) and (max-width:980px) {
+ html:not([data-play203]) body:not([data-focus84]) #match[data-daily236] {
+  position:relative;padding-top:36px
+ }
+ html:not([data-play203]) body:not([data-focus84]) #match[data-daily236] #gameStatus {
+  position:absolute;inset:0 0 auto;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+ }
+}
+html[data-play203] #match[data-daily236] .resizeBar123 {display:none!important}
+html[data-play203] #match[data-daily236] #gameStatus {
+ position:fixed;top:calc(env(safe-area-inset-top) + 4px);left:max(12px,env(safe-area-inset-left));
+ max-width:calc(100vw - 136px - env(safe-area-inset-right) - env(safe-area-inset-left));
+ margin:0!important;line-height:38px!important;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+html[data-play203] #match[data-daily236] #matchConnection146 {padding:4px 7px}
+@media(orientation:landscape) and (min-width:540px) {
+ html[data-play203] body main #online #match[data-daily236] {
+  grid-template-columns:minmax(0,2fr) minmax(175px,1fr)!important
+ }
+ html[data-play203] body main #match[data-daily236] > #boardPanel {
+  --reserve:56px!important;display:grid;align-content:start;
+  grid-template-columns:minmax(0,1fr) clamp(154px,21vw,190px);column-gap:6px;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto
+ }
+ html[data-play203] #match[data-daily236] #boardPanel > .resizeBox123 {
+  grid-area:1 / 1 / 6;align-self:start;min-width:0
+ }
+ html[data-play203] #match[data-daily236] #boardPanel > :is(.taken85,.playerStrip) {grid-column:2}
+ html[data-play203] #match[data-daily236] #liveBottom85 {grid-row:4}
+ html[data-play203] #match[data-daily236] #liveBottom85 + .playerStrip {grid-row:5}
+ html[data-play203] #online #match[data-daily236] #boardPanel .playerStrip {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;width:100%;margin:0
+ }
+ html[data-play203] #match[data-daily236] #boardPanel :is(output,#myName) {
+  grid-column:1/-1;text-align:center;font-size:clamp(15px,2.2vw,18px)
+ }
+ html[data-play203] #match[data-daily236] #boardPanel > :is(#upgrade,#premoveBar,#matchConnection146) {
+  grid-column:1/-1
+ }
+}
 #home #expand232 {display:none}
 body[data-ui] #home #dashboard62 #start78 {margin:0!important}
 @container (width < 980px) {
