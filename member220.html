@@ -443,8 +443,14 @@
               <div class="clocks78" id="times232" role="group" aria-label="Time control"></div>
               <div class="summary232">
                 <span id="selection232" role="status"></span>
+                <button type="button" id="customTime235" aria-expanded="false" aria-controls="timeForm235">Custom clock</button>
                 <button type="button" id="expand232" aria-controls="times232" aria-expanded="false">All times</button>
               </div>
+              <form id="timeForm235" aria-label="Custom live clock" hidden>
+                <label>Minutes<input id="minutes235" type="number" inputmode="decimal" required min="0.5" max="180" step="0.5" value="10"></label>
+                <label>Increment (sec)<input id="increment235" type="number" inputmode="numeric" required min="0" max="60" step="1" value="0"></label>
+                <button type="submit">Apply</button>
+              </form>
               <button id="start78" class="green78" title="Find a casual match">Find opponent</button>
             </div>
             </div>
@@ -1555,7 +1561,7 @@
       <small id="challengeStatus85">Mutual friends can challenge you while you share your status.</small>
       <label><input type="checkbox" id="notifyPeople"> Players coming online</label>
       <label><input type="checkbox" id="friendOnly84"> Only mutual friends for online alerts</label>
-      <small>Alerts appear while the app is open on this device. Game invitations and Daily turns stay separate.</small>
+      <small>Daily moves stay on the bell until you play. Enable push notifications for alerts when the app is closed.</small>
       <label id="visibilityLabel" hidden>Show my name online and in queues to
         <select id="activityScope">
           <option value="hidden">Nobody</option>
@@ -1566,6 +1572,7 @@
       <small id="scopeFeedback" role="status"></small>
     </details>
     <div id="activityData" hidden>
+      <button type="button" id="dailyTurns235" hidden></button>
       <h3>Waiting for a game</h3>
       <div id="waitingList"></div>
       <small>Public searches show the clock and mode. Set the clock, then choose a match in Play. Pairings can change.</small>

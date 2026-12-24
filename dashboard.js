@@ -86,6 +86,40 @@ const local = key => {
 };
 let clock = 600, increment = 0, active = false, queues = [], named = false, player = "";
 const times = el("times232"), mode = el("mode232"), expand = el("expand232");
+const custom = el("customTime235"), clockForm = el("timeForm235");
+const minutes = el("minutes235"), extraSeconds = el("increment235");
+function showCustom(show) {
+  clockForm.hidden = !show;
+  custom.setAttribute("aria-expanded", String(show));
+  if (show) {
+    minutes.value = clock < 86400 ? clock / 60 : 10;
+    extraSeconds.value = increment;
+    minutes.focus();
+  }
+}
+function selectClock(seconds, inc) {
+  showCustom(false);
+  setClock(seconds, inc);
+  if (!active && !window.inMatch) window.lobby85?.choose(seconds, inc, false);
+}
+function applyCustom() {
+  if (clockForm.hidden) return true;
+  if (!clockForm.reportValidity()) return false;
+  selectClock(minutes.valueAsNumber * 60, extraSeconds.valueAsNumber);
+  return true;
+}
+custom.onclick = () => showCustom(clockForm.hidden);
+clockForm.onsubmit = event => {
+  event.preventDefault();
+  if (applyCustom()) custom.focus({preventScroll:true});
+};
+clockForm.onkeydown = event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    showCustom(false);
+    custom.focus();
+  }
+};
 const presets = [];
 for(const [label,slots] of Object.entries(clockGroups)){
   const row=document.createElement("div"), title=document.createElement("strong");
@@ -103,7 +137,7 @@ for(const [label,slots] of Object.entries(clockGroups)){
     button.textContent=s>=86400?s/86400+"d":s===30?"30s":s/60+(i?"+"+i:"");
     button.title=label+" · "+formatClock(s,i);
     button.setAttribute("aria-label",button.title);
-    button.onclick=()=>setClock(s,i);
+    button.onclick=()=>selectClock(s,i);
     presets.push([button,s,i]);
     row.append(button);
   }
@@ -128,8 +162,13 @@ function setClock(seconds,inc=increment) {
   recommend();
 }
 mode.onchange=()=>setClock(clock);
-el("start78").onclick = () => active ? page("online") : quickStart(clock,false,increment,mode.value==="rated");
-el("friend78").onclick = () => quickStart(clock,true,increment);
+el("start78").onclick = () => {
+  if (active) return page("online");
+  if (applyCustom()) quickStart(clock,false,increment,mode.value==="rated");
+};
+el("friend78").onclick = () => {
+  if (applyCustom()) quickStart(clock,true,increment);
+};
 el("me78").onclick = () => player ? window.openAcademyPlayer(player) : page("account");
 
 function recommend() {

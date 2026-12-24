@@ -17,7 +17,7 @@ async function check(browser,w,homeOnly=false){
   // A remembered v233 sound setting used to fail backup validation before
   // the dashboard could open. Simulate a temporary outage on the first load.
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
-  let offline=homeOnly;
+  let offline=homeOnly, dailyTurns=0, queuedClock=null;
   if(homeOnly)await page.addInitScript(({id,audio})=>{
     localStorage.setItem('gm-profile-v81:'+id+':gm-appearance',JSON.stringify({theme:'green',piece:'wood',audio}));
   },{id:user.id,audio:oldAudio});
@@ -46,6 +46,16 @@ async function check(browser,w,homeOnly=false){
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test'}],more:false};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
+    if(homeOnly && p.endsWith('/academy-public') && req.method()==='POST'){
+      const body=req.postDataJSON();
+      if(body.task==='activity')json={named:true,people:[],queues:[],turns:dailyTurns,invites:0};
+      if(body.op==='lobby')json={name:'Tester',rating:1250,stats:{wins:0,games:0,draws:0},history:[],leaders:[],
+        daily:dailyTurns?[{id:'test-daily',opponent:'Rival',mine:true,seconds:86400,due:Date.now()+86400000}]:[]};
+      if(body.op==='queue'){
+        queuedClock=body;
+        return route.fulfill({status:400,json:{error:'End of test search'},headers:{'Access-Control-Allow-Origin':'*'}});
+      }
+    }
     if((homeOnly||process.env.LAYOUT201)&&p.endsWith('academy_admin_summary'))json=fixtureAdmin?{role:"admin",
       online:13,members:11,playing:2,waiting:1,newAccounts:9,synced:8,accounts:180,profiles:176,saved:170,
       results:{today:5,total:522,rated:399,draws:17,mates:73,timeouts:21},regions:{US:11,FR:3}
@@ -150,6 +160,21 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await lobby169.evaluate(el=>getComputedStyle(el).position),'static');
         assert.ok((await lobby169.boundingBox()).height>=44);
         const controls=page.locator('.clocks78 button');
+        const custom=page.locator('#customTime235');
+        assert.ok(await custom.isVisible());
+        if(width===320||width===1024){
+          await custom.click();
+          await page.locator('#minutes235').fill('17.5');
+          await page.locator('#increment235').fill('61');
+          await page.locator('#timeForm235 button').click();
+          assert.ok(await page.locator('#timeForm235').isVisible());
+          await page.locator('#increment235').fill('7');
+          await fit('Custom clock '+width);
+          await page.locator('#timeForm235 button').click();
+          assert.deepEqual(await page.evaluate(()=>lobby85.selection()),{seconds:1050,inc:7});
+          assert.match(await page.locator('#selection232').innerText(),/17\.5 min .*7 sec/);
+          assert.equal(queuedClock,null);
+        }
         const expand=page.locator('#expand232');
         const compact=await expand.isVisible();
         assert.equal(await controls.count(),25);
@@ -255,6 +280,33 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await page.evaluate(()=>academySound.pack()),pack);
       }
       console.log('PASS signed-in Studio changes on mobile and desktop');
+      dailyTurns=1;
+      await page.locator('#activityBell').click();
+      await page.locator('#dailyTurns235').waitFor({state:'visible'});
+      await page.locator('#closeActivity').click();
+      const dot=page.locator('#activityDot');
+      assert.equal(await dot.innerText(),'1');
+      assert.ok(await dot.isVisible());
+      assert.ok(await page.locator('#turnAlert66').isVisible());
+      await page.locator('#activityBell').click();
+      await page.locator('#dailyTurns235').click();
+      await page.locator('#dailyCards button').filter({hasText:'Your turn'}).waitFor();
+      assert.ok(await dot.isVisible());
+      dailyTurns=0;
+      await page.evaluate(()=>dispatchEvent(new Event('dailyPosition235')));
+      await dot.waitFor({state:'hidden'});
+      await page.locator('.homeLink77').click();
+      await page.locator('#turnAlert66').waitFor({state:'hidden'});
+      console.log('PASS Daily turns stay on the bell until played');
+      await page.locator('#customTime235').click();
+      await page.locator('#minutes235').fill('7.5');
+      await page.locator('#increment235').fill('3');
+      await page.locator('#mode232').selectOption('rated');
+      const queued=page.waitForRequest(req=>req.method()==='POST'&&req.url().includes('/academy-public')&&req.postDataJSON().op==='queue');
+      await page.locator('#start78').click();
+      const request=(await queued).postDataJSON();
+      assert.deepEqual([request.seconds,request.inc,request.rated],[450,3,true]);
+      console.log('PASS custom clock reaches matchmaking');
       assert.deepEqual(errors,[]);
       console.log('PASS responsive home and chat',w);return;
     }
