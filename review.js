@@ -58,7 +58,40 @@
     E("edit70").hidden = !rows.length;
     setup(!rows.length);
   }
+  let report;
+  async function refreshReport(){
+    const source=rows;
+    if(!complete||window.inMatch)return;
+    try{
+      const {mount}=await import("./report239.js");
+      if(!complete||rows!==source||window.inMatch)return;
+      if(!report){
+        report=document.createElement("article");
+        report.id="report239";
+        report.className="panel";
+        E("trainSummary").before(report);
+        report.addEventListener("keydown",event=>{
+          if(event.target.tagName==="SELECT")event.stopPropagation();
+        });
+      }
+      const side=E("trainingSide").value;
+      mount(report,{rows,side,academy:temporary?null:window.academyHome84?.rating,
+        elo:headers[side==="w"?"WhiteElo":"BlackElo"],depth:analyzedDepth,engine:analyzedEngine,
+        jump(i){
+          if(window.inMatch||source!==rows)return;
+          if(filter!=="All")filters[0].click();
+          select(i,true,true);
+          changeMode("before");
+        }});
+    }catch{
+      if(source!==rows||!complete)return;
+      if(report)report.textContent="Detailed analysis unavailable. Move review is still available.";
+      else status("Review complete. Detailed analysis could not load.");
+    }
+  }
   function reset() {
+    report?.remove();
+    report=null;
     complete = false;
     analyzed = null;
     rows = [];
@@ -449,6 +482,7 @@
   E("trainingSide").addEventListener("change", () => {
     flipped = E("trainingSide").value === "b";
     if (chosen >= 0) board(rows[chosen]);
+    refreshReport();
   });
   E("first71").onclick = () => {
     if (filter !== "All") filters[0].click();
@@ -952,6 +986,7 @@
       complete = true;
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();
+      refreshReport();
       window.dispatchEvent(new CustomEvent("review66", { detail: rows }));
       stop();
       status(
