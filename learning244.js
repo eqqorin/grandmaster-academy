@@ -95,15 +95,15 @@ async function verify(){
     status.textContent='';
     add(content,'h2',factor.secret?'Set up your authenticator':'Verify your account');
     if(factor.secret){
-      const svg=factor.qr;
-      if(svg){
+      const source=factor.qr;
+      if(source){
         const box=add(content,'div',null,'enroll247');
         add(box,'p','On another device, open your authenticator app and scan this QR code.');
         const image=add(box,'img');
         image.alt='Scan with your authenticator to add GM Academy';
-        image.onerror=()=>box.remove();
-        image.src=svg;
-      }
+        image.onerror=()=>{box.textContent='QR unavailable. Use the manual key below.'};
+        image.src=source;
+      }else add(content,'p','QR unavailable. Use the manual key below.');
       add(content,'strong','Manual setup key');
       add(content,'p','On this device, add a time-based account in your authenticator and enter the key below. Keep the QR code, key and verification codes private.');
       add(content,'code',factor.secret);
