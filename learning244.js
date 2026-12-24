@@ -52,6 +52,7 @@ function close(){
 }
 function reset(){
   sequence++;clearTimeout(timeout);
+  delete content.dataset.practice247;
   content.replaceChildren();status.textContent='';
   dialog.scrollTop=0;
 }
@@ -128,6 +129,7 @@ function assignment(root,l,t){
 }
 async function practice(c,personal=false){
   reset();const ticket=sequence;
+  if(personal)content.dataset.practice247='true';
   button(content,personal?'Back to records':'Back to assignments',()=>personal?records():load());
   const root=add(content,'div');
   try{
@@ -136,15 +138,27 @@ async function practice(c,personal=false){
     drill(root,c,(_,actions)=>save(c,actions));
   }catch{if(ticket===sequence)status.textContent='Lesson unavailable. Reconnect and try again.'}
 }
+const confirmations=new Map();
+function confirmLesson(id){
+ const entry=confirmations.get(id);
+ if(!entry)return;
+ confirmations.delete(id);
+ entry.feedback.textContent='Lesson recorded.';
+ entry.retry?.remove();
+}
 async function save(c,actions,id=crypto.randomUUID()){
   if(!c||!signedIn())return;
   const feedback=add(actions,'span','Saving lesson…');
+  const entry={feedback};
+  feedback.setAttribute('role','status');
+  confirmations.set(id,entry);
   try{
     if(!await devices.submit('solve',{lesson:c.slug,move:c.uci,answer:c.right},id))throw Error();
-    feedback.textContent='Lesson recorded.';
+    confirmLesson(id);
   }catch{
-    feedback.textContent=devices.status()||'Lesson did not sync.';
-    const retry=button(actions,'Retry sync',()=>{feedback.remove();retry.remove();save(c,actions,id)});
+    if(!confirmations.has(id))return;
+    feedback.textContent=devices?.status()||'Lesson did not sync.';
+    entry.retry=button(actions,'Retry sync',()=>{feedback.remove();entry.retry.remove();save(c,actions,id)});
   }
 }
 function linkCard(l,admin=false){
@@ -239,10 +253,21 @@ function draw(d){
 document.addEventListener('click',e=>{if(e.target.closest('[data-learning244]'))open()});
 window.addEventListener('lessonSolved244',e=>save(lessonFor(e.detail.slug),e.detail.actions));
 for(const event of ['visit','pagehide','identityChanged'])window.addEventListener(event,close);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!dialog?.querySelector('[autocomplete="one-time-code"]'))close()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!content?.dataset.practice247&&!dialog?.querySelector('[autocomplete="one-time-code"]'))close()});
 
+let offlineTicket=0;
+function offlinePractice(ticket){
+ if(ticket!==sequence||!signedIn())return;
+ offlineTicket=ticket;
+ status.textContent=devices?.status()||'Offline · Your cloud records will refresh when you reconnect.';
+ add(content,'h2','Practice offline');
+ add(content,'p','Keep this tab open. Your moves and completed lessons will sync when you reconnect.');
+ for(const c of lessons)button(controls(content),c.title,()=>practice(c,true));
+ button(controls(content),'Refresh records',()=>records());
+}
 async function records(op='read',args={},message=''){
  reset();const ticket=sequence;
+ if(!navigator.onLine&&op==='read')return offlinePractice(ticket);
  status.textContent='Loading your records…';
  try{
   if(devices)await devices.sync();
@@ -311,6 +336,7 @@ async function records(op='read',args={},message=''){
   button(controls(content),'Refresh records',()=>records());
  }catch{
   if(ticket!==sequence)return;
+  if(!navigator.onLine&&op==='read')return offlinePractice(ticket);
   status.textContent='Records unavailable. Your existing progress is unchanged.';
   button(content,'Retry',()=>records());
  }
@@ -339,9 +365,14 @@ window.addEventListener('review245',e=>{
 
 const owner=window.academyLocalProfile;
 const send246=(op,args)=>request(op,args,'sync246');
-const devices=owner&&owner!=='guest'?linkDevices(owner,send246,()=>signedIn()&&window.academyLocalProfile===owner):null;
+const devices=owner&&owner!=='guest'?linkDevices(owner,send246,()=>signedIn()&&window.academyLocalProfile===owner,localStorage,confirmLesson):null;
 if(devices){
- const resume=()=>{if(!document.hidden&&!window.inMatch)devices.sync()};
+ const resume=()=>{
+  if(document.hidden||window.inMatch||!signedIn())return;
+  for(const [id,entry] of confirmations)if(!entry.feedback.isConnected)confirmations.delete(id);
+  if(navigator.onLine&&offlineTicket&&offlineTicket===sequence&&dialog?.open)return records();
+  devices.sync();
+ };
  window.addEventListener('archive246',({detail})=>{
    if(detail.owner===owner)devices.submit(detail.op,detail.data,detail.key).catch(()=>{});
  });
