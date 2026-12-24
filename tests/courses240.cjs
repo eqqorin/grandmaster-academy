@@ -15,7 +15,7 @@ module.exports=async function courses(browser,width){
     assert.equal(await join.locator('[data-t="join"]').textContent(),'Start Learning Free');
     assert.ok(await join.isVisible());
     const links=await page.locator('#bar90 .links86 a,.pathStrip a').evaluateAll(nodes=>nodes.map(n=>n.pathname).filter(p=>!['/about/','/demo/'].includes(p)));
-    assert.deepEqual([...new Set(links)].sort(),["/advanced-chess-strategy/","/beginner-chess-lessons/","/chess-tactics-course/","/curriculum/","/intermediate-chess-training/","/online-chess-academy/","/study-room/","/study-room/chess-improvement/"]);
+    assert.deepEqual([...new Set(links)].sort(),["/advanced-chess-strategy/","/beginner-chess-lessons/","/chess-tactics-course/","/coaches/","/curriculum/","/families/","/game-review/","/intermediate-chess-training/","/online-chess-academy/","/study-room/","/study-room/chess-improvement/"]);
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+page.url());
     await fits();
     if(width<800)await join.tap();else await join.click();
@@ -27,13 +27,14 @@ module.exports=async function courses(browser,width){
       titles.add(await page.title());
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://gmacademy.app'+path);
       assert.ok(await page.locator('meta[name=description]').getAttribute('content'));
-      assert.equal(await page.locator('.start').getAttribute('href'),'/?join=1');
+      const destination={'/coaches/':'/game-review/#defend','/game-review/':'/?join=1&next=gameReview'}[path]||'/?join=1';
+      assert.equal(await page.locator('.start').getAttribute('href'),destination);
       assert.equal(await page.locator('h1').count(),1);
       if(path==='/chess-tactics-course/'){
         await page.locator('summary').click();
         assert.ok(await page.locator('details p').isVisible());
       }
     }
-    assert.equal(titles.size,8);
+    assert.equal(titles.size,11);
   }finally{await page.close()}
 };
