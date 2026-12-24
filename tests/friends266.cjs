@@ -68,12 +68,19 @@ module.exports = async function checkFriends(page, fit) {
       assert.ok(box && box.width >= 44 && box.height >= 44 && box.x >= -1 &&
         box.x + box.width <= width+1 && box.y >= -1 && box.y + box.height <= height+1,
         'Visible Friends target at '+width);
-      assert.match(await tab.innerText(), /Friends/);
+      assert.equal(await tab.textContent(),'');
+      assert.equal(await tab.getAttribute('title'),'Friends');
+      assert.equal(await tab.getAttribute('aria-label'),'Friends');
+      assert.equal(await tab.getAttribute('aria-current'),null);
+      assert.ok(await tab.locator('svg[aria-hidden=true]').isVisible());
+      assert.ok(await page.locator('.academy-install-bar #friendsTab266 + #activityBell').isVisible());
       await tab.click();
       await message.waitFor();
       await friends.getByRole('button',{name:'Message OverflowFriend',exact:true}).waitFor();
       await friends.locator('[data-dm266="TestFriend"][data-unread="1"]').waitFor();
       assert.equal(await tab.getAttribute('aria-current'),'page');
+      await page.locator('#friendsTab266[data-unread="2"]').waitFor();
+      assert.equal(await tab.getAttribute('aria-description'),'2 unread messages');
       assert.equal(await page.locator(retired).count(),0);
       await fit('Friends '+width);
       const open = await clickAndWait(message,'thread');
@@ -126,5 +133,5 @@ module.exports = async function checkFriends(page, fit) {
   } finally {
     await page.unroute(path,mock);
   }
-  console.log('PASS Friends tab, private text, age acknowledgement, mute and report at 1440 and 320');
+  console.log('PASS Friends header icon, unread badge, private text, age acknowledgement, mute and report at 1440 and 320');
 };
