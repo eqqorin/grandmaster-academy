@@ -271,6 +271,7 @@ begin
  select who,'online:'||g.id,case when g.w='u:'||who then 'white' else 'black' end,'online',g.rated,
  g.seconds||'+'||g.inc,g.result,g.stamp from academy.games g
  where (g.w='u:'||who or g.b='u:'||who) and g.result in ('1-0','0-1','1/2-1/2')
+ and not exists(select from gm.games existing where existing.user_id=who and existing.match_key='online:'||g.id)
  on conflict(user_id,match_key) do nothing returning id,match_key)
  insert into gm.game_moves(game_id,ply,uci)
  select a.id,m.n,m.move from added a join academy.games g on a.match_key='online:'||g.id
@@ -280,13 +281,28 @@ revoke all on function gm.refresh245(uuid) from public,anon,authenticated;
 select gm.refresh245(u.id) from auth.users u join academy.players p on p.id='u:'||u.id;
 update gm.games t set opponent_id=o.user_id from gm.games o where o.match_key=t.match_key and t.user_id<>o.user_id;
 
+-- Abort the entire installation on incomplete source mappings.
+do $$
+begin
+ if (select count(*) from gm.lessons)<>10
+ or (select count(*) from gm.solutions)<>(select count(*)+10 from academy.rush_bank)
+ or (select count(*) from gm.lesson_progress)<>(select count(*) from gma_access.results)
+ or exists(select from academy.games g join gm.profiles p on 'u:'||p.user_id in(g.w,g.b)
+ where g.result in ('1-0','0-1','1/2-1/2') and not exists(
+ select from gm.games t where t.user_id=p.user_id and t.match_key='online:'||g.id
+ and (select count(*) from gm.game_moves m where m.game_id=t.id)=cardinality(g.moves)))
+ then raise exception 'Source reconciliation failed';end if;
+end $$;
+
 create function public.academy_records245(op text default 'read',args jsonb default '{}')
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
  me uuid:=auth.uid(); gid uuid; moves text[]; note text; target uuid; correct boolean;
 begin
  if not coalesce(gma_access.valid_user(),false) or me is null or length(args::text)>65536 then raise exception 'Session or input invalid';end if;
- perform gm.refresh245(me);
+ if op in ('read','review') or not exists(select from gm.profiles where user_id=me) then
+  perform gm.refresh245(me);
+ end if;
  if op='preference' then
   if args->>'topic' not in ('weekly_report','daily_puzzle') or jsonb_typeof(args->'enabled') is distinct from 'boolean' then raise exception 'Invalid preference';end if;
   if (args->>'enabled')::boolean then

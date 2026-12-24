@@ -86,16 +86,16 @@ insert into academy.games select gen_random_uuid(),'u:'||md5('1')::uuid,'u:'||md
 create table academy.rush_bank(id text,fen text,rating integer,phase text,line text[]);
 insert into academy.rush_bank values('fixture','fixture',800,'test',array['a1a2']);
 \ir ../database/records245.sql
-do $begin
+do $$begin
  assert (select count(*) from gm.profiles)=6;
  assert (select count(*) from gm.games)=2;
  assert (select count(*) from gm.game_moves)=4;
  assert (select count(*) from gm.lesson_progress)=(select count(*) from gma_access.results);
  assert not has_schema_privilege('authenticated','gm','usage');
  assert not has_function_privilege('anon','public.academy_records245(text,jsonb)','execute');
-end$;
+end$$;
 set local role authenticated;
-do $
+do $$
 declare a jsonb; g text; x jsonb:=jsonb_build_object('id',gen_random_uuid(),'slug','first-capture','move','d2d5','ms',201);
 begin
  perform login244(1);
@@ -114,7 +114,7 @@ begin
  assert academy_records245()->>'solved'='0';
  assert academy_records245()->>'notes' is null;
  assert academy_records245()->>'topics' is null;
-end$;
+end$$;
 reset role;
 delete from auth.sessions;
 select login244(1);
