@@ -20,6 +20,8 @@ module.exports = async function landingDialogs(browser, width) {
       return route.fulfill({path});
     });
     await page.goto(origin + '/');
+    assert.doesNotMatch(await page.content(), /id="(?:shot86|zoom86|close86)"|Zoom in|http:\/\/gmacademy\.app/i);
+    assert.ok(await page.locator('#landing86 .word86 img, [data-shot86] img').evaluateAll(images=>images.every(img=>img.src.startsWith('https://') && img.getAttribute('src').startsWith('/assets/'))));
     const dialogs = page.locator('#mateDemo, #shot86');
     assert.equal(await dialogs.count(), 0);
     assert.equal(await page.locator('.social136 a[href^="https:"][target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 5);
@@ -32,10 +34,16 @@ module.exports = async function landingDialogs(browser, width) {
         if (touch) await trigger.tap();
         else await trigger.click();
         await dialogs.waitFor({state: 'visible', timeout: 5000});
+        if (i > 0) {
+          await page.locator('#pan86 img').evaluate(img=>img.decode());
+          await page.locator('#zoom86').click();
+          assert.equal(await page.locator('#pan86.enlarge86').count(),1);
+        }
         if (escape) await page.keyboard.press('Escape');
         else if (touch) await page.touchscreen.tap(2, 2);
         else await page.mouse.click(2, 2);
         await dialogs.waitFor({state: 'detached', timeout: 5000});
+        assert.doesNotMatch(await page.content(), /id="(?:shot86|zoom86|close86)"|Zoom in/);
         assert.ok(await trigger.evaluate(node => node === document.activeElement));
       }
     }
@@ -60,6 +68,44 @@ module.exports = async function landingDialogs(browser, width) {
     assert.equal(await page.locator('#board [data-square]').count(),64);
     assert.equal(await page.locator('h1').count(),1);
     assert.ok(!requests.some(u=>u.includes('supabase.co') || u.includes('account.js') || u.includes('member220.html')));
+    assert.deepEqual(errors,[]);
+
+    const events=[];
+    await page.route('**/rpc/academy_video_*', route=>{
+      const req=route.request();
+      if (req.method()==='POST') events.push([req.url().split('/').pop(),req.postDataJSON()]);
+      return route.fulfill({status:200,headers:{
+        'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST,OPTIONS',
+        'Access-Control-Allow-Headers':'apikey,content-type,authorization'
+      },body:'null'});
+    });
+    const tagged=origin+'/?utm_source=youtube&utm_medium=organic_social&utm_campaign=academy_chess&utm_content=20261223_08_mate';
+    async function openVideo(url) {
+      await page.goto(url);
+      await page.evaluate(async()=> (await import('/video228.js')).creditVideo(null));
+    }
+    await openVideo(tagged);
+    await openVideo(tagged);
+    assert.equal(events.length,2);
+    assert.deepEqual(events[0],events[1]);
+    await openVideo(tagged.replace('youtube','tiktok'));
+    await page.evaluate(async()=> (await import('/video228.js')).creditVideo('test'));
+    assert.equal(events[3][0],'academy_video_signup228');
+    assert.equal(events[3][1].platform,'tiktok');
+    assert.deepEqual(events[2][1],events[3][1]);
+    await openVideo(tagged.replace('mate','invalid'));
+    await page.evaluate(()=>localStorage.setItem('gm-analytics115-off','1'));
+    await openVideo(tagged);
+    assert.equal(events.length,4);
+    assert.ok(!requests.some(u=>u.includes('adminVideo228.js')));
+    await page.evaluate(async()=>{
+      const fixture=document.createElement('div');
+      document.body.replaceChildren(fixture);
+      await (await import('/adminVideo228.js')).showVideos(fixture,async()=>[
+        {platform:'youtube',tag:'20261223_08_mate',visitors:40,signups:3}
+      ],'fixture');
+    });
+    assert.match(await page.locator('table').innerText(),/7\.5%/);
     assert.deepEqual(errors,[]);
   } finally {
     await page.close();

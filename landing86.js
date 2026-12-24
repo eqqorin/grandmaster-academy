@@ -409,34 +409,35 @@
   }
   el("watch90").onclick=()=>mode(false);
   el("retry90").onclick=()=>mode(true);
-  const template=el("previewTemplate");
-  const dialog=template.content.getElementById("shot86");
-  const title=template.content.getElementById("shotName86");
   root.querySelectorAll("[data-shot86]").forEach(btn=>btn.onclick=()=>{
     const image=btn.querySelector("img");
-    template.after(dialog);
-    window.publicLocale90.refresh(dialog);
-    title.textContent=btn.querySelector("[data-t]").textContent;
+    const dialog=document.createElement("dialog");
+    dialog.id="shot86";
+    dialog.setAttribute("aria-labelledby","shotName86");
+    dialog.innerHTML=`
+      <div><strong id="shotName86"></strong>
+        <button id="zoom86" aria-controls="pan86" data-t="zoom"></button>
+        <button id="close86" data-label="close" aria-label="Close">✕</button>
+      </div>
+      <div id="pan86" tabindex="0"></div>`;
+    dialog.querySelector("#shotName86").textContent=btn.querySelector("[data-t]").textContent;
+    const zoom=dialog.querySelector("#zoom86"),pan=dialog.querySelector("#pan86");
     const preview=new Image();
     preview.alt=image.alt;
     preview.src=image.src;
-    pan.replaceChildren(preview);
-    openPreview(dialog,btn,()=>{
-      resize(false);
-      pan.replaceChildren();
-      template.content.append(dialog);
-    });
+    pan.append(preview);
+    zoom.onclick=()=>{
+      zoom.dataset.t=pan.classList.toggle("enlarge86")?"fit":"zoom";
+      zoom.textContent=t(zoom.dataset.t);
+      pan.scrollTo(0,0);
+    };
+    dialog.querySelector("#close86").onclick=()=>dialog.close();
+    refresh(dialog);
+    el("gallery86").append(dialog);
+    openPreview(dialog,btn,()=>dialog.remove());
   });
-  const zoom=template.content.getElementById("zoom86"),pan=template.content.getElementById("pan86");
-  function resize(enlarge){
-    pan.classList.toggle("enlarge86",enlarge);
-    zoom.textContent=t(enlarge?"fit":"zoom");
-    pan.scrollTo(0,0);
-  }
-  zoom.onclick=()=>resize(!pan.classList.contains("enlarge86"));
-  template.content.getElementById("close86").onclick=()=>dialog.close();
   root.querySelectorAll("[data-crest]").forEach(crest=>crest.append(window.academyPiece(+crest.dataset.crest)));
-  const paint=()=>{describe();select(current);teach(lessonStep);resize(false);};
+  const paint=()=>{describe();select(current);teach(lessonStep);};
   window.addEventListener("locale90",paint);
   paint();
   if(guestRoute==="arena")startGuest(casual);
