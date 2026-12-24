@@ -18,6 +18,7 @@ const server=http.createServer((req,res)=>{
     for(const w of [390,1440])await require('./landing226.cjs')(browser,w);
     for(const w of [320,390,768,1440])await require('./home268.cjs')(browser,w);
     for(const w of [320,390,768,1440])await require('./courses240.cjs')(browser,w);
+    for(const w of [390,1440])await require('./public269.cjs')(browser,w);
     await require('./study243.cjs')(browser);
     const p=await browser.newPage();
     await p.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<!DOCTYPE html><title>Audio test</title>'}));

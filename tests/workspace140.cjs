@@ -236,6 +236,7 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await page.locator('.previewFiles184 span').count(),8);
         const box=await preview.boundingBox();
         assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
+        if(width===390||width===1024)await require("./member269.cjs")(page,assert);
         if(width<=720){
           assert.deepEqual(await page.locator('.royal-bottom button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);
           assert.ok(await page.locator('.royal-bottom [data-destination=study]').isVisible());

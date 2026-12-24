@@ -1,0 +1,66 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+module.exports = async function public269(browser, width) {
+  const origin = 'https://academy.test';
+  const page = await browser.newPage({
+    viewport: { width, height: 844 }, hasTouch: width < 800,
+    serviceWorkers: 'block', colorScheme: width < 800 ? 'light' : 'dark'
+  });
+  try {
+    await page.route('**/*', route => {
+      const u = new URL(route.request().url());
+      const path = u.pathname.slice(1) + (u.pathname.endsWith('/') ? 'index.html' : '');
+      if (u.origin !== origin || !/^(?:[\w-]+\/)*[\w.-]+$/.test(path) || !fs.existsSync(path)) return route.abort();
+      return route.fulfill({ path });
+    });
+    for (const route of ['/', '/about/', '/programs/', '/curriculum/', '/coaches/', '/features/',
+      '/learning-approach/', '/resources/', '/blog/', '/cookies/', '/contact/', '/privacy/', '/terms/']) {
+      const location = width + 'px ' + route;
+      const response = await page.goto(origin + route);
+      assert.ok(response.ok(), location);
+      const result = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const footer = document.querySelector(window.location.pathname === '/' ? '#landing86 .gmFoot269' : '.gmFoot269');
+        return {
+          theme: Array.from(document.styleSheets).some(sheet => sheet.href &&
+            new URL(sheet.href).pathname === '/academy269.css' && !sheet.disabled && sheet.cssRules.length > 0),
+          canonical: document.querySelector('link[rel="canonical"]')?.href,
+          headings: document.querySelectorAll('h1').length,
+          visible: !!footer?.getClientRects().length,
+          links: Array.from(footer?.querySelectorAll('a[href]') || [], a => a.pathname),
+          overflow: document.documentElement.scrollWidth - innerWidth
+        };
+      });
+      assert.ok(result.theme, location + ' missing Academy theme');
+      assert.equal(result.canonical, 'https://gmacademy.app' + route, location);
+      assert.equal(result.headings, 1, location + ' headline count');
+      assert.ok(await page.locator('h1').isVisible(), location + ' headline hidden');
+      assert.ok(result.overflow <= 1, location + ' overflows by ' + result.overflow + 'px');
+      assert.ok(result.visible, location + ' footer hidden');
+      for (const path of ['/contact/', '/programs/', '/cookies/']) {
+        assert.ok(result.links.includes(path), location + ' footer missing ' + path);
+      }
+      if (route === '/coaches/') {
+        const profile = page.locator('.coach-profile');
+        assert.ok(await profile.isVisible(), location);
+        assert.match(await profile.innerText(), /My Coach/i);
+        assert.match(await profile.innerText(), /automated/i);
+      }
+      if (route === '/contact/') {
+        assert.ok(await page.locator('form#contact269').isVisible(), location + ' contact form');
+      }
+      if (route === '/resources/') {
+        const link = page.locator('a[download][href="/resources/training-sheet.txt"]');
+        assert.ok(await link.isVisible(), location + ' review sheet');
+        const [download] = await Promise.all([page.waitForEvent('download', { timeout: 6000 }), link.click()]);
+        const sheet = fs.readFileSync(await download.path(), 'utf8');
+        assert.equal(sheet, fs.readFileSync('resources/training-sheet.txt', 'utf8'));
+        assert.match(sheet, /Ten-minute game review/);
+      }
+    }
+    console.log('PASS public Academy theme, navigation, coaching, contact and resource download at ' + width + 'px');
+  } finally {
+    await page.close();
+  }
+};
