@@ -95,7 +95,17 @@ async function verify(){
     status.textContent='';
     add(content,'h2',factor.secret?'Set up your authenticator':'Verify your account');
     if(factor.secret){
-      add(content,'p','In your authenticator, add a time-based account for GM Academy. Enter this setup key privately. Never send the key or codes to anyone.');
+      const svg=factor.qr;
+      if(svg){
+        const box=add(content,'div',null,'enroll247');
+        add(box,'p','On another device, open your authenticator app and scan this QR code.');
+        const image=add(box,'img');
+        image.alt='Scan with your authenticator to add GM Academy';
+        image.onerror=()=>box.remove();
+        image.src=svg;
+      }
+      add(content,'strong','Manual setup key');
+      add(content,'p','On this device, add a time-based account in your authenticator and enter the key below. Keep the QR code, key and verification codes private.');
       add(content,'code',factor.secret);
     }
     const code=input(content,'Six-digit code');
@@ -111,7 +121,7 @@ async function verify(){
       }
     },'primary');
     code.onkeydown=e=>{if(e.key==='Enter')submit.click()};
-    code.focus();button(content,'Back',()=>load());expire();
+    if(!factor.secret)code.focus();button(content,'Back',()=>load());expire();
   }catch{if(ticket===sequence){status.textContent='Authenticator unavailable. Check your connection or contact support.';button(content,'Back',()=>load())}}
 }
 function assignment(root,l,t){
