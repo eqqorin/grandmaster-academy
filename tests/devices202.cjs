@@ -3,6 +3,11 @@ const fs=require('node:fs'),http=require('node:http'),assert=require('node:asser
 const safari=process.env.ENGINE==='webkit';
 const server=http.createServer((req,res)=>{
   const file=new URL(req.url,'http://127.0.0.1').pathname.slice(1);
+  // Native downloads leave the intercepted page in Chromium. Serve the real file on loopback.
+  if(file==='resources/training-sheet.txt'){
+    res.setHeader('Content-Type','text/plain; charset=utf-8');
+    res.end(fs.readFileSync(file));return;
+  }
   if(!/^(?:push118\.js|[a-zA-Z0-9-]+\.css)$/.test(file)||!fs.existsSync(file)){
     res.writeHead(404).end();return;
   }
@@ -18,7 +23,7 @@ const server=http.createServer((req,res)=>{
     for(const w of [390,1440])await require('./landing226.cjs')(browser,w);
     for(const w of [320,390,768,1440])await require('./home268.cjs')(browser,w);
     for(const w of [320,390,768,1440])await require('./courses240.cjs')(browser,w);
-    for(const w of [390,1440])await require('./public269.cjs')(browser,w);
+    for(const w of [390,1440])await require('./public269.cjs')(browser,w,base);
     await require('./study243.cjs')(browser);
     const p=await browser.newPage();
     await p.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<!DOCTYPE html><title>Audio test</title>'}));

@@ -1,17 +1,18 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-module.exports = async function public269(browser, width) {
-  const origin = 'https://academy.test';
+module.exports = async function public269(browser, width, base) {
+  const origin = new URL(base).origin;
   const page = await browser.newPage({
     viewport: { width, height: 844 }, hasTouch: width < 800,
-    serviceWorkers: 'block', colorScheme: width < 800 ? 'light' : 'dark'
+    acceptDownloads: true, serviceWorkers: 'block', colorScheme: width < 800 ? 'light' : 'dark'
   });
   try {
     await page.route('**/*', route => {
       const u = new URL(route.request().url());
       const path = u.pathname.slice(1) + (u.pathname.endsWith('/') ? 'index.html' : '');
       if (u.origin !== origin || !/^(?:[\w-]+\/)*[\w.-]+$/.test(path) || !fs.existsSync(path)) return route.abort();
+      if (path === 'resources/training-sheet.txt') return route.continue();
       return route.fulfill({ path });
     });
     for (const route of ['/', '/about/', '/programs/', '/curriculum/', '/coaches/', '/features/',
@@ -54,6 +55,7 @@ module.exports = async function public269(browser, width) {
         const link = page.locator('a[download][href="/resources/training-sheet.txt"]');
         assert.ok(await link.isVisible(), location + ' review sheet');
         const [download] = await Promise.all([page.waitForEvent('download', { timeout: 6000 }), link.click()]);
+        assert.equal(download.suggestedFilename(), 'training-sheet.txt');
         const sheet = fs.readFileSync(await download.path(), 'utf8');
         assert.equal(sheet, fs.readFileSync('resources/training-sheet.txt', 'utf8'));
         assert.match(sheet, /Ten-minute game review/);
