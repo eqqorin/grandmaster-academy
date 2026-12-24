@@ -29,6 +29,7 @@ const groups = {
   ],
   Daily: [1, 2, 3, 5, 7, 10, 14].map((n) => [n * day, 0]),
 };
+export { groups as clockGroups };
 export function pool(s, i) {
   const length = s + 40 * i;
   return s >= day

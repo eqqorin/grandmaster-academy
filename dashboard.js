@@ -5,7 +5,7 @@ import { recallQueue,openDrill,recallStatus } from "./training.js?v=123";
 import { Chess } from "./assets/chess.mjs";
 import { signedIn } from "./account.js?v=220";
 import { quickStart, request, prepareSearch } from "./online.js?v=125";
-import { formatClock, pool } from "./clocks.js?v=94";
+import { clockGroups, formatClock, pool } from "./clocks.js?v=94";
 import { homePuzzle, nextLesson } from "./academy.js?v=170";
 import { puzzles } from "./library-data.js?v=76";
 import { books } from "./books.js?v=65";
@@ -81,27 +81,58 @@ function board(id, fen, black = false) {
 const local = key => {
   try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
 };
-let clock = 600, active = false, queues = [], named = false, player = "";
-function setClock(seconds) {
+let clock = 600, increment = 0, active = false, queues = [], named = false, player = "";
+const times = el("times232"), mode = el("mode232"), expand = el("expand232");
+const presets = [];
+for(const [label,slots] of Object.entries(clockGroups)){
+  const row=document.createElement("div"), title=document.createElement("strong");
+  row.className="pace232";
+  row.setAttribute("role","group");
+  row.setAttribute("aria-label",label);
+  title.textContent=label;
+  row.append(title);
+  for(const [s,i] of slots){
+    const button=document.createElement("button");
+    button.type="button";
+    button.dataset.seconds=s;
+    button.dataset.inc=i;
+    if(!i && [60,180,300,600].includes(s))button.className="popular232";
+    button.textContent=s>=86400?s/86400+"d":s===30?"30s":s/60+(i?"+"+i:"");
+    button.title=label+" · "+formatClock(s,i);
+    button.setAttribute("aria-label",button.title);
+    button.onclick=()=>setClock(s,i);
+    presets.push([button,s,i]);
+    row.append(button);
+  }
+  times.append(row);
+}
+expand.onclick=()=>{
+  const open=times.classList.toggle("expanded232");
+  expand.setAttribute("aria-expanded",String(open));
+  expand.textContent=open?"Fewer times":"All times";
+};
+function setClock(seconds,inc=increment) {
   clock = seconds;
-  for (const b of (globalThis.academyViews ?? document).querySelectorAll(".clocks78 button"))
-    b.setAttribute("aria-pressed", String(+b.dataset.seconds === clock));
-  const guest = !signedIn();
-  el("start78").textContent = active ? "Return to Game" : guest ? "Sign in to play online" : "Find opponent";
-  el("start78").title = active ? "Return to your current game" : "Casual · " + formatClock(clock, 0);
-  el("friend78").title = "Create a private link · " + formatClock(clock, 0);
+  increment = inc;
+  for(const [button,s,i] of presets)
+    button.setAttribute("aria-pressed",String(s===clock && i===increment));
+  const guest = !signedIn(), rated=mode.value==="rated";
+  const duration=formatClock(clock,increment);
+  el("selection232").textContent=pool(clock,increment)+" · "+duration;
+  el("start78").textContent = active ? "Return to Game" : guest ? "Sign in to play online" : rated ? "Find rated opponent" : "Find opponent";
+  el("start78").title = active ? "Return to your current game" : (rated?"Rated":"Casual")+" · "+duration;
+  el("friend78").title = "Private, unrated invitation · " + duration;
   recommend();
 }
-for (const b of (globalThis.academyViews ?? document).querySelectorAll(".clocks78 button"))
-  b.onclick = () => setClock(+b.dataset.seconds);
-el("start78").onclick = () => active ? page("online") : quickStart(clock);
-el("friend78").onclick = () => quickStart(clock, true);
+mode.onchange=()=>setClock(clock);
+el("start78").onclick = () => active ? page("online") : quickStart(clock,false,increment,mode.value==="rated");
+el("friend78").onclick = () => quickStart(clock,true,increment);
 el("me78").onclick = () => player ? window.openAcademyPlayer(player) : page("account");
 
 function recommend() {
   const available = queues.filter(q => q.until > Date.now() && (!q.handle || q.handle !== player) &&
     ((!q.rated && q.seconds < 86400) || named));
-  const row = available.find(q => q.seconds === clock && !q.inc) || available[0];
+  const row = available.find(q => q.seconds === clock && q.inc===increment && !!q.rated===(mode.value==="rated")) || available[0];
   const action = el("recAction78");
   const [bot,name,style]=dailyBot124();
   el("recommend78").dataset.bot124=active||row?"":bot;

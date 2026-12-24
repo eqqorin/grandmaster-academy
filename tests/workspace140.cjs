@@ -37,10 +37,14 @@ async function check(browser,w,homeOnly=false){
     if(p.endsWith('academy_peers142'))json={clocks:[{pool:'Rapid',rating:900,low:800,high:1199,me:{games:10,score:65,draws:10,mated:20,turns:34},peers:{players:6,score:51,draws:12,mated:34,turns:39}}]};
     if(p.endsWith('academy_game_log'))json={games:[{id:'fixture-personal-1',stamp:new Date().toISOString(),side:'w',rated:true,moves:['e2e4','d7d5','e4d5'],result:'1-0',opponent:'Archive test'}],more:false};
     if(p.endsWith('academy_membership'))json={verified:true,handle:'Tester'};
-    if(process.env.LAYOUT201&&p.endsWith('academy_admin_summary'))json=fixtureAdmin?{role:"admin",
+    if((homeOnly||process.env.LAYOUT201)&&p.endsWith('academy_admin_summary'))json=fixtureAdmin?{role:"admin",
       online:13,members:11,playing:2,waiting:1,newAccounts:9,synced:8,accounts:180,profiles:176,saved:170,
       results:{today:5,total:522,rated:399,draws:17,mates:73,timeouts:21},regions:{US:11,FR:3}
     }:null;
+    if(homeOnly&&fixtureAdmin&&p.endsWith('academy_retention125'))json={
+      from:'2026-12-01',to:'2026-12-23',active:4,today:1,returning:2,features:[],returnFeatures:[],exits:[],
+      session:{ongoing:0,home:0,browsed:2,started:1,completed:1}
+    };
     if(process.env.LAYOUT201&&p.endsWith('academy_server130'))json={maxClients:100,clients:11,age:5,
       sample:new Date().toISOString(),lastScanTick:new Date().toISOString(),dbBytes:10485760,pending:0};
     if(p.endsWith('academy_study140')&&req.method()==='POST'){
@@ -121,12 +125,22 @@ async function check(browser,w,homeOnly=false){
         assert.equal(await lobby169.evaluate(el=>getComputedStyle(el).position),'static');
         assert.ok((await lobby169.boundingBox()).height>=44);
         const controls=page.locator('.clocks78 button');
-        assert.equal(await controls.count(),3);
+        const expand=page.locator('#expand232');
+        const compact=await expand.isVisible();
+        assert.equal(await controls.count(),25);
+        if(compact){
+          assert.deepEqual(await page.locator('.clocks78 button:visible').allTextContents(),['1','3','5','10']);
+          await expand.click();
+        }
+        assert.equal(await page.locator('.clocks78 button:visible').count(),25);
+        await fit('Clock grid '+width);
         for(const clock of await controls.all()){
           await clock.scrollIntoViewIfNeeded();
           await clock.click();
           assert.equal(await clock.getAttribute('aria-pressed'),'true');
         }
+        assert.equal(await page.locator('.clocks78 button[aria-pressed=true]').count(),1);
+        if(compact)await expand.click();
         const pass=await page.evaluate(()=>{
           const chat=document.querySelector('#showLobby96').getBoundingClientRect();
           const panel=document.querySelector('#gate124').getBoundingClientRect();
@@ -178,9 +192,22 @@ async function check(browser,w,homeOnly=false){
       await btn(hub,'+ New study').waitFor({state:'visible'});
       await page.locator('.homeLink77').click();
       await lobby169.waitFor();
-      await page.locator('.clocks78 button[data-seconds="600"]').click();
+      await page.locator('.clocks78 button[data-seconds="600"][data-inc="0"]').click();
       await page.evaluate(()=>page('study'));
       await btn(hub,'+ New study').waitFor({state:'visible'});
+      fixtureAdmin=true;
+      await page.evaluate(()=>page('account'));
+      await page.locator('#adminPanel > summary').click();
+      for(const size of [390,1280]){
+        await page.setViewportSize({width:size,height:850});
+        await page.locator('[data-open115=analytics]').click();
+        await page.locator('#admin115[open] .usageResults115 .metric115').first().waitFor();
+        await page.keyboard.press('Escape');
+        await page.locator('#admin115').waitFor({state:'detached'});
+      }
+      fixtureAdmin=false;
+      await page.evaluate(()=>page('home'));
+      await page.locator('#adminPanel').waitFor({state:'detached'});
       assert.deepEqual(errors,[]);
       console.log('PASS responsive home and chat',w);return;
     }

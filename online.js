@@ -4,7 +4,7 @@ import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=196";
 import {shareCard} from "./training.js?v=123";
 import {setupContact} from "./contact.js?v=123";
 import {monitor,clockFilter} from "./speed196.js";
-import {pool,setupClocks,formatClock} from "./clocks.js?v=94";
+import {clockGroups,pool,setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=139";
 import { Chess } from "./assets/chess.mjs";
 import { access, currentAccess, signedIn } from "./account.js?v=220";
@@ -656,12 +656,13 @@ export function prepareSearch({seconds,inc,rated}) {
   searchPreset = {seconds,inc,rated};
   page("online");
 }
-// Quick starts are explicit, casual actions. Refresh the lobby first so a
+// Quick starts require an explicit Home action. Refresh the lobby first so a
 // pending match or an invitation takes priority. Never auto-queue on a URL.
-export function quickStart(seconds, friend = false) {
-  if (![300, 600, 259200].includes(seconds) || window.inMatch || visible) return;
-  if (seconds >= 86400 && !signedIn()) return page("account");
-  searchPreset = { seconds, inc: 0, rated: false, start: friend ? "invite" : "casual",
+export function quickStart(seconds, friend = false, inc = 0, rated = false) {
+  if (window.inMatch || visible || !clockGroups[pool(seconds,inc)]?.some(([s,i])=>s===seconds && i===inc)) return;
+  if (!signedIn()) return page("account");
+  const ranked = !friend && rated === true;
+  searchPreset = { seconds, inc, rated: ranked, start: friend ? "invite" : ranked ? "rated" : "casual",
     requested: Date.now(), member: signedIn() };
   page("online");
 }
@@ -710,7 +711,7 @@ function showLobby(data) {
     }
     if (start && runningOp === "lobby" && member === signedIn() && !document.hidden &&
         !queued && Date.now() - requested < 10000 && !el("roomCode").value) {
-      queued = {op: start === "invite" ? "friend" : "queue", args:{seconds,inc,rated:false}, epoch};
+      queued = {op: start === "invite" ? "friend" : "queue", args:{seconds,inc,rated:start==="rated" && rated===true}, epoch};
       return;
     }
     status("Clock set. Select " + action.textContent + " to continue.");

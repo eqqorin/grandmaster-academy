@@ -211,3 +211,50 @@ body.member94[data-ui="light"] #home #dashboard62 #recommend78 {
 body.member94[data-ui="light"] #home #dashboard62 #recommend78 :is(#recHeading78,#recTag78) {color:var(--ui-accent)!important}
 body.member94[data-ui="light"] #home #dashboard62 #recommend78 #recClock78 {color:var(--ui-muted)!important}
 #settings #appearance231 {scroll-margin-block-start:96px}
+
+/* Home uses the same clock presets and pool names as Play Online. */
+body[data-ui] #home #dashboard62 .playStage184 .quickEntry79 {
+ display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:center;
+}
+#home .matchHead232,#home .summary232 {display:flex;align-items:center;justify-content:space-between;gap:8px}
+body[data-ui] #home #dashboard62 .playStage184 .quickEntry79 .matchHead232 h1 {
+ position:static;clip-path:none;overflow:visible;width:auto;height:auto;margin:0!important;font-size:clamp(24px,3cqw,36px)!important
+}
+#home #dashboard62 #mode232 {
+ width:auto;min-width:104px;min-height:44px;padding:6px 24px 6px 12px;font-size:15px;border-radius:8px
+}
+#home #times232 {display:grid;grid-template-columns:1fr;gap:9px;margin:0}
+#home .pace232 {display:flex;gap:5px;align-items:center;min-width:0}
+#home .pace232 strong {width:clamp(72px,7cqw,90px);font-size:14px;color:var(--ui-muted);font-weight:600}
+body[data-ui] #home #dashboard62 #times232 button {
+ flex:1 1 0;min-width:0;width:auto;min-height:44px;padding:4px 0;
+ font:600 15px/1.2 var(--studio-font);font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body[data-ui] #home #dashboard62 #times232 button:is(:hover,:focus-visible) {border-color:var(--ui-accent)!important}
+body[data-ui] #home #dashboard62 #times232 button[aria-pressed=true] {
+ background:var(--soft94)!important;box-shadow:inset 0 0 0 1px var(--ui-accent)!important
+}
+#home .summary232 {font-size:14px;color:var(--ui-muted)}
+#home #expand232 {display:none}
+body[data-ui] #home #dashboard62 #start78 {margin:0!important}
+@container (width < 980px) {
+ #home .pace232 {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #home .pace232 strong {grid-column:1/-1;width:auto;font-size:13px}
+ #home .pace232:first-child,#home .pace232:nth-child(3) {grid-template-columns:repeat(4,minmax(0,1fr))}
+ #home .pace232:last-child {grid-template-columns:repeat(7,minmax(0,1fr))}
+ body[data-ui] #home #dashboard62 #times232 button {font-size:13px}
+}
+@container (width < 720px) {
+ body[data-ui] #home #dashboard62 .playStage184 .quickEntry79 {gap:5px}
+ body[data-ui] #home #dashboard62 .playStage184 .quickEntry79 .matchHead232 h1 {font-size:21px!important}
+ #home #dashboard62 #mode232 {min-width:90px;font-size:14px}
+ #home #times232:not(.expanded232) {grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #home #times232:not(.expanded232) .pace232 {display:contents}
+ #home #times232:not(.expanded232) :is(strong,button:not(.popular232)) {display:none}
+ #home #times232:not(.expanded232) .popular232::after {content:" min"}
+ #home .summary232 {font-size:13px;line-height:1.2}
+ body[data-ui] #home #dashboard62 #expand232 {
+  display:block;background:none!important;color:var(--ui-accent)!important;border:0!important;
+  padding:0 3px;min-height:44px;font-size:14px;white-space:nowrap;box-shadow:none!important
+ }
+}
