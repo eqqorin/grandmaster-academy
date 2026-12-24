@@ -68,7 +68,7 @@ export function squareDescription(square,name,classes,blind=false){
   else if(name===square)text.push('Empty square');
   if(!blind){
     if(classes.includes('selected')||classes.includes('chosen'))text.push('Selected square');
-    if(classes.includes('legal')||classes.includes('st-legal')||classes.includes('target'))text.push('Legal move target');
+    if(classes.includes('legal')||classes.includes('st-legal')||classes.includes('c14-target')||classes.includes('target'))text.push('Legal move target');
     if(classes.includes('last'))text.push('Last move square');
   }
   return text.join('. ');

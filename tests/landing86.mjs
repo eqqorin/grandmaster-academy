@@ -10,6 +10,9 @@ const at=(game,n)=>assert.equal(game.fen().split(" ")[0],positions[n]);
 at(game,0);
 const replay=new Chess(game.fen());
 game.move("Nf6");at(game,1);
+const targets=JSON.parse(script.split("const mateTargets=")[1].split(";")[0]);
+assert.deepEqual(Object.entries(targets).flatMap(([from,list])=>list.split(" ").map(to=>from+to)).sort(),
+  game.moves({verbose:true}).map(move=>move.lan).sort());
 assert(game.moves().includes("Qxf7#"));
 game.move("Qxf7#");at(game,2);
 assert(game.isCheckmate());

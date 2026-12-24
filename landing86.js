@@ -190,7 +190,20 @@
     const status=dialog.querySelector("#mateStatus");
     const reset=dialog.querySelector("#resetMate");
     const names=["king","queen","rook","bishop","knight","pawn"];
+    // Fixed diagram. Verify against chess.js in tests/landing86.mjs so the
+    // public puzzle needs no member code or engine download.
+    const mateTargets={"h5":"g6 f7 h6 h7 h4 h3 g4 f3 e2 d1 g5 f5 e5","c4":"b5 a6 d5 e6 f7 d3 e2 f1 b3","a2":"a3 a4","b2":"b3 b4","c2":"c3","d2":"d3 d4","f2":"f3 f4","g2":"g3 g4","h2":"h3 h4","b1":"a3 c3","e1":"e2 f1 d1","g1":"e2 f3 h3"};
     let selected,solved;
+    function showTargets(origin){
+      const moves=mateTargets[origin]?.split(" ")||[];
+      for(const cell of board.children){
+        const button=cell.querySelector("button");
+        const legal=moves.includes(cell.dataset.at);
+        button.classList.toggle("legal",legal);
+        if(legal)button.setAttribute("aria-description","Legal move target");
+        else button.removeAttribute("aria-description");
+      }
+    }
 
     function play(button){
       if(solved)return;
@@ -199,6 +212,7 @@
       if(button.dataset.white){
         selected=button===selected?null:button;
         if(selected)selected.setAttribute("aria-pressed","true");
+        showTargets(selected?square:null);
         status.textContent=selected?square+" selected. Choose a destination.":"Choose a white piece.";
         return;
       }
@@ -211,6 +225,7 @@
         reset.focus({preventScroll:true});
       }else{
         selected=null;
+        showTargets(null);
         status.textContent="Try again. Which piece can give mate?";
       }
     }

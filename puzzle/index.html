@@ -34,6 +34,8 @@
   <script defer src="../theme201.js"></script>
   <link rel="stylesheet" href="../fit203.css">
   <script defer src="../fit203.js"></script>
+  <link rel="stylesheet" href="../move-guides225.css">
+  <script type="module" src="../move-guides225.js"></script>
 </head>
 <body class="page201 puzzle201" hidden>
   <header>
@@ -65,6 +67,7 @@
           <button id="retry">Try again</button>
           <button class="gold" id="next">Next puzzle</button>
         </div>
+        <button type="button" data-draw-for="board" aria-pressed="false">Draw arrow</button>
         <button id="share" hidden>Challenge a friend</button>
         <div id="manual" hidden><label>Puzzle link<input readonly id="link"></label></div>
         <p id="message" role="status"></p>

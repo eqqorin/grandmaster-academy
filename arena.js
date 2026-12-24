@@ -1089,6 +1089,7 @@ try {
       b.textContent = p
         ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type]
         : "";
+      b.dataset.square = s;
       b.setAttribute("aria-label", squareLabel(s, p));
       if (targets.includes(s)) b.classList.add("legal");
       if (last && [last.from, last.to].includes(s)) b.classList.add("last");

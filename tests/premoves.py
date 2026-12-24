@@ -34,8 +34,13 @@ with sync_playwright() as p:
     for method in ['Escape','Cancel','right']:
         tap('liveBoard','g1f3')
         expect(a.locator('#liveBoard .preSquare')).to_have_count(2)
+        if method=='Cancel':
+            a.click('[data-draw-for="liveBoard"]')
+            a.drag_and_drop('#liveBoard [data-square="b1"]','#liveBoard [data-square="c3"]')
+            expect(a.locator('#liveBoard')).to_have_attribute('data-sketch','57-42')
+            expect(a.locator('#liveBoard .preSquare')).to_have_count(2)
         if method=='Escape':a.keyboard.press('Escape')
-        elif method=='Cancel':a.click('#liveBoard + .premoveBar button')
+        elif method=='Cancel':a.click('#boardPanel .premoveBar button')
         else:a.click('#liveBoard',button='right')
         expect(a.locator('#liveBoard .preSquare')).to_have_count(0)
     tap('liveBoard','g1f3')

@@ -30,7 +30,7 @@ assert.equal(host.querySelectorAll('.sq').length,64);
 move('e2','e4','e7','e5');
 assert.deepEqual(pos.history,['e4','e5']);
 press('← Back');move('c7','c5');input(0,'Sicilian');press('Arrow');move('c5','d4');press('Circle');move('d4');
-assert.deepEqual(saved.chapters[0].root.kids[0].kids[1].marks,['Gc5d4','Gd4']);
+assert.deepEqual(saved.chapters[0].root.kids[0].kids[1].marks,['Yc5d4','Yd4']);
 assert.equal(saved.chapters[0].root.kids[0].kids[1].note,'Sicilian');
 press('Make main line');press('Ask coach');
 assert.deepEqual(ask.history,['e4','c5']);
