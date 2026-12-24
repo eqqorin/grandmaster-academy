@@ -307,6 +307,14 @@ async function check(browser,w,homeOnly=false){
             });
         });
         assert.ok(pass,'Weekly Five overlap at '+width);
+        assert.ok(await page.locator('#ways115').evaluate(row=>{
+          const bounds=row.parentElement.getBoundingClientRect();
+          return [...row.querySelectorAll('button')].filter(e=>e.getClientRects().length).every(e=>{
+            const box=e.getBoundingClientRect();
+            return box.left>=bounds.left-1&&box.right<=bounds.right+1&&box.bottom<=bounds.bottom+1&&
+              box.top>=bounds.top-1&&e.scrollWidth<=e.clientWidth+2;
+          });
+        }),'All community controls fit at '+width);
       }
       await page.setViewportSize({width:320,height:620});
       await shortcut265.click();

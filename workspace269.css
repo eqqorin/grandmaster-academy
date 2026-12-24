@@ -132,7 +132,7 @@ body.gm-member-home #home #dashboard62 .links78 button>[data-art],body.gm-member
 #home #dashboard62 .play78 .links78 button:nth-child(5){--icon269:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207V2m-1.5%200h3M6%207h12q2%200%202%202v9q0%202-2%202H6q-2%200-2-2V9q0-2%202-2ZM8.5%2011.5v2m7-2v2M10%2017h4M2%2012v3m20-3v3%22%2F%3E%3C%2Fsvg%3E")}
 body.gm-member-home #home #dashboard62 .links78 button:hover{color:#845923!important;text-decoration:underline;text-underline-offset:4px}
 body.gm-member-home #home #dashboard62 .play78 #coach124:not([hidden]){padding:24px 3%;margin:22px 0 0;border-block:1px solid var(--ui-line)!important;border-radius:0!important;background:#f3eee3!important}
-body.gm-member-home #home #dashboard62 #gate124{box-sizing:border-box;padding:0 12px;background:#f4efe5!important;border-radius:8px!important;border:1px solid var(--ui-line)!important;overflow:visible!important}
+body.gm-member-home #home #dashboard62 #gate124{box-sizing:border-box;padding:0 12px;background:#f4efe5!important;border-radius:8px!important;border:1px solid var(--ui-line)!important;min-width:0}
 body.gm-member-home #home #dashboard62 #gate124 #ways115:not([hidden]){position:static;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 12px;margin:0!important;padding:7px 0!important}
 body.gm-member-home #home #dashboard62 #gate124 #ways115 button:not([hidden]){position:static!important;inset:auto!important;min-height:44px!important;max-width:100%;width:auto;min-width:0;flex:0 1 auto;color:#423622!important;background:none!important;box-shadow:none!important;border:0!important;font:570 14px/1.25 var(--gm-sans)!important;padding:5px 8px!important}
 body.gm-member-home #home #dashboard62 #gate124 #ways115 button span{color:inherit!important}
@@ -641,4 +641,28 @@ body.gm-member-home #home #dashboard62 .playStage184 #timeForm235 button{padding
  }
  body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79 .mode269{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79 .mode269 #mode232{min-width:0!important}
+}
+
+/* The community row stands alone below the play area. Its controls share
+   the available width, including the live count at the end of the row. */
+body.gm-member-home #home #dashboard62 #gate124::before,
+body.gm-member-home #home #dashboard62 #gate124::after{content:none}
+body.gm-member-home #home #dashboard62 #gate124 #ways115:not([hidden]){
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.8fr);
+ gap:3px 4px;width:100%;max-width:100%;box-sizing:border-box;border-top:none;
+}
+body.gm-member-home.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not([hidden]):is(#live124,#weeklyShortcut265,button){
+ grid-column:auto;grid-row:auto;position:static!important;justify-content:center;margin:0!important;
+ box-sizing:border-box;min-width:0!important;width:100%;padding-inline:3px!important;white-space:normal;
+ overflow-wrap:anywhere;align-self:stretch;height:auto
+}
+body.gm-member-home #home #dashboard62 #gate124 #ways115 button span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:900px){
+ body.gm-member-home #home #dashboard62 #gate124 #ways115:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.gm-member-home.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:is(#live124,#weeklyShortcut265):not([hidden]){grid-column:span 2;grid-row:2}
+}
+@media(max-width:520px){
+ body.gm-member-home.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not([hidden]):is(#live124,#weeklyShortcut265,button){
+  flex-direction:column;gap:4px;font-size:clamp(11.5px,3.4vw,14px)!important;padding-inline:0!important
+ }
 }
