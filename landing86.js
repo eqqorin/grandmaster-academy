@@ -322,7 +322,9 @@
       });
       // WebKit needs fresh Chessground bounds after crossing a dialog boundary.
       draw(solved);
-      (solved?reset:board.querySelector('[tabindex="0"]')).focus({preventScroll:true});
+      // Keep keyboard focus on the close control until the player tabs into the board.
+      // A focused square intentionally swaps Chessground for the keyboard layer.
+      close.focus({preventScroll:true});
     };
 
     el("start240").addEventListener("click",()=>dialog.closest("dialog")?.close());
