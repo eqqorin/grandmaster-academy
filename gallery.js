@@ -87,6 +87,7 @@ function draw(g) {
   for (const u of g.moves) chess.move(u);
   const history=chess.history({verbose:true}), last=history.at(-1);
   renderBoard(el("watchBoard"),chess,last,flip,"Spectator board");
+  window.ground233?.(el("watchBoard"),chess,flip,last,{locked:true});
   const moves=el("watchHistory");
   moves.textContent=history.map((m,i)=>(i%2?"":(1+i/2)+". ")+m.san).join(" ")||"Waiting for the first move.";
   moves.scrollTop=moves.scrollHeight;

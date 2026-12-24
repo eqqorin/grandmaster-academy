@@ -227,13 +227,14 @@
               openingPieceNames[p.type]
             : "empty"),
       );
+      if (p?.type==="k" && p.color===g.turn() && g.isCheck()) d.classList.add("check233");
       if (sq === m?.from || sq === m?.to) d.classList.add("move70");
       if (i >= 56) add(d, "span", sq[0], "coord file71");
       if (i % 8 === 7) add(d, "span", sq[1], "coord rank71");
       if (sq === m?.to && mark) add(d, "span", mark, "mark70");
     }
     E("threat85")?.remove();
-    drawArrow(m);
+    drawArrow(r.label || best || branch>=0 ? m : null);
     const lesson=E("consequence85");lesson.replaceChildren();
     lesson.hidden=!r.label;
     if(r.label){

@@ -271,6 +271,7 @@
         return;
       }
       if(selected.parentElement.dataset.at==="h5" && square==="f7"){
+        window.academySound?.play("win");
         draw(true);
         window.inviteGuest230?.(status.parentElement);
         reset.focus({preventScroll:true});
@@ -286,9 +287,12 @@
       selected=null;
       fill(board,diagrams[won?2:1],won?"h5f7":"g8f6",false);
       status.textContent=won?"4. Qxf7# · "+t("mate")+"!":"Choose a white piece, then its destination.";
+      const diagram=diagrams[won?2:1];
+      const expanded=diagram.replaceAll("/","").replace(/\d/g,n=>".".repeat(+n));
+      const expand233=Object.fromEntries([...expanded].map((v,i)=>["abcdefgh"[i%8]+(8-(i>>3)),v]));
       for(const cell of board.children){
         const piece=cell.querySelector("svg");
-        const index=piece?Number(piece.dataset.sculpt):-1;
+        const index=piece?kind.indexOf(expand233[cell.dataset.at]):-1;
         const white=index>=0 && index<6;
         const button=node("button");
         const description=piece?(white?"White ":"Black ")+names[index%6]:"empty";
@@ -302,6 +306,11 @@
         button.onclick=()=>play(button);
         cell.append(button);
       }
+      import("./assets/chess.mjs").then(({Chess})=>{
+        if(solved!==won || !board.isConnected)return;
+        const position=new Chess(diagram+(won?" b":" w")+" KQkq - 0 4");
+        window.ground233?.(board,position,false,won?{from:"h5",to:"f7"}:{from:"g8",to:"f6"},{locked:won});
+      }).catch(()=>{}); // Keep the fixed keyboard diagram when offline.
     }
     // One tab stop for the board. Arrow keys move between squares.
     board.onkeydown=event=>{

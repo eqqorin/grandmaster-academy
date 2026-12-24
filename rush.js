@@ -135,6 +135,7 @@ function next() {
 function draw() {
   const black = row[1].split(" ")[1] === "b";
   const last=game.history({verbose:true}).at(-1);
+  window.ground233?.(root,game,black,last,{locked:game.turn()!==(black?"b":"w")});
   const orientation=black?"b":"w";
   if(root.children.length!==64||root.dataset.rushOrientation187!==orientation){
     const fragment=document.createDocumentFragment();

@@ -1,7 +1,7 @@
 (() => {
   const E = id => (globalThis.academyViews ?? document).getElementById(id);
   const board = window.academyBoardTheme;
-  const defaults = {...board.defaults, piece:"vector", coords:"on", palette:"standard"};
+  const defaults = {...board.defaults, coords:"on", palette:"standard"};
   let cfg = {...defaults, ...board.read()};
   if(cfg.piece==="royalStaunton")cfg.piece="royal3d";
   const chars = "♔♕♖♗♘♙♚♛♜♝♞♟",
@@ -157,15 +157,25 @@
     E("coordChoice").value = cfg.coords;
     E("paletteChoice").value = cfg.palette;
     all();
+    window.refreshGround233?.();
     if (!save) return;
     try {
       localStorage.setItem(board.key, JSON.stringify(cfg));
+      window.dispatchEvent(new Event("save85"));
       E("appearanceStatus").textContent = "Appearance saved on this device.";
     } catch {
       E("appearanceStatus").textContent =
         "Appearance applied; browser storage unavailable.";
     }
   }
+  window.saveAppearance233 = patch => {
+    Object.assign(cfg,patch);
+    if(Object.keys(patch).every(k=>k==="audio")){
+      try{localStorage.setItem(board.key,JSON.stringify(cfg));window.dispatchEvent(new Event("save85"))}catch{}
+    } else apply();
+  };
+  for(const [key,[name]] of Object.entries(board.curated).reverse())
+    E("themeChoice").prepend(new Option(name,key));
   E("pieceChoice").add(new Option("Royal Staunton 3D","royal3d"));
   E("pieceChoice").add(new Option("Royal Staunton — Gold & Obsidian","royalStaunton"));
   for(const [key,name] of Object.entries(window.academyFamilies)) E("pieceChoice").add(new Option(name+" · 2D",key));
@@ -207,7 +217,7 @@
       apply();
     };
   E("appearanceReset").onclick = () => {
-    cfg = { ...defaults };
+    cfg = { ...defaults, audio:cfg.audio };
     apply();
   };
   // The custom editor keeps a piece slot in every square. Reuse the cached

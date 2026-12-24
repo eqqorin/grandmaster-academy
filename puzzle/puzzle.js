@@ -79,6 +79,7 @@ function draw() {
     tile.onclick = () => select(s);
     board.append(tile);
   }
+  window.ground233?.(board,game,side==="b",last,{locked:done||game.turn()!==side});
   el("finish").hidden = !done;
 }
 function select(s) {

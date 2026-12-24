@@ -106,3 +106,69 @@ const heritagePiece = (ix, minimal) => {
     return cache.get(key).cloneNode(true);
   };
 })();
+
+// K Q R B N P, then the same six in black. Local gradient IDs survive
+// independent rendering in dialogs, detached views and multiple boards.
+(() => {
+  const legacy = window.academyPiece;
+  const styles = window.academyCraft = {
+    staunton: "Tournament Staunton", marble: "Royal Marble", wood: "Grandmaster Wood"
+  };
+  Object.assign(window.academyFamilies, styles);
+  const palettes = {
+    staunton: [["#fff","#fffdf5","#d4d3cc"],["#464956","#252735","#10111b"]],
+    marble: [["#fffefa","#f8f0dc","#c3b49e"],["#697482","#323946","#111721"]],
+    wood: [["#fff1d9","#f3dfc1","#bc8857"],["#895438","#3b2314","#23140f"]]
+  };
+  const heads = [
+    "M20.7 3h3.6v4h4v3.3h-4v6h-3.6v-6h-4V7h4Z M14 26C1 15 13 9 22.5 18C32 9 44 15 31 26Z",
+    "M12 26L5 11L15 19L14 8L20 17L22.5 5L25 17L31 8L30 19L40 11L33 26Z",
+    "M10 7H16V13H20V7H25V13H29V7H35V18L30 22H15L10 18Z",
+    "M22.5 7C17 12 6 20 16 27H29C39 20 28 12 22.5 7Z",
+    "M11 35C12 29 22 26 23 20L15 24L11 28L6 25L8 20L15 12L14 6L20 9L23 5L25 9C35 11 39 24 36 35Z",
+    "M18 24C10 19 14 10 22.5 10C31 10 35 19 27 24Z"
+  ];
+  const details = [
+    "M22.5 18V24M12 17Q11 20 15 23M33 17Q34 20 30 23",
+    "M13 24Q22 21 32 24", "M11 18H34M16 11V15M29 11V15",
+    "M28 13L21 21M17 24H28", "M25 12Q34 17 32 31M16 16L18 15M10 23L11 22",
+    "M17 17Q18 13 22 13"
+  ];
+  const initial = window.academyBoardTheme?.read().piece || "staunton";
+  let serial = 0;
+  window.academyPiece = (ix,...args) => {
+    const style = document.body?.dataset.pieceStyle || initial;
+    if (!Object.hasOwn(styles,style) || !(ix>=0 && ix<12)) return legacy(ix,...args);
+    const black=ix>=6, k=ix%6, marble=style==="marble", wood=style==="wood";
+    const [shine,mid,shade]=palettes[style][+black];
+    const edge=wood?"#30190f":"#141824", accent=black?(wood?"#e3ae76":"#dce3ee"):edge;
+    const id="finish233-"+(++serial);
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 45 45");
+    svg.setAttribute("aria-hidden","true");
+    svg.dataset.family=style;
+    svg.dataset.sculpt=ix;
+    svg.dataset.man=(black?"b":"w")+"KQRBNP"[k];
+    const y=[26,26,22,27,0,24][k], x=[14,12,15,16,0,18][k];
+    const stem=k===4?"":marble?
+      `M${x} ${y}H${45-x}L34 36H11Z`:
+      `M${x} ${y}H${45-x}Q${43-x} 32 34 36H11Q${x+2} 32 ${x} ${y}Z`;
+    const base=marble?"M10 35H35L38 40H7Z":wood?
+      "M10 34H35V37Q39 37 38 41H7Q6 37 10 37Z":"M11 35H34Q38 35 38 41H7Q7 35 11 35Z";
+    const crown=k===1?(marble?"M12 26L6 10L17 18L22.5 4L28 18L39 10L33 26Z":
+      "M12 26Q8 14 5 11L15 19L14 8L20 17L22.5 5L25 17L31 8L30 19L40 11Q37 14 33 26Z"):heads[k];
+    const beads=k===3?[[22.5,6]]:k===1&&!marble?[[5,11],[14,8],[22.5,5],[31,8],[40,11]]:[];
+    svg.innerHTML=`<defs><linearGradient id="${id}" x2="1" y2=".24">
+      <stop stop-color="${mid}"/><stop offset=".28" stop-color="${shine}"/>
+      <stop offset=".55" stop-color="${mid}"/><stop offset=".91" stop-color="${shade}"/>
+      <stop offset="1" stop-color="${shine}"/></linearGradient></defs>
+      <g fill="url(#${id})" stroke="${edge}" stroke-width="${marble?1.3:1.65}" stroke-linejoin="round" stroke-linecap="round">
+      ${stem?'<path d="'+stem+'"/>':""}<path d="${crown}"/>
+      ${beads.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="${k===3?2.6:1.95}"/>`).join("")}
+      <path d="${base}"/>
+      <path fill="none" stroke="${accent}" stroke-width="1.45" d="${details[k]} ${y?`M${x+1} ${y+1}H${44-x}`:""}"/>
+      <path fill="none" stroke="${black?accent:"#fff"}" opacity=".75" stroke-width=".95" d="M11 36.7H34"/>
+      ${wood?`<path fill="none" stroke="${accent}" opacity=".65" stroke-width=".8" d="M10 39H35 ${k===4?"M27 14Q32 22 29 32M24 26L19 32":"M18 30Q22 28 28 30M16 33Q22 31 29 33"}"/>`:""}</g>`;
+    return svg;
+  };
+})();

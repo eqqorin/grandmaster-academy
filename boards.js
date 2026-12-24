@@ -275,7 +275,7 @@ window.addEventListener("pointerup",e=>{
     selection="";draw();
   }else if(g.from!==to){
     const legal=game.moves({square:g.from,verbose:true});
-    if(!legal.some(m=>m.to===to))return;
+    if(!legal.some(m=>m.to===to))return window.academySound?.play("illegal");
     selection=g.from;tap(squareIndex(to),legal);
   }
 },true);
@@ -311,6 +311,7 @@ function draw() {
           : (n < 6 ? " white " : " black ") +
             ["king", "queen", "rook", "bishop", "knight", "pawn"][n % 6]),
     );
+    b.classList.toggle("check233", !edit && n>=0 && n%6===0 && game.turn()===(n===0?"w":"b") && game.isCheck());
     b.classList.toggle("selected", s === selection);
     b.classList.toggle(
       "legal",
