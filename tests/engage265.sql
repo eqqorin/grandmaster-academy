@@ -1,7 +1,6 @@
 -- CI only inside the learning244 rollback transaction. No external sender is available.
 alter table auth.users add column if not exists email text;
 update auth.users set email='practice'||substr(id::text,1,8)||'@example.invalid';
-create table academy.adult_checks131(user_id uuid primary key,status text not null,expires_at timestamptz,changed_at timestamptz default now());
 \ir ../database/campaigns265.sql
 savepoint mail_tests265;
 set local role authenticated;

@@ -100,7 +100,7 @@ export function mountCampaigns(root,{rpc,current}){
     add(panel,'p','From Grandmaster Academy · Eqqorin@gmail.com','mailLimit265');
     const notice=copy=>add(panel,'p',copy,'mailNotice265');
     if(!state.eligible){
-      notice('Study emails are for adults aged 18 or older with a verified account email. Live ID checks are currently unavailable.');
+      notice('Study emails are for adults aged 18 or older with a verified account email. The same approval lets you enter the weekly standings.');
       const group=add(panel,'div',null,'mailEligibility265');
       if(state.pending){
         add(group,'p','Adult eligibility review pending. This request does not subscribe you to email.');

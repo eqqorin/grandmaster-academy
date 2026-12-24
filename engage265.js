@@ -105,7 +105,7 @@ function adminRequests(parent,current){
    const data=await rpc(op,args);
    if(!valid()||id!==seq||!Array.isArray(data.rows))return;
    note.textContent='Study email delivery is '+(data.delivery?'enabled.':'paused.')+' This review covers study emails and rankings only.';
-   add(panel,'p','Confirm age 18+ only from an established, verified relationship. A player’s claim alone is insufficient. Never collect identity documents here. Approval expires after one year and does not enable voice.');
+   add(panel,'p','Confirm age 18+ only from an established, verified relationship. A player’s claim alone is insufficient. Never collect identity documents here. Approval expires after one year.');
    if(!data.rows.length)add(panel,'p','No pending requests or active staff approvals.');
    for(const row of data.rows){
     const entry=add(panel,'section',null,'decision265');

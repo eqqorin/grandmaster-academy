@@ -111,15 +111,15 @@ begin
  end if;
  if not e.sharing then return merged;end if;
  with standings as (
-   select a.pupil,a.alias,a.score,rank() over(order by a.score desc) as placing,
+   select a.pupil,a.alias,a.score,rank() over(order by a.score desc) as score_rank,
           row_number() over(order by a.score desc,a.alias) as ordinal,count(*) over() as n
    from gma_next.league_entries265 a
    join auth.users u on u.id=a.pupil
    where a.week=wk and a.sharing and a.attempts=5 and gma_next.adult265(a.pupil)
     and u.deleted_at is null and (u.banned_until is null or u.banned_until<=now())
  )
- select jsonb_agg(jsonb_build_object('alias',alias,'score',score,'rank',placing) order by ordinal),
-   max(placing) filter(where pupil=me)
+ select jsonb_agg(jsonb_build_object('alias',alias,'score',score,'rank',score_rank) order by ordinal),
+   max(score_rank) filter(where pupil=me)
  into leaders,personal from standings where n>=10 and (ordinal<=30 or pupil=me);
  return merged||jsonb_build_object('leaders',coalesce(leaders,'[]'::jsonb),'rank',personal);
 end $rpc$;

@@ -53,7 +53,7 @@ export function mountLeague(root,{rpc,current}){
    add(body,"p","Weekly alias · "+s.alias+". Withdrawing hides your result and preserves your attempts.");
    button(body,"Withdraw from standings",()=>send("withdraw",{week:s.week}));
   }else if(!s.joined||s.attempts===0){
-   add(body,"p",s.eligible?"Join before your first move. Only verified adults who finish can compare results. Your weekly alias and score appear after ten opt-in players finish. Once you play, withdrawing is final.":"Your result stays private. Standings require a current verified adult account and opt-in before the first move.");
+   add(body,"p",s.eligible?"Join before your first move. Only verified adults who finish can compare results. Your weekly alias and score appear after ten opt-in players finish. Once you play, withdrawing is final.":"Your result stays private. To enter, request adult eligibility under Study emails and opt in before your first move. No subscription is required.");
    if(s.eligible)button(body,"Join weekly standings",()=>join(true));
   }else add(body,"small","Private result · Only you can see it.");
   if(!s.joined)return;

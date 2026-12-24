@@ -6,9 +6,9 @@ insert into auth.sessions(id,user_id)
  select md5(n::text)::uuid,md5(n::text)::uuid from generate_series(201,212)n on conflict do nothing;
 insert into academy.players(id,handle)
  select 'u:'||md5(n::text)::uuid,'Student'||n from generate_series(201,212)n on conflict do nothing;
-insert into academy.adult_checks131(user_id,status,expires_at)
- select md5(n::text)::uuid,'verified',now()+interval '1 day' from generate_series(202,212)n
- on conflict(user_id) do update set status='verified',expires_at=excluded.expires_at;
+insert into gma_next.adults265(pupil,state,expires)
+ select md5(n::text)::uuid,'approved',now()+interval '1 day' from generate_series(202,212)n
+ on conflict(pupil) do update set state='approved',expires=excluded.expires;
 set local role authenticated;
 do $$
 declare p jsonb:=jsonb_build_object('owner',md5('201')::uuid); r jsonb;

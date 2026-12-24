@@ -9,10 +9,7 @@ create table gma_next.adults265(
 create index adults_queue265 on gma_next.adults265(state,asked);
 create function gma_next.adult265(who uuid) returns boolean
 language sql stable security definer set search_path='' as $$
- select not exists(select from academy.adult_checks131 where user_id=who and status in ('failed','revoked'))
-  and not exists(select from gma_next.adults265 where pupil=who and state in ('revoked','declined'))
-  and (exists(select from academy.adult_checks131 where user_id=who and status='verified' and expires_at>now())
-    or exists(select from gma_next.adults265 where pupil=who and state='approved' and expires>now()))
+ select exists(select from gma_next.adults265 where pupil=who and state='approved' and expires>now())
 $$;
 create function gma_next.parent265(who uuid) returns boolean
 language sql stable security definer set search_path='' as $$
@@ -73,7 +70,6 @@ begin
  end if;
  if op='off' then perform gma_next.stop_mail265(me);
  elsif op='request' and not ok then
-  if exists(select from academy.adult_checks131 where user_id=me and status in ('revoked','failed')) then raise exception 'Review unavailable';end if;
   insert into gma_next.adults265(pupil,state) values(me,'pending') on conflict(pupil) do update
    set state='pending',asked=now(),token=gen_random_uuid(),checked=null,expires=null,reviewer=null
    where (adults265.state='approved' and adults265.expires<=now()) or
@@ -112,8 +108,7 @@ begin
   tok:=(args->>'token')::uuid;
   select pupil into who from gma_next.adults265 where token=tok and pupil<>me;
   if who is null then raise exception 'Request unavailable';end if;
-  if op='approve' and ((args->'confirmed') is distinct from 'true'::jsonb or
-    exists(select from academy.adult_checks131 where user_id=who and status in ('failed','revoked'))) then raise insufficient_privilege;end if;
+  if op='approve' and (args->'confirmed') is distinct from 'true'::jsonb then raise insufficient_privilege;end if;
   perform pg_advisory_xact_lock(hashtextextended(who::text,26501));
   update gma_next.adults265 set state=case op when 'approve' then 'approved' when 'decline' then 'declined' else 'revoked' end,
    checked=now(),reviewer=me,expires=case when op='approve' then now()+interval '1 year' end,token=gen_random_uuid()
