@@ -1,3 +1,4 @@
+import {connectRecall} from "./recall258.js";
 import {renderWeekly} from "./weekly257.mjs";
 import {mergeCoach254} from "./devices246.js";
 import {calendarDay,selectDaily} from "./daily254.mjs";
@@ -153,6 +154,10 @@ window.addEventListener("completed68",({detail:{game}})=>observe(game,game.id));
 window.addEventListener("practiceFinished",({detail})=>{if(detail.name!=="Practice")observe(detail,"p"+detail.stamp);});
 const sum=(list,k)=>list.reduce((n,r)=>n+Number(r[k]||0),0);
 const level=()=>get("rating",800);
+let focus258="";
+if(el("recall258"))connectRecall(el("recall258"),current254,()=>({
+ focus:focus258,rating:Math.max(100,Math.min(4000,Math.round(window.academyHome84?.rating||level())||800))
+}));
 function tier(){
   const v=el("layout84").value;
   return v!=="auto"?v:level()<800?"Beginner":level()<1600?"Intermediate":"Advanced";
@@ -343,6 +348,8 @@ async function workout(){
       (n?" · ~"+(pending.length+3*Number(!!retry))+" min":" · Training complete ✓");
     el("goalTitle84").textContent=plan.topic;
     progress256(plan);
+    focus258=plan.focus||plan.ranked[0]?.topic||"";
+    if(el("recall258"))el("recall258").hidden=!current254();
     el("dailyMeter254").value=plan.done.length;
     el("tomorrow254").textContent=plan.upcoming?"Next focus from Game Review · "+plan.upcoming:"";
     el("why84").textContent=n?plan.why:"Come back tomorrow for a fresh set, or continue your lessons.";
