@@ -278,7 +278,7 @@ body.gm-member.member94[data-ui] :is(.rail77,.royal-bottom) [data-icon=analysis]
   --mark269:31px;--nav-gap269:1.6vw;--nav-font269:14px;padding-inline:4%!important;
  }
 }
-@media(min-width:721px) and (max-width:900px) {
+@media(min-width:721px) and (max-width:1100px) {
  body.gm-member.member94[data-ui]:not(.locked81,[data-focus84]) .academy-install-bar {
   --mark269:27px;--nav-gap269:1.2vw;--brand269:20px;height:60px;padding-inline:10px!important;
  }
@@ -587,3 +587,35 @@ body.gm-member-home.member94[data-ui] #home #liveCounts98 :is(span,button,strong
  --ui-text:#1a1815;--ui-accent:#805318;--ui-muted:#595448;color:#595448!important;background:transparent!important
 }
 body.gm-member-home.member94[data-ui] #home #liveCounts98 button{color:#805318!important;border-color:#c8bca6!important}
+
+/* Keep number fields inside their tracks even with native steppers and validation. */
+body.gm-member-home #home #dashboard62 .playStage184 #timeForm235:not([hidden]){
+ display:grid;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(66px,.65fr);align-items:end;gap:8px
+}
+body.gm-member-home #home #dashboard62 .playStage184 #timeForm235 :is(input,label,button){
+ min-width:0!important;max-width:100%;width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere
+}
+body.gm-member-home #home #dashboard62 .playStage184 #timeForm235 label{grid-template-columns:minmax(0,1fr)}
+body.gm-member-home #home #dashboard62 .playStage184 #timeForm235 input{font-size:16px;padding-inline:6px}
+body.gm-member-home #home #dashboard62 .playStage184 #timeForm235 button{padding-inline:6px!important}
+@media(min-width:901px){
+ body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79:has(.mode269),
+ body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79>:not([hidden]){
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box
+ }
+ body.gm-member-home #home #dashboard62 .playStage184 .clockRack269{grid-template-columns:minmax(0,1fr)}
+ body.gm-member-home #home #dashboard62 .playStage184 .quick264{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:901px) and (max-width:1100px){
+ body.gm-member.member94[data-ui]:not(.locked81,[data-focus84]) .academy-install-bar{--nav-gap269:1.35vw;--brand269:22px;padding-inline:2.5%!important}
+ body.gm-member-home #home #dashboard62 .play78 .playStage184{grid-template-columns:min(42%,var(--board269)) minmax(0,1fr);column-gap:3.4%}
+}
+
+@media(min-width:901px) and (max-width:1100px){
+ body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79 .matchHead232 {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 130px}
+ body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79 .matchHead232 h1{grid-area:1/1/2/3;font-size:30px!important}
+ body.gm-member-home #home #dashboard62 .playStage184 .mode269 {grid-area:1/3/2/4;width:144px}
+ body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79 .clockRack269 #times232 .pace232{gap:4px}
+ body.gm-member-home #home #dashboard62 .playStage184 .quickEntry79 .clockRack269 #times232 .pace232 strong{font-size:13px!important;width:86px}
+}

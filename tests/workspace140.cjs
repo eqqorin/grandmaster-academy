@@ -166,6 +166,9 @@ async function check(browser,w,homeOnly=false){
   const fit=async name=>{
     const r=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
     console.log(name,r);
+    if (r[0]>r[1]+2) console.log('Overflow sources',await page.evaluate(()=>Array.from(document.querySelectorAll('body *'))
+      .map(e=>[e.id||e.tagName+'.'+String(e.className).slice(0,50),e.getBoundingClientRect().right])
+      .filter(([,right])=>right>innerWidth+2).slice(0,12)));
     assert(r[0]<=r[1]+2,'Horizontal overflow: '+name);
   };
   try{
