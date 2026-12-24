@@ -1,7 +1,7 @@
 // Guest games never acquire an online seat or write member progress.
 import { Chess } from "./assets/chess.mjs";
-import { premoves } from "./premove.js?v=139";
-import { liveInput } from "./live-input.js?v=196";
+import { premoves } from "./premove.js?v=238";
+import { liveInput } from "./live-input.js?v=238";
 
 export function practice({root,fill,openPreview,trigger,line}){
   const dialog=document.createElement("dialog");
