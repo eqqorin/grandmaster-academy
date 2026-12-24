@@ -135,7 +135,6 @@ function next() {
 function draw() {
   const black = row[1].split(" ")[1] === "b";
   const last=game.history({verbose:true}).at(-1);
-  window.ground233?.(root,game,black,last,{locked:game.turn()!==(black?"b":"w")});
   const orientation=black?"b":"w";
   if(root.children.length!==64||root.dataset.rushOrientation187!==orientation){
     const fragment=document.createDocumentFragment();
@@ -168,6 +167,10 @@ function draw() {
       b.append(label);
     }
   }
+  // The first position unhides its resize box only once all cells exist.
+  window.ground233?.(root,game,black,last,{
+    locked:game.turn()!==(black?"b":"w"),onSquare:select
+  });
 }
 function select(s) {
   if (!active || busy || promotion) return;

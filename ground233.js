@@ -128,7 +128,20 @@ function render(root,force=false){
       // Commit a second tap during this event. A queued callback may arrive
       // after a timed puzzle advances or a server update replaces the board.
       const point=e.touches?.[0] || e;
-      const from=s.selected, to=api.getKeyAtDomPos([point.clientX,point.clientY]);
+      const cell=e.target.closest('[data-square],[data-at]');
+      const to=cell?.dataset.square || cell?.dataset.at || api.getKeyAtDomPos([point.clientX,point.clientY]);
+      const current=boards.get(root);
+      // Timed trainers own their selection and scoring synchronously. Keep
+      // taps in sync even during the first resize after starting a new run.
+      if(current?.onSquare && !current.locked && to){
+        e.preventDefault();
+        const own=current.game.get(to)?.color===current.game.turn();
+        if(own)drag.start(s,e);
+        else api.cancelMove();
+        current.onSquare(to);
+        return;
+      }
+      const from=s.selected;
       if(from && s.movable.dests?.get(from)?.includes(to)){
         e.preventDefault();
         api.cancelMove();
