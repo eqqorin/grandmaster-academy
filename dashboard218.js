@@ -7,7 +7,7 @@ const markup = `<details id="adminPanel" hidden>
               <div class="workspace116">
                 <div class="tabs116" role="tablist" aria-label="Admin sections">
                   <button type="button" role="tab" data-tab116="overview" id="overviewTab116" aria-selected="true" aria-controls="overview116" tabindex="0">Overview</button>
-                  <button type="button" role="tab" data-tab116="inbox" id="inboxTab116" aria-selected="false" aria-controls="inbox116" tabindex="-1">Inbox</button>
+                  <button type="button" role="tab" data-tab116="inbox" id="inboxTab116" aria-selected="false" aria-controls="inbox116" tabindex="-1">Feedback</button>
                   <button type="button" role="tab" data-tab116="tools" id="toolsTab116" aria-selected="false" aria-controls="tools116" tabindex="-1">Tools</button>
                 </div>
                 <div id="overview116" role="tabpanel" aria-labelledby="overviewTab116">
@@ -29,12 +29,21 @@ const markup = `<details id="adminPanel" hidden>
                   <small class="hint116">Online counts include activity in the past 90 seconds. Live games include private matches.</small>
                 </div>
                 <div id="inbox116" role="tabpanel" aria-labelledby="inboxTab116" hidden>
-                  <div class="bar116"><h3>Support inbox</h3><button type="button" id="refreshInbox"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-14.9-3M4 14a8.3 8.3 0 0 0 14.9 3"/></svg>Refresh</button></div>
+                  <div class="bar116"><h3>User Feedback</h3><button type="button" id="refreshInbox"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-14.9-3M4 14a8.3 8.3 0 0 0 14.9 3"/></svg>Refresh</button></div>
                   <details id="ticketPanel">
-                    <summary hidden>Open tickets</summary>
-                    <div class="inboxFilter116" hidden><input id="searchTickets116" type="search" autocomplete="off" placeholder="Search tickets" aria-label="Search open tickets"><span id="ticketCount116" role="status"></span></div>
+                    <summary hidden>User Feedback</summary>
+                    <div class="tabs116" role="tablist" aria-label="Ticket status">
+                      <button type="button" role="tab" data-feedback="open" aria-controls="ticketResults" aria-selected="true">Open</button>
+                      <button type="button" role="tab" data-feedback="resolved" aria-controls="ticketResults" aria-selected="false" tabindex="-1">Resolved</button>
+                      <button type="button" role="tab" data-feedback="all" aria-controls="ticketResults" aria-selected="false" tabindex="-1">All Feedback</button>
+                    </div>
+                    <small>Tickets expire 90 days after submission or resolution.</small>
+                    <div role="tabpanel" id="ticketResults" aria-label="Open" tabindex="0">
+                    <div class="inboxFilter116" hidden><input id="searchTickets116" type="search" autocomplete="off" placeholder="Search loaded tickets" aria-label="Search loaded tickets"><span id="ticketCount116" role="status"></span></div>
                     <div id="ticketNotice116" role="status"></div>
                     <div class="tickets65" id="ticketInbox"></div>
+                    <button type="button" id="moreTickets" hidden>Load more</button>
+                    </div>
                   </details>
                 </div>
                 <div id="tools116" role="tabpanel" aria-labelledby="toolsTab116" hidden>
