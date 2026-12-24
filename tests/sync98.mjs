@@ -594,3 +594,49 @@ test("Monthly ratings isolate pools, reverse later changes and reject incomplete
  await assert.rejects(ratingGrowth262(report,async()=>({games:[],more:true}),()=>true),/Partial/);
  assert.deepEqual(await ratingGrowth262(report,()=>assert.fail(),()=>false),[]);
 });
+
+test("Monthly stages drive weekly goals, daily pacing and the puzzle mix",async()=>{
+ const {dailyGoals259,weeklyReport,monthlyReport}=await import("../weekly257.mjs");
+ const {selectDaily}=await import("../daily254.mjs");
+ const start=Date.UTC(2027,0,4)/86400000;
+ const h={games:[],trials:[]};
+ function add(day,topic){
+  h.games.push({id:"a."+h.games.length,at:(start+day)*86400000,themes:topic?[topic]:[]});
+ }
+ const fork="Knight fork",mate="Prevent checkmate";
+ for(let i=0;i<6;i++)add(-15,i<4?fork:mate);
+ const daily=d=>dailyGoals259(h,start+d);
+ const preview=monthlyReport(h,start-4);
+ assert.match(preview.plan[0],/Review 6 different games/);
+ assert.equal(daily(-1).monthly.month,"December 2026");
+ const first=daily(0);
+ assert.equal(first.monthly.month,preview.next);
+ assert.equal(first.monthly.week,1);
+ assert.equal(first.rows[0].target,6);
+ assert.equal(first.weeklyTopic,fork);
+ assert(first.reviewsToday>0);
+ assert.deepEqual(first.rows.map(r=>r.goal),weeklyReport(h,start-1).goals);
+ add(0,mate);add(1,mate);add(2,null);
+ assert.equal(daily(2).weeklyTopic,fork);
+ const second=daily(7);
+ assert.equal(second.monthly.metric,"practice");
+ assert.equal(second.monthly.target,second.rows[1].target);
+ assert.equal(second.weeklyTopic,mate);
+ assert.equal(second.supportTopic,fork);
+ assert.match(second.monthly.reason,/Fewer/);
+ const bank=["pin","fork","mateIn1"].flatMap(m=>Array.from({length:8},(_,i)=>[m+i,null,null,800,m]));
+ const input={bank,history:h,rating:800,day:start+7,primary:"pin",secondary:"fork",queue:[],weeklyTopic:second.weeklyTopic,supportTopic:second.supportTopic};
+ const set=selectDaily(input);
+ assert.equal(set.first,"mateIn1");assert.equal(set.secondary,"fork");
+ h.trials.push({id:set.ids[0],at:1,day:start+7,ok:false});
+ assert.match(daily(7).monthly.status,/^1 /);
+ assert(!daily(7).practiceToday);
+ assert.equal(daily(14).monthly.week,3);
+ for(let i=0;i<8;i++)add(15,fork);
+ assert.equal(daily(21).weeklyTopic,fork);
+ assert.equal(daily(21).monthly.benchmark,"67%");
+ const fifth=Date.UTC(2027,2,29)/86400000;
+ assert.equal(monthlyReport({},fifth-30).plan.length,5);
+ assert.equal(dailyGoals259({},fifth+6).monthly.week,5);
+ assert.equal(dailyGoals259({},fifth+7).monthly.week,1);
+});
