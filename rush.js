@@ -290,6 +290,7 @@ function reset() {
   epoch++;
   closePromotion();
   clearInterval(timer);
+  window.ground233?.(root,null);
   root.replaceChildren();
   active = busy = ranked = false;
   run = from = null;

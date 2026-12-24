@@ -63,7 +63,7 @@ function render(root,force=false){
   const {game,flip,last,locked,fen}=state;
   let live=active.get(root);
   if(live && live.wrap.parentNode!==root.parentNode){release(root);live=null}
-  if(live && live.key===state.key && !force){place(root,live.wrap);return}
+  if(live && live.key===state.key && !force)return;
   artwork();
   const turnColor=colors(game.turn());
   const dests=locked?new Map():targets(game);
@@ -97,6 +97,7 @@ function render(root,force=false){
     const changed=live.api.state.coordinates!==config.coordinates;
     live.api.set(config);
     if(changed)live.api.redrawAll();
+    place(root,live.wrap);
     return;
   }
   const wrap=document.createElement('div');
@@ -104,7 +105,8 @@ function render(root,force=false){
   wrap.setAttribute('aria-hidden','true');
   wrap.dataset.for=root.id;
   if(getComputedStyle(root.parentElement).position==='static')root.parentElement.classList.add('relative233');
-  root.after(wrap);
+  // Keep the optional accessible reader immediately adjacent to its grid.
+  root.parentElement.append(wrap);
   place(root,wrap);
   const api=Chessground(wrap,config);
   const observer=new ResizeObserver(()=>{if(!root.clientWidth)release(root);else place(root,wrap)});
@@ -122,7 +124,17 @@ function render(root,force=false){
     if(s.draggable.current)drag.cancel(s);
     if(s.drawable.current)draw.cancel(s);
     if(e.button===2 || e.shiftKey)draw.start(s,e);
-    else drag.start(s,e);
+    else{
+      // Commit a second tap during this event. A queued callback may arrive
+      // after a timed puzzle advances or a server update replaces the board.
+      const point=e.touches?.[0] || e;
+      const from=s.selected, to=api.getKeyAtDomPos([point.clientX,point.clientY]);
+      if(from && s.movable.dests?.get(from)?.includes(to)){
+        e.preventDefault();
+        api.cancelMove();
+        s.movable.events.after(from,to);
+      }else drag.start(s,e);
+    }
   }
   root.addEventListener('mousedown',begin,{signal});
   root.addEventListener('touchstart',begin,{passive:false,signal});
@@ -152,9 +164,27 @@ function refresh(force=false){
   for(const root of active.keys())if(!root.isConnected || !root.clientWidth)release(root);
   for(const root of document.querySelectorAll('[data-ground233]'))render(root,force);
 }
-window.refreshGround233=()=>refresh(true);
+window.refreshGround233=()=>{
+  artwork();
+  for(const root of document.querySelectorAll('[data-ground233]')){
+    const live=active.get(root);
+    if(live && Object.hasOwn(sets,current())){
+      const coordinates=document.body.dataset.coords!=='off';
+      if(coordinates!==live.api.state.coordinates){
+        live.api.set({coordinates});
+        live.api.redrawAll();
+      }
+    }else render(root);
+  }
+};
 window.ground233=(root,game,flip,last,options={})=>{
-  if(!root || !game)return;
+  if(!root)return;
+  if(!game){
+    release(root);
+    boards.delete(root);
+    delete root.dataset.ground233;
+    return;
+  }
   const fen=game.fen();
   const key=[fen,flip,options.locked,options.passthrough,options.hint,last?.from,last?.to].join('|');
   boards.set(root,{game,fen,flip,last,key,...options});
@@ -220,6 +250,8 @@ function openDrawer(){
     sample.replaceChildren();
     for(let i=0;i<64;i++){
       const square=document.createElement('span'), row=i>>3, col=i%8;
+      if(col===0)square.dataset.rank=8-row;
+      if(row===7)square.dataset.file="abcdefgh"[col];
       const ix='KQRBNPkqrbnp'.indexOf(rows[row][col]||' ');
       square.className=(row+col)%2?'dark233':'light233';
       if(i===36||i===52)square.classList.add('recent233');

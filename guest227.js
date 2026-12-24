@@ -21,7 +21,8 @@ export function practice({root,fill,openPreview,trigger,line}){
   const undo=dialog.querySelector("[data-undo]");
   board.id="guestBoard233";
   const appearance=document.createElement("button");
-  appearance.type="button";appearance.dataset.appearance233="";appearance.textContent="Appearance";
+  appearance.type="button";appearance.dataset.appearance233="";appearance.textContent="⚙";
+  appearance.setAttribute("aria-label","Board & Sound Appearance");
   mode.after(appearance);
   const game=new Chess(), names={p:"pawn",k:"king",q:"queen",b:"bishop",n:"knight",r:"rook"};
   const side=line?.black?"b":"w";

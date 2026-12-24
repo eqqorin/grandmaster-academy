@@ -5,7 +5,7 @@
 .cg-wrap.surface233{position:absolute;z-index:3;isolation:isolate;direction:ltr;overflow:visible}
 .under233{opacity:0}
 .under233:focus-within:has(:focus-visible){opacity:1}
-.under233:has(:focus-visible)+.surface233{visibility:hidden}
+.under233:has(:focus-visible)~.surface233{visibility:hidden}
 .surface233 cg-board{background:conic-gradient(var(--dark) 25%,var(--light) 0 50%,var(--dark) 0 75%,var(--light) 0) 0 0/25% 25%;touch-action:none}
 .surface233 cg-board square.last-move{background:var(--recent233)}
 .surface233 cg-board square.check{background:radial-gradient(#ff342b 8%,#f42b20aa 45%,transparent 72%)}
@@ -75,3 +75,8 @@ body[data-focus84=arena] #arena .panel:has(#aboard)>.surface233.cg-wrap{display:
 
 .cg-wrap.surface233,.cg-wrap.surface233 *{pointer-events:none!important}
 .under233,.under233 button{touch-action:none!important}
+
+.sample233 span{position:relative;color:var(--rank233);font:700 9px/1 system-ui}
+.sample233 .dark233{color:var(--file233)}
+.sample233 [data-rank]::before{content:attr(data-rank);position:absolute;left:1px;top:1px}
+.sample233 [data-file]::after{content:attr(data-file);position:absolute;bottom:1px;right:1px}
