@@ -25,6 +25,13 @@ async function check(browser,width,provider,rating){
     if(req.method()==="OPTIONS")return send({});
     if(key==="academy_landing240")return send({test:{kind:"headline",a:1,b:2,id:1},games:4});
     if(key==="academy_event240"){events.push(req.postDataJSON());return send({})}
+    if(key==="academy_learning244")return send({name:"NewKnight",strong:req.headers().authorization==="Bearer second-factor",roles:[],links:[],summary:{lessons:0,puzzles:0}});
+    if(key==="factors")return send({id:"test-factor",totp:{secret:"test-key"}});
+    if(key==="challenge")return send({id:"test-challenge"});
+    if(key==="verify"){
+      assert.deepEqual(req.postDataJSON(),{challenge_id:"test-challenge",code:"123456"});
+      return send({...session,access_token:"second-factor"});
+    }
     if(key==="settings")return send({external:{google:true,apple:true}});
     if(key==="signup"){
       const data=req.postDataJSON();
@@ -127,6 +134,18 @@ async function check(browser,width,provider,rating){
     if(provider==="email"){
       for(const step of ["puzzle","hint","solved","signup","submitted","verified","onboarded"])assert(events.some(e=>e.step===step),step);
       assert.equal(new Set(events.map(e=>e.v)).size,1);
+    }
+    if(provider==="email"){
+      await p.evaluate(()=>window.academyViews.mount('account'));
+      await p.locator('#account [data-learning244]').click();
+      const family=p.locator('dialog.learning244');
+      await family.getByRole('button',{name:'Parent',exact:true}).click();
+      await family.getByText('Verify account',{exact:true}).click();
+      await family.getByText('test-key').waitFor();
+      await family.getByLabel('Six-digit code').fill('123456');
+      await family.getByRole('button',{name:'Verify',exact:true}).click();
+      await family.getByText('Request parent access').waitFor();
+      await family.getByRole('button',{name:'Close'}).click();
     }
     assert.deepEqual(errors,[]);
     console.log("PASS",provider,width,rating);

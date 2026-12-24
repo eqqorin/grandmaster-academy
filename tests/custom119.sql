@@ -220,3 +220,4 @@ begin
 end $$;
 
 rollback;
+\ir learning244.sql

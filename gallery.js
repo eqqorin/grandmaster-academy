@@ -318,3 +318,5 @@ save.onclick=()=>region(true);
 if(tab==="account")region();
 
 export {rpc,renderBoard,flag};
+
+window.addEventListener('learningVerified',()=>{if(tab==='account')admin()});

@@ -1113,3 +1113,26 @@ function bindEyes(root){
     );
   }
 }
+
+// Use the existing session writer so a successful challenge rotates both credentials.
+export async function beginLearningFactor(){
+  if(!signedIn())throw Error('Sign in first.');
+  const user=await api('/auth/v1/user');
+  if(user.id!==session?.user.id)throw Error('Account changed.');
+  const verified=user.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified');
+  if(verified)return {id:verified.id};
+  const factor=await api('/auth/v1/factors',{factor_type:'totp',issuer:'GM Academy',friendly_name:'Academy '+Date.now()});
+  return {id:factor.id,secret:factor.totp.secret};
+}
+export async function verifyLearningFactor(id,code){
+  const uid=session?.user.id;
+  if(!uid||!/^\d{6}$/.test(code))throw Error('Enter a six-digit code.');
+  const base='/auth/v1/factors/'+encodeURIComponent(id);
+  const challenge=await api(base+'/challenge',{});
+  const value=await api(base+'/verify',{challenge_id:challenge.id,code});
+  if(!value?.access_token||!value.refresh_token||uid!==session?.user.id||value.user?.id!==uid)
+    throw Error('Sign in again to confirm this account.');
+  session=value;
+  cacheSession(value);
+  window.dispatchEvent(new Event('learningVerified'));
+}

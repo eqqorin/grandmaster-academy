@@ -58,5 +58,6 @@ const server=http.createServer((req,res)=>{
     },fs.readFileSync('sound.js','utf8'));
     assert.equal(count,231);console.log('PASS all 231 rendered audio cues and mute');
     await require("./onboarding217.cjs")(browser);
+    await require("./learning244.cjs")(browser);
   }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
