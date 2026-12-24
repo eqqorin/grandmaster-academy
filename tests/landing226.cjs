@@ -14,12 +14,14 @@ module.exports = async function landingDialogs(browser, width) {
     await page.route('**/*', route => {
       const url = new URL(route.request().url());
       const path = url.pathname==='/puzzle/'?'puzzle/index.html':url.pathname.slice(1) || 'index.html';
-      if (url.origin !== origin || !/^((?:assets|puzzle)\/)?[\w.-]+$/.test(path) || !fs.existsSync(path)) {
+      if ((url.origin !== origin && !(url.origin === "https://gmacademy.app" && path.startsWith("assets/"))) || !/^((?:assets|puzzle)\/)?[\w.-]+$/.test(path) || !fs.existsSync(path)) {
         return route.abort();
       }
       return route.fulfill({path});
     });
     await page.goto(origin + '/');
+    assert.doesNotMatch(await page.content(), /id="(?:shot86|zoom86|close86)"|Zoom in|http:\/\/gmacademy\.app/i);
+    assert.ok(await page.locator('#landing86 img').evaluateAll(images=>images.every(img=>img.src.startsWith('https://'))));
     const dialogs = page.locator('#mateDemo, #shot86');
     assert.equal(await dialogs.count(), 0);
     assert.equal(await page.locator('.social136 a[href^="https:"][target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 5);
@@ -32,10 +34,16 @@ module.exports = async function landingDialogs(browser, width) {
         if (touch) await trigger.tap();
         else await trigger.click();
         await dialogs.waitFor({state: 'visible', timeout: 5000});
+        if (i > 0) {
+          await page.locator('#pan86 img').evaluate(img=>img.decode());
+          await page.locator('#zoom86').click();
+          assert.equal(await page.locator('#pan86.enlarge86').count(),1);
+        }
         if (escape) await page.keyboard.press('Escape');
         else if (touch) await page.touchscreen.tap(2, 2);
         else await page.mouse.click(2, 2);
         await dialogs.waitFor({state: 'detached', timeout: 5000});
+        assert.doesNotMatch(await page.content(), /id="(?:shot86|zoom86|close86)"|Zoom in/);
         assert.ok(await trigger.evaluate(node => node === document.activeElement));
       }
     }
