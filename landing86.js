@@ -20,17 +20,49 @@
   let loading;
   function loadAccount(){
     return loading ??= import("./account.js?v=220").catch(error=>{
-      const notice=document.createElement(member?"main":"p");
+      if(member)throw error;
+      const notice=document.createElement("p");
       notice.textContent="Could not load sign-in. Reload to try again.";
       notice.setAttribute("role","alert");
-      (member?document.body:root).prepend(notice);
+      root.prepend(notice);
       throw error;
     });
   }
   if(member){
-    root.remove();
+    // Never paint private routes while the session is unverified. The
+    // account status moves into a detached view before feature scripts load.
+    const panel=document.createElement("aside");
+    panel.id="startup234";
+    panel.innerHTML=`<strong>Grandmaster Academy</strong>
+      <p role="status">Opening your Academy…</p>
+      <button type="button" hidden>Try again</button>`;
+    const message=panel.querySelector("p"),retry=panel.querySelector("button");
+    retry.onclick=()=>location.reload();
+    root.replaceWith(panel);
     document.body.classList.remove("visit86");
-    loadAccount();
+    const previousWorker=navigator.serviceWorker?.controller;
+    const slow=setTimeout(()=>{
+      // A v233 worker can answer the first import with the old validator.
+      // Retry only a failed plain launch after that worker has been replaced.
+      if(previousWorker && navigator.serviceWorker.controller!==previousWorker &&
+        !location.search && !location.hash && document.querySelector("#checking220 #retry81:not([hidden])"))
+        return location.reload();
+      message.textContent="This is taking longer than usual. Check your connection or try again.";
+      retry.hidden=false;
+    },8000);
+    function failed(event){
+      clearTimeout(slow);
+      message.textContent="The Academy couldn’t open. Check your connection and try again.";
+      if(event?.detail instanceof HTMLElement)retry.replaceWith(event.detail);
+      else retry.hidden=false;
+    }
+    window.addEventListener("startupFailed234",failed,{once:true});
+    window.addEventListener("academyReady",()=>{
+      clearTimeout(slow);
+      panel.remove();
+      window.removeEventListener("startupFailed234",failed);
+    },{once:true});
+    loadAccount().catch(()=>failed());
     return;
   }
   root.querySelectorAll("[data-auth]").forEach(button=>{
@@ -107,7 +139,7 @@
   }
   function schedule(){
     clearTimeout(timer);
-    if(!paused&&visible&&!document.hidden)timer=setTimeout(tick,step===moves90.length?2500:step===6?1350:1000);
+    if(!paused&&visible&&!document.hidden&&!document.querySelector("dialog[open]"))timer=setTimeout(tick,step===moves90.length?2500:step===6?1350:1000);
   }
   function tick(jump=false){
     if(step===moves90.length)start(0);
@@ -134,6 +166,11 @@
     if(!paused&&step===moves90.length)return start(1);
     describe();schedule();
   };
+  // Pause animation behind dialogs. Resume only when the last one closes,
+  // respecting the player's pause setting and the replay's viewport state.
+  const overlays=new MutationObserver(schedule);
+  overlays.observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
+  window.addEventListener("pagehide",()=>clearTimeout(timer));
   document.addEventListener("visibilitychange",schedule);
   if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(film);
   // Reduced motion shows successive still diagrams, with no sliding or rotation.
@@ -206,6 +243,30 @@
     "r1b1kbnr/ppppqppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
     "r1b1kbnr/ppppqppp/8/n3p2Q/2B1P3/2P5/PP1P1PPP/RNB1K1NR"
   ];
+  // On touch screens a synthesized mouse click can be delayed or lost as
+  // focus moves between the page and a dialog. Activate on a completed tap.
+  for(const trigger of root.querySelectorAll("#tryMate,[data-shot86]")){
+    let start;
+    trigger.addEventListener("touchstart",event=>{
+      start=event.touches.length===1?event.touches[0]:null;
+    },{passive:true});
+    trigger.addEventListener("touchcancel",()=>{start=null},{passive:true});
+    trigger.addEventListener("touchmove",event=>{
+      const point=event.touches[0];
+      if(start && (!point || event.touches.length!==1 ||
+        Math.hypot(point.clientX-start.clientX,point.clientY-start.clientY)>10))start=null;
+    },{passive:true});
+    trigger.addEventListener("touchend",event=>{
+      const point=event.changedTouches[0],first=start;
+      start=null;
+      if(!first||!point||first.identifier!==point.identifier||event.touches.length||
+         !event.cancelable||event.defaultPrevented||
+         Math.hypot(point.clientX-first.clientX,point.clientY-first.clientY)>10)return;
+      event.preventDefault();
+      trigger.focus({preventScroll:true});
+      trigger.click();
+    },{passive:false});
+  }
   // Native dialogs handle Escape and focus containment. Only dismiss a gesture
   // that starts and ends outside, so dragging a zoomed image never closes it.
   function openPreview(panel, trigger, cleanup){
@@ -234,6 +295,7 @@
 
   // Reuse the review positions from White's side without loading the member app.
   el("tryMate").onclick=()=>{
+    if(document.querySelector("dialog[open]"))return;
     const template=el("mateTemplate");
     const dialog=template.content.firstElementChild.cloneNode(true);
     const board=dialog.querySelector("#mateBoard");
@@ -421,6 +483,7 @@
   el("watch90").onclick=()=>mode(false);
   el("retry90").onclick=()=>mode(true);
   root.querySelectorAll("[data-shot86]").forEach(btn=>btn.onclick=()=>{
+    if(document.querySelector("dialog[open]"))return;
     const image=btn.querySelector("img");
     const dialog=document.createElement("dialog");
     dialog.id="shot86";

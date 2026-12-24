@@ -4,12 +4,15 @@
   let settings = { enabled: true, volume: 0.5 };
   try { const saved = JSON.parse(localStorage.getItem(key)); if(saved && typeof saved.enabled === "boolean" && Number.isFinite(saved.volume)) settings = {enabled:saved.enabled,volume:Math.max(0,Math.min(1,saved.volume))}; } catch {}
   const names=["Wood Tactile","Studio Crisp","Arcade Minimal","Academy","Walnut","Blitz","Glass"];
+  const studio=["Academy Hall","FIDE Broadcast","Marble Sanctuary","Zen Focus"];
+  const firstStudio=names.length;
+  names.push(...studio);
   let quick=false,output;
   const saved=window.academyBoardTheme?.read().audio;
   let previous;
   try{previous=JSON.parse(localStorage.getItem("gm-packs196"))}catch{}
-  const previousPack=names.includes(previous?.standard)?previous.standard:"Walnut";
-  const previousFast=names.includes(previous?.fast)?previous.fast:"Blitz";
+  const previousPack=names.includes(previous?.standard)?previous.standard:studio[0];
+  const previousFast=names.includes(previous?.fast)?previous.fast:previousPack;
   let standard=names.indexOf(names.includes(saved?.pack)?saved.pack:previousPack);
   let fast=names.includes(saved?.fast)?names.indexOf(saved.fast):names.indexOf(previousFast);
   if(typeof saved?.muted==="boolean")settings.enabled=!saved.muted;
@@ -25,7 +28,7 @@
   function warm(){
     const audio=ctx;
     if(!audio)return;
-    const packs=active()<3?[0,1,2]:[3,4,5,6];
+    const packs=active()>=firstStudio?studio.map((_,i)=>i+firstStudio):active()<3?[0,1,2]:[3,4,5,6];
     function next(){
       if(audio!==ctx||!packs.length)return;
       const p=packs.shift();
@@ -73,7 +76,54 @@
   }
   // Precompute the transient and swept resonance once per profile. Audio
   // clock scheduling keeps the second impact independent of rendering.
+  // Render a contact transient once at the device sample rate. The two
+  // poles in the stone model ring at fixed frequencies regardless of rate.
+  function studioImpact(profile,heavy){
+    const key="studio-"+profile+"-"+heavy;
+    if(buffers.has(key))return buffers.get(key);
+    const rate=ctx.sampleRate, tau=2*Math.PI/rate;
+    const length=[.17,.042,.24,.125][profile];
+    const buffer=ctx.createBuffer(1,Math.ceil(rate*length),rate);
+    const data=buffer.getChannelData(0);
+    const cutoff=[1800,3500,2400,590][profile], alpha=1-Math.exp(-tau*cutoff);
+    const floor=[58,165,320,122][profile], top=[135,420,320,185][profile];
+    function band(hz,q){
+      const w=tau*hz,a=Math.sin(w)/(2*q),b=a/(1+a);
+      const c=2*Math.cos(w)/(1+a),d=(1-a)/(1+a);
+      let x1=0,x2=0,y1=0,y2=0;
+      return input=>{
+        const out=b*(input-x2)+c*y1-d*y2;
+        x2=x1;x1=input;y2=y1;y1=out;
+        return out;
+      };
+    }
+    const body=band(320,37),rim=band(740,63);
+    let seed=heavy?1879:331,phase=0,contact=0,peak=0;
+    for(let i=0;i<data.length;i++){
+      const t=i/rate;
+      seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+      contact+=alpha*(seed/2147483648-1-contact);
+      const tap=contact*Math.exp(-t*(heavy?145:260));
+      phase+=tau*(floor+(top-floor+(heavy?85:0))*Math.exp(-t*49));
+      const wave=Math.sin(phase),env=Math.exp(-6*t/length);
+      let sample;
+      if(profile===2)sample=body(tap)*5+rim(tap)*(heavy?6:4)+tap*.12;
+      else{
+        const weight=profile===3?.07:profile===1?.38:.23;
+        const click=profile===3?.25:profile===1?1.45:.85;
+        sample=env*(wave+weight*Math.sin(phase*2.64)*Math.exp(-42*t))+
+          tap*click*(heavy?1.65:1);
+      }
+      data[i]=sample*Math.min(1,t*(profile===3?420:2600),(length-t)*500);
+      peak=Math.max(peak,Math.abs(data[i]));
+    }
+    const scale=[.46,.38,.33,.24][profile]*(heavy?1.18:1)/Math.max(.001,peak);
+    for(let i=0;i<data.length;i++)data[i]*=scale;
+    buffers.set(key,buffer);
+    return buffer;
+  }
   function impact(p,heavy){
+    if(p>=firstStudio)return studioImpact(p-firstStudio,heavy);
     if(p>=3)return legacyImpact(p-3,heavy);
     const key=2*p+Number(heavy);
     if(buffers.has(key))return buffers.get(key);
@@ -123,12 +173,18 @@
     src.connect(gain);gain.connect(output);src.start(t);
   }
   function ping(t,p,hz,duration,level=.16){
+    if(p>=firstStudio){
+      const profile=p-firstStudio;
+      duration*=[1,.52,1.24,.84][profile];
+      level*=[.88,.71,.72,.53][profile];
+      p=0;
+    }
     if(p>=3){
       duration*=[1,1.18,.72,1.22][p-3];
       p=[0,0,2,1][p-3];
     }
     const o=ctx.createOscillator(),g=ctx.createGain();
-    o.type=["sine","triangle","square"][p];
+    o.type=["sine","triangle","triangle"][p];
     o.frequency.value=hz;
     g.gain.setValueAtTime(.0001,t);
     g.gain.exponentialRampToValueAtTime(level*[1,.88,.38][p],t+.003);
@@ -148,6 +204,24 @@
     }
     try {
       const t=ctx.currentTime;
+      if(p>=firstStudio){
+        const profile=p-firstStudio;
+        if(type==="capture"){
+          knock(t,p,true);
+          return knock(t+[.027,.012,.035,.042][profile],p,false,.62);
+        }
+        if(type==="check"||type==="mateWin"||type==="mateLoss"||type==="promote"){
+          // One struck bell with simultaneous partials, no backing track.
+          const [a,b]=[[659,987],[820,1260],[320,740],[392,587]][profile];
+          const finish=type!=="check", ratio=type==="mateLoss"?.5:type==="promote"?1.25:1;
+          if(finish){
+            knock(t,p,type!=="promote",.52);
+            ping(t,p,ratio*a*2.07,.105,.047);
+          }
+          ping(t,p,ratio*a,finish?.56:.29,.17);
+          return ping(t,p,ratio*b,finish?.37:.19,.095);
+        }
+      }
       switch(type){
         case "move": return knock(t,p);
         case "capture": knock(t,p,true);return knock(t+.029,p,true,.55);
@@ -159,10 +233,10 @@
       }
       // Reuse the Academy result tones as compact simultaneous alerts.
       const result=/win|loss|draw/i.test(type);
-      tones[type]?.slice(0,3).forEach(([hz,d],i)=>ping(t+(result?0:i*.09),p,hz,result?.42:d,.12));
+      (type.startsWith("time")?tones[type]?.slice(-2):tones[type]?.slice(0,3))?.forEach(([hz,d],i)=>ping(t+(result?0:i*.09),p,hz,result?.42:d,.12));
     } catch {}
   }
-  window.academySound=window.SoundEngine={play,finish,names,attachControls,
+  window.AcademyAudio=window.academySound=window.SoundEngine={play,finish,names,studio,attachControls,
     setPack(name){
       if(!names.includes(name))return;
       standard=fast=names.indexOf(name);
@@ -195,7 +269,7 @@
     const labels={start:'Start',promote:'Promotion',illegal:'Illegal move',move:'Move',capture:'Capture',castle:'Castle',check:'Check',warning:'Low time',mateWin:'Mate · win',mateLoss:'Mate · loss',draw:'Draw',correct:'Correct',incorrect:'Incorrect',message:'Message',win:'Win',loss:'Loss',resignWin:'Resignation · win',resignLoss:'Resignation · loss',timeWin:'Time · win',timeLoss:'Time · loss',timeDraw:'Time · draw'};
 
     const main=(globalThis.academyViews ?? document).getElementById('standard196'), speed=(globalThis.academyViews ?? document).getElementById('fast196'),cue=(globalThis.academyViews ?? document).getElementById('cue196');
-    for(const name of names)for(const sel of [main,speed])sel.add(new Option(name,name));
+    for(const name of [...studio,...names.slice(0,firstStudio)])for(const sel of [main,speed])sel.add(new Option(name,name));
     main.value=names[standard];speed.value=names[fast];
     for(const [id,name] of Object.entries(labels))cue.add(new Option(name,id));
     function save(){

@@ -2,7 +2,16 @@
 // profile-storage.js scopes this preference to the current guest or player.
 (() => {
   const key = "gm-appearance";
+  const studio={
+    grandmaster:["Grandmaster Emerald & Cream","#f3f1e6","#4e7a5b","rgba(234,179,8,.38)"],
+    brass:["Sovereign Walnut & Brass","#edd6b4","#9e6b43","#ffb52980"],
+    oxford:["Oxford Slate & Chalk","#e5e9ec","#435666","#66ceff82"],
+    champagne:["Royal Obsidian & Gold","#8f96a3","#232730","#ffdb8587"],
+    sage:["Scholar's Linen & Sage","#f4f2eb","#879e82","#edc45d75"],
+    crimson:["Crimson Tournament","#f2e6df","#8c3b3b","#ffc85b80"]
+  };
   const curated={
+    ...studio,
     brown:["Brown","#f0d9b5","#b58863","#ffbf368c"],
     blue:["Blue","#dee3e6","#8ca2ad","#68d9ff8c"],
     green:["Green","#ffffdd","#86a666","rgba(255,255,51,.45)"],
@@ -28,7 +37,7 @@
     slate: ["#d9dce1", "#737c8b"],
     royal: ["#e9ddf4", "#48215f"],
   };
-  const defaults = {theme:"brown", piece:"staunton", light:themes.brown[0], dark:themes.brown[1]};
+  const defaults = {theme:"grandmaster", piece:"sovereign", light:themes.grandmaster[0], dark:themes.grandmaster[1]};
   const valid = value => typeof value === "string" && /^#[\da-f]{6}$/i.test(value);
   function read() {
     let cfg = {...defaults};
@@ -53,6 +62,6 @@
     style.setProperty("--file233","color-mix(in srgb,"+pair[0]+" 55%,white)");
     return pair;
   }
-  window.academyBoardTheme = {key, defaults, read, apply,curated};
+  window.academyBoardTheme = {key, defaults, read, apply,curated,studio};
   apply(read());
 })();

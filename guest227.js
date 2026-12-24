@@ -22,7 +22,7 @@ export function practice({root,fill,openPreview,trigger,line}){
   board.id="guestBoard233";
   const appearance=document.createElement("button");
   appearance.type="button";appearance.dataset.appearance233="";appearance.textContent="⚙";
-  appearance.setAttribute("aria-label","Board & Sound Appearance");
+  appearance.setAttribute("aria-label","Board, Pieces & Sound");
   mode.after(appearance);
   const game=new Chess(), names={p:"pawn",k:"king",q:"queen",b:"bishop",n:"knight",r:"rook"};
   const side=line?.black?"b":"w";

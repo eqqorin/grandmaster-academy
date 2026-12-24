@@ -91,7 +91,7 @@ async function main(){
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
       assert.deepEqual(onlineLoads,['?v=125'],'one shared live client per tab');
-      assert.equal(await page.evaluate(()=>window.academySound.pack()),'Blitz');
+      assert.equal(await page.evaluate(()=>window.academySound.pack()),'Academy Hall');
     const layout=await page.evaluate(()=>{
         const b=document.querySelector('#liveBoard').getBoundingClientRect();
         const p=document.querySelector('.matchDesk191').getBoundingClientRect();

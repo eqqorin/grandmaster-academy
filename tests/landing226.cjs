@@ -30,10 +30,12 @@ module.exports = async function landingDialogs(browser, width) {
     for (let i = 0; i < 3; i++) {
       const trigger = triggers.nth(i);
       for (const escape of [false, true]) {
+        console.log('Preview',width,i,escape?'Escape':'backdrop');
         await trigger.focus();
         if (touch) await trigger.tap();
         else await trigger.click();
         await dialogs.waitFor({state: 'visible', timeout: 5000});
+        assert.equal(await dialogs.count(),1,'One activation opens exactly one dialog');
         if (i > 0) {
           await page.locator('#pan86 img').evaluate(img=>img.decode());
           await page.locator('#zoom86').click();
@@ -59,6 +61,18 @@ module.exports = async function landingDialogs(browser, width) {
     const boardHandle=await ground.elementHandle();
     await page.locator('#mateDemo [data-appearance233]').click();
     const drawer=page.locator('#appearance233');
+    assert.equal(await drawer.locator('[name=boardTheme]').inputValue(),'grandmaster');
+    assert.equal(await drawer.locator('[name=pack]').inputValue(),'Academy Hall');
+    assert.equal(await drawer.locator('[name=pieceSet]').inputValue(),'sovereign');
+    assert.equal(await drawer.locator('.sample233 > span').count(),16);
+    assert.equal(await drawer.locator('.packs234 [data-cue]').count(),16);
+    await drawer.locator('[data-pack="Zen Focus"] [data-cue=move]').click();
+    assert.equal(await drawer.locator('[name=pack]').inputValue(),'Academy Hall');
+    for(const id of ['sovereign','imperial','artisan','frost']){
+      await drawer.locator('[name=pieceSet]').selectOption(id);
+      assert.equal(await drawer.locator('.sample233 svg[data-family='+id+']').count(),12);
+    }
+    await drawer.locator('[name=zoom]').click();
     await drawer.locator('[name=pieceSet]').selectOption('marble');
     await drawer.locator('[name=boardTheme]').selectOption('green');
     await drawer.locator('[name=pack]').selectOption('Studio Crisp');

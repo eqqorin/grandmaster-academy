@@ -172,3 +172,103 @@ const heritagePiece = (ix, minimal) => {
     return svg;
   };
 })();
+
+// Academy Studio. Each profile has its own head cuts, plinth and finish.
+// The diagrams and the serialized Chessground sprites use the same vectors.
+(() => {
+  const fallback=window.academyPiece;
+  const catalog=window.academyStudioSets={
+    sovereign:"Academy Sovereign", imperial:"Imperial Marble",
+    artisan:"Artisan Rosewood", frost:"Tactical Glass"
+  };
+  Object.assign(window.academyFamilies,catalog);
+  Object.assign(window.academyCraft,catalog);
+  const finishes={
+    sovereign:[["#fdfbf7","#fff","#e7d7b9","#2c251d","#986c34"],
+               ["#24272e","#45474c","#191b20","#111317","#dfae77"]],
+    imperial:[["#ffffff","#ffffff","#dfe4ea","#272e38","#758395"],
+              ["#282c33","#3a3f47","#181a1f","#101217","#d2dbe9"]],
+    artisan:[["#f2d7ad","#ffebc9","#c79461","#442112","#986037"],
+             ["#4a1c17","#78372a","#27100e","#230d0a","#e8b37e"]],
+    frost:[["#dbf6ff","#ffffff","#a2dcec","#123650","#387c9e"],
+           ["#102c56","#215381","#06142e","#041025","#93eaff"]]
+  };
+  // K Q R B N P. The knight's rein and eye are cut separately.
+  const shapes={
+    sovereign:[
+      "M20.6 3H24.4V6H28V9H24.4V14C35 5 43 16 32 26L30 28Q30 32 35 35H10Q15 32 15 28L13 26C2 16 10 5 20.6 14V9H17V6H20.6Z",
+      "M6 12L15 20L14 8L20 18L22.5 6L25 18L31 8L30 20L39 12L33 27Q31 31 35 35H10Q14 31 12 27Z",
+      "M9 7H15V13H19.5V7H25.5V13H30V7H36V18L31 22L32 31L35 35H10L13 31L14 22L9 18Z",
+      "M22.5 7C19 11 6 20 16 26Q19 31 10 35H35Q26 31 29 26C39 20 26 11 22.5 7Z",
+      "M10 35C12 28 23 27 23 18L18 23L14 24L11 28Q6 28 5 23L10 16L13 12L15 11L14 5L21 9L24 5L26 10C36 12 39 24 36 35Z",
+      "M9 38Q9 34 14 31Q18 28 18 24A8 8 0 1 1 27 24Q27 28 31 31Q36 34 36 38V40H9Z"
+    ],
+    imperial:[
+      "M21 3H24V6H28V9H24V15Q35 7 37 17Q37 22 31 26H29Q28 32 35 35H10Q17 32 16 26H14Q8 22 8 17Q10 7 21 15V9H17V6H21Z",
+      "M6 11Q14 23 14 9Q19 23 22.5 5Q26 23 31 9Q31 23 39 11L32 26H30Q29 32 35 35H10Q16 32 15 26H13Z",
+      "M8 8H15V12H19V8H26V12H30V8H37V17L32 20V23H30L32 32L35 35H10L13 32L15 23H13V20L8 17Z",
+      "M22.5 7C21 12 7 16 14 25L17 27Q18 32 10 35H35Q27 32 28 27L31 25C38 16 24 12 22.5 7Z",
+      "M10 35Q11 30 18 27Q24 24 23 18L19 23L14 24Q10 31 6 25Q4 23 8 19L13 12L16 10L15 4L21 8Q37 7 38 28L35 27L36 35Z",
+      "M11 40V36L14 34Q19 32 18 26L16 24L18 23A7.5 7.5 0 1 1 27 23L29 24L27 26Q26 32 31 34L34 36V40Z"
+    ],
+    artisan:[
+      "M21 3H24V6H28V9H24V13C35 5 41 17 32 24Q37 27 30 29Q30 33 35 35H10Q15 33 15 29Q8 27 13 24C4 17 10 5 21 13V9H17V6H21Z",
+      "M6 12Q17 26 14 9Q21 26 22.5 6Q24 26 31 9Q28 26 39 12L32 25Q36 28 30 29Q30 33 35 35H10Q15 33 15 29Q9 28 13 25Z",
+      "M9 8H16V13H20V8H25V13H29V8H36V17Q36 21 30 22Q28 31 35 35H10Q17 31 15 22Q9 21 9 17Z",
+      "M22.5 8Q5 19 16 25Q11 28 17 29Q17 33 10 35H35Q28 33 28 29Q34 28 29 25Q40 19 22.5 8Z",
+      "M10 35Q11 30 17 28Q25 25 23 18Q20 24 14 24Q10 30 6 26Q4 24 8 19L14 11L16 10L15 5L21 9L24 6Q36 10 37 23L34 22Q38 29 35 35Z",
+      "M10 40Q8 35 14 34Q18 31 18 27Q13 25 18 23A7.4 7.4 0 1 1 27 23Q32 25 27 27Q27 31 31 34Q37 35 35 40Z"
+    ],
+    frost:[
+      "M21 4H24V8H28V11H24V17L32 12L38 18L31 28L34 35H11L14 28L7 18L13 12L21 17V11H17V8H21Z",
+      "M6 10L17 19L22.5 5L28 19L39 10L31 29L34 35H11L14 29Z",
+      "M10 8H16V14H20V8H25V14H29V8H35V18L30 22L34 35H11L15 22L10 18Z",
+      "M22.5 5L33 20L27 28L34 35H11L18 28L12 20Z",
+      "M10 35L23 22V18L11 27L5 23L15 11L15 5L29 10L36 22L35 35Z",
+      "M11 40V36L19 24A7.5 7.5 0 1 1 26 24L34 36V40Z"
+    ]
+  };
+  let serial=0;
+  const initial=window.academyBoardTheme?.read().piece||'sovereign';
+  window.academyPiece=(ix,...args)=>{
+    const style=document.body?.dataset.pieceStyle||initial;
+    if(!Object.hasOwn(catalog,style)||!(ix>=0&&ix<12))return fallback(ix,...args);
+    const black=ix>=6,k=ix%6,glass=style==='frost',wood=style==='artisan',stone=style==='imperial';
+    const [mid,light,dark,edge,rim]=finishes[style][+black];
+    const id='studio234-'+(++serial),line=black?rim:edge;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 45 45');
+    svg.setAttribute('aria-hidden','true');
+    Object.assign(svg.dataset,{family:style,sculpt:ix,man:(black?'b':'w')+'KQRBNP'[k]});
+    const foot=glass?'M11 35H34L38 40H7Z':stone?'M10 35H35V37L38 38V41H7V38L10 37Z':
+      wood?'M10 35H35Q39 36 37 38Q40 41 36 41H9Q5 41 8 38Q6 36 10 35Z':'M10 35H35L38 39V41H7V39Z';
+    const cuts=[
+      glass?'M22.5 17V24M14 28H31':'M22.5 14V22M13 26Q22.5 23 32 26M16 29Q22.5 27 29 29',
+      glass?'M14 28H31':'M13 26Q22.5 22 32 26M15 29Q22.5 26 30 29',
+      'M10 18H35M15 22H30M14 31H31',
+      glass?'M28 13L21 21M18 28H27':'M28 13L21 21M16 26Q22.5 24 29 26',
+      'M16 16L18 15M9 23L10 22M25 12Q34 17 32 31',
+      glass?'M13 36H32':'M18 24Q22.5 26 27 24'
+    ][k];
+    const beads=glass?[]:k===1?[[6,12],[14,9],[22.5,6],[31,9],[39,12]]:k===3?[[22.5,6]]:[];
+    const detail=wood?'M12 38H33M17 32Q22 30 28 32':stone?
+      'M18 33L19 29M22.5 33V28M27 33L26 29':glass?'M13 37H32':'M12 37H33';
+    svg.innerHTML=`<defs><linearGradient id="${id}" x2="1" y2="${glass?1:.16}">
+      <stop stop-color="${mid}"/><stop offset=".28" stop-color="${light}"/>
+      <stop offset=".53" stop-color="${mid}"/><stop offset=".91" stop-color="${dark}"/>
+      <stop offset="1" stop-color="${black?rim:light}"/></linearGradient>
+      <clipPath id="${id}-cut"><path d="${shapes[style][k]}"/></clipPath></defs>
+      <g fill="url(#${id})" fill-opacity="${glass?.84:1}" stroke="${edge}" stroke-width="${glass?1.65:1.8}" stroke-linejoin="round" stroke-linecap="round">
+      <path d="${shapes[style][k]}"/>
+      <g clip-path="url(#${id}-cut)" stroke="none">
+      ${glass?'<path fill="#fff" opacity=".3" d="M6 4H40L5 34Z"/>':stone?
+      '<path fill="none" stroke="'+rim+'" opacity=".28" stroke-width=".6" d="M8 31L17 20L23 18L28 11L36 7M17 20L18 16M20 40L25 32L34 29"/>':
+      '<path fill="'+rim+'" opacity=".21" d="M5 35L38 29V36H5Z"/>'}</g>
+      ${beads.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${k===3?2.6:2}" stroke-width="1.45"/>`).join('')}
+      ${k===5?'':'<path d="'+foot+'"/>'}
+      <path d="${cuts}" fill="none" stroke="${line}" stroke-width="${k===3||k===4?2:1.4}"/>
+      <path d="${k===5?'M18 16Q19 13 22 13M14 37H31':k===4?'M12 37H33M26 17Q31 22 29 31':detail}" fill="none" stroke="${rim}" stroke-width="1.05"/>
+      ${style==='sovereign'&&k<2?'<path fill="'+rim+'" stroke="none" d="M19.5 20L22.5 22L25.5 20L22.5 17Z"/>':''}</g>`;
+    return svg;
+  };
+})();

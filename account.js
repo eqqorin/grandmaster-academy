@@ -96,8 +96,17 @@ function validate(data) {
         coach.assessment.every(Number.isFinite),
     );
   if (keys[6] in data) check(["light", "dark"].includes(data[keys[6]]));
-  for (const v of Object.values(data[keys[5]] || {}))
-    check(typeof v === "string" && /^#?[a-zA-Z0-9_-]{1,32}$/.test(v));
+  for (const [key,v] of Object.entries(data["gm-appearance"] || {})) {
+    if (key === "audio") {
+      // v233 added structured audio alongside the string-valued board fields.
+      // Keep the same checks for local startup, cloud restore and file import.
+      const packs=window.academySound?.names;
+      check(obj(v) && Object.keys(v).length===4 &&
+        packs?.includes(v.pack) && packs.includes(v.fast) &&
+        typeof v.muted==="boolean" && Number.isFinite(v.volume) &&
+        v.volume>=0 && v.volume<=1);
+    } else check(typeof v === "string" && /^#?[a-zA-Z0-9_-]{1,32}$/.test(v));
+  }
   if (keys[8] in data) {
     check(Array.isArray(data[keys[8]]));
     for (const x of data[keys[8]])
@@ -323,7 +332,16 @@ async function connected(value,persist=el("stay108")?.checked) {
     return;
   }
   if (session?.user?.id !== value.user.id) return;
-  if (prepareProfile98(value.user.id)) return;
+  try {
+    if (prepareProfile98(value.user.id)) return;
+  } catch {
+    // Membership was verified above. A rejected backup must not lock out
+    // the player or be used as the basis for any automatic upload.
+    resetAutoSync();
+    info("Cloud sync paused. Check your saved progress in My Account before syncing.");
+    await startAcademy();
+    return;
+  }
   await startAcademy();
   await enableAutoSync();
   await autoSave();
@@ -785,7 +803,12 @@ if (
     })().catch(error => {
       if (error.expired || (error instanceof SyntaxError && !session)) return clear();
       resetAutoSync();
-      el("retry81").hidden=false;
+      const retry=el("retry81");
+      retry.hidden=false;
+      if (document.body.classList.contains("locked81")) {
+        // A failed script can leave #account in a detached route fragment.
+        window.dispatchEvent(new CustomEvent("startupFailed234",{detail:retry}));
+      }
       info("Could not verify your account. Reconnect and try again.");
     });
   }

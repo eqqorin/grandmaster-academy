@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
       const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
       const keys=['start','promote','illegal','move','capture','check','castle','correct','incorrect','win','loss','draw','mateWin','mateLoss','timeWin','timeLoss','timeDraw','resignWin','resignLoss','message','warning'];
       let n=0;
-      for(const name of ['Academy','Walnut','Blitz','Glass','Wood Tactile','Studio Crisp','Arcade Minimal']){
+      for(const name of ['Academy Hall','FIDE Broadcast','Marble Sanctuary','Zen Focus','Academy','Walnut','Blitz','Glass','Wood Tactile','Studio Crisp','Arcade Minimal']){
         localStorage.setItem('gm-packs196',JSON.stringify({standard:name,fast:name}));
         let audio,offset=0;
         window.AudioContext=class{
@@ -54,7 +54,7 @@ const server=http.createServer((req,res)=>{
       }
       return n;
     },fs.readFileSync('sound.js','utf8'));
-    assert.equal(count,147);console.log('PASS all 147 rendered audio cues and mute');
+    assert.equal(count,231);console.log('PASS all 231 rendered audio cues and mute');
     await require("./onboarding217.cjs")(browser);
   }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
