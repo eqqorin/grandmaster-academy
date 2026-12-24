@@ -85,6 +85,11 @@ async function check(browser,w,homeOnly=false){
       {test:1,arm:0,device:'mobile',campaign:'none',source:'direct',visitors:10,mature:10,activated:2},
       {test:1,arm:0,device:'desktop',campaign:'none',source:'reddit',visitors:10,mature:10,activated:4}
     ]};
+    if(homeOnly&&fixtureAdmin&&p.endsWith('academy_learning_stats')){
+      const week={e:"2026-12-24",learners:8,returning_count:3,graded:6,solved:4,lessons:2,games:3,reviewed:1,eligible:0,followed:0};
+      json={current:{weeks:[week,{...week,e:"2026-12-17",returning_count:1}],updated:"2026-12-24T00:07Z",activated:2,joins:3},
+        history:[week],videos:[],brief:{ending:week.e,observation:"Small sample",experiment:"Verify coverage"}};
+    }
     if(homeOnly&&fixtureAdmin&&p.endsWith('academy_retention125'))json={
       from:'2026-12-01',to:'2026-12-23',active:4,today:1,returning:2,features:[],returnFeatures:[],exits:[],
       session:{ongoing:0,home:0,browsed:2,started:1,completed:1}
@@ -284,6 +289,12 @@ async function check(browser,w,homeOnly=false){
         await page.setViewportSize({width:size,height:850});
         await page.locator('[data-open115=analytics]').click();
         await page.locator('#admin115[open] .usageResults115 .metric115').first().waitFor();
+        const learning=page.locator('#admin115[open] section.usageCard115').filter({hasText:'Weekly learning'});
+        await learning.getByText('Returning learners',{exact:true}).waitFor();
+        await learning.getByText('3 / 8',{exact:true}).waitFor();
+        await learning.getByText('No tagged visits recorded in this period.').waitFor();
+        await learning.getByText('Small sample',{exact:true}).waitFor();
+        assert(await learning.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         await page.keyboard.press('Escape');
         await page.locator('#admin115').waitFor({state:'detached'});
       }

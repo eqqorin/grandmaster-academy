@@ -254,6 +254,7 @@ export function mountAnalytics115(root) {
       if (!current()) return;
       if (!Number.isInteger(data?.active) || !Array.isArray(data.features)) throw Error();
       render(results,data,group.value,Number(select.value));
+      void learningStats(results,group.value,current);
       note.textContent = "";
     } catch {
       if (!current()) return;
@@ -265,4 +266,70 @@ export function mountAnalytics115(root) {
   }
   select.onchange = group.onchange = refresh.onclick = load;
   return load();
+}
+
+async function learningStats(panel, group, current) {
+  const card=add(panel,"section","usageCard115");
+  card.style.overflowWrap="anywhere";
+  add(card,"h3","","Weekly learning · "+groups125[group][0]);
+  const status=add(card,"p","","Loading the last two complete seven-day periods…");
+  status.setAttribute("role","status");
+  try {
+    const data=await rpc("academy_learning_stats",{player_group:group});
+    if (!current() || !card.isConnected) return;
+    const stats=data.current;
+    if (!stats?.weeks?.[1]) throw Error();
+    const [week,prior]=stats.weeks;
+    const end=iso=>date(new Date(Date.parse(iso)-86400000).toISOString().slice(0,10));
+    status.textContent="Seven days through "+end(week.e)+" UTC · independent of date range · updated "+new Date(stats.updated).toLocaleString();
+    const tiles=add(card,"div","usageStats115");
+    metric(tiles,"Returning learners",week.returning_count);
+    metric(tiles,"Weekly learners",week.learners);
+    metric(tiles,"Previous returning",prior.returning_count);
+    add(card,"p","","A returning learner studied on at least two UTC days. Counts include synced reviews, graded puzzles and completed lessons with matching daily usage. Offline play and analytics settings can leave gaps.");
+    const compare=(label,a,b,pa,pb)=>{
+      const item=add(card,"div","usageRow115");
+      add(item,"span","",label);
+      add(item,"strong","",a+" / "+b);
+      add(item,"span","share115",percent(a,b));
+      const bar=add(item,"progress");
+      bar.max=b||1; bar.value=a;
+      bar.setAttribute("aria-label",label);
+      if (pb!==undefined) add(card,"small","","Previous week · "+pa+" / "+pb+"  "+percent(pa,pb));
+    };
+    compare("Returning share",week.returning_count,week.learners,prior.returning_count,prior.learners);
+    compare("Correct first tries",week.solved,week.graded,prior.solved,prior.graded);
+    compare("Practice after review",week.followed,week.eligible,prior.followed,prior.eligible);
+    compare("Active within 24h",stats.activated,stats.joins);
+    add(card,"p","",week.lessons+" completed lessons · "+week.games+" game records · "+week.reviewed+" reviewers");
+    add(card,"p","","Practice counts a graded puzzle within 48 hours of the first review in a week ending two days earlier. Activation counts tracked signup-day profiles with study or a finished game within 24 hours. Its window ends one day earlier. A dash means no eligible records.");
+    if (Math.min(week.learners,prior.learners)<30)
+      add(card,"p","","Too little activity to interpret a trend. Check tracking coverage before changing the training plan.");
+    else {
+      const delta=100*(week.returning_count/week.learners-prior.returning_count/prior.learners);
+      add(card,"p","","Returning share changed by "+(delta>0?"+":"")+delta.toFixed(1)+" percentage points. Compare lesson difficulty and player mix before drawing conclusions.");
+    }
+    const history=add(card,"details");
+    add(history,"summary","","Returning learners by week");
+    for (const w of data.history||[]) add(history,"p","",end(w.e)+" · "+w.returning_count+" of "+w.learners+" · "+percent(w.returning_count,w.learners));
+    const brief=data.brief;
+    add(card,"h3","","Weekly AI insight · Organic");
+    if (brief) {
+      add(card,"small","","Through "+end(brief.ending)+" UTC");
+      add(card,"p","",brief.observation);
+      if (brief.hypothesis) add(card,"p","","Possible explanation · "+brief.hypothesis);
+      add(card,"p","","Next check · "+brief.experiment);
+    } else add(card,"p","","No current brief. Weekly reports use completed organic activity only.");
+    add(card,"h3","","Video referrals · All visitors");
+    add(card,"p","","Top 12 clips over 28 days. New profiles require a first recorded linked visit within seven days before signup. A browser can appear under several clips.");
+    if (!data.videos?.length) add(card,"p","","No tagged visits recorded in this period.");
+    for (const v of data.videos||[]) {
+      const line=add(card,"p");
+      add(line,"strong","",v.source+" · "+v.video);
+      add(line,"br");
+      add(line,"span","",v.browsers+" browsers · "+v.accounts+" linked accounts · "+v.signups+" new profiles");
+    }
+  } catch {
+    if (current()) status.textContent="Weekly data unavailable. Check admin verification and refresh.";
+  }
 }
