@@ -205,7 +205,7 @@ export function prepare(root,rows,side,depth){
     state.cards=[...cards,...state.cards.filter(old=>!cards.some(c=>c.slug===old.slug))].slice(0,30);
     const valid=new Set([...lessons,...state.cards].map(c=>c.slug));
     for(const id of Object.keys(state.progress))if(!valid.has(id))delete state.progress[id];
-    state.summary=summary;save();
+    state.summary=summary;state.summaryAt=Date.now();save();
   }
   root.textContent=summary+(cards.length?' '+cards.length+' positions ready in My coach → Practice plan.'+(stored?' Syncs when connected.':' Session only.'):'');
   if(rows.length)window.dispatchEvent(new CustomEvent('review245',{detail:{root,rows,side,summary}}));
