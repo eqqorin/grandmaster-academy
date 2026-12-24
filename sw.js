@@ -31,7 +31,7 @@ const files = [
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
   "account.js?v=220", "activity.js?v=122", "bindings218.js",
-  "video228.js", "analytics115.js?v=125", "app.webmanifest?v=206", "appearance.js?v=185",
+  "video228.js", "analytics115.js?v=125", "app.webmanifest?v=269", "appearance.js?v=185",
   "arena.js?v=206", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
