@@ -522,3 +522,43 @@ test("A weekly weakness guides fresh sets without replacing started puzzles",asy
  const resumed=selectDaily({...input,saved:{...first,started:true},weeklyTopic:"Prevent checkmate"});
  assert.deepEqual(resumed.ids,first.ids);assert.equal(resumed.upcoming,"Prevent checkmate");
 });
+
+test("Weekly goals retain unfinished work, progress independently and cap difficulty",async()=>{
+ const {dailyGoals259,weeklyReport,monday}=await import("../weekly257.mjs");
+ const start=monday(20810);
+ const h={games:[],trials:[]};
+ const week=i=>start+7*i;
+ const plan=i=>dailyGoals259(h,week(i));
+ function record(i,n,days,clean,flags=0,theme="Knight fork"){
+  for(let j=0;j<n;j++)h.games.push({id:i+"."+j,at:week(i)*86400000,themes:j<flags?[theme]:[]});
+  for(let j=0;j<days*5;j++)h.trials.push({id:"p"+j,at:j,day:week(i)+Math.floor(j/5),ok:j<clean});
+ }
+ record(0,4,2,8);
+ assert.deepEqual(plan(1).rows.map(r=>r.target),[4,3,4]);
+ record(1,2,1,1);
+ const carry=plan(2);
+ assert(carry.rows.every(r=>r.note==="Carried over"&&r.value===0));
+ assert.deepEqual(carry.rows.map(r=>r.target),[4,3,4]);
+ assert.deepEqual(plan(3).rows.map(r=>r.target),[4,3,4]);
+ record(2,4,3,12);
+ assert.deepEqual(plan(3).rows.map(r=>r.target),[5,4,5]);
+ assert.deepEqual(plan(3).rows.map(r=>r.goal),weeklyReport(h,week(3)-1).goals);
+ record(3,7,7,35);
+ assert.deepEqual(plan(4).rows.map(r=>r.target),[7,7,5]);
+ record(4,7,7,35);
+ assert.deepEqual(plan(5).rows.map(r=>r.target),[7,7,5]);
+ h.games=[];h.trials=[];
+ record(0,4,1,2,3);
+ assert.equal(plan(1).rows.length,4);
+ assert.equal(plan(1).rows[3].note,"Carried over");
+ assert.equal(plan(1).cleanToday,1);
+ record(1,2,1,4,2,"Promotion");
+ assert.equal(plan(2).weeklyTopic,"Knight fork");
+ assert.equal(plan(2).rows[2].note,"Carried over");
+ assert.match(plan(2).rows[2].label,/65%/);
+ record(2,4,1,3,2);
+ assert.match(plan(3).rows[2].label,/40%/);
+ assert.equal(plan(3).rows[2].note,"Tighter than 65%");
+ assert.deepEqual(plan(3).rows.map(r=>r.goal),weeklyReport(h,week(3),1).goals);
+ assert(dailyGoals259({},week(3)).starter);
+});
