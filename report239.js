@@ -46,6 +46,45 @@ function inspect(fen,lan){
   return {g,m,replies,targets,attacks,guards,effect,
     text:m.san+" · "+action+(m.captured?", taking a "+piece(m.captured):"")+(m.promotion?", promoting to "+piece(m.promotion):"")+". "+effect};
 }
+// Compare legal replies on both branches without treating a pseudo-attack as a capture.
+function contrast(a,b,index){
+  const legal=x=>x.g.moves({verbose:true});
+  const one=legal(a),two=legal(b);
+  const difference=(first,second)=>first.filter(m=>(m.captured||/[+#]/.test(m.san))&&
+    !second.some(n=>n.lan===m.lan&&n.captured===m.captured&&n.san.match(/[+#]$/)?.[0]===m.san.match(/[+#]$/)?.[0])).map(m=>m.san);
+  const removed=difference(one,two),added=difference(two,one);
+  const mate=removed.find(s=>s.endsWith("#"));
+  const order=s=>s.endsWith("#")?0:s.endsWith("+")?1:2;
+  const sample=arr=>arr.sort((x,y)=>order(x)-order(y)).slice(0,index+1).join(", ");
+  const result=[];
+  if(mate&&!b.replies.some(s=>s.endsWith("#"))){
+    result.push(["King safety",a.m.san+" permits "+mate+". After "+b.m.san+" the opponent has no mate in one."]);
+  }
+  if(removed.length)result.push(["Reply comparison","After "+a.m.san+", the opponent can play "+sample(removed)+". "+(removed.length===1?"That move with the same effect is":"Those moves with the same effects are")+" absent from the forcing replies after "+b.m.san+"."]);
+  if(added.length)result.push(["Counterplay","Check "+sample(added)+" against "+b.m.san+". These forcing options appear in the recommended branch."]);
+  if(!result.length)result.push(["Calculation","Both moves allow the same checks and captures with the same immediate effects. Compare the quieter replies and piece activity before deciding."]);
+  return result;
+}
+
+// Track which squares the moved piece now influences, including defended pieces.
+function influence(start,x,index){
+  const squares="abcdefgh".split("").flatMap(file=>Array.from("12345678",rank=>file+rank));
+  const controls=(game,from,s)=>game.attackers(s,x.m.color).includes(from);
+  const gained=[],released=[];
+  for(const s of squares){
+    const was=controls(start,x.m.from,s),now=controls(x.g,x.m.to,s);
+    if(now&&!was)gained.push(s);
+    if(was&&!now)released.push(s);
+  }
+  const label=(s,game)=>{
+    const p=game.get(s);
+    return p?piece(p.type)+" on "+s:s;
+  };
+  const show=(arr,g)=>arr.sort((a,b)=>Number(!!g.get(b))-Number(!!g.get(a))).slice(0,index+2).map(s=>label(s,g));
+  return x.m.san+" · New attacks by the moving piece — "+(gained.length?list(show(gained,x.g)):"none")+
+    " · Squares it stops covering — "+(released.length?list(show(released,start)):"none")+".";
+}
+
 function refutation(x){
   const game=new Chess(x.fen);
   game.move(x.played);
@@ -59,7 +98,7 @@ export function analyze(rows,own,r,index,depth,engine){
   const start=new Chess(r.fen),board=start.board().flat().filter(Boolean);
   const white=structure(board,"w"),black=structure(board,"b");
   const a=inspect(r.fen,r.played),b=inspect(r.fen,r.bestU),same=r.played===r.bestU;
-  const reply=r.refutation?a.g.move(r.refutation).san:null;
+  const reply=r.refutation?refutation(r):null;
   const legal=start.moves(),checks=legal.filter(s=>/[+#]/.test(s)),takes=legal.filter(s=>s.includes("x"));
   const mate=a.replies.find(s=>s.endsWith("#"));
   const book=rows.map(x=>x.note?.match(/^Opening line · (.+?)(?: The moved piece|$)/)?.[1])
@@ -86,14 +125,14 @@ export function analyze(rows,own,r,index,depth,engine){
   return [
     ["Overview",["Game",color+" played "+mark(r)+". "+diff+" Study "+focus+" through "+skill.toLowerCase()+"."],
       ["Record",own.length+" moves by "+color+" · "+matches.length+" first choices · "+errors.length+" flagged at depth "+depth+". "+(book?"Opening match — "+book+".":"Named opening unconfirmed.")]],
-    ["Strategic architecture",["Position",white[0]],["Position",black[0]],["Theory",theory],["Plan",white[1]],["Plan",black[1]]],
+    ["Strategic architecture",["Position",white[0]],["Position",black[0]],["Theory",theory],["Activity",influence(start,a,index)],...(same?[]:[["Alternative",influence(start,b,index)]]),["Plan",white[1]],["Plan",black[1]]],
     ["Tactical landscape",["Before",legal.length+" legal moves. Checks — "+list(checks)+". Captures — "+list(takes)+"."],
       ["Played",a.text+" "+target(a)],...(same?[]:[["Candidate",b.text+" "+target(b)]]),
       ["Reply",mate?"Mate in one is available with "+mate+".":reply?"Stockfish found "+reply+" against "+r.san+".":a.replies.length?"Legal checks after "+r.san+" — "+list(a.replies.filter(s=>/[+#]/.test(s)))+".":"No legal reply."]],
     ["Player psychology & cognitive demands",["Interpretation",start.inCheck()?"The need to answer check can narrow attention to king moves. Check captures and blocks too.":
-      a.m.captured?"Counting the captured piece first can hide the cost of the reply. Recount material after the exchanges.":"Fixating on the destination can obscure what changes on "+a.m.from+". Recheck lines through that square."],
+      mate?"A plan on one wing can distract from a threat to the king. Reconstruct the path of "+mate+".":a.m.captured?"Counting the captured piece first can hide the cost of the reply. Recount material after the exchanges.":"Fixating on the destination can obscure what changes on "+a.m.from+". Recheck lines through that square."],
       ["Reflection",cue+" The moves alone cannot establish intent, stress or time pressure."]],
-    ["Practical application & training",["Drill",exercise],["Position task",drill],["Retest","Replay "+mark(r)+" tomorrow. Name the idea and predict "+(line.length>1?"the first reply":"the move")+" before opening the engine line."]],
+    ["Practical application & training",["Drill",legal.length===1?"Play the forced response and calculate what comes next.":exercise],["Position task",drill],["Retest","Replay "+mark(r)+" tomorrow. Name the idea and predict "+(line.length>1?"the first reply":"the move")+" before opening the engine line."]],
     ["Engine vs human perspective",["Stockfish 19 "+engine,"Depth "+depth+" · Scores favor White when positive. "+comparison],
       ["Engine line",line.join(" ")+" · A sample continuation at this depth."],
       ...(alt?[["Alternative",alt+" · Second engine line. Compare the replies before treating it as interchangeable."]]:[]),
@@ -101,7 +140,7 @@ export function analyze(rows,own,r,index,depth,engine){
       "Reconstruct the position after "+line.join(" ")+". Compare king safety and pawn targets before calculating further."],
       ["Game",r.reply?"Actual reply to "+r.san+" — "+r.reply+".":"No subsequent move recorded."]],
     ["Common errors & corrections",...(errors.length?errors.slice(0,3).map(x=>[x.label,mark(x)+" · "+x.reason+(x.refutation?" Test "+refutation(x)+".":"")]):[["Engine","No flagged errors for this side at the selected depth."]]),
-      ["Correction",drill]],
+      ["Correction",mate?"Look for the opponent’s mating checks before releasing the "+piece(a.m.piece)+".":a.m.captured?"Calculate recaptures on "+a.m.to+" before counting the material gained.":"Compare your king’s safety before and after "+r.san+"."]],
     ["Ideal player profile",["Coaching level",range+" · "+skill+". "+timing],["Practice fit",checks.length||takes.length?"For tactical players, test forcing moves first. For positional players, verify the plan survives the opponent’s sharpest reply.":"Without an immediate check or capture, compare piece activity. Players used to forcing lines can practice finding quiet moves."]],
     ["Pros & cons",["Study focus","Benefits and limits of training with "+mark(r)+"."],
       ["Pro",legal.length+" legal "+(legal.length===1?"move makes this a forced-response exercise.":"moves allow candidate comparison.")],
@@ -113,6 +152,7 @@ export function analyze(rows,own,r,index,depth,engine){
     ["What makes this position distinctive",["Before "+mark(r),start.inCheck()?"The king is already in check. Any plan has to resolve it first.":"The king is not in check. "+(checks.length?"A check is available, but compare the resulting position.":"There is no immediate checking move.")],
       ["After "+r.san,a.m.to+" · Enemy attackers — "+list(a.attacks)+". Friendly defenders — "+list(a.guards)+"."],
       ...(same?[]:[["After "+r.best,b.m.to+" · Enemy attackers — "+list(b.attacks)+". Friendly defenders — "+list(b.guards)+"."]]),
+      ...(same?[]:contrast(a,b,index)),
       ["Context","Historical trends and move popularity are unknown from this game alone."]],
     ["Final verdict",["Keep",matches.length?"Revisit "+mark(matches.slice().sort((x,y)=>x.i-y.i)[0])+" and explain why it matched the engine.":"Use "+mark(r)+" as a baseline for "+skill.toLowerCase()+"."],
       ["Next game",errors.length?"Prioritize "+mark(errors[0])+". Compare it with "+errors[0].best+" before replaying the rest.":"Test the same decisions at greater depth before drawing conclusions."],

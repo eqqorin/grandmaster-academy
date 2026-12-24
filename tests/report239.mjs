@@ -23,6 +23,8 @@ test("selected side and actual reply remain separate from the engine branch",()=
   assert.equal(decisions(rows.slice(0,1),"b").length,0);
   const report=analyze(rows,own,own[0],0,8,"Lite");
   assert.equal(report.length,11);
+  assert.match(JSON.stringify(report[9]),/After e4 the opponent has no mate in one/);
+  assert.match(JSON.stringify(report[1]),/New attacks by the moving piece/);
   assert.match(JSON.stringify(report[2]),/Mate in one.*Qh4#/);
   assert.match(JSON.stringify(report[5]),/e4 Nc6.*Actual reply.*Qh4#/);
   assert.notDeepEqual(report[4],analyze(rows,own,own[0],4,8,"Lite")[4]);
