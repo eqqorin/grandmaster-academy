@@ -80,3 +80,8 @@ body[data-focus84=arena] #arena .panel:has(#aboard)>.surface233.cg-wrap{display:
 .sample233 .dark233{color:var(--file233)}
 .sample233 [data-rank]::before{content:attr(data-rank);position:absolute;left:1px;top:1px}
 .sample233 [data-file]::after{content:attr(data-file);position:absolute;bottom:1px;right:1px}
+/* Chessground renders coordinates within its squares. Keep the native
+   hit grid aligned when a trainer normally reserves separate gutters. */
+body[data-coords] :is(#rushBoard,#board67,#board,#ctboard,#aboard,#liveBoard).under233:not(:has(:focus-visible)){
+  padding:0!important;
+}
