@@ -831,6 +831,8 @@ async function check(browser,w,homeOnly=false){
     await click(hub,'Practice');
     await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
+    await page.locator('#coach .practice240').getByText('Replay saved positions').click();
+    await page.locator('#coach .practice240 dialog').getByText('Close',{exact:true}).click();
     const progress=page.locator('#progress200');
     await progress.waitFor();
     assert.match(await progress.innerText(),/Monthly challenge/);
@@ -880,6 +882,7 @@ async function check(browser,w,homeOnly=false){
     await click(path,'First steps');
     await page.locator('#studyBoard [data-square="e2"]').waitFor();
     await page.evaluate(()=>page('paths'));
+    await page.locator('#paths .practice240').getByText('Replay saved positions').waitFor();
     await path.getByLabel('Learning level').selectOption('Master');
     await path.locator('summary').click();
     assert.equal(await path.locator('button:disabled').count(),3);

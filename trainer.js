@@ -83,11 +83,12 @@ function button(parent,label,fn){
   b.onclick=fn;
   return b;
 }
-export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show}){
+export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,savedOnly=false}){
   root.replaceChildren();
   const ranked=moments(rows,side);
-  root.hidden=!ranked.length;
-  if(!ranked.length)return;
+  root.classList.add("practice240");
+  root.hidden=!savedOnly&&!ranked.length;
+  if(root.hidden)return;
   const key=!temporary&&window.academyLocalProfile&&window.academyLocalProfile!=="guest"
     ?"gm-review-practice:"+window.academyLocalProfile:null;
   let history=[];
@@ -95,35 +96,39 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show}){
     const saved=key&&JSON.parse(localStorage.getItem(key));
     if(Array.isArray(saved))history=saved.filter(x=>x?.row?.fen&&Object.hasOwn(exercises,x.cause)).slice(0,80);
   }catch{}
+  if(savedOnly&&!history.length){root.hidden=true;return;}
   const due=history.filter(x=>x.due<=Date.now()).sort((a,b)=>a.due-b.due);
   put(root,"style",`
-#decisionLab{margin:12px 0;line-height:1.45;min-width:0;overflow-wrap:anywhere}
-#decisionLab .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-#decisionLab :is(button,select,textarea){min-height:44px;font:inherit;max-width:100%;white-space:normal}
-#decisionLab :focus-visible{outline:3px solid #d79438;outline-offset:2px}
-#decisionLab dialog{background:#15221f;color:#f2f5ef;border:1px solid #547267;border-radius:16px;width:min(94vw,980px);max-width:96vw;max-height:94dvh;padding:clamp(10px,2vw,22px);box-sizing:border-box;overscroll-behavior:contain}
-#decisionLab dialog::backdrop{background:#020908da}
-#decisionLab dialog :is(p,h3){color:inherit;margin:.5em 0;line-height:1.45}
-#decisionLab dialog :is(button,select,textarea){background:#293d37;color:#fafafa;border:1px solid #57756a;border-radius:8px;padding:8px 12px;cursor:pointer}
-#decisionLab dialog button[aria-pressed=true],#decisionLab .primary{background:#b9e2b3;color:#10231a;font-weight:700}
-#decisionLab textarea{display:block;width:100%;box-sizing:border-box}
-#decisionLab .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-#decisionLab .squares{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,64dvh);margin:auto;aspect-ratio:1}
-#decisionLab button.cell{position:relative;min-width:0;min-height:0;width:100%;aspect-ratio:1;border:0;border-radius:0;padding:0;background:#eedfc2;display:grid;place-items:center;touch-action:manipulation}
-#decisionLab button.dark{background:#689182}
-#decisionLab .cell>*{position:absolute;width:94%;height:94%;pointer-events:none}
-#decisionLab .cell.selected{background:#f5c45f}
-#decisionLab .cell.target:after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#072c2488;outline:2px solid #fff9}
-#decisionLab .cell:focus-visible{outline-offset:-3px;outline-color:#0d4bca}
-@media(max-width:740px){#decisionLab .columns{display:block}#decisionLab dialog{width:96vw;padding:10px}#decisionLab .squares{width:min(100%,54dvh)}}
+.practice240{margin:12px 0;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.practice240 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.practice240 :is(button,select,textarea){min-height:44px;font:inherit;max-width:100%;white-space:normal}
+.practice240 :focus-visible{outline:3px solid #d79438;outline-offset:2px}
+.practice240 dialog{background:#15221f;color:#f2f5ef;border:1px solid #547267;border-radius:16px;width:min(94vw,980px);max-width:96vw;max-height:94dvh;padding:clamp(10px,2vw,22px);box-sizing:border-box;overscroll-behavior:contain}
+.practice240 dialog::backdrop{background:#020908da}
+.practice240 dialog :is(p,h3){color:inherit;margin:.5em 0;line-height:1.45}
+.practice240 dialog :is(button,select,textarea){background:#293d37;color:#fafafa;border:1px solid #57756a;border-radius:8px;padding:8px 12px;cursor:pointer}
+.practice240 dialog button[aria-pressed=true],.practice240 .primary{background:#b9e2b3;color:#10231a;font-weight:700}
+.practice240 textarea{display:block;width:100%;box-sizing:border-box}
+.practice240 .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.practice240 .squares{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,64dvh);margin:auto;aspect-ratio:1}
+.practice240 button.cell{position:relative;min-width:0;min-height:0;width:100%;aspect-ratio:1;border:0;border-radius:0;padding:0;background:#eedfc2;display:grid;place-items:center;touch-action:manipulation}
+.practice240 button.dark{background:#689182}
+.practice240 .cell>*{position:absolute;width:94%;height:94%;pointer-events:none}
+.practice240 .cell.selected{background:#f5c45f}
+.practice240 .cell.target:after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#072c2488;outline:2px solid #fff9}
+.practice240 .cell:focus-visible{outline-offset:-3px;outline-color:#0d4bca}
+@media(max-width:740px){.practice240 .columns{display:block}.practice240 dialog{width:96vw;padding:10px}.practice240 .squares{width:min(100%,54dvh)}}
 `);
-  put(root,"strong","Decision practice · "+(side==="w"?"White":"Black"));
+  put(root,"strong",savedOnly?"From your game reviews":"Decision practice · "+(side==="w"?"White":"Black"));
   const actions=put(root,"div","","actions");
   const stats=put(root,"div");
   function update(){
     const sample=history.filter(x=>x.tested);
     stats.textContent=(sample.length?"First attempts including the top move · "+sample.filter(x=>x.match).length+"/"+sample.length:"First attempts · Insufficient data")+
       " · "+history.filter(x=>x.due<=Date.now()).length+" due · "+(key?"This device":"Session only");
+    const replies=sample.filter(x=>x.predicted!=null);
+    put(stats,"p","Predicted the engine reply · "+(replies.length?replies.filter(x=>x.predicted).length+"/"+replies.length:"Insufficient data")+
+      " · Passed a scheduled retry with the top move · "+sample.filter(x=>x.stage>0).length+" positions");
     const counts={};
     for(const x of history)if(x.cause!=="Plan worked")counts[x.cause]=(counts[x.cause]||0)+1;
     const theme=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
@@ -199,7 +204,10 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show}){
         feedback.textContent=g.isGameOver()?"Line ends here.":(g.turn()==="w"?"White":"Black")+" to move"+(g.inCheck()?" · Check":"");
         right.replaceChildren();
         put(right,"strong",source+" · "+(master?"Master analysis":"Decision practice"));
+        const rating=Number(source.split(" ").at(-1));
+        const target=rating<600?"1–2":rating<1000?"2–3":rating<1400?"3–5":rating<1800?"4–7":rating<2200?"6–10":"";
         put(right,"p",prompts[band]);
+        if(Number.isFinite(rating)&&!root.dataset.band)put(right,"p",target?"Aim for "+target+" half-moves. Continue through forcing replies.":"Follow each branch to a stable position. Compare move orders and pawn breaks.");
         const tabs=put(right,"div","","actions");
         branches.forEach((a,i)=>{
           const b=button(tabs,"ABC"[i]+" · "+(a.length?compare(r,a).moves[0]:"Choose"),()=>{active=i;render();});
@@ -236,10 +244,11 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show}){
         put(right,"h3",r.number+r.san+" · "+r.label);
         put(right,"p","Stockfish 19 · Depth "+(r.depth||depth)+" · White’s evaluation: "+r.beforeText+" → "+r.afterText);
         put(right,"p",r.reason+" "+(r.note||""));
-        const lines=branches.filter(a=>a.length).map(a=>compare(r,a));
+        const entered=branches.filter(a=>a.length);
+        const lines=entered.map(a=>compare(r,a));
         lines.forEach((c,i)=>{
           put(right,"strong","Your line · "+c.moves.join(" "));
-          const note=notes[branches.indexOf(branches.filter(a=>a.length)[i])];
+          const note=notes[branches.indexOf(entered[i])];
           if(note)put(right,"p",note);
           put(right,"p",c.line?(c.top?"Top choice":"Analyzed alternative")+" · "+c.line.join(" ")+
             (c.divergence>=0?" · First difference: "+c.moves[c.divergence]+" instead of "+c.line[c.divergence]+".":""):
@@ -272,9 +281,15 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show}){
           save.replaceChildren();
           put(save,"p",exercise);
           const train=button(save,"Save for practice",()=>{
+            if(key)try{
+              const latest=JSON.parse(localStorage.getItem(key)||"[]");
+              if(Array.isArray(latest))history=latest.filter(x=>x?.row?.fen&&Object.hasOwn(exercises,x.cause));
+            }catch{}
             const prev=history.find(x=>x.row.fen===r.fen);
             const when=schedule(prev,match&&cause==="Plan worked",Date.now());
-            const entry={row:{...r,depth:r.depth||depth},cause,...when,tested:true,match:prev?.match??match};
+            const tested=lines.find(c=>c.moves.length>1&&c.line?.length>1);
+            const predicted=prev?prev.predicted:tested?tested.line[1]===tested.moves[1]:null;
+            const entry={predicted,row:{...r,depth:r.depth||depth},cause,...when,tested:true,match:prev?.match??match};
             history=[entry,...history.filter(x=>x!==prev)].slice(0,80);
             let stored=false;
             if(key)try{localStorage.setItem(key,JSON.stringify(history));stored=true;}catch{}
@@ -297,8 +312,12 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show}){
     }
     open();
   }
+  if(savedOnly){
+    button(actions,"Replay saved positions",()=>start(history.map(x=>x.row),true,true));
+  }else{
   button(actions,"Quick review",()=>start(ranked.slice(0,1)));
   button(actions,"Guided review · "+Math.min(5,ranked.length),()=>start(ranked.slice(0,5)));
   button(actions,"Master analysis",()=>start(ranked,true));
+  }
   if(due.length)button(actions,"Review due · "+due.length,()=>start(due.map(x=>x.row),true,true));
 }

@@ -58,6 +58,30 @@
     E("edit70").hidden = !rows.length;
     setup(!rows.length);
   }
+  let savedPanel;
+  function clearSaved(){
+    savedPanel?.querySelector("dialog")?.close();
+    savedPanel?.remove();
+    savedPanel=null;
+  }
+  if(!temporary){
+    window.addEventListener("liveStart",clearSaved);
+    window.addEventListener("visit",({detail})=>{
+      clearSaved();
+      if(!["coach","paths"].includes(detail)||window.inMatch)return;
+      const anchor=E(detail==="coach"?"plan84":"climb204");
+      if(!anchor)return;
+      const panel=savedPanel=document.createElement("article");
+      panel.className="panel";
+      panel.hidden=true;
+      anchor.after(panel);
+      import("./trainer.js").then(({mountTrainer})=>{
+        if(panel===savedPanel&&!window.inMatch)mountTrainer(panel,{
+          rows:[],savedOnly:true,academy:window.academyHome84?.rating
+        });
+      }).catch(()=>panel.remove());
+    });
+  }
   let report,practice;
   function removePractice(){
     practice?.querySelector("dialog")?.close();
