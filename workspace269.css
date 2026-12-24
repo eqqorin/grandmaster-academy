@@ -65,17 +65,23 @@ body.gm-member-home #home #dashboard62 #welcome269 #me78 :is(.welcome206,#user78
 body.gm-member-home #home #dashboard62 #welcome269 #me78 .welcome206{flex:none}
 body.gm-member-home #home #dashboard62 #welcome269 #me78 #user78{font-style:italic!important;color:#ebc37e!important;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-right:.09em}
 #welcome269 .welcome206::after{content:","}#welcome269 #user78::after{content:"."}
-#welcome269 #flag78:empty{display:none}
-body.gm-member-home #home #dashboard62 #welcome269 #flag78{flex:none;margin:0 0 0 6px;color:#fff}
-#welcome269 .stats269{display:flex;align-items:center;gap:0;min-height:36px}
+body.gm-member-home #home #dashboard62 #welcome269 #flag78:empty{display:none!important}
+body.gm-member-home #home #dashboard62 #welcome269 #flag78{display:inline-flex;align-self:center!important;align-items:center;flex:none;margin:0 0 0 6px;color:#fff}
+#welcome269 .stats269{display:flex;align-items:center;min-height:36px;max-width:100%;flex-wrap:wrap;gap:2px 28px}
 body.gm-member-home #home #dashboard62 #welcome269 .stats269>:not([hidden]){display:inline-flex;align-items:center;min-height:36px}
-body.gm-member-home #home #dashboard62 #welcome269 .stats269>:not([hidden])+*:not([hidden]){margin-inline-start:22px!important;padding-inline-start:22px!important;box-shadow:inset 1px 0 #64583f!important;min-height:18px}
 body.gm-member-home #home #dashboard62 #welcome269 #streak78 b{color:#faf8f2!important;font:inherit!important}
-body.gm-member-home #home #dashboard62 #welcome269 #streak78 [data-art]{display:none!important}
+body.gm-member-home #home #dashboard62 #welcome269 #streak78 :is([data-art],.icon78){display:none!important}
 #welcome269 #streak78:before,#welcome269 #elo94:before{content:"";display:block;width:20px;height:20px;background:#ebc37e;mask:var(--icon269) center/contain no-repeat}
 #welcome269 #streak78{--icon269:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202c1%205-5%207-3%2011-2%200-3-2-3-4-2%202-3%205-2%208%203%208%2015%206%2016-2%200-5-4-9-8-13ZM9%2021c-2-3%201-4%204-8%200%203%204%204%202%208%22%2F%3E%3C%2Fsvg%3E")}
 #welcome269 #elo94{--icon269:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%203h10v6a5%205%200%200%201-10%200ZM7%206H3v1a5%205%200%200%200%205%205m9-6h4v1a5%205%200%200%201-5%205M12%2014v6M7.5%2021h9%22%2F%3E%3C%2Fsvg%3E")}
-#welcome269 .count269:before{content:"";height:8px;width:8px;background:#88c087;border-radius:50%}
+#welcome269 .count269:before{content:"";flex:0 0 8px;height:8px;width:8px;background:#6bdc9c;border-radius:50%}
+body.gm-member-home #home #dashboard62 #welcome269 .stats269 :is(#streak78,#elo94,.count269):not([hidden]){
+  display:inline-flex;gap:8px;align-items:center;justify-content:flex-start;font:500 16px/1.35 var(--gm-sans)!important;
+  color:#faf8f2!important;min-height:36px;margin:0!important;padding:0!important
+}
+body.gm-member-home #home #dashboard62 #welcome269 .count269 span{color:inherit!important;font:inherit!important}
+body.gm-member-home #home #dashboard62 #welcome269 .stats269 [hidden]{display:none!important}
+
 body.gm-member-home #home #dashboard62 .deck78{display:flex;flex-direction:column;gap:22px}
 body.gm-member-home #home #dashboard62 .play78{
  overflow:visible!important;display:block;position:relative;border:0!important;background:transparent!important;box-shadow:none!important;
@@ -146,10 +152,10 @@ body.gm-member-home #home #dashboard62 .play78 .playStage184{column-gap:4%}}
  #welcome269:after{inset:-3% 0 auto auto;width:calc(var(--hero269)*3.06);background-image:url(/assets/gm268-knight-mobile.jpg);mask-image:linear-gradient(90deg,transparent 18%,#000 64%)}
  body.gm-member-home #home #dashboard62 #welcome269 #me78{max-width:68%;gap:4px}
  body.gm-member-home #home #dashboard62 #welcome269 .greeting94{font-size:clamp(22px,7vw,42px)}
- #welcome269 .stats269{min-height:31px}
- body.gm-member-home #home #dashboard62 #welcome269 .stats269 :is(#streak78,#elo94){font-size:clamp(12px,3.3vw,16px)!important;gap:5px}
- body.gm-member-home #home #dashboard62 #welcome269 .stats269 #elo94:not([hidden]){margin-inline-start:10px!important;padding-inline-start:10px!important}
- body.gm-member-home #home #dashboard62 #welcome269 .stats269 .count269:not([hidden]),body.gm-member-home #home #dashboard62 #welcome269 #flag78{display:none!important}
+ #welcome269 .stats269{min-height:31px;column-gap:clamp(13px,3.8vw,24px)}
+ body.gm-member-home #home #dashboard62 #welcome269 .stats269 :is(#streak78,#elo94,.count269):not([hidden]){font-size:clamp(12px,3.3vw,16px)!important;gap:5px;min-height:31px}
+ body.gm-member-home #home #dashboard62 #welcome269 .count269 .people270,body.gm-member-home #home #dashboard62 #welcome269 #flag78{display:none!important}
+ #welcome269 .count269:before{height:7px;width:7px;flex-basis:7px}
  #welcome269 #streak78:before,#welcome269 #elo94:before{width:17px;height:17px}
  body.gm-member-home #home #dashboard62>:not(#welcome269):not([hidden]){width:min(92%,600px)!important}
  body.gm-member-home #home #dashboard62 .play78 .playStage184{display:flex;flex-direction:column;align-items:stretch;gap:0}
@@ -570,11 +576,10 @@ body #access90 .authTop90 img{background:#0d0d0c;border-radius:8px;padding:4px}
 body :is(#access90,#welcome81) button.primary{background:var(--gm-btn)!important;color:#211809!important}
 body.gm-member-home #home #scratch269 output{color:#251a0c!important}
 body.gm-member-home #home #scratch269 button{color:#251a0c!important;background:#eee8da!important;min-height:44px}
-body.gm-member:not(.gm-member-home)>.gmFoot269,body:is([data-focus84],.locked81)>.gmFoot269{display:none!important}
-body.gm-member-home.member94 footer:not(.gmFoot269),body #landing86 .academyFooter{background:var(--gm-black)!important;color:#d7d3ca!important;border-color:#39342b!important}
-body.gm-member-home.member94 footer:not(.gmFoot269) :is(a,small),body #landing86 .academyFooter :is(a,small){color:#efc787!important}
-@media(max-width:720px){body.gm-member-home.member94 footer:not(.gmFoot269){padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}}
-
+body:is([data-focus84],.locked81)>footer.gmFoot269{display:none!important}
+@media(max-width:720px){
+ body.gm-member.member94[data-ui]>footer.gmFoot269{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
 /* These components have their own legacy dark palette, even on ivory. */
 body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78{
  --ui-text:#1a1815;--ui-muted:#595448;--ui-accent:#805318;--ui-line:#d9d3c7;
@@ -582,12 +587,9 @@ body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78{
 }
 body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78 :is(#recHeading78,#recTag78){color:#805318!important}
 body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78 #recClock78{color:#595448!important}
-body.gm-member-home.member94[data-ui] #home #liveCounts98,
-body.gm-member-home.member94[data-ui] #home #liveCounts98 :is(span,button,strong,small){
- --ui-text:#1a1815;--ui-accent:#805318;--ui-muted:#595448;color:#595448!important;background:transparent!important
-}
-body.gm-member-home.member94[data-ui] #home #liveCounts98 button{color:#805318!important;border-color:#c8bca6!important}
-
+/* The activity button already opens the live and completed game totals.
+   Retain the update targets that feed its accessible status panel. */
+body.gm-member-home #home #liveCounts98{display:none!important}
 /* Keep number fields inside their tracks even with native steppers and validation. */
 body.gm-member-home #home #dashboard62 .playStage184 #timeForm235:not([hidden]){
  display:grid;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
@@ -665,4 +667,50 @@ body.gm-member-home #home #dashboard62 #gate124 #ways115 button span{min-width:0
  body.gm-member-home.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not([hidden]):is(#live124,#weeklyShortcut265,button){
   flex-direction:column;gap:4px;font-size:clamp(11.5px,3.4vw,14px)!important;padding-inline:0!important
  }
+}
+
+/* Keep stat groups separate even when the original header reset removes margins. */
+@media(max-width:560px){
+ body.gm-member-home #home #dashboard62 #welcome269:after{mask-image:linear-gradient(90deg,transparent 15%,#000 65%),linear-gradient(#000 55%,#0004 88%);mask-composite:intersect}
+}
+@media(max-width:355px){
+ #welcome269 .stats269{column-gap:10px}
+ body.gm-member-home #home #dashboard62 #welcome269 .stats269 :is(#streak78,#elo94,.count269):not([hidden]){gap:4px;font-size:11.5px!important}
+}
+body.gm-member-home #home #dashboard62 #recent78 .outcome79.Loss{color:#942e23!important;background:#fbe8e4}
+body.gm-member-home #home #dashboard62 #recent78 .outcome79.Win{color:#285924!important;background:#e3f1df}
+body.gm-member-home #home #dashboard62 #recent78 .outcome79.Draw{color:#514938!important;background:#eee8da}
+body.gm-member-home.member94[data-ui] #home #dashboard62 #today67 #begin67,
+body.gm-member.member94[data-ui] main>section:not(#home) :is(.controls,.panel) button.primary:not(.sq,#casual,#rated),
+body.gm-member.member94[data-ui] main #paths #syllabus>article button{
+ background:var(--gm-btn)!important;color:#211809!important;text-shadow:none!important;box-shadow:none!important;border-color:#c29448!important
+}
+body.gm-member.member94[data-ui] main #paths #syllabus>article button :is(small,strong){color:inherit!important}
+body.gm-member[data-ui=light] #activityPanel .away81{color:var(--ui-accent)!important}
+body.gm-member[data-ui] :is(#players .playerTile,#watchList button,#watchMatch .playerStrip,#players .recordMetric){
+ background:var(--ui-panel)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important
+}
+body.gm-member[data-ui] :is(#players .playerTile,#watchList button,#watchMatch .playerStrip,#players .recordMetric) :is(strong,small,span){
+ color:var(--ui-accent)!important
+}
+body.gm-member[data-ui] :is(dialog.learning244,#appearance233),
+body.gm-member[data-ui] :is(dialog.learning244,#appearance233)>header{
+ color-scheme:inherit;background:var(--ui-panel)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important;font-family:var(--gm-sans)!important
+}
+body.gm-member[data-ui] .learning244 :is(article,.family263,.task244),
+body.gm-member[data-ui] .retention265 :is(.test265,.cue265,.metric265){
+ background:var(--ui-panel);color:var(--ui-text);border-color:var(--ui-line)
+}
+body.gm-member[data-ui] .learning244 :is(.metrics div,code,.trend263,.month263,.entry263){background:var(--ui-bg);color:var(--ui-text)}
+body.gm-member[data-ui] :is(.learning244,.retention265) :is(small,dt,label){color:var(--ui-muted)}
+body.gm-member[data-ui] .learning244 :is(.notice:not(:empty),.family263 summary,code){color:var(--ui-accent)}
+body.gm-member[data-ui] .learning244 .family263 h4{color:var(--ui-text);font-family:var(--gm-sans)}
+body.gm-member[data-ui] .learning244 .trend263 svg{stroke:var(--ui-accent)}
+body.gm-member[data-ui] #appearance233 #title233{font-family:var(--gm-serif)!important;color:var(--ui-text)!important}
+body.gm-member[data-ui] :is(.learning244,.retention265) :is(button:not(.primary),input,select,textarea),
+body.gm-member[data-ui] #appearance233 :is(select,.packs234 button,button[aria-label="Close"]){
+ background:var(--control78)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;font-family:var(--gm-sans)!important
+}
+body.gm-member[data-ui] .learning244 button[aria-pressed=true]:not(.primary),body.gm-member[data-ui] .retention265 .cue265 button:not(.primary){
+ background:var(--gm-btn)!important;color:#211809!important
 }

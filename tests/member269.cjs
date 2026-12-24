@@ -16,6 +16,26 @@ module.exports = async function member269(page, assert) {
   assert.match(await welcome.evaluate(n=>getComputedStyle(n).fontFamily),/GM268Serif/);
   assert.equal(await header.evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(13, 13, 12)');
   assert.ok(await start.isVisible(),'Find opponent control visible');
+  await require('./footer270.cjs')(page,'Home '+width+'px');
+  await page.locator('.stats269 .count269').waitFor({state:'visible',timeout:6000});
+  const stats=await page.locator('.stats269').evaluate(row=>{
+    const rects=[...row.children].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+    const last=row.querySelector('.count269');
+    return {
+      icons:row.querySelector('#streak78 .icon78')?.getClientRects().length||0,
+      text:last.innerText,
+      gaps:rects.slice(1).map((r,i)=>r.left-rects[i].right),
+      inset:last.querySelector('span').getBoundingClientRect().left-last.getBoundingClientRect().left,
+      fits:rects.every(r=>r.left>=0&&r.right<=innerWidth&&Math.abs(r.top-rects[0].top)<2)
+    };
+  });
+  console.log('Member stat spacing',width,JSON.stringify(stats));
+  assert.equal(stats.icons,0,'One streak icon');
+  assert.match(stats.text,/7.*online/);
+  assert.equal(stats.gaps.length,2);
+  assert.ok(stats.fits&&stats.gaps.every(gap=>gap>=(width>900?22:10)), 'Separate streak, rating and online status');
+  assert.ok(stats.inset>=11,'Dot and label spacing');
+  assert.equal(await page.locator('#liveCounts98').isVisible(),false,'No duplicate summary above footer');
   await other.waitFor();
   const initial=await mode.inputValue();
   assert.ok(['casual','rated'].includes(initial));

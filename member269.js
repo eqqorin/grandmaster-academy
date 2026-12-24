@@ -150,7 +150,15 @@ function styleHome269(){
   function online(){
     const count=presence.textContent.match(/^[\d,]+(?= online)/);
     activity.hidden=!count;
-    activity.textContent=count?count[0]+(count[0]==="1"?" player online":" players online"):"";
+    activity.replaceChildren();
+    if(count){
+      const label=document.createElement("span");
+      label.className="people270";
+      label.textContent=count[0]==="1"?" player":" players";
+      const total=document.createElement("span");
+      total.append(count[0],label," online");
+      activity.append(total);
+    }
   }
   new MutationObserver(online).observe(presence,{childList:true,subtree:true,characterData:true});
   online();stats.append(activity);head.append(stats);
