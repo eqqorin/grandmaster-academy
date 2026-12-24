@@ -176,8 +176,8 @@ function linkCard(l,admin=false){
   add(card,'h3',admin?l.adult+' → '+l.student:l.mine?l.adult:l.student);
   add(card,'small',l.kind+' · '+(l.active?'Connected':'Expires '+new Date(l.expires).toLocaleString()));
   if(!l.active&&!admin){
-    add(card,'p',l.kind==='parent'?'Only lesson totals, puzzle totals and last study day will be shared.':
-      'The coach can view learning totals, assign lessons and see completion of their own assignments.');
+    add(card,'p',l.kind==='parent'?'Parents see learning totals, last study day and files you choose to share.':
+      'The coach can view learning totals, assign lessons and see completion of their own assignments and exchange selected files.');
     if(l.accepted)add(card,'p','Waiting for the other person to accept.');
     else button(card,'Accept invitation',()=>load('accept',{id:l.id},'Invitation accepted.'),'primary');
   }
@@ -223,18 +223,122 @@ function manage(data){
   if(!data.roles.length)add(content,'p','No requests yet.');
   add(content,'h3','Connections');data.links.forEach(l=>linkCard(l,true));
 }
+const collections={
+ lessons:['Lessons',50,'pdf mp4 png jpg jpeg webp txt pgn json'],
+ puzzles:['Puzzles',5,'json txt pgn png webp'],
+ 'student-uploads':['Student uploads',10,'txt pgn png jpg jpeg webp'],
+ 'coach-materials':['Coach materials',25,'pdf txt pgn png jpg jpeg webp']
+};
+const types={pdf:'application/pdf',mp4:'video/mp4',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',txt:'text/plain',pgn:'application/x-chess-pgn',json:'application/json'};
+function files(d){
+ const user=window.academyLocalProfile;
+ const current=()=>signedIn()&&window.academyLocalProfile===user&&tab==='files'&&!!dialog?.open&&!window.inMatch;
+ const nav=controls(content),panel=add(content,'section',null,'files247');
+ const choices=[];
+ for(const [key,[label]] of Object.entries(collections)){
+   const b=button(nav,label,()=>show(key));choices.push([key,b]);
+ }
+ let serial=0;
+ async function show(bucket,cursors=[''],message=''){
+   const id=++serial,live=()=>id===serial&&current()&&panel.isConnected;
+   for(const [key,b] of choices)b.setAttribute('aria-pressed',String(key===bucket));
+   panel.replaceChildren();expire();
+   const [label,max,extensions]=collections[bucket];
+   const library=['lessons','puzzles'].includes(bucket);
+   const coach=bucket==='coach-materials';
+   const writer=library?d.staff&&d.strong:!coach||d.strong&&d.roles.some(r=>r.mine&&r.approved&&r.kind==='coach');
+   const links=d.links.filter(l=>l.active&&(l.mine||l.owner));
+   const destinations=library?[['drafts','Draft · Staff only'],['published','Publish to all members']]:
+    [['private','Private · Only me'],...links.filter(l=>coach?l.owner&&l.kind==='coach':l.mine).map(l=>[l.id,coach?'Student · '+l.student:l.kind+' · '+l.adult])];
+   add(panel,'h3',label);
+   const notice=add(panel,'p',message||'Loading files…');notice.setAttribute('role','status');
+   async function send(path,method,body,mime){
+     const token=await access();
+     if(!token||!live())throw Error();
+     const res=await fetch(project+path,{method,body,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(90000),
+      headers:{apikey:publishable,Authorization:'Bearer '+token,...(mime?{'Content-Type':mime}:{}),...(path.startsWith('/storage/')?{'Cache-Control':'no-store'}:{})}});
+     if(!res.ok||!live())throw Error();
+     return res;
+   }
+   const base='/storage/v1/object/'+bucket;
+   let busy=false;
+   function action(root,title,run,css){
+    return button(root,title,async()=>{
+     if(busy||!live())return;
+     busy=true;expire();notice.textContent=title+'…';
+     try{await run()}catch{if(live())notice.textContent='Could not confirm this action. Refresh to check your files and access before retrying.'}
+     finally{busy=false}
+    },css);
+   }
+   if(writer){
+    const card=add(panel,'article');
+    const dest=add(add(card,'label','Destination'),'select');
+    for(const [key,name] of destinations)add(dest,'option',name).value=key;
+    const file=input(card,'Choose a file · Up to '+max+' MiB','file');
+    file.accept=extensions.split(' ').map(e=>'.'+e).join(',');
+    add(card,'small',extensions.toUpperCase()+' · Use chess materials only. Leave out personal details and IDs. Recipients can keep downloads.');
+    action(card,'Upload',async()=>{
+     const f=file.files[0],ext=f?.name.split('.').pop().toLowerCase();
+     if(!f||!f.size||f.size>max*1048576||!extensions.split(' ').includes(ext)){
+      notice.textContent='Choose a nonempty file of an allowed type within the size limit.';return;
+     }
+     const target=dest.value;
+     if(!['private','drafts'].includes(target)&&!confirm('Share '+f.name+' with '+dest.selectedOptions[0].textContent+'?')){notice.textContent='Upload cancelled.';return}
+     const stem=f.name.replace(/\.[^.]*$/,'').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,60)||'chess';
+     const name=stem+'-'+crypto.randomUUID().slice(0,12).replace('-','')+'.'+ext;
+     const path=(library?'':user+'/')+target+'/'+name;
+     await send(base+'/'+path,'POST',f.size<=1048576?await f.arrayBuffer():f,types[ext]);
+     if(live())show(bucket,[''],'Uploaded '+name);
+    },'primary');
+   }else if(library&&!d.strong)button(panel,'Staff · Verify to publish',verify);
+   const list=add(panel,'div');
+   const refresh=()=>show(bucket,cursors);
+   try{
+    const rows=await (await send('/rest/v1/rpc/academy_files247','POST',JSON.stringify({bucket,after_name:cursors.at(-1)}),'application/json')).json();
+    if(!live())return;
+    if(!message&&notice.textContent==='Loading files…')notice.textContent=rows.length?'': 'No files here yet.';
+    for(const row of rows.slice(0,20)){
+     const path=row.path,parts=path.split('/'),name=parts.at(-1),scope=parts.at(-2);
+     const l=links.find(x=>x.id===scope);
+     const who=library?scope:scope==='private'?'Only me':l?(row.mine?'Shared with ':'From ')+(l.mine?l.adult:l.student):'Disconnected';
+     const card=add(list,'article');
+     add(card,'strong',name);add(card,'small',who+' · '+Math.ceil(row.bytes/1024)+' KB · '+new Date(row.added).toLocaleDateString());
+     const bar=controls(card);
+     action(bar,'Download',async()=>{
+      const data=await (await send(base+'/'+path+'?request='+crypto.randomUUID(),'GET')).blob();
+      if(!live())return;
+      const a=add(card,'a');a.href=URL.createObjectURL(data);a.download=name;a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);notice.textContent='Download started.';
+     });
+     if(library?writer:row.mine)action(bar,'Delete',async()=>{
+      if(!confirm('Permanently delete '+name+' for everyone?')){notice.textContent='';return}
+      const deleted=await (await send(base,'DELETE',JSON.stringify({prefixes:[path]}),'application/json')).json();
+      if(!deleted.some(x=>x.name===path))throw Error();
+      if(live())show(bucket,cursors,'Deleted '+name);
+     });
+    }
+    const bar=controls(list);
+    if(cursors.length>1)button(bar,'Previous files',()=>show(bucket,cursors.slice(0,-1)));
+    if(rows.length>20)button(bar,'Next files',()=>show(bucket,[...cursors,rows[19].path]));
+   }catch{if(live())notice.textContent='File list unavailable. Check your connection and refresh.'}
+   if(live())button(panel,'Reload files',refresh);
+ }
+ show('lessons');
+}
+
 function draw(d){
   expire();
   const nav=controls(content);
-  const tabs={student:'Student',parent:'Parent',coach:'Coach'};
+  const tabs={student:'Student',parent:'Parent',coach:'Coach',files:'Files'};
   if(d.staff)tabs.manage='Manage access';
   if(!Object.hasOwn(tabs,tab))tab='student';
   for(const [key,label] of Object.entries(tabs)){
     const b=button(nav,label,()=>{tab=key;load()});
     b.setAttribute('aria-pressed',String(key===tab));
   }
-  add(content,'h2',tab==='student'?'My learning':tab==='manage'?tabs.manage:tabs[tab]+' dashboard');
-  if(tab==='manage')manage(d);
+  add(content,'h2',tab==='student'?'My learning':tab==='files'?'Academy files':tab==='manage'?tabs.manage:tabs[tab]+' dashboard');
+  if(tab==='files')files(d);
+  else if(tab==='manage')manage(d);
   else if(tab==='student'){
     metric(content,d.summary);
     add(content,'h3','Invitations & assignments');
@@ -263,7 +367,7 @@ function draw(d){
 document.addEventListener('click',e=>{if(e.target.closest('[data-learning244]'))open()});
 window.addEventListener('lessonSolved244',e=>save(lessonFor(e.detail.slug),e.detail.actions));
 for(const event of ['visit','pagehide','identityChanged'])window.addEventListener(event,close);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!content?.dataset.practice247&&!dialog?.querySelector('[autocomplete="one-time-code"]'))close()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tab!=='files'&&!content?.dataset.practice247&&!dialog?.querySelector('[autocomplete="one-time-code"]'))close()});
 
 let offlineTicket=0;
 function offlinePractice(ticket){
