@@ -27,7 +27,7 @@ async function check(browser,width,provider,rating){
     if(key==="academy_event240"){events.push(req.postDataJSON());return send({})}
     if(key==="academy_sync246")return send({rows:[]});
     if(key==="academy_learning244")return send({name:"NewKnight",strong:req.headers().authorization==="Bearer second-factor",roles:[],links:[],summary:{lessons:0,puzzles:0}});
-    if(key==="factors")return send({id:"test-factor",totp:{secret:"test-key"}});
+    if(key==="factors")return send({id:"test-factor",totp:{secret:"test-key",qr_code:'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="32" height="32"/></svg>'}});
     if(key==="challenge")return send({id:"test-challenge"});
     if(key==="verify"){
       assert.deepEqual(req.postDataJSON(),{challenge_id:"test-challenge",code:"123456"});
@@ -143,9 +143,14 @@ async function check(browser,width,provider,rating){
       await family.getByRole('button',{name:'Parent',exact:true}).click();
       await family.getByText('Verify account',{exact:true}).click();
       await family.getByText('test-key').waitFor();
+      const qr=family.getByRole('img',{name:/Scan with your authenticator/});
+      await qr.evaluate(image=>image.decode());
+      assert.ok(await qr.evaluate(image=>image.src.startsWith('data:image/svg+xml')&&image.naturalWidth>0&&image.width<=image.closest('dialog').clientWidth));
       await family.getByLabel('Six-digit code').fill('123456');
       await family.getByRole('button',{name:'Verify',exact:true}).click();
       await family.getByText('Request parent access').waitFor();
+      assert.equal(await qr.count(),0);
+      assert.equal(await family.getByText('test-key').count(),0);
       await family.getByRole('button',{name:'Close'}).click();
     }
     assert.deepEqual(errors,[]);

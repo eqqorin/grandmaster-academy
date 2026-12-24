@@ -1254,7 +1254,11 @@ export async function beginLearningFactor(){
   const verified=user.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified');
   if(verified)return {id:verified.id};
   const factor=await api('/auth/v1/factors',{factor_type:'totp',issuer:'GM Academy',friendly_name:'Academy '+Date.now()});
-  return {id:factor.id,secret:factor.totp.secret};
+  // Render only the enrollment response in an image context. Never load remote QR URLs.
+  const raw=String(factor.totp.qr_code||'').trim();
+  const qr=/^data:image\/svg\+xml(?:;[^,]*)?,/i.test(raw)?raw:
+    /^(?:<\?xml[^>]*>\s*)?<svg[\s>]/i.test(raw)?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw):null;
+  return {id:factor.id,secret:factor.totp.secret,qr};
 }
 export async function verifyLearningFactor(id,code){
   const uid=session?.user.id;

@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 module.exports=async browser=>{
+ await require('./devices247.cjs')(browser);
  for(const width of [360,1366]){
   const page=await browser.newPage({viewport:{width,height:800}});
   try{
