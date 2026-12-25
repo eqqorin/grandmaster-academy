@@ -52,7 +52,7 @@ export function gameSaves({owner,store,call,active,uuid=()=>crypto.randomUUID(),
      put(key,{id:row.id,rev:board?ticket:null,first:latest.next});
     }else{
      store.removeItem(key);
-     ref?.notice(!board?'':ref.branch?'Saved separately · Another device changed this game.':'Saved · Continue from Home on any device');
+     ref?.notice(!board?'':ref.branch?'Saved separately · Another device changed this game.':'Saved · Syncing across devices');
      return;
     }
    }
@@ -65,10 +65,127 @@ export function gameSaves({owner,store,call,active,uuid=()=>crypto.randomUUID(),
   for(let i=0;i<store.length;i++){const k=store.key(i);if(k?.startsWith(prefix))keys.push(k)}
   for(const k of keys)await flush(k);
  }
- return {writer,save,drain};
+ // Never replace an unconfirmed local move, including during a slow read.
+ function cursor(key){
+  const ref=writers.get(key);
+  if(!ref?.rev||read(key)||running.has(key))return null;
+  return {id:ref.id,rev:ref.rev};
+ }
+ async function pull(key,current,apply){
+  const before=cursor(key);
+  if(!before||!active()||!current())return;
+  const rows=await call({game_id:before.id,previous:before.rev});
+  if(!active()||!current()||!Array.isArray(rows))return;
+  const after=cursor(key),row=rows[0];
+  if(after?.id!==before.id||after.rev!==before.rev)return;
+  if(!rows.length){apply(null);return}
+  if(row?.id!==before.id||!row.rev||row.rev===before.rev||!row.board)return;
+  if(apply(row)===true)writers.get(key).rev=row.rev;
+ }
+ return {writer,save,drain,cursor,pull};
 }
 
-export function installHandoff({call,active,owner,el}){
+// A socket event only prompts an authenticated revision check. Never accept
+// moves from the broadcast packet. Poll when the socket is unavailable.
+export function followBoards({saves,online,el,project,publishable}){
+ const views=new Map();
+ let current=null,socket=null,ready=false,beat,retry,poll,soon,backoff=1000;
+ function eligible(w){
+  return w&&online()&&!document.hidden&&!window.inMatch&&w.visible()&&el(w.view)?.isConnected;
+ }
+ function disconnect(){
+  clearInterval(beat);clearTimeout(retry);clearTimeout(poll);clearTimeout(soon);
+  const old=socket;socket=null;ready=false;current=null;
+  try{old?.close()}catch{}
+ }
+ function schedule(ms){
+  clearTimeout(poll);poll=setTimeout(check,ms);
+ }
+ function signal(){
+  if(!current)return;
+  clearTimeout(soon);
+  soon=setTimeout(check,Math.max(0,180-(Date.now()-(current.last||0))));
+ }
+ async function check(){
+  const w=current;
+  if(!eligible(w))return reconcile();
+  if(w.busy){w.again=true;return}
+  w.busy=true;w.last=Date.now();
+  try{
+   await saves.pull(w.key,()=>w===current&&eligible(w),w.apply);
+  }catch{/* Retain the last verified board and retry. */}
+  finally{
+   w.busy=false;
+   if(w===current){
+    if(!eligible(w))reconcile();
+    else if(w.again){w.again=false;signal()}
+    else schedule(ready?10000:1600);
+   }
+  }
+ }
+ function connect(w){
+  if(w!==current||!eligible(w))return;
+  const topic='realtime:practice282-'+w.id;
+  let ws,seq=0,last=Date.now();
+  function failed(){
+   if(w!==current||socket!==ws)return;
+   clearInterval(beat);socket=null;ready=false;schedule(1000);
+   retry=setTimeout(()=>connect(w),backoff);backoff=Math.min(30000,backoff*2);
+  }
+  try{
+   ws=new WebSocket(project.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(publishable)+'&vsn=1.0.0');
+  }catch{return}
+  socket=ws;
+  const send=(topic,event,payload)=>{if(socket===ws&&ws.readyState===1)
+   ws.send(JSON.stringify({topic,event,payload,ref:String(++seq)}))};
+  ws.onopen=()=>send(topic,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[],private:false}});
+  ws.onmessage=e=>{
+   if(socket!==ws||w!==current)return;
+   let msg;try{msg=JSON.parse(e.data)}catch{return}
+   if(msg?.event==='phx_reply'&&msg.payload?.status==='ok'){
+    last=Date.now();
+    if(msg.topic===topic){ready=true;backoff=1000;signal()}
+   }
+   if(msg?.topic!==topic)return;
+   if(msg.event==='broadcast'&&msg.payload?.event==='refresh')signal();
+   if(msg.event==='phx_close'||msg.event==='phx_error'||msg.payload?.status==='error')ws.close();
+  };
+  ws.onclose=failed;
+  beat=setInterval(()=>{
+   if(Date.now()-last>45000)ws.close();
+   else send('phoenix','heartbeat',{});
+  },18000);
+ }
+ function reconcile(){
+  const view=[...views.values()].find(eligible);
+  if(!view){disconnect();return}
+  let state;
+  try{state=saves.cursor(view.key)}catch{return}
+  if(!state){if(current?.key!==view.key)disconnect();return}
+  if(current?.key===view.key&&current.id===state.id){signal();return}
+  disconnect();current={...view,id:state.id};
+  connect(current);signal();
+ }
+ saves.follow=(view,key,visible,apply)=>{
+  if(key)views.set(view,{view,key,visible,apply});else views.delete(view);
+  reconcile();
+ };
+ // A new board has no cloud revision until the first save is acknowledged.
+ const save=saves.save;
+ saves.save=(...args)=>{
+  const task=save(...args);
+  task?.then(()=>{if(current?.key!==args[0]||saves.cursor(args[0])?.id!==current?.id)reconcile()}).catch(()=>{});
+  return task;
+ };
+ for(const event of ['online','focus','pageshow','identityChanged','visit','liveStart'])
+  window.addEventListener(event,()=>queueMicrotask(reconcile));
+ document.addEventListener('visibilitychange',reconcile);
+ window.addEventListener('pagehide',disconnect);
+ window.addEventListener('offline',disconnect);
+ return reconcile;
+}
+
+export function installHandoff({call,active,owner,el,project,publishable}){
  const home=el('saved280'),dialog=el('boards280'),list=el('boardList280');
  if(!home||!dialog||!list||!owner||owner==='guest')return;
  const online=()=>active()&&!window.inMatch&&navigator.onLine!==false;
@@ -77,6 +194,7 @@ export function installHandoff({call,active,owner,el}){
   return call(args);
  },active:()=>active()&&!window.inMatch,
  lock:(key,fn)=>navigator.locks?navigator.locks.request(key,fn):fn()});
+ const reconcile=followBoards({saves,online,el,project,publishable});
  window.gameSaves280=saves;
  window.dispatchEvent(new Event('gameSavesReady280'));
  let seq=0,opening=false;
@@ -130,7 +248,7 @@ export function installHandoff({call,active,owner,el}){
   if(!active()){home.hidden=true;dialog.close();list.replaceChildren();return}
   if(!online()||document.hidden)return;
   try{
-   await saves.drain();
+   await saves.drain();reconcile();
    if(!online()||!onHome()||ticket!==seq)return;
    const rows=await call({});
    if(ticket!==seq||!online()||!Array.isArray(rows))return;
@@ -148,7 +266,7 @@ export function installHandoff({call,active,owner,el}){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
  window.addEventListener('visit',e=>{if(e.detail==='home')refresh()});
  setInterval(()=>{if(!document.hidden&&!dialog.open&&active()&&!window.inMatch){
-  if(onHome())refresh();else if(online())saves.drain().catch(()=>{});
+  if(onHome())refresh();else if(online())saves.drain().then(reconcile).catch(()=>{});
  }},30000);
  refresh();
 }

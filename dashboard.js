@@ -464,8 +464,8 @@ for (const view of ["vision","variants"]) {
 }
 
 if(el('saved280') && window.academyLocalProfile && window.academyLocalProfile!=='guest'){
- Promise.all([import('./handoff280.js'),import('./account.js?v=220')]).then(([m,a])=>{
+ Promise.all([import('./handoff280.js'),import('./account.js?v=220'),import('./config.js?v=warm1')]).then(([m,a,config])=>{
   const owner=window.academyLocalProfile;
-  m.installHandoff({call:a.board280,owner,el,active:()=>signedIn()&&owner===window.academyLocalProfile});
+  m.installHandoff({project:config.project,publishable:config.publishable,call:a.board280,owner,el,active:()=>signedIn()&&owner===window.academyLocalProfile});
  }).catch(()=>{});
 }

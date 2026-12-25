@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.wasm':'application/wasm','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
 async function check(browser,w,homeOnly=false,handoff=null){
   const context=await browser.newContext({viewport:{width:w,height:875},hasTouch:w<800,serviceWorkers:'block'});
+  let keepOpen=false;
   const page=await context.newPage(), errors=[];
   page.setDefaultTimeout(10000);
   page.on('pageerror',e=>{console.log('page error',e.stack);errors.push(e.message)});
@@ -217,7 +218,9 @@ async function check(browser,w,homeOnly=false,handoff=null){
       await page.locator('#entrySubmit167').click();
       await page.waitForFunction(()=>document.getElementById('arenaSave280')?.textContent.startsWith('Saved ·'));
       assert.deepEqual(handoff.row.board.moves,['e2e4','e7e5','g1f3'].slice(0,n+1));
-      await fit('Game handoff');assert.deepEqual(errors,[]);return;
+      await fit('Game handoff');assert.deepEqual(errors,[]);
+      if(handoff.live){keepOpen=true;return {page,context,errors}}
+      return;
     }
     await page.goto('https://academy.test/?go=study');
     if(homeOnly){
@@ -1421,7 +1424,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     console.log('Loaded scripts',await page.evaluate(()=>Array.from(document.scripts,s=>s.src.split('/').pop()).slice(-8)));
     }catch(logError){console.error(logError)}
     throw e;
-  }finally{await context.close()}
+  }finally{if(!keepOpen)await context.close()}
 }
 (async()=>{const safari=process.env.ENGINE==='webkit';
 const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
@@ -1432,6 +1435,37 @@ try{
     const handoff={};
     for(const width of [1366,390,1366])await check(browser,width,false,handoff);
     console.log('PASS practice game PC to mobile to PC with independent stores');
+    // The socket is deliberately unavailable here. Both boards stay open.
+    const live={live:true};
+    const desktop=await check(browser,1366,false,live);
+    const mobile=await check(browser,390,false,live);
+    try{
+      const sees=async(client,san)=>client.page.waitForFunction(s=>
+        document.getElementById('ahistory')?.textContent.includes(s)&&
+        document.getElementById('arenaSave280')?.textContent.startsWith('Synced'),san,{timeout:9000});
+      const play=async(client,san)=>{
+        await client.page.locator('#entryField167').fill(san);
+        await client.page.locator('#entrySubmit167').click();
+      };
+      await sees(desktop,'e5');
+      await play(desktop,'Nf3');await sees(mobile,'Nf3');
+      await play(mobile,'Nc6');await sees(desktop,'Nc6');
+      assert.deepEqual(live.row.board.moves,['e2e4','e7e5','g1f3','b8c6']);
+      await mobile.context.setOffline(true);
+      await play(desktop,'Bb5');
+      await desktop.page.waitForFunction(()=>document.getElementById('arenaSave280')?.textContent.startsWith('Saved ·'));
+      await mobile.context.setOffline(false);await sees(mobile,'Bb5');
+      for(const [i,san] of ['a6','Bc4','d6','Nxe5','dxe5','Qh5','h6','Qxf7'].entries()){
+        const from=i%2?desktop:mobile,to=i%2?mobile:desktop;
+        await play(from,san);
+        if(san!=='Qxf7')await sees(to,san);
+        else await to.page.waitForFunction(()=>document.getElementById('astatus')?.textContent.includes('wins by checkmate'));
+      }
+      assert.equal(live.row.board.finished,true);
+      assert.equal(live.row.board.moves.length,13);
+      assert.deepEqual([...desktop.errors,...mobile.errors],[]);
+      console.log('PASS two open boards, both directions and reconnect without navigation');
+    }finally{await desktop.context.close();await mobile.context.close()}
     await require('./public263.cjs')(browser);
     await check(browser,safari?430:390,true);
     for(const w of safari?[430]:[390,1440,768])await check(browser,w);
