@@ -267,7 +267,7 @@ function action(id, fn, out = "cloudInfo") {
     } catch (e) {
       el(out).textContent = e.message;
     } finally {
-      controls.forEach((b) => (b.disabled = false));
+      controls.forEach((b) => (b.disabled = b.dataset.cooldown === "true"));
     }
   };
 }
@@ -880,6 +880,8 @@ async function api(path, body, method = body ? "POST" : "GET") {
     const { code } = await r.json().catch(() => ({}));
     if (r.status === 429)
       throw Error("Too many requests. Wait before trying again.");
+    if (path === "/auth/v1/verify" && (code === "otp_expired" || [400,403,422].includes(r.status)))
+      throw Error("Invalid or expired code. Enter the newest code for this email or request another.");
     if (code === "email_not_confirmed")
       throw Error("Confirm your email before signing in.");
     if (code === "invalid_credentials")
@@ -972,11 +974,17 @@ if (
     providerRequest??=providers().catch(()=>{providerRequest=undefined;});
   }
   const age=ageScreen(el);
+  const send=el("sendCode"), codeStatus=document.createElement("p");
+  codeStatus.id="emailStatus109";
+  codeStatus.setAttribute("role","status");
+  el("signIn").before(codeStatus);
+  el("code").setAttribute("aria-describedby",codeStatus.id);
   function clearSecret(){
     age.reset();
     const field=el("playerPassword");
     if(field.type==="text")el("credentials").querySelector(".eyeToggle").click();
     field.value=el("code").value="";
+    codeStatus.textContent="";
     el("credentials").querySelector("details").open=false;
     el("cloudInfo").textContent="";
   }
@@ -1082,7 +1090,7 @@ if (
     const support=el("emailAccess109");
     if(support){
       support.querySelector("summary").textContent="Sign in with an email code";
-      support.querySelector("p").textContent="Use your existing Academy email above. Enter the code here in the Home Screen app.";
+      support.querySelector("p").textContent="Enter the code here. If you receive a link, request and open it in the same browser instead of the Home Screen app.";
       el("sendCode").textContent="Send sign-in code";
     }
   }
@@ -1171,7 +1179,8 @@ if (
       const conflict=(fragment.get("error_code")||query.get("error_code"))==="identity_already_exists";
       info(conflict?"Google is linked to an existing account. Choose Continue with Google here to sign in and save your medal.":"The link expired or sign-in was cancelled. Please try again.");
     } else if (fragment.has("access_token")) {
-      info("Email link opened. Sign in with your password.");
+      info("This older link cannot complete sign-in. Request a fresh code below or use your password.");
+      el("emailAccess109").open=true;
     }
   }
   const encode = (bytes) =>
@@ -1265,24 +1274,61 @@ if (
   window.addEventListener("visit", ({ detail }) => {
     if (detail === "account" && !session) loadProviders();
   });
+  const email=el("email");
+  const cooldowns=new Map();
+  const countdown=document.createElement("span");
+  send.append(countdown);
+  let clock;
+  function updateResend(){
+    clearTimeout(clock);
+    const now=Date.now();
+    for(const [address,end] of cooldowns)if(end<=now)cooldowns.delete(address);
+    const seconds=Math.ceil(((cooldowns.get(email.value.trim().toLowerCase())||0)-now)/1000);
+    countdown.textContent=seconds>0?" ("+seconds+"s)":"";
+    send.dataset.cooldown=String(seconds>0);
+    if(seconds>0 || !el("signIn").disabled)send.disabled=seconds>0;
+    if(cooldowns.size)clock=setTimeout(updateResend,1000);
+  }
+  email.addEventListener("input",()=>{
+    el("code").value=codeStatus.textContent="";
+    updateResend();
+  });
+  function checkedAddress(){
+    if(session)throw Error("Sign out before changing accounts.");
+    if(!email.value.trim() || !email.validity.valid)throw Error("Enter your account email above.");
+    return email.value.trim();
+  }
   action("sendCode", async () => {
+    const address=checkedAddress(), normalized=address.toLowerCase();
+    if(cooldowns.get(normalized)>Date.now())return;
     loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
-    await api("/auth/v1/otp", {
-      email: el("email").value.trim(),
-      create_user: false,
-    });
-    info("Check your inbox for the sign-in code.");
-  });
+    codeStatus.textContent="Requesting sign-in email…";
+    el("code").value="";
+    try {
+      await api("/auth/v1/otp?redirect_to="+encodeURIComponent(callback), {
+        email:address, create_user:false,
+        code_challenge:await beginSignIn("email"), code_challenge_method:"s256"
+      });
+    } catch(error) {
+      if(error.status===429){
+        cooldowns.set(normalized,Date.now()+60000);
+        updateResend();
+      }
+      throw error;
+    }
+    cooldowns.set(normalized,Date.now()+60000);
+    updateResend();
+    if(email.value.trim()===address)
+      codeStatus.textContent="Check your inbox and spam. Enter the newest code here. If you receive a link, open it in this same browser.";
+  },codeStatus.id);
   action("signIn", async () => {
-    if (session) throw Error("Sign out before changing accounts.");
-    await connected(
-      await api("/auth/v1/verify", {
-        email: el("email").value.trim(),
-        token: el("code").value.trim(),
-        type: "email",
-      }),
-    );
-  });
+    const address=checkedAddress(), token=el("code").value.replace(/\s/g,"");
+    if(!/^\d{6,10}$/.test(token))throw Error("Enter the numeric code from the newest email.");
+    codeStatus.textContent="Verifying code…";
+    const value=await api("/auth/v1/verify",{email:address,token,type:"email"});
+    codeStatus.textContent=el("code").value="";
+    await connected(value);
+  },codeStatus.id);
   for (const [id, register] of [
     ["registerPlayer", true],
     ["passwordLogin", false],

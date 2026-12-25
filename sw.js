@@ -126,6 +126,10 @@ self.addEventListener("install", event => {
     const cache = await caches.open(cacheName);
     const essential = [...new Map(files.filter(file=>shell.has(file.split("?")[0]))
       .map(file=>[file.split("?")[0],file])).values()];
+    // Refresh the sign-in controller and dialog together on worker upgrades.
+    for (const asset of ["account.js?v=220","auth220.html","locale90.js?v=291"]) {
+      if (!essential.includes(asset)) throw Error("Missing sign-in asset: " + asset);
+    }
     await cache.addAll(essential.map(file => {
       const url = absolute(file);
       return new Request(url, {credentials:"omit", priority:"low", cache:policy(url)});
