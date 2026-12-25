@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: 460b0ab7c6b072d53de493933f96b6a6006dc85e
+          ref: 37156bce2d45a11d4a83d0d1298568c5cde6afba
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: 460b0ab7c6b072d53de493933f96b6a6006dc85e
+          ref: 37156bce2d45a11d4a83d0d1298568c5cde6afba
       - name: Verify fair-play dispatcher, reviewer privacy and chat moderation
         run: |
           [[ "$PGHOST" == "127.0.0.1" && "$GITHUB_ACTIONS" == "true" ]]
