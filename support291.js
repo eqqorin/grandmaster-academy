@@ -20,7 +20,11 @@ if(menu){
     nav.classList.toggle('open291',open);
     more.open=open;
   }
-  menu.onclick=()=>toggle(!nav.classList.contains('open291'));
+  menu.onclick=()=>{
+    const open=!nav.classList.contains('open291');
+    toggle(open);
+    if(open)nav.querySelector('a').focus({preventScroll:true});
+  };
   small.addEventListener('change',()=>toggle(false));
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && (more.open||nav.classList.contains('open291'))){

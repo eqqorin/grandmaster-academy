@@ -75,7 +75,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('first-mate291.js')&&read('account.js').includes('first-mate291.js'));
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['support291.js','public291.css','home268.css?v=291','home268.js?v=291','base122.css?v=273','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
+  for(const asset of ['support291.js','public291.css','home268.css?v=291','home268.js?v=293','base122.css?v=273','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
@@ -83,6 +83,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   }
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
   assert.ok(files.includes('navigation.js?v=273')&&member.includes('navigation.js?v=273'));
+  assert.ok(files.includes('member269.js?v=293')&&member.includes('member269.js?v=293'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));
   assert.ok(files.includes('review.js?v=195')&&files.includes('review145.js'));

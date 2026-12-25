@@ -79,6 +79,29 @@ module.exports = async function member269(page, assert) {
     await piece('e2').waitFor({state:'visible'});
     assert.equal(await piece('e4').count(),0);
     assert.ok(await start.isVisible());
+    // Legal race to b7. Every promotion must be reversible without matchmaking.
+    const move=async(a,b)=>{await square(a).press('Enter');await square(b).press('Enter')};
+    for(const m of ['a2a4','h7h5','a4a5','h5h4','a5a6','h4h3','a6b7','h3g2'])
+      await move(m.slice(0,2),m.slice(2));
+    const before=await board.getAttribute('data-fen');
+    const dialog=page.locator('#promotion269');
+    for(const name of ['Escape','Cancel','Knight','Bishop','Rook','Queen']){
+      await move('b7','a8');
+      await dialog.waitFor();
+      assert.ok(await dialog.evaluate(d=>d.getBoundingClientRect().width<=innerWidth));
+      if(name==='Escape')await page.keyboard.press(name);
+      else await dialog.getByRole('button',{name,exact:true}).click();
+      await dialog.waitFor({state:'detached'});
+      if(!['Cancel','Escape'].includes(name)){
+        assert.equal(await square('a8').getAttribute('aria-label'),'a8 white '+name.toLowerCase());
+        await page.locator('#undo269').click();
+      }
+      assert.equal(await board.getAttribute('data-fen'),before);
+    }
+    await page.locator('#reset269').click();
+    assert.ok(await square('e2').evaluate(el=>document.activeElement===el));
+    assert.equal(await piece('a2').count(),1);
+    assert.ok(await page.locator('#scratch269').isHidden());
     assert.deepEqual(queue,[],'Mode and analysis controls must not start or play a match');
   } finally {
     page.off('request',record);

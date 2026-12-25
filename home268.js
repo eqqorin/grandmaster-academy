@@ -14,16 +14,18 @@ function closeNav(){
  nav.classList.remove('open');more.open=false;
  menu.setAttribute('aria-expanded','false');
 }
+matchMedia('(max-width:940px)').addEventListener('change',closeNav);
 menu.onclick=()=>{
  const open=nav.classList.toggle('open');
  more.open=open;
  menu.setAttribute('aria-expanded',String(open));
+ if(open)nav.querySelector('a').focus({preventScroll:true});
 };
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&(!more.contains(e.target)||e.target.closest('a')))closeNav()});
 document.addEventListener('keydown', e=>{
  if(e.key==='Escape' && (more.open||nav.classList.contains('open'))){const dest=more.open&&!nav.classList.contains('open')?more.querySelector('summary'):menu;closeNav();dest.focus()}
 });
-document.addEventListener('focusin',e=>{if(!e.target.closest('#academy268 .bar'))closeNav()});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target)&&!nav.contains(e.target))closeNav()});
 for(const link of all('a[href^="#gm-"]')) link.onclick=e=>{
  if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  const target=clickTarget(link);if(!target)return;
@@ -181,10 +183,10 @@ function finish(){
  render();
 }
 function closePromotion(){
- promotion.hidden=true;board.inert=false;
+ promotion.hidden=true;board.inert=false;$('help').disabled=false;
  cells.get('c7').focus({preventScroll:true});
 }
-for(const b of promotion.querySelectorAll('button'))b.onclick=()=>{
+for(const b of promotion.querySelectorAll('[data-promote]'))b.onclick=()=>{
  if(promotion.hidden||index!==2)return;
  closePromotion();
  if(b.dataset.promote==='r')return finish();
@@ -193,13 +195,26 @@ for(const b of promotion.querySelectorAll('button'))b.onclick=()=>{
  $('feedback').textContent=b.dataset.promote==='q'?'Stalemate. The queen covers a6, leaving Black no legal move. Try another promotion.':'A king with just one bishop or knight cannot give mate. Try another promotion.';
  render();
 };
-promotion.onkeydown=e=>{if(e.key==='Escape')closePromotion()};
+$('cancelPromotion').onclick=()=>{
+ closePromotion();
+ selected=null;hint=false;
+ $('help').textContent='Show hint';
+ $('feedback').textContent=firstTip;
+ render();
+};
+// WebKit may return focus to the page after a touch ends on the board.
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||e.defaultPrevented||promotion.hidden||!promotion.isConnected||
+    nav.classList.contains('open')||more.open||document.querySelector('dialog[open]'))return;
+ e.preventDefault();
+ $('cancelPromotion').click();
+},true);
 function choose(id){
  if(solved||!id||!promotion.hidden)return;
  track('puzzle');
  if(selected===lesson.from&&id===lesson.to){
   if(index===2){
-   promotion.hidden=false;board.inert=true;
+   promotion.hidden=false;board.inert=true;$('help').disabled=true;
    promotion.querySelector('button').focus({preventScroll:true});
    return;
   }

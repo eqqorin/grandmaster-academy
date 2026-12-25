@@ -38,7 +38,7 @@ function setupClocks269() {
 const home = window.academyViews.getElementById("dashboard62");
 function enablePractice269(root) {
   const game = new Chess(), tools = home.querySelector("#scratch269");
-  let chosen, grabbed, focus = "e2", last;
+  let chosen, grabbed, focus = "e2", last, picker;
   const tiles = () => Array.from(root.querySelectorAll("[data-square]"));
   const tile = name => root.querySelector('[data-square="'+name+'"]');
   const names = {k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"};
@@ -62,14 +62,61 @@ function enablePractice269(root) {
     tools.hidden=!last;
     tools.querySelector("output").textContent=last?last.san+" · "+(game.isCheckmate()?"Checkmate":game.isDraw()?"Draw":game.turn()==="w"?"White to move":"Black to move"):"";
   }
-  function choose(id) {
-    if(!id || game.isGameOver()) return;
-    focus=id;
-    if(chosen && game.moves({square:chosen,verbose:true}).some(m=>m.to===id)){
-      last=game.move({from:chosen,to:id,promotion:"q"});
+  function commit(move) {
+    last=game.move(move);
+    chosen=null;
+    focus=move.to;
+    render(true);
+  }
+  function dismissPromotion() {
+    if(!picker)return;
+    picker.close();
+    picker.remove();
+    picker=null;
+  }
+  function promote(from,to) {
+    const dialog=picker=document.createElement("dialog");
+    dialog.id="promotion269";
+    dialog.setAttribute("aria-labelledby","promotionTitle269");
+    dialog.style.cssText="width:min(92vw,22rem);max-height:90dvh;overflow:auto;margin:auto;padding:1rem;border-radius:14px";
+    const heading=document.createElement("h2");
+    heading.id="promotionTitle269";
+    heading.textContent="Promote pawn on "+to;
+    const options=document.createElement("div");
+    options.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1rem";
+    function cancel(){
+      dismissPromotion();
       chosen=null;
-      render(true);
-      return;
+      focus=from;
+      render();
+      tile(from)?.focus({preventScroll:true});
+    }
+    dialog.oncancel=e=>{e.preventDefault();cancel()};
+    for(const [key,label] of [["q","Queen"],["r","Rook"],["b","Bishop"],["n","Knight"],["","Cancel"]]){
+      const button=document.createElement("button");
+      button.type="button";
+      button.textContent=label;
+      button.style.minHeight="44px";
+      if(!key)button.style.gridColumn="1 / -1";
+      button.onclick=()=>{
+        if(!key)return cancel();
+        dismissPromotion();
+        commit({from,to,promotion:key});
+        tile(to)?.focus({preventScroll:true});
+      };
+      options.append(button);
+    }
+    dialog.append(heading,options);
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  function choose(id) {
+    if(!id || picker || game.isGameOver()) return;
+    focus=id;
+    const move=chosen && game.moves({square:chosen,verbose:true}).find(m=>m.to===id);
+    if(move){
+      if(move.promotion)return promote(chosen,id);
+      return commit({from:chosen,to:id});
     }
     chosen=chosen!==id && game.get(id)?.color===game.turn()?id:null;
     render();
@@ -81,13 +128,13 @@ function enablePractice269(root) {
     grabbed=null;
   }
   function clear(){
-    release();last=chosen=null;game.reset();focus="e2";render(true);
+    dismissPromotion();release();last=chosen=null;game.reset();focus="e2";render(true);
   }
   root.setAttribute("role","group");
-  root.setAttribute("aria-label","Practice board. Play either side by tapping or dragging. Use arrow keys and Enter with a keyboard. Pawns promote to queens.");
+  root.setAttribute("aria-label","Practice board. Play either side by tapping or dragging. Use arrow keys and Enter with a keyboard. Choose a piece when promoting a pawn.");
   root.onpointerdown=e=>{
     const cell=e.target.closest("[data-square]");
-    if(!cell||grabbed||e.button!==0)return;
+    if(!cell||grabbed||picker||e.button!==0||game.isGameOver())return;
     e.preventDefault();root.setPointerCapture(e.pointerId);
     grabbed={cell,id:e.pointerId,square:cell.dataset.square,x:e.clientX,y:e.clientY};
   };
@@ -125,14 +172,23 @@ function enablePractice269(root) {
     if(!list[i+by] || (by===1&&i%8===7) || (by===-1&&i%8===0))return;
     focus=list[i+by].dataset.square;render();tile(focus).focus({preventScroll:true});
   };
-  home.querySelector("#reset269").onclick=clear;
+  home.querySelector("#reset269").onclick=()=>{
+    clear();
+    tile(focus)?.focus({preventScroll:true});
+  };
   home.querySelector("#undo269").onclick=()=>{
-    game.undo();last=game.history({verbose:true}).at(-1);chosen=null;render(true);
+    release();
+    const undone=game.undo();
+    if(undone)focus=undone.from;
+    last=game.history({verbose:true}).at(-1);chosen=null;render(true);
     if(!last)tile(focus)?.focus({preventScroll:true});
   };
   new MutationObserver(()=>render()).observe(root,{childList:true});
   window.addEventListener("identityChanged",clear);
-  window.addEventListener("visit",release);
+  window.addEventListener("visit",()=>{
+    release();
+    if(picker){dismissPromotion();chosen=null;render()}
+  });
   render();
 }
 function styleHome269(){
