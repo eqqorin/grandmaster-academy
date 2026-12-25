@@ -202,9 +202,13 @@ $('cancelPromotion').onclick=()=>{
  $('feedback').textContent=firstTip;
  render();
 };
-promotion.onkeydown=e=>{
- if(e.key==='Escape'){e.preventDefault();$('cancelPromotion').click()}
-};
+// WebKit may return focus to the page after a touch ends on the board.
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||e.defaultPrevented||promotion.hidden||!promotion.isConnected||
+    nav.classList.contains('open')||more.open||document.querySelector('dialog[open]'))return;
+ e.preventDefault();
+ $('cancelPromotion').click();
+},true);
 function choose(id){
  if(solved||!id||!promotion.hidden)return;
  track('puzzle');
