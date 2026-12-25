@@ -1,3 +1,4 @@
+import {counts266} from "./comparison266.mjs";
 import {Chess} from "./assets/chess.mjs";
 import {openings} from "./library-data.js?v=76";
 import {lesson253,profile} from "./report239.js";
@@ -160,16 +161,86 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth){
   [rows[lesson.moments[1]?.ply-1]||main,"Play a rapid game. Before each move, check the opponent’s forcing replies."],
   [main,"Retry without arrows. Score one point each for the move, the reply and the follow-up. Repeat below 3/3."]
  ];
- days.forEach(([r,task],i)=>{const item=put(body,"div",null,"day");button(item,"Day "+(i+1)+" · "+mark(r),()=>jump(r));put(item,"span",task)});
+ const bar=put(p,"div",null,"bar"),progress=put(bar,"strong"),done=new Set();
+ const nav=put(p,"div",null,"days288");
+ let current=0;
+ const buttons=days.map((_,i)=>button(nav,String(i+1),()=>choose(i)));
+ const cards=days.map(([r,task],i)=>{
+  const item=put(p,"div",null,"day");
+  button(item,"Day "+(i+1)+" · Review "+mark(r),()=>jump(r));put(item,"span",task);
+  return item;
+ });
+ const toggle=button(p,"Mark day complete",()=>{
+  if(done.has(current))done.delete(current);else done.add(current);
+  choose(current);
+ });
+ put(p,"small","Day checkmarks last for this review. My Coach records practice separately.");
+ function choose(k){
+  current=k;progress.textContent="Seven-day plan · "+done.size+" / 7 complete";
+  buttons.forEach((b,i)=>{
+   b.textContent=done.has(i)?"✓":String(i+1);
+   b.setAttribute("aria-label","Day "+(i+1)+(done.has(i)?", complete":""));
+   b.setAttribute("aria-pressed",String(k===i));cards[i].hidden=i!==k;
+  });
+  toggle.textContent=done.has(k)?"Mark incomplete":"Mark day complete";
+ }
+ choose(0);
+ p.append(body);
 }
 function afterFen(r){const g=new Chess(r.fen);g.move(r.played);return g.fen()}
 
-export function mountReview({E,rows,side,headers,comments,depth,rating,history,select,active}){
- const rail=E("compare70");
+export function mountReview({E,rows,side,headers,comments,depth,rating,history,select,active,filterBy,temporary}){
+
  const top=document.createElement("section"),body=document.createElement("section");
  top.className="lens";body.className="lens panel";body.id="reviewStory";
  function jump(r){if(active())select(rows.indexOf(r))}
  put(body,"style",`
+#gameReview[data-review-tab] .sheet70{min-width:0;overflow-wrap:anywhere}
+#gameReview[data-review-tab] #reviewBoard{aspect-ratio:1;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));width:100%;height:100%}
+#gameReview[data-review-tab] .frame70{aspect-ratio:1;min-height:0;align-self:start}
+#gameReview[data-review-tab] #stage70{position:relative;top:auto;width:min(100%,max(335px,calc(100svh - 270px)))}
+#gameReview .tabs288,#gameReview .sides288,#gameReview .days288{display:flex;align-items:stretch;gap:4px;padding:6px;border-bottom:1px solid var(--ui-line)}
+#gameReview .tabs288 button,#gameReview .sides288 button,#gameReview .days288 button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 1px;font-size:clamp(12px,1.5vw,14px);border:0;background:transparent;color:inherit}
+#gameReview .tabs288 button[aria-pressed=true],#gameReview .sides288 button[aria-pressed=true],#gameReview .days288 button[aria-pressed=true]{color:#241b0e;background:#eac484;border-radius:7px}
+#gameReview .overview288,#gameReview .training288,#gameReview #reviewStory{padding:0 15px 12px;margin:0;min-width:0}
+#gameReview #reviewStory{padding-top:15px;border:0;background:none}
+#gameReview .accuracy288{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#gameReview .accuracy288 button{min-width:0;white-space:normal;text-align:left;padding:12px;display:block}
+#gameReview .accuracy288 b{display:block;font-size:1.45rem;line-height:1.4}
+#gameReview .accuracy288 span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#gameReview .overview288 .hint288{border-inline-start:3px solid #d5a85f;background:color-mix(in srgb,currentColor 5%,transparent);padding:10px 12px;border-radius:7px;margin:12px 0;font-size:.94rem}
+#gameReview .overview288 .wide288{width:100%;background:#eac484;color:#251c10;margin:0 0 9px}
+#gameReview .graph288{margin:8px 0 0;background:var(--ui-panel);border:1px solid var(--ui-line);padding:8px 12px;border-radius:12px;position:relative}
+#gameReview .graph288 .bar{font-size:13px;justify-content:space-between;font-variant-numeric:tabular-nums}
+#gameReview .graph288 .trend{height:56px;color:color-mix(in srgb,#d29847 64%,currentColor);pointer-events:none}
+#gameReview .graph288 input{width:calc(100% - 24px);position:absolute;bottom:8px;left:12px;margin:0;height:56px;cursor:pointer;opacity:0}
+#gameReview .graph288:focus-within{outline:2px solid currentColor}
+#gameReview .lens .day[hidden],#gameReview[data-review-tab]:not([data-review-tab=training]) :is(#decisionLab,.training288,#practice94),
+#gameReview[data-review-tab]:not([data-review-tab=insights]) :is(#report239,#reviewStory,#book141),
+#gameReview[data-review-tab]:not([data-review-tab=moves]) :is(#results94,.sides288,#reviewRows,.bar266,#reviewSummary,.columns70),
+#gameReview[data-review-tab]:not([data-review-tab=overview]) .overview288,
+#gameReview:is([data-review-tab=training],[data-review-tab=insights]) :is(#analysis70,#consequence85,#line70,#alts84),
+#gameReview[data-review-tab=overview] #trainSummary{display:none!important}
+#gameReview[data-review-tab] #trainSummary:not([hidden]){grid-template-columns:minmax(0,1fr)}
+#gameReview .training288{padding-top:12px}
+#gameReview .training288 .day{display:block}
+#gameReview .training288 .day span{display:block;margin-top:9px}
+#gameReview .training288 .day button{width:100%}
+#gameReview .training288 .days288{padding-inline:0}
+@media(max-width:800px){
+ #gameReview[data-review-tab] .layout70{margin-inline:0}
+ #gameReview[data-review-tab] #stage70{width:min(100%,max(274px,calc(100svh - 286px)))}
+ #gameReview[data-review-tab] #analysis70{display:block;padding:10px 12px}
+ #gameReview .graph288 .trend,#gameReview .graph288 input{height:44px}
+ #gameReview .graph288{margin:4px 0;padding:6px 12px}
+ #gameReview .tabs288{gap:1px;padding:4px}
+ #gameReview .overview288,#gameReview .training288,#gameReview #reviewStory{padding-inline:10px}
+}
+@media(min-width:801px){
+ #gameReview[data-review-tab] .sheet70{max-height:max(540px,calc(100svh - 102px));overflow:auto;scrollbar-width:thin}
+ #gameReview .tabs288{position:sticky;top:0;z-index:3;background:var(--ui-panel)}
+}
+
  #gameReview .lens{min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.5;margin-block:.6rem}
  #gameReview .lens p{margin:.35rem 0 .75rem;max-width:74ch;color:inherit;font-size:1rem}
  #gameReview .lens small{display:block;margin:.25rem 0 .8rem;font-variant-numeric:tabular-nums}
@@ -190,7 +261,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  const ranked=moments(rows),first=ranked[0]?.r;
  const delta=put(top,"div","","delta");
  const quick=put(top,"div",null,"quick");
- button(quick,"Game story",()=>{body.scrollIntoView({block:"start"});heading.focus({preventScroll:true})});
+ button(quick,"Game story",()=>{open("insights");body.scrollIntoView({block:"start"});heading.focus({preventScroll:true})});
  const tools=fold(top,"More tools");
  const head=put(body,"div",null,"bar"),heading=put(head,"strong","Game story · "+(headers.Result||"*"));
  heading.tabIndex=-1;
@@ -258,12 +329,88 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
   put(phases,"p","Engine estimate at the selected depth. At "+mark(lesson)+", try "+lesson.best+". "+technique(lesson));
   focusRow(phases,lesson,jump);
  }
- plan(body,rows,side,jump,rating,headers[side==="w"?"WhiteElo":"BlackElo"],history,comments,depth);
+ const root=E("gameReview"),sheet=E("analysis70").parentElement,stage=E("stage70");
+ const tabs=document.createElement("div");tabs.className="tabs288";
+ tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Game review sections");
+ const sections=["Overview","Moves","Insights","Training"];
+ const tabButtons=sections.map(name=>button(tabs,name,()=>open(name.toLowerCase())));
+ function open(name){
+  root.dataset.reviewTab=name;
+  tabButtons.forEach((b,k)=>b.setAttribute("aria-pressed",String(sections[k].toLowerCase()===name)));
+  sheet.scrollTop=0;
+  if(name==="moves"){
+   const list=E("reviewRows"),move=list.querySelector("[aria-current]");
+   if(move)list.scrollTop+=move.getBoundingClientRect().top-list.getBoundingClientRect().top-5;
+  }
+ }
+ const sides=document.createElement("div");sides.className="sides288";
+ const playerButtons=["","w","b"].map(s=>button(sides,color[s]||"All",()=>filterBy(s)));
+ const graph=document.createElement("section");graph.className="lens graph288";
+ const caption=put(graph,"div",null,"bar");put(caption,"b","Evaluation · White");
+ const point=put(caption,"span");
+ graph.append(svg);
+ const cursor=document.createElementNS(svg.namespaceURI,"line");
+ for(const [attr,v] of Object.entries({y1:0,y2:62,stroke:"currentColor","stroke-width":2,"vector-effect":"non-scaling-stroke"}))cursor.setAttribute(attr,v);
+ svg.append(cursor);
+ const slider=put(graph,"input");slider.type="range";slider.min="1";slider.max=String(rows.length);slider.step="1";
+ slider.setAttribute("aria-label","Jump to move by evaluation");
+ slider.onkeydown=e=>e.stopPropagation();
+ let frame=0;
+ slider.oninput=()=>{
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{if(active()&&graph.isConnected){open("overview");select(+slider.value-1,false)}});
+ };
+ const players=counts266(rows);
+ top.classList.add("overview288");
+ put(top,"strong","Game accuracy");
+ const scores=put(top,"div",null,"accuracy288");
+ for(const p of players){
+  const b=button(scores,"",()=>filterBy(p.side));
+  b.disabled=!p.all;
+  const player=headers[p.color];
+  put(b,"span",p.color+" · "+(player&&player!=="?"?player:"Player"));
+  put(b,"b",p.accuracy+" ↗");
+  b.setAttribute("aria-label","Show "+p.color+" moves · "+p.accuracy+" accuracy");
+ }
+ const hint=put(top,"div",null,"hint288");
+ const available=rows.some(r=>r.side===side);
+ const drill=available?lesson253(rows,side,profile(rating,headers[side==="w"?"WhiteElo":"BlackElo"]).index,depth):null;
+ hint.textContent=drill?.moments[0]?.question||drill?.drill||"Compare the move played with Stockfish’s first choice.";
+ const retry=()=>{
+  const control=E("moment264")?.querySelector(".bar264 button");
+  if(control&&!E("moment264").hidden)control.click();
+  else {open("training");E("decisionLab")?.scrollIntoView({block:"start"})}
+ };
+ if(!temporary&&available)button(top,"Retry a decision",retry).className="wide288";
+ top.append(quick);
+ quick.append(tools);
+ const training=document.createElement("section");training.className="lens training288";
+ if(!temporary&&available)button(training,"Try on the board",retry);
+ if(!available)put(training,"p","Change My side to practice the other player’s moves.");
+ plan(training,rows,side,jump,rating,headers[side==="w"?"WhiteElo":"BlackElo"],history,comments,depth);
  const moved=[E("review140"),E("turn85")].filter(Boolean).map(el=>[el,el.parentNode,el.nextSibling]);
  for(const [el] of moved)tools.append(el);
- quick.append(tools);rail.after(top);E("report239").before(body);
+ sheet.prepend(tabs);
+ E("consequence85").after(top);
+ E("reviewSummary").before(sides);
+ sheet.append(body,training);
+ stage.append(graph);
+ open("overview");
  return {
-  update(i){const r=rows[i];delta.textContent=r?mark(r)+"   ·   "+swing(r):""},
-  clear(){for(const [el,p,n] of moved.reverse())p.insertBefore(el,n?.parentNode===p?n:null);top.remove();body.remove()}
+  open,
+  update(i,filterSide="",category="All"){
+   const r=rows[i];if(!r)return;
+   delta.textContent=mark(r)+"   ·   "+swing(r);
+   point.textContent=mark(r)+"  "+r.afterText;
+   slider.value=String(i+1);slider.setAttribute("aria-valuetext",point.textContent);
+   cursor.setAttribute("x1",600*(i+1)/rows.length);cursor.setAttribute("x2",600*(i+1)/rows.length);
+   playerButtons.forEach((b,k)=>{b.disabled=k>0&&!players[k-1].all;b.setAttribute("aria-pressed",String(["","w","b"][k]===filterSide))});
+  },
+  clear(){
+   cancelAnimationFrame(frame);
+   for(const [el,p,n] of moved.reverse())p.insertBefore(el,n?.parentNode===p?n:null);
+   for(const e of [top,body,tabs,training,graph,sides])e.remove();
+   delete root.dataset.reviewTab;
+  }
  };
 }
