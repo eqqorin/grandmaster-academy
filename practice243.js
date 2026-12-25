@@ -1,3 +1,4 @@
+import './board-motion.js';
 import {Chess} from './assets/chess.mjs';
 import {lessons,plan,play,extract,nextRecord} from './study243.mjs';
 
@@ -77,7 +78,9 @@ export function drill(root,c,onDone){
     cells[i+step]?.focus();
   });
   function paint(){
+    const last=game.history({verbose:true}).at(-1);
     for(const [sq,b] of squares){
+      b.classList.toggle("recent243",last?.from===sq||last?.to===sq);
       const p=game.get(sq);
       b.replaceChildren();
       b.setAttribute('aria-pressed',String(selected===sq));

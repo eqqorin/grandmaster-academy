@@ -25,6 +25,7 @@ window.motion85=(id,move,flipped)=>{
   if(!move)return;
   const root=el(id);
   if(move.captured)buzz();
+  if(root.hasAttribute("data-board-motion"))return;
   const duration=Number(el("motion85").value);
   if(!duration||window.academyEco||root.dataset.dragRelease||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   // The position and its click targets change immediately. Animate just the glyph.

@@ -272,3 +272,13 @@ const heritagePiece = (ix, minimal) => {
     return svg;
   };
 })();
+
+// Keep an artwork-independent identifier on every Academy set.
+(() => {
+  const render=window.academyPiece;
+  window.academyPiece=(slot,...args)=>{
+    const svg=render(slot,...args);
+    if(svg)svg.dataset.slot=slot;
+    return svg;
+  };
+})();
