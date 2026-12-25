@@ -1,0 +1,34 @@
+/* Only expand local utilities. Fit mode and minimized games have separate geometry. */
+html:not([data-play203]) body #online #match:not([data-minimized]) .matchDesk191 {
+  @apply min-w-0 rounded-xl bg-[var(--ui-panel)] text-[color:var(--ui-text)];
+}
+
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions[data-live-key148]:not([data-live-key148=""]):not([hidden]) {
+  @apply grid grid-flow-col auto-cols-fr gap-1.5;
+}
+
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions > button {
+  @apply min-w-0 min-h-[46px] rounded-lg whitespace-normal;overflow-wrap:anywhere;
+}
+
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions > button:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-[color:var(--ui-accent)];
+}
+
+@media (min-width: 961px) {
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions[data-live-key148]:not([data-live-key148=""]):not([hidden]) {
+  @apply gap-3;
+}
+}
+
+@media (min-width: 961px) and (min-height: 650px) {
+html:not([data-play203]) body #online #match:not([data-minimized]) .matchDesk191 {
+  @apply p-4;
+}
+}
+
+@media (min-width: 1280px) and (min-height: 800px) {
+html:not([data-play203]) body #online #match:not([data-minimized]) .matchDesk191 {
+  @apply p-6;
+}
+}

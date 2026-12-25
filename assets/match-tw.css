@@ -1,0 +1,33 @@
+html:not([data-play203]) body #online #match:not([data-minimized]) .matchDesk191 {
+  min-width:0;border-radius:.75rem;background-color:var(--ui-panel);color:var(--ui-text);
+}
+
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions[data-live-key148]:not([data-live-key148=""]):not([hidden]) {
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.375rem;
+}
+
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions > button {
+  min-width:0;min-height:46px;border-radius:.5rem;white-space:normal;overflow-wrap:anywhere;
+}
+
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions > button:focus-visible {
+  outline-style:solid;outline-width:2px;outline-offset:2px;outline-color:var(--ui-accent);
+}
+
+@media (min-width: 961px) {
+html:not([data-play203]) body #online #match:not([data-minimized]) #gameActions[data-live-key148]:not([data-live-key148=""]):not([hidden]) {
+  gap:.75rem;
+}
+}
+
+@media (min-width: 961px) and (min-height: 650px) {
+html:not([data-play203]) body #online #match:not([data-minimized]) .matchDesk191 {
+  padding:1rem;
+}
+}
+
+@media (min-width: 1280px) and (min-height: 800px) {
+html:not([data-play203]) body #online #match:not([data-minimized]) .matchDesk191 {
+  padding:1.5rem;
+}
+}

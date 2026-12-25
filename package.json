@@ -9,6 +9,7 @@
   "name": "grandmaster-academy",
   "license": "GPL-3.0-only",
   "scripts": {
-    "build": "esbuild ground233.js ground233.css --bundle --minify --outdir=assets --legal-comments=inline && esbuild guest-auth291.js --bundle --minify --format=esm --outfile=assets/guest-auth291.js --legal-comments=inline && node tools/public-routes.mjs"
+    "build": "npm run build:match && esbuild ground233.js ground233.css --bundle --minify --outdir=assets --legal-comments=inline && esbuild guest-auth291.js --bundle --minify --format=esm --outfile=assets/guest-auth291.js --legal-comments=inline && node tools/public-routes.mjs",
+    "build:match": "npm exec --yes --package=tailwindcss@3.4.17 -- tailwindcss -i styles/match.tailwind.css -o assets/match-tw.css --minify"
   }
 }
