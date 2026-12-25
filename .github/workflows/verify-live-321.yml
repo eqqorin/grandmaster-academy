@@ -1,4 +1,4 @@
-name: Verify production cache 321
+name: Verify production cache 322
 on:
   push:
     branches: [verify/live-321-9339a97]
@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: 4a61d29aa0b7e8febcde8369a2c9059fbb94fe26
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /academy.css
@@ -67,7 +68,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/probe/node_modules"
           node <<'NODE'
           const {chromium,webkit,devices}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict');
-          const base='https://gmacademy.app/', version='gm-academy:'+base+':321';
+          const base='https://gmacademy.app/', version='gm-academy:'+base+':322';
           const files=["academy.css","academy122.css?v=317","academy97.css","assets/ground233.js?v=318","assets/review86.png?v=317","base122.css?v=317","board-motion.js","coach80.css","community122.css?v=317","connection146.js","contact.js?v=123","demo/demo.js","double97.js?v=99","experience85.js?v=170","features123.css?v=317","finish92.css","fit203.css","fit203.js","gallery.js?v=123","ground233.js","home.css","home268.css?v=317","index.html","match-header-mh.js","match-pgn.mjs","match-replay.mjs","members81.js?v=220","members94.css","move-guides225.css?v=318","move-guides225.js?v=318","online.js?v=125","pieces.js?v=318","portraits124.css","practice243.css","practice243.js","puzzle-coordinates121.css?v=121","puzzle/index.html","rewards115.css","royal124.css","second97.js?v=132","sw.js","trainer.js","views.css","vitals282.mjs"];
           const source=f=>fs.readFileSync(f.split('?')[0]);
           const failures=[];
@@ -93,6 +94,23 @@ jobs:
           assert.equal(r[0],200);assert.equal(r[1],Array.from(require('node:crypto').createHash('sha256').update(source(f)).digest()).join(','),name+' mismatch '+f);
           }
           console.log(name,'44 exact matches under service worker');
+          const layout=await p.evaluate(async()=>{
+            const css=await (await fetch('fit203.css')).text();
+            if(!css.includes('container: match-actions'))throw Error('stale CSS');
+            const frame=document.createElement('iframe');frame.width=innerWidth;document.body.append(frame);
+            const d=frame.contentDocument;
+            d.body.innerHTML='<style>'+css+'</style><div id="online"><div id="match"><div id="gameActions"><div class="matchBar">'+['Resign','Offer draw','Rematch','Settings'].map(s=>'<button>'+s+'</button>').join('')+'</div></div></div></div>';
+            const results=[];
+            for(const width of [218,254,320,355,356,390,440]){
+              d.querySelector('#match').style.width=width+'px';
+              const buttons=[...d.querySelectorAll('button')];
+              const lines=buttons.map(b=>{const r=d.createRange();r.selectNodeContents(b);return r.getClientRects().length});
+              if(lines.some(n=>n!==1)||buttons.some(b=>b.scrollWidth>b.clientWidth||b.offsetHeight<44))throw Error('button wrap or overflow '+width);
+              results.push([width,new Set(buttons.map(b=>b.offsetTop)).size]);
+            }
+            frame.remove();return results;
+          });
+          console.log(name,'width and rows',JSON.stringify(layout));
           const shell=await p.evaluate(async version=>{let c=await caches.open(version);return (await c.match(new URL('index.html',location.href).href))?.text()},version);
           assert.equal(shell,source('index.html').toString(),'offline cache shell differs');
           console.log(name,'cached HTML matches deployed source');
@@ -112,7 +130,9 @@ jobs:
               await p.goto(local,{waitUntil:'domcontentloaded'});
               await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:50000});
               await p.waitForFunction(()=>document.body.innerText.length>120);
-              assert(await p.evaluate(async v=>(await caches.keys()).includes(v),'gm-academy:'+local+':321'));
+              assert(await p.evaluate(async v=>(await caches.keys()).includes(v),'gm-academy:'+local+':322'));
+              await p.reload({waitUntil:'load'});
+              await p.waitForLoadState('networkidle',{timeout:12000}).catch(()=>{});
               srv.close();srv.closeAllConnections();
               await p.reload({waitUntil:'domcontentloaded',timeout:15000});
               await p.waitForFunction(()=>document.body.innerText.length>120);
