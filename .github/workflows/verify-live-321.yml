@@ -96,11 +96,31 @@ jobs:
           const shell=await p.evaluate(async version=>{let c=await caches.open(version);return (await c.match(new URL('index.html',location.href).href))?.text()},version);
           assert.equal(shell,source('index.html').toString(),'offline cache shell differs');
           console.log(name,'cached HTML matches deployed source');
-          await ctx.setOffline(true);
           if(engine===webkit){
-          const offline=await p.evaluate(async()=>{try{let res=await fetch('/index.html');return [navigator.onLine,res.status,(await res.text()).length]}catch(e){return [navigator.onLine,e.message]}});
-          console.log(name,'offline request',offline);
+            const srv=require('node:http').createServer(async(req,res)=>{
+              try{
+                const u=new URL(req.url,base);
+                if(u.origin!==new URL(base).origin||req.method!=='GET')throw Error();
+                const r=await fetch(u,{redirect:'error',signal:AbortSignal.timeout(10000)});
+                const payload=Buffer.from(await r.arrayBuffer());
+                res.writeHead(r.status,{'content-type':r.headers.get('content-type')||'application/octet-stream','cache-control':'no-store'});res.end(payload);
+              }catch{res.writeHead(503);res.end()}
+            });
+            await new Promise(resolve=>srv.listen(0,'127.0.0.1',resolve));
+            try{
+              const local='http://127.0.0.1:'+srv.address().port+'/';
+              await p.goto(local,{waitUntil:'domcontentloaded'});
+              await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:50000});
+              await p.waitForFunction(()=>document.body.innerText.length>120);
+              assert(await p.evaluate(async v=>(await caches.keys()).includes(v),'gm-academy:'+local+':321'));
+              srv.close();srv.closeAllConnections();
+              await p.reload({waitUntil:'domcontentloaded',timeout:15000});
+              await p.waitForFunction(()=>document.body.innerText.length>120);
+              console.log(name,'offline mirror with server stopped',await p.title());
+            }finally{if(srv.listening)srv.close();srv.closeAllConnections()}
+            return;
           }
+          await ctx.setOffline(true);
           await p.goto(base+'?offline-check=1',{waitUntil:'domcontentloaded',timeout:15000});await p.waitForFunction(()=>document.body.innerText.length>120);console.log(name,'offline shell',await p.title());
           }finally{await browser.close()}}
           (async()=>{
