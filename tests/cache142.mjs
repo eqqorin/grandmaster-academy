@@ -42,6 +42,20 @@ function make(){
   }
   return {files:temp.files142,packFiles:temp.packs157,send,removed,installed,fetches,packs};
 }
+test('First puzzle uses the new script even while the old worker controls navigation',async()=>{
+  const {send,installed,files}=make();
+  await send('install');
+  // v290 precached /launch230.js without the medal handler. An exact URL match
+  // would let that old script win before the replacement worker takes control.
+  const script='launch230.js?v=292';
+  for(const page of ['index.html','demo/index.html','puzzle/index.html']){
+    const refs=[...read(page).matchAll(/<script[^>]+src="\/(launch230\.js[^"]*)"/g)];
+    assert.deepEqual(refs.map(m=>m[1]),[script],page);
+  }
+  assert.ok(files.includes(script)&&installed.includes(script));
+  assert.ok(!files.includes('launch230.js'));
+  assert.match(read('launch230.js'),/window\.firstMate291\s*=/);
+});
 test('Current release shell warms only essential assets, leaves unrelated caches alone and lists each new module',async()=>{
   const {files,send,removed,installed,fetches}=make();
   await send('install');await send('activate');
