@@ -15,7 +15,7 @@ retired(null);
 const noop = ()=>{};
 function element(tag) {
   return {
-    tag, hidden:false, children:[], classList:{toggle:noop,add:noop,remove:noop},
+    tag, style:{}, setAttribute(key,value){this[key]=value}, before(child){this.previousElementSibling=child}, hidden:false, children:[], classList:{toggle:noop,add:noop,remove:noop},
     addEventListener:noop, focus:noop, querySelectorAll:()=>[],
     querySelector(name){return this.children.find(c=>c.tag===name)},
     append(child){child.remove();child.parent=this;this.children.push(child)},
@@ -51,6 +51,9 @@ const setup = new Function("signedIn","rpc","window","document","navigator","set
   source.replace(/^import .*;$/gm,"").replace("export function setupContact","function setupContact")+"\nreturn setupContact;"
 )(()=>member,rpc,{addEventListener:noop},document,{onLine:true},noop,noop,()=>true,noop);
 const match = setup(request);
+const quick = nodes.chatCompose.previousElementSibling;
+assert.equal(quick.hidden,true);
+assert.equal(quick.role,"group");
 const game = {id:"first",side:"w",black:"BlackPlayer",white:"WhitePlayer",rated:true};
 const action = async label=>{
   const control=nodes.chatActions.children.find(b=>b.textContent===label);
@@ -81,18 +84,28 @@ await action("Accept chat");
 assert.equal(calls.at(-1).task,"chat_accept");
 assert.equal(calls.at(-1).topic,"age13_265");
 assert.equal(nodes.chatCompose.hidden,false);
+assert.equal(quick.hidden,false);
+const buttons=quick.children[0].children;
+assert.deepEqual(buttons.map(b=>b.textContent),["👍","👏","🤝","Good game"]);
 nodes.chatText.value="Good luck";
+buttons[3].onclick();
+await next();
+assert.equal(calls.at(-1).body,"Good game");
+assert.equal(calls.at(-1).topic,"age13_265");
+assert.equal(nodes.chatText.value,"Good luck");
 nodes.chatCompose.onsubmit({preventDefault:noop});
 await next();
 assert.equal(calls.at(-1).task,"chat_send");
 assert.equal(calls.at(-1).topic,"age13_265");
 await action("Mute");
+assert.equal(quick.hidden,true);
 assert.equal(nodes.chatCompose.hidden,true);
 assert.equal(nodes.chatLog.children.length,0);
 await action("Unmute");
 assert.deepEqual(privacy,[{handle:"WhitePlayer",muted:true},{handle:"WhitePlayer",muted:false}]);
 assert.equal(nodes.chatCompose.hidden,false);
 match({...second,result:"1-0"});
+assert.equal(quick.hidden,true);
 assert.equal(nodes.chatCompose.hidden,true);
 await next();
 const count=calls.length;
