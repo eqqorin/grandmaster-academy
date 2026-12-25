@@ -8,6 +8,12 @@ import {Review} from './Review.tsx'
 import {Board} from './Board.tsx'
 import {Training} from './Training.tsx'
 import './style.css'
+import {themeCSS} from '../../../../theme/tokens.ts'
+
+const theme = document.createElement('style')
+theme.textContent = themeCSS
+document.head.append(theme)
+
 function Clock({g,side,offset}:{g:Position,side:number,offset:number}){
  const [now,set]=useState(Date.now())
  useEffect(()=>{const timer=setInterval(()=>set(Date.now()),100);return ()=>clearInterval(timer)},[])
