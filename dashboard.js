@@ -154,7 +154,7 @@ function setClock(seconds,inc=increment) {
     button.setAttribute("aria-pressed",String(s===clock && i===increment));
   const guest = !signedIn(), rated=mode.value==="rated";
   const duration=formatClock(clock,increment);
-  el("selection232").textContent=pool(clock,increment)+" · "+duration;
+  el("selection232").textContent=active?"Current game · Continue on this device":pool(clock,increment)+" · "+duration;
   el("start78").textContent = active ? "Return to Game" : guest ? "Sign in to play online" : rated ? "Find rated opponent" : "Find opponent";
   el("start78").title = active ? "Return to your current game" : (rated?"Rated":"Casual")+" · "+duration;
   el("friend78").title = "Private, unrated invitation · " + duration;

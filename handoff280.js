@@ -78,6 +78,7 @@ export function installHandoff({call,active,owner,el}){
  },active:()=>active()&&!window.inMatch,
  lock:(key,fn)=>navigator.locks?navigator.locks.request(key,fn):fn()});
  window.gameSaves280=saves;
+ window.dispatchEvent(new Event('gameSavesReady280'));
  let seq=0,opening=false;
  const onHome=()=>!el('home').classList.contains('hidden');
  const names={free:'Both sides',sim:'Elo simulator',random:'Random bot',basic:'Tactical bot',engine:'Stockfish',
@@ -95,7 +96,8 @@ export function installHandoff({call,active,owner,el}){
    if(!row||row.id!==id)return await refresh();
    const data=row.board,variant=data.kind==='variants';
    const start=variant?(await import('./games78.js?v=206')).prepareVariant280:window.prepareArena280;
-   if(!online()||!dialog.open||!onHome()||!start)return;
+   if(!online()||!dialog.open||!onHome())return;
+   if(!start)throw Error('Board still loading');
    const resume=start(row);
    if(!resume)throw Error('Invalid board');
    dialog.close();resume();

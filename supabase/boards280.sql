@@ -15,7 +15,8 @@ begin
  if player is null or player is distinct from auth.uid() or not coalesce(gma_access.valid_user(),false)
  then raise exception 'Account changed'; end if;
  if ticket is null then
-   select coalesce(jsonb_agg(jsonb_build_object('id',game,'rev',revision,'board',board,'at',changed)
+   select coalesce(jsonb_agg(jsonb_build_object('id',game,'rev',revision,
+     'board',case when game_id is null then board - 'moves' else board end,'at',changed)
      order by changed desc),'[]'::jsonb) into saved from academy.boards280
      where owner=player and (game_id is null or game=game_id);
    return saved;

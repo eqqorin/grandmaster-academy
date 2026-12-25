@@ -198,6 +198,7 @@ try {
       if(finished)writer280=null;
     }catch{notice('Could not save game. Export PGN to keep a copy.')}
   }
+  window.addEventListener('gameSavesReady280',()=>{if(!writer280&&played.length&&!announced)checkpoint280()});
   window.prepareArena280=row=>{
     const data=row.board;
     if(window.inMatch||data.kind!=='arena'||!['w','b'].includes(data.side)||
