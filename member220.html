@@ -446,6 +446,11 @@
                 <button type="submit">Apply</button>
               </form>
               <button id="start78" class="green78" title="Find a casual match">Find opponent</button>
+              <button id="saved280" type="button" aria-haspopup="dialog" style="min-height:44px;width:100%;margin-top:6px;flex:none" hidden>Continue practice</button>
+              <dialog id="boards280" aria-label="Saved games" style="width:min(92vw,30rem);max-height:80dvh;overflow:auto">
+                <form method="dialog"><button style="float:right" type="submit">Close</button></form>
+                <h2>Saved games</h2><div id="boardList280"></div>
+              </dialog>
               <div class="quick264" aria-label="Review and practice" role="group">
                 <button id="continue264" type="button" data-go="coach">Today’s training</button>
                 <button id="review264" type="button" data-go="importGame">Review a game</button>
@@ -619,7 +624,7 @@
               </select>
             </label>
           </div>
-          <p id="astatus" role="status"></p>
+          <p id="astatus" role="status"></p><small id="arenaSave280" role="status"></small>
           <p id="pace172" class="muted" role="status" hidden></p>
           <div id="duel85" hidden role="status"></div>
           <div class="taken85" id="practiceTop85" hidden></div>
@@ -1581,7 +1586,7 @@
 <div><a class="word269" href="/"><img src="/assets/gm268-mark.svg" width="29" height="33" alt="">GM Academy</a>
 <p>We help chess players understand their decisions and know what to practice next.</p>
 <a href="mailto:Eqqorin@gmail.com">Eqqorin@gmail.com</a>
-<small>© 2026 Grandmaster Academy · v279 </small></div>
+<small>© 2026 Grandmaster Academy · v280 </small></div>
 <div><b>Academy</b><a href="/">Home</a><a href="/about/">About</a><a href="/programs/">Programs</a><a href="/curriculum/">Curriculum</a><a href="/contact/">Contact</a></div>
 <div><b>Learn</b><a href="/learning-approach/">Our approach</a><a href="/coaches/">Coaches</a><a href="/features/">Features</a><a href="/resources/">Resources</a><a href="/blog/">Blog</a></div>
 <div><b>Explore</b><a href="/study-room/">Study room</a><a href="/game-review/">Game Review</a><a href="/families/">Families</a><a href="/demo/">Demo</a><a href="/online-chess-academy/">Courses</a></div>

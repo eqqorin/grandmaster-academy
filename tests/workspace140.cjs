@@ -2,7 +2,7 @@
 const { chromium,webkit }=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const types={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.wasm':'application/wasm','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
-async function check(browser,w,homeOnly=false){
+async function check(browser,w,homeOnly=false,handoff=null){
   const context=await browser.newContext({viewport:{width:w,height:875},hasTouch:w<800,serviceWorkers:'block'});
   const page=await context.newPage(), errors=[];
   page.setDefaultTimeout(10000);
@@ -38,6 +38,16 @@ async function check(browser,w,homeOnly=false){
       return route.fulfill({status:404});
     }
     let json=[];
+    if(handoff&&p.endsWith('/academy_board280')&&req.method()==='POST'){
+      const {player,game_id,previous,ticket,position_data}=req.postDataJSON();
+      assert.equal(player,user.id);
+      if(!ticket)json=handoff.row?[handoff.row]:[];
+      else if(previous!==(handoff.row?.rev||null))json={conflict:true};
+      else{
+        handoff.row={id:game_id,rev:ticket,board:position_data,at:new Date().toISOString()};
+        json={ack:ticket};
+      }
+    }
     if(p.endsWith('/academy-recall')&&req.method()==='POST'){
       const d=req.postDataJSON();
       assert(!('pupil' in d));
@@ -182,6 +192,28 @@ async function check(browser,w,homeOnly=false){
   };
   try{
     console.log('Starting viewport',w);
+    if(handoff){
+      await page.goto('https://academy.test/');
+      await page.locator('#start78').waitFor();
+      await page.waitForFunction(()=>!!window.gameSaves280&&!!window.prepareArena280);
+      if(handoff.row){
+        await page.locator('#saved280').click();
+        await page.locator('#boardList280 button.primary').click();
+        await page.locator('#ahistory').waitFor();
+        assert.equal(await page.locator('#amode').inputValue(),'free');
+        assert.match(await page.locator('#ahistory').innerText(),handoff.row.board.moves.length===1?/e4/:/e4.*e5/);
+      }else{
+        await page.evaluate(()=>window.page('arena'));
+        await page.locator('#amode').selectOption('free');
+      }
+      const n=handoff.row?.board.moves.length||0;
+      await page.locator('#moveEntry167 summary').click();
+      await page.locator('#entryField167').fill(['e4','e5','Nf3'][n]);
+      await page.locator('#entrySubmit167').click();
+      await page.waitForFunction(()=>document.getElementById('arenaSave280')?.textContent.startsWith('Saved ·'));
+      assert.deepEqual(handoff.row.board.moves,['e2e4','e7e5','g1f3'].slice(0,n+1));
+      await fit('Game handoff');assert.deepEqual(errors,[]);return;
+    }
     await page.goto('https://academy.test/?go=study');
     if(homeOnly){
       const retry=page.locator('#startup234 #retryLogin81');
@@ -1386,6 +1418,9 @@ try{
   if(process.env.LAYOUT201){
     for(const w of safari?[390,1280]:[320,768,1440])await check(browser,w);
   }else{
+    const handoff={};
+    for(const width of [1366,390,1366])await check(browser,width,false,handoff);
+    console.log('PASS practice game PC to mobile to PC with independent stores');
     await require('./public263.cjs')(browser);
     await check(browser,safari?430:390,true);
     for(const w of safari?[430]:[390,1440,768])await check(browser,w);

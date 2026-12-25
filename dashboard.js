@@ -154,7 +154,7 @@ function setClock(seconds,inc=increment) {
     button.setAttribute("aria-pressed",String(s===clock && i===increment));
   const guest = !signedIn(), rated=mode.value==="rated";
   const duration=formatClock(clock,increment);
-  el("selection232").textContent=pool(clock,increment)+" · "+duration;
+  el("selection232").textContent=active?"Current game · Continue on this device":pool(clock,increment)+" · "+duration;
   el("start78").textContent = active ? "Return to Game" : guest ? "Sign in to play online" : rated ? "Find rated opponent" : "Find opponent";
   el("start78").title = active ? "Return to your current game" : (rated?"Rated":"Casual")+" · "+duration;
   el("friend78").title = "Private, unrated invitation · " + duration;
@@ -442,7 +442,13 @@ window.addEventListener("identityChanged",()=>{
   reloadHome(true);
 });
 window.addEventListener("online",()=>reloadHome(true));
-document.addEventListener("visibilitychange",()=>{ if (!document.hidden) reloadHome(); });
+// Returning from a different device must bypass the home archive throttle.
+function checkReturn280(){
+  if(!document.hidden&&homeVisible()&&signedIn()&&Date.now()-refreshed>1000)reloadHome(true);
+}
+document.addEventListener("visibilitychange",checkReturn280);
+window.addEventListener("focus",checkReturn280);
+window.addEventListener("pageshow",e=>{if(e.persisted)checkReturn280()});
 window.addEventListener("pageshow",()=>reloadHome());
 window.addEventListener("academyReady",()=>reloadHome());
 window.addEventListener("puzzleReady97",()=>{if(homeVisible())training();});
@@ -455,4 +461,11 @@ for (const view of ["vision","variants"]) {
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });
+}
+
+if(el('saved280') && window.academyLocalProfile && window.academyLocalProfile!=='guest'){
+ Promise.all([import('./handoff280.js'),import('./account.js?v=220')]).then(([m,a])=>{
+  const owner=window.academyLocalProfile;
+  m.installHandoff({call:a.board280,owner,el,active:()=>signedIn()&&owner===window.academyLocalProfile});
+ }).catch(()=>{});
 }
