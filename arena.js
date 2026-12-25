@@ -180,7 +180,18 @@ try {
   let bossEligible=false;
   const casualGames = new WeakSet();
   let writer280=null;
+  function follow282(key){
+    window.gameSaves280?.follow?.('arena',key,()=>writer280===key&&!practiceLocked()&&!announced,row=>{
+      if(!row){
+        detach280();el('arenaSave280').textContent='Removed on another device · Next move starts a separate game';return false;
+      }
+      const apply=window.prepareArena280(row,key);
+      if(!apply)return false;
+      apply();return true;
+    });
+  }
   function detach280(){
+    window.gameSaves280?.follow?.('arena',null);
     writer280=null;
     if(el('arenaSave280'))el('arenaSave280').textContent='';
   }
@@ -190,16 +201,17 @@ try {
     const game=g,key=writer280??=saves.writer();
     const notice=text=>{if(game===g&&el('arenaSave280'))el('arenaSave280').textContent=text};
     try{
-      const data=finished?null:{kind:'arena',...practiceSnapshot(g.fen(),played),
+      const data={finished,kind:'arena',...practiceSnapshot(g.fen(),played),
        mode:el('amode').value,side:el('aside').value,flip,skill:el('strength').value,
        elo:el('elo').value,casual:casualGames.has(g),eligible:bossEligible,
        challenge:comeback?String(comeback.theme||'Comeback').slice(0,100):null};
       saves.save(key,data,notice);
-      if(finished)writer280=null;
+      if(finished)detach280();
+      else follow282(key);
     }catch{notice('Could not save game. Export PGN to keep a copy.')}
   }
   window.addEventListener('gameSavesReady280',()=>{if(!writer280&&played.length&&!announced)checkpoint280()});
-  window.prepareArena280=row=>{
+  window.prepareArena280=(row,watchKey=null)=>{
     const data=row.board;
     if(window.inMatch||data.kind!=='arena'||!['w','b'].includes(data.side)||
        !Array.isArray(data.moves)||data.moves.length>5000||
@@ -207,12 +219,14 @@ try {
     for(const [id,value] of [['amode',data.mode],['strength',data.skill],['elo',data.elo]])
       if(!Array.from(el(id).options).some(o=>o.value===value))return;
     const board=restorePractice(Chess,data);
-    if(window.academyOutcome(board))return;
+    const outcome=window.academyOutcome(board);
+    if(!!outcome!==!!data.finished||(!watchKey&&outcome))return;
     const moves=board.history({verbose:true});
     return ()=>{
       if(window.inMatch)return;
       stopEngine();clearTimeout(timer);pausedTurn=undefined;pre.clear();clearChallenge();
-      g=board;played=moves;sel='';pending=[];announced=false;revealed=false;flip=!!data.flip;
+      g=board;played=moves;sel='';pending=[];announced=!!outcome;revealed=false;
+      if(!watchKey)flip=!!data.flip;
       el('amode').value=data.mode;el('aside').value=data.side;
       el('strength').value=data.skill;el('elo').value=data.elo;
       const start=data.start===new Chess().fen();
@@ -231,9 +245,20 @@ try {
         for(const id of ['amode','aside','apos','strength','pgnin'])el(id).disabled=true;
         el('learnPanel').open=false;
       }
-      writer280=window.gameSaves280.writer(row);
-      el('arenaSave280').textContent='Resumed · '+played.length+' half-moves';
-      page('arena');draw();schedule();
+      writer280=watchKey||window.gameSaves280.writer(row);
+      if(!watchKey)page('arena');
+      draw(outcome);
+      if(outcome){
+        detach280();el('arenaSave280').textContent='Finished on another device';return;
+      }
+      el('arenaSave280').textContent=watchKey?'Synced · Move '+board.moveNumber():'Resumed · Move '+board.moveNumber();
+      if(!watchKey)follow282(writer280);
+      // Only the moving device should initiate a bot reply. Recover the
+      // turn if it disappears before its engine finishes.
+      if(watchKey&&bot()){
+        clearComparison();
+        timer=setTimeout(()=>{if(g===board&&!practiceLocked()&&!document.hidden) schedule()},15000);
+      }else schedule();
     };
   };
   const sim = () => el("amode").value === "sim";

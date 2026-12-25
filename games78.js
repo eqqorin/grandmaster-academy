@@ -97,23 +97,27 @@ function vision(root) {
 }
 const hill = ["d4","d5","e4","e5"];
 let pending280;
-export function prepareVariant280(row){
+export function prepareVariant280(row,update=null){
   const data=row.board;
   if(data.kind!=='variants'||!['hill','three'].includes(data.mode)||!['bot','both'].includes(data.opponent)||
     data.start!==new Chess().fen()||!Array.isArray(data.moves)||data.moves.length>5000)return;
   const board=new Chess(),counts={w:0,b:0},seen=[];
   const key=()=>board.fen().split(" ").slice(0,4).join(" ")+(data.mode==="three"?counts.w+"/"+counts.b:"");
   seen.push(key());
+  let ended=false;
   for(const lan of data.moves){
+    if(ended)return;
     if(typeof lan!=='string'||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(lan))return;
     const m=board.move(lan);
     if(board.isCheck())counts[m.color]++;
     seen.push(key());
     if(board.isCheckmate()||board.isStalemate()||board.isDrawByFiftyMoves()||
       (data.mode==='three'?counts[m.color]>=3:m.piece==='k'&&hill.includes(m.to))||
-      seen.filter(k=>k===seen.at(-1)).length>=3)return;
+      seen.filter(k=>k===seen.at(-1)).length>=3||
+      (data.mode==='three'&&!board.board().flat().some(p=>p&&p.type!=="k")))ended=true;
   }
-  if(board.fen()!==data.fen)return;
+  if(board.fen()!==data.fen||ended!==!!data.finished||(!update&&ended))return;
+  if(update)return ()=>update(board,counts,seen,ended);
   return ()=>{
     if(window.inMatch)return;
     pending280={row,board,counts,seen};page('variants');
@@ -128,17 +132,35 @@ function variants(root){
   const rules=add(ui.right,"p"), counter=add(ui.right,"p"), actions=controls(ui.right), notation=add(ui.right,"p");
   let g, checks, positions, finished, timer, flipped=false,writer;
   const notice=add(ui.right,'small','');
+  function follow282(){
+    const key=writer;
+    window.gameSaves280?.follow?.('variants',key,()=>!!key&&key===writer&&!finished&&ui.board.isConnected,row=>{
+      if(!row){
+        writer=null;notice.textContent='Removed on another device · Next move starts a separate game';return false;
+      }
+      if(row.board.mode!==kind.value||row.board.opponent!==opponent.value)return false;
+      const apply=prepareVariant280(row,(board,counts,seen,end)=>{
+        g=board;checks=counts;positions=seen;finished=end;ui.promotion.replaceChildren();
+        draw(true);
+        if(end){ui.turn.textContent='Game finished';writer=null}
+        notice.textContent=end?'Finished on another device':'Synced · Move '+g.moveNumber();
+      });
+      if(!apply)return false;
+      apply();return true;
+    });
+  }
   function checkpoint(){
     const saves=window.gameSaves280;
     if(!saves||window.inMatch)return;
     const key=writer??=saves.writer();
-    saves.save(key,finished?null:{kind:'variants',mode:kind.value,opponent:opponent.value,flipped,
+    saves.save(key,{finished,kind:'variants',mode:kind.value,opponent:opponent.value,flipped,
      start:new Chess().fen(),fen:g.fen(),moves:g.history({verbose:true}).map(m=>m.lan)},
      text=>{if(key===writer)notice.textContent=text});
+    follow282();
   }
   const positionKey=()=>g.fen().split(" ").slice(0,4).join(" ")+(kind.value==="three"?checks.w+"/"+checks.b:"");
   function reset(){
-    writer=null;notice.textContent="";clearTimeout(timer);g=new Chess();checks={w:0,b:0};positions=[positionKey()];finished=false;
+    writer=null;follow282();notice.textContent="";clearTimeout(timer);g=new Chess();checks={w:0,b:0};positions=[positionKey()];finished=false;
     rules.textContent=(kind.value==="three"?"Give three checks or checkmate.":"Reach a highlighted center square with your king or checkmate.")+" Unrated practice.";
     draw();
   }
@@ -164,7 +186,7 @@ function variants(root){
         result,reason,announce:true,replay:reset,review:null,reviewNotice:""});
     }
   }
-  function draw(){
+  function draw(remote=false){
     clearTimeout(timer);
     const bot=!finished && opponent.value==="bot"&&g.turn()==="b";
     if(!finished)ui.turn.textContent=sideName(g.turn())+" to move"+(g.inCheck()?" · Check":"");
@@ -182,7 +204,7 @@ function variants(root){
         (({p:1,n:3,b:3,r:5,q:9})[m.captured]||0)+(hill.includes(m.to)?1:0)+Math.random();
       const ranked=choices.map(m=>[score(m),m]).sort((a,b)=>b[0]-a[0]);
       if(ranked.length)play(ranked[0][1]);
-    },280);
+    },remote?15000:280);
   }
   button(actions,"New game",reset,true);button(actions,"Flip",()=>{flipped=!flipped;if(writer&&!finished)checkpoint();draw();});
   kind.onchange=opponent.onchange=reset;
@@ -191,9 +213,9 @@ function variants(root){
   reset();
   if(saved){
     g=saved.board;checks=saved.counts;positions=saved.seen;flipped=!!saved.row.board.flipped;
-    writer=window.gameSaves280.writer(saved.row);notice.textContent='Resumed from saved games';draw();
+    writer=window.gameSaves280.writer(saved.row);notice.textContent='Resumed from saved games';draw();follow282();
   }
-  cleanup=()=>clearTimeout(timer);
+  cleanup=()=>{clearTimeout(timer);writer=null;follow282()};
 }
 export function show(id) {
   const root=(globalThis.academyViews ?? document).getElementById(id);
