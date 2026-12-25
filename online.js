@@ -948,6 +948,11 @@ function showGame(next, latency, measurement={}) {
   el("clockInfo").hidden = waiting;
   el("match").hidden = false;
   el("lobby").hidden = true;
+  // Only a fresh pairing or a new board. Polls and restored positions stay still.
+  if (live() && (paired || (switched && !game.moves.length)) &&
+      !document.hidden && window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches) {
+    el("boardPanel").animate?.([{opacity: .72}, {opacity: 1}], {duration: 165, easing: "ease-out"});
+  }
   if (paired || switched) el("match").scrollIntoView({block:"start"});
   if (!window.inMatch && live() && game.seconds<86400) window.dispatchEvent(new Event("liveStart"));
   if ((paired || switched) && live() && game.seconds>=86400) window.dispatchEvent(new Event("dailyMatchStarted125"));

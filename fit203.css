@@ -299,3 +299,30 @@ html body[data-ui] main #online #match #boardPanel .playerStrip:has([data-side])
     &, & output{transition:none!important}
   }
 }
+
+/* Keep board squares and clocks outside control feedback. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes academyPaneIn { from { opacity: .78 } }
+  @keyframes academyResultIn { from { translate: 0 14px } }
+  main > section:not(.hidden,[hidden],#online),
+  #online:not(.hidden,[hidden]) > #lobby:not([hidden]),
+  #chatBox[open] > :not(summary,[hidden]) {
+    animation: academyPaneIn 135ms ease-out;
+  }
+  dialog#mateResult[open] {
+    animation: academyResultIn 210ms cubic-bezier(.2,.8,.25,1);
+  }
+  :is(#gameActions,.matchDesk191,#mateResult,.tabs71) button:enabled,
+  button[data-page]:enabled {
+    transition: background-color 120ms, color 120ms, box-shadow 120ms, translate 110ms ease-out;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :is(#gameActions,.matchDesk191,#mateResult,.tabs71) button:enabled:hover,
+    button[data-page]:enabled:hover {
+      translate: 0 -1px;
+      box-shadow: 0 2px 6px #0002;
+    }
+  }
+  :is(#gameActions,.matchDesk191,#mateResult,.tabs71) button:enabled:active,
+  button[data-page]:enabled:active { translate: 0 1px }
+}
