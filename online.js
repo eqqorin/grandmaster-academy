@@ -1,3 +1,4 @@
+import { mountHeader } from "./match-header-mh.js";
 import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=123";
 import { liveInput } from "./live-input.js?v=196";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=196";
@@ -79,10 +80,26 @@ window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("re
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
+let allowPremovesMH=true;
+const headerMH=el("boardPanel").querySelector("#liveBoard") ? mountHeader(el("boardPanel"),el,pool,async id=>{
+  const token=await access();
+  if(!token||game?.id!==id||!live())return null;
+  const res=await fetch(project+"/rest/v1/rpc/match_preview_mh",{
+    method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(5000),
+    headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+    body:JSON.stringify({match_id:id})
+  });
+  return res.ok?res.json():null;
+},enabled=>{
+  allowPremovesMH=enabled;
+  if(!enabled){pre.clear();pre.waiting(false)}
+  if(live())paint();
+}) : null;
 const connection=createMatchConnection();
 const poll=createReadDeadline();
 const speed=monitor(),adjustClock=clockFilter();
-let recoveryAt=null,materialFrame=0,replyAt=null;
+let recoveryAt=null,materialFrame=0,replyAt=null,recoveryGeneration=0;
+const socketRetry=createReadDeadline();
 function audioMode(match){
   window.academySound?.setFast?.(!!match&&['Bullet','Blitz'].includes(pool(match.seconds,match.inc||0)));
 }
@@ -93,6 +110,8 @@ function updateConnection(){
   if(!panel)return;
   const next=connection.describe(game?.id,{reachable:navigator.onLine!==false,stream:online,
     preview:!!preview,waiting:!!game?.waiting,result:!!game?.result});
+  if(!game)headerMH?.render(null);
+  headerMH?.updateStatus(next);
   const hidden=!game||!!game.waiting||!!game.result;
   if(panel.hidden!==hidden)panel.hidden=hidden;
   if(panel.dataset.state!==next.state){
@@ -108,6 +127,7 @@ function updateConnection(){
 }
 function restrictUntilSnapshot(){
   if(!live())return;
+  recoveryGeneration++;
   recoveryAt??=performance.now();
   connection.requireSnapshot(game.id);cancelPickup();cancelSelection();updateConnection();
 }
@@ -316,6 +336,7 @@ function hint(version) {
 }
 async function receiveChange(ws, packet) {
   const current = seat, prior = game;
+  if(inputBlocked())return hint(packet.v);
   // A very fast reply can beat our own commit to this socket. Keep at most
   // one seat payload on the in-flight request, never a speculative board.
   // A gap, error or failed verification still uses the normal read path.
@@ -331,7 +352,7 @@ async function receiveChange(ws, packet) {
   try { next = await openUpdate(await current.keys,packet,prior); } catch {}
   if (ws !== socket || seat !== current || !visible || game?.id !== prior.id ||
       game.result || packet.v <= game.version) return;
-  if (!next || game.version !== prior.version) return hint(packet.v);
+  if (inputBlocked() || !next || game.version !== prior.version) return hint(packet.v);
   if (busy) {
     // A verified database commit can arrive before the move acknowledgement.
     // Only resolve the same move. A simultaneous draw offer needs a fresh read.
@@ -351,6 +372,7 @@ async function receiveChange(ws, packet) {
   } catch { disposePractice99(); schedule(0); }
 }
 function disconnect() {
+  socketRetry.cancel();
   clearInterval(heartbeat);
   clearTimeout(joinTimeout);
   poll.cancel();
@@ -362,15 +384,31 @@ function disconnect() {
   old?.close();
   online = false;
 }
-function watch(id) {
-  disconnect();
+function retrySocket(id){
+  if(game?.id!==id || game.result || navigator.onLine===false)return;
+  const delay=reconnectDelay;
+  nextSocketAt=performance.now()+delay;
+  reconnectDelay=Math.min(delay*2,30000);
+  socketRetry.schedule(delay,()=>{
+    if(game?.id!==id || game.result || navigator.onLine===false || (!visible&&!trackingSearch()))return;
+    watch(id,true);
+  },{key:id});
+}
+function watch(id,retrying=false) {
+  // Transport retries must not cancel a pending HTTP reconciliation.
+  if(!retrying)disconnect();
   const channel = "realtime:academy:" + id;
-  const ws = (socket = new WebSocket(
+  let ws;
+  try { ws = socket = new WebSocket(
     project.replace("https:", "wss:") +
       "/realtime/v1/websocket?apikey=" +
       encodeURIComponent(publishable) +
       "&vsn=1.0.0",
-  ));
+  ); } catch {
+    online=false;
+    retrySocket(id);
+    return;
+  }
   let counter = 0, joinRef;
   const send = (topic, event, payload) => {
     const ref=String(++counter);
@@ -427,14 +465,26 @@ function watch(id) {
   };
   ws.onclose = () => {
     if (ws === socket) {
+      socket=null;
       clearInterval(heartbeat);
       clearTimeout(joinTimeout);
+      const lostStream=online;
       online = false;
       updateConnection();
-      // A blocked socket must not start a tight reconnect loop. Poll independently.
-      nextSocketAt = performance.now() + reconnectDelay;
-      reconnectDelay = Math.min(reconnectDelay * 2, 30000);
-      if(navigator.onLine!==false)schedule(game?.seconds >= 86400 ? 1500 : 750);
+      // A failed first join already has a polling deadline. Once a live
+      // channel drops, retry it independently of the authoritative read.
+      if(lostStream || retrying)retrySocket(id);
+      else {
+        nextSocketAt=performance.now()+reconnectDelay;
+        reconnectDelay=Math.min(reconnectDelay*2,30000);
+      }
+      if(lostStream && live() && visible){
+        restrictUntilSnapshot();
+        if(navigator.onLine!==false){
+          status("Reconnecting…");
+          run("read",{id},true);
+        }
+      }else if(navigator.onLine!==false)schedule(game?.seconds >= 86400 ? 1500 : 750);
     }
   };
 }
@@ -504,6 +554,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     }
   }
   const ticket = ++flight;
+  const generation=recoveryGeneration;
   lobbyRetry = false;
   pendingRead = op === "read" ? { id: args.id, controller: new AbortController() } : null;
   if (pendingRead && hintedVersion > (game?.version ?? 0)) {
@@ -529,7 +580,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     const network = op==="lobby" && resumeId && !game && !searchPreset && !uncertainSearch
       ? Promise.resolve({active:resumeId})
       : request(op,args,pendingRead?.controller);
-    const listen = seat && seat.id === args.id && (op === "move" || op === "read");
+    const listen = !inputBlocked() && seat && seat.id === args.id && (op === "move" || op === "read");
     let pushed = false;
     const data = await (listen ? Promise.race([network,new Promise(resolve => {
       signalWait = {id:args.id,op,move:args.move,resolve(update) {
@@ -538,6 +589,17 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
       }};
     })]) : network);
     if (ticket !== flight || seq !== epoch) return;
+    // Even a successful write from before the interruption may be out of date.
+    if(live() && args.id===game.id && (op==="read" || positionWrites.has(op)) &&
+       (generation!==recoveryGeneration || (inputBlocked() && (op!=="read" || pushed || navigator.onLine===false)))){
+      refreshDue=navigator.onLine!==false;
+      return;
+    }
+    if(op==="read" && live() && args.id===game.id &&
+       (data.id!==args.id || data.side!==game.side || !Number.isSafeInteger(data.version) ||
+        data.version<game.version || !Array.isArray(data.moves) ||
+        !Number.isFinite(data.white_ms) || !Number.isFinite(data.black_ms)))
+      throw Error("Reconnecting…");
     if (data.id && data.id === game?.id && data.version < game.version) return;
     if(!visible){
       if(!trackingSearch() && op!=="queue")return;
@@ -552,7 +614,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
         return;
       }
       if(data.result||data.seconds>=86400){
-        disconnect();game=null;el("match").hidden=true;el("gameActions").replaceChildren();searchBadge();
+        disconnect();game=null;headerMH?.render(null);el("match").hidden=true;el("gameActions").replaceChildren();searchBadge();
         foundNotice(data.result?"Search ended":"Daily opponent found · Open Play");
         return;
       }
@@ -665,7 +727,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
       run("lobby");
       return;
     }
-    if(!retry && visible && live() && !preview && board.turn()===game.side){
+    if(!retry && visible && live() && !inputBlocked() && !preview && board.turn()===game.side){
       const reply=prepared || takeReply();
       if(reply){sendMove(reply);return;}
     }
@@ -933,7 +995,8 @@ function showGame(next, latency, measurement={}) {
   searchPreset = null;
   const hadPreview = !!preview;
   const switched = next.id !== game?.id,
-    changed = switched || game.version !== next.version;
+    recovered = !switched && connection.blocked(next.id) && measurement.kind==="read" && !measurement.pushed,
+    changed = switched || recovered || game.version !== next.version;
   if (changed) {
     syncBoard(next);
     if(switched || next.result || next.waiting) restoreHistory();
@@ -962,6 +1025,7 @@ function showGame(next, latency, measurement={}) {
   }
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
+  headerMH?.render(next);
   audioMode(next);
   if(connection.accept(next,measurement)){
     if(!switched&&recoveryAt!==null)speed.note('recover',received-recoveryAt);
@@ -993,7 +1057,7 @@ function showGame(next, latency, measurement={}) {
     if(live() && game.seconds<86400) sessionStorage.setItem(key,game.id);
     else sessionStorage.removeItem(key);
   }catch{}
-  chat(game);
+  chat(game,recovered);
   const waiting = game.waiting || game.result === "cancelled";
   el("boardPanel").hidden = el("focusOnline84").hidden = waiting;
   el("match").classList.toggle("waitingRoom", waiting);
@@ -1128,6 +1192,16 @@ function showGame(next, latency, measurement={}) {
       if (game.moves.length) button(actions, "Review game", review).dataset.review300="";
       if(game.moves.length)button(actions,"Moves",openHistory).type="button";
       button(actions, "Save PGN", download);
+      const openReplay = async ply => {
+        const id = game.id, source = pgn(), flipped = game.side === "b";
+        try {
+          const {replay} = await import("./match-replay.mjs");
+          if (game?.id === id && game.result) replay(source, ply, flipped);
+        } catch (error) {
+          status("Could not open replay. " + error.message);
+        }
+      };
+      button(actions, "Replay / PGN", () => openReplay(0));
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
       const headline = game.result==="1/2-1/2"?"Draw":game.result===(myColor==="w"?"1-0":"0-1")?"Victory":"Defeat";
       button(actions,"Share result",()=>shareCard(headline,game.reason+" · "+formatClock(game.seconds,game.inc),new URL('./?go=online',location.href).href,el("netState")));
@@ -1233,7 +1307,7 @@ function matchTime(ms, daily, running = true) {
 function tick() {
   if (!visible || !game || document.hidden) return;
   updateConnection();
-  if (preview && performance.now() - previewAt >= 500 && el("netState").textContent !== "Confirming move…")
+  if (preview && !inputBlocked() && performance.now() - previewAt >= 500 && el("netState").textContent !== "Confirming move…")
     status("Confirming move…");
   const instant299=performance.now();
   for (const color of ["w", "b"]) {
@@ -1536,7 +1610,7 @@ function paint() {
   window.academyMark(root,browsing ? browsing.move : lastPlayed,preview || browsing ? "" : lastBrilliant);
   // Results come from the server. Avoid generating all legal moves on each repaint.
   if(browsing || !live() || (preview&&matingPreview))pre.waiting(false);
-  else if(position.turn()!==game.side)pre.waiting(true);
+  else if(position.turn()!==game.side)pre.waiting(allowPremovesMH);
 }
 function sendMove(m) {
   if(browsing)return;
@@ -1595,6 +1669,7 @@ function pressSquare(square) {
   if (!live() || !visible || inputBlocked()) return null;
   const g = preview || board, own = g.get(square)?.color === game.side;
   const waiting = g.turn() !== game.side;
+  if(waiting&&!allowPremovesMH)return null;
   if (!waiting && (preview || !canSend())) return null;
   const from = own ? square : waiting ? pre.source() : selected;
   if (!from) {
@@ -1620,6 +1695,7 @@ function releaseSquare(start, square) {
       p.color !== game.side || p.type !== start.type) return cancelSelection();
   if (square === start.from) return;
   if (g.turn() !== game.side) {
+    if(!allowPremovesMH)return;
     if (start.own && pre.source() !== start.from) {
       pre.clear();
       tap(start.from);
@@ -1640,6 +1716,7 @@ function tap(square) {
   if(browsing)return;
   if(inputBlocked())return;
   if(live() && (preview||board).turn()!==game.side){
+    if(!allowPremovesMH)return;
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
   }
   if (preview || !live() || board.turn() !== game.side || !canSend()) return;
@@ -1750,6 +1827,7 @@ window.addEventListener("visit", ({ detail }) => {
 window.addEventListener("offline",()=>{
   syncMatchBar();
   if(live()){
+    disconnect();
     restrictUntilSnapshot();
     status("Offline. Server clock continues; reconnect to sync the game.");
   }

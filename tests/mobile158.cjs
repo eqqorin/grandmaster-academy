@@ -1,9 +1,10 @@
 // Mobile controls and lifecycle: real browsers, synthetic local boards only.
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs');
-const css=fs.readFileSync('resize123.css','utf8');
-assert.ok(fs.readFileSync('features123.css','utf8').includes(css));
 (async()=>{
+ const {compact}=await import('../styles122.mjs');
+ const css=compact(fs.readFileSync('resize123.css','utf8'));
+ assert.ok(css.length>0 && fs.readFileSync('features123.css','utf8').includes(css));
  const safari=process.env.ENGINE==='webkit';
  const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
  try{

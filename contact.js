@@ -123,7 +123,9 @@ export function setupContact(request) {
     muted: "Muted",
     blocked: "Blocked",
   };
+  let refreshAfterSend=false;
   function reset() {
+    refreshAfterSend=false;
     sequence++;
     clearTimeout(timer);
     room = null;
@@ -333,25 +335,38 @@ export function setupContact(request) {
       if (ticket === sequence) {
         reading=null;
         if(writing)busy(false);
-        if (room && !room.ended && polling() && !document.hidden && navigator.onLine){
+        if(writing && refreshAfterSend){
+          refreshAfterSend=false;
+          if(room && !room.ended && polling())sync();
+        }else if (room && !room.ended && polling() && !document.hidden && navigator.onLine){
           const delay=chatDelay();
           timer=setTimeout(()=>sync(),delay+Math.floor(Math.random()*delay*.1));
         }
       }
     }
   }
-  function setMatch(game) {
+  function setMatch(game, recover=false) {
     if (!game?.id || !signedIn() || !["w","b"].includes(game.side) || game.waiting || game.result === "cancelled") {
       if (room) reset();
       return;
     }
-    if (room?.id === game.id && room.ended === !!game.result) return;
+    if (room?.id === game.id && room.ended === !!game.result) {
+      if(recover && !room.ended && polling()){
+        if(sending)refreshAfterSend=true;
+        else {
+          if(reading){sequence++;reading.abort();reading=null;}
+          sync();
+        }
+      }
+      return;
+    }
     const same = room?.id === game.id;
     if (!same) reset();
     if (game.result && !same) return;
     room = { id: game.id, ended: !!game.result, opponent: game.side==="w"?game.black:game.white };
     box.hidden = false;
     if (room.ended) {
+      refreshAfterSend=false;
       sequence++;
       reading?.abort();
       reading=null;

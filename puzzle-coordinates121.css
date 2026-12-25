@@ -1,7 +1,7 @@
 /* Keep notation outside the playing area, including on occupied corners.
    The equal left and bottom gutters keep the 64 targets square. */
 body[data-coords=on] :is(
-  #studyBoard, #tboard, #rushBoard, #board67, #board66, #duelBoard113,
+  #studyBoard, #rushBoard, #board67, #board66, #duelBoard113,
   .yt-board, .sc-board-panel .board, #shareBoard112,
   #puzzle78, #dailyBoard78, #peek67, .trainingMini117,
   #board.dailyPuzzle121, #pa97board, #raceBoard99, #phBoard99, #queueBoard99, #double97 .dtBoard
