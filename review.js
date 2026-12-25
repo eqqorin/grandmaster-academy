@@ -83,7 +83,7 @@
       }).catch(()=>panel.remove());
     });
   }
-  let report,practice;
+  let report,practice,lens,comments={};
   function removePractice(){
     practice?.querySelector("dialog")?.close();
     practice?.remove();
@@ -121,8 +121,33 @@
           if(window.inMatch||source!==rows)return;
           if(filter!=="All")filters[0].click();
           select(i,true,true);
+          lens?.open("overview");
           changeMode("before");
         }});
+      lens?.clear();
+      lens=null;
+      const active=()=>complete&&!window.inMatch&&source===rows&&side===E("trainingSide").value;
+      import("./review-story.mjs").then(({mountReview})=>{
+        if(!active()||lens)return;
+        let history=[];
+        if(!temporary&&window.academyLocalProfile){
+          try{history=JSON.parse(localStorage.getItem("gm84:"+window.academyLocalProfile+":coach254"))?.games||[]}catch{}
+        }
+        lens=mountReview({E,rows,side,headers,comments,depth:analyzedDepth,history,active,temporary,walk,filterBy:s=>applyFilter(s?'Player':'All',s),
+          rating:temporary?null:window.academyHome84?.rating,
+          select(i,scroll=true){
+            if(filter!=="All"||filterSide)applyFilter("All","",false);
+            lens?.open("overview");
+            select(i,true,scroll);
+            const move=report.querySelector("select");
+            if(rows[i].side===side&&move){
+              move.value=String(i);
+              move.dispatchEvent(new Event("change"));
+            }
+          }});
+        lens.update(chosen,filterSide,filter);
+        lens.describe(chosen,mode,branch);
+      }).catch(error=>console.warn("Game story unavailable",error));
       removePractice();
       const owner=report;
       import("./trainer.js").then(({mountTrainer})=>{
@@ -131,7 +156,7 @@
         practice=document.createElement("section");
         practice.id="decisionLab";
         practice.className="panel";
-        E("reviewWorkspace").before(practice);
+        owner.before(practice);
         const selectors=owner.querySelectorAll("select");
         if(selectors[1])selectors[1].addEventListener("change",()=>{
           if(practice)practice.dataset.band=selectors[1].value;
@@ -142,6 +167,7 @@
           show(i){
             selectors[0].value=String(i);
             selectors[0].dispatchEvent(new Event("change"));
+            lens?.open("insights");
             owner.scrollIntoView({block:"start"});
           }});
       }).catch(()=>{if(owner===report&&practice)practice.textContent="Decision practice unavailable. The full report is below.";});
@@ -153,6 +179,7 @@
   }
   function reset() {
     removePractice();
+    lens?.clear();lens=null;comments={};
     report?.remove();
     report=null;
     complete = false;
@@ -429,6 +456,7 @@
       E("reviewPosition").textContent=r.number+" "+r.san+" · "+m.san;
       E("reason70").textContent="Engine continuation after your move. Select Played to return.";
     }
+    lens?.describe(chosen,mode,branch);
     E("analysis70").dataset.grade = best ? "Best" : r.label || "";
     E("line70").hidden = pending;
     E("played70").textContent = "Played " + r.san;
@@ -474,7 +502,7 @@
       r.note;
   }
   function matches(r) {
-    return filter === "All" || (r.label === filter && (!filterSide||filterSide===r.side));
+    return filter === "All" || ((filter==="Player"||r.label === filter) && (!filterSide||filterSide===r.side));
   }
   function updateSteps() {
     const atStart = chosen === 0 && mode === "before";
@@ -507,6 +535,7 @@
     chosen = i;
     if(!temporary&&complete&&manual&&!window.inMatch&&!E("gameReview").classList.contains("hidden"))
       window.dispatchEvent(new CustomEvent("reviewPosition286",{detail:{line:line286(),ply:i}}));
+    lens?.update(i,filterSide,filter);
     comparison?.update(filter,filterSide,chosen);
     branch = -1;
     mode = "played";
@@ -575,7 +604,7 @@
     select(rows.length - 1, true, true);
   };
   const prefsKey = "gm-review-display71:" + window.academyLocalProfile;
-  let showMeter = !matchMedia("(max-width:800px)").matches;
+  let showMeter = true;
   try {
     const setting = temporary ? null : localStorage.getItem(prefsKey);
     if (setting !== null) showMeter = setting === "true";
@@ -594,6 +623,7 @@
   };
   meterPreference();
   E("filters71").onclick = () => {
+    if(lens&&E("gameReview").dataset.reviewTab!=="moves"){lens.open("moves");E("reviewSummary").hidden=false;E("filters71").setAttribute("aria-expanded","true");return;}
     const summary = E("reviewSummary");
     summary.hidden = !summary.hidden;
     E("filters71").setAttribute("aria-expanded", String(!summary.hidden));
@@ -730,7 +760,8 @@
       advice.onclick = move.onclick;
     }
   }
-  function applyFilter(category,side=""){
+  function applyFilter(category,side="",open=true){
+    if(open)lens?.open("moves");
     // Selecting a grade during practice must also reveal the game board.
     if(E("gameReview").classList.contains("try264"))
       E("gameReview").querySelector("#moment264 .bar264 button[aria-expanded=true]")?.click();
@@ -739,8 +770,8 @@
     filterSide=side;
     list.replaceChildren();rows.forEach(addMove);
     refreshCounts();
-    select(filter==="All"&&prior>=0?prior:rows.findIndex(matches),true,true);
-    if(side)list.querySelector("[aria-current]")?.focus({preventScroll:true});
+    select(prior>=0&&matches(rows[prior])?prior:rows.findIndex(matches),true,open&&category!=="Player");
+    if(side&&category!=="Player")list.querySelector("[aria-current]")?.focus({preventScroll:true});
   }
   for (const b of filters)b.onclick=()=>applyFilter(b.dataset.filter);
   function refreshCounts() {
@@ -822,6 +853,7 @@
         throw Error("PGN exceeds 100,000 characters.");
       game.loadPgn(analyzed);
       headers = game.getHeaders();
+      comments=Object.fromEntries(game.getComments().map(({fen,comment})=>[fen,comment]));
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");

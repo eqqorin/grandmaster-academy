@@ -994,7 +994,11 @@ async function check(browser,w,homeOnly=false,handoff=null){
       window.addEventListener('review66',e=>{window.__verifiedReview145=e.detail},{once:true});
       window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w');
     });
+    await page.locator('.graph288 input').waitFor({timeout:90000});
+    const tab288=name=>page.locator('.tabs288').getByRole('button',{name,exact:true}).click();
+    await tab288('Moves');
     await page.locator('#trainSummary').waitFor({timeout:90000});
+    await tab288('Overview');
     await page.waitForFunction(()=>window.__verifiedReview145?.length===4);
     // A fresh device may only have cached analysis, with no cloud review yet.
     const cachedUpload=page.waitForRequest(req=>req.method()==='POST'&&req.url().endsWith('/academy_sync246')&&req.postDataJSON().op==='review');
@@ -1012,6 +1016,43 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await click(moment264,'Show answer');
     await moment264.locator('.evidence264 strong').waitFor();
     await click(moment264,'Full report');
+    const board288=page.locator('#reviewBoard');
+    await board288.locator('.piece-custom').first().waitFor({state:'attached'});
+    assert.ok(await board288.evaluate(el=>{
+      const box=el.getBoundingClientRect(),cells=[...el.querySelectorAll('.sq')];
+      return box.width>0&&Math.abs(box.width-box.height)<2&&cells.length===64&&cells.every(s=>{
+        const rect=s.getBoundingClientRect();
+        return Math.abs(rect.width-rect.height)<2&&Math.abs(rect.width*8-box.width)<9;
+      })&&['--light','--dark'].every(k=>getComputedStyle(el).getPropertyValue(k).trim()===getComputedStyle(document.documentElement).getPropertyValue(k).trim());
+    }));
+    const slider288=page.locator('.graph288 input');
+    await slider288.focus();
+    await slider288.press('Home');
+    await page.locator('#reviewPosition').filter({hasText:'f3'}).waitFor();
+    await page.locator('.accuracy288 button').last().click();
+    assert.equal(await page.locator('#reviewRows .moveButton70').count(),2);
+    assert.equal(await page.locator('#reviewRows [data-color=w]').count(),0);
+    await page.locator('.sides288 button').first().click();
+    await tab288('Overview');
+    await page.locator('#reviewWorkspace .quick').getByText('Game story',{exact:true}).click();
+    const story=page.locator('#reviewStory');
+    await story.locator('.tile button').filter({hasText:'g4'}).first().click();
+    assert.match(await page.locator('#reviewPosition').innerText(),/g4/);
+    await page.locator('#reviewAlternative').click();
+    await page.locator('.overview288').getByRole('button',{name:/^Continue with/}).click();
+    assert.match(await page.locator('#reviewPosition').innerText(),/Engine line/);
+    await page.locator('#played70').click();
+    await tab288('Training');
+    const training288=page.locator('.training288');
+    await training288.locator('summary').filter({hasText:'seven-day'}).click();
+    assert.equal(await training288.locator('.day button').count(),7);
+    assert.match(await training288.innerText(),/No move clocks/);
+    await training288.locator('.days288 button').last().click();
+    await training288.getByText('Mark day complete',{exact:true}).click();
+    assert.match(await training288.innerText(),/1 \/ 7 complete/);
+    await tab288('Insights');
+    await fit('Board first review and weekly practice');
+    console.log('PASS game story, critical jump, missing clocks and seven practice days');
     const analysis239=page.locator('#report239');
     await analysis239.locator('summary').first().waitFor();
     assert.equal(await analysis239.locator('details').count(),11);
@@ -1028,6 +1069,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await analysis239.locator('details').evaluateAll(nodes=>nodes.forEach((node,i)=>node.open=i===0));
     await level239.selectOption('');
     await analysis239.getByRole('button',{name:'Open today’s plan in My Coach'}).waitFor();
+    await tab288('Training');
     const lab240=page.locator('#decisionLab');
     await lab240.getByText('Quick review',{exact:true}).click();
     const practice240=lab240.locator('dialog');
@@ -1047,6 +1089,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await lab240.getByText(/positions ready in My coach/).waitFor({timeout:6000});
     const verified=await page.evaluate(()=>window.__verifiedReview145.map(r=>({label:r.label,lines:r.candidates,best:r.best})));
     assert.ok(verified.every(r=>r.label&&r.lines.length===3&&new Set(r.lines.map(v=>v.split(' ')[0])).size===3&&r.lines[0].split(' ')[0]===r.best));
+    await tab288('Moves');
     await page.locator('#both84').getByText(/not a rating estimate/).first().waitFor();
     await page.locator('#compareGrades266').click();
     const matrix=page.locator('#scoreSheet266[open]');
@@ -1085,6 +1128,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await fit('Interactive move comparison');
     console.log('PASS both colors, grade totals, move selection and reset');
 
+    await tab288('Insights');
     const book=page.locator('#book141');
     await book.getByText(/You departed.*f3/).waitFor();
     await fit('Opening comparison');
@@ -1092,6 +1136,8 @@ async function check(browser,w,homeOnly=false,handoff=null){
     for(const sq of ['e2','e4'])await edit.locator('[data-st-square="'+sq+'"]').click();
     await click(edit,'Finish');await click(edit,'‹ Study');
     await page.evaluate(()=>page('gameReview'));
+    await tab288('Overview');
+    await page.locator('#reviewWorkspace .quick summary').filter({hasText:'More tools'}).click();
     await page.locator('#explain140').click();await modal.locator('.coach140').waitFor();
     await click(modal,'Close');
     await page.locator('#pin140').click();

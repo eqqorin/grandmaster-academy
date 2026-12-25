@@ -115,8 +115,8 @@ export function mountComparison266({root,summary,rows,headers,depth,apply}){
   active.hidden=!side;
   if(side){
    const p=players.find(x=>x.side===side);
-   const count=rows.slice(0,i+1).filter(r=>r.side===side&&r.label===label).length;
-   state.textContent=p.color+" · "+label+" · "+count+" of "+p.counts[label];
+   const count=rows.slice(0,i+1).filter(r=>r.side===side&&(label==='Player'||r.label===label)).length;
+   state.textContent=label==="Player"?p.color+" · "+count+" of "+p.all:p.color+" · "+label+" · "+count+" of "+p.counts[label];
   }
   for(const b of cells)b.setAttribute("aria-pressed",String(b.dataset.label===label&&b.dataset.side===side));
  }
