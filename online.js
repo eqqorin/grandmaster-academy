@@ -94,7 +94,10 @@ function updateConnection(){
     preview:!!preview,waiting:!!game?.waiting,result:!!game?.result});
   const hidden=!game||!!game.waiting||!!game.result;
   if(panel.hidden!==hidden)panel.hidden=hidden;
-  if(panel.dataset.state!==next.state)panel.dataset.state=next.state;
+  if(panel.dataset.state!==next.state){
+    panel.dataset.state=next.state;
+    connection301(el("myName"),next.text || "Connection unknown",next.state);
+  }
   const label=el("connectionMode146"),detail=el("connectionDetail146");
   if(label.textContent!==next.text)label.textContent=next.text;
   if(detail.textContent!==next.details)detail.textContent=next.details;
@@ -645,23 +648,89 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     refreshDue = false;
   }
 }
-let gameFlags = {}, flagsFor = null;
-async function loadMatchFlags(data) {
-  const match = flagsFor = data.id;
+let gameFlags = {}, flagsFor = null, cards301 = new Map(), avatar301;
+function loadMatchFlags(data) {
+  flagsFor = data.id;
   gameFlags = {};
-  const flags = await window.academyFlags?.([data.white,data.black]) || {};
-  if (match !== game?.id || flagsFor !== match || data.waiting) return;
-  gameFlags = flags;
+  const cards = cards301 = new Map();
   paintNames(data);
+  window.academyFlags?.([data.white,data.black]).then(flags=>{
+    if(cards !== cards301 || game?.id !== data.id) return;
+    gameFlags = flags || {};
+    paintNames(game);
+  }).catch(()=>{});
+  for(const handle of [data.white,data.black]) refreshCard301(handle);
 }
+
+async function refreshCard301(handle) {
+  if(!handle || /^guest/i.test(handle) || !signedIn()) return;
+  const cards = cards301, match = flagsFor, owner = window.academyLocalProfile;
+  const previous = cards.get(handle);
+  try {
+    const [{rpc},{avatar113}] = await Promise.all([
+      import("./gallery.js?v=123"), import("./player113.js?v=125")
+    ]);
+    avatar301 = avatar113;
+    const person = await rpc("academy_chat113",{op:"person",payload:{handle}});
+    if(person?.handle?.toLowerCase() !== handle.toLowerCase()) throw Error();
+    if(cards.get(handle) !== previous) return;
+    cards.set(handle, person);
+  } catch {
+    if(!previous || cards.get(handle) !== previous) return;
+    cards.set(handle,{...previous,status:null});
+  }
+  if(cards === cards301 && match === game?.id && owner === window.academyLocalProfile && !game.waiting)
+    paintNames(game);
+}
+
+function connection301(node, label, state) {
+  const dot = node.querySelector(".signal301");
+  if(!dot || dot.dataset.state === state) return;
+  dot.dataset.state = state;
+  dot.title = label;
+  dot.setAttribute("aria-label",label);
+}
+
 function paintNames(current) {
   const white=current.side==="w", mine=white?current.white:current.black, other=white?current.black:current.white;
   const flags=flagsFor===current.id ? gameFlags : {};
-  el("opName").replaceChildren(window.academyFlag(flags[other]),other+" · "+sideName(white?"b":"w"));
+  function span(cls,text=""){
+    const node=document.createElement("span");
+    node.className=cls;
+    node.textContent=text;
+    return node;
+  }
+  function seat(node,handle,color,self){
+    const card=flagsFor===current.id ? cards301.get(handle) : null;
+    const face=span("portrait301");
+    const dot=span("signal301");
+    dot.setAttribute("role","img");
+    face.append(avatar301 ? avatar301(handle,card?.avatar) : span("face113",handle?.[0] || "?"),dot);
+    const details=span("details301"), line=span("handle301"), info=span("info301");
+    // Academy achievements and user-selected titles are not federation credentials.
+    if(["GM","IM","FM"].includes(card?.verified_fide_title))
+      line.append(span("badge301",card.verified_fide_title));
+    line.append(span("name301",handle || (self?"You":"Opponent")));
+    const rating=card?.rating ?? (self ? lobbyRating : null);
+    info.append(span("side301",sideName(color)),span("elo301",Number.isFinite(rating)?String(rating):"—"),
+      window.academyFlag(flags[handle] || card?.region));
+    details.append(line,info);
+    node.replaceChildren(face,details);
+    node.dataset.side=color;
+    if(self){
+      const state=el("matchConnection146").dataset.state || "idle";
+      connection301(node,el("connectionMode146").textContent || "Connection unknown",state);
+    } else {
+      const status=card?.status;
+      const label=({online:"Online",away:"Away",playing:"In game",offline:"Offline"})[status];
+      connection301(node,label?"Last reported presence: "+label:"Presence unavailable",label?status:"unknown");
+    }
+  }
+  seat(el("opName"),other,white?"b":"w",false);
   el("opName").disabled=!other||/^guest/i.test(other);
   el("opName").dataset.opponent88=el("opName").disabled?"":other;
   el("opName").title=el("opName").disabled?"":"View "+other+"’s record";
-  el("myName").replaceChildren(window.academyFlag(flags[mine]),"You · "+sideName(current.side));
+  seat(el("myName"),mine,current.side,true);
 }
 // Home has just received the lobby response. The automatic live-game
 // restore runs synchronously during this event. Never reuse it on a later
@@ -929,6 +998,8 @@ function showGame(next, latency, measurement={}) {
     renderScore();
   }
   if (game.waiting) {
+    delete el("myName").dataset.side;
+    delete el("opName").dataset.side;
     el("opName").textContent="Waiting for opponent";
     el("opName").disabled=true;
     el("opName").title=el("opName").dataset.opponent88="";
@@ -1005,7 +1076,7 @@ function showGame(next, latency, measurement={}) {
         extra: game.rated ? (d >= 0 ? "+" : "") + d + " " + (game.pool || "Academy") + " Elo" : "",
       });
       button(actions, "Offer rematch", () => act("rematch"));
-      if (game.moves.length) button(actions, "Review game", review);
+      if (game.moves.length) button(actions, "Review game", review).dataset.review300="";
       if(game.moves.length)button(actions,"Moves",openHistory).type="button";
       button(actions, "Save PGN", download);
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
@@ -1714,7 +1785,11 @@ el("refreshActivity").addEventListener("click",()=>{
   royalCounts();
 });
 window.addEventListener("online",royalCounts);
-royalCounts();setInterval(royalCounts,45000);
+royalCounts();setInterval(()=>{
+  royalCounts();
+  if(!document.hidden && navigator.onLine && window.inMatch && live() && game.id===flagsFor)
+    refreshCard301(game.side==="w"?game.black:game.white);
+},45000);
 window.addEventListener("identityChanged",()=>{
   presenceEpoch++;
   checking=false;

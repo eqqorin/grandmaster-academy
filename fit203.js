@@ -25,6 +25,7 @@
     close.hidden=true;
     body.append(close);
     desk.prepend(resume);
+    setupMatchRoom300(match,desk);
     function placeClose(){
       close.hidden=match.hidden || !match.isConnected || !match.closest('main > section:not(.hidden,[hidden])') || match.hasAttribute("data-minimized");
     }
@@ -53,6 +54,99 @@
     window.addEventListener("identityChanged",restore);
     window.addEventListener("visit",({detail})=>{if(detail!=="online")restore()});
   }
+
+// Keep board, clocks and action nodes in place across reconnects and resizes.
+function setupMatchRoom300(match,desk){
+
+  const rules=desk.querySelector("#rules");
+  const actions=desk.querySelector("#gameActions");
+  const header=document.createElement("strong");
+  header.className="format300";
+  match.append(header);
+  function format(){
+    const label=rules.textContent;
+    header.textContent=label+(/^Rated\b/.test(label)&&actions.dataset.liveKey148?" · Elo at stake":"");
+  }
+  new MutationObserver(format).observe(rules,{childList:true,characterData:true,subtree:true});
+  format();
+
+  const note=desk.querySelector("#clockInfo");
+  const clock=document.createElement("details");
+  clock.className="clock300";
+  const clockLabel=document.createElement("summary");
+  clockLabel.textContent="Clock and draw rules";
+  note.before(clock);
+  clock.append(clockLabel,note);
+  const analysis=document.createElement("details");
+  analysis.className="analysis300";
+  const summary=document.createElement("summary");
+  summary.textContent="Analysis";
+  const info=document.createElement("p");
+  analysis.append(summary,info);
+  clock.before(analysis);
+  function updateAnalysis(){
+    format();
+    const review=actions.querySelector("[data-review300]");
+    info.textContent=review?"Open Game Review to explore critical moves and engine lines.":"Engine analysis unlocks after a completed game.";
+    if(review){
+      const open=document.createElement("button");
+      open.type="button";
+      open.textContent="Open Game Review";
+      open.onclick=()=>{if(review.parentNode===actions)review.click()};
+      info.append(document.createElement("br"),open);
+    }
+  }
+  new MutationObserver(updateAnalysis).observe(actions,{childList:true,attributes:true,attributeFilter:["data-live-key148"]});
+  updateAnalysis();
+  const settings=document.createElement("button");
+  settings.type="button";
+  settings.className="settings300";
+  settings.textContent="Board settings";
+  settings.onclick=()=>match.querySelector("[data-appearance233]").click();
+  actions.after(settings);
+
+  // Right-drag remains available directly on the board. Reuse the same
+  // control when reopening Studio so a pending two-tap annotation can cancel.
+  const annotate=document.createElement("button");
+  annotate.type="button";
+  annotate.dataset.drawFor="liveBoard";
+  annotate.setAttribute("aria-pressed","false");
+  annotate.textContent="Draw arrow";
+  window.addEventListener("click",event=>{
+    if(!match.contains(event.target)||!event.target.closest("[data-appearance233]"))return;
+    const studio=document.querySelector("#appearance233[open]");
+    if(!studio || studio.contains(annotate))return;
+    const section=document.createElement("section");
+    section.className="annotation300";
+    section.setAttribute("aria-label","Annotations");
+    const hint=document.createElement("small");
+    hint.textContent="Annotations · Right-drag on the board, or choose Draw arrow and tap two squares.";
+    section.append(annotate,hint);
+    studio.querySelector(".header233").after(section);
+    annotate.onclick=()=>studio.close();
+  });
+
+  // Paint one mouse hover square without changing the board's hit targets.
+  const panel=match.querySelector("#boardPanel");
+  let hover;
+  function clear(){
+    hover?.classList.remove("hover300");
+    hover=null;
+  }
+  panel.addEventListener("pointermove",event=>{
+    if(event.pointerType!=="mouse" || event.buttons){clear();return}
+    const board=event.target.closest("cg-board");
+    if(!board){clear();return}
+    if(board!==hover){clear();hover=board;board.classList.add("hover300")}
+    const rect=board.getBoundingClientRect();
+    const square=n=>Math.max(0,Math.min(7,Math.floor(n*8)))*12.5+"%";
+    board.style.setProperty("--col300",square((event.clientX-rect.left)/rect.width));
+    board.style.setProperty("--row300",square((event.clientY-rect.top)/rect.height));
+  },{passive:true});
+  panel.addEventListener("pointerout",e=>{if(hover&&(!(e.relatedTarget instanceof Node)||!hover.contains(e.relatedTarget)))clear()});
+  panel.addEventListener("pointerdown",clear);
+}
+
   function sync() {
     const board = mobile.matches && !body.matches('.locked81,[hidden],[data-focus84]') &&
       [...candidates.map(id => (globalThis.academyViews ?? document).getElementById(id)),(globalThis.academyViews ?? document).querySelector('main > .extra78:not(.hidden) .playArea78 .board')].find(b => b &&
