@@ -15,7 +15,7 @@ create function gma_access.valid_user() returns boolean language sql as $$select
 create schema realtime;
 create table realtime.notices(payload jsonb, event text, topic text, private boolean);
 create function realtime.send(jsonb,text,text,boolean) returns void language sql as
- $insert into realtime.notices values ($1,$2,$3,$4)$;
+ $$insert into realtime.notices values ($1,$2,$3,$4)$$;
 \ir ../supabase/live-boards282.sql
 set local role authenticated;
 set local fixture.player='00000000-0000-4000-8000-000000000001';
@@ -54,8 +54,8 @@ begin
  assert denied;
 end $$;
 reset role;
-do $begin
+do $$begin
  assert (select count(*)=4 and bool_and(payload='{}'::jsonb and event='refresh' and topic like 'practice282-%' and not private) from realtime.notices);
-end $;
+end $$;
 rollback;
 \echo Private board handoff checks passed
