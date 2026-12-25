@@ -37,6 +37,6 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - run: deno check supabase/functions/update-rating/index.ts
+      - run: deno check --no-config --node-modules-dir=none supabase/functions/update-rating/index.ts
       - run: psql -X -v ON_ERROR_STOP=1 -f tests/arena299.sql
         working-directory: .

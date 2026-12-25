@@ -90,4 +90,21 @@ begin
  assert not has_table_privilege('authenticated','academy.skill299','SELECT');
  assert not has_table_privilege('authenticated','academy.skill_events299','UPDATE');
 end $$;
+alter table auth.users add column email_confirmed_at timestamptz default now(), add column is_anonymous boolean default false;
+alter table academy.games add column kind text,add column reserved text,add column stamp timestamptz default now();
+do $
+declare a text:='u:00000000-0000-4000-8000-000000000001'; b text:='u:00000000-0000-4000-8000-000000000002'; token uuid:=gen_random_uuid(); found_game academy.games;
+begin
+ insert into academy.games(id,w,seconds,inc,rated,kind) values(token,a,300,0,true,'queue');
+ update academy.clock_ratings set rating=1471 where player=b;
+ found_game:=academy.queue_choice94(b,300,0,true,null);
+ assert found_game.id is null;
+ update academy.clock_ratings set rating=1470 where player=b;
+ found_game:=academy.queue_choice94(b,300,0,true,null);
+ assert found_game.id=token and found_game.rated;
+ update academy.games set stamp=clock_timestamp()-interval '13 seconds' where id=token;
+ update academy.clock_ratings set rating=1900 where player=b;
+ found_game:=academy.queue_choice94(b,300,0,true,null);
+ assert found_game.id=token and not found_game.rated;
+end $;
 rollback;
