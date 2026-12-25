@@ -106,6 +106,12 @@ module.exports = async function public269(browser, width, base) {
       const path=new URL(url).pathname;
       const res=await page.goto(origin+path);
       assert.ok(res.ok(),url);
+      // The puzzle loads its position asynchronously. Verify the board has
+      // painted before navigating away and interrupting the asset request.
+      if(path==='/puzzle/'){
+        await page.waitForFunction(()=>document.querySelectorAll('#board > button').length===64);
+        assert.equal(await page.locator('#board > button').count(),64);
+      }
       const result=await page.evaluate(async()=>{
         await document.fonts.ready;
         return {

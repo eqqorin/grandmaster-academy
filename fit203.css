@@ -425,7 +425,6 @@ body #online #match #gameActions .matchBar button:enabled:active {transform:scal
 #boardPanel.mhNoLegal #liveBoard .sq.legal::before,
 #boardPanel.mhNoLast #liveBoard .sq.last::before{display:none!important}
 #boardPanel.mhNoLast #liveBoard .sq.last:not(.selected){box-shadow:none!important}
-#boardPanel:has(#matchHeadMH:not([hidden])) .playerStrip > [data-appearance233]{display:none!important}
 #matchHeadMH{container-type:inline-size}
 @container(max-width:390px){
  #matchHeadMH .mhOdds{font-size:10px;gap:4px}
