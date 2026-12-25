@@ -1175,6 +1175,17 @@ async function showSkill299(id, target) {
     target.title="Rating deviation measures uncertainty. A smaller number means a more established rating.";
   } catch { /* Results and Elo remain available when the optional report is offline. */ }
 }
+function matchTime(ms, daily, running = true) {
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  if (daily && seconds >= 3600)
+    return Math.floor(seconds / 86400)+"d "+Math.floor(seconds % 86400 / 3600)+"h "+Math.floor(seconds % 3600 / 60)+"m";
+  // Show completed tenths on the running side. A nonzero clock must never read 0:00.
+  if (running && ms > 0 && ms < 10000) {
+    const tenths = Math.max(1, Math.floor(ms / 100));
+    return "0:" + String(Math.floor(tenths / 10)).padStart(2, "0") + "." + tenths % 10;
+  }
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
 function tick() {
   if (!visible || !game || document.hidden) return;
   updateConnection();
@@ -1188,11 +1199,13 @@ function tick() {
       (color === "w" ? game.white_ms : game.black_ms) -
       (running ? instant299 - displayedAt
         : preview && color === game.side ? previewAt - displayedAt : 0);
-    const time = Math.max(0, Math.ceil(ms / 1000));
-    const clockText = running && ms>0 && ms<10000 ? "0:0"+Math.floor(ms/1000)+"."+Math.floor(ms%1000/100) : game.seconds>=86400 && time>=3600 ? Math.floor(time/86400)+"d "+Math.floor(time%86400/3600)+"h "+Math.floor(time%3600/60)+"m" : Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
+    const clockText = matchTime(ms, game.seconds >= 86400, running);
+    clock.classList.toggle("dailyTime", clockText.includes("d"));
+    clock.classList.toggle("criticalTime", !!running && ms > 0 && ms < 5000);
+    if (clock.role !== "timer") clock.role = "timer";
     if (clock.textContent !== clockText) clock.textContent = clockText;
     clock.classList.toggle("running", !!running);
-    clock.classList.toggle("low", !!running && time <= 10);
+    clock.classList.toggle("low", !!running && ms <= 10000);
     const warning=!!running && ms>0 && ms<30000;
     if(warning && color===game.side && clock.dataset.warned!==game.id){
       clock.dataset.warned=game.id;
@@ -1218,14 +1231,18 @@ function scheduleClock299(){
   tick();
   const playing=visible && !document.hidden && live() && !preview;
   const left=playing ? (board.turn()==="w"?game.white_ms:game.black_ms)-(performance.now()-displayedAt) : Infinity;
-  const delay=playing && left>0 && left<=10000 ? 100 : playing || preview ? 200 : 750;
-  if (delay!==cadence299) {
+  // Align updates to the next displayed boundary even after a delayed callback.
+  const nextBoundary = left <= 10000 ? Math.floor(left % 100) + 1 : Math.ceil(left % 1000 || 1000);
+  const delay = playing && left > 0
+    ? Math.min(200, nextBoundary, Math.ceil(left))
+    : playing || preview ? 200 : 750;
+  if (delay !== cadence299) {
     clearInterval(timer299);
-    cadence299=delay;
-    timer299=setInterval(scheduleClock299,delay);
+    cadence299 = delay;
+    timer299 = setInterval(scheduleClock299, delay);
   }
 }
-let cadence299=200, timer299=setInterval(scheduleClock299,cadence299);
+let cadence299 = 200, timer299 = setInterval(scheduleClock299, cadence299);
 function playComputer(){
   if (window.inMatch || game?.waiting || busy) return;
   if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;
