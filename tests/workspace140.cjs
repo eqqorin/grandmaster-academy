@@ -308,7 +308,8 @@ async function check(browser,w,homeOnly=false,handoff=null){
     assert.equal(await page.evaluate(()=>academyViews.getElementById('playerRegion').options.length),1);
     // Keep orientation and breakpoint changes in a separate browser context.
     // The study/coach flow still runs at every original, fixed viewport.
-    if(process.env.LAYOUT201){
+    await require('./chat-quick.cjs')(browser);
+  if(process.env.LAYOUT201){
       await require('./layout201.cjs')(page,w,fit,errors,value=>{fixtureAdmin=value});
       return;
     }
@@ -690,7 +691,10 @@ async function check(browser,w,homeOnly=false,handoff=null){
       page.once('dialog',dialog=>dialog.dismiss());
       await page.getByRole('button',{name:'Resign',exact:true}).tap();
       assert.deepEqual(writes237,[]);
-      await page.locator('[data-draw-for=liveBoard]').tap();
+      assert.equal(await page.locator('#match [data-draw-for=liveBoard]').count(),0);
+      await page.locator('#boardPanel [data-appearance233]').tap();
+      await page.locator('#appearance233 [data-draw-for=liveBoard]').tap();
+      await page.locator('#appearance233').waitFor({state:'hidden'});
       await sq237('e2').tap();
       await sq237('e4').tap();
       assert.equal(await mark237(),'52-36');
@@ -1652,7 +1656,6 @@ async function check(browser,w,homeOnly=false,handoff=null){
 (async()=>{const safari=process.env.ENGINE==='webkit';
 const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
 try{
-  await require('./chat-quick.cjs')(browser);
   if(process.env.LAYOUT201){
     await require('./public-search.cjs')(browser);
     for(const w of safari?[390,1280]:[320,768,1440])await check(browser,w);
