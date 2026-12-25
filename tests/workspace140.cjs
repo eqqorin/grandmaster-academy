@@ -1652,6 +1652,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
 (async()=>{const safari=process.env.ENGINE==='webkit';
 const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
 try{
+  await require('./chat-quick.cjs')(browser);
   if(process.env.LAYOUT201){
     await require('./public-search.cjs')(browser);
     for(const w of safari?[390,1280]:[320,768,1440])await check(browser,w);

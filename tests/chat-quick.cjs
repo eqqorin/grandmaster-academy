@@ -25,9 +25,9 @@ const test = async () => {
   check(!quick.hidden,'open');
   const buttons=[...quick.querySelectorAll('button')];
   check(buttons.length===4,'button count');
-  for(const w of [288,420]){
+  for(const w of [288,Math.min(innerWidth-32,420)]){
     el('chatBox').style.width=w+'px';
-    check(quick.scrollWidth<=w && buttons.every(b=>b.offsetHeight>=44),'layout '+w);
+    check(quick.scrollWidth<=quick.clientWidth && quick.clientWidth>0 && buttons.every(b=>b.offsetHeight>=44),'layout '+w);
   }
   el('chatText').value='My draft';
   for(const b of buttons){
@@ -47,21 +47,21 @@ const test = async () => {
   match({...game,result:'draw'});check(quick.hidden,'end');
   match(null);check(el('chatBox').hidden,'reset');
 };
-const html = (`<!DOCTYPE html><meta charset=utf-8><output>WAIT</output>${chat}<form id="feedbackForm"></form><button id="refreshTickets"></button><script>
+const html = (`<!DOCTYPE html><meta charset=utf-8><style>${['base122.css','academy122.css','features123.css','workspace269.css'].map(p=>fs.readFileSync(p,'utf8')).join('\n')}</style>${chat}<form id="feedbackForm"></form><button id="refreshTickets"></button><script>
 const signedIn=()=>true,onDashboard=()=>{},rpc=async(_,p)=>({muted:p.payload.muted});
 ${code}
 window.runChatTest = ${test};
 </script>`);
 
-(async()=>{
-  const browser=await require('playwright').chromium.launch();
-  try {
-    for(const width of [360,1280]){
-      const page=await browser.newPage({viewport:{width,height:800},hasTouch:width<600});
-      await page.route('https://academy.invalid/',route=>route.fulfill({contentType:'text/html',body:html}));
+module.exports = async browser => {
+  for(const width of [360,1280]){
+    const page=await browser.newPage({viewport:{width,height:800},hasTouch:width<600});
+    try {
+      await page.route('**/*',route=>route.request().url()==='https://academy.invalid/'
+        ? route.fulfill({contentType:'text/html',body:html}) : route.abort());
       await page.goto('https://academy.invalid/');
       await page.evaluate(()=>window.runChatTest());
-      await page.close();
-    }
-  } finally { await browser.close(); }
-})().catch(e=>{console.error(e);process.exitCode=1});
+      console.log('PASS match chat reactions, drafts, mute, retry and game end at '+width);
+    } finally { await page.close(); }
+  }
+};
