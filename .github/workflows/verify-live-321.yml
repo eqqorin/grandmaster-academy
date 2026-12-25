@@ -93,7 +93,15 @@ jobs:
           assert.equal(r[0],200);assert.equal(r[1],Array.from(require('node:crypto').createHash('sha256').update(source(f)).digest()).join(','),name+' mismatch '+f);
           }
           console.log(name,'44 exact matches under service worker');
-          await ctx.setOffline(true);await p.reload({waitUntil:'domcontentloaded',timeout:15000});await p.waitForFunction(()=>document.body.innerText.length>120);console.log(name,'offline shell',await p.title());
+          const shell=await p.evaluate(async version=>{let c=await caches.open(version);return (await c.match(new URL('index.html',location.href).href))?.text()},version);
+          assert.equal(shell,source('index.html').toString(),'offline cache shell differs');
+          console.log(name,'cached HTML matches deployed source');
+          await ctx.setOffline(true);
+          if(engine===webkit){
+          const offline=await p.evaluate(async()=>{try{let res=await fetch('/index.html');return [navigator.onLine,res.status,(await res.text()).length]}catch(e){return [navigator.onLine,e.message]}});
+          console.log(name,'offline request',offline);
+          }
+          await p.goto(base+'?offline-check=1',{waitUntil:'domcontentloaded',timeout:15000});await p.waitForFunction(()=>document.body.innerText.length>120);console.log(name,'offline shell',await p.title());
           }finally{await browser.close()}}
           (async()=>{
           for(const f of files)await test(f,async()=>{const r=await fetch(base+f,{redirect:'error',signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);let b=Buffer.from(await r.arrayBuffer());if(f==='sw.js')console.log('LIVE',b.toString().split('\n').slice(0,3));assert(b.equals(source(f)),'bytes differ from main')});
