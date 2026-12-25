@@ -29,7 +29,22 @@ async function check(browser,w,homeOnly=false,handoff=null){
   },{id:user.id,audio:oldAudio});
   const moduleLoads170=[];
   page.on('request',req=>{const u=new URL(req.url());if(u.host==='academy.test'&&req.resourceType()==='script')moduleLoads170.push(u)});
-  await page.routeWebSocket(/.*/, ws=>ws.close());
+  const account289=handoff||{};
+  account289.weeks??=new Map();account289.links??=new Set();
+  await page.routeWebSocket(/.*/, ws=>{
+    if(!handoff?.live||!ws.url().includes('/realtime/v1/websocket'))return ws.close();
+    ws.onClose(()=>account289.links.delete(ws));
+    ws.onMessage(raw=>{
+      const msg=JSON.parse(raw);
+      if(msg.topic!=='realtime:review-plans289')return ws.close();
+      if(msg.event==='phx_join'){
+        const filters=msg.payload.config.postgres_changes;
+        assert.ok(filters.length===2&&filters.every(x=>x.table==='review_plans289'&&x.filter==='owner=eq.'+user.id));
+        account289.links.add(ws);
+        ws.send(JSON.stringify({event:'system',payload:{extension:'postgres_changes',status:'ok'}}));
+      }
+    });
+  });
   await page.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url()),p=url.pathname;
     if(url.host==='academy.test'){
@@ -39,6 +54,22 @@ async function check(browser,w,homeOnly=false,handoff=null){
       return route.fulfill({status:404});
     }
     let json=[];
+    if(p.endsWith('/review_plans289')&&req.method()==='GET'){
+      assert.equal(url.searchParams.get('owner'),'eq.'+user.id);
+      const key=url.searchParams.get('plan_id');
+      json=[...account289.weeks.values()].filter(r=>!key||key==='eq.'+r.plan_id);
+    }
+    if(p.endsWith('/academy_plan289')&&req.method()==='POST'){
+      const {player,key289,lessons,caption,day_no,checked,expected}=req.postDataJSON();
+      assert.equal(user.id,player);assert.equal(lessons.length,7);
+      const row=account289.weeks.get(key289)||{owner:player,plan_id:key289,title:caption,tasks:lessons,
+        done:Array(7).fill(false),versions:Array(7).fill(0),revision:1,modified:new Date().toISOString()};
+      if(day_no&&row.versions[day_no-1]===expected){
+        row.done[day_no-1]=checked;row.versions[day_no-1]++;row.revision++;
+      }
+      account289.weeks.set(key289,row);json=row;
+      for(const link of account289.links)link.send(JSON.stringify({event:'postgres_changes',payload:{data:{record:row}}}));
+    }
     if(handoff&&p.endsWith('/academy_board280')&&req.method()==='POST'){
       const {player,game_id,previous,ticket,position_data}=req.postDataJSON();
       assert.equal(player,user.id);
@@ -1556,6 +1587,42 @@ try{
       await mobile.page.locator('#vision').getByText('Personal best · 17',{exact:true}).waitFor({timeout:15000});
       await mobile.page.evaluate(()=>window.reward('climb204-a0'));
       await desktop.page.waitForFunction(()=>document.querySelector('#climb204 button.primary')?.textContent.startsWith('Continue'),null,{timeout:15000});
+      const pc=desktop.page,phone=mobile.page;
+      for(const client of [pc,phone]){
+        const result=client.locator('#mateResult[open]');
+        if(await result.isVisible()){
+          await result.getByRole('button',{name:'View board',exact:true}).click();
+          await result.waitFor({state:'hidden'});
+        }
+      }
+      await phone.evaluate(()=>window.page('coach'));
+      await pc.evaluate(()=>window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w'));
+      const train=pc.locator('.tabs288').getByRole('button',{name:'Training',exact:true});
+      await train.waitFor({timeout:90000});await train.click();
+      const panel=pc.locator('.training288');
+      const count=async n=>phone.locator('#weekCount289').filter({hasText:n+' / 7 complete'}).waitFor({timeout:15000});
+      await count(0);
+      await phone.locator('#weekSync289').filter({hasText:'Live'}).waitFor();
+      await panel.getByText('Mark day complete',{exact:true}).click();
+      await count(1);
+      assert.equal(live.weeks.size,1);
+      await phone.locator('#weekToggle289').click();
+      await panel.getByText('Mark day complete',{exact:true}).waitFor();
+      await count(0);
+      await mobile.context.setOffline(true);
+      await phone.waitForFunction(()=>!navigator.onLine);
+      await phone.locator('#weekDays289 button').last().click();
+      await phone.locator('#weekToggle289').click();
+      await count(1);
+      await panel.getByText('Mark day complete',{exact:true}).click();
+      await pc.waitForFunction(()=>document.querySelector('.training288').innerText.includes('Synced'));
+      await mobile.context.setOffline(false);
+      await count(2);
+      await panel.getByText(/2 \/ 7 complete/).waitFor({timeout:15000});
+      assert.deepEqual([...live.weeks.values()][0].done,[true,false,false,false,false,false,true]);
+      await pc.evaluate(()=>window.page('coach'));
+      await pc.locator('#weekCount289').filter({hasText:'2 / 7 complete'}).waitFor();
+      console.log('PASS account review week PC to phone, undo, offline merge and My Coach');
       for(const device of [desktop,mobile]){
         assert.equal(await device.page.evaluate(()=>window.keep286),true);
         assert.deepEqual(device.errors,[]);

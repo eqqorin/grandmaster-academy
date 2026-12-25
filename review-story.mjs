@@ -132,7 +132,7 @@ function focusRow(p,r,jump){
  put(p,"p",r.label+" · "+explain(r));
  put(p,"small","Best line  "+line(r));
 }
-function plan(p,rows,side,jump,rating,elo,history,comments,depth){
+function plan(p,rows,side,jump,rating,elo,history,comments,depth,headers,temporary){
  const own=rows.filter(r=>r.side===side);
  if(!own.length)return;
  const {index}=profile(rating,elo),lesson=lesson253(rows,side,index,depth);
@@ -165,16 +165,35 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth){
  const nav=put(p,"div",null,"days288");
  let current=0;
  const buttons=days.map((_,i)=>button(nav,String(i+1),()=>choose(i)));
+ const descriptions=[];
  const cards=days.map(([r,task],i)=>{
   const item=put(p,"div",null,"day");
-  button(item,"Day "+(i+1)+" · Review "+mark(r),()=>jump(r));put(item,"span",task);
+  button(item,"Day "+(i+1)+" · Review "+mark(r),()=>jump(r));descriptions.push(put(item,"span",task));
   return item;
  });
+ let binding,closed=false;
  const toggle=button(p,"Mark day complete",()=>{
+  if(binding)return binding.toggle(current);
   if(done.has(current))done.delete(current);else done.add(current);
   choose(current);
  });
- put(p,"small","Day checkmarks last for this review. My Coach records practice separately.");
+ const status=put(p,"small",temporary?"Checkmarks are temporary in this demo.":"Loading your saved plan…");
+ status.setAttribute("role","status");
+ if(!temporary){
+  toggle.disabled=true;
+  import("./week289.mjs").then(({bindWeek})=>bindWeek({
+   rows,side,headers,tasks:days.map(([r,task])=>mark(r)+" · "+task),alive:()=>!closed,
+   update(row){
+    if(closed||!row)return;
+    done.clear();row.done.forEach((v,i)=>{if(v)done.add(i)});
+    row.tasks.forEach((t,i)=>{descriptions[i].textContent=t});
+    status.textContent=row.status;choose(current);
+   }
+  })).then(link=>{
+   if(closed){link?.close();return}
+   binding=link;toggle.disabled=!binding;
+  }).catch(()=>{status.textContent="Could not open your account plan. Reopen this review to retry."});
+ }
  function choose(k){
   current=k;progress.textContent="Seven-day plan · "+done.size+" / 7 complete";
   buttons.forEach((b,i)=>{
@@ -186,6 +205,7 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth){
  }
  choose(0);
  p.append(body);
+ return ()=>{closed=true;binding?.close()};
 }
 function afterFen(r){const g=new Chess(r.fen);g.move(r.played);return g.fen()}
 
@@ -395,7 +415,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  const training=document.createElement("section");training.className="lens training288";
  if(!temporary&&available)button(training,"Try on the board",retry);
  if(!available)put(training,"p","Change My side to practice the other player’s moves.");
- plan(training,rows,side,jump,rating,headers[side==="w"?"WhiteElo":"BlackElo"],history,comments,depth);
+ const closePlan=plan(training,rows,side,jump,rating,headers[side==="w"?"WhiteElo":"BlackElo"],history,comments,depth,headers,temporary);
  const moved=[E("review140"),E("turn85")].filter(Boolean).map(el=>[el,el.parentNode,el.nextSibling]);
  for(const [el] of moved)tools.append(el);
  sheet.prepend(tabs);
@@ -428,6 +448,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
    playerButtons.forEach((b,k)=>{b.disabled=k>0&&!players[k-1].all;b.setAttribute("aria-pressed",String(["","w","b"][k]===filterSide))});
   },
   clear(){
+   closePlan?.();
    cancelAnimationFrame(frame);
    for(const [el,p,n] of moved.reverse())p.insertBefore(el,n?.parentNode===p?n:null);
    for(const e of [top,body,tabs,training,graph,sides])e.remove();

@@ -984,6 +984,25 @@
         <ol id="session84"></ol>
         <small id="tomorrow254"></small>
       </article>
+      <article class="panel" id="reviewWeek289" aria-labelledby="weekHeading289" hidden>
+        <h3 id="weekHeading289">Seven-day review plan</h3>
+        <label>Reviewed game <select id="weekPicker289" aria-label="Reviewed game"></select></label>
+        <div class="weekMeta289"><strong id="weekCount289"></strong><small id="weekSync289" role="status"></small></div>
+        <div id="weekDays289" role="group" aria-label="Training days"></div>
+        <p id="weekTask289"></p>
+        <button id="weekToggle289" type="button" class="primary">Mark day complete</button>
+      </article>
+      <style>
+        #reviewWeek289[hidden]{display:none!important}
+        #reviewWeek289{min-width:0;overflow-wrap:anywhere;margin-block:12px}
+        #reviewWeek289 h3{margin:0 0 12px}
+        #weekPicker289{display:block;width:100%;max-width:100%;min-height:44px;font-size:16px}
+        #weekDays289{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+        #reviewWeek289 #weekDays289 button{min-width:0;width:100%;min-height:44px;padding:4px 0}
+        #weekDays289 button[aria-pressed=true]{background:var(--ui-accent);color:var(--ui-bg)}
+        #reviewWeek289 .weekMeta289{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+        #weekToggle289{min-height:44px}
+      </style>
       <div id="weeklyFive265" class="panel"></div>
       <div id="coachMail265"></div>
       <details id="recall258" class="panel" hidden>
@@ -1587,7 +1606,7 @@
 <div><a class="word269" href="/"><img src="/assets/gm268-mark.svg" width="29" height="33" alt="">GM Academy</a>
 <p>We help chess players understand their decisions and know what to practice next.</p>
 <a href="mailto:Eqqorin@gmail.com">Eqqorin@gmail.com</a>
-<small>© 2026 Grandmaster Academy · v288 </small></div>
+<small>© 2026 Grandmaster Academy · v289 </small></div>
 <div><b>Academy</b><a href="/">Home</a><a href="/about/">About</a><a href="/programs/">Programs</a><a href="/curriculum/">Curriculum</a><a href="/contact/">Contact</a></div>
 <div><b>Learn</b><a href="/learning-approach/">Our approach</a><a href="/coaches/">Coaches</a><a href="/features/">Features</a><a href="/resources/">Resources</a><a href="/blog/">Blog</a></div>
 <div><b>Explore</b><a href="/study-room/">Study room</a><a href="/game-review/">Game Review</a><a href="/families/">Families</a><a href="/demo/">Demo</a><a href="/online-chess-academy/">Courses</a></div>
@@ -1631,6 +1650,7 @@
 <script type="module" src="hub.js?v=125"></script>
 <script type="module" src="dashboard.js?v=284"></script>
 <script type="module" src="mentor80.js?v=170"></script>
+<script type="module" src="week289.mjs"></script>
 <script type="module" src="personal84.js?v=185"></script>
 <script type="module" src="experience85.js?v=170"></script>
   <script type="module" src="dna97.js?v=170"></script>
