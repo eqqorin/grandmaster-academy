@@ -13,7 +13,7 @@ const games = [
       "From c4 the bishop looks straight at f7. Only the king guards that pawn.",
       "The knight supports a future advance in the center. Watch the diagonal from c4 to f7.",
       "White attacks f7 twice. Black could block the queen’s path with 3…g6.",
-      "Black attacks the queen, but White has a stronger threat. Which square can the queen reach with help from the bishop?",
+      "Black attacks the queen. Two white pieces can take on f7. Can you find both mates?",
       "The bishop on c4 protects the queen on f7. The king has no escape. White could also have played Bxf7#, with the queen protecting the bishop."
     ]
   },

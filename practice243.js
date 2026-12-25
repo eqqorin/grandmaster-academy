@@ -43,8 +43,9 @@ export function drill(root,c,onDone){
   const board=add(left,'div',null,'squares243');
   board.setAttribute('role','group');
   board.setAttribute('aria-label','Chessboard, '+(black?'Black':'White')+' at bottom');
-  add(right,'small',(black?'Black':'White')+' to move · '+c.theme);
-  add(right,'h3',c.title);
+  const heading=publicBoard===root?'h2':'h3';
+  add(right,heading,(black?'Black':'White')+' to move · '+c.theme);
+  if(root!==publicBoard)add(right,'p',c.title);
   add(right,'p',c.prompt);
   const status=add(right,'p','Select a piece, then a highlighted square.');
   status.setAttribute('role','status');
@@ -59,6 +60,22 @@ export function drill(root,c,onDone){
     b.dataset.shade=(i+(i>>3))%2;
     squares.set(sq,b);
   }
+  // Insertion order follows the visible ranks for both orientations.
+  const cells=[...squares.values()];
+  function activate(i){cells.forEach((b,j)=>b.tabIndex=i===j?0:-1)}
+  activate(0);
+  board.addEventListener('focusin',e=>{
+    const i=cells.indexOf(e.target);
+    if(i>=0)activate(i);
+  });
+  board.addEventListener('keydown',e=>{
+    const i=cells.indexOf(e.target);
+    const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
+    if(i<0||!step||e.ctrlKey||e.metaKey||e.altKey)return;
+    e.preventDefault();
+    if((step===1&&i%8===7)||(step===-1&&i%8===0))return;
+    cells[i+step]?.focus();
+  });
   function paint(){
     for(const [sq,b] of squares){
       const p=game.get(sq);
@@ -87,7 +104,7 @@ export function drill(root,c,onDone){
       game.undo();selected='';moves=[];paint();tools();return;
     }
     selected='';moves=[];complete=true;paint();
-    status.textContent=move.san+' · '+c.why;
+    status.textContent=c.why.startsWith(move.san+' ')?c.why:move.san+' · '+c.why;
     add(controls,'p',c.question);
     const options=[c.right,c.wrong];
     if(Math.random()<.5)options.reverse();
@@ -97,7 +114,9 @@ export function drill(root,c,onDone){
       done=true;controls.replaceChildren();
       status.textContent=clean?'Correct on the first try.':'Correct after practice. Try it again from memory.';
       onDone(clean,controls);
+      controls.querySelector('button')?.focus();
     });
+    controls.querySelector('button')?.focus();
   }
   function choose(sq){
     if(complete||window.inMatch)return;
@@ -112,6 +131,7 @@ export function drill(root,c,onDone){
     if(!options[0].promotion)return attempt(selected+sq);
     controls.replaceChildren();status.textContent='Choose a promotion piece.';
     for(const m of options)action(controls,names[m.promotion],()=>attempt(m.from+m.to+m.promotion));
+    controls.querySelector("button")?.focus();
   }
   function tools(){
     action(controls,'Hint',()=>{clean=false;status.textContent='Look at the '+names[game.get(c.uci.slice(0,2)).type]+' on '+c.uci.slice(0,2)+'.'});

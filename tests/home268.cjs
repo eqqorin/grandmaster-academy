@@ -102,6 +102,15 @@ module.exports = async function homepage(browser, width) {
       const r = document.getElementById('gm-lesson').getBoundingClientRect();
       return r.top >= -2 && r.top < innerHeight / 2;
     });
+    if(width===320){
+      await page.setViewportSize({width:320,height:568});
+      await click(home.getByRole('button',{name:'Try a free lesson'}));
+      await page.waitForFunction(()=>{
+        const b=document.querySelector('#gm-board').getBoundingClientRect();
+        return b.top>=0 && b.bottom<=innerHeight && b.width>=235;
+      });
+      await page.setViewportSize({width,height:700});
+    }
     const subjects = home.locator('.subjects button[data-lesson]');
     const primary = [
       ['f1','c4','Bc4','bishop'], ['c3','d5','Nd5','knight'], ['c7','c8','c8=R','rook'],

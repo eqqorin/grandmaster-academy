@@ -20,8 +20,7 @@ pawn.}
 diagonal from c4 to f7.}
 3. Qh5 {White attacks f7 twice. Black could block the queen's path with
 3...g6.}
-3... Nf6 {Black attacks the queen, but White has a stronger threat. Which
-square can the queen reach with help from the bishop?}
+3... Nf6 {Black attacks the queen. Two white pieces can take on f7. Can you find both mates?}
 4. Qxf7# {The bishop on c4 protects the queen on f7. The king has no escape.
 White could also have played Bxf7#, with the queen protecting the bishop.}
 1-0

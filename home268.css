@@ -94,7 +94,7 @@
 #landing86 :is(#academy268,#final268) .subjects { display:grid;grid-template-columns:repeat(5,1fr);margin:36px -16px 0 }
 #landing86 :is(#academy268,#final268) .subjects button { padding:0 clamp(12px,1.55vw,30px);display:flex;flex-direction:column;align-items:center;position:relative;line-height:1.55 }
 #landing86 :is(#academy268,#final268) .subjects button+button { border-left:1px solid var(--a268-line) }
-#landing86 :is(#academy268,#final268) .art { font-size:100px;width:1em;height:1.3em;background:url(assets/gm268-curriculum-small.jpg) var(--pos) 72%/500% auto no-repeat;mix-blend-mode:multiply;transition:transform .24s }
+#landing86 :is(#academy268,#final268) .art { font-size:100px;width:1em;height:1.3em;background:url(assets/curriculum-eb5722fcb3d2.jpg) var(--pos) 72%/500% auto no-repeat;mix-blend-mode:multiply;transition:transform .24s }
 #landing86 :is(#academy268,#final268) .a0 { --pos:0% }
 #landing86 :is(#academy268,#final268) .a1 { --pos:25% }
 #landing86 :is(#academy268,#final268) .a2 { --pos:50% }
@@ -452,3 +452,23 @@ body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more a:hove
 @media(max-width:940px){
  #landing86 #academy268 #gm-navigation.open { overflow-x:hidden;overflow-y:auto }
 }
+
+/* Keep the exercise visible after a direct lesson link or topic change. */
+@media(max-width:735px){
+ #landing86 #academy268 #gm-lesson{padding-block:14px 30px}
+ #landing86 #academy268 #gm-lesson .play{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ #landing86 #academy268 #gm-lesson .brief,
+ #landing86 #academy268 #gm-lesson .task{display:contents}
+ #landing86 #academy268 #gm-lesson .kicker{display:none}
+ #landing86 #academy268 #gm-puzzleTitle{font-size:clamp(1.45rem,6.6vw,2rem);line-height:1.13;margin:0}
+ #landing86 #academy268 #gm-prompt{font-size:1rem;line-height:1.35;margin:0}
+ #landing86 #academy268 #gm-turn{margin:0;font-size:.94rem}
+ #landing86 #academy268 #gm-lesson .chess{width:min(100%,max(246px,54svh));margin:auto;flex:none}
+ #landing86 #academy268 #gm-feedback{order:1;margin:0;min-height:0;max-width:none}
+ #landing86 #academy268 #gm-lesson .actions{order:2}
+ #landing86 #academy268 #gm-lesson .extras272{order:3;margin:0}
+}
+#landing86 #academy268 #gm-board button:focus-visible,.squares243 button:focus-visible{
+ outline:3px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #173355
+}
+#landing86 #academy268 #gm-help:disabled{opacity:.68;cursor:default}

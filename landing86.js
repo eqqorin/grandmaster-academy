@@ -29,9 +29,20 @@
   const member=window.academyLocalProfile && window.academyLocalProfile!=="guest";
 
   const protectedLink=reserved.some(k=>params.has(k)||fragment.has(k));
+  // Preserve stylesheet order. Public visits never request private route CSS.
+  let styling;
+  function prepareStyles(){
+    return styling ??= Promise.all(Array.from(document.querySelectorAll('template[data-member-style]'),slot=>
+      new Promise(resolve=>{
+        const link=slot.content.firstElementChild;
+        link.onload=link.onerror=resolve;
+        slot.replaceWith(link);
+      })
+    ));
+  }
   let loading;
   function loadAccount(){
-    return loading ??= import("./account.js?v=220").catch(error=>{
+    return loading ??= prepareStyles().then(()=>import("./account.js?v=220")).catch(error=>{
       if(member)throw error;
       const notice=document.createElement("p");
       notice.textContent="Could not load sign-in. Reload to try again.";
@@ -207,6 +218,7 @@
     notice.hidden=true;
     trigger.setAttribute("aria-busy","true");
     try{
+      await prepareStyles();
       const {practice}=await import("./guest227.js?v=238");
       if(root.isConnected&&!document.querySelector("dialog[open]"))practice({root,fill,openPreview,trigger,line});
     }catch{
