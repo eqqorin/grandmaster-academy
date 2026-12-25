@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "275";
+const cacheName = prefix + "276";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -31,7 +31,7 @@ const files = [
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
   "account.js?v=220", "activity.js?v=122", "bindings218.js",
-  "video228.js", "analytics115.js?v=125", "app.webmanifest?v=269", "appearance.js?v=185",
+  "video228.js", "analytics115.js?v=125", "app.webmanifest?v=276", "appearance.js?v=185",
   "arena.js?v=206", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
@@ -84,7 +84,7 @@ const files = [
   "study.js?v=140", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=170",
   "ui68.js?v=125",
-  "worker118.js?v=216", "assets/180.png",
+  "worker118.js?v=216", "assets/180.png", "assets/gm-gold-180.png",
   "assets/192.png", "assets/512.png", "assets/64.png",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png", "assets/court94.webp", "assets/emblems94.webp",
   "assets/flags80.svg", "assets/kingdom/badges.webp", "assets/kingdom/guardian.webp",
