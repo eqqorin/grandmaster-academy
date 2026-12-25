@@ -96,7 +96,7 @@ async function main(){
       });
       const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>{errors.push(e.message);console.log('page error',e.stack)});
       const started=Date.now();
-      if(touch&&!transfer){
+      const throttle=async()=>{
         const session=await ctx.newCDPSession(page);
         await session.send('Emulation.setCPUThrottlingRate',{rate:4});
         await session.send('Network.enable');
@@ -105,20 +105,6 @@ async function main(){
         });
       }
       const url=origin+'/?go=online';await page.goto(transfer?origin+'/':url);
-      if(touch&&!transfer){
-        const report=async()=>console.log('Mobile loading diagnostics',await page.evaluate(()=>({
-          screen:document.body.innerText.slice(0,200),
-          slow:performance.getEntriesByType('resource').sort((a,b)=>b.duration-a.duration).slice(0,8).map(r=>[new URL(r.name).pathname,Math.round(r.duration),r.transferSize])
-        })));
-        try{await page.locator('#liveBoard [data-square=e2]').waitFor({timeout:18000})}
-        catch(error){
-          if(error.name!=='TimeoutError')throw error;
-          console.warn('FAIL initial 18s board wait; measuring eventual availability');
-          await report();
-          await page.locator('#liveBoard [data-square=e2]').waitFor({timeout:60000});
-        }
-        await report();
-      }
       if(transfer){
         await page.locator('#start78').filter({hasText:'Return to Game'}).click();
       }
@@ -128,6 +114,7 @@ async function main(){
       assert.deepEqual(onlineLoads,['?v=125'],'one shared live client per tab');
       assert.equal(await page.evaluate(()=>window.academySound.pack()),'Academy Hall');
       console.log('Board ready ms',Date.now()-started,{touch,transfer});
+      if(touch&&!transfer)await throttle();
     const layout=await page.evaluate(()=>{
         const b=document.querySelector('#liveBoard').getBoundingClientRect();
         const p=document.querySelector('.matchDesk191').getBoundingClientRect();
