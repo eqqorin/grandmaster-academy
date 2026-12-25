@@ -2,6 +2,7 @@ name: Academy database workload
 on:
   pull_request:
     paths:
+      - 'tests/arena299.sql'
       - 'tests/workload/**'
       - '.github/workflows/db-workload.yml'
       - 'supabase/migrations/*_academy_workload.sql'

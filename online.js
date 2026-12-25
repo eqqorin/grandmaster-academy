@@ -954,7 +954,7 @@ function showGame(next, latency, measurement={}) {
   searchNote.hidden=!(queue && game.waiting);
   if(!searchNote.hidden) {
     const liveNote = game.rated
-      ? "Looking within 200 Elo first. After 12 seconds, any rating can match. Gaps over 400 or a casual request mean no rating change."
+      ? "Looking within 150 Elo first. After 12 seconds, any rating can match. Gaps over 400 or a casual request mean no rating change."
       : "All ratings welcome. This game is unrated.";
     searchNote.textContent=game.seconds<86400 ? liveNote :
       game.rated ? "All ratings welcome. Gaps over 400 Elo play unrated." : "All ratings welcome. This game is unrated.";
@@ -984,6 +984,12 @@ function showGame(next, latency, measurement={}) {
           (game.rated ? " · " + (d >= 0 ? "+" : "") + d + " " + (game.pool||"Academy") + " Elo" : ""));
     button(actions, "Back to lobby", () => run("lobby"));
     if (game.result !== "cancelled") {
+      if (game.rated) {
+        const skill=document.createElement("small");
+        skill.style.display="block";
+        el("gameStatus").append(skill);
+        void showSkill299(game.id,skill);
+      }
       if (endedNow && game.moves.length) window.dispatchEvent(new Event("matchFinished125"));
       window.academyResult({
         position: board, board: el("liveBoard"), side: myColor,
@@ -1075,20 +1081,39 @@ function download() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+// Supplemental rating only. Old games have no Glicko period.
+async function showSkill299(id, target) {
+  try {
+    const token = await access();
+    if (!token || game?.id !== id || !game.result) return;
+    const res = await fetch(project + "/rest/v1/rpc/academy_skill299", {
+      method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(5000),
+      headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+      body:JSON.stringify({match_id:id})
+    });
+    if (!res.ok) return;
+    const data=await res.json();
+    if (!data || game?.id!==id || !game.result || !target.isConnected ||
+        ![data.rating,data.change,data.rd].every(Number.isFinite)) return;
+    target.textContent="Glicko-2 · "+data.rating+" ("+(data.change>0?"+":"")+data.change+") · RD "+data.rd;
+    target.title="Rating deviation measures uncertainty. A smaller number means a more established rating.";
+  } catch { /* Results and Elo remain available when the optional report is offline. */ }
+}
 function tick() {
   if (!visible || !game || document.hidden) return;
   updateConnection();
   if (preview && performance.now() - previewAt >= 500 && el("netState").textContent !== "Confirming move…")
     status("Confirming move…");
+  const instant299=performance.now();
   for (const color of ["w", "b"]) {
     const clock = el(color === game.side ? "myTime" : "opTime"),
       running = live() && !preview && board.turn() === color;
     const ms =
       (color === "w" ? game.white_ms : game.black_ms) -
-      (running ? performance.now() - displayedAt
+      (running ? instant299 - displayedAt
         : preview && color === game.side ? previewAt - displayedAt : 0);
     const time = Math.max(0, Math.ceil(ms / 1000));
-    const clockText = game.seconds>=86400 && time>=3600 ? Math.floor(time/86400)+"d "+Math.floor(time%86400/3600)+"h "+Math.floor(time%3600/60)+"m" : Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
+    const clockText = running && ms>0 && ms<10000 ? "0:0"+Math.floor(ms/1000)+"."+Math.floor(ms%1000/100) : game.seconds>=86400 && time>=3600 ? Math.floor(time/86400)+"d "+Math.floor(time%86400/3600)+"h "+Math.floor(time%3600/60)+"m" : Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
     if (clock.textContent !== clockText) clock.textContent = clockText;
     clock.classList.toggle("running", !!running);
     clock.classList.toggle("low", !!running && time <= 10);
@@ -1112,7 +1137,19 @@ function tick() {
   }
 }
 let lastFlag = 0;
-setInterval(tick, 200);
+// Only increase the refresh rate during the final ten seconds.
+function scheduleClock299(){
+  tick();
+  const playing=visible && !document.hidden && live() && !preview;
+  const left=playing ? (board.turn()==="w"?game.white_ms:game.black_ms)-(performance.now()-displayedAt) : Infinity;
+  const delay=playing && left>0 && left<=10000 ? 100 : playing || preview ? 200 : 750;
+  if (delay!==cadence299) {
+    clearInterval(timer299);
+    cadence299=delay;
+    timer299=setInterval(scheduleClock299,delay);
+  }
+}
+let cadence299=200, timer299=setInterval(scheduleClock299,cadence299);
 function playComputer(){
   if (window.inMatch || game?.waiting || busy) return;
   if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;

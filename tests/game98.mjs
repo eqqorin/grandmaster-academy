@@ -286,3 +286,13 @@ test("a lost queue acknowledgement waits for lobby recovery instead of repeating
   assert.deepEqual(f.requests.map(x=>x[0]),["queue","lobby"]);
   assert.deepEqual([...f.timeouts.values()],[5000]);
 });
+
+test("only a running clock shows tenths below ten seconds",()=>{
+  const f=fixture();
+  f.showGame(snapshot({white_ms:9870,black_ms:8000}),0);
+  f.tick();
+  assert.equal(f.get("myTime").textContent,"0:09.8");
+  assert.equal(f.get("opTime").textContent,"0:08");
+  f.advance(900); f.tick();
+  assert.equal(f.get("myTime").textContent,"0:08.9");
+});

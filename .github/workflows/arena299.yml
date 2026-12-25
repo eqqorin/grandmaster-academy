@@ -1,0 +1,42 @@
+name: Arena integration
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  arena:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: synthetic_only
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGUSER: postgres
+      PGHOST: 127.0.0.1
+      PGPASSWORD: synthetic_only
+      PGDATABASE: postgres
+    defaults:
+      run:
+        working-directory: tests/arena299
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: bash tests/ci.sh
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check --no-config --node-modules-dir=none supabase/functions/update-rating/index.ts
+      - run: psql -X -v ON_ERROR_STOP=1 -f tests/arena299.sql
+        working-directory: .
