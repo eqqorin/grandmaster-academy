@@ -18,6 +18,7 @@ async function rpc(name, body, token) {
   try {
     const r = await fetch(project + "/rest/v1/rpc/" + name, {
       method:"POST", redirect:"error", cache:"no-store", signal:controller.signal,
+      keepalive:name==='academy_vitals282'&&body?.op==='sample',
       priority:name==="academy_chat113" && ["post","dm"].includes(body?.op) ? "high" : "auto",
       headers:{apikey:publishable,"Content-Type":"application/json",
         ...(token ? {Authorization:"Bearer " + token} : {})},

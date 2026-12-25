@@ -1,6 +1,8 @@
 import { initSignals125, usage125, preference, browserOptOut, enabled } from "./signals125.js?v=125";
 import { startHealth123, mountHealth123 } from "./health123.js?v=123";
 const health=(op,payload)=>rpc("academy_health123",{op,payload});
+import {captureVitals,mountVitals} from './vitals282.mjs';
+const vitals=(op,payload)=>rpc('academy_vitals282',{op,payload});
 let syncHealth;
 import { rpc } from "./gallery.js?v=123";
 import { signedIn } from "./account.js?v=220";
@@ -54,7 +56,7 @@ function privacy() {
     check.disabled = browserOptOut();
     note.textContent = check.disabled
       ? "Your browser has turned off usage analytics."
-      : "For up to 90 days we keep daily feature counts and a first-visit summary with the furthest step, activity category and last active time. Reports group players by past paid testing participation. Error counts and performance timings are grouped by minute for seven days. Analytics excludes moves, message content and error text.";
+      : "For up to 90 days we keep daily feature counts and a first-visit summary with the furthest step, activity category and last active time. Reports group players by past paid testing participation. Error counts and performance timings are grouped by minute for seven days. Daily counts of page speed, responsiveness and layout stability by screen size are kept for up to 90 days. Analytics excludes moves, message content and error text.";
   }
   sync();
   window.addEventListener("storage",sync);
@@ -64,6 +66,7 @@ function privacy() {
       else localStorage.setItem(preference,"1");
       sync();
       syncHealth();
+      if(!enabled())window.dispatchEvent(new Event('stopVitals282'));
       if (check.checked) track("active");
       if(!enabled()&&signedIn()&&window.academyLocalProfile&&!window.inMatch){
         rpc("academy_retention265",{op:"leave",args:{owner:window.academyLocalProfile}}).catch(()=>{
@@ -84,6 +87,11 @@ export function initAnalytics115() {
   track=usage125(request, code=>ready && signedIn() &&
     (code==="active" || features.has(code) || sessionCodes.has(code)));
   initSignals125(track);
+  window.addEventListener('academyReady',()=>{
+    const allowed=()=>signedIn()&&enabled();
+    if(!allowed()||document.hidden)return;
+    import('./assets/web-vitals282.mjs').then(lib=>captureVitals(allowed,vitals,lib)).catch(()=>{});
+  },{once:true});
   syncHealth=startHealth123(()=>signedIn()&&enabled(),health);
   privacy();
   window.addEventListener("academyReady",() => {
@@ -234,6 +242,7 @@ export function mountAnalytics115(root) {
   panel.className = "analytics115";
   root.replaceChildren(panel);
   mountHealth123(panel,health,add);
+  mountVitals(panel,vitals,add);
   const controls = add(panel,"div","usageControls115");
   const label = add(controls,"label","","Date range");
   const select = add(add(label,"span","rangeSelect115"),"select");
