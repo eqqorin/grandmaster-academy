@@ -17,14 +17,39 @@ function idea(m){
  if(m.captured)return "takes the "+names[m.captured]+" on "+m.to+(m.san.includes("+")?" with check":"");
  if(m.san.includes("+"))return "forces a reply to check";
  if(m.piece==="p"&&/^[de][45]$/.test(m.to))return "claims space in the center";
+ if("nb".includes(m.piece)&&m.from[1]===(m.color==="w"?"1":"8"))return "develops the "+names[m.piece]+" to "+m.to;
  return "moves the "+names[m.piece]+" to "+m.to;
+}
+// Report geometric threats as candidates. A defender may be pinned or have counterplay.
+export function motifs(fen,lan){
+ const before=new Chess(fen),after=new Chess(fen),m=after.move(lan);
+ const pieces=after.board().flat().filter(Boolean),enemy=pieces.filter(p=>p.color!==m.color);
+ const targets=enemy.filter(p=>p.type!=="p"&&after.attackers(p.square,m.color).includes(m.to));
+ const notes=[];
+ if(targets.length>=2)notes.push("Possible fork from "+m.to+" against "+targets.map(p=>p.square).join(" and ")+". Test the strongest defense.");
+ for(const p of enemy.filter(p=>p.type!=="p")){
+  const discovered=after.attackers(p.square,m.color).find(s=>s!==m.to&&before.get(s)?.type===after.get(s)?.type&&!before.attackers(p.square,m.color).includes(s));
+  if(discovered)notes.push("Leaving "+m.from+" opens an attack from "+discovered+" on "+p.square+".");
+ }
+ const king=enemy.find(p=>p.type==="k");
+ if(king&&"brq".includes(m.piece)&&!after.inCheck()){
+  for(const p of enemy.filter(p=>p.type!=="k"&&after.attackers(p.square,m.color).includes(m.to))){
+   const probe=new Chess(after.fen());probe.remove(p.square);
+   if(probe.attackers(king.square,m.color).includes(m.to))notes.push("The "+names[p.type]+" on "+p.square+" is pinned to the king on "+king.square+".");
+  }
+ }
+ if("nb".includes(m.piece)&&(m.color==="w"?+m.to[1]>=5:+m.to[1]<=4)&&
+    after.attackers(m.to,m.color).some(s=>after.get(s).type==="p")&&
+    !enemy.some(p=>p.type==="p"&&Math.abs(p.square.charCodeAt(0)-m.to.charCodeAt(0))===1&&(m.color==="w"?p.square[1]>m.to[1]:p.square[1]<m.to[1])))
+  notes.push("Potential outpost on "+m.to+". A friendly pawn supports it and no adjacent enemy pawn can advance to challenge it.");
+ return notes;
 }
 export function explain(r){
  const game=new Chess(r.fen);game.move(r.played);
  const reply=r.refutation?game.move(r.refutation):null;
  const best=new Chess(r.fen).move(r.bestU);
  const why=reply?r.san+" allows "+reply.san+", which "+idea(reply)+". ":"";
- return why+best.san+" "+idea(best)+".";
+ return [why+best.san+" "+idea(best)+".",...motifs(r.fen,r.bestU).slice(0,2)].join(" ");
 }
 export function moments(rows){
  // Compress already decisive scores so a lost queen in a level game
@@ -166,6 +191,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  path.setAttribute("points",[rows[0].before,...rows.map(r=>r.after)].map((n,i)=>600*i/rows.length+","+(31-28*Math.tanh(n/4))).join(" "));
  path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");path.setAttribute("vector-effect","non-scaling-stroke");svg.append(path);body.append(svg);
  put(body,"small","White above the line · Black below · Stockfish 19 at depth "+depth+" · Large scores compressed");
+ if(first&&edge(first.before)!==edge(first.after))put(body,"p",color[first.side]+" played "+mark(first)+". The assessment went from "+edge(first.before)+" to "+edge(first.after)+". "+(first.best===first.san?"":first.best+" was the engine’s choice."));
  put(body,"strong",first?"Biggest swing · "+mark(first):"No flagged turning points at this depth");
  const tiles=put(body,"div",null,"tiles");
  for(const {r} of ranked.slice(0,3))focusRow(put(tiles,"div",null,"tile"),r,jump);

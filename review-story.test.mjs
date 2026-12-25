@@ -1,5 +1,5 @@
 import {Chess} from "./assets/chess.mjs";
-import {annotated,book,moments,ending,explain} from "./review-story.mjs";
+import {motifs,annotated,book,moments,ending,explain} from "./review-story.mjs";
 import assert from "node:assert/strict";
 const g=new Chess();
 g.loadPgn('[Result "0-1"]\n\n1. f3 {[%clk 0:00:25]} e5 2. g4 Qh4# 0-1');
@@ -24,4 +24,6 @@ assert.equal(ending({fen}),"king and pawn ending");
 const single={...rows[1],fen,turn:43,played:"f6g6",bestU:"f6g6",san:"Kg6",line:["Kg6"]};
 const custom=annotated([single],{}, {},8);
 check.loadPgn(custom);assert.equal(check.history()[0],"Kg6");assert.match(custom,/43\.\.\./);
+assert.match(motifs("3k4/8/5n2/8/8/8/8/2B1K3 w - - 0 1","c1g5").join(" "),/pinned/); 
+assert.match(motifs("r3k3/8/8/3N4/8/8/8/R3K3 w - - 0 1","d5c7").join(" "),/fork/);
 console.log("Review story tests passed");

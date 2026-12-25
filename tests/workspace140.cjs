@@ -996,6 +996,15 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await click(moment264,'Show answer');
     await moment264.locator('.evidence264 strong').waitFor();
     await click(moment264,'Full report');
+    await page.locator('#reviewWorkspace .quick').getByText('Game story',{exact:true}).click();
+    const story=page.locator('#reviewStory');
+    await story.locator('.tile button').filter({hasText:'g4'}).first().click();
+    assert.match(await page.locator('#reviewPosition').innerText(),/g4/);
+    await story.locator('summary').filter({hasText:'seven-day'}).click();
+    assert.equal(await story.locator('.day button').count(),7);
+    assert.match(await story.innerText(),/No move clocks/);
+    await fit('Board first review and weekly practice');
+    console.log('PASS game story, critical jump, missing clocks and seven practice days');
     const analysis239=page.locator('#report239');
     await analysis239.locator('summary').first().waitFor();
     assert.equal(await analysis239.locator('details').count(),11);
@@ -1076,6 +1085,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     for(const sq of ['e2','e4'])await edit.locator('[data-st-square="'+sq+'"]').click();
     await click(edit,'Finish');await click(edit,'‹ Study');
     await page.evaluate(()=>page('gameReview'));
+    await page.locator('#reviewWorkspace .quick summary').filter({hasText:'More tools'}).click();
     await page.locator('#explain140').click();await modal.locator('.coach140').waitFor();
     await click(modal,'Close');
     await page.locator('#pin140').click();
