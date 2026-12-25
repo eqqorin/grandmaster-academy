@@ -342,7 +342,7 @@ body #online #match #gameActions > .matchBar {
 }
 /* Keep whole labels in the narrow desktop sidebar and compact phone layouts. */
 @container match-actions (width < 356px) {
-  body #online #match #gameActions > .matchBar {
+  body #online #match:not([data-fit203]) #gameActions > .matchBar {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:6px;
   }
@@ -367,6 +367,18 @@ body #online #match #gameActions > .matchBar > button {
   color:var(--ui-text,#fff);
   touch-action:manipulation;
   transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+/* Board-only mode has a fixed height. Reserve the second row for Moves. */
+@container match-actions (width < 356px) {
+  body #online #match[data-fit203] #gameActions > .matchBar {
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.05fr) minmax(0,1fr);
+    gap:4px;
+  }
+  body #online #match[data-fit203] #gameActions > .matchBar > button {
+    font-size:clamp(12px,4cqi,13px)!important;
+    padding-inline:1px!important;
+    letter-spacing:-.15px;
+  }
 }
 body #online #match #gameActions .matchBar button[data-control=resign]:enabled {
   background:#9c3036;
