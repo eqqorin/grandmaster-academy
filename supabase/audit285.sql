@@ -9,7 +9,7 @@ grant execute on function public.academy_files247(text,text) to authenticated;
 alter function public.academy_files247(text,text) security invoker;
 -- Narrow covering indexes for cascading game cleanup. Retain existing indexes.
 create index if not exists review_counts204_game_idx on academy.review_counts204(game);
-create index if not exists feedback_attempt285_idx on gm.feedback(user_id,attempt_id);
+-- gm.feedback already uses its partial feedback_attempt index for the FK lookup.
 create or replace function public.academy_vitals282(op text, payload jsonb default '{}'::jsonb)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare

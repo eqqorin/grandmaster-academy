@@ -18,11 +18,12 @@ async function hash(value: string) {
   ).join("");
 }
 class Upstream285 extends Error {
-  constructor(readonly status: number) { super("Service temporarily unavailable"); }
+  readonly status: number;
+  constructor(status:number) { super("Service temporarily unavailable"); this.status=status; }
 }
 async function upstream285(url:string, init:RequestInit) {
   try {
-    const res=await fetch(url,{...init,redirect:"error",signal:AbortSignal.timeout(10000)});
+    const res=await fetch(url,{...init,redirect:"error",signal:globalThis.AbortSignal?.timeout?.(10000)});
     if(res.status>=500 || res.status===429) {
       await res.body?.cancel().catch(()=>{});
       throw new Upstream285(res.status===429?429:503);

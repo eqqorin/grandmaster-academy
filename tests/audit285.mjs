@@ -4,7 +4,7 @@ import {stripTypeScriptTypes} from 'node:module';
 const read=p=>fs.readFileSync(p,'utf8');
 for(const slug of ['academy-kingdom','academy-public']){
  const src=read('supabase/functions/'+slug+'/index.ts').replace(/^import .*$/gm,'');
- const js=stripTypeScriptTypes(src,{mode:'transform'});
+ const js=stripTypeScriptTypes(src);
  let handler,code=500;
  const runtime={env:{get:()=> 'fixture'},serve:f=>{handler=f}};
  const fake=async()=>{if(code===0)throw Error('unreachable');return new Response('{}',{status:code})};
