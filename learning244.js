@@ -360,6 +360,27 @@ const collections={
  'coach-materials':['Coach materials',25,'pdf txt pgn png jpg jpeg webp']
 };
 const types={pdf:'application/pdf',mp4:'video/mp4',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',txt:'text/plain',pgn:'application/x-chess-pgn',json:'application/json'};
+async function validFile285(file,ext){
+ const bytes=new Uint8Array(await file.slice(0,4096).arrayBuffer());
+ const starts=(signature,offset=0)=>signature.every((n,i)=>bytes[offset+i]===n);
+ switch(ext){
+  case 'png':return starts([137,80,78,71,13,10,26,10]);
+  case 'jpg':case 'jpeg':return starts([255,216,255]);
+  case 'webp':return starts([82,73,70,70])&&starts([87,69,66,80],8);
+  case 'pdf':return starts([37,80,68,70,45]);
+  case 'mp4':return starts([102,116,121,112],4);
+  case 'json':case 'txt':case 'pgn':{
+   if(bytes.includes(0)||starts([77,90])||starts([37,80,68,70]))return false;
+   const text=new TextDecoder().decode(bytes);
+   if(/^\s*<(?:!doctype|html|script|svg)\b/i.test(text))return false;
+   if(ext==='json' && file.size<=1048576){
+    try{JSON.parse(await file.text())}catch{return false}
+   }
+   return true;
+  }
+  default:return false;
+ }
+}
 function files(d){
  const user=window.academyLocalProfile;
  const current=()=>signedIn()&&window.academyLocalProfile===user&&tab==='files'&&!!dialog?.open&&!window.inMatch;
@@ -412,6 +433,8 @@ function files(d){
      if(!f||!f.size||f.size>max*1048576||!extensions.split(' ').includes(ext)){
       notice.textContent='Choose a nonempty file of an allowed type within the size limit.';return;
      }
+     if(!await validFile285(f,ext)){notice.textContent='The file contents do not match the selected format.';return}
+     if(!live()||file.files[0]!==f)return;
      const target=dest.value;
      if(!['private','drafts'].includes(target)&&!confirm('Share '+f.name+' with '+dest.selectedOptions[0].textContent+'?')){notice.textContent='Upload cancelled.';return}
      const stem=f.name.replace(/\.[^.]*$/,'').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,60)||'chess';
@@ -436,6 +459,12 @@ function files(d){
      const bar=controls(card);
      action(bar,'Download',async()=>{
       const data=await (await send(base+'/'+path+'?request='+crypto.randomUUID(),'GET')).blob();
+      if(!live())return;
+      const ext=name.split('.').pop().toLowerCase();
+      if(!data.size||data.size>max*1048576||!extensions.split(' ').includes(ext)||
+        !await validFile285(data,ext)){
+       notice.textContent='Could not verify this file. Ask the uploader to check the format.';return;
+      }
       if(!live())return;
       const a=add(card,'a');a.href=URL.createObjectURL(data);a.download=name;a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);notice.textContent='Download started.';

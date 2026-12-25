@@ -1,5 +1,6 @@
 // One sample per signed-in document, from initial navigation through first hide.
 // A compact viewport is a layout classification, not a device identifier.
+const build=285;
 const limits={lcp:2500,inp:200,cls:100,ttfb:800};
 const names={phone:'Mobile layout',wide:'Desktop layout'};
 export function captureVitals(allowed,send,library){
@@ -20,7 +21,7 @@ export function captureVitals(allowed,send,library){
     if(!active)return;
     if(!allowed()||window.inMatch||!navigator.onLine)return discard();
     active=false;
-    if(Object.keys(values).length)send('sample',{layout,build:282,values}).catch(()=>{});
+    if(Object.keys(values).length)send('sample',{layout,build,values}).catch(()=>{});
   }
   // The web-vitals capture listeners run first, including final CLS and INP.
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
@@ -41,6 +42,10 @@ export function mountVitals(panel,send,add){
   select.setAttribute('aria-label','Performance reporting period');
   for(const n of [7,28,90])add(select,'option','',n+' days').value=n;
   select.value='28';
+  const cohort=add(line,'select');
+  cohort.setAttribute('aria-label','Release filter');
+  add(cohort,'option','','All releases').value='';
+  add(cohort,'option','','Current · v'+build).value=String(build);
   const refresh=add(line,'button','','Refresh metrics');
   const status=add(box,'p');status.setAttribute('role','status');
   const body=add(box,'div');
@@ -48,10 +53,10 @@ export function mountVitals(panel,send,add){
   add(box,'p','','LCP measures the main paint, INP measures interaction delay, CLS tracks layout shifts and TTFB measures the first byte. Lower is better. The 7- and 28-day views compare the preceding period.');
   async function load(){
     if(!box.open||refresh.disabled||window.inMatch)return;
-    refresh.disabled=select.disabled=true;
+    refresh.disabled=select.disabled=cohort.disabled=true;
     body.replaceChildren();status.textContent='Loading performance…';
     try{
-      const days=Number(select.value),data=await send('report',{days});
+      const days=Number(select.value),data=await send('report',cohort.value?{days,build}:{days});
       if(!box.isConnected||!box.open)return;
       if(!Array.isArray(data?.rows))throw Error();
       status.textContent=data.rows.length?'Through '+data.asOf+' UTC':'Waiting for eligible visits. No samples yet.';
@@ -70,7 +75,7 @@ export function mountVitals(panel,send,add){
         }
       }
     }catch{body.replaceChildren();status.textContent='Metrics unavailable. Verify admin MFA and retry.'}
-    finally{refresh.disabled=select.disabled=false}
+    finally{refresh.disabled=select.disabled=cohort.disabled=false}
   }
-  box.ontoggle=select.onchange=refresh.onclick=load;
+  box.ontoggle=cohort.onchange=select.onchange=refresh.onclick=load;
 }

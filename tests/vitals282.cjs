@@ -28,7 +28,7 @@ module.exports=async function(browser){
     dispatchEvent(new Event('pagehide'));
     return calls;
   });
-  assert.deepEqual(batches,[{op:'sample',data:{layout:'phone',build:282,values:{lcp:144,cls:23,inp:144,ttfb:144}}}]);
+  assert.deepEqual(batches,[{op:'sample',data:{layout:'phone',build:Number(fs.readFileSync('member220.html','utf8').match(/Grandmaster Academy · v(\d+) /)[1]),values:{lcp:144,cls:23,inp:144,ttfb:144}}}]);
   console.log('PASS real-user metric field allowlist, opt-out and one submission per visit');
  }finally{await page.close()}
 };

@@ -788,3 +788,33 @@ body.gm-member.member94[data-ui] main #double97 .dtQuestion{font-family:var(--gm
 }
 body.gm-member.member94[data-ui] #server130>summary{font-family:var(--gm-serif)!important}
 body.gm-member.member94[data-ui] #library :is(.muted,#cards p,#openingDrills p){color:var(--ui-muted)!important}
+
+/* Keep match selection, resume and the board above the bottom dock. */
+@media(max-width:720px){
+ body.gm-member-home #home #dashboard62 .playStage184 .clockRack269:has(#times232:not(.expanded232)){
+   display:grid!important;grid-template-columns:minmax(0,1fr) 52px!important;gap:4px;
+ }
+ body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232:not(.expanded232){
+   grid-area:1/1!important;gap:3px;min-width:0;
+ }
+ body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #expand232[aria-expanded=false]{
+   grid-area:1/2!important;font-size:13px!important;line-height:1.15!important;white-space:normal;
+ }
+ body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #expand232[aria-expanded=false]::before{display:none}
+ body.gm-member-home #home #dashboard62 .playStage184 .preview184{scroll-margin-block:62px calc(72px + env(safe-area-inset-bottom))}
+}
+@media(max-width:720px) and (max-height:650px){
+ body.gm-member-home #home #dashboard62 #welcome269{--hero269:40px;padding-block:0!important;margin-bottom:4px!important}
+ body.gm-member-home #home #dashboard62 #welcome269 #me78{display:none!important}
+ body.gm-member-home #home #dashboard62 #welcome269 .stats269{max-width:100%}
+ body.gm-member-home #home #dashboard62 .playStage184 .preview184{margin-top:5px;width:min(100%,max(224px,calc(100svh - 344px)))}
+ body.gm-member-home #home #dashboard62 .playStage184 .quick264{order:4}
+}
+body.gm-member.member94[data-ui] main :is(button,a,summary,select,input):focus-visible,
+#landing86 #academy268 :is(button,a,summary):focus-visible{
+ outline:3px solid #fff!important;outline-offset:1px;box-shadow:0 0 0 5px #16130f!important
+}
+body.gm-member.member94[data-ui] main #homePreview184 button:focus-visible,
+#landing86 #academy268 #gm-board button:focus-visible{
+ outline:3px solid #181511!important;outline-offset:-4px;box-shadow:inset 0 0 0 6px #fff!important
+}

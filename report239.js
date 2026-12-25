@@ -185,6 +185,7 @@ export function lesson253(rows,side,index,depth){
       best.captured?"Captures":best.san.endsWith("+")?"Forcing checks":
       ["O-O","O-O-O"].includes(best.san)?"Castling":"Piece placement";
     const question=theme==="Stop mate"&&index<2?"After "+played.san+", which enemy check leaves your king with no escape?":[
+      played.piece==="k"?"After "+played.san+", which escape squares does your opponent control? Which checks should you watch for?":
       "Which enemy pieces can take the "+piece(played.piece)+" after it lands on "+played.to+"?",
       "After "+played.san+", what checks and captures would you look for as "+names[position.turn()]+"?",
       "What other candidate would you compare with "+played.san+"? Calculate a reply to each.",
