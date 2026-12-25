@@ -115,6 +115,11 @@ async function check(browser,w,homeOnly=false,handoff=null){
     if(homeOnly&&p.endsWith('/academy_chat113')&&req.method()==='POST'){
       const {op}=req.postDataJSON();
       assert.ok(['duels','mute','muted','person','game','games','challenge'].includes(op),'unexpected chat operation '+op);
+      if(op==='person' && ['First','Second','Tester'].includes(req.postDataJSON().payload?.handle)){
+        const handle=req.postDataJSON().payload.handle;
+        json={handle,rating:1742,region:'US',status:handle==='First'?'online':null,
+          verifiedTitle:handle==='First'?'IM':null};
+      }
       if(op==='duels')json={items:[{id:dailyIds[0],handle:'TestFriend',mine:false,body:'DO_NOT_RENDER'}]};
     }
     if(homeOnly&&p.endsWith('/academy_duel113')&&req.method()==='POST'){
@@ -615,6 +620,16 @@ async function check(browser,w,homeOnly=false,handoff=null){
           return r?.width>0 && r.top>=0 && r.bottom<=innerHeight+1 &&
             el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
         }));
+        await page.locator('#opName .details301').filter({hasText:'1742'}).waitFor({state:'visible'});
+        assert.equal(await page.locator('#myName .handle301').textContent(),'Tester');
+        assert.equal(await page.locator('#opName .title301').count(),opponent==='First'?1:0);
+        assert.equal(await page.locator('#opName .signal301').getAttribute('aria-label'),opponent==='First'?'Online':'Status unavailable');
+        for(const id of ['myName','opName']){
+          assert.ok(await page.locator('#'+id).evaluate(node=>{
+            const clock=node.parentElement.querySelector('output');
+            return node.getBoundingClientRect().right<=clock.getBoundingClientRect().left+1;
+          }));
+        }
         assert.equal(await page.locator('#liveBoard [data-square]').count(),64);
         assert.equal(await page.locator('#liveBoard').evaluate(el=>getComputedStyle(el).touchAction),'none');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

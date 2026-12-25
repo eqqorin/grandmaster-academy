@@ -95,6 +95,8 @@ function updateConnection(){
   if(panel.hidden!==hidden)panel.hidden=hidden;
   if(panel.dataset.state!==next.state)panel.dataset.state=next.state;
   const label=el("connectionMode146"),detail=el("connectionDetail146");
+  if(label.textContent!==next.text || el("myName")?.querySelector(".signal301")?.dataset.signal!==next.state)
+    seatSignal(el("myName")?.querySelector(".signal301"),next.state,next.text);
   if(label.textContent!==next.text)label.textContent=next.text;
   if(detail.textContent!==next.details)detail.textContent=next.details;
   const blocked=!!live()&&inputBlocked();
@@ -526,7 +528,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
         }
         clearGameAlert();
         showGame(current, 0);
-        if (!current.waiting) loadMatchFlags(current);
+        if (!current.waiting) loadMatchSeats(current);
       } else {
         if (alert) clearGameAlert();
         showLobby({ ...data, period: args.period });
@@ -548,7 +550,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
           if (visible && epoch === seq && game?.id === args.id && game.result === "cancelled") afterCancel();
         });
       }
-      if ((first || joined) && !data.waiting) loadMatchFlags(data);
+      if ((first || joined) && !data.waiting) loadMatchSeats(data);
     }
   } catch (err) {
     if (ticket !== flight || seq !== epoch) return;
@@ -644,23 +646,80 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     refreshDue = false;
   }
 }
-let gameFlags = {}, flagsFor = null;
-async function loadMatchFlags(data) {
-  const match = flagsFor = data.id;
-  gameFlags = {};
-  const flags = await window.academyFlags?.([data.white,data.black]) || {};
-  if (match !== game?.id || flagsFor !== match || data.waiting) return;
-  gameFlags = flags;
-  paintNames(data);
+let seatMatch, seatGeneration=0, seats=new Map(), lastSeatRead=0;
+async function readSeat(handle,generation){
+  try{
+    const {rpc}=await import("./gallery.js?v=123");
+    if(generation!==seatGeneration)return;
+    const person=await rpc("academy_chat113",{op:"person",payload:{handle}});
+    if(generation!==seatGeneration || game?.id!==seatMatch || game.waiting)return;
+    if(person?.handle?.toLowerCase()===handle.toLowerCase()) seats.set(handle,person);
+    else seats.delete(handle);
+    paintNames(game);
+  }catch{
+    if(generation===seatGeneration && game?.id===seatMatch && !game.waiting){
+      seats.delete(handle);
+      paintNames(game);
+    }
+  }
+}
+function loadMatchSeats(data){
+  seatMatch=data.id;
+  seats.clear();
+  const generation=++seatGeneration;
+  lastSeatRead=Date.now();
+  for(const handle of [data.white,data.black])if(handle)void readSeat(handle,generation);
+}
+function seatSignal(dot,state,label){
+  if(!dot || dot.title===label)return;
+  dot.dataset.signal=state;
+  dot.title=label;
+  dot.setAttribute("aria-label",label);
+}
+function seatName(root,handle,color,self){
+  const person=seats.get(handle)||{};
+  const part=(tag,name,value="")=>{
+    const node=document.createElement(tag);
+    node.className=name;node.textContent=value;return node;
+  };
+  const face=part("b","face301",Array.from(handle||"?")[0].toUpperCase());
+  face.setAttribute("aria-hidden","true");
+  if(typeof person.avatar==="string" && person.avatar.length<=32768 && /^\/9j\/[a-zA-Z0-9+/]*={0,2}$/.test(person.avatar)){
+    const img=new Image();img.alt="";img.onerror=()=>img.remove();
+    img.src="data:image/jpeg;base64,"+person.avatar;
+    face.append(img);
+  }
+  const dot=part("i","signal301");
+  dot.setAttribute("role","img");
+  const state=el("matchConnection146")?.dataset.state;
+  const activity=["online","away","playing"].includes(person.status)?person.status:"unknown";
+  if(game.result)seatSignal(dot,"finished","Game complete");
+  else if(self)seatSignal(dot,state,el("connectionMode146").textContent||"Connecting");
+  else seatSignal(dot,activity,({online:"Online",away:"Away",playing:"In game",unknown:"Status unavailable"})[activity]);
+  const portrait=part("b","portrait301");portrait.append(face,dot);
+  const info=part("b","info301"),line=part("b","handle301",handle);
+  line.title=handle;
+  const details=part("small","details301");
+  const side=part("i","side301");side.dataset.color=color;
+  side.setAttribute("role","img");side.setAttribute("aria-label",sideName(color));side.title=sideName(color);
+  const rating=person.rating??(self?lobbyRating:null);
+  details.append(side,Number.isFinite(rating)?String(rating):"—",window.academyFlag(person.region));
+  const title=person.verifiedTitle;
+  const badge=["GM","IM","FM","CM","WGM","WIM","WFM","WCM"].includes(title)?title:person.founder?"Founder":"";
+  if(badge)details.append(part("b","title301",badge));
+  info.append(line,details);
+  root.replaceChildren(portrait,info);
+  root.parentElement.dataset.seat=color;
+  el(self?"myTime":"opTime").setAttribute("aria-label",sideName(color)+" clock");
 }
 function paintNames(current) {
   const white=current.side==="w", mine=white?current.white:current.black, other=white?current.black:current.white;
-  const flags=flagsFor===current.id ? gameFlags : {};
-  el("opName").replaceChildren(window.academyFlag(flags[other]),other+" · "+sideName(white?"b":"w"));
+  if(current.id!==seatMatch)seats.clear();
+  seatName(el("opName"),other,white?"b":"w",false);
   el("opName").disabled=!other||/^guest/i.test(other);
   el("opName").dataset.opponent88=el("opName").disabled?"":other;
   el("opName").title=el("opName").disabled?"":"View "+other+"’s record";
-  el("myName").replaceChildren(window.academyFlag(flags[mine]),"You · "+sideName(current.side));
+  seatName(el("myName"),mine,current.side,true);
 }
 // Home has just received the lobby response. The automatic live-game
 // restore runs synchronously during this event. Never reuse it on a later
@@ -925,6 +984,7 @@ function showGame(next, latency, measurement={}) {
     });
   }
   if (game.waiting) {
+    for(const id of ["myName","opName"])delete el(id).parentElement.dataset.seat;
     el("opName").textContent="Waiting for opponent";
     el("opName").disabled=true;
     el("opName").title=el("opName").dataset.opponent88="";
@@ -1494,6 +1554,10 @@ async function royalCounts(){
  try{
  const d=await request("kingdom",{period:away?"away":"pulse"});
  if(generation!==presenceEpoch||!signedIn())return;
+ if(!away && visible && game && live() && game.id===seatMatch && Date.now()-lastSeatRead>=60000){
+   lastSeatRead=Date.now();
+   void readSeat(game.side==="w"?game.black:game.white,seatGeneration);
+ }
  if(!Object.keys(counters).every(k=>Number.isSafeInteger(d[k])&&d[k]>=0))throw Error();
  for(const [key,id] of Object.entries(counters))el(id).textContent=d[key].toLocaleString();
  el("royalCountStatus").textContent="Active in the last 90 seconds · Updated "+new Date().toLocaleTimeString();
@@ -1516,6 +1580,9 @@ el("refreshActivity").addEventListener("click",()=>{
 window.addEventListener("online",royalCounts);
 royalCounts();setInterval(royalCounts,45000);
 window.addEventListener("identityChanged",()=>{
+  seatGeneration++;
+  seats.clear();
+  seatMatch=null;
   presenceEpoch++;
   checking=false;
   wasAway=false;
