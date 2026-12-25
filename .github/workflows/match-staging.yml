@@ -1,0 +1,20 @@
+name: Match staging
+on:
+  push:
+    branches: [staging/match-308-resilience]
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1 @electric-sql/pglite@0.6.3
+      - run: google-chrome --version || npx playwright install chrome
+      - run: node tests/online144.cjs
