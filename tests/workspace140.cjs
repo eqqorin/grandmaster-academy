@@ -570,6 +570,22 @@ async function check(browser,w,homeOnly=false,handoff=null){
         await page.locator('#activityBell').click();
         await page.locator('#gameInvites297').waitFor();
         await page.locator('#closeActivity').click();
+        if(width===1366){
+          // Accept the first invitation, then receive another before any
+          // activity response reports an empty list.
+          await page.evaluate(()=>{
+            window.dispatchEvent(new Event('liveStart'));
+            window.inMatch=true;
+          });
+          assert.ok(!await notice.isVisible());
+          await page.evaluate(()=>{
+            window.inMatch=false;
+            const match=academyViews.getElementById('match');
+            match.hidden=true;
+          });
+          await notice.waitFor({state:'visible'});
+          await page.locator('#activityDismiss').click();
+        }
         await pollInvites(0);
         await page.locator('#turnAlert66').waitFor({state:'hidden'});
       }

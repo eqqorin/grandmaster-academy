@@ -52,8 +52,13 @@ export function setupActivity({
     const n=current?.invites;
     return signedIn() && Number.isSafeInteger(n) && n>0 ? n : 0;
   }
+  // A finished board can remain open while a new challenge arrives.
+  function busyForInvite(){
+    return window.inMatch || (view==="online" && !el("match").hidden &&
+      (el("match").classList.contains("waitingRoom") || !!el("gameActions").dataset.liveKey148));
+  }
   function reviewInvite(){
-    if(!invites() || activeGame() || !navigator.onLine)return;
+    if(!invites() || busyForInvite() || !navigator.onLine)return;
     hide();
     if(panel.open)panel.close();
     // The signed-in lobby resolves the reserved game. Never auto-join.
@@ -62,7 +67,7 @@ export function setupActivity({
   invitation.onclick=reviewInvite;
   function showInvite(){
     const n=invites();
-    if(!n || n<=announced || document.hidden || activeGame() ||
+    if(!n || n<=announced || document.hidden || busyForInvite() ||
        document.querySelector("dialog[open]"))return;
     hide();
     announced=n;
@@ -501,6 +506,9 @@ export function setupActivity({
   window.addEventListener("liveStart", () => {
     if (panel.open) panel.close();
     bell.hidden = true;
+    // There is no activity polling during a live game. The next invitation
+    // can replace the accepted one without an intervening zero count.
+    announced=0;
     pause();
   });
   window.addEventListener("online", refresh);
