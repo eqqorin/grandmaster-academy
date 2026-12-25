@@ -771,7 +771,7 @@ function tap(s) {
 }
 function submit(m) {
   const r = (state.tries[flow?.recordKey(key()) || key()] ??= {
-    theme: chapter >= 0 ? "courses" : item[4],
+    theme: chapter >= 0 || battle?.climb ? "courses" : item[4],
     total: 0,
     errors: 0,
     clean: 0,

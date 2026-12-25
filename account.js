@@ -61,6 +61,14 @@ function snapshot(){
     extra[name]=value;
   }
   if(Object.keys(extra).length)base.training85=extra;
+  // Older Climb attempts stored the display title in the category field.
+  // Repair only the parsed backup, never the device store or an unrelated theme.
+  const attempts=base["gm-study"]?.tries;
+  if (obj(attempts)) for (const [id,row] of Object.entries(attempts)) {
+    if (/^(?:climb204-a[0-8]|unit(?:[0-9]|[1-3][0-9])|climb264-(?:king-route|rook-switch|knight-return|interposition|countercheck))$/.test(id) &&
+        obj(row) && typeof row.theme==="string" && row.theme.length>0 && row.theme.length<=160 &&
+        !/[<>\x00-\x1f]/.test(row.theme)) row.theme="courses";
+  }
   return base;
 }
 const obj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -436,6 +444,12 @@ function prior(owner) {
 function reconcile246(base,left,right){
  const equal=(a,b)=>syncJSON(a)===syncJSON(b);
  function combine(b,l,r,path){
+  // A restored set of Climb credits may already exist on both devices.
+  // Don't add its counters twice when merging unrelated account changes.
+  if(/^(?:gm-study\.(?:tries|days))$/.test(path) && equal(l,r) &&
+     equal(left["gm-study"]?.wins,right["gm-study"]?.wins) &&
+     equal(left["gm-study"]?.tries,right["gm-study"]?.tries) &&
+     Object.keys(left["gm-study"]?.wins||{}).some(k=>k.startsWith("climb204-")&&!base["gm-study"]?.wins?.[k]))return l;
   if(equal(b,l))return r;
   if(equal(b,r))return l;
   if(l===undefined||r===undefined)throw Error('Concurrent deletion');
@@ -689,7 +703,7 @@ function soon85(){
   clearTimeout(pendingSync85);
   pendingSync85=setTimeout(autoSave,1800);
 }
-for(const event of ["reviewCardsChanged","recallChanged","lessonStep85","save85","review66","practiceFinished","puzzleSolved125","lessonSolved244","move245","archive246"])
+for(const event of ["reviewCardsChanged","recallChanged","lessonStep85","lessonFinished125","save85","review66","practiceFinished","puzzleSolved125","lessonSolved244","move245","archive246"])
   window.addEventListener(event,soon85);
 window.addEventListener("storage",e=>{if(e.key===baselineKey(syncOwner))checkDashboard()});
 
