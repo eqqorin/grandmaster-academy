@@ -92,7 +92,7 @@ begin
 end $$;
 alter table auth.users add column email_confirmed_at timestamptz default now(), add column is_anonymous boolean default false;
 alter table academy.games add column kind text,add column reserved text,add column stamp timestamptz default now();
-do $
+do $$
 declare a text:='u:00000000-0000-4000-8000-000000000001'; b text:='u:00000000-0000-4000-8000-000000000002'; token uuid:=gen_random_uuid(); found_game academy.games;
 begin
  insert into academy.games(id,w,seconds,inc,rated,kind) values(token,a,300,0,true,'queue');
@@ -106,5 +106,5 @@ begin
  update academy.clock_ratings set rating=1900 where player=b;
  found_game:=academy.queue_choice94(b,300,0,true,null);
  assert found_game.id=token and not found_game.rated;
-end $;
+end $$;
 rollback;
