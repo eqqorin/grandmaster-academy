@@ -29,6 +29,25 @@ export function setupContact(request) {
     actions = el("chatActions");
   // Match-scoped only. Never persist a player's text or resend on a timer.
   const pendingLines = new Map();
+  const quick = document.createElement("div");
+  quick.hidden = true;
+  quick.setAttribute("role", "group");
+  quick.setAttribute("aria-label", "Quick match messages");
+  compose.before(quick);
+  const row = node("div", "", quick);
+  row.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-block:8px";
+  for (const [body, label] of [
+    ["👍", "Thumbs up"], ["👏", "Applause"], ["🤝", "Handshake"], ["Good game", "Good game"],
+  ]) {
+    const button = node("button", body, row, () => {
+      if (!signedIn() || room?.ended || view !== "open" || sending) return;
+      const prior = [...pendingLines.values()].find(line => line.body === body);
+      submit(prior || {body, raw:body, quick:true, nonce:crypto.randomUUID(), row:document.createElement("div")}, false);
+    });
+    button.setAttribute("aria-label", "Send " + label);
+    button.title = label;
+    button.style.cssText = "flex:1 0 auto;min-width:44px;min-height:44px;width:auto;padding:4px 10px;font-size:" + (body === label ? "14px" : "19px");
+  }
   draft.enterKeyHint = "send";
   let room = null,
     timer,
@@ -49,6 +68,7 @@ export function setupContact(request) {
   function busy(value) {
     sending=value;
     send.disabled=value;
+    for (const button of row.children) button.disabled=value;
     for(const b of box.querySelectorAll("#chatActions button,#chatLog button"))b.disabled=value;
   }
   function forget(line) {
@@ -66,6 +86,7 @@ export function setupContact(request) {
   function submit(line,fromDraft) {
     if(!room||room.ended||view!=="open"||sending)return;
     if(fromDraft){
+      line.quick=false;
       line.raw=draft.value;
       line.edit=edit;
       draft.value="";
@@ -84,9 +105,9 @@ export function setupContact(request) {
   }
   function failed(line) {
     line.row.querySelector("small").textContent="You · Delivery unconfirmed";
-    node("button","Retry",line.row,()=>submit(line,draft.value.trim()===line.body));
+    node("button","Retry",line.row,()=>submit(line,!line.quick&&draft.value.trim()===line.body));
     node("button","Dismiss",line.row,()=>forget(line));
-    if(!draft.value){
+    if(!line.quick&&!draft.value){
       draft.value=line.raw;
       restored=line;
     }
@@ -112,6 +133,7 @@ export function setupContact(request) {
     busy(false);
     view = seen = "";
     clearLines();
+    quick.hidden = true;
     box.hidden = true;
     box.open = false;
     draft.value = "";
@@ -131,6 +153,7 @@ export function setupContact(request) {
     if(state!=="open")clearLines();
     if (state !== view) {
       view = state;
+      quick.hidden = state !== "open";
       actions.replaceChildren();
       el("chatCompose").hidden = state !== "open";
       el("chatInfo").textContent = {
@@ -296,7 +319,7 @@ export function setupContact(request) {
       if(ticket===sequence&&line&&pendingLines.has(line.nonce)){
         if(e?.message==="Invalid message" || e?.message==="Please try again later"){
           forget(line);
-          if(edit===line.edit&&!draft.value)draft.value=line.raw;
+          if(!line.quick&&edit===line.edit&&!draft.value)draft.value=line.raw;
           el("chatError").textContent=rejection=e.message==="Invalid message"
             ?"Message blocked for safety. Please rephrase it."
             :"Please wait a moment before sending again.";
@@ -333,6 +356,7 @@ export function setupContact(request) {
       reading?.abort();
       reading=null;
       clearLines();
+      quick.hidden = true;
       busy(false);
       draft.value="";
       el("chatCompose").hidden = true;

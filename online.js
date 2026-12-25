@@ -6,6 +6,7 @@ import {setupContact} from "./contact.js?v=123";
 import {monitor,clockFilter} from "./speed196.js";
 import {clockGroups,pool,setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=139";
+import {analysisTree} from "./score-lines.js";
 import { Chess } from "./assets/chess.mjs";
 import { access, currentAccess, signedIn } from "./account.js?v=220";
 import { project, publishable } from "./config.js?v=warm1";
@@ -87,13 +88,17 @@ function audioMode(match){
 }
 function inputBlocked(){return connection.blocked(game?.id,navigator.onLine!==false)}
 function updateConnection(){
+  syncMatchBar();
   const panel=el("matchConnection146");
   if(!panel)return;
   const next=connection.describe(game?.id,{reachable:navigator.onLine!==false,stream:online,
     preview:!!preview,waiting:!!game?.waiting,result:!!game?.result});
   const hidden=!game||!!game.waiting||!!game.result;
   if(panel.hidden!==hidden)panel.hidden=hidden;
-  if(panel.dataset.state!==next.state)panel.dataset.state=next.state;
+  if(panel.dataset.state!==next.state){
+    panel.dataset.state=next.state;
+    connection301(el("myName"),next.text || "Connection unknown",next.state);
+  }
   const label=el("connectionMode146"),detail=el("connectionDetail146");
   if(label.textContent!==next.text)label.textContent=next.text;
   if(detail.textContent!==next.details)detail.textContent=next.details;
@@ -201,6 +206,51 @@ function button(parent, text, fn) {
   parent.append(b);
   return b;
 }
+// Keep the same buttons mounted during live polls and ordinary moves.
+function matchBar(actions, state, act) {
+  const finished = !!state.result;
+  const bar = document.createElement("div");
+  bar.className = "matchBar";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Match controls");
+  actions.prepend(bar);
+
+  function control(label, kind, handler) {
+    const node = button(bar, label, handler || null);
+    node.type = "button";
+    node.dataset.control = kind;
+    node.disabled = !handler;
+    if (handler) node.dataset.matchWrite = "";
+    return node;
+  }
+
+  control("Resign", "resign", finished ? null : () => {
+    if (confirm("Resign this game?")) act("resign");
+  });
+  if (!finished && state.offer === "received") {
+    control("Accept draw", "accept", () => act("accept"));
+    control("Decline draw", "decline", () => act("decline"));
+  } else {
+    if (!finished && state.offer === "sent")
+      control("Withdraw draw", "withdraw", () => act("decline"));
+    else control("Offer draw", "draw", finished ? null : () => act("offer"));
+    control("Rematch", "rematch", finished ? () => act("rematch") : null);
+  }
+  const settings = button(bar, "Settings", null);
+  settings.type = "button";
+  settings.dataset.appearance233 = "";
+  settings.title = "Board, pieces and sound";
+  syncMatchBar();
+}
+
+function syncMatchBar() {
+  const locked = navigator.onLine === false || (live() && inputBlocked()) ||
+    !!queued || (busy && runningOp !== "read");
+  for (const node of el("gameActions")?.querySelectorAll("[data-match-write]") || []) {
+    if (node.disabled !== !!locked) node.disabled = !!locked;
+  }
+}
+
 export async function request(op, args = {}, controller = new AbortController()) {
   const token = (op === "move" && currentAccess()) || await access(),
     headers = { apikey: publishable, "Content-Type": "application/json" };
@@ -462,6 +512,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
   }
   runningOp = op;
   busy = true;
+  syncMatchBar();
   poll.cancel();
   const seq = epoch,
     start = performance.now(),
@@ -603,6 +654,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     busy = false;
     const pending = queued;
     queued = null;
+    syncMatchBar();
     if (pending && (pending.op!=="cancel" || (pending.args.id===game?.id && game.waiting && !game.result)) &&
         (visible || (trackingSearch() && pending.op==="cancel")) && pending.epoch === epoch) {
       pre.clear();
@@ -644,23 +696,89 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     refreshDue = false;
   }
 }
-let gameFlags = {}, flagsFor = null;
-async function loadMatchFlags(data) {
-  const match = flagsFor = data.id;
+let gameFlags = {}, flagsFor = null, cards301 = new Map(), avatar301;
+function loadMatchFlags(data) {
+  flagsFor = data.id;
   gameFlags = {};
-  const flags = await window.academyFlags?.([data.white,data.black]) || {};
-  if (match !== game?.id || flagsFor !== match || data.waiting) return;
-  gameFlags = flags;
+  const cards = cards301 = new Map();
   paintNames(data);
+  window.academyFlags?.([data.white,data.black]).then(flags=>{
+    if(cards !== cards301 || game?.id !== data.id) return;
+    gameFlags = flags || {};
+    paintNames(game);
+  }).catch(()=>{});
+  for(const handle of [data.white,data.black]) refreshCard301(handle);
 }
+
+async function refreshCard301(handle) {
+  if(!handle || /^guest/i.test(handle) || !signedIn()) return;
+  const cards = cards301, match = flagsFor, owner = window.academyLocalProfile;
+  const previous = cards.get(handle);
+  try {
+    const [{rpc},{avatar113}] = await Promise.all([
+      import("./gallery.js?v=123"), import("./player113.js?v=125")
+    ]);
+    avatar301 = avatar113;
+    const person = await rpc("academy_chat113",{op:"person",payload:{handle}});
+    if(person?.handle?.toLowerCase() !== handle.toLowerCase()) throw Error();
+    if(cards.get(handle) !== previous) return;
+    cards.set(handle, person);
+  } catch {
+    if(!previous || cards.get(handle) !== previous) return;
+    cards.set(handle,{...previous,status:null});
+  }
+  if(cards === cards301 && match === game?.id && owner === window.academyLocalProfile && !game.waiting)
+    paintNames(game);
+}
+
+function connection301(node, label, state) {
+  const dot = node.querySelector(".signal301");
+  if(!dot || dot.dataset.state === state) return;
+  dot.dataset.state = state;
+  dot.title = label;
+  dot.setAttribute("aria-label",label);
+}
+
 function paintNames(current) {
   const white=current.side==="w", mine=white?current.white:current.black, other=white?current.black:current.white;
   const flags=flagsFor===current.id ? gameFlags : {};
-  el("opName").replaceChildren(window.academyFlag(flags[other]),other+" · "+sideName(white?"b":"w"));
+  function span(cls,text=""){
+    const node=document.createElement("span");
+    node.className=cls;
+    node.textContent=text;
+    return node;
+  }
+  function seat(node,handle,color,self){
+    const card=flagsFor===current.id ? cards301.get(handle) : null;
+    const face=span("portrait301");
+    const dot=span("signal301");
+    dot.setAttribute("role","img");
+    face.append(avatar301 ? avatar301(handle,card?.avatar) : span("face113",handle?.[0] || "?"),dot);
+    const details=span("details301"), line=span("handle301"), info=span("info301");
+    // Academy achievements and user-selected titles are not federation credentials.
+    if(["GM","IM","FM"].includes(card?.verified_fide_title))
+      line.append(span("badge301",card.verified_fide_title));
+    line.append(span("name301",handle || (self?"You":"Opponent")));
+    const rating=card?.rating ?? (self ? lobbyRating : null);
+    info.append(span("side301",sideName(color)),span("elo301",Number.isFinite(rating)?String(rating):"—"),
+      window.academyFlag(flags[handle] || card?.region));
+    details.append(line,info);
+    node.replaceChildren(face,details);
+    node.dataset.side=color;
+    if(self){
+      const state=el("matchConnection146").dataset.state || "idle";
+      connection301(node,el("connectionMode146").textContent || "Connection unknown",state);
+    } else {
+      const status=card?.status;
+      const label=({online:"Online",away:"Away",playing:"In game",offline:"Offline"})[status];
+      connection301(node,label?"Last reported presence: "+label:"Presence unavailable",label?status:"unknown");
+    }
+  }
+  seat(el("opName"),other,white?"b":"w",false);
   el("opName").disabled=!other||/^guest/i.test(other);
   el("opName").dataset.opponent88=el("opName").disabled?"":other;
   el("opName").title=el("opName").disabled?"":"View "+other+"’s record";
-  el("myName").replaceChildren(window.academyFlag(flags[mine]),"You · "+sideName(current.side));
+  seat(el("myName"),mine,current.side,true);
 }
 // Home has just received the lobby response. The automatic live-game
 // restore runs synchronously during this event. Never reuse it on a later
@@ -818,6 +936,10 @@ function showGame(next, latency, measurement={}) {
     changed = switched || game.version !== next.version;
   if (changed) {
     syncBoard(next);
+    if(switched || next.result || next.waiting) restoreHistory();
+    browsing=null;
+    analysis=next.result && next.moves.length ? analysisTree(confirmedMoves) : null;
+    if(analysis)renderedNotation=null;
     if (switched) liveRoot.querySelector(".mateCrown")?.remove();
     lastHintRead = -Infinity;
   }
@@ -879,6 +1001,11 @@ function showGame(next, latency, measurement={}) {
   el("clockInfo").hidden = waiting;
   el("match").hidden = false;
   el("lobby").hidden = true;
+  // Only a fresh pairing or a new board. Polls and restored positions stay still.
+  if (live() && (paired || (switched && !game.moves.length)) &&
+      !document.hidden && window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches) {
+    el("boardPanel").animate?.([{opacity: .72}, {opacity: 1}], {duration: 165, easing: "ease-out"});
+  }
   if (paired || switched) el("match").scrollIntoView({block:"start"});
   if (!window.inMatch && live() && game.seconds<86400) window.dispatchEvent(new Event("liveStart"));
   if ((paired || switched) && live() && game.seconds>=86400) window.dispatchEvent(new Event("dailyMatchStarted125"));
@@ -916,15 +1043,11 @@ function showGame(next, latency, measurement={}) {
       if(prepared)materialFrame=requestAnimationFrame(renderMaterial);
       else renderMaterial();
     }
-    el("liveMoves").textContent = notation.join(" ");
-    // Reading scrollHeight here forced a layout before the premove could go out.
-    cancelAnimationFrame(scrollMovesFrame);
-    scrollMovesFrame = requestAnimationFrame(() => {
-      const moves = el("liveMoves");
-      if (game?.id === next.id) moves.scrollTop = moves.scrollHeight;
-    });
+    renderScore();
   }
   if (game.waiting) {
+    delete el("myName").dataset.side;
+    delete el("opName").dataset.side;
     el("opName").textContent="Waiting for opponent";
     el("opName").disabled=true;
     el("opName").title=el("opName").dataset.opponent88="";
@@ -968,7 +1091,7 @@ function showGame(next, latency, measurement={}) {
   const priorCancel = !switched && publicSearch99(game) && actions.querySelector("[data-cancel99]");
   if (!priorCancel && !keepLiveControls) actions.replaceChildren();
   if(game.seconds>=86400 && !game.result && !keepLiveControls)button(actions,"Back to Daily games",()=>run("lobby"));
-  const act=op=>{if(game?.id===next.id){if(live()&&inputBlocked()){status("Reconnect to confirm the position first.");return;}run(op,{id:game.id,version:game.version});}};
+  const act=op=>{if(game?.id===next.id && actions.dataset.liveKey148===controlsKey){if(live()&&inputBlocked()){status("Reconnect to confirm the position first.");return;}run(op,{id:game.id,version:game.version});}};
   if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
     el("sharing").hidden = true;
     el("shareUrl").value = "";
@@ -994,14 +1117,16 @@ function showGame(next, latency, measurement={}) {
       window.academyResult({
         position: board, board: el("liveBoard"), side: myColor,
         opponent: el("opName").dataset.opponent88,
+        players:{w:game.white,b:game.black}, delta:game.rated?game.delta:null,
         result: game.result, reason: game.reason, announce: endedNow,
         replay: () => act("rematch"), rematch: true,
-        review: game.moves.length ? review : null,
+        review: game.moves.length ? ply=>review(ply) : null,
         alternate: ["New game", () => run("lobby")],
         extra: game.rated ? (d >= 0 ? "+" : "") + d + " " + (game.pool || "Academy") + " Elo" : "",
       });
-      button(actions, "Offer rematch", () => act("rematch"));
-      if (game.moves.length) button(actions, "Review game", review);
+      matchBar(actions, game, act);
+      if (game.moves.length) button(actions, "Review game", review).dataset.review300="";
+      if(game.moves.length)button(actions,"Moves",openHistory).type="button";
       button(actions, "Save PGN", download);
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
       const headline = game.result==="1/2-1/2"?"Draw":game.result===(myColor==="w"?"1-0":"0-1")?"Victory":"Defeat";
@@ -1040,15 +1165,10 @@ function showGame(next, latency, measurement={}) {
       (board.turn() === myColor ? "Your move" : "Opponent’s move") +
       (board.isCheck() ? " · Check" : "");
     if (!keepLiveControls) {
-    if (game.offer === "received") {
-      button(actions, "Accept draw", () => act("accept"));
-      button(actions, "Decline draw", () => act("decline"));
-    } else if (game.offer === "sent")
-      button(actions, "Withdraw draw", () => act("decline"));
-    else button(actions, "Offer draw", () => act("offer"));
-    button(actions, "Resign", () => {
-      if (confirm("Resign this game?")) act("resign");
-    });
+      matchBar(actions, game, act);
+      const historyAction=button(actions,"Moves",openHistory);
+      historyAction.type="button";
+      historyAction.dataset.history="";
     }
   }
   tick();
@@ -1069,8 +1189,8 @@ function pgn() {
   );
   return board.pgn();
 }
-function review() {
-  window.academyReview(pgn(), game.side, game.rated===false?game.id:undefined,game.id);
+function review(ply) {
+  window.academyReview(pgn(), game.side, game.rated===false?game.id:undefined,game.id,Number.isInteger(ply)?ply:undefined);
 }
 function download() {
   const a = document.createElement("a");
@@ -1099,6 +1219,17 @@ async function showSkill299(id, target) {
     target.title="Rating deviation measures uncertainty. A smaller number means a more established rating.";
   } catch { /* Results and Elo remain available when the optional report is offline. */ }
 }
+function matchTime(ms, daily, running = true) {
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  if (daily && seconds >= 3600)
+    return Math.floor(seconds / 86400)+"d "+Math.floor(seconds % 86400 / 3600)+"h "+Math.floor(seconds % 3600 / 60)+"m";
+  // Show completed tenths on the running side. A nonzero clock must never read 0:00.
+  if (running && ms > 0 && ms < 10000) {
+    const tenths = Math.max(1, Math.floor(ms / 100));
+    return "0:" + String(Math.floor(tenths / 10)).padStart(2, "0") + "." + tenths % 10;
+  }
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
 function tick() {
   if (!visible || !game || document.hidden) return;
   updateConnection();
@@ -1112,11 +1243,13 @@ function tick() {
       (color === "w" ? game.white_ms : game.black_ms) -
       (running ? instant299 - displayedAt
         : preview && color === game.side ? previewAt - displayedAt : 0);
-    const time = Math.max(0, Math.ceil(ms / 1000));
-    const clockText = running && ms>0 && ms<10000 ? "0:0"+Math.floor(ms/1000)+"."+Math.floor(ms%1000/100) : game.seconds>=86400 && time>=3600 ? Math.floor(time/86400)+"d "+Math.floor(time%86400/3600)+"h "+Math.floor(time%3600/60)+"m" : Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
+    const clockText = matchTime(ms, game.seconds >= 86400, running);
+    clock.classList.toggle("dailyTime", clockText.includes("d"));
+    clock.classList.toggle("criticalTime", !!running && ms > 0 && ms < 5000);
+    if (clock.role !== "timer") clock.role = "timer";
     if (clock.textContent !== clockText) clock.textContent = clockText;
     clock.classList.toggle("running", !!running);
-    clock.classList.toggle("low", !!running && time <= 10);
+    clock.classList.toggle("low", !!running && ms <= 10000);
     const warning=!!running && ms>0 && ms<30000;
     if(warning && color===game.side && clock.dataset.warned!==game.id){
       clock.dataset.warned=game.id;
@@ -1142,14 +1275,18 @@ function scheduleClock299(){
   tick();
   const playing=visible && !document.hidden && live() && !preview;
   const left=playing ? (board.turn()==="w"?game.white_ms:game.black_ms)-(performance.now()-displayedAt) : Infinity;
-  const delay=playing && left>0 && left<=10000 ? 100 : playing || preview ? 200 : 750;
-  if (delay!==cadence299) {
+  // Align updates to the next displayed boundary even after a delayed callback.
+  const nextBoundary = left <= 10000 ? Math.floor(left % 100) + 1 : Math.ceil(left % 1000 || 1000);
+  const delay = playing && left > 0
+    ? Math.min(200, nextBoundary, Math.ceil(left))
+    : playing || preview ? 200 : 750;
+  if (delay !== cadence299) {
     clearInterval(timer299);
-    cadence299=delay;
-    timer299=setInterval(scheduleClock299,delay);
+    cadence299 = delay;
+    timer299 = setInterval(scheduleClock299, delay);
   }
 }
-let cadence299=200, timer299=setInterval(scheduleClock299,cadence299);
+let cadence299 = 200, timer299 = setInterval(scheduleClock299, cadence299);
 function playComputer(){
   if (window.inMatch || game?.waiting || busy) return;
   if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;
@@ -1161,12 +1298,200 @@ function playComputer(){
   el("arena").scrollIntoView({block:"start"});
 }
 el("instantAI").onclick=el("galleryAI").onclick=playComputer;
+// Browsing uses a detached position. Clocks and game actions still use board.
+let browsing = null;
+const score = el("liveMoves");
+score.setAttribute("role","group");
+score.setAttribute("aria-label","Game moves");
+const historyPanel=score.parentElement;
+const homeSlot=document.createComment("move history");
+historyPanel.before(homeSlot);
+const sheet=document.createElement("dialog");
+sheet.className="moveSheet";
+sheet.setAttribute("aria-label","Move history");
+el("match").append(sheet);
+const dismissHistory=button(sheet,"Close",()=>sheet.close());
+dismissHistory.type="button";
+function restoreHistory(){
+  if(sheet.open)sheet.close();
+  if(historyPanel.parentElement===sheet)homeSlot.after(historyPanel);
+}
+sheet.addEventListener("close",()=>{if(!sheet.open)restoreHistory()});
+function openHistory(){
+  if(browsing && !analysis){jumpToMove(notation.length-1);return}
+  sheet.prepend(historyPanel);
+  sheet.showModal();
+  markScore(plyNow()-1);
+}
+const returnButton = button(score.previousElementSibling,"Back to live",()=>analysis?resetLine.click():jumpToMove(notation.length-1));
+returnButton.type="button";
+returnButton.hidden=true;
+const heading = document.createElement("span");
+heading.className="scoreHeading";
+heading.innerHTML="<span>#</span><span>White</span><span>Black</span>";
+
+let analysis=null;
+const tools=document.createElement("div");
+tools.className="scoreTools";
+tools.hidden=true;
+score.after(tools);
+function nav(label,fn){
+  const b=button(tools,label,fn);
+  b.type="button";
+  return b;
+}
+function stepTo(ply){
+  if(analysis){
+    const path=analysis.line();
+    showNode(path[Math.max(0,Math.min(path.length-1,ply))]);
+  }else if(notation.length){
+    jumpToMove(Math.max(-1,Math.min(notation.length-1,ply-1)));
+  }
+}
+function plyNow(){return analysis ? analysis.current.ply : browsing ? browsing.index+1 : notation.length}
+const first=nav("Start",()=>stepTo(0));
+const back=nav("Previous",()=>stepTo(plyNow()-1));
+const forward=nav("Next",()=>stepTo(plyNow()+1));
+const last=nav("End",()=>stepTo(Infinity));
+const choicesBox=document.createElement("select");
+choicesBox.setAttribute("aria-label","Play a variation");
+tools.append(choicesBox);
+choicesBox.onchange=()=>{
+  if(!analysis || !game?.result || !choicesBox.value)return;
+  analysis.play(choicesBox.value);
+  showNode(analysis.current);
+};
+const resetLine=nav("Main line",()=>{
+  if(!analysis)return;
+  analysis.reset();
+  showNode(analysis.current);
+});
+historyPanel.addEventListener("keydown",e=>{
+  if(e.target===choicesBox || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return;
+  const target={ArrowLeft:plyNow()-1,ArrowRight:plyNow()+1,Home:0,End:Infinity}[e.key];
+  if(typeof target!=="number")return;
+  e.preventDefault();
+  stepTo(target);
+});
+function refreshTools(){
+  const ply=plyNow();
+  const path=analysis?.line();
+  tools.hidden=!notation.length;
+  first.disabled=back.disabled=ply===0;
+  last.disabled=forward.disabled=ply===(path?path.length-1:notation.length);
+  choicesBox.hidden=resetLine.hidden=!analysis;
+  if(!analysis)return;
+  const legal=analysis.position().moves();
+  choicesBox.replaceChildren(new Option(legal.length?"Try another move…":"Game over",""));
+  choicesBox.disabled=!legal.length;
+  for(const san of legal){
+    const known=analysis.current.children.find(n=>n.move.san===san);
+    const suffix=!known?"":analysis.main[known.ply]===known?" · played":" · saved line";
+    choicesBox.add(new Option(san+suffix,san));
+  }
+}
+function showNode(node){
+  if(!analysis || !game?.result)return;
+  analysis.select(node);
+  const path=analysis.line();
+  browsing=node===analysis.main.at(-1)?null:
+    {index:node.ply-1,position:analysis.position(),move:node.move};
+  paint();
+  window.material85?.("live",path.slice(1,node.ply+1).map(n=>n.move),game.side,browsing?.position||board);
+  score.replaceChildren(heading);
+  for(const n of path.slice(1)){
+    const i=n.ply-1;
+    const played=n===analysis.main[n.ply];
+    const cell=scoreCell(i,played?notation[i].replace(/^\d+\. /,""):n.move.san,()=>showNode(n));
+    if(!played)cell.dataset.alternate="";
+  }
+  for(const parent of path){
+    if(parent.children.length<2)continue;
+    const group=document.createElement("div");
+    group.className="scoreBranches";
+    for(const child of parent.children){
+      if(child===path[child.ply])continue;
+      const prefix=Math.ceil(child.ply/2)+(child.ply%2?". ":"... ");
+      const b=button(group,prefix+child.move.san+(analysis.main[child.ply]===child?" · Main":" · Variation"),()=>showNode(child));
+      b.type="button";
+    }
+    score.querySelector('[data-ply="'+Math.min(path.length-2,childRowEnd(parent))+'"]').after(group);
+  }
+  markScore(node.ply-1);
+  if(sheet.open)restoreHistory();
+  else (score.querySelector('[aria-current]')||forward).focus({preventScroll:true});
+}
+function childRowEnd(parent){return parent.ply+(parent.ply%2?0:1)}
+
+function jumpToMove(index){
+  if(analysis){stepTo(index+1);return}
+  if (!game || preview || (index!==-1 && !confirmedMoves[index])) return;
+  cancelPickup();
+  selected="";
+  pre.waiting(false);
+  pre.clear();
+  browsing = index===notation.length-1 ? null :
+    {index, position:index<0?new Chess():new Chess(confirmedMoves[index].after),move:confirmedMoves[index]};
+  paint();
+  window.material85?.("live",browsing ? confirmedMoves.slice(0,index+1) : confirmedMoves,
+    game.side,browsing?.position || board);
+  markScore(index);
+  if(sheet.open){restoreHistory();return}
+  (score.querySelector('[aria-current="step"]')||forward).focus({preventScroll:true});
+}
+function markScore(index){
+  refreshTools();
+  if(index<0)score.scrollTop=0;
+  const toggle=el("gameActions").querySelector("[data-history]");
+  if(toggle){
+    toggle.textContent=browsing?"Back to live":"Moves";
+    toggle.setAttribute("aria-pressed",String(!!browsing));
+  }
+  returnButton.hidden=!browsing;
+  returnButton.textContent=game.result ? "Latest position" : "Back to live";
+  score.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const active=score.querySelector('[data-ply="'+index+'"]');
+  active?.setAttribute("aria-current","step");
+  cancelAnimationFrame(scrollMovesFrame);
+  if(active) scrollMovesFrame=requestAnimationFrame(()=>{
+    const box=score.getBoundingClientRect(), cell=active.getBoundingClientRect();
+    const top=box.top+heading.offsetHeight;
+    if(cell.top<top) score.scrollTop+=cell.top-top;
+    else if(cell.bottom>box.bottom) score.scrollTop+=cell.bottom-box.bottom;
+  });
+}
+let renderedNotation;
+function renderScore(){
+  if(renderedNotation!==notation){
+    renderedNotation=notation;
+    score.replaceChildren(heading);
+  }
+  for(let i=score.childElementCount-1;i<notation.length;i++){
+    scoreCell(i,notation[i].replace(/^\d+\. /,""),()=>jumpToMove(i));
+  }
+  markScore(notation.length-1);
+}
+function scoreCell(i,san,choose){
+    const number=Math.floor(i/2)+1;
+    const cell=button(score,san,choose);
+    cell.type="button";
+    cell.dataset.ply=i;
+    cell.setAttribute("aria-label",number+". "+(i%2?"Black":"White")+" "+san);
+    if(!(i%2)){
+      const label=document.createElement("span");
+      label.textContent=number+". ";
+      label.setAttribute("aria-hidden","true");
+      cell.prepend(label);
+    }
+    return cell;
+}
+
 let matingPreview=false;
 function paint() {
-  const position = preview || board;
+  const position = browsing?.position || preview || board;
   if(!position)return;
   const root = el("liveBoard"),
-    last = preview ? previewMove : game.moves.at(-1);
+    last = browsing ? browsing.move?.lan : preview ? previewMove : game.moves.at(-1);
   const flipped = game.side === "b";
   if (root.dataset.orientation !== String(flipped) || root.children.length !== 64) {
     root.replaceChildren();
@@ -1175,7 +1500,7 @@ function paint() {
   el("upgrade").replaceChildren();
   const targets = selected ? choices : [];
   const from = last?.slice(0,2), to = last?.slice(2,4);
-  if (!game.result) root.querySelector(".mateCrown")?.remove();
+  if (browsing || !game.result) root.querySelector(".mateCrown")?.remove();
   for (let i = 0; i < 64; i++) {
     const j = game.side === "b" ? 63 - i : i,
       s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
@@ -1205,15 +1530,16 @@ function paint() {
     if (b.className !== squareClass) b.className = squareClass;
   }
   window.ground233?.(root,position,flipped,{from,to},{
-    locked:!live(),passthrough:live() && position.turn()!==game.side,
+    locked:!!browsing || !live(),passthrough:!browsing && live() && position.turn()!==game.side,
     selected:position.turn()===game.side ? pre.source() || selected : ""
   });
-  window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
+  window.academyMark(root,browsing ? browsing.move : lastPlayed,preview || browsing ? "" : lastBrilliant);
   // Results come from the server. Avoid generating all legal moves on each repaint.
-  if(!live() || (preview&&matingPreview))pre.waiting(false);
+  if(browsing || !live() || (preview&&matingPreview))pre.waiting(false);
   else if(position.turn()!==game.side)pre.waiting(true);
 }
 function sendMove(m) {
+  if(browsing)return;
   const at=performance.now();
   if (inputBlocked() || preview || !live() || board.turn() !== game.side || !canSend()) return;
   // Both input paths supply a legal verbose chess.js Move. Drop stale
@@ -1265,6 +1591,7 @@ function takeReply() {
   return reply;
 }
 function pressSquare(square) {
+  if(browsing)return null;
   if (!live() || !visible || inputBlocked()) return null;
   const g = preview || board, own = g.get(square)?.color === game.side;
   const waiting = g.turn() !== game.side;
@@ -1283,6 +1610,7 @@ function pressSquare(square) {
   return context;
 }
 function releaseSquare(start, square) {
+  if(browsing)return;
   if (!live() || !visible || inputBlocked() || start.id !== game.id || start.side !== game.side) return;
   const g = preview || board, p = g.get(start.from);
   const delta = game.moves.length + Number(!!preview) - start.ply;
@@ -1309,6 +1637,7 @@ function releaseSquare(start, square) {
   tap(square);
 }
 function tap(square) {
+  if(browsing)return;
   if(inputBlocked())return;
   if(live() && (preview||board).turn()!==game.side){
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
@@ -1419,12 +1748,14 @@ window.addEventListener("visit", ({ detail }) => {
   }
 });
 window.addEventListener("offline",()=>{
+  syncMatchBar();
   if(live()){
     restrictUntilSnapshot();
     status("Offline. Server clock continues; reconnect to sync the game.");
   }
 });
 window.addEventListener("online", () => {
+  syncMatchBar();
   if(live())restrictUntilSnapshot();
   nextSocketAt = 0;
   searchBadge();
@@ -1514,7 +1845,11 @@ el("refreshActivity").addEventListener("click",()=>{
   royalCounts();
 });
 window.addEventListener("online",royalCounts);
-royalCounts();setInterval(royalCounts,45000);
+royalCounts();setInterval(()=>{
+  royalCounts();
+  if(!document.hidden && navigator.onLine && window.inMatch && live() && game.id===flagsFor)
+    refreshCard301(game.side==="w"?game.black:game.white);
+},45000);
 window.addEventListener("identityChanged",()=>{
   presenceEpoch++;
   checking=false;

@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "299";
+const cacheName = prefix + "308";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -64,7 +64,7 @@ const files = [
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
-  "move-coach.js?v=176", "navigation.js?v=273", "online.js?v=125", "speed196.js", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=273", "online.js?v=125", "score-lines.js", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=234", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",
@@ -98,7 +98,7 @@ const files = [
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
   "activity.js", // Refresh the post-match invitation handler with this worker.
-  "fit203.js","fit203.css", // Refresh the mobile match controls for returning players.
+  "online.js","fit203.js","fit203.css", // Refresh the mobile match controls for returning players.
   "public291.css","support291.js","first-mate291.js","home268.css", "home268.js", "academy269.css", "workspace269.css", "assets/gm268-mark.svg",
   "assets/gm268-dm-sans-normal.woff2","assets/gm268-newsreader-normal.woff2","assets/gm268-newsreader-italic.woff2",
   "growth240.css",

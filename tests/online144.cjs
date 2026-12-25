@@ -36,7 +36,8 @@ async function main(){
   let loseQueueFor=null;
   const queueWrites=[];
   try{
-    async function player(who,transfer=false){
+    async function player(who,transfer=false,match=paired){
+      const ownSide=who===1?match.side:(match.side==='w'?'b':'w');
       const touch=transfer?who!==black:who===black;
       const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:1365,height:850},hasTouch:touch,reducedMotion:'reduce',serviceWorkers:'block'});
       const user={id:'00000000-0000-4000-8000-00000000014'+who,email:'player'+who+'@fixture.invalid',email_confirmed_at:new Date().toISOString()};
@@ -55,6 +56,11 @@ async function main(){
         const send=(json,status=200)=>route.fulfill({json,status,headers});
         if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
         if(!url.hostname.endsWith('.supabase.co'))return route.abort();
+        if(url.pathname.endsWith('/academy_chat113') && req.method()==='POST' && req.postDataJSON().op==='person'){
+          const {handle}=req.postDataJSON().payload;
+          return send({handle,rating:handle===paired.white?1521:1498,status:'playing',region:'US',
+            verified_fide_title:handle===paired.white?'FM':null,title:'GM'});
+        }
         if(url.pathname.endsWith('/academy_admin_summary'))return send(staff.enabled?{
           role:'admin',online:2,members:2,playing:0,waiting:0,newAccounts:0,synced:0,accounts:2,profiles:2,saved:0,
           results:{today:1,total:1,rated:1,draws:0,mates:1,timeouts:0}
@@ -103,6 +109,20 @@ async function main(){
       assert.ok(layout.square&&layout.scroll<=layout.width+2,'Match board or page overflows');
       if(touch)assert.ok(layout.panel.top>=layout.board.bottom-2,'Touch controls overlap board');
       else assert.ok(layout.panel.left>=layout.board.right-2,'Match room overlaps board');
+      await page.locator('#opName .signal301[data-state="playing"]').waitFor();
+      for(const [seat,side] of [['myName',ownSide],['opName',ownSide==='w'?'b':'w']]){
+        const id=page.locator('#'+seat+'[data-side="'+side+'"]');
+        await id.locator('.flag80').waitFor();
+        assert.equal(await id.locator('.name301').textContent(),match[side==='w'?'white':'black']);
+        assert.equal(await id.locator('.elo301').textContent(),match[side==='w'?'white':'black']===paired.white?'1521':'1498');
+        assert.deepEqual(await id.locator('.badge301').allTextContents(),match[side==='w'?'white':'black']===paired.white?['FM']:[]);
+        assert.ok(await id.locator('.face113').isVisible());
+        assert.ok(await id.evaluate(n=>{
+          const rect=n.getBoundingClientRect(),clock=n.parentElement.querySelector('output').getBoundingClientRect();
+          return rect.left>=0 && clock.right<=innerWidth+1 && (rect.bottom<=clock.top+1 || rect.right<=clock.left+1);
+        }),'Player identity overlaps its clock');
+      }
+      console.log('PASS identities, colors, flags, verified badge, presence and clock layout',touch?'touch':'desktop');
       fs.mkdirSync('test-artifacts',{recursive:true});
       await page.screenshot({path:'test-artifacts/match-desk-'+(touch?'mobile':'desktop')+'.png',fullPage:true,animations:'disabled'});
       if(transfer)return {ctx,page,url,touch,staff};
@@ -173,6 +193,11 @@ async function main(){
     const tail=[[w,b,'d1h5','Qh5'],[b,w,'b8c6','Nc6'],[w,b,'f1c4','Bc4'],[b,w,'g8f6','Nf6'],[w,b,'h5f7','Qxf7#']];
     for(const [actor,other,uci,san] of tail){
       await move(actor,uci);await notation(actor,san);await notation(other,san);
+      if(uci!=='h5f7')for(const client of [actor,other]){
+        const clock=client===actor?'opTime':'myTime';
+        await client.page.waitForFunction(id=>document.getElementById(id).classList.contains('running') &&
+          document.querySelectorAll('#boardPanel .playerStrip output.running').length===1,clock);
+      }
       if(uci==='d1h5')await w.page.waitForFunction(()=>/Last move [0-9]+ ms/.test(document.getElementById('connectionDetail146').textContent));
     }
     assert.equal(await b.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -180,6 +205,16 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      const card=client.page.locator('#mateResult');
+      assert.equal(await card.locator('.finishPlayers .won').count(),1);
+      assert.equal(await card.locator('.finishGold').count(),0);
+      assert.ok(await card.getByRole('button',{name:'Rematch',exact:true}).isVisible());
+      assert.ok(await card.getByRole('button',{name:'View analysis',exact:true}).isVisible());
+      assert.ok(await card.getByRole('button',{name:'Close',exact:true}).isVisible());
+      await card.getByRole('button',{name:'Share result',exact:true}).waitFor();
+      await card.locator('.finishMoments button').filter({hasText:'Checkmate'}).waitFor({timeout:45000});
+      assert.equal(await card.locator('.finishPlayers span').filter({hasText:/%/}).count(),2);
+      assert.ok(await card.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
       const staffUI=client.page.locator('#adminPanel,#ticketInbox,#broadcast118,#fair126,#admin115');
       assert.equal(await staffUI.count(),0);
       client.staff.enabled=true;
@@ -230,6 +265,21 @@ async function main(){
       catch(e){console.log('Resume evidence',await client.page.evaluate(()=>({url:location.href,match:document.getElementById('match')?.hidden,net:document.getElementById('netState')?.textContent,lobby:document.getElementById('lobby')?.hidden,a2:document.querySelector('#liveBoard [data-square=a2]')?.dataset.pieceSignature,inMatch:window.inMatch})));throw e;}
       await client.page.locator('#gameActions').getByRole('button',{name:'Offer draw',exact:true}).waitFor();
     }
+    for (const {page} of [cw,cb]) {
+      const bar=page.locator('#gameActions .matchBar');
+      assert.deepEqual(await bar.locator('button').allTextContents(),['Resign','Offer draw','Rematch','Settings']);
+      assert.ok(await bar.getByText('Rematch',{exact:true}).isDisabled());
+      assert.ok(await bar.locator('button').evaluateAll(nodes=>nodes.every(node=>{
+        const box=node.getBoundingClientRect();
+        return box.width>=44 && box.height>=44 && box.left>=0 && box.right<=innerWidth &&
+          node.scrollWidth<=node.clientWidth && node.scrollHeight<=node.clientHeight;
+      })), 'Match controls fit the viewport and meet touch size');
+      await bar.getByText('Settings',{exact:true}).click();
+      await page.locator('#appearance233[open] [aria-label="Close"]').click();
+      page.once('dialog',dialog=>dialog.dismiss());
+      await bar.getByText('Resign',{exact:true}).click();
+      assert.ok(await page.evaluate(()=>window.inMatch));
+    }
     // A fallback read must not destroy a focused button or lose an Enter.
     const desktop=pages.get(white),other=pages.get(black);
     const actions=client=>client.page.locator('#gameActions');
@@ -250,7 +300,7 @@ async function main(){
     for(const [actor,otherClient,uci,san] of advance){
       if(uci==='a4a5'||uci==='h5h4'){
         const who=actor===desktop?white:black;
-        const fresh=await player(who,true);
+        const fresh=await player(who,true,casualPair);
         assert.notEqual(fresh.touch,actor.touch);
         await notation(fresh,'h5');
         const n=writes.length;
@@ -320,6 +370,22 @@ async function main(){
       assert.equal((await rpc(who,{op:'lobby'})).active,null);
     }
     console.log('PASS desktop and touch lost matchmaking acknowledgement recovery without duplicate queue writes.');
+    // Exercise the destructive path only in the disposable match database.
+    await rpc(0,{op:'queue',rated:false,seconds:180,inc:2});
+    const last=await rpc(1,{op:'queue',rated:false,seconds:180,inc:2});
+    await other.page.goto(other.url);
+    const bar=actions(other).locator('.matchBar');
+    other.page.once('dialog',dialog=>dialog.accept());
+    await bar.getByText('Resign',{exact:true}).click();
+    await other.page.locator('#mateResult[open]').waitFor();
+    assert.match((await rpc(1,{op:'read',id:last.id})).result,/^(1-0|0-1)$/);
+    await other.page.keyboard.press('Escape');
+    assert.ok(await bar.getByText('Resign',{exact:true}).isDisabled());
+    await bar.getByText('Rematch',{exact:true}).click();
+    await other.page.getByText('Waiting for rematch',{exact:true}).first().waitFor();
+    await actions(other).getByText('Cancel',{exact:true}).click();
+    await actions(other).getByText('Back to lobby',{exact:true}).waitFor();
+    console.log('PASS responsive match bar, settings, resignation confirmation and rematch request.');
     assert.deepEqual(errors,[]);
     console.log('PASS stable draw controls during polling, explicit underpromotion with Escape and focus restoration, casual draw, protected Elo.');
     console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, lost acknowledgement, offline recovery, reconnect, checkmate and frozen clocks.');

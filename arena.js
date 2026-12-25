@@ -657,7 +657,7 @@ try {
           reset();
           el("amode").focus();
         }],
-        review: last ? () => window.academyReview(g.pgn(), user) : null,
+        review: last ? ply => window.academyReview(g.pgn(), user,undefined,undefined,ply) : null,
       });
       const dialog=el("mateResult");
       if (newResult && dialog?.open && el("amode").value!=="free" && dialog.dataset.outcome==="win" && !dialog.querySelector("[data-win123]")) {
