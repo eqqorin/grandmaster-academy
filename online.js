@@ -1006,7 +1006,7 @@ function showGame(next, latency, measurement={}) {
         extra: game.rated ? (d >= 0 ? "+" : "") + d + " " + (game.pool || "Academy") + " Elo" : "",
       });
       button(actions, "Offer rematch", () => act("rematch"));
-      if (game.moves.length) button(actions, "Review game", review);
+      if (game.moves.length) button(actions, "Review game", review).dataset.review300="";
       button(actions, "Save PGN", download);
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
       const headline = game.result==="1/2-1/2"?"Draw":game.result===(myColor==="w"?"1-0":"0-1")?"Victory":"Defeat";

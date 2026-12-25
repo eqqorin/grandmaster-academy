@@ -128,13 +128,10 @@ html[data-play203] body > #closeMatch297:not([hidden]), body[data-focus84] > #cl
   top:env(safe-area-inset-top); left:max(6px,env(safe-area-inset-left)); right:auto;
 }
 html[data-play203] body #online #match[data-fit203]:has(#gameActions[data-live-key148]:not([data-live-key148=""])) .matchDesk191 >
-  :not(#closeMatch297,#resumeMatch297,#gameActions,#gameStatus,[data-draw-for=liveBoard]) {
+  :not(#closeMatch297,#resumeMatch297,#gameActions,#gameStatus) {
   display:none!important;
 }
-html[data-play203] body #online #match[data-fit203] .matchDesk191 > [data-draw-for=liveBoard] {
-  position:fixed; top:calc(2px + env(safe-area-inset-top)); left:calc(56px + env(safe-area-inset-left));
-  z-index:51; height:40px; min-height:40px; padding:3px 9px; font-size:13px;
-}
+
 html[data-play203] body main #online #match[data-fit203] #boardPanel .playerStrip {
   padding:1px 5px!important; min-height:40px; margin:0!important;
 }
@@ -153,6 +150,99 @@ html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
 @media(orientation:landscape) {
   html[data-play203] body main #online #match[data-fit203] > #boardPanel:has(.premoveBar:not([style*="display: none"])) {--reserve:154px!important}
 }
+
+#match :is(.format300,.settings300,.score300){display:none}
+#match .analysis300 summary{cursor:pointer;font-weight:650;padding:12px 0}
+#match .analysis300 p{font-size:14px;line-height:1.5}
+#match .analysis300 button{margin-top:10px}
+#match .surface233 cg-board.hover300::after{
+  content:"";position:absolute;pointer-events:none;left:var(--col300);top:var(--row300);
+  width:12.5%;height:12.5%;background:#fff2;box-shadow:inset 0 0 0 2px #fff5
+}
+#match #liveBoard .sq:hover{box-shadow:inset 0 0 0 2px #fff5}
+#match .surface233 cg-board square.last-move{background:#ffde396b}
+#match .surface233 cg-board square.check,#match #liveBoard .sq.check233{
+  outline:3px solid #de302d;outline-offset:-3px
+}
+@media(prefers-reduced-motion:no-preference){
+  #match .surface233 piece.fading{animation:fade300 155ms ease-out forwards}
+  @supports (transition-behavior:allow-discrete){
+    #match details::details-content{opacity:0;transition:opacity 160ms,content-visibility 160ms allow-discrete}
+    #match details[open]::details-content{opacity:1}
+  }
+  #match details[open]>:not(summary){animation:enter300 160ms ease-out}
+  #match .playerStrip output{transition:background-color 160ms,color 160ms}
+  @keyframes fade300{to{opacity:0}}
+  @keyframes enter300{from{opacity:0;translate:0 -3px}}
+}
+@media(min-width:981px){
+  html body[data-ui]:not([data-focus84]) main #online #match.layout:not([hidden],[data-minimized],[data-fit203]):has(.resizeBox123):has(#sharing[hidden]):has(#searchRange85[hidden]){
+    display:grid!important;
+    grid-template-columns:minmax(166px,1fr) minmax(0,2.8fr) minmax(246px,1.32fr)!important;
+    grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto auto;
+    gap:0 16px!important;align-items:start;margin-inline:auto;
+    max-width:1460px;
+    --shadow300:0 5px 18px #00000017;
+    & > #boardPanel{display:contents!important}
+    & .format300{
+      display:block;grid-area:1/1/2/3;align-self:center;padding:16px 0;
+      font-size:16px;letter-spacing:.01em
+    }
+    & #matchConnection146{grid-area:1/3;margin:4px 36px 12px 0}
+    & .playerStrip{
+      grid-column:1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:12px;padding:16px;
+      border-radius:10px;background:var(--ui-panel)!important;box-shadow:var(--shadow300)
+    }
+    & .playerStrip [data-appearance233],& :is(.matchTitle191,#rules,#liveMoves){display:none!important}
+    & :is(#opName,#myName){max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+    & .playerStrip output{
+      grid-column:1;width:100%;text-align:center;box-sizing:border-box;letter-spacing:-.04em;
+      font-size:clamp(22px,2.2vw,36px);font-variant-numeric:tabular-nums;padding:10px 4px;border-radius:8px
+    }
+    & #liveBottom85 + .playerStrip{grid-row:6}
+    & .taken85{grid-column:1;grid-row:3;height:auto;overflow-wrap:anywhere;padding:6px}
+    & #liveBottom85{grid-row:5}
+    & #boardPanel > .resizeBox123{grid-area:2/2/7/3;align-self:start;min-width:0;width:100%;margin:0!important}
+    & #liveBoard{
+      width:min(100%,var(--boardSize123,max(320px,100dvh - 216px)))!important;
+      max-width:100%!important;aspect-ratio:1;margin:0 auto!important;box-shadow:var(--shadow300)
+    }
+    & #upgrade{grid-area:7/2}
+    & #boardPanel > .premoveBar{grid-area:8/1/9/3}
+    & .matchDesk191{
+      grid-area:2/3/9/4;max-height:max(430px,100dvh - 216px);overflow:auto;display:flex;flex-wrap:wrap;align-content:start;
+      align-items:center;gap:10px;padding:16px!important;box-shadow:var(--shadow300)!important
+    }
+    & .matchDesk191 > :is(h3,details,small,.matchHistory191,#gameActions,.settings300){
+      flex:1 1 100%;min-width:0;margin:0!important
+    }
+    & #gameStatus{order:-2;font-size:18px}
+    & .matchHistory191{order:-1;padding:12px;min-height:108px}
+    & .score300{display:block;margin:0;padding:0;max-height:clamp(114px,23vh,300px);overflow:auto}
+    & .score300:empty::before{content:"Waiting for the first move";font-size:13px}
+    & .score300 li{display:grid;grid-template-columns:36px 1fr 1fr;align-items:center;font-variant-numeric:tabular-nums}
+    & .score300 span{padding:6px 4px}
+    & .score300 li span:first-child{opacity:.72}
+    & .score300 li:last-child span:last-child{background:color-mix(in srgb,var(--ui-accent) 23%,transparent);border-radius:6px;font-weight:700}
+    & #gameActions{order:3;display:flex;gap:8px;flex-wrap:wrap}
+    & #gameActions button{flex:1;min-height:44px}
+    & .settings300{display:block;order:4;min-height:44px}
+    & .clock300{order:5;font-size:13px}
+    & .clock300 summary{cursor:pointer}
+    & .matchDesk191 > button:not(.settings300){font-size:13px;padding-inline:6px;flex:1 1 42%}
+    & #gameActions button{font-size:14px;padding-inline:6px}
+    & #gameActions{position:sticky;bottom:0;z-index:1;background:var(--ui-panel)}
+  }
+}
+
+#appearance233 .annotation300{margin:8px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#appearance233 .annotation300 small{flex:1 1 160px}
+#match:has(#liveBoard[data-drawing]) :is([data-appearance233],.settings300){outline:3px solid #eab308}
+html[data-play203] #match:has(#liveBoard[data-drawing])::before{
+  content:"Tap two squares";position:fixed;top:calc(12px + env(safe-area-inset-top));
+  left:58px;font-size:13px;pointer-events:none
+}
+
 
 /* Keep board squares and clocks outside control feedback. */
 @media (prefers-reduced-motion: no-preference) {
