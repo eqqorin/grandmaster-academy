@@ -417,8 +417,6 @@ async function followRanked286(){
  finally{read286=false}
 }
 setInterval(followRanked286,3000);
-document.addEventListener('visibilitychange',followRanked286);
-window.addEventListener('online',followRanked286);
 async function server(action, uci = null) {
   if (busy) return;
   const ticket = epoch;

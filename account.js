@@ -389,8 +389,8 @@ const info = (s) => {
 };
 // Automatic saves use the existing revision-checked RPC. Never overwrite
 // a remote revision that this device has not explicitly loaded.
-let initial286=null;
 let syncBase = null, syncOwner = null, syncing = false;
+let initial286=null;
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value !== null && typeof value === "object")
@@ -399,7 +399,7 @@ function canonical(value) {
 }
 const syncJSON = value => JSON.stringify(canonical(value));
 
-function resetAutoSync() { syncBase = null; syncOwner = null; }
+function resetAutoSync() { initial286=null; syncBase = null; syncOwner = null; }
 function pristine(data) {
   if(data.training85 && Object.keys(data.training85).some(k=>!["ratings85"].includes(k)))return false;
   const emptyObject = v => obj(v) && Object.keys(v).length === 0;
@@ -758,6 +758,7 @@ function applyLive286(owner,old){
   if(comparable(next)!==comparable(cloud))soon85();
   return true;
 }
+// Recheck on return and while any signed-in screen remains visible.
 async function checkDashboard() {
   if (window.inMatch||syncing||!syncOwner||remote===undefined||!navigator.onLine||document.hidden||
      syncOwner!==session?.user?.id||syncOwner!==window.academyLocalProfile)return;
