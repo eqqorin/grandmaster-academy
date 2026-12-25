@@ -149,7 +149,7 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth,headers,tempora
  }else put(body,"p","No move clocks recorded. Time pressure is unknown.");
  put(body,"p","Before seeing the line, recall your intention. Did you stop calculating after finding a check or assume a trade was forced?");
  if(games.length)put(body,"p",patterns.length?"My Coach · "+patterns.map(([t,n])=>t+" in "+n+" of "+games.length+" recent reviews").join(" · "):"No repeated theme yet across "+games.length+" recent reviews.");
- put(body,"strong",lesson.skill+" · 10 minutes a day");
+ put(body,"strong",lesson.skill+" · up to 10 minutes a day");
  const main=rows[lesson.moments[0]?.ply-1]||own[0];
  const end=own.find(ending), mid=own.find(r=>+r.turn>10&&!ending(r));
  const days=[
@@ -162,6 +162,7 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth,headers,tempora
   [main,"Retry without arrows. Score one point each for the move, the reply and the follow-up. Repeat below 3/3."]
  ];
  const bar=put(p,"div",null,"bar"),progress=put(bar,"strong"),done=new Set();
+ const why=put(p,"small");why.hidden=temporary;
  const nav=put(p,"div",null,"days288");
  let current=0;
  const buttons=days.map((_,i)=>button(nav,String(i+1),()=>choose(i)));
@@ -187,6 +188,7 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth,headers,tempora
     if(closed||!row)return;
     done.clear();row.done.forEach((v,i)=>{if(v)done.add(i)});
     row.tasks.forEach((t,i)=>{descriptions[i].textContent=t});
+    why.textContent=row.reason;
     status.textContent=row.status;choose(current);
    }
   })).then(link=>{

@@ -63,8 +63,9 @@ async function check(browser,w,homeOnly=false,handoff=null){
       const {player,key289,lessons,caption,day_no,checked,expected}=req.postDataJSON();
       assert.equal(user.id,player);assert.equal(lessons.length,7);
       const row=account289.weeks.get(key289)||{owner:player,plan_id:key289,title:caption,tasks:lessons,
-        done:Array(7).fill(false),versions:Array(7).fill(0),revision:1,modified:new Date().toISOString()};
+        done:Array(7).fill(false),versions:Array(7).fill(0),revision:1,started_at:new Date(Date.now()-2.5*86400000).toISOString(),finished:Array(7).fill(null),modified:new Date().toISOString()};
       if(day_no&&row.versions[day_no-1]===expected){
+        row.finished[day_no-1]=checked?lessons[day_no-1]:null;
         row.done[day_no-1]=checked;row.versions[day_no-1]++;row.revision++;
       }
       account289.weeks.set(key289,row);json=row;
@@ -1602,6 +1603,7 @@ try{
       const panel=pc.locator('.training288');
       const count=async n=>phone.locator('#weekCount289').filter({hasText:n+' / 7 complete'}).waitFor({timeout:15000});
       await count(0);
+      await phone.locator('#weekWhy290').filter({hasText:'2 missed days'}).waitFor();
       await phone.locator('#weekSync289').filter({hasText:'Live'}).waitFor();
       await panel.getByText('Mark day complete',{exact:true}).click();
       await count(1);
@@ -1622,6 +1624,33 @@ try{
       assert.deepEqual([...live.weeks.values()][0].done,[true,false,false,false,false,false,true]);
       await pc.evaluate(()=>window.page('coach'));
       await pc.locator('#weekCount289').filter({hasText:'2 / 7 complete'}).waitFor();
+      const saved=[...live.weeks.values()][0].finished[0];
+      assert.match(saved,/3-minute catch-up/);
+      for(const client of [phone,pc]){
+        const why=client.locator('#weekWhy290');
+        await why.filter({hasText:'1 missed day'}).waitFor();
+        const next=client.locator('#weekNext290');
+        if(await next.isVisible())await next.click();
+        const task=client.locator('#weekTask289');
+        await task.filter({hasText:'Day 2 ·'}).waitFor();
+        const old=await client.evaluate(()=>{
+          const owner=window.academyLocalProfile,key='gm84:'+owner+':coach254',prior=localStorage.getItem(key);
+          localStorage.setItem(key,JSON.stringify({games:['a','b'].map((id,i)=>({id,at:Date.now()-i,themes:['Knight fork']}))}));
+          window.dispatchEvent(new CustomEvent('coachRestored254',{detail:owner}));
+          return prior;
+        });
+        await task.filter({hasText:'Knight fork'}).waitFor();
+        assert.match(await why.innerText(),/2 of 2/);
+        assert.ok(await client.locator('#reviewWeek289').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        await client.locator('#weekDays289 button').first().click();
+        assert.equal(await task.textContent(),'Day 1 · '+saved);
+        await client.evaluate(old=>{
+          const owner=window.academyLocalProfile,key='gm84:'+owner+':coach254';
+          if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);
+          window.dispatchEvent(new CustomEvent('coachRestored254',{detail:owner}));
+        },old);
+      }
+      console.log('PASS adaptive week on mobile and PC, missed days, recurring game themes and completed snapshots');
       console.log('PASS account review week PC to phone, undo, offline merge and My Coach');
       for(const device of [desktop,mobile]){
         assert.equal(await device.page.evaluate(()=>window.keep286),true);

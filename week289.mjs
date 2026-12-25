@@ -1,3 +1,4 @@
+import {adaptWeek} from "./adaptive290.mjs";
 import {access,signedIn} from "./account.js?v=220";
 import {project,publishable} from "./config.js?v=warm1";
 const E=id=>(globalThis.academyViews??document).getElementById(id);
@@ -17,7 +18,7 @@ const recent=()=>[...plans.values()].sort((a,b)=>b.modified.localeCompare(a.modi
 function accept(row){
  if(!valid(row)||!member())return false;
  const old=plans.get(row.plan_id);
- if(!old||old.revision<row.revision){plans.set(row.plan_id,row);return true}
+ if(!old||old.revision<row.revision||(old.revision===row.revision&&!old.started_at&&row.started_at)){plans.set(row.plan_id,row);return true}
  return false;
 }
 function store(){
@@ -36,14 +37,22 @@ function restore(){
   }
  }catch{}
 }
+const coachKey="gm84:"+owner+":coach254";
+function history(){
+ try{return JSON.parse(localStorage.getItem(coachKey))?.games||[]}catch{return []}
+}
 function view(id){
  const r=plans.get(id);if(!r)return;
- const done=r.done.slice();
+ const done=r.done.slice(),finished=r.finished?.slice()||Array(7).fill(null);
  let waiting=false;
  for(const op of pending.values())if(op.row.plan_id===id){
-  waiting=true;if(op.day)done[op.day-1]=op.value;
+  waiting=true;
+  if(op.day){
+   done[op.day-1]=op.value;
+   finished[op.day-1]=op.value?op.exercise||op.row.tasks[op.day-1]:null;
+  }
  }
- return {...r,done,status:warning||(waiting?(!navigator.onLine||offline?"Saved on this device · waiting to sync":"Saving…"):
+ return {...r,done,...adaptWeek({...r,done,finished},history()),status:warning||(waiting?(!navigator.onLine||offline?"Saved on this device · waiting to sync":"Saving…"):
   !navigator.onLine||offline?"Offline · showing saved progress":live?"Synced · Live":"Saved to account")};
 }
 function notify(){
@@ -65,7 +74,7 @@ async function request(path,data){
 function enqueue(row,d,value){
  if(!member()||window.inMatch||!row)return;
  const k=queue+row.plan_id+":"+d;
- const op={row,day:d,value,nonce:crypto.randomUUID()};
+ const op={row,day:d,value,exercise:d&&value?view(row.plan_id).tasks[d-1]:null,nonce:crypto.randomUUID()};
  warning="";
  try{localStorage.setItem(k,JSON.stringify(op))}catch{warning="Device storage full · keep this screen open until saved."}
  pending.set(k,op);notify();void flush();
@@ -77,8 +86,9 @@ async function flush(){
  try{
   for(const [k,op] of [...pending]){
    if(pending.get(k)!==op||!usable())continue;
-   const r=op.row,d=op.day;
-   const saved=await request("rpc/academy_plan289",{player:owner,key289:r.plan_id,caption:r.title,lessons:r.tasks,
+   const r=op.row,d=op.day,lessons=r.tasks.slice();
+   if(d&&op.value&&op.exercise)lessons[d-1]=op.exercise;
+   const saved=await request("rpc/academy_plan289",{player:owner,key289:r.plan_id,caption:r.title,lessons,
     day_no:d,checked:op.value,expected:d?r.versions[d-1]:0});
    if(!member()||!valid(saved)||saved.plan_id!==r.plan_id)throw Error();
    accept(saved);offline=false;
@@ -179,7 +189,7 @@ export async function bindWeek({rows,side,headers,tasks,update,alive}){
  const title=(side==="w"?"White":"Black")+" · "+name("White")+" vs "+name("Black")+" · "+rows.length+" plies · "+id.slice(0,6);
  listeners.set(id,update);
  if(!plans.has(id)){
-  const row={owner,plan_id:id,title:title.slice(0,160),tasks,done:Array(7).fill(false),versions:Array(7).fill(0),revision:0,modified:new Date().toISOString()};
+  const row={owner,plan_id:id,title:title.slice(0,160),tasks,done:Array(7).fill(false),versions:Array(7).fill(0),revision:0,started_at:new Date().toISOString(),modified:new Date().toISOString()};
   plans.set(id,row);enqueue(row,0,false);
  }
  update(view(id));wake();
@@ -192,7 +202,10 @@ function draw(){
  if(!root||!member())return;
  const list=recent();root.hidden=!list.length;
  if(!list.length)return;
- if(!plans.has(selected))selected=list[0].plan_id;
+ if(!plans.has(selected)){
+  selected=(list.find(r=>view(r.plan_id).next>=0)||list[0]).plan_id;
+  day=Math.max(0,view(selected).next);
+ }
  const row=view(selected),count=row.done.filter(Boolean).length;
  const picker=E("weekPicker289"),stamp=JSON.stringify(list.map(r=>[r.plan_id,r.title]));
  if(drawn!==stamp){
@@ -200,9 +213,14 @@ function draw(){
   for(const r of list)picker.add(new Option(r.title,r.plan_id));
  }
  picker.value=selected;
- picker.onchange=()=>{selected=picker.value;day=0;draw()};
+ picker.onchange=()=>{selected=picker.value;day=Math.max(0,view(selected).next);draw()};
  E("weekCount289").textContent=count+" / 7 complete";
  E("weekSync289").textContent=row.status;
+ E("weekWhy290").textContent=row.reason;
+ const advance=E("weekNext290");
+ advance.hidden=row.next<0||day===row.next;
+ advance.textContent="Go to day "+(row.next+1);
+ advance.onclick=()=>{day=row.next;draw();E("weekDays289").children[day].focus()};
  E("weekTask289").textContent="Day "+(day+1)+" · "+row.tasks[day];
  const nav=E("weekDays289");
  if(!nav.childElementCount)for(let i=0;i<7;i++){
@@ -211,6 +229,7 @@ function draw(){
  Array.from(nav.children).forEach((b,i)=>{
   b.textContent=row.done[i]?"✓":String(i+1);
   b.setAttribute("aria-label","Day "+(i+1)+(row.done[i]?", complete":""));
+  if(i===row.next)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
   b.setAttribute("aria-pressed",String(day===i));
  });
  const toggle=E("weekToggle289");
@@ -228,7 +247,13 @@ if(owner&&owner!=="guest"){
  window.addEventListener("pageshow",wake);
  window.addEventListener("pagehide",disconnect);
  document.addEventListener("visibilitychange",wake);
+ const refresh=()=>{if(member()&&!window.inMatch)notify()};
+ window.addEventListener("coachRestored254",e=>{if(e.detail===owner)refresh()});
+ window.addEventListener("reviewCardsChanged",()=>queueMicrotask(refresh));
+ window.addEventListener("archive246",e=>{if(e.detail?.owner===owner&&e.detail.data?.coach254?.games)refresh()});
+ setInterval(()=>{if(watching())refresh()},60000);
  window.addEventListener("storage",e=>{
+  if(e.key===coachKey)return refresh();
   if(e.key!==cache||!e.newValue||!member())return;
   try{for(const r of JSON.parse(e.newValue))accept(r);notify()}catch{}
  });
