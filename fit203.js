@@ -22,11 +22,19 @@
     resume.id="resumeMatch297";
     resume.textContent="Return to game · Clock running";
     resume.hidden=true;
-    desk.prepend(close,resume);
+    close.hidden=true;
+    body.append(close);
+    desk.prepend(resume);
+    function placeClose(){
+      close.hidden=match.hidden || !match.isConnected || !match.closest('main > section:not(.hidden,[hidden])') || match.hasAttribute("data-minimized");
+    }
+    new MutationObserver(placeClose).observe(match,{attributes:true,attributeFilter:["hidden"]});
+    window.addEventListener("visit",()=>queueMicrotask(placeClose));
+    placeClose();
     function restore(){
       match.removeAttribute("data-minimized");
       resume.hidden=true;
-      close.hidden=false;
+      placeClose();
     }
     close.onclick=()=>{
       if(!window.inMatch){
