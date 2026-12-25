@@ -471,7 +471,13 @@ function watch(id,retrying=false) {
       const lostStream=online;
       online = false;
       updateConnection();
-      retrySocket(id);
+      // A failed first join already has a polling deadline. Once a live
+      // channel drops, retry it independently of the authoritative read.
+      if(lostStream || retrying)retrySocket(id);
+      else {
+        nextSocketAt=performance.now()+reconnectDelay;
+        reconnectDelay=Math.min(reconnectDelay*2,30000);
+      }
       if(lostStream && live() && visible){
         restrictUntilSnapshot();
         if(navigator.onLine!==false){
