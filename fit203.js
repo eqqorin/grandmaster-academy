@@ -10,6 +10,41 @@
   toggle.hidden = true;
   body.append(toggle);
   let current, expanded = false;
+  const match=(globalThis.academyViews ?? document).getElementById("match");
+  if(match){
+    const desk=match.querySelector(".matchDesk191");
+    const close=document.createElement("button"),resume=document.createElement("button");
+    close.type=resume.type="button";
+    close.id="closeMatch297";
+    close.textContent="×";
+    close.title="Close match view";
+    close.setAttribute("aria-label",close.title);
+    resume.id="resumeMatch297";
+    resume.textContent="Return to game · Clock running";
+    resume.hidden=true;
+    desk.prepend(close,resume);
+    function restore(){
+      match.removeAttribute("data-minimized");
+      resume.hidden=true;
+      close.hidden=false;
+    }
+    close.onclick=()=>{
+      if(!window.inMatch){
+        window.page("home");
+        return;
+      }
+      match.setAttribute("data-minimized","");
+      close.hidden=true;
+      resume.hidden=false;
+      resume.focus({preventScroll:true});
+    };
+    resume.onclick=()=>{restore();close.focus({preventScroll:true})};
+    new MutationObserver(()=>{
+      if(!window.inMatch || match.hidden)restore();
+    }).observe(match.querySelector("#gameActions"),{attributes:true,attributeFilter:["data-live-key148"]});
+    window.addEventListener("identityChanged",restore);
+    window.addEventListener("visit",({detail})=>{if(detail!=="online")restore()});
+  }
   function sync() {
     const board = mobile.matches && !body.matches('.locked81,[hidden],[data-focus84]') &&
       [...candidates.map(id => (globalThis.academyViews ?? document).getElementById(id)),(globalThis.academyViews ?? document).querySelector('main > .extra78:not(.hidden) .playArea78 .board')].find(b => b &&

@@ -600,6 +600,11 @@ async function check(browser,w,homeOnly=false,handoff=null){
       };
       await onBoard('First');
       assert.ok(await dot.isVisible());
+      const closeMatch=page.getByRole('button',{name:'Close match view'});
+      await closeMatch.click();
+      await page.locator('#home:not(.hidden)').waitFor();
+      await page.locator('#turnAlert66').click();
+      await onBoard('First');
       const live237=page.locator('#liveBoard');
       const sq237=s=>live237.locator('[data-square='+s+']');
       const mark237=()=>live237.getAttribute('data-sketch');
@@ -646,9 +651,17 @@ async function check(browser,w,homeOnly=false,handoff=null){
         await page.setViewportSize({width,height});
         await onBoard('First');
         await visibleActions();
+        await closeMatch.waitFor();
+        assert.ok(await page.evaluate(()=>['#boardPanel','.matchDesk191','#match'].every(sel=>{
+          const el=document.querySelector(sel);
+          return ['hidden','clip'].includes(getComputedStyle(el).overflowY);
+        })));
+        await page.locator('#boardPanel').evaluate(el=>el.scrollTop=el.scrollHeight);
+        assert.equal(await page.locator('#boardPanel').evaluate(el=>el.scrollTop),0);
       }
       await page.locator('.matchDesk191').evaluate(el=>el.scrollTop=el.scrollHeight);
       await visibleActions();
+      assert.equal(await page.locator('.matchDesk191').evaluate(el=>el.scrollTop),0);
       await page.locator('.matchDesk191').evaluate(el=>el.scrollTop=0);
       page.once('dialog',dialog=>dialog.dismiss());
       await page.getByRole('button',{name:'Resign',exact:true}).tap();
