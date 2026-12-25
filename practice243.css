@@ -81,3 +81,6 @@
 
 #goals259 .focus263{border-inline-start:3px solid var(--ui-accent,currentColor);padding:.4rem .8rem;margin:.65rem 0;max-width:70ch}
 #goals259 .focus263 :is(strong,small,span){display:block;line-height:1.5}
+
+.study243 .squares243 button.recent243{background-image:linear-gradient(var(--recent233,#ffe52f91),var(--recent233,#ffe52f91))}
+.study243 .squares243 button[data-king-check]{background-image:radial-gradient(#ff342b 8%,#f42b20aa 45%,transparent 72%)}

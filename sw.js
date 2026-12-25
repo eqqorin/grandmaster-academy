@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "308";
+const cacheName = prefix + "321";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -10,12 +10,12 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css","support291.js",
-  "home268.css?v=291", "home268.js?v=293", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
+  "home268.css?v=317", "home268.js?v=293", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
   "growth240.css","growth240.js","options240.js","plan240.js",
-  "assets/ground233.js?v=237","assets/ground233.css?v=234","launch230.js?v=292","launch230.css","move-guides225.js?v=238","move-guides225.css?v=238",
+  "assets/ground233.js?v=237","assets/ground233.css?v=234","launch230.js?v=292","launch230.css","board-motion.js","move-guides225.js?v=318","move-guides225.css?v=318",
   "auth220.html", "member220.html", "setup220.html",
   "member269.js?v=293","home208.js?v=210","layout206.css?v=236","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css?v=219",
@@ -30,7 +30,7 @@ const files = [
   "studio-tree140.js", "coach140.js?v=195", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
   "return131.js?v=131", "age131.js?v=132",
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
-  "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
+  "LICENSES.md", "academy.js?v=170", "academy122.css?v=317",
   "account.js?v=220", "activity.js?v=122", "bindings218.js",
   "video228.js", "analytics115.js?v=125", "app.webmanifest?v=276", "appearance.js?v=185",
   "arena.js?v=284", "assets/a.tsv", "assets/academy-display-OFL.txt",
@@ -39,22 +39,22 @@ const files = [
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
   "assets/d.tsv", "assets/e.tsv", "assets/flags-LICENSE.txt",
   "assets/lucide-LICENSE.txt", "assets/packs97/index.json?v=97", "assets/practice90.json",
-  "assets/problems.json", "assets/review86.png?v=92",
+  "assets/problems.json", "assets/review86.png?v=317",
   "assets/sf19/stockfish-19-lite-single.js", "assets/sf19/stockfish-19-lite-single.wasm",
   "assets/sf19/stockfish-19-single.js", "assets/sf19/stockfish-19-single.wasm",
-  "base122.css?v=273",
+  "base122.css?v=317",
   "board-colors.js?v=234", "boards.js?v=185",
   "books.js?v=65", "campaign-clock.js", "catalog.js?v=76",
   "challenge112.js?v=123", "cinematic.js", "clocks.js?v=94",
   "club117.js?v=170", "coach.js?v=97", "coach124.js?v=170",
   "coach99.js?v=170", "comeback.js?v=67", "community.js?v=125",
-  "community122.css?v=129", "competition123.js?v=125", "config.js?v=warm1",
+  "community122.css?v=317", "competition123.js?v=125", "config.js?v=warm1",
   "contact.js?v=123", "courses.js?v=83", "custom-board119.js?v=122",
   "custom-rules119.mjs?v=119", "custom-setup119.js?v=120", "custom119.js?v=123",
   "custom82.js?v=124", "daily.js?v=185", "dashboard.js?v=284",
   "desk.js?v=66", "dna97.js?v=170",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=206",
-  "experience85.js?v=170", "extra97.js?v=97", "features123.css?v=281",
+  "experience85.js?v=170", "extra97.js?v=97", "features123.css?v=317",
   "gallery.js?v=123", "games78.js?v=284", "ghost99.js?v=99",
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123", "vitals282.mjs", "assets/web-vitals282.mjs",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
@@ -64,9 +64,9 @@ const files = [
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
-  "move-coach.js?v=176", "navigation.js?v=273", "online.js?v=125", "score-lines.js", "speed196.js", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=273", "online.js?v=125", "score-lines.js", "match-header-mh.js", "match-pgn.mjs", "match-replay.mjs", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
-  "pgn123.js?v=123", "pieces.js?v=234", "player113.js?v=125",
+  "pgn123.js?v=123", "pieces.js?v=318", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",
   "posters.js?v=91", "premove.js?v=139", "premove.js?v=238", "practice-bot139.js?v=177", "practice-history177.js", "handoff280.js?v=284", "practice-entry167.js?v=196", "adaptive172.js", "previous97.js?v=170",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=170",
@@ -102,7 +102,7 @@ const shell = new Set([
   "public291.css","support291.js","first-mate291.js","home268.css", "home268.js", "academy269.css", "workspace269.css", "assets/gm268-mark.svg",
   "assets/gm268-dm-sans-normal.woff2","assets/gm268-newsreader-normal.woff2","assets/gm268-newsreader-italic.woff2",
   "growth240.css",
-  "assets/ground233.js","assets/ground233.css","launch230.js","launch230.css","move-guides225.js","move-guides225.css",
+  "assets/ground233.js","assets/ground233.css","launch230.js","launch230.css","board-motion.js","move-guides225.js","move-guides225.css",
   // Cache public sign-in assets for offline protected links. The page only
   // imports the controller and requests the dialog on an auth trigger.
   "puzzle/","puzzle/member.js","auth220.html","account.js","config.js","members81.js","age131.js",

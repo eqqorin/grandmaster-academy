@@ -114,6 +114,7 @@ function renderBoard(root,chess,last,flip,label) {
     const coord="abcdefgh"[file]+(8-row), piece=chess.get(coord);
     const ix=piece ? "kqrbnp".indexOf(piece.type) : -1;
     const sq=node("div",piece?glyphs[piece.color][ix]:"","sq "+((file+row)%2?"dark":"light"));
+    sq.dataset.square=coord;
     if(piece){
       const color=piece.color==="w"?"white":"black";
       sq.classList.add(color);

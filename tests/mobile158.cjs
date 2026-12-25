@@ -69,5 +69,76 @@ assert.ok(fs.readFileSync('features123.css','utf8').includes(css));
   await square.fill('a8');await control.getByRole('button',{name:'Focus square'}).click();
   assert.equal(await access.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Board square, for example e4');
   assert.deepEqual(accessErrors,[]);await access.close();
+  for(const width of [360,1366]){
+    const view=await browser.newPage({viewport:{width,height:800},hasTouch:width<500,reducedMotion:'no-preference'});
+    const errors=[];
+    view.on('pageerror',e=>errors.push(e.message));
+    await view.setContent(`<style>
+      body{margin:0}.board{display:grid;width:min(100%,640px);grid-template:repeat(8,1fr)/repeat(8,1fr)}
+      button{position:relative;padding:0;border:0}svg{width:90%;height:90%;position:absolute;inset:0;pointer-events:none}
+      </style><div id="readerBoard" class="board"></div>`);
+    await view.addStyleTag({path:'move-guides225.css'});
+    await view.evaluate(()=>{
+      const board=document.getElementById('readerBoard');
+      const fields={};
+      window.submits=0;
+      for(let i=0;i<64;i++){
+        const tile=document.createElement('button');
+        tile.dataset.square='abcdefgh'[i%8]+(8-(i>>3));
+        fields[tile.dataset.square]=tile;
+        board.append(tile);
+      }
+      for(const [sq,id] of Object.entries({e1:0,e2:5,d3:11,c4:6})){
+        fields[sq].innerHTML='<svg data-slot="'+id+'"><circle r="10"/></svg>';
+      }
+      fields.e2.onclick=()=>{
+        fields.e2.classList.add('selected');
+        fields.d3.classList.add('legal');
+      };
+      fields.d3.onclick=()=>{
+        if(!fields.d3.matches('.legal'))return;
+        window.submits++;
+        fields.d3.replaceChildren(fields.e2.firstChild);
+        fields.e2.className=fields.d3.className='last';
+      };
+      window.effects=[];
+      const animate=Element.prototype.animate;
+      Element.prototype.animate=function(frames,timing){
+        window.effects.push(frames);
+        return animate.call(this,frames,timing);
+      };
+    });
+    await view.addScriptTag({type:'module',path:'board-motion.js'});
+    await view.waitForSelector('[data-board-motion]');
+    const box=await view.locator('.board').boundingBox();
+    assert.ok(Math.abs(box.width-box.height)<1);
+    const point=async sq=>{
+      const r=await view.locator('[data-square="'+sq+'"]').boundingBox();
+      return [r.x+r.width/2,r.y+r.height/2];
+    };
+    const drag=async to=>{
+      await view.mouse.move(...await point('e2'));
+      await view.mouse.down();
+      await view.mouse.move(...await point(to),{steps:6});
+      await view.mouse.up();
+    };
+    await drag('e5');
+    assert.equal(await view.evaluate(()=>window.submits),0);
+    await drag('d3');
+    await view.waitForSelector('[data-square="c4"][data-king-check]');
+    assert.equal(await view.evaluate(()=>window.submits),1);
+    assert.ok(await view.evaluate(()=>window.effects.some(frames=>frames.at(-1).opacity===0)));
+    await view.emulateMedia({reducedMotion:'reduce'});
+    await view.evaluate(()=>{
+      window.effects=[];
+      const at=s=>document.querySelector('[data-square="'+s+'"]');
+      at('d4').append(at('d3').firstChild);
+    });
+    await view.waitForFunction(()=>!document.querySelector('[data-king-check]'));
+    assert.equal(await view.evaluate(()=>window.effects.length),0);
+    assert.deepEqual(errors,[]);
+    console.log('PASS board motion, illegal return, single capture, check, reduced motion',width);
+    await view.close();
+  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

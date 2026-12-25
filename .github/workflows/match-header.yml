@@ -1,0 +1,22 @@
+name: Match header
+on:
+  pull_request:
+    paths:
+      - 'match-header-mh.js'
+      - 'online.js'
+      - 'fit203.css'
+      - 'tests/match-header.mjs'
+      - '.github/workflows/match-header.yml'
+permissions:
+  contents: read
+jobs:
+  header:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/match-header.mjs

@@ -173,7 +173,7 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
         board.replaceChildren();
         const order="abcdefgh".split("");
         if(color==="b")order.reverse();
-        const legal=g.moves({verbose:true});
+        const legal=g.moves({verbose:true}),last=g.history({verbose:true}).at(-1);
         for(let y=0;y<8;y++)order.forEach((file,x)=>{
           const sq=file+(color==="w"?8-y:y+1),p=g.get(sq);
           const b=button(board,"",()=>{
@@ -190,8 +190,8 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
             draw();
             board.querySelector('[data-sq="'+sq+'"]').focus({preventScroll:true});
           });
-          b.dataset.sq=sq;
-          b.className="cell"+((x+y)%2?" dark":"")+(sq===selected?" selected":"")+
+          b.dataset.sq=sq;b.dataset.square=sq;
+          b.className="cell"+(last?.from===sq||last?.to===sq?" last":"")+((x+y)%2?" dark":"")+(sq===selected?" selected":"")+
             (legal.some(m=>m.from===selected&&m.to===sq)?" target":"");
           b.setAttribute("aria-label",sq+(p?" "+(p.color==="w"?"white ":"black ")+
             ({k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"})[p.type]:" empty"));

@@ -24,6 +24,7 @@ function rpc(who,fields){
   return new Promise((resolve,reject)=>{queue.push({resolve,reject});child.stdin.write(JSON.stringify({...fields,who})+'\n')});
 }
 async function main(){
+  const stress=process.env.ACADEMY_SLOW_MATCH==='1';
   await ready;await new Promise(res=>server.listen(0,'127.0.0.1',res));
   const origin='http://127.0.0.1:'+server.address().port;
   const first=await rpc(0,{op:'queue',rated:true,seconds:180,inc:2});
@@ -35,6 +36,20 @@ async function main(){
   let loseAck=false,holdReads=false,releaseReads,readGate;
   let loseQueueFor=null;
   const queueWrites=[];
+  // Keep chat transport in memory. Exercise both real chat clients and their polls.
+  const rooms=new Map();
+  function chat(who,{id,task,topic,body,nonce}){
+    if(!rooms.has(id))rooms.set(id,{items:[]});
+    const room=rooms.get(id);
+    if(topic==='age13_265'){
+      if(task==='chat_ask')room.sender=who;
+      if(task==='chat_accept'&&room.sender===1-who)room.open=true;
+      if(task==='chat_send'&&room.open&&nonce)
+        room.items.push({who,body,nonce,sent:new Date().toISOString()});
+    }
+    const state=room.open?'open':room.sender==null?'off':room.sender===who?'pending':'invited';
+    return {state,items:room.items.map(line=>({...line,mine:line.who===who}))};
+  }
   try{
     async function player(who,transfer=false,match=paired){
       const ownSide=who===1?match.side:(match.side==='w'?'b':'w');
@@ -69,9 +84,12 @@ async function main(){
         if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
           const body=req.postDataJSON();
+          if(body.op==='contact'&&body.task?.startsWith('chat_'))return send(chat(who,body));
           if(['lobby','read','move','offer','accept','decline','resign','cancel','rematch','queue'].includes(body.op)){
             if(body.op==='read'&&who===white&&holdReads)await readGate;
+            if(stress&&!transfer)await new Promise(resolve=>setTimeout(resolve,300));
             const reply=await rpc(who,body);
+            if(stress&&!transfer)await new Promise(resolve=>setTimeout(resolve,300));
             if(body.op==="read"&&!reply.error)readCounts.set(who,(readCounts.get(who)||0)+1);
             if(body.op==='queue'){
               queueWrites.push({who,reply});
@@ -92,6 +110,15 @@ async function main(){
         return send([]);
       });
       const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>{errors.push(e.message);console.log('page error',e.stack)});
+      const started=Date.now();
+      const throttle=async()=>{
+        const session=await ctx.newCDPSession(page);
+        await session.send('Emulation.setCPUThrottlingRate',{rate:4});
+        await session.send('Network.enable');
+        await session.send('Network.emulateNetworkConditions',{
+          offline:false,latency:180,downloadThroughput:187500,uploadThroughput:62500
+        });
+      }
       const url=origin+'/?go=online';await page.goto(transfer?origin+'/':url);
       if(transfer){
         await page.locator('#start78').filter({hasText:'Return to Game'}).click();
@@ -101,6 +128,8 @@ async function main(){
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
       assert.deepEqual(onlineLoads,['?v=125'],'one shared live client per tab');
       assert.equal(await page.evaluate(()=>window.academySound.pack()),'Academy Hall');
+    console.log("Board ready ms",Date.now()-started,{touch,transfer,stress});
+    if(stress&&touch&&!transfer)await throttle();
     const layout=await page.evaluate(()=>{
         const b=document.querySelector('#liveBoard').getBoundingClientRect();
         const p=document.querySelector('.matchDesk191').getBoundingClientRect();
@@ -190,6 +219,23 @@ async function main(){
     assert.equal(writes.length,2);
     await w.ctx.setOffline(false);
     await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='polling'&&document.getElementById('liveBoard').getAttribute('aria-disabled')==='false');
+    if(stress){
+    console.log('PASS offline recovery with 600ms added RPC delay');
+    for(const [width,height] of [[768,1024],[1024,768],[390,844]]){
+      await b.page.setViewportSize({width,height});
+      await b.page.waitForFunction(()=>{
+        const board=document.querySelector('#liveBoard').getBoundingClientRect();
+        const panel=document.querySelector('.matchDesk191').getBoundingClientRect();
+        return board.width>250 && Math.abs(board.width-board.height)<2 &&
+          board.left>=-1 && board.right<=innerWidth+1 &&
+          document.documentElement.scrollWidth<=innerWidth+2 &&
+          (panel.top>=board.bottom-2 || panel.left>=board.right-2);
+      });
+      await notation(b,'e5');
+      console.log('PASS resize',width,height);
+    }
+    await b.page.setViewportSize({width:768,height:1024});
+    }
     const tail=[[w,b,'d1h5','Qh5'],[b,w,'b8c6','Nc6'],[w,b,'f1c4','Bc4'],[b,w,'g8f6','Nf6'],[w,b,'h5f7','Qxf7#']];
     for(const [actor,other,uci,san] of tail){
       await move(actor,uci);await notation(actor,san);await notation(other,san);
@@ -205,6 +251,9 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      assert.equal(await client.page.locator('#mateHeading').innerText(),client===w?'You won!':'You lost');
+      assert.match(await client.page.locator('#mateReason').innerText(),/Checkmate/i);
+      await client.page.locator('#match output.running').waitFor({state:'detached'});
       const card=client.page.locator('#mateResult');
       assert.equal(await card.locator('.finishPlayers .won').count(),1);
       assert.equal(await card.locator('.finishGold').count(),0);
@@ -283,6 +332,26 @@ async function main(){
     // A fallback read must not destroy a focused button or lose an Enter.
     const desktop=pages.get(white),other=pages.get(black);
     const actions=client=>client.page.locator('#gameActions');
+    for(const client of [desktop,other]){
+      const board=await client.page.locator('#liveBoard').boundingBox();
+      const viewport=client.page.viewportSize();
+      assert.ok(board && board.x>=-1 && board.x+board.width<=viewport.width+1 && Math.abs(board.width-board.height)<2,JSON.stringify(board));
+    }
+    // The phone's fitted view keeps the board and controls in the viewport.
+    const fit=other.page.locator('#fit203');
+    const expand=await other.page.locator('#match[data-fit203]').count();
+    if(expand)await fit.click();
+    await desktop.page.locator('#chatSummary').click();
+    await desktop.page.getByRole('button',{name:'Request chat',exact:true}).click();
+    await other.page.locator('#chatSummary').click();
+    await other.page.getByRole('button',{name:'Accept chat',exact:true}).click();
+    await other.page.locator('#chatText').fill('Good luck!');
+    await other.page.locator('#chatCompose button').first().click();
+    await desktop.page.locator('#chatLog .theirLine').getByText('Good luck!',{exact:true}).waitFor();
+    assert.equal(rooms.get(casualPair.id).items.length,1);
+    for(const client of [desktop,other])await client.page.locator('#chatSummary').click();
+    if(expand)await fit.click();
+    console.log('PASS active clock on both seats, checkmate outcomes, board proportions and chat delivery.');
     const offer=actions(desktop).getByRole('button',{name:'Offer draw',exact:true});
     await offer.focus();
     const startReads=readCounts.get(white)||0,until=Date.now()+12000;
@@ -330,6 +399,7 @@ async function main(){
     await actions(cw).getByRole('button',{name:'Offer draw',exact:true}).click();
     await actions(cb).getByRole('button',{name:'Accept draw',exact:true}).click();
     for(const client of [cw,cb]) await client.page.locator('#mateResult[open]').waitFor();
+    for(const client of [cw,cb])assert.equal(await client.page.locator('#mateHeading').innerText(),'Draw');
     const drawn=await rpc(0,{op:'read',id:casualPair.id});
     assert.equal(drawn.result,'1/2-1/2');assert.equal(drawn.delta,0);
     const ratingsAfter=await Promise.all([rpc(0,{op:'lobby'}),rpc(1,{op:'lobby'})]);

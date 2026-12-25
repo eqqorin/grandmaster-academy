@@ -28,7 +28,7 @@ export function createMatchConnection(now=()=>performance.now()){
     if(!match)return {state:'idle',text:'',details:''};
     if(result)return {state:'finished',text:'Game complete',details:''};
     if(!reachable)return {state:'offline',text:'Offline · Clock continues',details:'Reconnect to sync your position.'};
-    if(id===match&&locked)return {state:'recovering',text:'Checking server position…',details:'Moves are paused until the position is confirmed. The clock continues.'};
+    if(id===match&&locked)return {state:'recovering',text:'Reconnecting…',details:'Moves are paused until the position is confirmed. The clock continues.'};
     if(waiting)return {state:'waiting',text:'Waiting for opponent',details:''};
     if(preview)return {state:'confirming',text:'Confirming move…',details:'Waiting for server confirmation.'};
     const state=stream?'live':'polling',text=stream?'Live updates':'Connected · Snapshot updates';
