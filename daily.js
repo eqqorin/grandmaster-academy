@@ -926,6 +926,20 @@ window.addEventListener("visit", ({ detail }) => {
   }
   if (detail === "home") home();
 });
+window.addEventListener("progressLive286",({detail:{changed}})=>{
+  if(!changed.includes("daily246"))return;
+  const fresh=read(),next=linkDay===null?fresh.daily:fresh.shared;
+  if(active&&run&&next&&Array.isArray(next.cards)&&Array.isArray(next.results)&&
+     Number.isInteger(next.index)&&next.index>=0&&next.index<=next.cards.length&&
+     next.day===run.day&&JSON.stringify(run)!==JSON.stringify(next)){
+    thinking=null;
+    data=fresh;run=next;show();
+  }else{
+    data=fresh;
+    if(active&&run){if(linkDay===null)data.daily=run;else data.shared=run}
+    if(!active)home();
+  }
+});
 window.addEventListener("reviewCardsChanged", home);
 setInterval(() => {
   if (!document.hidden && dayMarker !== today()) {

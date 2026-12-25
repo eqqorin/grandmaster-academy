@@ -346,6 +346,11 @@ export function nextDrills() {
   return [...new Set([selected,...choices].filter(Boolean))].slice(0,5);
 }
 export function initTraining() {
+  window.addEventListener("progressLive286",({detail})=>{
+    if(!detail.changed.includes("drills"))return;
+    refresh();
+    if(!el("activity66").classList.contains("hidden"))missions();
+  });
   record("visit");
   el("trainingSide").onchange = update;
   el("retryReview").onclick = () => page("retryGames");

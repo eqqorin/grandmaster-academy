@@ -55,13 +55,21 @@ function vision(root) {
     try {n=Number(localStorage.getItem(key()))||0;} catch {}
     best.textContent="Personal best · "+n;
   }
+  let session286,dirty286=false;
+  function publish286(done=false){
+    if(!session286)return;
+    dirty286=false;
+    const value={...session286,seq:++session286.seq,black,score,misses,goal,done};
+    window.dispatchEvent(new CustomEvent('practiceClock286',{detail:{name:'vision286',value}}));
+  }
   function begin() {
+    session286={id:crypto.randomUUID(),started:Date.now(),seq:0};
     reset();
     end=performance.now()+30000;
     start.disabled=flip.disabled=true;
     score=misses=0;
     goal=random(all);last="";
-    tick();timer=setInterval(tick,100);
+    publish286();tick();timer=setInterval(tick,100);
   }
   function tick() {
     const seconds=Math.ceil((end-performance.now())/1000);
@@ -71,8 +79,10 @@ function vision(root) {
       return;
     }
     clearInterval(timer);end=0;
+    if(!session286?.observer)publish286(true);
     ui.turn.textContent="Time’s up · "+score+" correct";
     start.disabled=flip.disabled=false;
+    if(session286?.observer)return;
     if(score)record("vision");
     window.dispatchEvent(new CustomEvent("practiceResult279",{detail:{mode:"vision",
       detail:(black?"Black":"White")+" · "+score+" correct · "+misses+" missed"}}));
@@ -86,6 +96,7 @@ function vision(root) {
     if (!end) return;
     if (performance.now()>=end) return tick();
     tiles.get(last)?.classList.remove("hit78","miss78");
+    session286.observer=false;dirty286=true;
     last=s;
     tiles.get(s).classList.add(s===goal?"hit78":"miss78");
     if (s===goal) {score++;goal=random(all.filter(x=>x!==s));}
@@ -93,7 +104,29 @@ function vision(root) {
     tick();
   }
   reset();
-  cleanup=()=>clearInterval(timer);
+  const refresh=({detail:{changed}})=>{
+    if(!end&&changed.includes(black?'visionBlack':'visionWhite')){
+      best.textContent="Personal best · "+(Number(localStorage.getItem(key()))||0);
+    }
+    if(!changed.includes('vision286')||dirty286)return;
+    const v=JSON.parse(localStorage.getItem("gm-study"))?.vision286;
+    if(!v||typeof v.id!=='string'||!all.includes(v.goal)||![v.started,v.seq,v.score,v.misses].every(Number.isSafeInteger)||
+       end&&session286?.id!==v.id||session286?.id===v.id&&v.seq<=session286.seq)return;
+    const left=v.started+30000-Date.now();
+    if(v.done||left<=0){
+      if(session286?.id===v.id){clearInterval(timer);end=0;start.disabled=flip.disabled=false;
+        stats.textContent=v.score+" correct · "+v.misses+" missed";ui.turn.textContent="Time’s up"}
+      return;
+    }
+    if(left>30000)return;
+    session286={id:v.id,started:v.started,seq:v.seq,observer:true};
+    black=!!v.black;reset();goal=v.goal;last="";score=v.score;misses=v.misses;
+    end=performance.now()+left;start.disabled=flip.disabled=true;
+    clearInterval(timer);tick();timer=setInterval(tick,100);
+  };
+  window.addEventListener('progressLive286',refresh);
+  const send286=setInterval(()=>{if(end&&dirty286)publish286()},1500);
+  cleanup=()=>{if(dirty286)publish286();clearInterval(send286);clearInterval(timer);window.removeEventListener('progressLive286',refresh)};
 }
 const hill = ["d4","d5","e4","e5"];
 let pending280;

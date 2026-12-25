@@ -213,7 +213,7 @@ function validate(data) {
   }
   return data;
 }
-function restore(data, owner = null, freshDevice = false, accepted246 = null) {
+function restore(data, owner = null, freshDevice = false, accepted246 = null, live286 = false) {
   validate(data);
   if (
     !freshDevice && !confirm(
@@ -229,12 +229,13 @@ function restore(data, owner = null, freshDevice = false, accepted246 = null) {
   const old = allKeys.map((k) => localStorage.getItem(k));
   try {
     for (const k of keys)
-      if (k in data)
+      if (k in data && (!live286 || syncJSON(data[k])!==syncJSON(before[k])))
         localStorage.setItem(
           k,
           k === keys[6] ? data[k] : JSON.stringify(data[k]),
         );
     for(const [name,k] of companion){
+      if(live286 && syncJSON(data.training85[name])===syncJSON(before.training85?.[name]))continue;
       if(Object.hasOwn(data.training85,name))localStorage.setItem(k,JSON.stringify(data.training85[name]));
       else if(!["daily246","rush246","visionWhite","visionBlack","modeHistory279","path264","habits264","plan124","journey123","tier141","safetyCount85"].includes(name)&&!name.startsWith("rush200:"))localStorage.removeItem(k);
     }
@@ -250,7 +251,7 @@ function restore(data, owner = null, freshDevice = false, accepted246 = null) {
   if (owner) localStorage.setItem("gm-sync-owner", owner);
   else localStorage.removeItem("gm-sync-owner");
   if(accepted246)remember(owner,accepted246);
-  location.reload();
+  if(!live286)location.reload();
 }
 function action(id, fn, out = "cloudInfo") {
   const button = el(id);
@@ -388,6 +389,7 @@ const info = (s) => {
 };
 // Automatic saves use the existing revision-checked RPC. Never overwrite
 // a remote revision that this device has not explicitly loaded.
+let initial286=null;
 let syncBase = null, syncOwner = null, syncing = false;
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -491,7 +493,10 @@ function reconcile246(base,left,right){
   if(path.startsWith('training85.rush200:'))return l.length>r.length||(l.length===r.length&&l.at(-1)<r.at(-1))?l:r;
   if(path==='training85.daily246.daily'){
     if(l.day!==r.day)return l.day>r.day?l:r;
-    return (l.results?.length||0)>(r.results?.length||0)?l:r;
+    const progress=x=>[x.results?.length||0,x.index||0,x.work?.moves?.length||0,x.work?.misses||0];
+    const a=progress(l),c=progress(r);
+    for(let i=0;i<a.length;i++)if(a[i]!==c[i])return a[i]>c[i]?l:r;
+    return r;
   }
   if(path==='training85.session'||path==='training85.plan124'){
     if(l.day!==r.day)return l.day>r.day?l:r;
@@ -518,6 +523,13 @@ function reconcile246(base,left,right){
   if(["training85.habits264","training85.path264","training85.journey123","training85.tier141","training85.bookmark"].includes(path))return r;
   if(path==='gm-daily-plan'&&l.day!==r.day)return l.day>r.day?l:r;
   if(path==='gm-coach-v1.daily')return l;
+  if(path==='gm-study.lab286'||path==='gm-study.review286')return r;
+  if(path==='gm-study.vision286'||path==='gm-study.rush286'){
+    if(l.id===r.id)return l.seq>r.seq?l:r;
+    return l.started>r.started?l:r;
+  }
+  if(path==='gm-daily-plan.done')return Array.from({length:Math.max(l.length,r.length)},(_,i)=>
+    l[i]===b?.[i]?!!r[i]:!!l[i]);
   if(path==='gm-study.rating'||path==='gm-study.bonus'){
    if([b,l,r].every(Number.isFinite))return Math.max(0,r+(l-b));
    return r;
@@ -625,6 +637,7 @@ async function enableAutoSync() {
     info("Progress synced to cloud.");
   }
   syncOwner = owner;
+  initial286=remote?null:{owner,local};
   syncBase = remote ? syncJSON(local) : "";
   window.dispatchEvent?.(new Event("syncReady99"));
 }
@@ -671,6 +684,7 @@ async function autoSave() {
           syncBase=syncJSON(remote.payload);return;
         }
         if(comparable(data)===comparable(remote.payload)){remember(owner,remote);syncBase=raw;return}
+        try{if(applyLive286(owner,previous))return}catch(e){remote=previous;throw e}
         if(window.inMatch||document.hidden||el("home")?.classList?.contains("hidden")||document.querySelector?.("dialog[open]")){remote=previous;return}
         if(mergeRevision246(owner,validate(snapshot()),validate(remote.payload),prior(owner)))return;
         return conflict(snapshot(),remote.payload);
@@ -695,6 +709,7 @@ async function autoSave() {
       if(comparable(remote.payload)===comparable(data)){
         remember(owner,remote);syncBase=raw;return;
       }
+      try{if(applyLive286(owner,previous))return}catch(e){remote=previous;throw e}
       if(document.hidden||window.inMatch||el('home')?.classList?.contains('hidden')||document.querySelector?.('dialog[open]')){
         remote=previous;return;
       }
@@ -705,6 +720,7 @@ async function autoSave() {
     await refresh();
     if (session?.user?.id !== owner) return;
     if (syncJSON(remote?.payload) !== raw) {
+      try{if(applyLive286(owner,previous))return}catch(e){remote=previous;throw e}
       resetAutoSync();
       info("Cloud copy changed. Choose a copy before resuming automatic saves.");
       return;
@@ -716,10 +732,35 @@ async function autoSave() {
     info("Local progress retained. Automatic sync will retry.");
   } finally { syncing = false; }
 }
-// Recheck on return to the dashboard. Avoid reloading an active game or lesson.
+// Keep the current screen mounted. Only a verified newer profile can be
+// merged, using the revision this tab actually saw, not another tab's cursor.
+function applyLive286(owner,old){
+  if(!remote||!Number.isSafeInteger(remote.revision)||remote.revision<=(old?.revision||0)||
+     owner!==syncOwner||owner!==session?.user?.id||owner!==window.academyLocalProfile||
+     localStorage.getItem("gm-sync-owner")!==owner||window.inMatch||document.hidden)return false;
+  const local=validate(snapshot()),cloud=validate(remote.payload);
+  if(!keys.every(k=>k in cloud)||pristine(cloud)&&!pristine(local))return false;
+  const base = old?.payload??(initial286?.owner===owner?initial286.local:null);
+  let next=cloud;
+  if(!base){
+    if(!pristine(local)&&comparable(local)!==comparable(cloud))return false;
+  }else if(comparable(local)!==comparable(base)){
+    next=reconcile246(base,local,cloud);
+  }
+  const changed=[...keys.filter(k=>syncJSON(next[k])!==syncJSON(local[k])),
+    ...Object.keys(profileKeys85()).filter(k=>syncJSON(next.training85?.[k])!==syncJSON(local.training85?.[k]))];
+  if(syncJSON(next["gm-study"]?.review286)!==syncJSON(local["gm-study"]?.review286))changed.push("review286");
+  for(const k of ['vision286','rush286'])if(syncJSON(next['gm-study']?.[k])!==syncJSON(local['gm-study']?.[k]))changed.push(k);
+  if(changed.length)restore(next,owner,true,remote,true);
+  else remember(owner,remote);
+  syncBase=syncJSON(cloud);
+  if(changed.length)window.dispatchEvent(new CustomEvent("progressLive286",{detail:{owner,changed}}));
+  if(comparable(next)!==comparable(cloud))soon85();
+  return true;
+}
 async function checkDashboard() {
-  if (window.inMatch || document.querySelector?.('dialog[open]') || syncing || !syncOwner || remote===undefined || !navigator.onLine || document.hidden ||
-      el("home")?.classList?.contains("hidden")) return;
+  if (window.inMatch||syncing||!syncOwner||remote===undefined||!navigator.onLine||document.hidden||
+     syncOwner!==session?.user?.id||syncOwner!==window.academyLocalProfile)return;
   const owner = syncOwner;
   const old = remote;
   syncing = true;
@@ -735,22 +776,7 @@ async function checkDashboard() {
     }
     await refresh();
     if (session?.user?.id !== owner || owner !== syncOwner) return;
-    if (window.inMatch || document.querySelector?.("dialog[open]") || !remote || el("home")?.classList?.contains("hidden")) {
-      remote = old;
-      return;
-    }
-    if (old?.revision !== remote.revision) {
-      if(!old){
-        const current=validate(snapshot()),incoming=validate(remote.payload);
-        if(pristine(current)&&!pristine(incoming)){restore(incoming,owner,true);return}
-        return enableAutoSync();
-      }
-      if (comparable(validate(snapshot())) !== comparable(old.payload)){
-        if(mergeRevision246(owner,snapshot(),validate(remote.payload),prior(owner)))return;
-        return conflict(snapshot(), validate(remote.payload));
-      }
-      await enableAutoSync();
-    }
+    if(old?.revision!==remote?.revision&&!applyLive286(owner,old))remote=old;
   } catch {
     if (session?.user?.id === owner) remote = old;
   } finally { syncing = false; }
@@ -764,10 +790,11 @@ document.addEventListener?.("visibilitychange",()=>document.hidden?flushProgress
 window.addEventListener("pagehide",flushProgress279);
 window.addEventListener("pageshow",checkDashboard);
 window.addEventListener("visit", ({detail}) => {
-  if (detail === "home") queueMicrotask(checkDashboard);
+  if(detail)queueMicrotask(checkDashboard);
 });
 setInterval(autoSave, 15000);
-setInterval(checkDashboard,45000);
+// Metadata only on unchanged accounts. Skip background and competitive play.
+setInterval(()=>{if(!document.hidden&&!window.inMatch&&syncOwner)checkDashboard()},4000);
 window.addEventListener("focus",checkDashboard);
 window.addEventListener("online",async()=>{
  const id=session?.user?.id;
@@ -793,7 +820,7 @@ window.addEventListener("practiceResult279",({detail})=>{
 });
 function soon85(){
   clearTimeout(pendingSync85);
-  pendingSync85=setTimeout(autoSave,750);
+  pendingSync85=setTimeout(()=>{if(syncing)soon85();else autoSave()},750);
 }
 for(const event of ["progressStored279","reviewCardsChanged","recallChanged","lessonStep85","lessonFinished125","save85","review66","practiceFinished","puzzleSolved125","lessonSolved244","move245","archive246"])
   window.addEventListener(event,soon85);

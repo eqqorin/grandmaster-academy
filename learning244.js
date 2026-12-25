@@ -539,16 +539,37 @@ function offlinePractice(ticket){
  for(const c of lessons)button(controls(content),c.title,()=>practice(c,true));
  button(controls(content),'Refresh records',()=>records());
 }
-async function records(op='read',args={},message=''){
+let recordSnapshot286,reading286=false;
+const recordKey286=(d,activity)=>JSON.stringify([d,activity,localStorage.getItem('gm84:'+owner+':modeHistory279')]);
+async function refreshRecords286(){
+ if(!recordSnapshot286||reading286||!dialog?.open||content.dataset.practice247||
+   dialog.getAttribute('aria-label')!=='My records'||content.querySelector('details[open],textarea,input,select')||
+   window.inMatch||document.hidden||!navigator.onLine||!signedIn()||owner!==window.academyLocalProfile)return;
+ const ticket=sequence;
+ reading286=true;
+ try{
+  const [d,a]=await Promise.all([request('read',{},'records245'),send246('recent',{owner})]);
+  if(ticket!==sequence||!dialog?.open||window.inMatch||document.hidden||!signedIn()||
+    owner!==window.academyLocalProfile||content.querySelector('details[open],textarea,input,select')||
+    recordSnapshot286===recordKey286(d,a))return;
+  const top=dialog.scrollTop;
+  await records('read',{},'Synced across devices',[d,a]);
+  if(dialog?.open)dialog.scrollTop=top;
+ }catch{/* Keep the last confirmed records visible. */}
+ finally{reading286=false}
+}
+async function records(op='read',args={},message='',snapshot286=null){
+ recordSnapshot286=null;
  reset();const ticket=sequence;
  if(!navigator.onLine&&op==='read')return offlinePractice(ticket);
  status.textContent='Loading your records…';
  try{
-  if(devices)await devices.sync();
+  if(devices&&!snapshot286)await devices.sync();
   if(ticket!==sequence)return;
-  const [d,activity]=await Promise.all([request(op,args,'records245'),devices?send246('recent',{owner}).catch(()=>null):null]);
+  const [d,activity]=snapshot286||await Promise.all([request(op,args,'records245'),devices?send246('recent',{owner}).catch(()=>null):null]);
   if(ticket!==sequence)return;
   status.textContent=[message,devices?.status()].filter(Boolean).join(' ');
+  recordSnapshot286=recordKey286(d,activity);
   const topics=d.topics||[];
   const course=d.progress;
   add(content,'h2','Practice plan');
@@ -735,6 +756,11 @@ if(devices){
  for(const event of ['online','focus','pageshow','syncReady99'])window.addEventListener(event,resume);
  window.addEventListener('visit',e=>{if(e.detail==='home')resume()});
  document.addEventListener('visibilitychange',resume);
+ setInterval(()=>{
+   if(document.hidden||window.inMatch||!navigator.onLine||!signedIn()||owner!==window.academyLocalProfile)return;
+   void devices.pull().catch(()=>{});
+   void refreshRecords286();
+ },5000);
  setInterval(resume,45000);
  resume();
 }

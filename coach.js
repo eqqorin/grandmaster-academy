@@ -9,6 +9,11 @@
     }
   };
   let s = read(key);
+  window.addEventListener("progressLive286",({detail:{changed}})=>{
+    if(changed.includes(key))s=read(key);
+    if(E("coach")?.isConnected&&!E("coach").classList.contains("hidden")&&
+       changed.some(k=>[key,"gm-study","gm-tactics-v3","gm-academy-v1","gm-catalog-progress"].includes(k)))render();
+  });
   const day = () => new Date().toLocaleDateString("en-CA");
   const skills = [
     "Opening principles",

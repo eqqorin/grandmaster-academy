@@ -1077,6 +1077,9 @@ try {
   try {
     ctrecords = JSON.parse(localStorage.getItem("gm-catalog-progress") || "{}");
   } catch {}
+  window.addEventListener("progressLive286",({detail:{changed}})=>{
+    if(changed.includes("gm-catalog-progress"))ctrecords=JSON.parse(localStorage.getItem("gm-catalog-progress")||"{}");
+  });
   const ctkey = (x) => x.eco + "|" + x.name + "|" + x.pgn;
   function ctNote(m) {
     if (m.san.includes("O-O"))

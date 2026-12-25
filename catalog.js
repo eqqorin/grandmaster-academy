@@ -38,6 +38,9 @@
     });
   }
   plan();
+  window.addEventListener("progressLive286",({detail:{changed}})=>{
+    if(changed.includes(keys[2])){d=JSON.parse(localStorage.getItem(keys[2])||"{}");plan()}
+  });
   E("planreset").onclick = () => {
     d.done = [];
     localStorage.setItem(keys[2], JSON.stringify(d));
