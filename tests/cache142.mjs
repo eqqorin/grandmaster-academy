@@ -145,12 +145,14 @@ test('public game data caches on first use, credentials, peer information and no
 test('a returning player gets compatible drawing controls before the new worker activates',async()=>{
   const {files,installed,send}=make();
   await send('install');
+  assert.ok(installed.includes('board-motion.js'));
+  assert.ok(read('move-guides225.js').includes("import './board-motion.js'"));
   // The previous worker serves its cached, unversioned guide while the
   // browser is already rendering the new HTML. Give both entry points a new URL.
-  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=291']){
+  for(const path of ['growth240.css','move-guides225.js?v=318','move-guides225.css?v=318','pieces.js?v=318','landing86.js?v=291']){
     assert.ok(installed.includes(path),path);
     assert.ok(read('index.html').includes('"'+path+'"'),path);
-    if(path.startsWith('move-guides'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);
+    if(path.startsWith('move-guides')||path.startsWith('pieces.js'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);
   }
   for(const [parent,path] of [['landing86.js','guest227.js?v=238'],['guest227.js','live-input.js?v=238'],['guest227.js','premove.js?v=238']]){
     assert.ok(read(parent).includes('"./'+path+'"'),path);
