@@ -99,13 +99,14 @@ jobs:
             if(!css.includes('container: match-actions'))throw Error('stale CSS');
             const frame=document.createElement('iframe');frame.width=innerWidth;document.body.append(frame);
             const d=frame.contentDocument;
+            d.open();d.write('<!doctype html><html><head></head><body></body></html>');d.close();
             d.body.innerHTML='<style>'+css+'</style><div id="online"><div id="match"><div id="gameActions"><div class="matchBar">'+['Resign','Offer draw','Rematch','Settings'].map(s=>'<button>'+s+'</button>').join('')+'</div></div></div></div>';
             const results=[];
             for(const width of [218,254,320,355,356,390,440]){
               d.querySelector('#match').style.width=width+'px';
               const buttons=[...d.querySelectorAll('button')];
               const lines=buttons.map(b=>{const r=d.createRange();r.selectNodeContents(b);return r.getClientRects().length});
-              if(lines.some(n=>n!==1)||buttons.some(b=>b.scrollWidth>b.clientWidth||b.offsetHeight<44))throw Error('button wrap or overflow '+width);
+              if(lines.some(n=>n!==1)||buttons.some(b=>b.scrollWidth>b.clientWidth||b.offsetHeight<44))throw Error(JSON.stringify([width,lines,buttons.map(b=>[b.offsetWidth,b.clientWidth,b.scrollWidth,b.offsetHeight]),d.defaultView.getComputedStyle(buttons[0].parentElement).gridTemplateColumns,d.compatMode]));
               results.push([width,new Set(buttons.map(b=>b.offsetTop)).size]);
             }
             frame.remove();return results;
