@@ -116,6 +116,9 @@ async function check(browser,width,provider,rating){
     await p.locator("#setupStatus81").filter({hasText:"unavailable"}).waitFor();
     // Let both member reads finish before intentionally tearing down this document.
     // Reloading during cross-origin requests can report a spurious access failure in WebKit.
+    const lobbyRead=p.waitForResponse(r=>r.request().method()==="POST" &&
+      new URL(r.url()).pathname==="/functions/v1/academy-public" &&
+      r.request().postDataJSON()?.op==="lobby");
     const firstRead=p.waitForResponse(r=>r.request().method()==="GET" && new URL(r.url()).pathname==="/rest/v1/first_mates");
     await p.fill("#name81","NewKnight");
     await p.click("#profile81 [type=submit]");
@@ -131,6 +134,9 @@ async function check(browser,width,provider,rating){
     const medalResponse=await firstRead;
     assert.equal(medalResponse.status(),200);
     await medalResponse.finished();
+    const lobbyResponse=await lobbyRead;
+    assert.equal(lobbyResponse.status(),200);
+    await lobbyResponse.finished();
     await p.reload();
     await p.waitForSelector(home);
     assert.equal(writes.length,provider==="google"?3:2);

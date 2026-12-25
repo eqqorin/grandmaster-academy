@@ -19,7 +19,7 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
       <label>Legal moves<input type="checkbox" checked></label>
       <label>Last move<input type="checkbox" checked></label>
       <label>Premoves<input type="checkbox" checked></label>
-      <button type="button" data-appearance233>Board, pieces &amp; sound</button>
+      <button type="button" data-mh-appearance>Board, pieces &amp; sound</button>
     </div>`;
   const [identity,odds,state,gear,menu]=bar.children;
   const copy=menu.querySelector(".mhCopy"), note=menu.querySelector("output");
@@ -51,7 +51,10 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
   }
   menu.addEventListener("toggle",e=>{if(e.newState==="open")open()});
   window.addEventListener("resize",()=>{if(menu.offsetHeight)place()});
-  menu.querySelector("[data-appearance233]").addEventListener("click",close);
+  menu.querySelector("[data-mh-appearance]").addEventListener("click",()=>{
+    close();
+    panel.querySelector(".playerStrip [data-appearance233]")?.click();
+  });
   audio.onchange=()=>{if(audio.checked!==el("soundEnabled").checked)el("soundEnabled").click()};
   coords.onchange=()=>{
     const control=el("coordChoice");
