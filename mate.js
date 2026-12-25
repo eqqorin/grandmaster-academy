@@ -62,7 +62,7 @@ window.academyOutcome = (position) => {
 
 window.academyResult = ({
   position, board, side, result, reason, announce, replay, review,
-  alternate, opponent, extra = "", rematch = false, reviewNotice = "No moves to review.",
+  alternate, opponent, players, delta, extra = "", rematch = false, reviewNotice = "No moves to review.",
 }) => {
   const winner = result === "1-0" ? "w" : result === "0-1" ? "b" : null;
   if (!winner && result !== "1/2-1/2") return;
@@ -106,6 +106,34 @@ window.academyResult = ({
   add("strong", score + (extra ? "  ·  " + extra : "")).className = "gameScore";
   add("h2", title).id = "mateHeading";
   add("p", cause + (winner && side ? " · " + winningSide : "")).id = "mateReason";
+  const count=position.history().length;
+  if(count)dialog.querySelector("#mateReason").append(" · "+Math.ceil(count/2)+(count<=2?" move":" moves"));
+  const panel=add("div","");
+  panel.className="finishPlayers";
+  const accuracy={};
+  for(const color of ["w","b"]){
+    const row=document.createElement("div");
+    panel.append(row);
+    const label=color==="w"?"White":"Black";
+    row.classList.toggle("won",winner===color);
+    const name=document.createElement("strong");
+    name.textContent=(players?.[color]||(side===color?"You":label));
+    const sub=document.createElement("small");
+    sub.textContent=[name.textContent===label?"":label,players&&side===color?"You":"",winner===color?"Winner":""].filter(Boolean).join(" · ");
+    row.append(name,sub);
+    if(Number.isFinite(delta)){
+      const change=document.createElement("b");
+      const n=color==="w"?delta:-delta;
+      change.textContent=(n>0?"+":"")+n+" Elo";
+      change.className=n>0?"gain":"";
+      row.append(change);
+    }
+    if(review&&count){
+      accuracy[color]=document.createElement("span");
+      accuracy[color].textContent="Accuracy —";
+      row.append(accuracy[color]);
+    }
+  }
   if(opponent){
     const stats=add("button",opponent+" · View stats");
     stats.type="button";stats.className="resultLink";stats.dataset.opponent88=opponent;
@@ -126,32 +154,94 @@ window.academyResult = ({
     highlight.append(symbol,special.title);
   }else if (tip) add("p", tip).className = "resultTip";
   if (!review && reviewNotice) add("p", reviewNotice).className = "resultTip";
+  const controller=new AbortController();
+  const close=()=>{controller.abort();dialog.close();dialog.remove()};
+  for(const event of ["liveStart","identityChanged","visit","pagehide"])
+    window.addEventListener(event,close,{signal:controller.signal});
   function action(label, run, style) {
     const b = add("button", label);
     b.type = "button";
     b.className = style;
     b.onclick = () => {
-      dialog.close();
-      dialog.remove();
+      close();
       run?.();
     };
     return b;
   }
-  const again = action("Play again", replay, "primary");
+  const exit=action("×",null,"finishClose");
+  exit.setAttribute("aria-label","Close");
+  const again = action(rematch?"Rematch":"Play again", replay, "primary");
   if (rematch) {
     again.setAttribute("aria-describedby", "rematchNote");
     add("small", "Sends your opponent a rematch request").id = "rematchNote";
   }
-  if (review) action("Review game", review, "reviewAction").autofocus = true;
+  if (review) action("View analysis", review, "reviewAction").autofocus = true;
+  if(rematch)dialog.append(dialog.querySelector("#rematchNote"));
   if (review && side && winner && winner!==side && !extra?.includes("Comeback Challenge")){
     action("Find comeback",()=>{window.findComeback85=true;review();},"resultLink");
   }
   if (alternate) action(...alternate, "resultLink");
   action("View board", null, "resultLink");
-  dialog.onclose = () => dialog.remove();
+  dialog.onclose = close;
+  const progress=review&&count?add("small","Preparing analysis…"):null;
+  if(progress)progress.setAttribute("role","status");
   document.body.append(dialog);
   window.dispatchEvent(new CustomEvent("result84", {
     detail:{dialog,board,position,side,result,reason}
   }));
   dialog.showModal();
+  dialog.scrollTop=0;
+  if(side===winner&&winner&&window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches){
+    for(let i=0;i<14;i++){
+      const fleck=add("i","");
+      fleck.className="finishGold";
+      fleck.style.left=(4+i*7)+"%";
+      fleck.style.animationDelay=(i%5)*85+"ms";
+      fleck.onanimationend=()=>fleck.remove();
+    }
+  }
+  // Let existing public victory cards attach before offering private-safe artwork.
+  Promise.resolve().then(async()=>{
+    if(!dialog.open||!dialog.isConnected)return;
+    const actions=add("div","");
+    actions.className="finishLinks";
+    for(const link of dialog.querySelectorAll(":scope > .resultLink:not([data-opponent88])"))actions.append(link);
+    if(progress)dialog.append(progress);
+    if(!dialog.querySelector("[data-win123]")&&
+       ![...dialog.querySelectorAll("button")].some(b=>b.textContent==="Share result")){
+      const share=add("button","Share result");
+      actions.append(share);
+      share.type="button";
+      share.className="resultLink";
+      share.onclick=async()=>{
+        try{
+          const {showResult117}=await import("./result117.js?v=123");
+          if(dialog.open)await showResult117(title,cause+" · "+score,"https://gmacademy.app/");
+        }catch{share.textContent="Retry sharing"}
+      };
+    }
+    if(!progress)return;
+    try{
+      const report=await window.academyFinishReview(position,controller.signal,
+        message=>{progress.textContent=message});
+      if(!dialog.open||!report)return;
+      for(const player of report.players)accuracy[player.side].textContent="Accuracy "+player.accuracy;
+      const priority=["Checkmate","Brilliant","Blunder","Miss","Great move","Mistake","Inaccuracy","Best move","Excellent"];
+      const ranked=report.line.map((r,i)=>({r,i,label:r.san.endsWith("#")?"Checkmate":r.label}))
+        .filter(x=>priority.includes(x.label))
+        .sort((a,b)=>priority.indexOf(a.label)-priority.indexOf(b.label)||b.r.loss-a.r.loss);
+      const picks=ranked.filter((x,i)=>ranked.findIndex(y=>y.label===x.label)===i).slice(0,3);
+      progress.textContent=picks.length?"Key moments":"Analysis complete";
+      const group=add("div","");
+      group.className="finishMoments";
+      for(const {r,i,label} of picks.sort((a,b)=>a.i-b.i)){
+        const link=action(r.number+" "+r.san+" · "+label,()=>review(i),"reviewAction");
+        group.append(link);
+      }
+      const missed=ranked.find(x=>x.r.side===side&&x.r.needsReview);
+      if(missed)add("p","My Coach · Revisit "+missed.r.number+" "+missed.r.san+". Compare it with "+missed.r.best+" and look for your opponent’s strongest reply.").className="resultTip";
+    }catch{
+      if(dialog.open)progress.textContent="Accuracy unavailable. Open analysis to retry.";
+    }
+  });
 };

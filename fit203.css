@@ -98,9 +98,7 @@ html[data-play203] body main [data-fit203="drill"] > .playArea78 {--reserve:178p
     white-space:normal; overflow-wrap:anywhere; line-height:1.15; font-size:14px;
     touch-action:manipulation;
   }
-  body #online #match #gameActions[data-live-key148]:not([data-live-key148=""]) > button:last-child {
-    border-color:#cd7068!important;
-  }
+
 }
 
 body > #closeMatch297:not([hidden]) {
@@ -151,7 +149,7 @@ html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
   html[data-play203] body main #online #match[data-fit203] > #boardPanel:has(.premoveBar:not([style*="display: none"])) {--reserve:154px!important}
 }
 
-#match :is(.format300,.settings300,.score300){display:none}
+#match :is(.format300,.settings300){display:none}
 #match .analysis300 summary{cursor:pointer;font-weight:650;padding:12px 0}
 #match .analysis300 p{font-size:14px;line-height:1.5}
 #match .analysis300 button{margin-top:10px}
@@ -193,7 +191,7 @@ html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
       grid-column:1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:12px;padding:16px;
       border-radius:10px;background:var(--ui-panel)!important;box-shadow:var(--shadow300)
     }
-    & .playerStrip [data-appearance233],& :is(.matchTitle191,#rules,#liveMoves){display:none!important}
+    & .playerStrip [data-appearance233],& :is(.matchTitle191,#rules){display:none!important}
     & :is(#opName,#myName){max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
     & .playerStrip output{
       grid-column:1;width:100%;text-align:center;box-sizing:border-box;letter-spacing:-.04em;
@@ -218,14 +216,9 @@ html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
     }
     & #gameStatus{order:-2;font-size:18px}
     & .matchHistory191{order:-1;padding:12px;min-height:108px}
-    & .score300{display:block;margin:0;padding:0;max-height:clamp(114px,23vh,300px);overflow:auto}
-    & .score300:empty::before{content:"Waiting for the first move";font-size:13px}
-    & .score300 li{display:grid;grid-template-columns:36px 1fr 1fr;align-items:center;font-variant-numeric:tabular-nums}
-    & .score300 span{padding:6px 4px}
-    & .score300 li span:first-child{opacity:.72}
-    & .score300 li:last-child span:last-child{background:color-mix(in srgb,var(--ui-accent) 23%,transparent);border-radius:6px;font-weight:700}
     & #gameActions{order:3;display:flex;gap:8px;flex-wrap:wrap}
     & #gameActions button{flex:1;min-height:44px}
+    & .matchDesk191:has(.matchBar) .settings300{display:none}
     & .settings300{display:block;order:4;min-height:44px}
     & .clock300{order:5;font-size:13px}
     & .clock300 summary{cursor:pointer}
@@ -325,4 +318,64 @@ html body[data-ui] main #online #match #boardPanel .playerStrip:has([data-side])
   }
   :is(#gameActions,.matchDesk191,#mateResult,.tabs71) button:enabled:active,
   button[data-page]:enabled:active { translate: 0 1px }
+}
+
+/* The primary row stays together when daily and postgame actions wrap. */
+body #online #match #gameActions:is([data-live-key148],#gameActions):has(> .matchBar) {
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:center;
+  min-width:0;
+  gap:6px;
+}
+body #online #match #gameActions > .matchBar {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  flex:0 0 100%;
+  width:100%;
+  min-width:0;
+  gap:clamp(4px,1vw,9px);
+  container-type:inline-size;
+}
+body #online #match #gameActions > .matchBar > button {
+  box-sizing:border-box;
+  width:100%!important;
+  min-width:0!important;
+  min-height:46px;
+  margin:0;
+  padding:5px 2px;
+  font-size:clamp(12px,4cqi,15px);
+  font-weight:650;
+  line-height:1.15;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  border:1px solid var(--ui-line,#857f75);
+  border-radius:10px;
+  background:var(--ui-panel,#292723);
+  color:var(--ui-text,#fff);
+  touch-action:manipulation;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+body #online #match #gameActions .matchBar button[data-control=resign]:enabled {
+  background:#9c3036;
+  border-color:#ba494e;
+  color:#fff;
+}
+body #online #match #gameActions .matchBar button:is([data-control=accept],[data-control=rematch]):enabled {
+  background:#e9c77d;
+  color:#241c10;
+  border-color:#e9c77d;
+}
+body #online #match #gameActions .matchBar button:disabled {opacity:.5;cursor:not-allowed}
+body #online #match #gameActions .matchBar button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+@media(hover:hover) and (pointer:fine) {
+  body #online #match #gameActions .matchBar button:enabled:hover {
+    transform:translateY(-2px);
+    box-shadow:0 4px 9px #0003;
+    border-color:currentColor;
+  }
+}
+body #online #match #gameActions .matchBar button:enabled:active {transform:scale(.97)}
+@media(prefers-reduced-motion:reduce) {
+  body #online #match #gameActions .matchBar button {transition:none!important;transform:none!important}
 }

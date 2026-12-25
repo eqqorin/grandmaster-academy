@@ -205,6 +205,16 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      const card=client.page.locator('#mateResult');
+      assert.equal(await card.locator('.finishPlayers .won').count(),1);
+      assert.equal(await card.locator('.finishGold').count(),0);
+      assert.ok(await card.getByRole('button',{name:'Rematch',exact:true}).isVisible());
+      assert.ok(await card.getByRole('button',{name:'View analysis',exact:true}).isVisible());
+      assert.ok(await card.getByRole('button',{name:'Close',exact:true}).isVisible());
+      await card.getByRole('button',{name:'Share result',exact:true}).waitFor();
+      await card.locator('.finishMoments button').filter({hasText:'Checkmate'}).waitFor({timeout:45000});
+      assert.equal(await card.locator('.finishPlayers span').filter({hasText:/%/}).count(),2);
+      assert.ok(await card.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
       const staffUI=client.page.locator('#adminPanel,#ticketInbox,#broadcast118,#fair126,#admin115');
       assert.equal(await staffUI.count(),0);
       client.staff.enabled=true;
@@ -254,6 +264,21 @@ async function main(){
       try{await client.page.locator('#liveBoard [data-square=a2][data-piece-signature=wp]').waitFor({state:'visible'});}
       catch(e){console.log('Resume evidence',await client.page.evaluate(()=>({url:location.href,match:document.getElementById('match')?.hidden,net:document.getElementById('netState')?.textContent,lobby:document.getElementById('lobby')?.hidden,a2:document.querySelector('#liveBoard [data-square=a2]')?.dataset.pieceSignature,inMatch:window.inMatch})));throw e;}
       await client.page.locator('#gameActions').getByRole('button',{name:'Offer draw',exact:true}).waitFor();
+    }
+    for (const {page} of [cw,cb]) {
+      const bar=page.locator('#gameActions .matchBar');
+      assert.deepEqual(await bar.locator('button').allTextContents(),['Resign','Offer draw','Rematch','Settings']);
+      assert.ok(await bar.getByText('Rematch',{exact:true}).isDisabled());
+      assert.ok(await bar.locator('button').evaluateAll(nodes=>nodes.every(node=>{
+        const box=node.getBoundingClientRect();
+        return box.width>=44 && box.height>=44 && box.left>=0 && box.right<=innerWidth &&
+          node.scrollWidth<=node.clientWidth && node.scrollHeight<=node.clientHeight;
+      })), 'Match controls fit the viewport and meet touch size');
+      await bar.getByText('Settings',{exact:true}).click();
+      await page.locator('#appearance233[open] [aria-label="Close"]').click();
+      page.once('dialog',dialog=>dialog.dismiss());
+      await bar.getByText('Resign',{exact:true}).click();
+      assert.ok(await page.evaluate(()=>window.inMatch));
     }
     // A fallback read must not destroy a focused button or lose an Enter.
     const desktop=pages.get(white),other=pages.get(black);
@@ -345,6 +370,22 @@ async function main(){
       assert.equal((await rpc(who,{op:'lobby'})).active,null);
     }
     console.log('PASS desktop and touch lost matchmaking acknowledgement recovery without duplicate queue writes.');
+    // Exercise the destructive path only in the disposable match database.
+    await rpc(0,{op:'queue',rated:false,seconds:180,inc:2});
+    const last=await rpc(1,{op:'queue',rated:false,seconds:180,inc:2});
+    await other.page.goto(other.url);
+    const bar=actions(other).locator('.matchBar');
+    other.page.once('dialog',dialog=>dialog.accept());
+    await bar.getByText('Resign',{exact:true}).click();
+    await other.page.locator('#mateResult[open]').waitFor();
+    assert.match((await rpc(1,{op:'read',id:last.id})).result,/^(1-0|0-1)$/);
+    await other.page.keyboard.press('Escape');
+    assert.ok(await bar.getByText('Resign',{exact:true}).isDisabled());
+    await bar.getByText('Rematch',{exact:true}).click();
+    await other.page.getByText('Waiting for rematch',{exact:true}).first().waitFor();
+    await actions(other).getByText('Cancel',{exact:true}).click();
+    await actions(other).getByText('Back to lobby',{exact:true}).waitFor();
+    console.log('PASS responsive match bar, settings, resignation confirmation and rematch request.');
     assert.deepEqual(errors,[]);
     console.log('PASS stable draw controls during polling, explicit underpromotion with Escape and focus restoration, casual draw, protected Elo.');
     console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, lost acknowledgement, offline recovery, reconnect, checkmate and frozen clocks.');
