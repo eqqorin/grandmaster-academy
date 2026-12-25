@@ -818,6 +818,7 @@ function showGame(next, latency, measurement={}) {
     changed = switched || game.version !== next.version;
   if (changed) {
     syncBoard(next);
+    if(switched || next.result || next.waiting) restoreHistory();
     browsing=null;
     if (switched) liveRoot.querySelector(".mateCrown")?.remove();
     lastHintRead = -Infinity;
@@ -1035,6 +1036,9 @@ function showGame(next, latency, measurement={}) {
       (board.turn() === myColor ? "Your move" : "Opponent’s move") +
       (board.isCheck() ? " · Check" : "");
     if (!keepLiveControls) {
+    const historyAction=button(actions,"Moves",openHistory);
+    historyAction.type="button";
+    historyAction.dataset.history="";
     if (game.offer === "received") {
       button(actions, "Accept draw", () => act("accept"));
       button(actions, "Decline draw", () => act("decline"));
@@ -1161,6 +1165,26 @@ let browsing = null;
 const score = el("liveMoves");
 score.setAttribute("role","group");
 score.setAttribute("aria-label","Game moves");
+const historyPanel=score.parentElement;
+const homeSlot=document.createComment("move history");
+historyPanel.before(homeSlot);
+const sheet=document.createElement("dialog");
+sheet.className="moveSheet";
+sheet.setAttribute("aria-label","Move history");
+el("match").append(sheet);
+const dismissHistory=button(sheet,"Close",()=>sheet.close());
+dismissHistory.type="button";
+function restoreHistory(){
+  if(sheet.open)sheet.close();
+  if(historyPanel.parentElement===sheet)homeSlot.after(historyPanel);
+}
+sheet.addEventListener("close",()=>{if(!sheet.open)restoreHistory()});
+function openHistory(){
+  if(browsing){jumpToMove(notation.length-1);return}
+  sheet.prepend(historyPanel);
+  sheet.showModal();
+  markScore(notation.length-1);
+}
 const returnButton = button(score.previousElementSibling,"Back to live",()=>jumpToMove(notation.length-1));
 returnButton.type="button";
 returnButton.hidden=true;
@@ -1180,9 +1204,15 @@ function jumpToMove(index){
   window.material85?.("live",browsing ? confirmedMoves.slice(0,index+1) : confirmedMoves,
     game.side,browsing?.position || board);
   markScore(index);
+  if(sheet.open){restoreHistory();return}
   score.querySelector('[aria-current="step"]')?.focus({preventScroll:true});
 }
 function markScore(index){
+  const toggle=el("gameActions").querySelector("[data-history]");
+  if(toggle){
+    toggle.textContent=browsing?"Back to live":"Moves";
+    toggle.setAttribute("aria-pressed",String(!!browsing));
+  }
   returnButton.hidden=!browsing;
   returnButton.textContent=game.result ? "Latest position" : "Back to live";
   score.querySelector("[aria-current]")?.removeAttribute("aria-current");

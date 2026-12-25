@@ -458,3 +458,15 @@ body[data-ui] #match #liveMoves button[aria-current="step"] {
 @media(pointer:coarse) {
   body[data-ui] #match #liveMoves button[data-ply] {min-height:44px}
 }
+
+#match dialog.moveSheet {
+  box-sizing:border-box;width:min(390px,94vw);max-height:90dvh;
+  padding:12px;border:1px solid var(--ui-line);border-radius:12px;
+  background:var(--ui-panel);color:var(--ui-text);margin:auto;
+}
+#match dialog.moveSheet:not([open]) {display:none!important}
+#match dialog.moveSheet::backdrop {background:rgb(0 0 0 / .45)}
+body[data-ui] #match dialog.moveSheet .matchHistory191 {display:block!important;margin:0 0 8px}
+body[data-ui] #match dialog.moveSheet .matchHistory191 #liveMoves {max-height:55dvh}
+#match dialog.moveSheet > button {width:100%;min-height:44px}
+#match #gameActions [data-history]:is([aria-pressed=true]) {color:var(--ui-ink);background:var(--ui-action)}
