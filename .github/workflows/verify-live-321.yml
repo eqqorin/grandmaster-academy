@@ -1,0 +1,68 @@
+name: Verify production cache 321
+on:
+  push:
+    branches: [verify/live-321-9339a97]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix "$RUNNER_TEMP/probe" playwright@1.56.1 && "$RUNNER_TEMP/probe/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Check production responses and browser caches
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/probe/node_modules"
+          node <<'NODE'
+          const {chromium,webkit,devices}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict');
+          const base='https://gmacademy.app/', version='gm-academy:'+base+':321';
+          const files=['sw.js','index.html','vitals282.mjs','match-header-mh.js','match-pgn.mjs','match-replay.mjs','connection146.js','online.js?v=125','assets/ground233.js?v=318','move-guides225.js?v=318','fit203.css','fit203.js','academy.css','assets/review86.png','puzzle/index.html','contact.js','board-motion.js','practice243.js'];
+          const source=f=>fs.readFileSync(f.split('?')[0]);
+          const failures=[];
+          async function test(name,fn){try{await fn();console.log('PASS',name)}catch(e){console.log('FAIL',name,e.message.slice(0,260));failures.push(name)}}
+          async function check(name,engine,opts){
+          const browser=await engine.launch();
+          try{
+          const ctx=await browser.newContext(opts),p=await ctx.newPage();
+          p.setDefaultTimeout(25000);
+          p.on('pageerror',e=>console.log(name,'pageerror',e.message.slice(0,140)));
+          await p.goto(base,{waitUntil:'domcontentloaded'});
+          await p.waitForFunction(()=>document.body.innerText.length>120);
+          console.log(name,await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.body.innerText.slice(0,85)]));
+          await p.screenshot({path:name+'.png'});
+          await p.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:45000}).catch(async e=>{console.log(name,await p.evaluate(async()=>[await caches.keys(),(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope)]));throw e});
+          await p.reload({waitUntil:'domcontentloaded'});
+          await p.waitForFunction(()=>document.body.innerText.length>120);
+          const state=await p.evaluate(async()=>({cache:await caches.keys(),worker:navigator.serviceWorker.controller?.scriptURL,width:innerWidth,scroll:document.documentElement.scrollWidth,buttons:[...document.querySelectorAll('button')].filter(e=>e.offsetWidth).length}));
+          console.log(name,JSON.stringify(state));
+          assert(state.cache.includes(version));assert(!state.cache.some(x=>/:\d+$/.test(x)&&x!==version));assert(state.buttons>0);assert(state.scroll<=state.width+1);
+          for(const f of files.slice(0,13)){
+          const r=await p.evaluate(async f=>{let r=await fetch(f);return [r.status,Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer()))).join(',')]},f);
+          assert.equal(r[0],200);assert.equal(r[1],Array.from(require('node:crypto').createHash('sha256').update(source(f)).digest()).join(','),name+' mismatch '+f);
+          }
+          console.log(name,'13 exact matches under service worker');
+          await ctx.setOffline(true);await p.reload({waitUntil:'domcontentloaded',timeout:15000});await p.waitForFunction(()=>document.body.innerText.length>120);console.log(name,'offline shell',await p.title());
+          }finally{await browser.close()}}
+          (async()=>{
+          for(const f of files)await test(f,async()=>{const r=await fetch(base+f,{redirect:'error',signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);let b=Buffer.from(await r.arrayBuffer());if(f==='sw.js')console.log('LIVE',b.toString().split('\n').slice(0,3));assert(b.equals(source(f)),'bytes differ from main')});
+          await test('PC',()=>check('PC',chromium,{viewport:{width:1440,height:900}}));
+          await test('iPhone',()=>check('iPhone',webkit,devices['iPhone 13']));
+          await test('Android',()=>check('Android',chromium,devices['Pixel 7']));
+          assert.equal(failures.length,0,failures.join(', '));
+          })();
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-layouts
+          path: |
+            PC.png
+            iPhone.png
+            Android.png
+          retention-days: 2
