@@ -163,6 +163,12 @@ export function drill(root,c,onDone){
   board.onpointercancel=()=>{down=null;paint()};
   paint();tools();
 }
+window.addEventListener('archiveLive286',({detail})=>{
+  if(!key||detail.owner!==player||!detail.changed.includes('plan'))return;
+  read();
+  const root=document.getElementById('myStudy243');
+  if(root?.parentElement.open&&!root.querySelector('.squares243,details[open]')&&!root.contains(document.activeElement))coach(root);
+});
 export function coach(root){
   read();root.replaceChildren();root.classList.add('study243');
   const auto=Number(window.academyHome84?.rating);

@@ -210,7 +210,44 @@ function practiceAction(action,move){
   }
   return s;
 }
+// Read the current assignment independently of input. A local action,
+ // queued move or account switch always invalidates a pending read.
+let reading286=false,action286=0,nextRead286=0;
+async function follow286(){
+  if(reading286||local||practice||!assignment||busy||pendingMove||document.hidden||
+     !navigator.onLine||Date.now()<nextRead286)return;
+  const prior=assignment,generation=action286,owner=window.academyLocalProfile;
+  reading286=true;
+  try{
+    const session=()=>JSON.parse(sessionStorage.getItem('gm-auth-tab-v1')||'null');
+    const auth=session();
+    if(!auth?.access_token||auth.user?.id!==owner)return;
+    const response=await fetch(project+'/rest/v1/rpc/academy_challenge',{
+      method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8000),
+      headers:{apikey:publishable,Authorization:'Bearer '+auth.access_token,'Content-Type':'application/json'},
+      body:JSON.stringify({action:'open'})
+    });
+    if(!response.ok)throw Error();
+    const row=await response.json();
+    if(row?.error==='limit'){nextRead286=Date.now()+60000;return}
+    if(document.hidden||busy||pendingMove||assignment!==prior||generation!==action286||practice||
+       session()?.user?.id!==owner||window.academyLocalProfile!==owner||!row?.ticket||
+       !Number.isInteger(row.seq)||!Array.isArray(row.path)||
+       (row.ticket===prior.ticket&&row.seq<=prior.seq))return;
+    const board=new Chess(row.fen);
+    for(const m of row.path)board.move(m);
+    assignment=row;render(row);
+  }catch{nextRead286=Date.now()+10000}
+  finally{reading286=false}
+}
+if(!local){
+  setInterval(follow286,4000);
+  document.addEventListener('visibilitychange',follow286);
+  window.addEventListener('online',follow286);
+  window.addEventListener('pageshow',follow286);
+}
 async function action(kind,uci){
+  action286++;
   if(busy)return;
   busy=true;
   el("promotion").hidden=el("manual").hidden=el("reconnect82").hidden=true;

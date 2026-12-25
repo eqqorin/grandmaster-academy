@@ -28,7 +28,7 @@ begin
      or has_table_privilege(current_user,'academy_shorts.runs','select,insert,update,delete')
      then raise exception 'publishing privilege'; end if;
   if exists(select 1 from public.academy_files247('student-uploads','') where not mine) then raise exception 'unlinked files'; end if;
-  if public.academy_vitals282('sample','{"layout":"wide","build":287,"values":{"lcp":1000}}') is distinct from 'true'::jsonb then raise exception 'current metrics'; end if;
+  if public.academy_vitals282('sample','{"layout":"wide","build":288,"values":{"lcp":1000}}') is distinct from 'true'::jsonb then raise exception 'current metrics'; end if;
   if public.academy_vitals282('sample','{"layout":"wide","build":0,"values":{"lcp":1000}}') is distinct from 'false'::jsonb then raise exception 'invalid build'; end if;
   if auth.uid() is distinct from a then raise exception 'fixture context'; end if;
   if (select count(*) from public.academy_progress where owner=a)<>1 then raise exception 'own progress'; end if;

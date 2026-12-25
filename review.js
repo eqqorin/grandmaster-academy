@@ -513,10 +513,23 @@
         ? branch === rows[chosen].line.length - 1
         : mode !== "before" && !rows.some((r, i) => i > chosen && matches(r));
   }
+  // Match the complete main line before moving an open review. Never
+  // import another PGN, start an engine or replace an unsaved variation.
+  const line286=()=>JSON.stringify([rows[0]?.fen,rows.map(r=>r.played)]);
+  if(!temporary)window.addEventListener("progressLive286",({detail:{changed}})=>{
+    if(window.inMatch||!changed.includes("review286")||!complete||branch>=0||
+       E("gameReview").classList.contains("hidden"))return;
+    const pos=JSON.parse(localStorage.getItem("gm-study"))?.review286;
+    if(pos&&Number.isInteger(pos.ply)&&pos.ply!==chosen&&pos.line===line286()&&rows[pos.ply]&&matches(rows[pos.ply])){
+      touched=true;select(pos.ply,false);
+    }
+  });
   function select(i, manual = true, showPosition = false) {
     if (!rows[i] || !matches(rows[i])) return;
     touched ||= manual;
     chosen = i;
+    if(!temporary&&complete&&manual&&!window.inMatch&&!E("gameReview").classList.contains("hidden"))
+      window.dispatchEvent(new CustomEvent("reviewPosition286",{detail:{line:line286(),ply:i}}));
     lens?.update(i);
     comparison?.update(filter,filterSide,chosen);
     branch = -1;

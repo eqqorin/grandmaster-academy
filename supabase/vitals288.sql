@@ -9,7 +9,7 @@ begin
     if (auth.jwt()->>'aal') is distinct from 'aal2' or not coalesce(gma_access.record_admin(),false) then raise insufficient_privilege; end if;
     if not academy.consume('vitals-report:'||auth.uid()::text,20,interval '1 minute') then raise exception 'rate limited'; end if;
     if coalesce(payload->>'days','') not in ('7','28','90') then raise invalid_parameter_value; end if;
-    if payload ? 'build' and coalesce(payload->>'build','') not in ('282','284','285','286','287') then raise invalid_parameter_value; end if;
+    if payload ? 'build' and coalesce(payload->>'build','') not in ('282','284','285','286','287','288') then raise invalid_parameter_value; end if;
     span:=(payload->>'days')::int;
     with grouped as (
       select (day >= today-span+1) as current_period,layout,metric,bucket,sum(samples) as hits
@@ -33,7 +33,7 @@ begin
     or payload-array['layout','build','values']::text[] <> '{}'::jsonb
     or coalesce(payload->>'layout','') not in ('phone','wide')
     or jsonb_typeof(payload->'build') is distinct from 'number'
-    or payload->>'build' not in ('282','284','285','286','287')
+    or payload->>'build' not in ('282','284','285','286','287','288')
     or jsonb_typeof(payload->'values') is distinct from 'object'
     or payload->'values'='{}'::jsonb then return 'false'; end if;
   for k,v in select * from jsonb_each(payload->'values') loop

@@ -441,6 +441,12 @@ window.addEventListener("identityChanged",()=>{
   renderArchive();
   reloadHome(true);
 });
+window.addEventListener("archiveLive286",({detail})=>{
+ if(homeVisible()&&detail.changed.includes("game"))renderArchive();
+});
+window.addEventListener("progressLive286",()=>{
+ if(homeVisible()){training();recommend()}
+});
 window.addEventListener("online",()=>reloadHome(true));
 // Returning from a different device must bypass the home archive throttle.
 function checkReturn280(){
