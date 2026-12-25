@@ -140,6 +140,11 @@ async function check(browser,w,homeOnly=false,handoff=null){
       online:13,members:11,playing:2,waiting:1,newAccounts:9,synced:8,accounts:180,profiles:176,saved:170,
       results:{today:5,total:522,rated:399,draws:17,mates:73,timeouts:21},regions:{US:11,FR:3}
     }:null;
+    if(homeOnly&&fixtureAdmin&&p.endsWith('academy_vitals282'))json={asOf:'2026-12-24',days:28,rows:[
+      {current_period:true,layout:'phone',metric:'lcp',samples:12,p75:2250},
+      {current_period:false,layout:'phone',metric:'lcp',samples:10,p75:3200},
+      {current_period:true,layout:'wide',metric:'cls',samples:3,p75:null}
+    ]};
     if(homeOnly&&fixtureAdmin&&p.endsWith('academy_tests240'))json={tests:[{id:1,kind:'headline',a:1,b:2,started:'2026-12-23'}],rows:[
       {test:1,arm:0,device:'mobile',campaign:'none',source:'direct',visitors:10,mature:10,activated:2},
       {test:1,arm:0,device:'desktop',campaign:'none',source:'reddit',visitors:10,mature:10,activated:4}
@@ -424,6 +429,12 @@ async function check(browser,w,homeOnly=false,handoff=null){
         await page.locator('[data-open115=analytics]').click();
         await page.locator('#admin115[open] .usageResults115 .metric115').first().waitFor();
         await require('./theme271.cjs').inspect(page,'#admin115','#admin115');
+        const metrics=page.locator('#admin115 details').filter({hasText:'Real-user performance'}).last();
+        await metrics.locator('summary').first().click();
+        await metrics.getByText('Within target',{exact:true}).waitFor();
+        assert.match(await metrics.innerText(),/Previous 3.?200 ms/);
+        assert.match(await metrics.innerText(),/Collecting/);
+        await metrics.locator('summary').first().click();
         const learning=page.locator('#admin115[open] section.usageCard115').filter({hasText:'Weekly learning'});
         await learning.getByText('Returning learners',{exact:true}).waitFor();
         await learning.getByText('3 / 8',{exact:true}).waitFor();
