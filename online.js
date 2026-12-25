@@ -1099,13 +1099,13 @@ async function showSkill299(id, target) {
     target.title="Rating deviation measures uncertainty. A smaller number means a more established rating.";
   } catch { /* Results and Elo remain available when the optional report is offline. */ }
 }
-function matchTime(ms, daily) {
+function matchTime(ms, daily, running = true) {
   const seconds = Math.max(0, Math.ceil(ms / 1000));
   if (daily && seconds >= 3600)
     return Math.floor(seconds / 86400)+"d "+Math.floor(seconds % 86400 / 3600)+"h "+Math.floor(seconds % 3600 / 60)+"m";
-  // Round up exactly once. A nonzero clock must never read 0:00.
-  if (ms > 0 && ms <= 10000) {
-    const tenths = Math.ceil(ms / 100);
+  // Show completed tenths on the running side. A nonzero clock must never read 0:00.
+  if (running && ms > 0 && ms < 10000) {
+    const tenths = Math.max(1, Math.floor(ms / 100));
     return "0:" + String(Math.floor(tenths / 10)).padStart(2, "0") + "." + tenths % 10;
   }
   return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
@@ -1123,7 +1123,7 @@ function tick() {
       (color === "w" ? game.white_ms : game.black_ms) -
       (running ? instant299 - displayedAt
         : preview && color === game.side ? previewAt - displayedAt : 0);
-    const clockText = matchTime(ms, game.seconds >= 86400);
+    const clockText = matchTime(ms, game.seconds >= 86400, running);
     clock.classList.toggle("dailyTime", clockText.includes("d"));
     clock.classList.toggle("criticalTime", !!running && ms > 0 && ms < 5000);
     if (clock.role !== "timer") clock.role = "timer";
@@ -1156,9 +1156,9 @@ function scheduleClock299(){
   const playing=visible && !document.hidden && live() && !preview;
   const left=playing ? (board.turn()==="w"?game.white_ms:game.black_ms)-(performance.now()-displayedAt) : Infinity;
   // Align updates to the next displayed boundary even after a delayed callback.
-  const step = left <= 10000 ? 100 : 1000;
+  const nextBoundary = left <= 10000 ? Math.floor(left % 100) + 1 : Math.ceil(left % 1000 || 1000);
   const delay = playing && left > 0
-    ? Math.min(200, Math.ceil(left % step || step))
+    ? Math.min(200, nextBoundary, Math.ceil(left))
     : playing || preview ? 200 : 750;
   if (delay !== cadence299) {
     clearInterval(timer299);

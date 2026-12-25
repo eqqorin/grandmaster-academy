@@ -11,11 +11,12 @@ function output() {
     classList: { toggle: (key, active) => active ? flags.add(key) : flags.delete(key) } };
 }
 
-test("match clock rounds up and preserves daily deadlines", () => {
+test("match clock preserves positive time and preserves daily deadlines", () => {
   const { matchTime } = vm.runInNewContext(code + "\n({matchTime})");
-  for (const [ms, value] of [[-1,"0:00"],[0,"0:00"],[1,"0:00.1"],[101,"0:00.2"],
-    [4999,"0:05.0"],[9999,"0:10.0"],[10000,"0:10.0"],[10001,"0:11"],[60000,"1:00"]])
+  for (const [ms, value] of [[-1,"0:00"],[0,"0:00"],[1,"0:00.1"],[101,"0:00.1"],
+    [4999,"0:04.9"],[9999,"0:09.9"],[10000,"0:10"],[10001,"0:11"],[60000,"1:00"]])
     assert.equal(matchTime(ms, false), value);
+  assert.equal(matchTime(9870, false, false), "0:10");
   assert.equal(matchTime(90000000, true), "1d 1h 0m");
 });
 
