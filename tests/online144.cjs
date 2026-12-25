@@ -36,7 +36,8 @@ async function main(){
   let loseQueueFor=null;
   const queueWrites=[];
   try{
-    async function player(who,transfer=false){
+    async function player(who,transfer=false,match=paired){
+      const ownSide=who===1?match.side:(match.side==='w'?'b':'w');
       const touch=transfer?who!==black:who===black;
       const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:1365,height:850},hasTouch:touch,reducedMotion:'reduce',serviceWorkers:'block'});
       const user={id:'00000000-0000-4000-8000-00000000014'+who,email:'player'+who+'@fixture.invalid',email_confirmed_at:new Date().toISOString()};
@@ -109,12 +110,12 @@ async function main(){
       if(touch)assert.ok(layout.panel.top>=layout.board.bottom-2,'Touch controls overlap board');
       else assert.ok(layout.panel.left>=layout.board.right-2,'Match room overlaps board');
       await page.locator('#opName .signal301[data-state="playing"]').waitFor();
-      for(const [seat,side] of [['myName',who===white?'w':'b'],['opName',who===white?'b':'w']]){
+      for(const [seat,side] of [['myName',ownSide],['opName',ownSide==='w'?'b':'w']]){
         const id=page.locator('#'+seat+'[data-side="'+side+'"]');
         await id.locator('.flag80').waitFor();
-        assert.equal(await id.locator('.name301').textContent(),side==='w'?paired.white:paired.black);
-        assert.equal(await id.locator('.elo301').textContent(),side==='w'?'1521':'1498');
-        assert.deepEqual(await id.locator('.badge301').allTextContents(),side==='w'?['FM']:[]);
+        assert.equal(await id.locator('.name301').textContent(),match[side==='w'?'white':'black']);
+        assert.equal(await id.locator('.elo301').textContent(),match[side==='w'?'white':'black']===paired.white?'1521':'1498');
+        assert.deepEqual(await id.locator('.badge301').allTextContents(),match[side==='w'?'white':'black']===paired.white?['FM']:[]);
         assert.ok(await id.locator('.face113').isVisible());
         assert.ok(await id.evaluate(n=>{
           const rect=n.getBoundingClientRect(),clock=n.parentElement.querySelector('output').getBoundingClientRect();
@@ -274,7 +275,7 @@ async function main(){
     for(const [actor,otherClient,uci,san] of advance){
       if(uci==='a4a5'||uci==='h5h4'){
         const who=actor===desktop?white:black;
-        const fresh=await player(who,true);
+        const fresh=await player(who,true,casualPair);
         assert.notEqual(fresh.touch,actor.touch);
         await notation(fresh,'h5');
         const n=writes.length;
