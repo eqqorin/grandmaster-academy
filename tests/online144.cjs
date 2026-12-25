@@ -261,6 +261,10 @@ async function main(){
       const viewport=client.page.viewportSize();
       assert.ok(board && board.x>=-1 && board.x+board.width<=viewport.width+1 && Math.abs(board.width-board.height)<2,JSON.stringify(board));
     }
+    // The phone's fitted view keeps the board and controls in the viewport.
+    const fit=other.page.locator('#fit203');
+    const expand=await other.page.locator('#match[data-fit203]').count();
+    if(expand)await fit.click();
     await desktop.page.locator('#chatSummary').click();
     await desktop.page.getByRole('button',{name:'Request chat',exact:true}).click();
     await other.page.locator('#chatSummary').click();
@@ -270,6 +274,7 @@ async function main(){
     await desktop.page.locator('#chatLog .theirLine').getByText('Good luck!',{exact:true}).waitFor();
     assert.equal(rooms.get(casualPair.id).items.length,1);
     for(const client of [desktop,other])await client.page.locator('#chatSummary').click();
+    if(expand)await fit.click();
     console.log('PASS active clock on both seats, checkmate outcomes, board proportions and chat delivery.');
     const offer=actions(desktop).getByRole('button',{name:'Offer draw',exact:true});
     await offer.focus();
