@@ -415,3 +415,67 @@ body.member94[data-ui] main :is(#accountTitle81,#openingDrills h2)::before {
   body[data-ui] #lobby .seat79 {grid-column:1;grid-row:1}
   body[data-ui] #lobby .matchStart {grid-column:2;grid-row:1}
 }
+
+/* Match score sheet */
+body[data-ui] #match .matchHistory191 {
+  box-shadow:0 4px 14px rgb(0 0 0 / .09);
+}
+body[data-ui] #match .matchHistory191 h4 {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+#match .matchHistory191 h4 button[hidden] {display:none!important}
+body[data-ui] #match .matchHistory191 #liveMoves {
+  --gutter:3.3em;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  padding-left:var(--gutter);gap:3px;word-spacing:normal;
+  overflow:auto;overscroll-behavior:contain;scroll-padding-top:32px;
+  font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums;
+}
+#match #liveMoves .scoreHeading {
+  position:sticky;top:0;z-index:1;grid-column:1/-1;
+  margin-left:calc(-1 * var(--gutter));
+  display:grid;grid-template-columns:var(--gutter) 1fr 1fr;
+  background:var(--ui-bg);border-bottom:1px solid var(--ui-line);
+}
+#match #liveMoves .scoreHeading span {
+  font-size:12px;font-weight:600;padding:6px 8px;
+}
+#match #liveMoves .scoreHeading span:first-child {text-align:right}
+body[data-ui] #match #liveMoves button[data-ply] {
+  position:relative;display:block;overflow:visible;min-width:0;min-height:38px;
+  padding:6px 8px;border:0;border-radius:6px;box-shadow:none;transform:none;
+  font:inherit;font-weight:600;text-align:left;color:var(--ui-text);background:transparent;
+}
+body[data-ui] #match #liveMoves button[data-ply] span {
+  position:absolute;right:100%;top:50%;transform:translateY(-50%);
+  padding-right:8px;color:var(--ui-muted);font-weight:400;pointer-events:none;
+}
+body[data-ui] #match #liveMoves button[data-ply]:hover {background:var(--ui-line)}
+body[data-ui] #match #liveMoves button[aria-current="step"] {
+  background:var(--ui-action);color:var(--ui-ink);
+}
+#match #liveMoves button[data-ply]:focus-visible {outline:2px solid var(--ui-accent);outline-offset:-2px}
+@media(pointer:coarse) {
+  body[data-ui] #match #liveMoves button[data-ply] {min-height:44px}
+}
+
+#match dialog.moveSheet {
+  box-sizing:border-box;width:min(390px,94vw);max-height:90dvh;
+  padding:12px;border:1px solid var(--ui-line);border-radius:12px;
+  background:var(--ui-panel);color:var(--ui-text);margin:auto;
+}
+#match dialog.moveSheet:not([open]) {display:none!important}
+#match dialog.moveSheet::backdrop {background:rgb(0 0 0 / .45)}
+body[data-ui] #match dialog.moveSheet .matchHistory191 {display:block!important;margin:0 0 8px}
+body[data-ui] #match dialog.moveSheet .matchHistory191 #liveMoves {max-height:55dvh}
+#match dialog.moveSheet > button {width:100%;min-height:44px}
+#match #gameActions [data-history]:is([aria-pressed=true]) {color:var(--ui-ink);background:var(--ui-action)}
+
+#match .scoreTools {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+#match .scoreTools [hidden],#match .scoreTools[hidden]{display:none!important}
+#match .scoreTools select {grid-column:span 3;font-size:16px;background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);border-radius:6px;min-width:0;width:100%}
+#match .scoreTools button,#match .scoreBranches button {font-size:12px;padding:4px;min-width:0;min-height:44px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+#match .scoreBranches {grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
+#match #liveMoves [data-alternate]{box-shadow:inset 3px 0 var(--ui-accent)!important}
+#match dialog.moveSheet {overflow:auto}
+body[data-ui] #match dialog.moveSheet .matchHistory191 #liveMoves {max-height:clamp(110px,calc(85dvh - 240px),50dvh)}

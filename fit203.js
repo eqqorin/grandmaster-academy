@@ -57,7 +57,7 @@
 
 // Keep board, clocks and action nodes in place across reconnects and resizes.
 function setupMatchRoom300(match,desk){
-  const moves=desk.querySelector("#liveMoves");
+
   const rules=desk.querySelector("#rules");
   const actions=desk.querySelector("#gameActions");
   const header=document.createElement("strong");
@@ -70,37 +70,6 @@ function setupMatchRoom300(match,desk){
   new MutationObserver(format).observe(rules,{childList:true,characterData:true,subtree:true});
   format();
 
-  // Leave the original SAN string available for narrow views and screen readers.
-  const list=document.createElement("ol");
-  list.className="score300";
-  list.setAttribute("aria-label","Moves by White and Black");
-  list.tabIndex=0;
-  moves.after(list);
-  function score(){
-    const parts=moves.textContent.trim().split(/\s+/).filter(s=>s&&!/^\d+\.$/.test(s));
-    const rows=document.createDocumentFragment();
-    let start=0;
-    while(start<parts.length){
-      const row=list.children[start/2];
-      if(!row || row.children[1].textContent!==parts[start] ||
-        row.children[2]?.textContent!==parts[start+1])break;
-      start+=2;
-    }
-    while(list.children.length>start/2)list.lastElementChild.remove();
-    for(let i=start;i<parts.length;i+=2){
-      const row=document.createElement("li");
-      for(const value of [String(1+i/2)+".",...parts.slice(i,i+2)]){
-        const cell=document.createElement("span");
-        cell.textContent=value;
-        row.append(cell);
-      }
-      rows.append(row);
-    }
-    list.append(rows);
-    list.scrollTop=list.scrollHeight;
-  }
-  new MutationObserver(score).observe(moves,{childList:true,characterData:true,subtree:true});
-  score();
   const note=desk.querySelector("#clockInfo");
   const clock=document.createElement("details");
   clock.className="clock300";

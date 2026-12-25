@@ -188,7 +188,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
           pool:'Rapid',version:joined?2:1,moves:[],waiting:!joined,invited:!joined,result:null};
       }
       if(['read','move'].includes(body.op) && dailyIds.includes(body.id)){
-        const moves=body.id===dailyIds[0]?moves237:[];
+        const moves=body.id===dailyIds[0]?moves237:'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3 c6b8 d2d4 b8d7 b1d2 c8b7 b3c2 f8e8'.split(' ');
         if(body.op==='move'){writes237.push(body.move);moves.push(body.move);}
         json={id:body.id,kind:'queue',side:'w',seconds:body.id===dailyIds[0]?86400:259200,inc:0,
           white_ms:3600000,black_ms:3600000,white:'Tester',black:body.id===dailyIds[0]?'First':'Second',
@@ -653,6 +653,37 @@ async function check(browser,w,homeOnly=false,handoff=null){
         lobby85.openNotification(id);
       },dailyIds[1]);
       await onBoard('Second');
+      // Exercise real match rendering with a synthetic, read-only second game.
+      for(const width of [1366,375]){
+        await page.setViewportSize({width,height:width===375?667:768});
+        const press=loc=>width===375?loc.tap():loc.click();
+        const toggle=page.locator('#gameActions [data-history]');
+        const score=page.locator('#liveMoves');
+        await press(toggle);
+        assert.equal(await page.locator('.scoreTools select').isVisible(),false);
+        const cells=score.locator('button[data-ply]');
+        assert.equal(await cells.count(),24);
+        assert.equal(await score.locator('[aria-current]').getAttribute('data-ply'),'23');
+        assert.ok(await score.evaluate(el=>{
+          const r=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
+          return el.scrollHeight>el.clientHeight && el.scrollWidth<=el.clientWidth+1 &&
+            r[0].top===r[1].top && r[0].right<=r[1].left && r[2].left===r[0].left;
+        }));
+        await press(cells.nth(1));
+        await page.locator('#liveBoard [data-square=e5][data-piece-signature=bp]').waitFor();
+        assert.equal(await sq237('g1').getAttribute('data-piece-signature'),'wn');
+        assert.equal(await score.locator('[aria-current]').getAttribute('data-ply'),'1');
+        await sq237('g1').click({force:true});
+        assert.equal(await live237.locator('.selected,.legal').count(),0);
+        assert.equal(await toggle.innerText().then(s=>s.toLowerCase()),'back to live');
+        await press(toggle);
+        assert.equal(await sq237('g1').getAttribute('data-piece-signature'),'wk');
+        assert.equal(await score.locator('[aria-current]').getAttribute('data-ply'),'23');
+        assert.deepEqual(writes237,[]);
+        console.log('PASS match history jump and return',width);
+      }
+      await page.setViewportSize({width:1366,height:768});
+
       await page.getByRole('button',{name:'Back to Daily games'}).click();
       await page.locator('#dailyCards button').filter({hasText:'First'}).waitFor();
       await page.locator('.homeLink77').click();

@@ -230,7 +230,7 @@
     if (!E("reviewSetup").hidden) input.focus();
   };
   // Analyze only after an explicit review request, never during live play.
-  window.academyReview = (pgn, side, id, onlineId=id) => {
+  window.academyReview = (pgn, side, id, onlineId=id, ply) => {
     if (window.inMatch) return;
     // History and post-game buttons never trigger a large network transfer.
     chooseEngine(false);
@@ -242,7 +242,8 @@
     if (reuse) {
       E("trainingSide").dispatchEvent(new Event("change"));
       if(complete){report204(onlineId);saveReview250(true)}
-    } else startReview(id,false,onlineId);
+      if(Number.isInteger(ply))window.jump85(ply);
+    } else startReview(id,false,onlineId,ply);
     E("gameReview").scrollIntoView({ block: "start" });
   };
   if (!temporary) E("reviewCurrent").onclick = () => {
@@ -828,7 +829,7 @@
     if (chosen === i) board(r);
   }
   E("reviewStart").onclick = () => startReview(undefined,requestedFull && variant.value==="full");
-  async function startReview(id,full=false,onlineId=id) {
+  async function startReview(id,full=false,onlineId=id,ply) {
     if (window.inMatch) return;
     reset();
     const token = run;
@@ -863,9 +864,30 @@
       if(hit){
         rows=hit.rows;E("reviewWorkspace").hidden=false;setup(false);rows.forEach(addMove);
         refreshCounts();select(preferred(),false);
-        finish(true,onlineId);return;
+        finish(true,onlineId);
+        if(Number.isInteger(ply))window.jump85(ply);
+        return;
       }
       replay(moves);
+      if(Number.isInteger(ply))window.jump85(ply);
+      await analyzeLine({Chess,reviewRoot,reviewCollector,grade266,moves,rows,full,title,
+        analyzedDepth,analyzedPV,status,display,active:()=>token===run,
+        session:{set worker(value){worker=value},set cancelWait(value){cancelWait=value}}});
+      if(token!==run)return;
+      storeReview(cacheID);
+      finish(false,onlineId);
+    } catch (e) {
+      if (token!==run)return;
+      stop();
+      if(full && rows.length){chooseEngine(false);setup(true);}
+      status((e.message || "Could not review the game.")+(full && rows.length?" Select Analyze game to retry with Lite.":""));
+      if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
+    }
+  }
+  // Both views use the same searches and grading. A result preview has its
+  // own worker and never edits the review form or records a training event.
+  async function analyzeLine({Chess,reviewRoot,reviewCollector,grade266,moves,rows,full,title,
+      analyzedDepth,analyzedPV,status,display,active,session}){
       const catalog=openingLine(moves,Chess);
       status("Loading "+title+(full?" · About 99 MB on first use":" · About 1.9 MB on first use"));
       let w, size=1, retried=false;
@@ -875,7 +897,7 @@
             () => reject(Object.assign(Error("Engine timed out."),{timedOut:true})),
             ms,
           );
-          cancelWait = () => {
+          session.cancelWait = () => {
             clearTimeout(timer);
             reject(Error("Review stopped."));
           };
@@ -887,7 +909,7 @@
             let line = String(e.data).trim();
             if (match(line)) {
               clearTimeout(timer);
-              cancelWait = null;
+              session.cancelWait = null;
               resolve(line);
             }
           };
@@ -895,9 +917,9 @@
         });
       }
       async function startEngine(){
-        if(token!==run)throw Error("Review stopped.");
+        if(!active())throw Error("Review stopped.");
         size=1;
-        w = worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
+        w = session.worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
         let name="";
         await wait("uci", (s) => {
           if(s.startsWith("id name "))name=s.slice(8);
@@ -909,9 +931,9 @@
         w.postMessage("ucinewgame");
       }
       async function recover(error){
-        if(full||retried||!error.timedOut||token!==run)throw error;
+        if(full||retried||!error.timedOut||!active())throw error;
         retried=true;
-        cancelWait=null;
+        session.cancelWait=null;
         w.onmessage=w.onerror=w.onmessageerror=null;
         w.terminate();
         status("Restarting Stockfish Lite…");
@@ -919,13 +941,13 @@
       }
       try { await startEngine(); } catch(error){ await recover(error); }
       const theory=await catalog;
-      if(token!==run)return;
+      if(!active())return;
 
       async function evaluate(fen, root, forced = "") {
         try { return await search(fen,root,forced); }
         catch(error){
           await recover(error);
-          if(token!==run)throw Error("Review stopped.");
+          if(!active())throw Error("Review stopped.");
           return search(fen,root,forced);
         }
       }
@@ -945,15 +967,15 @@
       }
       const initialFen=moves[0].before,past=[];
       for (let i = 0; i < moves.length; i++) {
-        if (token !== run) return;
+        if (!active()) return;
         let m = moves[i],
           played = m.from + m.to + (m.promotion || "");
         status(`${title} · Depth ${analyzedDepth} · Move ${i + 1} of ${moves.length}`);
         const root=reviewRoot(initialFen,past);
         let prev = await evaluate(m.before,root);
-        if (token !== run) return;
+        if (!active()) return;
         let next = played === prev.u ? prev : await evaluate(m.before,root,played);
-        if (token !== run) return;
+        if (!active()) return;
         let loss = Math.max(0, prev.score - next.score),
           book = loss<0.65 && i<theory.length && !m.san.endsWith("#") && !(prev.mate>0);
         let note="";
@@ -1060,16 +1082,38 @@
         };
         display(i);past.push(played);
       }
-      storeReview(cacheID);
-      finish(false,onlineId);
-    } catch (e) {
-      if (token!==run)return;
-      stop();
-      if(full && rows.length){chooseEngine(false);setup(true);}
-      status((e.message || "Could not review the game.")+(full && rows.length?" Select Analyze game to retry with Lite.":""));
-      if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
-    }
   }
+  if(!temporary)window.academyFinishReview=async(position,signal,status)=>{
+    const active=()=>!signal.aborted&&!window.inMatch;
+    if(!active())return;
+    const moves=position.history({verbose:true});
+    if(!moves.length||moves.length>600)throw Error("Review unavailable");
+    const analyzedDepth=E("depth").value, analyzedPV=E("pv84").value||"1";
+    const id=JSON.stringify(["analysis266","stockfish@19.0.2","Lite",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+    const [{Chess},{reviewRoot,reviewCollector},{grade266},{counts266}]=await Promise.all([
+      import("./assets/chess.mjs"),import("./review145.js"),import("./grades266.mjs"),import("./comparison266.mjs")
+    ]);
+    if(!active())return;
+    const hit=cache().find(c=>c?.id===id&&c.rows?.length===moves.length&&
+      c.rows.every((r,i)=>r?.label&&r.played===moves[i].lan&&r.fen===moves[i].before));
+    const line=hit?.rows||[],session={};
+    const cancel=()=>{
+      session.cancelWait?.();
+      session.worker?.terminate();
+      session.cancelWait=session.worker=null;
+    };
+    signal.addEventListener("abort",cancel,{once:true});
+    try{
+      if(!hit)await analyzeLine({Chess,reviewRoot,reviewCollector,grade266,moves,rows:line,
+        full:false,title:"Stockfish",analyzedDepth,analyzedPV,status,display:()=>{},active,session});
+      if(!active()||line.length!==moves.length)return;
+      if(!hit)storeReview(id,line);
+      return {players:counts266(line),line};
+    }finally{
+      signal.removeEventListener("abort",cancel);
+      cancel();
+    }
+  };
   function report204(id){
     if(temporary||!id||!rows.length||rows.some(r=>!r.label))return;
     const detail={game:id,moves:rows.map(r=>r.played),w:0,b:0};
@@ -1118,9 +1162,9 @@
     try{const data=JSON.parse(localStorage.getItem(cacheKey));if(Array.isArray(data))return data;}catch{}
     return [];
   }
-  function storeReview(id){
+  function storeReview(id,rowsToCache=rows){
     if (temporary) return;
-    const entries=[{id,rows},...cache().filter(c=>c?.id!==id)].slice(0,6);
+    const entries=[{id,rows:rowsToCache},...cache().filter(c=>c?.id!==id)].slice(0,6);
     while(entries.length){
       try{
         const data=JSON.stringify(entries);
