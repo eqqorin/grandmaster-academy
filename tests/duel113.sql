@@ -99,3 +99,6 @@ begin
   assert not exists(select from academy.duel_runs113);
 end $$;
 rollback;
+
+-- Run the independent launch suite after the duel transaction rolls back.
+\ir launch294.sql
