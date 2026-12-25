@@ -132,7 +132,7 @@ function sharing(card,data) {
   link.value=url.href;
   link.setAttribute("aria-label","Personal invitation link");
   link.onclick=()=>link.select();
-  const message="Join me for a game of chess at Grandmaster Academy!";
+  const message="Join me for a game of chess at GM Academy!";
   const preview=node(card,"details","refManual115");
   node(preview,"summary","","Preview invitation");
   node(preview,"p","",message);
@@ -166,7 +166,7 @@ function sharing(card,data) {
     const share=node(actions,"button","","Share");
     share.onclick=async()=>{
       try {
-        await navigator.share({title:"Grandmaster Academy",text:message,url:url.href});
+        await navigator.share({title:"GM Academy",text:message,url:url.href});
       } catch (error) {
         if (error.name!=="AbortError") status.textContent="Sharing is unavailable. Copy the link instead.";
       }

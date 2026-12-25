@@ -28,6 +28,11 @@
   if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
   const member=window.academyLocalProfile && window.academyLocalProfile!=="guest";
 
+  if(params.size===1 && params.get("go")==="support" && !location.hash && !member){
+    history.replaceState(history.state,"",location.pathname);
+    params.delete("go");
+    window.addEventListener("DOMContentLoaded",()=>window.openSupport291?.(),{once:true});
+  }
   const protectedLink=reserved.some(k=>params.has(k)||fragment.has(k));
   // Preserve stylesheet order. Public visits never request private route CSS.
   let styling;
@@ -69,7 +74,7 @@
     // account status moves into a detached view before feature scripts load.
     const panel=document.createElement("aside");
     panel.id="startup234";
-    panel.innerHTML=`<strong>Grandmaster Academy</strong>
+    panel.innerHTML=`<strong>GM Academy</strong>
       <p role="status">Opening your Academy…</p>
       <button type="button" hidden>Try again</button>`;
     const message=panel.querySelector("p"),retry=panel.querySelector("button");
@@ -169,7 +174,7 @@
     label(motion,paused?"resume":"pause");
     const mate=step===moves90.length;
     film.classList.toggle("mate90",mate);
-    el("move90").textContent=mate?t("mate")+" · Qxf7#":step?moves90[step-1][1]:"1. e4";
+    el("move90").textContent=mate?t("mate")+" · Qxf7#":step?moves90[step-1][1]:"Start";
     film.setAttribute("aria-label",moves90.slice(0,step).map(x=>x[1]).join(" ")+(mate?" · "+t("mate"):"")||"Chess");
     [...line.children].forEach((e,i)=>e.classList.toggle("done90",i<step));
   }
@@ -404,7 +409,7 @@
         window.academySound?.play("win");
         draw(true);
         track("solved");
-        window.inviteGuest230?.(status.parentElement);
+        window.firstMate291?.(status.parentElement,"h5f7");
         reset.focus({preventScroll:true});
       }else{
         selected=null;
@@ -414,6 +419,7 @@
     }
 
     function draw(won){
+      if(!won)dialog.querySelector(".mateInvite291")?.remove();
       solved=won;
       selected=null;
       fill(board,diagrams[won?2:1],won?"h5f7":"g8f6",false);

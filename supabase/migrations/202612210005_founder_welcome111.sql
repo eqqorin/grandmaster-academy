@@ -38,7 +38,7 @@ begin
     on conflict (src,dst) do nothing;
   if not academy.blocked_pair(new.id,founder) then
     insert into academy.welcome_messages111(recipient,sender,body)
-    values (new.id,founder,format('Hey %s, welcome to Grandmaster Academy! ♟ I’m Eqqo, the founder. I built this place because getting better at chess is more fun with friends. If you catch me online, send me a challenge. I’d love to play a game with you!',new.handle))
+    values (new.id,founder,format('Hey %s, welcome to GM Academy! ♟ I’m Eqqo, the founder. I built this place because getting better at chess is more fun with friends. If you catch me online, send me a challenge. I’d love to play a game with you!',new.handle))
     on conflict (recipient) do nothing;
   end if;
   return new;

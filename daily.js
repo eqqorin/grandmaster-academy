@@ -112,7 +112,7 @@ function buttonsForShare(root, d) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Grandmaster Academy",
+          title: "GM Academy",
           text: "We get the same position. Which move would you play?",
           url,
         });

@@ -34,7 +34,9 @@ module.exports=async (p,fit,role)=>{
   assert.equal(await p.locator('#adminPanel,#ticketInbox,#broadcast118,#admin115,#fair126,[data-jump202="adminPanel"]').count(),0);
   await go('settings');
   await jump('support');
-  await p.locator('#feedbackForm').waitFor();
+  await p.locator('#support291[open] textarea').waitFor();
+  await p.locator('#support291 [aria-label=Close]').click();
+  await p.locator('#support291').waitFor({state:'detached'});
   role(true);
   await go('account');
   await jump('adminPanel');

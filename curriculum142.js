@@ -422,7 +422,7 @@ function catalogue(parent,api,study){
   const grid=add(box,'div','','grid142');
   const details=add(box,'details');
   add(details,'summary','About these '+word);
-  add(details,'p','Grandmaster Academy selected the examples, wrote the opening guides and built the annotated exercises. Board annotations for tactics and endings are generated from the played moves. The exercises follow one model line, and other moves can also work.');
+  add(details,'p','GM Academy selected the examples, wrote the opening guides and built the annotated exercises. Board annotations for tactics and endings are generated from the played moves. The exercises follow one model line, and other moves can also work.');
   add(details,'p','Opening examples are original teaching lines. Puzzle positions and moves come from the public-domain Lichess puzzle collection, licensed under CC0.');
   const link=add(details,'a','Lichess puzzle database');link.href='https://database.lichess.org/#puzzles';link.target='_blank';link.rel='noopener noreferrer';
   function render(){

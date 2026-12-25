@@ -65,7 +65,7 @@ async function render(canvas, row, date, reveal) {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, 1920);
   ctx.drawImage(logo, 242, 140, 86, 86);
-  text("Grandmaster Academy", 347, 197, 36, white, 700, "left");
+  text("GM Academy", 347, 197, 36, white, 700, "left");
   ctx.fillStyle = gold;
   ctx.fillRect(477, 270, 126, 4);
   text(reveal ? "THE SOLUTION" : "YOUR MOVE", 540, 353, 37, gold, 750);

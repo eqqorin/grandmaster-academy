@@ -125,7 +125,7 @@ export function moveNumber(fen,ply){
 export function exportPGN(book){
   return book.chapters.map(c=>{
     const esc=s=>String(s||'Study').replace(/[\\"]/g,'\\$&').replace(/[\r\n]/g,' ');
-    const tags=['[Event "'+esc(book.title)+'"]','[Site "Grandmaster Academy"]','[Date "????.??.??"]','[Round "-"]','[White "?"]','[Black "?"]','[Result "*"]','[Chapter "'+esc(c.title)+'"]'];
+    const tags=['[Event "'+esc(book.title)+'"]','[Site "GM Academy"]','[Date "????.??.??"]','[Round "-"]','[White "?"]','[Black "?"]','[Result "*"]','[Chapter "'+esc(c.title)+'"]'];
     if(c.fen!==initial||!c.root.kids.length)tags.push('[SetUp "1"]','[FEN "'+c.fen+'"]');
     const out=[formatComment(c.root)],stack=[{parent:c.root,ply:0}];
     while(stack.length){

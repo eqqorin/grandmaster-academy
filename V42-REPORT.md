@@ -1,4 +1,4 @@
-# Grandmaster Academy v42 | Release candidate 1
+# GM Academy v42 | Release candidate 1
 
 **Hold production** · December 19, 2026 · Base `36369ccffca30d2c6393d6dc4584c52957d3a8b4`
 

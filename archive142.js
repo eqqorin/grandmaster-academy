@@ -164,7 +164,7 @@ export function replay(game){
 export function toPgn(g){
   const tags={Event:g.event,Site:'https://database.lichess.org/broadcast/',Date:g.date.replaceAll('-','.'),Round:g.round||'?',
     White:g.white,Black:g.black,Result:result(g.result),WhiteElo:g.wr,BlackElo:g.br,WhiteTitle:g.wt,BlackTitle:g.bt,
-    ECO:g.eco,Opening:g.opening,Source:'Lichess broadcast contributors and tournament organizers, adapted by Grandmaster Academy',License:'https://creativecommons.org/licenses/by-sa/4.0/'};
+    ECO:g.eco,Opening:g.opening,Source:'Lichess broadcast contributors and tournament organizers, adapted by GM Academy',License:'https://creativecommons.org/licenses/by-sa/4.0/'};
   return Object.entries(tags).filter(([,v])=>v).map(([k,v])=>'['+k+' "'+String(v).replace(/["\\]/g,'\\$&')+'"]').join('\n')+
     '\n\n'+g.line.map((m,i)=>(i%2?'':(i/2+1)+'. ')+m).join(' ')+' '+tags.Result+'\n';
 }

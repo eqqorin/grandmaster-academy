@@ -42,7 +42,7 @@ module.exports=async function member98(browser,baseURL,width,setupOnly=""){
       ? [] : [{emoji:payload.emoji,n:1,mine:true}];
   }
   let onlineTotal=7, automaticFriend=false, welcomeReads=0;
-  const welcome={sender:"Eqqo",body:"Hey "+handle+", welcome to Grandmaster Academy! ♟",sent:new Date().toISOString(),unread:true};
+  const welcome={sender:"Eqqo",body:"Hey "+handle+", welcome to GM Academy! ♟",sent:new Date().toISOString(),unread:true};
   let betaStatus=null, betaFull=setupOnly==="full";
   let failBetaOnce="",betaUnavailable=false;
   const betaRequest={device:"iPhone",level:"Beginner",reason:"Try puzzles after a match."};

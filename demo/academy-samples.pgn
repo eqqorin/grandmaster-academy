@@ -1,11 +1,11 @@
-[Event "Grandmaster Academy - The attack on f7"]
+[Event "GM Academy - The attack on f7"]
 [Site "https://gmacademy.app/demo/"]
 [Date "????.??.??"]
 [Round "1"]
 [White "Demo White"]
 [Black "Demo Black"]
 [Result "1-0"]
-[Annotator "Grandmaster Academy"]
+[Annotator "GM Academy"]
 [PlyCount "7"]
 [Termination "normal"]
 
@@ -25,14 +25,14 @@ diagonal from c4 to f7.}
 White could also have played Bxf7#, with the queen protecting the bishop.}
 1-0
 
-[Event "Grandmaster Academy - A smothered king"]
+[Event "GM Academy - A smothered king"]
 [Site "https://gmacademy.app/demo/"]
 [Date "????.??.??"]
 [Round "2"]
 [White "Demo White"]
 [Black "Demo Black"]
 [Result "0-1"]
-[Annotator "Grandmaster Academy"]
+[Annotator "GM Academy"]
 [PlyCount "14"]
 [Termination "normal"]
 
@@ -65,14 +65,14 @@ knight move would give check on a square the bishop guards?}
 the queen. White's own pieces occupy every escape square.}
 0-1
 
-[Event "Grandmaster Academy - The returning bishop"]
+[Event "GM Academy - The returning bishop"]
 [Site "https://gmacademy.app/demo/"]
 [Date "????.??.??"]
 [Round "3"]
 [White "Demo White"]
 [Black "Demo Black"]
 [Result "1/2-1/2"]
-[Annotator "Grandmaster Academy"]
+[Annotator "GM Academy"]
 [PlyCount "25"]
 [Termination "normal"]
 

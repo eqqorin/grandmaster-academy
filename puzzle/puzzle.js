@@ -365,7 +365,7 @@ el("share").onclick = async () => {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: "Grandmaster Academy",
+        title: "GM Academy",
         text,
         url: url.href,
       });

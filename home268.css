@@ -283,8 +283,6 @@
 #landing86 #academy268 #login86 { font-weight:600;white-space:nowrap;min-width:44px;color:#faf8f2 }
 #landing86 #academy268 .levels button { width:100%;display:block;white-space:normal }
 #landing86 #academy268 .levels button strong { display:block }
-#landing86 #academy268 #gm-paths { box-sizing:border-box }
-#landing86 #academy268 #gm-paths .gold { width:100% }
 #landing86 #academy268 .subjects button { justify-content:start;white-space:normal }
 #landing86 #academy268 .subjects button span:last-child { font-size:1rem;line-height:1.55 }
 #landing86 #academy268 #gm-board { width:100%;min-width:0;max-width:none }
@@ -306,7 +304,6 @@
 #landing86 #academy268 .levels button:focus-visible { outline-offset:2px }
 #landing86 #academy268 .gold:hover,#landing86 #final268 .gold:hover {color:#19130c}
 #landing86 #academy268 #gm-join {min-height:44px}
-body:has(#gm-paths[open]) { overflow:hidden }
 #landing86 #study268 { background:var(--paper);padding-block:0 44px }
 #landing86 #study268 .practice268 { text-align:center;padding:44px 0 0 }
 #landing86 #study268 .practice268 h2 { font:520 clamp(31px,3.25vw,48px)/1.06 GM268Serif,Georgia,serif!important }
@@ -394,7 +391,6 @@ html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-widt
 }
 
 /* Academy navigation, guided lessons and progression. */
-#landing86 #academy268 #gm-navigation .all272{display:none}
 #landing86 #academy268 #gm-navigation .more{position:relative;background:none;border:0}
 #landing86 #academy268 #gm-navigation summary{display:flex;align-items:center;gap:9px;font-size:.96rem;list-style:none;line-height:2.5;font-weight:520}
 #landing86 #academy268 #gm-navigation summary::-webkit-details-marker{display:none}
@@ -426,7 +422,6 @@ html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-widt
 @media(max-width:1120px){#landing86 #academy268 #gm-navigation{gap:16px}}
 @media(max-width:940px){
  #landing86 #academy268 #gm-navigation .more{display:none}
- #landing86 #academy268 #gm-navigation .all272{display:contents}
  #landing86 #academy268 #gm-navigation.open{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;max-height:calc(100dvh - var(--a268-bar));overflow:auto}
  #landing86 #academy268 #gm-navigation.open a{min-height:46px;display:flex;align-items:center;line-height:1.3;font-size:.96rem}
 }

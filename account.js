@@ -1,3 +1,4 @@
+import {activeGuest,claimMates,displayMedal,hasGuest,linkGuest,pendingMates} from './first-mate291.js';
 import { fragment as loadFragment, prepareViews, verifyProfile, startAcademy, lockScreen, loginRoute } from "./members81.js?v=220";
 import { ageScreen } from "./age131.js?v=132";
 import { project, publishable } from "./config.js?v=warm1";
@@ -325,6 +326,10 @@ export async function access() {
   if(session.expires_at&&session.expires_at<Date.now()/1000+90)await renewOnce();
   return session?.access_token;
 }
+window.supportSession291=async()=>{
+  const token=await access();
+  return token && session ? {token,id:session.user.id} : null;
+};
 const homeApp=window.academySession108?.installed;
 function sessionNotice(){
   const note=el("device109"), keep=el("keep109");
@@ -335,6 +340,8 @@ function sessionNotice(){
   el("deviceText109").textContent=saved?"Signed in on this Home Screen app.":"This sign-in is only saved for this window.";
 }
 async function connected(value,persist=el("stay108")?.checked) {
+  if(value?.user?.is_anonymous)throw Error("Finish verifying your account to continue.");
+  claimMates(value.user.id);
   session = value;
   import("./video228.js").then(m=>m.creditVideo(value.access_token)).catch(()=>{});
   if(persist!==null)cacheSession(value,persist);
@@ -380,6 +387,7 @@ async function connected(value,persist=el("stay108")?.checked) {
   }
   await startAcademy();
   await enableAutoSync();
+  displayMedal(value.user.id,access,el("firstMedal291")).catch(()=>{});
   await autoSave();
 }
 const info = (s) => {
@@ -826,6 +834,7 @@ function soon85(){
 for(const event of ["progressStored279","reviewCardsChanged","recallChanged","lessonStep85","lessonFinished125","save85","review66","practiceFinished","puzzleSolved125","lessonSolved244","move245","archive246"])
   window.addEventListener(event,soon85);
 window.addEventListener("storage",e=>{if(e.key===baselineKey(syncOwner))checkDashboard()});
+window.addEventListener("storageChanged291",soon85);
 
 export async function board280(args){
   const player=window.academyLocalProfile;
@@ -973,7 +982,17 @@ if (
   }
   function showAuthForm(joining) {
     age.show(joining);
-    if(joining)funnel240("signup");
+    if(joining){
+      funnel240("signup");
+      if(pendingMates().length&&!hasGuest())activeGuest().then(active=>{
+        if(active&&login.hidden&&(!popup||popup.open)){
+          el("playerPassword").value="";
+          el("playerPassword").closest(".passwordField").hidden=true;
+          el("playerPassword").required=false;
+          el("registration81").textContent="Confirm your email first, then set your password.";
+        }
+      }).catch(()=>{});
+    }
     if(popup){
       const title=el("authTitle90");
       title.dataset.t=joining?"register":"login";
@@ -989,12 +1008,15 @@ if (
     signup.type = joining ? "submit" : "button";
     signup.classList.toggle("primary", joining);
     password.autocomplete = joining ? "new-password" : "current-password";
+    const linking=joining && hasGuest();
+    password.closest(".passwordField").hidden=linking;
+    password.required=!linking;
     if (joining) password.minLength = 12;
     else password.removeAttribute("minlength");
     el("registration81").hidden = !joining;
-    el("registration81").textContent = "Use at least 12 characters and confirm your email.";
+    el("registration81").textContent = linking?"Confirm your email first, then set your password.":"Use at least 12 characters and confirm your email.";
     switcher.hidden = false;
-    switcher.textContent = joining ? "Already a member? Sign in" : "New here? Create a free account";
+    switcher.textContent = joining ? "Already a member? Sign in" : "New here? Create Free Account";
     switcher.onclick = () => {
       if(!popup)return location.assign(joining ? "?account=1" : "?join=1");
       clearSecret();
@@ -1133,17 +1155,21 @@ if (
         sessionStorage.removeItem(key);
         if (!saved?.verifier || !(saved.until>Date.now())) throw Error();
         if(shared?.verifier===saved.verifier)localStorage.removeItem(handoffKey);
-        await connected(
-          await api("/auth/v1/token?grant_type=pkce", {
-            auth_code: code,
-            code_verifier: saved.verifier,
-          }),saved.persist===true
-        );
+        const value=await api("/auth/v1/token?grant_type=pkce", {
+          auth_code:code,code_verifier:saved.verifier
+        });
+        if(!value.user?.id || value.user.is_anonymous)throw Error();
+        claimMates(value.user.id,saved.moves||[]);
+        if(saved.linking && saved.kind==="email"){
+          await setLinkedPassword(value.access_token);
+        }
+        await connected(value,saved.persist===true);
       })().catch(() =>
         info(homeApp?"Sign-in could not return to this app. Try the email code option here.":"Could not complete sign-in here. For a confirmed email, sign in below. Otherwise retry in the original browser."),
       );
     } else if (fragment.has("error") || query.has("error")) {
-      info("The link expired or sign-in was cancelled. Please try again.");
+      const conflict=(fragment.get("error_code")||query.get("error_code"))==="identity_already_exists";
+      info(conflict?"Google is linked to an existing account. Choose Continue with Google here to sign in and save your medal.":"The link expired or sign-in was cancelled. Please try again.");
     } else if (fragment.has("access_token")) {
       info("Email link opened. Sign in with your password.");
     }
@@ -1156,8 +1182,12 @@ if (
   async function beginSignIn(kind){
     const verifier=encode(crypto.getRandomValues(new Uint8Array(48)));
     const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));
+    rememberVerifier(kind,verifier,false);
+    return encode(new Uint8Array(digest));
+  }
+  function rememberVerifier(kind,verifier,linking){
     const persist=el("stay108")?.checked===true;
-    const pending=JSON.stringify({kind,verifier,persist,path:location.pathname,
+    const pending=JSON.stringify({kind,verifier,persist,linking,moves:pendingMates(),path:location.pathname,
       until:Date.now()+(kind==="email"?3600000:600000)});
     sessionStorage.setItem(key,pending);
     // Email confirmation can open a new tab. Share only the expiring PKCE
@@ -1171,7 +1201,38 @@ if (
       }
       else localStorage.removeItem(handoffKey);
     }catch{/* Same-tab confirmation still works. */}
-    return encode(new Uint8Array(digest));
+  }
+  function setLinkedPassword(token){
+    return new Promise(resolve=>{
+      const dialog=document.createElement("dialog");
+      dialog.id="setPassword291";
+      dialog.setAttribute("aria-labelledby","setPasswordHeading291");
+      dialog.innerHTML=`<h2 id="setPasswordHeading291">Email confirmed</h2>
+        <form><label>Choose a password<input type="password" minlength="12" required autocomplete="new-password"></label>
+        <p role="status">Use at least 12 characters.</p>
+        <button class="primary">Save password</button><button type="button">Continue without a password</button></form>`;
+      document.body.append(dialog);
+      const form=dialog.querySelector("form"),note=dialog.querySelector("p");
+      dialog.onclose=()=>{form.reset();dialog.remove();resolve()};
+      dialog.querySelector('[type="button"]').onclick=()=>dialog.close();
+      form.onsubmit=async event=>{
+        event.preventDefault();
+        const button=form.querySelector(".primary");
+        if(button.disabled)return;
+        button.disabled=true;
+        try{
+          const result=await fetch(project+"/auth/v1/user",{method:"PUT",redirect:"error",cache:"no-store",
+            signal:AbortSignal.timeout(12000),headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+            body:JSON.stringify({password:form.querySelector("input").value})});
+          if(!result.ok)throw Error();
+          dialog.close();
+        }catch{
+          note.textContent="Could not save that password. Try another or set one later in your account.";
+          button.disabled=false;
+        }
+      };
+      dialog.showModal();
+    });
   }
   async function providers() {
     const { external } = await api("/auth/v1/settings");
@@ -1184,6 +1245,8 @@ if (
         if (!age.permit(provider)) return;
         loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
         if(login.hidden)funnel240("submitted");
+        if(provider==="google" && login.hidden && await activeGuest() &&
+           await linkGuest("google",null,callback,rememberVerifier))return;
         const challenge=await beginSignIn(provider);
         const params = new URLSearchParams({
           provider,
@@ -1227,18 +1290,32 @@ if (
     action(id, async () => {
       if (session) throw Error("Sign out before changing accounts.");
       if (register && !age.permit()) return;
+      const linking=register && await activeGuest();
+      if(register&&!linking&&el("playerPassword").closest(".passwordField").hidden){
+        showAuthForm(true);
+        throw Error("Enter a password to continue.");
+      }
       const email = el("email").value.trim(),
         password = el("playerPassword").value;
       if (
         !el("email").checkValidity() ||
         !email ||
-        !password ||
-        (register && password.length < 12)
+        (!linking && !password) ||
+        (register && !linking && password.length < 12)
       )
         throw Error(
           "Use your email and a password of at least 12 characters for signup.",
         );
       loginRoute(true,pendingPage?"?go="+pendingPage:undefined);
+      if(linking){
+        if(!await linkGuest("email",email,callback,rememberVerifier))throw Error("Email linking unavailable. Sign in to an existing account.");
+        el("playerPassword").value="";
+        funnel240("submitted");
+        showAuthForm(false);
+        info("Open the confirmation email in this browser to set your password and keep your medal.");
+        el("cloudInfo").focus();
+        return;
+      }
       const data = await api(
         register
           ? "/auth/v1/signup?redirect_to=" + encodeURIComponent(callback)

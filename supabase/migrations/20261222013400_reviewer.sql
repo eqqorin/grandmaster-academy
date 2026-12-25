@@ -34,14 +34,14 @@ begin
     'expires_at', deadline,
     'server_time', observed,
     'games', jsonb_build_array(
-      jsonb_build_object('pgn', $pgn$[Event "Grandmaster Academy - The attack on f7"]
+      jsonb_build_object('pgn', $pgn$[Event "GM Academy - The attack on f7"]
 [Site "https://gmacademy.app/demo/"]
 [Date "????.??.??"]
 [Round "1"]
 [White "ChessDir Reviewer"]
 [Black "Cedar Knight"]
 [Result "1-0"]
-[Annotator "Grandmaster Academy"]
+[Annotator "GM Academy"]
 [PlyCount "7"]
 [Termination "normal"]
 
@@ -61,14 +61,14 @@ square can the queen reach with help from the bishop?}
 4. Qxf7# {The bishop on c4 protects the queen on f7. The king has no escape.
 White could also have played Bxf7#, with the queen protecting the bishop.}
 1-0$pgn$),
-      jsonb_build_object('pgn', $pgn$[Event "Grandmaster Academy - A smothered king"]
+      jsonb_build_object('pgn', $pgn$[Event "GM Academy - A smothered king"]
 [Site "https://gmacademy.app/demo/"]
 [Date "????.??.??"]
 [Round "2"]
 [White "ChessDir Reviewer"]
 [Black "Amber Rook"]
 [Result "0-1"]
-[Annotator "Grandmaster Academy"]
+[Annotator "GM Academy"]
 [PlyCount "14"]
 [Termination "normal"]
 
@@ -100,14 +100,14 @@ knight move would give check on a square the bishop guards?}
 7... Nf3# {The e2 bishop cannot take the knight without exposing its king to
 the queen. White's own pieces occupy every escape square.}
 0-1$pgn$),
-      jsonb_build_object('pgn', $pgn$[Event "Grandmaster Academy - The returning bishop"]
+      jsonb_build_object('pgn', $pgn$[Event "GM Academy - The returning bishop"]
 [Site "https://gmacademy.app/demo/"]
 [Date "????.??.??"]
 [Round "3"]
 [White "ChessDir Reviewer"]
 [Black "Indigo Bishop"]
 [Result "1/2-1/2"]
-[Annotator "Grandmaster Academy"]
+[Annotator "GM Academy"]
 [PlyCount "25"]
 [Termination "normal"]
 

@@ -59,7 +59,7 @@ async function directory(page,w,member) {
       const brand=document.querySelector('header .headerrow .brand');
       if(!brand)return null;
       const wordmark=brand.querySelector('span');
-      const stroke=document.querySelector('header .mobileMenu summary span');
+      const stroke=document.querySelector('header .navToggle291 span');
       return {
         brand:getComputedStyle(brand).fontSize,
         text:getComputedStyle(wordmark).fontSize,
@@ -71,17 +71,22 @@ async function directory(page,w,member) {
       assert.ok(header,label+' Academy navigation');
       assert.equal(header.text,header.brand,label+' header lettering');
       assert.ok(parseFloat(header.text)>=20,label+' header size');
-      if(w<=960){
+      if(w<=1050){
         assert.equal(header.line,2,label+' mobile menu line thickness');
         assert.notEqual(header.shadow,'none',label+' mobile menu outer lines');
       }
     }
     if (['about/index.html','study-room/index.html','privacy/index.html','programs/index.html','beginner-chess-lessons/index.html'].includes(file)) {
-      const menu=page.locator(w<=960?'header .mobileMenu':'header .more');
-      const toggle=menu.locator('summary');
+      const menu=page.locator('header #nav');
+      const toggle=page.locator(w<=1050?'header .navToggle291':'header .more summary');
+      assert.equal(await menu.count(),1,label+' shared navigation');
       await toggle.click();
-      assert.equal(await page.locator('header .sign').isVisible(),w>520,label+' sign in placement');
-      if(w<=520)assert.ok(await menu.locator('.small-sign').isVisible(),label+' mobile sign in');
+      assert.ok(await page.locator('header .sign').isVisible(),label+' sign in placement');
+      assert.ok(await page.locator('header .join').isVisible(),label+' account creation');
+      if(w<=650)assert.ok(await menu.locator('.join').isVisible(),label+' mobile account creation');
+      for(const path of ['about','learning-approach','coaches','features','blog','contact']){
+        assert.equal(await page.locator('header a[href="/'+path+'/"]').count(),1,label+' unique '+path);
+      }
       const contact=menu.locator('a[href="/contact/"]');
       await contact.waitFor({state:'visible'});
       const box=await contact.boundingBox();

@@ -35,8 +35,7 @@ for(const b of (globalThis.academyViews ?? document).querySelectorAll('[data-jum
       return;
     }
     if(id==='support'){
-      window.page('support');
-      el('feedbackType').focus();
+      window.openSupport291();
       return;
     }
     if(id==='alerts'){

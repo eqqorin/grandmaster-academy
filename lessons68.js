@@ -284,7 +284,7 @@ function study(item, viewer) {
       ui.right,
       "Share lesson",
       new URL("./?lesson=" + item.id, location.href).href,
-      "Play this free lesson at Grandmaster Academy.",
+      "Play this free lesson at GM Academy.",
     );
     if (viewer.named && !item.mine) {
       const report = add(ui.right, "details");

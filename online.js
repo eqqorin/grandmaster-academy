@@ -1320,7 +1320,7 @@ el("shareInvite").onclick = async () => {
   const id = game.id;
   try {
     await navigator.share({
-      title: "Grandmaster Academy",
+      title: "GM Academy",
       text: "Play chess with me · " + formatClock(game.seconds, game.inc),
       url: el("shareUrl").value,
     });

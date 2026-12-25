@@ -391,7 +391,7 @@ function editor(root,data){
     const preview=add(root,"div","","editor118");
     add(preview,"strong","Preview only · "+audience);
     const sample=add(preview,"div","","preview118");
-    add(sample,"small","Grandmaster Academy");
+    add(sample,"small","GM Academy");
     add(sample,"strong",draft.title);
     add(sample,"p",draft.body);
     const output=status(preview,count?"Nothing has been sent.":"No devices are subscribed yet.");

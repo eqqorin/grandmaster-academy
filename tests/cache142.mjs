@@ -7,8 +7,10 @@ import {readFileSync} from 'node:fs';
 const scope='https://academy.test/',prefix='gm-academy:'+scope+':';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const member=read('member220.html');
-const version=member.match(/Grandmaster Academy · v(\d+) /)?.[1];
-assert.ok(version,'release version must be visible in the shell');
+const version=read('vitals282.mjs').match(/const build=(\d+);/)?.[1];
+assert.ok(version,'internal build number is required');
+assert.ok(read('sw.js').includes('prefix + "'+version+'"'));
+for(const html of [member,read('index.html')])assert.doesNotMatch(html,/<footer[^>]*>[\s\S]*?· v\d+/);
 const oldNames=['141','142','143','144','145','146','147','148','150','151','152','153','154','155','156','157','158','159','160','161','162','163','164','165','166','167','168','169','170','171','172','173','174','175','176','177',...Array.from({length:Math.max(0,Number(version)-178)},(_,i)=>String(178+i))];
 function make(){
   const events={},removed=[],installed=[],saved=new Map(),packs=new Map([[scope+'assets/packs97/p000-000000000000.json',new Response('retired')]]),fetches=[];
@@ -57,8 +59,9 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   }
   assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
+  assert.ok(installed.includes('first-mate291.js')&&read('account.js').includes('first-mate291.js'));
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['home268.css?v=286','home268.js?v=281','base122.css?v=273','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=273']){
+  for(const asset of ['support291.js','public291.css','home268.css?v=291','home268.js?v=291','base122.css?v=273','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
@@ -129,7 +132,7 @@ test('a returning player gets compatible drawing controls before the new worker 
   await send('install');
   // The previous worker serves its cached, unversioned guide while the
   // browser is already rendering the new HTML. Give both entry points a new URL.
-  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=281']){
+  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=291']){
     assert.ok(installed.includes(path),path);
     assert.ok(read('index.html').includes('"'+path+'"'),path);
     if(path.startsWith('move-guides'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);

@@ -12,9 +12,9 @@ module.exports=async function courses(browser,width){
     });
     await page.goto(origin+'/');
     const join=page.locator('.pitch86 [data-auth="join"]');
-    assert.equal(await join.locator('[data-t="join"]').textContent(),'Start Learning Free');
+    assert.equal(await join.locator('[data-t="join"]').textContent(),'Create Free Account');
     assert.ok(await join.isVisible());
-    const links=await page.locator('#bar90 .links86 a,.pathStrip a').evaluateAll(nodes=>nodes.map(n=>n.pathname).filter(p=>!['/about/','/demo/'].includes(p)));
+    const links=await page.locator('#bar90 .links86 a,.pathStrip a,.levelList272 a').evaluateAll(nodes=>nodes.map(n=>n.pathname).filter(p=>!['/about/','/demo/'].includes(p)));
     assert.deepEqual([...new Set(links)].sort(),["/advanced-chess-strategy/","/beginner-chess-lessons/","/chess-tactics-course/","/coaches/","/contact/","/curriculum/","/families/","/game-review/","/intermediate-chess-training/","/online-chess-academy/","/study-room/","/study-room/chess-improvement/"]);
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+page.url());
     await fits();
@@ -29,8 +29,9 @@ module.exports=async function courses(browser,width){
       assert.ok(await page.locator('meta[name=description]').getAttribute('content'));
       if(path==='/contact/'){
         assert.equal(await page.locator('h1').count(),1);
-        assert.ok(await page.locator('#contact269').isVisible());
-        assert.equal(await page.locator('#contact269').getAttribute('action'),'mailto:Eqqorin@gmail.com');
+        await page.locator('main [data-support]').click();
+        assert.ok(await page.locator('#support291 textarea').isVisible());
+        assert.equal(await page.locator('a[href^="mailto:"]').count(),0);
         continue;
       }
       const destination={'/coaches/':'/game-review/#defend','/game-review/':'/?join=1&next=gameReview'}[path]||'/?join=1';

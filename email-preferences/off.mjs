@@ -15,6 +15,6 @@ if(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(ticket
    if(!response.ok||(await response.json())!==true)throw Error();
    notice.textContent='Request processed. All study emails for this subscription are off. If you signed up again, use the latest email or check your preferences.';
    button.hidden=true;
-  }catch{notice.textContent='We could not confirm the change. Reconnect and try again or contact Eqqorin@gmail.com.';button.disabled=false}
+  }catch{notice.textContent='We could not confirm the change. Reconnect and try again or use Contact in the footer.';button.disabled=false}
  };
 }else notice.textContent='Open the unsubscribe link in your latest study email, or sign in to manage your topics.';

@@ -30,7 +30,7 @@ module.exports = async function checkDirectory(page, label) {
   assert.ok(!result.missing && result.edge<=1, label+' full-width footer '+JSON.stringify(result));
   assert.ok(result.contained && result.aligned, label+' aligned footer links');
   if (/\/(about|privacy|terms)\/$/.test(label)) assert.equal(result.back, 1, label+' back to top');
-  assert.equal(result.profiles, 5, label+' social profiles');
+  assert.equal(result.profiles, 4, label+' social profiles');
   for(const path of ['/privacy/','/terms/','/cookies/','/about/','/contact/','/LICENSES.md']){
     assert.equal(result.info.filter(v=>v===path).length,1,label+' unique footer link '+path);
   }

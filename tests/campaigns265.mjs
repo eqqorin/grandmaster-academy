@@ -58,7 +58,7 @@ assert.equal(details.open,false);
 assert.equal(calls.length,0);
 details.toggle();await wait();
 assert.match(text(),/Delivery is paused/);
-assert.match(text(),/Eqqorin@gmail\.com/);
+assert.match(text(),/From GM Academy · Study emails/);
 assert.equal(inputs().length,3);
 assert.equal(inputs().some(n=>n.checked),false);
 assert.ok(buttons('Save email preferences').disabled);

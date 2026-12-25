@@ -1,6 +1,6 @@
 # Distribution inventory
 
-Grandmaster Academy's own application code is licensed under [GPL-3.0-only](LICENSE). Third-party components, artwork, data and trademarks retain their respective terms. Keep every third-party notice and corresponding source available in any redistribution.
+GM Academy's own application code is licensed under [GPL-3.0-only](LICENSE). Third-party components, artwork, data and trademarks retain their respective terms. Keep every third-party notice and corresponding source available in any redistribution.
 
 | Component | Evidence and shipped materials |
 | --- | --- |
@@ -42,7 +42,7 @@ The separate guest Guess the Elo practice bank (assets/practice90.json) contains
 
 ## Visual artwork for v92
 
-The Academy commissioned no third-party assets for this update. The twilight campus, marble knight and study book illustrations (assets/twilight92.webp, assets/knight92.webp and assets/study92.webp) were generated for Grandmaster Academy with OpenAI image generation and encoded locally as WebP. The interface uses the existing Academy display and sans fonts, emblem and chess artwork.
+The Academy commissioned no third-party assets for this update. The twilight campus, marble knight and study book illustrations (assets/twilight92.webp, assets/knight92.webp and assets/study92.webp) were generated for GM Academy with OpenAI image generation and encoded locally as WebP. The interface uses the existing Academy display and sans fonts, emblem and chess artwork.
 
 ## Academy 3D pieces
 
@@ -50,12 +50,53 @@ The original meshes, materials and lighting for assets/sculpt93.webp are defined
 
 ## Member illustrations for v94
 
-The ivory knight and castle scene (`assets/court94.webp`) and the four study icons (`assets/emblems94.webp`) were generated for Grandmaster Academy using OpenAI image generation. These original illustrations are separate from the existing Academy emblem, board and piece sets.
+The ivory knight and castle scene (`assets/court94.webp`) and the four study icons (`assets/emblems94.webp`) were generated for GM Academy using OpenAI image generation. These original illustrations are separate from the existing Academy emblem, board and piece sets.
 
 ## Modern master games
 
-The data in assets/masters142 is an adaptation of the [Lichess broadcast database](https://database.lichess.org/#broadcasts) by Lichess broadcast contributors and tournament organizers. Grandmaster Academy filtered and deduplicated standard games, normalized scores, removed comments, times and account identifiers, and added search indexes. See the [source months and checksums](assets/masters142/sources.json). The resulting database remains available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No endorsement is implied.
+The data in assets/masters142 is an adaptation of the [Lichess broadcast database](https://database.lichess.org/#broadcasts) by Lichess broadcast contributors and tournament organizers. GM Academy filtered and deduplicated standard games, normalized scores, removed comments, times and account identifiers, and added search indexes. See the [source months and checksums](assets/masters142/sources.json). The resulting database remains available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No endorsement is implied.
 
 The conversion and v160 expansion scripts (`tools/build-archive142.mjs` and `tools/expand-archive160.mjs`) use chessops 0.15.0 at build time. The site itself replays the moves using its bundled chess.js. Lesson exercises in curriculum-bank142.js are drawn from the existing CC0 Lichess puzzle packs. The Academy's original exercises, teaching prompts and notes are identified separately from player submissions.
 
 The derived position lookup index in `assets/positions143/` also uses CC BY-SA 4.0, with the same source attribution. It encodes game identifiers and first legal continuations from the adapted tournament archive. Its reproducible generator is `tools/index-positions143.mjs`. The optional endgame lookup uses the public [Lichess tablebase API](https://github.com/lichess-org/lila-tablebase); no tablebase dataset is bundled.
+
+## Supabase Auth
+
+The local guest sign-in bundle includes @supabase/auth-js 2.121.0 under the MIT license.
+
+MIT License
+
+Copyright (c) 2020 Supabase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The bundle includes TypeScript helpers from tslib under the following terms.
+
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
