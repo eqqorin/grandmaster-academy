@@ -76,6 +76,11 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
     }
   };
   panel.prepend(bar);
+  const match=panel.closest("#match");
+  if(match)new MutationObserver(()=>{
+    if(match.hidden||match.hasAttribute("data-minimized"))close();
+  }).observe(match,{attributes:true,attributeFilter:["hidden","data-minimized"]});
+  window.addEventListener("pagehide",close);
   function updateStatus(next){
     if(bar.hidden)return;
     if(state.dataset.mode!==next.state){

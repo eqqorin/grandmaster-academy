@@ -1,10 +1,17 @@
 name: Match header
-on: pull_request
+on:
+  pull_request:
+    paths:
+      - 'match-header-mh.js'
+      - 'online.js'
+      - 'fit203.css'
+      - 'tests/match-header.mjs'
+      - '.github/workflows/match-header.yml'
 permissions:
   contents: read
 jobs:
   header:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
