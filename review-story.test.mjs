@@ -26,4 +26,7 @@ const custom=annotated([single],{}, {},8);
 check.loadPgn(custom);assert.equal(check.history()[0],"Kg6");assert.match(custom,/43\.\.\./);
 assert.match(motifs("3k4/8/5n2/8/8/8/8/2B1K3 w - - 0 1","c1g5").join(" "),/pinned/); 
 assert.match(motifs("r3k3/8/8/3N4/8/8/8/R3K3 w - - 0 1","d5c7").join(" "),/fork/);
+const sample=new Chess("rnbqkb1r/ppp2ppp/3p4/4p3/2B1n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5");
+const lesson=explain({fen:sample.fen(),played:"f3e5",san:"Nxe5",bestU:"f1e1",refutation:"d6e5"});
+assert.match(lesson,/dxe5.*knight on e5.*Re1.*attacks the knight on e4/);
 console.log("Review story tests passed");

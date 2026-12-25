@@ -27,6 +27,11 @@ export function motifs(fen,lan){
  const targets=enemy.filter(p=>p.type!=="p"&&after.attackers(p.square,m.color).includes(m.to));
  const notes=[];
  if(targets.length>=2)notes.push("Possible fork from "+m.to+" against "+targets.map(p=>p.square).join(" and ")+". Test the strongest defense.");
+ if(targets.length===1&&targets[0].type!=="k"){
+  const target=targets[0];
+  const guards=after.attackers(target.square,target.color).filter(s=>s!==target.square);
+  notes.push("From "+m.to+", the "+names[m.promotion||m.piece]+" attacks the "+names[target.type]+" on "+target.square+". "+(guards.length?"Check the defense from "+guards.join(", ")+".":"No other piece guards that square."));
+ }
  for(const p of enemy.filter(p=>p.type!=="p")){
   const discovered=after.attackers(p.square,m.color).find(s=>s!==m.to&&before.get(s)?.type===after.get(s)?.type&&!before.attackers(p.square,m.color).includes(s));
   if(discovered)notes.push("Leaving "+m.from+" opens an attack from "+discovered+" on "+p.square+".");
@@ -49,6 +54,9 @@ export function explain(r){
  const reply=r.refutation?game.move(r.refutation):null;
  const best=new Chess(r.fen).move(r.bestU);
  const why=reply?r.san+" allows "+reply.san+", which "+idea(reply)+". ":"";
+ if(reply?.captured&&reply.to===r.played.slice(2,4)&&!game.moves({verbose:true}).some(m=>m.to===reply.to&&m.captured)){
+  return [why+"There is no immediate recapture.",best.san+" "+idea(best)+".",...motifs(r.fen,r.bestU).slice(0,2)].join(" ");
+ }
  return [why+best.san+" "+idea(best)+".",...motifs(r.fen,r.bestU).slice(0,2)].join(" ");
 }
 export function moments(rows){
@@ -103,6 +111,20 @@ function button(p,s,fn){
 }
 function fold(p,s){
  const d=put(p,"details");put(d,"summary",s);return d;
+}
+function technique(r){
+ const g=new Chess(r.fen),m=g.move(r.bestU);
+ if(m.san.endsWith("#"))return "Finish with "+m.san+". There is no legal reply.";
+ if(m.promotion)return "Promote on "+m.to+" with "+m.san+".";
+ if(m.captured)return "Calculate the exchange on "+m.to+" first. "+(g.moves({verbose:true}).some(x=>x.to===m.to&&x.captured)?"A recapture is legal. Compare the resulting material.":"There is no immediate recapture.");
+ if(m.piece==="k"){
+  const pawns=g.board().flat().filter(p=>p?.type==="p");
+  const distance=(a,b)=>Math.max(Math.abs(a.charCodeAt(0)-b.charCodeAt(0)),Math.abs(a[1]-b[1]));
+  const closer=pawns.filter(p=>distance(m.to,p.square)<distance(m.from,p.square)).sort((a,b)=>distance(m.to,a.square)-distance(m.to,b.square))[0];
+  if(closer)return m.san+" brings the king one step closer to the "+color[closer.color]+" pawn on "+closer.square+". Check the opposing king’s route before pushing.";
+ }
+ if(m.piece==="p")return m.san+" leaves "+Math.abs((m.color==="w"?8:1)-Number(m.to[1]))+" ranks to promotion. Check for a blockade before racing.";
+ return m.san+" "+idea(m)+". "+(m.piece==="r"?"Compare this rook placement with checking from the side.":"Trace the opponent’s strongest reply in the line below.");
 }
 function focusRow(p,r,jump){
  button(p,mark(r)+"  ·  "+swing(r),()=>jump(r));
@@ -232,8 +254,9 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  if(!middle.length)put(phases,"p","No separate middlegame identified after move 10.");
  if(end){
   put(phases,"strong","Estimated "+ending(end)+" · "+edge(end.before)+" ("+end.beforeText+")");
-  put(phases,"p","Engine estimate at the selected depth. "+(ending(end).includes("rook")?"Compare checking from the side with getting behind the passed pawn.":"Count the moves to promotion and test whether the defending king can reach the pawn."));
-  focusRow(phases,ranked.find(x=>ending(x.r))?.r||end,jump);
+  const lesson=ranked.find(x=>ending(x.r))?.r||end;
+  put(phases,"p","Engine estimate at the selected depth. At "+mark(lesson)+", try "+lesson.best+". "+technique(lesson));
+  focusRow(phases,lesson,jump);
  }
  plan(body,rows,side,jump,rating,headers[side==="w"?"WhiteElo":"BlackElo"],history,comments,depth);
  const moved=[E("review140"),E("turn85")].filter(Boolean).map(el=>[el,el.parentNode,el.nextSibling]);
