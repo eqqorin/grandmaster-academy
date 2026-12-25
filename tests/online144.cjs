@@ -35,6 +35,20 @@ async function main(){
   let loseAck=false,holdReads=false,releaseReads,readGate;
   let loseQueueFor=null;
   const queueWrites=[];
+  // Keep chat transport in memory. Exercise both real chat clients and their polls.
+  const rooms=new Map();
+  function chat(who,{id,task,topic,body,nonce}){
+    if(!rooms.has(id))rooms.set(id,{items:[]});
+    const room=rooms.get(id);
+    if(topic==='age13_265'){
+      if(task==='chat_ask')room.sender=who;
+      if(task==='chat_accept'&&room.sender===1-who)room.open=true;
+      if(task==='chat_send'&&room.open&&nonce)
+        room.items.push({who,body,nonce,sent:new Date().toISOString()});
+    }
+    const state=room.open?'open':room.sender==null?'off':room.sender===who?'pending':'invited';
+    return {state,items:room.items.map(line=>({...line,mine:line.who===who}))};
+  }
   try{
     async function player(who,transfer=false,match=paired){
       const ownSide=who===1?match.side:(match.side==='w'?'b':'w');
@@ -69,6 +83,7 @@ async function main(){
         if(url.pathname.endsWith('academy_membership'))return send({verified:true,handle:'Player'+who});
         if(url.pathname.includes('/functions/v1/academy-public')&&req.method()==='POST'){
           const body=req.postDataJSON();
+          if(body.op==='contact'&&body.task?.startsWith('chat_'))return send(chat(who,body));
           if(['lobby','read','move','offer','accept','decline','resign','cancel','rematch','queue'].includes(body.op)){
             if(body.op==='read'&&who===white&&holdReads)await readGate;
             const reply=await rpc(who,body);
@@ -205,6 +220,9 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      assert.equal(await client.page.locator('#mateHeading').innerText(),client===w?'You won!':'You lost');
+      assert.match(await client.page.locator('#mateReason').innerText(),/Checkmate/i);
+      await client.page.locator('#match output.running').waitFor({state:'detached'});
       const staffUI=client.page.locator('#adminPanel,#ticketInbox,#broadcast118,#fair126,#admin115');
       assert.equal(await staffUI.count(),0);
       client.staff.enabled=true;
@@ -258,6 +276,26 @@ async function main(){
     // A fallback read must not destroy a focused button or lose an Enter.
     const desktop=pages.get(white),other=pages.get(black);
     const actions=client=>client.page.locator('#gameActions');
+    for(const client of [desktop,other]){
+      const board=await client.page.locator('#liveBoard').boundingBox();
+      const viewport=client.page.viewportSize();
+      assert.ok(board && board.x>=-1 && board.x+board.width<=viewport.width+1 && Math.abs(board.width-board.height)<2,JSON.stringify(board));
+    }
+    // The phone's fitted view keeps the board and controls in the viewport.
+    const fit=other.page.locator('#fit203');
+    const expand=await other.page.locator('#match[data-fit203]').count();
+    if(expand)await fit.click();
+    await desktop.page.locator('#chatSummary').click();
+    await desktop.page.getByRole('button',{name:'Request chat',exact:true}).click();
+    await other.page.locator('#chatSummary').click();
+    await other.page.getByRole('button',{name:'Accept chat',exact:true}).click();
+    await other.page.locator('#chatText').fill('Good luck!');
+    await other.page.locator('#chatCompose button').first().click();
+    await desktop.page.locator('#chatLog .theirLine').getByText('Good luck!',{exact:true}).waitFor();
+    assert.equal(rooms.get(casualPair.id).items.length,1);
+    for(const client of [desktop,other])await client.page.locator('#chatSummary').click();
+    if(expand)await fit.click();
+    console.log('PASS active clock on both seats, checkmate outcomes, board proportions and chat delivery.');
     const offer=actions(desktop).getByRole('button',{name:'Offer draw',exact:true});
     await offer.focus();
     const startReads=readCounts.get(white)||0,until=Date.now()+12000;
@@ -305,6 +343,7 @@ async function main(){
     await actions(cw).getByRole('button',{name:'Offer draw',exact:true}).click();
     await actions(cb).getByRole('button',{name:'Accept draw',exact:true}).click();
     for(const client of [cw,cb]) await client.page.locator('#mateResult[open]').waitFor();
+    for(const client of [cw,cb])assert.equal(await client.page.locator('#mateHeading').innerText(),'Draw');
     const drawn=await rpc(0,{op:'read',id:casualPair.id});
     assert.equal(drawn.result,'1/2-1/2');assert.equal(drawn.delta,0);
     const ratingsAfter=await Promise.all([rpc(0,{op:'lobby'}),rpc(1,{op:'lobby'})]);
@@ -345,6 +384,20 @@ async function main(){
       assert.equal((await rpc(who,{op:'lobby'})).active,null);
     }
     console.log('PASS desktop and touch lost matchmaking acknowledgement recovery without duplicate queue writes.');
+    await rpc(0,{op:'queue',rated:false,seconds:180,inc:2});
+    const last=await rpc(1,{op:'queue',rated:false,seconds:180,inc:2});
+    await other.page.goto(other.url);
+    other.page.once('dialog',dialog=>dialog.accept());
+    await actions(other).getByRole('button',{name:'Resign',exact:true}).click();
+    const result=other.page.locator('#mateResult[open]');
+    await result.waitFor();
+    assert.equal(await result.locator('#mateHeading').innerText(),'You lost');
+    assert.match((await rpc(1,{op:'read',id:last.id})).result,/^(1-0|0-1)$/);
+    await result.locator('[aria-describedby="rematchNote"]').click();
+    await other.page.getByText('Waiting for rematch',{exact:true}).first().waitFor();
+    await actions(other).getByRole('button',{name:'Cancel',exact:true}).click();
+    await actions(other).getByRole('button',{name:'Back to lobby',exact:true}).waitFor();
+    console.log('PASS confirmed resignation, loss screen, rematch request and cancellation.');
     assert.deepEqual(errors,[]);
     console.log('PASS stable draw controls during polling, explicit underpromotion with Escape and focus restoration, casual draw, protected Elo.');
     console.log('PASS two-client rated game, keyboard/touch, premove, stale-move rejection, missed-socket fallback, lost acknowledgement, offline recovery, reconnect, checkmate and frozen clocks.');
