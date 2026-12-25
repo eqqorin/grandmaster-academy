@@ -1,15 +1,62 @@
-name: Inspect available match checks
+name: Competitive capacity and security
 on:
   push:
     branches: [verify/match-322-checks]
 permissions:
   contents: read
 jobs:
-  inspect:
+  concurrent-model:
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: .github/workflows
-      - run: git grep -l 'name.*Competitive capacity' -- .github/workflows
+          ref: 460b0ab7c6b072d53de493933f96b6a6006dc85e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Compare chess validation cost on identical legal histories
+        run: node tests/position-bench145.mjs
+      - name: Verify websocket authorization and stale move rejection
+        run: node tests/socket.mjs
+      - name: Verify 100, 500 and 1,000 isolated clients
+        run: |
+          set -o pipefail
+          node tests/load130.mjs | tee "$RUNNER_TEMP/capacity.jsonl"
+          node --input-type=module -e '
+          import fs from "node:fs";
+          import assert from "node:assert/strict";
+          const rows=fs.readFileSync(process.env.RUNNER_TEMP+"/capacity.jsonl","utf8").trim().split("\n").map(JSON.parse);
+          assert.deepEqual(rows.map(r=>r.players),[100,500,1000]);
+          const md=["### Isolated connection and move benchmark","Fixture only. Local loopback, shared production chess validator and synthetic match store; no production latency claims.","","| Clients | Games | Updates | p95 acknowledgement (ms) | p99 acknowledgement (ms) | Errors |","|---:|---:|---:|---:|---:|---:|"];
+          for(const r of rows){assert.equal(r.errors,0);assert.equal(r.delivered,r.players*7);assert.equal(r.checked,r.players/2);md.push("| "+[r.players,r.pairs,r.delivered,r.moveAckMs.p95,r.moveAckMs.p99,r.errors].join(" | ")+" |");}
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md.join("\n")+"\n");
+          '
+  database-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 460b0ab7c6b072d53de493933f96b6a6006dc85e
+      - name: Verify fair-play dispatcher, reviewer privacy and chat moderation
+        run: |
+          [[ "$PGHOST" == "127.0.0.1" && "$GITHUB_ACTIONS" == "true" ]]
+          psql -X -v ON_ERROR_STOP=1 -f tests/fair126.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/reviewer134.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/moderation135.sql
