@@ -356,6 +356,38 @@ body #online #match #gameActions > .matchBar > button {
   touch-action:manipulation;
   transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
 }
+/* A full-page match can have a narrow sidebar even on a large monitor.
+   The fitted board has a fixed vertical budget and keeps its compact row. */
+body #online #match:not([data-fit203]) #gameActions:has(> .matchBar) {
+  container: match-actions / inline-size;
+  width:100%;
+  box-sizing:border-box;
+}
+@container match-actions (width < 356px) {
+  body #online #match:not([data-fit203]) #gameActions > .matchBar {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
+}
+body #online #match:not([data-fit203]) #gameActions > .matchBar > button {
+  font-size:clamp(13px,3.5cqi,14px)!important;
+  padding-inline:3px!important;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+/* Timed games show four controls in the fitted view. Daily games
+   also reserve space for a return button and use their native sizing. */
+body #online #match[data-fit203]:not([data-daily236]) #gameActions > .matchBar {
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.05fr) minmax(0,1fr);
+  gap:4px;
+}
+body #online #match[data-fit203]:not([data-daily236]) #gameActions > .matchBar > button {
+  font-size:clamp(12px,4cqi,14px)!important;
+  padding-inline:1px!important;
+  letter-spacing:-.15px;
+  overflow-wrap:normal;
+}
 body #online #match #gameActions .matchBar button[data-control=resign]:enabled {
   background:#9c3036;
   border-color:#ba494e;
