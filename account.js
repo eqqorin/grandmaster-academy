@@ -790,6 +790,13 @@ for(const event of ["progressStored279","reviewCardsChanged","recallChanged","le
   window.addEventListener(event,soon85);
 window.addEventListener("storage",e=>{if(e.key===baselineKey(syncOwner))checkDashboard()});
 
+export async function board280(args){
+  const player=window.academyLocalProfile;
+  if(!player||session?.user?.id!==player||window.inMatch)throw Error("Account changed");
+  const result=await api("/rest/v1/rpc/academy_board280",{...args,player});
+  if(session?.user?.id!==player)throw Error("Account changed");
+  return result;
+}
 async function api(path, body, method = body ? "POST" : "GET") {
   if (
     session &&
@@ -801,8 +808,9 @@ async function api(path, body, method = body ? "POST" : "GET") {
     method,
     cache: "no-store",
     redirect: "error",
+    ...(path==="/rest/v1/rpc/academy_board280"&&body?.ticket?{keepalive:true}:{}),
     // A timed-out profile write is reconciled through membership, never replayed.
-    signal: (path==="/rest/v1/rpc/academy_save246" || path==="/rest/v1/rpc/save_academy_v81" || method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
+    signal: (path==="/rest/v1/rpc/academy_board280" || path==="/rest/v1/rpc/academy_save246" || path==="/rest/v1/rpc/save_academy_v81" || method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
       path==="/rest/v1/rpc/academy_first_profile") && AbortSignal.timeout
       ? AbortSignal.timeout(15000) : undefined,
     headers: {

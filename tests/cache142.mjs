@@ -58,7 +58,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['home268.css?v=280','home268.js?v=280','base122.css?v=273','academy269.css?v=274','workspace269.css?v=273','locale90.js?v=273']){
+  for(const asset of ['home268.css?v=281','home268.js?v=281','base122.css?v=273','academy269.css?v=274','workspace269.css?v=273','locale90.js?v=273']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
@@ -83,7 +83,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(read('index.html').includes('href="/friends266.css?v=267"'));
   assert.ok(read('navigation.js').includes('friendsTab266')&&read('community.js').includes('friends266.js'));
   assert.ok(member.includes('id="weeklyShortcut265"')&&files.includes('engage265.js')&&read('dashboard.js').includes('studyLink265'));
-  assert.ok(installed.includes('features123.css?v=280')&&html.includes('features123.css?v=280'));
+  assert.ok(installed.includes('features123.css?v=281')&&html.includes('features123.css?v=281'));
   assert.ok(read('features123.css').includes(read('unread124.css')));
   assert.ok(files.includes('move-coach.js?v=176')&&read('arena.js').includes('move-coach.js?v=176'));
   assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
@@ -129,7 +129,7 @@ test('a returning player gets compatible drawing controls before the new worker 
   await send('install');
   // The previous worker serves its cached, unversioned guide while the
   // browser is already rendering the new HTML. Give both entry points a new URL.
-  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=280']){
+  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=281']){
     assert.ok(installed.includes(path),path);
     assert.ok(read('index.html').includes('"'+path+'"'),path);
     if(path.startsWith('move-guides'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);

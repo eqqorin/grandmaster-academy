@@ -36,8 +36,8 @@ async function main(){
   let loseQueueFor=null;
   const queueWrites=[];
   try{
-    async function player(who){
-      const touch=who===black;
+    async function player(who,transfer=false){
+      const touch=transfer?who!==black:who===black;
       const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:1365,height:850},hasTouch:touch,reducedMotion:'reduce',serviceWorkers:'block'});
       const user={id:'00000000-0000-4000-8000-00000000014'+who,email:'player'+who+'@fixture.invalid',email_confirmed_at:new Date().toISOString()};
       await ctx.addInitScript(user=>{
@@ -86,7 +86,10 @@ async function main(){
         return send([]);
       });
       const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>{errors.push(e.message);console.log('page error',e.stack)});
-      const url=origin+'/?go=online';await page.goto(url);
+      const url=origin+'/?go=online';await page.goto(transfer?origin+'/':url);
+      if(transfer){
+        await page.locator('#start78').filter({hasText:'Return to Game'}).click();
+      }
       await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
@@ -102,6 +105,7 @@ async function main(){
       else assert.ok(layout.panel.left>=layout.board.right-2,'Match room overlaps board');
       fs.mkdirSync('test-artifacts',{recursive:true});
       await page.screenshot({path:'test-artifacts/match-desk-'+(touch?'mobile':'desktop')+'.png',fullPage:true,animations:'disabled'});
+      if(transfer)return {ctx,page,url,touch,staff};
       pages.set(who,{ctx,page,url,touch,staff});return pages.get(who);
     }
     const w=await player(white),b=await player(black);
@@ -244,6 +248,20 @@ async function main(){
     const advance=[[cw,cb,'a2a4','a4'],[cb,cw,'h7h5','h5'],[cw,cb,'a4a5','a5'],[cb,cw,'h5h4','h4'],
       [cw,cb,'a5a6','a6'],[cb,cw,'h4h3','h3'],[cw,cb,'a6b7','axb7'],[cb,cw,'h3g2','hxg2']];
     for(const [actor,otherClient,uci,san] of advance){
+      if(uci==='a4a5'||uci==='h5h4'){
+        const who=actor===desktop?white:black;
+        const fresh=await player(who,true);
+        assert.notEqual(fresh.touch,actor.touch);
+        await notation(fresh,'h5');
+        const n=writes.length;
+        await move(fresh,uci);await notation(fresh,san);
+        await notation(actor,san);await notation(otherClient,san);
+        assert.equal(writes.length,n+1);
+        assert.equal((await rpc(who,{op:'lobby'})).active,casualPair.id);
+        await fresh.ctx.close();
+        console.log('PASS live handoff',fresh.touch?'desktop to touch':'touch to desktop');
+        continue;
+      }
       await move(actor,uci);await notation(actor,san);await notation(otherClient,san);
     }
     await move(cw,'b7a8');
