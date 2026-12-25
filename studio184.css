@@ -470,3 +470,12 @@ body[data-ui] #match dialog.moveSheet .matchHistory191 {display:block!important;
 body[data-ui] #match dialog.moveSheet .matchHistory191 #liveMoves {max-height:55dvh}
 #match dialog.moveSheet > button {width:100%;min-height:44px}
 #match #gameActions [data-history]:is([aria-pressed=true]) {color:var(--ui-ink);background:var(--ui-action)}
+
+#match .scoreTools {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+#match .scoreTools [hidden],#match .scoreTools[hidden]{display:none!important}
+#match .scoreTools select {grid-column:span 3;font-size:16px;background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);border-radius:6px;min-width:0;width:100%}
+#match .scoreTools button,#match .scoreBranches button {font-size:12px;padding:4px;min-width:0;min-height:44px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+#match .scoreBranches {grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
+#match #liveMoves [data-alternate]{box-shadow:inset 3px 0 var(--ui-accent)!important}
+#match dialog.moveSheet {overflow:auto}
+body[data-ui] #match dialog.moveSheet .matchHistory191 #liveMoves {max-height:clamp(110px,calc(85dvh - 240px),50dvh)}

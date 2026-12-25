@@ -6,6 +6,7 @@ import {setupContact} from "./contact.js?v=123";
 import {monitor,clockFilter} from "./speed196.js";
 import {clockGroups,pool,setupClocks,formatClock} from "./clocks.js?v=94";
 import {premoves} from "./premove.js?v=139";
+import {analysisTree} from "./score-lines.js";
 import { Chess } from "./assets/chess.mjs";
 import { access, currentAccess, signedIn } from "./account.js?v=220";
 import { project, publishable } from "./config.js?v=warm1";
@@ -820,6 +821,8 @@ function showGame(next, latency, measurement={}) {
     syncBoard(next);
     if(switched || next.result || next.waiting) restoreHistory();
     browsing=null;
+    analysis=next.result && next.moves.length ? analysisTree(confirmedMoves) : null;
+    if(analysis)renderedNotation=null;
     if (switched) liveRoot.querySelector(".mateCrown")?.remove();
     lastHintRead = -Infinity;
   }
@@ -998,6 +1001,7 @@ function showGame(next, latency, measurement={}) {
       });
       button(actions, "Offer rematch", () => act("rematch"));
       if (game.moves.length) button(actions, "Review game", review);
+      if(game.moves.length)button(actions,"Moves",openHistory).type="button";
       button(actions, "Save PGN", download);
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
       const headline = game.result==="1/2-1/2"?"Draw":game.result===(myColor==="w"?"1-0":"0-1")?"Victory":"Defeat";
@@ -1180,34 +1184,130 @@ function restoreHistory(){
 }
 sheet.addEventListener("close",()=>{if(!sheet.open)restoreHistory()});
 function openHistory(){
-  if(browsing){jumpToMove(notation.length-1);return}
+  if(browsing && !analysis){jumpToMove(notation.length-1);return}
   sheet.prepend(historyPanel);
   sheet.showModal();
-  markScore(notation.length-1);
+  markScore(plyNow()-1);
 }
-const returnButton = button(score.previousElementSibling,"Back to live",()=>jumpToMove(notation.length-1));
+const returnButton = button(score.previousElementSibling,"Back to live",()=>analysis?resetLine.click():jumpToMove(notation.length-1));
 returnButton.type="button";
 returnButton.hidden=true;
 const heading = document.createElement("span");
 heading.className="scoreHeading";
 heading.innerHTML="<span>#</span><span>White</span><span>Black</span>";
 
+let analysis=null;
+const tools=document.createElement("div");
+tools.className="scoreTools";
+tools.hidden=true;
+score.after(tools);
+function nav(label,fn){
+  const b=button(tools,label,fn);
+  b.type="button";
+  return b;
+}
+function stepTo(ply){
+  if(analysis){
+    const path=analysis.line();
+    showNode(path[Math.max(0,Math.min(path.length-1,ply))]);
+  }else if(notation.length){
+    jumpToMove(Math.max(-1,Math.min(notation.length-1,ply-1)));
+  }
+}
+function plyNow(){return analysis ? analysis.current.ply : browsing ? browsing.index+1 : notation.length}
+const first=nav("Start",()=>stepTo(0));
+const back=nav("Previous",()=>stepTo(plyNow()-1));
+const forward=nav("Next",()=>stepTo(plyNow()+1));
+const last=nav("End",()=>stepTo(Infinity));
+const choicesBox=document.createElement("select");
+choicesBox.setAttribute("aria-label","Play a variation");
+tools.append(choicesBox);
+choicesBox.onchange=()=>{
+  if(!analysis || !game?.result || !choicesBox.value)return;
+  analysis.play(choicesBox.value);
+  showNode(analysis.current);
+};
+const resetLine=nav("Main line",()=>{
+  if(!analysis)return;
+  analysis.reset();
+  showNode(analysis.current);
+});
+historyPanel.addEventListener("keydown",e=>{
+  if(e.target===choicesBox || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return;
+  const target={ArrowLeft:plyNow()-1,ArrowRight:plyNow()+1,Home:0,End:Infinity}[e.key];
+  if(typeof target!=="number")return;
+  e.preventDefault();
+  stepTo(target);
+});
+function refreshTools(){
+  const ply=plyNow();
+  const path=analysis?.line();
+  tools.hidden=!notation.length;
+  first.disabled=back.disabled=ply===0;
+  last.disabled=forward.disabled=ply===(path?path.length-1:notation.length);
+  choicesBox.hidden=resetLine.hidden=!analysis;
+  if(!analysis)return;
+  const legal=analysis.position().moves();
+  choicesBox.replaceChildren(new Option(legal.length?"Try another move…":"Game over",""));
+  choicesBox.disabled=!legal.length;
+  for(const san of legal){
+    const known=analysis.current.children.find(n=>n.move.san===san);
+    const suffix=!known?"":analysis.main[known.ply]===known?" · played":" · saved line";
+    choicesBox.add(new Option(san+suffix,san));
+  }
+}
+function showNode(node){
+  if(!analysis || !game?.result)return;
+  analysis.select(node);
+  const path=analysis.line();
+  browsing=node===analysis.main.at(-1)?null:
+    {index:node.ply-1,position:analysis.position(),move:node.move};
+  paint();
+  window.material85?.("live",path.slice(1,node.ply+1).map(n=>n.move),game.side,browsing?.position||board);
+  score.replaceChildren(heading);
+  for(const n of path.slice(1)){
+    const i=n.ply-1;
+    const played=n===analysis.main[n.ply];
+    const cell=scoreCell(i,played?notation[i].replace(/^\d+\. /,""):n.move.san,()=>showNode(n));
+    if(!played)cell.dataset.alternate="";
+  }
+  for(const parent of path){
+    if(parent.children.length<2)continue;
+    const group=document.createElement("div");
+    group.className="scoreBranches";
+    for(const child of parent.children){
+      if(child===path[child.ply])continue;
+      const prefix=Math.ceil(child.ply/2)+(child.ply%2?". ":"... ");
+      const b=button(group,prefix+child.move.san+(analysis.main[child.ply]===child?" · Main":" · Variation"),()=>showNode(child));
+      b.type="button";
+    }
+    score.querySelector('[data-ply="'+Math.min(path.length-2,childRowEnd(parent))+'"]').after(group);
+  }
+  markScore(node.ply-1);
+  if(sheet.open)restoreHistory();
+  else (score.querySelector('[aria-current]')||forward).focus({preventScroll:true});
+}
+function childRowEnd(parent){return parent.ply+(parent.ply%2?0:1)}
+
 function jumpToMove(index){
-  if (!game || preview || !confirmedMoves[index]) return;
+  if(analysis){stepTo(index+1);return}
+  if (!game || preview || (index!==-1 && !confirmedMoves[index])) return;
   cancelPickup();
   selected="";
   pre.waiting(false);
   pre.clear();
   browsing = index===notation.length-1 ? null :
-    {index, position:new Chess(confirmedMoves[index].after)};
+    {index, position:index<0?new Chess():new Chess(confirmedMoves[index].after),move:confirmedMoves[index]};
   paint();
   window.material85?.("live",browsing ? confirmedMoves.slice(0,index+1) : confirmedMoves,
     game.side,browsing?.position || board);
   markScore(index);
   if(sheet.open){restoreHistory();return}
-  score.querySelector('[aria-current="step"]')?.focus({preventScroll:true});
+  (score.querySelector('[aria-current="step"]')||forward).focus({preventScroll:true});
 }
 function markScore(index){
+  refreshTools();
+  if(index<0)score.scrollTop=0;
   const toggle=el("gameActions").querySelector("[data-history]");
   if(toggle){
     toggle.textContent=browsing?"Back to live":"Moves";
@@ -1233,9 +1333,13 @@ function renderScore(){
     score.replaceChildren(heading);
   }
   for(let i=score.childElementCount-1;i<notation.length;i++){
+    scoreCell(i,notation[i].replace(/^\d+\. /,""),()=>jumpToMove(i));
+  }
+  markScore(notation.length-1);
+}
+function scoreCell(i,san,choose){
     const number=Math.floor(i/2)+1;
-    const san=notation[i].replace(/^\d+\. /,"");
-    const cell=button(score,san,()=>jumpToMove(i));
+    const cell=button(score,san,choose);
     cell.type="button";
     cell.dataset.ply=i;
     cell.setAttribute("aria-label",number+". "+(i%2?"Black":"White")+" "+san);
@@ -1245,8 +1349,7 @@ function renderScore(){
       label.setAttribute("aria-hidden","true");
       cell.prepend(label);
     }
-  }
-  markScore(notation.length-1);
+    return cell;
 }
 
 let matingPreview=false;
@@ -1254,7 +1357,7 @@ function paint() {
   const position = browsing?.position || preview || board;
   if(!position)return;
   const root = el("liveBoard"),
-    last = browsing ? game.moves[browsing.index] : preview ? previewMove : game.moves.at(-1);
+    last = browsing ? browsing.move?.lan : preview ? previewMove : game.moves.at(-1);
   const flipped = game.side === "b";
   if (root.dataset.orientation !== String(flipped) || root.children.length !== 64) {
     root.replaceChildren();
@@ -1296,7 +1399,7 @@ function paint() {
     locked:!!browsing || !live(),passthrough:!browsing && live() && position.turn()!==game.side,
     selected:position.turn()===game.side ? pre.source() || selected : ""
   });
-  window.academyMark(root,browsing ? confirmedMoves[browsing.index] : lastPlayed,preview || browsing ? "" : lastBrilliant);
+  window.academyMark(root,browsing ? browsing.move : lastPlayed,preview || browsing ? "" : lastBrilliant);
   // Results come from the server. Avoid generating all legal moves on each repaint.
   if(browsing || !live() || (preview&&matingPreview))pre.waiting(false);
   else if(position.turn()!==game.side)pre.waiting(true);

@@ -660,6 +660,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
         const toggle=page.locator('#gameActions [data-history]');
         const score=page.locator('#liveMoves');
         await press(toggle);
+        assert.equal(await page.locator('.scoreTools select').isVisible(),false);
         const cells=score.locator('button[data-ply]');
         assert.equal(await cells.count(),24);
         assert.equal(await score.locator('[aria-current]').getAttribute('data-ply'),'23');
