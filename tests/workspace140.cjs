@@ -300,6 +300,20 @@ async function check(browser,w,homeOnly=false,handoff=null){
         assert.equal(await page.locator('.previewFiles184 span').count(),8);
         const box=await preview.boundingBox();
         assert.ok(box.width>220 && Math.abs(box.width-box.height)<2,'Home preview not square at '+width);
+        if(width===320){
+          await page.setViewportSize({width:320,height:568});
+          await page.evaluate(async()=>{
+            scrollTo({top:0,behavior:"instant"});
+            await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+          });
+          const clockLabel=await page.locator('#expand232').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+          assert.ok(clockLabel>=12,"Short phone needs visible All times label");
+          const grid=await preview.boundingBox(),dock=await page.locator('.royal-bottom').boundingBox();
+          if(await page.locator('#dashboard62[data-first124="play"]').count() && !(await page.locator('#welcome84').isVisible())){
+            assert.ok(grid.y+grid.height<=dock.y+1,"Short phone board clears navigation "+JSON.stringify({grid,dock}));
+          }
+          await page.setViewportSize({width,height});
+        }
         if(width===390||width===1024)await require("./member269.cjs")(page,assert);
         if(width<=720){
           assert.deepEqual(await page.locator('.royal-bottom button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);

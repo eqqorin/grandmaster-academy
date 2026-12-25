@@ -1,6 +1,6 @@
 // One sample per signed-in document, from initial navigation through first hide.
 // A compact viewport is a layout classification, not a device identifier.
-const build=285;
+const build=286;
 const limits={lcp:2500,inp:200,cls:100,ttfb:800};
 const names={phone:'Mobile layout',wide:'Desktop layout'};
 export function captureVitals(allowed,send,library){
