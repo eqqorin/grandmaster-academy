@@ -171,4 +171,4 @@ do $$ begin
   end;
 end $$;
 rollback;
-"""))
+""")
