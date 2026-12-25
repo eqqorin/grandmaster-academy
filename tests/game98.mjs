@@ -32,6 +32,7 @@ class Element extends EventTarget {
   get textContent(){return this._text+this.children.map(c=>c.textContent??c).join("")}
   set textContent(s){this._text=s;this.children=[]}
   append(...kids){for(const c of kids){if(typeof c==="object")c.parentElement=this;this.children.push(c)}}
+  prepend(...kids){this.replaceChildren(...kids,...this.children)}
   replaceChildren(...kids){this.textContent="";this.append(...kids)}
   remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(c=>c!==this)}
   setAttribute(k,v){this.attrs[k]=String(v)}
@@ -44,7 +45,7 @@ class Element extends EventTarget {
   scrollIntoView(){}
   *walk(){for(const c of this.children)if(c instanceof Element){yield c;yield* c.walk()}}
   querySelectorAll(s){
-    return [...this.walk()].filter(c=>s.split(",").some(q=>q.startsWith(".")?c.classList.contains(q.slice(1)):
+    return [...this.walk()].filter(c=>s.split(",").some(q=>q==='[data-match-write]'?Object.hasOwn(c.dataset,'matchWrite'):q.startsWith(".")?c.classList.contains(q.slice(1)):
       q.startsWith("#")?c.id===q.slice(1):q==='[data-square="'+c.dataset.square+'"]'));
   }
   querySelector(s){return this.querySelectorAll(s)[0]||null}
@@ -242,13 +243,16 @@ test("switching directly from a checkmate to a resignation removes the previous 
 
 test("live action controls retain identity across canonical moves but refresh when a draw offer changes",()=>{
   const f=fixture();f.showGame(snapshot(),0);
-  const actions=f.get("gameActions"),offer=actions.children.find(n=>n.textContent==="Offer draw");
+  const actions=f.get("gameActions"),offer=[...actions.walk()].find(n=>n.textContent==="Offer draw");
   assert.ok(offer);
+  assert.deepEqual(actions.querySelector(".matchBar").children.map(n=>n.textContent),
+    ["Resign","Offer draw","Rematch","Settings"]);
+  assert.equal(actions.querySelector(".matchBar").children[2].disabled,true);
   f.showGame(snapshot({version:2,moves:["e2e4"]}),0);
-  assert.equal(actions.children.find(n=>n.textContent==="Offer draw"),offer);
+  assert.equal([...actions.walk()].find(n=>n.textContent==="Offer draw"),offer);
   f.showGame(snapshot({version:3,moves:["e2e4"],offer:"received"}),0);
-  assert.ok(actions.children.find(n=>n.textContent==="Accept draw"));
-  assert.ok(!actions.children.includes(offer));
+  assert.ok([...actions.walk()].find(n=>n.textContent==="Accept draw"));
+  assert.ok(![...actions.walk()].includes(offer));
 });
 
 test("a stalled subscription closes and falls back to a timely read",()=>{
