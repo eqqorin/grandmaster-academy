@@ -12,10 +12,9 @@ const key = t => t.dataset.square || t.dataset.cell || t.dataset.at;
 const sprite = t => t.querySelector('.piece-custom,svg[data-man],svg:not(.annotation)');
 const duration = () => quiet.matches || window.academyEco || document.hidden ? 0 :
   Math.min(300, Number(document.getElementById('motion85')?.value ?? 155));
-function code(tile) {
+function code(tile,icon) {
   const raw = tile.dataset.pieceSignature || tile.dataset.piece;
   if (raw === '-') return '';
-  const icon = sprite(tile);
   const index = icon?.dataset.original;
   if (index != null) return types[index] || '';
   if(icon?.dataset.slot!=null)return types[icon.dataset.slot]||'';
@@ -113,9 +112,10 @@ function paint(root) {
   const first=key(tiles[0]);
   if(!['h1','a8'].includes(first))return;
   if(first==='h1')tiles.reverse();
-  const pos=tiles.map(code);
+  const icons=tiles.map(sprite);
+  const pos=tiles.map((tile,i)=>code(tile,icons[i]));
   const last=previous.get(root);
-  previous.set(root,{pos,first,icons:tiles.map(sprite),tile:tiles[0]});
+  previous.set(root,{pos,first,icons,tile:tiles[0]});
   if(!root.hasAttribute('data-board-motion'))root.dataset.boardMotion='';
   if(last && pos.every((p,i)=>p===last.pos[i]) && first===last.first &&
     tiles[0]===last.tile)return;
@@ -192,7 +192,7 @@ function clear() {
 window.addEventListener('pointerdown',e=>{
   if(hold||e.button!==0||!e.isPrimary||e.ctrlKey||e.shiftKey||e.defaultPrevented)return;
   const tile=e.target.closest?.(cells),root=tile?.parentElement;
-  if(!root?.matches(grids)||root.hasAttribute('data-drawing')||!sprite(tile))return;
+  if(!root?.matches(grids)||root.matches('[role=img],[aria-disabled=true],#reviewBoard,#watchBoard,#archiveBoard,#customSetupBoard119')||root.hasAttribute('data-drawing')||!sprite(tile))return;
   const custom=root.matches(clickOnly)&&!root.matches('[data-ground233]')&&tile.matches('button:enabled');
   hold={root,tile,id:e.pointerId,from:key(tile),x:e.clientX,y:e.clientY,custom};
 },true);
@@ -204,13 +204,13 @@ window.addEventListener('pointermove',e=>{
   if(!h.custom)return;
   if(!h.node){
     if(!h.tile.isConnected || !h.root.isConnected)return void clear();
+    try{h.root.setPointerCapture(h.id)}catch{return void clear()}
     if(h.tile.matches(legal))return void clear();
     if(!h.tile.matches(selected))h.tile.click();
     h.tile=h.root.querySelector('[data-square="'+h.from+'"]');
     if(!h.tile?.matches(selected)||!h.root.querySelector(legal))return void clear();
     h.node=sprite(h.tile);
     if(!h.node)return void clear();
-    h.root.setPointerCapture(h.id);
     const r=h.tile.getBoundingClientRect();
     h.cx=r.left+r.width/2;h.cy=r.top+r.height/2;
     h.tile.dataset.lifted='';
@@ -236,7 +236,7 @@ window.addEventListener('pointerup',e=>{
   requestAnimationFrame(()=>{
     if(drops.get(h.root)!==drop || !h.root.isConnected)return;
     const tile=h.root.querySelector('[data-square="'+h.from+'"],[data-cell="'+h.from+'"],[data-at="'+h.from+'"]');
-    if(!tile||!sprite(tile))return;
+    if(!tile||!sprite(tile)||tile.hasAttribute('data-lifted')||hold?.root===h.root)return;
     const ground=h.root.matches('.under233') && [...h.root.parentElement.querySelectorAll('.surface233')].find(n=>n.dataset.for===h.root.id);
     const piece=ground?[...ground.querySelectorAll('piece:not(.ghost)')].find(p=>p.cgKey===h.from):sprite(tile);
     const r=tile.getBoundingClientRect();
