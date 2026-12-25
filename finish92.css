@@ -125,7 +125,7 @@ body nav.royal-bottom .royal-bottom-icon svg {
 }
 
 /* Signed-in and guest practice use the same board frames and controls. */
-body[data-ui]:not(.locked81,.economy84,[data-focus84]) main>section:not(#home,#online,#guessElo) :is(.panel,.training62,.lesson62),
+body[data-ui]:not(.locked81,.economy84,[data-focus84]) main>section:not(#home,#online,#guessElo) :is(.panel,.lesson62),
 body[data-ui]:not(.economy84) #online #lobby .panel,
 body[data-ui]:not(.economy84) #dashboard62 :is(.card78,.play78,.block78,#focus79),
 body[data-ui]:not(.economy84) :is(#rush .rushWrap88,#paths .topics83 details,#paths #syllabus>article) {

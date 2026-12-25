@@ -5,7 +5,7 @@ body[data-ui=dark] {
 }
 body[data-ui=light] {--control78:#f5f6f4}
 body main>section:not(#home) {line-height:1.45;min-width:0}
-body main>section:not(#home) :is(.panel,.training62,.lesson62) {
+body main>section:not(#home) :is(.panel,.lesson62) {
   background:var(--ui-panel)!important;color:var(--ui-text);border:0!important;
   box-shadow:none!important;border-radius:10px!important;
 }
@@ -86,7 +86,6 @@ body main #metrics .panel {padding:16px;margin-bottom:10px}
 #metrics>article:first-child p:nth-of-type(5) {grid-column:1/-1;margin-top:10px}
 #metrics .fold78>article {padding-inline:0!important}
 #metrics .fold78 button {margin:3px}
-#progress .training62 {padding:16px}
 #account:has(#credentials:not([hidden])) {max-width:480px!important}
 #loginForm {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
 #loginForm :is(label,.passwordField,input,.passwordRow),#credentials #google {width:100%;min-width:0;max-width:none}
@@ -121,7 +120,7 @@ body #online .matchHeader {margin:0 0 4px}
 #online #invitationForm {margin:12px 0 0}
 body #online #ratingPools {font-size:13px}
 #arena #arenaTools h2 {font-size:19px!important}
-body main :is(#lab,#rush,#train,#tactics,#arena,#catalogtrain,.extra78) .controls {gap:7px}
+body main :is(#lab,#rush,#train,#arena,#catalogtrain,.extra78) .controls {gap:7px}
 #lab .fold78,.setup78+.fold78,#rush .fold78 {margin-top:12px;border-top:1px solid var(--ui-line)}
 #lab .fold78 .controls {margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #lab .fold78 :is(label,select) {display:block;width:100%;font-size:14px}
@@ -129,7 +128,6 @@ body main :is(#lab,#rush,#train,#tactics,#arena,#catalogtrain,.extra78) .control
 #lab #topic {margin-top:6px}
 #lab #toMove {font-size:16px;color:var(--ui-accent)!important}
 #lab #outcome:not(:empty) {padding:10px 0;border-block:1px solid var(--ui-line)}
-#tactics .switch78 {margin-inline:auto}
 #rush>.panel {max-width:680px}
 #rush .setup78 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #rush .setup78 label {display:block;font-size:14px;font-weight:600;color:var(--ui-muted)}
@@ -183,7 +181,7 @@ body #tools62 .toolsHead62 {box-shadow:none}
   body main #lab .fold78 {order:5}
   body main #lab #idea {margin-bottom:9px}
   body main #lab .controls:not(:empty) {margin:4px 0}
-  body main :is(#lab,#train,#tactics,#catalogtrain) .controls button {padding-inline:9px;font-size:14px}
+  body main :is(#lab,#train,#catalogtrain) .controls button {padding-inline:9px;font-size:14px}
   #rush .setup78 {grid-template-columns:1fr;gap:9px}
   #rush .setup78 label {display:grid;grid-template-columns:1fr 2fr;align-items:center}
   #rush .setup78 select {margin:0}

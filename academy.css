@@ -432,13 +432,13 @@ body:not([data-ui="light"]) {
 }
 body:not([data-ui="light"]) .panel {border-radius:16px}
 body:not([data-ui="light"]) button:not(.sq) {
-  background:#2c3036;border-color:#41464e;color:var(--ui-text);box-shadow:none;
+  background:var(--control78,#2c3036);border-color:var(--ui-line,#41464e);color:var(--ui-text);box-shadow:none;
 }
 body:not([data-ui="light"]) button.primary {
   background:var(--ui-action);color:var(--ui-ink);border-color:transparent;
 }
 body:not([data-ui="light"]) :is(input:not([type=checkbox],[type=range]),select,textarea) {
-  background:#191c20;border:1px solid #454b54;color:var(--ui-text);
+  background:var(--ui-bg,#191c20);border:1px solid var(--ui-line,#454b54);color:var(--ui-text);
   font-size:16px;box-shadow:none;
 }
 body .royal-hero .royal-shortcuts button{background:linear-gradient(150deg,#30213eeb,#130e1bee);border:1px solid #b58b4e;color:#fff0d5;min-height:65px;}
@@ -774,15 +774,10 @@ body main:has(#home.hidden) :is(#dashboard62,.activity62){display:none!important
 #dashboard62,#home,.activity62 {max-width:930px;margin-inline:auto;clear:both}
 #dashboard62 {padding-top:8px}
 body #nav button:not(.active) {background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ui-text)!important}
-.training62,.lesson62 {padding:20px 24px;background:#22252a;border:1px solid #ffffff10;border-radius:16px;margin-top:16px}
-.rank62,.activity62 {display:flex;align-items:center;gap:12px}
+.lesson62 {padding:20px 24px;background:#22252a;border:1px solid #ffffff10;border-radius:16px;margin-top:16px}
+.activity62 {display:flex;align-items:center;gap:12px}
 .activity62 {justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-.rank62 strong {display:block;font-size:20px}
-body #royalXP {margin-left:auto;background:transparent!important;box-shadow:none!important;border:none!important;color:#ecc47a!important;font-weight:700;font-size:17px}
-.training62 progress {display:block;width:100%;height:7px;margin:14px 0 7px;accent-color:#edc77d;border:none;background:#111317;border-radius:6px;overflow:hidden}
-.training62 progress::-webkit-progress-bar{background:#101316}
-.training62 progress::-webkit-progress-value{background:#edc77d}
-.training62 small,.lesson62 p,.activity62 {color:#b3b8c3;font-size:14px}
+.lesson62 p,.activity62 {color:#b3b8c3;font-size:14px}
 .lesson62 {display:grid;align-items:center;grid-template-columns:1fr auto;gap:14px}
 body .lesson62 h2 {margin:0!important;font-size:19px!important}
 .lesson62 p {margin:4px 0 0}
@@ -805,17 +800,14 @@ body #tools62 #nav.royal-open {display:block!important;position:static;overflow:
 #tools62 h3 {font:700 12px system-ui!important;letter-spacing:.1em;color:#e5c384!important;text-transform:uppercase;margin:18px 10px 4px}
 body #tools62 #nav.royal-open button {width:100%;padding:10px;justify-content:flex-start;border-radius:8px;font-size:15px;letter-spacing:0}
 body #tools62 #nav.royal-open [hidden],body #tools62 #nav.royal-open [data-page=home]{display:none!important}
-body[data-ui=light] :is(.lesson62,.training62,#tools62){background:#fff!important;color:#25252a!important}
-body[data-ui=light] :is(.training62 small,.lesson62 p,.activity62,#royalXP,#tools62 h3){color:#795116!important}
+body[data-ui=light] :is(.lesson62,#tools62){background:#fff!important;color:#25252a!important}
+body[data-ui=light] :is(.lesson62 p,.activity62,#tools62 h3){color:#795116!important}
 @media(max-width:720px){
  .academy-install-bar strong {font-size:14px;gap:6px}
  .academy-install-bar .gmMark {width:34px;height:34px}
- .lesson62,.training62 {padding:15px;margin-top:12px}
+ .lesson62 {padding:15px;margin-top:12px}
  body .activity62 {gap:8px;font-size:12px}
- .rank62 strong {font-size:17px}
- body #royalXP {font-size:15px;padding:4px}
 }
-.rankIcon62 {display:grid;place-items:center;width:42px;height:42px;color:#eac580;background:#352f26;border:1px solid #75613f;border-radius:50%;font:24px Georgia}
 .help62 {margin-top:14px}
 .help62 summary {cursor:pointer;color:var(--ui-accent)}
 body[data-ui=light] main:has(#home:not(.hidden)) {color:#25272a}

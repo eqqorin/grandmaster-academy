@@ -19,7 +19,7 @@ const groups={
     "home128.css", "chat112.css", "share112.css", "challenge112.css",
     "messages112.css", "social113.css", "player113.css", "positions113.css",
     "duel113.css", "growth115.css", "rewards115.css", "referral115.css",
-    "weekly115.css", "analytics115.css", "admin116.css",
+    "analytics115.css", "admin116.css",
     "club117.css", "push118.css", "custom119.css", "custom-setup119.css",
     "puzzle-coordinates121.css", "custom-board119.css", "play117.css", "training117.css"
   ],

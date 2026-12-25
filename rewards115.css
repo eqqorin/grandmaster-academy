@@ -19,15 +19,6 @@
 #rewards115 button:hover:not(:disabled) {border-color:var(--ui-accent)}
 #rewards115 button:focus-visible {outline:2px solid var(--ui-accent);outline-offset:1px}
 #rewards115 button:disabled {opacity:.66;cursor:wait}
-#rewards115 .overview115 {
-  display:grid;border:1px solid var(--edge115);border-radius:16px;
-  background:linear-gradient(125deg,#9278c621,transparent 53%,var(--tint115)),var(--ui-panel);
-  margin-bottom:18px
-}
-#rewards115 .training115,#rewards115 .daily115 {
-  display:grid;align-content:center;gap:8px;padding:clamp(13px,3cqw,20px);min-width:0
-}
-#rewards115 .daily115 {border-top:1px solid var(--ui-line)}
 #rewards115 .between115 {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px}
 #rewards115 .identity115 {display:flex;gap:14px;align-items:center;margin-bottom:4px}
 #rewards115 .monogram115,#rewards115 .titleIcon115 {
@@ -39,13 +30,9 @@
 #rewards115 .name115>strong,#rewards115 h3 {
   display:block;margin:0;font:700 clamp(19px,4cqw,23px)/1.2 var(--title94,Georgia)
 }
-#rewards115 :is(.rank115,.earned115,.kind115,.record115) {
+#rewards115 .kind115 {
   display:inline-flex;align-items:center;gap:5px;color:var(--ui-accent)
 }
-#rewards115 .rank115 {font-size:15px}
-#rewards115 .earned115 {font-size:12px}
-#rewards115 .earned115 svg {width:15px;height:15px}
-#rewards115 button.record115 {color:var(--ui-accent)!important;border-color:var(--edge115);justify-content:center}
 #rewards115 progress {
   appearance:none;-webkit-appearance:none;width:100%;overflow:hidden;height:8px;
   background:var(--ui-line);border:none;border-radius:8px;margin:0
@@ -89,8 +76,6 @@
 #rewards115 .count115 {font-weight:700;color:var(--ui-text)}
 #rewards115 .award115 progress {grid-column:1/-1;height:5px}
 @container rewards (min-width:570px) {
-  #rewards115 .overview115 {grid-template-columns:1fr 1.2fr}
-  #rewards115 .daily115 {border-top:none;border-left:1px solid var(--ui-line)}
   #rewards115 .rewardsList115 {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container rewards (max-width:319px) {
@@ -99,23 +84,6 @@
   #rewards115 button.equip115 {padding:6px}
   #rewards115 .filters115 button {font-size:12px}
 }
-/* Free daily chest, challenge streaks, and permanent prestige borders. */
-#rewards115 .chest117:not(:empty) {
-  display:grid;align-items:center;gap:11px;grid-template-columns:auto minmax(0,1fr) auto;
-  margin-bottom:12px;padding:clamp(12px,2.6cqw,17px);border:1px solid var(--edge115);
-  border-radius:16px;background:linear-gradient(115deg,var(--tint115),transparent),var(--ui-panel)
-}
-#rewards115 .chestArt117 {
-  display:grid;place-items:center;border-radius:13px;background:var(--tint115);
-  color:var(--ui-accent);width:45px;height:45px
-}
-#rewards115 .chestArt117 svg {width:26px;height:26px;stroke-width:1.5}
-#rewards115 .chestInfo117 strong {font:700 18px/1.25 var(--title94,Georgia,serif)}
-#rewards115 .chestInfo117 div {margin-top:3px}
-#rewards115 button.chestAction117 {
-  background:var(--ui-action)!important;color:var(--ui-ink)!important;
-  padding-inline:15px;min-height:44px;border-color:transparent
-}
 #rewards115 .notice117:not(:empty) {margin:8px 0 14px;color:var(--ui-text)}
 #rewards115 .notice117.read117 {width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);margin:0}
 #rewards115 .guide117:not(:empty) {
@@ -123,16 +91,6 @@
   background:var(--tint115);border:1px solid var(--edge115)
 }
 #rewards115 .guide117 strong {font-size:15px}
-#rewards115 .filters115.extended117 {grid-template-columns:repeat(7,minmax(0,1fr))}
-@container rewards (max-width:585px) {
-  #rewards115 .filters115.extended117 {grid-template-columns:repeat(12,minmax(0,1fr))}
-  #rewards115 .extended117 button {grid-column:span 3}
-  #rewards115 .extended117 button:nth-child(n+5) {grid-column:span 4}
-}
-@container rewards (max-width:434px) {
-  #rewards115 .chest117:not(:empty) {grid-template-columns:auto minmax(0,1fr)}
-  #rewards115 button.chestAction117 {grid-column:1/-1}
-}
 [data-frame115=jade] {--ring115:#40a884;--shine115:#bdffe4}
 [data-frame115=nebula] {--ring115:#cc6ee5;--shine115:#94d7fc}
 [data-frame115=scarlet] {--ring115:#da415b;--shine115:#ffd4a1}
