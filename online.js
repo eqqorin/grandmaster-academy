@@ -1,3 +1,4 @@
+import { mountHeader } from "./match-header-mh.js";
 import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=123";
 import { liveInput } from "./live-input.js?v=196";
 import {importSeat,openUpdate,movePipe} from "./live-stream.js?v=196";
@@ -78,6 +79,21 @@ window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("re
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");
+let allowPremovesMH=true;
+const headerMH=el("boardPanel").querySelector("#liveBoard") ? mountHeader(el("boardPanel"),el,pool,async id=>{
+  const token=await access();
+  if(!token||game?.id!==id||!live())return null;
+  const res=await fetch(project+"/rest/v1/rpc/match_preview_mh",{
+    method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(5000),
+    headers:{apikey:publishable,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+    body:JSON.stringify({match_id:id})
+  });
+  return res.ok?res.json():null;
+},enabled=>{
+  allowPremovesMH=enabled;
+  if(!enabled){pre.clear();pre.waiting(false)}
+  if(live())paint();
+}) : null;
 const connection=createMatchConnection();
 const poll=createReadDeadline();
 const speed=monitor(),adjustClock=clockFilter();
@@ -91,6 +107,8 @@ function updateConnection(){
   if(!panel)return;
   const next=connection.describe(game?.id,{reachable:navigator.onLine!==false,stream:online,
     preview:!!preview,waiting:!!game?.waiting,result:!!game?.result});
+  if(!game)headerMH?.render(null);
+  headerMH?.updateStatus(next);
   const hidden=!game||!!game.waiting||!!game.result;
   if(panel.hidden!==hidden)panel.hidden=hidden;
   if(panel.dataset.state!==next.state){
@@ -504,7 +522,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
         return;
       }
       if(data.result||data.seconds>=86400){
-        disconnect();game=null;el("match").hidden=true;el("gameActions").replaceChildren();searchBadge();
+        disconnect();game=null;headerMH?.render(null);el("match").hidden=true;el("gameActions").replaceChildren();searchBadge();
         foundNotice(data.result?"Search ended":"Daily opponent found · Open Play");
         return;
       }
@@ -909,6 +927,7 @@ function showGame(next, latency, measurement={}) {
   }
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
+  headerMH?.render(next);
   audioMode(next);
   if(connection.accept(next,measurement)){
     if(!switched&&recoveryAt!==null)speed.note('recover',received-recoveryAt);
@@ -1287,7 +1306,7 @@ function paint() {
   window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
   // Results come from the server. Avoid generating all legal moves on each repaint.
   if(!live() || (preview&&matingPreview))pre.waiting(false);
-  else if(position.turn()!==game.side)pre.waiting(true);
+  else if(position.turn()!==game.side)pre.waiting(allowPremovesMH);
 }
 function sendMove(m) {
   const at=performance.now();
@@ -1344,6 +1363,7 @@ function pressSquare(square) {
   if (!live() || !visible || inputBlocked()) return null;
   const g = preview || board, own = g.get(square)?.color === game.side;
   const waiting = g.turn() !== game.side;
+  if(waiting&&!allowPremovesMH)return null;
   if (!waiting && (preview || !canSend())) return null;
   const from = own ? square : waiting ? pre.source() : selected;
   if (!from) {
@@ -1368,6 +1388,7 @@ function releaseSquare(start, square) {
       p.color !== game.side || p.type !== start.type) return cancelSelection();
   if (square === start.from) return;
   if (g.turn() !== game.side) {
+    if(!allowPremovesMH)return;
     if (start.own && pre.source() !== start.from) {
       pre.clear();
       tap(start.from);
@@ -1387,6 +1408,7 @@ function releaseSquare(start, square) {
 function tap(square) {
   if(inputBlocked())return;
   if(live() && (preview||board).turn()!==game.side){
+    if(!allowPremovesMH)return;
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
   }
   if (preview || !live() || board.turn() !== game.side || !canSend()) return;
