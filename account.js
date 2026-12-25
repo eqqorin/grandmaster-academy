@@ -757,10 +757,16 @@ async function api(path, body, method = body ? "POST" : "GET") {
 }
 async function refresh() {
   remote = undefined;
-  const rows = await api(
-    "/rest/v1/academy_progress?select=revision,modified,payload",
-  );
+  // Staff sessions can have broader row visibility. A personal backup must
+  // always be read for one verified profile, even on an admin device.
   const owner=session?.user?.id;
+  if(!owner || window.academyLocalProfile!==owner)throw Error("Account changed.");
+  const rows = await api(
+    "/rest/v1/academy_progress?select=revision,modified,payload,owner&owner=eq."+encodeURIComponent(owner),
+  );
+  if(session?.user?.id!==owner || window.academyLocalProfile!==owner ||
+     !Array.isArray(rows) || rows.length>1 || (rows.length && rows[0]?.owner!==owner))
+    throw Error("Could not verify progress ownership.");
   if(owner&&window.academyLocalProfile===owner){
     const mark=baselineKey(owner)+":pending246";
     const pending=JSON.parse(localStorage.getItem(mark));
