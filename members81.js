@@ -208,8 +208,11 @@ let launched, prepared;
 function prepareAcademy(){
   if(prepared)return prepared;
   prepared=[...el("app81").content.querySelectorAll("script")];
+  return prepared;
+}
+function preload(files){
   const links=document.createDocumentFragment();
-  for(const source of prepared){
+  for(const source of files){
     const link=document.createElement("link");
     link.rel=source.type==="module"?"modulepreload":"preload";
     link.as="script";
@@ -217,7 +220,6 @@ function prepareAcademy(){
     links.append(link);
   }
   document.head.append(links);
-  return prepared;
 }
 export function startAcademy(){
   return launched??=launch();
@@ -231,7 +233,18 @@ async function launch(){
   }
   window.academyViews.start();
   const files=prepareAcademy();
-  for(const source of files){
+  // Direct return to an online game must not wait for courses, studies or reports.
+  // Only the verified member route can enter this path. Keep one copy of each script.
+  const owner=window.academyLocalProfile;
+  const direct=owner && owner!=="guest" && !location.hash && search.size===1 &&
+    search.get("go")==="online" && window.academyViews.current==="online";
+  const essential=direct ? files.filter(source=>
+    /\/(fit203|mate|online)\.js$/.test(new URL(source.src).pathname)) : [];
+  const early=essential.length===3;
+  const later=early ? files.filter(source=>!essential.includes(source)) : files;
+  async function loadScripts(batch){
+    preload(batch);
+    for(const source of batch){
     await new Promise((resolve,reject)=>{
       const script=document.createElement("script");
       script.onload=resolve;
@@ -240,7 +253,28 @@ async function launch(){
       script.src=source.src;
       document.head.append(script);
     });
+    }
   }
+  if(early){
+    await loadScripts(essential);
+    const stillOnline=()=>owner===window.academyLocalProfile &&
+      window.academyViews.current==="online" && el("online")?.isConnected;
+    if(stillOnline()){
+      const reveal=()=>queueMicrotask(()=>{
+        if(!ready && stillOnline() && window.inMatch && !el("match")?.hidden &&
+           el("liveBoard")?.querySelector("[data-square]")){
+          document.body.classList.remove("locked81");
+          const panel=el("startup234");
+          if(panel)panel.hidden=true;
+          window.dispatchEvent(new Event("resize"));
+        }
+      });
+      window.addEventListener("liveStart",reveal,{once:true});
+      window.addEventListener("academyReady",()=>window.removeEventListener("liveStart",reveal),{once:true});
+      window.dispatchEvent(new CustomEvent("visit",{detail:"online"}));
+    }
+  }
+  await loadScripts(later);
   document.body.classList.remove("locked81");
   ready=true;
   window.dispatchEvent(new Event("academyReady"));
