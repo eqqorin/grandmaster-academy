@@ -1588,6 +1588,13 @@ try{
       await mobile.page.evaluate(()=>window.reward('climb204-a0'));
       await desktop.page.waitForFunction(()=>document.querySelector('#climb204 button.primary')?.textContent.startsWith('Continue'),null,{timeout:15000});
       const pc=desktop.page,phone=mobile.page;
+      for(const client of [pc,phone]){
+        const result=client.locator('#mateResult[open]');
+        if(await result.isVisible()){
+          await result.getByRole('button',{name:'View board',exact:true}).click();
+          await result.waitFor({state:'hidden'});
+        }
+      }
       await phone.evaluate(()=>window.page('coach'));
       await pc.evaluate(()=>window.academyReview('1. f3 e5 2. g4 Qh4# 0-1','w'));
       const train=pc.locator('.tabs288').getByRole('button',{name:'Training',exact:true});
