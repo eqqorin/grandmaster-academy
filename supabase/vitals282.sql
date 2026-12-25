@@ -38,7 +38,7 @@ begin
     return jsonb_build_object('rows',response,'days',span,'asOf',today);
   end if;
   if op is distinct from 'sample' then raise invalid_parameter_value; end if;
-  if gma_access.record_admin() then return 'false'; end if;
+  if exists(select from academy.dashboard_admins d where d.user_id=auth.uid()) then return 'false'; end if;
   if jsonb_typeof(payload) is distinct from 'object' or octet_length(payload::text)>240
     or payload-array['layout','build','values']::text[] <> '{}'::jsonb
     or coalesce(payload->>'layout','') not in ('phone','wide')
