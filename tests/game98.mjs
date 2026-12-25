@@ -3,6 +3,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
+import {analysisTree} from "../score-lines.js";
 import {Chess} from "../assets/chess.mjs";
 import {formatClock,pool} from "../clocks.js";
 import {clockFilter,measurements} from "../speed196.js";
@@ -29,6 +30,15 @@ class Element extends EventTarget {
     remove:(...names)=>{this.className=this.className.split(" ").filter(x=>!names.includes(x)).join(" ")},
     contains:n=>this.className.split(" ").includes(n)
   };
+  get childElementCount(){return this.children.length}
+  get previousElementSibling(){const a=this.parentElement.children;return a[a.indexOf(this)-1]}
+  prepend(...kids){for(const c of kids.reverse()){c.remove();c.parentElement=this;this.children.unshift(c)}}
+  before(c){c.remove();c.parentElement=this.parentElement;const a=c.parentElement.children;a.splice(a.indexOf(this),0,c)}
+  after(c){c.remove();c.parentElement=this.parentElement;const a=c.parentElement.children;a.splice(a.indexOf(this)+1,0,c)}
+  add(c){this.append(c)}
+  focus(){}
+  getBoundingClientRect(){return {top:0,bottom:0}}
+  removeAttribute(k){delete this.attrs[k]}
   get textContent(){return this._text+this.children.map(c=>c.textContent??c).join("")}
   set textContent(s){this._text=s;this.children=[]}
   append(...kids){for(const c of kids){if(typeof c==="object")c.parentElement=this;this.children.push(c)}}
@@ -45,6 +55,8 @@ class Element extends EventTarget {
   *walk(){for(const c of this.children)if(c instanceof Element){yield c;yield* c.walk()}}
   querySelectorAll(s){
     return [...this.walk()].filter(c=>s.split(",").some(q=>q.startsWith(".")?c.classList.contains(q.slice(1)):
+      q==='[data-ply="'+c.dataset.ply+'"]'||q==='[data-history]'&&'history' in c.dataset||
+      q==='[aria-current]'&&c.attrs['aria-current']||q==='[aria-current="step"]'&&c.attrs['aria-current']==='step'?true:
       q.startsWith("#")?c.id===q.slice(1):q==='[data-square="'+c.dataset.square+'"]'));
   }
   querySelector(s){return this.querySelectorAll(s)[0]||null}
@@ -58,6 +70,10 @@ function fixture() {
   };
   document.getElementById=get;
   document.createElement=()=>new Element();
+  document.createComment=()=>new Element();
+  const panel=new Element();
+  get('match').append(panel);
+  panel.append(new Element(),get('liveMoves'));
   document.body=body;
   let time=10000,buzzes=0,response;
   const timeouts=new Map(),requests=[],sockets=[];
@@ -70,6 +86,7 @@ function fixture() {
   }
   Object.assign(window,{academyFlag:()=>new Element(),academyPiece:()=>new Element(),buzz85:()=>buzzes++});
   const ctx=vm.createContext({
+    analysisTree,Option:class extends Element{constructor(text,value){super();this.textContent=text;this.value=value}},
     window,document,Chess,formatClock,pool,clockFilter,monitor:()=>({...measurements(),moving:noop,next:noop}),Event,CustomEvent,AbortController,WebSocket:Socket,
     createMatchConnection:()=>createMatchConnection(()=>time),
     createReadDeadline:()=>createReadDeadline(()=>time,(fn,ms)=>{timeouts.set(fn,ms);return fn},fn=>timeouts.delete(fn)),performance:{now:()=>time},location:{hash:"",search:""},navigator:{onLine:false},
@@ -295,4 +312,20 @@ test("only a running clock shows tenths below ten seconds",()=>{
   assert.equal(f.get("opTime").textContent,"0:08");
   f.advance(900); f.tick();
   assert.equal(f.get("myTime").textContent,"0:08.9");
+});
+
+test("browsing is read-only and the next confirmed move restores live play",()=>{
+  const f=fixture(),moves=["e2e4","e7e5","g1f3"];
+  f.showGame(snapshot({moves}),0);
+  const score=f.get("liveMoves"),current=()=>score.querySelector("[aria-current]").dataset.ply;
+  const fen=f.board().fen();
+  score.querySelector('[data-ply="0"]').click();
+  assert.equal(Number(current()),0);
+  assert.equal(f.board().fen(),fen);
+  f.tap("b1");f.tap("c3");
+  assert.equal(f.requests.length,0);
+  f.showGame(snapshot({moves:[...moves,"b8c6"],version:2}),0);
+  assert.equal(Number(current()),3);
+  assert.equal(f.board().get("c6").type,"n");
+  assert.equal(f.get("gameActions").querySelector("[data-history]").textContent,"Moves");
 });
