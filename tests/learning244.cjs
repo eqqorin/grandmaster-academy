@@ -63,7 +63,7 @@ module.exports=async browser=>{
      if(op==='assign')model.links[1].tasks=[{...args,id:'task'}];
      return route.fulfill({json:model});
     }
-    if(!['academy269.css','workspace269.css','report239.js','devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','family263.mjs','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
+    if(!['academy269.css','workspace269.css','report239.js','devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','family263.mjs','study243.mjs','practice243.js','board-motion.js','assets/chess.mjs'].includes(path))return route.abort();
     return route.fulfill({contentType:path.endsWith('css')?'text/css':'text/javascript',body:fs.readFileSync(path)});
    });
    page.setDefaultTimeout(6000);

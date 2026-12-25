@@ -1,3 +1,4 @@
+import '../board-motion.js';
 import { Chess } from "../assets/chess.mjs";
 import "../pieces.js?v=93";
 
@@ -186,6 +187,7 @@ function drawBoard(position) {
     const rank = 8 - Math.floor(index / 8);
     const cell = document.createElement("span");
     cell.className = "square";
+    cell.dataset.square=file+rank;
     if ((i % 8 + Math.floor(i / 8)) % 2) cell.classList.add("dark");
     if (i % 8 === 0) cell.dataset.rank = rank;
     if (i >= 56) cell.dataset.file = file;

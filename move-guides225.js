@@ -1,3 +1,4 @@
+import './board-motion.js';
 // Keep tactical marks separate from the 64 playable squares. Both the
 // accessible grid and Chessground use the same visual square order.
 const boards = '.board,.dailyPuzzle121,.c14-board,#mateBoard,#guestBoard233,#phBoard99,#queueBoard99';

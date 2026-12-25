@@ -128,6 +128,7 @@ function draw(target, game, view, choose, from, selected) {
       holder.dataset.original = String(ix);
       holder.append(window.academyPiece(ix));
     }
+    if (choose) tile.setAttribute("aria-pressed",String(sq===from));
     if (sq===from || [selected?.from,selected?.to].includes(sq)) tile.classList.add("sc-mark");
     if (options.some(move=>move.to===sq)) tile.classList.add("legal");
     tile.setAttribute("aria-label",label);

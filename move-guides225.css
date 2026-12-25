@@ -44,3 +44,23 @@ body[data-focus84=arena] [data-draw-for=aboard]{
   border:clamp(3px,.5vw,5px) solid #13281ed9!important;
   box-shadow:0 0 0 1px #fff9,inset 0 0 0 1px #fff9!important;
 }
+
+/* The grid remains the only pointer/keyboard target. */
+:where([data-board-motion]){aspect-ratio:1;min-width:0}
+[data-board-motion]:has(>button),[data-board-motion]>button{touch-action:none;-webkit-touch-callout:none}
+[data-board-motion] :is(.moving85,[data-lifted]){position:relative;z-index:5;overflow:visible!important}
+[data-board-motion] [data-lifted] :is(.piece-custom,svg){pointer-events:none;will-change:translate}
+[data-board-motion] > [data-king-check]{
+  background-image:radial-gradient(circle,#ff342be6 7%,#ed291e99 45%,transparent 72%)!important
+}
+[data-board-motion] > :is(.last,.move70,.last269,.moved,.last86,.q-last):not([data-king-check],.selected,.chosen,.preSquare,.target,.q-target,.selected269){
+  background-image:linear-gradient(var(--recent233,#ffe52f91),var(--recent233,#ffe52f91))!important
+}
+[data-board-motion] > :is(.legal,.st-legal,.target,.q-target,.c14-target,.move269):has(.piece-custom,svg[data-slot])::after{
+  content:"";position:absolute;inset:4%;border-radius:50%;border:clamp(3px,.48vw,6px) solid #183f3899;
+  background:transparent;pointer-events:none
+}
+@media (prefers-reduced-motion:no-preference){
+  .surface233 cg-board square.move-dest{animation:academyTargetIn 90ms ease-out}
+  @keyframes academyTargetIn{from{opacity:.35}to{opacity:1}}
+}
