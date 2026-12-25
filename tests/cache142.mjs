@@ -58,7 +58,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['home268.css?v=281','home268.js?v=281','base122.css?v=273','academy269.css?v=274','workspace269.css?v=273','locale90.js?v=273']){
+  for(const asset of ['home268.css?v=279','home268.js?v=272','base122.css?v=273','academy269.css?v=274','workspace269.css?v=273','locale90.js?v=273']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
@@ -72,7 +72,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html')+member;
-  assert.ok(files.includes('dashboard.js?v=213')&&html.includes('dashboard.js?v=213'));
+  assert.ok(files.includes('dashboard.js?v=284')&&html.includes('dashboard.js?v=284'));
   for(const path of ['lounge96.js','messages112.js','adult131.js','voice96.js']){
     assert.ok(!files.some(f=>f.split('?')[0]===path),path);
     assert.ok(![member,read('dashboard.js'),read('community.js'),read('contact.js'),read('routes118.js')].some(source=>source.includes(path)),path);
@@ -83,13 +83,13 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(read('index.html').includes('href="/friends266.css?v=267"'));
   assert.ok(read('navigation.js').includes('friendsTab266')&&read('community.js').includes('friends266.js'));
   assert.ok(member.includes('id="weeklyShortcut265"')&&files.includes('engage265.js')&&read('dashboard.js').includes('studyLink265'));
-  assert.ok(installed.includes('features123.css?v=281')&&html.includes('features123.css?v=281'));
+  assert.ok(installed.includes('features123.css?v=169')&&html.includes('features123.css?v=169'));
   assert.ok(read('features123.css').includes(read('unread124.css')));
   assert.ok(files.includes('move-coach.js?v=176')&&read('arena.js').includes('move-coach.js?v=176'));
   assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));
   assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('practice-bot139.js').includes('./practice-history177.js'));
-  assert.ok(files.includes('arena.js?v=206')&&html.includes('arena.js?v=206'));
+  assert.ok(files.includes('arena.js?v=284')&&html.includes('arena.js?v=284'));
   for(const name of ['workspace140.js?v=195','workspace140.css?v=212']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }
@@ -129,7 +129,7 @@ test('a returning player gets compatible drawing controls before the new worker 
   await send('install');
   // The previous worker serves its cached, unversioned guide while the
   // browser is already rendering the new HTML. Give both entry points a new URL.
-  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=281']){
+  for(const path of ['growth240.css','move-guides225.js?v=238','move-guides225.css?v=238','landing86.js?v=240']){
     assert.ok(installed.includes(path),path);
     assert.ok(read('index.html').includes('"'+path+'"'),path);
     if(path.startsWith('move-guides'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);
