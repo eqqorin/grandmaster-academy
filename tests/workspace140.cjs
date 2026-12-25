@@ -606,8 +606,29 @@ async function check(browser,w,homeOnly=false,handoff=null){
       await page.setViewportSize({width:375,height:667});
       await page.locator('#turnAlert66').click();
       await onBoard('First');
-      await page.setViewportSize({width:844,height:390});
-      await onBoard('First');
+      const visibleActions=async()=>{
+        await page.waitForFunction(()=> {
+          const buttons=[...document.querySelectorAll('#gameActions button')];
+          return ['Offer draw','Resign'].every(label=>{
+            const b=buttons.find(el=>el.textContent===label),r=b?.getBoundingClientRect();
+            return r?.height>=44 && r.left>=0 && r.right<=innerWidth+1 &&
+              r.top>=0 && r.bottom<=innerHeight+1 &&
+              b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+          });
+        });
+      };
+      await visibleActions();
+      for(const [width,height] of [[320,568],[430,932],[844,390]]){
+        await page.setViewportSize({width,height});
+        await onBoard('First');
+        await visibleActions();
+      }
+      await page.locator('.matchDesk191').evaluate(el=>el.scrollTop=el.scrollHeight);
+      await visibleActions();
+      await page.locator('.matchDesk191').evaluate(el=>el.scrollTop=0);
+      page.once('dialog',dialog=>dialog.dismiss());
+      await page.getByRole('button',{name:'Resign',exact:true}).tap();
+      assert.deepEqual(writes237,[]);
       await page.locator('[data-draw-for=liveBoard]').tap();
       await sq237('e2').tap();
       await sq237('e4').tap();
