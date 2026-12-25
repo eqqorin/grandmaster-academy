@@ -1,0 +1,31 @@
+name: Academy database workload
+on:
+  pull_request:
+    paths:
+      - 'tests/workload/**'
+      - '.github/workflows/db-workload.yml'
+      - 'supabase/migrations/*_academy_workload.sql'
+permissions:
+  contents: read
+jobs:
+  workload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: synthetic_only
+          POSTGRES_DB: workload
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/workload/run.py
+        env:
+          PGPASSWORD: synthetic_only
