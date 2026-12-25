@@ -242,3 +242,60 @@ html[data-play203] #match:has(#liveBoard[data-drawing])::before{
   content:"Tap two squares";position:fixed;top:calc(12px + env(safe-area-inset-top));
   left:58px;font-size:13px;pointer-events:none
 }
+
+/* Match identities use the existing clock controls and turn state. */
+html body[data-ui] main #online #match #boardPanel .playerStrip:has([data-side]) {
+  gap:8px;
+  border-radius:10px;
+  transition:background-color .16s,box-shadow .16s;
+  &:has(output.running){
+    box-shadow:inset 0 0 0 1px #33b483aa,0 0 16px #33b48342!important;
+    background:color-mix(in srgb,var(--ui-panel) 92%,#33b483)!important;
+  }
+  & :is(#myName,#opName){
+    display:flex!important;align-items:center;gap:8px;min-width:0;flex:1;
+    padding:2px 4px!important;margin:0;line-height:1.15;text-align:left;
+    background:transparent!important;border:0;box-shadow:none;opacity:1;
+    text-transform:none;letter-spacing:normal;
+  }
+  & .details301, & .details301 span{color:var(--ui-text)!important;font-family:system-ui!important;font-size:inherit!important}
+  & .details301 .info301{font:600 12px/14px system-ui!important;gap:4px}
+  & .details301 .handle301{font:700 15px/18px system-ui!important}
+  & .portrait301{position:relative;flex:none}
+  & .face113{
+    display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+    background:#24384c;color:white!important;font:700 15px system-ui;overflow:hidden
+  }
+  & [data-side=w] .face113{background:#f7f5ec;color:#202632!important;box-shadow:0 0 0 1px #85858566}
+  & .face113 img{width:100%;height:100%;object-fit:cover}
+  & .signal301{
+    position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;
+    border:2px solid var(--ui-panel);border-radius:50%;background:#9299a4
+  }
+  & .signal301:is([data-state=online],[data-state=playing],[data-state=live],[data-state=polling]){background:#25bf84}
+  & .signal301:is([data-state=away],[data-state=recovering],[data-state=confirming]){background:#e6aa39}
+  & .signal301[data-state=offline]{background:#ef6059}
+  & .details301{overflow:hidden;min-width:0;display:grid;gap:2px}
+  & :is(.handle301,.info301){display:flex;align-items:center;gap:5px;white-space:nowrap;min-width:0}
+  & .name301{font:700 15px/1.15 system-ui;text-overflow:ellipsis;overflow:hidden}
+  & .details301 .handle301 .badge301{border-radius:4px;padding:2px 4px;background:#864322;color:white!important;font:bold 11px system-ui!important}
+  & .info301{font:600 12px/14px system-ui;font-variant-numeric:tabular-nums}
+  & .flag80{width:17px;height:12px;margin:0;flex:none}
+  & .side301:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:#171b23;box-shadow:0 0 0 1px #888}
+  & [data-side=w] .side301:before{background:#fff}
+  & output{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media(min-width:981px){
+    padding-inline:8px!important;
+    & output{font-size:clamp(24px,2.2vw,36px)}
+  }
+  @media(max-width:400px){
+    gap:4px;
+    & :is(#myName,#opName){gap:5px}
+    & .face113{width:27px;height:27px}
+    & .details301 .info301{gap:3px;font-size:11px!important}
+    & output{padding-inline:4px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    &, & output{transition:none!important}
+  }
+}
