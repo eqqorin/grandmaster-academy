@@ -1,4 +1,4 @@
-# Grandmaster Academy feature-parity backlog
+# GM Academy feature-parity backlog
 Updated December 22, 2026 (Pacific). This is a working product audit, not a promise of complete parity or a measured platform rating.
  
 ## Scope

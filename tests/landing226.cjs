@@ -27,7 +27,7 @@ module.exports = async function landingDialogs(browser, width) {
     assert.ok(await page.locator('#landing86 .word86 img, [data-shot86] img').evaluateAll(images=>images.every(img=>img.src.startsWith('https://') && img.getAttribute('src').startsWith('/assets/'))));
     const dialogs = page.locator('#mateDemo, #shot86');
     assert.equal(await dialogs.count(), 0);
-    assert.equal(await page.locator('.social136 a[href^="https:"][target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 5);
+    assert.equal(await page.locator('.social136 a[href^="https:"][target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 4);
     const triggers = page.locator('#tryMate, [data-shot86]');
     assert.equal(await triggers.count(), 3);
     for (let i = 0; i < 3; i++) {
@@ -98,15 +98,17 @@ module.exports = async function landingDialogs(browser, width) {
     assert.equal(appearance.piece,'marble');
     assert.equal(appearance.audio.pack,'Studio Crisp');
     assert.equal(appearance.audio.muted,true);
-    const invite = page.locator('#invite230');
+    const invite = page.locator('#inline240 .mateInvite291');
     assert.equal(await invite.count(),0);
     assert.equal(await page.locator('#mateBoard').evaluate(b=>getComputedStyle(b).touchAction),'none');
     for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
     assert.equal(await invite.locator('a').getAttribute('href'),'/?join=1');
-    await invite.locator('button').click();
+    assert.match(await invite.innerText(),/Nice find! Create a free account to save your streak and unlock your 30-day plan/);
+    assert.ok(await page.locator('#heroNext291').isEnabled());
     await page.locator('#resetMate').click();
-    for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
     assert.equal(await invite.count(),0);
+    for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
+    assert.equal(await invite.count(),1);
     await page.keyboard.press('Escape');
     await dialogs.waitFor({state:'detached'});
     await page.locator('#casual227').click();
@@ -127,7 +129,7 @@ module.exports = async function landingDialogs(browser, width) {
     await page.locator('#board [data-square]').first().waitFor({timeout:8000});
     assert.equal(await page.locator('#board [data-square]').count(),64);
     assert.equal(await page.locator('h1').count(),1);
-    assert.ok(!requests.some(u=>u.includes('supabase.co') || u.includes('account.js') || u.includes('member220.html')));
+    assert.ok(!requests.some(u=>(u.includes('supabase.co') && !u.endsWith('/auth/v1/settings')) || u.includes('account.js') || u.includes('member220.html')));
     assert.deepEqual(errors,[]);
 
     await page.evaluate(()=>localStorage.removeItem('gm-analytics115-off'));

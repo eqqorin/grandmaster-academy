@@ -72,7 +72,7 @@ export async function showResult117(title,detail,url,render=draw){
     status.textContent="";
     path=URL.createObjectURL(blob);
     const image=add(dlg,"img");
-    image.alt=title+" · "+detail+" · Grandmaster Academy";
+    image.alt=title+" · "+detail+" · GM Academy";
     // The Academy allows local data: images, while object URLs are reserved for downloads.
     image.src=await new Promise((resolve,reject)=>{
       const reader=new FileReader();

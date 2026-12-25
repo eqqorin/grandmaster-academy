@@ -115,7 +115,7 @@
       boxSizing: "border-box",
     });
     const heading = document.createElement("h2");
-    heading.textContent = "Install Grandmaster Academy";
+    heading.textContent = "Install GM Academy";
     heading.id = "installTitle";
     dialog.setAttribute("aria-labelledby", heading.id);
     const intro = document.createElement("p");
@@ -158,7 +158,7 @@
   installBar.setAttribute("role","banner");
   installBar.className = "academy-install-bar";
   const brand = document.createElement("strong");
-  brand.textContent = " Grandmaster Academy";
+  brand.textContent = " GM Academy";
   const emblem = new Image();
   emblem.src = "assets/192.png";
   emblem.className = "gmMark";
@@ -205,7 +205,7 @@
   const top = document.createElement("div");
   top.className = "toolsHead62";
   const title = document.createElement("strong");
-  title.textContent = "Grandmaster Academy";
+  title.textContent = "GM Academy";
   const dismiss = document.createElement("button");
   dismiss.textContent = "×";
   dismiss.setAttribute("aria-label", "Close menu");
@@ -403,7 +403,7 @@
   }
   const brandButton = element("button", "homeLink77");
   brandButton.type = "button";
-  brandButton.setAttribute("aria-label","Grandmaster Academy home");
+  brandButton.setAttribute("aria-label","GM Academy home");
   brandButton.onclick = () => page("home");
   brand.replaceWith(brandButton);
   brandButton.append(brand);

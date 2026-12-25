@@ -8,7 +8,7 @@ if (admin) {
   panel.className = "panel";
   panel.hidden = true;
   panel.innerHTML = `<h3>Discord updates</h3>
-  <p>Post an official update to your connected Grandmaster Academy Discord channels. Daily Challenge reminders are scheduled automatically.</p>
+  <p>Post an official update to your connected GM Academy Discord channels. Daily Challenge reminders are scheduled automatically.</p>
   <label for="discord-channel">Channel</label><select id="discord-channel" disabled></select>
   <label for="discord-title">Title</label><input id="discord-title" maxlength="180" placeholder="Tournament registration opens" autocomplete="off">
   <label for="discord-message">Message</label><textarea id="discord-message" maxlength="3000" rows="5" placeholder="Enter the announcement details…"></textarea>

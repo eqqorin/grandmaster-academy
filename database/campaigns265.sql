@@ -20,7 +20,7 @@ $$;
 
 create table gma_next.mail_config265(
  singleton boolean primary key default true check(singleton), enabled boolean not null default false,
- sender text not null default 'Eqqorin@gmail.com' check(sender='Eqqorin@gmail.com'),
+ -- The dedicated sender is configured and verified by the service worker at delivery.
  activated timestamptz, check(not enabled or activated is not null)
 );
 insert into gma_next.mail_config265 default values;
@@ -193,7 +193,7 @@ declare j gma_next.mail_log265; target uuid; token_id uuid; action text; offer r
 begin
  if op is null or op not in ('take','confirm','finish') then raise exception 'Unsupported mail operation';end if;
  perform pg_advisory_xact_lock(265,119);
- if op<>'finish' and not exists(select from gma_next.mail_config265 where singleton and enabled and sender='Eqqorin@gmail.com') then return null;end if;
+ if op<>'finish' and not exists(select from gma_next.mail_config265 where singleton and enabled) then return null;end if;
  if op='take' then
   update gma_next.mail_log265 set state=case when state='sending' then 'unknown' else 'cancelled' end,done=now()
    where state in ('claimed','sending') and reserved<now()-interval '10 minutes';

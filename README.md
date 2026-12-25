@@ -1,4 +1,4 @@
-# Grandmaster Academy
+# GM Academy
 
 Academy application code is licensed under GPL-3.0-only. See LICENSE and LICENSES.md for third-party materials.
 

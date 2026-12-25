@@ -94,7 +94,7 @@ function missingWelcome(){
     issue.hidden=true;
     loadWelcome();
   });
-  button(issue,"Contact support",()=>page("support"));
+  button(issue,"Contact support",()=>window.openSupport291());
   issue.hidden=false;
 }
 link.onclick = () => {
@@ -130,9 +130,9 @@ async function loadWelcome(inFriends = false) {
       const time = add(summary,"time",date.toLocaleDateString(undefined,{month:"short",day:"numeric"}));
       time.dateTime = date.toISOString();
     }
-    add(welcome, "p", message.body);
+    add(welcome, "p", message.body.replace(/Grandmaster\s+Academy/g,"GM Academy"));
     add(welcome, "small", "Private · Automatic welcome from the founder");
-    button(welcome,"Contact support",()=>page("support"));
+    button(welcome,"Contact support",()=>window.openSupport291());
     welcome.open = message.unread || openingWelcome;
     openingWelcome = false;
     welcome.hidden = false;

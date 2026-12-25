@@ -4,6 +4,7 @@ import {mailJob265,rawMail265} from '../mailer265.mjs';
 import {campaignCopy} from '../campaigns265.mjs';
 
 const env={
+  GMA_MAIL_SENDER:'academy@example.invalid',
   SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'fixture-service-secret',
   GMA_MAIL_JOB_TOKEN:'job-test-placeholder-'.repeat(2),GMA_MAIL_ARMED:'yes',
   GMA_MAIL_CLIENT_ID:'fixture-client-id',GMA_MAIL_CLIENT_SECRET:'fixture-client-secret',
@@ -12,7 +13,7 @@ const env={
 const id='00000000-0000-4000-8000-000000000001';
 const token='00000000-0000-4000-8000-000000000002';
 const row={id,kind:'welcome',recipient:'learner+example@example.invalid',token};
-const sender='Eqqorin@gmail.com';
+const sender=env.GMA_MAIL_SENDER;
 const api={
   token:'https://oauth2.googleapis.com/token',
   user:'https://openidconnect.googleapis.com/v1/userinfo',
@@ -27,9 +28,9 @@ const decoded=raw=>{
 };
 for(const kind of ['welcome','game','due','weekly','parent']){
   const copy=campaignCopy(kind);
-  const {head,body}=decoded(rawMail265({...row,kind,from:'other@example.invalid'}));
+  const {head,body}=decoded(rawMail265({...row,kind,from:'other@example.invalid'},sender));
   assert.equal(head.split('\r\n').filter(h=>h.startsWith('From:')).length,1);
-  assert.ok(head.startsWith('From: Grandmaster Academy <'+sender+'>\r\n'));
+  assert.ok(head.startsWith('From: GM Academy <'+sender+'>\r\n'));
   assert.ok(head.includes('To: <'+row.recipient+'>\r\n'));
   assert.ok(head.includes('Subject: '+copy.subject+'\r\n'));
   assert.doesNotMatch(head,/\n(?:Bcc|Cc|Reply-To):/i);
@@ -40,9 +41,9 @@ for(const kind of ['welcome','game','due','weekly','parent']){
 }
 for(const recipient of ['', 'a@example.invalid\r\nBcc: x@example.invalid','x@acme.invalid,other@acme.invalid',
     'a@b.invalid;other@x.invalid','a@@example.org','display <a@b.org>','a..b@test.invalid','a@-x.test','a@host','a@test.invalid\n']){
-  assert.throws(()=>rawMail265({...row,recipient}));
+  assert.throws(()=>rawMail265({...row,recipient},sender));
 }
-for(const override of [{kind:'other'},{token:'not-a-token'},{token:token+'?tracking=1'}])assert.throws(()=>rawMail265({...row,...override}));
+for(const override of [{kind:'other'},{token:'not-a-token'},{token:token+'?tracking=1'}])assert.throws(()=>rawMail265({...row,...override},sender));
 
 async function run(opts={}){
   const calls=[],scopes=[],rpc=[],mails=[];

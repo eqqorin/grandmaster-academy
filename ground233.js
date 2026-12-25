@@ -1,4 +1,4 @@
-/*! Grandmaster Academy • Chessground 10.5.0, Lichess contributors, GPL-3.0-or-later. See LICENSES.md. */
+/*! GM Academy • Chessground 10.5.0, Lichess contributors, GPL-3.0-or-later. See LICENSES.md. */
 import * as drag from '@lichess-org/chessground/drag';
 import * as draw from '@lichess-org/chessground/draw';
 import {Chessground} from '@lichess-org/chessground';

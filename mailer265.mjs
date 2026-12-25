@@ -3,7 +3,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { campaignCopy } from './campaigns265.mjs';
 
-const sender='Eqqorin@gmail.com';
 const origin='https://gmacademy.app';
 const oauth='https://oauth2.googleapis.com/token';
 const identity='https://openidconnect.googleapis.com/v1/userinfo';
@@ -23,16 +22,16 @@ function mailbox(value){
 }
 function b64(s){return btoa(String.fromCharCode(...bytes.encode(s)))}
 
-export function rawMail265({recipient,kind,token}){
-  if(!mailbox(recipient)||!uuid(token))
+export function rawMail265({recipient,kind,token},sender){
+  if(!mailbox(sender)||!mailbox(recipient)||!uuid(token))
     throw Error('Invalid mail envelope');
   const {subject,body,path}=campaignCopy(kind);
   if(!/^[\x20-\x7e]{1,68}$/.test(subject)||!/^\/(?:game-review\/|\?learning=(?:coach|due|weekly|family))$/.test(path))
     throw Error('Invalid template');
-  const text=[body,'',origin+path,'','Grandmaster Academy','You chose to receive study emails.',
+  const text=[body,'',origin+path,'','GM Academy','You chose to receive study emails.',
     'Turn off all study emails:',origin+'/email-preferences/#'+token,''].join('\r\n');
   const lines=b64(text).match(/.{1,76}/g);
-  const mime=['From: Grandmaster Academy <'+sender+'>','To: <'+recipient+'>','Subject: '+subject,
+  const mime=['From: GM Academy <'+sender+'>','To: <'+recipient+'>','Subject: '+subject,
     'Date: '+new Date().toUTCString().replace(/GMT$/,'+0000'),'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',...lines,''].join('\r\n');
   return b64(mime).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -44,7 +43,7 @@ async function checked(fetcher,url,init){
   if(!res.ok)throw Error('Upstream unavailable');
   return res.json();
 }
-async function senderToken(fetcher,client_id,client_secret,refresh_token){
+async function senderToken(fetcher,client_id,client_secret,refresh_token,sender){
   const data=await checked(fetcher,oauth,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
     body:new URLSearchParams({client_id,client_secret,refresh_token,grant_type:'refresh_token'}).toString()});
   if(!present(data?.access_token)||data.token_type!=='Bearer')throw Error('Sender unavailable');
@@ -87,6 +86,8 @@ export async function mailJob265(req,env,fetcher){
     if(!present(job)||job.length<32||!/^Bearer \S+$/i.test(auth)||auth===key||
        !same(bytes.encode(key),bytes.encode('Bearer '+job)))return response(403);
     if(env('GMA_MAIL_ARMED')!=='yes')return response(503);
+    const sender=env('GMA_MAIL_SENDER');
+    if(!mailbox(sender))return response(503);
     const base=env('SUPABASE_URL'),role=env('SUPABASE_SERVICE_ROLE_KEY');
     const id=env('GMA_MAIL_CLIENT_ID'),secret=env('GMA_MAIL_CLIENT_SECRET'),refresh=env('GMA_MAIL_REFRESH_TOKEN');
     if(typeof base!=='string'||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(base)||
@@ -95,7 +96,7 @@ export async function mailJob265(req,env,fetcher){
     const rpc=(op,args)=>checked(fetcher,endpoint,{method:'POST',
       headers:{apikey:role,Authorization:'Bearer '+role,'Content-Type':'application/json'},body:JSON.stringify({op,args})});
     // No job is claimed if OAuth or sender verification is unavailable.
-    const bearer=await senderToken(fetcher,id,secret,refresh);
+    const bearer=await senderToken(fetcher,id,secret,refresh,sender);
     const claim=await rpc('take',{});
     if(claim===null)return response(204);
     if(!uuid(claim?.id))return response(503);
@@ -105,7 +106,7 @@ export async function mailJob265(req,env,fetcher){
     let state='failed';
     if(message?.id===jobId){
       try{
-        const raw=rawMail265(message);
+        const raw=rawMail265(message,sender);
         state=await dispatch(fetcher,bearer,raw);
       }catch{/* Invalid data never reaches the provider. */}
     }

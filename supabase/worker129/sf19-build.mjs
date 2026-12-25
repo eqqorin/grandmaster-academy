@@ -132,7 +132,7 @@ export function buildStockfish(js, wasm) {
     throw Error("Stockfish.js 19.0.2 Lite asset checksum mismatch.");
   const source = Buffer.from(js).toString("utf8");
   const license = source.slice(0, source.indexOf("*/") + 2);
-  return license + "\n// Modified 2026-12-22 for Grandmaster Academy by sf19-build.mjs.\n"
+  return license + "\n// Modified 2026-12-22 for GM Academy by sf19-build.mjs.\n"
     + "// Stockfish.js v19.0.2. The browser and CLI transports are replaced by a local UCI adapter.\n"
     + factory(source) + 'const binary = "' + Buffer.from(wasm).toString("base64") + '";\n' + runtime;
 }

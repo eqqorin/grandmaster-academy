@@ -216,12 +216,7 @@ export async function showCard(head,username){
     });
   }else if(data.photo||data.bio||data.held){
     button("Report profile",()=>{
-      window.page("support");
-      if(!el("feedbackText").value){
-        el("feedbackType").value="help";
-        el("feedbackText").value="Please review the profile of "+data.name+". ";
-      }
-      el("feedbackText").focus();
+      window.openSupport291("Account Help","Please review the profile of "+data.name+". ");
     });
     if(data.moderator){
       const b=button(data.held?"Allow editing":"Clear & pause profile",async()=>{

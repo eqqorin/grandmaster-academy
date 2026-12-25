@@ -167,12 +167,12 @@ export async function prepareViews(auth,firstVisit=false){
         parked.append(current);
       }
       heading.remove();
-      const title=titles[id] || next.querySelector("h2")?.textContent || "Grandmaster Academy";
+      const title=titles[id] || next.querySelector("h2")?.textContent || "GM Academy";
       if(!next.querySelector("h1")){
         heading.textContent=title;
         main.append(heading);
       }
-      document.title=title+" | Grandmaster Academy";
+      document.title=title+" | GM Academy";
       main.append(next);
       next.classList.remove("hidden");
       current=next;

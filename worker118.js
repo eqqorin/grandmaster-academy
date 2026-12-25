@@ -95,7 +95,7 @@
         registration:["New player registered","Open the admin dashboard to see registrations."],
       }[p.kind];
       const text=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"";
-      const [title,body]=privateText || [text(p.title,90)||"Grandmaster Academy",text(p.body,200)];
+      const [title,body]=privateText || [text(p.title,90)||"GM Academy",text(p.body,200)];
       const tag="academy118:"+p.kind+":"+(!privateText && typeof p.tag==="string" && /^[a-z0-9:_-]{1,100}$/i.test(p.tag)?p.tag:p.id);
       const item={id:p.id,kind:p.kind,ref:reference(p),expires:p.expires,tag};
       s.seen=[...s.seen.slice(-127),item.id];

@@ -1,3 +1,4 @@
+import { bindSupportInbox } from './inbox291.js';
 import { bindDiscord } from "./discord-admin.js?v=218";
 import { bindDashboard } from "./admin116.js?v=218";
 
@@ -30,6 +31,11 @@ const markup = `<details id="adminPanel" hidden>
                 </div>
                 <div id="inbox116" role="tabpanel" aria-labelledby="inboxTab116" hidden>
                   <div class="bar116"><h3>User Feedback</h3><button type="button" id="refreshInbox"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-14.9-3M4 14a8.3 8.3 0 0 0 14.9 3"/></svg>Refresh</button></div>
+                  <details id="publicInbox291">
+                    <summary>Website support messages</summary>
+                    <small role="status"></small><div></div>
+                    <button type="button" hidden>Load more messages</button>
+                  </details>
                   <details id="ticketPanel">
                     <summary hidden>User Feedback</summary>
                     <div class="tabs116" role="tablist" aria-label="Ticket status">
@@ -74,6 +80,7 @@ export function createDashboard() {
     bind() {
       bindDiscord();
       bindDashboard();
+      bindSupportInbox(panel);
       shortcut.hidden=false;
       shortcut.onclick=()=>{
         if(panel.hidden || window.inMatch)return;

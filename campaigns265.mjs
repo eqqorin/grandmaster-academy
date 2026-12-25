@@ -97,7 +97,7 @@ export function mountCampaigns(root,{rpc,current}){
   function draw(state){
     panel.replaceChildren();
     dirty=false;
-    add(panel,'p','From Grandmaster Academy · Eqqorin@gmail.com','mailLimit265');
+    add(panel,'p','From GM Academy · Study emails','mailLimit265');
     const notice=copy=>add(panel,'p',copy,'mailNotice265');
     if(!state.eligible){
       notice('Study emails are for adults aged 18 or older with a verified account email. The same approval lets you enter the weekly standings.');

@@ -1,4 +1,4 @@
--- Grandmaster Academy | student records | run once as postgres in staging first.
+-- GM Academy | student records | run once as postgres in staging first.
 -- Keep gm and gma_access outside the exposed Data API schemas.
 -- This does not change API routes, storage, auth, roles or invitations.
 -- Existing SECURITY DEFINER endpoints must enforce their own access checks.

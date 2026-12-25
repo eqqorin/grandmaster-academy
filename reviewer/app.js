@@ -15,7 +15,7 @@ function gameRecord({pgn}, i) {
   if (White !== "ChessDir Reviewer" || !Black || !(Result in results) ||
       (i === 2 ? !board.isThreefoldRepetition() : !board.isCheckmate())) throw Error();
   const last = board.undo();
-  return {pgn, title:Event.replace(/^Grandmaster Academy - /,""), opponent:Black,
+  return {pgn, title:Event.replace(/^(?:Grandmaster|GM) Academy - /,""), opponent:Black,
     outcome:results[Result], board, moves:last.moveNumber || Math.ceil((board.history().length+1)/2)};
 }
 function part(parent, tag, label, cls) {

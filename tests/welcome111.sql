@@ -115,7 +115,7 @@ begin
   assert not public.academy_first_profile('SecondTry',1200);
   msg:=public.academy_welcome111();
   assert msg->>'sender'='Eqqo' and msg->>'unread'='true';
-  assert msg->>'body' like 'Hey OpeningKnight, welcome to Grandmaster Academy!%';
+  assert msg->>'body' like 'Hey OpeningKnight, welcome to GM Academy!%';
   perform public.test_identity(0);
   assert public.academy_welcome111(true) is null;
   perform public.test_identity(3);

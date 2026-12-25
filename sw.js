@@ -1,6 +1,6 @@
-importScripts("./worker118.js?v=216");
+importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "290";
+const cacheName = prefix + "291";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,7 +9,8 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "home268.css?v=286", "home268.js?v=281", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
+  "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css","support291.js",
+  "home268.css?v=291", "home268.js?v=291", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
@@ -58,9 +59,9 @@ const files = [
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123", "vitals282.mjs", "assets/web-vitals282.mjs",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
-  "journey123.js?v=170", "landing86.js?v=281", "languages90.json?v=105",
+  "journey123.js?v=170", "landing86.js?v=291", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
-  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=273",
+  "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
   "move-coach.js?v=176", "navigation.js?v=273", "online.js?v=125", "speed196.js", "read-deadline178.js",
@@ -84,7 +85,7 @@ const files = [
   "study.js?v=140", "table.js?v=66", "table93.js?v=93",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=170",
   "ui68.js?v=125",
-  "worker118.js?v=216", "assets/180.png", "assets/gm-gold-180.png",
+  "worker118.js?v=291", "assets/180.png", "assets/gm-gold-180.png",
   "assets/192.png", "assets/512.png", "assets/64.png",
   "assets/Glossy%20Black%20and%20Gold%20Chess%20Set.png", "assets/court94.webp", "assets/emblems94.webp",
   "assets/flags80.svg", "assets/kingdom/badges.webp", "assets/kingdom/guardian.webp",
@@ -96,7 +97,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
-  "home268.css", "home268.js", "academy269.css", "workspace269.css", "assets/gm268-mark.svg",
+  "public291.css","support291.js","first-mate291.js","home268.css", "home268.js", "academy269.css", "workspace269.css", "assets/gm268-mark.svg",
   "assets/gm268-dm-sans-normal.woff2","assets/gm268-newsreader-normal.woff2","assets/gm268-newsreader-italic.woff2",
   "growth240.css",
   "assets/ground233.js","assets/ground233.css","launch230.js","launch230.css","move-guides225.js","move-guides225.css",

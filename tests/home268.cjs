@@ -73,13 +73,13 @@ module.exports = async function homepage(browser, width) {
     await fits('Homepage');
     fs.mkdirSync('test-artifacts', {recursive:true});
     await page.screenshot({path: 'test-artifacts/home268-' + width + '.jpg', quality: 84, animations:'disabled'});
-    const start = home.locator('button[data-start]').filter({hasText:/Start Your Journey/i});
-    await click(start);
-    const paths = home.locator('#gm-paths[open]');
-    await paths.waitFor();
+    const paths=home.locator('.levelList272');
+    assert.deepEqual(await paths.locator('h3').allTextContents(),['Beginner','Intermediate','Advanced']);
+    for(const slug of ['about','features','learning-approach','contact','blog','coaches'])
+      assert.equal(await nav.locator('a[href="/'+slug+'/"]').count(),1);
     await fits('Learning paths');
     await click(paths.locator('[data-lesson="0"]'));
-    assert.equal(await paths.count(), 0);
+    assert.equal(await home.locator('#gm-paths').count(),0);
     assert.match(await turn.innerText(), /Openings/);
     if (width <= 768) {
       await click(menu);
@@ -97,14 +97,14 @@ module.exports = async function homepage(browser, width) {
     await page.goto(origin + '/');
     await cell('e1').waitFor();
     if (width <= 768) assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-    await click(home.getByRole('button',{name:'Try a free lesson'}));
+    await click(home.locator('#heroNext291'));
     await page.waitForFunction(() => {
       const r = document.getElementById('gm-lesson').getBoundingClientRect();
       return r.top >= -2 && r.top < innerHeight / 2;
     });
     if(width===320){
       await page.setViewportSize({width:320,height:568});
-      await click(home.getByRole('button',{name:'Try a free lesson'}));
+      await click(home.locator('#heroNext291'));
       console.log('Small phone board after lesson CTA',await board.boundingBox());
       await page.waitForFunction(()=>{
         const b=document.querySelector('#gm-board').getBoundingClientRect();
@@ -167,8 +167,7 @@ module.exports = async function homepage(browser, width) {
     }
     assert.ok(!requests.some(p => /\/(?:account\.js|member220\.html)$/.test(p)), 'Public lessons must not load account code');
     // Sign-up must remain sign-up even after following a section link on a cold visit.
-    await click(start);
-    await click(paths.locator('#join240'));
+    await click(home.locator('#join240'));
     const authTheme=async control=>{
       const row=await require('./theme271.cjs').inspect(page,'#access90','Guest '+control);
       assert.match(row.title,/GM268Serif/);
@@ -176,7 +175,7 @@ module.exports = async function homepage(browser, width) {
     };
     await page.locator('#access90[open] #years131').waitFor();
     await authTheme('#ageGate131 button');
-    assert.equal(await paths.count(), 0);
+    assert.equal(await home.locator('#gm-paths').count(),0);
     await click(page.locator('#dismissAccount90'));
     await page.locator('#access90[open]').waitFor({state:'detached'});
     await click(page.locator('#login86'));

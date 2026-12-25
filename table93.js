@@ -181,6 +181,7 @@
     function display(){
       stage.classList.toggle('depth93',enabled&&loaded);
       button.textContent=enabled?'2D':'3D';
+      button.setAttribute('aria-label',enabled?'Switch replay to 2D':'Switch replay to 3D');
       button.hidden=false;
       if(enabled&&loaded){update();resize();}
     }

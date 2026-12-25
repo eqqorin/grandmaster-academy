@@ -1,0 +1,104 @@
+/* A single navigation tree serves both viewport sizes. */
+.navToggle291, #landing86 #academy268 #gm-navigation .smallJoin291 {display:none}
+@media (min-width:941px) and (max-width:1120px){
+  #landing86 #academy268 .bar {width:96%;gap:10px}
+  #landing86 #academy268 #gm-guest {gap:10px}
+  #landing86 #academy268 #gm-join {padding-inline:12px;font-size:.93rem}
+  #landing86 #academy268 .brand {gap:6px;font-size:1.52rem}
+  #landing86 #academy268 #gm-navigation {gap:12px}
+}
+@media (max-width:940px){
+  #landing86 #academy268 #gm-navigation.open .more,
+  #landing86 #academy268 #gm-navigation.open .more div {display:contents}
+  #landing86 #academy268 #gm-navigation.open .more summary {display:none}
+}
+@media (max-width:520px){
+  #landing86 #academy268 #gm-navigation.open .smallJoin291 {display:flex}
+  #landing86 #academy268 #gm-join {display:none}
+}
+@media (max-width:1050px){
+  body.gm-public header .navToggle291 {
+    display:grid;place-content:center;padding:0;width:42px;height:44px;min-height:44px;
+    border:0;background:none;box-shadow:none;color:inherit;cursor:pointer
+  }
+  .navToggle291 span {width:21px;height:2px;background:currentColor;box-shadow:0 7px,0 -7px}
+  body.gm-public header .headerrow #nav {display:none}
+  body.gm-public header .headerrow #nav.open291 {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;
+    position:absolute;inset:100% 0 auto;width:100%;background:#151411;color:#fff;
+    padding:12px 16px;max-height:calc(100dvh - 80px);overflow:auto;z-index:50;
+    border-radius:0 0 10px 10px;box-shadow:0 12px 26px #0003
+  }
+  body.gm-public header #nav.open291 .more,
+  body.gm-public header #nav.open291 .more div {display:contents}
+  body.gm-public header #nav.open291 summary {display:none}
+  body.gm-public header .headerrow #nav.open291 a {
+    display:flex;align-items:center;min-width:0;min-height:46px;height:auto;
+    padding:8px 0;border-bottom:1px solid #ffffff20;font:550 .98rem/1.35 var(--gm-sans,system-ui);
+    white-space:normal;color:#fff
+  }
+}
+@media (max-width:520px){
+  body.gm-public header .headerrow .sign {display:flex}
+  body.gm-public header .headerrow #nav.open291 .join {background:none;color:#ffdaa1;white-space:normal}
+  body.gm-public header .headerrow {width:95%;gap:4px}
+  body.gm-public header .headerrow .account {gap:6px}
+  body.gm-public header .headerrow .brand {font-size:1.25rem;gap:4px}
+  body.gm-public header .headerrow .brand img {width:28px}
+}
+#landing86 #academy268 .levelList272 {gap:18px}
+#landing86 #academy268 .levelList272>div {
+  display:flex;flex-direction:column;align-items:flex-start;padding:clamp(16px,2vw,30px);
+  border:1px solid #cfc3ac;border-top:3px solid #ad7733;border-radius:10px;background:#fffdf8
+}
+#landing86 #academy268 .levelList272 p {flex:1;margin-bottom:20px}
+#landing86 #academy268 .levelList272 .cta {color:#302416;border-color:#ad8858;white-space:normal;padding:12px}
+#landing86 #academy268 .levelList272 .cta:hover {background:#f2e6cb}
+#landing86 #academy268 .levelList272 a {margin-top:12px}
+#landing86 #academy268 #challenge240 #inline240 {margin-inline:auto}
+#landing86 #academy268 #heroNext291,#landing86 #mateDemo #heroNext291 {color:var(--gold);font-weight:700}
+#landing86 .mateInvite291 {border-inline-start:3px solid #dca754;padding:10px 12px;line-height:1.48;
+  background:#251e16;color:#fff8eb;font:500 15px/1.45 GM268Sans,system-ui;text-align:left;margin-block:8px;border-radius:4px}
+#landing86 .mateInvite291 a {display:inline-flex;align-items:center;min-height:44px;color:#ffd58b;text-decoration:underline;font-weight:700}
+#landing86 .mateInvite291 small {display:block;color:#e5d6c2;font-size:13px}
+#landing86 #inline240:has(.mateInvite291) #start240 {display:none}
+#firstMedal291 {font-size:14px;color:var(--ui-accent);margin:8px auto;text-align:center}
+:is(#position,#aboard,#board66,#board67,#board88,#tboard,#analysisBoard90,#mateBoard,#gm-board,.cg-wrap,cg-board,.board,.squares243,.engineBoard144,#board,
+  .st-board,.c14-board,.dtBoard,.sc-board,.yt-board,.diagram86[role=group],.dailyPuzzle121,
+  #phBoard99,#queueBoard99,#customSetupBoard119,#customBoard119,#posBoard113,#pa97board,
+  #raceBoard99,#dailyBoard78,#homePreview184,#puzzle78,#rushBoard,#duelBoard113,#studyBoard) {
+  touch-action:none!important
+}
+body:has(#support291[open]) {overflow:hidden}
+body dialog#support291 {
+  position:fixed;inset:0;margin:auto;width:min(94vw,480px);max-width:94vw;max-height:92dvh;
+  padding:clamp(18px,5vw,30px);border:1px solid #d9c7a5;border-radius:18px;
+  background:#fffdf8;color:#25201a;box-shadow:0 14px 80px #0006;
+  font:400 16px/1.4 GM268Sans,system-ui;overflow:auto;overscroll-behavior:contain;text-align:left;color-scheme:light
+}
+#support291::backdrop {background:rgb(12 11 9 / .68)}
+#support291,#support291 * {box-sizing:border-box}
+#support291 :is(form,label) {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0}
+#support291 form {gap:15px}
+#support291 label {font:600 15px/1.4 GM268Sans,system-ui;color:inherit}
+#support291 .supportHead {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#support291 h2 {font:550 32px/1.05 GM268Serif,Georgia;margin:0;color:inherit}
+#support291 :is(input,textarea,select,button) {font:inherit;font-size:16px;width:100%;min-height:46px;
+  border-radius:8px;background:#fff;color:#211f1a;border:1px solid #968772;margin:0;padding:10px;box-shadow:none}
+#support291 textarea {min-height:112px;resize:vertical}
+#support291 button {cursor:pointer;font-weight:700;background:#efc17d;border:0}
+#support291 button.close291 {width:44px;min-height:44px;background:#f0e9dc;font-size:24px;padding:0}
+#support291 :focus-visible {outline:3px solid #955408;outline-offset:2px}
+#support291 p {margin:0;color:#51483d;font:400 14px/1.46 GM268Sans,system-ui}
+#support291 [hidden],#support291 p:empty {display:none}
+#support291 #supportStatus291 {font-size:16px;font-weight:600}
+#support291 button:disabled {opacity:.65;cursor:wait}
+#publicInbox291 article {overflow-wrap:anywhere;padding:12px 0;border-bottom:1px solid #968772}
+#publicInbox291 p {white-space:pre-wrap}
+#credentials .passwordField[hidden] {display:none!important}
+#landing86 #academy268 .levelList272>div :is(h3,p,a) {color:#342c20}
+#landing86 #academy268 .levelList272>div a {color:#80551d}
+body #setPassword291 {width:min(92vw,420px);padding:24px;background:#fffdf8;color:#27211b;border-radius:14px;border:1px solid #d1c2a6}
+#setPassword291::backdrop {background:#0009}
+body #setPassword291 :is(input,button) {display:block;width:100%;min-height:44px;margin:10px 0;font-size:16px}
+body.locked81>dialog:is(#support291,#setPassword291)[open] {display:block!important}

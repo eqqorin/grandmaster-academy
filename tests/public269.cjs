@@ -59,19 +59,17 @@ module.exports = async function public269(browser, width, base) {
         assert.match(await profile.innerText(), /automated/i);
       }
       if (route === '/contact/') {
-        assert.ok(await page.locator('form#contact269').isVisible(), location + ' contact form');
-      }
-      if (route === '/contact/') {
-        await page.locator('#message').fill('Help with f7 & a club lesson');
-        await page.locator('#contact269 button[type=submit]').click();
-        const link=page.locator('#openMail');
-        assert.ok(await link.isVisible());
-        const email=new URL(await link.getAttribute('href'));
-        assert.equal(email.protocol,'mailto:');
-        assert.equal(email.pathname,'Eqqorin@gmail.com');
-        assert.equal(email.searchParams.get('body'),'Help with f7 & a club lesson');
-        await page.locator('#editMail').click();
-        assert.equal(await link.isVisible(),false);
+        await page.locator('main [data-support]').click();
+        const form=page.locator('dialog[open]#support291 form');
+        assert.ok(await form.isVisible());
+        assert.deepEqual(await form.locator('option').allTextContents(),
+          ['Bug Report','Stockfish / Board Issue','Account Help','General Feedback']);
+        await form.locator('textarea').fill('Help with f7 & a club lesson');
+        await form.locator('button[type=submit]').click();
+        await page.locator('#supportStatus291').filter({hasText:'could not be confirmed'}).waitFor();
+        assert.equal(await form.locator('textarea').inputValue(),'Help with f7 & a club lesson');
+        await page.keyboard.press('Escape');
+        await page.locator('#support291').waitFor({state:'detached'});
       }
       if (route === '/resources/') {
         const link = page.locator('a[download][href="/resources/training-sheet.txt"]');

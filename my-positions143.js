@@ -50,7 +50,7 @@ export function mountPersonal(host,{fen,allowed,review,load}){
         if(closed||!await allowed()||closed||!panel.isConnected)return;
         try{
           const game=new Chess();for(const m of g.row.moves)game.move(m);
-          game.header('Result',g.row.result,'Event','Grandmaster Academy','White',g.row.side==='w'?'You':g.row.opponent||'Opponent','Black',g.row.side==='b'?'You':g.row.opponent||'Opponent');
+          game.header('Result',g.row.result,'Event','GM Academy','White',g.row.side==='w'?'You':g.row.opponent||'Opponent','Black',g.row.side==='b'?'You':g.row.opponent||'Opponent');
           review(game.pgn(),g.row.side,g.row.rated===false?g.row.id:undefined);
         }catch{note.textContent='Could not reconstruct this saved game.'}
       };

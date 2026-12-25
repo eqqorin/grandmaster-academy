@@ -1,4 +1,4 @@
--- Grandmaster Academy | Supabase PostgreSQL 17 | one-time additive design
+-- GM Academy | Supabase PostgreSQL 17 | one-time additive design
 -- Run in staging first. Does not import legacy progress or modify Auth.
 create schema gm;
 revoke all on schema gm from public, anon, authenticated;

@@ -71,7 +71,7 @@ export function link(parent, title, url, text) {
   button(parent, title, async () => {
     if (navigator.share)
       try {
-        await navigator.share({ title: "Grandmaster Academy", text, url });
+        await navigator.share({ title: "GM Academy", text, url });
         return;
       } catch (e) {
         if (e.name === "AbortError") return;

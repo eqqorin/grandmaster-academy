@@ -1,0 +1,2 @@
+# Whitespace inside the SDK's generated string literals is significant.
+assets/guest-auth291.js -whitespace

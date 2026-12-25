@@ -45,6 +45,14 @@ function save(value = data) {
     if (value !== data) throw Error("Training progress could not be saved.");
   }
 }
+export function creditFirstMate() {
+  refresh();
+  if (data.trained >= day()) return;
+  record("study");
+  const label=el("streak78")?.querySelector("b");
+  if(label)label.textContent=data.streak+"-day streak";
+  window.dispatchEvent(new Event("storageChanged291"));
+}
 export function record(k) {
   try { refresh() } catch {}
   if (increment(data,k)) save();

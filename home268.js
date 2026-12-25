@@ -5,7 +5,7 @@ const root=document.getElementById("academy268");
 if(!root || !root.isConnected)return;
 const $ = id => document.getElementById('gm-'+id);
 const all = selector => Array.from(root.querySelectorAll(selector));
-const menu = $('menu'), nav = $('navigation'), dialog = $('paths');
+const menu = $('menu'), nav = $('navigation');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clickTarget=link=>document.getElementById(link.hash.slice(1));
 const more=nav.querySelector('.more');
@@ -16,11 +16,12 @@ function closeNav(){
 }
 menu.onclick=()=>{
  const open=nav.classList.toggle('open');
+ more.open=open;
  menu.setAttribute('aria-expanded',String(open));
 };
-document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!more.contains(e.target))closeNav()});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&(!more.contains(e.target)||e.target.closest('a')))closeNav()});
 document.addEventListener('keydown', e=>{
- if(e.key==='Escape' && (more.open||nav.classList.contains('open'))){const dest=more.open?more.querySelector('summary'):menu;closeNav();dest.focus()}
+ if(e.key==='Escape' && (more.open||nav.classList.contains('open'))){const dest=more.open&&!nav.classList.contains('open')?more.querySelector('summary'):menu;closeNav();dest.focus()}
 });
 document.addEventListener('focusin',e=>{if(!e.target.closest('#academy268 .bar'))closeNav()});
 for(const link of all('a[href^="#gm-"]')) link.onclick=e=>{
@@ -34,21 +35,11 @@ for(const link of all('a[href^="#gm-"]')) link.onclick=e=>{
  window.scrollTo({top:Math.max(0,top),behavior:reduced.matches?'instant':'smooth'});
 };
 
-for(const b of document.querySelectorAll('#landing86 [data-start]'))b.onclick=()=>{
- track('cta');
- dialog.showModal();
-};
-dialog.querySelector('.close').onclick=()=>dialog.close();
-dialog.onclick=e=>{
- if(e.target!==dialog)return;
- const r=dialog.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
-};
 // The first account import recognizes callback URLs. Give join its explicit route
 // on a tagged visit without carrying unrelated query parameters into sign-up.
 document.getElementById('landing86').addEventListener('click',e=>{
  const target=e.target.closest('[data-auth=join]');if(!target)return;
- if(dialog.open)dialog.close();
+
  if((location.search||location.hash) && !window.openAccess90 && !new URLSearchParams(location.search).has('join')){
    e.preventDefault();
    e.stopPropagation();
@@ -133,6 +124,7 @@ function buildBoard(){
  }
 }
 function start(i,scroll=false){
+ $('lesson').querySelector('.mateInvite291')?.remove();
  release();promotion.hidden=true;board.inert=false;index=i;lesson=lessons[i];position={};selected=null;solved=hint=false;
  lesson.fen.split('/').forEach((row,r)=>{
   let f=0;
@@ -147,7 +139,7 @@ function start(i,scroll=false){
  for(const [id,cell] of cells)cell.tabIndex=id===lesson.from?0:-1;
  render();
   if(scroll){
-   if(dialog.open)dialog.close();
+
    $('puzzleTitle').focus({preventScroll:true});
    const area=$('lesson'), header=root.querySelector('.mast').offsetHeight;
    const startTop=area.getBoundingClientRect().top+scrollY-header;
@@ -184,6 +176,7 @@ function finish(){
  track('solved');
  $('turn').textContent=lesson.answer+' · Correct';
  $('feedback').textContent=lesson.why;
+ if(index===4)window.firstMate291?.($('lesson').querySelector('.task'),'e1e8');
  $('help').textContent='Show hint';$('help').disabled=true;
  render();
 }
@@ -260,6 +253,10 @@ $('help').onclick=()=>{
 };
 $('reset').onclick=()=>start(index);
 all('[data-lesson]').forEach(b=>b.onclick=()=>start(+b.dataset.lesson,true));
+document.getElementById('heroNext291').onclick=event=>{
+ event.target.closest('dialog')?.close();
+ start(0,true);
+};
 $('next').onclick=()=>start(index<5?(index+1)%5:5+(index-4)%5,true);
 $('finish').onclick=()=>start(4,true);
 function linkedLesson(){
@@ -267,7 +264,7 @@ function linkedLesson(){
  if(i<0||!root.isConnected)return;
  start(i,true);
 }
-buildBoard();start(4);
+buildBoard();start(0);
 window.addEventListener('hashchange',linkedLesson);
 if(document.readyState==='complete')linkedLesson();
 else window.addEventListener('load',linkedLesson,{once:true});
