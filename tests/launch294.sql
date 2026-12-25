@@ -33,7 +33,7 @@ create table academy.vitals282(day date,layout text,build smallint,metric text,b
 create table gm.activity246(user_id uuid,attempt_id uuid);
 create table gm.attempts(user_id uuid,attempt_id uuid);
 create table gm.curricula(user_id uuid,attempt_id uuid);
-create table gm.curriculum_progress(user_id uuid,attempt_id uuid);
+
 create table gm.enrollments(user_id uuid,attempt_id uuid);
 create table gm.feedback(user_id uuid,attempt_id uuid);
 create table gm.game_moves(user_id uuid,attempt_id uuid);
@@ -59,6 +59,12 @@ begin
    execute format('create policy owner_only on %s to authenticated using (user_id=auth.uid())',t);
  end loop;
 end$$;
+create view gm.curriculum_progress with (security_invoker=true) as
+ select e.user_id from gm.enrollments e
+ join gm.curricula c using(user_id)
+ left join gm.lessons l using(user_id)
+ left join gm.lesson_progress p using(user_id);
+grant select on gm.curriculum_progress,gm.enrollments,gm.curricula,gm.lessons,gm.lesson_progress to authenticated;
 grant select,insert on gm.feedback to authenticated;
 create function public.academy_quote240(message text) returns void language plpgsql security definer as $$begin return; end$$;
 create function public.academy_region(selection text default null) returns jsonb language sql security definer as $$select '{}'::jsonb$$;
@@ -71,15 +77,18 @@ set local test294.member='no';
 set local test294.admin='no';
 set local test294.aal='aal1';
 insert into academy.players values ('u:'||auth.uid()::text);
+insert into gm.enrollments values(auth.uid(),null),(gen_random_uuid(),null);
+insert into gm.curricula select * from gm.enrollments;
 insert into gm.feedback values(auth.uid(),gen_random_uuid()),(gen_random_uuid(),gen_random_uuid());
 do $$begin
- assert (select count(*)=21 from pg_policy where polname='permanent_member294' and not polpermissive);
+ assert (select count(*)=20 from pg_policy where polname='permanent_member294' and not polpermissive);
  assert (select count(*)=6 from pg_indexes where indexname like '%_294');
  assert not has_function_privilege('anon','public.academy_region(text)','EXECUTE');
 end$$;
 set local role authenticated;
 do $$begin
  assert not exists(select from gm.feedback);
+ assert not exists(select from gm.curriculum_progress);
  begin insert into gm.feedback values(auth.uid(),gen_random_uuid()); raise exception 'guest insert'; exception when insufficient_privilege then null; end;
  begin perform public.academy_region('US'); raise exception 'guest region'; exception when insufficient_privilege then null; end;
  begin perform public.academy_quote240('Example quote'); raise exception 'guest quote'; exception when insufficient_privilege then null; end;
@@ -87,6 +96,8 @@ end$$;
 set local test294.member='yes';
 do $$begin
  assert (select count(*)=1 from gm.feedback);
+ assert (select count(*)=1 from gm.curriculum_progress where user_id=auth.uid());
+ assert not exists(select from gm.curriculum_progress where user_id<>auth.uid());
  insert into gm.feedback values(auth.uid(),gen_random_uuid());
  begin insert into gm.feedback values(gen_random_uuid(),gen_random_uuid()); raise exception 'wrong owner'; exception when insufficient_privilege then null; end;
  assert public.academy_region('US')->>'code'='US';

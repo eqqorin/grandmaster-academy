@@ -15,8 +15,13 @@ create index feedback_attempt_294 on gm.feedback(user_id,attempt_id);
 do $gate$
 declare target regclass;
 begin
+ -- The progress view inherits access checks from all four source relations.
+ if not exists(select 1 from pg_class where oid='gm.curriculum_progress'::regclass
+    and relkind='v' and reloptions @> array['security_invoker=true']) then
+   raise exception 'Expected an invoker rights curriculum progress view';
+ end if;
  foreach target in array array[
-   'gm.activity246'::regclass,'gm.attempts','gm.curricula','gm.curriculum_progress',
+   'gm.activity246'::regclass,'gm.attempts','gm.curricula',
    'gm.enrollments','gm.feedback','gm.game_moves','gm.games','gm.lesson_progress',
    'gm.lesson_puzzles','gm.lessons','gm.profiles','gm.puzzles','gm.recall258',
    'gm.saves246','gm.subscriptions','gma_access.tasks','gma_access.results',
