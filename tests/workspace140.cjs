@@ -704,7 +704,13 @@ async function check(browser,w,homeOnly=false,handoff=null){
       await visibleActions();
       for(const [width,height] of [[320,568],[430,932],[844,390]]){
         await page.setViewportSize({width,height});
-        await onBoard('First');
+        try { await onBoard('First'); } catch(error) {
+          console.error('Board bounds',width,height,await page.evaluate(()=>['liveBoard','opTime','myTime','gameStatus','gameActions'].map(id=>{
+            const r=document.getElementById(id).getBoundingClientRect();
+            return [id,r.top,r.bottom,document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.id];
+          })));
+          throw error;
+        }
         await visibleActions();
         await closeMatch.waitFor();
         assert.ok(await page.evaluate(()=>['#boardPanel','.matchDesk191','#match'].every(sel=>{

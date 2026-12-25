@@ -328,11 +328,6 @@ body #online #match #gameActions:is([data-live-key148],#gameActions):has(> .matc
   min-width:0;
   gap:6px;
 }
-body #online #match:not([data-fit203]) #gameActions:has(> .matchBar) {
-  container: match-actions / inline-size;
-  width:100%;
-  box-sizing:border-box;
-}
 body #online #match #gameActions > .matchBar {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -342,27 +337,18 @@ body #online #match #gameActions > .matchBar {
   gap:clamp(4px,1vw,9px);
   container-type:inline-size;
 }
-/* Keep whole labels in the narrow desktop sidebar and compact phone layouts. */
-@container match-actions (width < 356px) {
-  body #online #match:not([data-fit203]) #gameActions > .matchBar {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:6px;
-  }
-}
 body #online #match #gameActions > .matchBar > button {
   box-sizing:border-box;
   width:100%!important;
   min-width:0!important;
   min-height:46px;
   margin:0;
-  padding:5px 3px!important;
-  font-size:clamp(13px,3.5cqi,14px)!important;
+  padding:5px 2px;
+  font-size:clamp(12px,4cqi,15px);
   font-weight:650;
   line-height:1.15;
   white-space:normal;
-  word-break:normal;
-  overflow-wrap:normal;
-  hyphens:none;
+  overflow-wrap:anywhere;
   border:1px solid var(--ui-line,#857f75);
   border-radius:10px;
   background:var(--ui-panel,#292723);
@@ -370,22 +356,25 @@ body #online #match #gameActions > .matchBar > button {
   touch-action:manipulation;
   transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
 }
-/* Board-only mode has a fixed height. Reserve the second row for Moves. */
-body #online #match[data-fit203] #gameActions > .matchBar {
-  grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.05fr) minmax(0,1fr);
-  gap:4px;
+/* A full-page match can have a narrow sidebar even on a large monitor.
+   The fitted board has a fixed vertical budget and keeps its compact row. */
+body #online #match:not([data-fit203]) #gameActions:has(> .matchBar) {
+  container: match-actions / inline-size;
+  width:100%;
+  box-sizing:border-box;
 }
-body #online #match[data-fit203] #gameActions > .matchBar > button {
-  font-size:clamp(12px,4cqi,14px)!important;
-  padding-inline:1px!important;
-  letter-spacing:-.15px;
+@container match-actions (width < 356px) {
+  body #online #match:not([data-fit203]) #gameActions > .matchBar {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
 }
-html[data-play203] body main #online #match[data-fit203] .matchDesk191:has(.matchBar) {
-  gap:4px!important;
-}
-html[data-play203] body main #online #match[data-fit203] #gameActions:has(.matchBar) {
-  gap:4px!important;
-  padding-block:0!important;
+body #online #match:not([data-fit203]) #gameActions > .matchBar > button {
+  font-size:clamp(13px,3.5cqi,14px)!important;
+  padding-inline:3px!important;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
 }
 body #online #match #gameActions .matchBar button[data-control=resign]:enabled {
   background:#9c3036;
