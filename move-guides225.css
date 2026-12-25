@@ -46,7 +46,7 @@ body[data-focus84=arena] [data-draw-for=aboard]{
 }
 
 /* The grid remains the only pointer/keyboard target. */
-[data-board-motion]{aspect-ratio:1;min-width:0}
+:where([data-board-motion]){aspect-ratio:1;min-width:0}
 [data-board-motion]:has(>button),[data-board-motion]>button{touch-action:none;-webkit-touch-callout:none}
 [data-board-motion] :is(.moving85,[data-lifted]){position:relative;z-index:5;overflow:visible!important}
 [data-board-motion] [data-lifted] :is(.piece-custom,svg){pointer-events:none;will-change:translate}

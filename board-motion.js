@@ -156,11 +156,19 @@ function schedule(root) {
   });
 }
 const watched=new WeakSet();
-const resize=new ResizeObserver(entries=>entries.forEach(e=>schedule(e.target)));
+// A board's position does not depend on size. Watch visibility only;
+// the match layout and Chessground already own all resize measurements.
+const visible=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!target.isConnected)visible.unobserve(target);
+    else if(isIntersecting)schedule(target);
+    else previous.delete(target);
+  }
+});
 function watch(root) {
+  visible.observe(root);
   if(watched.has(root))return;
   watched.add(root);
-  resize.observe(root);
   new MutationObserver(()=>schedule(root)).observe(root,{childList:true,subtree:true,characterData:true});
   schedule(root);
 }
