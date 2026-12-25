@@ -6,12 +6,58 @@ permissions:
   contents: read
 jobs:
   live:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /academy.css
+            /academy122.css
+            /academy97.css
+            /assets/ground233.js
+            /assets/review86.png
+            /base122.css
+            /board-motion.js
+            /coach80.css
+            /community122.css
+            /connection146.js
+            /contact.js
+            /demo/demo.js
+            /double97.js
+            /experience85.js
+            /features123.css
+            /finish92.css
+            /fit203.css
+            /fit203.js
+            /gallery.js
+            /ground233.js
+            /home.css
+            /home268.css
+            /index.html
+            /match-header-mh.js
+            /match-pgn.mjs
+            /match-replay.mjs
+            /members81.js
+            /members94.css
+            /move-guides225.css
+            /move-guides225.js
+            /online.js
+            /pieces.js
+            /portraits124.css
+            /practice243.css
+            /practice243.js
+            /puzzle-coordinates121.css
+            /puzzle/index.html
+            /rewards115.css
+            /royal124.css
+            /second97.js
+            /sw.js
+            /trainer.js
+            /views.css
+            /vitals282.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -22,7 +68,7 @@ jobs:
           node <<'NODE'
           const {chromium,webkit,devices}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict');
           const base='https://gmacademy.app/', version='gm-academy:'+base+':321';
-          const files=['sw.js','index.html','vitals282.mjs','match-header-mh.js','match-pgn.mjs','match-replay.mjs','connection146.js','online.js?v=125','assets/ground233.js?v=318','move-guides225.js?v=318','fit203.css','fit203.js','academy.css','assets/review86.png','puzzle/index.html','contact.js','board-motion.js','practice243.js'];
+          const files=["academy.css","academy122.css?v=317","academy97.css","assets/ground233.js?v=318","assets/review86.png?v=317","base122.css?v=317","board-motion.js","coach80.css","community122.css?v=317","connection146.js","contact.js?v=123","demo/demo.js","double97.js?v=99","experience85.js?v=170","features123.css?v=317","finish92.css","fit203.css","fit203.js","gallery.js?v=123","ground233.js","home.css","home268.css?v=317","index.html","match-header-mh.js","match-pgn.mjs","match-replay.mjs","members81.js?v=220","members94.css","move-guides225.css?v=318","move-guides225.js?v=318","online.js?v=125","pieces.js?v=318","portraits124.css","practice243.css","practice243.js","puzzle-coordinates121.css?v=121","puzzle/index.html","rewards115.css","royal124.css","second97.js?v=132","sw.js","trainer.js","views.css","vitals282.mjs"];
           const source=f=>fs.readFileSync(f.split('?')[0]);
           const failures=[];
           async function test(name,fn){try{await fn();console.log('PASS',name)}catch(e){console.log('FAIL',name,e.message.slice(0,260));failures.push(name)}}
@@ -42,11 +88,11 @@ jobs:
           const state=await p.evaluate(async()=>({cache:await caches.keys(),worker:navigator.serviceWorker.controller?.scriptURL,width:innerWidth,scroll:document.documentElement.scrollWidth,buttons:[...document.querySelectorAll('button')].filter(e=>e.offsetWidth).length}));
           console.log(name,JSON.stringify(state));
           assert(state.cache.includes(version));assert(!state.cache.some(x=>/:\d+$/.test(x)&&x!==version));assert(state.buttons>0);assert(state.scroll<=state.width+1);
-          for(const f of files.slice(0,13)){
+          for(const f of files){
           const r=await p.evaluate(async f=>{let r=await fetch(f);return [r.status,Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer()))).join(',')]},f);
           assert.equal(r[0],200);assert.equal(r[1],Array.from(require('node:crypto').createHash('sha256').update(source(f)).digest()).join(','),name+' mismatch '+f);
           }
-          console.log(name,'13 exact matches under service worker');
+          console.log(name,'44 exact matches under service worker');
           await ctx.setOffline(true);await p.reload({waitUntil:'domcontentloaded',timeout:15000});await p.waitForFunction(()=>document.body.innerText.length>120);console.log(name,'offline shell',await p.title());
           }finally{await browser.close()}}
           (async()=>{
