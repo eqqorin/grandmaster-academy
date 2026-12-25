@@ -191,7 +191,7 @@ window.academyResult = ({
   }));
   dialog.showModal();
   dialog.scrollTop=0;
-  if(side===winner&&winner&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(side===winner&&winner&&window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches){
     for(let i=0;i<14;i++){
       const fleck=add("i","");
       fleck.className="finishGold";
@@ -201,7 +201,7 @@ window.academyResult = ({
     }
   }
   // Let existing public victory cards attach before offering private-safe artwork.
-  queueMicrotask(async()=>{
+  Promise.resolve().then(async()=>{
     if(!dialog.open||!dialog.isConnected)return;
     const actions=add("div","");
     actions.className="finishLinks";
