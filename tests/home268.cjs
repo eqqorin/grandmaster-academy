@@ -35,6 +35,25 @@ module.exports = async function homepage(browser, width) {
     const cell = sq => board.locator('[data-square="' + sq + '"]');
     await cell('e1').waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => true));
+    if(width===1440){
+      for(const w of [941,1032,1440]){
+        await page.setViewportSize({width:w,height:875});
+        assert.ok(await nav.evaluate(n=>{
+          const s=getComputedStyle(n),box=n.getBoundingClientRect();
+          return s.overflowX==='visible'&&s.overflowY==='visible'&&
+            box.left>=n.previousElementSibling.getBoundingClientRect().right-1&&
+            box.right<=n.nextElementSibling.getBoundingClientRect().left+1&&
+            n.nextElementSibling.getBoundingClientRect().right<=innerWidth;
+        }), 'Unclipped desktop navigation at '+w);
+        const toggle=nav.locator('summary');
+        await click(toggle);
+        assert.ok(await nav.locator('.more a').last().evaluate(a=>{
+          const b=a.getBoundingClientRect();
+          return a.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));
+        }), 'Last More link accessible at '+w);
+        await click(toggle);
+      }
+    }
     assert.equal(await page.locator('h1:visible').count(), 1);
     const headline = home.locator('#gm-title');
     assert.equal((await headline.innerText()).replace(/\s+/g, ' ').trim(), 'Master Your Chess. Unlock Your Potential.');

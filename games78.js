@@ -74,6 +74,8 @@ function vision(root) {
     ui.turn.textContent="Time’s up · "+score+" correct";
     start.disabled=flip.disabled=false;
     if(score)record("vision");
+    window.dispatchEvent(new CustomEvent("practiceResult279",{detail:{mode:"vision",
+      detail:(black?"Black":"White")+" · "+score+" correct · "+misses+" missed"}}));
     try {
       const n=Math.max(Number(localStorage.getItem(key()))||0,score);
       localStorage.setItem(key(),String(n));
@@ -105,7 +107,7 @@ function variants(root){
   const positionKey=()=>g.fen().split(" ").slice(0,4).join(" ")+(kind.value==="three"?checks.w+"/"+checks.b:"");
   function reset(){
     clearTimeout(timer);g=new Chess();checks={w:0,b:0};positions=[positionKey()];finished=false;
-    rules.textContent=(kind.value==="three"?"Give three checks or checkmate.":"Reach a highlighted center square with your king or checkmate.")+" Unrated on this device.";
+    rules.textContent=(kind.value==="three"?"Give three checks or checkmate.":"Reach a highlighted center square with your king or checkmate.")+" Unrated practice.";
     draw();
   }
   function play(m){
@@ -123,6 +125,8 @@ function variants(root){
     if (finished) {
       const result=g.isCheckmate()||victory?m.color==="w"?"1-0":"0-1":"1/2-1/2";
       ui.turn.textContent=reason+" · "+result;
+      window.dispatchEvent(new CustomEvent("practiceResult279",{detail:{mode:kind.value,
+        detail:opponent.selectedOptions[0].text+" · "+result+" · "+reason+" · "+g.history().length+" plies"}}));
       window.academyResult({position:g,board:ui.board,side:opponent.value==="bot"?"w":null,
         result,reason,announce:true,replay:reset,review:null,reviewNotice:""});
     }

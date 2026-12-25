@@ -21,7 +21,15 @@ try {
   if (stored?.own && stored.notes && stored.done && stored.last) saved = stored;
 } catch {}
 const notice = (text) => (el("studyNotice").textContent = text);
+function refreshDone279() {
+  try {
+    const current=JSON.parse(localStorage.getItem(key));
+    for(const [id,done] of Object.entries(current?.done||{}))
+      if(done===true && id.includes(":"))saved.done[id]=true;
+  }catch{}
+}
 function save() {
+  refreshDone279();
   try {
     localStorage.setItem(key, JSON.stringify(saved));
     return true;
@@ -200,6 +208,7 @@ function preview(b, card) {
   }
 }
 function shelf() {
+  refreshDone279();
   const root = el("studyShelf"),
     topics = el("topics71");
   const all = [...books, ...remote, ...saved.own, ...openings];

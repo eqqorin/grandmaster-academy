@@ -31,8 +31,13 @@ const keys = [
 // current signed-in player, even when importing another device's backup.
 const profileKeys85=()=>{
   const id=window.academyLocalProfile;
-  return {daily246:"gm-three-v1:"+id,rush246:"gm-rush-v1",drills:"gm-drills66:"+id,patterns:"gm-coach80:"+id,...Object.fromEntries(
-    ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","dna97","double99","follow99","cache",
+  const modes={visionWhite:"gm-vision78:"+id+":w",visionBlack:"gm-vision78:"+id+":b"};
+  for(const mode of ["3","5","survival"])for(const phase of ["",":opening",":middle",":end"]){
+    const name="rush200:"+mode+phase;
+    modes[name]="gm84:"+id+":"+name;
+  }
+  return {...modes,daily246:"gm-three-v1:"+id,rush246:"gm-rush-v1",drills:"gm-drills66:"+id,patterns:"gm-coach80:"+id,...Object.fromEntries(
+    ["reviews","played","session","memory85","ratings85","recoveries85","bookmark","dna97","double99","follow99","path264","habits264","plan124","journey123","tier141","safetyCount85","modeHistory279","cache",
       "goal","layout","depth","pv","assist","keys","motion"].map(k=>[k,"gm84:"+id+":"+k]))};
 };
 function snapshot(){
@@ -50,7 +55,8 @@ function snapshot(){
   for(const [name,key] of Object.entries(profileKeys85())){
     const value=JSON.parse(localStorage.getItem(key)||"null");
     if(value==null)continue;
-    if(name==="drills" && !value.trained && !value.cards?.length)continue;
+    if(name==="drills" && !value.trained && !value.cards?.length && !value.curriculum142 && !value.weekly142 && !value.decision194 && !value.history141)continue;
+    if(name.startsWith("rush200:") && (!Array.isArray(value)||value.length>10000||!value.length))continue;
     if(name==="cache"){
       // The engine cache is disposable. A saved game and its metrics survive
       // even when there is no space left in the cloud for its detailed lines.
@@ -162,6 +168,18 @@ function validate(data) {
       check(Object.hasOwn(profileKeys85(),k));
       if(["reviews","played","patterns","memory85","recoveries85","cache"].includes(k))
         check(Array.isArray(v)&&v.length<=120&&v.every(obj));
+      if(k==="visionWhite"||k==="visionBlack"||k==="safetyCount85")check(Number.isSafeInteger(v)&&v>=0);
+      if(k.startsWith("rush200:"))check(Array.isArray(v)&&v.length<=10000&&v.every((n,i)=>Number.isSafeInteger(n)&&n>=0&&(!i||n>=v[i-1])));
+      if(k==="path264")check(obj(v)&&v.seen===true&&[0,400,800,1200,1600].includes(v.level));
+      if(k==="habits264")check(obj(v)&&[2,3,5].includes(v.target)&&typeof v.paused==="boolean");
+      if(k==="tier141")check(typeof v==="string"&&/^[a-zA-Z ]{1,32}$/.test(v));
+      if(k==="journey123")check(obj(v)&&Number.isInteger(v.score)&&v.score>=0&&v.score<=3&&Number.isInteger(v.goal));
+      if(k==="plan124")check(obj(v)&&Number.isInteger(v.day)&&typeof v.key==="string"&&Number.isInteger(v.lesson)&&
+        typeof v.why==="string"&&Array.isArray(v.ids)&&v.ids.length<=3&&v.ids.every(x=>typeof x==="string")&&
+        Array.isArray(v.done)&&v.done.every(id=>v.ids.includes(id)));
+      if(k==="modeHistory279")check(Array.isArray(v)&&v.length<=60&&v.every(r=>obj(r)&&typeof r.id==="string"&&
+        Number.isSafeInteger(r.at)&&["three","hill","vision","survival","3","5"].includes(r.mode)&&
+        typeof r.detail==="string"&&r.detail.length<=160));
       if(k==="daily246")check(obj(v)&&Array.isArray(v.history)&&Array.isArray(v.memory)&&typeof v.focus==="string");
       if(k==="rush246")check(obj(v)&&Object.values(v).every(n=>Number.isFinite(n)&&n>=0));
       if(k==="drills")check(obj(v)&&(!v.cards||Array.isArray(v.cards)&&v.cards.every(c=>obj(c)&&typeof c.fen==="string"&&typeof c.bestU==="string")));
@@ -218,7 +236,7 @@ function restore(data, owner = null, freshDevice = false, accepted246 = null) {
         );
     for(const [name,k] of companion){
       if(Object.hasOwn(data.training85,name))localStorage.setItem(k,JSON.stringify(data.training85[name]));
-      else if(!["daily246","rush246"].includes(name))localStorage.removeItem(k);
+      else if(!["daily246","rush246","visionWhite","visionBlack","modeHistory279","path264","habits264","plan124","journey123","tier141","safetyCount85"].includes(name)&&!name.startsWith("rush200:"))localStorage.removeItem(k);
     }
   } catch (e) {
     allKeys.forEach((k, i) => {
@@ -460,9 +478,46 @@ function reconcile246(base,left,right){
    return Array.from({length:Math.max(l.length,r.length)},(_,i)=>
     (parseInt(l[i]||'0',16)|parseInt(r[i]||'0',16)).toString(16)).join('');
   }
-  if(path==='training85.daily246.daily'&&l.day!==r.day)return l.day>r.day?l:r;
+  // A curriculum row is a tuple, not a list of unique values. Keep a clean
+  // pass and its schedule even when a later attempt needs another review.
+  if(path.startsWith("training85.drills.curriculum142.")&&Array.isArray(l)&&Array.isArray(r)){
+    const latest=l[0]>r[0]||(l[0]===r[0]&&l[2]===l[3])?l:r;
+    const row=latest.slice();
+    row[1]=Math.max(l[1],r[1],l[1]+r[1]-(b?.[1]||0));
+    row[4]=Math.max(l[4],r[4]);
+    row[5]=Math.max(l[5]||0,r[5]||0)||null;
+    return row;
+  }
+  if(path.startsWith('training85.rush200:'))return l.length>r.length||(l.length===r.length&&l.at(-1)<r.at(-1))?l:r;
+  if(path==='training85.daily246.daily'){
+    if(l.day!==r.day)return l.day>r.day?l:r;
+    return (l.results?.length||0)>(r.results?.length||0)?l:r;
+  }
+  if(path==='training85.session'||path==='training85.plan124'){
+    if(l.day!==r.day)return l.day>r.day?l:r;
+    const best=l.done.length>r.done.length?l:r;
+    if(!equal(l.ids,r.ids)||l.lesson!==r.lesson)return best;
+    const merged={...best,done:[...new Set([...l.done,...r.done])].filter(x=>best.ids.includes(x))};
+    for(const k of ['played','studied','started'])if(l[k]||r[k])merged[k]=true;
+    return merged;
+  }
+  if(path==="training85.modeHistory279")return [...new Map([...l,...r].map(row=>[row.id,row])).values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,60);
+  if(path==="training85.drills.cards"){
+    const cards=new Map();
+    for(const row of [...l,...r]){
+      const key=row.fen.split(" ").slice(0,4).join(" "),old=cards.get(key);
+      if(!old || (row.repetitions||0)>(old.repetitions||0) ||
+        (row.repetitions===old.repetitions&&(row.solved||0)>(old.solved||0)))cards.set(key,row);
+    }
+    return [...cards.values()].slice(0,100);
+  }
+  if(path==="training85.drills.weekly142")return [...new Map([...l,...r].map(x=>[x.week,x])).values()].sort((a,b)=>b.week-a.week).slice(0,12);
+  if(path==="training85.drills.actions"&&left.training85.drills.week!==right.training85.drills.week)
+    return left.training85.drills.week>right.training85.drills.week?l:r;
+  if(path.startsWith("training85.drills.actions.")&&[b??0,l,r].every(Number.isSafeInteger))return Math.max(l,r,l+r-(b??0));
+  if(["training85.habits264","training85.path264","training85.journey123","training85.tier141","training85.bookmark"].includes(path))return r;
   if(path==='gm-daily-plan'&&l.day!==r.day)return l.day>r.day?l:r;
-  if(path==='gm-coach-v1.daily'||path==='training85.session')return l;
+  if(path==='gm-coach-v1.daily')return l;
   if(path==='gm-study.rating'||path==='gm-study.bonus'){
    if([b,l,r].every(Number.isFinite))return Math.max(0,r+(l-b));
    return r;
@@ -485,7 +540,10 @@ function reconcile246(base,left,right){
     const key=obj(row)?(row.id??row.source??(path==='training85.daily246.history'?row.day:undefined)??syncJSON(row)):syncJSON(row);
     if(!rows.has(key))rows.set(key,row);
    }
-   return [...rows.values()];
+   const items=[...rows.values()];
+   if(/^training85\.(reviews|played|memory85|patterns|recoveries85|cache)$/.test(path))
+     return items.sort((a,b)=>(b.day||0)-(a.day||0)).slice(0,path==="training85.memory85"?80:120);
+   return items;
   }
   if(typeof l==='number'&&typeof r==='number'&&!/goal|layout|depth|appearance/.test(path))return Math.max(l,r);
   if(/^training85\.(reviews|patterns|drills|cache|follow99|bookmark)\./.test(path))return l;
@@ -593,7 +651,7 @@ function prepareProfile98(id) {
   return false;
 }
 async function autoSave() {
-  if (window.inMatch || syncing || !navigator.onLine || !session || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
+  if (window.inMatch || syncing || !navigator.onLine || !session || session.user.id!==window.academyLocalProfile || localStorage.getItem("gm-sync-owner") !== session.user.id || syncOwner !== session.user.id || syncBase === null || remote === undefined) return;
   const owner = syncOwner;
   syncing = true;
   try {
@@ -660,7 +718,7 @@ async function autoSave() {
 }
 // Recheck on return to the dashboard. Avoid reloading an active game or lesson.
 async function checkDashboard() {
-  if (window.inMatch || document.querySelector?.('dialog[open]') || syncing || !syncOwner || !remote || !navigator.onLine || document.hidden ||
+  if (window.inMatch || document.querySelector?.('dialog[open]') || syncing || !syncOwner || remote===undefined || !navigator.onLine || document.hidden ||
       el("home")?.classList?.contains("hidden")) return;
   const owner = syncOwner;
   const old = remote;
@@ -672,7 +730,12 @@ async function checkDashboard() {
       remote = old;
       return;
     }
-    if (old.revision !== remote.revision) {
+    if (old?.revision !== remote.revision) {
+      if(!old){
+        const current=validate(snapshot()),incoming=validate(remote.payload);
+        if(pristine(current)&&!pristine(incoming)){restore(incoming,owner,true);return}
+        return enableAutoSync();
+      }
       if (comparable(validate(snapshot())) !== comparable(old.payload)){
         if(mergeRevision246(owner,snapshot(),validate(remote.payload),prior(owner)))return;
         return conflict(snapshot(), validate(remote.payload));
@@ -683,7 +746,14 @@ async function checkDashboard() {
     if (session?.user?.id === owner) remote = old;
   } finally { syncing = false; }
 }
-document.addEventListener?.("visibilitychange", checkDashboard);
+// Persist locally first. A hidden tab can be suspended before debounce fires.
+function flushProgress279(){
+  clearTimeout(pendingSync85);
+  void autoSave();
+}
+document.addEventListener?.("visibilitychange",()=>document.hidden?flushProgress279():checkDashboard());
+window.addEventListener("pagehide",flushProgress279);
+window.addEventListener("pageshow",checkDashboard);
 window.addEventListener("visit", ({detail}) => {
   if (detail === "home") queueMicrotask(checkDashboard);
 });
@@ -699,11 +769,24 @@ window.addEventListener("online",async()=>{
  await checkDashboard();await autoSave();
 });
 let pendingSync85;
+window.addEventListener("practiceResult279",({detail})=>{
+  const id=session?.user?.id;
+  if(!id || id!==window.academyLocalProfile || window.inMatch || !detail ||
+     !["vision","three","hill","3","5","survival"].includes(detail.mode) ||
+     typeof detail.detail!=="string" || detail.detail.length>160)return;
+  try{
+    const key=profileKeys85().modeHistory279;
+    const history=JSON.parse(localStorage.getItem(key)||"[]");
+    history.unshift({id:crypto.randomUUID(),at:Date.now(),mode:detail.mode,detail:detail.detail});
+    localStorage.setItem(key,JSON.stringify(history.slice(0,60)));
+    soon85();
+  }catch{info("Unable to save this practice result. Check available storage.")}
+});
 function soon85(){
   clearTimeout(pendingSync85);
-  pendingSync85=setTimeout(autoSave,1800);
+  pendingSync85=setTimeout(autoSave,750);
 }
-for(const event of ["reviewCardsChanged","recallChanged","lessonStep85","lessonFinished125","save85","review66","practiceFinished","puzzleSolved125","lessonSolved244","move245","archive246"])
+for(const event of ["progressStored279","reviewCardsChanged","recallChanged","lessonStep85","lessonFinished125","save85","review66","practiceFinished","puzzleSolved125","lessonSolved244","move245","archive246"])
   window.addEventListener(event,soon85);
 window.addEventListener("storage",e=>{if(e.key===baselineKey(syncOwner))checkDashboard()});
 

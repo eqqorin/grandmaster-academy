@@ -65,7 +65,9 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
   try{write(id,value)}catch{memory.set(id,value);warning='Device storage full. Keep this page open until sync finishes.'}
   return id;
  }
- function pending(id){return memory.get(id)||read(id,null)}
+ function pending(id){
+  try{return memory.get(id)||read(id,null)}catch{warning='A queued item is unreadable. Other records will still sync.';return null}
+ }
  function status(){
   try{return warning||(keys().length?'Changes waiting to sync.':'')}catch{return 'Storage is unavailable.'}
  }
@@ -78,6 +80,7 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
     for(const [id,x] of entries){
      if(!active()||!navigator.onLine||window.inMatch)return;
      try{
+      if(x.args?.owner!==owner||id!==out+x.args.key)continue;
       const r=await send(x.op,x.args);
       if(!active()||r?.ack!==x.args.key)continue;
       store.removeItem(id);memory.delete(id);
@@ -156,6 +159,10 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
    if(b.summary&&(!state.summary||(b.summaryAt||0)>(state.summaryAt||0))){
     state.summary=b.summary;state.summaryAt=b.summaryAt||0;
    }
+   if(Number.isSafeInteger(b.levelAt)&&b.levelAt>(state.levelAt||0)&&[0,200,600,1000,1400,1800,2200].includes(b.level)){
+    state.level=b.level;state.levelAt=b.levelAt;
+   }
+   state.history=state.history.sort((x,y)=>x.day-y.day).slice(-90);
    write(plan,state);
   }
  }
