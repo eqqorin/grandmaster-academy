@@ -128,13 +128,10 @@ html[data-play203] body > #closeMatch297:not([hidden]), body[data-focus84] > #cl
   top:env(safe-area-inset-top); left:max(6px,env(safe-area-inset-left)); right:auto;
 }
 html[data-play203] body #online #match[data-fit203]:has(#gameActions[data-live-key148]:not([data-live-key148=""])) .matchDesk191 >
-  :not(#closeMatch297,#resumeMatch297,#gameActions,#gameStatus,[data-draw-for=liveBoard]) {
+  :not(#closeMatch297,#resumeMatch297,#gameActions,#gameStatus) {
   display:none!important;
 }
-html[data-play203] body #online #match[data-fit203] .matchDesk191 > [data-draw-for=liveBoard] {
-  position:fixed; top:calc(2px + env(safe-area-inset-top)); left:calc(56px + env(safe-area-inset-left));
-  z-index:51; height:40px; min-height:40px; padding:3px 9px; font-size:13px;
-}
+
 html[data-play203] body main #online #match[data-fit203] #boardPanel .playerStrip {
   padding:1px 5px!important; min-height:40px; margin:0!important;
 }
@@ -236,4 +233,12 @@ html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
     & #gameActions button{font-size:14px;padding-inline:6px}
     & #gameActions{position:sticky;bottom:0;z-index:1;background:var(--ui-panel)}
   }
+}
+
+#appearance233 .annotation300{margin:8px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#appearance233 .annotation300 small{flex:1 1 160px}
+#match:has(#liveBoard[data-drawing]) :is([data-appearance233],.settings300){outline:3px solid #eab308}
+html[data-play203] #match:has(#liveBoard[data-drawing])::before{
+  content:"Tap two squares";position:fixed;top:calc(12px + env(safe-area-inset-top));
+  left:58px;font-size:13px;pointer-events:none
 }

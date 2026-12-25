@@ -136,6 +136,27 @@ function setupMatchRoom300(match,desk){
   settings.onclick=()=>match.querySelector("[data-appearance233]").click();
   actions.after(settings);
 
+  // Right-drag remains available directly on the board. Reuse the same
+  // control when reopening Studio so a pending two-tap annotation can cancel.
+  const annotate=document.createElement("button");
+  annotate.type="button";
+  annotate.dataset.drawFor="liveBoard";
+  annotate.setAttribute("aria-pressed","false");
+  annotate.textContent="Draw arrow";
+  window.addEventListener("click",event=>{
+    if(!match.contains(event.target)||!event.target.closest("[data-appearance233]"))return;
+    const studio=document.querySelector("#appearance233[open]");
+    if(!studio || studio.contains(annotate))return;
+    const section=document.createElement("section");
+    section.className="annotation300";
+    section.setAttribute("aria-label","Annotations");
+    const hint=document.createElement("small");
+    hint.textContent="Annotations · Right-drag on the board, or choose Draw arrow and tap two squares.";
+    section.append(annotate,hint);
+    studio.querySelector(".header233").after(section);
+    annotate.onclick=()=>studio.close();
+  });
+
   // Paint one mouse hover square without changing the board's hit targets.
   const panel=match.querySelector("#boardPanel");
   let hover;
