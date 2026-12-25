@@ -1,6 +1,7 @@
 // Keep normal document flow for menus, setup, and the full-page view.
 (() => {
   const mobile = matchMedia('(max-width: 760px), (max-height: 500px) and (max-width: 960px)');
+  const compactMatch = matchMedia('(max-width: 980px)');
   const body = document.body;
   const daily = body.classList.contains('puzzle201');
   const candidates = daily ? ['board'] : ['studyBoard','board','ctboard','rushBoard','liveBoard'];
@@ -179,8 +180,8 @@ function setupMatchRoom300(match,desk){
 }
 
   function sync() {
-    const board = mobile.matches && !body.matches('.locked81,[hidden],[data-focus84]') &&
-      [...candidates.map(id => (globalThis.academyViews ?? document).getElementById(id)),(globalThis.academyViews ?? document).querySelector('main > .extra78:not(.hidden) .playArea78 .board')].find(b => b &&
+    const board = (mobile.matches || compactMatch.matches) && !body.matches('.locked81,[hidden],[data-focus84]') &&
+      [...candidates.map(id => (globalThis.academyViews ?? document).getElementById(id)),(globalThis.academyViews ?? document).querySelector('main > .extra78:not(.hidden) .playArea78 .board')].find(b => b && (mobile.matches || b.id === 'liveBoard') &&
         (daily || b.closest('main > section:not(.hidden,[hidden])')) &&
         (b.id !== 'liveBoard' || b.closest('#match:not([hidden])')) &&
         (b.id !== 'rushBoard' || b.closest('.running88')));
@@ -218,5 +219,6 @@ function setupMatchRoom300(match,desk){
   const rush = (globalThis.academyViews ?? document).getElementById('rushBoard');
   if (rush) observer.observe(rush,{childList:true});
   mobile.addEventListener('change',sync);
+  compactMatch.addEventListener('change',sync);
   sync();
 })();
