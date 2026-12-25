@@ -17,8 +17,25 @@ async function hash(value: string) {
     (b) => b.toString(16).padStart(2, "0"),
   ).join("");
 }
+class Upstream285 extends Error {
+  readonly status: number;
+  constructor(status:number) { super("Service temporarily unavailable"); this.status=status; }
+}
+async function upstream285(url:string, init:RequestInit) {
+  try {
+    const res=await fetch(url,{...init,redirect:"error",signal:globalThis.AbortSignal?.timeout?.(10000)});
+    if(res.status>=500 || res.status===429) {
+      await res.body?.cancel().catch(()=>{});
+      throw new Upstream285(res.status===429?429:503);
+    }
+    return res;
+  } catch(e) {
+    if(e instanceof Upstream285) throw e;
+    throw new Upstream285(503);
+  }
+}
 async function call(name: string, body: object) {
-  const r = await fetch(base + "/rest/v1/rpc/" + name, {
+  const r = await upstream285(base + "/rest/v1/rpc/" + name, {
     method: "POST",
     headers: {
       apikey: service,
@@ -27,7 +44,7 @@ async function call(name: string, body: object) {
     },
     body: JSON.stringify(body),
   });
-  const value = await r.json();
+  const value = await r.json().catch(()=>{throw new Upstream285(503)});
   if (!r.ok)
     throw Error(
       value.code === "23505"
@@ -110,8 +127,10 @@ async function handle(req: Request) {
   const trusted = origins.has(origin);
   const headers = new Headers(commonHeaders);
   if (trusted) headers.set("Access-Control-Allow-Origin", origin);
-  const reply = (data: unknown, status = 200) =>
-    Response.json(data, { status, headers });
+  const reply = (data: unknown, status = 200) => {
+    if(status===429)headers.set("Retry-After","60");
+    return Response.json(data, { status, headers });
+  };
   if (!trusted) return reply({ error: "Forbidden" }, 403);
   if (req.method === "OPTIONS") {
     // Cache the browser's preflight permission only. Every POST is still authenticated
@@ -126,6 +145,7 @@ async function handle(req: Request) {
     const raw = await req.text();
     if (raw.length > 8192) return reply({ error: "Request too large" }, 413);
     const input = JSON.parse(raw);
+    if(!input || typeof input!=="object" || Array.isArray(input)) return reply({error:"Invalid request"},400);
     if (
       !["contact", "social", "events", "exhibition"].includes(input.op) &&
       raw.length > 1500
@@ -136,13 +156,13 @@ async function handle(req: Request) {
 
     const token = req.headers.get("authorization");
     if (!token) return reply({error:"Sign in to continue"},401);
-    if (!/^Bearer [a-zA-Z0-9._-]+$/.test(token))
+    if (token.length>8192 || !/^Bearer [a-zA-Z0-9._-]+$/.test(token))
       return reply({ error: "Invalid session" }, 401);
-    const auth = await fetch(base + "/auth/v1/user", {
+    const auth = await upstream285(base + "/auth/v1/user", {
       headers: { apikey: service, Authorization: token },
     });
     if (!auth.ok) return reply({ error: "Sign in again" }, 401);
-    const user = await auth.json();
+    const user = await auth.json().catch(()=>{throw new Upstream285(503)});
     if (!user.id || !user.email_confirmed_at || user.is_anonymous)
       return reply({ error: "Verify your email" }, 403);
     const actor = "u:" + user.id;
@@ -294,6 +314,13 @@ async function handle(req: Request) {
     };
     return reply(await command(Chess, rpc, actor, input));
   } catch (e) {
+    if(e instanceof SyntaxError) return reply({error:"Invalid request"},400);
+    if(e instanceof Upstream285) {
+      if(e.status===429)return reply({error:"Please try again later"},429);
+      const ref=crypto.randomUUID();
+      console.error(JSON.stringify({event:"upstream_unavailable",ref}));
+      return reply({error:"Service temporarily unavailable",ref},503);
+    }
     const message = e instanceof Error ? e.message : "";
     return reply(
       {

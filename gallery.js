@@ -10,8 +10,22 @@ function node(tag, text, cls = "") {
   n.className = cls;
   return n;
 }
-async function rpc(name, body, token) {
+// Share only simultaneous reads within one authenticated session. Never cache replies.
+const inFlight285=new Map();
+async function rpc(name,body,token){
   token ??= await access();
+  if(!["academy_flags","academy_players","academy_watch","rush_board"].includes(name))
+    return request285(name,body,token);
+  const key=JSON.stringify([name,body]);
+  const prior=inFlight285.get(key);
+  if(prior && prior.token===token)return prior.promise;
+  const promise=request285(name,body,token).finally(()=>{
+    if(inFlight285.get(key)?.promise===promise)inFlight285.delete(key);
+  });
+  inFlight285.set(key,{token,promise});
+  return promise;
+}
+async function request285(name, body, token) {
   if (!token && !["academy_watch","academy_players","academy_flags","rush_board"].includes(name)) throw Error("Sign in to continue.");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
@@ -33,7 +47,7 @@ async function rpc(name, body, token) {
         if(failure.message==="Please try again later")return {error:"slow"};
       }
     }
-    if (!r.ok) throw Error("Service unavailable");
+    if (!r.ok) throw Object.assign(Error(r.status===429?"Please wait before trying again.":"Service unavailable"),{status:r.status});
     return await r.json();
   } finally { clearTimeout(timeout); }
 }

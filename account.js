@@ -724,6 +724,15 @@ async function checkDashboard() {
   const old = remote;
   syncing = true;
   try {
+    // Do not skip reconciliation after a write whose acknowledgement was lost.
+    const pending=baselineKey(owner)+":pending246";
+    if(old && Number.isSafeInteger(old.revision) && !localStorage.getItem(pending)) {
+      const meta=await api("/rest/v1/academy_progress?select=revision,modified,owner&owner=eq."+encodeURIComponent(owner));
+      if(session?.user?.id!==owner || syncOwner!==owner || window.academyLocalProfile!==owner) return;
+      if(Array.isArray(meta) && meta.length===1 && meta[0]?.owner===owner &&
+         meta[0].revision===old.revision && (!old.modified || old.modified===meta[0].modified) &&
+         !localStorage.getItem(pending)) return;
+    }
     await refresh();
     if (session?.user?.id !== owner || owner !== syncOwner) return;
     if (window.inMatch || document.querySelector?.("dialog[open]") || !remote || el("home")?.classList?.contains("hidden")) {
@@ -822,6 +831,12 @@ async function api(path, body, method = body ? "POST" : "GET") {
     },
     body: JSON.stringify(body),
   });
+  if (r.status===401 && path==="/auth/v1/token?grant_type=password")
+    throw Error("Check your email and password.");
+  if (r.status>=500 || r.status===429)
+    throw Object.assign(Error(r.status===429?"Too many requests. Wait before trying again.":
+      method==="GET"?"Service temporarily unavailable. Try again shortly.":"Could not confirm this request. Check its status before retrying."),
+      {status:r.status,uncertain:method!=="GET" && r.status>=500});
   if (r.status === 401 || (r.status === 400 && path.includes("grant_type=refresh_token")))
     throw Object.assign(Error("Session expired. Sign in again."), { expired: true });
   if (!r.ok && path.startsWith("/auth/v1/")) {

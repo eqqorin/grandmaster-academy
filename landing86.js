@@ -40,6 +40,17 @@
       })
     ));
   }
+  // Warm the module without evaluating it before the member cascade is ready.
+  function warmAccount285(){
+    if(document.querySelector('link[data-warm285]'))return;
+    const link=document.createElement('link');
+    link.rel='modulepreload';link.href='./account.js?v=220';link.dataset.warm285='1';
+    document.head.append(link);
+  }
+  for(const button of root.querySelectorAll('[data-auth]')){
+    for(const event of ['focus','pointerenter','pointerdown'])
+      button.addEventListener(event,warmAccount285,{once:true});
+  }
   let loading;
   function loadAccount(){
     return loading ??= prepareStyles().then(()=>import("./account.js?v=220")).catch(error=>{
@@ -47,7 +58,9 @@
       const notice=document.createElement("p");
       notice.textContent="Could not load sign-in. Reload to try again.";
       notice.setAttribute("role","alert");
-      root.prepend(notice);
+      const retry=document.createElement('button');
+      retry.type='button';retry.textContent='Reload sign-in';retry.onclick=()=>location.reload();
+      notice.append(' ',retry);root.prepend(notice);retry.focus();
       throw error;
     });
   }

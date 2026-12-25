@@ -124,6 +124,9 @@ module.exports=async browser=>{
    await click('Files');
    for(const name of ['Lessons','Puzzles','Coach materials','Student uploads']){
      await click(name);await page.getByText('No files here yet.').waitFor();await fit();
+   await page.locator('input[type=file]').setInputFiles({name:'wrong.png',mimeType:'image/png',buffer:Buffer.from('not a PNG')});
+   await click('Upload');await page.getByText('The file contents do not match the selected format.').waitFor();
+   assert.equal(objects.size,0);
    await page.locator('input[type=file]').setInputFiles({name:'game.pgn',mimeType:'text/plain',buffer:Buffer.from('1. e4 *')});
    await click('Upload');await page.getByText(/^Uploaded game-/).waitFor();await fit();
    assert.equal([...objects.values()][0],'1. e4 *');
