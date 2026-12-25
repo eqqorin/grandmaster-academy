@@ -1,7 +1,7 @@
 // Presentation only. Existing square handlers own legality, promotions,
 // lesson scoring, clocks, premoves and online move submission.
-const grids = '.board,.dailyPuzzle121,.c14-board,#mateBoard,#guestBoard233,#phBoard99,#queueBoard99,#homePreview184,.squares243,#board';
-const clickOnly = '#readerBoard,#studyBoard,#duelBoard113,#posBoard113,#queueBoard99,#phBoard99,.c14-board';
+const grids = '.board,.dailyPuzzle121,.c14-board,#mateBoard,#guestBoard233,#phBoard99,#queueBoard99,#homePreview184,.squares243,#board,.practice240 .squares,.dtBoard,.pa97board';
+const clickOnly = '#readerBoard,#studyBoard,#duelBoard113,#posBoard113,#queueBoard99,#phBoard99,.c14-board,.practice240 .squares,#shareBoard112,.sc-board-panel .board';
 const selected = '.selected,.chosen,[aria-pressed=true],.c14-selected';
 const legal = '.legal,.target,.q-target,.c14-target,.st-legal';
 const cells = '[data-square],[data-cell],[data-at]';
@@ -119,7 +119,7 @@ function paint(root) {
   if(!root.hasAttribute('data-board-motion'))root.dataset.boardMotion='';
   if(last && pos.every((p,i)=>p===last.pos[i]) && first===last.first &&
     tiles[0]===last.tile)return;
-  if(!root.matches('#customBoard119')){
+  if(!root.matches('#customBoard119,#customSetupBoard119')){
     for(let i=0;i<64;i++){
       const check=(pos[i]==='K'||pos[i]==='k') && attacked(pos,i);
       tiles[i].toggleAttribute('data-king-check',check);
@@ -192,7 +192,7 @@ function clear() {
 window.addEventListener('pointerdown',e=>{
   if(hold||e.button!==0||!e.isPrimary||e.ctrlKey||e.shiftKey||e.defaultPrevented)return;
   const tile=e.target.closest?.(cells),root=tile?.parentElement;
-  if(!root?.matches(grids)||root.matches('[role=img],[aria-disabled=true],#reviewBoard,#watchBoard,#archiveBoard,#customSetupBoard119')||root.hasAttribute('data-drawing')||!sprite(tile))return;
+  if(!root?.matches(grids)||root.matches('.dtBoard,[role=img],[aria-disabled=true],#reviewBoard,#watchBoard,#archiveBoard,#customSetupBoard119')||root.hasAttribute('data-drawing')||!sprite(tile))return;
   const custom=root.matches(clickOnly)&&!root.matches('[data-ground233]')&&tile.matches('button:enabled');
   hold={root,tile,id:e.pointerId,from:key(tile),x:e.clientX,y:e.clientY,custom};
 },true);

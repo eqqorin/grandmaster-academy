@@ -204,6 +204,7 @@ function drawBoard(button, pair, index, step, chosen) {
     const i = pair.side==="w" ? n : 63-n;
     const square = "abcdefgh"[i%8]+(8-(i>>3));
     const tile = document.createElement("span");
+    tile.dataset.square = square;
     tile.className = ((i>>3)+i)%2 ? "dtDark" : "dtLight";
     if (frame.move?.to===square || frame.move?.from===square) tile.classList.add("dtMoved");
     if (square===king) tile.classList.add("dtCheck");
