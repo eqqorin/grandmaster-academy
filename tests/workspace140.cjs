@@ -42,7 +42,13 @@ async function check(browser,w,homeOnly=false,handoff=null){
     if(handoff&&p.endsWith('/academy_board280')&&req.method()==='POST'){
       const {player,game_id,previous,ticket,position_data}=req.postDataJSON();
       assert.equal(player,user.id);
-      if(!ticket)json=handoff.row?[handoff.row]:[];
+      if(!ticket){
+        json=handoff.row?[previous===handoff.row.rev?{id:game_id,rev:previous}:handoff.row]:[];
+        if(handoff.stall===page&&previous){
+          handoff.stall=null;
+          await new Promise(resolve=>setTimeout(resolve,5500));
+        }
+      }
       else if(previous!==(handoff.row?.rev||null))json={conflict:true};
       else{
         handoff.row={id:game_id,rev:ticket,board:position_data,at:new Date().toISOString()};
@@ -1448,8 +1454,10 @@ try{
         await client.page.locator('#entrySubmit167').click();
       };
       await sees(desktop,'e5');
-      await play(desktop,'Nf3');await sees(mobile,'Nf3');
-      await play(mobile,'Nc6');await sees(desktop,'Nc6');
+      live.stall=mobile.page;
+      await play(mobile,'Nf3');await sees(desktop,'Nf3');
+      await play(desktop,'Nc6');await sees(mobile,'Nc6');
+      assert.equal(live.stall,null);
       assert.deepEqual(live.row.board.moves,['e2e4','e7e5','g1f3','b8c6']);
       await mobile.context.setOffline(true);
       await play(desktop,'Bb5');

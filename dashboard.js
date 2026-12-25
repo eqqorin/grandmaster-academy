@@ -457,14 +457,14 @@ for (const view of ["vision","variants"]) {
   window.addEventListener("visit",async ({detail})=>{
     if(detail!==view)return;
     try {
-      const {show} = await import("./games78.js?v=206");
+      const {show} = await import("./games78.js?v=284");
       if (!el(view).classList.contains("hidden")) show(view);
     } catch { el(view).textContent="Practice unavailable. Reload to retry."; }
   });
 }
 
 if(el('saved280') && window.academyLocalProfile && window.academyLocalProfile!=='guest'){
- Promise.all([import('./handoff280.js'),import('./account.js?v=220'),import('./config.js?v=warm1')]).then(([m,a,config])=>{
+ Promise.all([import('./handoff280.js?v=284'),import('./account.js?v=220'),import('./config.js?v=warm1')]).then(([m,a,config])=>{
   const owner=window.academyLocalProfile;
   m.installHandoff({project:config.project,publishable:config.publishable,call:a.board280,owner,el,active:()=>signedIn()&&owner===window.academyLocalProfile});
  }).catch(()=>{});

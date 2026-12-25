@@ -94,7 +94,7 @@ export function followBoards({saves,online,el,project,publishable}){
   return w&&online()&&!document.hidden&&!window.inMatch&&w.visible()&&el(w.view)?.isConnected;
  }
  function disconnect(){
-  clearInterval(beat);clearTimeout(retry);clearTimeout(poll);clearTimeout(soon);
+  clearTimeout(current?.deadline);clearInterval(beat);clearTimeout(retry);clearTimeout(poll);clearTimeout(soon);
   const old=socket;socket=null;ready=false;current=null;
   try{old?.close()}catch{}
  }
@@ -109,17 +109,26 @@ export function followBoards({saves,online,el,project,publishable}){
  async function check(){
   const w=current;
   if(!eligible(w))return reconcile();
-  if(w.busy){w.again=true;return}
-  w.busy=true;w.last=Date.now();
+  if(w.request){w.again=true;return}
+  const request=w.request={};
+  const valid=()=>w===current&&w.request===request;
+  w.last=Date.now();
+  // A suspended fetch can outlive its timer on mobile. Retire the read
+  // before retrying so even a late success cannot roll the board back.
+  w.deadline=setTimeout(()=>{
+   if(!valid())return;
+   w.request=null;w.again=false;
+   reconcile();
+  },4000);
   try{
-   await saves.pull(w.key,()=>w===current&&eligible(w),w.apply);
-  }catch{/* Retain the last verified board and retry. */}
+   await saves.pull(w.key,()=>valid()&&eligible(w),w.apply);
+  }catch{/* Keep the position until a verified read succeeds. */}
   finally{
-   w.busy=false;
-   if(w===current){
+   if(valid()){
+    clearTimeout(w.deadline);w.request=null;
     if(!eligible(w))reconcile();
     else if(w.again){w.again=false;signal()}
-    else schedule(ready?10000:1600);
+    else schedule(ready?2400:1600);
    }
   }
  }
@@ -174,12 +183,14 @@ export function followBoards({saves,online,el,project,publishable}){
  const save=saves.save;
  saves.save=(...args)=>{
   const task=save(...args);
-  task?.then(()=>{if(current?.key!==args[0]||saves.cursor(args[0])?.id!==current?.id)reconcile()}).catch(()=>{});
+  task?.then(reconcile).catch(()=>{});
   return task;
  };
  for(const event of ['online','focus','pageshow','identityChanged','visit','liveStart'])
   window.addEventListener(event,()=>queueMicrotask(reconcile));
  document.addEventListener('visibilitychange',reconcile);
+ document.addEventListener('resume',reconcile);
+ document.addEventListener('freeze',disconnect);
  window.addEventListener('pagehide',disconnect);
  window.addEventListener('offline',disconnect);
  return reconcile;
@@ -213,7 +224,7 @@ export function installHandoff({call,active,owner,el,project,publishable}){
    if(!online()||!dialog.open)return;
    if(!row||row.id!==id)return await refresh();
    const data=row.board,variant=data.kind==='variants';
-   const start=variant?(await import('./games78.js?v=206')).prepareVariant280:window.prepareArena280;
+   const start=variant?(await import('./games78.js?v=284')).prepareVariant280:window.prepareArena280;
    if(!online()||!dialog.open||!onHome())return;
    if(!start)throw Error('Board still loading');
    const resume=start(row);

@@ -42,3 +42,36 @@ test('socket hint fetches only the open board, suppresses echoes and drops late 
   events.hidden=false;events.dispatchEvent(new Event('visibilitychange'));await delay(30);assert.ok(reads>count);
  }finally{s.follow('arena',null)}
 });
+test('joined but silent phone catches up after saving, even if its read hangs',async()=>{
+ const events=new EventTarget();
+ globalThis.window=events;globalThis.document=events;
+ globalThis.WebSocket=class{
+  constructor(){this.readyState=1;queueMicrotask(()=>this.onopen())}
+  send(raw){
+   const {topic}=JSON.parse(raw);
+   this.onmessage({data:JSON.stringify({topic,event:'phx_reply',payload:{status:'ok'}})});
+  }
+  close(){this.onclose?.()}
+ };
+ let delayed,received=[],latest;
+ const s=make(async args=>{
+  if(args.ticket){latest=args.ticket;return {ack:latest}}
+  if(!latest)return [{id:'g',rev:'two'}];
+  if(!delayed)return new Promise(resolve=>delayed=resolve);
+  return [{id:'g',rev:'four',board:{moves:['e2e4','e7e5','g1f3','b8c6']}}];
+ });
+ const key=s.writer({id:'g',rev:'two'});
+ followBoards({saves:s,online:()=>true,el:()=>({isConnected:true}),project:'https://example.invalid',publishable:'fixture'});
+ s.follow('arena',key,()=>true,row=>{received.push(row.rev);return true});
+ try{
+  await delay(300);
+  await s.save(key,{moves:['e2e4','e7e5','g1f3']},()=>{});
+  await delay(400);
+  assert.equal(typeof delayed,'function');
+  await delay(4100);
+  assert.deepEqual(received,['four']);
+  delayed([{id:'g',rev:'old',board:{moves:[]}}]);await delay(30);
+  assert.deepEqual(received,['four']);
+  assert.equal(s.cursor(key).rev,'four');
+ }finally{s.follow('arena',null)}
+});

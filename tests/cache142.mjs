@@ -72,7 +72,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html')+member;
-  assert.ok(files.includes('dashboard.js?v=213')&&html.includes('dashboard.js?v=213'));
+  assert.ok(files.includes('dashboard.js?v=284')&&html.includes('dashboard.js?v=284'));
   for(const path of ['lounge96.js','messages112.js','adult131.js','voice96.js']){
     assert.ok(!files.some(f=>f.split('?')[0]===path),path);
     assert.ok(![member,read('dashboard.js'),read('community.js'),read('contact.js'),read('routes118.js')].some(source=>source.includes(path)),path);
@@ -89,7 +89,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));
   assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('practice-bot139.js').includes('./practice-history177.js'));
-  assert.ok(files.includes('arena.js?v=206')&&html.includes('arena.js?v=206'));
+  assert.ok(files.includes('arena.js?v=284')&&html.includes('arena.js?v=284'));
   for(const name of ['workspace140.js?v=195','workspace140.css?v=212']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));
   }

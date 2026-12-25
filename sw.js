@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=216");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "283";
+const cacheName = prefix + "284";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -32,7 +32,7 @@ const files = [
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=122",
   "account.js?v=220", "activity.js?v=122", "bindings218.js",
   "video228.js", "analytics115.js?v=125", "app.webmanifest?v=276", "appearance.js?v=185",
-  "arena.js?v=206", "assets/a.tsv", "assets/academy-display-OFL.txt",
+  "arena.js?v=284", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
@@ -50,11 +50,11 @@ const files = [
   "community122.css?v=129", "competition123.js?v=125", "config.js?v=warm1",
   "contact.js?v=123", "courses.js?v=83", "custom-board119.js?v=122",
   "custom-rules119.mjs?v=119", "custom-setup119.js?v=120", "custom119.js?v=123",
-  "custom82.js?v=124", "daily.js?v=185", "dashboard.js?v=213",
+  "custom82.js?v=124", "daily.js?v=185", "dashboard.js?v=284",
   "desk.js?v=66", "dna97.js?v=170",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=206",
   "experience85.js?v=170", "extra97.js?v=97", "features123.css?v=281",
-  "gallery.js?v=123", "games78.js?v=206", "ghost99.js?v=99",
+  "gallery.js?v=123", "games78.js?v=284", "ghost99.js?v=99",
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123", "vitals282.mjs", "assets/web-vitals282.mjs",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
@@ -67,7 +67,7 @@ const files = [
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=234", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",
-  "posters.js?v=91", "premove.js?v=139", "premove.js?v=238", "practice-bot139.js?v=177", "practice-history177.js", "handoff280.js", "practice-entry167.js?v=196", "adaptive172.js", "previous97.js?v=170",
+  "posters.js?v=91", "premove.js?v=139", "premove.js?v=238", "practice-bot139.js?v=177", "practice-history177.js", "handoff280.js?v=284", "practice-entry167.js?v=196", "adaptive172.js", "previous97.js?v=170",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=170",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
   "puzzle-coordinates121.css?v=121", "puzzle-flow97.js?v=156", "puzzle-log99.js?v=170",
