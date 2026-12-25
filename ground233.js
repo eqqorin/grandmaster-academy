@@ -112,7 +112,12 @@ function render(root,force=false){
   root.parentElement.append(wrap);
   place(root,wrap);
   const api=Chessground(wrap,config);
-  const observer=new ResizeObserver(()=>{if(!root.clientWidth)release(root);else place(root,wrap)});
+  // The surface has its own ResizeObserver. Resizing it during delivery
+  // can leave WebKit with undelivered notifications during rotation.
+  const observer=new ResizeObserver(()=>requestAnimationFrame(()=>{
+    if(!wrap.isConnected)return;
+    if(!root.clientWidth)release(root);else place(root,wrap);
+  }));
   observer.observe(root);observer.observe(root.parentElement);
   const abort=new AbortController(), {signal}=abort;
   live={api,wrap,observer,key:state.key,abort};
