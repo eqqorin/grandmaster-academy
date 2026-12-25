@@ -163,6 +163,9 @@ async function load(more=false){
     showRows();el("journalStatus84").textContent="Online history unavailable. Reconnect and search again.";
   }finally{if(epoch===version)el("more84").hidden=!cursor;}
 }
+window.addEventListener('archiveLive286',({detail})=>{
+ if(detail.changed.includes('game')&&!el('journal84').classList.contains('hidden'))showPractice();
+});
 export function show(){showPractice();load();}
 window.addEventListener("identityChanged",()=>{
   ++version;

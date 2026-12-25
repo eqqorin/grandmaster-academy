@@ -141,3 +141,34 @@ for phase in ['before', 'after']:
     plans(phase)
     for players in (100, 500, 1000):
         bench(phase, players)
+
+# Test alternative indexes separately so they never affect workload timing.
+sql("""
+CREATE INDEX ix_event117_host ON academy.event117 (host);
+CREATE INDEX ix_pin112_author ON academy.pin112 (author);
+CREATE INDEX ix_views240_test ON academy.views240 (test);
+CREATE INDEX ix_welcome_messages111_recipient_sender ON academy.welcome_messages111 (recipient, sender);
+CREATE INDEX ix_publisher_uid ON academy_shorts.publisher (uid);
+CREATE INDEX ix_feedback_user_id_attempt_id ON gm.feedback (user_id, attempt_id);
+""")
+plans('alternatives')
+print(sql("""
+explain (analyze,buffers) select * from academy.views240 where test=3;
+"""))
+sql("""
+begin;
+insert into academy.wait_samples(matched,seconds) values(now(),60),(now(),60);
+insert into academy.reactions113(actor_id,post) values('one',ident(1)),('two',ident(1));
+insert into gma_access.history(actor,event) values(ident(1),'created'),(ident(1),'updated');
+do $$ begin
+  assert (select count(distinct row_id) from academy.wait_samples)=2;
+  assert (select count(distinct row_id) from academy.reactions113)=2;
+  assert (select count(distinct row_id) from gma_access.history)=2;
+  begin
+    insert into academy.reactions113(actor_id,post) values('one',ident(1));
+    raise exception 'Lost reaction uniqueness';
+  exception when unique_violation then null;
+  end;
+end $$;
+rollback;
+"""))

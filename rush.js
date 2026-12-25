@@ -78,6 +78,7 @@ function shareScore117(kind){
 }
 function finish(reason) {
   if(!ranked){
+    push286(true);
     saveTrace();
     window.dispatchEvent(new CustomEvent("practiceResult279",{detail:{mode:String(mode),
       detail:phase.value+" · "+score+" solved · "+misses+" mistakes"}}));
@@ -113,7 +114,8 @@ function tick() {
   if (deadline && !left) {
     if (ranked) {
       if (!busy) server("resume");
-    } else finish("Time expired");
+    } else if(session286?.observer){reset();status.textContent="Time expired"}
+    else finish("Time expired");
   }
 }
 function next() {
@@ -133,6 +135,7 @@ function next() {
     " · " +
     (game.turn() === "w" ? "White" : "Black") +
     " to move";
+  push286();
   draw();
   tick();
 }
@@ -244,6 +247,7 @@ function commitMove(m) {
   tick();
   if (!active || busy) return;
   if (ranked) {window.academySound?.move(m);return server("move", m.lan);}
+  if(session286)session286.observer=false;
   // The board may offer another immediate mate besides the published line.
   // SAN comes from the legal moves generated for this exact position.
   const mate = m.san.endsWith("#");
@@ -268,6 +272,7 @@ function commitMove(m) {
     return next();
   }
   from = null;
+  push286();
   draw();
 }
 const start = el("rushStart"),
@@ -337,6 +342,81 @@ async function leaders() {
       list.textContent = "Standings unavailable. Refresh to retry.";
   }
 }
+let read286=false,session286;
+async function loadPool286(){
+    if (!pool.length) {
+      pool = (await puzzles()).map((p) => {
+        const [board, , , , , move] = p[1].split(" ");
+        return [
+          ...p,
+          board.replace(/[^qrbnQRBN]/g, "").length <= 4
+            ? "end"
+            : Number(move) <= 15
+              ? "opening"
+              : "middle",
+          positionKey(p[1]),
+        ];
+      });
+    }
+}
+function push286(done=false){
+  if(ranked||!session286||!row)return;
+  const value={id:session286.id,started:session286.started,seq:++session286.seq,
+    mode,phase:phase.value,score,misses,fen:row[1],step,done,used:[...used].slice(-100),trace:trace?.slice(-500)};
+  window.dispatchEvent(new CustomEvent('practiceClock286',{detail:{name:'rush286',value}}));
+}
+async function followPractice286(){
+  if(!visible||busy||ranked||kind.value!=='practice'||window.inMatch||document.hidden)return;
+  const v=JSON.parse(localStorage.getItem('gm-study'))?.rush286;
+  if(!v||typeof v.id!=='string'||!['3','5','survival'].includes(v.mode)||
+     !['mixed','opening','middle','end'].includes(v.phase)||
+     ![v.seq,v.started,v.score,v.misses,v.step].every(n=>Number.isSafeInteger(n)&&n>=0)||
+     active&&v.id!==session286?.id||session286?.id===v.id&&v.seq<=session286.seq)return;
+  if(v.done){
+    if(active&&v.id===session286?.id){
+      reset();status.textContent='Run complete · '+v.score+' solved · '+v.misses+' mistakes';
+      el('rushStats').textContent='';
+    }
+    return;
+  }
+  const duration=v.mode==='survival'?86400000:Number(v.mode)*60000;
+  if(Date.now()<v.started||Date.now()>=v.started+duration)return;
+  const ticket=epoch;
+  await loadPool286();
+  if(ticket!==epoch||!visible||busy||ranked||kind.value!=='practice'||window.inMatch||document.hidden||
+    active&&v.id!==session286?.id||session286?.id===v.id&&v.seq<=session286.seq)return;
+  const match=pool.find(x=>x[1]===v.fen);
+  if(!match||v.step%2||v.step>=match[2].length||!Array.isArray(v.used))return;
+  const board=new Chess(match[1]);
+  for(const m of match[2].slice(0,v.step))board.move(m);
+  session286={id:v.id,seq:v.seq,started:v.started,observer:true};
+  mode=choice.value=v.mode;phase.value=v.phase;score=v.score;misses=v.misses;
+  used=new Set(v.used);startTrace();began-=Date.now()-v.started;
+  if(Array.isArray(v.trace)&&v.trace.every(Number.isSafeInteger))trace=v.trace;
+  active=true;deadline=mode==='survival'?0:v.started+duration;
+  closePromotion();row=match;step=v.step;game=board;from=null;
+  status.textContent='Synced · '+(game.turn()==='w'?'White':'Black')+' to move';
+  clearInterval(timer);timer=setInterval(tick,150);controls();draw();tick();
+}
+window.addEventListener('progressLive286',({detail})=>{
+ if(detail.changed.includes('rush286'))followPractice286().catch(()=>{});
+});
+async function followRanked286(){
+ if(read286||!visible||busy||kind.value!=='ranked'||!ranked||!run||window.inMatch||document.hidden||!navigator.onLine)return;
+ const before=run,ticket=epoch;
+ read286=true;
+ try{
+   const token=await access();
+   if(!token||ticket!==epoch||busy||before!==run||window.inMatch)return;
+   const sent=performance.now();
+   const data=await rpc('rush_play',{action:'resume',kind:choice.value+':'+phase.value,run_id:before.id,seq:before.seq,uci:null},token);
+   if(ticket!==epoch||busy||before!==run||!visible||window.inMatch||document.hidden||data.error||data.id!==before.id||
+      (data.status!=='done'&&data.seq<=before.seq))return;
+   applyRanked286(data,'follow',sent);controls();
+ }catch{/* The server owns the clock and score. Retry on the next read. */}
+ finally{read286=false}
+}
+setInterval(followRanked286,3000);
 async function server(action, uci = null) {
   if (busy) return;
   const ticket = epoch;
@@ -360,6 +440,22 @@ async function server(action, uci = null) {
     );
     if (ticket !== epoch) return;
     if (data.error) throw Error(data.error);
+    applyRanked286(data,action,sent);
+  } catch (e) {
+    if (ticket !== epoch) return;
+    reset();
+    status.textContent =
+      e.message === "Service unavailable" || e.name !== "Error"
+        ? "Connection interrupted. Resume ranked to synchronize."
+        : e.message;
+  } finally {
+    if (ticket === epoch) {
+      busy = false;
+      controls();
+    }
+  }
+}
+function applyRanked286(data,action,sent){
     if (data.status === "idle") {
       reset();
       status.textContent = "No active ranked run.";
@@ -419,19 +515,7 @@ async function server(action, uci = null) {
     clearInterval(timer);
     timer = setInterval(tick, 150);
     tick();
-  } catch (e) {
-    if (ticket !== epoch) return;
-    reset();
-    status.textContent =
-      e.message === "Service unavailable" || e.name !== "Error"
-        ? "Connection interrupted. Resume ranked to synchronize."
-        : e.message;
-  } finally {
-    if (ticket === epoch) {
-      busy = false;
-      controls();
-    }
-  }
+
 }
 start.onclick = async () => {
   if (busy) return;
@@ -442,26 +526,14 @@ start.onclick = async () => {
   busy = true;
   controls();
   try {
-    if (!pool.length) {
-      pool = (await puzzles()).map((p) => {
-        const [board, , , , , move] = p[1].split(" ");
-        return [
-          ...p,
-          board.replace(/[^qrbnQRBN]/g, "").length <= 4
-            ? "end"
-            : Number(move) <= 15
-              ? "opening"
-              : "middle",
-          positionKey(p[1]),
-        ];
-      });
-    }
+    await loadPool286();
     if (ticket !== epoch) return;
     mode = choice.value;
     score = misses = 0;
     used = new Set();
     recentPractice=getRecent();
     startTrace();
+    session286={id:crypto.randomUUID(),seq:0,started:Date.now()};
     active = true;
     window.dispatchEvent(new Event("rushStarted125"));
     deadline = mode === "survival" ? 0 : Date.now() + Number(mode) * 60000;
@@ -502,13 +574,18 @@ function visitRush({detail}){
   if (visible) {
     leaders();
     if (!busy && !active && kind.value === "ranked") server("resume");
-  } else if (active && !ranked) finish("Run ended");
+    if(!busy&&!active&&kind.value==="practice")followPractice286().catch(()=>{});
+  } else if(active&&!ranked&&session286?.observer)reset();
+  else if (active && !ranked) finish("Run ended");
   else if (active || busy) {
     reset();
     el("rushStats").textContent = "";
     status.textContent = "Resume ranked to continue.";
   }
 }
+window.addEventListener("progressLive286",({detail:{changed}})=>{
+ if(changed.includes("rush246")&&!busy&&!active&&kind.value!=="ranked")describe();
+});
 window.addEventListener("visit",visitRush);
 if(!el("rush").classList.contains("hidden"))visitRush({detail:"rush"});
 window.addEventListener("identityChanged", () => {

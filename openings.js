@@ -188,6 +188,9 @@ let saved = {};
 try {
   saved = JSON.parse(localStorage.getItem("gm-academy-v1") || "{}");
 } catch {}
+window.addEventListener("progressLive286",({detail:{changed}})=>{
+ if(changed.includes('gm-academy-v1'))saved=JSON.parse(localStorage.getItem('gm-academy-v1')||'{}');
+});
 let storageOK = true;
 function save() {
   try {

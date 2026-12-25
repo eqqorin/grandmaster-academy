@@ -62,6 +62,22 @@ async function check(browser,w,homeOnly=false,handoff=null){
         {id:2,theme:'Prevent checkmate',tier:1,prompt:'A knight checks. What can save the king?',options:['Capture','Block'],retained:0};
     }
     if(p.endsWith('/academy_save246')&&req.method()==='POST')json=req.postDataJSON().expected+1;
+    if(handoff?.live&&p.endsWith('/academy_progress')&&req.method()==='GET'){
+      assert.equal(url.searchParams.get('owner'),'eq.'+user.id);
+      const row=handoff.profile;
+      json=!row?[]:url.searchParams.get('select').includes('payload')?[row]:[{revision:row.revision,owner:row.owner,modified:row.modified}];
+    }
+    if(handoff?.live&&p.endsWith('/academy_save246')&&req.method()==='POST'){
+      const {expected,snapshot,player,ticket_id}=req.postDataJSON();
+      assert.equal(player,user.id);
+      handoff.tickets??=new Map();
+      if(!snapshot)json=handoff.tickets.get(ticket_id)??null;
+      else if(expected!==(handoff.profile?.revision||0))return route.fulfill({status:409,json:{message:'Revision conflict'}});
+      else{
+        handoff.profile={revision:expected+1,owner:player,modified:new Date().toISOString(),payload:snapshot};
+        handoff.tickets.set(ticket_id,expected+1);json=expected+1;
+      }
+    }
     if(homeOnly&&p.endsWith('/academy_chat113')&&req.method()==='POST'){
       const {op}=req.postDataJSON();
       assert.ok(['duels','mute','muted','person','game','games','challenge'].includes(op),'unexpected chat operation '+op);
@@ -1487,6 +1503,20 @@ try{
       assert.equal(live.row.board.moves.length,13);
       assert.deepEqual([...desktop.errors,...mobile.errors],[]);
       console.log('PASS two open boards, both directions and reconnect without navigation');
+      await desktop.page.evaluate(()=>{window.keep286=true;window.page('paths')});
+      await mobile.page.evaluate(()=>{window.keep286=true;window.page('vision')});
+      await mobile.page.locator('#vision').getByText('Personal best · 0',{exact:true}).waitFor();
+      await desktop.page.evaluate(()=>localStorage.setItem('gm-vision78:'+window.academyLocalProfile+':w','17'));
+      await mobile.page.locator('#vision').getByText('Personal best · 17',{exact:true}).waitFor({timeout:15000});
+      await mobile.page.evaluate(()=>window.reward('climb204-a0'));
+      await desktop.page.waitForFunction(()=>document.querySelector('#climb204 button.primary')?.textContent.startsWith('Continue'),null,{timeout:15000});
+      for(const device of [desktop,mobile]){
+        assert.equal(await device.page.evaluate(()=>window.keep286),true);
+        assert.deepEqual(device.errors,[]);
+      }
+      assert.ok(live.profile.payload['gm-study'].wins['climb204-a0']);
+      assert.equal(live.profile.payload.training85.visionWhite,17);
+      console.log('PASS two live profiles, Vision and Academy Climb, without navigation or reload');
     }finally{await desktop.context.close();await mobile.context.close()}
     await require('./public263.cjs')(browser);
     await check(browser,safari?430:390,true);

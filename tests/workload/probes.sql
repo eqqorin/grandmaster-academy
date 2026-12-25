@@ -136,7 +136,7 @@ explain (analyze,buffers,costs off) select * from academy.lobby_lines96 where bo
 \echo PROBE banners_player149
 explain (analyze,buffers,costs off) select * from academy.banners where player='1';
 \echo PROBE dm112_sent
-explain (analyze,buffers,costs off) select * from academy.dm112 where sender='1' and recipient='1' order by sent desc,id desc limit 10;
+explain (analyze,buffers,costs off) select * from academy.dm112 where sender='1' order by recipient,sent desc,id desc limit 10;
 \echo PROBE club_roster
 explain (analyze,buffers,costs off) select * from academy.club_members where team=ident(1);
 \echo PROBE cup_by_week
