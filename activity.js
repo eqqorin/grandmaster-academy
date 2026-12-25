@@ -47,7 +47,7 @@ export function setupActivity({
   invitation.id="gameInvites297";
   invitation.hidden=true;
   daily.before(invitation);
-  let announced=0;
+  let announced=0, announcedId="", joining=false;
   function invites(){
     const n=current?.invites;
     return signedIn() && Number.isSafeInteger(n) && n>0 ? n : 0;
@@ -57,20 +57,54 @@ export function setupActivity({
     return window.inMatch || (view==="online" && !el("match").hidden &&
       (el("match").classList.contains("waitingRoom") || !!el("gameActions").dataset.liveKey148));
   }
-  function reviewInvite(){
-    if(!invites() || busyForInvite() || !navigator.onLine)return;
+  async function findChallenge(){
+    const {request}=await import("./online.js?v=125");
+    const lobby=await request("lobby");
+    const id=lobby.active || lobby.daily?.find(row=>row.invited && row.waiting && !row.result)?.id;
+    if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id))return null;
+    const row=await request("read",{id});
+    if(row.id!==id || !row.invited || !row.waiting || row.result || row.rated ||
+       row.kind!=="friend" || !row.white || !Number.isFinite(row.seconds))return null;
+    return {id,version:row.version,white:row.white,seconds:row.seconds,inc:row.inc||0};
+  }
+  async function reviewInvite(){
+    if(joining || !invites() || busyForInvite() || !navigator.onLine)return;
+    const challenge=current.challenge,owner=window.academyLocalProfile;
     hide();
     if(panel.open)panel.close();
-    // The signed-in lobby resolves the reserved game. Never auto-join.
-    window.page("online");
+    if(!challenge)return window.page("online");
+    joining=true;
+    invitation.disabled=true;
+    try{
+      const {request}=await import("./online.js?v=125");
+      if(!signedIn() || owner!==window.academyLocalProfile || busyForInvite() ||
+         current?.challenge?.id!==challenge.id)return;
+      const row=await request("join",{id:challenge.id,version:challenge.version});
+      if(!signedIn() || owner!==window.academyLocalProfile || window.inMatch)return;
+      if(row.id!==challenge.id || row.waiting || row.result)throw Error();
+      announced=0;
+      window.lobby85.openNotification(challenge.id);
+    }catch{
+      if(!signedIn() || owner!==window.academyLocalProfile || window.inMatch)return;
+      hide();
+      shown="joinError";
+      notice.dataset.kind="invite";
+      live.textContent=el("activityOpen").textContent="Couldn’t confirm the invitation. Check Play Online →";
+      notice.hidden=false;
+      dismiss=setTimeout(hide,12000);
+    }finally{
+      joining=false;
+      invitation.disabled=false;
+    }
   }
   invitation.onclick=reviewInvite;
   function showInvite(){
     const n=invites();
-    if(!n || n<=announced || document.hidden || busyForInvite() ||
+    if(joining || !n || n<=announced || document.hidden || busyForInvite() ||
        document.querySelector("dialog[open]"))return;
     hide();
     announced=n;
+    announcedId=current.challenge?.id||"";
     shown="invite";
     notice.dataset.kind="invite";
     live.textContent=el("activityOpen").textContent=invitation.textContent;
@@ -160,14 +194,19 @@ export function setupActivity({
       });
     }
     for (const id of unread) if (!next.has(id)) unread.delete(id);
-    if (shown && !next.has(shown) && shown!=="invite") hide();
+    if (shown && !next.has(shown) && shown!=="invite" && shown!=="joinError") hide();
     const count=invites();
+    const target=current.challenge;
+    if(target && target.id!==announcedId){
+      announced=0;
+      if(shown==="invite")hide();
+    }
     if(count<announced){
       announced=count;
       if(shown==="invite")hide();
     }
     invitation.hidden=!count;
-    invitation.textContent=count===1?"Game invitation · View challenge →":count+" game invitations · View games →";
+    invitation.textContent=target?target.white+" · "+formatClock(target.seconds,target.inc)+" · Accept & play":count===1?"Game invitation · View challenge →":count+" game invitations · View games →";
     showInvite();
     let first;
     if (!panel.open && !activeGame()) {
@@ -385,6 +424,10 @@ export function setupActivity({
       )
         return;
       if (!Array.isArray(s.queues) || !Array.isArray(s.people)) throw Error();
+      if(s.invites>0 && !busyForInvite()){
+        s.challenge=await findChallenge().catch(()=>null);
+        if(ticket!==epoch || document.hidden || window.inMatch || !navigator.onLine || !signedIn())return;
+      }
       alerts(s.turns || 0, s.invites || 0);
       const queues = s.queues
         .map((q) => ({ ...q, until: started + 1000 * q.ttl }))
@@ -461,7 +504,10 @@ export function setupActivity({
     }
   };
   bell.onclick = () => open();
-  el("activityOpen").onclick = () => shown==="invite" ? reviewInvite() : open();
+  el("activityOpen").onclick = () => {
+    if(shown==="joinError"){hide();window.page("online");return}
+    return shown==="invite" ? reviewInvite() : open();
+  };
   daily.onclick = () => {
     if (!pendingTurns() || window.inMatch) return;
     panel.close();

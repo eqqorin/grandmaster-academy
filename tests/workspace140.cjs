@@ -22,6 +22,8 @@ async function check(browser,w,homeOnly=false,handoff=null){
   // the dashboard could open. Simulate a temporary outage on the first load.
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
   let offline=homeOnly, gameInvites=0, dailyTurns=0, queuedClock=null;
+  let direct=false,joined=false,joinCount=0;
+  const friendId='00000000-0000-4000-8000-000000000298';
   const dailyIds=[1,2,3].map(n=>'00000000-0000-4000-8000-00000000023'+n);
   const moves237=[],writes237=[];
   if(homeOnly)await page.addInitScript(({id,audio})=>{
@@ -173,12 +175,18 @@ async function check(browser,w,homeOnly=false,handoff=null){
       const body=req.postDataJSON();
       if(body.task==='friends')json={items:[{handle:'TestFriend',friend:true,following:true,online:true}],visible:true};
       if(body.task==='activity')json={named:true,people:[],queues:[],turns:dailyTurns,invites:gameInvites};
-      if(body.op==='lobby')json={name:'Tester',rating:1250,stats:{wins:0,games:0,draws:0},history:[],leaders:[],
+      if(body.op==='lobby')json={active:direct?friendId:null,name:'Tester',rating:1250,stats:{wins:0,games:0,draws:0},history:[],leaders:[],
         daily:dailyTurns?[
           {id:dailyIds[2],opponent:'Invitation',invited:true,waiting:true,mine:false,seconds:86400,due:Date.now()+1000},
           {id:dailyIds[0],opponent:'First',mine:true,seconds:86400,due:Date.now()+3600000},
           {id:dailyIds[1],opponent:'Second',mine:dailyTurns===2,seconds:259200,due:Date.now()+86400000}
         ]:[]};
+      if(direct && body.id===friendId && ['read','join'].includes(body.op)){
+        if(body.op==='join'){joinCount++;joined=true;gameInvites=0}
+        json={id:friendId,kind:'friend',rated:false,side:'b',seconds:600,inc:0,
+          white_ms:600000,black_ms:600000,white:'TestFriend',black:joined?'Tester':null,
+          pool:'Rapid',version:joined?2:1,moves:[],waiting:!joined,invited:!joined,result:null};
+      }
       if(['read','move'].includes(body.op) && dailyIds.includes(body.id)){
         const moves=body.id===dailyIds[0]?moves237:[];
         if(body.op==='move'){writes237.push(body.move);moves.push(body.move);}
@@ -724,6 +732,33 @@ async function check(browser,w,homeOnly=false,handoff=null){
       const request=(await queued).postDataJSON();
       assert.deepEqual([request.seconds,request.inc,request.rated],[450,3,true]);
       console.log('PASS custom clock reaches matchmaking');
+      await page.evaluate(()=>window.page('home'));
+      await page.locator('#home:not(.hidden)').waitFor();
+      direct=true;
+      await pollInvites(1);
+      const accept=page.locator('#activityOpen').filter({hasText:/TestFriend.*Accept & play/});
+      await accept.waitFor();
+      assert.equal(joinCount,0);
+      await accept.click();
+      await page.waitForFunction(()=>window.inMatch===true);
+      assert.equal(joinCount,1);
+      for(const [width,height] of [[1366,768],[390,844],[844,390]]){
+        await page.setViewportSize({width,height});
+        await closeMatch.waitFor();
+        await page.waitForFunction(()=>{
+          const b=document.getElementById('closeMatch297'),r=b.getBoundingClientRect();
+          return r.width>=44 && r.height>=44 && r.y>=0 && r.bottom<=innerHeight &&
+            b===document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+        });
+        await closeMatch.click();
+        await page.locator('#liveBoard').waitFor({state:'hidden'});
+        await page.locator('#resumeMatch297').click();
+        await page.locator('#liveBoard').waitFor({state:'visible'});
+        assert.equal(await page.evaluate(()=>window.inMatch),true);
+      }
+      assert.equal(joinCount,1);
+      console.log('PASS one click friend invitation and live match close and return');
+
       assert.deepEqual(errors,[]);
       console.log('PASS responsive home and Weekly Five',w);return;
     }
