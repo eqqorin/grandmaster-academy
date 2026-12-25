@@ -994,9 +994,10 @@ function showGame(next, latency, measurement={}) {
       window.academyResult({
         position: board, board: el("liveBoard"), side: myColor,
         opponent: el("opName").dataset.opponent88,
+        players:{w:game.white,b:game.black}, delta:game.rated?game.delta:null,
         result: game.result, reason: game.reason, announce: endedNow,
         replay: () => act("rematch"), rematch: true,
-        review: game.moves.length ? review : null,
+        review: game.moves.length ? ply=>review(ply) : null,
         alternate: ["New game", () => run("lobby")],
         extra: game.rated ? (d >= 0 ? "+" : "") + d + " " + (game.pool || "Academy") + " Elo" : "",
       });
@@ -1069,8 +1070,8 @@ function pgn() {
   );
   return board.pgn();
 }
-function review() {
-  window.academyReview(pgn(), game.side, game.rated===false?game.id:undefined,game.id);
+function review(ply) {
+  window.academyReview(pgn(), game.side, game.rated===false?game.id:undefined,game.id,Number.isInteger(ply)?ply:undefined);
 }
 function download() {
   const a = document.createElement("a");
