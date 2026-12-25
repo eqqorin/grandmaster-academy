@@ -1,0 +1,15 @@
+name: Inspect available match checks
+on:
+  push:
+    branches: [verify/match-322-checks]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/workflows
+      - run: git grep -l 'name.*Competitive capacity' -- .github/workflows
