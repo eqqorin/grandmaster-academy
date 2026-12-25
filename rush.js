@@ -77,7 +77,11 @@ function shareScore117(kind){
   status.after(share);
 }
 function finish(reason) {
-  if(!ranked)saveTrace();
+  if(!ranked){
+    saveTrace();
+    window.dispatchEvent(new CustomEvent("practiceResult279",{detail:{mode:String(mode),
+      detail:phase.value+" · "+score+" solved · "+misses+" mistakes"}}));
+  }
   reset();
   el("rushStats").textContent = score + " solved · " + misses + "/3 mistakes";
   let high = best();
@@ -87,7 +91,7 @@ function finish(reason) {
     localStorage.setItem("gm-rush-v1", JSON.stringify(data));
   } catch {}
   status.textContent =
-    reason + " · " + score + " solved · Device best " + Math.max(high, score);
+    reason + " · " + score + " solved · Personal best " + Math.max(high, score);
   el("rushStart").textContent = "Restart run";
   if(score>high)window.dispatchEvent(new CustomEvent("rushRecord124",{detail:score}));
   shareScore117("Practice");
@@ -482,7 +486,7 @@ function describe(){
   el("rushStats").textContent="";
   status.textContent=kind.value==="ranked"
     ? "Earn titles at 5, 15, 25, 50, 75 and 100 solves in one ranked run."
-    : (high?"Device best · "+high+" solved":"Practice scores stay on this device.")+" Practice does not unlock titles.";
+    : (high?"Personal best · "+high+" solved":"Practice scores sync when signed in.")+" Practice does not unlock titles.";
 }
 setup.onchange=event=>{
   controls();

@@ -158,7 +158,7 @@ export function coach(root){
     const o=add(select,'option',n?String(n):auto>=100?'Academy · '+auto:'Starter · 400');
     o.value=n;o.selected=n===(state.level||0);
   }
-  select.onchange=()=>{state.level=+select.value;save();coach(root)};
+  select.onchange=()=>{state.level=+select.value;state.levelAt=Date.now();save();coach(root)};
   add(root,'p',finished.length+'/10 lessons completed · '+due.length+' due · '+state.cards.length+' game positions');
   add(root,'p',badges.join('   ')||'Earn a badge with your first unassisted solution.');
   const milestone=[600,1000,1400,1800,2200].find(n=>n>rating)||2200;

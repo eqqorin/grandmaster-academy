@@ -83,7 +83,15 @@
   const perPlayer=/^(gm-(drills66|coach80|practice78|vision78|three-v1|v68|library65|level79):|gm-rush-v1$|gma-daily-mate-v1$)/;
   const map=(self,k)=>self===storage && (keys.has(String(k)) || perPlayer.test(String(k))) ? prefix(profile)+k : k;
   proto.getItem = function(k) { return get.call(this,map(this,k)); };
-  proto.setItem = function(k,v) { return set.call(this,map(this,k),v); };
+  proto.setItem = function(k,v) {
+    const result=set.call(this,map(this,k),v);
+    // Signal only after durable local storage succeeds. Never send the value.
+    if(this===storage && profile!=="guest" &&
+       (keys.has(k) && k!=="gm-sync-owner" && k!=="gm-recovery" ||
+        perPlayer.test(k) || String(k).startsWith("gm84:"+profile+":")))
+      window.dispatchEvent?.(new Event("progressStored279"));
+    return result;
+  };
   proto.removeItem = function(k) { return remove.call(this,map(this,k)); };
   Object.defineProperty(window,"academyLocalProfile",{value:profile,writable:false,configurable:false});
 })();

@@ -443,3 +443,12 @@ html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-widt
 }
 body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more div{background:#f9f7f0;border-color:#d8d2c8}
 body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more a:hover{color:#80581e;text-decoration:underline}
+
+/* The app's scrolling tab strip rules must not clip the public More menu. */
+#landing86 #academy268 #gm-navigation { margin-block:0;overflow-x:visible;overflow-y:visible }
+@media(min-width:941px){
+ #landing86 #academy268 #gm-navigation { flex:none;padding:0;background:transparent;white-space:nowrap }
+}
+@media(max-width:940px){
+ #landing86 #academy268 #gm-navigation.open { overflow-x:hidden;overflow-y:auto }
+}

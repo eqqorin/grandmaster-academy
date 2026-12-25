@@ -547,6 +547,15 @@ async function records(op='read',args={},message=''){
    for(const item of activity.recent||[])add(log,'p',new Date(item.received).toLocaleString()+' · '+(lessonFor(item.title)?.title||item.title||'Puzzle')+' · '+(item.solved==='true'?'Correct':'Tried'));
    if(!activity.recent?.length)add(log,'p','Your next attempts will appear here.');
   }
+  try{
+   const history=JSON.parse(localStorage.getItem('gm84:'+owner+':modeHistory279')||'[]');
+   if(history.length){
+    const modes={three:'Three-check',hill:'King of the Hill',vision:'Vision Trainer',survival:'Survival',3:'Tactics Trial · 3 minutes',5:'Tactics Trial · 5 minutes'};
+    const block=add(content,'details');
+    add(block,'summary','Recent unrated practice · '+history.length);
+    for(const item of history)add(block,'p',new Date(item.at).toLocaleString()+' · '+modes[item.mode]+' · '+item.detail);
+   }
+  }catch{/* Other records remain accessible if local storage is unavailable. */}
   add(content,'h2','Recent online games');
   if(!d.games?.length)add(content,'p','Completed online games will appear here.');
   for(const g of d.games||[]){
