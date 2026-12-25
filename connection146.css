@@ -11,3 +11,33 @@
 #liveBoard[aria-busy=true] .sq{cursor:wait}
 @media(max-width:420px){#matchConnection146{align-items:flex-start;flex-direction:column;gap:.18rem}}
 @media(forced-colors:active){#connectionMode146::before{border:1px solid ButtonText}}
+
+/* Reserve room for tenths so the player name stays still. */
+#online #match .playerStrip output {
+  font: 750 clamp(22px, 2.3vw, 36px)/1.1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 6.5ch;
+  text-align: center;
+  direction: ltr;
+  white-space: nowrap;
+  letter-spacing: .015em !important;
+  padding-inline: .32em;
+}
+#online #match .playerStrip output.dailyTime {font-size: 15px !important}
+#online #match .playerStrip output.running.warning85 {
+  background: #ffda61 !important;
+  color: #352500 !important;
+}
+#online #match .playerStrip output.running.low {
+  background: #bc2035 !important;
+  color: #fff !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #online #match .playerStrip output.running.criticalTime {
+    animation: clockPulse 900ms ease-in-out infinite;
+  }
+  @keyframes clockPulse {
+    0%,100% {box-shadow: 0 0 0 0 #ff425500}
+    50% {box-shadow: 0 0 0 3px #ff425595, 0 0 12px #ff42555c}
+  }
+}
