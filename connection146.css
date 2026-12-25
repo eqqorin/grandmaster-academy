@@ -32,6 +32,14 @@
   background: #bc2035 !important;
   color: #fff !important;
 }
+#online #match .playerStrip output.running:not(.warning85):not(.low) {
+  box-shadow: 0 0 0 2px #32c98c80, 0 0 14px #32c98c4d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #online #match .playerStrip output {
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   #online #match .playerStrip output.running.criticalTime {
     animation: clockPulse 900ms ease-in-out infinite;

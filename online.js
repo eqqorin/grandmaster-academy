@@ -1126,7 +1126,7 @@ function tick() {
     const clockText = matchTime(ms, game.seconds >= 86400);
     clock.classList.toggle("dailyTime", clockText.includes("d"));
     clock.classList.toggle("criticalTime", !!running && ms > 0 && ms < 5000);
-    if (!clock.hasAttribute("role")) clock.setAttribute("role", "timer");
+    if (clock.role !== "timer") clock.role = "timer";
     if (clock.textContent !== clockText) clock.textContent = clockText;
     clock.classList.toggle("running", !!running);
     clock.classList.toggle("low", !!running && ms <= 10000);
