@@ -82,6 +82,11 @@ module.exports = async function homepage(browser, width) {
     assert.equal(await home.locator('#gm-paths').count(),0);
     assert.match(await turn.innerText(), /Openings/);
     if (width <= 768) {
+      await menu.press('Enter');
+      assert.ok(await nav.evaluate(n=>n.contains(document.activeElement)), 'Focus enters mobile menu');
+      await page.keyboard.press('Escape');
+      assert.ok(await menu.evaluate(n=>n===document.activeElement));
+      assert.equal(await menu.getAttribute('aria-expanded'),'false');
       await click(menu);
       assert.equal(await menu.getAttribute('aria-expanded'), 'true');
     }
@@ -126,6 +131,16 @@ module.exports = async function homepage(browser, width) {
       await click(home.locator('#gm-reset'));
       await click(cell(from));await click(cell(to));
       if(i===2){
+        for(const action of ['Escape','Cancel']){
+          assert.ok(await home.locator('#gm-help').isDisabled());
+          if(action==='Escape')await page.keyboard.press(action);
+          else await click(home.locator('#gm-cancelPromotion'));
+          assert.ok(await home.locator('#gm-promote').isHidden());
+          assert.ok(await cell(from).evaluate(el=>el===document.activeElement));
+          assert.equal(await cell(from).getAttribute('aria-pressed'),'false');
+          assert.ok(await home.locator('#gm-help').isEnabled());
+          await click(cell(from));await click(cell(to));
+        }
         await click(home.locator('[data-promote="q"]'));
         assert.match(await home.locator('#gm-feedback').innerText(),/stalemate/i);
         assert.equal(await cell(from).getAttribute('aria-label'),'c7 white pawn');

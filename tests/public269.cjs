@@ -45,6 +45,12 @@ module.exports = async function public269(browser, width, base) {
       }
       if (route === '/blog/') {
         if(width===390){
+          const menu=page.locator('header .navToggle291');
+          await menu.press('Enter');
+          assert.ok(await page.locator('header #nav').evaluate(nav=>nav.contains(document.activeElement)));
+          await page.keyboard.press('Escape');
+          assert.equal(await menu.getAttribute('aria-expanded'),'false');
+          assert.ok(await menu.evaluate(el=>el===document.activeElement));
           for(const size of [521,650,651,1050,1051,390]){
             await page.setViewportSize({width:size,height:844});
             await page.waitForFunction(narrow=>
@@ -92,6 +98,28 @@ module.exports = async function public269(browser, width, base) {
         assert.match(sheet, /Ten-minute game review/);
       }
     }
+    // Include every indexed route with scripts enabled and external requests blocked.
+    const indexed=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)];
+    const errors=[];
+    page.on('pageerror',e=>errors.push([page.url(),e.message]));
+    for(const [,url] of indexed){
+      const path=new URL(url).pathname;
+      const res=await page.goto(origin+path);
+      assert.ok(res.ok(),url);
+      const result=await page.evaluate(async()=>{
+        await document.fonts.ready;
+        return {
+          overflow:document.documentElement.scrollWidth-innerWidth,
+          admin:document.querySelectorAll('#adminPanel,#publicInbox291').length,
+          invalid:[...document.links].filter(a=>['','#'].includes(a.getAttribute('href')?.trim())).length
+        };
+      });
+      assert.ok(result.overflow<=1,width+'px '+url+' overflow '+result.overflow);
+      assert.equal(result.admin,0,url+' guest admin UI');
+      assert.equal(result.invalid,0,url+' placeholder link');
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS rendered public routes',indexed.length,width);
     console.log('PASS public Academy theme, navigation, coaching, contact and resource download at ' + width + 'px');
   } finally {
     await page.close();
