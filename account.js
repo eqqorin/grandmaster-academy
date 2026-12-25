@@ -1117,9 +1117,15 @@ if (
     const pending=JSON.stringify({kind,verifier,persist,path:location.pathname,
       until:Date.now()+(kind==="email"?3600000:600000)});
     sessionStorage.setItem(key,pending);
-    // Confirmation emails often open a separate tab. Respect device opt-out.
+    // Email confirmation can open a new tab. Share only the expiring PKCE
+    // challenge state. The callback still honors saved.persist for the session.
     try{
-      if(persist&&(kind==="email"||homeApp))localStorage.setItem(handoffKey,pending);
+      if(kind==="email"||(persist&&homeApp)){
+        localStorage.setItem(handoffKey,pending);
+        setTimeout(()=>{try{
+          if(localStorage.getItem(handoffKey)===pending)localStorage.removeItem(handoffKey);
+        }catch{}},kind==="email"?3600000:600000);
+      }
       else localStorage.removeItem(handoffKey);
     }catch{/* Same-tab confirmation still works. */}
     return encode(new Uint8Array(digest));

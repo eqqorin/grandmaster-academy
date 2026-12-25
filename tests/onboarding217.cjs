@@ -102,6 +102,8 @@ async function check(browser,width,provider,rating){
     await p.waitForSelector("#welcome81[open]");
     await require("./theme271.cjs").inspect(p,"#welcome81","Setup");
     assert.equal(exchange,1);
+    assert.equal(await p.evaluate(()=>localStorage.getItem("gm-device-session108")),null);
+    assert.equal(await p.evaluate(()=>localStorage.getItem("gm-oauth-pending109")),null);
     assert.ok(!p.url().includes("code="));
     assert.equal(writes.length,0);
     assert.ok(await p.locator("#welcome81").evaluate(n=>n.scrollWidth<=n.clientWidth+1));

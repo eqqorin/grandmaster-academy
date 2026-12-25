@@ -109,7 +109,7 @@ const lessons=[
 const promotion=$('promote');
 const board=$('board'), files='abcdefgh', cells=new Map();
 const pieceNames=['king','queen','rook','bishop','knight','pawn'];
-const firstTip='Select a white piece, then its destination. You can also drag it.';
+const firstTip='Tap a white piece, then its destination. You can also drag or use the arrow keys and Enter.';
 let index,lesson,position,selected,solved,hint,drag;
 function buildBoard(){
  for(let rank=8;rank;rank--)for(let f=0;f<8;f++){
@@ -150,8 +150,12 @@ function start(i,scroll=false){
    if(dialog.open)dialog.close();
    $('puzzleTitle').focus({preventScroll:true});
    const area=$('lesson'), header=root.querySelector('.mast').offsetHeight;
-   const top=area.getBoundingClientRect().top+scrollY-header;
-   window.scrollTo({top:top+(innerWidth<=735?28:0),behavior:reduced.matches?'instant':'smooth'});
+   const startTop=area.getBoundingClientRect().top+scrollY-header;
+   // Keep a complete board below the sticky mast even with enlarged text.
+   const rect=board.getBoundingClientRect();
+   const top=innerWidth<=735 ? Math.max(startTop,
+     Math.min(rect.bottom+scrollY-innerHeight+12,rect.top+scrollY-header-8)) : startTop;
+   window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
  }
 }
 function render(){
@@ -179,7 +183,8 @@ function finish(){
  solved=true;selected=null;hint=false;
  track('solved');
  $('turn').textContent=lesson.answer+' · Correct';
- $('feedback').textContent=lesson.why;$('help').disabled=true;
+ $('feedback').textContent=lesson.why;
+ $('help').textContent='Show hint';$('help').disabled=true;
  render();
 }
 function closePromotion(){
