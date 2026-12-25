@@ -108,7 +108,8 @@ async function main(){
       if(transfer){
         await page.locator('#start78').filter({hasText:'Return to Game'}).click();
       }
-      await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
+      try {await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});}
+      catch(err){console.log('Startup',await page.evaluate(()=>({status:document.querySelector('#startup234 p')?.textContent,net:document.getElementById('netState')?.textContent,last:[...document.head.scripts||document.head.querySelectorAll('script[src]')].slice(-3).map(s=>s.src),mounted:window.academyViews?.current,live:window.inMatch})));throw err;}
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
       assert.deepEqual(onlineLoads,['?v=125'],'one shared live client per tab');

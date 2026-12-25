@@ -239,8 +239,8 @@ async function launch(){
   const direct=owner && owner!=="guest" && !location.hash && search.size===1 &&
     search.get("go")==="online" && window.academyViews.current==="online";
   const essential=direct ? files.filter(source=>
-    /\/(fit203|mate|online)\.js$/.test(new URL(source.src).pathname)) : [];
-  const early=essential.length===3;
+    /\/(home208|fit203|mate|cinematic|openings|online)\.js$/.test(new URL(source.getAttribute("src"),document.baseURI).pathname)) : [];
+  const early=essential.length===6;
   const later=early ? files.filter(source=>!essential.includes(source)) : files;
   async function loadScripts(batch){
     preload(batch);
