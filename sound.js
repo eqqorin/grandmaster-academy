@@ -223,6 +223,7 @@
         }
       }
       switch(type){
+        case "interface": return knock(t,p,false,.12);
         case "move": return knock(t,p);
         case "capture": knock(t,p,true);return knock(t+.029,p,true,.55);
         case "castle": knock(t,p);return knock(t+.075,p,false,.83);
