@@ -41,7 +41,7 @@
     white-space:normal;color:#fff
   }
 }
-@media (max-width:520px){
+@media (max-width:650px){
   body.gm-public header .headerrow .sign {display:flex}
   body.gm-public header .headerrow #nav.open291 .join {background:none;color:#ffdaa1;white-space:normal}
   body.gm-public header .headerrow {width:95%;gap:4px}

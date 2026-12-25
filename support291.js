@@ -5,7 +5,7 @@ const menu=document.querySelector('.navToggle291');
 if(menu){
   const nav=document.getElementById('nav'), more=nav.querySelector('.more');
   const small=matchMedia('(max-width:1050px)');
-  const narrow=matchMedia('(max-width:520px)');
+  const narrow=matchMedia('(max-width:650px)');
   const join=menu.parentElement.querySelector('.join');
   // Keep account creation accessible on phones without duplicating the link.
   function placeJoin(){

@@ -44,6 +44,17 @@ module.exports = async function public269(browser, width, base) {
         assert.ok(result.links.includes(path), location + ' footer missing ' + path);
       }
       if (route === '/blog/') {
+        if(width===390){
+          for(const size of [521,650,651,1050,1051,390]){
+            await page.setViewportSize({width:size,height:844});
+            await page.waitForFunction(narrow=>
+              !!document.querySelector('header #nav .join')===narrow,size<=650);
+            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),
+              'Header fits at '+size);
+            assert.equal(await page.locator('header .join').count(),1,'One account button at '+size);
+            assert.ok(await page.locator('header .sign').isVisible(),'Sign in at '+size);
+          }
+        }
         const posts=page.locator('[data-post]:visible');
         assert.equal(await posts.count(),6);
         await page.locator('[data-filter="5"]').click();

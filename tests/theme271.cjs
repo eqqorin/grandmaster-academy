@@ -83,7 +83,7 @@ async function directory(page,w,member) {
       await toggle.click();
       assert.ok(await page.locator('header .sign').isVisible(),label+' sign in placement');
       assert.ok(await page.locator('header .join').isVisible(),label+' account creation');
-      if(w<=520)assert.ok(await menu.locator('.join').isVisible(),label+' mobile account creation');
+      if(w<=650)assert.ok(await menu.locator('.join').isVisible(),label+' mobile account creation');
       for(const path of ['about','learning-approach','coaches','features','blog','contact']){
         assert.equal(await page.locator('header a[href="/'+path+'/"]').count(),1,label+' unique '+path);
       }
