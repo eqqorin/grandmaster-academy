@@ -94,11 +94,11 @@ jobs:
           assert.equal(r[0],200);assert.equal(r[1],Array.from(require('node:crypto').createHash('sha256').update(source(f)).digest()).join(','),name+' mismatch '+f);
           }
           console.log(name,'44 exact matches under service worker');
-          const layout=await p.evaluate(async()=>{
-            const css=await (await fetch('fit203.css')).text();
+          const liveCSS=await p.evaluate(async()=>await (await fetch('fit203.css')).text());
+          const fixture=await ctx.newPage();
+          const layout=await fixture.evaluate(async css=>{
             if(!css.includes('container: match-actions'))throw Error('stale CSS');
-            const frame=document.createElement('iframe');frame.width=innerWidth;document.body.append(frame);
-            const d=frame.contentDocument;
+            const d=document;
             d.open();d.write('<!doctype html><html><head></head><body></body></html>');d.close();
             d.body.innerHTML='<style>'+css+'</style><div id="online"><div id="match"><div id="gameActions"><div class="matchBar">'+['Resign','Offer draw','Rematch','Settings'].map(s=>'<button>'+s+'</button>').join('')+'</div></div></div></div>';
             const results=[];
@@ -109,8 +109,9 @@ jobs:
               if(lines.some(n=>n!==1)||buttons.some(b=>b.scrollWidth>b.clientWidth||b.offsetHeight<44))throw Error(JSON.stringify([width,lines,buttons.map(b=>[b.offsetWidth,b.clientWidth,b.scrollWidth,b.offsetHeight]),d.defaultView.getComputedStyle(buttons[0].parentElement).gridTemplateColumns,d.compatMode]));
               results.push([width,new Set(buttons.map(b=>b.offsetTop)).size]);
             }
-            frame.remove();return results;
-          });
+            return results;
+          },liveCSS);
+          await fixture.close();
           console.log(name,'width and rows',JSON.stringify(layout));
           const shell=await p.evaluate(async version=>{let c=await caches.open(version);return (await c.match(new URL('index.html',location.href).href))?.text()},version);
           assert.equal(shell,source('index.html').toString(),'offline cache shell differs');
