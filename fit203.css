@@ -102,3 +102,49 @@ html[data-play203] body main [data-fit203="drill"] > .playArea78 {--reserve:178p
     border-color:#cd7068!important;
   }
 }
+
+body #online #match #closeMatch297 {
+  float:right; width:44px; height:44px; min-width:44px; min-height:44px;
+  margin:0; padding:0; font:24px/1 system-ui; touch-action:manipulation;
+}
+body #online #match[data-minimized] #boardPanel > :not(.playerStrip),
+body #online #match[data-minimized] .matchDesk191 > :not(#resumeMatch297,#gameStatus,#gameActions) {
+  display:none!important;
+}
+body #online #match[data-minimized] #resumeMatch297 {
+  display:block; width:100%; min-height:48px; margin-block:8px;
+}
+/* Board mode has no scroll containers. Full page retains history and chat. */
+html[data-play203] body main #online #match[data-fit203="liveBoard"]:has(#gameActions[data-live-key148]:not([data-live-key148=""])),
+html[data-play203] body main #online #match[data-fit203="liveBoard"]:has(#gameActions[data-live-key148]:not([data-live-key148=""])) > :is(#boardPanel,.matchDesk191) {
+  overflow:clip!important; overscroll-behavior:none;
+}
+html[data-play203] body #online #match[data-fit203] #closeMatch297 {
+  position:fixed; top:env(safe-area-inset-top); left:max(6px,env(safe-area-inset-left)); z-index:52;
+}
+html[data-play203] body #online #match[data-fit203]:has(#gameActions[data-live-key148]:not([data-live-key148=""])) .matchDesk191 >
+  :not(#closeMatch297,#resumeMatch297,#gameActions,#gameStatus,[data-draw-for=liveBoard]) {
+  display:none!important;
+}
+html[data-play203] body #online #match[data-fit203] .matchDesk191 > [data-draw-for=liveBoard] {
+  position:fixed; top:calc(2px + env(safe-area-inset-top)); left:calc(56px + env(safe-area-inset-left));
+  z-index:51; height:40px; min-height:40px; padding:3px 9px; font-size:13px;
+}
+html[data-play203] body main #online #match[data-fit203] #boardPanel .playerStrip {
+  padding:1px 5px!important; min-height:40px; margin:0!important;
+}
+html[data-play203] body #online #match[data-fit203] #matchConnection146,
+html[data-play203] body #online #match[data-fit203] .taken85 {display:none!important}
+html[data-play203] body #online #match[data-fit203] .premoveBar:not([hidden]) {
+  font-size:12px; margin:1px 0; gap:3px;
+}
+html[data-play203] body #online #match[data-fit203] .premoveBar:has(button:not([hidden])) span {display:none}
+html[data-play203] body #online #match[data-fit203] .premoveBar select {max-width:33%}
+html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
+  position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); z-index:55;
+  width:min(92vw,360px); padding:12px; background:var(--ui-panel,#282622);
+  display:grid; grid-template-columns:1fr 1fr; border-radius:12px; box-shadow:0 5px 28px #0008;
+}
+@media(orientation:landscape) {
+  html[data-play203] body main #online #match[data-fit203] > #boardPanel:has(.premoveBar:not([style*="display: none"])) {--reserve:154px!important}
+}

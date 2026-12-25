@@ -42,6 +42,37 @@ export function setupActivity({
     dismiss,
     mutedUntil = 0;
   const unread = new Set();
+  const invitation = document.createElement("button");
+  invitation.type="button";
+  invitation.id="gameInvites297";
+  invitation.hidden=true;
+  daily.before(invitation);
+  let announced=0;
+  function invites(){
+    const n=current?.invites;
+    return signedIn() && Number.isSafeInteger(n) && n>0 ? n : 0;
+  }
+  function reviewInvite(){
+    if(!invites() || activeGame() || !navigator.onLine)return;
+    hide();
+    if(panel.open)panel.close();
+    // The signed-in lobby resolves the reserved game. Never auto-join.
+    window.page("online");
+  }
+  invitation.onclick=reviewInvite;
+  function showInvite(){
+    const n=invites();
+    if(!n || n<=announced || document.hidden || activeGame() ||
+       document.querySelector("dialog[open]"))return;
+    hide();
+    announced=n;
+    shown="invite";
+    notice.dataset.kind="invite";
+    live.textContent=el("activityOpen").textContent=invitation.textContent;
+    notice.hidden=false;
+    dismiss=setTimeout(hide,20000);
+  }
+  document.addEventListener("close",()=>{if(current)showInvite()},true);
   // Pending moves are obligations, not transient roster messages. Reading
   // the panel must leave them visible until the server confirms a move.
   function pendingTurns() {
@@ -61,7 +92,7 @@ export function setupActivity({
     shown = "";
   };
   function badge() {
-    const turns = pendingTurns(), count = unread.size + turns;
+    const turns = pendingTurns(), count = unread.size + turns + invites();
     dot.hidden = !count;
     dot.textContent = count > 9 ? "9+" : String(count);
     dot.toggleAttribute("data-turn", turns > 0);
@@ -76,7 +107,7 @@ export function setupActivity({
     const ready=signedIn() && navigator.onLine && value!=="—";
     const summary=ready ? value+" online" : navigator.onLine ? "Count unavailable" : "Offline";
     const detail=ready && (state==="queue" || state==="away") ? summary+" · "+label : ready ? summary : label;
-    bell.title=(turns ? turnLabel(turns)+" · " : "")+detail;
+    bell.title=(invites()?invitation.textContent+" · ":"")+(turns ? turnLabel(turns)+" · " : "")+detail;
     bell.setAttribute("aria-label","Player alerts · "+bell.title+(unread.size?" · "+unread.size+" new":""));
     const total=el("presence81");
     total.textContent=summary;
@@ -124,7 +155,15 @@ export function setupActivity({
       });
     }
     for (const id of unread) if (!next.has(id)) unread.delete(id);
-    if (shown && !next.has(shown)) hide();
+    if (shown && !next.has(shown) && shown!=="invite") hide();
+    const count=invites();
+    if(count<announced){
+      announced=count;
+      if(shown==="invite")hide();
+    }
+    invitation.hidden=!count;
+    invitation.textContent=count===1?"Game invitation · View challenge →":count+" game invitations · View games →";
+    showInvite();
     let first;
     if (!panel.open && !activeGame()) {
       for (const [key, item] of next) {
@@ -138,7 +177,7 @@ export function setupActivity({
     previous = next;
     badge();
     if (
-      first &&
+      first && shown!=="invite" &&
       ["home", "online", "circle"].includes(view) &&
       !document.querySelector("dialog[open]") &&
       Date.now() > mutedUntil
@@ -278,6 +317,7 @@ export function setupActivity({
   function clear() {
     clearTimeout(expiry);
     current = null;
+    invitation.hidden=true;
     daily.hidden = true;
     daily.textContent = "";
     alerts(0, 0);
@@ -316,7 +356,7 @@ export function setupActivity({
   function schedule() {
     clearTimeout(timer);
     if (!signedIn() || document.hidden || window.inMatch || !navigator.onLine) return;
-    timer = setTimeout(refresh, panel.open ? 12000 : window.academyEco ? 90000 : 30000);
+    timer = setTimeout(refresh, window.academyEco && !panel.open ? 30000 : 12000);
   }
   async function refresh() {
     if (document.hidden || window.inMatch || scope.disabled || !navigator.onLine) return;
@@ -375,6 +415,7 @@ export function setupActivity({
     scope.disabled = refreshButton.disabled = false;
     clear();
     previous = null;
+    announced=0;
     feedback.textContent = "";
     status.textContent = "Checking activity…";
     if (panel.open) panel.close();
@@ -414,7 +455,8 @@ export function setupActivity({
       }
     }
   };
-  bell.onclick = el("activityOpen").onclick = () => open();
+  bell.onclick = () => open();
+  el("activityOpen").onclick = () => shown==="invite" ? reviewInvite() : open();
   daily.onclick = () => {
     if (!pendingTurns() || window.inMatch) return;
     panel.close();
@@ -441,7 +483,7 @@ export function setupActivity({
   };
   window.addEventListener("visit", ({ detail }) => {
     view = detail;
-    hide();
+    if(shown!=="invite" || activeGame())hide();
     if (!timer && !running) schedule();
   });
   function pause(){

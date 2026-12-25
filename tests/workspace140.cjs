@@ -21,7 +21,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
   // A remembered v233 sound setting used to fail backup validation before
   // the dashboard could open. Simulate a temporary outage on the first load.
   const oldAudio={pack:'Studio Crisp',fast:'Blitz',muted:true,volume:.32};
-  let offline=homeOnly, dailyTurns=0, queuedClock=null;
+  let offline=homeOnly, gameInvites=0, dailyTurns=0, queuedClock=null;
   const dailyIds=[1,2,3].map(n=>'00000000-0000-4000-8000-00000000023'+n);
   const moves237=[],writes237=[];
   if(homeOnly)await page.addInitScript(({id,audio})=>{
@@ -172,7 +172,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     if(homeOnly && p.endsWith('/academy-public') && req.method()==='POST'){
       const body=req.postDataJSON();
       if(body.task==='friends')json={items:[{handle:'TestFriend',friend:true,following:true,online:true}],visible:true};
-      if(body.task==='activity')json={named:true,people:[],queues:[],turns:dailyTurns,invites:0};
+      if(body.task==='activity')json={named:true,people:[],queues:[],turns:dailyTurns,invites:gameInvites};
       if(body.op==='lobby')json={name:'Tester',rating:1250,stats:{wins:0,games:0,draws:0},history:[],leaders:[],
         daily:dailyTurns?[
           {id:dailyIds[2],opponent:'Invitation',invited:true,waiting:true,mine:false,seconds:86400,due:Date.now()+1000},
@@ -549,6 +549,30 @@ async function check(browser,w,homeOnly=false,handoff=null){
       }
       console.log('PASS signed-in Studio changes on mobile and desktop');
       await page.setViewportSize({width:1366,height:768});
+      const pollInvites=async n=>{
+        gameInvites=n;
+        const reply=page.waitForResponse(r=>r.url().endsWith('/academy-public') &&
+          r.request().method()==='POST' && r.request().postDataJSON()?.task==='activity');
+        await page.evaluate(()=>window.dispatchEvent(new Event('dailyPosition235')));
+        await (await reply).finished();
+      };
+      for(const width of [375,1366]){
+        await page.setViewportSize({width,height:740});
+        await pollInvites(1);
+        const notice=page.locator('#activityNotice[data-kind=invite]');
+        await notice.waitFor({state:'visible'});
+        assert.match(await notice.innerText(),/View challenge/);
+        const rect=await notice.boundingBox();
+        assert.ok(rect.x>=0 && rect.x+rect.width<=width+1 && rect.y>=0 && rect.y+rect.height<=740);
+        await page.locator('#activityDismiss').click();
+        await pollInvites(1);
+        assert.ok(!await notice.isVisible());
+        await page.locator('#activityBell').click();
+        await page.locator('#gameInvites297').waitFor();
+        await page.locator('#closeActivity').click();
+        await pollInvites(0);
+        await page.locator('#turnAlert66').waitFor({state:'hidden'});
+      }
       dailyTurns=1;
       await page.locator('#activityBell').click();
       await page.locator('#dailyTurns235').waitFor({state:'visible'});
@@ -576,6 +600,11 @@ async function check(browser,w,homeOnly=false,handoff=null){
       };
       await onBoard('First');
       assert.ok(await dot.isVisible());
+      const closeMatch=page.getByRole('button',{name:'Close match view'});
+      await closeMatch.click();
+      await page.locator('#home:not(.hidden)').waitFor();
+      await page.locator('#turnAlert66').click();
+      await onBoard('First');
       const live237=page.locator('#liveBoard');
       const sq237=s=>live237.locator('[data-square='+s+']');
       const mark237=()=>live237.getAttribute('data-sketch');
@@ -622,9 +651,17 @@ async function check(browser,w,homeOnly=false,handoff=null){
         await page.setViewportSize({width,height});
         await onBoard('First');
         await visibleActions();
+        await closeMatch.waitFor();
+        assert.ok(await page.evaluate(()=>['#boardPanel','.matchDesk191','#match'].every(sel=>{
+          const el=document.querySelector(sel);
+          return ['hidden','clip'].includes(getComputedStyle(el).overflowY);
+        })));
+        await page.locator('#boardPanel').evaluate(el=>el.scrollTop=el.scrollHeight);
+        assert.equal(await page.locator('#boardPanel').evaluate(el=>el.scrollTop),0);
       }
       await page.locator('.matchDesk191').evaluate(el=>el.scrollTop=el.scrollHeight);
       await visibleActions();
+      assert.equal(await page.locator('.matchDesk191').evaluate(el=>el.scrollTop),0);
       await page.locator('.matchDesk191').evaluate(el=>el.scrollTop=0);
       page.once('dialog',dialog=>dialog.dismiss());
       await page.getByRole('button',{name:'Resign',exact:true}).tap();
