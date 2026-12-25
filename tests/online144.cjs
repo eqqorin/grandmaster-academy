@@ -180,6 +180,16 @@ async function main(){
     assert.equal(final.result,'1-0');assert.equal(writes.length,7);
     for(const client of [w,b]){
       await client.page.locator('#mateResult[open]').waitFor();
+      const card=client.page.locator('#mateResult');
+      assert.equal(await card.locator('.finishPlayers .won').count(),1);
+      assert.equal(await card.locator('.finishGold').count(),0);
+      assert.ok(await card.getByRole('button',{name:'Rematch',exact:true}).isVisible());
+      assert.ok(await card.getByRole('button',{name:'View analysis',exact:true}).isVisible());
+      assert.ok(await card.getByRole('button',{name:'Close',exact:true}).isVisible());
+      await card.getByRole('button',{name:'Share result',exact:true}).waitFor();
+      await card.locator('.finishMoments button').filter({hasText:'Checkmate'}).waitFor({timeout:45000});
+      assert.equal(await card.locator('.finishPlayers span').filter({hasText:/%/}).count(),2);
+      assert.ok(await card.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
       const staffUI=client.page.locator('#adminPanel,#ticketInbox,#broadcast118,#fair126,#admin115');
       assert.equal(await staffUI.count(),0);
       client.staff.enabled=true;

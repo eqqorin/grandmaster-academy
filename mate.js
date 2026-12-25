@@ -180,7 +180,7 @@ window.academyResult = ({
   if (review && side && winner && winner!==side && !extra?.includes("Comeback Challenge")){
     action("Find comeback",()=>{window.findComeback85=true;review();},"resultLink");
   }
-  if (alternate) action(rematch?"Play again":alternate[0],alternate[1], "resultLink");
+  if (alternate) action(...alternate, "resultLink");
   action("View board", null, "resultLink");
   dialog.onclose = close;
   const progress=review&&count?add("small","Preparing analysis…"):null;

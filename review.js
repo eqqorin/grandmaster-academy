@@ -1097,7 +1097,11 @@
     const hit=cache().find(c=>c?.id===id&&c.rows?.length===moves.length&&
       c.rows.every((r,i)=>r?.label&&r.played===moves[i].lan&&r.fen===moves[i].before));
     const line=hit?.rows||[],session={};
-    const cancel=()=>{session.cancelWait?.();session.worker?.terminate()};
+    const cancel=()=>{
+      session.cancelWait?.();
+      session.worker?.terminate();
+      session.cancelWait=session.worker=null;
+    };
     signal.addEventListener("abort",cancel,{once:true});
     try{
       if(!hit)await analyzeLine({Chess,reviewRoot,reviewCollector,grade266,moves,rows:line,
