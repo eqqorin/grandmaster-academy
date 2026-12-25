@@ -150,7 +150,11 @@ function start(i,scroll=false){
    if(dialog.open)dialog.close();
    $('puzzleTitle').focus({preventScroll:true});
    const area=$('lesson'), header=root.querySelector('.mast').offsetHeight;
-   const top=area.getBoundingClientRect().top+scrollY-header;
+   const startTop=area.getBoundingClientRect().top+scrollY-header;
+   // Keep a complete board below the sticky mast even with enlarged text.
+   const rect=board.getBoundingClientRect();
+   const top=innerWidth<=735 ? Math.max(startTop,
+     Math.min(rect.bottom+scrollY-innerHeight+12,rect.top+scrollY-header-8)) : startTop;
    window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
  }
 }

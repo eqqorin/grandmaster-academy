@@ -456,11 +456,11 @@ body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more a:hove
 /* Keep the exercise visible after a direct lesson link or topic change. */
 @media(max-width:735px){
  #landing86 #academy268 #gm-lesson{padding-block:14px 30px}
- #landing86 #academy268 #gm-lesson .play{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ #landing86 #academy268 #gm-lesson .play{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0}
  #landing86 #academy268 #gm-lesson .brief,
  #landing86 #academy268 #gm-lesson .task{display:contents}
  #landing86 #academy268 #gm-lesson .kicker{display:none}
- #landing86 #academy268 #gm-puzzleTitle{font-size:clamp(1.45rem,6.6vw,2rem);line-height:1.13;margin:0}
+ #landing86 #academy268 #gm-puzzleTitle{font-size:clamp(1.45rem,6.6vw,2rem)!important;line-height:1.13;margin:0}
  #landing86 #academy268 #gm-prompt{font-size:1rem;line-height:1.35;margin:0}
  #landing86 #academy268 #gm-turn{margin:0;font-size:.94rem}
  #landing86 #academy268 #gm-lesson .chess{width:min(100%,max(246px,54svh));margin:auto;flex:none}

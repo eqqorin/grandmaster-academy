@@ -105,6 +105,7 @@ module.exports = async function homepage(browser, width) {
     if(width===320){
       await page.setViewportSize({width:320,height:568});
       await click(home.getByRole('button',{name:'Try a free lesson'}));
+      console.log('Small phone board after lesson CTA',await board.boundingBox());
       await page.waitForFunction(()=>{
         const b=document.querySelector('#gm-board').getBoundingClientRect();
         return b.top>=0 && b.bottom<=innerHeight && b.width>=235;
@@ -182,6 +183,18 @@ module.exports = async function homepage(browser, width) {
     await page.locator('#access90[open] #email').waitFor();
     await authTheme('#passwordLogin');
     assert.equal(await page.locator('#years131').isVisible(), false);
+    assert.equal(await page.locator('#stay108').isChecked(),false);
+    await page.goto(origin+'/lessons/knight-fork/');
+    const squares=page.locator('.squares243 [data-cell]');
+    await squares.first().waitFor();
+    assert.equal(await squares.evaluateAll(nodes=>nodes.filter(n=>n.tabIndex===0).length),1);
+    await squares.first().focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.cell),'b8');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),'Hint');
+    await click(page.getByRole('button',{name:'Show move'}));
+    assert.doesNotMatch(await page.locator('.study243 [role=status]').innerText(),/Nf7\+ · Nf7\+/);
     assert.deepEqual(errors, []);
     console.log('PASS homepage, navigation, ten lessons, hints, reset, signup and login', width);
   } finally { await page.close(); }
