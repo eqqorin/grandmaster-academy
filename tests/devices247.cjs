@@ -23,7 +23,7 @@ module.exports=async browser=>{
     if(width===360&&op==='solve'&&!dropped){dropped=true;return route.abort('failed')}
     return route.fulfill({json:{ack:args.key}});
    }
-   if(!['devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','assets/chess.mjs'].includes(path))return route.abort();
+   if(!['devices246.js','practice243.css','pieces.js','learning244.css','learning244.js','study243.mjs','practice243.js','board-motion.js','assets/chess.mjs'].includes(path))return route.abort();
    return route.fulfill({contentType:path.endsWith('css')?'text/css':'text/javascript',body:fs.readFileSync(path)});
   });
   await page.goto('https://fixture.invalid/');

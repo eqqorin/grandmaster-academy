@@ -1,4 +1,5 @@
-import './board-motion.js';
+// Lessons remain playable if an older offline cache lacks the optional renderer.
+if(typeof document!=='undefined')import('./board-motion.js').catch(()=>{});
 import {Chess} from './assets/chess.mjs';
 import {lessons,plan,play,extract,nextRecord} from './study243.mjs';
 
