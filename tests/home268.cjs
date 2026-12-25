@@ -198,6 +198,34 @@ module.exports = async function homepage(browser, width) {
     await authTheme('#passwordLogin');
     assert.equal(await page.locator('#years131').isVisible(), false);
     assert.equal(await page.locator('#stay108').isChecked(),false);
+    const deliveries=[];
+    await page.route('**/auth/v1/otp*',route=>{
+      const req=route.request();
+      deliveries.push([new URL(req.url()),req.postDataJSON()]);
+      return route.fulfill({json:{},headers:{'access-control-allow-origin':'*'}});
+    });
+    await page.route('**/auth/v1/verify',route=>route.fulfill({
+      status:403,json:{code:'otp_expired'},headers:{'access-control-allow-origin':'*'}
+    }));
+    await page.locator('#email').fill('fixture@example.invalid');
+    await click(page.locator('#emailAccess109 summary'));
+    await click(page.locator('#sendCode'));
+    await page.locator('#sendCode[data-cooldown="true"]').waitFor();
+    assert.equal(deliveries.length,1);
+    const [[dest,body]]=deliveries;
+    assert.equal(dest.searchParams.get('redirect_to'),origin+'/');
+    assert.equal(body.create_user,false);
+    assert.equal(body.code_challenge_method,'s256');
+    assert.match(body.code_challenge,/^[A-Za-z0-9_-]{43}$/);
+    assert.ok(await page.locator('#sendCode').isDisabled());
+    await page.locator('#code').fill('12345678');
+    await click(page.locator('#signIn'));
+    await page.locator('#emailStatus109').filter({hasText:'Invalid or expired'}).waitFor();
+    assert.ok(await page.locator('#sendCode').isDisabled());
+    await page.locator('#email').fill('other@example.invalid');
+    assert.equal(await page.locator('#code').inputValue(),'');
+    assert.ok(await page.locator('#sendCode').isEnabled());
+    await fits('email sign-in');
     await page.goto(origin+'/lessons/knight-fork/');
     const squares=page.locator('.squares243 [data-cell]');
     await squares.first().waitFor();
