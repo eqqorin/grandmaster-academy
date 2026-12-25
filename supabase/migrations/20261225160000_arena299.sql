@@ -94,3 +94,13 @@ begin
  if strpos(src,'abs(a.rating-b.rating)<=200')=0 then raise exception 'Queue definition changed'; end if;
  execute replace(src,'abs(a.rating-b.rating)<=200','abs(a.rating-b.rating)<=150');
 end $patch$;
+
+do $build$
+declare fn regprocedure:=to_regprocedure('public.academy_vitals282(text,jsonb)'); src text;
+begin
+ if fn is not null then
+   src:=pg_get_functiondef(fn);
+   if strpos(src,'''292'',''293'')')=0 then raise exception 'Performance schema changed'; end if;
+   execute replace(src,'''292'',''293'')','''292'',''293'',''299'')');
+ end if;
+end $build$;

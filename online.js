@@ -1142,9 +1142,14 @@ function scheduleClock299(){
   tick();
   const playing=visible && !document.hidden && live() && !preview;
   const left=playing ? (board.turn()==="w"?game.white_ms:game.black_ms)-(performance.now()-displayedAt) : Infinity;
-  setTimeout(scheduleClock299,playing && left>0 && left<=10000 ? 100 : playing || preview ? 200 : 750);
+  const delay=playing && left>0 && left<=10000 ? 100 : playing || preview ? 200 : 750;
+  if (delay!==cadence299) {
+    clearInterval(timer299);
+    cadence299=delay;
+    timer299=setInterval(scheduleClock299,delay);
+  }
 }
-setTimeout(scheduleClock299,200);
+let cadence299=200, timer299=setInterval(scheduleClock299,cadence299);
 function playComputer(){
   if (window.inMatch || game?.waiting || busy) return;
   if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;

@@ -7,7 +7,7 @@ export type Position = {
 export type Request =
  | {type:'auth',token:string}
  | {type:'queue',seconds:number,rated:boolean}
- | {type:'cancel'|'sync'}
+ | {type:'cancel'} | {type:'sync'}
  | {type:'move'|'resign'|'draw'|'decline',id:string,version:number,move?:string}
 export type Packet = {
   type:'state'|'error'|'lobby', now:number, user:string, game?:Position,
