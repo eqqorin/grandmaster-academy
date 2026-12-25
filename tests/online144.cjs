@@ -320,9 +320,11 @@ async function main(){
       assert.ok(await bar.getByText('Rematch',{exact:true}).isDisabled());
       assert.ok(await bar.locator('button').evaluateAll(nodes=>nodes.every(node=>{
         const box=node.getBoundingClientRect();
-        return box.width>=44 && box.height>=44 && box.left>=0 && box.right<=innerWidth &&
+        const label=document.createRange();
+        label.selectNodeContents(node);
+        return label.getClientRects().length===1 && box.width>=44 && box.height>=44 && box.left>=0 && box.right<=innerWidth &&
           node.scrollWidth<=node.clientWidth && node.scrollHeight<=node.clientHeight;
-      })), 'Match controls fit the viewport and meet touch size');
+      })), 'Match labels stay on one line, fit the viewport and meet touch size');
       await bar.getByText('Settings',{exact:true}).click();
       await page.locator('#appearance233[open] [aria-label="Close"]').click();
       page.once('dialog',dialog=>dialog.dismiss());
