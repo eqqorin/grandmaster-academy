@@ -1008,6 +1008,23 @@ function showGame(next, latency, measurement={}) {
       button(actions, "Offer rematch", () => act("rematch"));
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
+      const openReplay = async ply => {
+        const id = game.id, source = pgn(), flipped = game.side === "b";
+        try {
+          const {replay} = await import("./match-replay.mjs");
+          if (game?.id === id && game.result) replay(source, ply, flipped);
+        } catch (error) {
+          status("Could not open replay. " + error.message);
+        }
+      };
+      button(actions, "Replay / PGN", () => openReplay(0));
+      const list = el("liveMoves");
+      list.replaceChildren();
+      notation.forEach((san, index) => {
+        const move = button(list, san, () => openReplay(index + 1));
+        move.style.cssText = "padding:4px 7px;margin:2px;min-height:34px";
+        list.append(" ");
+      });
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
       const headline = game.result==="1/2-1/2"?"Draw":game.result===(myColor==="w"?"1-0":"0-1")?"Victory":"Defeat";
       button(actions,"Share result",()=>shareCard(headline,game.reason+" · "+formatClock(game.seconds,game.inc),new URL('./?go=online',location.href).href,el("netState")));
