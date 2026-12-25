@@ -96,6 +96,29 @@ function vision(root) {
   cleanup=()=>clearInterval(timer);
 }
 const hill = ["d4","d5","e4","e5"];
+let pending280;
+export function prepareVariant280(row){
+  const data=row.board;
+  if(data.kind!=='variants'||!['hill','three'].includes(data.mode)||!['bot','both'].includes(data.opponent)||
+    data.start!==new Chess().fen()||!Array.isArray(data.moves)||data.moves.length>5000)return;
+  const board=new Chess(),counts={w:0,b:0},seen=[];
+  const key=()=>board.fen().split(" ").slice(0,4).join(" ")+(data.mode==="three"?counts.w+"/"+counts.b:"");
+  seen.push(key());
+  for(const lan of data.moves){
+    if(typeof lan!=='string'||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(lan))return;
+    const m=board.move(lan);
+    if(board.isCheck())counts[m.color]++;
+    seen.push(key());
+    if(board.isCheckmate()||board.isStalemate()||board.isDrawByFiftyMoves()||
+      (data.mode==='three'?counts[m.color]>=3:m.piece==='k'&&hill.includes(m.to))||
+      seen.filter(k=>k===seen.at(-1)).length>=3)return;
+  }
+  if(board.fen()!==data.fen)return;
+  return ()=>{
+    if(window.inMatch)return;
+    pending280={row,board,counts,seen};page('variants');
+  };
+}
 function variants(root){
   const ui=layout(root,"Chess variants");
   const bar=controls(ui.right), kind=add(bar,"select",""), opponent=add(bar,"select","");
@@ -103,10 +126,19 @@ function variants(root){
   kind.add(new Option("Three-check","three"));kind.add(new Option("King of the Hill","hill"));
   opponent.add(new Option("Practice bot","bot"));opponent.add(new Option("Two players","both"));
   const rules=add(ui.right,"p"), counter=add(ui.right,"p"), actions=controls(ui.right), notation=add(ui.right,"p");
-  let g, checks, positions, finished, timer, flipped=false;
+  let g, checks, positions, finished, timer, flipped=false,writer;
+  const notice=add(ui.right,'small','');
+  function checkpoint(){
+    const saves=window.gameSaves280;
+    if(!saves||window.inMatch)return;
+    const key=writer??=saves.writer();
+    saves.save(key,finished?null:{kind:'variants',mode:kind.value,opponent:opponent.value,flipped,
+     start:new Chess().fen(),fen:g.fen(),moves:g.history({verbose:true}).map(m=>m.lan)},
+     text=>{if(key===writer)notice.textContent=text});
+  }
   const positionKey=()=>g.fen().split(" ").slice(0,4).join(" ")+(kind.value==="three"?checks.w+"/"+checks.b:"");
   function reset(){
-    clearTimeout(timer);g=new Chess();checks={w:0,b:0};positions=[positionKey()];finished=false;
+    writer=null;notice.textContent="";clearTimeout(timer);g=new Chess();checks={w:0,b:0};positions=[positionKey()];finished=false;
     rules.textContent=(kind.value==="three"?"Give three checks or checkmate.":"Reach a highlighted center square with your king or checkmate.")+" Unrated practice.";
     draw();
   }
@@ -120,6 +152,7 @@ function variants(root){
       g.isDrawByFiftyMoves()?"Fifty moves":positions.filter(x=>x===key).length===3?"Threefold repetition":
       (kind.value==="three" && !g.board().flat().some(p=>p&&p.type!=="k"))?"Insufficient material":"";
     finished=!!reason;
+    checkpoint();
     window.academySound?.play(g.isCheck()?"check":m.captured?"capture":"move");
     draw();
     if (finished) {
@@ -151,9 +184,15 @@ function variants(root){
       if(ranked.length)play(ranked[0][1]);
     },280);
   }
-  button(actions,"New game",reset,true);button(actions,"Flip",()=>{flipped=!flipped;draw();});
+  button(actions,"New game",reset,true);button(actions,"Flip",()=>{flipped=!flipped;if(writer&&!finished)checkpoint();draw();});
   kind.onchange=opponent.onchange=reset;
+  const saved=pending280;pending280=null;
+  if(saved){kind.value=saved.row.board.mode;opponent.value=saved.row.board.opponent}
   reset();
+  if(saved){
+    g=saved.board;checks=saved.counts;positions=saved.seen;flipped=!!saved.row.board.flipped;
+    writer=window.gameSaves280.writer(saved.row);notice.textContent='Resumed from saved games';draw();
+  }
   cleanup=()=>clearTimeout(timer);
 }
 export function show(id) {

@@ -833,6 +833,11 @@ function showGame(next, latency, measurement={}) {
   }
   const endedNow = !switched && !game.result && !!next.result;
   const opponentMoved = !switched && next.moves.length > game.moves.length;
+  // A move by this side on another device invalidates local input.
+  if(opponentMoved && !next.waiting && !next.result && !confirmedPreview &&
+     (next.moves.length>game.moves.length+1 || board.turn()!==next.side) && !hadPreview){
+    cancelPickup();pre.clear();selected="";
+  }
   const paired = game?.waiting && !next.waiting && !next.result;
   game = next;
   audioMode(next);

@@ -179,6 +179,62 @@ try {
   const boss=()=>bosses[el("amode").value.slice(5)] && el("amode").value.startsWith("boss-") ? el("amode").value.slice(5):null;
   let bossEligible=false;
   const casualGames = new WeakSet();
+  let writer280=null;
+  function detach280(){
+    writer280=null;
+    if(el('arenaSave280'))el('arenaSave280').textContent='';
+  }
+  function checkpoint280(finished=false){
+    const saves=window.gameSaves280;
+    if(!saves||window.inMatch||(!writer280&&(!played.length||finished)))return;
+    const game=g,key=writer280??=saves.writer();
+    const notice=text=>{if(game===g&&el('arenaSave280'))el('arenaSave280').textContent=text};
+    try{
+      const data=finished?null:{kind:'arena',...practiceSnapshot(g.fen(),played),
+       mode:el('amode').value,side:el('aside').value,flip,skill:el('strength').value,
+       elo:el('elo').value,casual:casualGames.has(g),eligible:bossEligible,
+       challenge:comeback?String(comeback.theme||'Comeback').slice(0,100):null};
+      saves.save(key,data,notice);
+      if(finished)writer280=null;
+    }catch{notice('Could not save game. Export PGN to keep a copy.')}
+  }
+  window.prepareArena280=row=>{
+    const data=row.board;
+    if(window.inMatch||data.kind!=='arena'||!['w','b'].includes(data.side)||
+       !Array.isArray(data.moves)||data.moves.length>5000||
+       !data.moves.every(m=>typeof m==='string'&&/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(m)))return;
+    for(const [id,value] of [['amode',data.mode],['strength',data.skill],['elo',data.elo]])
+      if(!Array.from(el(id).options).some(o=>o.value===value))return;
+    const board=restorePractice(Chess,data);
+    if(window.academyOutcome(board))return;
+    const moves=board.history({verbose:true});
+    return ()=>{
+      if(window.inMatch)return;
+      stopEngine();clearTimeout(timer);pausedTurn=undefined;pre.clear();clearChallenge();
+      g=board;played=moves;sel='';pending=[];announced=false;revealed=false;flip=!!data.flip;
+      el('amode').value=data.mode;el('aside').value=data.side;
+      el('strength').value=data.skill;el('elo').value=data.elo;
+      const start=data.start===new Chess().fen();
+      if(!start){
+        let opt=el('apos').querySelector('[data-study]');
+        if(!opt){opt=new Option('Saved position',data.start);opt.dataset.study='1';el('apos').add(opt)}
+        opt.textContent='Saved position';opt.value=data.start;
+      }
+      el('apos').value=start?'start':data.start;
+      bossEligible=start&&!!boss()&&data.eligible===true;
+      if(data.casual===true)casualGames.add(g);
+      if(typeof data.challenge==='string'&&data.mode==='engine'){
+        comeback={fen:data.start,side:data.side,theme:data.challenge};
+        el('duel85').hidden=false;el('duel85').textContent='Comeback Challenge · Win or draw against Stockfish · Medium';
+        el('arena').classList.add('challenge85');
+        for(const id of ['amode','aside','apos','strength','pgnin'])el(id).disabled=true;
+        el('learnPanel').open=false;
+      }
+      writer280=window.gameSaves280.writer(row);
+      el('arenaSave280').textContent='Resumed · '+played.length+' half-moves';
+      page('arena');draw();schedule();
+    };
+  };
   const sim = () => el("amode").value === "sim";
   // A suspended page or live match may interrupt a bot turn. Resume only
   // that same turn, never a discarded game or a previous player's search.
@@ -637,6 +693,7 @@ try {
     const source=wasBot && pre.source();
     const reply=wasBot && pre.take(g,el("aside").value,played.length,confirmed);
     const outcome=window.academyOutcome(g);
+    checkpoint280(!!outcome);
     if(outcome)window.academySound?.finish?.(outcome,el("amode").value==="free"?null:el("aside").value);
     else window.academySound?.move(confirmed);
     if(boss() && bossEligible && outcome?.reason==="Checkmate" && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
@@ -671,6 +728,7 @@ try {
     bossEligible=false;
     stopEngine();
     clearTimeout(timer);
+    detach280();
     g = position;
     played=[];
     sel = "";
@@ -832,6 +890,7 @@ try {
     },delay);
   }
   function reset(audible=true) {
+    detach280();
     if(audible)window.academySound?.play("start");
     clearChallenge();
     revealed = false;
@@ -865,6 +924,7 @@ try {
       clearComparison();
     };
   };
+  for(const id of ['strength','elo'])el(id).addEventListener('change',()=>{if(writer280)checkpoint280()});
   el("startSim").onclick = () => {
     el("amode").value = "sim";
     el("amode").onchange();
@@ -872,6 +932,7 @@ try {
   el("amode").onchange = () => {
     pre.clear();
     if (!sim()) return reset();
+    if(writer280)checkpoint280();
     stopEngine();
     clearTimeout(timer);
     sel = "";
@@ -890,6 +951,7 @@ try {
   };
   el("aflip").onclick = () => {
     flip = !flip;
+    if(writer280)checkpoint280();
     draw();
   };
   el("aundo").onclick = () => {
@@ -901,6 +963,7 @@ try {
     if(g.undo())played.pop();
     g.setHeader("Result", "*");
     if(bot() && played.length && g.undo())played.pop();
+    checkpoint280();
     sel = "";
     pending = [];
     draw();
@@ -923,6 +986,7 @@ try {
       stopEngine();
       clearTimeout(timer);
       played = n.history({verbose:true});
+      detach280();
       g = n;
       announced = false;
       el("amode").value = "free";
