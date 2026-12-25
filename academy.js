@@ -798,15 +798,17 @@ function submit(m) {
     return;
   }
   window.academySound?.move(m);
-  step++;
+  step++; // Record the verified line below.
   if (step < item[2].length && !game.isGameOver()) {
     let reply = game.move(item[2][step++]);
     window.academySound?.move(reply,165);
     bookmark85();
+    if(!timedEvent){checkpoint286(false);persist()}
     el("outcome").textContent =
       "Opponent played " + reply.san + ". " + (chapter>=0 && !exam.length && item[7]?.[step/2-1] || "Find the continuation.");
   } else {
     finished = true;
+    if(!timedEvent)checkpoint286(true);
     window.academySound?.delayed?.("win",160);
     bookmark85(true);
     // Ordinary Lab solves already emit solved123 through previousPuzzle97.
@@ -891,6 +893,58 @@ function submit(m) {
   draw();
   window.motion85?.("studyBoard",game.history({verbose:true}).at(-1),flipped);
 }
+// Mirror only a matching exercise. Replay on a fresh board without invoking
+// scoring, awarding badges, starting timers or recording duplicate attempts.
+function checkpoint286(done){
+  state.lab286={id:key(),fen:item[1],moves:game.history({verbose:true}).map(m=>m.lan),done,assisted:!!assisted};
+}
+function followLab286(cursor){
+  if(!inLab||!item||timedEvent||finished||!cursor||cursor.id!==key()||cursor.fen!==item[1]||
+     !Array.isArray(cursor.moves)||cursor.moves.length<=step||cursor.moves.length>item[2].length||
+     typeof cursor.done!=='boolean'||typeof cursor.assisted!=='boolean')return;
+  const board=new Chess(item[1]);
+  for(const [i,m] of cursor.moves.entries()){
+    if(typeof m!=='string'||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(m))return;
+    board.move(m);
+    if(m!==item[2][i]&&!(i===cursor.moves.length-1&&board.isCheckmate()))return;
+  }
+  if(cursor.done!==(cursor.moves.length===item[2].length||board.isGameOver())||
+     !cursor.done&&cursor.moves.length%2)return;
+  speed.invalidate();game=board;step=cursor.moves.length;finished=cursor.done;selected='';
+  assisted=cursor.assisted;
+  el('outcome').textContent=finished?'Completed on another device.':'Synced · Find the continuation.';
+  if(finished){
+    el('continue').hidden=false;
+    el('continue').textContent=battle?.climb?(assisted?'Try again':exam.length>1?'Next board':'Back to Climb'):
+      exam.length?'Continue':chapter<0?'Next puzzle':followingLesson()===undefined?'Back to lessons':'Next lesson';
+  }
+  draw();
+}
+window.addEventListener('practiceClock286',({detail:{name,value}})=>{
+ if(window.inMatch||!['vision286','rush286'].includes(name)||!window.academyLocalProfile||window.academyLocalProfile==='guest')return;
+ state[name]=value;
+ try{localStorage.setItem("gm-study",JSON.stringify(state))}catch{}
+});
+window.addEventListener('reviewPosition286',({detail})=>{
+ if(window.inMatch||!detail||!window.academyLocalProfile||window.academyLocalProfile==='guest')return;
+ state.review286=detail;
+ try{localStorage.setItem("gm-study",JSON.stringify(state))}catch{}
+});
+window.addEventListener('progressLive286',({detail:{changed}})=>{
+ if(!changed.includes('gm-study'))return;
+ const incoming=JSON.parse(localStorage.getItem('gm-study'));
+ if(!incoming?.wins||!incoming.tries||!incoming.days)return;
+ const prior=state.lab286;
+ for(const k of Object.keys(state))delete state[k];
+ Object.assign(state,incoming);
+ if(inLab){
+   labStats();
+   if(JSON.stringify(prior)!==JSON.stringify(state.lab286))followLab286(state.lab286);
+ }
+ if(el('paths')?.isConnected&&!el('paths').classList.contains('hidden')){climb204();syllabus()}
+ if(el('progress')?.isConnected&&!el('progress').classList.contains('hidden'))progress();
+ if(el('coach')?.isConnected&&!el('coach').classList.contains('hidden'))plan();
+});
 function followingLesson(){
   const nextId=trackOrder[trackOrder.indexOf(chapter)+1];
   if(courses[nextId]?.[0]===courses[chapter]?.[0])return nextId;

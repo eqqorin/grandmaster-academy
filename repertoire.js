@@ -148,6 +148,14 @@ function show() {
     ". As White · " +
     missing(["e4 e5", "e4 c5", "e4 e6", "e4 c6", "d4 d5", "d4 Nf6"]);
 }
+window.addEventListener("progressLive286",({detail})=>{
+ if(detail.changed.includes("gm-lines")){
+   const previous=lines[editing];
+   lines=JSON.parse(localStorage.getItem("gm-lines")||"[]");
+   if(previous)editing=lines.findIndex(line=>JSON.stringify(line)===JSON.stringify(previous));
+ }
+ if(!el("book").classList.contains("hidden"))show();
+});
 window.addEventListener("visit", (e) => {
   if (e.detail === "book") show();
 });

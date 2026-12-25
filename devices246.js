@@ -171,7 +171,7 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
   reading=(async()=>{
    while(active()&&navigator.onLine&&!window.inMatch&&!document.hidden){
     const after=read(cursor,0),r=await send('pull',{owner,after});
-    if(!active()||window.inMatch||!Array.isArray(r?.rows)||!r.rows.length)return;
+    if(!active()||window.inMatch||document.hidden||!navigator.onLine||!Array.isArray(r?.rows)||!r.rows.length)return;
     if(after!==read(cursor,0))continue;
     let last=after;
     for(const row of r.rows){
@@ -179,6 +179,9 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
      restore(row.kind,row.body);last=row.seq;
     }
     write(cursor,last);
+    if(typeof CustomEvent==='function')window.dispatchEvent?.(new CustomEvent('archiveLive286',{
+      detail:{owner,changed:[...new Set(r.rows.map(row=>row.kind))]}
+    }));
     if(r.rows.length<16)return;
    }
   })().finally(()=>{reading=null});

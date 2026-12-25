@@ -375,6 +375,12 @@ window.addEventListener("visit", ({ detail }) => {
     remote = [];
   }
 });
+window.addEventListener("archiveLive286",({detail})=>{
+ if(detail.changed.includes("library")){
+   refreshDone279();
+   if(active&&!editing)shelf();
+ }
+});
 window.addEventListener("identityChanged", () => {
   remote = [];
   fetchId++;

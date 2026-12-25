@@ -320,6 +320,13 @@ function refreshDaily254(){
 window.addEventListener("coachRestored254",e=>{if(e.detail===player254)refreshDaily254()});
 window.addEventListener("storage",e=>{if(e.key===scope+"coach254")refreshDaily254()});
 window.addEventListener("recallChanged",refreshDaily254);
+window.addEventListener("progressLive286",({detail:{changed}})=>{
+ if(!current254())return;
+ if(changed.some(k=>["reviews","played","drills","plan124","session","memory85","ratings85","patterns","daily246","gm-study"].includes(k))){
+   if(active("home"))home();
+   if(active("coach"))refreshDaily254();
+ }
+});
 window.addEventListener("studyLevel264",refreshDaily254);
 window.addEventListener("home84",refreshDaily254);
 let midnight259;
