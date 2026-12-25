@@ -1,0 +1,220 @@
+import {Chess} from "./assets/chess.mjs";
+import {openings} from "./library-data.js?v=76";
+import {lesson253,profile} from "./report239.js";
+
+const color={w:"White",b:"Black"}, names={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
+const mark=r=>r.number+r.san;
+const edge=n=>n>=1.5?"White ahead":n>=.5?"White slightly better":n<=-1.5?"Black ahead":n<=-.5?"Black slightly better":"roughly equal";
+const swing=r=>r.beforeText+" → "+r.afterText;
+const line=r=>r.line.slice(0,12).map((s,i)=>{
+ const ply=i+(r.side==="b"?1:0);
+ return (ply%2?i===0?r.turn+"... ":"":(+r.turn+ply/2)+". ")+s;
+}).join(" ");
+function idea(m){
+ if(m.san.endsWith("#"))return "delivers checkmate";
+ if(m.promotion)return "promotes to a "+names[m.promotion];
+ if(m.san.startsWith("O-O"))return "brings the rook toward the center and moves the king off the e-file";
+ if(m.captured)return "takes the "+names[m.captured]+" on "+m.to+(m.san.includes("+")?" with check":"");
+ if(m.san.includes("+"))return "forces a reply to check";
+ if(m.piece==="p"&&/^[de][45]$/.test(m.to))return "claims space in the center";
+ return "moves the "+names[m.piece]+" to "+m.to;
+}
+export function explain(r){
+ const game=new Chess(r.fen);game.move(r.played);
+ const reply=r.refutation?game.move(r.refutation):null;
+ const best=new Chess(r.fen).move(r.bestU);
+ const why=reply?r.san+" allows "+reply.san+", which "+idea(reply)+". ":"";
+ return why+best.san+" "+idea(best)+".";
+}
+export function moments(rows){
+ // Compress already decisive scores so a lost queen in a level game
+ // outweighs extra material dropped in an already lost position.
+ return rows.map((r,i)=>({r,i,weight:Math.abs(Math.tanh(r.before/4)-Math.tanh(r.after/4))}))
+  .filter(({r})=>r.needsReview&&r.played!==r.bestU)
+  .sort((a,b)=>b.weight-a.weight||b.r.loss-a.r.loss||a.i-b.i);
+}
+export function book(rows,entries){
+ let name="",length=0,match=0,next=new Set();
+ if(rows[0].fen!==new Chess().fen())return {name,length,match,next};
+ for(const e of entries){
+  const moves=e.pgn.replace(/\d+\.\s*/g,"").trim().split(/\s+/);
+  let i=0;
+  while(i<moves.length&&moves[i]===rows[i]?.san)i++;
+  if(i===moves.length&&i>length){name=e.eco+" · "+e.name;length=i}
+  if(i>match){match=i;next.clear()}
+  if(i===match&&moves[i])next.add(moves[i]);
+ }
+ return {name,length,match,next};
+}
+export function ending(r){
+ const men=r.fen.split(" ")[0].toLowerCase().replace(/[^qrbn]/g,"");
+ const value=[...men].reduce((n,p)=>n+({q:9,r:5,b:3,n:3})[p],0);
+ if(value>14&&!(men==="qq"))return "";
+ return men?[...new Set(men)].map(p=>names[p]).join(" and ")+" ending":/p/i.test(r.fen.split(" ")[0])?"king and pawn ending":"bare kings";
+}
+function clockText(c){return c?.match(/\[%clk\s+(\d+:\d\d:\d\d(?:\.\d+)?)\]/)?.[1]}
+export function annotated(rows,headers,comments,depth){
+ const game=new Chess(rows[0].fen);
+ for(const [k,v] of Object.entries(headers)){
+  if(v!=null&&/^[A-Za-z][A-Za-z0-9_]*$/.test(k)&&!["FEN","SetUp"].includes(k))
+   game.setHeader(k,String(v).replace(/["\\\r\n]/g,"'"));
+ }
+ const critical=new Set(moments(rows).map(x=>x.i));
+ for(const [i,r] of rows.entries()){
+  game.move(r.played);
+  const score=r.afterText.replace("−","-").replace("+M","#").replace("-M","#-").replace(/^\+/,"");
+  const tag=/^(?:#-?\d+|-?\d+(?:\.\d+)?)$/.test(score)?"[%eval "+score+","+depth+"] ":r.afterText+" ";
+  const original=String(comments[game.fen()]||"").replace(/\[%eval[^\]]*\]/g,"").replace(/[{}\r\n]/g," ").trim();
+  game.setComment([original,tag+(critical.has(i)?"Turning point. ":"")+r.label+".",r.reason,explain(r),"Stockfish "+line(r)].filter(Boolean).join(" ").replace(/[{}]/g,""));
+ }
+ return game.pgn();
+}
+const put=(p,t,s,cls)=>{
+ const e=document.createElement(t);if(cls)e.className=cls;
+ if(s)e.textContent=s;p.append(e);return e;
+};
+function button(p,s,fn){
+ const b=put(p,"button",s);b.type="button";b.onclick=fn;return b;
+}
+function fold(p,s){
+ const d=put(p,"details");put(d,"summary",s);return d;
+}
+function focusRow(p,r,jump){
+ button(p,mark(r)+"  ·  "+swing(r),()=>jump(r));
+ put(p,"p",r.label+" · "+explain(r));
+ put(p,"small","Best line  "+line(r));
+}
+function plan(p,rows,side,jump,rating,elo,history,comments,depth){
+ const own=rows.filter(r=>r.side===side);
+ if(!own.length)return;
+ const {index}=profile(rating,elo),lesson=lesson253(rows,side,index,depth);
+ const games=history.slice(0,20), counts=new Map();
+ for(const g of games)for(const t of new Set(g.themes||[]))counts.set(t,(counts.get(t)||0)+1);
+ const patterns=[...counts].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const body=fold(p,"Decision habits & seven-day plan · "+color[side]);
+ const clocks=own.map(r=>[r,clockText(comments[rows[rows.indexOf(r)+1]?.fen||afterFen(r)])]).filter(x=>x[1]);
+ put(body,"p",own.filter(r=>/[+#]/.test(r.san)).length+" checks · "+own.filter(r=>r.san.includes("x")).length+" captures · "+own.length+" decisions.");
+ if(clocks.length){
+  const low=clocks.filter(([,t])=>t.split(":").reduce((n,x)=>60*n+Number(x),0)<=30);
+  put(body,"p",low.length+" of "+clocks.length+" recorded clocks ended at 30 seconds or less. "+low.filter(([r])=>r.needsReview).length+" of those moves were flagged.");
+  for(const [r,t] of low.filter(([r])=>r.needsReview).slice(0,3))button(body,mark(r)+" · "+t,()=>jump(r));
+ }else put(body,"p","No move clocks recorded. Time pressure is unknown.");
+ put(body,"p","Before seeing the line, recall your intention. Did you stop calculating after finding a check or assume a trade was forced?");
+ if(games.length)put(body,"p",patterns.length?"My Coach · "+patterns.map(([t,n])=>t+" in "+n+" of "+games.length+" recent reviews").join(" · "):"No repeated theme yet across "+games.length+" recent reviews.");
+ put(body,"strong",lesson.skill+" · 10 minutes a day");
+ const main=rows[lesson.moments[0]?.ply-1]||own[0];
+ const end=own.find(ending), mid=own.find(r=>+r.turn>10&&!ending(r));
+ const days=[
+  [main,"Replay the decision without hints. "+lesson.drill],
+  [own.find(r=>r.needsReview&&+r.turn<=10)||own[0],"Name the opening idea and predict the next reply."],
+  [main,"Solve five puzzles on "+(lesson.moments[0]?.theme||lesson.skill)+". Write down the opponent’s best defense."],
+  [mid||main,"Compare your least active piece with your opponent’s. Calculate two ways to improve yours."],
+  [end||own.at(-1),end?"Play both sides from this ending. Compare each attempt with the engine line.":"Replay the final position before your move. Which exchanges would favor you?"],
+  [rows[lesson.moments[1]?.ply-1]||main,"Play a rapid game. Before each move, check the opponent’s forcing replies."],
+  [main,"Retry without arrows. Score one point each for the move, the reply and the follow-up. Repeat below 3/3."]
+ ];
+ days.forEach(([r,task],i)=>{const item=put(body,"div",null,"day");button(item,"Day "+(i+1)+" · "+mark(r),()=>jump(r));put(item,"span",task)});
+}
+function afterFen(r){const g=new Chess(r.fen);g.move(r.played);return g.fen()}
+
+export function mountReview({E,rows,side,headers,comments,depth,rating,history,select,active}){
+ const rail=E("compare70");
+ const top=document.createElement("section"),body=document.createElement("section");
+ top.className="lens";body.className="lens panel";body.id="reviewStory";
+ function jump(r){if(active())select(rows.indexOf(r))}
+ put(body,"style",`
+ #gameReview .lens{min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.5;margin-block:.6rem}
+ #gameReview .lens p{margin:.35rem 0 .75rem;max-width:74ch;color:inherit;font-size:1rem}
+ #gameReview .lens small{display:block;margin:.25rem 0 .8rem;font-variant-numeric:tabular-nums}
+ #gameReview .lens button,#gameReview .lens summary{min-height:44px;white-space:normal;max-width:100%;cursor:pointer}
+ #gameReview .lens summary{padding:.75rem .2rem;font-weight:700}
+ #gameReview .lens details{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+ #gameReview .lens .bar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+ #gameReview .lens .bar strong{margin-right:auto;font-size:1.18rem}
+ #gameReview .lens .day{display:grid;grid-template-columns:minmax(7rem,24%) 1fr;gap:.8rem;align-items:center;margin:.6rem 0}
+ #gameReview .lens .trend{width:100%;display:block;height:62px;background:linear-gradient(transparent 49%,#9997 49% 51%,transparent 51%);border-radius:5px}
+ #gameReview .lens .quick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #gameReview .lens :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ #gameReview .lens .quick details[open]{grid-column:1/-1}\n #gameReview .lens .quick summary{padding:.5rem;font-size:.9rem}\n #gameReview .lens .delta{font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:.4rem}
+ #gameReview .lens .delta:empty{display:none}
+ #gameReview .lens .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem}
+ #gameReview .lens .tile{padding:.85rem;border-radius:.7rem;background:color-mix(in srgb,currentColor 5%,transparent)}
+ `);
+ const ranked=moments(rows),first=ranked[0]?.r;
+ const delta=put(top,"div","","delta");
+ const quick=put(top,"div",null,"quick");
+ button(quick,"Game story",()=>{body.scrollIntoView({block:"start"});heading.focus({preventScroll:true})});
+ const tools=fold(top,"More tools");
+ const head=put(body,"div",null,"bar"),heading=put(head,"strong","Game story · "+(headers.Result||"*"));
+ heading.tabIndex=-1;
+ const download=button(head,"Annotated PGN",()=>{
+  if(!active())return;
+  const url=URL.createObjectURL(new Blob([annotated(rows,headers,comments,depth)],{type:"application/x-chess-pgn"}));
+  const a=document.createElement("a");a.href=url;a.download="Academy-review.pgn";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ });
+ download.setAttribute("aria-label","Download annotated PGN");
+ const shifts=[];
+ for(const r of rows){
+  const lead=r.after>=1?"White":r.after<=-1?"Black":"Level";
+  if(lead!==shifts.at(-1)?.lead)shifts.push({lead,r});
+ }
+ const storyline=shifts.length<=4?shifts:[shifts[0],...shifts.slice(-3)];
+ put(body,"p",storyline.map(({lead,r},i)=>(i===1&&shifts.length>4?"… ":"")+lead+" after "+mark(r)).join(" → ")+".");
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 600 62");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("class","trend");svg.setAttribute("aria-hidden","true");
+ const path=document.createElementNS(svg.namespaceURI,"polyline");
+ path.setAttribute("points",[rows[0].before,...rows.map(r=>r.after)].map((n,i)=>600*i/rows.length+","+(31-28*Math.tanh(n/4))).join(" "));
+ path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");path.setAttribute("vector-effect","non-scaling-stroke");svg.append(path);body.append(svg);
+ put(body,"small","White above the line · Black below · Stockfish 19 at depth "+depth+" · Large scores compressed");
+ put(body,"strong",first?"Biggest swing · "+mark(first):"No flagged turning points at this depth");
+ const tiles=put(body,"div",null,"tiles");
+ for(const {r} of ranked.slice(0,3))focusRow(put(tiles,"div",null,"tile"),r,jump);
+ if(ranked.length>3){
+  const rest=fold(body,"Other turning points · "+(ranked.length-3));
+  rest.ontoggle=()=>{if(rest.open&&rest.childElementCount===1)for(const {r} of ranked.slice(3))focusRow(rest,r,jump)};
+ }
+ const gem=rows.find(r=>r.label==="Brilliant")||rows.find(r=>r.label==="Great move");
+ if(gem){button(body,gem.label+" · "+mark(gem),()=>jump(gem));put(body,"p",gem.reason)}
+ const opening=fold(body,"Opening & theory");
+ const label=put(opening,"p","Checking the Academy opening catalogue…");
+ openings().then(entries=>{
+  if(!active()||!body.parentNode)return;
+  const {name,match,next}=book(rows,entries);
+  label.textContent=name||"No named line confirmed.";
+  if(!match)return;
+  const last=rows[match-1];
+  put(opening,"p","After "+mark(last)+" · "+edge(last.after)+" ("+last.afterText+").");
+  if(next.size)put(opening,"p","Catalogue choices · "+[...next].slice(0,8).join(", ")+".");
+  if(rows[match])put(opening,"p",mark(rows[match])+" leaves this catalogue. A novelty is unconfirmed.");
+  for(const r of rows.slice(0,match+1)){
+   button(opening,mark(r)+" · "+swing(r),()=>jump(r));
+   put(opening,"p",r.san+" "+idea(new Chess(r.fen).move(r.played))+". "+(r.needsReview?explain(r):r.label+"."));
+  }
+ }).catch(()=>{label.textContent="Opening catalogue offline."});
+ const end=rows.find(ending);
+ const phases=fold(body,"Strategy"+(end?" & endgame":""));
+ const middle=rows.filter(r=>+r.turn>10&&!ending(r));
+ for(const s of ["w","b"]){
+  const r=middle.filter(r=>r.side===s).sort((a,b)=>b.loss-a.loss)[0];
+  if(!r)continue;
+  put(phases,"strong",color[s]+" · Middlegame");
+  const pawns=r.fen.split(" ")[0].split("/").map(rank=>rank.replace(/\d/g,n=>".".repeat(+n)));
+  const files=[..."abcdefgh"].filter((_,i)=>!pawns.some(rank=>/p/i.test(rank[i])));
+  if(files.length)put(phases,"p","Open files · "+files.join(", ")+". Check whether a rook can enter without being traded.");
+  focusRow(phases,r,jump);
+ }
+ if(!middle.length)put(phases,"p","No separate middlegame identified after move 10.");
+ if(end){
+  put(phases,"strong","Estimated "+ending(end)+" · "+edge(end.before)+" ("+end.beforeText+")");
+  put(phases,"p","Engine estimate at the selected depth. "+(ending(end).includes("rook")?"Compare checking from the side with getting behind the passed pawn.":"Count the moves to promotion and test whether the defending king can reach the pawn."));
+  focusRow(phases,ranked.find(x=>ending(x.r))?.r||end,jump);
+ }
+ plan(body,rows,side,jump,rating,headers[side==="w"?"WhiteElo":"BlackElo"],history,comments,depth);
+ const moved=[E("review140"),E("turn85")].filter(Boolean).map(el=>[el,el.parentNode,el.nextSibling]);
+ for(const [el] of moved)tools.append(el);
+ quick.append(tools);rail.after(top);E("report239").before(body);
+ return {
+  update(i){const r=rows[i];delta.textContent=r?mark(r)+"   ·   "+swing(r):""},
+  clear(){for(const [el,p,n] of moved.reverse())p.insertBefore(el,n?.parentNode===p?n:null);top.remove();body.remove()}
+ };
+}

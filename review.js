@@ -83,7 +83,7 @@
       }).catch(()=>panel.remove());
     });
   }
-  let report,practice;
+  let report,practice,lens,comments={};
   function removePractice(){
     practice?.querySelector("dialog")?.close();
     practice?.remove();
@@ -123,6 +123,28 @@
           select(i,true,true);
           changeMode("before");
         }});
+      lens?.clear();
+      lens=null;
+      const active=()=>complete&&!window.inMatch&&source===rows&&side===E("trainingSide").value;
+      import("./review-story.mjs").then(({mountReview})=>{
+        if(!active()||lens)return;
+        let history=[];
+        if(!temporary&&window.academyLocalProfile){
+          try{history=JSON.parse(localStorage.getItem("gm84:"+window.academyLocalProfile+":coach254"))?.games||[]}catch{}
+        }
+        lens=mountReview({E,rows,side,headers,comments,depth:analyzedDepth,history,active,
+          rating:temporary?null:window.academyHome84?.rating,
+          select(i){
+            if(filter!=="All"||filterSide)applyFilter("All");
+            select(i,true,true);
+            const move=report.querySelector("select");
+            if(rows[i].side===side&&move){
+              move.value=String(i);
+              move.dispatchEvent(new Event("change"));
+            }
+          }});
+        lens.update(chosen);
+      }).catch(error=>console.warn("Game story unavailable",error));
       removePractice();
       const owner=report;
       import("./trainer.js").then(({mountTrainer})=>{
@@ -131,7 +153,7 @@
         practice=document.createElement("section");
         practice.id="decisionLab";
         practice.className="panel";
-        E("reviewWorkspace").before(practice);
+        owner.before(practice);
         const selectors=owner.querySelectorAll("select");
         if(selectors[1])selectors[1].addEventListener("change",()=>{
           if(practice)practice.dataset.band=selectors[1].value;
@@ -153,6 +175,7 @@
   }
   function reset() {
     removePractice();
+    lens?.clear();lens=null;comments={};
     report?.remove();
     report=null;
     complete = false;
@@ -494,6 +517,7 @@
     if (!rows[i] || !matches(rows[i])) return;
     touched ||= manual;
     chosen = i;
+    lens?.update(i);
     comparison?.update(filter,filterSide,chosen);
     branch = -1;
     mode = "played";
@@ -809,6 +833,7 @@
         throw Error("PGN exceeds 100,000 characters.");
       game.loadPgn(analyzed);
       headers = game.getHeaders();
+      comments=Object.fromEntries(game.getComments().map(({fen,comment})=>[fen,comment]));
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
