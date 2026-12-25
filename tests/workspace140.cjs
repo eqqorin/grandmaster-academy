@@ -1038,6 +1038,10 @@ async function check(browser,w,homeOnly=false,handoff=null){
     const story=page.locator('#reviewStory');
     await story.locator('.tile button').filter({hasText:'g4'}).first().click();
     assert.match(await page.locator('#reviewPosition').innerText(),/g4/);
+    await page.locator('#reviewAlternative').click();
+    await page.locator('.overview288').getByRole('button',{name:/^Continue with/}).click();
+    assert.match(await page.locator('#reviewPosition').innerText(),/Engine line/);
+    await page.locator('#played70').click();
     await tab288('Training');
     const training288=page.locator('.training288');
     await training288.locator('summary').filter({hasText:'seven-day'}).click();

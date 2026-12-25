@@ -189,7 +189,7 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth){
 }
 function afterFen(r){const g=new Chess(r.fen);g.move(r.played);return g.fen()}
 
-export function mountReview({E,rows,side,headers,comments,depth,rating,history,select,active,filterBy,temporary}){
+export function mountReview({E,rows,side,headers,comments,depth,rating,history,select,active,filterBy,temporary,walk}){
 
  const top=document.createElement("section"),body=document.createElement("section");
  top.className="lens";body.className="lens panel";body.id="reviewStory";
@@ -214,6 +214,8 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
 #gameReview .graph288 .bar{font-size:13px;justify-content:space-between;font-variant-numeric:tabular-nums}
 #gameReview .graph288 .trend{height:56px;color:color-mix(in srgb,#d29847 64%,currentColor);pointer-events:none}
 #gameReview .graph288 input{width:calc(100% - 24px);position:absolute;bottom:8px;left:12px;margin:0;height:56px;cursor:pointer;opacity:0}
+#gameReview .graph288 input::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:44px}
+#gameReview .graph288 input{appearance:none}
 #gameReview .graph288:focus-within{outline:2px solid currentColor}
 #gameReview .lens .day[hidden],#gameReview[data-review-tab]:not([data-review-tab=training]) :is(#decisionLab,.training288,#practice94),
 #gameReview[data-review-tab]:not([data-review-tab=insights]) :is(#report239,#reviewStory,#book141),
@@ -281,7 +283,10 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
  svg.setAttribute("viewBox","0 0 600 62");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("class","trend");svg.setAttribute("aria-hidden","true");
  const path=document.createElementNS(svg.namespaceURI,"polyline");
- path.setAttribute("points",[rows[0].before,...rows.map(r=>r.after)].map((n,i)=>600*i/rows.length+","+(31-28*Math.tanh(n/4))).join(" "));
+ const chartX=i=>rows.length===1?300:1+598*i/(rows.length-1);
+ const coords=rows.map((r,i)=>chartX(i)+","+(31-28*Math.tanh(r.after/4)));
+ if(rows.length===1)coords.unshift("0,"+(31-28*Math.tanh(rows[0].before/4)));
+ path.setAttribute("points",coords.join(" "));
  path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");path.setAttribute("vector-effect","non-scaling-stroke");svg.append(path);body.append(svg);
  put(body,"small","White above the line · Black below · Stockfish 19 at depth "+depth+" · Large scores compressed");
  if(first&&edge(first.before)!==edge(first.after))put(body,"p",color[first.side]+" played "+mark(first)+". The assessment went from "+edge(first.before)+" to "+edge(first.after)+". "+(first.best===first.san?"":first.best+" was the engine’s choice."));
@@ -355,11 +360,14 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  const slider=put(graph,"input");slider.type="range";slider.min="1";slider.max=String(rows.length);slider.step="1";
  slider.setAttribute("aria-label","Jump to move by evaluation");
  slider.onkeydown=e=>e.stopPropagation();
+ slider.style.touchAction="pan-y";
  let frame=0;
  slider.oninput=()=>{
   cancelAnimationFrame(frame);
   frame=requestAnimationFrame(()=>{if(active()&&graph.isConnected){open("overview");select(+slider.value-1,false)}});
  };
+ const continuation=button(top,"",()=>{if(active())walk(+continuation.dataset.ply,+continuation.dataset.step)});
+ continuation.hidden=true;
  const players=counts266(rows);
  top.classList.add("overview288");
  put(top,"strong","Game accuracy");
@@ -375,7 +383,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  const hint=put(top,"div",null,"hint288");
  const available=rows.some(r=>r.side===side);
  const drill=available?lesson253(rows,side,profile(rating,headers[side==="w"?"WhiteElo":"BlackElo"]).index,depth):null;
- hint.textContent=drill?.moments[0]?.question||drill?.drill||"Compare the move played with Stockfish’s first choice.";
+ hint.textContent=drill?.drill||"Compare the move played with Stockfish’s first choice.";
  const retry=()=>{
   const control=E("moment264")?.querySelector(".bar264 button");
   if(control&&!E("moment264").hidden)control.click();
@@ -398,12 +406,25 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  open("overview");
  return {
   open,
+  describe(i,mode,branch){
+   const r=rows[i];
+   continuation.hidden=true;
+   if(!r)return;
+   if(mode==="best"){
+    const k=Math.max(0,branch)+1;
+    if(branch<0)E("reason70").textContent=explain(r);
+    if(k<r.line.length){
+     continuation.textContent="Continue with "+r.line[k]+" →";
+     continuation.dataset.ply=i;continuation.dataset.step=k;continuation.hidden=false;
+    }
+   }
+  },
   update(i,filterSide="",category="All"){
    const r=rows[i];if(!r)return;
    delta.textContent=mark(r)+"   ·   "+swing(r);
    point.textContent=mark(r)+"  "+r.afterText;
    slider.value=String(i+1);slider.setAttribute("aria-valuetext",point.textContent);
-   cursor.setAttribute("x1",600*(i+1)/rows.length);cursor.setAttribute("x2",600*(i+1)/rows.length);
+   cursor.setAttribute("x1",chartX(i));cursor.setAttribute("x2",chartX(i));
    playerButtons.forEach((b,k)=>{b.disabled=k>0&&!players[k-1].all;b.setAttribute("aria-pressed",String(["","w","b"][k]===filterSide))});
   },
   clear(){

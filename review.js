@@ -133,7 +133,7 @@
         if(!temporary&&window.academyLocalProfile){
           try{history=JSON.parse(localStorage.getItem("gm84:"+window.academyLocalProfile+":coach254"))?.games||[]}catch{}
         }
-        lens=mountReview({E,rows,side,headers,comments,depth:analyzedDepth,history,active,temporary,filterBy:s=>applyFilter(s?'Player':'All',s),
+        lens=mountReview({E,rows,side,headers,comments,depth:analyzedDepth,history,active,temporary,walk,filterBy:s=>applyFilter(s?'Player':'All',s),
           rating:temporary?null:window.academyHome84?.rating,
           select(i,scroll=true){
             if(filter!=="All"||filterSide)applyFilter("All","",false);
@@ -146,6 +146,7 @@
             }
           }});
         lens.update(chosen,filterSide,filter);
+        lens.describe(chosen,mode,branch);
       }).catch(error=>console.warn("Game story unavailable",error));
       removePractice();
       const owner=report;
@@ -455,6 +456,7 @@
       E("reviewPosition").textContent=r.number+" "+r.san+" · "+m.san;
       E("reason70").textContent="Engine continuation after your move. Select Played to return.";
     }
+    lens?.describe(chosen,mode,branch);
     E("analysis70").dataset.grade = best ? "Best" : r.label || "";
     E("line70").hidden = pending;
     E("played70").textContent = "Played " + r.san;
