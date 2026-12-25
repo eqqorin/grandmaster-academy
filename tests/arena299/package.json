@@ -1,0 +1,17 @@
+{
+  "name":"gm-academy-arena","private":true,"type":"module","engines":{"node":">=24"},
+  "scripts":{
+    "start":"node --env-file=.env apps/game-server/server.ts",
+    "engine":"node packages/engine/install.js",
+    "dev":"npm run engine && vite apps/web",
+    "build":"npm run engine && tsc && vite build apps/web",
+    "test":"node --test tests/*.test.ts",
+    "audit":"node --env-file=.env apps/game-server/audit.ts",
+    "smoke":"node --env-file=.env tests/match.ts"
+  },
+  "dependencies":{
+    "@supabase/supabase-js":"^2.90.0","chess.js":"^1.4.0","postgres":"^3.4.7",
+    "react":"^19.2.0","react-dom":"^19.2.0","stockfish":"19.0.2","ws":"^8.18.3"
+  },
+  "devDependencies":{"@types/node":"^24","@types/ws":"^8","@types/react":"^19","@types/react-dom":"^19","vite":"^7.3.0","typescript":"^5.9.3"}
+}
