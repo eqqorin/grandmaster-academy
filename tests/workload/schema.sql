@@ -145,6 +145,15 @@ AS $function$
   select exists(select 1 from gma_access.staff where user_id=auth.uid())
 $function$
 ;
+CREATE OR REPLACE FUNCTION gma_access.readable_pupils()
+ RETURNS SETOF uuid
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+ select auth.uid() where gma_access.valid_user()
+$function$
+;
 CREATE OR REPLACE FUNCTION gma_access.readable_task_links()
  RETURNS SETOF uuid
  LANGUAGE sql
@@ -154,15 +163,6 @@ AS $function$
   select l.id from gma_access.links l
   where l.kind='coach' and l.adult_ok and l.pupil_ok
     and l.pupil in (select gma_access.readable_pupils())
-$function$
-;
-CREATE OR REPLACE FUNCTION gma_access.readable_pupils()
- RETURNS SETOF uuid
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO ''
-AS $function$
- select auth.uid() where gma_access.valid_user()
 $function$
 ;
 alter table gma_access.links enable row level security;

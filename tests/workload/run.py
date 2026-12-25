@@ -128,6 +128,9 @@ def bench(stage, size, rounds=8):
 
 assert sql("select current_database()='workload' and current_setting('server_version_num')::int/10000=17 and current_setting('plpgsql.check_asserts',true) is distinct from 'off';") == 't'
 sql(fixture('schema'))
+for block in sql(fixture('probes')).split('PROBE ')[1:]:
+    name, plan = block.split('\n', 1)
+    print('INDEX', name, name in plan, plan.splitlines()[0], flush=True)
 sql(fixture('seed'))
 for phase in ['before', 'after']:
     if phase == 'after':
