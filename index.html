@@ -772,12 +772,12 @@
    <div id="challenge240" data-layout="hero"><section id="inline240" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
                 <div class="mateRow">
                   <strong id="mateTitle">White to move · Mate in one</strong>
-                  <button type="button" data-appearance233 aria-label="Board, Pieces &amp; Sound">⚙</button><button id="hint240">Hint</button>
+                  <button type="button" data-appearance233 aria-label="Board, Pieces &amp; Sound">⚙</button><button id="hint240" type="button" aria-controls="mateStatus">Hint</button>
                 </div>
                 <div id="mateBoard" class="diagram86" role="group" aria-labelledby="mateTitle"></div>
                 <div class="mateRow">
                   <span id="mateStatus" role="status"></span>
-                  <button id="resetMate">Reset</button>
+                  <button id="resetMate" type="button" aria-controls="mateBoard mateStatus">Reset</button>
                 </div>
                 <div class="quick90">
                   <button id="heroNext291" type="button">Next lesson</button>
@@ -804,7 +804,7 @@
      <strong id="gm-turn">White to move</strong>
      <p id="gm-feedback" aria-live="polite"></p>
     </div>
-    <div class="actions"><button class="cta gold" id="gm-help">Show hint</button><button class="cta glass" id="gm-reset">Reset</button><button class="cta glass" id="gm-next">Next lesson</button></div>
+    <div class="actions"><button class="cta gold" id="gm-help" type="button" aria-controls="gm-feedback gm-board">Show hint</button><button class="cta glass" id="gm-reset" type="button" aria-controls="gm-board gm-feedback gm-promote">Reset</button><button class="cta glass" id="gm-next">Next lesson</button></div>
     <details class="extras272"><summary>More practice</summary><div><button data-lesson="5">Develop with tempo</button><button data-lesson="6">Claim an outpost</button><button data-lesson="7">Make a queen</button><button data-lesson="8">Fork on f7</button><button data-lesson="9">Spot the missed mate</button></div></details>
    </div>
    <div class="chess" dir="ltr"><div id="gm-board" role="group" aria-label="Practice board. White plays from the bottom." aria-describedby="gm-prompt"></div>
@@ -838,17 +838,20 @@
     </div>
   </div>
  </section>
- <section id="gm-approach" aria-labelledby="gm-process"><div class="shell spread">
-  <div><div class="kicker">How you improve</div><h2 id="gm-process">Give your next game<br><em>a purpose.</em></h2><a class="inline" href="/learning-approach/">See how lessons work</a></div>
-  <ol class="path"><li><h3>Pick one decision</h3><p>Pause before a move that surprised you. What did your opponent see that you missed?</p></li>
-<li><h3>Try another idea</h3><p>Play a different move and look for the strongest reply. Explain what your new move protects or threatens.</p></li>
-<li><h3>Test it in play</h3><p>Look for the same idea in a new position. After your next game, check whether you noticed it in time.</p></li></ol>
- </div></section>
- <section class="benefit269" aria-labelledby="gm-why"><div class="shell spread">
-  <div><div class="kicker">Why GM Academy</div><h2 id="gm-why">Your games shape<br><em>your lessons.</em></h2></div>
-  <div><p>Say a knight fork cost you a rook. In Game Review, go back one move and look for a square the knight could reach. My Coach helps you choose a practice theme from your games, so you can work on spotting the danger earlier.</p>
-  <div class="links269"><a href="/game-review/">Try a chess game review</a><a href="/features/">Explore the training tools</a></div></div>
- </div></section>
+ <section id="gm-approach" aria-labelledby="gm-process">
+  <div class="shell spread" id="benefits240">
+   <div>
+    <div class="kicker">How you improve</div>
+    <h2 id="gm-process">Give your next game<br><em>a purpose.</em></h2>
+    <button type="button" class="inline" id="coachLink240" data-visit="lesson86" aria-controls="review268">Try the guided review</button>
+   </div>
+   <ol class="path">
+    <li><h3>Find the turning point</h3><p>In Game Review, compare your move with Stockfish 19’s recommendation. What threat did you miss?</p></li>
+    <li><h3>Play for the save</h3><p>In Comeback Challenge, replay a loss against the engine. Can you hold a draw or even win?</p></li>
+    <li><h3>Train the pattern</h3><p>My Coach picks exercises from mistakes you make often. If a knight fork cost you a rook, practice spotting the fork a move earlier.</p></li>
+   </ol>
+  </div>
+ </section>
  <section class="shell levels272" aria-labelledby="levelTitle291">
   <div class="kicker">Your learning path</div>
   <h2 id="levelTitle291">Choose your level</h2>
@@ -901,22 +904,12 @@
       </div>
     </div>
     <div class="library268 shell86">
-      <details id="review268"><summary>Game Review &amp; Comeback Challenge</summary>
-        <section class="shell86 area90" id="benefits240" lang="en">
-        <div class="eyebrow86">How you improve</div>
-        <h2>Turn one mistake into your next lesson.</h2>
-        <div class="grid240">
-          <article><h3>Find the turning point</h3><p>See where the game changed. Compare your move with a Stockfish 19 recommendation in Game Review.</p></article>
-          <article><h3>Practice a better reply</h3><p>Replay a loss against Stockfish. Try to save the draw or turn the position around.</p></article>
-          <article><h3>Know what to work on</h3><p>Use My Coach to choose your next exercise based on patterns in your play.</p></article>
-        </div>
-        <button class="link86" id="coachLink240" data-visit="lesson86">Explore a sample game review</button>
-      </section>
+      <details id="review268">
+        <summary>Guided review · Scholar’s mate</summary>
         <div class="shell86 area90 guide86" id="lesson86" tabindex="-1">
         <div class="coaching86">
-          <div class="eyebrow86"><span data-t="coach">Personal coach</span></div>
           <h2><span data-t="save">Can you save the game?</span></h2>
-          <p><span data-t="lesson">Find the turning point in a loss. Replay it against Stockfish and try to win or draw.</span></p>
+          <p>Black to move. Which piece can protect f7 after 3. Bc4?</p>
           <div class="tabs90" role="group" aria-label="Demo">
             <button id="watch90" aria-pressed="true"><span data-t="review">Game review</span></button>
             <button id="retry90" aria-pressed="false"><span data-t="comeback">Comeback Challenge</span></button>
@@ -951,11 +944,10 @@
         </div>
       </div>
       </details>
-      <details><summary>Study guides and game review</summary>
+      <details><summary>Study guides and courses</summary>
         <div class="shell86 pathStrip" lang="en">
         <a class="courseLink" href="/chess-tactics-course/">Try a knight fork</a>
-        <a class="courseLink" href="/game-review/">Review your game and retry a critical move</a>
-        <a class="courseLink" href="/demo/">Review a finished game without signing up</a>
+        <a class="courseLink" href="/game-review/">Analyze your own game</a>
       </div>
         <section class="shell86 pathStrip" lang="en" aria-labelledby="month243">
           <h2 id="month243">Your first 30 days</h2>
@@ -999,7 +991,6 @@
           <div class="faq240">
             <details><summary>Why is the Academy free?</summary>We want anyone to be able to study chess. All training is free, with no ads, subscriptions or credit card. <a href="/about/">About the Academy</a></details>
             <details><summary>Do I need an account?</summary>Try the puzzle and guest practice right away. Players aged 13 and up can create an account for personalized training. Your first checkmate medal carries over when you sign in.</details>
-            <details><summary>What does the coach do?</summary>My Coach uses your play to recommend practice. Game Review uses Stockfish 19 to compare moves. You can replay the position yourself.</details>
           </div>
       </details>
     </div>
