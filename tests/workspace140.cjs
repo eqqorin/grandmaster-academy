@@ -690,7 +690,10 @@ async function check(browser,w,homeOnly=false,handoff=null){
       page.once('dialog',dialog=>dialog.dismiss());
       await page.getByRole('button',{name:'Resign',exact:true}).tap();
       assert.deepEqual(writes237,[]);
-      await page.locator('[data-draw-for=liveBoard]').tap();
+      assert.equal(await page.locator('#match [data-draw-for=liveBoard]').count(),0);
+      await page.locator('#boardPanel [data-appearance233]').tap();
+      await page.locator('#appearance233 [data-draw-for=liveBoard]').tap();
+      await page.locator('#appearance233').waitFor({state:'hidden'});
       await sq237('e2').tap();
       await sq237('e4').tap();
       assert.equal(await mark237(),'52-36');
