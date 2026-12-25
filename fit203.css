@@ -199,69 +199,6 @@ html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
 #boardPanel.mhNoLast #liveBoard .sq.last::before{display:none!important}
 #boardPanel.mhNoLast #liveBoard .sq.last:not(.selected){box-shadow:none!important}
 #boardPanel:has(#matchHeadMH:not([hidden])) .playerStrip > [data-appearance233]{display:none!important}
-#boardPanel{container-type:inline-size}
-@container(max-width:390px){
- #matchHeadMH .mhOdds{font-size:10px;gap:4px}
- #matchHeadMH strong{font-size:12px}
- #boardPanel #matchHeadMH .mhState{font-size:10px}
-}
-@container(max-width:340px){
- #matchHeadMH .mhOdds{flex-direction:column;gap:0}
- #matchHeadMH .mhOdds span{padding-block:0}
-}
-@media(orientation:portrait){
- html[data-play203] body main #online #match[data-fit203] > #boardPanel:has(#matchHeadMH:not([hidden])){--reserve:316px!important}
-}
-@media(orientation:landscape){
- html[data-play203] body main #online #match[data-fit203] > #boardPanel:has(#matchHeadMH:not([hidden])){--reserve:164px!important}
- html[data-play203] body main #online #match[data-fit203] > #boardPanel:has(#matchHeadMH:not([hidden])):has(.premoveBar:not([style*="display: none"])){--reserve:200px!important}
-}
-
-#boardPanel #matchHeadMH:not([hidden]) {
- display:flex; align-items:center; justify-content:space-between; min-width:0;
- gap:3px; height:46px; color:var(--ui-text,inherit);
- border-bottom:1px solid var(--ui-line,#8885); font:600 12px/1.25 system-ui;
- font-variant-numeric:tabular-nums;
-}
-#matchHeadMH[hidden],#mhMenu[hidden]{display:none!important}
-#boardPanel #matchHeadMH > button {
- display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
- min-width:0;min-height:44px;padding:0 3px;background:transparent;color:inherit;
- border:0;box-shadow:none;font:inherit;width:auto;white-space:nowrap;
-}
-#boardPanel #matchHeadMH > button:hover,#mhMenu label:hover {background:#8882}
-#boardPanel #matchHeadMH > button:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
-#boardPanel #matchHeadMH > button:last-of-type{align-items:center;flex:0 0 44px}
-#matchHeadMH strong{font-size:14px}
-#matchHeadMH button span{font-size:11px;opacity:.8}
-#matchHeadMH .mhOdds{display:flex;gap:clamp(4px,1vw,12px);white-space:nowrap}
-#matchHeadMH [data-sign="1"]{background:#18714a;color:white;padding:1px 3px;border-radius:4px}
-#matchHeadMH [data-sign="-1"]{background:#a33838;color:white;padding:1px 3px;border-radius:4px}
-#matchHeadMH .mhState{display:flex;align-items:center;gap:4px}
-#matchHeadMH .mhState:before{content:"";width:8px;height:8px;border-radius:50%;background:#e4aa43}
-#matchHeadMH :is([data-mode=live],[data-mode=polling]):before{background:#37bc7d}
-#matchHeadMH [data-mode=offline]:before{background:#e45c55}
-#matchHeadMH [data-mode=finished]:before{background:currentColor}
-#boardPanel #mhMenu{
- position:fixed;inset:auto 8px auto auto;z-index:1000;margin:0;padding:14px;
- width:min(290px,calc(100vw - 16px));max-height:calc(100dvh - 16px);
- overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
- background:var(--ui-panel,#292723);color:var(--ui-text,#fff);
- border:1px solid var(--ui-line,#8886);border-radius:14px;box-shadow:0 12px 36px #0005;
- font:500 14px/1.4 system-ui;text-align:left;
-}
-#mhMenu label{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0}
-#mhMenu input{width:19px;height:19px;accent-color:#269562}
-#mhMenu button{width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}
-#mhMenu .mhCopy{font:12px/1.4 monospace;user-select:all}
-#mhMenu p,#mhMenu output{font:12px/1.4 system-ui;color:inherit}
-#boardPanel.mhNoLegal .surface233 square.move-dest,
-#boardPanel.mhNoLast .surface233 square.last-move{visibility:hidden!important}
-#boardPanel.mhNoLegal #liveBoard .sq.legal::after,
-#boardPanel.mhNoLegal #liveBoard .sq.legal::before,
-#boardPanel.mhNoLast #liveBoard .sq.last::before{display:none!important}
-#boardPanel.mhNoLast #liveBoard .sq.last:not(.selected){box-shadow:none!important}
-#boardPanel:has(#matchHeadMH:not([hidden])) .playerStrip > [data-appearance233]{display:none!important}
 #matchHeadMH{container-type:inline-size}
 @container(max-width:390px){
  #matchHeadMH .mhOdds{font-size:10px;gap:4px}
