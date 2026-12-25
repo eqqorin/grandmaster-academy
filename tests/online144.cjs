@@ -71,7 +71,10 @@ async function main(){
           const body=req.postDataJSON();
           if(['lobby','read','move','offer','accept','decline','resign','cancel','rematch','queue'].includes(body.op)){
             if(body.op==='read'&&who===white&&holdReads)await readGate;
+            // Intercepted requests bypass Chrome's link throttling.
+            if (!transfer) await new Promise(resolve=>setTimeout(resolve,300));
             const reply=await rpc(who,body);
+            if (!transfer) await new Promise(resolve=>setTimeout(resolve,300));
             if(body.op==="read"&&!reply.error)readCounts.set(who,(readCounts.get(who)||0)+1);
             if(body.op==='queue'){
               queueWrites.push({who,reply});
@@ -92,15 +95,27 @@ async function main(){
         return send([]);
       });
       const page=await ctx.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>{errors.push(e.message);console.log('page error',e.stack)});
+      const started=Date.now();
+      const throttle=async()=>{
+        const session=await ctx.newCDPSession(page);
+        await session.send('Emulation.setCPUThrottlingRate',{rate:4});
+        await session.send('Network.enable');
+        await session.send('Network.emulateNetworkConditions',{
+          offline:false,latency:180,downloadThroughput:187500,uploadThroughput:62500
+        });
+      }
       const url=origin+'/?go=online';await page.goto(transfer?origin+'/':url);
       if(transfer){
         await page.locator('#start78').filter({hasText:'Return to Game'}).click();
       }
-      await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});
+      try {await page.locator('#liveBoard [data-square=e2]').waitFor({state:'visible'});}
+      catch(err){console.log('Startup',await page.evaluate(()=>({status:document.querySelector('#startup234 p')?.textContent,net:document.getElementById('netState')?.textContent,last:[...document.head.scripts||document.head.querySelectorAll('script[src]')].slice(-3).map(s=>s.src),mounted:window.academyViews?.current,live:window.inMatch})));throw err;}
       await page.locator('#liveBoard [tabindex="0"]').waitFor({state:'visible'});
       assert.equal(await page.locator('#liveBoard [tabindex="0"]').count(),1);
       assert.deepEqual(onlineLoads,['?v=125'],'one shared live client per tab');
       assert.equal(await page.evaluate(()=>window.academySound.pack()),'Academy Hall');
+      console.log('Board ready ms',Date.now()-started,{touch,transfer});
+      if(touch&&!transfer)await throttle();
     const layout=await page.evaluate(()=>{
         const b=document.querySelector('#liveBoard').getBoundingClientRect();
         const p=document.querySelector('.matchDesk191').getBoundingClientRect();
@@ -190,6 +205,21 @@ async function main(){
     assert.equal(writes.length,2);
     await w.ctx.setOffline(false);
     await w.page.waitForFunction(()=>document.getElementById('matchConnection146').dataset.state==='polling'&&document.getElementById('liveBoard').getAttribute('aria-disabled')==='false');
+    console.log('PASS offline recovery with 600ms added RPC delay');
+    for(const [width,height] of [[768,1024],[1024,768],[390,844]]){
+      await b.page.setViewportSize({width,height});
+      await b.page.waitForFunction(()=>{
+        const board=document.querySelector('#liveBoard').getBoundingClientRect();
+        const panel=document.querySelector('.matchDesk191').getBoundingClientRect();
+        return board.width>250 && Math.abs(board.width-board.height)<2 &&
+          board.left>=-1 && board.right<=innerWidth+1 &&
+          document.documentElement.scrollWidth<=innerWidth+2 &&
+          (panel.top>=board.bottom-2 || panel.left>=board.right-2);
+      });
+      await notation(b,'e5');
+      console.log('PASS resize',width,height);
+    }
+    await b.page.setViewportSize({width:768,height:1024});
     const tail=[[w,b,'d1h5','Qh5'],[b,w,'b8c6','Nc6'],[w,b,'f1c4','Bc4'],[b,w,'g8f6','Nf6'],[w,b,'h5f7','Qxf7#']];
     for(const [actor,other,uci,san] of tail){
       await move(actor,uci);await notation(actor,san);await notation(other,san);
