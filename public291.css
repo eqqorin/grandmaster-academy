@@ -21,7 +21,10 @@
     display:grid;place-content:center;padding:0;width:42px;height:44px;min-height:44px;
     border:0;background:none;box-shadow:none;color:inherit;cursor:pointer
   }
-  .navToggle291 span {width:21px;height:2px;background:currentColor;box-shadow:0 7px,0 -7px}
+  body.gm-public header .headerrow .navToggle291 > span {
+    display:block;width:21px;height:2px;min-height:0;padding:0;margin:0;border:0;
+    background:currentColor;box-shadow:0 7px,0 -7px;border-radius:1px
+  }
   body.gm-public header .headerrow #nav {display:none}
   body.gm-public header .headerrow #nav.open291 {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;
@@ -34,7 +37,7 @@
   body.gm-public header #nav.open291 summary {display:none}
   body.gm-public header .headerrow #nav.open291 a {
     display:flex;align-items:center;min-width:0;min-height:46px;height:auto;
-    padding:8px 0;border-bottom:1px solid #ffffff20;font:550 .98rem/1.35 var(--gm-sans,system-ui);
+    padding:8px 0;border-bottom:1px solid #ffffff20;font:550 .98rem/1.35 GM268Sans,system-ui;
     white-space:normal;color:#fff
   }
 }
@@ -102,3 +105,5 @@ body #setPassword291 {width:min(92vw,420px);padding:24px;background:#fffdf8;colo
 #setPassword291::backdrop {background:#0009}
 body #setPassword291 :is(input,button) {display:block;width:100%;min-height:44px;margin:10px 0;font-size:16px}
 body.locked81>dialog:is(#support291,#setPassword291)[open] {display:block!important}
+body.gm-public main .practice291 :is(p,a) {font-family:GM268Sans,system-ui,sans-serif}
+body.gm-public main .practice291 h2 {font-family:GM268Serif,Georgia,serif}

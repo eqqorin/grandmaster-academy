@@ -118,6 +118,8 @@ function openSupport(topic='General Feedback',initial=''){
         body:JSON.stringify({category,message,reply_email,page_url,user_id:user?.id||null})
       });
       if(!response.ok)throw Error(response.status===401?'session':'request');
+      // Finish the empty PostgREST response before allowing navigation.
+      await response.text().catch(()=>{});
       form.reset();
       form.hidden=true;
       status.textContent='Message sent. Thank you for helping improve GM Academy.';

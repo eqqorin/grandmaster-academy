@@ -21,7 +21,7 @@ async function check(browser,width,provider,rating){
         return route.fulfill({path:file});
       return route.fulfill({status:404});
     }
-    const send=json=>route.fulfill({json,headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"POST, GET, OPTIONS, PATCH"}});
+    const send=json=>route.fulfill({json,headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":req.headers()["access-control-request-headers"]||"authorization,apikey,content-type,prefer","Access-Control-Allow-Methods":"POST, GET, OPTIONS, PATCH"}});
     if(req.method()==="OPTIONS")return send({});
     if(key==="academy_landing240")return send({test:{kind:"headline",a:1,b:2,id:1},games:4});
     if(key==="academy_event240"){events.push(req.postDataJSON());return send({})}
@@ -114,6 +114,9 @@ async function check(browser,width,provider,rating){
     await p.check("[name=age13]");
     await p.click("#profile81 [type=submit]");
     await p.locator("#setupStatus81").filter({hasText:"unavailable"}).waitFor();
+    // Let both member reads finish before intentionally tearing down this document.
+    // Reloading during cross-origin requests can report a spurious access failure in WebKit.
+    const firstRead=p.waitForResponse(r=>r.request().method()==="GET" && new URL(r.url()).pathname==="/rest/v1/first_mates");
     await p.fill("#name81","NewKnight");
     await p.click("#profile81 [type=submit]");
     if(provider==="google"){
@@ -125,6 +128,9 @@ async function check(browser,width,provider,rating){
     await p.waitForSelector(home);
     assert.equal(p.url(),root);
     assert.deepEqual(writes[1],{player_name:"NewKnight",starting_rating:rating,age_13_plus:true});
+    const medalResponse=await firstRead;
+    assert.equal(medalResponse.status(),200);
+    await medalResponse.finished();
     await p.reload();
     await p.waitForSelector(home);
     assert.equal(writes.length,provider==="google"?3:2);
