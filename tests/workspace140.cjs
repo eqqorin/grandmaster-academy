@@ -308,8 +308,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     assert.equal(await page.evaluate(()=>academyViews.getElementById('playerRegion').options.length),1);
     // Keep orientation and breakpoint changes in a separate browser context.
     // The study/coach flow still runs at every original, fixed viewport.
-    await require('./chat-quick.cjs')(browser);
-  if(process.env.LAYOUT201){
+    if(process.env.LAYOUT201){
       await require('./layout201.cjs')(page,w,fit,errors,value=>{fixtureAdmin=value});
       return;
     }
@@ -1656,6 +1655,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
 (async()=>{const safari=process.env.ENGINE==='webkit';
 const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
 try{
+  await require('./chat-quick.cjs')(browser);
   if(process.env.LAYOUT201){
     await require('./public-search.cjs')(browser);
     for(const w of safari?[390,1280]:[320,768,1440])await check(browser,w);
