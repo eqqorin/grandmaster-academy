@@ -818,6 +818,7 @@ function showGame(next, latency, measurement={}) {
     changed = switched || game.version !== next.version;
   if (changed) {
     syncBoard(next);
+    browsing=null;
     if (switched) liveRoot.querySelector(".mateCrown")?.remove();
     lastHintRead = -Infinity;
   }
@@ -916,13 +917,7 @@ function showGame(next, latency, measurement={}) {
       if(prepared)materialFrame=requestAnimationFrame(renderMaterial);
       else renderMaterial();
     }
-    el("liveMoves").textContent = notation.join(" ");
-    // Reading scrollHeight here forced a layout before the premove could go out.
-    cancelAnimationFrame(scrollMovesFrame);
-    scrollMovesFrame = requestAnimationFrame(() => {
-      const moves = el("liveMoves");
-      if (game?.id === next.id) moves.scrollTop = moves.scrollHeight;
-    });
+    renderScore();
   }
   if (game.waiting) {
     el("opName").textContent="Waiting for opponent";
@@ -1161,12 +1156,75 @@ function playComputer(){
   el("arena").scrollIntoView({block:"start"});
 }
 el("instantAI").onclick=el("galleryAI").onclick=playComputer;
+// Browsing uses a detached position. Clocks and game actions still use board.
+let browsing = null;
+const score = el("liveMoves");
+score.setAttribute("role","group");
+score.setAttribute("aria-label","Game moves");
+const returnButton = button(score.previousElementSibling,"Back to live",()=>jumpToMove(notation.length-1));
+returnButton.type="button";
+returnButton.hidden=true;
+const heading = document.createElement("span");
+heading.className="scoreHeading";
+heading.innerHTML="<span>#</span><span>White</span><span>Black</span>";
+
+function jumpToMove(index){
+  if (!game || preview || !confirmedMoves[index]) return;
+  cancelPickup();
+  selected="";
+  pre.waiting(false);
+  pre.clear();
+  browsing = index===notation.length-1 ? null :
+    {index, position:new Chess(confirmedMoves[index].after)};
+  paint();
+  window.material85?.("live",browsing ? confirmedMoves.slice(0,index+1) : confirmedMoves,
+    game.side,browsing?.position || board);
+  markScore(index);
+  score.querySelector('[aria-current="step"]')?.focus({preventScroll:true});
+}
+function markScore(index){
+  returnButton.hidden=!browsing;
+  returnButton.textContent=game.result ? "Latest position" : "Back to live";
+  score.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const active=score.querySelector('[data-ply="'+index+'"]');
+  active?.setAttribute("aria-current","step");
+  cancelAnimationFrame(scrollMovesFrame);
+  if(active) scrollMovesFrame=requestAnimationFrame(()=>{
+    const box=score.getBoundingClientRect(), cell=active.getBoundingClientRect();
+    const top=box.top+heading.offsetHeight;
+    if(cell.top<top) score.scrollTop+=cell.top-top;
+    else if(cell.bottom>box.bottom) score.scrollTop+=cell.bottom-box.bottom;
+  });
+}
+let renderedNotation;
+function renderScore(){
+  if(renderedNotation!==notation){
+    renderedNotation=notation;
+    score.replaceChildren(heading);
+  }
+  for(let i=score.childElementCount-1;i<notation.length;i++){
+    const number=Math.floor(i/2)+1;
+    const san=notation[i].replace(/^\d+\. /,"");
+    const cell=button(score,san,()=>jumpToMove(i));
+    cell.type="button";
+    cell.dataset.ply=i;
+    cell.setAttribute("aria-label",number+". "+(i%2?"Black":"White")+" "+san);
+    if(!(i%2)){
+      const label=document.createElement("span");
+      label.textContent=number+". ";
+      label.setAttribute("aria-hidden","true");
+      cell.prepend(label);
+    }
+  }
+  markScore(notation.length-1);
+}
+
 let matingPreview=false;
 function paint() {
-  const position = preview || board;
+  const position = browsing?.position || preview || board;
   if(!position)return;
   const root = el("liveBoard"),
-    last = preview ? previewMove : game.moves.at(-1);
+    last = browsing ? game.moves[browsing.index] : preview ? previewMove : game.moves.at(-1);
   const flipped = game.side === "b";
   if (root.dataset.orientation !== String(flipped) || root.children.length !== 64) {
     root.replaceChildren();
@@ -1175,7 +1233,7 @@ function paint() {
   el("upgrade").replaceChildren();
   const targets = selected ? choices : [];
   const from = last?.slice(0,2), to = last?.slice(2,4);
-  if (!game.result) root.querySelector(".mateCrown")?.remove();
+  if (browsing || !game.result) root.querySelector(".mateCrown")?.remove();
   for (let i = 0; i < 64; i++) {
     const j = game.side === "b" ? 63 - i : i,
       s = "abcdefgh"[j % 8] + (8 - (j >> 3)),
@@ -1205,15 +1263,16 @@ function paint() {
     if (b.className !== squareClass) b.className = squareClass;
   }
   window.ground233?.(root,position,flipped,{from,to},{
-    locked:!live(),passthrough:live() && position.turn()!==game.side,
+    locked:!!browsing || !live(),passthrough:!browsing && live() && position.turn()!==game.side,
     selected:position.turn()===game.side ? pre.source() || selected : ""
   });
-  window.academyMark(root,lastPlayed,preview?"":lastBrilliant);
+  window.academyMark(root,browsing ? confirmedMoves[browsing.index] : lastPlayed,preview || browsing ? "" : lastBrilliant);
   // Results come from the server. Avoid generating all legal moves on each repaint.
-  if(!live() || (preview&&matingPreview))pre.waiting(false);
+  if(browsing || !live() || (preview&&matingPreview))pre.waiting(false);
   else if(position.turn()!==game.side)pre.waiting(true);
 }
 function sendMove(m) {
+  if(browsing)return;
   const at=performance.now();
   if (inputBlocked() || preview || !live() || board.turn() !== game.side || !canSend()) return;
   // Both input paths supply a legal verbose chess.js Move. Drop stale
@@ -1265,6 +1324,7 @@ function takeReply() {
   return reply;
 }
 function pressSquare(square) {
+  if(browsing)return null;
   if (!live() || !visible || inputBlocked()) return null;
   const g = preview || board, own = g.get(square)?.color === game.side;
   const waiting = g.turn() !== game.side;
@@ -1283,6 +1343,7 @@ function pressSquare(square) {
   return context;
 }
 function releaseSquare(start, square) {
+  if(browsing)return;
   if (!live() || !visible || inputBlocked() || start.id !== game.id || start.side !== game.side) return;
   const g = preview || board, p = g.get(start.from);
   const delta = game.moves.length + Number(!!preview) - start.ply;
@@ -1309,6 +1370,7 @@ function releaseSquare(start, square) {
   tap(square);
 }
 function tap(square) {
+  if(browsing)return;
   if(inputBlocked())return;
   if(live() && (preview||board).turn()!==game.side){
     return pre.tap(preview||board,game.side,square,game.moves.length+(preview?2:1));
