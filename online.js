@@ -1160,9 +1160,13 @@ function scheduleClock299(){
   const delay = playing && left > 0
     ? Math.min(200, Math.ceil(left % step || step))
     : playing || preview ? 200 : 750;
-  setTimeout(scheduleClock299, delay);
+  if (delay !== cadence299) {
+    clearInterval(timer299);
+    cadence299 = delay;
+    timer299 = setInterval(scheduleClock299, delay);
+  }
 }
-setTimeout(scheduleClock299, 200);
+let cadence299 = 200, timer299 = setInterval(scheduleClock299, cadence299);
 function playComputer(){
   if (window.inMatch || game?.waiting || busy) return;
   if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;
