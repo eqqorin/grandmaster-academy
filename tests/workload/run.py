@@ -9,7 +9,7 @@ from pathlib import Path
 from queue import Queue
 
 ROOT = Path(__file__).parent
-MIGRATION = Path('supabase/migrations/20261225041500_academy_workload.sql').read_text()
+MIGRATION = Path('supabase/migrations/20261225034942_academy_workload.sql').read_text()
 PSQL = ['psql', '-XqAtw', '-h', '127.0.0.1', '-p', '5432', '-U', 'postgres',
         '-d', 'workload', '-v', 'ON_ERROR_STOP=1']
 POOL = 16
