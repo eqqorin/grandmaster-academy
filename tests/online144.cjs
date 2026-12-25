@@ -105,6 +105,20 @@ async function main(){
         });
       }
       const url=origin+'/?go=online';await page.goto(transfer?origin+'/':url);
+      if(touch&&!transfer){
+        const report=async()=>console.log('Mobile loading diagnostics',await page.evaluate(()=>({
+          screen:document.body.innerText.slice(0,200),
+          slow:performance.getEntriesByType('resource').sort((a,b)=>b.duration-a.duration).slice(0,8).map(r=>[new URL(r.name).pathname,Math.round(r.duration),r.transferSize])
+        })));
+        try{await page.locator('#liveBoard [data-square=e2]').waitFor({timeout:18000})}
+        catch(error){
+          if(error.name!=='TimeoutError')throw error;
+          console.warn('FAIL initial 18s board wait; measuring eventual availability');
+          await report();
+          await page.locator('#liveBoard [data-square=e2]').waitFor({timeout:60000});
+        }
+        await report();
+      }
       if(transfer){
         await page.locator('#start78').filter({hasText:'Return to Game'}).click();
       }
