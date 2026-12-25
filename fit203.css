@@ -98,9 +98,7 @@ html[data-play203] body main [data-fit203="drill"] > .playArea78 {--reserve:178p
     white-space:normal; overflow-wrap:anywhere; line-height:1.15; font-size:14px;
     touch-action:manipulation;
   }
-  body #online #match #gameActions[data-live-key148]:not([data-live-key148=""]) > button:last-child {
-    border-color:#cd7068!important;
-  }
+
 }
 
 body > #closeMatch297:not([hidden]) {
@@ -152,4 +150,64 @@ html[data-play203] body #online #match[data-fit203] #upgrade:not(:empty) {
 }
 @media(orientation:landscape) {
   html[data-play203] body main #online #match[data-fit203] > #boardPanel:has(.premoveBar:not([style*="display: none"])) {--reserve:154px!important}
+}
+
+/* The primary row stays together when daily and postgame actions wrap. */
+body #online #match #gameActions:has(> .matchBar) {
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:center;
+  min-width:0;
+  gap:6px;
+}
+body #online #match #gameActions > .matchBar {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  flex:0 0 100%;
+  width:100%;
+  min-width:0;
+  gap:clamp(4px,1vw,9px);
+  container-type:inline-size;
+}
+body #online #match #gameActions > .matchBar > button {
+  box-sizing:border-box;
+  width:100%!important;
+  min-width:0!important;
+  min-height:46px;
+  margin:0;
+  padding:5px 2px;
+  font-size:clamp(12px,4cqi,15px);
+  font-weight:650;
+  line-height:1.15;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  border:1px solid var(--ui-line,#857f75);
+  border-radius:10px;
+  background:var(--ui-panel,#292723);
+  color:var(--ui-text,#fff);
+  touch-action:manipulation;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+body #online #match #gameActions .matchBar button[data-control=resign]:enabled {
+  background:#9c3036;
+  border-color:#ba494e;
+  color:#fff;
+}
+body #online #match #gameActions .matchBar button:is([data-control=accept],[data-control=rematch]):enabled {
+  background:#e9c77d;
+  color:#241c10;
+  border-color:#e9c77d;
+}
+body #online #match #gameActions .matchBar button:disabled {opacity:.5;cursor:not-allowed}
+body #online #match #gameActions .matchBar button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+@media(hover:hover) and (pointer:fine) {
+  body #online #match #gameActions .matchBar button:enabled:hover {
+    transform:translateY(-2px);
+    box-shadow:0 4px 9px #0003;
+    border-color:currentColor;
+  }
+}
+body #online #match #gameActions .matchBar button:enabled:active {transform:scale(.97)}
+@media(prefers-reduced-motion:reduce) {
+  body #online #match #gameActions .matchBar button {transition:none!important;transform:none!important}
 }

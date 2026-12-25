@@ -87,6 +87,7 @@ function audioMode(match){
 }
 function inputBlocked(){return connection.blocked(game?.id,navigator.onLine!==false)}
 function updateConnection(){
+  syncMatchBar();
   const panel=el("matchConnection146");
   if(!panel)return;
   const next=connection.describe(game?.id,{reachable:navigator.onLine!==false,stream:online,
@@ -201,6 +202,51 @@ function button(parent, text, fn) {
   parent.append(b);
   return b;
 }
+// Keep the same buttons mounted during live polls and ordinary moves.
+function matchBar(actions, state, act) {
+  const finished = !!state.result;
+  const bar = document.createElement("div");
+  bar.className = "matchBar";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Match controls");
+  actions.prepend(bar);
+
+  function control(label, kind, handler) {
+    const node = button(bar, label, handler || null);
+    node.type = "button";
+    node.dataset.control = kind;
+    node.disabled = !handler;
+    if (handler) node.dataset.matchWrite = "";
+    return node;
+  }
+
+  control("Resign", "resign", finished ? null : () => {
+    if (confirm("Resign this game?")) act("resign");
+  });
+  if (!finished && state.offer === "received") {
+    control("Accept draw", "accept", () => act("accept"));
+    control("Decline draw", "decline", () => act("decline"));
+  } else {
+    if (!finished && state.offer === "sent")
+      control("Withdraw draw", "withdraw", () => act("decline"));
+    else control("Offer draw", "draw", finished ? null : () => act("offer"));
+    control("Rematch", "rematch", finished ? () => act("rematch") : null);
+  }
+  const settings = button(bar, "Settings", null);
+  settings.type = "button";
+  settings.dataset.appearance233 = "";
+  settings.title = "Board, pieces and sound";
+  syncMatchBar();
+}
+
+function syncMatchBar() {
+  const locked = navigator.onLine === false || (live() && inputBlocked()) ||
+    !!queued || (busy && runningOp !== "read");
+  for (const node of el("gameActions")?.querySelectorAll("[data-match-write]") || []) {
+    if (node.disabled !== !!locked) node.disabled = !!locked;
+  }
+}
+
 export async function request(op, args = {}, controller = new AbortController()) {
   const token = (op === "move" && currentAccess()) || await access(),
     headers = { apikey: publishable, "Content-Type": "application/json" };
@@ -462,6 +508,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
   }
   runningOp = op;
   busy = true;
+  syncMatchBar();
   poll.cancel();
   const seq = epoch,
     start = performance.now(),
@@ -603,6 +650,7 @@ async function run(op, args = {}, reconnect = false, afterCancel = null) {
     busy = false;
     const pending = queued;
     queued = null;
+    syncMatchBar();
     if (pending && (pending.op!=="cancel" || (pending.args.id===game?.id && game.waiting && !game.result)) &&
         (visible || (trackingSearch() && pending.op==="cancel")) && pending.epoch === epoch) {
       pre.clear();
@@ -968,7 +1016,7 @@ function showGame(next, latency, measurement={}) {
   const priorCancel = !switched && publicSearch99(game) && actions.querySelector("[data-cancel99]");
   if (!priorCancel && !keepLiveControls) actions.replaceChildren();
   if(game.seconds>=86400 && !game.result && !keepLiveControls)button(actions,"Back to Daily games",()=>run("lobby"));
-  const act=op=>{if(game?.id===next.id){if(live()&&inputBlocked()){status("Reconnect to confirm the position first.");return;}run(op,{id:game.id,version:game.version});}};
+  const act=op=>{if(game?.id===next.id && actions.dataset.liveKey148===controlsKey){if(live()&&inputBlocked()){status("Reconnect to confirm the position first.");return;}run(op,{id:game.id,version:game.version});}};
   if (!game.waiting || game.invited || game.result || game.kind !== "friend") {
     el("sharing").hidden = true;
     el("shareUrl").value = "";
@@ -1000,7 +1048,7 @@ function showGame(next, latency, measurement={}) {
         alternate: ["New game", () => run("lobby")],
         extra: game.rated ? (d >= 0 ? "+" : "") + d + " " + (game.pool || "Academy") + " Elo" : "",
       });
-      button(actions, "Offer rematch", () => act("rematch"));
+      matchBar(actions, game, act);
       if (game.moves.length) button(actions, "Review game", review);
       button(actions, "Save PGN", download);
       if(game.moves.length)window.dispatchEvent(new CustomEvent("completed68",{detail:{game,actions}}));
@@ -1039,17 +1087,7 @@ function showGame(next, latency, measurement={}) {
     el("gameStatus").textContent =
       (board.turn() === myColor ? "Your move" : "Opponent’s move") +
       (board.isCheck() ? " · Check" : "");
-    if (!keepLiveControls) {
-    if (game.offer === "received") {
-      button(actions, "Accept draw", () => act("accept"));
-      button(actions, "Decline draw", () => act("decline"));
-    } else if (game.offer === "sent")
-      button(actions, "Withdraw draw", () => act("decline"));
-    else button(actions, "Offer draw", () => act("offer"));
-    button(actions, "Resign", () => {
-      if (confirm("Resign this game?")) act("resign");
-    });
-    }
+    if (!keepLiveControls) matchBar(actions, game, act);
   }
   tick();
   return prepared;
@@ -1419,12 +1457,14 @@ window.addEventListener("visit", ({ detail }) => {
   }
 });
 window.addEventListener("offline",()=>{
+  syncMatchBar();
   if(live()){
     restrictUntilSnapshot();
     status("Offline. Server clock continues; reconnect to sync the game.");
   }
 });
 window.addEventListener("online", () => {
+  syncMatchBar();
   if(live())restrictUntilSnapshot();
   nextSocketAt = 0;
   searchBadge();
