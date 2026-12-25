@@ -55,6 +55,11 @@ async function main(){
         const send=(json,status=200)=>route.fulfill({json,status,headers});
         if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
         if(!url.hostname.endsWith('.supabase.co'))return route.abort();
+        if(url.pathname.endsWith('/academy_chat113') && req.method()==='POST' && req.postDataJSON().op==='person'){
+          const {handle}=req.postDataJSON().payload;
+          return send({handle,rating:handle===paired.white?1521:1498,status:'playing',region:'US',
+            verified_fide_title:handle===paired.white?'FM':null,title:'GM'});
+        }
         if(url.pathname.endsWith('/academy_admin_summary'))return send(staff.enabled?{
           role:'admin',online:2,members:2,playing:0,waiting:0,newAccounts:0,synced:0,accounts:2,profiles:2,saved:0,
           results:{today:1,total:1,rated:1,draws:0,mates:1,timeouts:0}
@@ -103,6 +108,20 @@ async function main(){
       assert.ok(layout.square&&layout.scroll<=layout.width+2,'Match board or page overflows');
       if(touch)assert.ok(layout.panel.top>=layout.board.bottom-2,'Touch controls overlap board');
       else assert.ok(layout.panel.left>=layout.board.right-2,'Match room overlaps board');
+      await page.locator('#opName .signal301[data-state="playing"]').waitFor();
+      for(const [seat,side] of [['myName',who===white?'w':'b'],['opName',who===white?'b':'w']]){
+        const id=page.locator('#'+seat+'[data-side="'+side+'"]');
+        await id.locator('.flag80').waitFor();
+        assert.equal(await id.locator('.name301').textContent(),side==='w'?paired.white:paired.black);
+        assert.equal(await id.locator('.elo301').textContent(),side==='w'?'1521':'1498');
+        assert.deepEqual(await id.locator('.badge301').allTextContents(),side==='w'?['FM']:[]);
+        assert.ok(await id.locator('.face113').isVisible());
+        assert.ok(await id.evaluate(n=>{
+          const rect=n.getBoundingClientRect(),clock=n.parentElement.querySelector('output').getBoundingClientRect();
+          return rect.left>=0 && clock.right<=innerWidth+1 && (rect.bottom<=clock.top+1 || rect.right<=clock.left+1);
+        }),'Player identity overlaps its clock');
+      }
+      console.log('PASS identities, colors, flags, verified badge, presence and clock layout',touch?'touch':'desktop');
       fs.mkdirSync('test-artifacts',{recursive:true});
       await page.screenshot({path:'test-artifacts/match-desk-'+(touch?'mobile':'desktop')+'.png',fullPage:true,animations:'disabled'});
       if(transfer)return {ctx,page,url,touch,staff};
@@ -173,6 +192,11 @@ async function main(){
     const tail=[[w,b,'d1h5','Qh5'],[b,w,'b8c6','Nc6'],[w,b,'f1c4','Bc4'],[b,w,'g8f6','Nf6'],[w,b,'h5f7','Qxf7#']];
     for(const [actor,other,uci,san] of tail){
       await move(actor,uci);await notation(actor,san);await notation(other,san);
+      if(uci!=='h5f7')for(const client of [actor,other]){
+        const clock=client===actor?'opTime':'myTime';
+        await client.page.waitForFunction(id=>document.getElementById(id).classList.contains('running') &&
+          document.querySelectorAll('#boardPanel .playerStrip output.running').length===1,clock);
+      }
       if(uci==='d1h5')await w.page.waitForFunction(()=>/Last move [0-9]+ ms/.test(document.getElementById('connectionDetail146').textContent));
     }
     assert.equal(await b.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
