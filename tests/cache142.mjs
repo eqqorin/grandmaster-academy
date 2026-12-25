@@ -1,3 +1,4 @@
+import {compact, sheets} from '../styles122.mjs';
 // Exercise the real worker with a synthetic cache and fake network.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -75,7 +76,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('first-mate291.js')&&read('account.js').includes('first-mate291.js'));
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['support291.js','public291.css','home268.css?v=291','home268.js?v=293','base122.css?v=273','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
+  for(const asset of ['support291.js','public291.css','home268.css?v=317','home268.js?v=293','base122.css?v=317','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
@@ -101,8 +102,12 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(read('index.html').includes('href="/friends266.css?v=267"'));
   assert.ok(read('navigation.js').includes('friendsTab266')&&read('community.js').includes('friends266.js'));
   assert.ok(member.includes('id="weeklyShortcut265"')&&files.includes('engage265.js')&&read('dashboard.js').includes('studyLink265'));
-  assert.ok(installed.includes('features123.css?v=281')&&html.includes('features123.css?v=281'));
-  assert.ok(read('features123.css').includes(read('unread124.css')));
+  assert.ok(installed.includes('features123.css?v=317')&&html.includes('features123.css?v=317'));
+  assert.ok(read('features123.css').includes(compact(read('unread124.css'))));
+  for(const [file,css] of sheets())assert.equal(read(file),css,file+' must exactly match its sources');
+  for(const asset of ['academy122.css?v=317','community122.css?v=317','assets/review86.png?v=317']){
+    assert.ok(files.includes(asset)&&html.includes(asset),asset);
+  }
   assert.ok(files.includes('move-coach.js?v=176')&&read('arena.js').includes('move-coach.js?v=176'));
   assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
   assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));

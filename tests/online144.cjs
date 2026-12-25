@@ -449,9 +449,14 @@ async function main(){
     await bar.getByText('Resign',{exact:true}).click();
     await other.page.locator('#mateResult[open]').waitFor();
     assert.match((await rpc(1,{op:'read',id:last.id})).result,/^(1-0|0-1)$/);
-    await other.page.keyboard.press('Escape');
-    assert.ok(await bar.getByText('Resign',{exact:true}).isDisabled());
-    await bar.getByText('Rematch',{exact:true}).click();
+    const result=other.page.locator('#mateResult[open]');
+    assert.equal(await result.locator('#mateHeading').innerText(),'You lost');
+    if(stress)await result.locator('[aria-describedby="rematchNote"]').click();
+    else {
+      await other.page.keyboard.press('Escape');
+      assert.ok(await bar.getByText('Resign',{exact:true}).isDisabled());
+      await bar.getByText('Rematch',{exact:true}).click();
+    }
     await other.page.getByText('Waiting for rematch',{exact:true}).first().waitFor();
     await actions(other).getByText('Cancel',{exact:true}).click();
     await actions(other).getByText('Back to lobby',{exact:true}).waitFor();

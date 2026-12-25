@@ -29,7 +29,7 @@ const groups={
     "lobby-speed123.css", "profiles124.css", "coach124.css", "royal124.css", "portraits124.css", "unread124.css", "fair126.css", "reddit127.css", "apple129.css", "server130.css", "safety131.css"
   ]
 };
-function compact(css) {
+export function compact(css) {
   // Keep descendant spaces, calc operators, strings, escapes and attribution intact.
   return css.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\\.|[ \t\r\n\f]+/g,
     (token, i) => {
