@@ -35,9 +35,22 @@ async function check(browser,w,homeOnly=false,handoff=null){
   account289.weeks??=new Map();account289.links??=new Set();
   await page.routeWebSocket(/.*/, ws=>{
     if(!handoff?.live||!ws.url().includes('/realtime/v1/websocket'))return ws.close();
-    ws.onClose(()=>account289.links.delete(ws));
+    ws.onClose(()=>{
+      account289.links.delete(ws);
+      if(handoff.practice?.get(page)===ws)handoff.practice.delete(page);
+    });
     ws.onMessage(raw=>{
       const msg=JSON.parse(raw);
+      if(handoff.practice && msg.topic.startsWith('realtime:practice282-') && msg.event==='phx_join'){
+        assert.equal(msg.topic,'realtime:practice282-'+handoff.row.id);
+        handoff.practice.set(page,ws);
+        ws.send(JSON.stringify({topic:msg.topic,event:'phx_reply',ref:msg.ref,payload:{status:'ok',response:{}}}));
+        return;
+      }
+      if(handoff.practice && msg.event==='heartbeat'){
+        ws.send(JSON.stringify({topic:msg.topic,event:'phx_reply',ref:msg.ref,payload:{status:'ok',response:{}}}));
+        return;
+      }
       if(msg.topic!=='realtime:review-plans289')return ws.close();
       if(msg.event==='phx_join'){
         const filters=msg.payload.config.postgres_changes;
@@ -1700,6 +1713,41 @@ try{
     const handoff={};
     for(const width of [1366,390,1366])await check(browser,width,false,handoff);
     console.log('PASS practice game PC to mobile to PC with independent stores');
+    // Additional connected case. Intercept only transport and use the actual
+    // client socket handler, move controls, revision read and board renderer.
+    const linked={live:true,practice:new Map()};
+    const first=await check(browser,1366,false,linked);
+    const second=await check(browser,390,false,linked);
+    try{
+      const poll=page=>page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/academy_board280')&&
+        r.request().method()==='POST'&&!!r.request().postDataJSON().previous&&!r.request().postDataJSON().ticket,{timeout:8000});
+      await first.page.locator('#ahistory').filter({hasText:'e5'}).waitFor();
+      for(const [writer,reader,san,sq,piece] of [
+        [second,first,'Nf3','f3','White knight'],[first,second,'Nc6','c6','Black knight']
+      ]){
+        // Start immediately after the reader's periodic check. A healthy
+        // connection polls every 2400 ms, so require an earlier refresh.
+        await poll(reader.page);
+        assert.equal(linked.practice.size,2);
+        const t0=Date.now();
+        await writer.page.locator('#entryField167').fill(san);
+        await writer.page.locator('#entrySubmit167').click();
+        await writer.page.locator('#ahistory').filter({hasText:san}).waitFor();
+        await writer.page.locator('#arenaSave280').filter({hasText:/^Saved ·/}).waitFor();
+        const next=poll(reader.page);
+        linked.practice.get(reader.page).send(JSON.stringify({topic:'realtime:practice282-'+linked.row.id,
+          event:'broadcast',payload:{event:'refresh',type:'broadcast',payload:{}}}));
+        await next;
+        const elapsed=Date.now()-t0;
+        assert.ok(elapsed<2200,'Refresh must precede the next routine poll: '+elapsed);
+        await reader.page.locator('#aboard [data-square="'+sq+'"][aria-label="'+sq+' '+piece+'"]').waitFor();
+        await reader.page.locator('#ahistory').filter({hasText:san}).waitFor();
+        console.log('SOCKET325',san,reader.page.viewportSize().width,elapsed);
+      }
+      assert.deepEqual(linked.row.board.moves,['e2e4','e7e5','g1f3','b8c6']);
+      assert.deepEqual([...first.errors,...second.errors],[]);
+      console.log('PASS practice refresh broadcasts on mobile and desktop');
+    }finally{await first.context.close();await second.context.close()}
     // The socket is deliberately unavailable here. Both boards stay open.
     const live={live:true};
     const desktop=await check(browser,1366,false,live);
@@ -1712,22 +1760,49 @@ try{
         await client.page.locator('#entryField167').fill(san);
         await client.page.locator('#entrySubmit167').click();
       };
-      await sees(desktop,'e5');
+      // Compare the actual accessible squares in both independent stores to
+      // chess.js. A new history line alone cannot prove the board caught up.
+      const {Chess}=await import('../assets/chess.mjs');
+      const reference=new Chess();
+      const names={k:'king',q:'queen',b:'bishop',n:'knight',r:'rook',p:'pawn'};
+      const compareBoards=async san=>{
+        reference.move(san);
+        const expected=reference.board().flat().filter(Boolean).map(p=>
+          p.square+' '+(p.color==='w'?'White ':'Black ')+names[p.type]).sort();
+        for(const client of [desktop,mobile]){
+          const cells=await client.page.locator('#aboard [data-square]').evaluateAll(ns=>
+            ns.map(n=>[n.dataset.square,n.getAttribute('aria-label')]));
+          assert.equal(cells.length,64);
+          assert.equal(new Set(cells.map(([sq])=>sq)).size,64);
+          for(const [sq,label] of cells){
+            assert.match(sq,/^[a-h][1-8]$/);
+            if(!reference.get(sq))assert.equal(label,sq+' empty');
+          }
+          assert.deepEqual(cells.map(([,label])=>label).filter(v=>/ (White|Black) /.test(v)).sort(),expected,
+            'Rendered practice position after '+san+' at '+client.page.viewportSize().width);
+        }
+        assert.deepEqual(live.row.board.moves,reference.history({verbose:true}).map(m=>m.lan));
+        console.log('SYNC325 both boards and saved moves',san,expected.length);
+      };
+      reference.move('e4');
+      await sees(desktop,'e5');await compareBoards('e5');
       live.stall=mobile.page;
-      await play(mobile,'Nf3');await sees(desktop,'Nf3');
-      await play(desktop,'Nc6');await sees(mobile,'Nc6');
+      await play(mobile,'Nf3');await sees(desktop,'Nf3');await compareBoards('Nf3');
+      await play(desktop,'Nc6');await sees(mobile,'Nc6');await compareBoards('Nc6');
       assert.equal(live.stall,null);
       assert.deepEqual(live.row.board.moves,['e2e4','e7e5','g1f3','b8c6']);
       await mobile.context.setOffline(true);
       await play(desktop,'Bb5');
       await desktop.page.waitForFunction(()=>document.getElementById('arenaSave280')?.textContent.startsWith('Saved ·'));
-      await mobile.context.setOffline(false);await sees(mobile,'Bb5');
+      await mobile.context.setOffline(false);await sees(mobile,'Bb5');await compareBoards('Bb5');
       for(const [i,san] of ['a6','Bc4','d6','Nxe5','dxe5','Qh5','h6','Qxf7'].entries()){
         const from=i%2?desktop:mobile,to=i%2?mobile:desktop;
         await play(from,san);
         if(san!=='Qxf7')await sees(to,san);
         else await to.page.waitForFunction(()=>document.getElementById('astatus')?.textContent.includes('wins by checkmate'));
+        await compareBoards(san);
       }
+      assert.ok(reference.isCheckmate());
       assert.equal(live.row.board.finished,true);
       assert.equal(live.row.board.moves.length,13);
       assert.deepEqual([...desktop.errors,...mobile.errors],[]);

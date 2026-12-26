@@ -415,7 +415,7 @@
     ["Compete & Analyze","analysis","analysisBoard"]
   ];
   const categoryFor=id=>{
-    if(id==="circle")return "circle";
+    if(["circle","progress","account"].includes(id))return id;
     const index=groups.findIndex(([,ids])=>ids.includes(id));
     return routes[index]?.[2];
   };
@@ -451,6 +451,8 @@
   account.setAttribute("aria-label","My account");
   account.id="myAccount78";
   account.classList.add("join77");
+  progress.dataset.route="progress";
+  account.dataset.route="account";
   actions.append(progress,find,account);
   const utilities=element("div","utilities78");
   brandButton.after(rail,utilities,actions);
@@ -474,8 +476,13 @@
   function markRoute(id) {
     if(id==="home")brandButton.setAttribute("aria-current","page");
     else brandButton.removeAttribute("aria-current");
+    // Reused menu entries live in a fragment between visits.
+    for(const button of buttons){
+      if(button.dataset.page===id)button.setAttribute("aria-current","page");
+      else button.removeAttribute("aria-current");
+    }
     const route = categoryFor(id);
-    for (const b of [...rail.querySelectorAll("[data-route]"),friends]) {
+    for (const b of [...rail.querySelectorAll("[data-route]"),friends,progress,account]) {
       b.classList.toggle("active",b.dataset.route===route);
       if (b.dataset.route === route) b.setAttribute("aria-current","page");
       else b.removeAttribute("aria-current");

@@ -118,7 +118,7 @@ async function directory(page,w,member) {
 async function menus(page,w,routes) {
   const open=async id=>{
     const item=page.locator((w<=720?'.royal-bottom':'.rail77')+' [data-destination="'+id+'"]');
-    await item.click();
+    if(w<=720)await item.tap();else await item.click();
     const group=page.locator('#tools62[open] #nav [data-group][open]');
     await group.waitFor();
     const menu=await inspect(page,'#tools62','menu '+id);
@@ -138,9 +138,75 @@ async function menus(page,w,routes) {
   }
   const visit=async id=>{
     await open(contents.get(id));
-    await page.locator('#tools62 [data-group][open] [data-page="'+id+'"]').click();
+    const choice=page.locator('#tools62 [data-group][open] [data-page="'+id+'"]');
+    if(w<=720)await choice.tap();
+    else await choice.click();
     await page.locator('#tools62[open]').waitFor({state:'detached'});
   };
+  // Exercise the actual entry points as well as the direct route sweep.
+  const mounted=async id=>{
+    // A fitted mobile board intentionally replaces the navigation. Check
+    // that the actual board is present, then use the player's exit control.
+    const full=page.getByRole('button',{name:'Full page',exact:true});
+    if(await full.isVisible()){
+      const section=page.locator('main > section#'+id);
+      const board=section.locator('[data-fit203] .board:visible').first();
+      console.log('FIT325',id,await section.evaluate(root=>[...root.querySelectorAll('.board,[data-fit203]')].map(b=>[b.id,b.className,b.dataset.fit203,b.clientWidth,b.clientHeight])));
+      await board.waitFor({state:'visible'});
+      assert.equal(await board.locator('[data-square]').count(),64,id+' fitted squares');
+      assert.ok(await board.evaluate(b=>b.clientWidth>100 && b.clientHeight>100));
+      if(w<=720)await full.tap();else await full.click();
+      await page.getByRole('button',{name:'Fit board',exact:true}).waitFor();
+      await page.locator('.royal-bottom').waitFor({state:'visible'});
+      if(id==='variants'||id==='vision'){
+        const fit=page.getByRole('button',{name:'Fit board',exact:true});
+        await fit.tap();
+        await board.waitFor({state:'visible'});
+        assert.equal(await board.locator('[data-square]').count(),64);
+        await full.tap();
+        await fit.waitFor({state:'visible'});
+        await page.locator('.royal-bottom').waitFor({state:'visible'});
+      }
+      console.log('FULLPAGE325',w,id);
+    }
+    await page.locator('main > section#'+id).waitFor({state:'visible',timeout:4500});
+    assert.deepEqual(await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)),[id]);
+    assert.equal(await page.locator('#tools62[open]').count(),0);
+  };
+  const selected=async wanted=>{
+    const active=await page.locator('button[data-route][aria-current="page"]').evaluateAll(ns=>ns.map(n=>n.dataset.route));
+    assert.deepEqual(active,wanted?[wanted]:[]);
+  };
+  for(const [selector,id] of [['#progress227','progress'],['#myAccount78','account'],['#friendsTab266','circle'],['.homeLink77','home']]){
+    const button=page.locator(selector);
+    if(w<=720)await button.tap();else await button.click();
+    await mounted(id);
+    await selected(id==='home'?null:id);
+    assert.equal(await button.getAttribute('aria-current'),'page');
+  }
+  const visited=[],failures=[];
+  for(const [id,group] of contents){
+    if(actions.includes(id))continue;
+    try{
+      await visit(id);
+      console.log('DEST325',w,id,await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)));
+      await mounted(id);
+      await selected(id==='circle'?'circle':group);
+      visited.push(id);
+    }catch(error){
+      failures.push([id,error.message.slice(0,350)]);
+      console.error('MENU FAILURE',w,id,error.message.slice(0,350));
+      await page.keyboard.press('Escape');
+      await page.evaluate(()=>window.page('home'));
+    }
+  }
+  assert.deepEqual(failures,[]);
+  assert.equal(visited.length,32);
+  await open(contents.get('activity66'));
+  assert.deepEqual(await page.locator('#tools62 [data-page][aria-current="page"]').evaluateAll(ns=>ns.map(n=>n.dataset.page)),['activity66']);
+  await page.keyboard.press('Escape');
+  await page.locator('#tools62[open]').waitFor({state:'detached'});
+  console.log('PASS signed-in header, all 32 menu routes and current location',w);
   for(const [id,selector] of [['friend','#alternatives214[open]'],['leaders221','#results214[open]'],['custom','#custom119[open]'],['guided','#arena'],['stockfish','#arena']]){
     await page.evaluate(()=>window.page('home'));
     await visit(id);

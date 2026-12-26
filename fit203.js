@@ -178,12 +178,18 @@ function setupMatchRoom300(match,desk){
     sync();
     if (expanded) toggle.scrollIntoView({block:"center"});
     else window.scrollTo(0,0);
+    if(!toggle.hidden)toggle.focus({preventScroll:true});
   };
   const observer = new MutationObserver(sync);
   for (const node of (globalThis.academyViews ?? document).querySelectorAll('body,main > section,#match,#rushMode'))
     observer.observe(node,{attributes:true,attributeFilter:['class','hidden','disabled','data-focus84']});
+  // Member routes are parked in a document fragment between visits.
+  // Watch the mount point and the drill roots themselves. A main > selector
+  // misses parked drills, which replace their layout on each visit.
   const drillObserver=new MutationObserver(sync);
-  for (const section of (globalThis.academyViews ?? document).querySelectorAll('main > .extra78'))
+  const main=document.querySelector('main');
+  if(main)drillObserver.observe(main,{childList:true});
+  for(const section of (globalThis.academyViews ?? document).querySelectorAll('section.extra78'))
     drillObserver.observe(section,{childList:true});
   const rush = (globalThis.academyViews ?? document).getElementById('rushBoard');
   if (rush) observer.observe(rush,{childList:true});

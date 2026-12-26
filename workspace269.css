@@ -824,3 +824,14 @@ body.gm-member.member94[data-ui] main #homePreview184 button:focus-visible,
  body.gm-member-home #home #dashboard62 #welcome269:has(+ *){display:none!important}
  body.gm-member-home #home #dashboard62 .playStage184 .preview184{width:min(100%,max(224px,calc(100svh - 330px)))!important;margin-top:6px!important}
 }
+
+/* Current destinations keep their marker when the navigation moves below the board. */
+body.gm-member.member94 .academy-install-bar :is(#myAccount78,#progress227)[aria-current="page"],
+body.gm-member.member94 #tools62 #nav button[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 2px;
+}
+body.gm-member.member94[data-ui] #adminPanel #publicInbox291 summary {
+  font-family: var(--gm-serif) !important;
+}
