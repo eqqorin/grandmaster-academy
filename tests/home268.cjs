@@ -56,7 +56,7 @@ module.exports = async function homepage(browser, width) {
     }
     assert.equal(await page.locator('h1:visible').count(), 1);
     const headline = home.locator('#gm-title');
-    assert.equal((await headline.innerText()).replace(/\s+/g, ' ').trim(), 'Master Your Chess. Unlock Your Potential.');
+    assert.equal((await headline.innerText()).replace(/\s+/g, ' ').trim(), 'Turn your last mistake into your next lesson.');
     const lines = await headline.locator('#promise240 > span, #promise240 > em').evaluateAll(nodes =>
       nodes.map(node => {
         const box = node.getBoundingClientRect(), hero = node.closest('.hero').getBoundingClientRect();
@@ -71,6 +71,10 @@ module.exports = async function homepage(browser, width) {
     const shape = await board.boundingBox();
     assert.ok(shape.width >= 235 && Math.abs(shape.width - shape.height) < 3, JSON.stringify(shape));
     await fits('Homepage');
+    assert.equal(await home.locator('.intro .benefits').isVisible(),true);
+    await click(home.locator('.intro a[href="#gm-challenge"]'));
+    assert.ok(await home.locator('#gm-challenge').evaluate(el=>document.activeElement===el));
+    assert.ok(await home.locator('#mateBoard').evaluate(el=>el.getBoundingClientRect().top>=0));
     fs.mkdirSync('test-artifacts', {recursive:true});
     await page.screenshot({path: 'test-artifacts/home268-' + width + '.jpg', quality: 84, animations:'disabled'});
     const paths=home.locator('.levelList272');

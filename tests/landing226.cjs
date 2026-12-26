@@ -103,12 +103,20 @@ module.exports = async function landingDialogs(browser, width) {
     assert.equal(await page.locator('#mateBoard').evaluate(b=>getComputedStyle(b).touchAction),'none');
     for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
     assert.equal(await invite.locator('a').getAttribute('href'),'/?join=1');
-    assert.match(await invite.innerText(),/Nice find! Create a free account to save your streak and unlock your 30-day plan/);
+    assert.match(await invite.innerText(),/Nice find! Try another lesson or save your medal/);
     assert.ok(await page.locator('#heroNext291').isEnabled());
     await page.locator('#resetMate').click();
     assert.equal(await invite.count(),0);
     for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
     assert.equal(await invite.count(),1);
+    await page.evaluate(()=>sessionStorage.setItem('gm-access-restricted131','1'));
+    try{
+      await invite.getByRole('checkbox').check();
+      assert.ok(await invite.locator('.save323').isDisabled());
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('gm-pending-mates291')),null);
+    } finally {
+      await page.evaluate(()=>sessionStorage.removeItem('gm-access-restricted131'));
+    }
     await page.keyboard.press('Escape');
     await dialogs.waitFor({state:'detached'});
     await page.locator('#casual227').click();
