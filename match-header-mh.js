@@ -16,8 +16,8 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
       <output></output><p></p>
       <label>Game sounds<input type="checkbox"></label>
       <label>Coordinates<input type="checkbox"></label>
-      <label>Legal moves<input type="checkbox" checked></label>
-      <label>Last move<input type="checkbox" checked></label>
+      <label>Legal moves<input type="checkbox" autocomplete="off" checked></label>
+      <label>Last move<input type="checkbox" autocomplete="off" checked></label>
       <label>Premoves<input type="checkbox" checked></label>
       <button type="button" data-mh-appearance>Board, pieces &amp; sound</button>
     </div>`;
@@ -61,8 +61,22 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
     control.value=coords.checked?"on":"off";
     control.dispatchEvent(new Event("change",{bubbles:true}));
   };
-  legal.onchange=()=>panel.classList.toggle("mhNoLegal",!legal.checked);
-  last.onchange=()=>panel.classList.toggle("mhNoLast",!last.checked);
+  // Restore only presentation. Never replay a change event or touch the move queue.
+  const owner=window.academyLocalProfile;
+  const member=typeof owner==="string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(owner);
+  function visual(field,name,hiddenClass){
+    const key=member ? "gm-match-visual-v1:"+owner+":"+name : null;
+    const apply=()=>panel.classList.toggle(hiddenClass,!field.checked);
+    field.checked=true;
+    if(key)try{field.checked=window.localStorage.getItem(key)!=="0"}catch{/* use the default */}
+    apply();
+    field.onchange=()=>{
+      apply();
+      if(key)try{window.localStorage.setItem(key,field.checked?"1":"0")}catch{/* page only */}
+    };
+  }
+  visual(legal,"legal","mhNoLegal");
+  visual(last,"last","mhNoLast");
   pre.onchange=()=>setPre(pre.checked);
   copy.onclick=async()=>{
     const current=id;
