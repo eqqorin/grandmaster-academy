@@ -59,7 +59,7 @@ const headline=title.innerHTML, intro=root.querySelector('.intro > p'), descript
 function locale(){
  const code=document.documentElement.lang||'en';
  if(!title.firstElementChild)return;
- if(code.split('-')[0]==='en'){title.innerHTML=headline;intro.textContent=description;return}
+ if(code.split('-')[0]==='en'){if(title.innerHTML!==headline)title.innerHTML=headline;if(intro.textContent!==description)intro.textContent=description;return}
  const t=window.publicLocale90?.t;
  if(!t)return;
  const first=document.createElement('span'),last=document.createElement('em');

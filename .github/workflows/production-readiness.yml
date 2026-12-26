@@ -26,6 +26,7 @@ jobs:
             if [[ "$device" == desktop ]]; then opts+=(--preset=desktop); fi
             "$RUNNER_TEMP/audit/node_modules/.bin/lighthouse" http://127.0.0.1:8080/ "${opts[@]}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/$device.json" --quiet
             node -e 'const r=require(process.argv[1]); if(r.runtimeError)throw Error(r.runtimeError.message); console.log(process.argv[2],Object.fromEntries(Object.entries(r.categories).map(([k,c])=>[k,c.score])),Object.fromEntries(["largest-contentful-paint","total-blocking-time","cumulative-layout-shift","total-byte-weight","unused-javascript","unused-css-rules"].map(k=>[k,r.audits[k]?.displayValue]))); if(!r.categories.performance.score)process.exit(1)' "$RUNNER_TEMP/$device.json" "$device"
+            node -e 'const a=require(process.argv[1]).audits; console.log("Paint",a["first-contentful-paint"].displayValue,a["speed-index"].displayValue,a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.selector);console.log("Startup requests",a["network-requests"].details.items.filter(x=>x.url.startsWith("http://127.0.0.1:8080/")).map(x=>[x.url.split("/").pop(),Math.round(x.transferSize/1024),Math.round(x.networkEndTime)]));console.log("Long tasks",a["long-tasks"]?.details?.items?.slice(0,6).map(x=>[x.url?.split("/").pop(),Math.round(x.duration)]))' "$RUNNER_TEMP/$device.json"
           done
       - uses: actions/upload-artifact@v4
         if: always()

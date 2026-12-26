@@ -11,7 +11,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 const files = [
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
-  "home268.css?v=317", "home268.js?v=293", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
+  "home268.css?v=317", "home268.js?v=324", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
@@ -60,7 +60,7 @@ const files = [
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123", "vitals282.mjs", "assets/web-vitals282.mjs",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
-  "journey123.js?v=170", "landing86.js?v=291", "languages90.json?v=105",
+  "journey123.js?v=170", "landing86.js?v=324", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
