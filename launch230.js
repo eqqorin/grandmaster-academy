@@ -38,7 +38,7 @@ window.firstMate291=(anchor,move)=>{
   const card=document.createElement('aside');
   card.className='mateInvite291';
   card.setAttribute('role','status');
-  card.textContent='Nice find! Create a free account to save your streak and unlock your 30-day plan';
+  card.textContent='Nice find! Try another lesson or save your medal.';
   const link=document.createElement('a');
   link.href='/?join=1';
   link.textContent='Create Free Account';
@@ -48,10 +48,27 @@ window.firstMate291=(anchor,move)=>{
     document.getElementById('join240').click();
   };
   const status=document.createElement('small');
-  card.append(document.createElement('br'),link,status);
+  const save=document.createElement('button');
+  save.type='button';
+  save.className='save323';
+  save.textContent='Save medal · 13+';
+  status.textContent='Save your move, medal and time under a temporary ID for 30 days. Sign in on this tab to link it.';
+  save.onclick=async()=>{
+    if(save.disabled||window.academyLocalProfile!=='guest')return;
+    save.disabled=true;
+    status.textContent='Saving medal…';
+    let saved=false;
+    try{
+      const medals=await import('./first-mate291.js');
+      if(!card.isConnected||window.academyLocalProfile!=='guest')return;
+      saved=await medals.recordMate(move);
+    }catch{}
+    if(!card.isConnected)return;
+    save.disabled=!!saved;
+    save.textContent=saved?'Medal saved':'Retry save · 13+';
+    status.textContent=saved?'First checkmate medal earned.':'Save not confirmed. Stay on this tab and retry when connected.';
+  };
+  card.append(status,save,link);
   anchor.after(card);
   import('./growth240.js').then(m=>m.log('prompt')).catch(()=>{});
-  import('./first-mate291.js').then(m=>m.recordMate(move)).catch(()=>false).then(saved=>{
-    status.textContent=saved?'First checkmate medal earned.':'First checkmate medal earned. Sign in on this tab to sync.';
-  });
 };

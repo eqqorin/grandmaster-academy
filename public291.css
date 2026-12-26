@@ -107,3 +107,52 @@ body #setPassword291 :is(input,button) {display:block;width:100%;min-height:44px
 body.locked81>dialog:is(#support291,#setPassword291)[open] {display:block!important}
 body.gm-public main .practice291 :is(p,a) {font-family:GM268Sans,system-ui,sans-serif}
 body.gm-public main .practice291 h2 {font-family:GM268Serif,Georgia,serif}
+
+/* Public reading and board controls. Keep the playable surface independent of prose. */
+body.gm-public main :is(.help323,.next323),body.gm-public main .lead323 {
+  min-width:0;max-width:65ch;overflow-wrap:anywhere;line-height:1.55
+}
+body.gm-public main :is(.help323,.next323) {
+  grid-column:1/-1;box-sizing:border-box;width:100%;margin:24px auto;padding:clamp(16px,3vw,28px);
+  border:1px solid #705b39;border-radius:14px;background:#211f1b;color:#faf7ef;text-align:left
+}
+body.gm-public main .help323 :is(h2,p) {color:inherit;line-height:1.5}
+body.gm-public main .next323 span {display:block;font:600 .9rem/1.5 GM268Sans,system-ui;color:#d3cdc1}
+body.gm-public main .next323 a {display:inline-flex;align-items:center;min-height:44px;color:#f2c572;text-decoration:underline;text-underline-offset:4px}
+#landing86 #academy268 .intro .benefits {display:block!important;font-size:.9rem;line-height:1.45}
+#landing86 #academy268 .intro .benefits a {color:#f2c572;text-decoration:underline}
+#landing86 #academy268 #gm-challenge {scroll-margin-block-start:90px}
+#landing86 #academy268 .intro #promise240 {white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+#landing86 #academy268 .intro .actions .cta {min-height:46px;font-size:1rem}
+#landing86 #academy268 #gm-guest #gm-join {min-height:44px}
+#landing86 .mateInvite291 button.save323 {
+  display:block;min-height:44px;padding:8px 14px;margin:8px 0;color:#17130b;background:#f2c572;
+  font:700 15px/1.4 GM268Sans,system-ui;border:1px solid transparent;border-radius:8px;cursor:pointer
+}
+#landing86 .mateInvite291 button.save323:disabled {cursor:default;background:#d3cdc1}
+#landing86 .mateInvite291 small {display:block;line-height:1.45}
+#landing86 .mateInvite291 a {display:inline-flex;align-items:center;min-height:44px}
+#landing86 #academy268 :is(a,button,summary):focus-visible,
+body.gm-public :is(a,button,summary):focus-visible,
+#landing86 #academy268 #gm-challenge:focus-visible {
+  outline:3px solid #f2c572;outline-offset:2px;box-shadow:0 0 0 6px #17130b
+}
+#landing86 #academy268 #mateBoard button:focus-visible {outline-offset:-4px;box-shadow:inset 0 0 0 6px #17130b}
+@media(max-width:735px){
+  #landing86 #academy268 .intro .actions {display:flex;flex-flow:row wrap;justify-content:center;gap:8px}
+  #landing86 #academy268 .intro .actions .cta {width:auto;min-width:0;flex:1 1 120px;font-size:15px;padding-inline:6px}
+  #landing86 #academy268 .intro #promise240 {font-size:clamp(28px,7.7vw,36px)!important}
+  #landing86 #academy268 .intro .benefits {margin:8px 0 0}
+  #landing86 #academy268 .intro > p {font-size:1rem;line-height:1.45}
+  #landing86 #academy268 .intro .actions .cta.glass {background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+  body.gm-public main :is(.help323,.next323) {font-size:16px}
+  body :is(#ageGate131,#credentials) input {font-size:16px}
+  body dialog:has(#ageGate131) {max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.gm-public :is(.next323,.help323),#landing86 #academy268 .intro .cta {transition:none;animation:none}
+}
+@media(forced-colors:active) {
+  #landing86 #academy268 :focus-visible,body.gm-public :focus-visible {outline-color:Highlight!important}
+  #landing86 .mateInvite291 button.save323 {border-color:ButtonText}
+}

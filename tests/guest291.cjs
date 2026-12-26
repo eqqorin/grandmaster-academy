@@ -73,6 +73,12 @@ module.exports=async function guestJourney(browser,width=390){
       assert.equal(await mate.evaluate(el=>getComputedStyle(el).touchAction),'none');
       for(const sq of ['h5','f7'])await mate.locator('[data-at="'+sq+'"] button').click();
       const card=p.locator('#inline240 .mateInvite291');
+      const save=card.getByRole('button',{name:'Save medal · 13+'});
+      await save.waitFor();
+      assert.deepEqual(saved,[]);
+      assert.equal(requests.some(([path])=>path==='/auth/v1/signup'),false);
+      assert.equal(await p.evaluate(()=>sessionStorage.getItem('gm-pending-mates291')),null);
+      await save.click();
       await card.locator('small').filter({hasText:/earned\.$/}).waitFor();
       assert.deepEqual(saved,[{auth:'Bearer '+token,rows:[{solution:'h5f7'}]}]);
       assert.equal(await p.evaluate(()=>window.academyLocalProfile),'guest');

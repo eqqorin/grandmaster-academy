@@ -48,7 +48,7 @@ test('First puzzle uses the new script even while the old worker controls naviga
   await send('install');
   // v290 precached /launch230.js without the medal handler. An exact URL match
   // would let that old script win before the replacement worker takes control.
-  const script='launch230.js?v=292';
+  const script='launch230.js?v=323';
   for(const page of ['index.html','demo/index.html','puzzle/index.html']){
     const refs=[...read(page).matchAll(/<script[^>]+src="\/(launch230\.js[^"]*)"/g)];
     assert.deepEqual(refs.map(m=>m[1]),[script],page);
@@ -76,7 +76,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('first-mate291.js')&&read('account.js').includes('first-mate291.js'));
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['support291.js','public291.css','home268.css?v=317','home268.js?v=293','base122.css?v=317','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
+  for(const asset of ['support291.js','public291.css?v=323','home268.css?v=317','home268.js?v=293','base122.css?v=317','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){

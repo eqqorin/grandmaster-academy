@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "322";
+const cacheName = prefix + "323";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,13 +9,13 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css","support291.js",
+  "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
   "home268.css?v=317", "home268.js?v=293", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
   "growth240.css","growth240.js","options240.js","plan240.js",
-  "assets/ground233.js?v=318","assets/ground233.css?v=234","launch230.js?v=292","launch230.css","board-motion.js","move-guides225.js?v=318","move-guides225.css?v=318",
+  "assets/ground233.js?v=318","assets/ground233.css?v=234","launch230.js?v=323","launch230.css","board-motion.js","move-guides225.js?v=318","move-guides225.css?v=318",
   "auth220.html", "member220.html", "setup220.html",
   "member269.js?v=293","home208.js?v=210","layout206.css?v=236","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css?v=219",
