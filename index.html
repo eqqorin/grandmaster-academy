@@ -17,7 +17,8 @@
   /><meta name="theme-color" content="#0d0d0c" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta
+  /><link rel="preload" as="font" type="font/woff2" href="/assets/gm268-dm-sans-normal.woff2" crossorigin media="(max-width:730px)">
+  <meta
     name="description"
     content="Solve a mate in one, then learn how to turn a missed move into your next lesson. Try free puzzles and guided game review with no ads or subscriptions."
   /><link rel="manifest" href="app.webmanifest?v=276" /><link
@@ -200,17 +201,14 @@ body.visit86 #landing86 #study268 {content-visibility:auto;contain-intrinsic-siz
 @media print {body.visit86 #landing86 :is(#gm-curriculum,#gm-students,#gm-approach,#study268) {content-visibility:visible}}
 </style>
 <style>
-/* Use device type on compact screens. No font swap while choosing a move. */
+/* Compact screens need only the body typeface for the first puzzle.
+   Keep the serif character with a local family until opening a dialog. */
 @media (max-width:730px){
- body.visit86 #landing86,body.visit86 #landing86 :is(.gmFoot269,#academy268,#final268,#study268,#bar90){
-  --a268-serif:Georgia,serif;--gm-serif:Georgia,serif;--gm-sans:Arial,sans-serif;--sans:Arial,sans-serif;
+ body.visit86 #landing86 :is(.gmFoot269,#academy268,#final268,#study268,#bar90){
+  --a268-serif:Georgia,serif;--gm-serif:Georgia,serif;
  }
- body.visit86 #landing86 :is(#academy268,#final268,#study268,#bar90),
- body.visit86 #landing86 :is(#academy268,#final268,#study268,#bar90) :where(p,div,span,a,button,summary,select,strong,small,b,label){font-family:Arial,sans-serif}
- body.visit86 #landing86 :is(#academy268,#final268) summary::after,body.visit86 #landing86 #study268 .library268>details>summary,body.visit86 #landing86 #bar90 .links86{font-family:Arial,sans-serif}
- body.visit86 #landing86{font-family:Arial,sans-serif}
- body.visit86 #landing86 dialog{--gm-sans:GM268Sans,Arial,sans-serif;--gm-serif:GM268Serif,Georgia,serif;--sans:var(--gm-sans)}
- body.visit86 #landing86 #academy268 :is(.brand,.brand span,h1,h1 span,h1 em,h2,h3,blockquote){font-family:Georgia,serif!important}
+ body.visit86 #landing86 dialog{--gm-serif:GM268Serif,Georgia,serif}
+ body.visit86 #landing86 #academy268 :is(.brand,h1,h1 em,h2,h3,blockquote){font-family:Georgia,serif!important}
 }
 @media screen and (scripting:enabled){
  body.visit86 #landing86 #gm-curriculum[data-art-pending] .art{background-image:none}

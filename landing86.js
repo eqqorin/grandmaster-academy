@@ -144,13 +144,17 @@
   function fill(board,fen,move,black,coords=true){
     const position=fen.replaceAll("/","").replace(/\d/g,d=>".".repeat(+d));
     const cells=document.createDocumentFragment();
+    const icons=new Map();
     for(let i=0;i<64;i++){
       const j=black?63-i:i,p=position[j],square="abcdefgh"[j%8]+(8-Math.floor(j/8));
       const cell=node("div");
       cell.dataset.at=square;
       if((i%8+Math.floor(i/8))%2)cell.className="dark86";
       if(move.includes(square))cell.classList.add("last86");
-      if(p!==".")cell.append(window.academyPiece(kind.indexOf(p)));
+      if(p!=="."){
+        if(!icons.has(p))icons.set(p,window.academyPiece(kind.indexOf(p)));
+        cell.append(icons.get(p).cloneNode(true));
+      }
       if(coords&&(i%8===0||i>=56)){
         const c=node("span");
         if(i%8===0)c.dataset.rank=square[1];
