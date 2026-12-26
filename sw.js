@@ -18,7 +18,7 @@ const files = [
   "growth240.css","growth240.js","options240.js","plan240.js",
   "assets/ground233.js?v=318","assets/ground233.css?v=234","launch230.js?v=323","launch230.css","board-motion.js","move-guides225.js?v=318","move-guides225.css?v=318",
   "auth220.html", "member220.html", "setup220.html",
-  "member269.js?v=293","home208.js?v=210","layout206.css?v=236","climb204.css","fit203.js","fit203.css","access202.js","access202.css",
+  "member269.js?v=293","home208.js?v=210","layout206.css?v=236","climb204.css","fit203.js?v=325","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css?v=219",
   "metrics200.js","progress200.js","release200.css",
   "connection146.js", "connection146.css", "studio184.css?v=193", "analysis144.js", "decision194.js", "multi-engine144.js", "board-access144.js?v=180", "board-access144.css?v=167", "archive142.js?v=165", "tablebase-drill161.js", "positions143.js", "my-positions143.js", "position-key143.js", "assets/positions143/manifest.json?v=160", "weekly142.js", "coach-focus153.js", "analytics142.js", "analytics142.css", "dialogue142.js",

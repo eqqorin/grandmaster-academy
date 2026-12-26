@@ -234,3 +234,10 @@ test('first screen and replay loader are versioned and available offline',async(
     assert.ok(read('index.html').includes(name),name);
   }
 });
+
+test('member and daily boards share the offline fit control',async()=>{
+  const {send,installed}=make();
+  await send('install');
+  assert.ok(installed.includes('fit203.js?v=325'));
+  for(const html of [member,read('puzzle/index.html')])assert.ok(html.includes('fit203.js?v=325'));
+});

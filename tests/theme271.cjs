@@ -150,7 +150,7 @@ async function menus(page,w,routes) {
     const full=page.getByRole('button',{name:'Full page',exact:true});
     if(await full.isVisible()){
       const section=page.locator('main > section#'+id);
-      const board=section.locator('.board:visible').first();
+      const board=section.locator('[data-fit203] .board:visible').first();
       console.log('FIT325',id,await section.evaluate(root=>[...root.querySelectorAll('.board,[data-fit203]')].map(b=>[b.id,b.className,b.dataset.fit203,b.clientWidth,b.clientHeight])));
       await board.waitFor({state:'visible'});
       assert.equal(await board.locator('[data-square]').count(),64,id+' fitted squares');
@@ -158,6 +158,15 @@ async function menus(page,w,routes) {
       if(w<=720)await full.tap();else await full.click();
       await page.getByRole('button',{name:'Fit board',exact:true}).waitFor();
       await page.locator('.royal-bottom').waitFor({state:'visible'});
+      if(id==='variants'||id==='vision'){
+        const fit=page.getByRole('button',{name:'Fit board',exact:true});
+        await fit.tap();
+        await board.waitFor({state:'visible'});
+        assert.equal(await board.locator('[data-square]').count(),64);
+        await full.tap();
+        await fit.waitFor({state:'visible'});
+        await page.locator('.royal-bottom').waitFor({state:'visible'});
+      }
       console.log('FULLPAGE325',w,id);
     }
     await page.locator('main > section#'+id).waitFor({state:'visible',timeout:4500});
@@ -179,11 +188,11 @@ async function menus(page,w,routes) {
   for(const [id,group] of contents){
     if(actions.includes(id))continue;
     try{
-    await visit(id);
-    console.log('DEST325',w,id,await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)));
-    await mounted(id);
-    await selected(id==='circle'?'circle':group);
-    visited.push(id);
+      await visit(id);
+      console.log('DEST325',w,id,await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)));
+      await mounted(id);
+      await selected(id==='circle'?'circle':group);
+      visited.push(id);
     }catch(error){
       failures.push([id,error.message.slice(0,350)]);
       console.error('MENU FAILURE',w,id,error.message.slice(0,350));
