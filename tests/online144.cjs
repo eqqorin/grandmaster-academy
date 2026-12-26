@@ -417,6 +417,31 @@ async function main(){
         assert.equal(await page.evaluate(()=>window.inMatch),true);
         assert.equal(writes.length,n+1);
         console.log('PASS account to active match refresh',fresh.touch?'touch':'desktop');
+        // iOS can recreate a standalone app at start_url in a new tab.
+        // The new page shares sign-in but has no previous match marker.
+        const cold=await fresh.ctx.newPage();
+        await cold.addInitScript(()=>{
+          Object.defineProperty(navigator,'standalone',{value:true,configurable:true});
+          window.hadLiveMarker=Object.keys(sessionStorage).some(k=>k.startsWith('gm-live84:'));
+        });
+        await cold.goto(origin+'/');
+        assert.equal(await cold.evaluate(()=>window.hadLiveMarker),false);
+        await cold.locator('#liveBoard [data-square=e4]').waitFor({state:'visible'});
+        await notation({page:cold},san);
+        assert.deepEqual(await cold.locator('#liveBoard [data-square]').evaluateAll(ns=>
+          ns.map(n=>[n.dataset.square,n.getAttribute('data-piece-signature')])),prior);
+        assert.equal(await cold.locator('#myName').getAttribute('data-side'),actor===cw?'w':'b');
+        assert.equal(await cold.evaluate(()=>window.inMatch),true);
+        await cold.close();
+        await page.evaluate(()=>{
+          for(const k of Object.keys(sessionStorage))if(k.startsWith('gm-live84:'))sessionStorage.removeItem(k);
+        });
+        await page.reload();
+        await page.locator('#liveBoard [data-square=e4]').waitFor({state:'visible'});
+        await notation(fresh,san);
+        assert.deepEqual(await squares(),prior);
+        assert.equal(writes.length,n+1);
+        console.log('PASS standalone cold launch and markerless reload',fresh.touch?'touch':'desktop');
         await fresh.ctx.close();
         console.log('PASS live handoff',fresh.touch?'desktop to touch':'touch to desktop');
         continue;

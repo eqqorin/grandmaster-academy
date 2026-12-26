@@ -361,6 +361,32 @@ function identity(name) {
   el("flag78").textContent = "";
   el("elo94").hidden = true;
 }
+// An installed app can reopen at its start URL in a fresh tab without
+// sessionStorage. Only consider the first Home load, never a later visit.
+const launchOwner327 = window.academyLocalProfile;
+const plainHome327 = () => !location.search && !location.hash && homeVisible();
+let resume327 = plainHome327() && signedIn() && (
+  navigator.standalone === true || window.matchMedia?.("(display-mode: standalone)")?.matches ||
+  performance.getEntriesByType?.("navigation")?.[0]?.type === "reload"
+);
+window.addEventListener("visit",({detail})=>{if(detail!=="home")resume327=false;});
+window.addEventListener("identityChanged",()=>{resume327=false;});
+async function recover327(data,rev) {
+  const current=()=>rev===generation && data===window.academyHome84 && plainHome327() &&
+    signedIn() && launchOwner327===window.academyLocalProfile && !document.querySelector("dialog[open]");
+  if(!resume327 || !current())return;
+  resume327=false;
+  const id=data.active;
+  if(!id)return;
+  // The lobby also lists searches and reserved seats. A read cannot join
+  // an invitation. The online client fetches its own latest position.
+  try {
+    const match=await request("read",{id});
+    if(current() && match.id===id && !match.result && match.waiting===false &&
+       !match.invited && ["w","b"].includes(match.side) && match.seconds>0 &&
+       match.seconds<86400 && Array.isArray(match.moves)) page("online");
+  } catch { /* The visible Return to Game control remains available. */ }
+}
 async function reloadHome(force=false) {
   if (!homeVisible()) return;
   training();
@@ -385,6 +411,7 @@ async function reloadHome(force=false) {
     }
     window.academyHome84=data;
     window.dispatchEvent(new CustomEvent("home84",{detail:data}));
+    void recover327(data,rev);
     // A restored match takes priority over the home archive and player flags.
     if(!homeVisible()){refreshed=0;return;}
     training();
