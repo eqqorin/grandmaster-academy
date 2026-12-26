@@ -40,6 +40,7 @@ module.exports = async function homepage(browser, width) {
       return links.length>0 && links.every(x=>x.sheet && !x.disabled && (!x.media||matchMedia(x.media).matches))
         && !document.getElementById('mateBoard').hasAttribute('aria-busy');
     }), 'enhancement sheets active and playable board ready');
+    assert.ok(!requests.some(p=>p.endsWith('/assets/chess.mjs')),'fixed preview avoids full chess import');
     if(width===1440){
       for(const w of [941,1032,1440]){
         await page.setViewportSize({width:w,height:875});

@@ -466,11 +466,27 @@
         button.onclick=()=>play(button);
         cell.append(button);
       }
-      import("./assets/chess.mjs").then(({Chess})=>{
-        if(solved!==won || !board.isConnected)return;
-        const position=new Chess(diagram+(won?" b":" w")+" KQkq - 0 4");
+      // This locked demonstration has just two verified positions.
+      // The same complete legal destinations drive drag and keyboard input.
+      const side=won?'b':'w';
+      const position={
+        fen:()=>diagram+' '+side+' KQkq - '+(won?'0':'4')+' 4',
+        turn:()=>side,
+        isCheck:()=>won,
+        moves:()=>won?[]:Object.entries(mateTargets).flatMap(([from,list])=>
+          list.split(' ').map(to=>({from,to}))),
+        get:square=>{
+          const piece=expand233[square];
+          if(!piece||piece==='.')return;
+          return {type:piece.toLowerCase(),color:piece===piece.toUpperCase()?'w':'b'};
+        }
+      };
+      // Wait for the DOM writes above to settle before reading board bounds.
+      const tile=board.firstElementChild;
+      requestAnimationFrame(()=>{
+        if(solved!==won||!board.isConnected||board.firstElementChild!==tile)return;
         window.ground233?.(board,position,false,won?{from:"h5",to:"f7"}:{from:"g8",to:"f6"},{locked:won});
-      }).catch(()=>{}); // Keep the fixed keyboard diagram when offline.
+      });
     }
     // One tab stop for the board. Arrow keys move between squares.
     board.onkeydown=event=>{
