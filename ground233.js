@@ -8,6 +8,25 @@ const boards=new WeakMap(), active=new Map();
 const roles=['king','queen','rook','bishop','knight','pawn'];
 const sets={...window.academyCraft,spire:"Spire",bastion:"Bastion"};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function pieceMotion(){
+  const field=(globalThis.academyViews ?? document).getElementById('motion85');
+  const duration=reduced.matches || window.academyEco ? 0 : Number(field?.value ?? 155);
+  return {enabled:duration>0,duration};
+}
+function syncPieceMotion(){
+  // Do not reconfigure the position or cancel an active selection or drag.
+  const motion=pieceMotion();
+  for(const {api} of active.values()){
+    const animation=api.state.animation;
+    Object.assign(animation,motion);
+    if(!motion.enabled)animation.current=undefined;
+  }
+}
+document.addEventListener('change',event=>{
+  if(event.target.id==='motion85'||event.target.id==='eco84')syncPieceMotion();
+});
+window.addEventListener('academyReady',syncPieceMotion);
+reduced.addEventListener?.('change',syncPieceMotion);
 const colors=c=>c==='w'?'white':'black';
 const current=()=>document.body.dataset.pieceStyle||theme.read().piece;
 let painted;
@@ -75,7 +94,7 @@ function render(root,force=false){
     fen,turnColor,orientation:flip?'black':'white',check:game.isCheck(),
     lastMove:last?.from && last?.to?[last.from,last.to]:undefined,
     coordinates:document.body.dataset.coords!=='off',
-    animation:{enabled:!reduced.matches,duration:155},
+    animation:pieceMotion(),
     premovable:{enabled:false},
     movable:{free:false,color:locked?undefined:turnColor,dests,showDests:true,rookCastle:false,
       events:{after(from,to){

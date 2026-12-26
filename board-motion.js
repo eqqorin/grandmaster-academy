@@ -11,7 +11,7 @@ const types = 'KQRBNPkqrbnp';
 const key = t => t.dataset.square || t.dataset.cell || t.dataset.at;
 const sprite = t => t.querySelector('.piece-custom,svg[data-man],svg:not(.annotation)');
 const duration = () => quiet.matches || window.academyEco || document.hidden ? 0 :
-  Math.min(300, Number(document.getElementById('motion85')?.value ?? 155));
+  Math.min(300, Number((globalThis.academyViews ?? document).getElementById('motion85')?.value ?? 155));
 function code(tile,icon) {
   const raw = tile.dataset.pieceSignature || tile.dataset.piece;
   if (raw === '-') return '';
