@@ -1712,22 +1712,45 @@ try{
         await client.page.locator('#entryField167').fill(san);
         await client.page.locator('#entrySubmit167').click();
       };
-      await sees(desktop,'e5');
+      // Compare the actual accessible squares in both independent stores to
+      // chess.js. A new history line alone cannot prove the board caught up.
+      const {Chess}=await import('../assets/chess.mjs');
+      const reference=new Chess();
+      const names={k:'king',q:'queen',b:'bishop',n:'knight',r:'rook',p:'pawn'};
+      const compareBoards=async san=>{
+        reference.move(san);
+        const expected=reference.board().flat().filter(Boolean).map(p=>
+          p.square+' '+(p.color==='w'?'White ':'Black ')+names[p.type]).sort();
+        for(const client of [desktop,mobile]){
+          const cells=await client.page.locator('#aboard [data-square]').evaluateAll(ns=>
+            ns.map(n=>[n.dataset.square,n.getAttribute('aria-label')]));
+          assert.equal(cells.length,64);
+          assert.equal(new Set(cells.map(([sq])=>sq)).size,64);
+          assert.deepEqual(cells.map(([,label])=>label).filter(v=>/ (White|Black) /.test(v)).sort(),expected,
+            'Rendered practice position after '+san+' at '+client.page.viewportSize().width);
+        }
+        assert.deepEqual(live.row.board.moves,reference.history({verbose:true}).map(m=>m.lan));
+        console.log('SYNC325 both boards and saved moves',san,expected.length);
+      };
+      reference.move('e4');
+      await sees(desktop,'e5');await compareBoards('e5');
       live.stall=mobile.page;
-      await play(mobile,'Nf3');await sees(desktop,'Nf3');
-      await play(desktop,'Nc6');await sees(mobile,'Nc6');
+      await play(mobile,'Nf3');await sees(desktop,'Nf3');await compareBoards('Nf3');
+      await play(desktop,'Nc6');await sees(mobile,'Nc6');await compareBoards('Nc6');
       assert.equal(live.stall,null);
       assert.deepEqual(live.row.board.moves,['e2e4','e7e5','g1f3','b8c6']);
       await mobile.context.setOffline(true);
       await play(desktop,'Bb5');
       await desktop.page.waitForFunction(()=>document.getElementById('arenaSave280')?.textContent.startsWith('Saved ·'));
-      await mobile.context.setOffline(false);await sees(mobile,'Bb5');
+      await mobile.context.setOffline(false);await sees(mobile,'Bb5');await compareBoards('Bb5');
       for(const [i,san] of ['a6','Bc4','d6','Nxe5','dxe5','Qh5','h6','Qxf7'].entries()){
         const from=i%2?desktop:mobile,to=i%2?mobile:desktop;
         await play(from,san);
         if(san!=='Qxf7')await sees(to,san);
         else await to.page.waitForFunction(()=>document.getElementById('astatus')?.textContent.includes('wins by checkmate'));
+        await compareBoards(san);
       }
+      assert.ok(reference.isCheckmate());
       assert.equal(live.row.board.finished,true);
       assert.equal(live.row.board.moves.length,13);
       assert.deepEqual([...desktop.errors,...mobile.errors],[]);

@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "324";
+const cacheName = prefix + "325";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -11,7 +11,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 const files = [
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
-  "home268.css?v=317", "home268.js?v=324", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
+  "home268.css?v=317", "home268.js?v=324", "academy269.css?v=274", "workspace269.css?v=325", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
@@ -65,7 +65,7 @@ const files = [
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
-  "move-coach.js?v=176", "navigation.js?v=273", "online.js?v=125", "score-lines.js", "match-header-mh.js", "match-pgn.mjs", "match-replay.mjs", "speed196.js", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=325", "online.js?v=125", "score-lines.js", "match-header-mh.js", "match-pgn.mjs", "match-replay.mjs", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=318", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",

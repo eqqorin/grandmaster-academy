@@ -138,9 +138,43 @@ async function menus(page,w,routes) {
   }
   const visit=async id=>{
     await open(contents.get(id));
-    await page.locator('#tools62 [data-group][open] [data-page="'+id+'"]').click();
+    const choice=page.locator('#tools62 [data-group][open] [data-page="'+id+'"]');
+    if(w<=720)await choice.tap();
+    else await choice.click();
     await page.locator('#tools62[open]').waitFor({state:'detached'});
   };
+  // Exercise the actual entry points as well as the direct route sweep.
+  const mounted=async id=>{
+    await page.locator('main > section#'+id).waitFor({state:'visible',timeout:4500});
+    assert.deepEqual(await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)),[id]);
+    assert.equal(await page.locator('#tools62[open]').count(),0);
+  };
+  const selected=async wanted=>{
+    const active=await page.locator('button[data-route][aria-current="page"]').evaluateAll(ns=>ns.map(n=>n.dataset.route));
+    assert.deepEqual(active,wanted?[wanted]:[]);
+  };
+  for(const [selector,id] of [['#progress227','progress'],['#myAccount78','account'],['#friendsTab266','circle'],['.homeLink77','home']]){
+    const button=page.locator(selector);
+    if(w<=720)await button.tap();else await button.click();
+    await mounted(id);
+    await selected(id==='home'?null:id);
+    assert.equal(await button.getAttribute('aria-current'),'page');
+  }
+  const visited=[];
+  for(const [id,group] of contents){
+    if(actions.includes(id))continue;
+    await visit(id);
+    console.log('DEST325',w,id,await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)));
+    await mounted(id);
+    await selected(id==='circle'?'circle':group);
+    visited.push(id);
+  }
+  assert.equal(visited.length,32);
+  await open(contents.get('activity66'));
+  assert.deepEqual(await page.locator('#tools62 [data-page][aria-current="page"]').evaluateAll(ns=>ns.map(n=>n.dataset.page)),['activity66']);
+  await page.keyboard.press('Escape');
+  await page.locator('#tools62[open]').waitFor({state:'detached'});
+  console.log('PASS signed-in header, all 32 menu routes and current location',w);
   for(const [id,selector] of [['friend','#alternatives214[open]'],['leaders221','#results214[open]'],['custom','#custom119[open]'],['guided','#arena'],['stockfish','#arena']]){
     await page.evaluate(()=>window.page('home'));
     await visit(id);
