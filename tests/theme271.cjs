@@ -118,7 +118,7 @@ async function directory(page,w,member) {
 async function menus(page,w,routes) {
   const open=async id=>{
     const item=page.locator((w<=720?'.royal-bottom':'.rail77')+' [data-destination="'+id+'"]');
-    await item.click();
+    if(w<=720)await item.tap();else await item.click();
     const group=page.locator('#tools62[open] #nav [data-group][open]');
     await group.waitFor();
     const menu=await inspect(page,'#tools62','menu '+id);
@@ -145,6 +145,17 @@ async function menus(page,w,routes) {
   };
   // Exercise the actual entry points as well as the direct route sweep.
   const mounted=async id=>{
+    // A fitted mobile board intentionally replaces the navigation. Check
+    // that the actual board is present, then use the player's exit control.
+    const full=page.getByRole('button',{name:'Full page',exact:true});
+    if(await full.isVisible()){
+      const board=page.locator('main > section#'+id+' [data-fit203] .board');
+      await board.first().waitFor({state:'visible'});
+      if(w<=720)await full.tap();else await full.click();
+      await page.getByRole('button',{name:'Fit board',exact:true}).waitFor();
+      await page.locator('.royal-bottom').waitFor({state:'visible'});
+      console.log('FULLPAGE325',w,id);
+    }
     await page.locator('main > section#'+id).waitFor({state:'visible',timeout:4500});
     assert.deepEqual(await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)),[id]);
     assert.equal(await page.locator('#tools62[open]').count(),0);
