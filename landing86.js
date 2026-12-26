@@ -37,13 +37,13 @@
   // Preserve stylesheet order. Public visits never request private route CSS.
   let styling;
   function prepareStyles(){
-    return styling ??= Promise.all(Array.from(document.querySelectorAll('template[data-member-style]'),slot=>
+    return styling ??= Promise.all([typeof cascade324==='undefined'?null:cascade324,...Array.from(document.querySelectorAll('template[data-member-style]'),slot=>
       new Promise(resolve=>{
         const link=slot.content.firstElementChild;
         link.onload=link.onerror=resolve;
         slot.replaceWith(link);
       })
-    ));
+    )]);
   }
   // Warm the module without evaluating it before the member cascade is ready.
   function warmAccount285(){

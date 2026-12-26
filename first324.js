@@ -5,7 +5,7 @@ const ready324=Promise.all(sheets324.map(link=>new Promise(done=>{
   link.addEventListener('load',done,{once:true});
   link.addEventListener('error',done,{once:true});
 })));
-Promise.race([ready324,new Promise(resolve=>window.addEventListener("load",()=>resolve(),{once:true}))]).then(()=>{for(const link of sheets324)link.media='all'});
+const cascade324=Promise.race([ready324,new Promise(resolve=>window.addEventListener("load",()=>resolve(),{once:true}))]).then(()=>{for(const link of sheets324)link.media='all'});
 const curriculum324=document.getElementById('gm-curriculum');
 if(curriculum324 && window.IntersectionObserver){
   const near=new IntersectionObserver(entries=>{
