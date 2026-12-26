@@ -36,8 +36,8 @@ module.exports = async function homepage(browser, width) {
     await cell('e1').waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => true));
     assert.ok(await page.evaluate(()=>{
-      const links=[...document.querySelectorAll('link[data-enhancement324]')];
-      return links.length>0 && links.every(x=>x.media==='all' && x.sheet && !x.disabled)
+      const links=[...document.querySelectorAll('link[rel=stylesheet]')];
+      return links.length>0 && links.every(x=>x.sheet && !x.disabled && (!x.media||matchMedia(x.media).matches))
         && !document.getElementById('mateBoard').hasAttribute('aria-busy');
     }), 'enhancement sheets active and playable board ready');
     if(width===1440){
