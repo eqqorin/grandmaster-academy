@@ -156,3 +156,23 @@ body.gm-public :is(a,button,summary):focus-visible,
   #landing86 #academy268 :focus-visible,body.gm-public :focus-visible {outline-color:Highlight!important}
   #landing86 .mateInvite291 button.save323 {border-color:ButtonText}
 }
+
+/* Shared member and public input affordances. Do not resize board cells. */
+body.gm-member :is(a,button,summary,input,select,textarea):focus-visible:not(.sq,[data-square],[data-cell],.board *) {
+  outline:3px solid #f2c572;outline-offset:2px;box-shadow:0 0 0 6px #17130b
+}
+body.gm-member :is(main,dialog) :is(p,li,label) {overflow-wrap:anywhere}
+body.gm-member :is(main,dialog) :is(button,a,input,select,textarea) {scroll-margin-block:5rem}
+body #access90 .rules131 {line-height:1.5}
+body #access90 .rules131 a {text-underline-offset:3px}
+body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
+#landing86 .mateInvite291 .confirm323 {display:flex;align-items:center;min-height:44px;gap:10px;font:500 15px/1.4 GM268Sans,system-ui;cursor:pointer}
+#landing86 .mateInvite291 .confirm323 input {width:22px;height:22px;flex:none;accent-color:#f2c572}
+@media(max-width:735px) {
+ body.gm-member :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) {font-size:max(16px,1rem)}
+ body.gm-member dialog[open]:not([data-fullscreen]) {scroll-padding-block:12px}
+ body.gm-member #firstMedal291 a {display:inline-flex;align-items:center;min-height:44px}
+}
+@media(forced-colors:active){
+ body.gm-member :focus-visible {outline:3px solid Highlight!important;box-shadow:none!important}
+}

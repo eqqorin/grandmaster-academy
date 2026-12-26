@@ -109,6 +109,14 @@ module.exports = async function landingDialogs(browser, width) {
     assert.equal(await invite.count(),0);
     for(const square of ['h5','f7'])await page.locator('#mateBoard [data-at="'+square+'"] button').click();
     assert.equal(await invite.count(),1);
+    await page.evaluate(()=>sessionStorage.setItem('gm-access-restricted131','1'));
+    try{
+      await invite.getByRole('checkbox').check();
+      assert.ok(await invite.locator('.save323').isDisabled());
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('gm-pending-mates291')),null);
+    } finally {
+      await page.evaluate(()=>sessionStorage.removeItem('gm-access-restricted131'));
+    }
     await page.keyboard.press('Escape');
     await dialogs.waitFor({state:'detached'});
     await page.locator('#casual227').click();

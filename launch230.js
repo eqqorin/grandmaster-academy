@@ -53,22 +53,36 @@ window.firstMate291=(anchor,move)=>{
   save.className='save323';
   save.textContent='Save medal · 13+';
   status.textContent='Save your move, medal and time under a temporary ID for 30 days. Sign in on this tab to link it.';
+  const confirm=document.createElement('label');
+  confirm.className='confirm323';
+  const consent=document.createElement('input');
+  consent.type='checkbox';
+  confirm.append(consent,'I am 13 or older and want to save this result.');
+  function restricted(){
+    try{return sessionStorage.getItem('gm-access-restricted131')==='1'}catch{return true}
+  }
+  save.disabled=true;
+  consent.onchange=()=>{
+    save.disabled=!consent.checked||restricted();
+    if(consent.checked&&save.disabled)status.textContent='Saving is unavailable in this tab. You can keep playing without saving.';
+  };
   save.onclick=async()=>{
+    if(!consent.checked||restricted())return;
     if(save.disabled||window.academyLocalProfile!=='guest')return;
-    save.disabled=true;
+    consent.disabled=save.disabled=true;
     status.textContent='Saving medal…';
     let saved=false;
     try{
       const medals=await import('./first-mate291.js');
-      if(!card.isConnected||window.academyLocalProfile!=='guest')return;
+      if(!card.isConnected||restricted()||window.academyLocalProfile!=='guest')return;
       saved=await medals.recordMate(move);
     }catch{}
     if(!card.isConnected)return;
-    save.disabled=!!saved;
+    consent.disabled=save.disabled=!!saved;
     save.textContent=saved?'Medal saved':'Retry save · 13+';
     status.textContent=saved?'First checkmate medal earned.':'Save not confirmed. Stay on this tab and retry when connected.';
   };
-  card.append(status,save,link);
+  card.append(status,confirm,save,link);
   anchor.after(card);
   import('./growth240.js').then(m=>m.log('prompt')).catch(()=>{});
 };

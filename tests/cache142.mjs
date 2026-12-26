@@ -212,3 +212,16 @@ test('each training entry and static dependency resolves to the same version as 
     if(tracked.has(path))assert.equal(name,versions.get(path),'shell '+path);
   }
 });
+
+test('public sheets precede the retained member sheets and are available offline',async()=>{
+  const {send,installed}=make();
+  await send('install');
+  const html=read('index.html');
+  for(const name of ['base122','academy122','features123','workspace269']){
+    const file=name+'-public323.css';
+    assert.ok(installed.includes(file),file);
+    const offset=html.indexOf('href="/'+file+'"');
+    assert.ok(offset>=0&&offset<html.indexOf(name+'.css?'));
+    assert.ok(read(file).length>0&&read(file).length<read(name+'.css').length);
+  }
+});

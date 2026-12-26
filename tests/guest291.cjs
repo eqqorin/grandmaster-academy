@@ -78,6 +78,9 @@ module.exports=async function guestJourney(browser,width=390){
       assert.deepEqual(saved,[]);
       assert.equal(requests.some(([path])=>path==='/auth/v1/signup'),false);
       assert.equal(await p.evaluate(()=>sessionStorage.getItem('gm-pending-mates291')),null);
+      assert.equal(await save.isDisabled(),true);
+      await card.getByRole('checkbox').check();
+      assert.equal(saved.length,0);
       await save.click();
       await card.locator('small').filter({hasText:/earned\.$/}).waitFor();
       assert.deepEqual(saved,[{auth:'Bearer '+token,rows:[{solution:'h5f7'}]}]);
