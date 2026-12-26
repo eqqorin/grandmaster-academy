@@ -76,7 +76,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('first-mate291.js')&&read('account.js').includes('first-mate291.js'));
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['support291.js','public291.css?v=323','home268.css?v=317','home268.js?v=293','base122.css?v=317','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
+  for(const asset of ['support291.js','public291.css?v=323','home268.css?v=317','home268.js?v=324','base122.css?v=317','academy269.css?v=274','workspace269.css?v=286','locale90.js?v=291']){
     assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
@@ -154,7 +154,7 @@ test('a returning player gets compatible drawing controls before the new worker 
   assert.ok(read('move-guides225.js').includes("import './board-motion.js'"));
   // The previous worker serves its cached, unversioned guide while the
   // browser is already rendering the new HTML. Give both entry points a new URL.
-  for(const path of ['growth240.css','move-guides225.js?v=318','move-guides225.css?v=318','pieces.js?v=318','landing86.js?v=291']){
+  for(const path of ['growth240.css','move-guides225.js?v=318','move-guides225.css?v=318','pieces.js?v=318','landing86.js?v=324']){
     assert.ok(installed.includes(path),path);
     assert.ok(read('index.html').includes('"'+path+'"'),path);
     if(path.startsWith('move-guides')||path.startsWith('pieces.js'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);
@@ -223,5 +223,14 @@ test('public sheets precede the retained member sheets and are available offline
     const offset=html.indexOf('href="/'+file+'"');
     assert.ok(offset>=0&&offset<html.indexOf(name+'.css?'));
     assert.ok(read(file).length>0&&read(file).length<read(name+'.css').length);
+  }
+});
+
+test('first screen and replay loader are versioned and available offline',async()=>{
+  const {send,installed}=make();
+  await send('install');
+  for(const name of ['first324.js','table93.js?v=324']){
+    assert.ok(installed.includes(name),name);
+    assert.ok(read('index.html').includes(name),name);
   }
 });

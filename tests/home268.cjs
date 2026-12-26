@@ -35,6 +35,12 @@ module.exports = async function homepage(browser, width) {
     const cell = sq => board.locator('[data-square="' + sq + '"]');
     await cell('e1').waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => true));
+    assert.ok(await page.evaluate(()=>{
+      const links=[...document.querySelectorAll('link[rel=stylesheet]')];
+      return links.length>0 && links.every(x=>x.sheet && !x.disabled && (!x.media||matchMedia(x.media).matches))
+        && !document.getElementById('mateBoard').hasAttribute('aria-busy');
+    }), 'enhancement sheets active and playable board ready');
+    assert.ok(!requests.some(p=>p.endsWith('/assets/chess.mjs')),'fixed preview avoids full chess import');
     if(width===1440){
       for(const w of [941,1032,1440]){
         await page.setViewportSize({width:w,height:875});

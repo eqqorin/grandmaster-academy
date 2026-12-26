@@ -31,19 +31,20 @@
   if(params.size===1 && params.get("go")==="support" && !location.hash && !member){
     history.replaceState(history.state,"",location.pathname);
     params.delete("go");
-    window.addEventListener("DOMContentLoaded",()=>window.openSupport291?.(),{once:true});
+    if(window.openSupport291)window.openSupport291();
+    else window.addEventListener("load",()=>window.openSupport291?.(),{once:true});
   }
   const protectedLink=reserved.some(k=>params.has(k)||fragment.has(k));
   // Preserve stylesheet order. Public visits never request private route CSS.
   let styling;
   function prepareStyles(){
-    return styling ??= Promise.all(Array.from(document.querySelectorAll('template[data-member-style]'),slot=>
+    return styling ??= Promise.all([typeof cascade324==='undefined'?null:cascade324,...Array.from(document.querySelectorAll('template[data-member-style]'),slot=>
       new Promise(resolve=>{
         const link=slot.content.firstElementChild;
         link.onload=link.onerror=resolve;
         slot.replaceWith(link);
       })
-    ));
+    )]);
   }
   // Warm the module without evaluating it before the member cascade is ready.
   function warmAccount285(){
@@ -144,13 +145,17 @@
   function fill(board,fen,move,black,coords=true){
     const position=fen.replaceAll("/","").replace(/\d/g,d=>".".repeat(+d));
     const cells=document.createDocumentFragment();
+    const icons=new Map();
     for(let i=0;i<64;i++){
       const j=black?63-i:i,p=position[j],square="abcdefgh"[j%8]+(8-Math.floor(j/8));
       const cell=node("div");
       cell.dataset.at=square;
       if((i%8+Math.floor(i/8))%2)cell.className="dark86";
       if(move.includes(square))cell.classList.add("last86");
-      if(p!==".")cell.append(window.academyPiece(kind.indexOf(p)));
+      if(p!=="."){
+        if(!icons.has(p))icons.set(p,window.academyPiece(kind.indexOf(p)));
+        cell.append(icons.get(p).cloneNode(true));
+      }
       if(coords&&(i%8===0||i>=56)){
         const c=node("span");
         if(i%8===0)c.dataset.rank=square[1];
@@ -166,7 +171,7 @@
   const film=el("filmBoard90"),motion=el("motion90"),line=root.querySelector(".line90");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const renderTable=window.academyReplayTable?.(film,el("view93"),reduced);
-  let step=0,paused=false,visible=true,timer;
+  let step=0,paused=false,visible=!window.IntersectionObserver,timer;
   moves90.forEach(()=>line.append(node("i")));
   const at=s=>film.querySelector('[data-at="'+s+'"]');
   function describe(){
@@ -180,7 +185,7 @@
   }
   function schedule(){
     clearTimeout(timer);
-    if(!paused&&visible&&!document.hidden&&!document.querySelector("dialog[open]"))timer=setTimeout(tick,step===moves90.length?2500:step===6?1350:1000);
+    if(replayReady&&!paused&&visible&&!document.hidden&&!document.querySelector("dialog[open]"))timer=setTimeout(tick,step===moves90.length?2500:step===6?1350:1000);
   }
   function tick(jump=false){
     if(step===moves90.length)start(0);
@@ -216,7 +221,16 @@
   if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(film);
   // Reduced motion shows successive still diagrams, with no sliding or rotation.
   window.addEventListener("pageshow",schedule);
-  start(1);
+  // The replay is in a closed disclosure. Build it on first opening.
+  const replayDetails=film.closest('details');
+  let replayReady=false;
+  function prepareReplay(){
+    if(replayReady)return;
+    replayReady=true;
+    start(1);
+  }
+  if(!replayDetails||replayDetails.open)prepareReplay();
+  else replayDetails.addEventListener('toggle',()=>{if(replayDetails.open)prepareReplay()});
 
   // Curated practice suggestions, not popularity or win-rate claims. Checked against openings.js.
   const suggestions90=[[0,"Italian Game","1. e4 e5 2. Nf3 Nc6 3. Bc4","r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","f1c4"],
@@ -271,7 +285,19 @@
     refresh(pair);
   }
   picks.forEach((btn,i)=>btn.onclick=()=>showPair(i));
-  showPair(0);
+  const openingList=el("choices90");
+  if(window.IntersectionObserver){
+    const prepare=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){
+        prepare.disconnect();
+        if(!openingList.childElementCount)showPair(0);
+      }
+    },{rootMargin:'500px'});
+    prepare.observe(el("openings90"));
+    el("openings90").addEventListener("focusin",()=>{
+      if(!openingList.childElementCount)showPair(0);
+    });
+  }else showPair(0);
   const medals=root.querySelectorAll("[data-honor]");
   medals.forEach(btn=>btn.onclick=()=>{
     medals.forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
@@ -445,11 +471,28 @@
         button.onclick=()=>play(button);
         cell.append(button);
       }
-      import("./assets/chess.mjs").then(({Chess})=>{
-        if(solved!==won || !board.isConnected)return;
-        const position=new Chess(diagram+(won?" b":" w")+" KQkq - 0 4");
+      board.removeAttribute("aria-busy");
+      // This locked demonstration has just two verified positions.
+      // The same complete legal destinations drive drag and keyboard input.
+      const side=won?'b':'w';
+      const position={
+        fen:()=>diagram+' '+side+' KQkq - '+(won?'0':'4')+' 4',
+        turn:()=>side,
+        isCheck:()=>won,
+        moves:()=>won?[]:Object.entries(mateTargets).flatMap(([from,list])=>
+          list.split(' ').map(to=>({from,to}))),
+        get:square=>{
+          const piece=expand233[square];
+          if(!piece||piece==='.')return;
+          return {type:piece.toLowerCase(),color:piece===piece.toUpperCase()?'w':'b'};
+        }
+      };
+      // Wait for the DOM writes above to settle before reading board bounds.
+      const tile=board.firstElementChild;
+      requestAnimationFrame(()=>{
+        if(solved!==won||!board.isConnected||board.firstElementChild!==tile)return;
         window.ground233?.(board,position,false,won?{from:"h5",to:"f7"}:{from:"g8",to:"f6"},{locked:won});
-      }).catch(()=>{}); // Keep the fixed keyboard diagram when offline.
+      });
     }
     // One tab stop for the board. Arrow keys move between squares.
     board.onkeydown=event=>{
@@ -581,7 +624,12 @@
     openPreview(dialog,btn,()=>dialog.remove());
   });
   root.querySelectorAll("[data-crest]").forEach(crest=>crest.append(window.academyPiece(+crest.dataset.crest)));
-  const paint=()=>{describe();select(current);teach(lessonStep);};
+  const reviewDetails=el('review268');
+  const paint=()=>{
+    describe();
+    if(reviewDetails.open){select(current);teach(lessonStep)}
+  };
+  reviewDetails.addEventListener('toggle',()=>{if(reviewDetails.open)paint()});
   window.addEventListener("locale90",paint);
   paint();
   if(guestRoute==="arena")startGuest(casual);

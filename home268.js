@@ -59,7 +59,7 @@ const headline=title.innerHTML, intro=root.querySelector('.intro > p'), descript
 function locale(){
  const code=document.documentElement.lang||'en';
  if(!title.firstElementChild)return;
- if(code.split('-')[0]==='en'){title.innerHTML=headline;intro.textContent=description;return}
+ if(code.split('-')[0]==='en'){if(title.innerHTML!==headline)title.innerHTML=headline;if(intro.textContent!==description)intro.textContent=description;return}
  const t=window.publicLocale90?.t;
  if(!t)return;
  const first=document.createElement('span'),last=document.createElement('em');
@@ -105,6 +105,7 @@ const pieceNames=['king','queen','rook','bishop','knight','pawn'];
 const firstTip='Tap a white piece, then its destination. You can also drag or use the arrow keys and Enter.';
 let index,lesson,position,selected,solved,hint,drag;
 function buildBoard(){
+ const squares=document.createDocumentFragment();
  for(let rank=8;rank;rank--)for(let f=0;f<8;f++){
   const id=files[f]+rank;
   const cell=document.createElement('button');
@@ -122,8 +123,9 @@ function buildBoard(){
     const next=board.children[idx+delta];
     if(next){cell.tabIndex=-1;next.tabIndex=0;next.focus({preventScroll:true})}
   };
-  cells.set(id,cell);board.append(cell);
+  cells.set(id,cell);squares.append(cell);
  }
+ board.append(squares);
 }
 function start(i,scroll=false){
  $('lesson').querySelector('.mateInvite291')?.remove();
@@ -152,6 +154,23 @@ function start(i,scroll=false){
    window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
  }
 }
+// The second board can be well below the initial puzzle. Keep its keyboard
+// targets and labels available immediately, paint artwork as it approaches.
+let paintPieces=!window.IntersectionObserver;
+if(!paintPieces){
+ const reveal=()=>{
+  if(paintPieces)return;
+  paintPieces=true;
+  observer.disconnect();
+  render();
+ };
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting))reveal();
+ },{rootMargin:'160px'});
+ observer.observe(board);
+ for(const event of ['focusin','pointerdown'])board.addEventListener(event,reveal,{once:true,capture:true});
+ window.addEventListener('beforeprint',reveal,{once:true});
+}
 function render(){
  for(const [id,cell] of cells){
   const p=position[id];
@@ -161,8 +180,10 @@ function render(){
   cell.classList.toggle('candidate',!!selected && canMove(selected,id));
   cell.classList.toggle('hint',hint && id===lesson.to);
   cell.classList.toggle('last',solved && [lesson.from,lesson.to].includes(id));
-  cell.replaceChildren();
-  if(p!==undefined)cell.append(window.academyPiece(p));
+  if(!paintPieces)continue;
+  const current=cell.firstElementChild;
+  if(p===undefined)current?.remove();
+  else if(current?.dataset.slot!==String(p))cell.replaceChildren(window.academyPiece(p));
  }
 }
 function canMove(from,to){
