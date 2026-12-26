@@ -212,7 +212,7 @@ export function idea(fen,uci){
   if(g.isCheckmate())short='This is checkmate. The king has no legal escape.';
   else if(g.isStalemate())short='This is stalemate. The opponent has no legal move and the game is drawn.';
   else if(g.isDraw())short='This position is a draw.';
-  else if(m.san.startsWith('O-O'))short='Castling shifts your king to the '+(m.san==='O-O'?'kingside':'queenside')+' and brings your rook toward the center.';
+  else if(m.san.startsWith('O-O'))short='Castling shifts your king to the '+(m.isKingsideCastle()?'kingside':'queenside')+' and brings your rook toward the center.';
   else if(m.promotion)short='Promote to a '+moved+(g.inCheck()?' with check.':'.');
   else if(m.captured)short='Take the '+names[m.captured]+(m.flags.includes('e')?' en passant':' on '+m.to)+(g.inCheck()?' with check.':'.');
   else if(g.inCheck())short='This gives check, so '+color(them)+' must deal with it immediately.';
