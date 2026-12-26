@@ -91,7 +91,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
   const html=read('index.html')+member;
-  assert.ok(files.includes('dashboard.js?v=284')&&html.includes('dashboard.js?v=284'));
+  assert.ok(files.includes('dashboard.js?v=327')&&html.includes('dashboard.js?v=327'));
   for(const path of ['lounge96.js','messages112.js','adult131.js','voice96.js']){
     assert.ok(!files.some(f=>f.split('?')[0]===path),path);
     assert.ok(![member,read('dashboard.js'),read('community.js'),read('contact.js'),read('routes118.js')].some(source=>source.includes(path)),path);
