@@ -36,7 +36,7 @@ export function latestPosition(){
     const {cards,games}=memory();
     for(const c of [...games.map(g=>g.turn).filter(Boolean),...cards.reverse()]){
       try {
-        const g=legalPosition(c.fen), color=g.turn();
+        const g=coachPosition(c.fen), color=g.turn();
         const played=g.move(c.san).san;
         return {fen:c.fen,played,side:color,title:"From your game review"};
       } catch {}
@@ -76,9 +76,175 @@ export function personalPlan({cards,games},openings=false){
   return history+" "+habits[missed?key:"blunder"]+"\n\nToday · 8 minutes\n3 min · "+drill+"\n3 min · Rehearse one alternative on this board.\n2 min · Cover the line and explain the key threat from memory.";
 }
 
+// FEN rights are historical. Require matching pieces, never infer rights.
+function coachRights(game){
+  for(const color of ["w","b"]){
+    const {k,q}=game.getCastlingRights(color);
+    if(!k&&!q)continue;
+    const owns=(file,type)=>{
+      const p=game.get(file+(color==="w"?"1":"8"));
+      return p?.color===color&&p.type===type;
+    };
+    if(!owns("e","k")||(k&&!owns("h","r"))||(q&&!owns("a","r")))return false;
+  }
+  return true;
+}
+function coachPosition(fen){
+  const game=legalPosition(fen),rights=fen.trim().split(/\s+/)[2]??"-";
+  if((rights!=="-"&&(!/^[KQkq]+$/.test(rights)||new Set(rights).size!==rights.length))||!coachRights(game))
+    throw Error("Inconsistent castling rights.");
+  return game;
+}
+
+const castlePrompt=()=>({type:"clarify",text:"Which castling move do you mean? Use O-O or O-O-O without spaces."});
+// Castling can be the goal of one ordinary move or an explicit comparison.
+// Consume the whole question. Neither choice changes the other's root.
+function preparationQuestion(form){
+  // Separate one timing or purpose clause. Still require the entire remaining
+  // question to name one move or an explicit choice at this position.
+  const qualified=form.replace(/\b(castle|castling) (?:on the )?(?:kingside|queenside|short|long|ks|qs)$/i,"$1");
+  const text=qualified===form?form.replace(/ (?:kingside|queenside) castling$/i," castling"):qualified;
+  const timing=/(?:before (?:castling|I castle)|(?:even )?if I (?:want|plan|intend|hope) to castle(?: later| soon)?)/i;
+  const front=new RegExp("^"+timing.source+",? ","i");
+  const end=new RegExp(",? "+timing.source+"$","i");
+  // A comma can separate a complete move question from its purpose.
+  // Keep beneficiaries explicit so an opponent never becomes the speaker.
+  const goal=/(?:prepare (?:for )?|get ready for |clear the way for )castling|(?:prepare|get ready) to castle/i;
+  const prep=new RegExp(",? (?:as a way )?(?:to )?(?:(?:help|allow|enable|let) (?:me |us )?(?:to )?)?(?:"+goal.source+")$","i");
+  const intro=new RegExp("^to (?:"+goal.source+"), ","i");
+  const purpose=/,? (?:as a way )?(?:(?:to )?(?:help|enable|allow|support) |for |towards? |in preparation for )castling$/i;
+  const castle=/,? (?:(?:in order )?to |so (?:that )?I can |(?:to )?(?:help|allow|enable|let) (?:me |us )(?:to )?)castle$/i;
+  const aim=/^(?:(?:in order )?to castle|in preparation for castling|I (?:want|plan|intend|hope|would like) to castle|I'd like to castle|my (?:goal|plan) is to castle)(?: later| soon)?[.,:;] /i;
+  const later=/ first,? (?:and )?then (?:I )?castle(?: later)?$/i;
+  const clause=[front,end,intro,aim,later,prep,purpose,castle,/,? make castling easier$/i].find(re=>re.test(text));
+  return clause?text.replace(clause,"").trim():null;
+}
+
+// Classify the current question independently of how the goal was phrased.
+// A comparison is two candidates at one root, never a two-ply sequence.
+function ordinaryRequest(main,count){
+  main=main.replace(/^(?:should|can|could|would|may) I /i,"");
+  const action=/^(?:play|try|move|playing|moving|trying|start(?:ing)? with|begin(?:ning)? with|develop with|go with) /i;
+  const evaluation=/^(?:how (?:does|would) @ (?:look|work|fare)|how (?:good|safe|useful|strong|sound) is @|what do you think (?:of|about) @|how (?:is|about) @|(?:evaluate|assess|analyze|consider) @)$/i;
+  const pair=/^(?:compare |play |would you choose |which (?:one )?is (?:better|safer|stronger),? )?@,? (?:or|and|vs\.?|versus|against|with) @(?:,? which is (?:better|stronger))?$/i;
+  const choice=/^between @ and @,? (?:which(?: one| move)? (?:should I (?:choose|play|pick)|is (?:better|best|safer))|what should I play)$/i;
+  const lead=/^(?:what about|how about|(?:do|would) you (?:recommend|suggest)|is|would|should|does|will|can|could) /i;
+  const stem=main.replace(lead,"").replace(action,"");
+  if(count===2)return pair.test(main)||choice.test(main)||/^@,? or @$/i.test(stem);
+  const single=/^@(?: first| make sense|(?: be)? worth (?:playing|trying|considering)|(?: be)? (?:a )?(?:good|useful|safe|best|sensible|reasonable|helpful|necessary|smart|sound|solid|better|wise)(?: (?:first )?(?:move|idea|choice|step|option))?)?$/i;
+  return single.test(stem)||evaluation.test(main.replace(/\b(?:playing|moving|trying) @/i,"@"));
+}
+
+function preparation(game,body,select){
+  const notation=/\b(?:[a-h][1-8]\s*(?:to|-)?\s*[a-h][1-8][qrbn]?|(?:[kqrbn][a-h1-8]?x?|[a-h]x)?[a-h][1-8](?:=?[qrbn])?)\b[+#]?/gi;
+  const tokens=body.match(notation);
+  if(!tokens||tokens.length>2)return null;
+  const main=preparationQuestion(body.replace(notation,"@"));
+  if(!main||!ordinaryRequest(main,tokens.length))return null;
+  if(game.isGameOver())return {type:"clarify",text:"The game is over."};
+  const legal=game.moves({verbose:true}).filter(m=>!m.isKingsideCastle()&&!m.isQueensideCastle());
+  const choices=tokens.map(raw=>{
+    const token=raw.replace(/(\d)\s*(?:to|-)?\s*([a-h])/i,"$1$2");
+    return legal.find(m=>m.lan===token.toLowerCase()||m.san===token||m.san.replace(/[+#]$/,"")===token);
+  });
+  if(choices.some(m=>!m))return {type:"illegal"};
+  if(choices.length===1)return select(choices);
+  if(choices[0]===choices[1])return castlePrompt();
+  return {type:"compare",moves:choices.map(m=>m.lan),detail:"both"};
+}
+
+function castlingGuide(game){
+  const {k,q}=game.getCastlingRights(game.turn());
+  if(!k&&!q)return "You have no castling rights left. Look for another way to shelter your king.";
+  const available=game.moves().some(san=>san.startsWith("O-O"));
+  return (available?"":"You cannot castle on this move. ")+
+    "Castle when the new square gives your king better shelter. Clear the squares between king and rook. Neither piece may have moved. Your king cannot start in check, cross an attacked square or land on one. Move the king two squares toward the rook and place the rook on the square the king crossed.";
+}
+
+function castleRequest(game,raw,select,context){
+  const text=raw.replace(/[‐‑‒–—−﹣－]/g,"-");
+  if(!/\b(?:castle|castles|castling)\b|\b[o0](?:\s*[-/]\s*[o0]|\s+[o0])\b/i.test(text))return null;
+  const q=text.trim().replace(/[\s?!.,;:]+$/,"").replace(/\s+/g," ")
+    .replace(/\b(king|queen|k|q)(?:['’]s)?\s*-?\s*side\b/gi,(_,w)=>/^k/i.test(w)?"kingside":"queenside");
+  const san=/\b(?:o-o(?:-o)?|0-0(?:-0)?)\b/gi;
+  const parts=q.match(san)||[];
+  const canonical=q.replace(san,s=>s.toUpperCase().replace(/0/g,"O"));
+  // An explicit reference needs a real choice on this board. Never use
+  // a previous game move to fill an empty or incomplete comparison.
+  const ref=canonical.match(/^compare (that(?: move)?|it|(?:the )?(?:first|second)(?: move| one)?) (?:with|to|against|vs\.?|versus) (O-O(?:-O)?)([+#]?)$/i);
+  if(ref){
+    const index=/first/i.test(ref[1])?0:/second/i.test(ref[1])?1:context?.pick??0;
+    const base=context?.moves?.[index];
+    if(!base||(context.fen&&context.fen!==game.fen())||game.isGameOver())return castlePrompt();
+    const legal=game.moves({verbose:true});
+    const next=legal.find(m=>ref[3]?m.san===ref[2]+ref[3]:m.san.replace(/[+#]$/,"")===ref[2]);
+    if(!next||next.lan===base||!legal.some(m=>m.lan===base))return castlePrompt();
+    return {type:"compare",moves:[base,next.lan],detail:"both"};
+  }
+  // Only pass complete pairs or lines to the contextual parser. Never let
+  // it invent a missing alternative from a previous choice.
+  if(q.includes("@"))return castlePrompt();
+  const shape=canonical.replace(/\b(?:O-O(?:-O)?|[a-h][1-8][a-h][1-8][qrbn]?|(?:[kqrbn][a-h1-8]?x?|[a-h]x)?[a-h][1-8](?:=?[qrbn])?)\b[+#]?/gi,"@");
+  const pair=/^(?:compare |what about |should I play )?@,? (?:or|and|vs\.?|versus|against|with|to|instead of) @(?:,? which is (?:better|stronger))?$/i;
+  const line=/^(?:after |line goes )?@(?:,? (?:then |followed by )?@){1,5}$/i;
+  if(parts.length&&(pair.test(shape)||(line.test(shape)&&/\b(?:after|then|followed by|line goes)\b/i.test(shape))))
+    return {raw:canonical};
+
+  // Consume the entire request, including actor and any direction label.
+  const prefix=q.match(/^(?:(?:can|could|should|may|would) (I|white|black) |(?:what if |if )?(I|white|black) (?:plays? |(?=castles?\b)))/i);
+  const actor=prefix?.[1]||prefix?.[2];
+  if(actor&&!/^I$/i.test(actor)&&actor.toLowerCase()!==side(game.turn()).toLowerCase())
+    return {type:"clarify",text:side(game.turn())+" is next to move."};
+  const body=q.slice(prefix?.[0].length||0).replace(/ (?:right now|now|here|in this position)$/i,"");
+  const wing=w=>/^(?:k|short)/i.test(w)?"O-O":"O-O-O";
+  let target;
+  if(parts.length){
+    if(parts.length!==1)return castlePrompt();
+    target=parts[0].toUpperCase().replace(/0/g,"O");
+    const form=body.replace(san,"@");
+    const request=form.match(/^(?:(?:castle|play|try|explain|why|what about|what if|after) )?@[+#]?(?: ?\((king|queen|ks|qs|k|q|kingside|queenside|short|long)\))?$/i);
+    const labeled=form.match(/^castle:? (ks|qs|k|q|kingside|queenside|short|long) @[+#]?$/i);
+    const label=request?.[1]||labeled?.[1];
+    if((!request&&!labeled)||(label&&wing(label)!==target))return castlePrompt();
+    if(!actor&&/^(?:explain|why|what about|what if|after) /i.test(form))return {raw:canonical};
+  }else{
+    const move=preparation(game,body,select);
+    if(move)return move;
+    const direct=body.match(/^(?:castles?|castling)(?: (?:on |to )?(?:the )?(short|long|k|q|ks|qs|kingside|queenside))?$/i);
+    const availability=/^still castle$/i.test(body)&&!!actor||
+      !actor&&/^(?:is castling (?:legal|allowed|possible)|am I allowed to castle|is it (?:legal|possible) (?:for me )?to castle)$/i.test(body);
+    if(!direct&&!availability){
+      const advice=/^(?:how|when|why) (?:should|can|do|would) I (?:castle|(?:prepare|get ready) (?:for castling|to castle))$/i;
+      const general=/^(?:what should I (?:do|play) before castling|how does castling work|what is castling|(?:when )?is castling (?:safe|good|a good idea)|is it (?:safe|a good idea) to castle|what (?:is|are) the (?:point|benefits|rules) of castling)$/i;
+      if(advice.test(body)||general.test(body))
+        return {type:"plan",focus:"safety",guide:castlingGuide(game)};
+      // A safety keyword alone cannot make an incomplete move request safe.
+      const plan=strategyIntent(q);
+      const purpose=/^(?:castles?|castling) (?:for (?:my |the )?king(?:['’]s)? (?:safety|shelter)|to (?:protect|defend|shield) (?:my |the )?king)$/i;
+      const discussion=/^(?:what about |how is |is |how (?:can|do) I )?(?:my |the )?(?:king(?:['’]s)? (?:safety|shelter|safe)|kingside safe|(?:protect|defend|shield) (?:my |the )?king) (?:before|after|for|when) castling$/i;
+      const rights=/^(?:(?:what are|explain|do I have) )?(?:my |the )?castling rights$/i;
+      if(plan?.focus==="safety"&&(purpose.test(body)||discussion.test(body)||rights.test(body)))return plan;
+      return castlePrompt();
+    }
+    if(direct?.[1])target=wing(direct[1]);
+  }
+  if(game.isGameOver())return {type:"clarify",text:"The game is over. No castle is available."};
+  const castles=game.moves({verbose:true}).filter(m=>m.isKingsideCastle()||m.isQueensideCastle());
+  if(target)return select(castles.filter(m=>m.san.replace(/[+#]$/,"")===target));
+  const who=side(game.turn());
+  if(!castles.length)return {type:"illegal",text:who+" has no legal castling move in this position."};
+  const label=m=>(m.isKingsideCastle()?"kingside":"queenside")+" ("+m.san+")";
+  if(castles.length===1)return {...select(castles),guide:who+" can castle only "+label(castles[0])+"."};
+  return {...select(castles),text:who+" can castle on either side. Choose "+castles.map(label).join(" or ")+" to analyze that move."};
+}
+
 // Resolve the user's move against legal candidates. Never turn an unknown
 // move into an engine recommendation or silently guess a promotion.
 export function question(game,raw,context,played) {
+  if(!coachRights(game))return {type:"clarify",text:"Check the castling rights and the king and rook positions."};
+  const castle=castleRequest(game,raw,select,context);
+  if(castle?.type)return castle;
+  if(castle)raw=castle.raw;
   const dialogue=dialogueRequest(game,raw,context,played);
   if(dialogue)return dialogue;
   const q=raw.trim().replace(/[?!.,]+$/g,"").replace(/[–—]/g,"-");
@@ -110,7 +276,7 @@ export function question(game,raw,context,played) {
     (intent.focus==="safety" || !/\b(hanging|under attack|undefended|threatened)\b/i.test(q)))return intent;
   if(/\b(weak\w*|improv\w*|training|train|progress|patterns?|daily|games|elo|rating|stuck|practice|1000)\b/i.test(q))return {type:"personal"};
   if(/\b(capture|take|takes|recapture|sacrifice)\b/i.test(q) && !/why|best/i.test(q))return select(legal.filter(m=>m.captured));
-  if(/\b(castle|castling)\b/i.test(q))return select(legal.filter(m=>m.san.startsWith("O-O")));
+  if(/\b(castle|castling)\b/i.test(q))return castlePrompt();
   if(/\b(blunder\w*|mistake|lose|lost|my move|i play(?:ed)?|wrong|bad|instead)\b/i.test(q))return {type:"played"};
   if(/\b(threat\w*|attack\w*|hang\w*|undefended|danger|defen\w*)\b/i.test(q))return {type:"threats"};
   if(/\b(plan|goal|strategy|strategic|teach|idea|position|long.term|focus)\b/i.test(q))return {type:"plan"};
@@ -164,7 +330,7 @@ function effect(game,m){
 }
 
 export function describe(fen,pv){
-  const g=legalPosition(fen);
+  const g=coachPosition(fen);
   const san=[],parts=[],values={p:1,n:3,b:3,r:5,q:9};
   let material=0;
   for(const uci of pv.slice(0,8)){
@@ -235,8 +401,13 @@ export function mountCoach(host,options={}){
   }
   if(!safe()){lock();return cleanup;}
   let game;
-  try{game=legalPosition(ctx.fen);}
-  catch{root.textContent="This position cannot be analyzed. Check both kings and the side to move.";return cleanup;}
+  try{game=coachPosition(ctx.fen);}
+  catch(error){
+    root.textContent=error.message==="Inconsistent castling rights."?
+      "This position cannot be analyzed. Check the castling rights and the king and rook positions.":
+      "This position cannot be analyzed. Check both kings and the side to move.";
+    return cleanup;
+  }
   window.addEventListener("liveStart",lock);
   let orientation=ctx.side==="b"?"b":ctx.side==="w"?"w":game.turn();
   const start=game.fen();
@@ -347,13 +518,16 @@ export function mountCoach(host,options={}){
     u.onend=u.onerror=()=>{if(utter===u)utter=null;b.textContent="Listen";};
     utter=u;b.textContent="Stop";window.speechSynthesis.speak(u);
   }
-  function message(q,text,choices=[]){
+  function message(q,text,choices=[],choiceFen){
     if(!safe())return;
     if(q)add(log,"div",q,"c14-user");
     answer=add(log,"div",null,"c14-answer");
     add(answer,"div",text);
     const actions=add(answer,"div",null,"c14-tools");
-    for(const move of choices)button(actions,move,()=>ask(move));
+    for(const move of choices)button(actions,move,()=>{
+      if(choiceFen&&game.fen()!==choiceFen)return message("","The position has changed. Ask about castling again.");
+      ask(move);
+    });
     if(window.speechSynthesis && window.SpeechSynthesisUtterance){
       const listen=button(actions,"Listen",()=>speak(text,listen));
     }
@@ -446,8 +620,8 @@ export function mountCoach(host,options={}){
       return parent;
     }
     if(type==="help")return message(q,"I’m not sure which chess idea you mean. Ask me about a threat or a square, compare two legal moves, or tap a move on the board.");
-    if(type==="choose")return message(q,"Which move should we compare?",intent.choices);
-    if(type==="illegal")return message(q,"I can’t match that to a legal move for "+side(color)+". Tap a piece to see its legal moves.");
+    if(type==="choose")return message(q,intent.text||"Which move should we compare?",intent.choices,intent.text?fen:null);
+    if(type==="illegal")return message(q,intent.text||"I can't match that to a legal move for "+side(color)+". Tap a piece to see its legal moves.");
     if(game.isGameOver())return message(q,game.isCheckmate()?"Checkmate. "+side(other(color))+" wins.":"The position is drawn.");
     const comparison=lastTry?.fen===fen?lastTry.move:null;
     const follow=!override && type==="played" && comparison && !/my move|i play/i.test(q);
@@ -517,6 +691,7 @@ export function mountCoach(host,options={}){
       const bestNote=[original.reason,lineInsight(startBoard,best.pv)].filter(Boolean).join(" ");
       const trialNote=trial!==best?[alternative.reason,lineInsight(startBoard,trial.pv)].filter(Boolean).join(" "):null;
       const text=[
+        intent.guide,
         idea?.text,
         type==="threats" && attacks(startBoard),
         candidate && verdict(best,trial),
@@ -537,7 +712,7 @@ export function mountCoach(host,options={}){
     }catch{
       if(check()){
         const facts=type==="threats"?attacks(new Chess(fen))+" ":type==="plan"?strategy(new Chess(fen),intent).text+" ":"";
-        message(q,facts+"Stockfish could not verify a line. Reconnect and try again.");
+        message(q,(intent.guide?intent.guide+" ":"")+facts+"Stockfish could not verify a line. Reconnect and try again.");
         status.textContent="Analysis unavailable";
       }
     }finally{if(id===generation)running=null;}
