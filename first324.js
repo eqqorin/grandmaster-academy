@@ -1,11 +1,15 @@
-// Activate supplemental styles together to avoid repeated layouts during board setup.
-const sheets324=[...document.querySelectorAll('link[data-secondary324]')];
-const ready324=Promise.all(sheets324.map(link=>new Promise(done=>{
-  if(link.sheet)return done();
-  link.addEventListener('load',done,{once:true});
-  link.addEventListener('error',done,{once:true});
-})));
-const cascade324=Promise.race([ready324,new Promise(resolve=>window.addEventListener("load",()=>resolve(),{once:true}))]).then(()=>{for(const link of sheets324)link.media='all'});
+// Keep secondary styles in their original cascade positions. Activate the
+// group in one pass, including when a single request fails.
+const sheets324=[];
+const cascade324=Promise.all(Array.from(document.querySelectorAll('template[data-secondary324]'),slot=>
+  new Promise(resolve=>{
+    const sheet=slot.content.firstElementChild;
+    sheets324.push(sheet);
+    sheet.media='print';
+    sheet.onload=sheet.onerror=resolve;
+    slot.replaceWith(sheet);
+  })
+)).then(()=>{for(const sheet of sheets324)sheet.media='all'});
 const curriculum324=document.getElementById('gm-curriculum');
 if(curriculum324 && window.IntersectionObserver){
   const near=new IntersectionObserver(entries=>{
