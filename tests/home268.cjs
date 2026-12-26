@@ -35,6 +35,11 @@ module.exports = async function homepage(browser, width) {
     const cell = sq => board.locator('[data-square="' + sq + '"]');
     await cell('e1').waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => true));
+    assert.ok(await page.evaluate(()=>{
+      const links=[...document.querySelectorAll('link[data-enhancement324]')];
+      return links.length>0 && links.every(x=>x.media==='all' && x.sheet && !x.disabled)
+        && !document.getElementById('mateBoard').hasAttribute('aria-busy');
+    }), 'enhancement sheets active and playable board ready');
     if(width===1440){
       for(const w of [941,1032,1440]){
         await page.setViewportSize({width:w,height:875});

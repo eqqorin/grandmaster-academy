@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "323";
+const cacheName = prefix + "324";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,7 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
-  "base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
+  "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
   "home268.css?v=317", "home268.js?v=293", "academy269.css?v=274", "workspace269.css?v=286", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
   "friends266.js","friends266.css?v=267","grades266.mjs","comparison266.mjs","comparison266.css",
@@ -83,7 +83,7 @@ const files = [
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",
   "showcase123.js?v=124", "signals125.js?v=125", "social113.js?v=113",
   "sound.js?v=234", "state84.js?v=84",
-  "study.js?v=140", "table.js?v=66", "table93.js?v=93",
+  "study.js?v=140", "table.js?v=66", "table93.js?v=324",
   "titles123.js?v=123", "training.js?v=123", "training117.js?v=170",
   "ui68.js?v=125",
   "worker118.js?v=291", "assets/180.png", "assets/gm-gold-180.png",
@@ -98,7 +98,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
-  "base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
+  "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "activity.js", // Refresh the post-match invitation handler with this worker.
   "fit203.js","fit203.css", // Refresh the mobile match controls for returning players.
   "public291.css","support291.js","first-mate291.js","home268.css", "home268.js", "academy269.css", "workspace269.css", "assets/gm268-mark.svg",

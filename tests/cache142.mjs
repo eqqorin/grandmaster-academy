@@ -225,3 +225,12 @@ test('public sheets precede the retained member sheets and are available offline
     assert.ok(read(file).length>0&&read(file).length<read(name+'.css').length);
   }
 });
+
+test('first screen and replay loader are versioned and available offline',async()=>{
+  const {send,installed}=make();
+  await send('install');
+  for(const name of ['first324.js','table93.js?v=324']){
+    assert.ok(installed.includes(name),name);
+    assert.ok(read('index.html').includes(name),name);
+  }
+});

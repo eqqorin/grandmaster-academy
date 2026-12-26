@@ -210,7 +210,16 @@
     };
     new ResizeObserver(resize).observe(screen);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)resize();});
-    if(enabled)load();
+    // Keep the original 2D replay until the 3D artwork is ready.
+    // An explicit 3D request above still starts loading immediately.
+    if(enabled && window.IntersectionObserver){
+      const nearby=new IntersectionObserver(entries=>{
+        if(!entries.some(entry=>entry.isIntersecting))return;
+        nearby.disconnect();
+        if(enabled)load();
+      },{rootMargin:'320px 0px'});
+      nearby.observe(stage);
+    }else if(enabled)load();
     else display();
     return update;
   };
