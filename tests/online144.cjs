@@ -299,6 +299,19 @@ async function main(){
       assert.equal(await client.page.locator('#match output.running').count(),0);
       const state=await client.page.evaluate(()=>window.inMatch);assert.equal(state,false);
     }
+    // A completed match cannot reclaim the screen. A direct account link
+    // opens Account first, but reloading it should land at Home.
+    for(const {page,touch} of [w,b]){
+      await page.goto(origin+'/?account=1');
+      await page.locator('#account [data-go="online"]').waitFor({state:'visible'});
+      await page.reload();
+      await page.locator('#home #start78').waitFor({state:'visible'});
+      await page.waitForFunction(()=>!!window.academyHome84);
+      assert.equal(page.url(),origin+'/');
+      assert.ok(await page.locator('#home').isVisible());
+      assert.equal(await page.locator('#liveBoard:visible').count(),0);
+      console.log('PASS postgame account refresh to Home',touch?'touch':'desktop');
+    }
     // Start an unrated game through the same authoritative rules. Reloading the
     // same two accounts must restore the new match without a stale result.
     const ratingsBefore=await Promise.all([rpc(0,{op:'lobby'}),rpc(1,{op:'lobby'})]);
@@ -379,6 +392,28 @@ async function main(){
         await notation(actor,san);await notation(otherClient,san);
         assert.equal(writes.length,n+1);
         assert.equal((await rpc(who,{op:'lobby'})).active,casualPair.id);
+        // Reproduce entering a running game from the account deep link.
+        // Keep the existing Home handoff above as a separate control.
+        const page=fresh.page;
+        await page.goto(origin+'/?account=1');
+        const play=page.locator('#account [data-go="online"]');
+        await play.waitFor({state:'visible'});
+        assert.equal(new URL(page.url()).search,'?account=1');
+        await play.click();
+        await notation(fresh,san);
+        const squares=()=>page.locator('#liveBoard [data-square]').evaluateAll(ns=>
+          ns.map(n=>[n.dataset.square,n.getAttribute('data-piece-signature')]));
+        const prior=await squares();
+        assert.equal(prior.length,64);
+        assert.equal(page.url(),origin+'/');
+        await page.reload();
+        await page.locator('#liveBoard [data-square=e4]').waitFor({state:'visible'});
+        await notation(fresh,san);
+        assert.deepEqual(await squares(),prior);
+        assert.equal(await page.locator('#myName').getAttribute('data-side'),actor===cw?'w':'b');
+        assert.equal(await page.evaluate(()=>window.inMatch),true);
+        assert.equal(writes.length,n+1);
+        console.log('PASS account to active match refresh',fresh.touch?'touch':'desktop');
         await fresh.ctx.close();
         console.log('PASS live handoff',fresh.touch?'desktop to touch':'touch to desktop');
         continue;

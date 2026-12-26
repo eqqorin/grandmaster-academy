@@ -1,4 +1,16 @@
 (() => {
+  // A live board supersedes the entry URL (Account, friend link, etc.).
+  // On refresh Home checks this tab's gm-live84 id against the signed-in
+  // lobby before reading the board. Never put an id or invite in history.
+  function liveRoute326() {
+    if (location.search || location.hash) {
+      history.replaceState(history.state, "", location.pathname);
+    }
+  }
+  window.addEventListener("liveStart", liveRoute326);
+  // Direct online boot can mount the board before navigation loads.
+  if (window.inMatch) liveRoute326();
+
   const nav = (globalThis.academyViews ?? document).getElementById("nav");
   const byId=id=>window.academyViews.getElementById(id);
   const groups = [
