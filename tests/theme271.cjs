@@ -149,8 +149,12 @@ async function menus(page,w,routes) {
     // that the actual board is present, then use the player's exit control.
     const full=page.getByRole('button',{name:'Full page',exact:true});
     if(await full.isVisible()){
-      const board=page.locator('main > section#'+id+' [data-fit203] .board');
-      await board.first().waitFor({state:'visible'});
+      const section=page.locator('main > section#'+id);
+      const board=section.locator('.board:visible').first();
+      console.log('FIT325',id,await section.evaluate(root=>[...root.querySelectorAll('.board,[data-fit203]')].map(b=>[b.id,b.className,b.dataset.fit203,b.clientWidth,b.clientHeight])));
+      await board.waitFor({state:'visible'});
+      assert.equal(await board.locator('[data-square]').count(),64,id+' fitted squares');
+      assert.ok(await board.evaluate(b=>b.clientWidth>100 && b.clientHeight>100));
       if(w<=720)await full.tap();else await full.click();
       await page.getByRole('button',{name:'Fit board',exact:true}).waitFor();
       await page.locator('.royal-bottom').waitFor({state:'visible'});
@@ -171,15 +175,23 @@ async function menus(page,w,routes) {
     await selected(id==='home'?null:id);
     assert.equal(await button.getAttribute('aria-current'),'page');
   }
-  const visited=[];
+  const visited=[],failures=[];
   for(const [id,group] of contents){
     if(actions.includes(id))continue;
+    try{
     await visit(id);
     console.log('DEST325',w,id,await page.locator('main > section').evaluateAll(ns=>ns.map(n=>n.id)));
     await mounted(id);
     await selected(id==='circle'?'circle':group);
     visited.push(id);
+    }catch(error){
+      failures.push([id,error.message.slice(0,350)]);
+      console.error('MENU FAILURE',w,id,error.message.slice(0,350));
+      await page.keyboard.press('Escape');
+      await page.evaluate(()=>window.page('home'));
+    }
   }
+  assert.deepEqual(failures,[]);
   assert.equal(visited.length,32);
   await open(contents.get('activity66'));
   assert.deepEqual(await page.locator('#tools62 [data-page][aria-current="page"]').evaluateAll(ns=>ns.map(n=>n.dataset.page)),['activity66']);
