@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "325";
+const cacheName = prefix + "326";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -29,7 +29,7 @@ const files = [
   "masters141.js?v=142", "masters141.css", "master-scores141.js",
   "workspace140.js?v=195", "workspace140.css?v=212", "sync140.js?v=141", "studio140.js?v=185", "studio140.css",
   "studio-tree140.js", "coach140.js?v=195", "opening-coach182.js", "coach140.css?v=142", "engine140.js", "notebooks140.js",
-  "return131.js?v=131", "age131.js?v=132",
+  "return131.js?v=326", "age131.js?v=132",
   "fair126.js?v=186", "fair-report186.js", "fair-engine126.mjs?v=179",
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=317",
   "account.js?v=220", "activity.js?v=122", "bindings218.js",
@@ -65,7 +65,7 @@ const files = [
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
-  "move-coach.js?v=176", "navigation.js?v=325", "online.js?v=125", "score-lines.js", "match-header-mh.js", "match-pgn.mjs", "match-replay.mjs", "speed196.js", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=326", "online.js?v=125", "score-lines.js", "match-header-mh.js", "match-pgn.mjs", "match-replay.mjs", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=318", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",

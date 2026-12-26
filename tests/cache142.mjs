@@ -64,7 +64,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   // Preloading game code during a logged-out visit would defeat the route split.
   // Verify the same assets are cached on first use and reused on second use.
   for(const path of ['sound.js?v=234','live-input.js?v=196','live-stream.js?v=196',
-      'navigation.js?v=325','online.js?v=125','speed196.js','board-access144.js?v=180',
+      'navigation.js?v=326','online.js?v=125','speed196.js','board-access144.js?v=180',
       'member220.html','setup220.html']){
     assert.ok(!installed.includes(path),path);
     assert.ok(files.includes(path),path);
@@ -83,7 +83,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
     assert.ok(installed.includes('assets/gm268-'+font+'.woff2'),font+' available offline');
   }
   assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
-  assert.ok(files.includes('navigation.js?v=325')&&member.includes('navigation.js?v=325'));
+  assert.ok(files.includes('navigation.js?v=326')&&member.includes('navigation.js?v=326'));
   assert.ok(files.includes('member269.js?v=293')&&member.includes('member269.js?v=293'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
   assert.ok(files.includes('read-deadline178.js')&&read('online.js').includes('./read-deadline178.js'));

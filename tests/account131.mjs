@@ -102,3 +102,17 @@ test("cached controls and public marks are removed without requests or redirects
   assert.doesNotMatch(read("account.js"),/verify-adult|academyCheckReturn131|academy_id_/);
   assert.match(read("account.js"),/verifyLearningFactor/);
 });
+
+test("only plain settings reloads return Home",()=>{
+  for(const [search,hash,type,reset] of [
+    ["?go=settings","","reload",true],["?account=1","","reload",true],
+    ["?account=1","","navigate",false],["?go=settings","","back_forward",false],
+    ["?account=1","#play=example","reload",false],["?account=1&code=test","","reload",false],
+    ["?go=online","","reload",false],["?play=friend","#play=example","reload",false]
+  ]){
+    const urls=[];
+    runInNewContext(read("return131.js"),{URLSearchParams,location:{search,hash,pathname:"/"},
+      performance:{getEntriesByType:()=>[{type}]},history:{replaceState:(_,title,url)=>urls.push(url)}});
+    assert.deepEqual(urls,reset?["/"]:[]);
+  }
+});
