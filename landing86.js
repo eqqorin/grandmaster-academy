@@ -31,7 +31,8 @@
   if(params.size===1 && params.get("go")==="support" && !location.hash && !member){
     history.replaceState(history.state,"",location.pathname);
     params.delete("go");
-    window.addEventListener("DOMContentLoaded",()=>window.openSupport291?.(),{once:true});
+    if(window.openSupport291)window.openSupport291();
+    else window.addEventListener("load",()=>window.openSupport291?.(),{once:true});
   }
   const protectedLink=reserved.some(k=>params.has(k)||fragment.has(k));
   // Preserve stylesheet order. Public visits never request private route CSS.

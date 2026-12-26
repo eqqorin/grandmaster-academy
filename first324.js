@@ -15,3 +15,13 @@ if(curriculum324 && window.IntersectionObserver){
   },{rootMargin:'240px'});
   near.observe(curriculum324);
 }else curriculum324?.removeAttribute('data-art-pending');
+
+// Start the ordered player scripts once the static page can render.
+// Native ordered loading keeps the piece renderer ahead of both boards.
+for(const source of document.getElementById('player324').content.querySelectorAll('script')){
+  const script=document.createElement('script');
+  script.async=false;
+  if(source.type)script.type=source.type;
+  script.src=source.src;
+  document.head.append(script);
+}
