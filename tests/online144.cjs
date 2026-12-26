@@ -303,10 +303,13 @@ async function main(){
     // opens Account first, but reloading it should land at Home.
     for(const {page,touch} of [w,b]){
       await page.goto(origin+'/?account=1');
-      await page.locator('#account [data-go="online"]').waitFor({state:'visible'});
+      // This client keeps 4x CPU and 1.5 Mbps throttling across two cold
+      // full Academy downloads. Keep live board and move deadlines separate.
+      const coldPage={state:'visible',timeout:stress&&touch?90000:18000};
+      await page.locator('#account [data-go="online"]').waitFor(coldPage);
       await page.reload();
-      await page.locator('#home #start78').waitFor({state:'visible'});
-      await page.waitForFunction(()=>!!window.academyHome84);
+      await page.locator('#home #start78').waitFor(coldPage);
+      await page.waitForFunction(()=>!!window.academyHome84,null,{timeout:coldPage.timeout});
       assert.equal(page.url(),origin+'/');
       assert.ok(await page.locator('#home').isVisible());
       assert.equal(await page.locator('#liveBoard:visible').count(),0);
