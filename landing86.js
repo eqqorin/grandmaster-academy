@@ -466,6 +466,7 @@
         button.onclick=()=>play(button);
         cell.append(button);
       }
+      board.removeAttribute("aria-busy");
       // This locked demonstration has just two verified positions.
       // The same complete legal destinations drive drag and keyboard input.
       const side=won?'b':'w';
