@@ -23,6 +23,10 @@ body.gm-member.member94[data-ui] :is(main,dialog) :is(select,textarea,input,butt
 body.gm-member.member94[data-ui] :is(main,dialog) :focus-visible{outline-color:#bb852d!important}
 body.gm-member.member94[data-ui] :is(.panel,.panel141,.block78){box-shadow:none}
 body.gm-member.member94[data-ui] main :is(.board,.wood78){--gold:var(--ui-accent)}
+#arena .arenaSetup > label + label {grid-column:1 / -1}
+@media (forced-colors:active) {
+  #arena #aside {appearance:auto;background-image:none!important}
+}
 body.gm-member.member94[data-ui] footer:not(.gmFoot269){font-family:var(--gm-sans);color:var(--ui-muted)}
 body.gm-member.gm-member-home.member94[data-ui]:not(.locked81):has(main>#home){
  --board269:clamp(400px,57svh,528px);--hero269:clamp(136px,20.6svh,192px);--top269:clamp(26px,4.25svh,44px);
