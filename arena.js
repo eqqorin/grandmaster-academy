@@ -718,7 +718,7 @@ try {
     draw(outcome);
     schedule();
     if(outcome){
-      dropIdle();
+      gmStockfish.dropIdle();
       el("engineinfo").textContent="Game finished.";
     }else if(!comeback && !bot() && el("amode").value==="engine"){
       engineSearch(g.fen(),false);
@@ -1041,7 +1041,7 @@ try {
   window.addEventListener('liveStart',lockPractice);
   window.addEventListener('visit',({detail})=>{
     if(detail==='arena')unlockPractice();
-    else dropIdle();
+    else gmStockfish.dropIdle();
   });
   window.addEventListener('pageshow',()=>{
     if(window.inMatch)lockPractice();

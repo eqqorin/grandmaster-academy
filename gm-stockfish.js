@@ -98,11 +98,20 @@
   }
   function open(path) {
     if (document.hidden) throw new DOMException('Tab is hidden','AbortError');
-    const url = new URL(path,document.baseURI);
-    if (url.origin !== location.origin || !/^\/assets\/sf19\/stockfish-19-(lite-)?single\.js$/.test(url.pathname)
-        || url.search || url.hash) throw Error('Unexpected engine file');
+    // Resolve absolute browser URLs and permit the same two relative
+    // assets when used by a host without a document URL.
+    let source;
+    if (document.baseURI) {
+      const url = new URL(path,document.baseURI);
+      if (url.origin !== location.origin || !/^\/assets\/sf19\/stockfish-19-(lite-)?single\.js$/.test(url.pathname)
+          || url.search || url.hash) throw Error('Unexpected engine file');
+      source=url.href;
+    } else {
+      if (!/^\.\/assets\/sf19\/stockfish-19-(lite-)?single\.js$/.test(path)) throw Error('Unexpected engine file');
+      source=path;
+    }
     if (queue.length >= 8) throw Error('Engine queue is full');
-    const j = {url:url.href, done:false, finished:false, pending:[], options:new Set()};
+    const j = {url:source, done:false, finished:false, pending:[], options:new Set()};
     j.port = {
       onerror:null, onmessageerror:null, onmessage:null,
       postMessage(command) {
@@ -121,5 +130,5 @@
   }
   globalThis.document?.addEventListener?.('visibilitychange', () => { if (document.hidden) suspend(); });
   globalThis.window?.addEventListener?.('pagehide',suspend);
-  globalThis.gmStockfish = Object.freeze({open, depth, mobile});
+  globalThis.gmStockfish = Object.freeze({open, depth, mobile, dropIdle(){ if (!current) destroy(); }});
 })();

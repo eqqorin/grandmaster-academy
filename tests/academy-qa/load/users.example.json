@@ -1,0 +1,6 @@
+{
+  "project": "STAGING_PROJECT_REF",
+  "users": [
+    {"kind":"synthetic-member","id":"00000000-0000-4000-8000-000000000001","access_token":"REPLACE_IN_PRIVATE_FILE_ONLY"}
+  ]
+}

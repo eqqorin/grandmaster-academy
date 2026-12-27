@@ -25,7 +25,14 @@ export function verifyGroup(fen,rows,count){
       const r=rows[i];
       if(!r||r.rank!==i+1||r.depth!==depth||roots.has(r.pv[0]))return null;
       const game=new Chess(fen),san=[];
-      for(const m of r.pv){const played=game.move(m);if(played.lan!==m)return null;san.push(played.san)}
+      for(const m of r.pv){
+        // The engine speaks UCI. Skip SAN parsing while preserving full
+        // chess.js legality and exact promotion and coordinate checks.
+        if(typeof m!=='string'||!uci.test(m))return null;
+        const played=game.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]});
+        if(played.lan!==m)return null;
+        san.push(played.san);
+      }
       roots.add(r.pv[0]);lines.push({...r,san});
     }
     return {depth,lines};
