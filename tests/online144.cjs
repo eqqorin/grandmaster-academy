@@ -474,7 +474,8 @@ async function main(){
     for(const client of [desktop,other]){
       await client.page.locator('#mateResult').getByRole('button',{name:'New game',exact:true}).click();
       await client.page.locator('#lobby').waitFor({state:'visible'});
-      assert.equal(await client.page.locator('#casual').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(130, 87, 27)');
+      assert.deepEqual(await client.page.locator('#casual').evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]),
+        ['rgb(16, 88, 68)','rgb(255, 255, 255)'],'Casual play keeps the Quick Play action colors after a match');
       if(!client.touch){
         const b=await client.page.locator('#preview79').boundingBox(),c=await client.page.locator('.matchStart').boundingBox();
         assert.ok(b&&c&&b.x+b.width<=c.x+2,'Desktop lobby board should be left of game controls');

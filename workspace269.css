@@ -101,7 +101,7 @@ body.gm-member-home #home #dashboard62 #homePreview184{
  position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;border:0!important;border-radius:8px;box-shadow:0 4px 0 #3d240623!important;
  margin:0!important;padding:0!important;direction:ltr;container-type:inline-size
 }
-#home #dashboard62.wood269 #homePreview184{--light:var(--gm-light);--dark:var(--gm-dark);--file233:white;--rank233:#456451}
+#home #dashboard62.wood269 #homePreview184{--file233:white;--rank233:#456451}
 #home #dashboard62 #homePreview184>[data-square]{position:relative;display:grid;place-items:center;cursor:pointer;touch-action:none;aspect-ratio:1;min-width:0;min-height:0;background:var(--light)!important;color:var(--rank233);padding:0}
 #home #dashboard62 #homePreview184>.night67{background:var(--dark)!important;color:var(--file233)}
 #home #dashboard62 #homePreview184>[data-square]>svg{position:absolute;width:89%!important;height:89%!important;inset:5.5%;pointer-events:none}

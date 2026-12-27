@@ -37,7 +37,10 @@
     slate: ["#d9dce1", "#737c8b"],
     royal: ["#e9ddf4", "#48215f"],
   };
-  const defaults = {theme:"grandmaster", piece:"sovereign", light:themes.grandmaster[0], dark:themes.grandmaster[1]};
+  // Follow Quick Play until the player explicitly chooses a palette.
+  // Keep existing named and custom board choices unchanged.
+  const quickBoard = ["#f5ecd8","#587b67",themes.grandmaster[2]];
+  const defaults = {theme:"grandmaster", piece:"sovereign", light:quickBoard[0], dark:quickBoard[1]};
   const valid = value => typeof value === "string" && /^#[\da-f]{6}$/i.test(value);
   function read() {
     let cfg = {...defaults};
@@ -53,7 +56,9 @@
   }
   function apply(cfg) {
     const pair = cfg.theme === "custom" && valid(cfg.light) && valid(cfg.dark)
-      ? [cfg.light,cfg.dark] : themes[cfg.theme] || themes.match;
+      ? [cfg.light,cfg.dark]
+      : cfg.theme === "grandmaster" && cfg.boardChoice !== "player"
+        ? quickBoard : themes[cfg.theme] || themes.match;
     const style = document.documentElement.style;
     style.setProperty("--light",pair[0]);
     style.setProperty("--dark",pair[1]);

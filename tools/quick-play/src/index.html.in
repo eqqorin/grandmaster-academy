@@ -23,6 +23,8 @@
     <link rel="icon" href="/quick/knight.svg" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/reader.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/italic.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/dm.woff2" />
     <!--ACADEMY_BOOT-->
     <link rel="stylesheet" href="/quick/site.css" />
     <script type="module" src="/quick/home.js"></script>
