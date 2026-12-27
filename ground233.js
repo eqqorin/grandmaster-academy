@@ -180,9 +180,25 @@ function render(root,force=false){
     }
   }
   root.addEventListener('mousedown',begin,{signal});
-  root.addEventListener('touchstart',begin,{passive:false,signal});
+  // Android may deliver the release before the next animation frame.
+  // Preserve Chessground's single end handler, including legality and promotion.
+  let contact;
+  root.addEventListener('touchstart',e=>{
+    if(!e.isTrusted)return;
+    contact=undefined;
+    if(e.touches.length!==1){drag.cancel(api.state);return}
+    begin(e);
+    const pickup=api.state.draggable.current;
+    if(pickup)contact={pickup,id:e.touches[0].identifier};
+  },{passive:false,signal});
+  root.addEventListener('touchend',e=>{
+    if(!e.isTrusted || !contact)return;
+    const held=contact;
+    contact=undefined;
+    finishTouch233(api.state,held,e);
+  },{capture:true,signal});
   root.addEventListener('contextmenu',e=>e.preventDefault(),{signal});
-  root.addEventListener('touchcancel',()=>{drag.cancel(api.state);draw.cancel(api.state)},{signal});
+  root.addEventListener('touchcancel',()=>{contact=undefined;drag.cancel(api.state);draw.cancel(api.state)},{signal});
   // Suppress the compatibility click only. Keyboard and accessibility
   // clicks must still reach the existing per-square handlers.
   root.addEventListener('click',e=>{
@@ -203,6 +219,20 @@ function render(root,force=false){
       window.academySound?.play('illegal');
     source=null;
   },{signal});
+}
+function finishTouch233(s,held,e){
+  const cur=s.draggable.current;
+  if(!cur || cur!==held.pickup)return;
+  const point=e.changedTouches[0];
+  if(e.touches.length || e.changedTouches.length!==1 || point.identifier!==held.id ||
+     e.target!==cur.originTarget || !Number.isFinite(point.clientX) || !Number.isFinite(point.clientY)){
+    drag.cancel(s);
+    return;
+  }
+  const {clientX:x,clientY:y}=point;
+  cur.pos=[x,y];
+  if(Math.hypot(x-cur.origPos[0],y-cur.origPos[1])>=s.draggable.distance)
+    cur.started=true;
 }
 function refresh(force=false){
   for(const root of active.keys())if(!root.isConnected || !root.clientWidth)release(root);
