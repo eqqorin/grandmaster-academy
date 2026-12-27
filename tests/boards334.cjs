@@ -7,16 +7,25 @@ const { devices } = require('playwright');
 module.exports = async function boards(browser) {
   const mobile = browser.browserType().name() === 'webkit';
   const options = mobile ? devices['iPhone 15'] : {viewport:{width:1440,height:900}};
-  const origin = 'https://academy.test';
-  const ctx = await browser.newContext({...options, serviceWorkers:'block'});
+  // Serve real files on loopback so interception cannot stall the render path.
+  const types={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css',
+    '.html':'text/html; charset=utf-8','.wasm':'application/wasm','.svg':'image/svg+xml',
+    '.woff2':'font/woff2','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp',
+    '.json':'application/json','.webmanifest':'application/manifest+json'};
+  const server=require('node:http').createServer((req,res)=>{
+    const url=new URL(req.url,'http://127.0.0.1');
+    const file=path.resolve('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
+    const type=types[path.extname(file)];
+    if(req.method!=='GET'||!type||!file.startsWith(process.cwd()+path.sep)||
+      !fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+    res.setHeader('Content-Type',type);
+    fs.createReadStream(file).pipe(res);
+  });
+  const ctx=await browser.newContext({...options,serviceWorkers:'block'});
   try {
-    await ctx.route('**/*', route => {
-      const req=route.request(), url=new URL(req.url());
-      const file=path.resolve('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
-      if(url.origin!==origin || req.method()!=='GET' || !file.startsWith(process.cwd()+path.sep) ||
-        !fs.existsSync(file) || !fs.statSync(file).isFile())return route.abort();
-      return route.fulfill({path:file});
-    });
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    const origin='http://127.0.0.1:'+server.address().port;
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1:)/,route=>route.abort());
     await ctx.addInitScript(() => {
       localStorage.setItem('gm-analytics115-off','1');
       let last, frames=0, gap=0, task=0, cls=0, first, prev, sum=0;
@@ -44,7 +53,7 @@ module.exports = async function boards(browser) {
       });
       window.boardSample=()=>{
         observers.forEach(f=>f());
-        return {frames,gap,task:types.includes('longtask')?task:null,
+        return {frames,gap,elapsed:performance.now(),task:types.includes('longtask')?task:null,
           cls:types.includes('layout-shift')?cls:null,hidden:document.hidden};
       };
     });
@@ -110,5 +119,5 @@ module.exports = async function boards(browser) {
     await mate();
     assert.deepEqual(errors,[]);
     console.log('PASS public boards, controls and Stockfish cancellation recovery');
-  } finally {await ctx.close();}
+  } finally {await ctx.close();server.close();}
 };
