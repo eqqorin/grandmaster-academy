@@ -50,7 +50,7 @@ const close =
 account = once(
   account,
   close,
-  'if(!session && !location.hash && (!location.search||location.search==="?join=1"||location.search==="?account=1"))location.replace("/");'
+  'if(window.quickFromHome && !session && !location.hash && (!location.search||location.search==="?join=1"||location.search==="?account=1"))location.replace("/");'
 )
 const shell = once(
   files['index.html'],
@@ -63,9 +63,13 @@ const add = (name, body) => {
   return once(page, '<section class="ending"', body + '\n<section class="ending"')
 }
 const root = once(
-  await readFile('dist/index.html', 'utf8'),
+  (await readFile('dist/index.html', 'utf8')).replace(
+    '<!--ACADEMY_TOPICS-->',
+    '<noscript><a id="openings" href="/academy-shell.html#openings">Openings</a> <a id="middlegames" href="/academy-shell.html#middlegames">Middlegames</a> <a id="endgames" href="/academy-shell.html#endgames">Endgames</a> <a id="tactics" href="/academy-shell.html#tactics">Tactics</a> <a id="analysis" href="/academy-shell.html#analysis">Analysis</a></noscript>'
+  ),
   '<!--ACADEMY_BOOT-->',
-  '<script src="/profile-storage.js?v=109"></script><script src="/quick/dispatch.js"></script>'
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://gmacademy.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <script src="/profile-storage.js?v=109"></script><script src="/quick/dispatch.js"></script>`
 )
 const cache = [
   'academy-shell.html',
@@ -79,7 +83,7 @@ const cache = [
   'quick/italic.woff2',
 ]
 const list = '\n  ' + cache.map((x) => JSON.stringify(x)).join(', ') + ','
-let sw = once(files['sw.js'], 'prefix + "335"', 'prefix + "335-quick-2"')
+let sw = once(files['sw.js'], 'prefix + "335"', 'prefix + "337"')
 for (const anchor of ['const files = [', 'const shell = new Set([']) sw = once(sw, anchor, anchor + list)
 sw = once(
   sw,
@@ -93,6 +97,11 @@ sw = once(
 )
 const result = {
   'index.html': root,
+  'vitals282.mjs': once(
+    await readFile(resolve(src, 'vitals282.mjs'), 'utf8'),
+    'const build=335;',
+    'const build=337;'
+  ),
   'academy-shell.html': shell,
   'account.js': account,
   'sw.js': sw,

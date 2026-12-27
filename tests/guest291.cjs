@@ -68,7 +68,7 @@ module.exports=async function guestJourney(browser,width=390){
       return route.abort();
     });
     try{
-      await p.goto(base+'/');
+      await p.goto(base+'/academy-shell.html');
       const mate=p.locator('#mateBoard');
       assert.equal(await mate.evaluate(el=>getComputedStyle(el).touchAction),'none');
       for(const sq of ['h5','f7'])await mate.locator('[data-at="'+sq+'"] button').click();

@@ -5,17 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f8f8f3" />
     <title>Play 1v1 Chess &amp; Review Your Games | GM Academy</title>
-    <meta
-      name="description"
-      content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy."
-    />
+    <meta name="description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
     <link rel="canonical" href="https://gmacademy.app/" />
-    <meta property="og:title" content="Play 1v1 Chess &amp; Turn Mistakes Into Lessons" />
-    <meta property="og:description" content="Play for free and find the move that changed your game." />
+    <meta property="og:title" content="Play 1v1 Chess &amp; Review Your Games | GM Academy" />
+    <meta property="og:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gmacademy.app/" />
     <meta property="og:image" content="https://gmacademy.app/assets/review86.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Play 1v1 Chess &amp; Review Your Games | GM Academy" />
+    <meta name="twitter:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
+    <meta name="twitter:image" content="https://gmacademy.app/assets/review86.png" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/assets/gm-gold-180.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gmacademy.app/#org","name":"GM Academy","url":"https://gmacademy.app/","logo":"https://gmacademy.app/assets/512.png"},{"@type":"WebSite","@id":"https://gmacademy.app/#site","name":"GM Academy","url":"https://gmacademy.app/","publisher":{"@id":"https://gmacademy.app/#org"},"alternateName":"GM Academy"},{"@type":"WebPage","url":"https://gmacademy.app/","isPartOf":{"@id":"https://gmacademy.app/#site"},"@id":"https://gmacademy.app/#page","name":"Play 1v1 Chess & Review Your Games | GM Academy","description":"Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy.","inLanguage":"en","publisher":{"@id":"https://gmacademy.app/#org"}}]}</script>
     <link rel="icon" href="/quick/knight.svg" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/reader.woff2" />
@@ -125,6 +129,7 @@
               <button aria-label="Dismiss" id="dismiss">{{close}}</button>
             </div>
             <noscript>Enable JavaScript to use the board and live lobby.</noscript>
+            <!--ACADEMY_TOPICS-->
           </div>
         </div>
       </section>

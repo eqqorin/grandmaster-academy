@@ -72,7 +72,7 @@ async function check(browser,width,provider,rating){
   let p=await context.newPage();
   try{
     if(provider==="email"){
-      await p.goto(root);
+      await p.goto(root+'academy-shell.html');
       await p.waitForFunction(()=>document.querySelector("#figures240")?.textContent.includes("completed games"));
       const board=await p.locator("#mateBoard").boundingBox();
       console.log("First screen",width,board);

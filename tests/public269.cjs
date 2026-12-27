@@ -18,7 +18,7 @@ module.exports = async function public269(browser, width, base) {
     for (const route of ['/', '/about/', '/programs/', '/curriculum/', '/coaches/', '/features/',
       '/learning-approach/', '/resources/', '/blog/', '/cookies/', '/contact/', '/privacy/', '/terms/']) {
       const location = width + 'px ' + route;
-      const response = await page.goto(origin + route);
+      const response = await page.goto(origin + (route === '/' ? '/academy-shell.html' : route));
       assert.ok(response.ok(), location);
       await require('./footer270.cjs')(page, location);
       const result = await page.evaluate(async () => {

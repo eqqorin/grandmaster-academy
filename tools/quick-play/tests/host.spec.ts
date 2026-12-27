@@ -146,7 +146,7 @@ test('actual staged service worker controls the public root and restores it offl
     .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state), { timeout: 12000 })
     .toBe('activated')
   const assets = await page.evaluate(async () => {
-    const cache = (await caches.keys()).find((k) => k.startsWith('gm-academy:') && k.includes('quick'))
+    const cache = (await caches.keys()).find((k) => k.startsWith('gm-academy:') && k.endsWith(':337'))
     if (!cache) return []
     return (await (await caches.open(cache)).keys()).map((req) => new URL(req.url).pathname)
   })
@@ -191,7 +191,7 @@ test('release 335 worker upgrade, failed origin response and rollback', async ({
         () =>
           page.evaluate(async () => {
             const names = await caches.keys()
-            return names.filter((x) => /gm-academy:.*:335/.test(x)).map((x) => x.split(':').at(-1))
+            return names.filter((x) => /gm-academy:.*:(335|337)/.test(x)).map((x) => x.split(':').at(-1))
           }),
         { timeout: 15000 }
       )
@@ -210,7 +210,7 @@ test('release 335 worker upgrade, failed origin response and rollback', async ({
     await version('335')
     await mode('quick')
     await update()
-    await version('335-quick-2')
+    await version('337')
     await page.reload()
     await expect(page.locator('#presence')).toContainText('online')
     await expect(page.locator('main > section')).toHaveCount(3)

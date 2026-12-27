@@ -29,11 +29,13 @@
   const fragment = location.hash.slice(1)
   const member = window.academyLocalProfile && window.academyLocalProfile !== 'guest'
   const callback = reserved.some((key) => params.has(key)) || fragment.includes('=')
-  if (member || callback) {
+  const lesson = /^(openings|middlegames|endgames|tactics|analysis|gm-[a-z-]+)$/.test(fragment)
+  if (member || callback || lesson || params.has('ref')) {
     window.quickLeaving = true
     location.replace('/academy-shell.html' + location.search + location.hash)
     return
   }
+  if (params.has('utm_content')) import('/video228.js').catch(() => {})
   if ('serviceWorker' in navigator)
     navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {})
 })()

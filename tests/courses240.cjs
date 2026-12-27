@@ -10,7 +10,7 @@ module.exports=async function courses(browser,width){
       if(u.origin!==origin||!/^(?:[\w-]+\/){0,2}[\w.-]+$/.test(path)||!fs.existsSync(path))return route.abort();
       return route.fulfill({path});
     });
-    await page.goto(origin+'/');
+    await page.goto(origin+'/academy-shell.html');
     const join=page.locator('.pitch86 [data-auth="join"]');
     assert.equal(await join.locator('[data-t="join"]').textContent(),'Create Free Account');
     assert.ok(await join.isVisible());

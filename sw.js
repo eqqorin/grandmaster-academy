@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "335";
+const cacheName = prefix + "337";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,6 +9,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "academy-shell.html", "quick/home.js", "quick/site.css", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
   "gm-stockfish.js",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
@@ -99,6 +100,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
+  "academy-shell.html", "quick/home.js", "quick/site.css", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "activity.js", // Refresh the post-match invitation handler with this worker.
   "fit203.js","fit203.css", // Refresh the mobile match controls for returning players.
@@ -224,9 +226,9 @@ async function asset(request, immutable=false) {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.mode === "navigate" && event.request.method === "GET") {
-    for (const path of ["./","index.html","puzzle/","puzzle/index.html"]) {
+    for (const path of ["./","index.html","academy-shell.html","puzzle/","puzzle/index.html"]) {
       if(new URL(path,self.registration.scope).href!==url.origin+url.pathname)continue;
-      event.respondWith(documentOrShell(event.request,path.startsWith("puzzle/")?"puzzle/":"index.html"));
+      event.respondWith(documentOrShell(event.request,path.startsWith("puzzle/")?"puzzle/":path==="academy-shell.html"?path:"index.html"));
       return;
     }
   }

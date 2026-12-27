@@ -75,7 +75,7 @@ const host = createServer(async (req, res) => {
     return
   }
   // Only the test document substitutes the provider origin. Browser tests intercept it locally.
-  if (path === 'academy-shell.html')
+  if (path === 'academy-shell.html' || path === 'index.html')
     data = data
       .toString()
       .replaceAll(/(https|wss):\/\/[a-z0-9]+\.supabase\.co/g, '$1://fixture.supabase.co')
