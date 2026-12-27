@@ -1,0 +1,60 @@
+name: Academy player load
+on:
+  push:
+    branches: ['perf/academy-load-330']
+    paths:
+      - '.github/workflows/academy-load330.yml'
+      - 'tests/load330/**'
+      - 'database/poll330.sql'
+      - 'account.js'
+      - 'learning244.js'
+      - 'devices246.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: academy-load-330-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fixture:
+    strategy:
+      fail-fast: false
+      matrix:
+        players: [100, 500, 1000]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece
+        with:
+          k6-version: '1.8.3'
+      - name: Check sync fallback and recovery
+        run: |
+          node tests/load330/poll.test.mjs
+          node --experimental-vm-modules tests/load330/fixture/recovery-test.mjs
+      - name: Install local fixture dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql-16 python3-psycopg2
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+      - name: Exercise isolated player traffic
+        env:
+          PLAYERS: ${{ matrix.players }}
+          PYTHON: /usr/bin/python3
+        run: |
+          ulimit -n 8192
+          bash tests/load330/run-local.sh load
+      - name: Preserve results on threshold failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: academy-load-${{ matrix.players }}
+          path: |
+            tests/load330/run-load-*/k6.log
+            tests/load330/run-load-*/summary.json
+            tests/load330/run-load-*/pool.json
+            tests/load330/run-load-*/rows.json
+            tests/load330/run-load-*/*plan.txt
+          retention-days: 7
