@@ -108,8 +108,6 @@ begin
  assert found_game.id=token and not found_game.rated;
 end $$;
 -- Exercise the additive migration against this isolated arena schema.
-create or replace function auth.uid() returns uuid language sql stable as
-  'select current_setting(''test.viewer'',true)::uuid';
 create function public.academy_watch(text,integer) returns jsonb language sql as $$
  select case when $1=repeat('a',64) then jsonb_build_object('games',jsonb_build_array(jsonb_build_object('key',$1)))
    else '{"games":[]}'::jsonb end
@@ -121,12 +119,12 @@ begin
  assert not has_table_privilege('authenticated','academy.audience336','SELECT');
  assert not has_function_privilege('anon','public.academy_spectate336(text)','execute');
  assert has_function_privilege('authenticated','public.academy_spectate336(text)','execute');
- perform set_config('test.viewer',gen_random_uuid()::text,true);
+ perform set_config('request.jwt.claim.sub',gen_random_uuid()::text,true);
  assert public.academy_spectate336(repeat('b',64)) = '{"games":[]}'::jsonb;
  assert not exists(table academy.audience336);
  assert public.academy_spectate336(k)->>'watching'='1';
  assert public.academy_spectate336(k)->>'watching'='1';
- perform set_config('test.viewer',gen_random_uuid()::text,true);
+ perform set_config('request.jwt.claim.sub',gen_random_uuid()::text,true);
  snapshot:=public.academy_spectate336(k);
  assert snapshot->>'watching'='2' and not (snapshot ? 'viewer');
  update academy.audience336 set seen=now()-interval '30 seconds' where viewer<>auth.uid();

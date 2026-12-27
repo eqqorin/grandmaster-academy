@@ -1,7 +1,14 @@
 name: Isolated Supabase player load
 on:
   push:
-    branches: ['perf/academy-load-330', 'codex/academy-2-play-and-training']
+    branches: ['perf/academy-load-330']
+    paths:
+      - '.github/workflows/supabase-load330.yml'
+      - 'tests/stack330/**'
+      - 'tests/load330/supabase-load-test.js'
+      - 'database/poll330.sql'
+  pull_request:
+    branches: [main]
     paths:
       - '.github/workflows/supabase-load330.yml'
       - 'tests/stack330/**'

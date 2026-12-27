@@ -387,7 +387,7 @@ function disconnect() {
 function retrySocket(id){
   if(game?.id!==id || game.result || navigator.onLine===false)return;
   // Spread simultaneous reconnects while retaining the bounded backoff.
-  const delay=Math.round(reconnectDelay*(0.75+0.25*Math.random()));
+  const delay=reconnectDelay<=2000?reconnectDelay:Math.round(reconnectDelay*(0.75+0.25*Math.random()));
   nextSocketAt=performance.now()+delay;
   reconnectDelay=Math.min(reconnectDelay*2,30000);
   socketRetry.schedule(delay,()=>{
@@ -1735,7 +1735,7 @@ function tap(square) {
     const dismiss=()=>{unselect();returnFocus();};
     for (const m of [...moves].sort((a,b)=>"qrbn".indexOf(a.promotion)-"qrbn".indexOf(b.promotion)))
       button(upgrade, "Promote to "+piece[m.promotion], () => {
-        if(!upgrade.isConnected || game?.id!==match || game.version!==version || !choices.includes(m))return;
+        if(upgrade.isConnected===false || game?.id!==match || game.version!==version || !choices.includes(m))return;
         sendMove(m);returnFocus();
       });
     button(upgrade,"Cancel promotion",dismiss);

@@ -18,6 +18,11 @@ for(const engine of [chromium,webkit]){
    assert.match(await page.locator(".mhOdds").textContent(),/W \+18D \+2L -14/);
    assert(await page.locator("#matchHeadMH").evaluate(b=>b.scrollWidth<=b.clientWidth));
    await page.getByLabel("Match settings",{exact:true}).click();
+   const auto=page.getByLabel("Auto-queen this game");
+   assert.equal(await auto.isChecked(),false);
+   await auto.check();
+   assert.equal(await page.evaluate(()=>h.autoQueen(g.id)),true);
+   assert.equal(await page.evaluate(()=>h.autoQueen("different")),false);
    await page.getByText("Premoves").click();
    assert.equal(await page.evaluate(()=>window.pre),false);
    await page.keyboard.press("Escape");
@@ -26,6 +31,8 @@ for(const engine of [chromium,webkit]){
    assert.equal(await page.locator(".mhOdds").textContent(),"-14 Elo");
    await page.evaluate(()=>h.render({...g,rated:false}));
    assert.equal(await page.locator(".mhOdds").textContent(),"");
+   await page.evaluate(()=>h.render({...g,id:"next-game",rated:false}));
+   assert.equal(await page.evaluate(()=>h.autoQueen("next-game")),false);
    await page.close();
   }
  }finally{await browser.close()}
