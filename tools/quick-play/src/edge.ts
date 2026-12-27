@@ -120,15 +120,43 @@ export function playLink(
     alarm = 0,
     ref = 0,
     last = 0
+  let retryTimer = 0,
+    deadline = 0,
+    retries = 0
   let channel: WebSocket | undefined
+  function detach() {
+    const ws = channel
+    channel = undefined
+    confirmed = false
+    window.clearInterval(heartbeat)
+    window.clearTimeout(deadline)
+    if (ws) {
+      ws.onclose = ws.onmessage = ws.onerror = ws.onopen = null
+      ws.close()
+    }
+  }
+  // Keep HTTP state and the move queue intact. A socket only signals a refresh.
+  function reconnect() {
+    if (closed || retryTimer) return
+    detach()
+    schedule(350)
+    const delay = Math.min(30000, 750 * 2 ** Math.min(retries++, 6))
+    retryTimer = window.setTimeout(
+      () => {
+        retryTimer = 0
+        if (!closed) void broadcast().catch(reconnect)
+      },
+      delay + Math.floor(Math.random() * 250)
+    )
+  }
   let chain = Promise.resolve()
   function close() {
     closed = true
     window.clearTimeout(timer)
     window.clearTimeout(alarm)
-    window.clearInterval(heartbeat)
+    window.clearTimeout(retryTimer)
+    detach()
     document.removeEventListener('visibilitychange', wake)
-    channel?.close()
   }
   const wake = () => {
     if (!document.hidden) schedule(0)
@@ -163,11 +191,20 @@ export function playLink(
         '&vsn=1.0.0'
     )
     channel = ws
+    const currentSocket = () => !closed && channel === ws
+    const watch = (ms: number) => {
+      window.clearTimeout(deadline)
+      deadline = window.setTimeout(() => {
+        if (currentSocket()) reconnect()
+      }, ms)
+    }
+    watch(10000)
     const push = (to: string, event: string, payload: object) => {
       if (ws.readyState === WebSocket.OPEN)
         ws.send(JSON.stringify({ topic: to, event, payload, ref: String(++ref) }))
     }
     ws.onopen = () => {
+      if (!currentSocket()) return
       push(topic, 'phx_join', {
         config: {
           broadcast: { ack: false, self: false },
@@ -179,22 +216,30 @@ export function playLink(
       heartbeat = window.setInterval(() => push('phoenix', 'heartbeat', {}), 22000)
     }
     ws.onmessage = (e) => {
-      if (closed || typeof e.data !== 'string' || e.data.length > 4096) return
+      if (!currentSocket() || typeof e.data !== 'string' || e.data.length > 4096) return
       try {
         const m = JSON.parse(e.data)
+        if (confirmed && m.topic === 'phoenix' && m.event === 'phx_reply' && m.payload?.status === 'ok')
+          watch(50000)
         if (m.topic !== topic) return
+        if (
+          m.event === 'phx_error' ||
+          m.event === 'phx_close' ||
+          (m.event === 'phx_reply' && m.payload?.status === 'error')
+        )
+          return reconnect()
         if (m.event === 'phx_reply' && m.payload.status === 'ok') {
           confirmed = true
+          watch(50000)
+          retries = 0
           wake()
         }
         if (m.event === 'broadcast' && m.payload.event === 'refresh')
           schedule(Math.max(0, 140 - (Date.now() - last)))
       } catch {}
     }
-    ws.onclose = () => {
-      confirmed = false
-      window.clearInterval(heartbeat)
-      if (!closed) schedule(350)
+    ws.onerror = ws.onclose = () => {
+      if (currentSocket()) reconnect()
     }
   }
   function run(packet: RequestMessage) {
@@ -204,6 +249,7 @@ export function playLink(
         const force = !started
         const batch = await edgePost<EventBatch>(packet.type, {
           ...packet,
+          ...(packet.type === 'solve' ? { rotation: 339 } : {}),
           initial: force,
           current: active,
         })
@@ -239,7 +285,7 @@ export function playLink(
         if (batch.solved) onFeed({ type: 'solved' })
         if (force) {
           ready()
-          void broadcast().catch(() => {})
+          void broadcast().catch(reconnect)
         }
         schedule(
           queued
