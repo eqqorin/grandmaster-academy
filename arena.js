@@ -1,3 +1,4 @@
+import '/gm-stockfish.js';
 import { probeScore, replyBand } from "./adaptive172.js";
 import {legalPosition} from "./engine140.js";
 import { mountPracticeEntry } from "./practice-entry167.js?v=196";
@@ -17,16 +18,8 @@ try {
   const enginePath="./assets/sf19/stockfish-19-lite-single.js";
   let worker = null, deadline,
     request = 0;
-  // Only a completed, identified UCI engine is reusable. A cancelled
-  // search is terminated so a late bestmove can never play in a new game.
-  let idleEngine=null, retireEngine;
-  function dropIdle(){
-    clearTimeout(retireEngine);
-    idleEngine?.terminate();
-    idleEngine=null;
-  }
+  // Only the shared manager may keep an idle engine.
   function stopEngine(){
-    dropIdle();
     cancelSearch();
   }
   function cancelSearch() {
@@ -47,15 +40,13 @@ try {
   function engineSearch(fen, playMove) {
     if(practiceLocked())return;
     cancelSearch();
-    const token=request, warm=!!idleEngine;
-    clearTimeout(retireEngine);
-    el("engineinfo").textContent = warm ? "Stockfish is thinking…" : "Loading Stockfish 19 Lite…";
+    const token=request;
+    el("engineinfo").textContent = "Loading Stockfish 19 Lite…";
     try {
       const positionCommand=uciPosition(practiceSnapshot(fen,played));
-      const w=worker=idleEngine || new Worker(enginePath);
-      idleEngine=null;
+      const w=worker=gmStockfish.open(enginePath);
       const adjust=playMove && adaptive();
-      let identified=warm,probing=adjust,cp=null,skill=adjust?20:playMove?el("strength").value:20;
+      let identified=false,probing=adjust,cp=null,skill=adjust?20:playMove?el("strength").value:20;
       if(adjust)describePace("Choosing the challenge for this position…");
       function configure(){
         w.postMessage("setoption name Skill Level value " + skill);
@@ -125,15 +116,11 @@ try {
           clearTimeout(deadline);
           request++;
           worker=null;
-          w.onmessage=null;
-          w.onerror=w.onmessageerror=()=>{if(idleEngine===w)dropIdle()};
-          idleEngine=w;
-          retireEngine=setTimeout(dropIdle,30000);
+          w.terminate();
           if(playMove && best)play(best);
         }
       };
-      if(warm)configure();
-      else w.postMessage("uci");
+      w.postMessage("uci");
     } catch (e) {
       stopEngine();
       if(adaptive())describePace("Engine unavailable. Restart or choose a different opponent.");
@@ -399,7 +386,7 @@ try {
     }
     try {
       const position=practiceSnapshot(fen,played),positionCommand=uciPosition(position);
-      const w = (worker = new Worker(enginePath));
+      const w = (worker = gmStockfish.open(enginePath));
       deadline = setTimeout(fail, 60000);
       w.onerror = w.onmessageerror = fail;
       let identified=false;

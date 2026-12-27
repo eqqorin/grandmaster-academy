@@ -1,3 +1,4 @@
+import '/gm-stockfish.js';
 import { Chess } from "./assets/chess.mjs";
 
 const names = { k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn" };
@@ -185,7 +186,7 @@ export function analyzePuzzle97(puzzle) {
     analyze.disabled = true;
     try {
       // The single-threaded worker fetches its matching WASM file on first use.
-      const w = worker = new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+      const w = worker = gmStockfish.open(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
       const failed = () => { if (w===worker && !closed) fail(); };
       timer = setTimeout(failed,30000);
       w.onerror = w.onmessageerror = failed;
