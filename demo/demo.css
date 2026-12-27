@@ -184,3 +184,9 @@ h3 { font-size: 16px; margin-bottom: 10px; }
 body {background:#171c20;color:var(--ink)}
 :focus-visible {outline-color:var(--gold)}
 button,select {border-color:var(--line)}
+
+/* The replay replaces this notice above the guide. Keep the fallback links
+   accessible, without reserving a board when scripting is disabled. */
+@media (scripting: enabled) {
+  #loading:not([hidden]) { min-block-size: clamp(38rem, 76svh, 46rem); }
+}

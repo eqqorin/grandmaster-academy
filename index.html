@@ -207,6 +207,10 @@ body.visit86 #landing86 #study268 {content-visibility:auto;contain-intrinsic-siz
  body.visit86 #landing86 :is(.gmFoot269,#academy268,#final268,#study268,#bar90){
   --a268-serif:Georgia,serif;--gm-serif:Georgia,serif;
  }
+ /* Avoid compositing a separate chain of drop shadows for every piece. */
+ body.visit86 #landing86 #inline240 :is(.surface233 piece,#mateBoard svg),
+ body.visit86 #landing86 #academy268 #gm-board .square268 svg{filter:none}
+ body.visit86 #landing86 #academy268 :is(#inline240,.chess){box-shadow:0 2px 6px #0002}
  body.visit86 #landing86 dialog{--gm-serif:GM268Serif,Georgia,serif}
  body.visit86 #landing86 #academy268 :is(.brand,h1,h1 em,h2,h3,blockquote){font-family:Georgia,serif!important}
 }
