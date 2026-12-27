@@ -237,6 +237,7 @@ function mount(root) {
   root.innerHTML=`
     <div class="dtHeading">
       <h2>Double Take</h2>
+      <button type="button" class="dtTwins">One Piece Apart</button>
       <button type="button" class="dtLab">Puzzle Lab</button>
     </div>
     <div class="dtProgress"><span class="dtCount"></span><span class="dtScore"></span></div>
@@ -275,6 +276,20 @@ function mount(root) {
   const find = name => root.querySelector(".dt"+name);
   const buttons = [...root.querySelectorAll(".dtOption")];
   const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const twins=find("Twins");
+  twins.onclick=async()=>{
+    if(window.inMatch)return;
+    twins.disabled=true;
+    clearTimeout(replayTimer);
+    try{
+      const {openDrill}=await import("./quick/drills338.js");
+      if(window.inMatch||!twins.isConnected||!twins.getClientRects().length)return;
+      twins.disabled=false;
+      twins.focus({preventScroll:true});
+      openDrill(Chess);
+    }catch{find("CopyStatus").textContent="Practice could not load. Please try again.";}
+    finally{twins.disabled=false;}
+  };
   function score() {
     const info=progress.report();
     find("Count").textContent=info.answered+" / "+pairCount+" pairs";

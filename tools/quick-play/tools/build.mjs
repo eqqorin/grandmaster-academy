@@ -7,7 +7,7 @@ await rm('dist', { recursive: true, force: true })
 const out = 'dist/quick/'
 await mkdir(out, { recursive: true })
 await build({
-  entryPoints: ['src/home.ts', 'src/member.ts'],
+  entryPoints: { home: 'src/home.ts', member: 'src/member.ts', drills338: 'src/drills/dialog.ts' },
   outdir: out,
   format: 'esm',
   bundle: true,

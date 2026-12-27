@@ -1,4 +1,10 @@
-# GM Academy · Quick Play 337
+# GM Academy · Quick Play 338
+
+## Free board drills
+
+Switchback uses completed Stockfish evaluations. Guest Game Review keeps up to three distinct decisions with a loss of at least 65 centipawns or an equivalent mate-score swing and an available engine reply. The member Decision Practice button uses the selected side’s reviewed mistakes with a verified reply. A different immediate mate also earns credit. Other legal alternatives are unscored until the reviewed line is matched. One Piece Apart has eight compositions with three playable steps each. Open it from Daily Puzzle or the Double Take header. Scores describe the current round only. Neither drill writes to accounts, ratings or the puzzle ledger.
+
+Run `npm ci`, `npm run check`, `npm test` and `npm run build` here. Check `dist/quick/home.js` and `dist/quick/drills338.js` against the shipped copies in `../../quick/`. The member launchers live in `../../trainer.js` and `../../double97.js` outside this package. The browser matrix runs `../../tests/drills338.cjs` against the distributed files. The module is cached on demand. To roll back, revert the static release including the cache and vitals build numbers. The existing Quick Play 337 service and schema stay unchanged.
 
 ## Hosted release
 
