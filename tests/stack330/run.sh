@@ -33,10 +33,15 @@ gateway_config(){
 }
 echo "CLI gateway defaults"
 gateway_config
-docker exec -e KONG_NGINX_WORKER_PROCESSES=2 -e KONG_NGINX_EVENTS_WORKER_CONNECTIONS=8192 \
+echo "Available CPU cores: $(nproc)"
+docker exec -e KONG_NGINX_MAIN_WORKER_PROCESSES=2 -e KONG_NGINX_WORKER_PROCESSES=2 -e KONG_NGINX_EVENTS_WORKER_CONNECTIONS=8192 \
   -e KONG_NGINX_MAIN_WORKER_RLIMIT_NOFILE=8192 "$kong" kong reload > reload.txt
 echo "Load test gateway"
 gateway_config
+gateway_config | grep -Eq '^[[:space:]]*worker_processes[[:space:]]+2;' || {
+  echo 'The disposable gateway did not apply the requested worker count.'
+  exit 4
+}
 for attempt in {1..20}; do
   if curl -fsS --max-time 2 http://127.0.0.1:54321/auth/v1/health >/dev/null; then break; fi
   sleep 1
@@ -44,8 +49,10 @@ done
 python3 "$src/tests/stack330/players.py" "$src"
 export LOAD_TARGET=local_stack PROFILE=load BATCH_POLL=1 PLAYERS_FILE="$tmp/players.json"
 export SUPABASE_PUBLISHABLE_KEY="$(jq -er '.PUBLISHABLE_KEY // .ANON_KEY' local.json)"
+docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}'
 result=0
 k6 run --quiet --address '' --no-usage-report --no-color --summary-export "$src/stack-results/summary.json" "$src/tests/load330/supabase-load-test.js" || result=$?
+docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}'
 # Aggregate only. Do not publish raw request headers, session material or gateway logs.
 docker logs "$kong" 2>&1 | awk '
  /worker_connections are not enough/{capacity++}

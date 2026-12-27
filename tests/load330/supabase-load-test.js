@@ -1,3 +1,4 @@
+// Keep the same arrival ramp and thresholds across gateway configurations.
 // Build 334 qualification runs use the disposable CI stack. Keep production out of this matrix.
 // Grandmaster Academy | k6 1.8.3 | single local generator, disposable accounts only.
 // Default profile: 1 player, 1 write. PROFILE=load PLAYERS=100|500|1000.
