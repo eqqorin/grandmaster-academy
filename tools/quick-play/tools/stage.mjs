@@ -84,7 +84,7 @@ const cache = [
   'quick/italic.woff2',
 ]
 const list = '\n  ' + cache.map((x) => JSON.stringify(x)).join(', ') + ','
-let sw = once(files['sw.js'], 'prefix + "335"', 'prefix + "338"')
+let sw = once(files['sw.js'], 'prefix + "335"', 'prefix + "339"')
 for (const anchor of ['const files = [', 'const shell = new Set([']) sw = once(sw, anchor, anchor + list)
 sw = once(sw, 'const files = [', 'const files = [\n  "quick/drills338.js",')
 sw = once(
@@ -102,7 +102,7 @@ const result = {
   'vitals282.mjs': once(
     await readFile(resolve(src, 'vitals282.mjs'), 'utf8'),
     'const build=335;',
-    'const build=338;'
+    'const build=339;'
   ),
   'academy-shell.html': shell,
   'account.js': account,

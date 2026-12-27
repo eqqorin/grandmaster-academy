@@ -285,3 +285,83 @@ test('drag outside the board returns the piece without making a move', async ({ 
   await expect(page.locator('.dragged')).toHaveCount(0)
   await expect(page.locator('#message')).toHaveText('Warm up · White to move')
 })
+test('check comeback after resignation', async ({ page: a, browser, baseURL }) => {
+  const b = await browser.newPage({ baseURL })
+  try {
+    await open(a)
+    await open(b)
+    await a.locator('#start').click()
+    await b.locator('#choices button').first().click()
+    await expect(a.locator('#stop')).toHaveText('Resign')
+    const [w, d] = (await a.locator('#matchTitle').innerText()).includes('White') ? [a, b] : [b, a]
+    await clickMove(w, 'e2e4')
+    await expect(d.locator('#message')).toHaveText('Your move')
+    await clickMove(d, 'e7e5')
+    await expect(w.locator('#message')).toHaveText('Your move')
+    await w.locator('#stop').click()
+    await w.locator('#confirm [value=resign]').click()
+    await expect(w.locator('#message')).toContainText('You lost')
+    await w.locator('#extras').getByText('Comeback').click()
+    await expect(w.locator('#notation')).toHaveValue(/\[Result "0-1"\]/)
+    await w.locator('#analyze').click()
+    await expect(w.locator('#matchTitle')).toContainText('Comeback', { timeout: 16000 })
+  } finally {
+    await b.close()
+  }
+})
+test('public links open their guest tools', async ({ page }) => {
+  await page.goto('/?quick=review')
+  await expect(page.locator('#review[open]')).toBeVisible()
+  await page.goto('/?quick=twins')
+  await expect(page.locator('dialog[open]')).toContainText('One Piece Apart')
+})
+test('Quick Play rejoins after channel failure and socket closure without replacing the seat', async ({
+  page,
+}) => {
+  let sessions = 0,
+    joins = 0,
+    syncs = 0
+  const topics = new Set<string>()
+  await page.route('**/', async (route) => {
+    const response = await route.fetch()
+    await route.fulfill({
+      response,
+      body: (await response.text()).replace(
+        '<head>',
+        '<head><meta name="gm-quick-service" content="edge337">'
+      ),
+    })
+  })
+  await page.route('**/config.js*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: "export const project=location.origin,publishable='fixture'",
+    })
+  )
+  await page.route('**/functions/v1/academy-quick337', (route) => {
+    if (route.request().postDataJSON().op === 'session') {
+      sessions++
+      return route.fulfill({ json: { id: 'bcce1364-ab49-4fc0-a416-938cb649643f' } })
+    }
+    syncs++
+    return route.fulfill({
+      json: { state: { type: 'idle' }, lobby: { type: 'lobby', online: 1, openings: {} } },
+    })
+  })
+  await page.routeWebSocket(/realtime\/v1\/websocket/, (ws) => {
+    ws.onMessage((raw) => {
+      const { topic, event, ref } = JSON.parse(String(raw))
+      if (event !== 'phx_join') return
+      topics.add(topic)
+      joins++
+      if (joins === 1) ws.send(JSON.stringify({ topic, event: 'phx_error', payload: {} }))
+      else if (joins === 2) void ws.close()
+      else ws.send(JSON.stringify({ topic, event: 'phx_reply', ref, payload: { status: 'ok' } }))
+    })
+  })
+  await open(page)
+  await expect.poll(() => joins, { timeout: 9000 }).toBe(3)
+  await expect.poll(() => syncs).toBeGreaterThanOrEqual(3)
+  expect(sessions).toBe(1)
+  expect(topics.size).toBe(1)
+})

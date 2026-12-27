@@ -26,6 +26,8 @@ const game = (): Game => ({
   since: 500,
 })
 test('daily positions are legal for the defending side and have a unique mate', () => {
+  assert.equal(puzzles.length, 365)
+  assert.equal(new Set(puzzles).size, 365)
   for (let i = 0; i < puzzles.length; i++) {
     const board = daily(i)
     assert.equal(

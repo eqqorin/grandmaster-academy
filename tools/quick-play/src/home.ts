@@ -351,6 +351,8 @@ function liveGame(g: Game, seat: Side, now: number) {
   if (g.result) {
     el<HTMLDialogElement>('confirm').close('cancel')
     view = 'done'
+    // Resignations and flag falls cannot be inferred from the last position.
+    game.header('Result', g.result === 'draw' ? '1/2-1/2' : g.result === 'w' ? '1-0' : '0-1')
     btn('puzzle').disabled = false
     say(resultText(g.result, seat) + ' · ' + g.reason)
     text('stop', 'Lobby')
@@ -732,8 +734,14 @@ btn('sample').onclick = () => {
 }
 btn('analyze').onclick = () => void startReview()
 if (!(window as Window & { quickLeaving?: boolean }).quickLeaving) {
-  if (location.hash === '#puzzle') puzzleView()
-  else lobbyView()
+  const quick = new URLSearchParams(location.search).get('quick')
+  if (location.hash === '#puzzle' || quick === 'twins') {
+    puzzleView()
+    if (quick === 'twins') el('extras').querySelector('button')?.click()
+  } else {
+    lobbyView()
+    if (quick === 'review') openReview()
+  }
   setInterval(tick, 250)
   void connect()
 }

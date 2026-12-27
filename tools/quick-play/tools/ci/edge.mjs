@@ -109,11 +109,11 @@ if (import.meta.main)
       assert.equal(lost.progress.total, 3)
       console.log('PASS all clock presets, increment, resignation and unattended timeouts')
       const day = dayNumber()
-      await command(w, 'solve', { day, move: 'a1a1' }, 400)
+      await command(w, 'solve', { day, rotation: 339, move: 'a1a1' }, 400)
       const move = daily(day)
         .moves({ verbose: true })
         .find((m) => m.san.endsWith('#')).lan
-      const correct = await command(w, 'solve', { day, move })
+      const correct = await command(w, 'solve', { day, rotation: 339, move })
       assert(correct.progress.medals.includes('Daily mate'))
       const profile = { account, guest: ids[w], age13: true }
       await command(w, 'claim', { ...profile, age13: false }, 403, account)
