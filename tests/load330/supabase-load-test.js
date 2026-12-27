@@ -19,7 +19,8 @@ const full = profile === 'load';
 const count = full ? Number(__ENV.PLAYERS || 500) : 1;
 if (full && ![100,500,1000].includes(count)) throw Error('PLAYERS must be 100, 500 or 1000');
 const local = __ENV.LOAD_TARGET === 'fixture';
-const url = local ? 'http://127.0.0.1:57146' : (__ENV.SUPABASE_URL || '').replace(/\/$/, '');
+const stack = __ENV.LOAD_TARGET === 'local_stack';
+const url = stack ? 'http://127.0.0.1:54321' : local ? 'http://127.0.0.1:57146' : (__ENV.SUPABASE_URL || '').replace(/\/$/, '');
 const key = local ? __ENV.FIXTURE_KEY : (__ENV.SUPABASE_PUBLISHABLE_KEY || __ENV.SUPABASE_ANON_KEY);
 const ref = __ENV.STAGING_PROJECT_REF || '';
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
@@ -35,6 +36,8 @@ function claims(token) {
 requireValue(full || profile === 'smoke', 'PROFILE must be smoke or load.');
 if (local) {
   requireValue(/^fixture-[0-9a-f]{32}$/.test(key || ''), 'Use the bundled local runner for fixture mode.');
+} else if (stack) {
+  requireValue(__ENV.GITHUB_ACTIONS==='true' && key && __ENV.PLAYERS_FILE, 'Local stack requires disposable CI sessions');
 } else {
   requireValue(__ENV.LOAD_TARGET === 'staging', 'Explicitly select an isolated LOAD_TARGET. No default host.');
   requireValue(/^[a-z0-9]{20}$/.test(ref) && ref !== 'oernkxmknkwxsiibtqbn' &&
@@ -55,7 +58,7 @@ const players = new SharedArray('academy-test-players', () => {
   requireValue(Array.isArray(data) && data.length >= count, 'Insufficient dedicated staging sessions.');
   return data.slice(0, count).map((item, i) => {
     const p = claims(item.access_token);
-    requireValue(p.iss === url + '/auth/v1' && p.role === 'authenticated' && !p.is_anonymous &&
+    requireValue((p.iss === url + '/auth/v1' || (stack && p.iss==='http://localhost:54321/auth/v1')) && p.role === 'authenticated' && !p.is_anonymous &&
       uuid.test(p.sub) && uuid.test(p.session_id) && !ids.has(p.sub) &&
       Number.isFinite(p.exp) && p.exp > Date.now() / 1000 + (full ? 300 : 60),
       'Wrong project, invalid, duplicate or expiring test user at index ' + i);

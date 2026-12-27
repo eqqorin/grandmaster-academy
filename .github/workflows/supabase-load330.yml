@@ -1,0 +1,48 @@
+name: Isolated Supabase player load
+on:
+  push:
+    branches: ['perf/academy-load-330']
+    paths:
+      - '.github/workflows/supabase-load330.yml'
+      - 'tests/stack330/**'
+      - 'tests/load330/supabase-load-test.js'
+      - 'database/poll330.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stack330-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stack:
+    strategy:
+      fail-fast: false
+      matrix:
+        players: [100, 500, 1000]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb
+        with:
+          version: 2.76.15
+      - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece
+        with:
+          k6-version: '1.8.3'
+      - name: Start disposable Supabase and measure signed-in players
+        env:
+          PLAYERS: ${{ matrix.players }}
+        run: |
+          ulimit -n 8192
+          bash tests/stack330/run.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isolated-stack-${{ matrix.players }}
+          path: |
+            stack-results/summary.json
+            stack-results/rows.json
+            stack-results/plan.txt
+          retention-days: 7
