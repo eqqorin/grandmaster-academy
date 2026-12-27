@@ -416,6 +416,24 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  quick.append(tools);
  const training=document.createElement("section");training.className="lens training288";
  if(!temporary&&available)button(training,"Try on the board",retry);
+ const practice=ranked.filter(({r})=>r.side===side&&r.bestU).slice(0,3);
+ if(practice.length){
+  const choices=fold(training,"Review your biggest swings · "+practice.length);
+  for(const {r,i} of practice){
+   const item=put(choices,"div",null,"hint288");
+   button(item,mark(r)+" · "+r.label,()=>{
+    if(!active())return;
+    open("overview");select(i);
+   });
+   put(item,"p","What would you play instead? Look for checks, captures and threats.");
+   const answer=fold(item,"Compare with Stockfish");
+   answer.ontoggle=()=>{
+    if(!answer.open||answer.childElementCount>1||!active())return;
+    put(answer,"p",r.best+" · "+explain(r));
+    put(answer,"small","Continuation · "+line(r));
+   };
+  }
+ }
  if(!available)put(training,"p","Change My side to practice the other player’s moves.");
  const closePlan=plan(training,rows,side,jump,rating,headers[side==="w"?"WhiteElo":"BlackElo"],history,comments,depth,headers,temporary);
  const moved=[E("review140"),E("turn85")].filter(Boolean).map(el=>[el,el.parentNode,el.nextSibling]);

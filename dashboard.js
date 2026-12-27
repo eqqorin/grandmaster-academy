@@ -173,7 +173,13 @@ el("me78").onclick = () => player ? window.openAcademyPlayer(player) : page("acc
 function recommend() {
   const available = queues.filter(q => q.until > Date.now() && (!q.handle || q.handle !== player) &&
     ((!q.rated && q.seconds < 86400) || named));
-  const row = available.find(q => q.seconds === clock && q.inc===increment && !!q.rated===(mode.value==="rated")) || available[0];
+  // Prioritize the chosen mode, then the nearest equivalent clock. Never
+  // silently switch a live player into correspondence or change rated intent.
+  const sameMode=available.filter(q=>!!q.rated===(mode.value==="rated") &&
+    (q.seconds>=86400)===(clock>=86400));
+  const distance=q=>Math.abs(q.seconds+40*q.inc-(clock+40*increment));
+  const row=sameMode.find(q=>q.seconds===clock&&q.inc===increment) ||
+    sameMode.sort((a,b)=>distance(a)-distance(b)||a.until-b.until)[0];
   const action = el("recAction78");
   const [bot,name,style]=dailyBot124();
   el("recommend78").dataset.bot124=active||row?"":bot;

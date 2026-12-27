@@ -19,6 +19,7 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
       <label>Legal moves<input type="checkbox" autocomplete="off" checked></label>
       <label>Last move<input type="checkbox" autocomplete="off" checked></label>
       <label>Premoves<input type="checkbox" checked></label>
+      <label>Auto-queen this game<input type="checkbox" autocomplete="off" data-queen></label>
       <button type="button" data-mh-appearance>Board, pieces &amp; sound</button>
     </div>`;
   const [identity,odds,state,gear,menu]=bar.children;
@@ -77,6 +78,8 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
   }
   visual(legal,"legal","mhNoLegal");
   visual(last,"last","mhNoLast");
+  // Session-only. New games always start with a promotion chooser.
+  const queen=menu.querySelector("[data-queen]");
   pre.onchange=()=>setPre(pre.checked);
   copy.onclick=async()=>{
     const current=id;
@@ -118,6 +121,7 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
       if(!bar.hidden)close();
       bar.hidden=!current;
       if(!current)return;
+      if(id!==game.id && queen)queen.checked=false;
       id=game.id;
       const type=game.pool||pool(game.seconds,game.inc);
       const s=game.seconds;
@@ -158,5 +162,5 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
     }).finally(()=>{if(request===ticket)busy=false});
   }
   function delta(v){return v>0?"+"+v:String(v)}
-  return {render,updateStatus};
+  return {render,updateStatus,autoQueen:match=>id===match&&!!queen?.checked};
 }

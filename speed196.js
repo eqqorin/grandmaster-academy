@@ -44,11 +44,17 @@ export function monitor(){
     item.append(name,number,sub);root.append(item);
     cards.push({key,number,sub});
   }
+  const targets={ack:100,local:16,recover:2000};
   function draw(){
     for(const {key,number,sub} of cards){
       const {count,last,p95}=metrics.stats(key);
+      const target=targets[key];
       number.textContent=count?last.toFixed(1)+(key==='fps'?' fps':' ms'):'—';
       sub.textContent=count?(key==='fps'?'':('P95 '+p95.toFixed(1)+' ms · '))+count+' samples':'No samples yet';
+      if(target&&count){
+        sub.textContent+=" · Target <"+target+" ms · "+
+          (count<20?"Collecting samples":p95<target?"Within target":"Above target");
+      }
     }
   }
   let timer;
