@@ -1,0 +1,22 @@
+{
+  "name": "gm-academy-qa",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test --grep @public",
+    "public": "playwright test --grep @public",
+    "stage": "playwright test --grep @stage",
+    "selftest": "node --test tools/*.test.mjs",
+    "module": "playwright test --grep @module"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "typescript": "5.9.3",
+    "@types/node": "22.20.8",
+    "web-vitals": "5.1.0"
+  }
+}
