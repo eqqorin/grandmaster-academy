@@ -92,7 +92,24 @@
       <p role="status">Opening your Academy…</p>
       <button type="button" hidden>Try again</button>`;
     const message=panel.querySelector("p"),retry=panel.querySelector("button");
-    retry.onclick=()=>location.reload();
+    const installed=window.academySession108?.installed===true;
+    retry.onclick=async()=>{
+      if(!installed || !navigator.serviceWorker || location.hash || location.search)
+        return location.reload();
+      retry.disabled=true;
+      message.textContent="Checking for an app update…";
+      let timer;
+      try{
+        await Promise.race([
+          navigator.serviceWorker.getRegistration().then(reg=>reg?.update()),
+          new Promise(resolve=>{timer=setTimeout(resolve,2000)})
+        ]);
+      }catch{/* A reload can still use the installed copy. */}
+      finally{clearTimeout(timer)}
+      if(panel.isConnected && !panel.hidden && document.body.classList.contains('locked81'))
+        location.reload();
+      else retry.disabled=false;
+    };
     root.replaceWith(panel);
     document.body.classList.remove("visit86");
     const previousWorker=navigator.serviceWorker?.controller;
@@ -102,7 +119,11 @@
       if(previousWorker && navigator.serviceWorker.controller!==previousWorker &&
         !location.search && !location.hash && document.querySelector("#checking220 #retry81:not([hidden])"))
         return location.reload();
-      message.textContent="This is taking longer than usual. Check your connection or try again.";
+      const stage=window.academyViews ? (document.getElementById("checking220") ?
+        "Restoring your progress" : "Starting the board") :
+        document.getElementById("checking220") ? "Checking your account" : "Loading sign-in files";
+      message.textContent=installed ? stage+" is taking longer than usual. Try again to check for an update." :
+        "This is taking longer than usual. Check your connection or try again.";
       retry.hidden=false;
     },8000);
     function failed(event){
