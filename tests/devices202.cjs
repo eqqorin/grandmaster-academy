@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
   res.end(fs.readFileSync(file));
 });
 (async()=>{
-  const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome'});
+  const browser=safari?await webkit.launch({env:{...process.env,WEBKIT_DISABLE_DMABUF_RENDERER:'1'}}):await chromium.launch({channel:'chrome'});
   try{
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const base='http://127.0.0.1:'+server.address().port+'/';

@@ -21,7 +21,8 @@ module.exports = async function boards(browser) {
     res.setHeader('Content-Type',type);
     fs.createReadStream(file).pipe(res);
   });
-  const ctx=await browser.newContext({...options,serviceWorkers:'block'});
+  const videoDir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'board-video-'));
+  const ctx=await browser.newContext({...options,serviceWorkers:'block',recordVideo:{dir:videoDir}});
   try {
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const origin='http://127.0.0.1:'+server.address().port;
@@ -130,5 +131,5 @@ module.exports = async function boards(browser) {
     await mate();
     assert.deepEqual(errors,[]);
     console.log('PASS public boards, controls and Stockfish cancellation recovery');
-  } finally {await ctx.close();server.close();}
+  } finally {await ctx.close();server.close();fs.rmSync(videoDir,{recursive:true,force:true});}
 };
