@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import './gm-stockfish.js';
 import { Chess } from "./assets/chess.mjs";
 
 const names = { k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn" };

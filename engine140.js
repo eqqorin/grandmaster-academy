@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import './gm-stockfish.js';
 // One isolated, cancellable UCI search per request. The bundled single-thread
 // worker requires no remote service and runs only after an explicit request.
 import { Chess } from "./assets/chess.mjs";

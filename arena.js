@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import './gm-stockfish.js';
 import { probeScore, replyBand } from "./adaptive172.js";
 import {legalPosition} from "./engine140.js";
 import { mountPracticeEntry } from "./practice-entry167.js?v=196";

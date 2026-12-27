@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import './gm-stockfish.js';
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 import { installPgn123, parsePgn123, readPgn123, splitPgn123 } from "./pgn123.js?v=123";

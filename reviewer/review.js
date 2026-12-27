@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import '../gm-stockfish.js';
 // Use the real Game Review engine and controls without booting account features.
 // Only static markup is inserted here. The supplied PGN goes into a text field.
 import "../mate.js?v=123";

@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import './gm-stockfish.js';
 import {
   color, opposite, ideas, fears, position, finishedGame, pointOfInterest,
   linkFor, readLink, combine, reveal, pendingPlans,

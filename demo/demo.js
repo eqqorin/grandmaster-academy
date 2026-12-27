@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import '../gm-stockfish.js';
 import '../board-motion.js';
 import { Chess } from "../assets/chess.mjs";
 import "../pieces.js?v=93";

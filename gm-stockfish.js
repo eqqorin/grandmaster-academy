@@ -3,9 +3,10 @@
 (() => {
   'use strict';
   if (globalThis.gmStockfish) return;
-  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
-    || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))
-    || matchMedia('(pointer: coarse)').matches;
+  const nav = globalThis.navigator ?? {};
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)
+    || (nav.maxTouchPoints > 1 && /Mac/i.test(nav.platform))
+    || !!globalThis.matchMedia?.('(pointer: coarse)')?.matches;
   const depth = n => Math.min(mobile ? 15 : 18, Math.max(1, Math.trunc(Number(n)) || 12));
   const queue = [];
   let native = null, file = '', current = null, idle = 0;
@@ -118,7 +119,7 @@
     queueMicrotask(pump);
     return j.port;
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(); });
-  window.addEventListener('pagehide',suspend);
+  globalThis.document?.addEventListener?.('visibilitychange', () => { if (document.hidden) suspend(); });
+  globalThis.window?.addEventListener?.('pagehide',suspend);
   globalThis.gmStockfish = Object.freeze({open, depth, mobile});
 })();

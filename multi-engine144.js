@@ -1,4 +1,4 @@
-import '/gm-stockfish.js';
+import './gm-stockfish.js';
 // Local, cancellable multi-PV analysis. All shown lines must be legal, have
 // unique first moves, and come from the same fully reported search depth.
 import {Chess} from './assets/chess.mjs';
