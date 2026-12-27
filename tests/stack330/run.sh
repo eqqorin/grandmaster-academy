@@ -34,12 +34,12 @@ gateway_config(){
 echo "CLI gateway defaults"
 gateway_config
 echo "Available CPU cores: $(nproc)"
-docker exec -e KONG_NGINX_MAIN_WORKER_PROCESSES=2 -e KONG_NGINX_WORKER_PROCESSES=2 -e KONG_NGINX_EVENTS_WORKER_CONNECTIONS=8192 \
+docker exec -e KONG_NGINX_MAIN_WORKER_PROCESSES=4 -e KONG_NGINX_WORKER_PROCESSES=4 -e KONG_NGINX_EVENTS_WORKER_CONNECTIONS=8192 \
   -e KONG_NGINX_MAIN_WORKER_RLIMIT_NOFILE=8192 "$kong" kong reload > reload.txt
 echo "Load test gateway"
 applied_config=$(gateway_config)
 printf '%s\n' "$applied_config"
-grep -Eq '^[[:space:]]*worker_processes[[:space:]]+2;' <<< "$applied_config" || {
+grep -Eq '^[[:space:]]*worker_processes[[:space:]]+4;' <<< "$applied_config" || {
   echo 'The disposable gateway did not apply the requested worker count.'
   exit 4
 }
@@ -51,8 +51,22 @@ python3 "$src/tests/stack330/players.py" "$src"
 export LOAD_TARGET=local_stack PROFILE=load BATCH_POLL=1 PLAYERS_FILE="$tmp/players.json"
 export SUPABASE_PUBLISHABLE_KEY="$(jq -er '.PUBLISHABLE_KEY // .ANON_KEY' local.json)"
 docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}'
+# Capture utilization during the plateau, not just idle before/after values.
+# Log aggregate process counters only. Keep request rate and gates unchanged.
+(
+  sleep 100
+  for sample in 1 2 3; do
+    echo "Hold utilization $sample"
+    docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}'
+    ps -C k6 -o comm,%cpu,rss || true
+    sleep 8
+  done
+) &
+sampler=$!
 result=0
 k6 run --quiet --address '' --no-usage-report --no-color --summary-export "$src/stack-results/summary.json" "$src/tests/load330/supabase-load-test.js" || result=$?
+kill "$sampler" 2>/dev/null || true
+wait "$sampler" 2>/dev/null || true
 docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}'
 # Aggregate only. Do not publish raw request headers, session material or gateway logs.
 docker logs "$kong" 2>&1 | awk '

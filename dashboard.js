@@ -173,7 +173,13 @@ el("me78").onclick = () => player ? window.openAcademyPlayer(player) : page("acc
 function recommend() {
   const available = queues.filter(q => q.until > Date.now() && (!q.handle || q.handle !== player) &&
     ((!q.rated && q.seconds < 86400) || named));
-  const row = available.find(q => q.seconds === clock && q.inc===increment && !!q.rated===(mode.value==="rated")) || available[0];
+  // Prioritize the chosen mode, then the nearest equivalent clock. Never
+  // silently switch a live player into correspondence or change rated intent.
+  const sameMode=available.filter(q=>!!q.rated===(mode.value==="rated") &&
+    (q.seconds>=86400)===(clock>=86400));
+  const distance=q=>Math.abs(q.seconds+40*q.inc-(clock+40*increment));
+  const row=sameMode.find(q=>q.seconds===clock&&q.inc===increment) ||
+    sameMode.sort((a,b)=>distance(a)-distance(b)||a.until-b.until)[0];
   const action = el("recAction78");
   const [bot,name,style]=dailyBot124();
   el("recommend78").dataset.bot124=active||row?"":bot;
@@ -327,6 +333,32 @@ function renderArchive() {
   if (!latest) {
     list.textContent = signedIn() ? "Your completed casual and rated matches will appear here." :
       "Sign in to see your casual and rated matches.";
+  }
+  if(expanded&&items.length>3){
+    const search=document.createElement("input"),summary=document.createElement("output");
+    search.type="search";search.placeholder="Search recent opponents";
+    search.setAttribute("aria-label",search.placeholder);
+    search.style.cssText="width:100%;min-width:0;min-height:44px;font-size:16px";
+    summary.setAttribute("aria-live","polite");
+    list.append(search,summary);
+    const filter=()=>{
+      const query=search.value.trim().toLowerCase();
+      const matches=list.querySelectorAll(".history80");
+      let wins=0,draws=0,losses=0,shown=0;
+      matches.forEach((element,i)=>{
+        const row=items[i];
+        element.hidden=!String(row.opponent||"Former player").toLowerCase().includes(query);
+        if(element.hidden)return;
+        shown++;
+        if(row.result==="1/2-1/2")draws++;
+        else if(typeof row.white==="boolean"){
+          if((row.result==="1-0")===row.white)wins++;else losses++;
+        }
+      });
+      summary.textContent=shown?shown+" recent · "+wins+" wins · "+draws+" draws · "+losses+" losses":"No matching opponents";
+    };
+    search.oninput=filter;
+    queueMicrotask(()=>{if(search.isConnected)filter()});
   }
   for (const row of items.slice(0,expanded?items.length:3)) {
     const game = gameCache.get(row.id);

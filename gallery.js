@@ -127,7 +127,21 @@ function renderBoard(root,chess,last,flip,label) {
   root.replaceChildren(...squares);
   root.setAttribute("aria-label",label+". "+description.join(", "));
 }
+// Feature one active, evenly timed game on this page. Do not infer audience size.
+function featuredGame(games){
+  let best=null,score=-1;
+  for(const game of games){
+    if(game.seconds>=86400||game.ply<2)continue;
+    const {whiteMs:w,blackMs:b}=game;
+    if(![w,b].every(n=>Number.isFinite(n)&&n>0))continue;
+    const balance=Math.min(w,b)/Math.max(w,b);
+    const value=balance*Math.min(1,game.ply/20);
+    if(value>score){best=game;score=value}
+  }
+  return best;
+}
 function list(data) {
+  const pick=featuredGame(data.games);
   const root=el("watchList");
   const focus=root.contains(document.activeElement)?document.activeElement.dataset.board:null;
   const cards=data.games.map(g=>{
@@ -137,7 +151,7 @@ function list(data) {
     names.append(...playerName(g,"white")," vs ",...playerName(g,"black"));
     b.append(node("small",title(g)),names,
       node("span","Move "+(Math.floor(g.ply/2)+1)+" · "+(g.ply%2?"Black":"White")+" to move"),
-      node("small","Watch game →"));
+      node("small",g===pick?"Featured · Watch game →":"Watch game →"));
     b.onclick=()=>openBoard(g.key);
     return b;
   });
@@ -166,13 +180,24 @@ function openBoard(id) {
   if(id) el("watchBack").focus();
   poll();
 }
+let legacyWatch=false;
+async function readWatch(board,page){
+  if(board && signedIn() && !legacyWatch){
+    try{return await rpc("academy_spectate336",{board_key:board})}
+    catch(err){
+      if(err.status!==404)throw err;
+      legacyWatch=true;
+    }
+  }
+  return rpc("academy_watch",{board_key:board,page_no:page});
+}
 async function poll() {
   generation++;
   clearTimeout(timer);
   if(tab!=="watch"||document.hidden)return;
   const ticket=generation;
   try{
-    const data=await rpc("academy_watch",{board_key:key,page_no:pageIndex});
+    const data=await readWatch(key,pageIndex);
     if(ticket!==generation)return;
     el("royalMatches").textContent=data.count.toLocaleString();
     if(!key){
@@ -190,7 +215,8 @@ async function poll() {
       if(!current||current.ply!==g.ply)draw(g);
       current=g; seenAt=performance.now();
       el("watchMatch").hidden=el("watchFlip").hidden=false;
-      el("watchStatus").textContent=title(g)+" · "+(g.ply%2?"Black":"White")+" to move · Watching only";
+      el("watchStatus").textContent=title(g)+" · "+(g.ply%2?"Black":"White")+" to move · Watching only"+
+        (Number.isSafeInteger(data.watching)?" · "+data.watching+" signed in watching (last 25s)":"");
       clearInterval(clock);
       tick(); clock=setInterval(tick,500);
     }

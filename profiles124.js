@@ -233,10 +233,14 @@ function explorer200(root,games){
     const total=rows.reduce((n,r)=>n+r.n,0);
     const wins=rows.reduce((n,r)=>n+r.W,0);
     if(path.length){
+      if(path.length>1)add(result,"button","Start position").onclick=()=>{path=[];draw()};
       add(result,"button","← Back").onclick=()=>{path.pop();draw()};
       add(result,"p",path.map((m,i)=>i%2?m:(i/2+1)+". "+m).join(" "));
     }
     if(!total){add(result,"p",path.length?"End of recorded line.":"No matching games on this page.");return}
+    const draws=rows.reduce((n,r)=>n+r.D,0);
+    const points=wins+draws/2;
+    add(result,"p","Score "+points+" / "+total+" · "+Math.round(100*points/total)+"% including draws");
     add(result,"p",total+" with a next move · "+Math.round(100*wins/total)+"% wins");
     add(result,"small",(path.length%2?"Black":"White")+" to move · Player W / D / L · This page, first 12 moves");
     for(const r of rows){

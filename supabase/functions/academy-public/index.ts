@@ -9,13 +9,25 @@ const commonHeaders = {
   "Access-Control-Allow-Methods": "POST,OPTIONS",
   "Cache-Control": "no-store",
 };
+const encoder336 = new TextEncoder();
+const hex336 = Array.from({length:256},(_,n)=>n.toString(16).padStart(2,"0"));
 async function hash(value: string) {
-  return Array.from(
-    new Uint8Array(
-      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)),
-    ),
-    (b) => b.toString(16).padStart(2, "0"),
-  ).join("");
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256",encoder336.encode(value)));
+  let out="";
+  for(const byte of bytes)out+=hex336[byte];
+  return out;
+}
+// Concurrent frames behind the same NAT can share the pending digest only.
+// Drop it immediately on settlement. Each frame still spends its own budget.
+const computing336=new Map<string,Promise<string>>();
+function networkHash336(ip:string){
+  const prior=computing336.get(ip);
+  if(prior)return prior;
+  const value=hash(service+"|guest-limit|"+ip);
+  if(computing336.size>=64)return value;
+  const task=value.finally(()=>computing336.delete(ip));
+  computing336.set(ip,task);
+  return task;
 }
 class Upstream285 extends Error {
   readonly status: number;
@@ -107,12 +119,11 @@ Deno.serve(async (req: Request) => {
           if (value) headers.set(field,value);
         }
         if (token) headers.set("authorization","Bearer " + token);
-        const result = await handle(new Request(req.url, {
-          method:"POST",headers,body:JSON.stringify(body),
-        }));
-        const value = await result.json();
+        // The handshake already checked origin and method. Use the same
+        // authenticated command path without two in-memory HTTP streams.
+        const result = await executeCommand({headers,text:async()=>JSON.stringify(body)});
         if (socket.readyState === 1)
-          socket.send(JSON.stringify(result.ok ? {n,data:value} : {n,error:value.error}));
+          socket.send(JSON.stringify(result.status===200 ? {n,data:result.data} : {n,error:result.data.error}));
       } catch {
         if (socket.readyState === 1) socket.close(1008);
       } finally { busy = false; }
@@ -139,6 +150,12 @@ async function handle(req: Request) {
     return new Response(null, { headers });
   }
   if (req.method !== "POST") return reply({ error: "Forbidden" }, 403);
+  const result = await executeCommand(req);
+  return reply(result.data,result.status);
+}
+
+async function executeCommand(req: Pick<Request,"headers"|"text">) {
+  const reply = (data: any, status=200) => ({data,status});
   try {
     if (Number(req.headers.get("content-length")) > 8192)
       return reply({ error: "Request too large" }, 413);
@@ -166,12 +183,12 @@ async function handle(req: Request) {
     if (!user.id || !user.email_confirmed_at || user.is_anonymous)
       return reply({ error: "Verify your email" }, 403);
     const actor = "u:" + user.id;
-    const player = await hash(actor);
     const ip =
       req.headers.get("cf-connecting-ip") ||
       req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
       "unknown";
-    const network = await hash(service + "|guest-limit|" + ip);
+    // Independent budget identifiers, both required before the canonical read.
+    const [player,network] = await Promise.all([hash(actor),networkHash336(ip)]);
     // The server still reads the canonical history before every move. The read
     // and budget check share one database round trip, including rejected reads.
     const liveRead = ["read","move"].includes(input.op) &&

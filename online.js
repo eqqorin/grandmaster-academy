@@ -386,9 +386,10 @@ function disconnect() {
 }
 function retrySocket(id){
   if(game?.id!==id || game.result || navigator.onLine===false)return;
-  const delay=reconnectDelay;
+  // Spread simultaneous reconnects while retaining the bounded backoff.
+  const delay=reconnectDelay<=2000?reconnectDelay:Math.round(reconnectDelay*(0.75+0.25*Math.random()));
   nextSocketAt=performance.now()+delay;
-  reconnectDelay=Math.min(delay*2,30000);
+  reconnectDelay=Math.min(reconnectDelay*2,30000);
   socketRetry.schedule(delay,()=>{
     if(game?.id!==id || game.result || navigator.onLine===false || (!visible&&!trackingSearch()))return;
     watch(id,true);
@@ -1725,12 +1726,18 @@ function tap(square) {
   const moves = choices.filter(m => m.to === square);
   if (moves.length === 1) sendMove(moves[0]);
   else if (moves.length > 1) {
+    const queen=moves.find(m=>m.promotion==="q");
+    if(queen && headerMH?.autoQueen?.(game.id))return sendMove(queen);
+    const match=game.id,ply=game.moves.length;
     const upgrade=el("upgrade");
     upgrade.replaceChildren();
     const returnFocus=()=>liveRoot.querySelector('[data-square="'+square+'"]')?.focus?.({preventScroll:true});
     const dismiss=()=>{unselect();returnFocus();};
     for (const m of [...moves].sort((a,b)=>"qrbn".indexOf(a.promotion)-"qrbn".indexOf(b.promotion)))
-      button(upgrade, "Promote to "+piece[m.promotion], () => {sendMove(m);returnFocus();});
+      button(upgrade, "Promote to "+piece[m.promotion], () => {
+        if(upgrade.isConnected===false || game?.id!==match || game.moves.length!==ply || !choices.includes(m))return;
+        sendMove(m);returnFocus();
+      });
     button(upgrade,"Cancel promotion",dismiss);
     upgrade.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();dismiss();}};
     upgrade.children[0]?.focus?.({preventScroll:true});

@@ -239,13 +239,19 @@ async function friends() {
     if(friends266.length){
       const find=add(roster,"input");
       find.type="search";find.placeholder="Search friends";find.setAttribute("aria-label","Search friends");
-      const empty=add(roster,"small","No friends match that name.");
+      const online=add(roster,"label");
+      const only=add(online,"input");
+      only.type="checkbox";
+      only.style.cssText="width:20px;min-height:20px;vertical-align:middle;padding:0";
+      online.style.cssText="display:flex;align-items:center;gap:8px;min-height:44px";
+      online.append(" Online only · "+friends266.filter(p=>p.online).length+" available");
+      const empty=add(roster,"small","No friends match these filters.");
       empty.hidden=true;
-      find.oninput=()=>{
+      only.onchange=find.oninput=()=>{
         const query=find.value.trim().toLowerCase();
         let shown=0;
         for(const item of roster.querySelectorAll("[data-handle266]")){
-          item.hidden=!item.dataset.handle266.toLowerCase().includes(query);
+          item.hidden=(only.checked&&item.dataset.online!=="yes")||!item.dataset.handle266.toLowerCase().includes(query);
           if(!item.hidden)shown++;
         }
         empty.hidden=shown>0;
@@ -275,6 +281,7 @@ async function friends() {
         let actions=r;
         if(p.friend&&!p.blocked){
           r.dataset.handle266=p.handle;
+          r.dataset.online=p.online?"yes":"no";
           r.classList.add("friend266");
           r.firstElementChild.classList.add("handle266");
           direct266.attach(r,p.handle);

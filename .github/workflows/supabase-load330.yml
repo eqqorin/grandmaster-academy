@@ -7,6 +7,13 @@ on:
       - 'tests/stack330/**'
       - 'tests/load330/supabase-load-test.js'
       - 'database/poll330.sql'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/supabase-load330.yml'
+      - 'tests/stack330/**'
+      - 'tests/load330/supabase-load-test.js'
+      - 'database/poll330.sql'
   workflow_dispatch:
 permissions:
   contents: read

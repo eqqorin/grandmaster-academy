@@ -246,7 +246,27 @@ function render(data,openId){
   add(head,"h3",filters[view]);
   add(head,"small",data.count? (page*12+1)+"–"+Math.min((page+1)*12,data.count)+" of "+data.count:"0 games");
   if(!data.games.length)add(results,"p",data.total?"No games match this filter.":"No rated games have finished in the last 30 days.","empty126");
-  for(const g of data.games)gameCard(results,g,openId);
+  const cards=data.games.map(g=>{
+    gameCard(results,g,openId);
+    return results.lastElementChild;
+  });
+  if(cards.length>1){
+    const search=add(tools,"input");
+    search.type="search";
+    search.placeholder="Player on this page";
+    search.setAttribute("aria-label","Filter this page by player");
+    const count=add(tools,"output");
+    search.oninput=()=>{
+      const q=search.value.trim().toLowerCase();
+      let visible=0;
+      cards.forEach((card,i)=>{
+        const g=data.games[i];
+        card.hidden=![g.white,g.black].some(name=>String(name).toLowerCase().includes(q));
+        if(!card.hidden)visible++;
+      });
+      count.textContent=q?visible+" of "+cards.length+" games on this page":"";
+    };
+  }
   if(data.count>12){
     const pager=add(results,"div",null,"actions126");
     button(pager,"Previous page",()=>{page--;load();}).disabled=page===0;

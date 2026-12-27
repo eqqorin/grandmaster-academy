@@ -219,7 +219,10 @@ test("promotion requires a selected piece and sends one move including the reque
   let options=f.get("upgrade").children;
   assert.deepEqual(options.map(n=>n.textContent),["Promote to queen","Promote to rook","Promote to bishop","Promote to knight","Cancel promotion"]);
   assert.equal(f.requests.length,0);
+  const cancelled=options[0];
   options.at(-1).click();
+  cancelled.click();
+  assert.equal(f.requests.length,0);
   assert.equal(f.get("upgrade").children.length,0);assert.equal(f.requests.length,0);
   f.tap("b7");f.tap("a8");options=f.get("upgrade").children;
   f.reply(snapshot({version:2,moves:[...moves,"b7a8n"]}));
