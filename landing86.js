@@ -437,7 +437,13 @@
     // Fixed diagram. Verify against chess.js in tests/landing86.mjs so the
     // public puzzle needs no member code or engine download.
     const mateTargets={"h5":"g6 f7 h6 h7 h4 h3 g4 f3 e2 d1 g5 f5 e5","c4":"b5 a6 d5 e6 f7 d3 e2 f1 b3","a2":"a3 a4","b2":"b3 b4","c2":"c3","d2":"d3 d4","f2":"f3 f4","g2":"g3 g4","h2":"h3 h4","b1":"a3 c3","e1":"e2 f1 d1","g1":"e2 f3 h3"};
-    let selected,solved;
+    const prompt="Choose a white piece, then its destination.";
+    let selected,solved,untouched=false;
+    // Reuse the starting tiles only until a gesture or keyboard move can
+    // change the selection, drawing layer, or position.
+    const touched=()=>{untouched=false};
+    for(const type of ["pointerdown","mousedown","touchstart","keydown"])
+      board.addEventListener(type,touched,{capture:true,passive:true});
     function showTargets(origin){
       const moves=mateTargets[origin]?.split(" ")||[];
       for(const cell of board.children){
@@ -450,6 +456,7 @@
     }
 
     function play(button){
+      touched();
       if(solved)return;
       track("puzzle");
       const square=button.parentElement.dataset.at;
@@ -481,9 +488,10 @@
     function draw(won){
       if(!won)dialog.querySelector(".mateInvite291")?.remove();
       solved=won;
+      untouched=!won;
       selected=null;
       fill(board,diagrams[won?2:1],won?"h5f7":"g8f6",false);
-      status.textContent=won?"4. Qxf7# · "+t("mate")+"! The bishop on c4 protects your queen on f7. The king has no escape.":"Choose a white piece, then its destination.";
+      status.textContent=won?"4. Qxf7# · "+t("mate")+"! The bishop on c4 protects your queen on f7. The king has no escape.":prompt;
       el("start240").hidden=!won;
       el("hint240").disabled=won;
       const diagram=diagrams[won?2:1];
@@ -543,7 +551,9 @@
       event.target.tabIndex=0;
     };
     reset.onclick=()=>{
-      draw(false);
+      if(untouched && board.querySelector('[data-at="e4"] button[tabindex="0"]')){
+        status.textContent=prompt;
+      }else draw(false);
       board.querySelector('[tabindex="0"]').focus({preventScroll:true});
     };
     el("hint240").onclick=()=>{

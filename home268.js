@@ -151,7 +151,8 @@ function start(i,scroll=false){
    const rect=board.getBoundingClientRect();
    const top=innerWidth<=735 ? Math.max(startTop,
      Math.min(rect.bottom+scrollY-innerHeight+12,rect.top+scrollY-header-8)) : startTop;
-   window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
+   // A touch scroll can cancel a long animated jump back from the footer.
+   window.scrollTo({top,behavior:(innerWidth<=735||reduced.matches)?'instant':'smooth'});
  }
 }
 // The second board can be well below the initial puzzle. Keep its keyboard
