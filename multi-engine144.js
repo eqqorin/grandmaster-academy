@@ -1,3 +1,4 @@
+import './gm-stockfish.js';
 // Local, cancellable multi-PV analysis. All shown lines must be legal, have
 // unique first moves, and come from the same fully reported search depth.
 import {Chess} from './assets/chess.mjs';
@@ -24,7 +25,14 @@ export function verifyGroup(fen,rows,count){
       const r=rows[i];
       if(!r||r.rank!==i+1||r.depth!==depth||roots.has(r.pv[0]))return null;
       const game=new Chess(fen),san=[];
-      for(const m of r.pv){const played=game.move(m);if(played.lan!==m)return null;san.push(played.san)}
+      for(const m of r.pv){
+        // The engine speaks UCI. Skip SAN parsing while preserving full
+        // chess.js legality and exact promotion and coordinate checks.
+        if(typeof m!=='string'||!uci.test(m))return null;
+        const played=game.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]});
+        if(played.lan!==m)return null;
+        san.push(played.san);
+      }
       roots.add(r.pv[0]);lines.push({...r,san});
     }
     return {depth,lines};
@@ -36,8 +44,8 @@ export function scoreLabel(line,turn){
     line.value<0?them+' mates in '+Math.abs(line.value):'Checkmate';
   return (line.value>0?'+':'')+(line.value/100).toFixed(2);
 }
-export async function searchLines(fen,{depth=12,count=3,full=false,signal,onProgress,timeout=90000,workerFactory=url=>new Worker(url)}={}){
-  const position=legalPosition(fen),canonical=position.fen(),target=clamp(depth,6,18,12);
+export async function searchLines(fen,{depth=12,count=3,full=false,signal,onProgress,timeout=90000,workerFactory=url=>gmStockfish.open(url)}={}){
+  const position=legalPosition(fen),canonical=position.fen(),target=gmStockfish.depth(clamp(depth,6,18,12));
   if(signal?.aborted)throw new DOMException('Stopped','AbortError');
   if(position.isGameOver())return {depth:0,requestedDepth:target,lines:[],terminal:position.isCheckmate()?'Checkmate':position.isStalemate()?'Stalemate':'Draw',complete:true,engine:full?'Full':'Lite'};
   const total=Math.min(position.moves().length,clamp(count,1,10,3));

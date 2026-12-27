@@ -15,7 +15,8 @@ export function reviewRoot(initialFen,past,currentFen){
   return 'position fen '+canonical+(past.length?' moves '+past.join(' '):'');
 }
 export function reviewCollector(fen,requestedDepth,requestedLines,forced=''){
-  const count=forced?1:Math.min(requestedLines,new Chess(fen).moves().length);
+  const legalCount=forced?null:new Chess(fen).moves().length;
+  const count=forced?1:Math.min(requestedLines,legalCount);
   if(!Number.isInteger(requestedDepth)||requestedDepth<1||!Number.isInteger(count)||count<1||count>10||
       (forced&&!uci.test(forced)))throw Error('Invalid review search.');
   const byRank=new Map();
@@ -23,13 +24,16 @@ export function reviewCollector(fen,requestedDepth,requestedLines,forced=''){
     const info=analysisInfo(message,count);
     if(info?.depth===requestedDepth)byRank.set(info.rank,info);
     return message.startsWith('bestmove ');
-  },finish(message){
+  },finish(message,includeDisplay=false){
     const best=message.split(/\s+/)[1],rows=Array.from({length:count},(_,i)=>byRank.get(i+1));
     const group=verifyGroup(fen,rows,count);
     if(!group||group.depth!==requestedDepth||group.lines[0].pv[0]!==best||forced&&forced!==best)
       throw Error('Stockfish did not return complete, verified lines at this depth. Try fewer lines or a shallower search.');
     const top=group.lines[0];
-    return {score:top.kind==='mate'?Math.sign(top.value)*100:top.value/100,
+    // Reuse only the fully verified top line. No replay of UCI text is
+    // needed to label the first twelve plies of the displayed variation.
+    return {...(includeDisplay?{variation:top.san.slice(0,12),legalCount}:{}),
+      score:top.kind==='mate'?Math.sign(top.value)*100:top.value/100,
       mate:top.kind==='mate'?top.value:null,best:top.san[0],u:best,pv:top.pv.join(' '),
       depth:group.depth,runner:count>1?{
         u:group.lines[1].pv[0],depth:group.depth,

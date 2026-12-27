@@ -1,5 +1,13 @@
 (() => {
   const E = (id) => (globalThis.academyViews ?? document).getElementById(id);
+  const effectiveDepth = () => String(gmStockfish.depth(E("depth").value));
+  if (gmStockfish.mobile) {
+    for (const opt of [...E("depth").options]) {
+      if (Number(opt.value)>15) opt.remove();
+    }
+    E("depth").add(new Option("Deep · 15","15"));
+    if (!E("depth").value) E("depth").value="12";
+  }
   // The isolated reviewer page owns no member preferences, history or account.
   const temporary = E("gameReview").hasAttribute("data-temporary-review");
   const status = (s) => (E("reviewStatus").textContent = s);
@@ -201,6 +209,7 @@
     E("performance84").open=false;
     E("turn85").hidden=true;
     E("line70").open = false;
+    lastDiagram=undefined;
     E("reviewBoard").replaceChildren();
     list.replaceChildren();
     status("");
@@ -229,12 +238,23 @@
     setup(E("reviewSetup").hidden);
     if (!E("reviewSetup").hidden) input.focus();
   };
+  // Load only rules and scoring code when the player starts entering a PGN.
+  // This does not read the PGN, load WASM or create a worker.
+  function reviewModules(){
+    return Promise.all([
+      import("./assets/chess.mjs"),import("./review145.js?v=331"),
+      import("./grades266.mjs"),import("./comparison266.mjs")
+    ]);
+  }
+  input.addEventListener("focus",()=>{
+    if(!window.inMatch)reviewModules().catch(()=>{});
+  },{once:true});
   // Analyze only after an explicit review request, never during live play.
   window.academyReview = (pgn, side, id, onlineId=id, ply) => {
     if (window.inMatch) return;
     // History and post-game buttons never trigger a large network transfer.
     chooseEngine(false);
-    const reuse = rows.length && analyzedEngine==="Lite" && analyzed === pgn && analyzedDepth === E("depth").value && analyzedPV===E("pv84").value &&
+    const reuse = rows.length && analyzedEngine==="Lite" && analyzed === pgn && analyzedDepth === effectiveDepth() && analyzedPV===E("pv84").value &&
       (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
@@ -310,6 +330,7 @@
       `translate(${x} ${y}) rotate(${(Math.atan2(b - y, a - x) * 180) / Math.PI})`,
     );
   }
+  let lastDiagram;
   function board(r) {
     const g = new ChessRules(r.fen),
       best = mode === "best",
@@ -326,39 +347,49 @@
       fen:r.fen, played:r.san, current:g.fen(), side:r.side,
       title:r.number+" "+r.san, best:r.bestU || ""
     });
-    surface.replaceChildren();
     stage.dataset.grade = best ? "Best" : r.label || "";
-    player("top70", flipped ? "w" : "b");
-    player("bottom70", flipped ? "b" : "w");
-    for (let i = 0; i < 64; i++) {
-      const j = flipped ? 63 - i : i,
-        sq = "abcdefgh"[j % 8] + (8 - (j >> 3)),
-        p = g.get(sq);
-      const d = add(
-        surface,
-        "div",
-        p && !temporary ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
-        "sq " +
-          (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
-          (p?.color === "w" ? " white" : " black"),
-      );
-      d.dataset.square = sq;
-      if (p) d.dataset.piece = p.color + p.type;
-      if (p && temporary) d.append(window.academyPiece("kqrbnp".indexOf(p.type) + (p.color === "w" ? 0 : 6)));
-      d.setAttribute(
-        "aria-label",
-        sq +
-          " " +
-          (p
-            ? (p.color === "w" ? "White " : "Black ") +
-              openingPieceNames[p.type]
-            : "empty"),
-      );
-      if (p?.type==="k" && p.color===g.turn() && g.isCheck()) d.classList.add("check233");
-      if (sq === m?.from || sq === m?.to) d.classList.add("move70");
-      if (i >= 56) add(d, "span", sq[0], "coord file71");
-      if (i % 8 === 7) add(d, "span", sq[1], "coord rank71");
-      if (sq === m?.to && mark) add(d, "span", mark, "mark70");
+    // The first grade often updates the same board the player is viewing.
+    // Keep piece nodes and coordinates in place when only the badge changes.
+    const key=[g.fen(),flipped,m?.from,m?.to].join("|");
+    if(lastDiagram===key && surface.children.length===64){
+      surface.querySelector(".mark70")?.remove();
+      if(m&&mark)add(surface.querySelector('[data-square="'+m.to+'"]'),"span",mark,"mark70");
+    }else{
+      const tiles=document.createDocumentFragment();
+      player("top70", flipped ? "w" : "b");
+      player("bottom70", flipped ? "b" : "w");
+      for (let i = 0; i < 64; i++) {
+        const j = flipped ? 63 - i : i,
+          sq = "abcdefgh"[j % 8] + (8 - (j >> 3)),
+          p = g.get(sq);
+        const d = add(
+          tiles,
+          "div",
+          p && !temporary ? glyph[p.color === "w" ? p.type.toUpperCase() : p.type] : "",
+          "sq " +
+            (((j >> 3) + (j % 8)) % 2 ? "dark" : "light") +
+            (p?.color === "w" ? " white" : " black"),
+        );
+        d.dataset.square = sq;
+        if (p) d.dataset.piece = p.color + p.type;
+        if (p && temporary) d.append(window.academyPiece("kqrbnp".indexOf(p.type) + (p.color === "w" ? 0 : 6)));
+        d.setAttribute(
+          "aria-label",
+          sq +
+            " " +
+            (p
+              ? (p.color === "w" ? "White " : "Black ") +
+                openingPieceNames[p.type]
+              : "empty"),
+        );
+        if (p?.type==="k" && p.color===g.turn() && g.isCheck()) d.classList.add("check233");
+        if (sq === m?.from || sq === m?.to) d.classList.add("move70");
+        if (i >= 56) add(d, "span", sq[0], "coord file71");
+        if (i % 8 === 7) add(d, "span", sq[1], "coord rank71");
+        if (sq === m?.to && mark) add(d, "span", mark, "mark70");
+      }
+      surface.replaceChildren(tiles);
+      lastDiagram=key;
     }
     E("threat85")?.remove();
     drawArrow(r.label || best || branch>=0 ? m : null);
@@ -782,9 +813,11 @@
         category === "All"
           ? rows.length
           : rows.filter((r) => r.label === category).length;
-      b.querySelector("strong").textContent = n;
-      b.disabled = !n;
-      b.setAttribute("aria-pressed", String(!filterSide&&filter === category));
+      const badge=b.querySelector("strong");
+      if(badge.textContent!==String(n))badge.textContent=n;
+      if(b.disabled !== (n===0))b.disabled=(n===0);
+      const pressed=String(!filterSide&&filter===category);
+      if(b.getAttribute("aria-pressed")!==pressed)b.setAttribute("aria-pressed",pressed);
     }
     updateSteps();
   }
@@ -837,15 +870,13 @@
     analyzedEngine=full?"Full":"Lite";
     const title="Stockfish 19 "+analyzedEngine;
     analyzed = input.value;
-    analyzedDepth = E("depth").value;
+    analyzedDepth = effectiveDepth();
     analyzedPV=E(temporary?"reviewLines123":"pv84").value||"1";
     variant.disabled = E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
       status("Opening game…");
-      const [{Chess},{reviewRoot,reviewCollector},{grade266},ui]=await Promise.all([
-        import("./assets/chess.mjs"),import("./review145.js"),import("./grades266.mjs"),import("./comparison266.mjs")
-      ]);
+      const [{Chess},{reviewRoot,reviewCollector},{grade266},ui]=await reviewModules();
       if (token !== run) return;
       ChessRules = Chess;
       mountComparison266=ui.mountComparison266;
@@ -888,7 +919,7 @@
   // own worker and never edits the review form or records a training event.
   async function analyzeLine({Chess,reviewRoot,reviewCollector,grade266,moves,rows,full,title,
       analyzedDepth,analyzedPV,status,display,active,session}){
-      const catalog=openingLine(moves,Chess);
+      const catalog=openingLine(moves,Chess,active);
       status("Loading "+title+(full?" · About 99 MB on first use":" · About 1.9 MB on first use"));
       let w, size=1, retried=false;
       function wait(command, match, ms = 20000) {
@@ -919,7 +950,7 @@
       async function startEngine(){
         if(!active())throw Error("Review stopped.");
         size=1;
-        w = session.worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
+        w = session.worker = gmStockfish.open("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
         let name="";
         await wait("uci", (s) => {
           if(s.startsWith("id name "))name=s.slice(8);
@@ -963,7 +994,7 @@
         w.postMessage(root);
         const result=await wait("go depth "+Number(analyzedDepth)+(forced?" searchmoves "+forced:""),
           collector.observe,target>3?180000:60000);
-        return collector.finish(result);
+        return collector.finish(result,!forced);
       }
       const initialFen=moves[0].before,past=[];
       for (let i = 0; i < moves.length; i++) {
@@ -979,28 +1010,20 @@
         let loss = Math.max(0, prev.score - next.score),
           book = loss<0.65 && i<theory.length && !m.san.endsWith("#") && !(prev.mate>0);
         let note="";
-        let line = new Chess(m.before),
-          variation = [];
-        const legalCount=line.moves().length;
-        for (let u of prev.pv.trim().split(/\s+/).slice(0, 12)) {
-          try {
-            variation.push(line.move(u).san);
-          } catch {
-            break;
-          }
-        }
-        if (variation[0] !== prev.best) variation = [prev.best];
+        const {variation,legalCount}=prev;
         const after = new Chess(m.after);
+        const checkmate=after.isCheckmate(),stalemate=after.isStalemate(),draw=after.isDraw();
+        let reply;
         let reason =
           played === prev.u
             ? "Matches Stockfish’s top choice."
             : prev.best + " was best.";
-        if (after.isCheckmate())
+        if (checkmate)
           reason =
             "Checkmate. " + (m.color === "w" ? "White" : "Black") + " wins.";
-        else if (after.isStalemate()) reason = "Stalemate. The game is drawn.";
+        else if (stalemate) reason = "Stalemate. The game is drawn.";
         else {
-          const reply = after.moves().find(san => san.endsWith("#"));
+          reply = after.moves().find(san => san.endsWith("#"));
           if (reply) reason += " " + m.san + " allows " + reply + ".";
           else if (
             after.isAttacked(m.to, after.turn()) &&
@@ -1012,7 +1035,7 @@
         const {label,quality,reason:explanation}=grade266({
           prev,next,played,move:m,book,legalCount,
           highlight:window.academyBrilliance?.(moves,i),
-          checkmate:after.isCheckmate(),stalemate:after.isStalemate(),draw:after.isDraw()
+          checkmate,stalemate,draw
         });
         if(label==="Opening theory"){
           reason="Follows a known line in "+theory.name+".";
@@ -1021,18 +1044,23 @@
         if(explanation)reason=explanation;
         if(label==="Brilliant"||label==="Forced")note="";
         const needsReview=["Inaccuracy","Mistake","Miss","Blunder"].includes(label);
+        // The played position is already known from the validated PGN.
+        // Compute the alternative once, only when the two moves differ.
+        const position=played===prev.u?after:new Chess(m.before);
+        const recommended=played===prev.u?null:position.move({
+          from:prev.u.slice(0,2),to:prev.u.slice(2,4),promotion:prev.u[4]
+        });
         let refutation=null;
         if(needsReview && played!==prev.u){
           const uci=next.pv.trim().split(/\s+/);
           if(uci[0]===played&&uci[1]){
             try{refutation=new Chess(m.after).move(uci[1]).lan;}catch{}
           }
-          const position=new Chess(m.before),recommended=position.move(prev.u);
           const why=position.isCheckmate()?"ends the game immediately":
             recommended.captured?"takes the "+openingPieceNames[recommended.captured]+" on "+recommended.to:
             recommended.promotion?"promotes the pawn":
             recommended.san.includes("+")?"forces the opponent to answer check":
-            after.moves().some(s=>s.endsWith("#")) && !position.moves().some(s=>s.endsWith("#"))?"prevents mate in one":
+            reply && !position.moves().some(s=>s.endsWith("#"))?"prevents mate in one":
             recommended.from===m.from && !position.isAttacked(recommended.to,position.turn()) && after.isAttacked(m.to,after.turn())?
             "keeps the "+openingPieceNames[recommended.piece]+" off an attacked square":"";
           if(why)reason+=" "+prev.best+" "+why+".";
@@ -1040,11 +1068,9 @@
         }
         let sign = m.color === "w" ? 1 : -1;
         const turn = m.before.split(" ")[5];
-        const resultText = (ev) => {
-          const position = new Chess(m.before);
-          position.move(ev.u);
-          if (position.isCheckmate()) return sign === 1 ? "1–0" : "0–1";
-          if (position.isDraw()) return "½–½";
+        const resultText = (ev, mate, drawn) => {
+          if (mate) return sign === 1 ? "1–0" : "0–1";
+          if (drawn) return "½–½";
           // Stockfish scores are relative to the player who moves at the root.
           // A winning side just used one move of its forced mate.
           return scoreText(
@@ -1054,6 +1080,7 @@
               : (ev.mate > 0 ? ev.mate - 1 : ev.mate) * sign,
           );
         };
+        const afterText=resultText(next,checkmate,draw);
         rows[i] = {
           turn,
           side: m.color,
@@ -1064,8 +1091,8 @@
             prev.score * sign,
             prev.mate === null ? null : prev.mate * sign,
           ),
-          afterText: resultText(next),
-          bestText: resultText(prev),
+          afterText,
+          bestText: recommended?resultText(prev,position.isCheckmate(),position.isDraw()):afterText,
           number: turn + (m.color === "w" ? "." : "…"),
           san: m.san,
           label,quality,needsReview,
@@ -1088,11 +1115,9 @@
     if(!active())return;
     const moves=position.history({verbose:true});
     if(!moves.length||moves.length>600)throw Error("Review unavailable");
-    const analyzedDepth=E("depth").value, analyzedPV=E("pv84").value||"1";
+    const analyzedDepth=effectiveDepth(), analyzedPV=E("pv84").value||"1";
     const id=JSON.stringify(["analysis266","stockfish@19.0.2","Lite",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
-    const [{Chess},{reviewRoot,reviewCollector},{grade266},{counts266}]=await Promise.all([
-      import("./assets/chess.mjs"),import("./review145.js"),import("./grades266.mjs"),import("./comparison266.mjs")
-    ]);
+    const [{Chess},{reviewRoot,reviewCollector},{grade266},{counts266}]=await reviewModules();
     if(!active())return;
     const hit=cache().find(c=>c?.id===id&&c.rows?.length===moves.length&&
       c.rows.every((r,i)=>r?.label&&r.played===moves[i].lan&&r.fen===moves[i].before));
@@ -1173,12 +1198,20 @@
       entries.pop();
     }
   }
-  async function openingLine(moves,Chess){
+  async function openingLine(moves,Chess,active){
     let match={length:0};
     if(moves[0].before!==new Chess().fen())return match;
     try{
       const {openings}=await import("./library-data.js?v=76");
-      for(const {name,pgn} of await openings()){
+      const entries=await openings();
+      let deadline=performance.now()+5;
+      for(const {name,pgn} of entries){
+        if(performance.now()>=deadline){
+          if(globalThis.scheduler?.yield)await globalThis.scheduler.yield();
+          else await new Promise(resolve=>setTimeout(resolve,0));
+          if(!active())return match;
+          deadline=performance.now()+5;
+        }
         const line=pgn.replace(/\d+\.\s*/g,"").trim().split(/\s+/);
         if(line.length<=match.length)continue;
         let i=0;

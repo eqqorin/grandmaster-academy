@@ -1,3 +1,4 @@
+import './gm-stockfish.js';
 // One isolated, cancellable UCI search per request. The bundled single-thread
 // worker requires no remote service and runs only after an explicit request.
 import { Chess } from "./assets/chess.mjs";
@@ -24,9 +25,9 @@ export async function analyze(fen,{depth=12,signal,move}={}) {
     return {score:mate?-100000:0,mate:mate?0:null,pv:[],depth:0};
   }
   if (move && !game.moves({verbose:true}).some(m=>m.lan===move)) throw Error("Choose a legal move.");
-  const target=Math.min(16,Math.max(6,Math.trunc(Number(depth))||12));
+  const target=gmStockfish.depth(Math.min(16,Math.max(6,Math.trunc(Number(depth))||12)));
   return new Promise((resolve,reject)=>{
-    const worker=new Worker("./assets/sf19/stockfish-19-lite-single.js");
+    const worker=gmStockfish.open("./assets/sf19/stockfish-19-lite-single.js");
     let closed=false,result=null,version="";
     const timer=setTimeout(()=>end(Error("Stockfish took too long. Try again.")),60000);
     const cancel=()=>end(new DOMException("Stopped","AbortError"));
