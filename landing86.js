@@ -554,9 +554,15 @@
       event.target.tabIndex=0;
     };
     reset.onclick=()=>{
-      if(untouched && board.querySelector('[data-at="e4"] button[tabindex="0"]')){
-        status.textContent=prompt;
-      }else draw(false);
+      // Focus can force synchronous layout. On an unchanged board restore
+      // focus before invalidating the status line's text and layout.
+      const start=untouched && board.querySelector('[data-at="e4"] button[tabindex="0"]');
+      if(start){
+        if(document.activeElement!==start)start.focus({preventScroll:true});
+        if(status.textContent!==prompt)status.textContent=prompt;
+        return;
+      }
+      draw(false);
       board.querySelector('[tabindex="0"]').focus({preventScroll:true});
     };
     el("hint240").onclick=()=>{
