@@ -1,0 +1,5 @@
+Disposable database { version: '17.12', role: 'quick_ci', ssl: true }
+PASS active-game restart, resumed move list, game closure and per-seat rating changes
+PASS concurrent transfer, same-owner retry, medals, history and account separation
+PASS expiry cleanup retains imported records
+PASS single coordinator lease

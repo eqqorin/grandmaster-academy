@@ -27,6 +27,7 @@ const server=http.createServer((req,res)=>{
       try{await require('./boards334.cjs')(timing)}finally{await timing.close()}
     }else await require('./boards334.cjs')(browser);
     await require('./vitals282.cjs')(browser);
+    await require('./quick337.cjs')(browser);
     for(const w of [390,1440])await require('./push118.cjs')(browser,base,w);
     for(const w of [390,1440])await require('./landing226.cjs')(browser,w);
     for(const w of [320,390,768,1440])await require('./home268.cjs')(browser,w);

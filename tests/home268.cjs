@@ -28,7 +28,7 @@ module.exports = async function homepage(browser, width) {
       return route.fulfill({path: file});
     });
     await page.addInitScript(() => localStorage.setItem('gm-analytics115-off', '1'));
-    await page.goto(origin + '/');
+    await page.goto(origin + '/academy-shell.html');
     const home = page.locator('#landing86 #academy268');
     const nav = home.locator('#gm-navigation'), menu = home.locator('#gm-menu');
     const board = home.locator('#gm-board'), turn = home.locator('#gm-turn');
@@ -109,7 +109,7 @@ module.exports = async function homepage(browser, width) {
     await click(page.locator('a[href="/#openings"]'));
     await page.waitForURL(origin+'/#openings');
     await page.waitForFunction(()=>document.getElementById('gm-turn').textContent.includes('Openings'));
-    await page.goto(origin + '/');
+    await page.goto(origin + '/academy-shell.html');
     await cell('e1').waitFor();
     if (width <= 768) assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     await click(home.locator('#heroNext291'));

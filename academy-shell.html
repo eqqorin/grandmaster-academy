@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta name="robots" content="noindex"><meta name="gm-quick-service" content="edge337"><script src="/quick/restore.js"></script>
+  <meta charset="utf-8" /><link
+    rel="icon"
+    type="image/png"
+    href="/assets/64.png"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; frame-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://oernkxmknkwxsiibtqbn.supabase.co https://tablebase.lichess.ovh; base-uri 'none'; object-src 'none'; form-action 'none'"
+  />
+  
+  <script defer fetchpriority="low" src="return131.js?v=326"></script>
+  <script defer fetchpriority="low" src="profile-storage.js?v=109"></script><meta name="referrer" content="no-referrer" /><meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+  /><meta name="theme-color" content="#0d0d0c" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="preload" as="font" type="font/woff2" href="/assets/gm268-dm-sans-normal.woff2" crossorigin media="(max-width:730px)">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/gm268-newsreader-italic.woff2" crossorigin media="(min-width: 736px)">
+  <meta
+    name="description"
+    content="Solve a mate in one, then learn how to turn a missed move into your next lesson. Try free puzzles and guided game review with no ads or subscriptions."
+  /><link rel="manifest" href="app.webmanifest?v=276" /><link
+    rel="apple-touch-icon"
+    href="/assets/gm-gold-180.png"
+  /><link rel="canonical" href="https://gmacademy.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GM Academy">
+  <meta property="og:url" content="https://gmacademy.app/">
+  <meta property="og:title" content="Free Chess Training From Your Games | GM Academy">
+  <meta property="og:description" content="Solve a mate in one, then learn how to turn a missed move into your next lesson. Try free puzzles and guided game review with no ads or subscriptions.">
+  <meta property="og:image" content="https://gmacademy.app/assets/arena86.png">
+  <meta property="og:image:width" content="1152">
+  <meta property="og:image:height" content="710">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Italian Game in GM Academy’s practice arena with move history and coaching">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Chess Training From Your Games | GM Academy">
+  <meta name="twitter:description" content="Solve a mate in one, then learn how to turn a missed move into your next lesson. Try free puzzles and guided game review with no ads or subscriptions.">
+  <meta name="twitter:image" content="https://gmacademy.app/assets/arena86.png">
+  <meta name="twitter:image:alt" content="Italian Game in GM Academy’s practice arena with move history and coaching">
+  <link rel="stylesheet" href="/launch230.css">
+  <script defer fetchpriority="low" src="/launch230.js?v=323"></script>
+  <title>Free Chess Training From Your Games | GM Academy</title><style> *{box-sizing: border-box;}body{margin: 0;background: #101114;color: #eee;font: 15px system-ui;}header{padding: 24px 5%;border-bottom: 1px solid #34302a;display: flex;justify-content: space-between;align-items: center;}h1,h2,h3,p{margin: 0 0 12px;}h1{font-size: 23px;color: #e7c47b;}small,.muted{color: #a5a5ad;}main{max-width: 1250px;margin: auto;padding: 24px;}nav{display: flex;gap: 8px;flex-wrap: wrap;margin-bottom: 22px;}button,input,select{font: inherit;border: 1px solid #3c3d43;border-radius: 8px;padding: 10px 14px;background: #24262b;color: #eee;}button{cursor: pointer;}button:hover,button.active{border-color: #e7c47b;color: #e7c47b;}button.primary{background: #e7c47b;color: #161616;font-weight: 700;}button:disabled{opacity: 0.4;cursor: default;}.panel{background: #1a1c20;border: 1px solid #303137;border-radius: 14px;padding: 20px;margin-bottom: 16px;}.stats{display: grid;grid-template-columns: repeat(4,1fr);gap: 12px;}.stat strong{display: block;font-size: 28px;color: #e7c47b;}.layout{display: grid;grid-template-columns: minmax(260px,560px) 1fr;gap: 20px;}.board{display: grid;grid-template-columns: repeat(8,1fr);aspect-ratio: 1;overflow: hidden;border-radius: 5px;}.sq{border: 0;border-radius: 0;padding: 0;position: relative;font-family: "Segoe UI Symbol","DejaVu Sans",serif;font-size: clamp(23px,6vw,56px);line-height: 1;display: grid;place-items: center;aspect-ratio: 1;}.light{background: var(--light);}.dark{background: var(--dark);}.white{color: #fff9e9;text-shadow: 0 1px 2px #000,1px 0 #333,-1px 0 #333;}.black{color: #17191d;}.selected{box-shadow: inset 0 0 0 5px #e6ba4e;}.coord{position: absolute;bottom: 2px;left: 3px;font: 10px system-ui;color: #302a21;}.controls{display: flex;gap: 8px;flex-wrap: wrap;margin: 12px 0;}.library{display: grid;grid-template-columns: repeat(auto-fit,minmax(230px,1fr));gap: 12px;}.lesson{text-align: left;padding: 18px;min-height: 110px;}.lesson b{display: block;color: #e7c47b;margin-bottom: 8px;}.progress{height: 8px;background: #34353b;border-radius: 8px;overflow: hidden;margin: 10px 0;}.progress i{display: block;height: 100%;background: #e7c47b;}.hidden{display: none;}.moves{line-height: 2;word-spacing: 8px;}.good{color: #8fdaa4;}.bad{color: #ff9a91;}@media (max-width: 720px){main{padding: 12px;}.layout{grid-template-columns: 1fr;}.stats{grid-template-columns: repeat(2,1fr);}header{padding: 16px;}.panel{padding: 14px;}.sq{font-size: clamp(24px,9vw,54px);}}.sq:hover,.sq:active,.sq:focus{color: inherit;}.sq.white{color: #fff9e9;}.sq.black{color: #17191d;}.sq .coord{font-size: 9px;text-shadow: none;pointer-events: none;}.sq:not(:nth-child(8n + 1)):not(:nth-child(n + 57)) .coord{display: none;}.sq{font-size: clamp(22px,7vw,48px);}.sq.selected{box-shadow: inset 0 0 0 4px #e6ba4e;}.sq.white,.sq.black{font-family: Arial,"DejaVu Sans",serif;}.sq .piece{pointer-events: none;}nav button{flex: 1;white-space: nowrap;}#tfeedback{min-height: 44px;}.lesson{min-height: 85px;}@media (max-width: 720px){header h1{font-size: 18px;}nav{gap: 6px;}nav button{padding: 9px;font-size: 13px;}.panel{padding: 12px;}.sq{font-size: clamp(22px,8vw,46px);}}.sq:hover,.sq:focus{color: inherit;}.sq.white,.sq.white:hover{color: #fff9e9;}.sq.black,.sq.black:hover{color: #17191d;}.coord{text-shadow: none !important;font-size: 9px;}.sq img{width: 82%;height: 82%;pointer-events: none;object-fit: contain;}.sq:focus-visible{outline: 3px solid #e7c47b;outline-offset: -3px;}textarea{width: 100%;background: #101114;color: #eee;border: 1px solid #555;border-radius: 8px;padding: 10px;font: inherit;}#enginebar{height: 12px;background: #17191d;border: 1px solid #777;border-radius: 8px;overflow: hidden;}#enginebar i{display: block;height: 100%;background: #eee;width: 50%;transition: width 0.2s;}a{color: #e7c47b;}:root{--light: #eeeed2;--dark: #769656;--piecefont: Georgia,serif;--whitepiece: #fff9e9;--blackpiece: #17191d;}body{background: radial-gradient(ellipse at top,#222329 0,#101114 55%);line-height: 1.55;}header{max-width: 1250px;margin: auto;padding: 22px 24px;gap: 12px;}header h1{letter-spacing: 0.09em;font-size: 19px;}header small{font-size: 11px;letter-spacing: 0.06em;}nav{position: relative;z-index: 1;background: #101114f5;padding: 10px 0;display: flex;flex-wrap: nowrap;overflow-x: auto;scrollbar-width: thin;}nav button{flex: 0 0 auto;border-color: transparent;background: transparent;font-size: 13px;}nav button.active{background: #29251e;border-color: #665536;}.panel{background: #191b20;border-color: #303239;box-shadow: 0 6px 20px #0002;}h2{letter-spacing: -0.025em;}button,input,select{min-height: 42px;}button.primary{background: #e7c47b;}.board{border: 1px solid #ffffff22;border-radius: 9px;box-shadow: 0 8px 22px #0004;}.sq{min-height: 0 !important;min-width: 0;line-height: 1;font-family: var(--piecefont) !important;}.sq.light{background: var(--light);}.sq.dark{background: var(--dark);}.sq.white,.sq.white:hover{color: var(--whitepiece);}.sq.black,.sq.black:hover{color: var(--blackpiece);}.sq .coord{display: none !important;}body[data-coords="on"] .sq:nth-child(8n + 1) .coord,body[data-coords="on"] .sq:nth-child(n + 57) .coord{display: block !important;font-size: 9px;opacity: 0.8;}.sq .piece-custom{pointer-events: none;width: 100%;height: 100%;display: grid;place-items: center;}.sq .piece-custom img{width: 85%;height: 85%;object-fit: contain;}.settings-grid{display: grid;grid-template-columns: repeat(auto-fit,minmax(180px,1fr));gap: 16px;}.settings-grid label{display: grid;gap: 6px;}.settings-grid select{width: 100%;}.preview-board{max-width: 340px;margin: 16px auto;}.settings-note{font-size: 13px;color: #a5a5ad;}footer{max-width: 1250px;margin: auto;padding: 20px 24px;color: #a5a5ad;font-size: 12px;border-top: 1px solid #303239;}@media (max-width: 720px){header{padding: 16px 12px;}header h1{font-size: 15px;}main{padding: 12px;}nav{margin-bottom: 12px;}nav button{padding: 9px 12px;}.layout{gap: 10px;}.panel{border-radius: 12px;}.sq{font-size: clamp(22px,8vw,46px);}}
+</style><style> .mobile-menu{display: none;}body[data-ui="light"]{background: var(--ui-bg,#faf8f2);color: var(--ui-text,#1a1815);}body[data-ui="light"] .panel,body[data-ui="light"] header,body[data-ui="light"] nav{background: var(--ui-panel,#fffefa);color: var(--ui-text,#1a1815);border-color: var(--ui-line,#d9d3c7);}body[data-ui="light"] button:not(.sq),body[data-ui="light"] select,body[data-ui="light"] input,body[data-ui="light"] textarea{background: var(--control78,#eee8da);color: var(--ui-text,#1a1815);border-color: var(--ui-line,#d9d3c7);}body[data-ui="light"] .muted,body[data-ui="light"] small,body[data-ui="light"] footer{color: var(--ui-muted,#595448);}body[data-ui="light"] h1,body[data-ui="light"] .lesson b,body[data-ui="light"] .stat strong{color: var(--ui-accent,#805318);}body[data-ui="light"] button.active{background: #ebd6ae !important;}.piece-custom svg{width: 88%;height: 88%;overflow: visible;pointer-events: none;}.beta-tools{display: flex;gap: 8px;flex-wrap: wrap;margin: 0 0 14px;}.mobile-menu select{width: 100%;}@media (max-width: 720px){.mobile-menu{display: grid;gap: 5px;margin-bottom: 12px;}#nav{display: none;}header > small{max-width: 110px;text-align: right;}.beta-tools button{font-size: 13px;}}
+</style><template data-member-style><link rel="stylesheet" href="/base122-public323.css"></template>
+<template data-member-style><link rel="stylesheet" href="base122.css?v=317" /></template> 
+<style>
+body.locked81{display:grid;place-items:center;min-height:100vh;min-height:100svh;margin:0!important;padding:20px 14px!important;background:radial-gradient(ellipse at 50% 0%,#282233,#101116 65%)!important}
+body.locked81>:not(main,#welcome81),body.locked81 main>:not(#account),body.locked81 #sync,body.locked81 #accountTitle81{display:none!important}
+body.locked81 main{width:min(100%,440px);max-width:440px;margin:0!important;padding:0!important}
+body.locked81.visit86{display:block;place-items:normal;margin:0!important;padding:0!important;background:var(--paper)!important}
+body.locked81.visit86>main{display:none!important}
+body.locked81.visit86>#landing86{display:block!important;width:100%}
+#landing86,#bar90{font:16px/1.55 var(--sans);color:var(--cream);overflow-wrap:anywhere}
+#landing86{overflow:clip;background:radial-gradient(ellipse 48% 480px at 72% 355px,#8258c21e,transparent)}
+#landing86 .shell86{width:min(1120px,91%);margin:auto}
+#landing86 :is(h1,h2,h3){font:700 clamp(32px,3.15vw,46px)/1.15 var(--sans)!important;letter-spacing:-.045em!important;color:var(--cream)!important;margin:0;text-wrap:balance}
+#landing86 p{color:var(--muted);margin:16px 0 0;text-wrap:pretty}
+#landing86 button,#bar90 button{padding:0;background:transparent;color:inherit;border:0;border-radius:10px;min-height:44px;font:700 15px/1.35 var(--sans);box-shadow:none;cursor:pointer;overflow-wrap:anywhere;display:inline-flex;justify-content:center;align-items:center;gap:9px;transition:background .15s,color .15s;}
+#landing86 button:not(:disabled):hover,#bar90 button:hover{color:var(--gold)}
+#landing86 button:focus-visible,#bar90 :is(button,input):focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#landing86 [tabindex="-1"]:focus{outline:none}
+#landing86 [hidden],#landing86 dialog:not([open]),#bar90 dialog:not([open]){display:none!important}
+#landing86 button>svg,#landing86 .shots86 svg,#bar90 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#landing86 .diagram86{direction:ltr;width:100%;aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);position:relative;isolation:isolate;overflow:hidden;border-radius:7px;container-type:inline-size;user-select:none}
+#landing86 .diagram86>div{position:relative;display:grid;place-items:center;background:var(--light);color:#445435;min-width:0;min-height:0}
+#landing86 .diagram86>div.dark86{background:var(--dark);color:#fff7e6}
+#landing86 .diagram86>div.last86{background:#ffdc85;color:#564443}
+#landing86 .diagram86>div.last86.dark86{background:#c29762}
+#landing86 .diagram86 div>svg{width:89%;height:89%;position:absolute;filter:drop-shadow(0 1.5px 0 #25194429)}
+#landing86 .diagram86>svg{width:100%;height:100%;position:absolute;inset:0;z-index:1;opacity:.9}
+#landing86 .diagram86 div span::before,#landing86 .diagram86 div span::after{position:absolute;font-size:2.25cqw;font-weight:700;line-height:1}
+#landing86 .diagram86 div span::before{content:attr(data-rank);left:4%;top:4%}
+#landing86 .diagram86 div span::after{content:attr(data-file);right:4%;bottom:4%}
+:root{
+ --gm-sans:GM268Sans,Arial,sans-serif;--gm-serif:GM268Serif,Georgia,serif;
+ --gm-black:#0d0d0c;--gm-paper:#faf8f2;--gm-text:#1a1815;--gm-gold:#ebc37e;--gm-deep:#82571b;--gm-rule:#dcd7cb;--gm-btn:linear-gradient(105deg,#f6d89f,#e9bb71)
+}
+</style>
+<template data-secondary324><link rel="stylesheet" href="/academy122-public323.css"></template><noscript><link rel="stylesheet" href="/academy122-public323.css"></noscript> <template data-member-style><link rel="stylesheet" href="academy122.css?v=317" /></template>       <script type="module" fetchpriority="low" src="video228.js"></script> <script type="module" fetchpriority="low" src="referral115.js?v=220"></script> <script defer fetchpriority="low" src="first324.js"></script>  <template data-member-style><link rel="stylesheet" href="community122.css?v=317" /></template> <template data-member-style><link rel="stylesheet" href="/features123-public323.css"></template> <template data-member-style><link rel="stylesheet" href="features123.css?v=317" /></template> <template data-member-style><link rel="stylesheet" href="workspace140.css?v=212" /></template> <template data-secondary324><link rel="stylesheet" href="board-access144.css?v=167" /></template><noscript><link rel="stylesheet" href="board-access144.css?v=167" /></noscript> <template data-member-style><link rel="stylesheet" href="connection146.css" /></template> <template data-member-style><link rel="stylesheet" href="studio184.css?v=193" /></template> <template data-member-style><link rel="stylesheet" href="release200.css"></template> <template data-member-style><link rel="stylesheet" href="layout201.css?v=219"></template> <template data-member-style><link rel="stylesheet" href="access202.css"></template> <template data-member-style><link rel="stylesheet" href="fit203.css"></template> <template data-member-style><link rel="stylesheet" href="climb204.css"></template> <template data-member-style><link rel="stylesheet" href="layout206.css?v=236"></template> <style> body nav.royal-bottom button[data-destination="watch"]{font-size:clamp(9px,2.5vw,11px)}body.locked81>#startup234{display:block!important;max-width:min(92vw,390px);padding:26px;border:1px solid #50493b;border-radius:12px;background:#211f1a;font-family:var(--gm-sans);color:#f3f1e6;text-align:center;line-height:1.5;}#startup234 strong{font:560 25px var(--gm-serif);color:var(--gm-gold)}#startup234 p{margin:12px 0}#startup234 button{min-height:44px;margin:4px;background:var(--gm-btn);color:#211809}#startup234 #leave81{background:transparent;color:#f3f1e6}#welcomeIssue221{padding:12px;border:1px solid var(--ui-line);border-radius:12px;overflow-wrap:anywhere}#welcomeIssue221 button{margin:4px}#guessStatus88 progress,#empty96 progress{max-width:100%;accent-color:var(--ui-accent)}dialog:not([open]),[hidden]:not([hidden="until-found"]){display:none!important}body:has(#mateDemo[open]){overflow:hidden}#landing86 :is(#tryMate,[data-shot86]){touch-action:manipulation}#landing86 :is(#mateDemo,#inline240) .quick90{justify-content:center;gap:0 14px;margin:0;border-top:1px solid var(--rule);}#landing86 :is(#mateDemo,#inline240) .quick90 button:is(:hover,:focus-visible){color:var(--gold)}#landing86 .pitch86 .free86{margin-top:12px}#landing86 .academyFooter{border-top:1px solid var(--rule);padding:12px 8px}#landing86 .academyFooter small{display:block;text-align:center;color:var(--muted);font-size:13px;margin-top:6px}#landing86 .academyFooter :is(.info131,.social136){display:flex;justify-content:center;flex-wrap:wrap;margin:0 auto;gap:0 clamp(10px,3vw,24px);}#landing86 .social136 a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media(max-width:520px){#landing86 .academyFooter .social136{display:grid;grid-template-columns:repeat(4,1fr);gap:0;font-size:12px;}#landing86 .academyFooter .social136 a{flex-direction:column;gap:3px;min-height:52px}#landing86 .academyFooter .info131{font-size:13px;padding:0}}@media(max-width:1060px){#landing86 #bar90{flex-wrap:wrap;gap:0 4px;padding-top:8px}#landing86 #bar90 .links86{display:flex;order:3;width:100%;justify-content:center;gap:0 3vw;flex-wrap:wrap;}#landing86 #bar90 .links86 button{font-size:clamp(12px,3.3vw,14px)}}#landing86 :is(#mateDemo,#inline240){box-sizing:border-box;width:min(94vw,560px,calc(100dvh - 184px));min-width:min(94vw,260px);margin:auto;padding:0 12px;background:var(--panel);color:var(--cream);border:1px solid var(--rule);border-radius:16px;font:600 15px/1.4 var(--sans);}#mateDemo::backdrop{background:#080713bf}:is(#mateDemo,#inline240) .mateRow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}#landing86 :is(#mateDemo,#inline240) .mateRow button{min-width:44px;color:var(--gold)}#landing86 #closeMate{font-size:24px}#landing86 #mateBoard button{position:absolute;inset:0;width:100%;height:100%;min-height:0;min-width:0;border-radius:0;outline-offset:-4px;touch-action:manipulation;}#landing86 #mateBoard button:focus-visible{outline:3px solid #15294a}#mateBoard button[aria-pressed=true]{background:#ffe60055;box-shadow:inset 0 0 0 4px #865200}#tools62 #nav .utilityRow227{display:flex;flex-wrap:wrap;gap:8px}#tools62 #nav .utilityRow227 button{min-height:44px;flex:1}.routeTitle227{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}#landing86 .guestLinks227{display:flex;align-items:center;gap:16px}#landing86 .guestLinks227 :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--gold);font:600 15px var(--sans);text-decoration:underline;text-underline-offset:4px}body:has(#practice227[open]){overflow:hidden}#landing86 #practice227{box-sizing:border-box;width:min(96vw,580px,max(300px,100dvh - 180px));max-height:96dvh;margin:auto;padding:0 12px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);color:var(--cream)}#practice227::backdrop{background:#080713bf}#landing86 #practice227 h2{font:560 23px var(--gm-serif);margin:0}#practice227 .guestRow{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:48px}#practice227 select{max-width:70%;min-height:42px;font-size:16px}#landing86 #practice227 button{min-width:44px;min-height:44px;color:var(--gold)}#landing86 #practice227 .diagram86 button{position:absolute;inset:0;border:0;border-radius:0;background:transparent;width:100%;height:100%;min-width:0;min-height:0;padding:0;outline-offset:-4px;touch-action:manipulation}#landing86 #practice227 .diagram86 button[aria-pressed=true]{background:#ffda4655;box-shadow:inset 0 0 0 4px #875700}#practice227 .target227::after{content:"";display:block;width:34%;aspect-ratio:1;margin:auto;background:#15392799;border-radius:50%;outline:2px solid #fff9}#practice227 .promote227{display:flex;flex-wrap:wrap;gap:4px;align-items:center}#practice227 .promote227[hidden]{display:none}body .academy-install-bar nav.rail77{position:static;flex-wrap:nowrap;width:auto;background:none;border:0;box-shadow:none;padding:0;overflow:visible}body #tools62.dropdown227[open]{position:fixed;inset:72px auto auto var(--menu-left);margin:0;width:min(368px,94vw);max-height:calc(100dvh - 90px);height:auto;border-radius:14px;overflow:auto}#tools62.dropdown227::backdrop{background:#070b112e}@media(max-width:1080px){body .academy-install-bar .rail77 .royal-bottom-icon{display:none}body .academy-install-bar .railItem77{gap:0;padding-inline:5px;font-size:13px}}@media(max-width:720px){body[data-ui] nav.royal-bottom{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr)!important;grid-auto-flow:column;grid-auto-columns:1fr}body[data-ui] nav.royal-bottom button{white-space:normal;line-height:1.1;font-size:12px}body .academy-install-bar .homeLink77 strong{font-size:0;gap:0}body .academy-install-bar .homeLink77 .gmMark{width:36px;height:36px}body .academy-install-bar :is(#progress227,#myAccount78){min-height:44px;min-width:44px;max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;padding:4px}body .academy-install-bar .royal-install{display:none!important}}</style>
+  <template data-secondary324><link rel="stylesheet" href="move-guides225.css?v=318"></template><noscript><link rel="stylesheet" href="move-guides225.css?v=318"></noscript>
+  
+  <link rel="stylesheet" href="assets/ground233.css?v=234">
+  <style>
+    #landing86 #bar90 a {color:var(--cream);text-decoration:none;display:flex;align-items:center;min-height:44px}
+    #landing86 #bar90 .links86 a {font:600 clamp(13px,1.3vw,15px) var(--sans)}
+    #landing86 #bar90 a:hover {text-decoration:underline}
+    #landing86 .pitch86 h1 {font-size:clamp(34px,4.25vw,62px)!important;text-wrap:balance}
+    #landing86 .courseLink {color:var(--gold);display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font:600 15px var(--sans)}
+    #landing86 .actions86 {gap:4px 18px;margin-top:18px}
+    #landing86 .guestLinks227 {flex-basis:100%}
+    #landing86 .pathStrip {padding-block:32px;border-top:1px solid var(--rule)}
+    #landing86 .pathStrip h2 {font-size:clamp(26px,3vw,42px);margin:0 0 20px}
+    #landing86 .pathStrip div {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    #landing86 .pathStrip div a {display:block;border-top:2px solid var(--gold);padding:16px 0;color:var(--cream);font:16px/1.5 var(--sans);text-decoration:none}
+    #landing86 .pathStrip strong {display:block;color:var(--gold);font:700 21px/1.6 var(--sans)}
+    #landing86 .pathStrip a:hover strong {text-decoration:underline}
+    #landing86 .pathStrip .courseLink {margin-inline-end:20px}
+    @media(max-width:760px){
+      #landing86 #bar90 .links86 {justify-content:space-between;gap:0 4px}
+      #landing86 .pathStrip div {grid-template-columns:1fr;gap:0}
+      #landing86 .pitch86 h1 {font-size:clamp(30px,8.7vw,44px)!important}
+      #landing86 .actions86 {justify-content:center}
+      #landing86 .guestLinks227 {justify-content:center;flex-basis:auto}
+    }
+  </style>
+<link rel="stylesheet" href="growth240.css">
+  <template data-member-style><link rel="stylesheet" href="/practice243.css"></template>
+  <template data-member-style><link rel="stylesheet" href="/learning244.css"></template>
+<template data-member-style><link rel="stylesheet" href="/studio264.css"></template>
+<template data-member-style><link rel="stylesheet" href="/habits264.css"></template>
+<template data-member-style><link rel="stylesheet" href="/league265.css"></template>
+<template data-member-style><link rel="stylesheet" href="/campaigns265.css"></template>
+<template data-member-style><link rel="stylesheet" href="/retention265.css"></template>
+<template data-member-style><link rel="stylesheet" href="/access265.css"></template>
+<template data-member-style><link rel="stylesheet" href="/friends266.css?v=267"></template>
+<template data-member-style><link rel="stylesheet" href="/comparison266.css"></template>
+  <link rel="stylesheet" href="home268.css?v=317" fetchpriority="high">
+  
+<template data-secondary324><link rel="stylesheet" href="/academy269.css?v=274"></template><noscript><link rel="stylesheet" href="/academy269.css?v=274"></noscript>
+<template data-member-style><link rel="stylesheet" href="/workspace269-public323.css"></template>
+  <template data-member-style><link rel="stylesheet" href="/workspace269.css?v=325"></template>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gmacademy.app/#org","name":"GM Academy","url":"https://gmacademy.app/","logo":"https://gmacademy.app/assets/512.png"},{"@type":"WebSite","@id":"https://gmacademy.app/#site","name":"GM Academy","url":"https://gmacademy.app/","publisher":{"@id":"https://gmacademy.app/#org"},"alternateName":"GM Academy"},{"@type":"WebPage","url":"https://gmacademy.app/","isPartOf":{"@id":"https://gmacademy.app/#site"},"@id":"https://gmacademy.app/#page","name":"Free Chess Training From Your Games | GM Academy","description":"Solve a mate in one, then learn how to turn a missed move into your next lesson. Try free puzzles and guided game review with no ads or subscriptions.","inLanguage":"en","publisher":{"@id":"https://gmacademy.app/#org"}}]}</script>
+<link rel="stylesheet" href="/public291.css?v=323">
+<script type="module" fetchpriority="low" src="/support291.js"></script>
+<style id="arena-inline-i1">
+#arena .arenaSetup {grid-template-columns:44px minmax(0,1fr)}
+#arena .arenaSetup > button[data-appearance233] {
+  box-sizing:border-box;width:44px;min-width:0;min-height:44px;padding-inline:0!important;
+}
+#arena .arenaSetup > label {grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+#arena .arenaSetup > label + label {grid-column:1 / -1}
+#arena .arenaSetup > label > select {text-overflow:ellipsis}
+@media (forced-colors:active) {
+  #arena .arenaSetup > label > select {
+    -webkit-appearance:auto;appearance:auto;background-image:none!important;
+  }
+}
+</style>
+<style>
+/* Home H1: preset edges only. */
+@media (forced-colors: none) {
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232 .pace232 button:enabled[aria-pressed="false"] {
+    --clock-line: #897d6d;
+  }
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232 .pace232 button:enabled[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px #71450d !important;
+  }
+}
+</style>
+<style id="guest324">
+@font-face{font-family:GM268Sans;src:url(/assets/gm268-dm-sans-normal.woff2) format("woff2");font-weight:100 1000;font-display:optional}
+@font-face{font-family:GM268Serif;src:url(/assets/gm268-newsreader-normal.woff2) format("woff2");font-weight:200 800;font-display:optional}
+@font-face{font-family:GM268Serif;src:url(/assets/gm268-newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:optional}
+body.locked81.visit86 :is(#landing86,#bar90) button {transition-property:transform,box-shadow}
+#landing86 .info131,.social136{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;font-size:14px;line-height:1.4;color:var(--cream,inherit)}
+.social136{column-gap:10px}
+#landing86 .social136{justify-content:space-between}
+#landing86 .info131{color:var(--muted);font-size:13px}
+#landing86 .info131 a,.social136 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:0;gap:6px;color:inherit;white-space:nowrap;font:inherit;line-height:1.4;text-decoration:none;border-radius:5px}
+.social136 svg{width:19px;height:19px;flex:none;fill:currentColor}
+#landing86 .linkRows136 a:hover,footer .social136 a:hover{color:var(--gold,var(--ui-accent));text-decoration:underline;text-underline-offset:4px}
+#landing86 .linkRows136 a:focus-visible,footer .social136 a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+footer .social136{justify-content:center;margin:5px auto 0;font-size:13px}
+@container (max-width:444px){#landing86 .social136{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:0;font-size:12px}
+#landing86 .social136 a{flex-direction:column;gap:3px;min-height:52px;padding-inline:2px}
+#landing86 .info131{column-gap:14px}
+}
+@media(max-width:480px){footer .social136{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:0;font-size:12px}
+footer .social136 a{flex-direction:column;gap:3px;min-height:52px;padding-inline:2px}
+}
+
+#landing86 #academy268 .intro269{max-width:68ch;margin:12px auto 0;text-wrap:pretty}
+#landing86 #academy268 .benefit269{background:#faf8f2}
+#landing86 #academy268 .benefit269 .links269{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:8px}
+#landing86 #academy268 .links269 a{font:650 1rem/1.4 var(--gm-sans);display:inline-flex;align-items:center;min-height:44px;color:#805318;text-underline-offset:5px}
+#landing86 #academy268 .links269 a:hover{text-decoration:underline}
+/* Guest library, sign in, registration and profile setup use the same materials as the app. */
+body.locked81.visit86{
+ --paper:#151411;--panel:#211f1a;--cream:#faf8f2;--muted:#d2cabb;--rule:#50493b;--tint:#322e26;
+ --gold:#efc787;--ink:#211809;--sans:var(--gm-sans);--title92:var(--gm-serif);--book:var(--gm-serif);
+ --gilt92:var(--gm-btn);color-scheme:dark;color:var(--cream);font-family:var(--gm-sans)
+}
+body.locked81.visit86[data-public-theme=light]{
+ --paper:var(--gm-paper);--panel:#fffefa;--cream:var(--gm-text);--muted:#595448;--rule:#d9d3c7;
+ --tint:#eee8da;--gold:#805318;--ink:#fff;color-scheme:light
+}
+body.locked81.visit86 #landing86 #practice227 #practiceTitle227,
+body.locked81.visit86 #landing86 #practice227 h2,
+body.locked81.visit86 #landing86 #study268 :is(.area90 h2,h2 span){font-family:var(--gm-serif)!important}
+body.locked81.visit86 #landing86 #study268 :is(.pitch86,button,select,a,summary),
+body.locked81.visit86 #landing86 #bar90 :is(button,input,a){font-family:var(--gm-sans)!important}
+body.locked81.visit86 #landing86 :is(.filmBar90,.medals90 i){background:var(--panel);color:var(--cream)}
+body.locked81.visit86 #landing86 #bar90 #picker90[open]{background:var(--panel);box-shadow:0 12px 48px #100c0655;border-color:var(--rule);color:var(--cream)}
+body.visit86 #landing86 :is(#gm-board,#mateBoard){contain:layout style}
+body.visit86 #landing86 #mateBoard:empty {aspect-ratio:1}
+#landing86 :is(#academy268,#mateDemo) :is(#mateBoard,#gm-board) {
+  box-sizing:border-box;
+  width:100%;
+  aspect-ratio:1 / 1;
+  min-inline-size:0;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+#landing86 :is(#academy268,#mateDemo) :is(#mateBoard,#gm-board) button {
+  touch-action:none;
+}
+#landing86 :is(#academy268,#mateDemo) #mateStatus {
+  min-inline-size:0;
+  line-height:1.4;
+  min-block-size:2.8em;
+  display:grid;
+  align-content:center;
+}
+@media (max-width: 480px) {
+  #landing86 :is(#academy268,#mateDemo) #mateStatus { min-block-size:4.35em; }
+  #landing86 #academy268 #gm-promote:not([hidden]) {
+    box-sizing:border-box;
+    grid-template-columns:minmax(0,1fr);
+    align-content:safe center;
+    justify-items:stretch;
+    overflow:auto;
+    overscroll-behavior:contain;
+    padding:clamp(8px,3vw,14px);
+    gap:8px;
+    z-index:5;
+  }
+  #landing86 #academy268 #gm-promote strong {
+    font-size:clamp(1rem,4.6vw,1.16rem);
+    line-height:1.25;
+    overflow-wrap:anywhere;
+  }
+  #landing86 #academy268 #gm-promote div {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  #landing86 #academy268 #gm-promote button {
+    min-width:0;
+    min-height:44px;
+    padding:8px 4px;
+    font-size:1rem;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+    touch-action:manipulation;
+  }
+}
+@media (pointer:coarse) {
+  #landing86 :is(#academy268,#mateDemo) .surface233[data-for="mateBoard"] piece.dragging {
+    translate:0 -55%;
+  }
+}
+body.visit86 #landing86 :where(#gm-curriculum,#gm-students,#gm-approach) {content-visibility:auto;contain-intrinsic-size:auto 540px}
+body.visit86 #landing86 #study268 {content-visibility:auto;contain-intrinsic-size:auto 1100px}
+@media print {body.visit86 #landing86 :is(#gm-curriculum,#gm-students,#gm-approach,#study268) {content-visibility:visible}}
+</style>
+<style>
+/* Compact screens need only the body typeface for the first puzzle.
+   Keep the serif character with a local family until opening a dialog. */
+@media (max-width:730px){
+ body.visit86 #landing86 :is(.gmFoot269,#academy268,#final268,#study268,#bar90){
+  --a268-serif:Georgia,serif;--gm-serif:Georgia,serif;
+ }
+ body.visit86 #landing86 dialog{--gm-serif:GM268Serif,Georgia,serif}
+ body.visit86 #landing86 #academy268 :is(.brand,h1,h1 em,h2,h3,blockquote){font-family:Georgia,serif!important}
+}
+@media screen and (scripting:enabled){
+ body.visit86 #landing86 #gm-curriculum[data-art-pending] .art{background-image:none}
+}
+@media screen {
+ /* Avoid compositing a separate chain of drop shadows for every piece. */
+ body.visit86 #landing86 #inline240 :is(.surface233 piece,#mateBoard svg),
+ body.visit86 #landing86 #academy268 #gm-board .square268 svg{filter:none}
+ body.visit86 #landing86 #academy268 :is(#inline240,.chess){box-shadow:0 2px 6px #0002}
+ body.visit86 #landing86 #academy268 :is(.hero,#gm-lesson) p{text-wrap:wrap}
+ body.visit86 #landing86 #mateStatus{contain:layout style}
+ /* Keep static squares and pieces off individual compositor layers. */
+ body.visit86 #landing86 #inline240 .surface233 cg-board :is(piece:not(.dragging):not(.anim),square.last-move){
+  will-change:auto;
+ }
+ body.visit86 #landing86 #mateBoard.under233:not(:has(:focus-visible)) > div > svg{visibility:hidden}
+
+}
+</style>
+<template id="player324">
+<script defer fetchpriority="low" src="board-colors.js?v=234"></script>
+<script defer fetchpriority="low" src="pieces.js?v=318"></script>
+<script defer fetchpriority="low" src="sound.js?v=234"></script>
+<script defer fetchpriority="low" src="assets/ground233.js?v=328"></script>
+<script defer fetchpriority="low" src="locale90.js?v=291"></script>
+<script defer fetchpriority="low" src="table93.js?v=324"></script>
+<script defer fetchpriority="low" src="landing86.js?v=335"></script>
+<script type="module" fetchpriority="low" src="move-guides225.js?v=318"></script>
+<script defer fetchpriority="low" src="home268.js?v=335"></script>
+</template>
+</head>
+  <body class="locked81 visit86">
+  <div id="landing86">
+  <div id="gm-home">
+   <div id="academy268" lang="en" dir="ltr">
+<a class="skip" href="#gm-main">Skip to content</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="gm-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="gm-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="gm-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.6 7.4-2.8 6.4-6.4 2.8 2.8-6.4z"/></symbol>
+</defs></svg>
+<div role="banner" class="mast">
+ <div class="shell bar">
+  <a href="#gm-home" class="brand"><img src="/assets/gm268-mark.svg" alt="" width="42" height="46"><span>GM Academy</span></a>
+  <nav id="gm-navigation" aria-label="Main">
+   <a href="#gm-home" aria-current="location">Home</a><a href="/programs/">Programs</a><a href="/curriculum/">Curriculum</a><a href="/resources/">Resources</a><details class="more"><summary>More</summary><div><a href="/about/">About GM Academy</a><a href="/learning-approach/">Learning approach</a><a href="/coaches/">Coaches</a><a href="/features/">Features</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div></details><a class="smallJoin291" href="/?join=1" data-auth="join">Create Free Account</a>
+  </nav>
+  <div class="controls">
+   <div id="gm-guest"><button id="login86" data-auth="login"><span data-t="login">Sign in</span></button><button class="cta gold" id="gm-join" data-auth="join">Join free</button></div>
+   <button class="icon" id="gm-menu" aria-controls="gm-navigation" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
+  </div>
+ </div>
+</div>
+<div role="main" id="gm-main">
+ <section class="hero" aria-labelledby="gm-title">
+  <div class="photo" aria-hidden="true"></div>
+   <div id="challenge240" data-layout="hero"><section id="inline240" aria-labelledby="mateTitle" aria-describedby="mateStatus" lang="en" dir="ltr">
+                <div class="mateRow" id="gm-challenge" tabindex="-1">
+                  <strong id="mateTitle">White to move · Mate in one</strong>
+                  <button type="button" data-appearance233 aria-label="Board, Pieces &amp; Sound">⚙</button><button id="hint240" type="button" aria-controls="mateStatus">Hint</button>
+                </div>
+                <div id="mateBoard" class="diagram86" aria-busy="true" role="group" aria-labelledby="mateTitle"></div>
+                <div class="mateRow">
+                  <span id="mateStatus" role="status">Loading the puzzle…</span>
+                  <button id="resetMate" type="button" aria-controls="mateBoard mateStatus">Reset</button>
+                </div>
+                <div class="quick90">
+                  <button id="heroNext291" type="button">Next lesson</button>
+                  <button id="start240" data-auth="join" hidden>Create Free Account</button>
+                  <button class="link86" data-visit="lesson86"><span data-t="demo">See how it works</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
+                </div>
+              </section></div>
+  <div class="shell intro">
+   <div class="kicker">Free online chess training</div>
+   <h1 id="gm-title"><span id="promise240"><span>Turn your last mistake</span><br><em>into your next lesson.</em></span></h1>
+   <p>Try a puzzle, review your game and practice the move you missed. Free lessons, no ads, no subscriptions.</p>
+   <div class="actions"><a class="cta gold" href="#gm-challenge">Try the puzzle</a><a class="cta glass" href="/demo/">See a review</a></div>
+   <div class="benefits">Play without an account. Save progress at 13+. <a href="/privacy/">Privacy</a></div>
+  </div>
+ </section>
+ <div class="targets272" aria-hidden="true"><span id="openings"></span><span id="middlegames"></span><span id="endgames"></span><span id="tactics"></span><span id="analysis"></span></div>
+ <section id="gm-lesson" aria-labelledby="gm-puzzleTitle">
+  <div class="shell play">
+   <div class="brief">
+    <div class="kicker">On the board</div>
+    <h2 id="gm-puzzleTitle" tabindex="-1">Play the Italian Game.</h2>
+    <p id="gm-prompt">After 1.e4 e5 2.Nf3 Nc6, develop a bishop so it attacks the pawn on f7.</p>
+    <div class="task">
+     <strong id="gm-turn">Openings · White to move</strong>
+     <p id="gm-feedback" aria-live="polite">Tap a white piece, then its destination. You can also drag or use the arrow keys and Enter.</p>
+    </div>
+    <div class="actions"><button class="cta gold" id="gm-help" type="button" aria-controls="gm-feedback gm-board">Show hint</button><button class="cta glass" id="gm-reset" type="button" aria-controls="gm-board gm-feedback gm-promote">Reset</button><button class="cta glass" id="gm-next">Next lesson</button></div>
+    <details class="extras272"><summary>More practice</summary><div><button data-lesson="5">Develop with tempo</button><button data-lesson="6">Claim an outpost</button><button data-lesson="7">Make a queen</button><button data-lesson="8">Fork on f7</button><button data-lesson="9">Spot the missed mate</button></div></details>
+   </div>
+   <div class="chess" dir="ltr"><div id="gm-board" role="group" aria-label="Practice board. White plays from the bottom." aria-describedby="gm-prompt"></div>
+    <div id="gm-promote" hidden role="group" aria-label="Choose a promotion">
+     <strong>Promote your pawn to…</strong><div><button data-promote="q">Queen</button><button data-promote="r">Rook</button><button data-promote="b">Bishop</button><button data-promote="n">Knight</button><button type="button" style="grid-column:1/-1" id="gm-cancelPromotion">Cancel</button></div>
+    </div></div>
+  </div>
+ </section>
+ <section class="curriculum" id="gm-curriculum" data-art-pending aria-labelledby="gm-learn">
+  <div class="shell">
+   <div class="kicker center">The Curriculum</div>
+   <h2 id="gm-learn">What you’ll learn</h2>
+   <p class="instruction intro269">GM Academy is a free online chess school for kids, adults and competitive players. Choose a topic to try a move on the board.</p>
+   <div class="subjects">
+    <button data-lesson="0"><span class="art a0"></span><span class="subject">Openings</span><span>Get your pieces working together and your king to safety.</span></button>
+    <button data-lesson="1"><span class="art a1"></span><span class="subject">Middlegames</span><span>Find a better square for a piece that has little to do.</span></button>
+    <button data-lesson="2"><span class="art a2"></span><span class="subject">Endgames</span><span>Turn an extra pawn into a win and recognize a draw.</span></button>
+    <button data-lesson="3"><span class="art a3"></span><span class="subject">Tactics</span><span>Spot a fork, a pin or a check before your opponent does.</span></button>
+    <button data-lesson="4"><span class="art a4"></span><span class="subject">Game analysis</span><span>Replay the moment a good position slipped away.</span></button>
+   </div>
+  </div>
+ </section>
+ <section id="gm-students" aria-labelledby="gm-who">
+  <div class="shell spread">
+   <div><div class="kicker">Who we teach</div><h2 id="gm-who">Where do you<br><em>want to start?</em></h2>
+   <p>You can play the public lessons together at any age. Accounts are for players 13 and older.</p><a class="inline" href="/programs/">Compare all four programs</a></div>
+   <div class="audiences"><details open><summary>Kids &amp; teens</summary><p>Take turns with a parent or coach. Spot a threat, make a move and explain it in your own words.</p><a class="inline" href="/programs/#kids">Try a family lesson</a></details>
+    <details ><summary>Adult learners</summary><p>Bring one move you wish you could take back. A short review can give you something specific to try in your next game.</p><a class="inline" href="/programs/#adults">Plan a short session</a></details>
+    <details ><summary>Competitive players</summary><p>Revisit a decision you made under time pressure. Compare your calculation with a fresh look away from the clock.</p><a class="inline" href="/programs/#competition">Prepare for competition</a></details>
+    <details ><summary>Clubs &amp; coaches</summary><p>Give everyone the same position. Collect individual moves before opening the discussion so quieter players get a turn.</p><a class="inline" href="/programs/#clubs">Plan a group lesson</a></details>
+    </div>
+  </div>
+ </section>
+ <section id="gm-approach" aria-labelledby="gm-process">
+  <div class="shell spread" id="benefits240">
+   <div>
+    <div class="kicker">How you improve</div>
+    <h2 id="gm-process">Give your next game<br><em>a purpose.</em></h2>
+    <button type="button" class="inline" id="coachLink240" data-visit="lesson86" aria-controls="review268">Try the guided review</button>
+   </div>
+   <ol class="path">
+    <li><h3>Find the turning point</h3><p>In Game Review, compare your move with Stockfish 19’s recommendation. What threat did you miss?</p></li>
+    <li><h3>Play for the save</h3><p>In Comeback Challenge, replay a loss against the engine. Can you hold a draw or even win?</p></li>
+    <li><h3>Train the pattern</h3><p>My Coach picks exercises from mistakes you make often. If a knight fork cost you a rook, practice spotting the fork a move earlier.</p></li>
+   </ol>
+  </div>
+ </section>
+ <section class="shell levels272" aria-labelledby="levelTitle291">
+  <div class="kicker">Your learning path</div>
+  <h2 id="levelTitle291">What should I practice next?</h2>
+  <div class="levelList272">
+   <div><h3>Beginner</h3><p>Learn how the pieces move and how to attack a weak square.</p><button class="cta glass" data-lesson="0">Develop a bishop</button><a class="inline" href="/beginner-chess-lessons/">Beginner lessons</a></div>
+   <div><h3>Intermediate</h3><p>Calculate forcing moves and spot two threats at once.</p><button class="cta glass" data-lesson="3">Find a knight fork</button><a class="inline" href="/intermediate-chess-training/">Intermediate training</a></div>
+   <div><h3>Advanced</h3><p>Assess pawn structures and secure a lasting advantage.</p><button class="cta glass" data-lesson="1">Choose an outpost</button><a class="inline" href="/advanced-chess-strategy/">Advanced strategy</a></div>
+  </div>
+  <button class="cta gold" id="join240" data-auth="join">Create Free Account</button>
+ </section>
+</div>
+
+   </div>
+  </div>
+  <section id="study268" aria-labelledby="resources268">
+    <div class="shell86" id="figures240"></div>
+
+    <div class="shell86 practice268">
+      <h2 id="resources268">Practice &amp; study</h2>
+      <div class="pitch86">
+        <button id="tryMate" aria-controls="mateBoard" aria-haspopup="dialog">Try a free puzzle</button>
+        <div class="guestLinks227" lang="en">
+              <button data-auth="join" class="courseLink"><span data-t="join">Create Free Account</span></button>
+              <button id="casual227" aria-haspopup="dialog">Play as guest</button>
+              <a href="/puzzle/">Daily puzzle</a>
+            </div>
+      </div>
+      <p id="guestNotice227" role="status" hidden></p>
+    </div>
+    <div class="samples268 shell86">
+      <div class="shell86 area90" id="openings90" tabindex="-1">
+          <h2><span data-t="byrating">Openings by rating</span></h2>
+          <div class="pickRating90" dir="ltr" role="group" aria-label="Elo">
+            <button aria-pressed="true">0–799</button><button aria-pressed="false">800–1199</button><button aria-pressed="false">1200–1599</button><button aria-pressed="false">1600+</button>
+          </div>
+          <div id="choices90" aria-live="polite"></div>
+        </div>
+      <div class="shell86 area90 gallery86" id="gallery86" tabindex="-1">
+        <h2><span data-t="inside">Inside the Academy</span></h2>
+        <div class="shots86">
+          <button data-shot86 aria-haspopup="dialog" aria-label="Enlarge Practice Arena screenshot">
+            <img loading="lazy" width="1152" height="710" src="/assets/arena86.png?v=92" alt="Italian Game position on the practice board with move coach and move history">
+            <span><span data-t="arena">Practice arena</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+          <button data-shot86 aria-haspopup="dialog" aria-label="Enlarge Game Review screenshot">
+            <img loading="lazy" width="1110" height="720" src="/assets/review86.png?v=317" alt="Game review showing the blunder on f6, the checkmate threat and the best defense">
+            <span><span data-t="review">Game review</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="library268 shell86">
+      <details id="review268">
+        <summary>Guided review · Scholar’s mate</summary>
+        <div class="shell86 area90 guide86" id="lesson86" tabindex="-1">
+        <div class="coaching86">
+          <h2><span data-t="save">Can you save the game?</span></h2>
+          <p>Black to move. Which piece can protect f7 after 3. Bc4?</p>
+          <div class="tabs90" role="group" aria-label="Demo">
+            <button id="watch90" aria-pressed="true"><span data-t="review">Game review</span></button>
+            <button id="retry90" aria-pressed="false"><span data-t="comeback">Comeback Challenge</span></button>
+          </div>
+          <div id="analysis86" aria-live="polite" aria-atomic="true"></div>
+          <div id="guide90" hidden>
+            <div aria-live="polite" aria-atomic="true" id="tip86"></div>
+            <button class="link86" id="advance86"></button>
+          </div>
+        </div>
+        <div class="viewer86">
+          <div id="analysisBoard90">
+            <div class="diagram86" id="review86" role="img"></div>
+            <div class="scrub86" dir="ltr">
+              <button id="prev86" aria-label="Previous move" data-label="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div role="group" aria-label="PGN">
+                <button data-ply86="0">3. Bc4</button>
+                <button data-ply86="1">Nf6<span>??</span></button>
+                <button data-ply86="2">4. Qxf7#</button>
+              </div>
+              <button id="next86" aria-label="Next move" data-label="next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div id="saveBoard90" hidden>
+            <div class="diagram86" id="retry86" role="img"></div>
+            <div class="steps86" role="group" aria-label="PGN" dir="ltr">
+              <button data-step86="0">3. Bc4</button>
+              <button data-step86="1">3… Qe7</button>
+              <button data-step86="2">4… Na5</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </details>
+      <details><summary>Study guides and courses</summary>
+        <div class="shell86 pathStrip" lang="en">
+        <a class="courseLink" href="/chess-tactics-course/">Try a knight fork</a>
+        <a class="courseLink" href="/game-review/">Analyze your own game</a>
+      </div>
+        <section class="shell86 pathStrip" lang="en" aria-labelledby="month243">
+          <h2 id="month243">Your first 30 days</h2>
+          <p>Week 1 · Play a baseline game. Week 2 · Solve the tactics you missed. Week 3 · Test a new plan. Days 22–30 · Replay the original position without a hint.</p>
+          <a class="courseLink" href="/families/">For families</a>
+          <a class="courseLink" href="/coaches/">For coaches</a>
+          <a class="courseLink" href="/study-room/">Study room · 10 lessons and 5 free downloads</a>
+          <a class="courseLink" href="/study-room/chess-improvement/">Follow the month-long guide</a>
+        </section>
+      </details>
+      <details><summary>Academy Honors</summary><div class="shell86 area90" id="honors90" tabindex="-1">
+          <div class="eyebrow86"><span data-t="honors">Academy Honors</span></div>
+          <h2><span data-t="medals">A medal for every milestone.</span></h2>
+          <p><span data-t="medalIntro">Choose a medal to see how to earn it.</span></p>
+          <div class="medals90">
+            <button data-honor="firstRule" aria-pressed="true"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></i><span data-t="firstName">First victory</span></button>
+            <button data-honor="recoverRule" aria-pressed="false"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></i><span data-t="recoverName">Comeback Artist</span></button>
+            <button data-honor="huntRule" aria-pressed="false"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></i><span data-t="huntName">Royal hunt</span></button>
+            <button data-honor="studyRule" aria-pressed="false"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span data-t="studyName">Dedicated Scholar</span></button>
+            <button data-honor="marathonRule" aria-pressed="false"><i><svg aria-hidden="true" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></i><span data-t="marathonName">Endurance</span></button>
+            <button data-honor="centuryRule" aria-pressed="false"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></i><span data-t="centuryName">Century</span></button>
+          </div>
+          <strong id="award90" aria-live="polite"><span data-t="firstRule">Win your first rated game.</span></strong>
+        </div></details>
+      <details><summary>Replay Scholar’s mate</summary>
+        <div id="replay240">        <div class="film90">
+          <div class="stage93">
+            <div class="diagram86" id="filmBoard90" role="img" aria-label="Scholar’s mate"></div>
+            <canvas id="table93" tabindex="0" role="img" aria-label="3D · ↔"></canvas>
+          </div>
+          <div class="filmBar90" dir="ltr">
+            <button id="motion90" data-label="pause" aria-label="Pause replay"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
+            <div class="line90" aria-hidden="true"></div>
+            <strong id="move90"></strong>
+            <button hidden id="view93" aria-controls="table93 filmBoard90"></button>
+          </div>
+        </div>
+</div>
+      </details>
+      <details><summary>Common questions</summary>
+          <div class="faq240">
+            <details><summary>Who suggests my next exercise?</summary>My Coach is an automated training guide. It uses patterns in your games to suggest practice. <a href="/coaches/">How coaching works</a></details>
+            <details><summary>How can I keep my medal?</summary>Choose Save medal after checkmate if you are 13 or older. This stores your move, medal and time under a temporary ID. Join or sign in on this tab to link it. <a href="/privacy/">How progress is saved</a></details>
+            <details><summary>Why is the Academy free?</summary>We want anyone to be able to study chess. All training is free, with no ads, subscriptions or credit card. <a href="/about/">About the Academy</a></details>
+            <details><summary>Do I need an account?</summary>Try the puzzle and guest practice right away. Players aged 13 and up can create an account for personalized training. Choose Save medal before signing in to carry your first checkmate into your account.</details>
+          </div>
+      </details>
+    </div>
+  </section>
+  <div id="final268" lang="en" dir="ltr"><section class="final"><div class="shell"><img src="/assets/gm268-mark.svg" alt="" width="53" height="58"><h2>Can you find checkmate?</h2><p>Try one position. Ask for a hint if you get stuck.</p>
+  <div class="actions"><button class="cta gold" id="gm-finish">Play the position</button></div>
+ </div></section></div>
+  <div id="bar90" class="shell86" role="navigation" aria-label="Learning resources and preferences">
+    <div class="links86" role="navigation" aria-label="GM Academy">
+        <a href="/online-chess-academy/">Courses</a>
+        <a href="/curriculum/">Curriculum</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <div class="options90">
+                <button id="language90" aria-haspopup="dialog" data-label="language" aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
+        <button id="theme90" data-label="light" aria-label="Light mode"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+      <template id="languageTemplate"><dialog id="picker90" aria-labelledby="langTitle90">
+        <div class="pickTop90"><strong id="langTitle90"><span data-t="language">Language</span></strong><button id="dismiss90" data-label="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+        <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="find90" autocomplete="off" aria-label="Search languages"></label>
+        <div id="languageList90"></div>
+        <p id="message90" role="status"></p>
+      </dialog></template>
+    
+  </div>
+  <footer class="gmFoot269 academyFooter" aria-label="Academy">
+<div class="gmFootLinks">
+<div><a class="word269" href="/"><img src="/assets/gm268-mark.svg" width="29" height="33" alt="">GM Academy</a>
+<p>Understand a decision, practice a better move and recognize the idea in your next game.</p>
+<small>© 2026 GM Academy</small></div>
+<div><b>Academy</b><a href="/">Home</a><a href="/about/">About</a><a href="/programs/">Programs</a><a href="/curriculum/">Curriculum</a><a href="/contact/">Contact</a></div>
+<div><b>Learn</b><a href="/learning-approach/">Our approach</a><a href="/coaches/">Coaches</a><a href="/features/">Features</a><a href="/resources/">Resources</a><a href="/blog/">Blog</a></div>
+<div><b>Explore</b><a href="/study-room/">Study room</a><a href="/game-review/">Game Review</a><a href="/families/">Families</a><a href="/demo/">Demo</a><a href="/online-chess-academy/">Courses</a></div>
+</div>
+<div class="legal269">
+  <div class="info131" role="navigation" aria-label="Academy information"><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/cookies/">Cookie policy</a><a href="/LICENSES.md">Credits</a><a href="/contact/#feedback" aria-label="Feedback">Feedback</a></div>
+  <div class="social136" role="navigation" aria-label="GM Academy social profiles" dir="ltr">
+        <a href="https://discord.gg/VrzUCNQnGS" target="_blank" rel="noopener noreferrer" title="GM Academy" aria-label="Discord · GM Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.3 4.3A18 18 0 0 0 15.9 3l-.6 1.3a16.5 16.5 0 0 0-6.6 0L8.1 3a18 18 0 0 0-4.4 1.3A19 19 0 0 0 .8 17.7a17.4 17.4 0 0 0 5.5 2.8l1.2-1.9a11 11 0 0 1-2.1-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a11 11 0 0 1-2.1 1l1.2 1.9a17.4 17.4 0 0 0 5.5-2.8 19 19 0 0 0-2.9-13.4ZM8.2 14.8a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Zm7.6 0a2 2.3 0 1 1 0-4.6 2 2.3 0 1 1 0 4.6Z"/></svg><span>Discord</span></a>
+        <a href="https://www.tiktok.com/@eqqorin" target="_blank" rel="noopener noreferrer" title="@eqqorin" aria-label="TikTok · @eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.1 2h3.6a5.7 5.7 0 0 0 5 5.1v3.7a9.3 9.3 0 0 1-5-1.6v6.4a6.9 6.9 0 1 1-6-6.9v3.8a3.15 3.15 0 1 0 2.4 3.1Z"/></svg><span>TikTok</span></a>
+        <a href="https://www.facebook.com/people/Grandmaster-Academy/61597943518795/" target="_blank" rel="noopener noreferrer" title="GM Academy" aria-label="Facebook · GM Academy (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22.5 12A10.5 10.5 0 1 0 10.2 22.35V15H7.6v-3h2.6V9.6c0-2.7 1.6-4.2 4.2-4.2 1.2 0 2.5.2 2.5.2v2.7h-1.5c-1.2 0-1.8.7-1.8 1.7v2h3.1l-.5 3h-2.6v7.38A10.5 10.5 0 0 0 22.5 12Z"/></svg><span>Facebook</span></a>
+        <a href="https://www.youtube.com/@Eqqorin" target="_blank" rel="noopener noreferrer" title="@Eqqorin" aria-label="YouTube · @Eqqorin (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4.2c-2.7 0-7.4.1-8.7.7a3.5 3.5 0 0 0-2 2.3A25 25 0 0 0 .8 12c0 1.4.2 3.7.5 4.8a3.5 3.5 0 0 0 2 2.3c1.3.6 6 .7 8.7.7s7.4-.1 8.7-.7a3.5 3.5 0 0 0 2-2.3c.3-1.1.5-3.4.5-4.8a25 25 0 0 0-.5-4.8 3.5 3.5 0 0 0-2-2.3c-1.3-.6-6-.7-8.7-.7ZM10 8.5l6 3.5-6 3.5Z"/></svg><span>YouTube</span></a>
+      </div>
+</div>
+</footer>
+  </div>
+</body>
+</html>

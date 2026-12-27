@@ -1,0 +1,12 @@
+
+:is(#honors,#faq,#roadmap,#programs.quickprograms,.quickpage) {max-width:1100px;margin:auto;padding:35px 5%;line-height:1.6}
+:is(#honors,#faq,#roadmap,.quickpage) h2 {margin:0 0 1rem}
+.quickgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));list-style:none;gap:16px;padding:0}
+.quickgrid>*{border:1px solid currentColor;border-radius:14px;padding:18px}
+.quickgrid h3{font-size:1.1rem;font-weight:700;margin:0 0 .4rem}
+#faq summary{min-height:44px;display:list-item;cursor:pointer;padding:10px 0;font-weight:650}
+#faq details{border-bottom:1px solid currentColor}
+#faq details p{padding-bottom:1em}
+.quickpage header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:3rem}
+.quickpage h1 {font-size:clamp(40px,7vw,72px)}
+.quickpage a:not(.brand){text-decoration:underline;text-underline-offset:4px}

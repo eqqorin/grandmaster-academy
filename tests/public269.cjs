@@ -18,7 +18,7 @@ module.exports = async function public269(browser, width, base) {
     for (const route of ['/', '/about/', '/programs/', '/curriculum/', '/coaches/', '/features/',
       '/learning-approach/', '/resources/', '/blog/', '/cookies/', '/contact/', '/privacy/', '/terms/']) {
       const location = width + 'px ' + route;
-      const response = await page.goto(origin + route);
+      const response = await page.goto(origin + (route === '/' ? '/academy-shell.html' : route));
       assert.ok(response.ok(), location);
       await require('./footer270.cjs')(page, location);
       const result = await page.evaluate(async () => {
@@ -101,11 +101,13 @@ module.exports = async function public269(browser, width, base) {
     // Include every indexed route with scripts enabled and external requests blocked.
     const indexed=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)];
     const errors=[];
+    await require('./quick337.cjs').offlineLobby(page);
     page.on('pageerror',e=>errors.push([page.url(),e.message]));
     for(const [,url] of indexed){
       const path=new URL(url).pathname;
       const res=await page.goto(origin+path);
       assert.ok(res.ok(),url);
+      if(path==='/')await page.locator('#presence').filter({hasText:'Lobby reconnecting'}).waitFor();
       // The puzzle loads its position asynchronously. Verify the board has
       // painted before navigating away and interrupting the asset request.
       if(path==='/puzzle/'){

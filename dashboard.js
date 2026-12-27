@@ -367,7 +367,7 @@ const launchOwner327 = window.academyLocalProfile;
 const plainHome327 = () => !location.search && !location.hash && homeVisible();
 let resume327 = plainHome327() && signedIn() && (
   navigator.standalone === true || window.matchMedia?.("(display-mode: standalone)")?.matches ||
-  performance.getEntriesByType?.("navigation")?.[0]?.type === "reload"
+  window.quickMemberReload === true || performance.getEntriesByType?.("navigation")?.[0]?.type === "reload"
 );
 window.addEventListener("visit",({detail})=>{if(detail!=="home")resume327=false;});
 window.addEventListener("identityChanged",()=>{resume327=false;});

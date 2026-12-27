@@ -1,0 +1,19 @@
+✔ daily positions are legal for the defending side and have a unique mate (2660.748178ms)
+✔ clock, increment, turn, timeout and move sequence (2.549508ms)
+✔ legal castling, en passant and underpromotion (6.004371ms)
+✔ restart, scoring atomicity and a single owner after retried claims (46.397276ms)
+✔ real request, cookie, claim, library, retry after lost acknowledgment with synthetic verified identity (48.431326ms)
+✔ no storage still permits ephemeral games (2.911564ms)
+✔ more than one browser can merge without replacing earlier records (5.027358ms)
+✔ auth client requires confirmed email and a completed Academy profile (3.7767ms)
+✔ a failed move checkpoint restores the last position and a retry can still checkmate (12.82866ms)
+✔ draw by repetition survives restart and uses both pre-match ratings (18.174749ms)
+✔ conflicting final checkpoint rolls back both seats and preserves active game (15.838458ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3165.199702

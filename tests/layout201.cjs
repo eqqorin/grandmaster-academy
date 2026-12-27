@@ -80,7 +80,8 @@ module.exports=async(page,w,fit,errors,role)=>{
   if(full)await directory(page,w,true);
   await page.evaluate(()=>{window.name='guest201';sessionStorage.clear();localStorage.clear()});
   if(full)await directory(page,w,false);
-  await page.goto('https://academy.test/');
+  // The lesson preview and its two switchable account themes live in the Academy shell.
+  await page.goto('https://academy.test/academy-shell.html');
   await page.locator('#login86').waitFor();
   for(const mode of ['dark','light']){
     if(await page.evaluate(()=>document.body.dataset.publicTheme)!==mode)await page.locator('#theme90').click();

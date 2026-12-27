@@ -72,7 +72,7 @@ async function check(browser,width,provider,rating){
   let p=await context.newPage();
   try{
     if(provider==="email"){
-      await p.goto(root);
+      await p.goto(root+'academy-shell.html');
       await p.waitForFunction(()=>document.querySelector("#figures240")?.textContent.includes("completed games"));
       const board=await p.locator("#mateBoard").boundingBox();
       console.log("First screen",width,board);
@@ -114,8 +114,19 @@ async function check(browser,width,provider,rating){
     await p.check("[name=age13]");
     await p.click("#profile81 [type=submit]");
     await p.locator("#setupStatus81").filter({hasText:"unavailable"}).waitFor();
-    // Let both member reads finish before intentionally tearing down this document.
-    // Reloading during cross-origin requests can report a spurious access failure in WebKit.
+    // Finish the profile, medal and lobby reads before tearing down the document.
+    // In WebKit a reload can interrupt a follow-up progress read after the first save.
+    const progressInFlight=new Set();
+    let lastProgress=Date.now();
+    p.on('request',req=>{
+      if(!['/rest/v1/academy_progress','/rest/v1/rpc/academy_save246'].includes(new URL(req.url()).pathname))return;
+      lastProgress=Date.now();
+      progressInFlight.add(req);
+    });
+    p.on('requestfinished',req=>{if(progressInFlight.delete(req))lastProgress=Date.now()});
+    const progressRead=p.waitForResponse(r=>r.request().method()==="GET" &&
+      new URL(r.url()).pathname==="/rest/v1/academy_progress" &&
+      new URL(r.url()).searchParams.get("select")?.includes("payload"));
     const lobbyRead=p.waitForResponse(r=>r.request().method()==="POST" &&
       new URL(r.url()).pathname==="/functions/v1/academy-public" &&
       r.request().postDataJSON()?.op==="lobby");
@@ -137,6 +148,17 @@ async function check(browser,width,provider,rating){
     const lobbyResponse=await lobbyRead;
     assert.equal(lobbyResponse.status(),200);
     await lobbyResponse.finished();
+    const progressResponse=await progressRead;
+    assert.equal(progressResponse.status(),200);
+    assert.equal(new URL(progressResponse.url()).searchParams.get("owner"),"eq."+user.id);
+    await progressResponse.finished();
+    // The save fixture deliberately returns no revision, prompting one more
+    // cross-origin read. Let pending transports settle without ignoring errors.
+    const deadline=Date.now()+8000;
+    while(progressInFlight.size||Date.now()-lastProgress<500){
+      assert.ok(Date.now()<deadline,"Profile sync did not finish before reload");
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
     await p.reload();
     await p.waitForSelector(home);
     assert.equal(writes.length,provider==="google"?3:2);

@@ -11,7 +11,7 @@ const member=read('member220.html');
 const version=read('vitals282.mjs').match(/const build=(\d+);/)?.[1];
 assert.ok(version,'internal build number is required');
 assert.ok(read('sw.js').includes('prefix + "'+version+'"'));
-for(const html of [member,read('index.html')])assert.doesNotMatch(html,/<footer[^>]*>[\s\S]*?· v\d+/);
+for(const html of [member,read('index.html'),read('academy-shell.html')])assert.doesNotMatch(html,/<footer[^>]*>[\s\S]*?· v\d+/);
 const oldNames=['141','142','143','144','145','146','147','148','150','151','152','153','154','155','156','157','158','159','160','161','162','163','164','165','166','167','168','169','170','171','172','173','174','175','176','177',...Array.from({length:Math.max(0,Number(version)-178)},(_,i)=>String(178+i))];
 function make(){
   const events={},removed=[],installed=[],saved=new Map(),packs=new Map([[scope+'assets/packs97/p000-000000000000.json',new Response('retired')]]),fetches=[];
@@ -49,7 +49,7 @@ test('First puzzle uses the new script even while the old worker controls naviga
   // v290 precached /launch230.js without the medal handler. An exact URL match
   // would let that old script win before the replacement worker takes control.
   const script='launch230.js?v=323';
-  for(const page of ['index.html','demo/index.html','puzzle/index.html']){
+  for(const page of ['academy-shell.html','demo/index.html','puzzle/index.html']){
     const refs=[...read(page).matchAll(/<script[^>]+src="\/(launch230\.js[^"]*)"/g)];
     assert.deepEqual(refs.map(m=>m[1]),[script],page);
   }
@@ -73,16 +73,16 @@ test('Current release shell warms only essential assets, leaves unrelated caches
     assert.equal(fetches.length,before+1,path);
   }
   assert.ok(!files.some(name=>/^(beta|playtest)/.test(name)));
-  assert.doesNotMatch(read('index.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
+  assert.doesNotMatch(read('academy-shell.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('first-mate291.js')&&read('account.js').includes('first-mate291.js'));
   assert.ok(installed.includes('workspace140.css?v=212'));
   for(const asset of ['support291.js','public291.css?v=323','home268.css?v=317','home268.js?v=335','base122.css?v=317','academy269.css?v=274','workspace269.css?v=325','locale90.js?v=291']){
-    assert.ok(installed.includes(asset)&&read('index.html').includes(asset),'Theme asset in offline shell '+asset);
+    assert.ok(installed.includes(asset)&&read('academy-shell.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
     assert.ok(installed.includes('assets/gm268-'+font+'.woff2'),font+' available offline');
   }
-  assert.ok(installed.includes('studio184.css?v=193')&&read('index.html').includes('studio184.css?v=193'));
+  assert.ok(installed.includes('studio184.css?v=193')&&read('academy-shell.html').includes('studio184.css?v=193'));
   assert.ok(files.includes('navigation.js?v=326')&&member.includes('navigation.js?v=326'));
   assert.ok(files.includes('member269.js?v=293')&&member.includes('member269.js?v=293'));
   assert.ok(files.includes('connection146.js')&&installed.includes('connection146.css'));
@@ -90,7 +90,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.ok(files.includes('review.js?v=195')&&files.includes('review145.js'));
   assert.ok(installed.includes('board-access144.css?v=167'));
   assert.ok(installed.every(v=>!v.includes('masters142')&&!v.includes('curriculum-bank')&&!v.includes('positions143')));
-  const html=read('index.html')+member;
+  const html=read('academy-shell.html')+member;
   assert.ok(files.includes('dashboard.js?v=327')&&html.includes('dashboard.js?v=327'));
   for(const path of ['lounge96.js','messages112.js','adult131.js','voice96.js']){
     assert.ok(!files.some(f=>f.split('?')[0]===path),path);
@@ -99,7 +99,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.doesNotMatch(member,/id="(?:adult131|voice96|lounge96|showLobby96|chatActions112|sheet96)"/);
   assert.ok(member.includes('id="chatBox"')&&files.includes('contact.js?v=123')&&read('online.js').includes('contact.js?v=123'));
   for(const name of ['friends266.js','friends266.css?v=267','grades266.mjs','comparison266.mjs','comparison266.css'])assert.ok(files.includes(name),name);
-  assert.ok(read('index.html').includes('href="/friends266.css?v=267"'));
+  assert.ok(read('academy-shell.html').includes('href="/friends266.css?v=267"'));
   assert.ok(read('navigation.js').includes('friendsTab266')&&read('community.js').includes('friends266.js'));
   assert.ok(member.includes('id="weeklyShortcut265"')&&files.includes('engage265.js')&&read('dashboard.js').includes('studyLink265'));
   assert.ok(installed.includes('features123.css?v=317')&&html.includes('features123.css?v=317'));
@@ -156,7 +156,7 @@ test('a returning player gets compatible drawing controls before the new worker 
   // browser is already rendering the new HTML. Give both entry points a new URL.
   for(const path of ['growth240.css','move-guides225.js?v=318','move-guides225.css?v=318','pieces.js?v=318','landing86.js?v=335','assets/ground233.js?v=328']){
     assert.ok(installed.includes(path),path);
-    assert.ok(read('index.html').includes('"'+path+'"'),path);
+    assert.ok(read('academy-shell.html').includes('"'+path+'"'),path);
     if(path.startsWith('move-guides')||path.startsWith('pieces.js'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);
   }
   for(const [parent,path] of [['landing86.js','guest227.js?v=238'],['guest227.js','live-input.js?v=238'],['guest227.js','premove.js?v=238']]){
@@ -208,7 +208,7 @@ test('each training entry and static dependency resolves to the same version as 
       if(tracked.has(path))assert.equal(name,versions.get(path),file+' must resolve '+path+' once');
     }
   }
-  for(const [,name,path] of (read('index.html')+member).matchAll(/src="(([\w-]+\.js)(?:\?v=[\w.-]+)?)"/g)){
+  for(const [,name,path] of (read('academy-shell.html')+member).matchAll(/src="(([\w-]+\.js)(?:\?v=[\w.-]+)?)"/g)){
     if(tracked.has(path))assert.equal(name,versions.get(path),'shell '+path);
   }
 });
@@ -216,7 +216,7 @@ test('each training entry and static dependency resolves to the same version as 
 test('public sheets precede the retained member sheets and are available offline',async()=>{
   const {send,installed}=make();
   await send('install');
-  const html=read('index.html');
+  const html=read('academy-shell.html');
   for(const name of ['base122','academy122','features123','workspace269']){
     const file=name+'-public323.css';
     assert.ok(installed.includes(file),file);
@@ -231,7 +231,7 @@ test('first screen and replay loader are versioned and available offline',async(
   await send('install');
   for(const name of ['first324.js','table93.js?v=324']){
     assert.ok(installed.includes(name),name);
-    assert.ok(read('index.html').includes(name),name);
+    assert.ok(read('academy-shell.html').includes(name),name);
   }
 });
 
@@ -240,4 +240,17 @@ test('member and daily boards share the offline fit control',async()=>{
   await send('install');
   assert.ok(installed.includes('fit203.js?v=325'));
   for(const html of [member,read('puzzle/index.html')])assert.ok(html.includes('fit203.js?v=325'));
+});
+
+test('Quick Play is the public root and its scripts are available offline', async()=>{
+  const {send,installed}=make();
+  await send('install');
+  const publicHome=read('index.html');
+  assert.equal((publicHome.match(/<section\s/g)||[]).length,3);
+  assert.doesNotMatch(publicHome,/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90|landing86)"/);
+  for(const name of ['quick/site.css','quick/dispatch.js','quick/home.js']){
+    assert.ok(publicHome.includes(name)&&installed.includes(name),name);
+  }
+  for(const name of ['academy-shell.html','quick/restore.js','quick/member.js']) assert.ok(installed.includes(name),name);
+  for(const name of ['quick/session','quick/claim','quick/library','quick/live']) assert.ok(!installed.includes(name),name);
 });

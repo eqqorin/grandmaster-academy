@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f3" />
+    <title>Play 1v1 Chess &amp; Review Your Games | GM Academy</title>
+    <meta name="description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
+    <link rel="canonical" href="https://gmacademy.app/" />
+    <meta property="og:title" content="Play 1v1 Chess &amp; Review Your Games | GM Academy" />
+    <meta property="og:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gmacademy.app/" />
+    <meta property="og:image" content="https://gmacademy.app/assets/review86.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Play 1v1 Chess &amp; Review Your Games | GM Academy" />
+    <meta name="twitter:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
+    <meta name="twitter:image" content="https://gmacademy.app/assets/review86.png" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/assets/gm-gold-180.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gmacademy.app/#org","name":"GM Academy","url":"https://gmacademy.app/","logo":"https://gmacademy.app/assets/512.png"},{"@type":"WebSite","@id":"https://gmacademy.app/#site","name":"GM Academy","url":"https://gmacademy.app/","publisher":{"@id":"https://gmacademy.app/#org"},"alternateName":"GM Academy"},{"@type":"WebPage","url":"https://gmacademy.app/","isPartOf":{"@id":"https://gmacademy.app/#site"},"@id":"https://gmacademy.app/#page","name":"Play 1v1 Chess & Review Your Games | GM Academy","description":"Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy.","inLanguage":"en","publisher":{"@id":"https://gmacademy.app/#org"}}]}</script>
+    <link rel="icon" href="/quick/knight.svg" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/reader.woff2" />
+    <!--ACADEMY_BOOT-->
+    <link rel="stylesheet" href="/quick/site.css" />
+    <script type="module" src="/quick/home.js"></script>
+  </head>
+  <body>
+    <a href="#play" class="skip">Skip to play</a>
+    <header class="border-b border-line bg-paper">
+      <div class="wrap flex items-center justify-between h-16 md:h-20 gap-2">
+        <a class="brand" href="/">{{mark}}GM Academy</a>
+        <nav id="mainNav" aria-label="Main" class="flex items-center gap-8">
+          <a href="#play" data-tab="lobby">Play</a>
+          <a href="#puzzle" data-tab="puzzle">Puzzles</a>
+          <button data-review>Game Review</button>
+          <details id="learn">
+            <summary>Learn {{chevron}}</summary>
+            <div class="menu">
+              <a href="/programs/">Programs</a><a href="/curriculum/">Curriculum</a
+              ><a href="/curriculum/#roadmap">30-day plan</a><a href="/about/#honors">Academy Honors</a
+              ><a href="/about/#faq">FAQs</a>
+            </div>
+          </details>
+        </nav>
+        <div class="flex items-center gap-2 md:gap-5">
+          <a class="signin" href="/?account=1">Sign in</a>
+          <a class="join" href="/?join=1" aria-label="Join free, ages 13 and up">Join free</a>
+          <button
+            id="openNav"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mainNav"
+          >
+            {{menu}}
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section aria-labelledby="headline" class="wrap hero grid items-center">
+        <div class="pitch">
+          <div class="pill" id="status" title="Players connected to the Quick Play lobby">
+            <i></i><span id="presence">Connecting to Quick Play…</span>
+          </div>
+          <h1 id="headline">Play 1v1 Chess<br />&amp; Turn Mistakes<br /><em>Into Lessons</em></h1>
+          <p id="intro">Play a free match, then see which move changed the game and try it again.</p>
+          <div class="actions">
+            <button class="primary" id="start">
+              {{play}}<span>Play 1v1 Now <span>— No Account Needed</span></span>
+            </button>
+            <button class="secondary" data-review>{{chart}} Review a Game</button>
+          </div>
+        </div>
+        <div id="play" tabindex="-1" class="panel">
+          <div role="tablist" aria-label="Chess activity" class="tabs">
+            <button id="lobby" role="tab" aria-selected="true" aria-controls="activity">
+              {{swords}}Quick Play Lobby
+            </button>
+            <button id="puzzle" role="tab" aria-selected="false" aria-controls="activity" tabindex="-1">
+              {{puzzle}}Daily Puzzle
+            </button>
+          </div>
+          <div id="activity" role="tabpanel" aria-labelledby="lobby">
+            <div
+              class="controls grid grid-cols-3 gap-2"
+              id="clocks"
+              role="group"
+              aria-label="Find a casual opponent"
+            >
+              <button data-time="10+0">
+                {{clock}}<span>10+0 <small>Rapid</small></span>
+              </button>
+              <button data-time="15+10">
+                {{hour}}<span>15+10 <small>Classical</small></span>
+              </button>
+              <button data-time="5+3">
+                {{bolt}}<span>5+3 <small>Blitz</small></span>
+              </button>
+            </div>
+            <div id="matchBar" hidden>
+              <strong id="matchTitle"></strong><span id="white"></span><span id="black"></span>
+              <button id="stop" class="link"></button>
+            </div>
+            <p class="sr-only" id="instructions">
+              Tap or drag a piece to a legal square. Use arrow keys to move, Enter or Space to select and
+              place, and Escape to clear.
+            </p>
+            <div class="scroller">
+              <div id="board" role="grid" aria-label="Chessboard" aria-describedby="instructions"></div>
+            </div>
+            <div id="mobileScroll" class="justify-between">
+              <button id="left">← Left files</button><button id="right">Right files →</button>
+            </div>
+            <div class="under">
+              <span id="message" role="status" aria-live="polite"></span>
+              <button id="reset" aria-label="Reset board" title="Reset board">{{loop}}</button>
+              <button id="hint" class="min-w-11" hidden>Hint</button>
+              <button id="help" aria-label="How to move" title="How to move">?</button>
+            </div>
+            <div id="announcement" role="status" class="sr-only"></div>
+            <div id="choices" hidden></div>
+            <div id="extras" hidden></div>
+            <p id="error" role="alert" hidden></p>
+            <div id="invite" hidden>
+              <span id="reward"></span> <a class="link" href="/?join=1">Save progress free (13+)</a>
+              <button aria-label="Dismiss" id="dismiss">{{close}}</button>
+            </div>
+            <noscript>Enable JavaScript to use the board and live lobby.</noscript>
+            <!--ACADEMY_TOPICS-->
+          </div>
+        </div>
+      </section>
+      <section class="wrap tools" aria-labelledby="toolsLabel">
+        <h2 id="toolsLabel">Core Tools</h2>
+        <div class="grid md:grid-cols-3 gap-3 lg:gap-5">
+          <button class="tool" data-live>
+            <span class="badge">{{swords}}</span
+            ><span
+              ><strong>Live 1v1 Play</strong
+              ><small>Find an opponent or play Stockfish 19 while the lobby is quiet.</small></span
+            >{{arrow}}
+          </button>
+          <button class="tool" data-review>
+            <span class="badge">{{chart}}</span
+            ><span
+              ><strong>Stockfish 19 Game Review</strong
+              ><small>Find the turning point and see a stronger move.</small></span
+            >{{arrow}}
+          </button>
+          <button class="tool" data-comeback>
+            <span class="badge">{{loop}}</span
+            ><span
+              ><strong>Comeback Challenge</strong
+              ><small>Replay a loss against the engine and try to save it.</small></span
+            >{{arrow}}
+          </button>
+        </div>
+      </section>
+      <section class="wrap paths" aria-labelledby="pathsLabel">
+        <h2 id="pathsLabel">Learning Paths</h2>
+        <nav aria-label="Learning paths">
+          <a href="/beginner-chess-lessons/">Beginner {{arrow}}</a
+          ><a href="/intermediate-chess-training/">Intermediate {{arrow}}</a
+          ><a href="/advanced-chess-strategy/">Advanced {{arrow}}</a>
+        </nav>
+      </section>
+    </main>
+    <footer class="border-t border-line">
+      <div class="wrap flex flex-wrap justify-between items-center gap-x-5 py-4">
+        <span>© GM Academy · Accounts 13+</span>
+        <nav class="flex flex-wrap gap-x-5" aria-label="Information">
+          <a href="/about/">About</a><a href="/demo/">Game demo</a><a href="/privacy/">Privacy</a
+          ><a href="/terms/">Terms</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog id="promotion" aria-labelledby="promotionTitle">
+      <h2 id="promotionTitle">Promote your pawn</h2>
+      <form method="dialog" class="flex flex-wrap gap-2">
+        <button value="q">Queen</button><button value="r">Rook</button><button value="b">Bishop</button
+        ><button value="n">Knight</button><button value="cancel">Cancel</button>
+      </form>
+    </dialog>
+    <dialog id="tips" aria-label="Board controls">
+      <h2>How to move</h2>
+      <p>
+        Tap a piece, then a highlighted square. You can also drag and release. On a keyboard, use the
+        arrow keys and press Enter or Space twice to pick up and place. Escape clears the selection.
+      </p>
+      <p>
+        The warm-up board lets you try both sides. Quick Play is casual and has no chat. Guest games stay
+        available for seven days from your first visit, with at least a day to save your last completed
+        match. Pick a clock to start a new game against another player.
+      </p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <dialog id="review" aria-labelledby="reviewTitle">
+      <div class="flex items-center justify-between">
+        <h2 id="reviewTitle">Review a Game</h2>
+        <button aria-label="Close" id="closeReview">{{close}}</button>
+      </div>
+      <label for="notation">Paste a finished game in PGN or choose a recent game.</label>
+      <textarea
+        id="notation"
+        maxlength="65536"
+        rows="6"
+        spellcheck="false"
+        placeholder="1. e4 e5 2. Nf3 Nc6 …"
+      ></textarea>
+      <div id="recent"></div>
+      <p id="validation" role="alert"></p>
+      <div class="flex flex-wrap gap-2">
+        <button id="analyze" class="primary">Analyze game</button
+        ><button id="sample">Use sample game</button>
+      </div>
+    </dialog>
+    <dialog id="confirm" aria-label="Resign game">
+      <h2>Resign this game?</h2>
+      <form method="dialog" class="flex gap-2">
+        <button value="cancel">Keep playing</button><button value="resign">Resign</button>
+      </form>
+    </dialog>
+  </body>
+</html>

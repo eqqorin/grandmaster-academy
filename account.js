@@ -367,6 +367,13 @@ async function connected(value,persist=el("stay108")?.checked) {
   const firstVisit=await verifyProfile(api,clear,choice=>{plan=choice});
   if (session?.user?.id !== value.user.id) return;
   await prepareViews(auth,firstVisit===true);
+  // Profile and 13+ onboarding have completed. Keep the optional import off the critical path.
+  if(session?.user?.id===value.user.id){
+    import('/quick/member.js').then(({attach})=>{
+      if(session?.user?.id!==value.user.id)return;
+      return attach({account:value.user.id,newlyCreated:firstVisit===true,age13:true,access},el("sync"));
+    }).catch(()=>{ /* Member access remains available if Quick Play is offline. */ });
+  }
   el("authPrompt").hidden=true;
   if (session?.user?.id !== value.user.id) return;
   import("./plan240.js").then(m=>m.initPlan(firstVisit,plan)).catch(()=>{});
@@ -1110,7 +1117,7 @@ if (
       auth.append(popup);
       if(pendingPage)loginRoute();
       pendingPage="";
-      if(location.search==="?join=1"||location.search==="?account=1")history.replaceState(null,"",location.pathname);
+      if(window.quickFromHome && !session && !location.hash && (!location.search||location.search==="?join=1"||location.search==="?account=1"))location.replace("/");
     };
   }
   const callback = location.origin + location.pathname;

@@ -84,7 +84,7 @@ module.exports = async function boards(browser) {
       if(m.cls!==null)assert.ok(m.cls<0.1,name+' CLS '+m.cls);
       if((m.task??m.gap)>250)limits.push(name+' task/frame gap '+(m.task??m.gap));
     };
-    await page.goto(origin+'/');
+    await page.goto(origin+'/academy-shell.html');
     const ready='Choose a white piece, then its destination.';
     await page.waitForFunction(text=>document.getElementById('mateStatus')?.innerText.trim()===text,ready);
     assert.equal(await page.locator('#mateBoard [data-at] button').count(),64);

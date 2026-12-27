@@ -1,0 +1,195 @@
+{
+  "created": "2026-12-27T03:17:38.330Z",
+  "node": "v24.24.0",
+  "notes": "Two processes on one host. Loopback HTTP/WebSocket, TLS to ephemeral PostgreSQL. Direct local database. No WAN, browser paint or Supabase Auth.",
+  "runs": [
+    {
+      "players": 100,
+      "matches": 50,
+      "finished": 50,
+      "errors": 0,
+      "unexpectedCloses": 0,
+      "frequency": "one ply/game/second, evenly staggered",
+      "movesPerSecond": 50,
+      "setupMs": 435,
+      "matchmakingMs": 61,
+      "handshakeMs": {
+        "n": 100,
+        "median": 33.21,
+        "p95": 108.45,
+        "p99": 110.44,
+        "max": 111.07
+      },
+      "pairingMs": {
+        "n": 100,
+        "median": 5.82,
+        "p95": 8.05,
+        "p99": 8.31,
+        "max": 8.31
+      },
+      "moveToOpponentMs": {
+        "n": 650,
+        "median": 1.63,
+        "p95": 13.29,
+        "p99": 66.77,
+        "max": 113.27
+      },
+      "moveToSenderMs": {
+        "n": 650,
+        "median": 1.61,
+        "p95": 13.25,
+        "p99": 66.65,
+        "max": 112.1
+      },
+      "mateToOpponentMs": {
+        "n": 50,
+        "median": 2.31,
+        "p95": 7.92,
+        "p99": 28.62,
+        "max": 28.62
+      },
+      "mateToReceiptMs": {
+        "n": 100,
+        "median": 2.31,
+        "p95": 7.78,
+        "p99": 28.5,
+        "max": 28.63
+      },
+      "scheduleDelayMs": {
+        "n": 650,
+        "median": 0,
+        "p95": 1.12,
+        "p99": 11.09,
+        "max": 75
+      },
+      "loopP99": 22.9
+    },
+    {
+      "players": 500,
+      "matches": 250,
+      "finished": 250,
+      "errors": 0,
+      "unexpectedCloses": 0,
+      "frequency": "one ply/game/second, evenly staggered",
+      "movesPerSecond": 250,
+      "setupMs": 916,
+      "matchmakingMs": 324,
+      "handshakeMs": {
+        "n": 500,
+        "median": 30.25,
+        "p95": 56.63,
+        "p99": 103.73,
+        "max": 113.16
+      },
+      "pairingMs": {
+        "n": 500,
+        "median": 5.15,
+        "p95": 7.9,
+        "p99": 10.67,
+        "max": 12.98
+      },
+      "moveToOpponentMs": {
+        "n": 3250,
+        "median": 0.72,
+        "p95": 1.78,
+        "p99": 20.67,
+        "max": 69.72
+      },
+      "moveToSenderMs": {
+        "n": 3250,
+        "median": 0.72,
+        "p95": 1.73,
+        "p99": 20.74,
+        "max": 69.11
+      },
+      "mateToOpponentMs": {
+        "n": 250,
+        "median": 1.11,
+        "p95": 2.19,
+        "p99": 4.09,
+        "max": 10.3
+      },
+      "mateToReceiptMs": {
+        "n": 500,
+        "median": 1.11,
+        "p95": 2.18,
+        "p99": 4.1,
+        "max": 10.34
+      },
+      "scheduleDelayMs": {
+        "n": 3250,
+        "median": 0,
+        "p95": 0.53,
+        "p99": 1.9,
+        "max": 29.67
+      },
+      "loopP99": 12.2
+    },
+    {
+      "players": 1000,
+      "matches": 500,
+      "finished": 500,
+      "errors": 0,
+      "unexpectedCloses": 0,
+      "frequency": "one ply/game/second, evenly staggered",
+      "movesPerSecond": 500,
+      "setupMs": 1193,
+      "matchmakingMs": 631,
+      "handshakeMs": {
+        "n": 1000,
+        "median": 20.77,
+        "p95": 41.2,
+        "p99": 79.6,
+        "max": 84.92
+      },
+      "pairingMs": {
+        "n": 1000,
+        "median": 3.12,
+        "p95": 8.52,
+        "p99": 10.42,
+        "max": 34.07
+      },
+      "moveToOpponentMs": {
+        "n": 6500,
+        "median": 0.66,
+        "p95": 1.8,
+        "p99": 11.27,
+        "max": 47.56
+      },
+      "moveToSenderMs": {
+        "n": 6500,
+        "median": 0.66,
+        "p95": 1.77,
+        "p99": 11.21,
+        "max": 46.85
+      },
+      "mateToOpponentMs": {
+        "n": 500,
+        "median": 1.21,
+        "p95": 6.69,
+        "p99": 18.79,
+        "max": 22.73
+      },
+      "mateToReceiptMs": {
+        "n": 1000,
+        "median": 1.22,
+        "p95": 6.7,
+        "p99": 18.86,
+        "max": 22.74
+      },
+      "scheduleDelayMs": {
+        "n": 6500,
+        "median": 0,
+        "p95": 0.42,
+        "p99": 1.05,
+        "max": 21.48
+      },
+      "loopP99": 13.1
+    }
+  ],
+  "postgres": {
+    "version": "17.12",
+    "role": "quick_ci",
+    "ssl": true
+  }
+}

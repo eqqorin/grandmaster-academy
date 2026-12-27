@@ -1,0 +1,114 @@
+[
+  {
+    "browser": "chromium 158.0.8127.0",
+    "width": 360,
+    "height": 800,
+    "bottom": 786.875,
+    "minSquare": 44,
+    "overflow": 0
+  },
+  {
+    "browser": "chromium 158.0.8127.0",
+    "width": 375,
+    "height": 812,
+    "bottom": 803.34375,
+    "minSquare": 44,
+    "overflow": 0
+  },
+  {
+    "browser": "chromium 158.0.8127.0",
+    "width": 390,
+    "height": 844,
+    "bottom": 831,
+    "minSquare": 45.5,
+    "overflow": 0
+  },
+  {
+    "browser": "chromium 158.0.8127.0",
+    "width": 393,
+    "height": 852,
+    "bottom": 838.59375,
+    "minSquare": 45.875,
+    "overflow": 0
+  },
+  {
+    "browser": "chromium 158.0.8127.0",
+    "width": 430,
+    "height": 932,
+    "bottom": 901.9375,
+    "minSquare": 50.5,
+    "overflow": 0
+  },
+  {
+    "browser": "chromium 158.0.8127.0",
+    "width": 440,
+    "height": 956,
+    "bottom": 915.5,
+    "minSquare": 51.75,
+    "overflow": 0
+  },
+  {
+    "browser": "chromium 158.0.8127.0",
+    "width": 1440,
+    "height": 900,
+    "bottom": 746,
+    "minSquare": 59.875,
+    "overflow": 0
+  },
+  {
+    "browser": "webkit 27.2",
+    "width": 360,
+    "height": 800,
+    "bottom": 786.875,
+    "minSquare": 44,
+    "overflow": 0
+  },
+  {
+    "browser": "webkit 27.2",
+    "width": 375,
+    "height": 812,
+    "bottom": 803.34375,
+    "minSquare": 44,
+    "overflow": 0
+  },
+  {
+    "browser": "webkit 27.2",
+    "width": 390,
+    "height": 844,
+    "bottom": 830.953125,
+    "minSquare": 45.5,
+    "overflow": 0
+  },
+  {
+    "browser": "webkit 27.2",
+    "width": 393,
+    "height": 852,
+    "bottom": 838.546875,
+    "minSquare": 45.875,
+    "overflow": 0
+  },
+  {
+    "browser": "webkit 27.2",
+    "width": 430,
+    "height": 932,
+    "bottom": 901.890625,
+    "minSquare": 50.5,
+    "overflow": 0
+  },
+  {
+    "browser": "webkit 27.2",
+    "width": 440,
+    "height": 956,
+    "bottom": 915.453125,
+    "minSquare": 51.75,
+    "overflow": 0
+  },
+  {
+    "browser": "webkit 27.2",
+    "width": 1440,
+    "height": 900,
+    "bottom": 746,
+    "minSquare": 59.875,
+    "overflow": 0
+  }
+]

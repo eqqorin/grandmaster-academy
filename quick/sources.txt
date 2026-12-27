@@ -1,0 +1,1 @@
+Stockfish.js 19.0.2 by Nathan Rugg and Stockfish contributors. GPLv3. Source https://github.com/nmrugg/stockfish.js/tree/v19.0.2 and https://github.com/official-stockfish/Stockfish. See stockfish-license.txt.
