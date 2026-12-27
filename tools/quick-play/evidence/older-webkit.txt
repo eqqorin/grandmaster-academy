@@ -1,0 +1,9 @@
+Additional compatibility run on WebKit 26.5 (build 2336), phone emulation
+Running 3 tests using 1 worker
+  ✘  1 [WebKit phone] › tests/host.spec.ts:139:1 › actual staged service worker controls the public root and restores it offline (776ms)
+  ✓  2 [WebKit phone] › tests/host.spec.ts:177:1 › release 335 worker upgrade, failed origin response and rollback (2.6s)
+  ✓  3 [WebKit phone] › tests/host.spec.ts:234:1 › full page load from cached assets after the origin drops TCP connections (2.1s)
+    Error: page.reload: WebKit encountered an internal error
+    > 166 |     await page.reload({ waitUntil: 'domcontentloaded' })
+  1 failed
+  2 passed (11.9s)
