@@ -166,11 +166,22 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
    write(plan,state);
   }
  }
- function pull(){
+ // A prefetched first page is only usable at its original owner and cursor.
+ function preparePoll(){
+  if(reading||!active()||!navigator.onLine||window.inMatch||document.hidden)return null;
+  const after=read(cursor,0);
+  if(!Number.isSafeInteger(after)||after<0)return null;
+  return {after,accept:rows=>pull({after,rows})};
+ }
+ function pull(first=null){
   if(reading)return reading;
   reading=(async()=>{
    while(active()&&navigator.onLine&&!window.inMatch&&!document.hidden){
-    const after=read(cursor,0),r=await send('pull',{owner,after});
+    const after=read(cursor,0);
+    const cached=first;
+    first=null;
+    if(cached&&after!==cached.after)return;
+    const r=cached||await send('pull',{owner,after});
     if(!active()||window.inMatch||document.hidden||!navigator.onLine||!Array.isArray(r?.rows)||!r.rows.length)return;
     if(after!==read(cursor,0))continue;
     let last=after;
@@ -202,5 +213,5 @@ export function linkDevices(owner,send,active,store=localStorage,acknowledge=()=
   if(!active()||window.inMatch)return;
   try{seed();await flush();await pull();if(!memory.size)warning=''}catch{warning='Sync interrupted. Retrying automatically.'}
  }
- return {submit,sync,status,flush,pull};
+ return {submit,sync,status,flush,pull,preparePoll};
 }
