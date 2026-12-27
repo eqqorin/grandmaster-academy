@@ -39,7 +39,12 @@
   const lesson = /^(openings|middlegames|endgames|tactics|analysis|gm-[a-z-]+)$/.test(fragment)
   if (member || callback || lesson || params.has('ref')) {
     window.quickLeaving = true
-    location.replace('/academy-shell.html' + location.search + location.hash)
+    const resume =
+      member &&
+      !location.search &&
+      !location.hash &&
+      performance.getEntriesByType('navigation')[0]?.type === 'reload'
+    location.replace('/academy-shell.html' + (resume ? '?resume337=1' : location.search + location.hash))
     return
   }
   if (params.has('utm_content')) import('/video228.js').catch(() => {})

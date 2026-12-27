@@ -142,6 +142,7 @@ module.exports = async function landingDialogs(browser, width) {
 
     await page.evaluate(()=>localStorage.removeItem('gm-analytics115-off'));
     const events=[];
+    await require('./quick337.cjs').offlineLobby(page);
     await page.route('**/rpc/academy_video_*', route=>{
       const req=route.request();
       if (req.method()==='POST') events.push([req.url().split('/').pop(),req.postDataJSON()]);
@@ -153,6 +154,7 @@ module.exports = async function landingDialogs(browser, width) {
     const tagged=origin+'/?utm_source=youtube&utm_medium=organic_social&utm_campaign=academy_chess&utm_content=20261223_08_mate';
     async function openVideo(url) {
       await page.goto(url);
+      await page.locator('#presence').filter({hasText:'Lobby reconnecting'}).waitFor();
       await page.evaluate(async()=> (await import('/video228.js')).creditVideo(null));
     }
     await openVideo(tagged);

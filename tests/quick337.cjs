@@ -13,13 +13,14 @@ module.exports=async function quickPlay(browser){
   try{
     await ctx.route('**/*',async r=>{
       const u=new URL(r.request().url());
-      if(u.pathname==='/functions/v1/academy-quick337')return r.fulfill({status:503,body:'{}'});
       if(u.origin!==origin)return r.abort();
       const file=path.resolve('.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
       if(!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.abort();
       return r.fulfill({path:file});
     });
+    await module.exports.offlineLobby(page);
     await page.goto(origin+'/');
+    await page.locator('#presence').filter({hasText:'Lobby reconnecting'}).waitFor();
     const board=page.locator('#board');
     await board.locator('button').first().waitFor();
     assert.equal(await page.locator('main > section').count(),3);
@@ -63,3 +64,13 @@ module.exports=async function quickPlay(browser){
     console.log('PASS three-section guest root, mobile menu, board, puzzle, review and 13+ return');
   }finally{await ctx.close()}
 };
+
+// Model a real unavailable lobby response, including the browser's preflight.
+// Navigation tests must await this response before replacing the document.
+module.exports.offlineLobby=page=>page.route('**/functions/v1/academy-quick337',r=>{
+  const preflight=r.request().method()==='OPTIONS';
+  return r.fulfill({status:preflight?204:503,headers:{
+    'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'apikey,content-type',
+    'Access-Control-Allow-Methods':'POST,OPTIONS','Content-Type':'application/json'
+  },body:preflight?'':'{}'});
+});

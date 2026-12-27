@@ -103,7 +103,7 @@ module.exports=async function guestJourney(browser,width=390){
         await p.fill('#email','learner@example.test');
         await p.fill('#playerPassword','fixture-only-password');
         await p.click('#passwordLogin');
-        await p.waitForFunction(()=>window.academyLocalProfile?.endsWith('021'));
+        await p.waitForFunction(()=>document.querySelector('script[src="/quick/restore.js"]') && window.academyLocalProfile?.endsWith('021'));
         assert.equal(await p.evaluate(()=>sessionStorage.getItem('gm-first-mate-auth291')),null);
         await p.evaluate(async()=>{
           const m=await import('/first-mate291.js');
@@ -133,7 +133,8 @@ module.exports=async function guestJourney(browser,width=390){
           await callback.fill('#setPassword291 input','test-only-password291');
           await callback.click('#setPassword291 .primary');
         }
-        await callback.waitForFunction(expected=>window.academyLocalProfile===expected,id);
+        // The public router also reads the profile. Wait for it in the final member document.
+        await callback.waitForFunction(expected=>!!document.querySelector('script[src="/quick/restore.js"]') && window.academyLocalProfile===expected,id);
         assert.equal(await callback.evaluate(()=>sessionStorage.getItem('gm-first-mate-auth291')),null);
       }
       assert.equal(requests.filter(([url])=>url==='/auth/v1/signup').length,1);

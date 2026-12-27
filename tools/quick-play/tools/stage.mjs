@@ -105,6 +105,11 @@ const result = {
   ),
   'academy-shell.html': shell,
   'account.js': account,
+  'dashboard.js': once(
+    files['dashboard.js'],
+    'performance.getEntriesByType?.("navigation")?.[0]?.type === "reload"',
+    'window.quickMemberReload === true || performance.getEntriesByType?.("navigation")?.[0]?.type === "reload"'
+  ),
   'sw.js': sw,
   'about/index.html': add('about/index.html', about),
   'curriculum/index.html': add('curriculum/index.html', roadmap),
