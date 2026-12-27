@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "329";
+const cacheName = prefix + "330";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -60,7 +60,7 @@ const files = [
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123", "vitals282.mjs", "assets/web-vitals282.mjs",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
-  "journey123.js?v=170", "landing86.js?v=329", "languages90.json?v=105",
+  "journey123.js?v=170", "landing86.js?v=330", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
@@ -199,16 +199,22 @@ async function documentOrShell(request, path) {
 // Store only complete responses for requested public assets. Cloning once
 // lets the original stream reach the page while the cache write finishes.
 async function asset(request, immutable=false) {
-  let cache;
+  // A suspended Cache Storage operation must not block static startup files.
+  // Never use a late cache result to replace the network response or write it back.
+  let cache, timer;
   try {
-    cache = await caches.open(immutable ? packCache : cacheName);
-    // The pack reader rechecks SHA-256 on every read. Its checksum recovery
-    // request must bypass any broken worker-cache entry as well as HTTP cache.
-    if (!immutable || request.cache !== "reload") {
-      const hit = await cache.match(request);
-      if (hit) return {response:hit};
-    }
+    const lookup = (async () => {
+      const store = await caches.open(immutable ? packCache : cacheName);
+      const hit = immutable && request.cache === "reload" ? undefined : await store.match(request);
+      return {store, hit};
+    })();
+    const result = immutable ? await lookup : await Promise.race([
+      lookup, new Promise(resolve => { timer = setTimeout(resolve, 1500); })
+    ]);
+    if (result?.hit) return {response:result.hit};
+    cache = result?.store;
   } catch { /* Storage can be unavailable in a private session. */ }
+  finally { if (timer !== undefined) clearTimeout(timer); }
   const response = await fetch(request, {credentials:"omit", cache:immutable && request.cache === "reload" ? "reload" : policy(request.url)});
   if (!cache || response.status !== 200 || response.redirected ||
       /\bprivate\b/i.test(response.headers.get("cache-control") || "")) return {response};
