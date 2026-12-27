@@ -55,6 +55,11 @@ module.exports=async function quickPlay(browser){
     assert.ok(await page.locator('#review').isVisible());
     await page.keyboard.press('Escape');
     await page.locator('#review').waitFor({state:'hidden'});
+    await page.locator('.signin').tap();
+    await page.locator('#access90[open] #email').waitFor();
+    assert.equal(await page.locator('#adminPanel').count(),0);
+    await page.locator('#dismissAccount90').click();
+    await page.locator('#start').waitFor();
     await page.locator('.join').tap();
     await page.locator('#years131').waitFor();
     assert.equal(await page.locator('#adminPanel').count(),0);
