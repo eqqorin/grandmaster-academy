@@ -1,5 +1,12 @@
 // Runs before the guest page. Keep callback data in its original query or fragment.
 ;(() => {
+  // Read the navigation type before replacing this document with the member shell.
+  if (
+    !location.hash &&
+    ['?account=1', '?go=settings'].includes(location.search) &&
+    performance.getEntriesByType('navigation')[0]?.type === 'reload'
+  )
+    history.replaceState(history.state, '', location.pathname)
   const params = new URLSearchParams(location.search)
   const reserved = [
     'account',

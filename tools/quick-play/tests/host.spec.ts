@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test'
 import { daily, dayNumber } from '../src/rules.ts'
 const origin = 'http://127.0.0.1:4174'
 const host = 'https://fixture.supabase.co'
+const edge = origin + '/functions/v1/academy-quick337'
 const account = '6b400a31-6d32-450d-92d6-57905169ff77'
 test.skip(!process.env.ACADEMY_SOURCE || !process.env.ACADEMY_OVERLAY, 'Requires staged host')
 async function mockProvider(page: Page) {
@@ -71,7 +72,7 @@ test.describe('release 335 guest handoff', () => {
       let claims = 0,
         early = false
       page.on('request', (req) => {
-        if (req.url() === origin + '/quick/claim') {
+        if (req.url() === edge && req.postDataJSON()?.op === 'claim') {
           claims++
           if (!provider.approved()) early = true
         }
@@ -104,7 +105,10 @@ test.describe('release 335 guest handoff', () => {
       await page.locator('#name81').fill('SamplePlayer')
       await page.locator('#profile81 input[value="800"]').check()
       await page.locator('#profile81 input[name=age13]').check()
-      const claim = page.waitForResponse(origin + '/quick/claim', { timeout: 9000 })
+      const claim = page.waitForResponse(
+        (r) => r.url() === edge && r.request().postDataJSON()?.op === 'claim',
+        { timeout: 9000 }
+      )
       await page.locator('#profile81 [type=submit]').click()
       const result = await claim
       expect(result.status()).toBe(200)
@@ -115,9 +119,9 @@ test.describe('release 335 guest handoff', () => {
       expect(provider.calls).toContain('/rest/v1/rpc/academy_first_profile')
       expect(provider.calls).toContain(path === 'google' ? '/auth/v1/authorize' : '/auth/v1/signup')
       await expect.poll(() => page.evaluate(() => localStorage.getItem('gm.quick.v1.id'))).toBeNull()
-      const library = await page.request.post(origin + '/quick/library', {
+      const library = await page.request.post(edge, {
         headers: { origin, authorization: 'Bearer fixture-approved' },
-        data: { account },
+        data: { account, op: 'library' },
       })
       const saved = await library.json()
       expect(saved.sessions.filter((s: { id: string }) => s.id === guest)).toHaveLength(1)
@@ -159,7 +163,13 @@ test('actual staged service worker controls the public root and restores it offl
     '/quick/member.js',
   ])
     expect(assets).toContain(name)
-  for (const name of ['/quick/session', '/quick/library', '/quick/claim', '/quick/live'])
+  for (const name of [
+    '/quick/session',
+    '/quick/library',
+    '/quick/claim',
+    '/quick/live',
+    '/functions/v1/academy-quick337',
+  ])
     expect(assets).not.toContain(name)
   await context.setOffline(true)
   try {

@@ -1,4 +1,16 @@
-# GM Academy · Quick Play 1.1
+# GM Academy · Quick Play 337
+
+## Hosted release
+
+The published site uses the static overlay at the repository root. The existing member app loads through `academy-shell.html`. Guest Quick Play runs on Supabase. Use the SQL migration `../../supabase/migrations/20261227040000_quick_play_337.sql` and deploy the complete `../../supabase/functions/academy-quick337` function with its own request verification. Deploy the service before publishing the static overlay. Do not install the alternative Node schema in the hosted project.
+
+The handler checks the guest proof on every game request. Transfers and saved game reads also require an authenticated, confirmed member with a completed profile. The browser uses IndexedDB for the short-lived guest proof and local storage for the public seat ID and recent history. Same-origin code can access browser storage. Never log requests, proofs or access tokens. Realtime broadcasts carry only a refresh signal. Only the backend can call the transactional game function. Unclaimed records expire automatically. Roll back the static release first and preserve guest and imported records.
+
+Edit the homepage in `src/index.html.in` and its TypeScript and Tailwind sources. Run `npm ci`, then `npm run ci:staging -- /path/to/clean-335` against the pinned checkout. The Edge integration uses disposable PostgreSQL with stubbed provider services. To regenerate the static files, run `npm run build` followed by `node tools/stage.mjs /path/to/clean-335 /tmp/fresh-overlay` and copy the resulting overlay to the repository root. Review changes against the current host before publishing.
+
+## Standalone Node alternative and original 1.1 notes
+
+The following deployment and benchmark notes describe the standalone Node service only.
 
 This package is a source implementation for GM Academy release 335, reviewed against commit `3c9c2e83216d5d85a494ca9880732cf4c9550cee`. It includes a working two-player service. The build creates a self-contained guest site for local testing. A separate command prepares the changes for a copy of the existing Academy. No production credentials, hosted account data or remote write scripts ship in this archive.
 

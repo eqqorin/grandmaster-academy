@@ -13,8 +13,8 @@ module.exports=async function quickPlay(browser){
   try{
     await ctx.route('**/*',async r=>{
       const u=new URL(r.request().url());
+      if(u.pathname==='/functions/v1/academy-quick337')return r.fulfill({status:503,body:'{}'});
       if(u.origin!==origin)return r.abort();
-      if(u.pathname==='/quick/session')return r.fulfill({status:503,body:'{}'});
       const file=path.resolve('.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
       if(!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.abort();
       return r.fulfill({path:file});

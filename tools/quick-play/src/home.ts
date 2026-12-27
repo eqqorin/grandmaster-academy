@@ -1,3 +1,4 @@
+import { hosted, playLink } from './edge.ts'
 import { Chess } from 'chess.js'
 import { Board } from './board.ts'
 import { Engine, review } from './engine.ts'
@@ -32,7 +33,7 @@ const host = el('play'),
 const initial = () => replay(['e2e4', 'e7e5', 'g1f3', 'b8c6'])
 let game = initial()
 let view: 'lobby' | 'puzzle' | 'queued' | 'online' | 'engine' | 'review' | 'done' = 'lobby'
-let wire: WebSocket | undefined,
+let wire: WebSocket | ReturnType<typeof playLink> | undefined,
   live: Game | undefined,
   side: Side = 'w',
   offset = 0,
@@ -416,7 +417,7 @@ function receive(m: Feed) {
 async function connect() {
   const serial = ++epoch
   function later() {
-    if (serial !== epoch) return
+    if (serial !== epoch || !host.isConnected) return
     el('status').classList.remove('online')
     text('presence', 'Lobby reconnecting…')
     challenge = {}
@@ -437,8 +438,24 @@ async function connect() {
     }, delay)
   }
   try {
-    await session.open()
-    if (serial !== epoch || offline) return
+    const guest = await session.open()
+    if (serial !== epoch || offline || !host.isConnected) return
+    if (hosted()) {
+      wire = playLink(
+        guest,
+        (m) => {
+          if (serial === epoch && host.isConnected) receive(m)
+        },
+        () => {
+          if (serial !== epoch) return
+          attempts = 0
+          if (pending) emit({ type: 'seek', clock: pending })
+        },
+        later,
+        view === 'online' ? live?.id : undefined
+      )
+      return
+    }
     const ws = new WebSocket(
       (location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + '/quick/live'
     )
@@ -448,7 +465,7 @@ async function connect() {
       if (pending) emit({ type: 'seek', clock: pending })
     }
     ws.onmessage = (e) => {
-      if (serial === epoch) receive(JSON.parse(e.data))
+      if (serial === epoch && host.isConnected) receive(JSON.parse(e.data))
     }
     ws.onclose = (e) => {
       if (serial !== epoch) return

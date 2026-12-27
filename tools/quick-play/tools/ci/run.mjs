@@ -27,6 +27,7 @@ try {
   run(process.execPath, 'tools/stage.mjs', env.ACADEMY_SOURCE, env.ACADEMY_OVERLAY)
   run('npm', 'test')
   run(process.execPath, 'tools/ci/database.mjs')
+  run(process.execPath, 'tools/ci/edge.mjs')
   run('npm', 'run', 'test:ui')
   run(process.execPath, 'tools/ci/load.mjs')
 } finally {

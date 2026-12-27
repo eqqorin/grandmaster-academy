@@ -26,9 +26,20 @@ test.describe('staged Academy adapter', () => {
         if (path === 'config.js')
           return r.fulfill({
             contentType: 'text/javascript',
-            body: 'export const project="https://example.supabase.co",publishable="sb_publishable_test"',
+            body:
+              'export const project="' +
+              (url.searchParams.get('v') === 'quick337' ? origin : 'https://example.supabase.co') +
+              '",publishable="sb_publishable_test"',
           })
-        if (path === 'quick/session') return r.fulfill({ json: { id } })
+        if (path === 'functions/v1/academy-quick337') {
+          const { op } = r.request().postDataJSON()
+          if (op === 'session') return r.fulfill({ json: { id } })
+          if (op === 'sync')
+            return r.fulfill({
+              json: { lobby: { type: 'lobby', online: 1, openings: {} }, state: { type: 'idle' } },
+            })
+          return r.abort()
+        }
         const bytes = await readFile(join(overlay!, path)).catch(() =>
           readFile(join(original!, path)).catch(() => null)
         )

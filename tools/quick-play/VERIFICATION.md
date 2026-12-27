@@ -1,4 +1,6 @@
-# Quick Play 1.1 verification
+# Original standalone Quick Play 1.1 verification
+
+These historical results describe the Node implementation. They do not measure the hosted Supabase release. See README.md for the current release and integration tests.
 
 December 26, 2026, Pacific time. Source integration targets Academy release 335, commit `3c9c2e83216d5d85a494ca9880732cf4c9550cee`. This work used isolated processes and synthetic players. No change was made to a hosted project, repository, account or public website.
 

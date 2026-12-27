@@ -2,17 +2,24 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { join, extname } from 'node:path'
-import { Store, localDB } from '../../server/db.ts'
-import { service } from '../../server/main.ts'
+import { PGlite } from '@electric-sql/pglite'
+import { prepare, makeHandler } from './edge.mjs'
 const source = process.env.ACADEMY_SOURCE,
   overlay = process.env.ACADEMY_OVERLAY
 if (!source || !overlay || process.env.NODE_ENV === 'production')
   throw Error('Test checkout and overlay required')
 const origin = 'http://127.0.0.1:4174'
 const account = '6b400a31-6d32-450d-92d6-57905169ff77'
-const store = new Store(await localDB(undefined, [account]))
-const { server: api } = await service(store, origin, async (t) =>
-  t === 'fixture-approved' ? account : null
+const db = new PGlite()
+await db.exec(
+  'create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key)'
+)
+await db.query('insert into auth.users values($1)', [account])
+await prepare(db)
+const handler = makeHandler(
+  db,
+  origin,
+  async (token, id) => token === 'Bearer fixture-approved' && id === account
 )
 const mime = {
   '.js': 'text/javascript',
@@ -55,8 +62,16 @@ const host = createServer(async (req, res) => {
     res.writeHead(503, { 'cache-control': 'no-store' }).end('Fixture origin unavailable')
     return
   }
-  if (req.method === 'POST' && ['/quick/session', '/quick/claim', '/quick/library'].includes(u.pathname))
-    return api.emit('request', req, res)
+  if (req.method === 'POST' && u.pathname === '/functions/v1/academy-quick337') {
+    let body = ''
+    for await (const chunk of req) body += chunk
+    const response = await handler(
+      new Request(origin + u.pathname, { method: 'POST', headers: req.headers, body })
+    )
+    res.writeHead(response.status, Object.fromEntries(response.headers))
+    res.end(await response.text())
+    return
+  }
   const path = (u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname).slice(1)
   if (!/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.[a-z0-9]+$/.test(path) || !mime[extname(path)]) {
     res.writeHead(404).end()
@@ -64,7 +79,10 @@ const host = createServer(async (req, res) => {
   }
   let data
   if (path === 'config.js')
-    data = 'export const project="https://fixture.supabase.co",publishable="sb_publishable_fixture"'
+    data =
+      'export const project="' +
+      (u.searchParams.get('v') === 'quick337' ? origin : 'https://fixture.supabase.co') +
+      '",publishable="sb_publishable_fixture"'
   else if (state === 'original') data = await readFile(join(source, path)).catch(() => null)
   else
     data = await readFile(join(overlay, path)).catch(() =>
@@ -82,5 +100,5 @@ const host = createServer(async (req, res) => {
   res.writeHead(200, { 'content-type': mime[extname(path)], 'cache-control': 'no-cache' })
   res.end(data)
 })
-host.on('upgrade', (req, socket, head) => api.emit('upgrade', req, socket, head))
+host.on('upgrade', (_, socket) => socket.destroy())
 host.listen(4174, '127.0.0.1')

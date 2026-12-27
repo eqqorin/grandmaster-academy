@@ -1,3 +1,4 @@
+import { hosted, edgePost, canPersist } from './edge.ts'
 import type { Progress, Match } from './rules.ts'
 const ID = 'gm.quick.v1.id',
   SNAP = 'gm.quick.v1.recent',
@@ -73,6 +74,11 @@ export class GuestSession {
     }
   }
   private async post<T>(path: string, body: object, token?: string): Promise<T> {
+    if (hosted()) {
+      const value = await edgePost<T>(path, body, token)
+      if (!canPersist()) this.persistent = false
+      return value
+    }
     const res = await this.request('/quick/' + path, {
       method: 'POST',
       credentials: 'same-origin',

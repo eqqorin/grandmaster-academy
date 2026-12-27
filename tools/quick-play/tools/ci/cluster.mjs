@@ -18,7 +18,7 @@ async function unusedPort() {
   await new Promise((ok) => s.close(ok))
   return port
 }
-export async function withPostgres(work) {
+export async function withPostgres(work, { edge = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'gm-quick-ci-'))
   const ctl = join(binary, 'pg_ctl'),
     data = join(dir, 'data'),
@@ -99,6 +99,7 @@ export async function withPostgres(work) {
     await admin.query(
       'create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);'
     )
+    if (edge) return await work({ admin })
     await admin.query(await readFile(new URL('../../db/setup.sql', import.meta.url), 'utf8'))
     await admin.query(await readFile(new URL('../../db/finish.sql', import.meta.url), 'utf8'))
     await admin.query(

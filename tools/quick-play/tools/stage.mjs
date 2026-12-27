@@ -55,7 +55,7 @@ account = once(
 const shell = once(
   files['index.html'],
   '<head>',
-  '<head>\n  <meta name="robots" content="noindex"><script src="/quick/restore.js"></script>'
+  '<head>\n  <meta name="robots" content="noindex"><meta name="gm-quick-service" content="edge337"><script src="/quick/restore.js"></script>'
 )
 const add = (name, body) => {
   let page = files[name]
@@ -68,7 +68,8 @@ const root = once(
     '<noscript><a id="openings" href="/academy-shell.html#openings">Openings</a> <a id="middlegames" href="/academy-shell.html#middlegames">Middlegames</a> <a id="endgames" href="/academy-shell.html#endgames">Endgames</a> <a id="tactics" href="/academy-shell.html#tactics">Tactics</a> <a id="analysis" href="/academy-shell.html#analysis">Analysis</a></noscript>'
   ),
   '<!--ACADEMY_BOOT-->',
-  `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://gmacademy.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+  `<meta name="gm-quick-service" content="edge337">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://gmacademy.app wss://oernkxmknkwxsiibtqbn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
     <script src="/profile-storage.js?v=109"></script><script src="/quick/dispatch.js"></script>`
 )
 const cache = [
