@@ -61,7 +61,8 @@ module.exports = async function boards(browser) {
     });
     const page=await ctx.newPage();
     // Measure the runner itself before navigating to either cold app page.
-    // No site resources or storage are shared with this empty document.
+    // No site resources or storage are shared with this small synthetic page.
+    await page.setContent('<!doctype html><style>body{background:#eee}main{background:linear-gradient(#233,#456);color:#fff;border-radius:8px;box-shadow:0 4px 8px #0003;padding:2em}</style><main>Render check <svg width="40" height="40"><circle cx="20" cy="20" r="16" fill="white"/></svg></main>');
     const control=await page.evaluate(async()=>{
       const frames=[];
       for(let i=0;i<6;i++)await new Promise(resolve=>requestAnimationFrame(()=>{
@@ -69,7 +70,7 @@ module.exports = async function boards(browser) {
       }));
       return frames;
     });
-    console.log('Empty document frame times',JSON.stringify(control));
+    console.log('Synthetic document frame times',JSON.stringify(control));
     page.setDefaultTimeout(15000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
