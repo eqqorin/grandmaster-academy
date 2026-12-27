@@ -9,13 +9,25 @@ const commonHeaders = {
   "Access-Control-Allow-Methods": "POST,OPTIONS",
   "Cache-Control": "no-store",
 };
+const encoder336 = new TextEncoder();
+const hex336 = Array.from({length:256},(_,n)=>n.toString(16).padStart(2,"0"));
 async function hash(value: string) {
-  return Array.from(
-    new Uint8Array(
-      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)),
-    ),
-    (b) => b.toString(16).padStart(2, "0"),
-  ).join("");
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256",encoder336.encode(value)));
+  let out="";
+  for(const byte of bytes)out+=hex336[byte];
+  return out;
+}
+// Concurrent frames behind the same NAT can share the pending digest only.
+// Drop it immediately on settlement. Each frame still spends its own budget.
+const computing336=new Map<string,Promise<string>>();
+function networkHash336(ip:string){
+  const prior=computing336.get(ip);
+  if(prior)return prior;
+  const value=hash(service+"|guest-limit|"+ip);
+  if(computing336.size>=64)return value;
+  const task=value.finally(()=>computing336.delete(ip));
+  computing336.set(ip,task);
+  return task;
 }
 class Upstream285 extends Error {
   readonly status: number;
@@ -176,7 +188,7 @@ async function executeCommand(req: Pick<Request,"headers"|"text">) {
       req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
       "unknown";
     // Independent budget identifiers, both required before the canonical read.
-    const [player,network] = await Promise.all([hash(actor),hash(service + "|guest-limit|" + ip)]);
+    const [player,network] = await Promise.all([hash(actor),networkHash336(ip)]);
     // The server still reads the canonical history before every move. The read
     // and budget check share one database round trip, including rejected reads.
     const liveRead = ["read","move"].includes(input.op) &&
