@@ -68,7 +68,25 @@ export function createPositionCache({maxGames=512,maxPlies=10000,ttl=120000,now=
     }
     return board;
   }
+  // Deterministic chess decisions only. The Edge handler still checks the
+  // caller, canonical history and version on every attempt, including hits.
+  // A FEN alone would lose repetition history. Never share mutable boards.
+  const openings=new Map();
   function validate(Chess,id,moves,side,move){
+    if(maxGames<=0 || ttl<=0 || !Array.isArray(moves) ||
+       moves.length>Math.min(16,maxPlies) || typeof move!=="string" ||
+       !uci.test(move) || (side!=="w"&&side!=="b") ||
+       !moves.every(m=>typeof m==="string"&&uci.test(m)))
+      return evaluate(Chess,id,moves,side,move);
+    const key=side+":"+moves.join(",")+":"+move;
+    const hit=openings.get(key);
+    if(hit&&hit.Chess===Chess&&now()-hit.time<ttl)return {...hit.result};
+    const result=evaluate(Chess,id,moves,side,move);
+    openings.set(key,{Chess,time:now(),result:{...result}});
+    if(openings.size>Math.min(maxGames,512))openings.delete(openings.keys().next().value);
+    return result;
+  }
+  function evaluate(Chess,id,moves,side,move){
     const board=boardFor(Chess,id,moves);
     if(board.turn()!==side)throw Error("Wait for your turn");
     let raw,applied=false;

@@ -25,6 +25,9 @@ if(curriculum324 && window.IntersectionObserver){
 for(const source of document.getElementById('player324').content.querySelectorAll('script')){
   const script=document.createElement('script');
   script.async=false;
+  // Cloning just src used to discard the priority hint from the template.
+  // Leave bandwidth for the fonts and CSS that determine first paint.
+  if(source.hasAttribute("fetchpriority"))script.setAttribute("fetchpriority",source.getAttribute("fetchpriority"));
   if(source.type)script.type=source.type;
   script.src=source.src;
   document.head.append(script);

@@ -461,6 +461,23 @@ async function main(){
       await notation(client,'bxa8=N');
       assert.equal(await square(client,'a8').getAttribute('data-piece-signature'),'wn');
     }
+    // Keep White's manual underpromotion coverage. Black now opts in for
+    // this match only and both seats must see a single confirmed queen.
+    await cb.page.locator('#matchHeadMH button[aria-label="Match settings"]').click();
+    const auto=cb.page.locator('#mhMenu [data-queen]');
+    assert.equal(await auto.isChecked(),false);
+    await auto.check();
+    await cb.page.keyboard.press('Escape');
+    await cb.page.locator('#mhMenu').waitFor({state:'hidden'});
+    const beforeQueen=writes.length;
+    await move(cb,'g2h1');
+    for(const client of [cw,cb]){
+      await notation(client,'gxh1=Q');
+      assert.equal(await square(client,'h1').getAttribute('data-piece-signature'),'bq');
+    }
+    assert.equal(writes.length,beforeQueen+1);
+    assert.equal(writes.at(-1).body.move,'g2h1q');
+    assert.equal(await cb.page.locator('#upgrade button').count(),0);
     await actions(cw).getByRole('button',{name:'Offer draw',exact:true}).click();
     await actions(cb).getByRole('button',{name:'Accept draw',exact:true}).click();
     for(const client of [cw,cb]) await client.page.locator('#mateResult[open]').waitFor();

@@ -130,5 +130,11 @@ begin
  update academy.audience336 set seen=now()-interval '30 seconds' where viewer<>auth.uid();
  assert public.academy_spectate336(k)->>'watching'='1';
  assert (select count(*) from academy.audience336)=1;
+ assert to_regclass('academy.match336_open') is not null;
+end $$;
+-- Verify the rollback statements against the same populated fixture.
+\i database/match336-rollback.sql
+do $$ begin
+ assert not exists(table original except select id,w,b,seconds,inc,rated,result,moves,delta from academy.games);
 end $$;
 rollback;

@@ -93,3 +93,25 @@ test('deterministic legal midgames match legacy validator and preserve all moves
     }
   }
 });
+
+test('identical opening decisions reuse only legal results and cannot carry between lines or engines',()=>{
+ let t=0,constructed=0;
+ class Counted extends Chess{constructor(){super();constructed++}}
+ const cache=createPositionCache({now:()=>t,ttl:20});
+ const check=(id,line,side,move)=>cache.validate(Counted,id,line,side,move);
+ const first=check('a',[],'w','e2e4');
+ first.outcome='1-0';
+ assert.deepEqual(check('b',[],'w','e2e4'),{});
+ assert.equal(constructed,1);
+ assert.throws(()=>check('c',[],'b','e2e4'),/Wait/);
+ assert.throws(()=>check('d',['e2e4','e7e5'],'w','e2e4'),/Invalid/);
+ class Other extends Chess{constructor(){super();throw Error('different engine')}}
+ assert.throws(()=>cache.validate(Other,'e',[],'w','e2e4'),/different engine/);
+ t=21;
+ const before=constructed;
+ assert.deepEqual(check('f',[],'w','e2e4'),{});
+ assert.equal(constructed,before+1);
+ const draw=['g1f3','g8f6','f3g1','f6g8','g1f3','g8f6','f3g1'];
+ assert.equal(check('g',draw,'b','f6g8').reason,'Threefold repetition');
+ assert.deepEqual(check('h',draw.slice(0,3),'b','f6g8'),{});
+});

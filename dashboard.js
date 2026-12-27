@@ -334,6 +334,32 @@ function renderArchive() {
     list.textContent = signedIn() ? "Your completed casual and rated matches will appear here." :
       "Sign in to see your casual and rated matches.";
   }
+  if(expanded&&items.length>3){
+    const search=document.createElement("input"),summary=document.createElement("output");
+    search.type="search";search.placeholder="Search recent opponents";
+    search.setAttribute("aria-label",search.placeholder);
+    search.style.cssText="width:100%;min-width:0;min-height:44px;font-size:16px";
+    summary.setAttribute("aria-live","polite");
+    list.append(search,summary);
+    const filter=()=>{
+      const query=search.value.trim().toLowerCase();
+      const matches=list.querySelectorAll(".history80");
+      let wins=0,draws=0,losses=0,shown=0;
+      matches.forEach((element,i)=>{
+        const row=items[i];
+        element.hidden=!String(row.opponent||"Former player").toLowerCase().includes(query);
+        if(element.hidden)return;
+        shown++;
+        if(row.result==="1/2-1/2")draws++;
+        else if(typeof row.white==="boolean"){
+          if((row.result==="1-0")===row.white)wins++;else losses++;
+        }
+      });
+      summary.textContent=shown?shown+" recent · "+wins+" wins · "+draws+" draws · "+losses+" losses":"No matching opponents";
+    };
+    search.oninput=filter;
+    queueMicrotask(()=>{if(search.isConnected)filter()});
+  }
   for (const row of items.slice(0,expanded?items.length:3)) {
     const game = gameCache.get(row.id);
     const group = historyRow(row,player,game), btn=group.querySelector(".historyOpen88");

@@ -1728,14 +1728,14 @@ function tap(square) {
   else if (moves.length > 1) {
     const queen=moves.find(m=>m.promotion==="q");
     if(queen && headerMH?.autoQueen?.(game.id))return sendMove(queen);
-    const match=game.id,version=game.version;
+    const match=game.id,ply=game.moves.length;
     const upgrade=el("upgrade");
     upgrade.replaceChildren();
     const returnFocus=()=>liveRoot.querySelector('[data-square="'+square+'"]')?.focus?.({preventScroll:true});
     const dismiss=()=>{unselect();returnFocus();};
     for (const m of [...moves].sort((a,b)=>"qrbn".indexOf(a.promotion)-"qrbn".indexOf(b.promotion)))
       button(upgrade, "Promote to "+piece[m.promotion], () => {
-        if(upgrade.isConnected===false || game?.id!==match || game.version!==version || !choices.includes(m))return;
+        if(upgrade.isConnected===false || game?.id!==match || game.moves.length!==ply || !choices.includes(m))return;
         sendMove(m);returnFocus();
       });
     button(upgrade,"Cancel promotion",dismiss);
