@@ -1,5 +1,6 @@
 import {linkDevices} from './devices246.js';
 import {extract} from './study243.mjs';
+import * as account330 from './account.js?v=220';
 import {access,signedIn,beginLearningFactor,verifyLearningFactor} from './account.js?v=220';
 import {project,publishable} from './config.js?v=warm1';
 import {lessons,play} from './study243.mjs';
@@ -716,6 +717,19 @@ async function send246(op,args){
 }
 const devices=owner&&owner!=='guest'?linkDevices(owner,send246,()=>signedIn()&&window.academyLocalProfile===owner,localStorage,confirmLesson):null;
 if(devices){
+ let lastBatch330=-Infinity;
+ // Old cached modules keep their original independent fallback checks.
+ if(devices.preparePoll&&typeof account330.registerArchivePoll330==='function'){
+  account330.registerArchivePoll330(owner,()=>{
+   const ticket=devices.preparePoll();
+   if(!ticket)return null;
+   const started=performance.now();
+   return {after:ticket.after,accept:async rows=>{
+    await ticket.accept(rows);
+    lastBatch330=started;
+   }};
+  });
+ }
  const resume=()=>{
   if(document.hidden||window.inMatch||!signedIn())return;
   for(const [id,entry] of confirmations)if(!entry.feedback.isConnected)confirmations.delete(id);
@@ -758,7 +772,7 @@ if(devices){
  document.addEventListener('visibilitychange',resume);
  setInterval(()=>{
    if(document.hidden||window.inMatch||!navigator.onLine||!signedIn()||owner!==window.academyLocalProfile)return;
-   void devices.pull().catch(()=>{});
+   if(performance.now()-lastBatch330>=5000)void devices.pull().catch(()=>{});
    void refreshRecords286();
  },5000);
  setInterval(resume,45000);

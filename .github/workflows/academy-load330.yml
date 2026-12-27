@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/academy-load330.yml'
       - 'tests/load330/**'
+      - 'database/poll330.sql'
+      - 'account.js'
+      - 'learning244.js'
+      - 'devices246.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +30,10 @@ jobs:
       - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece
         with:
           k6-version: '1.8.3'
+      - name: Check sync fallback and recovery
+        run: |
+          node tests/load330/poll.test.mjs
+          node --experimental-vm-modules tests/load330/fixture/recovery-test.mjs
       - name: Install local fixture dependencies
         run: |
           sudo apt-get update -qq

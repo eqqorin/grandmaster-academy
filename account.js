@@ -7,6 +7,16 @@ let normalize;
 function funnel240(step,token){
   import("./growth240.js").then(m=>m.log(step,token)).catch(()=>{});
 }
+// Warm only the existing member API origin. Browsers manage socket reuse.
+if(window.academyLocalProfile&&window.academyLocalProfile!=="guest"&&navigator.onLine&&
+   !document.hidden&&document.head?.querySelector&&!document.head.querySelector('link[data-academy-api]')){
+  const hint=document.createElement('link');
+  hint.rel='preconnect';
+  hint.href=new URL(project).origin;
+  hint.crossOrigin='anonymous';
+  hint.setAttribute('data-academy-api','');
+  document.head.append(hint);
+}
 const auth = await loadFragment("auth220.html");
 window.publicLocale90?.bindAuth(auth);
 if(window.academyLocalProfile !== "guest"){
@@ -767,7 +777,37 @@ function applyLive286(owner,old){
   return true;
 }
 // Recheck on return and while any signed-in screen remains visible.
-async function checkDashboard() {
+let archivePoll330;
+export function registerArchivePoll330(owner,prepare){
+  archivePoll330={owner,prepare,retryAt:0};
+}
+async function progressMetadata330(owner,periodic) {
+  const separate=()=>api("/rest/v1/academy_progress?select=revision,modified,owner&owner=eq."+encodeURIComponent(owner));
+  const target=archivePoll330;
+  if(!periodic||target?.owner!==owner||target.retryAt>Date.now())return separate();
+  let ticket;
+  try { ticket=target.prepare(); } catch { return separate(); }
+  if(!ticket)return separate();
+  try {
+    const result=await api("/rest/v1/rpc/academy_poll330",{player:owner,after_seq:ticket.after});
+    if(target!==archivePoll330||owner!==syncOwner||owner!==session?.user?.id||
+       owner!==window.academyLocalProfile||window.inMatch||document.hidden||!navigator.onLine)
+      throw Error("Poll interrupted");
+    if(result?.owner!==owner||result.after!==ticket.after||!Array.isArray(result.rows)||
+       result.rows.length>16||(result.progress!==null&&result.progress?.owner!==owner))
+      throw Error("Unexpected poll response");
+    // Don't hold the profile write lock while a large archive drains.
+    void ticket.accept(result.rows).catch(()=>{});
+    return result.progress ? [result.progress] : [];
+  } catch(error) {
+    target.retryAt=Date.now()+60000;
+    if(error?.status===404&&owner===syncOwner&&session?.user?.id===owner&&
+       owner===window.academyLocalProfile&&!document.hidden&&!window.inMatch&&navigator.onLine)
+      return separate();
+    throw error;
+  }
+}
+async function checkDashboard(periodic=false) {
   if (window.inMatch||syncing||!syncOwner||remote===undefined||!navigator.onLine||document.hidden||
      syncOwner!==session?.user?.id||syncOwner!==window.academyLocalProfile)return;
   const owner = syncOwner;
@@ -777,7 +817,7 @@ async function checkDashboard() {
     // Do not skip reconciliation after a write whose acknowledgement was lost.
     const pending=baselineKey(owner)+":pending246";
     if(old && Number.isSafeInteger(old.revision) && !localStorage.getItem(pending)) {
-      const meta=await api("/rest/v1/academy_progress?select=revision,modified,owner&owner=eq."+encodeURIComponent(owner));
+      const meta=await progressMetadata330(owner,periodic===true);
       if(session?.user?.id!==owner || syncOwner!==owner || window.academyLocalProfile!==owner) return;
       if(Array.isArray(meta) && meta.length===1 && meta[0]?.owner===owner &&
          meta[0].revision===old.revision && (!old.modified || old.modified===meta[0].modified) &&
@@ -803,7 +843,7 @@ window.addEventListener("visit", ({detail}) => {
 });
 setInterval(autoSave, 15000);
 // Metadata only on unchanged accounts. Skip background and competitive play.
-setInterval(()=>{if(!document.hidden&&!window.inMatch&&syncOwner)checkDashboard()},4000);
+setInterval(()=>{if(!document.hidden&&!window.inMatch&&syncOwner)checkDashboard(true)},4000);
 window.addEventListener("focus",checkDashboard);
 window.addEventListener("online",async()=>{
  const id=session?.user?.id;
@@ -856,7 +896,7 @@ async function api(path, body, method = body ? "POST" : "GET") {
     redirect: "error",
     ...(path==="/rest/v1/rpc/academy_board280"&&body?.ticket?{keepalive:true}:{}),
     // A timed-out profile write is reconciled through membership, never replayed.
-    signal: (path==="/rest/v1/rpc/academy_board280" || path==="/rest/v1/rpc/academy_save246" || path==="/rest/v1/rpc/save_academy_v81" || method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
+    signal: (path==="/rest/v1/rpc/academy_poll330" || path==="/rest/v1/rpc/academy_board280" || path==="/rest/v1/rpc/academy_save246" || path==="/rest/v1/rpc/save_academy_v81" || method==="GET" || path==="/rest/v1/rpc/academy_membership" ||
       path==="/rest/v1/rpc/academy_first_profile") && AbortSignal.timeout
       ? AbortSignal.timeout(15000) : undefined,
     headers: {
@@ -868,6 +908,7 @@ async function api(path, body, method = body ? "POST" : "GET") {
     },
     body: JSON.stringify(body),
   });
+  if (r.status===404 && path==="/rest/v1/rpc/academy_poll330")throw Object.assign(Error("Combined poll unavailable"),{status:404});
   if (r.status===401 && path==="/auth/v1/token?grant_type=password")
     throw Error("Check your email and password.");
   if (r.status>=500 || r.status===429)

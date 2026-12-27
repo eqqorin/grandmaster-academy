@@ -170,8 +170,14 @@ function cycle(user, eventKey) {
   const ack = request(user, 'puzzle_save', sync, { op:'puzzle', args:{ owner:user.id, key:eventKey, data:puzzle } },
     v => v.ack === eventKey);
   if (!ack) return false;
-  const pull = request(user, 'puzzle_pull', sync, { op:'pull', args:{ owner:user.id, after:cursor } },
-    v => Array.isArray(v.rows) && v.rows.length === 1 && matches(v.rows[0], puzzle));
+  // Retain the standalone progress read to keep the same request pressure as the baseline.
+  const combined = __ENV.BATCH_POLL === '1';
+  const pull = request(user, 'puzzle_pull', combined ? '/rest/v1/rpc/academy_poll330' : sync,
+    combined ? {player:user.id,after_seq:cursor} : {op:'pull',args:{owner:user.id,after:cursor}},
+    v => (!combined || (v.owner===user.id && v.after===cursor && v.progress &&
+      v.progress.owner===user.id && v.progress.revision===row[0].revision &&
+      Date.parse(v.progress.modified)===Date.parse(row[0].modified))) &&
+      Array.isArray(v.rows) && v.rows.length===1 && matches(v.rows[0],puzzle));
   if (!pull) return false;
   pending = null;
   cursor = pull.rows[0].seq;

@@ -34,6 +34,7 @@ initdb -U "$PGUSER" -D "$work/data" --auth-local=peer --auth-host=scram-sha-256 
 pg_ctl -D "$work/data" -l "$work/postgres.log" -o "-p $PGPORT -c unix_socket_directories='' -c listen_addresses=127.0.0.1 -c max_connections=32 -c shared_buffers=128MB -c log_min_duration_statement=100 -c jit=off" -w start
 pg_started=1
 psql -X -q -v ON_ERROR_STOP=1 -f fixture/schema.sql
+psql -X -q -v ON_ERROR_STOP=1 -f ../../database/poll330.sql
 psql -X -v ON_ERROR_STOP=1 -f fixture/plan.sql > "$out/plan.txt"
 export FIXTURE_KEY="fixture-$("$python" -c 'import secrets; print(secrets.token_hex(16))')"
 export LOAD_TARGET=fixture PROFILE="$mode"
@@ -42,7 +43,7 @@ pid=$!
 for step in {1..100}; do grep -q '^READY' "$out/adapter.log" && break; sleep 0.1; done
 grep -q '^READY' "$out/adapter.log" || { cat "$out/adapter.log"; exit 1; }
 status=0
-env -i PATH="$PATH" HOME="$work" LOAD_TARGET=fixture PROFILE="$mode" PLAYERS="${PLAYERS:-500}" FIXTURE_KEY="$FIXTURE_KEY" \
+env -i PATH="$PATH" HOME="$work" LOAD_TARGET=fixture PROFILE="$mode" PLAYERS="${PLAYERS:-500}" BATCH_POLL="${BATCH_POLL:-1}" FIXTURE_KEY="$FIXTURE_KEY" \
   k6 run --quiet --no-usage-report --address '' --no-color --summary-export "$out/summary.json" supabase-load-test.js \
   | tee "$out/k6.log" || status=$?
 kill -TERM "$pid"

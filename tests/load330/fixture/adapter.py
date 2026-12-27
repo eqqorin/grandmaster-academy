@@ -51,6 +51,9 @@ async def query(conn, owner, op, args):
             "SELECT set_config('request.jwt.claims',%s,true); ")
     params = (json.dumps(claims),)
     if op == "get": stmt, params = stmt + sql_get, params + (owner,)
+    elif op == "poll":
+        stmt += "SELECT public.academy_poll330(%s::uuid,%s::bigint)"
+        params += (owner,args["after_seq"])
     elif op == "role_check":
         stmt += "SELECT current_user, row_security_active('public.academy_progress'), auth.uid()"
     else: stmt, params = stmt + sql_rpc, params + (op, Json(args))
@@ -66,6 +69,9 @@ async def dispatch(method, path, headers, body):
     owner = f"00000000-0000-4000-8000-{int(actor[1]):012d}"
     if method == 'GET' and path == '/rest/v1/academy_progress?select=revision,modified,owner&owner=eq.' + owner:
         op, args = "get", {}
+    elif method == 'POST' and path == '/rest/v1/rpc/academy_poll330':
+        op, args = 'poll', json.loads(body)
+        if args.get('player') != owner or type(args.get('after_seq')) is not int: return 400, {}
     elif method == 'POST' and path == '/rest/v1/rpc/academy_sync246':
         msg = json.loads(body)
         op, args = msg['op'], msg['args']
@@ -103,6 +109,7 @@ async def dispatch(method, path, headers, body):
         pool.put_nowait(conn)
 
 async def handle(reader, writer):
+    stats['http_connections'] = stats.get('http_connections',0) + 1
     try:
         while True:
             raw = await asyncio.wait_for(reader.readuntil(b'\r\n\r\n'),15)
