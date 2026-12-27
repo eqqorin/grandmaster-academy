@@ -37,8 +37,9 @@ echo "Available CPU cores: $(nproc)"
 docker exec -e KONG_NGINX_MAIN_WORKER_PROCESSES=2 -e KONG_NGINX_WORKER_PROCESSES=2 -e KONG_NGINX_EVENTS_WORKER_CONNECTIONS=8192 \
   -e KONG_NGINX_MAIN_WORKER_RLIMIT_NOFILE=8192 "$kong" kong reload > reload.txt
 echo "Load test gateway"
-gateway_config
-gateway_config | grep -Eq '^[[:space:]]*worker_processes[[:space:]]+2;' || {
+applied_config=$(gateway_config)
+printf '%s\n' "$applied_config"
+grep -Eq '^[[:space:]]*worker_processes[[:space:]]+2;' <<< "$applied_config" || {
   echo 'The disposable gateway did not apply the requested worker count.'
   exit 4
 }
