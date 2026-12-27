@@ -196,7 +196,7 @@ module.exports = async function homepage(browser, width) {
     const authTheme=async control=>{
       const row=await require('./theme271.cjs').inspect(page,'#access90','Guest '+control);
       assert.match(row.title,/GM268Serif/);
-      assert.ok(await page.locator(control).evaluate(b=>getComputedStyle(b).backgroundImage.includes('linear-gradient') && getComputedStyle(b).color==='rgb(33, 24, 9)'),control+' Academy action');
+      assert.ok(await page.locator(control).evaluate(b=>getComputedStyle(b).backgroundImage==='none' && getComputedStyle(b).backgroundColor==='rgb(16, 88, 68)' && getComputedStyle(b).color==='rgb(255, 255, 255)'),control+' Academy action');
     };
     await page.locator('#access90[open] #years131').waitFor();
     await authTheme('#ageGate131 button');

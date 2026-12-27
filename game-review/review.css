@@ -33,8 +33,8 @@ button:enabled:not(.sq):hover{border-color:var(--link)}
 #files,#ranks{position:absolute;font:700 12px/1 AcademySans,system-ui,sans-serif;letter-spacing:0;color:var(--tone);display:grid;place-items:center;pointer-events:none;white-space:pre}
 #files{left:20px;right:0;top:100%;margin-top:-14px;grid-template-columns:repeat(8,1fr)}
 #ranks{left:0;top:0;bottom:20px;grid-template-rows:repeat(8,1fr)}
-.sq{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:#f1dfbd;touch-action:manipulation;user-select:none}
-.sq.dark{background:#ae8864}
+.sq{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:var(--gm-light,#f5ecd8);touch-action:manipulation;user-select:none}
+.sq.dark{background:var(--gm-dark,#587b67)}
 .sq>svg{width:94%;height:94%;pointer-events:none}
 .sq.chosen,.sq.played{background:#f7e471}
 .sq.dark.chosen,.sq.dark.played{background:#cab342}

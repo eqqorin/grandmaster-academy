@@ -30,7 +30,7 @@ module.exports=async function quickPlay(browser){
     assert.equal(await page.locator('.tools .tool').count(),3);
     assert.equal(await page.locator('.paths a').count(),3);
     await page.evaluate(()=>document.fonts.ready.then(()=>true));
-    for(const [width,height] of [[360,800],[375,812],[390,844],[430,932],[1440,900]]){
+    for(const [width,height] of [[360,800],[375,812],[390,844],[430,932],[740,844],[768,1024],[820,1180],[1024,768],[1280,720],[1440,900]]){
       await page.setViewportSize({width,height});
       const dim=await board.boundingBox();
       assert.ok(dim.y+dim.height<=height+0.01,width+' board below the fold');
@@ -40,7 +40,18 @@ module.exports=async function quickPlay(browser){
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.ok(await page.locator('#start').isVisible());
     }
+    await page.setViewportSize({width:320,height:568});
+    const fit=page.getByRole('checkbox',{name:'Fit board'});
+    assert.equal((await board.boundingBox()).width,352,'Full-size targets by default');
+    await fit.check();
+    assert.ok(await board.evaluate(b=>b.parentElement.scrollWidth<=b.parentElement.clientWidth),'All eight files fit');
+    assert.equal(await board.locator('button').count(),64);
+    assert.ok(await page.locator('#right').isHidden());
+    await fit.uncheck();
+    assert.ok(await page.locator('#right').isVisible());
+    assert.equal((await board.boundingBox()).width,352);
     await page.setViewportSize({width:390,height:844});
+    await page.evaluate(()=>scrollTo(0,0));
     await page.locator('#openNav').tap();
     await page.locator('#learn summary').tap();
     await page.keyboard.press('Escape');

@@ -59,6 +59,7 @@ body #fair126 .content115 :is(button,select){background:var(--soft94,var(--ui-bg
 .info131 a,.rules131 a,.affirm131 a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .info131 a{padding-block:8px;text-decoration-color:transparent}
 .info131 a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+#landing86 .linkRows136{width:min(100%,455px);border-top:1px solid var(--rule);margin-top:10px;padding-top:4px;container-type:inline-size}
 #landing86 .info131,.social136{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;font-size:14px;line-height:1.4;color:var(--cream,inherit)}
 .social136{column-gap:10px}
 #landing86 .social136{justify-content:space-between}
@@ -68,6 +69,9 @@ body #fair126 .content115 :is(button,select){background:var(--soft94,var(--ui-bg
 #landing86 .linkRows136 a:hover,footer .social136 a:hover{color:var(--gold,var(--ui-accent));text-decoration:underline;text-underline-offset:4px}
 #landing86 .linkRows136 a:focus-visible,footer .social136 a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 footer .social136{justify-content:center;margin:5px auto 0;font-size:13px}
+@media(max-width:730px){#landing86 .linkRows136{margin-inline:auto}
+#landing86 .linkRows136 [role=navigation]{justify-content:center}
+}
 @container (max-width:444px){#landing86 .social136{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:0;font-size:12px}
 #landing86 .social136 a{flex-direction:column;gap:3px;min-height:52px;padding-inline:2px}
 #landing86 .info131{column-gap:14px}

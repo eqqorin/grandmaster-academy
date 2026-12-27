@@ -142,7 +142,7 @@
   function theme(mode){
     document.body.dataset.publicTheme=mode;
     label(el("theme90"),mode==="dark"?"light":"dark");
-    document.querySelector('meta[name="theme-color"]').content="#0d0d0c";
+    document.querySelector('meta[name="theme-color"]').content="#fafaf6";
   }
   theme(get("theme")==="dark"?"dark":"light");
   el("theme90").onclick=()=>{

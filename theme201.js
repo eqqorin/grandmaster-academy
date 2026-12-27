@@ -4,7 +4,7 @@ function applyTheme201(){
   try{mode=localStorage.getItem("gm-ui-mode")||"light"}catch{}
   document.documentElement.dataset.theme201=mode==="light"?"light":"dark";
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content="#0d0d0c";
+  if(meta)meta.content="#fafaf6";
 }
 applyTheme201();
 window.addEventListener("pageshow",applyTheme201);

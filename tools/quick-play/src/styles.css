@@ -664,7 +664,10 @@ dialog textarea {
     left: 0;
     right: 0;
     top: 100%;
-    padding: 12px 5%;
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 5% calc(12px + env(safe-area-inset-bottom));
     background: white;
     gap: 3px;
     box-shadow: 0 12px 18px #11282214;
@@ -911,9 +914,106 @@ dialog textarea {
     font-size: 13px;
   }
 }
+/* Keep the board beside the introduction on tablets and landscape phones. */
+@media (min-width: 740px) and (max-width: 870px) {
+  .hero {
+    width: 96%;
+    grid-template-columns: minmax(0, 1fr) minmax(378px, 51%);
+    gap: 14px;
+  }
+  .pitch {
+    text-align: left;
+  }
+  h1 {
+    font-size: 5.5vw;
+  }
+  .actions {
+    justify-content: start;
+  }
+  .actions button {
+    padding-inline: 8px;
+    font-size: 16px;
+    gap: 6px;
+  }
+  #start span span {
+    font-size: 14px;
+  }
+}
+@media (min-width: 611px) and (max-width: 739px) {
+  .hero {
+    padding-block: 14px;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 38px;
+    margin-block: 12px 8px;
+  }
+  .actions {
+    grid-auto-flow: column;
+    margin-top: 12px;
+  }
+  .panel {
+    width: clamp(378px, 100svh - 520px, 510px);
+  }
+}
+@media (min-width: 740px) and (max-height: 800px) {
+  .hero {
+    padding-block: 2svh;
+  }
+  h1 {
+    font-size: min(5.5vw, 9svh + 8px);
+    margin-block: 18px 12px;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  .controls {
+    margin-block: 8px;
+  }
+  .tabs button {
+    min-height: 48px;
+  }
+}
+@media (max-width: 610px) and (max-height: 740px) {
+  .hero {
+    gap: 0;
+    padding-top: 6px;
+  }
+  h1 {
+    font-size: 30px;
+    margin-block: 8px;
+  }
+  .actions {
+    margin-top: 0;
+  }
+  .controls {
+    margin-block: 5px;
+  }
+}
 @media (max-width: 353px) {
   #mobileScroll {
     display: flex;
+    font-size: 14px;
+  }
+  .board-fit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 6px;
+    font-weight: 650;
+    cursor: pointer;
+    accent-color: var(--color-pine);
+  }
+  .board-fit input {
+    width: 18px;
+    height: 18px;
+  }
+  #activity:has(.board-fit input:checked) #board {
+    min-width: 0;
+  }
+  #mobileScroll:has(input:checked) button {
+    visibility: hidden;
   }
   .scroller {
     border-radius: 0;

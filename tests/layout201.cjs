@@ -48,8 +48,8 @@ module.exports=async(page,w,fit,errors,role)=>{
       assert.equal(await page.locator("#adminPanel").count(),0,id+" regular user");
       const row=await page.evaluate(inspect,id);
       const tab=await theme(page,'#'+id,mode+' '+id);
-      assert.equal(tab.bar,'rgb(13, 13, 12)',id+' Academy header');
-      assert.equal(row.surface.split('/')[0],mode==='light'||id==='home'?'faf8f2':'151411',id+' workspace palette');
+      assert.equal(tab.bar,'rgb(250, 250, 246)',id+' Academy header');
+      assert.equal(row.surface.split('/')[0],mode==='light'||id==='home'?'fafaf6':'10241e',id+' workspace palette');
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
       if((w===390||w===1440)&&row.visible){
@@ -74,7 +74,7 @@ module.exports=async(page,w,fit,errors,role)=>{
       row.id=path;
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
-      assert.equal(row.surface.split('/')[0],mode==='light'?'faf8f2':'151411');
+      assert.equal(row.surface.split('/')[0],mode==='light'?'fafaf6':'10241e');
     }
   }
   if(full)await directory(page,w,true);

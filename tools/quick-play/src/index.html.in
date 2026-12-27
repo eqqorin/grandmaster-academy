@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f8f8f3" />
+    <meta name="theme-color" content="#fafaf6" />
     <title>Play 1v1 Chess &amp; Review Your Games | GM Academy</title>
     <meta name="description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
     <link rel="canonical" href="https://gmacademy.app/" />
@@ -112,7 +112,9 @@
               <div id="board" role="grid" aria-label="Chessboard" aria-describedby="instructions"></div>
             </div>
             <div id="mobileScroll" class="justify-between">
-              <button id="left">← Left files</button><button id="right">Right files →</button>
+              <button id="left">← Left files</button>
+              <label class="board-fit"><input type="checkbox" /> Fit board</label>
+              <button id="right">Right files →</button>
             </div>
             <div class="under">
               <span id="message" role="status" aria-live="polite"></span>

@@ -1,4 +1,4 @@
-#landing86 :is(#academy268,#final268) { --a268-ink:#151512;--a268-paper:#faf8f2;--a268-gold:#e8be78;--a268-deep:#855d25;--a268-line:#dcd7cb;--a268-serif:GM268Serif,Georgia,serif;--a268-bar:80px; }
+#landing86 :is(#academy268,#final268) { --a268-ink:var(--gm-text);--a268-paper:var(--gm-paper);--a268-gold:var(--gm-deep);--a268-deep:var(--gm-deep);--a268-line:var(--gm-rule);--a268-serif:GM268Serif,Georgia,serif;--a268-bar:80px; }
 #landing86 :is(#academy268,#final268) * { box-sizing:border-box }
 #landing86 :is(#academy268,#final268) { margin:0;overflow-wrap:normal;background:var(--a268-paper);color:var(--a268-ink);font:400 1rem/1.55 GM268Sans,Arial,sans-serif }
 #landing86 :is(#academy268,#final268) button:not(:where(#challenge240 *)),
@@ -22,7 +22,7 @@
 #landing86 :is(#academy268,#final268) .skip { position:fixed;z-index:99;top:-200px;left:1rem;background:white;padding:1rem }
 #landing86 :is(#academy268,#final268) .skip:focus { top:1rem }
 #landing86 :is(#academy268,#final268) .shell { width:min(86.5%,1340px);margin:auto }
-#landing86 :is(#academy268,#final268) .mast { background:#0d0d0c;color:#faf9f5;position:sticky;top:0;z-index:12;border-bottom:1px solid #ffffff1a }
+#landing86 :is(#academy268,#final268) .mast { background:var(--gm-text);color:#faf9f5;position:sticky;top:0;z-index:12;border-bottom:1px solid #ffffff1a }
 #landing86 :is(#academy268,#final268) .bar,
 #landing86 :is(#academy268,#final268) .brand,
 #landing86 :is(#academy268,#final268) nav,
@@ -67,17 +67,17 @@
 #landing86 :is(#academy268,#final268) h1:not(:where(#challenge240 *)) { font-size:clamp(3.6rem,5.82vw,5.75rem)!important;margin:29px 0 17px;line-height:1.035!important;white-space:nowrap;letter-spacing:-.047em!important }
 #landing86 :is(#academy268,#final268) em:not(:where(#challenge240 *)) { font-style:italic;font-weight:420;color:var(--a268-deep) }
 #landing86 :is(#academy268,#final268) h1 em { color:var(--a268-gold)!important }
-#landing86 :is(#academy268,#final268) .intro p { color:#d6d5d1;font-size:clamp(1.06rem,1.35vw,1.25rem);line-height:1.6;max-width:min(44vw,550px);text-wrap:pretty }
+#landing86 :is(#academy268,#final268) .intro p { color:var(--gm-muted);font-size:clamp(1.06rem,1.35vw,1.25rem);line-height:1.6;max-width:min(44vw,550px);text-wrap:pretty }
 #landing86 :is(#academy268,#final268) .actions { gap:15px;flex-wrap:wrap }
 #landing86 :is(#academy268,#final268) .intro .actions { margin-top:32px }
 #landing86 :is(#academy268,#final268) .cta { border:1px solid transparent;border-radius:8px;min-height:54px;justify-content:center;gap:10px;font-weight:650;font-size:1rem;padding:13px 28px;line-height:1.3;transition:background .2s,color .2s,border .2s,transform .2s }
 #landing86 :is(#academy268,#final268) .cta:active { transform:translateY(1px) }
-#landing86 :is(#academy268,#final268) .gold { color:#19130c;background:linear-gradient(105deg,#f2d099,#e7b76b);border-color:#ebc789 }
-#landing86 :is(#academy268,#final268) .gold:hover { background:#f8dca6 }
+#landing86 :is(#academy268,#final268) .gold { color:white;background:var(--gm-btn);border-color:var(--gm-btn) }
+#landing86 :is(#academy268,#final268) .gold:hover { background:#0a4132 }
 #landing86 :is(#academy268,#final268) .glass { border-color:#ffffff5e;background:#14141355;color:#f8f7f5;font-weight:550 }
 #landing86 :is(#academy268,#final268) .glass:hover { border-color:var(--a268-gold);background:#262219 }
 #landing86 :is(#academy268,#final268) .glass svg { width:20px;height:20px }
-#landing86 :is(#academy268,#final268) .benefits { margin-top:23px;gap:23px;color:#d4d2ce;list-style:none;font-size:.9rem;letter-spacing:.005em }
+#landing86 :is(#academy268,#final268) .benefits { margin-top:23px;gap:23px;color:var(--gm-muted);list-style:none;font-size:.9rem;letter-spacing:.005em }
 #landing86 :is(#academy268,#final268) .benefits li { gap:6px }
 #landing86 :is(#academy268,#final268) .benefits svg { width:17px;height:17px;color:var(--a268-gold);stroke-width:2.5 }
 #landing86 :is(#academy268,#final268) .curriculum { text-align:center;padding:clamp(54px,4.55vw,80px) 0 clamp(68px,6vw,104px) }
@@ -87,7 +87,7 @@
 #landing86 :is(#academy268,#final268) h2:not(:where(#challenge240 *)) { font-size:clamp(2.75rem,4.25vw,4.55rem)!important;margin-top:18px }
 #landing86 :is(#academy268,#final268) h3:not(:where(#challenge240 *)),
 #landing86 :is(#academy268,#final268) .subject { font-size:clamp(1.5rem,1.85vw,1.9rem)!important;letter-spacing:-.03em!important;font-weight:550!important }
-#landing86 :is(#academy268,#final268) .instruction { margin-top:10px;color:#5c5951 }
+#landing86 :is(#academy268,#final268) .instruction { margin-top:10px;color:var(--gm-muted) }
 #landing86 :is(#academy268,#final268) .subjects { display:grid;grid-template-columns:repeat(5,1fr);margin:36px -16px 0 }
 #landing86 :is(#academy268,#final268) .subjects button { padding:0 clamp(12px,1.55vw,30px);display:flex;flex-direction:column;align-items:center;position:relative;line-height:1.55 }
 #landing86 :is(#academy268,#final268) .subjects button+button { border-left:1px solid var(--a268-line) }
@@ -103,24 +103,24 @@
 #landing86 :is(#academy268,#final268) .a3 { clip-path:inset(0 3.4% 0 0) }
 #landing86 :is(#academy268,#final268) .subjects button:hover .art { transform:translateY(-5px) }
 #landing86 :is(#academy268,#final268) .subjects button:hover .subject,
-#landing86 :is(#academy268,#final268) .subjects button[aria-pressed=true] .subject { color:var(--a268-deep)!important;text-decoration:underline;text-decoration-color:#ceaa72;text-decoration-thickness:1px;text-underline-offset:5px }
+#landing86 :is(#academy268,#final268) .subjects button[aria-pressed=true] .subject { color:var(--a268-deep)!important;text-decoration:underline;text-decoration-color:var(--gm-deep);text-decoration-thickness:1px;text-underline-offset:5px }
 #landing86 :is(#academy268,#final268) .subject { display:block;margin:21px 0 10px }
-#landing86 :is(#academy268,#final268) .subjects button span:last-child { color:#5c5951;text-wrap:pretty }
+#landing86 :is(#academy268,#final268) .subjects button span:last-child { color:var(--gm-muted);text-wrap:pretty }
 #landing86 :is(#academy268,#final268) #gm-lesson { background:#181918;color:#fffdf7 }
 #landing86 :is(#academy268,#final268) .play,
 #landing86 :is(#academy268,#final268) .spread { display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:10%;padding:clamp(68px,7vw,120px) 0 }
 #landing86 :is(#academy268,#final268) .play { max-width:1110px;gap:6% }
 #landing86 :is(#academy268,#final268) .brief>p,
-#landing86 :is(#academy268,#final268) .spread>div>p { font-size:1.13rem;line-height:1.65;color:#55544d;margin-top:16px;max-width:470px }
+#landing86 :is(#academy268,#final268) .spread>div>p { font-size:1.13rem;line-height:1.65;color:var(--gm-muted);margin-top:16px;max-width:470px }
 #landing86 :is(#academy268,#final268) .brief>p,
-#landing86 :is(#academy268,#final268) .brief .task p { color:#d4d2cc }
+#landing86 :is(#academy268,#final268) .brief .task p { color:var(--gm-muted) }
 #landing86 :is(#academy268,#final268) .task { margin:28px 0 26px;border-left:2px solid var(--a268-gold);padding-left:17px }
 #landing86 :is(#academy268,#final268) .task strong { font-weight:600;color:var(--a268-gold);display:block;margin-bottom:4px }
 #landing86 :is(#academy268,#final268) .task p { min-height:3.1em;max-width:390px }
 #landing86 :is(#academy268,#final268) .chess { justify-self:end;width:min(100%,478px);padding:8px;border-radius:8px;background:#624c36;box-shadow:0 18px 65px #0005 }
 #landing86 :is(#academy268,#final268) #gm-board { aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);overflow:hidden;border-radius:3px;touch-action:none;user-select:none;-webkit-user-select:none;container-type:inline-size }
 #landing86 :is(#academy268,#final268) .square268 { min-height:0;min-width:0;width:100%;height:100%;padding:0;position:relative;display:grid;place-items:center;background:#eedec5;color:#745840;touch-action:none;border-radius:0 }
-#landing86 :is(#academy268,#final268) .square268.dark { background:#a47a59;color:#fff2d5 }
+#landing86 :is(#academy268,#final268) .square268.dark { background:var(--gm-dark);color:#fff2d5 }
 #landing86 :is(#academy268,#final268) .square268[data-r]::before,
 #landing86 :is(#academy268,#final268) .square268[data-f]::after { position:absolute;font-size:max(9px,2.6cqw);line-height:1;font-weight:700;z-index:2 }
 #landing86 :is(#academy268,#final268) .square268[data-r]::before { content:attr(data-r);top:2px;left:2px }
@@ -135,7 +135,7 @@
 #landing86 :is(#academy268,#final268) .ghost { position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);stroke:none }
 #landing86 :is(#academy268,#final268) #gm-students .spread { align-items:start }
 #landing86 :is(#academy268,#final268) #gm-students h2 { font-size:clamp(3.2rem,5.1vw,5.4rem)!important;margin-top:25px }
-#landing86 :is(#academy268,#final268) .spread>div>.note { font-size:.935rem;color:#6e675d }
+#landing86 :is(#academy268,#final268) .spread>div>.note { font-size:.935rem;color:var(--gm-muted) }
 #landing86 :is(#academy268,#final268) details { border-bottom:1px solid var(--a268-line);padding:0 0 20px }
 #landing86 :is(#academy268,#final268) details:not([open]) { padding:0 }
 #landing86 :is(#academy268,#final268) details:first-of-type { border-top:1px solid var(--a268-line) }
@@ -144,14 +144,14 @@
 #landing86 :is(#academy268,#final268) summary::after { content:'+';font:300 1.7rem/1 GM268Sans;color:var(--a268-deep);margin-top:-5px }
 #landing86 :is(#academy268,#final268) details[open] summary::after { content:'−' }
 #landing86 :is(#academy268,#final268) details p,
-#landing86 :is(#academy268,#final268) .path p { color:#55544d;margin-bottom:12px }
-#landing86 :is(#academy268,#final268) .inline { color:#785017;font-weight:650;border-bottom:1px solid #9c7e52 }
-#landing86 :is(#academy268,#final268) #gm-approach { background:#f0ebe0 }
+#landing86 :is(#academy268,#final268) .path p { color:var(--gm-muted);margin-bottom:12px }
+#landing86 :is(#academy268,#final268) .inline { color:var(--gm-deep);font-weight:650;border-bottom:1px solid var(--gm-deep) }
+#landing86 :is(#academy268,#final268) #gm-approach { background:var(--gm-tint) }
 #landing86 :is(#academy268,#final268) #gm-approach .spread { align-items:start }
 #landing86 :is(#academy268,#final268) .path { list-style:none;border-left:1px solid #c2af91;padding-left:34px }
 #landing86 :is(#academy268,#final268) .path li { position:relative }
 #landing86 :is(#academy268,#final268) .path li+li { margin-top:35px }
-#landing86 :is(#academy268,#final268) .path li:before { position:absolute;content:'';width:10px;height:10px;background:#ae7f39;transform:rotate(45deg);top:6px;left:-40px;outline:5px solid #f0ebe0 }
+#landing86 :is(#academy268,#final268) .path li:before { position:absolute;content:'';width:10px;height:10px;background:var(--gm-deep);transform:rotate(45deg);top:6px;left:-40px;outline:5px solid var(--gm-tint) }
 #landing86 :is(#academy268,#final268) .path p { margin:7px 0 0 }
 #landing86 :is(#academy268,#final268) .final { background:#111210;color:var(--a268-paper) }
 #landing86 :is(#academy268,#final268) .final { text-align:center;padding:80px 0 }
@@ -161,13 +161,13 @@
 #landing86 :is(#academy268,#final268) dialog .close { color:var(--a268-ink);position:absolute;right:10px;top:12px }
 #landing86 :is(#academy268,#final268) dialog h2 { font-size:2.5rem!important;margin-top:22px }
 #landing86 :is(#academy268,#final268) dialog p,
-#landing86 :is(#academy268,#final268) .levels span { color:#5d5951 }
+#landing86 :is(#academy268,#final268) .levels span { color:var(--gm-muted) }
 #landing86 :is(#academy268,#final268) .levels { display:grid;gap:10px;margin:20px 0 }
 #landing86 :is(#academy268,#final268) .levels button { text-align:left;border:1px solid #ccc2ae;padding:13px 16px;border-radius:8px }
-#landing86 :is(#academy268,#final268) .levels button:hover { background:#f1e9d8;border-color:#966526 }
+#landing86 :is(#academy268,#final268) .levels button:hover { background:var(--gm-tint);border-color:var(--gm-deep) }
 #landing86 :is(#academy268,#final268) .levels span,
 #landing86 :is(#academy268,#final268) dialog small { display:block;font-size:.94rem }
-#landing86 :is(#academy268,#final268) dialog small { text-align:center;color:#676256;margin-top:9px;font-size:.85rem }
+#landing86 :is(#academy268,#final268) dialog small { text-align:center;color:var(--gm-muted);margin-top:9px;font-size:.85rem }
 @media(min-width:1650px){#landing86 :is(#academy268,#final268) .photo { background-size:auto 100%;background-position:50%;mask-image:linear-gradient(to right,transparent,black calc(50% - 770px),black calc(50% + 700px),transparent calc(50% + 802px)) }
 }
 @media(max-width:1120px){#landing86 :is(#academy268,#final268) .shell { width:90% }
@@ -277,7 +277,7 @@
 #landing86 #academy268 .intro h1 em { color:var(--a268-gold)!important;font-style:italic!important }
 #landing86 #academy268 .intro h1 { max-width:100% }
 #landing86 #academy268 #gm-menu { min-width:44px }
-#landing86 #academy268 #login86 { font-weight:600;white-space:nowrap;min-width:44px;color:#faf8f2 }
+#landing86 #academy268 #login86 { font-weight:600;white-space:nowrap;min-width:44px;color:var(--gm-paper) }
 #landing86 #academy268 .levels button { width:100%;display:block;white-space:normal }
 #landing86 #academy268 .levels button strong { display:block }
 #landing86 #academy268 .subjects button { justify-content:start;white-space:normal }
@@ -285,7 +285,7 @@
 #landing86 #academy268 #gm-board { width:100%;min-width:0;max-width:none }
 #landing86 #academy268 #gm-board button { min-height:0;max-height:none;min-width:0;border:0;touch-action:none;outline-offset:-3px }
 #landing86 #academy268 .brief .task { min-height:92px }
-#landing86 #academy268 .audiences a { color:#79511b }
+#landing86 #academy268 .audiences a { color:var(--gm-deep) }
 #landing86 #academy268 .intro .cta { white-space:nowrap }
 #landing86 #academy268 .intro .actions { max-width:100% }
 #landing86 #academy268 #gm-title { text-align:inherit }
@@ -299,7 +299,7 @@
 #landing86 #academy268 .path li { padding:0 }
 #landing86 #academy268 .path h3 { margin-block:0 }
 #landing86 #academy268 .levels button:focus-visible { outline-offset:2px }
-#landing86 #academy268 .gold:hover,#landing86 #final268 .gold:hover {color:#19130c}
+#landing86 #academy268 .gold:hover,#landing86 #final268 .gold:hover {color:white}
 #landing86 #academy268 #gm-join {min-height:44px}
 #landing86 #study268 { background:var(--paper);padding-block:0 44px }
 #landing86 #study268 .practice268 { text-align:center;padding:44px 0 0 }
@@ -329,9 +329,9 @@
 #landing86 #bar90 .options90 {display:flex;gap:5px}
 #landing86 #bar90 button {min-width:44px}
 #landing86 #bar90 .links86,#landing86 .academyFooter {font-family:GM268Sans,system-ui,sans-serif}
-body[data-public-theme=light] #landing86 #academy268 :is(.mast,#gm-navigation) {background:#f9f7f0;color:#221f1b;border-color:#d8d2c8}
+body[data-public-theme=light] #landing86 #academy268 :is(.mast,#gm-navigation) {background:var(--gm-paper);color:#221f1b;border-color:var(--gm-rule)}
 body[data-public-theme=light] #landing86 #academy268 :is(.brand,#login86,#gm-menu,#gm-navigation a) {color:#221f1b}
-body[data-public-theme=light] #landing86 #academy268 #gm-navigation a[aria-current] {color:#80581e}
+body[data-public-theme=light] #landing86 #academy268 #gm-navigation a[aria-current] {color:var(--gm-deep)}
 
 /* During an experiment, the existing public challenge shares the opening screen.
    In the standard layout the same board is mounted by the puzzle dialog. */
@@ -394,7 +394,7 @@ html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-widt
 #landing86 #academy268 #gm-navigation summary:after{content:'';border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;width:7px;height:7px;transform:translateY(-2px) rotate(45deg)}
 #landing86 #academy268 #gm-navigation .more div{position:absolute;background:#1b1a18;left:-22px;top:100%;width:220px;padding:12px 20px;border-radius:8px;box-shadow:0 16px 28px #0003;border:1px solid #ffffff26}
 #landing86 #academy268 #gm-navigation .more a{display:block;min-height:44px}
-#landing86 #academy268 .intro .benefits{color:#d0c8bb;line-height:1.5}
+#landing86 #academy268 .intro .benefits{color:var(--gm-muted);line-height:1.5}
 #landing86 #academy268 .intro #promise240:has(>span){letter-spacing:-.04em}
 #landing86 #academy268 .intro #promise240 em{letter-spacing:-.036em}
 #landing86 #academy268 .targets272{position:relative}
@@ -413,8 +413,8 @@ html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-widt
 #landing86 #academy268 .levels272 h2{margin:18px 0 0}
 #landing86 #academy268 .levelList272{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:34px 0}
 #landing86 #academy268 .levelList272 h3{font:560 1.8rem/1.14 var(--a268-serif);letter-spacing:-.03em}
-#landing86 #academy268 .levelList272 p{margin:12px 0;color:#575248}
-#landing86 #academy268 :is(.levels272,.spread) .inline{display:inline-block;margin-top:14px;color:#80551d;border-bottom:0;text-decoration:underline;text-underline-offset:5px;font-weight:650}
+#landing86 #academy268 .levelList272 p{margin:12px 0;color:var(--gm-muted)}
+#landing86 #academy268 :is(.levels272,.spread) .inline{display:inline-block;margin-top:14px;color:var(--gm-deep);border-bottom:0;text-decoration:underline;text-underline-offset:5px;font-weight:650}
 #landing86 #final268 .final p{margin:15px auto 0;color:#e3ded7;font-size:1.08rem}
 @media(max-width:1120px){#landing86 #academy268 #gm-navigation{gap:16px}}
 @media(max-width:940px){
@@ -433,8 +433,8 @@ html:not(:lang(en)) #landing86 #academy268 .hero h1 {white-space:normal;max-widt
  #landing86 #academy268 .intro .actions .cta{padding-inline:10px;font-size:.825rem}
  #landing86 #academy268 .brief .actions .cta{padding-inline:7px;font-size:.83rem}
 }
-body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more div{background:#f9f7f0;border-color:#d8d2c8}
-body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more a:hover{color:#80581e;text-decoration:underline}
+body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more div{background:var(--gm-paper);border-color:var(--gm-rule)}
+body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more a:hover{color:var(--gm-deep);text-decoration:underline}
 
 /* The app's scrolling tab strip rules must not clip the public More menu. */
 #landing86 #academy268 #gm-navigation { margin-block:0;overflow-x:visible;overflow-y:visible }
@@ -472,3 +472,22 @@ body[data-public-theme=light] #landing86 #academy268 #gm-navigation .more a:hove
  #landing86 #academy268 #gm-feedback{order:2}
  #landing86 #academy268 #gm-lesson .chess{width:min(100%,max(236px,46svh))}
 }
+
+/* The legacy lesson entry shares Quick Play's typography and board palette. */
+#landing86 #academy268 .mast,
+#landing86 #academy268 #gm-navigation,
+#landing86 #academy268 #gm-navigation .more div,
+#landing86 #academy268 .hero:has(#challenge240[data-layout]),
+#landing86 #academy268 #gm-lesson,
+#landing86 #final268 .final{
+ background:var(--gm-paper);color:var(--gm-text);border-color:var(--gm-rule)
+}
+#landing86 #academy268 :is(.brand,#login86,#gm-menu,#gm-navigation a),
+#landing86 #academy268 #gm-lesson :is(.task p,.extras272,.extras272 button),
+#landing86 #final268 .final p{color:var(--gm-text)}
+#landing86 #academy268 .cta.glass{color:var(--gm-deep);border-color:#99ada1;background:white}
+#landing86 #academy268 .cta.glass:hover{background:var(--gm-tint)}
+#landing86 #academy268 .chess{background:white;border:1px solid var(--gm-rule);border-radius:14px;box-shadow:0 8px 24px #14292312}
+#landing86 #academy268 #challenge240 #inline240{background:var(--panel);border:1px solid var(--rule);border-radius:16px}
+#landing86 #academy268 #gm-promote button{background:var(--gm-btn);color:white}
+#landing86 #academy268 #gm-menu[aria-expanded=true]{background:var(--gm-tint)}
