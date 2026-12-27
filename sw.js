@@ -10,7 +10,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
   "quick/drills338.js",
-  "academy-shell.html", "quick/home.js", "quick/site.css", "quick/knight.svg", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
+  "academy-shell.html", "quick/home.js", "quick/site.css", "quick/knight.svg", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2", "quick/intro.woff2",
   "gm-stockfish.js",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
@@ -101,7 +101,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
-  "academy-shell.html", "quick/home.js", "quick/site.css", "quick/knight.svg", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
+  "academy-shell.html", "quick/home.js", "quick/site.css", "quick/knight.svg", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2", "quick/intro.woff2",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "activity.js", // Refresh the post-match invitation handler with this worker.
   "fit203.js","fit203.css", // Refresh the mobile match controls for returning players.

@@ -248,9 +248,12 @@ test('Quick Play is the public root and its scripts are available offline', asyn
   const publicHome=read('index.html');
   assert.equal((publicHome.match(/<section\s/g)||[]).length,3);
   assert.doesNotMatch(publicHome,/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90|landing86)"/);
-  for(const name of ['quick/site.css','quick/dispatch.js','quick/home.js']){
+  for(const name of ['quick/site.css','quick/dispatch.js','quick/home.js','quick/intro.woff2']){
     assert.ok(publicHome.includes(name)&&installed.includes(name),name);
   }
+  const intro=readFileSync(new URL('../quick/intro.woff2', import.meta.url));
+  assert.equal(intro.toString('ascii',0,4),'wOF2');
+  assert.ok(intro.length<8192 && !publicHome.includes('quick/italic.woff2'),'Keep the full italic font off the homepage preload list');
   for(const name of ['academy-shell.html','quick/restore.js','quick/member.js']) assert.ok(installed.includes(name),name);
   for(const name of ['quick/session','quick/claim','quick/library','quick/live']) assert.ok(!installed.includes(name),name);
 });

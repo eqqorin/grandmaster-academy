@@ -21,6 +21,14 @@
   font-style: italic;
   font-display: swap;
 }
+/* Only the italic headline needs this face. Reader handles other text. */
+@font-face {
+  font-family: Intro;
+  src: url(/quick/intro.woff2) format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
 @theme {
   --color-line: #dcded4;
   --color-paper: #fafaf6;
@@ -97,6 +105,9 @@ header {
 .brand svg {
   color: var(--color-pine);
   margin-top: -6px;
+}
+#mainNav a[data-tab] {
+  min-width: 44px;
 }
 #mainNav details {
   position: relative;
@@ -184,6 +195,7 @@ h1 {
   margin: 30px 0 16px;
 }
 h1 em {
+  font-family: Intro, var(--font-serif);
   color: var(--color-pine);
   font-weight: 490;
 }
