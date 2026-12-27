@@ -199,3 +199,72 @@ test('comparison labels never invent a centipawn gap for mating scores',()=>{
  assert.match(comparisonLabel({rank:1,kind:'mate',value:2},{rank:2,kind:'mate',value:5}),/3 move difference/);
  assert.match(comparisonLabel(a,a),/Top engine/);
 });
+
+test('one mobile worker, warm reuse, cancellation, stale replies and hidden queue cleanup', async () => {
+  const {runInNewContext}=await import('node:vm');
+  const {readFileSync}=await import('node:fs');
+  const workers=[], events={}, commands=[];
+  let active=0, peak=0;
+  class FakeWorker {
+    constructor(){workers.push(this);peak=Math.max(peak,++active)}
+    postMessage(s){commands.push(s)}
+    terminate(){active--}
+    say(data){this.onmessage({data})}
+  }
+  const on=(name,cb)=>{events[name]=cb};
+  const scope={navigator:{userAgent:'iPhone'},document:{baseURI:'https://academy.test/',hidden:false,addEventListener:on},
+    window:{addEventListener:on},location:{origin:'https://academy.test'},Worker:FakeWorker,
+    URL,DOMException,queueMicrotask,setTimeout,clearTimeout};
+  runInNewContext(readFileSync(new URL('../gm-stockfish.js',import.meta.url),'utf8'),scope);
+  const engine=scope.gmStockfish;
+  const startJob=()=>{
+    const job=engine.open('./assets/sf19/stockfish-19-lite-single.js');
+    job.postMessage('uci');
+    return job;
+  };
+  const first=startJob(), second=startJob();
+  await Promise.resolve();
+  assert.equal(workers.length,1);
+  assert.deepEqual(commands,['uci']);
+  const w=workers[0], stale=w.onmessage;
+  w.say('option name Hash type spin default 16');
+  w.say('option name Threads type spin default 1');
+  w.say('uciok');
+  assert.ok(commands.includes('setoption name Hash value 16'));
+  assert.ok(commands.includes('setoption name Threads value 1'));
+  first.postMessage('go depth 18 searchmoves h5f7');
+  assert.equal(commands.at(-1),'go depth 15 searchmoves h5f7');
+  w.say('bestmove h5f7');
+  first.terminate();
+  await Promise.resolve();
+  assert.equal(workers.length,1);
+  assert.equal(commands.at(-1),'uci');
+  let delivered=0;
+  second.onmessage=()=>delivered++;
+  stale({data:'bestmove h5f7'});
+  assert.equal(delivered,0);
+  w.say('option name Hash type spin default 16');
+  w.say('uciok');
+  assert.equal(delivered,2);
+  second.postMessage('go movetime 700');
+  assert.equal(commands.at(-1),'go depth 15 movetime 700');
+  const third=startJob(), fourth=startJob();
+  second.terminate();
+  await Promise.resolve();
+  assert.equal(workers.length,2);
+  assert.equal(peak,1);
+  const cancellations=[];
+  third.onerror=fourth.onerror=e=>cancellations.push(e.name);
+  scope.document.hidden=true;
+  events.visibilitychange();
+  await Promise.resolve();
+  assert.deepEqual(cancellations,['AbortError','AbortError']);
+  assert.equal(active,0);
+  assert.throws(startJob,{name:'AbortError'});
+  scope.document.hidden=false;
+  const fresh=startJob();
+  await Promise.resolve();
+  assert.equal(active,1);
+  fresh.terminate();
+  assert.equal(active,0);
+});

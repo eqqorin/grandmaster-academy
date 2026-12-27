@@ -1,3 +1,4 @@
+import '../gm-stockfish.js';
 import '../board-motion.js';
 import { Chess } from "../assets/chess.mjs";
 import "../pieces.js?v=93";
@@ -110,8 +111,9 @@ function chooseEngine(useFull) {
 // Replay the sample history so the engine can account for repeated positions.
 analyze.onclick = () => {
   if (engine) return stopAnalysis("Analysis stopped.");
-  const depth = Number(depthPicker.value);
-  if (ply === positions.length - 1 || ![8, 12, 16, 18].includes(depth)) return;
+  const requested = Number(depthPicker.value);
+  if (ply === positions.length - 1 || ![8,12,16,18].includes(requested)) return;
+  const depth = gmStockfish.depth(requested);
   // A browser restoring a previous selection must never trigger a large download.
   if (modePicker.value !== (full ? "full" : "lite")) return chooseEngine(false);
   const version = full ? "Full" : "Lite";
@@ -121,7 +123,7 @@ analyze.onclick = () => {
   const unavailable = () => stopAnalysis("Stockfish 19 " + version + " unavailable. You can still replay the game.");
   try {
     // Each upstream single-thread worker loads its matching .wasm file beside it.
-    engine = new Worker(new URL("../assets/sf19/stockfish-19-" + (full ? "" : "lite-") + "single.js", import.meta.url));
+    engine = gmStockfish.open(new URL("../assets/sf19/stockfish-19-" + (full ? "" : "lite-") + "single.js", import.meta.url));
     const worker = engine;
     let score, identified = false, configured = false, searching = false;
     analyze.textContent = "Stop analysis";

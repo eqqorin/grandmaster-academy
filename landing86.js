@@ -176,7 +176,7 @@
   const kind="KQRBNPkqrbnp";
   const file="hgfedcba";
   // All diagrams are fixed examples. Keep board orientation independent of text direction.
-  function fill(board,fen,move,black,coords=true){
+  function fill(board,fen,move,black,coords=true,decorate=null){
     const position=fen.replaceAll("/","").replace(/\d/g,d=>".".repeat(+d));
     const cells=document.createDocumentFragment();
     const icons=new Map();
@@ -196,6 +196,7 @@
         if(i>=56)c.dataset.file=square[0];
         cell.append(c);
       }
+      if(decorate)decorate(cell,position[j],square);
       cells.append(cell);
     }
     board.replaceChildren(cells);
@@ -482,16 +483,16 @@
       if(!won)dialog.querySelector(".mateInvite291")?.remove();
       solved=won;
       selected=null;
-      fill(board,diagrams[won?2:1],won?"h5f7":"g8f6",false);
       status.textContent=won?"4. Qxf7# · "+t("mate")+"! The bishop on c4 protects your queen on f7. The king has no escape.":"Choose a white piece, then its destination.";
       el("start240").hidden=!won;
       el("hint240").disabled=won;
       const diagram=diagrams[won?2:1];
-      const expanded=diagram.replaceAll("/","").replace(/\d/g,n=>".".repeat(+n));
-      const expand233=Object.fromEntries([...expanded].map((v,i)=>["abcdefgh"[i%8]+(8-(i>>3)),v]));
-      for(const cell of board.children){
-        const piece=cell.querySelector("svg");
-        const index=piece?kind.indexOf(expand233[cell.dataset.at]):-1;
+      const expand233=Object.create(null);
+      // Build each accessible square in the fragment before committing the board.
+      fill(board,diagram,won?"h5f7":"g8f6",false,true,(cell,symbol,square)=>{
+        expand233[square]=symbol;
+        const index=kind.indexOf(symbol);
+        const piece=index>=0;
         const white=index>=0 && index<6;
         const button=node("button");
         const description=piece?(white?"White ":"Black ")+names[index%6]:"empty";
@@ -504,7 +505,7 @@
         button.tabIndex=cell.dataset.at==="e4"?0:-1;
         button.onclick=()=>play(button);
         cell.append(button);
-      }
+      });
       board.removeAttribute("aria-busy");
       // This locked demonstration has just two verified positions.
       // The same complete legal destinations drive drag and keyboard input.

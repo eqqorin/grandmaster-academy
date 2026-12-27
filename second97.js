@@ -1,3 +1,4 @@
+import './gm-stockfish.js';
 import {
   color, opposite, ideas, fears, position, finishedGame, pointOfInterest,
   linkFor, readLink, combine, reveal, pendingPlans,
@@ -190,7 +191,7 @@ function stockfish(box, game, answers, inspect) {
       status.textContent = (timedOut ? "Stockfish timed out." : "Stockfish 19 Lite unavailable.") + " Your plans are still here.";
     };
     try {
-      w = engine = new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js", import.meta.url));
+      w = engine = gmStockfish.open(new URL("./assets/sf19/stockfish-19-lite-single.js", import.meta.url));
       timer = setTimeout(()=>fail(true),60000);
       w.onerror = w.onmessageerror = () => fail();
       w.onmessage = e => {

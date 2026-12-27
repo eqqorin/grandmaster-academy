@@ -1,5 +1,13 @@
 (() => {
   const E = (id) => (globalThis.academyViews ?? document).getElementById(id);
+  const effectiveDepth = () => String(gmStockfish.depth(E("depth").value));
+  if (gmStockfish.mobile) {
+    for (const opt of [...E("depth").options]) {
+      if (Number(opt.value)>15) opt.remove();
+    }
+    E("depth").add(new Option("Deep · 15","15"));
+    if (!E("depth").value) E("depth").value="12";
+  }
   // The isolated reviewer page owns no member preferences, history or account.
   const temporary = E("gameReview").hasAttribute("data-temporary-review");
   const status = (s) => (E("reviewStatus").textContent = s);
@@ -246,7 +254,7 @@
     if (window.inMatch) return;
     // History and post-game buttons never trigger a large network transfer.
     chooseEngine(false);
-    const reuse = rows.length && analyzedEngine==="Lite" && analyzed === pgn && analyzedDepth === E("depth").value && analyzedPV===E("pv84").value &&
+    const reuse = rows.length && analyzedEngine==="Lite" && analyzed === pgn && analyzedDepth === effectiveDepth() && analyzedPV===E("pv84").value &&
       (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
@@ -862,7 +870,7 @@
     analyzedEngine=full?"Full":"Lite";
     const title="Stockfish 19 "+analyzedEngine;
     analyzed = input.value;
-    analyzedDepth = E("depth").value;
+    analyzedDepth = effectiveDepth();
     analyzedPV=E(temporary?"reviewLines123":"pv84").value||"1";
     variant.disabled = E("reviewLines123").disabled = E("depth").disabled = input.disabled = E("reviewStart").disabled = true;
     E("reviewStop").hidden = E("reviewStop").disabled = false;
@@ -942,7 +950,7 @@
       async function startEngine(){
         if(!active())throw Error("Review stopped.");
         size=1;
-        w = session.worker = new Worker("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
+        w = session.worker = gmStockfish.open("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
         let name="";
         await wait("uci", (s) => {
           if(s.startsWith("id name "))name=s.slice(8);
@@ -1107,7 +1115,7 @@
     if(!active())return;
     const moves=position.history({verbose:true});
     if(!moves.length||moves.length>600)throw Error("Review unavailable");
-    const analyzedDepth=E("depth").value, analyzedPV=E("pv84").value||"1";
+    const analyzedDepth=effectiveDepth(), analyzedPV=E("pv84").value||"1";
     const id=JSON.stringify(["analysis266","stockfish@19.0.2","Lite",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
     const [{Chess},{reviewRoot,reviewCollector},{grade266},{counts266}]=await reviewModules();
     if(!active())return;

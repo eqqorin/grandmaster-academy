@@ -1,3 +1,4 @@
+import './gm-stockfish.js';
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 import { installPgn123, parsePgn123, readPgn123, splitPgn123 } from "./pgn123.js?v=123";
@@ -633,7 +634,7 @@ function analyze(rev) {
       " · Positive scores favor White. Select a line to play its first move.";
   }
   try {
-    w=engine=new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+    w=engine=gmStockfish.open(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
   } catch { return failure(); }
   engineTimer=setTimeout(()=>failure(true),60000);
   w.onerror=w.onmessageerror=()=>failure();
