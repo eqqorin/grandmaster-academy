@@ -121,6 +121,25 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
 `);
   put(root,"strong",savedOnly?"From your game reviews":"Decision practice · "+(side==="w"?"White":"Black"));
   const actions=put(root,"div","","actions");
+  if(!savedOnly&&!temporary){
+    const lines=ranked.filter(r=>r.needsReview&&r.refutation&&r.played!==r.bestU);
+    if(lines.length){
+      const message=put(root,"p","Switchback · Find the opponent’s reply, then rewind to improve your move.");
+      message.role="status";
+      const launch=button(actions,"Switchback",async()=>{
+        if(window.inMatch)return;
+        launch.disabled=true;
+        try{
+          const {openDrill}=await import("./quick/drills338.js");
+          if(!launch.isConnected||!launch.getClientRects().length||window.inMatch)return;
+          launch.disabled=false;
+          launch.focus({preventScroll:true});
+          if(!openDrill(Chess,lines))message.textContent="No matching line. Try another review.";
+        }catch{message.textContent="Switchback could not load. Check your connection and retry."}
+        finally{launch.disabled=false;}
+      });
+    }
+  }
   if(!savedOnly&&key){
     const result=put(root,"p","");
     result.setAttribute("role","status");

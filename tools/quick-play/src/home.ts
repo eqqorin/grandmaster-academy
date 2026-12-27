@@ -64,7 +64,25 @@ function jump() {
   host.focus({ preventScroll: true })
   host.scrollIntoView({ block: 'nearest', behavior: 'instant' })
 }
+async function practice(button: HTMLButtonElement, moments?: import('./drills/rounds.ts').Moment[]) {
+  const ticket = revision
+  const path = '/quick/drills338.js'
+  button.disabled = true
+  const active = () => revision === ticket && !busy() && button.isConnected && !reviewDialog.open
+  try {
+    const { openDrill } = (await import(path)) as typeof import('./drills/dialog.ts')
+    if (!active()) return
+    button.disabled = false
+    button.focus({ preventScroll: true })
+    if (!openDrill(Chess, moments)) fail('No matching practice line. Try another game.')
+  } catch {
+    if (active()) fail('Practice could not load. Check your connection and try again.')
+  } finally {
+    button.disabled = false
+  }
+}
 function resetUI(next: typeof view) {
+  window.dispatchEvent(new Event('quickReset338'))
   waitingMate = undefined
   revision++
   engine.stop()
@@ -120,6 +138,10 @@ function puzzleView() {
   text('matchTitle', (side === 'w' ? 'White' : 'Black') + ' to move · Mate in one')
   board.set(game, true, side === 'b')
   say('Find checkmate in one move.')
+  const twins = action('extras', 'One Piece Apart', () => void practice(twins))
+  const tip = document.createElement('span')
+  tip.textContent = 'Mate, escape, then mate again.'
+  el('extras').append(tip)
 }
 function displayChallenges() {
   if (view !== 'lobby') return
@@ -532,9 +554,21 @@ function openReview(retry = false, source?: Chess) {
     action('recent', 'Last practice game', () => {
       notation.value = lastPractice!.pgn()
     })
+  el('switchback338')?.remove()
+  if (!retry) {
+    const row = document.createElement('div')
+    row.id = 'switchback338'
+    const text = document.createElement('p')
+    text.textContent =
+      'Want to try before seeing the answer? Find the reply, then rewind and improve the move.'
+    row.append(text)
+    reviewDialog.append(row)
+    action(row.id, 'Try Switchback', () => void startReview(true))
+  }
   reviewDialog.showModal()
 }
-async function startReview() {
+async function startReview(blind = false) {
+  if (busy()) return
   const source = new Chess()
   try {
     if (notation.value.length > 65536) throw Error()
@@ -578,8 +612,17 @@ async function startReview() {
       'matchTitle',
       point.loss ? 'Turning point · Ply ' + point.ply : 'No clear swing · Ply ' + point.ply
     )
-    say('Played ' + point.actual + ' · Stockfish 19 suggests ' + point.better)
+    const reveal = () => say('Played ' + point.actual + ' · Stockfish 19 suggests ' + point.better)
+    if (point.moments.length) {
+      const start = action('extras', 'Switchback', () => void practice(start, point.moments))
+      if (blind) {
+        say('The line is hidden. Play Switchback or show the move.')
+        void practice(start, point.moments)
+      } else reveal()
+    } else if (blind) say('No clear mistake with a reply. Try another game or show this move.')
+    else reveal()
     action('extras', 'Show move', () => {
+      reveal()
       const line = new Chess(point.fen)
       play(line, point.choice)
       board.set(line, false, before.turn() === 'b')
@@ -588,7 +631,7 @@ async function startReview() {
   } catch {
     if (id === revision) {
       say('Couldn’t finish this review.')
-      action('extras', 'Retry', () => void startReview())
+      action('extras', 'Retry', () => void startReview(blind))
     }
   }
 }

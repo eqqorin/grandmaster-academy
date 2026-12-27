@@ -86,7 +86,8 @@ export class Board {
     el: HTMLElement,
     announce: HTMLElement,
     promo: HTMLDialogElement,
-    onmove: (move: string) => void
+    onmove: (move: string) => void,
+    lifetime?: AbortSignal
   ) {
     this.el = el
     this.announce = announce
@@ -104,7 +105,7 @@ export class Board {
         if (sq) this.choose(sq)
       }
     })
-    window.addEventListener('blur', () => this.clearDrag())
+    window.addEventListener('blur', () => this.clearDrag(), { signal: lifetime })
   }
   square(target: EventTarget | null) {
     return (
@@ -281,7 +282,8 @@ export class Board {
       const ghost = b.firstElementChild!.cloneNode(true) as HTMLElement
       ghost.className = 'dragged'
       ghost.style.width = b.getBoundingClientRect().width + 'px'
-      document.body.append(ghost)
+      const layer = this.el.closest('dialog') ?? document.body
+      layer.append(ghost)
       b.classList.add('picked')
       d.ghost = ghost
       this.selected = d.at
