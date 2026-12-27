@@ -271,6 +271,20 @@ body.visit86 #landing86 #study268 {content-visibility:auto;contain-intrinsic-siz
 @media screen and (scripting:enabled){
  body.visit86 #landing86 #gm-curriculum[data-art-pending] .art{background-image:none}
 }
+@media screen {
+ /* Avoid compositing a separate chain of drop shadows for every piece. */
+ body.visit86 #landing86 #inline240 :is(.surface233 piece,#mateBoard svg),
+ body.visit86 #landing86 #academy268 #gm-board .square268 svg{filter:none}
+ body.visit86 #landing86 #academy268 :is(#inline240,.chess){box-shadow:0 2px 6px #0002}
+ body.visit86 #landing86 #academy268 :is(.hero,#gm-lesson) p{text-wrap:wrap}
+ body.visit86 #landing86 #mateStatus{contain:layout style}
+ /* Keep static squares and pieces off individual compositor layers. */
+ body.visit86 #landing86 #inline240 .surface233 cg-board :is(piece:not(.dragging):not(.anim),square.last-move){
+  will-change:auto;
+ }
+ body.visit86 #landing86 #mateBoard.under233:not(:has(:focus-visible)) > div > svg{visibility:hidden}
+
+}
 </style>
 <template id="player324">
 <script defer fetchpriority="low" src="board-colors.js?v=234"></script>
@@ -279,9 +293,9 @@ body.visit86 #landing86 #study268 {content-visibility:auto;contain-intrinsic-siz
 <script defer fetchpriority="low" src="assets/ground233.js?v=328"></script>
 <script defer fetchpriority="low" src="locale90.js?v=291"></script>
 <script defer fetchpriority="low" src="table93.js?v=324"></script>
-<script defer fetchpriority="low" src="landing86.js?v=330"></script>
+<script defer fetchpriority="low" src="landing86.js?v=335"></script>
 <script type="module" fetchpriority="low" src="move-guides225.js?v=318"></script>
-<script defer fetchpriority="low" src="home268.js?v=324"></script>
+<script defer fetchpriority="low" src="home268.js?v=335"></script>
 </template>
 </head>
   <body class="locked81 visit86">

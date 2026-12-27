@@ -118,8 +118,10 @@ analyze.onclick = () => {
   if (modePicker.value !== (full ? "full" : "lite")) return chooseEngine(false);
   const version = full ? "Full" : "Lite";
   const expected = full ? "id name Stockfish 19 WASM" : "id name Stockfish 19 Lite WASM";
-  const chess = new Chess();
-  const moves = positions.slice(1, ply + 1).map(p => chess.move(p.move.san).lan);
+  // loadGame already validated every move. Preserve full history for the
+  // engine and use the selected snapshot for the single returned move.
+  const snapshot = positions[ply];
+  const moves = positions.slice(1, ply + 1).map(p => p.move.lan);
   const unavailable = () => stopAnalysis("Stockfish 19 " + version + " unavailable. You can still replay the game.");
   try {
     // Each upstream single-thread worker loads its matching .wasm file beside it.
@@ -158,9 +160,14 @@ analyze.onclick = () => {
         }
       } else if (searching && line.startsWith("bestmove ")) {
         const lan = line.split(/\s+/)[1];
-        const move = chess.moves({verbose: true}).find(m => m.lan === lan);
-        if (!move || !score || score.move !== lan) return stopAnalysis("No reliable score at this depth.");
-        const white = chess.turn() === "w" ? score.value : -score.value;
+        let move;
+        if (/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(lan)) {
+          try {
+            move = new Chess(snapshot.fen).move({from:lan.slice(0,2),to:lan.slice(2,4),promotion:lan[4]});
+          } catch { /* Reject illegal engine output below. */ }
+        }
+        if (!move || move.lan !== lan || !score || score.move !== lan) return stopAnalysis("No reliable score at this depth.");
+        const white = snapshot.turn === "w" ? score.value : -score.value;
         const leader = white > 0 ? "White" : "Black";
         const estimate = score.kind === "mate" ? leader + " mates in " + Math.abs(white)
           : white === 0 ? "Even" : leader + " +" + (Math.abs(white) / 100).toFixed(2) + " pawns";
@@ -177,34 +184,37 @@ window.addEventListener("pagehide", () => chooseEngine(false));
 window.addEventListener("pageshow", event => { if (event.persisted) chooseEngine(false); });
 
 function frame(chess, move) {
-  return { squares: chess.board().flat(), turn: chess.turn(), check: chess.isCheck(), move };
+  return { fen: chess.fen(), squares: chess.board().flat(), turn: chess.turn(), check: chess.isCheck(), move };
 }
 
 function drawBoard(position) {
   const occupied = [];
-  const cells = document.createDocumentFragment();
+  const board = byId("board");
+  const rebuild = board.children.length !== 64 || board.firstElementChild.dataset.square !== (flipped ? "h1" : "a8");
+  const cells = rebuild ? document.createDocumentFragment() : null;
   for (let i = 0; i < 64; i++) {
     const index = flipped ? 63 - i : i;
     const file = "abcdefgh"[index % 8];
     const rank = 8 - Math.floor(index / 8);
-    const cell = document.createElement("span");
-    cell.className = "square";
-    cell.dataset.square=file+rank;
-    if ((i % 8 + Math.floor(i / 8)) % 2) cell.classList.add("dark");
-    if (i % 8 === 0) cell.dataset.rank = rank;
-    if (i >= 56) cell.dataset.file = file;
-    if ([position.move?.from, position.move?.to].includes(file + rank)) cell.classList.add("recent");
+    const cell = rebuild ? document.createElement("span") : board.children[i];
+    if (rebuild) {
+      cell.className = "square";
+      cell.dataset.square=file+rank;
+      if ((i % 8 + Math.floor(i / 8)) % 2) cell.classList.add("dark");
+      if (i % 8 === 0) cell.dataset.rank = rank;
+      if (i >= 56) cell.dataset.file = file;
+      cells.append(cell);
+    }
+    cell.classList.toggle("recent", [position.move?.from, position.move?.to].includes(file + rank));
+    cell.classList.toggle("check", !!position.check && position.squares[index]?.type === "k" && position.squares[index].color === position.turn);
     const piece = position.squares[index];
     if (piece) {
       const id = "kqrbnp".indexOf(piece.type) + (piece.color === "b" ? 6 : 0);
-      cell.append(window.academyPiece(id));
-      if (position.check && piece.type === "k" && piece.color === position.turn) cell.classList.add("check");
+      if (cell.firstElementChild?.dataset.slot !== String(id)) cell.replaceChildren(window.academyPiece(id));
       occupied.push(side(piece.color) + " " + pieceNames[piece.type] + " on " + file + rank);
-    }
-    cells.append(cell);
+    } else if (cell.firstElementChild) cell.replaceChildren();
   }
-  const board = byId("board");
-  board.replaceChildren(cells);
+  if (rebuild) board.replaceChildren(cells);
   board.setAttribute("aria-label", (flipped ? "Black" : "White") + " at bottom. " + occupied.join(", ") + ".");
 }
 

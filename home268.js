@@ -151,7 +151,8 @@ function start(i,scroll=false){
    const rect=board.getBoundingClientRect();
    const top=innerWidth<=735 ? Math.max(startTop,
      Math.min(rect.bottom+scrollY-innerHeight+12,rect.top+scrollY-header-8)) : startTop;
-   window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
+   // A touch scroll can cancel a long animated jump back from the footer.
+   window.scrollTo({top,behavior:(innerWidth<=735||reduced.matches)?'instant':'smooth'});
  }
 }
 // The second board can be well below the initial puzzle. Keep its keyboard
@@ -174,8 +175,10 @@ if(!paintPieces){
 function render(){
  for(const [id,cell] of cells){
   const p=position[id];
-  cell.setAttribute('aria-label',id+(p===undefined?' empty':(p<6?' white ':' black ')+pieceNames[p%6]));
-  cell.setAttribute('aria-pressed',String(selected===id));
+  const label=id+(p===undefined?' empty':(p<6?' white ':' black ')+pieceNames[p%6]);
+  if(cell.getAttribute('aria-label')!==label)cell.setAttribute('aria-label',label);
+  const pressed=String(selected===id);
+  if(cell.getAttribute('aria-pressed')!==pressed)cell.setAttribute('aria-pressed',pressed);
   cell.classList.toggle('selected',selected===id);
   cell.classList.toggle('candidate',!!selected && canMove(selected,id));
   cell.classList.toggle('hint',hint && id===lesson.to);
