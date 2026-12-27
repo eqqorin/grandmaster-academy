@@ -19,9 +19,15 @@ const server=http.createServer((req,res)=>{
   try{
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const base='http://127.0.0.1:'+server.address().port+'/';
+    // GitHub's Linux hosts have no hardware GPU. Use CPU rasterization for
+    // timing on these hosts, preserving the device pixel ratio and compositor.
+    // Keep the regular integration matrix on Playwright's default renderer.
+    if(safari && process.platform==='linux'){
+      const timing=await webkit.launch({env:{...process.env,WEBKIT_SKIA_ENABLE_CPU_RENDERING:'1'}});
+      try{await require('./boards334.cjs')(timing)}finally{await timing.close()}
+    }else await require('./boards334.cjs')(browser);
     await require('./vitals282.cjs')(browser);
     for(const w of [390,1440])await require('./push118.cjs')(browser,base,w);
-    await require('./boards334.cjs')(browser);
     for(const w of [390,1440])await require('./landing226.cjs')(browser,w);
     for(const w of [320,390,768,1440])await require('./home268.cjs')(browser,w);
     for(const w of [320,390,768,1440])await require('./courses240.cjs')(browser,w);
