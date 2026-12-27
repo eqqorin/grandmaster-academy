@@ -57,9 +57,22 @@
     for(const event of ['focus','pointerenter','pointerdown'])
       button.addEventListener(event,warmAccount285,{once:true});
   }
+  // A missing stylesheet load/error event must not hold an installed
+  // member at the opening screen forever. Keep the links attached in
+  // cascade order. Account and membership checks still run as usual.
+  async function startupStyles329(){
+    const styles=prepareStyles();
+    if(!member || !window.academySession108?.installed)return styles;
+    let timer;
+    try{
+      await Promise.race([styles,new Promise(resolve=>{
+        timer=setTimeout(resolve,3000);
+      })]);
+    }finally{clearTimeout(timer)}
+  }
   let loading;
   function loadAccount(){
-    return loading ??= prepareStyles().then(()=>import("./account.js?v=220")).catch(error=>{
+    return loading ??= startupStyles329().then(()=>import("./account.js?v=220")).catch(error=>{
       if(member)throw error;
       const notice=document.createElement("p");
       notice.textContent="Could not load sign-in. Reload to try again.";

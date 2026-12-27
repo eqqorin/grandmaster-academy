@@ -13,6 +13,33 @@ export function playUci(board,move){
   }
   return played;
 }
+// chess.js 1.4.0: use the same legal generator and history updates as move/undo,
+// without formatting SAN, before/after FENs or enumerating unrelated origins.
+// Keep playUci's public return type intact for callers outside this cache.
+function advance(board,move){
+  if(typeof move!=="string"||!uci.test(move))throw Error("Invalid move");
+  if(typeof board._moves!=="function"||typeof board._makeMove!=="function"||
+     typeof board._undoMove!=="function"||typeof board._incPositionCount!=="function"||
+     typeof board._decPositionCount!=="function"||typeof board._hash!=="bigint"){
+    playUci(board,move);
+    return null;
+  }
+  const from=move.slice(0,2);
+  const index=i=>(56-move.charCodeAt(i+1))*16+move.charCodeAt(i)-97;
+  const legal=board._moves({square:from,legal:true});
+  const raw=legal.find(m=>m.from===index(0)&&m.to===index(2)&&m.promotion===move[4]);
+  if(!raw)throw Error("Invalid move");
+  board._makeMove(raw);
+  board._incPositionCount();
+  return raw;
+}
+function rewind(board,raw,move){
+  if(!raw)return board.undo()?.lan===move;
+  const hash=board._hash;
+  const undone=board._undoMove();
+  board._decPositionCount(hash);
+  return undone===raw;
+}
 export function createPositionCache({maxGames=512,maxPlies=10000,ttl=120000,now=()=>Date.now()}={}){
   const games=new Map();
   let retained=0;
@@ -33,7 +60,7 @@ export function createPositionCache({maxGames=512,maxPlies=10000,ttl=120000,now=
     remove(id);
     // Replay exact canonical UCI moves from the original starting position.
     // Keeping the chess.js history preserves threefold and fifty-move rules.
-    for(let i=start;i<moves.length;i++)playUci(board,moves[i]);
+    for(let i=start;i<moves.length;i++)advance(board,moves[i]);
     if(moves.length<=maxPlies&&maxGames>0){
       games.set(id,{Chess,board,moves:moves.slice(),time});
       retained+=moves.length;
@@ -44,9 +71,10 @@ export function createPositionCache({maxGames=512,maxPlies=10000,ttl=120000,now=
   function validate(Chess,id,moves,side,move){
     const board=boardFor(Chess,id,moves);
     if(board.turn()!==side)throw Error("Wait for your turn");
-    let played;
+    let raw,applied=false;
     try{
-      played=playUci(board,move);
+      raw=advance(board,move);
+      applied=true;
       if(board.isCheckmate())return {outcome:side==="w"?"1-0":"0-1",reason:"Checkmate"};
       if(board.isDraw())return {outcome:"1/2-1/2",reason:board.isStalemate()?"Stalemate":
         board.isThreefoldRepetition()?"Threefold repetition":
@@ -55,8 +83,8 @@ export function createPositionCache({maxGames=512,maxPlies=10000,ttl=120000,now=
     }finally{
       // The database decides whether the move commits. The cache retains the
       // pre-move board even when a concurrent request wins the version race.
-      if(played){
-        try{if(board.undo()?.lan!==played.lan)remove(id)}
+      if(applied){
+        try{if(!rewind(board,raw,move))remove(id)}
         catch{remove(id)}
       }
     }

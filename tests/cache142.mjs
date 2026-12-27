@@ -154,7 +154,7 @@ test('a returning player gets compatible drawing controls before the new worker 
   assert.ok(read('move-guides225.js').includes("import './board-motion.js'"));
   // The previous worker serves its cached, unversioned guide while the
   // browser is already rendering the new HTML. Give both entry points a new URL.
-  for(const path of ['growth240.css','move-guides225.js?v=318','move-guides225.css?v=318','pieces.js?v=318','landing86.js?v=324']){
+  for(const path of ['growth240.css','move-guides225.js?v=318','move-guides225.css?v=318','pieces.js?v=318','landing86.js?v=329','assets/ground233.js?v=328']){
     assert.ok(installed.includes(path),path);
     assert.ok(read('index.html').includes('"'+path+'"'),path);
     if(path.startsWith('move-guides')||path.startsWith('pieces.js'))assert.ok(read('puzzle/index.html').includes('"../'+path+'"'),path);

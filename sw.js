@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "327";
+const cacheName = prefix + "329";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -16,7 +16,7 @@ const files = [
   "campaigns265.mjs","retention265.mjs","league265.mjs","engage265.js","campaigns265.css","league265.css","retention265.css","access265.css",
   "path264.mjs","habits264.mjs","habits264.css","decisions264.mjs","replay264.js","family263.mjs","skills264.mjs","drills264.mjs","studio264.css",
   "growth240.css","growth240.js","options240.js","plan240.js",
-  "assets/ground233.js?v=318","assets/ground233.css?v=234","launch230.js?v=323","launch230.css","board-motion.js","move-guides225.js?v=318","move-guides225.css?v=318",
+  "assets/ground233.js?v=328","assets/ground233.css?v=234","launch230.js?v=323","launch230.css","board-motion.js","move-guides225.js?v=318","move-guides225.css?v=318",
   "auth220.html", "member220.html", "setup220.html",
   "member269.js?v=293","home208.js?v=210","layout206.css?v=236","climb204.css","fit203.js?v=325","fit203.css","access202.js","access202.css",
   "public201.css","theme201.js","layout201.css?v=219",
@@ -60,7 +60,7 @@ const files = [
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123", "vitals282.mjs", "assets/web-vitals282.mjs",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
-  "journey123.js?v=170", "landing86.js?v=324", "languages90.json?v=105",
+  "journey123.js?v=170", "landing86.js?v=329", "languages90.json?v=105",
   "lessons68.js?v=125", "library-data.js?v=76", "live-input.js?v=196", "live-input.js?v=238",
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",

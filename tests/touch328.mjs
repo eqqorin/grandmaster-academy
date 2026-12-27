@@ -1,0 +1,47 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {defaults} from '@lichess-org/chessground/state';
+import * as drag from '@lichess-org/chessground/drag';
+import {setTimeout as delay} from 'node:timers/promises';
+globalThis.window={ontouchstart:null};
+globalThis.requestAnimationFrame=()=>1; // deliberately hold the first frame
+const text=readFileSync(new URL('../ground233.js',import.meta.url),'utf8');
+const helper=text.slice(text.indexOf('function finishTouch233('),text.indexOf('function refresh(force=false)'));
+const finish=Function('drag',helper+';return finishTouch233')(drag);
+async function trial({patched=true,black=false,end=[550,150],mid,wrong=false,cancel=false,multi=false,started=false,expected=false,tap=false}={}){
+  const s=defaults(),calls=[],target={};
+  const from=black?'h4':'h5',to=black?'f2':'f7';
+  s.orientation=s.turnColor=s.movable.color=black?'black':'white';
+  s.movable.free=false;s.premovable.enabled=false;s.stats.dragged=started;
+  s.movable.dests=new Map([[from,[to]]]);
+  s.pieces=new Map([[from,{role:'queen',color:s.turnColor}],[to,{role:'pawn',color:black?'white':'black'}]]);
+  s.movable.events.after=(a,b)=>calls.push([a,b]);
+  const node={tagName:'PIECE',cgKey:from,classList:{add(){},remove(){}}};
+  s.dom={bounds:()=>({left:0,top:0,width:800,height:800}),redraw(){},elements:{board:{firstChild:node}}};
+  const touch=([x,y],identifier=4)=>({clientX:x,clientY:y,identifier});
+  const down=touch(black?[50,350]:[750,350]);
+  const base={isTrusted:true,target,preventDefault(){}};
+  drag.start(s,{...base,type:'touchstart',touches:[down],targetTouches:[down]});
+  const held={pickup:s.draggable.current,id:4};assert.ok(held.pickup);
+  if(mid)drag.move(s,{...base,type:'touchmove',touches:[touch(mid)],targetTouches:[touch(mid)]});
+  if(cancel)drag.cancel(s);
+  const e={...base,type:'touchend',touches:multi?[down]:[],targetTouches:[],changedTouches:[touch(end,wrong?9:4)]};
+  if(patched)finish(s,held,e);
+  drag.end(s,e);drag.end(s,e);
+  await delay(8);
+  assert.deepEqual(calls,expected?[[from,to]]:[]);
+  assert.equal(s.pieces.get(expected?to:from)?.role,'queen');
+  if(tap)assert.equal(s.selected,from);
+}
+test('baseline reproduces missed fast capture before frame',()=>trial({patched:false,mid:[550,150],tap:true}));
+test('fast capture with no intermediate event',()=>trial({expected:true}));
+test('last position beats lagging move',()=>trial({mid:[575,250],expected:true}));
+test('flipped black board',()=>trial({black:true,end:[250,150],expected:true}));
+test('tap retains selection',()=>trial({end:[750,350],tap:true}));
+test('illegal drop',()=>trial({end:[150,150]}));
+test('last legal point cannot commit after off-board release',()=>trial({started:true,mid:[550,150],end:[900,150]}));
+test('cancelled pickup',()=>trial({cancel:true}));
+test('different contact',()=>trial({wrong:true}));
+test('multiple contacts',()=>trial({multi:true}));
+test('ordinary drag',()=>trial({started:true,mid:[550,150],expected:true}));
