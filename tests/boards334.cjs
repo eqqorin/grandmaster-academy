@@ -28,6 +28,7 @@ module.exports = async function boards(browser) {
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1:)/,route=>route.abort());
     await ctx.addInitScript(() => {
       localStorage.setItem('gm-analytics115-off','1');
+      const times=[];
       let last, frames=0, gap=0, task=0, cls=0, first, prev, sum=0;
       const types=PerformanceObserver.supportedEntryTypes;
       const observers=[];
@@ -49,15 +50,25 @@ module.exports = async function boards(browser) {
       requestAnimationFrame(function tick(){
         const t=performance.now();
         if(last!==undefined)gap=Math.max(gap,t-last);
-        last=t;frames++;requestAnimationFrame(tick);
+        if(times.length<12)times.push(t);last=t;frames++;requestAnimationFrame(tick);
       });
       window.boardSample=()=>{
         observers.forEach(f=>f());
-        return {frames,gap,elapsed:performance.now(),task:types.includes('longtask')?task:null,
+        return {times,nav:performance.getEntriesByType("navigation").map(n=>[n.domInteractive,n.domContentLoadedEventEnd,n.loadEventEnd]),frames,gap,elapsed:performance.now(),task:types.includes('longtask')?task:null,
           cls:types.includes('layout-shift')?cls:null,hidden:document.hidden};
       };
     });
     const page=await ctx.newPage();
+    // Measure the runner itself before navigating to either cold app page.
+    // No site resources or storage are shared with this empty document.
+    const control=await page.evaluate(async()=>{
+      const frames=[];
+      for(let i=0;i<6;i++)await new Promise(resolve=>requestAnimationFrame(()=>{
+        frames.push(performance.now());resolve();
+      }));
+      return frames;
+    });
+    console.log('Empty document frame times',JSON.stringify(control));
     page.setDefaultTimeout(15000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
