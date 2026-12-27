@@ -60,9 +60,9 @@ module.exports = async function boards(browser) {
       };
     });
     const page=await ctx.newPage();
+    const limits=[];
     // Measure the runner itself before navigating to either cold app page.
-    // No site resources or storage are shared with this small synthetic page.
-    await page.setContent('<!doctype html><style>body{background:#eee}main{background:linear-gradient(#233,#456);color:#fff;border-radius:8px;box-shadow:0 4px 8px #0003;padding:2em}</style><main>Render check <svg width="40" height="40"><circle cx="20" cy="20" r="16" fill="white"/></svg></main>');
+    // No site resources or storage are shared with this empty document.
     const control=await page.evaluate(async()=>{
       const frames=[];
       for(let i=0;i<6;i++)await new Promise(resolve=>requestAnimationFrame(()=>{
@@ -70,7 +70,7 @@ module.exports = async function boards(browser) {
       }));
       return frames;
     });
-    console.log('Synthetic document frame times',JSON.stringify(control));
+    console.log('Empty document frame times',JSON.stringify(control));
     page.setDefaultTimeout(15000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -82,7 +82,7 @@ module.exports = async function boards(browser) {
       assert.ok(!m.hidden && m.frames>2);
       if(!mobile)assert.ok(m.cls!==null && m.task!==null);
       if(m.cls!==null)assert.ok(m.cls<0.1,name+' CLS '+m.cls);
-      assert.ok((m.task??m.gap)<=250,name+' task/frame gap '+(m.task??m.gap));
+      if((m.task??m.gap)>250)limits.push(name+' task/frame gap '+(m.task??m.gap));
     };
     await page.goto(origin+'/');
     const ready='Choose a white piece, then its destination.';
@@ -114,7 +114,7 @@ module.exports = async function boards(browser) {
       }
     }
     console.log('Hint/Reset ms',JSON.stringify(controls));
-    assert.ok(controls.every(ms=>ms<100),'Hint/Reset must each take less than 100 ms');
+    if(!controls.every(ms=>ms<100))limits.push('Hint/Reset must each take less than 100 ms');
     await page.goto(origin+'/demo/');
     await page.waitForFunction(()=>document.querySelector('#progress')?.textContent==='6 / 7');
     await act('#analyze');
@@ -131,6 +131,7 @@ module.exports = async function boards(browser) {
     await act('#analyze');
     await mate();
     assert.deepEqual(errors,[]);
+    assert.deepEqual(limits,[]);
     console.log('PASS public boards, controls and Stockfish cancellation recovery');
   } finally {await ctx.close();server.close();fs.rmSync(videoDir,{recursive:true,force:true});}
 };
