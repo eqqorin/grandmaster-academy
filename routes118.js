@@ -146,6 +146,7 @@ worker?.addEventListener?.("controllerchange",()=>{
 window.addEventListener("academyReady",()=>{
   ready=true;
   seen();
+  if (!pendingClick) openCompletedLichessGame();
   if(active() && pendingClick){
     if(uuid(cold))history.replaceState(null,"",location.pathname);
     send("claim118",pendingClick);
@@ -155,3 +156,29 @@ window.addEventListener("identityChanged",()=>{ready=false;pendingClick="";stopW
 for(const name of ["visit","liveStart","pagehide"])window.addEventListener(name,()=>stopWaiting());
 window.addEventListener("focus",seen);
 document.addEventListener("visibilitychange",seen);
+
+// Consume a completed game only on the explicit return from the Lichess board.
+function openCompletedLichessGame() {
+  if (!active() || location.hash !== "#lichess-review" || window.inMatch) return;
+  const key = "gm-lichess-review:" + owner();
+  const raw = sessionStorage.getItem(key);
+  if (!raw) return;
+  const {pgn,side} = JSON.parse(raw);
+  if (typeof pgn !== "string" || !["w","b"].includes(side)) return;
+  history.replaceState(null,"","/");
+  window.page("gameReview");
+  const load = () => {
+    if (window.inMatch || !active() || el("gameReview")?.classList.contains("hidden")) return;
+    const start = el("reviewStart");
+    if (!start?.onclick || start.disabled) {
+      if (++tries < 100) setTimeout(load,100);
+      return;
+    }
+    el("reviewPGN").value = pgn;
+    el("trainingSide").value = side;
+    sessionStorage.removeItem(key);
+    start.click();
+  };
+  let tries = 0;
+  setTimeout(load,100);
+}
