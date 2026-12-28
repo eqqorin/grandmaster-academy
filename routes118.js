@@ -146,6 +146,7 @@ worker?.addEventListener?.("controllerchange",()=>{
 window.addEventListener("academyReady",()=>{
   ready=true;
   seen();
+  if (!pendingClick) openCompletedLichessGame();
   if(active() && pendingClick){
     if(uuid(cold))history.replaceState(null,"",location.pathname);
     send("claim118",pendingClick);
@@ -157,7 +158,7 @@ window.addEventListener("focus",seen);
 document.addEventListener("visibilitychange",seen);
 
 // Consume a completed game only on the explicit return from the Lichess board.
-window.addEventListener("academyReady", () => {
+function openCompletedLichessGame() {
   if (!active() || location.hash !== "#lichess-review" || window.inMatch) return;
   const key = "gm-lichess-review:" + owner();
   const raw = sessionStorage.getItem(key);
@@ -180,4 +181,4 @@ window.addEventListener("academyReady", () => {
   };
   let tries = 0;
   setTimeout(load,100);
-},{once:true});
+}
