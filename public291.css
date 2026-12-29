@@ -279,3 +279,26 @@ body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
   body.gm-public header .headerrow #nav .more a:hover {color:#ffdaa1}
   body.gm-public #nav .more summary:focus-visible,body dialog#support291 :focus-visible {outline-color:#ffda96}
 }
+
+@media screen and (forced-colors:none) {
+  #landing86 :is(#academy268,#final268) :is(.hero,.final) {color:#faf8f2}
+  #landing86 #academy268 .spread>div>p,#landing86 #academy268 .path p,
+  #landing86 #final268 .spread>div>p,#landing86 #final268 .path p {color:#d2cabb}
+  body.gm-member.member94[data-ui] main #library details summary {color:#f2cd8d!important}
+  body.gm-member.member94[data-ui] main #train #learn {background:#f2cd8d!important;color:#211809!important}
+  body.gm-member-home.member94 #home #dashboard62 .play78 #coach124:not([hidden]) {background:#211f1a!important}
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .quickEntry79:has(.mode269) {
+    --clock-ink:#faf8f2;--clock-muted:#d2cabb;--clock-gold:#f2cd8d;--clock-line:#75664f
+  }
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .mode269,
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .clockRack269 #times232 .pace232 button:not([aria-pressed=true]),
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .clockRack269 #expand232,
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 #timeForm235 input {background:#28241e!important}
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .mode269 #mode232,
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 #timeForm235 button {
+    background:#f2cd8d!important;color:#211809!important
+  }
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 #times232 button[aria-pressed=true] {
+    --clock-gold:#805318;--clock-muted:#5b4828
+  }
+}
