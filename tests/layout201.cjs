@@ -49,7 +49,7 @@ module.exports=async(page,w,fit,errors,role)=>{
       const row=await page.evaluate(inspect,id);
       const tab=await theme(page,'#'+id,mode+' '+id);
       assert.equal(tab.bar,'rgb(13, 13, 12)',id+' Academy header');
-      assert.equal(row.surface.split('/')[0],mode==='light'||id==='home'?'faf8f2':'151411',id+' workspace palette');
+      assert.equal(row.surface.split('/')[0],'0d0d0c',id+' workspace palette');
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
       if((w===390||w===1440)&&row.visible){
@@ -74,7 +74,7 @@ module.exports=async(page,w,fit,errors,role)=>{
       row.id=path;
       results.push(row);
       console.log('UI201',w,mode,JSON.stringify(row));
-      assert.equal(row.surface.split('/')[0],mode==='light'?'faf8f2':'151411');
+      assert.equal(row.surface.split('/')[0],'0d0d0c',path+' public palette');
     }
   }
   if(full)await directory(page,w,true);
