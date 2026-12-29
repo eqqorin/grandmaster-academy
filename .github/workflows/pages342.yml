@@ -1,7 +1,5 @@
 name: Academy page coverage
 on:
-  push:
-    branches: ['fix/academy-page-consistency-342']
   pull_request:
     paths:
       - 'public291.css'

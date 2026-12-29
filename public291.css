@@ -179,7 +179,7 @@ body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
 
 /* Shared reading, account and workspace palette. No square or piece rules. */
 @media screen and (forced-colors:none) {
-  html body.gm-public, html body.gm-public.gm-guide.page201, html body.gm-public.page201.member94,
+  html body.gm-public, html body.gm-public.gm-guide, html body.gm-public.page201, html body.gm-public.gm-guide.page201, html body.gm-public.page201.member94,
   html[data-theme201] body.gm-public.page201 {
     color-scheme:dark;
     --gm-paper:#0d0d0c;--gm-text:#faf8f2;--gm-deep:#f2cd8d;--gm-rule:#50493b;
@@ -234,4 +234,33 @@ body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
   body.gm-public header .headerrow .brand {font-size:1.1rem;gap:3px}
   body.gm-public header .headerrow .sign {font-size:.84rem}
   body.gm-public header .headerrow .account {gap:3px}
+}
+
+@media screen and (forced-colors:none) {
+  body.gm-public {--night:#0d0d0c}
+  body.gm-public:not(.page201,.reader134) main>:is(section,aside,nav) :is(p,small),
+  body.gm-public:not(.page201,.reader134) main :is(.story269,.addition269) p strong {color:#ded5c5}
+  body.gm-public:not(.page201,.reader134) main>:is(section,aside,nav) :is(a:not(.start,.button),strong,summary),
+  body.gm-public:not(.page201,.reader134)>a[href="../?join=1"] {color:#f2cd8d}
+  body.gm-public .study243 .choices243 button {background:#30281c;border-color:#75664f;color:#f5d49a}
+  body.gm-public .study243 .choices243 button:enabled:hover {background:#433725;border-color:#efc787}
+  body.gm-public .study243 :focus-visible {outline-color:#ffda96!important}
+  body.gm-public main .tasks button[aria-pressed=true] {background:#f2cd8d;color:#171511}
+  body.gm-public .headerrow .account a.join {color:#211809}
+  body[data-public-theme] #landing86 #academy268 :is(.mast,#gm-navigation,.benefit269),
+  body[data-public-theme] #landing86 #academy268 #gm-navigation .more div,
+  body #landing86 #academy268 .benefit269 {background:#0d0d0c;color:#faf8f2;border-color:#50493b}
+  body[data-public-theme] #landing86 #academy268 :is(.brand,#login86,#gm-menu,#gm-navigation a) {color:#faf8f2}
+  body #landing86 #academy268 .links269 a,
+  body[data-public-theme] #landing86 #academy268 #gm-navigation a[aria-current],
+  body[data-public-theme] #landing86 #academy268 #gm-navigation .more a:hover {color:#f2cd8d}
+}
+
+/* Keep signup in the mobile menu even during breakpoint changes. */
+@media (max-width:650px) {
+  body.gm-public header .headerrow .account>.join {display:none}
+}
+
+@media (min-width:1051px) {
+  body.gm-public header #nav .more>div {max-height:calc(100dvh - 110px);overflow-y:auto}
 }

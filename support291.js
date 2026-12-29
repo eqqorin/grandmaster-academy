@@ -159,6 +159,22 @@ function storedSession291(){
 if (document.body.classList.contains('gm-public') && !document.body.classList.contains('reader134')) {
   const links = Array.from(document.querySelectorAll('a[href^="/?account="],a[href^="/?join="]'),
     link => ({link, href:link.getAttribute('href'), text:link.textContent}));
+  // Reuse the original links and disclosures. Keep the directory available without JS.
+  const directory=document.querySelector('header .headerrow #nav');
+  const more=directory?.querySelector('.more');
+  const group=more?.querySelector('div');
+  const destinations=[];
+  if(group){
+    const old=Array.from(directory.querySelectorAll(':scope > a'));
+    group.prepend(...old);
+    more.querySelector('summary').textContent='Learn';
+    for(const name of ['Play','Puzzles','Game Review']){
+      const a=document.createElement('a');
+      a.textContent=name;
+      directory.insertBefore(a,more);
+      destinations.push(a);
+    }
+  }
   function refreshNavigation() {
     let member = false;
     try {
@@ -172,6 +188,8 @@ if (document.body.classList.contains('gm-public') && !document.body.classList.co
       link.setAttribute('href', !member ? href : review ? '/?go=gameReview' : account ? '/' : '/?go=online');
       link.textContent = !member ? text : review ? 'Open Game Review' : account ? 'Dashboard' : 'Play online';
     }
+    const routes=member ? ['/?go=online','/?go=lab','/?go=gameReview'] : ['/#play','/#puzzle','/?quick=review'];
+    destinations.forEach((a,i)=>a.setAttribute('href',routes[i]));
     document.body.dataset.viewer = member ? 'member' : 'guest';
   }
   refreshNavigation();

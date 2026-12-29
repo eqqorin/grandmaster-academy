@@ -12,14 +12,16 @@ async function run(){
      for(const name of ['home','online','watch','players','library','train','review','arena','double97','creator','journal84','settings','coach','gameReview','paths','lab','progress','account','dailyThree','guessElo','importGame','analysisBoard','editor','scanner','chessClock','endings','circle','activity66','study']){
        try{
          await page.evaluate(n=>window.page(n),name)
-         await page.locator('main > section:visible').first().waitFor({timeout:3000})
+         await page.locator('main > section:not(.hidden):not([hidden])').first().waitFor({state:'attached',timeout:3000})
          const r=await page.evaluate(async()=>{
            await document.fonts.ready
            await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
-           return [document.querySelector('main > section:not(.hidden):not([hidden])')?.id,document.documentElement.scrollWidth,getComputedStyle(document.body).backgroundColor]
+           const active=document.querySelector('main > section:not(.hidden):not([hidden])')
+           const visible=active&&[active,...active.children,...active.querySelectorAll('button,h1,h2')].some(el=>el.offsetHeight>0 && el.offsetWidth>0)
+           return [active?.id,document.documentElement.scrollWidth,getComputedStyle(document.body).backgroundColor,visible]
          })
          console.log('workspace',width,name,...r)
-         if(r[0]!==name||r[1]>width+2) errors.push([width,name,...r])
+         if(r[0]!==name||r[1]>width+2||!r[3]||r[2]!=="rgb(13, 13, 12)") errors.push([width,name,...r])
        }catch(e){errors.push([width,name,e.message.slice(0,120)])}
      }
      errors.push(...issues)
@@ -32,6 +34,7 @@ async function run(){
    await ctx.route('**/*',route=>{
      const url=new URL(route.request().url())
      const file=path.resolve('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''))
+     if(url.pathname==='/rest/v1/rpc/academy_membership'&&state==='member')return route.fulfill({json:{verified:true,handle:'Fixture'}})
      if(url.origin!=='https://academy.test'||!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file))return route.abort()
      return route.fulfill({path:file})
    })
@@ -46,9 +49,10 @@ async function run(){
        await p.evaluate(()=>document.fonts.ready)
        for(const width of [320,390,1366]){
          await p.setViewportSize({width,height:width===320?568:844})
-         const info=await p.evaluate(state=>{
+         const info=await p.evaluate(async state=>{
+           await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
            const d=document.documentElement, problems=[]
-           if(d.scrollWidth>innerWidth+2)problems.push('overflow '+d.scrollWidth)
+           if(d.scrollWidth>innerWidth+2)problems.push('overflow '+d.scrollWidth+' '+[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+2&&el.offsetWidth).slice(0,4).map(el=>el.id||el.className||el.tagName).join(','))
            const bg=getComputedStyle(document.body).backgroundColor
            if(!/^rgb\((?:[0-3]?\d),/.test(bg))problems.push(bg)
            const nav=document.querySelector('.headerrow')
