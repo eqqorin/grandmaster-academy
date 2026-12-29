@@ -996,3 +996,31 @@ dialog textarea {
     min-width: 0;
   }
 }
+
+/* GM Academy surfaces. Square colors, pieces and move indicators stay independent. */
+@media screen and (forced-colors: none) {
+  :root {
+    color-scheme: dark;
+    --color-paper:#0d0d0c;
+    --color-white:#1c1a17;
+    --color-line:#484136;
+    --color-ink:#faf8f2;
+    --color-pine:#f2cd8d;
+  }
+  header, footer { background:#0d0d0c }
+  .join, .primary { background:linear-gradient(105deg,#f6d89f,#e9bb71);color:#211809 }
+  .primary:hover, .join:hover { background:#ffdda0 }
+  #mainNav.shown, .menu, .skip, dialog, .controls button { background:#1c1a17;color:#faf8f2 }
+  .controls button, .secondary, .paths a, dialog, dialog textarea { border-color:#75664f }
+  .controls svg, .controls :nth-child(n) svg, .tabs [aria-selected=true], .tool>svg, .tool:nth-child(n) .badge { color:#f2cd8d }
+  .badge, .tool:nth-child(n) .badge, .pill, #choices button, #extras button, dialog button:not(.primary) { background:#342b1d;color:#f5d49a;border-color:#695436 }
+  .pill.online i { background:#78dc9a }
+  .controls .open, .secondary:hover, .paths a:hover, .controls button:hover, .tool:hover { background:#30291f;border-color:#edc481;box-shadow:none }
+  .tabs button:not([aria-selected=true]), #intro, .controls button small, #message, .tool small, footer, #matchBar, #choices, #extras, #invite { color:#d2cabb }
+  #error, #validation { color:#ffb29a }
+  #black { background:#100f0d;border:1px solid #76684e }
+  dialog textarea { background:#100f0d;color:#faf8f2 }
+  dialog::backdrop { background:#000b }
+  :is(header,footer,.pitch,.tools,.paths,dialog,.tabs,.controls,.under) :focus-visible { outline:3px solid #ffdb97;outline-offset:2px }
+}
+#mainNav.shown { max-height:calc(100dvh - 82px);overflow-y:auto }

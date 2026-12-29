@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f8f8f3" />
+    <meta name="theme-color" content="#0d0d0c" />
     <title>Play 1v1 Chess &amp; Review Your Games | GM Academy</title>
     <meta name="description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
     <link rel="canonical" href="https://gmacademy.app/" />
@@ -23,6 +23,8 @@
     <link rel="icon" href="/quick/knight.svg" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/reader.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/italic.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/dm.woff2" />
     <!--ACADEMY_BOOT-->
     <link rel="stylesheet" href="/quick/site.css" />
     <script type="module" src="/quick/home.js"></script>

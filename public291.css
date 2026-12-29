@@ -176,3 +176,136 @@ body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
 @media(forced-colors:active){
  body.gm-member :focus-visible {outline:3px solid Highlight!important;box-shadow:none!important}
 }
+
+/* Shared reading, account and workspace palette. No square or piece rules. */
+@media screen and (forced-colors:none) {
+  html body.gm-public, html body.gm-public.gm-guide, html body.gm-public.page201, html body.gm-public.gm-guide.page201, html body.gm-public.page201.member94,
+  html[data-theme201] body.gm-public.page201 {
+    color-scheme:dark;
+    --gm-paper:#0d0d0c;--gm-text:#faf8f2;--gm-deep:#f2cd8d;--gm-rule:#50493b;
+    --paper:#0d0d0c;--text:#faf8f2;--quiet:#d2cabb;--darkgold:#f2cd8d;--line:#50493b;--tint:#211f1a;
+    --bg201:#0d0d0c;--paper201:#211f1a;--field201:#322e26;--ink201:#faf8f2;--muted201:#d2cabb;
+    --line201:#50493b;--link201:#f2cd8d;--action201:#855618;--ok201:#a4dfb2;--error201:#ffa899;
+    --panel:#211f1a;--tone:#d2cabb;--link:#f2cd8d;--edge:#50493b;--good:#a4dfb2;
+    background:#0d0d0c;color:#faf8f2;
+  }
+  body.gm-public.gm-guide .mast {background:linear-gradient(115deg,#0d0d0c,#211c15)}
+  body.gm-public.gm-guide .mast .art {mix-blend-mode:screen;filter:invert(1) sepia(1)}
+  body.gm-public:not(.page201,.reader134) main :is(article,.story269,.addition269,.study) :is(p,li,small,span),
+  body.gm-public:not(.page201,.reader134) main :is(p,small,aside,li) {color:#d2cabb}
+  body.gm-public:not(.page201,.reader134) main :is(article,.story269,.addition269,.study) :is(a:not(.start),summary,strong),
+  body.gm-public:not(.page201,.reader134) main :is(a:not(.start,.button),strong,summary),body.gm-public:not(.page201,.reader134) main li:before {color:#f2cd8d}
+  body.gm-public:not(.page201) main :is(aside,details), body.gm-public #nav .more>div {background:#211f1a;border-color:#50493b}
+  body.gm-public .headerrow .brand span,body.gm-public .gmFoot269 span {color:inherit}
+  body.gm-public .skip {background:#171511;color:#f2cd8d}
+  body.gm-public .headerrow .sign,body.gm-public .headerrow .join {white-space:nowrap}
+  body.gm-public .headerrow #nav a[aria-current=page] {color:#f2cd8d;text-decoration:underline;text-underline-offset:5px}
+  body.gm-public #contact269 :is(input,textarea,select),body.gm-guide main :is(input,textarea,select),
+  body dialog#support291[open], body #setPassword291[open], body #support291 :is(input,textarea,select,button.close291) {
+    color-scheme:dark;background:#211f1a;color:#faf8f2;border-color:#827355
+  }
+  body #support291 :is(input,textarea,select) {background:#100f0d}
+  body #support291 :is(p,label,small) {color:#ded5c5}
+  body #support291 :is(h2,a) {color:#f2cd8d}
+  #landing86 :is(#academy268,#final268) {
+    --a268-ink:#faf8f2;--a268-paper:#0d0d0c;--a268-deep:#f2cd8d;--a268-line:#50493b;
+    background:#0d0d0c;color:#faf8f2
+  }
+  #landing86 #academy268 :is(.levelList272>div,#gm-approach,.levels button:hover,dialog,.skip) {background:#211f1a;color:#faf8f2}
+  #landing86 #academy268 :is(.instruction,.subjects button span:last-child,.spread>div>p,.path p,.levels span,dialog small,.levelList272 p) {color:#d2cabb}
+  #landing86 #academy268 :is(.inline,.audiences a,.levelList272 .cta:not(.gold),.levelList272 a) {color:#f2cd8d}
+  #landing86 #academy268 .levelList272 .cta:not(.gold):hover {background:#352c20}
+  body.gm-member.member94[data-ui],body.gm-member-home.member94[data-ui] main #home:not(.hidden),
+  body.gm-member-home.member94[data-ui] #home #dashboard62, body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78,
+  body:is([data-ui],[data-public-theme]) :is(#access90,#access90 #account,#welcome81,#welcome81 form) {
+    --gm-paper:#0d0d0c;--gm-text:#faf8f2;--gm-deep:#f2cd8d;
+    --ui-bg:#0d0d0c;--ui-panel:#211f1a;--ui-text:#faf8f2;--ui-muted:#d2cabb;
+    --ui-accent:#f2cd8d;--ui-line:#50493b;--control78:#322e26;
+    --muted:#d2cabb;--gold:#f2cd8d;--cream:#faf8f2;--panel:#211f1a;--surface94:#211f1a;--hair94:#50493b;
+    color-scheme:dark;color:var(--ui-text)
+  }
+  body.gm-member.member94[data-ui]:not(.locked81) {background-color:#0d0d0c!important}
+  body.gm-member-home.member94[data-ui] #home #dashboard62 :is(#recommend78,#gate124) {background:#211f1a!important}
+  body.gm-member-home.member94[data-ui] #home #dashboard62 #recommend78 :is(#recHeading78,#recTag78,#recClock78),
+  body.gm-member-home.member94[data-ui] #home #dashboard62 #gate124 #ways115 button:not([hidden]),
+  body.gm-member-home #home #dashboard62 .links78 button:hover {color:#f2cd8d!important}
+}
+@media(max-width:380px){
+  body.gm-public header .headerrow .brand {font-size:1.25rem;gap:3px}
+  body.gm-public header .headerrow .sign {font-size:.84rem}
+  body.gm-public header .headerrow .account {gap:3px}
+}
+
+@media screen and (forced-colors:none) {
+  body.gm-public {--night:#0d0d0c}
+  body.gm-public:not(.page201,.reader134) main>:is(section,aside,nav) :is(p,small),
+  body.gm-public:not(.page201,.reader134) main :is(.story269,.addition269) p strong {color:#ded5c5}
+  body.gm-public:not(.page201,.reader134) main>:is(section,aside,nav) :is(a:not(.start,.button),strong,summary),
+  body.gm-public:not(.page201,.reader134)>a[href="../?join=1"] {color:#f2cd8d}
+  body.gm-public .study243 .choices243 button {background:#30281c;border-color:#75664f;color:#f5d49a}
+  body.gm-public .study243 .choices243 button:enabled:hover {background:#433725;border-color:#efc787}
+  body.gm-public .study243 :focus-visible {outline-color:#ffda96!important}
+  body.gm-public main .tasks button[aria-pressed=true] {background:#f2cd8d;color:#171511}
+  body.gm-public .headerrow .account a.join {color:#211809}
+  body[data-public-theme] #landing86 #academy268 :is(.mast,#gm-navigation,.benefit269),
+  body[data-public-theme] #landing86 #academy268 #gm-navigation .more div,
+  body #landing86 #academy268 .benefit269 {background:#0d0d0c;color:#faf8f2;border-color:#50493b}
+  body[data-public-theme] #landing86 #academy268 :is(.brand,#login86,#gm-menu,#gm-navigation a) {color:#faf8f2}
+  body #landing86 #academy268 .links269 a,
+  body[data-public-theme] #landing86 #academy268 #gm-navigation a[aria-current],
+  body[data-public-theme] #landing86 #academy268 #gm-navigation .more a:hover {color:#f2cd8d}
+}
+
+/* Keep signup in the mobile menu even during breakpoint changes. */
+@media (max-width:650px) {
+  body.gm-public header .headerrow .account>.join {display:none}
+}
+
+@media (min-width:1051px) {
+  body.gm-public header #nav .more>div {max-height:calc(100dvh - 110px);overflow-y:auto}
+}
+
+@media screen and (forced-colors:none) {
+  #landing86 #academy268 .levelList272>div h3 {color:#faf8f2}
+  #landing86 #academy268 .levelList272>div p, #landing86 #academy268 .spread>div>.note {color:#d2cabb}
+  #landing86 #academy268 .levelList272>div a, #landing86 #academy268 :is(.levels272,.spread) .inline {color:#f2cd8d}
+  body.gm-member-home #home #dashboard62 #scratch269 output {color:#faf8f2!important}
+  body.gm-member-home #home #dashboard62 #scratch269 button {background:#342b1d!important;color:#f2cd8d!important}
+  body #access90[open],body #welcome81[open],body #access90[open] #account,body #welcome81[open] form {
+    --ui-bg:#0d0d0c;--ui-panel:#211f1a;--ui-muted:#d2cabb;--ui-accent:#f2cd8d;--ui-text:#faf8f2;
+    --ui-line:#75664f;--control78:#322e26;color-scheme:dark
+  }
+  body.gm-public header .headerrow #nav.open291 a.join {color:#ffdaa1}
+  body.gm-public header .headerrow #nav .more a:hover {color:#ffdaa1}
+  body.gm-public #nav .more summary:focus-visible,body dialog#support291 :focus-visible {outline-color:#ffda96}
+}
+
+@media screen and (forced-colors:none) {
+  #landing86 :is(#academy268,#final268) :is(.hero,.final) {color:#faf8f2}
+  #landing86 :is(#academy268,#final268) :is(.brief>p,.spread>div>p,.path p,details p) {color:#d2cabb}
+  body.gm-member.member94[data-ui] main #library details summary {color:#f2cd8d!important}
+  body.gm-member.member94[data-ui] main #train #learn {background:#f2cd8d!important;color:#211809!important}
+  body.gm-member-home.member94 #home #dashboard62 .play78 #coach124:not([hidden]) {background:#211f1a!important}
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .quickEntry79:has(.mode269) {
+    --clock-ink:#faf8f2;--clock-muted:#d2cabb;--clock-gold:#f2cd8d;--clock-line:#75664f
+  }
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .mode269,
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .clockRack269 #times232 .pace232 button:not([aria-pressed=true]),
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .clockRack269 #expand232,
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 #timeForm235 input {background:#28241e!important}
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 .mode269 #mode232,
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 #timeForm235 button {
+    background:#f2cd8d!important;color:#211809!important
+  }
+  body.gm-member-home.member94 #home #dashboard62 .playStage184 #times232 button[aria-pressed=true] {
+    --clock-gold:#805318;--clock-muted:#5b4828
+  }
+}
+
+@media screen and (forced-colors:none) {
+  body:is(.locked81,.guestStudy90,.gm-public,.gm-member) #appearance233[open] {
+    --ui-panel:#211f1a;--ui-text:#faf8f2;--ui-line:#75664f;--ui-muted:#d2cabb;
+    --ui-accent:#f2cd8d;--control78:#322e26;color-scheme:dark
+  }
+  body #appearance233[open] label.mute233 input {background-color:#322e26}
+}
