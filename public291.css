@@ -264,3 +264,18 @@ body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
 @media (min-width:1051px) {
   body.gm-public header #nav .more>div {max-height:calc(100dvh - 110px);overflow-y:auto}
 }
+
+@media screen and (forced-colors:none) {
+  #landing86 #academy268 .levelList272>div h3 {color:#faf8f2}
+  #landing86 #academy268 .levelList272>div p, #landing86 #academy268 .spread>div>.note {color:#d2cabb}
+  #landing86 #academy268 .levelList272>div a, #landing86 #academy268 :is(.levels272,.spread) .inline {color:#f2cd8d}
+  body.gm-member-home #home #dashboard62 #scratch269 output {color:#faf8f2!important}
+  body.gm-member-home #home #dashboard62 #scratch269 button {background:#342b1d!important;color:#f2cd8d!important}
+  body #access90[open],body #welcome81[open],body #access90[open] #account,body #welcome81[open] form {
+    --ui-bg:#0d0d0c;--ui-panel:#211f1a;--ui-muted:#d2cabb;--ui-accent:#f2cd8d;--ui-text:#faf8f2;
+    --ui-line:#75664f;--control78:#322e26;color-scheme:dark
+  }
+  body.gm-public header .headerrow #nav.open291 a.join {color:#ffdaa1}
+  body.gm-public header .headerrow #nav .more a:hover {color:#ffdaa1}
+  body.gm-public #nav .more summary:focus-visible,body dialog#support291 :focus-visible {outline-color:#ffda96}
+}

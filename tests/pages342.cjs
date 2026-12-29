@@ -24,6 +24,11 @@ async function run(){
          if(r[0]!==name||r[1]>width+2||!r[3]||r[2]!=="rgb(13, 13, 12)") errors.push([width,name,...r])
        }catch(e){errors.push([width,name,e.message.slice(0,120)])}
      }
+     await page.evaluate(()=>window.openSupport291())
+     await page.locator('#support291[open]').waitFor()
+     const dialog=await page.locator('#support291').boundingBox()
+     if(!dialog||dialog.x<0||dialog.x+dialog.width>width+1)errors.push(['support',width])
+     await page.locator('#support291 .close291').click()
      errors.push(...issues)
    }finally{await context.close()}
  }
@@ -42,7 +47,7 @@ async function run(){
    const p=await ctx.newPage()
    p.setDefaultTimeout(6000)
    p.on('pageerror',e=>errors.push([p.url(),e.message]))
-   for(const route of pages){
+   for(const route of [...pages,'/email-preferences/']){
      if(route==='/'&&state==='member')continue // real shell covered by check() above
      try{
        await p.goto('https://academy.test'+route)
@@ -67,6 +72,13 @@ async function run(){
                b.click()
              }
            }
+           if(nav){
+             const actual=Array.from(nav.querySelectorAll('#nav > a:not(.join)'),a=>a.getAttribute('href'))
+             const expected=state==='member'?['/?go=online','/?go=lab','/?go=gameReview']:['/#play','/#puzzle','/?quick=review']
+             if(actual.join()!==expected.join())problems.push('destinations '+actual.join())
+             if(nav.querySelector('.join')?.getAttribute('href')!==(state==='member'?'/?go=online':'/?join=1'))problems.push('action')
+             if(nav.querySelectorAll('details.more a').length<6)problems.push('directory')
+           }
            if(!document.querySelector('main')||!document.body.innerText.trim())problems.push('blank')
            return problems
          },state)
@@ -74,7 +86,7 @@ async function run(){
        }
      }catch(e){errors.push([route,state,e.message.slice(0,100)])}
    }
-   console.log(state,'sitemap checked',pages.length)
+   console.log(state,'sitemap and email preferences checked, including workspace home',pages.length)
    await ctx.close()
  }
  }finally{await browser.close()}
