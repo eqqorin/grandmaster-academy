@@ -14,8 +14,10 @@ module.exports = async function member269(page, assert) {
   const welcome=page.locator('.top78 .welcome206');
   assert.ok(await welcome.isVisible(),'Visible welcome');
   assert.match(await welcome.evaluate(n=>getComputedStyle(n).fontFamily),/GM268Serif/);
-  assert.equal(await header.evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(13, 13, 12)');
+  assert.equal(await header.evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(250, 250, 246)');
   assert.ok(await start.isVisible(),'Find opponent control visible');
+  assert.deepEqual(await start.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el).color]),
+    ['rgb(16, 88, 68)','rgb(255, 255, 255)'],'Quick Play action colors');
   await require('./footer270.cjs')(page,'Home '+width+'px');
   await page.locator('.stats269 .count269').waitFor({state:'visible',timeout:6000});
   const stats=await page.locator('.stats269').evaluate(row=>{

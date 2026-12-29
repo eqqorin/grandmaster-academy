@@ -39,7 +39,7 @@ function publicSubset(source, vocabulary) {
   return block();
 }
 function generate(read){
-  const vocabulary=new Set(['index.html','landing86.js','home268.js','launch230.js','support291.js','growth240.js','public291.css']
+  const vocabulary=new Set(['academy-shell.html','landing86.js','home268.js','launch230.js','support291.js','growth240.js','public291.css']
     .map(read).join(' ').match(/[a-zA-Z_-][\w-]*/g));
   for(const word of ['dark86','selected','active','legal','promotion','black','white','highlight','solved','light','dark','playing','open','error','hidden','on','off','show','ready','square','last','checked','focus','selected86','move86','target86'])vocabulary.add(word);
   return ['base122','academy122','features123','workspace269'].map(name=>[name+'-public323.css',

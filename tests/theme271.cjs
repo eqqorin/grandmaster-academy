@@ -61,6 +61,9 @@ async function directory(page,w,member) {
       const wordmark=brand.querySelector('span');
       const stroke=document.querySelector('header .navToggle291 span');
       return {
+        logo:brand.querySelector('img').getAttribute('src'),
+        links:Array.from(document.querySelectorAll('header #nav > a:not(.join)'),a=>[a.textContent.trim(),a.getAttribute('href')]),
+        learn:document.querySelector('header .more summary')?.textContent.trim(),
         brand:getComputedStyle(brand).fontSize,
         text:getComputedStyle(wordmark).fontSize,
         line:stroke.getBoundingClientRect().height,
@@ -69,6 +72,9 @@ async function directory(page,w,member) {
     });
     if(!['demo/index.html','reviewer/index.html'].includes(file)){
       assert.ok(header,label+' Academy navigation');
+      assert.equal(header.logo,'/quick/knight.svg',label+' Quick Play mark');
+      assert.deepEqual(header.links,[['Play','/#play'],['Puzzles','/puzzle/'],['Game Review','/game-review/']],label+' Quick Play navigation');
+      assert.equal(header.learn,'Learn',label+' Learn menu');
       assert.equal(header.text,header.brand,label+' header lettering');
       assert.ok(parseFloat(header.text)>=20,label+' header size');
       if(w<=1050){
@@ -84,6 +90,10 @@ async function directory(page,w,member) {
       assert.ok(await page.locator('header .sign').isVisible(),label+' sign in placement');
       assert.ok(await page.locator('header .join').isVisible(),label+' account creation');
       if(w<=650)assert.ok(await menu.locator('.join').isVisible(),label+' mobile account creation');
+      const join=page.locator('header .join');
+      assert.ok((await join.boundingBox()).height>=44,label+' Join tap area');
+      assert.deepEqual(await join.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el).color]),
+        ['rgb(16, 88, 68)','rgb(255, 255, 255)'],label+' Join colors');
       for(const path of ['about','learning-approach','coaches','features','blog','contact']){
         assert.equal(await page.locator('header a[href="/'+path+'/"]').count(),1,label+' unique '+path);
       }
@@ -107,7 +117,7 @@ async function directory(page,w,member) {
       }
     }
     const row=await inspect(page,'body',label);
-    if(row.width>2 || row.bar!=='rgb(13, 13, 12)' || !/GM268Serif/.test(row.title)) faults.push([file,row]);
+    if(row.width>2 || row.bar!=='rgb(250, 250, 246)' || !/GM268Serif/.test(row.title)) faults.push([file,row]);
   }
   console.log('DIRECTORY271',w,state,files.length,'exceptions',JSON.stringify(faults.slice(0,8)));
   assert.ok(files.length>=59,'All standalone content pages included');

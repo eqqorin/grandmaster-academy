@@ -32,6 +32,7 @@ const root = (await readFile('src/index.html.in', 'utf8')).replace(/\{\{(\w+)\}\
 )
 await writeFile('dist/index.html', root)
 await writeFile(out + 'routes.css', routesCSS)
+await copyFile('src/intro.woff2', out + 'intro.woff2')
 await writeFile(
   out + 'knight.svg',
   mark.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor', '#105844')

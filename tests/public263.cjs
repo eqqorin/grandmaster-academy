@@ -23,6 +23,9 @@ module.exports=async browser=>{
     const cell=s=>page.locator('[data-square="'+s+'"]');
     const play=async (a,b)=>{await cell(a).click();await cell(b).click()};
     await cell('h5').waitFor();
+    const selected=()=>page.locator('.tasks button[aria-pressed=true]').evaluate(b=>
+      [b.id,getComputedStyle(b).backgroundColor,getComputedStyle(b).color]);
+    assert.deepEqual(await selected(),['attack','rgb(16, 88, 68)','rgb(255, 255, 255)']);
     assert.equal(await page.locator('#position button').count(),64);
     for(const [width,height] of [[320,680],[390,844],[768,1024],[1366,850]]) {
       await page.setViewportSize({width,height});
@@ -40,6 +43,7 @@ module.exports=async browser=>{
     for(const key of ['Enter','ArrowUp','ArrowUp','ArrowLeft','ArrowLeft','Enter'])await page.keyboard.press(key);
     assert.match(await page.locator('#response').textContent(),/Correct · Qxf7#/);
     await page.locator('#next').click();
+    assert.deepEqual(await selected(),['defend','rgb(16, 88, 68)','rgb(255, 255, 255)']);
     await play('g8','f6');
     assert.match(await page.locator('#response').textContent(),/Qxf7#/);
     await play('d8','e7');

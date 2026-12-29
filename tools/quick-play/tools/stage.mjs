@@ -82,6 +82,7 @@ const cache = [
   'quick/dm.woff2',
   'quick/reader.woff2',
   'quick/italic.woff2',
+  'quick/intro.woff2',
 ]
 const list = '\n  ' + cache.map((x) => JSON.stringify(x)).join(', ') + ','
 let sw = once(files['sw.js'], 'prefix + "335"', 'prefix + "339"')

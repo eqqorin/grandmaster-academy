@@ -73,6 +73,9 @@ module.exports = async function landingDialogs(browser, width) {
     const studio=await require('./theme271.cjs').inspect(page,'#appearance233','Guest Studio');
     assert.match(studio.title,/GM268Serif/);
     assert.equal(await drawer.locator('[name=boardTheme]').inputValue(),'grandmaster');
+    const boardColors=()=>page.evaluate(()=>['--light','--dark'].map(prop=>
+      getComputedStyle(document.documentElement).getPropertyValue(prop).trim()));
+    assert.deepEqual(await boardColors(),['#f5ecd8','#587b67']);
     assert.equal(await drawer.locator('[name=pack]').inputValue(),'Academy Hall');
     assert.equal(await drawer.locator('[name=pieceSet]').inputValue(),'sovereign');
     assert.equal(await drawer.locator('.sample233 > span').count(),16);
@@ -95,6 +98,7 @@ module.exports = async function landingDialogs(browser, width) {
     assert.ok(await boardHandle.evaluate(g=>g===document.querySelector('#mateDemo .cg-wrap')));
     const appearance=await page.evaluate(()=>window.academyBoardTheme.read());
     assert.equal(appearance.theme,'green');
+    assert.deepEqual(await boardColors(),['#ffffdd','#86a666'],'Player palette takes precedence');
     assert.equal(appearance.piece,'marble');
     assert.equal(appearance.audio.pack,'Studio Crisp');
     assert.equal(appearance.audio.muted,true);

@@ -79,8 +79,8 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   for(const asset of ['support291.js','public291.css?v=323','home268.css?v=317','home268.js?v=335','base122.css?v=317','academy269.css?v=274','workspace269.css?v=325','locale90.js?v=291']){
     assert.ok(installed.includes(asset)&&read('academy-shell.html').includes(asset),'Theme asset in offline shell '+asset);
   }
-  for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
-    assert.ok(installed.includes('assets/gm268-'+font+'.woff2'),font+' available offline');
+  for(const name of ['quick/dm.woff2','quick/reader.woff2','quick/italic.woff2','quick/knight.svg']){
+    assert.ok(installed.includes(name)&&read('academy-shell.html').includes(name),name+' used by the offline shell');
   }
   assert.ok(installed.includes('studio184.css?v=193')&&read('academy-shell.html').includes('studio184.css?v=193'));
   assert.ok(files.includes('navigation.js?v=326')&&member.includes('navigation.js?v=326'));
@@ -248,9 +248,12 @@ test('Quick Play is the public root and its scripts are available offline', asyn
   const publicHome=read('index.html');
   assert.equal((publicHome.match(/<section\s/g)||[]).length,3);
   assert.doesNotMatch(publicHome,/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90|landing86)"/);
-  for(const name of ['quick/site.css','quick/dispatch.js','quick/home.js']){
+  for(const name of ['quick/site.css','quick/dispatch.js','quick/home.js','quick/intro.woff2']){
     assert.ok(publicHome.includes(name)&&installed.includes(name),name);
   }
+  const intro=readFileSync(new URL('../quick/intro.woff2', import.meta.url));
+  assert.equal(intro.toString('ascii',0,4),'wOF2');
+  assert.ok(intro.length<8192 && !publicHome.includes('quick/italic.woff2'),'Keep the full italic font off the homepage preload list');
   for(const name of ['academy-shell.html','quick/restore.js','quick/member.js']) assert.ok(installed.includes(name),name);
   for(const name of ['quick/session','quick/claim','quick/library','quick/live']) assert.ok(!installed.includes(name),name);
 });

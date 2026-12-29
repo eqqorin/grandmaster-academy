@@ -433,6 +433,7 @@ body main #kingdomCampaign .kingdom-card :is(h3,p,small){color:var(--ui-text)!im
 #loginForm :is(label,input,select){display:block}
 #credentials summary{font-size:15px;padding:7px 0}
 #credentials>details{margin-top:16px;border-top:1px solid var(--ui-line)}
+#account #sync>.panel{padding-inline:0}
 #settings .settings-grid :is(select,input){display:block;margin:4px 0 0;width:100%}
 body main :is(#lab,#rush,#train,#arena,#catalogtrain,.extra78) .controls{gap:7px}
 #lab .fold78 :is(label,select){display:block;width:100%;font-size:14px}

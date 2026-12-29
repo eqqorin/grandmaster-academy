@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f8f8f3" />
+    <meta name="theme-color" content="#fafaf6" />
     <title>Play 1v1 Chess &amp; Review Your Games | GM Academy</title>
     <meta name="description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
     <link rel="canonical" href="https://gmacademy.app/" />
@@ -23,6 +23,8 @@
     <link rel="icon" href="/quick/knight.svg" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/reader.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/intro.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/dm.woff2" />
     <meta name="gm-quick-service" content="edge337">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://gmacademy.app wss://oernkxmknkwxsiibtqbn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
     <script src="/profile-storage.js?v=109"></script><script src="/quick/dispatch.js"></script>
@@ -114,7 +116,9 @@
               <div id="board" role="grid" aria-label="Chessboard" aria-describedby="instructions"></div>
             </div>
             <div id="mobileScroll" class="justify-between">
-              <button id="left">← Left files</button><button id="right">Right files →</button>
+              <button id="left">← Left files</button>
+              <label class="board-fit"><input type="checkbox" /> Fit board</label>
+              <button id="right">Right files →</button>
             </div>
             <div class="under">
               <span id="message" role="status" aria-live="polite"></span>

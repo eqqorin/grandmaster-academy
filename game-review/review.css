@@ -30,11 +30,11 @@ button:enabled:not(.sq):hover{border-color:var(--link)}
 #exercise>*{min-width:0}
 #exercise .diagram{grid-area:1 / 1 / 4 / 2;position:relative;width:min(100%,max(340px,100svh - 230px),550px);justify-self:center;padding:0 0 20px 20px}
 #position{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;overflow:hidden;border-radius:6px;background:var(--panel);isolation:isolate;box-shadow:0 12px 24px #0002}
-#files,#ranks{position:absolute;font:700 12px/1 AcademySans,system-ui,sans-serif;letter-spacing:0;color:var(--tone);display:grid;place-items:center;pointer-events:none;white-space:pre}
+#files,#ranks{position:absolute;font:700 12px/1 var(--gm-sans,system-ui);letter-spacing:0;color:var(--tone);display:grid;place-items:center;pointer-events:none;white-space:pre}
 #files{left:20px;right:0;top:100%;margin-top:-14px;grid-template-columns:repeat(8,1fr)}
 #ranks{left:0;top:0;bottom:20px;grid-template-rows:repeat(8,1fr)}
-.sq{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:#f1dfbd;touch-action:manipulation;user-select:none}
-.sq.dark{background:#ae8864}
+.sq{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:var(--gm-light,#f5ecd8);touch-action:manipulation;user-select:none}
+.sq.dark{background:var(--gm-dark,#587b67)}
 .sq>svg{width:94%;height:94%;pointer-events:none}
 .sq.chosen,.sq.played{background:#f7e471}
 .sq.dark.chosen,.sq.dark.played{background:#cab342}
@@ -42,7 +42,8 @@ button:enabled:not(.sq):hover{border-color:var(--link)}
 .sq.capture::after{width:84%;height:84%;background:none;box-shadow:0 0 0 4px #1b283690}
 .sq:focus-visible{outline:3px solid #063b60;outline-offset:-4px;z-index:1;box-shadow:inset 0 0 0 6px white}
 .tasks{gap:6px}
-.tasks button{padding:7px 11px;font-size:14px}
+/* Change the foreground and background together when switching exercises. */
+.tasks button{padding:7px 11px;font-size:14px;transition-property:border-color}
 .tasks [aria-pressed=true]{background:var(--text);color:var(--night)}
 .prompt strong{display:block;margin-bottom:8px}
 #response{color:var(--text);background:var(--panel);padding:14px 16px;border-left:3px solid var(--link);margin-bottom:14px;line-height:1.45}
