@@ -301,3 +301,11 @@ body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
     --clock-gold:#805318;--clock-muted:#5b4828
   }
 }
+
+@media screen and (forced-colors:none) {
+  body:is(.locked81,.guestStudy90,.gm-public,.gm-member) #appearance233[open] {
+    --ui-panel:#211f1a;--ui-text:#faf8f2;--ui-line:#75664f;--ui-muted:#d2cabb;
+    --ui-accent:#f2cd8d;--control78:#322e26;color-scheme:dark
+  }
+  body #appearance233[open] label.mute233 input {background-color:#322e26}
+}
