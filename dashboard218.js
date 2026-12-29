@@ -53,6 +53,7 @@ const markup = `<details id="adminPanel" hidden>
                   </details>
                 </div>
                 <div id="tools116" role="tabpanel" aria-labelledby="toolsTab116" hidden>
+                  <button type="button" id="openReti">Réti practice</button><span role="status" id="retiNotice"></span>
                   <button type="button" id="broadcast118">Send announcement</button>
                   <button id="host117" type="button" hidden data-club117="session">Schedule Founder’s Challenge</button>
                   <button type="button" id="moderation68"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>Review creator lessons</button>
@@ -78,6 +79,30 @@ export function createDashboard() {
       for(const dialog of [analytics,fair])window.academyViews?.registerDialog(dialog,()=>panel.isConnected && !panel.hidden);
     },
     bind() {
+      const training = panel.querySelector('#openReti');
+      const notice = panel.querySelector('#retiNotice');
+      let session;
+      panel.addEventListener('clearDashboard', () => {
+        session?.abort();
+        notice.textContent = '';
+        training.disabled = false;
+      });
+      training.onclick = async () => {
+        if (panel.hidden || !panel.isConnected || window.inMatch || training.disabled) return;
+        session?.abort();
+        session = new AbortController();
+        const {signal} = session;
+        training.disabled = true;
+        notice.textContent = '';
+        try {
+          const {openReti} = await import('./reti-practice.js');
+          if (!signal.aborted) await openReti(panel, signal);
+        } catch {
+          if (!signal.aborted) notice.textContent = 'Could not open practice. Refresh the dashboard and retry.';
+        } finally {
+          if (!signal.aborted) training.disabled = false;
+        }
+      };
       bindDiscord();
       bindDashboard();
       bindSupportInbox(panel);
