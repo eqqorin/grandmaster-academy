@@ -1702,7 +1702,8 @@ async function check(browser,w,homeOnly=false,handoff=null){
     throw e;
   }finally{if(!keepOpen)await context.close()}
 }
-(async()=>{const safari=process.env.ENGINE==='webkit';
+if(require.main!==module)module.exports=check;
+else (async()=>{const safari=process.env.ENGINE==='webkit';
 const browser=safari?await webkit.launch():await chromium.launch({headless:true,channel:'chrome'});
 try{
   await require('./chat-quick.cjs')(browser);

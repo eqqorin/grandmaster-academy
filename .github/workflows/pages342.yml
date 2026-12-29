@@ -1,0 +1,28 @@
+name: Academy page coverage
+on:
+  push:
+    branches: ['fix/academy-page-consistency-342']
+  pull_request:
+    paths:
+      - 'public291.css'
+      - 'support291.js'
+      - 'quick/site.css'
+      - 'tests/pages342.cjs'
+      - '.github/workflows/pages342.yml'
+permissions:
+  contents: read
+jobs:
+  pages:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: ENGINE=${{ matrix.engine }} node tests/pages342.cjs

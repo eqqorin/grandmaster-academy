@@ -42,11 +42,7 @@ if(menu){
 async function sender(){
   const active=await window.supportSession291?.();
   if(active)return active;
-  const read=(store,key)=>JSON.parse(store.getItem(key)||'null');
-  const tab=read(sessionStorage,'gm-auth-tab-v1'),device=read(localStorage,'gm-device-session108');
-  const marker=sessionStorage.getItem('gm-device-id108');
-  if(marker&&marker!==device?.id)throw Error('session');
-  const session=(marker?device:tab||device)||read(sessionStorage,'gm-first-mate-auth291');
+  const session=storedSession291();
   if(!session?.access_token)return null;
   if(session.expires_at && session.expires_at<Date.now()/1000+5){
     if(session.user?.is_anonymous)return null;
@@ -150,3 +146,38 @@ document.addEventListener('click',event=>{
   openSupport(link.dataset.support||undefined);
 },true);
 if(location.pathname.replace(/\/$/,'')==='/contact' && location.hash==='#feedback')openSupport();
+
+function storedSession291(){
+  const read=(store,key)=>JSON.parse(store.getItem(key)||'null');
+  const tab=read(sessionStorage,'gm-auth-tab-v1'),device=read(localStorage,'gm-device-session108');
+  const marker=sessionStorage.getItem('gm-device-id108');
+  if(marker&&marker!==device?.id)throw Error('session');
+  return (marker?device:tab||device)||read(sessionStorage,'gm-first-mate-auth291');
+}
+
+// Presentation only. The destination checks membership independently.
+if (document.body.classList.contains('gm-public') && !document.body.classList.contains('reader134')) {
+  const links = Array.from(document.querySelectorAll('a[href^="/?account="],a[href^="/?join="]'),
+    link => ({link, href:link.getAttribute('href'), text:link.textContent}));
+  function refreshNavigation() {
+    let member = false;
+    try {
+      const session = storedSession291();
+      member = Boolean(session?.user?.id && !session.user.is_anonymous && session.access_token &&
+        session.refresh_token && (!session.expires_at || session.expires_at > Date.now()/1000));
+    } catch { /* Storage unavailable. Leave public links usable. */ }
+    for (const {link, href, text} of links) {
+      const review = href.includes('next=gameReview');
+      const account = href.startsWith('/?account=');
+      link.setAttribute('href', !member ? href : review ? '/?go=gameReview' : account ? '/' : '/?go=online');
+      link.textContent = !member ? text : review ? 'Open Game Review' : account ? 'Dashboard' : 'Play online';
+    }
+    document.body.dataset.viewer = member ? 'member' : 'guest';
+  }
+  refreshNavigation();
+  window.addEventListener('pageshow',refreshNavigation);
+  window.addEventListener('storage',e=>{
+    if (!e.key || e.key==='gm-device-session108') refreshNavigation();
+  });
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refreshNavigation(); });
+}
