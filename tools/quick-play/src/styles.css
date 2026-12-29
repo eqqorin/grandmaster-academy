@@ -935,3 +935,64 @@ dialog textarea {
     outline: 2px solid Highlight;
   }
 }
+/* Fit the board to the usable page width, including classic scrollbar layouts. */
+@media (max-width: 610px) {
+  .wrap.hero {
+    width: 100%;
+  }
+  .pitch {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .panel {
+    width: min(100%, 502px);
+    padding-inline: clamp(0px, 50% - 177px, 12px);
+  }
+  #board {
+    min-width: 0;
+  }
+  #mobileScroll {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .tabs svg, .controls svg, #start svg {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) min(49%, 96svh);
+    gap: 2vw;
+    padding-block: 12px;
+  }
+  .pitch {
+    text-align: center;
+    padding: 0;
+  }
+  h1 {
+    font-size: 5vw;
+    margin: 10px 0;
+  }
+  #intro, .tabs svg, .controls svg, #start svg {
+    display: none;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+    gap: 0;
+  }
+  .actions button, .tabs button, .controls button {
+    font-size: 14px;
+    padding-inline: 3px;
+    min-height: 44px;
+  }
+  .panel {
+    width: 100%;
+    padding-inline: 0;
+  }
+  #board {
+    min-width: 0;
+  }
+}
