@@ -51,6 +51,182 @@
     root.append(node);
     return node;
   }
+  // Speak only chess facts from the selected position. No PGN headers or comments.
+  function spokenMove(m, past=false) {
+    const names = {p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
+    const square = s => s[0].toUpperCase()+" "+s[1];
+    if (m.san.startsWith("O-O")) return (past?"castled":"castle")+(m.san.startsWith("O-O-O")?" queenside":" kingside");
+    let action = (past?"moved":"move")+" the "+names[m.piece]+" from "+square(m.from)+" to "+square(m.to);
+    if (m.captured) action += ", taking the "+names[m.captured]+(m.flags.includes("e")?" en passant":"");
+    if (m.promotion) action += ", promoting to a "+names[m.promotion];
+    return action;
+  }
+
+  function commentary(r, view, at, side, Chess) {
+    const game = new Chess(r.fen);
+    const who = color => color === side ? "you" : "your opponent";
+    const lead = "Move "+r.turn+". ";
+    if (view === "before") return lead+(r.side===side?"Your turn.":"Your opponent to move.")+
+      " Look for checks, captures, and threats before you choose.";
+    let m;
+    if (at >= 0) {
+      for (const san of r.line.slice(0,at+1)) m = game.move(san);
+    } else {
+      m = game.move(view==="best" ? r.bestU : r.played);
+      if (view==="reply") m = game.move(r.refutation);
+    }
+    const effect = move => move.san.endsWith("#")?" Checkmate.":move.san.endsWith("+")?" Check.":"";
+    if (view !== "played") return (view==="reply"?"One possible reply. ":"Stockfish suggests this for " + who(m.color)+". ")+
+      spokenMove(m)+"."+effect(m);
+    let line = lead+(m.color===side?"You ":"Your opponent ")+spokenMove(m,true)+"."+effect(m);
+    if (game.isCheckmate()) return line;
+    if (game.isStalemate()) return line+" Stalemate. The game is drawn.";
+    if (!r.label) return line+" This move hasn't been evaluated yet.";
+    line += " "+r.label+".";
+    if (r.needsReview && r.refutation) {
+      const reply = game.move(r.refutation);
+      line += " That lets "+who(reply.color)+" "+spokenMove(reply)+"."+effect(reply);
+    }
+    if (r.needsReview && r.bestU && r.bestU!==r.played) {
+      const other = new Chess(r.fen), best = other.move(r.bestU);
+      line += " Stockfish prefers this instead. "+spokenMove(best)+"."+effect(best);
+      if (!other.isGameOver() && !best.captured && !best.san.endsWith("+") && r.line?.length>=3 && r.line[0]===best.san) {
+        const response = other.move(r.line[1]), follow = other.move(r.line[2]);
+        line += " If "+who(response.color)+" "+(response.color===side?"choose":"chooses")+" to "+spokenMove(response)+
+          ", "+who(follow.color)+" can "+spokenMove(follow)+"."+effect(follow);
+      }
+    } else if (!game.isGameOver() && !m.captured && !m.san.includes("+")) {
+      if (m.san.startsWith("O-O")) line+=" Castling also brings the rook toward the center.";
+      else if (game.isAttacked(m.to,game.turn()) && !game.isAttacked(m.to,m.color))
+        line+=" That piece is attacked and has no direct defender. Check whether taking it is safe.";
+      else if (m.piece==="p" && ["d4","d5","e4","e5"].includes(m.to))
+        line+=" The pawn takes space in the center.";
+      else if (r.turn<=10 && ["n","b"].includes(m.piece) && m.from[1]===(m.color==="w"?"1":"8") && m.to[1]!==m.from[1])
+        line+=" That brings a piece off the back rank and into play.";
+      else if (r.played===r.bestU) line+=" That matches Stockfish’s first choice.";
+    }
+    return line;
+  }
+
+  function mountVoice() {
+    if (temporary) return;
+    let synth;
+    try { if (window.SpeechSynthesisUtterance) synth = window.speechSynthesis; } catch {}
+    const bar = document.createElement("div");
+    bar.className = "row140";
+    bar.setAttribute("role","group");
+    bar.setAttribute("aria-label","Game playback");
+    E("analysis70").after(bar);
+    const autoPlay = add(bar,"button","Auto Play");
+    autoPlay.title = "Advance through the selected moves every three seconds without narration";
+    const listen = add(bar,"button","Hear move");
+    const play = add(bar,"button","Play review");
+    const halt = add(bar,"button","Stop voice");
+    const notice = add(bar,"span","");
+    notice.setAttribute("role","status");
+    play.title = "Narrate all moves matching the current filter from the start";
+    listen.hidden = play.hidden = !synth;
+    let current, timer, playing;
+    function nextMatch(index) {
+      let next = index+1;
+      while (rows[next] && !matches(rows[next])) next++;
+      return next;
+    }
+    function schedule() {
+      const index = chosen, source = rows, next = nextMatch(index);
+      if (!rows[next]) return cancel();
+      const token = playing = {};
+      autoPlay.textContent = "Stop";
+      autoPlay.setAttribute("aria-pressed","true");
+      timer = setTimeout(() => {
+        if (playing!==token) return;
+        if (!available() || source!==rows || index!==chosen || !matches(rows[next])) return cancel();
+        select(next,false);
+        schedule();
+      },3000);
+    }
+    autoPlay.onclick = () => {
+      if (playing) return cancel();
+      cancel();
+      if (!available() || !rows[chosen]) return;
+      touched = true;
+      const first = rows.findIndex(matches);
+      if (first<0) return;
+      if (mode==="before" || mode==="best" || mode==="reply") select(chosen,false);
+      else if (!rows[nextMatch(chosen)]) select(first,false);
+      schedule();
+    };
+    function cancel(message="") {
+      playing = null;
+      autoPlay.textContent = "Auto Play";
+      autoPlay.setAttribute("aria-pressed","false");
+      const active = current;
+      current = null;
+      clearTimeout(timer);
+      halt.hidden = true;
+      notice.textContent = message;
+      if (active) { try { synth.cancel(); } catch {} }
+    }
+    function available() {
+      return !document.hidden && !window.inMatch && !E("gameReview").classList.contains("hidden");
+    }
+    function speak(auto) {
+      cancel();
+      if (!available() || !rows[chosen]) return;
+      touched = true;
+      const index = chosen, source = rows;
+      try {
+        const speech = new window.SpeechSynthesisUtterance(
+          commentary(rows[index],mode,branch,E("trainingSide").value,ChessRules));
+        speech.lang = "en-US";
+        speech.rate = 0.97;
+        current = speech;
+        halt.hidden = false;
+        const fail = () => {
+          if (current===speech) cancel("Voice unavailable. Try Hear move again.");
+        };
+        speech.onerror = fail;
+        speech.onend = () => {
+          if (current!==speech) return;
+          clearTimeout(timer);
+          const next = nextMatch(index);
+          if (!auto || !rows[next]) { current=null; cancel(); return; }
+          timer = setTimeout(() => {
+            if (current!==speech) return;
+            current = null;
+            if (!available() || source!==rows || chosen!==index) return cancel();
+            select(next,false);
+            speak(true);
+          },500);
+        };
+        timer = setTimeout(fail,60000);
+        synth.speak(speech);
+      } catch { cancel("Voice unavailable for this move."); }
+    }
+    listen.onclick = () => speak(false);
+    play.onclick = () => {
+      const start = rows.findIndex(matches);
+      if (!complete || start<0 || !available()) return;
+      select(start,false);
+      speak(true);
+    };
+    halt.onclick = () => cancel();
+    window.addEventListener("visit",({detail})=>{ if(detail!=="gameReview") cancel(); });
+    window.addEventListener("pagehide",()=>cancel());
+    window.addEventListener("liveStart",()=>cancel());
+    document.addEventListener("visibilitychange",()=>{ if(document.hidden) cancel(); });
+    E("trainingSide").addEventListener("change",()=>cancel());
+    function refresh(gradeOnly=false) {
+      if (!gradeOnly || !playing) cancel();
+      bar.hidden = !rows[chosen];
+      play.disabled = !complete;
+    }
+    refresh();
+    return refresh;
+  }
+  let refreshVoice;
+  try { refreshVoice = mountVoice(); } catch { /* Text review remains available. */ }
+
   function setup(open) {
     E("reviewSetup").hidden = !open;
     E("edit70").setAttribute("aria-expanded", String(open));
@@ -194,6 +370,7 @@
     analyzed = null;
     rows = [];
     chosen = -1;
+    refreshVoice?.();
     branch = -1;
     touched = false;
     comparison?.remove();
@@ -331,7 +508,8 @@
     );
   }
   let lastDiagram;
-  function board(r) {
+  function board(r,gradeOnly=false) {
+    refreshVoice?.(gradeOnly);
     const g = new ChessRules(r.fen),
       best = mode === "best",
       before = mode === "before";
@@ -793,6 +971,7 @@
     }
   }
   function applyFilter(category,side="",open=true){
+    refreshVoice?.();
     if(open)lens?.open("moves");
     // Selecting a grade during practice must also reveal the game board.
     if(E("gameReview").classList.contains("try264"))
@@ -859,7 +1038,7 @@
       if (chosen !== pick) return select(pick, false);
     }
     // Preserve a manually selected move and board orientation as scores arrive.
-    if (chosen === i) board(r);
+    if (chosen === i) board(r,true);
   }
   E("reviewStart").onclick = () => startReview(undefined,requestedFull && variant.value==="full");
   async function startReview(id,full=false,onlineId=id,ply) {
@@ -1155,6 +1334,7 @@
     report204(onlineId);
     saveReview250(cached);
       complete = true;
+      refreshVoice?.(true);
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();
       refreshReport();
