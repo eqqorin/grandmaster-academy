@@ -109,21 +109,57 @@
   }
 
   function mountVoice() {
-    if (temporary || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-    const synth = window.speechSynthesis;
+    if (temporary) return;
+    let synth;
+    try { if (window.SpeechSynthesisUtterance) synth = window.speechSynthesis; } catch {}
     const bar = document.createElement("div");
     bar.className = "row140";
     bar.setAttribute("role","group");
-    bar.setAttribute("aria-label","Voice coach");
+    bar.setAttribute("aria-label","Game playback");
     E("analysis70").after(bar);
+    const autoPlay = add(bar,"button","Auto Play");
+    autoPlay.title = "Advance through the selected moves every three seconds without narration";
     const listen = add(bar,"button","Hear move");
     const play = add(bar,"button","Play review");
     const halt = add(bar,"button","Stop voice");
     const notice = add(bar,"span","");
     notice.setAttribute("role","status");
     play.title = "Narrate all moves matching the current filter from the start";
-    let current, timer;
+    listen.hidden = play.hidden = !synth;
+    let current, timer, playing;
+    function nextMatch(index) {
+      let next = index+1;
+      while (rows[next] && !matches(rows[next])) next++;
+      return next;
+    }
+    function schedule() {
+      const index = chosen, source = rows, next = nextMatch(index);
+      if (!rows[next]) return cancel();
+      const token = playing = {};
+      autoPlay.textContent = "Stop";
+      autoPlay.setAttribute("aria-pressed","true");
+      timer = setTimeout(() => {
+        if (playing!==token) return;
+        if (!available() || source!==rows || index!==chosen || !matches(rows[next])) return cancel();
+        select(next,false);
+        schedule();
+      },3000);
+    }
+    autoPlay.onclick = () => {
+      if (playing) return cancel();
+      cancel();
+      if (!available() || !rows[chosen]) return;
+      touched = true;
+      const first = rows.findIndex(matches);
+      if (first<0) return;
+      if (mode==="before" || mode==="best" || mode==="reply") select(chosen,false);
+      else if (!rows[nextMatch(chosen)]) select(first,false);
+      schedule();
+    };
     function cancel(message="") {
+      playing = null;
+      autoPlay.textContent = "Auto Play";
+      autoPlay.setAttribute("aria-pressed","false");
       const active = current;
       current = null;
       clearTimeout(timer);
@@ -153,8 +189,7 @@
         speech.onend = () => {
           if (current!==speech) return;
           clearTimeout(timer);
-          let next = index+1;
-          while (rows[next] && !matches(rows[next])) next++;
+          const next = nextMatch(index);
           if (!auto || !rows[next]) { current=null; cancel(); return; }
           timer = setTimeout(() => {
             if (current!==speech) return;
@@ -181,8 +216,8 @@
     window.addEventListener("liveStart",()=>cancel());
     document.addEventListener("visibilitychange",()=>{ if(document.hidden) cancel(); });
     E("trainingSide").addEventListener("change",()=>cancel());
-    function refresh() {
-      cancel();
+    function refresh(gradeOnly=false) {
+      if (!gradeOnly || !playing) cancel();
       bar.hidden = !rows[chosen];
       play.disabled = !complete;
     }
@@ -473,8 +508,8 @@
     );
   }
   let lastDiagram;
-  function board(r) {
-    refreshVoice?.();
+  function board(r,gradeOnly=false) {
+    refreshVoice?.(gradeOnly);
     const g = new ChessRules(r.fen),
       best = mode === "best",
       before = mode === "before";
@@ -936,6 +971,7 @@
     }
   }
   function applyFilter(category,side="",open=true){
+    refreshVoice?.();
     if(open)lens?.open("moves");
     // Selecting a grade during practice must also reveal the game board.
     if(E("gameReview").classList.contains("try264"))
@@ -1002,7 +1038,7 @@
       if (chosen !== pick) return select(pick, false);
     }
     // Preserve a manually selected move and board orientation as scores arrive.
-    if (chosen === i) board(r);
+    if (chosen === i) board(r,true);
   }
   E("reviewStart").onclick = () => startReview(undefined,requestedFull && variant.value==="full");
   async function startReview(id,full=false,onlineId=id,ply) {
@@ -1298,7 +1334,7 @@
     report204(onlineId);
     saveReview250(cached);
       complete = true;
-      refreshVoice?.();
+      refreshVoice?.(true);
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();
       refreshReport();
