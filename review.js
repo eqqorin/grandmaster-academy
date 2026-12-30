@@ -78,7 +78,7 @@
     const effect = move => move.san.endsWith("#")?" Checkmate.":move.san.endsWith("+")?" Check.":"";
     if (view !== "played") return (view==="reply"?"One possible reply. ":"Stockfish suggests this for " + who(m.color)+". ")+
       spokenMove(m)+"."+effect(m);
-    let line = lead+(m.color===side?"You ":"Your opponent ")+spokenMove(m,true)+"."+effect(m);
+    let line = (m.color===side?"You ":"Your opponent ")+spokenMove(m,true)+"."+effect(m);
     if (game.isCheckmate()) return line;
     if (game.isStalemate()) return line+" Stalemate. The game is drawn.";
     if (!r.label) return line+" This move hasn't been evaluated yet.";
@@ -112,105 +112,111 @@
     if (temporary) return;
     let synth;
     try { if (window.SpeechSynthesisUtterance) synth = window.speechSynthesis; } catch {}
-    const bar = document.createElement("div");
-    bar.className = "row140";
-    bar.setAttribute("role","group");
-    bar.setAttribute("aria-label","Game playback");
-    E("analysis70").after(bar);
-    const autoPlay = add(bar,"button","Auto Play");
-    autoPlay.title = "Advance through the selected moves every three seconds without narration";
-    const listen = add(bar,"button","Hear move");
-    const play = add(bar,"button","Play review");
-    const halt = add(bar,"button","Stop voice");
-    const notice = add(bar,"span","");
+    const steps = E("reviewNext").parentElement;
+    const play = add(steps,"button","");
+    E("reviewNext").before(play);
+    const audio = synth ? add(steps,"button","") : null;
+    steps.style.gridTemplateColumns = "repeat("+(audio?6:5)+", minmax(0,1fr))";
+    const notice = document.createElement("span");
     notice.setAttribute("role","status");
-    play.title = "Narrate all moves matching the current filter from the start";
-    listen.hidden = play.hidden = !synth;
-    let current, timer, playing;
-    function nextMatch(index) {
-      let next = index+1;
-      while (rows[next] && !matches(rows[next])) next++;
-      return next;
+    E("analysis70").after(notice);
+    function icon(button,label,d) {
+      button.type="button";
+      button.title=label;
+      button.setAttribute("aria-label",label);
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox","0 0 24 24");
+      svg.setAttribute("aria-hidden","true");
+      const path=document.createElementNS(svg.namespaceURI,"path");
+      path.setAttribute("d",d);
+      svg.append(path);
+      button.replaceChildren(svg);
     }
-    function schedule() {
-      const index = chosen, source = rows, next = nextMatch(index);
-      if (!rows[next]) return cancel();
-      const token = playing = {};
-      autoPlay.textContent = "Stop";
-      autoPlay.setAttribute("aria-pressed","true");
-      timer = setTimeout(() => {
-        if (playing!==token) return;
-        if (!available() || source!==rows || index!==chosen || !matches(rows[next])) return cancel();
-        select(next,false);
-        schedule();
-      },3000);
+    let playing=false, voice=false, timer, current, generation=0;
+    function paint() {
+      icon(play,playing?"Pause":"Play",playing?"M8 5v14M16 5v14":"M6 4l13 8-13 8Z");
+      play.style.color="#edc469";
+      if (audio) icon(audio,voice?"Mute coach":"Enable spoken coaching",
+        "M3 9h4l5-4v14l-5-4H3Z "+(voice?"M16 8q4 4 0 8M19 5q7 7 0 14":"M16 10l5 5m0-5-5 5"));
     }
-    autoPlay.onclick = () => {
-      if (playing) return cancel();
-      cancel();
-      if (!available() || !rows[chosen]) return;
-      touched = true;
-      const first = rows.findIndex(matches);
-      if (first<0) return;
-      if (mode==="before" || mode==="best" || mode==="reply") select(chosen,false);
-      else if (!rows[nextMatch(chosen)]) select(first,false);
-      schedule();
-    };
-    function cancel(message="") {
-      playing = null;
-      autoPlay.textContent = "Auto Play";
-      autoPlay.setAttribute("aria-pressed","false");
-      const active = current;
-      current = null;
+    function cancel() {
+      generation++;
       clearTimeout(timer);
-      halt.hidden = true;
-      notice.textContent = message;
+      const active=current;
+      current=null;
       if (active) { try { synth.cancel(); } catch {} }
+      if (playing) { playing=false; paint(); }
     }
     function available() {
       return !document.hidden && !window.inMatch && !E("gameReview").classList.contains("hidden");
     }
-    function speak(auto) {
-      cancel();
-      if (!available() || !rows[chosen]) return;
-      touched = true;
-      const index = chosen, source = rows;
-      try {
-        const speech = new window.SpeechSynthesisUtterance(
-          commentary(rows[index],mode,branch,E("trainingSide").value,ChessRules));
-        speech.lang = "en-US";
-        speech.rate = 0.97;
-        current = speech;
-        halt.hidden = false;
-        const fail = () => {
-          if (current===speech) cancel("Voice unavailable. Try Hear move again.");
-        };
-        speech.onerror = fail;
-        speech.onend = () => {
-          if (current!==speech) return;
-          clearTimeout(timer);
-          const next = nextMatch(index);
-          if (!auto || !rows[next]) { current=null; cancel(); return; }
-          timer = setTimeout(() => {
-            if (current!==speech) return;
-            current = null;
-            if (!available() || source!==rows || chosen!==index) return cancel();
-            select(next,false);
-            speak(true);
-          },500);
-        };
-        timer = setTimeout(fail,60000);
-        synth.speak(speech);
-      } catch { cancel("Voice unavailable for this move."); }
+    function nextMatch(index) {
+      let next=index+1;
+      while (rows[next] && !matches(rows[next])) next++;
+      return next;
     }
-    listen.onclick = () => speak(false);
-    play.onclick = () => {
-      const start = rows.findIndex(matches);
-      if (!complete || start<0 || !available()) return;
-      select(start,false);
-      speak(true);
+    function runMove() {
+      if (!available() || !rows[chosen]) return cancel();
+      playing=true;
+      paint();
+      const token=++generation, index=chosen, source=rows;
+      function advance() {
+        if (token!==generation) return;
+        const next=nextMatch(index);
+        if (!available() || rows!==source || chosen!==index || !rows[next]) return cancel();
+        select(next,false);
+        runMove();
+      }
+      if (!voice) {
+        if (!rows[nextMatch(index)]) return cancel();
+        timer=setTimeout(advance,1000);
+        return;
+      }
+      function fallback() {
+        if (token!==generation) return;
+        cancel();
+        voice=false;
+        paint();
+        notice.textContent="Voice unavailable. Continuing without sound.";
+        runMove();
+      }
+      try {
+        const speech=new window.SpeechSynthesisUtterance(
+          commentary(rows[index],mode,branch,E("trainingSide").value,ChessRules));
+        current=speech;
+        speech.lang="en-US";
+        speech.rate=1.1;
+        speech.onerror=()=>{ if(current===speech) fallback(); };
+        speech.onend=()=>{
+          if (token!==generation || current!==speech) return;
+          clearTimeout(timer);
+          current=null;
+          timer=setTimeout(advance,100);
+        };
+        timer=setTimeout(fallback,45000);
+        synth.speak(speech);
+      } catch { fallback(); }
+    }
+    play.onclick=()=>{
+      if (playing) return cancel();
+      if (!available() || !rows[chosen]) return;
+      const first=rows.findIndex(matches);
+      if (first<0) return;
+      notice.textContent="";
+      touched=true;
+      if (mode!=="played") select(chosen,false);
+      else if (!rows[nextMatch(chosen)]) select(first,false);
+      runMove();
     };
-    halt.onclick = () => cancel();
+    if (audio) audio.onclick=()=>{
+      const resume=playing;
+      cancel();
+      voice=!voice;
+      notice.textContent="";
+      paint();
+      if (resume) runMove();
+    };
+    paint();
     window.addEventListener("visit",({detail})=>{ if(detail!=="gameReview") cancel(); });
     window.addEventListener("pagehide",()=>cancel());
     window.addEventListener("liveStart",()=>cancel());
@@ -218,8 +224,7 @@
     E("trainingSide").addEventListener("change",()=>cancel());
     function refresh(gradeOnly=false) {
       if (!gradeOnly || !playing) cancel();
-      bar.hidden = !rows[chosen];
-      play.disabled = !complete;
+      play.disabled = !rows[chosen];
     }
     refresh();
     return refresh;
