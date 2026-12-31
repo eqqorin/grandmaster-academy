@@ -38,6 +38,14 @@ for (const engine of [chromium, webkit]) {
       assert.ok(offsets.length && offsets.every(d=>d<=1),engine.name()+' '+width+' marker offsets '+offsets)
     }
     await page.locator('#reset').click()
+    for(const [width,height] of [[390,844],[1440,900]]){
+      await page.setViewportSize({width,height})
+      const square=page.locator('#board [data-square="d2"]')
+      if(width===390)await square.tap()
+      else await square.click()
+      await page.locator('#board [data-square="d4"].dest').waitFor({timeout:4000})
+      await page.locator('#reset').click()
+    }
     for (const tab of ['lobby','puzzle']) {
       await page.locator('#'+tab).click()
       assert.equal(await page.locator('#'+tab).getAttribute('aria-selected'), 'true')

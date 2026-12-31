@@ -30,6 +30,20 @@ for(const engine of [chromium,webkit]){
    assert.equal(await page.locator(".mhOdds").textContent(),"-14 Elo");
    await page.evaluate(()=>h.render({...g,rated:false}));
    assert.equal(await page.locator(".mhOdds").textContent(),"");
+   await page.setContent(`<body data-focus84="online"><main><section id="online">
+     <div id="match"><div id="boardPanel">
+       <div id="matchHeadMH" style="height:44px">Blitz</div>
+       <div class="playerStrip" style="height:44px">Black</div>
+       <div class="resizeBox123"><div id="liveBoard"></div></div>
+       <div class="premoveBar">Premove</div>
+       <div class="playerStrip" style="height:44px">White</div>
+       <div id="upgrade"></div>
+     </div></div>
+   </section></main></body>`);
+   for(const path of ['coach84.css','resize123.css','fit203.css','club346.css'])await page.addStyleTag({path});
+   const box=await page.locator('#liveBoard').boundingBox();
+   assert.ok(box&&box.width>=Math.min(width,height)*.65&&Math.abs(box.height-box.width)<1,JSON.stringify(box));
+   assert.ok(box.x>=0 && box.y>=0 && box.x+box.width<=width+1 && box.y+box.height<=height+1,JSON.stringify(box));
    await page.close();
   }
  }finally{await browser.close()}
