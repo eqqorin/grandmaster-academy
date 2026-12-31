@@ -1,0 +1,17 @@
+// Locations and frozen opening ranges shared by the independent audits.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const schedule = new Map([
+  [undefined,     ['./',           'race',      0, 32, 'positions.json']],
+  ['--scouts',    ['../scouts/',   'scout',     0, 40, 'depth.json']],
+  ['--incursion', ['../incursion/','incursion',40, 32, 'screen.json']],
+  ['--repetitions', ['../repetitions/', 'visit', 72, 32, 'screen.json']],
+]);
+const choice = process.argv[2];
+assert(schedule.has(choice) && process.argv.length <= 3);
+export const [directory, prefix, offset, count, testsFile] = schedule.get(choice);
+export const bookFile = choice ? '../continuation/development.pgn' : 'development.pgn';
+export const bookCount = choice ? 256 : 32;
+const root = new URL(directory, import.meta.url);
+export const read = path => readFileSync(new URL(path,root),'utf8');

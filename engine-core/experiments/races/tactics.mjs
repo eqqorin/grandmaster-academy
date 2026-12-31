@@ -2,14 +2,10 @@
 // Entries are from the candidate's perspective. A longer survival need not save a game.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {prefix, read} from './source.mjs';
 import {Chess} from '../../../assets/chess.mjs';
 
-const scout = process.argv[2] === '--scouts';
-assert(!process.argv[2] || scout);
-const root = new URL(scout ? '../scouts/' : './',import.meta.url);
-const tag = scout ? 'scout-external' : 'race-external';
-const read = path => readFileSync(new URL(path,root),'utf8');
+const tag = prefix + '-external';
 const digest = data => createHash('sha256').update(data).digest('hex');
 const key = fen => fen.split(' ',4).join(' ');
 const sq = n => 'abcdefgh'[n&7]+(8-(n>>4));

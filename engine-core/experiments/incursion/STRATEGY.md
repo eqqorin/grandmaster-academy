@@ -27,4 +27,4 @@ E=engine-core/experiments/incursion
 node "$E/strategy.mjs" | cmp - "$E/strategy-check.json"
 ```
 
-The recorded full match PGN has SHA-256 `36de84740af7c724e9c98e3b7bcf846e4b8eb0d461306480b99c1f539c7e554b`. The diagram check cannot account for earlier repetitions. With the original PGN present, add `--game` to start from the recorded game and recover its history through ply 114.
+The recorded full match PGN has SHA-256 `36de84740af7c724e9c98e3b7bcf846e4b8eb0d461306480b99c1f539c7e554b`. The [original match](incursion-external.pgn) passed a second verification using `--game` to recover its history through ply 114. Both runs give identical output.

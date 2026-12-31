@@ -1,23 +1,17 @@
 // Replay the sparse endgame or middlegame matches with the website's chess library independently of python-chess.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {prefix as tag, offset, count, bookFile, bookCount, testsFile, read} from './source.mjs';
 import {Chess} from '../../../assets/chess.mjs';
 
-const scout = process.argv[2] === '--scouts';
-assert(!process.argv[2] || scout);
-const root = new URL(scout ? '../scouts/' : './',import.meta.url);
-const read = path => readFileSync(new URL(path, root), 'utf8');
-const count = scout ? 40 : 32;
-const tag = scout ? 'scout' : 'race';
 const digest = data => createHash('sha256').update(data).digest('hex');
 const games = text => text.trim().split(/\n\s*\n(?=\[Event )/g);
 const uci = game => game.history({verbose: true}).map(m => m.lan).join(' ');
-const source = read(scout ? '../continuation/development.pgn' : 'development.pgn');
+const source = read(bookFile);
 const book = games(source);
-assert.equal(book.length,scout ? 256 : 32);
+assert.equal(book.length,bookCount);
 const proof = JSON.parse(read('verified.json'));
-const tests = JSON.parse(read(scout ? 'depth.json' : 'positions.json'));
+const tests = JSON.parse(read(testsFile));
 const starts = new Set();
 const used = new Set();
 const audit = {};
@@ -25,11 +19,12 @@ for (const base of ['./']) {
   const manifest = JSON.parse(read(base + 'matches.json'));
   for (const [name, entry] of Object.entries(manifest)) {
     assert.equal(name,tag + (entry.reference ? '-external' : '-default'));
-    assert.equal(entry.offset,entry.reference ? 0 : 8);
+    assert.equal(entry.offset,offset + (entry.reference ? 0 : 8));
     assert.equal(entry.opening_pairs,entry.reference ? 8 : count-8);
     assert.deepEqual(entry.hashes,[tests.engines[1],entry.reference ? proof.sha256 : tests.engines[0]]);
     if(entry.reference){
       assert.equal(proof.games,16);
+      if (testsFile==='screen.json') assert.equal(proof.sha256,tests.engines[2]);
       assert.equal(proof.matches[0].pgn_sha256,entry.pgn_sha256);
       assert.equal(proof.wins,entry.wins);
       assert.equal(proof.draws,entry.draws);

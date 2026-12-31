@@ -2,9 +2,17 @@
 
 ## December 31, 2026
 
+### [Two visits or three in search](repetitions/PLAN.md)
+
+An [audit](repetitions/summary.json) of 140 archived games identified 67 voluntary second visits in 38 games. [The screen](repetitions/analysis.json) confirms that the old search can score a forced mate as a draw on a second visit. The trial recognized the mate. It solved three fewer ordinary puzzles at 10,000 nodes and two more at 20,000. These are retests.
+
+### [Rook and queen near the king](incursion/README.md)
+
+The trial solved three more benchmarks at both budgets but scored 23/48 against default and lost all 16 games against full native Stockfish 19. The [complete series](incursion/summary.json) covers 320 games across builds, with one draw and no wins. [Round 45](incursion/STRATEGY.md) includes a replayable forced mate against every defense from move 58. Available continuation book offsets start at 72.
+
 ### [Middlegame search without a saved best move](scouts/README.md)
 
-The trial used 0.77% fewer nodes across 128 depth-seven searches and scored 32.5/64 against default. It lost all 16 games to full native Stockfish 19. The [verified series](scouts/summary.json) has 304 games, one draw and no wins. [A review of 19.Bxh7](scouts/bishop.json) shows how the search can find the right continuation and still misjudge the attacking chances. Offsets 40–255 of the continuation book remain available for development.
+The trial used 0.77% fewer nodes across 128 depth-seven searches and scored 32.5/64 against default. It lost all 16 games to full native Stockfish 19. The [verified series](scouts/summary.json) has 304 games, one draw and no wins. [A review of 19.Bxh7](scouts/bishop.json) shows how the search can find the right continuation and still misjudge the attacking chances. At that checkpoint, offsets 40–255 were still available.
 
 ### [Selective pruning in pawn races](races/README.md)
 

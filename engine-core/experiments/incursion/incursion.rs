@@ -50,9 +50,18 @@ mod tests {
     #[test]
     fn turn_and_rank_flip() {
         for (fen, answer) in [
-            ("r6k/1p4p1/p1n5/3p2q1/Pb1P2B1/1P3r2/1BQ2P1P/2R2RK1 w - -", -48),
-            ("r6k/1p4p1/p1n5/3p2q1/Pb1P2B1/1P3r2/1BQ2P1P/2R2RK1 b - -", 48),
-            ("2r2rk1/1bq2p1p/1p3R2/pB1p2b1/3P2Q1/P1N5/1P4P1/R6K b - -", -48),
+            (
+                "r6k/1p4p1/p1n5/3p2q1/Pb1P2B1/1P3r2/1BQ2P1P/2R2RK1 w - -",
+                -48,
+            ),
+            (
+                "r6k/1p4p1/p1n5/3p2q1/Pb1P2B1/1P3r2/1BQ2P1P/2R2RK1 b - -",
+                48,
+            ),
+            (
+                "2r2rk1/1bq2p1p/1p3R2/pB1p2b1/3P2Q1/P1N5/1P4P1/R6K b - -",
+                -48,
+            ),
             ("r6k/1p4p1/p1n5/3p2q1/Pb1P2B1/1P6/1BQ2P1P/2R2RK1 w - -", 0),
             ("r6k/1p4p1/p1n5/3p4/Pb1P2B1/1P3r2/1BQ2P1P/2R2RK1 w - -", 0),
             ("r6k/1p4p1/p1n3q1/3p4/Pb1P2B1/1P3r2/1BQ2P1P/2R2RK1 w - -", 0),
@@ -67,7 +76,9 @@ mod tests {
     fn band_masks() {
         for i in 0usize..64 {
             for j in 0usize..64 {
-                let d = (i % 8usize).abs_diff(j % 8).max((i / 8usize).abs_diff(j / 8));
+                let d = (i % 8usize)
+                    .abs_diff(j % 8)
+                    .max((i / 8usize).abs_diff(j / 8));
                 assert_eq!(ROOK[i] & (1 << j) != 0, d <= 2);
                 assert_eq!(QUEEN[i] & (1 << j) != 0, d <= 4);
             }
