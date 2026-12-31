@@ -30,7 +30,28 @@ The browser build with half correction solved 1,149 of 1,279 distinct eligible p
 
 The Rust probe reproduced the trainer's classical and raw correction scores for all 17,919 inputs. For an additional diagnostic, we reran the 27 positions selected after earlier losses. At 16,000 nodes the corrected engine made nine decisions at least 100 cp below the reference choice, versus twelve for the control. At 120,000 nodes the counts were three and four. Mean shortfall at 120,000 nodes fell from 44.22 to 29.89 cp. As in the earlier study, the judge scored each candidate and reference move independently at 100,000 nodes. The selection of positions makes these results unsuitable for a strength claim.
 
+## Search regression and safeguard
+
+The [screen results](screen.json) distinguish the first implementation at `8ada3ee` from the subsequent guarded version. The same 1,279 distinct first moves were tested at 10,000 nodes. Gains and losses compare each trial with the control.
+
+| Build | Correct | Gains | Losses |
+| --- | ---: | ---: | ---: |
+| Control | 1,149 | 0 | 0 |
+| Half correction | 1,149 | 28 | 28 |
+| Initial razoring | 1,139 | 3 | 13 |
+| ProbCut | 1,148 | 0 | 1 |
+| Original combined search | 1,132 | 10 | 27 |
+| Guarded razoring alone | 1,149 | 0 | 0 |
+
+The initial razor missed several sacrifices followed by a quiet checking move. For example, in puzzle `0ARtb` it chose 20.Qg5 instead of the forced mate 20.Qxh7+ Kxh7 21.Rh3+ Kg8 22.Rh8#. Quiescence alone can miss the rook lift. The safeguard skips razoring when the halfmove clock is zero, or an earlier check extension is active on this line. It restored all 13 former successes, including two mate-in-three puzzles. The three extra hits also disappeared. The guarded build solved exactly the same positions as the control. This is a regression repair on a known set, with no demonstrated strength gain.
+
+The [correction](delta-internal.pgn) and [original combined search](twin-internal.pgn) played the control at 8,000 nodes per move on twelve other opening pairs. The correction scored 12 wins, 4 draws and 8 losses. It finished ahead on four opening pairs, level on six and behind on two. Its median time was 19.245 ms per move compared with 16.52 ms for the control. The original combined search scored 8 wins, 6 draws and 10 losses. This second match used unguarded razoring. Neither result supports a release.
+
+The [correction against the full reference](delta-external.pgn) lost all twelve games by checkmate at 150 ms requested per move. Median observed times including communication were 150.675 ms for Crownforge and 158.11 ms for the reference on a shared host. The lower evaluation error did not produce an external match point.
+
 ## Reproduce
+
+Use revision `8ada3ee271acd2bb8f4aa8ace737c33b586f457c` for the initial razoring and combined search results. A fresh build of this revision's successor includes the guard. The later change leaves the correction-only, control and ProbCut-only logic alone.
 
 Run these commands from the repository root in Bash. The original run used Python 3.12.16, chess 2.1.0, NumPy 2.3.5 and CPU PyTorch 2.16.0. Use Python 3.11 or newer with the trainer requirements and a full native engine in `REFERENCE`. Use fresh output paths. The three experimental search builds and the correction build are kept separate from the control. Save the control binary before building a trial.
 
@@ -87,4 +108,11 @@ do
         python3 "$S/match_report.py" "$D/$trial-$type.jsonl"
     done
 done
+```
+
+The follow-up clock test compares the same correction with the control at 35 ms per move on sixteen opening pairs starting at offset 44. A separate external screen tests guarded razoring alone on four new pairs at offset 224 with 150 ms per move. Build `razoring` from the guarded revision for that match. Keep these openings out of independent confirmation.
+
+```bash
+python3 "$S/gauntlet.py" "$D/delta" "$D/control" --ms 35 --jobs 1 --offset 44 --pairs 16 --out "$D/delta-clock.jsonl"
+python3 "$S/gauntlet.py" "$D/razoring" "$REFERENCE" --full-reference --ms 150 --jobs 1 --offset 224 --pairs 4 --out "$D/guard-external.jsonl"
 ```

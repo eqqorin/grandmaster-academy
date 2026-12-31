@@ -669,6 +669,10 @@ impl<'a> Search<'a> {
         // A tactical recovery in quiescence must still get the full search.
         #[cfg(feature = "razoring")]
         if depth <= 2
+            // A prior check extension or recent pawn move or capture can
+            // signal a forcing sequence with an essential quiet follow-up.
+            && self.extensions == 0
+            && b.half > 0
             && rich
             && ply > 0
             && self.null_floor.is_none()
@@ -1472,21 +1476,30 @@ mod tests {
     #[cfg(feature = "razoring")]
     fn razor_checks_tactics_and_preserves_pv_and_endings() {
         let mut b =
-            Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -").unwrap();
+            Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 4 3").unwrap();
         let mut cut = fresh();
         assert!(cut.negamax(&mut b, 2, 1, 800, 801).unwrap() <= 800);
         assert_eq!(cut.nodes, 1);
+        for (half, extensions) in [(0, 0), (1, 1)] {
+            let mut forcing = fresh();
+            let mut line = b;
+            line.half = half;
+            forcing.extensions = extensions;
+            forcing.negamax(&mut line, 2, 1, 800, 801).unwrap();
+            assert!(forcing.nodes > 1);
+        }
         for (a, beta) in [(800, 1000), (MATE_BOUND - 2, MATE_BOUND - 1)] {
             let mut wide = fresh();
             wide.negamax(&mut b, 1, 1, a, beta).unwrap();
             assert!(wide.nodes > 1);
         }
-        let mut sparse = Board::from_fen("6k1/8/8/8/8/8/5R2/6K1 w - -").unwrap();
+        let mut sparse = Board::from_fen("6k1/8/8/8/8/8/5R2/6K1 w - - 1 5").unwrap();
         let mut end = fresh();
         end.negamax(&mut sparse, 1, 1, 1500, 1501).unwrap();
         assert!(end.nodes > 1);
         let mut target =
-            Board::from_fen("rnb1kbnr/ppp1pppp/8/3q4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -").unwrap();
+            Board::from_fen("rnb1kbnr/ppp1pppp/8/3q4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 5")
+                .unwrap();
         let original = target;
         let mut recovered = fresh();
         assert!(recovered.negamax(&mut target, 1, 1, 600, 601).unwrap() > 600);
