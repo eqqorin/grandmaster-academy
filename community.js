@@ -1,5 +1,5 @@
 import { friendMessages266 } from "./friends266.js";
-import { profile113 } from "./player113.js?v=125";
+import { profile113, spectate113 } from "./player113.js?v=125";
 import { createDuel113, openDuel265 } from "./duel113.js?v=125";
 import { challenge112 } from "./challenge112.js?v=123";
 import { rpc } from "./gallery.js?v=123";
@@ -44,7 +44,21 @@ let version = 0,
   view = "",
   authRev = 0;
 const friendsRoot = el("circle");
+// Navigation uses the same routed sections as the main menu, including on phones.
+const destinations347=[["circle","Friends"],["players","Players"],["watch","Live games"]];
+for(const [id] of destinations347){
+  const group=document.createElement("div");
+  group.className="community347";
+  group.setAttribute("role","navigation");
+  group.setAttribute("aria-label","Community");
+  for(const [target,label] of destinations347){
+    const item=button(group,label,()=>page(target));
+    if(target===id)item.setAttribute("aria-current","page");
+  }
+  el(id).prepend(group);
+}
 let counts266 = new Map();
+let filter347=()=>{};
 function updateMessages266(peers) {
   counts266 = peers;
   if(view!=="circle")return;
@@ -55,17 +69,19 @@ function updateMessages266(peers) {
   const listed=new Set([...roster.querySelectorAll("[data-handle266]")].map(r=>r.dataset.handle266));
   const missing=[...peers.values()].filter(p=>p.unread>0 && !listed.has(p.handle));
   const key=JSON.stringify(missing.map(p=>p.handle));
-  if(extra.dataset.key===key)return;
+  if(extra.dataset.key===key)return filter347();
   extra.dataset.key=key;
   extra.hidden=!missing.length;
   extra.replaceChildren();
-  if(!missing.length)return;
+  if(!missing.length)return filter347();
   add(extra,"h3","More unread conversations");
   for(const p of missing){
     const line=row(extra);
     add(line,"strong",p.handle);
+    line.dataset.handle266=p.handle;
     direct266.attach(line,p.handle);
   }
+  filter347();
 }
 const direct266=friendMessages266({
   onCounts:updateMessages266,
@@ -184,6 +200,7 @@ async function loadDuels265(root,ticket){
 }
 async function friends() {
   const ticket = ++version;
+  filter347=()=>{};
   if (!signedIn()) {
     cards.replaceChildren();
     account(cards);
@@ -198,7 +215,8 @@ async function friends() {
     cards.replaceChildren();
     const header = row(cards);
     add(header, "strong", "Friends & messages");
-    button(header, "Find players", () => page("players"), "primary");
+    if(!data.items.some(p=>p.friend&&!p.blocked))
+      button(header, "Find players", () => page("players"), "primary");
     button(header, "Refresh", friends);
     const options=document.createElement("details");
     options.className="settings266";
@@ -239,15 +257,33 @@ async function friends() {
     if(friends266.length){
       const find=add(roster,"input");
       find.type="search";find.placeholder="Search friends";find.setAttribute("aria-label","Search friends");
-      const empty=add(roster,"small","No friends match that name.");
+      const filters=add(roster,"div","","filters347");
+      filters.setAttribute("role","group");
+      filters.setAttribute("aria-label","Show friends");
+      const choices=["All","Online","Unread"];
+      let selected="All";
+      const tabs=choices.map(name=>button(filters,name,()=>{selected=name;filter347()}));
+      const empty=add(roster,"small","No matching friends.");
+      empty.setAttribute("role","status");
       empty.hidden=true;
-      find.oninput=()=>{
+      find.oninput=filter347=()=>{
+        const overflow=extra.querySelectorAll("[data-handle266]");
+        const counts=[friends266.length+overflow.length,friends266.filter(p=>p.online).length,
+          friends266.filter(p=>counts266.get(p.handle)?.unread>0).length+overflow.length];
+        tabs.forEach((tab,i)=>{
+          tab.textContent=choices[i]+" · "+counts[i];
+          tab.setAttribute("aria-pressed",String(selected===choices[i]));
+        });
         const query=find.value.trim().toLowerCase();
         let shown=0;
-        for(const item of roster.querySelectorAll("[data-handle266]")){
-          item.hidden=!item.dataset.handle266.toLowerCase().includes(query);
+        for(const item of cards.querySelectorAll("[data-handle266]")){
+          const handle=item.dataset.handle266;
+          item.hidden=!handle.toLowerCase().includes(query) ||
+            (selected==="Online" && item.dataset.online347!=="yes") ||
+            (selected==="Unread" && !counts266.get(handle)?.unread);
           if(!item.hidden)shown++;
         }
+        extra.hidden=![...overflow].some(item=>!item.hidden);
         empty.hidden=shown>0;
       };
     }
@@ -264,6 +300,7 @@ async function friends() {
       ["Blocked", (x) => x.blocked],
     ]) {
       const list = data.items.filter(check);
+      if(name==="Friends")list.sort((a,b)=>Number(!!b.online)-Number(!!a.online));
       if (!list.length) continue;
       const parent=name==="Friends"?roster:cards;
       add(parent, "h3", name+" · "+list.length);
@@ -275,6 +312,7 @@ async function friends() {
         let actions=r;
         if(p.friend&&!p.blocked){
           r.dataset.handle266=p.handle;
+          r.dataset.online347=p.online?"yes":"no";
           r.classList.add("friend266");
           r.firstElementChild.classList.add("handle266");
           direct266.attach(r,p.handle);
@@ -282,7 +320,16 @@ async function friends() {
           const summary=add(extra,"summary","•••");
           summary.setAttribute("aria-label","More actions for "+p.handle);
           actions=add(extra,"div");
-          button(actions,"Challenge",()=>challenge112(p.handle));
+          const play=button(r,"Challenge",()=>challenge112(p.handle),"play347");
+          play.setAttribute("aria-label","Challenge "+p.handle);
+          button(actions,"Watch public game",async()=>{
+            const person=await rpc("academy_chat113",{op:"person",payload:{handle:p.handle}});
+            if(ticket!==version||view!=="circle"||!r.isConnected||window.inMatch)return;
+            if(person?.handle?.toLowerCase()!==p.handle.toLowerCase()||
+               person.status!=="playing"||!spectate113(person.game)){
+              throw Error("No public game to watch right now.");
+            }
+          });
           button(actions,"Puzzle duel",async()=>{
             if(await createDuel113(p.handle) && ticket===version && view==="circle")await friends();
           });
