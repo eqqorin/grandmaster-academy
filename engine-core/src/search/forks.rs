@@ -14,7 +14,7 @@ pub(super) fn checking_fork(b: &Board, mv: Move) -> bool {
 }
 
 #[cfg(feature = "fork-frontier")]
-pub(super) fn append(b: &Board, moves: &mut Vec<Candidate>) {
+pub(super) fn append(b: &Board, moves: &mut Buffer<Candidate, MAX_MOVES>) {
     use crate::movegen::pop;
     let mut knights = b.pieces[b.side][N];
     let enemy = &b.pieces[1 - b.side];
@@ -34,12 +34,7 @@ pub(super) fn append(b: &Board, moves: &mut Vec<Candidate>) {
             };
             if checking_fork(b, mv) {
                 // Appended after noisy moves. No duplicate capture or promotion.
-                moves.push(Candidate {
-                    mv,
-                    quiet: true,
-                    losing: false,
-                    priority: 0,
-                });
+                moves.push(Candidate::new(mv, 0, true, false));
             }
         }
     }
@@ -57,10 +52,10 @@ mod tests {
             ("8/8/3b4/k3N2K/8/8/1P6/8 w - - 0 1", ""),
         ] {
             let b = Board::from_fen(fen).unwrap();
-            let mut found = vec![];
+            let mut found = Buffer::new(Candidate::default());
             append(&b, &mut found);
             assert_eq!(
-                found.iter().map(|c| c.mv.uci()).collect::<String>(),
+                found.iter().map(|c| c.mv().uci()).collect::<String>(),
                 expected
             );
         }

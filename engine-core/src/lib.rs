@@ -1,5 +1,9 @@
+#![cfg_attr(not(test), deny(clippy::unwrap_used))]
+
+mod attacks;
 mod board;
 pub mod book;
+mod buffer;
 pub mod eval;
 pub mod explain;
 mod kpk;
@@ -202,12 +206,15 @@ pub fn ranked_variations(
         let score = line.score_cp;
         if score.abs() >= search::MATE_BOUND {
             let distance = score.signum() * ((search::MATE_SCORE - score.abs() + 1) / 2);
-            write!(output, "\nmate {distance}").unwrap();
+            write!(output, "\nmate {distance}")
+                .map_err(|_| JsValue::from_str("Could not format variation"))?;
         } else {
-            write!(output, "\ncp {score}").unwrap();
+            write!(output, "\ncp {score}")
+                .map_err(|_| JsValue::from_str("Could not format variation"))?;
         }
         for mv in line.pv {
-            write!(output, " {}", mv.uci()).unwrap();
+            write!(output, " {}", mv.uci())
+                .map_err(|_| JsValue::from_str("Could not format variation"))?;
         }
     }
     Ok(output)

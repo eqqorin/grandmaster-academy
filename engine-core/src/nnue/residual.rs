@@ -19,16 +19,16 @@ struct Network {
 
 // The build script has validated the format, length and arithmetic bounds.
 static NET: LazyLock<Network> = LazyLock::new(|| {
-    let mut pairs = BYTES[8..].chunks_exact(2);
-    let mut row =
-        || std::array::from_fn(|_| i16::from_le_bytes(pairs.next().unwrap().try_into().unwrap()));
+    let end = BYTES.len() - 4;
+    let pairs = BYTES[8..end].as_chunks::<2>().0;
+    let row = |i: usize| std::array::from_fn(|j| i16::from_le_bytes(pairs[i * WIDTH + j]));
     Network {
-        features: (0..768).map(|_| row()).collect(),
-        bias: row(),
-        head: row(),
+        features: (0..768).map(row).collect(),
+        bias: row(768),
+        head: row(769),
         #[cfg(gma_dual)]
-        other: row(),
-        offset: i32::from_le_bytes(BYTES[BYTES.len() - 4..].try_into().unwrap()),
+        other: row(770),
+        offset: i32::from_le_bytes(std::array::from_fn(|i| BYTES[end + i])),
     }
 });
 
@@ -53,10 +53,9 @@ impl State {
     #[inline]
     pub(super) fn change(&mut self, color: usize, kind: usize, sq: usize, add: bool) {
         let net = &*NET;
-        for pov in 0..2 {
+        for (pov, dest) in self.0.iter_mut().enumerate() {
             let idx = ((color ^ pov) * 6 + kind) * 64 + (sq ^ (pov * 56));
             let row = &net.features[idx];
-            let dest = &mut self.0[pov];
             if add {
                 for i in 0..WIDTH {
                     dest[i] += row[i];

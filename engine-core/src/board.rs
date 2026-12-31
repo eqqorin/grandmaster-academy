@@ -1,4 +1,6 @@
-use std::fmt::Write;
+//! Orthodox chess position. All state needed for make/unmake is inline.
+use std::fmt::{self, Write};
+
 pub(crate) const P: usize = 0;
 pub(crate) const N: usize = 1;
 pub(crate) const B: usize = 2;
@@ -7,7 +9,8 @@ pub(crate) const Q: usize = 4;
 pub(crate) const K: usize = 5;
 const SYMBOLS: &[u8; 12] = b"PNBRQKpnbrqk";
 
-// a1 = bit 0. White is 0, black is 1. Occupancy is cached per side.
+/// a1 = bit 0. White is 0, black is 1. Within each side the masks
+/// follow PNBRQK order. Bits 0..3 of rights correspond to KQkq.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Board {
     pub(crate) pieces: [[u64; 6]; 2],
@@ -24,6 +27,17 @@ pub(crate) fn square(i: usize) -> String {
     format!("{}{}", (b'a' + (i % 8) as u8) as char, 1 + i / 8)
 }
 impl Board {
+    #[inline(always)]
+    pub const fn occupied(&self) -> u64 {
+        self.occ[0] | self.occ[1]
+    }
+
+    pub const fn halfmove_clock(&self) -> u32 {
+        self.half
+    }
+
+    /// Accept four position fields (default clocks 0 and 1) or a full FEN.
+    /// Checks structural invariants, not whether the entire game is reachable.
     pub fn from_fen(fen: &str) -> Result<Self, &'static str> {
         let mut f = fen.split_ascii_whitespace();
         let layout = f.next().ok_or("Missing board")?;
@@ -121,7 +135,12 @@ impl Board {
                 return Err("Invalid en passant square");
             }
             let i = ((s[1] - b'1') * 8 + s[0] - b'a') as usize;
-            if (b.occ[0] | b.occ[1]) & (1 << i) != 0 || b.pieces[1 - side][P] & (1 << (i ^ 8)) == 0
+            // A double push vacates its origin and crosses an empty target.
+            // FEN still records that target when no enemy pawn can capture.
+            let pawn = i ^ 8;
+            let origin = if side == 0 { i + 8 } else { i - 8 };
+            if b.occupied() & ((1 << i) | (1 << origin)) != 0
+                || b.pieces[1 - side][P] & (1 << pawn) == 0
             {
                 return Err("Invalid en passant pawn");
             }
@@ -131,44 +150,109 @@ impl Board {
         Ok(b)
     }
     pub fn to_fen(&self) -> String {
-        let mut out = String::new();
+        self.to_string()
+    }
+}
+
+impl fmt::Display for Board {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         for rank in (0..8).rev() {
             let mut gap = 0;
             for i in 8 * rank..8 * rank + 8 {
                 if let Some(j) = self.pieces.iter().flatten().position(|m| m & (1 << i) != 0) {
                     if gap > 0 {
-                        out.push((b'0' + gap) as char);
+                        out.write_char((b'0' + gap) as char)?;
                         gap = 0
                     }
-                    out.push(SYMBOLS[j] as char)
+                    out.write_char(SYMBOLS[j] as char)?
                 } else {
                     gap += 1
                 }
             }
             if gap > 0 {
-                out.push((b'0' + gap) as char)
+                out.write_char((b'0' + gap) as char)?
             }
             if rank != 0 {
-                out.push('/')
+                out.write_char('/')?
             }
         }
-        out.push_str(if self.side == 0 { " w " } else { " b " });
+        out.write_str(if self.side == 0 { " w " } else { " b " })?;
         if self.rights == 0 {
-            out.push('-')
+            out.write_char('-')?
         }
         for (i, &x) in b"KQkq".iter().enumerate() {
             if self.rights & (1 << i) != 0 {
-                out.push(x as char)
+                out.write_char(x as char)?
             }
         }
-        write!(
-            out,
-            " {} {} {}",
-            self.ep.map(square).unwrap_or_else(|| "-".into()),
-            self.half,
-            self.full
-        )
-        .unwrap();
-        out
+        if let Some(i) = self.ep {
+            write!(out, " {}{}", (b'a' + (i % 8) as u8) as char, 1 + i / 8)?;
+        } else {
+            out.write_str(" -")?;
+        }
+        write!(out, " {} {}", self.half, self.full)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+    #[test]
+    fn starting_piece_masks_and_occupancies() -> Result<(), &'static str> {
+        let b = Board::from_fen(START)?;
+        let white = [0xff00, 0x42, 0x24, 0x81, 0x08, 0x10];
+        assert_eq!(b.pieces, [white, white.map(u64::swap_bytes)]);
+        assert_eq!(b.occ, [0xffff, 0xffff << 48]);
+        assert_eq!(
+            (b.side, b.rights, b.ep, b.half, b.full),
+            (0, 15, None, 0, 1)
+        );
+        assert_eq!(b.to_fen(), START);
+        Ok(())
+    }
+
+    #[test]
+    fn fen_tracks_turn_castling_ep_and_clocks() -> Result<(), &'static str> {
+        let fen = "r3k2r/8/8/8/3pP3/8/8/R3K2R b Kq e3 0 37";
+        let b = Board::from_fen(fen)?;
+        assert_eq!(
+            (b.side, b.rights, b.ep, b.half, b.full),
+            (1, 9, Some(20), 0, 37)
+        );
+        assert_eq!(b.to_fen(), fen);
+        let layout = "r3k2r/8/8/8/3pP3/8/8/R3K2R";
+        let parse = |state: &str| Board::from_fen(&format!("{layout} {state}"));
+        let short = parse("b Kq e3")?;
+        assert_eq!((short.half, short.full), (0, 1));
+        assert_eq!(short.key, b.key);
+        let no_ep = parse("b Kq -")?;
+        assert_ne!(b.key, no_ep.key);
+        assert_ne!(no_ep.key, parse("w Kq -")?.key);
+        assert_ne!(no_ep.key, parse("b Qk -")?.key);
+        assert_eq!(no_ep.pawn_key, b.pawn_key);
+        Ok(())
+    }
+
+    #[test]
+    fn reject_malformed_fen_and_impossible_double_push() {
+        for fen in [
+            "4k3/8/8/8/8/8/8/4K3 w KK -",
+            "4k3/8/8/8/8/8/8/4K3 w - - 0 0",
+            "4k3/8/8/8/8/8/8/4K3 b - - 0",
+            "4k3/8/8/8/8/8/8/4K3 x - -",
+            "4k3/8/8/8/8/8/8/4K4 w - -",
+            "4k3/8/8/8/8/8/8/P3K3 w - -",
+            "4k3/8/8/8/8/8/8/4KK2 w - -",
+            "4k3/8/8/3pP3/8/8/8/4K3 w - d3",
+            "4k3/8/8/4P3/8/8/8/4K3 w - d6",
+            "4k3/8/3n4/3pP3/8/8/8/4K3 w - d6",
+            "4k3/3n4/8/3pP3/8/8/8/4K3 w - d6",
+            "4k3/8/8/8/3pP3/8/4B3/4K3 b - e3",
+        ] {
+            assert!(Board::from_fen(fen).is_err(), "{fen}");
+        }
     }
 }

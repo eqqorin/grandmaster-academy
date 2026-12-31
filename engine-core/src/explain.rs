@@ -23,18 +23,21 @@ fn after(mut b: Board, m: Move) -> Board {
 
 fn hanging(mut b: Board) -> Vec<String> {
     let original = b;
-    let mut squares = Vec::new();
+    let mut targets = 0u64;
     b.legal_moves(|m| {
         if let Some(captured) = search::victim(&original, m) {
             if original.exchange(m, captured) > 0 {
                 let ep = m.kind == P && original.ep == Some(m.to);
-                squares.push(square(if ep { m.to ^ 8 } else { m.to }));
+                targets |= 1 << if ep { m.to ^ 8 } else { m.to };
             }
         }
     });
-    squares.sort();
-    squares.dedup();
-    squares
+    // Emit each target once, in algebraic file then rank order.
+    (0..64)
+        .map(|i| (i % 8) * 8 + i / 8)
+        .filter(|i| targets & (1u64 << i) != 0)
+        .map(square)
+        .collect()
 }
 
 /// Disambiguation uses legal alternatives only, so pinned pieces don't count.
@@ -114,7 +117,7 @@ pub fn diagnostics_json(fen: &str, played_move: &str) -> Result<String, &'static
     let (before, best) = &lines[0];
     let (after_cp, played) = lines
         .iter()
-        .find(|(_, pv)| played_move.is_empty() || pv[0].uci() == played_move)
+        .find(|(_, pv)| played_move.is_empty() || pv[0].matches_uci(played_move))
         .ok_or("Illegal played move")?;
     let (a, z) = (after(b, played[0]), after(b, best[0]));
     let actual = eval::coaching_terms(&a, b.side);
