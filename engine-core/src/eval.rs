@@ -30,13 +30,7 @@ pub const SEMI_OPEN: usize = OPEN + 1;
 pub const SEVENTH: usize = SEMI_OPEN + 1;
 pub const RING: usize = SEVENTH + 1;
 pub const DANGER: usize = RING + 4;
-pub const HANGING: usize = DANGER + 1;
-pub const PAWN_THREAT: usize = HANGING + 1;
-pub const MINOR_THREAT: usize = PAWN_THREAT + 1;
-pub const KING_SUPPORT: usize = MINOR_THREAT + 1;
-pub const KING_BLOCKADE: usize = KING_SUPPORT + 1;
-pub const COORDINATION: usize = KING_BLOCKADE + 1;
-pub const COUNT: usize = COORDINATION + 1;
+pub const COUNT: usize = DANGER + 1;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Weight {
@@ -114,12 +108,6 @@ pub const fn seed() -> EvalParams {
     w[RING + 2] = Weight::new(4, 1);
     w[RING + 3] = Weight::new(6, 2);
     w[DANGER] = Weight::new(3, 0);
-    w[HANGING] = Weight::new(26, 32);
-    w[PAWN_THREAT] = Weight::new(38, 32);
-    w[MINOR_THREAT] = Weight::new(28, 18);
-    w[KING_SUPPORT] = Weight::new(0, 2);
-    w[KING_BLOCKADE] = Weight::new(0, 3);
-    w[COORDINATION] = Weight::new(12, 0);
     EvalParams { weights: w }
 }
 
@@ -218,16 +206,9 @@ const DANGER_TABLE: [i32; 33] = {
     curve
 };
 
-#[inline]
-fn distance(a: usize, b: usize) -> i32 {
-    (a % 8).abs_diff(b % 8).max((a / 8).abs_diff(b / 8)) as i32
-}
-
 fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
     let occ = b.occ[0] | b.occ[1];
     let mut phase = 0;
-    let mut control = p.attacks;
-    let mut minor = [0; 2];
     for c in 0..2 {
         let s = sign(c);
         let us = &b.pieces[c];
@@ -236,17 +217,6 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
         let target = them[K].trailing_zeros() as usize;
         let ring = attacks(K, target, occ) | them[K];
         let safe = !(b.occ[c] | p.attacks[1 - c]);
-        control[c] |= attacks(K, king, occ);
-        // Evaluate the race to the next square, not just the pawn's rank.
-        // This must stay outside the pawn cache because kings can move.
-        let mut runners = p.passers[c];
-        while runners != 0 {
-            let sq = pop(&mut runners);
-            let advance = (relative(sq, c) / 8).saturating_sub(2) as i32;
-            let next = if c == 0 { sq + 8 } else { sq - 8 };
-            emit(KING_SUPPORT, s * advance * (3 - distance(king, next)));
-            emit(KING_BLOCKADE, s * advance * (distance(target, next) - 3));
-        }
         // Blockades, king shelter and storms depend on non-pawn placement.
         emit(
             BLOCKED,
@@ -269,7 +239,6 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
             emit(BISHOP_PAIR, s);
         }
         let mut pressure = 0;
-        let mut attackers = 0;
         for kind in N..=K {
             let mut pieces = us[kind];
             if kind != K {
@@ -286,11 +255,6 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
                     continue;
                 }
                 let mask = attacks(kind, sq, occ);
-                control[c] |= mask;
-                if kind == N || kind == B {
-                    minor[c] |= mask;
-                }
-                attackers += i32::from(mask & ring != 0);
                 mobility += (mask & safe).count_ones() as i32;
                 hits += (mask & ring).count_ones() as i32;
                 let file = FILE_A << (sq % 8);
@@ -317,22 +281,6 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
             }
         }
         emit(DANGER, s * DANGER_TABLE[pressure.min(32) as usize]);
-        if us[Q] != 0 && attackers > 1 {
-            emit(COORDINATION, s * (attackers - 1));
-        }
-    }
-    for c in 0..2 {
-        let s = sign(c);
-        let them = &b.pieces[1 - c];
-        let heavy = them[R] | them[Q];
-        let targets = them[N] | them[B] | heavy;
-        let loose = targets & control[c] & !control[1 - c];
-        emit(HANGING, s * loose.count_ones() as i32);
-        emit(
-            PAWN_THREAT,
-            s * (p.attacks[c] & targets).count_ones() as i32,
-        );
-        emit(MINOR_THREAT, s * (minor[c] & heavy).count_ones() as i32);
     }
     phase.min(MAX_PHASE)
 }
@@ -392,12 +340,9 @@ pub fn evaluate(b: &Board) -> i32 {
 pub(crate) fn coaching_terms(b: &Board, side: usize) -> [i32; 3] {
     let mut terms = [Weight::default(); 3];
     let mut emit = |i: usize, n| {
-        let term = if (SHIELD_GAP..MOBILITY).contains(&i)
-            || (RING..=DANGER).contains(&i)
-            || i == COORDINATION
-        {
+        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || i >= RING {
             0
-        } else if (PASSED..SHIELD_GAP).contains(&i) || matches!(i, KING_SUPPORT | KING_BLOCKADE) {
+        } else if (PASSED..SHIELD_GAP).contains(&i) {
             1
         } else if (MOBILITY..BISHOP_PAIR).contains(&i) {
             2
@@ -593,43 +538,6 @@ mod tests {
         let p = features("4k3/8/8/8/6p1/8/5PPP/6K1 w - -");
         assert_eq!((p[SHIELD_GAP], p[STORM]), (0, 1));
     }
-    #[test]
-    fn distinguishes_threats_from_loose_pieces() {
-        // The pawn attacks d5 in both positions, but only the second
-        // knight is defended. A king defender counts as well.
-        for (fen, hanging) in [
-            ("7k/8/8/3n4/2P5/8/8/7K w - -", 1),
-            ("7k/8/4p3/3n4/2P5/8/8/7K w - -", 0),
-            ("8/8/4k3/3n4/2P5/8/8/7K w - -", 0),
-        ] {
-            let x = features(fen);
-            assert_eq!(x[HANGING], hanging);
-            assert_eq!(x[PAWN_THREAT], 1);
-        }
-        let fork = features("7k/8/2r1q3/8/3N4/8/8/7K w - -");
-        assert_eq!(fork[MINOR_THREAT], 2);
-        let attack = features("6k1/8/6Q1/8/2B5/8/8/4K3 b - -");
-        assert_eq!(attack[COORDINATION], 1);
-    }
-
-    #[test]
-    fn passer_race_tracks_both_kings_on_pawn_cache_hits() {
-        let supported = board("7k/8/2K5/3P4/8/8/8/8 w - -");
-        let stopped = board("8/8/3k4/3P4/8/8/8/K7 w - -");
-        assert_eq!(supported.pawn_key, stopped.pawn_key);
-        let a = coefficients(&supported).0;
-        let b = coefficients(&stopped).0;
-        assert!(a[KING_SUPPORT] > b[KING_SUPPORT]);
-        assert!(a[KING_BLOCKADE] > b[KING_BLOCKADE]);
-        let mut cache = Evaluator::default();
-        assert_eq!(cache.evaluate(&supported), evaluate(&supported));
-        assert_eq!(cache.evaluate(&stopped), evaluate(&stopped));
-        assert_eq!(
-            cache.evaluate(&supported),
-            -cache.evaluate(&board("8/8/8/8/3p4/2k5/8/7K w - -"))
-        );
-    }
-
     #[test]
     fn piece_activity() {
         let a = features("4k3/R6p/8/3N4/2P5/8/8/2B1KB1R w - -");

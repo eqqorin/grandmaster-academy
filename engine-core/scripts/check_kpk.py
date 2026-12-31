@@ -66,20 +66,20 @@ def choices(tb, seed=317):
             yield b, outcomes
 
 
-def compare(reference, baseline, candidate, count=200):
+def compare(reference, baseline, candidate, count=200, depth=1, seed=317):
     with (
         chess.syzygy.open_tablebase(str(reference)) as tb,
         chess.engine.SimpleEngine.popen_uci(str(baseline.resolve())) as old,
         chess.engine.SimpleEngine.popen_uci(str(candidate.resolve())) as new,
     ):
-        sample = choices(tb)
+        sample = choices(tb, seed)
         hits = [0, 0]
         for i in range(count):
             board, values = next(sample)
             for j, engine in enumerate([old, new]):
-                reply = engine.play(board, chess.engine.Limit(depth=1), game=i)
+                reply = engine.play(board, chess.engine.Limit(depth=depth), game=i)
                 hits[j] += int(values[reply.move] == max(values.values()))
-        print(f'Depth one on {count} nontrivial pawn endings, baseline {hits[0]}, candidate {hits[1]}')
+        print(f'Depth {depth}, seed {seed} on {count} nontrivial pawn endings, baseline {hits[0]}, candidate {hits[1]}')
 
 
 if __name__ == '__main__':
@@ -87,7 +87,11 @@ if __name__ == '__main__':
     parser.add_argument('table', type=Path, help='kpk.bin from Cargo build output')
     parser.add_argument('reference', type=Path, help='Directory with KPvK.rtbw and KPvK.rtbz')
     parser.add_argument('--compare', type=Path, nargs=2, metavar=('BASELINE', 'CANDIDATE'))
+    parser.add_argument('--depth', type=int, default=1)
+    parser.add_argument('--seed', type=int, default=317)
     args = parser.parse_args()
+    if args.depth < 1:
+        parser.error('Expected a positive search depth')
     verify(args.table, args.reference)
     if args.compare:
-        compare(args.reference, *args.compare)
+        compare(args.reference, *args.compare, depth=args.depth, seed=args.seed)

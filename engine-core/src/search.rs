@@ -84,8 +84,6 @@ struct Frame {
     pv: Vec<Move>,
     killers: [u16; 2],
     quiets: Vec<u16>,
-    // The previous move is a piece/destination pair. Null moves have no reply context.
-    previous: Option<usize>,
 }
 
 #[derive(Default)]
@@ -149,16 +147,15 @@ struct Search<'a> {
     null_floor: Option<usize>,
     nnue: crate::nnue::Stack<'a>,
     evaluator: Evaluator,
+    // Exact distances are comparable within this ending. Keep them out of
+    // heuristic comparisons between unrelated, unsolved pawn races.
+    pawn_ending: bool,
     table: Table,
     thread_id: u8,
     reserved: u32,
     wdl: WdlCache,
     frames: Vec<Frame>,
     history: Box<[[i32; 4096]; 2]>,
-    replies: [[u16; 6 * 64]; 2],
-    root_hint: u16,
-    // Never displace a full-depth TT entry with a quiescence result.
-    quiet_table: Box<[TTEntry]>,
     path: Vec<u64>,
     repetitions: u64,
     nodes: u64,
@@ -189,11 +186,6 @@ pub(crate) fn victim(b: &Board, mv: Move) -> Option<usize> {
 }
 
 pub(crate) const VALUE: [i32; 6] = [100, 320, 330, 500, 900, 20_000];
-
-fn reply_context(mv: Move) -> usize {
-    let kind = if mv.promote == 0 { mv.kind } else { mv.promote };
-    kind * 64 + mv.to
-}
 
 fn promotion_gain(mv: Move) -> i32 {
     VALUE[mv.promote] - VALUE[P] // No promotion is encoded as 0, like P.
@@ -343,19 +335,18 @@ impl<'a> Search<'a> {
             repetitions: 0,
             nnue: Default::default(),
             evaluator: Evaluator::default(),
+            pawn_ending: false,
             table,
             thread_id: 0,
             reserved: 0,
             wdl: WdlCache::default(),
             frames: (0..=MAX_PLY).map(|_| Frame::default()).collect(),
             history: Box::new([[0; 4096]; 2]),
-            replies: [[0; 6 * 64]; 2],
-            root_hint: 0,
-            quiet_table: vec![TTEntry::default(); 1 << 15].into_boxed_slice(),
         }
     }
 
     fn init_evaluation(&mut self, b: &Board) {
+        self.pawn_ending = crate::kpk::evaluate(b).is_some();
         let net = crate::nnue::embedded();
         if cfg!(gma_starter_net) {
             if let Some(model) = net {
@@ -377,8 +368,12 @@ impl<'a> Search<'a> {
     }
 
     fn evaluate(&mut self, b: &Board) -> i32 {
+        if self.pawn_ending {
+            if let Some(score) = crate::kpk::evaluate(b) {
+                return score;
+            }
+        }
         drive_to_edge(b)
-            .or_else(|| crate::kpk::evaluate(b))
             .or_else(|| self.nnue.score(b))
             .unwrap_or_else(|| self.evaluator.evaluate(b))
     }
@@ -395,7 +390,6 @@ impl<'a> Search<'a> {
         let result = (|| {
             for mv in moves {
                 let undo = self.nnue.make_move(b, mv);
-                self.frames[1].previous = Some(reply_context(mv));
                 let child = self.negamax(b, depth - 1 + extra, 1, -INF, INF);
                 self.nnue.unmake_move(b, undo);
                 let score = -child?;
@@ -440,42 +434,40 @@ impl<'a> Search<'a> {
     fn order(&mut self, b: &Board, ply: usize, hash_move: u16, captures_only: bool) {
         let frame = &mut self.frames[ply];
         frame.moves.clear();
-        let reply = frame.previous.map_or(0, |i| self.replies[b.side][i]);
         b.generate(captures_only, |mv| {
             let captured = victim(b, mv);
             let quiet = captured.is_none() && mv.promote == 0;
             debug_assert!(!captures_only || !quiet);
             let code = mv.code();
-            // Equal or cheaper attackers cannot lose material on the
-            // exchange, except when a recapturing pawn can promote.
-            let losing = captured.is_some_and(|v| {
-                (VALUE[mv.kind] > VALUE[v] || !(8..56).contains(&mv.to)) && b.exchange(mv, v) < 0
-            });
+            let exchange = captured.map_or(0, |v| b.exchange(mv, v));
             // A shallow iteration can overvalue delaying a promotion when
             // quiescence adds it beyond the horizon. Search safe queen
             // promotions first at the root so equal scores prefer converting now.
-            let priority = if ply == 0 && mv.promote == Q && !losing {
+            let priority = if ply == 0 && mv.promote == Q && exchange >= 0 {
                 1_100_000
             } else if code == hash_move {
                 1_000_000
             } else if let Some(v) = captured {
-                let band = if losing { -100_000 } else { 500_000 };
-                band + (VALUE[v] + promotion_gain(mv)) * 32 - mv.kind as i32
+                // SEE first, then MVV-LVA. Defer losing captures until after quiets.
+                let band = match exchange.cmp(&0) {
+                    std::cmp::Ordering::Greater => 600_000,
+                    std::cmp::Ordering::Equal => 500_000,
+                    std::cmp::Ordering::Less => -100_000,
+                };
+                band + exchange * 32 + (v * 8 + K - mv.kind) as i32
             } else if mv.promote != 0 {
                 400_000 + mv.promote as i32
             } else if frame.killers[0] == code {
                 300_000
             } else if frame.killers[1] == code {
                 200_000
-            } else if code == reply {
-                180_000
             } else {
                 self.history[b.side][code as usize]
             };
             frame.moves.push(Candidate {
                 mv,
                 quiet,
-                losing,
+                losing: exchange < 0,
                 priority,
             });
         });
@@ -484,9 +476,6 @@ impl<'a> Search<'a> {
 
     fn cutoff(&mut self, side: usize, ply: usize, mv: Move, depth: u8) {
         let code = mv.code();
-        if let Some(previous) = self.frames[ply].previous {
-            self.replies[side][previous] = code;
-        }
         let killers = &mut self.frames[ply].killers;
         if killers[0] != code {
             *killers = [code, killers[0]];
@@ -562,7 +551,7 @@ impl<'a> Search<'a> {
         }
         self.path.push(key);
         let score = if depth == 0 {
-            self.cached_quiescence(b, ply, alpha, beta)
+            self.qsearch(b, ply, alpha, beta)
         } else {
             // At depth zero qsearch already searches every check evasion.
             let check = b.in_check();
@@ -600,11 +589,6 @@ impl<'a> Search<'a> {
                 }
             }
         }
-        // History-dependent repetition draws cannot safely enter the TT.
-        // Still search the last completed root move first on a deeper pass.
-        if ply == 0 && self.root_hint != 0 {
-            hash_move = self.root_hint;
-        }
         let selective = !pv_node
             && !check
             && beta.abs() < MATE_BOUND
@@ -613,9 +597,8 @@ impl<'a> Search<'a> {
         let estimate = selective.then(|| self.evaluate(b));
         // Reverse futility at the frontier. Preserve stalemate and avoid
         // pruning check evasions, mate windows or pawn zugzwangs.
-        if depth <= 5
-            && (depth <= 3 || (b.occ[0] | b.occ[1]).count_ones() >= 8)
-            && estimate.is_some_and(|v| v >= beta + 78 * i32::from(depth))
+        if depth <= 3
+            && estimate.is_some_and(|v| v >= beta + 90 * i32::from(depth))
             && (b.free_push() || first_legal(b).is_some())
         {
             return Some(beta);
@@ -628,7 +611,6 @@ impl<'a> Search<'a> {
             && (b.free_push() || first_legal(b).is_some())
         {
             self.null_floor = Some(self.path.len());
-            self.frames[ply + 1].previous = None;
             self.nnue.push();
             let probe = self.negamax(
                 &mut b.null_child(),
@@ -660,25 +642,13 @@ impl<'a> Search<'a> {
             }
             let advanced = mv.kind == P && (if b.side == 1 { mv.to >= 40 } else { mv.to < 24 });
             if selective
-                && candidate.losing
-                && depth <= 2
-                && candidate.priority < 0
-                && best > -MATE_BOUND
-                && mv.promote == 0
-                && !advanced
-                && !b.in_check()
-            {
-                self.nnue.unmake_move(b, undo);
-                continue;
-            }
-            if selective
-                && depth <= 4
+                && depth <= 3
                 && best > -MATE_BOUND
                 && candidate.quiet
-                && candidate.priority < 180_000
+                && candidate.priority < 200_000
                 && !advanced
-                && (self.frames[ply].quiets.len() >= 2 + usize::from(depth).pow(2) / 2
-                    || estimate.is_some_and(|v| v + 115 * i32::from(depth) < alpha))
+                && (self.frames[ply].quiets.len() >= 3 + usize::from(depth).pow(2)
+                    || estimate.is_some_and(|v| v + 140 * i32::from(depth) < alpha))
                 && !b.in_check()
             {
                 self.nnue.unmake_move(b, undo);
@@ -686,7 +656,6 @@ impl<'a> Search<'a> {
             }
             legal += 1;
             let next = depth - 1;
-            self.frames[ply + 1].previous = Some(reply_context(mv));
             // Keep all retries inside the closure so cancellation always
             // restores the real board before propagating to the caller.
             let result = (|| {
@@ -698,11 +667,10 @@ impl<'a> Search<'a> {
                     && candidate.quiet
                     && !check
                     && !advanced
-                    && candidate.priority < 180_000
+                    && !self.frames[ply].killers.contains(&mv.code())
                     && !b.in_check()
                 {
-                    let r = REDUCTIONS[depth as usize][legal.min(255)];
-                    (r + u8::from(!pv_node && candidate.priority < 0)).min(depth - 2)
+                    REDUCTIONS[depth as usize][legal.min(255)]
                 } else {
                     0
                 };
@@ -737,9 +705,6 @@ impl<'a> Search<'a> {
         if best_move == 0 {
             return Some(terminal(b, ply));
         }
-        if ply == 0 {
-            self.root_hint = best_move;
-        }
         // Don't store a bound derived from a draw on this particular path.
         if self.null_floor.is_none() && previous_repetitions == self.repetitions {
             self.table.store(TTEntry {
@@ -758,46 +723,6 @@ impl<'a> Search<'a> {
             });
         }
         Some(best)
-    }
-
-    fn cached_quiescence(
-        &mut self,
-        b: &mut Board,
-        ply: usize,
-        alpha: i32,
-        beta: i32,
-    ) -> Option<i32> {
-        // Only scouts may return without reconstructing a PV. Neither
-        // hypothetical passes nor path-specific draws produce cache entries.
-        if beta != alpha + 1 || self.null_floor.is_some() {
-            return self.qsearch(b, ply, alpha, beta);
-        }
-        let index = b.key as usize & (self.quiet_table.len() - 1);
-        let hit = self.quiet_table[index];
-        if hit.zobrist_key == b.key && u32::from(hit.halfmove) == b.half {
-            let value = i32::from(hit.score);
-            if (hit.flag == Flag::Beta && value >= beta)
-                || (hit.flag == Flag::Alpha && value <= alpha)
-            {
-                return Some(value);
-            }
-        }
-        let repetitions = self.repetitions;
-        let score = self.qsearch(b, ply, alpha, beta)?;
-        if score.abs() < MATE_BOUND && repetitions == self.repetitions {
-            self.quiet_table[index] = TTEntry {
-                zobrist_key: b.key,
-                halfmove: b.half as u8,
-                flag: if score >= beta {
-                    Flag::Beta
-                } else {
-                    Flag::Alpha
-                },
-                score: score as i16,
-                ..TTEntry::default()
-            };
-        }
-        Some(score)
     }
 
     fn qsearch(&mut self, b: &mut Board, ply: usize, mut alpha: i32, beta: i32) -> Option<i32> {
@@ -1295,60 +1220,6 @@ mod tests {
     }
 
     #[test]
-    fn quiescence_cache_respects_bounds_history_and_clock() {
-        let mut b = Board::from_fen("6k1/8/8/3r4/8/8/8/3Q2K1 w - -").unwrap();
-        let mut state = fresh();
-        let saved = b;
-        // Stand pat fails low. Capturing the undefended rook wins.
-        let bound = state.negamax(&mut b, 0, 1, 700, 701).unwrap();
-        assert!(bound >= 701);
-        let count = state.nodes;
-        assert_eq!(state.negamax(&mut b, 0, 1, 700, 701), Some(bound));
-        assert_eq!(state.nodes, count + 1);
-        // A lower bound below beta cannot cut off. Full windows must
-        // reconstruct the PV, even on the same board and clock.
-        assert!(state.negamax(&mut b, 0, 1, 1500, 1501).unwrap() < 1501);
-        assert!(state.nodes > count + 2);
-        state.negamax(&mut b, 0, 1, -INF, INF).unwrap();
-        assert_eq!(state.frames[1].pv[0].uci(), "d1d5");
-        assert_eq!(b, saved);
-        b.half = 1;
-        let count = state.nodes;
-        state.negamax(&mut b, 0, 1, 1500, 1501).unwrap();
-        assert!(state.nodes > count + 1);
-        state.path.push(b.repetition_key());
-        assert_eq!(state.negamax(&mut b, 0, 1, 1500, 1501), Some(0));
-    }
-
-    #[test]
-    fn countermoves_depend_on_the_landing_piece_and_square() {
-        let mut state = fresh();
-        let b = Board::from_fen("4k3/8/8/8/8/8/4P3/4K3 w - -").unwrap();
-        let reply = Move {
-            from: 12,
-            to: 28,
-            kind: P,
-            promote: 0,
-        };
-        let promoted = Move {
-            from: 8,
-            to: 0,
-            kind: P,
-            promote: Q,
-        };
-        assert_eq!(reply_context(promoted), Q * 64);
-        state.frames[1].previous = Some(reply_context(promoted));
-        state.cutoff(b.side, 1, reply, 5);
-        state.frames[3].previous = state.frames[1].previous;
-        state.order(&b, 3, 0, false);
-        assert_eq!(state.frames[3].moves[0].mv.code(), reply.code());
-        let priority = state.frames[3].moves[0].priority;
-        state.frames[3].previous = None;
-        state.order(&b, 3, 0, false);
-        assert!(state.frames[3].moves[0].priority < priority);
-    }
-
-    #[test]
     fn losing_capture_pruned_unless_it_checks() {
         for (king, expected_nodes) in [("6k1", 1), ("7k", 1), ("3k4", 2)] {
             // Queen takes d5, where the e6 pawn can take it back. With Kd8
@@ -1416,6 +1287,26 @@ mod tests {
         assert_eq!(state.path, vec![b.null_child().key]);
         assert_eq!(state.null_floor, None);
         assert_eq!(b, saved);
+    }
+
+    #[test]
+    fn exact_pawn_scores_are_local_to_the_solved_ending() {
+        let ending = Board::from_fen("8/4k3/8/4K3/4P3/8/8/8 w - -").unwrap();
+        let race = Board::from_fen("8/8/4kpp1/8/5PP1/6K1/8/8 b - - 2 52").unwrap();
+        let mut state = fresh();
+        state.init_evaluation(&ending);
+        assert!(state.pawn_ending);
+        assert_eq!(state.evaluate(&ending), 0);
+        let mut racing = fresh();
+        racing.init_evaluation(&race);
+        assert!(!racing.pawn_ending);
+        assert_eq!(
+            racing.evaluate(&race),
+            racing
+                .nnue
+                .score(&race)
+                .unwrap_or_else(|| crate::eval::evaluate(&race))
+        );
     }
 
     #[test]

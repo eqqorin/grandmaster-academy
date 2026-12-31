@@ -2,7 +2,25 @@
 
 ## December 31, 2026
 
-Search candidate `be82683` is an experiment based on `bd98ed4`, the published Crownforge source. Both use the same bundled starter weights and the same public engine ID. Match records distinguish executables by the first 12 characters of their SHA-256 hashes. This work does not authorize a network promotion, an Elo estimate or a change to the public site.
+### Current experiment · three-piece pawn endings
+
+The control is the published Crownforge source at `bd98ed4`. The candidate keeps its search and starter weights and adds a table generated at build time from the rules of chess. It uses that table when a search starts with just two kings and one pawn. The website needs no external table files. All comparison engines and test data stay offline.
+
+| Test | Candidate | Published build |
+| --- | --- | --- |
+| Best achievable outcome at depth 1, seed 317 | 200/200 | 165/200 |
+| Best achievable outcome at depth 5, seed 8993 | 200/200 | 187/200 |
+| Tactical first moves at 10,000 nodes | 272/300 | 272/300 |
+
+The generated table matched the offline Syzygy reference in all 165,676 legal symmetry classes, including the distance to the next winning pawn move. There were 111,282 pawn wins and 54,394 draws. The two play samples test the moves chosen by the actual UCI engines. The 300 tactics had the same successes and misses in both builds.
+
+An intermediate version also applied exact scores inside larger pawn races. It missed 52…Kd5 in `8/8/4kpp1/8/5PP1/6K1/8/8 b - - 2 52` at 10,000 nodes. Restricting the feature to searches starting in the solved ending recovered that move. The fair-play scanner again produces its published reference decisions with the same tests and thresholds.
+
+[Full native Stockfish 19 match](focused.pgn) finished with **0 wins, 1 draw, 9 losses** for the candidate. We used five fresh openings with reversed colors at a requested 100 ms per move, one thread per side. Median elapsed times including process communication were 105 ms for Crownforge and 110 ms for the opponent on a shared machine. The draw was by threefold repetition with White in round 184. None of the ten games reached a three-piece pawn ending, so the draw provides no evidence for the new table. These short matches diagnose weaknesses. They cannot establish an Elo, an overall improvement or a release decision. Executable names in the PGNs include the first 12 characters of the binary SHA-256.
+
+### Earlier combined experiment · rejected
+
+Search candidate `be82683` was also based on `bd98ed4`. The following results describe that earlier combination of search, evaluation and pawn table changes.
 
 | Test | Candidate result | Comparison |
 | --- | --- | --- |
@@ -12,18 +30,18 @@ Search candidate `be82683` is an experiment based on `bd98ed4`, the published Cr
 | [Paired internal match](baseline.pgn) at 12,000 nodes per move | 23 wins, 17 draws, 24 losses | 32 openings, reversed colors |
 | [Full native Stockfish 19](full19.pgn) at requested 100 ms per move | 0 wins, 0 draws, 10 losses | 5 openings, reversed colors, all checkmates |
 
-The final candidate scored 31.5 out of 64 against the published engine. With no demonstrated overall gain, leave this combination on the research branch. Each opening is one observation. The internal test holds node counts fixed and does not measure elapsed-time efficiency. The external match ran sequentially on a shared CPU with one thread per engine, no pondering, no strength limits and no opening book beyond the prescribed opening. Median elapsed time per move was 116 ms for Crownforge and 123 ms for the opponent including process communication. Small samples and scheduler variation make these diagnostic tests. All recorded games were replayed from the initial position through their terminal move.
+The combined candidate scored 31.5 out of 64 against the published engine. With no demonstrated overall gain, the combined changes were removed from the current candidate. Each opening is one observation. The internal test holds node counts fixed and does not measure elapsed-time efficiency. The external match ran sequentially on a shared CPU with one thread per engine, no pondering, no strength limits and no opening book beyond the prescribed opening. Median elapsed time per move was 116 ms for Crownforge and 123 ms for the opponent including process communication. Small samples and scheduler variation make these diagnostic tests. All recorded games were replayed from the initial position through their terminal move.
 
-## What changed
+### What the combined experiment tested
 
 * The search remembers a root move across history-dependent draws, tracks useful replies by piece and destination and caches narrow-window quiescence bounds separately. It avoids pruning checks, promotions and advanced pawn moves in the new shallow capture filter.
 * Evaluation scores attacks on loose pieces, coordinated pressure and king distances in passed-pawn races. The new table solves king-and-pawn endings from legal transitions at build time. No external table files ship with the engine.
-* A move-ordering-only prototype scored 6 wins, 9 draws and 9 losses in a small internal screen. An intermediate search and evaluation prototype scored 31 wins, 18 draws and 15 losses over 32 different openings at 12,000 nodes. A regression test exposed excessive early pruning in sparse endings. The final candidate limits that optimization and adds the pawn table.
+* A move-ordering-only prototype scored 6 wins, 9 draws and 9 losses in a small internal screen. An intermediate search and evaluation prototype scored 31 wins, 18 draws and 15 losses over 32 different openings at 12,000 nodes. A regression test exposed excessive early pruning in sparse endings. The combined candidate limits that optimization and adds the pawn table.
 * A pilot network trained on 16,000 quiet positions generated offline from 231 depth-five games. The trainer used 14,400 training and 1,599 validation positions after removing a duplicate. Validation loss was lowest at epoch 3 of 14. The experimental neural evaluator scored 1 win, 2 draws and 9 losses against the published engine at 6,000 nodes per move. It was rejected. This small, correlated sample is unsuitable for a release decision. Training files and the rejected model stay out of Git.
 
 ## Defensive positions for the next experiment
 
-[Seven decisions from the external match](defense.json) are debugging examples. Hold them out of future confirmatory matches. Each record identifies the PGN round, position and actual move. The retry is Crownforge at 120,000 nodes. The recommendation and reply are short lines from two separate full-opponent searches at 120,000 nodes, one unrestricted and one forced to play the game move. Scores are centipawns for the side to move before the decision. These are estimates, and the best move may change with deeper analysis.
+[Seven decisions from the earlier external match](defense.json) are debugging examples. Hold them out of future confirmatory matches. Each record identifies the PGN round, position and actual move. The retry is Crownforge at 120,000 nodes. The recommendation and reply are short lines from two separate full-opponent searches at 120,000 nodes, one unrestricted and one forced to play the game move. Scores are centipawns for the side to move before the decision. These are estimates, and the best move may change with deeper analysis.
 
 In round 164 as White, the engine played 30.Rf2. After the trade the reference evaluated White at −393 cp, compared with −14 cp after 30.g5. Crownforge chose Rf2 at 12,000 and 240,000 nodes, g5 at 60,000 and b4 at one million. Investigate how the evaluation changes when a rook trade leads to a pawn race. Keep individual openings and moves out of the scoring rules. The exact table starts only when one pawn and two kings remain.
 
@@ -38,21 +56,31 @@ S=engine-core/scripts
 D=engine-core/data
 python3 "$S/test_gauntlet.py"
 python3 "$S/tactics.py" "$BASELINE" "$CANDIDATE" --count 300 --nodes 10000
-python3 "$S/gauntlet.py" "$CANDIDATE" "$BASELINE" --nodes 12000 --jobs 2 --offset 0 --pairs 32 --out "$D/candidate.jsonl"
-python3 "$S/gauntlet.py" "$CANDIDATE" "$REFERENCE" --ms 100 --jobs 1 --offset 160 --pairs 5 --out "$D/full19.jsonl"
-python3 "$S/archive_match.py" "$D/candidate.jsonl" "$D/candidate.pgn"
-python3 "$S/archive_match.py" "$D/full19.jsonl" "$D/full19.pgn"
-python3 "$S/check_kpk.py" "$(find engine-core/target/release/build -name kpk.bin -print -quit)" "$TABLES" --compare "$BASELINE" "$CANDIDATE"
+TABLE="$(find engine-core/target/release/build -name kpk.bin -print -quit)"
+python3 "$S/check_kpk.py" "$TABLE" "$TABLES" --compare "$BASELINE" "$CANDIDATE" --depth 1 --seed 317
+python3 "$S/check_kpk.py" "$TABLE" "$TABLES" --compare "$BASELINE" "$CANDIDATE" --depth 5 --seed 8993
+python3 "$S/gauntlet.py" "$CANDIDATE" "$REFERENCE" --ms 100 --jobs 1 --offset 180 --pairs 5 --out "$D/focused.jsonl"
+python3 "$S/archive_match.py" "$D/focused.jsonl" "$D/focused.pgn"
 ```
 
-For the pawn test, the sample seed is 317. Legal moves must allow at least two different outcomes. Both engines get depth one plus their own quiescence search. Only moves retaining the best available outcome count. The independent reference is the regular Syzygy set in python-chess revision `19255be404dfd66c6d34e0b9a597104caba2991c`.
+To repeat the earlier combined experiment with the same scripts, build the UCI executable from `be82683` in a separate checkout and set `COMBINED` to its path.
+
+```bash
+python3 "$S/gauntlet.py" "$COMBINED" "$BASELINE" --nodes 12000 --jobs 2 --offset 0 --pairs 32 --out "$D/candidate.jsonl"
+python3 "$S/gauntlet.py" "$COMBINED" "$REFERENCE" --ms 100 --jobs 1 --offset 160 --pairs 5 --out "$D/full19.jsonl"
+python3 "$S/archive_match.py" "$D/candidate.jsonl" "$D/candidate.pgn"
+python3 "$S/archive_match.py" "$D/full19.jsonl" "$D/full19.pgn"
+```
+
+For each pawn test, legal moves must allow at least two different outcomes. Both engines get the same search depth plus their own quiescence search. Only moves retaining the best available outcome count. The independent reference is the regular Syzygy set in python-chess revision `19255be404dfd66c6d34e0b9a597104caba2991c`.
 
 The full opponent was built from tag `sf_19` at `edb0d9db6731067ec50ce619ff372b463bc4dd5d` using the AVX2 target and its official `nn-1a298aa575a0.nnue` network. These components were installed only on the comparison host.
 
 | Binary or input | SHA-256 |
 | --- | --- |
 | Published baseline | `c30f830d8bb11658e6d90ea9bed82879c56b835f45cad0a9e5bf7b8f4dc53122` |
-| Research candidate | `4f782dd9a9dd2ee63ad3ce77ac01f0189ba4b4931326bf0bffb1a26b7928ac72` |
+| Three-piece candidate | `804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee` |
+| Earlier combined candidate | `4f782dd9a9dd2ee63ad3ce77ac01f0189ba4b4931326bf0bffb1a26b7928ac72` |
 | External opponent | `2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd` |
 | Opening suite | `e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8` |
 | Generated pawn table | `930b7bcf5f91ecb5be5de85cb5f36a6399b4b70706fed96f0d8ff2f5b46363db` |
