@@ -7,6 +7,8 @@ license = "GPL-3.0-only"
 # Offline research switches. Release builds keep these disabled.
 [features]
 reply-ordering = []
+fork-ordering = []
+fork-frontier = ["fork-ordering"]
 adaptive-pruning = []
 trend-pruning = []
 correction-history = []

@@ -1,0 +1,42 @@
+{
+  "nodes": 10000,
+  "count": 1279,
+  "baseline_hits": 1149,
+  "changes": [
+    {
+      "code": "06O8q",
+      "key": "g4g6",
+      "default": "g4g6",
+      "ordering": "g4g6",
+      "frontier": "e5g6"
+    },
+    {
+      "code": "01gep",
+      "key": "h5f6",
+      "default": "h5f6",
+      "ordering": "h5f6",
+      "frontier": "f1g1"
+    },
+    {
+      "code": "0BNSS",
+      "key": "f5f6",
+      "default": "f5f6",
+      "ordering": "e1d1",
+      "frontier": "c2e4"
+    }
+  ],
+  "ordering": {
+    "hits": 1148,
+    "gain": 0,
+    "regression": 1,
+    "different_move": 1,
+    "different_search": 77
+  },
+  "frontier": {
+    "hits": 1146,
+    "gain": 0,
+    "regression": 3,
+    "different_move": 7,
+    "different_search": 182
+  }
+}

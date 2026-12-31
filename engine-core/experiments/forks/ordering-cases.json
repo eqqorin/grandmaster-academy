@@ -1,0 +1,85 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 12,
+  "sources": {
+    "ordering-external.pgn": "e0dfb07a75d2b04c5cb6fa9ad618788b1444e7852fdf0b071b19888e58fb09bb"
+  },
+  "decisions": [
+    {
+      "round": "31",
+      "fen": "r3kb1r/ppp1n1pp/2n2p2/4pbN1/2Bq4/3P4/PPP2PPP/R1BQK1NR w KQkq - 0 9",
+      "ply": 17,
+      "move": "Nf7",
+      "suggestion": "Bf7+",
+      "best_cp": 15,
+      "played_cp": -293,
+      "reply": "9. Nf7 Rg8",
+      "alternative": "9. Bf7+ Kd8"
+    },
+    {
+      "round": "31",
+      "fen": "rk3b1r/p1pQn1pp/1pn1Bp2/4p3/8/2P1B1N1/P4PqP/2KR3R b - - 1 18",
+      "ply": 36,
+      "move": "h5",
+      "suggestion": "Na5",
+      "best_cp": -126,
+      "played_cp": -390,
+      "reply": "18... h5 19. Rhg1 Qf3 20. Nf5 g6 21. Rxg6",
+      "alternative": "18... Na5 19. Rd5"
+    },
+    {
+      "round": "32",
+      "fen": "2kr3r/1bpq2pp/1p2pp2/p2nP1B1/Pb1P4/1Q1B1N2/1P3PPP/R2R2K1 w - - 0 18",
+      "ply": 35,
+      "move": "exf6",
+      "suggestion": "Be3",
+      "best_cp": -85,
+      "played_cp": -203,
+      "reply": "18. exf6 gxf6 19. Bd2 Kb8 20. Bxb4 Nxb4",
+      "alternative": "18. Be3 h6"
+    },
+    {
+      "round": "33",
+      "fen": "2rr2k1/1p2bp2/p3pn1p/2n3p1/2PN1B2/1PN5/P4PPP/3RR1K1 w - - 0 20",
+      "ply": 39,
+      "move": "Bg3",
+      "suggestion": "Bc1",
+      "best_cp": -16,
+      "played_cp": -111,
+      "reply": "20. Bg3 Nh5 21. Re2 Rd7 22. Red2 Nxg3",
+      "alternative": "20. Bc1 Rc7"
+    },
+    {
+      "round": "34",
+      "fen": "rn2k2r/1b2q1p1/p2bpn1p/1pp5/8/P1NQ1N1P/1PP1BPP1/R1BR2K1 b kq - 3 14",
+      "ply": 28,
+      "move": "Bd5",
+      "suggestion": "Bc7",
+      "best_cp": -106,
+      "played_cp": -427,
+      "reply": "14... Bd5 15. Nh4 c4 16. Qg6+ Qf7 17. a4",
+      "alternative": "14... Bc7 15. Qg6+ Kf8 16. Nh4 Nbd7 17. f4"
+    },
+    {
+      "round": "36",
+      "fen": "r1bqkbnr/pp3ppp/4p3/2p1p3/2N5/3P4/PPP1BPPP/R2QK1NR w KQkq - 0 9",
+      "ply": 17,
+      "move": "Nf3",
+      "suggestion": "Nxe5",
+      "best_cp": -39,
+      "played_cp": -130,
+      "reply": "9. Nf3 f6 10. Nfd2 Nh6 11. h4 Qc7",
+      "alternative": "9. Nxe5 Bd6"
+    }
+  ]
+}

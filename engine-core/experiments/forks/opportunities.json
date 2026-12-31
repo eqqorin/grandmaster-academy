@@ -1,0 +1,1854 @@
+{
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "screen_nodes": 12000,
+  "review_nodes": 240000,
+  "positions": 3214,
+  "matches": [
+    {
+      "source": "correct-external.pgn",
+      "pgn_sha256": "b8c0c5b98d7bd4832f44616c53447f3db38529eec09d3a576321dd0b91479f27",
+      "games": [
+        {
+          "round": "73",
+          "color": "white",
+          "positions": 83,
+          "reviews": [
+            {
+              "ply": 27,
+              "fen": "rn3rk1/1b1pbpp1/p3pn1p/R7/3N4/2P1P3/1P2BPPP/1NB2RK1 w - - 3 14",
+              "screen_cp": 15,
+              "review_cp": 10,
+              "played": "Nd2",
+              "best": "Nd2",
+              "line": "14. Nd2 Rc8 15. Ra1 Nc6 16. N2b3 Rcb8"
+            },
+            {
+              "ply": 29,
+              "fen": "rnr3k1/1b1pbpp1/p3pn1p/R7/3N4/2P1P3/1P1NBPPP/2B2RK1 w - - 5 15",
+              "screen_cp": 13,
+              "review_cp": 10,
+              "played": "Nc4",
+              "best": "Ra1",
+              "line": "15. Ra1 Bd5 16. Ra4 a5 17. Nc4 Bxc4"
+            }
+          ]
+        },
+        {
+          "round": "73",
+          "color": "black",
+          "positions": 53,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "rn1qk2r/1bppbpp1/p3pn1p/p7/Q1N5/2P1PN2/1P1PBPPP/R1B2RK1 b kq - 5 10",
+              "screen_cp": -29,
+              "review_cp": -39,
+              "played": "O-O",
+              "best": "Bc6",
+              "line": "10... Bc6 11. Qxa5 O-O 12. b4 Bb5 13. Nd4"
+            },
+            {
+              "ply": 28,
+              "fen": "r2q1rk1/2ppbpp1/p1n1pn1p/N7/QPP1b3/3PPN2/4BPPP/R1B2RK1 b - - 0 14",
+              "screen_cp": -70,
+              "review_cp": -123,
+              "played": "Bxf3",
+              "best": "Nxa5",
+              "line": "14... Nxa5 15. dxe4 Nc6 16. e5 Ne4 17. Bd3"
+            }
+          ]
+        },
+        {
+          "round": "74",
+          "color": "black",
+          "positions": 56,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r1bqk2r/3n1pp1/pp1bpn1p/2pp4/P7/BPPPPN2/3NBPPP/R2Q1RK1 b kq - 2 10",
+              "screen_cp": 10,
+              "review_cp": 14,
+              "played": "Bb7",
+              "best": "Qe7",
+              "line": "10... Qe7 11. c4"
+            },
+            {
+              "ply": 22,
+              "fen": "r2qk2r/1b1n1pp1/pp1bpn1p/2pp4/PP6/B1PPPN2/3NBPPP/R2Q1RK1 b kq - 0 11",
+              "screen_cp": 5,
+              "review_cp": 9,
+              "played": "O-O",
+              "best": "Qc7",
+              "line": "11... Qc7 12. Rc1"
+            }
+          ]
+        },
+        {
+          "round": "74",
+          "color": "white",
+          "positions": 63,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1bqk1nr/3n1pp1/p2bp2p/Pppp4/8/2PPPN2/1P1NBPPP/R1BQ1RK1 w kq - 0 10",
+              "screen_cp": -26,
+              "review_cp": -39,
+              "played": "e4",
+              "best": "c4",
+              "line": "10. c4 Ne7"
+            },
+            {
+              "ply": 21,
+              "fen": "r1bqk2r/3n1pp1/p2bpn1p/Pppp4/4P3/2PP1N2/1P1NBPPP/R1BQ1RK1 w kq - 1 11",
+              "screen_cp": -69,
+              "review_cp": -60,
+              "played": "exd5",
+              "best": "Re1",
+              "line": "11. Re1 O-O"
+            }
+          ]
+        },
+        {
+          "round": "75",
+          "color": "white",
+          "positions": 33,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "rn1qk2r/1p3ppp/2pbpn2/p2p3b/P2P4/1PP1PNP1/1B3PBP/RN1QK2R w KQkq - 2 10",
+              "screen_cp": -18,
+              "review_cp": -18,
+              "played": "c4",
+              "best": "Qc1",
+              "line": "10. Qc1 O-O 11. Ba3 Re8 12. Bxd6 Qxd6"
+            },
+            {
+              "ply": 21,
+              "fen": "rn1qk2r/1p3ppp/2pbp3/p2p3b/P1PPn3/1P2PNP1/1B3PBP/RN1QK2R w KQkq - 1 11",
+              "screen_cp": -84,
+              "review_cp": -90,
+              "played": "c5",
+              "best": "Qc1",
+              "line": "11. Qc1 Na6"
+            }
+          ]
+        },
+        {
+          "round": "75",
+          "color": "black",
+          "positions": 58,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "rn1qk2r/1p3ppp/2pbpn2/p2p3b/P2P4/1PP1PNP1/2Q2PBP/RNB2RK1 b kq - 3 10",
+              "screen_cp": 14,
+              "review_cp": 8,
+              "played": "Bg6",
+              "best": "Nbd7",
+              "line": "10... Nbd7 11. Ba3 Bxa3 12. Nxa3 Qe7 13. c4"
+            },
+            {
+              "ply": 22,
+              "fen": "rn1qk2r/1p3ppp/2pbpnb1/p2p4/P2P4/1PP1PNP1/Q4PBP/RNB2RK1 b kq - 5 11",
+              "screen_cp": 9,
+              "review_cp": 4,
+              "played": "O-O",
+              "best": "Nbd7",
+              "line": "11... Nbd7 12. Ba3"
+            }
+          ]
+        },
+        {
+          "round": "76",
+          "color": "black",
+          "positions": 50,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "rn1qr1k1/1pp2pbp/p4np1/3ppb2/1P2P3/2PP1N2/P1QNBPPP/R1B2RK1 b - - 0 10",
+              "screen_cp": -18,
+              "review_cp": -3,
+              "played": "Bd7",
+              "best": "Bc8",
+              "line": "10... Bc8 11. a4"
+            },
+            {
+              "ply": 22,
+              "fen": "rn1qr1k1/1ppb1pbp/p4np1/3pp3/PP2P3/2PP1N2/2QNBPPP/R1B2RK1 b - - 0 11",
+              "screen_cp": -23,
+              "review_cp": -15,
+              "played": "Nc6",
+              "best": "a5",
+              "line": "11... a5 12. b5 c6 13. Rb1 cxb5 14. axb5"
+            }
+          ]
+        },
+        {
+          "round": "76",
+          "color": "white",
+          "positions": 74,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "rn1qr1k1/1ppb1pbp/p4np1/3pp3/1P1NP3/2PP4/P1Q1BPPP/RNB2RK1 w - - 0 11",
+              "screen_cp": -25,
+              "review_cp": -31,
+              "played": "Nb3",
+              "best": "Nb3",
+              "line": "11. Nb3 Ba4 12. Bg5 a5 13. bxa5 Nc6"
+            },
+            {
+              "ply": 19,
+              "fen": "rn1qr1k1/1ppbppbp/p4np1/3p4/1P1N4/2PPP3/P1Q1BPPP/RNB2RK1 w - - 5 10",
+              "screen_cp": -28,
+              "review_cp": -31,
+              "played": "e4",
+              "best": "Bb2",
+              "line": "10. Bb2 e5 11. Nf3 a5 12. a3 Qe7"
+            }
+          ]
+        },
+        {
+          "round": "77",
+          "color": "white",
+          "positions": 52,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "rn2kb1r/ppn1p1pp/2p5/5p2/8/2P2b2/PP1P1PPP/RNB1KB1R w KQkq - 0 10",
+              "screen_cp": -32,
+              "review_cp": -28,
+              "played": "gxf3",
+              "best": "gxf3",
+              "line": "10. gxf3 e5"
+            },
+            {
+              "ply": 21,
+              "fen": "r3kb1r/ppnnp1pp/2p5/5p2/8/2P2P2/PP1P1P1P/RNB1KB1R w KQkq - 1 11",
+              "screen_cp": -38,
+              "review_cp": -8,
+              "played": "d4",
+              "best": "Na3",
+              "line": "11. Na3 a5 12. d4 e5 13. Nc2 g6"
+            }
+          ]
+        },
+        {
+          "round": "77",
+          "color": "black",
+          "positions": 76,
+          "reviews": [
+            {
+              "ply": 52,
+              "fen": "4rb1k/ppq4p/2p3p1/2n1Pr2/2Q5/2P1RN2/PP4BP/R6K b - - 17 26",
+              "screen_cp": 44,
+              "review_cp": 45,
+              "played": "b5",
+              "best": "Ne6",
+              "line": "26... Ne6 27. Rae1 Bh6 28. Bh3 Rf4 29. Qe2"
+            },
+            {
+              "ply": 54,
+              "fen": "4rb1k/p1q4p/2p3p1/1pn1Pr2/7Q/2P1RN2/PP4BP/R6K b - - 1 27",
+              "screen_cp": 36,
+              "review_cp": 25,
+              "played": "Bg7",
+              "best": "Ne6",
+              "line": "27... Ne6 28. Bh3"
+            }
+          ]
+        },
+        {
+          "round": "78",
+          "color": "black",
+          "positions": 71,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r2qk2r/pp1nbppp/2p2n2/3p4/3P1BP1/PQ3N1P/1P2PP2/1R2KB1R b Kkq - 4 10",
+              "screen_cp": 0,
+              "review_cp": 12,
+              "played": "Qb6",
+              "best": "Nb6",
+              "line": "10... Nb6 11. e3 Bd6 12. Bd3 Bxf4 13. exf4"
+            },
+            {
+              "ply": 24,
+              "fen": "r3k2r/1p1nbppp/1pp2n2/3p4/3P1BP1/P3PN1P/1P3P2/1R2KB1R b Kkq - 0 12",
+              "screen_cp": -9,
+              "review_cp": -19,
+              "played": "Ne4",
+              "best": "b5",
+              "line": "12... b5 13. Bd3"
+            }
+          ]
+        },
+        {
+          "round": "78",
+          "color": "white",
+          "positions": 45,
+          "reviews": [
+            {
+              "ply": 23,
+              "fen": "r2q1rk1/pp1nbppp/2p5/3p4/3PnBP1/P4N1P/1P2PPB1/1R1Q1RK1 w - - 7 12",
+              "screen_cp": 5,
+              "review_cp": -1,
+              "played": "Rc1",
+              "best": "Ne5",
+              "line": "12. Ne5 Nb6 13. Rc1 Bd6 14. e3 a5"
+            },
+            {
+              "ply": 27,
+              "fen": "r2q1rk1/pp1n2pp/2pb4/3p1p2/3PnBP1/P3PN1P/1P3PB1/2RQ1RK1 w - - 1 14",
+              "screen_cp": 0,
+              "review_cp": 6,
+              "played": "Bxd6",
+              "best": "Bxd6",
+              "line": "14. Bxd6 Nxd6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "dual-external.pgn",
+      "pgn_sha256": "2f58d1ec058c09203db3b28ce010e71c9cb1c47a756945480d7a99b499c9e338",
+      "games": [
+        {
+          "round": "79",
+          "color": "white",
+          "positions": 27,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "r1bqk2r/pp2b1pp/2p1p3/2pnPp2/8/2N2N2/PPPPQPPP/R1B1K2R w KQkq f6 0 11",
+              "screen_cp": 21,
+              "review_cp": 1,
+              "played": "Nxd5",
+              "best": "exf6",
+              "line": "11. exf6 gxf6"
+            },
+            {
+              "ply": 19,
+              "fen": "r1bqk2r/pp2bppp/2p1p3/2pnP3/8/2N2N2/PPPP1PPP/R1B1KQ1R w KQkq - 5 10",
+              "screen_cp": 0,
+              "review_cp": -9,
+              "played": "Qe2",
+              "best": "Qe2",
+              "line": "10. Qe2 f5"
+            }
+          ]
+        },
+        {
+          "round": "79",
+          "color": "black",
+          "positions": 15,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r1bq1rk1/pp2bppp/2p1p3/2p1P3/5n2/2NP1N2/PPP2PPP/R1B1KQ1R b KQ - 0 10",
+              "screen_cp": -46,
+              "review_cp": -42,
+              "played": "Ng6",
+              "best": "Nd5",
+              "line": "10... Nd5 11. Ne4 b5 12. Qe2 c4 13. dxc4"
+            },
+            {
+              "ply": 22,
+              "fen": "r1bq1rk1/pp2bppp/2p1p1n1/2p1P3/7P/2NP1N2/PPP2PP1/R1B1KQ1R b KQ - 0 11",
+              "screen_cp": -113,
+              "review_cp": -150,
+              "played": "Bxh4",
+              "best": "f5",
+              "line": "11... f5 12. h5 Nh8 13. Be3 Nf7 14. Qg1"
+            }
+          ]
+        },
+        {
+          "round": "80",
+          "color": "black",
+          "positions": 73,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "r1bqk2r/p2n1ppp/4p1n1/Pp1p4/3P3P/5N2/1P1NPPP1/R2QKB1R b KQkq - 0 11",
+              "screen_cp": -37,
+              "review_cp": -40,
+              "played": "h5",
+              "best": "Ne7",
+              "line": "11... Ne7 12. Nb3"
+            },
+            {
+              "ply": 20,
+              "fen": "r1bqk2r/p2n1ppp/4p1n1/Pp1p4/1b1P3P/5N2/1P1BPPP1/RN1QKB1R b KQkq - 2 10",
+              "screen_cp": -46,
+              "review_cp": -3,
+              "played": "Bxd2+",
+              "best": "Bd6",
+              "line": "10... Bd6 11. h5"
+            }
+          ]
+        },
+        {
+          "round": "80",
+          "color": "white",
+          "positions": 46,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1bqk2r/p2n1ppp/3bp1n1/Pp1p4/3P4/4BNP1/1P2PP1P/RN1QKB1R w KQkq - 1 10",
+              "screen_cp": -23,
+              "review_cp": -21,
+              "played": "Bg2",
+              "best": "Nbd2",
+              "line": "10. Nbd2 O-O"
+            },
+            {
+              "ply": 21,
+              "fen": "r2qk2r/p2n1ppp/b2bp1n1/Pp1p4/3P4/4BNP1/1P2PPBP/RN1QK2R w KQkq - 3 11",
+              "screen_cp": -47,
+              "review_cp": -32,
+              "played": "Nc3",
+              "best": "Nbd2",
+              "line": "11. Nbd2 Rc8"
+            }
+          ]
+        },
+        {
+          "round": "81",
+          "color": "white",
+          "positions": 36,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "rn2k2r/ppq2ppp/3bpn2/1P1p4/3P1B2/2N2Q2/1PP2PPP/R3K1NR w KQkq - 2 10",
+              "screen_cp": 21,
+              "review_cp": 2,
+              "played": "Bxd6",
+              "best": "Qg3",
+              "line": "10. Qg3 Bxf4"
+            },
+            {
+              "ply": 23,
+              "fen": "rn5r/pp2kppp/3qpn2/1P1p4/3P4/2N3Q1/1PP2PPP/R3K1NR w KQ - 2 12",
+              "screen_cp": 11,
+              "review_cp": 21,
+              "played": "Qg5",
+              "best": "Qxd6+",
+              "line": "12. Qxd6+ Kxd6"
+            }
+          ]
+        },
+        {
+          "round": "81",
+          "color": "black",
+          "positions": 37,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "rn2k2r/ppq2pp1/3bpn1p/1P1p2P1/3P3P/2N2Q2/1PP2P2/R1B1K1NR b KQkq - 0 11",
+              "screen_cp": -34,
+              "review_cp": -22,
+              "played": "Ng8",
+              "best": "Ng8",
+              "line": "11... Ng8 12. Qg2"
+            },
+            {
+              "ply": 20,
+              "fen": "rn2kb1r/ppq2pp1/4pn1p/1P1p4/3P2PP/2N2Q2/1PP2P2/R1B1K1NR b KQkq - 0 10",
+              "screen_cp": -42,
+              "review_cp": -9,
+              "played": "Bd6",
+              "best": "Nbd7",
+              "line": "10... Nbd7 11. Nge2"
+            }
+          ]
+        },
+        {
+          "round": "82",
+          "color": "black",
+          "positions": 51,
+          "reviews": [
+            {
+              "ply": 28,
+              "fen": "r1b2rk1/ppp2pp1/5q1p/2bp4/1P1N4/2P3P1/P2QPPBP/R3K2R b KQ - 0 14",
+              "screen_cp": 25,
+              "review_cp": 21,
+              "played": "Bb6",
+              "best": "Bb6",
+              "line": "14... Bb6 15. Qf4 Qxf4 16. gxf4 c6 17. e3"
+            },
+            {
+              "ply": 26,
+              "fen": "r1bq1rk1/ppp2pp1/5B1p/2bp4/3N4/2P3P1/PP1QPPBP/R3K2R b KQ - 0 13",
+              "screen_cp": 23,
+              "review_cp": 18,
+              "played": "Qxf6",
+              "best": "Qxf6",
+              "line": "13... Qxf6 14. Qf4"
+            }
+          ]
+        },
+        {
+          "round": "82",
+          "color": "white",
+          "positions": 27,
+          "reviews": [
+            {
+              "ply": 23,
+              "fen": "rnbqr1k1/ppp2pp1/5n1p/2bp4/3N1B2/2P3P1/PP1NPPBP/R2Q1RK1 w - - 0 12",
+              "screen_cp": -28,
+              "review_cp": -22,
+              "played": "N2f3",
+              "best": "Qc2",
+              "line": "12. Qc2 Bb6"
+            },
+            {
+              "ply": 21,
+              "fen": "rnbqr1k1/ppp2ppp/5n2/2bp4/3N1B2/2P3P1/PP1NPPBP/R2QK2R w KQ - 10 11",
+              "screen_cp": -32,
+              "review_cp": -25,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "11. O-O h6"
+            }
+          ]
+        },
+        {
+          "round": "83",
+          "color": "white",
+          "positions": 42,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1b1kb1r/pp1ppp2/6pp/n1P5/2P4B/4P3/PP1n1PPP/R3KBNR w KQkq - 0 10",
+              "screen_cp": 36,
+              "review_cp": 7,
+              "played": "Kxd2",
+              "best": "Kxd2",
+              "line": "10. Kxd2 Bg7 11. Rb1 b6 12. cxb6 axb6"
+            },
+            {
+              "ply": 23,
+              "fen": "r1b1k2r/p2pppb1/1p4pp/n1P5/1PP4B/4P3/P2K1PPP/R4BNR w kq - 1 12",
+              "screen_cp": -9,
+              "review_cp": 10,
+              "played": "Rd1",
+              "best": "Rb1",
+              "line": "12. Rb1 Nb7 13. Bd3 a5 14. cxb6 axb4"
+            }
+          ]
+        },
+        {
+          "round": "83",
+          "color": "black",
+          "positions": 46,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r1b1kb1r/1p1ppp2/p5pp/n1P5/2P1n2B/N3PP2/PP4PP/R3KBNR b KQkq - 0 10",
+              "screen_cp": -10,
+              "review_cp": -9,
+              "played": "Nxc5",
+              "best": "g5",
+              "line": "10... g5 11. fxe4"
+            },
+            {
+              "ply": 22,
+              "fen": "r1b1kb1r/1p1ppp2/p5pp/n1n5/1PP4B/N3PP2/P5PP/R3KBNR b KQkq - 0 11",
+              "screen_cp": -391,
+              "review_cp": -383,
+              "played": "Bg7",
+              "best": "Bg7",
+              "line": "11... Bg7 12. Rb1 d6 13. bxa5 g5 14. Bf2"
+            }
+          ]
+        },
+        {
+          "round": "84",
+          "color": "black",
+          "positions": 43,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r3kb1r/3npp1p/1qp2np1/pp1p1b2/P2P4/1QP2NP1/1P2PPBP/RNB2RK1 b kq - 2 10",
+              "screen_cp": 10,
+              "review_cp": 12,
+              "played": "bxa4",
+              "best": "Bg7",
+              "line": "10... Bg7 11. axb5"
+            },
+            {
+              "ply": 22,
+              "fen": "r3kb1r/3npp1p/1qp2np1/p2p1b2/Q2P4/2P2NP1/1P2PPBP/RNB2RK1 b kq - 0 11",
+              "screen_cp": -13,
+              "review_cp": -10,
+              "played": "Qb5",
+              "best": "Bg7",
+              "line": "11... Bg7 12. c4"
+            }
+          ]
+        },
+        {
+          "round": "84",
+          "color": "white",
+          "positions": 45,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r3kb1r/3npp1p/1qp2np1/pp1p1b2/P2P4/1QP2NP1/1P2PPBP/RNB1K2R w KQkq - 1 10",
+              "screen_cp": -1,
+              "review_cp": 2,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "10. O-O Bg7"
+            },
+            {
+              "ply": 21,
+              "fen": "r3k2r/3nppbp/1qp2np1/pp1p1b2/P2P4/1QP2NP1/1P2PPBP/RNB2RK1 w kq - 3 11",
+              "screen_cp": -7,
+              "review_cp": -23,
+              "played": "Bf4",
+              "best": "axb5",
+              "line": "11. axb5 cxb5 12. Na3 Rb8 13. Qd1 O-O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mono-external.pgn",
+      "pgn_sha256": "ea131da83bdfa948d31e5a0da13c089323a810653ff6875c49055fe25649f6f0",
+      "games": [
+        {
+          "round": "85",
+          "color": "white",
+          "positions": 53,
+          "reviews": [
+            {
+              "ply": 23,
+              "fen": "r1b1k1nr/pppp1ppp/1b6/7q/4PB1P/2Nn1P2/PP1QN1P1/R3K2R w KQkq - 0 12",
+              "screen_cp": 53,
+              "review_cp": 59,
+              "played": "Qxd3",
+              "best": "Qxd3",
+              "line": "12. Qxd3 Ne7"
+            },
+            {
+              "ply": 21,
+              "fen": "r1b1k1nr/pppp1ppp/1b6/7q/1n2PB1P/2NB1P2/PPQ1N1P1/R3K2R w KQkq - 1 11",
+              "screen_cp": 41,
+              "review_cp": 60,
+              "played": "Qd2",
+              "best": "Qd2",
+              "line": "11. Qd2 Nxd3+"
+            }
+          ]
+        },
+        {
+          "round": "85",
+          "color": "black",
+          "positions": 36,
+          "reviews": [
+            {
+              "ply": 36,
+              "fen": "r1b1k2r/1pp1qppp/1b3n2/p3N2P/P3pB2/2N2P2/1P1Q2P1/2KR3R b kq - 1 18",
+              "screen_cp": 134,
+              "review_cp": 182,
+              "played": "exf3",
+              "best": "h6",
+              "line": "18... h6 19. g4"
+            },
+            {
+              "ply": 34,
+              "fen": "r1b1k2r/1pp1qppp/1b3n2/p2p3P/P3PB2/2NN1P2/1P1Q2P1/2KR3R b kq - 1 17",
+              "screen_cp": 119,
+              "review_cp": 146,
+              "played": "dxe4",
+              "best": "dxe4",
+              "line": "17... dxe4 18. Ne5"
+            }
+          ]
+        },
+        {
+          "round": "86",
+          "color": "black",
+          "positions": 54,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r3kb1r/1pq1pppp/pnp2n2/3p4/2PP2bN/PPN1P3/2Q2PPP/R1B1KB1R b KQkq - 4 10",
+              "screen_cp": -44,
+              "review_cp": -19,
+              "played": "dxc4",
+              "best": "e5",
+              "line": "10... e5 11. h3 Be6 12. dxe5 Qxe5 13. Nf3"
+            },
+            {
+              "ply": 22,
+              "fen": "r3kb1r/1pq1pppp/pnp2n2/8/2PP2bN/P1N1P3/2Q2PPP/R1B1KB1R b KQkq - 0 11",
+              "screen_cp": -55,
+              "review_cp": -55,
+              "played": "Rd8",
+              "best": "e5",
+              "line": "11... e5 12. Rb1"
+            }
+          ]
+        },
+        {
+          "round": "86",
+          "color": "white",
+          "positions": 25,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r3kb1r/1pqnpppp/p1p2n2/2Pp1b2/3P4/PPN1PN2/5PPP/R1BQKB1R w KQkq - 1 10",
+              "screen_cp": 20,
+              "review_cp": 17,
+              "played": "Bb2",
+              "best": "Nh4",
+              "line": "10. Nh4 e6 11. Nxf5 exf5 12. Bd3 g6"
+            },
+            {
+              "ply": 21,
+              "fen": "r3kb1r/1pqnpp1p/p1p2np1/2Pp1b2/3P4/PPN1PN2/1B3PPP/R2QKB1R w KQkq - 0 11",
+              "screen_cp": 6,
+              "review_cp": -1,
+              "played": "Rc1",
+              "best": "b4",
+              "line": "11. b4 e6 12. Be2 h5 13. a4 Bh6"
+            }
+          ]
+        },
+        {
+          "round": "87",
+          "color": "white",
+          "positions": 39,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1bq1rk1/pp1n1pbp/2p2np1/3p4/3P4/2N1PN1P/PPQ1BPP1/R1B1K2R w KQ - 0 10",
+              "screen_cp": 7,
+              "review_cp": 2,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "10. O-O Re8"
+            },
+            {
+              "ply": 21,
+              "fen": "r1bqr1k1/pp1n1pbp/2p2np1/3p4/3P4/2N1PN1P/PPQ1BPP1/R1B2RK1 w - - 2 11",
+              "screen_cp": 5,
+              "review_cp": 0,
+              "played": "b3",
+              "best": "Bd3",
+              "line": "11. Bd3 b5"
+            }
+          ]
+        },
+        {
+          "round": "87",
+          "color": "black",
+          "positions": 40,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r1bq1rk1/pp1n1pbp/2p1pnp1/8/P1pP4/2N1PN1P/1PQ1BPP1/R1B2RK1 b - - 0 10",
+              "screen_cp": -59,
+              "review_cp": -56,
+              "played": "c5",
+              "best": "c5",
+              "line": "10... c5 11. Rd1"
+            },
+            {
+              "ply": 22,
+              "fen": "r1bq1rk1/pp1n1pbp/4pnp1/2p5/P1pP4/2N1PN1P/1PQ1BPP1/R1BR2K1 b - - 1 11",
+              "screen_cp": -60,
+              "review_cp": -35,
+              "played": "cxd4",
+              "best": "cxd4",
+              "line": "11... cxd4 12. Nxd4"
+            }
+          ]
+        },
+        {
+          "round": "88",
+          "color": "black",
+          "positions": 55,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "3rkb1r/2pqnppp/bpn1p3/p3P3/2Pp3P/P2P1NP1/1PQN1P2/R1B1KB1R b KQk - 0 11",
+              "screen_cp": 12,
+              "review_cp": -5,
+              "played": "Ng6",
+              "best": "Ng6",
+              "line": "11... Ng6 12. b4"
+            },
+            {
+              "ply": 24,
+              "fen": "3rkb1r/2pq1ppp/bpn1p1n1/p3P3/1PPp3P/P2P1NP1/2QN1P2/R1B1KB1R b KQk - 0 12",
+              "screen_cp": 10,
+              "review_cp": -1,
+              "played": "axb4",
+              "best": "axb4",
+              "line": "12... axb4 13. axb4"
+            }
+          ]
+        },
+        {
+          "round": "88",
+          "color": "white",
+          "positions": 33,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r3kb1r/2pqnppp/bpn1p3/p3P3/3p4/2PP1NP1/PPQNBP1P/R1B1K2R w KQkq - 4 10",
+              "screen_cp": -44,
+              "review_cp": -57,
+              "played": "Nxd4",
+              "best": "a3",
+              "line": "10. a3 Rd8 11. Nxd4 Nxd4 12. cxd4 Nf5"
+            },
+            {
+              "ply": 25,
+              "fen": "r3kb1r/1bpq1ppp/1p2p3/p3Pn2/3P4/3P1NP1/PPQ1BP1P/R1B1K2R w KQkq - 3 13",
+              "screen_cp": -122,
+              "review_cp": -140,
+              "played": "d5",
+              "best": "Be3",
+              "line": "13. Be3 Bb4+"
+            }
+          ]
+        },
+        {
+          "round": "89",
+          "color": "white",
+          "positions": 30,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1bq1rk1/p3bppp/2p1pn2/3p4/8/1P2P3/PBP1BPPP/RN1Q1RK1 w - - 2 10",
+              "screen_cp": 17,
+              "review_cp": 9,
+              "played": "Nd2",
+              "best": "c4",
+              "line": "10. c4 Bd6 11. Nc3 Qe7 12. Rc1 Bb7"
+            },
+            {
+              "ply": 23,
+              "fen": "r1bq1rk1/p4ppp/2pb1n2/3pp3/2P5/1P2P3/PB1NBPPP/R2Q1RK1 w - - 0 12",
+              "screen_cp": 3,
+              "review_cp": -13,
+              "played": "Qc2",
+              "best": "Qc2",
+              "line": "12. Qc2 a5"
+            }
+          ]
+        },
+        {
+          "round": "89",
+          "color": "black",
+          "positions": 44,
+          "reviews": [
+            {
+              "ply": 24,
+              "fen": "r1bq1rk1/p3bppp/5n2/2pp4/8/1PN1P3/PB2BPPP/R2Q1RK1 b - - 1 12",
+              "screen_cp": -27,
+              "review_cp": -26,
+              "played": "Bf5",
+              "best": "Be6",
+              "line": "12... Be6 13. Bf3 Rc8 14. Ne2 Bd6 15. Rc1"
+            },
+            {
+              "ply": 20,
+              "fen": "r1bqk2r/p3bppp/4pn2/2pp4/2P5/1P2P3/PB2BPPP/RN1Q1RK1 b kq - 0 10",
+              "screen_cp": -30,
+              "review_cp": -34,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "10... O-O 11. cxd5"
+            }
+          ]
+        },
+        {
+          "round": "90",
+          "color": "black",
+          "positions": 47,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "1rb1kb1r/p2ppppp/1p3n2/2pP4/2P1P3/2N5/PP3PPP/R3KBNR b k - 0 10",
+              "screen_cp": 19,
+              "review_cp": 24,
+              "played": "e5",
+              "best": "d6",
+              "line": "10... d6 11. f4"
+            },
+            {
+              "ply": 22,
+              "fen": "1rb1kb1r/p2p1ppp/1p3n2/2pPp3/2P1P3/2N3P1/PP3P1P/R3KBNR b k - 0 11",
+              "screen_cp": -21,
+              "review_cp": -30,
+              "played": "Ba6",
+              "best": "g6",
+              "line": "11... g6 12. a4 a6 13. h4 h5 14. Bh3"
+            }
+          ]
+        },
+        {
+          "round": "90",
+          "color": "white",
+          "positions": 56,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "1rb1kb1r/p2p1ppp/1p2pn2/2p5/2PP4/2N2N2/PP2PPPP/3RKB1R w k - 0 11",
+              "screen_cp": -20,
+              "review_cp": -47,
+              "played": "d5",
+              "best": "d5",
+              "line": "11. d5 g6"
+            },
+            {
+              "ply": 23,
+              "fen": "1rb1kb1r/p2p1p1p/1p2pnp1/2pP4/2P5/2N2N2/PP2PPPP/3RKB1R w k - 0 12",
+              "screen_cp": -24,
+              "review_cp": -53,
+              "played": "dxe6",
+              "best": "e3",
+              "line": "12. e3 Bg7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "pawnroot-external.pgn",
+      "pgn_sha256": "4947d102b70f293c54e0e002dc8509debe93a20ba945495aafe89ade33e03a6d",
+      "games": [
+        {
+          "round": "91",
+          "color": "white",
+          "positions": 23,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "r3kb1r/ppq1pppp/2n2n2/8/2B5/2P2N2/PP3PPP/R1BQK2R w KQkq - 1 11",
+              "screen_cp": 43,
+              "review_cp": 40,
+              "played": "O-O",
+              "best": "g3",
+              "line": "11. g3 Rd8"
+            },
+            {
+              "ply": 19,
+              "fen": "r3kbnr/ppq1pppp/2n5/8/2b5/2P2N2/PP2BPPP/R1BQK2R w KQkq - 0 10",
+              "screen_cp": 38,
+              "review_cp": 37,
+              "played": "Bxc4",
+              "best": "Bxc4",
+              "line": "10. Bxc4 e6"
+            }
+          ]
+        },
+        {
+          "round": "91",
+          "color": "black",
+          "positions": 35,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "3rkbnr/ppq1pppp/2n1b3/8/Q1N5/2P2N2/PP2BPPP/R1B1K2R b KQk - 2 10",
+              "screen_cp": -28,
+              "review_cp": -31,
+              "played": "a6",
+              "best": "Bd7",
+              "line": "10... Bd7 11. O-O"
+            },
+            {
+              "ply": 22,
+              "fen": "3rkbnr/1pq1pppp/p1n1b3/4N3/Q7/2P2N2/PP2BPPP/R1B1K2R b KQk - 1 11",
+              "screen_cp": -59,
+              "review_cp": -53,
+              "played": "b5",
+              "best": "Bd7",
+              "line": "11... Bd7 12. Nxd7"
+            }
+          ]
+        },
+        {
+          "round": "92",
+          "color": "black",
+          "positions": 62,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "r2qr1k1/ppp2ppp/2np1n2/3N2B1/2Pp2b1/P2P2P1/1P1QPP1P/R3KB1R b KQ - 4 11",
+              "screen_cp": -30,
+              "review_cp": -28,
+              "played": "Bf3",
+              "best": "Ne5",
+              "line": "11... Ne5 12. O-O-O"
+            },
+            {
+              "ply": 20,
+              "fen": "r1bqr1k1/ppp2ppp/2np1n2/3N2B1/2Pp4/P2P2P1/1P2PP1P/R2QKB1R b KQ - 2 10",
+              "screen_cp": -33,
+              "review_cp": -29,
+              "played": "Bg4",
+              "best": "Bg4",
+              "line": "10... Bg4 11. Bxf6 gxf6 12. Nf4 Ne5 13. Bg2"
+            }
+          ]
+        },
+        {
+          "round": "92",
+          "color": "white",
+          "positions": 46,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1bq1rk1/ppp2ppp/2np4/3n4/2Pp4/P2P2P1/1P2PP1P/R1BQKB1R w KQ - 0 10",
+              "screen_cp": 11,
+              "review_cp": -2,
+              "played": "cxd5",
+              "best": "cxd5",
+              "line": "10. cxd5 Ne5"
+            },
+            {
+              "ply": 23,
+              "fen": "r2q1rk1/pppb1ppp/3p4/3Pn3/3p4/P2P2P1/1P2PPBP/R1BQK2R w KQ - 3 12",
+              "screen_cp": 6,
+              "review_cp": 7,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "12. O-O Re8"
+            }
+          ]
+        },
+        {
+          "round": "93",
+          "color": "white",
+          "positions": 16,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "r1b2rk1/ppqnbpp1/5n1p/3pp3/8/2PP1NPP/PP2QPB1/RNB2RK1 w - - 4 11",
+              "screen_cp": -11,
+              "review_cp": -7,
+              "played": "Re1",
+              "best": "c4",
+              "line": "11. c4 dxc4"
+            },
+            {
+              "ply": 19,
+              "fen": "r1b1k2r/ppqnbpp1/5n1p/3pp3/8/2PP1NPP/PP2QPB1/RNB1K2R w KQkq - 2 10",
+              "screen_cp": -15,
+              "review_cp": -15,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "10. O-O O-O 11. c4 dxc4 12. dxc4 b6"
+            }
+          ]
+        },
+        {
+          "round": "93",
+          "color": "black",
+          "positions": 27,
+          "reviews": [
+            {
+              "ply": 26,
+              "fen": "r1b2rk1/ppqnbpp1/5n1p/8/2P1p3/6PP/PP1NQPB1/RNB2RK1 b - - 1 13",
+              "screen_cp": 9,
+              "review_cp": -2,
+              "played": "Ne5",
+              "best": "Nc5",
+              "line": "13... Nc5 14. Nc3"
+            },
+            {
+              "ply": 22,
+              "fen": "r1b2rk1/ppqnbpp1/5n1p/3pp3/2P5/3P1NPP/PP2QPB1/RNB2RK1 b - - 0 11",
+              "screen_cp": 4,
+              "review_cp": 3,
+              "played": "dxc4",
+              "best": "Re8",
+              "line": "11... Re8 12. cxd5"
+            }
+          ]
+        },
+        {
+          "round": "94",
+          "color": "black",
+          "positions": 23,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "r1bqkb1r/1p1n1pp1/2p1p3/p2p2Np/P2PP1nP/2P3PB/1PQN1P2/R1B1K2R b KQkq - 0 11",
+              "screen_cp": -118,
+              "review_cp": -108,
+              "played": "dxe4",
+              "best": "Be7",
+              "line": "11... Be7 12. Ndf3"
+            },
+            {
+              "ply": 20,
+              "fen": "r1bqkb1r/1p1n1pp1/2ppp3/p5Np/P2P2nP/2P3PB/1PQNPP2/R1B1K2R b KQkq - 1 10",
+              "screen_cp": -124,
+              "review_cp": -94,
+              "played": "d5",
+              "best": "Be7",
+              "line": "10... Be7 11. f3"
+            }
+          ]
+        },
+        {
+          "round": "94",
+          "color": "white",
+          "positions": 32,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1bqkb1r/1p3pp1/2pppn1p/p7/P2P2nP/2P2NPB/1PQNPP2/R1B1K2R w KQkq - 3 10",
+              "screen_cp": 18,
+              "review_cp": 5,
+              "played": "e4",
+              "best": "Ne4",
+              "line": "10. Ne4 d5 11. Nxf6+ Nxf6 12. c4 b6"
+            },
+            {
+              "ply": 21,
+              "fen": "r1bqkb1r/1p3pp1/2pp1n1p/p3p3/P2PP1nP/2P2NPB/1PQN1P2/R1B1K2R w KQkq - 0 11",
+              "screen_cp": 14,
+              "review_cp": -10,
+              "played": "b3",
+              "best": "Nc4",
+              "line": "11. Nc4 Qc7"
+            }
+          ]
+        },
+        {
+          "round": "95",
+          "color": "white",
+          "positions": 28,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "rn2k2r/1pq2ppp/2pbpn2/p2p4/P4Pb1/1QPPPN2/1P1NB1PP/R1B1K2R w KQkq - 6 10",
+              "screen_cp": -57,
+              "review_cp": -38,
+              "played": "Qc2",
+              "best": "h3",
+              "line": "10. h3 Bh5"
+            },
+            {
+              "ply": 21,
+              "fen": "rn2k2r/1pq2pp1/2pbpn1p/p2p4/P4Pb1/2PPPN2/1PQNB1PP/R1B1K2R w KQkq - 0 11",
+              "screen_cp": -81,
+              "review_cp": -59,
+              "played": "h3",
+              "best": "Nd4",
+              "line": "11. Nd4 Bxe2 12. Nxe2 Nbd7 13. Nf3 e5"
+            }
+          ]
+        },
+        {
+          "round": "95",
+          "color": "black",
+          "positions": 32,
+          "reviews": [
+            {
+              "ply": 24,
+              "fen": "r4rk1/1p1n1ppp/1qpbpn2/p2p4/P2N1P2/2PPP3/1P1NQ1PP/R1B2R1K b - - 4 12",
+              "screen_cp": 10,
+              "review_cp": 26,
+              "played": "Rfe8",
+              "best": "Qc7",
+              "line": "12... Qc7 13. b3"
+            },
+            {
+              "ply": 20,
+              "fen": "rn2k2r/1p3ppp/1qpbpn2/p2p4/P2N1P2/2PPP3/1P1NQ1PP/R1B1K2R b KQkq - 0 10",
+              "screen_cp": 2,
+              "review_cp": 25,
+              "played": "Nbd7",
+              "best": "Nbd7",
+              "line": "10... Nbd7 11. N2f3"
+            }
+          ]
+        },
+        {
+          "round": "96",
+          "color": "black",
+          "positions": 59,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r1bqk2r/pp1ppp2/5bpp/3Pn3/8/2P2N1P/PP1N1PP1/R2QKB1R b KQkq - 0 10",
+              "screen_cp": 12,
+              "review_cp": 7,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "10... O-O 11. Nxe5"
+            },
+            {
+              "ply": 22,
+              "fen": "r1bq1rk1/pp1ppp2/5bpp/3PN3/8/2P4P/PP1N1PP1/R2QKB1R b KQ - 0 11",
+              "screen_cp": 5,
+              "review_cp": 9,
+              "played": "Bxe5",
+              "best": "Bxe5",
+              "line": "11... Bxe5 12. Be2"
+            }
+          ]
+        },
+        {
+          "round": "96",
+          "color": "white",
+          "positions": 60,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r1bqk2r/pp1pppb1/2p3pp/3Pn3/4N3/2P2N1P/PP2PPP1/R2QKB1R w KQkq - 2 10",
+              "screen_cp": -54,
+              "review_cp": -57,
+              "played": "Nxe5",
+              "best": "Nxe5",
+              "line": "10. Nxe5 Bxe5 11. Nd2 cxd5 12. Nf3 Qc7"
+            },
+            {
+              "ply": 21,
+              "fen": "r1bqk2r/pp1ppp2/2p3pp/3Pb3/4N3/2P4P/PP2PPP1/R2QKB1R w KQkq - 0 11",
+              "screen_cp": -59,
+              "review_cp": -62,
+              "played": "e3",
+              "best": "Nd2",
+              "line": "11. Nd2 cxd5 12. Nf3 Qc7 13. Nxe5 Qxe5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontier-external.pgn",
+      "pgn_sha256": "a13982533393f342b32c35bd6dbc7b25138088248f7bad895e9b1d9c124ebca1",
+      "games": [
+        {
+          "round": "17",
+          "color": "white",
+          "positions": 53,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "rnbqk2r/3nb1pp/1pp1p3/p1PpNp2/1P1P4/5N2/P3PPPP/1RBQKB1R w Kkq - 0 10",
+              "screen_cp": -4,
+              "review_cp": -13,
+              "played": "b5",
+              "best": "Qa4",
+              "line": "10. Qa4 Bb7 11. bxa5 b5 12. Qb4 Nxe5"
+            },
+            {
+              "ply": 21,
+              "fen": "rnbqk2r/3nb1pp/1p2p3/ppPpNp2/3P4/5N2/P3PPPP/1RBQKB1R w Kkq - 0 11",
+              "screen_cp": -96,
+              "review_cp": -109,
+              "played": "e3",
+              "best": "c6",
+              "line": "11. c6 Nxe5"
+            }
+          ]
+        },
+        {
+          "round": "17",
+          "color": "black",
+          "positions": 40,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "rnbqk2r/4b1pp/1pp1pn2/p1Pp1p2/1P1P1N2/P7/3NPPPP/1RBQKB1R b Kkq - 0 11",
+              "screen_cp": 10,
+              "review_cp": -17,
+              "played": "axb4",
+              "best": "axb4",
+              "line": "11... axb4 12. axb4"
+            },
+            {
+              "ply": 24,
+              "fen": "rnbqk2r/4b1pp/1pp1pn2/2Pp1p2/1P1P1N2/8/3NPPPP/1RBQKB1R b Kkq - 0 12",
+              "screen_cp": 6,
+              "review_cp": -18,
+              "played": "Bd7",
+              "best": "O-O",
+              "line": "12... O-O 13. e3"
+            }
+          ]
+        },
+        {
+          "round": "18",
+          "color": "black",
+          "positions": 27,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r3kbnr/1pqnpppp/p1p5/8/2QP4/4PN2/PP1B1PPP/RN2K2R b KQkq - 0 10",
+              "screen_cp": -24,
+              "review_cp": -28,
+              "played": "Ngf6",
+              "best": "Ngf6",
+              "line": "10... Ngf6 11. O-O e6 12. Nc3 Be7 13. e4"
+            },
+            {
+              "ply": 22,
+              "fen": "r3kb1r/1pqnpppp/p1p2n2/8/2QP4/4PN2/PP1B1PPP/RN3RK1 b kq - 2 11",
+              "screen_cp": -26,
+              "review_cp": -19,
+              "played": "Rd8",
+              "best": "e6",
+              "line": "11... e6 12. Nc3"
+            }
+          ]
+        },
+        {
+          "round": "18",
+          "color": "white",
+          "positions": 72,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "r3kb1r/1pqnpppp/p1p2n2/8/2QP4/4PN2/PP1B1PPP/RN2K2R w KQkq - 1 11",
+              "screen_cp": 32,
+              "review_cp": 19,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "11. O-O e6"
+            },
+            {
+              "ply": 23,
+              "fen": "r3kb1r/1pqn1ppp/p1p1pn2/8/2QP4/4PN2/PP1B1PPP/RN3RK1 w kq - 0 12",
+              "screen_cp": 24,
+              "review_cp": 21,
+              "played": "Nc3",
+              "best": "Nc3",
+              "line": "12. Nc3 b5"
+            }
+          ]
+        },
+        {
+          "round": "19",
+          "color": "white",
+          "positions": 57,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "rnbq1rk1/pp3ppp/2pn4/3p4/3P4/2PB1N1P/PP3PP1/RN1Q1RK1 w - - 2 11",
+              "screen_cp": 22,
+              "review_cp": 4,
+              "played": "Re1",
+              "best": "Qb3",
+              "line": "11. Qb3 a5"
+            },
+            {
+              "ply": 19,
+              "fen": "rnbqk2r/pp3ppp/2pn4/3p4/3P4/2PB1N1P/PP3PP1/RN1QK2R w KQkq - 0 10",
+              "screen_cp": 20,
+              "review_cp": 10,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "10. O-O O-O 11. Qc2 g6 12. Nbd2 Bf5"
+            }
+          ]
+        },
+        {
+          "round": "19",
+          "color": "black",
+          "positions": 30,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "rnb2rk1/pp3ppp/2pq4/3p4/3Pn3/2PB1N1P/PPQ2PP1/RN3RK1 b - - 3 11",
+              "screen_cp": -42,
+              "review_cp": -39,
+              "played": "Bf5",
+              "best": "Qf4",
+              "line": "11... Qf4 12. Re1"
+            },
+            {
+              "ply": 20,
+              "fen": "rnb1k2r/pp3ppp/2pq4/3p4/3Pn3/2PB1N1P/PP3PP1/RN1Q1RK1 b kq - 1 10",
+              "screen_cp": -46,
+              "review_cp": -45,
+              "played": "O-O",
+              "best": "O-O",
+              "line": "10... O-O 11. Re1"
+            }
+          ]
+        },
+        {
+          "round": "20",
+          "color": "black",
+          "positions": 32,
+          "reviews": [
+            {
+              "ply": 22,
+              "fen": "r2qk2r/pp1n1ppp/2p1p3/5b2/P2PpP2/N1P5/1P2BPPP/R2QK2R b KQkq - 1 11",
+              "screen_cp": 0,
+              "review_cp": 4,
+              "played": "Qh4",
+              "best": "Qc7",
+              "line": "11... Qc7 12. g3"
+            },
+            {
+              "ply": 20,
+              "fen": "r2qk2r/pp1n1ppp/2p1p3/3p1b2/P2PNP2/2P5/1P2BPPP/RN1QK2R b KQkq - 0 10",
+              "screen_cp": -1,
+              "review_cp": 16,
+              "played": "dxe4",
+              "best": "Bxe4",
+              "line": "10... Bxe4 11. O-O"
+            }
+          ]
+        },
+        {
+          "round": "20",
+          "color": "white",
+          "positions": 46,
+          "reviews": [
+            {
+              "ply": 27,
+              "fen": "r3k2r/1p1n1pp1/1qp1p2p/p2p1b2/P2P4/1PP1P1P1/3NBPP1/R2QK2R w KQkq - 0 14",
+              "screen_cp": 0,
+              "review_cp": -8,
+              "played": "g4",
+              "best": "g4",
+              "line": "14. g4 Bh7"
+            },
+            {
+              "ply": 19,
+              "fen": "r2qk2r/pp1n1ppp/2p1p3/3p1b2/P2PNb2/2P1P3/1P2BPPP/RN1QK2R w KQkq - 0 10",
+              "screen_cp": -2,
+              "review_cp": 1,
+              "played": "Ng3",
+              "best": "exf4",
+              "line": "10. exf4 Bxe4 11. O-O Qb6 12. Qc1 a5"
+            }
+          ]
+        },
+        {
+          "round": "21",
+          "color": "white",
+          "positions": 35,
+          "reviews": [
+            {
+              "ply": 25,
+              "fen": "r1bq1rk1/ppp2pbp/3pn1p1/4Pn2/2B5/2P2NP1/PP1Q1P1P/RNB1R1K1 w - - 4 13",
+              "screen_cp": -34,
+              "review_cp": -28,
+              "played": "Qe2",
+              "best": "Na3",
+              "line": "13. Na3 a6"
+            },
+            {
+              "ply": 23,
+              "fen": "r1bqk2r/ppp2pbp/3pn1p1/4Pn2/2B5/2P2NP1/PP1Q1P1P/RNB2RK1 w kq - 2 12",
+              "screen_cp": -40,
+              "review_cp": -35,
+              "played": "Re1",
+              "best": "Re1",
+              "line": "12. Re1 O-O"
+            }
+          ]
+        },
+        {
+          "round": "21",
+          "color": "black",
+          "positions": 28,
+          "reviews": [
+            {
+              "ply": 24,
+              "fen": "r1b1kb1r/ppp2ppp/3pn3/4P3/2B4q/2P5/PP2QPPP/RNB2RK1 b kq - 1 12",
+              "screen_cp": -7,
+              "review_cp": -32,
+              "played": "c6",
+              "best": "Bd7",
+              "line": "12... Bd7 13. g3"
+            },
+            {
+              "ply": 22,
+              "fen": "r1b1kb1r/pppp1ppp/4n3/4P3/2B4q/2P5/PP2QPPP/RNB1K2R b KQkq - 1 11",
+              "screen_cp": -21,
+              "review_cp": -12,
+              "played": "d6",
+              "best": "b6",
+              "line": "11... b6 12. g3"
+            }
+          ]
+        },
+        {
+          "round": "22",
+          "color": "black",
+          "positions": 26,
+          "reviews": [
+            {
+              "ply": 24,
+              "fen": "rnq1k2r/1p3ppp/2pb1n2/p7/2NPp1p1/2P4P/PPQ2P2/R1B1KB1R b KQkq - 1 12",
+              "screen_cp": 15,
+              "review_cp": 28,
+              "played": "Bc7",
+              "best": "Bc7",
+              "line": "12... Bc7 13. Bg5"
+            },
+            {
+              "ply": 20,
+              "fen": "rnq1k2r/1p3ppp/2pb1n2/p2p1p2/3P2P1/2P4P/PPQNPP2/R1B1KB1R b KQkq - 0 10",
+              "screen_cp": 14,
+              "review_cp": 0,
+              "played": "fxg4",
+              "best": "fxg4",
+              "line": "10... fxg4 11. e4"
+            }
+          ]
+        },
+        {
+          "round": "22",
+          "color": "white",
+          "positions": 72,
+          "reviews": [
+            {
+              "ply": 21,
+              "fen": "rnq2rk1/1p3ppp/2pb1n2/p2p1p2/3P4/1QPBP2P/PP1N1PP1/R1B1K2R w KQ - 3 11",
+              "screen_cp": -6,
+              "review_cp": -7,
+              "played": "c4",
+              "best": "c4",
+              "line": "11. c4 g6"
+            },
+            {
+              "ply": 23,
+              "fen": "r1q2rk1/1p3ppp/n1pb1n2/p2p1p2/2PP4/1Q1BP2P/PP1N1PP1/R1B1K2R w KQ - 1 12",
+              "screen_cp": -6,
+              "review_cp": -9,
+              "played": "c5",
+              "best": "cxd5",
+              "line": "12. cxd5 cxd5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "ordering-external.pgn",
+      "pgn_sha256": "e0dfb07a75d2b04c5cb6fa9ad618788b1444e7852fdf0b071b19888e58fb09bb",
+      "games": [
+        {
+          "round": "31",
+          "color": "white",
+          "positions": 49,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "r3kbr1/ppp1nNpp/2n2p2/4pb2/2Bq4/3P4/PPP2PPP/R1BQK1NR w KQq - 2 10",
+              "screen_cp": -244,
+              "review_cp": -337,
+              "played": "c3",
+              "best": "f4",
+              "line": "10. f4 Bg6"
+            },
+            {
+              "ply": 21,
+              "fen": "r3kbr1/pppqnNpp/2n2p2/4pb2/2B5/2PP4/PP3PPP/R1BQK1NR w KQq - 1 11",
+              "screen_cp": -324,
+              "review_cp": -548,
+              "played": "b4",
+              "best": "Qb3",
+              "line": "11. Qb3 Na5"
+            }
+          ]
+        },
+        {
+          "round": "31",
+          "color": "black",
+          "positions": 22,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r4b1r/pppknBpp/2n2p2/4pb2/3qN3/3P4/PPP2PPP/R1BQK1NR b KQ - 3 10",
+              "screen_cp": -7,
+              "review_cp": 0,
+              "played": "Bxe4",
+              "best": "Kc8",
+              "line": "10... Kc8 11. Be3 Qd7 12. Nc5 Qd6 13. Ne4"
+            },
+            {
+              "ply": 22,
+              "fen": "r4b1r/pppknBpp/2n2p2/4p3/3qb3/3PB3/PPP2PPP/R2QK1NR b KQ - 1 11",
+              "screen_cp": -26,
+              "review_cp": -144,
+              "played": "Qxb2",
+              "best": "Qxb2",
+              "line": "11... Qxb2 12. dxe4+"
+            }
+          ]
+        },
+        {
+          "round": "32",
+          "color": "black",
+          "positions": 25,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r1bqk2r/2p2ppp/pp1bpn2/n7/P1pP4/N3P3/1P1NBPPP/R1BQ1RK1 b kq - 3 10",
+              "screen_cp": -31,
+              "review_cp": -24,
+              "played": "c3",
+              "best": "Bb7",
+              "line": "10... Bb7 11. Ndxc4"
+            },
+            {
+              "ply": 22,
+              "fen": "r1bqk2r/2p2ppp/pp1bpn2/n7/P2P4/N1P1P3/3NBPPP/R1BQ1RK1 b kq - 0 11",
+              "screen_cp": -85,
+              "review_cp": -63,
+              "played": "Bb7",
+              "best": "Bb7",
+              "line": "11... Bb7 12. Ndc4 Nxc4 13. Nxc4 Be7 14. Qb3"
+            }
+          ]
+        },
+        {
+          "round": "32",
+          "color": "white",
+          "positions": 30,
+          "reviews": [
+            {
+              "ply": 25,
+              "fen": "r1bqk2r/2p2ppp/pp2p3/3nP3/PbnP4/5N2/1P2BPPP/R1BQ1RK1 w kq - 0 13",
+              "screen_cp": 9,
+              "review_cp": -20,
+              "played": "Bxc4",
+              "best": "Bxc4",
+              "line": "13. Bxc4 Bb7"
+            },
+            {
+              "ply": 19,
+              "fen": "r1bqk2r/2p2ppp/pp1bpn2/n7/P1pP4/4PN2/1P1NBPPP/R1BQ1RK1 w kq - 2 10",
+              "screen_cp": 3,
+              "review_cp": 7,
+              "played": "e4",
+              "best": "Nxc4",
+              "line": "10. Nxc4 Nxc4"
+            }
+          ]
+        },
+        {
+          "round": "33",
+          "color": "white",
+          "positions": 77,
+          "reviews": [
+            {
+              "ply": 29,
+              "fen": "2r1k2r/1p1nbppp/p3pn2/8/2PN4/1PN5/P4PPP/R1B2RK1 w k - 1 15",
+              "screen_cp": -8,
+              "review_cp": -5,
+              "played": "Bd2",
+              "best": "Bb2",
+              "line": "15. Bb2 O-O 16. Rfd1 Rfd8 17. Kf1 Nc5"
+            },
+            {
+              "ply": 27,
+              "fen": "r3k2r/1p1nbppp/p3pn2/8/2PN4/2N5/PP3PPP/R1B2RK1 w kq - 1 14",
+              "screen_cp": -9,
+              "review_cp": 0,
+              "played": "b3",
+              "best": "b3",
+              "line": "14. b3 O-O 15. Rd1 Rfd8 16. Kf1 Rac8"
+            }
+          ]
+        },
+        {
+          "round": "33",
+          "color": "black",
+          "positions": 53,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "rn1qk2r/pp2bppp/4pn2/1Np5/2PP4/5N2/PP3PPP/R1BQ1RK1 b kq - 0 10",
+              "screen_cp": 18,
+              "review_cp": 3,
+              "played": "a6",
+              "best": "a6",
+              "line": "10... a6 11. Nc3 cxd4 12. Nxd4 O-O 13. b3"
+            },
+            {
+              "ply": 24,
+              "fen": "rn1qk2r/1p2bppp/p3pn2/8/2PN4/2N5/PP3PPP/R1BQ1RK1 b kq - 0 12",
+              "screen_cp": 9,
+              "review_cp": 6,
+              "played": "Nbd7",
+              "best": "O-O",
+              "line": "12... O-O 13. b3"
+            }
+          ]
+        },
+        {
+          "round": "34",
+          "color": "black",
+          "positions": 42,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "rn1qkb1r/1b1n1pp1/p2Pp2p/1pp5/3P4/P1N2N1P/1PP1BPP1/R1BQ1RK1 b kq - 0 10",
+              "screen_cp": -16,
+              "review_cp": -29,
+              "played": "Bxd6",
+              "best": "Bxd6",
+              "line": "10... Bxd6 11. d5 exd5 12. Nxd5 O-O 13. Ne3"
+            },
+            {
+              "ply": 22,
+              "fen": "rn1qk2r/1b1n1pp1/p2bp2p/1ppP4/8/P1N2N1P/1PP1BPP1/R1BQ1RK1 b kq - 0 11",
+              "screen_cp": -17,
+              "review_cp": -19,
+              "played": "Nf6",
+              "best": "exd5",
+              "line": "11... exd5 12. Nxd5"
+            }
+          ]
+        },
+        {
+          "round": "34",
+          "color": "white",
+          "positions": 85,
+          "reviews": [
+            {
+              "ply": 19,
+              "fen": "rn1qkb1r/1b1n1pp1/p2Pp2p/1pp5/8/P1N2N1P/1PPPBPP1/R1BQ1RK1 w kq - 1 10",
+              "screen_cp": 17,
+              "review_cp": 28,
+              "played": "d3",
+              "best": "d4",
+              "line": "10. d4 Bxd6"
+            },
+            {
+              "ply": 25,
+              "fen": "rn1q1rk1/1b1nbpp1/p3p2p/1pp5/4NB2/P2P1N1P/1PP1BPP1/R2Q1RK1 w - - 4 13",
+              "screen_cp": -17,
+              "review_cp": -21,
+              "played": "Rc1",
+              "best": "Re1",
+              "line": "13. Re1 Nc6"
+            }
+          ]
+        },
+        {
+          "round": "35",
+          "color": "white",
+          "positions": 26,
+          "reviews": [
+            {
+              "ply": 23,
+              "fen": "r1b1kb1r/2q2ppp/pnn5/2p1p3/2NpP3/3P1N2/1PP1BPPP/R1BQK2R w KQkq - 0 12",
+              "screen_cp": 46,
+              "review_cp": 39,
+              "played": "b3",
+              "best": "Nxb6",
+              "line": "12. Nxb6 Qxb6"
+            },
+            {
+              "ply": 19,
+              "fen": "r1b1kb1r/1pqn1ppp/p1n5/P1p1p3/2NpP3/3P1N2/1PP2PPP/R1BQKB1R w KQkq - 1 10",
+              "screen_cp": 45,
+              "review_cp": 40,
+              "played": "Be2",
+              "best": "Be2",
+              "line": "10. Be2 b5"
+            }
+          ]
+        },
+        {
+          "round": "35",
+          "color": "black",
+          "positions": 33,
+          "reviews": [
+            {
+              "ply": 28,
+              "fen": "r1b2rk1/2q1bppp/pNn5/2p1p3/3pP3/3P1NPB/1PP2P1P/R1BQ1RK1 b - - 0 14",
+              "screen_cp": -54,
+              "review_cp": -82,
+              "played": "Qxb6",
+              "best": "Bxh3",
+              "line": "14... Bxh3 15. Nxa8"
+            },
+            {
+              "ply": 20,
+              "fen": "r1bqk2r/1p1nbppp/p1n5/P1p1p3/2NpP3/3P1NP1/1PP2P1P/R1BQKB1R b KQkq - 0 10",
+              "screen_cp": -61,
+              "review_cp": -74,
+              "played": "O-O",
+              "best": "Ra7",
+              "line": "10... Ra7 11. b3"
+            }
+          ]
+        },
+        {
+          "round": "36",
+          "color": "black",
+          "positions": 62,
+          "reviews": [
+            {
+              "ply": 20,
+              "fen": "r1bqkb1r/pp3ppp/4pn2/2p1N3/8/2PP4/PP2BPPP/R2QK1NR b KQkq - 0 10",
+              "screen_cp": 43,
+              "review_cp": 35,
+              "played": "Bd6",
+              "best": "Bd6",
+              "line": "10... Bd6 11. Qa4+ Nd7 12. Ngf3 O-O 13. d4"
+            },
+            {
+              "ply": 22,
+              "fen": "r1bqk2r/pp3ppp/3bpn2/2p1N3/Q7/2PP4/PP2BPPP/R3K1NR b KQkq - 2 11",
+              "screen_cp": 37,
+              "review_cp": 35,
+              "played": "Bd7",
+              "best": "Nd7",
+              "line": "11... Nd7 12. Ngf3"
+            }
+          ]
+        },
+        {
+          "round": "36",
+          "color": "white",
+          "positions": 35,
+          "reviews": [
+            {
+              "ply": 23,
+              "fen": "r1bqkb1r/pp4pp/4pp2/2pnp3/P1N5/3P1N2/1PP1BPPP/R2Q1RK1 w kq - 3 12",
+              "screen_cp": -119,
+              "review_cp": -116,
+              "played": "g3",
+              "best": "Re1",
+              "line": "12. Re1 Be7"
+            },
+            {
+              "ply": 21,
+              "fen": "r1bqkb1r/pp2n1pp/4pp2/2p1p3/P1N5/3P1N2/1PP1BPPP/R2QK2R w KQkq - 1 11",
+              "screen_cp": -120,
+              "review_cp": -124,
+              "played": "O-O",
+              "best": "c3",
+              "line": "11. c3 b6"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

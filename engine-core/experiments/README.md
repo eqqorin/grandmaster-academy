@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Checking knight forks and rook skewers](forks/README.md)
+
+This study verifies 9,359,677 synthetic knight forks and rook skewers, tests move ordering and extra forcing moves in quiescence, and compares these builds on archived defensive mistakes and new paired openings.
+
 ### [Search memory and two neural perspectives](perspectives/README.md)
 
 This study tests estimates learned within a search, move ordering across turns, and paired neural-network views on expanded self-play data.

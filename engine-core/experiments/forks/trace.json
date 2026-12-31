@@ -1,0 +1,130 @@
+{
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "source": "mono-external.pgn",
+  "round": "85",
+  "color": "black",
+  "nodes": 1000000,
+  "perspective": "side to move",
+  "decisions": [
+    {
+      "ply": 36,
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p3N2P/P3pB2/2N2P2/1P1Q2P1/2KR3R b kq - 1 18",
+      "best": "h6",
+      "played": "exf3",
+      "best_cp": 212,
+      "played_cp": 86,
+      "alternative": "18... h6 19. g4 O-O 20. Nc4 Be6 21. Nxb6 Rad8 22. Qh2",
+      "continuation": "18... exf3 19. h6 O-O 20. hxg7 Re8 21. gxf3 Bf5 22. Rhe1"
+    },
+    {
+      "ply": 37,
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p3N2P/P4B2/2N2p2/1P1Q2P1/2KR3R w kq - 0 19",
+      "best": "gxf3",
+      "played": "Nc4",
+      "best_cp": -101,
+      "played_cp": -147,
+      "alternative": "19. gxf3 O-O",
+      "continuation": "19. Nc4 Bc5"
+    },
+    {
+      "ply": 38,
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p6P/P1N2B2/2N2p2/1P1Q2P1/2KR3R b kq - 1 19",
+      "best": "Bc5",
+      "played": "fxg2",
+      "best_cp": 135,
+      "played_cp": -77,
+      "alternative": "19... Bc5 20. h6",
+      "continuation": "19... fxg2 20. Rhe1"
+    },
+    {
+      "ply": 39,
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p6P/P1N2B2/2N5/1P1Q2p1/2KR3R w kq - 0 20",
+      "best": "Rhe1",
+      "played": "Rhe1",
+      "best_cp": 49,
+      "played_cp": 51,
+      "alternative": "20. Rhe1 Be6",
+      "continuation": "20. Rhe1 Be6"
+    },
+    {
+      "ply": 40,
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p6P/P1N2B2/2N5/1P1Q2p1/2KRR3 b kq - 1 20",
+      "best": "Be6",
+      "played": "Be6",
+      "best_cp": -36,
+      "played_cp": -50,
+      "alternative": "20... Be6 21. Nxb6",
+      "continuation": "20... Be6 21. Qxg2"
+    },
+    {
+      "ply": 41,
+      "fen": "r3k2r/1pp1qppp/1b2bn2/p6P/P1N2B2/2N5/1P1Q2p1/2KRR3 w kq - 2 21",
+      "best": "Qxg2",
+      "played": "Nxb6",
+      "best_cp": 55,
+      "played_cp": 46,
+      "alternative": "21. Qxg2 O-O",
+      "continuation": "21. Nxb6 cxb6"
+    },
+    {
+      "ply": 42,
+      "fen": "r3k2r/1pp1qppp/1N2bn2/p6P/P4B2/2N5/1P1Q2p1/2KRR3 b kq - 0 21",
+      "best": "cxb6",
+      "played": "cxb6",
+      "best_cp": -54,
+      "played_cp": -44,
+      "alternative": "21... cxb6 22. Qxg2",
+      "continuation": "21... cxb6 22. Qxg2"
+    },
+    {
+      "ply": 43,
+      "fen": "r3k2r/1p2qppp/1p2bn2/p6P/P4B2/2N5/1P1Q2p1/2KRR3 w kq - 0 22",
+      "best": "Qxg2",
+      "played": "Qxg2",
+      "best_cp": 44,
+      "played_cp": 50,
+      "alternative": "22. Qxg2 O-O",
+      "continuation": "22. Qxg2 O-O"
+    },
+    {
+      "ply": 44,
+      "fen": "r3k2r/1p2qppp/1p2bn2/p6P/P4B2/2N5/1P4Q1/2KRR3 b kq - 0 22",
+      "best": "O-O",
+      "played": "Rg8",
+      "best_cp": -49,
+      "played_cp": -484,
+      "alternative": "22... O-O 23. Bd6",
+      "continuation": "22... Rg8 23. Bd6"
+    },
+    {
+      "ply": 45,
+      "fen": "r3k1r1/1p2qppp/1p2bn2/p6P/P4B2/2N5/1P4Q1/2KRR3 w q - 1 23",
+      "best": "Bd6",
+      "played": "Bd6",
+      "best_cp": 448,
+      "played_cp": 451,
+      "alternative": "23. Bd6 Qd7",
+      "continuation": "23. Bd6 Qd7"
+    },
+    {
+      "ply": 46,
+      "fen": "r3k1r1/1p2qppp/1p1Bbn2/p6P/P7/2N5/1P4Q1/2KRR3 b q - 2 23",
+      "best": "Qd7",
+      "played": "Qd7",
+      "best_cp": -371,
+      "played_cp": -403,
+      "alternative": "23... Qd7 24. Qg3",
+      "continuation": "23... Qd7 24. Kb1"
+    },
+    {
+      "ply": 47,
+      "fen": "r3k1r1/1p1q1ppp/1p1Bbn2/p6P/P7/2N5/1P4Q1/2KRR3 w q - 3 24",
+      "best": "Kb1",
+      "played": "Qg3",
+      "best_cp": 488,
+      "played_cp": 373,
+      "alternative": "24. Kb1 Qc6",
+      "continuation": "24. Qg3 Qc6 25. Kb1 Qc4 26. Bb8 Qc6 27. Nb5 Rxb8"
+    }
+  ]
+}

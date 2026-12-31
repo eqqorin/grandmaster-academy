@@ -1,0 +1,56 @@
+{
+  "quick-long": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "98d0c6a86a6c05dcc4b593630a139539bf9cb0bc29d75a5c99326702971d52c6",
+    "offset": 36,
+    "opening_pairs": 4,
+    "jobs": 1,
+    "requested_ms": 350,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      342.47,
+      361.78
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 4,
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "points": 0.0,
+    "pair_histogram": [
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      8.95,
+      34.81
+    ],
+    "terminations": {
+      "checkmate": 8
+    },
+    "pgn_sha256": "ebe211052bc692b35f4da532f0afc151139bdd4ef1ecb3de933deb01105d857c"
+  }
+}

@@ -13,6 +13,7 @@ use std::sync::{
 
 #[cfg(feature = "correction-history")]
 mod correction;
+mod forks;
 #[cfg(feature = "trend-pruning")]
 mod trend;
 
@@ -153,6 +154,8 @@ impl WdlCache {
 }
 
 struct Search<'a> {
+    #[cfg(feature = "fork-frontier")]
+    probing_fork: bool,
     stop: Option<&'a AtomicBool>,
     extensions: u8,
     // A hypothetical pass is a barrier for legal game history.
@@ -358,6 +361,8 @@ impl<'a> Search<'a> {
             limit,
             nodes: 0,
             repetitions: 0,
+            #[cfg(feature = "fork-frontier")]
+            probing_fork: false,
             nnue: Default::default(),
             evaluator: Evaluator::default(),
             #[cfg(feature = "correction-history")]
@@ -523,6 +528,8 @@ impl<'a> Search<'a> {
                 band + exchange * 32 + (v * 8 + K - mv.kind) as i32
             } else if mv.promote != 0 {
                 400_000 + mv.promote as i32
+            } else if cfg!(feature = "fork-ordering") && forks::checking_fork(b, mv) {
+                350_000
             } else if frame.killers[0] == code {
                 300_000
             } else if frame.killers[1] == code {
@@ -996,6 +1003,10 @@ impl<'a> Search<'a> {
         }
         // In check all evasions (including quiet interpositions) are mandatory.
         self.order(b, ply, 0, !check);
+        #[cfg(feature = "fork-frontier")]
+        if !check && !self.probing_fork {
+            forks::append(b, &mut self.frames[ply].moves);
+        }
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
             let mv = candidate.mv;
@@ -1008,7 +1019,19 @@ impl<'a> Search<'a> {
                 self.nnue.unmake_move(b, undo);
                 continue;
             }
+            // One optional checking jump per quiescence line. Restore the
+            // flag even on interruption. Check evasions never use this budget.
+            #[cfg(feature = "fork-frontier")]
+            let saved = {
+                let previous = self.probing_fork;
+                self.probing_fork |= !check && candidate.quiet;
+                previous
+            };
             let child = self.negamax(b, 0, ply + 1, -beta, -alpha);
+            #[cfg(feature = "fork-frontier")]
+            {
+                self.probing_fork = saved;
+            }
             self.nnue.unmake_move(b, undo);
             let score = -child?;
             if score > best {
@@ -1510,6 +1533,24 @@ mod tests {
         b.half = 1;
         assert_eq!(state.wdl.cutoff(&b, b.key, 0, 1), None);
     }
+    #[cfg(feature = "fork-frontier")]
+    #[test]
+    fn optional_fork_survives_at_the_horizon_and_restores_after_interrupt() {
+        let mut b = Board::from_fen("8/8/3r4/k3N2K/8/8/7P/8 w - - 0 1").unwrap();
+        let before = b;
+        let mut state = fresh();
+        state.init_evaluation(&b);
+        state.limit = 1;
+        assert_eq!(state.negamax(&mut b, 0, 0, -INF, INF), None);
+        assert_eq!(b, before);
+        assert!(!state.probing_fork);
+        state.limit = 10000;
+        assert!(state.negamax(&mut b, 0, 0, -INF, INF).unwrap() > 0);
+        assert_eq!(state.frames[0].pv[0].uci(), "e5c4");
+        assert_eq!(b, before);
+        assert!(!state.probing_fork);
+    }
+
     fn fresh() -> Search<'static> {
         Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None, Table::new())
     }

@@ -1,0 +1,63 @@
+{
+  "knight_forks": {
+    "examined": 12254396,
+    "verified": 7988588,
+    "replies": 44646060,
+    "bytes": 47931528,
+    "sha256": "3d3438cbe679897f39061f2b669d9f521d343c8c623478f80f820f92ce7bff66",
+    "by_target": {
+      "rook": {
+        "examined": 6472372,
+        "verified": 4247278,
+        "replies": 23701252,
+        "reply_histogram": [
+          0,
+          6249,
+          56232,
+          269578,
+          903805,
+          690346,
+          540621,
+          1780447,
+          0
+        ]
+      },
+      "queen": {
+        "examined": 5782024,
+        "verified": 3741310,
+        "replies": 20944808,
+        "reply_histogram": [
+          0,
+          5162,
+          45259,
+          232481,
+          773851,
+          623372,
+          488874,
+          1572311,
+          0
+        ]
+      }
+    }
+  },
+  "rook_skewers": {
+    "examined": 1382572,
+    "verified": 1371089,
+    "replies": 6461279,
+    "reply_histogram": [
+      0,
+      18653,
+      43140,
+      377945,
+      84732,
+      196131,
+      650488,
+      0,
+      0
+    ],
+    "bytes": 8226534,
+    "sha256": "382e0adf8798703c17bfdab61d01c7f6565cfa482df4bfc84424611e61825bf9"
+  },
+  "total_verified": 9359677,
+  "combined_replies": 51107339
+}
