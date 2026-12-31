@@ -1,0 +1,52 @@
+{
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "aa34b196866f36ee7e0155b8b0683ecbb0083474ab07a85cc2cdf9cd99ae5d96",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "selected": "combined",
+  "tests": {
+    "order": 64,
+    "value": 64,
+    "combined": 64
+  },
+  "wasm": "2a6f8dd0bd2a5d293f76f280fc3bc55058008553e0033092a091e480b28e83d8",
+  "sources": {
+    "costs.py": "b6e8005f4e839d2c2a8567e8e1f6eaa7c299e2334be56cda30237463013bbe4d",
+    "costs.json": "4f9461e81be75a56dd17d6161166a4136c513afae095a67d6f2f16fb139f0cdc",
+    "sacrifice.json": "da6ca552d40bb6c9b0ee134de9b43c37c7c1d80d2233b49d37631eb36eecad0f",
+    "validate.py": "059024eda3e78be9529ca331afa4f85db7285944d01e043e21f8ee07832e0ed0",
+    "PLAN.md": "6576947cc04531880ffee1d4436f4b43cb5bc94770c02bcba8d191561a408d92",
+    "study.mjs": "54847e2190cf4a7ec0f5d24e43de01e95ec768aaf5c921bb6ef91e02951e0bc5",
+    "sources.json": "9d2f159c5af20825a7cbe172377cbd91f18b800f4c6a27b7bb10f0c428e4020c",
+    "archive.json": "1b0a1e1818f763231530fbfe179f7cc91454d58fb281341f38437320ccdb540e",
+    "choices.json": "0544c0e9dfff2da982adab312a033d11367c09545b20de610978b7c0fe98e4c7",
+    "diagrams.json": "53a68daf805f42945fc45bd41cc61fccd58b8df465b5f95e689bf2a62f442537",
+    "defenders.json": "80a4fb301fadafc902f2d8bd2c61bbbf577af873107e38ecc4eec8f46b11cdd5",
+    "certify.py": "9418ac35e3fb23dd6dd0a8c9152ad6f873d5abb2f6ee80175506f2a8bd09d0aa",
+    "certified.json": "1004dc7f92f228691aed912f3e3a477161f47c09bcb38216b386cac4f50f9163",
+    "review_lifts.py": "2d9e98f79abf31b6185cae68b9af26f85047155fb33769b19c3011828e6959b5",
+    "opportunities.json": "35b0943d06461096d11d4dd47ed54437f461aa5eac7274f3bda5184c4b4bcd81",
+    "lifts.rs": "6cfad2c2f99d41756c35b046075e9c65b92ea3443bc3a70c2ae8cb0dbd24d707",
+    "prepare.py": "11b8fc54647e021353483560cce9b2e1d089511944a127eb44e88a50a45ea903",
+    "build.sh": "504acc33d83a9b21cf80df7ccfa7a1e10e465bef8c4d0ad7766635a5df277212",
+    "probe.py": "6952ddf9194a563b18ecfa287a79c25bc1c946838a3089d4d29b230eb7ecae93",
+    "bench.sh": "a3cdc03757416f220a519632feb64896bb8dc7faaafedb8c0548526d49615054",
+    "screen.py": "82abd27a40a26cf5f02b7fdbe51af9c0a767b46a7f0d930610acb2a7f1b4b963",
+    "scores.py": "5a62c7f09b187c3595d353aa1a73d6bcfea50d44129983f794fb07b46962c6de",
+    "browser.sh": "92f2226c75ad9fb105758d9a590ae62edef9b589ee3022b4fd5822a7fd79d380",
+    "parity.txt": "4d46d7f315910530f60032df4d4fc12ef01ae2e02f8efb68a7aadf190fb0718c",
+    "comparison.json": "8712c5da814a3d40ad1f4c363d1bc4f3154ab252c60301a849c563249f186859",
+    "manifest.py": "8e52245994d5efedc380f1448b478773c58cacf141277fecc0312be82dbf9060",
+    "default.json": "84a566d62e336eb78c09b46cd0b77751f899651595d84da7e3f28f7b50992559",
+    "bench-default.json": "4c57b126e9f6699fe020fce891cdd8756064af87ae74fcff0421d4a921df1138",
+    "shelter.json": "66ee4331d25ebd3a7b1d376f1341b2a015f2dd9a9c227e436c0914a291e6cb98",
+    "bench-shelter.json": "2c9cc663c3213ea92b6ec56e89184d404eb9450836e1acbcb1964a4369c92427",
+    "order.json": "090cb1df27286a385bba9e4d6da4bb8ad741be67335b8bca45e38e7e00b92e0b",
+    "bench-order.json": "29dea42aaf9b2ea1f0018bd30b264fb4d73d6c94fa801685e149c61b582e6910",
+    "value.json": "40fc12da15f53e10a07d90e6f49fcb4877606a6eae36cb3a02bbd031152352ae",
+    "bench-value.json": "310ff13a7d1f7c09b8d7c7e0d809c372c0eeb782a15aa0a14b98f2b37bf16113",
+    "combined.json": "cf830e23f05d8f044e0558743f6c848ed7682579c86cb3def3a83b49185d796a",
+    "bench-combined.json": "2d511019618f37b7a707226f7b55b886e574fc6ae5d38e437f9a4681d6cec7ab"
+  }
+}

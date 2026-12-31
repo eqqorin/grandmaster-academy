@@ -118,7 +118,8 @@ function diagram(squares,defender='p') {
   if(new Set(squares).size!==squares.length) return null;
   const occupied=Array(64).fill('1');
   const pieces='kKQR'+defender;
-  for (let i=0;i<5;i++) occupied[squares[i]^56]=pieces[i];
+  assert.equal(pieces.length,squares.length);
+  for (let i=0;i<squares.length;i++) occupied[squares[i]^56]=pieces[i];
   const fen=occupied.join('').match(/.{8}/g).map(s=>s.replace(/1+/g,r=>String(r.length))).join('/')+' w - - 0 1';
   const b=new Chess(fen);
   return b.inCheck()||b.isAttacked(square(b._kings.b),'w')?null:b;
@@ -167,7 +168,26 @@ function unique(b) {
   return {fen:b.fen(),key:uci(key),answer};
 }
 
-undefined
+function enumerate(bk) {
+  const results={bk,placements:0,legal:0,records:[]};
+  for (let q=40;q<56;q++) {
+    if (Math.abs(file(bk)-file(q))*(7-(q>>3))!==2) continue;
+    for (let pawn=40;pawn<56;pawn++) {
+      if (Math.abs(file(bk)-file(pawn))>1 || pawn===q) continue;
+      for (let rook=0;rook<16;rook++) for (let wk=0;wk<64;wk++) {
+        const squares=[bk,wk,q,rook,pawn];
+        if (new Set(squares).size<5)continue;
+        results.placements++;
+        const board=diagram(squares);
+        if(!board)continue;
+        results.legal++;
+        const proof=unique(board);
+        if(proof)results.records.push({squares,...proof});
+      }
+    }
+  }
+  return results;
+}
 
 function firstDifferences(sources,read) {
   const choices=[];
@@ -237,8 +257,33 @@ function firstDifferences(sources,read) {
   return {pairs:choices.length,firstTurn:choices.filter(x=>x.ply===17).length,totals,choices};
 }
 
+function enrich(shards,piece) {
+  const visited=new Set();
+  const results={piece,placements:0,legal:0,records:[]};
+  for (const {squares:seed} of shards.flatMap(shard=>shard.records)) {
+    for (let defender=piece==='p'?8:0;defender<(piece==='p'?56:64);defender++) {
+      if(seed.includes(defender))continue;
+      const squares=[...seed,defender];
+      const tag=piece==='p' ? [...seed.slice(0,4),Math.min(seed[4],defender),Math.max(seed[4],defender)].join('/') : squares.join('/');
+      if(visited.has(tag))continue;
+      visited.add(tag);
+      results.placements++;
+      const board=diagram(squares,'p'+piece);
+      if (!board)continue;
+      assert.equal(board.fen().split(' ')[0].replace(/[^a-zA-Z]/g,'').length,6);
+      assert.equal(board.get('abcdefgh'[defender%8]+(1+(defender>>3))).type,piece);
+      results.legal++;
+      const proof=unique(board);
+      if (proof)results.records.push({squares,...proof});
+    }
+  }
+  return results;
+}
 const cmd=process.argv[2];
-if (cmd==='choices') {
+if (cmd==='defenders') {
+  const shards=JSON.parse(read('diagrams.json'));
+  console.log(JSON.stringify([...('pnbrq')].map(kind=>enrich(shards,kind)),null,2));
+} else if (cmd==='choices') {
   const sources=JSON.parse(read('sources.json'));
   console.log(JSON.stringify(firstDifferences(sources,path=>read('../'+path)),null,2));
 } else if (cmd==='games') {

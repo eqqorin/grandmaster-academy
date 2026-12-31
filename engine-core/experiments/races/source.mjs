@@ -9,6 +9,7 @@ const schedule = new Map([
   ['--repetitions', ['../repetitions/', 'visit', 72, 32, 'screen.json']],
   ['--approach', ['../approach/', 'approach', 104, 32, 'screen.json']],
   ['--shelter', ['../shelter/', 'shelter', 136, 32, 'screen.json']],
+  ['--lifts', ['../lifts/', 'lift', 168, 32, 'screen.json']],
 ]);
 const choice = process.argv[2];
 assert(schedule.has(choice) && process.argv.length <= 3);

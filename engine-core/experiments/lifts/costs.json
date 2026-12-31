@@ -1,0 +1,397 @@
+{
+  "selected": "combined",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "records": [
+    {
+      "id": "00Gz6",
+      "fen": "r7/p4kp1/1p4p1/2qNn3/Q7/4PP2/PP3K2/6R1 w - - 1 26",
+      "theme": "pin",
+      "budgets": [
+        20000
+      ],
+      "answer": "Qf4+",
+      "control": {
+        "requested": 240000,
+        "used": 240244,
+        "depth": 17,
+        "choice": "Rd1",
+        "score": 41,
+        "pv": "26. Rd1 Rd8"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240147,
+        "depth": 18,
+        "choice": "Qf4+",
+        "score": 609,
+        "pv": "26. Qf4+ Ke6 27. Qe4 Rf8 28. Rxg6+ Kd7 29. Rxg7+ Kd6"
+      },
+      "gap": 568
+    },
+    {
+      "id": "00UQj",
+      "fen": "6r1/pp1qbpk1/8/2pPp1r1/2P1Pp2/P1N2QpR/3B2K1/R7 b - - 1 31",
+      "theme": "sacrifice",
+      "budgets": [
+        20000
+      ],
+      "answer": "Qxh3+",
+      "control": {
+        "requested": 240000,
+        "used": 240179,
+        "depth": 18,
+        "choice": "Rh8",
+        "score": -167,
+        "pv": "31...Rh8 32. Rxh8"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240026,
+        "depth": 28,
+        "choice": "Qxh3+",
+        "score": 711,
+        "pv": "31...Qxh3+ 32. Kxh3 g2 33. Kh2 Rh8+ 34. Qh3 Rxh3+ 35. Kxh3"
+      },
+      "gap": 878
+    },
+    {
+      "id": "00XXM",
+      "fen": "3r2r1/Qpqkbp2/p1p1p2p/3nP3/8/2P1NP1N/PP6/1K1R3R w - - 4 26",
+      "theme": "pin",
+      "budgets": [
+        10000
+      ],
+      "answer": "c4",
+      "control": {
+        "requested": 240000,
+        "used": 240021,
+        "depth": 18,
+        "choice": "Nf2",
+        "score": -96,
+        "pv": "26. Nf2 b5 27. Qxc7+ Kxc7 28. Neg4 Bg5 29. Ne4 Bf4"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240082,
+        "depth": 18,
+        "choice": "c4",
+        "score": 347,
+        "pv": "26. c4 b6 27. Qxc7+ Kxc7 28. cxd5 cxd5 29. Nf4 Rg5"
+      },
+      "gap": 443
+    },
+    {
+      "id": "017Vq",
+      "fen": "5q1k/pr4pp/2p4B/4Q3/7P/2P5/P1PK4/4R3 b - - 6 30",
+      "theme": "pin",
+      "budgets": [
+        10000
+      ],
+      "answer": "Rd7+",
+      "control": {
+        "requested": 240000,
+        "used": 240117,
+        "depth": 16,
+        "choice": "Qf2+",
+        "score": -625,
+        "pv": "30...Qf2+ 31. Kc1 Qf8 32. Qe8 Kg8 33. Bd2 Qxe8 34. Rxe8+"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240066,
+        "depth": 16,
+        "choice": "Rd7+",
+        "score": 401,
+        "pv": "30...Rd7+ 31. Ke2 Re7 32. Qxe7 Qxe7+ 33. Kd1 Qd7+ 34. Bd2"
+      },
+      "gap": 1026
+    },
+    {
+      "id": "01A5W",
+      "fen": "4r1k1/pp3p2/3p1Ppq/5P2/8/6RP/PP2rQ2/6RK w - - 3 40",
+      "theme": "sacrifice",
+      "budgets": [
+        20000
+      ],
+      "answer": "Rxg6+",
+      "control": {
+        "requested": 240000,
+        "used": 240044,
+        "depth": 17,
+        "choice": "Qxa7",
+        "score": -470,
+        "pv": "40. Qxa7 Qd2 41. Rf1 Re1 42. Rf3 Qd5 43. Qf2 Rxf1+"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240003,
+        "depth": 20,
+        "choice": "Rxg6+",
+        "score": 342,
+        "pv": "40. Rxg6+ fxg6"
+      },
+      "gap": 812
+    },
+    {
+      "id": "02nDq",
+      "fen": "r3k2r/ppnq2pp/2pb1p2/3p1n2/3P4/P2Q1N2/1PPBNPPP/R3R1K1 w kq - 3 14",
+      "theme": "discoveredAttack",
+      "budgets": [
+        20000
+      ],
+      "answer": "Ng3+",
+      "control": {
+        "requested": 240000,
+        "used": 240260,
+        "depth": 15,
+        "choice": "Ng3+",
+        "score": 650,
+        "pv": "14. Ng3+ Ne7 15. Nf5 a5 16. Bf4 Bxf4 17. Rxe7+ Qxe7"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240054,
+        "depth": 20,
+        "choice": "c4",
+        "score": -19,
+        "pv": "14. c4 dxc4"
+      },
+      "gap": -669
+    },
+    {
+      "id": "04TQD",
+      "fen": "3r1rk1/pp2qp2/2p1p1pQ/8/8/1P4R1/6PP/5R1K w - - 0 30",
+      "theme": "skewer",
+      "budgets": [
+        20000
+      ],
+      "answer": "Rh3",
+      "control": {
+        "requested": 240000,
+        "used": 240199,
+        "depth": 17,
+        "choice": "Rg4",
+        "score": -553,
+        "pv": "30. Rg4 Qf6 31. Kg1 Qg7 32. Qe3 a6 33. Qb6 Rd7"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240206,
+        "depth": 26,
+        "choice": "Rh3",
+        "score": 758,
+        "pv": "30. Rh3 f6 31. Qh8+ Kf7 32. Rh7+ Ke8 33. Rxe7+ Kxe7"
+      },
+      "gap": 1311
+    },
+    {
+      "id": "05gRn",
+      "fen": "8/p1p1Q1pk/K7/3r4/8/p3R1P1/1q6/8 w - - 0 42",
+      "theme": "fork",
+      "budgets": [
+        20000
+      ],
+      "answer": "Qh4+",
+      "control": {
+        "requested": 240000,
+        "used": 240040,
+        "depth": 16,
+        "choice": "Qe4+",
+        "score": -318,
+        "pv": "42. Qe4+ g6"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240132,
+        "depth": 18,
+        "choice": "Qh4+",
+        "score": 397,
+        "pv": "42. Qh4+ Kg8"
+      },
+      "gap": 715
+    },
+    {
+      "id": "06dkb",
+      "fen": "4r2k/6p1/1Q5p/5p2/8/r6q/5P1P/1R4RK w - - 0 31",
+      "theme": "sacrifice",
+      "budgets": [
+        10000,
+        20000
+      ],
+      "answer": "Rxg7",
+      "control": {
+        "requested": 240000,
+        "used": 240051,
+        "depth": 17,
+        "choice": "Rxg7",
+        "score": 587,
+        "pv": "31. Rxg7 Kxg7"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240215,
+        "depth": 18,
+        "choice": "Qg6",
+        "score": -6,
+        "pv": "31. Qg6 Qf3+"
+      },
+      "gap": -593
+    },
+    {
+      "id": "08OPe",
+      "fen": "r2q1k2/pppb2bQ/1n1p2p1/3P4/2P3P1/2Nr4/PP6/2KR3R w - - 0 22",
+      "theme": "pin",
+      "budgets": [
+        10000
+      ],
+      "answer": "Rdf1+",
+      "control": {
+        "requested": 240000,
+        "used": 240051,
+        "depth": 14,
+        "choice": "Rhf1+",
+        "score": -468,
+        "pv": "22. Rhf1+ Bf5 23. Ne4 Rxd1+ 24. Kxd1 Nxc4 25. Qh3 Nxb2+"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240141,
+        "depth": 28,
+        "choice": "Rdf1+",
+        "score": 679,
+        "pv": "22. Rdf1+ Bf5 23. Qxg6 Qf6 24. Rxf5 Rf3 25. Qxf6+ Bxf6"
+      },
+      "gap": 1147
+    },
+    {
+      "id": "09KIV",
+      "fen": "r4b2/2q2k2/2p2pR1/3p1P1p/3pn2P/Pp6/1P2Q1B1/1NK3R1 b - - 1 31",
+      "theme": "sacrifice",
+      "budgets": [
+        20000
+      ],
+      "answer": "Qf4+",
+      "control": {
+        "requested": 240000,
+        "used": 240195,
+        "depth": 16,
+        "choice": "Bh6+",
+        "score": -630,
+        "pv": "31...Bh6+ 32. Rxh6 Qh2 33. Rh1 Qf4+ 34. Nd2 Qxh6 35. Bxe4"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240126,
+        "depth": 16,
+        "choice": "Qf4+",
+        "score": 261,
+        "pv": "31...Qf4+ 32. Nd2"
+      },
+      "gap": 891
+    },
+    {
+      "id": "0AXg1",
+      "fen": "2k4r/ppqnbb2/2p2n2/6B1/2P5/1QN4P/PP2B1P1/R4RK1 b - - 0 21",
+      "theme": "fork",
+      "budgets": [
+        10000
+      ],
+      "answer": "Rxh3",
+      "control": {
+        "requested": 240000,
+        "used": 240121,
+        "depth": 15,
+        "choice": "Bc5+",
+        "score": -459,
+        "pv": "21...Bc5+ 22. Kh1"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240249,
+        "depth": 17,
+        "choice": "Rxh3",
+        "score": 600,
+        "pv": "21...Rxh3 22. Rf5 Qh2+ 23. Kf1 Rg3 24. Bf3 Rxf3+ 25. gxf3"
+      },
+      "gap": 1059
+    },
+    {
+      "id": "0BNSS",
+      "fen": "2r2qr1/1pp1k3/p3P3/Pb2pP1p/2N3n1/1PP4p/2B1Q3/4RR1K w - - 2 35",
+      "theme": "discoveredAttack",
+      "budgets": [
+        20000
+      ],
+      "answer": "f6+",
+      "control": {
+        "requested": 240000,
+        "used": 240222,
+        "depth": 16,
+        "choice": "Be4",
+        "score": -52,
+        "pv": "35. Be4 Qf6"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240242,
+        "depth": 17,
+        "choice": "f6+",
+        "score": 376,
+        "pv": "35. f6+ Nxf6 36. Qxe5 b6 37. axb6 cxb6 38. Qd6+ Ke8"
+      },
+      "gap": 428
+    },
+    {
+      "id": "0C79A",
+      "fen": "4k3/1R4p1/6Pp/3pK2P/3Pp3/5p2/5r2/8 w - - 2 47",
+      "theme": "mateIn3",
+      "budgets": [
+        20000
+      ],
+      "answer": "Kd6",
+      "control": {
+        "requested": 240000,
+        "used": 240080,
+        "depth": 33,
+        "choice": "Rxg7",
+        "score": 0,
+        "pv": "47. Rxg7 Rf1 48. Ke6 Kf8 49. Rf7+ Kg8 50. Kf6 Ra1"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 16071,
+        "depth": 245,
+        "choice": "Kd6",
+        "score": 4997,
+        "pv": "47. Kd6 Rb2 48. Rxb2 f2 49. Rb8#"
+      },
+      "gap": 4997
+    },
+    {
+      "id": "0MioD",
+      "fen": "3r1rk1/2p4p/p1qp2p1/1p6/6Q1/1PbBP3/P1P2PP1/3K3R w - - 0 20",
+      "theme": "discoveredAttack",
+      "budgets": [
+        10000
+      ],
+      "answer": "Rxh7",
+      "control": {
+        "requested": 240000,
+        "used": 240206,
+        "depth": 18,
+        "choice": "Rxh7",
+        "score": 570,
+        "pv": "20. Rxh7 d5"
+      },
+      "trial": {
+        "requested": 240000,
+        "used": 240085,
+        "depth": 18,
+        "choice": "Qe6+",
+        "score": -570,
+        "pv": "20. Qe6+ Rf7 21. Rxh7 Qd7 22. Qxg6+ Rg7 23. Rxg7+ Qxg7"
+      },
+      "gap": -1140
+    }
+  ]
+}
