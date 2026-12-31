@@ -12,7 +12,11 @@ const source = read('../quiescence/development.pgn');
 const book = games(source);
 const used = new Set();
 const audit = {};
-for (const base of ['./']) {
+const mode = process.argv[2] ?? 'initial';
+const stages = {initial: [32,['./']], followup: [96,['./','second/']], all: [128,['./','second/','combined/']]};
+assert(Object.hasOwn(stages,mode));
+const [total, directories] = stages[mode];
+for (const base of directories) {
   const manifest = JSON.parse(read(base + 'matches.json'));
   for (const [name, entry] of Object.entries(manifest)) {
     const records = read(base + name + '.jsonl');
@@ -77,5 +81,6 @@ for (const base of ['./']) {
     audit[name] = {pgn:entry.pgn_sha256, games:ordinal, plies, totals, referenceWinsByCrownforge:wins};
   }
 }
-assert.equal(used.size,32);
+assert.equal(used.size,total);
+for(let i=0;i<total;i++) assert(used.has(i));
 console.log(JSON.stringify(audit, null, 2));

@@ -4,7 +4,9 @@
 
 ### [Continuation history](continuation/README.md)
 
-The quiet reply trial earned the first draw in the verified native Stockfish 19 archive, a threefold repetition in round 8. Its first match ended with one draw and 15 losses. It scored 30.5/48 against the default. Independent replay confirmed all 64 results. A separate sample uses new openings on the original host. No release decision.
+The [three samples](continuation/FOLLOWUP-RESULTS.md) covered 256 games on 128 openings. Crownforge drew once and lost 63 times against full native Stockfish 19. Across the 272 games with full verification records there is one draw and no win. The [older PGNs](continuation/legacy.json) include a separate draw. The initial internal score of 30.5/48 fell to 50/96 in the follow-up. The combined trial scored 25.5/48 against continuation alone.
+
+[Separated pawns](continuation/SEPARATED.md) add 2,143,712 distinct endgame exercises, bringing the total to 13,918,650. Both builds solved 994 of 1,178 sampled positions. A [new development book](continuation/development.pgn) contains 256 unused openings. All new code is research only.
 
 ### [Repeated quiescence searches](quiescence/README.md)
 

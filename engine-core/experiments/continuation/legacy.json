@@ -1,0 +1,71 @@
+{
+  "games": 64,
+  "matches": [
+    {
+      "source": "full19.pgn",
+      "sha256": "4863f2b45c35921270c1ca9f145972c14a1cb442cc04e24e884218be4197c7b6",
+      "pairs": 5,
+      "scores": {
+        "losses": 10
+      },
+      "draws": []
+    },
+    {
+      "source": "focused.pgn",
+      "sha256": "0b2a135239d1aebf2833587db70ead5a2b94ffdfa7a024219ead2619bd953133",
+      "pairs": 5,
+      "scores": {
+        "losses": 9,
+        "draws": 1
+      },
+      "draws": [
+        {
+          "round": 184,
+          "side": "White",
+          "fen": "rq2k2r/3bbpp1/p2p3p/3Qp3/4P3/4BN2/PP3PPP/2R1R1K1 b kq - 8 20",
+          "plies": [
+            31,
+            35,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "source": "search/response-full.pgn",
+      "sha256": "f82b658b7288ea6b79138181448ea910c9a34a40c1a6d436be95d36630a07a43",
+      "pairs": 5,
+      "scores": {
+        "losses": 10
+      },
+      "draws": []
+    },
+    {
+      "source": "search/pulse-full.pgn",
+      "sha256": "6b0aa8dfba3b806a43ec6e019667c83b9ac015468b8754b7088510534a662d9d",
+      "pairs": 5,
+      "scores": {
+        "losses": 10
+      },
+      "draws": []
+    },
+    {
+      "source": "search/fastblend-full.pgn",
+      "sha256": "ac3d86dcc94312707e38cb21ed000e1c4ca3a8a6e6506d879ca1232db45bed99",
+      "pairs": 6,
+      "scores": {
+        "losses": 12
+      },
+      "draws": []
+    },
+    {
+      "source": "residual/delta-external.pgn",
+      "sha256": "a01526b4585397bdd2bb59a88a6f3d1e0055ff913666a040e02034db11702f93",
+      "pairs": 6,
+      "scores": {
+        "losses": 12
+      },
+      "draws": []
+    }
+  ]
+}

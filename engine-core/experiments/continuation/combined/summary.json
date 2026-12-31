@@ -1,0 +1,38 @@
+{
+  "archives": {
+    "games": 272,
+    "wins": 0,
+    "draws": 1,
+    "losses": 271
+  },
+  "sets": [
+    {
+      "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+      "games": 240,
+      "wins": 0,
+      "draws": 0,
+      "losses": 240
+    },
+    {
+      "sha256": "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88",
+      "games": 16,
+      "wins": 0,
+      "draws": 1,
+      "losses": 15
+    },
+    {
+      "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+      "games": 16,
+      "wins": 0,
+      "draws": 0,
+      "losses": 16
+    }
+  ],
+  "internal": {
+    "ahead": 4,
+    "tied": 19,
+    "behind": 1,
+    "non_tied": 5,
+    "two_sided_p": 0.375
+  }
+}

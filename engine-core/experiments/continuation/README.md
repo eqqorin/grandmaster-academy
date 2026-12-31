@@ -1,6 +1,8 @@
 # How Crownforge chooses quiet replies
 
-**Crownforge's first draw in the verified native Stockfish 19 archive came as White in [round 8](context-external.pgn#L271).** The same position recurred after 69…Qd5+, 71…Qd5+ and 73…Qd5+. Black had won the reverse game. The trial lost the other 15 games. The [previous archive](../quiescence/through-horizon.json) included 208 losses. The two hosts used different binaries. These exploratory matches cannot establish an Elo change, a causal explanation for the draw or superior strength.
+[All 256 games and final match results](FOLLOWUP-RESULTS.md) · [2,143,712 new separated-pawn exercises](SEPARATED.md)
+
+**Crownforge drew as White against full native Stockfish 19 in [round 8](context-external.pgn#L271).** The same position recurred after 69…Qd5+, 71…Qd5+ and 73…Qd5+. Black had won the reverse game. The trial lost the other 15 games. The [previous archive](../quiescence/through-horizon.json) included 208 losses. The two hosts used different binaries. These exploratory matches cannot establish an Elo change, a causal explanation for the draw or superior strength.
 
 ## What changed
 
@@ -38,13 +40,13 @@ The [full-history review](diagnostic.json) used 15 selected mistakes. At 120,000
 
 A [separate trace](trace.json) from the original host followed 14 positions at 960,000 nodes per engine per position. From Black's perspective the default gave +71 after 15…Nh4 and the reference gave −200. After 16.Be4 e5 17.Rg1 Ng6 the gap grew to +61 versus −324. Immediately after 15…Be6 both estimates were close to equal (−19 and −4). The discrepancy persists after advancing several moves. This observation alone does not isolate a search or evaluation defect.
 
-The [prior endings check](endings.json) replayed 1,485 Crownforge decisions in the previous 32 losses. There was no missed mate in one or two. Six plies before the end, it classified all 309 legal choices for survival beyond an opponent mate in three. Only passers rounds 72 and 75 had escapes, 29 of 35 and 13 of 15 choices. Longer survival does not imply a draw. All these are retests. The total remains [11,774,938 distinct synthetic exercises](../passers/README.md).
+The [prior endings check](endings.json) replayed 1,485 Crownforge decisions in the previous 32 losses. There was no missed mate in one or two. Six plies before the end, it classified all 309 legal choices for survival beyond an opponent mate in three. Only passers rounds 72 and 75 had escapes, 29 of 35 and 13 of 15 choices. Longer survival does not imply a draw. This first stage used only retests. Its total stayed at [11,774,938 distinct synthetic exercises](../passers/README.md).
 
 ## Reviewing the draw and other opportunities
 
 The [independent replay](draw.json) confirms the same board, turn, castling and en passant rights on plies 138, 142 and 146. The final queen ending had three pawns each. The [postgame study](chances.json) used the original host reference, with its digest recorded separately from that of the match opponent. Both were full native Stockfish 19 with the same settings.
 
-Across the 16 games it screened 776 Crownforge turns after the first opening exchanges. For each game it retested the two highest estimates at 240,000 nodes after a first pass at 12,000. The highest reviewed estimate was +34 cp on move 10 in the drawn game. Independent full-history searches at two million requested nodes per option gave 10.Ba2 +19 and the actual 10.Be2 +5. For all 130 post-book turns in the draw, the estimates at 120,000 nodes with full history ranged from −13 to +32 cp for White. The two extreme positions were rechecked at two million nodes. Neither showed a decisive advantage. This is a screen for missed chances, not a proof that none existed.
+Across the 16 games it screened 776 Crownforge turns after the first opening exchanges. For each game it retested the two highest estimates at 240,000 nodes after a first pass at 12,000. The highest reviewed estimate was +34 cp on move 10 in the drawn game. Independent full-history searches at two million requested nodes per option gave 10.Ba2 +19 and the actual 10.Be2 +5. For all 130 post-book turns in the draw, the estimates at 120,000 nodes with full history ranged from −13 to +32 cp for White. The two extreme positions were rechecked at two million nodes. Neither showed a decisive advantage. This screen cannot rule out other chances.
 
 ## Reproduction
 

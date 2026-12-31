@@ -1,0 +1,447 @@
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "32"]
+[Seed "865011"]
+[Attempt "2"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 Nf6 2. Nf3 c5 3. e3 a6 4. d4 cxd4 5. exd4 g6 6. g3 d6 7. Nbd2 Bg7 8. Bg2 Nc6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "6"]
+[Seed "865011"]
+[Attempt "7"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. Nf3 Nf6 3. Qc2 Bg4 4. g3 c5 5. Qa4+ Nc6 6. Ne5 Qc8 7. d3 Bd7 8. Nxd7 Qxd7 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "33"]
+[Seed "865011"]
+[Attempt "9"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. Nf3 h6 3. e3 c6 4. Be2 Nf6 5. O-O e6 6. d4 Nbd7 7. Qc2 Be7 8. Nbd2 b6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "3"]
+[Seed "865011"]
+[Attempt "10"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. d4 Nf6 2. Bf4 Nh5 3. Bg5 h6 4. Be3 Nc6 5. Bd2 Nf6 6. e3 e6 7. a4 d5 8. Nf3 Bd6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "27"]
+[Seed "865011"]
+[Attempt "11"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 Nf6 2. e3 c5 3. d4 a6 4. Be2 d5 5. b3 Nc6 6. c3 Ne4 7. Bb2 e6 8. Nbd2 cxd4 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "19"]
+[Seed "865011"]
+[Attempt "12"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 Nf6 2. e3 e6 3. c4 c6 4. b3 Be7 5. Be2 b6 6. O-O Bb7 7. Nc3 c5 8. Ba3 d5 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-35"]
+[Seed "865011"]
+[Attempt "14"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 d5 2. c3 c6 3. a3 Bg4 4. e3 e6 5. Qb3 Qb6 6. Qxb6 axb6 7. d4 Nd7 8. Nbd2 Bf5 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "3"]
+[Seed "865011"]
+[Attempt "16"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. e4 d5 2. Nc3 dxe4 3. Nge2 Nf6 4. Ng3 Nc6 5. Ngxe4 e5 6. d3 Nxe4 7. dxe4 Nd4 8. Nd5 Bd7 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "33"]
+[Seed "865011"]
+[Attempt "17"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 d5 2. d4 c6 3. e3 Nf6 4. Nbd2 a5 5. c4 g6 6. b3 Bg7 7. h3 Na6 8. Be2 O-O *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "13"]
+[Seed "865011"]
+[Attempt "18"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 c5 2. e3 Nf6 3. d4 b6 4. c4 cxd4 5. exd4 e6 6. Bd3 Be7 7. a3 O-O 8. O-O Bb7 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-8"]
+[Seed "865011"]
+[Attempt "19"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. d4 Nf6 2. Bf4 d5 3. e3 e6 4. c3 Be7 5. Nf3 c5 6. h4 Qb6 7. Qb3 c4 8. Qxb6 axb6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-5"]
+[Seed "865011"]
+[Attempt "28"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 Nc6 2. e4 e5 3. d4 Nf6 4. Bg5 exd4 5. Nf3 Qe7 6. Bxf6 Qxf6 7. cxd4 g5 8. e5 Qg7 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "4"]
+[Seed "865011"]
+[Attempt "31"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 c6 2. e4 c5 3. Bb5 a6 4. Bf1 b5 5. d3 d6 6. Be2 Bb7 7. Be3 e6 8. O-O Nf6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "25"]
+[Seed "865011"]
+[Attempt "32"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. e4 c5 2. Be2 e6 3. d4 Nf6 4. Nc3 cxd4 5. Qxd4 d5 6. Bg5 Be7 7. e5 Nfd7 8. Bxe7 Qxe7 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "8"]
+[Seed "865011"]
+[Attempt "33"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. Qc2 e5 3. d4 exd4 4. cxd4 Bd6 5. Nc3 Be6 6. e3 c6 7. Bd2 Qe7 8. Nge2 Na6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-11"]
+[Seed "865011"]
+[Attempt "36"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. f4 Bg4 3. d3 Nc6 4. Qb3 Bc8 5. d4 a6 6. e3 Bf5 7. Nf3 e6 8. Be2 Na5 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "21"]
+[Seed "865011"]
+[Attempt "39"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. Nf3 h6 3. a3 Nd7 4. d4 Ngf6 5. Bf4 g5 6. Bg3 h5 7. h4 Ne4 8. hxg5 Nxg3 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-21"]
+[Seed "865011"]
+[Attempt "41"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 Nf6 2. d4 d5 3. Qc2 Bg4 4. Nd2 Bh5 5. Nh3 c5 6. Qb3 Qd7 7. e3 Nc6 8. Qa4 e6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "27"]
+[Seed "865011"]
+[Attempt "43"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. d4 c6 2. Nf3 Nf6 3. c4 d5 4. Nbd2 Bf5 5. Nh4 Be6 6. Qb3 Qb6 7. Nhf3 Bg4 8. h3 Bxf3 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "23"]
+[Seed "865011"]
+[Attempt "44"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. e4 e5 2. Nf3 Nf6 3. d4 d6 4. Bc4 exd4 5. Qxd4 Be7 6. O-O O-O 7. Bf4 a6 8. h3 c5 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "18"]
+[Seed "865011"]
+[Attempt "46"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 Nf6 2. Nf3 e6 3. e3 c6 4. Be2 Be7 5. Qc2 b6 6. d4 d5 7. c4 O-O 8. b3 Nbd7 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "13"]
+[Seed "865011"]
+[Attempt "48"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 d5 2. h3 Nf6 3. c4 Nc6 4. d4 Be6 5. cxd5 Bxd5 6. Nbd2 g6 7. b3 e6 8. a3 Bg7 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "11"]
+[Seed "865011"]
+[Attempt "49"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 e5 2. c4 Nc6 3. e3 d5 4. cxd5 Nce7 5. Qa4+ Bd7 6. Qc4 b5 7. Qc2 Nxd5 8. Nf3 Bd6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-11"]
+[Seed "865011"]
+[Attempt "52"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. Nf3 Nf6 2. c3 e6 3. d4 d5 4. Nbd2 Bd7 5. Nb3 b6 6. a4 Bd6 7. g3 a5 8. Bg2 h6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "10"]
+[Seed "865011"]
+[Attempt "55"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. e4 e5 2. d4 d6 3. Nc3 c6 4. dxe5 dxe5 5. Nf3 Qc7 6. h3 Bb4 7. Bd2 Be7 8. g4 Nf6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "16"]
+[Seed "865011"]
+[Attempt "59"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. d4 c6 2. Nf3 f5 3. Nbd2 Nf6 4. g3 g6 5. c3 Bg7 6. h4 O-O 7. Bg2 d6 8. Qc2 h6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "14"]
+[Seed "865011"]
+[Attempt "60"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 Nc6 2. d4 e5 3. Nf3 e4 4. Bg5 Nge7 5. Ng1 a6 6. d5 h6 7. Bh4 Ne5 8. e3 N5g6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-3"]
+[Seed "865011"]
+[Attempt "61"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. Qc2 g6 3. e3 e5 4. d4 Bf5 5. Qb3 Nc6 6. Be2 Rb8 7. Nd2 a6 8. dxe5 Nxe5 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "32"]
+[Seed "865011"]
+[Attempt "62"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. d4 c6 2. Nf3 Nf6 3. Bf4 Qb6 4. b3 d5 5. a4 Qa5+ 6. c3 Bf5 7. h3 Ne4 8. b4 Qd8 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "16"]
+[Seed "865011"]
+[Attempt "64"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. d4 Nf6 3. Bg5 c5 4. Bxf6 exf6 5. e3 Be6 6. Nf3 Nc6 7. Nbd2 Qb6 8. Qc2 g6 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "-9"]
+[Seed "865011"]
+[Attempt "66"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. d4 Nf6 2. e3 d5 3. a3 e6 4. c4 b6 5. Bd3 c5 6. Nc3 Bb7 7. Qf3 Nc6 8. cxd5 exd5 *
+
+[Event "Crownforge synthetic development openings"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[WhiteCP "18"]
+[Seed "865011"]
+[Attempt "68"]
+[TeacherSHA256 "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"]
+
+1. c3 d5 2. f4 Bg4 3. d3 c5 4. Qb3 Qd7 5. g3 e6 6. Bg2 Bd6 7. Nd2 Nc6 8. Nh3 a6 *

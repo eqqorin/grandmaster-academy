@@ -1,0 +1,29 @@
+{
+  "previous": "f31eae57e57fa250cf576db1e398dc3d330863bb48685807ef342d48f54cd445",
+  "first": "27a3fc5db53f92c26908fde58dc8422a9e21793716019117e644ddec7db09866",
+  "original_host": "9b4e0fde265a5c9311aa357e634530f000a1bacf372c42b3f0c4601d3090f71b",
+  "archives": {
+    "games": 256,
+    "wins": 0,
+    "draws": 1,
+    "losses": 255
+  },
+  "reference_builds": [
+    "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "default_first": {
+    "ahead": 13,
+    "tied": 6,
+    "behind": 5,
+    "non_tied": 18,
+    "two_sided_p": 0.09625244140625
+  },
+  "default_followup": {
+    "ahead": 15,
+    "tied": 21,
+    "behind": 12,
+    "non_tied": 27,
+    "two_sided_p": 0.7011080384254456
+  }
+}

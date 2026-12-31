@@ -1,0 +1,14 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -16,1 +16,2 @@
+-mod forks;
++mod forks;
++mod scouts;
+@@ -694,1 +695,6 @@
+-        let estimate = selective.then(|| self.evaluate(b));
++        // Reduce only a real, non-PV scout without a usable ordering hint.
++        // Store its actual depth in the transposition table.
++        let ordinary = selective && ply >= 2 && self.null_floor.is_none()
++            && self.extensions == 0 && beta.abs() < 2000;
++        let depth = scouts::budget(b, depth, hash_move, ordinary);
++        let estimate = selective.then(|| self.evaluate(b));
