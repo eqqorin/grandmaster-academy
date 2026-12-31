@@ -1,5 +1,5 @@
 import {explain_position,version} from './engine.mjs';
-import {generate,type Answer,type Facts,type Tier} from './coach.ts';
+import {engineLesson,generate,type Answer,type Facts,type Tier} from './coach.ts';
 
 const origins=new Set(['https://gmacademy.app','https://www.gmacademy.app','http://localhost:54321','http://127.0.0.1:8130','http://localhost:8130']);
 class Invalid extends Error {}
@@ -76,6 +76,18 @@ async function handle(req:Request){
     if(await rpc('coach_quota',{p_user:identity.id})!==true)
       return send(429,{error:'Coach limit reached. Try again later.'});
     const body=await readBody(req),facts=verify(body);
+    const key=Deno.env.get("OPENAI_API_KEY")?.trim();
+    if(!key){
+      if(body.mode==='comeback_hint'){
+        const level=body.level!;
+        return send(200,{source:'Crownforge',level,hint:engineLesson(facts[0],body.skillTier).hints[level-1],
+          ...(level===3?{pvSan:facts[0].pvSan.best}:{})});
+      }
+      return send(200,{source:'Crownforge',points:facts.map(d=>({
+        playedMove:d.playedMove,bestMove:d.bestMove,pvSan:d.pvSan,
+        takeaway:engineLesson(d,body.skillTier).takeaway
+      }))});
+    }
     const answers:Answer[]=[];
     const claims=facts.map((d,i)=>({i,args:{p_fen:d.fen,p_move:d.playedMove,p_tier:body.skillTier,p_lease:crypto.randomUUID()}}));
     const owned:typeof claims=[];
@@ -88,8 +100,6 @@ async function handle(req:Request){
         else {headers.set('Retry-After','2');return send(409,{error:'Coach is preparing this position.'});}
       }
       if(owned.length){
-        const key=Deno.env.get("OPENAI_API_KEY");
-        if(!key)throw Error('Configuration');
         const generated=await generate(owned.map(x=>facts[x.i]),body.skillTier,key);
         await Promise.all(owned.map(async({i,args},j)=>{
           if(!await rpc('coach_complete',{...args,p_answer:generated[j]}))throw Error('Lease expired');

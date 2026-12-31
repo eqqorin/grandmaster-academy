@@ -43,6 +43,13 @@ function options(d:Facts, tier:Tier) {
     tactic:['Try '+best+' to '+tactic+'.', 'Calculate '+best+' first to '+tactic+'.']
   };
 }
+// Without an external model, use the same verified choices directly.
+// Do not populate the provider cache with these answers.
+export function engineLesson(facts:Facts,tier:Tier):Answer {
+  const menu=options(facts,tier);
+  return {takeaway:'Crownforge · '+menu.takeaway[0],
+    hints:[menu.theme[0],menu.target[0],menu.tactic[0]]};
+}
 const fields=['takeaway','theme','target','tactic'] as const;
 const system='You are GM Academy’s chess coach. Choose the most instructive two-sentence takeaway and three progressive hints for each student. Use only the supplied engine facts. Never invent, alter or infer a move outside pvSan. Never add prose or annotate a move. Level 1 is the strategic theme, level 2 a target, and only level 3 may reveal the move. Return the exact chosen text from each list in the schema. Prefer specific tactical evidence over generic advice.';
 

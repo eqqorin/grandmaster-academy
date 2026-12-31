@@ -6,9 +6,10 @@ const fork='2q3k1/8/8/3N4/8/8/6PP/6K1 w - - 0 14';
 const mate='rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2';
 const third='3r2k1/8/8/8/8/8/8/Q6K w - - 0 1';
 const points=[explain_position(fork,'g2g3'),explain_position(mate,'g8f6'),explain_position(third,'a1d4')];
-let handler, paid=0, allowed=true, forged=false, anonymous=false;
+let configured=true,handler, paid=0, allowed=true, forged=false, anonymous=false;
 const records=new Map();
 globalThis.Deno={serve(fn){handler=fn},env:{get(name){
+  if(name==='OPENAI_API_KEY'&&!configured)return;
   if(name==='SUPABASE_URL')return 'https://db.invalid';
   if(name.endsWith('_KEY'))return 'fixture';
 }}};
@@ -69,4 +70,18 @@ test('authenticated, bounded and verified coaching with shared per-tier cache',a
   forged=false;
   assert.equal((await call({...req,skillTier:'Advanced'})).status,200);
   assert.equal(paid,4);
+});
+
+test('Crownforge lessons work without a provider or cache and still require membership',async()=>{
+  configured=false;
+  const previous=paid,size=records.size;
+  const req={mode:'game_review',skillTier:'Beginner',points:[{fen:mate,playedMove:'g8f6'}]};
+  assert.equal((await call(req,'')).status,401);
+  const result=await (await call(req)).json();
+  assert.equal(result.source,'Crownforge');
+  assert.match(result.points[0].takeaway,/Crownforge .*Qh4#/);
+  const hint=await (await call({mode:'comeback_hint',skillTier:'Intermediate',level:1,fen:mate})).json();
+  assert.doesNotMatch(JSON.stringify(hint),/Qh4|d8h4|pvSan/);
+  assert.equal(paid,previous);
+  assert.equal(records.size,size);
 });
