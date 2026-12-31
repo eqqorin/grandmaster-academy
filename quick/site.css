@@ -108,7 +108,7 @@
   .hero #status {justify-self:center;order:1}
   #headline {order:2;font-size:27px;text-align:center;margin:0}
   #intro {display:none}
-  #clocks,.study-links {width:min(94vw,490px);justify-self:center;order:3}
+  #clocks,.study-links {width:min(94vw,100%,490px);justify-self:center;order:3}
   #clocks button {min-height:68px;gap:0;font-size:21px}
   #clocks svg {display:none}
   .hero #play {order:4;justify-self:center;padding-block:0}
@@ -116,7 +116,7 @@
   .pitch:has(#clocks[hidden]) :is(#headline,#status) {display:none}
 }
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px) {
-  .wrap.hero {grid-template-columns:1fr 1fr}
+  .wrap.hero {grid-template-columns:minmax(0,1fr) min(49%,96svh);gap:2vw}
   .hero .pitch {display:block;padding-inline:6px}
   #clocks,.study-links {width:100%}
   .study-links .tool {min-height:44px;padding:5px}

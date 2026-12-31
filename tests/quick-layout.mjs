@@ -1,6 +1,6 @@
 import { chromium, webkit } from 'playwright'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 const sizes = [[320,568],[350,640],[360,740],[375,667],[390,844],[430,932],
   [560,320],[667,375],[844,390],[915,412],[768,1024],[871,700],[1024,768],[1366,768],[1920,1080]]
@@ -53,6 +53,28 @@ for (const engine of [chromium, webkit]) {
     await page.locator('#sample').click()
     assert.ok(await page.locator('dialog textarea').inputValue())
     await page.locator('#closeReview').click()
+    const rack = await browser.newPage()
+    await rack.setContent(`<body class="gm-member-home"><div id="home">
+      <div id="dashboard62"><div class="playStage184">
+        <div class="clockRack269" style="width:450px">
+          <div id="times232"></div><button id="expand232">All times</button>
+        </div>
+      </div></div></div></body>`)
+    await rack.addStyleTag({ path: 'workspace269.css' })
+    const clocks = readFileSync('clocks.js','utf8').split('export function setupClocks')[0]
+      .replace('export { groups as clockGroups };', 'const clockGroups = groups;')
+      .replaceAll('export function', 'function')
+    const dashboard = readFileSync('dashboard.js','utf8')
+    const render = dashboard.slice(dashboard.indexOf('const presets = []'), dashboard.indexOf('function setClock('))
+    await rack.addScriptTag({content: clocks + '\nconst times = el("times232"), expand = el("expand232");\n' + render})
+    for (const width of [1440,1024]) {
+      await rack.setViewportSize({width,height:900})
+      const buttons = rack.locator('#times232 button:visible')
+      assert.equal(await buttons.count(),9)
+      await rack.click('#expand232')
+      assert.equal(await buttons.count(),25)
+      await rack.click('#expand232')
+    }
     console.log(engine.name(), sizes.length*4, 'layouts checked')
   } finally { await browser.close() }
 }
