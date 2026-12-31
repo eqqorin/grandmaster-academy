@@ -1,0 +1,47 @@
+name: Public game review rates
+on:
+  push:
+    branches: [codex/fair-review-qa-1230]
+    paths: ['tests/fair-population.mjs', '.github/workflows/fair-population.yml']
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          curl --fail --silent --show-error --location --retry 2 https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst -o archive.zst
+          zstd -dc archive.zst > games.pgn
+          node tests/fair-population.mjs select games.pgn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unlabeled-moves
+          path: sample.json
+          retention-days: 1
+  measure:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: unlabeled-moves
+      - run: node supabase/worker129/build.mjs
+      - run: node tests/fair-population.mjs ${{ matrix.shard }}
