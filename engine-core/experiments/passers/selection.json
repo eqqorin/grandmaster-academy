@@ -1,0 +1,1093 @@
+{
+  "sources": [
+    {
+      "name": "coordination/coord-quick.pgn",
+      "games": 48,
+      "kept": 29
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "games": 24,
+      "kept": 13
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "games": 32,
+      "kept": 19
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "games": 32,
+      "kept": 9
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "games": 32,
+      "kept": 10
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "games": 32,
+      "kept": 10
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "games": 32,
+      "kept": 16
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "games": 32,
+      "kept": 15
+    },
+    {
+      "name": "threats/protected-external.pgn",
+      "games": 12,
+      "kept": 0
+    }
+  ],
+  "distinctGames": 232,
+  "cases": [
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 1,
+      "round": "73",
+      "ply": 44,
+      "fen": "r2qr3/3bkp2/1Ppp1np1/5n1p/8/2N2N1P/1Q2BPP1/2R2RK1 b - - 0 22",
+      "delta": -2
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 2,
+      "round": "73",
+      "ply": 38,
+      "fen": "r3r1k1/4qpbp/3P2p1/1N3n2/2P1n3/P4Q2/1R2BPPP/2B1K2R b K - 0 19",
+      "delta": 6
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 5,
+      "round": "75",
+      "ply": 96,
+      "fen": "8/8/Q4b2/P4k2/8/2P3r1/1P6/5K2 b - - 0 48",
+      "delta": 18
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 6,
+      "round": "75",
+      "ply": 56,
+      "fen": "4r1k1/4rppp/2Q1pq2/2n5/P1PP4/6NP/1P3PP1/2R1R1K1 b - - 0 28",
+      "delta": 9
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 7,
+      "round": "76",
+      "ply": 181,
+      "fen": "8/8/8/5R2/3P2k1/3KP2p/r7/8 w - - 1 91",
+      "delta": 31
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 9,
+      "round": "77",
+      "ply": 95,
+      "fen": "8/2R2p2/4p3/4k3/5r1p/4K2P/8/8 w - - 0 48",
+      "delta": -4
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 11,
+      "round": "78",
+      "ply": 134,
+      "fen": "6k1/6p1/2R5/2P5/KP6/6r1/P7/8 b - - 0 67",
+      "delta": 31
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 12,
+      "round": "78",
+      "ply": 113,
+      "fen": "8/6r1/4k1P1/7R/5P2/8/6K1/8 w - - 0 57",
+      "delta": 19
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 14,
+      "round": "79",
+      "ply": 67,
+      "fen": "6k1/1R4p1/1p6/p6p/r6P/8/5KP1/8 w - - 0 34",
+      "delta": -7
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 16,
+      "round": "80",
+      "ply": 81,
+      "fen": "8/RK3pp1/1P3k1p/8/2N5/1P6/5r2/8 w - - 0 41",
+      "delta": -21
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 17,
+      "round": "81",
+      "ply": 79,
+      "fen": "8/6pk/R3p3/7p/ppPK4/6PP/5r2/8 w - - 0 40",
+      "delta": -45
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 18,
+      "round": "81",
+      "ply": 62,
+      "fen": "5k2/2R5/2p5/1p4R1/8/2P4P/5rPK/3r4 b - - 0 31",
+      "delta": 13
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 20,
+      "round": "82",
+      "ply": 53,
+      "fen": "2r1r1k1/1b3pp1/p2b3p/4Np2/3P1P2/pPP1R3/P5PP/B4RK1 w - - 0 27",
+      "delta": 13
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 21,
+      "round": "83",
+      "ply": 78,
+      "fen": "8/5p2/4pk2/2N1n3/PP2R3/4K3/5P2/6r1 b - - 0 39",
+      "delta": 46
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 22,
+      "round": "83",
+      "ply": 57,
+      "fen": "4r1k1/5p1p/6p1/pp6/2qP4/5QP1/5PPK/1R6 w - - 0 29",
+      "delta": -31
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 24,
+      "round": "84",
+      "ply": 67,
+      "fen": "Rb6/p3kp2/4p3/P4p2/3n4/3r4/1r4B1/4RK2 w - - 0 34",
+      "delta": -13
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 25,
+      "round": "85",
+      "ply": 72,
+      "fen": "6k1/4rp2/2q3p1/2NQb2p/1PPp3P/1R1P2P1/r4P2/4R1K1 b - - 0 36",
+      "delta": 19
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 27,
+      "round": "86",
+      "ply": 113,
+      "fen": "6B1/2r3pp/K7/PR2p2k/4P3/2b5/8/8 w - - 0 57",
+      "delta": -8
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 29,
+      "round": "87",
+      "ply": 78,
+      "fen": "1k6/pp5R/2p5/2P5/r4P2/6PK/8/8 b - - 0 39",
+      "delta": 37
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 30,
+      "round": "87",
+      "ply": 73,
+      "fen": "4r1k1/p4p2/r7/1p1p1R2/3P4/6KP/3B2P1/8 w - - 0 37",
+      "delta": -19
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 31,
+      "round": "88",
+      "ply": 34,
+      "fen": "2rqk2r/3p1ppp/Q2p1nn1/3Pp1B1/1P2P3/P4N2/5PPP/R3K2R b KQk - 0 17",
+      "delta": 10
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 32,
+      "round": "88",
+      "ply": 77,
+      "fen": "8/R4p2/5k2/3pp3/6Kp/7P/5r2/8 w - - 0 39",
+      "delta": -39
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 35,
+      "round": "90",
+      "ply": 51,
+      "fen": "5rk1/pp3pp1/4p3/4N1p1/3r1nQ1/7P/1q3PP1/3RR1K1 w - - 0 26",
+      "delta": -3
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 36,
+      "round": "90",
+      "ply": 125,
+      "fen": "8/8/1p4r1/2p2R2/P1P2p1p/1P2p3/4K1k1/8 w - - 0 63",
+      "delta": -12
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 40,
+      "round": "92",
+      "ply": 100,
+      "fen": "8/1p3r2/p2p4/P2k2KR/8/7P/6P1/8 b - - 0 50",
+      "delta": 8
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 42,
+      "round": "93",
+      "ply": 64,
+      "fen": "4r1k1/p1q2pb1/2P3pp/2P5/2QP1pP1/p4N2/5PP1/3R2K1 b - - 0 32",
+      "delta": 25
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 43,
+      "round": "94",
+      "ply": 80,
+      "fen": "4Q3/5p1k/6pp/p7/P5q1/1b1PK3/8/8 b - - 1 40",
+      "delta": -17
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 45,
+      "round": "95",
+      "ply": 32,
+      "fen": "rn3rk1/pp1Q1ppp/8/3pPb2/1b2n3/4PN1P/1B1N1PP1/2R1KB1R b K - 0 16",
+      "delta": -6
+    },
+    {
+      "name": "coordination/coord-quick.pgn",
+      "ordinal": 47,
+      "round": "96",
+      "ply": 119,
+      "fen": "8/8/8/1p2R2p/p4ppP/P7/6r1/5k1K w - - 0 60",
+      "delta": -24
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 1,
+      "round": "97",
+      "ply": 33,
+      "fen": "r4rk1/1p1b1ppp/p1n1pn2/3p4/3P4/q4NPP/3BPPB1/2RQ1RK1 w - - 0 17",
+      "delta": -3
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 4,
+      "round": "98",
+      "ply": 70,
+      "fen": "5rk1/3Q2pp/1p6/1P6/3P4/5N2/6K1/4q3 b - - 0 35",
+      "delta": -5
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 5,
+      "round": "99",
+      "ply": 58,
+      "fen": "3rk3/3b1pb1/8/P1Q5/4pBp1/2P3P1/1P3P2/3RKB1q b - - 0 29",
+      "delta": 5
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 7,
+      "round": "100",
+      "ply": 121,
+      "fen": "8/1R3p2/4pkp1/7p/7P/5r2/2K5/8 w - - 0 61",
+      "delta": -13
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 13,
+      "round": "103",
+      "ply": 125,
+      "fen": "8/8/8/4Q3/2P1P3/3PK3/2k4P/8 w - - 1 63",
+      "delta": 29
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 14,
+      "round": "103",
+      "ply": 108,
+      "fen": "8/6R1/8/3K1kP1/7P/pr3P2/8/8 b - - 0 54",
+      "delta": 30
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 15,
+      "round": "104",
+      "ply": 127,
+      "fen": "8/8/6pk/5p2/8/1pr5/6K1/8 w - - 0 64",
+      "delta": -23
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 16,
+      "round": "104",
+      "ply": 102,
+      "fen": "8/5pk1/2p3p1/2Pp2q1/3P3p/4P2R/5K2/8 b - - 1 51",
+      "delta": -6
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 18,
+      "round": "105",
+      "ply": 70,
+      "fen": "2k1r3/1p6/1Bp5/P1P5/4nPp1/4P3/1P2Kp2/3R4 b - - 0 35",
+      "delta": -26
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 20,
+      "round": "106",
+      "ply": 53,
+      "fen": "3rkr2/p1q2p2/Pp4pp/3Q3n/8/2P1P1bb/1P1NP1B1/2R2KNR w - - 0 27",
+      "delta": -1
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 22,
+      "round": "107",
+      "ply": 33,
+      "fen": "r3k2r/pp3pp1/2nb1n1p/q3p3/2RpP3/3P1NB1/4BPPP/3Q1RK1 w kq - 0 17",
+      "delta": -2
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 23,
+      "round": "108",
+      "ply": 118,
+      "fen": "5k2/8/6Q1/5pP1/7P/5K2/5P2/8 b - - 0 59",
+      "delta": 24
+    },
+    {
+      "name": "coordination/coord-correct.pgn",
+      "ordinal": 24,
+      "round": "108",
+      "ply": 147,
+      "fen": "8/8/r3k3/Pp3p2/2p1p3/4P3/3BK3/8 w - - 0 74",
+      "delta": -47
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 2,
+      "round": "1",
+      "ply": 85,
+      "fen": "8/6pk/1K5p/2RP3r/8/8/8/8 w - - 0 43",
+      "delta": -8
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 3,
+      "round": "2",
+      "ply": 83,
+      "fen": "8/1p1R2qk/7p/4P3/5P2/1P2K3/2bB3P/8 w - - 0 42",
+      "delta": 47
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 5,
+      "round": "3",
+      "ply": 89,
+      "fen": "8/p3b1k1/1p2B3/8/P7/5qP1/3QRP1K/8 w - - 1 45",
+      "delta": 5
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 6,
+      "round": "3",
+      "ply": 99,
+      "fen": "8/8/8/2k5/1p4R1/6P1/PP3P2/6K1 w - - 1 50",
+      "delta": 7
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 7,
+      "round": "4",
+      "ply": 71,
+      "fen": "6k1/2b2ppp/8/2p5/P1q2P2/2Bp1KP1/3Q3P/8 w - - 0 36",
+      "delta": -9
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 9,
+      "round": "5",
+      "ply": 36,
+      "fen": "r2qk2r/pp3p1p/3p3Q/4p3/8/2N3PN/PPn1K2P/R6R b kq - 1 18",
+      "delta": -7
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 10,
+      "round": "5",
+      "ply": 37,
+      "fen": "r2qk2r/pp3p1p/3p3Q/4p3/8/2N3PN/PP2K2P/n6R w kq - 0 19",
+      "delta": -10
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 11,
+      "round": "6",
+      "ply": 109,
+      "fen": "7K/6p1/5k1p/7r/8/8/8/8 w - - 0 55",
+      "delta": -6
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 15,
+      "round": "8",
+      "ply": 67,
+      "fen": "4R3/5pk1/6p1/3B3p/3P1b2/7r/1P3K2/8 w - - 0 34",
+      "delta": -20
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 17,
+      "round": "9",
+      "ply": 62,
+      "fen": "8/r1p2k2/1pR5/p6K/P7/2P4P/r4PP1/5R2 b - - 0 31",
+      "delta": 13
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 19,
+      "round": "10",
+      "ply": 101,
+      "fen": "8/7p/4k3/5p2/2K1p3/4Q3/8/8 w - - 0 51",
+      "delta": -26
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 21,
+      "round": "11",
+      "ply": 61,
+      "fen": "5rk1/1p3p2/2p3p1/8/p4PpN/b3P1P1/4K3/1R6 w - - 0 31",
+      "delta": -14
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 22,
+      "round": "11",
+      "ply": 73,
+      "fen": "3r4/5p2/6p1/1pp1Pk1p/5P2/PpK3P1/6P1/2R5 w - - 0 37",
+      "delta": -30
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 23,
+      "round": "12",
+      "ply": 50,
+      "fen": "3rr1k1/2b2p2/1Pp2npp/3p4/P2Pp2q/P1B1P2P/3QBPP1/3RR1K1 b - - 0 25",
+      "delta": 14
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 25,
+      "round": "13",
+      "ply": 92,
+      "fen": "8/7p/3k2p1/P1R5/3P1K1P/4P3/r4PP1/8 b - - 0 46",
+      "delta": 20
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 27,
+      "round": "14",
+      "ply": 105,
+      "fen": "8/8/1p6/1k3K1P/5P2/8/6P1/q7 w - - 0 53",
+      "delta": 7
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 28,
+      "round": "14",
+      "ply": 68,
+      "fen": "3r1k2/3b2pp/R7/4p3/2P2p2/5P2/1P1N2PP/2K5 b - - 0 34",
+      "delta": 19
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 30,
+      "round": "15",
+      "ply": 100,
+      "fen": "8/8/2k5/2p2R1P/5K2/2r5/5PP1/8 b - - 0 50",
+      "delta": 7
+    },
+    {
+      "name": "forks/ordering-quick.pgn",
+      "ordinal": 32,
+      "round": "16",
+      "ply": 58,
+      "fen": "5nk1/3q2p1/3P3p/B2R1p2/P3p3/6P1/1P3PBP/R5K1 b - - 0 29",
+      "delta": 11
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 1,
+      "round": "1",
+      "ply": 77,
+      "fen": "3r4/kp1bR3/p4R2/8/6p1/1B4P1/1r3P1P/6K1 w - - 0 39",
+      "delta": -18
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 3,
+      "round": "2",
+      "ply": 106,
+      "fen": "8/6p1/8/5k1p/7q/8/8/6K1 b - - 1 53",
+      "delta": -4
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 5,
+      "round": "3",
+      "ply": 60,
+      "fen": "5rk1/1p3rb1/1p2R3/3p4/2b5/2P2NP1/PP3PB1/1R4K1 b - - 0 30",
+      "delta": 5
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 9,
+      "round": "5",
+      "ply": 38,
+      "fen": "r2qk2r/pp3p1p/3p3Q/4p3/8/2N3PN/PP2K2P/R7 b kq - 0 19",
+      "delta": -11
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 10,
+      "round": "5",
+      "ply": 69,
+      "fen": "r1k5/1pq2p1Q/p2pnN2/3Rp3/P7/2n3P1/1P5P/4KR2 w - - 0 35",
+      "delta": -5
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 15,
+      "round": "8",
+      "ply": 61,
+      "fen": "1n4k1/5p1p/1Nb3p1/3p4/8/2KB4/1P5r/4R3 w - - 0 31",
+      "delta": -18
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 16,
+      "round": "8",
+      "ply": 50,
+      "fen": "1n4k1/5Nbp/2b1r1p1/8/3P4/4PN2/1P1KB2P/7R b - - 0 25",
+      "delta": 25
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 26,
+      "round": "13",
+      "ply": 120,
+      "fen": "8/8/1N1n4/5kPp/5P2/6P1/4K3/8 b - - 0 60",
+      "delta": 14
+    },
+    {
+      "name": "forks/frontier-quick.pgn",
+      "ordinal": 27,
+      "round": "14",
+      "ply": 57,
+      "fen": "8/pp2R1pp/2k1p3/4p3/2P5/2K5/PP5r/8 w - - 0 29",
+      "delta": -7
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 1,
+      "round": "47",
+      "ply": 61,
+      "fen": "1r4k1/5rp1/R2pp2p/4b3/8/5N1P/4K1P1/3R4 w - - 0 31",
+      "delta": -7
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 5,
+      "round": "49",
+      "ply": 76,
+      "fen": "7R/8/5k2/3r4/6Pp/8/5PK1/8 b - - 0 38",
+      "delta": 15
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 6,
+      "round": "49",
+      "ply": 75,
+      "fen": "8/5R2/1r2p3/3n2k1/6P1/1P5P/3pBPK1/8 w - - 0 38",
+      "delta": 7
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 7,
+      "round": "50",
+      "ply": 112,
+      "fen": "8/5k2/2p5/n6N/5K2/4B1PP/1r6/2R5 b - - 0 56",
+      "delta": 16
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 18,
+      "round": "55",
+      "ply": 104,
+      "fen": "8/8/8/2b3pP/5p2/6k1/3r4/7K b - - 0 52",
+      "delta": -34
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 21,
+      "round": "57",
+      "ply": 60,
+      "fen": "3r2kr/3q2p1/3P1p1p/Q3b3/8/6N1/PP3PPP/3RR1K1 b - - 0 30",
+      "delta": 3
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 25,
+      "round": "59",
+      "ply": 41,
+      "fen": "r4rk1/2q2p1p/2p3p1/pb1p4/3P4/2P1P1b1/1P1N2B1/R1BQR1K1 w - - 0 21",
+      "delta": -1
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 28,
+      "round": "60",
+      "ply": 113,
+      "fen": "8/2R2p2/4pkpp/8/6r1/4r3/1KB5/8 w - - 0 57",
+      "delta": -22
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 30,
+      "round": "61",
+      "ply": 147,
+      "fen": "8/8/8/6K1/5R1P/3k2P1/3N4/8 w - - 1 74",
+      "delta": 27
+    },
+    {
+      "name": "center/centralrisk-quick.pgn",
+      "ordinal": 31,
+      "round": "62",
+      "ply": 56,
+      "fen": "3r2k1/5ppp/Q1bqp3/8/1P3P2/P1r1B1P1/2P4P/4RRK1 b - - 0 28",
+      "delta": 13
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 4,
+      "round": "42",
+      "ply": 56,
+      "fen": "3r2k1/3n1pp1/p3p2p/P2b4/2pPp3/2Q1P2q/2PNB3/1RB3K1 b - - 1 28",
+      "delta": -3
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 6,
+      "round": "43",
+      "ply": 67,
+      "fen": "3r4/p6R/1p2k3/1bpp4/8/6P1/PPP2PP1/1K6 w - - 1 34",
+      "delta": 15
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 9,
+      "round": "45",
+      "ply": 125,
+      "fen": "8/2R2pk1/4p1p1/4P1rp/8/3K4/8/8 w - - 0 63",
+      "delta": -24
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 14,
+      "round": "47",
+      "ply": 74,
+      "fen": "8/5k2/5b1p/5nr1/K2P4/2P3BR/5P2/8 b - - 0 37",
+      "delta": 31
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 18,
+      "round": "49",
+      "ply": 38,
+      "fen": "r4rk1/1b2bppp/4q3/B2pP3/1P2n3/P2B4/3N1PPP/2RQ1RK1 b - - 0 19",
+      "delta": 2
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 24,
+      "round": "52",
+      "ply": 97,
+      "fen": "8/7k/8/5KQ1/N7/P6P/1P3P2/8 w - - 1 49",
+      "delta": 8
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 28,
+      "round": "54",
+      "ply": 86,
+      "fen": "4k3/6p1/R1P5/8/3PK2p/8/2r3PP/8 b - - 0 43",
+      "delta": 30
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 30,
+      "round": "55",
+      "ply": 100,
+      "fen": "5k2/8/8/7R/p4P1P/6PK/8/r7 b - - 0 50",
+      "delta": 20
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 31,
+      "round": "56",
+      "ply": 55,
+      "fen": "2r3k1/R4p1p/2P3p1/1p3p2/2p1n3/4PN1P/1b1B1PP1/6K1 w - - 0 28",
+      "delta": -44
+    },
+    {
+      "name": "perspectives/carry-quick.pgn",
+      "ordinal": 32,
+      "round": "56",
+      "ply": 97,
+      "fen": "6k1/5p2/6p1/2Kp4/6q1/8/8/8 w - - 0 49",
+      "delta": -10
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 1,
+      "round": "41",
+      "ply": 106,
+      "fen": "R7/4r1p1/3R3p/1P1K3k/5r2/8/8/8 b - - 1 53",
+      "delta": -7
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 2,
+      "round": "41",
+      "ply": 70,
+      "fen": "r5k1/P2p2p1/3Bp3/5p2/1P6/6PP/6K1/R7 b - - 0 35",
+      "delta": -13
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 4,
+      "round": "42",
+      "ply": 89,
+      "fen": "8/6Rp/4p3/2b4k/4pB2/2Pp4/5rP1/6K1 w - - 0 45",
+      "delta": -62
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 5,
+      "round": "43",
+      "ply": 95,
+      "fen": "8/6p1/1B2k2p/1N6/2P4r/3K4/8/8 w - - 0 48",
+      "delta": -10
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 8,
+      "round": "44",
+      "ply": 68,
+      "fen": "2r2r1k/1pR3pp/p1b5/P4R1P/3P1N2/4P1P1/5K2/8 b - - 0 34",
+      "delta": 34
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 9,
+      "round": "45",
+      "ply": 212,
+      "fen": "8/8/2k1NK2/4P3/2bP4/8/8/8 b - - 0 106",
+      "delta": 24
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 11,
+      "round": "46",
+      "ply": 53,
+      "fen": "6r1/1p1kpp2/p2p3p/8/5B2/5P2/b1r1N1PP/4RRK1 w - - 0 27",
+      "delta": -11
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 12,
+      "round": "46",
+      "ply": 90,
+      "fen": "8/1r6/8/3kp2R/6P1/4K3/5P1P/8 b - - 0 45",
+      "delta": 18
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 13,
+      "round": "47",
+      "ply": 74,
+      "fen": "3k4/2r5/8/2R5/1n1P4/5BP1/1P1K1P2/8 b - - 0 37",
+      "delta": 13
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 15,
+      "round": "48",
+      "ply": 81,
+      "fen": "1k6/ppRR3p/8/4r1p1/1r6/6K1/7P/8 w - - 0 41",
+      "delta": -8
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 20,
+      "round": "50",
+      "ply": 98,
+      "fen": "1k6/7R/2K5/p6N/3P1b2/2P2P2/7r/8 b - - 0 49",
+      "delta": 23
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 22,
+      "round": "51",
+      "ply": 117,
+      "fen": "8/1n6/p5K1/P6P/1B2p3/3p4/5k2/8 w - - 0 59",
+      "delta": -62
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 23,
+      "round": "52",
+      "ply": 81,
+      "fen": "8/5pk1/p6p/1pb1K3/5BP1/r6R/8/8 w - - 0 41",
+      "delta": -27
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 25,
+      "round": "53",
+      "ply": 89,
+      "fen": "8/8/B2k2p1/P1p2p1p/3b4/1P3r1n/8/3RK3 w - - 0 45",
+      "delta": -22
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 27,
+      "round": "54",
+      "ply": 74,
+      "fen": "6k1/Q4p2/2p1n1pp/3pB3/1q3P2/5P1P/6P1/6K1 b - - 0 37",
+      "delta": -34
+    },
+    {
+      "name": "perspectives/dual-quick.pgn",
+      "ordinal": 30,
+      "round": "55",
+      "ply": 77,
+      "fen": "8/pp2k3/2p3p1/5p2/8/1N5P/q5P1/5R1K w - - 0 39",
+      "delta": -18
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 1,
+      "round": "41",
+      "ply": 75,
+      "fen": "6k1/6p1/7p/1R6/3K4/6b1/P1r1r3/RN6 w - - 0 38",
+      "delta": -15
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 5,
+      "round": "43",
+      "ply": 41,
+      "fen": "r1b2rk1/p5pp/2N1pb2/1p2N3/3P4/3PQ3/1q4PP/2R2RK1 w - - 0 21",
+      "delta": -8
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 6,
+      "round": "43",
+      "ply": 70,
+      "fen": "2b5/4Pk1p/5Pp1/3p4/3B4/p1P2K2/r6P/6R1 b - - 0 35",
+      "delta": 23
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 9,
+      "round": "45",
+      "ply": 118,
+      "fen": "8/4R3/4N2p/4Pb2/3P2k1/8/5KP1/8 b - - 0 59",
+      "delta": 26
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 12,
+      "round": "46",
+      "ply": 70,
+      "fen": "r7/1p6/p7/6N1/1kn5/7P/P1r2PP1/2NR2K1 b - - 0 35",
+      "delta": 18
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 13,
+      "round": "47",
+      "ply": 85,
+      "fen": "2k5/2p5/Np4P1/2b4B/5p2/3K4/6r1/8 w - - 0 43",
+      "delta": -13
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 14,
+      "round": "47",
+      "ply": 67,
+      "fen": "4k3/8/p5rp/1pN4R/8/b5P1/3K1P2/8 w - - 0 34",
+      "delta": -25
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 16,
+      "round": "48",
+      "ply": 56,
+      "fen": "6k1/pp4pp/8/4K3/7r/2P5/PP6/1R6 b - - 0 28",
+      "delta": -6
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 17,
+      "round": "49",
+      "ply": 100,
+      "fen": "8/6p1/R7/P1B4k/1P3K2/1r5P/5P2/8 b - - 0 50",
+      "delta": 21
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 18,
+      "round": "49",
+      "ply": 144,
+      "fen": "8/8/6r1/8/5P2/4P2K/8/1k6 b - - 0 72",
+      "delta": 34
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 22,
+      "round": "51",
+      "ply": 115,
+      "fen": "6k1/p7/1p6/2p1K3/2q5/8/8/8 w - - 0 58",
+      "delta": -18
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 24,
+      "round": "52",
+      "ply": 116,
+      "fen": "1Q1b4/3Q4/6k1/5N2/3P2P1/7K/5P1P/8 b - - 0 58",
+      "delta": 8
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 26,
+      "round": "53",
+      "ply": 47,
+      "fen": "r2r2k1/3nq2p/1p2pppb/1Np1P3/5P2/B2pP3/PR4PP/2QR2K1 w - - 0 24",
+      "delta": -6
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 30,
+      "round": "55",
+      "ply": 60,
+      "fen": "3nr1k1/5ppp/1R6/1B6/1P4b1/4PN2/P4KP1/8 b - - 0 30",
+      "delta": 8
+    },
+    {
+      "name": "perspectives/mono-quick.pgn",
+      "ordinal": 31,
+      "round": "56",
+      "ply": 62,
+      "fen": "4r1k1/R4pb1/P2n2pp/1P1pN3/n1pP4/4P2P/6P1/B4NK1 b - - 0 31",
+      "delta": 46
+    }
+  ],
+  "diagnostic": [
+    {
+      "ply": 41,
+      "fen": "rqr3k1/1p2bppp/2b1p3/pP2P3/3Bp3/P3P3/2Q1BPPP/2RR2K1 b - - 0 21",
+      "delta": 0
+    },
+    {
+      "ply": 49,
+      "fen": "rq4k1/1p3ppp/4p3/p3P3/3Bp3/4P3/4BPPP/2Q3K1 b - - 0 25",
+      "delta": -31
+    },
+    {
+      "ply": 50,
+      "fen": "rq4k1/1p3ppp/4p3/4P3/p2Bp3/4P3/4BPPP/2Q3K1 w - - 0 26",
+      "delta": 0
+    },
+    {
+      "ply": 52,
+      "fen": "rq4k1/5ppp/4p3/1p2P3/p2Bp3/Q3P3/4BPPP/6K1 w - - 0 27",
+      "delta": -31
+    },
+    {
+      "ply": 54,
+      "fen": "r5k1/2q2ppp/4p3/1p2P3/p3p3/Q1B1P3/4BPPP/6K1 w - - 2 28",
+      "delta": -31
+    },
+    {
+      "ply": 56,
+      "fen": "rq4k1/5ppp/4p3/1B2P3/p3p3/Q1B1P3/5PPP/6K1 w - - 1 29",
+      "delta": 0
+    },
+    {
+      "ply": 58,
+      "fen": "r5k1/1q3ppp/4p3/1B2P3/pQ2p3/2B1P3/5PPP/6K1 w - - 3 30",
+      "delta": 0
+    },
+    {
+      "ply": 60,
+      "fen": "r5k1/5ppp/4p3/4P3/pqB1p3/2B1P3/5PPP/6K1 w - - 0 31",
+      "delta": 0
+    },
+    {
+      "ply": 62,
+      "fen": "1r4k1/5ppp/4p3/4P3/pBB1p3/4P3/5PPP/6K1 w - - 1 32",
+      "delta": 0
+    },
+    {
+      "ply": 64,
+      "fen": "6k1/4Bppp/4p3/4P3/p1B1p3/4P3/5PPP/1r4K1 w - - 3 33",
+      "delta": 0
+    },
+    {
+      "ply": 66,
+      "fen": "6k1/4Bppp/4p3/4P3/p3p3/1r2P3/5PPP/5BK1 w - - 5 34",
+      "delta": 0
+    },
+    {
+      "ply": 68,
+      "fen": "6k1/4Bppp/4p3/4P3/4p2P/pr2P3/5PP1/5BK1 w - - 0 35",
+      "delta": 0
+    }
+  ],
+  "sha256": {
+    "coordination/coord-quick.pgn": "8fe34a92392586a868c07ba3e895b887fde4737c71e95301a9beff58e7b210b0",
+    "coordination/coord-correct.pgn": "b3334105cbe1cc642fdfcc6a0d76e8f17840ba3ae84349643f4384ac65dea041",
+    "forks/ordering-quick.pgn": "3b8f665e16e684150e609562a468a9494d95891bc11751d2d4c55062f807c338",
+    "forks/frontier-quick.pgn": "0474ffc10ef63206f67e4d5659e9d8689e258e3cedaafd65877601c32695c373",
+    "center/centralrisk-quick.pgn": "15fec391ca5ad97ee5bd5d54fe37d280f6ddcc5877da40446d12be02bd9ef8d1",
+    "perspectives/carry-quick.pgn": "c91886bbdf10965aa03943e2b17f8d64a02c98b511b637d9294be84de1586851",
+    "perspectives/dual-quick.pgn": "0eecb961f534dcc52fe07506958a3d8e626910d9a68de018ab52bdd03e815472",
+    "perspectives/mono-quick.pgn": "a2c6ec15d429109d9b9d99584c0a4f4eef7a8b169c96dc70cfe1d4c8049873fd",
+    "threats/protected-external.pgn": "42d2b66e9d2d07c645c22bc1b378f35652c60e200f2799846d45ec3e281c3414"
+  }
+}

@@ -1,0 +1,12 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -9,0 +10 @@
++mod passers;
+@@ -380 +381,6 @@
+-        sign(b.side) * score.tapered(phase).clamp(-28000, 28000)
++        let cp = sign(b.side) * score.tapered(phase);
++        if SEARCH {
++            (cp + passers::adjust(b, entry.info, phase)).clamp(-28000, 28000)
++        } else {
++            cp.clamp(-28000, 28000)
++        }

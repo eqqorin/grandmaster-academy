@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Connected passed pawns](passers/README.md)
+
+Two solvers independently found 2,298,284 new promotion exercises. A replay of 2,304 sampled keys confirmed every solution. The total reaches 11,774,938 distinct exercises. Engine search and paired matches for the new evaluation are pending.
+
 ### [Checking threats and interrupted search](threats/README.md)
 
 An independent review of 3,549 decisions in 80 existing games finds three preventable short mates. The native defense trial lost 12 games to full Stockfish 19 and scored 15.5/32 against the default. A deeper review confirmed nine earlier errors. Three survived a sixteenfold increase in the search budget.
