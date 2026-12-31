@@ -1,0 +1,44 @@
+{
+  "games": 16,
+  "turns": 240,
+  "flags": 15,
+  "positive": 14,
+  "control": 0,
+  "matches": [
+    {
+      "factor": 1,
+      "original": 0,
+      "shelter": 4
+    },
+    {
+      "factor": 4,
+      "original": 5,
+      "shelter": 6
+    },
+    {
+      "factor": 16,
+      "original": 5,
+      "shelter": 7
+    }
+  ],
+  "benchmarks": [
+    {
+      "nodes": 10000,
+      "correct": [
+        1149,
+        1150
+      ],
+      "gained": 3,
+      "lost": 2
+    },
+    {
+      "nodes": 20000,
+      "correct": [
+        1163,
+        1165
+      ],
+      "gained": 4,
+      "lost": 2
+    }
+  ]
+}
