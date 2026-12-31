@@ -2,9 +2,13 @@
 
 ## December 31, 2026
 
+### [Rook lifts and queen attacks](lifts/README.md)
+
+The [combined change](lifts/comparison.json) recovered the queen sacrifice at both benchmark budgets but lost another tactic twice. It scored 26/48 against default and lost all 16 games to full native Stockfish 19. The [384 verified games](lifts/series.json) across builds include 0 wins, 2 draws and 382 losses. [80 additional compositions](lifts/certified.json) bring the total to 16,667,698 distinct synthetic exercises. The [first different move in each pair](lifts/gaps.json) gives a new set of early decisions to investigate. No deployment. The next unused offset is 200.
+
 ### [Pawn cover for a king in the center](shelter/README.md)
 
-The [latest trial](shelter/matches.json) scored 26/48 against default and lost all 16 games to full native Stockfish 19. Across builds the [368 verified games](shelter/series.json) include 0 wins, 2 draws and 366 losses. A [quiet mate](shelter/mate.json) was gained but the change failed a new [queen sacrifice test](shelter/sacrifice.py). No deployment. The distinct synthetic total remains [16,667,618](races/WIDE.md). The next unused offset is 168.
+The [shelter trial](shelter/matches.json) scored 26/48 against default and lost all 16 games to full native Stockfish 19. Across builds the [368 verified games](shelter/series.json) include 0 wins, 2 draws and 366 losses. A [quiet mate](shelter/mate.json) was gained but the change failed a new [queen sacrifice test](shelter/sacrifice.py). No deployment. The distinct synthetic total remains [16,667,618](races/WIDE.md). The next unused offset at that point was 168.
 
 ### [King approaches and late move reductions](approach/README.md)
 

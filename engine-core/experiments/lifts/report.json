@@ -1,0 +1,207 @@
+{
+  "archive": {
+    "games": 384,
+    "wins": 0,
+    "draws": 2,
+    "losses": 382
+  },
+  "plies": 8857,
+  "short_mates": 0,
+  "avoidable": 2,
+  "delay": 1,
+  "matches": {
+    "lift-external": {
+      "plies": 1700,
+      "turns": [
+        718,
+        726
+      ],
+      "active": [
+        0,
+        7
+      ],
+      "opportunities": [
+        0,
+        8
+      ],
+      "played": [
+        0,
+        0
+      ]
+    },
+    "lift-default": {
+      "plies": 7157,
+      "turns": [
+        3195,
+        3194
+      ],
+      "active": [
+        2,
+        0
+      ],
+      "opportunities": [
+        6,
+        3
+      ],
+      "played": [
+        1,
+        1
+      ],
+      "identical": 5,
+      "first_changes": [
+        {
+          "round": 177,
+          "ply": 22,
+          "fen": "rnq1k1nr/p3bppp/2p5/8/3NpB2/2P5/PP3PPP/R2QK1NR b KQkq - 1 11",
+          "trial": "Qd7",
+          "control": "Nf6",
+          "points": 1.5
+        },
+        {
+          "round": 179,
+          "ply": 17,
+          "fen": "rn2k2r/p3qppp/1ppbpn2/3p1b2/2PP4/PQN1PN2/1P2BPPP/R1B1K2R w KQkq - 0 9",
+          "trial": "cxd5",
+          "control": "O-O",
+          "points": 1
+        },
+        {
+          "round": 180,
+          "ply": 19,
+          "fen": "r1b1k2r/pppnqpbp/3p1np1/8/5B2/2P1PN2/PP1NBPPP/R2Q1RK1 w kq - 6 10",
+          "trial": "Qc2",
+          "control": "a3",
+          "points": 1.5
+        },
+        {
+          "round": 181,
+          "ply": 19,
+          "fen": "r2qk1nr/ppp2ppp/2n2b2/3b4/3P4/P3BN1P/1P3PP1/RN1QKB1R w KQkq - 0 10",
+          "trial": "Be2",
+          "control": "Nc3",
+          "points": 0.5
+        },
+        {
+          "round": 183,
+          "ply": 20,
+          "fen": "rnb1k2r/3nbppp/1qp1p3/p2p4/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 b kq - 1 10",
+          "trial": "O-O",
+          "control": "Ba6",
+          "points": 0.5
+        },
+        {
+          "round": 184,
+          "ply": 19,
+          "fen": "r1b1kb1r/1p1np1p1/1q3n1p/pPpp1p2/P2P1B2/2P2N2/4PPPP/RN1QKB1R w KQkq - 2 10",
+          "trial": "Nbd2",
+          "control": "h3",
+          "points": 0.5
+        },
+        {
+          "round": 185,
+          "ply": 17,
+          "fen": "r2qk1nr/ppp2pp1/2nbb2p/3p4/3P4/P1N1PN1P/1P3PP1/R1BQKB1R w KQkq - 1 9",
+          "trial": "Bb5",
+          "control": "Qb3",
+          "points": 1.5
+        },
+        {
+          "round": 186,
+          "ply": 18,
+          "fen": "rnbq1rk1/4bppp/1pp1pn2/p2p4/3P4/PP1BPN1P/1BPN1PP1/R2QK2R b KQ - 1 9",
+          "trial": "Qc7",
+          "control": "Nbd7",
+          "points": 1.5
+        },
+        {
+          "round": 187,
+          "ply": 17,
+          "fen": "r1bqk2r/ppp1nppp/2n5/3pp3/4P3/3P1N2/PPPNBPPP/R1Q1K2R w KQ - 6 9",
+          "trial": "c3",
+          "control": "c4",
+          "points": 1.5
+        },
+        {
+          "round": 188,
+          "ply": 17,
+          "fen": "rn1qkb1r/ppp2ppp/4p3/3pP3/3Nn3/5b1P/PPPPQPP1/R1B1KB1R w KQkq - 0 9",
+          "trial": "gxf3",
+          "control": "Nxf3",
+          "points": 1
+        },
+        {
+          "round": 191,
+          "ply": 18,
+          "fen": "r1b1kb1r/1pqnppp1/2p2n1p/p2p4/P2P4/2P1PNP1/1PQ2PBP/RNB2RK1 b kq - 0 9",
+          "trial": "e6",
+          "control": "e5",
+          "points": 1
+        },
+        {
+          "round": 192,
+          "ply": 18,
+          "fen": "r1bqk2r/pp1nppbp/5np1/2Pp4/5B1P/1NP2N2/PPQ1PPP1/R3KB1R b KQkq - 4 9",
+          "trial": "O-O",
+          "control": "Ne4",
+          "points": 2
+        },
+        {
+          "round": 193,
+          "ply": 35,
+          "fen": "r1b2rk1/1pp2pp1/p1N4p/8/P7/2P1q3/1PQ1B1PP/R4RK1 w - - 0 18",
+          "trial": "Rf2",
+          "control": "Kh1",
+          "points": 1
+        },
+        {
+          "round": 194,
+          "ply": 18,
+          "fen": "r1b1k2r/pp3ppp/3Npn2/q1Pp4/1n6/8/PPPQPPPP/R3KBNR b KQkq - 2 9",
+          "trial": "Kf8",
+          "control": "Ke7",
+          "points": 1.5
+        },
+        {
+          "round": 195,
+          "ply": 17,
+          "fen": "r2qkb1r/2pb1ppp/p1pp4/4p3/3PP1n1/2N1BQ2/PPP2PPP/R3K1NR w KQkq - 1 9",
+          "trial": "dxe5",
+          "control": "O-O-O",
+          "points": 1
+        },
+        {
+          "round": 197,
+          "ply": 18,
+          "fen": "rn1qkb1r/1p3ppp/2p1pn2/p2p3b/2PP3N/3BP3/PPQN1PPP/R1B2RK1 b kq - 3 9",
+          "trial": "Bb4",
+          "control": "Bd6",
+          "points": 1
+        },
+        {
+          "round": 198,
+          "ply": 19,
+          "fen": "rn1qkb1r/pp2pp2/2p2pp1/8/2B5/8/PPPPQPPP/R1B1K2R w KQkq - 0 10",
+          "trial": "Qd3",
+          "control": "O-O",
+          "points": 1
+        },
+        {
+          "round": 199,
+          "ply": 17,
+          "fen": "rnbq1rk1/pp2b1pp/2pp4/4pp1n/2PP4/P1N1PP1N/1P4PP/R1BQKB1R w KQ - 1 9",
+          "trial": "Nf2",
+          "control": "f4",
+          "points": 0.5
+        },
+        {
+          "round": 200,
+          "ply": 17,
+          "fen": "r1b1k2r/1pp1bppp/p1nqpn2/8/P1B5/4PN2/1P1P1PPP/RNBQ1RK1 w kq - 1 9",
+          "trial": "d4",
+          "control": "Nc3",
+          "points": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "lift-external": {
+    "pgn": "3a1f0d45eb04963e48fbce039f83c07026b69f55b7434254e41d59810a35393e",
+    "games": 16,
+    "plies": 1700,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "lift-default": {
+    "pgn": "b1a47bc76c8dd9ff66ad013f9e7b931d377a64bd93841a0c523d49da8f4e2681",
+    "games": 48,
+    "plies": 7157,
+    "totals": [
+      15,
+      14,
+      19
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}
