@@ -2,9 +2,13 @@
 
 ## December 31, 2026
 
+### [King approaches and late move reductions](approach/README.md)
+
+The [latest 16 reference games](approach/approach-external.pgn) all ended in losses. [The cumulative record](approach/series.json) is 0 wins, 2 draws and 350 losses over 352 fully documented games against full native Stockfish 19. The trial scored 24½/48 against default, with just one pair changing the score. The guard found a defense to the short mating threat in round 79 but the position remained lost. No change to default or to the [16,667,618 distinct synthetic exercises](races/WIDE.md). Next available development offset 136.
+
 ### [Two visits or three in search](repetitions/README.md)
 
-The [latest paired trial](repetitions/matches.json) drew round 74 as White and lost 15 games against full native Stockfish 19. The [series](repetitions/series.json) now covers 336 fully documented games across builds, two draws and no wins. The patch scored 22.5/48 against default. Keep the default unchanged. The next development offset is 104.
+The [threefold trial](repetitions/matches.json) drew round 74 as White and lost 15 games against full native Stockfish 19. The [series](repetitions/series.json) now covers 336 fully documented games across builds, two draws and no wins. The patch scored 22.5/48 against default. Keep the default unchanged. The next development offset at this point was 104.
 
 An [audit](repetitions/summary.json) of 140 archived games identified 67 voluntary second visits in 38 games. [The screen](repetitions/analysis.json) confirms that the old search can score a forced mate as a draw on a second visit. The trial recognized the mate. It solved three fewer ordinary puzzles at 10,000 nodes and two more at 20,000. These are retests.
 

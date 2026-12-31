@@ -75,6 +75,13 @@ def report():
                                          trial=child.san(child.parse_uci(u)),
                                          control=child.san(child.parse_uci(v))))
             result[tag].update(identical=pairs-len(branches), first_differences=branches)
+    extra = load(HERE/'differences.json')
+    require(extra['reference'] == reference)
+    require(extra['source'] == actual['approach-default']['log_sha256'])
+    first_moves = result['approach-default']['first_differences']
+    for item, comparison in zip(first_moves, extra['comparisons'], strict=True):
+        require(all(item[k] == comparison[k] for k in item))
+        require([opt['choice'] for opt in comparison['forced']] == [item['trial'], item['control']])
     review = load(HERE/'tactics.json')
     require(review['source'] == actual['approach-external']['pgn_sha256'])
     require(review['turns'] == result['approach-external']['turns'][0])

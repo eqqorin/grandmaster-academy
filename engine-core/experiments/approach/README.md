@@ -38,17 +38,48 @@ The original game used Bc1. The trial chose Kxg6. That defends as long as possib
 
 From the repository root run `node engine-core/experiments/approach/defense.mjs` and compare the result with defense-check.json.
 
-## Completed matches awaiting original file transfer
+## Paired development results
 
-The [match plan](MATCH.md) fixed 32 opening pairs on offsets 104–135 before play. The reply build scored 0 wins, 0 draws and 16 losses against native Stockfish 19 at 150 ms per move, one thread each on the same logical CPU with full skill and no limiting. Against the default at 12,000 nodes it scored 17 wins, 15 draws and 16 losses. That gives 24½/48, with one pair ahead and 23 pairs level. Seventeen pairs had identical move lists with colors reversed. Only round 126 changed the score. The two knight choices in that pair were assessed at −633 and −630 cp for Black. The result does not establish a playing-strength improvement.
+**The trial scored 24½/48 against default and lost all 16 reference games.** The [pre-match commit](https://github.com/eqqorin/grandmaster-academy/commit/51ec4250cc179bc6daf02f0252dc05d582e916a9) fixes the inputs, schedule and comparison method. Each opening was played twice with colors reversed. The [independent replay](replay.json) covers all 8,889 plies including book moves. Keep the default as it is. The result provides no evidence of superiority or grounds for deployment.
 
-The independent replay on the original host checked 8,889 plies including book moves. The reference match had no zero-depth moves. The short mate audit found no available mate in one or two or avoidable mate within two across 641 Crownforge decisions. The original host disconnected after completing the audits and before transferring these game files.
+| Opponent | Opening offsets | Won | Drawn | Lost | Pairs ahead / level / behind |
+| --- | --- | ---: | ---: | ---: | --- |
+| [Full native Stockfish 19](approach-external.pgn) | 104–111 | 0 | 0 | 16 | 0 / 0 / 8 |
+| [Default Crownforge](approach-default.pgn) | 112–135 | 17 | 15 | 16 | 1 / 23 / 0 |
 
-| PGN on original host | Games | Plies | SHA-256 |
-| --- | ---: | ---: | --- |
-| approach-external.pgn | 16 | 1,546 | dcafa0973885f894cde39b88cd6ef5cf0231bdf24f1f8f2c144cc26670ab907c |
-| approach-default.pgn | 48 | 7,343 | 7f1373b9216465f2d548d3799cb5041e51f0ff9274fa986b2e08de849f3fa449 |
+The [match records](matches.json) show one thread per side on the same logical CPU at 150 ms per move against Stockfish, with the full network, maximum skill and no strength limiting or pondering. Measured median responses including overhead were 145.56 ms for Crownforge and 152.73 ms for Stockfish. Respectively 18 and 31 turns took at least 300 ms. No time forfeits or zero-depth moves. The internal games used 12,000 nodes per move.
 
-The [complete attached series](../repetitions/series.json) currently covers 336 games, 0 wins, 2 draws and 334 losses. Including the 16 newly replayed reference games brings the total to 352 with 0 wins, 2 draws and 350 losses. Keep older games without full manifests separate. The count remains 16,667,618 distinct synthetic exercises. Do not repeat this schedule in place of recovering the original files. Next development offsets 136–255.
+The [tactical audit](tactics.json) found no available mate in one or two among 641 Crownforge decisions after the openings and no moves allowing avoidable mate within two. On one occasion an alternative at the six-ply checkpoint could have delayed a mate past three moves. Among the external games, all 11 [nearby-king opportunities](report.json) belonged to the reference side. In the internal games 72 of 138 belonged to the trial. These counts describe actual board positions. They do not count internal search nodes.
 
-The [screen verifier](verify.py) recreates and checks each scratch source and the tactical results. With offline Rust 1.101.0, the locked dependencies, wasm32-unknown-unknown, wasm-bindgen 0.2.100, Python chess 1.11.2 and Node, use `bash engine-core/experiments/approach/build.sh "$(mktemp -d)"` from the repository root to reproduce the screen. [The paired runner](match.py) uses separate play and audit modes. Keep the draft and live site unchanged.
+### The only scoring difference
+
+Seventeen of the 24 internal pairs had identical move lists in both colors. In the remaining seven, the first differing move came at ply 103 or later. The [review](differences.json) tests both options at each first divergence. Only round 126 changed the score. Crownforge with the change drew as Black and won as White. The trial played 74…Ne5, where the unchanged engine played 74…Nh6. At 1.2 million requested nodes the reference gave the two choices −633 and −630 cp from Black's perspective. The three-point difference does not explain the result. White converted the ending after Nh6, while after Ne5 the unchanged White engine could not convert a queen against a knight and pawn before the fifty-move draw. This is one development pair.
+
+The [updated series](series.json) has 352 fully documented games across builds and budgets against full native Stockfish 19, with 0 wins, 2 draws and 350 losses. The older 64 games with incomplete manifests remain separate. Offsets 136–255 remain available. These games and the probes above add no new synthetic exercises.
+
+## Reproduction
+
+Use the repository root, Python with chess 1.11.2 and Node. The first checks need no playing binaries. The source verification rebuilds scratch source trees from 41c5b8e. Only the individual replays or fresh builds require the corresponding native tools.
+
+```bash
+set -euo pipefail
+A=engine-core/experiments/approach
+D=$(mktemp -d)
+node "$A/defense.mjs" | cmp - "$A/defense-check.json"
+python3 "$A/verify.py" | cmp - "$A/check.json"
+node "$A/../races/replay.mjs" --approach | cmp - "$A/replay.json"
+node "$A/../races/tactics.mjs" --approach | cmp - "$A/tactics.json"
+python3 "$A/report.py" | cmp - "$A/report.json"
+
+# With the original reference binary, check the PGNs and manifests again.
+python3 "$A/differences.py" "$REFERENCE" > "$D/differences.json"
+python3 "$A/match.py" "$A" "$REFERENCE" --audit "$D/audit"
+for f in matches series verified; do cmp "$A/$f.json" "$D/audit/$f.json"; done
+
+# Offline builds and benchmark screens. No new matches.
+bash "$A/build.sh" "$D"
+cmp "$A/ordering.txt" "$D/trace.log"
+cmp "$A/pruning.txt" "$D/detail.log"
+```
+
+The [build script](build.sh) requires an offline Cargo cache, the wasm32-unknown-unknown target and wasm-bindgen 0.2.100. The original machine used Rust 1.101.0 and native CPU optimization. Fresh binary hashes can vary. The script checks the exact earlier test failure separately. Only the [reply-only build](screen.json) entered the paired test. The default engine, original regression expectations and live site stay unchanged.
