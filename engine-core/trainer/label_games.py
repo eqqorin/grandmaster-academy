@@ -20,16 +20,22 @@ RECORDS = ("baseline", "response", "select", "shelter", "blend", "allsearch",
            "combined", "pulse-time", "bridge-time")
 
 
-def trajectories():
+EXTRA = ("residual/delta-internal", "residual/twin-internal",
+         "expansion/delta-clock", "expansion/screen", "expansion/root-retreat",
+         "expansion/retreat-time", "expansion/complete-control")
+
+
+def trajectories(records=RECORDS):
     groups = defaultdict(list)
-    for name in RECORDS:
+    for name in records:
         folder = CORE / "experiments"
-        if name != "baseline":
+        if name != "baseline" and "/" not in name:
             folder /= "search"
         with (folder / (name + ".pgn")).open() as stream:
             while (game := chess.pgn.read_game(stream)) is not None:
-                if game.errors or not all(game.headers[side].startswith("gma-engine-")
-                                          for side in ("White", "Black")):
+                if (game.errors or game.board().fen() != chess.STARTING_FEN or
+                        not all(game.headers[side].startswith("gma-engine-")
+                                for side in ("White", "Black"))):
                     raise ValueError("Expected only legal Crownforge self-play")
                 board = game.board()
                 moves = list(game.mainline_moves())
@@ -41,7 +47,7 @@ def trajectories():
     return groups
 
 
-def candidates(games, seed):
+def candidates(games, seed, branches=0):
     rng = Random(seed)
     seen = set()
     for fen, line in games:
@@ -55,12 +61,14 @@ def candidates(games, seed):
                     seen.add(key)
                     yield b.copy(stack=False)
                     # Sample sibling moves to cover positions both engines avoided.
-                    if rng.random() < .7:
+                    if branches or rng.random() < .7:
                         other = sorted((m for m in b.legal_moves if m != move and
                                        not m.promotion and not b.is_capture(m)), key=chess.Move.uci)
-                        if other:
+                        choices = (rng.sample(other, min(len(other), branches)) if branches
+                                   else [rng.choice(other)] if other else [])
+                        for alternative in choices:
                             child = b.copy(stack=False)
-                            child.push(rng.choice(other))
+                            child.push(alternative)
                             if not child.is_check() and not child.is_game_over():
                                 yield child
             b.push(move)
@@ -83,14 +91,14 @@ def settled(board, info):
 
 
 def label_chunk(args):
-    binary, nodes, groups = args
+    binary, nodes, groups, branches = args
     result = []
     with chess.engine.SimpleEngine.popen_uci(str(binary), timeout=60) as engine:
         configure(engine, True)
         for group_id, games in groups:
             token = object()
             rows = []
-            for b in candidates(games, group_id):
+            for b in candidates(games, group_id, branches):
                 info = engine.analyse(b, chess.engine.Limit(nodes=nodes), game=token)
                 row = settled(b, info)
                 if row:
@@ -99,31 +107,76 @@ def label_chunk(args):
     return result
 
 
+def partition(group):
+    return "test" if group % 10 == 0 else "valid" if group % 10 == 1 else "train"
+
+
+def canonical_input(b):
+    return b.board_fen() if b.turn else b.mirror().board_fen()
+
+
+def extend(rows, keys, binary, args):
+    """Require the original partition assignment and compatible teacher labels."""
+    header, *samples, footer = rows
+    expected = dict(teacher=binary, nodes=args.nodes, seed=args.seed, openings=keys)
+    if header != expected or not footer.get("complete"):
+        raise ValueError("Mismatched or incomplete original labels")
+    counts = defaultdict(int)
+    seen = set()
+    for part, group, fen, cp in samples:
+        if not 0 <= group < len(keys) or part != partition(group) or abs(cp) > 700:
+            raise ValueError("Invalid original label")
+        b = chess.Board(fen)
+        key = canonical_input(b)
+        if key in seen or not b.is_valid() or b.is_check() or len(b.piece_map()) < 7:
+            raise ValueError("Invalid or duplicate original input")
+        seen.add(key)
+        counts[part] += 1
+    if counts != footer["counts"] or len(counts) != 3:
+        raise ValueError("Incomplete original partitions")
+    return samples, seen, counts
+
+
 def make_labels(args):
     groups = trajectories()
     keys = sorted(groups)
     Random(args.seed).shuffle(keys)
-    work = [(i, groups[key]) for i, key in enumerate(keys)]
-    print(f"{len(keys)} openings, {sum(map(len, groups.values()))} games", flush=True)
-    chunks = [(args.teacher.resolve(), args.nodes, work[i:i + 3]) for i in range(0, len(work), 3)]
-    args.out.parent.mkdir(exist_ok=True, parents=True)
-    seen = set()
-    counts = defaultdict(int)
     with args.teacher.open("rb") as file:
         binary = file_digest(file, "sha256").hexdigest()
+    initial, seen, counts = [], set(), defaultdict(int)
+    offset = 0
+    if args.extend:
+        with args.extend.open() as file:
+            initial, seen, counts = extend(map(json.loads, file), keys, binary, args)
+        groups = trajectories(EXTRA)
+        if not groups or set(groups).intersection(keys):
+            raise ValueError("Expansion must use distinct opening groups")
+        more = sorted(groups)
+        Random(args.seed + 1).shuffle(more)
+        offset = len(keys)
+        keys.extend(more)
+    work = [(i, groups[key]) for i, key in enumerate(keys) if i >= offset]
+    print(f"{len(work)} openings, {sum(map(len, groups.values()))} games", flush=True)
+    chunks = [(args.teacher.resolve(), args.nodes, work[i:i + 3], args.branches)
+              for i in range(0, len(work), 3)]
+    args.out.parent.mkdir(exist_ok=True, parents=True)
     with args.out.open("x") as stream, ProcessPoolExecutor(max_workers=args.jobs) as pool:
         meta = dict(teacher=binary, nodes=args.nodes, seed=args.seed, openings=keys)
+        if args.extend:
+            meta.update(original_groups=offset, branches=args.branches)
         print(json.dumps(meta), file=stream, flush=True)
+        for row in initial:
+            print(json.dumps(row), file=stream)
         for chunk in pool.map(label_chunk, chunks):
             for group, rows in chunk:
                 for fen, cp in rows:
                     b = chess.Board(fen)
                     # Exclude duplicates including vertical reflections with opposite colors.
-                    canonical = b.board_fen() if b.turn else b.mirror().board_fen()
+                    canonical = canonical_input(b)
                     if canonical in seen:
                         continue
                     seen.add(canonical)
-                    part = "test" if group % 10 == 0 else "valid" if group % 10 == 1 else "train"
+                    part = partition(group)
                     counts[part] += 1
                     print(json.dumps([part, group, fen, cp]), file=stream)
             stream.flush()
@@ -140,7 +193,11 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=62471)
     p.add_argument("--nodes", type=int, default=3200)
     p.add_argument("--jobs", type=int, default=3)
+    p.add_argument("--extend", type=Path, help="Keep original quiet labels and add disjoint self-play")
+    p.add_argument("--branches", type=int, default=0, help="Alternative moves per new position")
     args = p.parse_args()
+    if not 0 <= args.branches <= 32 or bool(args.extend) != bool(args.branches):
+        p.error("Set --extend and --branches 1..32 together")
     if args.nodes < 1 or not 1 <= args.jobs <= 16:
         p.error("Expected a positive node count and 1 to 16 jobs")
     make_labels(args)

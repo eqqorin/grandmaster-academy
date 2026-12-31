@@ -8,6 +8,7 @@ import chess
 
 from archive_match import archive
 from match_report import report
+from research_openings import exclude, fingerprint
 from gauntlet import BOOK, configure, digest, play, suite, summarize
 
 
@@ -20,6 +21,26 @@ class Stub:
 
 
 class TestGauntlet(unittest.TestCase):
+    def test_synthetic_book_and_exclusions(self):
+        first = BOOK.read_text().split('[Event')[1]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'openings.pgn'
+            path.write_text('[Event' + first)
+            _, b = suite(0, 1, path)[0]
+            self.assertEqual(b, suite(0, 1)[0][1])
+            prior = exclude([path])
+            self.assertIn(fingerprint(b), prior)
+            for _ in range(8):
+                b.pop()
+            self.assertIn(fingerprint(b), prior)
+            self.assertEqual(len(prior), 2)
+            path.write_text(path.read_text() * 2)
+            with self.assertRaisesRegex(ValueError, 'duplicate'):
+                suite(0, 2, path)
+            path.write_text(path.read_text().replace('WhiteCP', 'Missing'))
+            with self.assertRaisesRegex(ValueError, 'Invalid'):
+                suite(0, 1, path)
+
     def test_reference_must_be_unlimited_and_at_maximum(self):
         settings = {}
         options = {
@@ -68,7 +89,7 @@ class TestGauntlet(unittest.TestCase):
 
     def test_archive_rejects_inconsistent_results_or_colors(self):
         index, opening = suite(0, 1)[0]
-        header = dict(book_sha256=digest(BOOK), pairs=1, offset=0, engine_sha256=['a','b'], nodes=1000)
+        header = dict(book_sha256=digest(BOOK), pairs=1, offset=0, jobs=1, engine_sha256=['a','b'], nodes=1000)
         row = dict(index=index, opening=' '.join(m.uci() for m in opening.move_stack),
                    engines=['A','B'], games=[])
         for white in (0, 1):
@@ -85,6 +106,14 @@ class TestGauntlet(unittest.TestCase):
 
             write_log()
             self.assertEqual(archive(path).count('[Event '), 2)
+            alternate = Path(folder) / 'alternate.pgn'
+            alternate.write_text(BOOK.read_text() + '\n')
+            with self.assertRaisesRegex(ValueError, 'Wrong opening'):
+                report(path, alternate)
+            header.update(book_sha256=digest(alternate))
+            write_log()
+            self.assertEqual(report(path, alternate)['draws'], 2)
+            header.update(book_sha256=digest(BOOK))
             header.update(nodes=None, ms=100, jobs=1, full_reference=True)
             row['engines'][1] = 'Stockfish 19'
             row['reference'] = dict(name='Stockfish 19', network='reference.nnue', ponder=False,

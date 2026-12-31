@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Search cost, pressure and larger training sets](expansion/README.md)
+
+This study isolates faster static exchange evaluation, adaptive late and null-move reductions, king safety, mobility and an expanded neural training corpus.
+
 ### [Residual learning and selective search](residual/README.md)
 
 A separate, opt-in 32-unit network learns small corrections to the classical evaluation from archived engine games. The study also tests razoring and ProbCut. Its training and match commands run offline.

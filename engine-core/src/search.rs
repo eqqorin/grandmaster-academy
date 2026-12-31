@@ -11,6 +11,9 @@ use std::sync::{
     LazyLock,
 };
 
+#[cfg(feature = "trend-pruning")]
+mod trend;
+
 pub const ENGINE_ID: &str = env!("GMA_ENGINE_ID");
 const NULL_REDUCTION: u8 = 3;
 const MAX_EXTENSIONS: u8 = 8;
@@ -84,6 +87,8 @@ struct Frame {
     pv: Vec<Move>,
     killers: [u16; 2],
     quiets: Vec<u16>,
+    #[cfg(feature = "trend-pruning")]
+    snapshot: trend::Snapshot,
     // A null move has no reply context. A promotion changes the piece type.
     #[cfg(feature = "reply-ordering")]
     previous: Option<usize>,
@@ -247,9 +252,7 @@ impl Board {
 
     /// Force this particular first capture, including EP or underpromotion.
     pub(crate) fn exchange(&self, mv: Move, captured: usize) -> i32 {
-        let mut child = *self;
-        let _ = child.make_move(mv);
-        VALUE[captured] + promotion_gain(mv) - child.see(mv.to)
+        self.swap_score(mv, captured)
     }
 
     fn null_child(&self) -> Self {
@@ -412,7 +415,7 @@ impl<'a> Search<'a> {
         drive_to_edge(b)
             .or_else(|| self.nnue.score(b))
             .unwrap_or_else(|| {
-                let base = self.evaluator.evaluate(b);
+                let base = self.evaluator.search_score(b);
                 #[cfg(gma_residual)]
                 if base.abs() <= 700 {
                     // Half gain selected on disjoint validation openings.
@@ -662,6 +665,16 @@ impl<'a> Search<'a> {
             && b.has_non_pawn_material()
             && b.half < 90;
         let estimate = selective.then(|| self.evaluate(b));
+        #[cfg(feature = "trend-pruning")]
+        let progress = {
+            let current = trend::Snapshot::new(b, estimate);
+            self.frames[ply].snapshot = current;
+            if ply >= 2 && self.null_floor.is_none() {
+                current.trend(self.frames[ply - 2].snapshot)
+            } else {
+                0
+            }
+        };
         // Reverse futility at the frontier. Preserve stalemate and avoid
         // pruning check evasions, mate windows or pawn zugzwangs.
         let rich = (b.occ[0] | b.occ[1]).count_ones() >= 12;
@@ -701,16 +714,22 @@ impl<'a> Search<'a> {
         }
         // Never pass in check, in a PV, in pawn endings, near mate,
         // in stalemate or inside another hypothetical pass.
+        #[cfg(feature = "trend-pruning")]
+        let pass = estimate.and_then(|v| trend::null_reduction(b, depth, v - beta, progress));
+        #[cfg(not(feature = "trend-pruning"))]
+        let pass = estimate.map(|v| {
+            NULL_REDUCTION
+                + u8::from(
+                    cfg!(feature = "adaptive-pruning") && depth >= 6 && rich && v - beta >= 180,
+                )
+        });
         if depth > NULL_REDUCTION
+            && pass.is_some()
             && self.null_floor.is_none()
             && estimate.is_some_and(|v| v >= beta)
             && (b.free_push() || first_legal(b).is_some())
         {
-            // Larger surplus permits a shorter scout. Do not reduce sparse endings further.
-            let surplus = estimate.unwrap_or(beta) - beta;
-            let extra = u8::from(
-                cfg!(feature = "adaptive-pruning") && depth >= 6 && rich && surplus >= 180,
-            );
+            let reduction = pass.unwrap_or(NULL_REDUCTION);
             self.null_floor = Some(self.path.len());
             #[cfg(feature = "reply-ordering")]
             {
@@ -719,7 +738,7 @@ impl<'a> Search<'a> {
             self.nnue.push();
             let probe = self.negamax(
                 &mut b.null_child(),
-                depth - 1 - NULL_REDUCTION - extra,
+                depth - 1 - reduction,
                 ply + 1,
                 -beta,
                 1 - beta,
@@ -754,25 +773,28 @@ impl<'a> Search<'a> {
         let mut best_move = 0;
         self.frames[ply].quiets.clear();
         let mut legal = 0usize;
+        let mut quiet_checks = None;
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
             let mv = candidate.mv;
-            let undo = self.nnue.make_move(b, mv);
-            if b.checked(1 - b.side) {
-                self.nnue.unmake_move(b, undo);
-                continue;
-            }
-            let advanced = mv.kind == P && (if b.side == 1 { mv.to >= 40 } else { mv.to < 24 });
-            if selective
+            let advanced = mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 });
+            let trim = selective
                 && depth <= 3
                 && best > -MATE_BOUND
                 && candidate.quiet
                 && candidate.priority < protected_priority
                 && !advanced
                 && (self.frames[ply].quiets.len() >= 3 + usize::from(depth).pow(2)
-                    || estimate.is_some_and(|v| v + 140 * i32::from(depth) < alpha))
-                && !b.in_check()
+                    || estimate.is_some_and(|v| v + 140 * i32::from(depth) < alpha));
+            if trim
+                && !quiet_checks
+                    .get_or_insert_with(|| crate::movegen::QuietChecks::new(b))
+                    .possible(mv)
             {
+                continue;
+            }
+            let undo = self.nnue.make_move(b, mv);
+            if b.checked(1 - b.side) || (trim && !b.in_check()) {
                 self.nnue.unmake_move(b, undo);
                 continue;
             }
@@ -797,6 +819,12 @@ impl<'a> Search<'a> {
                     && !b.in_check()
                 {
                     let normal = REDUCTIONS[depth as usize][legal.min(255)];
+                    #[cfg(feature = "trend-pruning")]
+                    let normal = if !pv_node && self.null_floor.is_none() {
+                        trend::reduction(normal, depth, legal, candidate.priority, progress)
+                    } else {
+                        normal
+                    };
                     // Keep promising replies deep. Reduce late, consistently
                     // unsuccessful quiet moves only outside the principal line.
                     if !cfg!(feature = "adaptive-pruning") {

@@ -5,6 +5,9 @@ use crate::{
     movegen::{attacks, pop},
 };
 
+#[cfg(feature = "pressure-eval")]
+pub mod pressure;
+
 pub const MAX_PHASE: i32 = 24;
 const PHASE: [i32; 6] = [0, 1, 1, 2, 4, 0];
 const FILE_A: u64 = 0x0101010101010101;
@@ -226,6 +229,15 @@ const DANGER_TABLE: [i32; 33] = {
 };
 
 fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
+    activity_with(b, p, emit, |_, _, _| {})
+}
+
+fn activity_with(
+    b: &Board,
+    p: Pawns,
+    emit: &mut impl FnMut(usize, i32),
+    mut record: impl FnMut(usize, usize, u64),
+) -> i32 {
     let occ = b.occ[0] | b.occ[1];
     let mut phase = 0;
     for c in 0..2 {
@@ -275,6 +287,7 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
                     continue;
                 }
                 let mask = attacks(kind, sq, occ);
+                record(c, kind, mask);
                 let destinations = (mask & safe).count_ones() as i32;
                 mobility += destinations;
                 if cfg!(feature = "positional-trial") && matches!(kind, N | B) && destinations <= 1
@@ -335,6 +348,14 @@ impl Default for Evaluator {
 }
 impl Evaluator {
     pub fn evaluate(&mut self, b: &Board) -> i32 {
+        self.cached::<false>(b)
+    }
+
+    pub fn search_score(&mut self, b: &Board) -> i32 {
+        self.cached::<true>(b)
+    }
+
+    fn cached<const SEARCH: bool>(&mut self, b: &Board) -> i32 {
         let entry = &mut self.cache[b.pawn_key as usize & (SLOTS - 1)];
         if !entry.valid || entry.key != b.pawn_key {
             let mut score = Weight::default();
@@ -347,7 +368,15 @@ impl Evaluator {
             };
         }
         let mut score = entry.score;
-        let phase = activity(b, entry.info, &mut |i, n| score.add(PARAMS.weights[i], n));
+        let mut emit = |i, n| score.add(PARAMS.weights[i], n);
+        #[cfg(feature = "pressure-eval")]
+        if SEARCH {
+            let mut map = pressure::Coverage::init(b, entry.info);
+            let phase = activity_with(b, entry.info, &mut emit, |c, k, a| map[c].add(k, a));
+            let base = sign(b.side) * score.tapered(phase).clamp(-28000, 28000);
+            return pressure::adjust(b, base, phase, &map);
+        }
+        let phase = activity(b, entry.info, &mut emit);
         sign(b.side) * score.tapered(phase).clamp(-28000, 28000)
     }
 }

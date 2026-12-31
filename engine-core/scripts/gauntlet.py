@@ -21,16 +21,17 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def suite(offset, count):
+def suite(offset, count, book=BOOK):
     starts, seen = [], set()
-    with BOOK.open() as stream:
+    with book.open() as stream:
         while len(starts) < offset + count:
             game = chess.pgn.read_game(stream)
             if game is None:
                 raise ValueError('Not enough distinct openings')
             board = game.end().board()
-            if (game.errors or len(board.move_stack) != 16 or board.is_game_over() or
-                    board.is_check() or board.board_fen() in seen):
+            if (game.errors or game.board().fen() != chess.STARTING_FEN
+                    or len(board.move_stack) != 16 or board.is_game_over() or board.is_check()
+                    or board.board_fen() in seen or abs(int(game.headers.get('WhiteCP', '999'))) > 35):
                 raise ValueError('Invalid or duplicate opening')
             seen.add(board.board_fen())
             starts.append(board)
@@ -132,6 +133,7 @@ def main():
     parser.add_argument('opponent', type=Path)
     parser.add_argument('--full-reference', action='store_true',
                         help='Require maximum Stockfish skill, no strength limit and timed play')
+    parser.add_argument('--book', type=Path, default=BOOK, help='Verified eight-move PGN suite')
     parser.add_argument('--pairs', type=int, required=True)
     parser.add_argument('--offset', type=int, default=0, help='Zero-based opening index')
     parser.add_argument('--jobs', type=int, default=1)
@@ -150,14 +152,14 @@ def main():
     hashes = list(map(digest, args.binaries))
     if hashes[0] == hashes[1]:
         parser.error('Identical UCI binaries')
-    starts = suite(args.offset, args.pairs)
+    starts = suite(args.offset, args.pairs, args.book)
     rows = []
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open('x') as stream, ThreadPoolExecutor(args.jobs) as pool:
         def emit(row):
             print(json.dumps(row, separators=(',', ':')), file=stream, flush=True)
         emit(dict(pairs=args.pairs, offset=args.offset, jobs=args.jobs, nodes=args.nodes,
-                  ms=args.ms, full_reference=args.full_reference, book_sha256=digest(BOOK), engine_sha256=hashes))
+                  ms=args.ms, full_reference=args.full_reference, book_sha256=digest(args.book), engine_sha256=hashes))
         for row in pool.map(lambda opening: paired(args, opening), starts):
             rows.append(row)
             emit(row)

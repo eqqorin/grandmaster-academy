@@ -28,39 +28,74 @@ def features(fen):
     return ids, 1 if b.turn else -1
 
 
+def sparse_row(ids):
+    """At most 32 occupied squares. 768 is a padding column discarded at expansion."""
+    if len(ids) > 32 or any(i < 0 or i >= 768 for i in ids):
+        raise ValueError("Invalid piece features")
+    return np.asarray(ids + (768,) * (32 - len(ids)), dtype=np.int16).tobytes()
+
+
+def batch(rows):
+    x = torch.zeros((len(rows), 769), dtype=torch.float32)
+    x.scatter_(1, rows.long(), 1.)
+    return x[:, :768].contiguous()
+
+
 def load(path, probe):
+    # Stream JSON instead of retaining nested objects. Dict insertion order
+    # keeps the deduplication keys aligned with the scores and partitions.
+    inputs, targets, raw = {}, [], []
+    groups, partitions = {}, {"train": [], "valid": [], "test": []}
     with path.open() as stream:
-        header, *rows, footer = map(json.loads, stream)
-    if not footer.get("complete") or len(set(header["openings"])) != len(header["openings"]):
+        header = json.loads(next(stream))
+        footer = None
+        for line in stream:
+            row = json.loads(line)
+            if footer is not None:
+                raise ValueError("Extra rows after footer")
+            if isinstance(row, dict):
+                footer = row
+                continue
+            part, group, fen, cp = row
+            if (not 0 <= group < len(header["openings"]) or part not in partitions
+                    or groups.setdefault(group, part) != part):
+                raise ValueError("Bad group or training and evaluation overlap")
+            ids, side = features(fen)
+            key = sparse_row(ids)
+            if key in inputs or not -700 <= cp <= 700:
+                raise ValueError("Invalid or duplicate input")
+            partitions[part].append(len(inputs))
+            inputs[key] = None
+            raw.append(fen)
+            targets.append(cp * side)
+    if (not footer or not footer.get("complete") or
+            len(set(header["openings"])) != len(header["openings"])):
         raise ValueError("Incomplete set of opening groups")
-    groups, seen, partitions = {}, set(), {"train": [], "valid": [], "test": []}
-    inputs, targets, raw = [], [], []
-    for part, group, fen, cp in rows:
-        if not (0 <= group < len(header["openings"])) or groups.setdefault(group, part) != part:
-            raise ValueError("Bad group or training and evaluation overlap")
-        ids, side = features(fen)
-        if ids in seen or not -700 <= cp <= 700:
-            raise ValueError("Invalid or duplicate input")
-        seen.add(ids)
-        partitions[part].append(len(inputs))
-        inputs.append(ids)
-        raw.append(fen)
-        targets.append(cp * side)
     if any(not ids or footer["counts"][k] != len(ids) for k, ids in partitions.items()):
         raise ValueError("Empty or incomplete partition")
-    text = "\n".join(raw) + "\n"
-    scores = subprocess.run([str(probe.resolve())], input=text, text=True, check=True,
-                            stdout=subprocess.PIPE).stdout.splitlines()
-    if len(scores) != len(inputs):
-        raise ValueError("Incomplete evaluator output")
-    base, corrections = zip(*(map(int, line.split()) for line in scores))
-    if any(corrections):
-        raise ValueError("Use the default eval_probe without a correction")
-    x = np.zeros((len(inputs), 768), dtype=np.float32)
-    for i, ids in enumerate(inputs):
-        x[i, list(ids)] = 1.
+    x = np.empty((len(inputs), 32), dtype=np.int16)
+    for i, key in enumerate(inputs):
+        x[i] = np.frombuffer(key, dtype=np.int16)
+    del inputs
+    base = []
+    for start in range(0, len(raw), 8192):
+        chunk = raw[start:start+8192]
+        text = "\n".join(chunk) + "\n"
+        scores = subprocess.run([str(probe.resolve())], input=text, text=True, check=True,
+                                stdout=subprocess.PIPE).stdout.splitlines()
+        if len(scores) != len(chunk):
+            raise ValueError("Incomplete evaluator output")
+        for line in scores:
+            value, correction = map(int, line.split())
+            if correction:
+                raise ValueError("Use the default eval_probe without a correction")
+            base.append(value)
     return (torch.from_numpy(x), torch.tensor(base, dtype=torch.float32),
             torch.tensor(targets, dtype=torch.float32), partitions, raw)
+
+
+def infer(model, rows):
+    return torch.cat([model(batch(chunk)) for chunk in rows.split(2048)])
 
 
 def integer(x, scale, bound):
@@ -117,7 +152,7 @@ def train(args):
     for epoch in range(1, args.epochs + 1):
         order = train_ids[torch.randperm(len(train_ids))]
         for ids in order.split(512):
-            adj = model(x[ids]) * active[ids]
+            adj = model(batch(x[ids])) * active[ids]
             y = base[ids] + adj
             error = (torch.sigmoid(y*K) - torch.sigmoid(truth[ids]*K)).square().mean()
             loss = error + .015 * (adj / 200).square().mean()
@@ -125,14 +160,14 @@ def train(args):
             loss.backward()
             optimizer.step()
         with torch.no_grad():
-            score = errors(base[valid] + model(x[valid])*active[valid], truth[valid])["expected_score_mse"]
+            score = errors(base[valid] + infer(model, x[valid])*active[valid], truth[valid])["expected_score_mse"]
             if score < best:
                 best, chosen = score, epoch
                 state = {k: v.detach().clone() for k, v in model.state_dict().items()}
             print("epoch", epoch, "validation", score, flush=True)
     model.load_state_dict(state)
     with torch.no_grad():
-        delta = model(x)
+        delta = infer(model, x)
         # Select the attenuation on validation groups only. Rust signed
         # integer division truncates toward zero, including negative values.
         def adjusted(ids, gain):

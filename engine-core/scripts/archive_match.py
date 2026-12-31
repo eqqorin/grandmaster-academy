@@ -54,14 +54,14 @@ def replay(header, pair, game, opening):
     return str(pgn)
 
 
-def archive(path):
+def archive(path, book=BOOK):
     with path.open() as stream:
         header, *pairs, footer = [json.loads(line) for line in stream]
-    if header['book_sha256'] != digest(BOOK) or len(pairs) != header['pairs'] or not pairs:
+    if header['book_sha256'] != digest(book) or len(pairs) != header['pairs'] or not pairs:
         raise ValueError('Wrong opening suite or incomplete match')
     if footer != {'complete': True, **summarize(pairs)}:
         raise ValueError('Missing or inconsistent summary')
-    starts = suite(header['offset'], header['pairs'])
+    starts = suite(header['offset'], header['pairs'], book)
     records = []
     for row, (index, opening) in zip(pairs, starts):
         if (row['index'] != index or row['opening'] != ' '.join(m.uci() for m in opening.move_stack)
@@ -78,7 +78,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('log', type=Path)
     parser.add_argument('out', type=Path)
+    parser.add_argument('--book', type=Path, default=BOOK)
     args = parser.parse_args()
-    games = archive(args.log)
+    games = archive(args.log, args.book)
     with args.out.open('x') as stream:
         stream.write(games)

@@ -1,3 +1,4 @@
+mod swaps;
 use crate::{board::*, Move};
 
 const DIR: [(i32, i32); 8] = [
@@ -99,6 +100,37 @@ pub(crate) fn pop(bits: &mut u64) -> usize {
     let i = bits.trailing_zeros();
     *bits &= *bits - 1;
     i as usize
+}
+
+// A conservative prefilter for quiet moves at non-check nodes. A quiet
+// check must land on a direct checking square, move a first blocker off
+// a ray, or castle. Suspects still go through the exact post-move test.
+pub(crate) struct QuietChecks {
+    direct: [u64; 6],
+    blockers: u64,
+}
+impl QuietChecks {
+    pub(crate) fn new(b: &Board) -> Self {
+        let king = b.pieces[1 - b.side][K].trailing_zeros() as usize;
+        let occ = b.occ[0] | b.occ[1];
+        let diagonal = slides(king, occ, 4..8);
+        let straight = slides(king, occ, 0..4);
+        Self {
+            direct: [
+                PAWNS[1 - b.side][king],
+                KNIGHTS[king],
+                diagonal,
+                straight,
+                diagonal | straight,
+                u64::MAX,
+            ],
+            blockers: (diagonal | straight) & b.occ[b.side],
+        }
+    }
+    #[inline]
+    pub(crate) fn possible(&self, mv: Move) -> bool {
+        self.blockers & (1 << mv.from) != 0 || self.direct[mv.kind] & (1 << mv.to) != 0
+    }
 }
 
 impl Board {
@@ -272,5 +304,50 @@ impl Board {
             }
         });
         nodes
+    }
+}
+
+#[cfg(test)]
+mod quiet_tests {
+    use super::*;
+    use crate::search::victim;
+
+    #[test]
+    fn prefilter_keeps_all_legal_quiet_checks() {
+        let mut count = 0;
+        let mut skipped = 0;
+        let mut check = |b: &Board| {
+            assert!(!b.checked(1 - b.side));
+            let hints = QuietChecks::new(b);
+            b.pseudo_moves(|mv| {
+                if victim(b, mv).is_some() || mv.promote != 0 {
+                    return;
+                }
+                let mut child = *b;
+                let _ = child.make_move(mv);
+                if !child.checked(b.side) && child.in_check() {
+                    assert!(hints.possible(mv), "{} {}", b.to_fen(), mv.uci());
+                    count += 1;
+                }
+                if !hints.possible(mv) {
+                    skipped += 1;
+                }
+            });
+        };
+        for fen in [
+            "5k2/8/8/8/8/8/8/4K2R w K -",
+            "4k3/8/8/8/4N3/8/8/K3R3 w - -",
+            "4k3/8/3P4/8/8/8/5B2/4K3 w - -",
+            "r3k2r/8/8/3pP3/8/8/8/R3K2R b KQkq -",
+            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+        ] {
+            let mut b = Board::from_fen(fen).unwrap();
+            check(&b);
+            b.children(|_, one| {
+                check(one);
+                one.children(|_, two| check(two));
+            });
+        }
+        assert!(count > 100 && skipped > 1000);
     }
 }

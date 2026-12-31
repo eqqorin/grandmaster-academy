@@ -5,11 +5,12 @@ from pathlib import Path
 from statistics import median
 
 from archive_match import archive
+from gauntlet import BOOK
 
 
-def report(path):
+def report(path, book=BOOK):
     # Refuse incomplete games, illegal moves, incorrect colors or false scores.
-    archive(path)
+    archive(path, book)
     with path.open() as stream:
         header, *rows, summary = [json.loads(line) for line in stream]
     timings = [[], []]
@@ -46,4 +47,6 @@ def report(path):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('log', type=Path)
-    print(json.dumps(report(parser.parse_args().log), indent=2, allow_nan=False))
+    parser.add_argument('--book', type=Path, default=BOOK)
+    args = parser.parse_args()
+    print(json.dumps(report(args.log, args.book), indent=2, allow_nan=False))

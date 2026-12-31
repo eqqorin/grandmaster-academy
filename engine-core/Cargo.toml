@@ -8,9 +8,11 @@ license = "GPL-3.0-only"
 [features]
 reply-ordering = []
 adaptive-pruning = []
+trend-pruning = []
 razoring = []
 probcut = []
 positional-trial = []
+pressure-eval = []
 hybrid-eval = []
 residual-eval = []
 
