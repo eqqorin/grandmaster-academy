@@ -36,7 +36,7 @@ if(process.argv[2]==='select'){
    players.add(id);
    games.forEach(g=>used.add(g.site));
    selected.push({key,games:games.map(({side,moves})=>({side,moves}))});
-   if(++count===42)break;
+   if(++count===60)break;
   }
   console.log('Selected',key,count);
  }
