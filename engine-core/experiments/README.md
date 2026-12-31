@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Quiet mates and central king safety](coordination/README.md)
+
+This study verifies 116,977 additional synthetic mates in two and compares three experimental builds in 148 games. The corrected search finds every shortest mate in this family at 4,000 nodes. None of the 44 games against the full reference offered a winning opportunity within the scope of that search.
+
 ### [Central king exposure](center/README.md)
 
 This isolated evaluation trial follows up on the strongest opportunity found in the earlier game reviews. It tests open central files and king safety at two puzzle budgets and in paired matches.

@@ -1,0 +1,5 @@
+# Shortest mate follow-up
+
+The first full run at 4,000 nodes returned mate in three on three positions with a shorter quiet mate. A depth-one search already sees a longer forcing sequence and suppresses the proof pass. For a separate trial, skip the pass only for a positive mate already found within two moves. Keep the same number of nodes and all other limits.
+
+Recheck all 116,849 keys, the same sample at the three budgets and the 1,279 regular puzzles. Test mate in one, the three original misses and search interruptions. Replay the same eight internal opening pairs at 8,000 nodes per move against the default to check for side effects. Finish all pairs. Use the six unused openings at offsets 122–127 from [the book](../forks/development.pgn) against native Stockfish 19 after the earlier match ends. Play both colors, one thread each, CPU 6, 150 ms per move, strength limiting off and skill 20. Count these development matches separately from the earlier ones. Repeated positions are not new exercises.

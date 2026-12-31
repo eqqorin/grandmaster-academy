@@ -7,7 +7,7 @@ import unittest
 import chess
 
 from archive_match import archive
-from match_report import report
+from match_report import report, validate_search
 from review_retries import collect_choices
 from research_openings import exclude, fingerprint
 from gauntlet import BOOK, configure, digest, play, suite, summarize
@@ -104,6 +104,16 @@ class TestGauntlet(unittest.TestCase):
         self.assertEqual(game['score'], 0.5)
         self.assertEqual(game['termination'], 'THREEFOLD_REPETITION')
         self.assertEqual([len(t) for t in game['elapsed_ms']], [4, 4])
+        self.assertEqual(game['search'], [[None, None]] * 8)
+
+    def test_search_trace_by_ply_with_second_engine_white(self):
+        game = dict(white=1, nodes=[31, 20], depth=[2, 1],
+                    search=[[5, 0], [31, 2], [15, 1]])
+        validate_search(game, 3)
+        for bad in ([], [[5, 0]], [[5, False], [31, 2], [15, 1]],
+                    [[-1, 0], [31, 2], [21, 1]], [[5, 1], [31, 2], [15, 1]]):
+            with self.assertRaises(ValueError):
+                validate_search(dict(game, search=bad), 3)
 
     def test_archive_rejects_inconsistent_results_or_colors(self):
         index, opening = suite(0, 1)[0]
@@ -141,6 +151,19 @@ class TestGauntlet(unittest.TestCase):
             verified = report(path)
             self.assertEqual(verified['pairs_tied'], 1)
             self.assertEqual(verified['score_percent'], 50)
+            self.assertNotIn('zero_depth', verified)
+            header.update(per_move_search=True)
+            row['games'][0]['search'][0] = [0, 0]
+            write_log()
+            traced = report(path)
+            self.assertEqual(traced['zero_depth'], [1, 0])
+            self.assertEqual(traced['missing_depth'], [7, 8])
+            self.assertEqual(traced['missing_nodes'], [7, 8])
+            trace = row['games'][0].pop('search')
+            write_log()
+            with self.assertRaisesRegex(ValueError, 'Missing search'):
+                report(path)
+            row['games'][0]['search'] = trace
             times = row['games'][0]['elapsed_ms'][0]
             times.append(9.1)
             write_log()

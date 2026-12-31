@@ -1,0 +1,74 @@
+{
+  "examined": 1609363,
+  "accepted": 116849,
+  "replies": 278230,
+  "multiple_replies": 81936,
+  "sha256": "e18aecad0cb1a184b83bda0faa77bc47fbac7c91f17a1605bcb8b1a8e643e389",
+  "families": 900,
+  "by_reply_count": {
+    "1": 34913,
+    "2": 37712,
+    "3": 24093,
+    "4": 8357,
+    "5": 8458,
+    "6": 3316
+  },
+  "groups": [
+    {
+      "king": "a6",
+      "examined": 296469,
+      "accepted": 16155,
+      "replies": 41860,
+      "multiple_replies": 11165,
+      "sha256": "cf1bbbf36c5ade7cacbc6de56bc6dc7a5df649be782d12b8c1cda275f1a2d542"
+    },
+    {
+      "king": "b6",
+      "examined": 291257,
+      "accepted": 13472,
+      "replies": 26835,
+      "multiple_replies": 7005,
+      "sha256": "67017262578951660420ad09c04089040373d43ae5251155efc217e9f9db8f89"
+    },
+    {
+      "king": "c6",
+      "examined": 296642,
+      "accepted": 19740,
+      "replies": 53067,
+      "multiple_replies": 15079,
+      "sha256": "a0714bc1950dc6d6673972b30b9f3c27f7df002f687ba0f04e08d45d91cf0f5b"
+    },
+    {
+      "king": "d6",
+      "examined": 295601,
+      "accepted": 48708,
+      "replies": 116090,
+      "multiple_replies": 37972,
+      "sha256": "e2d39820a895e6444928eb486b9e8d49e9929c102c934ec0f94cee50773ca678"
+    },
+    {
+      "king": "e6",
+      "examined": 215481,
+      "accepted": 12286,
+      "replies": 26601,
+      "multiple_replies": 6865,
+      "sha256": "9c95509ce8e4fc90de1d5431f86539336263a804c2db238cb253d0cf7255e338"
+    },
+    {
+      "king": "f6",
+      "examined": 144164,
+      "accepted": 5454,
+      "replies": 11362,
+      "multiple_replies": 3095,
+      "sha256": "d65eb86097e9455813c6957053f4b121c40966711a67c8acf3e11257cec8fe6f"
+    },
+    {
+      "king": "g6",
+      "examined": 69749,
+      "accepted": 1034,
+      "replies": 2415,
+      "multiple_replies": 755,
+      "sha256": "29c771fac5b59d15cea6e8da6906a65a577986950b08dd8a284b01c8a19e1327"
+    }
+  ]
+}

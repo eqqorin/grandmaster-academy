@@ -122,7 +122,7 @@ fn main() {
         .unwrap();
     assert!((1..=16).contains(&workers) && !data.is_empty() && data.len() % 6 == 0);
     let mut previous = None;
-    for record in data.chunks_exact(6) {
+    for record in data.as_chunks::<6>().0 {
         assert!(record[5] < 192 && record[0] % 8 < 4 && (8..56).contains(&record[4]));
         let key = (record[5] / 64, &record[..5]);
         assert!(
@@ -138,7 +138,7 @@ fn main() {
                 scope.spawn(move || {
                     let mut solver = Solver::default();
                     let mut histogram = [[0u64; 9]; 3];
-                    for (i, r) in chunk.chunks_exact(6).enumerate() {
+                    for (i, r) in chunk.as_chunks::<6>().0.iter().enumerate() {
                         let kind = usize::from(r[5] / 64);
                         let root = position(&r[..5], kind);
                         let (answer, replies) = solver.solve(root, name(r[2]), name(r[1]));

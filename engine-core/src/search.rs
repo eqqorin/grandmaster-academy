@@ -1456,6 +1456,40 @@ pub(crate) fn worker_search(
     })
 }
 
+/// Rule draws for callers simulating actual games. Checkmate takes priority.
+pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
+    let (mut root, keys, _) = position(fen, history)?;
+    Ok(if first_legal(&mut root).is_none() {
+        !root.in_check()
+    } else {
+        drawn(&root, &keys)
+    })
+}
+
+/// Use the same full-window move scores as Multi-PV, with a fixed node ceiling.
+pub(crate) fn diagnostic_lines(
+    b: &Board,
+    depth: u8,
+) -> Result<Vec<(i32, Vec<Move>)>, &'static str> {
+    if drawn(b, &[]) || b.checked(1 - b.side) {
+        return Err("Invalid or drawn position");
+    }
+    let mut state = Search::new(Vec::new(), f64::INFINITY, 80_000, None, Table::new());
+    state.init_evaluation(b);
+    let mut root = *b;
+    let mut lines = state
+        .root_iteration(&mut root, depth)
+        .ok_or("Diagnostic node budget exceeded")?;
+    if lines.is_empty() {
+        return Err("No legal moves");
+    }
+    lines.sort_by_key(|line| (-line.score_cp, line.mv.code()));
+    Ok(lines
+        .into_iter()
+        .map(|line| (line.score_cp, line.pv))
+        .collect())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1889,37 +1923,4 @@ mod tests {
             assert!(state.frames[0].pv.len() >= effective_depth as usize);
         }
     }
-}
-/// Rule draws for callers simulating actual games. Checkmate takes priority.
-pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
-    let (mut root, keys, _) = position(fen, history)?;
-    Ok(if first_legal(&mut root).is_none() {
-        !root.in_check()
-    } else {
-        drawn(&root, &keys)
-    })
-}
-
-/// Use the same full-window move scores as Multi-PV, with a fixed node ceiling.
-pub(crate) fn diagnostic_lines(
-    b: &Board,
-    depth: u8,
-) -> Result<Vec<(i32, Vec<Move>)>, &'static str> {
-    if drawn(b, &[]) || b.checked(1 - b.side) {
-        return Err("Invalid or drawn position");
-    }
-    let mut state = Search::new(Vec::new(), f64::INFINITY, 80_000, None, Table::new());
-    state.init_evaluation(b);
-    let mut root = *b;
-    let mut lines = state
-        .root_iteration(&mut root, depth)
-        .ok_or("Diagnostic node budget exceeded")?;
-    if lines.is_empty() {
-        return Err("No legal moves");
-    }
-    lines.sort_by_key(|line| (-line.score_cp, line.mv.code()));
-    Ok(lines
-        .into_iter()
-        .map(|line| (line.score_cp, line.pv))
-        .collect())
 }

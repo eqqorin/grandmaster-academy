@@ -1,0 +1,96 @@
+{
+  "nodes": 10000,
+  "checks": 1279,
+  "scores": [
+    1149,
+    1152
+  ],
+  "changes": [
+    {
+      "id": "00Gz6",
+      "fen": "r7/p4kp1/1p4p1/2qNn3/Q7/4PP2/PP3K2/6R1 w - - 1 26",
+      "answer": "Qf4+",
+      "chosen": [
+        "Rd1",
+        "Qf4+"
+      ]
+    },
+    {
+      "id": "00XXM",
+      "fen": "3r2r1/Qpqkbp2/p1p1p2p/3nP3/8/2P1NP1N/PP6/1K1R3R w - - 4 26",
+      "answer": "c4",
+      "chosen": [
+        "Nf2",
+        "c4"
+      ]
+    },
+    {
+      "id": "00ieR",
+      "fen": "6k1/1p3p1p/4p1p1/1P1pr3/P7/8/7P/1R4K1 w - - 0 34",
+      "answer": "a5",
+      "chosen": [
+        "Rc1",
+        "a5"
+      ]
+    },
+    {
+      "id": "017Vq",
+      "fen": "5q1k/pr4pp/2p4B/4Q3/7P/2P5/P1PK4/4R3 b - - 6 30",
+      "answer": "Rd7+",
+      "chosen": [
+        "Qf2+",
+        "Rd7+"
+      ]
+    },
+    {
+      "id": "01iy8",
+      "fen": "2r3k1/2P2pp1/6r1/3p2qp/3N2b1/1R2P3/3Q1PPP/2R4K b - - 2 28",
+      "answer": "Bf3",
+      "chosen": [
+        "Bf3",
+        "Bf5"
+      ]
+    },
+    {
+      "id": "01we5",
+      "fen": "8/8/6k1/2P3P1/p2K1P2/6rp/8/3R4 b - - 0 46",
+      "answer": "a3",
+      "chosen": [
+        "a3",
+        "h2"
+      ]
+    },
+    {
+      "id": "01zRs",
+      "fen": "r4rk1/ppp3p1/7p/n2p1p2/3q2P1/P5P1/1PQN2P1/1B2RK1R b - - 0 19",
+      "answer": "fxg4+",
+      "chosen": [
+        "Nc4",
+        "fxg4+"
+      ]
+    },
+    {
+      "id": "08OPe",
+      "fen": "r2q1k2/pppb2bQ/1n1p2p1/3P4/2P3P1/2Nr4/PP6/2KR3R w - - 0 22",
+      "answer": "Rdf1+",
+      "chosen": [
+        "Rhf1+",
+        "Rdf1+"
+      ]
+    },
+    {
+      "id": "0VkoT",
+      "fen": "r3r1k1/p5pp/1q1b1p2/3ppQ2/7B/1N1p3R/Pn3PPP/R5K1 w - - 0 23",
+      "answer": "Bxf6",
+      "chosen": [
+        "Bxf6",
+        "Rg3"
+      ]
+    }
+  ],
+  "engines": [
+    "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "cad8547cb86ca0c9c740dec689912d5beb3424899b960080c627fbac985ac1a6"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b"
+}

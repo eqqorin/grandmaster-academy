@@ -1,0 +1,52 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -13,0 +14,2 @@
++#[cfg(feature = "correction-history")]
++mod correction;
+@@ -157,0 +160,2 @@
++    #[cfg(feature = "correction-history")]
++    corrections: correction::Correction,
+@@ -354,0 +359,2 @@
++            #[cfg(feature = "correction-history")]
++            corrections: Default::default(),
+@@ -667,0 +674,4 @@
++        #[cfg(feature = "correction-history")]
++        let raw = estimate;
++        #[cfg(feature = "correction-history")]
++        let estimate = raw.map(|cp| self.corrections.estimate(b, cp));
+@@ -773,0 +784,2 @@
++        #[cfg(feature = "correction-history")]
++        let mut best_quiet = false;
+@@ -856,0 +869,4 @@
++                #[cfg(feature = "correction-history")]
++                {
++                    best_quiet = candidate.quiet;
++                }
+@@ -874,0 +891,13 @@
++            let flag = if best <= original_alpha {
++                Flag::Alpha
++            } else if best >= beta {
++                Flag::Beta
++            } else {
++                Flag::Exact
++            };
++            #[cfg(feature = "correction-history")]
++            if best_quiet {
++                if let Some(cp) = raw {
++                    self.corrections.learn(b, cp, depth, best, flag);
++                }
++            }
+@@ -881,7 +910 @@
+-                flag: if best <= original_alpha {
+-                    Flag::Alpha
+-                } else if best >= beta {
+-                    Flag::Beta
+-                } else {
+-                    Flag::Exact
+-                },
++                flag,
+@@ -950,0 +974,4 @@
++            #[cfg(feature = "correction-history")]
++            {
++                best = self.corrections.estimate(b, best);
++            }

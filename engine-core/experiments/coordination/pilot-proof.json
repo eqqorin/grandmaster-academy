@@ -1,0 +1,37 @@
+{
+  "records": 16155,
+  "stream": "cf1bbbf36c5ade7cacbc6de56bc6dc7a5df649be782d12b8c1cda275f1a2d542",
+  "by_replies": {
+    "1": 4990,
+    "2": 2986,
+    "3": 4359,
+    "4": 1909,
+    "5": 1281,
+    "6": 630
+  },
+  "groups": 156,
+  "seed": 46219,
+  "sample": 32,
+  "sample_sha256": "71a20268d5fff0452084168d0d1c81a9af0c8beaa6e8a60ceca1bf863a514a2b",
+  "limits": [
+    500,
+    4000,
+    10000
+  ],
+  "scores": [
+    {
+      "binary": "5f7e0e30f2c87d02896d471491d2c6561912da4b5e28575cee0121d3af2e8266",
+      "key": [
+        31,
+        32,
+        32
+      ],
+      "mate_in_two": [
+        31,
+        32,
+        32
+      ]
+    }
+  ],
+  "first_missed_keys": []
+}

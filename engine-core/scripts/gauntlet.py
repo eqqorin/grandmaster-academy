@@ -42,6 +42,7 @@ def play(engines, start, white, limit):
     board = start.copy()
     token = object()
     times = [[], []]
+    search = []
     nodes, depth = [0, 0], [0, 0]
     # Claim draws on the actual board, without looking one move ahead and
     # forcing a winning player to make a repetition they could avoid.
@@ -63,12 +64,16 @@ def play(engines, start, white, limit):
         times[side].append(round((time.perf_counter_ns() - t) / 1e6, 2))
         if reply.move not in board.legal_moves:
             raise ValueError(f'Illegal move from engine {side} at {board.fen()}')
+        # Preserve missing UCI fields as null. A reported depth of zero means
+        # something different from a move with no search information.
+        search.append([reply.info.get('nodes'), reply.info.get('depth')])
         nodes[side] += reply.info.get('nodes', 0)
         depth[side] += reply.info.get('depth', 0)
         board.push(reply.move)
     points = 0.5 if winner is None else int(winner == (white == 0))
     return dict(white=white, score=points, termination=reason, nodes=nodes, depth=depth,
-                elapsed_ms=times, moves=' '.join(m.uci() for m in board.move_stack[len(start.move_stack):]))
+                elapsed_ms=times, search=search,
+                moves=' '.join(m.uci() for m in board.move_stack[len(start.move_stack):]))
 
 
 def configure(engine, full_reference=False):
@@ -158,7 +163,7 @@ def main():
     with args.out.open('x') as stream, ThreadPoolExecutor(args.jobs) as pool:
         def emit(row):
             print(json.dumps(row, separators=(',', ':')), file=stream, flush=True)
-        emit(dict(pairs=args.pairs, offset=args.offset, jobs=args.jobs, nodes=args.nodes,
+        emit(dict(pairs=args.pairs, offset=args.offset, jobs=args.jobs, nodes=args.nodes, per_move_search=True,
                   ms=args.ms, full_reference=args.full_reference, book_sha256=digest(args.book), engine_sha256=hashes))
         for row in pool.map(lambda opening: paired(args, opening), starts):
             rows.append(row)

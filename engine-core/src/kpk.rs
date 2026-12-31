@@ -16,7 +16,7 @@ pub(crate) fn evaluate(b: &Board) -> Option<i32> {
     let defending = b.side != strong;
     let sq = pawns.trailing_zeros() as usize;
     // Reflect ranks for a black pawn, then files to keep only a–d.
-    let flip = 56 * strong ^ if sq % 8 >= 4 { 7 } else { 0 };
+    let flip = (56 * strong) ^ if sq % 8 >= 4 { 7 } else { 0 };
     let pawn = sq ^ flip;
     let us = b.pieces[strong][K].trailing_zeros() as usize ^ flip;
     let them = b.pieces[1 - strong][K].trailing_zeros() as usize ^ flip;
