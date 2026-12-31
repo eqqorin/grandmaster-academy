@@ -1,0 +1,116 @@
+{
+  "engine": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "requested_nodes_per_move": 300000,
+  "positions": [
+    {
+      "puzzle": "00plb",
+      "target": "g6g4",
+      "choices": {
+        "g6g4": {
+          "san": "Rxg4",
+          "cp": 389,
+          "mate": null,
+          "depth": 16,
+          "line": "54...Rxg4 55. hxg4"
+        },
+        "g6h6": {
+          "san": "Rh6",
+          "cp": 16,
+          "mate": null,
+          "depth": 20,
+          "line": "54...Rh6 55. Rg7"
+        }
+      }
+    },
+    {
+      "puzzle": "0ORBp",
+      "target": "h8h5",
+      "choices": {
+        "h8a8": {
+          "san": "Ra8",
+          "cp": 0,
+          "mate": null,
+          "depth": 24,
+          "line": "35. Ra8 Kb6 36. Rb8+ Kc6 37. Re8 b4 38. Rh8 Re4"
+        },
+        "h8c8": {
+          "san": "Rc8+",
+          "cp": -2,
+          "mate": null,
+          "depth": 20,
+          "line": "35. Rc8+ Kd4 36. Rc6 Ke4 37. c3 b4 38. cxb4 axb4"
+        },
+        "h8h5": {
+          "san": "Rh5",
+          "cp": 462,
+          "mate": null,
+          "depth": 18,
+          "line": "35. Rh5 Rd5 36. Rxd5+ exd5 37. b4+ axb4 38. g5 Kd6"
+        }
+      }
+    },
+    {
+      "puzzle": "01W7X",
+      "target": "d2e2",
+      "choices": {
+        "b3c4": {
+          "san": "Kc4",
+          "cp": 0,
+          "mate": null,
+          "depth": 26,
+          "line": "49. Kc4 axb4 50. Re2+ Kf6 51. Kd5 Rc8 52. Rb6+ Kf7"
+        },
+        "b7b6": {
+          "san": "Rb6",
+          "cp": 1,
+          "mate": null,
+          "depth": 23,
+          "line": "49. Rb6 Rb1+"
+        },
+        "b7h7": {
+          "san": "Rh7",
+          "cp": 0,
+          "mate": null,
+          "depth": 19,
+          "line": "49. Rh7 Rc8 50. Rh6+ Ke5 51. c6 Rb1+ 52. Ka2 Rxb4"
+        },
+        "d2e2": {
+          "san": "Re2+",
+          "cp": 518,
+          "mate": null,
+          "depth": 17,
+          "line": "49. Re2+ Kf6"
+        }
+      }
+    },
+    {
+      "puzzle": "01H6V",
+      "target": "c2c7",
+      "choices": {
+        "c2c7": {
+          "san": "Rc7",
+          "cp": 504,
+          "mate": null,
+          "depth": 17,
+          "line": "50...Rc7 51. e4 b1=Q 52. Rxb1 Rxa7 53. Rb5 Rh6 54. a5"
+        },
+        "h7h6": {
+          "san": "Kh6",
+          "cp": -517,
+          "mate": null,
+          "depth": 17,
+          "line": "50...Kh6 51. Rb8 Rf6 52. Ra5 Rd6 53. Rab5 Rd1 54. Rxb2"
+        }
+      }
+    }
+  ]
+}

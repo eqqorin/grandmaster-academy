@@ -1,0 +1,62 @@
+[
+  {
+    "position": "start",
+    "depth": 6,
+    "roots": 20,
+    "nodes": 119060324
+  },
+  {
+    "position": "kiwipete",
+    "depth": 5,
+    "roots": 48,
+    "nodes": 193690690
+  },
+  {
+    "position": "rook ending",
+    "depth": 5,
+    "roots": 14,
+    "nodes": 674624
+  },
+  {
+    "position": "promotion",
+    "depth": 4,
+    "roots": 44,
+    "nodes": 2103487
+  },
+  {
+    "position": "en passant rank pin",
+    "depth": 5,
+    "roots": 4,
+    "nodes": 26339
+  },
+  {
+    "position": "en passant black",
+    "depth": 5,
+    "roots": 4,
+    "nodes": 26339
+  },
+  {
+    "position": "en passant evasion",
+    "depth": 5,
+    "roots": 8,
+    "nodes": 15351
+  },
+  {
+    "position": "en passant diagonal pin",
+    "depth": 5,
+    "roots": 7,
+    "nodes": 39869
+  },
+  {
+    "position": "castle into check",
+    "depth": 5,
+    "roots": 14,
+    "nodes": 787019
+  },
+  {
+    "position": "black underpromotions",
+    "depth": 5,
+    "roots": 13,
+    "nodes": 217488
+  }
+]

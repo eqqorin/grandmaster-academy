@@ -1,0 +1,236 @@
+{
+  "matches": {
+    "prior": {
+      "complete": true,
+      "wins": 9,
+      "draws": 2,
+      "losses": 1,
+      "points": 10.0,
+      "pair_histogram": [
+        0,
+        0,
+        1,
+        2,
+        3
+      ],
+      "mean_depth": [
+        7.5,
+        7.3
+      ],
+      "games": 12,
+      "plies_after_opening": 1613,
+      "median_elapsed_ms": [
+        50.7,
+        51.0
+      ],
+      "pgn_sha256": "e6fa9777a0a69f357e39d6fcbd4892318484c87745a2ff3708992fd6bc277b28",
+      "log_sha256": "3dffb3950859612f69befeca0e0e9b1017e1d77cfa9227e3ba35d12a2c4d73ac",
+      "plies_with_opening": 1733,
+      "wasm_counts": 1745
+    },
+    "reference": {
+      "complete": true,
+      "wins": 0,
+      "draws": 0,
+      "losses": 12,
+      "points": 0.0,
+      "pair_histogram": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_depth": [
+        8.62,
+        30.79
+      ],
+      "games": 12,
+      "plies_after_opening": 1140,
+      "median_elapsed_ms": [
+        145.62,
+        153.43
+      ],
+      "pgn_sha256": "fda5845659663ba4d40e452abbf9323df63f5bfd1c7cdcfbef412c4531e6d2b2",
+      "log_sha256": "fb6d8e4b9160955dccdd7aaa0d2c4d488d5920d65930a1bae9b6946926a00cbf",
+      "plies_with_opening": 1260,
+      "wasm_counts": 1272
+    }
+  },
+  "tactics": [
+    {
+      "positions": 1279,
+      "nodes_per_position": 10000,
+      "both": 1146,
+      "neither": 129,
+      "baseline_only": 3,
+      "candidate_only": 1,
+      "search_differences": 421,
+      "median_baseline_over_candidate_ms": 1.2808
+    },
+    {
+      "positions": 1279,
+      "nodes_per_position": 20000,
+      "both": 1156,
+      "neither": 113,
+      "baseline_only": 7,
+      "candidate_only": 3,
+      "search_differences": 522,
+      "median_baseline_over_candidate_ms": 1.2084
+    }
+  ],
+  "diagnostics": {
+    "padded": {
+      "positions": 1279,
+      "nodes_per_position": 10000,
+      "both": 1149,
+      "neither": 130,
+      "baseline_only": 0,
+      "candidate_only": 0,
+      "search_differences": 0,
+      "median_baseline_over_candidate_ms": 1.0207
+    },
+    "stable_insertion": {
+      "positions": 1279,
+      "nodes_per_position": 10000,
+      "both": 1140,
+      "neither": 126,
+      "baseline_only": 9,
+      "candidate_only": 4,
+      "search_differences": 405,
+      "median_baseline_over_candidate_ms": 1.2174
+    }
+  },
+  "queen_sacrifice": {
+    "engine": "3d9d7b9e82a67152667328e3abd5ee41610291edc4c82f81cd6605dd3edb6b2e",
+    "id": "06O8q",
+    "answer": "Qxg6+",
+    "attempts": [
+      {
+        "requested": 10000,
+        "used": 10000,
+        "depth": 5,
+        "choice": "Qxg6+",
+        "score": 144,
+        "pv": "24. Qxg6+ Kf8 25. Qh6+ Qg7 26. Qxe6 Rxe5 27. Qxc8+ Re8"
+      },
+      {
+        "requested": 20000,
+        "used": 20000,
+        "depth": 5,
+        "choice": "Qxg6+",
+        "score": 144,
+        "pv": "24. Qxg6+ Kf8 25. Qh6+ Qg7 26. Qxe6 Rxe5 27. Qxc8+ Re8"
+      },
+      {
+        "requested": 40000,
+        "used": 40000,
+        "depth": 7,
+        "choice": "Nxg6",
+        "score": 86,
+        "pv": "24. Nxg6 Qe8 25. Ne7+ Kf7 26. Nxc8 Qxc8 27. Rfe1 Ke7"
+      },
+      {
+        "requested": 80000,
+        "used": 80000,
+        "depth": 8,
+        "choice": "Nxg6",
+        "score": 19,
+        "pv": "24. Nxg6 Qg5 25. Qxe6+ Kg7 26. Qxc8 Rxd4 27. Qh8+ Kxg6"
+      },
+      {
+        "requested": 160000,
+        "used": 160000,
+        "depth": 8,
+        "choice": "Nxg6",
+        "score": 19,
+        "pv": "24. Nxg6 Qg5 25. Qxe6+ Kg7 26. Qxc8 Rxd4 27. Qh8+ Kxg6"
+      },
+      {
+        "requested": 320000,
+        "used": 320000,
+        "depth": 9,
+        "choice": "Qxg6+",
+        "score": 94,
+        "pv": "24. Qxg6+ Kf8 25. Ra3 Rxe5 26. dxe5 Qf7 27. Qf6 Qxf6"
+      },
+      {
+        "requested": 640000,
+        "used": 640000,
+        "depth": 9,
+        "choice": "Qxg6+",
+        "score": 94,
+        "pv": "24. Qxg6+ Kf8 25. Ra3 Rxe5 26. dxe5 Qf7 27. Qf6 Qxf6"
+      },
+      {
+        "requested": 1280000,
+        "used": 1280000,
+        "depth": 10,
+        "choice": "Qxg6+",
+        "score": 77,
+        "pv": "24. Qxg6+ Kf8 25. Ra3 Rxe5 26. dxe5 Qg7 27. Qxg7+ Kxg7"
+      }
+    ],
+    "passed": true
+  },
+  "divide_timing": [
+    {
+      "position": "start",
+      "depth": 5,
+      "nodes": 4865609,
+      "child_cpu_ms": [
+        [
+          349.193,
+          321.675,
+          502.301,
+          493.412,
+          414.177,
+          362.484,
+          257.01
+        ],
+        [
+          179.119,
+          270.494,
+          345.121,
+          162.653,
+          240.469,
+          166.247,
+          180.572
+        ]
+      ],
+      "median_million_nodes_per_cpu_second": [
+        13.423,
+        26.946
+      ]
+    },
+    {
+      "position": "kiwipete",
+      "depth": 4,
+      "nodes": 4085603,
+      "child_cpu_ms": [
+        [
+          207.061,
+          194.832,
+          229.102,
+          282.793,
+          302.98,
+          248.248,
+          262.187
+        ],
+        [
+          107.416,
+          97.127,
+          100.656,
+          305.396,
+          246.138,
+          197.278,
+          182.099
+        ]
+      ],
+      "median_million_nodes_per_cpu_second": [
+        16.458,
+        22.436
+      ]
+    }
+  ]
+}

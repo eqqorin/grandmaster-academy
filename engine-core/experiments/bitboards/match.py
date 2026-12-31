@@ -2,6 +2,7 @@
 from argparse import ArgumentParser, Namespace
 import io
 import json
+import math
 from pathlib import Path
 from statistics import median
 import sys
@@ -57,7 +58,7 @@ def audit(path):
     if (header['openings_sha256'] != digest(OPENINGS) or header['jobs'] != 1
             or header['nodes'] is not None or header['ms'] != (150 if ref else 50)
             or ref != (header['engine_sha256'][1] == STOCKFISH)
-            or len(set(header['engine_sha256'])) != 2
+            or len(header['engine_sha256']) != 2 or len(set(header['engine_sha256'])) != 2
             or summary != dict(complete=True, **summarize(pairs))):
         raise ValueError('Inconsistent match')
     records = []
@@ -75,7 +76,8 @@ def audit(path):
             length = len(game['moves'].split())
             validate_search(game, length)
             for side, values in enumerate(game['elapsed_ms']):
-                if len(values) != length // 2 + (side == game['white']) * (length % 2):
+                if (len(values) != length // 2 + (side == game['white']) * (length % 2)
+                        or any(not math.isfinite(t) or t < 0 for t in values)):
                     raise ValueError('Inconsistent move timing')
                 times[side].extend(values)
             record = chess.pgn.read_game(io.StringIO(replay(header, pair, game, start)))
