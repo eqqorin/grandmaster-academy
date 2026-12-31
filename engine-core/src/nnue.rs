@@ -1,5 +1,7 @@
 //! Shared 768-feature transformer. Both colors have an accumulator. Only the
 //! side-to-move perspective feeds the 256-wide head. No king-square buckets.
+#[cfg(gma_residual)]
+pub mod residual;
 use crate::{Board, Move, Undo};
 use std::sync::LazyLock;
 
@@ -239,6 +241,8 @@ fn dot(x: &Row, w: &[i8; WIDTH]) -> i32 {
 pub(crate) struct Stack<'a> {
     net: Option<&'a Network>,
     frames: Vec<Accumulator>,
+    #[cfg(gma_residual)]
+    corrections: Vec<residual::State>,
 }
 
 impl<'a> Stack<'a> {
@@ -248,7 +252,31 @@ impl<'a> Stack<'a> {
             frames.reserve_exact(max_ply + 1);
             frames.push(n.root(board));
         }
-        Self { net, frames }
+        Self {
+            net,
+            frames,
+            #[cfg(gma_residual)]
+            corrections: Vec::new(),
+        }
+    }
+
+    #[cfg(gma_residual)]
+    pub(crate) fn init_correction(&mut self, b: &Board, max_ply: usize) {
+        if (b.occ[0] | b.occ[1]).count_ones() >= 7 {
+            self.corrections.reserve_exact(max_ply + 1);
+            self.corrections.push(residual::State::root(b));
+        }
+    }
+
+    #[cfg(gma_residual)]
+    #[inline]
+    pub(crate) fn correction(&self, b: &Board) -> i32 {
+        if (b.occ[0] | b.occ[1]).count_ones() < 7 {
+            return 0;
+        }
+        self.corrections
+            .last()
+            .map_or(0, |state| state.score(b.side))
     }
     #[inline]
     pub(crate) fn score(&self, b: &Board) -> Option<i32> {
@@ -257,12 +285,21 @@ impl<'a> Stack<'a> {
     }
     #[inline]
     pub(crate) fn push(&mut self) {
+        #[cfg(gma_residual)]
+        if let Some(&parent) = self.corrections.last() {
+            self.corrections.push(parent);
+        }
         if let Some(&parent) = self.frames.last() {
             self.frames.push(parent);
         }
     }
     #[inline]
     pub(crate) fn pop(&mut self) {
+        #[cfg(gma_residual)]
+        if !self.corrections.is_empty() {
+            debug_assert!(self.corrections.len() > 1);
+            self.corrections.pop();
+        }
         if self.net.is_some() {
             debug_assert!(self.frames.len() > 1);
             self.frames.truncate(self.frames.len() - 1);
@@ -270,6 +307,10 @@ impl<'a> Stack<'a> {
     }
     #[inline]
     pub(crate) fn change(&mut self, color: usize, kind: usize, sq: usize, add: bool) {
+        #[cfg(gma_residual)]
+        if let Some(state) = self.corrections.last_mut() {
+            state.change(color, kind, sq, add);
+        }
         if let Some(net) = self.net {
             net.change(self.frames.last_mut().unwrap(), color, kind, sq, add);
         }

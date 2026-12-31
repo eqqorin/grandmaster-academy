@@ -13,7 +13,7 @@ The control is the native UCI build of `0236f4a`. Six experimental configuration
 
 ## What the switches do
 
-All switches default to off. They can be combined in an offline Cargo build. No opponent executable, network, training positions or experiment files are part of the website.
+These four switches default to off. They can be combined in an offline Cargo build. The later residual evaluator uses a separate model and replaces the hybrid experiment. No opponent executable, network, training positions or experiment files are part of the website.
 
 * `reply-ordering` stores the previous completed principal variation by ply and position. It rewards a quiet countermove indexed by the predecessor's piece type and destination. Promotions use the resulting piece, and a null move clears the context. The existing killer moves and bounded history remain active.
 * `adaptive-pruning` uses history to vary late move reductions, preserves high-priority replies near the frontier and adjusts the null-move reduction in positions with substantial material and a large static surplus. The initial screen extended reverse futility to depth four. A regression check found a premature cutoff in a sparse queen ending. The integrated version limits the extension to positions with at least twelve pieces.

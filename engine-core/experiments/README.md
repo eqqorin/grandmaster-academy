@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Residual learning and selective search](residual/README.md)
+
+A separate, opt-in 32-unit network learns small corrections to the classical evaluation from archived engine games. The study also tests razoring and ProbCut. Its training and match commands run offline.
+
 ### [Search and evaluation trials](search/README.md)
 
 The follow-up tests isolate move ordering, pruning, positional terms and neural scoring. These switches remain experimental. Each run records the exact binary used.

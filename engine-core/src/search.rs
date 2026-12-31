@@ -365,6 +365,8 @@ impl<'a> Search<'a> {
 
     fn init_evaluation(&mut self, b: &Board) {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
+        #[cfg(gma_residual)]
+        self.nnue.init_correction(b, MAX_PLY);
         let net = crate::nnue::embedded();
         if cfg!(gma_starter_net) {
             if let Some(model) = net {
@@ -409,7 +411,16 @@ impl<'a> Search<'a> {
         }
         drive_to_edge(b)
             .or_else(|| self.nnue.score(b))
-            .unwrap_or_else(|| self.evaluator.evaluate(b))
+            .unwrap_or_else(|| {
+                let base = self.evaluator.evaluate(b);
+                #[cfg(gma_residual)]
+                if base.abs() <= 700 {
+                    // Half gain selected on disjoint validation openings.
+                    // The raw correction is bounded at 112 cp before scaling.
+                    return base + self.nnue.correction(b) / 2;
+                }
+                base
+            })
     }
 
     // Evaluate every legal root with a full search window. A PVS fail-low
@@ -654,6 +665,25 @@ impl<'a> Search<'a> {
         // Reverse futility at the frontier. Preserve stalemate and avoid
         // pruning check evasions, mate windows or pawn zugzwangs.
         let rich = (b.occ[0] | b.occ[1]).count_ones() >= 12;
+        // Only consider a shallow fail-low in an ordinary non-PV scout.
+        // A tactical recovery in quiescence must still get the full search.
+        #[cfg(feature = "razoring")]
+        if depth <= 2
+            && rich
+            && ply > 0
+            && self.null_floor.is_none()
+            && alpha.abs() < 2_000
+            && b.ep.is_none()
+            && b.pieces[0][P] & (0xffffu64 << 40) == 0
+            && b.pieces[1][P] & (0xffffu64 << 8) == 0
+            && estimate.is_some_and(|cp| cp + 165 + 85 * i32::from(depth).pow(2) < alpha)
+        {
+            let quiet = self.qsearch(b, ply, alpha, beta)?;
+            if quiet <= alpha && quiet.abs() < MATE_BOUND {
+                return Some(quiet);
+            }
+            self.frames[ply].pv.clear();
+        }
         let (frontier, margin) = if cfg!(feature = "adaptive-pruning") && rich {
             (4, 88)
         } else {
@@ -695,6 +725,18 @@ impl<'a> Search<'a> {
             if -probe? >= beta {
                 return Some(beta);
             }
+        }
+        #[cfg(feature = "probcut")]
+        if depth >= 5
+            && rich
+            && ply > 0
+            && self.null_floor.is_none()
+            && beta.abs() < 2_000
+            && b.ep.is_none()
+            && estimate.is_some_and(|cp| cp >= beta - 220 && cp < beta)
+            && self.capture_probe(b, depth, ply, beta + 180)?
+        {
+            return Some(beta);
         }
         let original_alpha = alpha;
         let previous_repetitions = self.repetitions;
@@ -814,6 +856,55 @@ impl<'a> Search<'a> {
             });
         }
         Some(best)
+    }
+
+    // ProbCut tests a small number of sound captures at a raised threshold.
+    // Confirm a quiescent fail-high with a reduced search, reporting only a
+    // bound. Restore the position even when either probe is interrupted.
+    #[cfg(feature = "probcut")]
+    fn capture_probe(
+        &mut self,
+        b: &mut Board,
+        depth: u8,
+        ply: usize,
+        threshold: i32,
+    ) -> Option<bool> {
+        debug_assert!(depth >= 5);
+        self.order(b, ply, 0, true);
+        let mut tried = 0;
+        for i in 0..self.frames[ply].moves.len() {
+            let candidate = self.frames[ply].moves[i];
+            let mv = candidate.mv;
+            if candidate.losing || mv.promote != 0 {
+                continue;
+            }
+            let undo = self.nnue.make_move(b, mv);
+            if b.checked(1 - b.side) {
+                self.nnue.unmake_move(b, undo);
+                continue;
+            }
+            #[cfg(feature = "reply-ordering")]
+            {
+                self.frames[ply + 1].previous = Some(reply_context(mv));
+            }
+            let result = (|| {
+                let q = -self.negamax(b, 0, ply + 1, -threshold, 1 - threshold)?;
+                if q < threshold || q.abs() >= MATE_BOUND {
+                    return Some(false);
+                }
+                let v = -self.negamax(b, depth - 4, ply + 1, -threshold, 1 - threshold)?;
+                Some(v >= threshold && v.abs() < MATE_BOUND)
+            })();
+            self.nnue.unmake_move(b, undo);
+            if result? {
+                return Some(true);
+            }
+            tried += 1;
+            if tried >= 3 {
+                break;
+            }
+        }
+        Some(false)
     }
 
     fn qsearch(&mut self, b: &mut Board, ply: usize, mut alpha: i32, beta: i32) -> Option<i32> {
@@ -1374,6 +1465,51 @@ mod tests {
                 expected,
                 "{fen}: {uci}"
             );
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "razoring")]
+    fn razor_checks_tactics_and_preserves_pv_and_endings() {
+        let mut b =
+            Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -").unwrap();
+        let mut cut = fresh();
+        assert!(cut.negamax(&mut b, 2, 1, 800, 801).unwrap() <= 800);
+        assert_eq!(cut.nodes, 1);
+        for (a, beta) in [(800, 1000), (MATE_BOUND - 2, MATE_BOUND - 1)] {
+            let mut wide = fresh();
+            wide.negamax(&mut b, 1, 1, a, beta).unwrap();
+            assert!(wide.nodes > 1);
+        }
+        let mut sparse = Board::from_fen("6k1/8/8/8/8/8/5R2/6K1 w - -").unwrap();
+        let mut end = fresh();
+        end.negamax(&mut sparse, 1, 1, 1500, 1501).unwrap();
+        assert!(end.nodes > 1);
+        let mut target =
+            Board::from_fen("rnb1kbnr/ppp1pppp/8/3q4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -").unwrap();
+        let original = target;
+        let mut recovered = fresh();
+        assert!(recovered.negamax(&mut target, 1, 1, 600, 601).unwrap() > 600);
+        assert_eq!(recovered.frames[1].pv[0].uci(), "e4d5");
+        assert_eq!(target, original);
+    }
+
+    #[test]
+    #[cfg(feature = "probcut")]
+    fn probcut_verifies_capture_and_restores_cancelled_probes() {
+        let mut target =
+            Board::from_fen("rnb1kbnr/ppp1pppp/8/3q4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -").unwrap();
+        let original = target;
+        for limit in [0, 1, MAX_NODES] {
+            let mut s = fresh();
+            s.init_evaluation(&target);
+            let before = s.evaluate(&target);
+            s.limit = limit;
+            let probe = s.capture_probe(&mut target, 5, 1, 450);
+            assert_eq!(probe, if limit == MAX_NODES { Some(true) } else { None });
+            assert_eq!(target, original);
+            assert!(s.path.is_empty());
+            assert_eq!(s.evaluate(&target), before);
         }
     }
 

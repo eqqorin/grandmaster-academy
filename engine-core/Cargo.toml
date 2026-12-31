@@ -4,12 +4,15 @@ version = "1.1.0"
 edition = "2021"
 license = "GPL-3.0-only"
 
-# Offline research switches. Release builds keep all four disabled.
+# Offline research switches. Release builds keep these disabled.
 [features]
 reply-ordering = []
 adaptive-pruning = []
+razoring = []
+probcut = []
 positional-trial = []
 hybrid-eval = []
+residual-eval = []
 
 [lib]
 crate-type = ["cdylib", "rlib"]
