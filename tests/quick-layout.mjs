@@ -22,6 +22,21 @@ for (const engine of [chromium, webkit]) {
     await page.goto('https://layout.invalid/')
     await page.locator('#board button').first().waitFor()
     await page.evaluate(() => document.fonts.ready)
+    // The warm-up position has a knight on f3 that can capture on e5.
+    await page.locator('#board [data-square="f3"]').tap()
+    assert.ok(await page.locator('#board .dest[data-piece=""]').count())
+    assert.ok(await page.locator('#board .dest:not([data-piece=""])').count())
+    for (const [width,height] of sizes) {
+      await page.setViewportSize({width,height})
+      const offsets = await page.locator('#board .dest').evaluateAll(tiles=>tiles.map(tile=>{
+        const style=getComputedStyle(tile.querySelector('span'),'::before')
+        const t=new DOMMatrix(style.transform), r=tile.getBoundingClientRect()
+        return Math.max(Math.abs(parseFloat(style.left)+t.e+parseFloat(style.width)/2-r.width/2),
+          Math.abs(parseFloat(style.top)+t.f+parseFloat(style.height)/2-r.height/2))
+      }))
+      assert.ok(offsets.length && offsets.every(d=>d<=1),engine.name()+' '+width+' marker offsets '+offsets)
+    }
+    await page.locator('#reset').click()
     for (const tab of ['lobby','puzzle']) {
       await page.locator('#'+tab).click()
       assert.equal(await page.locator('#'+tab).getAttribute('aria-selected'), 'true')
