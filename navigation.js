@@ -16,7 +16,7 @@
   const groups = [
     ["Play", ["online","watch","stockfish","friend","custom","variants","circle","chessClock"]],
     ["Learn", ["paths","library","catalog","book","study","explorer","guided","train","endings","creator"]],
-    ["Train", ["lab","rush","review","arena","course","coach","dailyPuzzle","dailyThree","double97","guessElo","vision"]],
+    ["Train", ["lab","rush","review","arena","course","coach","dailyPuzzle","dailyComeback","dailyThree","double97","guessElo","vision"]],
     ["Compete & Analyze", ["gameReview","leaders221","players","analysisBoard","journal84","importGame","editor","scanner","activity66"]]
   ];
   // A shortcut is a familiar destination, never a stored board or account action.
@@ -37,7 +37,7 @@
   const utilityIds=["settings","support"];
   const labels={
     friend:"Friend Challenge", paths:"Courses · Academy Climb", review:"Daily Reviews", online:"Play Online", stockfish:"Play Stockfish", custom:"Custom Match", variants:"Variants",
-    arena:"Practice Arena", rush:"Tactics Trial", dailyPuzzle:"Daily Puzzle",
+    arena:"Practice Arena", rush:"Tactics Trial", dailyPuzzle:"Daily Puzzle", dailyComeback:"Daily Comeback",
     library:"Opening Academy", catalog:"Opening Catalog", explorer:"Opening Explorer", book:"My Repertoire",
     study:"Study Library", course:"Study Plan", coach:"My Coach", guided:"Guided Game", vision:"Vision Trainer",
     analysisBoard:"Analysis Board", gameReview:"Game Review", editor:"Board Editor",
@@ -53,6 +53,7 @@
     },
     stockfish:()=>byId("galleryAI").click(),
     guided:()=>{byId("learnPlay").click();page("arena");},
+    dailyComeback:()=>location.assign("/comeback/daily/"),
     dailyPuzzle:()=>location.assign("./puzzle/"),
     leaders221:()=>{
       page("online");

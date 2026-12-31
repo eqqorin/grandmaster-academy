@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101110">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval';style-src 'self' 'unsafe-inline';connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co;worker-src 'self';img-src 'self' data: blob:;base-uri 'none';object-src 'none'">
+<title>Daily Comeback | GM Academy</title>
+<meta name="description" content="Fight back from a losing position. Draw or beat Stockfish 19, then challenge a friend.">
+<meta property="og:title" content="Can you save this position? | GM Academy">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Play the Comeback Challenge. Hold a draw or win against Stockfish 19.">
+<meta property="og:image" content="https://gmacademy.app/comeback/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gmacademy.app/comeback/card.jpg">
+<link rel="stylesheet" href="/comeback/arena.css">
+<script defer src="/pieces.js?v=318"></script>
+<script type="module" src="/comeback/arena.mjs"></script>
+</head><body>
+<header><a href="/" class="brand">GM Academy</a><a href="/comeback/daily/">Daily Comeback</a></header>
+<main>
+<section id="intro"><div id="kicker">COMEBACK CHALLENGE</div>
+<h1 id="title">Can you save it?</h1>
+<p id="goal">Draw or beat Stockfish 19.</p>
+<div id="meter" hidden>
+<div class="line"><strong>Survival estimate</strong><b id="percent"></b></div>
+<div id="bar" role="meter" aria-label="Estimated win or draw probability" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+<div class="line data"><span id="initial"></span><span id="counts"></span></div>
+</div>
+<div id="end" hidden><h2 id="result"></h2><p id="record" role="status"></p>
+<button id="friend" class="primary">Challenge a Friend</button> <button id="again">Play again</button></div>
+</section>
+<section id="game"><div class="line"><strong role="status" id="status">Opening position…</strong><button id="sound" hidden>Mute</button></div>
+<div id="board" aria-label="Chessboard" hidden></div>
+<div id="tools" hidden><label>Promote to <select id="promotion"><option value="q">Queen</option><option value="r">Rook</option><option value="b">Bishop</option><option value="n">Knight</option></select></label><button id="resign">Resign</button></div>
+<button hidden id="retry">Try again</button>
+</section>
+<section id="share" hidden><div class="line"><button id="link">Copy link</button><button id="card">Share image</button></div>
+<p id="message" role="status"></p><p class="data">Odds estimate a win or draw at this engine depth. Saves include guest results.</p></section>
+<noscript>Enable JavaScript to play this challenge.</noscript>
+</main></body></html>
