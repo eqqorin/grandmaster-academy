@@ -1,0 +1,80 @@
+{
+  "case": "0C79A",
+  "position": "4k3/1R4p1/6Pp/3pK2P/3Pp3/5p2/5r2/8 w - - 2 47",
+  "shortest": 3,
+  "legal": 18,
+  "strategy": {
+    "Kd6": {
+      "Kf8": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "Kd8": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "Rh2": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "Rg2": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "Re2": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "Rd2": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "Rc2": {
+        "move": "Rb8+",
+        "responses": {
+          "Rc8": "Rxc8#"
+        }
+      },
+      "Rb2": {
+        "move": "Rxb2",
+        "responses": {
+          "Kf8": "Rb8#",
+          "Kd8": "Rb8#",
+          "e3": "Rb8#",
+          "f2": "Rb8#"
+        }
+      },
+      "Ra2": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "Rf1": {
+        "move": "Rb8#",
+        "responses": {}
+      },
+      "e3": {
+        "move": "Rb8#",
+        "responses": {}
+      }
+    }
+  },
+  "defense_against_other_keys": {
+    "Rb8+": "Ke7",
+    "Rxg7": "Kf8",
+    "Rf7": "Kd8",
+    "Re7+": "Kf8",
+    "Rd7": "Kf8",
+    "Rc7": "Kf8",
+    "Ra7": "Kf8",
+    "Rb6": "Kf8",
+    "Rb5": "Kf8",
+    "Rb4": "Kf8",
+    "Rb3": "Kf8",
+    "Rb2": "Kf8",
+    "Rb1": "Kf8",
+    "Ke6": "Kd8",
+    "Kf5": "Kf8",
+    "Kxd5": "Kf8",
+    "Kf4": "Kf8"
+  }
+}

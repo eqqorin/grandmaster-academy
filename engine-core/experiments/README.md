@@ -2,9 +2,13 @@
 
 ## December 31, 2026
 
+### [Pawn cover for a king in the center](shelter/README.md)
+
+The [latest trial](shelter/matches.json) scored 26/48 against default and lost all 16 games to full native Stockfish 19. Across builds the [368 verified games](shelter/series.json) include 0 wins, 2 draws and 366 losses. A [quiet mate](shelter/mate.json) was gained but the change failed a new [queen sacrifice test](shelter/sacrifice.py). No deployment. The distinct synthetic total remains [16,667,618](races/WIDE.md). The next unused offset is 168.
+
 ### [King approaches and late move reductions](approach/README.md)
 
-The [latest 16 reference games](approach/approach-external.pgn) all ended in losses. [The cumulative record](approach/series.json) is 0 wins, 2 draws and 350 losses over 352 fully documented games against full native Stockfish 19. The trial scored 24½/48 against default, with just one pair changing the score. The guard found a defense to the short mating threat in round 79 but the position remained lost. No change to default or to the [16,667,618 distinct synthetic exercises](races/WIDE.md). Next available development offset 136.
+The [latest 16 reference games](approach/approach-external.pgn) all ended in losses. [The cumulative record](approach/series.json) is 0 wins, 2 draws and 350 losses over 352 fully documented games against full native Stockfish 19. The trial scored 24½/48 against default, with just one pair changing the score. The guard found a defense to the short mating threat in round 79 but the position remained lost. No change to default or to the [16,667,618 distinct synthetic exercises](races/WIDE.md). At that checkpoint the next available offset was 136.
 
 ### [Two visits or three in search](repetitions/README.md)
 
