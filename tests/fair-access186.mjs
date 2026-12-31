@@ -64,7 +64,42 @@ try{
  const stats={checked:6,matched:4,critical:2,criticalMatched:1};
  await reject('scan',{id:game,engine:'legacy',depth:9,white:stats,black:stats});
  await reject('scan',{id:game,engine:'stockfish-19.0.2-lite-single',depth:9,white:{...stats,matched:8},black:stats});
- assert.equal((await call('review',{id:game})).ok,true);
+ if(process.env.FAIR_BROWSER==='1'){
+  const {chromium}=await import('playwright');
+  const browser=await chromium.launch();
+  try{
+   for(const width of [390,1366]){
+    const page=await browser.newPage({viewport:{width,height:850}});
+    page.setDefaultTimeout(6000);
+    page.on('pageerror',error=>console.error(error.message));
+    await page.exposeFunction('callFixture',call);
+    const files={
+     '/':'<details id="panel" open><button id="openFair126">Open</button></details><dialog id="fair126"></dialog><script type="module" src="/fair126.js"></script>',
+     '/bindings218.js':'export const onDashboard=fn=>fn(document.querySelector("#panel"))',
+     '/gallery.js':'export const rpc=(_,args)=>window.callFixture(args.op,args.payload);export const renderBoard=()=>{}',
+     '/account.js':'export const signedIn=()=>true'
+    };
+    for(const path of ['fair126.js','fair-report186.js','assets/chess.mjs'])files['/'+path]=readFileSync(path,'utf8');
+    await page.route('**/*',route=>{
+     const path=new URL(route.request().url()).pathname;
+     return Object.hasOwn(files,path)?route.fulfill({body:files[path],contentType:path==='/'?'text/html':'text/javascript'}):route.abort();
+    });
+    await page.goto('https://fixture.invalid/');
+    await page.locator('#openFair126').click();
+    if(width===390){
+     await page.locator('details.game126 summary').first().click();
+     await page.getByRole('button',{name:'Mark reviewed',exact:true}).click();
+     await page.getByText('Marked reviewed. No penalty applied.',{exact:true}).waitFor();
+    }
+    await page.getByLabel('Filter rated games').selectOption('reviewed');
+    await page.locator('details.game126 summary').filter({hasText:'Fixture0 vs Fixture1'}).waitFor();
+    await page.getByLabel('Close fair play').click();
+    await page.locator('#fair126').waitFor({state:'hidden'});
+    await page.close();
+    console.log('PASS review UI width',width);
+   }
+  }finally{await browser.close()}
+ }else assert.equal((await call('review',{id:game})).ok,true);
  assert.equal((await call('dashboard',{filter:'pending',page:0})).pending,0);
  await new Promise(r=>setTimeout(r,10));
  assert.equal((await call('scan',{id:game,engine:'stockfish-19.0.2-lite-single',depth:9,white:stats,black:stats})).ok,true);
