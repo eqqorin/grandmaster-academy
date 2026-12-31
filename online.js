@@ -1,3 +1,4 @@
+import {showOpening} from './lib/openings.mjs';
 import { mountHeader } from "./match-header-mh.js";
 import {showPlayer,showLeaders,showHistory} from "./lobby.js?v=123";
 import { liveInput } from "./live-input.js?v=196";
@@ -1017,6 +1018,7 @@ function showGame(next, latency, measurement={}) {
     changed = switched || recovered || game.version !== next.version;
   if (changed) {
     syncBoard(next);
+    showOpening(el("liveOpening"),confirmedMoves,confirmedMoves[0]?.before);
     if(switched || next.result || next.waiting) restoreHistory();
     browsing=null;
     analysis=next.result && next.moves.length ? analysisTree(confirmedMoves) : null;

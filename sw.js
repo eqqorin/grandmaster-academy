@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "344";
+const cacheName = prefix + "345";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -10,6 +10,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
   "quick/drills338.js",
+  "lib/openings.mjs", "lib/review-tools.css", "lib/public-games.mjs", "lib/review-tools.mjs", "quick/review-tools.mjs",
   "academy-shell.html", "quick/home.js", "quick/site.css", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
   "gm-stockfish.js",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
@@ -37,7 +38,7 @@ const files = [
   "LICENSES.md", "academy.js?v=170", "academy122.css?v=317",
   "account.js?v=220", "activity.js?v=122", "bindings218.js",
   "video228.js", "analytics115.js?v=125", "app.webmanifest?v=276", "appearance.js?v=185",
-  "arena.js?v=284", "assets/a.tsv", "assets/academy-display-OFL.txt",
+  "arena.js?v=345", "assets/a.tsv", "assets/academy-display-OFL.txt",
   "assets/academy-display-bold89.woff2", "assets/academy-display-italic89.woff2", "assets/academy-sans-400-90.woff2",
   "assets/academy-sans-700-90.woff2", "assets/academy-sans-OFL.txt", "assets/arena86.png?v=92",
   "assets/b.tsv", "assets/c.tsv", "assets/chess.mjs",
@@ -68,7 +69,7 @@ const files = [
   "live-stream.js?v=196", "lobby.js?v=123", "locale90.js?v=291",
   "match-history97.js?v=97", "mate.js?v=123",
   "members81.js?v=220", "mentor80.js?v=170",
-  "move-coach.js?v=176", "navigation.js?v=326", "online.js?v=125", "score-lines.js", "match-header-mh.js", "match-pgn.mjs", "match-replay.mjs", "speed196.js", "read-deadline178.js",
+  "move-coach.js?v=176", "navigation.js?v=326", "online.js?v=345", "score-lines.js", "match-header-mh.js", "match-pgn.mjs", "match-replay.mjs", "speed196.js", "read-deadline178.js",
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=318", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",
@@ -80,7 +81,7 @@ const files = [
   "guest227.js?v=238", "puzzle/member.js?v=230", "puzzle/puzzle.css?v=184", "puzzle/puzzle.js?v=230",
   "queue99.js?v=125", "race99.js?v=129", "realms.js?v=82",
   "referral115.js?v=220", "repertoire.js", "resize123.css?v=158",
-  "resize123.js?v=158", "result117.js?v=123", "review.js?v=195", "review.js?v=239", "review.js?v=331", "review.js?v=343", "review.js?v=344", "review145.js?v=331", "review-story.mjs", "week289.mjs", "adaptive290.mjs", "report239.js", "trainer.js", "devices246.js", "daily254.mjs", "weekly257.mjs", "recall258.js", "learning244.js", "learning244.css", "open-study243.js", "practice243.js", "study243.mjs", "practice243.css", "review145.js",
+  "resize123.js?v=158", "result117.js?v=123", "review.js?v=195", "review.js?v=239", "review.js?v=331", "review.js?v=343", "review.js?v=345", "review145.js?v=331", "review-story.mjs", "week289.mjs", "adaptive290.mjs", "report239.js", "trainer.js", "devices246.js", "daily254.mjs", "weekly257.mjs", "recall258.js", "learning244.js", "learning244.css", "open-study243.js", "practice243.js", "study243.mjs", "practice243.css", "review145.js",
   "rewards115.js?v=128", "routes118.js?v=128", "royal124.js?v=213",
   "rush.js?v=185", "rush-practice187.js", "scan.js?v=66", "scout84.js?v=84",
   "second97-core.js?v=97", "second97.js?v=132", "share112.js?v=123",
@@ -101,6 +102,7 @@ const files = [
 // Preserve offline access to the landing page, sign-in and protected puzzle
 // redirect. Load the engine, training modules, images and datasets on demand.
 const shell = new Set([
+  "lib/openings.mjs", "lib/review-tools.css", "lib/public-games.mjs", "lib/review-tools.mjs", "quick/review-tools.mjs",
   "academy-shell.html", "quick/home.js", "quick/site.css", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "activity.js", // Refresh the post-match invitation handler with this worker.

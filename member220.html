@@ -351,6 +351,7 @@
         </div>
         <div class="panel matchDesk191">
           <h3 class="matchTitle191">Match room</h3>
+          <span class="openingName" id="liveOpening"></span>
           <small id="rules"></small>
           <button id="focusOnline84" class="focus84">Focus mode</button>
           <h3 id="gameStatus" aria-live="polite"></h3>
@@ -715,6 +716,7 @@
           </div>
           <div id="enginebar"><i></i></div>
           <p id="engineinfo" aria-live="polite">No evaluation for this position.</p>
+          <span class="openingName" id="arenaOpening"></span>
           <div id="arenaMoves" hidden>
             <h3>Moves</h3>
             <p id="ahistory"></p>
@@ -1119,7 +1121,7 @@
         <h2>Game review</h2>
         <label><span>My side</span> <select aria-label="My side" id="trainingSide"><option value="w">White</option><option value="b">Black</option></select></label>
         <button data-go="journal84">My games</button>
-        <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Engine, depth &amp; PGN</button>
+        <button id="edit70" aria-controls="reviewSetup" aria-expanded="false" hidden>Import, PGN &amp; engine</button>
         <button id="reviewStop" hidden disabled>Stop</button>
       </div>
       <div class="panel" id="reviewSetup">
@@ -1138,6 +1140,10 @@
       <p id="reviewStatus" role="status" aria-live="polite"></p>
 
       <div id="reviewWorkspace" hidden>
+        <div class="reviewExtras">
+          <span class="openingName" id="reviewOpening"></span>
+          <button type="button" id="shareComeback">Share Comeback Challenge</button>
+        </div>
         <div class="layout70">
           <div id="stage70">
             <div class="player70" id="top70"></div>
@@ -1639,17 +1645,17 @@
   <script defer src="mate.js?v=123"></script>
   <script defer src="cinematic.js"></script><script defer src="openings.js?v=206"></script>
   <script type="module" src="previous97.js?v=170"></script>
-  <script type="module" src="arena.js?v=284"></script>
+  <script type="module" src="arena.js?v=345"></script>
   <script defer src="catalog.js?v=76"></script>
   <script defer src="appearance.js?v=185"></script>
   <script defer src="coach.js?v=97"></script>
   <script type="module" src="learning244.js"></script>
   <script type="module" src="open-study243.js"></script>
   <script type="module" src="/gm-stockfish.js"></script>
-  <script defer src="review.js?v=344"></script>
+  <script defer src="review.js?v=345"></script>
   <script defer src="navigation.js?v=326"></script>
   <script type="module" src="academy.js?v=170"></script>
-  <script type="module" src="online.js?v=125"></script>
+  <script type="module" src="online.js?v=345"></script>
   <script type="module" src="gallery.js?v=123"></script>
   <script type="module" src="players.js?v=170"></script>
 

@@ -1,0 +1,27 @@
+.sourceHidden,.importPanel[hidden]{display:none!important}
+.importTabs,.importPanel form,.reviewExtras{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.importPanel form input{flex:1 1 9rem;min-width:0}
+.importTabs button,.importPanel :is(button,input,select),.reviewExtras button{
+  background:#1d1e20;color:#fff6e3;border:1px solid #776749;border-radius:.55rem;
+  min-height:44px;padding:.55rem .8rem;font:500 .92rem/1.35 system-ui;max-width:100%
+}
+.importTabs button[aria-pressed=true],.importPanel button:hover,.reviewExtras button:hover{background:#edcb82;color:#181610}
+.importPanel small,.openingName{font:500 .88rem/1.4 system-ui;color:#eaca88;overflow-wrap:anywhere}
+.openingName:not(:empty){display:block;padding:.25rem 0}
+.openingName:empty{display:none}
+.reviewExtras .openingName{flex:1 1 12rem}
+.publicGames{display:grid;gap:.35rem;max-height:40dvh;overflow:auto;margin-top:.5rem}
+.publicGames button{text-align:left;overflow-wrap:anywhere}
+#reviewBoard .sq:has(.mark70),#board .quickMarked{position:relative}
+#reviewBoard .sq .mark70,#board .quickBadge{
+  position:absolute!important;top:2%!important;right:2%!important;left:auto!important;bottom:auto!important;
+  transform:none!important;z-index:8;display:grid;place-items:center;pointer-events:none;
+  box-sizing:border-box;min-width:1.52em;width:auto;height:1.52em;padding:0 .16em;
+  font:800 clamp(10px,2.8vw,16px)/1 system-ui;letter-spacing:-.035em;text-shadow:none;
+  border-radius:2em;background:#234c46;color:white;box-shadow:0 0 0 1px #fff9,0 2px 4px #0006
+}
+#stage70[data-grade=Brilliant] #reviewBoard .mark70{background:#00786d}
+#stage70[data-grade="Great move"] #reviewBoard .mark70{background:#20569b}
+#stage70[data-grade=Inaccuracy] #reviewBoard .mark70,#board .quickBadge[data-mark="?!"]{background:#ffce5c;color:#251900}
+#stage70[data-grade=Mistake] #reviewBoard .mark70,#board .quickBadge[data-mark="?"]{background:#a44800}
+#stage70[data-grade=Blunder] #reviewBoard .mark70,#board .quickBadge[data-mark="??"]{background:#b12030}

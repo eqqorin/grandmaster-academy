@@ -26,11 +26,12 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/italic.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/dm.woff2" />
     <meta name="gm-quick-service" content="edge337">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co wss://gmacademy.app wss://oernkxmknkwxsiibtqbn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'self' https://api.chess.com https://lichess.org https://oernkxmknkwxsiibtqbn.supabase.co wss://gmacademy.app wss://oernkxmknkwxsiibtqbn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
     <script src="/profile-storage.js?v=109"></script><script src="/quick/dispatch.js"></script>
     <link rel="stylesheet" href="/quick/site.css" />
     <script type="module" src="/quick/home.js"></script>
-  </head>
+    <link rel="stylesheet" href="/lib/review-tools.css">
+</head>
   <body>
     <a href="#play" class="skip">Skip to play</a>
     <header class="border-b border-line bg-paper">
@@ -108,6 +109,7 @@
               <strong id="matchTitle"></strong><span id="white"></span><span id="black"></span>
               <button id="stop" class="link"></button>
             </div>
+            <span class="openingName" id="quickOpening"></span>
             <p class="sr-only" id="instructions">
               Tap or drag a piece to a legal square. Use arrow keys to move, Enter or Space to select and
               place, and Escape to clear.

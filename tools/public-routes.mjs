@@ -3,7 +3,7 @@
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 const origin='https://gmacademy.app',paths=[],titles=new Set(),descriptions=new Set();
-const privateRoutes=new Set(['/beta/','/reviewer/','/email-preferences/']);
+const privateRoutes=new Set(['/comeback/','/beta/','/reviewer/','/email-preferences/']);
 function walk(dir=''){
   for(const entry of readdirSync(dir||'.',{withFileTypes:true})){
     const name=dir+entry.name;

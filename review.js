@@ -235,7 +235,7 @@
   function setup(open) {
     E("reviewSetup").hidden = !open;
     E("edit70").setAttribute("aria-expanded", String(open));
-    E("edit70").textContent = open ? "Close" : "Engine, depth & PGN";
+    E("edit70").textContent = open ? "Close" : "Import, PGN & engine";
   }
   function stop() {
     run++;
@@ -497,9 +497,6 @@
     }
     const [x, y] = center(m.from),
       [a, b] = center(m.to);
-    // Put the badge on the side away from the arrow, including after a flip.
-    const marker = E("reviewBoard").querySelector(".mark70");
-    if (marker && x > a) marker.classList.add("left70");
     const length = Math.hypot(a - x, b - y) - 33;
     const path = reply?arrow.firstElementChild.cloneNode(false):arrow.firstElementChild;
     if(reply){path.id="threat85";arrow.append(path);}
@@ -513,6 +510,17 @@
     );
   }
   let lastDiagram;
+  let tools, closeImport;
+  if (!temporary && E("shareComeback")) {
+    const button=E("shareComeback");
+    button.disabled=true;
+    Promise.all([import("./lib/review-tools.mjs"),import("./lib/openings.mjs")]).then(([ui,eco])=>{
+      tools={...ui,...eco};
+      closeImport=ui.mountImport(E("reviewSetup"),input,(pgn,side)=>window.academyReview(pgn,side));
+      button.disabled=false;
+      if(rows[chosen]) board(rows[chosen],true);
+    }).catch(()=>{button.hidden=true});
+  }
   function board(r,gradeOnly=false) {
     refreshVoice?.(gradeOnly);
     const g = new ChessRules(r.fen),
@@ -524,6 +532,10 @@
     } else if (!before) m = g.move(best ? r.bestU : r.played);
     if(mode==="reply")m=g.move(r.refutation);
     const mark = mode==="reply"?"":best ? (branch > 0 ? "" : "✓") : symbols[r.label] || "";
+    if(tools){
+      tools.showOpening(E("reviewOpening"),rows,rows[0]?.fen,chosen+(before||best||branch>=0?0:1));
+      tools.share(E("shareComeback"),r.fen);
+    }
     const surface = E("reviewBoard");
     // Retain the actual displayed position and the decision that produced it.
     if(!temporary && E("review140")) E("review140").dataset.position=JSON.stringify({
@@ -1048,6 +1060,7 @@
   E("reviewStart").onclick = () => startReview(undefined,requestedFull && variant.value==="full");
   async function startReview(id,full=false,onlineId=id,ply) {
     if (window.inMatch) return;
+    closeImport?.();
     reset();
     const token = run;
     chooseEngine(full);

@@ -1,3 +1,4 @@
+import {showOpening} from './lib/openings.mjs';
 import './gm-stockfish.js';
 import { probeScore, replyBand } from "./adaptive172.js";
 import {legalPosition} from "./engine140.js";
@@ -675,6 +676,7 @@ try {
     drawCoach(outcome);
     el("analyze").disabled = practiceLocked() || !!comeback || !!outcome || bot();
     el("startSim").disabled = practiceLocked() || !!comeback || !!outcome;
+    showOpening(el("arenaOpening"),played,played[0]?.before);
     el("arenaMoves").hidden = !last;
     el("aundo").disabled = !!comeback || !last;
     el("ahistory").textContent = played

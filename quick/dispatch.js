@@ -37,8 +37,12 @@
   const member = window.academyLocalProfile && window.academyLocalProfile !== 'guest'
   const callback = reserved.some((key) => params.has(key)) || fragment.includes('=')
   const lesson = /^(openings|middlegames|endgames|tactics|analysis|gm-[a-z-]+)$/.test(fragment)
-  if (member || callback || lesson || params.has('ref')) {
+  if ((member && params.get('quick') !== 'comeback') || callback || lesson || params.has('ref')) {
     window.quickLeaving = true
+    if (member && location.search === '?quick=review' && !location.hash) {
+      location.replace('/academy-shell.html?go=gameReview')
+      return
+    }
     const resume =
       member &&
       !location.search &&
