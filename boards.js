@@ -542,7 +542,9 @@ function render() {
     ["editor", "Edit board"],
     ["endings", "Tablebase"],
   ]) {
-    if (active !== id)
+    if(active==="explorer" && id==="analysisBoard")
+      button(bridge,title,analyzeOpening350);
+    else if (active !== id)
       button(bridge, title, () => setTool(id, fen)).className =
         edit && id === "analysisBoard" ? "primary" : "";
   }
@@ -555,6 +557,8 @@ function render() {
         window.practiceFen(fen);
     });
   if (active === "analysisBoard") {
+    if(sessions.has("explorer"))
+      button(bridge,"Back to explorer",()=>{if(!window.inMatch)page("explorer")});
     button(bridge, "New board", () => {
       init();
       render();
@@ -690,6 +694,64 @@ function analyze(rev) {
   };
   try { w.postMessage("uci"); } catch { failure(); }
 }
+// Extend a line without sharing mutable analysis nodes between boards.
+function extend350(source,moves) {
+  let node=source;
+  for(const m of moves){
+    let child=node.next.find(n=>n.move===m.lan);
+    if(!child){
+      child={parent:node,move:m.lan,san:m.san,next:[]};
+      node.next.push(child);
+    }
+    node=child;
+  }
+  return node;
+}
+function analyzeOpening350(){
+  if(active!=="explorer"||window.inMatch)return;
+  const line=game.history({verbose:true}),orientation=flipped;
+  const existing=sessions.get("analysisBoard");
+  if(existing && existing.base!==start &&
+     !confirm("Replace the custom analysis position with this opening?"))return;
+  page("analysisBoard");
+  if(active!=="analysisBoard"||window.inMatch)return;
+  if(base!==start)init();
+  flipped=orientation;
+  setPath(extend350(tree,line));
+  el("analysisBoard").scrollIntoView({block:"start"});
+}
+function findOpenings350(lines,history,rev){
+  const wrap=add(info,"div","");
+  wrap.className="find350";
+  const input=add(wrap,"input","");
+  input.type="search";input.maxLength=70;
+  input.placeholder="Find a continuation by name or ECO";
+  input.setAttribute("aria-label","Find an opening from here");
+  const hits=add(wrap,"div","");
+  const canonical=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  input.oninput=()=>{
+    hits.replaceChildren();
+    const q=canonical(input.value);
+    if(!q)return;
+    const found=lines.filter(row=>row.moves.length>history.length && canonical(row.eco+" "+row.name).includes(q))
+      .sort((a,b)=>a.moves.length-b.moves.length);
+    if(!found.length)add(hits,"small","No matching line from here. Go back a move or start over.");
+    for(const row of found.slice(0,6)){
+      const b=button(hits,"",()=>{
+        if(rev!==revision||active!=="explorer"||window.inMatch)return;
+        const copy=new Chess(game.fen());
+        try{
+          const next=row.moves.slice(history.length).map(san=>copy.move(san));
+          setPath(extend350(cursor,next));
+          el("turn66").scrollIntoView({block:"nearest"});
+        }catch{message("This line couldn’t load. Try another opening.")}
+      });
+      add(b,"strong",row.eco+" · "+row.name);
+      add(b,"small",row.moves.slice(history.length).join(" "));
+    }
+    if(found.length>6)add(hits,"small","Showing 6 of "+found.length+" lines. Type more to narrow the list.");
+  };
+}
 let catalog;
 async function explore(rev) {
   const history = game.history({ verbose: true });
@@ -711,6 +773,10 @@ async function explore(rev) {
   const matched = lines.filter((row) =>
     history.every((m, i) => row.moves[i] === m.san),
   );
+  if(lines.length){
+    findOpenings350(matched,history,rev);
+    info.append(box,foot);
+  }
   const named = matched.find((x) => x.moves.length === history.length);
   if (named) title.textContent = named.eco + " · " + named.name;
   const counts = new Map();
