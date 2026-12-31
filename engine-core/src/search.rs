@@ -11,6 +11,8 @@ use std::sync::{
     LazyLock,
 };
 
+#[cfg(feature = "correction-history")]
+mod correction;
 #[cfg(feature = "trend-pruning")]
 mod trend;
 
@@ -99,6 +101,8 @@ pub(crate) struct WorkerConfig<'a> {
     pub id: u8,
     pub shared: bool,
     pub wdl: &'a str,
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    session: Option<&'a mut UciSession>,
 }
 
 // The adapter supplies a small, per-request snapshot. A worker never
@@ -155,10 +159,14 @@ struct Search<'a> {
     null_floor: Option<usize>,
     nnue: crate::nnue::Stack<'a>,
     evaluator: Evaluator,
+    #[cfg(feature = "correction-history")]
+    corrections: correction::Correction,
     // Exact distances are comparable within this ending. Keep them out of
     // heuristic comparisons between unrelated, unsolved pawn races.
     pawn_ending: bool,
     table: Table,
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    prior: Option<Table>,
     thread_id: u8,
     reserved: u32,
     wdl: WdlCache,
@@ -352,8 +360,12 @@ impl<'a> Search<'a> {
             repetitions: 0,
             nnue: Default::default(),
             evaluator: Evaluator::default(),
+            #[cfg(feature = "correction-history")]
+            corrections: Default::default(),
             pawn_ending: false,
             table,
+            #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+            prior: None,
             thread_id: 0,
             reserved: 0,
             wdl: WdlCache::default(),
@@ -651,6 +663,14 @@ impl<'a> Search<'a> {
                 }
             }
         }
+        // Earlier roots may have different repetition histories. Borrow
+        // only the proposed move, never the score, depth or bound.
+        #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+        if hash_move == 0 {
+            if let Some(entry) = self.prior.as_ref().and_then(|t| t.probe(b.key)) {
+                hash_move = entry.best_move;
+            }
+        }
         #[cfg(feature = "reply-ordering")]
         if pv_node {
             if let Some(&(key, hint)) = self.line.get(ply) {
@@ -665,6 +685,10 @@ impl<'a> Search<'a> {
             && b.has_non_pawn_material()
             && b.half < 90;
         let estimate = selective.then(|| self.evaluate(b));
+        #[cfg(feature = "correction-history")]
+        let raw = estimate;
+        #[cfg(feature = "correction-history")]
+        let estimate = raw.map(|cp| self.corrections.estimate(b, cp));
         #[cfg(feature = "trend-pruning")]
         let progress = {
             let current = trend::Snapshot::new(b, estimate);
@@ -771,6 +795,8 @@ impl<'a> Search<'a> {
         self.order(b, ply, hash_move, false);
         let mut best = -INF;
         let mut best_move = 0;
+        #[cfg(feature = "correction-history")]
+        let mut best_quiet = false;
         self.frames[ply].quiets.clear();
         let mut legal = 0usize;
         let mut quiet_checks = None;
@@ -854,6 +880,10 @@ impl<'a> Search<'a> {
             if score > best {
                 best = score;
                 best_move = mv.code();
+                #[cfg(feature = "correction-history")]
+                {
+                    best_quiet = candidate.quiet;
+                }
                 self.set_pv(ply, mv);
             }
             alpha = alpha.max(score);
@@ -872,19 +902,26 @@ impl<'a> Search<'a> {
         }
         // Don't store a bound derived from a draw on this particular path.
         if self.null_floor.is_none() && previous_repetitions == self.repetitions {
+            let flag = if best <= original_alpha {
+                Flag::Alpha
+            } else if best >= beta {
+                Flag::Beta
+            } else {
+                Flag::Exact
+            };
+            #[cfg(feature = "correction-history")]
+            if best_quiet {
+                if let Some(cp) = raw {
+                    self.corrections.learn(b, cp, depth, best, flag);
+                }
+            }
             self.table.store(TTEntry {
                 zobrist_key: b.key,
                 best_move,
                 depth,
                 halfmove: b.half as u8,
                 score: relative_mate(best, ply as i32) as i16,
-                flag: if best <= original_alpha {
-                    Flag::Alpha
-                } else if best >= beta {
-                    Flag::Beta
-                } else {
-                    Flag::Exact
-                },
+                flag,
             });
         }
         Some(best)
@@ -948,6 +985,10 @@ impl<'a> Search<'a> {
                 return Some(0);
             }
             best = self.evaluate(b);
+            #[cfg(feature = "correction-history")]
+            {
+                best = self.corrections.estimate(b, best);
+            }
             if best >= beta {
                 return Some(best);
             }
@@ -1156,6 +1197,48 @@ pub fn play(
     )
 }
 
+/// One native UCI game. The optional previous table is a source of
+/// ordering hints only. A new game always starts with an empty session.
+#[cfg(not(target_arch = "wasm32"))]
+#[derive(Default)]
+pub struct UciSession {
+    #[cfg(feature = "uci-hints")]
+    previous: Option<Table>,
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl UciSession {
+    pub fn search(
+        &mut self,
+        fen: &str,
+        history: &[&str],
+        depth: u8,
+        ms: u32,
+        nodes: u64,
+        stop: &AtomicBool,
+    ) -> Result<SearchResult, &'static str> {
+        #[cfg(feature = "uci-hints")]
+        {
+            let worker = WorkerConfig {
+                session: Some(self),
+                ..Default::default()
+            };
+            worker_search(
+                fen,
+                history,
+                depth,
+                ms,
+                nodes,
+                Some(stop),
+                PlayOptions::default(),
+                worker,
+            )
+        }
+        #[cfg(not(feature = "uci-hints"))]
+        search_until(fen, history, depth, ms, nodes, stop)
+    }
+}
+
 /// Native UCI can interrupt an in-progress search without blocking stdin.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn search_until(
@@ -1261,6 +1344,12 @@ pub(crate) fn worker_search(
         stop,
         table,
     );
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    let mut session = worker.session;
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    if let Some(memory) = session.as_mut() {
+        state.prior = memory.previous.take();
+    }
     state.thread_id = worker.id;
     state.wdl = WdlCache::parse(worker.wdl);
     state.init_evaluation(&b);
@@ -1326,6 +1415,12 @@ pub(crate) fn worker_search(
     }
     let elapsed = (clock::now() - start).max(0.001);
     let mate = score.abs() >= MATE_BOUND;
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    if let Some(memory) = session {
+        if completed != 0 {
+            memory.previous = Some(state.table);
+        }
+    }
     Ok(SearchResult {
         best_move: pv.first().cloned(),
         score_cp: (!mate).then_some(score),
@@ -1417,6 +1512,56 @@ mod tests {
     }
     fn fresh() -> Search<'static> {
         Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None, Table::new())
+    }
+
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    #[test]
+    fn a_previous_move_orders_but_cannot_cut_off_a_new_search() {
+        let fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
+        let mut b = Board::from_fen(fen).unwrap();
+        let hint = Move {
+            from: 1,
+            to: 16,
+            kind: N,
+            promote: 0,
+        };
+        let mut state = fresh();
+        let prior = Table::new();
+        prior.store(TTEntry {
+            zobrist_key: b.key,
+            best_move: hint.code(),
+            depth: 40,
+            halfmove: 0,
+            score: 20_000,
+            flag: Flag::Exact,
+        });
+        state.prior = Some(prior);
+        let value = state.negamax(&mut b, 2, 1, -1000, 1000).unwrap();
+        assert!(value.abs() < 1000);
+        assert_eq!(state.frames[1].moves[0].mv.uci(), "b1a3");
+        assert!(state.nodes > 1);
+    }
+
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    #[test]
+    fn native_sessions_own_and_release_the_previous_table() {
+        let fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
+        let mut game = UciSession::default();
+        let stop = AtomicBool::new(false);
+        let first = game.search(fen, &[], 4, 10000, 5000, &stop).unwrap();
+        let table = game.previous.as_ref().unwrap();
+        assert!(table.probe(Board::from_fen(fen).unwrap().key).is_some());
+        let mut next = UciSession::default();
+        assert!(next.previous.is_none());
+        let cold = next.search(fen, &[], 4, 10000, 5000, &stop).unwrap();
+        assert_eq!(first.pv, cold.pv);
+        assert_eq!(first.nodes, cold.nodes);
+        stop.store(true, Ordering::Release);
+        assert_eq!(
+            game.search(fen, &[], 4, 10000, 5000, &stop).unwrap().depth,
+            0
+        );
+        assert!(game.previous.is_none());
     }
 
     #[test]

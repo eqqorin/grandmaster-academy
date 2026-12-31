@@ -7,7 +7,7 @@ import torch
 
 from compare_corrections import adjusted
 from fit_pressure import fit, tapered
-from train_residual import batch, features, half_score, sparse_row
+from train_residual import Correction, batch, features, half_score, sparse_row
 
 from label_games import candidates, canonical_input, extend, partition
 
@@ -47,6 +47,48 @@ class ExpansionTests(unittest.TestCase):
         self.rows[2][2] = chess.Board(self.rows[0][2]).mirror().fen()
         with self.assertRaisesRegex(ValueError, "duplicate"):
             self.verify()
+
+    def test_followup_checks_previous_sampling_parameters(self):
+        prior = dict(original_groups=2, branches=4)
+        rows = [{**self.header, **prior}, *self.rows, self.footer]
+        data, _, _ = extend(iter(rows), self.keys, "known", self.args, prior)
+        self.assertEqual(data, self.rows)
+        for wrong in (None, dict(original_groups=2, branches=5), dict(original_groups=1, branches=4)):
+            with self.assertRaisesRegex(ValueError, "Mismatched"):
+                extend(iter(rows), self.keys, "known", self.args, wrong)
+
+    def test_opposite_view_swaps_pieces_and_ranks_but_not_files(self):
+        model = Correction(dual=True)
+        self.assertEqual(len(model.export()), 49356)
+        self.assertTrue(model.export().startswith(b"GMADEL02"))
+        reverse = model.opposite
+        self.assertTrue(torch.equal(reverse[reverse], torch.arange(768)))
+        b = chess.Board("r2qkbnr/3p1ppp/p1b1p3/8/NpnBP3/3B1N2/PP3PPP/R2Q1RK1 b kq - 7 13")
+        first = torch.tensor(features(b.fen())[0])
+        b.turn = not b.turn
+        second = torch.tensor(features(b.fen())[0])
+        self.assertTrue(torch.equal(reverse[first].sort().values, second))
+
+    def test_dual_head_reads_both_views_before_rounding_and_clamping(self):
+        model = Correction(dual=True)
+        with torch.no_grad():
+            for p in model.parameters():
+                p.zero_()
+            # Each side has a rook at relative a1. A single forward pass
+            # must use both clipped activations before dividing by 64.
+            unit = 3 * 64
+            model.ft.weight[0, unit] = 1.0
+            model.head.weight[0, 0] = 1 / 256
+            model.head.weight[0, 32] = -2 / 256
+            row = torch.zeros(1, 768)
+            row[0, unit] = 1
+            self.assertEqual(model(row).item(), 2)
+            row[0, model.opposite[unit]] = 1
+            self.assertEqual(model(row).item(), -2)
+            model.head.weight.fill_(4)
+            self.assertEqual(model(row).item(), 112)
+            model.head.weight.fill_(-4)
+            self.assertEqual(model(row).item(), -112)
 
     def test_comparison_uses_rust_rounding_and_caps(self):
         self.assertEqual(adjusted(100, -3), 99)

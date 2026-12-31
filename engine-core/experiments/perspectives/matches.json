@@ -1,0 +1,152 @@
+{
+  "correct-quick": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "a051bdc717e5fab4e12a80a78fb09e09d23ad47787da3c173548740256d4bcdc",
+      "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda"
+    ],
+    "reference": null,
+    "book": "cb4a509c4a5c11656002a709fc3ff1ba82d4fba3a1f07795c56ac119d295e93c",
+    "offset": 40,
+    "opening_pairs": 16,
+    "jobs": 2,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      19.49,
+      18.95
+    ],
+    "score_percent": 51.562,
+    "pairs_ahead": 5,
+    "pairs_tied": 7,
+    "pairs_behind": 4,
+    "complete": true,
+    "wins": 9,
+    "draws": 15,
+    "losses": 8,
+    "points": 16.5,
+    "pair_histogram": [
+      1,
+      3,
+      7,
+      4,
+      1
+    ],
+    "mean_depth": [
+      5.75,
+      5.83
+    ],
+    "terminations": {
+      "checkmate": 17,
+      "insufficient material": 6,
+      "threefold repetition": 8,
+      "fifty moves": 1
+    },
+    "pgn_sha256": "879e1f0162dc7fcaf854a86c5e0a6e6ee7140f888556d09f15cbb15e0d20828c"
+  },
+  "carry-quick": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "55cf564be309519d615ac11548c95cfc0abb2a2f7adf49e9d913772da1cd2bbc",
+      "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda"
+    ],
+    "reference": null,
+    "book": "cb4a509c4a5c11656002a709fc3ff1ba82d4fba3a1f07795c56ac119d295e93c",
+    "offset": 40,
+    "opening_pairs": 16,
+    "jobs": 2,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      32.36,
+      31.625
+    ],
+    "score_percent": 40.625,
+    "pairs_ahead": 3,
+    "pairs_tied": 7,
+    "pairs_behind": 6,
+    "complete": true,
+    "wins": 7,
+    "draws": 12,
+    "losses": 13,
+    "points": 13.0,
+    "pair_histogram": [
+      4,
+      2,
+      7,
+      2,
+      1
+    ],
+    "mean_depth": [
+      5.73,
+      5.71
+    ],
+    "terminations": {
+      "checkmate": 20,
+      "threefold repetition": 6,
+      "insufficient material": 5,
+      "fifty moves": 1
+    },
+    "pgn_sha256": "c91886bbdf10965aa03943e2b17f8d64a02c98b511b637d9294be84de1586851"
+  },
+  "correct-external": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "a051bdc717e5fab4e12a80a78fb09e09d23ad47787da3c173548740256d4bcdc",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "cb4a509c4a5c11656002a709fc3ff1ba82d4fba3a1f07795c56ac119d295e93c",
+    "offset": 72,
+    "opening_pairs": 6,
+    "jobs": 1,
+    "requested_ms": 150,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      149.88,
+      158.29
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 6,
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 12,
+    "points": 0.0,
+    "pair_histogram": [
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      8.13,
+      24.35
+    ],
+    "terminations": {
+      "checkmate": 12
+    },
+    "pgn_sha256": "b8c0c5b98d7bd4832f44616c53447f3db38529eec09d3a576321dd0b91479f27"
+  }
+}

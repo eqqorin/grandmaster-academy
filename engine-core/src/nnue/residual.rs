@@ -12,6 +12,8 @@ struct Network {
     features: Vec<Row>,
     bias: Row,
     head: Row,
+    #[cfg(gma_dual)]
+    other: Row,
     offset: i32,
 }
 
@@ -24,6 +26,8 @@ static NET: LazyLock<Network> = LazyLock::new(|| {
         features: (0..768).map(|_| row()).collect(),
         bias: row(),
         head: row(),
+        #[cfg(gma_dual)]
+        other: row(),
         offset: i32::from_le_bytes(BYTES[BYTES.len() - 4..].try_into().unwrap()),
     }
 });
@@ -72,6 +76,10 @@ impl State {
         for i in 0..WIDTH {
             cp += i32::from(self.0[side][i].clamp(0, 127)) * i32::from(net.head[i]);
         }
+        #[cfg(gma_dual)]
+        for i in 0..WIDTH {
+            cp += i32::from(self.0[1 - side][i].clamp(0, 127)) * i32::from(net.other[i]);
+        }
         (cp.signum() * ((cp.abs() + 32) / 64)).clamp(-CAP, CAP)
     }
 }
@@ -100,6 +108,10 @@ mod tests {
             for mv in moves {
                 let undo = stack.make_move(&mut board, mv);
                 assert_eq!(stack.corrections.last(), Some(&State::root(&board)));
+                assert_eq!(
+                    stack.corrections.last().unwrap().score(board.side),
+                    evaluate(&board)
+                );
                 stack.push();
                 assert_eq!(stack.corrections.last(), Some(&State::root(&board)));
                 stack.pop();

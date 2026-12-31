@@ -13,6 +13,7 @@ from torch import nn
 from train_nnue import K
 
 MAGIC = b"GMADEL01"
+DUAL_MAGIC = b"GMADEL02"
 WIDTH = 32
 # Keep the model an adjustment, even with a grossly atypical position.
 CAP = 112
@@ -68,7 +69,7 @@ def load(path, probe):
             inputs[key] = None
             raw.append(fen)
             targets.append(cp * side)
-    if (not footer or not footer.get("complete") or
+    if (not footer or not footer.get("complete") or len(groups) != len(header["openings"]) or
             len(set(header["openings"])) != len(header["openings"])):
         raise ValueError("Incomplete set of opening groups")
     if any(not ids or footer["counts"][k] != len(ids) for k, ids in partitions.items()):
@@ -104,10 +105,16 @@ def integer(x, scale, bound):
 
 
 class Correction(nn.Module):
-    def __init__(self):
+    def __init__(self, dual=False):
         super().__init__()
+        self.dual = dual
         self.ft = nn.Linear(768, WIDTH)
-        self.head = nn.Linear(WIDTH, 1)
+        self.head = nn.Linear(WIDTH * (2 if dual else 1), 1)
+        if dual:
+            # The second view swaps colors and reflects ranks. Indexing is an
+            # involution, so the same permutation also reconstructs the first.
+            other = [((i + 384) % 768) ^ 56 for i in range(768)]
+            self.register_buffer("opposite", torch.tensor(other), persistent=False)
         with torch.no_grad():
             self.ft.bias.fill_(.25)
             self.head.bias.zero_()
@@ -119,6 +126,9 @@ class Correction(nn.Module):
     def forward(self, x):
         ft, b, out, offset = self.weights()
         a = nn.functional.linear(x, ft, b).clamp(0, 127)
+        if self.dual:
+            other = nn.functional.linear(x.index_select(1, self.opposite), ft, b).clamp(0, 127)
+            a = torch.cat((a, other), dim=1)
         cp = nn.functional.linear(a, out, offset).flatten() / 64
         rounded = cp.sign() * (cp.abs() + .5).floor()
         return (cp + (rounded - cp).detach()).clamp(-CAP, CAP)
@@ -127,8 +137,9 @@ class Correction(nn.Module):
     def export(self):
         ft, b, out, offset = self.weights()
         parts = [(ft.T, "<i2"), (b, "<i2"), (out, "<i2"), (offset, "<i4")]
-        data = MAGIC + b"".join(w.numpy().astype(t).tobytes() for w, t in parts)
-        assert len(data) == MODEL_BYTES
+        magic = DUAL_MAGIC if self.dual else MAGIC
+        data = magic + b"".join(w.numpy().astype(t).tobytes() for w, t in parts)
+        assert len(data) == MODEL_BYTES + (2 * WIDTH if self.dual else 0)
         return data
 
 
@@ -152,7 +163,7 @@ def train(args):
     train_ids, valid, test = [torch.tensor(parts[k]) for k in ("train", "valid", "test")]
     print("Samples", {k: len(v) for k, v in parts.items()}, flush=True)
     active = base.abs() <= 700
-    model = Correction()
+    model = Correction(dual=args.dual)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=.03)
     best, chosen, state = float("inf"), None, None
     for epoch in range(1, args.epochs + 1):
@@ -219,6 +230,8 @@ if __name__ == "__main__":
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--seed", type=int, default=773)
     parser.add_argument("--lr", type=float, default=.0025)
+    parser.add_argument("--dual", action="store_true",
+                        help="Use both 32-unit views with a shared feature transform")
     parser.add_argument("--train-half", action="store_true",
                         help="Train and choose the checkpoint at the search engine's half gain")
     parser.add_argument("--validation-only", action="store_true",

@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Search memory and two neural perspectives](perspectives/README.md)
+
+This study tests estimates learned within a search, move ordering across turns, and paired neural-network views on expanded self-play data.
+
 ### [Search cost, pressure and larger training sets](expansion/README.md)
 
 This study isolates faster static exchange evaluation, adaptive late and null-move reductions, king safety, mobility and an expanded neural training corpus.

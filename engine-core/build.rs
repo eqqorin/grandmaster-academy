@@ -11,6 +11,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=GMA_NNUE_FILE");
     println!("cargo:rerun-if-changed=weights/engine-id");
     println!("cargo:rustc-check-cfg=cfg(gma_residual)");
+    println!("cargo:rustc-check-cfg=cfg(gma_dual)");
     println!("cargo:rerun-if-env-changed=GMA_RESIDUAL_FILE");
     let correction = env::var_os("GMA_RESIDUAL_FILE")
         .filter(|_| env::var_os("CARGO_FEATURE_RESIDUAL_EVAL").is_some());
@@ -58,6 +59,9 @@ fn main() {
                 println!("cargo:rerun-if-changed={}", file.display());
                 let data = fs::read(file).expect("Missing residual network");
                 validate_correction(&data);
+                if data.starts_with(b"GMADEL02") {
+                    println!("cargo:rustc-cfg=gma_dual");
+                }
                 fs::write(output.join("residual.bin"), data).unwrap();
                 println!("cargo:rustc-cfg=gma_residual");
             }
@@ -79,9 +83,19 @@ fn main() {
 // The largest dot product plus bias also fits in a signed i32.
 fn validate_correction(data: &[u8]) {
     const FEATURES: usize = 769 * 32;
-    assert!(
-        data.len() == 8 + (FEATURES + 32) * 2 + 4 && data.starts_with(b"GMADEL01"),
-        "Invalid correction format"
+    // The second format adds 32 output weights, with identical feature
+    // arithmetic. Even two 32-term dot products fit comfortably in i32.
+    let head = if data.starts_with(b"GMADEL01") {
+        32
+    } else if data.starts_with(b"GMADEL02") {
+        64
+    } else {
+        panic!("Invalid correction format");
+    };
+    assert_eq!(
+        data.len(),
+        8 + (FEATURES + head) * 2 + 4,
+        "Invalid correction size"
     );
     let end = data.len() - 4;
     for (i, raw) in data[8..end].chunks_exact(2).enumerate() {

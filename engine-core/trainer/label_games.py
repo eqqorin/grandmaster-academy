@@ -25,6 +25,13 @@ EXTRA = ("residual/delta-internal", "residual/twin-internal",
          "expansion/retreat-time", "expansion/complete-control")
 
 
+# A third cohort. Only offline Crownforge self-play is eligible.
+FOLLOWUP = tuple("expansion/" + name for name in (
+    "pressure-controlnative", "trend-controlnative", "expanded-controlnative",
+    "calibrated-controlnative", "trendguard-controlnative", "expanded-oldnet", "expanded-quick",
+))
+
+
 def trajectories(records=RECORDS):
     groups = defaultdict(list)
     for name in records:
@@ -115,10 +122,12 @@ def canonical_input(b):
     return b.board_fen() if b.turn else b.mirror().board_fen()
 
 
-def extend(rows, keys, binary, args):
+def extend(rows, keys, binary, args, previous=None):
     """Require the original partition assignment and compatible teacher labels."""
     header, *samples, footer = rows
     expected = dict(teacher=binary, nodes=args.nodes, seed=args.seed, openings=keys)
+    if previous is not None:
+        expected.update(previous)
     if header != expected or not footer.get("complete"):
         raise ValueError("Mismatched or incomplete original labels")
     counts = defaultdict(int)
@@ -132,7 +141,8 @@ def extend(rows, keys, binary, args):
             raise ValueError("Invalid or duplicate original input")
         seen.add(key)
         counts[part] += 1
-    if counts != footer["counts"] or len(counts) != 3:
+    if (counts != footer["counts"] or len(counts) != 3
+            or {row[1] for row in samples} != set(range(len(keys)))):
         raise ValueError("Incomplete original partitions")
     return samples, seen, counts
 
@@ -145,14 +155,22 @@ def make_labels(args):
         binary = file_digest(file, "sha256").hexdigest()
     initial, seen, counts = [], set(), defaultdict(int)
     offset = 0
+    followup = getattr(args, "followup", False)
+    previous = None
     if args.extend:
+        if followup:
+            # Reconstruct the exact earlier order before admitting new games.
+            previous = dict(original_groups=len(keys), branches=4)
+            extra = sorted(trajectories(EXTRA))
+            Random(args.seed + 1).shuffle(extra)
+            keys.extend(extra)
         with args.extend.open() as file:
-            initial, seen, counts = extend(map(json.loads, file), keys, binary, args)
-        groups = trajectories(EXTRA)
-        if not groups or set(groups).intersection(keys):
+            initial, seen, counts = extend(map(json.loads, file), keys, binary, args, previous)
+        groups = trajectories(FOLLOWUP if followup else EXTRA)
+        if not groups or len(set(keys)) != len(keys) or set(groups).intersection(keys):
             raise ValueError("Expansion must use distinct opening groups")
         more = sorted(groups)
-        Random(args.seed + 1).shuffle(more)
+        Random(args.seed + (2 if followup else 1)).shuffle(more)
         offset = len(keys)
         keys.extend(more)
     work = [(i, groups[key]) for i, key in enumerate(keys) if i >= offset]
@@ -164,6 +182,8 @@ def make_labels(args):
         meta = dict(teacher=binary, nodes=args.nodes, seed=args.seed, openings=keys)
         if args.extend:
             meta.update(original_groups=offset, branches=args.branches)
+            if previous is not None:
+                meta["previous"] = previous
         print(json.dumps(meta), file=stream, flush=True)
         for row in initial:
             print(json.dumps(row), file=stream)
@@ -195,7 +215,11 @@ if __name__ == "__main__":
     p.add_argument("--jobs", type=int, default=3)
     p.add_argument("--extend", type=Path, help="Keep original quiet labels and add disjoint self-play")
     p.add_argument("--branches", type=int, default=0, help="Alternative moves per new position")
+    p.add_argument("--followup", action="store_true",
+                   help="Extend the four-branch expansion with the next seven self-play archives")
     args = p.parse_args()
+    if args.followup and not args.extend:
+        p.error("--followup needs the previous expansion via --extend")
     if not 0 <= args.branches <= 32 or bool(args.extend) != bool(args.branches):
         p.error("Set --extend and --branches 1..32 together")
     if args.nodes < 1 or not 1 <= args.jobs <= 16:
