@@ -509,7 +509,28 @@ try {
     el("aboard").querySelectorAll(".coachSquare").forEach(b => b.classList.remove("coachSquare"));
     drawCoach(window.academyOutcome(g));
   };
-  el("bots78").onclick = () => window.playBoss124();
+  el("bots78").onclick = async () => {
+    if (window.inMatch) return;
+    try {
+      const [{openCoaches},{rpc}] = await Promise.all([
+        import("./src/engine/coachRoom.js"), import("./gallery.js?v=123")
+      ]);
+      openCoaches({rpc, blocked:()=>!!window.inMatch || !!window.lobby85?.searching?.()});
+    } catch {
+      el("bots78").textContent="Retry coaches";
+    }
+  };
+  // A path link may be redirected into the signed-in shell. Give match
+  // restoration priority, and only consume a coach link on an idle lobby.
+  const coachLink = /^#coaches(guide|tactical|positional|professor|boss)?$/.test(location.hash);
+  if (coachLink) {
+    const follow = data => {
+      if (!data?.active && !window.inMatch && !el("home").classList.contains("hidden"))
+        el("bots78").click();
+    };
+    if (window.academyHome84) follow(window.academyHome84);
+    else window.addEventListener("home84",event=>follow(event.detail),{once:true});
+  }
   window.playBoss124 = (choice) => {
     if (window.inMatch) return;
     page("arena");

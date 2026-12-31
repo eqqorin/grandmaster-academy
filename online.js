@@ -76,7 +76,7 @@ let scrollMovesFrame, runningOp,
   online = false;
 const chat=setupContact(request);
 const clocks=setupClocks(id=>run("read",{id}),()=>run("lobby"));
-window.lobby85={selection:clocks.selection,choose:clocks.choose,read:id=>run("read",{id}),openNotification};
+window.lobby85={searching:()=>trackingSearch()||["queue","join","friend"].includes(queued?.op)||uncertainSearch,selection:clocks.selection,choose:clocks.choose,read:id=>run("read",{id}),openNotification};
 const pre=premoves(el("liveBoard"));
 const live = () => game && !game.result && !game.waiting;
 const liveRoot = el("liveBoard");

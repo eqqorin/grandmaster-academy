@@ -60,8 +60,23 @@ fn encode(mv: Move) -> u16 {
 /// The caller supplies randomness, making play reproducible in tests.
 /// Input must be sorted by key. Skip corrupt, disabled and illegal moves.
 pub fn choose(bytes: &[u8], b: &Board, random: u32) -> Option<Move> {
+    let mut legal = entries(bytes, b);
+    legal.truncate(4);
+    let total: u64 = legal.iter().map(|p| u64::from(p.2)).sum();
+    let mut draw = (u64::from(random) * total) >> 32;
+    for (_, mv, w) in legal {
+        if draw < u64::from(w) {
+            return Some(mv);
+        }
+        draw -= u64::from(w);
+    }
+    None
+}
+
+/// Retain all legal weighted moves until the persona has adjusted them.
+pub(crate) fn entries(bytes: &[u8], b: &Board) -> Vec<(u16, Move, u32)> {
     if bytes.len() % 16 != 0 || b.full > 12 || b.half >= 100 {
-        return None;
+        return vec![];
     }
     let hash = polyglot_key(b);
     let mut lo = 0;
@@ -76,7 +91,7 @@ pub fn choose(bytes: &[u8], b: &Board, random: u32) -> Option<Move> {
     }
     let tail = &bytes[lo * 16..];
     if tail.is_empty() || read_u64(tail) != hash {
-        return None;
+        return vec![];
     }
     let mut legal = Vec::new();
     let mut copy = *b;
@@ -95,16 +110,7 @@ pub fn choose(bytes: &[u8], b: &Board, random: u32) -> Option<Move> {
     }
     legal.retain(|&(_, _, w)| w > 0);
     legal.sort_unstable_by_key(|&(code, _, w)| (std::cmp::Reverse(w), code));
-    legal.truncate(4);
-    let total: u64 = legal.iter().map(|p| u64::from(p.2)).sum();
-    let mut draw = (u64::from(random) * total) >> 32;
-    for (_, mv, w) in legal {
-        if draw < u64::from(w) {
-            return Some(mv);
-        }
-        draw -= u64::from(w);
-    }
-    None
+    legal
 }
 
 #[cfg(test)]
@@ -113,11 +119,15 @@ mod tests {
     const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
     #[test]
     fn every_bundled_move_is_reachable_and_legal() {
+        check_book(STARTER);
+        check_book(include_bytes!("../book/gambits.bin"));
+    }
+    fn check_book(book: &[u8]) {
         use std::collections::{BTreeMap, HashSet};
         let mut rows = BTreeMap::<u64, Vec<u16>>::new();
-        assert_eq!(STARTER.len() % 16, 0);
+        assert_eq!(book.len() % 16, 0);
         let mut last = 0;
-        for entry in STARTER.as_chunks::<16>().0 {
+        for entry in book.as_chunks::<16>().0 {
             let key = read_u64(entry);
             assert!(key >= last);
             last = key;
@@ -135,7 +145,7 @@ mod tests {
             if !visited.insert(hash) {
                 continue;
             }
-            assert!(choose(STARTER, &b, 0).is_some());
+            assert!(choose(book, &b, 0).is_some());
             let mut moves = Vec::new();
             b.legal_moves(|m| moves.push(m));
             for code in codes {

@@ -28,6 +28,8 @@
     <!--ACADEMY_BOOT-->
     <link rel="stylesheet" href="/quick/site.css" />
     <script type="module" src="/quick/home.js"></script>
+    <link rel="stylesheet" href="/quick/coaches.css">
+    <script type="module" src="/src/engine/coachRoom.js"></script>
   </head>
   <body>
     <a href="#play" class="skip">Skip to play</a>
@@ -161,6 +163,12 @@
           </button>
         </div>
       </section>
+      <div class="wrap">
+        <button id="coach7-open" type="button" aria-haspopup="dialog">
+          <img src="/assets/gm268-mark.svg" alt="">
+          <span><strong>Play a Coach / Sparring Bot</strong><small>Five styles · 600–2500 Elo targets · GM Boss</small></span>
+        </button>
+      </div>
       <section class="wrap paths" aria-labelledby="pathsLabel">
         <h2 id="pathsLabel">Learning Paths</h2>
         <nav aria-label="Learning paths">

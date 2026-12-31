@@ -20,6 +20,7 @@ function shutdown(reason) {
 }
 
 export function terminate() {
+  cancelBot();
   shutdown(new DOMException('Engine terminated', 'AbortError'));
 }
 
@@ -181,4 +182,80 @@ export async function perftBench(fen, depth) {
   return gmaRequest('perft', { fen, depth }, 60000);
 }
 
-export default { init, analyzePosition, getMoveForRating, perftBench, terminate };
+
+const roster = [
+  ['guide', 'Academy Guide', 800, 1200, 1000, 'Classical openings', 'Beginner', 'Develop your pieces and castle early.'],
+  ['tactical', 'Tactical Challenger', 1400, 1800, 1600, 'Gambits & attacks', 'Intermediate', 'Defend against sacrifices and threats to your king.'],
+  ['positional', 'Positional Strategist', 1600, 2100, 1850, 'Pawn structure', 'Intermediate', 'Fight for outposts and keep your pawn structure intact.'],
+  ['professor', 'Endgame Professor', 1800, 2300, 2050, 'Precise endings', 'Advanced', 'Judge exchanges and convert a small advantage.'],
+  ['boss', 'GM Boss', 2900, 2900, 2900, 'Full strength', 'Advanced', 'Test your best game against the unrestricted engine.']
+].map(([id, name, minElo, maxElo, defaultElo, style, path, focus]) =>
+  Object.freeze({id, name, minElo, maxElo, defaultElo, style, path, focus}));
+
+export function getAvailableBots() {
+  return roster.slice();
+}
+
+// Independent of analysis selection. Closing a practice board must not stop
+// an unrelated review or silently swap the user's selected engine.
+let coach, coachBoss, coachJob, generation = 0;
+export function cancelBot() {
+  coach?.terminate();
+  coach = undefined;
+  coachJob?.finish(new DOMException('Coach stopped', 'AbortError'));
+}
+
+export async function getBotMove(fen, historyFens, personaId, targetElo) {
+  const profile = roster.find(p => p.id === personaId);
+  if (!profile) throw new RangeError('Unknown coach');
+  const elo = targetElo === undefined ? profile.defaultElo : targetElo;
+  if (!Number.isInteger(elo) || (personaId === 'boss' ? elo !== 2900 : elo < 600 || elo > 2500))
+    throw new RangeError('Invalid target Elo');
+  const valid = s => typeof s === 'string' && s.length > 0 && s.length <= 256 && !/[\r\n]/.test(s);
+  if (!valid(fen) || !Array.isArray(historyFens) || historyFens.length > 1024 || !historyFens.every(valid))
+    throw new TypeError('Invalid position or history');
+  if (globalThis.inMatch) throw new Error('Practice is unavailable during online play');
+  const board = new Chess(fen);
+  const side = board.turn();
+  if (board.isAttacked(board.findPiece({type:'k',color:side === 'w' ? 'b' : 'w'})[0],side))
+    throw new Error('Side that just moved is in check');
+  const legal = board.moves({verbose:true}).map(m => m.lan);
+  if (coachJob) throw new Error('A coach is already thinking');
+  const boss = personaId === 'boss';
+  if (coach && coachBoss !== boss) cancelBot();
+  coachBoss = boss;
+  const id = ++generation;
+  const result = await new Promise((resolve,reject) => {
+    const task = coach ??= new Worker(new URL('./coachWorker.js', import.meta.url), {type:'module'});
+    const timer = setTimeout(() => fail(new Error('Coach timed out')), boss ? 25000 : 15000);
+    function finish(err,result) {
+      if (coachJob?.id !== id) return;
+      clearTimeout(timer);
+      coachJob = undefined;
+      if (err) reject(err);
+      else resolve(result);
+    }
+    function fail(err) {
+      if (coach !== task || coachJob?.id !== id) return;
+      task.terminate();
+      coach = undefined;
+      finish(err);
+    }
+    coachJob = {id, finish};
+    task.onerror = task.onmessageerror = e => fail(new Error(e.message || 'Coach worker failed'));
+    task.onmessage = ({data}) => {
+      if (data.id !== id || task !== coach) return;
+      if (data.error) fail(new Error(data.error));
+      else finish(null,data.result);
+    };
+    try {
+      const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+      task.postMessage({id, fen, historyFens, personaId, elo, seed});
+    } catch (e) { fail(e); }
+  });
+  if (result.bestMove !== null && (!legal.includes(result.bestMove) || result.pv[0] !== result.bestMove))
+    throw new Error('Invalid coach reply');
+  return {engineId:GMA, ...result, personaId, targetElo:elo};
+}
+
+export default { getAvailableBots, getBotMove, cancelBot, init, analyzePosition, getMoveForRating, perftBench, terminate };

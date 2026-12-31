@@ -337,7 +337,6 @@ pub fn evaluate(b: &Board) -> i32 {
 
 /// White-relative coefficients. The trainer never differentiates through
 /// integer rounding or a cache populated with previous parameters.
-#[cfg(not(target_arch = "wasm32"))]
 pub fn coefficients(b: &Board) -> ([i16; COUNT], i32) {
     let mut features = [0i16; COUNT];
     let mut emit = |i: usize, n: i32| features[i] += n as i16;

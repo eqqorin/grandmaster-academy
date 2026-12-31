@@ -9,7 +9,9 @@
   "name": "grandmaster-academy",
   "license": "GPL-3.0-only",
   "scripts": {
-    "build": "npm run build:engine && esbuild ground233.js ground233.css --bundle --minify --outdir=assets --legal-comments=inline && esbuild guest-auth291.js --bundle --minify --format=esm --outfile=assets/guest-auth291.js --legal-comments=inline && node tools/public-routes.mjs",
+    "build": "npm run build:engine && npm run build:coaches && esbuild ground233.js ground233.css --bundle --minify --outdir=assets --legal-comments=inline && esbuild guest-auth291.js --bundle --minify --format=esm --outfile=assets/guest-auth291.js --legal-comments=inline && node tools/public-routes.mjs",
+    "build:coaches": "esbuild tools/quick-play/src/board.ts --format=esm --outfile=quick/coachBoard.js",
+    "test:coaches": "node --test tests/engine-coaches.mjs && node tests/coach-db.mjs && node tests/coach-browser.cjs",
     "build:engine": "wasm-pack build ./engine-core --target web --release --out-dir ../src/engine/wasm --out-name gma_engine --no-pack --locked && node engine-core/build-shared.mjs && node --test tests/engine-v04.mjs tests/engine-nnue.mjs tests/engine-syzygy.mjs",
     "bench:engine": "node engine-core/scripts/bench.mjs",
     "test:engine": "cargo test --manifest-path engine-core/Cargo.toml --locked && node --test tests/training-export.mjs tests/training-local.mjs",

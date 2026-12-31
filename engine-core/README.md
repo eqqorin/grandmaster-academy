@@ -1,5 +1,7 @@
 # GMA Engine v1.1
 
+See [Milestone 7](MILESTONE-7.md) for coach profiles, the move API, practice records and the rating verification command.
+
 Use the [Milestone 6 build and verification guide](MILESTONE-6.md) for Lazy SMP, isolation headers, Syzygy and browser benchmarks.
 
 Start with the [Milestone 5 guide](MILESTONE-5.md) for neural evaluation, model training, Polyglot, browser practice levels, SIMD builds and benchmarks. The classical evaluator and Texel workflow below remain available with `GMA_NNUE_FILE=none`.

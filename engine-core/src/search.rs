@@ -34,7 +34,7 @@ static REDUCTIONS: LazyLock<Vec<[u8; 256]>> = LazyLock::new(|| {
 });
 pub const MATE_SCORE: i32 = 30_000;
 const MAX_PLY: usize = 96;
-const MATE_BOUND: i32 = MATE_SCORE - MAX_PLY as i32;
+pub(crate) const MATE_BOUND: i32 = MATE_SCORE - MAX_PLY as i32;
 const INF: i32 = MATE_SCORE + 1;
 const MAX_DEPTH: u8 = 64;
 const MAX_TIME_MS: u32 = 10_000;
@@ -170,7 +170,7 @@ fn relative_mate(score: i32, offset: i32) -> i32 {
     }
 }
 
-fn victim(b: &Board, mv: Move) -> Option<usize> {
+pub(crate) fn victim(b: &Board, mv: Move) -> Option<usize> {
     if mv.kind == P && b.ep == Some(mv.to) {
         return Some(P);
     }
@@ -181,7 +181,7 @@ fn victim(b: &Board, mv: Move) -> Option<usize> {
     b.pieces[1 - b.side].iter().position(|v| v & mask != 0)
 }
 
-const VALUE: [i32; 6] = [100, 320, 330, 500, 900, 20_000];
+pub(crate) const VALUE: [i32; 6] = [100, 320, 330, 500, 900, 20_000];
 
 fn promotion_gain(mv: Move) -> i32 {
     VALUE[mv.promote] - VALUE[P] // No promotion is encoded as 0, like P.
@@ -190,7 +190,7 @@ fn promotion_gain(mv: Move) -> i32 {
 impl Board {
     /// Best optional recapture on an occupied square using the least valuable
     /// legal attacker. A king may take only when the destination is safe.
-    fn see(&self, square: usize) -> i32 {
+    pub(crate) fn see(&self, square: usize) -> i32 {
         let Some(target) = self.pieces[1 - self.side]
             .iter()
             .position(|mask| mask & (1u64 << square) != 0)
@@ -322,13 +322,7 @@ impl<'a> Search<'a> {
 
     // Evaluate every legal root with a full search window. A PVS fail-low
     // is a bound, not a score suitable for sampling. Publish only a complete set.
-    fn limited_iteration(
-        &mut self,
-        b: &mut Board,
-        depth: u8,
-        elo: u16,
-        random: u32,
-    ) -> Option<i32> {
+    fn root_iteration(&mut self, b: &mut Board, depth: u8) -> Option<Vec<RootLine>> {
         let mut moves = Vec::new();
         b.legal_moves(|mv| moves.push(mv));
         let mut lines = Vec::with_capacity(moves.len());
@@ -343,11 +337,14 @@ impl<'a> Search<'a> {
                 let score = -child?;
                 let mut pv = vec![mv];
                 pv.extend_from_slice(&self.frames[1].pv);
-                lines.push(crate::skill::Line { score, pv });
+                lines.push(RootLine {
+                    mv,
+                    score_cp: score,
+                    pv,
+                });
             }
-            let selected = crate::skill::choose(&mut lines, elo, random);
-            self.frames[0].pv.clone_from(&selected.pv);
-            Some(selected.score)
+            lines.sort_by_key(|l| -l.score_cp);
+            Some(lines)
         })();
         self.extensions -= extra;
         self.path.pop();
@@ -681,6 +678,141 @@ pub struct PlayOptions {
     pub random: u32,
 }
 
+/// A line is scored from the root player's point of view. Scores in the mate
+/// band retain distance information until converted at the API boundary.
+#[derive(Debug, Clone)]
+pub struct RootLine {
+    pub mv: Move,
+    pub score_cp: i32,
+    pub pv: Vec<Move>,
+}
+#[derive(Debug)]
+pub struct MultiPv {
+    pub lines: Vec<RootLine>,
+    pub depth: u8,
+    pub nodes: u64,
+}
+
+pub(crate) fn position(
+    fen: &str,
+    history: &[&str],
+) -> Result<(Board, Vec<u64>, Option<Board>), &'static str> {
+    if fen.len() > 256 || history.len() > 1024 {
+        return Err("Position or history too large");
+    }
+    let root = Board::from_fen(fen)?;
+    if root.checked(1 - root.side) {
+        return Err("Side that just moved is in check");
+    }
+    let mut keys = Vec::with_capacity(history.len() + MAX_PLY);
+    let mut last = None;
+    for (i, &s) in history.iter().enumerate() {
+        if s.len() > 256 {
+            return Err("History FEN too long");
+        }
+        let board = Board::from_fen(s)?;
+        if i + 1 == history.len() && board.repetition_key() == root.repetition_key() {
+            break;
+        }
+        keys.push(board.repetition_key());
+        last = Some(board);
+    }
+    Ok((root, keys, last))
+}
+
+pub fn search_multi_pv(
+    fen: &str,
+    history: &[&str],
+    depth: u8,
+    movetime_ms: u32,
+    multi_pv: usize,
+) -> Result<MultiPv, &'static str> {
+    let (root, history, _) = position(fen, history)?;
+    ranked_roots(
+        root,
+        history,
+        depth,
+        movetime_ms,
+        MAX_NODES,
+        multi_pv,
+        crate::nnue::embedded(),
+    )
+}
+
+pub(crate) fn drawn(root: &Board, history: &[u64]) -> bool {
+    let key = root.repetition_key();
+    root.half >= 100 || dead_position(root) || history.iter().filter(|&&p| p == key).count() >= 2
+}
+
+pub(crate) fn ranked_roots(
+    mut root: Board,
+    history: Vec<u64>,
+    depth: u8,
+    ms: u32,
+    nodes: u64,
+    multi_pv: usize,
+    network: Option<&crate::nnue::Network>,
+) -> Result<MultiPv, &'static str> {
+    if !(1..=MAX_DEPTH).contains(&depth) || multi_pv == 0 {
+        return Err("Invalid Multi-PV limits");
+    }
+    let deadline = clock::now()
+        + f64::from(search_budget(if ms == 0 {
+            MAX_TIME_MS
+        } else {
+            ms.min(MAX_TIME_MS)
+        }));
+    let mut result = MultiPv {
+        lines: vec![],
+        depth: 0,
+        nodes: 0,
+    };
+    if drawn(&root, &history) {
+        return Ok(result);
+    }
+    // Give every legal root a static score, even if the first iteration times out.
+    let mut moves = vec![];
+    root.legal_moves(|m| moves.push(m));
+    if moves.is_empty() {
+        return Ok(result);
+    }
+
+    let mut state = Search::new(history, deadline, nodes, None, Table::new());
+    state.nnue = crate::nnue::Stack::new(network, &root, MAX_PLY);
+    for &mv in &moves {
+        let mut child = root;
+        let _ = child.make_move(mv);
+        let score_cp = if first_legal(&mut child).is_none() {
+            -terminal(&child, 1)
+        } else if drawn(&child, &state.path) {
+            0
+        } else {
+            -crate::eval::evaluate(&child)
+        };
+        result.lines.push(RootLine {
+            mv,
+            score_cp,
+            pv: vec![mv],
+        });
+    }
+    result.lines.sort_by_key(|l| -l.score_cp);
+    // Full windows at ply one. A scout fail-low does not give a usable score
+    // for softmax. Publish only complete, equal-depth iterations.
+    for d in 1..=depth {
+        let Some(lines) = state.root_iteration(&mut root, d) else {
+            break;
+        };
+        result.lines = lines;
+        result.depth = d;
+        if result.lines[0].score_cp == MATE_SCORE - 1 {
+            break;
+        }
+    }
+    result.nodes = state.nodes;
+    result.lines.truncate(multi_pv);
+    Ok(result)
+}
+
 /// History is oldest first. An optional trailing copy of the root is accepted.
 /// Zero movetime uses the safety ceilings, never an unbounded search.
 pub fn search(
@@ -785,23 +917,7 @@ pub(crate) fn worker_search(
     if max_depth == 0 || max_depth > MAX_DEPTH {
         return Err("Search depth must be between 1 and 64");
     }
-    if fen.len() > 256 || history_fens.len() > 1024 {
-        return Err("Position or history too large");
-    }
-    let mut b = Board::from_fen(fen)?;
-    if b.checked(1 - b.side) {
-        return Err("Side that just moved is in check");
-    }
-    let mut path = Vec::with_capacity(history_fens.len() + MAX_PLY);
-    for &prior in history_fens {
-        if prior.len() > 256 {
-            return Err("History FEN too long");
-        }
-        path.push(Board::from_fen(prior)?.repetition_key());
-    }
-    if path.last() == Some(&b.repetition_key()) {
-        path.pop();
-    }
+    let (mut b, path, previous) = position(fen, history_fens)?;
     let max_depth = match options.target_elo {
         Some(elo @ 800..=2800) => max_depth.min(crate::skill::depth_cap(elo)),
         Some(_) => return Err("targetElo must be between 800 and 2800"),
@@ -865,7 +981,19 @@ pub(crate) fn worker_search(
                 break;
             }
             let iteration = match options.target_elo {
-                Some(elo) => state.limited_iteration(&mut b, depth, elo, options.random),
+                Some(elo) => state.root_iteration(&mut b, depth).map(|lines| {
+                    let (i, _) = crate::personality::choose(
+                        &b,
+                        previous,
+                        &lines,
+                        8,
+                        crate::personality::BotPersona::AcademyGuide,
+                        elo.min(2500),
+                        options.random,
+                    );
+                    state.frames[0].pv.clone_from(&lines[i].pv);
+                    lines[i].score_cp
+                }),
                 None => state.iteration(&mut b, depth, score),
             };
             let Some(value) = iteration else {
@@ -895,6 +1023,16 @@ pub(crate) fn worker_search(
         nps: (state.nodes as f64 * 1000.0 / elapsed).round() as u64,
         depth: completed,
         engine_id: ENGINE_ID,
+    })
+}
+
+/// Rule draws for callers simulating actual games. Checkmate takes priority.
+pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
+    let (mut root, keys, _) = position(fen, history)?;
+    Ok(if first_legal(&mut root).is_none() {
+        !root.in_check()
+    } else {
+        drawn(&root, &keys)
     })
 }
 
@@ -938,7 +1076,9 @@ mod tests {
         for limited in [false, true] {
             state.limit = state.nodes + 4096;
             let result = if limited {
-                state.limited_iteration(&mut b, 12, 1800, 123)
+                state
+                    .root_iteration(&mut b, 12)
+                    .map(|lines| lines[0].score_cp)
             } else {
                 state.iteration(&mut b, 12, 0)
             };

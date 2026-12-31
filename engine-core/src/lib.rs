@@ -4,6 +4,7 @@ pub mod eval;
 mod make_move;
 mod movegen;
 pub mod nnue;
+pub mod personality;
 pub mod search;
 mod skill;
 pub mod tt;
@@ -168,4 +169,68 @@ pub fn search_worker(
             wasm_bindgen::throw_val(e)
         }
     }
+}
+
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen(inline_js = r#"
+export function coachResult(line, score, mate, depth, nodes, ms, source, engineId) {
+    const pv = line ? line.split(" ") : [];
+    return { bestMove:pv[0] ?? null, pv, scoreCp:score ?? null, mateIn:mate ?? null,
+             depth, nodes, simulatedThinkMs:ms, source, engineId };
+}
+"#)]
+extern "C" {
+    #[allow(clippy::too_many_arguments)]
+    #[wasm_bindgen(js_name=coachResult)]
+    fn coach_result(
+        line: &str,
+        score: Option<i32>,
+        mate: Option<i32>,
+        depth: u8,
+        nodes: f64,
+        ms: u32,
+        source: &str,
+        id: &str,
+    ) -> JsValue;
+}
+
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen]
+pub fn coach_move(
+    fen: &str,
+    history_fens: JsValue,
+    id: &str,
+    elo: u16,
+    seed: u32,
+) -> Result<JsValue, JsValue> {
+    let history = encode_history(&history_fens)?;
+    let persona = personality::BotPersona::parse(id).map_err(JsValue::from_str)?;
+    let r = personality::select_human_move(
+        fen,
+        &history.lines().collect::<Vec<_>>(),
+        persona,
+        elo,
+        seed,
+    )
+    .map_err(JsValue::from_str)?;
+    Ok(match r {
+        Some(m) => coach_result(
+            &m.pv.join(" "),
+            m.score_cp,
+            m.mate_in,
+            m.depth,
+            m.nodes as f64,
+            m.simulated_think_ms,
+            m.source,
+            search::ENGINE_ID,
+        ),
+        None => coach_result("", None, None, 0, 0.0, 0, "terminal", search::ENGINE_ID),
+    })
+}
+
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen]
+pub fn coach_draw(fen: &str, history_fens: JsValue) -> Result<bool, JsValue> {
+    let history = encode_history(&history_fens)?;
+    search::is_draw(fen, &history.lines().collect::<Vec<_>>()).map_err(JsValue::from_str)
 }
