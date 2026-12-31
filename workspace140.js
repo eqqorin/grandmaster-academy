@@ -4,6 +4,8 @@ import {mountAnalytics} from './analytics142.js';
 import {today,get,save as save142} from './state84.js?v=84';
 import {Chess} from './assets/chess.mjs';
 import {cloud} from './sync140.js?v=141';
+import {access} from './account.js?v=220';
+import {logEvaluation} from './src/engine/evaluationLog.js';
 import {watchStudy,showTrends,moderateReviews} from './social141.js';
 import {learning} from './learn141.js?v=170';
 import {books} from './books.js?v=65';
@@ -84,6 +86,10 @@ async function analyzePosition(p){
     if(!await allowed()){if(coach===body)body.textContent='Position analysis unavailable during an online game.';return}
     body.replaceChildren();
     closing=mountAnalysis(body,{fen:p.fen,title:p.chapter||p.title,allowed,
+      contribute:member?data=>logEvaluation(data,async()=>{
+        const token=await access();
+        return profile===window.academyLocalProfile&&!locked()?token:null;
+      }):undefined,
       onSave:({fen,line,title,note})=>{
         const c=chapter(title,fen,line);(c.root.kids[0]||c.root).note=note;dismiss();
         if(session&&!session.readonly){
