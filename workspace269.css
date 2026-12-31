@@ -903,3 +903,14 @@ body.gm-member.member94[data-ui] main :is(#welcome84,#homePlan84,#support,.featu
 }
 body.gm-member.member94[data-ui] main :is(#welcome84,#homePlan84) :is(button,select){min-height:44px}
 body.gm-member.member94[data-ui] main :is(#welcome84,#homePlan84) .line84{gap:8px}
+
+body.gm-member #explorer .find350 {display:grid;gap:6px;min-width:0}
+body.gm-member #explorer .find350 :is(input,button){
+ box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;
+ font-size:16px;color:var(--ui-text);background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:10px
+}
+body.gm-member #explorer .find350 button{
+ text-align:left;display:grid;gap:4px;margin-bottom:5px;white-space:normal;overflow-wrap:anywhere
+}
+body.gm-member #explorer .find350 button strong{color:var(--ui-accent)}
+body.gm-member #explorer .find350 small{font-size:14px;line-height:1.4;color:var(--ui-muted)}

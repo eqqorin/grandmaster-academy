@@ -1,0 +1,22 @@
+name: Check live Weekly Cup release
+on:
+  pull_request:
+    paths: ['.github/workflows/release348.yml']
+permissions:
+  contents: read
+jobs:
+  public-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 979276ffea8c7d7f4e16c0510ce9f738062736a6
+          persist-credentials: false
+      - name: Compare published public assets with the Phase 4 release
+        run: |
+          for path in cup348.js club346.js club346.css support291.js public291.css quick/dispatch.js index.html; do
+            curl -fsSL --max-time 20 --retry 2 "https://gmacademy.app/$path" -o "$RUNNER_TEMP/actual"
+            cmp "$path" "$RUNNER_TEMP/actual" || exit 1
+            echo "Verified $path"
+          done

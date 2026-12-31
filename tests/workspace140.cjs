@@ -479,6 +479,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
       await page.locator('#duel113[open]').getByRole('button',{name:'Back to Friends'}).click();
       await require('./friends266.cjs')(page,fit);
       await require('./community347.cjs')(page,fit);
+      await require('./opening350.cjs')(page,fit);
       assert.equal(await page.locator('#lounge96,#sheet96,#chatActions112,#messages112').count(),0);
       await page.evaluate(()=>page('home'));
       await shortcut265.waitFor();
