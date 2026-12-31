@@ -1,4 +1,4 @@
-# GMA Engine v0.2
+# GMA Engine v0.3
 
 Local, unrated chess practice in the GM Academy Study Room. This branch builds on the Milestone 1 bitboards, legal move generator, FEN parser and perft fixtures. It leaves the existing match, review and fair-play engines alone.
 
@@ -12,9 +12,16 @@ Local, unrated chess practice in the GM Academy Study Room. This branch builds o
 
 ## 3. Search
 
-`src/search.rs` runs iterative deepening with alpha-beta negamax, mate-distance bounds, hash moves, MVV-LVA captures, promotions, two quiet killers per ply and side-specific history. Quiescence checks for stalemate and searches all legal evasions in check. Other quiet moves stop at the horizon. A second occurrence inside search scores zero. Actual Study Room games use chess.js threefold adjudication.
+The worker and the native UCI binary share the same iterative deepening search in `src/search.rs`.
 
-The worker uses the monotonic browser performance clock through wasm-bindgen. Native builds use Rust's monotonic clock. Search polls every 128 nodes and between iterations. Limits are 1–64 requested plies, 96 total plies including extensions, 8 million nodes and 10 seconds. A time budget is a target and can overshoot during scheduling or startup. Zero milliseconds selects the safety limits. An interrupted iteration keeps the last completed principal variation. Depth zero with a legal move means only the fallback was available. A proven mate can finish early.
+- Principal variation search uses a full window for the first legal move, then scouts other moves with a one-point window. An improvement inside the parent window triggers a full-window search.
+- Null-move pruning requires a non-PV node, at least four plies, non-pawn material, a legal move, no check and a static score at least beta. The probe costs one ply plus R = 3. A synthetic pass clears en passant, separates repetition history, and cannot nest or write to the table.
+- Late move reductions start at the fourth legal move and depth three. The table uses 0.5 + ln(depth) × ln(move number) / 2.25, rounded down and bounded to leave one full ply. Checks, evasions, captures, promotions and killers are exempt. A reduced improvement is verified at full depth.
+- Static exchange evaluation follows the least valuable legal attacker, updating rays after each exchange. It orders captures by expected material and resolves ties with MVV-LVA. Quiescence skips losing captures except for checks, promotions and evasions. SEE is a material heuristic and can miss a tactical sacrifice.
+- Aspiration starts at ±25 cp after depth one. Failed bounds expand until the score is inside the window. The last completed line survives interruption. Checks extend the search by one ply, capped at eight extensions per path. At depth zero quiescence searches all evasions.
+- A second occurrence inside search scores zero. The Study Room uses chess.js threefold adjudication.
+
+The worker uses the monotonic browser performance clock through wasm-bindgen. Native builds use Rust's monotonic clock. Search polls every 64 nodes and between iterations. Browser limits are 1–64 requested plies, 96 total plies including extensions, 8 million nodes and 10 seconds. Search reserves 5% of the requested time, rounded down to whole milliseconds and capped at 40 ms, for scheduling and returning the result. A 650 ms request has a 618 ms internal target. OS or browser pauses can still cause overruns. Zero milliseconds selects the safety limits. An interrupted iteration keeps the last completed principal variation. Depth zero with a legal move means only the fallback was available. A proven mate can finish early.
 
 ## 4. WASM and browser
 
@@ -58,7 +65,7 @@ Call `init({ engineId: STOCKFISH })` to switch. In a game, initialize once per e
 | mateIn | Signed moves to mate, zero if already mated, null otherwise |
 | nodes, nps | Visited nodes including quiescence and interrupted work, and nodes per second |
 | depth | Last completed iteration in plies |
-| engineId | gma-engine-v0.2 or stockfish |
+| engineId | gma-engine-v0.3 or stockfish |
 
 ## 5. Verify and play
 
@@ -67,10 +74,44 @@ From the repository root run the following commands.
 ```sh
 cargo test --manifest-path engine-core/Cargo.toml --locked
 npm run build
-node --test tests/engine-v02.mjs
+node --test tests/engine-v03.mjs
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open [Study Room practice](http://127.0.0.1:8000/study-room/#engine). Choose GMA Engine (Beta) or Stockfish. Changing sides starts a new game. Changing engines keeps the position. The practice board requests up to depth 12 and 650 ms per reply.
 
 `tests/tactics.rs` replays mate and fork lines and checks both sides of a poisoned capture, draw handling, and signed mate distances. `tests/perft.rs` retains the original perft counts. The Node tests exercise the built WASM boundary and independently compare move counts and replay lines on 96 positions. Passing these fixtures does not establish an Elo rating or eliminate all horizon effects.
+
+## 6. Native UCI
+
+Run from the repository root. The native executable has no runtime dependency on Node or a browser.
+
+```sh
+cargo build --release --locked --manifest-path engine-core/Cargo.toml --bin uci
+./engine-core/target/release/uci
+```
+
+For Windows, use `engine-core/target/release/uci.exe`. Select the release executable as a UCI engine in the match runner. For an interactive check, send the following commands and wait for `bestmove` before sending `quit`.
+
+```text
+uci
+isready
+ucinewgame
+position startpos moves e2e4 c7c5
+go movetime 650
+```
+
+The driver also accepts `position fen 7k/8/5K2/8/8/8/8/5Q2 w - - 0 1 moves f1g1 h8h7`, `go depth 4`, `go nodes 50000`, `go infinite`, `stop` and clock fields `wtime btime winc binc movestogo`. All times are milliseconds. The search thread reports depth, score, nodes, NPS, elapsed time and PV, then one best move. With no legal move it returns `0000`.
+
+### Compare equal time budgets
+
+With the Milestone 2 commit available in your Git history, create a separate baseline checkout and run the WASM comparison.
+
+```sh
+git worktree add --detach ../gma-m2 7c8bfdfa3e1fdd604c54c32ddfe7c2a756f4a181
+node tests/engine-depth.mjs ../gma-m2/src/engine/wasm
+```
+
+The benchmark alternates engine order across six positions twice at depth 12 and 650 ms. It replays every returned line with chess.js. Compare completed depth and elapsed time separately. Selective search can look deeper while skipping some moves.
+
+For a strength estimate use a varied opening suite, reverse colors for each opening, and use the same hardware, concurrency and time controls for both engines. Record the rating difference and uncertainty against a calibrated opponent pool. Self-play against an identical binary checks protocol behavior but cannot establish an absolute rating.

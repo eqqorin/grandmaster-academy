@@ -90,6 +90,23 @@ fn pop(bits: &mut u64) -> usize {
 }
 
 impl Board {
+    /// All attackers of a square, grouped in least-valuable-first order.
+    /// Rebuilding the rays after a swap uncovers sliders behind the attacker.
+    pub(crate) fn attackers_to(&self, sq: usize) -> [u64; 6] {
+        let p = &self.pieces[self.side];
+        let occ = self.occ[0] | self.occ[1];
+        let diagonal = slides(sq, occ, 4..8);
+        let straight = slides(sq, occ, 0..4);
+        [
+            PAWNS[1 - self.side][sq] & p[P],
+            KNIGHTS[sq] & p[N],
+            diagonal & p[B],
+            straight & p[R],
+            (diagonal | straight) & p[Q],
+            KINGS[sq] & p[K],
+        ]
+    }
+
     fn attacked(&self, i: usize, by: usize) -> bool {
         let p = &self.pieces[by];
         let occ = self.occ[0] | self.occ[1];

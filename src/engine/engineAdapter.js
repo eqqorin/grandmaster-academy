@@ -1,7 +1,7 @@
 import '../../gm-stockfish.js';
 import { Chess } from '../../assets/chess.mjs';
 
-export const GMA = 'gma-engine-v0.2';
+export const GMA = 'gma-engine-v0.3';
 export const STOCKFISH = 'stockfish';
 const SF_FILE = new URL('../../assets/sf19/stockfish-19-lite-single.js', import.meta.url);
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
@@ -46,7 +46,7 @@ function gmaRequest(method, args, timeout) {
 
 export async function init({ engineId = GMA } = {}) {
   // Milestone 1 callers can still pass the original unversioned identifier.
-  if (engineId === 'gma-engine') engineId = GMA;
+  if (engineId === 'gma-engine' || engineId === 'gma-engine-v0.2') engineId = GMA;
   if (engineId !== GMA && engineId !== STOCKFISH) throw new Error('Unknown engine');
   terminate();
   if (engineId === STOCKFISH) {

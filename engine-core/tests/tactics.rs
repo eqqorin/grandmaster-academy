@@ -32,7 +32,7 @@ fn assert_mate(fen: &str, depth: u8, distance: i32, first: &str) -> SearchResult
     let (r, mut end) = solve(fen, depth);
     assert_eq!(r.mate_in, Some(distance), "{r:?}");
     assert_eq!(r.best_move.as_deref(), Some(first));
-    assert!(end.in_check());
+    assert!(end.in_check(), "{r:?}");
     assert_eq!(end.perft(1), 0);
     r
 }

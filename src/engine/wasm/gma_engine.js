@@ -1,4 +1,4 @@
-import { encodeHistory, searchResult } from './snippets/gma-engine-c3779e83de9dad9d/inline0.js';
+import { encodeHistory, searchResult } from './snippets/gma-engine-9aaf3e1adfe8fee7/inline0.js';
 
 let wasm;
 
@@ -188,18 +188,18 @@ async function __wbg_load(module, imports) {
 function __wbg_get_imports() {
     const imports = {};
     imports.wbg = {};
-    imports.wbg.__wbg_encodeHistory_068a6798e52de144 = function() { return handleError(function (arg0, arg1) {
+    imports.wbg.__wbg_encodeHistory_85b7d499e0ca0e6d = function() { return handleError(function (arg0, arg1) {
         const ret = encodeHistory(arg1);
         const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len1 = WASM_VECTOR_LEN;
         getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
         getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
     }, arguments) };
-    imports.wbg.__wbg_now_0e96fe6e385af0cc = function() {
+    imports.wbg.__wbg_now_1221885a6671ea31 = function() {
         const ret = performance.now();
         return ret;
     };
-    imports.wbg.__wbg_searchResult_d18aef1d432143c7 = function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) {
+    imports.wbg.__wbg_searchResult_d465fdbf35f9ceb8 = function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) {
         const ret = searchResult(getStringFromWasm0(arg0, arg1), arg2 === 0x100000001 ? undefined : arg2, arg3 === 0x100000001 ? undefined : arg3, arg4, arg5, arg6, getStringFromWasm0(arg7, arg8));
         return ret;
     };
