@@ -1,0 +1,41 @@
+--- a/tests/tactics.rs
++++ b/tests/tactics.rs
+@@ -95,16 +95,22 @@
+-fn twofold_is_a_search_draw_not_an_automatic_root_draw() {
+-    let losing = "7k/8/8/8/8/4q3/8/K7 w - - 8 12";
+-    let previous = "7k/8/8/8/8/4q3/8/1K6 b - - 5 10";
+-    assert!(solve(losing, 3).0.score_cp.unwrap() < -800);
+-    let r = search(losing, &[previous, losing], 3, 0).unwrap();
+-    assert_eq!(r.best_move.as_deref(), Some("a1b1"));
+-    assert_eq!(r.score_cp, Some(0));
+-
+-    let winning = "7k/8/8/8/8/8/4Q3/K7 w - - 8 12";
+-    let mut repeated = Board::from_fen(winning).unwrap();
+-    let best = solve(winning, 3).0.best_move.unwrap();
+-    play(&mut repeated, &best);
+-    let r = search(winning, &[&repeated.to_fen()], 3, 0).unwrap();
+-    assert_ne!(r.best_move, Some(best));
+-    assert!(r.score_cp.unwrap() > 800);
+-}
++fn only_threefold_is_a_search_draw() {
++    let losing = "7k/8/8/8/8/4q3/8/K7 w - - 8 12";
++    let previous = "7k/8/8/8/8/4q3/8/1K6 b - - 5 10";
++    assert!(solve(losing, 3).0.score_cp.unwrap() < -800);
++    let r = search(losing, &[previous, losing], 3, 0).unwrap();
++    assert!(r.score_cp.unwrap() < -800);
++    let r = search(losing, &[previous, previous, losing], 3, 0).unwrap();
++    assert_eq!(r.best_move.as_deref(), Some("a1b1"));
++    assert_eq!(r.score_cp, Some(0));
++
++    let winning = "7k/8/8/8/8/8/4Q3/K7 w - - 8 12";
++    let mut repeated = Board::from_fen(winning).unwrap();
++    let best = solve(winning, 3).0.best_move.unwrap();
++    play(&mut repeated, &best);
++    let r = search(winning, &[&repeated.to_fen()], 3, 0).unwrap();
++    assert_eq!(r.best_move.as_deref(), Some(best.as_str()));
++    assert!(r.score_cp.unwrap() > 800);
++    let prior = repeated.to_fen();
++    let r = search(winning, &[&prior, &prior], 3, 0).unwrap();
++    assert_ne!(r.best_move, Some(best));
++    assert!(r.score_cp.unwrap() > 800);
++}

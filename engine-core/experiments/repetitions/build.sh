@@ -7,7 +7,7 @@ unset GMA_NNUE_FILE GMA_RESIDUAL_FILE CARGO_TARGET_DIR RUSTFLAGS
 test -d "$D" && test ! -e "$D/control" && test ! -e "$D/trial"
 rustc --version
 node --version
-sha256sum "$E"/{PLAN.md,search.patch,repeats.rs,replay.mjs,compare.mjs}
+sha256sum "$E"/{PLAN.md,search.patch,expectations.patch,repeats.rs,replay.mjs,compare.mjs}
 node "$E/replay.mjs" | cmp - "$E/summary.json"
 node "$E/replay.mjs" --cases > "$D/cases.json"
 for name in control trial; do
@@ -17,8 +17,11 @@ for name in control trial; do
     if [ "$name" = trial ]; then
         patch --fuzz=0 --batch -p1 -d "$D/trial" < "$E/search.patch"
         cp "$E/repeats.rs" "$D/trial/src/search/"
+        patch --fuzz=0 --batch -p1 -d "$D/trial" < "$E/expectations.patch"
         cargo test --locked --manifest-path "$D/trial/Cargo.toml"
         cargo build --release --locked --manifest-path "$D/trial/Cargo.toml" --target wasm32-unknown-unknown --lib
+    else
+        cargo test --locked --manifest-path "$D/control/Cargo.toml"
     fi
     cargo build --release --locked --manifest-path "$D/$name/Cargo.toml" --bin uci
     sha256sum "$D/$name/target/release/uci"
