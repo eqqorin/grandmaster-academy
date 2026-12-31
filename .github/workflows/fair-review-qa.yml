@@ -1,6 +1,7 @@
 name: Isolated fair play QA
 on:
   push:
+    paths: ['tests/fair-access186.mjs', '.github/workflows/fair-review-qa.yml']
     branches: [codex/fair-review-qa-1230]
 permissions:
   contents: read
@@ -33,7 +34,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3 playwright@1.56.1
       - run: node tests/fair-access186.mjs
+      - run: npx playwright install chromium
+      - run: FAIR_BROWSER=1 node tests/fair-access186.mjs
       - run: node --test tests/fair-engine126-99.mjs tests/plan130-99.mjs
       - run: node supabase/worker129/build.mjs && node tests/calibration133.mjs
