@@ -128,12 +128,12 @@ export function analyze(rows,own,r,index,depth,engine){
     ["Strategic architecture",["Position",white[0]],["Position",black[0]],["Theory",theory],["Activity",influence(start,a,index)],...(same?[]:[["Alternative",influence(start,b,index)]]),["Plan",white[1]],["Plan",black[1]]],
     ["Tactical landscape",["Before",legal.length+" legal moves. Checks — "+list(checks)+". Captures — "+list(takes)+"."],
       ["Played",a.text+" "+target(a)],...(same?[]:[["Candidate",b.text+" "+target(b)]]),
-      ["Reply",mate?"Mate in one is available with "+mate+".":reply?"Stockfish found "+reply+" against "+r.san+".":a.replies.length?"Legal checks after "+r.san+" — "+list(a.replies.filter(s=>/[+#]/.test(s)))+".":"No legal reply."]],
+      ["Reply",mate?"Mate in one is available with "+mate+".":reply?"Crownforge found "+reply+" against "+r.san+".":a.replies.length?"Legal checks after "+r.san+" — "+list(a.replies.filter(s=>/[+#]/.test(s)))+".":"No legal reply."]],
     ["Player psychology & cognitive demands",["Interpretation",start.inCheck()?"The need to answer check can narrow attention to king moves. Check captures and blocks too.":
       mate?"A plan on one wing can distract from a threat to the king. Reconstruct the path of "+mate+".":a.m.captured?"Counting the captured piece first can hide the cost of the reply. Recount material after the exchanges.":"Fixating on the destination can obscure what changes on "+a.m.from+". Recheck lines through that square."],
       ["Reflection",cue+" The moves alone cannot establish intent, stress or time pressure."]],
     ["Practical application & training",["Drill",legal.length===1?"Play the forced response and calculate what comes next.":exercise],["Position task",drill],["Retest","Replay "+mark(r)+" tomorrow. Name the idea and predict "+(line.length>1?"the first reply":"the move")+" before opening the engine line."]],
-    ["Engine vs human perspective",["Stockfish 19 "+engine,"Depth "+depth+" · Scores favor White when positive. "+comparison],
+    ["Engine vs human perspective",["Crownforge "+engine,"Depth "+depth+" · Scores favor White when positive. "+comparison],
       ["Engine line",line.join(" ")+" · A sample continuation at this depth."],
       ...(alt?[["Alternative",alt+" · Second engine line. Compare the replies before treating it as interchangeable."]]:[]),
       ["Human approach",legal.length===1?"Only one legal move. Go back a turn to look for a choice.":index<2?"Start with the "+piece(b.m.piece)+" on "+b.m.from+". Can you explain "+r.best+" without memorizing the line?":
@@ -198,14 +198,14 @@ export function lesson253(rows,side,index,depth){
       best.san.endsWith("+")?best.san+" forces a response to check.":
       "Trace the "+piece(best.piece)+" from "+best.from+" to "+best.to+" and compare the squares it controls.";
     const line=(r.line||[]).slice(0,n).join(" ");
-    const lesson=(same?"You found the engine’s first choice. ":"Stockfish preferred "+best.san+". ")+evidence+
+    const lesson=(same?"You found the engine’s first choice. ":"Crownforge preferred "+best.san+". ")+evidence+
       (index>=2&&line?" Line at depth "+depth+" · "+line:"");
     seen.add(key);
     moments.push({ply:r.i+1,san:played.san,number:r.number,best:best.san,theme,question,lesson});
     if(moments.length>=[1,2,3,3,4][index])break;
   }
   const first=moments[0];
-  const summary=names[side]+" · "+matches.length+" of "+own.length+" moves matched Stockfish’s first choice at depth "+depth+". "+
+  const summary=names[side]+" · "+matches.length+" of "+own.length+" moves matched Crownforge’s first choice at depth "+depth+". "+
     (first?(missed.length?"Revisit ":"Reconstruct ")+first.number+first.san+" · "+first.theme+".":"Only forced replies to study here.");
   const drill=first?exercise:"Switch sides to look for a position with more than one legal move.";
   return {version:1,range,skill,summary,drill,moments};

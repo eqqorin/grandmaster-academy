@@ -1,4 +1,4 @@
-import './gm-stockfish.js';
+import './crownforge.js';
 import {
   color, opposite, ideas, fears, position, finishedGame, pointOfInterest,
   linkFor, readLink, combine, reveal, pendingPlans,
@@ -151,7 +151,7 @@ function draw(target, game, view, choose, from, selected) {
 function replay(box, game, firstSide) {
   const group = add(box,"div","","sc-block");
   add(group,"h3","Play it out");
-  add(group,"small","Unrated practice against Stockfish");
+  add(group,"small","Unrated practice against Crownforge");
   const actions = line(group);
   for (const side of [firstSide, opposite(firstSide)]) {
     button(actions,"Play as "+color(side),()=>{
@@ -173,25 +173,25 @@ function replay(box, game, firstSide) {
   const status = add(group,"small");
   status.setAttribute("role","status");
 }
-function stockfish(box, game, answers, inspect) {
+function crownforge(box, game, answers, inspect) {
   const out = add(box,"div","","sc-block");
-  add(out,"h3","Stockfish 19 Lite comparison");
-  const status = add(out,"p","Loading Stockfish 19 Lite…");
+  add(out,"h3","Crownforge comparison");
+  const status = add(out,"p","Loading Crownforge…");
   status.setAttribute("role","status");
   const run = () => {
     if (window.inMatch || !out.isConnected) return;
     stop();
     retry.hidden = true;
-    status.textContent = "Loading Stockfish 19 Lite…";
+    status.textContent = "Loading Crownforge…";
     let w, identified=false, configured=false, searching=false;
     const fail = (timedOut=false) => {
       if (w && engine !== w) return;
       stop();
       retry.hidden = false;
-      status.textContent = (timedOut ? "Stockfish timed out." : "Stockfish 19 Lite unavailable.") + " Your plans are still here.";
+      status.textContent = (timedOut ? "Crownforge timed out." : "Crownforge unavailable.") + " Your plans are still here.";
     };
     try {
-      w = engine = gmStockfish.open(new URL("./assets/sf19/stockfish-19-lite-single.js", import.meta.url));
+      w = engine = gmCrownforge.open(new URL("./src/engine/uciWorker.js", import.meta.url));
       timer = setTimeout(()=>fail(true),60000);
       w.onerror = w.onmessageerror = () => fail();
       w.onmessage = e => {
@@ -199,7 +199,7 @@ function stockfish(box, game, answers, inspect) {
         if (window.inMatch || !out.isConnected) return stop();
         const text = String(e.data).trim();
         if (text.startsWith("id name ")) {
-          if (text !== "id name Stockfish 19 Lite WASM") return fail();
+          if (text !== "id name Crownforge WASM") return fail();
           identified = true;
           return;
         }
@@ -216,7 +216,7 @@ function stockfish(box, game, answers, inspect) {
           timer = setTimeout(()=>fail(true),60000);
           status.textContent = "Checking the position…";
           w.postMessage("position fen "+game.fen());
-          w.postMessage("go depth 12");
+          w.postMessage("go depth 4");
           return;
         }
         if (searching && text.startsWith("bestmove ")) {
@@ -224,7 +224,7 @@ function stockfish(box, game, answers, inspect) {
           if (!move) return fail();
           stop();
           const matches = answers.filter(a=>a[1]===move.lan).map(a=>a[0]);
-          status.textContent = "Depth 12 · "+(matches.length ? "Matched by "+matches.join(" and ")+".":"A different move came out on top.");
+          status.textContent = "Depth 4 · "+(matches.length ? "Matched by "+matches.join(" and ")+".":"A different move came out on top.");
           button(out, "Show "+move.san, ()=>inspect(move.lan));
         }
       };
@@ -365,7 +365,7 @@ function render() {
     answers.push([color(who),move]);
   }
   button(decisions,"Played in the game · "+san(played),()=>inspect(played));
-  stockfish(decisions,game,answers,inspect);
+  crownforge(decisions,game,answers,inspect);
   replay(decisions,game,host);
   if (guest) {
     add(decisions,"small","Shared recaps include both plans and the position. The links do not verify identity.");

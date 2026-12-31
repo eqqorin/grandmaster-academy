@@ -134,7 +134,7 @@ function daily(root,games,day){
   const block=add(root,"section","","dailyTraining117");
   if(!pick){
     add(block,"h3","Blunder of the Day");
-    add(block,"p",games.length?"No eligible blunders in your saved positions. Review another game to find a new challenge.":"Review a game with Stockfish and choose your side. A blunder from that review can become your daily puzzle.");
+    add(block,"p",games.length?"No eligible blunders in your saved positions. Review another game to find a new challenge.":"Review a game with Crownforge and choose your side. A blunder from that review can become your daily puzzle.");
     button(block,"Choose a game",()=>leave(root,()=>window.page("journal84")),"gold117");
     return;
   }
@@ -146,7 +146,7 @@ function daily(root,games,day){
   const copy=add(block,"div");
   add(copy,"h3","Blunder of the Day");
   add(copy,"strong",side(review.side)+" to move · Move "+card.fen.split(" ")[5]);
-  add(copy,"p","Your "+date(review.day)+" review · You played "+card.san+". Find Stockfish’s top move.");
+  add(copy,"p","Your "+date(review.day)+" review · You played "+card.san+". Find Crownforge’s top move.");
   button(copy,card.solved?"Solve again":"Solve position",launch,"gold117");
 }
 function weekly(root,games,day){

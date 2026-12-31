@@ -1,10 +1,10 @@
-import './gm-stockfish.js';
+import './crownforge.js';
 import { Chess } from "./assets/chess.mjs";
 
 const names = { k:"king", q:"queen", r:"rook", b:"bishop", n:"knight", p:"pawn" };
 const side = color => color === "w" ? "White" : "Black";
 const uci = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
-const engine = "Stockfish 19 Lite";
+const engine = "Crownforge";
 const targetDepth = 12;
 const moveNumber = game => game.fen().split(" ")[5] + (game.turn() === "w" ? ". " : "… ");
 
@@ -179,14 +179,14 @@ export function analyzePuzzle97(puzzle) {
     const fail = () => {
       stop();
       analyze.disabled = false;
-      analyze.textContent = "Retry Stockfish";
-      status.textContent = "Stockfish is unavailable. You can still review the solution.";
+      analyze.textContent = "Retry Crownforge";
+      status.textContent = "Crownforge is unavailable. You can still review the solution.";
     };
     status.textContent = "Loading "+engine+"…";
     analyze.disabled = true;
     try {
       // The single-threaded worker fetches its matching WASM file on first use.
-      const w = worker = gmStockfish.open(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+      const w = worker = gmCrownforge.open(new URL("./src/engine/uciWorker.js",import.meta.url));
       const failed = () => { if (w===worker && !closed) fail(); };
       timer = setTimeout(failed,30000);
       w.onerror = w.onmessageerror = failed;

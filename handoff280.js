@@ -210,9 +210,7 @@ export function installHandoff({call,active,owner,el,project,publishable}){
  window.dispatchEvent(new Event('gameSavesReady280'));
  let seq=0,opening=false;
  const onHome=()=>!el('home').classList.contains('hidden');
- const names={free:'Both sides',sim:'Elo simulator',random:'Random bot',basic:'Tactical bot',engine:'Stockfish',
-  adaptive:'Adaptive Stockfish',three:'Three-check',hill:'King of the Hill',ghost99:'Ghost',
-  'boss-raider':'The Raider','boss-guardian':'The Guardian','boss-strategist':'The Strategist','boss-trickster':'The Trickster'};
+ const names={free:'Both sides',sim:'Crownforge training',engine:'Crownforge',adaptive:'Adaptive Crownforge',three:'Three-check',hill:'King of the Hill'};
  function button(parent,label,action){
   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;parent.append(b);return b;
  }

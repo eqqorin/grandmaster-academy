@@ -21,7 +21,7 @@ var Engine = class {
         clearTimeout(timer);
         worker.onmessage = worker.onerror = null;
         this.cancel = void 0;
-        if (bad) reject(Error("Stockfish unavailable"));
+        if (bad) reject(Error("Crownforge unavailable"));
         else resolve();
       };
       const timer = setTimeout(() => done(true), 2e4);
@@ -38,23 +38,9 @@ var Engine = class {
     });
   }
   async start() {
-    const threaded = false;
-    for (const multi of threaded ? [true, false] : [false]) {
-      try {
-        this.worker = new Worker(
-          "/assets/sf19/stockfish-19-lite" + (multi ? "" : "-single") + ".js"
-        );
-        await this.wait("uci", (s) => s === "uciok");
-        this.worker.postMessage("setoption name UCI_ShowWDL value true");
-        if (multi) this.worker.postMessage("setoption name Threads value 2");
-        this.worker.postMessage("setoption name Hash value 16");
-        await this.wait("isready", (s) => s === "readyok");
-        return;
-      } catch (e) {
-        if (!this.worker || !multi) throw e;
-        this.close();
-      }
-    }
+    this.worker = new Worker('/src/engine/uciWorker.js');
+    await this.wait("uci", (s) => s === "uciok");
+    await this.wait("isready", (s) => s === "readyok");
   }
   async search(fen, moves = []) {
     let wdl;

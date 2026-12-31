@@ -12,7 +12,7 @@ export function practice({root,fill,openPreview,trigger,line}){
   dialog.innerHTML=`
     <div class="guestRow"><h2 id="practiceTitle227"></h2><button aria-label="Close">×</button></div>
     <div class="guestRow">
-      <select aria-label="Opponent"><option value="bot">Practice bot</option><option value="local">Two players on this device</option></select>
+      <select aria-label="Opponent"><option value="bot">Crownforge</option><option value="local">Two players on this device</option></select>
       <button data-reset>Reset</button>
     </div>
     <div class="diagram86" role="group" aria-label="Chessboard"></div>
@@ -171,13 +171,13 @@ export function practice({root,fill,openPreview,trigger,line}){
     abortPickup();
     mode.value="local";
     selected="";
-    draw(false,"Bot unavailable. Continue with two players or reset.");
+    draw(false,"Crownforge unavailable. Continue with two players or reset.");
   }
   function reply(){
     if(mode.value!=="bot"||game.turn()===side||game.isGameOver())return;
-    status.textContent="Bot thinking…";
+    status.textContent="Crownforge is thinking…";
     try{
-      const task=new Worker("./practice-bot139.js?v=177",{type:"module"});
+      const task=new Worker("./src/engine/practiceWorker.js",{type:"module"});
       worker=task;
       task.onerror=()=>{if(worker===task)fallback();};
       timer=setTimeout(fallback,15000);
@@ -196,7 +196,7 @@ export function practice({root,fill,openPreview,trigger,line}){
         selected=source&&!game.isGameOver()&&game.get(source)?.color===side?source:"";
         draw(board.contains(document.activeElement));
       };
-      task.postMessage({fen:game.fen(),style:"guardian"});
+      task.postMessage({fen:game.fen(),history:game.history({verbose:true}).map(m=>m.before)});
     }catch{fallback();}
   }
   for(const key of ["q","r","b","n"]){

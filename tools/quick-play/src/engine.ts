@@ -10,13 +10,13 @@ export class Engine {
     this.pending?.(new DOMException('Search cancelled', 'AbortError'))
     this.pending = undefined
   }
-  async evaluate(board: Chess, depth = 8): Promise<Evaluation> {
+  async evaluate(board: Chess, depth = 4): Promise<Evaluation> {
     if (board.isGameOver()) return { move: '', score: board.isCheckmate() ? -100000 : 0, depth: 0 }
     if (this.pending) throw Error('Search in progress')
     const fresh = !this.worker
-    const w = (this.worker ??= new Worker('/quick/stockfish-19-lite-single.js'))
+    const w = (this.worker ??= new Worker('/src/engine/uciWorker.js'))
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => fail(Error('Stockfish timed out')), 20000)
+      const timer = setTimeout(() => fail(Error('Crownforge timed out')), 20000)
       const done = () => {
         clearTimeout(timer)
         w.onmessage = null
@@ -32,7 +32,7 @@ export class Engine {
       this.pending = fail
       let score: number | undefined,
         reached = 0
-      w.onerror = () => fail(Error('Stockfish failed to load'))
+      w.onerror = () => fail(Error('Crownforge failed to load'))
       w.onmessage = ({ data }) => {
         for (const line of String(data).split('\n')) {
           if (line === 'uciok') {

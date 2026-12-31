@@ -5,22 +5,8 @@ const icons={
   chevron:"m9 6 6 6-6 6"
 };
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="royalIcon124"><path d="'+icons[k]+'"/></svg>';
-const bots=[
-  ["raider","The Raider","Presses the attack with checks and captures."],
-  ["guardian","The Guardian","Protects the king and trades off threats."],
-  ["strategist","The Strategist","Develops quickly and fights for the center."],
-  ["trickster","The Trickster","Sets traps with knights and tactical threats."]
-];
-const pacific=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"numeric",day:"numeric"});
-let cachedDay,featured;
 export function dailyBot124(){
-  const day=pacific.format(Date.now());
-  if(day!==cachedDay){
-    const [m,d,y]=day.split("/").map(Number);
-    featured=bots[Math.floor(Date.UTC(y,m-1,d)/86400000)%bots.length];
-    cachedDay=day;
-  }
-  return featured;
+  return ['crownforge','Crownforge','Practice with GM Academy’s own chess engine.'];
 }
 function layout124(root){
   const editor=document.createElement("dialog");

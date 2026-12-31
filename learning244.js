@@ -752,7 +752,7 @@ if(devices){
       const feedback=lesson253(rows,side,index,depth);
       if(feedback){
        data.feedback=feedback;
-       data.engine='Stockfish 19 '+engine;
+       data.engine='Crownforge '+engine;
        data.start=rows[0].fen;
        // Cached reviews must sync directly, including on a device without the Edge service.
        if(!cached&&['1-0','0-1','1/2-1/2'].includes(result))data.result=result;

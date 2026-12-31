@@ -19,7 +19,7 @@ const themes={
   endings:["Finish the endgame","Count the moves to promotion and check which king gets there first.",["rookEndgame","pawnEndgame"],[5,12,8,13,34],"strategist"],
   opening:["Develop with a threat","Bring a piece into play with tempo. Check what it attacks and defends.",["discoveredAttack","fork"],[1,10,9],"strategist"]
 };
-const partners={raider:"The Raider",trickster:"The Trickster",guardian:"The Guardian",strategist:"The Strategist"};
+const partners={raider:'Crownforge',trickster:'Crownforge',guardian:'Crownforge',strategist:'Crownforge'};
 const goals=["safety","fork","defense","endings","opening"];
 const recentTheme={matein1:"mate",matein2:"attack",matein3:"attack",pin:"line",skewer:"line",fork:"fork",
   pawnendgame:"endings",rookendgame:"endings",discoveredattack:"line",defensivemove:"defense"};
@@ -164,7 +164,7 @@ export function mountCoach124(active,startPlan84,safetyIds){
       info.textContent=done[i]?"Complete · Play again":items[i][1];
     }
     status.textContent=loading?"Preparing your puzzles…":score===3?"Well played. Your next plan arrives tomorrow.":
-      "Solve without hints or mistakes. Play the bot at your own pace.";
+      "Solve without hints or mistakes. Play Crownforge at your own pace.";
   }
   toggle.onclick=()=>{
     body.hidden=!body.hidden;
@@ -225,7 +225,7 @@ export function mountCoach124(active,startPlan84,safetyIds){
       status.textContent="Finish your Comeback Challenge before starting another game.";
       return;
     }
-    const mode="boss-"+themes[plan.key][4];
+    const mode="engine";
     const underway=el("ahistory").textContent.trim()&&!el("startSim").disabled;
     if(underway&&el("amode").value===mode&&el("apos").value==="start"){
       remember();window.page("arena");return;
@@ -244,7 +244,7 @@ export function mountCoach124(active,startPlan84,safetyIds){
     }
   });
   window.addEventListener("practiceFinished",({detail})=>{
-    if(current()&&detail?.name?.startsWith("vs ")&&el("amode").value==="boss-"+themes[plan.key][4]){
+    if(current()&&detail?.name?.startsWith("vs ")&&el("amode").value==="engine"){
       plan.played=true;remember();
     }
   });

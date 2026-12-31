@@ -61,7 +61,7 @@ function openSupport(topic='General Feedback',initial=''){
     <button type="button" aria-label="Close" class="close291">×</button></div>
     <form>
       <label>Topic<select name="category" required autofocus>
-        <option>Bug Report</option><option>Stockfish / Board Issue</option>
+        <option>Bug Report</option><option>Crownforge / Board Issue</option>
         <option>Account Help</option><option>General Feedback</option>
       </select></label>
       <label>Message<textarea name="message" required rows="5" maxlength="4000"
@@ -220,4 +220,12 @@ if (document.body.classList.contains('gm-public') && !document.body.classList.co
     if (!e.key || e.key==='gm-device-session108') refreshNavigation();
   });
   document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refreshNavigation(); });
+}
+
+// Reuse refresh handling in the signed-in shell and the session-only reader
+// on public pages. Guest puzzle sessions never qualify as a coach account.
+export async function coachSession() {
+  if (window.supportSession291) return window.supportSession291();
+  const session = storedSession291();
+  return session?.user?.is_anonymous ? null : sender();
 }

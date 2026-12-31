@@ -49,7 +49,7 @@ export async function openReti(panel, signal) {
         <button value="b">Bishop</button> <button value="n">Knight</button></div>
       <footer><button data-hint>Hint</button><button data-undo>Undo turn</button><button data-retry hidden>Retry reply</button></footer>
       <output aria-label="Moves"></output>
-      <p><small>Unrated · Follow the example or choose any legal move to play freely against the practice bot. Closing this window, switching tabs or changing sides resets practice.</small></p>
+      <p><small>Unrated · Follow the example or choose any legal move to play freely against Crownforge. Closing this window, switching tabs or changing sides resets practice.</small></p>
     </div>
   </div>`;
   const find = s => dialog.querySelector(s);
@@ -118,7 +118,7 @@ export async function openReti(panel, signal) {
       retry.hidden = false;
     }
     try {
-      worker = new Worker('./practice-bot139.js?v=177', {type:'module'});
+      worker = new Worker('./src/engine/practiceWorker.js', {type:'module'});
       worker.onerror = worker.onmessageerror = fail;
       worker.onmessage = ({data}) => {
         if (task.aborted) return;
@@ -126,7 +126,7 @@ export async function openReti(panel, signal) {
         play(data);
       };
       const fen = game.fen();
-      worker.postMessage({fen, style:'guardian', snapshot:practiceSnapshot(fen, game.history({verbose:true}))});
+      worker.postMessage({fen, history:game.history({verbose:true}).map(m=>m.before)});
       timer = setTimeout(fail, 12000);
     } catch { fail(); }
   }
@@ -169,7 +169,7 @@ export async function openReti(panel, signal) {
     if (!valid()) return close();
     const over = result(game), book = lesson(game), mine = game.turn() === side;
     const history = game.history();
-    status.textContent = over || phase(game)+' · '+(mine ? game.isCheck() ? 'In check' : 'Your turn' : 'Bot thinking…');
+    status.textContent = over || phase(game)+' · '+(mine ? game.isCheck() ? 'In check' : 'Your turn' : 'Crownforge is thinking…');
     idea.textContent = over ? 'Undo to try another finish or start over.' : pending ? 'Choose a promotion piece.' :
       !mine ? 'Watch what changes after the reply.' : book?.idea || (game.isCheck() ? 'Get out of check by moving, blocking or capturing.' :
       phase(game)==='Endgame' ? 'Look for passed pawns on both sides. Bring your king closer and count the moves to promotion.' :
@@ -201,7 +201,7 @@ export async function openReti(panel, signal) {
     try {
       let choice = book?.san;
       if (!choice) {
-        idea.textContent = 'Checking with Stockfish…';
+        idea.textContent = 'Checking with Crownforge…';
         const {analyze} = await import('./engine140.js');
         if (task.aborted || !valid()) return;
         choice = (await analyze(game.fen(),{depth:10,signal:task})).pv[0];
@@ -209,7 +209,7 @@ export async function openReti(panel, signal) {
       if (task.aborted || !valid()) return;
       const move = game.moves({verbose:true}).find(m => m.san===choice || m.lan===choice);
       marked = [move.from,move.to];
-      idea.textContent = move.san+' · '+move.from+' → '+move.to+'. '+(book?.idea || 'Stockfish suggestion. Check the opponent’s reply before playing it.');
+      idea.textContent = move.san+' · '+move.from+' → '+move.to+'. '+(book?.idea || 'Crownforge suggestion. Check the opponent’s reply before playing it.');
       paint();
     } catch {
       if (!task.aborted) idea.textContent = 'Hint unavailable. You can still play or retry.';

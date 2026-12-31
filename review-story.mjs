@@ -99,7 +99,7 @@ export function annotated(rows,headers,comments,depth){
   const score=r.afterText.replace("−","-").replace("+M","#").replace("-M","#-").replace(/^\+/,"");
   const tag=/^(?:#-?\d+|-?\d+(?:\.\d+)?)$/.test(score)?"[%eval "+score+","+depth+"] ":r.afterText+" ";
   const original=String(comments[game.fen()]||"").replace(/\[%eval[^\]]*\]/g,"").replace(/[{}\r\n]/g," ").trim();
-  game.setComment([original,tag+(critical.has(i)?"Turning point. ":"")+r.label+".",r.reason,explain(r),"Stockfish "+line(r)].filter(Boolean).join(" ").replace(/[{}]/g,""));
+  game.setComment([original,tag+(critical.has(i)?"Turning point. ":"")+r.label+".",r.reason,explain(r),"Crownforge "+line(r)].filter(Boolean).join(" ").replace(/[{}]/g,""));
  }
  return game.pgn();
 }
@@ -310,7 +310,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  if(rows.length===1)coords.unshift("0,"+(31-28*Math.tanh(rows[0].before/4)));
  path.setAttribute("points",coords.join(" "));
  path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");path.setAttribute("vector-effect","non-scaling-stroke");svg.append(path);body.append(svg);
- put(body,"small","White above the line · Black below · Stockfish 19 at depth "+depth+" · Large scores compressed");
+ put(body,"small","White above the line · Black below · Crownforge at depth "+depth+" · Large scores compressed");
  if(first&&edge(first.before)!==edge(first.after))put(body,"p",color[first.side]+" played "+mark(first)+". The assessment went from "+edge(first.before)+" to "+edge(first.after)+". "+(first.best===first.san?"":first.best+" was the engine’s choice."));
  put(body,"strong",first?"Biggest swing · "+mark(first):"No flagged turning points at this depth");
  const tiles=put(body,"div",null,"tiles");
@@ -405,7 +405,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  const hint=put(top,"div",null,"hint288");
  const available=rows.some(r=>r.side===side);
  const drill=available?lesson253(rows,side,profile(rating,headers[side==="w"?"WhiteElo":"BlackElo"]).index,depth):null;
- hint.textContent=drill?.drill||"Compare the move played with Stockfish’s first choice.";
+ hint.textContent=drill?.drill||"Compare the move played with Crownforge’s first choice.";
  const retry=()=>{
   const control=E("moment264")?.querySelector(".bar264 button");
   if(control&&!E("moment264").hidden)control.click();

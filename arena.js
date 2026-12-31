@@ -1,8 +1,8 @@
-import './gm-stockfish.js';
+import './crownforge.js';
 import { probeScore, replyBand } from "./adaptive172.js";
 import {legalPosition} from "./engine140.js";
 import { mountPracticeEntry } from "./practice-entry167.js?v=196";
-import { choosePracticeMove } from "./practice-bot139.js?v=177";
+
 import { practiceSnapshot, uciPosition, restorePractice } from "./practice-history177.js";
 import { liveInput } from "./live-input.js?v=196";
 import { ideaFor } from "./move-coach.js?v=176";
@@ -15,7 +15,7 @@ const el = (x) => (globalThis.academyViews ?? document).getElementById(x);
 try {
   const { Chess } = await import("./assets/chess.mjs");
   window.AcademyRules = Chess;
-  const enginePath="./assets/sf19/stockfish-19-lite-single.js";
+  const enginePath="./src/engine/uciWorker.js";
   let worker = null, deadline,
     request = 0;
   // Only the shared manager may keep an idle engine.
@@ -41,10 +41,10 @@ try {
     if(practiceLocked())return;
     cancelSearch();
     const token=request;
-    el("engineinfo").textContent = "Loading Stockfish 19 Lite…";
+    el("engineinfo").textContent = "Loading Crownforge…";
     try {
       const positionCommand=uciPosition(practiceSnapshot(fen,played));
-      const w=worker=gmStockfish.open(enginePath);
+      const w=worker=gmCrownforge.open(enginePath);
       const adjust=playMove && adaptive();
       let identified=false,probing=adjust,cp=null,skill=adjust?20:playMove?el("strength").value:20;
       if(adjust)describePace("Choosing the challenge for this position…");
@@ -57,7 +57,7 @@ try {
           stopEngine();
           if(adjust)describePace("Engine unavailable. Restart or choose a different opponent.");
           el("engineinfo").textContent =
-            "Stockfish 19 Lite is unavailable. Retry or select another opponent.";
+            "Crownforge is unavailable. Retry or select another opponent.";
         }
       };
       deadline=setTimeout(w.onerror,60000);
@@ -65,7 +65,7 @@ try {
         if (token !== request) return;
         if (practiceLocked())return stopEngine();
         let line = String(e.data).trim();
-        if(line==="id name Stockfish 19 Lite WASM")identified=true;
+        if(line==="id name Crownforge WASM")identified=true;
         if (line === "uciok") {
           if(!identified)return w.onerror();
           configure();
@@ -145,7 +145,7 @@ try {
       comeback={fen,side,theme:challenge.theme};
       el("strength").value="5";
       el("duel85").hidden=false;
-      el("duel85").textContent="Comeback Challenge · Win or draw against Stockfish · Medium";
+      el("duel85").textContent="Comeback Challenge · Win or draw against Crownforge · Medium";
       el("arena").classList.add("challenge85");
       for(const id of ["amode","aside","apos","strength","pgnin"])el(id).disabled=true;
       el("learnPanel").open=false;
@@ -161,10 +161,6 @@ try {
     timer;
   const bot = () =>
     el("amode").value !== "free" && g.turn() !== el("aside").value;
-  const bosses={raider:["The Raider","Aggressive checks and captures"],guardian:["The Guardian","King safety and defensive exchanges"],strategist:["The Strategist","Central control and development"],trickster:["The Trickster","Knight activity and tactical threats"]};
-  for(const [id,[name,desc]] of Object.entries(bosses))el("amode").add(new Option(name+" — "+desc,"boss-"+id));
-  const boss=()=>bosses[el("amode").value.slice(5)] && el("amode").value.startsWith("boss-") ? el("amode").value.slice(5):null;
-  let bossEligible=false;
   const casualGames = new WeakSet();
   let writer280=null;
   function follow282(key){
@@ -190,7 +186,7 @@ try {
     try{
       const data={finished,kind:'arena',...practiceSnapshot(g.fen(),played),
        mode:el('amode').value,side:el('aside').value,flip,skill:el('strength').value,
-       elo:el('elo').value,casual:casualGames.has(g),eligible:bossEligible,
+       elo:el('elo').value,casual:casualGames.has(g),eligible:false,
        challenge:comeback?String(comeback.theme||'Comeback').slice(0,100):null};
       saves.save(key,data,notice);
       if(finished)detach280();
@@ -223,11 +219,11 @@ try {
         opt.textContent='Saved position';opt.value=data.start;
       }
       el('apos').value=start?'start':data.start;
-      bossEligible=start&&!!boss()&&data.eligible===true;
+
       if(data.casual===true)casualGames.add(g);
       if(typeof data.challenge==='string'&&data.mode==='engine'){
         comeback={fen:data.start,side:data.side,theme:data.challenge};
-        el('duel85').hidden=false;el('duel85').textContent='Comeback Challenge · Win or draw against Stockfish · Medium';
+        el('duel85').hidden=false;el('duel85').textContent='Comeback Challenge · Win or draw against Crownforge · Medium';
         el('arena').classList.add('challenge85');
         for(const id of ['amode','aside','apos','strength','pgnin'])el(id).disabled=true;
         el('learnPanel').open=false;
@@ -277,7 +273,7 @@ try {
     el("responses").replaceChildren();
     el("resample").hidden = true;
     el("simStatus").textContent = casualGames.has(g)
-      ? "Casual Stockfish game · Your move. Online Elo is unchanged."
+      ? "Casual Crownforge game · Your move. Online Elo is unchanged."
       : "Make a move to compare counters.";
     el("engineinfo").textContent = practiceLocked() ? "Practice paused." : "No evaluation for this position.";
     el("enginebar").firstElementChild.style.width = "50%";
@@ -324,8 +320,8 @@ try {
       const label =
         choice === sample
           ? (exclude ? "Alternative" : rating + " Elo") +
-            (choice === best ? " · Stockfish best" : "")
-          : "Stockfish best";
+            (choice === best ? " · Crownforge best" : "")
+          : "Crownforge best";
       const heading = document.createElement("strong");
       heading.textContent =
         label + " · " + move.san + " (" + move.from + " → " + move.to + ")";
@@ -373,7 +369,7 @@ try {
     const token = request,
       fen = g.fen(),
       lines = new Map();
-    el("simStatus").textContent = "Stockfish is comparing replies…";
+    el("simStatus").textContent = "Crownforge is comparing replies…";
     function fail() {
       if (token !== request) return;
       stopEngine();
@@ -386,14 +382,14 @@ try {
     }
     try {
       const position=practiceSnapshot(fen,played),positionCommand=uciPosition(position);
-      const w = (worker = gmStockfish.open(enginePath));
+      const w = (worker = gmCrownforge.open(enginePath));
       deadline = setTimeout(fail, 60000);
       w.onerror = w.onmessageerror = fail;
       let identified=false;
       w.onmessage = ({ data }) => {
         if (token !== request || g.fen() !== fen || !sim() || practiceLocked()) return;
         const s = String(data).trim();
-        if(s==="id name Stockfish 19 Lite WASM")identified=true;
+        if(s==="id name Crownforge WASM")identified=true;
         if (s === "uciok") {
           if(!identified)return fail();
           w.postMessage("setoption name MultiPV value 10");
@@ -509,27 +505,25 @@ try {
     el("aboard").querySelectorAll(".coachSquare").forEach(b => b.classList.remove("coachSquare"));
     drawCoach(window.academyOutcome(g));
   };
-  el("bots78").onclick = () => window.playBoss124();
-  window.playBoss124 = (choice) => {
+  el("bots78").onclick = async () => {
     if (window.inMatch) return;
-    page("arena");
-    if (!g.isGameOver() && played.length) {
-      if(!choice||!confirm("Start a new game against "+bosses[choice][0]+"? This replaces the current practice position.")){
-        el("amode").focus();return;
-      }
+    try {
+      const [{openCoaches},{rpc}] = await Promise.all([
+        import("./src/engine/coachRoom.js"), import("./gallery.js?v=123")
+      ]);
+      openCoaches({rpc, blocked:()=>!!window.inMatch || !!window.lobby85?.searching?.()});
+    } catch {
+      el("bots78").textContent="Retry Crownforge";
     }
-    coach.open = false;
-    el("apos").value = "start";
-    el("amode").value = "boss-"+(choice||"raider");
-    reset();
   };
+  window.playBoss124 = () => el("bots78").click();
   el("learnPlay").onclick = () => {
     if (window.inMatch) return;
     coach.open = true;
     // Keep a game in progress, including custom study positions.
     if (g.isGameOver() || (!played.length && el("amode").value === "free" && el("apos").value === "start")) {
       el("apos").value = "start";
-      el("amode").value = "basic";
+      el("amode").value = "engine";
       reset();
     }
   };
@@ -543,20 +537,9 @@ try {
   });
   for(const event of ['visit','identityChanged','pageshow'])window.addEventListener(event,()=>syncEntry(true));
 
-  const portrait=document.createElement("div");
-  portrait.id="opponent124";
-  el("astatus").before(portrait);
   function draw(outcome=window.academyOutcome(g)) {
     if(!adaptive()||!played.length||outcome||pace?.hidden)
-      describePace(outcome?"Practice complete.":"Adaptive Stockfish · Stronger when you’re ahead, gentler when you’re behind.");
-    const role=boss();
-    portrait.hidden=!role;
-    if(role&&portrait.dataset.bot124!==role){
-      portrait.dataset.bot124=role;
-      const label=document.createElement("strong");
-      label.textContent=bosses[role][0];
-      portrait.replaceChildren(label,document.createTextNode(bosses[role][1]));
-    }
+      describePace(outcome?"Practice complete.":"Adaptive Crownforge · Stronger when you’re ahead, gentler when you’re behind.");
     el("simulation").hidden = !sim();
     el("startSim").hidden = sim();
     el("strength").parentElement.hidden = el("amode").value !== "engine";
@@ -627,7 +610,7 @@ try {
       if (!announced && last && !window.inMatch) {
         // Free boards can be populated directly from a finished PGN.
         if (el("amode").value !== "free") window.dispatchEvent(new Event("botFinished125"));
-        const opponent = boss() ? bosses[boss()][0] : el("amode").selectedOptions[0].textContent;
+        const opponent = el("amode").selectedOptions[0].textContent;
         window.dispatchEvent(new CustomEvent("practiceFinished", { detail: {
           fen: g.fen(), pgn: g.pgn(), side: user, stamp: Date.now(), result: outcome.result,
           name: el("amode").value === "free" ? "Practice" : "vs " + opponent,
@@ -648,7 +631,7 @@ try {
       });
       const dialog=el("mateResult");
       if (newResult && dialog?.open && el("amode").value!=="free" && dialog.dataset.outcome==="win" && !dialog.querySelector("[data-win123]")) {
-        const opponent = boss() ? bosses[boss()][0] : el("amode").selectedOptions[0].textContent;
+        const opponent = el("amode").selectedOptions[0].textContent;
         const button=document.createElement("button"), status=document.createElement("small");
         status.setAttribute("role","status");
         button.type="button";
@@ -709,7 +692,6 @@ try {
     checkpoint280(!!outcome);
     if(outcome)window.academySound?.finish?.(outcome,el("amode").value==="free"?null:el("aside").value);
     else window.academySound?.move(confirmed);
-    if(boss() && bossEligible && outcome?.reason==="Checkmate" && g.turn()!==el("aside").value) {window.reward?.("boss-"+boss());bossEligible=false;}
     // Keep an unfinished two-tap move through the bot's reply. A captured
     // source is never transferred, and the next tap uses the new legal moves.
     sel = source && !outcome && g.get(source)?.color===g.turn() ? source : "";
@@ -718,7 +700,7 @@ try {
     draw(outcome);
     schedule();
     if(outcome){
-      gmStockfish.dropIdle();
+      gmCrownforge.dropIdle();
       el("engineinfo").textContent="Game finished.";
     }else if(!comeback && !bot() && el("amode").value==="engine"){
       engineSearch(g.fen(),false);
@@ -738,7 +720,7 @@ try {
     }
     clearChallenge();
     pre.clear();
-    bossEligible=false;
+
     stopEngine();
     clearTimeout(timer);
     detach280();
@@ -760,10 +742,10 @@ try {
     el("amode").value = spar ? "adaptive" : "engine";
     page("arena");
     draw();
-    el("engineinfo").textContent = spar ? "Unrated opening practice against Adaptive Stockfish." : "Play this position against Stockfish.";
+    el("engineinfo").textContent = spar ? "Unrated opening practice against Adaptive Crownforge." : "Play this position against Crownforge.";
     return true;
   };
-  // A drag started while Stockfish was thinking may span its reply. Only the
+  // A drag started while Crownforge was thinking may span its reply. Only the
   // same player, piece and game may complete it. Tap rechecks legality below.
   const ply = () => 2*g.moveNumber() + Number(g.turn()==="b");
   liveInput(el("aboard"), {
@@ -845,38 +827,6 @@ try {
       highlightSelection();
     }
   }
-  function tacticalReply(delay){
-    const fen=g.fen(),style=boss(),token=request,started=performance.now();
-    let snapshot;
-    try{snapshot=practiceSnapshot(fen,played)}catch{
-      el("engineinfo").textContent="Practice history could not be verified. Undo or restart.";
-      return;
-    }
-    let finished=false;
-    const current=()=>token===request && !finished && !window.inMatch && bot() && g.fen()===fen;
-    function finish(lan){
-      if(!current())return;
-      finished=true;
-      clearTimeout(deadline);
-      worker?.terminate();
-      worker=null;
-      timer=setTimeout(()=>{
-        if(token!==request || window.inMatch || !bot() || g.fen()!==fen || !lan)return;
-        const reply=g.moves({square:lan.slice(0,2),verbose:true}).find(m=>m.lan===lan);
-        if(reply)play(reply);
-      },Math.max(0,delay-(performance.now()-started)));
-    }
-    function fallback(){
-      if(current())finish(choosePracticeMove(fen,style,Math.random,snapshot));
-    }
-    try{
-      worker=new Worker(new URL("./practice-bot139.js?v=177",import.meta.url),{type:"module"});
-      worker.onmessage=({data})=>finish(data);
-      worker.onerror=worker.onmessageerror=fallback;
-      deadline=setTimeout(fallback,2500);
-      worker.postMessage({fen,style,snapshot});
-    }catch{fallback();}
-  }
   function schedule() {
     clearComparison();
     clearTimeout(timer);
@@ -884,23 +834,9 @@ try {
     if(!bot() || announced || practiceLocked())return;
     if(sim())return simulate();
     if(adaptive()||el("amode").value==="engine")return engineSearch(g.fen(),true);
-    // Start calculating now, overlapping the selected piece animation.
-    const delay=Number(el("motion85").value)||0;
-    if(el("amode").value==="basic" || boss())return tacticalReply(delay);
-    const token=request;
-    timer=setTimeout(()=>{
-      if(token!==request || window.inMatch || !bot() || announced)return;
-      const ms=g.moves({verbose:true});
-      if(!ms.length)return;
-      if(el("amode").value==="ghost99"){
-        const choice=window.ghostChoice99?.(g);
-        const reply=ms.find(move=>move.lan===choice);
-        if(reply)return play(reply);
-        el("astatus").textContent="Ghost unavailable. Choose another practice mode.";
-        return;
-      }
-      play(ms[Math.floor(Math.random()*ms.length)]);
-    },delay);
+    // Older saved opponent selections resume as unrated engine practice.
+    el("amode").value="engine";
+    engineSearch(g.fen(),true);
   }
   function reset(audible=true) {
     detach280();
@@ -916,14 +852,14 @@ try {
     sel = "";
     pending = [];
     flip = el("aside").value === "b";
-    bossEligible=!!boss() && el("apos").value==="start";
+
     draw();
     schedule();
   }
   // Prepare before leaving the queue so an unfinished practice game is safe.
-  window.prepareStockfish230 = rating => {
+  window.prepareCrownforge230 = rating => {
     if(window.inMatch || (!g.isGameOver() && played.length &&
-        !confirm("Replace your current practice game with a new casual Stockfish game?")))return;
+        !confirm("Replace your current practice game with a new casual Crownforge game?")))return;
     const position=g, fen=g.fen();
     return () => {
       if(window.inMatch || position!==g || g.fen()!==fen)return;
@@ -969,7 +905,7 @@ try {
   };
   el("aundo").onclick = () => {
     pre.clear();
-    bossEligible=false;
+
     stopEngine();
     clearTimeout(timer);
     if(adaptive())describePace("Move undone. Difficulty updates after your move.");
@@ -1041,7 +977,7 @@ try {
   window.addEventListener('liveStart',lockPractice);
   window.addEventListener('visit',({detail})=>{
     if(detail==='arena')unlockPractice();
-    else gmStockfish.dropIdle();
+    else gmCrownforge.dropIdle();
   });
   window.addEventListener('pageshow',()=>{
     if(window.inMatch)lockPractice();

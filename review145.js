@@ -22,13 +22,13 @@ export function reviewCollector(fen,requestedDepth,requestedLines,forced=''){
   const byRank=new Map();
   return {count,observe(message){
     const info=analysisInfo(message,count);
-    if(info?.depth===requestedDepth)byRank.set(info.rank,info);
+    if(info && (info.depth===requestedDepth || info.depth===1))byRank.set(info.rank,info);
     return message.startsWith('bestmove ');
   },finish(message,includeDisplay=false){
     const best=message.split(/\s+/)[1],rows=Array.from({length:count},(_,i)=>byRank.get(i+1));
     const group=verifyGroup(fen,rows,count);
-    if(!group||group.depth!==requestedDepth||group.lines[0].pv[0]!==best||forced&&forced!==best)
-      throw Error('Stockfish did not return complete, verified lines at this depth. Try fewer lines or a shallower search.');
+    if(!group||(group.depth!==requestedDepth && !(group.lines[0].kind==='mate' && group.lines[0].value===1))||group.lines[0].pv[0]!==best||forced&&forced!==best)
+      throw Error('Crownforge did not return complete, verified lines at this depth. Try fewer lines or a shallower search.');
     const top=group.lines[0];
     // Reuse only the fully verified top line. No replay of UCI text is
     // needed to label the first twelve plies of the displayed variation.

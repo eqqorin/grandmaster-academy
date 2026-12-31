@@ -150,7 +150,7 @@ export function switchback(Rules: Rules, row: Moment): Round {
     steps: [
       {
         title: 'Find the reply',
-        prompt: color(actual.color) + ' played ' + actual.san + '. Find Stockfish’s reply.',
+        prompt: color(actual.color) + ' played ' + actual.san + '. Find Crownforge’s reply.',
         board: punished,
         answer: reply,
       },
@@ -159,14 +159,14 @@ export function switchback(Rules: Rules, row: Moment): Round {
         prompt:
           'Instead of ' +
           actual.san +
-          ', find the move Stockfish preferred for ' +
+          ', find the move Crownforge preferred for ' +
           color(actual.color) +
           '.',
         board: start,
         answer: better,
       },
     ],
-    lesson: actual.san + ' allowed ' + reply.san + '. Stockfish preferred ' + better.san + '. ' + change,
+    lesson: actual.san + ' allowed ' + reply.san + '. Crownforge preferred ' + better.san + '. ' + change,
   }
 }
 

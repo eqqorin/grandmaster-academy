@@ -1,5 +1,5 @@
 // Deploy with the repository's assets/chess.mjs at the same relative path.
-// The browser runs Stockfish. No generative service, service-role key or model bill.
+// The browser runs Crownforge. No generative service, service-role key or model bill.
 import {Chess} from "../../../assets/chess.mjs";
 const headers={"Access-Control-Allow-Origin":"https://gmacademy.app",
  "Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info",

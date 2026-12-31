@@ -237,7 +237,7 @@
         <details open><summary>Move history</summary><p id="watchHistory"></p></details>
       </div>
       <p>Public matchmaking only. Friend matches and rematches stay private.</p>
-      <button data-go="online">Play online</button> <button id="galleryAI">Play Stockfish · Unrated</button>
+      <button data-go="online">Play online</button> <button id="galleryAI">Play Crownforge · Unrated</button>
     </section>
     <section id="online" class="hidden">
       <div class="matchHeader">
@@ -291,7 +291,7 @@
             </div>
             <div id="wait85" hidden></div>
             <details id="alternatives214">
-              <summary>Friends, bots &amp; custom games <span data-count119 hidden></span></summary>
+              <summary>Friends, Crownforge &amp; custom games <span data-count119 hidden></span></summary>
               <div class="matchChoices">
               <button id="invite" disabled>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-15v7m-3.5-3.5h7"/></svg>
@@ -299,7 +299,7 @@
               </button>
               <button id="instantAI">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 6V2m-2 0h4M8 11v2m8-2v2m-6 3h4M1 12v2m22-2v2"/></svg>
-                Stockfish
+                Crownforge
               </button>
                 <button type="button" data-custom119="matches">Custom match <span data-count119 hidden></span></button>
               </div>
@@ -478,7 +478,7 @@
               <button id="friend78" title="Make a private invitation"><span data-art="friend"></span>Friend</button>
               <button data-go="coach"><span data-art="coach"></span>My coach</button>
               <button data-go="study" class="mobileStudy140"><span data-art="vision"></span>Study</button>
-              <button id="bots78"><span data-art="bot"></span>Bots</button>
+              <button id="bots78" aria-haspopup="dialog" aria-label="Play Crownforge"><span data-art="bot"></span>Crownforge</button>
             </div>
           </div>
               <article class="block78" id="archive78">
@@ -626,11 +626,10 @@
             <label>Practice mode
               <select id="amode">
                 <option value="free">Both sides</option>
-                <option value="sim">Elo simulator</option>
-                <option value="random">Random bot</option>
-                <option value="basic">Basic tactical bot</option>
-                <option value="engine">Stockfish</option>
-                <option value="adaptive">Adaptive Stockfish</option>
+                <option value="sim">Crownforge training</option>
+
+                <option value="engine">Crownforge</option>
+                <option value="adaptive">Adaptive Crownforge</option>
               </select>
             </label>
             <label>Your side
@@ -881,12 +880,12 @@
           <div id="keys84" class="pair84"></div>
           <button id="defaults84">Reset shortcuts</button>
         </details>
-        <details class="fold78"><summary>Stockfish and game review</summary>
+        <details class="fold78"><summary>Crownforge and game review</summary>
           <div class="pair84">
-            <label>Default depth<select id="depth84"><option value="8">Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option><option value="18">Extended · 18</option></select></label>
+            <label>Default depth<select id="depth84"><option value="3">Quick · 3</option><option value="4">Standard · 4</option><option value="5">Deep · 5</option></select></label>
             <label>Candidate lines<select id="pv84"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
           </div>
-          <small>Stockfish 19 Lite is the default. Choose up to 10 legal continuations in Analysis board and Game review. More lines and higher depths take longer. The engine runs on this device.</small>
+          <small>Crownforge is GM Academy’s own chess engine. Choose up to 10 legal continuations in Analysis board and Game review. More lines and higher depths take longer. The engine runs on this device.</small>
           <button id="clear84">Clear cached reviews</button>
         </details>
         <small id="prefsStatus84" role="status">Account sync includes training and recent reviews. Clear cached analysis on shared devices.</small>
@@ -971,7 +970,7 @@
         </p>
         <p class="settings-note">
           Opening reference data: Lichess chess-openings. Chess rules: chess.js.
-          Analysis: Stockfish. See the
+          Analysis: Crownforge. See the
           <a href="LICENSES.md">license notices</a>.
         </p>
         <p class="settings-note">
@@ -1141,14 +1140,19 @@
         <label for="reviewPGN">Paste a game in PGN format</label>
         <textarea id="reviewPGN" aria-label="Game review PGN" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 …" spellcheck="false"></textarea>
         <div class="controls">
-          <label>Stockfish 19 <select id="reviewEngine132" autocomplete="off" aria-describedby="engineHelp132"><option value="lite" selected>Lite · 1.9 MB</option><option value="full">Full · 99 MB</option></select></label>
-          <label>Engine depth <select id="depth"><option value="8" selected>Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option><option value="18">Extended · 18</option></select></label>
-          <label>Stockfish lines <select id="reviewLines123"></select></label>
+          <select id="reviewEngine132" hidden aria-label="Engine"><option selected value="lite">Crownforge</option></select>
+          <label>Engine depth <select id="depth"><option value="3">Quick · 3</option><option value="4">Standard · 4</option><option value="5">Deep · 5</option></select></label>
+          <label>Crownforge lines <select id="reviewLines123"></select></label>
           <button class="primary" id="reviewStart">Analyze game</button>
         </div>
-        <small id="engineHelp132">Stockfish 19 Lite runs on this device.</small>
+        <small id="engineHelp132">Crownforge is GM Academy’s own chess engine. Analysis runs on this device.</small>
+        <label><input id="engineContribution" type="checkbox" autocomplete="off">
+          Help improve GM Academy in this tab by sharing selected positions and scores
+          after games and deep reviews, plus engine practice results and rating tiers. No names or PGNs.</label>
         <small>Choose your side to save missed moves for practice. Positive scores favor White.</small>
       </div>
+      <button type="button" id="gmaReviewDrill">My Missed Wins / Personal Puzzles</button>
+      <p hidden id="gmaSaveNote" role="status"></p>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
 
       <div id="reviewWorkspace" hidden>
@@ -1180,6 +1184,7 @@
             <div id="analysis70" aria-live="polite">
               <div class="reading70"><strong id="reviewPosition"></strong></div>
               <p id="reason70"></p>
+              <div hidden id="gmaReviewCoach" class="gmaCoach"></div>
               <div id="compare70" role="group" aria-label="Compare moves">
                 <button id="before70">Before</button>
                 <button id="played70"></button>
@@ -1289,6 +1294,7 @@
     </section>
     <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
       <div class="switch78 modes97" id="puzzleModes97" aria-label="Puzzle modes" role="group">
+        <button type="button" id="gmaDrillOpen">My Missed Wins / Personal Puzzles</button>
         <button id="myPuzzles141" type="button">My puzzles</button>
         <button data-go="double97">Double Take</button>
         <button data-go="rush">Tactics Trial</button>
@@ -1333,7 +1339,7 @@
             <option value="">Adaptive mix</option>
           </select></label
         ><label>Difficulty <select id="labDifficulty"><option value="">Adaptive</option><option value="600">400–800</option><option value="1000">800–1200</option><option value="1400">1200–1600</option><option value="1800">1600–2000</option><option value="2200">2000–2400</option></select></label><button id="labReset">Recalibrate rating</button><button id="retryMiss">Review mistakes</button
-        ><button id="spar">Play against Stockfish</button><button data-go="paths">Courses</button>
+        ><button id="spar">Play against Crownforge</button><button data-go="paths">Courses</button>
       </div>
           </details>
         </div>
@@ -1450,7 +1456,7 @@
             <label>My notes for this position<textarea rows="3" maxlength="1500" id="studyNote"></textarea></label>
             <small id="studyNoteState"></small>
             <div class="controls">
-              <button id="readerPractice">Practice vs Stockfish</button>
+              <button id="readerPractice">Practice vs Crownforge</button>
               <button id="downloadStudy">Export PGN</button>
               <button id="branch140">Open a branching copy</button>
               <button id="removeStudy" hidden>Delete study</button>
@@ -1553,7 +1559,7 @@
             ><button id="pullData">Restore cloud copy</button></div><button id="logout">Sign out</button
             ><details id="privacy202"><summary>Privacy &amp; account management</summary>
               <p class="rules131"><a href="/terms/" target="_blank" rel="noopener">Terms of use</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
-              <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Stockfish. Review flags alone never cause a penalty.</p>
+              <p class="privacy115">For fair play, admins can review rated moves and clock times, ranked puzzle results and private opponent reports. They can compare finished games with Crownforge. Review flags alone never cause a penalty.</p>
               <p class="privacy115">The Academy saves title and frame choices, referral credit and a count of your blunders per reviewed online game. Your title style, equipped titles, avatar frame and featured achievements are visible to other members.</p><p class="privacy115">If you enable push notifications, we store this browser’s push subscription, selected alerts, time zone and quiet hours. Your browser’s push service delivers alerts. Message and ticket text stay inside the Academy. You can turn off push for this device in Push notifications.</p><p class="privacy115" id="backupScope202">This download contains saved training progress and preferences on this device. For other account records, <a href="/privacy/#contact" target="_blank" rel="noopener">contact support</a>.</p>
               <button id="exportData" aria-describedby="backupScope202">Download my data</button><button id="erase">Delete cloud account</button></details>
           </div>
@@ -1659,8 +1665,9 @@
   <script defer src="coach.js?v=97"></script>
   <script type="module" src="learning244.js"></script>
   <script type="module" src="open-study243.js"></script>
-  <script type="module" src="/gm-stockfish.js"></script>
+  <script type="module" src="/crownforge.js"></script>
   <script defer src="review.js?v=344"></script>
+  <script type="module" src="/src/coaching/member.js"></script>
   <script defer src="navigation.js?v=326"></script>
   <script type="module" src="academy.js?v=170"></script>
   <script type="module" src="online.js?v=125"></script>
@@ -1682,7 +1689,7 @@
   <script type="module" src="second97.js?v=132"></script>
   <script type="module" src="coach99.js?v=170"></script>
   <script type="module" src="progress200.js"></script>
-  <script type="module" src="ghost99.js?v=99"></script>
+
   <script type="module" src="race99.js?v=129"></script>
   <script type="module" src="growth115.js?v=185"></script>
 

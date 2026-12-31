@@ -6,21 +6,21 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0d0c">
-  <meta name="description" content="Step through a sample game, flip the board and analyze a key position. Compare engine options before loading Stockfish in your browser.">
+  <meta name="description" content="Step through a sample game, flip the board and analyze a key position. Try Crownforge, GM Academy’s own chess engine, in your browser.">
   <link rel="canonical" href="https://gmacademy.app/demo/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GM Academy">
   <meta property="og:url" content="https://gmacademy.app/demo/">
-  <meta property="og:title" content="Stockfish 19 Game Review Demo | GM Academy">
-  <meta property="og:description" content="Step through a sample game, flip the board and analyze a key position. Compare engine options before loading Stockfish in your browser.">
+  <meta property="og:title" content="Crownforge Game Review Demo | GM Academy">
+  <meta property="og:description" content="Step through a sample game, flip the board and analyze a key position. Try Crownforge, GM Academy’s own chess engine, in your browser.">
   <meta property="og:image" content="https://gmacademy.app/assets/512.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="GM Academy crowned knight">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Stockfish 19 Game Review Demo | GM Academy">
-  <meta name="twitter:description" content="Step through a sample game, flip the board and analyze a key position. Compare engine options before loading Stockfish in your browser.">
+  <meta name="twitter:title" content="Crownforge Game Review Demo | GM Academy">
+  <meta name="twitter:description" content="Step through a sample game, flip the board and analyze a key position. Try Crownforge, GM Academy’s own chess engine, in your browser.">
   <meta name="twitter:image" content="https://gmacademy.app/assets/512.png">
   <meta name="twitter:image:alt" content="GM Academy crowned knight">
   <link rel="stylesheet" href="/launch230.css">
@@ -28,10 +28,10 @@
   <script defer src="/launch230.js?v=323"></script>
   <link rel="icon" href="../assets/64.png">
   <link rel="stylesheet" href="./demo.css?v=185">
-  <title>Stockfish 19 Game Review Demo | GM Academy</title>
+  <title>Crownforge Game Review Demo | GM Academy</title>
   <link rel="stylesheet" href="../public201.css">
 <link rel="stylesheet" href="/academy269.css?v=274">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Stockfish 19 Game Review Demo | GM Academy","url":"https://gmacademy.app/demo/","isPartOf":{"@id":"https://gmacademy.app/#site"},"@id":"https://gmacademy.app/demo/#page","description":"Step through a sample game, flip the board and analyze a key position. Compare engine options before loading Stockfish in your browser.","inLanguage":"en","publisher":{"@id":"https://gmacademy.app/#org"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gmacademy.app/"},{"@type":"ListItem","position":2,"name":"Stockfish 19 Chess Analysis Demo","item":"https://gmacademy.app/demo/"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Crownforge Game Review Demo | GM Academy","url":"https://gmacademy.app/demo/","isPartOf":{"@id":"https://gmacademy.app/#site"},"@id":"https://gmacademy.app/demo/#page","description":"Step through a sample game, flip the board and analyze a key position. Try Crownforge, GM Academy’s own chess engine, in your browser.","inLanguage":"en","publisher":{"@id":"https://gmacademy.app/#org"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gmacademy.app/"},{"@type":"ListItem","position":2,"name":"Crownforge Chess Analysis Demo","item":"https://gmacademy.app/demo/"}]}}</script>
 <link rel="stylesheet" href="/practice-search.css">
 <link rel="stylesheet" href="/public291.css?v=323">
 <script type="module" src="/support291.js"></script>
@@ -44,7 +44,7 @@
   <main>
     <div class="intro">
       <h1>Game review demo</h1>
-      <p>Explore three finished games with notes and Stockfish 19. No account needed.</p>
+      <p>Explore three finished games with notes and Crownforge. No account needed.</p>
     </div>
     <p id="loading">The interactive board needs JavaScript and the Academy’s chess files.
       <a href="./">Reload the demo</a> or <a href="../about/">read about the Academy</a>.</p>
@@ -83,20 +83,12 @@
             <button id="key">Key position</button>
             <button id="flip" aria-pressed="false">Flip board</button>
           </div>
-          <div class="engine" role="group" aria-label="Analyze with Stockfish 19">
-            <select id="engineMode" aria-label="Stockfish 19 version and download size" autocomplete="off">
-              <option value="lite" selected>Lite · ~1.9 MB</option>
-              <option value="full">Full · ~99 MB</option>
-            </select>
-            <select id="depth" aria-label="Stockfish search depth">
-              <option value="8">Depth 8</option>
-              <option value="12">Depth 12</option>
-              <option value="16">Depth 16</option>
-              <option value="18">Depth 18</option>
-            </select>
+          <div class="engine" role="group" aria-label="Analyze with Crownforge">
+            <select id="engineMode" hidden aria-label="Engine"><option value="lite">Crownforge</option></select>
+            <select id="depth" aria-label="Search depth"><option>3</option><option selected>4</option><option>5</option></select>
             <button id="analyze" aria-describedby="engineHint">Analyze position</button>
           </div>
-          <p id="engineHint">Stockfish 19 loads only when you analyze.</p>
+          <p id="engineHint">Crownforge loads only when you analyze.</p>
           <p id="evaluation" role="status" aria-atomic="true"></p>
           <h3>Moves</h3>
           <div id="moves" role="group" aria-label="Jump to a move"></div>
@@ -112,7 +104,7 @@
       <p>These examples use fictional players. Each replay opens at a key decision. Choose <strong>Analyze position</strong> for an engine suggestion, then step forward to compare it with the move played. The notes are written separately. No player data or saved progress is involved.</p>
       <div class="reviewFacts">
         <div><h3>Engine and depth</h3>
-          <p>Stockfish.js 19.0.2 runs locally. Lite starts at depth 8. You can select 12, 16 or 18 and opt into Full. The demo shows one line. Signed-in Game Review supports ten.</p>
+          <p>Crownforge runs on your device. The demo shows one line. Signed-in Game Review supports up to ten.</p>
           <a href="../about/#engine">Engine details and source</a></div>
         <div><h3>Who runs it</h3>
           <p>Russell Alexander runs and funds the Academy in the United States. He plans to keep it free, without ads or subscriptions. No titled grandmaster is on staff or endorses the site.</p>
@@ -128,7 +120,7 @@
       <a href="#viewer">Back to the games ↑</a>
     </section>
   <p><a href="/study-room/attacked-queen/">When your queen is attacked, should you move it?</a></p>
-<div class="practice291"><h2>How do you read a Stockfish evaluation?</h2><p>A positive number favors White and a negative number favors Black. If the score changes from +0.4 to −1.2, look at the first reply in the engine line. Which threat did the move allow? Replay that reply before studying a longer variation.</p><a href="/study-room/review/">Analyze a loss one move at a time <span aria-hidden="true">→</span></a></div>
+<div class="practice291"><h2>How do you read a Crownforge evaluation?</h2><p>A positive number favors White and a negative number favors Black. If the score changes from +0.4 to −1.2, look at the first reply in the engine line. Which threat did the move allow? Replay that reply before studying a longer variation.</p><a href="/study-room/review/">Analyze a loss one move at a time <span aria-hidden="true">→</span></a></div>
 </main>
   <script type="module" src="./demo.js?v=335"></script>
 <footer class="gmFoot269" aria-label="Academy">

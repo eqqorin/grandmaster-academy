@@ -188,7 +188,7 @@ function clearBotOffer() {
   botOffer?.external?.remove();
   botOffer = null;
 }
-function offerStockfish(actions) {
+function offerCrownforge(actions) {
   if (botOffer?.id === game.id) return;
   clearBotOffer();
   const offer = botOffer = {id:game.id};
@@ -202,9 +202,9 @@ function offerStockfish(actions) {
     });
     const elo = lobbyRating || window.academyHome84?.rating || 1200;
     const level = Math.min(2600, Math.max(400, Math.round(elo / 200) * 200));
-    offer.button = button(actions, "Play Stockfish · ~" + level + " Elo · Casual", () => {
+    offer.button = button(actions, "Play Crownforge · ~" + level + " Elo · Casual", () => {
       if (!visible || !current() || queued || (busy && runningOp !== "read")) return;
-      const start = window.prepareStockfish230?.(level);
+      const start = window.prepareCrownforge230?.(level);
       if (!start) return;
       offer.button.disabled = true;
       // Keep the callback local, including when a read is in flight.
@@ -1196,6 +1196,10 @@ function showGame(next, latency, measurement={}) {
         void showSkill299(game.id,skill);
       }
       if (endedNow && game.moves.length) window.dispatchEvent(new Event("matchFinished125"));
+      if (endedNow && game.moves.length && el("engineContribution")?.checked) {
+        const batch = [board.history({verbose:true}), game.result];
+        import("./src/engine/telemetry.js").then(m => m.gameCompleted(...batch)).catch(() => {});
+      }
       window.academyResult({
         position: board, board: el("liveBoard"), side: myColor,
         opponent: el("opName").dataset.opponent88,
@@ -1249,7 +1253,7 @@ function showGame(next, latency, measurement={}) {
     const cancel = priorCancel || button(actions, "Cancel", () => act("cancel"));
     if (publicSearch99(game)) {
       cancel.dataset.cancel99 = "1";
-      offerStockfish(actions);
+      offerCrownforge(actions);
       offerPractice99(actions);
     }
   } else {
@@ -1381,7 +1385,7 @@ function scheduleClock299(){
 let cadence299 = 200, timer299 = setInterval(scheduleClock299, cadence299);
 function playComputer(){
   if (window.inMatch || game?.waiting || busy) return;
-  if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Stockfish game?")) return;
+  if (el("ahistory").textContent.trim() && !confirm("Replace your current practice board with a new unrated Crownforge game?")) return;
   el("apos").value="start";
   el("aside").value="w";
   el("amode").value="engine";

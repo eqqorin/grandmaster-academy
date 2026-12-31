@@ -1,15 +1,15 @@
 (() => {
   const E = (id) => (globalThis.academyViews ?? document).getElementById(id);
-  const effectiveDepth = () => String(gmStockfish.depth(E("depth").value));
-  if (gmStockfish.mobile) {
-    for (const opt of [...E("depth").options]) {
-      if (Number(opt.value)>15) opt.remove();
-    }
-    E("depth").add(new Option("Deep · 15","15"));
-    if (!E("depth").value) E("depth").value="12";
+  const effectiveDepth = () => String(gmCrownforge.depth(E("depth").value));
+  if (gmCrownforge.mobile) for (const opt of [...E('depth').options]) {
+    if (Number(opt.value)>5) opt.remove();
   }
   // The isolated reviewer page owns no member preferences, history or account.
   const temporary = E("gameReview").hasAttribute("data-temporary-review");
+  if (!temporary) window.addEventListener("identityChanged", () => {
+    const box = E("engineContribution");
+    if (box) box.checked = false;
+  });
   const status = (s) => (E("reviewStatus").textContent = s);
   const symbols = { Miss:"×", Good:"•", Forced:"", Brilliant: "!!", "Great move":"!", "Best move":"★", Excellent:"✓", "Opening theory":"📖", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
   const filters = [...E("reviewSummary").querySelectorAll("button")];
@@ -38,8 +38,7 @@
     requestedFull=full;
     variant.value=full?"full":"lite";
     E("engineHelp132").textContent=full
-      ? "Full uses a larger neural network. Analyzing may download about 99 MB and use more memory."
-      : "Lite runs on this device. Select Full for the larger neural network.";
+      ? "Crownforge runs on this device." : "Crownforge is GM Academy’s own chess engine. Analysis runs on this device.";
   }
   chooseEngine(false);
   variant.onchange=()=>chooseEngine(variant.value==="full");
@@ -76,7 +75,7 @@
       if (view==="reply") m = game.move(r.refutation);
     }
     const effect = move => move.san.endsWith("#")?" Checkmate.":move.san.endsWith("+")?" Check.":"";
-    if (view !== "played") return (view==="reply"?"One possible reply. ":"Stockfish suggests this for " + who(m.color)+". ")+
+    if (view !== "played") return (view==="reply"?"One possible reply. ":"Crownforge suggests this for " + who(m.color)+". ")+
       spokenMove(m)+"."+effect(m);
     let line = (m.color===side?"You ":"Your opponent ")+spokenMove(m,true)+"."+effect(m);
     if (game.isCheckmate()) return line;
@@ -89,7 +88,7 @@
     }
     if (r.needsReview && r.bestU && r.bestU!==r.played) {
       const other = new Chess(r.fen), best = other.move(r.bestU);
-      line += " Stockfish prefers this instead. "+spokenMove(best)+"."+effect(best);
+      line += " Crownforge prefers this instead. "+spokenMove(best)+"."+effect(best);
       if (!other.isGameOver() && !best.captured && !best.san.endsWith("+") && r.line?.length>=3 && r.line[0]===best.san) {
         const response = other.move(r.line[1]), follow = other.move(r.line[2]);
         line += " If "+who(response.color)+" "+(response.color===side?"choose":"chooses")+" to "+spokenMove(response)+
@@ -103,7 +102,7 @@
         line+=" The pawn takes space in the center.";
       else if (r.turn<=10 && ["n","b"].includes(m.piece) && m.from[1]===(m.color==="w"?"1":"8") && m.to[1]!==m.from[1])
         line+=" That brings a piece off the back rank and into play.";
-      else if (r.played===r.bestU) line+=" That matches Stockfish’s first choice.";
+      else if (r.played===r.bestU) line+=" That matches Crownforge’s first choice.";
     }
     return line;
   }
@@ -367,6 +366,7 @@
     }
   }
   function reset() {
+    if (!temporary) window.dispatchEvent(new Event("gmaReviewReset"));
     removePractice();
     lens?.clear();lens=null;comments={};
     report?.remove();
@@ -436,14 +436,14 @@
     if (window.inMatch) return;
     // History and post-game buttons never trigger a large network transfer.
     chooseEngine(false);
-    const reuse = rows.length && analyzedEngine==="Lite" && analyzed === pgn && analyzedDepth === effectiveDepth() && analyzedPV===E("pv84").value &&
+    const reuse = rows.length && analyzedEngine==="Crownforge" && analyzed === pgn && analyzedDepth === effectiveDepth() && analyzedPV===E("pv84").value &&
       (complete || !E("reviewStop").disabled);
     E("trainingSide").value = side;
     input.value = pgn;
     page("gameReview");
     if (reuse) {
       E("trainingSide").dispatchEvent(new Event("change"));
-      if(complete){report204(onlineId);saveReview250(true)}
+      if(complete){report204(onlineId);saveReview250(true,onlineId)}
       if(Number.isInteger(ply))window.jump85(ply);
     } else startReview(id,false,onlineId,ply);
     E("gameReview").scrollIntoView({ block: "start" });
@@ -583,7 +583,7 @@
         try{
           const test=new ChessRules(g.fen()),move=test.move(r.refutation);
           drawArrow(move,true);
-          add(lesson,"span","Red arrow · "+move.san+(test.isCheckmate()?" delivers mate.":move.captured?" captures the "+openingPieceNames[move.captured]+" on "+move.to+".":move.san.includes("+")?" forces a reply to check.":" is Stockfish’s strongest reply at this depth."));
+          add(lesson,"span","Red arrow · "+move.san+(test.isCheckmate()?" delivers mate.":move.captured?" captures the "+openingPieceNames[move.captured]+" on "+move.to+".":move.san.includes("+")?" forces a reply to check.":" is Crownforge’s strongest reply at this depth."));
           const see=add(lesson,"button","See reply");
           see.onclick=()=>changeMode("reply");
         }catch{}
@@ -648,7 +648,7 @@
         r.san +
         (symbols[r.label] || "") +
         " · " +
-        (g.isCheckmate() ? "Checkmate" : "Stockfish’s choice")
+        (g.isCheckmate() ? "Checkmate" : "Crownforge’s choice")
       : before
         ? (r.side === "w" ? "White" : "Black") +
           " to move. Compare the two continuations."
@@ -1032,7 +1032,7 @@
   }
   function replay(moves) {
     // A validated PGN is enough to replay the whole game. Leave the scores,
-    // best lines and training record empty until Stockfish supplies them.
+    // best lines and training record empty until Crownforge supplies them.
     rows = moves.map(m => {
       const turn = m.before.split(" ")[5];
       return {
@@ -1066,8 +1066,8 @@
     reset();
     const token = run;
     chooseEngine(full);
-    analyzedEngine=full?"Full":"Lite";
-    const title="Stockfish 19 "+analyzedEngine;
+    analyzedEngine="Crownforge";
+    const title=analyzedEngine;
     analyzed = input.value;
     analyzedDepth = effectiveDepth();
     analyzedPV=E(temporary?"reviewLines123":"pv84").value||"1";
@@ -1088,7 +1088,7 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
-      const cacheID=JSON.stringify(["analysis266","stockfish@19.0.2",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const cacheID=JSON.stringify(["analysis266","crownforge-nnue",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
       const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
         c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
       if(hit){
@@ -1110,7 +1110,7 @@
       if (token!==run)return;
       stop();
       if(full && rows.length){chooseEngine(false);setup(true);}
-      status((e.message || "Could not review the game.")+(full && rows.length?" Select Analyze game to retry with Lite.":""));
+      status((e.message || "Could not review the game.")+(full && rows.length?" Select Analyze game to retry.":""));
       if (chosen >= 0 && !rows[chosen].label) board(rows[chosen]);
     }
   }
@@ -1119,7 +1119,7 @@
   async function analyzeLine({Chess,reviewRoot,reviewCollector,grade266,moves,rows,full,title,
       analyzedDepth,analyzedPV,status,display,active,session}){
       const catalog=openingLine(moves,Chess,active);
-      status("Loading "+title+(full?" · About 99 MB on first use":" · About 1.9 MB on first use"));
+      status("Loading "+title+" on this device…");
       let w, size=1, retried=false;
       function wait(command, match, ms = 20000) {
         return new Promise((resolve, reject) => {
@@ -1149,13 +1149,13 @@
       async function startEngine(){
         if(!active())throw Error("Review stopped.");
         size=1;
-        w = session.worker = gmStockfish.open("./assets/sf19/stockfish-19-"+(full?"":"lite-")+"single.js");
+        w = session.worker = gmCrownforge.open("/src/engine/uciWorker.js");
         let name="";
         await wait("uci", (s) => {
           if(s.startsWith("id name "))name=s.slice(8);
           return s==="uciok";
         },full?180000:60000);
-        if(name!==(full?"Stockfish 19 WASM":"Stockfish 19 Lite WASM"))throw Error("Unexpected engine version. Reload the Academy.");
+        if(name!==("Crownforge WASM"))throw Error("Unexpected engine version. Reload the Academy.");
         w.postMessage("setoption name Skill Level value 20");
         await wait("isready", (s) => s === "readyok");
         w.postMessage("ucinewgame");
@@ -1166,7 +1166,7 @@
         session.cancelWait=null;
         w.onmessage=w.onerror=w.onmessageerror=null;
         w.terminate();
-        status("Restarting Stockfish Lite…");
+        status("Restarting Crownforge…");
         await startEngine();
       }
       try { await startEngine(); } catch(error){ await recover(error); }
@@ -1189,7 +1189,7 @@
           size=target;
         }
         // Send the original starting position and the played history, not
-        // merely the current FEN. Stockfish can then account for repetition.
+        // merely the current FEN. Crownforge can then account for repetition.
         w.postMessage(root);
         const result=await wait("go depth "+Number(analyzedDepth)+(forced?" searchmoves "+forced:""),
           collector.observe,target>3?180000:60000);
@@ -1215,7 +1215,7 @@
         let reply;
         let reason =
           played === prev.u
-            ? "Matches Stockfish’s top choice."
+            ? "Matches Crownforge’s top choice."
             : prev.best + " was best.";
         if (checkmate)
           reason =
@@ -1270,7 +1270,7 @@
         const resultText = (ev, mate, drawn) => {
           if (mate) return sign === 1 ? "1–0" : "0–1";
           if (drawn) return "½–½";
-          // Stockfish scores are relative to the player who moves at the root.
+          // Crownforge scores are relative to the player who moves at the root.
           // A winning side just used one move of its forced mate.
           return scoreText(
             ev.score * sign,
@@ -1316,7 +1316,7 @@
     const moves=position.history({verbose:true});
     if(!moves.length||moves.length>600)throw Error("Review unavailable");
     const analyzedDepth=effectiveDepth(), analyzedPV=E("pv84").value||"1";
-    const id=JSON.stringify(["analysis266","stockfish@19.0.2","Lite",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+    const id=JSON.stringify(["analysis266","crownforge-nnue","Crownforge",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
     const [{Chess},{reviewRoot,reviewCollector},{grade266},{counts266}]=await reviewModules();
     if(!active())return;
     const hit=cache().find(c=>c?.id===id&&c.rows?.length===moves.length&&
@@ -1330,7 +1330,7 @@
     signal.addEventListener("abort",cancel,{once:true});
     try{
       if(!hit)await analyzeLine({Chess,reviewRoot,reviewCollector,grade266,moves,rows:line,
-        full:false,title:"Stockfish",analyzedDepth,analyzedPV,status,display:()=>{},active,session});
+        full:false,title:"Crownforge",analyzedDepth,analyzedPV,status,display:()=>{},active,session});
       if(!active()||line.length!==moves.length)return;
       if(!hit)storeReview(id,line);
       return {players:counts266(line),line};
@@ -1345,15 +1345,19 @@
     for(const row of rows)if(row.label==="Blunder")detail[row.side]++;
     window.dispatchEvent(new CustomEvent("reviewMilestone204",{detail}));
   }
-  function saveReview250(cached){
+  function saveReview250(cached,onlineId){
     if(temporary||!rows.length||!rows.every(r=>r.label))return;
     const side=E("trainingSide").value;
     if(side!=="w"&&side!=="b")return;
-    window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,cached,depth:analyzedDepth,elo:headers[side==="w"?"WhiteElo":"BlackElo"],result:headers.Result,engine:analyzedEngine}}));
+    window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,id:onlineId,cached,depth:analyzedDepth,elo:headers[side==="w"?"WhiteElo":"BlackElo"],result:headers.Result,engine:analyzedEngine}}));
   }
   function finish(cached,onlineId) {
+    if (!temporary && E("engineContribution")?.checked && Number(analyzedDepth) >= 5) {
+      const batch = [rows.slice(), headers.Result, analyzedDepth, analyzedEngine];
+      import("./src/engine/telemetry.js").then(m => m.reviewCompleted(...batch)).catch(() => {});
+    }
     report204(onlineId);
-    saveReview250(cached);
+    saveReview250(cached,onlineId);
       complete = true;
       refreshVoice?.(true);
       E("trainingSide").dataset.result= headers.Result||"*";
@@ -1362,7 +1366,7 @@
       window.dispatchEvent(new CustomEvent("review66", { detail: rows }));
       stop();
       status(
-        "Review complete · Stockfish 19 "+analyzedEngine+" · " +
+        "Review complete · "+analyzedEngine+" · " +
           rows.length +
           (rows.length === 1
             ? " move analyzed · Depth "

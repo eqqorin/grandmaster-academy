@@ -2,6 +2,21 @@ import '../pieces.js?v=234';
 import {drills, position, examine} from './drills.mjs';
 
 const by = id => document.getElementById(id);
+let sampleVersion=0;
+function clearSample(){
+  sampleVersion++;
+  by('sampleCoach').replaceChildren();
+  by('sampleCoach').hidden=true;
+}
+async function sampleWhy(fen,played){
+  const version=sampleVersion;
+  try {
+    const {analyzeMoveWithDiagnostics}=await import('../src/engine/engineAdapter.js');
+    const d=await analyzeMoveWithDiagnostics(fen,played);
+    const {reviewPanel}=await import('../src/coaching/reviewPanel.js');
+    if(version===sampleVersion && d.evalSwingCp<=-50)reviewPanel(by('sampleCoach'),[d],0);
+  } catch { /* Practice and its original explanations work offline. */ }
+}
 const cells = [], board = by('position'), status = by('response');
 const white = 'White', black = 'Black';
 const names = {p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
@@ -65,7 +80,9 @@ function paint() {
   }
 }
 function finish(result, show = false) {
+  clearSample();
   const move = result.played;
+  if (!result.success && !show) void sampleWhy(game.fen(),move.lan);
   selected = null;
   targets = [];
   if (result.success) {
@@ -128,6 +145,7 @@ for (let i = 0; i < 64; i++) {
   board.append(b);
 }
 function start(id) {
+  clearSample();
   task = Object.hasOwn(drills,id) ? id : 'attack';
   const drill = drills[task];
   game = position(task);

@@ -182,7 +182,7 @@ function recoveries(){
   root.replaceChildren();
   const won=attempts.filter(x=>x.saved).length;
   add(root,"p",attempts.length?"Recovered "+won+" of "+attempts.length+" attempts · "+Math.round(100*won/attempts.length)+"%":
-    "Open a reviewed loss and try to save it against Stockfish. A win or draw counts as a recovery.");
+    "Open a reviewed loss and try to save it against Crownforge. A win or draw counts as a recovery.");
   const count=new Map();
   for(const r of attempts)if(!r.saved)count.set(r.theme,(count.get(r.theme)||0)+1);
   const top=[...count].sort((a,b)=>b[1]-a[1])[0];

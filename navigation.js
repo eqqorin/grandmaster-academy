@@ -14,7 +14,7 @@
   const nav = (globalThis.academyViews ?? document).getElementById("nav");
   const byId=id=>window.academyViews.getElementById(id);
   const groups = [
-    ["Play", ["online","watch","stockfish","friend","custom","variants","circle","chessClock"]],
+    ["Play", ["online","watch","crownforge","friend","custom","variants","circle","chessClock"]],
     ["Learn", ["paths","library","catalog","book","study","explorer","guided","train","endings","creator"]],
     ["Train", ["lab","rush","review","arena","course","coach","dailyPuzzle","dailyComeback","dailyThree","double97","guessElo","vision"]],
     ["Compete & Analyze", ["gameReview","leaders221","players","analysisBoard","journal84","importGame","editor","scanner","activity66"]]
@@ -36,7 +36,7 @@
   }
   const utilityIds=["settings","support"];
   const labels={
-    friend:"Friend Challenge", paths:"Courses · Academy Climb", review:"Daily Reviews", online:"Play Online", stockfish:"Play Stockfish", custom:"Custom Match", variants:"Variants",
+    friend:"Friend Challenge", paths:"Courses · Academy Climb", review:"Daily Reviews", online:"Play Online", crownforge:"Play Crownforge", custom:"Custom Match", variants:"Variants",
     arena:"Practice Arena", rush:"Tactics Trial", dailyPuzzle:"Daily Puzzle", dailyComeback:"Daily Comeback",
     library:"Opening Academy", catalog:"Opening Catalog", explorer:"Opening Explorer", book:"My Repertoire",
     study:"Study Library", course:"Study Plan", coach:"My Coach", guided:"Guided Game", vision:"Vision Trainer",
@@ -51,7 +51,7 @@
       byId("invite").scrollIntoView({block:"center"});
       byId("invite").focus({preventScroll:true});
     },
-    stockfish:()=>byId("galleryAI").click(),
+    crownforge:()=>byId("galleryAI").click(),
     guided:()=>{byId("learnPlay").click();page("arena");},
     dailyComeback:()=>location.assign("/comeback/daily/"),
     dailyPuzzle:()=>location.assign("./puzzle/"),

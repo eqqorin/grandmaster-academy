@@ -18,7 +18,7 @@ function alternative(row,board,best){
   return line.join("  ");
 }
 
-// All feedback comes from one completed Stockfish review. Replay candidate
+// All feedback comes from one completed Crownforge review. Replay candidate
 // moves before describing them, including rows restored from the review cache.
 function lesson(row,card,at){
   const actual=new Chess(row.fen), suggested=new Chess(row.fen);
@@ -118,7 +118,7 @@ function coaching(detail){
   heading.before(picks);
   const reveal=add(root,"details","","answer123");
   retry.after(reveal);
-  add(reveal,"summary","Show Stockfish’s line");
+  add(reveal,"summary","Show Crownforge’s line");
   const why=add(reveal,"p"),line=add(reveal,"strong");
   const jump=add(reveal,"button","View on board");
   function select(item){

@@ -1,4 +1,4 @@
-import '../gm-stockfish.js';
+import '../crownforge.js';
 import '../board-motion.js';
 import { Chess } from "../assets/chess.mjs";
 import "../pieces.js?v=93";
@@ -102,9 +102,7 @@ function chooseEngine(useFull) {
   stopAnalysis();
   full = useFull;
   modePicker.value = full ? "full" : "lite";
-  hint.textContent = full
-    ? "Analyzing with Full may download about 99 MB."
-    : "Stockfish 19 Lite loads only when you analyze.";
+  hint.textContent = "Crownforge runs on this device when you analyze.";
 }
 
 // Score only an exact line at the requested depth matching the final UCI move.
@@ -112,25 +110,25 @@ function chooseEngine(useFull) {
 analyze.onclick = () => {
   if (engine) return stopAnalysis("Analysis stopped.");
   const requested = Number(depthPicker.value);
-  if (ply === positions.length - 1 || ![8,12,16,18].includes(requested)) return;
-  const depth = gmStockfish.depth(requested);
+  if (ply === positions.length - 1 || ![3,4,5,6].includes(requested)) return;
+  const depth = gmCrownforge.depth(requested);
   // A browser restoring a previous selection must never trigger a large download.
   if (modePicker.value !== (full ? "full" : "lite")) return chooseEngine(false);
-  const version = full ? "Full" : "Lite";
-  const expected = full ? "id name Stockfish 19 WASM" : "id name Stockfish 19 Lite WASM";
+  const version = "Crownforge";
+  const expected = "id name Crownforge WASM";
   // loadGame already validated every move. Preserve full history for the
   // engine and use the selected snapshot for the single returned move.
   const snapshot = positions[ply];
   const moves = positions.slice(1, ply + 1).map(p => p.move.lan);
-  const unavailable = () => stopAnalysis("Stockfish 19 " + version + " unavailable. You can still replay the game.");
+  const unavailable = () => stopAnalysis(version + " unavailable. You can still replay the game.");
   try {
     // Each upstream single-thread worker loads its matching .wasm file beside it.
-    engine = gmStockfish.open(new URL("../assets/sf19/stockfish-19-" + (full ? "" : "lite-") + "single.js", import.meta.url));
+    engine = gmCrownforge.open("/src/engine/uciWorker.js");
     const worker = engine;
     let score, identified = false, configured = false, searching = false;
     analyze.textContent = "Stop analysis";
-    evaluation.textContent = "Loading Stockfish 19 " + version + "…";
-    timeout = setTimeout(() => stopAnalysis("Stockfish 19 " + version + " timed out while loading."), full ? 180000 : 60000);
+    evaluation.textContent = "Loading " + version + "…";
+    timeout = setTimeout(() => stopAnalysis(version + " timed out while loading."), full ? 180000 : 60000);
     worker.onerror = worker.onmessageerror = () => { if (worker === engine) unavailable(); };
     worker.onmessage = ({data}) => {
       if (worker !== engine) return;

@@ -158,7 +158,7 @@ function board(root,card,check){
   const answers=card.answers.map(a=>label(card.fen,a));
   node(details,'strong',(answers.length>1?'Accepted moves · ':'Solution · ')+answers.join(', '));
   node(details,'p',card.why);
-  if(card.reply)node(details,'p','Stockfish line · '+card.reply);
+  if(card.reply)node(details,'p','Crownforge line · '+card.reply);
   if(!check)action(choices,'Played · '+card.played,()=>showLine(card.chosen));
   for(const a of card.answers)action(choices,label(card.fen,a),()=>showLine(a));
   action(choices,'Reset board',()=>{game.load(card.fen);paint()});

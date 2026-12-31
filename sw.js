@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "352";
+const cacheName = prefix + "360";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -9,9 +9,19 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 // Only these exact static URLs are eligible for caching. The install list is
 // much smaller than this manifest. Never infer cacheability from an extension.
 const files = [
+  "src/coaching/member.js","src/coaching/coach.css","src/coaching/reviewPanel.js","src/coaching/client.js",
+  "src/coaching/personalPuzzles.js","src/coaching/puzzleDialog.js","comeback/hints.mjs",
+  "src/engine/variationSearch.js","src/engine/engineAdapter.js?practice","src/engine/engineWorker.js",
+  "src/engine/wasm/gma_engine.js","src/engine/wasm/gma_engine_bg.wasm",
+  "src/engine/wasm/snippets/gma-engine-7c5076d9f389886c/inline0.js",
+  "src/engine/release.js","src/engine/engineAdapter.js?postgame","src/engine/telemetry.js",
+  "src/engine/engineAdapter.js?diagnostics","src/engine/adminStats.js","src/engine/coachRoom.js",
+  "src/engine/smpPool.js","src/engine/smpHelper.js",
+  "src/engine/sharedTable.js","src/engine/syzygy.js","src/engine/wasm/gma_shared.wasm",
+  "quick/coachBoard.js","quick/coaches.css",
   "quick/drills338.js",
   "academy-shell.html", "quick/home.js", "quick/site.css", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
-  "gm-stockfish.js", "src/engine/engineAdapter.js", "src/engine/variations.js", "src/engine/evaluationLog.js",
+  "crownforge.js", "src/engine/engineAdapter.js", "src/engine/variations.js", "src/engine/evaluationLog.js",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
   "home268.css?v=317", "home268.js?v=335", "academy269.css?v=274", "workspace269.css?v=345", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",
@@ -44,8 +54,7 @@ const files = [
   "assets/d.tsv", "assets/e.tsv", "assets/flags-LICENSE.txt",
   "assets/lucide-LICENSE.txt", "assets/packs97/index.json?v=97", "assets/practice90.json",
   "assets/problems.json", "assets/review86.png?v=317",
-  "assets/sf19/stockfish-19-lite-single.js", "assets/sf19/stockfish-19-lite-single.wasm",
-  "assets/sf19/stockfish-19-single.js", "assets/sf19/stockfish-19-single.wasm",
+  "src/engine/uciWorker.js", "src/engine/uci.js", "src/engine/practiceWorker.js",
   "base122.css?v=317",
   "board-colors.js?v=234", "boards.js?v=185",
   "books.js?v=65", "campaign-clock.js", "catalog.js?v=76",
@@ -59,7 +68,7 @@ const files = [
   "desk.js?v=66", "dna97.js?v=170",
   "double97.js?v=99", "duel113.js?v=125", "entry.js?v=206",
   "experience85.js?v=170", "extra97.js?v=97", "features123.css?v=317",
-  "gallery.js?v=123", "games78.js?v=284", "ghost99.js?v=99",
+  "gallery.js?v=123", "games78.js?v=284",
   "growth115.js?v=185", "guess88.js?v=123", "health123.js?v=123", "vitals282.mjs", "assets/web-vitals282.mjs",
   "highlights123.js?v=123", "history80.js?v=123", "hub.js?v=125",
   "index.html", "insights85.js?v=170", "review-sample195.js", "journal84.js?v=123",
@@ -72,7 +81,7 @@ const files = [
   "openings.js?v=206", "opponent88.js?v=123", "personal84.js?v=185",
   "pgn123.js?v=123", "pieces.js?v=318", "player113.js?v=125",
   "players.js?v=170", "positions113.js?v=113",
-  "posters.js?v=91", "premove.js?v=139", "premove.js?v=238", "practice-bot139.js?v=177", "practice-history177.js", "handoff280.js?v=284", "practice-entry167.js?v=196", "adaptive172.js", "previous97.js?v=170",
+  "posters.js?v=91", "premove.js?v=139", "premove.js?v=238", "practice-history177.js", "handoff280.js?v=284", "practice-entry167.js?v=196", "adaptive172.js", "previous97.js?v=170",
   "profile-storage.js?v=109", "profile68.js?v=125", "profiles124.js?v=170",
   "push118.js?v=128", "puzzle-analysis97.css?v=97", "puzzle-analysis97.js?v=97",
   "puzzle-coordinates121.css?v=121", "puzzle-flow97.js?v=156", "puzzle-log99.js?v=170",

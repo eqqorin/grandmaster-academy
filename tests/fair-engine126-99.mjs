@@ -33,12 +33,12 @@ test("short games and invalid records never start an engine",async t=>{
 class Fake {
   at=0;
   postMessage(line) {
-    if(line==="uci"){this.send("id name Stockfish 19 Lite WASM");this.send("uciok");}
+    if(line==="uci"){this.send("id name Crownforge WASM");this.send("uciok");}
     if(line==="isready")this.send("readyok");
     if(line.startsWith("position startpos moves ")){
       this.board=new Chess();for(const move of line.slice("position startpos moves ".length).trim().split(" ").filter(Boolean))this.board.move(move);
     }
-    if(line==="go depth 9")this.go();
+    if(line==="go depth 4")this.go();
   }
   send(data){queueMicrotask(()=>this.onmessage?.({data}));}
   terminate(){}
@@ -59,8 +59,8 @@ test("only comparable, full-depth choices enter the denominator for each color",
       const alternative=this.board.moves({verbose:true}).find(m=>m.lan!==played&&(!previous?.captured||m.to!==previous.to)).lan;
       const top=match?played:alternative;
       this.send("info depth 8 multipv 1 score cp 400 pv a7a5");
-      this.send("info depth 9 multipv 1 score "+best+" pv "+top);
-      this.send("info depth 9 multipv 2 score "+second+" pv "+(match?alternative:played));
+      this.send("info depth 4 multipv 1 score "+best+" pv "+top);
+      this.send("info depth 4 multipv 2 score "+second+" pv "+(match?alternative:played));
       this.send("bestmove "+top);
     }
     terminate(){stopped=true;}
@@ -91,12 +91,12 @@ test("abort and missing MultiPV data both terminate the worker",async t=>{
   assert.equal(stopped,2);
 });
 
-test("bundled Stockfish accepts MultiPV review of both sides in a worker",async t=>{
+test("bundled Crownforge accepts MultiPV review of both sides in a worker",async t=>{
   let terminated=false;
   install(t,class {
     constructor(url) {
-      assert.match(url.pathname,/\/assets\/sf19\/stockfish-19-lite-single\.js$/);
-      this.worker=spawn(process.execPath,[fileURLToPath(url)],{stdio:["pipe","pipe","inherit"]});
+      assert.match(url.pathname,/\/src\/engine\/uciWorker\.js$/);
+      this.worker=spawn(process.execPath,[fileURLToPath(new URL("./uci-stdin.mjs",import.meta.url))],{stdio:["pipe","pipe","inherit"]});
       createInterface({input:this.worker.stdout}).on("line",data=>this.onmessage?.({data}));
       this.worker.on("error",e=>this.onerror?.(e));
     }
@@ -104,8 +104,8 @@ test("bundled Stockfish accepts MultiPV review of both sides in a worker",async 
     terminate(){terminated=true;this.worker.kill();}
   });
   const r=await analyze126(moves.slice(0,24));
-  assert.equal(r.depth,9);
-  assert.equal(r.engine,"stockfish-19.0.2-lite-single");
+  assert.equal(r.depth,4);
+  assert.equal(r.engine,"crownforge-nnue");
   assert.equal(terminated,true);
   for(const side of [r.white,r.black]){
     assert.equal(side.sampled,2);
@@ -114,7 +114,7 @@ test("bundled Stockfish accepts MultiPV review of both sides in a worker",async 
 });
 
 test("the scanner refuses an unrecognized or missing engine ID",async t=>{
-  for(const id of ["","id name Stockfish 10","id name Stockfish 19 WASM"]){
+  for(const id of ["","id name Crownforge 10","id name Crownforge 19 WASM"]){
     let closed=false;
     install(t,class extends Fake {
       postMessage(line) {
@@ -134,8 +134,8 @@ test("an illegal engine PV cannot become a fair-play signal",async t=>{
     go(){
       const legal=this.board.moves({verbose:true})[0].lan;
       const illegal=["a1a8","h1h8","a8a1","h8h1"].find(m=>!this.board.moves({verbose:true}).some(l=>l.lan===m));
-      this.send("info depth 9 multipv 1 score cp 110 pv "+legal);
-      this.send("info depth 9 multipv 2 score cp 0 pv "+illegal);
+      this.send("info depth 4 multipv 1 score cp 110 pv "+legal);
+      this.send("info depth 4 multipv 2 score cp 0 pv "+illegal);
       this.send("bestmove "+legal);
     }
     terminate(){stopped=true}
@@ -149,8 +149,8 @@ test("legal root with illegal continuation cannot contribute evidence",async t=>
   install(t,class extends Fake {
     go(){
       const [a,b]=this.board.moves({verbose:true});
-      this.send("info depth 9 multipv 1 score cp 120 pv "+a.lan+" a1a1");
-      this.send("info depth 9 multipv 2 score cp 0 pv "+b.lan);
+      this.send("info depth 4 multipv 1 score cp 120 pv "+a.lan+" a1a1");
+      this.send("info depth 4 multipv 2 score cp 0 pv "+b.lan);
       this.send("bestmove "+a.lan);
     }
     terminate(){stopped=true;}
@@ -161,7 +161,7 @@ test("legal root with illegal continuation cannot contribute evidence",async t=>
 test("exact-depth evidence requires a score and syntactically valid variation",async t=>{
   for(const broken of ["score cp 120","score cp 120 pv invalid","pv b1d2"]){
     install(t,class extends Fake {
-      go(){this.send("info depth 9 multipv 1 "+broken);this.send("bestmove b1d2")}
+      go(){this.send("info depth 4 multipv 1 "+broken);this.send("bestmove b1d2")}
     });
     await assert.rejects(analyze126(moves),/Invalid engine comparison/);
   }

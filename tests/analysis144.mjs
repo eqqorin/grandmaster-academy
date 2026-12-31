@@ -11,23 +11,23 @@ import {mountAnalysis,variationSteps,comparisonLabel} from '../analysis144.js';
 import {nextBoardIndex,boardTiles,squareContent,positionReadout} from '../board-access144.js';
 
 const start=new Chess().fen();
-const a='info depth 8 seldepth 11 multipv 1 score cp 47 nodes 100 pv e2e4 e7e5';
-const b='info depth 8 multipv 2 score cp 24 pv d2d4 d7d5';
+const a='info depth 4 seldepth 11 multipv 1 score cp 47 nodes 100 pv e2e4 e7e5';
+const b='info depth 4 multipv 2 score cp 24 pv d2d4 d7d5';
 test('positions have complete, unique, same-depth legal engine variations',()=>{
   const rows=[analysisInfo(a,2),analysisInfo(b,2)];
   const valid=verifyGroup(start,rows,2);
-  assert.equal(valid.depth,8);assert.deepEqual(valid.lines[0].san,['e4','e5']);
+  assert.equal(valid.depth,4);assert.deepEqual(valid.lines[0].san,['e4','e5']);
   assert.equal(scoreLabel(valid.lines[0],'w'),'+0.47');
   assert.equal(scoreLabel({kind:'mate',value:-3},'b'),'White mates in 3');
   assert.equal(analysisInfo(a.replace('cp 47','cp 47 lowerbound'),2),null);
   assert.equal(analysisInfo(a.replace('e2e4','bad'),2),null);
-  assert.equal(verifyGroup(start,[rows[0],{...rows[1],depth:9}],2),null);
+  assert.equal(verifyGroup(start,[rows[0],{...rows[1],depth:5}],2),null);
   assert.equal(verifyGroup(start,[rows[0],{...rows[1],pv:['e2e4']}],2),null);
   assert.equal(verifyGroup(start,[rows[0],{...rows[1],pv:['e2e5']}],2),null);
 });
 class Fake{
   stopped=false;
-  constructor(lines,options={}){this.lines=lines;this.name=options.name||'Stockfish 19 Lite WASM';this.sent=[]}
+  constructor(lines,options={}){this.lines=lines;this.name=options.name||'Crownforge WASM';this.sent=[]}
   postMessage(msg){
     this.sent.push(msg);
     if(msg==='uci'){this.send('id name '+this.name);this.send('uciok')}
@@ -38,17 +38,17 @@ class Fake{
   terminate(){this.stopped=true}
 }
 test('compact adapter returns a side-to-move score and a complete, legal UCI line',async()=>{
-  const run=(fen,lines,options={})=>evaluatePosition(fen,{depth:8,workerFactory:()=>new Fake(lines),...options});
+  const run=(fen,lines,options={})=>evaluatePosition(fen,{depth:4,workerFactory:()=>new Fake(lines),...options});
   assert.deepEqual(await run(start,[a,'bestmove e2e4 ponder e7e5']),{
     bestMove:'e2e4',scoreCp:47,pv:['e2e4','e7e5']
   });
   const game=new Chess();game.move('e4');
-  const black='info depth 8 score cp -25 pv e7e5 g1f3';
+  const black='info depth 4 score cp -25 pv e7e5 g1f3';
   assert.deepEqual(await run(game.fen(),[black,'bestmove e7e5']),{
     bestMove:'e7e5',scoreCp:-25,pv:['e7e5','g1f3']
   });
   const mate='7k/5Q2/6K1/8/8/8/8/8 w - - 0 1';
-  assert.deepEqual(await run(mate,['info depth 8 score mate 1 pv f7f8','bestmove f7f8']),{
+  assert.deepEqual(await run(mate,['info depth 4 score mate 1 pv f7f8','bestmove f7f8']),{
     bestMove:'f7f8',scoreCp:null,pv:['f7f8']
   });
   assert.deepEqual(await run('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',[]),{bestMove:null,scoreCp:null,pv:[]});
@@ -66,7 +66,7 @@ test('only final opted-in labels use authenticated RPC, with no game or actor me
     posts.push(JSON.parse(init.body));
     return Response.json(true);
   });
-  const result=await searchLines(start,{depth:8,count:2,workerFactory:()=>new Fake([a,b,'bestmove e2e4'])});
+  const result=await searchLines(start,{depth:4,count:2,workerFactory:()=>new Fake([a,b,'bestmove e2e4'])});
   const contribute=data=>logEvaluation(data,async()=>'fixture');
   assert.equal(posts.length,0);
   for(const patch of [{timedOut:true},{complete:false},{terminal:'Draw'},{lines:[]}]){
@@ -76,27 +76,27 @@ test('only final opted-in labels use authenticated RPC, with no game or actor me
   assert.equal(posts.length,0);
   assert.equal(await submitEvaluation({...result,title:'private',gameId:42},contribute),true);
   assert.deepEqual(posts,[{p_fen:start,p_best_move:'e2e4',p_score_cp:47,p_mate_in:null,
-    p_pv:['e2e4','e7e5'],p_engine:'Stockfish 19 Lite',p_depth:8,p_multi_pv:2}]);
+    p_pv:['e2e4','e7e5'],p_engine:'Crownforge',p_depth:4,p_multi_pv:2}]);
   const mate='7k/5Q2/6K1/8/8/8/8/8 w - - 0 1';
-  const compact=await evaluatePosition(mate,{depth:8,contribute,
-    workerFactory:()=>new Fake(['info depth 8 score mate 1 pv f7f8','bestmove f7f8'])});
+  const compact=await evaluatePosition(mate,{depth:4,contribute,
+    workerFactory:()=>new Fake(['info depth 4 score mate 1 pv f7f8','bestmove f7f8'])});
   assert.equal(compact.scoreCp,null);
   assert.equal(posts[1].p_score_cp,null);
   assert.equal(posts[1].p_mate_in,1);
   assert.equal(await submitEvaluation(result,()=>{throw Error('offline')}),false);
-  const failed=await evaluatePosition(start,{depth:8,workerFactory:()=>new Fake([a,'bestmove e2e4']),
+  const failed=await evaluatePosition(start,{depth:4,workerFactory:()=>new Fake([a,'bestmove e2e4']),
     contribute:async()=>{throw Error('offline')}});
   assert.equal(failed.scoreCp,47);
 });
 
 test('selects a verified complete set and refuses mixed depths or invalid bestmove',async()=>{
-  let worker=new Fake([a,b,a.replace('depth 8','depth 9'),'bestmove e2e4']);
-  const r=await searchLines(start,{depth:9,count:2,workerFactory:()=>worker});
-  assert.equal(r.complete,false);assert.equal(r.depth,8);assert.equal(r.lines.length,2);
+  let worker=new Fake([a,b,a.replace('depth 4','depth 5'),'bestmove e2e4']);
+  const r=await searchLines(start,{depth:5,count:2,workerFactory:()=>worker});
+  assert.equal(r.complete,false);assert.equal(r.depth,4);assert.equal(r.lines.length,2);
   assert(worker.stopped);assert(worker.sent.includes('setoption name MultiPV value 2'));
   for(const lines of [[a,'bestmove e2e4'],[a,b,'bestmove a2a3'],[a,b.replace('d2d4','e2e4'),'bestmove e2e4']]){
     worker=new Fake(lines);
-    await assert.rejects(searchLines(start,{depth:8,count:2,workerFactory:()=>worker}),/No complete verified/);
+    await assert.rejects(searchLines(start,{depth:4,count:2,workerFactory:()=>worker}),/No complete verified/);
     assert(worker.stopped);
   }
 });
@@ -108,13 +108,13 @@ test('abort, timeout and unsupported engine are handled honestly',async()=>{
   const r=await searchLines(start,{count:2,depth:12,timeout:20,workerFactory:()=>worker});
   assert.equal(r.timedOut,true);assert.equal(r.complete,false);assert(worker.stopped);
   worker=new Fake([],{name:'Other'});
-  await assert.rejects(searchLines(start,{workerFactory:()=>worker}),/Unexpected Stockfish/);
+  await assert.rejects(searchLines(start,{workerFactory:()=>worker}),/Unexpected Crownforge/);
   assert(worker.stopped);
   const result=await searchLines('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',{workerFactory:()=>assert.fail('terminal should not start worker')});
   assert.equal(result.terminal,'Checkmate');
 });
 test('worker startup, handshake and dispatch failures settle immediately',async()=>{
-  const failed=/Stockfish could not load or communicate/;
+  const failed=/Crownforge could not load or communicate/;
   await assert.rejects(searchLines(start,{workerFactory:()=>{throw Error('Worker unavailable')}}),failed);
   for(const command of ['uci','setoption name MultiPV','isready','position fen','go depth']){
     const worker=new Fake([a,b,'bestmove e2e4']);
@@ -125,7 +125,7 @@ test('worker startup, handshake and dispatch failures settle immediately',async(
   }
   const worker=new Fake([a,b,'bestmove e2e4']);
   worker.terminate=()=>{throw Error('Already terminated')};
-  const result=await searchLines(start,{count:2,depth:8,workerFactory:()=>worker});
+  const result=await searchLines(start,{count:2,depth:4,workerFactory:()=>worker});
   assert(result.complete);assert.equal(worker.onmessage,null);
 });
 test('keyboard uses visual board orientation, edges and actual native focus order',()=>{
@@ -139,19 +139,19 @@ test('keyboard uses visual board orientation, edges and actual native focus orde
   assert.equal(nextBoardIndex(28,'End',true),63);
   assert.equal(nextBoardIndex(28,'Enter'),null);
 });
-if(process.argv.includes('--real'))test('bundled Stockfish Lite and Full return verified alternatives',async()=>{
+if(process.argv.includes('--real'))test('bundled Crownforge searches return verified alternatives',async()=>{
   for(const full of [false,true]){
     let ended=false;
     const factory=url=>{
-      assert.match(url.pathname,/stockfish-19-(?:lite-)?single\.js$/);
-      const processWorker=spawn(process.execPath,[fileURLToPath(url)],{stdio:['pipe','pipe','inherit']});
+      assert.match(url.pathname,/uciWorker\.js$/);
+      const processWorker=spawn(process.execPath,[fileURLToPath(new URL("./uci-stdin.mjs",import.meta.url))],{stdio:['pipe','pipe','inherit']});
       const wrapper={postMessage:m=>processWorker.stdin.write(m+'\n'),terminate:()=>{ended=true;processWorker.kill()}};
       createInterface({input:processWorker.stdout}).on('line',data=>wrapper.onmessage?.({data}));
       processWorker.on('error',e=>wrapper.onerror?.(e));
       return wrapper;
     };
-    const result=await searchLines(start,{full,depth:6,count:3,workerFactory:factory,timeout:90000});
-    assert.equal(result.lines.length,3);assert(result.depth>=6);assert(result.complete);assert(ended);
+    const result=await searchLines(start,{full,depth:4,count:3,workerFactory:factory,timeout:90000});
+    assert.equal(result.lines.length,3);assert(result.depth>=4);assert(result.complete);assert(ended);
   }
 });
 
@@ -290,10 +290,10 @@ test('one mobile worker, warm reuse, cancellation, stale replies and hidden queu
   const scope={navigator:{userAgent:'iPhone'},document:{baseURI:'https://academy.test/',hidden:false,addEventListener:on},
     window:{addEventListener:on},location:{origin:'https://academy.test'},Worker:FakeWorker,
     URL,DOMException,queueMicrotask,setTimeout,clearTimeout};
-  runInNewContext(readFileSync(new URL('../gm-stockfish.js',import.meta.url),'utf8'),scope);
-  const engine=scope.gmStockfish;
+  runInNewContext(readFileSync(new URL('../crownforge.js',import.meta.url),'utf8'),scope);
+  const engine=scope.gmCrownforge;
   const startJob=()=>{
-    const job=engine.open('./assets/sf19/stockfish-19-lite-single.js');
+    const job=engine.open('./src/engine/uciWorker.js');
     job.postMessage('uci');
     return job;
   };
@@ -308,7 +308,7 @@ test('one mobile worker, warm reuse, cancellation, stale replies and hidden queu
   assert.ok(commands.includes('setoption name Hash value 16'));
   assert.ok(commands.includes('setoption name Threads value 1'));
   first.postMessage('go depth 18 searchmoves h5f7');
-  assert.equal(commands.at(-1),'go depth 15 searchmoves h5f7');
+  assert.equal(commands.at(-1),'go depth 5 searchmoves h5f7');
   w.say('bestmove h5f7');
   first.terminate();
   await Promise.resolve();
@@ -322,7 +322,7 @@ test('one mobile worker, warm reuse, cancellation, stale replies and hidden queu
   w.say('uciok');
   assert.equal(delivered,2);
   second.postMessage('go movetime 700');
-  assert.equal(commands.at(-1),'go depth 15 movetime 700');
+  assert.equal(commands.at(-1),'go depth 5 movetime 700');
   const third=startJob(), fourth=startJob();
   second.terminate();
   await Promise.resolve();

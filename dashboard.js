@@ -191,13 +191,13 @@ function recommend() {
   const action = el("recAction78");
   const [bot,name,style]=dailyBot124();
   el("recommend78").dataset.bot124=active||row?"":bot;
-  el("recHeading78").textContent = active ? "Current Game" : row?"Opponent spotlight":"Daily opponent";
+  el("recHeading78").textContent = active ? "Current Game" : row?"Opponent spotlight":"Practice";
   el("recName78").textContent = active ? "Play Online" : row?.handle || (row ? "Open search" : name);
   el("recClock78").textContent = active ? "Return to your game or invitation" :
     row ? [pool(row.seconds,row.inc),row.rated?"Rated":"Casual",formatClock(row.seconds,row.inc)].join(" · ") :
     style;
-  el("recTag78").textContent = active ? "Online" : row ? "In queue" : "Bot · Unrated";
-  action.textContent = active ? "Open Game" : row ? "Set Clock" : "Challenge Bot";
+  el("recTag78").textContent = active ? "Online" : row ? "In queue" : "Unrated";
+  action.textContent = active ? "Open Game" : row ? "Set Clock" : "Play Crownforge";
   action.onclick = () => {
     if (active) return page("online");
     if (!row) return window.playBoss124?.(bot);

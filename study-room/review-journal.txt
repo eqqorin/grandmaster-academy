@@ -11,7 +11,7 @@ The most useful line is often the first one that contradicts what you
 expected. Start from that surprise.
 
 Stop one move before a large evaluation change. Write your intended move
-and the reply you expected. Reveal Stockfish’s reply. If it is a check you
+and the reply you expected. Reveal Crownforge’s reply. If it is a check you
 missed, practice scanning checks. If you saw it but judged the resulting
 position incorrectly, practice comparing the endings instead.
 

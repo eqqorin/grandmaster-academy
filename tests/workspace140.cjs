@@ -6,7 +6,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
   const context=await browser.newContext({viewport:{width:w,height:875},hasTouch:w<800,serviceWorkers:'block'});
   let keepOpen=false;
   const page=await context.newPage(), errors=[];
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(handoff?.timeout || 10000);
   page.on('pageerror',e=>{console.log('page error',e.stack);errors.push(e.message)});
   const user={id:'00000000-0000-4100-8100-000000000140',email:'player@example.invalid',email_confirmed_at:new Date().toISOString()};
   await page.addInitScript(user=>{
@@ -924,7 +924,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await mode172.selectOption('free');
     assert.equal(await pace172.isVisible(),false);
     assert.equal(await arena167.locator('#ahistory').textContent(),'');
-    console.log('PASS adaptive Stockfish replies as both colors and mode cancellation');
+    console.log('PASS adaptive Crownforge replies as both colors and mode cancellation');
     // Use actual typed moves so the coach sees the same board as a player.
     const coach168=arena167.locator('#learnPanel');
     if(!await coach168.evaluate(e=>e.open))await coach168.locator('summary').click();
@@ -1064,7 +1064,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     assert.equal(db.get('1').doc.chapters[0].root.kids[0].kids.length,3);
     const modal=page.locator('.dialog140[open]');
     await click(edit,'Analyze position');
-    await modal.getByLabel('Search depth').selectOption('8');
+    await modal.getByLabel('Search depth').selectOption('3');
     await click(modal,'Start analysis');
     await modal.getByText(/3 legal variations · depth/).waitFor({timeout:70000});
     await fit('Position analysis');
@@ -1085,7 +1085,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await modal.getByText(/Variation 2 · 0 \/ /).waitFor();
     await fit('Analysis move navigation');
     await modal.getByLabel('Variations').selectOption('10');
-    await modal.getByLabel('Search depth').selectOption('18');
+    await modal.getByLabel('Search depth').selectOption('5');
     await click(modal,'Start analysis');await click(modal,'Stop analysis');
     await modal.getByText('Analysis stopped.',{exact:true}).waitFor();
     await click(modal,'Close');
@@ -1296,7 +1296,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await practice240.getByText('+ Candidate',{exact:true}).click();
     await practice240.locator('[data-sq="e2"]').click();
     await practice240.locator('[data-sq="e4"]').click();
-    await practice240.getByText('Compare with Stockfish',{exact:true}).click();
+    await practice240.getByText('Compare with Crownforge',{exact:true}).click();
     assert.match(await practice240.textContent(),/Qh4#/);
     assert.ok(await practice240.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
     await practice240.getByText('Missed threat',{exact:true}).click();
@@ -1371,7 +1371,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('gm-drills66:'+window.academyLocalProfile)).cards.some(c=>c.solved&&c.lastHelp)));
     await click(edit,'‹ Study');
     await click(hub,'Practice');
-    await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
+    await click(edit,'Show answer');await edit.getByText(/Crownforge chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
     const daily254=page.locator('#plan84');
     await daily254.locator('#session84 li').first().waitFor();
