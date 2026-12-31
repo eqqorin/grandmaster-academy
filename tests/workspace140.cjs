@@ -383,7 +383,20 @@ async function check(browser,w,homeOnly=false,handoff=null){
           }
           await page.setViewportSize({width,height});
         }
-        if(width===390||width===1024)await require("./member269.cjs")(page,assert);
+        if(width===390||width===1024){
+          await require("./member269.cjs")(page,assert);
+          await page.locator('#clubEntry346').click();
+          const club=page.locator('#club346');
+          await club.waitFor({state:"visible"});
+          assert.equal(await club.locator('[data-fast] button').count(),3);
+          assert.ok(await club.evaluate(d=>d.scrollWidth<=d.clientWidth+1 && d.getBoundingClientRect().right<=innerWidth+1));
+          await club.locator('input').check();
+          assert.match(await page.locator('#start78').innerText(),/One-tap on/);
+          await club.locator('input').uncheck();
+          await club.locator('[data-close]').click();
+          assert.equal(queuedClock,null);
+          await page.evaluate(()=>window.scrollTo(0,0));
+        }
         if(width<=720){
           assert.deepEqual(await page.locator('.royal-bottom button').allTextContents(),['Play','Learn','Train','Compete & Analyze']);
           assert.ok(await page.locator('.royal-bottom [data-destination=study]').isVisible());

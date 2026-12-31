@@ -467,6 +467,11 @@ h1 em {
   background: radial-gradient(#e4543f, #ffc191);
 }
 #board .dest span:before {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-sizing: border-box;
   content: '';
   position: absolute;
   border-radius: 50%;

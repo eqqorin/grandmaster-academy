@@ -119,6 +119,8 @@ clockForm.onkeydown = event => {
     custom.focus();
   }
 };
+// The normal picker never queues on selection unless explicitly enabled for this visit.
+let instantCasual = false;
 const presets = [];
 for(const [label,slots] of Object.entries(clockGroups)){
   const row=document.createElement("div"), title=document.createElement("strong");
@@ -136,7 +138,12 @@ for(const [label,slots] of Object.entries(clockGroups)){
     button.textContent=s>=86400?s/86400+"d":s===30?"30s":s/60+(i?"+"+i:"");
     button.title=label+" · "+formatClock(s,i);
     button.setAttribute("aria-label",button.title);
-    button.onclick=()=>selectClock(s,i);
+    button.onclick=event=>{
+      selectClock(s,i);
+      if(event.isTrusted && instantCasual && mode.value==="casual" && s<86400 &&
+         signedIn() && !active && !window.inMatch && homeVisible() && navigator.onLine)
+        quickStart(s,false,i,false);
+    };
     presets.push([button,s,i]);
     row.append(button);
   }
@@ -158,6 +165,13 @@ function setClock(seconds,inc=increment) {
   el("start78").textContent = active ? "Return to Game" : guest ? "Sign in to play online" : rated ? "Find rated opponent" : "Find opponent";
   el("start78").title = active ? "Return to your current game" : (rated?"Rated":"Casual")+" · "+duration;
   el("friend78").title = "Private, unrated invitation · " + duration;
+  const instant=instantCasual&&!active&&!rated&&!guest;
+  times.classList.toggle("instant346",instant);
+  if(instant)el("start78").textContent="Find opponent · One-tap on";
+  for(const [button,s,i] of presets){
+    const label=button.title;
+    button.setAttribute("aria-label",instant && s<86400?"Find casual opponent · "+label:label);
+  }
   recommend();
 }
 mode.onchange=()=>setClock(clock);
@@ -455,12 +469,43 @@ window.addEventListener("save85", () => {
     piece.replaceWith(window.academyPiece(4));
 });
 identity();
+const clubEntry=el("dashboard62").querySelector('.links78 [data-go="online"]');
+if (clubEntry && signedIn()) {
+  // Replace the shortcut without inheriting its router listener. All modes is also in the lobby.
+  const trigger=clubEntry.cloneNode(true);
+  trigger.removeAttribute("data-go");
+  trigger.id="clubEntry346";
+  trigger.title="Open searches and private challenges";
+  trigger.setAttribute("aria-haspopup","dialog");
+  trigger.lastChild.textContent="Lobby";
+  clubEntry.replaceWith(trigger);
+  trigger.onclick=async()=>{
+    if(active || window.inMatch)return page("online");
+    if(!navigator.onLine)return page("online");
+    const owner=window.academyLocalProfile;
+    trigger.disabled=true;
+    try {
+      const {openClub}=await import("./club346.js");
+      if(!homeVisible()||owner!==window.academyLocalProfile||!signedIn())return;
+      openClub({el, rpc, quickStart, formatClock, pool,
+        state:()=>({active,player,named,clock,increment,instantCasual}),
+        toggle:value=>{
+          instantCasual=value;
+          setClock(clock);
+        }
+      });
+    } catch {
+      if(homeVisible() && signedIn() && owner===window.academyLocalProfile)page("online");
+    } finally { trigger.disabled=false; }
+  };
+}
 setClock(clock);
 window.addEventListener("visit",({detail})=>{
   if (detail==="online" || detail==="account") refreshed=0;
   if (detail==="home") queueMicrotask(()=>reloadHome());
 });
 window.addEventListener("identityChanged",()=>{
+  instantCasual=false;
   ++generation;
   gameCache.clear();
   identity();

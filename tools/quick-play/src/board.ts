@@ -76,6 +76,7 @@ export class Board {
   chess!: Chess
   selected?: Square
   drag?: Drag
+  released?: { x: number; y: number; time: number }
   allowed = false
   flipped = false
   onmove: (move: string) => void
@@ -100,7 +101,13 @@ export class Board {
     el.addEventListener('lostpointercapture', (e) => this.release(e))
     el.addEventListener('keydown', (e) => this.keys(e))
     el.addEventListener('click', (e) => {
+      // Chromium can follow pointerup with a zero-detail touch click.
+      // Consume only the matching pointer echo, preserving virtual clicks.
+      const last = this.released
+      this.released = undefined
       if (e.detail === 0) {
+        if (last && performance.now() - last.time < 500 &&
+            Math.hypot(e.clientX - last.x, e.clientY - last.y) < 2) return
         const sq = this.square(e.target)
         if (sq) this.choose(sq)
       }
@@ -307,6 +314,7 @@ export class Board {
     const d = this.drag
     if (!d || e.pointerId !== d.id || e.timeStamp < d.start) return
     const to = this.square(document.elementFromPoint(e.clientX, e.clientY))
+    this.released = { x: e.clientX, y: e.clientY, time: performance.now() }
     this.clearDrag()
     if (to && (d.at === to || d.ghost)) this.choose(to)
     else {
