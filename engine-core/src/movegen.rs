@@ -83,7 +83,19 @@ fn slides(i: usize, occ: u64, dirs: std::ops::Range<usize>) -> u64 {
     }
     mask
 }
-fn pop(bits: &mut u64) -> usize {
+/// Non-pawn attack mask, including the first blocker.
+#[inline]
+pub(crate) fn attacks(kind: usize, from: usize, occ: u64) -> u64 {
+    match kind {
+        N => KNIGHTS[from],
+        B => slides(from, occ, 4..8),
+        R => slides(from, occ, 0..4),
+        Q => slides(from, occ, 0..8),
+        _ => KINGS[from],
+    }
+}
+
+pub(crate) fn pop(bits: &mut u64) -> usize {
     let i = bits.trailing_zeros();
     *bits &= *bits - 1;
     i as usize
@@ -163,11 +175,7 @@ impl Board {
                         }
                         t
                     }
-                    N => KNIGHTS[from],
-                    B => slides(from, occ, 4..8),
-                    R => slides(from, occ, 0..4),
-                    Q => slides(from, occ, 0..8),
-                    _ => KINGS[from],
+                    _ => attacks(kind, from, occ),
                 } & allowed;
                 while targets != 0 {
                     let to = pop(&mut targets);

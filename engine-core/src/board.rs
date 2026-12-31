@@ -18,6 +18,7 @@ pub struct Board {
     pub(crate) half: u32,
     pub(crate) full: u32,
     pub(crate) key: u64,
+    pub(crate) pawn_key: u64,
 }
 pub(crate) fn square(i: usize) -> String {
     format!("{}{}", (b'a' + (i % 8) as u8) as char, 1 + i / 8)
@@ -53,6 +54,7 @@ impl Board {
             half,
             full,
             key: 0,
+            pawn_key: 0,
         };
         let mut rows = layout.split('/');
         for rank in (0..8).rev() {
@@ -77,6 +79,9 @@ impl Board {
                     .ok_or("Invalid piece")?;
                 let bit = 1u64 << (8 * rank + file);
                 b.pieces[i / 6][i % 6] |= bit;
+                if i % 6 == P {
+                    b.pawn_key ^= crate::tt::piece(i / 6, P, 8 * rank + file);
+                }
                 b.occ[i / 6] |= bit;
                 file += 1;
             }

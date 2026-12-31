@@ -1,33 +1,350 @@
-//! Ronald Friederich's PeSTO parameters. Table rows run a8..h8 to a1..h1.
-//! https://www.chessprogramming.org/PeSTO%27s_Evaluation_Function
-use crate::Board;
+//! White-relative, linear feature extraction shared by search and the Texel tuner.
+//! PeSTO seeds by Ronald Friederich, https://www.chessprogramming.org/PeSTO%27s_Evaluation_Function
+use crate::{
+    board::*,
+    movegen::{attacks, pop},
+};
 
-const MG: [i32; 6] = [82, 337, 365, 477, 1025, 0];
-const EG: [i32; 6] = [94, 281, 297, 512, 936, 0];
+pub const MAX_PHASE: i32 = 24;
 const PHASE: [i32; 6] = [0, 1, 1, 2, 4, 0];
-const MAX_PHASE: i32 = 24;
+const FILE_A: u64 = 0x0101010101010101;
+const FILE_H: u64 = FILE_A << 7;
 
-/// Centipawns for the side to move. Promotions can raise phase above 24.
-pub fn evaluate(board: &Board) -> i32 {
-    let (mut mg, mut eg, mut phase) = (0, 0, 0);
-    for color in 0..2 {
-        let sign = if color == board.side { 1 } else { -1 };
-        let flip = if color == 0 { 56 } else { 0 };
-        for kind in 0..6 {
-            let mut pieces = board.pieces[color][kind];
-            while pieces != 0 {
-                let i = pieces.trailing_zeros() as usize ^ flip;
-                pieces &= pieces - 1;
-                mg += sign * (MG[kind] + MG_PST[kind][i] as i32);
-                eg += sign * (EG[kind] + EG_PST[kind][i] as i32);
-                phase += PHASE[kind];
+// Stable tuner ABI. Skip constant king material and impossible pawn PST rows.
+pub const MATERIAL: usize = 0;
+pub const PST: usize = MATERIAL + 5;
+pub const PASSED: usize = PST + 48 + 5 * 64;
+pub const PROTECTED: usize = PASSED + 6;
+pub const CONNECTED: usize = PROTECTED + 1;
+pub const BLOCKED: usize = CONNECTED + 1;
+pub const ISOLATED: usize = BLOCKED + 1;
+pub const DOUBLED: usize = ISOLATED + 1;
+pub const BACKWARD: usize = DOUBLED + 1;
+pub const SHIELD_GAP: usize = BACKWARD + 1;
+pub const STORM: usize = SHIELD_GAP + 1;
+pub const MOBILITY: usize = STORM + 1;
+pub const BISHOP_PAIR: usize = MOBILITY + 4;
+pub const OUTPOST: usize = BISHOP_PAIR + 1;
+pub const OPEN: usize = OUTPOST + 1;
+pub const SEMI_OPEN: usize = OPEN + 1;
+pub const SEVENTH: usize = SEMI_OPEN + 1;
+pub const RING: usize = SEVENTH + 1;
+pub const DANGER: usize = RING + 4;
+pub const COUNT: usize = DANGER + 1;
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Weight {
+    pub mg: i32,
+    pub eg: i32,
+}
+impl Weight {
+    pub const fn new(mg: i32, eg: i32) -> Self {
+        Self { mg, eg }
+    }
+    #[inline]
+    fn add(&mut self, w: Self, n: i32) {
+        self.mg += n * w.mg;
+        self.eg += n * w.eg;
+    }
+    fn tapered(self, phase: i32) -> i32 {
+        (self.mg * phase + self.eg * (MAX_PHASE - phase)) / MAX_PHASE
+    }
+}
+
+#[derive(Clone)]
+pub struct EvalParams {
+    pub weights: [Weight; COUNT],
+}
+
+const fn pst(kind: usize, sq: usize) -> usize {
+    if kind == P {
+        PST + sq - 8
+    } else {
+        PST + 48 + (kind - 1) * 64 + sq
+    }
+}
+
+pub const fn seed() -> EvalParams {
+    let mut w = [Weight::new(0, 0); COUNT];
+    let material = [(82, 94), (337, 281), (365, 297), (477, 512), (1025, 936)];
+    let mut k = 0;
+    while k < 6 {
+        if k != K {
+            w[MATERIAL + k] = Weight::new(material[k].0, material[k].1);
+        }
+        let mut i = if k == P { 8 } else { 0 };
+        while i < if k == P { 56 } else { 64 } {
+            w[pst(k, i)] = Weight::new(MG_PST[k][i] as i32, EG_PST[k][i] as i32);
+            i += 1;
+        }
+        k += 1;
+    }
+    // Ranks 2..7. Existing PeSTO pawn tables already reward advancement.
+    let bonuses = [(1, 3), (3, 6), (7, 12), (13, 23), (23, 39), (36, 61)];
+    let mut i = 0;
+    while i < 6 {
+        w[PASSED + i] = Weight::new(bonuses[i].0, bonuses[i].1);
+        i += 1;
+    }
+    w[PROTECTED] = Weight::new(8, 13);
+    w[CONNECTED] = Weight::new(6, 11);
+    w[BLOCKED] = Weight::new(-8, -16);
+    w[ISOLATED] = Weight::new(-10, -13);
+    w[DOUBLED] = Weight::new(-10, -16);
+    w[BACKWARD] = Weight::new(-9, -11);
+    w[SHIELD_GAP] = Weight::new(-8, -1);
+    w[STORM] = Weight::new(-6, -1);
+    w[MOBILITY] = Weight::new(4, 4);
+    w[MOBILITY + 1] = Weight::new(4, 4);
+    w[MOBILITY + 2] = Weight::new(2, 3);
+    w[MOBILITY + 3] = Weight::new(1, 2);
+    w[BISHOP_PAIR] = Weight::new(28, 44);
+    w[OUTPOST] = Weight::new(21, 11);
+    w[OPEN] = Weight::new(19, 11);
+    w[SEMI_OPEN] = Weight::new(10, 6);
+    w[SEVENTH] = Weight::new(15, 24);
+    w[RING] = Weight::new(3, 1);
+    w[RING + 1] = Weight::new(3, 1);
+    w[RING + 2] = Weight::new(4, 1);
+    w[RING + 3] = Weight::new(6, 2);
+    w[DANGER] = Weight::new(3, 0);
+    EvalParams { weights: w }
+}
+
+// Replace this compile-time constant with the tuner's validated output.
+include!("params.rs");
+
+#[inline]
+fn forward(mask: u64, c: usize) -> u64 {
+    if c == 0 {
+        mask << 8
+    } else {
+        mask >> 8
+    }
+}
+#[inline]
+fn adjacent(mask: u64) -> u64 {
+    ((mask & !FILE_A) >> 1) | ((mask & !FILE_H) << 1)
+}
+#[inline]
+fn ahead(sq: usize, c: usize) -> u64 {
+    if c == 0 {
+        (!0u64 << (sq & 56)) << 8
+    } else {
+        (!0u64 >> (56 - (sq & 56))) >> 8
+    }
+}
+#[inline]
+fn relative(sq: usize, c: usize) -> usize {
+    sq ^ (56 * c)
+}
+#[inline]
+fn sign(c: usize) -> i32 {
+    1 - 2 * c as i32
+}
+
+#[derive(Clone, Copy, Default)]
+struct Pawns {
+    attacks: [u64; 2],
+    passers: [u64; 2],
+}
+
+fn pawn_features(b: &Board, emit: &mut impl FnMut(usize, i32)) -> Pawns {
+    let mut info = Pawns::default();
+    for c in 0..2 {
+        info.attacks[c] = adjacent(forward(b.pieces[c][P], c));
+    }
+    for c in 0..2 {
+        let us = b.pieces[c][P];
+        let them = b.pieces[1 - c][P];
+        let s = sign(c);
+        let mut pieces = us;
+        emit(MATERIAL + P, s * us.count_ones() as i32);
+        while pieces != 0 {
+            let sq = pop(&mut pieces);
+            let bit = 1u64 << sq;
+            let file = FILE_A << (sq % 8);
+            let neighbors = adjacent(file);
+            let front = ahead(sq, c);
+            let rank = relative(sq, c) / 8;
+            emit(pst(P, relative(sq, c) ^ 56), s);
+            if us & neighbors == 0 {
+                emit(ISOLATED, s);
+            } else if us & neighbors & !front == 0
+                && forward(bit, c) & info.attacks[1 - c] != 0
+                && forward(bit, c) & (us | them) == 0
+            {
+                // No current or potential adjacent support for the advance.
+                emit(BACKWARD, s);
+            }
+            if us & file & front != 0 {
+                emit(DOUBLED, s); // one penalty per trailing pawn
+            } else if them & (neighbors | file) & front == 0 {
+                info.passers[c] |= bit;
+                emit(PASSED + rank - 1, s);
+                if info.attacks[c] & bit != 0 {
+                    emit(PROTECTED, s);
+                }
+                if adjacent(bit | forward(bit, c) | forward(bit, 1 - c)) & us != 0 {
+                    emit(CONNECTED, s);
+                }
             }
         }
     }
-    let phase = phase.min(MAX_PHASE);
-    (mg * phase + eg * (MAX_PHASE - phase)) / MAX_PHASE
+    info
 }
 
+// Fixed nonlinear basis, scaled by an independently tunable MG/EG pair.
+// Repeated hits contribute progressively more. Saturate in promoted positions.
+const DANGER_TABLE: [i32; 33] = {
+    let mut curve = [0; 33];
+    let mut i = 0;
+    while i < 33 {
+        curve[i] = ((i * i + 8) / 16) as i32;
+        i += 1;
+    }
+    curve
+};
+
+fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
+    let occ = b.occ[0] | b.occ[1];
+    let mut phase = 0;
+    for c in 0..2 {
+        let s = sign(c);
+        let us = &b.pieces[c];
+        let them = &b.pieces[1 - c];
+        let king = us[K].trailing_zeros() as usize;
+        let target = them[K].trailing_zeros() as usize;
+        let ring = attacks(K, target, occ) | them[K];
+        let safe = !(b.occ[c] | p.attacks[1 - c]);
+        // Blockades, king shelter and storms depend on non-pawn placement.
+        emit(
+            BLOCKED,
+            s * (forward(p.passers[c], c) & occ).count_ones() as i32,
+        );
+        if relative(king, c) / 8 <= 1 && matches!(king%8,0..=2|5..=7) {
+            let anchor = king.clamp((king & 56) + 1, (king & 56) + 6);
+            let first = forward((1 << anchor) | adjacent(1 << anchor), c);
+            let second = forward(first, c);
+            let third = forward(second, c);
+            let missing = first & !us[P];
+            let holes = missing.count_ones() + (forward(missing, c) & !us[P]).count_ones();
+            emit(SHIELD_GAP, s * holes as i32);
+            let storm = 3 * (them[P] & first).count_ones()
+                + 2 * (them[P] & second).count_ones()
+                + (them[P] & third).count_ones();
+            emit(STORM, s * storm as i32);
+        }
+        if us[B].count_ones() >= 2 {
+            emit(BISHOP_PAIR, s);
+        }
+        let mut pressure = 0;
+        for kind in N..=K {
+            let mut pieces = us[kind];
+            if kind != K {
+                emit(MATERIAL + kind, s * pieces.count_ones() as i32);
+            }
+            phase += PHASE[kind] * pieces.count_ones() as i32;
+            let mut mobility = 0;
+            let mut hits = 0;
+            while pieces != 0 {
+                let sq = pop(&mut pieces);
+                let rel = relative(sq, c);
+                emit(pst(kind, rel ^ 56), s);
+                if kind == K {
+                    continue;
+                }
+                let mask = attacks(kind, sq, occ);
+                mobility += (mask & safe).count_ones() as i32;
+                hits += (mask & ring).count_ones() as i32;
+                let file = FILE_A << (sq % 8);
+                if kind == N
+                    && (3..=5).contains(&(rel / 8))
+                    && p.attacks[c] & (1 << sq) != 0
+                    && them[P] & adjacent(file) & ahead(sq, c) == 0
+                {
+                    emit(OUTPOST, s);
+                }
+                if kind == R {
+                    if file & us[P] == 0 {
+                        emit(if file & them[P] == 0 { OPEN } else { SEMI_OPEN }, s);
+                    }
+                    if rel / 8 == 6 {
+                        emit(SEVENTH, s);
+                    }
+                }
+            }
+            if kind != K {
+                emit(MOBILITY + kind - N, s * mobility);
+                emit(RING + kind - N, s * hits);
+                pressure += hits * [2, 2, 3, 5][kind - N];
+            }
+        }
+        emit(DANGER, s * DANGER_TABLE[pressure.min(32) as usize]);
+    }
+    phase.min(MAX_PHASE)
+}
+
+#[derive(Clone, Copy, Default)]
+struct PawnEntry {
+    key: u64,
+    score: Weight,
+    info: Pawns,
+    valid: bool,
+}
+const SLOTS: usize = 4096;
+/// Fixed per-search cache, always bound to the compiled weights.
+pub struct Evaluator {
+    cache: Box<[PawnEntry]>,
+}
+impl Default for Evaluator {
+    fn default() -> Self {
+        Self {
+            cache: vec![PawnEntry::default(); SLOTS].into_boxed_slice(),
+        }
+    }
+}
+impl Evaluator {
+    pub fn evaluate(&mut self, b: &Board) -> i32 {
+        let entry = &mut self.cache[b.pawn_key as usize & (SLOTS - 1)];
+        if !entry.valid || entry.key != b.pawn_key {
+            let mut score = Weight::default();
+            let info = pawn_features(b, &mut |i, n| score.add(PARAMS.weights[i], n));
+            *entry = PawnEntry {
+                key: b.pawn_key,
+                score,
+                info,
+                valid: true,
+            };
+        }
+        let mut score = entry.score;
+        let phase = activity(b, entry.info, &mut |i, n| score.add(PARAMS.weights[i], n));
+        sign(b.side) * score.tapered(phase).clamp(-28000, 28000)
+    }
+}
+
+/// Uncached path for callers testing a different parameter set.
+pub fn evaluate_with(b: &Board, params: &EvalParams) -> i32 {
+    let mut score = Weight::default();
+    let mut emit = |i: usize, n| score.add(params.weights[i], n);
+    let pawns = pawn_features(b, &mut emit);
+    let phase = activity(b, pawns, &mut emit);
+    sign(b.side) * score.tapered(phase).clamp(-28000, 28000)
+}
+pub fn evaluate(b: &Board) -> i32 {
+    evaluate_with(b, &PARAMS)
+}
+
+/// White-relative coefficients. The trainer never differentiates through
+/// integer rounding or a cache populated with previous parameters.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn coefficients(b: &Board) -> ([i16; COUNT], i32) {
+    let mut features = [0i16; COUNT];
+    let mut emit = |i: usize, n: i32| features[i] += n as i16;
+    let pawns = pawn_features(b, &mut emit);
+    let phase = activity(b, pawns, &mut emit);
+    (features, phase)
+}
 #[rustfmt::skip]
 const MG_PST: [[i16; 64]; 6] = [
     [ // Pawn
@@ -149,20 +466,70 @@ const EG_PST: [[i16; 64]; 6] = [
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn score(fen: &str) -> i32 {
-        evaluate(&Board::from_fen(fen).unwrap())
+    fn board(f: &str) -> Board {
+        Board::from_fen(f).unwrap()
     }
-
+    fn features(f: &str) -> [i16; COUNT] {
+        coefficients(&board(f)).0
+    }
     #[test]
-    fn orientation_phase_and_turn() {
-        assert_eq!(
-            score("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -"),
-            0
+    fn perspective_and_phase() {
+        let start = board("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -");
+        assert_eq!(coefficients(&start).1, 24);
+        assert_eq!(evaluate(&start), 0);
+        let a = evaluate(&board("4k3/8/8/8/4P3/8/8/4K3 w - -"));
+        assert_eq!(a, -evaluate(&board("4k3/8/8/8/4P3/8/8/4K3 b - -")));
+        assert_eq!(a, evaluate(&board("4k3/8/8/4p3/8/8/8/4K3 b - -")));
+        assert!(
+            evaluate(&board("4k3/8/8/8/3K4/8/P7/8 w - -"))
+                > evaluate(&board("4k3/8/8/8/8/8/P7/K7 w - -"))
         );
-        assert_eq!(score("4k3/8/8/8/4P3/8/8/4K3 w - -"), 87);
-        assert_eq!(score("4k3/8/8/8/4P3/8/8/4K3 b - -"), -87);
-        assert_eq!(score("4k3/8/8/4p3/8/8/8/4K3 b - -"), 87);
-        assert_eq!(score("4k3/8/8/8/3N4/8/8/4K3 w - -"), (350 + 306 * 23) / 24);
-        assert!(score("4k3/8/8/8/3K4/8/P7/8 w - -") > score("4k3/8/8/8/8/8/P7/K7 w - -"));
+    }
+    #[test]
+    fn cache_tracks_only_pawns_and_matches_linear_model() {
+        let mut cache = Evaluator::default();
+        for fen in [
+            "6k1/8/3r4/3P4/2P5/8/5PPP/6K1 w - -",
+            "6k1/8/r7/3P4/2P5/8/5PPP/4K3 b - -",
+            "4k3/8/8/8/8/8/8/4K3 w - -",
+        ] {
+            let b = board(fen);
+            let (x, phase) = coefficients(&b);
+            let mut dot = Weight::default();
+            for (i, n) in x.into_iter().enumerate() {
+                dot.add(PARAMS.weights[i], i32::from(n));
+            }
+            assert_eq!(cache.evaluate(&b), evaluate(&b));
+            assert_eq!(evaluate(&b), sign(b.side) * dot.tapered(phase));
+        }
+    }
+    #[test]
+    fn structure_and_shelter() {
+        let p = features("4k3/8/3r4/3P4/2P5/8/8/6K1 w - -");
+        for id in [PROTECTED, PASSED + 3, BLOCKED] {
+            assert_eq!(p[id], 1);
+        }
+        assert_eq!(p[CONNECTED], 2);
+        assert_eq!(p[SHIELD_GAP], 6);
+        let p = features("4k3/8/8/8/P7/P7/8/4K3 w - -");
+        assert_eq!((p[DOUBLED], p[ISOLATED]), (1, 2));
+        let p = features("4k3/8/8/8/2P1p3/8/3P4/4K3 w - -");
+        assert_eq!(p[BACKWARD], 1);
+        let p = features("4k3/8/8/8/6p1/8/5PPP/6K1 w - -");
+        assert_eq!((p[SHIELD_GAP], p[STORM]), (0, 1));
+    }
+    #[test]
+    fn piece_activity() {
+        let a = features("4k3/R6p/8/3N4/2P5/8/8/2B1KB1R w - -");
+        for id in [OPEN, SEMI_OPEN, SEVENTH, BISHOP_PAIR, OUTPOST] {
+            assert_eq!(a[id], 1);
+        }
+        let b = features("4k3/R3p2p/8/3N4/2P5/8/8/2B1KB1R w - -");
+        assert_eq!(b[OUTPOST], 0);
+        let safe = features("4k3/8/8/8/3N4/8/8/4K3 w - -");
+        let unsafe_squares = features("4k3/3p4/8/8/3N4/8/8/4K3 w - -");
+        assert_eq!(safe[MOBILITY], 8);
+        assert_eq!(unsafe_squares[MOBILITY], 6);
+        assert!(features("6k1/8/6Q1/8/8/8/8/4K3 w - -")[DANGER] > 0);
     }
 }

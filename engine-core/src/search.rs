@@ -1,7 +1,7 @@
 //! Single-threaded iterative deepening. Each worker request owns its search state.
 use crate::{
     board::{B, K, N, P, Q, R},
-    eval::evaluate,
+    eval::Evaluator,
     tt::{self, Flag, TTEntry, Table},
     Board, Move,
 };
@@ -11,7 +11,7 @@ use std::sync::{
     LazyLock,
 };
 
-pub const ENGINE_ID: &str = "gma-engine-v0.3";
+pub const ENGINE_ID: &str = "gma-engine-v0.4";
 const NULL_REDUCTION: u8 = 3;
 const MAX_EXTENSIONS: u8 = 8;
 const ASPIRATION: i32 = 25;
@@ -90,6 +90,7 @@ struct Search<'a> {
     extensions: u8,
     // A hypothetical pass is a barrier for legal game history.
     null_floor: Option<usize>,
+    evaluator: Evaluator,
     table: Table,
     frames: Vec<Frame>,
     history: Box<[[i32; 4096]; 2]>,
@@ -236,6 +237,7 @@ impl<'a> Search<'a> {
             limit,
             nodes: 0,
             repetitions: 0,
+            evaluator: Evaluator::default(),
             table: Table::new(),
             frames: (0..=MAX_PLY).map(|_| Frame::default()).collect(),
             history: Box::new([[0; 4096]; 2]),
@@ -345,7 +347,7 @@ impl<'a> Search<'a> {
             return Some(if first_legal(b).is_none() {
                 terminal(b, ply)
             } else if ply == MAX_PLY && b.half < 100 && !dead_position(b) {
-                evaluate(b)
+                self.evaluator.evaluate(b)
             } else {
                 0
             });
@@ -403,7 +405,7 @@ impl<'a> Search<'a> {
             && self.null_floor.is_none()
             && beta.abs() < MATE_BOUND
             && b.has_non_pawn_material()
-            && evaluate(b) >= beta
+            && self.evaluator.evaluate(b) >= beta
             && first_legal(b).is_some()
         {
             self.null_floor = Some(self.path.len());
@@ -508,7 +510,7 @@ impl<'a> Search<'a> {
             if first_legal(b).is_none() {
                 return Some(0);
             }
-            best = evaluate(b);
+            best = self.evaluator.evaluate(b);
             if best >= beta {
                 return Some(best);
             }
@@ -620,7 +622,7 @@ fn bounded_search(
     let mut score = if pv.is_empty() {
         terminal(&b, 0)
     } else {
-        evaluate(&b)
+        state.evaluator.evaluate(&b)
     };
     if pv.is_empty() || b.half >= 100 || dead_position(&b) {
         if !pv.is_empty() {

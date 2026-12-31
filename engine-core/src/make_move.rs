@@ -50,7 +50,11 @@ impl Board {
             for (kind, bits) in self.pieces[enemy].iter_mut().enumerate() {
                 if *bits & capture != 0 {
                     *bits ^= capture;
-                    self.key ^= tt::piece(enemy, kind, capture.trailing_zeros() as usize);
+                    let removed = tt::piece(enemy, kind, capture.trailing_zeros() as usize);
+                    self.key ^= removed;
+                    if kind == P {
+                        self.pawn_key ^= removed;
+                    }
                     break;
                 }
             }
@@ -58,7 +62,15 @@ impl Board {
         self.pieces[c][m.kind] ^= from;
         let placed = if m.promote == 0 { m.kind } else { m.promote };
         self.pieces[c][placed] |= to;
-        self.key ^= tt::piece(c, m.kind, m.from) ^ tt::piece(c, placed, m.to);
+        let left = tt::piece(c, m.kind, m.from);
+        let arrived = tt::piece(c, placed, m.to);
+        self.key ^= left ^ arrived;
+        if m.kind == P {
+            self.pawn_key ^= left;
+            if placed == P {
+                self.pawn_key ^= arrived;
+            }
+        }
         self.occ[c] ^= from | to;
         let distance = m.from.abs_diff(m.to);
         if m.kind == K && distance == 2 {

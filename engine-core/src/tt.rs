@@ -118,6 +118,7 @@ mod tests {
     fn keys_round_trip() {
         fn walk(b: &mut Board, depth: u8) {
             assert_eq!(b.key, b.compute_key());
+            assert_eq!(b.pawn_key, Board::from_fen(&b.to_fen()).unwrap().pawn_key);
             if depth == 0 {
                 return;
             }

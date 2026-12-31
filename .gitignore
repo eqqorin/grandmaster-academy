@@ -6,3 +6,8 @@ test-artifacts/
 
 /engine-core/target/
 /src/engine/wasm/
+
+# Local training data and generated candidates
+/engine-core/training/
+*.epd
+*.training.jsonl
