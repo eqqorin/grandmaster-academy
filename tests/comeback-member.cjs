@@ -42,6 +42,21 @@ const assert = require("node:assert/strict");
         );
         assert.deepEqual(errors, []);
         console.log("PASS signed-in review creation", width);
+        await page.evaluate(() => window.page("home"));
+        await page
+          .locator(
+            (width <= 720 ? ".royal-bottom" : ".rail77") +
+              ' [data-destination="lab"]',
+          )
+          .click();
+        await page
+          .locator('#tools62 [data-group][open] [data-page="dailyComeback"]')
+          .click();
+        await page.waitForURL("https://academy.test/comeback/daily/");
+        await page.locator("#main #title").waitFor();
+        await require("./footer270.cjs")(page, "Daily Comeback");
+        assert.deepEqual(errors, []);
+        console.log("PASS signed-in daily shortcut", width);
       } finally {
         await context.close();
       }

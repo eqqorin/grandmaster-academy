@@ -11,42 +11,24 @@
 [hidden] {
   display: none !important;
 }
-body {
+body.gm-public.page201 {
   margin: 0;
   background: #101110;
   color: var(--ink);
   font:
-    16px/1.45 system-ui,
+    16px/1.45 GM268Sans,
     sans-serif;
 }
-header,
 main {
   width: min(94%, 1040px);
   margin: auto;
 }
-header,
 .line,
 #tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-}
-header {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-a {
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: 650;
-  text-decoration: none;
-}
-.brand {
-  font:
-    700 24px Georgia,
-    serif;
-  color: var(--ink);
 }
 main {
   display: grid;
@@ -113,8 +95,8 @@ p,
 #status {
   font-size: 15px;
 }
-button,
-select {
+main button,
+main select {
   font: inherit;
   font-weight: 600;
   font-size: 14px;
@@ -126,8 +108,8 @@ select {
   cursor: pointer;
   touch-action: manipulation;
 }
-button:hover,
-select:hover {
+main button:hover,
+main select:hover {
   border-color: var(--gold);
 }
 :focus-visible {
@@ -218,13 +200,10 @@ button:disabled {
   user-select: all;
 }
 @media (max-width: 960px) {
-  header,
   main {
     width: min(94%, max(320px, 62svh), 620px);
   }
-  header {
-    padding: 10px 0;
-  }
+
   main {
     display: flex;
     flex-direction: column;
@@ -263,4 +242,31 @@ button:disabled {
     transition: none;
   }
 }
-#game{width:100%;min-width:0}
+#game {
+  width: 100%;
+  min-width: 0;
+}
+
+body.gm-public > header.directory273 {
+  background: #0d0d0c;
+}
+body.gm-public #main {
+  color: #fff8eb;
+}
+body.gm-public #main h1,
+body.gm-public #main h2 {
+  color: #fff8eb;
+  font-family: GM268Serif, Georgia, serif;
+}
+body.gm-public #main button:not(.primary):not([data-square]),
+body.gm-public #main select {
+  color: #f2d8a5;
+  background: #242520;
+}
+body.gm-public #main #board button {
+  min-width: 0;
+  min-height: 0;
+}
+body.gm-public #main #board [hidden] {
+  display: none !important;
+}
