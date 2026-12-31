@@ -1,9 +1,9 @@
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { Chess } from "../assets/chess.mjs";
 import { position } from "../supabase/functions/comeback-create/validate.mjs";
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = process.env.ENGINE==="webkit" ? await webkit.launch() : await chromium.launch({ channel: "chrome" });
 const origin = "http://127.0.0.1:8130",
   id = "aaa00000-0000-4000-8000-000000000001";
 const daily = [
@@ -71,7 +71,7 @@ try {
         player_color: pos.p_fen.split(" ")[1] === "w" ? "b" : "w",
       };
       body = { id };
-    } else return route.abort();
+    } else return route.fulfill({json:{}});
     await route.fulfill({ json: body });
   });
   const ready = () => page.getByText("Your move", { exact: true }).waitFor();

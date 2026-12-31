@@ -11,7 +11,8 @@ export async function request(path, body) {
     cache: "no-store",
   });
   if (!res.ok) throw Error("Challenge unavailable");
-  return res.status === 204 ? null : res.json();
+  const text=await res.text();
+  return text ? JSON.parse(text) : null;
 }
 export const rpc = (name, args) => request("/rest/v1/rpc/" + name, args);
 export function url(c) {
