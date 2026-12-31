@@ -221,3 +221,11 @@ if (document.body.classList.contains('gm-public') && !document.body.classList.co
   });
   document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refreshNavigation(); });
 }
+
+// Reuse refresh handling in the signed-in shell and the session-only reader
+// on public pages. Guest puzzle sessions never qualify as a coach account.
+export async function coachSession() {
+  if (window.supportSession291) return window.supportSession291();
+  const session = storedSession291();
+  return session?.user?.is_anonymous ? null : sender();
+}

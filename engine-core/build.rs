@@ -3,20 +3,34 @@ use std::{env, fs, path::PathBuf};
 fn main() {
     println!("cargo:rustc-check-cfg=cfg(gma_sidecar)");
     println!("cargo:rerun-if-env-changed=GMA_NNUE_FILE");
-    let default = PathBuf::from("net/gma-net-v1.nnue");
+    println!("cargo:rerun-if-changed=weights/engine-id");
+    let version = fs::read_to_string("weights/engine-id").expect("engine ID");
+    let version = version.trim();
+    assert!(version.starts_with("gma-engine-v") && (version.ends_with("-nnue") || version == "gma-engine-v1.1-smp-tb"));
+    println!("cargo:rustc-env=GMA_ENGINE_ID={version}");
+    let packaged = PathBuf::from("weights/gma-net-prod.nnue");
+    let legacy = PathBuf::from("net/gma-net-v1.nnue");
     let source = match env::var_os("GMA_NNUE_FILE") {
         Some(s) if s == "none" => None,
         Some(s) => Some(PathBuf::from(s)),
         None => {
+            println!("cargo:rerun-if-changed=weights");
             println!("cargo:rerun-if-changed=net");
-            default.exists().then_some(default)
+            if packaged.exists() || version != "gma-engine-v1.1-smp-tb" {
+                Some(packaged)
+            } else {
+                legacy.exists().then_some(legacy)
+            }
         }
     };
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("embedded.nnue");
     if let Some(path) = source {
         println!("cargo:rerun-if-changed={}", path.display());
-        fs::copy(path, out).expect("Cannot read GMA_NNUE_FILE");
+        let bytes = fs::read(&path).expect("Missing NNUE weights");
+        assert!(bytes.len() == 402092 && bytes.starts_with(b"GMANET01"), "Bad NNUE file");
+        fs::write(out, bytes).unwrap();
     } else {
+        // Keep the existing v1 source-only development build usable.
         fs::write(out, []).unwrap();
     }
 }

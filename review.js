@@ -10,6 +10,10 @@
   }
   // The isolated reviewer page owns no member preferences, history or account.
   const temporary = E("gameReview").hasAttribute("data-temporary-review");
+  if (!temporary) window.addEventListener("identityChanged", () => {
+    const box = E("engineContribution");
+    if (box) box.checked = false;
+  });
   const status = (s) => (E("reviewStatus").textContent = s);
   const symbols = { Miss:"×", Good:"•", Forced:"", Brilliant: "!!", "Great move":"!", "Best move":"★", Excellent:"✓", "Opening theory":"📖", Blunder: "??", Mistake: "?", Inaccuracy: "?!" };
   const filters = [...E("reviewSummary").querySelectorAll("button")];
@@ -367,6 +371,7 @@
     }
   }
   function reset() {
+    if (!temporary) window.dispatchEvent(new Event("gmaReviewReset"));
     removePractice();
     lens?.clear();lens=null;comments={};
     report?.remove();
@@ -443,7 +448,7 @@
     page("gameReview");
     if (reuse) {
       E("trainingSide").dispatchEvent(new Event("change"));
-      if(complete){report204(onlineId);saveReview250(true)}
+      if(complete){report204(onlineId);saveReview250(true,onlineId)}
       if(Number.isInteger(ply))window.jump85(ply);
     } else startReview(id,false,onlineId,ply);
     E("gameReview").scrollIntoView({ block: "start" });
@@ -1345,15 +1350,19 @@
     for(const row of rows)if(row.label==="Blunder")detail[row.side]++;
     window.dispatchEvent(new CustomEvent("reviewMilestone204",{detail}));
   }
-  function saveReview250(cached){
+  function saveReview250(cached,onlineId){
     if(temporary||!rows.length||!rows.every(r=>r.label))return;
     const side=E("trainingSide").value;
     if(side!=="w"&&side!=="b")return;
-    window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,cached,depth:analyzedDepth,elo:headers[side==="w"?"WhiteElo":"BlackElo"],result:headers.Result,engine:analyzedEngine}}));
+    window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,id:onlineId,cached,depth:analyzedDepth,elo:headers[side==="w"?"WhiteElo":"BlackElo"],result:headers.Result,engine:analyzedEngine}}));
   }
   function finish(cached,onlineId) {
+    if (!temporary && E("engineContribution")?.checked && Number(analyzedDepth) >= 15) {
+      const batch = [rows.slice(), headers.Result, analyzedDepth, analyzedEngine];
+      import("./src/engine/telemetry.js").then(m => m.reviewCompleted(...batch)).catch(() => {});
+    }
     report204(onlineId);
-    saveReview250(cached);
+    saveReview250(cached,onlineId);
       complete = true;
       refreshVoice?.(true);
       E("trainingSide").dataset.result= headers.Result||"*";

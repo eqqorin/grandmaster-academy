@@ -1196,6 +1196,10 @@ function showGame(next, latency, measurement={}) {
         void showSkill299(game.id,skill);
       }
       if (endedNow && game.moves.length) window.dispatchEvent(new Event("matchFinished125"));
+      if (endedNow && game.moves.length && el("engineContribution")?.checked) {
+        const batch = [board.history({verbose:true}), game.result];
+        import("./src/engine/telemetry.js").then(m => m.gameCompleted(...batch)).catch(() => {});
+      }
       window.academyResult({
         position: board, board: el("liveBoard"), side: myColor,
         opponent: el("opName").dataset.opponent88,

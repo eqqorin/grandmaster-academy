@@ -12,6 +12,11 @@ pub const NET_SIZE: usize =
 const EMBEDDED: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/embedded.nnue"));
 static MODEL: LazyLock<Option<Network>> = LazyLock::new(|| Network::decode(EMBEDDED).ok());
 
+#[cfg(not(target_arch = "wasm32"))]
+pub fn verifies_weights(expected: &[u8]) -> bool {
+    !expected.is_empty() && EMBEDDED == expected && embedded().is_some()
+}
+
 pub fn embedded() -> Option<&'static Network> {
     MODEL.as_ref()
 }
@@ -104,10 +109,11 @@ impl Network {
 
     #[inline]
     fn change(&self, acc: &mut Accumulator, color: usize, kind: usize, sq: usize, add: bool) {
-        for (pov, dest) in acc.0.iter_mut().enumerate() {
+        for pov in 0..2 {
             let index = ((color ^ pov) * 6 + kind) * 64 + (sq ^ (pov * 56));
             let row = &self.ft[index];
             // Fixed trip counts let LLVM vectorize the add/sub loops on simd128.
+            let dest = &mut acc.0[pov];
             if add {
                 for i in 0..WIDTH {
                     dest[i] += row[i];
@@ -181,11 +187,6 @@ impl<'a> Stack<'a> {
         }
         Self { net, frames }
     }
-    #[cfg(test)]
-    pub(crate) fn ply(&self) -> usize {
-        self.frames.len() - 1
-    }
-
     #[inline]
     pub(crate) fn score(&self, b: &Board) -> Option<i32> {
         self.net

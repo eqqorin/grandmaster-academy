@@ -125,10 +125,8 @@ class NNUE(nn.Module):
 
     def forward(self, ids):
         ft, bias, w, b, out, offset = self.tensors()
-        # A bag of at most 32 active features is the same sum as the dense
-        # 768-wide input. Padding is an extra zero row, never exported.
-        table = F.pad(ft.T.contiguous(), (0, 0, 0, 1))
-        acc = (F.embedding_bag(ids, table, mode="sum", padding_idx=768) + bias).clamp(0, 127)
+        x = torch.zeros((len(ids), 769), device=ids.device).scatter_(1, ids, 1.)[:, :768]
+        acc = F.linear(x, ft, bias).clamp(0, 127)
         z = F.linear(acc, w, b) / 64
         z = (z + ((z + .5).floor() - z).detach()).clamp(0, 127)
         cp = F.linear(z, out, offset).flatten() * (512 / 8128)
@@ -153,6 +151,26 @@ class NNUE(nn.Module):
         return blob
 
 
+@torch.no_grad()
+def restore(model, source):
+    """Read the deployed binary directly, never deserialize a pickle."""
+    data = source.read_bytes()
+    if len(data) != NET_SIZE or data[:8] != MAGIC:
+        raise ValueError("Invalid production model")
+    offset = len(MAGIC)
+    for param, fmt, scale in [
+        (model.ft.weight, "<i2", 127), (model.ft.bias, "<i2", 127),
+        (model.hidden.weight, "i1", 64), (model.hidden.bias, "<i4", 8128),
+        (model.out.weight, "i1", 64), (model.out.bias, "<i4", 8128),
+    ]:
+        values = np.frombuffer(data, fmt, count=param.numel(), offset=offset)
+        offset += values.nbytes
+        values = torch.from_numpy(values.astype("float32")) / scale
+        param.copy_(values.view(768, 256).T if param is model.ft.weight else values.view_as(param))
+    if model.export() != data:
+        raise ValueError("Weight round-trip failed")
+
+
 def train(args):
     torch.manual_seed(args.seed)
     torch.set_num_threads(args.threads)
@@ -160,7 +178,10 @@ def train(args):
     device = args.device
     ids, labels, fens, held = dataset(args.inputs, args.pov, args.seed)
     ids, labels = ids.to(device), labels.to(device)
-    model = NNUE().to(device)
+    model = NNUE()
+    if getattr(args, "resume_net", None):
+        restore(model, args.resume_net)
+    model = model.to(device)
     # No decoupled weight decay on frozen prior weights. AdamW regularizes
     # dense biases, and the held-out loss selects the exported epoch.
     optimizer = torch.optim.AdamW([
@@ -211,6 +232,7 @@ if __name__ == "__main__":
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1]/"net/gma-net-v1.nnue")
     parser.add_argument("--parity", type=Path, help="Local JSON reference for WASM parity checks")
+    parser.add_argument("--resume-net", type=Path, help="Warm-start from verified production weights")
     args = parser.parse_args()
     if min(args.epochs, args.batch_size, args.threads) < 1 or not 0 < args.lr < 1:
         parser.error("Positive epochs, batch size, threads and learning rate (<1) required")

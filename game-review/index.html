@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co/rest/v1/support_tickets; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co/rest/v1/support_tickets https://oernkxmknkwxsiibtqbn.supabase.co/functions/v1/ai-chess-coach; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>Free Chess Game Review and PGN Analysis | GM Academy</title>
 <meta name="description" content="Review your PGN or try a sample position. Compare candidate moves, check the opponent’s reply and turn a missed tactic into practice.">
 <link rel="canonical" href="https://gmacademy.app/game-review/">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/practice-search.css">
 <link rel="stylesheet" href="/public291.css?v=323">
 <script type="module" src="/support291.js"></script>
+<link rel="stylesheet" href="/src/coaching/coach.css">
 </head>
 <body class="gm-public">
 <a class="skip" href="#reading">Skip to content</a>
@@ -65,6 +66,7 @@
     </div>
     <p id="response" role="status" aria-live="polite" aria-atomic="true">Loading the practice position…</p>
     <div class="actions"><button id="hint">Hint</button><button id="reveal">Show move</button><button id="reset">Retry</button><button id="next" hidden></button></div>
+    <div class="gmaCoach" id="sampleCoach" hidden></div>
     <div id="rubric" hidden>
       <h3>Check your calculation</h3>
       <p>Give yourself one point each for comparing both captures, finding …Qxd1# and explaining the material gain after Qxd6. A 3/3 includes all three in your original notes.</p>
@@ -83,7 +85,7 @@
     <div><h3>2. Replay a decision</h3><p>Choose Analyze game for a Stockfish 19 review on your device. To practice first, choose Try Switchback. Find the reply, rewind and improve the move.</p></div>
     <div><h3>3. Return to the idea</h3><p>For saved reviews, sign in and open the game in the member Game Review. Choose your side and revisit the position in My Coach.</p></div>
   </div>
-  <p>This sample never uploads a game. Signed-in reviews can sync game moves and feedback to your account. <a href="/privacy/">Read about saved records</a></p>
+  <p>Practice stays on your device. Choose Ask AI Coach Why after a missed move to share that position for an explanation. Signed-in reviews can sync game moves and feedback to your account. <a href="/privacy/">Read about saved records</a></p>
   <a class="start" href="/?join=1&amp;next=gameReview">Create a free account to save reviews</a>
   <a href="/?account=1&amp;next=gameReview">Sign in to Game Review →</a>
 </section>

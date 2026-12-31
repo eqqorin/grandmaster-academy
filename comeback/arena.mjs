@@ -1,7 +1,9 @@
 import { Chess } from "/assets/chess.mjs";
+import { progressiveHints } from "./hints.mjs";
 import { Engine } from "./engine.mjs";
 import { load, rpc, url } from "./api.mjs";
 const $ = (id) => document.getElementById(id);
+const hint = progressiveHints($("tools"));
 let c,
   game,
   engine,
@@ -138,6 +140,7 @@ function tap(s) {
     return;
   }
   ready = false;
+  hint();
   last = game.move({ from: selected, to: s, promotion: $("promotion").value });
   selected = null;
   void step(round);
@@ -145,6 +148,11 @@ function tap(s) {
 function finish(resigned = false) {
   if (done) return;
   done = true;
+  hint();
+  const snapshot = {pgn:game.pgn(),side:c.player_color};
+  if(game.history().length)void import("../src/coaching/personalPuzzles.js")
+    .then(({collect,replay})=>collect({rows:replay(snapshot),side:snapshot.side}))
+    .catch(()=>{ $("message").textContent="Personal puzzles could not sync."; });
   ready = false;
   engine.close();
   draw();
@@ -214,6 +222,7 @@ async function step(n) {
         meter(human ? reading.survival : reading.opponentSurvival);
       if (human) {
         ready = true;
+        hint(game.fen());
         draw();
         $("status").textContent =
           "Your move" + (game.inCheck() ? " · Check" : "");
@@ -226,6 +235,7 @@ async function step(n) {
   }
 }
 async function start() {
+  hint();
   const n = ++round;
   engine?.close();
   won = done = ready = false;
@@ -318,6 +328,7 @@ $("card").onclick = async () => {
   }
 };
 window.addEventListener("pagehide", () => {
+  hint();
   round++;
   engine?.close();
   ready = false;

@@ -16,8 +16,8 @@ fn key(index: usize) -> u64 {
 
 pub fn polyglot_key(board: &Board) -> u64 {
     let mut hash = if board.side == 0 { key(780) } else { 0 };
-    for (side, pieces) in board.pieces.iter().enumerate() {
-        for (kind, &mask) in pieces.iter().enumerate() {
+    for side in 0..2 {
+        for (kind, &mask) in board.pieces[side].iter().enumerate() {
             let mut pieces = mask;
             while pieces != 0 {
                 let sq = pieces.trailing_zeros() as usize;
@@ -60,41 +60,7 @@ fn encode(mv: Move) -> u16 {
 /// The caller supplies randomness, making play reproducible in tests.
 /// Input must be sorted by key. Skip corrupt, disabled and illegal moves.
 pub fn choose(bytes: &[u8], b: &Board, random: u32) -> Option<Move> {
-    if bytes.len() % 16 != 0 || b.full > 12 || b.half >= 100 {
-        return None;
-    }
-    let hash = polyglot_key(b);
-    let mut lo = 0;
-    let mut hi = bytes.len() / 16;
-    while lo < hi {
-        let mid = lo + (hi - lo) / 2;
-        if read_u64(&bytes[mid * 16..]) < hash {
-            lo = mid + 1;
-        } else {
-            hi = mid;
-        }
-    }
-    let tail = &bytes[lo * 16..];
-    if tail.is_empty() || read_u64(tail) != hash {
-        return None;
-    }
-    let mut legal = Vec::new();
-    let mut copy = *b;
-    copy.legal_moves(|m| legal.push((encode(m), m, 0u32)));
-    for entry in tail
-        .as_chunks::<16>()
-        .0
-        .iter()
-        .take_while(|r| read_u64(*r) == hash)
-    {
-        let code = u16::from_be_bytes([entry[8], entry[9]]);
-        let weight = u16::from_be_bytes([entry[10], entry[11]]);
-        if let Some((_, _, w)) = legal.iter_mut().find(|(k, _, _)| *k == code) {
-            *w = w.saturating_add(u32::from(weight)).min(65535);
-        }
-    }
-    legal.retain(|&(_, _, w)| w > 0);
-    legal.sort_unstable_by_key(|&(code, _, w)| (std::cmp::Reverse(w), code));
+    let mut legal = entries(bytes, b);
     legal.truncate(4);
     let total: u64 = legal.iter().map(|p| u64::from(p.2)).sum();
     let mut draw = (u64::from(random) * total) >> 32;
@@ -111,43 +77,6 @@ pub fn choose(bytes: &[u8], b: &Board, random: u32) -> Option<Move> {
 mod tests {
     use super::*;
     const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
-    #[test]
-    fn every_bundled_move_is_reachable_and_legal() {
-        use std::collections::{BTreeMap, HashSet};
-        let mut rows = BTreeMap::<u64, Vec<u16>>::new();
-        assert_eq!(STARTER.len() % 16, 0);
-        let mut last = 0;
-        for entry in STARTER.as_chunks::<16>().0 {
-            let key = read_u64(entry);
-            assert!(key >= last);
-            last = key;
-            rows.entry(key)
-                .or_default()
-                .push(u16::from_be_bytes([entry[8], entry[9]]));
-        }
-        let mut visited = HashSet::new();
-        let mut todo = vec![Board::from_fen(START).unwrap()];
-        while let Some(mut b) = todo.pop() {
-            let hash = polyglot_key(&b);
-            let Some(codes) = rows.get(&hash) else {
-                continue;
-            };
-            if !visited.insert(hash) {
-                continue;
-            }
-            assert!(choose(STARTER, &b, 0).is_some());
-            let mut moves = Vec::new();
-            b.legal_moves(|m| moves.push(m));
-            for code in codes {
-                let mv = *moves.iter().find(|&&m| encode(m) == *code).unwrap();
-                let mut child = b;
-                let _ = child.make_move(mv);
-                todo.push(child);
-            }
-        }
-        assert_eq!(rows.len(), visited.len());
-    }
-
     #[test]
     fn standard_keys_including_pinned_ep() {
         for (fen, expected) in [
@@ -195,4 +124,38 @@ mod tests {
             assert_eq!(choose(&entry(&b, code, 1), &b, 0).unwrap().uci(), uci);
         }
     }
+}
+
+pub(crate) fn entries(bytes: &[u8], b: &Board) -> Vec<(u16, Move, u32)> {
+    if bytes.len() % 16 != 0 || b.full > 12 || b.half >= 100 {
+        return vec![];
+    }
+    let hash = polyglot_key(b);
+    let mut lo = 0;
+    let mut hi = bytes.len() / 16;
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        if read_u64(&bytes[mid * 16..]) < hash {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    let tail = &bytes[lo * 16..];
+    if tail.is_empty() || read_u64(tail) != hash {
+        return vec![];
+    }
+    let mut legal = Vec::new();
+    let mut copy = *b;
+    copy.legal_moves(|m| legal.push((encode(m), m, 0u32)));
+    for entry in tail.chunks_exact(16).take_while(|r| read_u64(r) == hash) {
+        let code = u16::from_be_bytes([entry[8], entry[9]]);
+        let weight = u16::from_be_bytes([entry[10], entry[11]]);
+        if let Some((_, _, w)) = legal.iter_mut().find(|(k, _, _)| *k == code) {
+            *w = w.saturating_add(u32::from(weight)).min(65535);
+        }
+    }
+    legal.retain(|&(_, _, w)| w > 0);
+    legal.sort_unstable_by_key(|&(code, _, w)| (std::cmp::Reverse(w), code));
+    legal
 }

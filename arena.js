@@ -509,7 +509,17 @@ try {
     el("aboard").querySelectorAll(".coachSquare").forEach(b => b.classList.remove("coachSquare"));
     drawCoach(window.academyOutcome(g));
   };
-  el("bots78").onclick = () => window.playBoss124();
+  el("bots78").onclick = async () => {
+    if (window.inMatch) return;
+    try {
+      const [{openCoaches},{rpc}] = await Promise.all([
+        import("./src/engine/coachRoom.js"), import("./gallery.js?v=123")
+      ]);
+      openCoaches({rpc, blocked:()=>!!window.inMatch || !!window.lobby85?.searching?.()});
+    } catch {
+      el("bots78").textContent="Retry coaches";
+    }
+  };
   window.playBoss124 = (choice) => {
     if (window.inMatch) return;
     page("arena");

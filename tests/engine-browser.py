@@ -48,7 +48,7 @@ def verify(browser, url, width, height):
     assert result[1]["depth"] == 1 and result[1]["bestMove"], result
     page.select_option("#engine-pick", "stockfish")
     assert page.locator("#engine-level").is_hidden()
-    page.select_option("#engine-pick", "gma-engine-v1.1-smp-tb")
+    page.select_option("#engine-pick", (ROOT / "engine-core/weights/engine-id").read_text().strip())
     assert page.locator("#engine-level").is_visible()
     assert not any(".nnue" in req or "starter.bin" in req for req in requests)
     assert not errors, errors

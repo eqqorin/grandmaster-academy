@@ -136,27 +136,3 @@ node tools/uci-pairs.mjs --baseline "$BASELINE_UCI" --candidate ./engine-core/ta
 ```
 
 Confirm strength independently against a calibrated pool with fixed time controls and hardware before publishing an Elo claim. The training loss, the tactical benchmark and the setting names cannot establish 2900–3100 Elo.
-
-### Measured candidate results
-
-The bundled network was trained locally on 100,000 quiet Stockfish 19 Lite self-play positions from 1,704 games at depth 5, seeded by the existing [attributed broadcast collection](../assets/masters142/sources.json). No production database rows were used. The generator recorded 15,948 White wins, 12,454 Black wins, 15,952 draws and 55,646 unknown outcomes, counted by position. After 14 duplicate network inputs were discarded, 44,349 retained labels had known outcomes. The training set contained 89,988 positions and the validation set 9,998. Six CPU epochs with batch size 2048, learning rate 0.0015, seed 55 and one training thread produced a best validation WDL MSE of 0.010529 at epoch six. The exact 64 held-out quantized centipawn values exported by PyTorch matched the browser WASM module. These are position-level validation results. They do not measure playing strength.
-
-Rust 1.101.0, wasm-pack 0.13.1 and wasm-bindgen 0.2.100 produced a 557,031-byte module including the network and book. Node 24.24.0 gzip at level 9 yielded 219,514 bytes. Both benchmarks used the same 100 first moves, ten per theme, under shared CPU load. Timed runs took place separately. Wall-clock speed is sensitive to scheduling. Neither mode used the book or rating limiter.
-
-| Search budget | Engine | First moves matched | Nodes | Wall nodes/s |
-|---|---|---:|---:|---:|
-| Up to depth 6 and 250 ms | Milestone 4 | 92/100 | 1,305,845 | 166,811 |
-| Up to depth 6 and 250 ms | Milestone 5 | 88/100 | 575,552 | 31,335 |
-| Fixed depth 5, alternating order | Milestone 4 | 90/100 | 679,973 | 75,207 |
-| Fixed depth 5, alternating order | Milestone 5 | 91/100 | 753,556 | 46,512 |
-
-The fixed-depth comparison completed all positions or found mate early. Both engines matched 87 answers and both missed six. The candidate used more nodes and was slower. The single additional first-move match at equal depth does not establish an improvement. The time-limited regression warrants profiling before deployment. No calibrated match rating was measured.
-
-Reproduce the comparison with the exact Milestone 4 build in a separate directory. Use an unused worktree path.
-
-```sh
-git worktree add --detach ../gma-m4-bench 52c1c465ae91c2ad5b50b420e68a92b6a61f6a06
-node engine-core/scripts/bench.mjs --wasm-dir ../gma-m4-bench/src/engine/wasm --depth 6 --ms 250 --per-theme 10
-node engine-core/scripts/bench.mjs --require-nnue --depth 6 --ms 250 --per-theme 10
-node engine-core/scripts/compare.mjs ../gma-m4-bench/src/engine/wasm 5
-```

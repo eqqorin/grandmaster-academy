@@ -335,9 +335,29 @@ pub fn evaluate(b: &Board) -> i32 {
     evaluate_with(b, &PARAMS)
 }
 
+/// Net safety (shelter, storms, ring and danger), pawn structure and
+/// safe mobility. Reuse the tuner's exact features and taper per position.
+pub(crate) fn coaching_terms(b: &Board, side: usize) -> [i32; 3] {
+    let mut terms = [Weight::default(); 3];
+    let mut emit = |i: usize, n| {
+        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || i >= RING {
+            0
+        } else if (PASSED..SHIELD_GAP).contains(&i) {
+            1
+        } else if (MOBILITY..BISHOP_PAIR).contains(&i) {
+            2
+        } else {
+            return;
+        };
+        terms[term].add(PARAMS.weights[i], n);
+    };
+    let pawns = pawn_features(b, &mut emit);
+    let phase = activity(b, pawns, &mut emit);
+    terms.map(|w| sign(side) * w.tapered(phase))
+}
+
 /// White-relative coefficients. The trainer never differentiates through
 /// integer rounding or a cache populated with previous parameters.
-#[cfg(not(target_arch = "wasm32"))]
 pub fn coefficients(b: &Board) -> ([i16; COUNT], i32) {
     let mut features = [0i16; COUNT];
     let mut emit = |i: usize, n: i32| features[i] += n as i16;

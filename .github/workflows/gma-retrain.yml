@@ -1,0 +1,61 @@
+name: GMA NNUE and SPRT
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: gma-production-net
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && vars.GMA_TRAINING_ENABLED == 'true'
+    environment: gma-training
+    runs-on: [self-hosted, linux, gma-training]
+    timeout-minutes: 4320
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Disservin/fastchess
+          ref: 3d2abf715aaa6420eb5a6810610390be1e9f8743
+          path: .fastchess
+          persist-credentials: false
+      - name: Build the pinned Fastchess event writer
+        run: |
+          make -C .fastchess -j2
+          echo "$PWD/.fastchess" >> "$GITHUB_PATH"
+          npm ci --no-audit --no-fund
+          python3 engine-core/scripts/test_release.py
+      - name: Train and challenge the current net
+        id: match
+        env:
+          GMA_ANCHOR: ${{ vars.GMA_ANCHOR }}
+          GMA_CONCURRENCY: ${{ vars.GMA_CONCURRENCY }}
+          PGSERVICE: gma_training
+        run: |
+          set +e
+          engine-core/scripts/retrain_and_verify.sh
+          rc=$?
+          set -e
+          if [[ $rc == 75 ]]; then echo "No update this week"; exit 0; fi
+          if [[ $rc != 0 ]]; then exit "$rc"; fi
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+      - name: Save only verified release files
+        if: steps.match.outputs.passed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gma-nnue-H1-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            engine-core/weights/gma-net-prod.nnue
+            engine-core/weights/engine-id
+            engine-core/weights/release.json
+            src/engine/release.js
+            src/engine/wasm/
+            sw.js
+            vitals282.mjs

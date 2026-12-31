@@ -1,4 +1,4 @@
-import { perft_bench, nnue_loaded } from './wasm/gma_engine.js';
+import { explain_position, perft_bench, nnue_loaded } from './wasm/gma_engine.js';
 import { initPool, runSearch } from './smpPool.js';
 
 let ready;
@@ -11,6 +11,7 @@ async function run(data) {
   if (!ready) throw new Error('Initialize worker first');
   await ready;
   if (typeof fen !== 'string' || fen.length > 256) throw new Error('Invalid FEN');
+  if (method === 'explain') return explain_position(fen, data.playedMove);
   if (!Number.isInteger(depth)) throw new Error('Invalid depth');
   if (method === 'perft') {
     if (depth < 0 || depth > 6) throw new Error('Invalid perft depth');

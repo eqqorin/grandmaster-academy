@@ -53,7 +53,7 @@ async function verify(browser, isolated, failShared = false) {
       const {Chess} = await import('/assets/chess.mjs');
       const summary = [];
       const check = (r) => {
-        if (r.bestMove !== r.pv[0] || !r.bestMove || r.engineId !== 'gma-engine-v1.1-smp-tb') throw Error(JSON.stringify(r));
+        if (r.bestMove !== r.pv[0] || !r.bestMove || r.engineId !== e.GMA) throw Error(JSON.stringify(r));
         const game = new Chess(fen);
         for (const move of r.pv) if (game.move(move).lan !== move) throw Error('Illegal PV');
       };

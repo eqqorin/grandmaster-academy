@@ -478,7 +478,7 @@
               <button id="friend78" title="Make a private invitation"><span data-art="friend"></span>Friend</button>
               <button data-go="coach"><span data-art="coach"></span>My coach</button>
               <button data-go="study" class="mobileStudy140"><span data-art="vision"></span>Study</button>
-              <button id="bots78"><span data-art="bot"></span>Bots</button>
+              <button id="bots78" aria-haspopup="dialog" aria-label="Play a Coach / Sparring Bot"><span data-art="bot"></span>Coaches</button>
             </div>
           </div>
               <article class="block78" id="archive78">
@@ -1147,8 +1147,13 @@
           <button class="primary" id="reviewStart">Analyze game</button>
         </div>
         <small id="engineHelp132">Stockfish 19 Lite runs on this device.</small>
+        <label><input id="engineContribution" type="checkbox" autocomplete="off">
+          Help improve GM Academy in this tab by sharing selected positions and scores
+          after games and deep reviews, plus bot results and rating tiers. No names or PGNs.</label>
         <small>Choose your side to save missed moves for practice. Positive scores favor White.</small>
       </div>
+      <button type="button" id="gmaReviewDrill">My Missed Wins / Personal Puzzles</button>
+      <p hidden id="gmaSaveNote" role="status"></p>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
 
       <div id="reviewWorkspace" hidden>
@@ -1180,6 +1185,7 @@
             <div id="analysis70" aria-live="polite">
               <div class="reading70"><strong id="reviewPosition"></strong></div>
               <p id="reason70"></p>
+              <div hidden id="gmaReviewCoach" class="gmaCoach"></div>
               <div id="compare70" role="group" aria-label="Compare moves">
                 <button id="before70">Before</button>
                 <button id="played70"></button>
@@ -1289,6 +1295,7 @@
     </section>
     <section class="hidden" id="lab"><div class="guardian panel" id="battleBanner" hidden></div>
       <div class="switch78 modes97" id="puzzleModes97" aria-label="Puzzle modes" role="group">
+        <button type="button" id="gmaDrillOpen">My Missed Wins / Personal Puzzles</button>
         <button id="myPuzzles141" type="button">My puzzles</button>
         <button data-go="double97">Double Take</button>
         <button data-go="rush">Tactics Trial</button>
@@ -1661,6 +1668,7 @@
   <script type="module" src="open-study243.js"></script>
   <script type="module" src="/gm-stockfish.js"></script>
   <script defer src="review.js?v=344"></script>
+  <script type="module" src="/src/coaching/member.js"></script>
   <script defer src="navigation.js?v=326"></script>
   <script type="module" src="academy.js?v=170"></script>
   <script type="module" src="online.js?v=125"></script>

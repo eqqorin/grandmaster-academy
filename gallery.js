@@ -335,6 +335,10 @@ async function admin(){
     }
     group("Right now",[["Online",d.online],["Signed in",d.members],["Live games",d.playing],["In queue",d.waiting]],root);
     group("Last 24 hours",[["New verified accounts",d.newAccounts],["Accounts synced",d.synced],["Games completed",d.results.today]]);
+    import("./src/engine/adminStats.js").then(m=>{
+      const current=()=>ticket===adminTicket && authorized();
+      if(current())return m.mountStats(extra,rpc,token,current);
+    }).catch(()=>{});
     import("./adminVideo228.js").then(m=>{
       if(ticket===adminTicket && authorized())return m.showVideos(extra,rpc,token);
     }).catch(()=>{});

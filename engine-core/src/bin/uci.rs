@@ -227,6 +227,17 @@ mod native {
 
 fn main() {
     #[cfg(not(target_arch = "wasm32"))]
+    if std::env::args().nth(1).as_deref() == Some("--verify-net") {
+        let path = std::env::args_os().nth(2).expect("expected network path");
+        let bytes = std::fs::read(path).expect("cannot read network");
+        if !gma_engine::nnue::verifies_weights(&bytes) {
+            eprintln!("UCI did not load the requested network");
+            std::process::exit(1);
+        }
+        println!("{}: verified {} embedded bytes", gma_engine::search::ENGINE_ID, bytes.len());
+        return;
+    }
+    #[cfg(not(target_arch = "wasm32"))]
     if let Err(err) = native::run() {
         eprintln!("{err}");
     }

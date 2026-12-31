@@ -127,18 +127,3 @@ tbEngine.terminate()
 ```
 
 The second FEN should draw with DTZ 0. If the function is unreachable, inspect the request and the remaining local search result. A legal fallback move alone does not verify a tablebase hit.
-
-### Local verification record
-
-The release build used the Milestone 5 network and 410-entry Polyglot book. Gzip level 9 measured 223,037 bytes for the engine and 412 bytes for the shared module, or 223,449 bytes combined. On a shared Linux host in Chromium 158, five warmed 1,500 ms searches per configuration produced these results on the middlegame FEN above.
-
-| Workers | Median aggregate nodes/s | Range | Median completed depth |
-| --- | ---: | ---: | ---: |
-| 1 | 89,646 | 64,414–157,394 | 7 |
-| 4 | 175,660 | 73,413–441,014 | 7 |
-
-The median throughput ratio was 1.96×. Host contention made individual runs variable. This is a local throughput measurement and establishes no Elo increase. The browser returned a legal move with one worker when isolation was disabled and when the shared file was blocked. Both 390 × 844 and 1440 × 900 viewports passed the Study Room checks.
-
-The local suite passed 49 Rust tests, 10 WASM and adapter tests, 26 regression tests and three Deno tests. A disposable Postgres instance verified the cache migration and role permissions. The public Supabase Auth health endpoint and a REST preflight allowed the site origin. Chromium checked the board, Web Audio and cross-origin function responses locally.
-
-The upstream returned `d1h1` (win, DTZ 5) and `d1a1` (draw, DTZ 0) for the examples above. The local Deno runtime could not directly connect to that host. The handler processed live replies through curl, and the browser integration used a local Deno handler with a recorded upstream reply. The checks do not establish deployed function availability. The live GitHub Pages origin lacked the two isolation headers at the time of testing.

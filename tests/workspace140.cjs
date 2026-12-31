@@ -6,7 +6,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
   const context=await browser.newContext({viewport:{width:w,height:875},hasTouch:w<800,serviceWorkers:'block'});
   let keepOpen=false;
   const page=await context.newPage(), errors=[];
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(handoff?.timeout || 10000);
   page.on('pageerror',e=>{console.log('page error',e.stack);errors.push(e.message)});
   const user={id:'00000000-0000-4100-8100-000000000140',email:'player@example.invalid',email_confirmed_at:new Date().toISOString()};
   await page.addInitScript(user=>{

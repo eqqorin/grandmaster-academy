@@ -1,0 +1,29 @@
+.gmaCoach:not([hidden]),#gmaDrill[open] {
+  display:grid;gap:10px;min-width:0;padding:14px;background:#171612;color:#f4eee1;
+  border:1px solid #665234;border-radius:14px;font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere;
+}
+.gmaCoach[hidden],#gmaDrill [hidden]{display:none!important}
+.gmaCoach>div:first-child,#gmaDrill>div:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.gmaCoach p,#gmaDrill p,#gmaDrill h2{margin:0;color:inherit;font-size:inherit}
+.gmaCoach p:empty{display:none}
+.gmaCoach p+p{margin-top:6px}
+.gmaCoach strong,#gmaDrill h2{color:#f6cf81}
+.gmaCoach button,.gmaCoach select,#gmaDrill>button,#gmaDrill select,#gmaDrill>div:first-child button{
+  font:600 14px/1.35 system-ui,sans-serif;min-height:44px;max-width:100%;padding:8px 12px;border-radius:9px;
+  background:#29251d;border:1px solid #736040;color:#fff;cursor:pointer
+}
+.gmaCoach button,#gmaDrill>button{color:#19160f;background:#f1cc82}
+.gmaCoach button:disabled{opacity:.65}
+#gmaDrill[open]{width:min(460px,calc(100vw - 24px),calc(100dvh - 90px));box-sizing:border-box;max-height:96dvh;margin:auto}
+#gmaDrill h2{font:600 22px/1.25 Georgia,serif}
+#gmaDrill::backdrop{background:rgb(0 0 0/.74)}
+#gmaDrill .gmaPuzzleBoard{display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden;border-radius:6px}
+#gmaDrill .gmaPuzzleBoard button{
+  aspect-ratio:1;position:relative;min-width:0;min-height:0;height:auto;display:grid;place-items:center;
+  padding:0;margin:0;border:none;border-radius:0;background:var(--light,#eeeed2);width:100%;box-shadow:none
+}
+#gmaDrill .gmaPuzzleBoard button.dark{background:var(--dark,#769656)}
+#gmaDrill .gmaPuzzleBoard button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #986400}
+#gmaDrill .gmaPuzzleBoard button:focus-visible{outline:3px solid #1553a3;outline-offset:-3px}
+#gmaDrill .gmaPuzzleBoard button.legal:after{content:"";width:30%;height:30%;position:absolute;left:35%;top:35%;border-radius:50%;background:#18210fcc;pointer-events:none}
+#gmaDrill .gmaPuzzleBoard svg{width:95%;height:95%}

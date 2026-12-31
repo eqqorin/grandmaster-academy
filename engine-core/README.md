@@ -1,4 +1,10 @@
-# GMA Engine v1.1
+# GMA Engine
+
+Start with the [Milestone 9 release runbook](MILESTONE-9.md) for current builds, opt-in telemetry and model promotion.
+
+## Earlier milestones
+
+See [Milestone 7](MILESTONE-7.md) for coach profiles, the move API, practice records and the rating verification command.
 
 Use the [Milestone 6 build and verification guide](MILESTONE-6.md) for Lazy SMP, isolation headers, Syzygy and browser benchmarks.
 

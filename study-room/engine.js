@@ -3,6 +3,7 @@ import { init, terminate, analyzePosition, getMoveForRating, GMA } from '../src/
 
 const field = id => document.getElementById('engine-' + id);
 const board = field('board'), pick = field('pick'), side = field('side');
+pick.querySelector('option[data-gma]').value = GMA;
 const status = field('status'), stats = field('stats'), moves = field('moves');
 const retry = field('retry'), back = field('back'), promotion = field('promotion');
 const level = field('level');
