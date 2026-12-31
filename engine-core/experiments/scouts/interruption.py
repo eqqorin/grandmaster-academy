@@ -8,9 +8,9 @@ import chess.pgn
 from focus import HERE, configure, digest, search
 
 
-def analyze(directory, ref):
-    meta = json.loads((HERE/'matches.json').read_text())['scout-external']
-    pgn = HERE/'scout-external.pgn'
+def analyze(directory, ref, source=HERE, tag="scout-external"):
+    meta = json.loads((source/'matches.json').read_text())[tag]
+    pgn = source/(tag+'.pgn')
     paths = [directory/'trial-uci',ref]
     if list(map(digest,paths))!=meta['hashes'] or digest(pgn)!=meta['pgn_sha256']:
         raise ValueError('Changed match')
@@ -43,4 +43,11 @@ def analyze(directory, ref):
 
 
 if __name__=='__main__':
-    print(json.dumps(analyze(*map(Path,sys.argv[1:])),indent=2))
+    args = sys.argv[1:]
+    opts = {}
+    if args and args[0] == '--repetitions':
+        opts = dict(source=HERE.parent/'repetitions', tag='visit-external')
+        args = args[1:]
+    if len(args) != 2:
+        raise SystemExit('Expected [--repetitions] DIRECTORY REFERENCE')
+    print(json.dumps(analyze(*map(Path,args), **opts),indent=2))

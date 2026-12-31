@@ -1,0 +1,43 @@
+{
+  "history": {
+    "30000": {
+      "higher": 8,
+      "same": 0,
+      "lower": 14
+    },
+    "120000": {
+      "higher": 4,
+      "same": 0,
+      "lower": 9
+    }
+  },
+  "reviewed": 24,
+  "forced": 52,
+  "flips": {
+    "10000": [
+      8,
+      11
+    ],
+    "20000": [
+      13,
+      11
+    ]
+  },
+  "round74": {
+    "control_matches": 53,
+    "trial_matches": 98,
+    "high": 48,
+    "low": -169
+  },
+  "turns": 784,
+  "missed": 0,
+  "avoidable": 2,
+  "survival": 1,
+  "archive": {
+    "games": 336,
+    "wins": 0,
+    "draws": 2,
+    "losses": 334
+  },
+  "plies": 8945
+}

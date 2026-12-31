@@ -2,13 +2,15 @@
 
 ## December 31, 2026
 
-### [Two visits or three in search](repetitions/PLAN.md)
+### [Two visits or three in search](repetitions/README.md)
+
+The [latest paired trial](repetitions/matches.json) drew round 74 as White and lost 15 games against full native Stockfish 19. The [series](repetitions/series.json) now covers 336 fully documented games across builds, two draws and no wins. The patch scored 22.5/48 against default. Keep the default unchanged. The next development offset is 104.
 
 An [audit](repetitions/summary.json) of 140 archived games identified 67 voluntary second visits in 38 games. [The screen](repetitions/analysis.json) confirms that the old search can score a forced mate as a draw on a second visit. The trial recognized the mate. It solved three fewer ordinary puzzles at 10,000 nodes and two more at 20,000. These are retests.
 
 ### [Rook and queen near the king](incursion/README.md)
 
-The trial solved three more benchmarks at both budgets but scored 23/48 against default and lost all 16 games against full native Stockfish 19. The [complete series](incursion/summary.json) covers 320 games across builds, with one draw and no wins. [Round 45](incursion/STRATEGY.md) includes a replayable forced mate against every defense from move 58. Available continuation book offsets start at 72.
+The trial solved three more benchmarks at both budgets but scored 23/48 against default and lost all 16 games against full native Stockfish 19. The [complete series](incursion/summary.json) covers 320 games across builds, with one draw and no wins. [Round 45](incursion/STRATEGY.md) includes a replayable forced mate against every defense from move 58. At that stage the next continuation book offset was 72.
 
 ### [Middlegame search without a saved best move](scouts/README.md)
 
