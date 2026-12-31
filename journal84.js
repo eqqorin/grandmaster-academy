@@ -63,7 +63,7 @@ function showPractice(){
   root.replaceChildren();
   const {rows,temporary}=localReviews();
   if(temporary)add(root,"small","Storage unavailable. Some recent games may only last for this visit.");
-  if(!rows.length)add(root,"p","Your bot games, practice sessions and saved imports will appear here.");
+  if(!rows.length)add(root,"p","Your practice games and saved imports will appear here.");
   else add(root,"small","Up to 20 recent games of each type on this device.");
   for(const row of rows){
     const b=add(root,"button",[row.type,row.name,date(row.stamp)].filter(Boolean).join(" · "));

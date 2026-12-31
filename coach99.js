@@ -227,7 +227,7 @@ function openingReport(root,games,ticket){
         (row.n?" · "+decimal(row.sum/row.n)+"% opening accuracy":""));
       if(!row.problem)continue;
       const p=row.problem;
-      add(box,"p","You played "+p.number+" "+p.played+". Stockfish preferred "+p.best+".");
+      add(box,"p","You played "+p.number+" "+p.played+". Crownforge preferred "+p.best+".");
       button(box,"Retry move "+p.number,()=>{
         const match=drills(100).find(c=>c.fen===p.fen&&c.bestU===p.bestU);
         if(match)openDrill(match);

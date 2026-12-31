@@ -12,7 +12,7 @@ import { books } from "./books.js?v=65";
 import { bank } from "./puzzle/bank.js?v=65";
 import { flag,rpc } from "./gallery.js?v=123";
 
-import {mountRoyal124,dailyBot124} from "./royal124.js?v=213";
+import {mountRoyal124} from "./royal124.js?v=213";
 
 const el = id => (globalThis.academyViews ?? document).getElementById(id);
 // The signed-out landing page and guest dashboard keep their existing layout.
@@ -189,18 +189,18 @@ function recommend() {
     ((!q.rated && q.seconds < 86400) || named));
   const row = available.find(q => q.seconds === clock && q.inc===increment && !!q.rated===(mode.value==="rated")) || available[0];
   const action = el("recAction78");
-  const [bot,name,style]=dailyBot124();
-  el("recommend78").dataset.bot124=active||row?"":bot;
-  el("recHeading78").textContent = active ? "Current Game" : row?"Opponent spotlight":"Daily opponent";
+  const name = "Crownforge", style = "Practice with GM Academy’s own chess engine.";
+  el("recommend78").dataset.engine124=active||row?"":"crownforge";
+  el("recHeading78").textContent = active ? "Current Game" : row?"Opponent spotlight":"Practice";
   el("recName78").textContent = active ? "Play Online" : row?.handle || (row ? "Open search" : name);
   el("recClock78").textContent = active ? "Return to your game or invitation" :
     row ? [pool(row.seconds,row.inc),row.rated?"Rated":"Casual",formatClock(row.seconds,row.inc)].join(" · ") :
     style;
-  el("recTag78").textContent = active ? "Online" : row ? "In queue" : "Bot · Unrated";
-  action.textContent = active ? "Open Game" : row ? "Set Clock" : "Challenge Bot";
+  el("recTag78").textContent = active ? "Online" : row ? "In queue" : "Unrated";
+  action.textContent = active ? "Open Game" : row ? "Set Clock" : "Play Crownforge";
   action.onclick = () => {
     if (active) return page("online");
-    if (!row) return window.playBoss124?.(bot);
+    if (!row) return el("bots78").click();
     if (row.until <= Date.now() || !queues.includes(row)) return recommend();
     prepareSearch(row);
   };

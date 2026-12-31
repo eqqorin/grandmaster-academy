@@ -85,7 +85,6 @@ The second pass follows literal URLs in scripts and styles, checks the build inp
 | `pgn123.css` | styles122.mjs |
 | `play117.css` | styles122.mjs |
 | `player113.css` | styles122.mjs |
-| `portraits124.css` | styles122.mjs |
 | `positions113.css` | styles122.mjs |
 | `profiles124.css` | styles122.mjs |
 | `push118.css` | styles122.mjs |

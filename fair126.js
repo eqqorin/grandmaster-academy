@@ -4,8 +4,8 @@ import {signedIn} from "./account.js?v=220";
 import {Chess} from "./assets/chess.mjs";
 import {createFairReports} from "./fair-report186.js";
 
-const currentEngine="stockfish-19.0.2-lite-single";
-const engineLabel=id=>id===currentEngine?"Stockfish 19 Lite":id==="legacy"?"Stockfish 10 (previous)":"Earlier scan";
+const currentEngine="crownforge-v1-d4";
+const engineLabel=id=>id===currentEngine?"Crownforge":"Earlier scan";
 const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 
 const call=(op,payload={})=>rpc("academy_fair126",{op,payload});
@@ -184,7 +184,7 @@ async function scan(selected){
   let count=0, failed=false;
   stop.hidden=false;bar.inert=results.inert=true;
   try{
-    status.textContent="Preparing Stockfish 19 Lite…";
+    status.textContent="Preparing Crownforge…";
     const {analyze126}=await import("./fair-engine126.mjs?v=179");
     const rows=selected || (await call("dashboard",{filter:"unscanned",page:0})).games.slice(0,5);
     for(const g of rows){
@@ -257,7 +257,7 @@ function render(data,openId){
   add(guide,"p","Check the game and consider several opponents. Reports and unusual patterns are leads for review. Marking a game reviewed never affects an account, score or rating.");
   subtitle(guide,"Timing.","Regular intervals can occur naturally. SD measures how much move times vary. Timing checks skip opening moves, very fast moves, short clocks, correspondence games and time pressure.");
   subtitle(guide,"Repeated matchups.","The last 24 hours are checked for repeated early resignations, early timeouts or large one-sided rating changes between the same players.");
-  subtitle(guide,"Stockfish 19 Lite.","The server checks every minute for finished rated games. If a search exceeds its time budget, the server retries and skips incomplete comparisons. You can recheck games here without the server limit. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. 30-day totals keep different engine versions separate. Rechecking a game replaces its earlier comparison.");
+  subtitle(guide,"Crownforge.","The server checks every minute for finished rated games. If a search exceeds its time budget, the server retries and skips incomplete comparisons. You can recheck games here without the server limit. Both use depth 9, with up to 18 positions per side after move 10. They skip checks, recaptures, near ties and positions with little choice. Clear choices have a larger gap between the top two moves. 30-day totals keep different engine versions separate. Rechecking a game replaces its earlier comparison.");
   add(guide,"p","Games with 32 to 600 plies can be scanned. A ply is one move by one side. On-device rechecks validate the full engine variation before counting a choice. A pattern of high agreement requires samples across multiple games. It cannot establish whether a player used outside help.");
   add(guide,"p","Sprint pace excludes one-move puzzles. Puzzle patterns and game reports stay private.");
 }
@@ -289,7 +289,7 @@ el("openFair126").onclick=()=>{
   const row=add(heading,"div",null,"titleLine115");
   add(row,"h2","Fair play","").id="fairTitle126";
   button(row,"×",close,"close115").setAttribute("aria-label","Close fair play");
-  add(heading,"small","Stockfish 19 Lite · Last 30 days · Private review · No automatic penalties");
+  add(heading,"small","Crownforge · Last 30 days · Private review · No automatic penalties");
   const body=add(dlg,"div",null,"content115");
   bar=add(body,"div");
   const progress=add(body,"div",null,"row126");

@@ -181,10 +181,10 @@ function localEnd() {
   invite('Game over.')
 }
 function thinking(ticket: number) {
-  say('Stockfish 19 is thinking…')
+  say('Crownforge is thinking…')
   board.set(game, false, side === 'b')
   void engine
-    .evaluate(game, 7)
+    .evaluate(game, 'play')
     .then(({ move }) => {
       if (ticket !== revision) return
       play(game, move)
@@ -210,7 +210,7 @@ function bot(fen?: string) {
   game = new Chess(fen)
   side = game.turn()
   board.set(game, true, side === 'b')
-  text('matchTitle', fen ? 'Comeback · Stockfish 19' : 'Practice · Stockfish 19')
+  text('matchTitle', fen ? 'Comeback · Crownforge' : 'Practice · Crownforge')
   text('stop', 'End practice')
   say('You play ' + (side === 'w' ? 'White' : 'Black') + ' · Your move')
 }
@@ -281,7 +281,7 @@ function seek(clock: Clock) {
         pending = undefined
         btn('start').disabled = false
         say('Lobby unavailable.')
-        action('extras', 'Play Stockfish 19', () => bot())
+        action('extras', 'Play Crownforge', () => bot())
       }
     }, 3500)
   }
@@ -305,7 +305,7 @@ function queued(clock: Clock, since: number) {
 function tick() {
   if (view === 'queued' && joined && Date.now() - started >= 12000 && !el('extras').childElementCount) {
     say('Still waiting for a player.')
-    action('extras', 'Play Stockfish 19 instead', () => {
+    action('extras', 'Play Crownforge instead', () => {
       afterCancel = true
       emit({ type: 'cancel' })
     })
@@ -454,7 +454,7 @@ async function connect() {
       pending = undefined
       btn('start').disabled = false
       say('Lobby unavailable.')
-      action('extras', 'Play Stockfish 19', () => bot())
+      action('extras', 'Play Crownforge', () => bot())
     }
     const delay = Math.min(15000, 750 * 2 ** Math.min(5, attempts++))
     setTimeout(() => {
@@ -595,9 +595,9 @@ async function startReview(blind = false) {
   reviewDialog.close()
   resetUI('review')
   jump()
-  text('matchTitle', 'Stockfish 19 · Quick review')
+  text('matchTitle', 'Crownforge · Quick review')
   board.set(source, false)
-  say('Starting Stockfish 19…')
+  say('Starting Crownforge…')
   const id = revision
   try {
     const point = await review(
@@ -614,7 +614,7 @@ async function startReview(blind = false) {
       'matchTitle',
       point.loss ? 'Turning point · Ply ' + point.ply : 'No clear swing · Ply ' + point.ply
     )
-    const reveal = () => say('Played ' + point.actual + ' · Stockfish 19 suggests ' + point.better)
+    const reveal = () => say('Played ' + point.actual + ' · Crownforge suggests ' + point.better)
     if (point.moments.length) {
       const start = action('extras', 'Switchback', () => void practice(start, point.moments))
       if (blind) {

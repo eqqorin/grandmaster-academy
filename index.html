@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0d0d0c" />
     <title>Play 1v1 Chess &amp; Review Your Games | GM Academy</title>
-    <meta name="description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
+    <meta name="description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Crownforge, GM Academy’s own chess engine." />
     <link rel="canonical" href="https://gmacademy.app/" />
     <meta property="og:title" content="Play 1v1 Chess &amp; Review Your Games | GM Academy" />
-    <meta property="og:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
+    <meta property="og:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Crownforge, GM Academy’s own chess engine." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gmacademy.app/" />
     <meta property="og:image" content="https://gmacademy.app/assets/review86.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Play 1v1 Chess &amp; Review Your Games | GM Academy" />
-    <meta name="twitter:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy." />
+    <meta name="twitter:description" content="Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Crownforge, GM Academy’s own chess engine." />
     <meta name="twitter:image" content="https://gmacademy.app/assets/review86.png" />
     <meta name="referrer" content="no-referrer" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-icon" href="/assets/gm-gold-180.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gmacademy.app/#org","name":"GM Academy","url":"https://gmacademy.app/","logo":"https://gmacademy.app/assets/512.png"},{"@type":"WebSite","@id":"https://gmacademy.app/#site","name":"GM Academy","url":"https://gmacademy.app/","publisher":{"@id":"https://gmacademy.app/#org"},"alternateName":"GM Academy"},{"@type":"WebPage","url":"https://gmacademy.app/","isPartOf":{"@id":"https://gmacademy.app/#site"},"@id":"https://gmacademy.app/#page","name":"Play 1v1 Chess & Review Your Games | GM Academy","description":"Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Stockfish 19 at GM Academy.","inLanguage":"en","publisher":{"@id":"https://gmacademy.app/#org"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gmacademy.app/#org","name":"GM Academy","url":"https://gmacademy.app/","logo":"https://gmacademy.app/assets/512.png"},{"@type":"WebSite","@id":"https://gmacademy.app/#site","name":"GM Academy","url":"https://gmacademy.app/","publisher":{"@id":"https://gmacademy.app/#org"},"alternateName":"GM Academy"},{"@type":"WebPage","url":"https://gmacademy.app/","isPartOf":{"@id":"https://gmacademy.app/#site"},"@id":"https://gmacademy.app/#page","name":"Play 1v1 Chess & Review Your Games | GM Academy","description":"Play a free 1v1 chess game without an account, solve the daily puzzle, or review a turning point with Crownforge, GM Academy’s own chess engine.","inLanguage":"en","publisher":{"@id":"https://gmacademy.app/#org"}}]}</script>
     <link rel="icon" href="/quick/knight.svg" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/quick/reader.woff2" />
@@ -30,6 +30,8 @@
     <script src="/profile-storage.js?v=109"></script><script src="/quick/dispatch.js"></script>
     <link rel="stylesheet" href="/quick/site.css" />
     <script type="module" src="/quick/home.js"></script>
+    <link rel="stylesheet" href="/quick/coaches.css">
+    <script type="module" src="/src/engine/coachRoom.js"></script>
   </head>
   <body>
     <a href="#clocks" class="skip">Skip to play</a>
@@ -148,6 +150,12 @@
           </div>
         </div>
       </section>
+      <div class="wrap" id="crownforge">
+        <button id="coach7-open" type="button" aria-haspopup="dialog">
+          <img src="/assets/gm268-mark.svg" alt="">
+          <span><strong>Play Crownforge</strong><small>Practice against GM Academy’s own chess engine.</small></span>
+        </button>
+      </div>
       <section class="wrap paths" aria-labelledby="pathsLabel">
         <h2 id="pathsLabel">Learning Paths</h2>
         <nav aria-label="Learning paths">

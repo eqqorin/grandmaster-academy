@@ -1,12 +1,12 @@
 # Automatic private review
 
-Automated checks and manual review share the same chess.js replay, single-threaded Stockfish 19 Lite (Stockfish.js 19.0.2), 8 MiB hash setting, two candidate lines, depth and comparison criteria. The server uses an embedded copy of the same pinned WebAssembly file. The build verifies both upstream files and replaces their browser transport with an in-process adapter. Each job uses a fresh engine instance. Only immutable compiled code can be shared between jobs.
+Automated checks and manual review use the same chess.js replay and Crownforge WASM build, two candidate lines and a depth of four plies. The server embeds the browser module with its matching glue and a local message adapter. Each job gets a fresh engine instance. Treat the comparison as one signal for human review. It cannot establish misconduct.
 
 ## Release checks
 
 Run `node supabase/worker129/build.mjs` and `node --disallow-code-generation-from-strings supabase/worker129/smoke.mjs`. Run `deno check --no-lock supabase/worker129/index.ts` and `deno eval --no-lock 'import {probe133} from "./supabase/worker129/scan133.mjs"; await probe133()'`. Package index.ts, plan130.mjs, scan133.mjs, engine.mjs, stockfish.mjs and assets/chess.mjs together as the academy-fair-worker129 Edge Function. The wrapper retains the GPL notice in the existing engine. No credentials belong in the bundle.
 
-Run `node tests/calibration133.mjs` to compare the old and new engines on the same nine historical games. The legacy file stays in the repository for this regression test. The site and server never load it for new reviews. Run `psql -X -v ON_ERROR_STOP=1 -f tests/fair126.sql` only in a disposable PostgreSQL database. The browser integration test `python tests/fair133.py` uses Playwright Chromium and WebKit with local mock sessions and real engine searches.
+Run `node tests/fair-access186.mjs` to apply the scanner transition to a disposable database and check authorization, rejection of old scans, and preservation of player ratings. Release the matching worker and `20261231120146_crownforge_site.sql` together.
 
 ## Deployment and access
 
@@ -14,7 +14,7 @@ The deployment uses function-level authentication instead of gateway JWT verific
 
 For an existing installation with migrations through 202612220030, apply 20261222013300_fair133.sql atomically with the worker upgrade. Deploy the corresponding admin module after the worker check. Existing installations keep the same scheduler. For a fresh install, set the project URL in 202612220028, apply the migrations in order and run enable.sql as the scheduler owner only after verification.
 
-The worker calls the three-argument fair_worker129 RPC with the exact build string stockfish-19.0.2-lite-single on each claim and save. Older clients must reload before saving an admin comparison. The migration invalidates unfinished leases and restarts partial scans. Completed comparisons and review decisions stay intact. Aggregated engine results are grouped by version. Rechecking a finished game replaces its prior result. Reports and timing trends span all versions.
+The worker calls the three-argument fair_worker129 RPC with the exact build string crownforge-v1-d4 on each claim and save. Older clients must reload before saving an admin comparison. The migration invalidates unfinished leases and restarts partial scans. Completed comparisons and review decisions stay intact. Aggregated engine results are grouped by version. Rechecking a finished game replaces its prior result. Reports and timing trends span all versions.
 
 ## Queue
 
@@ -22,7 +22,7 @@ The minute job looks for completed, unreviewed, unscanned rated games from the l
 
 The scheduler never changes a game, account, rating or penalty. The existing admin dashboard receives only the same aggregate counts as manual review. A racing review or completed comparison takes precedence. Administrators can rerun comparisons locally, including positions that exceeded the worker budget.
 
-To verify the deployed adapter, an owner can issue a one-use probe from privileged SQL. A successful HTTP 204 means the expected Stockfish ID and a fixed depth-9 comparison passed. No player, game or review record is created. Check the returned request ID in net._http_response. If delivery fails, remove expired entries from academy.fair_probe133.
+To verify the deployed adapter, an owner can issue a one-use probe from privileged SQL. A successful HTTP 204 means the expected Crownforge ID and a fixed depth-4 comparison passed. No player, game or review record is created. Check the returned request ID in net._http_response. If delivery fails, remove expired entries from academy.fair_probe133.
 
 ```sql
 with probe as (

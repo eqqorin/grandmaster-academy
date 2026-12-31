@@ -18,7 +18,7 @@ function saved(id){
   for(const move of ["f3","e5","g4"])chess.move(move);
   return {source:"game."+id,fen:chess.fen(),san:"Nc6",bestU:"d8h4",best:"Qh4#",loss:100};
 }
-test("the daily drill is a real blunder for the reviewed side with a legal Stockfish answer",()=>{
+test("the daily drill is a real blunder for the reviewed side with a legal Crownforge answer",()=>{
   const review=game(1),card=saved(1);
   const pick=dailyPick117([review],[card],monday);
   assert.equal(pick.card,card);

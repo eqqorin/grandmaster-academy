@@ -1,7 +1,9 @@
 import { Chess } from "/assets/chess.mjs";
+import { progressiveHints } from "./hints.mjs";
 import { Engine } from "./engine.mjs";
 import { load, rpc, url } from "./api.mjs";
 const $ = (id) => document.getElementById(id);
+const hint = progressiveHints($("tools"));
 let c,
   game,
   engine,
@@ -138,6 +140,7 @@ function tap(s) {
     return;
   }
   ready = false;
+  hint();
   last = game.move({ from: selected, to: s, promotion: $("promotion").value });
   selected = null;
   void step(round);
@@ -145,6 +148,11 @@ function tap(s) {
 function finish(resigned = false) {
   if (done) return;
   done = true;
+  hint();
+  const snapshot = {pgn:game.pgn(),side:c.player_color};
+  if(game.history().length)void import("../src/coaching/personalPuzzles.js")
+    .then(({collect,replay})=>collect({rows:replay(snapshot),side:snapshot.side}))
+    .catch(()=>{ $("message").textContent="Personal puzzles could not sync."; });
   ready = false;
   engine.close();
   draw();
@@ -157,7 +165,7 @@ function finish(resigned = false) {
       ? "Comeback complete!"
       : resigned
         ? "You resigned"
-        : "Stockfish wins";
+        : "Crownforge wins";
   $("status").textContent = drawResult
     ? "Draw"
     : resigned
@@ -206,7 +214,7 @@ async function step(n) {
       const human = game.turn() === c.player_color;
       $("status").textContent = human
         ? "Evaluating…"
-        : "Stockfish 19 is thinking…";
+        : "Crownforge is thinking…";
       const moves = game.history({ verbose: true }).map((m) => m.lan);
       const reading = await engine.search(c.fen, moves);
       if (n !== round) return;
@@ -214,6 +222,7 @@ async function step(n) {
         meter(human ? reading.survival : reading.opponentSurvival);
       if (human) {
         ready = true;
+        hint(game.fen());
         draw();
         $("status").textContent =
           "Your move" + (game.inCheck() ? " · Check" : "");
@@ -226,6 +235,7 @@ async function step(n) {
   }
 }
 async function start() {
+  hint();
   const n = ++round;
   engine?.close();
   won = done = ready = false;
@@ -245,8 +255,8 @@ async function start() {
       (c.player_color === "b" ? "BLACK" : "WHITE");
     $("title").textContent = c.title;
     $("goal").textContent =
-      "Draw or beat Stockfish 19." +
-      (c.player_color !== game.turn() ? " Stockfish moves first." : "");
+      "Draw or beat Crownforge." +
+      (c.player_color !== game.turn() ? " Crownforge moves first." : "");
     $("initial").textContent = "Started at " + c.survival_probability + "%";
     for (const id of ["meter", "board", "share", "sound", "tools"])
       $(id).hidden = false;
@@ -254,7 +264,7 @@ async function start() {
     counts();
     meter(c.survival_probability);
     draw();
-    $("status").textContent = "Loading Stockfish 19…";
+    $("status").textContent = "Loading Crownforge…";
     engine = new Engine();
     await engine.start();
     await step(n);
@@ -268,11 +278,11 @@ $("resign").onclick = () => {
 };
 const copy = () =>
   won
-    ? "Stockfish gave me a " +
+    ? "Crownforge gave me a " +
       c.survival_probability +
       "% chance to survive this lost position on GM Academy—and I saved it. Can you? " +
       url(c)
-    : "Can you save this position against Stockfish 19? " + url(c);
+    : "Can you save this position against Crownforge? " + url(c);
 async function clipboard(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -318,6 +328,7 @@ $("card").onclick = async () => {
   }
 };
 window.addEventListener("pagehide", () => {
+  hint();
   round++;
   engine?.close();
   ready = false;

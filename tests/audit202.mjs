@@ -17,7 +17,7 @@ function check(from,url){
   links++;
   if(!names.has(name)){
     // The fair-play build produces the worker adapter and bundled engine.
-    if(from.startsWith('supabase/worker129/')&&/^supabase\/worker129\/(?:engine|stockfish)\.mjs$/.test(name)&&existsSync(name))return;
+    if(from.startsWith('supabase/worker129/')&&/^supabase\/worker129\/(?:engine|crownforge|assets\/gma_engine)\.mjs$/.test(name)&&existsSync(name))return;
     failures.push(from+' -> '+name);
   }
   else if(parsed.hash&&name.endsWith('.html')){

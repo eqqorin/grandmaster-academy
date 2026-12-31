@@ -70,17 +70,17 @@ export function position(fen,played,best,loss=0,band=1){
     why='The king must answer the check. Check whether the other target can escape as part of that reply.';
   }else if(missed&&recommended.promotion){
     skill='promote.pawn';
-    prompt='Which promotion did Stockfish choose?';
+    prompt='Which promotion did Crownforge choose?';
     hint='Compare checks and stalemate before you decide which piece to make.';
     why='Compare all four promotion choices. The engine preferred '+recommended.san+' in this search.';
   }else if(missed&&recommended.captured){
     skill='win.material';
-    prompt='Which capture did Stockfish prefer here?';
+    prompt='Which capture did Crownforge prefer here?';
     hint='List your captures and check what your opponent can take back.';
-    why='Stockfish chose '+recommended.san+'. Compare the recapture before counting material.';
+    why='Crownforge chose '+recommended.san+'. Compare the recapture before counting material.';
   }else{
     if(missed&&['n','b','r','q'].includes(recommended.piece)&&!alternative.isCheck())skill='improve.piece';
-    prompt=missed?'Which move did Stockfish prefer?':'Can you reconstruct the engine’s first choice?';
+    prompt=missed?'Which move did Crownforge prefer?':'Can you reconstruct the engine’s first choice?';
     hint=band<2?'Look for threats against your pieces, then check what you can attack.':'Compare two candidates against the strongest reply you can find.';
     why='The engine preferred '+recommended.san+' here. Other moves can be playable too.';
   }

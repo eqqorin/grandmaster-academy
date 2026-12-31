@@ -109,9 +109,9 @@ test('Current release shell warms only essential assets, leaves unrelated caches
     assert.ok(files.includes(asset)&&html.includes(asset),asset);
   }
   assert.ok(files.includes('move-coach.js?v=176')&&read('arena.js').includes('move-coach.js?v=176'));
-  assert.ok(files.includes('practice-bot139.js?v=177')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
-  assert.ok(read('arena.js').includes('./practice-bot139.js?v=177'));
-  assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('practice-bot139.js').includes('./practice-history177.js'));
+  assert.ok(files.includes('src/engine/practiceWorker.js')&&files.includes('crownforge.js')&&files.includes('practice-entry167.js?v=196')&&files.includes('adaptive172.js'));
+  assert.ok(files.includes('src/engine/uciWorker.js')&&read('arena.js').includes('./src/engine/uciWorker.js'));
+  assert.ok(files.includes('practice-history177.js')&&read('arena.js').includes('./practice-history177.js')&&read('arena.js').includes('uciPosition(practiceSnapshot('));
   assert.ok(files.includes('arena.js?v=284')&&html.includes('arena.js?v=284'));
   for(const name of ['workspace140.js?v=195','workspace140.css?v=212']){
     assert.ok(html.includes(name));assert.ok(files.includes(name));

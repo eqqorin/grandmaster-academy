@@ -150,7 +150,7 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
         prepare(result,rows,side,depth);
       }catch{result.textContent="Practice could not load. Try again."}
     });
-    result.textContent="Create up to five puzzles for this side from Stockfish analysis. Saved in My coach and synced when connected.";
+    result.textContent="Create up to five puzzles for this side from Crownforge analysis. Saved in My coach and synced when connected.";
   }
   const stats=put(root,"div");
   function update(){
@@ -260,7 +260,7 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
           put(right,"p","Who has the initiative? Which weak squares or pawn breaks matter after exchanges?");
           inspect(g.fen()).forEach(s=>put(right,"p",s));
         }
-        const submit=button(right,"Compare with Stockfish",reveal);
+        const submit=button(right,"Compare with Crownforge",reveal);
         submit.className="primary";
         submit.disabled=!branches.some(a=>a.length);
       }
@@ -273,7 +273,7 @@ export function mountTrainer(root,{rows,side,academy,elo,temporary,depth,show,sa
         feedback.textContent="Starting position";
         right.replaceChildren();
         put(right,"h3",r.number+r.san+" · "+r.label);
-        put(right,"p","Stockfish 19 · Depth "+(r.depth||depth)+" · White’s evaluation: "+r.beforeText+" → "+r.afterText);
+        put(right,"p","Crownforge · Depth "+(r.depth||depth)+" · White’s evaluation: "+r.beforeText+" → "+r.afterText);
         put(right,"p",r.reason+" "+(r.note||""));
         const entered=branches.filter(a=>a.length);
         const lines=entered.map(a=>compare(r,a));

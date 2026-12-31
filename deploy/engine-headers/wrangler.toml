@@ -1,0 +1,8 @@
+name = "gma-engine-headers"
+main = "index.mjs"
+compatibility_date = "2025-12-01"
+workers_dev = false
+routes = [
+  { pattern = "gmacademy.app/study-room/*", zone_name = "gmacademy.app" },
+  { pattern = "gmacademy.app/src/engine/*", zone_name = "gmacademy.app" }
+]

@@ -1,4 +1,4 @@
-import './gm-stockfish.js';
+import './crownforge.js';
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 import { installPgn123, parsePgn123, readPgn123, splitPgn123 } from "./pgn123.js?v=123";
@@ -428,7 +428,7 @@ function compareLines(c, answer) {
     message(move?move.san+" · "+btn.parentElement.dataset.line:"Before move "+c.fen.split(" ")[5]);
   }
   const reset=button(comparison,"Before",()=>inspect(c.fen,null,reset));
-  for (const [title,moves] of [["Your game",actual],[alt?"Your solution":"Stockfish",alt?[answer]:best]]) {
+  for (const [title,moves] of [["Your game",actual],[alt?"Your solution":"Crownforge",alt?[answer]:best]]) {
     const row=add(comparison,"div","");
     row.dataset.line=title;
     add(row,"small",title);
@@ -497,7 +497,7 @@ function render() {
     add(info, "h3", c.theme);
     if (solved) {
       compareLines(c, game.history()[0]);
-      button(info, "Play it out against Stockfish", () => {
+      button(info, "Play it out against Crownforge", () => {
         if (!window.inMatch) window.practiceFen(c.fen);
       }).className="primary";
     } else {
@@ -519,7 +519,7 @@ function render() {
       });
       button(hints,"Show move",()=>{
         assisted=true;
-        message("Stockfish suggests "+c.best+". Play it to compare both lines.");
+        message("Crownforge suggests "+c.best+". Play it to compare both lines.");
       });
     }
     if (queue.length > 1)
@@ -549,7 +549,7 @@ function render() {
         edit && id === "analysisBoard" ? "primary" : "";
   }
   if (!edit && !game.isGameOver())
-    button(bridge, "Play vs Stockfish", () => {
+    button(bridge, "Play vs Crownforge", () => {
       if (
         !el("ahistory").textContent.trim() ||
         confirm("Replace your current practice position?")
@@ -573,11 +573,11 @@ function render() {
 function analyze(rev) {
   const heading=add(info,"div","");
   heading.className="engineHeading123";
-  add(heading,"h3","Stockfish 19 Lite");
+  add(heading,"h3","Crownforge");
   const label=add(heading,"label","Lines ");
   const pref=el("pv84"),lines=pref.cloneNode(true);
   lines.id="analysisLines123";
-  lines.setAttribute("aria-label","Stockfish lines");
+  lines.setAttribute("aria-label","Crownforge lines");
   lines.value=pref.value||"1";
   label.append(lines);
   lines.onchange=()=>{
@@ -593,15 +593,15 @@ function analyze(rev) {
   const count=Math.min(Number(lines.value)||1,legal.length);
   const panel=add(info,"div","");
   panel.className="engineOptions123";
-  const status=add(info,"small","Depth 11 · Scores favor White when positive.");
-  out.textContent="Loading Stockfish 19 Lite…";
+  const status=add(info,"small","Depth 4 · Scores favor White when positive.");
+  out.textContent="Loading Crownforge…";
   let w, identified=false, configured=false, searching=false;
   const candidates=[];
   function failure(timedOut=false){
     if(w && engine!==w)return;
     stopBoardEngine();
     if(rev!==revision||window.inMatch)return;
-    out.textContent=timedOut?"Stockfish timed out. ":"Stockfish 19 Lite unavailable. ";
+    out.textContent=timedOut?"Crownforge timed out. ":"Crownforge unavailable. ";
     button(out,"Retry analysis",()=>{
       if(rev===revision&&active==="analysisBoard"&&!window.inMatch)render();
     });
@@ -633,12 +633,12 @@ function analyze(rev) {
     if(!seen.size)return failure();
     panel.replaceChildren(fragment);
     out.hidden=true;
-    status.textContent="Depth 11 · "+seen.size+(seen.size===1?" line":" lines")+
+    status.textContent="Depth 4 · "+seen.size+(seen.size===1?" line":" lines")+
       (count<Number(lines.value)?" available":"")+
       " · Positive scores favor White. Select a line to play its first move.";
   }
   try {
-    w=engine=gmStockfish.open(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+    w=engine=gmCrownforge.open(new URL("./src/engine/uciWorker.js",import.meta.url));
   } catch { return failure(); }
   engineTimer=setTimeout(()=>failure(true),60000);
   w.onerror=w.onmessageerror=()=>failure();
@@ -647,7 +647,7 @@ function analyze(rev) {
     if(rev!==revision||window.inMatch||active!=="analysisBoard")return stopBoardEngine();
     const s=String(e.data).trim();
     if(s.startsWith("id name ")){
-      if(s!=="id name Stockfish 19 Lite WASM")return failure();
+      if(s!=="id name Crownforge WASM")return failure();
       identified=true;
       return;
     }
@@ -666,7 +666,7 @@ function analyze(rev) {
       engineTimer=setTimeout(()=>failure(true),60000);
       out.textContent="Evaluating…";
       w.postMessage("position fen "+fen);
-      w.postMessage("go depth 11");
+      w.postMessage("go depth 4");
       return;
     }
     if(!searching)return;
@@ -686,10 +686,10 @@ function analyze(rev) {
       (score>0?"+":"")+(score/100).toFixed(2);
     const depth=Number(s.match(/\bdepth (\d+)/)?.[1]||0);
     const moves=m[3].trim().split(/\s+/).slice(0,6);
-    if(depth===11)candidates[rank-1]={score:display,moves};
+    if(depth===4)candidates[rank-1]={score:display,moves};
     if(rank===1){
       const first=legal.find(move=>move.lan===moves[0]);
-      out.textContent="Depth "+depth+" / 11 · "+display+(first?" · "+first.san:"");
+      out.textContent="Depth "+depth+" / 4 · "+display+(first?" · "+first.san:"");
     }
   };
   try { w.postMessage("uci"); } catch { failure(); }

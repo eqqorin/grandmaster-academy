@@ -1,4 +1,4 @@
-import '../gm-stockfish.js';
+import '../crownforge.js';
 import '../board-motion.js';
 import { Chess } from "../assets/chess.mjs";
 import "../pieces.js?v=93";
@@ -102,35 +102,34 @@ function chooseEngine(useFull) {
   stopAnalysis();
   full = useFull;
   modePicker.value = full ? "full" : "lite";
-  hint.textContent = full
-    ? "Analyzing with Full may download about 99 MB."
-    : "Stockfish 19 Lite loads only when you analyze.";
+  hint.textContent = "Crownforge runs on this device when you analyze.";
 }
 
-// Score only an exact line at the requested depth matching the final UCI move.
+// Accept exact scores at the requested depth. A verified mate in one
+// can finish earlier and must report its actual search depth.
 // Replay the sample history so the engine can account for repeated positions.
 analyze.onclick = () => {
   if (engine) return stopAnalysis("Analysis stopped.");
   const requested = Number(depthPicker.value);
-  if (ply === positions.length - 1 || ![8,12,16,18].includes(requested)) return;
-  const depth = gmStockfish.depth(requested);
+  if (ply === positions.length - 1 || ![3,4,5,6].includes(requested)) return;
+  const depth = gmCrownforge.depth(requested);
   // A browser restoring a previous selection must never trigger a large download.
   if (modePicker.value !== (full ? "full" : "lite")) return chooseEngine(false);
-  const version = full ? "Full" : "Lite";
-  const expected = full ? "id name Stockfish 19 WASM" : "id name Stockfish 19 Lite WASM";
+  const version = "Crownforge";
+  const expected = "id name Crownforge WASM";
   // loadGame already validated every move. Preserve full history for the
   // engine and use the selected snapshot for the single returned move.
   const snapshot = positions[ply];
   const moves = positions.slice(1, ply + 1).map(p => p.move.lan);
-  const unavailable = () => stopAnalysis("Stockfish 19 " + version + " unavailable. You can still replay the game.");
+  const unavailable = () => stopAnalysis(version + " unavailable. You can still replay the game.");
   try {
     // Each upstream single-thread worker loads its matching .wasm file beside it.
-    engine = gmStockfish.open(new URL("../assets/sf19/stockfish-19-" + (full ? "" : "lite-") + "single.js", import.meta.url));
+    engine = gmCrownforge.open("/src/engine/uciWorker.js");
     const worker = engine;
     let score, identified = false, configured = false, searching = false;
     analyze.textContent = "Stop analysis";
-    evaluation.textContent = "Loading Stockfish 19 " + version + "…";
-    timeout = setTimeout(() => stopAnalysis("Stockfish 19 " + version + " timed out while loading."), full ? 180000 : 60000);
+    evaluation.textContent = "Loading " + version + "…";
+    timeout = setTimeout(() => stopAnalysis(version + " timed out while loading."), full ? 180000 : 60000);
     worker.onerror = worker.onmessageerror = () => { if (worker === engine) unavailable(); };
     worker.onmessage = ({data}) => {
       if (worker !== engine) return;
@@ -153,10 +152,12 @@ analyze.onclick = () => {
         worker.postMessage("ucinewgame");
         worker.postMessage("position startpos" + (moves.length ? " moves " + moves.join(" ") : ""));
         worker.postMessage("go depth " + depth);
-      } else if (searching && line.startsWith("info ") && Number(line.match(/\bdepth (\d+)/)?.[1]) === depth) {
+      } else if (searching && line.startsWith("info ")) {
+        const actual = Number(line.match(/\bdepth (\d+)/)?.[1]);
         const value = line.match(/\bscore (cp|mate) (-?\d+)\b/);
         if (value && !/\b(upperbound|lowerbound)\b/.test(line)) {
-          score = { kind: value[1], value: Number(value[2]), move: line.match(/\bpv (\S+)/)?.[1] };
+          if (actual !== depth && !(actual > 0 && actual < depth && value[1] === 'mate' && value[2] === '1')) return;
+          score = { depth: actual, kind: value[1], value: Number(value[2]), move: line.match(/\bpv (\S+)/)?.[1] };
         }
       } else if (searching && line.startsWith("bestmove ")) {
         const lan = line.split(/\s+/)[1];
@@ -166,12 +167,13 @@ analyze.onclick = () => {
             move = new Chess(snapshot.fen).move({from:lan.slice(0,2),to:lan.slice(2,4),promotion:lan[4]});
           } catch { /* Reject illegal engine output below. */ }
         }
-        if (!move || move.lan !== lan || !score || score.move !== lan) return stopAnalysis("No reliable score at this depth.");
+        if (!move || move.lan !== lan || !score || score.move !== lan ||
+            (score.depth !== depth && !move.san.endsWith('#'))) return stopAnalysis("No reliable score at this depth.");
         const white = snapshot.turn === "w" ? score.value : -score.value;
         const leader = white > 0 ? "White" : "Black";
         const estimate = score.kind === "mate" ? leader + " mates in " + Math.abs(white)
           : white === 0 ? "Even" : leader + " +" + (Math.abs(white) / 100).toFixed(2) + " pawns";
-        stopAnalysis(label(move, ply + 1) + " · " + estimate + " · " + version + " · Depth " + depth);
+        stopAnalysis(label(move, ply + 1) + " · " + estimate + " · " + version + " · Depth " + score.depth);
       }
     };
     worker.postMessage("uci");

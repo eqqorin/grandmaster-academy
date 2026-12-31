@@ -280,7 +280,7 @@ export function question(game,raw,context,played) {
   if(/\b(blunder\w*|mistake|lose|lost|my move|i play(?:ed)?|wrong|bad|instead)\b/i.test(q))return {type:"played"};
   if(/\b(threat\w*|attack\w*|hang\w*|undefended|danger|defen\w*)\b/i.test(q))return {type:"threats"};
   if(/\b(plan|goal|strategy|strategic|teach|idea|position|long.term|focus)\b/i.test(q))return {type:"plan"};
-  if(/\b(why|best|move|play|evaluate|analyse|analyze|show|win|explain|mate|check|winning|next|stockfish|hint|how|line)\b/i.test(q))return {type:"best"};
+  if(/\b(why|best|move|play|evaluate|analyse|analyze|show|win|explain|mate|check|winning|next|crownforge|hint|how|line)\b/i.test(q))return {type:"best"};
   return {type:"help"};
 }
 
@@ -353,7 +353,7 @@ function verdict(best,trial){
   const diff=best.score-trial.score;
   if(best.pv[0]===trial.pv[0])return "This matches the engine’s first choice.";
   if(trial.mate<0 && !(best.mate<0))return "This allows a forced mate in the engine line.";
-  if(best.mate>0 && !(trial.mate>0))return "Stockfish found a forced mate in a different line.";
+  if(best.mate>0 && !(trial.mate>0))return "Crownforge found a forced mate in a different line.";
   if(trial.mate!==null||best.mate!==null)return "Compare the mating lines below.";
   if(diff<35)return "The two evaluations are close at this depth.";
   return "This costs about "+(diff/100).toFixed(1)+" pawns of evaluation compared with the top line.";
@@ -418,7 +418,7 @@ export function mountCoach(host,options={}){
   try{if(ctx.played)played=new Chess(start).move(ctx.played);}catch{}
   const head=add(root,"div",null,"c14-head");
   add(head,"strong",ctx.title||"Ask your coach");
-  add(head,"small","Stockfish 19 Lite · On device");
+  add(head,"small","Crownforge · On device");
   const layout=add(root,"div",null,"c14-grid"),left=add(layout,"div"),right=add(layout,"div");
   const board=add(left,"div",null,"c14-board"),tools=add(left,"div",null,"c14-tools");
   const status=add(left,"small",null,"c14-status");
@@ -432,7 +432,7 @@ export function mountCoach(host,options={}){
   const shortcuts=add(right,"div",null,"c14-tools c14-follow");
   const privacy=add(right,"details",null,"c14-privacy");
   add(privacy,"summary","Coach memory on this device");
-  add(privacy,"small","The coach remembers move choices for up to 12 positions for 30 days on this profile. Questions stay in this chat. If your browser already has a local language model, it can interpret unfamiliar phrasing. Stockfish checks the lines on this device. Scores are estimates.");
+  add(privacy,"small","The coach remembers move choices for up to 12 positions for 30 days on this profile. Questions stay in this chat. If your browser already has a local language model, it can interpret unfamiliar phrasing. Crownforge checks the lines on this device. Scores are estimates.");
   button(add(privacy,"div",null,"c14-tools"),"Clear coach memory",()=>ask("Forget context"));
   let selected="",line=[],ply=0,lineFen=start,answer=null,focus=null;
   function go(index){
@@ -638,7 +638,7 @@ export function mountCoach(host,options={}){
       if(cache.size>=30)cache.delete(cache.keys().next().value);
       cache.set(key,r);return r;
     };
-    status.textContent="Checking this position with Stockfish…";
+    status.textContent="Checking this position with Crownforge…";
     try{
       if(type==="line"){
         const after=new Chess(fen),entered=intent.moves.map(m=>after.move(m).san);
@@ -696,7 +696,7 @@ export function mountCoach(host,options={}){
         type==="threats" && attacks(startBoard),
         candidate && verdict(best,trial),
         trialNote && "After your move, "+trialNote,
-        "Stockfish’s top line begins with "+original.san[0]+". "+bestNote
+        "Crownforge’s top line begins with "+original.san[0]+". "+bestNote
       ].filter(Boolean).join("\n\n");
       const parent=message(q,text);
       if(candidate)lastTry={fen,move:candidate};
@@ -712,7 +712,7 @@ export function mountCoach(host,options={}){
     }catch{
       if(check()){
         const facts=type==="threats"?attacks(new Chess(fen))+" ":type==="plan"?strategy(new Chess(fen),intent).text+" ":"";
-        message(q,(intent.guide?intent.guide+" ":"")+facts+"Stockfish could not verify a line. Reconnect and try again.");
+        message(q,(intent.guide?intent.guide+" ":"")+facts+"Crownforge could not verify a line. Reconnect and try again.");
         status.textContent="Analysis unavailable";
       }
     }finally{if(id===generation)running=null;}

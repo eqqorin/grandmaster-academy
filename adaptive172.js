@@ -1,4 +1,4 @@
-// Stockfish UCI reports the score for the side to move, which is the bot
+// Crownforge UCI reports the score for the side to move, which is the bot
 // during the probe. Keep the band symmetric across colors. No player ratings
 // or persistent profile changes are involved.
 export function probeScore(line,previous=null){

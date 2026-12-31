@@ -161,7 +161,7 @@ function variants(root){
   const bar=controls(ui.right), kind=add(bar,"select",""), opponent=add(bar,"select","");
   kind.setAttribute("aria-label","Variant");opponent.setAttribute("aria-label","Opponent");
   kind.add(new Option("Three-check","three"));kind.add(new Option("King of the Hill","hill"));
-  opponent.add(new Option("Practice bot","bot"));opponent.add(new Option("Two players","both"));
+  opponent.add(new Option("Two players","both"));
   const rules=add(ui.right,"p"), counter=add(ui.right,"p"), actions=controls(ui.right), notation=add(ui.right,"p");
   let g, checks, positions, finished, timer, flipped=false,writer;
   const notice=add(ui.right,'small','');
@@ -215,34 +215,26 @@ function variants(root){
       ui.turn.textContent=reason+" · "+result;
       window.dispatchEvent(new CustomEvent("practiceResult279",{detail:{mode:kind.value,
         detail:opponent.selectedOptions[0].text+" · "+result+" · "+reason+" · "+g.history().length+" plies"}}));
-      window.academyResult({position:g,board:ui.board,side:opponent.value==="bot"?"w":null,
+      window.academyResult({position:g,board:ui.board,side:null,
         result,reason,announce:true,replay:reset,review:null,reviewNotice:""});
     }
   }
   function draw(remote=false){
     clearTimeout(timer);
-    const bot=!finished && opponent.value==="bot"&&g.turn()==="b";
+
     if(!finished)ui.turn.textContent=sideName(g.turn())+" to move"+(g.inCheck()?" · Check":"");
     counter.textContent=kind.value==="three"?"Checks · White "+checks.w+" / 3 · Black "+checks.b+" / 3":"";
     notation.textContent=g.history().join(" ");
-    paint(ui,g,flipped,bot||finished?null:play); stylePieces();
+    paint(ui,g,flipped,finished?null:play); stylePieces();
     ui.board.id=kind.value==="hill"?"variantGrid78":"threeGrid78";
     if(kind.value==="hill")for(const b of ui.board.children)
       b.classList.toggle("hill78",hill.includes(b.dataset.square));
-    if (bot) timer=setTimeout(()=>{
-      const choices=g.moves({verbose:true});
-      const score=m=>m.san.endsWith("#")?200:
-        kind.value==="hill" && m.piece==="k" && hill.includes(m.to)?100:
-        (m.san.endsWith("+")?(kind.value==="three"?12:1):0)+
-        (({p:1,n:3,b:3,r:5,q:9})[m.captured]||0)+(hill.includes(m.to)?1:0)+Math.random();
-      const ranked=choices.map(m=>[score(m),m]).sort((a,b)=>b[0]-a[0]);
-      if(ranked.length)play(ranked[0][1]);
-    },remote?15000:280);
+
   }
   button(actions,"New game",reset,true);button(actions,"Flip",()=>{flipped=!flipped;if(writer&&!finished)checkpoint();draw();});
   kind.onchange=opponent.onchange=reset;
   const saved=pending280;pending280=null;
-  if(saved){kind.value=saved.row.board.mode;opponent.value=saved.row.board.opponent}
+  if(saved){kind.value=saved.row.board.mode;opponent.value="both"}
   reset();
   if(saved){
     g=saved.board;checks=saved.counts;positions=saved.seen;flipped=!!saved.row.board.flipped;

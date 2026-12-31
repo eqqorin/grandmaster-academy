@@ -14,7 +14,7 @@ export async function logEvaluation(result, access) {
     p_pv: pv,
     p_depth: result.depth,
     p_multi_pv: result.requestedLines,
-    p_engine: 'Stockfish 19 ' + result.engine
+    p_engine: 'Crownforge'
   };
   const token = await access();
   if (!token || globalThis.inMatch || globalThis.document?.hidden) return false;

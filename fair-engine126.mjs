@@ -2,8 +2,8 @@
 // scores written to the database or automatic judgments about the players.
 import {Chess} from "./assets/chess.mjs";
 
-const depth=9, perSide=18;
-const engineId="stockfish-19.0.2-lite-single";
+const depth=4, perSide=18;
+const engineId="crownforge-v1-d4";
 const movePattern=/^[a-h][1-8][a-h][1-8][qrbn]?$/;
 const summary=()=>({sampled:0,checked:0,matched:0,critical:0,criticalMatched:0,decisions:[]});
 
@@ -38,7 +38,7 @@ function exchange(worker,commands,read,signal) {
     let settled=false;
     const timeout=setTimeout(()=>done(Error("Engine timed out.")),15000);
     const abort=()=>done(new DOMException("Review stopped.","AbortError"));
-    const fail=()=>done(Error("Stockfish could not analyze this game."));
+    const fail=()=>done(Error("Crownforge could not analyze this game."));
     function done(error) {
       if(settled)return;
       settled=true;
@@ -64,7 +64,7 @@ async function initialize133(worker,signal) {
   let identified=false;
   await exchange(worker,["uci"],line=>{
     if(line.startsWith("id name ")) {
-      if(line!=="id name Stockfish 19 Lite WASM")throw Error("Unexpected fair-play engine.");
+      if(line!=="id name Crownforge WASM")throw Error("Unexpected fair-play engine.");
       identified=true;
     }
     if(line!=="uciok")return false;
@@ -144,7 +144,7 @@ export async function analyze126(moves,{signal,onProgress}={}) {
   const rows=sample(moves), result={white:summary(),black:summary(),depth,engine:engineId};
   onProgress?.(0,rows.length);
   if(!rows.length)return result;
-  const worker=new Worker(new URL("./assets/sf19/stockfish-19-lite-single.js",import.meta.url));
+  const worker=new Worker(new URL("./src/engine/uciWorker.js",import.meta.url));
   try {
     await initialize133(worker,signal);
     for(const [index,row] of rows.entries()) {

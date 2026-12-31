@@ -127,7 +127,7 @@ async function menus(page,w,routes) {
     assert.ok(items.length,'Empty '+id+' menu');
     return items;
   };
-  const actions=['friend','stockfish','guided','custom','dailyPuzzle','dailyComeback','leaders221'];
+  const actions=['friend','crownforge','guided','custom','dailyPuzzle','dailyComeback','leaders221'];
   const contents=new Map();
   for(const name of ['online','study','lab','analysisBoard']){
     for(const id of await open(name)){
@@ -208,7 +208,7 @@ async function menus(page,w,routes) {
   await page.keyboard.press('Escape');
   await page.locator('#tools62[open]').waitFor({state:'detached'});
   console.log('PASS signed-in header, all 32 menu routes and current location',w);
-  for(const [id,selector] of [['friend','#alternatives214[open]'],['leaders221','#results214[open]'],['custom','#custom119[open]'],['guided','#arena'],['stockfish','#arena']]){
+  for(const [id,selector] of [['friend','#alternatives214[open]'],['leaders221','#results214[open]'],['custom','#custom119[open]'],['guided','#arena'],['crownforge','#arena']]){
     await page.evaluate(()=>window.page('home'));
     await visit(id);
     await page.locator(selector).waitFor();

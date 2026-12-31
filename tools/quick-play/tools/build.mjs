@@ -53,17 +53,9 @@ for (const [file, target] of Object.entries({
   '@fontsource-variable/dm-sans/LICENSE': 'dm-license.txt',
   '@fontsource-variable/newsreader/LICENSE': 'newsreader-license.txt',
   'chess.js/LICENSE': 'chess-license.txt',
-  'stockfish/Copying.txt': 'stockfish-license.txt',
+
 }))
   await copyFile('node_modules/' + file, out + target)
-for (const suffix of ['.js', '.wasm']) {
-  const name = 'stockfish-19-lite-single' + suffix
-  await copyFile('node_modules/stockfish/bin/' + name, out + name)
-}
-await writeFile(
-  out + 'sources.txt',
-  'Stockfish.js 19.0.2 by Nathan Rugg and Stockfish contributors. GPLv3. Source https://github.com/nmrugg/stockfish.js/tree/v19.0.2 and https://github.com/official-stockfish/Stockfish. See stockfish-license.txt.\n'
-)
 for (const [slug, title, body] of [
   ['programs', 'Programs', programs],
   ['curriculum', 'Curriculum', roadmap],

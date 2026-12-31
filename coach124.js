@@ -8,18 +8,17 @@ import { summarize, workoutRows } from "./coach99.js?v=170";
 // Each focus connects a specific pattern to a matching lesson and sparring
 // partner. Result labels alone never imply a blunder or an engine evaluation.
 const themes={
-  safety:["Protect your pieces","Find a loose piece, then check whether a forcing move can rescue it.",[],[2,6,28,32],"trickster"],
-  defense:["Spot the mating threat","Solve from the attacking side first. Then defend f7 in the lesson.",["mateIn1","mateIn2"],[2],"raider"],
-  mate:["Close every escape","Trace the king’s exits before you deliver the final check.",["mateIn1"],[3,4,19,20],"guardian"],
-  attack:["Calculate the finish","After each check, test every escape, block and capture.",["mateIn2","mateIn3"],[18,24,25,31],"guardian"],
-  check:["Find forcing checks","List your checks and find the strongest reply to each.",[],[18,29,15],"guardian"],
-  capture:["Compare captures","Before taking a piece, find your opponent’s strongest recapture.",[],[6,28,30,32],"trickster"],
-  fork:["Find a double attack","Look for one move that threatens two targets.",["fork"],[28],"trickster"],
-  line:["Look down the line","Look for pieces lined up with the king or queen.",["pin","skewer","discoveredAttack"],[2,29,30,37],"trickster"],
-  endings:["Finish the endgame","Count the moves to promotion and check which king gets there first.",["rookEndgame","pawnEndgame"],[5,12,8,13,34],"strategist"],
-  opening:["Develop with a threat","Bring a piece into play with tempo. Check what it attacks and defends.",["discoveredAttack","fork"],[1,10,9],"strategist"]
+  safety:["Protect your pieces","Find a loose piece, then check whether a forcing move can rescue it.",[],[2,6,28,32]],
+  defense:["Spot the mating threat","Solve from the attacking side first. Then defend f7 in the lesson.",["mateIn1","mateIn2"],[2]],
+  mate:["Close every escape","Trace the king’s exits before you deliver the final check.",["mateIn1"],[3,4,19,20]],
+  attack:["Calculate the finish","After each check, test every escape, block and capture.",["mateIn2","mateIn3"],[18,24,25,31]],
+  check:["Find forcing checks","List your checks and find the strongest reply to each.",[],[18,29,15]],
+  capture:["Compare captures","Before taking a piece, find your opponent’s strongest recapture.",[],[6,28,30,32]],
+  fork:["Find a double attack","Look for one move that threatens two targets.",["fork"],[28]],
+  line:["Look down the line","Look for pieces lined up with the king or queen.",["pin","skewer","discoveredAttack"],[2,29,30,37]],
+  endings:["Finish the endgame","Count the moves to promotion and check which king gets there first.",["rookEndgame","pawnEndgame"],[5,12,8,13,34]],
+  opening:["Develop with a threat","Bring a piece into play with tempo. Check what it attacks and defends.",["discoveredAttack","fork"],[1,10,9]]
 };
-const partners={raider:"The Raider",trickster:"The Trickster",guardian:"The Guardian",strategist:"The Strategist"};
 const goals=["safety","fork","defense","endings","opening"];
 const recentTheme={matein1:"mate",matein2:"attack",matein3:"attack",pin:"line",skewer:"line",fork:"fork",
   pawnendgame:"endings",rookendgame:"endings",discoveredattack:"line",defensivemove:"defense"};
@@ -148,13 +147,13 @@ export function mountCoach124(active,startPlan84,safetyIds){
         plan={day:date(),key,why,lesson:lessonFor(key,data?.rating||get("rating",800)),ids:[],done:[]};
       }
     }
-    const [title,cue,,,boss]=themes[plan.key];
+    const [title,cue]=themes[plan.key];
     const n=plan.done.length,done=[n===3,!!plan.studied,!!plan.played],score=done.filter(Boolean).length;
     label.textContent=score===3?"Coach · Plan complete":"Coach · "+(score?score+"/3 complete":"~8 min");
     heading.textContent=title;
     facts.textContent=results||cue;
     reason.textContent=plan.why+(results?" "+cue:"");
-    const items=[["Three puzzles",n+"/3 clean · ~3 min"],["Lesson",courses[plan.lesson][1]+" · ~2 min"],["Practice match",partners[boss]+" · ~3 min"]];
+    const items=[["Three puzzles",n+"/3 clean · ~3 min"],["Lesson",courses[plan.lesson][1]+" · ~2 min"],["Practice match","Crownforge · ~3 min"]];
     for(const {button,number,name,info,i} of controls){
       button.classList.toggle("done124",done[i]);
       button.classList.toggle("next124",i===done.indexOf(false));
@@ -164,7 +163,7 @@ export function mountCoach124(active,startPlan84,safetyIds){
       info.textContent=done[i]?"Complete · Play again":items[i][1];
     }
     status.textContent=loading?"Preparing your puzzles…":score===3?"Well played. Your next plan arrives tomorrow.":
-      "Solve without hints or mistakes. Play the bot at your own pace.";
+      "Solve without hints or mistakes. Play Crownforge at your own pace.";
   }
   toggle.onclick=()=>{
     body.hidden=!body.hidden;
@@ -225,7 +224,7 @@ export function mountCoach124(active,startPlan84,safetyIds){
       status.textContent="Finish your Comeback Challenge before starting another game.";
       return;
     }
-    const mode="boss-"+themes[plan.key][4];
+    const mode="engine";
     const underway=el("ahistory").textContent.trim()&&!el("startSim").disabled;
     if(underway&&el("amode").value===mode&&el("apos").value==="start"){
       remember();window.page("arena");return;
@@ -244,7 +243,7 @@ export function mountCoach124(active,startPlan84,safetyIds){
     }
   });
   window.addEventListener("practiceFinished",({detail})=>{
-    if(current()&&detail?.name?.startsWith("vs ")&&el("amode").value==="boss-"+themes[plan.key][4]){
+    if(current()&&detail?.name?.startsWith("vs ")&&el("amode").value==="engine"){
       plan.played=true;remember();
     }
   });

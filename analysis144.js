@@ -49,17 +49,16 @@ export function comparisonLabel(best,line){
 export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,onAnalyze,contribute,search=searchLines}){
   const original=legalPosition(fen),canonical=original.fen(),side=original.turn();
   const section=add(host,'section','','enginePanel144');
-  add(section,'p','Compare legal Stockfish variations on your device. Evaluation is from the side to move: '+(side==='w'?'White':'Black')+'.');
-  const controls=add(section,'div','','row140'),model=select(controls,'Engine',[['lite','Stockfish 19 Lite'],['full','Stockfish 19 Full']], 'lite');
+  add(section,'p','Compare legal Crownforge variations on your device. Evaluation is from the side to move: '+(side==='w'?'White':'Black')+'.');
+  const controls=add(section,'div','','row140'),model=select(controls,'Engine',[['lite','Crownforge']], 'lite');
   const count=select(controls,'Variations',[[1,'1'],[3,'3'],[5,'5'],[10,'10']],3);
-  const depth=select(controls,'Search depth',[[8,'8 · Quick'],[12,'12 · Balanced'],[16,'16 · Deep'],[18,'18 · Extended']],12);
-  const cost=add(section,'small','Lite uses the smaller bundled network.');
-  model.onchange=()=>cost.textContent=model.value==='full'?'Full may download about 99 MB and use more memory. Choose Lite for slower devices.':'Lite uses the smaller bundled network.';
+  const depth=select(controls,'Search depth',[[3,'3 · Quick'],[4,'4 · Balanced'],[5,'5 · Deep']],4);
+  add(section,'small','Crownforge analyzes positions locally on this device.');
   let share,receipt;
   if(contribute){
     const label=add(section,'label','','contribute144');
     share=add(label,'input');share.type='checkbox';share.checked=false;
-    add(label,'span','Share this position and the top Stockfish line with GM Academy for engine training.');
+    add(label,'span','Share this position and the top Crownforge line with GM Academy for engine training.');
     receipt=add(section,'small');receipt.setAttribute('role','status');
   }
   const actions=add(section,'div','','row140');
@@ -135,7 +134,7 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
     if(onSave)button(tools,'Save variation',async()=>{
       if(closed||!await allowed()||closed||result!==snapshot)return;
       onSave({title:'Engine line · '+line.san[0],fen:canonical,line:line.pv,
-        note:'Stockfish 19 '+snapshot.engine+' · depth '+snapshot.depth+' · '+scoreLabel(line,side)+' from the '+(side==='w'?'White':'Black')+' perspective.'});
+        note:snapshot.engine+' · depth '+snapshot.depth+' · '+scoreLabel(line,side)+' from the '+(side==='w'?'White':'Black')+' perspective.'});
     },'primary');
     if(onAnalyze&&ply>0){
       const selected=steps[ply-1],selectedPly=ply;
@@ -164,13 +163,13 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
     try{
       if(!await allowed())throw Error('Finish online games to use analysis.');
       if(closed||signal.aborted||job!==run)return;
-      status.textContent='Starting Stockfish '+(model.value==='full'?'Full':'Lite')+'…';
+      status.textContent='Starting Crownforge…';
       const data=await search(canonical,{depth:Number(depth.value),count:Number(count.value),full:model.value==='full',signal,
         onProgress:(d,target)=>{if(!closed&&job===run&&!signal.aborted&&!window.inMatch)status.textContent='Searching · depth '+d+' / '+target}});
       if(closed||signal.aborted||job!==run)return;
       if(!await allowed())throw Error('Finish online games to use analysis.');
       if(closed||signal.aborted||job!==run)return;
-      result=data;status.textContent=data.terminal||('Stockfish 19 '+data.engine+' · '+data.lines.length+' legal variations · depth '+data.depth+'/'+data.requestedDepth+(data.timedOut?' · time limit reached':data.complete?'':' · search ended before requested depth'));
+      result=data;status.textContent=data.terminal||(data.engine+' · '+data.lines.length+' legal variations · depth '+data.depth+'/'+data.requestedDepth+(data.timedOut?' · time limit reached':data.complete?'':' · search ended before requested depth'));
       render();
       if(optedIn&&data.complete&&!data.timedOut&&data.lines.length&&!window.inMatch&&!document.hidden){
         void sendContribution(data,job);

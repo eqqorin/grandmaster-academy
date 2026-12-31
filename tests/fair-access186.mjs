@@ -34,11 +34,25 @@ try{
  await db.query('insert into academy.dashboard_admins values($1)',[users[2]]);
  for(const [id,result] of [[game,'1-0'],[live,null]])await db.query('insert into academy.games(id,w,b,result,reason,seconds,inc,delta,moves,rated) values($1,$2,$3,$4,$5,300,0,16,array_fill(\'e2e4\'::text,array[32]),true)',[id,'u:'+users[0],'u:'+users[1],result,'Checkmate']);
  await db.exec(base);
- await db.exec('alter table academy.fair_checks126 add column engine_version text');
- const start=latest.indexOf('create or replace function academy.fair_dashboard126');
- const end=latest.indexOf('-- Require the exact build on both halves');
- assert.ok(start>=0&&end>start);
- await db.exec(latest.slice(start,end));
+ const worker=read('202612220028_fair_worker129.sql');
+ await db.exec(worker.slice(0,worker.indexOf('create view academy.fair_eligible129')));
+ await db.exec(`
+   alter table academy.fair_queue129 add column selected_plies int[], add column game_version text;
+   create function public.fair_worker129(uuid,jsonb) returns jsonb language sql as $$select null::jsonb$$;
+   create table public.support_tickets(category text constraint support_tickets_category_check
+     check(category in ('Bug Report','Stockfish / Board Issue','Account Help','General Feedback')));
+   insert into public.support_tickets values ('Stockfish / Board Issue');`);
+ await db.exec('begin;'+latest+';commit;');
+ await db.query("insert into academy.fair_queue129(game_id,claimed,done) values($1,true,1)",[game]);
+ await db.exec(read('20261231120146_crownforge_site.sql'));
+ assert.deepEqual((await db.query('select claimed,done from academy.fair_queue129')).rows,[{claimed:false,done:0}]);
+ await db.exec("insert into public.support_tickets values ('Crownforge / Board Issue')");
+ await assert.rejects(db.query("insert into public.support_tickets values ('Unknown category')"));
+ assert.equal((await db.query("select has_function_privilege('authenticated','public.fair_worker129(uuid,jsonb,text)','EXECUTE') x")).rows[0].x,false);
+ assert.equal((await db.query("select has_function_privilege('service_role','public.fair_worker129(uuid,jsonb,text)','EXECUTE') x")).rows[0].x,true);
+ assert.equal((await db.query("select public.fair_worker129(null,null,'stockfish-19.0.2-lite-single') x")).rows[0].x,false);
+ await db.query("insert into academy.fair_probe133 values ($1,now()+interval '1 minute')",[game]);
+ assert.deepEqual((await db.query("select public.fair_worker129($1,null,'crownforge-v1-d4') x",[game])).rows[0].x,{probe:true});
  const as=async(i,session=sessions[i])=>{
   await db.exec('reset role;set role authenticated');
   await db.query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:users[i],session_id:session})]);
@@ -62,12 +76,13 @@ try{
  await as(0,sessions[1]);await reject('report',{id:game});
  await as(2);
  const stats={checked:6,matched:4,critical:2,criticalMatched:1};
- await reject('scan',{id:game,engine:'legacy',depth:9,white:stats,black:stats});
- await reject('scan',{id:game,engine:'stockfish-19.0.2-lite-single',depth:9,white:{...stats,matched:8},black:stats});
+ await reject('scan',{id:game,engine:'crownforge-v1-d4',depth:9,white:stats,black:stats});
+ await reject('scan',{id:game,engine:'legacy',depth:4,white:stats,black:stats});
+ await reject('scan',{id:game,engine:'crownforge-v1-d4',depth:4,white:{...stats,matched:8},black:stats});
  assert.equal((await call('review',{id:game})).ok,true);
  assert.equal((await call('dashboard',{filter:'pending',page:0})).pending,0);
  await new Promise(r=>setTimeout(r,10));
- assert.equal((await call('scan',{id:game,engine:'stockfish-19.0.2-lite-single',depth:9,white:stats,black:stats})).ok,true);
+ assert.equal((await call('scan',{id:game,engine:'crownforge-v1-d4',depth:4,white:stats,black:stats})).ok,true);
  assert.equal((await call('dashboard',{filter:'pending',page:0})).pending,1);
  await db.exec('reset role');
  const saved=(await db.query('select reporter,subject from academy.fair_reports126')).rows;

@@ -1,0 +1,129 @@
+/* Only the completed review uses this layout. Preserve manual board sizes. */
+#gameReview[data-review-tab] #stage70 {top:0;scroll-margin-top:82px}
+#gameReview[data-review-tab] .sheet70 {background:#191915;color:#f8f4eb}
+#gameReview[data-review-tab] .tabs288 {background:#1c1c18;z-index:4}
+#gameReview[data-review-tab]:not([data-review-tab=overview]) .cf-coach,
+#gameReview[data-review-tab]:not([data-review-tab=stats]) .cf-stats,
+#gameReview[data-review-tab=stats] :is(#analysis70,#consequence85,#line70,#alts84,#trainSummary),
+#gameReview[data-review-tab=overview]:has(.cf-coach) :is(#gmaReviewCoach,#reason70),
+#gameReview [hidden].cf-coach,.cf-editor [hidden],#gameReview .cf-coach [hidden] {display:none!important}
+#gameReview[data-review-tab=overview] #analysis70 {padding:6px 14px 10px;border:0}
+#gameReview[data-review-tab=overview] #reviewPosition {color:#f1d9b1}
+#gameReview[data-review-tab=overview] #analysis70[data-grade=Blunder] #reviewPosition {color:#ff998d}
+#gameReview[data-review-tab=overview] #analysis70[data-grade=Mistake] #reviewPosition {color:#ffbd82}
+#gameReview[data-review-tab] .accuracy288 button {border:1px solid #494639;background:#25251f;color:#faf7f1}
+.cf-accuracy,.cf-bar>div {height:5px;border-radius:3px;background:#474639;margin-top:5px;overflow:hidden}
+.cf-accuracy i,.cf-bar i {display:block;height:100%;background:#f4c777;border-radius:inherit}
+.cf-bar:last-child i,.accuracy288 button:last-child i {background:#8bc8fa}
+#gameReview .cf-coach,.cf-editor[open],#gameReview .cf-stats {font:15px/1.45 'DM Sans',system-ui,sans-serif;text-align:left;color:#f8f4eb;overflow-wrap:anywhere}
+#gameReview .cf-coach {margin:12px 13px 5px;padding:14px;border-radius:15px;border:1px solid #574930;background:radial-gradient(ellipse at top left,#3a3121,transparent 68%),#221f19}
+.cf-head,.cf-flex,.cf-caption,.cf-actions,.cf-line {display:flex;gap:9px;align-items:center;min-width:0}
+.cf-head>div {flex:1;min-width:0}
+.cf-head strong,.cf-flex strong {display:block;font-size:19px;line-height:1.2;letter-spacing:-.03em;color:#fff5d7}
+.cf-head div span,.cf-flex>span {font-size:13px;color:#d3c7ae}
+.cf-flex,.cf-caption {justify-content:space-between}
+.cf-face {display:block;overflow:hidden;box-sizing:border-box;width:66px;aspect-ratio:1;flex:none;border-radius:50%;background:transparent url('./portraits.webp') 0 0/200% 200%;box-shadow:0 0 0 1px #d3ac65}
+.cf-face[data-portrait="1"] {background-position:100% 0}
+.cf-face[data-portrait="2"] {background-position:0 100%}
+.cf-face[data-portrait="3"] {background-position:100% 100%}
+.cf-face[data-portrait="4"] {background:none}
+.cf-face svg {display:block;width:100%;height:100%}
+#gameReview .cf-coach p {font:inherit;color:#f6efdf;margin:11px 0 9px;max-width:65ch}
+#gameReview :is(.cf-coach,.cf-stats) button,.cf-editor[open] button,
+.cf-editor[open] input,.cf-editor[open] select,#gameReview .cf-chart select {
+  min-height:40px;max-width:100%;min-width:0;box-sizing:border-box;cursor:pointer;
+  padding:8px 11px;border:1px solid #5e5543;border-radius:9px;background:#302c24;color:#fdf6e5;
+  font:600 14px/1.25 'DM Sans',system-ui,sans-serif;letter-spacing:normal;text-transform:none
+}
+#gameReview .cf-actions button {flex:1}
+#gameReview .cf-coach .cf-config {background:transparent;color:#f8ce85}
+.cf-editor[open] :is(button:hover,button[aria-pressed=true]),#gameReview .cf-coach :is(button:hover,button[aria-pressed=true],button[aria-current]),#gameReview .cf-stats button:hover {
+  border-color:#f1c372;color:#ffdf99;background:#423723
+}
+#gameReview .cf-line {gap:3px;flex-wrap:wrap;margin:7px 0 12px}
+.cf-line>span {color:#d9ba85;font-weight:600;font-size:13px;margin-right:5px}
+#gameReview .cf-line button {min-height:35px;padding:5px 8px;background:#191813;border:1px solid #473d2c;font-variant-numeric:tabular-nums}
+.cf-output:not(:empty),.cf-notice:not(:empty) {margin-top:10px;border-top:1px solid #554b39;padding-top:9px;font-size:14px}
+.cf-output div+div {margin-top:7px}
+.cf-output b {color:#f6cb84}
+#gameReview .cf-chart {border:1px solid #474338;border-radius:12px;background:#191915;color:#f9f6ec;padding:6px 12px;margin:7px 0 0}
+#gameReview .cf-chart select {min-height:36px;padding:5px;color:#f6ce83;background:#29271f;border-color:#474338;font-size:14px}
+.cf-caption {font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.cf-plot {position:relative;height:60px;margin:5px 0 3px}
+.cf-plot svg {display:block;width:100%;height:100%}
+#gameReview .cf-plot input {position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer;touch-action:pan-y}
+.cf-plot:focus-within,.cf-editor :focus-visible,#gameReview :is(.cf-coach,.cf-stats) :focus-visible {outline:2px solid #ffda8f;outline-offset:2px}
+.cf-legend {color:#c5bdaa;font-size:12px}
+#gameReview .cf-stats {padding:17px;display:grid;gap:11px;font-variant-numeric:tabular-nums}
+.cf-stats table {width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.3}
+.cf-stats :is(td,th) {padding:7px 0;border-bottom:1px solid #36352c;text-align:right;font-weight:500}
+.cf-stats th:first-child {width:46%;text-align:left;color:#d9d2c0}
+.cf-stats thead th:nth-child(2),.cf-stats tbody tr:first-child td:nth-child(2) {color:#f3c878;font-weight:700}
+.cf-stats thead th:last-child,.cf-stats tbody tr:first-child td:last-child {color:#8bc8fa;font-weight:700}
+.cf-phase {display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;font-size:13px}
+#gameReview .cf-stats .cf-jump {display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:5px;text-align:left;white-space:normal}
+.cf-jump span:last-child {text-align:right;color:#efce91}
+.cf-stats summary {cursor:pointer;font-size:14px;padding-block:7px}
+.cf-stats details p {font-size:14px}
+.cf-editor[open] {margin:auto;box-sizing:border-box;display:grid;gap:16px;background:#191914;border:1px solid #64543a;border-radius:21px;padding:22px;width:min(510px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;color-scheme:dark;overscroll-behavior:contain}
+.cf-editor::backdrop {background:#000b;backdrop-filter:blur(5px)}
+.cf-editor .cf-picker {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cf-editor .cf-picker button {display:grid;justify-items:center;gap:8px;padding:10px 4px;background:#24231e;font-size:13px}
+.cf-editor .cf-picker .cf-face {width:min(100%,65px);justify-self:stretch;margin:auto}
+.cf-editor .cf-custom {display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center}
+.cf-editor .cf-custom>.cf-face {width:85px}
+.cf-editor .cf-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-column:1/-1}
+.cf-editor[open] label {display:grid;gap:5px;min-width:0;font:500 14px/1.4 system-ui;color:#e0d6be}
+.cf-editor[open] :is(select,input) {width:100%;font-size:16px;font-weight:400;min-height:44px}
+.cf-editor[open] input {cursor:text}
+.cf-editor[open] small {color:#d3c9b2}
+.cf-editor small:empty {display:none}
+.cf-editor .cf-flex:last-child {position:sticky;bottom:-22px;background:#191914;padding-block:9px}
+.cf-editor .cf-flex:last-child button {flex:1;min-height:44px}
+.cf-editor[open] .cf-primary {background:#f4ca81;color:#211b12}
+@media(min-width:801px) {
+  html:not([data-sized123]) body.member94 #gameReview[data-review-tab] #stage70 {position:sticky;top:80px;width:min(100%,max(328px,calc(100svh - 399px)))}
+  html:not([data-sized123]) #gameReview[data-review-tab] .layout70 {grid-template-columns:minmax(0,min(53%,max(328px,calc(100svh - 399px)))) minmax(340px,1fr);gap:20px}
+  #gameReview[data-review-tab] .layout70 {max-width:1180px;margin-inline:auto}
+}
+@media(max-width:800px) {
+  #gameReview[data-review-tab] #stage70 {scroll-margin-top:62px}
+  #gameReview .cf-coach {margin:8px;padding:11px}
+  #gameReview .cf-head .cf-face {width:54px}
+  #gameReview .cf-head strong {font-size:18px}
+  #gameReview .cf-coach .cf-config {padding-inline:8px;font-size:13px}
+  #gameReview .cf-chart {padding:4px 9px}
+  .cf-plot {height:45px;margin:3px 0}
+  .cf-legend {font-size:11px}
+  #gameReview .cf-stats {padding:12px;font-size:14px}
+  .cf-phase {font-size:12px;gap:7px}
+  .cf-editor[open] {padding:14px;gap:12px}
+  .cf-editor .cf-flex:last-child {bottom:-14px}
+  .cf-editor .cf-picker button {font-size:12px;padding-inline:2px}
+}
+@media(max-width:360px) {
+  .cf-editor .cf-options {grid-template-columns:1fr}
+  .cf-editor .cf-picker button {font-size:11px}
+  .cf-actions,.cf-head {gap:5px}
+  #gameReview .cf-actions button {padding:5px}
+}
+#gameReview .cf-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block:8px}
+#gameReview .cf-choices button {white-space:normal;padding:8px 4px;font-variant-numeric:tabular-nums}
+#gameReview .cf-output label {font-size:14px;color:inherit;display:flex;justify-content:space-between}
+#gameReview .cf-output select {min-height:42px;min-width:0;max-width:55%;font-size:16px}
+.cf-response {font-variant-numeric:tabular-nums}
+.cf-response div {margin-block:5px;font-weight:600}
+#gameReview .cf-actions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#gameReview .cf-actions button {min-height:44px;padding:7px 2px;font-size:clamp(12px,2.8vw,14px);white-space:normal}
+@media(min-width:801px) {
+  #gameReview .cf-plot {height:49px}
+  #gameReview .cf-chart select {min-height:34px}
+}
+#gameReview .cf-shortcut {display:none}
+@media(max-width:800px) {
+  #gameReview .cf-shortcut {display:block;flex:none;order:-1;min-height:40px;min-width:40px;padding:0;background:transparent;border:0;border-radius:50%}
+  #gameReview .cf-shortcut .cf-face {width:39px}
+  .cf-caption>span {margin-left:auto;text-align:right;font-size:13px;overflow-wrap:anywhere}
+  #gameReview .cf-caption {gap:6px}
+  #gameReview .cf-caption select {max-width:42%}
+}

@@ -17,7 +17,7 @@ globalThis.Worker=class {
   terminate(){this.proc.kill();}
 };
 const chess=new Chess(),start=chess.fen(),demo=latestPosition().fen;
-for(const [q,expected] of [["What if I play Nf3?","try"],["e2-e4","try"],["What should I practice?","personal"],["Why was this a blunder?","played"],["why is Stockfish recommending this move?","best"],["What's the plan?","plan"],["Which opening suits my style?","openings"],["What's attacked?","threats"],["I need help","help"],["e5","illegal"]]){
+for(const [q,expected] of [["What if I play Nf3?","try"],["e2-e4","try"],["What should I practice?","personal"],["Why was this a blunder?","played"],["why is Crownforge recommending this move?","best"],["What's the plan?","plan"],["Which opening suits my style?","openings"],["What's attacked?","threats"],["I need help","help"],["e5","illegal"]]){
   assert.equal(question(chess,q).type,expected,q);
 }
 assert.equal(question(chess,"e2 to e4").move,"e2e4");
@@ -43,7 +43,7 @@ assert.equal(best.pv[0],"h5f7");
 assert.match(describe(demo,best.pv).reason,/checkmates/);
 const after=new Chess(demo);after.move(best.pv[0]);
 assert.equal((await analyze(after.fen())).mate,0);
-console.log("Coach checks passed against Stockfish 19 Lite",top,other,best);
+console.log("Coach checks passed against Crownforge",top,other,best);
 assert.match(describe(demo,best.pv).reason,/bishop on c4 protects f7/);
 assert.match(describe("8/4k3/8/8/3N3q/8/8/K7 w - - 0 1",["d4f5"]).reason,/knight fork/);
 assert.equal(question(chess,"knight to f3").move,"g1f3");

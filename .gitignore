@@ -3,3 +3,25 @@ __pycache__/
 
 supabase/.temp/
 test-artifacts/
+
+/engine-core/target/
+/src/engine/wasm/
+
+# Local training data and generated candidates
+/engine-core/training/
+*.epd
+*.training.jsonl
+/engine-core/data/
+/engine-core/weights/gma-net-candidate.nnue
+/engine-core/weights/.release-*
+/engine-core/weights/.lock
+/engine-core/.training-*
+/release-site/
+
+# Rebuilt from the exact browser binary before Supabase deploy.
+supabase/functions/ai-chess-coach/engine.mjs
+supabase/.env*
+supabase/functions/.env*
+/supabase/worker129/assets/
+/supabase/worker129/engine.mjs
+/supabase/worker129/crownforge.mjs

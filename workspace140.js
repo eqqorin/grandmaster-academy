@@ -590,7 +590,7 @@ function coachHome(){
   const box=el('ask140');box.replaceChildren();
   const hero=add(box,'div','','hero140');
   const t=add(hero,'div');add(t,'strong','Ask about a move');
-  add(t,'p',personalCards().length?'Compare your last missed move with Stockfish’s line, or try another reply.':'Try a practice position. After your first review, ask about your own moves.');
+  add(t,'p',personalCards().length?'Compare your last missed move with Crownforge’s line, or try another reply.':'Try a practice position. After your first review, ask about your own moves.');
   const group=row(hero);button(group,'Ask coach',()=>ask(),'primary');
   button(group,'From my games',()=>listed('practice'));
   button(group,'Decision Lab',()=>decisionLab());

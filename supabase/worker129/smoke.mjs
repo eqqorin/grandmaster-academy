@@ -7,10 +7,9 @@ function report(step) {
   console.log(step,{wallMs:Math.round(performance.now()-start),cpuMs:Math.round((user+system)/1000)});
 }
 const before=globalThis.onmessage;
-const {makeWorker}=await import("./stockfish.mjs");
+const {makeWorker}=await import("./crownforge.mjs");
 const {sample,initialize133,compare,engineId}=await import("./engine.mjs");
-const moves=("e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 "+
-  "f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3 c6a5 b3c2 c7c5 d2d4 d8c7 b1d2").split(" ");
+const moves="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 f1e2 e7e5 d4b3 f8e7 g2g4 h7h6 h2h4 c8e6 c1e3 b8d7 e2f3 a8a7 g4g5".split(" ");
 const {prepare}=await import("./plan130.mjs");
 const original=prepare({moves,plan:null},sample);
 const {rows}=prepare({moves,...original.checkpoint},()=>assert.fail("Replayed a planned position"));
@@ -27,8 +26,8 @@ try {
   }
   assert.equal(await compare(worker,moves,rows[0],undefined,500),null,"Never count a truncated search");
   // Exercise both sides and an excluded position with the bundled engine.
-  console.log("Stockfish 19 Lite baseline",results);
-  assert.deepEqual(results.map(choice=>choice?.best ?? null),["d2d4",null,null]);
+  console.log("Crownforge baseline",results);
+  assert.deepEqual(results.map(choice=>choice?.best ?? null),["e2f3","a8c8",null]);
   assert.ok(results.slice(0,1).every(choice=>choice.matched && choice.gap>=15));
 } finally {
   worker.terminate();
@@ -43,11 +42,12 @@ const first=await scan133(job);
 assert.deepEqual(first.plan,original.checkpoint.plan);
 assert.equal(first.white.matched,1);
 assert.equal(first.black.checked,0);
-assert.equal(first.depth,9);
+assert.equal(first.depth,4);
 const next=await scan133({...job,plan:first.plan,offset:1});
 assert.equal(next.processed,1);
 assert.equal(next.total,first.total);
-assert.equal(next.white.checked+next.black.checked,0);
+assert.equal(next.white.checked+next.black.checked,1);
+assert.equal(next.black.matched,0);
 assert.equal("plan" in next,false);
 await assert.rejects(scan133({...job,engine:"legacy"}));
 await assert.rejects(scan133({...job,offset:1}));

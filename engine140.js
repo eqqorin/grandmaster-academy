@@ -1,4 +1,4 @@
-import './gm-stockfish.js';
+import './crownforge.js';
 // One isolated, cancellable UCI search per request. The bundled single-thread
 // worker requires no remote service and runs only after an explicit request.
 import { Chess } from "./assets/chess.mjs";
@@ -25,11 +25,11 @@ export async function analyze(fen,{depth=12,signal,move}={}) {
     return {score:mate?-100000:0,mate:mate?0:null,pv:[],depth:0};
   }
   if (move && !game.moves({verbose:true}).some(m=>m.lan===move)) throw Error("Choose a legal move.");
-  const target=gmStockfish.depth(Math.min(16,Math.max(6,Math.trunc(Number(depth))||12)));
+  const target=gmCrownforge.depth(Math.min(4,Math.max(1,Math.trunc(Number(depth))||4)));
   return new Promise((resolve,reject)=>{
-    const worker=gmStockfish.open("./assets/sf19/stockfish-19-lite-single.js");
+    const worker=gmCrownforge.open("./src/engine/uciWorker.js");
     let closed=false,result=null,version="";
-    const timer=setTimeout(()=>end(Error("Stockfish took too long. Try again.")),60000);
+    const timer=setTimeout(()=>end(Error("Crownforge took too long. Try again.")),60000);
     const cancel=()=>end(new DOMException("Stopped","AbortError"));
     function end(error) {
       if(closed) return;
@@ -40,14 +40,14 @@ export async function analyze(fen,{depth=12,signal,move}={}) {
       if(error) reject(error); else resolve(result);
     }
     signal?.addEventListener("abort",cancel,{once:true});
-    worker.onerror=worker.onmessageerror=()=>end(Error("Stockfish could not load. Reconnect and retry."));
+    worker.onerror=worker.onmessageerror=()=>end(Error("Crownforge could not load. Reconnect and retry."));
     const post=cmd=>worker.postMessage(cmd);
     worker.onmessage=({data})=>{
       if(closed) return;
       const line=String(data).trim();
       if(line.startsWith("id name ")) version=line.slice(8);
       if(line==="uciok") {
-        if(version!=="Stockfish 19 Lite WASM") return end(Error("Reload to get the current engine."));
+        if(version!=="Crownforge WASM") return end(Error("Reload to get the current engine."));
         post("isready");
       }
       if(line==="readyok"){

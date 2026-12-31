@@ -80,7 +80,7 @@ module.exports = async function public269(browser, width, base) {
         const form=page.locator('dialog[open]#support291 form');
         assert.ok(await form.isVisible());
         assert.deepEqual(await form.locator('option').allTextContents(),
-          ['Bug Report','Stockfish / Board Issue','Account Help','General Feedback']);
+          ['Bug Report','Crownforge / Board Issue','Account Help','General Feedback']);
         await form.locator('textarea').fill('Help with f7 & a club lesson');
         await form.locator('button[type=submit]').click();
         await page.locator('#supportStatus291').filter({hasText:'could not be confirmed'}).waitFor();

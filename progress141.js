@@ -83,7 +83,7 @@ export function puzzleSet(cards,day,theme='',take=5){
       const c=chapter('Move '+fen.split(' ')[5]+' · '+(fen.split(' ')[1]==='w'?'White':'Black'),fen,play);
       let n=c.root;
       for(let i=0;i<play.length;i+=2){
-        n.question=i?'After '+play[i-1]+', how would you continue?':'Find the move Stockfish preferred in your game.';
+        n.question=i?'After '+play[i-1]+', how would you continue?':'Find the move Crownforge preferred in your game.';
         n.kids[0].note=(i?'':('You played '+san+'. '+card.theme+'. '))+
           (i+1<play.length?'The engine expects '+play[i+1]+'. Find your next move.':'Line complete. Compare the alternatives with your coach.');
         n=n.kids[0].kids[0];

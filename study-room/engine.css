@@ -1,0 +1,65 @@
+#engine {
+  color-scheme: dark;
+  color: #f9f3e6;
+  background: #141411;
+  border: 1px solid #494235;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(306px, 1fr);
+  grid-template-rows: 1fr 1fr;
+  align-items: end;
+  gap: 12px clamp(24px, 4vw, 60px);
+  padding: clamp(16px, 3vw, 36px);
+  margin: 18px auto 36px;
+  max-width: 1040px;
+}
+#engine .engine-intro, #engine .engine-actions {grid-column: 2; min-width: 0}
+#engine .engine-actions {align-self: start}
+#engine .engine-frame {grid-area: 1 / 1 / 3; align-self: center; min-width: 0; position: relative; overflow: clip; contain: layout paint}
+#engine h2 {margin: 9px 0 22px; color: #fff8eb; font-size: clamp(30px, 3.2vw, 44px)}
+#engine strong {color: #e4bd75; font: 700 12px/1.3 system-ui; letter-spacing: .12em}
+#engine .engine-options {display: flex; flex-wrap: wrap; gap: 12px}
+#engine label {flex: 1 1 auto; font: 500 14px/1.5 system-ui; color: #ded8c9}
+#engine :is(select, button:not([data-square])) {
+  border-radius: 8px; min-height: 44px; border: 1px solid #665d4b;
+  color: #fff9ed; padding: 8px 12px; cursor: pointer;
+  font: 600 16px/1.3 system-ui; background: #25241f;
+}
+#engine [hidden] {display:none}
+#engine select:not([hidden]) {display: block; margin-top: 5px; width: 100%}
+#engine p {font: 15px/1.55 system-ui; margin: 12px 0 0; color: #cbc7bc}
+#engine #engine-status {color: #fff5e2; font-size: 17px; margin-top: 18px}
+#engine :is(.engine-actions > div,form) {display: flex; gap: 10px; flex-wrap: wrap}
+#engine button#engine-reset {background: #efca80; color: #21190e; border-color: transparent}
+#engine button:disabled {opacity: .55; cursor: default}
+#engine :is(button:not([data-square]),select):enabled:hover {border-color: #efca80}
+#engine #engine-moves {max-height: 5em; overflow-y: auto; font-variant-numeric: tabular-nums}
+#engine #engine-stats {font-size: 14px; color: #d9bd86}
+#engine dialog {background: #171714; color: #fff9ed; max-width: min(90%, 430px); border: 1px solid #665d4b; border-radius: 12px}
+#engine dialog::backdrop {background: #0009}
+#engine h3 {margin-bottom: 12px}
+#engine-board {
+  width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(8,minmax(0,1fr));
+  grid-template-rows: repeat(8,minmax(0,1fr)); touch-action: none;
+}
+#engine-board button {
+  display: grid; place-items: center; padding: 0; min-width: 0; min-height: 0;
+  border: none; border-radius: 0; background: var(--light); cursor: pointer;
+}
+#engine-board button.dark {background: var(--dark)}
+#engine-board button svg {display: block; width: 96%; height: 96%; pointer-events: none}
+#engine-board button[aria-pressed=true] {box-shadow: inset 0 0 0 4px #f3b832}
+#engine-board button.target {box-shadow: inset 0 0 0 4px #125640}
+#engine-board button:focus-visible {outline: 3px solid #1268ae; outline-offset: -3px}
+@media(max-width: 780px) {
+  #engine {display: flex; flex-direction: column; align-items: stretch; padding: 12px; gap: 12px}
+  #engine .engine-frame {width: min(100%, 52svh); min-width: 0; max-width: 100%; align-self: center}
+  #engine .engine-actions {width: 100%}
+  #engine strong {display: none}
+  #engine h2 {margin: 0 0 10px}
+  #engine .engine-options {gap: 8px}
+  #engine :is(select, button:not([data-square])) {padding-inline: 7px}
+  #engine #engine-status {margin-top: 10px}
+  #engine #engine-moves {max-height: 3.2em}
+}
+@media print {#engine {display: none}}

@@ -1,4 +1,4 @@
-import '../gm-stockfish.js';
+import '../crownforge.js';
 // Use the real Game Review engine and controls without booting account features.
 // Only static markup is inserted here. The supplied PGN goes into a text field.
 import "../mate.js?v=123";
@@ -15,12 +15,12 @@ const template = `<section id="gameReview" data-temporary-review aria-label="Gam
     <label for="reviewPGN">Annotated sample game (PGN)</label>
     <textarea id="reviewPGN" aria-label="Game review PGN" rows="5" readonly spellcheck="false"></textarea>
     <div class="controls">
-      <label>Stockfish 19 <select id="reviewEngine132" autocomplete="off" aria-describedby="engineHelp132"><option value="lite" selected>Lite · 1.9 MB</option><option value="full">Full · 99 MB</option></select></label>
-      <label>Engine depth <select id="depth"><option value="8" selected>Quick · 8</option><option value="12">Standard · 12</option><option value="16">Deep · 16</option><option value="18">Extended · 18</option></select></label>
-      <label>Stockfish lines <select id="reviewLines123"></select></label>
+      <select id="reviewEngine132" hidden aria-label="Engine"><option selected value="lite">Crownforge</option></select>
+      <label>Engine depth <select id="depth"><option value="3">Quick · 3</option><option value="4">Standard · 4</option><option value="5">Deep · 5</option></select></label>
+      <label>Crownforge lines <select id="reviewLines123"></select></label>
       <button class="primary" id="reviewStart">Analyze game</button>
     </div>
-    <small id="engineHelp132">Stockfish 19 Lite runs on this device.</small>
+    <small id="engineHelp132">Crownforge is GM Academy’s own chess engine. Analysis runs on this device.</small>
     <small>Positive scores favor White. The engine runs on your device. Your analysis stays in this tab.</small>
   </div>
   <p id="reviewStatus" role="status" aria-live="polite"></p>
@@ -121,7 +121,7 @@ export async function startReview(pgn) {
   if (attempt !== generation) return;
   window.dispatchEvent(new Event("discardReview134"));
   el("trainingSide").value = "w";
-  el("depth").value = "8";
+  el("depth").value = "3";
   el("reviewLines123").value = "1";
   el("reviewPGN").value = pgn;
   el("gameReview").hidden = false;

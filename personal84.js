@@ -9,7 +9,7 @@ import {puzzles} from "./library-data.js?v=76";
 import {drills,recallQueue,openDrill,accuracy,record} from "./training.js?v=123";
 
 const goals=["All-around play","Tactics","King safety","Endgames","Openings"];
-const prefs={layout:"auto",goal:"0",eco:false,assist:false,blind:false,depth:"8",pv:"1"};
+const prefs={layout:"auto",goal:"0",eco:false,assist:false,blind:false,depth:"3",pv:"1"};
 const active=id=>!el(id).classList.contains("hidden");
 const btn=(id,label,fn)=>{el(id).textContent=label;el(id).onclick=fn;};
 for(const name of ["goal84","want84"])goals.forEach((label,i)=>el(name).add(new Option(label,String(i))));
@@ -36,6 +36,7 @@ function apply(){
   window.academyConditions=el("assist84").checked;
   document.body.classList.toggle("economy84",window.academyEco);
   document.body.classList.toggle("blind84",el("blind84").checked);
+  if(!el("depth84").value)el("depth84").value="3";
   if(!el("depth").disabled)el("depth").value=el("depth84").value;
 }
 apply();
@@ -183,7 +184,7 @@ function insight(){
 const guide=()=>guide84(tier(),+el("goal84").value);
 function bot(){
   if(el("ahistory").textContent.trim() && !confirm("Replace the current practice position with a new game?"))return;
-  page("arena");el("amode").value="basic";el("aside").value="w";el("apos").value="start";
+  page("arena");el("amode").value="engine";el("aside").value="w";el("apos").value="start";
   el("learnPanel").open=true;el("areset").click();
 }
 window.academyGuide84=()=>get("rating") || el("layout84").value!=="auto" ? guide():null;
@@ -206,16 +207,16 @@ function home(){
     const mate=guide84("Beginner",5);
     heading.textContent="Checkmate practice";
     note.textContent=mate.name+" · Learn the pattern, then try a guided game.";
-    btn("homePrimary84","Practice mate",mate.open);btn("homeSecondary84","Play basic bot",bot);
+    btn("homePrimary84","Practice mate",mate.open);btn("homeSecondary84","Play Crownforge",bot);
   }else if(t==="Intermediate"){
     heading.textContent=topic;
     note.textContent=(get("rating")?level()+" Elo · "+(target-level())+" to reach "+target+" · ":"")+"Your coach has today’s training ready.";
     btn("homePrimary84","My training",()=>page("coach"));btn("homeSecondary84","Review games",()=>page("journal84"));
   }else{
     heading.textContent="Prepare your next game";
-    note.textContent="Compare openings and rating trends or study a game with Stockfish.";
+    note.textContent="Compare openings and rating trends or study a game with Crownforge.";
     btn("homePrimary84","Opening stats",()=>{el("openings84").open=true;page("journal84");});
-    btn("homeSecondary84","Deep analysis",()=>{if(!el("depth").disabled)el("depth").value=String(Math.max(16,+el("depth84").value));el("review78").click();});
+    btn("homeSecondary84","Deep analysis",()=>{if(!el("depth").disabled)el("depth").value=String(5);el("review78").click();});
   }
 }
 el("want84").onchange=()=>{el("goal84").value=el("want84").value;el("goal84").onchange();};

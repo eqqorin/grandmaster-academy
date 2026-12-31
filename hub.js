@@ -47,7 +47,7 @@ function road(r, d) {
     add(
       card,
       "small",
-      "Milestones reflect your current rating, including your starting level. Games against bots never change this rating.",
+      "Milestones reflect your current rating, including your starting level. Games against Crownforge never change this rating.",
     );
   }
   if (d.offline) add(card, "small", "Reconnect for your latest rating.");

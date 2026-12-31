@@ -15,4 +15,4 @@ ctx.game={waiting:true};el("instantAI").click();assert.equal(resets,0);
 ctx.game=null;el("instantAI").click();assert.equal(el("amode").value,"engine");
 assert.equal(resets,1);ctx.window.inMatch=true;el("galleryAI").click();
 assert.equal(resets,1);
-console.log("PASS automated warm-up removed, manual Stockfish intact");
+console.log("PASS automated warm-up removed, manual Crownforge intact");

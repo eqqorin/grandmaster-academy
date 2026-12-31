@@ -5,23 +5,6 @@ const icons={
   chevron:"m9 6 6 6-6 6"
 };
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="royalIcon124"><path d="'+icons[k]+'"/></svg>';
-const bots=[
-  ["raider","The Raider","Presses the attack with checks and captures."],
-  ["guardian","The Guardian","Protects the king and trades off threats."],
-  ["strategist","The Strategist","Develops quickly and fights for the center."],
-  ["trickster","The Trickster","Sets traps with knights and tactical threats."]
-];
-const pacific=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"numeric",day:"numeric"});
-let cachedDay,featured;
-export function dailyBot124(){
-  const day=pacific.format(Date.now());
-  if(day!==cachedDay){
-    const [m,d,y]=day.split("/").map(Number);
-    featured=bots[Math.floor(Date.UTC(y,m-1,d)/86400000)%bots.length];
-    cachedDay=day;
-  }
-  return featured;
-}
 function layout124(root){
   const editor=document.createElement("dialog");
   editor.id="layout124";
@@ -55,25 +38,25 @@ function layout124(root){
   deck.after(tools);
   lessons.append(study,plan);
   puzzles.append(lower);
-  const bot=el("recommend78"), daily=el("today67"), archive=el("archive78");
+  const opponent=el("recommend78"), daily=el("today67"), archive=el("archive78");
   function placeOpponent(){
     const training=root.dataset.first124==="training";
     const compact=root.classList.contains("hide-more124");
-    const live=bot.dataset.bot124==="";
+    const live=opponent.dataset.engine124==="";
     // A current game or an open challenge must remain visible without expanding a panel.
     if(!training){
       if(live){
-        if(play.nextElementSibling!==bot)play.after(bot);
+        if(play.nextElementSibling!==opponent)play.after(opponent);
       }else if(compact){
-        if(bot.parentElement!==puzzles)puzzles.append(bot);
-      }else if(bot.parentElement!==lower.lastElementChild)lower.lastElementChild.prepend(bot);
+        if(opponent.parentElement!==puzzles)puzzles.append(opponent);
+      }else if(opponent.parentElement!==lower.lastElementChild)lower.lastElementChild.prepend(opponent);
     }
     puzzles.hidden=compact&&(training||live);
     puzzles.querySelector("summary span").textContent=compact?"Daily opponent":"Puzzles & practice";
   }
   new MutationObserver(([change])=>{
-    if(change.oldValue!==bot.dataset.bot124)placeOpponent();
-  }).observe(bot,{attributes:true,attributeFilter:["data-bot124"],attributeOldValue:true});
+    if(change.oldValue!==opponent.dataset.engine124)placeOpponent();
+  }).observe(opponent,{attributes:true,attributeFilter:["data-engine124"],attributeOldValue:true});
   function apply(){
     const prefs=get("home124")||{};
     const first=["missions","training"].includes(prefs.first)?prefs.first:"play";
@@ -88,7 +71,7 @@ function layout124(root){
       else el("homePlan84").before(missions);
     }
     const training=first==="training";
-    pair.replaceChildren(...(training?[daily,bot]:[archive,daily]));
+    pair.replaceChildren(...(training?[daily,opponent]:[archive,daily]));
     if(training)deck.append(pair,play,archive);
     else deck.append(play,pair);
     placeOpponent();

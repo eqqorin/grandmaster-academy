@@ -28,7 +28,7 @@ function moment(row){
   c.title=(side==='w'?'White':'Black')+' · Move '+turn+' · '+(row.theme||'Review');
   c.root.question='You played '+row.san+'. What would you try instead?';
   const after=c.root.kids[0], mate=g.isCheckmate();
-  after.note='Stockfish chose '+m.san+(mate?' for checkmate.':'.')+
+  after.note='Crownforge chose '+m.san+(mate?' for checkmate.':'.')+
     (row.beforeText&&row.afterText?' After '+row.san+' the evaluation changed from '+row.beforeText+' to '+row.afterText+' for White.':'');
   // The continuation is feedback, not more compulsory quiz answers.
   let node=after;

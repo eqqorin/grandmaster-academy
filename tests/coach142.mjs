@@ -93,16 +93,16 @@ test('comparison text explains concrete targets, honest score gaps and forced ma
   assert.match(contrast(g.fen(),[a,b],{pick:1,detail:'counter'}).text,/Black can answer Bb5 with a6/);
   const black=new Chess();black.move('e4');
   const best={score:15,mate:null,pv:['c7c5']},other={score:-185,mate:null,pv:['a7a6']};
-  assert.match(contrast(black.fen(),[best,other]).text,/For Black, Stockfish favors c5 by about 2.00 pawns/);
+  assert.match(contrast(black.fen(),[best,other]).text,/For Black, Crownforge favors c5 by about 2.00 pawns/);
   assert.match(contrast(black.fen(),[best,{...other,mate:-3}]).text,/White has mate in 3/);
   const mate=new Chess();for(const m of ['f3','e5','g4'])mate.move(m);
   assert.match(idea(mate.fen(),'d8h4').short,/checkmate/);
 });
 
-test('real Stockfish dialogue, branch navigation, saving, reopening and aborting during play',async()=>{
+test('real Crownforge dialogue, branch navigation, saving, reopening and aborting during play',async()=>{
 globalThis.Worker=class {
   constructor(path){
-    this.proc=spawn(process.execPath,[path],{stdio:["pipe","pipe","inherit"]});
+    this.proc=spawn(process.execPath,["tests/uci-stdin.mjs"],{stdio:["pipe","pipe","inherit"]});
     this.proc.stdin.on("error",()=>{});
     createInterface({input:this.proc.stdout}).on("line",data=>this.onmessage?.({data}));
   }

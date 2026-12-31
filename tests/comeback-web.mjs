@@ -123,7 +123,7 @@ try {
     await page.locator("#friend").click();
     assert.equal(
       await page.evaluate(() => window.lastShare),
-      "Stockfish gave me a 12% chance to survive this lost position on GM Academy—and I saved it. Can you? https://gmacademy.app/comeback/0/?id=" +
+      "Crownforge gave me a 12% chance to survive this lost position on GM Academy—and I saved it. Can you? https://gmacademy.app/comeback/0/?id=" +
         id,
     );
     await page.getByText(/Saved from/).waitFor();
@@ -164,7 +164,7 @@ try {
     ),
   );
   assert(await page.locator("#board").getAttribute("data-fen"));
-  console.log("Share + Stockfish-first PASS");
+  console.log("Share + Crownforge-first PASS");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

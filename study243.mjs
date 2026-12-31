@@ -155,7 +155,7 @@ export function extract(rows,side,depth){
       const forks=new Set(g.board().flat().filter(p=>p&&p.color!==side&&'kqr'.includes(p.type)&&g.attackers(p.square,side).includes(best.to)).map(p=>p.square));
       const theme=g.isCheckmate()?'Mate':forks.size>=2?'Fork':best.promotion?'Endgame':best.captured?'Material':best.isKingsideCastle()||best.isQueensideCastle()?'Safety':g.isCheck()?'Checks':'Planning';
       const line=(r.line||[]).slice(0,5).join(' ');
-      const why='You played '+played.san+'. Stockfish preferred '+best.san+' at depth '+depth+'. '+(g.isCheckmate()?'This ends the game.':forks.size>=2?'The move attacks '+[...forks].join(' and ')+'.':best.captured?'Look at the material recovered on '+best.to+'.':g.isCheck()?'The opponent must answer the check.':'Compare the opponent’s next forcing move in both lines.')+(line?' Engine line · '+line:'');
+      const why='You played '+played.san+'. Crownforge preferred '+best.san+' at depth '+depth+'. '+(g.isCheckmate()?'This ends the game.':forks.size>=2?'The move attacks '+[...forks].join(' and ')+'.':best.captured?'Look at the material recovered on '+best.to+'.':g.isCheck()?'The opponent must answer the check.':'Compare the opponent’s next forcing move in both lines.')+(line?' Engine line · '+line:'');
       cards.push({slug:'game:'+key,theme,title:'Move '+r.number+' · '+theme,fen:r.fen,uci:r.bestU,why,prompt:'Reconstruct the engine’s first choice. Other moves may also be playable.',question:'Which move did the engine prefer at this depth?',right:best.san,wrong:played.san});
     }catch{continue}
   }

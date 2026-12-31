@@ -153,7 +153,7 @@ export function dialogueRequest(game,raw,context,played){
 
 // When a local browser model is already installed, it can interpret unfamiliar
 // phrasing. The only accepted outputs are known actions and legal move IDs.
-// All chess advice and every line still come from the board and Stockfish.
+// All chess advice and every line still come from the board and Crownforge.
 const intents={
   plan:{type:'plan'},activity:{type:'plan',focus:'activity'},safety:{type:'plan',focus:'safety'},
   center:{type:'plan',focus:'center'},pawns:{type:'plan',focus:'pawns'},outpost:{type:'plan',focus:'outpost'},
@@ -260,10 +260,10 @@ export function contrast(fen,results,{pick,detail='both'}={}){
   if(b){
     const separation=Math.abs(a.r.score-b.r.score);
     if(a.r.mate!==null||b.r.mate!==null){
-      verdict=lines.map(l=>l.r.mate===null?'Stockfish found no forced mate after '+l.san+' at this depth.':
+      verdict=lines.map(l=>l.r.mate===null?'Crownforge found no forced mate after '+l.san+' at this depth.':
         'After '+l.san+', '+color(l.r.mate>0?us:them)+' has mate in '+Math.abs(l.r.mate)+' from the starting position.').join(' ');
     }else if(separation<35)verdict=first+' and '+second+' are close at this depth. Look at which plan you would rather play.';
-    else verdict='For '+color(us)+', Stockfish favors '+lines[better].san+' by about '+(separation/100).toFixed(2)+' pawns of evaluation at this depth.';
+    else verdict='For '+color(us)+', Crownforge favors '+lines[better].san+' by about '+(separation/100).toFixed(2)+' pawns of evaluation at this depth.';
   }
   const explanation=branch=>[branch.san+' · '+branch.short,branch.extra].filter(Boolean).join(' ');
   const marks=detail==='both'?lines.flatMap(l=>l.marks):selected.marks;

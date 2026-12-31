@@ -68,10 +68,10 @@ export async function card(c, generic = false) {
   );
   label(
     generic
-      ? "WIN OR DRAW   /   VS STOCKFISH 19"
+      ? "WIN OR DRAW   /   VS CROWNFORGE"
       : "PLAY " +
           (c.player_color === "w" ? "WHITE" : "BLACK") +
-          "   /   VS STOCKFISH 19",
+          "   /   VS CROWNFORGE",
     25,
     630,
     553,

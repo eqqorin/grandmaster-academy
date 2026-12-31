@@ -662,7 +662,7 @@ function finished(r) {
       "p",
       "Your game · " + [card.old, card.reply].filter(Boolean).join(" "),
     );
-    add(info, "p", "Stockfish · " + (card.pv || moves));
+    add(info, "p", "Crownforge · " + (card.pv || moves));
     const compare = button(info, "Replay my move", () => {
       const original = compare.textContent === "Replay my move";
       game = new Chess(card.fen);
@@ -687,7 +687,7 @@ function finished(r) {
       add(
         info,
         "small",
-        "Take over after Stockfish’s reply and see if you can hold the position.",
+        "Take over after Crownforge’s reply and see if you can hold the position.",
       );
     button(info, branch ? "Play the new line" : "Play from here", () => {
       if (

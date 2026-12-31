@@ -270,3 +270,6 @@ body.gm-public #main #board button {
 body.gm-public #main #board [hidden] {
   display: none !important;
 }
+#gmaHint:not([hidden]){margin-top:10px;min-height:44px;color:#16130f;background:#f1cc82;border:0}
+#gmaHintText:not(:empty){margin-top:10px;padding:12px;border-left:3px solid #f1cc82;color:#eee9dd;overflow-wrap:anywhere}
+#gmaHintText strong{color:#f1cc82}

@@ -7,7 +7,7 @@ const privateRoutes=new Set(['/beta/','/reviewer/','/email-preferences/','/comeb
 function walk(dir=''){
   for(const entry of readdirSync(dir||'.',{withFileTypes:true})){
     const name=dir+entry.name;
-    if(entry.isDirectory() && !entry.name.startsWith('.') && !['node_modules','assets','supabase','test-artifacts'].includes(entry.name)){
+    if(entry.isDirectory() && !entry.name.startsWith('.') && !['node_modules','assets','supabase','test-artifacts','engine-core','release-site'].includes(entry.name)){
       walk(name+'/');
     }else if(entry.name==='index.html'){
       const url='/'+dir, html=readFileSync(name,'utf8');
