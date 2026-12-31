@@ -1,0 +1,79 @@
+{
+  "fen": "r2qkbnr/3p1ppp/p1b1p3/8/NpnBP3/3B1N2/PP3PPP/R2Q1RK1 b kq - 7 13",
+  "round": "243",
+  "training_example": false,
+  "nodes": 2000000,
+  "moves": {
+    "d5": {
+      "cp": -563,
+      "line": "13... d5 14. exd5 Bxd5 15. Rc1 Rc8 16. Qe2 Nd6 17. Nb6 Rxc1 18. Rxc1 Nf6 19. Bxa6"
+    },
+    "Na5": {
+      "cp": -89,
+      "line": "13... Na5 14. Rc1"
+    },
+    "Nd6": {
+      "cp": -160,
+      "line": "13... Nd6 14. Rc1"
+    },
+    "Bb5": {
+      "cp": -186,
+      "line": "13... Bb5 14. Rc1"
+    },
+    "Qa5": {
+      "cp": -194,
+      "line": "13... Qa5 14. b3"
+    },
+    "e5": {
+      "cp": -318,
+      "line": "13... e5 14. Bxc4 exd4 15. Bb3 Be7 16. Qxd4 Nf6 17. e5 Ne4 18. Rac1 Ng5 19. Nxg5"
+    }
+  },
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "unrestricted": {
+    "cp": -97,
+    "line": "13... Na5 14. Rc1"
+  },
+  "retries": {
+    "quick": {
+      "sha256": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+      "nodes": 2000000,
+      "depth": 12,
+      "move": "e5",
+      "cp": -70,
+      "line": "13... e5 14. Re1 exd4 15. Bxc4 Bb5 16. Rc1 Rc8 17. Ne5 Bxc4 18. Nxc4 Nf6 19. Qxd4"
+    },
+    "trendguard": {
+      "sha256": "6b539c61bd23e17403e5bd056472d58e863dfaa50880ab551aedc3d51f733530",
+      "nodes": 2000000,
+      "depth": 13,
+      "move": "d5",
+      "cp": -82,
+      "line": "13... d5 14. exd5 Bxd5 15. b3 Bxf3 16. Qxf3 Rc8 17. Bxc4 Qxd4 18. Bxa6 Rc2 19. Bb5+"
+    },
+    "oldnet": {
+      "sha256": "e3c083c7f052020f48861a1d1131250f31af30d1a08168880d43b51e17514b5a",
+      "nodes": 2000000,
+      "depth": 13,
+      "move": "Qa5",
+      "cp": -80,
+      "line": "13... Qa5 14. b3 Bxa4 15. bxa4 d5 16. exd5 exd5 17. Re1+ Ne7 18. Ne5 Rc8 19. Rc1"
+    },
+    "expanded": {
+      "sha256": "e1f603da0e45fccb48e52100a8087755cdd97a9461301902dae26a828f26c1bb",
+      "nodes": 2000000,
+      "depth": 12,
+      "move": "Qa5",
+      "cp": -87,
+      "line": "13... Qa5 14. Bxc4 Bxa4 15. Qe2 d6 16. Rac1 Bb5 17. Rfd1 Nf6 18. Bxf6 gxf6 19. Bxb5+"
+    },
+    "calibrated": {
+      "sha256": "1cd09af5b5b8b1409e03c0f218025b362894bc40f211dd15309948c5b272b01c",
+      "nodes": 2000000,
+      "depth": 13,
+      "move": "Nd6",
+      "cp": -81,
+      "line": "13... Nd6 14. Re1 Qa5 15. Nc5 Nb5 16. Nb3 Qc7 17. Be5 Qb6 18. Nfd4 Nf6 19. Nxc6"
+    }
+  }
+}

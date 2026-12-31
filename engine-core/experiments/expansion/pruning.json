@@ -1,0 +1,1174 @@
+{
+  "nolmr": {
+    "sha256": "4e2870522967a96380d75327ed347b46e732158c41d2c1a7b7b5fc57aa091668",
+    "observations": [
+      {
+        "fen": "r2q1rk1/pp3pp1/1npbbn1p/3pN3/3P3B/2NBP2P/PPQ2PP1/R4RK1 b - - 2 13",
+        "round": "237",
+        "original": "Nc4",
+        "reference": "Be7",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Nc4",
+            "estimate": -17,
+            "loss": 93,
+            "line": "13... Nc4 14. Bg3 Qc7 15. Nxc4 Bxg3 16. fxg3"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "Nc4",
+            "estimate": -22,
+            "loss": 93,
+            "line": "13... Nc4 14. Bg3 Rc8 15. Rae1 Nxe5 16. Bxe5"
+          },
+          {
+            "limit": 480000,
+            "depth": 7,
+            "play": "Rc8",
+            "estimate": -37,
+            "loss": 10,
+            "line": "13... Rc8 14. Bg3 a6 15. Bf5 Bxf5 16. Qxf5"
+          }
+        ]
+      },
+      {
+        "fen": "r1bqk2r/pppn1pbp/5np1/3P4/3N2P1/2N1B3/PPP2P1P/R2QKBR1 b Qkq - 0 9",
+        "round": "238",
+        "original": "h5",
+        "reference": "Ne5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Nb6",
+            "estimate": -22,
+            "loss": 70,
+            "line": "9... Nb6 10. Bb5+ Bd7 11. Bxd7+ Qxd7 12. g5"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "Ne5",
+            "estimate": -81,
+            "loss": 0,
+            "line": "9... Ne5 10. Bb5+ Nfd7 11. g5 a6 12. Bd3"
+          },
+          {
+            "limit": 480000,
+            "depth": 7,
+            "play": "Nb6",
+            "estimate": -30,
+            "loss": 70,
+            "line": "9... Nb6 10. d6 Qxd6 11. Rg3 Qb4 12. Nb5"
+          }
+        ]
+      },
+      {
+        "fen": "r1b1k2r/ppp1qpbp/1n4p1/1N4Pn/8/2N1B3/PPP2P1P/R2QKBR1 w Qkq - 1 13",
+        "round": "238",
+        "original": "Be2",
+        "reference": "Qe2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Be2",
+            "estimate": 35,
+            "loss": 162,
+            "line": "13. Be2 a6 14. Nd6+ cxd6 15. Bxb6"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "Be2",
+            "estimate": 11,
+            "loss": 162,
+            "line": "13. Be2 Be6 14. Bxh5 Rd8 15. Qf3 gxh5"
+          },
+          {
+            "limit": 480000,
+            "depth": 7,
+            "play": "Be2",
+            "estimate": 15,
+            "loss": 162,
+            "line": "13. Be2 O-O 14. Bxh5 gxh5 15. Qe2 c6"
+          }
+        ]
+      },
+      {
+        "fen": "3rr1k1/1pp2ppp/p1p1bqn1/P3p3/RbN1P3/1P1PB1N1/2P2PPP/3Q1RK1 b - - 4 17",
+        "round": "240",
+        "original": "c5",
+        "reference": "Bf8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Bc3",
+            "estimate": 73,
+            "loss": 121,
+            "line": "17... Bc3 18. Ne2 Bd4 19. Nxd4 exd4"
+          },
+          {
+            "limit": 120000,
+            "depth": 7,
+            "play": "Bc3",
+            "estimate": 84,
+            "loss": 121,
+            "line": "17... Bc3 18. Ne2 Bd4 19. Rb4 Bxc4 20. Bxd4"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Bc3",
+            "estimate": 80,
+            "loss": 121,
+            "line": "17... Bc3 18. Ne2 Bd4 19. Rb4 Bc8 20. Qd2"
+          }
+        ]
+      },
+      {
+        "fen": "r5k1/1ppR1p1p/p1p2bp1/4q3/4P3/2N1P2Q/PPP3PP/6K1 w - - 2 23",
+        "round": "240",
+        "original": "a4",
+        "reference": "Qg3",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Kh1",
+            "estimate": -23,
+            "loss": 154,
+            "line": "23. Kh1 a5 24. Qh6 Rd8 25. Rxd8+ Bxd8"
+          },
+          {
+            "limit": 120000,
+            "depth": 7,
+            "play": "Qg4",
+            "estimate": -5,
+            "loss": 91,
+            "line": "23. Qg4 Re8 24. a3 Bg5 25. Qf3 Re7"
+          },
+          {
+            "limit": 480000,
+            "depth": 8,
+            "play": "Qg4",
+            "estimate": -15,
+            "loss": 91,
+            "line": "23. Qg4 Re8 24. a3 h5 25. Qf3 Rd8"
+          }
+        ]
+      },
+      {
+        "fen": "r2q1r1k/pp2b1pp/2n2p2/2pBp3/P1Nn4/2NPB1Pb/1P2PP1P/R2Q1RK1 w - - 9 16",
+        "round": "241",
+        "original": "Re1",
+        "reference": "Bg2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "Re1",
+            "estimate": -4,
+            "loss": 110,
+            "line": "16. Re1 Rb8 17. Rc1 a6 18. a5 Nxa5"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Re1",
+            "estimate": -12,
+            "loss": 110,
+            "line": "16. Re1 Rb8 17. Rc1 a6 18. Kh1 Nb4"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Re1",
+            "estimate": -51,
+            "loss": 110,
+            "line": "16. Re1 Rb8 17. Rc1 Nb4 18. Bg2 Bxg2"
+          }
+        ]
+      },
+      {
+        "fen": "r1b2rk1/pp2bppp/n1pp1n2/q7/N1PNP3/1P4P1/P1Q2PBP/R1B2RK1 b - - 0 14",
+        "round": "242",
+        "original": "Nb4",
+        "reference": "Re8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "d5",
+            "estimate": -10,
+            "loss": 57,
+            "line": "14... d5 15. cxd5 Nb4 16. Qd1 cxd5"
+          },
+          {
+            "limit": 120000,
+            "depth": 7,
+            "play": "c5",
+            "estimate": -23,
+            "loss": 31,
+            "line": "14... c5 15. Nb5 Nb4 16. Qd2 Qd8 17. a3"
+          },
+          {
+            "limit": 480000,
+            "depth": 8,
+            "play": "c5",
+            "estimate": -56,
+            "loss": 31,
+            "line": "14... c5 15. Nb5 Bd7 16. a3 Bxb5 17. Bd2"
+          }
+        ]
+      },
+      {
+        "fen": "8/1p1qrp1k/6p1/p2P4/1b1P2P1/1P6/P4QB1/2R3K1 w - - 1 32",
+        "round": "242",
+        "original": "g5",
+        "reference": "Qf6",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Qh4+",
+            "estimate": 64,
+            "loss": 30,
+            "line": "32. Qh4+ Kg8 33. Bf3 Ba3 34. Re1 Rxe1+"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "g5",
+            "estimate": 60,
+            "loss": 137,
+            "line": "32. g5 Qg4 33. Qf6 Qg3 34. Kh1 Re1+"
+          },
+          {
+            "limit": 480000,
+            "depth": 8,
+            "play": "Qf3",
+            "estimate": 39,
+            "loss": 35,
+            "line": "32. Qf3 Bd2 33. Rd1 Be3+ 34. Kh2 Bg5"
+          }
+        ]
+      },
+      {
+        "fen": "r2qkbnr/3p1ppp/p1b1p3/8/NpnBP3/3B1N2/PP3PPP/R2Q1RK1 b kq - 7 13",
+        "round": "243",
+        "original": "d5",
+        "reference": "Na5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "d5",
+            "estimate": -26,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Nd6"
+          },
+          {
+            "limit": 120000,
+            "depth": 7,
+            "play": "d5",
+            "estimate": -35,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Bxf3 16. Qxf3"
+          },
+          {
+            "limit": 480000,
+            "depth": 8,
+            "play": "d5",
+            "estimate": -43,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Bxf3 16. Qxf3"
+          }
+        ]
+      }
+    ]
+  },
+  "nonull": {
+    "sha256": "0458647903b61b6f78227e30369658f7172826a7a724a843fbaad027406134d5",
+    "observations": [
+      {
+        "fen": "r2q1rk1/pp3pp1/1npbbn1p/3pN3/3P3B/2NBP2P/PPQ2PP1/R4RK1 b - - 2 13",
+        "round": "237",
+        "original": "Nc4",
+        "reference": "Be7",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "Nc4",
+            "estimate": -22,
+            "loss": 93,
+            "line": "13... Nc4 14. Bg3 Rc8 15. Rae1 Nxe5 16. Bxe5"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Nc4",
+            "estimate": -34,
+            "loss": 93,
+            "line": "13... Nc4 14. Bg3 a6 15. Bxc4 dxc4 16. b3"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Re8",
+            "estimate": -30,
+            "loss": 18,
+            "line": "13... Re8 14. Rad1 Nbd7 15. Bg3 Qe7 16. a3"
+          }
+        ]
+      },
+      {
+        "fen": "r1bqk2r/pppn1pbp/5np1/3P4/3N2P1/2N1B3/PPP2P1P/R2QKBR1 b Qkq - 0 9",
+        "round": "238",
+        "original": "h5",
+        "reference": "Ne5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "Ne5",
+            "estimate": -77,
+            "loss": 0,
+            "line": "9... Ne5 10. Bb5+ Kf8 11. g5 Nxd5 12. Nxd5"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Nb6",
+            "estimate": -37,
+            "loss": 70,
+            "line": "9... Nb6 10. Ndb5 a6 11. g5 axb5 12. gxf6"
+          },
+          {
+            "limit": 480000,
+            "depth": 10,
+            "play": "Nb6",
+            "estimate": -32,
+            "loss": 70,
+            "line": "9... Nb6 10. Bb5+ Bd7 11. d6 cxd6 12. Bxd7+"
+          }
+        ]
+      },
+      {
+        "fen": "r1b1k2r/ppp1qpbp/1n4p1/1N4Pn/8/2N1B3/PPP2P1P/R2QKBR1 w Qkq - 1 13",
+        "round": "238",
+        "original": "Be2",
+        "reference": "Qe2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "Be2",
+            "estimate": 13,
+            "loss": 162,
+            "line": "13. Be2 a6 14. Nd4 Bd7 15. Bxh5 gxh5"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Be2",
+            "estimate": 52,
+            "loss": 162,
+            "line": "13. Be2 Be6 14. Bxh5 Rd8 15. Qf3 gxh5"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Be2",
+            "estimate": 15,
+            "loss": 162,
+            "line": "13. Be2 O-O 14. Bxh5 gxh5 15. Qe2 c6"
+          }
+        ]
+      },
+      {
+        "fen": "3rr1k1/1pp2ppp/p1p1bqn1/P3p3/RbN1P3/1P1PB1N1/2P2PPP/3Q1RK1 b - - 4 17",
+        "round": "240",
+        "original": "c5",
+        "reference": "Bf8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "Bc3",
+            "estimate": 96,
+            "loss": 121,
+            "line": "17... Bc3 18. Qh5 Nf4 19. Bxf4 Qxf4 20. Nf5"
+          },
+          {
+            "limit": 120000,
+            "depth": 9,
+            "play": "c5",
+            "estimate": 52,
+            "loss": 130,
+            "line": "17... c5 18. Qh5 Bxc4 19. bxc4 Nf4 20. Bxf4"
+          },
+          {
+            "limit": 480000,
+            "depth": 11,
+            "play": "c5",
+            "estimate": 46,
+            "loss": 130,
+            "line": "17... c5 18. Qh5 Bxc4 19. dxc4 Nf4 20. Qf5"
+          }
+        ]
+      },
+      {
+        "fen": "r5k1/1ppR1p1p/p1p2bp1/4q3/4P3/2N1P2Q/PPP3PP/6K1 w - - 2 23",
+        "round": "240",
+        "original": "a4",
+        "reference": "Qg3",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "a3",
+            "estimate": -5,
+            "loss": 65,
+            "line": "23. a3 Rb8 24. g3 Qa5 25. Qh6 Bxc3"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "a3",
+            "estimate": -27,
+            "loss": 65,
+            "line": "23. a3 a5 24. Qg3 Qxg3 25. hxg3 Rd8"
+          },
+          {
+            "limit": 480000,
+            "depth": 10,
+            "play": "a3",
+            "estimate": -20,
+            "loss": 65,
+            "line": "23. a3 a5 24. Qg4 b5 25. Qf4 b4"
+          }
+        ]
+      },
+      {
+        "fen": "r2q1r1k/pp2b1pp/2n2p2/2pBp3/P1Nn4/2NPB1Pb/1P2PP1P/R2Q1RK1 w - - 9 16",
+        "round": "241",
+        "original": "Re1",
+        "reference": "Bg2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "Re1",
+            "estimate": 0,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. Rc1 Nb4 18. Bxd4 Nxd5"
+          },
+          {
+            "limit": 120000,
+            "depth": 10,
+            "play": "Re1",
+            "estimate": -19,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. Rc1 Nb4 18. Be4 Bf5"
+          },
+          {
+            "limit": 480000,
+            "depth": 11,
+            "play": "Re1",
+            "estimate": -37,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. Rc1 Nb4 18. Be4 Bf5"
+          }
+        ]
+      },
+      {
+        "fen": "r1b2rk1/pp2bppp/n1pp1n2/q7/N1PNP3/1P4P1/P1Q2PBP/R1B2RK1 b - - 0 14",
+        "round": "242",
+        "original": "Nb4",
+        "reference": "Re8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 7,
+            "play": "Qe5",
+            "estimate": 17,
+            "loss": 50,
+            "line": "14... Qe5 15. Qb2 Nb4 16. Nf5 Bxf5 17. Qxe5"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "c5",
+            "estimate": -57,
+            "loss": 31,
+            "line": "14... c5 15. Nb5 Bd7 16. a3 Bxb5 17. cxb5"
+          },
+          {
+            "limit": 480000,
+            "depth": 10,
+            "play": "Qh5",
+            "estimate": -45,
+            "loss": 14,
+            "line": "14... Qh5 15. Ba3 Re8 16. Ne2 Qa5 17. Nf4"
+          }
+        ]
+      },
+      {
+        "fen": "8/1p1qrp1k/6p1/p2P4/1b1P2P1/1P6/P4QB1/2R3K1 w - - 1 32",
+        "round": "242",
+        "original": "g5",
+        "reference": "Qf6",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 6,
+            "play": "g5",
+            "estimate": 60,
+            "loss": 137,
+            "line": "32. g5 Kg8 33. Rf1 Qd6 34. Qf4 Qxf4"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Bf3",
+            "estimate": 63,
+            "loss": 0,
+            "line": "32. Bf3 Kg8 33. Qh2 Qe8 34. Qg3 Re1+"
+          },
+          {
+            "limit": 480000,
+            "depth": 10,
+            "play": "Bf3",
+            "estimate": 38,
+            "loss": 0,
+            "line": "32. Bf3 Kg8 33. Kg2 Ba3 34. Rf1 Qd8"
+          }
+        ]
+      },
+      {
+        "fen": "r2qkbnr/3p1ppp/p1b1p3/8/NpnBP3/3B1N2/PP3PPP/R2Q1RK1 b kq - 7 13",
+        "round": "243",
+        "original": "d5",
+        "reference": "Na5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 7,
+            "play": "d5",
+            "estimate": -35,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Bxf3 16. Qxf3"
+          },
+          {
+            "limit": 120000,
+            "depth": 9,
+            "play": "d5",
+            "estimate": -43,
+            "loss": 374,
+            "line": "13... d5 14. Qc2 Rc8 15. Bxc4 dxc4 16. Nb6"
+          },
+          {
+            "limit": 480000,
+            "depth": 11,
+            "play": "d5",
+            "estimate": -36,
+            "loss": 374,
+            "line": "13... d5 14. Bxc4 dxc4 15. Ne5 Rc8 16. Nb6"
+          }
+        ]
+      }
+    ]
+  },
+  "notrim": {
+    "sha256": "1f2073abfab7c54b53c201d7cabadbf2275b2aef050196273b86b326b8f677c3",
+    "observations": [
+      {
+        "fen": "r2q1rk1/pp3pp1/1npbbn1p/3pN3/3P3B/2NBP2P/PPQ2PP1/R4RK1 b - - 2 13",
+        "round": "237",
+        "original": "Nc4",
+        "reference": "Be7",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Nc4",
+            "estimate": -18,
+            "loss": 93,
+            "line": "13... Nc4 14. Nxc4 dxc4 15. Bh7+ Kh8 16. Bf5"
+          },
+          {
+            "limit": 120000,
+            "depth": 7,
+            "play": "Nc4",
+            "estimate": -20,
+            "loss": 93,
+            "line": "13... Nc4 14. Bxc4 dxc4 15. Bxf6 Qxf6 16. Ne4"
+          },
+          {
+            "limit": 480000,
+            "depth": 8,
+            "play": "Re8",
+            "estimate": -31,
+            "loss": 18,
+            "line": "13... Re8 14. Rad1 Nbd7 15. Bg3 Qe7 16. Nxd7"
+          }
+        ]
+      },
+      {
+        "fen": "r1bqk2r/pppn1pbp/5np1/3P4/3N2P1/2N1B3/PPP2P1P/R2QKBR1 b Qkq - 0 9",
+        "round": "238",
+        "original": "h5",
+        "reference": "Ne5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Ne5",
+            "estimate": -77,
+            "loss": 0,
+            "line": "9... Ne5 10. Bb5+ Kf8 11. g5 Nxd5 12. Nxd5"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Nb6",
+            "estimate": -34,
+            "loss": 70,
+            "line": "9... Nb6 10. Bb5+ Bd7 11. Qf3 Bxb5 12. Ndxb5"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Nb6",
+            "estimate": -70,
+            "loss": 70,
+            "line": "9... Nb6 10. Bb5+ Bd7 11. Qf3 Bxb5 12. Ndxb5"
+          }
+        ]
+      },
+      {
+        "fen": "r1b1k2r/ppp1qpbp/1n4p1/1N4Pn/8/2N1B3/PPP2P1P/R2QKBR1 w Qkq - 1 13",
+        "round": "238",
+        "original": "Be2",
+        "reference": "Qe2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Be2",
+            "estimate": 35,
+            "loss": 162,
+            "line": "13. Be2 a6 14. Nd6+ cxd6 15. Bxb6"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "a4",
+            "estimate": 58,
+            "loss": 240,
+            "line": "13. a4 a6 14. a5 axb5 15. axb6 Rxa1"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Be2",
+            "estimate": 41,
+            "loss": 162,
+            "line": "13. Be2 Be6 14. Bxh5 gxh5 15. Qxh5 Rd8"
+          }
+        ]
+      },
+      {
+        "fen": "3rr1k1/1pp2ppp/p1p1bqn1/P3p3/RbN1P3/1P1PB1N1/2P2PPP/3Q1RK1 b - - 4 17",
+        "round": "240",
+        "original": "c5",
+        "reference": "Bf8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Bc3",
+            "estimate": 142,
+            "loss": 121,
+            "line": "17... Bc3 18. Qh5 Nf4 19. Bxf4 Qxf4"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Bc3",
+            "estimate": 84,
+            "loss": 121,
+            "line": "17... Bc3 18. Ne2 Bd4 19. Bxd4 exd4 20. Rb4"
+          },
+          {
+            "limit": 480000,
+            "depth": 10,
+            "play": "Bc3",
+            "estimate": 62,
+            "loss": 121,
+            "line": "17... Bc3 18. Ne2 Bd4 19. Rb4 Rb8 20. Nxd4"
+          }
+        ]
+      },
+      {
+        "fen": "r5k1/1ppR1p1p/p1p2bp1/4q3/4P3/2N1P2Q/PPP3PP/6K1 w - - 2 23",
+        "round": "240",
+        "original": "a4",
+        "reference": "Qg3",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "a4",
+            "estimate": -26,
+            "loss": 123,
+            "line": "23. a4 Rd8 24. Rxd8+ Bxd8 25. Qc8 Qg5"
+          },
+          {
+            "limit": 120000,
+            "depth": 7,
+            "play": "Kh1",
+            "estimate": -18,
+            "loss": 154,
+            "line": "23. Kh1 Re8 24. a4 Bg5 25. Qf3 Re7"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "a4",
+            "estimate": -16,
+            "loss": 123,
+            "line": "23. a4 Rd8 24. Rxd8+ Bxd8 25. Qc8 Qg5"
+          }
+        ]
+      },
+      {
+        "fen": "r2q1r1k/pp2b1pp/2n2p2/2pBp3/P1Nn4/2NPB1Pb/1P2PP1P/R2Q1RK1 w - - 9 16",
+        "round": "241",
+        "original": "Re1",
+        "reference": "Bg2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Re1",
+            "estimate": 0,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. Rc1 Nb4 18. Bxd4 Nxd5"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Re1",
+            "estimate": -36,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. Be4 Nb4 18. Rc1 Rad8"
+          },
+          {
+            "limit": 480000,
+            "depth": 11,
+            "play": "Re1",
+            "estimate": -30,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. Be4 Nb4 18. Rc1 Rad8"
+          }
+        ]
+      },
+      {
+        "fen": "r1b2rk1/pp2bppp/n1pp1n2/q7/N1PNP3/1P4P1/P1Q2PBP/R1B2RK1 b - - 0 14",
+        "round": "242",
+        "original": "Nb4",
+        "reference": "Re8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "Nb4",
+            "estimate": 27,
+            "loss": 106,
+            "line": "14... Nb4 15. Qd1 Bg4 16. f3 Bd7"
+          },
+          {
+            "limit": 120000,
+            "depth": 7,
+            "play": "Nb4",
+            "estimate": -17,
+            "loss": 106,
+            "line": "14... Nb4 15. Qd2 Ng4 16. Nc3 Qh5 17. h3"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Qh5",
+            "estimate": -24,
+            "loss": 14,
+            "line": "14... Qh5 15. Ba3 Re8 16. h4 Bg4 17. Rae1"
+          }
+        ]
+      },
+      {
+        "fen": "8/1p1qrp1k/6p1/p2P4/1b1P2P1/1P6/P4QB1/2R3K1 w - - 1 32",
+        "round": "242",
+        "original": "g5",
+        "reference": "Qf6",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "g5",
+            "estimate": 97,
+            "loss": 137,
+            "line": "32. g5 Kg8 33. Qf3 Re1+ 34. Rxe1 Bxe1"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "Bf3",
+            "estimate": 74,
+            "loss": 0,
+            "line": "32. Bf3 Kg8 33. Qh2 Re8 34. Qf4 Ba3"
+          },
+          {
+            "limit": 480000,
+            "depth": 9,
+            "play": "Bf3",
+            "estimate": 57,
+            "loss": 0,
+            "line": "32. Bf3 Kg8 33. Qh4 Bd2 34. Rc8+ Qxc8"
+          }
+        ]
+      },
+      {
+        "fen": "r2qkbnr/3p1ppp/p1b1p3/8/NpnBP3/3B1N2/PP3PPP/R2Q1RK1 b kq - 7 13",
+        "round": "243",
+        "original": "d5",
+        "reference": "Na5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 5,
+            "play": "d5",
+            "estimate": -26,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Nd6"
+          },
+          {
+            "limit": 120000,
+            "depth": 8,
+            "play": "d5",
+            "estimate": -43,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Bxf3 16. Qxf3"
+          },
+          {
+            "limit": 480000,
+            "depth": 11,
+            "play": "d5",
+            "estimate": -27,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Bxf3 16. Qxf3"
+          }
+        ]
+      }
+    ]
+  },
+  "noskips": {
+    "sha256": "da07328d2f262d973f1517ac7ae0e68e8a333f98642ce87131515d40629e5af4",
+    "observations": [
+      {
+        "fen": "r2q1rk1/pp3pp1/1npbbn1p/3pN3/3P3B/2NBP2P/PPQ2PP1/R4RK1 b - - 2 13",
+        "round": "237",
+        "original": "Nc4",
+        "reference": "Be7",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Nc4",
+            "estimate": -15,
+            "loss": 93,
+            "line": "13... Nc4 14. Bxc4 dxc4 15. Rae1"
+          },
+          {
+            "limit": 120000,
+            "depth": 5,
+            "play": "Nc4",
+            "estimate": -18,
+            "loss": 93,
+            "line": "13... Nc4 14. Nxc4 dxc4 15. Bh7+ Kh8 16. Bf5"
+          },
+          {
+            "limit": 480000,
+            "depth": 6,
+            "play": "Nc4",
+            "estimate": -24,
+            "loss": 93,
+            "line": "13... Nc4 14. Bg3 Re8 15. Rad1 Qc7 16. Nxc4"
+          }
+        ]
+      },
+      {
+        "fen": "r1bqk2r/pppn1pbp/5np1/3P4/3N2P1/2N1B3/PPP2P1P/R2QKBR1 b Qkq - 0 9",
+        "round": "238",
+        "original": "h5",
+        "reference": "Ne5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 3,
+            "play": "Ne5",
+            "estimate": -77,
+            "loss": 0,
+            "line": "9... Ne5 10. Bb5+ Kf8 11. g5 Nxd5 12. Nxd5"
+          },
+          {
+            "limit": 120000,
+            "depth": 5,
+            "play": "Nb6",
+            "estimate": -51,
+            "loss": 70,
+            "line": "9... Nb6 10. Bb5+ Bd7 11. Qe2 O-O 12. Bxd7"
+          },
+          {
+            "limit": 480000,
+            "depth": 6,
+            "play": "Ne5",
+            "estimate": -77,
+            "loss": 0,
+            "line": "9... Ne5 10. Bb5+ Kf8 11. g5 Nxd5 12. Nxd5"
+          }
+        ]
+      },
+      {
+        "fen": "r1b1k2r/ppp1qpbp/1n4p1/1N4Pn/8/2N1B3/PPP2P1P/R2QKBR1 w Qkq - 1 13",
+        "round": "238",
+        "original": "Be2",
+        "reference": "Qe2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 3,
+            "play": "Bg2",
+            "estimate": 46,
+            "loss": 352,
+            "line": "13. Bg2 Nf4 14. Rc1"
+          },
+          {
+            "limit": 120000,
+            "depth": 5,
+            "play": "Be2",
+            "estimate": 42,
+            "loss": 162,
+            "line": "13. Be2 a6 14. Bxh5 gxh5 15. Nd4"
+          },
+          {
+            "limit": 480000,
+            "depth": 6,
+            "play": "Be2",
+            "estimate": 28,
+            "loss": 162,
+            "line": "13. Be2 Be6 14. Bxh5 gxh5 15. Rf1 Rd8"
+          }
+        ]
+      },
+      {
+        "fen": "3rr1k1/1pp2ppp/p1p1bqn1/P3p3/RbN1P3/1P1PB1N1/2P2PPP/3Q1RK1 b - - 4 17",
+        "round": "240",
+        "original": "c5",
+        "reference": "Bf8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Bc3",
+            "estimate": 142,
+            "loss": 121,
+            "line": "17... Bc3 18. Qh5 Nf4 19. Bxf4 Qxf4"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "Bc3",
+            "estimate": 92,
+            "loss": 121,
+            "line": "17... Bc3 18. Ne2 Bd4 19. Nxd4 exd4 20. Bd2"
+          },
+          {
+            "limit": 480000,
+            "depth": 7,
+            "play": "Bc3",
+            "estimate": 84,
+            "loss": 121,
+            "line": "17... Bc3 18. Ne2 Bd4 19. Rb4 Bxc4 20. Bxd4"
+          }
+        ]
+      },
+      {
+        "fen": "r5k1/1ppR1p1p/p1p2bp1/4q3/4P3/2N1P2Q/PPP3PP/6K1 w - - 2 23",
+        "round": "240",
+        "original": "a4",
+        "reference": "Qg3",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "a4",
+            "estimate": 0,
+            "loss": 123,
+            "line": "23. a4 Rd8 24. Rxd8+ Bxd8 25. Qh6"
+          },
+          {
+            "limit": 120000,
+            "depth": 5,
+            "play": "Kf1",
+            "estimate": -23,
+            "loss": 103,
+            "line": "23. Kf1 Re8 24. Qh6 Bg5 25. Qh3"
+          },
+          {
+            "limit": 480000,
+            "depth": 6,
+            "play": "a3",
+            "estimate": -14,
+            "loss": 65,
+            "line": "23. a3 Kg7 24. Qg4 Rd8 25. Rxd8 Bxd8"
+          }
+        ]
+      },
+      {
+        "fen": "r2q1r1k/pp2b1pp/2n2p2/2pBp3/P1Nn4/2NPB1Pb/1P2PP1P/R2Q1RK1 w - - 9 16",
+        "round": "241",
+        "original": "Re1",
+        "reference": "Bg2",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Re1",
+            "estimate": 5,
+            "loss": 110,
+            "line": "16. Re1 Rb8 17. Rc1 Nb4"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "Re1",
+            "estimate": -8,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. a5 Nb4 18. Bxd4 cxd4"
+          },
+          {
+            "limit": 480000,
+            "depth": 6,
+            "play": "Re1",
+            "estimate": -8,
+            "loss": 110,
+            "line": "16. Re1 Qd7 17. a5 Nb4 18. Bxd4 cxd4"
+          }
+        ]
+      },
+      {
+        "fen": "r1b2rk1/pp2bppp/n1pp1n2/q7/N1PNP3/1P4P1/P1Q2PBP/R1B2RK1 b - - 0 14",
+        "round": "242",
+        "original": "Nb4",
+        "reference": "Re8",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Nb4",
+            "estimate": -28,
+            "loss": 106,
+            "line": "14... Nb4 15. Qb1 Bg4 16. Nf5"
+          },
+          {
+            "limit": 120000,
+            "depth": 5,
+            "play": "Nb4",
+            "estimate": -5,
+            "loss": 106,
+            "line": "14... Nb4 15. Qd2 Ng4 16. Bb2 Bd7"
+          },
+          {
+            "limit": 480000,
+            "depth": 6,
+            "play": "Nb4",
+            "estimate": -48,
+            "loss": 106,
+            "line": "14... Nb4 15. Qd2 c5 16. Nb5 Qd8 17. Bb2"
+          }
+        ]
+      },
+      {
+        "fen": "8/1p1qrp1k/6p1/p2P4/1b1P2P1/1P6/P4QB1/2R3K1 w - - 1 32",
+        "round": "242",
+        "original": "g5",
+        "reference": "Qf6",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "Qh4+",
+            "estimate": 105,
+            "loss": 30,
+            "line": "32. Qh4+ Kg8 33. Bf3 Ba3 34. Rc2"
+          },
+          {
+            "limit": 120000,
+            "depth": 5,
+            "play": "g5",
+            "estimate": 86,
+            "loss": 137,
+            "line": "32. g5 Bd6 33. Qf3 Qf5 34. Qxf5 gxf5"
+          },
+          {
+            "limit": 480000,
+            "depth": 6,
+            "play": "Bf3",
+            "estimate": 64,
+            "loss": 0,
+            "line": "32. Bf3 Kg7 33. Qh2 Ba3 34. Rd1 Bd6"
+          }
+        ]
+      },
+      {
+        "fen": "r2qkbnr/3p1ppp/p1b1p3/8/NpnBP3/3B1N2/PP3PPP/R2Q1RK1 b kq - 7 13",
+        "round": "243",
+        "original": "d5",
+        "reference": "Na5",
+        "retries": [
+          {
+            "limit": 16000,
+            "depth": 4,
+            "play": "d5",
+            "estimate": -25,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. Rc1"
+          },
+          {
+            "limit": 120000,
+            "depth": 6,
+            "play": "d5",
+            "estimate": -52,
+            "loss": 374,
+            "line": "13... d5 14. exd5 exd5 15. Qe1+ Qe7 16. Nb6"
+          },
+          {
+            "limit": 480000,
+            "depth": 7,
+            "play": "d5",
+            "estimate": -35,
+            "loss": 374,
+            "line": "13... d5 14. exd5 Bxd5 15. b3 Bxf3 16. Qxf3"
+          }
+        ]
+      }
+    ]
+  }
+}

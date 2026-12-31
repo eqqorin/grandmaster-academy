@@ -1,0 +1,221 @@
+{
+  "line": "13... d5 14. exd5 Bxd5 15. Rc1 Rc8 16. Qe2 Nd6 17. Nb6 Rxc1 18. Rxc1 Nf6 19. Bxa6",
+  "limit": 480000,
+  "relative_to": "White",
+  "hashes": {
+    "quick": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "expanded": "e1f603da0e45fccb48e52100a8087755cdd97a9461301902dae26a828f26c1bb",
+    "pressure": "557c7be0a0b5e4ce3cd139bfaf4399e6ed0548cd450f2b84399ab4b2f4a5b6e3",
+    "sf": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  "positions": [
+    {
+      "after": "Rc8",
+      "fen": "2rqkbnr/5ppp/p3p3/3b4/NpnB4/3B1N2/PP3PPP/2RQ1RK1 w k - 2 16",
+      "evaluations": {
+        "quick": {
+          "cp": -18,
+          "depth": 11,
+          "line": "16. Be2 Nh6 17. b3 Nf5 18. Ba7 Rc7 19. bxc4 Bxf3"
+        },
+        "expanded": {
+          "cp": 128,
+          "depth": 12,
+          "line": "16. b3 Nd6 17. Rxc8 Nxc8 18. Bxa6 Nd6 19. Re1 Qa8"
+        },
+        "pressure": {
+          "cp": 102,
+          "depth": 11,
+          "line": "16. b3 Bxf3 17. Qxf3 Qxd4 18. Rxc4 Rxc4 19. Bxc4 Ne7"
+        },
+        "sf": {
+          "cp": 521,
+          "depth": 20,
+          "line": "16. Qe2 Nd6 17. Bxa6 Rxc1 18. Rxc1 Qa5 19. Rc5 Bxf3"
+        }
+      }
+    },
+    {
+      "after": "Qe2",
+      "fen": "2rqkbnr/5ppp/p3p3/3b4/NpnB4/3B1N2/PP2QPPP/2R2RK1 b k - 3 16",
+      "evaluations": {
+        "quick": {
+          "cp": -36,
+          "depth": 11,
+          "line": "16... Bxf3 17. gxf3 Qxd4 18. Bxc4 Bd6 19. Bb5+ Kd8 20. Rxc8+"
+        },
+        "expanded": {
+          "cp": -2,
+          "depth": 12,
+          "line": "16... Bxf3 17. Qxf3 Qxd4 18. Rfd1 Qd5 19. Rxc4 Rxc4 20. Bxc4"
+        },
+        "pressure": {
+          "cp": 8,
+          "depth": 12,
+          "line": "16... Bxf3 17. Qxf3 Qxd4 18. Rfd1 Qd5 19. Rxc4 Rxc4 20. Bxc4"
+        },
+        "sf": {
+          "cp": 509,
+          "depth": 19,
+          "line": "16... Nd6 17. Nb6 Rxc1 18. Rxc1 Bxf3 19. Qxf3 f6 20. Bc2"
+        }
+      }
+    },
+    {
+      "after": "Nd6",
+      "fen": "2rqkbnr/5ppp/p2np3/3b4/Np1B4/3B1N2/PP2QPPP/2R2RK1 w k - 4 17",
+      "evaluations": {
+        "quick": {
+          "cp": 149,
+          "depth": 11,
+          "line": "17. Nb6 Rxc1 18. Rxc1 Nf6 19. Bxa6 Be7 20. Nxd5 exd5"
+        },
+        "expanded": {
+          "cp": 171,
+          "depth": 10,
+          "line": "17. Bxa6 Rc6 18. Bb5 Nxb5 19. Qxb5 Ne7 20. Ne5 Qc7"
+        },
+        "pressure": {
+          "cp": 172,
+          "depth": 12,
+          "line": "17. Nb6 Rxc1 18. Rxc1 Nf6 19. Bxa6 Be7 20. Nxd5 exd5"
+        },
+        "sf": {
+          "cp": 548,
+          "depth": 19,
+          "line": "17. Nb6 Rxc1 18. Rxc1 Nf6 19. Bxa6 Be7 20. Nxd5 exd5"
+        }
+      }
+    },
+    {
+      "after": "Nb6",
+      "fen": "2rqkbnr/5ppp/pN1np3/3b4/1p1B4/3B1N2/PP2QPPP/2R2RK1 b k - 5 17",
+      "evaluations": {
+        "quick": {
+          "cp": 173,
+          "depth": 12,
+          "line": "17... Rxc1 18. Rxc1 Ne7 19. Bxa6 Bc6 20. Ne5 Ndf5 21. Nxc6"
+        },
+        "expanded": {
+          "cp": 167,
+          "depth": 11,
+          "line": "17... Rxc1 18. Rxc1 Bxa2 19. Bxa6 f6 20. Qd1 b3 21. Qe2"
+        },
+        "pressure": {
+          "cp": 157,
+          "depth": 12,
+          "line": "17... Rxc1 18. Rxc1 Ne7 19. Bxa6 Bc6 20. Bd3 h6 21. Ne5"
+        },
+        "sf": {
+          "cp": 557,
+          "depth": 18,
+          "line": "17... Rxc1 18. Rxc1 Nf6 19. Bxa6 Be7 20. Nxd5 exd5 21. Ne5"
+        }
+      }
+    },
+    {
+      "after": "Rxc1",
+      "fen": "3qkbnr/5ppp/pN1np3/3b4/1p1B4/3B1N2/PP2QPPP/2r2RK1 w k - 0 18",
+      "evaluations": {
+        "quick": {
+          "cp": 150,
+          "depth": 11,
+          "line": "18. Rxc1 Ne7 19. Bxa6 Bc6 20. Bd3 Ndf5 21. Bxf5 Bxf3"
+        },
+        "expanded": {
+          "cp": 171,
+          "depth": 10,
+          "line": "18. Rxc1 Nf6 19. Bxa6 Be7 20. Nxd5 exd5 21. Bb5+ Kf8"
+        },
+        "pressure": {
+          "cp": 166,
+          "depth": 11,
+          "line": "18. Rxc1 Ne7 19. Bxa6 Bc6 20. Bd3 Ndf5 21. Bxf5 Bxf3"
+        },
+        "sf": {
+          "cp": 516,
+          "depth": 20,
+          "line": "18. Rxc1 Nf6 19. Bxa6 Be7 20. Nxd5 exd5 21. Ne5 h5"
+        }
+      }
+    },
+    {
+      "after": "Rxc1",
+      "fen": "3qkbnr/5ppp/pN1np3/3b4/1p1B4/3B1N2/PP2QPPP/2R3K1 b k - 0 18",
+      "evaluations": {
+        "quick": {
+          "cp": 173,
+          "depth": 10,
+          "line": "18... Ne7 19. Bxa6 Bc6 20. Ne5 Ndf5 21. Nxc6 Nxc6 22. Bxg7"
+        },
+        "expanded": {
+          "cp": 165,
+          "depth": 11,
+          "line": "18... Ne7 19. Bxa6 Bc6 20. Bd3 h5 21. Bc5 h4 22. Ne5"
+        },
+        "pressure": {
+          "cp": 176,
+          "depth": 10,
+          "line": "18... Nf6 19. Bxa6 Be7 20. Nxd5 exd5 21. Ne5 h5 22. Nc6"
+        },
+        "sf": {
+          "cp": 492,
+          "depth": 20,
+          "line": "18... Bxf3 19. Qxf3 Ne7 20. Bc5 Ndc8 21. Nxc8 Nxc8 22. Bxa6"
+        }
+      }
+    },
+    {
+      "after": "Nf6",
+      "fen": "3qkb1r/5ppp/pN1npn2/3b4/1p1B4/3B1N2/PP2QPPP/2R3K1 w k - 1 19",
+      "evaluations": {
+        "quick": {
+          "cp": 222,
+          "depth": 11,
+          "line": "19. Bxa6 Be7 20. Nxd5 exd5 21. Bxf6 gxf6 22. Bb5+ Nxb5"
+        },
+        "expanded": {
+          "cp": 203,
+          "depth": 10,
+          "line": "19. Bxa6 Be7 20. Nxd5 Nxd5 21. Bxg7 Rg8 22. Bb5+ Nxb5"
+        },
+        "pressure": {
+          "cp": 198,
+          "depth": 11,
+          "line": "19. Bxa6 Be7 20. Nxd5 Nxd5 21. Bxg7 Rg8 22. Be5 Bf6"
+        },
+        "sf": {
+          "cp": 583,
+          "depth": 20,
+          "line": "19. Bxa6 Be7 20. Nxd5 exd5 21. Ne5 h5 22. Nc6 Qc7"
+        }
+      }
+    },
+    {
+      "after": "Bxa6",
+      "fen": "3qkb1r/5ppp/BN1npn2/3b4/1p1B4/5N2/PP2QPPP/2R3K1 b k - 0 19",
+      "evaluations": {
+        "quick": {
+          "cp": 198,
+          "depth": 10,
+          "line": "19... Be7 20. Nxd5 exd5 21. Ne5 Kf8 22. Nc6 Qc7 23. Qe5"
+        },
+        "expanded": {
+          "cp": 245,
+          "depth": 10,
+          "line": "19... Be7 20. Nxd5 exd5 21. Ne5 Kf8 22. Bc5 b3 23. axb3"
+        },
+        "pressure": {
+          "cp": 219,
+          "depth": 11,
+          "line": "19... Be7 20. Nxd5 exd5 21. Ne5 Kf8 22. Bd3 Qe8 23. f3"
+        },
+        "sf": {
+          "cp": 605,
+          "depth": 18,
+          "line": "19... Be7 20. Nxd5 exd5 21. Ne5 Kf8 22. Nc6 Qd7 23. Nxe7"
+        }
+      }
+    }
+  ]
+}

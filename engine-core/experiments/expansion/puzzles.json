@@ -1,0 +1,80 @@
+{
+  "controlnative": {
+    "sha256": "fdb84762d8e59777d3a2f30bf256325e577314c1b79e6d50d03c2e6654aa6264",
+    "positions": 1279,
+    "limit_nodes": 10000,
+    "hits": 1149,
+    "depth": 5.8694,
+    "gain": 0,
+    "loss": 0,
+    "changed_first_move": 0,
+    "changed_search": 0
+  },
+  "quick": {
+    "sha256": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "positions": 1279,
+    "limit_nodes": 10000,
+    "hits": 1149,
+    "depth": 5.8694,
+    "gain": 0,
+    "loss": 0,
+    "changed_first_move": 0,
+    "changed_search": 0,
+    "median_time_ratio": 1.0135
+  },
+  "pressure": {
+    "sha256": "557c7be0a0b5e4ce3cd139bfaf4399e6ed0548cd450f2b84399ab4b2f4a5b6e3",
+    "positions": 1279,
+    "limit_nodes": 10000,
+    "hits": 1145,
+    "depth": 5.8554,
+    "gain": 16,
+    "loss": 20,
+    "changed_first_move": 58,
+    "changed_search": 958
+  },
+  "trend": {
+    "sha256": "815a70b965510d989295d4dc752dfd8c3b2b62aefe18e838be17d7fe1960526b",
+    "positions": 1279,
+    "limit_nodes": 10000,
+    "hits": 1149,
+    "depth": 5.8468,
+    "gain": 3,
+    "loss": 3,
+    "changed_first_move": 9,
+    "changed_search": 84
+  },
+  "trendguard": {
+    "sha256": "6b539c61bd23e17403e5bd056472d58e863dfaa50880ab551aedc3d51f733530",
+    "positions": 1279,
+    "limit_nodes": 10000,
+    "hits": 1149,
+    "depth": 5.8468,
+    "gain": 3,
+    "loss": 3,
+    "changed_first_move": 9,
+    "changed_search": 84
+  },
+  "expanded": {
+    "sha256": "e1f603da0e45fccb48e52100a8087755cdd97a9461301902dae26a828f26c1bb",
+    "positions": 1279,
+    "limit_nodes": 10000,
+    "hits": 1153,
+    "depth": 5.896,
+    "gain": 24,
+    "loss": 20,
+    "changed_first_move": 61,
+    "changed_search": 977
+  },
+  "calibrated": {
+    "sha256": "1cd09af5b5b8b1409e03c0f218025b362894bc40f211dd15309948c5b272b01c",
+    "positions": 1279,
+    "limit_nodes": 10000,
+    "hits": 1141,
+    "depth": 5.8929,
+    "gain": 17,
+    "loss": 25,
+    "changed_first_move": 66,
+    "changed_search": 980
+  }
+}

@@ -138,6 +138,12 @@ def errors(pred, y):
                                          .mean().item(), 7))
 
 
+def half_score(raw):
+    """Match signed integer division in search while retaining the gradient."""
+    half = raw * .5
+    return half + (half.trunc() - half).detach()
+
+
 def train(args):
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
@@ -153,6 +159,8 @@ def train(args):
         order = train_ids[torch.randperm(len(train_ids))]
         for ids in order.split(512):
             adj = model(batch(x[ids])) * active[ids]
+            if args.train_half:
+                adj = half_score(adj)
             y = base[ids] + adj
             error = (torch.sigmoid(y*K) - torch.sigmoid(truth[ids]*K)).square().mean()
             loss = error + .015 * (adj / 200).square().mean()
@@ -160,25 +168,35 @@ def train(args):
             loss.backward()
             optimizer.step()
         with torch.no_grad():
-            score = errors(base[valid] + infer(model, x[valid])*active[valid], truth[valid])["expected_score_mse"]
+            adjustment = infer(model, x[valid]) * active[valid]
+            if args.train_half:
+                adjustment = half_score(adjustment)
+            score = errors(base[valid] + adjustment, truth[valid])["expected_score_mse"]
             if score < best:
                 best, chosen = score, epoch
                 state = {k: v.detach().clone() for k, v in model.state_dict().items()}
             print("epoch", epoch, "validation", score, flush=True)
     model.load_state_dict(state)
     with torch.no_grad():
-        delta = infer(model, x)
-        # Select the attenuation on validation groups only. Rust signed
-        # integer division truncates toward zero, including negative values.
-        def adjusted(ids, gain):
-            return base[ids] + torch.trunc(delta[ids] * gain) * active[ids]
+        if args.validation_only:
+            if args.parity:
+                raise ValueError("Validation-only trials cannot export all-position parity scores")
+            delta = infer(model, x[valid])
+            score = errors(base[valid] + half_score(delta)*active[valid], truth[valid])
+            print("fixed half validation", score)
+        else:
+            delta = infer(model, x)
+            # Select the attenuation on validation groups only. Rust signed
+            # integer division truncates toward zero, including negative values.
+            def adjusted(ids, gain):
+                return base[ids] + torch.trunc(delta[ids] * gain) * active[ids]
 
-        scan = {gain: errors(adjusted(valid, gain), truth[valid])
-                for gain in (0., .25, .5, .75, 1.)}
-        gain = min(scan, key=lambda g: scan[g]["expected_score_mse"])
-        print("validation", scan)
-        print("gain", gain, "test", errors(adjusted(test, gain), truth[test]),
-              "test base", errors(base[test], truth[test]))
+            scan = {gain: errors(adjusted(valid, gain), truth[valid])
+                    for gain in (0., .25, .5, .75, 1.)}
+            gain = .5 if args.train_half else min(scan, key=lambda g: scan[g]["expected_score_mse"])
+            print("validation", scan)
+            print("gain", gain, "test", errors(adjusted(test, gain), truth[test]),
+                  "test base", errors(base[test], truth[test]))
         # Export raw scores for cross-language checks. Gain is an explicit
         # experimental search choice, never loaded dynamically by the site.
         data = model.export()
@@ -201,7 +219,13 @@ if __name__ == "__main__":
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--seed", type=int, default=773)
     parser.add_argument("--lr", type=float, default=.0025)
+    parser.add_argument("--train-half", action="store_true",
+                        help="Train and choose the checkpoint at the search engine's half gain")
+    parser.add_argument("--validation-only", action="store_true",
+                        help="Report validation at half gain without computing network metrics on test groups")
     args = parser.parse_args()
-    if min(args.epochs, args.threads)<1 or not 0<args.lr<1:
+    if args.validation_only and args.parity:
+        parser.error("Do not use --parity with --validation-only")
+    if min(args.epochs, args.threads) < 1 or not 0 < args.lr < 1:
         parser.error("Positive threads and epochs, learning rate between zero and one")
     train(args)

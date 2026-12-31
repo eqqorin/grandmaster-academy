@@ -7,7 +7,7 @@ import torch
 
 from compare_corrections import adjusted
 from fit_pressure import fit, tapered
-from train_residual import batch, features, sparse_row
+from train_residual import batch, features, half_score, sparse_row
 
 from label_games import candidates, canonical_input, extend, partition
 
@@ -58,6 +58,13 @@ class ExpansionTests(unittest.TestCase):
         x = tapered(feat, np.array([0, 24, 0, 24]))
         y = np.array([9, 80, -9, -80])
         self.assertEqual(fit(x, np.zeros(4), y, .001).tolist(), [24, 9])
+
+    def test_signed_half_adjustments_preserve_training_derivative(self):
+        x = torch.tensor([-3., -2., -1., 0., 1., 2., 3.], requires_grad=True)
+        result = half_score(x)
+        self.assertEqual(result.tolist(), [-1., -1., 0., 0., 0., 1., 1.])
+        result.sum().backward()
+        self.assertEqual(x.grad.tolist(), [.5] * 7)
 
     def test_sparse_batch_recreates_original_network_input(self):
         for fen in (chess.STARTING_FEN, "6k1/5ppp/8/3P4/8/8/5PPP/6K1 b - -"):
