@@ -1,0 +1,14 @@
+{
+  "nodes": 20000,
+  "checks": 1279,
+  "scores": [
+    1163,
+    1163
+  ],
+  "changes": [],
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "ff4c7c78532e4f070992d3504988f6493a05e43ca86417e49244a9dc55bc10a8"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b"
+}

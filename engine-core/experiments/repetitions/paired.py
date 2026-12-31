@@ -37,11 +37,11 @@ def preflight(reference):
     return players
 
 
-def play(data, reference, control, trial):
-    if [digest(control), digest(trial), digest(reference)] != preflight(reference):
+def play(data, reference, control, trial, *, validate=preflight, schedule=SCHEDULE):
+    if [digest(control), digest(trial), digest(reference)] != validate(reference):
         raise ValueError('Executables')
     data.mkdir()
-    for stem, start, pairs, nodes, ms in SCHEDULE:
+    for stem, start, pairs, nodes, ms in schedule:
         path = data/(stem+'.jsonl')
         limit = ['--ms', str(ms), '--full-reference'] if ms else ['--nodes', str(nodes)]
         subprocess.run(['taskset', '-c', '6' if ms else '0,1', sys.executable,
@@ -57,32 +57,32 @@ def record(path, data):
         print(json.dumps(data, indent=2), file=f)
 
 
-def audit(data, reference, dest):
-    control, trial, ref = preflight(reference)
+def audit(data, reference, dest, *, validate=preflight, schedule=SCHEDULE, plan=PLAN,
+          previous=ROOT/'incursion/summary.json', expected=(320, 0, 1, 319)):
+    control, trial, ref = validate(reference)
     dest.mkdir()
     matches = {}
-    for stem, start, pairs, nodes, ms in SCHEDULE:
+    for stem, start, pairs, nodes, ms in schedule:
         hashes = [trial, ref if ms else control]
         matches[stem] = check_match(data, dest, BOOK, stem, hashes, start, pairs, nodes, ms)
     manifest = dest/'matches.json'
     record(manifest, matches)
     proof = verify(reference, [manifest], [BOOK])
-    previous = ROOT/'incursion/summary.json'
     series = load(previous)
     if (proof['reference'] != series['reference'] or proof['games'] != 16 or
-            series['archive'] != dict(games=320, wins=0, draws=1, losses=319)):
+            tuple(series['archive'][k] for k in ('games', 'wins', 'draws', 'losses')) != expected):
         raise ValueError('Reference series')
     record(dest/'verified.json', proof)
     for bucket in (series['archive'], series['builds'][ref]):
         for metric in ('games', 'wins', 'draws', 'losses'):
             bucket[metric] += proof[metric]
-    series.update(prior=digest(previous), plan=PLAN, current=digest(manifest),
-                  internal=matches['visit-default']['pair_histogram'])
+    series.update(prior=digest(previous), plan=plan, current=digest(manifest),
+                  internal=matches[schedule[1][0]]['pair_histogram'])
     record(dest/'series.json', series)
     print(series['archive'], series['internal'])
 
 
-if __name__ == '__main__':
+def run(validate=preflight, schedule=SCHEDULE, **options):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('data', type=Path)
     parser.add_argument('reference', type=Path)
@@ -91,6 +91,10 @@ if __name__ == '__main__':
     action.add_argument('--audit', type=Path)
     args = parser.parse_args()
     if args.play:
-        play(args.data, args.reference, *args.play)
+        play(args.data, args.reference, *args.play, validate=validate, schedule=schedule)
     else:
-        audit(args.data, args.reference, args.audit)
+        audit(args.data, args.reference, args.audit, validate=validate, schedule=schedule, **options)
+
+
+if __name__ == '__main__':
+    run()

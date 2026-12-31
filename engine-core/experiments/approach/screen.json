@@ -1,0 +1,16 @@
+{
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "ff4c7c78532e4f070992d3504988f6493a05e43ca86417e49244a9dc55bc10a8",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "wasm": "3b5ef6bfa70118689170d3724b8a0659781492f9a846435757cf36ebba3790d1",
+  "rust": "1.101.0",
+  "wasm_bindgen": "0.2.100",
+  "positions": 1279,
+  "nodes": 10000,
+  "perft_depth": 4,
+  "tests": 61,
+  "variant": "reply",
+  "parent": "41c5b8ee57832cdd2ec4cb00ce1e490d517cd1c0"
+}
