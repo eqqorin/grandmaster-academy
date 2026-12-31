@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 import chess
 
 from archive_match import archive
-from gauntlet import BOOK, digest, play, suite, summarize
+from match_report import report
+from gauntlet import BOOK, configure, digest, play, suite, summarize
 
 
 class Stub:
@@ -18,6 +20,34 @@ class Stub:
 
 
 class TestGauntlet(unittest.TestCase):
+    def test_reference_must_be_unlimited_and_at_maximum(self):
+        settings = {}
+        options = {
+            'Threads': SimpleNamespace(default=2),
+            'Skill Level': SimpleNamespace(type='spin', default=10, max=20),
+            'UCI_LimitStrength': SimpleNamespace(type='check', default=True),
+            'EvalFile': SimpleNamespace(default='reference.nnue'),
+        }
+        engine = SimpleNamespace(id={'name': 'Stockfish 19'}, options=options,
+                                 configure=settings.update, ping=lambda: None)
+        recorded = configure(engine, True)
+        self.assertEqual(settings, {'Threads': 1, 'Skill Level': 20, 'UCI_LimitStrength': False})
+        self.assertEqual(recorded['settings'], settings)
+        self.assertEqual(recorded['network'], 'reference.nnue')
+        self.assertIs(recorded['ponder'], False)
+        with self.assertRaises(ValueError):
+            configure(engine, False)
+        engine.id['name'] = 'Unknown engine'
+        with self.assertRaises(ValueError):
+            configure(engine, True)
+        engine.id['name'] = 'Stockfish 19'
+        options['Skill Level'].max = 12
+        with self.assertRaises(ValueError):
+            configure(engine, True)
+        del options['Skill Level']
+        with self.assertRaises(ValueError):
+            configure(engine, True)
+
     def test_mate_and_reversed_colors(self):
         for white in (0, 1):
             engines = [Stub(['f2f3', 'g2g4']), Stub(['e7e5', 'd8h4'])]
@@ -55,6 +85,29 @@ class TestGauntlet(unittest.TestCase):
 
             write_log()
             self.assertEqual(archive(path).count('[Event '), 2)
+            header.update(nodes=None, ms=100, jobs=1, full_reference=True)
+            row['engines'][1] = 'Stockfish 19'
+            row['reference'] = dict(name='Stockfish 19', network='reference.nnue', ponder=False,
+                                    settings={'Threads': 1, 'Skill Level': 20, 'UCI_LimitStrength': False})
+            write_log()
+            self.assertEqual(archive(path).count('[ReferenceSkill "20"]'), 2)
+            verified = report(path)
+            self.assertEqual(verified['pairs_tied'], 1)
+            self.assertEqual(verified['score_percent'], 50)
+            times = row['games'][0]['elapsed_ms'][0]
+            times.append(9.1)
+            write_log()
+            with self.assertRaises(ValueError):
+                report(path)
+            times.pop()
+            for key, wrong in [('Threads', 2), ('Skill Level', 10), ('UCI_LimitStrength', True)]:
+                settings = row['reference']['settings']
+                old = settings[key]
+                settings[key] = wrong
+                write_log()
+                with self.assertRaises(ValueError):
+                    archive(path)
+                settings[key] = old
             row['games'][0]['score'] = 1
             write_log()
             with self.assertRaises(ValueError):

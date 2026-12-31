@@ -126,7 +126,18 @@ impl Network {
         }
     }
 
+    #[inline]
     fn forward(&self, input: &Row) -> i32 {
+        #[cfg(target_arch = "x86_64")]
+        if std::is_x86_feature_detected!("avx2") {
+            // SAFETY: dynamic feature detection precedes every call.
+            return unsafe { self.forward_avx2(input) };
+        }
+        self.forward_portable(input)
+    }
+
+    #[inline]
+    fn forward_portable(&self, input: &Row) -> i32 {
         let x = input.map(|v| v.clamp(0, 127));
         let mut sum = self.output_bias;
         for h in 0..HIDDEN {
@@ -134,6 +145,58 @@ impl Network {
             let activation = ((v + 32) >> 6).clamp(0, 127);
             sum += activation * i32::from(self.output[h]);
         }
+        Self::centipawns(sum)
+    }
+
+    // The native match and training binaries can share the same integer
+    // network with the browser without requiring AVX2 on all hosts.
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn forward_avx2(&self, input: &Row) -> i32 {
+        use std::arch::x86_64::*;
+        const { assert!(WIDTH % 32 == 0) }
+        let mut packed = [_mm256_setzero_si256(); WIDTH / 32];
+        let cap = _mm256_set1_epi16(127);
+        for (out, block) in packed.iter_mut().zip(input.chunks_exact(32)) {
+            // SAFETY: each block contains exactly two 256-bit vectors.
+            let (lo, hi) = unsafe {
+                (
+                    _mm256_loadu_si256(block.as_ptr().cast()),
+                    _mm256_loadu_si256(block.as_ptr().add(16).cast()),
+                )
+            };
+            // Unsigned packing clips negative values to zero. Repair the
+            // 128-bit lane order from [0, 2, 1, 3] to [0, 1, 2, 3].
+            let x = _mm256_packus_epi16(_mm256_min_epi16(lo, cap), _mm256_min_epi16(hi, cap));
+            *out = _mm256_permute4x64_epi64::<0xd8>(x);
+        }
+        let mut sum = self.output_bias;
+        let ones = _mm256_set1_epi16(1);
+        for h in 0..HIDDEN {
+            let mut total = _mm256_setzero_si256();
+            for (&x, row) in packed.iter().zip(self.hidden[h].chunks_exact(32)) {
+                // SAFETY: the entire 32-byte block is within the weight row.
+                let w = unsafe { _mm256_loadu_si256(row.as_ptr().cast()) };
+                // Each unsigned activation is <=127. A pair of products
+                // with signed i8 weights lies in [-32512, 32258], so the
+                // saturating instruction preserves every result exactly.
+                let pairs = _mm256_maddubs_epi16(x, w);
+                total = _mm256_add_epi32(total, _mm256_madd_epi16(pairs, ones));
+            }
+            let halves = _mm_add_epi32(
+                _mm256_castsi256_si128(total),
+                _mm256_extracti128_si256::<1>(total),
+            );
+            let two = _mm_add_epi32(halves, _mm_shuffle_epi32::<0x4e>(halves));
+            let dot = _mm_cvtsi128_si32(_mm_add_epi32(two, _mm_shuffle_epi32::<0xb1>(two)));
+            let activation = ((dot + self.hidden_bias[h] + 32) >> 6).clamp(0, 127);
+            sum += activation * i32::from(self.output[h]);
+        }
+        Self::centipawns(sum)
+    }
+
+    #[inline]
+    fn centipawns(sum: i32) -> i32 {
         // Round to nearest centipawn, ties away from zero. Never enter mate range.
         (sum.signum() * ((sum.abs() * 512 + 4064) / 8128)).clamp(-20000, 20000)
     }
@@ -274,6 +337,38 @@ mod tests {
             let mut stack = Stack::new(Some(&net), &b, 3);
             walk(&mut b, &mut stack, 3);
             assert_eq!(stack.frames.len(), 1);
+        }
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    #[test]
+    fn avx2_matches_portable_on_signed_extremes_and_random_rows() {
+        if !std::is_x86_feature_detected!("avx2") {
+            return;
+        }
+        let mut net = synthetic();
+        let mut state = 8731u32;
+        let mut next = || {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            (state >> 16) as i16
+        };
+        for v in net.hidden.iter_mut().flatten().chain(net.output.iter_mut()) {
+            *v = next() as i8;
+        }
+        net.hidden[0].fill(i8::MIN);
+        net.hidden[1].fill(i8::MAX);
+        for i in 0..512 {
+            let row: Row = std::array::from_fn(|_| match i {
+                0 => i16::MIN,
+                1 => i16::MAX,
+                2 => 127,
+                3 => 0,
+                _ => next() % 180,
+            });
+            assert_eq!(net.forward(&row), net.forward_portable(&row), "row {i}");
+            if let Some(model) = embedded() {
+                assert_eq!(model.forward(&row), model.forward_portable(&row));
+            }
         }
     }
 

@@ -30,7 +30,15 @@ pub const SEMI_OPEN: usize = OPEN + 1;
 pub const SEVENTH: usize = SEMI_OPEN + 1;
 pub const RING: usize = SEVENTH + 1;
 pub const DANGER: usize = RING + 4;
-pub const COUNT: usize = DANGER + 1;
+pub const COORDINATED: usize = DANGER + 1;
+pub const PAWN_CHAIN: usize = COORDINATED + 1;
+pub const RESTRICTED: usize = PAWN_CHAIN + 1;
+// Preserve the existing feature-vector length in the production tuner.
+pub const COUNT: usize = if cfg!(feature = "positional-trial") {
+    RESTRICTED + 1
+} else {
+    DANGER + 1
+};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Weight {
@@ -108,6 +116,12 @@ pub const fn seed() -> EvalParams {
     w[RING + 2] = Weight::new(4, 1);
     w[RING + 3] = Weight::new(6, 2);
     w[DANGER] = Weight::new(3, 0);
+    #[cfg(feature = "positional-trial")]
+    {
+        w[COORDINATED] = Weight::new(9, 0);
+        w[PAWN_CHAIN] = Weight::new(5, 7);
+        w[RESTRICTED] = Weight::new(-12, -9);
+    }
     EvalParams { weights: w }
 }
 
@@ -190,6 +204,11 @@ fn pawn_features(b: &Board, emit: &mut impl FnMut(usize, i32)) -> Pawns {
                 }
             }
         }
+        if cfg!(feature = "positional-trial") {
+            // Protected passed pawns already earn a separate bonus.
+            let chain = us & info.attacks[c] & !info.passers[c];
+            emit(PAWN_CHAIN, s * chain.count_ones() as i32);
+        }
     }
     info
 }
@@ -239,6 +258,7 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
             emit(BISHOP_PAIR, s);
         }
         let mut pressure = 0;
+        let mut attackers = 0;
         for kind in N..=K {
             let mut pieces = us[kind];
             if kind != K {
@@ -255,7 +275,13 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
                     continue;
                 }
                 let mask = attacks(kind, sq, occ);
-                mobility += (mask & safe).count_ones() as i32;
+                let destinations = (mask & safe).count_ones() as i32;
+                mobility += destinations;
+                if cfg!(feature = "positional-trial") && matches!(kind, N | B) && destinations <= 1
+                {
+                    emit(RESTRICTED, s);
+                }
+                attackers += i32::from(mask & ring != 0);
                 hits += (mask & ring).count_ones() as i32;
                 let file = FILE_A << (sq % 8);
                 if kind == N
@@ -279,6 +305,9 @@ fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
                 emit(RING + kind - N, s * hits);
                 pressure += hits * [2, 2, 3, 5][kind - N];
             }
+        }
+        if cfg!(feature = "positional-trial") && us[Q] != 0 && attackers > 1 {
+            emit(COORDINATED, s * (attackers - 1));
         }
         emit(DANGER, s * DANGER_TABLE[pressure.min(32) as usize]);
     }
@@ -340,11 +369,11 @@ pub fn evaluate(b: &Board) -> i32 {
 pub(crate) fn coaching_terms(b: &Board, side: usize) -> [i32; 3] {
     let mut terms = [Weight::default(); 3];
     let mut emit = |i: usize, n| {
-        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || i >= RING {
+        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || (RING..=COORDINATED).contains(&i) {
             0
-        } else if (PASSED..SHIELD_GAP).contains(&i) {
+        } else if (PASSED..SHIELD_GAP).contains(&i) || i == PAWN_CHAIN {
             1
-        } else if (MOBILITY..BISHOP_PAIR).contains(&i) {
+        } else if (MOBILITY..BISHOP_PAIR).contains(&i) || i == RESTRICTED {
             2
         } else {
             return;
@@ -538,6 +567,16 @@ mod tests {
         let p = features("4k3/8/8/8/6p1/8/5PPP/6K1 w - -");
         assert_eq!((p[SHIELD_GAP], p[STORM]), (0, 1));
     }
+    #[cfg(feature = "positional-trial")]
+    #[test]
+    fn chains_exclude_already_protected_passers() {
+        let mobile = features("4k3/8/3p4/8/3P4/2P5/8/4K3 w - -");
+        assert_eq!(mobile[PAWN_CHAIN], 1);
+        let passed = features("4k3/8/8/8/3P4/2P5/8/4K3 w - -");
+        assert_eq!(passed[PAWN_CHAIN], 0);
+        assert_eq!(passed[PROTECTED], 1);
+    }
+
     #[test]
     fn piece_activity() {
         let a = features("4k3/R6p/8/3N4/2P5/8/8/2B1KB1R w - -");

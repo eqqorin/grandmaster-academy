@@ -2,7 +2,11 @@
 
 ## December 31, 2026
 
-### Current experiment · three-piece pawn endings
+### [Search and evaluation trials](search/README.md)
+
+The follow-up tests isolate move ordering, pruning, positional terms and neural scoring. These switches remain experimental. Each run records the exact binary used.
+
+### Three-piece pawn endings
 
 The control is the published Crownforge source at `bd98ed4`. The candidate keeps its search and starter weights and adds a table generated at build time from the rules of chess. It uses that table when a search starts with just two kings and one pawn. The website needs no external table files. All comparison engines and test data stay offline.
 

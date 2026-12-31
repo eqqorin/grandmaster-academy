@@ -34,6 +34,19 @@ def replay(header, pair, game, opening):
     pgn.headers.update(Event='Crownforge research', Round=str(pair['index'] + 1),
                        White=labels[white], Black=labels[1 - white], Result=expected,
                        Termination=reason.lower().replace('_', ' '), OpeningPlies='16')
+    if header.get('full_reference'):
+        ref = pair.get('reference', {})
+        options = ref.get('settings', {})
+        if (header.get('nodes') or not header.get('ms') or header.get('jobs') != 1
+                or ref.get('name') != pair['engines'][1]
+                or not ref.get('name', '').startswith('Stockfish ')
+                or options.get('Threads') != 1 or options.get('Skill Level', -1) < 20
+                or options.get('UCI_LimitStrength') is not False
+                or ref.get('ponder') is not False or not ref.get('network')):
+            raise ValueError('Invalid full-strength reference settings')
+        pgn.headers.update(ReferenceSkill=str(options['Skill Level']),
+                           ReferenceThreads='1', ReferenceLimitStrength='false',
+                           ReferenceNetwork=ref['network'], Ponder='false')
     if header['nodes']:
         pgn.headers['NodesPerMove'] = str(header['nodes'])
     else:
@@ -53,6 +66,7 @@ def archive(path):
     for row, (index, opening) in zip(pairs, starts):
         if (row['index'] != index or row['opening'] != ' '.join(m.uci() for m in opening.move_stack)
                 or row['engines'] != pairs[0]['engines']
+                or row.get('reference') != pairs[0].get('reference')
                 or sorted(game['white'] for game in row['games']) != [0, 1]):
             raise ValueError('Incorrect opening, engine or colors')
         for game in row['games']:

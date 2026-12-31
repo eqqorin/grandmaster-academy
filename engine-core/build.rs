@@ -12,7 +12,10 @@ fn main() {
     println!("cargo:rerun-if-changed=weights/engine-id");
     let version = fs::read_to_string("weights/engine-id").expect("engine ID");
     let version = version.trim();
-    assert!(version.starts_with("gma-engine-v") && (version.ends_with("-nnue") || version == "gma-engine-v1.1-smp-tb"));
+    assert!(
+        version.starts_with("gma-engine-v")
+            && (version.ends_with("-nnue") || version == "gma-engine-v1.1-smp-tb")
+    );
     println!("cargo:rustc-env=GMA_ENGINE_ID={version}");
     let packaged = PathBuf::from("weights/gma-net-prod.nnue");
     let legacy = PathBuf::from("net/gma-net-v1.nnue");
@@ -33,7 +36,10 @@ fn main() {
     if let Some(path) = source {
         println!("cargo:rerun-if-changed={}", path.display());
         let bytes = fs::read(&path).expect("Missing NNUE weights");
-        assert!(bytes.len() == 402092 && bytes.starts_with(b"GMANET01"), "Bad NNUE file");
+        assert!(
+            bytes.len() == 402092 && bytes.starts_with(b"GMANET01"),
+            "Bad NNUE file"
+        );
         // The small starter model helps order root moves. Only a new
         // candidate or promoted net replaces the classical leaf evaluator.
         println!("cargo:rerun-if-changed=net/gma-net-v1.nnue");

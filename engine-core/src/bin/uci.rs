@@ -234,7 +234,11 @@ fn main() {
             eprintln!("UCI did not load the requested network");
             std::process::exit(1);
         }
-        println!("{}: verified {} embedded bytes", gma_engine::search::ENGINE_ID, bytes.len());
+        println!(
+            "{}: verified {} embedded bytes",
+            gma_engine::search::ENGINE_ID,
+            bytes.len()
+        );
         return;
     }
     #[cfg(not(target_arch = "wasm32"))]

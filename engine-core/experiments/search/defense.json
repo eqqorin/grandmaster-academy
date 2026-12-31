@@ -1,0 +1,62 @@
+[
+  {
+    "round": 198,
+    "fen": "r1b2rk1/1pp1qppp/2nppn2/p7/2PP4/P4NP1/1P1NPPBP/R2Q1RK1 w - - 0 10",
+    "played": "d5",
+    "retry": "Qc2",
+    "reply": "10. d5 exd5 11. cxd5 Nxd5 12. Rc1",
+    "recommendation": "10. Nb1 e5",
+    "reference_cp": 30,
+    "played_cp": -81
+  },
+  {
+    "round": 199,
+    "fen": "r3k2r/pn3pp1/2p2n1p/2B3q1/3Pp3/2N3Pb/P1P1BP1P/R2QK2R w KQkq - 3 17",
+    "played": "f4",
+    "retry": "Bb4",
+    "reply": "17. f4 exf3 18. Bxf3 O-O-O 19. Qc1",
+    "recommendation": "17. Bb4 Rd8",
+    "reference_cp": -43,
+    "played_cp": -618
+  },
+  {
+    "round": 199,
+    "fen": "r1bqkb1r/p4pp1/2p2n1p/n3p3/8/7N/PPPPBPPP/RNBQK2R b KQkq - 1 9",
+    "played": "Qd5",
+    "retry": "Bc5",
+    "reply": "9... Qd5 10. O-O",
+    "recommendation": "9... Bd6 10. d3 O-O 11. Nd2 c5",
+    "reference_cp": 22,
+    "played_cp": -56
+  },
+  {
+    "round": 200,
+    "fen": "r2qkb1r/1p2pppp/p1n2nb1/3p4/3P1BP1/2NB1P2/PPP1N2P/R2QK2R w KQkq - 1 10",
+    "played": "g5",
+    "retry": "Rf1",
+    "reply": "10. g5 Nh5 11. Be3 e6 12. f4",
+    "recommendation": "10. h4 Qa5",
+    "reference_cp": 19,
+    "played_cp": -116
+  },
+  {
+    "round": 201,
+    "fen": "rnbqk2r/4bppp/p2ppn2/4P3/1p1N4/1BN1BQ2/PPP2PPP/R3K2R b KQkq - 0 10",
+    "played": "bxc3",
+    "retry": "dxe5",
+    "reply": "10... bxc3 11. exf6",
+    "recommendation": "10... dxe5 11. Qxa8 exd4 12. Bxd4 Qxd4",
+    "reference_cp": 15,
+    "played_cp": -557
+  },
+  {
+    "round": 202,
+    "fen": "r1b3k1/pp3ppp/1n2p3/8/1PP5/P1N5/5PPP/3K1B1R b - - 0 19",
+    "played": "e5",
+    "retry": "Bd7",
+    "reply": "19... e5 20. c5 Nd7 21. Bc4 Kf8",
+    "recommendation": "19... Bd7 20. Kc2",
+    "reference_cp": -54,
+    "played_cp": -247
+  }
+]

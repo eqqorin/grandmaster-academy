@@ -186,10 +186,17 @@ pub fn ranked_variations(
 ) -> Result<String, JsValue> {
     use std::fmt::Write;
     let history = encode_history(&history_fens)?;
-    let (root, path, _) = search::position(fen, &history.lines().collect::<Vec<_>>())
-        .map_err(JsValue::from_str)?;
-    let result = search::ranked_roots(root, path, depth, milliseconds,
-        u64::from(nodes.clamp(1, 8_000_000)), 256).map_err(JsValue::from_str)?;
+    let (root, path, _) =
+        search::position(fen, &history.lines().collect::<Vec<_>>()).map_err(JsValue::from_str)?;
+    let result = search::ranked_roots(
+        root,
+        path,
+        depth,
+        milliseconds,
+        u64::from(nodes.clamp(1, 8_000_000)),
+        256,
+    )
+    .map_err(JsValue::from_str)?;
     let mut output = format!("{} {}", result.depth, result.nodes);
     for line in result.lines {
         let score = line.score_cp;

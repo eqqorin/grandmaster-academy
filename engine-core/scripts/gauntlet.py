@@ -70,19 +70,48 @@ def play(engines, start, white, limit):
                 elapsed_ms=times, moves=' '.join(m.uci() for m in board.move_stack[len(start.move_stack):]))
 
 
+def configure(engine, full_reference=False):
+    """Record the UCI settings actually requested from a fresh process."""
+    settings = {}
+    if 'Threads' in engine.options:
+        settings['Threads'] = 1
+    if full_reference:
+        # Fail closed on a wrapper with unknown level semantics. The runner
+        # also records the binary digest and the reported engine name.
+        if not engine.id.get('name', '').startswith('Stockfish '):
+            raise ValueError('Expected a native Stockfish reference')
+        for key in ('Threads', 'Skill Level', 'UCI_LimitStrength', 'EvalFile'):
+            if key not in engine.options:
+                raise ValueError(f'Missing reference option {key}')
+        skill = engine.options['Skill Level']
+        if skill.type != 'spin' or skill.max is None or skill.max < 20:
+            raise ValueError('Unexpected skill scale')
+        if engine.options['UCI_LimitStrength'].type != 'check':
+            raise ValueError('Unexpected strength switch')
+        settings.update({'Skill Level': skill.max, 'UCI_LimitStrength': False})
+    elif 'UCI_LimitStrength' in engine.options and engine.options['UCI_LimitStrength'].default:
+        raise ValueError('Opponent must run at full strength')
+    engine.configure(settings)
+    engine.ping()
+    if full_reference:
+        return dict(name=engine.id['name'], settings=settings,
+                    network=engine.options['EvalFile'].default, ponder=False)
+    return None
+
+
 def paired(config, opening):
     index, board = opening
     with ExitStack() as stack:
         engines = [stack.enter_context(chess.engine.SimpleEngine.popen_uci(
             str(binary), timeout=60)) for binary in config.binaries]
-        for engine in engines:
-            if 'Threads' in engine.options:
-                engine.configure({'Threads': 1})
-            if 'UCI_LimitStrength' in engine.options and engine.options['UCI_LimitStrength'].default:
-                raise ValueError('Opponent must run at full strength')
+        configure(engines[0])
+        reference = configure(engines[1], config.full_reference)
         games = [play(engines, board, white, config.limit) for white in (index % 2, 1 - index % 2)]
-        return dict(index=index, opening=' '.join(m.uci() for m in board.move_stack),
-                    engines=[e.id.get('name') for e in engines], games=games)
+        row = dict(index=index, opening=' '.join(m.uci() for m in board.move_stack),
+                   engines=[e.id.get('name') for e in engines], games=games)
+        if reference is not None:
+            row['reference'] = reference
+        return row
 
 
 def summarize(rows):
@@ -101,6 +130,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('candidate', type=Path)
     parser.add_argument('opponent', type=Path)
+    parser.add_argument('--full-reference', action='store_true',
+                        help='Require maximum Stockfish skill, no strength limit and timed play')
     parser.add_argument('--pairs', type=int, required=True)
     parser.add_argument('--offset', type=int, default=0, help='Zero-based opening index')
     parser.add_argument('--jobs', type=int, default=1)
@@ -112,6 +143,8 @@ def main():
     if (args.offset < 0 or args.pairs < 1 or not 1 <= args.jobs <= 16
             or (args.ms or args.nodes or 0) < 1):
         parser.error('Expected positive limits and 1–16 jobs')
+    if args.full_reference and (args.ms is None or args.jobs != 1):
+        parser.error('Full reference matches require --ms and one game at a time')
     args.limit = chess.engine.Limit(nodes=args.nodes) if args.nodes else chess.engine.Limit(time=args.ms / 1000)
     args.binaries = [args.candidate.resolve(), args.opponent.resolve()]
     hashes = list(map(digest, args.binaries))
@@ -124,7 +157,7 @@ def main():
         def emit(row):
             print(json.dumps(row, separators=(',', ':')), file=stream, flush=True)
         emit(dict(pairs=args.pairs, offset=args.offset, jobs=args.jobs, nodes=args.nodes,
-                  ms=args.ms, book_sha256=digest(BOOK), engine_sha256=hashes))
+                  ms=args.ms, full_reference=args.full_reference, book_sha256=digest(BOOK), engine_sha256=hashes))
         for row in pool.map(lambda opening: paired(args, opening), starts):
             rows.append(row)
             emit(row)

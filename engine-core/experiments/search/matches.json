@@ -1,0 +1,471 @@
+{
+  "response": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "54a40d28dc81db2ec782cdcfd5844173308769c7cccff25d2ccb44da79454e15",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 116,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      48.78,
+      48.64
+    ],
+    "score_percent": 59.375,
+    "pairs_ahead": 4,
+    "pairs_tied": 2,
+    "pairs_behind": 2,
+    "complete": true,
+    "wins": 8,
+    "draws": 3,
+    "losses": 5,
+    "points": 9.5,
+    "pair_histogram": [
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "mean_depth": [
+      5.48,
+      5.38
+    ]
+  },
+  "select": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "3b7fc145207b2ff32d3841aa8a743de3a5e0383ebfca6845da342b89ad1e7b3f",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 116,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      46.86,
+      47.63
+    ],
+    "score_percent": 56.25,
+    "pairs_ahead": 2,
+    "pairs_tied": 6,
+    "pairs_behind": 0,
+    "complete": true,
+    "wins": 7,
+    "draws": 4,
+    "losses": 5,
+    "points": 9.0,
+    "pair_histogram": [
+      0,
+      0,
+      6,
+      2,
+      0
+    ],
+    "mean_depth": [
+      5.81,
+      5.76
+    ]
+  },
+  "shelter": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "365fd5bb094942f269ba90f160285ca598061fb45a9140d5e76b72dc360a5b7f",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 116,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      46.59,
+      46.02
+    ],
+    "score_percent": 25.0,
+    "pairs_ahead": 1,
+    "pairs_tied": 1,
+    "pairs_behind": 6,
+    "complete": true,
+    "wins": 1,
+    "draws": 6,
+    "losses": 9,
+    "points": 4.0,
+    "pair_histogram": [
+      3,
+      3,
+      1,
+      1,
+      0
+    ],
+    "mean_depth": [
+      5.78,
+      5.77
+    ]
+  },
+  "blend": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "e8af5630a18edef0dd07e6dc49236e012115de1ff860e18d5ca34d4cd4cbb345",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 116,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      95.42,
+      51.97
+    ],
+    "score_percent": 65.625,
+    "pairs_ahead": 5,
+    "pairs_tied": 2,
+    "pairs_behind": 1,
+    "complete": true,
+    "wins": 8,
+    "draws": 5,
+    "losses": 3,
+    "points": 10.5,
+    "pair_histogram": [
+      0,
+      1,
+      2,
+      4,
+      1
+    ],
+    "mean_depth": [
+      5.59,
+      5.67
+    ]
+  },
+  "allsearch": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "f7b83bd492297b444d1c58f7ffdd4fbb7b0c234e1a177c810801875c71e9d22c",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 116,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      51.47,
+      47.485
+    ],
+    "score_percent": 62.5,
+    "pairs_ahead": 3,
+    "pairs_tied": 4,
+    "pairs_behind": 1,
+    "complete": true,
+    "wins": 8,
+    "draws": 4,
+    "losses": 4,
+    "points": 10.0,
+    "pair_histogram": [
+      0,
+      1,
+      4,
+      1,
+      2
+    ],
+    "mean_depth": [
+      5.59,
+      5.44
+    ]
+  },
+  "combined": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "a580cd95e8989a512a7f05a471805739b16e3046f228d9037d06e6e2256390d7",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 116,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": null,
+    "nodes_per_move": 8000,
+    "median_elapsed_ms": [
+      50.52,
+      50.905
+    ],
+    "score_percent": 75.0,
+    "pairs_ahead": 6,
+    "pairs_tied": 2,
+    "pairs_behind": 0,
+    "complete": true,
+    "wins": 10,
+    "draws": 4,
+    "losses": 2,
+    "points": 12.0,
+    "pair_histogram": [
+      0,
+      0,
+      2,
+      4,
+      2
+    ],
+    "mean_depth": [
+      5.78,
+      5.65
+    ]
+  },
+  "response-full": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "54a40d28dc81db2ec782cdcfd5844173308769c7cccff25d2ccb44da79454e15",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 186,
+    "opening_pairs": 5,
+    "jobs": 1,
+    "requested_ms": 100,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      120.46,
+      131.1
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 5,
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 10,
+    "points": 0.0,
+    "pair_histogram": [
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      6.11,
+      23.78
+    ]
+  },
+  "fastblend-full": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "c584186545e3cb645b31bdda5b7b38ce073ef62ef2a21527eac16b8336392d24",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 191,
+    "opening_pairs": 6,
+    "jobs": 1,
+    "requested_ms": 150,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      150.725,
+      159.235
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 6,
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 12,
+    "points": 0.0,
+    "pair_histogram": [
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      7.14,
+      32.96
+    ]
+  },
+  "pulse-full": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "8a7e65265ab44c31a6a096690a569d2a75285521ce6a2dbbb346a675a08482ef",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 197,
+    "opening_pairs": 5,
+    "jobs": 1,
+    "requested_ms": 100,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      104.39,
+      110.58
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 5,
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 10,
+    "points": 0.0,
+    "pair_histogram": [
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      7.07,
+      26.74
+    ]
+  },
+  "pulse-time": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "8a7e65265ab44c31a6a096690a569d2a75285521ce6a2dbbb346a675a08482ef",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 124,
+    "opening_pairs": 12,
+    "jobs": 1,
+    "requested_ms": 30,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      35.89,
+      35.995
+    ],
+    "score_percent": 56.25,
+    "pairs_ahead": 6,
+    "pairs_tied": 3,
+    "pairs_behind": 3,
+    "complete": true,
+    "wins": 11,
+    "draws": 5,
+    "losses": 8,
+    "points": 13.5,
+    "pair_histogram": [
+      2,
+      1,
+      3,
+      4,
+      2
+    ],
+    "mean_depth": [
+      6.45,
+      6.48
+    ]
+  },
+  "bridge-time": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "c773ac54209630d2f7a08d0ff8aef8e209e8fa6ffefc568b98fa8b8e2acd6c0e",
+      "804137652fa6f8919412ba4fe52eaab4550cb43f3742e69756d386b03f4345ee"
+    ],
+    "reference": null,
+    "book": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "offset": 124,
+    "opening_pairs": 12,
+    "jobs": 1,
+    "requested_ms": 30,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      35.79,
+      35.715
+    ],
+    "score_percent": 50.0,
+    "pairs_ahead": 5,
+    "pairs_tied": 2,
+    "pairs_behind": 5,
+    "complete": true,
+    "wins": 11,
+    "draws": 2,
+    "losses": 11,
+    "points": 12.0,
+    "pair_histogram": [
+      4,
+      1,
+      2,
+      1,
+      4
+    ],
+    "mean_depth": [
+      5.67,
+      6.09
+    ]
+  }
+}
