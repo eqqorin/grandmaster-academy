@@ -1,0 +1,37 @@
+{
+  "positions": 148,
+  "results": {
+    "Nb3": {
+      "paths": 5,
+      "mateWithin": 6
+    },
+    "Nc4": {
+      "paths": 20,
+      "mateWithin": 5
+    },
+    "Ne4": {
+      "paths": 17,
+      "mateWithin": 4
+    },
+    "Nf3": {
+      "paths": 56,
+      "mateWithin": 6
+    },
+    "Nf1": {
+      "paths": 11,
+      "mateWithin": 4
+    },
+    "Nb1": {
+      "paths": 12,
+      "mateWithin": 5
+    },
+    "Kb2": {
+      "paths": 29,
+      "mateWithin": 5
+    },
+    "Kd1": {
+      "paths": 4,
+      "mateWithin": 3
+    }
+  }
+}
