@@ -654,7 +654,7 @@ body.gm-member-home #home #dashboard62 #gate124 #ways115:not([hidden]){
  gap:3px 4px;width:100%;max-width:100%;box-sizing:border-box;border-top:none;
 }
 body.gm-member-home.member94 #home #dashboard62 #gate124 #ways115:not([hidden])>button:not([hidden]):is(#live124,#weeklyShortcut265,button){
- grid-column:auto;grid-row:auto;position:static!important;justify-content:center;margin:0!important;
+ grid-column:auto!important;grid-row:auto;position:static!important;justify-content:center;margin:0!important;
  box-sizing:border-box;min-width:0!important;width:100%;padding-inline:3px!important;white-space:normal;
  overflow-wrap:anywhere;align-self:stretch;height:auto
 }

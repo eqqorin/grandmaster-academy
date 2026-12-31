@@ -30,6 +30,11 @@ module.exports=async function training(page,fit){
       await page.setViewportSize({width,height});
       const tools=page.locator('#clubTools351'),toggle=page.locator('#clubToggle351');
       assert(await tools.isHidden());
+      assert(await toggle.evaluate(button=>{
+        const row=button.parentElement;
+        const controls=[...row.querySelectorAll(':scope > button')].filter(b=>b.getClientRects().length);
+        return controls.length===3&&controls.every(b=>Math.abs(b.offsetTop-button.offsetTop)<3&&b.offsetHeight>=44);
+      }),'Club shortcuts fit one row at '+width);
       await toggle.click();
       await tools.locator('#openSocials138').waitFor();
       assert.equal(await tools.locator('button').count(),4);

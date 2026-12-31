@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {mergeCoach254,linkDevices} from '../devices246.js';
-import {calendarDay,rankMistakes,selectDaily,trends256,difficulty256} from '../daily254.mjs';
+import {calendarDay,dailyState351,rankMistakes,selectDaily,trends256,difficulty256} from '../daily254.mjs';
 const day=calendarDay(), now=Date.now();
 const fork='Knight fork',mate='Prevent checkmate';
 const one={id:'aaa.bbb',at:now-2,themes:[fork,fork,mate]};
@@ -31,6 +31,16 @@ const synced=mergeCoach254(history,{workout:started});
 const more=mergeCoach254(synced,{workout:{...started,done:[plan.ids[1],'bogus']}});
 assert.deepEqual(selectDaily({...args,history:more}).done,plan.ids.slice(0,2));
 assert.equal(selectDaily({...args,history:more,day:day+1}).done.length,0);
+// Home shares the same account and local-day precedence without fetching the bank.
+const snapshot=dailyState351({...args,history:more,saved:{...started,done:[plan.ids[0],plan.ids[2],"bogus"]}});
+assert.equal(snapshot.requested,plan.topic);
+assert.deepEqual([...snapshot.solved].sort(),plan.ids.slice(0,3).sort());
+assert.equal(dailyState351({...args,history:more,day:day+1,saved:started}).solved.size,0);
+const firstDevice={...more,workout:{...more.workout,focus:null}};
+const different={...started,topic:"Endgames",ids:[...plan.ids].reverse()};
+assert.equal(dailyState351({...args,history:firstDevice,saved:different}).requested,"Daily practice");
+assert.equal(dailyState351({...args,history:{games:[]},defaultTopic:"Endgames"}).requested,"Endgames");
+assert.equal(dailyState351({...args,weeklyTopic:fork}).requested,fork);
 assert.equal(calendarDay(new Date(2026,11,25,0,0))-calendarDay(new Date(2026,11,24,23,59)),1);
 globalThis.window={dispatchEvent(){},inMatch:false};
 globalThis.document={hidden:false};

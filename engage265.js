@@ -69,11 +69,14 @@ window.addEventListener('studyLink265',({detail})=>{
  const key={weekly:'summary257',league:'weeklyFive265',emails:'coachMail265',due:'apply264',coach:'plan84'}[detail];
  const target=el(key);
  if(!target)return;
- const group=target.closest('.coachGroup351');
- if(group)group.open=true;
  const panel=target.matches('details')?target:target.querySelector('details');
  if(!['due','coach'].includes(detail)&&panel)panel.open=true;
- const reveal=()=>{if(online()&&target.isConnected)target.scrollIntoView({block:'start'})};
+ const reveal=()=>{
+  if(!online()||!target.isConnected)return;
+  const parent=target.closest('.coachGroup351');
+  if(parent)parent.open=true;
+  target.scrollIntoView({block:'start'});
+ };
  if(detail==='due'&&target.hidden){
   const wait=new MutationObserver(()=>{if(!target.hidden){wait.disconnect();reveal()}});
   wait.observe(target,{attributes:true,attributeFilter:['hidden']});
