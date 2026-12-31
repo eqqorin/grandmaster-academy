@@ -62,6 +62,7 @@ window.addEventListener('studyLink265',({detail})=>{
  openRoute('coach');
  if(!el('coach')?.isConnected)return;
  if(detail==='family'){
+  el('support351').open=true;
   el('coach').querySelector('[data-learning244]')?.click();
   return;
  }
@@ -69,8 +70,13 @@ window.addEventListener('studyLink265',({detail})=>{
  const target=el(key);
  if(!target)return;
  const panel=target.matches('details')?target:target.querySelector('details');
- if(detail!=='due'&&panel)panel.open=true;
- const reveal=()=>{if(online()&&target.isConnected)target.scrollIntoView({block:'start'})};
+ if(!['due','coach'].includes(detail)&&panel)panel.open=true;
+ const reveal=()=>{
+  if(!online()||!target.isConnected)return;
+  const parent=target.closest('.coachGroup351');
+  if(parent)parent.open=true;
+  target.scrollIntoView({block:'start'});
+ };
  if(detail==='due'&&target.hidden){
   const wait=new MutationObserver(()=>{if(!target.hidden){wait.disconnect();reveal()}});
   wait.observe(target,{attributes:true,attributeFilter:['hidden']});

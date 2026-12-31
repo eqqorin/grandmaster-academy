@@ -96,6 +96,7 @@ with sync_playwright() as pw:
         expect(a.locator('#mateResult')).to_contain_text("Position recovered")
         a.click('#mateResult button:text-is("View board")')
     a.evaluate("page('coach')")
+    a.click('#reports351 > summary')
     a.click('#recoveries85 summary')
     expect(a.locator('#record85')).to_contain_text('Recovered 2 of 3 attempts')
     a.click('#progress85 summary')
@@ -139,6 +140,7 @@ with sync_playwright() as pw:
       localStorage.setItem(prefix+"memory85",JSON.stringify([...rows,prev]));
       page("coach");
     }""")
+    phone.click("#reports351 > summary")
     phone.click("#progress85 summary")
     expect(phone.locator("#comparison85")).to_contain_text("fell 20 percentage points")
     phone.click('#comparison85 button')

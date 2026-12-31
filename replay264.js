@@ -162,7 +162,7 @@ function board(root,card,check){
   if(!check)action(choices,'Played · '+card.played,()=>showLine(card.chosen));
   for(const a of card.answers)action(choices,label(card.fen,a),()=>showLine(a));
   action(choices,'Reset board',()=>{game.load(card.fen);paint()});
-  action(choices,check?'See progress':'Train in My Coach',()=>check?renderProgress():window.page('coach'),'primary');
+  action(choices,check?'See progress':'Train in My Coach',()=>check?renderProgress(true):window.page('coach'),'primary');
  }
  tools();paint();
  if(assisted)message(status,card.hint+' This is guided practice.');
@@ -253,14 +253,23 @@ window.addEventListener('savedDecision264',({detail})=>{
  save('intent264',intents().filter(r=>r.key!==key));
  drain();
 });
-function renderProgress(){
+function renderProgress(showResults=false){
  if(!summary||!valid()||!Array.isArray(summary.checks))return;
  const next=due(summary.checks),waiting=summary.checks.filter(c=>!c.outcome&&Date.parse(c.opens)>Date.now()).sort((a,b)=>Date.parse(a.opens)-Date.parse(b.opens))[0];
  const count=summary.checks.filter(c=>['clean','miss','assisted'].includes(c.outcome));
  const clean=count.filter(c=>c.outcome==='clean');
- message(el('continue264'),next?'Try a new position':waiting?'Practice · check scheduled':'Today’s training');
+ const quick=el('continue264');
+ quick.dataset.replay351=next?'Try a new position':waiting?'Practice · check scheduled':'';
+ message(quick,quick.dataset.training351||quick.dataset.replay351||'Today’s training');
  if(!here('coach'))return;
  mountHabits(el('habits264'),summary);
+ // Keep due positions visible. Past results and optional XP belong with the goals.
+ const more=el('trainingDetails351');
+ if(next||waiting)more.before(training);
+ else {
+  more.querySelector('summary').after(training);
+  if(showResults)more.open=true;
+ }
  training.hidden=false;training.replaceChildren();
  const top=node(training,'div',null,'bar264');
  node(top,'strong','From your reviews');
@@ -303,7 +312,7 @@ async function start(check){
   if(!rec?.started||rec.outcome||rec.family!==card.family)return renderProgress();
   training.replaceChildren();training.dataset.active='1';
   const box=node(training,'div');
-  action(training,'Back to progress',()=>{revision++;renderProgress()});
+  action(training,'Back to progress',()=>{revision++;renderProgress(true)});
   board(box,card,rec);training.scrollIntoView({block:'start'});
  }catch{if(k===request&&here('coach')){renderProgress();node(training,'p','Unable to open this check. Reconnect and try again.')}}
 }

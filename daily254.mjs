@@ -79,15 +79,25 @@ export function explanation(focus,rating){
   rating<1600?"Compare two candidates and their replies.":rating<2000?"Calculate the best defense against each candidate.":"Evaluate the resulting positions before checking the solution.";
  return (count>1?"Recurring mistake":"First signal")+" · "+count+" of "+total+" reviewed "+(total===1?"game":"games")+". "+themes[topic][1]+" "+cue;
 }
-export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue=[],saved,weeklyTopic,supportTopic}){
- const ranked=trends256(history.games),focus=Object.hasOwn(themes,weeklyTopic)?{topic:weeklyTopic}:ranked[0];
- const puzzleMap=new Map(bank.map(row=>[row[0],row]));
- const usable=ids=>Array.isArray(ids)&&ids.length===5&&new Set(ids).size===5&&ids.every(id=>puzzleMap.has(id));
+// Home can show the same plan as My coach without loading the puzzle bank.
+export function dailyState351({history={},day,saved,weeklyTopic,defaultTopic,available=()=>true}){
+ const ranked=trends256(history.games||[]),focus=Object.hasOwn(themes,weeklyTopic)?{topic:weeklyTopic}:ranked[0];
+ const usable=ids=>Array.isArray(ids)&&ids.length===5&&new Set(ids).size===5&&ids.every(id=>typeof id==="string"&&id.length>0&&available(id));
  const remote=history.workout?.day===day&&usable(history.workout.ids)?history.workout:null;
  const local=saved?.key==="daily254-"+day&&usable(saved.ids)?saved:null;
- const started=local?.started||local?.done?.length;
- const resume=remote|| (started?local:null);
- const requested=resume?resume.focus||local?.topic||"Daily practice":focus?.topic||defaultTopic;
+ const resume=remote||(local?.started||local?.done?.length?local:null);
+ // A second device may have started a different set before syncing.
+ const same=resume&&local&&resume.ids.every((id,i)=>id===local.ids[i]);
+ const requested=resume?resume.focus||(same&&local.topic)||"Daily practice":focus?.topic||defaultTopic;
+ const solved=new Set();
+ for(const plan of [local,remote]){
+  if(Array.isArray(plan?.done))for(const id of plan.done)if(resume?.ids.includes(id))solved.add(id);
+ }
+ return {ranked,focus,local,resume,requested,solved};
+}
+export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,primary,secondary,queue=[],saved,weeklyTopic,supportTopic}){
+ const puzzleMap=new Map(bank.map(row=>[row[0],row]));
+ const {ranked,focus,local,resume,requested,solved}=dailyState351({history,day,saved,weeklyTopic,defaultTopic,available:id=>puzzleMap.has(id)});
  const priorMotif=resume&&puzzleMap.get(resume.ids[0])[4];
  // A pre-upgrade attacking set must never be advertised as defensive practice.
  const legacy=resume&&Object.hasOwn(topicMotifs264,requested)&&priorMotif!==topicMotifs264[requested];
@@ -126,7 +136,6 @@ export function selectDaily({bank,history,day,rating,defaultTopic,defaultWhy,pri
    for(const row of rotated.slice(0,n))ids.push(row[0]);
   }
  }
- const solved=new Set([...(local?.done||[]),...(remote?.done||[])]);
  const retry=queue.find(c=>c.theme===topic)||(!themes[topic]&&!legacy&&(queue.find(c=>c.lost)||queue[0]));
  const prior=local?.topic===topic&&queue.some(c=>c.fen===local.retry&&c.theme===topic)?local.retry:null;
  const difficulty=difficulty256(history,puzzleMap,first,day);

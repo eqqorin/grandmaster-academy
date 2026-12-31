@@ -181,6 +181,20 @@ export function mountRoyal124(){
 
   ways.insertAdjacentHTML("beforeend",'<button type="button" aria-controls="pulse124" aria-expanded="false" id="live124"><span id="presence124"></span>'+icon("chevron")+'</button>');
   gate.insertAdjacentHTML("beforeend",'<section id="pulse124" hidden aria-label="Live community activity"><div><h2>Community</h2><p id="games124"></p><button id="liveGames124">Watch games</button><button id="pulsePeople124">Player alerts</button></div><small id="pulseStatus124"></small></section>');
+  const toggle=document.createElement("button"), extras=document.createElement("div");
+  extras.id="clubTools351";
+  extras.hidden=true;
+  toggle.id="clubToggle351";
+  toggle.type="button";
+  toggle.setAttribute("aria-controls",extras.id);
+  toggle.setAttribute("aria-expanded","false");
+  toggle.innerHTML="<span>Club &amp; help</span>";
+  toggle.onclick=()=>{
+    extras.hidden=!extras.hidden;
+    toggle.setAttribute("aria-expanded",String(!extras.hidden));
+  };
+  extras.append(...ways.querySelectorAll("[data-open115],#openSocials138,[data-jump202]"));
+  ways.append(toggle,extras);
   layout124(root);activity124();awards124();
   window.addEventListener("visit",({detail})=>{
     if(window.academyEco||window.inMatch||detail==="online"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
