@@ -1,0 +1,24 @@
+{
+  "scout-external": {
+    "pgn": "d3189746759d2a49ab7c72da90d392f6d15ed7203c30656db10327a0a5205714",
+    "games": 16,
+    "plies": 1600,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "scout-default": {
+    "pgn": "3fd7381b04018c6ae2d61d008b684cd3e0e2f95941f70d1bfaf6bcc313ff7f9c",
+    "games": 64,
+    "plies": 9948,
+    "totals": [
+      21,
+      21,
+      22
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

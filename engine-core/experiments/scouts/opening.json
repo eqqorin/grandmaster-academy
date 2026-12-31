@@ -1,0 +1,218 @@
+[
+  {
+    "match": "protected-external",
+    "log": "ca7473c5a4fcf6f84a97d1bbad2241831c8fdfa5c9c4342f2e1cc12d81df6ec3",
+    "engines": [
+      "8c7949ae8afee3ae5db758c24c992e2d981cb6ae9caf241c348925174bd8b335",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "games": 12,
+    "stats": [
+      {
+        "turns": 120,
+        "zero_depth": 0,
+        "median_nodes": 95875.0,
+        "median_depth": 9.0,
+        "median_ms": 145.98000000000002,
+        "at_least_300ms": 0
+      },
+      {
+        "turns": 120,
+        "zero_depth": 0,
+        "median_nodes": 43629.0,
+        "median_depth": 14.0,
+        "median_ms": 154.035,
+        "at_least_300ms": 1
+      }
+    ]
+  },
+  {
+    "match": "passers-external",
+    "log": "1e8995bb8de38f1dae9885136f29fb558146e9d6fadcdd54425a8cf35bad7eee",
+    "engines": [
+      "5869d18cd8f2dae6dc408d7ad17abbdf5249bf49e6ab977fc13b431faeb9b6f5",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "games": 16,
+    "stats": [
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 111776.0,
+        "median_depth": 9.0,
+        "median_ms": 146.375,
+        "at_least_300ms": 2
+      },
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 40896.5,
+        "median_depth": 14.0,
+        "median_ms": 155.34,
+        "at_least_300ms": 4
+      }
+    ]
+  },
+  {
+    "match": "horizon-external",
+    "log": "ab26089cef25c326dab1385565621e9a341ea8bda0269ec89405bca0dde179d5",
+    "engines": [
+      "70df72fd618982b53cd9236e17e5dcbd943080e3cefcabbea6ad03d3f1fe014c",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "games": 16,
+    "stats": [
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 80000.0,
+        "median_depth": 9.0,
+        "median_ms": 146.58,
+        "at_least_300ms": 1
+      },
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 34185.5,
+        "median_depth": 14.0,
+        "median_ms": 154.54500000000002,
+        "at_least_300ms": 4
+      }
+    ]
+  },
+  {
+    "match": "context-external",
+    "log": "ba20433a7df05cd1da8e11233374404a910a0fbd937e4ab7842904f4fbc4cadd",
+    "engines": [
+      "c761bcd45d26fa17ff9aa87c946199c981986014dcd2163938020ac402aefbc7",
+      "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"
+    ],
+    "games": 16,
+    "stats": [
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 283744.0,
+        "median_depth": 11.0,
+        "median_ms": 144.0,
+        "at_least_300ms": 0
+      },
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 133014.5,
+        "median_depth": 17.0,
+        "median_ms": 150.875,
+        "at_least_300ms": 0
+      }
+    ]
+  },
+  {
+    "match": "return-external",
+    "log": "63bf47365484c2873bbf11e91c959626f72f2dfcb33aaaddfa5dfa4c0193211b",
+    "engines": [
+      "af04b2924a9e54bb4db024374a5d51f3babb40eb4fe6c974d058e4e1171e78fd",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "games": 32,
+    "stats": [
+      {
+        "turns": 320,
+        "zero_depth": 0,
+        "median_nodes": 100480.0,
+        "median_depth": 9.0,
+        "median_ms": 145.61,
+        "at_least_300ms": 1
+      },
+      {
+        "turns": 320,
+        "zero_depth": 0,
+        "median_nodes": 42095.5,
+        "median_depth": 14.0,
+        "median_ms": 153.805,
+        "at_least_300ms": 6
+      }
+    ]
+  },
+  {
+    "match": "both-external",
+    "log": "2d43e31c1067fa7a2ecf336b216769e62652ea2e40e971e3757365056fd3e569",
+    "engines": [
+      "a31eaf0b0834d008ef6e081d7077842dc92d92e2a5a5cae11f787525b558a36a",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "games": 16,
+    "stats": [
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 92800.0,
+        "median_depth": 9.0,
+        "median_ms": 145.82999999999998,
+        "at_least_300ms": 1
+      },
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 43690.5,
+        "median_depth": 14.0,
+        "median_ms": 154.09,
+        "at_least_300ms": 3
+      }
+    ]
+  },
+  {
+    "match": "race-external",
+    "log": "352afab1b35ecd9c2eb034d056c7256be718ceafa40c1240a8726ed461114b7f",
+    "engines": [
+      "c00c042a02a0681a9d0a039f581472eacc1f54a7af8810d829a39eb2a86baeba",
+      "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"
+    ],
+    "games": 16,
+    "stats": [
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 271456.0,
+        "median_depth": 11.0,
+        "median_ms": 143.94,
+        "at_least_300ms": 0
+      },
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 125390.0,
+        "median_depth": 17.0,
+        "median_ms": 150.845,
+        "at_least_300ms": 0
+      }
+    ]
+  },
+  {
+    "match": "scout-external",
+    "log": "69232f6792738649bef5341bd521375dd53af176f25ba3ec47b8c7c8e346a966",
+    "engines": [
+      "5322e408e0aee868faedfcdc968cb0360929f98f9284b3137afb05cc6409bff1",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "games": 16,
+    "stats": [
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 121888.0,
+        "median_depth": 9.0,
+        "median_ms": 145.67000000000002,
+        "at_least_300ms": 2
+      },
+      {
+        "turns": 160,
+        "zero_depth": 0,
+        "median_nodes": 46176.0,
+        "median_depth": 14.0,
+        "median_ms": 153.83499999999998,
+        "at_least_300ms": 3
+      }
+    ]
+  }
+]

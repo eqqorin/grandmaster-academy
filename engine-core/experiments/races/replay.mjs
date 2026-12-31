@@ -1,27 +1,32 @@
-// Replay the sparse endgame matches with the website's chess library independently of python-chess.
+// Replay the sparse endgame or middlegame matches with the website's chess library independently of python-chess.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {Chess} from '../../../assets/chess.mjs';
 
-const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+const scout = process.argv[2] === '--scouts';
+assert(!process.argv[2] || scout);
+const root = new URL(scout ? '../scouts/' : './',import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const count = scout ? 40 : 32;
+const tag = scout ? 'scout' : 'race';
 const digest = data => createHash('sha256').update(data).digest('hex');
 const games = text => text.trim().split(/\n\s*\n(?=\[Event )/g);
 const uci = game => game.history({verbose: true}).map(m => m.lan).join(' ');
-const source = read('development.pgn');
+const source = read(scout ? '../continuation/development.pgn' : 'development.pgn');
 const book = games(source);
-assert.equal(book.length,32);
+assert.equal(book.length,scout ? 256 : 32);
 const proof = JSON.parse(read('verified.json'));
-const tests = JSON.parse(read('positions.json'));
+const tests = JSON.parse(read(scout ? 'depth.json' : 'positions.json'));
 const starts = new Set();
 const used = new Set();
 const audit = {};
 for (const base of ['./']) {
   const manifest = JSON.parse(read(base + 'matches.json'));
   for (const [name, entry] of Object.entries(manifest)) {
-    assert.equal(name,entry.reference ? 'race-external' : 'race-default');
+    assert.equal(name,tag + (entry.reference ? '-external' : '-default'));
     assert.equal(entry.offset,entry.reference ? 0 : 8);
-    assert.equal(entry.opening_pairs,entry.reference ? 8 : 24);
+    assert.equal(entry.opening_pairs,entry.reference ? 8 : count-8);
     assert.deepEqual(entry.hashes,[tests.engines[1],entry.reference ? proof.sha256 : tests.engines[0]]);
     if(entry.reference){
       assert.equal(proof.games,16);
@@ -105,6 +110,6 @@ for (const base of ['./']) {
     audit[name] = {pgn:entry.pgn_sha256, games:ordinal, plies, totals, referenceWinsByCrownforge:wins};
   }
 }
-assert.equal(used.size,32);
-assert.equal(starts.size,64);
+assert.equal(used.size,count);
+assert.equal(starts.size,2*count);
 console.log(JSON.stringify(audit, null, 2));

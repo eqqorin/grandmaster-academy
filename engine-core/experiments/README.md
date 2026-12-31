@@ -2,11 +2,19 @@
 
 ## December 31, 2026
 
+### [Middlegame search without a saved best move](scouts/README.md)
+
+The trial used 0.77% fewer nodes across 128 depth-seven searches and scored 32.5/64 against default. It lost all 16 games to full native Stockfish 19. The [verified series](scouts/summary.json) has 304 games, one draw and no wins. [A review of 19.Bxh7](scouts/bishop.json) shows how the search can find the right continuation and still misjudge the attacking chances. Offsets 40–255 of the continuation book remain available for development.
+
+### [Selective pruning in pawn races](races/README.md)
+
+The [endgame trial](races/README.md) lost 16 games to full native Stockfish 19 and scored 23.5/48 against the default. Only three of the 664 external decisions started in the target positions. [Two new samples](races/WIDE.md) add 1,024 and 2,747,944 distinct exercises, bringing the synthetic total to 16,667,618. The first 288 verified external games include one draw and no wins.
+
 ### [Continuation history](continuation/README.md)
 
 The [three samples](continuation/FOLLOWUP-RESULTS.md) covered 256 games on 128 openings. Crownforge drew once and lost 63 times against full native Stockfish 19. Across the 272 games with full verification records there is one draw and no win. The [older PGNs](continuation/legacy.json) include a separate draw. The initial internal score of 30.5/48 fell to 50/96 in the follow-up. The combined trial scored 25.5/48 against continuation alone.
 
-[Separated pawns](continuation/SEPARATED.md) add 2,143,712 distinct endgame exercises, bringing the total to 13,918,650. Both builds solved 994 of 1,178 sampled positions. A [new development book](continuation/development.pgn) contains 256 unused openings. All new code is research only.
+[Separated pawns](continuation/SEPARATED.md) add 2,143,712 distinct endgame exercises, bringing the total to 13,918,650. Both builds solved 994 of 1,178 sampled positions. A [new development book](continuation/development.pgn) contains 256 openings for further experiments. All new code is research only.
 
 ### [Repeated quiescence searches](quiescence/README.md)
 

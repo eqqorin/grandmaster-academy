@@ -5,7 +5,11 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {Chess} from '../../../assets/chess.mjs';
 
-const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
+const scout = process.argv[2] === '--scouts';
+assert(!process.argv[2] || scout);
+const root = new URL(scout ? '../scouts/' : './',import.meta.url);
+const tag = scout ? 'scout-external' : 'race-external';
+const read = path => readFileSync(new URL(path,root),'utf8');
 const digest = data => createHash('sha256').update(data).digest('hex');
 const key = fen => fen.split(' ',4).join(' ');
 const sq = n => 'abcdefgh'[n&7]+(8-(n>>4));
@@ -87,8 +91,8 @@ function checkGame(pgn, entry) {
   }
   return {round:Number(h.Round),side,count,turns,escapes};
 }
-const textPGN=read('race-external.pgn');
-const match=JSON.parse(read('matches.json'))['race-external'];
+const textPGN=read(tag+'.pgn');
+const match=JSON.parse(read('matches.json'))[tag];
 assert.equal(digest(textPGN),match.pgn_sha256);
 const records=textPGN.trim().split(/\n\s*\n(?=\[Event )/g).map(p=>checkGame(p,match));
 const turns=records.reduce((v,r)=>v+r.count,0);
