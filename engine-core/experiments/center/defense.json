@@ -1,0 +1,57 @@
+{
+  "fen": "r3k2r/1p2qppp/1p2bn2/p6P/P4B2/2N5/1P4Q1/2KRR3 b kq - 0 22",
+  "results": [
+    {
+      "engine": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+      "answers": [
+        {
+          "after": null,
+          "nodes": 15360000,
+          "depth": 15,
+          "black_cp": 103,
+          "line": "22... Rg8 23. Bd6 Qd7 24. Be5 Qc6 25. Qxc6+ bxc6 26. h6 Ng4 27. Bxg7"
+        },
+        {
+          "after": "Rg8",
+          "nodes": 960000,
+          "depth": 11,
+          "black_cp": 112,
+          "line": "23. Bd6 Qd7 24. Be5 Qc6 25. Qxc6+ bxc6 26. h6 Nh5 27. hxg7 Nxg7"
+        },
+        {
+          "after": "O-O",
+          "nodes": 960000,
+          "depth": 13,
+          "black_cp": 41,
+          "line": "23. Bd6 Qe8 24. h6 g6 25. Qxb7 Rc8 26. Qf3 Nd7 27. Qf4 Rc4"
+        }
+      ]
+    },
+    {
+      "engine": "20008fc85bd78bd888772fc792517cf77a0021a7a48f85b689177392b8faeaea",
+      "answers": [
+        {
+          "after": null,
+          "nodes": 15360000,
+          "depth": 15,
+          "black_cp": 70,
+          "line": "22... Rg8 23. Bd6 Qd7 24. Kb1 Qc6 25. Qg5 h6 26. Rxe6+ fxe6 27. Qg6+"
+        },
+        {
+          "after": "Rg8",
+          "nodes": 960000,
+          "depth": 11,
+          "black_cp": 99,
+          "line": "23. h6 gxh6 24. Qf2 Rd8 25. Qxb6 Rxd1+ 26. Rxd1 Bg4 27. Bd6 Qe6"
+        },
+        {
+          "after": "O-O",
+          "nodes": 960000,
+          "depth": 13,
+          "black_cp": 31,
+          "line": "23. Bd6 Qe8 24. h6 g6 25. Qxb7 Rc8 26. Kb1 Ng4 27. Bxf8 Qxf8"
+        }
+      ]
+    }
+  ]
+}

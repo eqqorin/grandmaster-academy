@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Central king exposure](center/README.md)
+
+This isolated evaluation trial follows up on the strongest opportunity found in the earlier game reviews. It tests open central files and king safety at two puzzle budgets and in paired matches.
+
 ### [Checking knight forks and rook skewers](forks/README.md)
 
 This study verifies 9,359,677 synthetic knight forks and rook skewers, tests move ordering and extra forcing moves in quiescence, and compares these builds on archived defensive mistakes and new paired openings.

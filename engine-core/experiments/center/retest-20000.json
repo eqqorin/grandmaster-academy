@@ -1,0 +1,33 @@
+{
+  "nodes": 20000,
+  "checks": 1279,
+  "scores": [
+    1163,
+    1165
+  ],
+  "changes": [
+    {
+      "id": "00Gz6",
+      "fen": "r7/p4kp1/1p4p1/2qNn3/Q7/4PP2/PP3K2/6R1 w - - 1 26",
+      "answer": "Qf4+",
+      "chosen": [
+        "Rd1",
+        "Qf4+"
+      ]
+    },
+    {
+      "id": "017Ou",
+      "fen": "r3k1r1/pp3pP1/2p1p3/6Bb/4P2P/3Q4/PpP2qB1/1K2R3 w q - 0 24",
+      "answer": "Qd6",
+      "chosen": [
+        "Qf1",
+        "Qd6"
+      ]
+    }
+  ],
+  "engines": [
+    "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "20008fc85bd78bd888772fc792517cf77a0021a7a48f85b689177392b8faeaea"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b"
+}
