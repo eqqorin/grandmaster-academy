@@ -835,3 +835,48 @@ body.gm-member.member94 #tools62 #nav button[aria-current="page"] {
 body.gm-member.member94[data-ui] #adminPanel #publicInbox291 summary {
   font-family: var(--gm-serif) !important;
 }
+
+/* A short list for the club lobby. All times restores every original row.
+   Keep the compact phone controls and custom game flow intact. */
+@media (min-width:901px) {
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 {
+    grid-template-rows:1fr auto;
+    gap:6px;
+  }
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #expand232 {
+    display:flex;
+    min-height:44px;
+  }
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232:not(.expanded232) {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:repeat(3,minmax(60px,1fr));
+    gap:7px;
+  }
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232:not(.expanded232) .pace232 {
+    display:contents;
+  }
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232:not(.expanded232) .pace232 > * {
+    display:none;
+  }
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232:not(.expanded232) .pace232 button:is(
+    [data-seconds="60"],[data-seconds="120"],[data-seconds="180"],
+    [data-seconds="300"][data-inc="0"],[data-seconds="600"],
+    [data-seconds="900"]
+  ) {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    font-size:20px!important;
+  }
+  body.gm-member-home #home #dashboard62 .playStage184 .clockRack269 #times232:not(.expanded232) .pace232[aria-label] button::after {
+    content:var(--pace);
+    transform:none;border:0;
+    position:static;
+    background:none;
+    font:500 13px/1.15 var(--clock-face);
+    width:auto;height:auto;
+  }
+  .pace232[aria-label="Bullet"] {--pace:"Bullet"}
+  .pace232[aria-label="Blitz"] {--pace:"Blitz"}
+  .pace232[aria-label="Rapid"] {--pace:"Rapid"}
+}

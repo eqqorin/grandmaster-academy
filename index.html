@@ -32,7 +32,7 @@
     <script type="module" src="/quick/home.js"></script>
   </head>
   <body>
-    <a href="#play" class="skip">Skip to play</a>
+    <a href="#clocks" class="skip">Skip to play</a>
     <header class="border-b border-line bg-paper">
       <div class="wrap flex items-center justify-between h-16 md:h-20 gap-2">
         <a class="brand" href="/"><svg aria-hidden="true" width="39" height="44" viewBox="0 0 44 48" fill="currentColor"><path fill-rule="evenodd" d="M8 39Q9 29 21 24L17 19 9 24 3 20 13 8 13 2 20 6C35 6 42 19 37 36L39 39H8ZM17 12l-4 3 4-1Zm9-1Q36 20 28 33L33 33Q38 17 26 11Z"/><path d="M5 41h36v4H5z"/></svg>GM Academy</a>
@@ -69,41 +69,51 @@
           <div class="pill" id="status" title="Players connected to the Quick Play lobby">
             <i></i><span id="presence">Connecting to Quick Play…</span>
           </div>
-          <h1 id="headline">Play 1v1 Chess<br />&amp; Turn Mistakes<br /><em>Into Lessons</em></h1>
-          <p id="intro">Play a free match, then see which move changed the game and try it again.</p>
-          <div class="actions">
-            <button class="primary" id="start">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></svg><span>Play 1v1 Now <span>— No Account Needed</span></span>
-            </button>
-            <button class="secondary" data-review><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 4 3 6-8m-5 0h5v5"/></svg> Review a Game</button>
+          <h1 id="headline">Pull up a chair.</h1>
+          <p id="intro">Pick a clock for a friendly game of chess.</p>
+            <div
+              class="controls grid grid-cols-3 gap-2"
+              id="clocks" tabindex="-1"
+              role="group"
+              aria-label="Find a casual opponent"
+            >
+              <button data-time="5+3">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg><span>5+3 <small>Blitz</small></span>
+              </button>
+              <button id="start" data-time="10+0">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="8"/><path d="M9 2h6m-3 0v3m0 8.5 3-3M18 7l2-2"/></svg><span>10+0 <small>Rapid</small></span>
+              </button>
+              <button data-time="15+10">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14M5 22h14M7 2v4c0 3 2 4 5 6-3 2-5 3-5 6v4M17 2v4c0 3-2 4-5 6 3 2 5 3 5 6v4M7 19h10"/></svg><span>15+10 <small>Classical</small></span>
+              </button>
+            </div>
+          <div class="study-links">
+          <button class="tool" data-review aria-label="Review a Game">
+            <span class="badge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 4 3 6-8m-5 0h5v5"/></svg></span
+            ><span
+              ><strong>Review a game</strong
+              ><small>Find the turning point and see a stronger move.</small></span
+            ><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button class="tool" data-comeback>
+            <span class="badge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg></span
+            ><span
+              ><strong>Try a comeback</strong
+              ><small>Replay a loss against the engine and try to save it.</small></span
+            ><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
           </div>
         </div>
         <div id="play" tabindex="-1" class="panel">
           <div role="tablist" aria-label="Chess activity" class="tabs">
             <button id="lobby" role="tab" aria-selected="true" aria-controls="activity">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l4 1 12 12-3 3L4 7zM14 20l6-6m-2 4 4 4M14 7l3-3 4-1-1 4-3 3M9 14l-4 4m-1-4 6 6m-4-2-4 4"/></svg>Quick Play Lobby
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l4 1 12 12-3 3L4 7zM14 20l6-6m-2 4 4 4M14 7l3-3 4-1-1 4-3 3M9 14l-4 4m-1-4 6 6m-4-2-4 4"/></svg>Casual play
             </button>
             <button id="puzzle" role="tab" aria-selected="false" aria-controls="activity" tabindex="-1">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 1 1 5 0h5v6a3 3 0 1 1 0 5v5h-6a3 3 0 1 0-5 0H4v-5a3 3 0 1 0 0-5Z"/></svg>Daily Puzzle
             </button>
           </div>
           <div id="activity" role="tabpanel" aria-labelledby="lobby">
-            <div
-              class="controls grid grid-cols-3 gap-2"
-              id="clocks"
-              role="group"
-              aria-label="Find a casual opponent"
-            >
-              <button data-time="10+0">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="8"/><path d="M9 2h6m-3 0v3m0 8.5 3-3M18 7l2-2"/></svg><span>10+0 <small>Rapid</small></span>
-              </button>
-              <button data-time="15+10">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14M5 22h14M7 2v4c0 3 2 4 5 6-3 2-5 3-5 6v4M17 2v4c0 3-2 4-5 6 3 2 5 3 5 6v4M7 19h10"/></svg><span>15+10 <small>Classical</small></span>
-              </button>
-              <button data-time="5+3">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg><span>5+3 <small>Blitz</small></span>
-              </button>
-            </div>
             <div id="matchBar" hidden>
               <strong id="matchTitle"></strong><span id="white"></span><span id="black"></span>
               <button id="stop" class="link"></button>
@@ -135,32 +145,6 @@
             <noscript>Enable JavaScript to use the board and live lobby.</noscript>
             <noscript><a id="openings" href="/academy-shell.html#openings">Openings</a> <a id="middlegames" href="/academy-shell.html#middlegames">Middlegames</a> <a id="endgames" href="/academy-shell.html#endgames">Endgames</a> <a id="tactics" href="/academy-shell.html#tactics">Tactics</a> <a id="analysis" href="/academy-shell.html#analysis">Analysis</a></noscript>
           </div>
-        </div>
-      </section>
-      <section class="wrap tools" aria-labelledby="toolsLabel">
-        <h2 id="toolsLabel">Core Tools</h2>
-        <div class="grid md:grid-cols-3 gap-3 lg:gap-5">
-          <button class="tool" data-live>
-            <span class="badge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l4 1 12 12-3 3L4 7zM14 20l6-6m-2 4 4 4M14 7l3-3 4-1-1 4-3 3M9 14l-4 4m-1-4 6 6m-4-2-4 4"/></svg></span
-            ><span
-              ><strong>Live 1v1 Play</strong
-              ><small>Find an opponent or play Stockfish 19 while the lobby is quiet.</small></span
-            ><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-          </button>
-          <button class="tool" data-review>
-            <span class="badge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 4 3 6-8m-5 0h5v5"/></svg></span
-            ><span
-              ><strong>Stockfish 19 Game Review</strong
-              ><small>Find the turning point and see a stronger move.</small></span
-            ><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-          </button>
-          <button class="tool" data-comeback>
-            <span class="badge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg></span
-            ><span
-              ><strong>Comeback Challenge</strong
-              ><small>Replay a loss against the engine and try to save it.</small></span
-            ><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-          </button>
         </div>
       </section>
       <section class="wrap paths" aria-labelledby="pathsLabel">

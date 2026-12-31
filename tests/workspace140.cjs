@@ -418,7 +418,10 @@ async function check(browser,w,homeOnly=false,handoff=null){
         const compact=await expand.isVisible();
         assert.equal(await controls.count(),25);
         if(compact){
-          assert.deepEqual(await page.locator('.clocks78 button:visible').allTextContents(),['1','3','5','10']);
+          const expectedClocks = width >= 901
+            ? ['1','1+1','2+1','3','3+2','5','10','10+5','15+10']
+            : ['1','3','5','10'];
+          assert.deepEqual(await page.locator('.clocks78 button:visible').allTextContents(),expectedClocks);
           await expand.click();
         }
         assert.equal(await page.locator('.clocks78 button:visible').count(),25);
