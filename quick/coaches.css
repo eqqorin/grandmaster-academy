@@ -13,14 +13,16 @@
 body:has(.coach7[open]){overflow:hidden}
 .coach7 *{box-sizing:border-box}
 .coach7 [hidden],#coach7-open[hidden]{display:none!important}
-.coach7 header,.coach7 .actions7,.coach7 form{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:none;width:auto;height:auto;padding:0;margin:0;border:0}
+dialog.coach7[open] > header,.coach7 .actions7,.coach7 form{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:none;width:auto;height:auto;padding:0;margin:0;border:0}
 .coach7 section{padding:0;margin:0;color:inherit}
 .coach7 button,.coach7 select,.coach7 input{font:inherit;margin:0;min-height:44px;border-radius:9px;padding:8px 12px;background:#24221f;border:1px solid #484339;color:#fff;cursor:pointer}
 .coach7 button:disabled{opacity:.55;cursor:default}
 .coach7 :focus-visible,#coach7-open:focus-visible{outline:3px solid #f5c25b;outline-offset:2px}
 .coach7 header small{letter-spacing:.16em;color:#e3c17f;font-size:10px;font-weight:700}
 .coach7 h2{font:600 clamp(19px,4.5vw,25px)/1.25 Georgia,serif;color:#fff5df;margin:4px 0}
-.coach7 header div{min-width:0;flex:1}
+/* The mobile home page hides header descendants, including nested dialogs. */
+.coach7 > header > div{display:block!important;min-width:0;flex:1}
+.coach7 > header small{display:block}
 .coach7 [data-close]{width:44px;font-size:22px;padding:0}
 .coach7 [data-list]{display:grid;gap:6px;margin:14px 0 10px}
 .coach7 [data-coach]{text-align:left;display:grid;align-items:center;grid-template-columns:1fr auto;gap:1px 6px;background:#201f1c;line-height:1.3}
@@ -29,17 +31,17 @@ body:has(.coach7[open]){overflow:hidden}
 .coach7 [data-coach] b{justify-self:end;color:#f2ce86;font:650 13px/1.3 system-ui;background:#100f0da8;padding:2px 8px;border-radius:6px}
 .coach7 [data-coach] span,.coach7 [data-coach] small{font-size:12.5px;color:#d3cabe}
 .coach7 [data-coach] small{text-align:right}
-.coach7 .settings7{display:grid;gap:10px;grid-template-columns:1fr 1fr 1.25fr;align-items:end}
+.coach7 .settings7{display:grid;gap:10px;grid-template-columns:1fr 1.25fr;align-items:end}
 .coach7 label{font-size:13px;color:#dfd5c6;min-width:0;display:block}
 .coach7 input,.coach7 select{display:block;margin-top:5px;width:100%;font-size:16px}
-.coach7 .gold7{background:#edc879;color:#1d170c;font-weight:700}
+dialog.coach7[open] .gold7{background:#edc879;color:#1d170c;font-weight:700}
 .coach7 p{color:#e3dcd0;font-size:14px;line-height:1.4;margin:10px 0}
 .coach7 [data-note],.coach7 [data-record],.coach7 [data-saved]{font-size:12.5px;color:#cec4b2}
 .coach7 [data-turn]{font-size:16px}
 .coach7 [data-log]{min-height:20px;white-space:pre-wrap;text-align:center}
 .coach7 a{color:#ebc377;text-decoration:underline;text-underline-offset:3px}
 .coach7 .sr7{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:405px){.coach7 .settings7{grid-template-columns:1fr 1fr}.coach7 [data-start]{grid-column:1/-1}.coach7 [data-coach]{padding:8px;font-size:14px}.coach7 [data-coach] b{font-size:12px}}
+@media(max-width:405px){.coach7 [data-coach]{padding:8px;font-size:14px}.coach7 [data-coach] b{font-size:12px}}
 .coach7 .squares7 {
   width: 100%;
   max-width:max(210px,calc(95dvh - 265px));margin:auto;
@@ -55,7 +57,9 @@ body:has(.coach7[open]){overflow:hidden}
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
 }
-.coach7 .squares7 button {
+/* Outrank the signed-in shell's themed button rules in both color modes. */
+.coach7 .squares7 button[data-square] {
+  appearance: none;
   width: 100%;
   height: 100%;
   min-height:0;min-width:0;padding:0;border:0;border-radius:0;
@@ -73,11 +77,11 @@ body:has(.coach7[open]){overflow:hidden}
   z-index: 1;
   box-shadow: inset 0 0 0 5px #fff;
 }
-.coach7 .light {
+.coach7 .squares7 .light {
   background: #f5ecd8;
   color: #456451;
 }
-.coach7 .dark {
+.coach7 .squares7 .dark {
   background: #587b67;
   color: #fff;
 }
