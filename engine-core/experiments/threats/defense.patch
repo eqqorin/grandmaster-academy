@@ -1,0 +1,35 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -15,0 +16 @@
++mod defense;
+@@ -1380 +1381,6 @@
+-    let mut pv: Vec<String> = first_legal(&mut b).map(|m| m.uci()).into_iter().collect();
++    let mut proposal = first_legal(&mut b);
++    let mut pv: Vec<String> = proposal.map(|m| m.uci()).into_iter().collect();
++    let verify = worker.id == 0 && !worker.shared && options.target_elo.is_none() && limit >= 4096;
++    if verify {
++        state.limit -= 256;
++    }
+@@ -1428,0 +1435 @@
++                proposal = state.frames[0].pv.first().copied();
+@@ -1432,0 +1440,20 @@
++            }
++        }
++    }
++    if completed == 0 && worker.id == 0 && options.target_elo.is_none() && !pv.is_empty() {
++        if let Some(&mv) = state.frames[0].pv.first() {
++            pv[0] = mv.uci();
++            proposal = Some(mv);
++        }
++    }
++    if verify && !pv.is_empty() && score.abs() < MATE_BOUND {
++        if let Some(m) = proposal {
++            state.limit = limit;
++            // Use the remaining margin of the requested time. Stop one ms early.
++            state.deadline = start + f64::from(movetime_ms.saturating_sub(1));
++            let selected = defense::verify(&mut state, b, m);
++            if selected.code() != m.code() {
++                pv.truncate(1);
++                pv[0] = selected.uci();
++                completed = 0;
++                score = state.evaluate(&b);

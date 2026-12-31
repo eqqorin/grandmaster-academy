@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Checking threats and interrupted search](threats/README.md)
+
+An independent review of 3,549 decisions in 80 existing games finds three preventable short mates. The native defense trial lost 12 games to full Stockfish 19 and scored 15.5/32 against the default. A deeper review confirmed nine earlier errors. Three survived a sixteenfold increase in the search budget.
+
 ### [Quiet mates and central king safety](coordination/README.md)
 
 This study verifies 116,977 additional synthetic mates in two and compares three experimental builds in 148 games. The corrected search finds every shortest mate in this family at 4,000 nodes. None of the 44 games against the full reference offered a winning opportunity within the scope of that search.

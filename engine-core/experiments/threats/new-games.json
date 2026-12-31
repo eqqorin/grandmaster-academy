@@ -1,0 +1,52 @@
+{
+  "hash": "42d2b66e9d2d07c645c22bc1b378f35652c60e200f2799846d45ec3e281c3414",
+  "report": {
+    "games": 12,
+    "turns": 518,
+    "crownMateInOne": 0,
+    "crownMateInTwo": 0,
+    "allowedMateInOne": 12,
+    "allowedMateInTwo": 12,
+    "avoidableWithinTwo": 0,
+    "onlyDelay": 0,
+    "singleDefense": 0,
+    "overlapWithEarlierScreen": 0
+  },
+  "critical": [],
+  "proposals": {
+    "totals": {
+      "turns": 518,
+      "firstChanged": 0,
+      "secondChanged": 1,
+      "secondIncomplete": 19,
+      "firstVisits": 1596,
+      "secondVisits": 5604,
+      "highestVisits": 162
+    },
+    "changes": [
+      {
+        "source": "protected-external",
+        "round": 48,
+        "ply": 99,
+        "fen": "k7/p2p4/2p5/4P3/1b4P1/1P1q1P2/2Q3P1/rK6 w - - 2 50",
+        "played": "b1b2",
+        "first": "b1b2",
+        "second": "b1a1",
+        "visits": [
+          9,
+          46
+        ],
+        "beforeThreat": {
+          "distance": 2,
+          "move": "b4c3",
+          "replies": 1
+        },
+        "afterThreat": {
+          "distance": 2,
+          "move": "d3c2",
+          "replies": 4
+        }
+      }
+    ]
+  }
+}

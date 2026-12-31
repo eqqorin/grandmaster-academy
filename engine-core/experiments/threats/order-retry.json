@@ -1,0 +1,28 @@
+{
+  "legacy": {
+    "source": "coord-external",
+    "round": 69,
+    "ply": 133,
+    "fen": "8/2q5/8/5K2/8/4r1pk/8/8 w - - 2 67",
+    "played": "f5g6",
+    "first": "f5g6",
+    "second": "f5g5",
+    "visits": [
+      9,
+      127
+    ],
+    "beforeThreat": {
+      "distance": 2,
+      "move": "e3e6",
+      "replies": 3
+    },
+    "afterThreat": {
+      "distance": 2,
+      "move": "e3e6",
+      "replies": 2
+    }
+  },
+  "aligned": {
+    "second": "f5g6"
+  }
+}

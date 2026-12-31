@@ -1,0 +1,24 @@
+{
+  "nodes": 10000,
+  "checks": 1279,
+  "scores": [
+    1149,
+    1150
+  ],
+  "changes": [
+    {
+      "id": "00sKJ",
+      "fen": "8/1P2pk2/R2b4/N4pp1/8/3K2P1/1r4P1/8 w - - 3 41",
+      "answer": "Rxd6",
+      "chosen": [
+        "Nc4",
+        "Rxd6"
+      ]
+    }
+  ],
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "8c7949ae8afee3ae5db758c24c992e2d981cb6ae9caf241c348925174bd8b335"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b"
+}

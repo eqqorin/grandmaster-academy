@@ -1,0 +1,70 @@
+{
+  "id": "00sKJ",
+  "fen": "8/1P2pk2/R2b4/N4pp1/8/3K2P1/1r4P1/8 w - - 3 41",
+  "trials": [
+    {
+      "arm": "clean",
+      "nodes": 9744,
+      "used": 9744,
+      "depth": 5,
+      "cp": 32,
+      "pv": "41. Rxd6 exd6 42. Nc4 Rb3+ 43. Kc2 Rb4 44. Nxd6+ Ke6"
+    },
+    {
+      "arm": "clean",
+      "nodes": 10000,
+      "used": 10000,
+      "depth": 6,
+      "cp": 188,
+      "pv": "41. Nc4 Rxb7 42. Rxd6 Rb3+ 43. Kc2 Rxg3 44. Ne5+ Kg7"
+    },
+    {
+      "arm": "clean",
+      "nodes": 10256,
+      "used": 10256,
+      "depth": 6,
+      "cp": 188,
+      "pv": "41. Nc4 Rxb7 42. Rxd6 Rb3+ 43. Kc2 Rxg3 44. Ne5+ Kg7"
+    },
+    {
+      "arm": "clean",
+      "nodes": 20000,
+      "used": 20000,
+      "depth": 7,
+      "cp": 161,
+      "pv": "41. Nc4 Rxb7 42. Rxd6 Rb3+ 43. Kc2 Rxg3 44. Ne5+ Kg7 45. Rg6+ Kh7"
+    },
+    {
+      "arm": "protected",
+      "nodes": 9744,
+      "used": 9496,
+      "depth": 5,
+      "cp": 32,
+      "pv": "41. Rxd6 exd6 42. Nc4 Rb3+ 43. Kc2 Rb4 44. Nxd6+ Ke6"
+    },
+    {
+      "arm": "protected",
+      "nodes": 10000,
+      "used": 9752,
+      "depth": 5,
+      "cp": 32,
+      "pv": "41. Rxd6 exd6 42. Nc4 Rb3+ 43. Kc2 Rb4 44. Nxd6+ Ke6"
+    },
+    {
+      "arm": "protected",
+      "nodes": 10256,
+      "used": 10010,
+      "depth": 6,
+      "cp": 188,
+      "pv": "41. Nc4 Rxb7 42. Rxd6 Rb3+ 43. Kc2 Rxg3 44. Ne5+ Kg7"
+    },
+    {
+      "arm": "protected",
+      "nodes": 20000,
+      "used": 19754,
+      "depth": 7,
+      "cp": 161,
+      "pv": "41. Nc4 Rxb7 42. Rxd6 Rb3+ 43. Kc2 Rxg3 44. Ne5+ Kg7 45. Rg6+ Kh7"
+    }
+  ]
+}
