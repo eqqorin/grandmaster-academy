@@ -7,7 +7,7 @@ for(const engine of [chromium,webkit]){
   for(const [width,height] of [[320,568],[430,932],[844,390],[1440,900]]){
    const page=await browser.newPage({viewport:{width,height}});
    page.setDefaultTimeout(4000);
-   await page.setContent('<div id="boardPanel" style="max-width:600px"><div id="liveBoard"></div></div><input id="soundEnabled" type="checkbox"><select id="coordChoice"><option>on</option><option>off</option></select>');
+   await page.setContent('<div id="boardPanel" style="max-width:600px"><div id="liveBoard"></div></div><input id="soundEnabled" type="checkbox"><select id="coordChoice"><option>on</option><option>off</option></select><button id="reconnect">Sync</button><button id="focusOnline84">Focus</button><select id="motion85"><option>Fast</option><option>Smooth</option></select>');
    await page.addStyleTag({path:"fit203.css"});
    await page.addScriptTag({content:readFileSync("match-header-mh.js","utf8").replace("export function","function")});
    await page.evaluate(()=>{
@@ -19,6 +19,10 @@ for(const engine of [chromium,webkit]){
    assert(await page.locator("#matchHeadMH").evaluate(b=>b.scrollWidth<=b.clientWidth));
    await page.getByLabel("Match settings",{exact:true}).click();
    await page.getByText("Premoves").click();
+   assert.ok(await page.locator("[data-club-sync]").isVisible());
+   await page.locator("[data-club-motion]").click();
+   assert.equal(await page.locator("#motion85").inputValue(),"Smooth");
+   assert.ok(await page.locator("[data-club-focus]").isVisible());
    assert.equal(await page.evaluate(()=>window.pre),false);
    await page.keyboard.press("Escape");
    await page.locator("#mhMenu").waitFor({state:"hidden"});

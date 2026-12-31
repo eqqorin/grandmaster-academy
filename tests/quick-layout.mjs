@@ -23,7 +23,8 @@ for (const engine of [chromium, webkit]) {
     await page.locator('#board button').first().waitFor()
     await page.evaluate(() => document.fonts.ready)
     // The warm-up position has a knight on f3 that can capture on e5.
-    await page.locator('#board [data-square="f3"]').tap()
+    assert.equal(await page.locator('#board [data-square="f3"]').getAttribute('data-piece'),'wn')
+    await page.locator('#board [data-square="f3"]').press('Enter')
     assert.ok(await page.locator('#board .dest[data-piece=""]').count())
     assert.ok(await page.locator('#board .dest:not([data-piece=""])').count())
     for (const [width,height] of sizes) {
@@ -68,6 +69,40 @@ for (const engine of [chromium, webkit]) {
     await page.locator('#sample').click()
     assert.ok(await page.locator('dialog textarea').inputValue())
     await page.locator('#closeReview').click()
+    const club = await browser.newPage({hasTouch:true})
+    club.setDefaultTimeout(4000)
+    await club.setContent('<meta name="viewport" content="width=device-width"><div id="home"><span id="presence124">4 online · 1 live game</span></div>')
+    await club.addStyleTag({path:'club346.css'})
+    await club.addScriptTag({content:readFileSync('club346.js','utf8').replace('export function','function')})
+    await club.evaluate(()=>{
+      window.calls=[]
+      window.rows=[{handle:'Guest',seconds:180,inc:2,rated:true,until:Date.now()+60000},
+        {handle:'Expired',seconds:600,inc:0,until:0},{handle:'Self',seconds:600,inc:0,until:Date.now()+60000}]
+      window.visibleSearches85=()=>rows
+      window.lobby85={openNotification:id=>calls.push(id)}
+      window.showClub=()=>openClub({el:id=>document.getElementById(id),
+        state:()=>({named:true,player:'Self',clock:600,increment:5}),
+        quickStart:(...args)=>calls.push(args),pool:()=> 'Blitz',formatClock:(s,i)=>s/60+'+'+i,
+        rpc:async(name,{task,recipient})=>task==='desk'?{available:['Opponent']}:{id:recipient}})
+    })
+    for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]){
+      await club.setViewportSize({width,height})
+      await club.evaluate(()=>showClub())
+      const dialog=club.locator('#club346')
+      assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1&&d.getBoundingClientRect().height<=innerHeight))
+      assert.equal(await dialog.locator('[data-pools] button').count(),1)
+      assert.equal(await dialog.locator('[data-count]').textContent(),'4 online · 1 live game')
+      const target={320:'[data-fast] button:first-child',390:'[data-people] button',844:'[data-link]',1440:'[data-pools] button'}[width]
+      await dialog.locator(target).tap()
+      await dialog.waitFor({state:'detached'})
+    }
+    assert.deepEqual(await club.evaluate(()=>calls),[[180,false,2,false],'Opponent',[600,true,5,false],[180,false,2,true]])
+    await club.evaluate(()=>showClub())
+    await club.evaluate(()=>{rows=[]})
+    await club.locator('[data-pools] button').click()
+    assert.equal(await club.evaluate(()=>calls.length),4)
+    assert.match(await club.locator('[role=status]').innerText(),/ended/)
+    await club.close()
     const rack = await browser.newPage()
     await rack.setContent(`<body class="gm-member-home"><div id="home">
       <div id="dashboard62"><div class="playStage184">

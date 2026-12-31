@@ -19,6 +19,7 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
       <label>Legal moves<input type="checkbox" autocomplete="off" checked></label>
       <label>Last move<input type="checkbox" autocomplete="off" checked></label>
       <label>Premoves<input type="checkbox" checked></label>
+      <button type="button" data-club-sync hidden>Reconnect</button>
       <button type="button" data-club-focus>Focus board</button>
       <button type="button" data-club-motion>Piece movement</button>
       <button type="button" data-mh-appearance>Board, pieces &amp; sound</button>
@@ -36,6 +37,10 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
     menu.style.right=Math.max(8,innerWidth-r.right)+"px";
     menu.style.top=Math.max(8,Math.min(r.bottom+4,innerHeight-menu.offsetHeight-8))+"px";
   }
+  const resync=menu.querySelector("[data-club-sync]");
+  resync.onclick=()=>{
+    if(!resync.hidden && navigator.onLine){close();el("reconnect")?.click()}
+  };
   const focusBoard=menu.querySelector("[data-club-focus]");
   const motion=menu.querySelector("[data-club-motion]");
   const movement=()=>el("motion85");
@@ -124,6 +129,8 @@ export function mountHeader(panel, el, pool, estimate, setPre) {
   window.addEventListener("pagehide",close);
   function updateStatus(next){
     if(bar.hidden)return;
+    resync.hidden=!["recovering","offline","polling"].includes(next.state) || !el("reconnect");
+    resync.disabled=!navigator.onLine;
     if(state.dataset.mode!==next.state){
       state.dataset.mode=next.state;
       state.textContent=({live:"Live",polling:"Synced",confirming:"Sending",recovering:"Syncing",offline:"Offline",finished:"Final"})[next.state]||next.text;

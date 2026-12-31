@@ -45,8 +45,46 @@
 }
 #mhMenu {max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
 #mhMenu :is([data-club-motion],[data-club-focus]) {min-height:44px;width:100%}
-#gameActions:has([data-review300]) :is([data-control="resign"],[data-control="draw"]):disabled {display:none}
-#gameActions:has([data-review300]) .matchBar {grid-template-columns:repeat(2,minmax(0,1fr))}
+body #online #match #gameActions:has([data-review300]) :is([data-control="resign"],[data-control="draw"]):disabled {display:none}
+body #online #match #gameActions:has([data-review300]):has([data-control=rematch]) > .matchBar {grid-template-columns:repeat(2,minmax(0,1fr))}
 #gameActions :is([data-review300],[data-control="rematch"]:enabled) {
   min-height:44px;box-shadow:inset 0 0 0 1px #be975b;
+}
+body #online #match #gameActions:has([data-review300]) > .matchBar {order:-2}
+body #online #match #gameActions > [data-review300] {order:-1;flex-basis:100%}
+
+/* In focus mode the board gets the space left after clocks and legal input.
+   Wide screens keep both players alongside it rather than above and below. */
+@supports (width:1cqh) {
+  body[data-focus84=online] #online #match #boardPanel:has(.resizeBox123) {
+    gap:4px; padding:calc(48px + env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important;
+  }
+  body[data-focus84=online] #online #match #boardPanel > .resizeBox123 {
+    container-type:size;flex:1 1 auto;align-self:stretch;min-height:180px;
+    display:grid!important;place-items:center;min-width:0;position:relative;
+  }
+  body[data-focus84=online] #online #match #boardPanel .resizeBox123 > button {display:none}
+  body[data-focus84=online] #online #match #boardPanel .resizeBox123 #liveBoard {
+    width:min(100cqw,100cqh)!important;max-width:100%!important;aspect-ratio:1;margin:0 auto!important;
+  }
+  body[data-focus84=online] #online #match #boardPanel :is(.playerStrip,#matchHeadMH) {
+    width:min(100%,900px)!important;min-width:0;flex-shrink:0;
+  }
+  body[data-focus84=online] #online #match #boardPanel :is(.taken85,#matchConnection146) {display:none!important}
+  body[data-focus84=online] #online #match #boardPanel #upgrade:empty {display:none}
+  @media (min-aspect-ratio: 6/5) and (min-width: 560px) {
+    body[data-focus84=online] #online #match #boardPanel:has(.resizeBox123) {
+      display:grid!important;grid-template-columns:minmax(0,1fr) clamp(224px,29vw,340px);
+      grid-template-rows:auto auto auto auto auto;align-content:center;
+      padding-top:max(6px,env(safe-area-inset-top))!important;column-gap:12px;
+    }
+    body[data-focus84=online] #online #match #boardPanel > .resizeBox123 {
+      grid-area:1/1/6/2;height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+    body[data-focus84=online] #online #match #boardPanel > :not(.resizeBox123){
+      grid-column:2;min-width:0;max-width:100%;overflow-wrap:anywhere;
+    }
+    body[data-focus84=online] #online #match #boardPanel #matchHeadMH {grid-row:1;margin-top:46px}
+    body[data-focus84=online] #online #match #boardPanel .premoveBar {grid-row:4;flex-wrap:wrap}
+  }
 }
