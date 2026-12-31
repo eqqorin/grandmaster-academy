@@ -83,6 +83,23 @@ module.exports = async function checkFriends(page, fit) {
       assert.equal(await tab.getAttribute('aria-description'),'2 unread messages');
       assert.equal(await page.locator(retired).count(),0);
       await fit('Friends '+width);
+      const filters=friends.locator('.filters347');
+      await friends.getByRole('button',{name:'Challenge TestFriend'}).waitFor();
+      for(const label of ['Online','Unread','All']){
+        await filters.getByText(new RegExp('^'+label)).click();
+        await message.waitFor();
+      }
+      const find=friends.getByPlaceholder('Search friends');
+      await find.fill('nobody');
+      await message.waitFor({state:'hidden'});
+      await find.fill('test');
+      const more=friends.locator('.friend266 .actions266 summary');
+      await more.click();
+      await friends.getByText('Watch public game',{exact:true}).click();
+      await friends.getByText('No public game to watch right now.').waitFor();
+      await fit('Friends menu '+width);
+      await more.click();
+      await find.fill('');
       const open = await clickAndWait(message,'thread');
       assert.equal(open.handle,handle);
       await dialog.getByText(items[0].body).waitFor();

@@ -128,6 +128,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     if(homeOnly&&p.endsWith('/academy_chat113')&&req.method()==='POST'){
       const {op}=req.postDataJSON();
       assert.ok(['duels','mute','muted','person','game','games','challenge'].includes(op),'unexpected chat operation '+op);
+      if(op==='person')json={handle:'TestFriend',status:'playing',game:'00000000-0000-4000-8000-000000000001'};
       if(op==='duels')json={items:[{id:dailyIds[0],handle:'TestFriend',mine:false,body:'DO_NOT_RENDER'}]};
     }
     if(homeOnly&&p.endsWith('/academy_duel113')&&req.method()==='POST'){
@@ -477,6 +478,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
       await page.locator('#circle .invites265 button').click();
       await page.locator('#duel113[open]').getByRole('button',{name:'Back to Friends'}).click();
       await require('./friends266.cjs')(page,fit);
+      await require('./community347.cjs')(page,fit);
       assert.equal(await page.locator('#lounge96,#sheet96,#chatActions112,#messages112').count(),0);
       await page.evaluate(()=>page('home'));
       await shortcut265.waitFor();

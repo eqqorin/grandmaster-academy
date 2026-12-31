@@ -74,6 +74,8 @@ function flag(code) {
 }
 const playerName = (g,side) => [flag(g[side+"Region"]),g[side]];
 let tab="", key=null, pageIndex=0, generation=0, timer, clock, current, seenAt, flip=false;
+// A null cursor follows the latest confirmed public position.
+let cursor347=null, snapshot347=null, timeline347=[], interrupted347=false;
 const title = g => (g.rated ? "Rated" : "Casual") + " · " + (g.seconds>=86400?g.seconds/86400+" d/move":g.seconds/60 + " min + " + g.inc + " sec");
 function time(ms) {
   const s = Math.ceil(Math.max(0,ms)/1000);
@@ -85,7 +87,7 @@ function tick() {
   const elapsed = performance.now()-seenAt;
   for (const slot of ["Top","Bottom"]) {
     const white = (slot==="Bottom") !== flip;
-    const moving = white === (current.ply%2===0);
+    const moving = cursor347===null && white === (current.ply%2===0);
     const label = el("watch"+slot);
     label.parentElement.classList.toggle("turn",moving);
     const color=white?"white":"black";
@@ -94,19 +96,70 @@ function tick() {
       label.replaceChildren(white?"White · ":"Black · ", ...playerName(current,color));
       label.dataset.seat=id;
     }
-    el("watch"+slot+"Time").textContent = time((white ? current.whiteMs : current.blackMs)-(moving?elapsed:0));
+    el("watch"+slot+"Time").textContent = cursor347!==null?"Replay":time((white ? current.whiteMs : current.blackMs)-(moving?elapsed:0));
   }
 }
-function draw(g) {
+function watchStatus347(){
+  if(!current)return;
+  const replay=cursor347!==null;
+  const ply=cursor347??timeline347.length;
+  const behind=timeline347.length-ply;
+  el("watchStatus").textContent=interrupted347?"Live updates paused. Retrying shortly.":
+    replay?"Replay · "+(ply?timeline347[ply-1].san:"Starting position")+" · "+behind+" half-moves behind live":
+    title(current)+" · "+(current.ply%2?"Black":"White")+" to move · Watching only";
+  el("watchPrev347").disabled=ply===0;
+  el("watchNext347").disabled=!replay;
+  el("watchLive347").disabled=!replay;
+  el("watchLive347").textContent=replay?"Back to live · +"+behind:"Live";
+}
+function draw(g,updateHistory=false) {
   const chess = new Chess();
-  for (const u of g.moves) chess.move(u);
-  const history=chess.history({verbose:true}), last=history.at(-1);
+  const end=cursor347??g.moves.length;
+  let last;
+  for(let i=0;i<end;i++)last=chess.move(g.moves[i]);
   renderBoard(el("watchBoard"),chess,last,flip,"Spectator board");
   window.ground233?.(el("watchBoard"),chess,flip,last,{locked:true});
   const moves=el("watchHistory");
-  moves.textContent=history.map((m,i)=>(i%2?"":(1+i/2)+". ")+m.san).join(" ")||"Waiting for the first move.";
-  moves.scrollTop=moves.scrollHeight;
+  if(updateHistory){
+    if(end===g.moves.length)timeline347=chess.history({verbose:true});
+    else{
+      const game=new Chess();
+      timeline347=g.moves.map(u=>game.move(u));
+    }
+    const focus=moves.contains(document.activeElement)?document.activeElement.dataset.ply:null;
+    const oldTop=moves.scrollTop;
+    const parts=[];
+    timeline347.forEach((m,i)=>{
+      const item=node("button",(i%2?"":(1+i/2)+". ")+m.san);
+      item.type="button";
+      item.dataset.ply=String(i+1);
+      item.setAttribute("aria-label","Move "+(1+Math.floor(i/2))+(i%2?" Black ":" White ")+m.san);
+      item.onclick=()=>seek347(i+1);
+      if(i)parts.push(" ");
+      parts.push(item);
+    });
+    moves.replaceChildren(...(parts.length?parts:["Waiting for the first move."]));
+    if(focus)moves.querySelector('[data-ply="'+focus+'"]')?.focus({preventScroll:true});
+    moves.scrollTop=cursor347===null?moves.scrollHeight:oldTop;
+  }
+  for(const button of moves.querySelectorAll("button"))
+    button.setAttribute("aria-current",String(Number(button.dataset.ply)===end));
 }
+function seek347(ply){
+  if(!current||tab!=="watch")return;
+  cursor347=ply>=timeline347.length?null:Math.max(0,ply);
+  draw(current);tick();watchStatus347();
+  const history=el("watchHistory");
+  const mark=history.querySelector('[aria-current="true"]');
+  if(!mark)history.scrollTop=0;
+  else{
+    const row=mark.getBoundingClientRect(),box=history.getBoundingClientRect();
+    if(row.top<box.top||row.bottom>box.bottom)history.scrollTop+=row.top-box.top;
+  }
+}
+el("watchPrev347").onclick=()=>seek347((cursor347??timeline347.length)-1);
+el("watchNext347").onclick=()=>seek347((cursor347??timeline347.length)+1);
+el("watchLive347").onclick=()=>seek347(timeline347.length);
 function renderBoard(root,chess,last,flip,label) {
   const squares=[], description=[];
   for (let i=0;i<64;i++) {
@@ -130,7 +183,16 @@ function renderBoard(root,chess,last,flip,label) {
 function list(data) {
   const root=el("watchList");
   const focus=root.contains(document.activeElement)?document.activeElement.dataset.board:null;
-  const cards=data.games.map(g=>{
+  snapshot347=data;
+  const query=el("watchFind347").value.trim().toLowerCase();
+  const speed=el("watchPace347").value,type=el("watchType347").value;
+  const games=data.games.filter(g=>{
+    const seconds=g.seconds+40*g.inc;
+    const pace=g.seconds>=86400?"Daily":seconds<180?"Bullet":seconds<600?"Blitz":seconds<1800?"Rapid":"Classical";
+    return (!speed||speed===pace)&&(!type||type===(g.rated?"Rated":"Casual"))&&
+      [g.white,g.black].some(name=>String(name).toLowerCase().includes(query));
+  });
+  const cards=games.map(g=>{
     const b=node("button","");
     b.dataset.board=g.key;
     const names=node("strong","");
@@ -147,10 +209,17 @@ function list(data) {
   el("watchPrev").disabled=pageIndex===0;
   el("watchNext").disabled=(pageIndex+1)*20>=data.count;
   el("watchPage").textContent="Page "+(pageIndex+1)+" of "+Math.ceil(data.count/20);
-  el("watchStatus").textContent=data.count
+  el("watchStatus").textContent=interrupted347?"Live updates paused. Retrying shortly.":
+    (query||speed||type)?(games.length?games.length+" matching on this page":"No matching games on this page."):
+    data.count
     ? data.count+" public "+(data.count===1?"game":"games")+" in progress"
     : "No public games right now. This list refreshes automatically.";
 }
+function filterGames347(){
+  if(snapshot347 && !key && tab==="watch")list(snapshot347);
+}
+el("watchFind347").oninput=filterGames347;
+el("watchPace347").onchange=el("watchType347").onchange=filterGames347;
 function stop() {
   generation++;
   clearTimeout(timer);
@@ -159,6 +228,8 @@ function stop() {
 function openBoard(id) {
   stop();
   key=id; current=null; flip=false;
+  cursor347=snapshot347=null;timeline347=[];interrupted347=false;
+  el("watchFilters347").hidden=!!id;
   el("watchList").replaceChildren();
   el("watchBack").hidden=!id;
   for(const n of ["watchPages","watchMatch","watchFlip"])el(n).hidden=true;
@@ -174,6 +245,7 @@ async function poll() {
   try{
     const data=await rpc("academy_watch",{board_key:key,page_no:pageIndex});
     if(ticket!==generation)return;
+    interrupted347=false;
     el("royalMatches").textContent=data.count.toLocaleString();
     if(!key){
       if(!data.games.length&&pageIndex){pageIndex=0;return openBoard(null);}
@@ -187,16 +259,20 @@ async function poll() {
         el("watchStatus").textContent="This game is no longer live. Choose another game.";
         return;
       }
-      if(!current||current.ply!==g.ply)draw(g);
+      if(!current||current.ply!==g.ply){
+        if(cursor347!==null && cursor347>=g.moves.length)cursor347=null;
+        draw(g,true);
+      }
       current=g; seenAt=performance.now();
       el("watchMatch").hidden=el("watchFlip").hidden=false;
-      el("watchStatus").textContent=title(g)+" · "+(g.ply%2?"Black":"White")+" to move · Watching only";
+      watchStatus347();
       clearInterval(clock);
       tick(); clock=setInterval(tick,500);
     }
   }catch{
     if(ticket!==generation)return;
     clearInterval(clock);
+    interrupted347=true;
     el("watchStatus").textContent="Live updates paused. Retrying shortly.";
   }
   if(ticket===generation)timer=setTimeout(poll,key?5000:15000);
@@ -275,6 +351,7 @@ window.addEventListener("visit",({detail})=>{
   regionTicket++;
   stop();clearAdmin();
   if(tab==="watch"){
+    for(const id of ["watchFind347","watchPace347","watchType347"])el(id).value="";
     const k=window.spectatorKey113;
     delete window.spectatorKey113;
     pageIndex=0;

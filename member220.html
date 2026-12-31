@@ -214,12 +214,26 @@
         <button type="button" data-appearance233 aria-label="Academy Studio">⚙</button><button id="watchFlip" hidden>Flip board</button><button id="watchRefresh">Refresh</button></div>
         <p id="watchStatus" role="status"></p>
       </div>
+      <div id="watchFilters347" role="search" aria-label="Filter public games on this page">
+        <input type="search" id="watchFind347" placeholder="Find a player on this page" aria-label="Find a player on this page" maxlength="20" autocomplete="off">
+        <select id="watchPace347" aria-label="Game speed">
+          <option value="">All speeds</option><option>Bullet</option><option>Blitz</option><option>Rapid</option><option>Classical</option><option>Daily</option>
+        </select>
+        <select id="watchType347" aria-label="Game type">
+          <option value="">All games</option><option>Rated</option><option>Casual</option>
+        </select>
+      </div>
       <div id="watchList"></div>
       <div class="controls" id="watchPages" hidden><button id="watchPrev">Previous</button><span id="watchPage"></span><button id="watchNext">Next</button></div>
       <div id="watchMatch" hidden>
         <div class="playerStrip"><strong id="watchTop"></strong><span id="watchTopTime"></span></div>
         <div id="watchBoard" class="board" role="img" aria-label="Spectator board"></div>
         <div class="playerStrip"><strong id="watchBottom"></strong><span id="watchBottomTime"></span></div>
+        <div id="watchReplay347" role="group" aria-label="Spectator replay">
+          <button type="button" id="watchPrev347" aria-label="Previous move">←</button>
+          <button type="button" id="watchNext347" aria-label="Next move">→</button>
+          <button type="button" id="watchLive347">Live</button>
+        </div>
         <details open><summary>Move history</summary><p id="watchHistory"></p></details>
       </div>
       <p>Public matchmaking only. Friend matches and rematches stay private.</p>
@@ -1655,7 +1669,7 @@
 
 <script type="module" src="study.js?v=140"></script>
 <script type="module" src="boards.js?v=185"></script>
-<script type="module" src="community.js?v=125"></script>
+<script type="module" src="community.js?v=347"></script>
 <script type="module" src="daily.js?v=185"></script>
 <script type="module" src="hub.js?v=125"></script>
 <script type="module" src="dashboard.js?v=346"></script>
