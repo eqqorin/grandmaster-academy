@@ -1,13 +1,15 @@
 --- a/src/search.rs
 +++ b/src/search.rs
 @@ -16,1 +16,2 @@
- mod forks;
+-mod forks;
++mod forks;
 +mod races;
-@@ -689,2 +690,4 @@
+@@ -689,1 +690,3 @@
+-        let selective = !pv_node
 +        let race = races::sparse_race(b);
-         let selective = !pv_node
++        let selective = !pv_node
 +            && !race
-             && !check
 @@ -854,1 +857,2 @@
-                     let normal = REDUCTIONS[depth as usize][legal.min(255)];
+-                    let normal = REDUCTIONS[depth as usize][legal.min(255)];
++                    let normal = REDUCTIONS[depth as usize][legal.min(255)];
 +                    let normal = races::protect(normal, race, mv.kind);
