@@ -1,3 +1,4 @@
+import { track } from './funnelTracker.js';
 import { mountImporter } from './gameImporter.js';
 
 export function install(input, mode, side = () => undefined) {
@@ -20,7 +21,11 @@ export function install(input, mode, side = () => undefined) {
       if (!window.inMatch && input.isConnected && !input.disabled) await openGame(game,retry);
     } catch { host.querySelector('small').textContent = 'Could not open the engine. Check your connection and retry.'; }
   }
-  const reset = mountImporter(host, mode, launch);
+  const reset = mountImporter(host, mode, (game,retry) => {
+    if (window.inMatch || input.disabled) return;
+    track('importer_used');
+    return launch(game,retry);
+  });
   const update = () => {
     reset();
     paste.textContent = mode() ? 'Try Comeback with GM Academy' : 'Review with GM Academy';

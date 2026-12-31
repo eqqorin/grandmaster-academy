@@ -1,3 +1,4 @@
+import { track } from './funnelTracker.js';
 import { project, publishable } from '../../config.js?v=warm1';
 
 const slugPattern = /^[A-Za-z0-9_-]{22}$/;
@@ -39,6 +40,7 @@ export function shareButton(host,snapshot) {
   const button = host.querySelector('button'), status = host.querySelector('p'), url = host.querySelector('input');
   let link;
   button.onclick = async () => {
+    track('share_clicked');
     button.disabled = true;
     try {
       if (!link) {

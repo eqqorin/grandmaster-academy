@@ -1,3 +1,4 @@
+import { track } from './funnelTracker.js';
 import { shareButton } from './shareCards.js';
 import { Chess } from '../../assets/chess.mjs';
 import { terminate } from '../engine/engineAdapter.js';
@@ -68,9 +69,10 @@ export async function openGame({pgn,side}, comeback) {
       stage.querySelector('p').textContent = 'Reviewing move ' + n + ' of ' + total + ' with GM Academy…';
     },signal);
     if (comeback) {
-      dispose = practice(stage,snapshot.turning_point_fen,{bot:'GM Academy',goal:'Play ' + color(side) + ' against GM Academy. Draw or win to save the game.'});
+      dispose = practice(stage,snapshot.turning_point_fen,{bot:'GM Academy',onSave:()=>track('comeback_won'),goal:'Play ' + color(side) + ' against GM Academy. Draw or win to save the game.'});
     } else {
       dispose = showReview(stage,snapshot,game.moves);
+      track('review_completed');
       const share = stage.querySelector('.growth-share');
       shareButton(share,snapshot);
       const enhance = document.createElement('button');

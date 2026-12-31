@@ -1362,6 +1362,7 @@
     report204(onlineId);
     saveReview250(cached);
       complete = true;
+      if (!temporary && !cached) import("./src/growth/funnelTracker.js").then(m=>m.track("review_completed")).catch(()=>{});
       if (!temporary) {
         const source = rows, side = E("trainingSide").value, pgn = input.value;
         publicShare?.remove();

@@ -1,3 +1,4 @@
+import { track } from "../src/growth/funnelTracker.js";
 import { dailyCard } from "../src/growth/shareCards.js";
 import { Chess } from "/assets/chess.mjs";
 import { Engine } from "./engine.mjs";
@@ -148,6 +149,9 @@ resultCard.id = "copy-result-card";
 resultCard.textContent = "Copy Result Card";
 resultCard.hidden = true;
 $("friend").before(resultCard);
+for (const el of [resultCard,$("friend"),$("link"),$("card")]) {
+  el.addEventListener("click",()=>track("share_clicked"));
+}
 resultCard.onclick = () => {
   const card = dailyCard(c,game.history({verbose:true}));
   if (card) void clipboard(card);
@@ -184,6 +188,7 @@ function finish(resigned = false) {
     .then(() => {
       c.attempts_count++;
       if (won) {
+        track("comeback_won");
         c.saves_count++;
         resultCard.hidden = !dailyCard(c,game.history({verbose:true}));
       }

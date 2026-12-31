@@ -33,4 +33,19 @@ try {
   await assert.rejects(run('select * from public_reviews'),/permission/);
   await run('reset role');
   console.log('PASS review RLS, quota, member and service publication, anonymous exact-slug lookup');
+  await migration('20261231110100_growth_funnel');
+  await run('set role anon');
+  await run("select track_growth('importer_used',0);select track_growth('review_completed',1);");
+  await assert.rejects(run("select track_growth('user name',0)"),/Invalid milestone/);
+  await assert.rejects(run("select track_growth('share_clicked',8)"),/Invalid milestone/);
+  await assert.rejects(run("select track_growth('share_clicked',32)"),/Invalid milestone/);
+  await assert.rejects(run('select * from growth_funnel'),/permission/);
+  await run("set role authenticated;select track_growth('share_clicked',3);select track_growth('guest_converted',11);");
+  await assert.rejects(run('delete from growth_funnel'),/permission/);
+  await run("reset role;select track_growth('importer_used',0);");
+  const stats = (await db.query(readFileSync('supabase/queries/growth-funnel.sql','utf8'))).rows[0];
+  assert.equal(Number(stats.import_to_review_pct),50);
+  assert.equal(Number(stats.review_to_share_pct),100);
+  assert.equal(Number(stats.import_to_signup_pct),50);
+  console.log('PASS bounded growth RPC, anonymous counters, RLS and conversion query');
 } finally {await db.close()}

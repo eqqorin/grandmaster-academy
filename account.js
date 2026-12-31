@@ -367,6 +367,8 @@ async function connected(value,persist=el("stay108")?.checked) {
   const firstVisit=await verifyProfile(api,clear,choice=>{plan=choice});
   if (session?.user?.id !== value.user.id) return;
   await prepareViews(auth,firstVisit===true);
+  if (firstVisit === true && session?.user?.id === value.user.id)
+    import("./src/growth/funnelTracker.js").then(m=>m.track("guest_converted")).catch(()=>{});
   // Profile and 13+ onboarding have completed. Keep the optional import off the critical path.
   if(session?.user?.id===value.user.id){
     import('/quick/member.js').then(({attach})=>{
