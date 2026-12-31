@@ -12,10 +12,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: python -m pip install playwright==1.56.1
+      - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium webkit
       - run: |
-          python -m http.server 8111 --bind 127.0.0.1 &
+          python -m http.server 8111 --bind 127.0.0.1 >/tmp/public349.log 2>&1 &
           python tests/public349.py
       - uses: actions/upload-artifact@v5
         if: always()
