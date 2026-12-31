@@ -81,7 +81,7 @@ module.exports = async function drills(browser) {
     assert.equal(await page.locator('#board').innerHTML(), daily);
     assert.equal(engines,0);
     await page.setViewportSize({width:390,height:844});
-    await page.locator('.secondary').tap();
+    await page.locator('.study-links [data-review]').tap();
     await page.locator('#sample').tap();
     await page.locator('#switchback338 button').tap();
     await dialog.waitFor({timeout:30000});
