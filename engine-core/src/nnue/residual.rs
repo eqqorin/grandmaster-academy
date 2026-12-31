@@ -84,6 +84,19 @@ impl State {
     }
 }
 
+// Do this once at the root. A promotion in a pawn race must not switch
+// evaluators halfway through the line. A later search starts independently.
+pub(super) fn active_at_root(b: &Board) -> bool {
+    #[cfg(feature = "classical-pawn-roots")]
+    {
+        use crate::board::{B, N, Q, R};
+        if b.pieces.iter().all(|p| p[N] | p[B] | p[R] | p[Q] == 0) {
+            return false;
+        }
+    }
+    (b.occ[0] | b.occ[1]).count_ones() >= 7
+}
+
 pub fn evaluate(board: &Board) -> i32 {
     State::root(board).score(board.side)
 }
@@ -92,6 +105,34 @@ pub fn evaluate(board: &Board) -> i32 {
 mod tests {
     use super::*;
     use crate::nnue::Stack;
+    #[test]
+    fn pawn_root_switch_survives_promotion_and_resets_on_a_new_root() {
+        let mut b = Board::from_fen("4k3/Pp3ppp/8/8/8/8/1P3PPP/4K3 w - - 0 1").unwrap();
+        let mut stack = Stack::default();
+        let mut promotions = vec![];
+        b.legal_moves(|mv| {
+            if mv.promote != 0 {
+                promotions.push(mv);
+            }
+        });
+        assert_eq!(promotions.len(), 4);
+        for mv in promotions {
+            stack.init_correction(&b, 4);
+            let active = !cfg!(feature = "classical-pawn-roots");
+            assert_eq!(stack.corrections.len(), usize::from(active));
+            let undo = stack.make_move(&mut b, mv);
+            assert_eq!(stack.corrections.len(), 2 * usize::from(active));
+            if !active {
+                assert_eq!(stack.correction(&b), 0);
+            }
+            let promoted = b;
+            stack.unmake_move(&mut b, undo);
+            stack.init_correction(&promoted, 4);
+            assert_eq!(stack.corrections.len(), 1);
+            assert_eq!(stack.correction(&promoted), evaluate(&promoted));
+        }
+    }
+
     #[test]
     fn every_special_move_and_null_restore_the_correction() {
         for fen in [

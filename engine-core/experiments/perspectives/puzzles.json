@@ -1,0 +1,128 @@
+{
+  "sha256": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b",
+  "nodes": 10000,
+  "shuffle_seed": 317,
+  "positions": 1279,
+  "pvs_replayed": 5116,
+  "default_solved": 1149,
+  "trials": {
+    "correct": {
+      "baseline": "quick",
+      "solved": 1147,
+      "gains": 1,
+      "regressions": 3,
+      "changed_move": 11,
+      "avg_depth": 5.8655
+    },
+    "mono": {
+      "baseline": "quick",
+      "solved": 1141,
+      "gains": 26,
+      "regressions": 34,
+      "changed_move": 82,
+      "avg_depth": 5.8647
+    },
+    "dual": {
+      "baseline": "quick",
+      "solved": 1141,
+      "gains": 18,
+      "regressions": 26,
+      "changed_move": 72,
+      "avg_depth": 5.8866
+    }
+  },
+  "dual_vs_mono": {
+    "baseline": "mono",
+    "solved": 1141,
+    "gains": 25,
+    "regressions": 25,
+    "changed_move": 72,
+    "avg_depth": 5.8866
+  },
+  "pawn_guard": {
+    "sha256": "2662b1bfcc7c2e2fa4140cf561d4a6b5d53b4479358ca54097c5ac0112f21bdc",
+    "pure_pawn_roots": 156,
+    "scores_by_build": [
+      "quick",
+      "mono",
+      "dual",
+      "pawnroot"
+    ],
+    "pawn_hits": [
+      124,
+      117,
+      118,
+      124
+    ],
+    "other_hits": [
+      1025,
+      1024,
+      1023,
+      1023
+    ],
+    "matched_classical_on_pawn_roots": 156,
+    "matched_dual_elsewhere": 1123,
+    "changed_solution_status": [
+      {
+        "code": "01wyO",
+        "key": "b5b4",
+        "dual": "a5a4",
+        "guard": "b5b4"
+      },
+      {
+        "code": "09L17",
+        "key": "e4d5",
+        "dual": "e4d3",
+        "guard": "e4d5"
+      },
+      {
+        "code": "00H2L",
+        "key": "c6c5",
+        "dual": "b4c5",
+        "guard": "c6c5"
+      },
+      {
+        "code": "05PuR",
+        "key": "d6d5",
+        "dual": "d6e5",
+        "guard": "d6d5"
+      },
+      {
+        "code": "01QV2",
+        "key": "e6d6",
+        "dual": "e6d6",
+        "guard": "b7b6"
+      },
+      {
+        "code": "00aa9",
+        "key": "f5g4",
+        "dual": "f5g4",
+        "guard": "h7h5"
+      },
+      {
+        "code": "03QN5",
+        "key": "d4c5",
+        "dual": "a2a4",
+        "guard": "d4c5"
+      },
+      {
+        "code": "01cxM",
+        "key": "e5f4",
+        "dual": "e5e4",
+        "guard": "e5f4"
+      },
+      {
+        "code": "0I0gA",
+        "key": "c6d5",
+        "dual": "c6b6",
+        "guard": "c6d5"
+      },
+      {
+        "code": "01wxe",
+        "key": "e6f5",
+        "dual": "e6f6",
+        "guard": "e6f5"
+      }
+    ]
+  }
+}

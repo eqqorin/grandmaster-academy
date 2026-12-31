@@ -1,0 +1,633 @@
+{
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "candidates": [
+    "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "ea12f4cec8670304f7e8dec6d738abf555cf62252cec153c148d58c675b166ff",
+    "5d22e661f98ab7078d7228df2a49f86950a462fe3510f065d0637efcd1f22140"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b",
+  "nodes": 10000,
+  "deeper_nodes": 120000,
+  "forced_nodes": 200000,
+  "positions": [
+    {
+      "code": "03fz5",
+      "key": "Rxe4",
+      "plays": [
+        "Rxe4",
+        "Qf5",
+        "Qf5"
+      ],
+      "deeper": [
+        "Rxe4",
+        "Rxe4",
+        "Rxe4"
+      ],
+      "forced": {
+        "Qf5": {
+          "cp": -222
+        },
+        "Rxe4": {
+          "cp": 501
+        }
+      }
+    },
+    {
+      "code": "01wyO",
+      "key": "b4",
+      "plays": [
+        "b4",
+        "a4",
+        "a4"
+      ],
+      "deeper": [
+        "b4",
+        "b4",
+        "b4"
+      ],
+      "forced": {
+        "a4": {
+          "cp": -619
+        },
+        "b4": {
+          "cp": 527
+        }
+      }
+    },
+    {
+      "code": "09L17",
+      "key": "Kd5",
+      "plays": [
+        "Kd5",
+        "Kd4",
+        "Kd3"
+      ],
+      "deeper": [
+        "Kd5",
+        "Kd5",
+        "Kd5"
+      ],
+      "forced": {
+        "Kd3": {
+          "cp": -553
+        },
+        "Kd4": {
+          "cp": -607
+        },
+        "Kd5": {
+          "cp": 742
+        }
+      }
+    },
+    {
+      "code": "00ieR",
+      "key": "a5",
+      "plays": [
+        "Rc1",
+        "a5",
+        "a5"
+      ],
+      "deeper": [
+        "b6",
+        "a5",
+        "a5"
+      ],
+      "forced": {
+        "a5": {
+          "cp": 189
+        },
+        "Rc1": {
+          "cp": -467
+        }
+      }
+    },
+    {
+      "code": "01we5",
+      "key": "a3",
+      "plays": [
+        "a3",
+        "h2",
+        "h2"
+      ],
+      "deeper": [
+        "a3",
+        "h2",
+        "h2"
+      ],
+      "forced": {
+        "a3": {
+          "cp": 130
+        },
+        "h2": {
+          "cp": 0
+        }
+      }
+    },
+    {
+      "code": "02uIX",
+      "key": "f3+",
+      "plays": [
+        "Rc4",
+        "f3+",
+        "f3+"
+      ],
+      "deeper": [
+        "f3+",
+        "f3+",
+        "f3+"
+      ],
+      "forced": {
+        "Rc4": {
+          "cp": 0
+        },
+        "f3+": {
+          "cp": 670
+        }
+      }
+    },
+    {
+      "code": "01WXF",
+      "key": "Qd7",
+      "plays": [
+        "Qd7",
+        "Be6",
+        "Be6"
+      ],
+      "deeper": [
+        "Ba6",
+        "Be6",
+        "Qd7"
+      ],
+      "forced": {
+        "Be6": {
+          "cp": -32
+        },
+        "Qd7": {
+          "cp": 451
+        }
+      }
+    },
+    {
+      "code": "0A5s6",
+      "key": "Qf3",
+      "plays": [
+        "Qg5",
+        "Qf3",
+        "Qf3"
+      ],
+      "deeper": [
+        "Qf3",
+        "Qf3",
+        "Qf3"
+      ],
+      "forced": {
+        "Qf3": {
+          "mate": 3
+        },
+        "Qg5": {
+          "cp": -200
+        }
+      }
+    },
+    {
+      "code": "05PuR",
+      "key": "Kd5",
+      "plays": [
+        "Kd5",
+        "c4",
+        "Ke5"
+      ],
+      "deeper": [
+        "Kd5",
+        "Ke6",
+        "Ke5"
+      ],
+      "forced": {
+        "c4": {
+          "cp": -7
+        },
+        "Kd5": {
+          "cp": 332
+        },
+        "Ke5": {
+          "cp": 4
+        }
+      }
+    },
+    {
+      "code": "0AOZj",
+      "key": "e7",
+      "plays": [
+        "h5+",
+        "e7",
+        "e7"
+      ],
+      "deeper": [
+        "e7",
+        "e7",
+        "e7"
+      ],
+      "forced": {
+        "e7": {
+          "cp": 709
+        },
+        "h5+": {
+          "cp": -485
+        }
+      }
+    },
+    {
+      "code": "02xQE",
+      "key": "Ra6",
+      "plays": [
+        "Rb5",
+        "Ra6",
+        "Ra6"
+      ],
+      "deeper": [
+        "Rb5",
+        "Ra6",
+        "Rb5"
+      ],
+      "forced": {
+        "Ra6": {
+          "cp": 437
+        },
+        "Rb5": {
+          "cp": 4
+        }
+      }
+    },
+    {
+      "code": "01QV2",
+      "key": "Kd6",
+      "plays": [
+        "b6",
+        "Kd6",
+        "Kd6"
+      ],
+      "deeper": [
+        "b6",
+        "Kd6",
+        "b6"
+      ],
+      "forced": {
+        "b6": {
+          "cp": 0
+        },
+        "Kd6": {
+          "cp": 518
+        }
+      }
+    },
+    {
+      "code": "00i8I",
+      "key": "Rxf3+",
+      "plays": [
+        "Rg6",
+        "Rxf3+",
+        "Rxf3+"
+      ],
+      "deeper": [
+        "h5",
+        "Rg6",
+        "h5"
+      ],
+      "forced": {
+        "Rxf3+": {
+          "cp": 426
+        },
+        "Rg6": {
+          "cp": 0
+        }
+      }
+    },
+    {
+      "code": "00X2j",
+      "key": "Rg6",
+      "plays": [
+        "Rg6",
+        "g8=Q",
+        "g8=Q"
+      ],
+      "deeper": [
+        "Rg6",
+        "Rg6",
+        "Rg6"
+      ],
+      "forced": {
+        "Rg6": {
+          "cp": 567
+        },
+        "g8=Q": {
+          "cp": -520
+        }
+      }
+    },
+    {
+      "code": "00G81",
+      "key": "Rc8+",
+      "plays": [
+        "Rd3",
+        "Rc8+",
+        "Rc8+"
+      ],
+      "deeper": [
+        "Rc8+",
+        "Rc8+",
+        "Rc8+"
+      ],
+      "forced": {
+        "Rc8+": {
+          "cp": 857
+        },
+        "Rd3": {
+          "cp": 0
+        }
+      }
+    },
+    {
+      "code": "03QN5",
+      "key": "dxc5+",
+      "plays": [
+        "dxc5+",
+        "a4",
+        "a4"
+      ],
+      "deeper": [
+        "dxc5+",
+        "dxc5+",
+        "dxc5+"
+      ],
+      "forced": {
+        "a4": {
+          "cp": 0
+        },
+        "dxc5+": {
+          "cp": 459
+        }
+      }
+    },
+    {
+      "code": "04ktP",
+      "key": "Rb6",
+      "plays": [
+        "Kb7",
+        "Rb6",
+        "Rb6"
+      ],
+      "deeper": [
+        "Rb6",
+        "Rb6",
+        "Rb6"
+      ],
+      "forced": {
+        "Rb6": {
+          "cp": 468
+        },
+        "Kb7": {
+          "cp": 0
+        }
+      }
+    },
+    {
+      "code": "01cxM",
+      "key": "exf4+",
+      "plays": [
+        "exf4+",
+        "e4",
+        "e4"
+      ],
+      "deeper": [
+        "exf4+",
+        "exf4+",
+        "exf4+"
+      ],
+      "forced": {
+        "e4": {
+          "cp": 8
+        },
+        "exf4+": {
+          "cp": 637
+        }
+      }
+    },
+    {
+      "code": "00Gz6",
+      "key": "Qf4+",
+      "plays": [
+        "Rd1",
+        "Qf4+",
+        "Qf4+"
+      ],
+      "deeper": [
+        "Qf4+",
+        "Qf4+",
+        "Qf4+"
+      ],
+      "forced": {
+        "Qf4+": {
+          "cp": 592
+        },
+        "Rd1": {
+          "cp": 44
+        }
+      }
+    },
+    {
+      "code": "00XTV",
+      "key": "Rxe2",
+      "plays": [
+        "Rd1+",
+        "Rxe2",
+        "Rxe2"
+      ],
+      "deeper": [
+        "Rd1+",
+        "Rd1+",
+        "Rd1+"
+      ],
+      "forced": {
+        "Rd1+": {
+          "cp": 0
+        },
+        "Rxe2": {
+          "cp": 385
+        }
+      }
+    },
+    {
+      "code": "04l2E",
+      "key": "Ka4",
+      "plays": [
+        "Ka4",
+        "Kb2",
+        "Kb2"
+      ],
+      "deeper": [
+        "Ka4",
+        "Ka4",
+        "Ka4"
+      ],
+      "forced": {
+        "Ka4": {
+          "cp": 780
+        },
+        "Kb2": {
+          "cp": 23
+        }
+      }
+    },
+    {
+      "code": "07dIM",
+      "key": "Bd5",
+      "plays": [
+        "Qd8+",
+        "Bd5",
+        "Bd5"
+      ],
+      "deeper": [
+        "Bd5",
+        "Bd5",
+        "Bd5"
+      ],
+      "forced": {
+        "Qd8+": {
+          "cp": 0
+        },
+        "Bd5": {
+          "cp": 834
+        }
+      }
+    },
+    {
+      "code": "01W7X",
+      "key": "Re2+",
+      "plays": [
+        "Re2+",
+        "Kb2",
+        "Kb2"
+      ],
+      "deeper": [
+        "Rb6",
+        "Re2+",
+        "Rb6"
+      ],
+      "forced": {
+        "Kb2": {
+          "cp": 0
+        },
+        "Re2+": {
+          "cp": 463
+        }
+      }
+    },
+    {
+      "code": "0BNSS",
+      "key": "f6+",
+      "plays": [
+        "f6+",
+        "Be4",
+        "Rd1"
+      ],
+      "deeper": [
+        "Be4",
+        "Be4",
+        "Rf3"
+      ],
+      "forced": {
+        "Be4": {
+          "cp": -58
+        },
+        "Rd1": {
+          "cp": -139
+        },
+        "f6+": {
+          "cp": 303
+        }
+      }
+    },
+    {
+      "code": "09KIV",
+      "key": "Qf4+",
+      "plays": [
+        "Qf4+",
+        "Qh2",
+        "Qh2"
+      ],
+      "deeper": [
+        "Bh6+",
+        "Qf4+",
+        "Bh6+"
+      ],
+      "forced": {
+        "Qf4+": {
+          "cp": 180
+        },
+        "Qh2": {
+          "cp": -320
+        }
+      }
+    },
+    {
+      "code": "01wxe",
+      "key": "Kf5",
+      "plays": [
+        "Kf5",
+        "Ke7",
+        "Kf6"
+      ],
+      "deeper": [
+        "Kf6",
+        "Kd7",
+        "Kf6"
+      ],
+      "forced": {
+        "Ke7": {
+          "cp": 0
+        },
+        "Kf5": {
+          "cp": 572
+        },
+        "Kf6": {
+          "cp": 0
+        }
+      }
+    },
+    {
+      "code": "01H6V",
+      "key": "Rc7",
+      "plays": [
+        "Rc7",
+        "Rd2",
+        "Kh6"
+      ],
+      "deeper": [
+        "Rc7",
+        "Rc7",
+        "Rc7"
+      ],
+      "forced": {
+        "Rc7": {
+          "cp": 504
+        },
+        "Rd2": {
+          "cp": -577
+        },
+        "Kh6": {
+          "cp": -517
+        }
+      }
+    }
+  ]
+}

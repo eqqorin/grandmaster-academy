@@ -8,6 +8,7 @@ import chess
 
 from archive_match import archive
 from match_report import report
+from review_retries import collect_choices
 from research_openings import exclude, fingerprint
 from gauntlet import BOOK, configure, digest, play, suite, summarize
 
@@ -21,6 +22,23 @@ class Stub:
 
 
 class TestGauntlet(unittest.TestCase):
+    def test_retries_share_the_same_forced_moves(self):
+        case = dict(fen=chess.STARTING_FEN, round="1", move="d4", suggestion="e4")
+        item = dict(fen=case["fen"], round="1", original="d4", reference="e4",
+                    retries=[dict(limit=16000, play="e4"), dict(limit=120000, play="Nf3")])
+        limits = [16000, 120000]
+        b, plays, moves = collect_choices(case, [item, item], limits)
+        self.assertEqual({b.san(m) for m in moves}, {"d4", "e4", "Nf3"})
+        self.assertEqual(plays, [["e4", "Nf3"]] * 2)
+        with self.assertRaisesRegex(ValueError, "order or identity"):
+            collect_choices(case, [dict(item, round="2")], limits)
+        with self.assertRaisesRegex(ValueError, "budgets"):
+            collect_choices(case, [item], limits[::-1])
+        for name in ("--", "e5", "e2e4"):
+            item["retries"][0]["play"] = name
+            with self.assertRaises(ValueError):
+                collect_choices(case, [item], limits)
+
     def test_synthetic_book_and_exclusions(self):
         first = BOOK.read_text().split('[Event')[1]
         with tempfile.TemporaryDirectory() as folder:

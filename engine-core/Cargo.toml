@@ -17,6 +17,7 @@ positional-trial = []
 pressure-eval = []
 hybrid-eval = []
 residual-eval = []
+classical-pawn-roots = ["residual-eval"]
 
 [lib]
 crate-type = ["cdylib", "rlib"]

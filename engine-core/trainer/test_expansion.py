@@ -5,7 +5,7 @@ import chess
 import numpy as np
 import torch
 
-from compare_corrections import adjusted
+from compare_corrections import adjusted, summarize_groups
 from fit_pressure import fit, tapered
 from train_residual import Correction, batch, features, half_score, sparse_row
 
@@ -89,6 +89,15 @@ class ExpansionTests(unittest.TestCase):
             self.assertEqual(model(row).item(), 112)
             model.head.weight.fill_(-4)
             self.assertEqual(model(row).item(), -112)
+
+    def test_row_and_opening_weights_can_disagree(self):
+        scores = summarize_groups({0: [1, 2, 0, 10], 10: [1, 0, 1, 1]})
+        self.assertEqual(scores["positions"], 11)
+        self.assertEqual(scores["groups_better_than_old"], 1)
+        self.assertLess(scores["mse"]["expanded"], scores["mse"]["old"])
+        self.assertGreater(scores["equal_group_mse"]["expanded"], scores["equal_group_mse"]["old"])
+        with self.assertRaisesRegex(ValueError, "nonempty"):
+            summarize_groups({0: [0, 0, 0, 0]})
 
     def test_comparison_uses_rust_rounding_and_caps(self):
         self.assertEqual(adjusted(100, -3), 99)

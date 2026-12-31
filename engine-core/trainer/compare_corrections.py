@@ -1,4 +1,4 @@
-"""Compare two Rust residual probes on the additional held-out opening groups."""
+"""Compare two Rust residual probes on additional or all held-out opening groups."""
 from argparse import ArgumentParser
 from collections import defaultdict
 import json
@@ -26,10 +26,10 @@ def probability(cp):
     return 1.0 / (1.0 + 10.0 ** (-cp/400.0))
 
 
-def compare(path, before, after):
+def compare(path, before, after, all_test=False):
     with path.open() as stream:
         header = json.loads(next(stream))
-        split = header["original_groups"]
+        split = 0 if all_test else header["original_groups"]
         groups = {g for g in range(split, len(header["openings"])) if partition(g) == "test"}
         rows = []
         footer = None
@@ -57,9 +57,20 @@ def compare(path, before, after):
         for i, value in enumerate([base, adjusted(base, old), adjusted(base, new)]):
             sample[i] += (probability(value)-probability(truth)) ** 2
         sample[3] += 1
+    return summarize_groups(totals)
+
+
+def summarize_groups(totals):
+    # Large groups can dominate position-weighted scores. Report both views
+    # without treating correlated branches as independent observations.
     names = ("base", "old", "expanded")
-    return dict(positions=len(rows), groups=len(totals),
-                mse={name: sum(v[i] for v in totals.values())/len(rows) for i, name in enumerate(names)},
+    count = sum(v[3] for v in totals.values())
+    if not totals or any(v[3] <= 0 for v in totals.values()):
+        raise ValueError("Expected nonempty test groups")
+    return dict(positions=count, groups=len(totals),
+                mse={name: sum(v[i] for v in totals.values())/count for i, name in enumerate(names)},
+                equal_group_mse={name: sum(v[i]/v[3] for v in totals.values())/len(totals)
+                                 for i, name in enumerate(names)},
                 groups_better_than_old=sum(v[2] < v[1] for v in totals.values()),
                 per_group={g: dict(rows=n, base=a/n, old=b/n, expanded=c/n)
                            for g, (a, b, c, n) in sorted(totals.items())})
@@ -69,5 +80,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     for name in ("input", "before", "after"):
         parser.add_argument("--"+name, type=Path, required=True)
+    parser.add_argument("--all-test", action="store_true", help="Include earlier held-out groups")
     args = parser.parse_args()
-    print(json.dumps(compare(args.input, args.before, args.after), indent=2))
+    print(json.dumps(compare(args.input, args.before, args.after, args.all_test), indent=2))

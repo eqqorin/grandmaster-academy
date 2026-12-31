@@ -1,0 +1,511 @@
+{
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "sources": {
+    "mono-external.pgn": "ea131da83bdfa948d31e5a0da13c089323a810653ff6875c49055fe25649f6f0"
+  },
+  "nodes": 400000,
+  "limits": [
+    16000,
+    120000,
+    480000
+  ],
+  "candidates": [
+    "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "ea12f4cec8670304f7e8dec6d738abf555cf62252cec153c148d58c675b166ff",
+    "5d22e661f98ab7078d7228df2a49f86950a462fe3510f065d0637efcd1f22140"
+  ],
+  "count": 10,
+  "totals": [
+    {
+      "total_cp": [
+        1439,
+        780,
+        490
+      ],
+      "at_least_100cp": [
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "total_cp": [
+        1033,
+        1818,
+        1342
+      ],
+      "at_least_100cp": [
+        4,
+        6,
+        3
+      ]
+    },
+    {
+      "total_cp": [
+        1033,
+        1116,
+        548
+      ],
+      "at_least_100cp": [
+        4,
+        3,
+        1
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "round": "85",
+      "fen": "r1b1q1k1/ppp2rpp/3p1pn1/3N3R/4PN2/5P2/PP3RP1/2Q3K1 w - - 6 24",
+      "played": "Qd2",
+      "reference": "Nxg6",
+      "forced_cp": {
+        "a3": -307,
+        "Qd2": -340,
+        "Nc3": -324,
+        "Nxg6": -10
+      },
+      "plays": [
+        [
+          "a3",
+          "Nxg6",
+          "Nxg6"
+        ],
+        [
+          "Nxg6",
+          "Nc3",
+          "Qd2"
+        ],
+        [
+          "Nxg6",
+          "Nxg6",
+          "Nxg6"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          297,
+          0,
+          0
+        ],
+        [
+          0,
+          314,
+          330
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "round": "85",
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p6P/P1N2B2/2N2p2/1P1Q2P1/2KR3R b kq - 1 19",
+      "played": "fxg2",
+      "reference": "Bc5",
+      "forced_cp": {
+        "Bc5": 109,
+        "fxg2": -76
+      },
+      "plays": [
+        [
+          "fxg2",
+          "Bc5",
+          "Bc5"
+        ],
+        [
+          "fxg2",
+          "Bc5",
+          "Bc5"
+        ],
+        [
+          "fxg2",
+          "Bc5",
+          "Bc5"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          185,
+          0,
+          0
+        ],
+        [
+          185,
+          0,
+          0
+        ],
+        [
+          185,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "round": "86",
+      "fen": "r4rk1/1pqnppbp/p1p2np1/2Pp4/3Pb1P1/PPN1PN1P/1B3P2/2RQKB1R w K - 1 14",
+      "played": "g5",
+      "reference": "Bg2",
+      "forced_cp": {
+        "Bg2": -83,
+        "g5": -154
+      },
+      "plays": [
+        [
+          "g5",
+          "g5",
+          "g5"
+        ],
+        [
+          "Bg2",
+          "g5",
+          "g5"
+        ],
+        [
+          "Bg2",
+          "g5",
+          "Bg2"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          71,
+          71,
+          71
+        ],
+        [
+          0,
+          71,
+          71
+        ],
+        [
+          0,
+          71,
+          0
+        ]
+      ]
+    },
+    {
+      "round": "87",
+      "fen": "r3r1k1/pp1q1pbp/2p3p1/3n1b2/2NPp3/BP2P2P/P1Q1BPP1/R4R1K w - - 8 17",
+      "played": "Rab1",
+      "reference": "Kg1",
+      "forced_cp": {
+        "Rab1": -215,
+        "Rac1": -164,
+        "Nd6": -165,
+        "Ne5": -67,
+        "g4": -112,
+        "Kg1": -67
+      },
+      "plays": [
+        [
+          "Nd6",
+          "g4",
+          "g4"
+        ],
+        [
+          "g4",
+          "Rab1",
+          "Rac1"
+        ],
+        [
+          "g4",
+          "Kg1",
+          "Kg1"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          98,
+          45,
+          45
+        ],
+        [
+          45,
+          148,
+          97
+        ],
+        [
+          45,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "round": "87",
+      "fen": "r1bq1rk1/pp1n1pbp/4pnp1/8/P1pN4/2N1P2P/1PQ1BPP1/R1BR2K1 b - - 0 12",
+      "played": "Ne5",
+      "reference": "Nd5",
+      "forced_cp": {
+        "Ne5": -266,
+        "Qe7": -130,
+        "Nd5": -36
+      },
+      "plays": [
+        [
+          "Nd5",
+          "Nd5",
+          "Nd5"
+        ],
+        [
+          "Qe7",
+          "Ne5",
+          "Ne5"
+        ],
+        [
+          "Qe7",
+          "Ne5",
+          "Nd5"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          94,
+          230,
+          230
+        ],
+        [
+          94,
+          230,
+          0
+        ]
+      ]
+    },
+    {
+      "round": "88",
+      "fen": "3rkb1r/2pq1ppp/bpn1p1n1/4P3/1PPp3P/3P1NP1/2QN1P2/R1B1KB1R b KQk - 0 13",
+      "played": "Nxb4",
+      "reference": "Bb7",
+      "forced_cp": {
+        "Bb7": -20,
+        "Nxb4": -107
+      },
+      "plays": [
+        [
+          "Nxb4",
+          "Bb7",
+          "Bb7"
+        ],
+        [
+          "Nxb4",
+          "Bb7",
+          "Bb7"
+        ],
+        [
+          "Nxb4",
+          "Nxb4",
+          "Bb7"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          87,
+          0,
+          0
+        ],
+        [
+          87,
+          0,
+          0
+        ],
+        [
+          87,
+          87,
+          0
+        ]
+      ]
+    },
+    {
+      "round": "88",
+      "fen": "r3kb1r/2pqnppp/bpn1p3/p3P3/3p4/2PP1NP1/PPQNBP1P/R1B1K2R w KQkq - 4 10",
+      "played": "Nxd4",
+      "reference": "a3",
+      "forced_cp": {
+        "a3": -44,
+        "Ne4": -55,
+        "O-O": -57,
+        "Nxd4": -171
+      },
+      "plays": [
+        [
+          "Nxd4",
+          "Nxd4",
+          "Nxd4"
+        ],
+        [
+          "O-O",
+          "Nxd4",
+          "O-O"
+        ],
+        [
+          "O-O",
+          "Nxd4",
+          "Ne4"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          13,
+          127,
+          13
+        ],
+        [
+          13,
+          127,
+          11
+        ]
+      ]
+    },
+    {
+      "round": "89",
+      "fen": "r1b1r1k1/p4pp1/2pb1n2/3p1q1p/2P1p3/1P2PN1P/PBQ1BPP1/4RRK1 w - - 4 18",
+      "played": "Nh4",
+      "reference": "Nh2",
+      "forced_cp": {
+        "Nd4": -162,
+        "Nh2": -54,
+        "Nh4": -516
+      },
+      "plays": [
+        [
+          "Nd4",
+          "Nh4",
+          "Nd4"
+        ],
+        [
+          "Nd4",
+          "Nh4",
+          "Nh4"
+        ],
+        [
+          "Nd4",
+          "Nh4",
+          "Nh4"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          108,
+          462,
+          108
+        ],
+        [
+          108,
+          462,
+          462
+        ],
+        [
+          108,
+          462,
+          462
+        ]
+      ]
+    },
+    {
+      "round": "90",
+      "fen": "5rk1/R2bbppp/3p1n2/2pPp3/2P1P1PP/2N5/1r1N1P2/4KB1R b - - 0 19",
+      "played": "Rc2",
+      "reference": "Bxg4",
+      "forced_cp": {
+        "Rc2": -236,
+        "Bxg4": 7,
+        "Bd8": -103,
+        "Rd8": -68
+      },
+      "plays": [
+        [
+          "Rd8",
+          "Rd8",
+          "Rd8"
+        ],
+        [
+          "Bd8",
+          "Rd8",
+          "Rd8"
+        ],
+        [
+          "Bd8",
+          "Rd8",
+          "Rd8"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          75,
+          75,
+          75
+        ],
+        [
+          110,
+          75,
+          75
+        ],
+        [
+          110,
+          75,
+          75
+        ]
+      ]
+    },
+    {
+      "round": "90",
+      "fen": "1rb1kb1r/3p3p/pp2pnp1/1Np5/2P5/5N2/PP2PPPP/3RKB1R w k - 0 14",
+      "played": "Nc7+",
+      "reference": "Nc3",
+      "forced_cp": {
+        "Nc3": -136,
+        "Nc7+": -527,
+        "Nd6+": -200
+      },
+      "plays": [
+        [
+          "Nc7+",
+          "Nc3",
+          "Nd6+"
+        ],
+        [
+          "Nc7+",
+          "Nc7+",
+          "Nd6+"
+        ],
+        [
+          "Nc7+",
+          "Nd6+",
+          "Nc3"
+        ]
+      ],
+      "shortfall_cp": [
+        [
+          391,
+          0,
+          64
+        ],
+        [
+          391,
+          391,
+          64
+        ],
+        [
+          391,
+          64,
+          0
+        ]
+      ]
+    }
+  ]
+}

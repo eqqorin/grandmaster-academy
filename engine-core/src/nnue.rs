@@ -262,7 +262,8 @@ impl<'a> Stack<'a> {
 
     #[cfg(gma_residual)]
     pub(crate) fn init_correction(&mut self, b: &Board, max_ply: usize) {
-        if (b.occ[0] | b.occ[1]).count_ones() >= 7 {
+        self.corrections.clear();
+        if residual::active_at_root(b) {
             self.corrections.reserve_exact(max_ply + 1);
             self.corrections.push(residual::State::root(b));
         }
