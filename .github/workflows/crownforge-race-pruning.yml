@@ -1,0 +1,103 @@
+name: Crownforge endgame pruning trial
+on:
+  push:
+    branches: [engine/crownforge-strength]
+    paths:
+      - engine-core/experiments/races/PLAN.md
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.repository == 'eqqorin/grandmaster-academy' && github.event.repository.private == false && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      E: engine-core/experiments/races
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare isolated build
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=$(mktemp -d)
+          echo "D=$D" >> "$GITHUB_ENV"
+          python3 -m venv "$D/venv"
+          "$D/venv/bin/python" -m pip install --no-cache-dir --disable-pip-version-check chess==1.11.2
+          echo "$D/venv/bin" >> "$GITHUB_PATH"
+          rustc --version
+          rustup target add wasm32-unknown-unknown
+          cargo fetch --manifest-path engine-core/Cargo.toml --locked
+          cargo install --version 0.2.100 --locked --root "$D/tools" wasm-bindgen-cli --bin wasm-bindgen
+          echo "$D/tools/bin" >> "$GITHUB_PATH"
+          lscpu | grep -E 'Model name|Architecture|CPU\(s\)'
+          grep -qw avx2 /proc/cpuinfo
+      - name: Prepare optional offline WDL sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$D/syzygy"
+          while read -r checksum name; do
+            if ! curl -fsSL --retry 1 --max-time 40 "https://tablebase.lichess.ovh/tables/standard/3-4-5-wdl/$name" -o "$D/table.part"; then
+              echo "Optional table unavailable. Keeping the archived endgame sample."
+              break
+            fi
+            echo "$checksum  $D/table.part" | sha256sum --check
+            mv "$D/table.part" "$D/syzygy/$name"
+          done < engine-core/experiments/passers/syzygy.sha256
+      - name: Validate the isolated engine and replay tactical positions
+        run: bash "$E/build.sh" "$D"
+      - name: Build the pinned full native opponent outside the checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --branch sf_19 --depth 1 https://github.com/official-stockfish/Stockfish.git "$D/ref"
+          test "$(git -C "$D/ref" rev-parse HEAD)" = edb0d9db6731067ec50ce619ff372b463bc4dd5d
+          cd "$D/ref/src"
+          net=nn-1a298aa575a0.nnue
+          # The raw repository entry is a Git LFS pointer. Require the full object.
+          digest=1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2
+          for source in "https://media.githubusercontent.com/media/official-stockfish/networks/master/$net" \
+                        "https://tests.stockfishchess.org/api/nn/$net"; do
+            if curl -fsSL --retry 2 --max-time 120 "$source" -o "$net.download" &&
+               [ "$(stat -c %s "$net.download")" = 98511183 ] &&
+               echo "$digest  $net.download" | sha256sum --check; then
+              mv "$net.download" "$net"
+              break
+            fi
+          done
+          test -s "$net"
+          echo "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2  $net" | sha256sum --check
+          make -j4 build ARCH=x86-64-avx2
+          echo "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2  $net" | sha256sum --check
+          sha256sum stockfish
+          echo "REFERENCE=$PWD/stockfish" >> "$GITHUB_ENV"
+      - name: Generate and check disjoint development openings
+        run: python3 "$E/study.py" "$D" "$REFERENCE" --generate
+      - name: Run both colors at maximum reference skill
+        run: python3 "$E/study.py" "$D" "$REFERENCE" --play external
+      - name: Run both colors against control
+        run: python3 "$E/study.py" "$D" "$REFERENCE" --play default
+      - name: Check both game logs
+        run: |
+          mkdir "$D/audit"
+          python3 "$E/study.py" "$D" "$REFERENCE" --replay "$D/audit"
+      - name: Print only the synthetic research reports and game logs
+        if: always()
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib
+          if 'D' not in os.environ:
+              raise SystemExit(0)
+          root = pathlib.Path(os.environ['D'])
+          files = ['development.pgn', 'test-10000.json', 'test-20000.json', 'positions.json',
+                   'race-external.jsonl', 'race-external.pgn', 'race-default.jsonl',
+                   'race-default.pgn', 'audit/matches.json', 'audit/verified.json']
+          for entry in files:
+              path = root / entry
+              if path.is_file():
+                  data = path.read_text()
+                  print('RECORD', path.name, len(data), hashlib.sha256(data.encode()).hexdigest())
+                  for i in range(0, len(data), 2500):
+                      print('PART', path.name, i, json.dumps(data[i:i+2500]))
