@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co/rest/v1/support_tickets; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.chess.com https://lichess.org https://oernkxmknkwxsiibtqbn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>Free Chess Game Review and PGN Analysis | GM Academy</title>
 <meta name="description" content="Review your PGN or try a sample position. Compare candidate moves, check the opponent’s reply and turn a missed tactic into practice.">
 <link rel="canonical" href="https://gmacademy.app/game-review/">
@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="/practice-search.css">
 <link rel="stylesheet" href="/public291.css?v=323">
 <script type="module" src="/support291.js"></script>
+<link rel="stylesheet" href="/src/growth/growth.css">
+<script type="module" src="/src/growth/entry.js"></script>
 </head>
 <body class="gm-public">
 <a class="skip" href="#reading">Skip to content</a>
@@ -40,6 +42,12 @@
   <h1>Free chess game review</h1>
   <a class="btn gold" href="/?quick=review">Review my PGN <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
+<section id="growth-review" class="growth growth-panel">
+  <h2>Review a Game</h2>
+  <label for="growth-pgn">Import a public game or paste a finished PGN below.</label>
+  <textarea id="growth-pgn" rows="3" maxlength="65536" placeholder="1. e4 e5 2. Nf3 Nc6 …" spellcheck="false"></textarea>
+  <small>Moves stay on this device unless you choose to share.</small>
+</section>
 <section id="exercise" aria-labelledby="question">
   <div class="tasks" role="group" aria-label="Sample exercises">
     <button id="attack" data-task="attack">Find mate</button>

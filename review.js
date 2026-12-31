@@ -16,6 +16,11 @@
   const list = E("reviewRows"),
     input = E("reviewPGN"),
     stage = E("stage70");
+  if (!temporary) import("./src/growth/entry.js").then(({install}) =>
+    install(input, () => !!window.findComeback85, () => {
+      const side = E("trainingSide").value;
+      return ["w","b"].includes(side) ? side : undefined;
+    })).catch(() => {});
   let comparison, mountComparison266, filterSide="";
   let worker,
     run = 0,

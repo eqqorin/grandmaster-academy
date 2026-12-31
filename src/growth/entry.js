@@ -1,0 +1,37 @@
+import { mountImporter } from './gameImporter.js';
+
+export function install(input, mode, side = () => undefined) {
+  if (!input || input.dataset.growth) return;
+  input.dataset.growth = 'true';
+  const host = document.createElement('section');
+  host.className = 'growth growth-import';
+  input.before(host);
+  const paste = document.createElement('button');
+  paste.type = 'button';
+  paste.textContent = 'Review with GM Academy';
+  input.after(paste);
+  paste.classList.add('growth-paste');
+  async function launch(game,retry) {
+    if (window.inMatch || input.disabled) return;
+    input.value = game.pgn;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    try {
+      const {openGame} = await import('./review.js');
+      if (!window.inMatch && input.isConnected && !input.disabled) await openGame(game,retry);
+    } catch { host.querySelector('small').textContent = 'Could not open the engine. Check your connection and retry.'; }
+  }
+  const reset = mountImporter(host, mode, launch);
+  const update = () => {
+    reset();
+    paste.textContent = mode() ? 'Try Comeback with GM Academy' : 'Review with GM Academy';
+  };
+  paste.onclick = () => launch({pgn:input.value,side:side()},mode());
+  const modal = input.closest('dialog');
+  if (modal) new MutationObserver(update).observe(modal,{attributes:true,attributeFilter:['open']});
+  update();
+}
+
+const input = document.querySelector('#notation');
+if (input) install(input,() => document.querySelector('#reviewTitle').textContent.includes('Comeback'));
+const publicInput = document.querySelector('#growth-pgn');
+if (publicInput) install(publicInput,() => false);
