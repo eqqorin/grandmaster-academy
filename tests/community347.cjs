@@ -13,6 +13,14 @@ module.exports=async function checkCommunity(page,fit){
       [game,{...game,key:'b'.repeat(64),white:'Another',black:'Else',seconds:600,inc:0,rated:false}];
     return route.fulfill({headers,json:{games,count:games.length}});
   };
+  const people='**/rest/v1/rpc/academy_chat113*';
+  const person=route=>{
+    const req=route.request();
+    if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+    if(req.postDataJSON().op!=='person')return route.fallback();
+    return route.fulfill({headers,json:{handle:'TestFriend',status:'playing',game:'a'.repeat(64)}});
+  };
+  await page.route(people,person);
   await page.route(path,mock);
   const board=()=>page.locator('#watchBoard').getAttribute('aria-label');
   try{
@@ -20,7 +28,12 @@ module.exports=async function checkCommunity(page,fit){
       ply=3;finished=false;
       await page.setViewportSize({width,height});
       await page.evaluate(()=>page('circle'));
-      await page.locator('#circle .community347').getByText('Live games').click();
+      if(width===390){
+        await page.locator('#circle .friend266 .actions266 summary').click();
+        await page.locator('#circle').getByText('Watch public game',{exact:true}).click();
+        await page.waitForSelector('#watchHistory [data-ply="3"]');
+        await page.click('#watchBack');
+      }else await page.locator('#circle .community347').getByText('Live games').click();
       const cards=page.locator('#watchList button');
       await cards.nth(1).waitFor();
       await fit('Public games '+width);
@@ -60,5 +73,6 @@ module.exports=async function checkCommunity(page,fit){
     console.log('PASS Community live games, filters, replay during updates and ended games');
   }finally{
     await page.unroute(path,mock);
+    await page.unroute(people,person);
   }
 };

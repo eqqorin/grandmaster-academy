@@ -88,6 +88,7 @@ module.exports = async function checkFriends(page, fit) {
       for(const label of ['Online','Unread','All']){
         await filters.getByText(new RegExp('^'+label)).click();
         await message.waitFor();
+        assert.equal(await friends.locator('[data-dm266="OverflowFriend"]').isVisible(),label!=='Online');
       }
       const find=friends.getByPlaceholder('Search friends');
       await find.fill('nobody');

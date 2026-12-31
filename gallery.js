@@ -105,7 +105,7 @@ function watchStatus347(){
   const ply=cursor347??timeline347.length;
   const behind=timeline347.length-ply;
   el("watchStatus").textContent=interrupted347?"Live updates paused. Retrying shortly.":
-    replay?"Replay · "+(ply?timeline347[ply-1].san:"Starting position")+" · "+behind+" half-moves behind live":
+    replay?"Replay · "+(ply?timeline347[ply-1].san:"Starting position")+" · "+behind+(behind===1?" half-move":" half-moves")+" behind live":
     title(current)+" · "+(current.ply%2?"Black":"White")+" to move · Watching only";
   el("watchPrev347").disabled=ply===0;
   el("watchNext347").disabled=!replay;
@@ -113,19 +113,20 @@ function watchStatus347(){
   el("watchLive347").textContent=replay?"Back to live · +"+behind:"Live";
 }
 function draw(g,updateHistory=false) {
-  const chess = new Chess();
-  const end=cursor347??g.moves.length;
-  let last;
-  for(let i=0;i<end;i++)last=chess.move(g.moves[i]);
+  // Reuse the positions produced by chess.js so seeking never replays a long game.
+  if(updateHistory){
+    const common=current && timeline347.length<=g.moves.length &&
+      timeline347.every((_,i)=>current.moves[i]===g.moves[i]) ? timeline347 : [];
+    const game=new Chess(common.at(-1)?.after);
+    timeline347=common.concat(g.moves.slice(common.length).map(move=>game.move(move)));
+  }
+  const end=cursor347??timeline347.length;
+  const last=timeline347[end-1];
+  const chess=new Chess(last?.after);
   renderBoard(el("watchBoard"),chess,last,flip,"Spectator board");
   window.ground233?.(el("watchBoard"),chess,flip,last,{locked:true});
   const moves=el("watchHistory");
   if(updateHistory){
-    if(end===g.moves.length)timeline347=chess.history({verbose:true});
-    else{
-      const game=new Chess();
-      timeline347=g.moves.map(u=>game.move(u));
-    }
     const focus=moves.contains(document.activeElement)?document.activeElement.dataset.ply:null;
     const oldTop=moves.scrollTop;
     const parts=[];

@@ -64,23 +64,24 @@ function updateMessages266(peers) {
   if(view!=="circle")return;
   const roster=cards.querySelector(".roster266"),extra=cards.querySelector(".extra266");
   if(!roster || !extra)return;
-  filter347();
   // The standard social list is capped. Never show a badge for an unread
   // conversation that can't be reached even on a large account.
   const listed=new Set([...roster.querySelectorAll("[data-handle266]")].map(r=>r.dataset.handle266));
   const missing=[...peers.values()].filter(p=>p.unread>0 && !listed.has(p.handle));
   const key=JSON.stringify(missing.map(p=>p.handle));
-  if(extra.dataset.key===key)return;
+  if(extra.dataset.key===key)return filter347();
   extra.dataset.key=key;
   extra.hidden=!missing.length;
   extra.replaceChildren();
-  if(!missing.length)return;
+  if(!missing.length)return filter347();
   add(extra,"h3","More unread conversations");
   for(const p of missing){
     const line=row(extra);
     add(line,"strong",p.handle);
+    line.dataset.handle266=p.handle;
     direct266.attach(line,p.handle);
   }
+  filter347();
 }
 const direct266=friendMessages266({
   onCounts:updateMessages266,
@@ -266,21 +267,23 @@ async function friends() {
       empty.setAttribute("role","status");
       empty.hidden=true;
       find.oninput=filter347=()=>{
-        const counts=[friends266.length,friends266.filter(p=>p.online).length,
-          friends266.filter(p=>counts266.get(p.handle)?.unread>0).length];
+        const overflow=extra.querySelectorAll("[data-handle266]");
+        const counts=[friends266.length+overflow.length,friends266.filter(p=>p.online).length,
+          friends266.filter(p=>counts266.get(p.handle)?.unread>0).length+overflow.length];
         tabs.forEach((tab,i)=>{
           tab.textContent=choices[i]+" · "+counts[i];
           tab.setAttribute("aria-pressed",String(selected===choices[i]));
         });
         const query=find.value.trim().toLowerCase();
         let shown=0;
-        for(const item of roster.querySelectorAll("[data-handle266]")){
+        for(const item of cards.querySelectorAll("[data-handle266]")){
           const handle=item.dataset.handle266;
           item.hidden=!handle.toLowerCase().includes(query) ||
             (selected==="Online" && item.dataset.online347!=="yes") ||
             (selected==="Unread" && !counts266.get(handle)?.unread);
           if(!item.hidden)shown++;
         }
+        extra.hidden=![...overflow].some(item=>!item.hidden);
         empty.hidden=shown>0;
       };
     }
@@ -344,7 +347,6 @@ async function friends() {
         );
       }
     }
-    filter347();
     cards.append(options);
     updateMessages266(counts266);
   } catch (e) {
