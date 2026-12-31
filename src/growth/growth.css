@@ -17,6 +17,7 @@
 .growth-games{overflow:auto;max-height:min(34dvh,20rem);overscroll-behavior:contain}
 .growth-games button {width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:.6rem;align-items:center;text-align:left;margin:0 0 .35rem;font-size:.86rem;overflow-wrap:anywhere}
 .growth-games button[data-result=Loss] {border-left:4px solid #ff9c7f;background:#39251f;color:#ffceb4}
+.growth-games button span{color:inherit}
 .growth-games button span:last-child{font-weight:750;text-decoration:underline}
 .growth textarea{resize:vertical}
 button.growth-paste{margin:.55rem 0}

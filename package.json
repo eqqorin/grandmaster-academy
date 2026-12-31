@@ -15,6 +15,7 @@
     "generate:training": "node engine-core/scripts/generate_dataset.mjs",
     "export:training": "node tools/export-training-data.mjs",
     "tune:engine": "cargo run --release --manifest-path engine-core/Cargo.toml --locked --bin texel_tune --",
-    "generate-guides": "node scripts/generate-guides.mjs && node tools/public-routes.mjs"
+    "generate-guides": "node scripts/generate-guides.mjs && node tools/public-routes.mjs",
+    "test:growth": "node --test tests/growth.mjs && node tests/growth-db.mjs && node tests/growth-web.cjs"
   }
 }

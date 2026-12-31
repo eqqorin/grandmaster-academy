@@ -9,7 +9,7 @@ export async function readyBoard() {
       css.rel = 'stylesheet'; css.href = '/assets/ground233.css?v=234';
       document.head.append(css);
       await import('../../board-colors.js?v=234');
-      await import('../../pieces.js?v=318');
+      if (!window.academyPiece) await import('../../pieces.js?v=318');
       await import('../../assets/ground233.js?v=328');
     })();
     await assets;
@@ -81,6 +81,7 @@ export function practice(host, fen, {bot='Academy Guide', onSave, goal='', first
     surface.show(game,last,over || game.turn() !== side);
     moves.textContent = game.history().join('  ');
     if (over) {
+      terminate();
       const saved = game.isDraw() || game.turn() !== side;
       status.textContent = game.isDraw() ? 'Draw.' : saved ? 'Checkmate. You won!' : 'Checkmate. Try a different line.';
       if (saved) onSave?.();

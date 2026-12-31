@@ -18,7 +18,7 @@ export function install(input, mode, side = () => undefined) {
     input.dispatchEvent(new Event('input',{bubbles:true}));
     try {
       const {openGame} = await import('./review.js');
-      if (!window.inMatch && input.isConnected && !input.disabled) await openGame(game,retry);
+      if (!window.inMatch && input.isConnected && !input.disabled && (!modal || modal.open)) await openGame(game,retry);
     } catch { host.querySelector('small').textContent = 'Could not open the engine. Check your connection and retry.'; }
   }
   const reset = mountImporter(host, mode, (game,retry) => {
@@ -33,6 +33,10 @@ export function install(input, mode, side = () => undefined) {
   paste.onclick = () => launch({pgn:input.value,side:side()},mode());
   const modal = input.closest('dialog');
   if (modal) new MutationObserver(update).observe(modal,{attributes:true,attributeFilter:['open']});
+  else if (input.id === 'reviewPGN') {
+    window.addEventListener('visit',update);
+    window.addEventListener('liveStart',reset);
+  }
   update();
 }
 

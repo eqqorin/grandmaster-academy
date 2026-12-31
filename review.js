@@ -814,6 +814,7 @@
   E("trainingSide").addEventListener("change", () => {
     flipped = E("trainingSide").value === "b";
     if (chosen >= 0) board(rows[chosen]);
+    attachPublicShare();
     refreshReport();
   });
   E("first71").onclick = () => {
@@ -1358,21 +1359,24 @@
     if(side!=="w"&&side!=="b")return;
     window.dispatchEvent(new CustomEvent("completed246",{detail:{rows,side,cached,depth:analyzedDepth,elo:headers[side==="w"?"WhiteElo":"BlackElo"],result:headers.Result,engine:analyzedEngine}}));
   }
+  function attachPublicShare() {
+    if (temporary || !complete) return;
+    publicShare?.remove();
+    const source = rows, side = E("trainingSide").value, pgn = input.value;
+    import("./src/growth/memberReview.js").then(({memberShare}) => {
+      if (rows !== source || !complete || window.inMatch || side !== E("trainingSide").value || input.value !== pgn) return;
+      publicShare?.remove();
+      publicShare = memberShare(pgn,source,side,analyzedEngine,
+        r=>commentary(r,"played",-1,side,ChessRules));
+      E("reviewStatus").after(publicShare);
+    }).catch(()=>{});
+  }
   function finish(cached,onlineId) {
     report204(onlineId);
     saveReview250(cached);
       complete = true;
       if (!temporary && !cached) import("./src/growth/funnelTracker.js").then(m=>m.track("review_completed")).catch(()=>{});
-      if (!temporary) {
-        const source = rows, side = E("trainingSide").value, pgn = input.value;
-        publicShare?.remove();
-        import("./src/growth/memberReview.js").then(({memberShare}) => {
-          if (rows !== source || !complete || window.inMatch || side !== E("trainingSide").value) return;
-          publicShare = memberShare(pgn,source,side,analyzedEngine,
-            r=>commentary(r,"played",-1,side,ChessRules));
-          E("reviewStatus").after(publicShare);
-        }).catch(()=>{});
-      }
+      attachPublicShare();
       refreshVoice?.(true);
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();

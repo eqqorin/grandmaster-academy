@@ -31,8 +31,11 @@ export async function handle(req:Request) {
     if (!Array.isArray(pairs) || !pairs.length || pairs.length > 3 ||
         !pairs.every(p=>Array.isArray(p) && p.length === 2 && p.every(s=>typeof s === "string" && san.test(s)))) return reply(400);
     // PostgREST validates the member JWT and atomically reserves a daily call.
+    const keys = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
+    const apikey = (keys && JSON.parse(keys).default) || Deno.env.get("SUPABASE_ANON_KEY");
+    if (!apikey) return reply(503);
     const quota = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/rpc/reserve_review_coach",{
-      method:"POST",headers:{authorization,apikey:Deno.env.get("SUPABASE_ANON_KEY")!,"Content-Type":"application/json"},
+      method:"POST",headers:{authorization,apikey,"Content-Type":"application/json"},
       body:"{}",signal:AbortSignal.timeout(5000)
     });
     if (!quota.ok) return reply(403);

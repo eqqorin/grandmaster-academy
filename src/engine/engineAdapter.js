@@ -1,6 +1,9 @@
 import '../../gm-stockfish.js';
 import { Chess } from '../../assets/chess.mjs';
 
+import {legalPosition} from '../../engine140.js';
+import {analysisInfo, verifyGroup} from './variations.js';
+
 export const GMA = 'gma-engine-v0.4';
 export const STOCKFISH = 'stockfish';
 const SF_FILE = new URL('../../assets/sf19/stockfish-19-lite-single.js', import.meta.url);
@@ -140,10 +143,8 @@ export async function perftBench(fen, depth) {
 }
 
 export default { init, analyzePosition, getMoveForRating, perftBench, terminate };
-// Share the site's queued Worker, visibility handling and mobile limits.
-import {legalPosition} from '../../engine140.js';
-import {analysisInfo, verifyGroup} from './variations.js';
 
+// Share the site's queued Worker, visibility handling and mobile limits.
 const clamp = (n, min, max, fallback) =>
   Number.isFinite(+n) ? Math.max(min, Math.min(max, Math.trunc(+n))) : fallback;
 const stopped = () => new DOMException('Stopped', 'AbortError');
