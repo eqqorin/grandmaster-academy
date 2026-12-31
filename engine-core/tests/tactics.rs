@@ -128,3 +128,17 @@ fn terminal_positions_and_invalid_input() {
     assert!(search(fen, &[], 65, 0).is_err());
     assert!(search(fen, &["bad history"], 1, 0).is_err());
 }
+
+#[test]
+fn philidors_legacy_sacrifices_the_queen_for_smothered_mate() {
+    let fen = "5rk1/5Npp/8/3Q4/8/8/8/6K1 w - - 0 1";
+    let r = assert_mate(fen, 6, 3, "f7h6");
+    assert_eq!(r.pv, ["f7h6", "g8h8", "d5g8", "f8g8", "h6f7"]);
+    let mut b = Board::from_fen(fen).expect("valid smothered mate fixture");
+    for (ply, mv) in r.pv.iter().enumerate() {
+        if ply % 2 == 1 {
+            assert_eq!(b.perft(1), 1, "forced reply at ply {ply}");
+        }
+        play(&mut b, mv);
+    }
+}

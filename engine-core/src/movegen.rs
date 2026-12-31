@@ -1,101 +1,12 @@
 mod swaps;
-use crate::{board::*, Move};
-
-const DIR: [(i32, i32); 8] = [
-    (1, 0),
-    (-1, 0),
-    (0, 1),
-    (0, -1),
-    (1, 1),
-    (-1, 1),
-    (1, -1),
-    (-1, -1),
-];
-const KNIGHT: [(i32, i32); 8] = [
-    (1, 2),
-    (1, -2),
-    (-1, 2),
-    (-1, -2),
-    (2, 1),
-    (2, -1),
-    (-2, 1),
-    (-2, -1),
-];
-const fn step(i: usize, d: (i32, i32)) -> Option<usize> {
-    let x = (i % 8) as i32 + d.0;
-    let y = (i / 8) as i32 + d.1;
-    if x >= 0 && x < 8 && y >= 0 && y < 8 {
-        Some((8 * y + x) as usize)
-    } else {
-        None
-    }
-}
-const fn jumps(ds: &[(i32, i32)]) -> [u64; 64] {
-    let mut table = [0; 64];
-    let mut i = 0;
-    while i < 64 {
-        let mut n = 0;
-        while n < ds.len() {
-            if let Some(j) = step(i, ds[n]) {
-                table[i] |= 1 << j
-            }
-            n += 1;
-        }
-        i += 1;
-    }
-    table
-}
-static PAWNS: [[u64; 64]; 2] = [jumps(&[(1, 1), (-1, 1)]), jumps(&[(1, -1), (-1, -1)])];
-static KINGS: [u64; 64] = jumps(&DIR);
-static KNIGHTS: [u64; 64] = jumps(&KNIGHT);
-static RAYS: [[u64; 64]; 8] = {
-    let mut rays = [[0; 64]; 8];
-    let mut d = 0;
-    while d < 8 {
-        let mut i = 0;
-        while i < 64 {
-            let mut j = i;
-            while let Some(k) = step(j, DIR[d]) {
-                rays[d][i] |= 1 << k;
-                j = k
-            }
-            i += 1;
-        }
-        d += 1;
-    }
-    rays
+pub(crate) use crate::attacks::attacks;
+use crate::{
+    attacks::{slides, KINGS, KNIGHTS, PAWNS, RAYS},
+    board::*,
+    Move,
 };
-#[inline]
-fn slides(i: usize, occ: u64, dirs: std::ops::Range<usize>) -> u64 {
-    let mut mask = 0;
-    for d in dirs {
-        let ray = RAYS[d][i];
-        let blockers = ray & occ;
-        mask |= if blockers == 0 {
-            ray
-        } else {
-            let nearest = if matches!(d, 0 | 2 | 4 | 5) {
-                blockers.trailing_zeros()
-            } else {
-                63 - blockers.leading_zeros()
-            };
-            ray ^ RAYS[d][nearest as usize]
-        }
-    }
-    mask
-}
-/// Non-pawn attack mask, including the first blocker.
-#[inline]
-pub(crate) fn attacks(kind: usize, from: usize, occ: u64) -> u64 {
-    match kind {
-        N => KNIGHTS[from],
-        B => slides(from, occ, 4..8),
-        R => slides(from, occ, 0..4),
-        Q => slides(from, occ, 0..8),
-        _ => KINGS[from],
-    }
-}
 
+#[inline(always)]
 pub(crate) fn pop(bits: &mut u64) -> usize {
     let i = bits.trailing_zeros();
     *bits &= *bits - 1;
@@ -112,7 +23,7 @@ pub(crate) struct QuietChecks {
 impl QuietChecks {
     pub(crate) fn new(b: &Board) -> Self {
         let king = b.pieces[1 - b.side][K].trailing_zeros() as usize;
-        let occ = b.occ[0] | b.occ[1];
+        let occ = b.occupied();
         let diagonal = slides(king, occ, 4..8);
         let straight = slides(king, occ, 0..4);
         Self {
@@ -138,7 +49,7 @@ impl Board {
     /// Rebuilding the rays after a swap uncovers sliders behind the attacker.
     pub(crate) fn attackers_to(&self, sq: usize) -> [u64; 6] {
         let p = &self.pieces[self.side];
-        let occ = self.occ[0] | self.occ[1];
+        let occ = self.occupied();
         let diagonal = slides(sq, occ, 4..8);
         let straight = slides(sq, occ, 0..4);
         [
@@ -153,7 +64,7 @@ impl Board {
 
     fn attacked(&self, i: usize, by: usize) -> bool {
         let p = &self.pieces[by];
-        let occ = self.occ[0] | self.occ[1];
+        let occ = self.occupied();
         PAWNS[1 - by][i] & p[P] != 0
             || KNIGHTS[i] & p[N] != 0
             || KINGS[i] & p[K] != 0
@@ -193,7 +104,7 @@ impl Board {
     pub(crate) fn free_push(&self) -> bool {
         let us = &self.pieces[self.side];
         let k = us[K].trailing_zeros() as usize;
-        let empty = !(self.occ[0] | self.occ[1]);
+        let empty = !self.occupied();
         let available = if self.side == 0 {
             empty >> 8
         } else {
@@ -212,7 +123,7 @@ impl Board {
     pub(crate) fn generate(&self, tactical: bool, mut emit: impl FnMut(Move)) {
         let c = self.side;
         let enemy = 1 - c;
-        let occ = self.occ[c] | self.occ[enemy];
+        let occ = self.occupied();
         let allowed = !(self.occ[c] | self.pieces[enemy][K]);
         for kind in 0..6 {
             let mut sources = self.pieces[c][kind];
@@ -349,5 +260,38 @@ mod quiet_tests {
             });
         }
         assert!(count > 100 && skipped > 1000);
+    }
+}
+
+#[cfg(test)]
+mod perft_tests {
+    use super::*;
+
+    // One ply beyond tests/perft.rs. Reference positions 1 and 2 at
+    // https://www.chessprogramming.org/Perft_Results
+    #[test]
+    fn deep_reference_positions() -> Result<(), &'static str> {
+        for (fen, depth, expected) in [
+            (
+                "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                6,
+                119_060_324,
+            ),
+            (
+                "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+                5,
+                193_690_690,
+            ),
+        ] {
+            let mut board = Board::from_fen(fen)?;
+            let original = board;
+            let nodes = board.perft(depth);
+            if nodes != expected {
+                board.children(|mv, child| eprintln!("{}: {}", mv.uci(), child.perft(depth - 1)));
+            }
+            assert_eq!(nodes, expected, "{fen} at depth {depth}");
+            assert_eq!(board, original);
+        }
+        Ok(())
     }
 }

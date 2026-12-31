@@ -1,3 +1,4 @@
+mod attacks;
 mod board;
 pub mod book;
 pub mod eval;
