@@ -40,10 +40,22 @@ for (const engine of [chromium, webkit]) {
     await page.locator('#reset').click()
     for(const [width,height] of [[390,844],[1440,900]]){
       await page.setViewportSize({width,height})
+      await page.evaluate(()=>{
+        window.events346=[]
+        for(const name of ['pointerdown','pointerup','pointercancel','click']){
+          document.addEventListener(name,e=>window.events346.push([name,e.detail,e.target.dataset.square,e.clientX,e.clientY]),{capture:true,once:true})
+        }
+      })
       const square=page.locator('#board [data-square="d2"]')
       if(width===390)await square.tap()
       else await square.click()
-      await page.locator('#board [data-square="d4"].dest').waitFor({timeout:4000})
+      const selected=await page.evaluate(()=>({
+        events:window.events346,selection:document.querySelector('#board .selected')?.dataset.square,
+        moves:Array.from(document.querySelectorAll('#board .dest'),n=>n.dataset.square),
+        note:document.querySelector('#announcement').textContent
+      }))
+      console.log(engine.name(),width,JSON.stringify(selected))
+      assert.ok(selected.moves.includes("d4"))
       await page.locator('#reset').click()
     }
     for (const tab of ['lobby','puzzle']) {
