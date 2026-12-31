@@ -880,3 +880,26 @@ body.gm-member.member94[data-ui] #adminPanel #publicInbox291 summary {
   .pace232[aria-label="Blitz"] {--pace:"Blitz"}
   .pace232[aria-label="Rapid"] {--pace:"Rapid"}
 }
+
+/* Keep common destinations in the same menu, with a single suggested first stop. */
+body.gm-member.member94[data-ui] #tools62 #nav:not(.searching349) button[data-hint349]:not([hidden]){
+ grid-column:1/-1;flex-wrap:wrap;min-height:48px;
+ border:1px solid var(--ui-line)!important;border-radius:10px;
+ color:var(--ui-text)!important;background:var(--control78)!important
+}
+body.gm-member.member94[data-ui] #tools62 #nav:not(.searching349) button[data-hint349]::after{
+ content:attr(data-hint349);font:600 13px/1.35 var(--gm-sans);color:var(--ui-accent);margin-inline-start:auto
+}
+body.gm-member.member94[data-ui] #tools62 #nav .toolRows66 button:not([hidden]){
+ min-height:44px;overflow-wrap:anywhere;white-space:normal;min-width:0
+}
+body.gm-member.member94[data-ui] main>section:not(#online,#arena,#train,#gameReview) > :is(h1,h2),
+body.gm-member.member94[data-ui] main>section :is(.heading78,.head79) :is(h2,h3){
+ text-wrap:balance;overflow-wrap:anywhere;line-height:1.18
+}
+body.gm-member.member94[data-ui] main>section:not(#online,#arena,#train,#gameReview) > p,
+body.gm-member.member94[data-ui] main :is(#welcome84,#homePlan84,#support,.feature66) > p{
+ max-width:65ch;line-height:1.55;text-wrap:pretty
+}
+body.gm-member.member94[data-ui] main :is(#welcome84,#homePlan84) :is(button,select){min-height:44px}
+body.gm-member.member94[data-ui] main :is(#welcome84,#homePlan84) .line84{gap:8px}

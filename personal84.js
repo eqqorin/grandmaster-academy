@@ -189,6 +189,8 @@ function bot(){
 window.academyGuide84=()=>get("rating") || el("layout84").value!=="auto" ? guide():null;
 function home(){
   const t=tier(),intro=get("intro",false);
+  const greeting=el("me78")?.querySelector(".welcome206");
+  if(greeting)greeting.textContent=intro?"Welcome":"Welcome back";
   el("welcome84").hidden=!intro;el("homePlan84").hidden=intro;
   if(intro){
     el("want84").value=el("goal84").value;

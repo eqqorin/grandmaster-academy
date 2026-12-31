@@ -309,3 +309,35 @@ body #access90 #authTitle90 {font-size:clamp(22px,6vw,30px);text-wrap:balance}
   }
   body #appearance233[open] label.mute233 input {background-color:#322e26}
 }
+
+/* Shared reading layout and one starting point in the Learn menu. */
+body.gm-public header .headerrow #nav .learnFirst349[hidden]{display:none!important}
+body.gm-public header .headerrow #nav .learnFirst349:not([hidden]){
+  grid-column:1/-1;display:flex;align-items:center;min-height:46px;
+  font-weight:650;color:#f4cd89;border-bottom:1px solid #655137;
+  white-space:normal;line-height:1.35;text-decoration:none
+}
+body.gm-public header .headerrow #nav .more a{min-height:44px;box-sizing:border-box}
+body.gm-public main :is(h1,h2,h3){text-wrap:balance;overflow-wrap:anywhere}
+body.gm-public:not(.page201,.reader134) main>.lead {
+  padding-block:clamp(24px,4vw,52px);background-color:#14120f;
+  box-shadow:0 0 0 100vmax #14120f
+}
+body.gm-public main>.lead h1,body.gm-public.gm-guide main .mast h1{
+  font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:-.035em;margin-block:12px
+}
+body.gm-public main>.lead p,body.gm-public main :is(.story269,.addition269,article)>p,
+body.gm-public.gm-guide main .mast p{
+  max-width:65ch;line-height:1.6;text-wrap:pretty
+}
+body.gm-public main :is(.next323,.help323){
+  border-radius:12px;box-shadow:none;padding:clamp(14px,2.5vw,22px);margin-block:20px
+}
+body.gm-public main :is(.practice291,.next323) a{min-height:44px}
+@media(max-width:720px){
+  body.gm-public:not(.page201,.reader134) main>.lead{
+    padding:24px 0;background-image:none
+  }
+  body.gm-public:not(.page201,.reader134) main>.lead::before{background:none}
+  body.gm-public main>.lead p{font-size:1.05rem}
+}

@@ -51,3 +51,15 @@
   if ('serviceWorker' in navigator)
     navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {})
 })()
+
+// Keep the public lesson shortcut local to this tab. No game, account or URL parameters.
+window.addEventListener('pageshow', () => {
+  const link = document.getElementById('learnFirst349')
+  if (!link || window.quickLeaving) return
+  try {
+    const path = sessionStorage.getItem('gm-last-reading349:guest') || ''
+    const recent = /^\/(lessons|study-room)\/[a-z0-9-]+\/$/.test(path)
+    link.href = recent ? path : '/beginner-chess-lessons/'
+    link.textContent = recent ? 'Reopen last lesson' : 'New to chess? Start here'
+  } catch { /* The first lesson is always available. */ }
+})
