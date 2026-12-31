@@ -246,7 +246,9 @@ test('Quick Play is the public root and its scripts are available offline', asyn
   const {send,installed}=make();
   await send('install');
   const publicHome=read('index.html');
-  assert.equal((publicHome.match(/<section\s/g)||[]).length,3);
+  assert.equal((publicHome.match(/<section\s/g)||[]).length,2);
+  assert.match(publicHome,/id="clocks"/);
+  assert.match(publicHome,/class="study-links"/);
   assert.doesNotMatch(publicHome,/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90|landing86)"/);
   for(const name of ['quick/site.css','quick/dispatch.js','quick/home.js']){
     assert.ok(publicHome.includes(name)&&installed.includes(name),name);

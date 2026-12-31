@@ -23,11 +23,13 @@ module.exports=async function quickPlay(browser){
     await page.locator('#presence').filter({hasText:'Lobby reconnecting'}).waitFor();
     const board=page.locator('#board');
     await board.locator('button').first().waitFor();
-    assert.equal(await page.locator('main > section').count(),3);
+    assert.equal(await page.locator('main > section').count(),2);
     assert.equal(await page.locator('dialog[open],#landing86,#access90,#adminPanel').count(),0);
     assert.equal(await board.locator('button').count(),64);
     assert.equal(await page.locator('[data-time]').count(),3);
-    assert.equal(await page.locator('.tools .tool').count(),3);
+    assert.equal(await page.locator('.study-links .tool').count(),2);
+    assert.equal(await page.locator('.study-links [data-comeback]').count(),1);
+    assert.equal(await page.locator('#clocks #start[data-time="10+0"]').count(),1);
     assert.equal(await page.locator('.paths a').count(),3);
     await page.evaluate(()=>document.fonts.ready.then(()=>true));
     for(const [width,height] of [[360,800],[375,812],[390,844],[430,932],[1440,900]]){
@@ -51,7 +53,7 @@ module.exports=async function quickPlay(browser){
     await page.locator('#puzzle').tap();
     assert.match(await page.locator('#matchTitle').innerText(),/Mate in one/);
     await page.locator('#lobby').tap();
-    await page.locator('.secondary').tap();
+    await page.locator('.study-links [data-review]').tap();
     assert.ok(await page.locator('#review').isVisible());
     await page.keyboard.press('Escape');
     await page.locator('#review').waitFor({state:'hidden'});
@@ -66,7 +68,7 @@ module.exports=async function quickPlay(browser){
     await page.locator('#dismissAccount90').click();
     await page.locator('#start').waitFor();
     assert.deepEqual(errors,[]);
-    console.log('PASS three-section guest root, mobile menu, board, puzzle, review and 13+ return');
+    console.log('PASS club lobby and learning paths, mobile menu, board, puzzle, review and 13+ return');
   }finally{await ctx.close()}
 };
 
