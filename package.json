@@ -9,11 +9,12 @@
   "name": "grandmaster-academy",
   "license": "GPL-3.0-only",
   "scripts": {
-    "build": "npm run build:engine && esbuild ground233.js ground233.css --bundle --minify --outdir=assets --legal-comments=inline && esbuild guest-auth291.js --bundle --minify --format=esm --outfile=assets/guest-auth291.js --legal-comments=inline && node tools/public-routes.mjs",
+    "build": "npm run build:engine && esbuild ground233.js ground233.css --bundle --minify --outdir=assets --legal-comments=inline && esbuild guest-auth291.js --bundle --minify --format=esm --outfile=assets/guest-auth291.js --legal-comments=inline && npm run generate-guides",
     "build:engine": "wasm-pack build ./engine-core --target web --release --out-dir ../src/engine/wasm --out-name gma_engine --no-pack --locked && node --test tests/engine-v04.mjs",
     "test:engine": "cargo test --manifest-path engine-core/Cargo.toml --locked && node --test tests/training-export.mjs tests/training-local.mjs",
     "generate:training": "node engine-core/scripts/generate_dataset.mjs",
     "export:training": "node tools/export-training-data.mjs",
-    "tune:engine": "cargo run --release --manifest-path engine-core/Cargo.toml --locked --bin texel_tune --"
+    "tune:engine": "cargo run --release --manifest-path engine-core/Cargo.toml --locked --bin texel_tune --",
+    "generate-guides": "node scripts/generate-guides.mjs && node tools/public-routes.mjs"
   }
 }

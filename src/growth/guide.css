@@ -1,0 +1,44 @@
+@font-face{font-family:Newsreader;src:url('/quick/reader.woff2') format('woff2');font-display:swap}
+@font-face{font-family:DM;src:url('/quick/dm.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 clamp(16px,5vw,68px);max-width:1300px;background:#0d0d0c;color:#f7f3e9;font:17px/1.6 DM,system-ui,sans-serif}
+header,footer,.brand,header nav{display:flex;align-items:center;gap:1.25rem}
+header,footer{padding:1.1rem 0;border-bottom:1px solid #393429;font-size:1rem}
+header{justify-content:space-between;flex-wrap:wrap}
+.brand{font:1.5rem Newsreader,serif;color:#fff6e2;gap:.55rem}
+a,summary,span,strong{color:#eec880}
+a{text-decoration:none}
+a:hover,summary:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:3px solid #f3c66c;outline-offset:3px}
+article{display:grid;grid-template-columns:1fr minmax(370px,46%);gap:0 clamp(2rem,5vw,5rem);padding:2.4rem 0}
+article>*{min-width:0}
+.lead>span{font:bold .8rem DM,system-ui;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font:normal clamp(2.5rem,5vw,4.8rem)/1.04 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:1.1rem 0}
+h2,.growth h2{font:normal 1.85rem/1.1 Newsreader,Georgia,serif;margin-top:2rem}
+.growth h2{margin:.5rem 0 1rem}
+h2 span{display:inline-block;font:600 .88rem DM;letter-spacing:.1em;vertical-align:middle;margin-right:8px}
+p{color:#d1ccc2;margin:.6rem 0 1rem}
+.lead p{font-size:1.14rem}
+.growth-panel{grid-area:1/2/3/3;align-self:start;background:#191815;box-shadow:0 10px 35px #0005}
+.growth-panel .growth-frame{width:min(100%,55dvh)}
+.growth-panel .growth-controls{justify-content:space-between}
+.growth-panel details{padding-top:1rem;border-top:1px solid #4a4130}
+summary{cursor:pointer}
+aside{margin:2rem 0;padding:1.2rem;background:#201e18;border-left:3px solid #eac882}
+aside p{margin:.5rem 0 0}
+main>nav{display:grid;gap:.75rem;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #393429;padding-bottom:2rem}
+main>nav h2{grid-column:1/-1}
+footer{border-top:1px solid #393429;border-bottom:0}
+@media(min-width:901px) and (min-height:850px){.growth-panel{position:sticky;top:1rem}}
+@media(max-width:900px){
+ article{display:block;padding-top:1.5rem}
+ .growth-panel{max-width:550px;margin:1.5rem auto}
+ .lead p{font-size:1rem}
+}
+@media(max-width:540px){
+ header{gap:10px;font-size:.85rem}
+ header nav{gap:.75rem}
+ .brand{font-size:1.2rem}
+ main>nav{grid-template-columns:1fr}
+ h1{font-size:2.35rem}
+}

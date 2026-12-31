@@ -1,0 +1,87 @@
+[
+  {
+    "slug":"beat-the-london-system",
+    "title":"How to Beat the London System",
+    "topic":"Opening strategy",
+    "level":"Intermediate",
+    "description":"Play Black against the London System. Learn when to challenge d4, how to pressure b2, and why an early queen raid can cost time.",
+    "fen":"rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+    "goal":"Challenge White’s center before the knight reaches d2.",
+    "intro":"After 1.d4 d5 2.Bf4 Nf6 3.e3, White is ready to build a triangle with c3. Black can make White decide how to defend d4 before the setup is complete.",
+    "steps":[
+      ["Ask a question on d4","Play 3…c5. A pawn attacks d4 immediately, and the queen can use the diagonal from d8 to b6. Moving the c-pawn first also keeps the c6 square available for the knight."],
+      ["Notice what the bishop left behind","The bishop on f4 used to defend b2. If White plays c3 and Nf3, …Qb6 can pressure b2. Look for Qb3 before taking the pawn. A queen trade or a tempo against your queen may change the decision."],
+      ["Make the next move count","If White captures on c5, check whether …e6 followed by …Bxc5 recovers the pawn while developing. Against a quiet setup, bring out the queenside knight and finish development."]
+    ],
+    "line":["c5","c3","Nc6","Nf3","Qb6"],
+    "test":"After White plays c3, which two squares could your queen attack from b6? Trace the diagonal to d4 and the b-file toward b2."
+  },
+  {
+    "slug":"lucena-rook-endgame",
+    "title":"The Lucena Rook Endgame",
+    "topic":"Rook endings",
+    "level":"Advanced",
+    "description":"Build the Lucena bridge in a rook ending. Practice lifting the rook to the fourth rank, escaping checks and promoting the d-pawn.",
+    "fen":"3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
+    "goal":"Lift the rook to the rank where it can block checks later.",
+    "intro":"Your pawn is one step from promotion. Your king occupies the promotion square, and Black’s rook is ready to check it from behind. The winning idea is to prepare shelter before the king walks out.",
+    "steps":[
+      ["Keep the enemy king away","The rook on f1 cuts the black king off from the d-pawn. A move along the f-file preserves this barrier. Try Rf4 and look at the route from f4 to d4."],
+      ["Lead the checks toward your rook","After …Rc1, step out with Ke7. If …Re1+ follows, Kd6 guards the pawn. After …Rd1+, Ke6 keeps the pawn protected. Follow the checks one square at a time."],
+      ["Finish the bridge","In the example line, …Re1+ lets the king reach d5. Against …Rd1+, put the rook on d4. The king guards the blocking rook. If Black exchanges rooks, Kxd4 leaves the pawn ready to promote."]
+    ],
+    "line":["Rf4","Rc1","Ke7","Re1+","Kd6","Rd1+","Ke6","Re1+","Kd5","Rd1+","Rd4"],
+    "test":"Why is d4 safe at the end of this line? Point to the white piece that can recapture if Black takes the rook."
+  },
+  {
+    "slug":"italian-game-tactical-traps",
+    "title":"Italian Game Tactical Traps",
+    "topic":"Opening tactics",
+    "level":"Intermediate",
+    "description":"Find Légal’s mate in the Italian Game. Calculate the two forcing moves after Black takes the queen and learn when a pin can be broken.",
+    "fen":"r2qkbnr/ppp2ppp/2np4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+    "goal":"White’s queen is gone. Find mate in two.",
+    "intro":"The moves 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 5.Nxe5 Bxd1 lead to this position. Black took the queen. White has two knights and a bishop close enough to finish the game.",
+    "steps":[
+      ["Start with a check","The bishop on c4 points at f7. The knight on e5 also attacks f7, so the king cannot capture a bishop that lands there."],
+      ["Cover the flight squares","After Bxf7+ the king must move to e7. The knight on c3 can check from d5. The bishop covers e8 and e6, and the knight on e5 covers d7 and f7."],
+      ["Check the earlier defense","This is a pattern to recognize when Black grabs the queen. Before sacrificing material in your own game, calculate …Nxe5 instead of …Bxd1. Black does not have to accept the offer."]
+    ],
+    "line":["Bxf7+","Ke7","Nd5#"],
+    "test":"Reset the board. Before giving the first check, identify the piece that prevents …Kxf7."
+  },
+  {
+    "slug":"back-rank-mate-patterns",
+    "title":"Back-Rank Mate Patterns",
+    "topic":"Tactics",
+    "level":"Beginner",
+    "description":"Spot a back-rank checkmate with a rook. Count escape squares, look for blocks and solve the position on an interactive chessboard.",
+    "fen":"6k1/5ppp/8/8/8/8/1q3PPP/4R1K1 w - - 0 1",
+    "goal":"White to move. Find a rook check that ends the game.",
+    "intro":"Black has a queen against a rook. The king on g8 has a more immediate problem. Its own pawns fill the three squares directly in front of it.",
+    "steps":[
+      ["Count the exits","The pawns on f7, g7 and h7 prevent the king from stepping forward. That leaves only f8 and h8. A rook checking along the eighth rank also covers both exits."],
+      ["Check the entire file","Follow the e-file from e1 to e8. No piece blocks the rook’s path. On e8 the rook checks along the rank, and Black’s king is too far away to capture it."],
+      ["Give the defender a turn","Could the queen on b2 capture the rook or block on f8? Trace its diagonals. The queen cannot do either, so Re8 is mate. In your own games, look for chances to create a safe escape square before this happens."]
+    ],
+    "line":["Re8#"],
+    "test":"Imagine the black h-pawn on h6. After the same rook check, which new escape square could the king use?"
+  },
+  {
+    "slug":"king-and-pawn-opposition",
+    "title":"King and Pawn Opposition",
+    "topic":"Pawn endings",
+    "level":"Beginner",
+    "description":"Practice direct opposition in a king and pawn ending. Use the king to reach a key square, protect the pawn and decide when to advance.",
+    "fen":"8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+    "goal":"Take the opposition with White and escort the e-pawn.",
+    "intro":"White’s king stands in front of the pawn, one file to the left. Bring the two kings onto the same file with one empty square between them and give Black the move.",
+    "steps":[
+      ["Take the opposition","Ke5 puts e6 between the kings. Black cannot move onto e6 because the white king controls it. A king move to the side lets White advance on the other side."],
+      ["Enter a key square","For a white pawn on e4, the key squares are d6, e6 and f6. If Black moves to d7, walk to f6. Your king now controls an approach to the promotion square."],
+      ["Keep the king in front","After …Ke8, play Ke6. The pawn can catch up once the king has made room. If you rush the pawn, check whether the defender can stand directly in its path and force a draw."]
+    ],
+    "line":["Ke5","Kd7","Kf6","Ke8","Ke6"],
+    "test":"If Black steps to f7 instead of d7, which key square should White enter? Try walking to d6."
+  }
+]
