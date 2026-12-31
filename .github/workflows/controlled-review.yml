@@ -1,0 +1,40 @@
+name: Controlled fair play benchmark
+on:
+  push:
+    branches: [codex/fair-review-qa-1230]
+    paths: ['tests/controlled-review.mjs', '.github/workflows/controlled-review.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load controlled games only
+        run: |
+          pip install -q 'datasets>=4,<5'
+          python - <<'PY'
+          from datasets import load_dataset
+          import os,json
+          data=load_dataset('artemlepin/chess-fraud','chess_fraud',split='full',revision='bd2804f268bf07c306217929db9b8dda5803392b')
+          keep='tournament_id game_id player_id player_color half_move move_player is_cheating_player_game player_hint_shown is_cheating_move'.split()
+          with open(os.environ['RUNNER_TEMP']+'/rows.json','w') as f: json.dump(data.select_columns(keep).to_list(),f)
+          PY
+      - name: Validate game records and separate labels
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
+          node supabase/worker129/build.mjs
+          node tests/controlled-review.mjs prepare
+      - name: Blind Stockfish analysis
+        run: seq 0 3 | xargs -P4 -n1 node tests/controlled-review.mjs scan
+      - name: Evaluate repository SQL against labels
+        run: node tests/controlled-review.mjs report
