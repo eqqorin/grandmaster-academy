@@ -164,9 +164,15 @@ if (document.body.classList.contains('gm-public') && !document.body.classList.co
   const more=directory?.querySelector('.more');
   const group=more?.querySelector('div');
   const destinations=[];
+  const first=document.createElement("a");
+  first.className="learnFirst349";
+  let recorded=false;
   if(group){
     const old=Array.from(directory.querySelectorAll(':scope > a'));
-    group.prepend(...old);
+    group.prepend(first,...old);
+    for(const link of group.querySelectorAll("a[href]")){
+      if(link.pathname===location.pathname)link.setAttribute("aria-current","page");
+    }
     more.querySelector('summary').textContent='Learn';
     for(const name of ['Play','Puzzles','Game Review']){
       const a=document.createElement('a');
@@ -176,17 +182,33 @@ if (document.body.classList.contains('gm-public') && !document.body.classList.co
     }
   }
   function refreshNavigation() {
-    let member = false;
+    let member = false, reader = 'guest';
     try {
       const session = storedSession291();
       member = Boolean(session?.user?.id && !session.user.is_anonymous && session.access_token &&
         session.refresh_token && (!session.expires_at || session.expires_at > Date.now()/1000));
+      if(member)reader=session.user.id;
     } catch { /* Storage unavailable. Leave public links usable. */ }
+    if(group){
+      const key='gm-last-reading349:'+reader;
+      const lesson=/^\/(lessons|study-room)\/[a-z0-9-]+\/$/;
+      const here=location.pathname.replace(/index\.html$/,'');
+      let recent='';
+      try{
+        if(!recorded&&lesson.test(here))sessionStorage.setItem(key,here);
+        recent=sessionStorage.getItem(key)||'';
+      }catch{ /* Reading does not require storage. */ }
+      recorded=true;
+      const reopen=lesson.test(recent)&&recent!==here;
+      first.href=reopen?recent:member?'/?go=coach':'/beginner-chess-lessons/';
+      first.textContent=reopen?'Reopen last lesson':member?'My Coach':'New to chess? Start here';
+      first.hidden=first.pathname===here&&!first.search;
+    }
     for (const {link, href, text} of links) {
       const review = href.includes('next=gameReview');
       const account = href.startsWith('/?account=');
       link.setAttribute('href', !member ? href : review ? '/?go=gameReview' : account ? '/' : '/?go=online');
-      link.textContent = !member ? text : review ? 'Open Game Review' : account ? 'Dashboard' : 'Play online';
+      link.textContent = !member ? (link.classList.contains('join')?'Join free':text) : review ? 'Open Game Review' : account ? 'Dashboard' : 'Play online';
     }
     const routes=member ? ['/?go=online','/?go=lab','/?go=gameReview'] : ['/#play','/#puzzle','/?quick=review'];
     destinations.forEach((a,i)=>a.setAttribute('href',routes[i]));

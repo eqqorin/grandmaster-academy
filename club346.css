@@ -88,3 +88,21 @@ body #online #match #gameActions > [data-review300] {order:-1;flex-basis:100%}
     body[data-focus84=online] #online #match #boardPanel .premoveBar {grid-row:4;flex-wrap:wrap}
   }
 }
+
+#club346 [data-cup348] {
+  width:100%;margin-top:14px;display:flex;align-items:center;justify-content:space-between;
+  padding:13px 14px;gap:6px;color:#ffedc7;background:linear-gradient(110deg,#372b1a,#201d18);
+}
+#club346 [data-cup348] span {font-weight:500;color:#f6cc80}
+#club346 .inside346[hidden],#club346 [data-count][hidden],#club346 .cup348 [role=status]:empty{display:none!important}
+#club346 .cup348{padding:12px clamp(12px,4vw,20px) 20px;overflow-wrap:anywhere}
+#club346 .cup348 .bar348{display:flex;justify-content:space-between;gap:8px}
+#club346 .cup348 .score348{border:1px solid #765b32;background:linear-gradient(125deg,#342919,#1d1a16);border-radius:14px;padding:15px;margin:12px 0}
+#club346 .cup348 .score348 h3{font:600 23px/1.25 var(--gm-serif,serif);margin:8px 0;color:#ffe2a7}
+#club346 .cup348 .primary348{display:block;background:#f4cf8e;color:#251909;width:100%;margin-top:12px}
+#club346 .cup348 progress{width:100%;accent-color:#f4cf8e;height:10px}
+#club346 .cup348 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#club346 .cup348 :is(th,td){padding:10px 3px;color:inherit;text-align:right;border-bottom:1px solid #4c3e2a}
+#club346 .cup348 :is(th,td):nth-child(2){width:50%;text-align:left;padding-left:10px;overflow-wrap:anywhere}
+#club346 .cup348 th{color:#d9cfbd;font-size:13px}
+#club346 .cup348 .mine348{background:#342919;color:#ffda94}

@@ -1,0 +1,25 @@
+name: Public page layouts
+on:
+  pull_request:
+    paths: [index.html, quick/site.css, quick/dispatch.js, public291.css, support291.js, tests/public349.py, sitemap.xml, .github/workflows/public349.yml]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          python -m http.server 8111 --bind 127.0.0.1 >/tmp/public349.log 2>&1 &
+          python tests/public349.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: club-layouts
+          path: club-*.png
+          retention-days: 5

@@ -520,7 +520,10 @@ async function check(browser,w,homeOnly=false,handoff=null){
       await page.locator('.homeLink77').click();
       await page.setViewportSize({width:w,height:875});await shortcut265.waitFor();
       await page.locator('.royal-bottom [data-destination=study]').click();
-      await page.locator('#tools62 [data-group=Learn][open] [data-page=study]').click();
+      const recent349=page.locator('#tools62 [data-group=Learn][open] [data-page=study]');
+      assert.equal(await recent349.getAttribute('data-hint349'),'Last visited');
+      await fit('Learn menu with recent activity');
+      await recent349.click();
       await btn(hub,'+ New study').waitFor({state:'visible'});
       await page.locator('.homeLink77').click();
       await shortcut265.waitFor();
@@ -805,6 +808,8 @@ async function check(browser,w,homeOnly=false,handoff=null){
       console.log('PASS custom clock reaches matchmaking');
       await page.evaluate(()=>window.page('home'));
       await page.locator('#home:not(.hidden)').waitFor();
+      await require('./cup348.cjs')(page,fit,user.id);
+      await page.setViewportSize({width:1366,height:768});
       direct=true;
       await pollInvites(1);
       const accept=page.locator('#activityOpen').filter({hasText:/TestFriend.*Accept & play/});

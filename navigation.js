@@ -19,6 +19,21 @@
     ["Train", ["lab","rush","review","arena","course","coach","dailyPuzzle","dailyThree","double97","guessElo","vision"]],
     ["Compete & Analyze", ["gameReview","leaders221","players","analysisBoard","journal84","importGame","editor","scanner","activity66"]]
   ];
+  // A shortcut is a familiar destination, never a stored board or account action.
+  const first349={
+    Play:["online","Find a game"],Learn:["paths","Start here"],Train:["dailyPuzzle","Try a puzzle"],
+    "Compete & Analyze":["gameReview","Review a game"]
+  };
+  const remember349=new Set(["watch","paths","library","study","book","lab","coach","course","arena","gameReview","journal84","analysisBoard"]);
+  const recentKey349=group=>"gm-recent349:"+window.academyLocalProfile+":"+group;
+  function shortcut349(group,ids){
+    try{
+      const last=sessionStorage.getItem(recentKey349(group));
+      if(remember349.has(last)&&ids.includes(last)&&last!==window.academyViews.current)
+        return [last,"Last visited"];
+    }catch{ /* Default to the first activity. */ }
+    return first349[group];
+  }
   const utilityIds=["settings","support"];
   const labels={
     friend:"Friend Challenge", paths:"Courses · Academy Climb", review:"Daily Reviews", online:"Play Online", stockfish:"Play Stockfish", custom:"Custom Match", variants:"Variants",
@@ -265,6 +280,7 @@
   utilityRow.className="toolRows66 utilityRow227";
   const filter = () => {
     const q = search.value.trim().toLowerCase();
+    nav.classList.toggle("searching349",!!q);
     let count = 0;
     for (const section of sections) {
       let hits = 0;
@@ -296,7 +312,13 @@
     drawer.remove();
     menu.setAttribute("aria-expanded","false");
     nav.replaceChildren(...buttons);
-    for (const b of buttons) b.hidden = false;
+    for (const b of buttons){
+      b.hidden=false;
+      if(b.dataset.hint349){
+        delete b.dataset.hint349;
+        b.removeAttribute("aria-description");
+      }
+    }
     nav.classList.remove("royal-open");
     parked.append(nav);
     document.body.classList.remove("toolsOpen62");
@@ -332,9 +354,15 @@
       section.append(heading);
       const list=document.createElement("div");
       list.className="toolRows66";
-      for (const id of ids) {
+      const [first,hint]=shortcut349(label,ids);
+      for (const id of [first,...ids.filter(id=>id!==first)]) {
         const button=buttons.find(b=>b.dataset.page===id);
-        if(button)list.append(button);
+        if(!button)continue;
+        if(id===first){
+          button.dataset.hint349=hint;
+          button.setAttribute("aria-description",hint);
+        }
+        list.append(button);
       }
       section.append(list);
       sections.push(section);
@@ -486,6 +514,10 @@
   layout.addEventListener("change",placeBell);
   placeBell();
   function markRoute(id) {
+    const group=groups.find(([,ids])=>ids.includes(id));
+    if(group&&remember349.has(id)&&window.academyLocalProfile&&window.academyLocalProfile!=="guest"){
+      try{sessionStorage.setItem(recentKey349(group[0]),id)}catch{}
+    }
     if(id==="home")brandButton.setAttribute("aria-current","page");
     else brandButton.removeAttribute("aria-current");
     // Reused menu entries live in a fragment between visits.

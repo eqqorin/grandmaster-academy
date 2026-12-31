@@ -1,0 +1,28 @@
+name: Weekly cup checks
+on:
+  pull_request:
+    branches: [main]
+    paths: [database/cup348.sql, tests/cup348.sql, .github/workflows/cup348.yml]
+permissions:
+  contents: read
+jobs:
+  cup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: synthetic_only
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGUSER: postgres
+      PGHOST: 127.0.0.1
+      PGPASSWORD: synthetic_only
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: psql -X -v ON_ERROR_STOP=1 -f tests/cup348.sql
