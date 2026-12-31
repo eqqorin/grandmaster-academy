@@ -127,7 +127,7 @@ async function menus(page,w,routes) {
     assert.ok(items.length,'Empty '+id+' menu');
     return items;
   };
-  const actions=['friend','stockfish','guided','custom','dailyPuzzle','leaders221'];
+  const actions=['friend','stockfish','guided','custom','dailyPuzzle','dailyComeback','leaders221'];
   const contents=new Map();
   for(const name of ['online','study','lab','analysisBoard']){
     for(const id of await open(name)){
@@ -200,6 +200,7 @@ async function menus(page,w,routes) {
       await page.evaluate(()=>window.page('home'));
     }
   }
+  assert.equal(contents.get('dailyComeback'),'lab','Daily Comeback in Train');
   assert.deepEqual(failures,[]);
   assert.equal(visited.length,32);
   await open(contents.get('activity66'));

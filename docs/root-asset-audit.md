@@ -1,6 +1,6 @@
 # Root assets without an HTML reference
 
-Run `python3 tools/audit-root-assets.py` from the repository root to refresh this report. The scan covers all 68 tracked HTML pages and fragments, resolves relative URLs and base tags, and ignores query strings and fragments. Only root files are listed. For example, `assets/ground233.js` and `ground233.js` are different files.
+Run `python3 tools/audit-root-assets.py` from the repository root to refresh this report. The scan covers all 77 tracked HTML pages and fragments, resolves relative URLs and base tags, and ignores query strings and fragments. Only root files are listed. For example, `assets/ground233.js` and `ground233.js` are different files.
 
 The second pass follows literal URLs in scripts and styles, checks the build inputs and service worker, then looks for other filename mentions, including tests. Each row shows one reason to keep or investigate the file. A match may be a comment, and constructed URLs, external callers and old installed clients can escape this scan. Check deployed caches and old links before deleting files.
 
