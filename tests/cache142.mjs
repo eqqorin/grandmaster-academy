@@ -76,7 +76,7 @@ test('Current release shell warms only essential assets, leaves unrelated caches
   assert.doesNotMatch(read('academy-shell.html'),/id="(?:home|welcome81|coach|settings|gameReview|lounge96|access90)"/);
   assert.ok(installed.includes('first-mate291.js')&&read('account.js').includes('first-mate291.js'));
   assert.ok(installed.includes('workspace140.css?v=212'));
-  for(const asset of ['support291.js','public291.css?v=323','home268.css?v=317','home268.js?v=335','base122.css?v=317','academy269.css?v=274','workspace269.css?v=325','locale90.js?v=291']){
+  for(const asset of ['support291.js','public291.css?v=323','home268.css?v=317','home268.js?v=335','base122.css?v=317','academy269.css?v=274','workspace269.css?v=345','locale90.js?v=291']){
     assert.ok(installed.includes(asset)&&read('academy-shell.html').includes(asset),'Theme asset in offline shell '+asset);
   }
   for(const font of ['dm-sans-normal','newsreader-normal','newsreader-italic']){
