@@ -98,10 +98,10 @@ fn validate_correction(data: &[u8]) {
         "Invalid correction size"
     );
     let end = data.len() - 4;
-    for (i, raw) in data[8..end].chunks_exact(2).enumerate() {
+    for (i, raw) in data[8..end].as_chunks::<2>().0.iter().enumerate() {
         let limit = if i < FEATURES { 992 } else { 1024 };
         assert!(
-            i16::from_le_bytes(raw.try_into().unwrap()).unsigned_abs() <= limit,
+            i16::from_le_bytes(*raw).unsigned_abs() <= limit,
             "Unsafe correction coefficient"
         );
     }

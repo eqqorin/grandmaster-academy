@@ -1,23 +1,24 @@
 //! Standard big-endian Polyglot entries. No native or browser dependencies.
 use crate::{
     board::{K, P},
+    buffer::{Buffer, MAX_MOVES},
     Board, Move,
 };
 
 const KEYS: &[u8; 781 * 8] = include_bytes!("../book/polyglot.keys");
 pub const STARTER: &[u8] = include_bytes!("../book/starter.bin");
 
-fn read_u64(data: &[u8]) -> u64 {
-    u64::from_be_bytes(data[..8].try_into().unwrap())
+fn record_key(entry: &[u8; 16]) -> u64 {
+    u64::from_be_bytes(std::array::from_fn(|i| entry[i]))
 }
 fn key(index: usize) -> u64 {
-    read_u64(&KEYS[8 * index..])
+    u64::from_be_bytes(KEYS.as_chunks::<8>().0[index])
 }
 
 pub fn polyglot_key(board: &Board) -> u64 {
     let mut hash = if board.side == 0 { key(780) } else { 0 };
-    for side in 0..2 {
-        for (kind, &mask) in board.pieces[side].iter().enumerate() {
+    for (side, pieces) in board.pieces.iter().enumerate() {
+        for (kind, &mask) in pieces.iter().enumerate() {
             let mut pieces = mask;
             while pieces != 0 {
                 let sq = pieces.trailing_zeros() as usize;
@@ -64,13 +65,39 @@ pub fn choose(bytes: &[u8], b: &Board, random: u32) -> Option<Move> {
     legal.truncate(4);
     let total: u64 = legal.iter().map(|p| u64::from(p.2)).sum();
     let mut draw = (u64::from(random) * total) >> 32;
-    for (_, mv, w) in legal {
+    for &(_, mv, w) in legal.iter() {
         if draw < u64::from(w) {
             return Some(mv);
         }
         draw -= u64::from(w);
     }
     None
+}
+
+pub(crate) fn entries(bytes: &[u8], b: &Board) -> Buffer<(u16, Move, u32), MAX_MOVES> {
+    let mut legal = Buffer::new((0, Move::EMPTY, 0u32));
+    let (records, tail) = bytes.as_chunks::<16>();
+    if !tail.is_empty() || b.full > 12 || b.half >= 100 {
+        return legal;
+    }
+    let hash = polyglot_key(b);
+    let lo = records.partition_point(|entry| record_key(entry) < hash);
+    if records.get(lo).map(record_key) != Some(hash) {
+        return legal;
+    }
+    let mut copy = *b;
+    copy.legal_moves(|m| legal.push((encode(m), m, 0u32)));
+    for entry in records[lo..].iter().take_while(|r| record_key(r) == hash) {
+        let code = u16::from_be_bytes([entry[8], entry[9]]);
+        let weight = u16::from_be_bytes([entry[10], entry[11]]);
+        if let Some((_, _, w)) = legal.iter_mut().find(|(k, _, _)| *k == code) {
+            *w = w.saturating_add(u32::from(weight)).min(65535);
+        }
+    }
+    legal.sort_unstable_by_key(|&(code, _, w)| (std::cmp::Reverse(w), code));
+    let count = legal.partition_point(|&(_, _, weight)| weight > 0);
+    legal.truncate(count);
+    legal
 }
 
 #[cfg(test)]
@@ -124,38 +151,4 @@ mod tests {
             assert_eq!(choose(&entry(&b, code, 1), &b, 0).unwrap().uci(), uci);
         }
     }
-}
-
-pub(crate) fn entries(bytes: &[u8], b: &Board) -> Vec<(u16, Move, u32)> {
-    if bytes.len() % 16 != 0 || b.full > 12 || b.half >= 100 {
-        return vec![];
-    }
-    let hash = polyglot_key(b);
-    let mut lo = 0;
-    let mut hi = bytes.len() / 16;
-    while lo < hi {
-        let mid = lo + (hi - lo) / 2;
-        if read_u64(&bytes[mid * 16..]) < hash {
-            lo = mid + 1;
-        } else {
-            hi = mid;
-        }
-    }
-    let tail = &bytes[lo * 16..];
-    if tail.is_empty() || read_u64(tail) != hash {
-        return vec![];
-    }
-    let mut legal = Vec::new();
-    let mut copy = *b;
-    copy.legal_moves(|m| legal.push((encode(m), m, 0u32)));
-    for entry in tail.chunks_exact(16).take_while(|r| read_u64(r) == hash) {
-        let code = u16::from_be_bytes([entry[8], entry[9]]);
-        let weight = u16::from_be_bytes([entry[10], entry[11]]);
-        if let Some((_, _, w)) = legal.iter_mut().find(|(k, _, _)| *k == code) {
-            *w = w.saturating_add(u32::from(weight)).min(65535);
-        }
-    }
-    legal.retain(|&(_, _, w)| w > 0);
-    legal.sort_unstable_by_key(|&(code, _, w)| (std::cmp::Reverse(w), code));
-    legal
 }

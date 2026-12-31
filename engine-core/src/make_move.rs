@@ -11,12 +11,36 @@ pub struct Move {
     pub(crate) promote: usize,
 }
 impl Move {
+    // Padding for fixed arrays only. Never emit or play this value.
+    pub(crate) const EMPTY: Self = Self {
+        from: 0,
+        to: 0,
+        kind: P,
+        promote: 0,
+    };
+
+    /// The fifth byte is only part of the token for a promotion.
+    pub(crate) fn uci_bytes(self) -> ([u8; 5], usize) {
+        (
+            [
+                b'a' + (self.from % 8) as u8,
+                b'1' + (self.from / 8) as u8,
+                b'a' + (self.to % 8) as u8,
+                b'1' + (self.to / 8) as u8,
+                b" nbrq"[self.promote],
+            ],
+            4 + usize::from(self.promote != 0),
+        )
+    }
+
+    pub fn matches_uci(self, token: &str) -> bool {
+        let (bytes, len) = self.uci_bytes();
+        token.as_bytes() == &bytes[..len]
+    }
+
     pub fn uci(self) -> String {
-        let mut s = square(self.from) + &square(self.to);
-        if self.promote != 0 {
-            s.push(b" nbrq"[self.promote] as char)
-        }
-        s
+        let (bytes, len) = self.uci_bytes();
+        bytes[..len].iter().copied().map(char::from).collect()
     }
 }
 fn revoke(i: usize) -> u8 {

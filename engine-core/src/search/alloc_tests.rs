@@ -1,0 +1,98 @@
+//! Count allocations on this test thread only. Neither the worker setup
+//! nor serialization of its final result is part of a search iteration.
+use super::*;
+use std::{
+    alloc::{GlobalAlloc, Layout, System},
+    cell::Cell,
+};
+
+thread_local! {
+    static ALLOCATIONS: Cell<Option<usize>> = const { Cell::new(None) };
+}
+
+#[global_allocator]
+static TRACKER: Tracker = Tracker;
+struct Tracker;
+
+// SAFETY: no allocator calls or formatting inside the counter. Forward
+// each request to System without changing the pointer or layout.
+unsafe impl GlobalAlloc for Tracker {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        let _ = ALLOCATIONS.try_with(|n| {
+            if let Some(count) = n.get() {
+                n.set(Some(count + 1));
+            }
+        });
+        unsafe { System.alloc(layout) }
+    }
+    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+        unsafe { System.dealloc(ptr, layout) }
+    }
+}
+
+fn without_allocating<T>(run: impl FnOnce() -> T) -> T {
+    ALLOCATIONS.set(Some(0));
+    let result = run();
+    assert_eq!(ALLOCATIONS.replace(None), Some(0));
+    result
+}
+
+const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+#[test]
+fn fen_and_move_generation() -> Result<(), &'static str> {
+    let mut board = without_allocating(|| Board::from_fen(START))?;
+    assert_eq!(without_allocating(|| board.perft(3)), 8902);
+    Ok(())
+}
+
+#[test]
+fn first_and_subsequent_iterations() -> Result<(), &'static str> {
+    let (mut board, history, _) = position(START, &[])?;
+    let mut search = Search::new(history, f64::INFINITY, MAX_NODES, None, Table::new());
+    search.init_evaluation(&board);
+    let mut score = 0;
+    for depth in 1..=5 {
+        score = without_allocating(|| search.iteration(&mut board, depth, score))
+            .ok_or("interrupted")?;
+    }
+    assert!(search.nodes > 100);
+    Ok(())
+}
+
+#[test]
+fn multiple_variations_and_persona_sampling() -> Result<(), &'static str> {
+    let (mut board, history, _) = position(START, &[])?;
+    let mut search = Search::new(history, f64::INFINITY, MAX_NODES, None, Table::new());
+    search.init_evaluation(&board);
+    let mut roots = Roots::new(&mut board);
+    for depth in 1..=3 {
+        without_allocating(|| {
+            search
+                .root_iteration(&mut board, depth, &mut roots)
+                .ok_or("interrupted")?;
+            let lines = &roots.lines;
+            assert_eq!(lines.len(), 20);
+            let (index, _) = crate::personality::choose(
+                &board,
+                None,
+                lines,
+                8,
+                crate::personality::BotPersona::AcademyGuide,
+                1800,
+                123,
+            );
+            assert!(index < lines.len());
+            Ok(())
+        })?;
+    }
+    Ok(())
+}
+
+#[test]
+fn opening_move_generation() -> Result<(), &'static str> {
+    let board = Board::from_fen(START)?;
+    let selected = without_allocating(|| crate::book::choose(crate::book::STARTER, &board, 0));
+    assert!(selected.is_some());
+    Ok(())
+}

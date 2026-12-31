@@ -42,15 +42,20 @@ impl Network {
         if bytes.len() != NET_SIZE || !bytes.starts_with(MAGIC) {
             return Err("Invalid GMA v1 network size or magic");
         }
-        // The exact length check above covers every read below.
-        let mut data = bytes[8..].iter().copied();
-        let mut row = || {
-            std::array::from_fn(|_| {
-                i16::from_le_bytes([data.next().unwrap(), data.next().unwrap()])
-            })
-        };
-        let ft: Vec<Row> = (0..INPUT).map(|_| row()).collect();
-        let bias: Row = row();
+        fn take<const N: usize>(data: &mut &[u8]) -> Result<[u8; N], &'static str> {
+            let (chunk, rest) = data.split_first_chunk::<N>().ok_or("Truncated network")?;
+            *data = rest;
+            Ok(*chunk)
+        }
+
+        let mut data = &bytes[MAGIC.len()..];
+        let mut ft = vec![[0i16; WIDTH]; INPUT];
+        let mut bias = [0i16; WIDTH];
+        for row in ft.iter_mut().chain([&mut bias]) {
+            for value in row {
+                *value = i16::from_le_bytes(take(&mut data)?);
+            }
+        }
         // At most 32 pieces, plus the bias. Removing pieces before adding
         // replacements also keeps every intermediate sum in i16 range.
         if ft
@@ -61,13 +66,16 @@ impl Network {
         {
             return Err("Unsafe feature weight");
         }
-        let hidden = std::array::from_fn(|_| std::array::from_fn(|_| data.next().unwrap() as i8));
-        let i32le = |it: &mut std::iter::Copied<std::slice::Iter<'_, u8>>| {
-            i32::from_le_bytes(std::array::from_fn(|_| it.next().unwrap()))
-        };
-        let hidden_bias: [i32; HIDDEN] = std::array::from_fn(|_| i32le(&mut data));
-        let output = std::array::from_fn(|_| data.next().unwrap() as i8);
-        let output_bias = i32le(&mut data);
+        let mut hidden = [[0i8; WIDTH]; HIDDEN];
+        for row in &mut hidden {
+            *row = take(&mut data)?.map(|v| v as i8);
+        }
+        let mut hidden_bias = [0; HIDDEN];
+        for value in &mut hidden_bias {
+            *value = i32::from_le_bytes(take(&mut data)?);
+        }
+        let output = take::<HIDDEN>(&mut data)?.map(|v| v as i8);
+        let output_bias = i32::from_le_bytes(take(&mut data)?);
         if hidden_bias
             .iter()
             .chain([&output_bias])
@@ -111,11 +119,10 @@ impl Network {
 
     #[inline]
     fn change(&self, acc: &mut Accumulator, color: usize, kind: usize, sq: usize, add: bool) {
-        for pov in 0..2 {
+        for (pov, dest) in acc.0.iter_mut().enumerate() {
             let index = ((color ^ pov) * 6 + kind) * 64 + (sq ^ (pov * 56));
             let row = &self.ft[index];
             // Fixed trip counts let LLVM vectorize the add/sub loops on simd128.
-            let dest = &mut acc.0[pov];
             if add {
                 for i in 0..WIDTH {
                     dest[i] += row[i];
@@ -159,7 +166,7 @@ impl Network {
         const { assert!(WIDTH % 32 == 0) }
         let mut packed = [_mm256_setzero_si256(); WIDTH / 32];
         let cap = _mm256_set1_epi16(127);
-        for (out, block) in packed.iter_mut().zip(input.chunks_exact(32)) {
+        for (out, block) in packed.iter_mut().zip(input.as_chunks::<32>().0) {
             // SAFETY: each block contains exactly two 256-bit vectors.
             let (lo, hi) = unsafe {
                 (
@@ -176,7 +183,7 @@ impl Network {
         let ones = _mm256_set1_epi16(1);
         for h in 0..HIDDEN {
             let mut total = _mm256_setzero_si256();
-            for (&x, row) in packed.iter().zip(self.hidden[h].chunks_exact(32)) {
+            for (&x, row) in packed.iter().zip(self.hidden[h].as_chunks::<32>().0) {
                 // SAFETY: the entire 32-byte block is within the weight row.
                 let w = unsafe { _mm256_loadu_si256(row.as_ptr().cast()) };
                 // Each unsigned activation is <=127. A pair of products
@@ -281,8 +288,7 @@ impl<'a> Stack<'a> {
     }
     #[inline]
     pub(crate) fn score(&self, b: &Board) -> Option<i32> {
-        self.net
-            .map(|net| net.forward(&self.frames.last().unwrap().0[b.side]))
+        Some(self.net?.forward(&self.frames.last()?.0[b.side]))
     }
     #[inline]
     pub(crate) fn push(&mut self) {
@@ -312,8 +318,8 @@ impl<'a> Stack<'a> {
         if let Some(state) = self.corrections.last_mut() {
             state.change(color, kind, sq, add);
         }
-        if let Some(net) = self.net {
-            net.change(self.frames.last_mut().unwrap(), color, kind, sq, add);
+        if let (Some(net), Some(frame)) = (self.net, self.frames.last_mut()) {
+            net.change(frame, color, kind, sq, add);
         }
     }
     #[inline]

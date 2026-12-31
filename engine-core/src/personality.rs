@@ -2,6 +2,7 @@
 //! always see the unmodified position scores.
 use crate::{
     board::*,
+    buffer::{Buffer, MAX_MOVES},
     eval,
     movegen::attacks,
     search::{self, RootLine, MATE_BOUND, MATE_SCORE, VALUE},
@@ -69,7 +70,7 @@ fn recapture_square(b: &Board, previous: Option<Board>) -> Option<usize> {
     (arrived.count_ones() == 1).then_some(arrived.trailing_zeros() as usize)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Copy, Debug, Default)]
 struct Traits {
     recapture: bool,
     check: bool,
@@ -228,9 +229,11 @@ impl BotPersona {
     }
 }
 
+const MAX_CHOICES: usize = 18;
+
 fn limits(elo: u16) -> (u8, usize, u64) {
     match elo {
-        600..=999 => (1, 18, 8000),
+        600..=999 => (1, MAX_CHOICES, 8000),
         1000..=1399 => (2, 12, 12000),
         1400..=1799 => (3, 8, 18000),
         1800..=2099 => (4, 7, 42000),
@@ -250,7 +253,7 @@ pub(crate) fn choose(
 ) -> (usize, u32) {
     let recap = recapture_square(root, previous);
     let best = lines[0].score_cp;
-    let mut choices = Vec::new();
+    let mut choices = Buffer::<_, MAX_CHOICES>::new((0, Traits::default()));
     for (i, l) in lines.iter().enumerate() {
         if best >= MATE_BOUND && l.score_cp != best {
             break;
@@ -263,7 +266,7 @@ pub(crate) fn choose(
             continue;
         }
         choices.push((i, t));
-        if choices.len() >= k {
+        if choices.len() >= k.min(MAX_CHOICES) {
             break;
         }
     }
@@ -273,18 +276,17 @@ pub(crate) fn choose(
         choices.push((0, traits(root, lines[0].mv, recap, elo)))
     }
     let baseline = lines[choices[0].0].score_cp;
-    let weights: Vec<_> = choices
-        .iter()
-        .map(|(i, t)| {
-            let l = &lines[*i];
-            let bias = if l.score_cp.abs() >= MATE_BOUND {
-                0
-            } else {
-                persona.bias(root, l.mv, best >= 50 && l.score_cp >= 50)
-            };
-            (f64::from(l.score_cp - baseline + bias) / temperature(elo) + t.natural).exp()
-        })
-        .collect();
+    let mut weights = Buffer::<_, MAX_CHOICES>::new(0.0);
+    for (i, t) in choices.iter() {
+        let l = &lines[*i];
+        let bias = if l.score_cp.abs() >= MATE_BOUND {
+            0
+        } else {
+            persona.bias(root, l.mv, best >= 50 && l.score_cp >= 50)
+        };
+        weights
+            .push((f64::from(l.score_cp - baseline + bias) / temperature(elo) + t.natural).exp());
+    }
     let (index, t) = &choices[sample(&weights, unit(seed))];
     let gap = lines.get(1).map_or(1000, |l| best - l.score_cp);
     (
@@ -372,31 +374,36 @@ fn opening(b: &Board, persona: BotPersona, elo: u16, seed: u32) -> Option<Move> 
     if persona == BotPersona::GmBoss {
         return choose(STARTER, b, seed);
     }
-    let mut entries = crate::book::entries(STARTER, b);
-    if persona == BotPersona::TacticalChallenger {
-        entries.extend(crate::book::entries(
-            include_bytes!("../book/gambits.bin"),
-            b,
-        ));
-    }
-    let mut moves = vec![];
-    let mut weights = vec![];
-    for (_, m, w) in entries {
-        if elo >= 1200 && traits(b, m, None, elo).queen_loss {
-            continue;
+    let mut moves = Buffer::<_, { 2 * MAX_MOVES }>::new(Move::EMPTY);
+    let mut weights = Buffer::<_, { 2 * MAX_MOVES }>::new(0.0);
+    let mut add_book = |book| {
+        for &(_, m, w) in crate::book::entries(book, b).iter() {
+            if elo >= 1200 && traits(b, m, None, elo).queen_loss {
+                continue;
+            }
+            let (bytes, len) = m.uci_bytes();
+            let scale = match (persona, &bytes[..len]) {
+                (BotPersona::AcademyGuide, b"e2e4" | b"e7e5") => 32.0,
+                (
+                    BotPersona::AcademyGuide,
+                    b"g1f3" | b"b8c6" | b"f1c4" | b"f8c5" | b"e1g1" | b"e8g8",
+                ) => 5.0,
+                (BotPersona::TacticalChallenger, b"e2e4" | b"c7c5" | b"e7e5") => 4.0,
+                (BotPersona::TacticalChallenger, b"f2f4" | b"b2b4" | b"b7b5" | b"c2c3") => 9.0,
+                (
+                    BotPersona::PositionalStrategist,
+                    b"d2d4" | b"c2c4" | b"d7d5" | b"c7c6" | b"e7e6",
+                ) => 18.0,
+                (BotPersona::EndgameProfessor, b"d2d4" | b"d7d5" | b"g1f3" | b"g8f6") => 6.0,
+                _ => 1.0,
+            };
+            moves.push(m);
+            weights.push(f64::from(w) * scale);
         }
-        let uci = m.uci();
-        let scale = match (persona, uci.as_str()) {
-            (BotPersona::AcademyGuide, "e2e4" | "e7e5") => 32.0,
-            (BotPersona::AcademyGuide, "g1f3" | "b8c6" | "f1c4" | "f8c5" | "e1g1" | "e8g8") => 5.0,
-            (BotPersona::TacticalChallenger, "e2e4" | "c7c5" | "e7e5") => 4.0,
-            (BotPersona::TacticalChallenger, "f2f4" | "b2b4" | "b7b5" | "c2c3") => 9.0,
-            (BotPersona::PositionalStrategist, "d2d4" | "c2c4" | "d7d5" | "c7c6" | "e7e6") => 18.0,
-            (BotPersona::EndgameProfessor, "d2d4" | "d7d5" | "g1f3" | "g8f6") => 6.0,
-            _ => 1.0,
-        };
-        moves.push(m);
-        weights.push(f64::from(w) * scale);
+    };
+    add_book(STARTER);
+    if persona == BotPersona::TacticalChallenger {
+        add_book(include_bytes!("../book/gambits.bin"));
     }
     if moves.is_empty() {
         None

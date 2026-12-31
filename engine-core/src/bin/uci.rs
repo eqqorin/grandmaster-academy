@@ -1,3 +1,4 @@
+#![cfg_attr(not(test), deny(clippy::unwrap_used))]
 //! Native UCI driver. Keep stdin responsive while the search thread runs.
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
@@ -38,7 +39,7 @@ mod native {
         for &token in args.get(split + 1..).unwrap_or_default() {
             let mut found = None;
             board.legal_moves(|m| {
-                if m.uci() == token {
+                if m.matches_uci(token) {
                     found = Some(m);
                 }
             });
@@ -48,12 +49,7 @@ mod native {
         }
         // Positions before the last 100 reversible plies cannot be needed.
         let fen = board.to_fen();
-        let half = fen
-            .split_whitespace()
-            .nth(4)
-            .unwrap()
-            .parse::<usize>()
-            .unwrap_or(100);
+        let half = board.halfmove_clock() as usize;
         history.drain(..history.len().saturating_sub(half.min(100)));
         Ok(Position { fen, history })
     }
@@ -160,7 +156,7 @@ mod native {
     }
 
     pub fn run() -> io::Result<()> {
-        let mut current = position(&["startpos"]).unwrap();
+        let mut current = position(&["startpos"]).map_err(io::Error::other)?;
         let mut job: Option<Job> = None;
         let mut game = UciSession::default();
         for line in io::stdin().lock().lines() {
@@ -178,7 +174,7 @@ mod native {
                 "uci" => println!("id name {ENGINE_ID}\nid author GM Academy\nuciok"),
                 "isready" => println!("readyok"),
                 "ucinewgame" => {
-                    current = position(&["startpos"]).unwrap();
+                    current = position(&["startpos"]).map_err(io::Error::other)?;
                     game = UciSession::default();
                 }
                 "position" => match position(args) {

@@ -1,6 +1,9 @@
 //! Lazy SMP. Each worker owns its board, evaluator, search stack and heuristics.
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod alloc_tests;
 use crate::{
     board::{B, K, N, P, Q, R},
+    buffer::{Buffer, MAX_MOVES},
     eval::Evaluator,
     tt::{self, Flag, TTEntry, Table},
     Board, Move,
@@ -23,19 +26,18 @@ const ASPIRATION: i32 = 25;
 
 // Index by effective depth and one-based LEGAL move number. Logarithms
 // are evaluated only once, outside the hot move loop.
-static REDUCTIONS: LazyLock<Vec<[u8; 256]>> = LazyLock::new(|| {
+const DEPTHS: usize = (MAX_DEPTH + MAX_EXTENSIONS) as usize + 1;
+static REDUCTIONS: LazyLock<[[u8; 256]; DEPTHS]> = LazyLock::new(|| {
     let log: [f64; 256] = std::array::from_fn(|i| (i.max(1) as f64).ln());
-    (0..=(MAX_DEPTH + MAX_EXTENSIONS) as usize)
-        .map(|depth| {
-            std::array::from_fn(|number| {
-                if depth < 3 || number <= 3 {
-                    return 0;
-                }
-                let r = (0.5 + log[depth] * log[number] / 2.25) as u8;
-                r.clamp(1, depth as u8 - 2)
-            })
+    std::array::from_fn(|depth| {
+        std::array::from_fn(|number| {
+            if depth < 3 || number <= 3 {
+                return 0;
+            }
+            let r = (0.5 + log[depth] * log[number] / 2.25) as u8;
+            r.clamp(1, depth as u8 - 2)
         })
-        .collect()
+    })
 });
 pub const MATE_SCORE: i32 = 30_000;
 const MAX_PLY: usize = 96;
@@ -83,17 +85,38 @@ struct Candidate {
     losing: bool,
 }
 
-#[derive(Default)]
+type Variation = Buffer<Move, MAX_PLY>;
+
 struct Frame {
-    moves: Vec<Candidate>,
-    pv: Vec<Move>,
+    moves: Buffer<Candidate, MAX_MOVES>,
+    pv: Variation,
     killers: [u16; 2],
-    quiets: Vec<u16>,
+    quiets: Buffer<u16, MAX_MOVES>,
     #[cfg(feature = "trend-pruning")]
     snapshot: trend::Snapshot,
     // A null move has no reply context. A promotion changes the piece type.
     #[cfg(feature = "reply-ordering")]
     previous: Option<usize>,
+}
+
+impl Default for Frame {
+    fn default() -> Self {
+        Self {
+            moves: Buffer::new(Candidate {
+                mv: Move::EMPTY,
+                priority: 0,
+                quiet: false,
+                losing: false,
+            }),
+            pv: Buffer::new(Move::EMPTY),
+            killers: [0; 2],
+            quiets: Buffer::new(0),
+            #[cfg(feature = "trend-pruning")]
+            snapshot: Default::default(),
+            #[cfg(feature = "reply-ordering")]
+            previous: None,
+        }
+    }
 }
 
 #[derive(Default)]
@@ -170,7 +193,9 @@ struct Search<'a> {
     thread_id: u8,
     reserved: u32,
     wdl: WdlCache,
-    frames: Vec<Frame>,
+    // Allocate the fixed frames together before searching. Placing all
+    // 97 arrays on the native or WASM call stack would risk overflowing it.
+    frames: Box<[Frame]>,
     history: Box<[[i32; 4096]; 2]>,
     #[cfg(feature = "reply-ordering")]
     replies: [[u16; 6 * 64]; 2],
@@ -343,12 +368,13 @@ fn terminal(b: &Board, ply: usize) -> i32 {
 
 impl<'a> Search<'a> {
     fn new(
-        path: Vec<u64>,
+        mut path: Vec<u64>,
         deadline: f64,
         limit: u64,
         stop: Option<&'a AtomicBool>,
         table: Table,
     ) -> Self {
+        path.reserve_exact(MAX_PLY);
         Self {
             stop,
             extensions: 0,
@@ -440,15 +466,12 @@ impl<'a> Search<'a> {
 
     // Evaluate every legal root with a full search window. A PVS fail-low
     // is a bound, not a score suitable for sampling. Publish only a complete set.
-    fn root_iteration(&mut self, b: &mut Board, depth: u8) -> Option<Vec<RootLine>> {
-        let mut moves = Vec::new();
-        b.legal_moves(|mv| moves.push(mv));
-        let mut lines = Vec::with_capacity(moves.len());
+    fn root_iteration(&mut self, b: &mut Board, depth: u8, roots: &mut Roots) -> Option<()> {
         let extra = u8::from(b.in_check());
         self.path.push(b.repetition_key());
         self.extensions += extra;
         let result = (|| {
-            for mv in moves {
+            for (&mv, line) in roots.moves.iter().zip(&mut roots.lines) {
                 let undo = self.nnue.make_move(b, mv);
                 #[cfg(feature = "reply-ordering")]
                 {
@@ -457,16 +480,14 @@ impl<'a> Search<'a> {
                 let child = self.negamax(b, depth - 1 + extra, 1, -INF, INF);
                 self.nnue.unmake_move(b, undo);
                 let score = -child?;
-                let mut pv = vec![mv];
-                pv.extend_from_slice(&self.frames[1].pv);
-                lines.push(RootLine {
-                    mv,
-                    score_cp: score,
-                    pv,
-                });
+                line.mv = mv;
+                line.score_cp = score;
+                line.pv.clear();
+                line.pv.push(mv);
+                line.pv.extend_from_slice(&self.frames[1].pv);
             }
-            lines.sort_by_key(|l| -l.score_cp);
-            Some(lines)
+            rank_lines(&mut roots.lines);
+            Some(())
         })();
         self.extensions -= extra;
         self.path.pop();
@@ -560,7 +581,7 @@ impl<'a> Search<'a> {
             *v += delta - *v * delta.abs() / 16384;
         };
         update(&mut self.history[side][code as usize], bonus);
-        for &previous in &self.frames[ply].quiets {
+        for &previous in self.frames[ply].quiets.iter() {
             update(&mut self.history[side][previous as usize], -bonus);
         }
     }
@@ -1039,6 +1060,43 @@ pub struct RootLine {
     pub score_cp: i32,
     pub pv: Vec<Move>,
 }
+
+// Reuse the same output buffers across depths. Always visit the original
+// move order, including after a complete iteration has sorted its lines.
+struct Roots {
+    moves: Buffer<Move, MAX_MOVES>,
+    lines: Vec<RootLine>,
+}
+
+impl Roots {
+    fn new(board: &mut Board) -> Self {
+        let mut moves = Buffer::new(Move::EMPTY);
+        board.legal_moves(|mv| moves.push(mv));
+        let lines = Self::storage(&moves);
+        Self { moves, lines }
+    }
+
+    fn storage(moves: &[Move]) -> Vec<RootLine> {
+        moves
+            .iter()
+            .map(|&mv| RootLine {
+                mv,
+                score_cp: 0,
+                pv: Vec::with_capacity(MAX_PLY),
+            })
+            .collect()
+    }
+}
+
+// Stable insertion sort preserves the original tie order without the
+// scratch allocation of a general-purpose stable sort on a long list.
+fn rank_lines(lines: &mut [RootLine]) {
+    for i in 1..lines.len() {
+        let at = lines[..i].partition_point(|line| line.score_cp >= lines[i].score_cp);
+        lines[at..=i].rotate_right(1);
+    }
+}
+
 #[derive(Debug)]
 pub struct MultiPv {
     pub lines: Vec<RootLine>,
@@ -1115,15 +1173,17 @@ pub(crate) fn ranked_roots(
         return Ok(result);
     }
     // Give every legal root a static score, even if the first iteration times out.
-    let mut moves = vec![];
-    root.legal_moves(|m| moves.push(m));
-    if moves.is_empty() {
+    let mut roots = Roots::new(&mut root);
+    if roots.moves.is_empty() {
         return Ok(result);
     }
 
     let mut state = Search::new(history, deadline, nodes, None, Table::new());
     state.init_evaluation(&root);
-    for &mv in &moves {
+    // Keep the preceding complete set intact if a deeper pass stops early.
+    result.lines = Roots::storage(&roots.moves);
+    for line in &mut result.lines {
+        let mv = line.mv;
         let mut child = root;
         let _ = child.make_move(mv);
         let score_cp = if first_legal(&mut child).is_none() {
@@ -1133,20 +1193,17 @@ pub(crate) fn ranked_roots(
         } else {
             -crate::eval::evaluate(&child)
         };
-        result.lines.push(RootLine {
-            mv,
-            score_cp,
-            pv: vec![mv],
-        });
+        line.score_cp = score_cp;
+        line.pv.push(mv);
     }
-    result.lines.sort_by_key(|l| -l.score_cp);
+    rank_lines(&mut result.lines);
     // Full windows at ply one. A scout fail-low does not give a usable score
     // for softmax. Publish only complete, equal-depth iterations.
     for d in 1..=depth {
-        let Some(lines) = state.root_iteration(&mut root, d) else {
+        if state.root_iteration(&mut root, d, &mut roots).is_none() {
             break;
-        };
-        result.lines = lines;
+        }
+        std::mem::swap(&mut result.lines, &mut roots.lines);
         result.depth = d;
         if result.lines[0].score_cp == MATE_SCORE - 1 {
             break;
@@ -1354,7 +1411,10 @@ pub(crate) fn worker_search(
     state.wdl = WdlCache::parse(worker.wdl);
     state.init_evaluation(&b);
     let mut completed = 0;
-    let mut pv: Vec<String> = first_legal(&mut b).map(|m| m.uci()).into_iter().collect();
+    let mut pv = Variation::new(Move::EMPTY);
+    if let Some(mv) = first_legal(&mut b) {
+        pv.push(mv);
+    }
     let mut score = if pv.is_empty() {
         terminal(&b, 0)
     } else {
@@ -1367,23 +1427,26 @@ pub(crate) fn worker_search(
         }
         state.nodes = u64::from(limit > 0 && state.table.claim_nodes() > 0);
     } else {
+        let mut limited = options.target_elo.map(|elo| (elo, Roots::new(&mut b)));
         for iteration in 1..=max_depth {
             let depth = (iteration + worker.id % 2).min(MAX_DEPTH);
             if clock::now() >= state.deadline {
                 break;
             }
-            let iteration = match options.target_elo {
-                Some(elo) => state.root_iteration(&mut b, depth).map(|lines| {
+            let iteration = match &mut limited {
+                Some((elo, roots)) => state.root_iteration(&mut b, depth, roots).map(|()| {
+                    let lines = &roots.lines;
                     let (i, _) = crate::personality::choose(
                         &b,
                         previous,
-                        &lines,
+                        lines,
                         8,
                         crate::personality::BotPersona::AcademyGuide,
-                        elo.min(2500),
+                        (*elo).min(2500),
                         options.random,
                     );
-                    state.frames[0].pv.clone_from(&lines[i].pv);
+                    state.frames[0].pv.clear();
+                    state.frames[0].pv.extend_from_slice(&lines[i].pv);
                     lines[i].score_cp
                 }),
                 None => state.iteration(&mut b, depth, score),
@@ -1397,13 +1460,14 @@ pub(crate) fn worker_search(
             if options.target_elo.is_none() {
                 let mut step = b;
                 state.line.clear();
-                for &mv in &state.frames[0].pv {
+                for &mv in state.frames[0].pv.iter() {
                     state.line.push((step.key, mv.code()));
                     let _ = step.make_move(mv);
                 }
             }
             if worker.id == 0 {
-                pv = state.frames[0].pv.iter().map(|m| m.uci()).collect();
+                pv.clear();
+                pv.extend_from_slice(&state.frames[0].pv);
             }
             if score.abs() >= MATE_BOUND && MATE_SCORE - score.abs() <= i32::from(depth) {
                 break;
@@ -1413,6 +1477,7 @@ pub(crate) fn worker_search(
     if worker.id != 0 {
         pv.clear();
     }
+    let pv: Vec<String> = pv.iter().map(|m| m.uci()).collect();
     let elapsed = (clock::now() - start).max(0.001);
     let mate = score.abs() >= MATE_BOUND;
     #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
@@ -1431,6 +1496,42 @@ pub(crate) fn worker_search(
         depth: completed,
         engine_id: ENGINE_ID,
     })
+}
+
+/// Rule draws for callers simulating actual games. Checkmate takes priority.
+pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
+    let (mut root, keys, _) = position(fen, history)?;
+    Ok(if first_legal(&mut root).is_none() {
+        !root.in_check()
+    } else {
+        drawn(&root, &keys)
+    })
+}
+
+/// Use the same full-window move scores as Multi-PV, with a fixed node ceiling.
+pub(crate) fn diagnostic_lines(
+    b: &Board,
+    depth: u8,
+) -> Result<Vec<(i32, Vec<Move>)>, &'static str> {
+    if drawn(b, &[]) || b.checked(1 - b.side) {
+        return Err("Invalid or drawn position");
+    }
+    let mut state = Search::new(Vec::new(), f64::INFINITY, 80_000, None, Table::new());
+    state.init_evaluation(b);
+    let mut root = *b;
+    let mut roots = Roots::new(&mut root);
+    state
+        .root_iteration(&mut root, depth, &mut roots)
+        .ok_or("Diagnostic node budget exceeded")?;
+    let mut lines = roots.lines;
+    if lines.is_empty() {
+        return Err("No legal moves");
+    }
+    lines.sort_unstable_by_key(|line| (-line.score_cp, line.mv.code()));
+    Ok(lines
+        .into_iter()
+        .map(|line| (line.score_cp, line.pv))
+        .collect())
 }
 
 #[cfg(test)]
@@ -1848,37 +1949,4 @@ mod tests {
             assert!(state.frames[0].pv.len() >= effective_depth as usize);
         }
     }
-}
-/// Rule draws for callers simulating actual games. Checkmate takes priority.
-pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
-    let (mut root, keys, _) = position(fen, history)?;
-    Ok(if first_legal(&mut root).is_none() {
-        !root.in_check()
-    } else {
-        drawn(&root, &keys)
-    })
-}
-
-/// Use the same full-window move scores as Multi-PV, with a fixed node ceiling.
-pub(crate) fn diagnostic_lines(
-    b: &Board,
-    depth: u8,
-) -> Result<Vec<(i32, Vec<Move>)>, &'static str> {
-    if drawn(b, &[]) || b.checked(1 - b.side) {
-        return Err("Invalid or drawn position");
-    }
-    let mut state = Search::new(Vec::new(), f64::INFINITY, 80_000, None, Table::new());
-    state.init_evaluation(b);
-    let mut root = *b;
-    let mut lines = state
-        .root_iteration(&mut root, depth)
-        .ok_or("Diagnostic node budget exceeded")?;
-    if lines.is_empty() {
-        return Err("No legal moves");
-    }
-    lines.sort_by_key(|line| (-line.score_cp, line.mv.code()));
-    Ok(lines
-        .into_iter()
-        .map(|line| (line.score_cp, line.pv))
-        .collect())
 }
