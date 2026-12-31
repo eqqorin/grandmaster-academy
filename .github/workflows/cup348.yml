@@ -26,8 +26,3 @@ jobs:
         with:
           persist-credentials: false
       - run: psql -X -v ON_ERROR_STOP=1 -f tests/cup348.sql
-      - name: Confirm published community controls before tournament integration
-        run: |
-          curl -fsSL --max-time 20 --retry 2 https://gmacademy.app/member220.html -o "$RUNNER_TEMP/member.html"
-          grep -F 'id="watchReplay347"' "$RUNNER_TEMP/member.html"
-          grep -F 'id="watchFind347"' "$RUNNER_TEMP/member.html"

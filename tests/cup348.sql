@@ -28,6 +28,7 @@ begin
   assert s->>'joined'='true' and s->'leaders'='[]'::jsonb;
   insert into gma_next.cup348(week,player) values(wk,substr(b,3)::uuid);
   insert into academy.games(stamp,w,b,kind,rated,seconds,inc,result) values
+   (t-interval '1 second',a,b,'queue',true,300,3,'0-1'),
    (t,a,b,'friend',true,300,3,'1-0'),(t,a,b,'queue',false,300,3,'1-0'),
    (t,a,b,'queue',true,600,0,'1-0'),(t,a,b,'queue',true,300,3,null),
    (t,b,a,'queue',true,300,3,'0-1'),(t,a,b,'queue',true,300,3,'0-1');
@@ -43,5 +44,26 @@ begin
     select t,a,'u:'||gen_random_uuid(),'queue',true,300,3,'1/2-1/2' from generate_series(1,12);
   s:=public.academy_cup348('read',args);
   assert s#>>'{mine,games}'='10' and s#>>'{mine,points}'='11';
+  begin
+    perform public.academy_cup348('withdraw',args||jsonb_build_object('week',wk-7));
+    raise exception 'Stale submission accepted';
+  exception when raise_exception then assert sqlerrm='Refresh this week'; end;
+  begin
+    perform public.academy_cup348('read',args||jsonb_build_object('owner',substr(b,3)));
+    raise exception 'Wrong profile accepted';
+  exception when raise_exception then assert sqlerrm='Sign in again'; end;
+end $$;
+create or replace function gma_next.adult265(uuid) returns boolean language sql as $$select false$$;
+do $$
+declare
+ args jsonb:=jsonb_build_object('owner',auth.uid(),'week',date_trunc('week',statement_timestamp() at time zone 'UTC')::date);
+ s jsonb;
+begin
+ s:=public.academy_cup348('read',args);
+ assert s->'leaders'='[]'::jsonb and s->>'joined'='false';
+ begin
+   perform public.academy_cup348('join',args);
+   raise exception 'Ineligible entry accepted';
+ exception when raise_exception then assert sqlerrm='Not eligible'; end;
 end $$;
 rollback;

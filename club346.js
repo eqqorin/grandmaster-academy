@@ -9,6 +9,7 @@ export function openClub({el,rpc,quickStart,formatClock,pool,state,toggle}){
     <header><div><h2 id="clubTitle346">Club lobby</h2><small data-count></small></div>
       <button type="button" autofocus aria-label="Close lobby" data-close>×</button></header>
     <div class="inside346">
+      <button type="button" data-cup348>Weekly Cup <span>5+3 Blitz →</span></button>
       <h3>Find a casual opponent</h3>
       <div data-fast></div>
       <label><input type="checkbox"> One-tap casual clocks on Home</label>
@@ -52,6 +53,18 @@ export function openClub({el,rpc,quickStart,formatClock,pool,state,toggle}){
   get("input").checked=instantCasual;
   get("input").onchange=e=>toggle(e.target.checked);
   get("[data-close]").onclick=close;
+  const cup=get("[data-cup348]");
+  cup.onclick=async()=>{
+    if(!ready())return;
+    cup.disabled=true;
+    try{
+      const {openCup}=await import("./cup348.js");
+      if(!current()||sending)return;
+      openCup({dialog,owner,rpc,current,play:()=>start(300,3,true)});
+    }catch{
+      if(current())status.textContent="Couldn’t open the cup. Please try again.";
+    }finally{cup.disabled=false}
+  };
   get("[data-link]").textContent="Create invite link · "+formatClock(clock,increment);
   get("[data-link]").onclick=()=>start(clock,increment,false,true);
   for(const [s,i] of [[180,2],[300,3],[600,0]]){

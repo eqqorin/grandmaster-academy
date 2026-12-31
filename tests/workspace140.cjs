@@ -805,6 +805,8 @@ async function check(browser,w,homeOnly=false,handoff=null){
       console.log('PASS custom clock reaches matchmaking');
       await page.evaluate(()=>window.page('home'));
       await page.locator('#home:not(.hidden)').waitFor();
+      await require('./cup348.cjs')(page,fit,user.id);
+      await page.setViewportSize({width:1366,height:768});
       direct=true;
       await pollInvites(1);
       const accept=page.locator('#activityOpen').filter({hasText:/TestFriend.*Accept & play/});
