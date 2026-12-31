@@ -10,3 +10,7 @@ Use default Crownforge at cbeee7dcad09b8ea0b8404169b0195a4ce15ab96 as the contro
 The development runner can differ from the previous host. Verify the reference source commit edb0d9db6731067ec50ce619ff372b463bc4dd5d and network SHA-256 1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2. Record the actual binary hash used. Do not combine the new manifest with older ones under a different binary digest. No other experiment may use the reserved openings.
 
 Background on [continuation history](https://www.chessprogramming.org/History_Heuristic) and [move ordering](https://minuskelvin.net/chesswiki/content/move-ordering.html). The table, updates and tests here use Crownforge's existing search and score scale.
+
+## Opponent setup retry
+
+[The first build](https://github.com/eqqorin/grandmaster-academy/actions/runs/53024862228) stopped before either match or the diagnostic comparison. All 64 Rust tests and browser parity passed. The control and trial solved 1,149 and 1,151 ordinary puzzles at 10,000 nodes and 1,163 and 1,162 at 20,000. The raw network URL yielded a 133-byte Git LFS pointer. It failed the checksum check. Obtain the full 98,511,183-byte network object and require the same SHA-256. Preserve the original search, positions, budgets, offsets and opponent settings. Repeat the preflight on the replacement host before playing.

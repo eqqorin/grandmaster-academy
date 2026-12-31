@@ -43,7 +43,18 @@ jobs:
           test "$(git -C "$D/ref" rev-parse HEAD)" = edb0d9db6731067ec50ce619ff372b463bc4dd5d
           cd "$D/ref/src"
           net=nn-1a298aa575a0.nnue
-          curl --fail --location --retry 3 "https://raw.githubusercontent.com/official-stockfish/networks/master/$net" -o "$net"
+          # The raw repository entry is a Git LFS pointer. Require the full object.
+          digest=1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2
+          for source in "https://media.githubusercontent.com/media/official-stockfish/networks/master/$net" \
+                        "https://tests.stockfishchess.org/api/nn/$net"; do
+            if curl -fsSL --retry 2 --max-time 120 "$source" -o "$net.download" &&
+               [ "$(stat -c %s "$net.download")" = 98511183 ] &&
+               echo "$digest  $net.download" | sha256sum --check; then
+              mv "$net.download" "$net"
+              break
+            fi
+          done
+          test -s "$net"
           echo "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2  $net" | sha256sum --check
           make -j4 build ARCH=x86-64-avx2
           echo "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2  $net" | sha256sum --check
