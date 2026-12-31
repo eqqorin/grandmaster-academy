@@ -94,18 +94,62 @@ pub fn play_position(
     use_book: bool,
     random: u32,
 ) -> JsValue {
+    search_worker(
+        fen,
+        history_fens,
+        max_depth,
+        movetime_ms,
+        8_000_000,
+        0,
+        false,
+        "",
+        target_elo,
+        use_book,
+        random,
+    )
+}
+
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen]
+#[allow(clippy::too_many_arguments)]
+pub fn search_worker(
+    fen: &str,
+    history_fens: JsValue,
+    max_depth: u8,
+    movetime_ms: u32,
+    node_limit: u32,
+    thread_id: u8,
+    shared: bool,
+    wdl: &str,
+    target_elo: Option<u16>,
+    use_book: bool,
+    random: u32,
+) -> JsValue {
     let result = encode_history(&history_fens).and_then(|lines| {
         let history: Vec<_> = lines.lines().collect();
-        search::play(
+        let budget = if movetime_ms == 0 {
+            10_000
+        } else {
+            movetime_ms.min(10_000)
+        };
+        let config = search::WorkerConfig {
+            id: thread_id,
+            shared,
+            wdl,
+        };
+        search::worker_search(
             fen,
             &history,
             max_depth,
-            movetime_ms,
+            budget,
+            u64::from(node_limit.min(8_000_000)),
+            None,
             search::PlayOptions {
                 target_elo,
                 use_book,
                 random,
             },
+            config,
         )
         .map_err(JsValue::from_str)
     });

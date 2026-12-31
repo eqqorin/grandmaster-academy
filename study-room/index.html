@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co/rest/v1/support_tickets; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://oernkxmknkwxsiibtqbn.supabase.co/rest/v1/support_tickets https://oernkxmknkwxsiibtqbn.supabase.co/functions/v1/syzygy-probe; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chess Study Room • Lessons and Workbooks | GM Academy</title>
 <meta name="description" content="Play ten chess positions, browse field guides and download practice sheets for calculation, endgames, game review and tournament preparation.">
@@ -53,7 +53,7 @@
       <label>Engine
         <select id="engine-pick">
           <option value="stockfish">Stockfish</option>
-          <option value="gma-engine-v1.0-nnue" selected>GMA Engine</option>
+          <option value="gma-engine-v1.1-smp-tb" selected>GMA Engine</option>
         </select>
       </label>
       <label>Play as

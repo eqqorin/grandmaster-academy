@@ -1,9 +1,10 @@
 import '../../gm-stockfish.js';
+import { eligible, probe, cachedOutcomes } from './syzygy.js';
 import { Chess } from '../../assets/chess.mjs';
 
 // Keep the live review and opt-in contribution API independent of practice.
 export { evaluatePosition, submitEvaluation, searchLines } from './stockfishAdapter.js';
-export const GMA = 'gma-engine-v1.0-nnue';
+export const GMA = 'gma-engine-v1.1-smp-tb';
 export const STOCKFISH = 'stockfish';
 const SF_FILE = new URL('../../assets/sf19/stockfish-19-lite-single.js', import.meta.url);
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
@@ -46,9 +47,12 @@ function gmaRequest(method, args, timeout) {
   return request(timeout, id => worker.postMessage({ id, method, ...args }));
 }
 
-export async function init({ engineId = GMA } = {}) {
+export async function init({ engineId = GMA, threads = Math.min(4, Math.max(1,
+  (globalThis.navigator?.hardwareConcurrency || 2) - 1)) } = {}) {
+  if (!Number.isInteger(threads) || threads < 1 || threads > 8) throw new RangeError('Invalid threads');
+  if (globalThis.crossOriginIsolated !== true || typeof SharedArrayBuffer !== 'function') threads = 1;
   // Milestone 1 callers can still pass the original unversioned identifier.
-  if (['gma-engine', 'gma-engine-v0.2', 'gma-engine-v0.3', 'gma-engine-v0.4'].includes(engineId)) engineId = GMA;
+  if (['gma-engine', 'gma-engine-v0.2', 'gma-engine-v0.3', 'gma-engine-v0.4', 'gma-engine-v1.0-nnue'].includes(engineId)) engineId = GMA;
   if (engineId !== GMA && engineId !== STOCKFISH) throw new Error('Unknown engine');
   terminate();
   if (engineId === STOCKFISH) {
@@ -64,7 +68,7 @@ export async function init({ engineId = GMA } = {}) {
   current.onerror = current.onmessageerror = event => {
     if (current === worker) shutdown(new Error(event.message || 'Engine worker failed'));
   };
-  try { return await gmaRequest('init', {}, 15000); }
+  try { return await gmaRequest('init', { threads }, 15000); }
   catch (error) {
     if (current === worker) shutdown(error);
     throw error;
@@ -120,7 +124,7 @@ function stockfish(fen, depth, movetime) {
 }
 
 export async function analyzePosition(fen, { depth = 8, movetime = 1000, historyFens = [],
-  targetElo, useBook = false, seed } = {}) {
+  targetElo, useBook = false, seed, nodes = 8000000, tablebase = true, interiorWdl = false } = {}) {
   if (!selected) throw new Error('Call init() first');
   if (typeof fen !== 'string' || fen.length > 256 || /[\r\n]/.test(fen)) throw new Error('Invalid FEN');
   if (!Number.isInteger(depth) || depth < 1 || depth > 64) throw new Error('Invalid depth');
@@ -132,6 +136,8 @@ export async function analyzePosition(fen, { depth = 8, movetime = 1000, history
   if (targetElo !== undefined && (!Number.isInteger(targetElo) || targetElo < 800 || targetElo > 2800)) {
     throw new RangeError('targetElo must be an integer from 800 to 2800');
   }
+  if (!Number.isInteger(nodes) || nodes < 1 || nodes > 8000000) throw new RangeError('Invalid node limit');
+  if (typeof tablebase !== 'boolean' || typeof interiorWdl !== 'boolean') throw new TypeError('Invalid tablebase options');
   if (typeof useBook !== 'boolean') throw new TypeError('Invalid useBook');
   if (seed !== undefined && (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff)) {
     throw new RangeError('Invalid seed');
@@ -140,7 +146,28 @@ export async function analyzePosition(fen, { depth = 8, movetime = 1000, history
     if (targetElo !== undefined || useBook) throw new Error('Practice options require GMA Engine');
     return stockfish(fen, depth, movetime);
   }
-  return gmaRequest('analyze', { fen, depth, movetime, historyFens, targetElo, useBook, seed }, 12000);
+  const args = { fen, depth, movetime, historyFens, targetElo, useBook, seed, nodes };
+  if (interiorWdl) args.wdl = cachedOutcomes();
+  if (!tablebase || !eligible(fen)) return gmaRequest('analyze', args, 12000);
+
+  // The same pending request owns the HTTP timeout and the local fallback.
+  // A cancelled probe cannot post an analysis to a newly initialized worker.
+  return request(12000, (id, finish) => {
+    const current = worker;
+    const controller = new AbortController();
+    const start = performance.now();
+    const budget = movetime || 10000;
+    const timer = setTimeout(() => controller.abort(), Math.min(3000, Math.floor(budget * 0.65)));
+    probe(fen, historyFens, controller.signal).catch(() => undefined).then(hit => {
+      clearTimeout(timer);
+      if (worker !== current || !pending.has(id)) return;
+      if (hit) return finish(null, { ...hit, engineId: GMA });
+      args.movetime = Math.max(1, Math.floor(budget - (performance.now() - start)));
+      try { current.postMessage({ id, method: 'analyze', ...args }); }
+      catch (error) { finish(error); }
+    });
+    return () => { clearTimeout(timer); controller.abort(); };
+  });
 }
 
 // Omit targetElo for unrestricted play. Analyze without a book by default.

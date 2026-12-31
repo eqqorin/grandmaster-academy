@@ -1,4 +1,6 @@
-# GMA Engine v1.0 NNUE
+# GMA Engine v1.1
+
+Use the [Milestone 6 build and verification guide](MILESTONE-6.md) for Lazy SMP, isolation headers, Syzygy and browser benchmarks.
 
 Start with the [Milestone 5 guide](MILESTONE-5.md) for neural evaluation, model training, Polyglot, browser practice levels, SIMD builds and benchmarks. The classical evaluator and Texel workflow below remain available with `GMA_NNUE_FILE=none`.
 
@@ -69,7 +71,7 @@ The root `.cargo/config.toml` enables SIMD128 only for wasm32-unknown-unknown. R
 
 ## 2. Position keys
 
-`src/tt.rs` generates a fixed sequence of 64-bit keys at compile time. Every move updates the piece keys, side, castling and en-passant file. Undo restores the previous key with the board. Repetition comparison drops an en-passant file when no legal capture exists. A search owns a 2 MiB, direct-mapped table with full-key checks, 16-byte entries, mate normalization and a separate halfmove-clock check. A packed move uses 6 source bits, 6 destination bits and 3 promotion bits.
+`src/tt.rs` generates a fixed sequence of 64-bit keys at compile time. Every move updates the piece keys, side, castling and en-passant file. Undo restores the previous key with the board. Repetition comparison drops an en-passant file when no legal capture exists. All workers on one root share a 2 MiB, direct-mapped table with full-key checks, 16-byte entries, mate normalization and a separate halfmove-clock check. A packed move uses 6 source bits, 6 destination bits and 3 promotion bits.
 
 ## 3. Search
 
@@ -82,7 +84,7 @@ The worker and the native UCI binary share the same iterative deepening search i
 - Aspiration starts at ±25 cp after depth one. Failed bounds expand until the score is inside the window. The last completed line survives interruption. Checks extend the search by one ply, capped at eight extensions per path. At depth zero quiescence searches all evasions.
 - A second occurrence inside search scores zero. The Study Room uses chess.js threefold adjudication.
 
-The worker uses the monotonic browser performance clock through wasm-bindgen. Native builds use Rust's monotonic clock. Search polls every 64 nodes and between iterations. Browser limits are 1–64 requested plies, 96 total plies including extensions, 8 million nodes and 10 seconds. Search reserves 5% of the requested time, rounded down to whole milliseconds and capped at 40 ms, for scheduling and returning the result. A 650 ms request has a 618 ms internal target. OS or browser pauses can still cause overruns. Zero milliseconds selects the safety limits. An interrupted iteration keeps the last completed principal variation. Depth zero with a legal move indicates either a book hit or a time-limited fallback. A proven mate can finish early.
+The worker uses the monotonic browser performance clock through wasm-bindgen. Native builds use Rust's monotonic clock. Search polls every 64 nodes and between iterations. Browser limits are 1–64 requested plies, 96 total plies including extensions, 8 million nodes and 10 seconds. Search reserves 5% of the requested time, rounded down to whole milliseconds and capped at 40 ms, for scheduling and returning the result. A 650 ms request has a 618 ms internal target. OS or browser pauses can still cause overruns. Zero milliseconds selects the safety limits. An interrupted iteration keeps the last completed principal variation. Depth zero with a legal move indicates a book hit, tablebase hit or time-limited fallback. A proven mate can finish early.
 
 ## 4. WASM and browser
 
@@ -99,10 +101,10 @@ npm ci
 The existing build script runs this command before the other site assets.
 
 ```sh
-wasm-pack build ./engine-core --target web --release --out-dir ../src/engine/wasm --out-name gma_engine --no-pack --locked
+npm run build:engine:smp
 ```
 
-The worker calls `search_position(fen, history_fens, max_depth, movetime_ms)`. Serve the JavaScript, WASM and generated snippets together. For a static checkout the runtime files are included on this branch. Rebuild after changing the Rust code. Use the adapter from a browser module.
+The worker calls `search_worker`. Direct single-thread calls still use `search_position`. Serve the JavaScript, WASM and generated snippets together. For a static checkout the runtime files are included on this branch. Rebuild after changing the Rust code. Use the adapter from a browser module.
 
 ```js
 import { init, analyzePosition, terminate, GMA, STOCKFISH } from '/src/engine/engineAdapter.js';
@@ -122,11 +124,11 @@ Call `init({ engineId: STOCKFISH })` to switch. In a game, initialize once per e
 | Field | Meaning |
 | --- | --- |
 | bestMove, pv | UCI move or null, and a UCI move array |
-| scoreCp | Side-to-move centipawns, null for a mate or book move |
+| scoreCp | Side-to-move centipawns, null for mate, book moves and decisive tablebase results |
 | mateIn | Signed moves to mate, zero if already mated, null otherwise |
 | nodes, nps | Visited nodes including quiescence and interrupted work, and nodes per second |
 | depth | Last completed iteration in plies |
-| engineId | gma-engine-v1.0-nnue or stockfish |
+| engineId | gma-engine-v1.1-smp-tb or stockfish |
 
 ## 5. Verify and play
 

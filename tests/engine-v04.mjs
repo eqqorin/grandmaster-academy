@@ -13,7 +13,7 @@ function inspect(fen, history, depth, milliseconds = 0) {
   assert.deepEqual(Object.keys(result).sort(), [
     'bestMove', 'depth', 'engineId', 'mateIn', 'nodes', 'nps', 'pv', 'scoreCp'
   ]);
-  assert.equal(result.engineId, 'gma-engine-v1.0-nnue');
+  assert.equal(result.engineId, 'gma-engine-v1.1-smp-tb');
   assert.equal(result.bestMove, result.pv[0] ?? null);
   assert.notEqual(result.scoreCp === null, result.mateIn === null);
   for (const field of ['nodes', 'nps', 'depth']) {

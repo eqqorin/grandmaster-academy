@@ -1,4 +1,5 @@
-import { encodeHistory, searchResult } from './snippets/gma-engine-547aefd58ad228f2/inline0.js';
+import { encodeHistory, searchResult } from './snippets/gma-engine-7c5076d9f389886c/inline0.js';
+import * as __wbg_star0 from '../sharedTable.js';
 
 let wasm;
 
@@ -196,6 +197,29 @@ export function play_position(fen, history_fens, max_depth, movetime_ms, target_
     return ret;
 }
 
+/**
+ * @param {string} fen
+ * @param {any} history_fens
+ * @param {number} max_depth
+ * @param {number} movetime_ms
+ * @param {number} node_limit
+ * @param {number} thread_id
+ * @param {boolean} shared
+ * @param {string} wdl
+ * @param {number | null | undefined} target_elo
+ * @param {boolean} use_book
+ * @param {number} random
+ * @returns {any}
+ */
+export function search_worker(fen, history_fens, max_depth, movetime_ms, node_limit, thread_id, shared, wdl, target_elo, use_book, random) {
+    const ptr0 = passStringToWasm0(fen, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(wdl, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.search_worker(ptr0, len0, history_fens, max_depth, movetime_ms, node_limit, thread_id, shared, ptr1, len1, isLikeNone(target_elo) ? 0xFFFFFF : target_elo, use_book, random);
+    return ret;
+}
+
 async function __wbg_load(module, imports) {
     if (typeof Response === 'function' && module instanceof Response) {
         if (typeof WebAssembly.instantiateStreaming === 'function') {
@@ -230,18 +254,18 @@ async function __wbg_load(module, imports) {
 function __wbg_get_imports() {
     const imports = {};
     imports.wbg = {};
-    imports.wbg.__wbg_encodeHistory_39c8d3556ea376f1 = function() { return handleError(function (arg0, arg1) {
+    imports.wbg.__wbg_encodeHistory_017ded7fd78a9fe2 = function() { return handleError(function (arg0, arg1) {
         const ret = encodeHistory(arg1);
         const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len1 = WASM_VECTOR_LEN;
         getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
         getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
     }, arguments) };
-    imports.wbg.__wbg_now_e6128461714d96b5 = function() {
+    imports.wbg.__wbg_now_60681abb0096b99b = function() {
         const ret = performance.now();
         return ret;
     };
-    imports.wbg.__wbg_searchResult_f3ced5c39716289a = function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) {
+    imports.wbg.__wbg_searchResult_e80a18bc90c543d2 = function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) {
         const ret = searchResult(getStringFromWasm0(arg0, arg1), arg2 === 0x100000001 ? undefined : arg2, arg3 === 0x100000001 ? undefined : arg3, arg4, arg5, arg6, getStringFromWasm0(arg7, arg8));
         return ret;
     };
@@ -262,6 +286,7 @@ function __wbg_get_imports() {
         const ret = getStringFromWasm0(arg0, arg1);
         return ret;
     };
+    imports['../sharedTable.js'] = __wbg_star0;
 
     return imports;
 }

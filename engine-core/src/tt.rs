@@ -1,4 +1,4 @@
-//! Deterministic SplitMix64 keys and a direct-mapped, per-search table.
+//! Deterministic SplitMix64 keys and a lock-free direct-mapped table.
 use crate::{Board, Move};
 
 const SIDE: usize = 12 * 64;
@@ -92,25 +92,87 @@ pub struct TTEntry {
     pub(crate) halfmove: u8,
 }
 
-const COUNT: usize = 1 << 17; // 2 MiB, four entries per 64-byte cache line
-pub(crate) struct Table(Box<[TTEntry]>);
+mod slot;
+use slot::{Slot, COUNT};
 
-impl Table {
-    pub(crate) fn new() -> Self {
-        Self(vec![TTEntry::default(); COUNT].into_boxed_slice())
+impl TTEntry {
+    fn pack(self) -> u64 {
+        self.score as u16 as u64
+            | (self.best_move as u64) << 16
+            | (self.depth as u64) << 32
+            | (self.flag as u64) << 40
+            | (self.halfmove as u64) << 48
     }
-    pub(crate) fn probe(&self, key: u64) -> Option<TTEntry> {
-        let entry = self.0[key as usize & (COUNT - 1)];
-        (entry.depth != 0 && entry.zobrist_key == key).then_some(entry)
-    }
-    pub(crate) fn store(&mut self, entry: TTEntry) {
-        let slot = &mut self.0[entry.zobrist_key as usize & (COUNT - 1)];
-        if slot.zobrist_key != entry.zobrist_key || slot.depth <= entry.depth {
-            *slot = entry;
+    fn unpack(zobrist_key: u64, data: u64) -> Option<Self> {
+        let depth = (data >> 32) as u8;
+        if depth == 0 {
+            return None;
         }
+        let flag = match (data >> 40) as u8 {
+            0 => Flag::Exact,
+            1 => Flag::Alpha,
+            2 => Flag::Beta,
+            _ => return None,
+        };
+        Some(Self {
+            zobrist_key,
+            depth,
+            flag,
+            score: data as i16,
+            best_move: (data >> 16) as u16,
+            halfmove: (data >> 48) as u8,
+        })
     }
 }
 
+// Direct WASM-to-WASM calls. Each worker links its own sidecar instance
+// to the same WebAssembly.Memory before instantiating the search engine.
+#[cfg(target_arch = "wasm32")]
+#[link(wasm_import_module = "../sharedTable.js")]
+extern "C" {
+    fn tt_read(key: u64) -> u64;
+    fn tt_write(key: u64, data: u64);
+    fn claim() -> u32;
+}
+
+pub(crate) enum TranspositionTable {
+    Local(Box<[Slot]>),
+    #[cfg(target_arch = "wasm32")]
+    Shared,
+}
+pub(crate) use TranspositionTable as Table;
+
+impl TranspositionTable {
+    pub(crate) fn new() -> Self {
+        Self::Local((0..COUNT).map(|_| Slot::empty()).collect())
+    }
+
+    pub(crate) fn probe(&self, key: u64) -> Option<TTEntry> {
+        let data = match self {
+            Self::Local(slots) => slots[key as usize & (COUNT - 1)].probe(key),
+            #[cfg(target_arch = "wasm32")]
+            Self::Shared => unsafe { tt_read(key) },
+        };
+        TTEntry::unpack(key, data)
+    }
+
+    pub(crate) fn store(&self, entry: TTEntry) {
+        let key = entry.zobrist_key;
+        match self {
+            Self::Local(slots) => slots[key as usize & (COUNT - 1)].store(key, entry.pack()),
+            #[cfg(target_arch = "wasm32")]
+            Self::Shared => unsafe { tt_write(key, entry.pack()) },
+        }
+    }
+
+    pub(crate) fn claim_nodes(&self) -> u32 {
+        match self {
+            Self::Local(_) => 64,
+            #[cfg(target_arch = "wasm32")]
+            Self::Shared => unsafe { claim() },
+        }
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -159,7 +221,7 @@ mod tests {
     #[test]
     fn full_key_and_depth() {
         assert_eq!(std::mem::size_of::<TTEntry>(), 16);
-        let mut tt = Table::new();
+        let tt = Table::new();
         assert!(tt.probe(0).is_none());
         let entry = TTEntry {
             zobrist_key: 10,
@@ -170,5 +232,33 @@ mod tests {
         tt.store(TTEntry { depth: 2, ..entry });
         assert_eq!(tt.probe(10).unwrap().depth, 4);
         assert!(tt.probe(10 + COUNT as u64).is_none());
+    }
+
+    #[test]
+    fn contended_slots_and_signed_scores() {
+        assert_eq!(std::mem::size_of::<Slot>(), 16);
+        let table = Table::new();
+        std::thread::scope(|scope| {
+            for id in 0..8u64 {
+                let tt = &table;
+                scope.spawn(move || {
+                    let key = (id << 56) | 42;
+                    let entry = TTEntry {
+                        zobrist_key: key,
+                        score: -30000 + id as i16,
+                        best_move: 1234,
+                        depth: 42,
+                        flag: Flag::Beta,
+                        halfmove: 99,
+                    };
+                    for _ in 0..50000 {
+                        tt.store(entry);
+                        if let Some(hit) = tt.probe(key) {
+                            assert_eq!(hit.pack(), entry.pack());
+                        }
+                    }
+                });
+            }
+        });
     }
 }

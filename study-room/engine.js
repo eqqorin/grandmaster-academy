@@ -109,8 +109,9 @@ async function reply() {
       throw new Error('No legal engine reply');
     }
     const mode = result.nnue === undefined ? '' : result.nnue ? ' · NNUE' : ' · Classical';
-    stats.textContent = name + (result.book ? ' · Opening book'
-      : mode + ' · Depth ' + result.depth + ' · ' + result.nodes.toLocaleString() + ' nodes');
+    stats.textContent = name + (result.tablebase ? ' · Syzygy · ' + result.category + ' · DTZ ' + result.dtz
+      : result.book ? ' · Opening book'
+      : mode + (result.threads ? ' · ' + result.threads + (result.threads === 1 ? ' thread' : ' threads') : '') + ' · Depth ' + result.depth + ' · ' + result.nodes.toLocaleString() + ' nodes');
     play({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
   } catch (error) {
     if (turn !== revision) return;

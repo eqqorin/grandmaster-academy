@@ -1,4 +1,4 @@
-//! Single-threaded iterative deepening. Each worker request owns its search state.
+//! Lazy SMP. Each worker owns its board, evaluator, search stack and heuristics.
 use crate::{
     board::{B, K, N, P, Q, R},
     eval::Evaluator,
@@ -11,7 +11,7 @@ use std::sync::{
     LazyLock,
 };
 
-pub const ENGINE_ID: &str = "gma-engine-v1.0-nnue";
+pub const ENGINE_ID: &str = "gma-engine-v1.1-smp-tb";
 const NULL_REDUCTION: u8 = 3;
 const MAX_EXTENSIONS: u8 = 8;
 const ASPIRATION: i32 = 25;
@@ -85,6 +85,60 @@ struct Frame {
     killers: [u16; 2],
 }
 
+#[derive(Default)]
+pub(crate) struct WorkerConfig<'a> {
+    pub id: u8,
+    pub shared: bool,
+    pub wdl: &'a str,
+}
+
+// The adapter supplies a small, per-request snapshot. A worker never
+// synchronously waits on HTTP during negamax. Keys include the halfmove clock.
+#[derive(Default)]
+struct WdlCache(std::collections::BTreeMap<(u64, u32), i8>);
+
+impl WdlCache {
+    fn parse(lines: &str) -> Self {
+        let mut cache = Self::default();
+        for line in lines.lines().take(128) {
+            let Some((outcome, fen)) = line.split_once(' ') else {
+                continue;
+            };
+            let sign = match outcome {
+                "1" => 1,
+                "0" => 0,
+                "-1" => -1,
+                _ => continue,
+            };
+            let Ok(b) = Board::from_fen(fen) else {
+                continue;
+            };
+            if b.rights == 0 && b.half < 100 && (b.occ[0] | b.occ[1]).count_ones() <= 5 {
+                cache.0.insert((b.repetition_key(), b.half), sign);
+            }
+        }
+        cache
+    }
+
+    // Non-PV cutoffs only. WDL supplies a bound, never a mate distance.
+    fn cutoff(&self, b: &Board, key: u64, alpha: i32, beta: i32) -> Option<i32> {
+        if self.0.is_empty()
+            || beta != alpha + 1
+            || b.rights != 0
+            || (b.occ[0] | b.occ[1]).count_ones() > 5
+        {
+            return None;
+        }
+        const TB: i32 = 28_000;
+        match self.0.get(&(key, b.half))? {
+            1 if beta <= TB => Some(TB),
+            -1 if alpha >= -TB => Some(-TB),
+            0 => Some(0),
+            _ => None,
+        }
+    }
+}
+
 struct Search<'a> {
     stop: Option<&'a AtomicBool>,
     extensions: u8,
@@ -93,6 +147,9 @@ struct Search<'a> {
     nnue: crate::nnue::Stack<'a>,
     evaluator: Option<Evaluator>,
     table: Table,
+    thread_id: u8,
+    reserved: u32,
+    wdl: WdlCache,
     frames: Vec<Frame>,
     history: Box<[[i32; 4096]; 2]>,
     path: Vec<u64>,
@@ -228,7 +285,13 @@ fn terminal(b: &Board, ply: usize) -> i32 {
 }
 
 impl<'a> Search<'a> {
-    fn new(path: Vec<u64>, deadline: f64, limit: u64, stop: Option<&'a AtomicBool>) -> Self {
+    fn new(
+        path: Vec<u64>,
+        deadline: f64,
+        limit: u64,
+        stop: Option<&'a AtomicBool>,
+        table: Table,
+    ) -> Self {
         Self {
             stop,
             extensions: 0,
@@ -240,7 +303,10 @@ impl<'a> Search<'a> {
             repetitions: 0,
             nnue: Default::default(),
             evaluator: None,
-            table: Table::new(),
+            table,
+            thread_id: 0,
+            reserved: 0,
+            wdl: WdlCache::default(),
             frames: (0..=MAX_PLY).map(|_| Frame::default()).collect(),
             history: Box::new([[0; 4096]; 2]),
         }
@@ -289,7 +355,11 @@ impl<'a> Search<'a> {
     }
 
     fn iteration(&mut self, b: &mut Board, depth: u8, previous: i32) -> Option<i32> {
-        let mut radius = if depth == 1 { 2 * INF } else { ASPIRATION };
+        let mut radius = if depth == 1 {
+            2 * INF
+        } else {
+            ASPIRATION + 5 * i32::from(self.thread_id)
+        };
         let mut alpha = (previous - radius).max(-INF);
         let mut beta = (previous + radius).min(INF);
         loop {
@@ -373,13 +443,20 @@ impl<'a> Search<'a> {
         mut alpha: i32,
         mut beta: i32,
     ) -> Option<i32> {
-        if self.nodes >= self.limit
-            || (self.nodes & 63 == 0
-                && (clock::now() >= self.deadline
-                    || self.stop.is_some_and(|s| s.load(Ordering::Relaxed))))
-        {
+        if self.nodes >= self.limit {
             return None;
         }
+        if self.reserved == 0 {
+            if clock::now() >= self.deadline || self.stop.is_some_and(|s| s.load(Ordering::Relaxed))
+            {
+                return None;
+            }
+            self.reserved = self.table.claim_nodes();
+            if self.reserved == 0 {
+                return None;
+            }
+        }
+        self.reserved -= 1;
         self.nodes += 1;
         self.frames[ply].pv.clear();
         let key = b.repetition_key();
@@ -395,6 +472,11 @@ impl<'a> Search<'a> {
             } else {
                 0
             });
+        }
+        if ply > 0 && self.null_floor.is_none() {
+            if let Some(bound) = self.wdl.cutoff(b, key, alpha, beta) {
+                return Some(bound);
+            }
         }
         // Keep exact mate scores inside the window so a cached bound cannot truncate the PV.
         alpha = alpha.max(-MATE_SCORE + ply as i32 - 1);
@@ -676,6 +758,29 @@ fn bounded_search(
     stop: Option<&AtomicBool>,
     options: PlayOptions,
 ) -> Result<SearchResult, &'static str> {
+    worker_search(
+        fen,
+        history_fens,
+        max_depth,
+        movetime_ms,
+        limit,
+        stop,
+        options,
+        WorkerConfig::default(),
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn worker_search(
+    fen: &str,
+    history_fens: &[&str],
+    max_depth: u8,
+    movetime_ms: u32,
+    limit: u64,
+    stop: Option<&AtomicBool>,
+    options: PlayOptions,
+    worker: WorkerConfig<'_>,
+) -> Result<SearchResult, &'static str> {
     let start = clock::now();
     if max_depth == 0 || max_depth > MAX_DEPTH {
         return Err("Search depth must be between 1 and 64");
@@ -719,12 +824,26 @@ fn bounded_search(
             });
         }
     }
+    #[cfg(target_arch = "wasm32")]
+    let table = if worker.shared {
+        Table::Shared
+    } else {
+        Table::new()
+    };
+    #[cfg(not(target_arch = "wasm32"))]
+    let table = {
+        debug_assert!(!worker.shared);
+        Table::new()
+    };
     let mut state = Search::new(
         path,
         start + f64::from(search_budget(movetime_ms)),
         limit,
         stop,
+        table,
     );
+    state.thread_id = worker.id;
+    state.wdl = WdlCache::parse(worker.wdl);
     state.nnue = crate::nnue::Stack::new(crate::nnue::embedded(), &b, MAX_PLY);
     let mut completed = 0;
     let mut pv: Vec<String> = first_legal(&mut b).map(|m| m.uci()).into_iter().collect();
@@ -738,9 +857,10 @@ fn bounded_search(
             score = 0;
             pv.clear();
         }
-        state.nodes = 1;
+        state.nodes = u64::from(limit > 0 && state.table.claim_nodes() > 0);
     } else {
-        for depth in 1..=max_depth {
+        for iteration in 1..=max_depth {
+            let depth = (iteration + worker.id % 2).min(MAX_DEPTH);
             if clock::now() >= state.deadline {
                 break;
             }
@@ -753,11 +873,16 @@ fn bounded_search(
             };
             completed = depth;
             score = value;
-            pv = state.frames[0].pv.iter().map(|m| m.uci()).collect();
+            if worker.id == 0 {
+                pv = state.frames[0].pv.iter().map(|m| m.uci()).collect();
+            }
             if score.abs() >= MATE_BOUND && MATE_SCORE - score.abs() <= i32::from(depth) {
                 break;
             }
         }
+    }
+    if worker.id != 0 {
+        pv.clear();
     }
     let elapsed = (clock::now() - start).max(0.001);
     let mate = score.abs() >= MATE_BOUND;
@@ -865,8 +990,21 @@ mod tests {
             assert_eq!(relative_mate(stored, -2), sign * (MATE_SCORE - 5));
         }
     }
+    #[test]
+    fn wdl_cutoffs_require_matching_clock_and_non_pv_window() {
+        let fen = "7k/8/8/8/8/8/4Q3/K7 b - - 0 1";
+        let mut b = Board::from_fen(fen).unwrap();
+        let mut state = fresh();
+        state.wdl = WdlCache::parse(&format!("-1 {fen}\n1 1K6/1P2k3/7p/8/8/8/r7/3R4 w - - 0 1"));
+        assert_eq!(state.wdl.0.len(), 1);
+        assert_eq!(state.negamax(&mut b, 5, 1, 0, 1), Some(-28000));
+        assert_eq!(state.nodes, 1);
+        assert_eq!(state.wdl.cutoff(&b, b.key, -INF, INF), None);
+        b.half = 1;
+        assert_eq!(state.wdl.cutoff(&b, b.key, 0, 1), None);
+    }
     fn fresh() -> Search<'static> {
-        Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None)
+        Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None, Table::new())
     }
 
     #[test]

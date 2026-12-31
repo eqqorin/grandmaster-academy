@@ -1,6 +1,7 @@
 use std::{env, fs, path::PathBuf};
 
 fn main() {
+    println!("cargo:rustc-check-cfg=cfg(gma_sidecar)");
     println!("cargo:rerun-if-env-changed=GMA_NNUE_FILE");
     let default = PathBuf::from("net/gma-net-v1.nnue");
     let source = match env::var_os("GMA_NNUE_FILE") {

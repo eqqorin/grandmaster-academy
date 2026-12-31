@@ -1,37 +1,45 @@
-import initWasm, { perft_bench, play_position, nnue_loaded } from './wasm/gma_engine.js';
+import { perft_bench, nnue_loaded } from './wasm/gma_engine.js';
+import { initPool, runSearch } from './smpPool.js';
 
 let ready;
-async function run({ method, fen, depth, movetime, historyFens, targetElo, useBook = false, seed }) {
-  await (ready ??= initWasm());
-  if (method === 'init') return { nnue: nnue_loaded() };
+async function run(data) {
+  const { method, fen, depth, movetime, threads = 1, nodes = 8000000 } = data;
+  if (method === 'init') {
+    if (!Number.isInteger(threads) || threads < 1 || threads > 8) throw new Error('Invalid threads');
+    return ready ??= initPool(threads);
+  }
+  if (!ready) throw new Error('Initialize worker first');
+  await ready;
   if (typeof fen !== 'string' || fen.length > 256) throw new Error('Invalid FEN');
   if (!Number.isInteger(depth)) throw new Error('Invalid depth');
   if (method === 'perft') {
     if (depth < 0 || depth > 6) throw new Error('Invalid perft depth');
     const start = performance.now();
-    const nodes = perft_bench(fen, depth);
+    const count = perft_bench(fen, depth);
     const elapsedMs = performance.now() - start;
-    const nps = elapsedMs > 0 ? Math.round(Number(nodes) * 1000 / elapsedMs) : null;
-    return { nodes, elapsedMs, nps };
+    const nps = elapsedMs > 0 ? Math.round(Number(count) * 1000 / elapsedMs) : null;
+    return { nodes: count, elapsedMs, nps };
   }
   if (method !== 'analyze') throw new Error('Unknown engine request');
   if (depth < 1 || depth > 64) throw new Error('Invalid depth');
+  if (!Number.isInteger(nodes) || nodes < 1 || nodes > 8000000) throw new Error('Invalid node limit');
   if (!Number.isInteger(movetime) || movetime < 0 || movetime > 10000) {
     throw new Error('Invalid movetime');
   }
+  const { targetElo, seed } = data;
   if (targetElo !== undefined && (!Number.isInteger(targetElo) || targetElo < 800 || targetElo > 2800)) {
     throw new RangeError('Invalid targetElo');
   }
   const random = seed ?? Math.floor(Math.random() * 0x100000000);
-  const result = play_position(fen, historyFens, depth, movetime, targetElo, useBook, random);
-  return { ...result, book: result.nodes === 0 && result.scoreCp === null && result.mateIn === null,
+  const result = await runSearch({ ...data, random });
+  return { ...result, book: result.depth === 0 && result.scoreCp === null && result.mateIn === null,
     nnue: nnue_loaded() };
 }
 
-self.onmessage = async ({ data }) => {
-  try {
-    self.postMessage({ id: data.id, result: await run(data) });
-  } catch (error) {
-    self.postMessage({ id: data.id, error: String(error) });
-  }
+let queue = Promise.resolve();
+self.onmessage = ({ data }) => {
+  queue = queue.then(async () => {
+    try { self.postMessage({ id: data.id, result: await run(data) }); }
+    catch (error) { self.postMessage({ id: data.id, error: String(error) }); }
+  });
 };
