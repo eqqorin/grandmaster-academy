@@ -45,7 +45,9 @@ fn group(b: &Board, c: usize, mut pawns: u64) -> i32 {
         let mut partners = pawns & (files | (files << 8) | (files << 16));
         while partners != 0 {
             let other = pop(&mut partners);
-            let near = (king % 8).abs_diff(sq % 8).min((king % 8).abs_diff(other % 8));
+            let near = (king % 8)
+                .abs_diff(sq % 8)
+                .min((king % 8).abs_diff(other % 8));
             let far = near.saturating_sub(1).min(4) as i32;
             let mut value = lane(b, c, sq) + lane(b, c, other);
             if other / 8 == sq / 8 + 2 {

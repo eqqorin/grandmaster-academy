@@ -26,7 +26,10 @@ fn diagram(
     b.pieces[0][K] = 1 << white;
     b.pieces[1][K] = 1 << black;
     b.pieces[1][kind] = 1 << unit;
-    b.occ = [b.pieces[0][P] | b.pieces[0][K], b.pieces[1][K] | b.pieces[1][kind]];
+    b.occ = [
+        b.pieces[0][P] | b.pieces[0][K],
+        b.pieces[1][K] | b.pieces[1][kind],
+    ];
     if (b.occ[0] | b.occ[1]).count_ones() != 5 || b.checked(0) || b.checked(1) {
         return None;
     }

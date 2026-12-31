@@ -1,0 +1,23 @@
+{
+  "totals": {
+    "games": 16,
+    "games_with_pair": 5,
+    "decisions": 683,
+    "qualifying": 38,
+    "own": 14,
+    "opposing": 17,
+    "both": 7
+  },
+  "studies": [
+    {
+      "pgn": "passers-external.pgn",
+      "games": 16,
+      "games_with_pair": 5,
+      "decisions": 683,
+      "qualifying": 38,
+      "own": 14,
+      "opposing": 17,
+      "both": 7
+    }
+  ]
+}

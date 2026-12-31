@@ -4,7 +4,7 @@
 
 ### [Connected passed pawns](passers/README.md)
 
-Two solvers independently found 2,298,284 new promotion exercises. A replay of 2,304 sampled keys confirmed every solution. The total reaches 11,774,938 distinct exercises. Engine search and paired matches for the new evaluation are pending.
+Two solvers independently found 2,298,284 new promotion exercises. A replay of 2,304 sampled keys confirmed every solution. The total reaches 11,774,938 distinct exercises. Tablebases find 391,264 positions where the key is the only win and 11,812 where the key gives away a win. The trial scored 21.5/40 against the default and lost 16/16 to full Stockfish 19. The cumulative reference archive now covers 192 losses.
 
 ### [Checking threats and interrupted search](threats/README.md)
 
