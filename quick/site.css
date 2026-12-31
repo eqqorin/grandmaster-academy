@@ -118,6 +118,7 @@
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px) {
   .wrap.hero {grid-template-columns:1fr 1fr}
   .hero .pitch {display:block;padding-inline:6px}
+  #clocks,.study-links {width:100%}
   .study-links .tool {min-height:44px;padding:5px}
   .study-links small {display:none}
 }
