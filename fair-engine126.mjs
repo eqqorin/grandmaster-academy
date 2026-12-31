@@ -3,7 +3,7 @@
 import {Chess} from "./assets/chess.mjs";
 
 const depth=4, perSide=18;
-const engineId="crownforge-nnue";
+const engineId="crownforge-v1-d4";
 const movePattern=/^[a-h][1-8][a-h][1-8][qrbn]?$/;
 const summary=()=>({sampled:0,checked:0,matched:0,critical:0,criticalMatched:0,decisions:[]});
 

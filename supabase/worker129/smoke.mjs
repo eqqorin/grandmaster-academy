@@ -9,7 +9,7 @@ function report(step) {
 const before=globalThis.onmessage;
 const {makeWorker}=await import("./crownforge.mjs");
 const {sample,initialize133,compare,engineId}=await import("./engine.mjs");
-const moves="d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 f8e7 g1f3 e8g8 d1c2 b8d7 e1g1 a7a5 f1d1 d5c4 f3e5 d7e5 d4e5 f6d5 e2e4 a8b8 e4d5".split(" ");
+const moves="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 f1e2 e7e5 d4b3 f8e7 g2g4 h7h6 h2h4 c8e6 c1e3 b8d7 e2f3 a8a7 g4g5".split(" ");
 const {prepare}=await import("./plan130.mjs");
 const original=prepare({moves,plan:null},sample);
 const {rows}=prepare({moves,...original.checkpoint},()=>assert.fail("Replayed a planned position"));
@@ -27,7 +27,7 @@ try {
   assert.equal(await compare(worker,moves,rows[0],undefined,500),null,"Never count a truncated search");
   // Exercise both sides and an excluded position with the bundled engine.
   console.log("Crownforge baseline",results);
-  assert.deepEqual(results.map(choice=>choice?.best ?? null),["e2e4","d5b4",null]);
+  assert.deepEqual(results.map(choice=>choice?.best ?? null),["e2f3","a8c8",null]);
   assert.ok(results.slice(0,1).every(choice=>choice.matched && choice.gap>=15));
 } finally {
   worker.terminate();

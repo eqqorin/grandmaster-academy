@@ -10,7 +10,7 @@ export class Engine {
     this.pending?.(new DOMException('Search cancelled', 'AbortError'))
     this.pending = undefined
   }
-  async evaluate(board: Chess, depth = 4): Promise<Evaluation> {
+  async evaluate(board: Chess, depth: number | 'play' = 4): Promise<Evaluation> {
     if (board.isGameOver()) return { move: '', score: board.isCheckmate() ? -100000 : 0, depth: 0 }
     if (this.pending) throw Error('Search in progress')
     const fresh = !this.worker
@@ -40,7 +40,7 @@ export class Engine {
             w.postMessage('isready')
           } else if (line === 'readyok') {
             w.postMessage('position fen ' + board.fen())
-            w.postMessage('go depth ' + depth)
+            w.postMessage(depth === 'play' ? 'go movetime 900' : 'go depth ' + depth)
           } else if (line.startsWith('info depth')) {
             const match = line.match(/depth (\d+).*?score (cp|mate) (-?\d+)/)
             if (match) {

@@ -4,8 +4,8 @@ import {signedIn} from "./account.js?v=220";
 import {Chess} from "./assets/chess.mjs";
 import {createFairReports} from "./fair-report186.js";
 
-const currentEngine="crownforge-nnue";
-const engineLabel=id=>id===currentEngine?"Crownforge":id==="legacy"?"Earlier scan":"Earlier scan";
+const currentEngine="crownforge-v1-d4";
+const engineLabel=id=>id===currentEngine?"Crownforge":"Earlier scan";
 const el=id=>(globalThis.academyViews ?? document).getElementById(id);
 
 const call=(op,payload={})=>rpc("academy_fair126",{op,payload});

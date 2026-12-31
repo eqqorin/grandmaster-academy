@@ -1088,7 +1088,7 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
-      const cacheID=JSON.stringify(["analysis266","crownforge-nnue",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const cacheID=JSON.stringify(["analysis266","crownforge-v1-d4",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
       const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
         c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
       if(hit){
@@ -1316,7 +1316,7 @@
     const moves=position.history({verbose:true});
     if(!moves.length||moves.length>600)throw Error("Review unavailable");
     const analyzedDepth=effectiveDepth(), analyzedPV=E("pv84").value||"1";
-    const id=JSON.stringify(["analysis266","crownforge-nnue","Crownforge",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+    const id=JSON.stringify(["analysis266","crownforge-v1-d4","Crownforge",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
     const [{Chess},{reviewRoot,reviewCollector},{grade266},{counts266}]=await reviewModules();
     if(!active())return;
     const hit=cache().find(c=>c?.id===id&&c.rows?.length===moves.length&&

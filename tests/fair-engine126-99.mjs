@@ -105,7 +105,7 @@ test("bundled Crownforge accepts MultiPV review of both sides in a worker",async
   });
   const r=await analyze126(moves.slice(0,24));
   assert.equal(r.depth,4);
-  assert.equal(r.engine,"crownforge-nnue");
+  assert.equal(r.engine,"crownforge-v1-d4");
   assert.equal(terminated,true);
   for(const side of [r.white,r.black]){
     assert.equal(side.sampled,2);

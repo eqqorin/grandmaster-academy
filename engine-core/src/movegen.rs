@@ -152,7 +152,32 @@ impl Board {
     }
 
     /// Stream candidates directly to the caller. No move-list allocations.
-    pub fn pseudo_moves(&self, mut emit: impl FnMut(Move)) {
+    pub fn pseudo_moves(&self, emit: impl FnMut(Move)) {
+        self.generate(false, emit)
+    }
+
+    // A pawn outside the king's slider rays cannot be pinned. When not
+    // in check a free single push proves we're not stalemated.
+    pub(crate) fn free_push(&self) -> bool {
+        let us = &self.pieces[self.side];
+        let k = us[K].trailing_zeros() as usize;
+        let empty = !(self.occ[0] | self.occ[1]);
+        let available = if self.side == 0 {
+            empty >> 8
+        } else {
+            empty << 8
+        };
+        let mut pawns = available & us[P];
+        if pawns == 0 {
+            return false;
+        }
+        for ray in &RAYS {
+            pawns &= !ray[k];
+        }
+        pawns != 0
+    }
+
+    pub(crate) fn generate(&self, tactical: bool, mut emit: impl FnMut(Move)) {
         let c = self.side;
         let enemy = 1 - c;
         let occ = self.occ[c] | self.occ[enemy];
@@ -166,7 +191,7 @@ impl Board {
                         let mut t =
                             PAWNS[c][from] & (self.occ[enemy] | self.ep.map_or(0, |i| 1 << i));
                         let one = if c == 0 { from + 8 } else { from - 8 };
-                        if occ & (1 << one) == 0 {
+                        if (!tactical || !(8..56).contains(&one)) && occ & (1 << one) == 0 {
                             t |= 1 << one;
                             if from / 8 == [1, 6][c] {
                                 let two = if c == 0 { from + 16 } else { from - 16 };
@@ -175,7 +200,9 @@ impl Board {
                         }
                         t
                     }
-                    _ => attacks(kind, from, occ),
+                    _ => {
+                        attacks(kind, from, occ) & if tactical { self.occ[enemy] } else { u64::MAX }
+                    }
                 } & allowed;
                 while targets != 0 {
                     let to = pop(&mut targets);
@@ -194,6 +221,9 @@ impl Board {
                     }
                 }
             }
+        }
+        if tactical {
+            return;
         }
         // Check the origin and transit here. Destination is checked after moving both pieces.
         let base = c * 56;

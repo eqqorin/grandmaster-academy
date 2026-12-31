@@ -2,6 +2,7 @@ use std::{env, fs, path::PathBuf};
 
 fn main() {
     println!("cargo:rustc-check-cfg=cfg(gma_sidecar)");
+    println!("cargo:rustc-check-cfg=cfg(gma_starter_net)");
     println!("cargo:rerun-if-env-changed=GMA_NNUE_FILE");
     println!("cargo:rerun-if-changed=weights/engine-id");
     let version = fs::read_to_string("weights/engine-id").expect("engine ID");
@@ -28,6 +29,12 @@ fn main() {
         println!("cargo:rerun-if-changed={}", path.display());
         let bytes = fs::read(&path).expect("Missing NNUE weights");
         assert!(bytes.len() == 402092 && bytes.starts_with(b"GMANET01"), "Bad NNUE file");
+        // The small starter model helps order root moves. Only a new
+        // candidate or promoted net replaces the classical leaf evaluator.
+        println!("cargo:rerun-if-changed=net/gma-net-v1.nnue");
+        if fs::read("net/gma-net-v1.nnue").is_ok_and(|v| v == bytes) {
+            println!("cargo:rustc-cfg=gma_starter_net");
+        }
         fs::write(out, bytes).unwrap();
     } else {
         // Keep the existing v1 source-only development build usable.

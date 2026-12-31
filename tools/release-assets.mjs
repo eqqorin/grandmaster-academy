@@ -48,7 +48,7 @@ export function stage() {
       if (!entry.isFile()) throw Error('Non-regular asset: '+path);
       const bytes = readFileSync(path);
       inspect(path, path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
-      if (/stockfish|sf19|practice-bot139|ghost99\.js/i.test(path) ||
+      if (/stockfish|sf19|bot124\.webp|practice-bot139|ghost99\.js/i.test(path) ||
           (/\.(?:m?js|html|json|txt|md|xml|css|webmanifest)$/i.test(path) && /stockfish|\bsf19\b|practice-bot139|ghost99\.js/i.test(bytes.toString())))
         throw Error('Retired engine asset or reference: '+path);
       if (path.startsWith('src/engine/') && path.endsWith('.wasm')) {

@@ -98,7 +98,7 @@ async function reply() {
       if (turn !== revision) return;
       ready = true;
     }
-    const options = { depth: 12, movetime: 650, historyFens: history.slice(-100).map(m => m.before) };
+    const options = { depth: 32, movetime: 900, historyFens: history.slice(-100).map(m => m.before) };
     const result = pick.value === GMA
       ? await getMoveForRating(game.fen(), level.value ? Number(level.value) : undefined, options)
       : await analyzePosition(game.fen(), options);

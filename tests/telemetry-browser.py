@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), partial(Handler,directory='.')) as ser
           document.body.innerHTML = '<main style="max-width:100%;background:#111;color:#eee"></main>';
           const { mountStats } = await import('/src/engine/adminStats.js');
           const rows = [600,1400].map(tier_min=>({tier_min,tier_max:tier_min+199,
-            engine_version:'gma-engine-v1.1-smp-tb',bot_persona:'Positional Strategist',games:40,
+            engine_version:'gma-engine-v1.1-smp-tb',bot_persona:'Crownforge',games:40,
             win_rate:.5,draw_rate:.25,loss_rate:.25,acpl:18,estimated_elo:1712}));
           await mountStats(document.querySelector('main'),async()=>rows, null,()=>true);
         }""")
@@ -49,7 +49,7 @@ with ThreadingHTTPServer(('127.0.0.1',0), partial(Handler,directory='.')) as ser
               try {
                 const g=await e.analyzePosition(fen,{depth:2,movetime:2000});
                 const pairs=[];
-                await collect([{fen,reference:{engineId:'Stockfish 19 Lite',bestMove:'e2e4',scoreCp:1500,depth:16}}],
+                await collect([{fen,reference:{engineId:g.engineId,bestMove:'e2e4',scoreCp:1500,depth:16}}],
                   '1-0',e,(_,p)=>pairs.push(p),()=>true);
                 return {id:g.engineId,ready,pairs:pairs.length};
               } finally { e.terminate(); }

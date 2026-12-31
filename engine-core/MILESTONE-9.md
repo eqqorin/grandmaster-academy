@@ -2,12 +2,23 @@
 
 Use a private Linux build machine, a clean checkout and a disposable Academy database first. This branch ships the existing v1 network. A release candidate becomes v2 only after H1 and a successful isolated release build. No command below publishes the website.
 
+## Crownforge search
+
+The default starter network orders quiet moves at the root. The tapered positional evaluator scores leaves. New candidate weights use the incremental neural evaluator so a weight promotion must outperform the actual starter search. The three-piece queen and rook endings reward driving the bare king toward the edge and bringing the stronger king closer. Mate scores still require a searched mate.
+
+Check engine changes using reversed colors and matched time controls. Keep the opponent executable outside the web root. Use the paired runner with the fixed smoke positions to investigate regressions. These five pairs cannot certify playing strength or assign an Elo.
+
+```sh
+cargo build --manifest-path engine-core/Cargo.toml --release --locked --bin uci
+node tools/uci-pairs.mjs --baseline "$BASELINE_UCI" --candidate engine-core/target/release/uci --pairs 5 --ms 100 --smoke --replay engine-core/tests/openings.txt
+```
+
 ## 1. Enable the disagreement collector
 
 Install Git, a C++20 compiler, Make, PostgreSQL client tools, Python 3.11 with venv, Node 24 with npm, Rust stable with rustup, tar, util-linux and coreutils. Run from the project root after cloning.
 
 ```bash
-git clone --branch feature/gma-engine-m9 https://github.com/eqqorin/grandmaster-academy.git
+git clone --branch release/crownforge https://github.com/eqqorin/grandmaster-academy.git
 cd grandmaster-academy
 rustup target add wasm32-unknown-unknown
 cargo install wasm-pack --version 0.13.1 --locked
@@ -25,7 +36,7 @@ PGSERVICE=gma_staging_owner psql -X -v ON_ERROR_STOP=1 \
   -f supabase/migrations/20261231113115_engine_performance_stats.sql
 ```
 
-Sign in and check **Help improve GM Academy** in Game Review. The option starts unchecked, applies in that tab and resets on an identity change. Run a depth 15–18 review or finish an online game or saved coach game. The extra worker operates after play. Collection stops if the tab is hidden, a match starts or the account changes. It is best effort, with no persisted client backlog.
+Sign in and check **Help improve GM Academy** in Game Review. The option starts unchecked, applies in that tab and resets on an identity change. Review a finished game or finish an online game or saved coach game. The extra worker operates after play. Collection stops if the tab is hidden, a match starts or the account changes. It is best effort, with no persisted client backlog.
 
 The collector checks both scores on the same board and converts side-to-move scores to White's perspective. The threshold includes exactly 120 cp. Deep GMA results must complete at least two plies beyond the shallow search. Check, captures, promotions, mate scores and terminal positions are skipped. SQL also rejects pseudo-captures and en passant targets conservatively. The first accepted label wins. The unique key retains board, turn, castling and en passant fields and resets move clocks. Unknown game results use `*`. Stockfish pairs also populate the existing side-to-move evaluation store. The training queue carries no account, game ID, chat, URL, PGN or profile fields.
 
@@ -40,7 +51,7 @@ select * from academy.engine_performance_stats
 order by engine_version, bot_persona, tier_min;
 ```
 
-Results use the bot's perspective. The panel covers Academy Guide, Tactical Challenger, Positional Strategist, Endgame Professor and GM Boss. Only populated bands appear. Estimated Elo uses mean opponent band midpoints plus 400 times the base-10 logarithm of smoothed score odds. Draws count half and each side gets a half-point prior. ACPL divides total centipawn loss by scored bot moves using a fixed five-ply root and four-ply child, skipping mate scores and unfinished searches. Unavailable ACPL stays null. Opt-in sampling, band rounding and client measurements make these figures provisional. They never adjust student ratings or promote a model.
+Results use Crownforge’s perspective. The practice room offers one engine. Only populated bands appear. Estimated Elo uses mean opponent band midpoints plus 400 times the base-10 logarithm of smoothed score odds. Draws count half and each side gets a half-point prior. ACPL divides total centipawn loss by scored engine moves using a fixed five-ply root and four-ply child, skipping mate scores and unfinished searches. Unavailable ACPL stays null. Opt-in sampling, band rounding and client measurements make these figures provisional. They never adjust student ratings or promote a model.
 
 ## 3. Retrain and run the paired SPRT
 
@@ -66,7 +77,7 @@ python3 engine-core/scripts/test_release.py
 python3 engine-core/scripts/openings.py
 ```
 
-Use a trusted White-perspective anchor EPD with one `fen | score_cp | result` per line. To generate a new file once from the bundled Stockfish, run the following. For an existing file set `GMA_ANCHOR` to its absolute path and skip generation.
+Use a trusted White-perspective anchor EPD with one `fen | score_cp | result` per line. To generate a new file once with an offline Stockfish executable on PATH, run the following. For an existing file set `GMA_ANCHOR` to its absolute path and skip generation.
 
 ```bash
 npm run generate:training -- --out engine-core/data/anchor.epd --count 100000 --jobs 4 --depth 10

@@ -184,7 +184,7 @@ function thinking(ticket: number) {
   say('Crownforge is thinking…')
   board.set(game, false, side === 'b')
   void engine
-    .evaluate(game, 7)
+    .evaluate(game, 'play')
     .then(({ move }) => {
       if (ticket !== revision) return
       play(game, move)

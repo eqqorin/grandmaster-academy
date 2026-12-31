@@ -19,7 +19,7 @@ module.exports=async (page,assert)=>{
   await at("#adjust124").click();
   await at("#layout124 [value=reset]").click();
   await at("#archive78").waitFor();
-  assert.match(await at("#recommend78").getAttribute("data-bot124"),/^(guardian|trickster|raider|strategist)$/);
+  assert.match(await at("#recommend78").getAttribute("data-engine124"),/^crownforge$/);
   assert.equal(await at("#ghost124,#labGhost124,#sprintBrief124,#pulseRanks124").count(),0);
   assert.equal(await at("#raceLaunch99").count(),1);
   const deck=await at("#dashboard62 .deck78").evaluate(d=>({

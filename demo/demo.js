@@ -105,7 +105,8 @@ function chooseEngine(useFull) {
   hint.textContent = "Crownforge runs on this device when you analyze.";
 }
 
-// Score only an exact line at the requested depth matching the final UCI move.
+// Accept exact scores at the requested depth. A verified mate in one
+// can finish earlier and must report its actual search depth.
 // Replay the sample history so the engine can account for repeated positions.
 analyze.onclick = () => {
   if (engine) return stopAnalysis("Analysis stopped.");
@@ -151,10 +152,12 @@ analyze.onclick = () => {
         worker.postMessage("ucinewgame");
         worker.postMessage("position startpos" + (moves.length ? " moves " + moves.join(" ") : ""));
         worker.postMessage("go depth " + depth);
-      } else if (searching && line.startsWith("info ") && Number(line.match(/\bdepth (\d+)/)?.[1]) === depth) {
+      } else if (searching && line.startsWith("info ")) {
+        const actual = Number(line.match(/\bdepth (\d+)/)?.[1]);
         const value = line.match(/\bscore (cp|mate) (-?\d+)\b/);
         if (value && !/\b(upperbound|lowerbound)\b/.test(line)) {
-          score = { kind: value[1], value: Number(value[2]), move: line.match(/\bpv (\S+)/)?.[1] };
+          if (actual !== depth && !(actual > 0 && actual < depth && value[1] === 'mate' && value[2] === '1')) return;
+          score = { depth: actual, kind: value[1], value: Number(value[2]), move: line.match(/\bpv (\S+)/)?.[1] };
         }
       } else if (searching && line.startsWith("bestmove ")) {
         const lan = line.split(/\s+/)[1];
@@ -164,12 +167,13 @@ analyze.onclick = () => {
             move = new Chess(snapshot.fen).move({from:lan.slice(0,2),to:lan.slice(2,4),promotion:lan[4]});
           } catch { /* Reject illegal engine output below. */ }
         }
-        if (!move || move.lan !== lan || !score || score.move !== lan) return stopAnalysis("No reliable score at this depth.");
+        if (!move || move.lan !== lan || !score || score.move !== lan ||
+            (score.depth !== depth && !move.san.endsWith('#'))) return stopAnalysis("No reliable score at this depth.");
         const white = snapshot.turn === "w" ? score.value : -score.value;
         const leader = white > 0 ? "White" : "Black";
         const estimate = score.kind === "mate" ? leader + " mates in " + Math.abs(white)
           : white === 0 ? "Even" : leader + " +" + (Math.abs(white) / 100).toFixed(2) + " pawns";
-        stopAnalysis(label(move, ply + 1) + " · " + estimate + " · " + version + " · Depth " + depth);
+        stopAnalysis(label(move, ply + 1) + " · " + estimate + " · " + version + " · Depth " + score.depth);
       }
     };
     worker.postMessage("uci");

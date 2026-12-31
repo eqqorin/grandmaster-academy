@@ -9,7 +9,7 @@ import { Chess } from '../assets/chess.mjs';
 
 const {values:opt} = parseArgs({options:{
   baseline:{type:'string'}, candidate:{type:'string'}, pairs:{type:'string'}, ms:{type:'string',default:'650'},
-  margin:{type:'string',default:'0'}, smoke:{type:'boolean'}
+  margin:{type:'string',default:'0'}, smoke:{type:'boolean'}, replay:{type:'string'}
 }});
 const n = Number(opt.pairs), ms = Number(opt.ms), margin = Number(opt.margin);
 if (!opt.baseline || !opt.candidate || !Number.isSafeInteger(n) || n < 1 ||
@@ -29,7 +29,7 @@ function engine(path) {
       for (;;) {
         const {value,done}=await lines.next();
         if (done) throw Error(path+' timed out or stopped');
-        if (value.startsWith('info string ')) throw Error(value);
+        if (/^info string (error|invalid|illegal|missing|bad )/i.test(value)) throw Error(value);
         if (value.startsWith(prefix)) return value;
       }
     } finally { clearTimeout(timer); }
@@ -40,6 +40,17 @@ function engine(path) {
 // Existing attributed Lichess broadcast sample. Use the first 12 plies.
 const book = JSON.parse(readFileSync(new URL('../assets/masters142/games-1.json',import.meta.url),'utf8'))
   .map(([line])=>line.split(' ').slice(0,12)).filter(moves=>moves.length===12);
+// Fixed replays are diagnostic only. Never apply a population bound to them.
+let replay;
+if (opt.replay) {
+  if (!opt.smoke) throw Error('Fixed openings require --smoke');
+  replay=readFileSync(opt.replay,'utf8').trim().split(/\r?\n/).map(line=>{
+    const game=new Chess(), moves=line.trim().split(/\s+/);
+    if (moves.length!==12) throw Error('Expected twelve plies');
+    return moves.map(move=>game.move(move).san);
+  });
+  if (replay.length!==n) throw Error('Choose exactly one pair per opening');
+}
 const engines=paths.map(engine);
 async function play(opening, white) {
   const game=new Chess(), moves=[];
@@ -61,7 +72,7 @@ async function play(opening, white) {
   const winner=game.isCheckmate()?(game.turn()==='w'?1-white:white):null;
   const score=winner===null?0.5:winner===1?1:0;
   console.log(JSON.stringify({opening:prefix,white: white?'candidate':'baseline',score,
-    plies:moves.length,termination:game.isCheckmate()?'mate':game.isDraw()?'draw':'ply cap'}));
+    plies:moves.length,moves:moves.slice(12),termination:game.isCheckmate()?'mate':game.isDraw()?'draw':'ply cap'}));
   return score;
 }
 
@@ -69,7 +80,7 @@ try {
   for (const e of engines) { e.send('uci'); await e.wait('uciok'); }
   let points=0;
   for (let i=0;i<n;i++) {
-    const opening=book[randomInt(book.length)];
+    const opening=replay?.[i] ?? book[randomInt(book.length)];
     for (const white of [i%2,1-i%2]) points+=await play(opening,white);
   }
   const mean=points/(2*n);
@@ -77,8 +88,9 @@ try {
   const lower=Math.max(0,mean-Math.sqrt(Math.log(20)/(2*n)));
   const elo=p=>400*Math.log10(p/(1-p));
   const passed=elo(lower)>=-margin;
-  console.log('Candidate',points,'/',2*n,'relative Elo',elo(mean).toFixed(1),
-    'lower 95% bound',elo(lower).toFixed(1),opt.smoke?'SMOKE ONLY':passed?'PASS':'NOT ESTABLISHED');
+  if (opt.smoke) console.log('Candidate',points,'/',2*n,'SMOKE ONLY');
+  else console.log('Candidate',points,'/',2*n,'relative Elo',elo(mean).toFixed(1),
+    'lower 95% bound',elo(lower).toFixed(1),passed?'PASS':'NOT ESTABLISHED');
   if (!opt.smoke && !passed) process.exitCode=2;
 } finally {
   for (const e of engines) e.close();

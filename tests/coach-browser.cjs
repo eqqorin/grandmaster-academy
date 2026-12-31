@@ -66,6 +66,9 @@ const fixture = '1K6/1P2k3/7p/8/8/8/r7/3R4 w - - 0 1';
       if (process.env.REQUIRE_NNUE==='1') assert.equal(result.nnue,true);
       // Drive a signed-in save using an isolated account fixture. A transport
       // failure must keep the game ID and allow an idempotent retry.
+      // The lobby pins its profile at load time. Use an isolated local
+      // fixture page without the lobby's immutable guest profile.
+      await page.goto(new URL('/study-room/',url).href);
       await page.evaluate(async()=>{
         const {openCoaches}=await import('/src/engine/coachRoom.js');
         window.academyLocalProfile=crypto.randomUUID();

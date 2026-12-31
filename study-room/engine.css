@@ -15,7 +15,7 @@
 }
 #engine .engine-intro, #engine .engine-actions {grid-column: 2; min-width: 0}
 #engine .engine-actions {align-self: start}
-#engine .engine-frame {grid-area: 1 / 1 / 3; align-self: center; min-width: 0; position: relative}
+#engine .engine-frame {grid-area: 1 / 1 / 3; align-self: center; min-width: 0; position: relative; overflow: clip; contain: layout paint}
 #engine h2 {margin: 9px 0 22px; color: #fff8eb; font-size: clamp(30px, 3.2vw, 44px)}
 #engine strong {color: #e4bd75; font: 700 12px/1.3 system-ui; letter-spacing: .12em}
 #engine .engine-options {display: flex; flex-wrap: wrap; gap: 12px}
@@ -25,7 +25,8 @@
   color: #fff9ed; padding: 8px 12px; cursor: pointer;
   font: 600 16px/1.3 system-ui; background: #25241f;
 }
-#engine select {display: block; margin-top: 5px; width: 100%}
+#engine [hidden] {display:none}
+#engine select:not([hidden]) {display: block; margin-top: 5px; width: 100%}
 #engine p {font: 15px/1.55 system-ui; margin: 12px 0 0; color: #cbc7bc}
 #engine #engine-status {color: #fff5e2; font-size: 17px; margin-top: 18px}
 #engine :is(.engine-actions > div,form) {display: flex; gap: 10px; flex-wrap: wrap}
@@ -52,7 +53,7 @@
 #engine-board button:focus-visible {outline: 3px solid #1268ae; outline-offset: -3px}
 @media(max-width: 780px) {
   #engine {display: flex; flex-direction: column; align-items: stretch; padding: 12px; gap: 12px}
-  #engine .engine-frame {width: min(100%, 52svh); min-width: min(100%,300px)}
+  #engine .engine-frame {width: min(100%, 52svh); min-width: 0; max-width: 100%; align-self: center}
   #engine .engine-actions {width: 100%}
   #engine strong {display: none}
   #engine h2 {margin: 0 0 10px}

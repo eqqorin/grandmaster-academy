@@ -55,9 +55,13 @@
     if (current !== j || j.done || !native) return;
     if (/^go(?:\s|$)/.test(s)) {
       j.finished = false;
-      if (/\bdepth\s+\d+/.test(s)) {
-        s = s.replace(/\bdepth\s+(\d+)/, (_,n) => 'depth '+depth(n));
-      } else if (mobile) s = s.replace(/^go\b/,'go depth 5');
+      // Keep short depth-only reviews responsive. Timed games already have
+      // a hard deadline and should use the device's full search speed.
+      if (!/\bmovetime\s+[1-9]\d*\b/.test(s)) {
+        if (/\bdepth\s+\d+/.test(s)) {
+          s = s.replace(/\bdepth\s+(\d+)/, (_,n) => 'depth '+depth(n));
+        } else if (mobile) s = s.replace(/^go\b/,'go depth 5');
+      }
     }
     try { native.postMessage(s); } catch (e) { release(j,e); }
   }

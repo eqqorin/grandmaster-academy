@@ -516,7 +516,6 @@ try {
       el("bots78").textContent="Retry Crownforge";
     }
   };
-  window.playBoss124 = () => el("bots78").click();
   el("learnPlay").onclick = () => {
     if (window.inMatch) return;
     coach.open = true;

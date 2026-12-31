@@ -118,20 +118,20 @@ module.exports = async function boards(browser) {
     await page.goto(origin+'/demo/');
     await page.waitForFunction(()=>document.querySelector('#progress')?.textContent==='6 / 7');
     await act('#analyze');
-    const mate=()=>page.waitForFunction(()=>/^4\. [QB]xf7# · White mates in 1 · Lite · Depth 8$/.test(document.querySelector('#evaluation').innerText));
+    const mate=()=>page.waitForFunction(()=>/^4\. [QB]xf7# · White mates in 1 · Crownforge · Depth 1$/.test(document.querySelector('#evaluation').innerText));
     await mate();
-    await sample('Stockfish');
+    await sample('Crownforge');
     await act('#first');
-    await page.locator('#depth').selectOption('18');
+    await page.locator('#depth').selectOption('5');
     await act('#analyze');
     await act('#analyze');
     assert.equal(await page.locator('#evaluation').innerText(),'Analysis stopped.');
     await act('#key');
-    await page.locator('#depth').selectOption('8');
+    await page.locator('#depth').selectOption('4');
     await act('#analyze');
     await mate();
     assert.deepEqual(errors,[]);
     assert.deepEqual(limits,[]);
-    console.log('PASS public boards, controls and Stockfish cancellation recovery');
+    console.log('PASS public boards, controls and Crownforge cancellation recovery');
   } finally {await ctx.close();server.close();fs.rmSync(videoDir,{recursive:true,force:true});}
 };
