@@ -896,7 +896,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     assert.equal(await arena167.locator('#ahistory').textContent(),'1. e4 e5');
     await fit('Practice keyboard moves');
     await arena167.locator('#areset').click();
-    await arena167.locator('#amode').selectOption('basic');
+    await arena167.locator('#amode').selectOption('engine');
     await input167.fill('d4');await input167.press('Enter');
     await info167.getByText(/Black played .+\. White to move\./).waitFor();
     assert.equal(await input167.evaluate(e=>e.readOnly),false);
