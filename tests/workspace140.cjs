@@ -1086,8 +1086,23 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await fit('Analysis move navigation');
     await modal.getByLabel('Variations').selectOption('10');
     await modal.getByLabel('Search depth').selectOption('5');
-    await click(modal,'Start analysis');await click(modal,'Stop analysis');
+    // Stop on the actual search transition. Two automation round trips
+    // let a fast worker finish before the second click reaches the browser.
+    await modal.locator('.engineStatus144').evaluate(status=>{
+      const root=status.closest('.dialog140');
+      const observer=new MutationObserver(()=>{
+        if(!status.textContent.startsWith('Starting Crownforge'))return;
+        observer.disconnect();
+        const stop=[...root.querySelectorAll('button')].find(el=>el.textContent==='Stop analysis');
+        if(!stop || stop.disabled || !stop.getClientRects().length)throw Error('No active stop button');
+        stop.click();
+      });
+      observer.observe(status,{childList:true,subtree:true,characterData:true});
+    });
+    await click(modal,'Start analysis');
     await modal.getByText('Analysis stopped.',{exact:true}).waitFor();
+    assert.equal(await btn(modal,'Start analysis').isEnabled(),true);
+    assert.equal(await btn(modal,'Stop analysis').isDisabled(),true);
     await click(modal,'Close');
     await click(edit,'Position explorer');
     await modal.getByText('Find games from a position',{exact:true}).waitFor({timeout:30000});
