@@ -3,3 +3,12 @@ __pycache__/
 
 supabase/.temp/
 test-artifacts/
+
+/engine-core/target/
+/src/engine/wasm/
+
+# Local training data and generated candidates
+/engine-core/training/
+*.epd
+*.training.jsonl
+/engine-core/data/

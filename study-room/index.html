@@ -29,6 +29,12 @@
 <link rel="stylesheet" href="/practice-search.css">
 <link rel="stylesheet" href="/public291.css?v=323">
 <script type="module" src="/support291.js"></script>
+<link rel="stylesheet" href="/assets/ground233.css">
+<link rel="stylesheet" href="./engine.css">
+<script defer src="/board-colors.js"></script>
+<script defer src="/pieces.js"></script>
+<script defer src="/assets/ground233.js"></script>
+<script type="module" src="./engine.js"></script>
 </head>
 <body class="gm-public">
 <a class="skip" href="#reading">Skip to content</a>
@@ -38,7 +44,53 @@
 <main id="reading">
 <div class="lead"><strong>GM Academy / Training library</strong>
 <h1>Chess study room</h1><p>Play a short lesson, investigate a mistake or download a workbook for your next game. Every resource is free.</p></div>
-<nav class="shelf" aria-label="Study room sections"><a href="#lessons">Lessons</a><a href="#guides">Field guides</a><a href="#downloads">Downloads</a><a href="#articles">Articles</a></nav>
+<nav class="shelf" aria-label="Study room sections"><a href="#engine">Play an engine</a><a href="#lessons">Lessons</a><a href="#guides">Field guides</a><a href="#downloads">Downloads</a><a href="#articles">Articles</a></nav>
+<section id="engine" aria-labelledby="engine-title">
+  <div class="engine-intro">
+    <strong>Unrated practice</strong>
+    <h2 id="engine-title">Play an engine</h2>
+    <div class="engine-options">
+      <label>Engine
+        <select id="engine-pick">
+          <option value="stockfish">Stockfish</option>
+          <option value="gma-engine-v1.0-nnue" selected>GMA Engine</option>
+        </select>
+      </label>
+      <label>Play as
+        <select id="engine-side"><option value="w">White</option><option value="b">Black</option></select>
+      </label>
+      <label id="engine-level-label">Practice level
+        <select id="engine-level">
+          <option value="800">Beginner</option>
+          <option value="1500">Club</option>
+          <option value="2300">Master</option>
+          <option value="" selected>Full strength</option>
+        </select>
+      </label>
+    </div>
+    <p id="engine-status" role="status">Choose a side to play.</p>
+  </div>
+  <div class="engine-frame">
+    <div id="engine-board" role="group" aria-label="Practice chessboard"></div>
+  </div>
+  <div class="engine-actions">
+    <div>
+      <button id="engine-reset" type="button">New game</button>
+      <button id="engine-back" type="button" disabled>Take back</button>
+      <button id="engine-retry" type="button" hidden>Retry</button>
+    </div>
+    <p id="engine-moves" aria-label="Moves"></p>
+    <p id="engine-stats"></p>
+  </div>
+  <dialog id="engine-promotion" aria-labelledby="promotion-title">
+    <h3 id="promotion-title">Promote pawn to</h3>
+    <form method="dialog">
+      <button value="q">Queen</button><button value="r">Rook</button>
+      <button value="b">Bishop</button><button value="n">Knight</button>
+      <button value="">Cancel</button>
+    </form>
+  </dialog>
+</section>
 <section id="lessons"><h2>Ten positions to play</h2><p>Start anywhere. For a personal queue, open My coach → Practice plan after signing in.</p><ol><li><a href="/lessons/first-capture/">Take an undefended queen →</a></li>
 <li><a href="/lessons/castle/">Castle into safety →</a></li>
 <li><a href="/lessons/back-rank/">Seal the back rank →</a></li>

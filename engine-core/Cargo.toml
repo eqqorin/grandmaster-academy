@@ -1,0 +1,23 @@
+[package]
+name = "gma-engine"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.100"
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
+panic = "abort"
+
+[profile.test]
+opt-level = 3
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

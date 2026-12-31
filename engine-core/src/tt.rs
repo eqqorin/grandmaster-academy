@@ -1,0 +1,174 @@
+//! Deterministic SplitMix64 keys and a direct-mapped, per-search table.
+use crate::{Board, Move};
+
+const SIDE: usize = 12 * 64;
+const RIGHTS: usize = SIDE + 1;
+const EP: usize = RIGHTS + 16;
+static KEYS: [u64; EP + 8] = {
+    let mut keys = [0; EP + 8];
+    let mut state = 0x474d_412d_7630_2e32u64;
+    let mut i = 0;
+    while i < keys.len() {
+        state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        keys[i] = z ^ (z >> 31);
+        i += 1;
+    }
+    keys
+};
+
+#[inline]
+pub(crate) fn piece(side: usize, kind: usize, sq: usize) -> u64 {
+    KEYS[(side * 6 + kind) * 64 + sq]
+}
+
+#[inline]
+pub(crate) fn state(rights: u8, ep: Option<usize>) -> u64 {
+    KEYS[RIGHTS + rights as usize] ^ ep.map_or(0, |sq| KEYS[EP + sq % 8])
+}
+
+pub(crate) fn side_key() -> u64 {
+    KEYS[SIDE]
+}
+
+impl Board {
+    pub fn zobrist_key(&self) -> u64 {
+        self.key
+    }
+
+    pub(crate) fn compute_key(&self) -> u64 {
+        let mut key = state(self.rights, self.ep);
+        if self.side == 1 {
+            key ^= side_key();
+        }
+        for (color, army) in self.pieces.iter().enumerate() {
+            for (kind, &mask) in army.iter().enumerate() {
+                let mut bits = mask;
+                while bits != 0 {
+                    key ^= piece(color, kind, bits.trailing_zeros() as usize);
+                    bits &= bits - 1;
+                }
+            }
+        }
+        key
+    }
+
+    // A raw FEN may report an EP square even if every capture is illegal.
+    // Normalize only for repetition, retaining all four state fields in the TT.
+    pub(crate) fn repetition_key(&self) -> u64 {
+        match self.ep {
+            Some(sq) if !self.has_legal_ep(sq) => self.key ^ KEYS[EP + sq % 8],
+            _ => self.key,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[repr(u8)]
+pub enum Flag {
+    #[default]
+    Exact,
+    Alpha, // upper bound
+    Beta,  // lower bound
+}
+
+// Source, target and promotion in 15 bits. No legal move has code 0.
+impl Move {
+    pub(crate) fn code(self) -> u16 {
+        (self.from | self.to << 6 | self.promote << 12) as u16
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+#[repr(C)]
+pub struct TTEntry {
+    pub zobrist_key: u64,
+    pub score: i16,
+    pub best_move: u16,
+    pub depth: u8, // 0 is empty, quiescence nodes are not cached
+    pub flag: Flag,
+    pub(crate) halfmove: u8,
+}
+
+const COUNT: usize = 1 << 17; // 2 MiB, four entries per 64-byte cache line
+pub(crate) struct Table(Box<[TTEntry]>);
+
+impl Table {
+    pub(crate) fn new() -> Self {
+        Self(vec![TTEntry::default(); COUNT].into_boxed_slice())
+    }
+    pub(crate) fn probe(&self, key: u64) -> Option<TTEntry> {
+        let entry = self.0[key as usize & (COUNT - 1)];
+        (entry.depth != 0 && entry.zobrist_key == key).then_some(entry)
+    }
+    pub(crate) fn store(&mut self, entry: TTEntry) {
+        let slot = &mut self.0[entry.zobrist_key as usize & (COUNT - 1)];
+        if slot.zobrist_key != entry.zobrist_key || slot.depth <= entry.depth {
+            *slot = entry;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn keys_round_trip() {
+        fn walk(b: &mut Board, depth: u8) {
+            assert_eq!(b.key, b.compute_key());
+            assert_eq!(b.pawn_key, Board::from_fen(&b.to_fen()).unwrap().pawn_key);
+            if depth == 0 {
+                return;
+            }
+            let before = *b;
+            let mut moves = vec![];
+            b.legal_moves(|m| moves.push(m));
+            for m in moves {
+                let undo = b.make_move(m);
+                walk(b, depth - 1);
+                b.unmake_move(undo);
+                assert_eq!(*b, before);
+            }
+        }
+        for fen in [
+            "r3k2r/8/8/8/8/8/8/R3K2R w KQkq -",
+            "4k3/8/8/3pP3/8/8/8/4K3 w - d6",
+            "1r2k3/P7/8/8/8/8/7p/4K1R1 w - -",
+            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq -",
+        ] {
+            walk(&mut Board::from_fen(fen).unwrap(), 3);
+        }
+    }
+
+    #[test]
+    fn repetition_requires_legal_ep() {
+        for (layout, legal) in [
+            ("4k3/8/8/3pP3/8/8/8/4K3", true),
+            ("4k3/8/8/3p4/8/8/8/4K3", false),
+            ("k3r3/8/8/3pP3/8/8/8/4K3", false),
+        ] {
+            let a = Board::from_fen(&format!("{layout} w - d6")).unwrap();
+            let b = Board::from_fen(&format!("{layout} w - -")).unwrap();
+            assert_ne!(a.key, b.key);
+            assert_eq!(a.repetition_key() != b.repetition_key(), legal);
+        }
+    }
+
+    #[test]
+    fn full_key_and_depth() {
+        assert_eq!(std::mem::size_of::<TTEntry>(), 16);
+        let mut tt = Table::new();
+        assert!(tt.probe(0).is_none());
+        let entry = TTEntry {
+            zobrist_key: 10,
+            depth: 4,
+            ..TTEntry::default()
+        };
+        tt.store(entry);
+        tt.store(TTEntry { depth: 2, ..entry });
+        assert_eq!(tt.probe(10).unwrap().depth, 4);
+        assert!(tt.probe(10 + COUNT as u64).is_none());
+    }
+}

@@ -1,0 +1,73 @@
+// Run after npm run build. Uses only Node, the site's rule engine and the WASM build.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Chess, DEFAULT_POSITION } from '../assets/chess.mjs';
+import { initSync, perft_bench, search_position } from '../src/engine/wasm/gma_engine.js';
+
+const binary = new URL('../src/engine/wasm/gma_engine_bg.wasm', import.meta.url);
+initSync({ module: readFileSync(binary) });
+
+function inspect(fen, history, depth, milliseconds = 0) {
+  const result = search_position(fen, history, depth, milliseconds);
+  assert.deepEqual(Object.keys(result).sort(), [
+    'bestMove', 'depth', 'engineId', 'mateIn', 'nodes', 'nps', 'pv', 'scoreCp'
+  ]);
+  assert.equal(result.engineId, 'gma-engine-v1.0-nnue');
+  assert.equal(result.bestMove, result.pv[0] ?? null);
+  assert.notEqual(result.scoreCp === null, result.mateIn === null);
+  for (const field of ['nodes', 'nps', 'depth']) {
+    assert.ok(Number.isSafeInteger(result[field]) && result[field] >= 0);
+  }
+  assert.ok(result.depth <= depth);
+  const replay = new Chess(fen);
+  for (const move of result.pv) assert.equal(replay.move(move).lan, move);
+  if (result.mateIn !== null) assert.ok(replay.isCheckmate());
+  return result;
+}
+
+test('perft and exact tactical results survive the JS boundary', () => {
+  assert.equal(perft_bench(DEFAULT_POSITION, 4), 197281n);
+  const r = inspect('7k/8/5K2/8/8/8/8/5Q2 w - - 0 1', [], 4);
+  assert.equal(r.mateIn, 2);
+  assert.equal(r.scoreCp, null);
+  const mate = inspect('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1', [], 1);
+  assert.equal(mate.mateIn, 0);
+  assert.equal(mate.bestMove, null);
+  const fork = inspect('2q3k1/8/8/3N4/8/8/6PP/6K1 w - - 0 1', [], 4);
+  assert.equal(fork.bestMove, 'd5e7');
+  assert.equal(fork.depth, 4);
+  const promotion = inspect('8/P6k/8/8/8/8/8/K7 w - - 0 1', [], 3);
+  assert.equal(promotion.bestMove, 'a7a8q');
+});
+
+test('history, invalid requests and a short time budget', () => {
+  const fen = '7k/8/8/8/8/4q3/8/K7 w - - 8 12';
+  const history = ['7k/8/8/8/8/4q3/8/1K6 b - - 5 10'];
+  assert.equal(inspect(fen, history, 3).scoreCp, 0);
+  for (const bad of ['bad', [null], ['invalid'], new Array(1025).fill(fen)]) {
+    assert.throws(() => search_position(fen, bad, 4, 10));
+  }
+  assert.throws(() => search_position('invalid', [], 4, 10));
+  const r = inspect(DEFAULT_POSITION, [], 64, 10);
+  assert.ok(r.depth < 64);
+  assert.ok(r.bestMove);
+});
+
+test('compare legal counts and replay every PV on 96 deterministic game positions', () => {
+  let seed = 271828;
+  for (let sample = 0; sample < 4; sample++) {
+    const game = new Chess();
+    const history = [];
+    for (let ply = 0; ply < 24; ply++) {
+      const fen = game.fen();
+      const legal = game.moves({ verbose: true });
+      assert.equal(perft_bench(fen, 1), BigInt(legal.length), fen);
+      const result = inspect(fen, history, 2);
+      assert.ok(legal.some(m => m.lan === result.bestMove), fen);
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      history.push(fen);
+      game.move(legal[seed % legal.length]);
+    }
+  }
+});

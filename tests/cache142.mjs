@@ -140,7 +140,7 @@ test('public game data caches on first use, credentials, peer information and no
   await get('online.js?v=125');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('coach140.js?v=195');assert.equal(fetches.at(-1)[1].cache,'reload');
   await get('extra97.js?v=97');assert.equal(fetches.at(-1)[1].cache,'reload');
-  for(const module of ['analysis144.js','multi-engine144.js','positions143.js','src/engine/engineAdapter.js','src/engine/variations.js','src/engine/evaluationLog.js']){
+  for(const module of ['analysis144.js','multi-engine144.js','positions143.js','src/engine/engineAdapter.js','src/engine/stockfishAdapter.js','src/engine/variations.js','src/engine/evaluationLog.js']){
     assert.equal(await (await get(module)).text(),'test');
     assert.equal(fetches.at(-1)[1].cache,'reload');
   }
