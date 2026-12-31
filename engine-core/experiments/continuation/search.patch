@@ -1,0 +1,94 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -16,1 +16,2 @@
+-mod forks;
++mod forks;
++mod continuation;
+@@ -92,1 +93,1 @@
+-    quiets: Vec<u16>,
++    quiets: Vec<(u16, u16)>,
+@@ -96,1 +96,0 @@
+-    #[cfg(feature = "reply-ordering")]
+@@ -164,1 +164,2 @@
+-    evaluator: Evaluator,
++    evaluator: Evaluator,
++    continuation: continuation::Continuations,
+@@ -214,1 +214,0 @@
+-#[cfg(feature = "reply-ordering")]
+@@ -367,1 +367,2 @@
+-            evaluator: Evaluator::default(),
++            evaluator: Evaluator::default(),
++            continuation: Default::default(),
+@@ -458,4 +459,1 @@
+-                #[cfg(feature = "reply-ordering")]
+-                {
+-                    self.frames[1].previous = Some(reply_context(mv));
+-                }
++                self.frames[1].previous = Some(reply_context(mv));
+@@ -503,1 +501,8 @@
+-    fn order(&mut self, b: &Board, ply: usize, hash_move: u16, captures_only: bool) {
++    fn order(
++        &mut self,
++        b: &Board,
++        ply: usize,
++        hash_move: u16,
++        captures_only: bool,
++        after: Option<usize>,
++    ) {
+@@ -542,1 +547,3 @@
+-                self.history[b.side][code as usize] + bonus
++                self.history[b.side][code as usize]
++                    + bonus
++                    + self.continuation.value(b.side, after, mv)
+@@ -570,3 +577,8 @@
+-        for &previous in &self.frames[ply].quiets {
+-            update(&mut self.history[side][previous as usize], -bonus);
+-        }
++        for &(previous, _) in &self.frames[ply].quiets {
++            update(&mut self.history[side][previous as usize], -bonus);
++        }
++        if self.null_floor.is_none() {
++            if let Some(last) = self.frames[ply].previous {
++                self.continuation.learn(side, last, mv, &self.frames[ply].quiets, bonus);
++            }
++        }
+@@ -765,4 +777,1 @@
+-            #[cfg(feature = "reply-ordering")]
+-            {
+-                self.frames[ply + 1].previous = None;
+-            }
++            self.frames[ply + 1].previous = None;
+@@ -802,1 +811,6 @@
+-        self.order(b, ply, hash_move, false);
++        let after = if self.null_floor.is_none() {
++            self.frames[ply].previous
++        } else {
++            None
++        };
++        self.order(b, ply, hash_move, false, after);
+@@ -836,4 +850,1 @@
+-            #[cfg(feature = "reply-ordering")]
+-            {
+-                self.frames[ply + 1].previous = Some(reply_context(mv));
+-            }
++            self.frames[ply + 1].previous = Some(reply_context(mv));
+@@ -904,1 +915,3 @@
+-                self.frames[ply].quiets.push(mv.code());
++                self.frames[ply]
++                    .quiets
++                    .push((mv.code(), reply_context(mv) as u16));
+@@ -949,1 +962,1 @@
+-        self.order(b, ply, 0, true);
++        self.order(b, ply, 0, true, None);
+@@ -962,4 +975,1 @@
+-            #[cfg(feature = "reply-ordering")]
+-            {
+-                self.frames[ply + 1].previous = Some(reply_context(mv));
+-            }
++            self.frames[ply + 1].previous = Some(reply_context(mv));
+@@ -1005,1 +1015,1 @@
+-        self.order(b, ply, 0, !check);
++        self.order(b, ply, 0, !check, None);
+@@ -1661,1 +1671,1 @@
+-            state.order(&b, 1, 0, false);
++            state.order(&b, 1, 0, false, None);
