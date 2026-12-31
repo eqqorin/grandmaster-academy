@@ -1,0 +1,416 @@
+{
+  "totals": [
+    {
+      "nodes": 10000,
+      "scores": [
+        1149,
+        1151
+      ],
+      "gained": 6,
+      "lost": 4
+    },
+    {
+      "nodes": 20000,
+      "scores": [
+        1163,
+        1162
+      ],
+      "gained": 8,
+      "lost": 9
+    }
+  ],
+  "repeats": [
+    {
+      "id": "0232z",
+      "fen": "8/7p/4kp2/1p1p2p1/1P3P2/2PK2P1/7P/8 w - - 0 40",
+      "answer": "fxg5",
+      "results": [
+        {
+          "nodes": 10000,
+          "chosen": [
+            "fxg5",
+            "Kd4"
+          ]
+        },
+        {
+          "nodes": 20000,
+          "chosen": [
+            "fxg5",
+            "Kd4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04kbx",
+      "fen": "8/8/5Kp1/7p/3k2rP/4R1P1/8/8 w - - 3 51",
+      "answer": "Ra3",
+      "results": [
+        {
+          "nodes": 10000,
+          "chosen": [
+            "Rb3",
+            "Ra3"
+          ]
+        },
+        {
+          "nodes": 20000,
+          "chosen": [
+            "Rf3",
+            "Ra3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0C79A",
+      "fen": "4k3/1R4p1/6Pp/3pK2P/3Pp3/5p2/5r2/8 w - - 2 47",
+      "answer": "Kd6",
+      "results": [
+        {
+          "nodes": 10000,
+          "chosen": [
+            "Rxg7",
+            "Kd6"
+          ]
+        },
+        {
+          "nodes": 20000,
+          "chosen": [
+            "Rxg7",
+            "Kd6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0QU25",
+      "fen": "1k3r2/1pp1r2p/8/4Npp1/3n4/3R1P2/6PP/R5K1 w - - 0 33",
+      "answer": "Rxd4",
+      "results": [
+        {
+          "nodes": 10000,
+          "chosen": [
+            "Rxd4",
+            "Re1"
+          ]
+        },
+        {
+          "nodes": 20000,
+          "chosen": [
+            "Rxd4",
+            "Re1"
+          ]
+        }
+      ]
+    }
+  ],
+  "archive": [
+    {
+      "nodes": 120000,
+      "positions": 15,
+      "changed": 11,
+      "better": 8,
+      "worse": 3,
+      "equal": 4
+    },
+    {
+      "nodes": 1920000,
+      "positions": 3,
+      "changed": 1,
+      "better": 1,
+      "worse": 0,
+      "equal": 2
+    }
+  ],
+  "rows": [
+    {
+      "round": "69",
+      "ply": 28,
+      "nodes": 120000,
+      "played": "Rd8",
+      "suggested": "Nd7",
+      "choices": [
+        "Rd8",
+        "Nd4"
+      ],
+      "scores": [
+        -161,
+        -185
+      ],
+      "delta": -24
+    },
+    {
+      "round": "70",
+      "ply": 26,
+      "nodes": 120000,
+      "played": "Ng4",
+      "suggested": "Rc8",
+      "choices": [
+        "Ng4",
+        "Rc8"
+      ],
+      "scores": [
+        -164,
+        -36
+      ],
+      "delta": 128
+    },
+    {
+      "round": "71",
+      "ply": 38,
+      "nodes": 120000,
+      "played": "Rfe8",
+      "suggested": "Qc6",
+      "choices": [
+        "Rfe8",
+        "Bc6"
+      ],
+      "scores": [
+        -297,
+        -199
+      ],
+      "delta": 98
+    },
+    {
+      "round": "73",
+      "ply": 36,
+      "nodes": 120000,
+      "played": "d4",
+      "suggested": "Na5",
+      "choices": [
+        "Rc8",
+        "Bc8"
+      ],
+      "scores": [
+        -196,
+        -325
+      ],
+      "delta": -129
+    },
+    {
+      "round": "76",
+      "ply": 25,
+      "nodes": 120000,
+      "played": "Re1",
+      "suggested": "dxc5",
+      "choices": [
+        "Re1",
+        "Bg3"
+      ],
+      "scores": [
+        -160,
+        -112
+      ],
+      "delta": 48
+    },
+    {
+      "round": "98",
+      "ply": 40,
+      "nodes": 120000,
+      "played": "d4",
+      "suggested": "Qd6",
+      "choices": [
+        "Qd6",
+        "Qd6"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "delta": 0
+    },
+    {
+      "round": "98",
+      "ply": 35,
+      "nodes": 120000,
+      "played": "Bf5",
+      "suggested": "Rde1",
+      "choices": [
+        "Bf5",
+        "Bf5"
+      ],
+      "scores": [
+        -228,
+        -228
+      ],
+      "delta": 0
+    },
+    {
+      "round": "100",
+      "ply": 30,
+      "nodes": 120000,
+      "played": "a6",
+      "suggested": "e4",
+      "choices": [
+        "a6",
+        "e4"
+      ],
+      "scores": [
+        -354,
+        28
+      ],
+      "delta": 382
+    },
+    {
+      "round": "100",
+      "ply": 30,
+      "nodes": 1920000,
+      "played": "a6",
+      "suggested": "e4",
+      "choices": [
+        "Nf5",
+        "e4"
+      ],
+      "scores": [
+        -38,
+        28
+      ],
+      "delta": 66
+    },
+    {
+      "round": "100",
+      "ply": 19,
+      "nodes": 120000,
+      "played": "Ne2",
+      "suggested": "Nd5",
+      "choices": [
+        "Ne2",
+        "Ne6"
+      ],
+      "scores": [
+        -147,
+        -66
+      ],
+      "delta": 81
+    },
+    {
+      "round": "101",
+      "ply": 37,
+      "nodes": 120000,
+      "played": "Ne5",
+      "suggested": "Qe3",
+      "choices": [
+        "Ne5",
+        "Ne5"
+      ],
+      "scores": [
+        -281,
+        -281
+      ],
+      "delta": 0
+    },
+    {
+      "round": "102",
+      "ply": 30,
+      "nodes": 120000,
+      "played": "e5",
+      "suggested": "Be6",
+      "choices": [
+        "e5",
+        "Nh4"
+      ],
+      "scores": [
+        -357,
+        -209
+      ],
+      "delta": 148
+    },
+    {
+      "round": "102",
+      "ply": 30,
+      "nodes": 1920000,
+      "played": "e5",
+      "suggested": "Be6",
+      "choices": [
+        "Nh4",
+        "Nh4"
+      ],
+      "scores": [
+        -209,
+        -209
+      ],
+      "delta": 0
+    },
+    {
+      "round": "102",
+      "ply": 29,
+      "nodes": 120000,
+      "played": "Qg4",
+      "suggested": "Bd2",
+      "choices": [
+        "Qg4",
+        "Bd2"
+      ],
+      "scores": [
+        -481,
+        -136
+      ],
+      "delta": 345
+    },
+    {
+      "round": "102",
+      "ply": 29,
+      "nodes": 1920000,
+      "played": "Qg4",
+      "suggested": "Bd2",
+      "choices": [
+        "Bc3",
+        "Bc3"
+      ],
+      "scores": [
+        -123,
+        -123
+      ],
+      "delta": 0
+    },
+    {
+      "round": "103",
+      "ply": 23,
+      "nodes": 120000,
+      "played": "b4",
+      "suggested": "Ne5",
+      "choices": [
+        "Ne5",
+        "b4"
+      ],
+      "scores": [
+        -14,
+        -117
+      ],
+      "delta": -103
+    },
+    {
+      "round": "103",
+      "ply": 22,
+      "nodes": 120000,
+      "played": "c5",
+      "suggested": "b5",
+      "choices": [
+        "c5",
+        "Bd6"
+      ],
+      "scores": [
+        -145,
+        -47
+      ],
+      "delta": 98
+    },
+    {
+      "round": "104",
+      "ply": 21,
+      "nodes": 120000,
+      "played": "Bg4",
+      "suggested": "f3",
+      "choices": [
+        "Bg4",
+        "Bg4"
+      ],
+      "scores": [
+        -98,
+        -98
+      ],
+      "delta": 0
+    }
+  ]
+}

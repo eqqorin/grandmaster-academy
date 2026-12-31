@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Continuation history](continuation/README.md)
+
+The quiet reply trial earned the first draw in the verified native Stockfish 19 archive, a threefold repetition in round 8. Its first match ended with one draw and 15 losses. It scored 30.5/48 against the default. Independent replay confirmed all 64 results. A separate sample uses new openings on the original host. No release decision.
+
 ### [Repeated quiescence searches](quiescence/README.md)
 
 The trial used 3.68% fewer nodes on 128 depth-six positions, with no elapsed-time improvement. It scored 23.5/48 against the default and lost 16/16 to full Stockfish 19. The cumulative archive now covers 208 losses. A deeper review flagged a persistent error in round 102. The new development book contains 128 unused openings.

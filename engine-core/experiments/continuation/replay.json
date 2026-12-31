@@ -1,0 +1,24 @@
+{
+  "context-external": {
+    "pgn": "1c271f3a0c1b06d3aab539391b2c110faca4a7f46e47db07ded6ea08188df70f",
+    "games": 16,
+    "plies": 1848,
+    "totals": [
+      15,
+      1,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "context-default": {
+    "pgn": "d652099d060217bd806711796d3bea8c1e0beab11b411caad3cae1fe4e76a769",
+    "games": 48,
+    "plies": 6939,
+    "totals": [
+      11,
+      13,
+      24
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}
