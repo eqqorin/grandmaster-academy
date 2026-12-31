@@ -2,7 +2,7 @@ import {connectRecall} from "./recall258.js";
 import {renderMonthly262,renderWeekly,dailyGoals259,renderGoals259} from "./weekly257.mjs";
 import {studyRating264} from './path264.mjs';
 import {mergeCoach254} from "./devices246.js";
-import {calendarDay,selectDaily,dailyBank264,topicMotifs264,motifNames264} from "./daily254.mjs";
+import {calendarDay,selectDaily,dailyState351,dailyBank264,topicMotifs264,motifNames264} from "./daily254.mjs";
 import {el,today,get,save,add,scope} from "./state84.js?v=84";
 import {guide84,startPlan84} from "./academy.js?v=170";
 import {puzzles} from "./library-data.js?v=76";
@@ -187,30 +187,49 @@ function bot(){
   el("learnPanel").open=true;el("areset").click();
 }
 window.academyGuide84=()=>get("rating") || el("layout84").value!=="auto" ? guide():null;
+function coachHistory351(){
+  const data=get("coach254")||{};
+  const known=new Set([...(data.games||[]),...(data.weeks257||[])].map(g=>g.id));
+  const legacy=get("reviews",[]).filter(r=>!known.has(r.id)&&r.day>=today()-100)
+    .map(r=>({id:r.id,at:r.day*86400000,themes:r.themes}));
+  return {...data,weeks257:[...legacy,...(data.weeks257||[])]};
+}
+let midnight351;
 function home(){
+  clearTimeout(midnight351);
+  if(current254()&&active("home"))midnight351=setTimeout(refreshDaily254,new Date().setHours(24,0,1,0)-Date.now());
   const t=tier(),intro=get("intro",false);
   const greeting=el("me78")?.querySelector(".welcome206");
   if(greeting)greeting.textContent=intro?"Welcome":"Welcome back";
   el("welcome84").hidden=!intro;el("homePlan84").hidden=intro;
+  const quick=el("continue264"),meter=el("homeDaily351");
+  const [defaultTopic,reason]=insight();
+  const history=current254()?coachHistory351():{};
+  const day=calendarDay();
+  const weeklyTopic=history.games?.length||history.weeks257?.length?dailyGoals259(history,day).weeklyTopic:null;
+  const {resume,solved,requested:topic,focus}=dailyState351({history,day,weeklyTopic,defaultTopic,saved:current254()?get("session"):null});
+  const n=solved.size;
+  meter.value=n;
+  meter.hidden=!resume;
+  quick.dataset.training351=resume?(n<5?"Resume · "+n+"/5":"5/5 puzzles solved"):"";
+  quick.textContent=quick.dataset.training351||quick.dataset.replay351||"Today’s training";
   if(intro){
     el("want84").value=el("goal84").value;
     el("introLesson84").textContent="Your first lesson · "+guide().name;
     return;
   }
-  const target=100*(1+Math.floor(level()/100)), [topic]=insight();
   el("homeTag84").textContent=t+" · "+goals[+el("goal84").value];
   const milestone=get("milestone");
   if(milestone?.day===today())el("homeTag84").textContent="★ "+milestone.elo+" Elo reached · "+t;
   const heading=el("homeFocus84"),note=el("homeNote84");
-  if(t==="Beginner"){
-    const mate=guide84("Beginner",5);
-    heading.textContent="Checkmate practice";
-    note.textContent=mate.name+" · Learn the pattern, then try a guided game.";
-    btn("homePrimary84","Practice mate",mate.open);btn("homeSecondary84","Play basic bot",bot);
-  }else if(t==="Intermediate"){
+  if(resume||focus||defaultTopic!==goals[0]||t!=="Advanced"){
     heading.textContent=topic;
-    note.textContent=(get("rating")?level()+" Elo · "+(target-level())+" to reach "+target+" · ":"")+"Your coach has today’s training ready.";
-    btn("homePrimary84","My training",()=>page("coach"));btn("homeSecondary84","Review games",()=>page("journal84"));
+    note.textContent=resume?(n===5?"You solved all five puzzles today.":n+" of 5 puzzles solved. Pick up where you left off."):
+      focus?"Five puzzles based on your game reviews.":defaultTopic===goals[0]?"Start with five puzzles at your level.":
+      defaultTopic===goals[+el("goal84").value]?"Five puzzles for your chosen goal.":reason;
+    btn("homePrimary84",n===5?"View training":resume?"Resume training":"Today’s training",()=>page("coach"));
+    if(t==="Beginner")btn("homeSecondary84","Play basic bot",bot);
+    else btn("homeSecondary84","Review games",()=>page("journal84"));
   }else{
     heading.textContent="Prepare your next game";
     note.textContent="Compare openings and rating trends or study a game with Stockfish.";
@@ -317,20 +336,24 @@ function progress256(plan){
 let serial=0,refresh254;
 function refreshDaily254(){
   clearTimeout(refresh254);
-  refresh254=setTimeout(()=>{if(current254()&&el("coach")?.isConnected&&active("coach"))workout()},100);
+  refresh254=setTimeout(()=>{
+    if(!current254())return;
+    if(el("coach")?.isConnected&&active("coach"))workout();
+    else if(el("home")?.isConnected&&active("home"))home();
+  },100);
 }
 window.addEventListener("coachRestored254",e=>{if(e.detail===player254)refreshDaily254()});
-window.addEventListener("storage",e=>{if(e.key===scope+"coach254")refreshDaily254()});
+window.addEventListener("storage",e=>{if(e.key===scope+"coach254"||e.key===scope+"session"&&active("home"))refreshDaily254()});
 window.addEventListener("recallChanged",refreshDaily254);
 window.addEventListener("progressLive286",({detail:{changed}})=>{
  if(!current254())return;
- if(changed.some(k=>["reviews","played","drills","plan124","session","memory85","ratings85","patterns","daily246","gm-study"].includes(k))){
+ if(changed.some(k=>["reviews","played","drills","plan124","coach254","session","memory85","ratings85","patterns","daily246","gm-study"].includes(k))){
    if(active("home"))home();
    if(active("coach"))refreshDaily254();
  }
 });
 window.addEventListener("studyLevel264",refreshDaily254);
-window.addEventListener("home84",refreshDaily254);
+window.addEventListener("home84",()=>{if(active("coach"))refreshDaily254()});
 let midnight259;
 async function workout(){
   clearTimeout(midnight259);
@@ -340,11 +363,7 @@ async function workout(){
   report();
   if(current254()){
     seedCoach254();
-    const data=get("coach254")||{};
-    const known=new Set([...(data.games||[]),...(data.weeks257||[])].map(g=>g.id));
-    const legacy=get("reviews",[]).filter(r=>!known.has(r.id)&&r.day>=today()-100)
-      .map(r=>({id:r.id,at:r.day*86400000,themes:r.themes}));
-    const history={...data,weeks257:[...legacy,...(data.weeks257||[])]};
+    const history=coachHistory351();
     renderWeekly(el("summary257"),history);
     renderMonthly262(el("monthly262"),history,async(name,args)=>{
       const {rpc}=await import("./gallery.js?v=123");
@@ -409,11 +428,12 @@ window.addEventListener("visit",({detail})=>{
       el("rushStart").disabled=false;
     }).catch(()=>{el("rushStatus").textContent="Academy Tactics Trial unavailable. Reconnect and reopen this page.";});
   }
-  if(detail==="home")home();
+  if(detail==="home")home();else clearTimeout(midnight351);
   if(detail==="journal84")import("./journal84.js?v=123").then(m=>m.show()).catch(()=>{
     el("journalStatus84").textContent="Game history unavailable. Reconnect and try again.";
   });
 });
 document.addEventListener("visibilitychange",()=>{
   if(!document.hidden&&active("coach"))workout();
+  if(!document.hidden&&current254()&&active("home"))home();
 });

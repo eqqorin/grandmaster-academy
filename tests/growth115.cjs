@@ -121,6 +121,7 @@ module.exports=function growth115(handle,isAdmin){
   async function player(page){
     const dialog=page.locator("#growth115");
     const action=name=>dialog.getByRole("button",{name,exact:true});
+    if(await page.locator("#clubTools351").isHidden())await page.locator("#clubToggle351").click();
     await page.locator("#ways115 [data-open115=rewards]").click();
     await dialog.locator(".earned115").filter({hasText:"+5 XP today"}).waitFor();
     await xp(page);

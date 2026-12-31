@@ -168,24 +168,10 @@ function foundNotice(text){
   pairedNote.textContent=text;
   noteTimer=setTimeout(()=>pairedNote.hidden=true,2600);
 }
-function openLichess() {
-  if (!window.inMatch && signedIn()) location.assign("/lichess.html");
-}
-for (const id of ["lichessLobby","lichessSettings"]) el(id)?.addEventListener("click", () => {
-  if (!signedIn()) return page("account");
-  if (queued || trackingSearch() || uncertainSearch || (game && !game.result) ||
-      window.inMatch || (busy && runningOp !== "lobby")) {
-    page("online");
-    status("Finish your game or cancel the Academy search before switching to Lichess.");
-    return;
-  }
-  openLichess();
-});
 let botOffer, lobbyRating;
 function clearBotOffer() {
   clearTimeout(botOffer?.timer);
   botOffer?.button?.remove();
-  botOffer?.external?.remove();
   botOffer = null;
 }
 function offerStockfish(actions) {
@@ -196,10 +182,6 @@ function offerStockfish(actions) {
     publicSearch99(game) && !window.inMatch;
   offer.timer = setTimeout(() => {
     if (!current()) return;
-    if (signedIn()) offer.external = button(actions, "Switch to Lichess · Casual", () => {
-      if (!visible || !current() || queued || (busy && runningOp !== "read")) return;
-      run("cancel", {id:game.id, version:game.version}, false, openLichess);
-    });
     const elo = lobbyRating || window.academyHome84?.rating || 1200;
     const level = Math.min(2600, Math.max(400, Math.round(elo / 200) * 200));
     offer.button = button(actions, "Play Stockfish · ~" + level + " Elo · Casual", () => {

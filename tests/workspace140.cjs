@@ -480,6 +480,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
       await require('./friends266.cjs')(page,fit);
       await require('./community347.cjs')(page,fit);
       await require('./opening350.cjs')(page,fit);
+      await require('./training351.cjs')(page,fit);
       assert.equal(await page.locator('#lounge96,#sheet96,#chatActions112,#messages112').count(),0);
       await page.evaluate(()=>page('home'));
       await shortcut265.waitFor();
@@ -1374,6 +1375,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     await click(edit,'Show answer');await edit.getByText(/Stockfish chose/).first().waitFor();
     await page.evaluate(()=>page('coach'));
     const daily254=page.locator('#plan84');
+    await page.locator('#trainingDetails351 > summary').click();
     await daily254.locator('#session84 li').first().waitFor();
     assert.match(await daily254.innerText(),/5 puzzles/i);
     const trends256=daily254.locator('#trend256');
@@ -1388,6 +1390,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
       const plan=JSON.parse(localStorage.getItem(key+'session'));
       return history.games.some(g=>g.themes.includes('Prevent checkmate'))&&new Set(plan.ids).size===5;
     }));
+    await page.locator('#practice351 > summary').click();
     const lesson258=page.locator('#recall258');
     await lesson258.locator('summary').click();
     await lesson258.getByRole('button',{name:'Capture',exact:true}).click();
@@ -1406,6 +1409,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     assert.match(await focus263.innerText(),/Week [1-5]/);
     assert.match(await focus263.innerText(),/Games reviewed|Practice days/);
     assert(await focus263.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await page.locator('#reports351 > summary').click();
     const report257=page.locator('#summary257');
     await report257.locator('summary').first().click();
     await report257.getByText('Improvements',{exact:true}).waitFor();
@@ -1690,6 +1694,7 @@ async function check(browser,w,homeOnly=false,handoff=null){
     console.log('PASS collection picker, side confirmation and immediate review exercise');
     await page.evaluate(()=>window.page('coach'));
     const mail265=page.locator('#coachMail265'),league=page.locator('#weeklyFive265');
+    await page.locator('#support351 > summary').click();
     await mail265.locator('summary').first().click();
     await mail265.getByText(/Delivery is paused. No study/).waitFor();
     assert.equal(await mail265.locator('input:checked').count(),0);

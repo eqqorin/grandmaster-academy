@@ -285,7 +285,6 @@
             </div>
             <div class="matchChoices">
               <button class="primary" id="casual" disabled>Play 10 min</button>
-              <button id="lichessLobby" type="button">Play on Lichess · Casual</button>
               <button id="rated" hidden disabled>Rated match</button>
               <button id="loginOnline" data-go="account">Sign in for rated games</button>
             </div>
@@ -497,7 +496,7 @@
           </button>
         </div>
         <div id="homePlan84" class="block78" hidden>
-          <div><small id="homeTag84"></small><strong id="homeFocus84"></strong><span id="homeNote84"></span></div>
+          <div><small id="homeTag84"></small><strong id="homeFocus84"></strong><span id="homeNote84"></span><progress id="homeDaily351" aria-label="Daily puzzles solved" max="5" value="0" hidden></progress></div>
           <div class="line84"><button id="homePrimary84"></button><button id="homeSecondary84"></button><button data-go="paths">Academy Climb</button></div>
         </div>
         <div class="lower78">
@@ -850,7 +849,6 @@
     <section id="settings" class="hidden">
       <div class="panel" id="prefs84">
         <h2>Your experience</h2>
-        <button type="button" id="lichessSettings">Connected accounts · Manage Lichess</button>
         <div class="shortcuts202" role="group" aria-label="Settings shortcuts">
           <button type="button" data-jump202="appearance231">Board &amp; pieces</button>
           <button type="button" id="adjust124" aria-haspopup="dialog">Customize home</button>
@@ -991,15 +989,17 @@
           <button type="button" id="replay254" hidden>Replay my mistake</button>
         </div>
         <p id="why84"></p>
-        <div id="path264"></div>
-        <div id="studyTest265"></div>
         <div id="apply264" hidden></div>
+        <details class="coachGroup351" id="trainingDetails351">
+        <summary>Today’s goals &amp; puzzle mix</summary>
+        <ol id="session84"></ol>
+        <small id="tomorrow254"></small>
+        <div id="path264"></div>
         <div id="habits264"></div>
         <section id="goals259" aria-label="Weekly goals and today’s actions" hidden></section>
         <strong id="trendLead256"></strong>
         <div id="trend256"></div>
-        <ol id="session84"></ol>
-        <small id="tomorrow254"></small>
+        </details>
       </article>
       <article class="panel" id="reviewWeek289" aria-labelledby="weekHeading289" hidden>
         <h3 id="weekHeading289">Seven-day review plan</h3>
@@ -1026,36 +1026,19 @@
         #weekDays289 button[aria-current=step]{box-shadow:inset 0 -3px currentColor}
         @media(max-width:520px){#weekNext290,#weekToggle289{width:100%}}
       </style>
+      <article class="panel turn85" id="coachTurn85" hidden></article>
+      <button class="primary" id="resume85" hidden></button>
+      <details id="practice351" class="coachGroup351">
+        <summary>Practice &amp; lessons<small>Ask coach, Weekly Five and saved positions</small></summary>
+      <div id="ask140"></div>
+      <article id="weekly142" class="panel141"></article>
       <div id="weeklyFive265" class="panel"></div>
-      <div id="coachMail265"></div>
       <details id="recall258" class="panel" hidden>
         <summary>Quick lesson · Test your thinking</summary>
         <div aria-live="polite" aria-atomic="true"></div>
       </details>
-      <details id="summary257" class="panel">
-        <summary>Weekly progress report<small class="headline257"></small></summary>
-        <label>Report week <select aria-label="Report week"></select></label>
-        <div class="body257" aria-live="polite"></div>
-      </details>
-      <details id="monthly262" class="panel">
-        <summary>Monthly progress report<small class="headline257"></small></summary>
-        <label>Report month <select aria-label="Report month"><option value="0">This month</option><option value="1">Last month</option></select></label>
-        <div class="month262" aria-live="polite"></div>
-      </details>
-      <button type="button" data-records245>My records · Progress &amp; reviews</button>
-      <button type="button" data-learning244="student">My assignments · Files · Parent &amp; coach dashboards</button>
       <details id="plan243" class="panel"><summary>Practice plan · Lessons and game positions</summary><div id="myStudy243">Loading your practice…</div></details>
-      <div id="ask140"></div>
-      <article id="weekly142" class="panel141"></article>
-      <article id="report141" class="panel141"></article>
-      <div id="analytics142"></div>
-      <article class="panel turn85" id="coachTurn85" hidden></article>
-      <button class="primary" id="resume85" hidden></button>
-      <article id="progress200" class="panel" hidden></article>
-      <div id="coach99"></div>
-      <div id="dna97"></div>
-      <details class="panel fold78" id="progress85"><summary>Game improvement report</summary><div id="comparison85"></div></details>
-      <details class="panel fold78" id="recoveries85"><summary>Comeback Challenge</summary><div id="record85"></div></details>
+      <div id="studyTest265"></div>
       <div id="mentor80">
         <article class="panel">
           <div class="plan80">
@@ -1082,8 +1065,6 @@
           <button data-go="gameReview">Review a game</button>
         </div>
       </div>
-      <details class="fold78 panel" id="weekly84"><summary>Activity and game history</summary><div id="report84"></div><button id="records84">Game history &amp; rating graphs</button></details>
-      <p id="privacy80" class="muted"></p>
       <details class="panel">
         <summary>Daily practice &amp; lessons</summary>
         <div id="focusPlan"></div>
@@ -1100,6 +1081,35 @@
         <button id="coachStart" class="primary">Start assessment</button>
         <div id="coachQuiz" style="margin-top: 16px"></div>
         <div id="coachSkills"></div>
+      </details>
+      </details>
+      <details id="reports351" class="coachGroup351">
+        <summary>Progress &amp; game reports<small>Weekly and monthly results, trends and history</small></summary>
+      <details id="summary257" class="panel">
+        <summary>Weekly progress report<small class="headline257"></small></summary>
+        <label>Report week <select aria-label="Report week"></select></label>
+        <div class="body257" aria-live="polite"></div>
+      </details>
+      <details id="monthly262" class="panel">
+        <summary>Monthly progress report<small class="headline257"></small></summary>
+        <label>Report month <select aria-label="Report month"><option value="0">This month</option><option value="1">Last month</option></select></label>
+        <div class="month262" aria-live="polite"></div>
+      </details>
+      <button type="button" data-records245>My records · Progress &amp; reviews</button>
+      <article id="progress200" class="panel" hidden></article>
+      <div id="coach99"></div>
+      <div id="dna97"></div>
+      <details class="panel fold78" id="progress85"><summary>Game improvement report</summary><div id="comparison85"></div></details>
+      <details class="panel fold78" id="recoveries85"><summary>Comeback Challenge</summary><div id="record85"></div></details>
+      <article id="report141" class="panel141"></article>
+      <div id="analytics142"></div>
+      <details class="fold78 panel" id="weekly84"><summary>Activity and game history</summary><div id="report84"></div><button id="records84">Game history &amp; rating graphs</button></details>
+      </details>
+      <details id="support351" class="coachGroup351">
+        <summary>Assignments &amp; email<small>Family tools, shared files and reminders</small></summary>
+      <button type="button" data-learning244="student">My assignments · Files · Parent &amp; coach dashboards</button>
+      <div id="coachMail265"></div>
+      <p id="privacy80" class="muted"></p>
       </details>
     </section>
     <section class="hidden" id="journal84">

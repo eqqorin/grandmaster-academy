@@ -258,7 +258,9 @@ function renderProgress(){
  const next=due(summary.checks),waiting=summary.checks.filter(c=>!c.outcome&&Date.parse(c.opens)>Date.now()).sort((a,b)=>Date.parse(a.opens)-Date.parse(b.opens))[0];
  const count=summary.checks.filter(c=>['clean','miss','assisted'].includes(c.outcome));
  const clean=count.filter(c=>c.outcome==='clean');
- message(el('continue264'),next?'Try a new position':waiting?'Practice · check scheduled':'Today’s training');
+ const quick=el('continue264');
+ quick.dataset.replay351=next?'Try a new position':waiting?'Practice · check scheduled':'';
+ message(quick,quick.dataset.training351||quick.dataset.replay351||'Today’s training');
  if(!here('coach'))return;
  mountHabits(el('habits264'),summary);
  training.hidden=false;training.replaceChildren();
