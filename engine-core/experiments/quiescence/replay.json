@@ -1,0 +1,46 @@
+{
+  "passers-external": {
+    "pgn": "04cf1c1e9a86679af6815ed271fdc443b24a6273eb7a76d71bf5c4c3f67088dc",
+    "games": 16,
+    "plies": 1630,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "passers-default": {
+    "pgn": "168bb1a336bc529044ca7a13c32170d04d3fff2c7cdc65ece30e435a5db538a1",
+    "games": 40,
+    "plies": 4980,
+    "totals": [
+      14,
+      9,
+      17
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "horizon-external": {
+    "pgn": "0b1d1b15ab4942ce5cd3173c3a2ce89be4fe1636f36920cab3ab1ec97a925f96",
+    "games": 16,
+    "plies": 1868,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "horizon-default": {
+    "pgn": "0f3cd4939b7f8e8b678895fd0cef428d1886ebecf99c92fffc6070522c6238b2",
+    "games": 48,
+    "plies": 7845,
+    "totals": [
+      17,
+      15,
+      16
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

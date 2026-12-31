@@ -1,0 +1,27 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -15,4 +15,5 @@
+ mod correction;
+ mod forks;
++mod horizon;
+ #[cfg(feature = "trend-pruning")]
+ mod trend;
+@@ -163,4 +164,5 @@
+     nnue: crate::nnue::Stack<'a>,
+     evaluator: Evaluator,
++    horizon: horizon::Horizon,
+     #[cfg(feature = "correction-history")]
+     corrections: correction::Correction,
+@@ -366,4 +368,5 @@
+             nnue: Default::default(),
+             evaluator: Evaluator::default(),
++            horizon: Default::default(),
+             #[cfg(feature = "correction-history")]
+             corrections: Default::default(),
+@@ -633,5 +636,5 @@
+         self.path.push(key);
+         let score = if depth == 0 {
+-            self.qsearch(b, ply, alpha, beta)
++            self.horizon(b, ply, alpha, beta)
+         } else {
+             // At depth zero qsearch already searches every check evasion.

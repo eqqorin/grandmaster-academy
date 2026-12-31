@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Repeated quiescence searches](quiescence/README.md)
+
+The trial used 3.68% fewer nodes on 128 depth-six positions, with no elapsed-time improvement. It scored 23.5/48 against the default and lost 16/16 to full Stockfish 19. The cumulative archive now covers 208 losses. A deeper review flagged a persistent error in round 102. The new development book contains 128 unused openings.
+
 ### [Connected passed pawns](passers/README.md)
 
 Two solvers independently found 2,298,284 new promotion exercises. A replay of 2,304 sampled keys confirmed every solution. The total reaches 11,774,938 distinct exercises. Tablebases find 391,264 positions where the key is the only win and 11,812 where the key gives away a win. The trial scored 21.5/40 against the default and lost 16/16 to full Stockfish 19. The cumulative reference archive now covers 192 losses.
