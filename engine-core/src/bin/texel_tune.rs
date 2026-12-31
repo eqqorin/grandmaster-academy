@@ -10,6 +10,7 @@ mod native {
         env,
         fs::File,
         io::{self, BufRead, BufReader, Write},
+        process::{Command, Stdio},
         thread,
     };
     type Error = Box<dyn std::error::Error>;
@@ -28,7 +29,7 @@ mod native {
         fn parse() -> Result<Self, Error> {
             let mut args = env::args().skip(1);
             let mut cfg=Self {
-                file:args.next().ok_or("usage: texel_tune FILE.epd [--epochs 40] [--threads N] [--rate 1] [--outcome 0.25]")?,
+                file:args.next().ok_or("usage: texel_tune FILE.epd|--supabase [--epochs 40] [--threads N] [--rate 1] [--outcome 0.25]")?,
                 epochs:40,threads:thread::available_parallelism().map_or(1,usize::from).min(32),
                 rate:1.0,outcome:0.25,
             };
@@ -75,9 +76,9 @@ mod native {
             .map_err(|_| "invalid score")?;
         let teacher = sigmoid(cp as f64);
         let outcome = match columns.next() {
-            Some("1-0") => 1.0,
-            Some("0-1") => 0.0,
-            Some("1/2-1/2") => 0.5,
+            Some("1-0" | "1" | "1.0") => 1.0,
+            Some("0-1" | "0" | "0.0") => 0.0,
+            Some("1/2-1/2" | "0.5") => 0.5,
             Some("*") => teacher,
             _ => return Err("invalid game result"),
         };
@@ -104,15 +105,41 @@ mod native {
     }
 
     fn load(cfg: &Options) -> Result<(Vec<Sample>, Vec<Sample>), Error> {
+        if cfg.file != "--supabase" {
+            return read_samples(BufReader::new(File::open(&cfg.file)?), cfg.outcome);
+        }
+        // Reuse the same read-only SQL, legality checks, POV conversion and
+        // reservoirs as the file exporter. No DB credentials enter arguments.
+        let script = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../tools/export-training-data.mjs"
+        );
+        let mut child = Command::new("node")
+            .arg(script)
+            .args(["--source", "academy", "--out", "-"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .spawn()?;
+        let stdout = child.stdout.take().ok_or("no exporter stream")?;
+        let rows = read_samples(BufReader::new(stdout), cfg.outcome);
+        let status = child.wait()?;
+        if !status.success() {
+            return Err(
+                "Supabase export failed. Check psql, permissions and sample counts.".into(),
+            );
+        }
+        rows
+    }
+
+    fn read_samples(input: impl BufRead, mix: f64) -> Result<(Vec<Sample>, Vec<Sample>), Error> {
         let mut unique = HashSet::new();
         let mut rows = Vec::new();
-        for (i, line) in BufReader::new(File::open(&cfg.file)?).lines().enumerate() {
+        for (i, line) in input.lines().enumerate() {
             let line = line?;
             if line.trim().is_empty() {
                 continue;
             }
-            let sample =
-                parse(&line, cfg.outcome).map_err(|msg| format!("line {}: {msg}", i + 1))?;
+            let sample = parse(&line, mix).map_err(|msg| format!("line {}: {msg}", i + 1))?;
             if !unique.insert(sample.key) {
                 continue;
             }
@@ -290,6 +317,15 @@ mod native {
                 0.5
             );
             assert!(parse(&ROW.replace("260", "801"), 0.0).is_err());
+            for (token, target) in [("0", 0.0), ("0.5", 0.5), ("1", 1.0)] {
+                assert_eq!(parse(&ROW.replace('*', token), 1.0).unwrap().target, target);
+            }
+        }
+        #[test]
+        fn rejects_empty_or_duplicate_only_streams() {
+            assert!(read_samples(io::empty(), 0.25).is_err());
+            let duplicate = format!("{ROW}\n").repeat(7);
+            assert!(read_samples(duplicate.as_bytes(), 0.25).is_err());
         }
         #[test]
         fn analytic_gradients_match_central_differences() {

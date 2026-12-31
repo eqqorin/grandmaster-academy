@@ -10,33 +10,52 @@ The v0.4 evaluator shares one feature extractor with the native tuner. `EvalPara
 
 Activity counts destinations outside friendly occupancy and enemy pawn control. It rewards bishop pairs, supported knight outposts, rook files and seventh ranks. Each knight, bishop, rook and queen hit in the enemy king ring contributes a tunable direct term and 2, 2, 3 or 5 pressure units respectively. A capped quadratic lookup adds a tunable danger term. The branch uses seed weights. Training data and trial weights stay outside Git.
 
-### Export quiet positions
+### Generate 100,000 positions offline
+
+From the repository root with Node 22.12+ and stable Rust, run these commands in order. No Supabase connection, psql installation or npm install is needed for local training.
+
+```sh
+npm run generate:training
+cargo run --release --locked --manifest-path engine-core/Cargo.toml --bin texel_tune -- engine-core/data/selfplay.epd --threads 4 --epochs 40 > engine-core/data/candidate.rs
+```
+
+The [generator](scripts/generate_dataset.mjs) runs one persistent Stockfish 19 Lite process per worker, using at most eight workers by default. After 12 opening plies from the [attributed broadcast games](../assets/masters142/sources.json), Stockfish plays both colors at depth 5. This shallow depth makes quick pipeline testing possible. For stronger labels, choose a deeper search and a different output path. A native Stockfish executable is optional.
+
+```sh
+node engine-core/scripts/generate_dataset.mjs --count 100000 --depth 10 --jobs 4 --stockfish /usr/games/stockfish --out engine-core/data/deeper.epd
+```
+
+A row requires an exact centipawn score at the requested depth, a matching principal move and best move, no check in the input position, no capture or promotion and an absolute score at most 800. Each engine receives the move history. The generator deduplicates the first four FEN fields, splits output equally by turn and keeps the natural score distribution. Games ending by ply 160 supply their actual result. Longer games use `*`. The first completed games that fill the quotas determine the sample, so scheduling can change the output. The script creates a private .partial file and publishes the completed file locally without overwriting existing data. After a forced interruption use a new output name or remove the stale partial file once no generator is running.
+
+Keep datasets and candidate constants under `engine-core/data/`, which Git ignores. When using a local web server that serves the entire checkout, keep it bound to localhost or exclude that directory from serving.
+
+### Optional Supabase input
 
 Run from the repository root. Use Node 22.12+, psql on PATH and an existing read-only libpq service with access to the source. Set the service name to your local entry. Keep credentials out of browser code. The scripts only read the database.
 
 ```sh
 export PGSERVICE=gma_readonly
-node tools/export-training-data.mjs --out ../training.epd --limit 500000
+mkdir -p engine-core/data
+cargo run --release --locked --manifest-path engine-core/Cargo.toml --bin texel_tune -- --supabase --threads 4 --epochs 40 > engine-core/data/academy-candidate.rs
 ```
 
-This runs [the academy query](../supabase/queries/export-training-data.sql) over `academy.engine_evaluations`. It derives ply from six-field FEN, prefers deeper Stockfish labels and interprets scores from the side to move. Opt-in client labels require independent verification before use in a release. If using [the alternate query](../supabase/queries/export-evaluated-positions.sql) for `public.evaluated_positions`, supply the source perspective explicitly. Use `--pov white` for White-relative scores. Use a Stockfish-only source if no engine column exists.
+The direct loader streams the filtered EPD into Rust with no intermediate dataset. To keep a local file instead, run `node tools/export-training-data.mjs --out engine-core/data/training.epd --limit 500000`. Both paths run [the academy query](../supabase/queries/export-training-data.sql) over `academy.engine_evaluations`. The query derives ply from six-field FEN, prefers deeper Stockfish labels and interprets scores from the side to move. Opt-in client labels require independent verification before use in a release. If using [the alternate query](../supabase/queries/export-evaluated-positions.sql) for `public.evaluated_positions`, supply the source perspective explicitly. Use `--pov white` for White-relative scores. Use a Stockfish-only source if no engine column exists.
 
 ```sh
-node tools/export-training-data.mjs --source public --pov stm --out ../public.epd
+node tools/export-training-data.mjs --source public --pov stm --out engine-core/data/public.epd
 ```
 
 SQL filters ply, score, principal line, promotion syntax and duplicates. The [exporter](../tools/export-training-data.mjs) checks legal quiet best moves, including rejecting en passant, positions in check and invalid positions. SQL alone is insufficient. To process previously exported JSON lines, pipe the raw single-column query output from psql -X -qAt into the exporter with `--stdin`. Six reservoirs balance both turns across White scores below −60, within ±60 and above +60 cp. The smallest group limits output. An empty group fails the export, and an existing output file is never overwritten.
 
-Each line uses `fen | white_cp | game_result`. Results are White-relative PGN tokens. Missing results use `*` and receive only the teacher target.
+Each line uses `fen | white_cp | game_result`. Results are White-relative PGN tokens. The tuner also accepts 1, 0.5 and 0. Missing results use `*` and receive only the teacher target.
 
-### Tune and compile a candidate
+### Compile the local candidate
 
-Start from a clean committed checkout. Use a new output path and run the next step only on success.
+Start from a clean committed checkout after a successful local tuning run. To use a different candidate, change the source path in the copy command.
 
 ```sh
-cargo run --release --locked --manifest-path engine-core/Cargo.toml --bin texel_tune -- ../training.epd --threads 4 --epochs 40 > ../candidate.rs
 git worktree add --detach ../gma-candidate HEAD
-cp ../candidate.rs ../gma-candidate/engine-core/src/params.rs
+cp engine-core/data/candidate.rs ../gma-candidate/engine-core/src/params.rs
 (cd ../gma-candidate && cargo test --locked --manifest-path engine-core/Cargo.toml && cargo build --release --locked --manifest-path engine-core/Cargo.toml --bin uci)
 ```
 

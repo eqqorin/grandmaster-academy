@@ -1,4 +1,5 @@
 // Server-side CLI only. psql authenticates through its usual libpq settings.
+import { once } from 'node:events';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { open, unlink, link } from 'node:fs/promises';
@@ -67,6 +68,15 @@ export async function sample(input, pov, limit) {
 
 async function save(out, data) {
   if (!data.count) throw new Error('No balanced dataset. All six turn/score groups need quiet positions.');
+  // The native tuner consumes stdout directly without persisting DB rows.
+  if (out === '-') {
+    for (let i=0; i<data.count; i++) {
+      if (!process.stdout.write(data.bins[i%6][Math.floor(i/6)].line)) {
+        await once(process.stdout,'drain');
+      }
+    }
+    return;
+  }
   const temp = out + '.tmp-' + process.pid;
   const file = await open(temp,'wx',0o600);
   try {

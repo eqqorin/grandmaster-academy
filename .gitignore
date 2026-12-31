@@ -11,3 +11,4 @@ test-artifacts/
 /engine-core/training/
 *.epd
 *.training.jsonl
+/engine-core/data/
