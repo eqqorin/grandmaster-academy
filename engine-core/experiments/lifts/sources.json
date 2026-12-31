@@ -1,0 +1,158 @@
+[
+  {
+    "pgn": "expansion/pressure-external.pgn",
+    "digest": "2fa1de65356714ab6acada647fc58e43f4deedda5a5a4d31d389a63eeaadc921",
+    "pairs": 4,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "expansion/trend-external.pgn",
+    "digest": "7a768913373b1df8ff1dcc5b63bae7b6cb86286977f2f68b85acc9cf7be2c624",
+    "pairs": 4,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "expansion/expanded-external.pgn",
+    "digest": "0a4b772b9ff4fb18f86b4a26c521596ad323cb1f1cad0c3998a739fdac6ece02",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "perspectives/correct-external.pgn",
+    "digest": "b8c0c5b98d7bd4832f44616c53447f3db38529eec09d3a576321dd0b91479f27",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "perspectives/dual-external.pgn",
+    "digest": "2f58d1ec058c09203db3b28ce010e71c9cb1c47a756945480d7a99b499c9e338",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "perspectives/mono-external.pgn",
+    "digest": "ea131da83bdfa948d31e5a0da13c089323a810653ff6875c49055fe25649f6f0",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "forks/pawnroot-external.pgn",
+    "digest": "4947d102b70f293c54e0e002dc8509debe93a20ba945495aafe89ade33e03a6d",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "forks/frontier-external.pgn",
+    "digest": "a13982533393f342b32c35bd6dbc7b25138088248f7bad895e9b1d9c124ebca1",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "forks/ordering-external.pgn",
+    "digest": "e0dfb07a75d2b04c5cb6fa9ad618788b1444e7852fdf0b071b19888e58fb09bb",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "forks/quick-long.pgn",
+    "digest": "ebe211052bc692b35f4da532f0afc151139bdd4ef1ecb3de933deb01105d857c",
+    "pairs": 4,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "center/centralrisk-external.pgn",
+    "digest": "149471b9a81087949e920201eafca3b6d47c5ecc4ceb70007d1fac0fdada30c8",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "coordination/coord-external.pgn",
+    "digest": "f483cc5eebc9d23d51b7f0caf433496574c6dfaefbbba5048511aa087abbed2a",
+    "pairs": 10,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "coordination/proof-external.pgn",
+    "digest": "597d31149db63ac90ffe9633a6f230930936b6ff306d10d7b0307d45c6144a52",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "coordination/shorter-external.pgn",
+    "digest": "d9ec1daf2a6f93862c4f8d0e00956d79c5547ac23316987253da7d822e1ffb44",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "threats/protected-external.pgn",
+    "digest": "42d2b66e9d2d07c645c22bc1b378f35652c60e200f2799846d45ec3e281c3414",
+    "pairs": 6,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "passers/passers-external.pgn",
+    "digest": "04cf1c1e9a86679af6815ed271fdc443b24a6273eb7a76d71bf5c4c3f67088dc",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "quiescence/horizon-external.pgn",
+    "digest": "0b1d1b15ab4942ce5cd3173c3a2ce89be4fe1636f36920cab3ab1ec97a925f96",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "continuation/context-external.pgn",
+    "digest": "1c271f3a0c1b06d3aab539391b2c110faca4a7f46e47db07ded6ea08188df70f",
+    "pairs": 8,
+    "sha": "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"
+  },
+  {
+    "pgn": "continuation/second/return-external.pgn",
+    "digest": "edf66f2c759c108eb42cc7114bde4067cdd140b4ddeff456c485338e16aa7c1e",
+    "pairs": 16,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "continuation/combined/both-external.pgn",
+    "digest": "6a1dd607b35e1ec4ae35b7c2c00f624b27489a49479ddf1bd40f8cddda6c9287",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "races/race-external.pgn",
+    "digest": "69bd75f11b5e0463eb1e3e5a03b2247d7876e4cfac6d217ae900a8d477495eaf",
+    "pairs": 8,
+    "sha": "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88"
+  },
+  {
+    "pgn": "scouts/scout-external.pgn",
+    "digest": "d3189746759d2a49ab7c72da90d392f6d15ed7203c30656db10327a0a5205714",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "incursion/incursion-external.pgn",
+    "digest": "36de84740af7c724e9c98e3b7bcf846e4b8eb0d461306480b99c1f539c7e554b",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "repetitions/visit-external.pgn",
+    "digest": "5783e911d11fc53e30180f2a14d0cb06455fe7aeb6fc28b64d32fe7d0438d920",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "approach/approach-external.pgn",
+    "digest": "dcafa0973885f894cde39b88cd6ef5cf0231bdf24f1f8f2c144cc26670ab907c",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  },
+  {
+    "pgn": "shelter/shelter-external.pgn",
+    "digest": "73df8bd5c1d5fa1eda774286aa6f3dfbba4f62fa5c3e85f06404fad2cb1f8709",
+    "pairs": 8,
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  }
+]
