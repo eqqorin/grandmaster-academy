@@ -10,6 +10,7 @@ Check engine changes using reversed colors and matched time controls. Keep the o
 
 ```sh
 cargo build --manifest-path engine-core/Cargo.toml --release --locked --bin uci
+python3 engine-core/scripts/tactics.py "$BASELINE_UCI" engine-core/target/release/uci
 node tools/uci-pairs.mjs --baseline "$BASELINE_UCI" --candidate engine-core/target/release/uci --pairs 5 --ms 100 --smoke --replay engine-core/tests/openings.txt
 ```
 
@@ -77,7 +78,9 @@ python3 engine-core/scripts/test_release.py
 python3 engine-core/scripts/openings.py
 ```
 
-Use a trusted White-perspective anchor EPD with one `fen | score_cp | result` per line. To generate a new file once with an offline Stockfish executable on PATH, run the following. For an existing file set `GMA_ANCHOR` to its absolute path and skip generation.
+Install a standalone Stockfish UCI executable on the private runner’s PATH or set `GMA_TEACHER_UCI` to its absolute path. It is used only for offline labels and optional opening generation. Nothing is loaded from the website.
+
+Use a trusted White-perspective anchor EPD with one `fen | score_cp | result` per line. To generate a new file once with the offline labeler, run the following. For an existing file set `GMA_ANCHOR` to its absolute path and skip generation.
 
 ```bash
 npm run generate:training -- --out engine-core/data/anchor.epd --count 100000 --jobs 4 --depth 10

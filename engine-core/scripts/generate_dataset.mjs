@@ -16,7 +16,7 @@ const local = path => fileURLToPath(new URL(path,import.meta.url));
 
 
 async function play({depth, stockfish}) {
-  const sf = spawn(stockfish || 'stockfish', []);
+  const sf = spawn(stockfish || process.env.GMA_TEACHER_UCI || 'stockfish', []);
   sf.stderr.pipe(process.stderr);
   const stream = createInterface({input:sf.stdout})[Symbol.asyncIterator]();
   const send = cmd => sf.stdin.write(cmd+'\n');

@@ -53,7 +53,7 @@ if (opt.replay) {
 }
 const engines=paths.map(engine);
 async function play(opening, white) {
-  const game=new Chess(), moves=[];
+  const game=new Chess(), moves=[], elapsed=[[],[]];
   for (const san of opening) moves.push(game.move(san).lan);
   for (const e of engines) {
     e.send('ucinewgame\nisready');
@@ -61,9 +61,12 @@ async function play(opening, white) {
   }
   const prefix=moves.join(' ');
   while (!game.isGameOver() && moves.length<312) {
-    const e=engines[game.turn()==='w'?white:1-white];
+    const side=game.turn()==='w'?white:1-white;
+    const e=engines[side];
+    const started=performance.now();
     e.send('position startpos moves '+moves.join(' ')+'\ngo movetime '+ms);
     const reply=(await e.wait('bestmove ')).split(' ')[1];
+    elapsed[side].push(Math.round(performance.now()-started));
     if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(reply) || game.move(reply).lan !== reply) {
       throw Error('Illegal UCI response '+reply);
     }
@@ -72,7 +75,7 @@ async function play(opening, white) {
   const winner=game.isCheckmate()?(game.turn()==='w'?1-white:white):null;
   const score=winner===null?0.5:winner===1?1:0;
   console.log(JSON.stringify({opening:prefix,white: white?'candidate':'baseline',score,
-    plies:moves.length,moves:moves.slice(12),termination:game.isCheckmate()?'mate':game.isDraw()?'draw':'ply cap'}));
+    plies:moves.length,moves:moves.slice(12),baselineMs:elapsed[0],candidateMs:elapsed[1],termination:game.isCheckmate()?'mate':game.isDraw()?'draw':'ply cap'}));
   return score;
 }
 

@@ -322,7 +322,7 @@ test('one mobile worker, warm reuse, cancellation, stale replies and hidden queu
   w.say('uciok');
   assert.equal(delivered,2);
   second.postMessage('go movetime 700');
-  assert.equal(commands.at(-1),'go depth 5 movetime 700');
+  assert.equal(commands.at(-1),'go movetime 700');
   const third=startJob(), fourth=startJob();
   second.terminate();
   await Promise.resolve();

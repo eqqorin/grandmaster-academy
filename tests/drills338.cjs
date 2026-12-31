@@ -92,11 +92,11 @@ module.exports = async function drills(browser) {
     await action('Rewind').tap();
     await action('Show move').tap();
     assert.match(await text('.d-note'),/0 of 2/);
-    assert.match(await text('#drillTask338'),/Stockfish preferred/);
+    assert.match(await text('#drillTask338'),/Crownforge preferred/);
     assert.equal(engines,1);
     await action('Close').tap();
     await page.locator('#extras').getByText('Show move').tap();
-    assert.match(await page.locator('#message').innerText(),/Stockfish 19 suggests/);
+    assert.match(await page.locator('#message').innerText(),/Crownforge suggests/);
     // Mount the real member entry modules against a synthetic completed review.
     await page.goto(origin+'/member-fixture');
     await page.evaluate(async()=>{

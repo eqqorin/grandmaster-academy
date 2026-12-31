@@ -1,5 +1,6 @@
 """Build a local 16-ply PGN suite from the site's attributed masters archive."""
 import json
+import os
 from pathlib import Path
 import random
 import sys
@@ -8,7 +9,8 @@ import chess.engine
 import chess.pgn
 
 ROOT = Path(__file__).resolve().parents[2]
-SF = ROOT / 'assets/sf19/stockfish-19-lite-single.js'
+# The optional offline labeler is installed on the training host only.
+SF = os.environ.get("GMA_TEACHER_UCI") or "stockfish"
 
 
 def build(dest, count=256):
@@ -20,7 +22,7 @@ def build(dest, count=256):
         lines.extend(row[0].split()[:16] for row in data)
     rng.shuffle(lines)
     accepted = []
-    with chess.engine.SimpleEngine.popen_uci(['node', str(SF)], timeout=60) as sf:
+    with chess.engine.SimpleEngine.popen_uci(SF, timeout=60) as sf:
         for line in lines:
             if len(line) != 16:
                 continue

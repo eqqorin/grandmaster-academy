@@ -92,11 +92,11 @@ module.exports=async function guestJourney(browser,width=390){
         await p.locator('.gmFoot269 a[href="/contact/"]').click();
         const modal=p.locator('#support291');
         await modal.locator('textarea').fill('  Legal move did not register.  ');
-        await modal.locator('select').selectOption({label:'Stockfish / Board Issue'});
+        await modal.locator('select').selectOption({label:'Crownforge / Board Issue'});
         await modal.locator('button[type=submit]').click();
         await modal.getByText(/Message sent/).waitFor();
         await modal.getByRole('button',{name:'Close'}).click();
-        assert.deepEqual(tickets,[{auth:'Bearer '+token,body:{user_id:id,category:'Stockfish / Board Issue',message:'Legal move did not register.',page_url:'https://gmacademy.app/',reply_email:null}}]);
+        assert.deepEqual(tickets,[{auth:'Bearer '+token,body:{user_id:id,category:'Crownforge / Board Issue',message:'Legal move did not register.',page_url:'https://gmacademy.app/',reply_email:null}}]);
       }
       if(kind==='existing'){
         await p.locator('#login86').click();

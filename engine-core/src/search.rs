@@ -430,7 +430,12 @@ impl<'a> Search<'a> {
             debug_assert!(!captures_only || !quiet);
             let code = mv.code();
             let exchange = captured.map_or(0, |v| b.exchange(mv, v));
-            let priority = if code == hash_move {
+            // A shallow iteration can overvalue delaying a promotion when
+            // quiescence adds it beyond the horizon. Search safe queen
+            // promotions first at the root so equal scores prefer converting now.
+            let priority = if ply == 0 && mv.promote == Q && exchange >= 0 {
+                1_100_000
+            } else if code == hash_move {
                 1_000_000
             } else if let Some(v) = captured {
                 // SEE first, then MVV-LVA. Defer losing captures until after quiets.

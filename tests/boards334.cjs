@@ -123,8 +123,15 @@ module.exports = async function boards(browser) {
     await sample('Crownforge');
     await act('#first');
     await page.locator('#depth').selectOption('5');
-    await act('#analyze');
-    await act('#analyze');
+    // Cancel while the real worker is still busy, before a fast search
+    // can finish between two separate automation round trips.
+    const activeLabel = await page.locator('#analyze').evaluate(button=>{
+      button.click();
+      const label=button.textContent;
+      button.click();
+      return label;
+    });
+    assert.equal(activeLabel,'Stop analysis');
     assert.equal(await page.locator('#evaluation').innerText(),'Analysis stopped.');
     await act('#key');
     await page.locator('#depth').selectOption('4');

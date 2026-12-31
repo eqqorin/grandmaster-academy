@@ -95,7 +95,7 @@ def main():
     args = parser.parse_args()
     root = args.directory
     with (root/'queue.csv').open() as live, args.anchor.open() as anchors, \
-            chess.engine.SimpleEngine.popen_uci(['node', str(SF)], timeout=90) as teacher:
+            chess.engine.SimpleEngine.popen_uci(SF, timeout=90) as teacher:
         def score(board):
             return teacher.analyse(board, chess.engine.Limit(depth=15))['score'].white().score()
         rows, meta = mix(live, anchors, score, args.cursor)
