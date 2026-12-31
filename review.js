@@ -973,6 +973,21 @@
       appendLine(pv, r, i);
       advice.dataset.grade = r.label;
       advice.onclick = move.onclick;
+      const cp = Math.round(100*r.after*(r.side==="w"?1:-1));
+      if (!temporary && ["Mistake","Blunder"].includes(r.label) && cp<0 && !["1–0","0–1","½–½"].includes(r.afterText)) {
+        const button=add(annotation,"button","Create & Share Comeback Challenge","advice70");
+        button.type="button";
+        button.style.cssText="display:block;grid-column:1/-1;max-width:100%;white-space:normal;height:auto;padding:9px;color:#191811;background:#f1c877;border-radius:8px";
+        button.onclick=async()=>{
+          if(window.inMatch)return;
+          button.disabled=true;
+          try{
+            const {create}=await import("./comeback/share.mjs");
+            await create(button,{before:r.fen,played:r.played,cp,opening:r.opening});
+          }catch{button.textContent="Retry sharing this position";}
+          finally{button.disabled=false;}
+        };
+      }
     }
   }
   function applyFilter(category,side="",open=true){
@@ -1287,6 +1302,7 @@
           pv: variation.slice(0, 3).join(" "),
           played,
           fen: m.before,
+          opening: theory.length && theory.length<=i+1 ? theory.name : "",
           before: prev.score * sign,
           after: next.score * sign,
           note,

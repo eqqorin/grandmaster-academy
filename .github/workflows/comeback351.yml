@@ -1,0 +1,31 @@
+name: Comeback release checks
+on:
+  pull_request:
+    paths: ['comeback/**','tests/comeback-*','supabase/functions/comeback-create/**','.github/workflows/comeback351.yml']
+permissions:
+  contents: read
+jobs:
+  comeback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --package-lock=false playwright@1.66.1 @electric-sql/pglite@0.6.4
+      - run: node tests/comeback-db.mjs
+      - run: node tools/public-routes.mjs && git diff --exit-code sitemap.xml _redirects robots.txt
+      - run: npx playwright install --with-deps webkit
+      - name: Test guest arena and real Stockfish 19
+        run: |
+          python3 -m http.server 8130 --bind 127.0.0.1 >/tmp/arena.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          sleep 1
+          node tests/comeback-web.mjs
+          ENGINE=webkit node tests/comeback-web.mjs
+      - name: Test member review on phone and desktop
+        run: node tests/comeback-member.cjs
