@@ -1,0 +1,27 @@
+name: Club lobby checks
+on:
+  push:
+    branches: [redesign/play-lobby]
+  pull_request:
+    paths: [index.html, quick/site.css, workspace269.css, tests/club_lobby.py]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          python -m http.server 8111 --bind 127.0.0.1 &
+          python tests/club_lobby.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: club-layouts
+          path: club-*.png
+          retention-days: 5
