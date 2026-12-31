@@ -1,6 +1,6 @@
 importScripts("./worker118.js?v=291");
 const prefix = "gm-academy:" + self.registration.scope + ":";
-const cacheName = prefix + "351";
+const cacheName = prefix + "352";
 // Immutable, content-addressed public puzzles are reusable across app updates.
 // Keep the list tied to the published dataset; never cache arbitrary URL patterns.
 const packCache = prefix + "puzzle-packs-v1";
@@ -11,7 +11,7 @@ const packFiles = ["assets/packs97/p001-afa58dfa6cd0.json","assets/packs97/p002-
 const files = [
   "quick/drills338.js",
   "academy-shell.html", "quick/home.js", "quick/site.css", "quick/dispatch.js", "quick/restore.js", "quick/member.js", "quick/dm.woff2", "quick/reader.woff2", "quick/italic.woff2",
-  "gm-stockfish.js",
+  "gm-stockfish.js", "src/engine/engineAdapter.js", "src/engine/variations.js", "src/engine/evaluationLog.js",
   "first324.js","base122-public323.css","academy122-public323.css","features123-public323.css","workspace269-public323.css",
   "inbox291.js","first-mate291.js","assets/guest-auth291.js","public291.css?v=323","support291.js",
   "home268.css?v=317", "home268.js?v=335", "academy269.css?v=274", "workspace269.css?v=345", "assets/gm268-dm-sans-normal.woff2", "assets/gm268-newsreader-normal.woff2", "assets/gm268-newsreader-italic.woff2", "assets/gm268-mark.svg", "assets/gm268-knight.jpg", "assets/gm268-knight-mobile.jpg", "assets/gm268-curriculum-small.jpg", "assets/curriculum-eb5722fcb3d2.jpg", "assets/bot124.webp",

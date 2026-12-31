@@ -1,6 +1,7 @@
 import {Chess} from './assets/chess.mjs';
 import {legalPosition} from './engine140.js';
-import {searchLines,scoreLabel} from './multi-engine144.js';
+import {searchLines,submitEvaluation} from './src/engine/engineAdapter.js';
+import {scoreLabel} from './src/engine/variations.js';
 
 const add=(p,tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;p.append(n);return n};
 const button=(p,t,fn,cls='')=>{const b=add(p,'button',t,cls);b.type='button';b.onclick=fn;return b};
@@ -45,7 +46,7 @@ export function comparisonLabel(best,line){
   }
   return 'Different score type from top line; compare the actual continuations';
 }
-export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,onAnalyze,search=searchLines}){
+export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,onAnalyze,contribute,search=searchLines}){
   const original=legalPosition(fen),canonical=original.fen(),side=original.turn();
   const section=add(host,'section','','enginePanel144');
   add(section,'p','Compare legal Stockfish variations on your device. Evaluation is from the side to move: '+(side==='w'?'White':'Black')+'.');
@@ -54,6 +55,13 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
   const depth=select(controls,'Search depth',[[8,'8 · Quick'],[12,'12 · Balanced'],[16,'16 · Deep'],[18,'18 · Extended']],12);
   const cost=add(section,'small','Lite uses the smaller bundled network.');
   model.onchange=()=>cost.textContent=model.value==='full'?'Full may download about 99 MB and use more memory. Choose Lite for slower devices.':'Lite uses the smaller bundled network.';
+  let share,receipt;
+  if(contribute){
+    const label=add(section,'label','','contribute144');
+    share=add(label,'input');share.type='checkbox';share.checked=false;
+    add(label,'span','Share this position and the top Stockfish line with GM Academy for engine training.');
+    receipt=add(section,'small');receipt.setAttribute('role','status');
+  }
   const actions=add(section,'div','','row140');
   const go=button(actions,'Start analysis',start,'primary'),stop=button(actions,'Stop analysis',()=>controller?.abort());
   stop.disabled=true;
@@ -143,8 +151,15 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
     });
   }
   function busy(value){model.disabled=count.disabled=depth.disabled=go.disabled=value;stop.disabled=!value}
+  async function sendContribution(data,job){
+    receipt.textContent='Sending position…';
+    const saved=await submitEvaluation(data,contribute);
+    if(!closed&&job===run)receipt.textContent=saved?'Position shared for training.':'Could not confirm upload. Your analysis is still available.';
+  }
   async function start(){
     const job=++run;controller?.abort();controller=new AbortController();const signal=controller.signal;
+    const optedIn=share?.checked;
+    if(share){share.disabled=true;receipt.textContent=''}
     result=null;chosen=ply=0;render();busy(true);status.textContent='Checking whether analysis is available…';
     try{
       if(!await allowed())throw Error('Finish online games to use analysis.');
@@ -157,8 +172,11 @@ export function mountAnalysis(host,{fen,title='Position',allowed,onSave,onCoach,
       if(closed||signal.aborted||job!==run)return;
       result=data;status.textContent=data.terminal||('Stockfish 19 '+data.engine+' · '+data.lines.length+' legal variations · depth '+data.depth+'/'+data.requestedDepth+(data.timedOut?' · time limit reached':data.complete?'':' · search ended before requested depth'));
       render();
+      if(optedIn&&data.complete&&!data.timedOut&&data.lines.length&&!window.inMatch&&!document.hidden){
+        void sendContribution(data,job);
+      }
     }catch(e){if(!closed&&job===run)status.textContent=e.name==='AbortError'?'Analysis stopped.':e.message||'Analysis unavailable.'}
-    finally{if(!closed&&job===run){if(signal.aborted)status.textContent='Analysis stopped.';busy(false)}}
+    finally{if(!closed&&job===run){if(signal.aborted)status.textContent='Analysis stopped.';if(share)share.disabled=false;busy(false)}}
   }
   draw();
   return ()=>{closed=true;run++;controller?.abort()};
