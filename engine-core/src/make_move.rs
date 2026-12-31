@@ -1,4 +1,4 @@
-use crate::board::*;
+use crate::{board::*, tt};
 
 // One undo record lives in each recursive stack frame.
 #[must_use]
@@ -36,6 +36,7 @@ impl Board {
         let undo = Undo(*self);
         let c = self.side;
         let enemy = 1 - c;
+        self.key ^= tt::state(self.rights, self.ep) ^ tt::side_key();
         let from = 1u64 << m.from;
         let to = 1u64 << m.to;
         let capture = if m.kind == P && self.ep == Some(m.to) {
@@ -46,20 +47,28 @@ impl Board {
         let takes = self.occ[enemy] & capture != 0;
         if takes {
             self.occ[enemy] ^= capture;
-            for p in &mut self.pieces[enemy] {
-                *p &= !capture
+            for (kind, bits) in self.pieces[enemy].iter_mut().enumerate() {
+                if *bits & capture != 0 {
+                    *bits ^= capture;
+                    self.key ^= tt::piece(enemy, kind, capture.trailing_zeros() as usize);
+                    break;
+                }
             }
         }
         self.pieces[c][m.kind] ^= from;
-        self.pieces[c][if m.promote == 0 { m.kind } else { m.promote }] |= to;
+        let placed = if m.promote == 0 { m.kind } else { m.promote };
+        self.pieces[c][placed] |= to;
+        self.key ^= tt::piece(c, m.kind, m.from) ^ tt::piece(c, placed, m.to);
         self.occ[c] ^= from | to;
         let distance = m.from.abs_diff(m.to);
         if m.kind == K && distance == 2 {
-            let rook = if m.to > m.from {
-                (1 << (m.from + 3)) | (1 << (m.from + 1))
+            let (a, b) = if m.to > m.from {
+                (m.from + 3, m.from + 1)
             } else {
-                (1 << (m.from - 4)) | (1 << (m.from - 1))
+                (m.from - 4, m.from - 1)
             };
+            let rook = (1 << a) | (1 << b);
+            self.key ^= tt::piece(c, R, a) ^ tt::piece(c, R, b);
             self.occ[c] ^= rook;
             self.pieces[c][R] ^= rook;
         }
@@ -76,9 +85,11 @@ impl Board {
         };
         self.full = self.full.saturating_add(c as u32);
         self.side = enemy;
+        self.key ^= tt::state(self.rights, self.ep);
         undo
     }
     pub fn unmake_move(&mut self, undo: Undo) {
+        // Restore the previous incremental key together with the bitboards in O(1).
         *self = undo.0
     }
 }

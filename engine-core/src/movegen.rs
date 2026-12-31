@@ -99,8 +99,24 @@ impl Board {
             || slides(i, occ, 0..4) & (p[R] | p[Q]) != 0
             || slides(i, occ, 4..8) & (p[B] | p[Q]) != 0
     }
-    fn checked(&self, c: usize) -> bool {
+    pub(crate) fn checked(&self, c: usize) -> bool {
         self.attacked(self.pieces[c][K].trailing_zeros() as usize, 1 - c)
+    }
+    pub(crate) fn has_legal_ep(&self, to: usize) -> bool {
+        let mut pawns = PAWNS[1 - self.side][to] & self.pieces[self.side][P];
+        while pawns != 0 {
+            let mut next = *self;
+            let _ = next.make_move(Move {
+                from: pop(&mut pawns),
+                to,
+                kind: P,
+                promote: 0,
+            });
+            if !next.checked(self.side) {
+                return true;
+            }
+        }
+        false
     }
     pub fn in_check(&self) -> bool {
         self.checked(self.side)

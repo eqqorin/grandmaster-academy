@@ -90,7 +90,7 @@ fn illegal_moves() {
 fn validation() {
     assert!(perft_bench("8/8/8/8/8/8/8/8 w - -", 1).is_err());
     assert!(perft_bench(START, 7).is_err());
-    assert_eq!(search_best_move(START, 1).unwrap(), None);
+    assert!(search_best_move(START, 1).unwrap().is_some());
     assert_eq!(
         Board::from_fen(KIWI).unwrap().to_fen(),
         format!("{KIWI} 0 1")

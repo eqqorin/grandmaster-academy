@@ -1,13 +1,13 @@
-import initWasm, { perft_bench, search_best_move } from './wasm/gma_engine.js';
+import initWasm, { perft_bench, search_position } from './wasm/gma_engine.js';
 
 let ready;
-async function run({ method, fen, depth, movetime }) {
+async function run({ method, fen, depth, movetime, historyFens }) {
   await (ready ??= initWasm());
   if (method === 'init') return;
-  if (method === 'rating') throw new Error('Rated move selection is unavailable');
   if (typeof fen !== 'string' || fen.length > 256) throw new Error('Invalid FEN');
-  if (!Number.isInteger(depth) || depth < 0 || depth > 255) throw new Error('Invalid depth');
+  if (!Number.isInteger(depth)) throw new Error('Invalid depth');
   if (method === 'perft') {
+    if (depth < 0 || depth > 6) throw new Error('Invalid perft depth');
     const start = performance.now();
     const nodes = perft_bench(fen, depth);
     const elapsedMs = performance.now() - start;
@@ -15,12 +15,11 @@ async function run({ method, fen, depth, movetime }) {
     return { nodes, elapsedMs, nps };
   }
   if (method !== 'analyze') throw new Error('Unknown engine request');
-  if (movetime !== undefined && (!Number.isFinite(movetime) || movetime < 0)) {
+  if (depth < 1 || depth > 64) throw new Error('Invalid depth');
+  if (!Number.isInteger(movetime) || movetime < 0 || movetime > 10000) {
     throw new Error('Invalid movetime');
   }
-  // No completed search and no score. Never treat perft as an evaluation.
-  const bestMove = search_best_move(fen, depth) ?? null;
-  return { bestMove, scoreCp: null, mateIn: null, pv: [], engineId: 'gma-engine', depth: 0 };
+  return search_position(fen, historyFens, depth, movetime);
 }
 
 self.onmessage = async ({ data }) => {

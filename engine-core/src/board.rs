@@ -17,6 +17,7 @@ pub struct Board {
     pub(crate) ep: Option<usize>,
     pub(crate) half: u32,
     pub(crate) full: u32,
+    pub(crate) key: u64,
 }
 pub(crate) fn square(i: usize) -> String {
     format!("{}{}", (b'a' + (i % 8) as u8) as char, 1 + i / 8)
@@ -51,6 +52,7 @@ impl Board {
             ep: None,
             half,
             full,
+            key: 0,
         };
         let mut rows = layout.split('/');
         for rank in (0..8).rev() {
@@ -120,6 +122,7 @@ impl Board {
             }
             b.ep = Some(i)
         }
+        b.key = b.compute_key();
         Ok(b)
     }
     pub fn to_fen(&self) -> String {
