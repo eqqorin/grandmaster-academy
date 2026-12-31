@@ -46,3 +46,7 @@ dialog.growth-dialog{width:min(95vw,800px);max-height:94dvh;overflow:auto;margin
  .growth-search button[type=submit]{grid-column:1/-1}
  .growth-games button{grid-template-columns:1fr auto;gap:.2rem .5rem}
 }
+.growth-share small,.growth-share input,.growth-share button,.growth a {display:block;width:100%;margin:.7rem 0}
+.growth a{color:#f8ce7c;text-decoration:underline}
+.growth-share p:empty{display:none}
+#growth-review{max-width:1050px;margin:1rem auto 2rem}

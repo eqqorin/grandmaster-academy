@@ -30,7 +30,7 @@ export async function load() {
     (await rpc("daily_comeback", {}));
   if (!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)) throw Error();
   const [c] = await request(
-    "/rest/v1/comeback_challenges?select=id,fen,player_color,opening_name,title,survival_probability,is_daily,daily_date,saves_count,attempts_count&id=eq." +
+    "/rest/v1/comeback_challenges?select=id,fen,player_color,eval_cp,opening_name,title,survival_probability,is_daily,daily_date,saves_count,attempts_count&id=eq." +
       id,
   );
   if (!c) throw Error();

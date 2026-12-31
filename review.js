@@ -21,6 +21,7 @@
       const side = E("trainingSide").value;
       return ["w","b"].includes(side) ? side : undefined;
     })).catch(() => {});
+  let publicShare;
   let comparison, mountComparison266, filterSide="";
   let worker,
     run = 0,
@@ -376,6 +377,7 @@
     lens?.clear();lens=null;comments={};
     report?.remove();
     report=null;
+    publicShare?.remove();
     complete = false;
     analyzed = null;
     rows = [];
@@ -1360,6 +1362,16 @@
     report204(onlineId);
     saveReview250(cached);
       complete = true;
+      if (!temporary) {
+        const source = rows, side = E("trainingSide").value, pgn = input.value;
+        publicShare?.remove();
+        import("./src/growth/memberReview.js").then(({memberShare}) => {
+          if (rows !== source || !complete || window.inMatch || side !== E("trainingSide").value) return;
+          publicShare = memberShare(pgn,source,side,analyzedEngine,
+            r=>commentary(r,"played",-1,side,ChessRules));
+          E("reviewStatus").after(publicShare);
+        }).catch(()=>{});
+      }
       refreshVoice?.(true);
       E("trainingSide").dataset.result= headers.Result||"*";
       summary84();

@@ -34,4 +34,11 @@ export function install(input, mode, side = () => undefined) {
 const input = document.querySelector('#notation');
 if (input) install(input,() => document.querySelector('#reviewTitle').textContent.includes('Comeback'));
 const publicInput = document.querySelector('#growth-pgn');
-if (publicInput) install(publicInput,() => false);
+if (publicInput) {
+  const params = new URLSearchParams(location.search);
+  if (params.has('id')) {
+    const host = document.querySelector('#growth-review');
+    import('./sharedReview.js').then(m=>m.loadReview(host,params.get('id')))
+      .catch(()=>{ host.textContent = 'Review unavailable. Please reload.'; });
+  } else install(publicInput,() => false);
+}

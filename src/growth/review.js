@@ -1,3 +1,4 @@
+import { shareButton } from './shareCards.js';
 import { Chess } from '../../assets/chess.mjs';
 import { terminate } from '../engine/engineAdapter.js';
 import { parseGame, analyze } from './analysis.js';
@@ -70,6 +71,28 @@ export async function openGame({pgn,side}, comeback) {
       dispose = practice(stage,snapshot.turning_point_fen,{bot:'GM Academy',goal:'Play ' + color(side) + ' against GM Academy. Draw or win to save the game.'});
     } else {
       dispose = showReview(stage,snapshot,game.moves);
+      const share = stage.querySelector('.growth-share');
+      shareButton(share,snapshot);
+      const enhance = document.createElement('button');
+      enhance.type = 'button'; enhance.textContent = 'Add AI Coach prompts';
+      const explain = document.createElement('small');
+      explain.textContent = 'Optional for members. Only move pairs go to the AI service.';
+      share.before(enhance,explain);
+      enhance.onclick = async () => {
+        enhance.disabled = share.hidden = true;
+        explain.textContent = 'Choosing prompts…';
+        try {
+          const {coachNotes} = await import('./coach.js');
+          const coached = await coachNotes(snapshot,game.moves,signal);
+          if (signal.aborted) return;
+          dispose();
+          dispose = showReview(stage,coached,game.moves);
+          shareButton(stage.querySelector('.growth-share'),coached);
+        } catch {
+          enhance.disabled = share.hidden = false;
+          explain.textContent = 'AI Coach unavailable. Sign in or retry later. Local notes are ready.';
+        }
+      };
     }
   } catch (error) {
     if (!signal.aborted) stage.textContent = error.message || 'Game unavailable. Try again.';

@@ -1,3 +1,4 @@
+import { dailyCard } from "../src/growth/shareCards.js";
 import { Chess } from "/assets/chess.mjs";
 import { Engine } from "./engine.mjs";
 import { load, rpc, url } from "./api.mjs";
@@ -142,6 +143,16 @@ function tap(s) {
   selected = null;
   void step(round);
 }
+const resultCard = document.createElement("button");
+resultCard.id = "copy-result-card";
+resultCard.textContent = "Copy Result Card";
+resultCard.hidden = true;
+$("friend").before(resultCard);
+resultCard.onclick = () => {
+  const card = dailyCard(c,game.history({verbose:true}));
+  if (card) void clipboard(card);
+  else $("message").textContent = "A new daily position is available.";
+};
 function finish(resigned = false) {
   if (done) return;
   done = true;
@@ -172,7 +183,10 @@ function finish(resigned = false) {
   rpc("record_comeback_attempt", { challenge_id: c.id, succeeded: won })
     .then(() => {
       c.attempts_count++;
-      if (won) c.saves_count++;
+      if (won) {
+        c.saves_count++;
+        resultCard.hidden = !dailyCard(c,game.history({verbose:true}));
+      }
       counts();
       $("record").textContent = won
         ? "Saved from " + c.survival_probability + "% starting odds."
@@ -229,6 +243,7 @@ async function start() {
   const n = ++round;
   engine?.close();
   won = done = ready = false;
+  resultCard.hidden = true;
   selected = last = null;
   $("retry").hidden = $("end").hidden = true;
   $("message").textContent = "";
