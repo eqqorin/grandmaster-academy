@@ -33,7 +33,7 @@ export async function submitEvaluation(result, contribute) {
 // Rich API for the existing variation browser. Never pair a bestmove with a
 // different PV or combine alternatives emitted at different depths.
 export async function searchLines(fen, {
-  depth = 12, count = 3, full = false, signal, onProgress, timeout = 90000,
+  depth = 12, count = 3, full = false, review, signal, onProgress, timeout = 90000,
   workerFactory = url => globalThis.gmCrownforge.open(url)
 } = {}) {
   if (signal?.aborted) throw stopped();
@@ -51,7 +51,17 @@ export async function searchLines(fen, {
     };
   }
 
-  const total = Math.min(position.moves().length, clamp(count, 1, 10, 3));
+  // The review comparison needs all roots at one depth, including the
+  // played move. Replay the PGN prefix before sending it to the worker.
+  // Normal variation searches keep their existing ten-line cap.
+  const legal = position.moves().length;
+  const total = review ? legal : Math.min(legal, clamp(count, 1, 10, 3));
+  let root = 'position fen ' + canonical;
+  if (review) {
+    const {reviewRoot} = await import('../../review145.js?v=331');
+    root = reviewRoot(review.initialFen, review.past, canonical);
+    if (signal?.aborted) throw stopped();
+  }
   const url = new URL('./uciWorker.js', import.meta.url);
   let worker;
   try {
@@ -139,7 +149,7 @@ export async function searchLines(fen, {
       if (phase === 'ready') {
         if (line === 'readyok') {
           phase = 'search';
-          send('position fen ' + canonical);
+          send(root);
           send('go depth ' + target);
         }
         return;

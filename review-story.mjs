@@ -1,3 +1,6 @@
+import {measure} from "./src/review/analysis.mjs";
+import {statistics,timeline} from "./src/review/charts.mjs";
+import {mountCoach} from "./src/review/coach.mjs";
 import {counts266} from "./comparison266.mjs";
 import {Chess} from "./assets/chess.mjs";
 import {openings} from "./library-data.js?v=76";
@@ -211,7 +214,14 @@ function plan(p,rows,side,jump,rating,elo,history,comments,depth,headers,tempora
 }
 function afterFen(r){const g=new Chess(r.fen);g.move(r.played);return g.fen()}
 
-export function mountReview({E,rows,side,headers,comments,depth,rating,history,select,active,filterBy,temporary,walk}){
+export function mountReview({E,rows,side,headers,comments,depth,rating,history,select,active,filterBy,temporary,walk,pause}){
+
+ if(!document.getElementById("cf-review-style")){
+  const css=document.createElement("link");
+  css.id="cf-review-style";css.rel="stylesheet";
+  css.href=new URL("./src/review/review.css",import.meta.url).href;
+  document.head.append(css);
+ }
 
  const top=document.createElement("section"),body=document.createElement("section");
  top.className="lens";body.className="lens panel";body.id="reviewStory";
@@ -232,13 +242,6 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
 #gameReview .accuracy288 span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #gameReview .overview288 .hint288{border-inline-start:3px solid #d5a85f;background:color-mix(in srgb,currentColor 5%,transparent);padding:10px 12px;border-radius:7px;margin:12px 0;font-size:.94rem}
 #gameReview .overview288 .wide288{width:100%;background:#eac484;color:#251c10;margin:0 0 9px}
-#gameReview .graph288{margin:8px 0 0;background:var(--ui-panel);border:1px solid var(--ui-line);padding:8px 12px;border-radius:12px;position:relative}
-#gameReview .graph288 .bar{font-size:13px;justify-content:space-between;font-variant-numeric:tabular-nums}
-#gameReview .graph288 .trend{height:56px;color:color-mix(in srgb,#d29847 64%,currentColor);pointer-events:none}
-#gameReview .graph288 input{width:calc(100% - 24px);position:absolute;bottom:8px;left:12px;margin:0;height:56px;cursor:pointer;opacity:0}
-#gameReview .graph288 input::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:44px}
-#gameReview .graph288 input{appearance:none}
-#gameReview .graph288:focus-within{outline:2px solid currentColor}
 #gameReview .lens .day[hidden],#gameReview[data-review-tab]:not([data-review-tab=training]) :is(#decisionLab,.training288,#practice94),
 #gameReview[data-review-tab]:not([data-review-tab=insights]) :is(#report239,#reviewStory,#book141),
 #gameReview[data-review-tab]:not([data-review-tab=moves]) :is(#results94,.sides288,#reviewRows,.bar266,#reviewSummary,.columns70),
@@ -255,8 +258,6 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  #gameReview[data-review-tab] .layout70{margin-inline:0}
  #gameReview[data-review-tab] #stage70{width:min(100%,max(274px,calc(100svh - 286px)))}
  #gameReview[data-review-tab] #analysis70{display:block;padding:10px 12px}
- #gameReview .graph288 .trend,#gameReview .graph288 input{height:44px}
- #gameReview .graph288{margin:4px 0;padding:6px 12px}
  #gameReview .tabs288{gap:1px;padding:4px}
  #gameReview .overview288,#gameReview .training288,#gameReview #reviewStory{padding-inline:10px}
 }
@@ -274,7 +275,6 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  #gameReview .lens .bar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
  #gameReview .lens .bar strong{margin-right:auto;font-size:1.18rem}
  #gameReview .lens .day{display:grid;grid-template-columns:minmax(7rem,24%) 1fr;gap:.8rem;align-items:center;margin:.6rem 0}
- #gameReview .lens .trend{width:100%;display:block;height:62px;background:linear-gradient(transparent 49%,#9997 49% 51%,transparent 51%);border-radius:5px}
  #gameReview .lens .quick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #gameReview .lens :focus-visible{outline:2px solid currentColor;outline-offset:2px}
  #gameReview .lens .quick details[open]{grid-column:1/-1}\n #gameReview .lens .quick summary{padding:.5rem;font-size:.9rem}\n #gameReview .lens .delta{font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:.4rem}
@@ -302,15 +302,7 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  }
  const storyline=shifts.length<=4?shifts:[shifts[0],...shifts.slice(-3)];
  put(body,"p",storyline.map(({lead,r},i)=>(i===1&&shifts.length>4?"… ":"")+lead+" after "+mark(r)).join(" → ")+".");
- const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
- svg.setAttribute("viewBox","0 0 600 62");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("class","trend");svg.setAttribute("aria-hidden","true");
- const path=document.createElementNS(svg.namespaceURI,"polyline");
- const chartX=i=>rows.length===1?300:1+598*i/(rows.length-1);
- const coords=rows.map((r,i)=>chartX(i)+","+(31-28*Math.tanh(r.after/4)));
- if(rows.length===1)coords.unshift("0,"+(31-28*Math.tanh(rows[0].before/4)));
- path.setAttribute("points",coords.join(" "));
- path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");path.setAttribute("vector-effect","non-scaling-stroke");svg.append(path);body.append(svg);
- put(body,"small","White above the line · Black below · Crownforge at depth "+depth+" · Large scores compressed");
+ put(body,"small","Crownforge at depth "+depth+" · Positive evaluations favor White.");
  if(first&&edge(first.before)!==edge(first.after))put(body,"p",color[first.side]+" played "+mark(first)+". The assessment went from "+edge(first.before)+" to "+edge(first.after)+". "+(first.best===first.san?"":first.best+" was the engine’s choice."));
  put(body,"strong",first?"Biggest swing · "+mark(first):"No flagged turning points at this depth");
  const tiles=put(body,"div",null,"tiles");
@@ -359,9 +351,10 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  const root=E("gameReview"),sheet=E("analysis70").parentElement,stage=E("stage70");
  const tabs=document.createElement("div");tabs.className="tabs288";
  tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Game review sections");
- const sections=["Overview","Moves","Insights","Training"];
+ const sections=["Overview","Moves","Stats","Insights","Training"];
  const tabButtons=sections.map(name=>button(tabs,name,()=>open(name.toLowerCase())));
  function open(name){
+  if(name!=="overview")coach?.hide();
   root.dataset.reviewTab=name;
   tabButtons.forEach((b,k)=>b.setAttribute("aria-pressed",String(sections[k].toLowerCase()===name)));
   sheet.scrollTop=0;
@@ -372,22 +365,10 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  }
  const sides=document.createElement("div");sides.className="sides288";
  const playerButtons=["","w","b"].map(s=>button(sides,color[s]||"All",()=>filterBy(s)));
- const graph=document.createElement("section");graph.className="lens graph288";
- const caption=put(graph,"div",null,"bar");put(caption,"b","Evaluation · White");
- const point=put(caption,"span");
- graph.append(svg);
- const cursor=document.createElementNS(svg.namespaceURI,"line");
- for(const [attr,v] of Object.entries({y1:0,y2:62,stroke:"currentColor","stroke-width":2,"vector-effect":"non-scaling-stroke"}))cursor.setAttribute(attr,v);
- svg.append(cursor);
- const slider=put(graph,"input");slider.type="range";slider.min="1";slider.max=String(rows.length);slider.step="1";
- slider.setAttribute("aria-label","Jump to move by evaluation");
- slider.onkeydown=e=>e.stopPropagation();
- slider.style.touchAction="pan-y";
- let frame=0;
- slider.oninput=()=>{
-  cancelAnimationFrame(frame);
-  frame=requestAnimationFrame(()=>{if(active()&&graph.isConnected){open("overview");select(+slider.value-1,false)}});
- };
+ const points=measure(rows,comments,ending);
+ const graph=timeline(stage,points,select,active);
+ const stats=statistics(sheet,points,ranked,select,depth);
+ const coach=temporary?null:mountCoach({sheet,rows,side,rating,active,walk,pause,depth,shortcut:graph.caption,open});
  const continuation=button(top,"",()=>{if(active())walk(+continuation.dataset.ply,+continuation.dataset.step)});
  continuation.hidden=true;
  const players=counts266(rows);
@@ -399,7 +380,9 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
   b.disabled=!p.all;
   const player=headers[p.color];
   put(b,"span",p.color+" · "+(player&&player!=="?"?player:"Player"));
-  put(b,"b",p.accuracy+" ↗");
+  put(b,"b",p.accuracy);
+  const bar=put(b,"div",null,"cf-accuracy");
+  put(bar,"i").style.width=p.accuracy==="—"?"0%":p.accuracy;
   b.setAttribute("aria-label","Show "+p.color+" moves · "+p.accuracy+" accuracy");
  }
  const hint=put(top,"div",null,"hint288");
@@ -424,11 +407,13 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
  E("consequence85").after(top);
  E("reviewSummary").before(sides);
  sheet.append(body,training);
- stage.append(graph);
+
  open("overview");
  return {
   open,
+  voice(speech){coach?.voice(speech)},
   describe(i,mode,branch){
+   coach?.describe(i,mode,branch);
    const r=rows[i];
    continuation.hidden=true;
    if(!r)return;
@@ -444,16 +429,14 @@ export function mountReview({E,rows,side,headers,comments,depth,rating,history,s
   update(i,filterSide="",category="All"){
    const r=rows[i];if(!r)return;
    delta.textContent=mark(r)+"   ·   "+swing(r);
-   point.textContent=mark(r)+"  "+r.afterText;
-   slider.value=String(i+1);slider.setAttribute("aria-valuetext",point.textContent);
-   cursor.setAttribute("x1",chartX(i));cursor.setAttribute("x2",chartX(i));
+   graph.update(i);
    playerButtons.forEach((b,k)=>{b.disabled=k>0&&!players[k-1].all;b.setAttribute("aria-pressed",String(["","w","b"][k]===filterSide))});
   },
   clear(){
    closePlan?.();
-   cancelAnimationFrame(frame);
+   graph.clear();coach?.clear();stats.remove();
    for(const [el,p,n] of moved.reverse())p.insertBefore(el,n?.parentNode===p?n:null);
-   for(const e of [top,body,tabs,training,graph,sides])e.remove();
+   for(const e of [top,body,tabs,training,sides])e.remove();
    delete root.dataset.reviewTab;
   }
  };

@@ -185,6 +185,7 @@
         current=speech;
         speech.lang="en-US";
         speech.rate=1.1;
+        configureVoice?.(speech);
         speech.onerror=()=>{ if(current===speech) fallback(); };
         speech.onend=()=>{
           if (token!==generation || current!==speech) return;
@@ -228,11 +229,12 @@
     refresh();
     return refresh;
   }
-  let refreshVoice;
+  let refreshVoice, configureVoice;
   try { refreshVoice = mountVoice(); } catch { /* Text review remains available. */ }
 
   function setup(open) {
     E("reviewSetup").hidden = !open;
+    E("reviewWorkspace").style.scrollMarginTop=matchMedia("(max-width:800px)").matches?"62px":"82px";
     E("edit70").setAttribute("aria-expanded", String(open));
     E("edit70").textContent = open ? "Close" : "Engine, depth & PGN";
   }
@@ -321,7 +323,7 @@
         if(!temporary&&window.academyLocalProfile){
           try{history=JSON.parse(localStorage.getItem("gm84:"+window.academyLocalProfile+":coach254"))?.games||[]}catch{}
         }
-        lens=mountReview({E,rows,side,headers,comments,depth:analyzedDepth,history,active,temporary,walk,filterBy:s=>applyFilter(s?'Player':'All',s),
+        lens=mountReview({E,rows,side,headers,comments,depth:analyzedDepth,history,active,temporary,walk,pause:()=>refreshVoice?.(),filterBy:s=>applyFilter(s?'Player':'All',s),
           rating:temporary?null:window.academyHome84?.rating,
           select(i,scroll=true){
             if(filter!=="All"||filterSide)applyFilter("All","",false);
@@ -333,6 +335,7 @@
               move.dispatchEvent(new Event("change"));
             }
           }});
+        configureVoice=speech=>lens?.voice(speech);
         lens.update(chosen,filterSide,filter);
         lens.describe(chosen,mode,branch);
       }).catch(error=>console.warn("Game story unavailable",error));
@@ -1376,7 +1379,7 @@
       if (!touched && !E("gameReview").classList.contains("hidden") && !E("gameReview").classList.contains("try264")) {
         const mobile = matchMedia("(max-width:800px)").matches;
         revealMove(list.querySelector("[aria-current]"));
-        const anchor = mobile ? stage : E("gameReview");
+        const anchor = E("reviewWorkspace");
         if (
           mobile ||
           stage.getBoundingClientRect().bottom > innerHeight ||
