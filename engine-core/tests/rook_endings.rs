@@ -48,7 +48,7 @@ fn hold_with_check_instead_of_losing_the_pawn_race() -> Result<(), &'static str>
 
 #[test]
 fn preserve_rook_activity_after_king_maneuver() -> Result<(), &'static str> {
-    // 53.e5? Rxf5 gives away White's advantage. Rd7 keeps both passers.
+    // 53.e5? Rxf5 gives away White's advantage. Rd7 keeps the rook active on the seventh rank.
     // Reproduce 52.Kc2 Kg7. These are both reversible plies since the
     // capture, exactly the history the UCI driver passes to search.
     let history = [
