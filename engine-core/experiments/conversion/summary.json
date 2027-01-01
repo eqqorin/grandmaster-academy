@@ -1,0 +1,225 @@
+{
+  "prior": "4e7c933040d364f4e2fb3ab0a98b2c1bc4e0c87165b7cb1208952874691cb6c4",
+  "candidate": "907245ce0b1f3424f9ad93ef2dfd623bd8c8f4dea62e6d5aad75dce3acb208a6",
+  "stockfish": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "openings": {
+    "prior": {
+      "wins": 4,
+      "draws": 5,
+      "losses": 3,
+      "plies": 1418,
+      "wasm_counts": 1430,
+      "log_sha256": "8d2a3a9c1a948e4729e9d0c3827a34ac2977f1409b5ef27bf556135321a2054f",
+      "pgn_sha256": "4512117c7bbcd4e82827a2d880779de0f94c53157875064941402586b215ee1d"
+    },
+    "reference": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 12,
+      "plies": 1232,
+      "wasm_counts": 1244,
+      "log_sha256": "4158b469bc5a23f166196c850e16875c7f33ffec40d496cc3b2d6d03b7d0c47b",
+      "pgn_sha256": "8e5bc392660f1352c0278231e4d440f45bde0107b370f08650c2038a5e17dc1d"
+    }
+  },
+  "exercises": {
+    "wins": 14,
+    "draws": 3,
+    "losses": 23,
+    "plies": 2282,
+    "wasm_counts": 2322,
+    "conversions": [
+      {
+        "game": 1,
+        "diagram": 1,
+        "color": "white",
+        "startCp": 846,
+        "startMate": null
+      },
+      {
+        "game": 4,
+        "diagram": 2,
+        "color": "white",
+        "startCp": null,
+        "startMate": 9
+      },
+      {
+        "game": 5,
+        "diagram": 3,
+        "color": "white",
+        "startCp": 836,
+        "startMate": null
+      },
+      {
+        "game": 13,
+        "diagram": 7,
+        "color": "white",
+        "startCp": 942,
+        "startMate": null
+      },
+      {
+        "game": 15,
+        "diagram": 8,
+        "color": "black",
+        "startCp": 740,
+        "startMate": null
+      },
+      {
+        "game": 18,
+        "diagram": 9,
+        "color": "black",
+        "startCp": 845,
+        "startMate": null
+      },
+      {
+        "game": 21,
+        "diagram": 11,
+        "color": "white",
+        "startCp": 817,
+        "startMate": null
+      },
+      {
+        "game": 25,
+        "diagram": 13,
+        "color": "white",
+        "startCp": 731,
+        "startMate": null
+      },
+      {
+        "game": 28,
+        "diagram": 14,
+        "color": "white",
+        "startCp": 628,
+        "startMate": null
+      },
+      {
+        "game": 30,
+        "diagram": 15,
+        "color": "black",
+        "startCp": null,
+        "startMate": 5
+      },
+      {
+        "game": 34,
+        "diagram": 17,
+        "color": "black",
+        "startCp": null,
+        "startMate": 7
+      },
+      {
+        "game": 35,
+        "diagram": 18,
+        "color": "black",
+        "startCp": 886,
+        "startMate": null
+      },
+      {
+        "game": 37,
+        "diagram": 19,
+        "color": "white",
+        "startCp": 598,
+        "startMate": null
+      },
+      {
+        "game": 40,
+        "diagram": 20,
+        "color": "white",
+        "startCp": 594,
+        "startMate": null
+      }
+    ]
+  },
+  "node_comparison": {
+    "results": {
+      "prior": {
+        "wins": 11,
+        "draws": 5,
+        "losses": 24,
+        "points": 13.5,
+        "pair_histogram": [
+          4,
+          5,
+          11,
+          0,
+          0
+        ],
+        "mean_depth": [
+          6.12,
+          30.89
+        ]
+      },
+      "candidate": {
+        "wins": 11,
+        "draws": 4,
+        "losses": 25,
+        "points": 13.0,
+        "pair_histogram": [
+          5,
+          4,
+          11,
+          0,
+          0
+        ],
+        "mean_depth": [
+          6.15,
+          31.28
+        ]
+      }
+    },
+    "different_moves": [
+      {
+        "diagram": 6,
+        "color": "white",
+        "prior": 0,
+        "candidate": 0
+      },
+      {
+        "diagram": 8,
+        "color": "white",
+        "prior": 0,
+        "candidate": 0
+      },
+      {
+        "diagram": 12,
+        "color": "black",
+        "prior": 0,
+        "candidate": 0
+      },
+      {
+        "diagram": 19,
+        "color": "white",
+        "prior": 0.5,
+        "candidate": 0
+      }
+    ],
+    "different_results": [
+      {
+        "diagram": 19,
+        "color": "white",
+        "prior": 0.5,
+        "candidate": 0
+      }
+    ]
+  },
+  "node_replays": {
+    "decisions": {
+      "games": 6,
+      "plies": 286,
+      "scripted": 114,
+      "wasm_counts": 406
+    },
+    "matched": {
+      "games": 80,
+      "plies": 4562,
+      "scripted": 0,
+      "wasm_counts": 4642
+    }
+  },
+  "pgn_sha256": {
+    "prior": "4512117c7bbcd4e82827a2d880779de0f94c53157875064941402586b215ee1d",
+    "reference": "8e5bc392660f1352c0278231e4d440f45bde0107b370f08650c2038a5e17dc1d",
+    "endgames": "d4fb072cf17d204646ea9a5855e9463699f46120da24fdb94151bd8c96056acd",
+    "decisions": "2bc313552239465320a988e3530b258ca15d456aaa3de26366479197ecf89dbd",
+    "matched": "ff261570c0d22b1d73513a9be32c057d2f469488b97bb0b08c6cd923cc90f5a8"
+  }
+}
