@@ -1,0 +1,25 @@
+name: Crownforge human games
+on:
+  push:
+    branches: [engine/crownforge-human-games]
+    paths: ['engine-core/scripts/human_games.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install chess==1.11.2 zstandard==0.23.0
+          cargo build --release --manifest-path engine-core/Cargo.toml --bin uci
+          python3 -u engine-core/scripts/human_games.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: human-games
+          path: study/
