@@ -26,8 +26,11 @@ impl Targets {
         let checks = QuietChecks::new(root);
         let mut board = *root;
         board.legal_moves(|mv| {
-            // Promotion may check as a different piece.
-            if sources.count_ones() > 1 || (mv.promote == 0 && !checks.possible(mv)) {
+            // A promotion may check as a different piece. En passant
+            // can uncover a slider by removing the other pawn.
+            if sources.count_ones() > 1
+                || (mv.promote == 0 && root.ep != Some(mv.to) && !checks.possible(mv))
+            {
                 return;
             }
             let mut child = *root;

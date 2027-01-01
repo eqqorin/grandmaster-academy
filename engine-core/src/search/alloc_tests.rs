@@ -412,6 +412,9 @@ fn root_check_targets_are_legal_quiet_and_allocation_free() -> Result<(), &'stat
         ("7k/8/8/8/3N4/8/8/B4RK1 w - - 0 1", 0),
         ("7k/P7/8/8/3N4/8/8/B5K1 w - - 0 1", 0),
         ("5r1k/8/8/8/3N4/8/8/B4RK1 w - - 0 1", 0),
+        // The pinned bishop cannot take d5 itself, but exd6 e.p. opens
+        // its diagonal. The moving pawn does not start on a king ray.
+        ("1R6/8/r3B2K/1N1pP3/8/1k6/8/8 w - d6 0 2", 0),
         // The rook cannot leave the first rank because it is pinned to its king.
         ("7k/8/8/8/3N4/8/8/B2r1RK1 w - - 0 1", 8),
         ("b5k1/8/8/3n4/8/8/8/7K b - - 0 1", 8),
