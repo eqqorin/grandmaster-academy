@@ -1,0 +1,186 @@
+{
+  "series": 20,
+  "games": 396,
+  "columns": [
+    "moves",
+    "at_least_double",
+    "no_search",
+    "no_search_at_least_double"
+  ],
+  "breakdown": {
+    "overall_trial": [
+      17263,
+      242,
+      15,
+      13
+    ],
+    "first_trial": [
+      802,
+      19,
+      3,
+      3
+    ],
+    "other_ply_trial": [
+      17066,
+      236,
+      13,
+      11
+    ],
+    "overall_ref": [
+      17461,
+      293,
+      0,
+      0
+    ],
+    "first_ref": [
+      802,
+      18,
+      0,
+      0
+    ],
+    "other_ply_ref": [
+      17263,
+      291,
+      0,
+      0
+    ],
+    "ply37_trial": [
+      197,
+      6,
+      2,
+      2
+    ],
+    "other_ref": [
+      16659,
+      275,
+      0,
+      0
+    ],
+    "other_trial": [
+      16461,
+      223,
+      12,
+      10
+    ],
+    "ply37_ref": [
+      198,
+      2,
+      0,
+      0
+    ]
+  },
+  "event_columns": [
+    "source",
+    "game_in_file",
+    "ply",
+    "engine_index",
+    "elapsed_ms"
+  ],
+  "events": [
+    [
+      "escape-external.jsonl",
+      17,
+      27,
+      0,
+      335.71
+    ],
+    [
+      "escape-external.jsonl",
+      27,
+      34,
+      0,
+      373.31
+    ],
+    [
+      "horizon-external.jsonl",
+      14,
+      70,
+      0,
+      158.36
+    ],
+    [
+      "horizon-external.jsonl",
+      14,
+      88,
+      0,
+      323.97
+    ],
+    [
+      "visit-external.jsonl",
+      5,
+      81,
+      0,
+      452.75
+    ],
+    [
+      "scout-external.jsonl",
+      13,
+      99,
+      0,
+      381.61
+    ],
+    [
+      "dispatch-external.jsonl",
+      1,
+      91,
+      0,
+      377.7
+    ],
+    [
+      "levers-external.jsonl",
+      2,
+      112,
+      0,
+      605.61
+    ],
+    [
+      "levers-external.jsonl",
+      3,
+      52,
+      0,
+      514.2
+    ],
+    [
+      "levers-external.jsonl",
+      15,
+      24,
+      0,
+      328.09
+    ],
+    [
+      "storm-external.jsonl",
+      7,
+      128,
+      0,
+      429.68
+    ],
+    [
+      "storm-external.jsonl",
+      11,
+      82,
+      0,
+      238.45
+    ],
+    [
+      "pawnnet-external.jsonl",
+      21,
+      69,
+      0,
+      513.01
+    ],
+    [
+      "rookrace-external.jsonl",
+      1,
+      37,
+      0,
+      375.36
+    ],
+    [
+      "lanes-external.jsonl",
+      1,
+      37,
+      0,
+      480.92
+    ]
+  ]
+}
