@@ -1,14 +1,17 @@
 //! A quiet discovered check can leave two separate threats after the reply.
 //! Identify the stationary checker on the board *after* the legal move.
-use super::{Board, Move, B, K, Q, R};
+use super::{Board, Move, B, K, N, Q, R};
 use crate::attacks::{attacks, KING_LINES};
 
 #[inline(always)]
 pub(super) fn after_quiet(child: &Board, mv: Move) -> bool {
+    // Reserve the extra ply for minor pieces. Extending king moves
+    // and pawn breaks can displace a full iteration in sparse endings.
+    if !matches!(mv.kind, B | N) {
+        return false;
+    }
     let king = child.pieces[child.side][K].trailing_zeros() as usize;
-    // Castling relocates a second piece. The rook on its new square
-    // can give check directly without uncovering a stationary attacker.
-    if KING_LINES[king] & (1 << mv.from) == 0 || (mv.kind == K && mv.from.abs_diff(mv.to) == 2) {
+    if KING_LINES[king] & (1 << mv.from) == 0 {
         return false;
     }
     let us = &child.pieces[1 - child.side];
@@ -23,13 +26,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn distinguish_discovered_direct_and_double_checks() -> Result<(), &'static str> {
+    fn extend_only_minor_piece_discoveries_including_double_check() -> Result<(), &'static str> {
         for (fen, token, check, discovered) in [
             ("7k/8/8/8/3N4/8/8/B5K1 w - - 0 1", "d4f5", true, true),
             ("b5k1/8/8/3n4/8/8/8/7K b - - 0 1", "d5f4", true, true),
             ("4k3/8/8/8/8/8/4B3/K3Q3 w - - 0 1", "e2b5", true, true),
-            ("4k3/8/8/8/8/8/4K3/4R3 w - - 0 1", "e2d3", true, true),
+            ("4k3/8/8/8/8/8/4K3/4R3 w - - 0 1", "e2d3", true, false),
             ("4k3/8/8/8/8/8/4K3/4R3 w - - 0 1", "e2e3", false, false),
+            ("7k/8/8/8/8/4B3/8/K7 w - - 0 1", "e3d4", true, false),
             ("7k/8/8/8/8/8/4R3/K7 w - - 0 1", "e2e8", true, false),
             ("5k2/8/8/8/8/8/8/4K2R w K - 0 1", "e1g1", true, false),
         ] {
