@@ -164,7 +164,7 @@
         </div>
       </section>
       <div class="wrap" id="crownforge">
-        <button id="coach7-open" type="button" aria-haspopup="dialog">
+        <button id="coach7-open" type="button">
           <img src="/assets/gm268-mark.svg" alt="">
           <span><strong>Play Crownforge</strong><small>Practice against GM Academy’s own chess engine.</small></span>
         </button>

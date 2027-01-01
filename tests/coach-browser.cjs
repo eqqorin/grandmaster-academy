@@ -1,13 +1,15 @@
 const assert = require('node:assert/strict');
-const {chromium} = require(require.resolve('playwright', {paths:[__dirname+'/../tools/quick-play', __dirname]}));
+const {chromium,webkit} = require(require.resolve('playwright', {paths:[__dirname+'/../tools/quick-play', __dirname]}));
 const fixture = '1K6/1P2k3/7p/8/8/8/r7/3R4 w - - 0 1';
 (async()=>{
   const {serve}=await import('../tools/serve-engine.mjs');
   const {server,url}=await serve();
   let browser;
   try {
-    browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
-      args:['--disable-dev-shm-usage','--no-sandbox']});
+    browser=process.env.ENGINE==='webkit'
+      ? await webkit.launch({executablePath:process.env.WEBKIT_PATH})
+      : await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
+          args:['--disable-dev-shm-usage','--no-sandbox']});
     for (const width of [390,1280]) {
       const page=await browser.newPage({viewport:{width,height:width===390?844:900},
         hasTouch:width===390,serviceWorkers:'block'});
@@ -17,34 +19,67 @@ const fixture = '1K6/1P2k3/7p/8/8/8/r7/3R4 w - - 0 1';
       const context=page.context();
       await context.route('**/*',route=>{
         const u=route.request().url();
-        if (u.startsWith(new URL(url).origin)) return route.continue();
+        if (new URL(u).pathname==='/config.js') return route.fulfill({contentType:'text/javascript',
+          body:'export const project=location.origin, publishable="fixture";'});
         if (u.includes('syzygy-probe')) return route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},
           json:{fen:fixture,category:'win',dtz:5,moves:[{uci:'d1h1',category:'loss',dtz:-4}]}});
+        if (new URL(u).origin===new URL(url).origin) return route.continue();
         return route.abort();
       });
       await page.goto(new URL('/',url).href,{waitUntil:'domcontentloaded',timeout:90000});
       await page.locator('#coach7-open').click();
-      await page.waitForSelector('dialog.coach7[open]');
-      assert.equal(await page.locator('[data-coach]').count(),0);
-      assert.ok(await page.locator('dialog.coach7').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-      assert.match(await page.locator('dialog.coach7').innerText(), /Crownforge/);
+      const room=page.getByRole('main',{name:'Crownforge'});
+      await room.waitFor();
+      assert.equal(new URL(page.url()).hash,'#crownforge');
+      assert.equal(await page.locator('dialog[open]').count(),0);
+      assert.equal(await page.locator('#coach7-open').isVisible(),false);
+      assert.equal(await room.locator('[data-square]').count(),64);
+      async function checkLayout() {
+        const {width,height}=page.viewportSize();
+        const board=await room.locator('.squares7').boundingBox();
+        const controls=await room.locator('[data-setup]:visible,[data-match]:visible').boundingBox();
+        assert.ok(Math.abs(board.width-board.height)<1);
+        assert.ok(board.width>=(width===1280?700:width===390?360:height-40));
+        assert.ok(board.y>=0 && board.y+board.height<=height+1);
+        assert.ok(controls.y>=0 && controls.y+controls.height<=height+1);
+        assert.ok(width>height ? controls.x>=board.x+board.width : controls.y>=board.y+board.height);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      }
+      await checkLayout();
       if (process.env.COACH_SHOTS) await page.screenshot({path:process.env.COACH_SHOTS+'/roster'+width+'.png'});
       await page.locator('[data-start]').click();
       const square=key=>page.locator('.squares7 [data-square="'+key+'"]');
       for (const key of ['e2','e4']) await (width===390?square(key).tap():square(key).click());
-      await page.waitForFunction(()=>document.querySelector('[data-log]').textContent.split(/\s+/).length===2 &&
+      await page.waitForFunction(()=>document.querySelectorAll('[data-log] > div > span').length===3 &&
         document.querySelector('[data-turn]').textContent.includes('Your move'),null,{timeout:30000});
       assert.equal(await square('e4').getAttribute('data-piece'),'wp');
+      assert.equal(await room.locator('[data-log] span').nth(1).innerText(),'e4');
+      await checkLayout();
       if (process.env.COACH_SHOTS) await page.screenshot({path:process.env.COACH_SHOTS+'/game'+width+'.png'});
       await page.locator('[data-resign]').click();
       assert.match(await page.locator('[data-turn]').textContent(),/lost/);
+      await checkLayout();
+      if (width===390) {
+        await page.setViewportSize({width:844,height:390});
+        await checkLayout();
+        await page.setViewportSize({width,height:844});
+      }
+      await room.locator('[data-again]').click();
+      assert.equal(await room.locator('[data-log]').textContent(),'');
+      assert.equal(await square('e2').getAttribute('data-piece'),'wp');
       await page.locator('[data-exit]').click();
-      await page.locator('.coach7 select').selectOption('b');
+      await room.getByRole('radio',{name:'Black'}).check();
+      assert.equal(await room.locator('.squares7 button').first().getAttribute('data-square'),'h1');
       await page.locator('[data-start]').click();
       await page.waitForFunction(()=>document.querySelector('[data-turn]').textContent.includes('Your move'));
       assert.equal(await page.locator('.squares7 button').first().getAttribute('data-square'),'h1');
       await page.locator('[data-close]').click();
-      await page.waitForSelector('dialog.coach7',{state:'detached'});
+      await page.waitForSelector('#coach7-page',{state:'detached'});
+      assert.equal(await page.locator('#coach7-open').isVisible(),true);
+      await page.goForward();
+      await room.waitFor();
+      await page.goBack();
+      await room.waitFor({state:'detached'});
       const result=await page.evaluate(async fen=>{
         const api=await import('/src/engine/engineAdapter.js');
         const {DEFAULT_POSITION}=await import('/assets/chess.mjs');
@@ -94,8 +129,32 @@ const fixture = '1K6/1P2k3/7p/8/8/8/r7/3R4 w - - 0 1';
       assert.equal(one.p_persona,'crownforge');
       assert.equal(one.p_elo,0);
       assert.equal(one.p_moves[0],'d2d4');
+      // Reproduce a checkmate without depending on an engine's opening choice.
+      await page.evaluate(()=>{
+        window.Worker=class {
+          replies=['e7e5','d8h4'];
+          postMessage({id,method}) {
+            const result=method==='init'?{}:{bestMove:this.replies.shift()};
+            queueMicrotask(()=>this.onmessage({data:{id,result}}));
+          }
+          terminate() {}
+        };
+      });
+      await room.locator('[data-again]').click();
+      await square('f2').dragTo(square('f3'));
+      await page.waitForFunction(()=>document.querySelector('[data-log]').textContent.includes('e5'));
+      for (const key of ['g2','g4']) await square(key).press('Enter');
+      await room.locator('[data-turn]').filter({hasText:'You lost · checkmate'}).waitFor();
+      assert.equal(await room.locator('.check').getAttribute('data-square'),'e1');
+      assert.equal(await room.locator('[data-log] span').last().textContent(),'Qh4#');
+      assert.equal(await page.locator('dialog[open]').count(),0);
+      assert.ok(await room.locator('[data-again]').isVisible());
+      await checkLayout();
+      const checkmate=await page.evaluate(()=>window.saves.at(-1));
+      assert.equal(checkmate.p_reason,'checkmate');
+      assert.deepEqual(checkmate.p_moves,['f2f3','e7e5','g2g4','d8h4']);
       await page.evaluate(()=>{window.inMatch=true;});
-      await page.waitForSelector('dialog.coach7',{state:'detached'});
+      await page.waitForSelector('#coach7-page',{state:'detached'});
       assert.deepEqual(errors,[]);
       await context.close();
     }

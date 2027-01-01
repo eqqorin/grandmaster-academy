@@ -65,24 +65,28 @@ static RAYS: [[u64; 64]; 8] = {
     }
     rays
 };
-#[inline]
+// Opposite rays share one subtraction.
+// The first set bit on the high ray stops the borrow from the low ray.
+// XOR includes both endpoints. Bit 0 also serves as a sentinel if there is
+// no lower blocker. A missing high blocker borrows through bit 63.
+#[inline(always)]
+fn span(occ: u64, down: u64, up: u64) -> u64 {
+    let left = (1u64 << 63) >> ((occ & down) | 1).leading_zeros();
+    let right = occ & up;
+    (right ^ right.wrapping_sub(left)) & (up | down)
+}
+
+#[inline(always)]
 fn slides(i: usize, occ: u64, dirs: std::ops::Range<usize>) -> u64 {
-    let mut mask = 0;
-    for d in dirs {
-        let ray = RAYS[d][i];
-        let blockers = ray & occ;
-        mask |= if blockers == 0 {
-            ray
-        } else {
-            let nearest = if matches!(d, 0 | 2 | 4 | 5) {
-                blockers.trailing_zeros()
-            } else {
-                63 - blockers.leading_zeros()
-            };
-            ray ^ RAYS[d][nearest as usize]
-        }
+    debug_assert!(matches!((dirs.start, dirs.end), (0, 4) | (4, 8) | (0, 8)));
+    let mut result = 0;
+    if dirs.start == 0 {
+        result |= span(occ, RAYS[1][i], RAYS[0][i]) | span(occ, RAYS[3][i], RAYS[2][i]);
     }
-    mask
+    if dirs.end == 8 {
+        result |= span(occ, RAYS[7][i], RAYS[4][i]) | span(occ, RAYS[6][i], RAYS[5][i]);
+    }
+    result
 }
 /// Non-pawn attack mask, including the first blocker.
 #[inline]

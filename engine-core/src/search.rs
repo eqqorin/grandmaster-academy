@@ -13,6 +13,7 @@ use std::sync::{
 
 #[cfg(feature = "correction-history")]
 mod correction;
+mod emergency;
 mod forks;
 #[cfg(feature = "trend-pruning")]
 mod trend;
@@ -843,7 +844,10 @@ impl<'a> Search<'a> {
                 if legal == 1 {
                     return Some(-self.negamax(b, next, ply + 1, -beta, -alpha)?);
                 }
+                // Preserve full depth when a bound indicates mate against the root side.
+                let root_bound = if ply & 1 == 0 { alpha } else { -alpha };
                 let reduce = if depth >= 3
+                    && root_bound > -MATE_BOUND
                     && legal > 3
                     && candidate.quiet
                     && !check
@@ -1377,7 +1381,10 @@ pub(crate) fn worker_search(
     state.wdl = WdlCache::parse(worker.wdl);
     state.init_evaluation(&b);
     let mut completed = 0;
-    let mut pv: Vec<String> = first_legal(&mut b).map(|m| m.uci()).into_iter().collect();
+    let mut pv: Vec<String> = emergency::select(&mut b)
+        .map(|m| m.uci())
+        .into_iter()
+        .collect();
     let mut score = if pv.is_empty() {
         terminal(&b, 0)
     } else {

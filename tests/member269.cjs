@@ -11,6 +11,30 @@ module.exports = async function member269(page, assert) {
 
   await page.locator('body.gm-member.gm-member-home').waitFor({state:'attached'});
   await page.locator('.top78 #user78').filter({hasText:'Tester'}).waitFor();
+  // Test inside the full member shell, whose generic button/header rules
+  // do not load in the standalone practice fixture.
+  await page.evaluate(()=>window.academyViews.getElementById('bots78').click());
+  const room=page.getByRole('main',{name:'Crownforge'});
+  await room.waitFor();
+  assert.equal(await page.locator('dialog[open]').count(),0);
+  assert.equal(await board.isVisible(),false,'Dashboard hidden throughout practice');
+  assert.equal(await header.isVisible(),false,'Practice has its own page header');
+  await room.locator('[data-start]').click();
+  assert.ok(await room.locator('#coach7-title').isVisible(),'Crownforge title visible on Home');
+  const bounds=await room.locator('.squares7').boundingBox();
+  assert.ok(bounds.width>=(width===390?360:600) && bounds.y+bounds.height<=height+1);
+  const cells=await room.locator('.squares7 button[data-square]').evaluateAll(buttons=>
+    buttons.map(b=>[b.dataset.square,getComputedStyle(b).backgroundColor,getComputedStyle(b).borderTopLeftRadius]));
+  assert.equal(cells.length,64);
+  for(const [sq,fill,radius] of cells){
+    const dark=('abcdefgh'.indexOf(sq[0])+Number(sq[1]))%2;
+    assert.equal(fill,dark?'rgb(88, 123, 103)':'rgb(245, 236, 216)',sq+' board color');
+    assert.equal(radius,'0px',sq+' corners');
+  }
+  await room.locator('[data-square=e2]').click();
+  assert.ok(await room.locator('[data-square=e4].dest').isVisible(),'Legal destination shown');
+  await room.locator('[data-close]').click();
+  await room.waitFor({state:'detached'});
   const welcome=page.locator('.top78 .welcome206');
   assert.ok(await welcome.isVisible(),'Visible welcome');
   assert.match(await welcome.evaluate(n=>getComputedStyle(n).fontFamily),/GM268Serif/);
