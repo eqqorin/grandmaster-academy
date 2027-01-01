@@ -505,17 +505,24 @@ try {
     el("aboard").querySelectorAll(".coachSquare").forEach(b => b.classList.remove("coachSquare"));
     drawCoach(window.academyOutcome(g));
   };
-  el("bots78").onclick = async () => {
+  // Use the member session for direct links and browser Forward, too.
+  const practiceLink = () => location.hash === "#crownforge" || location.hash.startsWith("#coaches");
+  async function launchPractice(fromLink = false) {
     if (window.inMatch) return;
     try {
       const [{openCoaches},{rpc}] = await Promise.all([
         import("./src/engine/coachRoom.js"), import("./gallery.js?v=123")
       ]);
+      if (fromLink && !practiceLink()) return;
       openCoaches({rpc, blocked:()=>!!window.inMatch || !!window.lobby85?.searching?.()});
     } catch {
       el("bots78").textContent="Retry Crownforge";
     }
-  };
+  }
+  el("bots78").onclick = () => launchPractice();
+  const followPracticeLink = () => { if (practiceLink()) void launchPractice(true); };
+  window.addEventListener("academyReady", followPracticeLink, {once:true});
+  window.addEventListener("hashchange", followPracticeLink);
   el("learnPlay").onclick = () => {
     if (window.inMatch) return;
     coach.open = true;

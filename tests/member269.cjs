@@ -14,9 +14,15 @@ module.exports = async function member269(page, assert) {
   // Test inside the full member shell, whose generic button/header rules
   // do not load in the standalone practice fixture.
   await page.evaluate(()=>window.academyViews.getElementById('bots78').click());
-  const room=page.locator('dialog.coach7[open]');
+  const room=page.getByRole('main',{name:'Crownforge'});
+  await room.waitFor();
+  assert.equal(await page.locator('dialog[open]').count(),0);
+  assert.equal(await board.isVisible(),false,'Dashboard hidden throughout practice');
+  assert.equal(await header.isVisible(),false,'Practice has its own page header');
   await room.locator('[data-start]').click();
   assert.ok(await room.locator('#coach7-title').isVisible(),'Crownforge title visible on Home');
+  const bounds=await room.locator('.squares7').boundingBox();
+  assert.ok(bounds.width>=(width===390?360:600) && bounds.y+bounds.height<=height+1);
   const cells=await room.locator('.squares7 button[data-square]').evaluateAll(buttons=>
     buttons.map(b=>[b.dataset.square,getComputedStyle(b).backgroundColor,getComputedStyle(b).borderTopLeftRadius]));
   assert.equal(cells.length,64);
