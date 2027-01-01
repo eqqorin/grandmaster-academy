@@ -1,0 +1,50 @@
+{
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "traces": "8bce7d934f005b13873baa15fb76b542a6e8c2d81316d3db7f40e17646be7be8",
+  "data": [
+    {
+      "offset": 139,
+      "move": "b4",
+      "lines": [
+        {
+          "requested": 200000,
+          "used": 200073,
+          "depth": 17,
+          "choice": "b4",
+          "score": -58,
+          "pv": "9. b4 f4 10. b5 Nd8 11. O-O Nf7 12. Re1 Bf5"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200003,
+          "depth": 20,
+          "choice": "b4",
+          "score": -95,
+          "pv": "9. b4 f4"
+        }
+      ]
+    },
+    {
+      "offset": 142,
+      "move": "Bb4",
+      "lines": [
+        {
+          "requested": 200000,
+          "used": 200004,
+          "depth": 16,
+          "choice": "Bb4",
+          "score": -13,
+          "pv": "9...Bb4 10. e5"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200340,
+          "depth": 21,
+          "choice": "Bb4",
+          "score": -23,
+          "pv": "9...Bb4 10. e5"
+        }
+      ]
+    }
+  ]
+}
