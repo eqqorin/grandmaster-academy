@@ -1,0 +1,266 @@
+[
+  {
+    "round": 109,
+    "side": "white",
+    "played": "b4",
+    "depth": 9,
+    "reference": "Nf3",
+    "searches": [
+      {
+        "budget": 81536,
+        "used": 81536,
+        "depth": 9,
+        "move": "b4",
+        "score": "-55",
+        "line": "11. b4 Bb6 12. c5 Qxe5 13. cxb6 axb6 14. a3 Nxe2+ 15. Qxe2 Qf4"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 10,
+        "move": "b4",
+        "score": "-59",
+        "line": "11. b4 Bb6 12. c5 Qxe5 13. cxb6 axb6 14. Re1 Qf4 15. Nb5 Nxb5 16. Bxb5 Qxb4"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 13,
+        "move": "Nd3",
+        "score": "+1",
+        "line": "11. Nd3 Bb6 12. Nb5 Nxb5 13. Be5 Qd8 14. cxb5 Bf5 15. Qc2 Re8 16. Bxf6 Qxf6 17. Rae1"
+      }
+    ]
+  },
+  {
+    "round": 109,
+    "side": "black",
+    "played": "Bxf2+",
+    "depth": 7,
+    "reference": "O-O",
+    "searches": [
+      {
+        "budget": 91520,
+        "used": 91520,
+        "depth": 8,
+        "move": "O-O",
+        "score": "+3",
+        "line": "13...O-O 14. Qc2 Re8 15. Rae1 Be6 16. Bf5 Qd7 17. Bd3"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 9,
+        "move": "O-O",
+        "score": "+4",
+        "line": "13...O-O 14. Qc2 Re8 15. Rae1 Be6 16. Bf5 Qd7 17. Bxe6 Rxe6"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 11,
+        "move": "O-O",
+        "score": "-18",
+        "line": "13...O-O 14. Qc2 Re8 15. Rfe1 Rxe1+ 16. Rxe1 Ng4 17. Bxh7+ Kh8 18. Re2 Be6 19. h3 Qh4"
+      }
+    ]
+  },
+  {
+    "round": 110,
+    "side": "black",
+    "played": "Qc7",
+    "depth": 9,
+    "reference": "g6",
+    "searches": [
+      {
+        "budget": 135168,
+        "used": 135168,
+        "depth": 9,
+        "move": "g6",
+        "score": "-21",
+        "line": "14...g6 15. Nc3 Ng7 16. Qb3 Nf5 17. Ne4 c5 18. Rad1 Qc7"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 10,
+        "move": "g6",
+        "score": "-35",
+        "line": "14...g6 15. Nc3 Qc7 16. Ne4 Rcd8 17. Qc2 f5 18. Nc5 Bxc5 19. Qxc5"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 13,
+        "move": "g6",
+        "score": "-31",
+        "line": "14...g6 15. Nc3 Qc7 16. Ne4 Rcd8 17. Qc2 Rd5 18. Rad1 Rfd8 19. Rxd5 Rxd5 20. Rd1 Rxd1+ 21. Qxd1"
+      }
+    ]
+  },
+  {
+    "round": 110,
+    "side": "white",
+    "played": "Nd2",
+    "depth": 9,
+    "reference": "a3",
+    "searches": [
+      {
+        "budget": 191424,
+        "used": 191424,
+        "depth": 10,
+        "move": "Nc3",
+        "score": "-41",
+        "line": "20. Nc3 Nd3 21. Rc2 Rad8 22. Qe4 Qxe4 23. Nxe4 f5 24. Nc3 Nxe5 25. dxe5"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 10,
+        "move": "Nc3",
+        "score": "-41",
+        "line": "20. Nc3 Nd3 21. Rc2 Rad8 22. Qe4 Qxe4 23. Nxe4 f5 24. Nc3 Nxe5 25. dxe5"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 12,
+        "move": "Nc3",
+        "score": "-47",
+        "line": "20. Nc3 Nd3 21. Rc2 Rad8 22. a3 Nxe5 23. dxe5 Qb8 24. Qg3 f6 25. exf6 Qxg3 26. hxg3 Bxf6"
+      }
+    ]
+  },
+  {
+    "round": 111,
+    "side": "white",
+    "played": "Rxe6",
+    "depth": 10,
+    "reference": "Ne2",
+    "searches": [
+      {
+        "budget": 135936,
+        "used": 135936,
+        "depth": 10,
+        "move": "Rxe6",
+        "score": "-169",
+        "line": "20. Rxe6 fxe6 21. Bc4 Kf7 22. Ne2 a3 23. Ba2 Rad8 24. Nd4 Rfe8"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 11,
+        "move": "Ne2",
+        "score": "-172",
+        "line": "20. Ne2 a3 21. Rd1 a2 22. Ra1 Rfc8 23. h4 Ra3 24. Bh3 Bxh3 25. Rxh3"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 14,
+        "move": "Bh3",
+        "score": "-129",
+        "line": "20. Bh3 a3 21. Bxe6 fxe6 22. Rd1 a2 23. Ra1 Rfc8 24. Ne2 Rc5 25. Nc1 Rxc3 26. Nxa2 Rxf3"
+      }
+    ]
+  },
+  {
+    "round": 111,
+    "side": "black",
+    "played": "Ne4",
+    "depth": 9,
+    "reference": "Rd8",
+    "searches": [
+      {
+        "budget": 93312,
+        "used": 93312,
+        "depth": 8,
+        "move": "Ne4",
+        "score": "-46",
+        "line": "14...Ne4 15. Qe3 d5 16. Nb6 Rb8 17. Nf3 Qh5 18. O-O"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 10,
+        "move": "Ne4",
+        "score": "-13",
+        "line": "14...Ne4 15. Qf4 Qxf4 16. gxf4 Nf6 17. Nb6 Rb8 18. Bxc6 dxc6 19. Nf3"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 12,
+        "move": "Rb8",
+        "score": "-38",
+        "line": "14...Rb8 15. Nb6 Rd8 16. Nh3 Ne4 17. Qf4 d5 18. Qxf5 exf5 19. O-O Be6 20. Nf4"
+      }
+    ]
+  },
+  {
+    "round": 112,
+    "side": "black",
+    "played": "g4",
+    "depth": 8,
+    "reference": "Kh8",
+    "searches": [
+      {
+        "budget": 149248,
+        "used": 149248,
+        "depth": 8,
+        "move": "g4",
+        "score": "+16",
+        "line": "14...g4 15. O-O Qc7 16. Rad1 a6 17. Nb3 Rad8 18. Nc5"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 8,
+        "move": "g4",
+        "score": "+16",
+        "line": "14...g4 15. O-O Qc7 16. Rad1 a6 17. Nb3 Rad8 18. Nc5"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 11,
+        "move": "g4",
+        "score": "-18",
+        "line": "14...g4 15. Nb3 Qc7 16. Nc5 Bc8 17. O-O b6 18. Na6 Qd6 19. Nb4 c5"
+      }
+    ]
+  },
+  {
+    "round": 112,
+    "side": "white",
+    "played": "h4",
+    "depth": 10,
+    "reference": "f4",
+    "searches": [
+      {
+        "budget": 169152,
+        "used": 169152,
+        "depth": 10,
+        "move": "h4",
+        "score": "-12",
+        "line": "18. h4 c4 19. Nd4 Bg4 20. Qe1 Nd3 21. Bxd3 cxd3 22. Be7 Rf7"
+      },
+      {
+        "budget": 240000,
+        "used": 240000,
+        "depth": 10,
+        "move": "h4",
+        "score": "-12",
+        "line": "18. h4 c4 19. Nd4 Bg4 20. Qe1 Nd3 21. Bxd3 cxd3 22. Be7 Rf7"
+      },
+      {
+        "budget": 1200000,
+        "used": 1200000,
+        "depth": 11,
+        "move": "h4",
+        "score": "-2",
+        "line": "18. h4 c4 19. Nd4 Bg4 20. Qe1 Nd3 21. Bxd3 cxd3 22. f3 Bd7 23. Be7"
+      }
+    ]
+  }
+]

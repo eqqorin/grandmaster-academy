@@ -1,0 +1,32 @@
+[
+  {
+    "side": "win",
+    "total": 512,
+    "old": 386,
+    "release": 512,
+    "gains": 126,
+    "regressions": 0,
+    "exampleGain": {
+      "side": 0,
+      "fen": "8/8/7p/3k4/8/8/2K5/8 b - - 0 1",
+      "expected": "d5e4",
+      "played": "d5e4",
+      "correct": true
+    }
+  },
+  {
+    "side": "defense",
+    "total": 512,
+    "old": 292,
+    "release": 512,
+    "gains": 220,
+    "regressions": 0,
+    "exampleGain": {
+      "side": 1,
+      "fen": "8/8/8/1k6/4K3/2p5/8/8 w - - 0 1",
+      "expected": "e4d3",
+      "played": "e4d3",
+      "correct": true
+    }
+  }
+]

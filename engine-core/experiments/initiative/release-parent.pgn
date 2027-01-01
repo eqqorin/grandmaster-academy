@@ -1,0 +1,311 @@
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "97"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "1/2-1/2"]
+[Termination "fifty moves"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 c5 2. e3 e6 3. e4 d5 4. Bb5+ Nd7 5. Nc3 dxe4 6. Nxe4 a6 7. Bxd7+ Qxd7 8. Qe2 b5 9. d3 Bb7 10. Bf4 Nf6 11. Nxf6+ gxf6 12. O-O Rd8 13. a4 bxa4 14. Rfd1 Be7 15. d4 Bxf3 16. Qxf3 a3 17. Rxa3 cxd4 18. Rxa6 e5 19. Bg3 Rf8 20. Rxf6 Bxf6 21. Qxf6 Qe6 22. Bxe5 d3 23. cxd3 Rd5 24. d4 Qxf6 25. Bxf6 Kd7 26. Re1 Re8 27. Rb1 Re2 28. Be5 Ke6 29. Ra1 Ra5 30. Rc1 Ra2 31. f4 Kd5 32. Rb1 h5 33. f5 h4 34. f6 Raxb2 35. Rxb2 Rxb2 36. Kf1 Rc2 37. Kg1 Ke6 38. Kf1 Kf5 39. Kg1 Rb2 40. Kf1 Ke4 41. h3 Kd5 42. Bf4 Kxd4 43. Bg5 Ke5 44. Bxh4 Kf4 45. Bf2 Rd2 46. Be1 Rc2 47. Bb4 Rc6 48. Bd2+ Kf5 49. Ke2 Rc2 50. h4 Kg6 51. g4 Kxf6 52. h5 Rb2 53. g5+ Kf5 54. h6 Kg6 55. Kd3 Ra2 56. Be3 f6 57. gxf6 Kxf6 58. Bd4+ Kg6 59. Be3 Rh2 60. Ke4 Rc2 61. Ke5 Rb2 62. Ke4 Re2 63. Kd3 Re1 64. Ke4 Ra1 65. Kd4 Rd1+ 66. Ke5 Rd3 67. Ke4 Ra3 68. Kd4 Rb3 69. Ke4 Rc3 70. Bd4 Rc1 71. Be3 Rb1 72. Kd5 Rb5+ 73. Kd4 Rb6 74. Kd5 Rb1 75. Ke5 Rb4 76. Kd5 Ra4 77. Ke5 Ra2 78. Kd5 Rg2 79. Bf4 Rc2 80. Be3 Re2 81. Ke4 Rb2 82. Ke5 Kh7 83. Kf6 Re2 84. Bf4 Rc2 85. Be3 Rc3 86. Bf4 Rc6+ 87. Kf7 Rc4 88. Bg5 Rc3 89. Ke6 Kg6 90. Bf4 Rc2 91. Ke5 Ra2 92. Be3 Ra4 93. Kd5 Rg4 94. Ke5 Rg2 95. Ke4 Rh2 96. Ke5 Rh3 97. Kd4 Kf5 98. Kd3 Rh2 99. Kd4 Kg4 100. Ke4 Rh1 101. Bf4 Rh3 102. Be3 Rh4 103. Bf4 Rh1 104. Bd2 Kg3 105. Bf4+ Kh3 106. Kf5 Kg2 107. Be3 Rb1 1/2-1/2
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "97"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "1/2-1/2"]
+[Termination "fifty moves"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 c5 2. e3 e6 3. e4 d5 4. Bb5+ Nd7 5. Nc3 dxe4 6. Nxe4 a6 7. Bxd7+ Qxd7 8. Qe2 b5 9. d3 Bb7 10. Bf4 Nf6 11. Nxf6+ gxf6 12. O-O Rd8 13. a4 bxa4 14. Rfd1 Be7 15. d4 Bxf3 16. Qxf3 a3 17. Rxa3 cxd4 18. Rxa6 e5 19. Bg3 Rf8 20. Rxf6 Bxf6 21. Qxf6 Qe6 22. Bxe5 d3 23. cxd3 Rd5 24. d4 Qxf6 25. Bxf6 Kd7 26. Re1 Re8 27. Rb1 Re2 28. Be5 Ke6 29. Ra1 Ra5 30. Rc1 Ra2 31. f4 Kd5 32. Rb1 h5 33. f5 h4 34. f6 Raxb2 35. Rxb2 Rxb2 36. Kf1 Rc2 37. Kg1 Ke6 38. Kf1 Kf5 39. Kg1 Rb2 40. Kf1 Ke4 41. h3 Kd5 42. Bf4 Kxd4 43. Bg5 Ke5 44. Bxh4 Kf4 45. Bf2 Rd2 46. Be1 Rc2 47. Bb4 Rc6 48. Bd2+ Kf5 49. Ke2 Rc2 50. h4 Kg6 51. g4 Kxf6 52. h5 Rb2 53. g5+ Kf5 54. h6 Kg6 55. Kd3 Ra2 56. Be3 f6 57. gxf6 Kxf6 58. Bd4+ Kg6 59. Be3 Rh2 60. Ke4 Rc2 61. Ke5 Rb2 62. Ke4 Re2 63. Kd3 Re1 64. Ke4 Ra1 65. Kd4 Rd1+ 66. Ke5 Rd3 67. Ke4 Ra3 68. Kd4 Rb3 69. Ke4 Rc3 70. Bd4 Rc1 71. Be3 Rb1 72. Kd5 Rb5+ 73. Kd4 Rb6 74. Kd5 Rb1 75. Ke5 Rb4 76. Kd5 Ra4 77. Ke5 Ra2 78. Kd5 Rg2 79. Bf4 Rc2 80. Be3 Re2 81. Ke4 Rb2 82. Ke5 Kh7 83. Kf6 Re2 84. Bf4 Rc2 85. Be3 Rc3 86. Bf4 Rc6+ 87. Kf7 Rc4 88. Bg5 Rc3 89. Ke6 Kg6 90. Bf4 Rc2 91. Ke5 Ra2 92. Be3 Ra4 93. Kd5 Rg4 94. Ke5 Rg2 95. Ke4 Rh2 96. Ke5 Rh3 97. Kd4 Kf5 98. Kd3 Rh2 99. Kd4 Kg4 100. Ke4 Rh1 101. Bf4 Rh3 102. Be3 Rh4 103. Bf4 Rh1 104. Bd2 Kg3 105. Bf4+ Kh3 106. Kf5 Kg2 107. Be3 Rb1 1/2-1/2
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "98"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 e5 2. d4 d6 3. f3 Nc6 4. d5 Nce7 5. c4 Nf5 6. Nh3 h5 7. e4 Nd4 8. Be3 Be7 9. Bxd4 exd4 10. Nf4 Bf6 11. Be2 Be5 12. Nd3 Qh4+ 13. Nf2 d3 14. Bxd3 Bxb2 15. g3 Qf6 16. Qa4+ Kf8 17. Qa5 Bxa1 18. Nd2 b6 19. Qa4 Bc3 20. Qc6 Qxf3 21. Qxa8 Bxd2+ 22. Kxd2 Qxf2+ 23. Kc3 Ne7 24. Qxa7 h4 25. Qxc7 Ke8 26. gxh4 Qg2 27. Rd1 Rxh4 28. Rd2 Qf3 29. Qxb6 Rxe4 30. Rf2 Qh3 31. Qxd6 Re3 32. Rd2 Bf5 33. Qb8+ Nc8 34. Qb5+ Kf8 35. c5 Ne7 36. Qb8+ Bc8 37. Qd6 g6 38. Qd8+ Kg7 39. d6 Nd5+ 40. Kc4 Re4+ 41. Kb3 Nb4 42. Qxc8 Qxc8 43. Bxe4 Qxc5 44. d7 Qe3+ 45. Rd3 Nxd3 46. d8=Q Ne5+ 47. Bd3 Nxd3 48. Ka4 Qe4+ 49. Kb3 Nc5+ 50. Kc3 Qe1+ 51. Kc4 Ne6 52. Qe8 Qe2+ 53. Kc3 Qe5+ 54. Kb4 Qb2+ 55. Ka5 Qxa2+ 56. Kb6 Qxh2 57. Ka5 Qf4 58. Kb6 Qf2+ 59. Kc6 Qc5+ 60. Kb7 Qd5+ 61. Ka7 Nd4 62. Kb6 Nf3 63. Ka6 Kh6 64. Kb6 Qd6+ 65. Kb5 Qd3+ 66. Ka5 Qd2+ 67. Ka6 Qa2+ 68. Kb5 Qb3+ 69. Ka6 Qa3+ 70. Kb5 Qb2+ 71. Ka6 Qf6+ 72. Ka7 Qd4+ 73. Kb7 Qf4 74. Qe7 Nd4 75. Qe8 Kg5 76. Kb6 Qd6+ 77. Ka7 Qd5 78. Qe3+ Kh4 79. Qf2+ Kg4 80. Qg1+ Kh3 81. Qf1+ Kg3 82. Qe1+ Kg2 83. Qh4 Qd7+ 84. Kb6 Qc6+ 85. Ka7 Nb5+ 86. Kb8 Qb6+ 87. Ka8 Nc7# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "98"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 e5 2. d4 d6 3. f3 Nc6 4. d5 Nce7 5. c4 Nf5 6. Nh3 h5 7. e4 Nd4 8. Be3 Be7 9. Bxd4 exd4 10. Nf4 Bf6 11. Be2 Be5 12. Nd3 Qh4+ 13. Nf2 d3 14. Bxd3 Bxb2 15. g3 Qf6 16. Qa4+ Kf8 17. Qa5 Bxa1 18. Nd2 b6 19. Qa4 Bc3 20. Qc6 Qxf3 21. Qxa8 Bxd2+ 22. Kxd2 Qxf2+ 23. Kc3 Ne7 24. Qxa7 h4 25. Qxc7 Ke8 26. gxh4 Qg2 27. Rd1 Rxh4 28. Rd2 Qf3 29. Qxb6 Rxe4 30. Rf2 Qh3 31. Qxd6 Re3 32. Rd2 Bf5 33. Qb8+ Nc8 34. Qb5+ Kf8 35. c5 Ne7 36. Qb8+ Bc8 37. Qd6 g6 38. Qd8+ Kg7 39. d6 Nd5+ 40. Kc4 Re4+ 41. Kb3 Nb4 42. Qxc8 Qxc8 43. Bxe4 Qxc5 44. d7 Qe3+ 45. Rd3 Nxd3 46. d8=Q Ne5+ 47. Bd3 Nxd3 48. Ka4 Qe4+ 49. Kb3 Nc5+ 50. Kc3 Qe1+ 51. Kc4 Ne6 52. Qe8 Qe2+ 53. Kc3 Qe5+ 54. Kb4 Qb2+ 55. Ka5 Qxa2+ 56. Kb6 Qxh2 57. Ka5 Qf4 58. Kb6 Qf2+ 59. Kc6 Qc5+ 60. Kb7 Qd5+ 61. Ka7 Nd4 62. Kb6 Nf3 63. Ka6 Kh6 64. Kb6 Qd6+ 65. Kb5 Qd3+ 66. Ka5 Qd2+ 67. Ka6 Qa2+ 68. Kb5 Qb3+ 69. Ka6 Qa3+ 70. Kb5 Qb2+ 71. Ka6 Qf6+ 72. Ka7 Qd4+ 73. Kb7 Qf4 74. Qe7 Nd4 75. Qe8 Kg5 76. Kb6 Qd6+ 77. Ka7 Qd5 78. Qe3+ Kh4 79. Qf2+ Kg4 80. Qg1+ Kh3 81. Qf1+ Kg3 82. Qe1+ Kg2 83. Qh4 Qd7+ 84. Kb6 Qc6+ 85. Ka7 Nb5+ 86. Kb8 Qb6+ 87. Ka8 Nc7# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "99"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Bb4 4. Nge2 d6 5. d3 Be6 6. O-O Ba5 7. Bg5 c6 8. Kh1 h6 9. Bxf6 Qxf6 10. Bxe6 fxe6 11. Ng1 Nd7 12. Nf3 O-O 13. Qe2 Nc5 14. Rad1 Bxc3 15. bxc3 Na4 16. Qd2 Qf4 17. Rb1 Rab8 18. Rb3 Nc5 19. Qxf4 Rxf4 20. Ra3 Ra8 21. Rb1 a5 22. h4 a4 23. h5 b5 24. Kg1 Rd8 25. Rd1 Re8 26. Rb1 Kf7 27. Nd2 Rh4 28. c4 Rb8 29. cxb5 Rxb5 30. Rd1 Rxh5 31. Nf3 Rb2 32. g4 Rh3 33. Kg2 Rxf3 34. Kxf3 Rxc2 35. Rb1 Kf6 36. Rb6 Ke7 37. Rxc6 Kd7 38. Rb6 Kc7 39. Rb1 d5 40. Rb4 d4 41. Rc4 Rxc4 42. dxc4 Kd7 43. Ke2 Nxe4 44. f4 exf4 45. Kf3 Nc5 46. Kxf4 e5+ 47. Kf3 e4+ 48. Kf2 Ke6 49. Ke2 e3 50. Kf3 Ke5 51. Ke2 Kf4 52. Rd3 Nxd3 53. Kxd3 Kf3 54. c5 e2 55. c6 e1=Q 56. Kxd4 Qf2+ 57. Kd3 Qxa2 58. Kd4 a3 59. Kc3 Qb2+ 60. Kd3 a2 61. Kc4 a1=Q 62. c7 Qd4+ 63. Kb3 Qdc3# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "99"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Bb4 4. Nge2 d6 5. d3 Be6 6. O-O Ba5 7. Bg5 c6 8. Kh1 h6 9. Bxf6 Qxf6 10. Bxe6 fxe6 11. Ng1 Nd7 12. Nf3 O-O 13. Qe2 Nc5 14. Rad1 Bxc3 15. bxc3 Na4 16. Qd2 Qf4 17. Rb1 Rab8 18. Rb3 Nc5 19. Qxf4 Rxf4 20. Ra3 Ra8 21. Rb1 a5 22. h4 a4 23. h5 b5 24. Kg1 Rd8 25. Rd1 Re8 26. Rb1 Kf7 27. Nd2 Rh4 28. c4 Rb8 29. cxb5 Rxb5 30. Rd1 Rxh5 31. Nf3 Rb2 32. g4 Rh3 33. Kg2 Rxf3 34. Kxf3 Rxc2 35. Rb1 Kf6 36. Rb6 Ke7 37. Rxc6 Kd7 38. Rb6 Kc7 39. Rb1 d5 40. Rb4 d4 41. Rc4 Rxc4 42. dxc4 Kd7 43. Ke2 Nxe4 44. f4 exf4 45. Kf3 Nc5 46. Kxf4 e5+ 47. Kf3 e4+ 48. Kf2 Ke6 49. Ke2 e3 50. Kf3 Ke5 51. Ke2 Kf4 52. Rd3 Nxd3 53. Kxd3 Kf3 54. c5 e2 55. c6 e1=Q 56. Kxd4 Qf2+ 57. Kd3 Qxa2 58. Kd4 a3 59. Kc3 Qb2+ 60. Kd3 a2 61. Kc4 a1=Q 62. c7 Qd4+ 63. Kb3 Qdc3# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "100"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 d5 2. Nf3 h6 3. d4 Nc6 4. Bf4 Nf6 5. e3 Nh5 6. Bb5 Nxf4 7. Bxc6+ bxc6 8. exf4 Bf5 9. Ne5 Be4 10. O-O Qd6 11. Nd2 Bf5 12. Qa4 f6 13. Qxc6+ Qxc6 14. Nxc6 e6 15. Rac1 Kd7 16. Na5 Rb8 17. b4 Bd6 18. g3 h5 19. Nab3 h4 20. Nc5+ Bxc5 21. dxc5 Bd3 22. Rfe1 c6 23. Nb3 hxg3 24. fxg3 Be4 25. Rcd1 Bf3 26. Rd3 Bg4 27. Nd4 Rbe8 28. Rde3 Rh5 29. a4 a6 30. a5 e5 31. fxe5 fxe5 32. h4 Re7 33. Kh2 g6 34. Kh1 Bf5 35. Nxf5 Rxf5 36. Kg2 e4 37. Rd1 Re6 38. c4 Ree5 39. g4 Rf7 40. Kg3 Rf8 41. h5 gxh5 42. cxd5 cxd5 43. gxh5 Rh8 44. h6 Rxh6 45. Kg2 Rg6+ 46. Kh2 Kc6 47. Rh3 Reg5 48. Rd2 Kb5 49. Rb2 d4 50. Rh4 e3 51. Re2 Re5 52. Rh7 Kxb4 53. Rb7+ Ka3 54. Rh7 d3 55. Re1 d2 56. Ra1+ Kb2 57. Rd1 Kc2 58. c6 Kxd1 59. c7 Rc5 60. Rh4 Rxc7 61. Rh3 e2 62. Rg3 Rxg3 63. Kxg3 e1=Q+ 64. Kf4 Kc2 65. Kf5 d1=Q 66. Kf4 Rc4+ 67. Kf5 Qg4+ 68. Kf6 Qee6# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "100"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 d5 2. Nf3 h6 3. d4 Nc6 4. Bf4 Nf6 5. e3 Nh5 6. Bb5 Nxf4 7. Bxc6+ bxc6 8. exf4 Bf5 9. Ne5 Be4 10. O-O Qd6 11. Nd2 Bf5 12. Qa4 f6 13. Qxc6+ Qxc6 14. Nxc6 e6 15. Rac1 Kd7 16. Na5 Rb8 17. b4 Bd6 18. g3 h5 19. Nab3 h4 20. Nc5+ Bxc5 21. dxc5 Bd3 22. Rfe1 c6 23. Nb3 hxg3 24. fxg3 Be4 25. Rcd1 Bf3 26. Rd3 Bg4 27. Nd4 Rbe8 28. Rde3 Rh5 29. a4 a6 30. a5 e5 31. fxe5 fxe5 32. h4 Re7 33. Kh2 g6 34. Kh1 Bf5 35. Nxf5 Rxf5 36. Kg2 e4 37. Rd1 Re6 38. c4 Ree5 39. g4 Rf7 40. Kg3 Rf8 41. h5 gxh5 42. cxd5 cxd5 43. gxh5 Rh8 44. h6 Rxh6 45. Kg2 Rg6+ 46. Kh2 Kc6 47. Rh3 Reg5 48. Rd2 Kb5 49. Rb2 d4 50. Rh4 e3 51. Re2 Re5 52. Rh7 Kxb4 53. Rb7+ Ka3 54. Rh7 d3 55. Re1 d2 56. Ra1+ Kb2 57. Rd1 Kc2 58. c6 Kxd1 59. c7 Rc5 60. Rh4 Rxc7 61. Rh3 e2 62. Rg3 Rxg3 63. Kxg3 e1=Q+ 64. Kf4 Kc2 65. Kf5 d1=Q 66. Kf4 Rc4+ 67. Kf5 Qg4+ 68. Kf6 Qee6# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "101"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "1-0"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 c6 2. c4 d6 3. e4 Qa5 4. h3 Nf6 5. Bd3 Nh5 6. Nc3 Nf4 7. Bb1 e5 8. Kf1 Ne6 9. Kg1 Be7 10. d4 exd4 11. Nxd4 Nxd4 12. Qxd4 O-O 13. Bd2 Qe5 14. Be3 Qxd4 15. Bxd4 Be6 16. Bd3 Na6 17. Be2 Nb4 18. e5 Nc2 19. exd6 Bxd6 20. Rd1 Rfd8 21. Be3 Nxe3 22. fxe3 a5 23. Bd3 a4 24. b3 a3 25. Ne4 Be7 26. g4 f5 27. Nc3 fxg4 28. hxg4 g6 29. Be2 Rxd1+ 30. Bxd1 Rd8 31. Bf3 Bc5 32. Ne4 Bxe3+ 33. Kg2 Kg7 34. Re1 Bf4 35. Nc5 Rd2+ 36. Re2 Rxe2+ 37. Bxe2 Bc8 38. Nd3 Bd2 39. Kf3 Bc3 40. Nc5 Bd4 41. Ne4 b6 42. c5 bxc5 43. Bc4 h6 44. Kf4 Bd7 45. Kf3 Kf8 46. Kf4 Ke7 47. Kf3 Be6 48. Bxe6 Kxe6 49. Nd2 Bb2 50. Nc4 Kd5 51. Kf4 Bc1+ 52. Kf3 g5 53. Ke2 Ke4 54. Kd1 Bb2 55. Nxb2 axb2 56. Kc2 b1=Q+ 57. Kxb1 Kf3 58. a4 c4 59. a5 Kxg4 60. bxc4 Kf4 61. a6 g4 62. a7 g3 63. a8=Q g2 64. Qf8+ Kg3 65. Qg7+ Kf2 66. Qd4+ Kf1 67. Qf4+ Ke1 68. Qe3+ Kf1 69. Qf3+ Kg1 70. Qf4 h5 71. Kc2 Kh1 72. Qh4+ Kg1 73. Kd2 c5 74. Kd1 Kf1 75. Qe1# 1-0
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "101"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "1-0"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 c6 2. c4 d6 3. e4 Qa5 4. h3 Nf6 5. Bd3 Nh5 6. Nc3 Nf4 7. Bb1 e5 8. Kf1 Ne6 9. Kg1 Be7 10. d4 exd4 11. Nxd4 Nxd4 12. Qxd4 O-O 13. Bd2 Qe5 14. Be3 Qxd4 15. Bxd4 Be6 16. Bd3 Na6 17. Be2 Nb4 18. e5 Nc2 19. exd6 Bxd6 20. Rd1 Rfd8 21. Be3 Nxe3 22. fxe3 a5 23. Bd3 a4 24. b3 a3 25. Ne4 Be7 26. g4 f5 27. Nc3 fxg4 28. hxg4 g6 29. Be2 Rxd1+ 30. Bxd1 Rd8 31. Bf3 Bc5 32. Ne4 Bxe3+ 33. Kg2 Kg7 34. Re1 Bf4 35. Nc5 Rd2+ 36. Re2 Rxe2+ 37. Bxe2 Bc8 38. Nd3 Bd2 39. Kf3 Bc3 40. Nc5 Bd4 41. Ne4 b6 42. c5 bxc5 43. Bc4 h6 44. Kf4 Bd7 45. Kf3 Kf8 46. Kf4 Ke7 47. Kf3 Be6 48. Bxe6 Kxe6 49. Nd2 Bb2 50. Nc4 Kd5 51. Kf4 Bc1+ 52. Kf3 g5 53. Ke2 Ke4 54. Kd1 Bb2 55. Nxb2 axb2 56. Kc2 b1=Q+ 57. Kxb1 Kf3 58. a4 c4 59. a5 Kxg4 60. bxc4 Kf4 61. a6 g4 62. a7 g3 63. a8=Q g2 64. Qf8+ Kg3 65. Qg7+ Kf2 66. Qd4+ Kf1 67. Qf4+ Ke1 68. Qe3+ Kf1 69. Qf3+ Kg1 70. Qf4 h5 71. Kc2 Kh1 72. Qh4+ Kg1 73. Kd2 c5 74. Kd1 Kf1 75. Qe1# 1-0
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "102"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 d5 2. d4 Nd7 3. e3 e6 4. Bd3 Be7 5. Nbd2 a5 6. c3 Ngf6 7. Qe2 b6 8. a4 Bb7 9. O-O O-O 10. b3 c5 11. Bb2 cxd4 12. cxd4 Bd6 13. Rac1 Re8 14. Bb5 Rc8 15. Rxc8 Qxc8 16. Rc1 Qd8 17. Ne5 h6 18. Ndf3 Qe7 19. Nxd7 Nxd7 20. Ne5 Bxe5 21. dxe5 Rc8 22. Rxc8+ Bxc8 23. Qg4 Nc5 24. Bd4 Qc7 25. Qd1 Bb7 26. g3 Bc6 27. Bd3 Nxd3 28. Qxd3 Qb7 29. Qd2 b5 30. Qxa5 bxa4 31. Qd8+ Kh7 32. bxa4 Qb1+ 33. Kg2 Bxa4 34. Qf8 Qe4+ 35. Kg1 Qb1+ 36. Kg2 Kg6 37. h4 Qd1 38. Kh2 Qf3 39. Kg1 Bb5 40. Qe7 Qd1+ 41. Kh2 Qe2 42. e4 Qxe4 43. h5+ Kh7 44. Qh4 Qxh4+ 45. gxh4 Be2 46. Kg3 Bxh5 47. f3 Bg6 48. Kf4 Kg8 49. Bc5 Bd3 50. h5 g6 51. Kg4 Bf5+ 52. Kh4 Kg7 53. Bd4 Bd3 54. Bc5 Be2 55. hxg6 fxg6 56. Kg4 Bd3 57. Kg3 h5 58. Kf4 Bb5 59. Bd4 Kh6 60. Kg3 g5 61. Kh3 Bf1+ 62. Kh2 h4 63. Kg1 Bd3 64. Kf2 h3 65. Kg3 Bf1 66. Bg1 Kg6 67. Bd4 Bg2 68. Bc5 Kf5 69. Bd4 g4 70. fxg4+ Ke4 71. Bb2 Bf1 72. g5 Kf5 73. Bd4 Kxg5 74. Bc5 Kf5 75. Bd4 Ke4 76. Bc5 Kxe5 77. Be3 Ke4 78. Bg1 d4 79. Bf2 d3 80. Be1 Ke3 81. Kh2 d2 82. Bxd2+ Kxd2 83. Kh1 e5 84. Kh2 e4 85. Kg1 Bc4 86. Kh2 Be6 87. Kg1 e3 88. Kh1 e2 89. Kh2 Ke3 90. Kg1 e1=Q+ 91. Kh2 Qf2+ 92. Kh1 Bd5# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "102"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 d5 2. d4 Nd7 3. e3 e6 4. Bd3 Be7 5. Nbd2 a5 6. c3 Ngf6 7. Qe2 b6 8. a4 Bb7 9. O-O O-O 10. b3 c5 11. Bb2 cxd4 12. cxd4 Bd6 13. Rac1 Re8 14. Bb5 Rc8 15. Rxc8 Qxc8 16. Rc1 Qd8 17. Ne5 h6 18. Ndf3 Qe7 19. Nxd7 Nxd7 20. Ne5 Bxe5 21. dxe5 Rc8 22. Rxc8+ Bxc8 23. Qg4 Nc5 24. Bd4 Qc7 25. Qd1 Bb7 26. g3 Bc6 27. Bd3 Nxd3 28. Qxd3 Qb7 29. Qd2 b5 30. Qxa5 bxa4 31. Qd8+ Kh7 32. bxa4 Qb1+ 33. Kg2 Bxa4 34. Qf8 Qe4+ 35. Kg1 Qb1+ 36. Kg2 Kg6 37. h4 Qd1 38. Kh2 Qf3 39. Kg1 Bb5 40. Qe7 Qd1+ 41. Kh2 Qe2 42. e4 Qxe4 43. h5+ Kh7 44. Qh4 Qxh4+ 45. gxh4 Be2 46. Kg3 Bxh5 47. f3 Bg6 48. Kf4 Kg8 49. Bc5 Bd3 50. h5 g6 51. Kg4 Bf5+ 52. Kh4 Kg7 53. Bd4 Bd3 54. Bc5 Be2 55. hxg6 fxg6 56. Kg4 Bd3 57. Kg3 h5 58. Kf4 Bb5 59. Bd4 Kh6 60. Kg3 g5 61. Kh3 Bf1+ 62. Kh2 h4 63. Kg1 Bd3 64. Kf2 h3 65. Kg3 Bf1 66. Bg1 Kg6 67. Bd4 Bg2 68. Bc5 Kf5 69. Bd4 g4 70. fxg4+ Ke4 71. Bb2 Bf1 72. g5 Kf5 73. Bd4 Kxg5 74. Bc5 Kf5 75. Bd4 Ke4 76. Bc5 Kxe5 77. Be3 Ke4 78. Bg1 d4 79. Bf2 d3 80. Be1 Ke3 81. Kh2 d2 82. Bxd2+ Kxd2 83. Kh1 e5 84. Kh2 e4 85. Kg1 Bc4 86. Kh2 Be6 87. Kg1 e3 88. Kh1 e2 89. Kh2 Ke3 90. Kg1 e1=Q+ 91. Kh2 Qf2+ 92. Kh1 Bd5# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "103"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "1/2-1/2"]
+[Termination "insufficient material"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. e4 c5 2. Be2 d6 3. f4 a6 4. d3 Nc6 5. Be3 Nf6 6. c3 h6 7. Nf3 e6 8. Nbd2 e5 9. fxe5 Ng4 10. Nc4 dxe5 11. O-O Be6 12. Bf2 b5 13. Ne3 Nxf2 14. Rxf2 Bd6 15. a4 O-O 16. Nd5 Re8 17. d4 exd4 18. axb5 axb5 19. Bxb5 Rxa1 20. Qxa1 Bd7 21. Qa4 Nb8 22. cxd4 Rxe4 23. Qc2 Re8 24. Bxd7 Nxd7 25. Qf5 cxd4 26. Nxd4 Bxh2+ 27. Kh1 Re1+ 28. Rf1 Be5 29. Nf6+ Bxf6 30. Rxe1 Bxd4 31. Rd1 Nf8 32. b4 Ne6 33. Qe4 g6 34. b5 h5 35. g3 Qd6 36. Qa8+ Kg7 37. Qe4 Kh8 38. Qa8+ Kh7 39. Qg2 h4 40. gxh4 Qf4 41. h5 gxh5 42. Rf1 Qh4+ 43. Qh2 Qg5 44. Qg2 Qg6 45. Qxg6+ Kxg6 46. Rc1 Kg5 47. Kg2 h4 48. Rc6 Kg4 49. b6 h3+ 50. Kh1 Be5 51. Rc4+ Kf5 52. b7 h2 53. Rc8 Kg4 54. b8=Q Bxb8 55. Rxb8 f5 56. Kxh2 f4 57. Rb6 Ng5 58. Rb4 Nf3+ 59. Kg2 Ne5 60. Ra4 Kf5 61. Ra7 f3+ 62. Kg3 Ke4 63. Rc7 Nd3 64. Re7+ Ne5 65. Re8 Kd4 66. Re6 Kd5 67. Rb6 Ke4 68. Rb4+ Ke3 69. Rf4 Kd3 70. Kf2 Kc3 71. Re4 Nc4 72. Re7 Nd2 73. Rc7+ Kd3 74. Rd7+ Kc2 75. Rb7 Kd3 76. Rg7 Ke4 77. Rg8 Nc4 78. Rg4+ Kd3 79. Rh4 Ne5 80. Ra4 Kc3 81. Kg3 Kd3 82. Ra5 Kd4 83. Ra2 Ke4 84. Ra8 Ke3 85. Rf8 Ke4 86. Rf6 Kd4 87. Ra6 Kc3 88. Ra7 Kd4 89. Rb7 Ke3 90. Re7 Ke4 91. Kf2 Kf4 92. Kf1 Nd3 93. Rd7 Ke3 94. Re7+ Kd2 95. Rb7 f2 96. Rb2+ Nxb2 97. Kxf2 1/2-1/2
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "103"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "1/2-1/2"]
+[Termination "insufficient material"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. e4 c5 2. Be2 d6 3. f4 a6 4. d3 Nc6 5. Be3 Nf6 6. c3 h6 7. Nf3 e6 8. Nbd2 e5 9. fxe5 Ng4 10. Nc4 dxe5 11. O-O Be6 12. Bf2 b5 13. Ne3 Nxf2 14. Rxf2 Bd6 15. a4 O-O 16. Nd5 Re8 17. d4 exd4 18. axb5 axb5 19. Bxb5 Rxa1 20. Qxa1 Bd7 21. Qa4 Nb8 22. cxd4 Rxe4 23. Qc2 Re8 24. Bxd7 Nxd7 25. Qf5 cxd4 26. Nxd4 Bxh2+ 27. Kh1 Re1+ 28. Rf1 Be5 29. Nf6+ Bxf6 30. Rxe1 Bxd4 31. Rd1 Nf8 32. b4 Ne6 33. Qe4 g6 34. b5 h5 35. g3 Qd6 36. Qa8+ Kg7 37. Qe4 Kh8 38. Qa8+ Kh7 39. Qg2 h4 40. gxh4 Qf4 41. h5 gxh5 42. Rf1 Qh4+ 43. Qh2 Qg5 44. Qg2 Qg6 45. Qxg6+ Kxg6 46. Rc1 Kg5 47. Kg2 h4 48. Rc6 Kg4 49. b6 h3+ 50. Kh1 Be5 51. Rc4+ Kf5 52. b7 h2 53. Rc8 Kg4 54. b8=Q Bxb8 55. Rxb8 f5 56. Kxh2 f4 57. Rb6 Ng5 58. Rb4 Nf3+ 59. Kg2 Ne5 60. Ra4 Kf5 61. Ra7 f3+ 62. Kg3 Ke4 63. Rc7 Nd3 64. Re7+ Ne5 65. Re8 Kd4 66. Re6 Kd5 67. Rb6 Ke4 68. Rb4+ Ke3 69. Rf4 Kd3 70. Kf2 Kc3 71. Re4 Nc4 72. Re7 Nd2 73. Rc7+ Kd3 74. Rd7+ Kc2 75. Rb7 Kd3 76. Rg7 Ke4 77. Rg8 Nc4 78. Rg4+ Kd3 79. Rh4 Ne5 80. Ra4 Kc3 81. Kg3 Kd3 82. Ra5 Kd4 83. Ra2 Ke4 84. Ra8 Ke3 85. Rf8 Ke4 86. Rf6 Kd4 87. Ra6 Kc3 88. Ra7 Kd4 89. Rb7 Ke3 90. Re7 Ke4 91. Kf2 Kf4 92. Kf1 Nd3 93. Rd7 Ke3 94. Re7+ Kd2 95. Rb7 f2 96. Rb2+ Nxb2 97. Kxf2 1/2-1/2
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "104"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 e5 2. e4 d6 3. Nf3 Be7 4. Bc4 Nd7 5. a4 Ngf6 6. Qc2 Nc5 7. d3 c6 8. O-O a5 9. Rd1 O-O 10. d4 exd4 11. Rxd4 Be6 12. Na3 d5 13. exd5 Nxd5 14. Bf4 Bf6 15. Be5 Bxe5 16. Nxe5 Re8 17. Re1 Rc8 18. Bxd5 Bxd5 19. c4 Nd7 20. Qf5 Nxe5 21. Rxe5 g6 22. Qf4 Qb6 23. cxd5 Rxe5 24. Qxe5 Qxb2 25. Re4 Qxa3 26. d6 Rd8 27. Qxa5 Qxd6 28. Qe1 Qd1 29. Kf1 Qd3+ 30. Re2 Re8 31. Qd2 Qa6 32. Ke1 Rxe2+ 33. Qxe2 Qa5+ 34. Kf1 Qxa4 35. Qe8+ Kg7 36. Qe5+ Kh6 37. g3 Qc4+ 38. Kg2 Qe6 39. Qf4+ g5 40. Qb4 Qd5+ 41. f3 b5 42. Qf8+ Kg6 43. Qg8+ Kf6 44. Qxh7 Ke7 45. Qg7 Qd2+ 46. Kh3 Qd7+ 47. Kg2 Qd5 48. Kh3 Qe6+ 49. Kg2 Qf6 50. Qxf6+ Kxf6 51. h3 b4 52. f4 b3 53. fxg5+ Kxg5 54. g4 Kh4 55. Kf3 b2 56. Ke3 b1=Q 57. Kf4 Kxh3 58. g5 Qg6 59. Ke5 Kg3 60. Kd4 Qxg5 61. Kc3 Qd5 62. Kb4 c5+ 63. Ka4 Qd4+ 64. Ka5 c4 65. Ka4 c3+ 66. Kb3 Qd2 67. Kc4 c2 68. Kb5 c1=Q 69. Ka6 Qc6+ 70. Ka7 Qe3+ 71. Kb8 Qeb6# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "104"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 e5 2. e4 d6 3. Nf3 Be7 4. Bc4 Nd7 5. a4 Ngf6 6. Qc2 Nc5 7. d3 c6 8. O-O a5 9. Rd1 O-O 10. d4 exd4 11. Rxd4 Be6 12. Na3 d5 13. exd5 Nxd5 14. Bf4 Bf6 15. Be5 Bxe5 16. Nxe5 Re8 17. Re1 Rc8 18. Bxd5 Bxd5 19. c4 Nd7 20. Qf5 Nxe5 21. Rxe5 g6 22. Qf4 Qb6 23. cxd5 Rxe5 24. Qxe5 Qxb2 25. Re4 Qxa3 26. d6 Rd8 27. Qxa5 Qxd6 28. Qe1 Qd1 29. Kf1 Qd3+ 30. Re2 Re8 31. Qd2 Qa6 32. Ke1 Rxe2+ 33. Qxe2 Qa5+ 34. Kf1 Qxa4 35. Qe8+ Kg7 36. Qe5+ Kh6 37. g3 Qc4+ 38. Kg2 Qe6 39. Qf4+ g5 40. Qb4 Qd5+ 41. f3 b5 42. Qf8+ Kg6 43. Qg8+ Kf6 44. Qxh7 Ke7 45. Qg7 Qd2+ 46. Kh3 Qd7+ 47. Kg2 Qd5 48. Kh3 Qe6+ 49. Kg2 Qf6 50. Qxf6+ Kxf6 51. h3 b4 52. f4 b3 53. fxg5+ Kxg5 54. g4 Kh4 55. Kf3 b2 56. Ke3 b1=Q 57. Kf4 Kxh3 58. g5 Qg6 59. Ke5 Kg3 60. Kd4 Qxg5 61. Kc3 Qd5 62. Kb4 c5+ 63. Ka4 Qd4+ 64. Ka5 c4 65. Ka4 c3+ 66. Kb3 Qd2 67. Kc4 c2 68. Kb5 c1=Q 69. Ka6 Qc6+ 70. Ka7 Qe3+ 71. Kb8 Qeb6# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "105"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. e4 e5 2. Bc4 Nf6 3. Qe2 Bc5 4. c3 a6 5. Nf3 d5 6. exd5 O-O 7. d4 exd4 8. cxd4 Ba7 9. Nc3 c6 10. Bd3 Re8 11. Be3 cxd5 12. Rd1 Ng4 13. h3 Nxe3 14. fxe3 Nc6 15. Rf1 Be6 16. a3 Rc8 17. Rc1 Bb6 18. b4 Qf6 19. Qf2 Bc7 20. b5 axb5 21. Bxb5 Qe7 22. Ne5 Nxe5 23. dxe5 Bxe5 24. Qd2 Red8 25. Ne2 Rxc1+ 26. Qxc1 Rc8 27. Qd2 Qxa3 28. Bd3 g6 29. Nd4 Bxd4 30. exd4 Qa1+ 31. Ke2 Qxd4 32. Qe3 Qc3 33. Rb1 d4 34. Qf3 Bc4 35. Kf2 Bxd3 36. Rxb7 Qd2+ 37. Kg1 Rc1+ 38. Kh2 Bf5 39. Rb8+ Kg7 40. Qg3 Qe3 41. Qxe3 dxe3 42. Rb2 Bd3 43. Kg3 e2 44. Rxe2 Bxe2 45. h4 Kf6 46. Kf2 Rc2 47. Ke3 Bg4 48. g3 Ke5 49. Kd3 Rg2 50. Kc4 Rxg3 51. Kc5 Rh3 52. h5 Rxh5 53. Kb4 Rh2 54. Ka3 h5 55. Kb4 Bf5 56. Kc4 Rc2+ 57. Kb5 h4 58. Ka4 h3 59. Kb4 h2 60. Ka3 h1=Q 61. Ka4 Qb1 62. Ka5 Ra2# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "105"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. e4 e5 2. Bc4 Nf6 3. Qe2 Bc5 4. c3 a6 5. Nf3 d5 6. exd5 O-O 7. d4 exd4 8. cxd4 Ba7 9. Nc3 c6 10. Bd3 Re8 11. Be3 cxd5 12. Rd1 Ng4 13. h3 Nxe3 14. fxe3 Nc6 15. Rf1 Be6 16. a3 Rc8 17. Rc1 Bb6 18. b4 Qf6 19. Qf2 Bc7 20. b5 axb5 21. Bxb5 Qe7 22. Ne5 Nxe5 23. dxe5 Bxe5 24. Qd2 Red8 25. Ne2 Rxc1+ 26. Qxc1 Rc8 27. Qd2 Qxa3 28. Bd3 g6 29. Nd4 Bxd4 30. exd4 Qa1+ 31. Ke2 Qxd4 32. Qe3 Qc3 33. Rb1 d4 34. Qf3 Bc4 35. Kf2 Bxd3 36. Rxb7 Qd2+ 37. Kg1 Rc1+ 38. Kh2 Bf5 39. Rb8+ Kg7 40. Qg3 Qe3 41. Qxe3 dxe3 42. Rb2 Bd3 43. Kg3 e2 44. Rxe2 Bxe2 45. h4 Kf6 46. Kf2 Rc2 47. Ke3 Bg4 48. g3 Ke5 49. Kd3 Rg2 50. Kc4 Rxg3 51. Kc5 Rh3 52. h5 Rxh5 53. Kb4 Rh2 54. Ka3 h5 55. Kb4 Bf5 56. Kc4 Rc2+ 57. Kb5 h4 58. Ka4 h3 59. Kb4 h2 60. Ka3 h1=Q 61. Ka4 Qb1 62. Ka5 Ra2# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "106"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "1-0"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. d4 Nc6 2. Nf3 Nf6 3. c4 e6 4. c5 h6 5. e3 b6 6. cxb6 cxb6 7. Bd3 Nb4 8. Bb5 Qc7 9. Nc3 a6 10. Be2 d5 11. O-O Nc6 12. a3 Bd6 13. Bd2 O-O 14. Rc1 Bb7 15. Bd3 Rac8 16. e4 dxe4 17. Nxe4 Nxe4 18. Bxe4 Rfd8 19. Re1 b5 20. g3 Qb6 21. Be3 Be7 22. d5 Qc7 23. Bf4 Qb6 24. d6 Rd7 25. Be3 Qa5 26. Bd2 Rxd6 27. Bxa5 Rxd1 28. Rexd1 Nxa5 29. Bxb7 Rxc1 30. Rxc1 Nxb7 31. Rc7 Bxa3 32. bxa3 Nd6 33. Rc6 Nc4 34. Rxa6 e5 35. Ra8+ Kh7 36. Rb8 e4 37. Nd4 Nxa3 38. Nxb5 Nxb5 39. Rxb5 Kg6 40. Rb7 h5 41. Kf1 f6 42. Ke2 f5 43. f3 exf3+ 44. Kxf3 Kf6 45. Rb6+ Kf7 46. Kf4 g6 47. Kg5 Ke7 48. Rxg6 f4 49. Kxf4 h4 50. gxh4 Ke8 51. Kf5 Ke7 52. h5 Kd7 53. h6 Kc7 54. h7 Kd7 55. h8=Q Ke7 56. Qh7+ Kd8 57. Rg8# 1-0
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "106"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "1-0"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. d4 Nc6 2. Nf3 Nf6 3. c4 e6 4. c5 h6 5. e3 b6 6. cxb6 cxb6 7. Bd3 Nb4 8. Bb5 Qc7 9. Nc3 a6 10. Be2 d5 11. O-O Nc6 12. a3 Bd6 13. Bd2 O-O 14. Rc1 Bb7 15. Bd3 Rac8 16. e4 dxe4 17. Nxe4 Nxe4 18. Bxe4 Rfd8 19. Re1 b5 20. g3 Qb6 21. Be3 Be7 22. d5 Qc7 23. Bf4 Qb6 24. d6 Rd7 25. Be3 Qa5 26. Bd2 Rxd6 27. Bxa5 Rxd1 28. Rexd1 Nxa5 29. Bxb7 Rxc1 30. Rxc1 Nxb7 31. Rc7 Bxa3 32. bxa3 Nd6 33. Rc6 Nc4 34. Rxa6 e5 35. Ra8+ Kh7 36. Rb8 e4 37. Nd4 Nxa3 38. Nxb5 Nxb5 39. Rxb5 Kg6 40. Rb7 h5 41. Kf1 f6 42. Ke2 f5 43. f3 exf3+ 44. Kxf3 Kf6 45. Rb6+ Kf7 46. Kf4 g6 47. Kg5 Ke7 48. Rxg6 f4 49. Kxf4 h4 50. gxh4 Ke8 51. Kf5 Ke7 52. h5 Kd7 53. h6 Kc7 54. h7 Kd7 55. h8=Q Ke7 56. Qh7+ Kd8 57. Rg8# 1-0
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "107"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 e5 2. c4 Nf6 3. e3 Be7 4. Be2 Nc6 5. Nc3 h6 6. Nd5 a5 7. Nxe7 Kxe7 8. d4 d6 9. d5 Nb8 10. Nf3 e4 11. Nd2 Ke8 12. O-O Bf5 13. Qb3 b6 14. Re1 a4 15. Qc2 Rf8 16. f3 exf3 17. Qxf5 fxe2 18. Rxe2 Nbd7 19. Nf3 Nc5 20. Nd4 Qe7 21. Qh3 Nfe4 22. Nc6 Qf6 23. Qf3 Qxf3 24. gxf3 Ng5 25. Kg2 Nd3 26. h4 Nh7 27. Rd2 Ne5 28. Nxe5 dxe5 29. d6 Kd7 30. dxc7+ Kxc7 31. Rd1 Rfd8 32. Bd2 a3 33. Bc3 Rxd1 34. Rxd1 axb2 35. Rb1 Re8 36. Rxb2 Nf6 37. Rb5 Nd7 38. a4 Kc6 39. a5 bxa5 40. Rxa5 Nb6 41. Rxe5 Rxe5 42. Bxe5 Nxc4 43. Bd4 h5 44. Kf1 f6 45. Ke2 Kd5 46. Kd3 Ne5+ 47. Bxe5 Kxe5 48. Kc4 g5 49. f4+ gxf4 50. exf4+ Kxf4 51. Kd5 Kg4 52. Ke6 Kxh4 53. Kxf6 Kg4 54. Ke5 h4 55. Kd4 h3 56. Ke5 h2 57. Ke4 h1=Q+ 58. Ke5 Qb1 59. Kd5 Kf5 60. Kd4 Qe4+ 61. Kc5 Ke5 62. Kb6 Qc4 63. Ka5 Kd6 64. Kb6 Qb3+ 65. Ka5 Kc5 66. Ka6 Qb6# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "107"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "0-1"]
+[Termination "checkmate"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. c3 e5 2. c4 Nf6 3. e3 Be7 4. Be2 Nc6 5. Nc3 h6 6. Nd5 a5 7. Nxe7 Kxe7 8. d4 d6 9. d5 Nb8 10. Nf3 e4 11. Nd2 Ke8 12. O-O Bf5 13. Qb3 b6 14. Re1 a4 15. Qc2 Rf8 16. f3 exf3 17. Qxf5 fxe2 18. Rxe2 Nbd7 19. Nf3 Nc5 20. Nd4 Qe7 21. Qh3 Nfe4 22. Nc6 Qf6 23. Qf3 Qxf3 24. gxf3 Ng5 25. Kg2 Nd3 26. h4 Nh7 27. Rd2 Ne5 28. Nxe5 dxe5 29. d6 Kd7 30. dxc7+ Kxc7 31. Rd1 Rfd8 32. Bd2 a3 33. Bc3 Rxd1 34. Rxd1 axb2 35. Rb1 Re8 36. Rxb2 Nf6 37. Rb5 Nd7 38. a4 Kc6 39. a5 bxa5 40. Rxa5 Nb6 41. Rxe5 Rxe5 42. Bxe5 Nxc4 43. Bd4 h5 44. Kf1 f6 45. Ke2 Kd5 46. Kd3 Ne5+ 47. Bxe5 Kxe5 48. Kc4 g5 49. f4+ gxf4 50. exf4+ Kxf4 51. Kd5 Kg4 52. Ke6 Kxh4 53. Kxf6 Kg4 54. Kg6 h4 55. Kf7 Kf5 56. Ke7 Ke5 57. Kd7 h3 58. Kc6 h2 59. Kc5 h1=Q 60. Kc4 Qd5+ 61. Kc3 Qd4+ 62. Kc2 Ke4 63. Kb3 Kd3 64. Ka2 Qb4 65. Ka1 Kc2 66. Ka2 Qb2# 0-1
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "108"]
+[White "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Black "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Result "1/2-1/2"]
+[Termination "threefold repetition"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 d5 2. e3 Nf6 3. c4 dxc4 4. Nc3 Bg4 5. Qa4+ Nbd7 6. Qc2 e6 7. Bxc4 a6 8. Be2 Be7 9. d4 Rc8 10. h3 Bh5 11. e4 c5 12. e5 Nd5 13. Nxd5 exd5 14. Qb3 cxd4 15. Qxd5 Bb4+ 16. Kf1 O-O 17. e6 Nf6 18. Qxb7 d3 19. exf7+ Rxf7 20. Qxb4 dxe2+ 21. Kxe2 Rc2+ 22. Ke1 Bxf3 23. gxf3 Qe7+ 24. Qxe7 Rxe7+ 25. Kf1 Ree2 26. Rh2 Nd5 27. Rg2 Kf8 28. b3 Nb4 29. Be3 Nxa2 30. Rd1 g6 31. Rd7 Kg8 32. Rd8+ Kf7 33. Rd6 Nc3 34. Rxa6 Ra2 35. Rxa2 Rxa2 36. Rg4 Rb2 37. Rb4 Nd5 38. Rb7+ Ke6 39. Rxh7 Rxb3 40. Ke2 Ke5 41. Ra7 Rb2+ 42. Kd3 Nf4+ 43. Kc3 Rb1 44. Rf7 Nd5+ 45. Kc4 Nb6+ 46. Kd3 Nd5 47. Bd4+ Ke6 48. Ra7 Rd1+ 49. Kc4 Rc1+ 50. Kb3 Kf5 51. Rd7 Ke6 52. Rg7 Kf5 53. h4 Rc7 54. Rxc7 Nxc7 55. Be3 Nd5 56. Kc4 Nf4 57. Bc5 Ng2 58. Kd4 Nxh4 59. Ke3 Ng2+ 60. Kd3 Nf4+ 61. Kc4 Ng2 62. Bb4 Nh4 63. Bd6 Nxf3 64. Kd5 g5 65. Ba3 g4 66. Bd6 Ng5 67. Bc5 Nh3 68. Be3 Nf4+ 69. Kd4 Ne6+ 70. Kd5 Nf4+ 71. Kd4 Ne6+ 72. Kd5 Nf4+ 1/2-1/2
+
+[Event "Crownforge research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "108"]
+[White "gma-engine-v1.1-smp-tb (a3dc654dee55)"]
+[Black "gma-engine-v1.1-smp-tb (3f96cbbb1809)"]
+[Result "1/2-1/2"]
+[Termination "threefold repetition"]
+[OpeningPlies "16"]
+[NodesPerMove "12000"]
+
+1. Nf3 d5 2. e3 Nf6 3. c4 dxc4 4. Nc3 Bg4 5. Qa4+ Nbd7 6. Qc2 e6 7. Bxc4 a6 8. Be2 Be7 9. d4 Rc8 10. h3 Bh5 11. e4 c5 12. e5 Nd5 13. Nxd5 exd5 14. Qb3 cxd4 15. Qxd5 Bb4+ 16. Kf1 O-O 17. e6 Nf6 18. Qxb7 d3 19. exf7+ Rxf7 20. Qxb4 dxe2+ 21. Kxe2 Rc2+ 22. Ke1 Bxf3 23. gxf3 Qe7+ 24. Qxe7 Rxe7+ 25. Kf1 Ree2 26. Rh2 Nd5 27. Rg2 Kf8 28. b3 Nb4 29. Be3 Nxa2 30. Rd1 g6 31. Rd7 Kg8 32. Rd8+ Kf7 33. Rd6 Nc3 34. Rxa6 Ra2 35. Rxa2 Rxa2 36. Rg4 Rb2 37. Rb4 Nd5 38. Rb7+ Ke6 39. Rxh7 Rxb3 40. Ke2 Ke5 41. Ra7 Rb2+ 42. Kd3 Nf4+ 43. Kc3 Rb1 44. Rf7 Nd5+ 45. Kc4 Nb6+ 46. Kd3 Nd5 47. Bd4+ Ke6 48. Ra7 Rd1+ 49. Kc4 Rc1+ 50. Kb3 Kf5 51. Rd7 Ke6 52. Rg7 Kf5 53. h4 Rc7 54. Rxc7 Nxc7 55. Be3 Nd5 56. Kc4 Nf4 57. Bc5 Ng2 58. Kd4 Nxh4 59. Ke3 Ng2+ 60. Kd3 Nf4+ 61. Kc4 Ng2 62. Bb4 Nh4 63. Bd6 Nxf3 64. Kd5 g5 65. Ba3 g4 66. Bd6 Ng5 67. Bc5 Nh3 68. Be3 Nf4+ 69. Kd4 Ne6+ 70. Kd5 Nf4+ 71. Kd4 Ne6+ 72. Kd5 Nf4+ 1/2-1/2

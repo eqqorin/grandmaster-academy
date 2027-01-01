@@ -1,0 +1,11 @@
+{
+  "previous": "83b1ab5699fc326b12936e8700b3d67a104d05dbde0805b28b97d336dfd1d11b",
+  "increment": "adcb8c8753c7b4a6b4d85b2d3a941ad90a1940632d52fd3e67cb4a039cd905d6",
+  "archive": {
+    "games": 632,
+    "wins": 0,
+    "draws": 2,
+    "losses": 630
+  },
+  "next_offset": 112
+}

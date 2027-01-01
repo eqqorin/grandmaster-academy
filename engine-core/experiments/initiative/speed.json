@@ -1,0 +1,13 @@
+{
+  "node": "v24.24.0",
+  "previous": {
+    "count": 192,
+    "medianMs": 17.586,
+    "totalMs": 4522.08
+  },
+  "release": {
+    "count": 192,
+    "medianMs": 14.144,
+    "totalMs": 3961.01
+  }
+}

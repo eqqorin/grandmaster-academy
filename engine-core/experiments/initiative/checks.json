@@ -1,0 +1,515 @@
+{
+  "broad": {
+    "parent": "cb3f694b75a9e115d4d54703e8099f19d4252f6bc2e4aac69fd85dc69225dbc5",
+    "binary": "5daa8b016ed58c30ed579d4f6a6b2ea90c46173008bb686f4efe16c5221517a1",
+    "previous": 1154,
+    "solved": 1152,
+    "gains": [
+      "00gpa",
+      "00k5U",
+      "01RZq",
+      "08aqk",
+      "0AaTE"
+    ],
+    "regressions": [
+      "00p5I",
+      "019PB",
+      "01WXF",
+      "01hL1",
+      "01kUF",
+      "04TQD",
+      "0AXg1"
+    ],
+    "decisions": [
+      {
+        "original": [
+          "Bxc4",
+          "Be3"
+        ],
+        "retry": [
+          "Bxc4",
+          "Qd4"
+        ],
+        "game": 1
+      },
+      {
+        "original": [
+          "Rc8",
+          "O-O"
+        ],
+        "retry": [
+          "O-O",
+          "Rc8"
+        ],
+        "game": 3
+      },
+      {
+        "original": [
+          "Bh6",
+          "Bh6"
+        ],
+        "retry": [
+          "Bh6",
+          "Bh6"
+        ],
+        "game": 4
+      },
+      {
+        "original": [
+          "Qxd7+",
+          "Nb5"
+        ],
+        "retry": [
+          "Qxd7+",
+          "Nb5"
+        ],
+        "game": 9
+      },
+      {
+        "original": [
+          "Nec6",
+          "Nec6"
+        ],
+        "retry": [
+          "Nec6",
+          "Nec6"
+        ],
+        "game": 10
+      },
+      {
+        "original": [
+          "O-O-O",
+          "O-O-O"
+        ],
+        "retry": [
+          "Nxe3",
+          "Nxe3"
+        ],
+        "game": 11
+      },
+      {
+        "original": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "retry": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "game": 12
+      },
+      {
+        "original": [
+          "Rxa7",
+          "Qd3"
+        ],
+        "retry": [
+          "Rxa7",
+          "Qd3"
+        ],
+        "game": 17
+      },
+      {
+        "original": [
+          "c6",
+          "c6"
+        ],
+        "retry": [
+          "c6",
+          "c6"
+        ],
+        "game": 18
+      },
+      {
+        "original": [
+          "Ng5",
+          "cxd6"
+        ],
+        "retry": [
+          "cxd6",
+          "cxd6"
+        ],
+        "game": 20
+      }
+    ]
+  },
+  "knight": {
+    "parent": "cb3f694b75a9e115d4d54703e8099f19d4252f6bc2e4aac69fd85dc69225dbc5",
+    "binary": "5fbc9bca09174f5700654d8252e982f12b2e2d2cf8a0077581241b0aed826916",
+    "previous": 1154,
+    "solved": 1152,
+    "gains": [],
+    "regressions": [
+      "019PB",
+      "02nDq"
+    ],
+    "decisions": [
+      {
+        "original": [
+          "Bxc4",
+          "Qd4"
+        ],
+        "retry": [
+          "Bxc4",
+          "Qd4"
+        ],
+        "game": 1
+      },
+      {
+        "original": [
+          "Rc8",
+          "Rc8"
+        ],
+        "retry": [
+          "O-O",
+          "O-O"
+        ],
+        "game": 3
+      },
+      {
+        "original": [
+          "Bh6",
+          "Bh6"
+        ],
+        "retry": [
+          "Bh6",
+          "Bh6"
+        ],
+        "game": 4
+      },
+      {
+        "original": [
+          "Qxd7+",
+          "Qxd7+"
+        ],
+        "retry": [
+          "Qxd7+",
+          "Qxd7+"
+        ],
+        "game": 9
+      },
+      {
+        "original": [
+          "Nec6",
+          "Nec6"
+        ],
+        "retry": [
+          "Nec6",
+          "Nec6"
+        ],
+        "game": 10
+      },
+      {
+        "original": [
+          "O-O-O",
+          "O-O-O"
+        ],
+        "retry": [
+          "Nxe3",
+          "Nxe3"
+        ],
+        "game": 11
+      },
+      {
+        "original": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "retry": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "game": 12
+      },
+      {
+        "original": [
+          "Rxa7",
+          "Rxa7"
+        ],
+        "retry": [
+          "Rxa7",
+          "Rxa7"
+        ],
+        "game": 17
+      },
+      {
+        "original": [
+          "c6",
+          "c6"
+        ],
+        "retry": [
+          "c6",
+          "c6"
+        ],
+        "game": 18
+      },
+      {
+        "original": [
+          "Ng5",
+          "Ng5"
+        ],
+        "retry": [
+          "cxd6",
+          "Ng5"
+        ],
+        "game": 20
+      }
+    ]
+  },
+  "trial": {
+    "parent": "cb3f694b75a9e115d4d54703e8099f19d4252f6bc2e4aac69fd85dc69225dbc5",
+    "binary": "0ff95e73f84610788ed5df75ae80d6b31540bc6fb4ab4494ca0b85f718f35e76",
+    "previous": 1154,
+    "solved": 1150,
+    "gains": [
+      "00aG8",
+      "00fJC",
+      "0AaTE",
+      "0C79A",
+      "0SL13"
+    ],
+    "regressions": [
+      "005HG",
+      "00Gz6",
+      "00p5I",
+      "01BG7",
+      "03tkj",
+      "041sJ",
+      "058i4",
+      "09KIV",
+      "0UY2K"
+    ],
+    "decisions": [
+      {
+        "original": [
+          "Bxc4",
+          "Qd4"
+        ],
+        "retry": [
+          "Bxc4",
+          "Qd4"
+        ],
+        "game": 1
+      },
+      {
+        "original": [
+          "Rc8",
+          "Nh7"
+        ],
+        "retry": [
+          "O-O",
+          "Rf8"
+        ],
+        "game": 3
+      },
+      {
+        "original": [
+          "Bh6",
+          "Bh6"
+        ],
+        "retry": [
+          "Bh6",
+          "Bh6"
+        ],
+        "game": 4
+      },
+      {
+        "original": [
+          "Qxd7+",
+          "Qxd7+"
+        ],
+        "retry": [
+          "Qxd7+",
+          "Qxd7+"
+        ],
+        "game": 9
+      },
+      {
+        "original": [
+          "Nec6",
+          "Nec6"
+        ],
+        "retry": [
+          "Nec6",
+          "Nec6"
+        ],
+        "game": 10
+      },
+      {
+        "original": [
+          "O-O-O",
+          "Nxe3"
+        ],
+        "retry": [
+          "Nxe3",
+          "Nxe3"
+        ],
+        "game": 11
+      },
+      {
+        "original": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "retry": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "game": 12
+      },
+      {
+        "original": [
+          "Rxa7",
+          "Rxa7"
+        ],
+        "retry": [
+          "Rxa7",
+          "Rxa7"
+        ],
+        "game": 17
+      },
+      {
+        "original": [
+          "c6",
+          "c6"
+        ],
+        "retry": [
+          "c6",
+          "c6"
+        ],
+        "game": 18
+      },
+      {
+        "original": [
+          "Ng5",
+          "Ng5"
+        ],
+        "retry": [
+          "cxd6",
+          "Ng5"
+        ],
+        "game": 20
+      }
+    ]
+  },
+  "candidate": {
+    "parent": "3f96cbbb1809e372b10c04388d5e8f30eefe76f384a9939a87cd484bc0dd8805",
+    "binary": "a3dc654dee55fb96d696ac522fb6b7cc44ecc4f94c1346302b6d1f5ab9202c40",
+    "previous": 1149,
+    "solved": 1149,
+    "gains": [],
+    "regressions": [],
+    "decisions": [
+      {
+        "original": [
+          "Be3",
+          "Be3"
+        ],
+        "retry": [
+          "Qd4",
+          "Qd4"
+        ],
+        "game": 1
+      },
+      {
+        "original": [
+          "Rf8",
+          "Rf8"
+        ],
+        "retry": [
+          "Rf8",
+          "Rf8"
+        ],
+        "game": 3
+      },
+      {
+        "original": [
+          "Bh6",
+          "Bh6"
+        ],
+        "retry": [
+          "Be5",
+          "Be5"
+        ],
+        "game": 4
+      },
+      {
+        "original": [
+          "Nb5",
+          "Nb5"
+        ],
+        "retry": [
+          "Qxd7+",
+          "Qxd7+"
+        ],
+        "game": 9
+      },
+      {
+        "original": [
+          "Nec6",
+          "Nec6"
+        ],
+        "retry": [
+          "Nec6",
+          "Nec6"
+        ],
+        "game": 10
+      },
+      {
+        "original": [
+          "Nxe3",
+          "Nxe3"
+        ],
+        "retry": [
+          "Nxe3",
+          "Nxe3"
+        ],
+        "game": 11
+      },
+      {
+        "original": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "retry": [
+          "Rxc6",
+          "Rxc6"
+        ],
+        "game": 12
+      },
+      {
+        "original": [
+          "Rxa7",
+          "Rxa7"
+        ],
+        "retry": [
+          "Rxa7",
+          "Rxa7"
+        ],
+        "game": 17
+      },
+      {
+        "original": [
+          "c6",
+          "c6"
+        ],
+        "retry": [
+          "c6",
+          "c6"
+        ],
+        "game": 18
+      },
+      {
+        "original": [
+          "cxd6",
+          "cxd6"
+        ],
+        "retry": [
+          "cxd6",
+          "cxd6"
+        ],
+        "game": 20
+      }
+    ]
+  }
+}

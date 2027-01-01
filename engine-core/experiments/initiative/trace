@@ -1,0 +1,56 @@
+castle 1 -19 -18 169
+leader 1 e3a7 -57 -19 180
+leader 1 c4d5 -6 -19 194
+castle 2 -34 -33 1117
+leader 2 c4d5 -6 -34 1136
+castle 3 -59 -58 7369
+leader 3 c4d5 -58 -59 7414
+castle 3 -34 -33 9639
+leader 3 c4d5 -33 -34 9666
+castle 3 -5 -4 12236
+leader 3 c4d5 -4 -5 12263
+castle 4 20 21 18613
+leader 4 c4d5 17 20 19081
+leader 4 e3a7 20 20 19223
+Nb5-scout 4 4 1 20 21 -4 19563
+castle 6 20 21 20173
+leader 6 e3a7 20 20 21486
+leader 6 c4d5 21 20 24175
+castle 4 68 69 36809
+leader 4 c4d5 68 68 36848
+Nb5-scout 4 5 1 68 69 -4 36852
+castle 6 68 69 36932
+leader 6 c4d5 68 68 37646
+Nb5-scout 6 5 1 68 69 68 38126
+castle 6 -29 69 39136
+leader 6 c4d5 30 -29 40944
+Nb5-scout 6 5 1 30 69 31 43844
+castle 7 54 55 62905
+leader 7 c4d5 55 54 65656
+castle 5 68 69 79538
+leader 5 c4d5 65 68 79592
+Nb5-scout 5 4 1 68 69 30 79595
+castle 7 68 69 79632
+leader 7 c4d5 68 68 82290
+Nb5-scout 7 4 1 68 69 30 84202
+castle 7 5 69 85555
+leader 7 c4d5 56 5 87946
+Nb5-scout 7 5 1 56 69 30 88553
+castle 7 57 58 162028
+leader 7 c4d5 56 57 162029
+leader 7 e3a7 57 57 162165
+Nb5-scout 7 4 1 57 58 30 163606
+castle 9 57 58 164681
+leader 9 e3a7 57 57 166928
+Nb5-scout 9 4 1 57 58 58 205186
+leader 9 a3b5 58 57 219068
+castle 9 69 70 295732
+leader 9 e3a7 57 69 295733
+leader 9 c4d5 69 69 298249
+Nb5-scout 9 3 0 69 70 70 310024
+leader 9 a3b5 70 69 310024
+castle 8 69 70 404073
+leader 8 e3a7 57 69 404074
+leader 8 c4d5 69 69 405471
+Nb5-scout 8 3 0 69 70 70 405472
+leader 8 a3b5 70 69 405472

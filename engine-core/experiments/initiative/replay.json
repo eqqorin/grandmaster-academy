@@ -1,0 +1,30 @@
+{
+  "initiative-parent": {
+    "games": 64,
+    "plies": 9030,
+    "wins": 13,
+    "draws": 33,
+    "losses": 18
+  },
+  "initiative-external": {
+    "games": 16,
+    "plies": 1768,
+    "wins": 0,
+    "draws": 0,
+    "losses": 16
+  },
+  "release-parent": {
+    "games": 24,
+    "plies": 3662,
+    "wins": 9,
+    "draws": 6,
+    "losses": 9
+  },
+  "release-external": {
+    "games": 8,
+    "plies": 776,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8
+  }
+}
