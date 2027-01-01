@@ -31,7 +31,11 @@ impl Slot {
     #[inline]
     pub fn store(&self, key: u64, data: u64) {
         let old = self.probe(key);
-        if (old >> 32) as u8 > (data >> 32) as u8 {
+        // A previous search must never shield a deeper, stale entry.
+        // The shared sidecar is explicitly reset between worker groups.
+        if (cfg!(gma_sidecar) || (old >> 56) == (data >> 56))
+            && (old >> 32) as u8 > (data >> 32) as u8
+        {
             return;
         }
         self.data.store(data, Ordering::Release);
