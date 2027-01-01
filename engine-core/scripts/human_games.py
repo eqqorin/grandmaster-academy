@@ -165,8 +165,11 @@ if __name__ == "__main__":
         with urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "GM-Academy-Crownforge-Research/1.0", "Accept-Encoding": "identity"}), timeout=90) as response:
             stream = io.BufferedReader(response)
             print(response.status, response.headers.get("Content-Type"), stream.peek(8)[:8].hex())
-            with zstandard.ZstdDecompressor().stream_reader(stream, read_across_frames=True) as raw:
-                weights, stats, counts = train(io.TextIOWrapper(raw))
+            if stream.peek(8).startswith(b"[Event "):
+                weights, stats, counts = train(io.TextIOWrapper(stream))
+            else:
+                with zstandard.ZstdDecompressor().stream_reader(stream, read_across_frames=True) as raw:
+                    weights, stats, counts = train(io.TextIOWrapper(raw))
         print(stats)
         (OUT/"training.json").write_text(json.dumps(dict(url=URL, stats=stats,
                                                        weights=weights, counts=counts)))
