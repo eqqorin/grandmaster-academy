@@ -381,6 +381,7 @@ fn queen_fork_restores_single_and_multi_pv_on_interrupt() -> Result<(), &'static
     Ok(())
 }
 
+#[cfg(feature = "opening-development")]
 #[test]
 fn opening_search_restores_state_without_allocating() -> Result<(), &'static str> {
     let (mut board, history, _) = position(

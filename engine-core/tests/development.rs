@@ -1,4 +1,4 @@
-#![cfg(not(target_arch = "wasm32"))]
+#![cfg(all(feature = "opening-development", not(target_arch = "wasm32")))]
 use gma_engine::search::UciSession;
 use std::sync::atomic::AtomicBool;
 

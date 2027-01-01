@@ -20,6 +20,7 @@ mod blockade_race;
 mod coordination;
 #[cfg(feature = "correction-history")]
 mod correction;
+#[cfg(feature = "opening-development")]
 mod development;
 mod forks;
 mod minor_endings;
@@ -240,6 +241,7 @@ struct Search<'a> {
     blockade_root: bool,
     root_minors: u32,
     queen_defender: Option<usize>,
+    #[cfg(feature = "opening-development")]
     opening_root: bool,
     minor_root: bool,
     // A speculative push to the sixth rank should not take search time
@@ -454,6 +456,7 @@ impl<'a> Search<'a> {
             blockade_root: false,
             root_minors: 0,
             queen_defender: None,
+            #[cfg(feature = "opening-development")]
             opening_root: false,
             minor_root: false,
             pawn_race_root: false,
@@ -477,7 +480,10 @@ impl<'a> Search<'a> {
         self.blockade_root = blockade::applies(b);
         self.root_minors = blockade_race::minors(b);
         self.queen_defender = coordination::defending_side(b);
-        self.opening_root = development::applies(b);
+        #[cfg(feature = "opening-development")]
+        {
+            self.opening_root = development::applies(b);
+        }
         self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
@@ -533,6 +539,7 @@ impl<'a> Search<'a> {
                 if let Some(side) = self.queen_defender {
                     base += coordination::king_pressure(b, side);
                 }
+                #[cfg(feature = "opening-development")]
                 if self.opening_root {
                     base += development::adjustment(b);
                 }

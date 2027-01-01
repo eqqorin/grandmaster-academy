@@ -1,0 +1,199 @@
+{
+  "sha256": [
+    "ca58a65d1e5ed5bb84990222912915ff9829cc1dd8efa3d4db5509e87f771075",
+    "72740acd96f3afcb0a6fc78ef76852469f086d70bd920a134d2a700b88757c19",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "records": [
+    {
+      "index": 1,
+      "fen": "r1bqk2r/1p1pnpb1/p1n1p1pp/2p5/P1B1P3/2NP1N2/1PP2PPP/R1BQR1K1 w kq - 0 9",
+      "plies": 16,
+      "active": true,
+      "history": "e2e4 c7c5 b1c3 b8c6 g1f3 g7g6 f1c4 f8g7 e1g1 a7a6 a2a4 e7e6 d2d3 g8e7 f1e1 h7h6",
+      "budget": 120000,
+      "prior": {
+        "move": "c1e3",
+        "san": "Be3",
+        "score": "+53",
+        "nodes": 120000,
+        "depth": 8,
+        "reference_cp": -90,
+        "line": "9. Be3 d5"
+      },
+      "trial": {
+        "move": "c1f4",
+        "san": "Bf4",
+        "score": "+79",
+        "nodes": 120000,
+        "depth": 10,
+        "reference_cp": -37,
+        "line": "9. Bf4 d6"
+      },
+      "retries": {
+        "20000": [
+          "Be3",
+          "Bf4"
+        ],
+        "50000": [
+          "Be3",
+          "Bf4"
+        ],
+        "100000": [
+          "Be3",
+          "Bf4"
+        ],
+        "200000": [
+          "e5",
+          "Bf4"
+        ]
+      },
+      "delta": 53
+    },
+    {
+      "index": 1,
+      "fen": "r1bqk2r/1p3pb1/p1n3pp/2pn4/P1B5/3PBN2/1PP2PPP/R2QR1K1 w kq - 0 12",
+      "plies": 22,
+      "active": true,
+      "history": "e2e4 c7c5 b1c3 b8c6 g1f3 g7g6 f1c4 f8g7 e1g1 a7a6 a2a4 e7e6 d2d3 g8e7 f1e1 h7h6 c1e3 d7d5 e4d5 e6d5 c3d5 e7d5",
+      "budget": 61312,
+      "prior": {
+        "move": "e3h6",
+        "san": "Bxh6+",
+        "score": "+200",
+        "nodes": 61312,
+        "depth": 6,
+        "reference_cp": -334,
+        "line": "12. Bxh6+ Kf8 13. Bg5 Qd6 14. c3 Be6 15. h4 f6 16. Nd2 Bf5"
+      },
+      "trial": {
+        "move": "e3c5",
+        "san": "Bxc5+",
+        "score": "-95",
+        "nodes": 61312,
+        "depth": 6,
+        "reference_cp": -78,
+        "line": "12. Bxc5+ Be6 13. c3 Qd7 14. d4 O-O-O 15. b4 Rhe8 16. b5 Na5"
+      },
+      "retries": {
+        "20000": [
+          "Bxh6+",
+          "Bxh6+"
+        ],
+        "50000": [
+          "Bxh6+",
+          "Bxc5+"
+        ],
+        "100000": [
+          "Bxc5+",
+          "Bxd5"
+        ],
+        "200000": [
+          "Bxc5+",
+          "Bxc5+"
+        ]
+      },
+      "delta": 256
+    },
+    {
+      "index": 2,
+      "fen": "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+      "plies": 7,
+      "active": true,
+      "history": "e2e4 b8c6 d2d4 d7d5 e4d5 d8d5 g1f3",
+      "budget": 137472,
+      "prior": {
+        "move": "d5e4",
+        "san": "Qe4+",
+        "score": "-58",
+        "nodes": 137472,
+        "depth": 9,
+        "reference_cp": -201,
+        "line": "4...Qe4+ 5. Be2 Bg4 6. Nbd2 Qf5 7. c3 Bh5 8. h3 Qd7 9. Nc4"
+      },
+      "trial": {
+        "move": "c8g4",
+        "san": "Bg4",
+        "score": "-70",
+        "nodes": 137472,
+        "depth": 9,
+        "reference_cp": -25,
+        "line": "4...Bg4 5. Nc3"
+      },
+      "retries": {
+        "20000": [
+          "Qe4+",
+          "Bg4"
+        ],
+        "50000": [
+          "Qe4+",
+          "Bg4"
+        ],
+        "100000": [
+          "Qe4+",
+          "Bg4"
+        ],
+        "200000": [
+          "Qe4+",
+          "Bg4"
+        ]
+      },
+      "delta": 176
+    },
+    {
+      "index": 2,
+      "fen": "r1b1kbnr/ppp1pppp/2n5/8/3Pq3/5N2/PPP1BPPP/RNBQK2R b KQkq - 3 5",
+      "plies": 9,
+      "active": true,
+      "history": "e2e4 b8c6 d2d4 d7d5 e4d5 d8d5 g1f3 d5e4 f1e2",
+      "budget": 104128,
+      "prior": {
+        "move": "e4g6",
+        "san": "Qg6",
+        "score": "-17",
+        "nodes": 104128,
+        "depth": 8,
+        "reference_cp": -433,
+        "line": "5...Qg6 6. d5 Nb4 7. O-O Bg4 8. a3 Nxc2 9. Ne5 Bxe2 10. Qxe2"
+      },
+      "trial": {
+        "move": "c8f5",
+        "san": "Bf5",
+        "score": "-49",
+        "nodes": 104128,
+        "depth": 8,
+        "reference_cp": -193,
+        "line": "5...Bf5 6. c4 e5 7. Nc3 Qc2 8. Qxc2 Bxc2 9. d5 Nd4 10. Nxd4"
+      },
+      "retries": {
+        "20000": [
+          "Nb4",
+          "Bf5"
+        ],
+        "50000": [
+          "Qg6",
+          "Bf5"
+        ],
+        "100000": [
+          "Qg6",
+          "Bf5"
+        ],
+        "200000": [
+          "Nb4",
+          "Bf5"
+        ]
+      },
+      "delta": 240
+    }
+  ]
+}
