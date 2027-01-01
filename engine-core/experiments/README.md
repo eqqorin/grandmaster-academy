@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Rook against pawn](rookrace/README.md)
+
+At 20,000 nodes the new evaluation found 33 of 128 winning king moves, up from 19. Captures regressed on the earlier [diagnostic set](rookrace/old.json). No game reached the target ending on the board. The trial scored 20/40 against the parent and lost all 24 games against native Stockfish 19. One zero-node move failed reliability. [The full record](rookrace/cumulative.json) has **0 wins, 2 draws and 534 losses** over 268 paired openings. The [new puzzles](rookrace/keys.json) bring the total to **25,784,448**. The [speed pilot](rookrace/throughput.json) used 9.4% less aggregate CPU time for equal work. The [next plan](rookrace/lanes/MATCH.md) reserves offsets 0–11 in the fresh book. No deployment.
+
 ### [King and pawn network](pawnnet/README.md)
 
 The [trained network](pawnnet/fit.json) scored 22½/40 against the defensive parent and 26/40 against standard Crownforge. Neither paired result establishes an improvement. Native Stockfish 19 won all 24 games. The [development record](pawnnet/cumulative.json) stands at **0 wins, 2 draws and 510 losses** across 256 paired openings. One zero-node move failed the reliability check. [Separated pawns](pawnnet/keys.json) add 1,519,696 distinct exercises for a cumulative **22,855,144**. Next unused development offset 192. No release or live changes.

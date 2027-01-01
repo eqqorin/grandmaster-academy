@@ -1,0 +1,35 @@
+{
+  "rookrace-external": {
+    "pgn": "b2cde17b7e1a21ac3d3c5ba623e97b0fef4c3d654011971b1aa21d90d4f76709",
+    "games": 24,
+    "plies": 2244,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "rookrace-default": {
+    "pgn": "446f58fa15a849306c5bce6e2ce9c41f9423395cc788636f880bd7979b20f67a",
+    "games": 40,
+    "plies": 5816,
+    "totals": [
+      12,
+      9,
+      19
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "rookrace-parent": {
+    "pgn": "a4a6879b104357855c3b8bb8669806dd82c2b283f25a3f96a3f13523ccac5462",
+    "games": 40,
+    "plies": 6990,
+    "totals": [
+      16,
+      8,
+      16
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

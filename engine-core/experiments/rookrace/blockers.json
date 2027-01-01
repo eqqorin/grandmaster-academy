@@ -1,0 +1,7 @@
+{
+  "parent": "f52f7beee32765cee80e5b9908904fced8dd12a8c39c4fd785e6d979422f6382",
+  "tested": "49b62db9301ec5a8e85fe856ed997b67c20e3fbbb6923fa31e4fc7b07018688a",
+  "rook": 1048576,
+  "bishop": 71168,
+  "other_occupancy_patterns": 2
+}

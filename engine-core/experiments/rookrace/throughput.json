@@ -1,0 +1,24 @@
+{
+  "positions": 24,
+  "requests": 96,
+  "tests": 72,
+  "nodes_per_build": 4800000,
+  "process": {
+    "faster": 17,
+    "median_ratio": 0.9333037969117888,
+    "total_ratio": 0.9059261406850125,
+    "total_ns": [
+      11340045330,
+      10273243501
+    ]
+  },
+  "elapsed": {
+    "faster": 17,
+    "median_ratio": 0.9194110079066165,
+    "total_ratio": 0.8931813122745366,
+    "total_ns": [
+      12425619461,
+      11098331096
+    ]
+  }
+}

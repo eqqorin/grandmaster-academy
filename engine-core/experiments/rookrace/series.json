@@ -1,0 +1,60 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "builds": {
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd": {
+      "games": 504,
+      "wins": 0,
+      "draws": 1,
+      "losses": 503
+    },
+    "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88": {
+      "games": 32,
+      "wins": 0,
+      "draws": 1,
+      "losses": 31
+    }
+  },
+  "archive": {
+    "games": 536,
+    "wins": 0,
+    "draws": 2,
+    "losses": 534
+  },
+  "prior": "1d746359a631de4008b5f3917b82eec460e63e5802653400952063cfb911389c",
+  "plan": "dada82cb379c0997f46137c7f9b6d239291eab15f154d93f0a1f40c5c4e671d5",
+  "current": "a4d5b6f6186112cca2bc22b1dacc211bde9c44f81462fb262f830fa2cd7d5bde",
+  "next_offset": 244,
+  "search_reliability_passed": false,
+  "failures": [
+    {
+      "tag": "rookrace-external",
+      "zero_nodes": [
+        1,
+        0
+      ],
+      "zero_depth": [
+        1,
+        0
+      ],
+      "details": [
+        {
+          "round": 193,
+          "ply": 37,
+          "nodes": 0,
+          "depth": 0,
+          "elapsed_ms": 375.36
+        }
+      ]
+    }
+  ],
+  "release": false
+}

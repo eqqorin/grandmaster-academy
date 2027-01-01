@@ -1,0 +1,27 @@
+{
+  "rookrace-external": {
+    "games": 24,
+    "positions": 0,
+    "first": [],
+    "pairs": {
+      "different": 12
+    }
+  },
+  "rookrace-default": {
+    "games": 40,
+    "positions": 0,
+    "first": [],
+    "pairs": {
+      "different": 20
+    }
+  },
+  "rookrace-parent": {
+    "games": 40,
+    "positions": 0,
+    "first": [],
+    "pairs": {
+      "same": 19,
+      "different": 1
+    }
+  }
+}
