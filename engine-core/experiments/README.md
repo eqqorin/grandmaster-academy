@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Four-unit pressure model](pressure/README.md)
+
+The quantized model scored 15 wins, 17 draws and 8 losses against the control at equal nodes. It lost 24/24 to full native Stockfish 19 and had one turn with no search. The [archive](pressure/all-external.json) covers **0 wins, 3 draws and 797 losses** across 400 pairs. We retested puzzles from the existing bank. The total remains **50,735,783 distinct synthetic exercises**. Keep the default. The next unused [development opening](pressure/development.pgn) is offset 32.
+
 ### [Pawn pushes that uncover an attack](rookwins/uncover/README.md)
 
 The pilot found 20…f6 at 8 million nodes. It still played 18.Bxg7. On 96 previously selected decisions the average change was −2.35 cp at 150,000 nodes and +1.88 cp at 600,000. This trial adds no games or new puzzles. Keep the default and use fresh openings for the next match.

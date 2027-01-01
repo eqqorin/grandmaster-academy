@@ -1,0 +1,75 @@
+{
+  "pgn": "532a94bb012bf9b6a6c7cc6e52468055d4bd6639fb3ea3ef7a8ca02a2c5fb2d3",
+  "log": "746f17922db526d03ca39c6004b3aad536150f90e45185e95a8b1961621a1a8d",
+  "results": [
+    {
+      "case": {
+        "round": 9,
+        "ply": 57,
+        "fen": "2r3k1/1b4pp/5p2/1pq1p3/1Nrn4/1QN2P1P/1PP3P1/R3R1K1 w - - 2 29",
+        "move": "Qa3",
+        "ms": 425.22
+      },
+      "retries": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nd3",
+          "score": -393,
+          "pv": "29. Nd3 Nxb3+ 30. Nxc5 Nxc5 31. Nxb5 Rxc2 32. Nd6"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 11,
+          "choice": "Nd3",
+          "score": -373,
+          "pv": "29. Nd3 Nxb3+ 30. Nxc5 Nxc5 31. Nxb5 Rxc2 32. Nd6 Nd3"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 12,
+          "choice": "Nd3",
+          "score": -491,
+          "pv": "29. Nd3 Qb6 30. Qa2 Nxf3+ 31. Kh1 Nxe1 32. Nxe1 b4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Nd3",
+          "score": -449,
+          "pv": "29. Nd3 Qb6 30. Qa2 Nxf3+ 31. Kh1 Nxe1 32. Rxe1 b4"
+        }
+      ],
+      "free": {
+        "requested": 2400000,
+        "used": 2400108,
+        "depth": 30,
+        "choice": "Nd3",
+        "score": -714,
+        "pv": "29. Nd3 Qb6 30. Qa2 Nxf3+ 31. Kh1 Nxe1 32. Nxe1 Ra8"
+      },
+      "forced": [
+        {
+          "requested": 2400000,
+          "used": 2400597,
+          "depth": 29,
+          "choice": "Nd3",
+          "score": -711,
+          "pv": "29. Nd3 Qb6 30. Qa2 Nxf3+ 31. Kh1 Nxe1 32. Nxe1 Kh8"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400209,
+          "depth": 25,
+          "choice": "Qa3",
+          "score": -1009,
+          "pv": "29. Qa3 Nxc2+ 30. Kh1 Nxa3 31. Nd3 Qd4 32. Rad1 Nc2"
+        }
+      ]
+    }
+  ]
+}

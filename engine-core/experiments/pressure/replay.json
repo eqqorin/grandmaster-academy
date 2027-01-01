@@ -1,0 +1,24 @@
+{
+  "pressure-external": {
+    "pgn": "532a94bb012bf9b6a6c7cc6e52468055d4bd6639fb3ea3ef7a8ca02a2c5fb2d3",
+    "games": 24,
+    "plies": 2644,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "pressure-parent": {
+    "pgn": "83391c86f9d83aa174527f4627c0e7dab73d0bdf6419d14476b5595eb86d67d4",
+    "games": 40,
+    "plies": 5930,
+    "totals": [
+      8,
+      17,
+      15
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "key": "00WoW",
+    "theme": "sacrifice",
+    "answer": "a4",
+    "reference": "a4",
+    "control": [
+      "a4",
+      "a4",
+      "a4",
+      "a4"
+    ],
+    "compact": [
+      "a4",
+      "a4",
+      "a4",
+      "a4"
+    ],
+    "forced": {
+      "a4": 581
+    }
+  },
+  {
+    "key": "00p5I",
+    "theme": "pin",
+    "answer": "Rxe6",
+    "reference": "Rxe6",
+    "control": [
+      "Rxe6",
+      "Rxe6",
+      "Rxe6",
+      "Rxe6"
+    ],
+    "compact": [
+      "f4",
+      "h5",
+      "Rxe6",
+      "Rxe6"
+    ],
+    "forced": {
+      "Rxe6": 543,
+      "f4": -334,
+      "h5": -348
+    }
+  },
+  {
+    "key": "01x2C",
+    "theme": "rookEndgame",
+    "answer": "Rf7",
+    "reference": "Rf7",
+    "control": [
+      "Rf7",
+      "Rf7",
+      "Rf7",
+      "Rf7"
+    ],
+    "compact": [
+      "Rf7",
+      "Rf7",
+      "Rf7",
+      "Rf7"
+    ],
+    "forced": {
+      "Rf7": 440
+    }
+  },
+  {
+    "key": "03tkj",
+    "theme": "pin",
+    "answer": "Bg5",
+    "reference": "Bg5",
+    "control": [
+      "Bg5",
+      "Bg5",
+      "Bg5",
+      "Bg5"
+    ],
+    "compact": [
+      "Qg3",
+      "Qg3",
+      "Bg5",
+      "Bg5"
+    ],
+    "forced": {
+      "Bg5": 572,
+      "Qg3": 0
+    }
+  },
+  {
+    "key": "04TQD",
+    "theme": "skewer",
+    "answer": "Rh3",
+    "reference": "Rh3",
+    "control": [
+      "Rg4",
+      "Rg4",
+      "Rh3",
+      "Rh3"
+    ],
+    "compact": [
+      "Rh3",
+      "Rh3",
+      "Rh3",
+      "Rh3"
+    ],
+    "forced": {
+      "Rg4": -553,
+      "Rh3": 739
+    }
+  },
+  {
+    "key": "06O8q",
+    "theme": "sacrifice",
+    "answer": "Qxg6+",
+    "reference": "Qxg6+",
+    "control": [
+      "Qxg6+",
+      "Nxg6",
+      "Nxg6",
+      "Qxg6+"
+    ],
+    "compact": [
+      "Qxg6+",
+      "Nxg6",
+      "Qxg6+",
+      "Qxg6+"
+    ],
+    "forced": {
+      "Nxg6": 0,
+      "Qxg6+": 724
+    }
+  },
+  {
+    "key": "0BNSS",
+    "theme": "discoveredAttack",
+    "answer": "f6+",
+    "reference": "f6+",
+    "control": [
+      "f6+",
+      "Be4",
+      "Be4",
+      "Be4"
+    ],
+    "compact": [
+      "Rd1",
+      "f6+",
+      "Qf3",
+      "f6+"
+    ],
+    "forced": {
+      "Be4": -56,
+      "Qf3": -96,
+      "Rd1": -161,
+      "f6+": 414
+    }
+  }
+]

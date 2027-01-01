@@ -1,0 +1,228 @@
+{
+  "diverged": 20,
+  "identical": 0,
+  "free_agreement": [
+    3,
+    3
+  ],
+  "improved_both_30cp": 3,
+  "worsened_both_30cp": 5,
+  "forced": [
+    {
+      "nodes": 60000,
+      "positive": 8,
+      "negative": 12,
+      "tied": 0,
+      "median": -14.5
+    },
+    {
+      "nodes": 240000,
+      "positive": 8,
+      "negative": 12,
+      "tied": 0,
+      "median": -12.0
+    }
+  ],
+  "changes": [
+    {
+      "offset": 12,
+      "ply": 18,
+      "trial": "Nf6",
+      "parent": "Qh4",
+      "delta_cp": [
+        103,
+        113
+      ]
+    },
+    {
+      "offset": 13,
+      "ply": 17,
+      "trial": "b4",
+      "parent": "Bg2",
+      "delta_cp": [
+        -18,
+        8
+      ]
+    },
+    {
+      "offset": 14,
+      "ply": 20,
+      "trial": "Re8",
+      "parent": "e5",
+      "delta_cp": [
+        54,
+        49
+      ]
+    },
+    {
+      "offset": 15,
+      "ply": 17,
+      "trial": "a3",
+      "parent": "Nc4",
+      "delta_cp": [
+        -26,
+        -45
+      ]
+    },
+    {
+      "offset": 16,
+      "ply": 20,
+      "trial": "Nbd7",
+      "parent": "Na6",
+      "delta_cp": [
+        -11,
+        -20
+      ]
+    },
+    {
+      "offset": 17,
+      "ply": 18,
+      "trial": "Bb6",
+      "parent": "Be7",
+      "delta_cp": [
+        -44,
+        -41
+      ]
+    },
+    {
+      "offset": 18,
+      "ply": 17,
+      "trial": "Nd2",
+      "parent": "Bd3",
+      "delta_cp": [
+        15,
+        -4
+      ]
+    },
+    {
+      "offset": 19,
+      "ply": 17,
+      "trial": "O-O",
+      "parent": "Bd3",
+      "delta_cp": [
+        18,
+        21
+      ]
+    },
+    {
+      "offset": 20,
+      "ply": 17,
+      "trial": "f3",
+      "parent": "h3",
+      "delta_cp": [
+        -47,
+        -31
+      ]
+    },
+    {
+      "offset": 21,
+      "ply": 19,
+      "trial": "Rc1",
+      "parent": "Be2",
+      "delta_cp": [
+        -27,
+        -24
+      ]
+    },
+    {
+      "offset": 22,
+      "ply": 18,
+      "trial": "Ng4",
+      "parent": "Nc6",
+      "delta_cp": [
+        -10,
+        -2
+      ]
+    },
+    {
+      "offset": 23,
+      "ply": 21,
+      "trial": "Qxb7",
+      "parent": "h3",
+      "delta_cp": [
+        -49,
+        -29
+      ]
+    },
+    {
+      "offset": 24,
+      "ply": 17,
+      "trial": "Bf1",
+      "parent": "Nxd4",
+      "delta_cp": [
+        -69,
+        -84
+      ]
+    },
+    {
+      "offset": 25,
+      "ply": 17,
+      "trial": "Qd1",
+      "parent": "e4",
+      "delta_cp": [
+        40,
+        21
+      ]
+    },
+    {
+      "offset": 26,
+      "ply": 18,
+      "trial": "b6",
+      "parent": "Ra6",
+      "delta_cp": [
+        42,
+        28
+      ]
+    },
+    {
+      "offset": 27,
+      "ply": 19,
+      "trial": "Bxc5",
+      "parent": "Nc3",
+      "delta_cp": [
+        12,
+        22
+      ]
+    },
+    {
+      "offset": 28,
+      "ply": 22,
+      "trial": "Nf6",
+      "parent": "h6",
+      "delta_cp": [
+        -40,
+        -46
+      ]
+    },
+    {
+      "offset": 29,
+      "ply": 19,
+      "trial": "Qd2",
+      "parent": "Qf4",
+      "delta_cp": [
+        341,
+        430
+      ]
+    },
+    {
+      "offset": 30,
+      "ply": 17,
+      "trial": "Qb2",
+      "parent": "O-O",
+      "delta_cp": [
+        -24,
+        -30
+      ]
+    },
+    {
+      "offset": 31,
+      "ply": 17,
+      "trial": "Nf3",
+      "parent": "e4",
+      "delta_cp": [
+        -56,
+        -42
+      ]
+    }
+  ]
+}
