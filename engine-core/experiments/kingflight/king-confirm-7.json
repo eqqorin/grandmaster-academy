@@ -1,0 +1,77 @@
+{
+  "king-confirm-7": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8"
+    ],
+    "reference": null,
+    "book": "e88a4525f90db294f01fd60834748c6e1df0452e50b4da2b4e8d70ba416b6838",
+    "offset": 141,
+    "opening_pairs": 3,
+    "jobs": 1,
+    "requested_ms": 250,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      246.085,
+      245.35
+    ],
+    "score_percent": 58.333,
+    "pairs_ahead": 2,
+    "pairs_tied": 0,
+    "pairs_behind": 1,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 2,
+    "draws": 3,
+    "losses": 1,
+    "points": 3.5,
+    "pair_histogram": [
+      0,
+      1,
+      0,
+      2,
+      0
+    ],
+    "mean_depth": [
+      9.38,
+      9.43
+    ],
+    "log_sha256": "9681639ea3762f171732caca83bdc238600949aadee8fc4711c16660a0192e86",
+    "pgn_sha256": "65aa93deabf506aaa04abb0111bbe9d0b54342e0e7dec1afe2e4d118131fe331",
+    "turns": [
+      406,
+      405
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "median_depth": [
+      9.0,
+      9
+    ],
+    "median_nodes": [
+      105280.0,
+      106752
+    ],
+    "over_two_budgets": [
+      1,
+      1
+    ]
+  }
+}

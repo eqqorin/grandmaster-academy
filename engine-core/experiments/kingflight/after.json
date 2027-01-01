@@ -1,0 +1,21 @@
+{
+  "digest": "6d740fd200d3db79b2ac569a98a7e9451a28427bbb428ea43477466440537d90",
+  "groups": {
+    "puzzleMate": {
+      "total": 116,
+      "correct": 116,
+      "reportedMate": 116
+    },
+    "gameMate": {
+      "total": 129,
+      "correct": 129,
+      "reportedMate": 129
+    },
+    "syntheticDefense": {
+      "total": 147,
+      "correct": 147,
+      "reportedMate": 0
+    }
+  },
+  "fail": []
+}

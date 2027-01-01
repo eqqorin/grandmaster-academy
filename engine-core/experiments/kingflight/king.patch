@@ -1,0 +1,76 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -33 +33,2 @@
+-pub const COUNT: usize = DANGER + 1;
++pub const NET: usize = DANGER + 1;
++pub const COUNT: usize = NET + 1;
+@@ -110,0 +112 @@
++    w[NET] = Weight::new(4, 2);
+@@ -208,0 +211,40 @@
++#[derive(Clone, Copy, Default)]
++struct Coverage {
++    all: u64,
++    twice: u64,
++    by: [u64; 6],
++}
++
++impl Coverage {
++    #[inline(always)]
++    fn add(&mut self, kind: usize, mask: u64) {
++        self.twice |= self.all & mask;
++        self.all |= mask;
++        self.by[kind] |= mask;
++    }
++}
++
++// Estimate how many different routes to the king survive ordinary
++// recaptures. A contact check must be covered by a second attacker.
++#[inline]
++fn danger(b: &Board, maps: &[Coverage; 2], c: usize, occ: u64) -> i32 {
++    if b.pieces[c][Q] == 0 {
++        return 0;
++    }
++    let (us, them) = (&maps[c], &maps[1 - c]);
++    let king = b.pieces[1 - c][K].trailing_zeros() as usize;
++    let ring = them.by[K];
++    let weak = !them.all | (ring & !them.twice & us.twice);
++    let invaded = ring & us.all & weak & !b.occ[c];
++    let targets = weak & !b.occ[c];
++    let diagonal = attacks(B, king, occ);
++    let straight = attacks(R, king, occ);
++    let knight = targets & us.by[N] & attacks(N, king, occ);
++    let bishop = targets & us.by[B] & diagonal;
++    let rook = targets & us.by[R] & straight;
++    let queen = targets & us.by[Q] & (straight | diagonal);
++    let minor = i32::from(knight != 0) + i32::from(bishop != 0);
++    let major = i32::from(rook != 0) + i32::from(queen != 0);
++    3 * invaded.count_ones() as i32 + 5 * minor + 7 * major
++}
++
+@@ -211,0 +254,2 @@
++    let mut maps = [Coverage::default(); 2];
++    let queen = (b.pieces[0][Q] | b.pieces[1][Q]) != 0;
+@@ -217,0 +262,4 @@
++        if queen {
++            maps[c].add(P, p.attacks[c]);
++            maps[c].add(K, attacks(K, king, occ));
++        }
+@@ -254,0 +303,3 @@
++                if queen {
++                    maps[c].add(kind, mask);
++                }
+@@ -284,0 +336,3 @@
++    if queen {
++        emit(NET, danger(b, &maps, 0, occ) - danger(b, &maps, 1, occ));
++    }
+@@ -524,0 +579,10 @@
++    }
++    #[test]
++    fn queen_routes_respect_defenders() {
++        let attack = "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1";
++        let mirror = "6q1/8/8/8/8/5k2/8/7K b - - 0 1";
++        assert!(features(attack)[NET] > 0);
++        assert_eq!(features(attack)[NET], -features(mirror)[NET]);
++        assert_eq!(features("7k/8/5K2/8/8/8/8/6R1 w - - 0 1")[NET], 0);
++        let b = board(attack);
++        assert_eq!(Evaluator::default().evaluate(&b), evaluate(&b));

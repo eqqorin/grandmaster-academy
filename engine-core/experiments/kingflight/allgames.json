@@ -1,0 +1,151 @@
+{
+  "primary_150": {
+    "wins": 0,
+    "draws": 3,
+    "losses": 147
+  },
+  "supplement_4": {
+    "wins": 0,
+    "draws": 0,
+    "losses": 4
+  },
+  "by_engine": {
+    "369": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 48
+    },
+    "370": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 4
+    },
+    "king": {
+      "wins": 0,
+      "draws": 2,
+      "losses": 64
+    },
+    "reply": {
+      "wins": 0,
+      "draws": 1,
+      "losses": 33
+    },
+    "tempo": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 2
+    }
+  },
+  "total": {
+    "wins": 0,
+    "draws": 3,
+    "losses": 151
+  },
+  "by_clock": {
+    "200": {
+      "wins": 0,
+      "draws": 2,
+      "losses": 62,
+      "timing": [
+        {
+          "turns": 2956,
+          "median_elapsed_ms": 198.18,
+          "median_depth": 8.0,
+          "median_nodes": 67264.0,
+          "zero_depth": 1,
+          "over_double": 27
+        },
+        {
+          "turns": 2987,
+          "median_elapsed_ms": 208.57,
+          "median_depth": 15,
+          "median_nodes": 28171,
+          "zero_depth": 0,
+          "over_double": 38
+        }
+      ]
+    },
+    "500": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 48,
+      "timing": [
+        {
+          "turns": 2050,
+          "median_elapsed_ms": 483.96,
+          "median_depth": 9.0,
+          "median_nodes": 171264.0,
+          "zero_depth": 0,
+          "over_double": 0
+        },
+        {
+          "turns": 2074,
+          "median_elapsed_ms": 509.22,
+          "median_depth": 16.0,
+          "median_nodes": 75236.5,
+          "zero_depth": 0,
+          "over_double": 4
+        }
+      ]
+    },
+    "1000": {
+      "wins": 0,
+      "draws": 1,
+      "losses": 39,
+      "timing": [
+        {
+          "turns": 1924,
+          "median_elapsed_ms": 968.43,
+          "median_depth": 11.0,
+          "median_nodes": 409536.0,
+          "zero_depth": 0,
+          "over_double": 0
+        },
+        {
+          "turns": 1944,
+          "median_elapsed_ms": 1008.37,
+          "median_depth": 18.0,
+          "median_nodes": 182843.0,
+          "zero_depth": 0,
+          "over_double": 0
+        }
+      ]
+    },
+    "3000": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "timing": [
+        {
+          "turns": 104,
+          "median_elapsed_ms": 2965.29,
+          "median_depth": 11.0,
+          "median_nodes": 1214400.0,
+          "zero_depth": 0,
+          "over_double": 0
+        },
+        {
+          "turns": 105,
+          "median_elapsed_ms": 3008.26,
+          "median_depth": 21,
+          "median_nodes": 408253,
+          "zero_depth": 0,
+          "over_double": 0
+        }
+      ]
+    }
+  },
+  "from_move_one": {
+    "wins": 0,
+    "draws": 0,
+    "losses": 10
+  },
+  "tempo_puzzles": {
+    "hits": 1147,
+    "gained": [],
+    "lost": [
+      "0BNSS",
+      "0ZyGw"
+    ]
+  }
+}

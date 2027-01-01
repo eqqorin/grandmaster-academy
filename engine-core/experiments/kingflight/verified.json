@@ -1,0 +1,339 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 144,
+  "wins": 0,
+  "draws": 3,
+  "losses": 141,
+  "matches": [
+    {
+      "pgn": "direct-fast-0.pgn",
+      "pgn_sha256": "c17303cd29d68a569203787c33e06fa19208ba0856ab8e00ccbcefd0a54d76db",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 200,
+      "pairs": 4,
+      "wins": [],
+      "draws": 0,
+      "losses": 8
+    },
+    {
+      "pgn": "direct-fast-1.pgn",
+      "pgn_sha256": "232b006971d72290db045f326331a8e33e183b303d63bc450a66ffd916921b41",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 200,
+      "pairs": 4,
+      "wins": [],
+      "draws": 0,
+      "losses": 8
+    },
+    {
+      "pgn": "direct-fast-2.pgn",
+      "pgn_sha256": "435985da867e68e6939eccba640188b15af0ba0724764d9d15e75b9cab503f0a",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 200,
+      "pairs": 4,
+      "wins": [],
+      "draws": 0,
+      "losses": 8
+    },
+    {
+      "pgn": "direct-fast-3.pgn",
+      "pgn_sha256": "ac4013d9fbd27fb6ac9cbe09f7e4e09ecd3db1c3eb20dcdfd6b4002203e6e0dd",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 200,
+      "pairs": 4,
+      "wins": [],
+      "draws": 0,
+      "losses": 8
+    },
+    {
+      "pgn": "direct-long-0.pgn",
+      "pgn_sha256": "9c356cd9b911b4cdb1e7aa0e738aa337aa84468f512da19315865c17218b8895",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "direct-long-1.pgn",
+      "pgn_sha256": "68e2b966a0ad8090fc7d0d42326dc238430521a2497c27ffc8b5b6e386092846",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "direct-long-2.pgn",
+      "pgn_sha256": "462a7833239e85d57bc1d21ef15efeb5bcedc782a9323b0429291c66e6c3c620",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "direct-long-3.pgn",
+      "pgn_sha256": "dc552831080172b13335f15ed5ff73a591157ffbc4487cabcc97abf7847b102c",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-fast-0.pgn",
+      "pgn_sha256": "ec530c410545c4ac92b56cb27bc1a82c946d0f5f2e45fdabee6645c1ba257d3f",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-fast-1.pgn",
+      "pgn_sha256": "8b544bbbb275ec2e256e5784df3f01a5132f5cbbcf6866dcad8b36e8859b63b5",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-fast-2.pgn",
+      "pgn_sha256": "b12916656efc0565bb24cd28ff41847078a6cbe6f09292b1db3791097d26e2b2",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-fast-3.pgn",
+      "pgn_sha256": "a6eb20cca2de7f138934fe848c4ebed39df27e6bd2267e65f1be635801ed9247",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 1,
+      "losses": 3
+    },
+    {
+      "pgn": "king-long-0.pgn",
+      "pgn_sha256": "dbc16531d488720b5263ca72f1347f08309d2c454f343a3f5cfd2b02c2f4285c",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-long-1.pgn",
+      "pgn_sha256": "bc46409a3b13fad04f8692f4afd10a21007ae095fc7e7c11983b6aa2487c2d7b",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-long-2.pgn",
+      "pgn_sha256": "01d4a3d6040bfb1ceaac1286cb500646b574aa6f52ce6e5817faa0980bda629b",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-long-3.pgn",
+      "pgn_sha256": "8953b2b31dc8d81ff773eca15dc697b32a70a2d965ecfd0e7a6ba61c24438f42",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-second-0.pgn",
+      "pgn_sha256": "e2202ed377d2a4dffda71c4c0521e6e3be4cd8b6f647bc84e9e67bcf72976b20",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-second-1.pgn",
+      "pgn_sha256": "40bc72f7df096cabd2cf4c5476f7b0b2a252c750c0069d042b266803cc7b8b9a",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 1,
+      "losses": 3
+    },
+    {
+      "pgn": "king-second-2.pgn",
+      "pgn_sha256": "560c28840d1441c81a42ec1bd4d8ad8517a9322db1df47d1fcb2903405e1b5fb",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-second-3.pgn",
+      "pgn_sha256": "886968c3101bc677969bbec2bc549d09e638a38ad68b7b464ebdedff4858185d",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-second-4.pgn",
+      "pgn_sha256": "31880a14bf3c636e97d108761bb1cea4d61ed28c0a845ce029057fb58e335a79",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-second-5.pgn",
+      "pgn_sha256": "cb902175bff4d187463f67f9a355e4c00594a17762c308488776c515f1e93dad",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-second-6.pgn",
+      "pgn_sha256": "f51ada50c4137eece932a2199ad724366e358dc6fd1487e92dae9d0d51786707",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "king-second-7.pgn",
+      "pgn_sha256": "d73d86135ea466a53a532c36dbcb393a887eb75b932dbb011f3274fb746fa024",
+      "candidate": "58f2111ccef53e95dad2d3219e3d814ceb76c3d091f9e28242f3ebfc12a9d20c",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "reply-fast-0.pgn",
+      "pgn_sha256": "337035dfa84c8cd286cc834d8da82c5d644ca83f04158f76d0fdcc65cf9910bd",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "reply-fast-1.pgn",
+      "pgn_sha256": "e54e6f532796e30d15cb69f9a5e194977f0648fa1bd09e45bc82ee467348d678",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "reply-fast-2.pgn",
+      "pgn_sha256": "91510c2211c6ed75010630d2bc0ceaba45b7e2d3258b9af2868acf4cca854412",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "reply-fast-3.pgn",
+      "pgn_sha256": "2716dcf5afabee05111be0890d8ce74242680e0202ddce925a9d72beb14edc90",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 200,
+      "pairs": 2,
+      "wins": [],
+      "draws": 1,
+      "losses": 3
+    },
+    {
+      "pgn": "reply-long-0.pgn",
+      "pgn_sha256": "73b2455cb7bf0aeb415713bb219d7cf24669c5d9895aeda30437a51c7c6256c5",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "reply-long-1.pgn",
+      "pgn_sha256": "2044d0e9ce20fb4db7a0cb99b733803aae50090b88bb961557726b51c6932165",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "reply-long-2.pgn",
+      "pgn_sha256": "1a55c1f6d074cf5ac684a6f23c67accc016bc4b0fcae2fe4d20dcf8b92a54409",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "reply-long-3.pgn",
+      "pgn_sha256": "aa32125cfd1e957cf818874f8c9b28131a1c7a5ade9132ca9a771e6fdc6f6f52",
+      "candidate": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+      "requested_ms": 500,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    }
+  ]
+}

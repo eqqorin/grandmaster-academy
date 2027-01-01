@@ -1,0 +1,49 @@
+{
+  "sha": "79531042b70e6212d3af8b09ce28337cbceedcb8e0ae6d8378c4141ad9bd7f8d",
+  "positions": [
+    {
+      "trial": "finish",
+      "white": true,
+      "turn": 17,
+      "actual": "Qxb7",
+      "tests": [
+        {
+          "nodes": 199744,
+          "chosen": "Qxb7",
+          "depth": 10,
+          "score": 38,
+          "gap": 229
+        },
+        {
+          "nodes": 798976,
+          "chosen": "Qxb7",
+          "depth": 13,
+          "score": 34,
+          "gap": 229
+        }
+      ]
+    },
+    {
+      "trial": "finish",
+      "white": false,
+      "turn": 16,
+      "actual": "Nxd2",
+      "tests": [
+        {
+          "nodes": 448320,
+          "chosen": "Nxd2",
+          "depth": 11,
+          "score": -27,
+          "gap": 113
+        },
+        {
+          "nodes": 1793280,
+          "chosen": "Nxd2",
+          "depth": 13,
+          "score": -34,
+          "gap": 113
+        }
+      ]
+    }
+  ]
+}

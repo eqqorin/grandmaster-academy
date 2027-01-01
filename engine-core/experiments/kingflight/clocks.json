@@ -1,0 +1,94 @@
+{
+  "scores": {
+    "wins": 0,
+    "draws": 3,
+    "losses": 147
+  },
+  "exceptions": [
+    {
+      "tag": "king-fast-1",
+      "index": 59,
+      "white": true,
+      "ms": 200,
+      "side": 0,
+      "fen": "4rq1k/6pp/1b4b1/p2p2Q1/6P1/P1N1P3/1PP2B1P/6K1 w - - 0 27",
+      "move": "c3d5",
+      "time": 273.72,
+      "nodes": 0,
+      "depth": 0
+    }
+  ],
+  "nonloss": [
+    {
+      "name": "king-fast-3",
+      "index": 62,
+      "white": false,
+      "outcome": "INSUFFICIENT_MATERIAL",
+      "score": 0.5
+    },
+    {
+      "name": "king-second-1",
+      "index": 147,
+      "white": true,
+      "outcome": "THREEFOLD_REPETITION",
+      "score": 0.5
+    },
+    {
+      "name": "reply-fast-3",
+      "index": 111,
+      "white": true,
+      "outcome": "THREEFOLD_REPETITION",
+      "score": 0.5
+    }
+  ],
+  "stats": [
+    {
+      "request_ms": 200,
+      "side": 0,
+      "count": 2956,
+      "median_ms": 198.18,
+      "median_depth": 8.0,
+      "at_least_twice_budget": 27
+    },
+    {
+      "request_ms": 200,
+      "side": 1,
+      "count": 2987,
+      "median_ms": 208.57,
+      "median_depth": 15,
+      "at_least_twice_budget": 38
+    },
+    {
+      "request_ms": 500,
+      "side": 0,
+      "count": 2050,
+      "median_ms": 483.96,
+      "median_depth": 9.0,
+      "at_least_twice_budget": 0
+    },
+    {
+      "request_ms": 500,
+      "side": 1,
+      "count": 2074,
+      "median_ms": 509.22,
+      "median_depth": 16.0,
+      "at_least_twice_budget": 4
+    },
+    {
+      "request_ms": 1000,
+      "side": 0,
+      "count": 1812,
+      "median_ms": 968.64,
+      "median_depth": 11.0,
+      "at_least_twice_budget": 0
+    },
+    {
+      "request_ms": 1000,
+      "side": 1,
+      "count": 1831,
+      "median_ms": 1008.72,
+      "median_depth": 18,
+      "at_least_twice_budget": 0
+    }
+  ]
+}
