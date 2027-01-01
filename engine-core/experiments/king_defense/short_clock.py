@@ -81,5 +81,7 @@ def run(paths):
 
 
 if __name__=='__main__':
-    result=run([Path(p) for p in sys.argv[1:]])
-    (HERE/'short_clock.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+    repeat = sys.argv[1] == '--repeat'
+    result=run([Path(p) for p in (sys.argv[2:] if repeat else sys.argv[1:])])
+    name='repeat_clock.json' if repeat else 'short_clock.json'
+    (HERE/name).write_text(json.dumps(result,separators=(',',':'))+'\n')

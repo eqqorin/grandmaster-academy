@@ -741,15 +741,42 @@ impl<'a> Search<'a> {
         frame.moves.sort_unstable_by_key(|m| -m.priority);
     }
 
-    // When no iteration finished, use the normal root order (including SEE
-    // and promotions) without starting a new search or claiming any nodes.
-    fn emergency_move(&mut self, b: &Board) -> Option<Move> {
-        self.order(b, 0, 0, false);
-        self.frames[0].moves.iter().map(|c| c.mv()).find(|&mv| {
+    // A deadline can expire before depth one. Rank legal candidates by
+    // material gained minus the largest immediate loss, even on a different
+    // square. This bounded pass uses static exchanges, never another iteration.
+    fn emergency_move(&self, b: &Board) -> Option<Move> {
+        let mut best = None;
+        let mut score = (i32::MIN, i32::MIN);
+        b.pseudo_moves(|mv| {
+            let capture = victim(b, mv);
+            let gain = capture.map_or(0, |piece| VALUE[piece]) + promotion_gain(mv);
+            let order = if capture.is_some() || mv.promote != 0 {
+                100_000 - VALUE[mv.kind]
+            } else {
+                self.history[b.side][mv.code() as usize]
+            };
+            if (gain, order) <= score {
+                return;
+            }
             let mut child = *b;
             let _ = child.make_move(mv);
-            !child.checked(b.side)
-        })
+            if child.checked(b.side) {
+                return;
+            }
+            let us = &child.pieces[b.side];
+            let mut exposed = us[N] | us[B] | us[R] | us[Q] | (1 << mv.to);
+            let mut loss = 0;
+            while exposed != 0 {
+                let sq = crate::movegen::pop(&mut exposed);
+                loss = loss.max(child.see(sq));
+                if (gain - loss, order) <= score {
+                    return;
+                }
+            }
+            score = (gain - loss, order);
+            best = Some(mv);
+        });
+        best
     }
 
     fn order_evasions(&mut self, b: &Board, ply: usize, hash_move: u16) {

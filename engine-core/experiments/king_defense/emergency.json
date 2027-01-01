@@ -1,0 +1,189 @@
+{
+  "sha256": [
+    "63c30f6fbeec57fb9600458da979cc82d9ebaf070d120846be72004c2c699533",
+    "131f7ca237e2072d7b2eaf9167599a40c28900f73e5f4fe867d63e9e91d1e90d",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "reference_nodes": 300000,
+  "rows": [
+    {
+      "index": 0,
+      "default": {
+        "move": "a7a5",
+        "san": "a5",
+        "score": "-56",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "a7a5"
+      },
+      "trial": {
+        "move": "b8c6",
+        "san": "Nc6",
+        "score": "-56",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "b8c6"
+      },
+      "reference": {
+        "default": {
+          "cp": -90,
+          "line": "1...a5 2. d4"
+        },
+        "trial": {
+          "cp": -50,
+          "line": "1...Nc6 2. d4"
+        },
+        "delta": 40
+      }
+    },
+    {
+      "index": 1,
+      "default": {
+        "move": "b7c6",
+        "san": "bxc6",
+        "score": "-424",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "b7c6"
+      },
+      "trial": {
+        "move": "b7c6",
+        "san": "bxc6",
+        "score": "-424",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "b7c6"
+      }
+    },
+    {
+      "index": 2,
+      "default": {
+        "move": "a5a4",
+        "san": "a4",
+        "score": "-88",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "a5a4"
+      },
+      "trial": {
+        "move": "h3h2",
+        "san": "Qxh2",
+        "score": "-88",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "h3h2"
+      },
+      "reference": {
+        "default": {
+          "cp": -902,
+          "line": "25...a4 26. Nxd8 Qd7 27. Nc6 hxg5 28. Qb8+ Be8 29. Ne5 Bxe5 30. dxe5"
+        },
+        "trial": {
+          "cp": -1077,
+          "line": "25...Qxh2 26. Nxd8 Qh3 27. Nxf7 Kxf7 28. Qxd5+ e6 29. Qb7 Qf5 30. Nxe6+"
+        },
+        "delta": -175
+      }
+    },
+    {
+      "index": 3,
+      "default": {
+        "move": "a2a3",
+        "san": "a3",
+        "score": "+75",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "a2a3"
+      },
+      "trial": {
+        "move": "g2g4",
+        "san": "g4",
+        "score": "+75",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "g2g4"
+      },
+      "reference": {
+        "default": {
+          "cp": -270,
+          "line": "14. a3 b4 15. axb4 Rb8 16. Na2 Nxb4 17. Nxb4 Rxb4 18. Bd2 Rb7"
+        },
+        "trial": {
+          "cp": -137,
+          "line": "14. g4 Qa5"
+        },
+        "delta": 133
+      }
+    },
+    {
+      "index": 4,
+      "default": {
+        "move": "e4e3",
+        "san": "e3",
+        "score": "-19",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "e4e3"
+      },
+      "trial": {
+        "move": "g8f6",
+        "san": "Nf6",
+        "score": "-19",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "g8f6"
+      },
+      "reference": {
+        "default": {
+          "cp": -322,
+          "line": "7...e3 8. Bxe3 Bd7 9. Qh5+ g6 10. Nxg6 Nf6 11. Qh4 Rg8 12. Nxf8"
+        },
+        "trial": {
+          "cp": -305,
+          "line": "7...Nf6 8. Nxc6 bxc6 9. Bxc6+ Kf7 10. Bxa8 Qxa8 11. f3 exf3 12. Qxf3"
+        },
+        "delta": 17
+      }
+    },
+    {
+      "index": 5,
+      "default": {
+        "move": "a2a3",
+        "san": "a3",
+        "score": "+35",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "a2a3"
+      },
+      "trial": {
+        "move": "e1f2",
+        "san": "Kf2",
+        "score": "+35",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "e1f2"
+      },
+      "reference": {
+        "default": {
+          "cp": -332,
+          "line": "7. a3 bxc3 8. e5 Ng8 9. Bg2 Rb8 10. b4 e6 11. Ne2 N8e7"
+        },
+        "trial": {
+          "cp": -667,
+          "line": "7. Kf2 bxc3 8. f5 Ne5 9. Kg2 c6 10. Bf4 d6 11. Bxe5 dxe5"
+        },
+        "delta": -335
+      }
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "source": "book/balanced8.pgn",
+    "game": 1,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 6,
+    "moves": "e2e4 c7c5 b1c3 e7e6 f2f4 d7d5 g1f3 d5e4 c3e4 b8c6 f1b5",
+    "fen": "r1bqkbnr/pp3ppp/2n1p3/1Bp5/4NP2/5N2/PPPP2PP/R1BQK2R b KQkq - 2 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 8,
+    "moves": "d2d4 d7d5 g1f3 g8f6 c1f4 c8f5 c2c4 e7e6 b1c3 b8d7 e2e3 f8b4",
+    "fen": "r2qk2r/pppn1ppp/4pn2/3p1b2/1bPP1B2/2N1PN2/PP3PPP/R2QKB1R w KQkq - 1 7"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 13,
+    "moves": "d2d4 g8f6 c2c4 e7e6 g1f3 f8b4 c1d2",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/5N2/PP1BPPPP/RN1QKB1R b KQkq - 3 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 14,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8e7 e1g1 e7g6 c2c3 d7d5",
+    "fen": "r1bqkb1r/1pp2ppp/p1n3n1/3pp3/B3P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 0 7"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 16,
+    "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 b8d7",
+    "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 17,
+    "moves": "e2e4 e7e6 d2d4 d7d5 b1d2 c7c5 e4d5 e6d5 f1b5 c8d7",
+    "fen": "rn1qkbnr/pp1b1ppp/8/1Bpp4/3P4/8/PPPN1PPP/R1BQK1NR w KQkq - 2 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 21,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 h7h6 e1g1 d7d6 a2a4 g7g5",
+    "fen": "r1bqkb1r/ppp2p2/2np1n1p/4p1p1/P1B1P3/3P1N2/1PP2PPP/RNBQ1RK1 w kq - 0 7"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 25,
+    "moves": "g1f3 d7d5 e2e3 g8f6 c2c4 c7c6 b1c3 c8f5 c4d5 c6d5 d1b3 f5c8 f1b5 b8c6",
+    "fen": "r1bqkb1r/pp2pppp/2n2n2/1B1p4/8/1QN1PN2/PP1P1PPP/R1B1K2R w KQkq - 4 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 27,
+    "moves": "d2d4 g8f6 c2c4 e7e6 g1f3 b7b6 c1f4 f8b4 f3d2",
+    "fen": "rnbqk2r/p1pp1ppp/1p2pn2/8/1bPP1B2/8/PP1NPPPP/RN1QKB1R b KQkq - 3 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 30,
+    "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 c8d7",
+    "fen": "rn1qkbnr/pp1bpppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 33,
+    "moves": "d2d4 g8f6 b1c3 d7d5 c1f4 a7a6 e2e3 e7e6 g2g4 f8b4",
+    "fen": "rnbqk2r/1pp2ppp/p3pn2/3p4/1b1P1BP1/2N1P3/PPP2P1P/R2QKBNR w KQkq - 1 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 39,
+    "moves": "d2d4 d7d5 c2c4 e7e6 g1f3 g8f6 b1c3 b8d7 c4d5 e6d5 c1g5 f8b4",
+    "fen": "r1bqk2r/pppn1ppp/5n2/3p2B1/1b1P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 43,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 d2d3 d7d6",
+    "fen": "r1bqkb1r/1pp2ppp/p1np1n2/4p3/B3P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 46,
+    "moves": "g1f3 d7d5 d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+    "fen": "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 56,
+    "moves": "c2c4 e7e5 b1c3 b8c6 g1f3 g8f6 e2e4 f8b4 d2d3",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bP1P3/2NP1N2/PP3PPP/R1BQKB1R b KQkq - 0 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 65,
+    "moves": "d2d4 g8f6 c2c4 e7e6 g1f3 f8b4 b1d2",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/5N2/PP1NPPPP/R1BQKB1R b KQkq - 3 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 73,
+    "moves": "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4 g8f6 b1c3 e7e6 c4c5 f8e7 f1b5 c8d7",
+    "fen": "rn1qk2r/pp1bbppp/4pn2/1BPp4/3P4/2N5/PP3PPP/R1BQK1NR w KQkq - 3 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 76,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PPQ1PPPP/R1B1KBNR b KQkq - 3 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 78,
+    "moves": "g1f3 d7d5 e2e3 c7c5 d2d4 e7e6 c2c4 g8f6 c4d5 e6d5 f1b5 c8d7",
+    "fen": "rn1qkb1r/pp1b1ppp/5n2/1Bpp4/3P4/4PN2/PP3PPP/RNBQK2R w KQkq - 2 7"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 84,
+    "moves": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 h2h4 h7h5 f1d3 f5d3 d1d3 e7e6 g1f3 d8a5 b1d2",
+    "fen": "rn2kbnr/pp3pp1/2p1p3/q2pP2p/3P3P/3Q1N2/PPPN1PP1/R1B1K2R b KQkq - 3 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 94,
+    "moves": "f2f4 d7d5 g1f3 g7g6 g2g3 f8g7 f1g2 g8h6 b1c3 c7c5 d2d3 d5d4 c3e4 e8g8",
+    "fen": "rnbq1rk1/pp2ppbp/6pn/2p5/3pNP2/3P1NP1/PPP1P1BP/R1BQK2R w KQ - 2 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 97,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 g2g3",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N3P1/PP2PP1P/R1BQKBNR b KQkq - 0 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 100,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 a2a3",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/P1N5/1P2PPPP/R1BQKBNR b KQkq - 0 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 105,
+    "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 b8d7 d2d4",
+    "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 110,
+    "moves": "e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 g1f3 e7e6 d2d4 c5d4 c3d4 d7d6 f1d3 d5b4 d3b5 c8d7",
+    "fen": "rn1qkb1r/pp1b1ppp/3pp3/1B2P3/1n1P4/5N2/PP3PPP/RNBQK2R w KQkq - 4 9"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 112,
+    "moves": "d2d4 g8f6 c1f4 d7d5 e2e3 e7e6 g1f3 f8d6 b1d2 e8g8 f1d3 c7c5 d4c5 d6f4 e3f4",
+    "fen": "rnbq1rk1/pp3ppp/4pn2/2Pp4/5P2/3B1N2/PPPN1PPP/R2QK2R b KQ - 0 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 113,
+    "moves": "e2e4 c7c5 c2c3 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 e7e6 f1e2 c5d4 c3d4 f8b4 b1c3",
+    "fen": "rnb1k2r/pp3ppp/4pn2/3q4/1b1P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 2 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 116,
+    "moves": "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 g1f3 f8g7 h2h4 c7c6 c4d5 c6d5 c1f4 b8c6 e2e3 e8g8",
+    "fen": "r1bq1rk1/pp2ppbp/2n2np1/3p4/3P1B1P/2N1PN2/PP3PP1/R2QKB1R w KQ - 1 9"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 117,
+    "moves": "g1f3 g8f6 d2d4 e7e6 c1f4 b7b6 e2e3 c8b7 c2c4 f8b4 f3d2",
+    "fen": "rn1qk2r/pbpp1ppp/1p2pn2/8/1bPP1B2/4P3/PP1N1PPP/RN1QKB1R b KQkq - 2 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 118,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 c6d4 f3d4 e5d4 b5c4 g8f6 e1g1 f6e4 d1h5 e4d6 f1e1 f8e7",
+    "fen": "r1bqk2r/ppppbppp/3n4/7Q/2Bp4/8/PPPP1PPP/RNB1R1K1 w kq - 4 9"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 120,
+    "moves": "c2c4 e7e6 g2g3 d7d5 f1g2 d5c4 d1a4 b8d7",
+    "fen": "r1bqkbnr/pppn1ppp/4p3/8/Q1p5/6P1/PP1PPPBP/RNB1K1NR w KQkq - 2 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 131,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6e4 f1e1 e4d6 f3e5 f8e7 b5d3 c6e5 e1e5",
+    "fen": "r1bqk2r/ppppbppp/3n4/4R3/8/3B4/PPPP1PPP/RNBQ2K1 b kq - 0 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 133,
+    "moves": "d2d4 g8f6 b1c3 d7d5 c1f4 c7c5 e2e4 f6e4 c3e4 d5e4 d4c5 d8a5 c2c3 a5c5 d1a4 b8c6",
+    "fen": "r1b1kb1r/pp2pppp/2n5/2q5/Q3pB2/2P5/PP3PPP/R3KBNR w KQkq - 2 9"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 134,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 d7d6",
+    "fen": "r1bqkbnr/1pp2ppp/p1np4/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 141,
+    "moves": "d2d4 g8f6 c2c4 e7e6 c1f4 f8b4 b1d2",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP1B2/8/PP1NPPPP/R2QKBNR b KQkq - 3 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 143,
+    "moves": "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4",
+    "fen": "rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 146,
+    "moves": "b2b3 f7f5 c1b2 g8f6 d2d3 d7d6 b2f6 e7f6 e2e4 g7g6 g1f3 f8g7 b1d2 e8g8 e4f5",
+    "fen": "rnbq1rk1/ppp3bp/3p1pp1/5P2/8/1P1P1N2/P1PN1PPP/R2QKB1R b KQ - 0 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 149,
+    "moves": "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 e2e4 f8b4 d2d3 d7d6",
+    "fen": "r1bqk2r/ppp2ppp/2np1n2/4p3/1bP1P3/2NP1N2/PP3PPP/R1BQKB1R w KQkq - 0 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 154,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 f7f5 d2d3 f5e4 d3e4 g8f6 b1d2 d7d6",
+    "fen": "r1bqkb1r/1pp3pp/p1np1n2/4p3/B3P3/5N2/PPPN1PPP/R1BQK2R w KQkq - 0 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 157,
+    "moves": "d2d4 d7d5 g1f3 g8f6 c2c4 e7e6 g2g3 d5c4 f1g2 f8b4 c1d2",
+    "fen": "rnbqk2r/ppp2ppp/4pn2/8/1bpP4/5NP1/PP1BPPBP/RN1QK2R b KQkq - 3 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 159,
+    "moves": "c2c4 e7e6 e2e4 d7d5 e4d5 e6d5 d2d4 g8f6 b1c3 f8b4",
+    "fen": "rnbqk2r/ppp2ppp/5n2/3p4/1bPP4/2N5/PP3PPP/R1BQKBNR w KQkq - 3 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 162,
+    "moves": "g1f3 c7c5 e2e4 b8c6 c2c3 e7e6 d2d4 d7d5 e4e5 d8c7 a2a3 f7f6 f1b5",
+    "fen": "r1b1kbnr/ppq3pp/2n1pp2/1BppP3/3P4/P1P2N2/1P3PPP/RNBQK2R b KQkq - 1 7"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 164,
+    "moves": "g1f3 b8c6 d2d4 d7d5 c1f4 c8g4 e2e3 e7e6 c2c4 f8b4 b1c3",
+    "fen": "r2qk1nr/ppp2ppp/2n1p3/3p4/1bPP1Bb1/2N1PN2/PP3PPP/R2QKB1R b KQkq - 2 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 169,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 175,
+    "moves": "g1f3 d7d5 g2g3 g8f6 f1g2 c7c5 c2c4 d5d4 b2b4 c5b4 a2a3 b4a3 e1g1 b8c6 d1a4",
+    "fen": "r1bqkb1r/pp2pppp/2n2n2/8/Q1Pp4/p4NP1/3PPPBP/RNB2RK1 b kq - 3 8"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 178,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 d2d3 f8c5 c2c3 d7d5",
+    "fen": "r1bqk2r/ppp2ppp/2n2n2/1Bbpp3/4P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 184,
+    "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 b8d7 e1g1",
+    "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 186,
+    "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 b8d7 e1g1 a7a6",
+    "fen": "r1bqkbnr/1p1npppp/p2p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 189,
+    "moves": "d2d4 g8f6 b1c3 d7d5 c1f4 c7c5 e2e4 c5d4 d1d4 b8c6 f1b5",
+    "fen": "r1bqkb1r/pp2pppp/2n2n2/1B1p4/3QPB2/2N5/PPP2PPP/R3K1NR b KQkq - 2 6"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 191,
+    "moves": "d2d4 g8f6 b1c3 d7d5 c1g5 e7e6 e2e4 f8e7 e4e5 f6d7 h2h4 h7h6 g5e7 d8e7 d1g4 e8g8",
+    "fen": "rnb2rk1/pppnqpp1/4p2p/3pP3/3P2QP/2N5/PPP2PP1/R3KBNR w KQ - 2 9"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 196,
+    "moves": "d2d4 e7e6 c2c4 b7b6 g1f3 c8b7 b1c3 f8b4",
+    "fen": "rn1qk1nr/pbpp1ppp/1p2p3/8/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 198,
+    "moves": "d2d4 g8f6 c2c4 e7e6 g2g3 f8b4 c1d2",
+    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq - 2 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 206,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8",
+    "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR w KQ - 1 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 207,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 a2a3",
+    "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N1P3/1P3PPP/R1BQKBNR b KQ - 0 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 211,
+    "moves": "e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4d5 e6d5 c1g5 f8e7 d1d2 e8g8 e1c1 c7c6 f1d3 a7a5",
+    "fen": "rnbq1rk1/1p2bppp/2p2n2/p2p2B1/3P4/2NB4/PPPQ1PPP/2KR2NR w - - 0 9"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 215,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 c7c5",
+    "fen": "rnbqk2r/pp1p1ppp/4pn2/2p5/1bPP4/2N5/PPQ1PPPP/R1B1KBNR w KQkq - 0 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 217,
+    "moves": "g1f3 g8f6 b2b3 d7d5 c1b2 e7e6 e2e3 c7c5 c2c4 b8c6 c4d5 e6d5 f1b5",
+    "fen": "r1bqkb1r/pp3ppp/2n2n2/1Bpp4/8/1P2PN2/PB1P1PPP/RN1QK2R b KQkq - 1 7"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 226,
+    "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 g1e2",
+    "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP2NPPP/R1BQKB1R b KQ - 2 5"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 228,
+    "moves": "e2e4 c7c5 f1e2 b8c6 d2d3 e7e6 f2f4 d7d5 g1f3 f8d6 e1g1 g8e7 e4e5 d6c7 c2c3 e8g8",
+    "fen": "r1bq1rk1/ppb1nppp/2n1p3/2ppP3/5P2/2PP1N2/PP2B1PP/RNBQ1RK1 w - - 1 9"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 232,
+    "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 c8d7 a2a4",
+    "fen": "rn1qkbnr/pp1bpppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4"
+  },
+  {
+    "source": "book/balanced8.pgn",
+    "game": 236,
+    "moves": "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 d2d3 f8b4",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bP5/2NP1N2/PP2PPPP/R1BQKB1R w KQkq - 1 5"
+  },
+  {
+    "source": "experiments/approach/approach-external.pgn",
+    "game": 1,
+    "moves": "d2d4 c7c6 c2c4 g8f6 b1c3 d7d5 h2h3 a7a6 c4c5 e7e5 e2e3 d8c7 f1d3 b8d7 g1e2 a6a5 e2g3 e5e4 d3c2 b7b6 c5b6 d7b6 e1g1 f8d6 g3h5 f6h5 d1h5 c8a6 f1e1 e8g8 b2b3 f7f5",
+    "fen": "r4rk1/2q3pp/bnpb4/p2p1p1Q/3Pp3/1PN1P2P/P1B2PP1/R1B1R1K1 w - - 0 17"
+  },
+  {
+    "source": "experiments/approach/approach-external.pgn",
+    "game": 2,
+    "moves": "d2d4 c7c6 c2c4 g8f6 b1c3 d7d5 h2h3 a7a6 c4c5 e7e5 e2e3 d8c7 f1d3 b8d7 g1e2 a6a5 e1g1 e5e4 d3c2 b7b6 c5b6 d7b6 f2f3 e4f3",
+    "fen": "r1b1kb1r/2q2ppp/1np2n2/p2p4/3P4/2N1Pp1P/PPB1N1P1/R1BQ1RK1 w kq - 0 13"
+  }
+]

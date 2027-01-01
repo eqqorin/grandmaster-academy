@@ -1,0 +1,41 @@
+{
+  "sha256": [
+    "131f7ca237e2072d7b2eaf9167599a40c28900f73e5f4fe867d63e9e91d1e90d",
+    "2219d86ccda37eeafb81e2547d81c9e8ed7147081cd32e6e9c30bdf89bacc44a"
+  ],
+  "nodes": 10000,
+  "defense": {
+    "count": 169,
+    "hits": [
+      153,
+      149
+    ],
+    "signatures_changed": 129,
+    "gained": [
+      "01zRs",
+      "061yF",
+      "02u8i",
+      "00XXM"
+    ],
+    "lost": [
+      "00eix",
+      "01WXF",
+      "01yS4",
+      "01gep",
+      "04aTA",
+      "0ASzV",
+      "03tkj",
+      "01jRL"
+    ]
+  },
+  "other": {
+    "count": 1110,
+    "hits": [
+      1002,
+      1002
+    ],
+    "signatures_changed": 0,
+    "gained": [],
+    "lost": []
+  }
+}

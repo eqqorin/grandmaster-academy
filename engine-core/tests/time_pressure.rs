@@ -41,3 +41,26 @@ fn fallback_never_plays_an_illegal_capture_or_a_move_in_mate() -> Result<(), &'s
     assert_eq!(mate.mate_in, Some(0));
     Ok(())
 }
+
+#[test]
+fn emergency_moves_account_for_hanging_pieces_away_from_the_destination() -> Result<(), &'static str>
+{
+    let stop = AtomicBool::new(false);
+    let mut game = UciSession::default();
+    for (fen, ignored) in [
+        (
+            "r1bqkb1r/p1pppppp/5nn1/3P4/1p2PP2/2N3P1/PPP4P/R1BQKBNR w KQkq - 0 7",
+            "e1f2",
+        ),
+        (
+            "3r1k1r/1QN1pbb1/2N3pp/p1Pp2Pn/3Pp3/4B2q/PP3P1P/2KR2R1 b - - 1 25",
+            "h3h2",
+        ),
+    ] {
+        let r = game.search(fen, &[], 6, 0, 1000, &stop)?;
+        let mv = r.best_move.ok_or("missing fallback")?;
+        assert_ne!(mv, ignored);
+        assert_eq!((r.depth, r.nodes), (0, 0));
+    }
+    Ok(())
+}
