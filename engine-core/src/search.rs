@@ -1451,6 +1451,9 @@ mod tests {
     fn no_null_cutoff_in_pawn_endings_or_stalemate() {
         let mut pawn = Board::from_fen("7k/8/8/8/8/8/4P3/K7 w - -").unwrap();
         let mut state = fresh();
+        // Initialize the actual root as the worker does. Otherwise the
+        // test looks like a capture from an unsolved root at ply one.
+        state.init_evaluation(&pawn);
         state.negamax(&mut pawn, 4, 1, -1001, -1000).unwrap();
         assert!(state.nodes > 2);
         let mut stalemate = Board::from_fen("7k/5K1p/7P/8/8/8/8/7R b - -").unwrap();
