@@ -22,6 +22,8 @@ mod center;
 mod coordination;
 #[cfg(feature = "correction-history")]
 mod correction;
+#[cfg(feature = "king-defense")]
+mod defense;
 #[cfg(feature = "opening-development")]
 mod development;
 #[cfg(any(test, feature = "quiet-discoveries"))]
@@ -253,6 +255,8 @@ struct Search<'a> {
     center_root: bool,
     #[cfg(feature = "quiet-discoveries")]
     discoveries: discovery::Targets,
+    #[cfg(feature = "king-defense")]
+    defense_root: bool,
     minor_root: bool,
     // A speculative push to the sixth rank should not take search time
     // away from active rook moves in the position we actually have.
@@ -472,6 +476,8 @@ impl<'a> Search<'a> {
             center_root: false,
             #[cfg(feature = "quiet-discoveries")]
             discoveries: Default::default(),
+            #[cfg(feature = "king-defense")]
+            defense_root: false,
             minor_root: false,
             pawn_race_root: false,
             table,
@@ -505,6 +511,10 @@ impl<'a> Search<'a> {
         #[cfg(feature = "opening-center")]
         {
             self.center_root = center::applies(b);
+        }
+        #[cfg(feature = "king-defense")]
+        {
+            self.defense_root = defense::applies(b);
         }
         self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
@@ -568,6 +578,10 @@ impl<'a> Search<'a> {
                 #[cfg(feature = "opening-center")]
                 if self.center_root {
                     base += center::adjustment(b);
+                }
+                #[cfg(feature = "king-defense")]
+                if self.defense_root {
+                    base += defense::adjustment(b);
                 }
                 if self.minor_root {
                     base += minor_endings::adjustment(b);

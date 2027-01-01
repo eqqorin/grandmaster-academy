@@ -615,3 +615,34 @@ fn emergency_order_and_table_clear_are_allocation_free() -> Result<(), &'static 
     assert_eq!(search.nodes, 0);
     Ok(())
 }
+
+#[cfg(feature = "king-defense")]
+#[test]
+fn defense_keeps_single_and_multi_pv_allocation_free() -> Result<(), &'static str> {
+    let (mut b, path, _) = position(
+        "r2qkbnr/ppp1p1pp/2n5/1B1pNb2/3Pp3/2P5/PP3PPP/RNBQK2R b KQkq - 1 7",
+        &[],
+    )?;
+    let root = b;
+    for multi in [false, true] {
+        let mut search = Search::new(path.clone(), f64::INFINITY, 1, None, Table::new());
+        let mut roots = Roots::new(&mut b);
+        search.init_evaluation(&b);
+        assert!(search.defense_root);
+        for budget in [1, 100_000] {
+            search.limit = search.nodes + budget;
+            let done = without_allocating(|| {
+                if multi {
+                    search.root_iteration(&mut b, 2, &mut roots)
+                } else {
+                    search.iteration(&mut b, 3, 0).map(|_| ())
+                }
+            });
+            assert_eq!(done.is_some(), budget > 1);
+            assert_eq!(root, b);
+            assert_eq!(path, search.path);
+            assert_eq!(search.extensions, 0);
+        }
+    }
+    Ok(())
+}
