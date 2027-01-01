@@ -1,0 +1,137 @@
+{
+  "pgn": "c471e04b754e5f931bce7589f5eaeaf03f1dff884065e57ceb6217310fae1282",
+  "log": "ae74e8209d6a72913b6fa33e2b1ee82d1dc9959a8f569a412d73a41527db9d2c",
+  "tested": [
+    "49467fc804b64f31027bdb5e6a83f55dd89501778829fcd3d266cffcf46622a7",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "diagnostic": "7d7843d7f3b6f29d8361f39a9b7d0157dc193e8d1f834eb4dfa25725bb058a83",
+  "records": [
+    {
+      "case": {
+        "round": 209,
+        "ply": 27,
+        "fen": "r1bq1rk1/p3bppp/4p1n1/2ppP3/2P5/4BN2/PP2BPPP/R2Q1RK1 w - - 0 14",
+        "legal": 36,
+        "played": "a3",
+        "elapsed_ms": 335.71
+      },
+      "elapsed_choice": "a2a3",
+      "trial": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "cxd5",
+          "score": 6,
+          "pv": "14. cxd5 exd5 15. Bd3 Rb8 16. Rb1 d4 17. Bd2"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 10,
+          "choice": "cxd5",
+          "score": -4,
+          "pv": "14. cxd5 exd5 15. Qc2 d4 16. Rfd1 Be6 17. Bc4 Bxc4"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 13,
+          "choice": "cxd5",
+          "score": -4,
+          "pv": "14. cxd5 exd5 15. Qc2 d4 16. Bd2 Be6 17. b3 a5"
+        }
+      ],
+      "free": {
+        "requested": 240000,
+        "used": 240217,
+        "depth": 19,
+        "choice": "cxd5",
+        "score": -41,
+        "pv": "14. cxd5 exd5 15. Re1 Be6 16. Rc1 d4 17. Bd2 Bxa2"
+      },
+      "checks": [
+        {
+          "requested": 240000,
+          "used": 240168,
+          "depth": 19,
+          "choice": "a3",
+          "score": -179,
+          "pv": "14. a3 d4 15. Bc1 Bb7 16. Re1 Qc7 17. Bd3 Bxf3"
+        },
+        {
+          "requested": 240000,
+          "used": 240182,
+          "depth": 18,
+          "choice": "cxd5",
+          "score": -32,
+          "pv": "14. cxd5 exd5"
+        }
+      ]
+    },
+    {
+      "case": {
+        "round": 214,
+        "ply": 34,
+        "fen": "r3r1k1/1b1n1pb1/p3pBpp/q2pN3/Np1P1P2/3BP3/PP2Q1PP/R4RK1 b - - 0 17",
+        "legal": 32,
+        "played": "b3",
+        "elapsed_ms": 373.31
+      },
+      "elapsed_choice": "b4b3",
+      "trial": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nxf6",
+          "score": -9,
+          "pv": "17...Nxf6 18. Nc5 Qb6 19. Rac1 Ne4 20. Bxe4 dxe4 21. Nxb7"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 11,
+          "choice": "Nxf6",
+          "score": -7,
+          "pv": "17...Nxf6 18. Nc5 Qb6 19. Rac1 Ne4 20. Bxe4 dxe4 21. a3"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 13,
+          "choice": "Nxf6",
+          "score": -14,
+          "pv": "17...Nxf6 18. Nc5 Qb6 19. a3 a5 20. Rac1 Rac8 21. Nxb7"
+        }
+      ],
+      "free": {
+        "requested": 240000,
+        "used": 240265,
+        "depth": 18,
+        "choice": "Nxf6",
+        "score": -203,
+        "pv": "17...Nxf6 18. Nc5"
+      },
+      "checks": [
+        {
+          "requested": 240000,
+          "used": 240255,
+          "depth": 17,
+          "choice": "Nxf6",
+          "score": -184,
+          "pv": "17...Nxf6 18. Nc5"
+        },
+        {
+          "requested": 240000,
+          "used": 240089,
+          "depth": 22,
+          "choice": "b3",
+          "score": -854,
+          "pv": "17...b3 18. Bxg7 Kxg7 19. axb3 Nxe5 20. fxe5 Bc6 21. Nc5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 32,
+  "wins": 0,
+  "draws": 0,
+  "losses": 32,
+  "matches": [
+    {
+      "pgn": "escape-external.pgn",
+      "pgn_sha256": "c471e04b754e5f931bce7589f5eaeaf03f1dff884065e57ceb6217310fae1282",
+      "candidate": "49467fc804b64f31027bdb5e6a83f55dd89501778829fcd3d266cffcf46622a7",
+      "requested_ms": 150,
+      "pairs": 16,
+      "wins": [],
+      "draws": 0,
+      "losses": 32
+    }
+  ]
+}

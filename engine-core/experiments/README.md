@@ -1,10 +1,16 @@
 # Crownforge strength experiments
 
+## January 1, 2027 (UTC)
+
+### [Defending a threatened piece](escapes/README.md)
+
+The combined trial scored 23/40 against default Crownforge and 22½/40 against the previous trial. It lost all 32 games to native Stockfish 19. Two moves with no search [failed the reliability check](escapes/reliability.json). Both [fallback choices](escapes/expired.json) were reproduced. No deployment. The [416 games across builds](escapes/series.json) contain 0 wins, 2 draws and 414 losses. [3,950,382 new exercises](escapes/keys.json) bring the distinct synthetic total to 20,618,080. The continuation book is exhausted. The [new development book](escapes/development.pgn) starts at offset 0 and has 256 openings.
+
 ## December 31, 2026
 
 ### [Rook lifts and queen attacks](lifts/README.md)
 
-The [combined change](lifts/comparison.json) recovered the queen sacrifice at both benchmark budgets but lost another tactic twice. It scored 26/48 against default and lost all 16 games to full native Stockfish 19. The [384 verified games](lifts/series.json) across builds include 0 wins, 2 draws and 382 losses. [80 additional compositions](lifts/certified.json) bring the total to 16,667,698 distinct synthetic exercises. The [first different move in each pair](lifts/gaps.json) gives a new set of early decisions to investigate. No deployment. The next unused offset is 200.
+The [combined change](lifts/comparison.json) recovered the queen sacrifice at both benchmark budgets but lost another tactic twice. It scored 26/48 against default and lost all 16 games to full native Stockfish 19. The [384 verified games](lifts/series.json) across builds include 0 wins, 2 draws and 382 losses. [80 additional compositions](lifts/certified.json) bring the total to 16,667,698 distinct synthetic exercises. The [first different move in each pair](lifts/gaps.json) gives a new set of early decisions to investigate. No deployment. The next unused offset then was 200.
 
 ### [Pawn cover for a king in the center](shelter/README.md)
 
