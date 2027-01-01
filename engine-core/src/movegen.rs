@@ -158,7 +158,27 @@ impl Board {
         }
     }
 
+    /// Stop as soon as the first legal candidate is found. A local copy
+    /// handles pins, castling, en passant and positions already in check.
+    #[inline]
+    pub(crate) fn first_legal(&self) -> Option<Move> {
+        self.find_pseudo(false, |mv| {
+            let mut child = *self;
+            let _ = child.make_move(mv);
+            !child.checked(self.side)
+        })
+    }
+
+    #[inline]
     pub(crate) fn generate(&self, tactical: bool, mut emit: impl FnMut(Move)) {
+        // The always-false predicate compiles to the original full traversal.
+        let _ = self.find_pseudo(tactical, |mv| {
+            emit(mv);
+            false
+        });
+    }
+
+    fn find_pseudo(&self, tactical: bool, mut accept: impl FnMut(Move) -> bool) -> Option<Move> {
         let c = self.side;
         let enemy = 1 - c;
         let occ = self.occupied();
@@ -195,16 +215,19 @@ impl Board {
                     };
                     if kind == P && !(8..56).contains(&to) {
                         for promote in N..=Q {
-                            emit(Move { promote, ..m })
+                            let promotion = Move { promote, ..m };
+                            if accept(promotion) {
+                                return Some(promotion);
+                            }
                         }
-                    } else {
-                        emit(m)
+                    } else if accept(m) {
+                        return Some(m);
                     }
                 }
             }
         }
         if tactical {
-            return;
+            return None;
         }
         // Check the origin and transit here. Destination is checked after moving both pieces.
         let base = c * 56;
@@ -217,16 +240,21 @@ impl Board {
                     && occ & (empty << base) == 0
                     && !self.attacked(base + via, enemy)
                 {
-                    emit(Move {
+                    let castle = Move {
                         from,
                         to: base + dest,
                         kind: K,
                         promote: 0,
-                    })
+                    };
+                    if accept(castle) {
+                        return Some(castle);
+                    }
                 }
             }
         }
+        None
     }
+
     fn children(&mut self, mut visit: impl FnMut(Move, &mut Board)) {
         let parent = *self;
         parent.pseudo_moves(|m| {

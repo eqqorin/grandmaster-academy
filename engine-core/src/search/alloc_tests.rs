@@ -646,3 +646,128 @@ fn defense_keeps_single_and_multi_pv_allocation_free() -> Result<(), &'static st
     }
     Ok(())
 }
+
+#[test]
+fn first_reply_agrees_with_the_full_legal_stream() -> Result<(), &'static str> {
+    fn walk(b: &mut Board, depth: usize) {
+        let original = *b;
+        let mut moves = Buffer::<Move, MAX_MOVES>::new(Move::EMPTY);
+        b.legal_moves(|m| moves.push(m));
+        let first = b.first_legal();
+        assert_eq!(
+            first.map(|m| m.code()),
+            moves.first().map(|m| m.code()),
+            "{original}"
+        );
+        assert_eq!(*b, original);
+        if depth > 0 {
+            for &mv in moves.iter() {
+                let undo = b.make_move(mv);
+                walk(b, depth - 1);
+                b.unmake_move(undo);
+            }
+        }
+    }
+    for fen in [
+        START,
+        "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 2",
+        "4k3/8/8/3pP3/4K3/8/8/8 w - d6 0 2",
+        "K6r/2P5/8/8/8/8/8/4k3 w - - 0 1",
+        "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
+        "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+    ] {
+        let mut b = Board::from_fen(fen)?;
+        without_allocating(|| walk(&mut b, 2));
+    }
+    Ok(())
+}
+
+#[test]
+fn stationary_check_needs_a_second_target() -> Result<(), &'static str> {
+    for (fen, token, expected) in [
+        (
+            "r3k2r/ppnq2pp/2pb1p2/3p1n2/3P4/P2Q1N2/1PPBNPPP/R3R1K1 w kq - 3 14",
+            "e2g3",
+            true,
+        ),
+        (
+            "r3k2r/ppnq2pp/2pb1p2/3p1n2/3P4/P2Q1N2/1PPBNPPP/R3R1K1 w kq - 3 14",
+            "e2f4",
+            false,
+        ),
+        (
+            "r3r1k1/1ppbnppp/p2q1n2/3p4/3P1N2/2PB1P2/PPNQ2PP/R3K2R b KQ - 3 14",
+            "e7g6",
+            true,
+        ),
+        ("7k/8/3q4/8/3N4/8/8/B5K1 w - - 0 1", "d4f5", true),
+        ("7k/8/3p4/8/3N4/8/8/B5K1 w - - 0 1", "d4f5", false),
+        ("7k/4r3/8/4N3/8/8/8/6K1 w - - 0 1", "e5g6", false),
+    ] {
+        let mut b = Board::from_fen(fen)?;
+        let mut candidate = None;
+        b.legal_moves(|mv| {
+            if mv.matches_uci(token) {
+                candidate = Some(mv);
+            }
+        });
+        let mv = candidate.ok_or("missing knight move")?;
+        let _ = b.make_move(mv);
+        assert!(b.in_check());
+        assert_eq!(
+            without_allocating(|| forks::discovered_attack(&b, mv)),
+            expected,
+            "{token}"
+        );
+    }
+    Ok(())
+}
+
+#[cfg(feature = "opening-balance")]
+#[test]
+fn opening_extension_unwinds_on_interruption() -> Result<(), &'static str> {
+    let fen = "r3k2r/ppnq2pp/2pb1p2/3p1n2/3P4/P2Q1N2/1PPBNPPP/R3R1K1 w kq - 3 14";
+    let (mut b, path, _) = position(fen, &[])?;
+    let original = b;
+    let mut roots = Roots::new(&mut b);
+    let index = roots
+        .moves
+        .iter()
+        .position(|m| m.matches_uci("e2g3"))
+        .ok_or("missing knight move")?;
+    roots.moves.swap(0, index);
+    let mv = roots.moves[0];
+    for multi in [false, true] {
+        let mut state = Search::new(path.clone(), f64::INFINITY, 4, None, Table::new());
+        state.init_evaluation(&b);
+        let mut child = b;
+        let _ = child.make_move(mv);
+        assert!(state.extend_discovery(&child, mv, true, 4));
+        #[cfg(not(feature = "quiet-discoveries"))]
+        {
+            assert!(!state.extend_discovery(&child, mv, true, 3));
+            assert!(!state.extend_discovery(&child, mv, false, 4));
+        }
+        state.table.store(TTEntry {
+            zobrist_key: b.key,
+            best_move: mv.code(),
+            halfmove: b.half as u8,
+            depth: 1,
+            score: 0,
+            flag: Flag::Exact,
+        });
+        let done = without_allocating(|| {
+            if multi {
+                state.root_iteration(&mut b, 4, &mut roots)
+            } else {
+                state.iteration(&mut b, 4, 0).map(|_| ())
+            }
+        });
+        assert!(done.is_none());
+        assert_eq!(state.extensions, 0);
+        assert_eq!(state.path, path);
+        assert_eq!(b, original);
+    }
+    Ok(())
+}

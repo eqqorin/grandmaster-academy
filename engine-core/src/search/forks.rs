@@ -13,7 +13,8 @@ pub(super) fn checking_fork(b: &Board, mv: Move) -> bool {
     attacked & enemy[K] != 0 && attacked & (enemy[R] | enemy[Q]) != 0
 }
 
-/// Called after a legal quiet knight move. A stationary slider must
+#[cfg(any(test, feature = "opening-balance"))]
+/// Called after a legal quiet move. A stationary slider must
 /// check the king, and the knight must attack another non-pawn piece.
 /// The extra search determines whether the defender can save both.
 #[inline(always)]

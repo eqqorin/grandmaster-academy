@@ -413,21 +413,6 @@ fn opens_back_rank(b: &Board, child: &Board, mv: Move) -> bool {
     false
 }
 
-fn first_legal(b: &mut Board) -> Option<Move> {
-    let parent = *b;
-    let mut first = None;
-    parent.pseudo_moves(|mv| {
-        if first.is_none() {
-            let undo = b.make_move(mv);
-            if !b.checked(parent.side) {
-                first = Some(mv);
-            }
-            b.unmake_move(undo);
-        }
-    });
-    first
-}
-
 // The regular piece-square tables encourage central activity but can
 // leave a lone major piece giving endless checks without king support.
 // Only guide KQK and KRK. The actual mate still has to be found by search.
@@ -642,7 +627,12 @@ impl<'a> Search<'a> {
         if self.discoveries.contains(mv) {
             return true;
         }
-        depth >= 4 && quiet && forks::discovered_attack(child, mv)
+        #[cfg(feature = "opening-balance")]
+        if self.balance_root && depth >= 4 && quiet && forks::discovered_attack(child, mv) {
+            return true;
+        }
+        let _ = (child, mv, quiet, depth);
+        false
     }
 
     // Evaluate every legal root with a full search window. A PVS fail-low
@@ -899,7 +889,7 @@ impl<'a> Search<'a> {
             return Some(0);
         }
         if b.half >= 100 || dead_position(b) || ply == MAX_PLY {
-            return Some(if first_legal(b).is_none() {
+            return Some(if b.first_legal().is_none() {
                 terminal(b, ply)
             } else if ply == MAX_PLY && b.half < 100 && !dead_position(b) {
                 self.evaluate(b)
@@ -1032,7 +1022,7 @@ impl<'a> Search<'a> {
         };
         if depth <= frontier
             && estimate.is_some_and(|v| v >= beta + margin * i32::from(depth))
-            && (b.free_push() || first_legal(b).is_some())
+            && (b.free_push() || b.first_legal().is_some())
         {
             return Some(beta);
         }
@@ -1051,7 +1041,7 @@ impl<'a> Search<'a> {
             && pass.is_some()
             && self.null_floor.is_none()
             && estimate.is_some_and(|v| v >= beta)
-            && (b.free_push() || first_legal(b).is_some())
+            && (b.free_push() || b.first_legal().is_some())
         {
             let reduction = pass.unwrap_or(NULL_REDUCTION);
             self.null_floor = Some(self.path.len());
@@ -1321,7 +1311,7 @@ impl<'a> Search<'a> {
         let mut best = -INF;
         if !check {
             // A stalemate isn't a stand-pat win, even on a beta cutoff.
-            if !b.free_push() && first_legal(b).is_none() {
+            if !b.free_push() && b.first_legal().is_none() {
                 return Some(0);
             }
             best = self.evaluate(b);
@@ -1526,7 +1516,7 @@ pub(crate) fn ranked_roots(
         let mv = line.mv;
         let mut child = root;
         let _ = child.make_move(mv);
-        let score_cp = if first_legal(&mut child).is_none() {
+        let score_cp = if child.first_legal().is_none() {
             -terminal(&child, 1)
         } else if drawn(&child, &state.path) {
             0
@@ -1763,7 +1753,7 @@ pub(crate) fn worker_search(
     state.init_evaluation(&b);
     let mut completed = 0;
     let mut pv = Variation::new(Move::EMPTY);
-    if let Some(mv) = first_legal(&mut b) {
+    if let Some(mv) = b.first_legal() {
         pv.push(mv);
     }
     let mut score = if pv.is_empty() {
@@ -1868,8 +1858,8 @@ pub(crate) fn worker_search(
 
 /// Rule draws for callers simulating actual games. Checkmate takes priority.
 pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
-    let (mut root, keys, _) = position(fen, history)?;
-    Ok(if first_legal(&mut root).is_none() {
+    let (root, keys, _) = position(fen, history)?;
+    Ok(if root.first_legal().is_none() {
         !root.in_check()
     } else {
         drawn(&root, &keys)
@@ -2222,9 +2212,9 @@ mod tests {
             b.generate(true, |mv| tactical.push(mv.code()));
             assert_eq!(tactical, expected);
             if b.free_push() && !b.in_check() {
-                assert!(first_legal(&mut b).is_some());
+                assert!(b.first_legal().is_some());
             }
-            if first_legal(&mut b).is_none() {
+            if b.first_legal().is_none() {
                 for depth in 0..=3 {
                     assert_eq!(fresh().negamax(&mut b, depth, 1, -1001, -1000), Some(0));
                 }
