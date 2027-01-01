@@ -1,0 +1,251 @@
+{
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": [
+    {
+      "game": 1,
+      "white": true,
+      "checks": [
+        {
+          "fen": "r1b1k2r/p1ppqppp/2p5/2b1P3/8/2P5/P1PBQPPP/R3KB1R w KQkq - 1 11",
+          "ply": 21,
+          "played": "Rd1",
+          "best": "Bf4",
+          "before": -116,
+          "after": -165,
+          "loss": 49,
+          "line": "11. Bf4 O-O",
+          "reply": "11. Rd1 O-O 12. Bf4 a5 13. Qh5 g6 14. Qf3 d5",
+          "nodes": 245504,
+          "moves": "e2e4 e7e5 b1c3 b8c6 g1f3 g8f6 d2d4 e5d4 f3d4 f8b4 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c1d2 d5c3 b2c3 b4c5"
+        },
+        {
+          "fen": "8/p2k1pR1/2p4p/2bb3P/P7/2P5/2P2P2/4K3 w - - 1 28",
+          "ply": 55,
+          "played": "Ke2",
+          "best": "Rh7",
+          "before": -320,
+          "after": -342,
+          "loss": 22,
+          "line": "28. Rh7 Bf8 29. Ke2 Ke7 30. Rh8 Be4 31. a5 Bxc2",
+          "reply": "28. Ke2 Ke7 29. a5 Kf6 30. Rg8 Kf5 31. Kf1 Kf4",
+          "nodes": 375680,
+          "moves": "e2e4 e7e5 b1c3 b8c6 g1f3 g8f6 d2d4 e5d4 f3d4 f8b4 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c1d2 d5c3 b2c3 b4c5 a1d1 e8g8 h2h4 a8b8 h4h5 f8e8 d2f4 h7h6 h1h3 d7d6 h3g3 g8f8 e5d6 e7f6 g3e3 c8a6 e3e8 b8e8 e2e8 f8e8 d6d7 e8d8 f4c7 d8c7 d7d8q f6d8 d1d8 a6f1 d8g8 f1g2 g8g7 g2d5 a2a4 c7d7"
+        }
+      ],
+      "version": "default",
+      "match": "duel"
+    },
+    {
+      "game": 2,
+      "white": false,
+      "checks": [
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+          "ply": 8,
+          "played": "a6",
+          "best": "Nxe4",
+          "before": -25,
+          "after": -175,
+          "loss": 150,
+          "line": "4...Nxe4 5. Re1",
+          "reply": "4...a6 5. Bxc6 dxc6 6. Nxe5 Bc5 7. Nc3 O-O 8. Nf3",
+          "nodes": 70272,
+          "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1"
+        }
+      ],
+      "version": "trial",
+      "match": "duel"
+    },
+    {
+      "game": 3,
+      "white": true,
+      "checks": [
+        {
+          "fen": "r3r2k/p1p3pp/2P3n1/5b2/2BP1p2/4B3/P1P2PPP/R3KR2 w Q - 2 19",
+          "ply": 37,
+          "played": "Bf7",
+          "best": "Kd2",
+          "before": -99,
+          "after": -254,
+          "loss": 155,
+          "line": "19. Kd2 Be4 20. g3 fxe3+ 21. fxe3 Ne7 22. Bd3 Bxc6",
+          "reply": "19. Bf7 Re7 20. Bb3 Be4 21. d5 Bxg2 22. Rg1 Bf3",
+          "nodes": 362432,
+          "moves": "e2e4 e7e5 b1c3 g8f6 g1f3 b8c6 d2d4 e5d4 f3d4 f8b4 d4c6 b7c6 f1d3 d7d5 e4d5 e8g8 d5c6 b4c3 b2c3 f8e8 c1e3 f6g4 d1f3 g4e5 f3e4 f7f5 d3c4 g8h8 e4f4 e5g6 f4d4 d8d4 c3d4 f5f4 h1f1 c8f5"
+        }
+      ],
+      "version": "trial",
+      "match": "duel"
+    },
+    {
+      "game": 4,
+      "white": false,
+      "checks": [
+        {
+          "fen": "r1bqk2r/1p1pnppp/pb3n2/3p2B1/8/2N2N2/PPB2PPP/R2Q1RK1 b kq - 1 13",
+          "ply": 26,
+          "played": "O-O",
+          "best": "d4",
+          "before": -109,
+          "after": -505,
+          "loss": 396,
+          "line": "13...d4 14. Nxd4",
+          "reply": "13...O-O 14. Qd3 Ng6 15. h4 d4 16. Nd5 Nxd5 17. Bxd8",
+          "nodes": 266752,
+          "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8c5 c2c3 f6e4 d2d4 e5d4 c3d4 c5b6 d4d5 c6e7 a4c2 e4f6 d5d6 c7d6 b1c3 d6d5 c1g5"
+        }
+      ],
+      "version": "default",
+      "match": "duel"
+    },
+    {
+      "game": 1,
+      "white": true,
+      "checks": [
+        {
+          "fen": "5rk1/p2qbrp1/Ppnpp2p/1Np1p2n/4P3/2PP1N1P/1PQB1PP1/R4RK1 w - - 3 16",
+          "ply": 31,
+          "played": "Rae1",
+          "best": "Nh2",
+          "before": -63,
+          "after": -124,
+          "loss": 61,
+          "line": "16. Nh2 d5",
+          "reply": "16. Rae1 Rxf3",
+          "nodes": 114240,
+          "moves": "e2e4 c7c5 b1c3 d7d6 g1f3 e7e5 f1c4 f8e7 e1g1 g8f6 d2d3 b8c6 h2h3 e8g8 a2a4 c8e6 c4e6 f7e6 a4a5 h7h6 a5a6 b7b6 c1d2 d8d7 c3b5 f8f7 c2c3 a8f8 d1c2 f6h5"
+        },
+        {
+          "fen": "5rk1/p2q2p1/Ppnpp3/1Np1p1pn/4P3/2PP1P1P/1PQ2P2/4RRK1 w - - 0 19",
+          "ply": 37,
+          "played": "Qa4",
+          "best": "Kh2",
+          "before": -179,
+          "after": -234,
+          "loss": 55,
+          "line": "19. Kh2 Ne7 20. c4 Ng6 21. Qd1 Nh4 22. f4 g6",
+          "reply": "19. Qa4 Ne7",
+          "nodes": 105088,
+          "moves": "e2e4 c7c5 b1c3 d7d6 g1f3 e7e5 f1c4 f8e7 e1g1 g8f6 d2d3 b8c6 h2h3 e8g8 a2a4 c8e6 c4e6 f7e6 a4a5 h7h6 a5a6 b7b6 c1d2 d8d7 c3b5 f8f7 c2c3 a8f8 d1c2 f6h5 a1e1 f7f3 g2f3 e7g5 d2g5 h6g5"
+        },
+        {
+          "fen": "5rk1/p2qn1p1/Pp1pp3/1Np1p1pn/Q3P3/2PP1P1P/1P3P2/4RRK1 w - - 2 20",
+          "ply": 39,
+          "played": "d4",
+          "best": "Kh1",
+          "before": -262,
+          "after": -426,
+          "loss": 164,
+          "line": "20. Kh1 Nf4 21. Kh2 Qe8 22. Rg1 Nxh3 23. Rg3 g4",
+          "reply": "20. d4 Nf4 21. Kh1 Nxh3 22. Qb3 Nf4 23. Rg1 Qe8",
+          "nodes": 174912,
+          "moves": "e2e4 c7c5 b1c3 d7d6 g1f3 e7e5 f1c4 f8e7 e1g1 g8f6 d2d3 b8c6 h2h3 e8g8 a2a4 c8e6 c4e6 f7e6 a4a5 h7h6 a5a6 b7b6 c1d2 d8d7 c3b5 f8f7 c2c3 a8f8 d1c2 f6h5 a1e1 f7f3 g2f3 e7g5 d2g5 h6g5 c2a4 c6e7"
+        }
+      ],
+      "version": "default",
+      "match": "repeat"
+    },
+    {
+      "game": 2,
+      "white": false,
+      "checks": [
+        {
+          "fen": "r1bq1rk1/1p2bppp/p1n2n2/4p3/2B5/3P1N1P/PPP2PP1/RNBQR1K1 b - - 0 9",
+          "ply": 18,
+          "played": "Bd6",
+          "best": "b5",
+          "before": -125,
+          "after": -159,
+          "loss": 34,
+          "line": "9...b5 10. Bb3 Bb7 11. Nc3 Qc7 12. Bg5 Kh8 13. Qe2",
+          "reply": "9...Bd6 10. Bg5 h6 11. Bh4 g5 12. Bg3 Re8 13. Nbd2",
+          "nodes": 125312,
+          "moves": "e2e4 d7d5 e4d5 c7c6 d5c6 b8c6 f1c4 e7e5 d2d3 g8f6 g1f3 f8e7 e1g1 a7a6 f1e1 e8g8 h2h3"
+        }
+      ],
+      "version": "trial",
+      "match": "repeat"
+    },
+    {
+      "game": 3,
+      "white": true,
+      "checks": [
+        {
+          "fen": "rnbq1rk1/pp2bppp/3p4/2pPp3/2B5/2PP1N2/PP3PPP/R1BQ1RK1 w - - 3 10",
+          "ply": 19,
+          "played": "a4",
+          "best": "Re1",
+          "before": -10,
+          "after": -35,
+          "loss": 25,
+          "line": "10. Re1 Nd7",
+          "reply": "10. a4 Bg4",
+          "nodes": 123776,
+          "moves": "e2e4 c7c5 b1c3 d7d6 g1f3 e7e5 f1c4 f8e7 d2d3 b8c6 c3d5 g8f6 c2c3 f6d5 e4d5 c6b8 e1g1 e8g8"
+        },
+        {
+          "fen": "r2q1rk1/pp1nbppp/3p4/2pPp2b/P1B5/2PPBN1P/1P3PP1/R2Q1RK1 w - - 1 13",
+          "ply": 25,
+          "played": "a5",
+          "best": "g4",
+          "before": -94,
+          "after": -183,
+          "loss": 89,
+          "line": "13. g4 Bg6",
+          "reply": "13. a5 f5 14. Qa4 a6 15. Bb3 Bxf3 16. gxf3 f4",
+          "nodes": 14720,
+          "moves": "e2e4 c7c5 b1c3 d7d6 g1f3 e7e5 f1c4 f8e7 d2d3 b8c6 c3d5 g8f6 c2c3 f6d5 e4d5 c6b8 e1g1 e8g8 a2a4 c8g4 c1e3 b8d7 h2h3 g4h5"
+        }
+      ],
+      "version": "trial",
+      "match": "repeat"
+    },
+    {
+      "game": 4,
+      "white": false,
+      "checks": [
+        {
+          "fen": "r2q1rk1/pp3ppp/2nb1n2/4p3/P1B3b1/3P1N2/1PP2PPP/RNBQR1K1 b - - 0 9",
+          "ply": 18,
+          "played": "Nd4",
+          "best": "e4",
+          "before": 10,
+          "after": -73,
+          "loss": 83,
+          "line": "9...e4 10. dxe4",
+          "reply": "9...Nd4 10. Nbd2",
+          "nodes": 85056,
+          "moves": "e2e4 d7d5 e4d5 c7c6 d5c6 b8c6 f1c4 e7e5 d2d3 f8d6 g1f3 g8f6 e1g1 e8g8 f1e1 c8g4 a2a4"
+        },
+        {
+          "fen": "2rqr1k1/pp3pp1/3b1np1/4p1n1/P1B3P1/2PP3P/1P1N1PQ1/R1B1R1K1 b - - 4 17",
+          "ply": 34,
+          "played": "e4",
+          "best": "Bb8",
+          "before": -199,
+          "after": -257,
+          "loss": 58,
+          "line": "17...Bb8 18. Nf1 Ne6 19. Ng3 Re7 20. Ne4 Nxe4 21. Rxe4",
+          "reply": "17...e4 18. h4",
+          "nodes": 100160,
+          "moves": "e2e4 d7d5 e4d5 c7c6 d5c6 b8c6 f1c4 e7e5 d2d3 f8d6 g1f3 g8f6 e1g1 e8g8 f1e1 c8g4 a2a4 c6d4 b1d2 a8c8 h2h3 g4h5 g2g4 h5g6 f3h4 f8e8 h4g6 h7g6 c2c3 d4e6 d1f3 e6g5 f3g2"
+        },
+        {
+          "fen": "2rqr1k1/pp3pp1/3b1np1/6n1/P1B1p1PP/2PP4/1P1N1PQ1/R1B1R1K1 b - - 0 18",
+          "ply": 36,
+          "played": "Ne6",
+          "best": "Ngh7",
+          "before": -278,
+          "after": -385,
+          "loss": 107,
+          "line": "18...Ngh7 19. g5 exd3 20. Rxe8+ Nxe8 21. Qxb7 Bc7 22. Qf3",
+          "reply": "18...Ne6 19. Nxe4 Nxe4 20. Rxe4 Qxh4 21. Kf1 Qf6 22. Be3",
+          "nodes": 110848,
+          "moves": "e2e4 d7d5 e4d5 c7c6 d5c6 b8c6 f1c4 e7e5 d2d3 f8d6 g1f3 g8f6 e1g1 e8g8 f1e1 c8g4 a2a4 c6d4 b1d2 a8c8 h2h3 g4h5 g2g4 h5g6 f3h4 f8e8 h4g6 h7g6 c2c3 d4e6 d1f3 e6g5 f3g2 e5e4 h3h4"
+        }
+      ],
+      "version": "default",
+      "match": "repeat"
+    }
+  ]
+}

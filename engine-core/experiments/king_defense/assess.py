@@ -40,13 +40,13 @@ def development(engines):
     return dict(reference_nodes=1000000,decisions=decisions)
 
 
-def independent(engines):
-    rows=json.loads((HERE/'positions.json').read_text())
+def independent(engines,*,folder=HERE,build_board=board):
+    rows=json.loads((folder/'positions.json').read_text())
     if len(rows)!=64:
         raise ValueError('Expected 64 roots')
     records=[]
     for i,source in enumerate(rows[:48]):
-        b=board(source)
+        b=build_board(source)
         old,new=[result(e,b,20000) for e in engines[:2]]
         r=dict(index=i,default=old,trial=new)
         if old['move']!=new['move']:
@@ -55,7 +55,7 @@ def independent(engines):
         records.append(r)
     for r in records:
         if abs(r.get('reference',{}).get('delta',0))>=50:
-            r['deeper']=grade(engines[2],board(rows[r['index']]),r,1000000)
+            r['deeper']=grade(engines[2],build_board(rows[r['index']]),r,1000000)
     for key in ('reference','deeper'):
         deltas=[r[key]['delta'] for r in records if key in r]
         print(key,len(deltas),Counter((x>0)-(x<0) for x in deltas),sum(deltas),flush=True)

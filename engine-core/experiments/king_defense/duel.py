@@ -10,7 +10,7 @@ from gauntlet import play
 sys.path.insert(0,str(HERE.parent / 'pawn_center'))
 from matches import STOCKFISH, record, validate_search
 
-def run(default, trial, ref, repeat=False):
+def run(default, trial, ref, repeat=False, *, folder=HERE):
     ms = 150 if repeat else 250
     name = 'repeat' if repeat else 'duel'
     hashes=list(map(digest,(default,trial,ref)))
@@ -34,9 +34,9 @@ def run(default, trial, ref, repeat=False):
                    .replace('Crownforge decision replay','Crownforge from move one'))
         print(label,white,g['score'],g['termination'],len(g['search']),
               sum(not n or not d for n,d in g['search']),flush=True)
-    (HERE/(name+'.pgn')).write_text('\n\n'.join(pgn)+'\n')
+    (folder/(name+'.pgn')).write_text('\n\n'.join(pgn)+'\n')
     data=dict(sha256=hashes,settings=settings,milliseconds_per_move=ms,games=games)
-    (HERE/(name+'.json')).write_text(json.dumps(data,separators=(',',':'))+'\n')
+    (folder/(name+'.json')).write_text(json.dumps(data,separators=(',',':'))+'\n')
 
 
 if __name__=='__main__':

@@ -10,10 +10,10 @@ from gauntlet import digest, paired, summarize
 from duel import record, validate_search
 
 
-def match(default,trial):
+def match(default,trial,*,folder=HERE,build_board=board):
     paths=[trial,default]
     cfg=Namespace(binaries=paths,full_reference=False,limit=chess.engine.Limit(nodes=10000))
-    roots=[(i,board(r)) for i,r in enumerate(json.loads((HERE/'positions.json').read_text())) if i>=48]
+    roots=[(i,build_board(r)) for i,r in enumerate(json.loads((folder/'positions.json').read_text())) if i>=48]
     if len(roots)!=16 or digest(default)==digest(trial):
         raise ValueError('Invalid match')
     pgn,rows=[],[]
@@ -32,8 +32,8 @@ def match(default,trial):
     print(summary,flush=True)
     data=dict(sha256=list(map(digest,paths)),nodes=10000,engine_order=['trial','default'],
               rows=rows,summary=summary)
-    (HERE/'pairs.pgn').write_text('\n\n'.join(pgn)+'\n')
-    (HERE/'pairs.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
+    (folder/'pairs.pgn').write_text('\n\n'.join(pgn)+'\n')
+    (folder/'pairs.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
 
 
 if __name__=='__main__':
