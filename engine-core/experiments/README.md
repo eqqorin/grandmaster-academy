@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Learned quiet move order](priority/README.md)
+
+The trial scored 21/40 against firstpass and lost all 24 games to native Stockfish 19. All 1,087 Crownforge turns completed a search. The [full record](priority/all-external.json) is **0 wins, 2 draws and 630 losses** over 316 paired openings. The verified puzzle count remains **32,629,816**. A [separate cache](priority/memo/README.md) was slower. Keep firstpass as the research baseline. The next unused [opening offset](rookrace/development.pgn) is 88. No deployment.
+
 ### [Quiet move evaluation](quietpairs/README.md)
 
 Reject the fitted weights. Held-out scoring loss fell 11.76%, but the candidate scored 12.5/40 against its predecessor. Native Stockfish 19 won all 24 games by checkmate. The [full record](quietpairs/all-external.json) has **0 wins, 2 draws and 606 losses** over 304 paired openings. Training examples added no new puzzles. The verified total stays at **32,629,816**. The next unused [opening offset](rookrace/development.pgn) is 56. Keep firstpass as the research baseline. No deployment.

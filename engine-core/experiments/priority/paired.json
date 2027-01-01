@@ -1,0 +1,68 @@
+{
+  "priority-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 12,
+    "sign_two_sided": 0.00048828125,
+    "total_points": 0.0,
+    "played_both_colors": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "priority-parent": {
+    "won": 6,
+    "drawn": 9,
+    "lost": 5,
+    "sign_two_sided": 1,
+    "total_points": 21.0,
+    "played_both_colors": [
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        6,
+        7,
+        7
+      ]
+    ],
+    "all_pairs": [
+      2,
+      3,
+      9,
+      3,
+      3
+    ],
+    "fully_searched_pairs": [
+      2,
+      3,
+      9,
+      3,
+      3
+    ]
+  }
+}
