@@ -29,3 +29,17 @@ fn converts_a_lone_major_piece_without_a_fifty_move_draw() {
         assert_eq!(history.len() % 2, 1);
     }
 }
+
+#[test]
+fn lone_major_moves_beat_the_draw_clock() -> Result<(), &'static str> {
+    let fen = "7k/8/5K2/8/8/8/8/5Q2 w - -";
+    let won = search(&format!("{fen} 97 50"), &[], 1, 0)?;
+    assert_eq!(won.best_move.as_deref(), Some("f1g1"));
+    assert!(won.score_cp.is_some_and(|v| v > 800));
+    let late = search(&format!("{fen} 98 50"), &[], 1, 0)?;
+    assert_eq!(late.score_cp, Some(0));
+    let defender = search("8/8/8/8/8/8/1R6/k6K b - - 0 1", &[], 1, 0)?;
+    assert_eq!(defender.best_move.as_deref(), Some("a1b2"));
+    assert_eq!(defender.score_cp, Some(0));
+    Ok(())
+}

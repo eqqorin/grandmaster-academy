@@ -151,6 +151,7 @@ struct Search<'a> {
     evaluator: Evaluator,
     // Keep solved scores local to roots with one or two pawns against a king.
     pawn_ending: bool,
+    major_ending: bool,
     table: Table,
     thread_id: u8,
     reserved: u32,
@@ -371,6 +372,7 @@ impl<'a> Search<'a> {
             nnue: Default::default(),
             evaluator: Evaluator::default(),
             pawn_ending: false,
+            major_ending: false,
             table,
             thread_id: 0,
             reserved: 0,
@@ -382,6 +384,14 @@ impl<'a> Search<'a> {
 
     fn init_evaluation(&mut self, b: &Board) {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
+        // A previously repeated position can change the outcome. Leave those
+        // requests with the normal history-aware search.
+        self.major_ending = self.path.is_empty() && crate::major::supported(b);
+        if self.major_ending {
+            for frame in self.frames.iter_mut().take(33) {
+                frame.pv.reserve(32);
+            }
+        }
         let net = crate::nnue::embedded();
         if cfg!(gma_starter_net) {
             if let Some(model) = net {
@@ -567,6 +577,37 @@ impl<'a> Search<'a> {
                 0
             });
         }
+        // Only roots that already had exactly one major piece qualify. A
+        // subsequent capture leaves bare kings and was handled above.
+        // Walk the proof one ply at a time to respect cancellation, node
+        // limits and the requested depth. Report mate only with a full PV.
+        if self.major_ending && ply > 0 {
+            let value = crate::major::probe(b);
+            if value == 0 {
+                return Some(0);
+            }
+            if value == 1 {
+                return Some(terminal(b, ply));
+            }
+            if depth == 0 {
+                let base = if b.pieces[0][Q] | b.pieces[1][Q] != 0 {
+                    1000
+                } else {
+                    550
+                };
+                let score = base - i32::from(value - 1);
+                return Some(if b.occ[b.side].count_ones() == 1 {
+                    -score
+                } else {
+                    score
+                });
+            }
+            if let Some((mv, mut child)) = crate::major::step(b, value) {
+                let score = -self.negamax(&mut child, depth - 1, ply + 1, -beta, -alpha)?;
+                self.set_pv(ply, mv);
+                return Some(score);
+            }
+        }
         // A root capture can enter a solved ending. Check its outcome
         // before pruning or applying a heuristic score to the new material.
         // Keep searching for progress if the root itself was already solved.
@@ -712,6 +753,7 @@ impl<'a> Search<'a> {
                 // Preserve full depth when a bound indicates mate against the root side.
                 let root_bound = if ply & 1 == 0 { alpha } else { -alpha };
                 let reduce = if depth >= 3
+                    && !self.major_ending
                     && root_bound > -MATE_BOUND
                     && legal > 3
                     && candidate.quiet

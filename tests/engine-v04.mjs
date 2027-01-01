@@ -151,3 +151,25 @@ test('choose the winning capture when both king and pawn can take a knight', () 
     assert.ok(lines.some(s => /^cp [1-9]\d* a6b5\b/.test(s)));
   }
 });
+
+test('lone rook and queen respect the last move before a draw', () => {
+  for (const [fen, move, plies, defending] of [
+    ['8/6k1/8/8/8/8/1K6/7r b - - 77 50', 'h1h3', 23, false],
+    ['8/6k1/8/8/8/8/1K6/7r w - - 73 50', 'b2c3', 28, true],
+    ['8/8/8/1k6/5q2/8/2K5/8 b - - 93 50', 'b5c4', 7, false],
+    ['8/8/8/8/5Q2/8/2k5/4K3 b - - 89 50', 'c2d3', 12, true],
+  ]) {
+    const shallow = inspect(fen, [], 1);
+    assert.equal(shallow.bestMove, move);
+    if (defending) assert.equal(shallow.scoreCp, 0);
+    else assert.ok(shallow.scoreCp > 0);
+    const fields = fen.split(' ');
+    fields[4] = String(100 - plies);
+    const full = inspect(fields.join(' '), [], 32);
+    assert.equal(full.bestMove, move);
+    assert.equal(full.mateIn, (defending ? -1 : 1) * Math.ceil(plies / 2));
+    assert.equal(full.pv.length, plies);
+    fields[4] = String(101 - plies);
+    assert.equal(inspect(fields.join(' '), [], 4).scoreCp, 0);
+  }
+});

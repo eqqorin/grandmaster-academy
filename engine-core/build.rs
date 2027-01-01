@@ -2,11 +2,19 @@ use std::{env, fs, path::PathBuf};
 
 mod kpk_gen;
 mod kppk_gen;
+mod major_gen;
+mod major_index;
 
 fn main() {
     println!("cargo:rerun-if-changed=kpk_gen.rs");
     let output = PathBuf::from(env::var_os("OUT_DIR").expect("Cargo build directory"));
     println!("cargo:rerun-if-changed=kppk_gen.rs");
+    println!("cargo:rerun-if-changed=major_index.rs");
+    println!("cargo:rerun-if-changed=major_gen.rs");
+    for (name, queen) in [("krk.bin", false), ("kqk.bin", true)] {
+        fs::write(output.join(name), major_gen::generate(queen))
+            .expect("write lone-major distances");
+    }
     let kpk = kpk_gen::solve();
     let kppk = kppk_gen::pack(&kppk_gen::solve(&kpk));
     fs::write(output.join("kpk.bin"), kpk).expect("write KPK distances");
