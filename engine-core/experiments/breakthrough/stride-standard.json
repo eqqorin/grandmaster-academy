@@ -1,0 +1,23 @@
+{
+  "log_sha256": "67a855e42016e42883112b05f4c8d7fc7a7c8243627960c885a63d6c95445158",
+  "pgn_sha256": "a3ee04a7316b6a03ab9faa6491f50ce8c1a2c069245b213ec6d9d3df0f528254",
+  "wins": 0,
+  "draws": 0,
+  "losses": 2,
+  "clocks": [
+    {
+      "turns": 130,
+      "median_ms": 965.72,
+      "max_ms": 1061.5,
+      "median_depth": 10.0,
+      "zero_depth": 0
+    },
+    {
+      "turns": 131,
+      "median_ms": 1006.65,
+      "max_ms": 1124.08,
+      "median_depth": 19,
+      "zero_depth": 0
+    }
+  ]
+}

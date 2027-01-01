@@ -1,0 +1,79 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 24,
+  "wins": 0,
+  "draws": 1,
+  "losses": 23,
+  "matches": [
+    {
+      "pgn": "finish-reserve-0.pgn",
+      "pgn_sha256": "da97d034fdcca2b59df207f80f90fc8149cccfb05262da0de57e92fb4df17982",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "finish-reserve-1.pgn",
+      "pgn_sha256": "85a49414b13ce9c0427d4f65e07485e8c28f7519cc2ae376abdbeff53388ecac",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 1,
+      "losses": 3
+    },
+    {
+      "pgn": "finish-reserve-2.pgn",
+      "pgn_sha256": "ec0e4e1085cbdea0374995822d5e9a5ed453d1585be9aa577085216a38fc6a64",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "finish-reserve-3.pgn",
+      "pgn_sha256": "88df91dfd3049cf49e5053a13274e35c76d5341caaab02985b61d8a82c1c4096",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "finish-reserve-4.pgn",
+      "pgn_sha256": "0807011136f0165f54e7062f619290a4b08181f43f8a75be4a6d39676b23a0cf",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "pgn": "finish-reserve-5.pgn",
+      "pgn_sha256": "01afcd338c7a748fb4b03ba69dca43fbdd3bd51dd7815eb3e7f043ca6f3f8940",
+      "candidate": "4ed54d52271dbc079f8121c5c2a6a71994878492be759043b54e76addc6eb4f8",
+      "requested_ms": 1000,
+      "pairs": 2,
+      "wins": [],
+      "draws": 0,
+      "losses": 4
+    }
+  ]
+}

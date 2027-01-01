@@ -1,0 +1,17 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -256,0 +257,6 @@
++                // Count flight squares covered by an invading queen. Ignore
++                // pawn-defended squares and queens attacked by a pawn.
++                if kind == Q && rel / 8 >= 4 && p.attacks[1 - c] & (1 << sq) == 0 {
++                    let exposed = mask & ring & !occ & !p.attacks[1 - c];
++                    pressure += 4 * exposed.count_ones() as i32;
++                }
+@@ -525,0 +532,7 @@
++    #[test]
++    fn invading_queen_covers_flight_squares() {
++        let exposed = features("7k/8/8/8/8/7q/5P1P/6K1 w - - 0 1");
++        let covered = features("7k/8/8/8/8/7q/5PPP/6K1 w - - 0 1");
++        assert!(exposed[DANGER] < covered[DANGER]);
++    }
++

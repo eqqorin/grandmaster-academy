@@ -1,0 +1,66 @@
+[
+  {
+    "turn": 41,
+    "fen": "8/P1k5/7p/4R3/3nN1P1/1p6/r4PKP/8 w - - 1 41",
+    "played": "e5e7",
+    "budget": 344576,
+    "results": [
+      {
+        "move": "e5d5",
+        "san": "Rd5",
+        "score": 179,
+        "depth": 10,
+        "nodes": 344576,
+        "line": "41. Rd5 Nc6 42. Rb5 Rxa7 43. Rxb3 Ra2 44. Rb1 Rc2 45. Kg3 Nd4"
+      },
+      {
+        "move": "e4c3",
+        "san": "Nc3",
+        "score": 199,
+        "depth": 12,
+        "nodes": 1200000,
+        "line": "41. Nc3 Rxa7 42. Re4 b2 43. Rxd4 Rb7 44. Nb1 Rb3 45. f4 Kc6 46. f5 Re3"
+      },
+      {
+        "move": "e5d5",
+        "san": "Rd5",
+        "score": 182,
+        "depth": 13,
+        "nodes": 4000000,
+        "line": "41. Rd5 Ne6 42. Rb5 Rxa7 43. Rxb3 Ra2 44. Kg3 Kc6 45. Rb1 Nd4 46. Rc1+ Kd7 47. Rd1 Ra3+ 48. Kf4"
+      }
+    ]
+  },
+  {
+    "turn": 43,
+    "fen": "8/P3R3/2k4p/8/3n2P1/1pN5/5PKP/r7 w - - 5 43",
+    "played": "e7h7",
+    "budget": 408320,
+    "results": [
+      {
+        "move": "e7h7",
+        "san": "Rh7",
+        "score": 203,
+        "depth": 9,
+        "nodes": 408320,
+        "line": "43. Rh7 b2 44. Rxh6+ Kc5 45. Rh7 Kb4 46. Rc7 Rxa7 47. Rxa7 Kxc3"
+      },
+      {
+        "move": "e7h7",
+        "san": "Rh7",
+        "score": 203,
+        "depth": 9,
+        "nodes": 1200000,
+        "line": "43. Rh7 b2 44. Rxh6+ Kc5 45. Rh7 Kb4 46. Rc7 Rxa7 47. Rxa7 Kxc3"
+      },
+      {
+        "move": "h2h3",
+        "san": "h3",
+        "score": 104,
+        "depth": 10,
+        "nodes": 4000000,
+        "line": "43. h3 Kb6 44. Rh7 Nc6 45. Nd5+ Kc5 46. Nf4 Rxa7 47. Rxh6 Ra2 48. Rh7"
+      }
+    ]
+  }
+]

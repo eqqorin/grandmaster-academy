@@ -1,0 +1,115 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -33 +33,2 @@
+-pub const COUNT: usize = DANGER + 1;
++pub const SECOND: usize = DANGER + 1;
++pub const COUNT: usize = SECOND + 1;
+@@ -110,0 +112 @@
++    w[SECOND] = Weight::new(0, 1);
+@@ -208,0 +211,61 @@
++// In simplified races the defender may have to choose between distant passers.
++pub(crate) fn race(b: &Board) -> bool {
++    (b.pieces[0][Q] | b.pieces[1][Q]) == 0
++        && ((b.pieces[0][P] & 0x00ffff0000000000) | (b.pieces[1][P] & 0x0000000000ffff00)) != 0
++}
++pub(crate) fn outside_push(b: &Board, to: usize) -> bool {
++    let c = b.side;
++    if relative(to, c) / 8 < 3 || !race(b) {
++        return false;
++    }
++    let file = FILE_A << (to % 8);
++    let front = ahead(to, c);
++    let them = b.pieces[1 - c][P];
++    (front & (file | adjacent(file)) & them) == 0 && (front & file & b.pieces[c][P]) == 0
++}
++
++fn second(b: &Board, info: Pawns, c: usize) -> i32 {
++    let mut candidates = info.passers[c];
++    if candidates.count_ones() < 2 {
++        return 0;
++    }
++    let advanced = candidates
++        & if c == 0 {
++            0x00ffff0000000000
++        } else {
++            0x0000000000ffff00
++        };
++    if advanced == 0 {
++        return 0;
++    }
++    let occ = b.occ[0] | b.occ[1];
++    let king = b.pieces[1 - c][K].trailing_zeros() as usize;
++    let mut best = 0;
++    while candidates != 0 {
++        let sq = pop(&mut candidates);
++        let rank = relative(sq, c) / 8;
++        if rank < 3 {
++            continue;
++        }
++        let file = FILE_A << (sq % 8);
++        let near = file | adjacent(file);
++        if advanced & !(near | adjacent(near)) == 0 {
++            continue;
++        }
++        let step = forward(1 << sq, c);
++        if step & occ != 0 {
++            continue;
++        }
++        let distance = (king % 8).abs_diff(sq % 8).min(5) as i32;
++        let progress = [0, 0, 0, 18, 31, 48, 59, 0][rank];
++        let behind = file & ahead(sq, 1 - c);
++        let chased = if behind & b.pieces[1 - c][R] != 0 {
++            15
++        } else {
++            0
++        };
++        best = best.max(progress + 5 * distance - chased);
++    }
++    best
++}
++
+@@ -211,0 +275,3 @@
++    if race(b) {
++        emit(SECOND, second(b, p, 0) - second(b, p, 1));
++    }
+@@ -343 +409 @@
+-        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || i >= RING {
++        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || (RING..=DANGER).contains(&i) {
+@@ -345 +411 @@
+-        } else if (PASSED..SHIELD_GAP).contains(&i) {
++        } else if (PASSED..SHIELD_GAP).contains(&i) || i == SECOND {
+@@ -553,0 +620,24 @@
++    }
++}
++
++#[cfg(test)]
++mod race_tests {
++    use super::*;
++    #[test]
++    fn distant_runner_and_obstruction() -> Result<(), &'static str> {
++        let b = Board::from_fen("5k2/P7/8/8/8/8/5P2/2K5 w - - 0 1")?;
++        assert!(outside_push(&b, 29));
++        let blocked = Board::from_fen("5k2/P7/8/6p1/8/8/5P2/2K5 w - - 0 1")?;
++        assert!(!outside_push(&blocked, 29));
++        let fens = [
++            "5k2/P7/8/8/5P2/8/8/2K5 b - - 0 1",
++            "2k5/8/8/5p2/8/8/p7/5K2 w - - 0 1",
++        ];
++        for (c, fen) in fens.iter().enumerate() {
++            let x = Board::from_fen(fen)?;
++            let info = pawn_features(&x, &mut |_, _| {});
++            assert!(second(&x, info, c) > 0);
++            assert_eq!(second(&x, info, 1 - c), 0);
++            assert_eq!(Evaluator::default().evaluate(&x), evaluate(&x));
++        }
++        Ok(())
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -488,0 +489,2 @@
++            } else if mv.kind == P && crate::eval::outside_push(b, mv.to) {
++                250_000
+@@ -681 +683,3 @@
+-            let advanced = mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 });
++            let advanced = mv.kind == P
++                && ((if b.side == 0 { mv.to >= 40 } else { mv.to < 24 })
++                    || crate::eval::outside_push(b, mv.to));

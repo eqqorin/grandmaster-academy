@@ -1,0 +1,63 @@
+{
+  "digests": [
+    "b69524e2a5c02f8eea04e6b3a2900c2ead01fed1d784af1e31c2dc641515763c",
+    "ea67a8855cc48f6358a9ab5b89e7629102d84876560fac629dc3640b34a575e4"
+  ],
+  "compare": {
+    "1": {
+      "rookWin": {
+        "total": 256,
+        "old": 41,
+        "trial": 256,
+        "loss": 0
+      },
+      "rookDraw": {
+        "total": 256,
+        "old": 194,
+        "trial": 256,
+        "loss": 0
+      },
+      "queenWin": {
+        "total": 256,
+        "old": 39,
+        "trial": 256,
+        "loss": 0
+      },
+      "queenDraw": {
+        "total": 256,
+        "old": 155,
+        "trial": 256,
+        "loss": 0
+      }
+    },
+    "4": {
+      "rookWin": {
+        "total": 256,
+        "old": 177,
+        "trial": 256,
+        "loss": 0
+      },
+      "rookDraw": {
+        "total": 256,
+        "old": 197,
+        "trial": 256,
+        "loss": 0
+      },
+      "queenWin": {
+        "total": 256,
+        "old": 111,
+        "trial": 256,
+        "loss": 0
+      },
+      "queenDraw": {
+        "total": 256,
+        "old": 171,
+        "trial": 256,
+        "loss": 0
+      }
+    }
+  },
+  "complete_lines": 1024,
+  "plies": 16456,
+  "slowest": 32
+}
