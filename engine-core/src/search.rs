@@ -293,6 +293,17 @@ fn dead_position(b: &Board) -> bool {
         || (knights == 0 && (bishops & LIGHT == 0 || bishops & !LIGHT == 0))
 }
 
+fn solved_trade(b: &mut Board) -> Option<i32> {
+    if b.half != 0 || (b.occ[0] | b.occ[1]).count_ones() > 4 {
+        return None;
+    }
+    let score = crate::kpk::evaluate(b)?;
+    if b.in_check() && first_legal(b).is_none() {
+        return Some(terminal(b, 1));
+    }
+    Some(score)
+}
+
 fn first_legal(b: &mut Board) -> Option<Move> {
     let parent = *b;
     let mut first = None;
@@ -344,14 +355,39 @@ fn terminal(b: &Board, ply: usize) -> i32 {
     }
 }
 
+// A return to an actual game position can claim a draw only after two
+// earlier visits. Keep two copies for the root and Multi-PV draw checks.
+// The search appends its own path after this prefix, so a loop entirely
+// inside a variation still cuts off on its first return. Null searches
+// ignore the prefix and all earlier moves as before.
+fn compact_history(path: &mut Vec<u64>) {
+    path.sort_unstable();
+    let mut kept = 0;
+    let mut start = 0;
+    while start < path.len() {
+        let key = path[start];
+        let mut end = start + 1;
+        while end < path.len() && path[end] == key {
+            end += 1;
+        }
+        if end - start >= 2 {
+            path[kept..kept + 2].fill(key);
+            kept += 2;
+        }
+        start = end;
+    }
+    path.truncate(kept);
+}
+
 impl<'a> Search<'a> {
     fn new(
-        path: Vec<u64>,
+        mut path: Vec<u64>,
         deadline: f64,
         limit: u64,
         stop: Option<&'a AtomicBool>,
         table: Table,
     ) -> Self {
+        compact_history(&mut path);
         Self {
             stop,
             extensions: 0,
@@ -613,6 +649,14 @@ impl<'a> Search<'a> {
             } else {
                 0
             });
+        }
+        // A root capture can enter a solved ending. Check its outcome
+        // before pruning or applying a heuristic score to the new material.
+        // Keep searching for progress if the root itself was already solved.
+        if ply == 1 && !self.pawn_ending {
+            if let Some(score) = solved_trade(b) {
+                return Some(score);
+            }
         }
         if ply > 0 && self.null_floor.is_none() {
             if let Some(bound) = self.wdl.cutoff(b, key, alpha, beta) {
@@ -1164,7 +1208,7 @@ pub(crate) fn ranked_roots(
         } else if drawn(&child, &state.path) {
             0
         } else {
-            -crate::eval::evaluate(&child)
+            -solved_trade(&mut child).unwrap_or_else(|| crate::eval::evaluate(&child))
         };
         result.lines.push(RootLine {
             mv,
@@ -1396,7 +1440,7 @@ pub(crate) fn worker_search(
     } else {
         state.evaluate(&b)
     };
-    if pv.is_empty() || b.half >= 100 || dead_position(&b) {
+    if pv.is_empty() || drawn(&b, &state.path) {
         if !pv.is_empty() {
             score = 0;
             pv.clear();
@@ -1834,6 +1878,28 @@ mod tests {
     }
 
     #[test]
+    fn game_history_and_search_loops_have_separate_thresholds() -> Result<(), &'static str> {
+        let mut path = vec![15, 0, 21, 15, 2, 8, 9, 9, 9, 0];
+        let capacity = path.capacity();
+        compact_history(&mut path);
+        assert_eq!(path, [0, 0, 9, 9, 15, 15]);
+        assert_eq!(path.capacity(), capacity);
+        let mut b = Board::from_fen("7k/8/8/8/8/8/4Q3/K7 w - -")?;
+        let mut state = Search::new(
+            vec![b.repetition_key()],
+            f64::INFINITY,
+            MAX_NODES,
+            None,
+            Table::new(),
+        );
+        assert!(state.path.is_empty());
+        state.path.push(b.repetition_key());
+        assert_eq!(state.negamax(&mut b, 2, 4, -INF, INF), Some(0));
+        assert_eq!(state.repetitions, 1);
+        Ok(())
+    }
+
+    #[test]
     fn null_probe_clears_ep_and_isolates_history() {
         let ep = Board::from_fen("4k3/8/8/3pP3/8/8/8/4K3 w - d6").unwrap();
         let passed = ep.null_child();
@@ -1878,9 +1944,36 @@ mod tests {
     }
 
     #[test]
+    fn capture_into_solved_ending_distinguishes_two_recaptures() -> Result<(), &'static str> {
+        // Kxb5 draws with the rook pawn. axb5 wins with a b-pawn.
+        let fen = "8/8/p7/kN6/4K3/8/8/8 b - - 0 1";
+        for depth in [1, 4, 8] {
+            let result = search(fen, &[], depth, 0)?;
+            assert_eq!(result.best_move.as_deref(), Some("a6b5"));
+            let roots = search_multi_pv(fen, &[], depth, 0, 16)?;
+            for (mv, win) in [("a6b5", true), ("a5b5", false)] {
+                let line = roots
+                    .lines
+                    .iter()
+                    .find(|r| r.mv.uci() == mv)
+                    .ok_or("Missing line")?;
+                if win {
+                    assert!(line.score_cp > 0);
+                } else {
+                    assert_eq!(line.score_cp, 0);
+                }
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
     fn no_null_cutoff_in_pawn_endings_or_stalemate() {
         let mut pawn = Board::from_fen("7k/8/8/8/8/8/4P3/K7 w - -").unwrap();
         let mut state = fresh();
+        // Initialize the actual root as the worker does. Otherwise the
+        // test looks like a capture from an unsolved root at ply one.
+        state.init_evaluation(&pawn);
         state.negamax(&mut pawn, 4, 1, -1001, -1000).unwrap();
         assert!(state.nodes > 2);
         let mut stalemate = Board::from_fen("7k/5K1p/7P/8/8/8/8/7R b - -").unwrap();

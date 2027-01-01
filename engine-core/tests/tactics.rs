@@ -92,11 +92,13 @@ fn knight_fork_wins_queen_at_depth_four() {
 }
 
 #[test]
-fn twofold_is_a_search_draw_not_an_automatic_root_draw() {
+fn game_history_requires_two_prior_visits() {
     let losing = "7k/8/8/8/8/4q3/8/K7 w - - 8 12";
     let previous = "7k/8/8/8/8/4q3/8/1K6 b - - 5 10";
     assert!(solve(losing, 3).0.score_cp.unwrap() < -800);
     let r = search(losing, &[previous, losing], 3, 0).unwrap();
+    assert!(r.score_cp.is_some_and(|cp| cp < -800));
+    let r = search(losing, &[previous, previous, losing], 3, 0).unwrap();
     assert_eq!(r.best_move.as_deref(), Some("a1b1"));
     assert_eq!(r.score_cp, Some(0));
 
@@ -105,6 +107,9 @@ fn twofold_is_a_search_draw_not_an_automatic_root_draw() {
     let best = solve(winning, 3).0.best_move.unwrap();
     play(&mut repeated, &best);
     let r = search(winning, &[&repeated.to_fen()], 3, 0).unwrap();
+    assert_eq!(r.best_move.as_deref(), Some(best.as_str()));
+    let prior = repeated.to_fen();
+    let r = search(winning, &[&prior, &prior], 3, 0).unwrap();
     assert_ne!(r.best_move, Some(best));
     assert!(r.score_cp.unwrap() > 800);
 }
@@ -127,4 +132,40 @@ fn terminal_positions_and_invalid_input() {
     assert!(search(fen, &[], 0, 0).is_err());
     assert!(search(fen, &[], 65, 0).is_err());
     assert!(search(fen, &["bad history"], 1, 0).is_err());
+}
+
+#[test]
+fn second_visit_cannot_save_mate_but_the_third_can() -> Result<(), &'static str> {
+    use gma_engine::search::search_multi_pv;
+    let mut b = Board::from_fen("7k/8/5KQ1/8/8/8/8/8 w - - 0 1")?;
+    let mut history = Vec::new();
+    for i in 0..2 {
+        for mv in ["g6f5", "h8g8", "f5g6"] {
+            history.push(b.to_fen());
+            play(&mut b, mv);
+        }
+        let past: Vec<_> = history.iter().map(String::as_str).collect();
+        let result = search(&b.to_fen(), &past, 3, 0)?;
+        let lines = search_multi_pv(&b.to_fen(), &past, 3, 0, 2)?;
+        assert_eq!(lines.lines.len(), 2);
+        if i == 0 {
+            assert_eq!(result.mate_in, Some(-1));
+            assert!(lines.lines.iter().all(|line| line.score_cp < -29000));
+        } else {
+            assert_eq!(result.best_move.as_deref(), Some("g8h8"));
+            assert_eq!(result.score_cp, Some(0));
+            assert_eq!(lines.lines[0].score_cp, 0);
+            assert!(lines.lines[1].score_cp < -29000);
+        }
+        history.push(b.to_fen());
+        play(&mut b, "g8h8");
+    }
+    let mut past: Vec<_> = history.iter().map(String::as_str).collect();
+    let fen = b.to_fen();
+    past.push(&fen);
+    let ended = search(&fen, &past, 4, 0)?;
+    assert_eq!(ended.best_move, None);
+    assert_eq!(ended.score_cp, Some(0));
+    assert!(search_multi_pv(&fen, &past, 4, 0, 2)?.lines.is_empty());
+    Ok(())
 }

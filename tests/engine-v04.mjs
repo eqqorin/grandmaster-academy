@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Chess, DEFAULT_POSITION } from '../assets/chess.mjs';
-import { initSync, perft_bench, search_position } from '../src/engine/wasm/gma_engine.js';
+import { initSync, perft_bench, search_position, ranked_variations } from '../src/engine/wasm/gma_engine.js';
 
 const binary = new URL('../src/engine/wasm/gma_engine_bg.wasm', import.meta.url);
 initSync({ module: readFileSync(binary) });
@@ -44,7 +44,8 @@ test('perft and exact tactical results survive the JS boundary', () => {
 test('history, invalid requests and a short time budget', () => {
   const fen = '7k/8/8/8/8/4q3/8/K7 w - - 8 12';
   const history = ['7k/8/8/8/8/4q3/8/1K6 b - - 5 10'];
-  assert.equal(inspect(fen, history, 3).scoreCp, 0);
+  assert.ok(inspect(fen, history, 3).scoreCp < -800);
+  assert.equal(inspect(fen, history.concat(history), 3).scoreCp, 0);
   for (const bad of ['bad', [null], ['invalid'], new Array(1025).fill(fen)]) {
     assert.throws(() => search_position(fen, bad, 4, 10));
   }
@@ -113,5 +114,40 @@ test('two pawns against a bare king preserve sole wins and drawing captures', ()
       assert.equal(result.bestMove, expected);
       assert.equal(result.mateIn, null);
     }
+  }
+});
+
+test('a repeated check still loses until a third visit is possible', () => {
+  const game = new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');
+  const history = [];
+  for (let i = 0; i < 2; ++i) {
+    for (const move of ['Qf5', 'Kg8', 'Qg6+']) {
+      history.push(game.fen());
+      game.move(move);
+    }
+    const result = inspect(game.fen(), history, 3);
+    if (i === 0) assert.equal(result.mateIn, -1);
+    else {
+      assert.equal(result.scoreCp, 0);
+      assert.equal(result.bestMove, 'g8h8');
+    }
+    history.push(game.fen());
+    game.move('Kh8');
+  }
+  assert.ok(game.isThreefoldRepetition());
+  for (const past of [history, [...history, game.fen()]]) {
+    const result = inspect(game.fen(), past, 3);
+    assert.equal(result.bestMove, null);
+    assert.equal(result.scoreCp, 0);
+  }
+});
+
+test('choose the winning capture when both king and pawn can take a knight', () => {
+  const fen = '8/8/p7/kN6/4K3/8/8/8 b - - 0 1';
+  for (const depth of [1, 4, 8]) {
+    assert.equal(inspect(fen, [], depth, 5000).bestMove, 'a6b5');
+    const [, ...lines] = ranked_variations(fen, [], depth, 5000, 1000000).split('\n');
+    assert.ok(lines.some(s => /^cp 0 a5b5\b/.test(s)));
+    assert.ok(lines.some(s => /^cp [1-9]\d* a6b5\b/.test(s)));
   }
 });
