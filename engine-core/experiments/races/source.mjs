@@ -17,11 +17,13 @@ const schedule = new Map([
   ['--pawnnet', ['../pawnnet/', 'pawnnet', 140, 52, 'screen.json', 12, 20]],
   ['--rookrace', ['../rookrace/', 'rookrace', 192, 52, 'screen.json', 12, 20]],
   ['--lanes', ['../rookrace/lanes/', 'lanes', 0, 12, 'screen.json', 12]],
+  ['--firstpass', ['../firstpass/', 'firstpass', 12, 12, 'screen.json', 12]],
 ]);
 const choice = process.argv[2];
 assert(schedule.has(choice) && process.argv.length <= 3);
 export const [directory, prefix, offset, count, testsFile, externalPairs = 8, parentPairs = 0] = schedule.get(choice);
-export const bookFile = choice === '--lanes' ? '../development.pgn'
+export const bookFile = choice === '--firstpass' ? '../rookrace/development.pgn'
+  : choice === '--lanes' ? '../development.pgn'
   : choice === '--storm' ? '../../escapes/development.pgn'
   : ['--dispatch','--levers','--pawnnet','--rookrace'].includes(choice) ? '../escapes/development.pgn'
   : choice ? '../continuation/development.pgn' : 'development.pgn';
