@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Quiet attacks and forced finishes](invasion/README.md)
+
+The ordering trial scored 12 wins, 15 draws and 13 losses internally and lost all 24 games against full native Stockfish 19. The [branch archive](invasion/all-external.json) covers **0 wins, 3 draws and 821 losses** from 412 pairs. A separate mate search gained 103 of 795 archived finishes at 1,024 nodes. The [ledger](invasion/count.json) adds 251 verified problems, for **50,736,034 distinct synthetic exercises**. Keep the default. Start the [next book](invasion/development.pgn) at offset zero.
+
 ### [Four-unit pressure model](pressure/README.md)
 
 The quantized model scored 15 wins, 17 draws and 8 losses against the control at equal nodes. It lost 24/24 to full native Stockfish 19 and had one turn with no search. The [archive](pressure/all-external.json) covers **0 wins, 3 draws and 797 losses** across 400 pairs. We retested puzzles from the existing bank. The total remains **50,735,783 distinct synthetic exercises**. Keep the default. The next unused [development opening](pressure/development.pgn) is offset 32.

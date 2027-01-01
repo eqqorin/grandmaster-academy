@@ -1,0 +1,52 @@
+{
+  "trial": {
+    "binary": "3aeab8b88d57cca768ecfe5b1cdecabb27e53cbfc4eb937b0317ba3aeeee3edb",
+    "wasm": "e6149401675ecb6312e0db18ff3854f4a122cd060ebb462320a7b297658087f9",
+    "wasm_bytes": 1807510,
+    "rust_tests": 79,
+    "clippy_warnings": 0,
+    "perft4": 197281,
+    "bank": 1145,
+    "bank_parity": 1279,
+    "gained": [
+      "00k5U",
+      "00sKJ",
+      "01mvn",
+      "08aqk"
+    ],
+    "lost": [
+      "00eix",
+      "01WXF",
+      "01jRL",
+      "01uH8",
+      "04RyU",
+      "04aTA",
+      "04l2E",
+      "0VkoT"
+    ]
+  },
+  "horizon": {
+    "binary": "e911f48a24b3c0870cc6ceccfbdc594cee989a4394e57f5446545c1b6702b6f3",
+    "wasm": "f089cd6a772b7392e9b7a0109f6c94a7a9403219c2ec1441f1ce18be2f82d5b3",
+    "wasm_bytes": 1770604,
+    "rust_tests": 78,
+    "clippy_warnings": 0,
+    "perft4": 197281,
+    "bank": 1149,
+    "bank_parity": 1279,
+    "gained": [],
+    "lost": []
+  },
+  "guard": {
+    "binary": "d3bca64a1ed08261b5b7277f566b70db093e23160deb02dce97d4ac92dfc6821",
+    "wasm": "ff459e95696931480447a51220a10c4af41c60629daf7effeeb46cc120d1684a",
+    "wasm_bytes": 1770879,
+    "rust_tests": 78,
+    "clippy_warnings": 0,
+    "perft4": 197281,
+    "bank": 1149,
+    "bank_parity": 1279,
+    "gained": [],
+    "lost": []
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "positions": 1279,
+  "quiet": 279,
+  "budgets": [
+    {
+      "nodes": 10000,
+      "score": [
+        1149,
+        1145
+      ],
+      "quiet": [
+        207,
+        203
+      ],
+      "gained": [
+        "00k5U",
+        "00sKJ",
+        "01mvn",
+        "08aqk"
+      ],
+      "lost": [
+        "00eix",
+        "01WXF",
+        "01jRL",
+        "01uH8",
+        "04RyU",
+        "04aTA",
+        "04l2E",
+        "0VkoT"
+      ],
+      "quiet_gains": [
+        "08aqk"
+      ],
+      "quiet_losses": [
+        "01WXF",
+        "01jRL",
+        "01uH8",
+        "04aTA",
+        "04l2E"
+      ]
+    },
+    {
+      "nodes": 60000,
+      "score": [
+        1198,
+        1196
+      ],
+      "quiet": [
+        237,
+        239
+      ],
+      "gained": [
+        "00iQC",
+        "00vZ1",
+        "04F9F",
+        "04TQD",
+        "05SOm"
+      ],
+      "lost": [
+        "00eYd",
+        "00iXO",
+        "00p5I",
+        "08lNe",
+        "09KIV",
+        "0AlyW",
+        "0I6iW"
+      ],
+      "quiet_gains": [
+        "00iQC",
+        "00vZ1",
+        "04F9F",
+        "04TQD"
+      ],
+      "quiet_losses": [
+        "08lNe",
+        "0I6iW"
+      ]
+    }
+  ]
+}

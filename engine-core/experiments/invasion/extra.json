@@ -1,0 +1,43 @@
+{
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "prior": "3187c7b198c1657674c86cec358ba8e9835d5eaca7ebd41256c2cd5315a3d904",
+  "current": "63fb5bae03f28613fb895773d3100aa20cfd027423d9233ea9c7a62c841bd753",
+  "lines": [
+    {
+      "round": 1,
+      "ply": 40,
+      "search": {
+        "requested": 1200000,
+        "used": 1200593,
+        "depth": 21,
+        "choice": "exf3",
+        "score": 330,
+        "pv": "20...exf3 21. Ba6"
+      }
+    },
+    {
+      "round": 5,
+      "ply": 43,
+      "search": {
+        "requested": 1200000,
+        "used": 1200164,
+        "depth": 22,
+        "choice": "Kc2",
+        "score": -3,
+        "pv": "22. Kc2 Nd7"
+      }
+    },
+    {
+      "round": 6,
+      "ply": 43,
+      "search": {
+        "requested": 1200000,
+        "used": 1200072,
+        "depth": 17,
+        "choice": "Nxf8",
+        "score": -519,
+        "pv": "22. Nxf8 Qxf8"
+      }
+    }
+  ]
+}

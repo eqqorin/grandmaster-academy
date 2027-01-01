@@ -1,0 +1,40 @@
+{
+  "groups": {
+    "keys": {
+      "generated": 1048576,
+      "screened": 453857,
+      "unique": 110,
+      "defenses": 646,
+      "other_first_moves": 3343,
+      "sha256": "d592aecb1d24704bbeb17cdf544c3b32a3b8bb5c8f3d6e169a3a0feb085d85f7"
+    },
+    "reserve": {
+      "generated": 1048576,
+      "screened": 453720,
+      "unique": 123,
+      "defenses": 761,
+      "other_first_moves": 3758,
+      "sha256": "a999d958263b9498b44c7a383ecec10876875fcec0f38723b4e16c5d12f2f5d2"
+    },
+    "queen": {
+      "generated": 1048576,
+      "screened": 391529,
+      "unique": 18,
+      "defenses": 129,
+      "other_first_moves": 543,
+      "sha256": "8166a70b1c59d07384614c52173cdf1b6df823e51e15290fbf2616d15d89264a"
+    }
+  },
+  "added": {
+    "generated": 3145728,
+    "screened": 1299106,
+    "unique": 251,
+    "defenses": 1536,
+    "other_first_moves": 7644
+  },
+  "prior": 50735783,
+  "prior_readme": "a362cfea049830d6094f265bccbb6f336db981d380338b7fc5f91dbe007c528d",
+  "total_unique": 50736034,
+  "native_tests": 2220,
+  "reported_native_nodes": 3700283
+}

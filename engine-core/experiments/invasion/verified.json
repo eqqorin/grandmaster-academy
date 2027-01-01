@@ -1,0 +1,29 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 24,
+  "wins": 0,
+  "draws": 0,
+  "losses": 24,
+  "matches": [
+    {
+      "pgn": "invasion-external.pgn",
+      "pgn_sha256": "9ab87daa6120f68199caa59e33c0a0e1e54d0c9bc70118a903b0aacd3d9adf0d",
+      "candidate": "3aeab8b88d57cca768ecfe5b1cdecabb27e53cbfc4eb937b0317ba3aeeee3edb",
+      "requested_ms": 250,
+      "pairs": 12,
+      "wins": [],
+      "draws": 0,
+      "losses": 24
+    }
+  ]
+}

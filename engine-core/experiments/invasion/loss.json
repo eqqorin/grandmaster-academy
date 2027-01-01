@@ -1,0 +1,118 @@
+{
+  "checked": 304,
+  "flagged": 5,
+  "confirmed": 4,
+  "quiet": 2,
+  "recovered": [
+    0,
+    0,
+    0
+  ],
+  "rows": [
+    {
+      "game": 6,
+      "ply": 20,
+      "played": "b6",
+      "alternative": "Rb8",
+      "quiet": true,
+      "fast": [
+        -52,
+        -178
+      ],
+      "deep": [
+        -66,
+        -181
+      ],
+      "confirmed": false,
+      "choices": [
+        "b6",
+        "b6",
+        "b6"
+      ]
+    },
+    {
+      "game": 9,
+      "ply": 21,
+      "played": "Bxh6",
+      "alternative": "h3",
+      "quiet": true,
+      "fast": [
+        12,
+        -93
+      ],
+      "deep": [
+        0,
+        -121
+      ],
+      "confirmed": true,
+      "choices": [
+        "Rd1",
+        "Rd1",
+        "Rd1"
+      ]
+    },
+    {
+      "game": 10,
+      "ply": 18,
+      "played": "Ba5",
+      "alternative": "Bxd2+",
+      "quiet": false,
+      "fast": [
+        -34,
+        -197
+      ],
+      "deep": [
+        -8,
+        -200
+      ],
+      "confirmed": true,
+      "choices": [
+        "Qe7",
+        "a5",
+        "Qe7"
+      ]
+    },
+    {
+      "game": 19,
+      "ply": 40,
+      "played": "Re8",
+      "alternative": "Nxe2+",
+      "quiet": false,
+      "fast": [
+        -43,
+        -162
+      ],
+      "deep": [
+        -41,
+        -161
+      ],
+      "confirmed": true,
+      "choices": [
+        "Re8",
+        "Re8",
+        "Re8"
+      ]
+    },
+    {
+      "game": 23,
+      "ply": 18,
+      "played": "d5",
+      "alternative": "d6",
+      "quiet": true,
+      "fast": [
+        -22,
+        -192
+      ],
+      "deep": [
+        -4,
+        -208
+      ],
+      "confirmed": true,
+      "choices": [
+        "d5",
+        "h6",
+        "d5"
+      ]
+    }
+  ]
+}
