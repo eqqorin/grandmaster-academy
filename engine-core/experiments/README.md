@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Queen capture extension](raids/README.md)
+
+The candidate scored 19/40 against firstpass. Only one opening pair produced different move sequences. Native Stockfish 19 won all 24 games by checkmate. The [full record](raids/all-external.json) has **0 wins, 2 draws and 654 losses** over 328 opening pairs. The verified puzzle count remains **32,629,816**. The next unused [opening offset](rookrace/development.pgn) is 120. Keep the original control. No deployment.
+
 ### [Learned quiet move order](priority/README.md)
 
 The trial scored 21/40 against firstpass and lost all 24 games to native Stockfish 19. All 1,087 Crownforge turns completed a search. The [full record](priority/all-external.json) is **0 wins, 2 draws and 630 losses** over 316 paired openings. The verified puzzle count remains **32,629,816**. A [separate cache](priority/memo/README.md) was slower. Keep firstpass as the research baseline. The next unused [opening offset](rookrace/development.pgn) is 88. No deployment.

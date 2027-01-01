@@ -1,0 +1,24 @@
+{
+  "raids-external": {
+    "pgn": "0fa7dd3b57e657c3abe2ddb637bc3d184c5ac83cbddebab1663175f733a3c964",
+    "games": 24,
+    "plies": 2440,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "raids-parent": {
+    "pgn": "079a5808c2631fe228b970bfca935ca5791350cf6a5fbd9f454e153ebcd3c464",
+    "games": 40,
+    "plies": 6231,
+    "totals": [
+      13,
+      16,
+      11
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}
