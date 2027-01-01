@@ -29,14 +29,18 @@ def confirm(paths):
             if b.fen()!=r['fen']:
                 raise ValueError('Position mismatch')
             move=result(default,b,1)
-            if move!=result(trial,b,1) or move['depth']:
+            # The root static score can differ under king-defense even when
+            # no iteration completes. Preserve both scores for WASM parity.
+            experimental=result(trial,b,1)
+            same=all(move[k]==experimental[k] for k in ('depth','pv','move','san','nodes'))
+            if not same or move['depth']:
                 raise ValueError('Expected identical emergency choices')
             name=move['san']
             score=r['reference'].get(name)
             if score is None:
                 cp,line=analyze(ref,b,300000,b.parse_san(name))
                 score=dict(cp=cp,line=b.variation_san(line[:10]))
-            record=dict(index=i,final=move,reference=score)
+            record=dict(index=i,final=move,experimental=experimental,reference=score)
             if i<6:
                 for step in baseline[i]['searches'][1:]:
                     if result(default,b,step['budget'])!=step['new']:

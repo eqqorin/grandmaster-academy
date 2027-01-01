@@ -75,7 +75,9 @@ if (final) {
     assert.equal(i,entry.index);
     const source=i<6?base.cases[i]:roots[i+42];
     assert.deepEqual([r.fen,r.moves],[source.fen,source.moves]);
-    for (const label of ['default','trial']) verify(label,r,1,entry.final);
+    assert.equal(entry.final.move,entry.experimental.move);
+    verify('default',r,1,entry.final);
+    verify('trial',r,1,entry.experimental);
     for (const choice of r.choices) line(r.fen,r.reference[choice.san],choice.san);
     line(r.fen,entry.reference,entry.final.san);
     if (i>=6) {
@@ -85,6 +87,22 @@ if (final) {
   }
   assert.equal(confirmed.rows[2].final.san,'Rc8');
   console.log({better,worse,same});
+  const interrupted=json('interruptions');
+  assert.deepEqual(interrupted.sha256,[prior,confirmed.sha256[0]]);
+  const seen=new Set();
+  let hits=0;
+  for (const [,fen,solution,,theme] of json('../../../assets/problems')) {
+    if (theme==='mateIn1'||seen.has(fen)) continue;
+    seen.add(fen);
+    const v=browser.default.search_worker(fen,[],64,10000,1,0,false,'',undefined,false,0);
+    assert.equal(v.depth,0);
+    assert.equal(v.nodes,1);
+    assert.equal(v.pv.length,1);
+    if (v.bestMove===solution[0]) hits++;
+  }
+  assert.equal(seen.size,interrupted.count);
+  assert.equal(hits,interrupted.final);
+  console.log({interrupted:seen.size,hits});
 }
 const clocks=json(final?'repeat_clock':'short_clock');
 assert.deepEqual(clocks.sha256,final?[prior,confirmed.sha256[0]]:base.sha256);
