@@ -221,3 +221,22 @@ fn interrupted_back_rank_search_preserves_state_without_allocating() -> Result<(
     assert_eq!(board, root);
     Ok(())
 }
+
+#[test]
+fn blockade_search_restores_board_without_allocating() -> Result<(), &'static str> {
+    let mut board = Board::from_fen("5rk1/2b2b1p/2p5/p4p2/8/2P1B2P/3N1PP1/4R1K1 w - - 0 24")?;
+    let root = board;
+    let mut state = Search::new(
+        Default::default(),
+        f64::INFINITY,
+        20_000,
+        None,
+        Table::new(),
+    );
+    state.init_evaluation(&board);
+    assert!(state.blockade_root);
+    let done = without_allocating(|| state.negamax(&mut board, 2, 0, -INF, INF));
+    assert!(done.is_some());
+    assert_eq!(board, root);
+    Ok(())
+}

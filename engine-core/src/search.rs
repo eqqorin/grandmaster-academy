@@ -15,6 +15,7 @@ use std::sync::{
 };
 
 mod back_rank;
+mod blockade;
 #[cfg(feature = "correction-history")]
 mod correction;
 mod forks;
@@ -231,6 +232,7 @@ struct Search<'a> {
     // displace a full iteration of the main search.
     rook_root: bool,
     back_rank_root: bool,
+    blockade_root: bool,
     // A speculative push to the sixth rank should not take search time
     // away from active rook moves in the position we actually have.
     pawn_race_root: bool,
@@ -440,6 +442,7 @@ impl<'a> Search<'a> {
             pawn_ending: false,
             rook_root: false,
             back_rank_root: false,
+            blockade_root: false,
             pawn_race_root: false,
             table,
             #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
@@ -458,6 +461,7 @@ impl<'a> Search<'a> {
 
     fn init_evaluation(&mut self, b: &Board) {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
+        self.blockade_root = blockade::applies(b);
         self.back_rank_root = back_rank::applies(b);
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
         self.pawn_race_root = self.rook_root && rook_endings::on_sixth(b);
@@ -508,7 +512,10 @@ impl<'a> Search<'a> {
         drive_to_edge(b)
             .or_else(|| self.nnue.score(b))
             .unwrap_or_else(|| {
-                let base = self.evaluator.search_score(b);
+                let mut base = self.evaluator.search_score(b);
+                if self.blockade_root {
+                    base += blockade::adjustment(b);
+                }
                 #[cfg(gma_residual)]
                 if base.abs() <= 700 {
                     // Half gain selected on disjoint validation openings.

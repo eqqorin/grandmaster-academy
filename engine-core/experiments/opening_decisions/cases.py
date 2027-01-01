@@ -27,7 +27,7 @@ def applies(board):
     return False
 
 
-def examples():
+def examples(selector=applies):
     def key(fen):
         return ' '.join(fen.split()[:4])
     seen = {key(r[1]) for r in json.loads((CORE.parent / 'assets/problems.json').read_text())}
@@ -46,7 +46,7 @@ def examples():
                 board = game.board()
                 for move in game.mainline_moves():
                     board.push(move)
-                    if not applies(board) or board.legal_moves.count() < 2:
+                    if not selector(board) or board.legal_moves.count() < 2:
                         continue
                     k = key(board.fen())
                     if k not in seen:
@@ -58,10 +58,10 @@ def examples():
     return positions[:100]
 
 
-def sample(paths, ref, nodes):
+def sample(paths, ref, nodes, selector=applies):
     if digest(ref) != STOCKFISH:
         raise ValueError('Expected Stockfish 19')
-    rows = examples()
+    rows = examples(selector)
     changed = 0
     with ExitStack() as stack:
         a, b, sf = [stack.enter_context(chess.engine.SimpleEngine.popen_uci(str(p.resolve())))
