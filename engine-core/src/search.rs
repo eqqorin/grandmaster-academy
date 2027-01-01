@@ -11,6 +11,8 @@ use std::sync::{
     LazyLock,
 };
 
+mod emergency;
+
 pub const ENGINE_ID: &str = env!("GMA_ENGINE_ID");
 const NULL_REDUCTION: u8 = 3;
 const MAX_EXTENSIONS: u8 = 8;
@@ -147,6 +149,8 @@ struct Search<'a> {
     null_floor: Option<usize>,
     nnue: crate::nnue::Stack<'a>,
     evaluator: Evaluator,
+    // Keep solved scores local to a three-piece pawn root.
+    pawn_ending: bool,
     table: Table,
     thread_id: u8,
     reserved: u32,
@@ -230,9 +234,7 @@ impl Board {
 
     /// Force this particular first capture, including EP or underpromotion.
     pub(crate) fn exchange(&self, mv: Move, captured: usize) -> i32 {
-        let mut child = *self;
-        let _ = child.make_move(mv);
-        VALUE[captured] + promotion_gain(mv) - child.see(mv.to)
+        self.swap_score(mv, captured)
     }
 
     fn null_child(&self) -> Self {
@@ -332,6 +334,7 @@ impl<'a> Search<'a> {
             repetitions: 0,
             nnue: Default::default(),
             evaluator: Evaluator::default(),
+            pawn_ending: false,
             table,
             thread_id: 0,
             reserved: 0,
@@ -342,6 +345,7 @@ impl<'a> Search<'a> {
     }
 
     fn init_evaluation(&mut self, b: &Board) {
+        self.pawn_ending = crate::kpk::evaluate(b).is_some();
         let net = crate::nnue::embedded();
         if cfg!(gma_starter_net) {
             if let Some(model) = net {
@@ -363,6 +367,11 @@ impl<'a> Search<'a> {
     }
 
     fn evaluate(&mut self, b: &Board) -> i32 {
+        if self.pawn_ending {
+            if let Some(score) = crate::kpk::evaluate(b) {
+                return score;
+            }
+        }
         drive_to_edge(b)
             .or_else(|| self.nnue.score(b))
             .unwrap_or_else(|| self.evaluator.evaluate(b))
@@ -622,25 +631,28 @@ impl<'a> Search<'a> {
         let mut best_move = 0;
         self.frames[ply].quiets.clear();
         let mut legal = 0usize;
+        let mut quiet_checks = None;
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
             let mv = candidate.mv;
-            let undo = self.nnue.make_move(b, mv);
-            if b.checked(1 - b.side) {
-                self.nnue.unmake_move(b, undo);
-                continue;
-            }
-            let advanced = mv.kind == P && (if b.side == 1 { mv.to >= 40 } else { mv.to < 24 });
-            if selective
+            let advanced = mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 });
+            let trim = selective
                 && depth <= 3
                 && best > -MATE_BOUND
                 && candidate.quiet
                 && candidate.priority < 200_000
                 && !advanced
                 && (self.frames[ply].quiets.len() >= 3 + usize::from(depth).pow(2)
-                    || estimate.is_some_and(|v| v + 140 * i32::from(depth) < alpha))
-                && !b.in_check()
+                    || estimate.is_some_and(|v| v + 140 * i32::from(depth) < alpha));
+            if trim
+                && !quiet_checks
+                    .get_or_insert_with(|| crate::movegen::QuietChecks::new(b))
+                    .possible(mv)
             {
+                continue;
+            }
+            let undo = self.nnue.make_move(b, mv);
+            if b.checked(1 - b.side) || (trim && !b.in_check()) {
                 self.nnue.unmake_move(b, undo);
                 continue;
             }
@@ -652,7 +664,10 @@ impl<'a> Search<'a> {
                 if legal == 1 {
                     return Some(-self.negamax(b, next, ply + 1, -beta, -alpha)?);
                 }
+                // Preserve full depth when a bound indicates mate against the root side.
+                let root_bound = if ply & 1 == 0 { alpha } else { -alpha };
                 let reduce = if depth >= 3
+                    && root_bound > -MATE_BOUND
                     && legal > 3
                     && candidate.quiet
                     && !check
@@ -1041,7 +1056,10 @@ pub(crate) fn worker_search(
     state.wdl = WdlCache::parse(worker.wdl);
     state.init_evaluation(&b);
     let mut completed = 0;
-    let mut pv: Vec<String> = first_legal(&mut b).map(|m| m.uci()).into_iter().collect();
+    let mut pv: Vec<String> = emergency::select(&mut b)
+        .map(|m| m.uci())
+        .into_iter()
+        .collect();
     let mut score = if pv.is_empty() {
         terminal(&b, 0)
     } else {
@@ -1103,6 +1121,40 @@ pub(crate) fn worker_search(
         depth: completed,
         engine_id: ENGINE_ID,
     })
+}
+
+/// Rule draws for callers simulating actual games. Checkmate takes priority.
+pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
+    let (mut root, keys, _) = position(fen, history)?;
+    Ok(if first_legal(&mut root).is_none() {
+        !root.in_check()
+    } else {
+        drawn(&root, &keys)
+    })
+}
+
+/// Use the same full-window move scores as Multi-PV, with a fixed node ceiling.
+pub(crate) fn diagnostic_lines(
+    b: &Board,
+    depth: u8,
+) -> Result<Vec<(i32, Vec<Move>)>, &'static str> {
+    if drawn(b, &[]) || b.checked(1 - b.side) {
+        return Err("Invalid or drawn position");
+    }
+    let mut state = Search::new(Vec::new(), f64::INFINITY, 80_000, None, Table::new());
+    state.init_evaluation(b);
+    let mut root = *b;
+    let mut lines = state
+        .root_iteration(&mut root, depth)
+        .ok_or("Diagnostic node budget exceeded")?;
+    if lines.is_empty() {
+        return Err("No legal moves");
+    }
+    lines.sort_by_key(|line| (-line.score_cp, line.mv.code()));
+    Ok(lines
+        .into_iter()
+        .map(|line| (line.score_cp, line.pv))
+        .collect())
 }
 
 #[cfg(test)]
@@ -1280,6 +1332,26 @@ mod tests {
     }
 
     #[test]
+    fn exact_pawn_scores_are_local_to_the_solved_ending() {
+        let ending = Board::from_fen("8/4k3/8/4K3/4P3/8/8/8 w - -").unwrap();
+        let race = Board::from_fen("8/8/4kpp1/8/5PP1/6K1/8/8 b - - 2 52").unwrap();
+        let mut state = fresh();
+        state.init_evaluation(&ending);
+        assert!(state.pawn_ending);
+        assert_eq!(state.evaluate(&ending), 0);
+        let mut racing = fresh();
+        racing.init_evaluation(&race);
+        assert!(!racing.pawn_ending);
+        assert_eq!(
+            racing.evaluate(&race),
+            racing
+                .nnue
+                .score(&race)
+                .unwrap_or_else(|| crate::eval::evaluate(&race))
+        );
+    }
+
+    #[test]
     fn no_null_cutoff_in_pawn_endings_or_stalemate() {
         let mut pawn = Board::from_fen("7k/8/8/8/8/8/4P3/K7 w - -").unwrap();
         let mut state = fresh();
@@ -1338,37 +1410,4 @@ mod tests {
             assert!(state.frames[0].pv.len() >= effective_depth as usize);
         }
     }
-}
-/// Rule draws for callers simulating actual games. Checkmate takes priority.
-pub fn is_draw(fen: &str, history: &[&str]) -> Result<bool, &'static str> {
-    let (mut root, keys, _) = position(fen, history)?;
-    Ok(if first_legal(&mut root).is_none() {
-        !root.in_check()
-    } else {
-        drawn(&root, &keys)
-    })
-}
-
-/// Use the same full-window move scores as Multi-PV, with a fixed node ceiling.
-pub(crate) fn diagnostic_lines(
-    b: &Board,
-    depth: u8,
-) -> Result<Vec<(i32, Vec<Move>)>, &'static str> {
-    if drawn(b, &[]) || b.checked(1 - b.side) {
-        return Err("Invalid or drawn position");
-    }
-    let mut state = Search::new(Vec::new(), f64::INFINITY, 80_000, None, Table::new());
-    state.init_evaluation(b);
-    let mut root = *b;
-    let mut lines = state
-        .root_iteration(&mut root, depth)
-        .ok_or("Diagnostic node budget exceeded")?;
-    if lines.is_empty() {
-        return Err("No legal moves");
-    }
-    lines.sort_by_key(|line| (-line.score_cp, line.mv.code()));
-    Ok(lines
-        .into_iter()
-        .map(|line| (line.score_cp, line.pv))
-        .collect())
 }

@@ -2,6 +2,8 @@ mod board;
 pub mod book;
 pub mod eval;
 pub mod explain;
+mod kpk;
+mod escapes;
 mod make_move;
 mod movegen;
 pub mod nnue;

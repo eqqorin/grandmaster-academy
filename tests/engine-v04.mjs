@@ -71,3 +71,14 @@ test('compare legal counts and replay every PV on 96 deterministic game position
     }
   }
 });
+
+test('one-ply pawn endings preserve the only win and the only drawing defense', () => {
+  for (const [fen, expected] of [
+    ['8/8/7p/3k4/8/8/2K5/8 b - - 0 1', 'd5e4'],
+    ['8/8/8/1k6/4K3/2p5/8/8 w - - 0 1', 'e4d3'],
+  ]) {
+    const result = inspect(fen, [], 1);
+    assert.equal(result.bestMove, expected);
+    assert.equal(result.mateIn, null);
+  }
+});
