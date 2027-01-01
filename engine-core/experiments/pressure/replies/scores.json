@@ -1,0 +1,63 @@
+[
+  {
+    "round": 1,
+    "target": 34,
+    "scores": {
+      "g4": 566,
+      "Nd3": 66,
+      "c4": 370
+    }
+  },
+  {
+    "round": 1,
+    "target": 40,
+    "scores": {
+      "Rxh3": 893,
+      "gxf3": 923
+    }
+  },
+  {
+    "round": 5,
+    "target": 43,
+    "scores": {
+      "b6": 270,
+      "g5": 19,
+      "Qd4": 43,
+      "Rc1": 24
+    }
+  },
+  {
+    "round": 5,
+    "target": 47,
+    "scores": {
+      "Qd4": 30,
+      "Qh7": -647,
+      "Qf5": 44,
+      "Rh7": -33
+    }
+  },
+  {
+    "round": 6,
+    "target": 43,
+    "scores": {
+      "Bd5": 187,
+      "Qh8+": -3
+    }
+  },
+  {
+    "round": 6,
+    "target": 45,
+    "scores": {
+      "Qh5": -10,
+      "Nfe5+": -241
+    }
+  },
+  {
+    "round": 6,
+    "target": 46,
+    "scores": {
+      "Bxh3": 595,
+      "Rxh3": -5
+    }
+  }
+]

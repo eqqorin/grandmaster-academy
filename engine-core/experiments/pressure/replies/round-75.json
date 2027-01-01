@@ -1,0 +1,57 @@
+{
+  "pin": "ab006985da1b4f11c78f64dabd03f371519ea1d8",
+  "pgn": "85a49414b13ce9c0427d4f65e07485e8c28f7519cc2ae376abdbeff53388ecac",
+  "log": "b617242cda93017f49675614dce6b81e8adbb89001c45592cfaa063ae38720bc",
+  "stockfish": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "pair": [
+    {
+      "white": 0,
+      "plies": 74,
+      "score": 0,
+      "end": "CHECKMATE",
+      "clock": 1,
+      "decisions": []
+    },
+    {
+      "white": 1,
+      "plies": 85,
+      "score": 0.5,
+      "end": "THREEFOLD_REPETITION",
+      "clock": 12,
+      "decisions": [
+        [
+          "r6r/pp1k1Q2/8/3p4/K2P2P1/7p/PP6/8 b - -",
+          "Qf7+"
+        ],
+        [
+          "r6r/pp1k1Q2/8/3p4/K2P2P1/7p/PP6/8 b - -",
+          "Qf7+"
+        ],
+        [
+          "r6r/pp1k1Q2/8/3p4/K2P2P1/7p/PP6/8 b - -",
+          "Qf7+"
+        ]
+      ]
+    },
+    {
+      "white": 1,
+      "plies": 115,
+      "score": 0,
+      "end": "CHECKMATE",
+      "clock": 1,
+      "decisions": []
+    },
+    {
+      "white": 0,
+      "plies": 136,
+      "score": 0,
+      "end": "CHECKMATE",
+      "clock": 0,
+      "decisions": []
+    }
+  ],
+  "overlap": {
+    "8": 0,
+    "16": 0
+  }
+}

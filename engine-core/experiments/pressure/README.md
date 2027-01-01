@@ -198,8 +198,9 @@ alone after the other jobs finished. No games were repeated.
 
 ## Next test
 
-Probe the opponent replies that overturn the six optimistic
-predictions before increasing model size. Track the two pin losses
+The [reply analysis](replies/README.md) confirmed four quiet threats
+where fresh searches from the opponent’s side also fell short.
+Test these themes on independent positions. Track the two pin losses
 at the existing node budgets, test against fresh positions, and
 include equal-clock internal games. The current match and repeated
 diagnostics are insufficient for a release.
