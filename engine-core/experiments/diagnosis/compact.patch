@@ -1,0 +1,100 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -77 +76,0 @@
+-    mv: Move,
+@@ -79,2 +78,30 @@
+-    quiet: bool,
+-    losing: bool,
++    code: u16,
++    kind: u8,
++    flags: u8,
++}
++
++// The move sorter handles many more moves than the search visits. Keep
++// each candidate in eight bytes and expand only the moves we inspect.
++impl Candidate {
++    const QUIET: u8 = 1;
++    const LOSING: u8 = 2;
++
++    #[inline]
++    fn new(mv: Move, priority: i32, quiet: bool, losing: bool) -> Self {
++        Self {
++            priority,
++            code: mv.code(),
++            kind: mv.kind as u8,
++            flags: (u8::from(quiet) * Self::QUIET) | (u8::from(losing) * Self::LOSING),
++        }
++    }
++
++    #[inline]
++    fn unpack(self) -> Move {
++        Move {
++            from: usize::from(self.code & 63),
++            to: usize::from((self.code >> 6) & 63),
++            promote: usize::from(self.code >> 12),
++            kind: usize::from(self.kind),
++        }
++    }
+@@ -496,6 +523,3 @@
+-            frame.moves.push(Candidate {
+-                mv,
+-                quiet,
+-                losing: exchange < 0,
+-                priority,
+-            });
++            frame
++                .moves
++                .push(Candidate::new(mv, priority, quiet, exchange < 0));
+@@ -677 +701 @@
+-            let mv = candidate.mv;
++            let mv = candidate.unpack();
+@@ -685 +709 @@
+-                && candidate.quiet
++                && candidate.flags & Candidate::QUIET != 0
+@@ -717 +741 @@
+-                    && candidate.quiet
++                    && candidate.flags & Candidate::QUIET != 0
+@@ -746 +770 @@
+-                if candidate.quiet {
++                if candidate.flags & Candidate::QUIET != 0 {
+@@ -751 +775 @@
+-            if candidate.quiet {
++            if candidate.flags & Candidate::QUIET != 0 {
+@@ -798 +822 @@
+-            let mv = candidate.mv;
++            let mv = candidate.unpack();
+@@ -806 +830,4 @@
+-                || (!check && candidate.losing && mv.promote == 0 && !b.in_check())
++                || (!check
++                    && candidate.flags & Candidate::LOSING != 0
++                    && mv.promote == 0
++                    && !b.in_check())
+@@ -1423,0 +1451,28 @@
++    }
++
++    #[test]
++    fn packed_moves_preserve_fields_and_flags() {
++        assert_eq!(std::mem::size_of::<Candidate>(), 8);
++        for kind in P..=K {
++            for from in 0..64 {
++                for to in 0..64 {
++                    for promote in 0..=Q {
++                        let mv = Move {
++                            from,
++                            to,
++                            kind,
++                            promote,
++                        };
++                        let item = Candidate::new(mv, -314, from % 2 == 0, to % 2 == 0);
++                        let expanded = item.unpack();
++                        assert_eq!(
++                            (expanded.from, expanded.to, expanded.kind, expanded.promote),
++                            (from, to, kind, promote)
++                        );
++                        assert_eq!(item.priority, -314);
++                        assert_eq!(item.flags & Candidate::QUIET != 0, from % 2 == 0);
++                        assert_eq!(item.flags & Candidate::LOSING != 0, to % 2 == 0);
++                    }
++                }
++            }
++        }

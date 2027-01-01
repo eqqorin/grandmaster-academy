@@ -1,0 +1,56 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -295,0 +296,9 @@
++// The full board key includes the player to move. An empty entry
++// uses a score outside the clamped range, so zero is a valid key.
++const SCORES: usize = 8192;
++#[derive(Clone, Copy)]
++struct StaticScore {
++    key: u64,
++    cp: i16,
++}
++
+@@ -298,0 +308 @@
++    scores: Box<[StaticScore]>,
+@@ -303,0 +314,8 @@
++            scores: vec![
++                StaticScore {
++                    key: 0,
++                    cp: i16::MIN
++                };
++                SCORES
++            ]
++            .into_boxed_slice(),
+@@ -308,0 +327,6 @@
++        // Only the board evaluation is reusable. Search bounds, repetition
++        // and draw adjudication depend on the path and remain in search.
++        let slot = &mut self.scores[b.key as usize & (SCORES - 1)];
++        if slot.key == b.key && slot.cp != i16::MIN {
++            return i32::from(slot.cp);
++        }
+@@ -322 +346,6 @@
+-        sign(b.side) * score.tapered(phase).clamp(-28000, 28000)
++        let cp = sign(b.side) * score.tapered(phase).clamp(-28000, 28000);
++        *slot = StaticScore {
++            key: b.key,
++            cp: cp as i16,
++        };
++        cp
+@@ -506,0 +536,17 @@
++    }
++    #[test]
++    fn static_cache_rejects_collisions_and_tracks_turn() -> Result<(), &'static str> {
++        let mut cache = Evaluator::default();
++        let a = Board::from_fen("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1")?;
++        let mut other = Board::from_fen("4k3/8/8/8/8/8/4P3/4K3 b - - 0 1")?;
++        assert_ne!(a.key, other.key);
++        assert_ne!(evaluate(&a), evaluate(&other));
++        // Deliberately occupy the same slot with a different signature.
++        other.key = a.key ^ (SCORES as u64);
++        for b in [a, a, other, other, a] {
++            assert_eq!(cache.evaluate(&b), evaluate(&b));
++        }
++        let mut zero = a;
++        zero.key = 0;
++        assert_eq!(Evaluator::default().evaluate(&zero), evaluate(&zero));
++        Ok(())

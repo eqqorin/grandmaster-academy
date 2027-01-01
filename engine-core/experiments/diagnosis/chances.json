@@ -1,0 +1,35 @@
+[
+  {
+    "group": "release",
+    "games": 24,
+    "turns": 1288,
+    "claimable": [],
+    "immediate_draws": [],
+    "mate_in_one": [],
+    "solved_pawn_roots": 5,
+    "captures_into_pawn_table": 0,
+    "examples": []
+  },
+  {
+    "group": "controls",
+    "games": 16,
+    "turns": 819,
+    "claimable": [],
+    "immediate_draws": [],
+    "mate_in_one": [],
+    "solved_pawn_roots": 0,
+    "captures_into_pawn_table": 0,
+    "examples": []
+  },
+  {
+    "group": "initial",
+    "games": 2,
+    "turns": 123,
+    "claimable": [],
+    "immediate_draws": [],
+    "mate_in_one": [],
+    "solved_pawn_roots": 0,
+    "captures_into_pawn_table": 0,
+    "examples": []
+  }
+]

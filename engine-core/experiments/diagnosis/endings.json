@@ -1,0 +1,238 @@
+{
+  "prior": [
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 156,
+      "fen": "8/6P1/5K2/3k4/5P2/8/8/8 b - - 0 78",
+      "wdl": -2,
+      "played": "d5e4"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 158,
+      "fen": "8/6P1/5K2/5P2/4k3/8/8/8 b - - 0 79",
+      "wdl": -2,
+      "played": "e4e3"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 160,
+      "fen": "8/6P1/4K3/5P2/8/4k3/8/8 b - - 2 80",
+      "wdl": -2,
+      "played": "e3d2"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 162,
+      "fen": "8/6P1/4KP2/8/8/8/3k4/8 b - - 0 81",
+      "wdl": -2,
+      "played": "d2c2"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 164,
+      "fen": "8/5PP1/4K3/8/8/8/2k5/8 b - - 0 82",
+      "wdl": -2,
+      "played": "c2b2"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 166,
+      "fen": "5Q2/6P1/4K3/8/8/8/1k6/8 b - - 0 83",
+      "wdl": -2,
+      "played": "b2b3"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 168,
+      "fen": "5QQ1/8/4K3/8/8/1k6/8/8 b - - 0 84",
+      "wdl": null,
+      "played": "b3c2"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 170,
+      "fen": "6Q1/8/4K3/8/1Q6/8/2k5/8 b - - 2 85",
+      "wdl": null,
+      "played": "c2d1"
+    },
+    {
+      "tag": "direct-external",
+      "round": 137,
+      "ply": 172,
+      "fen": "8/8/4K3/8/1Q6/8/6Q1/3k4 b - - 4 86",
+      "wdl": null,
+      "played": "d1c1"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 148,
+      "fen": "8/3K4/3P4/2k5/8/6R1/8/8 b - - 0 74",
+      "wdl": -2,
+      "played": "c5d4"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 150,
+      "fen": "8/8/2KP4/8/3k4/6R1/8/8 b - - 2 75",
+      "wdl": -2,
+      "played": "d4e5"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 152,
+      "fen": "8/3P4/2K5/4k3/8/6R1/8/8 b - - 0 76",
+      "wdl": -2,
+      "played": "e5f4"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 154,
+      "fen": "8/3P4/2K5/8/5k2/8/8/6R1 b - - 2 77",
+      "wdl": -2,
+      "played": "f4f3"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 156,
+      "fen": "3Q4/8/2K5/8/8/5k2/8/6R1 b - - 0 78",
+      "wdl": null,
+      "played": "f3e3"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 158,
+      "fen": "3Q4/8/2K5/8/8/4k3/8/5R2 b - - 2 79",
+      "wdl": null,
+      "played": "e3e2"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 160,
+      "fen": "8/8/2K5/8/8/8/4k3/3Q1R2 b - - 4 80",
+      "wdl": null,
+      "played": "e2e3"
+    },
+    {
+      "tag": "direct-external",
+      "round": 143,
+      "ply": 162,
+      "fen": "8/8/2K5/8/8/4kR2/8/3Q4 b - - 6 81",
+      "wdl": null,
+      "played": "e3e4"
+    }
+  ],
+  "additional": [
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 121,
+      "fen": "8/7p/7q/3K4/6k1/8/8/8 w - - 0 61",
+      "wdl": -2,
+      "played": "d5c5"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 123,
+      "fen": "8/7p/5q2/2K5/6k1/8/8/8 w - - 2 62",
+      "wdl": -2,
+      "played": "c5c4"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 125,
+      "fen": "8/7p/1q6/8/2K3k1/8/8/8 w - - 4 63",
+      "wdl": -2,
+      "played": "c4d3"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 127,
+      "fen": "8/7p/4q3/8/6k1/3K4/8/8 w - - 6 64",
+      "wdl": -2,
+      "played": "d3d4"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 129,
+      "fen": "8/7p/5q2/8/3K2k1/8/8/8 w - - 8 65",
+      "wdl": -2,
+      "played": "d4c4"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 131,
+      "fen": "8/7p/2q5/8/2K3k1/8/8/8 w - - 10 66",
+      "wdl": -2,
+      "played": "c4d4"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 133,
+      "fen": "8/8/2q5/7p/3K2k1/8/8/8 w - - 0 67",
+      "wdl": -2,
+      "played": "d4d3"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 135,
+      "fen": "8/8/2q5/8/6kp/3K4/8/8 w - - 0 68",
+      "wdl": -2,
+      "played": "d3d4"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 137,
+      "fen": "8/8/2q5/8/3K2k1/7p/8/8 w - - 0 69",
+      "wdl": -2,
+      "played": "d4e3"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 139,
+      "fen": "8/8/2q5/8/6k1/4K3/7p/8 w - - 0 70",
+      "wdl": -2,
+      "played": "e3e2"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 141,
+      "fen": "8/8/2q5/8/6k1/8/4K3/7q w - - 0 71",
+      "wdl": null,
+      "played": "e2d3"
+    },
+    {
+      "tag": "clock-0-1000",
+      "round": 1,
+      "ply": 143,
+      "fen": "8/8/2q5/8/6k1/3K4/8/2q5 w - - 2 72",
+      "wdl": null,
+      "played": "d3e2"
+    }
+  ]
+}

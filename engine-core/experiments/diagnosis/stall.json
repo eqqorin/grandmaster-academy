@@ -1,0 +1,63 @@
+[
+  {
+    "match": "speed-external",
+    "round": 54,
+    "ply": 132,
+    "fen": "R7/8/3k1K2/7P/p3PPP1/r7/8/8 b - - 0 66",
+    "ms": 904.73,
+    "nodes": 0,
+    "played": "Rc3",
+    "reference": {
+      "move": "d6c7",
+      "san": "Kc7",
+      "score": -706,
+      "depth": 22,
+      "nodes": 600170,
+      "line": "66...Kc7 67. h6 Rh3 68. Kg6 Kb7 69. Rxa4 Rc3 70. h7 Rc8 71. e5 Rb8 72. g5 Kb6 73. e6 Rc8 74. Kf7 Rc7+ 75. e7 Rc8 76. e8=R"
+    },
+    "retries": [
+      {
+        "move": "d6c5",
+        "san": "Kc5",
+        "score": -509,
+        "depth": 8,
+        "nodes": 60000,
+        "line": "66...Kc5 67. h6 Rh3 68. Kg6 Rg3 69. g5 a3 70. h7"
+      },
+      {
+        "move": "d6c5",
+        "san": "Kc5",
+        "score": -509,
+        "depth": 8,
+        "nodes": 60000,
+        "line": "66...Kc5 67. h6 Rh3 68. Kg6 Rg3 69. g5 a3 70. h7"
+      }
+    ],
+    "forced": [
+      {
+        "move": "a3c3",
+        "san": "Rc3",
+        "score": -731,
+        "depth": 23,
+        "nodes": 600016,
+        "line": "66...Rc3 67. h6 Rh3 68. e5+ Kd5 69. Kg6 a3 70. g5 a2 71. h7 a1=Q 72. Rxa1 Kc6 73. Kg7 Rxh7+ 74. Kxh7 Kc7 75. Kh8 Kb8"
+      },
+      {
+        "move": "d6c5",
+        "san": "Kc5",
+        "score": -824,
+        "depth": 23,
+        "nodes": 600223,
+        "line": "66...Kc5 67. g5 Kb6 68. g6 Rf3 69. f5 Kb7 70. h6 a3 71. Ra4 Rh3 72. h7 a2 73. Rxa2 Rh6 74. Ke5 Rxh7 75. gxh7 Kb6 76. Rb2+ Ka5 77. h8=Q"
+      },
+      {
+        "move": "d6c7",
+        "san": "Kc7",
+        "score": -745,
+        "depth": 24,
+        "nodes": 600611,
+        "line": "66...Kc7 67. h6 Kb7 68. h7 Rh3 69. h8=Q Rxh8 70. Rxh8 a3 71. Kf7 a2 72. Rh1 a1=R 73. Rxa1 Kb6 74. e5 Kc5 75. g5 Kb5 76. e6 Kb6 77. Ke7"
+      }
+    ]
+  }
+]

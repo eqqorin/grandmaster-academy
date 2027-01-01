@@ -1,0 +1,33 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -145,0 +146 @@
++    probe: u8,
+@@ -363,0 +365,4 @@
++            probe: std::env::var("CF_PROBE")
++                .ok()
++                .and_then(|v| v.parse().ok())
++                .unwrap_or(0),
+@@ -637 +642,2 @@
+-        if depth <= 3
++        if self.probe & 8 == 0
++            && depth <= 3
+@@ -645 +651,2 @@
+-        if depth > NULL_REDUCTION
++        if self.probe & 16 == 0
++            && depth > NULL_REDUCTION
+@@ -682 +689,2 @@
+-            let trim = selective
++            let trim = self.probe & 4 == 0
++                && selective
+@@ -714 +722,3 @@
+-                let reduce = if depth >= 3
++                let reduce = if (ply > 0 || self.probe & 1 == 0)
++                    && self.probe & 2 == 0
++                    && depth >= 3
+@@ -806 +816,5 @@
+-                || (!check && candidate.losing && mv.promote == 0 && !b.in_check())
++                || (self.probe & 32 == 0
++                    && !check
++                    && candidate.losing
++                    && mv.promote == 0
++                    && !b.in_check())

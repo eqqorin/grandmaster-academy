@@ -1,0 +1,260 @@
+{
+  "release": {
+    "solved": 207,
+    "nodes": 10000,
+    "gain": [],
+    "loss": []
+  },
+  "full_root": {
+    "solved": 216,
+    "nodes": 10000,
+    "gain": [
+      "00X0Q",
+      "00XXM",
+      "00aG8",
+      "00hVE",
+      "00iQC",
+      "00pWF",
+      "015JV",
+      "017Ou",
+      "04TQD",
+      "05bfa",
+      "06K84",
+      "07dIM",
+      "08aqk",
+      "09LCz",
+      "0A5s6",
+      "0C79A",
+      "0E1ig"
+    ],
+    "loss": [
+      "019Ma",
+      "019Qi",
+      "01WXF",
+      "01jRL",
+      "01zXC",
+      "03tkj",
+      "04tqS",
+      "0XAOu"
+    ]
+  },
+  "no_reductions": {
+    "solved": 210,
+    "nodes": 10000,
+    "gain": [
+      "00X0Q",
+      "00XXM",
+      "00aG8",
+      "00hVE",
+      "00iQC",
+      "00ieR",
+      "00pWF",
+      "015JV",
+      "017Ou",
+      "02Dbb",
+      "04TQD",
+      "06K84",
+      "07dIM",
+      "08aqk",
+      "09LCz",
+      "0A5s6",
+      "0C79A",
+      "0SL13"
+    ],
+    "loss": [
+      "00UGu",
+      "00WoW",
+      "00gpa",
+      "019Ma",
+      "019Qi",
+      "01WXF",
+      "01jRL",
+      "01we5",
+      "03ZoY",
+      "03tkj",
+      "04tqS",
+      "05PuR",
+      "0AaTE",
+      "0Go7Y",
+      "0I0gA"
+    ]
+  },
+  "no_trim": {
+    "solved": 195,
+    "nodes": 10000,
+    "gain": [
+      "027cG",
+      "04ktP",
+      "06K84",
+      "0SL13"
+    ],
+    "loss": [
+      "003aS",
+      "00WoW",
+      "00X2j",
+      "00gpa",
+      "01H6V",
+      "01SN2",
+      "01WXF",
+      "01jRL",
+      "01we5",
+      "02GAF",
+      "03LwQ",
+      "03fUR",
+      "04aTA",
+      "04l2E",
+      "0ASzV",
+      "0AaTE"
+    ]
+  },
+  "no_reverse": {
+    "solved": 206,
+    "nodes": 10000,
+    "gain": [
+      "00dWq",
+      "00ieR",
+      "01hL1",
+      "04kbx",
+      "04ktP",
+      "06K84",
+      "09LCz"
+    ],
+    "loss": [
+      "003aS",
+      "00WoW",
+      "01H6V",
+      "01kUF",
+      "02GAF",
+      "04aTA",
+      "04l2E",
+      "0AaTE"
+    ]
+  },
+  "no_null": {
+    "solved": 211,
+    "nodes": 10000,
+    "gain": [
+      "00G1l",
+      "00aG8",
+      "00ieR",
+      "027cG",
+      "0C79A",
+      "0SL13"
+    ],
+    "loss": [
+      "00WoW",
+      "01WXF"
+    ]
+  },
+  "allow_sacrifices": {
+    "solved": 201,
+    "nodes": 10000,
+    "gain": [
+      "06K84",
+      "0SL13"
+    ],
+    "loss": [
+      "002e8",
+      "00gpa",
+      "01H6V",
+      "01WXF",
+      "01iy8",
+      "01we5",
+      "02GAF",
+      "058i4"
+    ]
+  },
+  "all_off": {
+    "solved": 200,
+    "nodes": 10000,
+    "gain": [
+      "00X0Q",
+      "00aG8",
+      "00hVE",
+      "00ieR",
+      "00pWF",
+      "015JV",
+      "02CNX",
+      "02Dbb",
+      "04TQD",
+      "06K84",
+      "08aqk",
+      "0A5s6",
+      "0C79A",
+      "0SL13"
+    ],
+    "loss": [
+      "002e8",
+      "00WoW",
+      "00gpa",
+      "019Ma",
+      "019Qi",
+      "01H6V",
+      "01SN2",
+      "01WXF",
+      "01jRL",
+      "01o5f",
+      "01we5",
+      "01x2C",
+      "03LwQ",
+      "03ZoY",
+      "03tkj",
+      "04l2E",
+      "05PuR",
+      "0AaTE",
+      "0Go7Y",
+      "0I0gA",
+      "0Vd42"
+    ]
+  },
+  "deeper": {
+    "solved": 237,
+    "nodes": 60000,
+    "gain": [
+      "004Op",
+      "00G1l",
+      "00QyM",
+      "00X0Q",
+      "00XXM",
+      "00aG8",
+      "00hSW",
+      "00hVE",
+      "00ieR",
+      "00pWF",
+      "00rFc",
+      "015JV",
+      "017Ou",
+      "01AIF",
+      "01MNV",
+      "01QV2",
+      "01hL1",
+      "01mWH",
+      "020IV",
+      "027cG",
+      "02Dbb",
+      "02wY1",
+      "04ktP",
+      "04rvf",
+      "05bfa",
+      "06K84",
+      "07dIM",
+      "08aqk",
+      "08lNe",
+      "09LCz",
+      "0A5s6",
+      "0AOZj",
+      "0C79A",
+      "0I6iW",
+      "0PmcD",
+      "0SL13"
+    ],
+    "loss": [
+      "019Ma",
+      "01WXF",
+      "03rKZ",
+      "03soq",
+      "04PnX",
+      "0I0gA"
+    ]
+  }
+}

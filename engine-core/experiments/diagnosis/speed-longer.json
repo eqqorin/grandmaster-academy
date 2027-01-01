@@ -1,0 +1,86 @@
+{
+  "speed-longer": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "6a6c6a7a7f985d5383d41ead2afece2865dccd913fc04afe78136bb4a2b13ca1",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "2bb58a322103c3317e79cf1ea101ac13e15901164579f2b4b8344f7993c86596",
+    "offset": 60,
+    "opening_pairs": 4,
+    "jobs": 1,
+    "requested_ms": 500,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      483.455,
+      510.56
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 4,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "points": 0.0,
+    "pair_histogram": [
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      8.38,
+      34.67
+    ],
+    "log_sha256": "7b0085f45c4b638931f9a61f9a0d40daf63b13a8fa827fe2465ade281c84cc51",
+    "pgn_sha256": "3315340dde7584105fb6cade8452ebe400eeceb16158bbbd44be3eb8c357d94a",
+    "turns": [
+      322,
+      326
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "median_depth": [
+      9.0,
+      16.0
+    ],
+    "median_nodes": [
+      165984.0,
+      72162.0
+    ],
+    "over_two_budgets": [
+      1,
+      3
+    ]
+  }
+}
