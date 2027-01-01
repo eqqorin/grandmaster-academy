@@ -1,0 +1,29 @@
+{
+  "files": {
+    "quietpairs/decisions.jsonl": "a6f47eba501a6e752740369fed0c70b5511aa831397574d4aae605964ebb24e8",
+    "quietpairs/scores-0.jsonl": "87e7429cf91ef3f8caf24099342696c0af7b4622b4b73968c1b44e444a33b82d",
+    "quietpairs/scores-1.jsonl": "3f3b3fdcc06d45ed22b9e5c5075bc917f702af274a62faaf11d2e72cce00751d",
+    "quietpairs/scores-2.jsonl": "542789b4eacb6fcc2a0031cdf7e94e1a4038deb98b66449ff3e892e9151e1633",
+    "quietpairs/scores-3.jsonl": "1da33dcf07a022910359df3241bcb654019bca96de9e8e1b02183db99b7972ec",
+    "quietpairs/scores-4.jsonl": "2c136f41c21aaf4d14b1f170a7cf6cdb4fc63f20b39ea67642cf33e742a90079",
+    "quietpairs/scores-5.jsonl": "5d6614661b5628e7729ea778dca6ed73d82c50d444ab402952f43327404e779c",
+    "pawnnet/positions.jsonl": "a08594c71b629f591bce1fed93f19a19c835963613870786bfd810655e73a735",
+    "pawnnet/part-0.jsonl": "e02050d0cfe279a5db8eb5e4f806c0ddad9f931327b1a9c863b16f2428c4baa0",
+    "pawnnet/part-1.jsonl": "06f4dfd8bd30377e67f77803553ad3ae3adfe1c83e3154a858e9cde05d0f2c7c",
+    "pawnnet/part-2.jsonl": "9ec73683928dd138dba2a8d6218882b3c30953333d9d0937f8fccec39ec0dd14",
+    "pawnnet/part-3.jsonl": "d2d2d2c8b4b2ee2af41ee4985ecad79ed5ba3c4cf48cb3d1b68a2797dc1313bc",
+    "pawnnet/part-4.jsonl": "9ecb3618042095ffacc7ff752dc7c72d684aae8e7c965246031929aefff65264"
+  },
+  "positions": {
+    "train": 28469,
+    "test": 3607,
+    "validation": 3411
+  },
+  "groups": {
+    "train": 617,
+    "test": 82,
+    "validation": 69
+  },
+  "positions_with_labels": "ff6f4c38d9aff9b667f05b5a6de98db18d14ec790b38cff791593438a66b11b8",
+  "signals": "edbe7ef40d3eeee4e4b0ecffaf0658931184938455a95a8d9196a94e9b69ae9a"
+}

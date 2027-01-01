@@ -1,0 +1,11 @@
+{
+  "rows": 35487,
+  "mirrors": 366,
+  "corrections": "9f3812febaf15b3646fdf943a2b3b44fca3dfa946bfd88769c30606495261804",
+  "book_overlap": 0,
+  "opening_diagrams": 128,
+  "book": "3d42ce74fa0adbe03b2c540fbc47cad4363ba3521554923d288c9478df4c783a",
+  "queenless_checks": 2,
+  "search": "7117ed8c557e6ea214bb84e421709323196c29ce18befe4c95cbdfc21af785b6",
+  "model": "777e8d5200f6538c49aeb64c32a1718939b2cd2442bba10a0a5868e463abb75e"
+}
