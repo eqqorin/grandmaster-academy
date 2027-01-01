@@ -192,3 +192,33 @@ fn discover_check_and_attack_the_knight_on_f5() -> Result<(), &'static str> {
     }
     Ok(())
 }
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn keep_the_castled_king_covered_after_bf4() -> Result<(), &'static str> {
+    use gma_engine::search::UciSession;
+    use std::sync::atomic::AtomicBool;
+
+    // Knight-check match 2, after 11.Bf4. The last irreversible move
+    // was 10...a6. At the game budget (89,792 nodes), 11...g5 still
+    // looks safe. Protect the recovery at larger budgets.
+    let history = ["r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P4/2PB1N2/PP1B1PPP/R2QR1K1 w - - 0 11"];
+    let fen = "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11";
+    for limit in [200_000, 1_000_000] {
+        let r = UciSession::default().search(
+            fen,
+            &history,
+            64,
+            30_000,
+            limit,
+            &AtomicBool::new(false),
+        )?;
+        assert_eq!(r.nodes, limit);
+        let mv = r.best_move.as_deref().ok_or("expected a defense")?;
+        assert_ne!(mv, "g7g5", "limit {limit}");
+        if limit == 1_000_000 {
+            assert_eq!(mv, "a8c8");
+        }
+    }
+    Ok(())
+}

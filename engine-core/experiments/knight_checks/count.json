@@ -1,0 +1,89 @@
+{
+  "sha256": "c38757aa7a72b102e679627e3a402eebe7428826483728978509a509e1ebb963",
+  "nodes_per_position": 60000,
+  "totals": {
+    "calls": 101803,
+    "visited": 117594,
+    "full": 2593374
+  },
+  "rows": [
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "calls": 177,
+      "visited": 179,
+      "full": 6153
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "calls": 2615,
+      "visited": 2621,
+      "full": 112489
+    },
+    {
+      "fen": "rnbq1rk1/ppp1ppb1/3p1npp/8/3P3B/2P2N2/PP1NPPPP/R2QKB1R w KQ - 2 7",
+      "calls": 31,
+      "visited": 36,
+      "full": 1123
+    },
+    {
+      "fen": "r1bqkb1r/pp2pppp/2np4/3nP3/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 1 7",
+      "calls": 680,
+      "visited": 689,
+      "full": 26795
+    },
+    {
+      "fen": "r1bq1rk1/ppp1bppp/2n1pn2/3p4/8/3P1NP1/PPPNPPBP/R1BQ1RK1 w - - 3 7",
+      "calls": 61,
+      "visited": 61,
+      "full": 2327
+    },
+    {
+      "fen": "r1bqk1nr/pp3pbp/2p3p1/2p1p3/4P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+      "calls": 22,
+      "visited": 22,
+      "full": 770
+    },
+    {
+      "fen": "r1bqkb1r/pp3ppp/2nppn2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 0 7",
+      "calls": 672,
+      "visited": 678,
+      "full": 27250
+    },
+    {
+      "fen": "8/1p3pkp/p1p3p1/Pr6/3P4/2Q1N2P/1P3rPK/8 w - - 2 33",
+      "calls": 15444,
+      "visited": 21652,
+      "full": 394775
+    },
+    {
+      "fen": "3R4/8/7p/6P1/3B1K2/5P1q/3k4/8 w - - 2 57",
+      "calls": 23329,
+      "visited": 25885,
+      "full": 568033
+    },
+    {
+      "fen": "8/2R5/4RK1k/r7/8/8/8/8 w - - 28 97",
+      "calls": 37437,
+      "visited": 44182,
+      "full": 804550
+    },
+    {
+      "fen": "2r1k3/p2b4/Pp4rp/3N1p2/1PPN4/4PBb1/4P1Kp/2R5 b - - 2 41",
+      "calls": 2002,
+      "visited": 2054,
+      "full": 65479
+    },
+    {
+      "fen": "r1b2r1k/1p2qp1p/4pN2/p1p1Q3/3p4/3P4/PPP2PPP/4RRK1 w - - 0 22",
+      "calls": 90,
+      "visited": 98,
+      "full": 3018
+    },
+    {
+      "fen": "8/2R2Qpk/1p5p/1P1r4/3P4/P3P2n/1B2Kbq1/2R5 b - - 0 37",
+      "calls": 19243,
+      "visited": 19437,
+      "full": 580612
+    }
+  ]
+}
