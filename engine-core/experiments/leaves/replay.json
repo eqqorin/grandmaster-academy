@@ -1,0 +1,24 @@
+{
+  "leaves-external": {
+    "pgn": "ea8f21993fcf3cb8f7e3ccda09ee0d53873e4afffdc71b7b93b7902929f281ee",
+    "games": 24,
+    "plies": 2578,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "leaves-parent": {
+    "pgn": "cd0e7f3c663d423756f03bc9d30e86b982c354f670a1426c0605e42bfe1dc545",
+    "games": 40,
+    "plies": 6443,
+    "totals": [
+      15,
+      13,
+      12
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

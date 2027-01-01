@@ -1,0 +1,72 @@
+{
+  "binary": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "retry": "f5be73520faa0f2cdbb701c493a79d5cc1403de8008b293c6d4e21453ef82569",
+  "rows": [
+    {
+      "offset": 139,
+      "move": "Qb3",
+      "lines": [
+        {
+          "requested": 200000,
+          "used": 200045,
+          "depth": 15,
+          "choice": "Qb3",
+          "score": -96,
+          "pv": "9. Qb3 Bd7"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200262,
+          "depth": 21,
+          "choice": "Qb3",
+          "score": -96,
+          "pv": "9. Qb3 Bd7"
+        }
+      ]
+    },
+    {
+      "offset": 142,
+      "move": "c5",
+      "lines": [
+        {
+          "requested": 200000,
+          "used": 200118,
+          "depth": 18,
+          "choice": "c5",
+          "score": -58,
+          "pv": "9...c5 10. exd5 Nxd5 11. O-O Nxc3 12. bxc3 Qc7 13. Re1"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200381,
+          "depth": 22,
+          "choice": "c5",
+          "score": -56,
+          "pv": "9...c5 10. O-O"
+        }
+      ]
+    },
+    {
+      "offset": 143,
+      "move": "Be6",
+      "lines": [
+        {
+          "requested": 200000,
+          "used": 200065,
+          "depth": 21,
+          "choice": "Be6",
+          "score": -46,
+          "pv": "9...Be6 10. Bxe6"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200102,
+          "depth": 24,
+          "choice": "Be6",
+          "score": -36,
+          "pv": "9...Be6 10. Bxe6"
+        }
+      ]
+    }
+  ]
+}

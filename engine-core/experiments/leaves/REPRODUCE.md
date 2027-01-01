@@ -4,8 +4,8 @@ Use a clean checkout and a new scratch directory. Start with the
 [original firstpass build](../firstpass/REPRODUCE.md) whose native
 SHA-256 is `cb3f694b75a9e115d4d54703e8099f19d4252f6bc2e4aac69fd85dc69225dbc5`.
 The research control predates later release changes. For the original
-engine source, use the branch history at the firstpass study, before
-the main branch merges. Regenerate decisions and all six original
+engine source, start at [the firstpass snapshot](https://github.com/eqqorin/grandmaster-academy/tree/948bc2ecaa7f0b0e3d2d4ab1665e57bee1b8661e)
+before the main branch merges. Regenerate decisions and all six original
 score shards using the [quietpairs instructions](../quietpairs/REPRODUCE.md)
 or reuse that scratch dataset. No other labels are needed. Keep the
 generated positions, local binaries and match output out of the web app.
@@ -41,7 +41,7 @@ python3 "$E/recount.py" "$REF" | cmp - "$E/all-external.json"
 
 ## Reconstruction from the original labels
 
-The first two unit tests deliberately exercise a shared pawn cache with
+The first Rust test run includes a check for a shared pawn cache with
 a large sentinel weight. The contamination assertion must fail before
 the cache discriminator is applied. Then restore the original weights.
 The probe creates a private search context for full-window quiescence.
@@ -95,3 +95,13 @@ To regenerate the diagnostic on the archived internal games, run
 It prints the comparisons for all pairs that diverged. To rerun the
 zero-depth diagnosis on the archived games use
 `python3 "$E/delay.py" "$E" "$T" "$REF"`.
+
+After seeing the first split results, we repeated all seven consistent
+30 cp differences with both Crownforge executables. Run
+`python3 "$E/deeper.py" "$T" "$P/target/release/uci"` to print the
+fresh lines. To verify the saved diagnostic and exact original choices,
+run `python3 "$E/deeper.py" --audit | cmp - "$E/choices.json"`.
+
+Finally, `python3 "$E/extra.py" "$REF"` scores every retry move absent
+from the original two choices. Check the saved lines with
+`python3 "$E/extra.py" --audit | cmp - "$E/extra.json"`.

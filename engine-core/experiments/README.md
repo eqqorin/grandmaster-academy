@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Calibrating the ends of forcing lines](leaves/README.md)
+
+The retuned evaluator reduced held-out scoring loss by 2.1%. It scored 18.5/40 against firstpass and lost all 24 games to native Stockfish 19. Keep the control. The [verified record](leaves/all-external.json) spans 340 pairs with **0 wins, 2 draws and 678 losses**. The count of 32,629,816 distinct synthetic puzzles is unchanged. Next opening offset 152.
+
 ### [Queen capture extension](raids/README.md)
 
 The candidate scored 19/40 against firstpass. Only one opening pair produced different move sequences. Native Stockfish 19 won all 24 games by checkmate. The [full record](raids/all-external.json) has **0 wins, 2 draws and 654 losses** over 328 opening pairs. The verified puzzle count remains **32,629,816**. The next unused [opening offset](rookrace/development.pgn) is 120. Keep the original control. No deployment.

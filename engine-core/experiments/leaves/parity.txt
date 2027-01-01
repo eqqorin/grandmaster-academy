@@ -1,0 +1,1 @@
+1279 positions matched at 10000 nodes. Perft 4 passed.
