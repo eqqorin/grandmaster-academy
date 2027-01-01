@@ -1,0 +1,14 @@
+{
+  "files": 56,
+  "games": 1904,
+  "unique_games": 1729,
+  "groups": 768,
+  "positions": 28490,
+  "splits": {
+    "train": 22416,
+    "test": 3196,
+    "validation": 2878
+  },
+  "sha256": "a08594c71b629f591bce1fed93f19a19c835963613870786bfd810655e73a735",
+  "probe": "0faa2b18b0bfa319a4e66f5e5c0aa82f933403db5c15f61205e4920f33760683"
+}

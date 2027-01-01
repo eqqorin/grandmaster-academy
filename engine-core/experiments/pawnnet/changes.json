@@ -1,0 +1,79 @@
+{
+  "eligible": true,
+  "rank": [
+    -4,
+    0,
+    -12
+  ],
+  "changes": {
+    "10000": {
+      "before": 1154,
+      "after": 1152,
+      "fixed": [
+        "00UQj",
+        "027cG",
+        "0SL13"
+      ],
+      "lost": [
+        "01WXF",
+        "01zRs",
+        "04l2E",
+        "08YDd",
+        "0ZyGw"
+      ],
+      "other": [
+        "005f3",
+        "00eYd",
+        "00fJC",
+        "00gpa",
+        "00hSW",
+        "02k8q",
+        "0VS55"
+      ]
+    },
+    "20000": {
+      "before": 1167,
+      "after": 1165,
+      "fixed": [
+        "00fJC",
+        "01BG7",
+        "027cG",
+        "09LCz",
+        "0AOZj"
+      ],
+      "lost": [
+        "005f3",
+        "013zx",
+        "01A5W",
+        "01WXF",
+        "01zRs",
+        "06O8q",
+        "0ASzV"
+      ],
+      "other": [
+        "00FGc",
+        "00UQj",
+        "00aG8",
+        "00gpa",
+        "00hSW",
+        "02k8q",
+        "0I6iW",
+        "0VS55"
+      ]
+    },
+    "500": {
+      "before": 12,
+      "after": 12,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    },
+    "4000": {
+      "before": 80,
+      "after": 80,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    }
+  }
+}

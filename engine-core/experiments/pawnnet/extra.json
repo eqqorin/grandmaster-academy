@@ -1,0 +1,60 @@
+{
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "source": "8f4e54889fde162e3f7418c61858685b01d3b87f19bebd2ed595071a556588fa",
+  "rows": [
+    {
+      "game": 4,
+      "lines": []
+    },
+    {
+      "game": 5,
+      "lines": []
+    },
+    {
+      "game": 6,
+      "lines": [
+        {
+          "requested": 2400000,
+          "used": 2400392,
+          "depth": 24,
+          "choice": "h6",
+          "score": -55,
+          "pv": "17...h6 18. Nfd4 Ncxe5 19. Bg4 O-O-O 20. Bxe6 Bd6 21. Nf5"
+        }
+      ]
+    },
+    {
+      "game": 14,
+      "lines": []
+    },
+    {
+      "game": 19,
+      "lines": [
+        {
+          "requested": 2400000,
+          "used": 2400319,
+          "depth": 24,
+          "choice": "Bf6",
+          "score": -221,
+          "pv": "18...Bf6 19. a4 a6 20. Nf3 b5 21. axb5 Bg7 22. Qc2"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400322,
+          "depth": 24,
+          "choice": "b6",
+          "score": -228,
+          "pv": "18...b6 19. a4 a6 20. Nf3 Bg7 21. Qe1 b5 22. a5"
+        }
+      ]
+    },
+    {
+      "game": 21,
+      "lines": []
+    },
+    {
+      "game": 22,
+      "lines": []
+    }
+  ]
+}
