@@ -1,0 +1,2084 @@
+{
+  "trial": {
+    "all": {
+      "positions": 768,
+      "parent": 667,
+      "trial": 665,
+      "gains": 26,
+      "losses": 28,
+      "changes": 80
+    },
+    "groups": {
+      "r-2-capture": {
+        "positions": 128,
+        "parent": 118,
+        "trial": 114,
+        "gains": 4,
+        "losses": 8,
+        "changes": 13
+      },
+      "r-2-king": {
+        "positions": 128,
+        "parent": 77,
+        "trial": 72,
+        "gains": 3,
+        "losses": 8,
+        "changes": 29
+      },
+      "r-2-quiet": {
+        "positions": 128,
+        "parent": 120,
+        "trial": 113,
+        "gains": 2,
+        "losses": 9,
+        "changes": 11
+      },
+      "r-4-capture": {
+        "positions": 128,
+        "parent": 127,
+        "trial": 128,
+        "gains": 1,
+        "losses": 0,
+        "changes": 1
+      },
+      "r-4-king": {
+        "positions": 128,
+        "parent": 103,
+        "trial": 116,
+        "gains": 14,
+        "losses": 1,
+        "changes": 21
+      },
+      "r-4-quiet": {
+        "positions": 128,
+        "parent": 122,
+        "trial": 122,
+        "gains": 2,
+        "losses": 2,
+        "changes": 5
+      }
+    },
+    "changes": [
+      {
+        "key": "030a31221f0c0c0a0211",
+        "fen": "8/1P6/8/2K5/7k/8/2P1r3/8 b - - 0 1",
+        "best": "Rxc2+",
+        "before": "Rxc2+",
+        "after": "Re8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03183129081d1d180213",
+        "fen": "8/1P6/1K6/8/P4r2/8/k7/8 b - - 0 1",
+        "best": "Rxa4",
+        "before": "Rb4+",
+        "after": "Rxa4",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0319323a171f1f19020e",
+        "fen": "2K5/2P5/8/8/1P5r/7k/8/8 b - - 0 1",
+        "best": "Rxb4",
+        "before": "Rd4",
+        "after": "Rxb4",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "030d3325000e0e0d020c",
+        "fen": "8/3P4/8/5K2/8/8/5Pr1/k7 b - - 0 1",
+        "best": "Rxf2+",
+        "before": "Rg8",
+        "after": "Rxf2+",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0319323a0b1a1a190214",
+        "fen": "2K5/2P5/8/8/1Pr5/8/3k4/8 b - - 0 1",
+        "best": "Rxb4",
+        "before": "Rxb4",
+        "after": "Rd4",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031c333b0619191c0210",
+        "fen": "3K4/3P4/8/8/1r2P3/8/8/6k1 b - - 0 1",
+        "best": "Rxe4",
+        "before": "Rc4",
+        "after": "Rxe4",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031d333b0b1f1f1d0211",
+        "fen": "3K4/3P4/8/8/5P1r/8/3k4/8 b - - 0 1",
+        "best": "Rxf4",
+        "before": "Rxf4",
+        "after": "Rh3",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a3322063b3b33020d",
+        "fen": "3r4/3P4/8/2K5/2P5/8/8/6k1 b - - 0 1",
+        "best": "Rxd7",
+        "before": "Rxd7",
+        "after": "Kf1",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a3020173232300210",
+        "fen": "8/P1r5/8/K7/2P5/7k/8/8 b - - 0 1",
+        "best": "Rxa7+",
+        "before": "Rxa7+",
+        "after": "Rc8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030c332d033737330210",
+        "fen": "8/3P3r/5K2/8/8/8/4P3/3k4 b - - 0 1",
+        "best": "Rxd7",
+        "before": "Rxd7",
+        "after": "Rh6+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0319303a053434300213",
+        "fen": "2K5/P3r3/8/8/1P6/8/8/5k2 b - - 0 1",
+        "best": "Rxa7",
+        "before": "Rxa7",
+        "after": "Re8+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03193224033737320211",
+        "fen": "8/2P4r/8/4K3/1P6/8/8/3k4 b - - 0 1",
+        "best": "Rxc7",
+        "before": "Rxc7",
+        "after": "Rh5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a30380332321a0210",
+        "fen": "K7/P1r5/8/8/2P5/8/8/3k4 b - - 0 1",
+        "best": "Rxc4",
+        "before": "Rd7",
+        "after": "Rg7",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0309321a1e1f1e15020e",
+        "fen": "8/2P5/8/8/2K3kr/8/1P6/8 b - - 0 1",
+        "best": "Kf3+",
+        "before": "Rh8",
+        "after": "Kg3+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "030a332a013d010a0213",
+        "fen": "5r2/3P4/2K5/8/8/8/2P5/1k6 b - - 0 1",
+        "best": "Kxc2",
+        "before": "Kxc2",
+        "after": "Kb2",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a31201d3f1d1c0216",
+        "fen": "7r/1P6/8/K7/2P2k2/8/8/8 b - - 0 1",
+        "best": "Ke4",
+        "before": "Ke4",
+        "after": "Kg4",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0312333b2f262f2e0212",
+        "fen": "3K4/3P4/7k/6r1/8/2P5/8/8 b - - 0 1",
+        "best": "Kg6",
+        "before": "Rg3",
+        "after": "Kh5",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031f322b003d00090211",
+        "fen": "5r2/2P5/3K4/8/7P/8/8/k7 b - - 0 1",
+        "best": "Kb2",
+        "before": "Kb2",
+        "after": "Kb1",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031930290610060d0212",
+        "fen": "8/P7/1K6/8/1P6/r7/8/6k1 b - - 0 1",
+        "best": "Kf2",
+        "before": "Kg2",
+        "after": "Ra4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031831391d221d1c0216",
+        "fen": "1K6/1P6/8/2r5/P4k2/8/8/8 b - - 0 1",
+        "best": "Ke4",
+        "before": "Kf3",
+        "after": "Ke3",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0319322c1438141b0216",
+        "fen": "r7/2P5/4K3/8/1P6/4k3/8/8 b - - 0 1",
+        "best": "Kd4",
+        "before": "Rg8",
+        "after": "Rh8",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "030b32211f3d1f260213",
+        "fen": "5r2/2P5/8/1K6/7k/8/3P4/8 b - - 0 1",
+        "best": "Kg5",
+        "before": "Kg3",
+        "after": "Rg8",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0313322c1f3f1f26020f",
+        "fen": "7r/2P5/4K3/8/7k/3P4/8/8 b - - 0 1",
+        "best": "Kg5",
+        "before": "Kg4",
+        "after": "Kg3",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031d33250239020b0213",
+        "fen": "1r6/3P4/8/5K2/5P2/8/8/2k5 b - - 0 1",
+        "best": "Kd2",
+        "before": "Kb2",
+        "after": "Rf8+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0317333c012b010a0212",
+        "fen": "4K3/3P4/3r4/8/8/7P/8/1k6 b - - 0 1",
+        "best": "Kc2",
+        "before": "Re6+",
+        "after": "Rd1",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "030a333b3f273f360210",
+        "fen": "3K3k/3P4/8/7r/8/8/2P5/8 b - - 0 1",
+        "best": "Kg7",
+        "before": "Rh2",
+        "after": "Rh4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031c331b0515050c0212",
+        "fen": "8/3P4/8/8/3KP3/5r2/8/5k2 b - - 0 1",
+        "best": "Ke2",
+        "before": "Ke2",
+        "after": "Rf8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031b322a2c3d2c340212",
+        "fen": "5r2/2P5/2K1k3/8/3P4/8/8/8 b - - 0 1",
+        "best": "Ke7",
+        "before": "Ke7",
+        "after": "Kf6",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0319301a1d1e1d24020f",
+        "fen": "8/P7/8/8/1PK2kr1/8/8/8 b - - 0 1",
+        "best": "Ke5+",
+        "before": "Ke5+",
+        "after": "Rg8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030c322b033c030c0212",
+        "fen": "4r3/2P5/3K4/8/8/8/4P3/3k4 b - - 0 1",
+        "best": "Kxe2",
+        "before": "Rg8",
+        "after": "Ra8",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031831190c0d0c130210",
+        "fen": "8/1P6/8/8/PK6/8/4kr2/8 b - - 0 1",
+        "best": "Kd3",
+        "before": "Rf1",
+        "after": "Rf4+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "03083321073f070e0210",
+        "fen": "7r/3P4/8/1K6/8/8/P7/7k b - - 0 1",
+        "best": "Kg2",
+        "before": "Kg1",
+        "after": "Kg2",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "030933320e230e150215",
+        "fen": "8/2KP4/8/3r4/8/8/1P4k1/8 b - - 0 1",
+        "best": "Kf3",
+        "before": "Rd3",
+        "after": "Rc5+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031b3228183d18190211",
+        "fen": "5r2/2P5/K7/8/k2P4/8/8/8 b - - 0 1",
+        "best": "Kb4",
+        "before": "Kb4",
+        "after": "Ka3",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0309323a3e273e350213",
+        "fen": "2K3k1/2P5/8/7r/8/8/1P6/8 b - - 0 1",
+        "best": "Kf7",
+        "before": "Rh2",
+        "after": "Rh4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "030a31210217020a0213",
+        "fen": "8/1P6/8/1K6/8/7r/2P5/2k5 b - - 0 1",
+        "best": "Kxc2",
+        "before": "Kxc2",
+        "after": "Rh5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03083139161c16150216",
+        "fen": "1K6/1P6/8/8/4r3/6k1/P7/8 b - - 0 1",
+        "best": "Kf3",
+        "before": "Rd4",
+        "after": "Rg4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "03183221093809120213",
+        "fen": "r7/2P5/8/1K6/P7/8/1k6/8 b - - 0 1",
+        "best": "Kc3",
+        "before": "Rh8",
+        "after": "Rc8",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031b322a2c3e2c340212",
+        "fen": "6r1/2P5/2K1k3/8/3P4/8/8/8 b - - 0 1",
+        "best": "Ke7",
+        "before": "Kf6",
+        "after": "Kf5",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0314322b0138010a0213",
+        "fen": "r7/2P5/3K4/8/8/4P3/8/1k6 b - - 0 1",
+        "best": "Kc2",
+        "before": "Rg8",
+        "after": "Kc2",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0319332c3f393f36020d",
+        "fen": "1r5k/3P4/4K3/8/1P6/8/8/8 b - - 0 1",
+        "best": "Kg7",
+        "before": "Rg8",
+        "after": "Kg7",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031d3325023f020b0213",
+        "fen": "7r/3P4/8/5K2/5P2/8/8/2k5 b - - 0 1",
+        "best": "Kd2",
+        "before": "Kb2",
+        "after": "Rf8+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "03193018370a0a080213",
+        "fen": "8/P6k/8/8/KP6/8/2r5/8 b - - 0 1",
+        "best": "Ra2+",
+        "before": "Ra2+",
+        "after": "Kg6",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031132181f2525220213",
+        "fen": "8/2P5/8/5r2/K6k/1P6/8/8 b - - 0 1",
+        "best": "Rc5",
+        "before": "Rc5",
+        "after": "Rf8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0311321b070404020210",
+        "fen": "8/2P5/8/8/3K4/1P6/8/4r2k b - - 0 1",
+        "best": "Rc1",
+        "before": "Rc1",
+        "after": "Rd1+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03133033052424200213",
+        "fen": "8/P2K4/8/4r3/8/3P4/8/5k2 b - - 0 1",
+        "best": "Ra5",
+        "before": "Ra5",
+        "after": "Rd5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030b32200917173f0215",
+        "fen": "8/2P5/8/K7/8/7r/1k1P4/8 b - - 0 1",
+        "best": "Rh8",
+        "before": "Rh5+",
+        "after": "Rh8",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031b32253f38383a0210",
+        "fen": "r6k/2P5/8/5K2/3P4/8/8/8 b - - 0 1",
+        "best": "Rc8",
+        "before": "Rc8",
+        "after": "Kg7",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0319323d0e2727370216",
+        "fen": "5K2/2P5/8/7r/1P6/8/6k1/8 b - - 0 1",
+        "best": "Rh7",
+        "before": "Rh7",
+        "after": "Rh8+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031233200f0404030213",
+        "fen": "8/3P4/8/K7/8/2P5/7k/4r3 b - - 0 1",
+        "best": "Rd1",
+        "before": "Rd1",
+        "after": "Ra1+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030f3022180101210211",
+        "fen": "8/P7/8/2K5/k7/8/7P/1r6 b - - 0 1",
+        "best": "Rb5+",
+        "before": "Rb5+",
+        "after": "Rc1+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030b313a032b2b2a0212",
+        "fen": "2K5/1P6/3r4/8/8/8/3P4/3k4 b - - 0 1",
+        "best": "Rc6+",
+        "before": "Rb6",
+        "after": "Rc6+",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0318311b042c2c290212",
+        "fen": "8/1P6/4r3/8/P2K4/8/8/4k3 b - - 0 1",
+        "best": "Rb6",
+        "before": "Rb6",
+        "after": "Rd6+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03173125213333310415",
+        "fen": "8/1P1r4/8/1k3K2/8/7P/8/8 b - - 0 1",
+        "best": "Rxb7",
+        "before": "Rf7+",
+        "after": "Rxb7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031833281e131e250415",
+        "fen": "8/3P4/K7/8/P5k1/3r4/8/8 b - - 0 1",
+        "best": "Kf5",
+        "before": "Rxd7",
+        "after": "Kf5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031c30351f3a1f260413",
+        "fen": "2r5/P4K2/8/8/4P2k/8/8/8 b - - 0 1",
+        "best": "Kg5",
+        "before": "Rc7+",
+        "after": "Kg5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031e30251a3a1a230412",
+        "fen": "2r5/P7/8/5K2/2k3P1/8/8/8 b - - 0 1",
+        "best": "Kd5",
+        "before": "Rc5+",
+        "after": "Kd5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030f322f283d28310413",
+        "fen": "5r2/2P5/k6K/8/8/8/7P/8 b - - 0 1",
+        "best": "Kb7",
+        "before": "Rf6+",
+        "after": "Kb7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030833211e381e250415",
+        "fen": "r7/3P4/8/1K6/6k1/8/P7/8 b - - 0 1",
+        "best": "Kf5",
+        "before": "Kg3",
+        "after": "Kf3",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "030e3028233d232a0416",
+        "fen": "5r2/P7/K7/3k4/8/8/6P1/8 b - - 0 1",
+        "best": "Kc6",
+        "before": "Ke5",
+        "after": "Re8",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031a31090639060d040d",
+        "fen": "1r6/1P6/8/8/2P5/8/1K6/6k1 b - - 0 1",
+        "best": "Kf2",
+        "before": "Rxb7+",
+        "after": "Kf2",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030e311b3d3e3d34040b",
+        "fen": "5kr1/1P6/8/8/3K4/8/6P1/8 b - - 0 1",
+        "best": "Ke7",
+        "before": "Kf7",
+        "after": "Ke7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031e322f301c30310411",
+        "fen": "8/k1P5/7K/8/4r1P1/8/8/8 b - - 0 1",
+        "best": "Kb7",
+        "before": "Re6+",
+        "after": "Kb7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031e322e0b0a0b14040f",
+        "fen": "8/2P5/6K1/8/6P1/8/2rk4/8 b - - 0 1",
+        "best": "Ke3",
+        "before": "Rc6+",
+        "after": "Ke3",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "03163225102a10190412",
+        "fen": "8/2P5/2r5/5K2/8/k5P1/8/8 b - - 0 1",
+        "best": "Kb4",
+        "before": "Rxc7",
+        "after": "Rc2",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031d3227063a060d040d",
+        "fen": "2r5/2P5/8/7K/5P2/8/8/6k1 b - - 0 1",
+        "best": "Kf2",
+        "before": "Rxc7",
+        "after": "Kh2",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031e3028223a222a040f",
+        "fen": "2r5/P7/K7/2k5/6P1/8/8/8 b - - 0 1",
+        "best": "Kc6",
+        "before": "Kc6",
+        "after": "Rd8",
+        "wdl": [
+          2,
+          0
+        ]
+      },
+      {
+        "key": "031f321e292b29320414",
+        "fen": "8/2P5/1k1r4/8/6KP/8/8/8 b - - 0 1",
+        "best": "Kxc7",
+        "before": "Rd4+",
+        "after": "Kxc7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "03143020240f242b0414",
+        "fen": "8/P7/8/K3k3/8/4P3/7r/8 b - - 0 1",
+        "best": "Kd6",
+        "before": "Rh8",
+        "after": "Rb2",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031d3225171a171f040f",
+        "fen": "8/2P5/8/5K2/2r2P2/7k/8/8 b - - 0 1",
+        "best": "Kh4",
+        "before": "Kg3",
+        "after": "Kh4",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031f30261b3b1b240412",
+        "fen": "3r4/P7/8/6K1/3k3P/8/8/8 b - - 0 1",
+        "best": "Ke5",
+        "before": "Rd5+",
+        "after": "Ke5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031f311d192119220410",
+        "fen": "8/1P6/8/1r6/1k3K1P/8/8/8 b - - 0 1",
+        "best": "Kc5",
+        "before": "Rxb7",
+        "after": "Kc5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031d33211b381b230413",
+        "fen": "r7/3P4/8/1K6/3k1P2/8/8/8 b - - 0 1",
+        "best": "Kd5",
+        "before": "Ke4",
+        "after": "Kd5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "0313303811091118040e",
+        "fen": "K7/P7/8/8/8/1k1P4/1r6/8 b - - 0 1",
+        "best": "Ka4",
+        "before": "Kc3",
+        "after": "Ka4",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030e312d1119111a0411",
+        "fen": "8/1P6/5K2/8/1r6/1k6/6P1/8 b - - 0 1",
+        "best": "Kc4",
+        "before": "Kc3",
+        "after": "Rb6+",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031e300d0b19191d0412",
+        "fen": "8/P7/8/8/1r4P1/8/3k1K2/8 b - - 0 1",
+        "best": "Rf4+",
+        "before": "Ra4",
+        "after": "Rf4+",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030d3114052e2e290411",
+        "fen": "8/1P6/6r1/8/8/4K3/5P2/5k2 b - - 0 1",
+        "best": "Rb6",
+        "before": "Rb6",
+        "after": "Re6+",
+        "wdl": [
+          2,
+          0
+        ]
+      },
+      {
+        "key": "030d31250a3f3f3c0416",
+        "fen": "7r/1P6/8/5K2/8/8/2k2P2/8 b - - 0 1",
+        "best": "Re8",
+        "before": "Rb8",
+        "after": "Kc3",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "030f331c200e0e0b0413",
+        "fen": "8/3P4/8/k7/4K3/8/6rP/8 b - - 0 1",
+        "best": "Rd2",
+        "before": "Rd2",
+        "after": "Rg8",
+        "wdl": [
+          2,
+          0
+        ]
+      },
+      {
+        "key": "030c3016052929280411",
+        "fen": "8/P7/1r6/8/8/6K1/4P3/5k2 b - - 0 1",
+        "best": "Ra6",
+        "before": "Rg6+",
+        "after": "Ra6",
+        "wdl": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "cut": {
+    "all": {
+      "positions": 768,
+      "parent": 667,
+      "trial": 659,
+      "gains": 32,
+      "losses": 40,
+      "changes": 98
+    },
+    "groups": {
+      "r-2-capture": {
+        "positions": 128,
+        "parent": 118,
+        "trial": 109,
+        "gains": 4,
+        "losses": 13,
+        "changes": 18
+      },
+      "r-2-king": {
+        "positions": 128,
+        "parent": 77,
+        "trial": 71,
+        "gains": 9,
+        "losses": 15,
+        "changes": 41
+      },
+      "r-2-quiet": {
+        "positions": 128,
+        "parent": 120,
+        "trial": 116,
+        "gains": 4,
+        "losses": 8,
+        "changes": 12
+      },
+      "r-4-capture": {
+        "positions": 128,
+        "parent": 127,
+        "trial": 128,
+        "gains": 1,
+        "losses": 0,
+        "changes": 1
+      },
+      "r-4-king": {
+        "positions": 128,
+        "parent": 103,
+        "trial": 113,
+        "gains": 13,
+        "losses": 3,
+        "changes": 23
+      },
+      "r-4-quiet": {
+        "positions": 128,
+        "parent": 122,
+        "trial": 122,
+        "gains": 1,
+        "losses": 1,
+        "changes": 3
+      }
+    },
+    "changes": [
+      {
+        "key": "030a31221f0c0c0a0211",
+        "fen": "8/1P6/8/2K5/7k/8/2P1r3/8 b - - 0 1",
+        "best": "Rxc2+",
+        "before": "Rxc2+",
+        "after": "Re8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03183129081d1d180213",
+        "fen": "8/1P6/1K6/8/P4r2/8/k7/8 b - - 0 1",
+        "best": "Rxa4",
+        "before": "Rb4+",
+        "after": "Rxa4",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0319323a171f1f19020e",
+        "fen": "2K5/2P5/8/8/1P5r/7k/8/8 b - - 0 1",
+        "best": "Rxb4",
+        "before": "Rd4",
+        "after": "Rxb4",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "030d3325000e0e0d020c",
+        "fen": "8/3P4/8/5K2/8/8/5Pr1/k7 b - - 0 1",
+        "best": "Rxf2+",
+        "before": "Rg8",
+        "after": "Rxf2+",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031c333b0619191c0210",
+        "fen": "3K4/3P4/8/8/1r2P3/8/8/6k1 b - - 0 1",
+        "best": "Rxe4",
+        "before": "Rc4",
+        "after": "Rxe4",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031d333b0b1f1f1d0211",
+        "fen": "3K4/3P4/8/8/5P1r/8/3k4/8 b - - 0 1",
+        "best": "Rxf4",
+        "before": "Rxf4",
+        "after": "Rh3",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0309322a143434320211",
+        "fen": "8/2P1r3/2K5/8/8/4k3/1P6/8 b - - 0 1",
+        "best": "Rxc7+",
+        "before": "Rxc7+",
+        "after": "Re4",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0314322501313132020d",
+        "fen": "8/1rP5/8/5K2/8/4P3/8/1k6 b - - 0 1",
+        "best": "Rxc7",
+        "before": "Rxc7",
+        "after": "Rb5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030b312406303031020d",
+        "fen": "8/rP6/8/4K3/8/8/3P4/6k1 b - - 0 1",
+        "best": "Rxb7",
+        "before": "Rxb7",
+        "after": "Ra5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a3322063b3b33020d",
+        "fen": "3r4/3P4/8/2K5/2P5/8/8/6k1 b - - 0 1",
+        "best": "Rxd7",
+        "before": "Rxd7",
+        "after": "Kf2",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031c322d11313132020e",
+        "fen": "8/1rP5/5K2/8/4P3/1k6/8/8 b - - 0 1",
+        "best": "Rxc7",
+        "before": "Rxc7",
+        "after": "Rb6+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a3020173232300210",
+        "fen": "8/P1r5/8/K7/2P5/7k/8/8 b - - 0 1",
+        "best": "Rxa7+",
+        "before": "Rxa7+",
+        "after": "Rc8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030c332d033737330210",
+        "fen": "8/3P3r/5K2/8/8/8/4P3/3k4 b - - 0 1",
+        "best": "Rxd7",
+        "before": "Rxd7",
+        "after": "Rh6+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03133121022b2b130211",
+        "fen": "8/1P6/3r4/1K6/8/3P4/8/2k5 b - - 0 1",
+        "best": "Rxd3",
+        "before": "Rxd3",
+        "after": "Rd8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030b323b070e0e0b020d",
+        "fen": "3K4/2P5/8/8/8/8/3P2r1/7k b - - 0 1",
+        "best": "Rxd2+",
+        "before": "Rxd2+",
+        "after": "Rg8+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0319303a053434300213",
+        "fen": "2K5/P3r3/8/8/1P6/8/8/5k2 b - - 0 1",
+        "best": "Rxa7",
+        "before": "Rxa7",
+        "after": "Re8+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03193224033737320211",
+        "fen": "8/2P4r/8/4K3/1P6/8/8/3k4 b - - 0 1",
+        "best": "Rxc7",
+        "before": "Rxc7",
+        "after": "Rh5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a30380332321a0210",
+        "fen": "K7/P1r5/8/8/2P5/8/8/3k4 b - - 0 1",
+        "best": "Rxc4",
+        "before": "Rd7",
+        "after": "Rg7",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0309321a1e1f1e15020e",
+        "fen": "8/2P5/8/8/2K3kr/8/1P6/8 b - - 0 1",
+        "best": "Kf3+",
+        "before": "Rh8",
+        "after": "Kg3+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "030a332a013d010a0213",
+        "fen": "5r2/3P4/2K5/8/8/8/2P5/1k6 b - - 0 1",
+        "best": "Kxc2",
+        "before": "Kxc2",
+        "after": "Kb2",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031a31201d3f1d1c0216",
+        "fen": "7r/1P6/8/K7/2P2k2/8/8/8 b - - 0 1",
+        "best": "Ke4",
+        "before": "Ke4",
+        "after": "Kg4",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03193220363e362d020e",
+        "fen": "6r1/2P3k1/8/K7/1P6/8/8/8 b - - 0 1",
+        "best": "Kf6",
+        "before": "Kf6",
+        "after": "Kg6",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031e3130083308110212",
+        "fen": "8/KP1r4/8/8/6P1/8/k7/8 b - - 0 1",
+        "best": "Kb3",
+        "before": "Rg7",
+        "after": "Kb3",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0312333b2f262f2e0212",
+        "fen": "3K4/3P4/7k/6r1/8/2P5/8/8 b - - 0 1",
+        "best": "Kg6",
+        "before": "Rg3",
+        "after": "Kh5",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "030b32210f3e0f160213",
+        "fen": "6r1/2P5/8/1K6/8/8/3P3k/8 b - - 0 1",
+        "best": "Kg3",
+        "before": "Kg3",
+        "after": "Rf8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031f322b003d00090211",
+        "fen": "5r2/2P5/3K4/8/7P/8/8/k7 b - - 0 1",
+        "best": "Kb2",
+        "before": "Kb2",
+        "after": "Kb1",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031930290610060d0212",
+        "fen": "8/P7/1K6/8/1P6/r7/8/6k1 b - - 0 1",
+        "best": "Kf2",
+        "before": "Kg2",
+        "after": "Ra4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031831391d221d1c0216",
+        "fen": "1K6/1P6/8/2r5/P4k2/8/8/8 b - - 0 1",
+        "best": "Ke4",
+        "before": "Kf3",
+        "after": "Ke3",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0319322c1438141b0216",
+        "fen": "r7/2P5/4K3/8/1P6/4k3/8/8 b - - 0 1",
+        "best": "Kd4",
+        "before": "Rg8",
+        "after": "Ke2",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031832330b3f0b120216",
+        "fen": "7r/2PK4/8/8/P7/8/3k4/8 b - - 0 1",
+        "best": "Kc3",
+        "before": "Kc3",
+        "after": "Rh7+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030b32211f3d1f260213",
+        "fen": "5r2/2P5/8/1K6/7k/8/3P4/8 b - - 0 1",
+        "best": "Kg5",
+        "before": "Kg3",
+        "after": "Rg8",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031e31290a0b0a130212",
+        "fen": "8/1P6/1K6/8/6P1/8/2kr4/8 b - - 0 1",
+        "best": "Kd3",
+        "before": "Kd3",
+        "after": "Kc3",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0313322c1f3f1f26020f",
+        "fen": "7r/2P5/4K3/8/7k/3P4/8/8 b - - 0 1",
+        "best": "Kg5",
+        "before": "Kg4",
+        "after": "Kg3",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031d33250239020b0213",
+        "fen": "1r6/3P4/8/5K2/5P2/8/8/2k5 b - - 0 1",
+        "best": "Kd2",
+        "before": "Kb2",
+        "after": "Rf8+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0314313b00150008020d",
+        "fen": "3K4/1P6/8/8/8/4Pr2/8/k7 b - - 0 1",
+        "best": "Ka2",
+        "before": "Rf8+",
+        "after": "Ka2",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031d332a283d2830020d",
+        "fen": "5r2/3P4/k1K5/8/5P2/8/8/8 b - - 0 1",
+        "best": "Ka7",
+        "before": "Ka7",
+        "after": "Ra8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0317333c012b010a0212",
+        "fen": "4K3/3P4/3r4/8/8/7P/8/1k6 b - - 0 1",
+        "best": "Kc2",
+        "before": "Re6+",
+        "after": "Kc2",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031332332f3f2f26020d",
+        "fen": "7r/2PK4/7k/8/8/3P4/8/8 b - - 0 1",
+        "best": "Kg5",
+        "before": "Kg5",
+        "after": "Ra8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030a333b3f273f360210",
+        "fen": "3K3k/3P4/8/7r/8/8/2P5/8 b - - 0 1",
+        "best": "Kg7",
+        "before": "Rh2",
+        "after": "Rh4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031c331b0515050c0212",
+        "fen": "8/3P4/8/8/3KP3/5r2/8/5k2 b - - 0 1",
+        "best": "Ke2",
+        "before": "Ke2",
+        "after": "Rf8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031c313a0a090a13020e",
+        "fen": "2K5/1P6/8/8/4P3/8/1rk5/8 b - - 0 1",
+        "best": "Kd3",
+        "before": "Kd3",
+        "after": "Kc3",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031b322a2c3d2c340212",
+        "fen": "5r2/2P5/2K1k3/8/3P4/8/8/8 b - - 0 1",
+        "best": "Ke7",
+        "before": "Ke7",
+        "after": "Kf7",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0319301a1d1e1d24020f",
+        "fen": "8/P7/8/8/1PK2kr1/8/8/8 b - - 0 1",
+        "best": "Ke5+",
+        "before": "Ke5+",
+        "after": "Rg8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030c322b033c030c0212",
+        "fen": "4r3/2P5/3K4/8/8/8/4P3/3k4 b - - 0 1",
+        "best": "Kxe2",
+        "before": "Rg8",
+        "after": "Kxe2",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031831190c0d0c130210",
+        "fen": "8/1P6/8/8/PK6/8/4kr2/8 b - - 0 1",
+        "best": "Kd3",
+        "before": "Rf1",
+        "after": "Rf4+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "03083321073f070e0210",
+        "fen": "7r/3P4/8/1K6/8/8/P7/7k b - - 0 1",
+        "best": "Kg2",
+        "before": "Kg1",
+        "after": "Rh5+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "030933320e230e150215",
+        "fen": "8/2KP4/8/3r4/8/8/1P4k1/8 b - - 0 1",
+        "best": "Kf3",
+        "before": "Rd3",
+        "after": "Kf2",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0309323a3e273e350213",
+        "fen": "2K3k1/2P5/8/7r/8/8/1P6/8 b - - 0 1",
+        "best": "Kf7",
+        "before": "Rh2",
+        "after": "Rh4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0311303a3d233d340213",
+        "fen": "2K2k2/P7/8/3r4/8/1P6/8/8 b - - 0 1",
+        "best": "Ke7",
+        "before": "Ra5",
+        "after": "Ke7",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "030a31210217020a0213",
+        "fen": "8/1P6/8/1K6/8/7r/2P5/2k5 b - - 0 1",
+        "best": "Kxc2",
+        "before": "Kxc2",
+        "after": "Rh5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03083139161c16150216",
+        "fen": "1K6/1P6/8/8/4r3/6k1/P7/8 b - - 0 1",
+        "best": "Kf3",
+        "before": "Rd4",
+        "after": "Rg4",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "03183221093809120213",
+        "fen": "r7/2P5/8/1K6/P7/8/1k6/8 b - - 0 1",
+        "best": "Kc3",
+        "before": "Rh8",
+        "after": "Rc8",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031b322a2c3e2c340212",
+        "fen": "6r1/2P5/2K1k3/8/3P4/8/8/8 b - - 0 1",
+        "best": "Ke7",
+        "before": "Kf6",
+        "after": "Ke7",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0314322b0138010a0213",
+        "fen": "r7/2P5/3K4/8/8/4P3/8/1k6 b - - 0 1",
+        "best": "Kc2",
+        "before": "Rg8",
+        "after": "Kb2",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "0319332c3f393f36020d",
+        "fen": "1r5k/3P4/4K3/8/1P6/8/8/8 b - - 0 1",
+        "best": "Kg7",
+        "before": "Rg8",
+        "after": "Kg7",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031c333c3e153e360211",
+        "fen": "4K1k1/3P4/8/8/4P3/5r2/8/8 b - - 0 1",
+        "best": "Kg7",
+        "before": "Kg7",
+        "after": "Rf8+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030833233f3e3f36020f",
+        "fen": "6rk/3P4/8/3K4/8/8/P7/8 b - - 0 1",
+        "best": "Kg7",
+        "before": "Kh7",
+        "after": "Kg7",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031d3325023f020b0213",
+        "fen": "7r/3P4/8/5K2/5P2/8/8/2k5 b - - 0 1",
+        "best": "Kd2",
+        "before": "Kb2",
+        "after": "Rf8+",
+        "wdl": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "key": "031e3231083408110211",
+        "fen": "8/1KP1r3/8/8/6P1/8/k7/8 b - - 0 1",
+        "best": "Kb3",
+        "before": "Kb2",
+        "after": "Kb3",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "03083230031414120213",
+        "fen": "8/K1P5/8/8/8/4r3/P7/3k4 b - - 0 1",
+        "best": "Rc3",
+        "before": "Re8",
+        "after": "Rc3",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031132181f2525220213",
+        "fen": "8/2P5/8/5r2/K6k/1P6/8/8 b - - 0 1",
+        "best": "Rc5",
+        "before": "Rc5",
+        "after": "Rf8",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0311321b070404020210",
+        "fen": "8/2P5/8/8/3K4/1P6/8/4r2k b - - 0 1",
+        "best": "Rc1",
+        "before": "Rc1",
+        "after": "Rd1+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03133033052424200213",
+        "fen": "8/P2K4/8/4r3/8/3P4/8/5k2 b - - 0 1",
+        "best": "Ra5",
+        "before": "Ra5",
+        "after": "Rd5+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030b32200917173f0215",
+        "fen": "8/2P5/8/K7/8/7r/1k1P4/8 b - - 0 1",
+        "best": "Rh8",
+        "before": "Rh5+",
+        "after": "Rh8",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "031b32253f38383a0210",
+        "fen": "r6k/2P5/8/5K2/3P4/8/8/8 b - - 0 1",
+        "best": "Rc8",
+        "before": "Rc8",
+        "after": "Kg7",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "0319323d0e2727370216",
+        "fen": "5K2/2P5/8/7r/1P6/8/6k1/8 b - - 0 1",
+        "best": "Rh7",
+        "before": "Rh7",
+        "after": "Rh8+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "031233200f0404030213",
+        "fen": "8/3P4/8/K7/8/2P5/7k/4r3 b - - 0 1",
+        "best": "Rd1",
+        "before": "Rd1",
+        "after": "Ra1+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030930293e14142c0213",
+        "fen": "6k1/P7/1K6/8/8/4r3/1P6/8 b - - 0 1",
+        "best": "Re6+",
+        "before": "Re8",
+        "after": "Re6+",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "030f3022180101210211",
+        "fen": "8/P7/8/2K5/k7/8/7P/1r6 b - - 0 1",
+        "best": "Rb5+",
+        "before": "Rb5+",
+        "after": "Rc1+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "030b313a032b2b2a0212",
+        "fen": "2K5/1P6/3r4/8/8/8/3P4/3k4 b - - 0 1",
+        "best": "Rc6+",
+        "before": "Rb6",
+        "after": "Rc6+",
+        "wdl": [
+          -2,
+          0
+        ]
+      },
+      {
+        "key": "0318311b042c2c290212",
+        "fen": "8/1P6/4r3/8/P2K4/8/8/4k3 b - - 0 1",
+        "best": "Rb6",
+        "before": "Rb6",
+        "after": "Rd6+",
+        "wdl": [
+          0,
+          -2
+        ]
+      },
+      {
+        "key": "03173125213333310415",
+        "fen": "8/1P1r4/8/1k3K2/8/7P/8/8 b - - 0 1",
+        "best": "Rxb7",
+        "before": "Rf7+",
+        "after": "Rxb7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031833281e131e250415",
+        "fen": "8/3P4/K7/8/P5k1/3r4/8/8 b - - 0 1",
+        "best": "Kf5",
+        "before": "Rxd7",
+        "after": "Kf5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031c30351f3a1f260413",
+        "fen": "2r5/P4K2/8/8/4P2k/8/8/8 b - - 0 1",
+        "best": "Kg5",
+        "before": "Rc7+",
+        "after": "Kg5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031b302a193d19200414",
+        "fen": "5r2/P7/2K5/8/1k1P4/8/8/8 b - - 0 1",
+        "best": "Ka5",
+        "before": "Kc4",
+        "after": "Rf6+",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031e30251a3a1a230412",
+        "fen": "2r5/P7/8/5K2/2k3P1/8/8/8 b - - 0 1",
+        "best": "Kd5",
+        "before": "Rc5+",
+        "after": "Kd5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030f322f283d28310413",
+        "fen": "5r2/2P5/k6K/8/8/8/7P/8 b - - 0 1",
+        "best": "Kb7",
+        "before": "Rf6+",
+        "after": "Kb7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030e3028233d232a0416",
+        "fen": "5r2/P7/K7/3k4/8/8/6P1/8 b - - 0 1",
+        "best": "Kc6",
+        "before": "Ke5",
+        "after": "Re8",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031a31090639060d040d",
+        "fen": "1r6/1P6/8/8/2P5/8/1K6/6k1 b - - 0 1",
+        "best": "Kf2",
+        "before": "Rxb7+",
+        "after": "Kf2",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030e311b3d3e3d34040b",
+        "fen": "5kr1/1P6/8/8/3K4/8/6P1/8 b - - 0 1",
+        "best": "Ke7",
+        "before": "Kf7",
+        "after": "Ke7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031f33130406040d040c",
+        "fen": "8/3P4/8/8/7P/3K4/8/4k1r1 b - - 0 1",
+        "best": "Kf2",
+        "before": "Kf2",
+        "after": "Rg8",
+        "wdl": [
+          2,
+          0
+        ]
+      },
+      {
+        "key": "031e322f301c30310411",
+        "fen": "8/k1P5/7K/8/4r1P1/8/8/8 b - - 0 1",
+        "best": "Kb7",
+        "before": "Re6+",
+        "after": "Kb7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031e322e0b0a0b14040f",
+        "fen": "8/2P5/6K1/8/6P1/8/2rk4/8 b - - 0 1",
+        "best": "Ke3",
+        "before": "Rc6+",
+        "after": "Ke3",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "03163225102a10190412",
+        "fen": "8/2P5/2r5/5K2/8/k5P1/8/8 b - - 0 1",
+        "best": "Kb4",
+        "before": "Rxc7",
+        "after": "Kb4",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031d3227063a060d040d",
+        "fen": "2r5/2P5/8/7K/5P2/8/8/6k1 b - - 0 1",
+        "best": "Kf2",
+        "before": "Rxc7",
+        "after": "Kf1",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031e3028223a222a040f",
+        "fen": "2r5/P7/K7/2k5/6P1/8/8/8 b - - 0 1",
+        "best": "Kc6",
+        "before": "Kc6",
+        "after": "Rd8",
+        "wdl": [
+          2,
+          0
+        ]
+      },
+      {
+        "key": "031f321e292b29320414",
+        "fen": "8/2P5/1k1r4/8/6KP/8/8/8 b - - 0 1",
+        "best": "Kxc7",
+        "before": "Rd4+",
+        "after": "Kxc7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "03143020240f242b0414",
+        "fen": "8/P7/8/K3k3/8/4P3/7r/8 b - - 0 1",
+        "best": "Kd6",
+        "before": "Rh8",
+        "after": "Rb2",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031d3225171a171f040f",
+        "fen": "8/2P5/8/5K2/2r2P2/7k/8/8 b - - 0 1",
+        "best": "Kh4",
+        "before": "Kg3",
+        "after": "Kh4",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "0308333b360536350416",
+        "fen": "3K4/3P2k1/8/8/8/8/P7/5r2 b - - 0 1",
+        "best": "Kf7",
+        "before": "Kf7",
+        "after": "Kf8",
+        "wdl": [
+          2,
+          0
+        ]
+      },
+      {
+        "key": "031f30261b3b1b240412",
+        "fen": "3r4/P7/8/6K1/3k3P/8/8/8 b - - 0 1",
+        "best": "Ke5",
+        "before": "Rd5+",
+        "after": "Rg8+",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031f311d192119220410",
+        "fen": "8/1P6/8/1r6/1k3K1P/8/8/8 b - - 0 1",
+        "best": "Kc5",
+        "before": "Rxb7",
+        "after": "Kc4",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "031d33211b381b230413",
+        "fen": "r7/3P4/8/1K6/3k1P2/8/8/8 b - - 0 1",
+        "best": "Kd5",
+        "before": "Ke4",
+        "after": "Kd5",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "0313303811091118040e",
+        "fen": "K7/P7/8/8/8/1k1P4/1r6/8 b - - 0 1",
+        "best": "Ka4",
+        "before": "Kc3",
+        "after": "Ka4",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "030e312d1119111a0411",
+        "fen": "8/1P6/5K2/8/1r6/1k6/6P1/8 b - - 0 1",
+        "best": "Kc4",
+        "before": "Kc3",
+        "after": "Rb6+",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "030d3114052e2e290411",
+        "fen": "8/1P6/6r1/8/8/4K3/5P2/5k2 b - - 0 1",
+        "best": "Rb6",
+        "before": "Rb6",
+        "after": "Re6+",
+        "wdl": [
+          2,
+          0
+        ]
+      },
+      {
+        "key": "030d31250a3f3f3c0416",
+        "fen": "7r/1P6/8/5K2/8/8/2k2P2/8 b - - 0 1",
+        "best": "Re8",
+        "before": "Rb8",
+        "after": "Rg8",
+        "wdl": [
+          0,
+          0
+        ]
+      },
+      {
+        "key": "030c3016052929280411",
+        "fen": "8/P7/1r6/8/8/6K1/4P3/5k2 b - - 0 1",
+        "best": "Ra6",
+        "before": "Rg6+",
+        "after": "Ra6",
+        "wdl": [
+          0,
+          2
+        ]
+      }
+    ]
+  }
+}
