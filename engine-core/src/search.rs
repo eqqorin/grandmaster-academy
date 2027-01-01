@@ -315,14 +315,39 @@ fn terminal(b: &Board, ply: usize) -> i32 {
     }
 }
 
+// A return to an actual game position can claim a draw only after two
+// earlier visits. Keep two copies for the root and Multi-PV draw checks.
+// The search appends its own path after this prefix, so a loop entirely
+// inside a variation still cuts off on its first return. Null searches
+// ignore the prefix and all earlier moves as before.
+fn compact_history(path: &mut Vec<u64>) {
+    path.sort_unstable();
+    let mut kept = 0;
+    let mut start = 0;
+    while start < path.len() {
+        let key = path[start];
+        let mut end = start + 1;
+        while end < path.len() && path[end] == key {
+            end += 1;
+        }
+        if end - start >= 2 {
+            path[kept..kept + 2].fill(key);
+            kept += 2;
+        }
+        start = end;
+    }
+    path.truncate(kept);
+}
+
 impl<'a> Search<'a> {
     fn new(
-        path: Vec<u64>,
+        mut path: Vec<u64>,
         deadline: f64,
         limit: u64,
         stop: Option<&'a AtomicBool>,
         table: Table,
     ) -> Self {
+        compact_history(&mut path);
         Self {
             stop,
             extensions: 0,
@@ -1071,7 +1096,7 @@ pub(crate) fn worker_search(
     } else {
         state.evaluate(&b)
     };
-    if pv.is_empty() || b.half >= 100 || dead_position(&b) {
+    if pv.is_empty() || drawn(&b, &state.path) {
         if !pv.is_empty() {
             score = 0;
             pv.clear();
@@ -1311,6 +1336,28 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn game_history_and_search_loops_have_separate_thresholds() -> Result<(), &'static str> {
+        let mut path = vec![15, 0, 21, 15, 2, 8, 9, 9, 9, 0];
+        let capacity = path.capacity();
+        compact_history(&mut path);
+        assert_eq!(path, [0, 0, 9, 9, 15, 15]);
+        assert_eq!(path.capacity(), capacity);
+        let mut b = Board::from_fen("7k/8/8/8/8/8/4Q3/K7 w - -")?;
+        let mut state = Search::new(
+            vec![b.repetition_key()],
+            f64::INFINITY,
+            MAX_NODES,
+            None,
+            Table::new(),
+        );
+        assert!(state.path.is_empty());
+        state.path.push(b.repetition_key());
+        assert_eq!(state.negamax(&mut b, 2, 4, -INF, INF), Some(0));
+        assert_eq!(state.repetitions, 1);
+        Ok(())
     }
 
     #[test]

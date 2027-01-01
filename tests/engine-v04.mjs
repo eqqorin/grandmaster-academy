@@ -44,7 +44,8 @@ test('perft and exact tactical results survive the JS boundary', () => {
 test('history, invalid requests and a short time budget', () => {
   const fen = '7k/8/8/8/8/4q3/8/K7 w - - 8 12';
   const history = ['7k/8/8/8/8/4q3/8/1K6 b - - 5 10'];
-  assert.equal(inspect(fen, history, 3).scoreCp, 0);
+  assert.ok(inspect(fen, history, 3).scoreCp < -800);
+  assert.equal(inspect(fen, history.concat(history), 3).scoreCp, 0);
   for (const bad of ['bad', [null], ['invalid'], new Array(1025).fill(fen)]) {
     assert.throws(() => search_position(fen, bad, 4, 10));
   }
@@ -113,5 +114,30 @@ test('two pawns against a bare king preserve sole wins and drawing captures', ()
       assert.equal(result.bestMove, expected);
       assert.equal(result.mateIn, null);
     }
+  }
+});
+
+test('a repeated check still loses until a third visit is possible', () => {
+  const game = new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');
+  const history = [];
+  for (let i = 0; i < 2; ++i) {
+    for (const move of ['Qf5', 'Kg8', 'Qg6+']) {
+      history.push(game.fen());
+      game.move(move);
+    }
+    const result = inspect(game.fen(), history, 3);
+    if (i === 0) assert.equal(result.mateIn, -1);
+    else {
+      assert.equal(result.scoreCp, 0);
+      assert.equal(result.bestMove, 'g8h8');
+    }
+    history.push(game.fen());
+    game.move('Kh8');
+  }
+  assert.ok(game.isThreefoldRepetition());
+  for (const past of [history, [...history, game.fen()]]) {
+    const result = inspect(game.fen(), past, 3);
+    assert.equal(result.bestMove, null);
+    assert.equal(result.scoreCp, 0);
   }
 });
