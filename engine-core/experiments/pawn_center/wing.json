@@ -1,0 +1,59 @@
+{
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "index": 14,
+  "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR b KQkq - 0 4",
+  "multipv_nodes": 600000,
+  "forced_nodes": 500000,
+  "best": [
+    {
+      "move": "h5",
+      "cp": -32,
+      "pv": "4...h5 5. c4 e6 6. Nc3 Ne7 7. Nf3 Nd7 8. Be2 dxc4 9. Ng5"
+    },
+    {
+      "move": "a6",
+      "cp": -50,
+      "pv": "4...a6 5. g4 Bd7 6. c4 e6 7. c5 b6 8. Be3 bxc5 9. dxc5"
+    },
+    {
+      "move": "Qc7",
+      "cp": -58,
+      "pv": "4...Qc7 5. h5 h6 6. Nc3 e6 7. Bd3 Bxd3 8. cxd3 Ne7 9. Nf3"
+    },
+    {
+      "move": "h6",
+      "cp": -60,
+      "pv": "4...h6 5. g4 Bd7 6. Be3 e6 7. c4 c5 8. dxc5 Nc6 9. Nc3"
+    },
+    {
+      "move": "Qa5+",
+      "cp": -66,
+      "pv": "4...Qa5+ 5. c3 h5 6. Be2 e6 7. Nd2 Qb6 8. a4 c5 9. a5"
+    },
+    {
+      "move": "Qb6",
+      "cp": -73,
+      "pv": "4...Qb6 5. g4"
+    }
+  ],
+  "forced": {
+    "e6": {
+      "cp": -434,
+      "pv": "4...e6 5. g4 Be4 6. f3 Bxc2 7. Qxc2 h5 8. g5 Ne7 9. Ne2 Nf5 10. g6"
+    },
+    "Na6": {
+      "cp": -99,
+      "pv": "4...Na6 5. c3 h5 6. Nd2 Nc7 7. Be2 g6 8. Nf1 Nh6 9. Ne3 Bd7 10. Nf3"
+    }
+  }
+}

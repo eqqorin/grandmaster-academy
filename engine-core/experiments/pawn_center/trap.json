@@ -1,0 +1,157 @@
+{
+  "sha256": "c6328a91947644aa6c48e72ef48e3f72bb52df53febe19188c7d1d358ec211f4",
+  "rows": [
+    {
+      "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR b KQkq - 0 4",
+      "moves": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 h2h4",
+      "budgets": {
+        "10000": {
+          "move": "b8a6",
+          "san": "Na6",
+          "score": "-66",
+          "nodes": 10000,
+          "depth": 5,
+          "pv": "b8a6 c2c3 g8h6 f1d3 f5e4"
+        },
+        "20000": {
+          "move": "e7e6",
+          "san": "e6",
+          "score": "-81",
+          "nodes": 20000,
+          "depth": 6,
+          "pv": "e7e6 b1c3 f8b4 g1f3 b4c3 b2c3 b8d7"
+        },
+        "50000": {
+          "move": "e7e6",
+          "san": "e6",
+          "score": "-75",
+          "nodes": 50000,
+          "depth": 8,
+          "pv": "e7e6 b1c3 f8b4 g1f3 g8e7 f1d3 b4c3 b2c3 e8g8"
+        },
+        "100000": {
+          "move": "e7e6",
+          "san": "e6",
+          "score": "-75",
+          "nodes": 100000,
+          "depth": 8,
+          "pv": "e7e6 b1c3 f8b4 g1f3 g8e7 f1d3 b4c3 b2c3 e8g8"
+        }
+      }
+    },
+    {
+      "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR w KQkq - 0 5",
+      "moves": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 h2h4 e7e6",
+      "budgets": {
+        "10000": {
+          "move": "g1f3",
+          "san": "Nf3",
+          "score": "+82",
+          "nodes": 10000,
+          "depth": 5,
+          "pv": "g1f3 c6c5 c1g5 d8b6 f1d3 f5d3 d1d3 b6b2"
+        },
+        "20000": {
+          "move": "b1c3",
+          "san": "Nc3",
+          "score": "+76",
+          "nodes": 20000,
+          "depth": 6,
+          "pv": "b1c3 h7h6 g1f3 g8e7 f1d3 b8d7"
+        },
+        "50000": {
+          "move": "b1c3",
+          "san": "Nc3",
+          "score": "+69",
+          "nodes": 50000,
+          "depth": 8,
+          "pv": "b1c3 f8b4 g1f3 b8d7 f1d3 f5d3 c2d3 g8e7"
+        },
+        "100000": {
+          "move": "b1c3",
+          "san": "Nc3",
+          "score": "+69",
+          "nodes": 100000,
+          "depth": 8,
+          "pv": "b1c3 f8b4 g1f3 b8d7 f1d3 f5d3 c2d3 g8e7"
+        }
+      }
+    },
+    {
+      "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P2PP/8/PPP2P2/RNBQKBNR b KQkq - 0 5",
+      "moves": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 h2h4 e7e6 g2g4",
+      "budgets": {
+        "10000": {
+          "move": "f5e4",
+          "san": "Be4",
+          "score": "-41",
+          "nodes": 10000,
+          "depth": 5,
+          "pv": "f5e4 g1f3 g8h6 c1h6 g7h6"
+        },
+        "20000": {
+          "move": "f5e4",
+          "san": "Be4",
+          "score": "-22",
+          "nodes": 20000,
+          "depth": 6,
+          "pv": "f5e4 g1f3 h7h5 g4g5 f8b4 c2c3 b4e7"
+        },
+        "50000": {
+          "move": "f5g6",
+          "san": "Bg6",
+          "score": "-47",
+          "nodes": 50000,
+          "depth": 8,
+          "pv": "f5g6 g1f3 h7h5 g4g5 b8a6 f1g2 a6b4 c2c3"
+        },
+        "100000": {
+          "move": "f5g6",
+          "san": "Bg6",
+          "score": "-47",
+          "nodes": 100000,
+          "depth": 8,
+          "pv": "f5g6 g1f3 h7h5 g4g5 b8a6 f1g2 a6b4 c2c3"
+        }
+      }
+    },
+    {
+      "fen": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3Pb1PP/8/PPP2P2/RNBQKBNR w KQkq - 1 6",
+      "moves": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 h2h4 e7e6 g2g4 f5e4",
+      "budgets": {
+        "10000": {
+          "move": "g1f3",
+          "san": "Nf3",
+          "score": "+41",
+          "nodes": 10000,
+          "depth": 5,
+          "pv": "g1f3 h7h5 g4g5 g8e7 f1g2"
+        },
+        "20000": {
+          "move": "g1f3",
+          "san": "Nf3",
+          "score": "+38",
+          "nodes": 20000,
+          "depth": 7,
+          "pv": "g1f3 c6c5 b1d2 d8a5 c2c3 c5d4 c3d4"
+        },
+        "50000": {
+          "move": "g1f3",
+          "san": "Nf3",
+          "score": "+26",
+          "nodes": 50000,
+          "depth": 8,
+          "pv": "g1f3 c6c5 f1b5 b8c6 b1d2 c5d4 b5c6 b7c6 d2e4 d5e4 f3d4"
+        },
+        "100000": {
+          "move": "g1f3",
+          "san": "Nf3",
+          "score": "+26",
+          "nodes": 100000,
+          "depth": 8,
+          "pv": "g1f3 c6c5 f1b5 b8c6 b1d2 c5d4 b5c6 b7c6 d2e4 d5e4 f3d4"
+        }
+      }
+    }
+  ]
+}
