@@ -17,6 +17,8 @@ use std::sync::{
 mod back_rank;
 mod blockade;
 mod blockade_race;
+#[cfg(feature = "opening-center")]
+mod center;
 mod coordination;
 #[cfg(feature = "correction-history")]
 mod correction;
@@ -245,6 +247,8 @@ struct Search<'a> {
     queen_defender: Option<usize>,
     #[cfg(feature = "opening-development")]
     opening_root: bool,
+    #[cfg(feature = "opening-center")]
+    center_root: bool,
     #[cfg(feature = "quiet-discoveries")]
     discoveries: discovery::Targets,
     minor_root: bool,
@@ -462,6 +466,8 @@ impl<'a> Search<'a> {
             queen_defender: None,
             #[cfg(feature = "opening-development")]
             opening_root: false,
+            #[cfg(feature = "opening-center")]
+            center_root: false,
             #[cfg(feature = "quiet-discoveries")]
             discoveries: Default::default(),
             minor_root: false,
@@ -493,6 +499,10 @@ impl<'a> Search<'a> {
         #[cfg(feature = "quiet-discoveries")]
         {
             self.discoveries = discovery::Targets::new(b);
+        }
+        #[cfg(feature = "opening-center")]
+        {
+            self.center_root = center::applies(b);
         }
         self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
@@ -552,6 +562,10 @@ impl<'a> Search<'a> {
                 #[cfg(feature = "opening-development")]
                 if self.opening_root {
                     base += development::adjustment(b);
+                }
+                #[cfg(feature = "opening-center")]
+                if self.center_root {
+                    base += center::adjustment(b);
                 }
                 if self.minor_root {
                     base += minor_endings::adjustment(b);
@@ -997,6 +1011,8 @@ impl<'a> Search<'a> {
             let pin = candidate.quiet() && pressure.is_some_and(|p| p.threatens(b, mv));
             let forcing =
                 pin || (mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 }));
+            #[cfg(feature = "opening-center")]
+            let forcing = forcing || (self.center_root && center::pawn_tempo(b, mv));
             let trim = selective
                 && depth <= 3
                 && best > -MATE_BOUND

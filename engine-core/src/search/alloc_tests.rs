@@ -517,3 +517,34 @@ fn check_evasions_preserve_every_legal_reply_without_allocating() -> Result<(), 
     }
     Ok(())
 }
+
+#[cfg(feature = "opening-center")]
+#[test]
+fn central_pawn_search_restores_both_drivers_without_allocating() -> Result<(), &'static str> {
+    let (mut board, path, _) = position(
+        "r1bqkb1r/ppp1pppp/2n2n2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+        &[],
+    )?;
+    let initial = board;
+    for multi in [false, true] {
+        let mut roots = Roots::new(&mut board);
+        let mut search = Search::new(path.clone(), f64::INFINITY, 1, None, Table::new());
+        search.init_evaluation(&board);
+        assert!(search.center_root);
+        for budget in [1, 50_000] {
+            search.limit = search.nodes + budget;
+            let result = without_allocating(|| {
+                if multi {
+                    search.root_iteration(&mut board, 2, &mut roots)
+                } else {
+                    search.iteration(&mut board, 3, 0).map(|_| ())
+                }
+            });
+            assert_eq!(result.is_some(), budget > 1);
+            assert_eq!(board, initial);
+            assert_eq!(search.path, path);
+            assert_eq!(search.extensions, 0);
+        }
+    }
+    Ok(())
+}
