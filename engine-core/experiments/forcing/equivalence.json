@@ -1,0 +1,66 @@
+[
+  {
+    "build": "default",
+    "histories": 172,
+    "history_nodes": 20000,
+    "puzzles": {
+      "sha256": [
+        "08141d38b4035ceb3290c6e1f55676048c1eddfe149817556732f4f130466dac",
+        "63c30f6fbeec57fb9600458da979cc82d9ebaf070d120846be72004c2c699533"
+      ],
+      "nodes": 10000,
+      "rooks": {
+        "count": 199,
+        "hits": [
+          172,
+          172
+        ],
+        "signatures_changed": 0,
+        "gained": [],
+        "lost": []
+      },
+      "other": {
+        "count": 1080,
+        "hits": [
+          983,
+          983
+        ],
+        "signatures_changed": 0,
+        "gained": [],
+        "lost": []
+      }
+    }
+  },
+  {
+    "build": "guarded",
+    "histories": 172,
+    "history_nodes": 20000,
+    "puzzles": {
+      "sha256": [
+        "b9e742048a85a7359e88582b4f57b66682c037dad55f8a7073cffdd1102f6d9d",
+        "1dc932ae4ea83ca336357dd654ab2e2acfb8d126597c25770a5393f732509cb9"
+      ],
+      "nodes": 10000,
+      "rooks": {
+        "count": 199,
+        "hits": [
+          172,
+          172
+        ],
+        "signatures_changed": 0,
+        "gained": [],
+        "lost": []
+      },
+      "other": {
+        "count": 1080,
+        "hits": [
+          983,
+          983
+        ],
+        "signatures_changed": 0,
+        "gained": [],
+        "lost": []
+      }
+    }
+  }
+]

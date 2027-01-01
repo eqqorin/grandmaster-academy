@@ -1,0 +1,105 @@
+{
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "nodes": 500000,
+  "rows": [
+    {
+      "turn": 37,
+      "best": "Nf4+",
+      "cp": 612,
+      "played": "Bg3+",
+      "played_cp": 266,
+      "best_line": "37...Nf4+ 38. exf4 Bxd4+ 39. Kd3 Bxb2+ 40. Kc4 Bxc1 41. Qxg7+",
+      "played_line": "37...Bg3+ 38. Kd3 Bxc7 39. Rc2 Ng5 40. Qxg7+ Kxg7 41. Rxg2"
+    },
+    {
+      "turn": 38,
+      "best": "Bxc7",
+      "cp": 274,
+      "played": "Bxc7",
+      "played_cp": 274,
+      "best_line": "38...Bxc7 39. Rc2",
+      "played_line": "38...Bxc7 39. Rc2"
+    },
+    {
+      "turn": 39,
+      "best": "Nf2+",
+      "cp": 359,
+      "played": "Rxb5",
+      "played_cp": 22,
+      "best_line": "39...Nf2+ 40. Kd2 Rxb5 41. Bc3 Rg5 42. Rc8 Ne4+ 43. Kc1",
+      "played_line": "39...Rxb5 40. Rc2"
+    },
+    {
+      "turn": 40,
+      "best": "Qg4",
+      "cp": 18,
+      "played": "Qd5",
+      "played_cp": -271,
+      "best_line": "40...Qg4 41. d5",
+      "played_line": "40...Qd5 41. Qxd5 Rxd5 42. e4 Ra5 43. Bc1 Ng5 44. Rc6"
+    },
+    {
+      "turn": 41,
+      "best": "Rxd5",
+      "cp": -258,
+      "played": "Rxd5",
+      "played_cp": -258,
+      "best_line": "41...Rxd5 42. e4 Ra5 43. Bc1 Ng5 44. Rc6 Nf7 45. Rxb6",
+      "played_line": "41...Rxd5 42. e4 Ra5 43. Bc1 Ng5 44. Rc6 Nf7 45. Rxb6"
+    },
+    {
+      "turn": 42,
+      "best": "Ra5",
+      "cp": -275,
+      "played": "Rg5",
+      "played_cp": -322,
+      "best_line": "42...Ra5 43. Bc1",
+      "played_line": "42...Rg5 43. d5 Rg1 44. Kc4 Re1 45. e5 Kg6 46. a4"
+    },
+    {
+      "turn": 43,
+      "best": "Rg1",
+      "cp": -312,
+      "played": "Rg3+",
+      "played_cp": -365,
+      "best_line": "43...Rg1 44. d5 Rd1+ 45. Ke2 Rd4 46. Ke3 Rd1 47. Bd2",
+      "played_line": "43...Rg3+ 44. Kc4 g5 45. d5 Rg1 46. d6 Rd1 47. Bd2"
+    },
+    {
+      "turn": 44,
+      "best": "Kg6",
+      "cp": -380,
+      "played": "Ng5",
+      "played_cp": -493,
+      "best_line": "44...Kg6 45. e5",
+      "played_line": "44...Ng5 45. Bxg5"
+    },
+    {
+      "turn": 45,
+      "best": "b5+",
+      "cp": -492,
+      "played": "Rxg5",
+      "played_cp": -544,
+      "best_line": "45...b5+ 46. Kxb5 hxg5 47. a4 g4 48. a5 Kg6 49. d5",
+      "played_line": "45...Rxg5 46. e5 h5 47. Kd5 h4 48. Kd6 Rg4 49. d5"
+    },
+    {
+      "turn": 46,
+      "best": "Rg3",
+      "cp": -586,
+      "played": "Rg3",
+      "played_cp": -586,
+      "best_line": "46...Rg3 47. e6",
+      "played_line": "46...Rg3 47. e6"
+    },
+    {
+      "turn": 47,
+      "best": "Rxa3",
+      "cp": -602,
+      "played": "Kg6",
+      "played_cp": -590,
+      "best_line": "47...Rxa3 48. e6 g5 49. Re2 Ra8 50. e7 g4 51. e8=R",
+      "played_line": "47...Kg6 48. e6 Re3 49. Kd6 Kf5 50. d5 g5 51. Rf2+"
+    }
+  ]
+}

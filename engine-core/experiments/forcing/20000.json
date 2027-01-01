@@ -1,0 +1,27 @@
+{
+  "sha256": [
+    "08141d38b4035ceb3290c6e1f55676048c1eddfe149817556732f4f130466dac",
+    "b9e742048a85a7359e88582b4f57b66682c037dad55f8a7073cffdd1102f6d9d"
+  ],
+  "nodes": 20000,
+  "discoveries": {
+    "count": 16,
+    "hits": [
+      15,
+      15
+    ],
+    "signatures_changed": 9,
+    "gained": [],
+    "lost": []
+  },
+  "other": {
+    "count": 1263,
+    "hits": [
+      1153,
+      1153
+    ],
+    "signatures_changed": 0,
+    "gained": [],
+    "lost": []
+  }
+}
