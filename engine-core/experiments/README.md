@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Pawn pushes that uncover an attack](rookwins/uncover/README.md)
+
+The pilot found 20…f6 at 8 million nodes. It still played 18.Bxg7. On 96 previously selected decisions the average change was −2.35 cp at 150,000 nodes and +1.88 cp at 600,000. This trial adds no games or new puzzles. Keep the default and use fresh openings for the next match.
+
 ### [Testing winning captures in full games](rookwins/README.md)
 
 The capture trial lost all 24 games against full native Stockfish 19. All 20 pairs against the default produced identical moves. The [archive](rookwins/all-external.json) covers 388 pairs with **0 wins, 3 draws and 773 losses**. [Seven drills](rookwins/winning-captures.pgn) revisit the **50,735,783 distinct synthetic exercises** already counted. The [round 37 analysis](rookwins/critical.json) identifies a costly pawn grab that persisted at 8 million nodes. Keep the default and use fresh openings for the next trial. The rookhold book is exhausted.

@@ -1,0 +1,176 @@
+{
+  "source": "8d5d7dfc35616ac582136eeac1efad72536bb4f9759ea3f9a84d6f38980ec405",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "rows": [
+    {
+      "case": {
+        "name": "dispatch",
+        "game": 4,
+        "ply": 35,
+        "fen": "r4rk1/3b1pp1/2pR1nqp/p3p1N1/Q3P3/2P1B2P/PP3PP1/5RK1 w - - 0 18",
+        "pgn": "38449acb0a50dd95d92651d05524e11bc318ef7b5db9fe6dc35355e4514f5069"
+      },
+      "budget": 150000,
+      "moves": [
+        "Nf3",
+        "Rfd1"
+      ],
+      "initial": -176,
+      "results": [
+        {
+          "requested": 2400000,
+          "used": 2400459,
+          "depth": 24,
+          "choice": "Nf3",
+          "score": -34,
+          "pv": "18. Nf3 Bxh3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400187,
+          "depth": 25,
+          "choice": "Rfd1",
+          "score": -200,
+          "pv": "18. Rfd1 hxg5"
+        }
+      ],
+      "delta": -166
+    },
+    {
+      "case": {
+        "name": "dispatch",
+        "game": 5,
+        "ply": 19,
+        "fen": "r1bqkb1r/p2n1ppp/4p3/2ppP3/pP6/2P3Q1/1P1P1PPP/RNB1K1NR w KQkq - 0 10",
+        "pgn": "38449acb0a50dd95d92651d05524e11bc318ef7b5db9fe6dc35355e4514f5069"
+      },
+      "budget": 150000,
+      "moves": [
+        "d4",
+        "Nf3"
+      ],
+      "initial": -181,
+      "results": [
+        {
+          "requested": 2400000,
+          "used": 2400503,
+          "depth": 27,
+          "choice": "d4",
+          "score": -92,
+          "pv": "10. d4 cxb4 11. cxb4 Qb6 12. Ne2 Bxb4+ 13. Nbc3 Ba6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400281,
+          "depth": 22,
+          "choice": "Nf3",
+          "score": -330,
+          "pv": "10. Nf3 Ba6 11. b5 Bxb5 12. d4 Qb6 13. Nbd2 h6"
+        }
+      ],
+      "delta": -238
+    },
+    {
+      "case": {
+        "name": "dispatch",
+        "game": 22,
+        "ply": 30,
+        "fen": "2r2rk1/pp2qppp/3pbn2/4p3/2P1P3/1PNQBP2/P5PP/R4RK1 b - - 0 15",
+        "pgn": "38449acb0a50dd95d92651d05524e11bc318ef7b5db9fe6dc35355e4514f5069"
+      },
+      "budget": 600000,
+      "moves": [
+        "a5",
+        "a6"
+      ],
+      "initial": 147,
+      "results": [
+        {
+          "requested": 2400000,
+          "used": 2400061,
+          "depth": 22,
+          "choice": "a5",
+          "score": -298,
+          "pv": "15...a5 16. Rad1 Ne8 17. f4 exf4 18. Bxf4 f6 19. h3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400026,
+          "depth": 25,
+          "choice": "a6",
+          "score": -147,
+          "pv": "15...a6 16. Rad1 Rfd8 17. a4 Qc7 18. h3 h6 19. Kh2"
+        }
+      ],
+      "delta": 151
+    },
+    {
+      "case": {
+        "name": "quietpairs",
+        "game": 14,
+        "ply": 32,
+        "fen": "r2qk2r/1p1b1pp1/p3pn2/2bpN3/5P2/2P2NPp/PPQ2P1P/R4RKB b kq - 3 16",
+        "pgn": "822daea9d0b87ff758f7315d186ec55eeebf2f384834bdb98f0d50339afdef27"
+      },
+      "budget": 150000,
+      "moves": [
+        "Bb5",
+        "Bd6"
+      ],
+      "initial": 152,
+      "results": [
+        {
+          "requested": 2400000,
+          "used": 2400320,
+          "depth": 21,
+          "choice": "Bb5",
+          "score": -303,
+          "pv": "16...Bb5 17. Ng5 O-O 18. Rfe1 Rc8 19. Rad1 Be8 20. Nxh3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400441,
+          "depth": 23,
+          "choice": "Bd6",
+          "score": -118,
+          "pv": "16...Bd6 17. Rfe1"
+        }
+      ],
+      "delta": 185
+    },
+    {
+      "case": {
+        "name": "rookwins",
+        "game": 6,
+        "ply": 26,
+        "fen": "rnb1k2r/pp2q1pp/2p2n2/8/3Np3/P1P3Q1/P3BPPP/R1B1K2R b KQkq - 1 13",
+        "pgn": "9054a56233febf84bd3fe9b3b2a318cd3961e480b10c2e39e92dd41dea873794"
+      },
+      "budget": 600000,
+      "moves": [
+        "e3",
+        "Rf8"
+      ],
+      "initial": -307,
+      "results": [
+        {
+          "requested": 2400000,
+          "used": 2400082,
+          "depth": 23,
+          "choice": "e3",
+          "score": -261,
+          "pv": "13...e3 14. Qxe3 Qxe3 15. Bxe3 Nd5 16. O-O Nd7 17. Ne6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400363,
+          "depth": 21,
+          "choice": "Rf8",
+          "score": -647,
+          "pv": "13...Rf8 14. Bf4 h5 15. Bxb8 h4 16. Qg6+ Qf7 17. Qxf7+"
+        }
+      ],
+      "delta": -386
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "other": "ce4ad518b31d655e5179b7bc55e16f93160ecd29",
+  "books": {
+    "development": {
+      "sha256": "8b176ea7111ab3893de458c948b3500ec6d6edb792108a13806378e22ae9bde7",
+      "records": 128
+    },
+    "followup": {
+      "sha256": "8da47b260518dc08c49f076a2334a0b7ababfe9cb14014b6bdbd4b65dcd0b216",
+      "records": 84
+    },
+    "replication": {
+      "sha256": "24a66c0b9d818582f1580a1c33fa3aa0b33943174d20c4f40b4c03278a1fc258",
+      "records": 192
+    }
+  },
+  "kingnet_lines": 404,
+  "rookhold_lines": 64,
+  "full_local_games": 776,
+  "kingnet_losses": [
+    {
+      "file": "net-external.pgn",
+      "games": 16,
+      "pgn_sha256": "36013eced5e2e861489f89fc34bad3947f4d1901cf9c16419542c2af60acf2f0"
+    },
+    {
+      "file": "net-longer.pgn",
+      "games": 8,
+      "pgn_sha256": "a3e0d449c77c3cdb9b67bcff5a52b388cd74e83a08f2ffa8c892a4089afc0c84"
+    },
+    {
+      "file": "lite-external.pgn",
+      "games": 16,
+      "pgn_sha256": "8f25b3115e5db7ed0ee02fc85ef6064e59901aefee88e9151f447f07d89c25ea"
+    },
+    {
+      "file": "lite-longer.pgn",
+      "games": 8,
+      "pgn_sha256": "ac7cca21a8c8c02562fa2522824c3f838b9ebe954f02b97ba8f8ab3d6fa34ffa"
+    },
+    {
+      "file": "start.pgn",
+      "games": 2,
+      "pgn_sha256": "b4b3e5864ee29cf64be68340e02be32f18ac38c19a4b9c9a52044b9260a03000"
+    }
+  ],
+  "duplicate_games": 0,
+  "both_books": {
+    "8": 2,
+    "16": 0
+  },
+  "external_pairs": {
+    "8": 0,
+    "16": 0
+  },
+  "total_external_pairs": [
+    388,
+    24
+  ],
+  "kingnet_start_games": 2
+}
