@@ -1,0 +1,33 @@
+{
+  "rookwins-external": {
+    "games": 24,
+    "with_material": 0,
+    "with_flags": 0,
+    "positions": 0,
+    "flagged": 0,
+    "examples": []
+  },
+  "rookwins-parent": {
+    "games": 40,
+    "with_material": 2,
+    "with_flags": 0,
+    "positions": 10,
+    "flagged": 0,
+    "examples": [
+      {
+        "game": 21,
+        "ply": 241,
+        "fen": "8/4K3/8/8/8/1R5p/8/5k2 b - - 0 121",
+        "marked": false,
+        "wdl": 0
+      },
+      {
+        "game": 22,
+        "ply": 241,
+        "fen": "8/4K3/8/8/8/1R5p/8/5k2 b - - 0 121",
+        "marked": false,
+        "wdl": 0
+      }
+    ]
+  }
+}

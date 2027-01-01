@@ -1,0 +1,82 @@
+{
+  "draw_rule": [
+    {
+      "hash": "18f818bd3b28a15de8e127bb7304907771075facc994c1ca18f6955134f6ce5a",
+      "first_ten": {
+        "moves": 240,
+        "nodes": 128800.0,
+        "depth": 9.0,
+        "elapsed_ms": 145.695,
+        "at_least_double": 5,
+        "no_search": 0
+      },
+      "whole": {
+        "moves": 1031,
+        "nodes": 148416,
+        "depth": 9,
+        "elapsed_ms": 145.74,
+        "at_least_double": 17,
+        "no_search": 1
+      }
+    },
+    {
+      "hash": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+      "first_ten": {
+        "moves": 240,
+        "nodes": 54404.0,
+        "depth": 15.0,
+        "elapsed_ms": 153.65,
+        "at_least_double": 6,
+        "no_search": 0
+      },
+      "whole": {
+        "moves": 1043,
+        "nodes": 62569,
+        "depth": 15,
+        "elapsed_ms": 152.99,
+        "at_least_double": 21,
+        "no_search": 0
+      }
+    }
+  ],
+  "capture_rule": [
+    {
+      "hash": "edd736ede7e2f41754d5890bb786629e7a974b03eced66b83f6fc71759e49c36",
+      "first_ten": {
+        "moves": 240,
+        "nodes": 27072.0,
+        "depth": 7.0,
+        "elapsed_ms": 152.585,
+        "at_least_double": 1,
+        "no_search": 0
+      },
+      "whole": {
+        "moves": 1176,
+        "nodes": 29376.0,
+        "depth": 7.0,
+        "elapsed_ms": 153.665,
+        "at_least_double": 6,
+        "no_search": 0
+      }
+    },
+    {
+      "hash": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+      "first_ten": {
+        "moves": 240,
+        "nodes": 11266.5,
+        "depth": 12.0,
+        "elapsed_ms": 163.07,
+        "at_least_double": 0,
+        "no_search": 0
+      },
+      "whole": {
+        "moves": 1188,
+        "nodes": 13509.5,
+        "depth": 14.0,
+        "elapsed_ms": 161.97,
+        "at_least_double": 4,
+        "no_search": 0
+      }
+    }
+  ]
+}

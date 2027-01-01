@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Testing winning captures in full games](rookwins/README.md)
+
+The capture trial lost all 24 games against full native Stockfish 19. All 20 pairs against the default produced identical moves. The [archive](rookwins/all-external.json) covers 388 pairs with **0 wins, 3 draws and 773 losses**. [Seven drills](rookwins/winning-captures.pgn) revisit the **50,735,783 distinct synthetic exercises** already counted. The [round 37 analysis](rookwins/critical.json) identifies a costly pawn grab that persisted at 8 million nodes. Keep the default and use fresh openings for the next trial. The rookhold book is exhausted.
+
 ### [Rook endings and winning captures](rookhold/README.md)
 
 The draw trial lost all 24 games against full native Stockfish 19 and scored 20/40 against the integrated control. [42 series](rookhold/all-external.json) now cover **0 wins, 3 draws and 749 losses** across 376 paired openings. The [new defenses](rookhold/keys.json) bring the total to **50,735,783 distinct synthetic puzzles**. A separate winning-capture rule recovered seven answers in cold search. Keep both prototypes offline. Next unused offset 32 in the [new book](rookhold/development.pgn).

@@ -1,0 +1,24 @@
+{
+  "rookwins-external": {
+    "pgn": "9054a56233febf84bd3fe9b3b2a318cd3961e480b10c2e39e92dd41dea873794",
+    "games": 24,
+    "plies": 2748,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "rookwins-parent": {
+    "pgn": "a8c2c29cbed667a557f4416b17126cca9debf505e4ff8316cd63038d455437fc",
+    "games": 40,
+    "plies": 6052,
+    "totals": [
+      10,
+      20,
+      10
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

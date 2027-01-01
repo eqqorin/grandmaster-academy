@@ -1,0 +1,68 @@
+{
+  "engines": [
+    "edd736ede7e2f41754d5890bb786629e7a974b03eced66b83f6fc71759e49c36",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "source": "79b46d016c98616f43382938da4168112bf5cb68b3738f89f1a8f95ed62b8e46",
+  "fen": "r3k2r/pp1nqppp/2n5/2P5/2P5/P3Pp1P/1BQP1PP1/R3K2R w KQkq - 0 18",
+  "moves": [
+    "Bxg7",
+    "gxf3"
+  ],
+  "trial": {
+    "free": {
+      "requested": 8000000,
+      "used": 8000000,
+      "depth": 14,
+      "choice": "Bxg7",
+      "score": -115,
+      "pv": "18. Bxg7 Rg8 19. Qxh7 O-O-O 20. gxf3 Nxc5 21. Rg1 Ne5"
+    },
+    "replies": [
+      {
+        "requested": 2400000,
+        "used": 2400000,
+        "depth": 14,
+        "choice": "fxg2",
+        "score": 105,
+        "pv": "18...fxg2 19. Rg1 Rg8 20. Qxh7 O-O-O 21. Rxg2 Nxc5 22. Qf5+"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400000,
+        "depth": 13,
+        "choice": "Nde5",
+        "score": 153,
+        "pv": "18...Nde5 19. f4 Nf3+ 20. Kf1 O-O 21. d4 Na5 22. Kg2"
+      }
+    ]
+  },
+  "reference": {
+    "free": {
+      "requested": 2400000,
+      "used": 2400057,
+      "depth": 22,
+      "choice": "gxf3",
+      "score": -166,
+      "pv": "18. gxf3 Nxc5"
+    },
+    "forced": [
+      {
+        "requested": 2400000,
+        "used": 2400487,
+        "depth": 21,
+        "choice": "Bxg7",
+        "score": -538,
+        "pv": "18. Bxg7 Rg8 19. Qxh7 O-O-O 20. gxf3 f6 21. Rg1 Nd4"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400359,
+        "depth": 21,
+        "choice": "gxf3",
+        "score": -152,
+        "pv": "18. gxf3 O-O"
+      }
+    ]
+  }
+}

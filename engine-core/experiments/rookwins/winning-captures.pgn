@@ -1,0 +1,83 @@
+[Event "Crownforge endgame study"]
+[Site "Offline"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Two pawns"]
+[Black "Rook"]
+[Result "*"]
+[FEN "8/P4r2/8/8/k2K1P2/8/8/8 b - - 0 1"]
+[SetUp "1"]
+
+{ Black to move. Find the only winning move. } 1... Rxa7 $1 { Take the a-pawn before giving a check. White's king needs only one tempo to draw. } ( 1... Rd7+ $2 { Now White can draw. } 2. Ke5 { The only drawing reply. } ) *
+
+[Event "Crownforge endgame study"]
+[Site "Offline"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Two pawns"]
+[Black "Rook"]
+[Result "*"]
+[FEN "8/kP6/7K/8/7P/2r5/8/8 b - - 0 1"]
+[SetUp "1"]
+
+{ Black to move. Find the only winning move. } 1... Kxb7 $1 { The king can collect b7. A rook move gives White time to push the other pawn. } ( 1... Rc2 $2 { Now White can draw. } 2. h5 { The only drawing reply. } ) *
+
+[Event "Crownforge endgame study"]
+[Site "Offline"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Two pawns"]
+[Black "Rook"]
+[Result "*"]
+[FEN "8/1P1r4/8/1k3K2/8/7P/8/8 b - - 0 1"]
+[SetUp "1"]
+
+{ Black to move. Find the only winning move. } 1... Rxb7 $1 { Take b7. The check on f7 lets the white king attack the rook from g6. } ( 1... Rf7+ $2 { Now White can draw. } 2. Kg6 { The only drawing reply. } ) *
+
+[Event "Crownforge endgame study"]
+[Site "Offline"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Two pawns"]
+[Black "Rook"]
+[Result "*"]
+[FEN "8/2P5/1k1r4/8/6KP/8/8/8 b - - 0 1"]
+[SetUp "1"]
+
+{ Black to move. Find the only winning move. } 1... Kxc7 $1 { Take c7 with the king. A check on the fourth rank lets White improve the king. } ( 1... Rd4+ $2 { Now White can draw. } 2. Kg5 { The only drawing reply. } ) *
+
+[Event "Crownforge endgame study"]
+[Site "Offline"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Two pawns"]
+[Black "Rook"]
+[Result "*"]
+[FEN "8/2Pr4/8/8/4K3/3P3k/8/8 b - - 0 1"]
+[SetUp "1"]
+
+{ Black to move. Find the only winning move. } 1... Rxc7 $1 { Remove the promotion threat. A check allows White a choice of two drawing squares. } ( 1... Re7+ $2 { Now White can draw. } 2. Kf5 { Draw. } ( 2. Kf4 { Draw. } ) ) *
+
+[Event "Crownforge endgame study"]
+[Site "Offline"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Two pawns"]
+[Black "Rook"]
+[Result "*"]
+[FEN "3r4/2P5/2k4K/8/7P/8/8/8 b - - 0 1"]
+[SetUp "1"]
+
+{ Black to move. Find the only winning move. } 1... Kxc7 $1 { Take c7 with the king. The rook check gives White three ways to save the game. } ( 1... Rd6+ $2 { Now White can draw. } 2. Kh7 { Draw. } ( 2. Kg7 { Draw. } ) ( 2. Kg5 { Draw. } ) ) *
+
+[Event "Crownforge endgame study"]
+[Site "Offline"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Two pawns"]
+[Black "Rook"]
+[Result "*"]
+[FEN "k7/P7/8/7K/7P/8/4r3/8 b - - 0 1"]
+[SetUp "1"]
+
+{ Black to move. Find the only winning move. } 1... Kxa7 $1 { Take a7 now. A rook move gives White time to advance the king. } ( 1... Rg2 $2 { Now White can draw. } 2. Kh6 { The only drawing reply. } ) *
