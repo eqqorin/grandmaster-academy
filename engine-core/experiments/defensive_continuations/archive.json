@@ -1,0 +1,407 @@
+{
+  "sha256": [
+    "93535a18e7e5e82dc645e9be02210bd005a7e6c2e0de838aeb81c97f7d1843e6",
+    "ff0ada2983525c35435514cb8659ea6d0973c7f1b38beb4789c92b36d54f0886",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "nodes": 20000,
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "count": 46,
+  "signatures_changed": 16,
+  "different_moves": 4,
+  "positions": [
+    {
+      "source": "experiments/expansion/pressure-external.pgn",
+      "game": 6,
+      "ply": 78,
+      "fen": "7k/p4R1p/2p2NpB/p3P3/2P3P1/1r6/2K5/1b6 w - - 3 40",
+      "prior": "Kxb3",
+      "trial": "Kxb3"
+    },
+    {
+      "source": "experiments/coordination/coord-external.pgn",
+      "game": 6,
+      "ply": 98,
+      "fen": "8/8/4R3/5Nk1/5pPp/5K2/1b3P2/8 w - - 1 50",
+      "prior": "Nd6",
+      "trial": "Nd6"
+    },
+    {
+      "source": "experiments/forks/frontier-external.pgn",
+      "game": 1,
+      "ply": 82,
+      "fen": "8/3k4/1p1bp3/p2p2Bp/1p1P4/r7/P1R1KP2/8 w - - 2 42",
+      "prior": "Bh4",
+      "trial": "Bh4"
+    },
+    {
+      "source": "experiments/coordination/shorter-external.pgn",
+      "game": 7,
+      "ply": 67,
+      "fen": "8/5p1k/4p2p/2N2np1/PP1b4/4PP1P/2R1KP2/1r2B3 b - - 0 34",
+      "prior": "Kg6",
+      "trial": "Kg6"
+    },
+    {
+      "source": "experiments/coordination/proof-external.pgn",
+      "game": 3,
+      "ply": 53,
+      "fen": "3rk2r/1R1n1ppp/2Bb4/5p2/P2P4/7P/3BKP2/2R5 b k - 0 27",
+      "prior": "Ke7",
+      "trial": "Ke7"
+    },
+    {
+      "source": "experiments/incursion/incursion-external.pgn",
+      "game": 13,
+      "ply": 85,
+      "fen": "8/5pkp/8/Pp1B1bp1/2pn4/7P/r2r2PR/6RK b - - 0 43",
+      "prior": "Ne2",
+      "trial": "Ne2"
+    },
+    {
+      "source": "experiments/expansion/expanded-external.pgn",
+      "game": 10,
+      "ply": 71,
+      "fen": "r7/1ppn1k2/pb2p3/6B1/4PP1P/2PN1K2/PPr5/3R3R b - - 0 36",
+      "prior": "Rh8",
+      "trial": "Rh8"
+    },
+    {
+      "source": "experiments/quiescence/horizon-external.pgn",
+      "game": 2,
+      "ply": 106,
+      "fen": "1r4k1/5R2/6p1/3P1N1p/3P1P2/R3K3/5b2/8 w - - 1 54",
+      "prior": "Kxf2",
+      "trial": "Kxf2"
+    },
+    {
+      "source": "experiments/perspectives/dual-external.pgn",
+      "game": 9,
+      "ply": 66,
+      "fen": "1r6/4p3/2kp1pp1/p1pR3p/1rn1PB1P/5KP1/1b3P2/3R4 w - - 0 34",
+      "prior": "Ke2",
+      "prior_cp": -980,
+      "prior_line": "34. Ke2 a4 35. Bd2 R4b5 36. Bc1 a3 37. Bxb2 axb2",
+      "trial": "Kg2",
+      "trial_cp": -899,
+      "trial_line": "34. Kg2 a4 35. Bc1 a3 36. Bxb2 axb2 37. R5d3 Ra4"
+    },
+    {
+      "source": "experiments/forks/ordering-external.pgn",
+      "game": 11,
+      "ply": 88,
+      "fen": "8/8/1p6/2b4p/3k1p2/pR6/P2NKP2/8 w - - 0 45",
+      "prior": "Rh3",
+      "trial": "Rh3"
+    },
+    {
+      "source": "experiments/scouts/scout-external.pgn",
+      "game": 15,
+      "ply": 84,
+      "fen": "8/5pk1/N7/5n1p/2P5/6p1/6K1/4R3 w - - 0 43",
+      "prior": "c5",
+      "trial": "c5"
+    },
+    {
+      "source": "experiments/coordination/proof-external.pgn",
+      "game": 1,
+      "ply": 74,
+      "fen": "8/5ppk/1B5p/1pp5/p1b4P/5PPK/1r6/4R3 w - - 0 38",
+      "prior": "Bxc5",
+      "trial": "Bxc5"
+    },
+    {
+      "source": "experiments/quiescence/horizon-external.pgn",
+      "game": 13,
+      "ply": 93,
+      "fen": "6r1/3k4/2p1p3/3p1pn1/2pP2BP/2BbR1P1/r7/2R3K1 b - - 0 47",
+      "prior": "Ne4",
+      "trial": "Ne4"
+    },
+    {
+      "source": "experiments/repetitions/visit-external.pgn",
+      "game": 9,
+      "ply": 88,
+      "fen": "3R4/1p5k/2b3r1/p7/P1P1p2p/1P2R3/5Pr1/5K2 w - - 0 45",
+      "prior": "Rh3",
+      "trial": "Rh3"
+    },
+    {
+      "source": "experiments/continuation/context-external.pgn",
+      "game": 10,
+      "ply": 65,
+      "fen": "3r4/7R/4p1pb/P1p3k1/2N3n1/2P3P1/2K1P3/R7 b - - 0 33",
+      "prior": "Nf6",
+      "trial": "Nf6"
+    },
+    {
+      "source": "experiments/forks/pawnroot-external.pgn",
+      "game": 11,
+      "ply": 91,
+      "fen": "8/1R3pk1/Pp4pp/r7/3p4/6PP/5PK1/5B2 b - - 2 46",
+      "prior": "h5",
+      "trial": "h5"
+    },
+    {
+      "source": "experiments/approach/approach-external.pgn",
+      "game": 12,
+      "ply": 91,
+      "fen": "8/5ppk/8/8/P1P3Pp/4b2P/1r3p2/3K4 b - - 0 46",
+      "prior": "f1=Q#",
+      "trial": "f1=Q#"
+    },
+    {
+      "source": "experiments/races/race-external.pgn",
+      "game": 1,
+      "ply": 75,
+      "fen": "7r/6k1/6r1/3p1Bp1/Pp2p3/1Pn3P1/3R1P2/4R1K1 b - - 0 38",
+      "prior": "Rgh6",
+      "trial": "Rgh6"
+    },
+    {
+      "source": "experiments/coordination/coord-external.pgn",
+      "game": 20,
+      "ply": 80,
+      "fen": "7r/1R6/5p2/p2p4/1pnp1BP1/1k3P1P/2b1P1B1/6K1 w - - 2 41",
+      "prior": "Rd7",
+      "prior_cp": -748,
+      "prior_line": "41. Rd7 a4 42. Bg3 a3 43. f4 Be4 44. Bxe4 dxe4",
+      "trial": "Kf2",
+      "trial_cp": -628,
+      "trial_line": "41. Kf2 a4 42. g5 a3 43. gxf6 a2 44. Ra7 Rf8"
+    },
+    {
+      "source": "experiments/coordination/shorter-external.pgn",
+      "game": 1,
+      "ply": 57,
+      "fen": "r2br1k1/5pp1/2p4p/1p2B3/pNnP4/2P3P1/5P1P/1R2R1K1 b - - 0 29",
+      "prior": "Nd2",
+      "trial": "Nd2"
+    },
+    {
+      "source": "experiments/shelter/shelter-external.pgn",
+      "game": 7,
+      "ply": 55,
+      "fen": "1r2n1r1/p2k1p2/1pb1pB2/2p1P2P/P1B1P3/1P2K2R/5P2/R7 b - - 0 28",
+      "prior": "Nxf6",
+      "trial": "Nxf6"
+    },
+    {
+      "source": "experiments/quiescence/horizon-external.pgn",
+      "game": 9,
+      "ply": 87,
+      "fen": "8/r2n1pp1/3k3p/p1n2B2/5P1P/2P5/6P1/3R2K1 b - - 1 44",
+      "prior": "Kc6",
+      "trial": "Kc6"
+    },
+    {
+      "source": "experiments/expansion/expanded-external.pgn",
+      "game": 9,
+      "ply": 132,
+      "fen": "8/8/R5p1/1K5p/p5r1/P4kn1/8/8 w - - 2 67",
+      "prior": "Rxa4",
+      "trial": "Rxa4"
+    },
+    {
+      "source": "experiments/perspectives/dual-external.pgn",
+      "game": 12,
+      "ply": 79,
+      "fen": "1r3k2/5p2/4b1p1/P6p/5P2/2P3P1/7P/3R1K2 b - - 0 40",
+      "prior": "Ra8",
+      "trial": "Ra8"
+    },
+    {
+      "source": "experiments/center/centralrisk-external.pgn",
+      "game": 4,
+      "ply": 76,
+      "fen": "8/1kp4p/1p6/7p/5r2/3n4/PPR2P2/5K2 w - - 0 39",
+      "prior": "Ke2",
+      "trial": "Ke2"
+    },
+    {
+      "source": "experiments/continuation/context-external.pgn",
+      "game": 8,
+      "ply": 82,
+      "fen": "2r5/3R1pk1/4p3/p2bP3/P4BPp/1P6/1b2BP2/6K1 w - - 0 42",
+      "prior": "g5",
+      "trial": "g5"
+    },
+    {
+      "source": "experiments/forks/frontier-external.pgn",
+      "game": 12,
+      "ply": 114,
+      "fen": "1r5k/8/5r1p/1P1p2p1/B3p3/p3P1PP/4R1K1/8 w - - 0 58",
+      "prior": "Ra2",
+      "trial": "Ra2"
+    },
+    {
+      "source": "experiments/expansion/expanded-external.pgn",
+      "game": 1,
+      "ply": 108,
+      "fen": "8/6R1/2K2p2/2P2k2/p7/1b6/1r4p1/8 w - - 0 55",
+      "prior": "Kd6",
+      "trial": "Kd6"
+    },
+    {
+      "source": "experiments/threats/protected-external.pgn",
+      "game": 3,
+      "ply": 86,
+      "fen": "8/3p2N1/5N2/1p2p2R/1p6/4PK1p/PP6/6k1 w - - 1 44",
+      "prior": "Rxh3",
+      "trial": "Rxh3"
+    },
+    {
+      "source": "experiments/passers/passers-external.pgn",
+      "game": 14,
+      "ply": 120,
+      "fen": "8/5K1k/4N3/pp3R2/6P1/7P/8/8 w - - 0 61",
+      "prior": "Rh5#",
+      "trial": "Rh5#"
+    },
+    {
+      "source": "experiments/races/race-external.pgn",
+      "game": 7,
+      "ply": 102,
+      "fen": "8/2prb1k1/2N3p1/Pp2P2p/4KP2/3p4/3B4/7R w - - 0 52",
+      "prior": "a6",
+      "trial": "a6"
+    },
+    {
+      "source": "experiments/passers/passers-external.pgn",
+      "game": 3,
+      "ply": 47,
+      "fen": "5rk1/4pp1p/4b1pb/P2p4/N2P4/P3P1P1/4PKBP/7R b - - 0 24",
+      "prior": "Ra8",
+      "trial": "Ra8"
+    },
+    {
+      "source": "experiments/perspectives/mono-external.pgn",
+      "game": 11,
+      "ply": 106,
+      "fen": "4R3/3PbK1k/6p1/7p/2P1N3/8/8/8 w - - 5 54",
+      "prior": "Rxe7",
+      "trial": "Rxe7"
+    },
+    {
+      "source": "experiments/expansion/pressure-external.pgn",
+      "game": 5,
+      "ply": 79,
+      "fen": "6r1/8/4k3/p3pp2/Pp2n1r1/1Pp1PKPp/2P5/2B2RR1 b - - 0 40",
+      "prior": "Rxg3+",
+      "trial": "Rxg3+"
+    },
+    {
+      "source": "experiments/forks/ordering-external.pgn",
+      "game": 5,
+      "ply": 65,
+      "fen": "5rk1/3RRp2/p3n3/P1r4P/8/6P1/6PK/8 b - - 0 33",
+      "prior": "Rxh5+",
+      "trial": "Rxh5+"
+    },
+    {
+      "source": "experiments/expansion/pressure-external.pgn",
+      "game": 7,
+      "ply": 69,
+      "fen": "4r1k1/2p2p2/2R3p1/P3p2p/2P1n3/3rBN2/5PPK/5R2 b - - 3 35",
+      "prior": "Rd7",
+      "prior_cp": -692,
+      "prior_line": "35...Rd7 36. a6 Nd6 37. a7 e4 38. Ng5 f6 39. Nh3",
+      "trial": "Rd6",
+      "trial_cp": -668,
+      "trial_line": "35...Rd6 36. Rxc7 Nf6 37. Kg1 e4 38. Ng5 Red8 39. Nxf7"
+    },
+    {
+      "source": "experiments/quiescence/horizon-external.pgn",
+      "game": 15,
+      "ply": 45,
+      "fen": "1kr5/1p4pp/5n2/pRB5/4p3/2Pn4/2B2PPP/5RK1 b - - 0 23",
+      "prior": "Nxc5",
+      "trial": "Nxc5"
+    },
+    {
+      "source": "experiments/perspectives/dual-external.pgn",
+      "game": 4,
+      "ply": 60,
+      "fen": "r5k1/4nppp/3bp3/3p4/3P4/p1nPBNP1/5PBP/5RK1 w - - 0 31",
+      "prior": "Ra1",
+      "trial": "Ra1"
+    },
+    {
+      "source": "experiments/perspectives/correct-external.pgn",
+      "game": 4,
+      "ply": 102,
+      "fen": "8/5pk1/2b2np1/p2r4/8/2P1RP1P/6P1/7K w - - 0 52",
+      "prior": "c4",
+      "trial": "c4"
+    },
+    {
+      "source": "experiments/quiescence/horizon-external.pgn",
+      "game": 8,
+      "ply": 123,
+      "fen": "8/8/7p/7P/Pp4K1/4b1P1/4k3/5r2 b - a3 0 62",
+      "prior": "bxa3",
+      "trial": "bxa3"
+    },
+    {
+      "source": "experiments/expansion/pressure-external.pgn",
+      "game": 2,
+      "ply": 69,
+      "fen": "3r4/p4p2/3P1p2/5Pk1/7P/1p2NK1P/1P6/3R4 b - - 0 35",
+      "prior": "Kxh4",
+      "trial": "Kxh4"
+    },
+    {
+      "source": "experiments/expansion/expanded-external.pgn",
+      "game": 8,
+      "ply": 125,
+      "fen": "8/5p2/8/8/3b2KP/2pk4/3r1p2/2R5 b - - 0 63",
+      "prior": "Ke2",
+      "trial": "Ke2"
+    },
+    {
+      "source": "experiments/shelter/shelter-external.pgn",
+      "game": 10,
+      "ply": 131,
+      "fen": "8/4k3/8/3R1p2/5N1P/2p3P1/5PK1/2r5 b - - 1 66",
+      "prior": "c2",
+      "trial": "c2"
+    },
+    {
+      "source": "experiments/forks/pawnroot-external.pgn",
+      "game": 12,
+      "ply": 82,
+      "fen": "8/1p6/2bkp3/3p1p2/1p3P1p/1B2r1r1/PP3R2/2KR4 w - - 2 42",
+      "prior": "Rd4",
+      "trial": "Rd4"
+    },
+    {
+      "source": "experiments/approach/approach-external.pgn",
+      "game": 16,
+      "ply": 68,
+      "fen": "8/5rpp/3bk3/3Rp2P/P3P3/1K3PP1/8/8 w - - 1 35",
+      "prior": "Rd3",
+      "trial": "Rd3"
+    },
+    {
+      "source": "experiments/perspectives/correct-external.pgn",
+      "game": 6,
+      "ply": 59,
+      "fen": "6k1/1Rr3p1/3Np1pp/P7/P2P2n1/4P1P1/2r2P1P/5RK1 b - - 0 30",
+      "prior": "R7c6",
+      "prior_cp": -640,
+      "prior_line": "30...R7c6 31. Rb6 Rc7 32. a6 Ra2 33. Ne4 g5 34. Rb7",
+      "trial": "Rxb7",
+      "trial_cp": -695,
+      "trial_line": "30...Rxb7 31. Nxb7 Rc8 32. a6 Nf6 33. Nc5 Rb8 34. Nxe6"
+    }
+  ]
+}

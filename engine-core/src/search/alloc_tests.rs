@@ -240,3 +240,36 @@ fn blockade_search_restores_board_without_allocating() -> Result<(), &'static st
     assert_eq!(board, root);
     Ok(())
 }
+
+#[test]
+fn outside_passer_extension_unwinds_without_allocations() -> Result<(), &'static str> {
+    let root = Board::from_fen("6k1/3R1b1p/3b4/2p2p2/p2B4/2P2N1P/4rPP1/6K1 w - - 0 30")?;
+    let mut search = Search::new(Default::default(), f64::INFINITY, 1, None, Table::new());
+    search.init_evaluation(&root);
+    assert!(search.blockade_root);
+    assert_eq!(search.root_minors, 4);
+    // The two bishops have left and Black can now push a4-a3.
+    let mut board = Board::from_fen("3r2k1/5b2/8/8/p7/8/8/4N1KR b - - 0 31")?;
+    let saved = board;
+    let mut push = None;
+    board.legal_moves(|mv| {
+        if mv.matches_uci("a4a3") {
+            push = Some(mv);
+        }
+    });
+    let code = push.ok_or("Missing pawn push")?.code();
+    search.history[board.side][code as usize] = 16000;
+    // No captures are available. Put the push first to interrupt inside the extension.
+    search.frames[0].killers[0] = code;
+    let interrupted = without_allocating(|| search.negamax(&mut board, 2, 0, -INF, INF));
+    assert!(interrupted.is_none());
+    assert_eq!(search.frames[0].moves[0].mv().code(), code);
+    assert_eq!(search.extensions, 0);
+    assert_eq!(board, saved);
+    search.limit = 20_000;
+    let complete = without_allocating(|| search.negamax(&mut board, 2, 0, -INF, INF));
+    assert!(complete.is_some());
+    assert_eq!(search.extensions, 0);
+    assert_eq!(board, saved);
+    Ok(())
+}

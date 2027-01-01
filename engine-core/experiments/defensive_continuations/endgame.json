@@ -1,0 +1,22 @@
+{
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "fen": "8/B1N2b1p/2p5/5k2/8/p4K1P/6P1/8 w - - 4 48",
+  "forced": [
+    {
+      "move": "Bd4",
+      "cp": 330,
+      "mate": null,
+      "nodes": 2000191,
+      "depth": 25,
+      "pv": "48. Bd4 h5 49. g3 Bb3 50. Na6 Bd1+ 51. Kf2 h4 52. gxh4 Bb3 53. Nc5 Bc4 54. Bc3 Kf4"
+    },
+    {
+      "move": "Be3",
+      "cp": 27,
+      "mate": null,
+      "nodes": 2000535,
+      "depth": 26,
+      "pv": "48. Be3 Ke5 49. Bf4+ Kd4 50. Bd6 a2 51. Kf4 Kd3 52. Be5 Kc2 53. g4 Kb1 54. Na6 a1=R"
+    }
+  ]
+}

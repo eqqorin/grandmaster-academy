@@ -1,0 +1,113 @@
+{
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "decisions": [
+    {
+      "ply": 48,
+      "fen": "1r4k1/2b2b1p/2p5/p4p2/8/2P1B2P/3N1PP1/R5K1 w - - 2 25",
+      "best": {
+        "move": "g3",
+        "cp": -22,
+        "mate": null,
+        "depth": 21,
+        "nodes": 1000595,
+        "pv": "25. g3 Rd8"
+      },
+      "forced": [
+        {
+          "move": "g3",
+          "cp": -20,
+          "mate": null,
+          "depth": 21,
+          "nodes": 1000511,
+          "pv": "25. g3 Rd8"
+        },
+        {
+          "move": "Bd4",
+          "cp": -82,
+          "mate": null,
+          "depth": 21,
+          "nodes": 1000001,
+          "pv": "25. Bd4 Rb2"
+        },
+        {
+          "move": "Nf3",
+          "cp": -102,
+          "mate": null,
+          "depth": 21,
+          "nodes": 1000224,
+          "pv": "25. Nf3 a4"
+        }
+      ]
+    },
+    {
+      "ply": 58,
+      "fen": "6k1/3R1b1p/3b4/2p2p2/p2B4/2P2N1P/4rPP1/6K1 w - - 0 30",
+      "best": {
+        "move": "Be3",
+        "cp": -17,
+        "mate": null,
+        "depth": 22,
+        "nodes": 1000318,
+        "pv": "30. Be3 f4"
+      },
+      "forced": [
+        {
+          "move": "Be3",
+          "cp": -26,
+          "mate": null,
+          "depth": 21,
+          "nodes": 1000176,
+          "pv": "30. Be3 f4 31. Bc1 Be7 32. Ra7 Re4 33. Ra8+ Kg7 34. Ra7 Kf8 35. Ra8+ Be8"
+        },
+        {
+          "move": "Rxd6",
+          "cp": -164,
+          "mate": null,
+          "depth": 24,
+          "nodes": 1000273,
+          "pv": "30. Rxd6 cxd4 31. Ra6 d3 32. Rxa4 d2 33. Ra1 Bd5 34. Kf1 Bc4 35. Kg1 Bb3"
+        }
+      ]
+    },
+    {
+      "ply": 62,
+      "fen": "3R4/5bkp/8/5p2/p2p4/2P2N1P/4rPP1/6K1 w - - 2 32",
+      "best": {
+        "move": "Ra8",
+        "cp": -207,
+        "mate": null,
+        "depth": 22,
+        "nodes": 1000115,
+        "pv": "32. Ra8 dxc3 33. Rxa4 Rb2 34. Nd4 Kf6 35. Ra5 c2 36. Nxc2 Rxc2 37. Ra7 Ra2"
+      },
+      "forced": [
+        {
+          "move": "Ra8",
+          "cp": -183,
+          "mate": null,
+          "depth": 23,
+          "nodes": 1000476,
+          "pv": "32. Ra8 dxc3 33. Rxa4 Rb2 34. Nd4 Kf6 35. Ra5 c2 36. Nxc2 Rxc2 37. f3 Rd2"
+        },
+        {
+          "move": "Nxd4",
+          "cp": -493,
+          "mate": null,
+          "depth": 18,
+          "nodes": 1000315,
+          "pv": "32. Nxd4 Re1+ 33. Kh2 a3 34. Nc2 a2 35. Nxe1 a1=Q 36. Nf3 Qxc3 37. Rd1 Qc2"
+        }
+      ]
+    }
+  ]
+}

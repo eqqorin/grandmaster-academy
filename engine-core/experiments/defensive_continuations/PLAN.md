@@ -1,0 +1,5 @@
+# Defensive continuation experiment
+
+The known development positions are the White decisions in game two of the previous blockade replay, plus the existing puzzle collection. Inspect the decisions on moves 25, 30 and 32 with Stockfish 19 at one million requested nodes separately per move. Use the previous default release as the control. Select a simple change on the development examples before checking game outcomes on the archive. Retain the move 24 test and the 10,000 and 20,000 node puzzle checks.
+
+Use the same 46 eligible positions as the blockade trial. This is a regression sample already used in earlier work. At 20,000 nodes compare every changed move using fresh 300,000 node reference searches and play all such positions to termination with each engine facing Stockfish at 20,000 requested nodes per move. Count results for the side making the decision. Record a separate comparison from the original game starting at moves 20, 25, 30 and 32 at 20,000 nodes and move 30 at 10,000 and 50,000. Earlier moves are fixed. No rating or normal-opening claims from these replays.
