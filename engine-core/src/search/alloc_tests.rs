@@ -475,3 +475,42 @@ fn interrupted_discovery_restores_single_and_multi_pv_without_allocating(
     }
     Ok(())
 }
+
+#[test]
+fn check_evasions_preserve_every_legal_reply_without_allocating() -> Result<(), &'static str> {
+    let mut search = Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None, Table::new());
+    for (fen, non_king) in [
+        // Double check, a pawn checker, a knight checker, and a slider.
+        ("4r1k1/8/8/8/1b6/8/8/R3K2R w KQ - 0 1", 0),
+        ("4k3/8/8/3pP3/4K3/8/8/R7 w - d6 0 2", 1),
+        ("4k3/8/8/8/8/5n2/6P1/R3K2R w - - 0 1", 1),
+        ("4r1k1/8/8/8/8/8/8/R2BK2R w - - 0 1", 1),
+        // Interpose on a diagonal. A black pawn can also answer a pawn
+        // check by capturing en passant away from the checker's square.
+        ("k7/4b3/8/8/1K6/8/8/3R4 w - - 1 2", 1),
+        ("r7/8/8/4k3/3Pp3/8/8/4K3 b - d3 0 2", 1),
+        // All four interposing promotions must survive.
+        ("K6r/2P5/8/8/8/8/8/4k3 w - - 0 1", 4),
+    ] {
+        let board = Board::from_fen(fen)?;
+        assert!(board.in_check(), "{fen}");
+        without_allocating(|| search.order_evasions(&board, 0, 0));
+        let kept = &search.frames[0].moves;
+        assert_eq!(
+            kept.iter().filter(|c| c.mv().kind != K).count(),
+            non_king,
+            "{fen}"
+        );
+        board.pseudo_moves(|mv| {
+            let mut child = board;
+            let _ = child.make_move(mv);
+            if !child.checked(board.side) {
+                assert!(
+                    kept.iter().any(|c| c.mv().code() == mv.code()),
+                    "{fen} {mv:?}"
+                );
+            }
+        });
+    }
+    Ok(())
+}

@@ -127,6 +127,37 @@ impl Board {
         king | KING_LINES[king.trailing_zeros() as usize] | pawns
     }
 
+    /// While in check a non-king reply must capture the lone checker
+    /// or interpose on its ray. En passant is handled by the caller.
+    pub(crate) fn evasion_targets(&self) -> u64 {
+        let king = self.pieces[self.side][K].trailing_zeros() as usize;
+        let them = &self.pieces[1 - self.side];
+        let occ = self.occupied();
+        let diagonal = slides(king, occ, 4..8);
+        let straight = slides(king, occ, 0..4);
+        let bishops = diagonal & (them[B] | them[Q]);
+        let rooks = straight & (them[R] | them[Q]);
+        let checkers = bishops
+            | rooks
+            | (PAWNS[self.side][king] & them[P])
+            | (KNIGHTS[king] & them[N])
+            | (KINGS[king] & them[K]);
+        debug_assert_ne!(checkers, 0);
+        if !checkers.is_power_of_two() {
+            return 0;
+        }
+        let from = checkers.trailing_zeros() as usize;
+        // Collinear, mutually visible sliders share exactly the squares
+        // between them when intersecting attacks of the same ray type.
+        if bishops != 0 {
+            checkers | (diagonal & slides(from, occ, 4..8))
+        } else if rooks != 0 {
+            checkers | (straight & slides(from, occ, 0..4))
+        } else {
+            checkers
+        }
+    }
+
     pub(crate) fn generate(&self, tactical: bool, mut emit: impl FnMut(Move)) {
         let c = self.side;
         let enemy = 1 - c;

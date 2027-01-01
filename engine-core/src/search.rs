@@ -698,6 +698,24 @@ impl<'a> Search<'a> {
         frame.moves.sort_unstable_by_key(|m| -m.priority);
     }
 
+    fn order_evasions(&mut self, b: &Board, ply: usize, hash_move: u16) {
+        self.order(b, ply, hash_move, false);
+        // Compact *after* the unstable sort to preserve priority ties. The
+        // remaining candidates still need the usual king-safety test.
+        let targets = b.evasion_targets();
+        let moves = &mut self.frames[ply].moves;
+        let mut kept = 0;
+        for i in 0..moves.len() {
+            let mv = moves[i].mv();
+            if mv.kind == K || targets & (1 << mv.to) != 0 || (mv.kind == P && b.ep == Some(mv.to))
+            {
+                moves[kept] = moves[i];
+                kept += 1;
+            }
+        }
+        moves.truncate(kept);
+    }
+
     fn cutoff(&mut self, side: usize, ply: usize, mv: Move, depth: u8) {
         let code = mv.code();
         #[cfg(feature = "reply-ordering")]
@@ -952,7 +970,11 @@ impl<'a> Search<'a> {
         } else {
             200_000
         };
-        self.order(b, ply, hash_move, false);
+        if check {
+            self.order_evasions(b, ply, hash_move);
+        } else {
+            self.order(b, ply, hash_move, false);
+        }
         let mut best = -INF;
         let mut best_move = 0;
         #[cfg(feature = "correction-history")]
@@ -1184,7 +1206,11 @@ impl<'a> Search<'a> {
         }
         // In check all evasions (including quiet interpositions) are mandatory.
         let verify = b.legality_sources(check);
-        self.order(b, ply, 0, !check);
+        if check {
+            self.order_evasions(b, ply, 0);
+        } else {
+            self.order(b, ply, 0, true);
+        }
         #[cfg(feature = "fork-frontier")]
         if !check && !self.probing_fork {
             forks::append(b, &mut self.frames[ply].moves);
