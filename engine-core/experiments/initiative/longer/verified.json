@@ -1,0 +1,70 @@
+{
+  "start": {
+    "log_sha256": "9cfea7e0087a845f6fe7590e22a9b2e286f3fc14627eab1a11d594a553c0addb",
+    "pgn_sha256": "2f78d1719e27614a4787d843aec9276fed535d5796630ccae4dc9883ac0ad216",
+    "wins": 0,
+    "draws": 0,
+    "losses": 2,
+    "clocks": [
+      {
+        "turns": 72,
+        "median_ms": 971.1,
+        "max_ms": 1182.67,
+        "median_depth": 10.0,
+        "zero_depth": 0
+      },
+      {
+        "turns": 73,
+        "median_ms": 1011.59,
+        "max_ms": 1447.63,
+        "median_depth": 17,
+        "zero_depth": 0
+      }
+    ]
+  },
+  "longer": {
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "games": 2,
+    "wins": 0,
+    "draws": 0,
+    "losses": 2,
+    "matches": [
+      {
+        "pgn": "longer.pgn",
+        "pgn_sha256": "d3b266a0f27c909923ec55e1d442e4a16a4e0adbab72cedd3a08b45fccb8283d",
+        "candidate": "a3dc654dee55fb96d696ac522fb6b7cc44ecc4f94c1346302b6d1f5ab9202c40",
+        "requested_ms": 500,
+        "pairs": 1,
+        "wins": [],
+        "draws": 0,
+        "losses": 2
+      }
+    ],
+    "clocks": [
+      {
+        "turns": 82,
+        "median_ms": 481.31,
+        "max_ms": 847.75,
+        "median_depth": 11.0,
+        "zero_depth": 0
+      },
+      {
+        "turns": 83,
+        "median_ms": 504.87,
+        "max_ms": 670.02,
+        "median_depth": 17,
+        "zero_depth": 0
+      }
+    ]
+  }
+}

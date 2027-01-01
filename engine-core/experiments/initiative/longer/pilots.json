@@ -1,0 +1,893 @@
+{
+  "release": {
+    "binary": "a3dc654dee55fb96d696ac522fb6b7cc44ecc4f94c1346302b6d1f5ab9202c40",
+    "solved": 1149,
+    "mean_depth": 5.8694,
+    "prior_failures": [
+      {
+        "game": 1,
+        "played": "Qd4",
+        "original": {
+          "move": "Be3",
+          "depth": 7,
+          "nodes": 61440,
+          "score": "-9",
+          "line": "18. Be3 Qc7 19. Na4 Bf5 20. Rc1 Bxa3 21. Rxc4"
+        },
+        "retry": {
+          "move": "Qd4",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "-30",
+          "line": "18. Qd4 Qc7 19. Qxc4 Bc5+ 20. Kh1 Bf5 21. Bd3 Bxd3 22. Qxd3 Rad8"
+        }
+      },
+      {
+        "game": 3,
+        "played": "O-O",
+        "original": {
+          "move": "Rf8",
+          "depth": 8,
+          "nodes": 92096,
+          "score": "+24",
+          "line": "17...Rf8 18. Be3 c6 19. Bf2 Qc7 20. Ne5 Rd8 21. Bxh4"
+        },
+        "retry": {
+          "move": "Rf8",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "+19",
+          "line": "17...Rf8 18. Be3 c6 19. Bf2 Qc7 20. Ne5 Rd8 21. Kh2 Bc4 22. Bxh4"
+        }
+      },
+      {
+        "game": 4,
+        "played": "Bh6",
+        "original": {
+          "move": "Bh6",
+          "depth": 9,
+          "nodes": 146816,
+          "score": "-42",
+          "line": "17. Bh6 hxg3 18. Bxf8 gxh2+ 19. Kxh2 Qd6+ 20. Kh1 Rxf8 21. Rxe7 Qxe7 22. Qxd5"
+        },
+        "retry": {
+          "move": "Be5",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-62",
+          "line": "17. Be5 f6 18. g4 fxe5 19. gxh5 Bg5 20. Nf1 gxh5 21. Rxe5 Rxf3 22. Rxd5"
+        }
+      },
+      {
+        "game": 9,
+        "played": "Nb5",
+        "original": {
+          "move": "Nb5",
+          "depth": 8,
+          "nodes": 70208,
+          "score": "+27",
+          "line": "16. Nb5 a6 17. Qxa6 Bd2+ 18. Kf1 Bf4 19. Re1 O-O 20. Qa4 Bxc7 21. Qxc4"
+        },
+        "retry": {
+          "move": "Qxd7+",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-7",
+          "line": "16. Qxd7+ Kxd7 17. O-O Kxc7 18. Rad1 Rcd8 19. Rde1 e6 20. Re4 Rd2 21. Rxc4+ Kb6"
+        }
+      },
+      {
+        "game": 10,
+        "played": "Nec6",
+        "original": {
+          "move": "Nec6",
+          "depth": 10,
+          "nodes": 149824,
+          "score": "+33",
+          "line": "18...Nec6 19. Qc4 Bh4 20. Ne4 b5 21. Qc5 Be7 22. Qc3 Nb4 23. Nf6+ Bxf6 24. Qxb4"
+        },
+        "retry": {
+          "move": "Nec6",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "+33",
+          "line": "18...Nec6 19. Qc4 Bh4 20. Ne4 b5 21. Qc5 Be7 22. Qc3 Nb4 23. Nf6+ Bxf6 24. Qxb4"
+        }
+      },
+      {
+        "game": 11,
+        "played": "O-O-O",
+        "original": {
+          "move": "Nxe3",
+          "depth": 8,
+          "nodes": 89024,
+          "score": "-77",
+          "line": "11...Nxe3 12. Qxe3 Qa4 13. cxd5 Qb4+ 14. Rd2 Bxd5 15. Bb5+ Bc6 16. Bxc6+ bxc6"
+        },
+        "retry": {
+          "move": "Nxe3",
+          "depth": 11,
+          "nodes": 240000,
+          "score": "-40",
+          "line": "11...Nxe3 12. fxe3 dxc4 13. Bxc4 Qc6 14. Rf1 Bg7 15. Bxe6 fxe6 16. Nb5 Bxe5"
+        }
+      },
+      {
+        "game": 12,
+        "played": "Rxc6",
+        "original": {
+          "move": "Rxc6",
+          "depth": 10,
+          "nodes": 141952,
+          "score": "-10",
+          "line": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rxe6 fxe6 18. Qxe6+ Kh8 19. Nc4 Qxd4 20. Qxe7"
+        },
+        "retry": {
+          "move": "Rxc6",
+          "depth": 11,
+          "nodes": 240000,
+          "score": "-7",
+          "line": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Nb5 Rad8 18. Ra6 Bxd4 19. Nxd4 Qxd4 20. Rxa7"
+        }
+      },
+      {
+        "game": 17,
+        "played": "Rxa7",
+        "original": {
+          "move": "Rxa7",
+          "depth": 9,
+          "nodes": 135424,
+          "score": "+75",
+          "line": "16. Rxa7 d4 17. Rc7 Qb6 18. Re7 Qd6 19. Re4 d3 20. h3"
+        },
+        "retry": {
+          "move": "Rxa7",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "+75",
+          "line": "16. Rxa7 d4 17. Rc7 Qb6 18. Re7 Qd6 19. Re4 d3 20. h3"
+        }
+      },
+      {
+        "game": 18,
+        "played": "Rab8",
+        "original": {
+          "move": "c6",
+          "depth": 10,
+          "nodes": 175808,
+          "score": "0",
+          "line": "18...c6 19. dxc6 Rac8 20. Bf4 Nh5 21. Be3 Rcd8+ 22. Ke2 Nf4+ 23. Kf2 Nd3+ 24. Ke2 Nf4+"
+        },
+        "retry": {
+          "move": "c6",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "0",
+          "line": "18...c6 19. dxc6 Rac8 20. Bf4 Nh5 21. Be3 Rcd8+ 22. Ke2 Nf4+ 23. Kf2 Nd3+ 24. Ke2 Nf4+"
+        }
+      },
+      {
+        "game": 20,
+        "played": "cxd6",
+        "original": {
+          "move": "cxd6",
+          "depth": 10,
+          "nodes": 169472,
+          "score": "-19",
+          "line": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Nd2 Nxd2 18. Qxd2 Qh3"
+        },
+        "retry": {
+          "move": "cxd6",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-19",
+          "line": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Nd2 Nxd2 18. Qxd2 Qh3"
+        }
+      }
+    ],
+    "selected": [
+      {
+        "round": 109,
+        "side": "white",
+        "played": "b4",
+        "reference": "Nf3",
+        "move": "b4",
+        "depth": 9,
+        "nodes": 81536,
+        "score": "-57",
+        "line": "11. b4 Qxe5 12. bxc5 Bf5 13. Re1 Qxc5 14. Nb5 Nxe2+ 15. Qxe2 Rae8"
+      },
+      {
+        "round": 109,
+        "side": "black",
+        "played": "Bxf2+",
+        "reference": "O-O",
+        "move": "Bxf2+",
+        "depth": 7,
+        "nodes": 91520,
+        "score": "+11",
+        "line": "13...Bxf2+ 14. Rxf2 Qxd3 15. Qd2 Qxd2 16. Rxd2 Be6 17. Re1"
+      },
+      {
+        "round": 110,
+        "side": "black",
+        "played": "Qc7",
+        "reference": "g6",
+        "move": "Qc7",
+        "depth": 9,
+        "nodes": 135168,
+        "score": "-1",
+        "line": "14...Qc7 15. Nc3 Rfd8 16. Qc2 b4 17. Ne4 c5 18. Rad1 Bd5"
+      },
+      {
+        "round": 110,
+        "side": "white",
+        "played": "Nd2",
+        "reference": "a3",
+        "move": "Nd2",
+        "depth": 9,
+        "nodes": 191424,
+        "score": "-42",
+        "line": "20. Nd2 Nd3 21. Rb1 Qd5 22. Nf3 f6 23. Bf4 e5 24. Bg3"
+      },
+      {
+        "round": 111,
+        "side": "white",
+        "played": "Rxe6",
+        "reference": "Ne2",
+        "move": "Rxe6",
+        "depth": 10,
+        "nodes": 135936,
+        "score": "-169",
+        "line": "20. Rxe6 fxe6 21. Bc4 Kf7 22. Ne2 a3 23. Ba2 Rad8 24. Nd4 Rfe8"
+      },
+      {
+        "round": 111,
+        "side": "black",
+        "played": "Ne4",
+        "reference": "Rd8",
+        "move": "Ne4",
+        "depth": 9,
+        "nodes": 93312,
+        "score": "-41",
+        "line": "14...Ne4 15. Qe3 d5 16. Nb6 Rb8 17. Nf3 h6 18. O-O Qg6"
+      },
+      {
+        "round": 112,
+        "side": "black",
+        "played": "g4",
+        "reference": "Kh8",
+        "move": "g4",
+        "depth": 8,
+        "nodes": 149248,
+        "score": "+23",
+        "line": "14...g4 15. O-O-O a5 16. Kb1 a4 17. Rhg1 Qc7 18. Rge1"
+      },
+      {
+        "round": 112,
+        "side": "white",
+        "played": "h4",
+        "reference": "f4",
+        "move": "h4",
+        "depth": 10,
+        "nodes": 169152,
+        "score": "-11",
+        "line": "18. h4 c4 19. Nc5 Bg4 20. Qe1 Nd3 21. Bxd3 cxd3 22. f3 Bf5 23. fxe4 dxe4 24. Nxb7"
+      }
+    ],
+    "gains": [],
+    "losses": []
+  },
+  "direct": {
+    "binary": "f0f65dd03ef676e43d4b63a70bdca060d56da098d500ac26d28929773c34e0a9",
+    "solved": 1151,
+    "mean_depth": 5.8514,
+    "prior_failures": [
+      {
+        "game": 1,
+        "played": "Qd4",
+        "original": {
+          "move": "Be3",
+          "depth": 8,
+          "nodes": 61440,
+          "score": "-11",
+          "line": "18. Be3 Bf5 19. Bb6 Qb8 20. Bxc4 Bxb1 21. Qxb1 Bxa3"
+        },
+        "retry": {
+          "move": "Be3",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-44",
+          "line": "18. Be3 Bf5 19. Rb6 Bxa3 20. Bf2 Bd6 21. Bd4 Ne4 22. Nxe4 Rxe4 23. Bxc4 Bxf4"
+        }
+      },
+      {
+        "game": 3,
+        "played": "O-O",
+        "original": {
+          "move": "Rf8",
+          "depth": 8,
+          "nodes": 92096,
+          "score": "+24",
+          "line": "17...Rf8 18. Be3 c6 19. Ne5 Qc7 20. Bf2 Rd8 21. Bxh4"
+        },
+        "retry": {
+          "move": "Rf8",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "+12",
+          "line": "17...Rf8 18. Be3 c6 19. Ne5 Nd7 20. Bf2 Nxe5 21. dxe5 Rh8"
+        }
+      },
+      {
+        "game": 4,
+        "played": "Bh6",
+        "original": {
+          "move": "Bh6",
+          "depth": 10,
+          "nodes": 146816,
+          "score": "-56",
+          "line": "17. Bh6 hxg3 18. hxg3 Re8 19. Kg2 Nxg3 20. Rxe7 Rxe7 21. Kxg3 Re2"
+        },
+        "retry": {
+          "move": "Bh6",
+          "depth": 11,
+          "nodes": 240000,
+          "score": "-53",
+          "line": "17. Bh6 hxg3 18. hxg3 Re8 19. Kg2 Qd6 20. Nf1 g5 21. Rxe7 Rxe7 22. Bxg5"
+        }
+      },
+      {
+        "game": 9,
+        "played": "Nb5",
+        "original": {
+          "move": "Qxd7+",
+          "depth": 8,
+          "nodes": 70208,
+          "score": "-2",
+          "line": "16. Qxd7+ Kxd7 17. Rd1+ Kxc7 18. O-O Rhe8 19. Rd4 Kb6 20. Nd5+ Kb5 21. Re1"
+        },
+        "retry": {
+          "move": "Qxd7+",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "0",
+          "line": "16. Qxd7+ Kxd7 17. Rd1+ Kxc7 18. O-O Rb8 19. Nd5+ Kc8 20. Nxe7+ Kc7 21. Nd5+ Kc6 22. Ne7+ Kc7"
+        }
+      },
+      {
+        "game": 10,
+        "played": "Nec6",
+        "original": {
+          "move": "Nec6",
+          "depth": 9,
+          "nodes": 149824,
+          "score": "+36",
+          "line": "18...Nec6 19. Ne4 Be7 20. Qc4 b5 21. Qc3 b4 22. Qc4 Qc7"
+        },
+        "retry": {
+          "move": "Nec6",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "+36",
+          "line": "18...Nec6 19. Ne4 Be7 20. Qc4 b5 21. Qc3 b4 22. Qc4 Qc7"
+        }
+      },
+      {
+        "game": 11,
+        "played": "O-O-O",
+        "original": {
+          "move": "O-O-O",
+          "depth": 8,
+          "nodes": 89024,
+          "score": "-52",
+          "line": "11...O-O-O 12. cxd5 Nxe3 13. Qxe3 Bxd5 14. Qxa7 Qc7 15. Qa8+ Qb8"
+        },
+        "retry": {
+          "move": "Nxe3",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-42",
+          "line": "11...Nxe3 12. fxe3 a6 13. cxd5 Bg4 14. e6 fxe6 15. Be2 Bxe2 16. Kxe2"
+        }
+      },
+      {
+        "game": 12,
+        "played": "Rxc6",
+        "original": {
+          "move": "Rxc6",
+          "depth": 10,
+          "nodes": 141952,
+          "score": "-10",
+          "line": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rxe6 fxe6 18. Qxe6+ Kh8 19. Nc4 Qxd4 20. Qxe7"
+        },
+        "retry": {
+          "move": "Rxc6",
+          "depth": 11,
+          "nodes": 240000,
+          "score": "-7",
+          "line": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Nb5 Rad8 18. Ra6 Bxd4 19. Nxd4 Qxd4 20. Rxa7"
+        }
+      },
+      {
+        "game": 17,
+        "played": "Rxa7",
+        "original": {
+          "move": "Rxa7",
+          "depth": 8,
+          "nodes": 135424,
+          "score": "+80",
+          "line": "16. Rxa7 d4 17. Rc7 Bb7 18. exd4 Re8+ 19. Kd1 Bxg2 20. Bd3"
+        },
+        "retry": {
+          "move": "Rxa7",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "+76",
+          "line": "16. Rxa7 d4 17. Rc7 Bb7 18. exd4 Bxg2 19. Bxg2 Qxg2 20. Rf1 Qxh2"
+        }
+      },
+      {
+        "game": 18,
+        "played": "Rab8",
+        "original": {
+          "move": "c6",
+          "depth": 10,
+          "nodes": 175808,
+          "score": "+27",
+          "line": "18...c6 19. dxc6 Rac8 20. Be3 Rxc6 21. Rhe1 Rd6+ 22. Kc2 Rde6 23. Kd3 Rd8+ 24. Kc3"
+        },
+        "retry": {
+          "move": "c6",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "+27",
+          "line": "18...c6 19. dxc6 Rac8 20. Be3 Rxc6 21. Rhe1 Rd6+ 22. Kc2 Rde6 23. Kd3 Rd8+ 24. Kc3"
+        }
+      },
+      {
+        "game": 20,
+        "played": "cxd6",
+        "original": {
+          "move": "cxd6",
+          "depth": 10,
+          "nodes": 169472,
+          "score": "-19",
+          "line": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Nd2 Nxd2 18. Qxd2 Qh3"
+        },
+        "retry": {
+          "move": "cxd6",
+          "depth": 11,
+          "nodes": 240000,
+          "score": "-1",
+          "line": "14. cxd6 gxf3 15. g3 Qg5 16. Bc3 Qxh6 17. Nd2 Nxd2 18. Qxd2 Qh3 19. Rac1"
+        }
+      }
+    ],
+    "selected": [
+      {
+        "round": 109,
+        "side": "white",
+        "played": "b4",
+        "reference": "Nf3",
+        "move": "b4",
+        "depth": 9,
+        "nodes": 81536,
+        "score": "-62",
+        "line": "11. b4 Qxe5 12. bxc5 Bf5 13. Re1 Qxc5 14. Na4 Nxe2+ 15. Qxe2 Qd6"
+      },
+      {
+        "round": 109,
+        "side": "black",
+        "played": "Bxf2+",
+        "reference": "O-O",
+        "move": "Bxf2+",
+        "depth": 7,
+        "nodes": 91520,
+        "score": "+11",
+        "line": "13...Bxf2+ 14. Rxf2 Qxd3 15. Qd2 Qxd2 16. Rxd2 Be6 17. Re1"
+      },
+      {
+        "round": 110,
+        "side": "black",
+        "played": "Qc7",
+        "reference": "g6",
+        "move": "Qc7",
+        "depth": 9,
+        "nodes": 135168,
+        "score": "-1",
+        "line": "14...Qc7 15. Nc3 Rfd8 16. Qc2 b4 17. Ne4 c5 18. Rad1 Bd5"
+      },
+      {
+        "round": 110,
+        "side": "white",
+        "played": "Nd2",
+        "reference": "a3",
+        "move": "Nc3",
+        "depth": 10,
+        "nodes": 191424,
+        "score": "-41",
+        "line": "20. Nc3 Nd3 21. Rc2 Rad8 22. Qe4 Qxe4 23. Nxe4 f5 24. Nc3 Nxe5 25. dxe5"
+      },
+      {
+        "round": 111,
+        "side": "white",
+        "played": "Rxe6",
+        "reference": "Ne2",
+        "move": "Rxe6",
+        "depth": 11,
+        "nodes": 135936,
+        "score": "-149",
+        "line": "20. Rxe6 fxe6 21. Bc4 Kf7 22. Ne2 Rac8 23. Ba2 Nd7 24. Rg1 Ne5 25. Kf2"
+      },
+      {
+        "round": 111,
+        "side": "black",
+        "played": "Ne4",
+        "reference": "Rd8",
+        "move": "Ne4",
+        "depth": 9,
+        "nodes": 93312,
+        "score": "-37",
+        "line": "14...Ne4 15. Qe3 d5 16. Nb6 Rb8 17. Nf3 Qg6 18. O-O Re8"
+      },
+      {
+        "round": 112,
+        "side": "black",
+        "played": "g4",
+        "reference": "Kh8",
+        "move": "g4",
+        "depth": 8,
+        "nodes": 149248,
+        "score": "+23",
+        "line": "14...g4 15. O-O-O a5 16. Kb1 a4 17. Rhg1 Qc7 18. Rge1"
+      },
+      {
+        "round": 112,
+        "side": "white",
+        "played": "h4",
+        "reference": "f4",
+        "move": "h4",
+        "depth": 10,
+        "nodes": 169152,
+        "score": "-11",
+        "line": "18. h4 c4 19. Nc5 Bg4 20. Qe1 Nd3 21. Bxd3 cxd3 22. f3 Bf5 23. fxe4 dxe4 24. Nxb7"
+      }
+    ],
+    "gains": [
+      "00FGc",
+      "00G81",
+      "00X0Q",
+      "00aG8",
+      "00fJC",
+      "00ieR",
+      "00sKJ",
+      "017Vq",
+      "02uIX",
+      "02xQE",
+      "04kbx"
+    ],
+    "losses": [
+      "00WoW",
+      "01H6V",
+      "01SN2",
+      "01kUF",
+      "01uH8",
+      "01we5",
+      "05gRn",
+      "08YDd",
+      "0BNSS"
+    ]
+  },
+  "frontier": {
+    "binary": "d4b85c9df1316a750c89f66c426b67b8130e698389edd0fb385b576d73a73147",
+    "solved": 1147,
+    "mean_depth": 5.792,
+    "prior_failures": [
+      {
+        "game": 1,
+        "played": "Qd4",
+        "original": {
+          "move": "Qd4",
+          "depth": 8,
+          "nodes": 61440,
+          "score": "-18",
+          "line": "18. Qd4 Qc7 19. Be3 Ng4 20. Qb6 Qxb6 21. Bxb6 Bf5"
+        },
+        "retry": {
+          "move": "Qd4",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-55",
+          "line": "18. Qd4 Qc7 19. Be3 Bxa3 20. Bf2 Bf5 21. Rb6 Ne4 22. Nxe4 Bxe4"
+        }
+      },
+      {
+        "game": 3,
+        "played": "O-O",
+        "original": {
+          "move": "Rf8",
+          "depth": 8,
+          "nodes": 92096,
+          "score": "+24",
+          "line": "17...Rf8 18. Be3 c6 19. Bf2 Qc7 20. Ne5 Rd8 21. Bxh4"
+        },
+        "retry": {
+          "move": "Rf8",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "+19",
+          "line": "17...Rf8 18. Be3 c6 19. Bf2 Qc7 20. Ne5 Rd8 21. Kh2 Bc4 22. Bxh4"
+        }
+      },
+      {
+        "game": 4,
+        "played": "Bh6",
+        "original": {
+          "move": "Bh6",
+          "depth": 10,
+          "nodes": 146816,
+          "score": "-37",
+          "line": "17. Bh6 hxg3 18. hxg3 Nxg3 19. Bxf8 Bxf8 20. Qa4 Qg5 21. Qg4 Bc5+ 22. d4"
+        },
+        "retry": {
+          "move": "Bh6",
+          "depth": 11,
+          "nodes": 240000,
+          "score": "-40",
+          "line": "17. Bh6 hxg3 18. hxg3 Nxg3 19. Bxf8 Bxf8 20. Qa4 Bc5+ 21. d4 Bd6 22. Rad1 Bf4"
+        }
+      },
+      {
+        "game": 9,
+        "played": "Nb5",
+        "original": {
+          "move": "Nb5",
+          "depth": 8,
+          "nodes": 70208,
+          "score": "+16",
+          "line": "16. Nb5 a6 17. Qxa6 Bd2+ 18. Kf1 Bf4 19. Qa4 Bxc7 20. Qxc4"
+        },
+        "retry": {
+          "move": "Qxd7+",
+          "depth": 9,
+          "nodes": 240000,
+          "score": "+1",
+          "line": "16. Qxd7+ Kxd7 17. O-O Rxc7 18. Rad1+ Ke8 19. Rd5 e6 20. Re1 Bf4 21. Nb5"
+        }
+      },
+      {
+        "game": 10,
+        "played": "Nec6",
+        "original": {
+          "move": "Nec6",
+          "depth": 9,
+          "nodes": 149824,
+          "score": "+18",
+          "line": "18...Nec6 19. Qc4 a6 20. Bxc6 bxc6 21. Ne4 Bh4 22. Qxa6 Be7"
+        },
+        "retry": {
+          "move": "Nec6",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "+14",
+          "line": "18...Nec6 19. Qc4 a6 20. Bxc6 bxc6 21. g5 Qxh3 22. gxf6 Qxh6 23. Rxe5"
+        }
+      },
+      {
+        "game": 11,
+        "played": "O-O-O",
+        "original": {
+          "move": "dxc4",
+          "depth": 8,
+          "nodes": 89024,
+          "score": "-74",
+          "line": "11...dxc4 12. Bxc4 Qc6 13. Bxe6 fxe6 14. Qb5 Nxe3 15. Qxc6+ bxc6 16. fxe3"
+        },
+        "retry": {
+          "move": "Nxe3",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-74",
+          "line": "11...Nxe3 12. Qxe3 d4 13. Rxd4 Qc6 14. Nb5 Bg7 15. Be2 Qxg2 16. Nc7+ Kf8 17. Nxe6+ fxe6"
+        }
+      },
+      {
+        "game": 12,
+        "played": "Rxc6",
+        "original": {
+          "move": "Rxc6",
+          "depth": 10,
+          "nodes": 141952,
+          "score": "-10",
+          "line": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rxe6 fxe6 18. Qxe6+ Kh8 19. Nc4 Qxd4 20. Qxe7"
+        },
+        "retry": {
+          "move": "Rxc6",
+          "depth": 11,
+          "nodes": 240000,
+          "score": "-7",
+          "line": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Nb5 Rad8 18. Ra6 Bxd4 19. Nxd4 Qxd4 20. Rxa7"
+        }
+      },
+      {
+        "game": 17,
+        "played": "Rxa7",
+        "original": {
+          "move": "Rxa7",
+          "depth": 8,
+          "nodes": 135424,
+          "score": "+98",
+          "line": "16. Rxa7 Bd7 17. Qd3 Bf5 18. Qa6 Qg4 19. Qe2 Qh4"
+        },
+        "retry": {
+          "move": "Rxa7",
+          "depth": 8,
+          "nodes": 240000,
+          "score": "+98",
+          "line": "16. Rxa7 Bd7 17. Qd3 Bf5 18. Qa6 Qg4 19. Qe2 Qh4"
+        }
+      },
+      {
+        "game": 18,
+        "played": "Rab8",
+        "original": {
+          "move": "c6",
+          "depth": 10,
+          "nodes": 175808,
+          "score": "+21",
+          "line": "18...c6 19. dxc6 Rac8 20. Be3 Rxc6 21. Rad1 Rb6 22. Bxc5 Rb2 23. Rhe1 Rxe1 24. Rxe1 Rxg2"
+        },
+        "retry": {
+          "move": "c6",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "+21",
+          "line": "18...c6 19. dxc6 Rac8 20. Be3 Rxc6 21. Rad1 Rb6 22. Bxc5 Rb2 23. Rhe1 Rxe1 24. Rxe1 Rxg2"
+        }
+      },
+      {
+        "game": 20,
+        "played": "cxd6",
+        "original": {
+          "move": "cxd6",
+          "depth": 10,
+          "nodes": 169472,
+          "score": "-19",
+          "line": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Nd2 Nxd2 18. Qxd2 Qh3"
+        },
+        "retry": {
+          "move": "cxd6",
+          "depth": 10,
+          "nodes": 240000,
+          "score": "-19",
+          "line": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Nd2 Nxd2 18. Qxd2 Qh3"
+        }
+      }
+    ],
+    "selected": [
+      {
+        "round": 109,
+        "side": "white",
+        "played": "b4",
+        "reference": "Nf3",
+        "move": "b4",
+        "depth": 9,
+        "nodes": 81536,
+        "score": "-57",
+        "line": "11. b4 Qxe5 12. bxc5 Bf5 13. Re1 Qxc5 14. Nb5 Nxe2+ 15. Qxe2 Rae8"
+      },
+      {
+        "round": 109,
+        "side": "black",
+        "played": "Bxf2+",
+        "reference": "O-O",
+        "move": "Bxf2+",
+        "depth": 7,
+        "nodes": 91520,
+        "score": "+28",
+        "line": "13...Bxf2+ 14. Rxf2 Qxd3 15. Qd1 Bf5 16. Qxd3 Bxd3 17. Re1+ Kd7"
+      },
+      {
+        "round": 110,
+        "side": "black",
+        "played": "Qc7",
+        "reference": "g6",
+        "move": "Qc7",
+        "depth": 9,
+        "nodes": 135168,
+        "score": "-16",
+        "line": "14...Qc7 15. Nbd2 g6 16. Rc1 b4 17. Ne4 Rcd8 18. Bd3 c5"
+      },
+      {
+        "round": 110,
+        "side": "white",
+        "played": "Nd2",
+        "reference": "a3",
+        "move": "Nd2",
+        "depth": 9,
+        "nodes": 191424,
+        "score": "-31",
+        "line": "20. Nd2 Nd3 21. Rc2 Qd7 22. Nf3 f6 23. Bf4 Bd6 24. Bg3"
+      },
+      {
+        "round": 111,
+        "side": "white",
+        "played": "Rxe6",
+        "reference": "Ne2",
+        "move": "Bh3",
+        "depth": 9,
+        "nodes": 135936,
+        "score": "-169",
+        "line": "20. Bh3 a3 21. Rd1 a2 22. Ra1 Bxh3 23. Nxh3 Rfc8 24. e5"
+      },
+      {
+        "round": 111,
+        "side": "black",
+        "played": "Ne4",
+        "reference": "Rd8",
+        "move": "Ne4",
+        "depth": 9,
+        "nodes": 93312,
+        "score": "-35",
+        "line": "14...Ne4 15. Qe3 d5 16. Nb6 Rb8 17. Nf3 Qh5 18. O-O Re8"
+      },
+      {
+        "round": 112,
+        "side": "black",
+        "played": "g4",
+        "reference": "Kh8",
+        "move": "g4",
+        "depth": 8,
+        "nodes": 149248,
+        "score": "+23",
+        "line": "14...g4 15. O-O-O a5 16. Kb1 a4 17. Rhg1 Qc7 18. Rge1"
+      },
+      {
+        "round": 112,
+        "side": "white",
+        "played": "h4",
+        "reference": "f4",
+        "move": "h4",
+        "depth": 10,
+        "nodes": 169152,
+        "score": "-11",
+        "line": "18. h4 c4 19. Nc5 Bg4 20. Qe1 Nd3 21. Bxd3 cxd3 22. f3 Bf5 23. fxe4 dxe4 24. Nxb7"
+      }
+    ],
+    "gains": [
+      "00G81",
+      "00Gz6",
+      "00ieR",
+      "017Vq",
+      "01mvn",
+      "02uIX",
+      "02xQE",
+      "04TQD",
+      "04ktP",
+      "061yF",
+      "06K84",
+      "0A5s6",
+      "0AXg1",
+      "0C79A"
+    ],
+    "losses": [
+      "00JaW",
+      "00UGu",
+      "00WoW",
+      "00p5I",
+      "019PB",
+      "01SN2",
+      "01kUF",
+      "01tnZ",
+      "01we5",
+      "04tqS",
+      "058i4",
+      "05gRn",
+      "09KIV",
+      "0AaTE",
+      "0BNSS",
+      "0VkoT"
+    ]
+  }
+}

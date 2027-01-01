@@ -1,0 +1,9 @@
+{
+  "compare": {
+    "games": 64,
+    "plies": 8690,
+    "wins": 26,
+    "draws": 18,
+    "losses": 20
+  }
+}

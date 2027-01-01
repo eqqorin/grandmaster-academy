@@ -6,12 +6,14 @@ import {Chess} from '../../../assets/chess.mjs';
 const read = name => readFileSync(new URL(name,import.meta.url),'utf8');
 const digest = value => createHash('sha256').update(value).digest('hex');
 const split = data => data.trim().split(/\n\s*\n(?=\[Event )/);
-const manifest=JSON.parse(read('matches.json'));
+const comparison=process.argv[2]==='--comparison';
+const prefix=comparison?'longer/':'';
+const manifest=JSON.parse(read(comparison?'longer/comparison.json':'matches.json'));
 const book=read('../rookrace/development.pgn');
 const starts=new Set(), rounds=new Set();
 const replays={};
 for (const [name,m] of Object.entries(manifest)) {
-  const log=read(name+'.jsonl'), pgn=read(name+'.pgn');
+  const log=read(prefix+name+'.jsonl'), pgn=read(prefix+name+'.pgn');
   assert.equal(digest(log),m.log_sha256);
   assert.equal(digest(pgn),m.pgn_sha256);
   assert.equal(digest(book),m.book);
@@ -60,5 +62,5 @@ for (const [name,m] of Object.entries(manifest)) {
   assert.deepEqual(scores,[m.losses,m.draws,m.wins]);
   replays[name]={games:i,plies,wins:scores[2],draws:scores[1],losses:scores[0]};
 }
-assert.equal(rounds.size,56);
+assert.equal(rounds.size,comparison?32:56);
 console.log(JSON.stringify(replays,null,2));

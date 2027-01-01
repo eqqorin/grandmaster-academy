@@ -4,6 +4,10 @@ The [website build](https://github.com/eqqorin/grandmaster-academy/pull/281)
 improves three-piece endings and search speed. **Keep the experimental
 king-pressure rule out of the release.** Neither build beat Stockfish 19.
 
+The [longer tests](longer/README.md) add four more Stockfish games,
+including both colors from the normal start at one second per move,
+and an independent comparison of firstpass with the website build.
+
 ## Website build
 
 A compact table generated in Rust at compile time tracks conversion and
