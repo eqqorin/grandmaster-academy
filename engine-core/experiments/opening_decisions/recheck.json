@@ -1,0 +1,106 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "replay": [
+    {
+      "fen": "6k1/5b1p/2p5/b1B2p2/p7/2Pr1N1P/5PP1/2R3K1 w - - 6 28",
+      "ply": 55,
+      "nodes": 1000000,
+      "best": {
+        "move": "c4",
+        "cp": -152,
+        "line": "28. c4 Rc3"
+      },
+      "played": {
+        "move": "Bd4",
+        "cp": -318,
+        "line": "28. Bd4 c5 29. Bxc5 Rxc3 30. Rxc3 Bxc3 31. Nh4 f4"
+      }
+    },
+    {
+      "fen": "5rk1/2b2b1p/2p5/p4p2/8/2P1B2P/3N1PP1/4R1K1 w - - 0 24",
+      "ply": 47,
+      "nodes": 1000000,
+      "best": {
+        "move": "Ra1",
+        "cp": -48,
+        "line": "24. Ra1 f4"
+      },
+      "played": {
+        "move": "Bd4",
+        "cp": -202,
+        "line": "24. Bd4 a4"
+      }
+    },
+    {
+      "fen": "5rk1/2b2b1p/1pp5/r4p2/8/R1P1B2P/3N1PP1/4R1K1 w - - 0 23",
+      "ply": 45,
+      "nodes": 1000000,
+      "best": {
+        "move": "Raa1",
+        "cp": -33,
+        "line": "23. Raa1 Re8"
+      },
+      "played": {
+        "move": "Rxa5",
+        "cp": -51,
+        "line": "23. Rxa5 bxa5 24. Ra1 f4 25. Bc5 Rb8 26. f3 Rb5"
+      }
+    }
+  ],
+  "archives": [
+    {
+      "fen": "r5k1/1p3pp1/p2B3p/8/8/1P4P1/P4PBP/R2brNK1 b - - 1 22",
+      "ply": 44,
+      "nodes": 1000000,
+      "prior": {
+        "move": "Rd8",
+        "cp": -514,
+        "line": "22...Rd8 23. Bb4 Re5 24. Bxb7 a5 25. f4 Rb5 26. Be7"
+      },
+      "trial": {
+        "move": "a5",
+        "cp": -598,
+        "line": "22...a5 23. Bf4 Rd8 24. Bc7 Ra8 25. Bb6 Ra6 26. Bd4"
+      }
+    },
+    {
+      "fen": "5bk1/2r4p/1p4p1/pB3p2/2P5/4P2P/P1P1R1P1/4K3 w - - 1 34",
+      "ply": 67,
+      "nodes": 1000000,
+      "prior": {
+        "move": "Rf2",
+        "cp": 0,
+        "line": "34. Rf2 Bc5 35. Rf3 Re7 36. Kd2 Re6 37. c3 Kg7"
+      },
+      "trial": {
+        "move": "e4",
+        "cp": 11,
+        "line": "34. e4 Bb4+"
+      }
+    },
+    {
+      "fen": "r1b3k1/p1P2p1p/3N2p1/8/8/R5KP/P4PP1/8 w - - 4 36",
+      "ply": 71,
+      "nodes": 1000000,
+      "prior": {
+        "move": "Nxc8",
+        "cp": 589,
+        "line": "36. Nxc8 Rxc8 37. Rxa7 f6 38. a4 Kf7 39. Kf3 Ke7"
+      },
+      "trial": {
+        "move": "Rb3",
+        "cp": 928,
+        "line": "36. Rb3 Bd7 37. Rb8+ Kg7 38. Rxa8 Kf6 39. Rxa7 g5"
+      }
+    }
+  ]
+}

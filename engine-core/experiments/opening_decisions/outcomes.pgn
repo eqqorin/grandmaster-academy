@@ -1,0 +1,89 @@
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "Crownforge prior"]
+[Result "1-0"]
+[FEN "r5k1/1p3pp1/p2B3p/8/8/1P4P1/P4PBP/R2brNK1 b - - 1 22"]
+[SetUp "1"]
+[ReplayedPlies "0"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+22... Rd8 23. Bb4 Re6 24. Bxb7 Bg4 25. Bg2 Rd4 26. Bc5 Rd8 27. Ne3 Be2 28. h3 a5 29. a3 Rd2 30. b4 axb4 31. axb4 Ra6 32. Re1 Bb5 33. Nd5 Re6 34. Be3 Rc2 35. Rb1 Re8 36. Nf4 Kf8 37. Bc5+ Kg8 38. Ra1 Rd8 39. Nd5 Rd2 40. Ne3 g6 41. h4 Be2 42. Rb1 Bb5 43. g4 Kg7 44. Ra1 Rc8 45. Nf1 Bxf1 46. Bxf1 Rcd8 47. Kg2 Rc2 48. Kg3 h5 49. gxh5 gxh5 50. Kh2 Rdd2 51. Be3 Rd8 52. Kg2 Rd5 53. Rb1 Kg6 54. b5 Rc3 55. b6 Rxe3 56. fxe3 Rd8 57. Kg3 Kf6 58. b7 Rg8+ 59. Kh2 Rb8 60. Ba6 Ke5 61. Kh3 Ke4 62. Rb3 Kf3 63. Bc4 f5 64. Bd5+ Ke2 65. Kg3 Kf1 66. Kf4 Kf2 67. Rb2+ Ke1 68. Kxf5 Kd1 69. Rg2 Ke1 70. Ke6 Rd8 71. Ra2 Rb8 72. e4 Kf1 73. Ke7 Kg1 74. e5 Kf1 75. e6 Ke1 76. Kd7 Kf1 77. e7 Rh8 78. e8=Q Rxe8 79. Kxe8 Kg1 80. b8=Q Kf1 81. Qb1# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "Crownforge trial"]
+[Result "1-0"]
+[FEN "r5k1/1p3pp1/p2B3p/8/8/1P4P1/P4PBP/R2brNK1 b - - 1 22"]
+[SetUp "1"]
+[ReplayedPlies "0"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+22... a5 23. Bf4 Rae8 24. Bd2 b6 25. Bxe1 Rxe1 26. f4 b5 27. Bc6 b4 28. Bd7 g6 29. Bb5 a4 30. Kf2 Be2 31. Rxe1 Bxb5 32. Nd2 axb3 33. axb3 Bc6 34. Nf3 Kf8 35. g4 Bd5 36. Nd4 f6 37. Kg3 Kf7 38. Ra1 Ke7 39. Ra4 h5 40. gxh5 gxh5 41. Rxb4 Be4 42. Kh4 Ke8 43. Kxh5 Ke7 44. Rb5 Kd6 45. Kh6 Kd7 46. b4 Ke7 47. Ra5 Bd3 48. Kg7 f5 49. Nc6+ Kd6 50. Nd4 Ke7 51. h4 Kd6 52. Re5 Bb1 53. Rc5 Ba2 54. h5 Bd5 55. h6 Be4 56. h7 Kd7 57. h8=Q Bb7 58. Qb8 Bc6 59. Kf7 Bb5 60. Qc7# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[FEN "5bk1/2r4p/1p4p1/pB3p2/2P5/4P2P/P1P1R1P1/4K3 w - - 1 34"]
+[SetUp "1"]
+[ReplayedPlies "0"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+34. Rf2 Bc5 35. Kd2 Re7 36. Rf3 Re6 37. Ke2 f4 38. Rxf4 Rxe3+ 39. Kd1 Bb4 40. Rf1 Kg7 41. Bc6 h5 42. Bd5 a4 43. Kc1 h4 44. Rf7+ Kh6 45. Rf4 Re1+ 46. Kb2 a3+ 47. Kb3 Rb1+ 48. Ka4 Bc5 49. Rxh4+ Kg7 50. c3 Rb2 51. Be4 Rxa2 52. Rg4 Rf2 53. Bxg6 Kh6 54. Bb1 Rb2 55. Rh4+ Kg5 56. Rg4+ Kh5 57. Bg6+ Kh6 58. Be8 a2 59. Rh4+ Kg7 60. Rg4+ Kf8 61. Rf4+ Kxe8 62. Rf1 Rb1 63. Rxb1 axb1=Q 64. g4 Kd7 65. g5 Qa2+ 66. Kb5 Qa5# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[FEN "5bk1/2r4p/1p4p1/pB3p2/2P5/4P2P/P1P1R1P1/4K3 w - - 1 34"]
+[SetUp "1"]
+[ReplayedPlies "0"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+34. e4 Bb4+ 35. Kf2 fxe4 36. Rxe4 Kf8 37. Re8+ Kf7 38. Rb8 Re7 39. Rd8 Bc5+ 40. Kf1 Kf6 41. Bc6 Re6 42. Bd5 Re3 43. Rd7 Ra3 44. Rf7+ Ke5 45. Rxh7 Rxa2 46. Rg7 Rxc2 47. Rxg6 a4 48. Re6+ Kd4 49. Re2 Rxe2 50. Bf3 Re7 51. Bd1 a3 52. Bb3 Kc3 53. Ba2 Kb2 54. g4 Kxa2 55. h4 Kb2 56. Kg2 a2 57. h5 a1=Q 58. h6 Qg1+ 59. Kh3 Bf2 60. g5 Re3# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[FEN "r1b3k1/p1P2p1p/3N2p1/8/8/R5KP/P4PP1/8 w - - 4 36"]
+[SetUp "1"]
+[ReplayedPlies "0"]
+[NodesPerMove "20000"]
+[Termination "FIFTY_MOVES"]
+
+36. Nxc8 Rxc8 37. Rxa7 f6 38. a4 Kf7 39. h4 Ke6 40. h5 gxh5 41. a5 Kd6 42. Ra6+ Kxc7 43. Rxf6 Kd7 44. Rf7+ Ke6 45. Rxh7 Rc3+ 46. f3 Rc5 47. a6 Kf6 48. a7 Rg5+ 49. Kh4 Ra5 50. Rb7 Kg6 51. Kg3 Ra4 52. Rc7 Kg5 53. Rg7+ Kf6 54. Rh7 h4+ 55. Kh3 Kg5 56. Rg7+ Kf6 57. Rc7 Kg5 58. f4+ Kh5 59. Rh7+ Kg6 60. Rd7 Kh5 61. f5 Kg5 62. Rf7 Ra3+ 63. Kh2 Ra1 64. f6 Kg6 65. Rc7 Kxf6 66. Kh3 Ra4 67. g3 hxg3 68. Kxg3 Ke5 69. Rd7 Ra3+ 70. Kg4 Ke6 71. Rc7 Kd5 72. Kf5 Kd6 73. Rb7 Ra4 74. Kg6 Kc6 75. Rf7 Ra3 76. Rg7 Ra5 77. Re7 Kb6 78. Re6+ Kxa7 79. Re1 Kb6 80. Rb1+ Kc5 81. Rc1+ Kb4 82. Rc7 Ra1 83. Kf6 Ra4 84. Rd7 Kc4 85. Rg7 Ra1 86. Rc7+ Kd4 87. Re7 Ra2 88. Rd7+ Ke4 89. Re7+ Kf3 90. Rc7 Kf4 91. Kg6 Rg2+ 92. Kf7 Ra2 93. Rc4+ Kg3 94. Rc7 Ra6 95. Rc3+ Kf4 96. Rc7 Ra8 97. Kg6 Ra6+ 98. Kg7 Ra2 99. Rf7+ Kg5 100. Rc7 Ra1 101. Kf7 Kf5 102. Re7 Kf4 103. Kg6 Rb1 104. Rc7 Ra1 105. Rf7+ Ke3 106. Rd7 Kf2 107. Kf7 Ke1 108. Re7+ Kd2 109. Rc7 Kd3 110. Kg6 Kd4 111. Kf6 Kd5 112. Rd7+ Kc5 113. Rh7 Kb4 114. Rb7+ Kc5 115. Rd7 Rg1 116. Re7 Rb1 117. Rc7+ Kb6 118. Rd7 Ra1 119. Rd6+ Kc5 120. Rd8 Rf1+ 121. Kg6 Rg1+ 122. Kf7 Rf1+ 123. Ke6 Kc4 124. Rd7 Re1+ 125. Kf6 Ra1 126. Rc7+ Kd5 127. Rd7+ Ke4 128. Kg6 Rb1 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[FEN "r1b3k1/p1P2p1p/3N2p1/8/8/R5KP/P4PP1/8 w - - 4 36"]
+[SetUp "1"]
+[ReplayedPlies "0"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+36. Rb3 Kf8 37. Rb8 Ke7 38. Nxc8+ Kd7 39. Rxa8 Kxc7 40. Nxa7 Kb7 41. Rf8 Kxa7 42. Rxf7+ Kb8 43. Rxh7 Ka8 44. Rg7 Kb8 45. Rxg6 Kc8 46. Rg7 Kd8 47. Kf4 Kc8 48. a4 Kd8 49. a5 Kc8 50. a6 Kb8 51. Rd7 Ka8 52. Kf5 Kb8 53. f3 Ka8 54. Kg6 Kb8 55. g4 Ka8 56. h4 Kb8 57. h5 Ka8 58. Rd8+ Ka7 59. h6 Kxa6 60. h7 Ka5 61. h8=Q Kb6 62. Rb8+ Kc7 63. Qe5+ Kc6 64. Rb2 Kd7 65. Rb7+ Kc6 66. Rc7+ Kb6 67. Qc5+ Ka6 68. Ra7# 1-0

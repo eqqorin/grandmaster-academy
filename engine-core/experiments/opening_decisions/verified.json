@@ -1,0 +1,19 @@
+{
+  "retry": {
+    "games": 2,
+    "plies": 222,
+    "legalCounts": 224,
+    "searchComparisons": 12,
+    "bishopMove": "f7a2"
+  },
+  "outcomes": {
+    "games": 6,
+    "plies": 565,
+    "legalCounts": 571
+  },
+  "confirm": {
+    "games": 6,
+    "plies": 772,
+    "legalCounts": 778
+  }
+}

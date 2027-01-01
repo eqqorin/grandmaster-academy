@@ -36,3 +36,16 @@ fn add_a_second_attacker_instead_of_pushing_the_pawn() -> Result<(), &'static st
     assert_eq!(result.best_move.as_deref(), Some("f7a2"));
     Ok(())
 }
+
+#[test]
+fn prepare_the_rook_entry_before_capturing_the_bishop() -> Result<(), &'static str> {
+    // In archive position 14, Rb3 threatens Rb8 and preserves the c7 pawn.
+    let fen = "r1b3k1/p1P2p1p/3N2p1/8/8/R5KP/P4PP1/8 w - - 4 36";
+    for nodes in [10_000, 20_000, 50_000] {
+        let result =
+            UciSession::default().search(fen, &[], 64, 10_000, nodes, &AtomicBool::new(false))?;
+        assert!(result.nodes <= nodes);
+        assert_eq!(result.best_move.as_deref(), Some("a3b3"), "{nodes} nodes");
+    }
+    Ok(())
+}
