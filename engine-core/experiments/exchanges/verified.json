@@ -1,0 +1,69 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 64,
+  "wins": 0,
+  "draws": 0,
+  "losses": 64,
+  "matches": [
+    {
+      "pgn": "trade-external.pgn",
+      "pgn_sha256": "f97def2002de4c4c4ff32979342c5715886ede63a98a092caf44bfa47356f1e7",
+      "candidate": "dd2081b6cfb56c944ad0554090a44212b63bd2e46129db64f37a732492070f6d",
+      "requested_ms": 150,
+      "pairs": 8,
+      "wins": [],
+      "draws": 0,
+      "losses": 16
+    },
+    {
+      "pgn": "trade-longer.pgn",
+      "pgn_sha256": "386713b14232c6890bebc0269c0c30eb70480ae964e7f444320a082e59a822d7",
+      "candidate": "dd2081b6cfb56c944ad0554090a44212b63bd2e46129db64f37a732492070f6d",
+      "requested_ms": 300,
+      "pairs": 4,
+      "wins": [],
+      "draws": 0,
+      "losses": 8
+    },
+    {
+      "pgn": "guard-external.pgn",
+      "pgn_sha256": "a4f208f616b47d416e8513916cba9801e2b29321debc8e79201205d4b1e902b0",
+      "candidate": "7a9e6dbc28adbc1370f0aef2902e55e9f84ba6acebc0f4ee9175c7aad9dd986b",
+      "requested_ms": 150,
+      "pairs": 8,
+      "wins": [],
+      "draws": 0,
+      "losses": 16
+    },
+    {
+      "pgn": "guard-longer.pgn",
+      "pgn_sha256": "5b14ebfb46fe4b151ed0669ed009c8658999b322e07830cfbf7efee4ba77b4f6",
+      "candidate": "7a9e6dbc28adbc1370f0aef2902e55e9f84ba6acebc0f4ee9175c7aad9dd986b",
+      "requested_ms": 300,
+      "pairs": 4,
+      "wins": [],
+      "draws": 0,
+      "losses": 8
+    },
+    {
+      "pgn": "direct-external.pgn",
+      "pgn_sha256": "b59d2d38a3b5ab60e50dd0e3eb5c5a03959a2ccacff71d3f1ce270752f78baf9",
+      "candidate": "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0",
+      "requested_ms": 150,
+      "pairs": 8,
+      "wins": [],
+      "draws": 0,
+      "losses": 16
+    }
+  ]
+}

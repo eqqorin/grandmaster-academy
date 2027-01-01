@@ -1,0 +1,270 @@
+{
+  "trials": [
+    {
+      "nodes": 110720,
+      "single": {
+        "depth": 8,
+        "move": "h7h6"
+      },
+      "ranked": {
+        "depth": 5,
+        "move": "h7h6",
+        "focus": {
+          "b6c7": {
+            "rank": 2,
+            "cp": 55
+          },
+          "c5d6": {
+            "rank": 5,
+            "cp": 36
+          },
+          "h7h6": {
+            "rank": 1,
+            "cp": 55
+          }
+        }
+      }
+    },
+    {
+      "nodes": 221440,
+      "single": {
+        "depth": 8,
+        "move": "h7h6"
+      },
+      "ranked": {
+        "depth": 6,
+        "move": "c5d6",
+        "focus": {
+          "b6c7": {
+            "rank": 3,
+            "cp": 16
+          },
+          "c5d6": {
+            "rank": 1,
+            "cp": 57
+          },
+          "h7h6": {
+            "rank": 2,
+            "cp": 18
+          }
+        }
+      }
+    },
+    {
+      "nodes": 553600,
+      "single": {
+        "depth": 10,
+        "move": "c5d6"
+      },
+      "ranked": {
+        "depth": 7,
+        "move": "c5d6",
+        "focus": {
+          "b6c7": {
+            "rank": 2,
+            "cp": 21
+          },
+          "c5d6": {
+            "rank": 1,
+            "cp": 27
+          },
+          "h7h6": {
+            "rank": 4,
+            "cp": 0
+          }
+        }
+      }
+    },
+    {
+      "nodes": 1107200,
+      "single": {
+        "depth": 12,
+        "move": "c5d6"
+      },
+      "ranked": {
+        "depth": 7,
+        "move": "c5d6",
+        "focus": {
+          "b6c7": {
+            "rank": 2,
+            "cp": 21
+          },
+          "c5d6": {
+            "rank": 1,
+            "cp": 27
+          },
+          "h7h6": {
+            "rank": 4,
+            "cp": 0
+          }
+        }
+      }
+    }
+  ],
+  "depths": [
+    {
+      "depth": 1,
+      "nodes": 81,
+      "move": "c5d6",
+      "cp": 69,
+      "line": [
+        "c5d6"
+      ]
+    },
+    {
+      "depth": 2,
+      "nodes": 488,
+      "move": "b6c7",
+      "cp": 93,
+      "line": [
+        "b6c7",
+        "e5f3"
+      ]
+    },
+    {
+      "depth": 3,
+      "nodes": 1083,
+      "move": "b6c7",
+      "cp": 97,
+      "line": [
+        "b6c7",
+        "e5d3",
+        "c5b6"
+      ]
+    },
+    {
+      "depth": 4,
+      "nodes": 2789,
+      "move": "b6c7",
+      "cp": 60,
+      "line": [
+        "b6c7",
+        "e5f3",
+        "h7h6",
+        "a1d1"
+      ]
+    },
+    {
+      "depth": 5,
+      "nodes": 5987,
+      "move": "b6c7",
+      "cp": 54,
+      "line": [
+        "b6c7",
+        "e5f3",
+        "h7h6",
+        "e4e5",
+        "f6d5"
+      ]
+    },
+    {
+      "depth": 6,
+      "nodes": 13468,
+      "move": "c5d6",
+      "cp": 75,
+      "line": [
+        "c5d6",
+        "e5d3",
+        "e6c5",
+        "d3f2",
+        "b6c7",
+        "e2e3"
+      ]
+    },
+    {
+      "depth": 7,
+      "nodes": 51097,
+      "move": "b6c7",
+      "cp": 21,
+      "line": [
+        "b6c7",
+        "e5d3",
+        "c5a7",
+        "e4e5",
+        "f6d5",
+        "a1d1",
+        "h7h6"
+      ]
+    },
+    {
+      "depth": 8,
+      "nodes": 80371,
+      "move": "h7h6",
+      "cp": 27,
+      "line": [
+        "h7h6",
+        "a1d1",
+        "c5d6",
+        "e5f3",
+        "b6c5",
+        "c4e6",
+        "e8e6",
+        "d2e3"
+      ]
+    },
+    {
+      "depth": 9,
+      "nodes": 228159,
+      "move": "c5d6",
+      "cp": 0,
+      "line": [
+        "c5d6",
+        "e5f3",
+        "d6c5",
+        "f3e5"
+      ]
+    },
+    {
+      "depth": 10,
+      "nodes": 359689,
+      "move": "c5d6",
+      "cp": 0,
+      "line": [
+        "c5d6",
+        "e5f3",
+        "d6c5",
+        "f3e5"
+      ]
+    },
+    {
+      "depth": 11,
+      "nodes": 560395,
+      "move": "c5d6",
+      "cp": 0,
+      "line": [
+        "c5d6",
+        "e5f3",
+        "d6c5",
+        "a1f1",
+        "h7h6",
+        "f1d1",
+        "d8d7",
+        "f3e5",
+        "d7d8",
+        "e5f3"
+      ]
+    },
+    {
+      "depth": 12,
+      "nodes": 1005130,
+      "move": "c5d6",
+      "cp": 2,
+      "line": [
+        "c5d6",
+        "e5f3",
+        "b6c5",
+        "c4a2",
+        "f6d7",
+        "e4e5",
+        "d6e5",
+        "a1e1",
+        "e5f6",
+        "a2e6",
+        "f7e6",
+        "e2e6",
+        "e8e6",
+        "e1e6"
+      ]
+    }
+  ]
+}

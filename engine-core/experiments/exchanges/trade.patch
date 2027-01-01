@@ -1,0 +1,53 @@
+diff --git a/engine-core/src/search.rs b/engine-core/src/search.rs
+index e66eb28..7925290 100644
+--- a/engine-core/src/search.rs
++++ b/engine-core/src/search.rs
+@@ -152,2 +151,0 @@ struct Search<'a> {
+-    // Keep solved scores local to roots with one or two pawns against a king.
+-    pawn_ending: bool,
+@@ -362 +359,0 @@ impl<'a> Search<'a> {
+-            pawn_ending: false,
+@@ -373 +369,0 @@ impl<'a> Search<'a> {
+-        self.pawn_ending = crate::kpk::evaluate(b).is_some();
+@@ -389 +385,3 @@ impl<'a> Search<'a> {
+-        if self.pawn_ending {
++        // A capture can reach a solved ending even from a larger root.
++        // Filter by the current material before probing the pawn tables.
++        if (b.occ[0] | b.occ[1]).count_ones() <= 4 {
+@@ -1393 +1391 @@ mod tests {
+-        assert!(state.pawn_ending);
++        assert_eq!(crate::kpk::evaluate(&ending), Some(0));
+@@ -1397 +1395 @@ mod tests {
+-        assert!(!racing.pawn_ending);
++        assert_eq!(crate::kpk::evaluate(&race), None);
+@@ -1406,0 +1405,30 @@ mod tests {
++    #[test]
++    fn solved_scores_follow_the_capture_and_undo() -> Result<(), &'static str> {
++        for (fen, capture) in [
++            ("8/8/8/3k4/1n6/1PK5/8/8 w - - 0 1", "c3b4"),
++            ("8/8/8/8/8/r7/PP6/K1k5 w - - 0 1", "b2a3"),
++        ] {
++            let mut b = Board::from_fen(fen)?;
++            let saved = b;
++            let mut state = fresh();
++            state.init_evaluation(&b);
++            let before = state.evaluate(&b);
++            assert_eq!(crate::kpk::evaluate(&b), None);
++            let mut take = None;
++            b.legal_moves(|mv| {
++                if mv.uci() == capture {
++                    take = Some(mv);
++                }
++            });
++            let undo = state
++                .nnue
++                .make_move(&mut b, take.ok_or("Missing legal capture")?);
++            let solved = crate::kpk::evaluate(&b).ok_or("Unrecognized ending")?;
++            assert_eq!(state.evaluate(&b), solved);
++            state.nnue.unmake_move(&mut b, undo);
++            assert_eq!(b, saved);
++            assert_eq!(state.evaluate(&b), before);
++        }
++        Ok(())
++    }
++

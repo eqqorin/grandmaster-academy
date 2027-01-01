@@ -1,0 +1,361 @@
+{
+  "wide": [
+    {
+      "depth": 1,
+      "before": 1306,
+      "after": 1311,
+      "gained": [
+        {
+          "id": 51,
+          "fen": "7k/7N/8/8/8/2p5/5K2/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "c3c2",
+          "before": "h8h7",
+          "after": "c3c2",
+          "scores": [
+            184,
+            5
+          ]
+        },
+        {
+          "id": 55,
+          "fen": "8/8/p7/kN6/4K3/8/8/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "a6b5",
+          "before": "a5b5",
+          "after": "a6b5",
+          "scores": [
+            60,
+            360
+          ]
+        },
+        {
+          "id": 99,
+          "fen": "8/N7/k7/8/8/1p6/8/4K3 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "b3b2",
+          "before": "a6a7",
+          "after": "b3b2",
+          "scores": [
+            215,
+            50
+          ]
+        },
+        {
+          "id": 124,
+          "fen": "6K1/4k1n1/1P6/8/8/8/8/8 w - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "b6b7",
+          "before": "g8g7",
+          "after": "b6b7",
+          "scores": [
+            229,
+            27
+          ]
+        },
+        {
+          "id": 529,
+          "fen": "8/p7/1B6/k7/8/8/8/2K5 b - - 0 1",
+          "group": "bp",
+          "wdl": 2,
+          "only": "a7b6",
+          "before": "a5b6",
+          "after": "a7b6",
+          "scores": [
+            81,
+            339
+          ]
+        }
+      ],
+      "lost": [],
+      "nodes_before": 39614,
+      "nodes_after": 39244
+    },
+    {
+      "depth": 4,
+      "before": 1472,
+      "after": 1474,
+      "gained": [
+        {
+          "id": 55,
+          "fen": "8/8/p7/kN6/4K3/8/8/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "a6b5",
+          "before": "a5b5",
+          "after": "a6b5",
+          "scores": [
+            70,
+            363
+          ]
+        },
+        {
+          "id": 124,
+          "fen": "6K1/4k1n1/1P6/8/8/8/8/8 w - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "b6b7",
+          "before": "g8g7",
+          "after": "b6b7",
+          "scores": [
+            340,
+            663
+          ]
+        },
+        {
+          "id": 233,
+          "fen": "8/8/8/5Nk1/8/p2K4/8/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "a3a2",
+          "before": "g5f5",
+          "after": "a3a2",
+          "scores": [
+            360,
+            616
+          ]
+        },
+        {
+          "id": 529,
+          "fen": "8/p7/1B6/k7/8/8/8/2K5 b - - 0 1",
+          "group": "bp",
+          "wdl": 2,
+          "only": "a7b6",
+          "before": "a5b6",
+          "after": "a7b6",
+          "scores": [
+            110,
+            342
+          ]
+        },
+        {
+          "id": 974,
+          "fen": "8/5kb1/P7/8/8/8/3K4/8 b - - 0 1",
+          "group": "bd",
+          "wdl": 0,
+          "only": "g7d4",
+          "before": "g7h6",
+          "after": "g7d4",
+          "scores": [
+            -214,
+            0
+          ]
+        }
+      ],
+      "lost": [
+        {
+          "id": 333,
+          "fen": "8/3N3K/8/8/1k6/2p5/8/8 w - - 0 1",
+          "group": "nd",
+          "wdl": 0,
+          "only": "d7e5",
+          "before": "d7e5",
+          "after": "d7c5",
+          "scores": [
+            -14,
+            -430
+          ]
+        },
+        {
+          "id": 418,
+          "fen": "8/8/1P4k1/2K5/8/5n2/8/8 b - - 0 1",
+          "group": "nd",
+          "wdl": 0,
+          "only": "f3e5",
+          "before": "f3e5",
+          "after": "f3d4",
+          "scores": [
+            -56,
+            -430
+          ]
+        },
+        {
+          "id": 790,
+          "fen": "1K6/1bP5/8/8/8/8/8/5k2 b - - 0 1",
+          "group": "bd",
+          "wdl": 0,
+          "only": "b7a6",
+          "before": "b7a6",
+          "after": "b7c8",
+          "scores": [
+            0,
+            -430
+          ]
+        }
+      ],
+      "nodes_before": 625844,
+      "nodes_after": 601937
+    },
+    {
+      "depth": 8,
+      "before": 1512,
+      "after": 1512,
+      "gained": [],
+      "lost": [],
+      "nodes_before": 7619793,
+      "nodes_after": 7335115
+    }
+  ],
+  "direct": [
+    {
+      "depth": 1,
+      "before": 1306,
+      "after": 1311,
+      "gained": [
+        {
+          "id": 51,
+          "fen": "7k/7N/8/8/8/2p5/5K2/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "c3c2",
+          "before": "h8h7",
+          "after": "c3c2",
+          "scores": [
+            184,
+            5
+          ]
+        },
+        {
+          "id": 55,
+          "fen": "8/8/p7/kN6/4K3/8/8/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "a6b5",
+          "before": "a5b5",
+          "after": "a6b5",
+          "scores": [
+            60,
+            360
+          ]
+        },
+        {
+          "id": 99,
+          "fen": "8/N7/k7/8/8/1p6/8/4K3 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "b3b2",
+          "before": "a6a7",
+          "after": "b3b2",
+          "scores": [
+            215,
+            50
+          ]
+        },
+        {
+          "id": 124,
+          "fen": "6K1/4k1n1/1P6/8/8/8/8/8 w - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "b6b7",
+          "before": "g8g7",
+          "after": "b6b7",
+          "scores": [
+            229,
+            27
+          ]
+        },
+        {
+          "id": 529,
+          "fen": "8/p7/1B6/k7/8/8/8/2K5 b - - 0 1",
+          "group": "bp",
+          "wdl": 2,
+          "only": "a7b6",
+          "before": "a5b6",
+          "after": "a7b6",
+          "scores": [
+            81,
+            338
+          ]
+        }
+      ],
+      "lost": [],
+      "nodes_before": 39614,
+      "nodes_after": 37736
+    },
+    {
+      "depth": 4,
+      "before": 1472,
+      "after": 1476,
+      "gained": [
+        {
+          "id": 55,
+          "fen": "8/8/p7/kN6/4K3/8/8/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "a6b5",
+          "before": "a5b5",
+          "after": "a6b5",
+          "scores": [
+            70,
+            360
+          ]
+        },
+        {
+          "id": 124,
+          "fen": "6K1/4k1n1/1P6/8/8/8/8/8 w - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "b6b7",
+          "before": "g8g7",
+          "after": "b6b7",
+          "scores": [
+            340,
+            663
+          ]
+        },
+        {
+          "id": 233,
+          "fen": "8/8/8/5Nk1/8/p2K4/8/8 b - - 0 1",
+          "group": "np",
+          "wdl": 2,
+          "only": "a3a2",
+          "before": "g5f5",
+          "after": "a3a2",
+          "scores": [
+            360,
+            616
+          ]
+        },
+        {
+          "id": 529,
+          "fen": "8/p7/1B6/k7/8/8/8/2K5 b - - 0 1",
+          "group": "bp",
+          "wdl": 2,
+          "only": "a7b6",
+          "before": "a5b6",
+          "after": "a7b6",
+          "scores": [
+            110,
+            338
+          ]
+        }
+      ],
+      "lost": [],
+      "nodes_before": 625844,
+      "nodes_after": 483038
+    },
+    {
+      "depth": 8,
+      "before": 1512,
+      "after": 1512,
+      "gained": [],
+      "lost": [],
+      "nodes_before": 7619793,
+      "nodes_after": 5495750
+    }
+  ],
+  "scores": {
+    "old": [
+      2270,
+      2618
+    ],
+    "new": [
+      4096,
+      4096
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "trade": {
+    "total": 1279,
+    "was": 1149,
+    "now": 1148,
+    "gained": [],
+    "lost": [
+      "01zXC"
+    ],
+    "diagnostics_unchanged": true
+  },
+  "direct": {
+    "total": 1279,
+    "was": 1149,
+    "now": 1149,
+    "gained": [],
+    "lost": [],
+    "diagnostics_unchanged": true
+  },
+  "guard": {
+    "total": 1279,
+    "was": 1149,
+    "now": 1146,
+    "gained": [
+      "00G81",
+      "00Gz6",
+      "00X0Q",
+      "00XXM",
+      "00aG8",
+      "017Vq",
+      "01hL1",
+      "0A5s6"
+    ],
+    "lost": [
+      "00JaW",
+      "00p5I",
+      "00plb",
+      "013zx",
+      "019PB",
+      "01we5",
+      "01x2C",
+      "06dkb",
+      "08YDd",
+      "09KIV",
+      "0BNSS"
+    ],
+    "diagnostics_unchanged": false
+  }
+}

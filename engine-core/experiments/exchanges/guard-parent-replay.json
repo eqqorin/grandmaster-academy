@@ -1,0 +1,9 @@
+{
+  "guard-parent": {
+    "games": 128,
+    "plies": 19425,
+    "wins": 52,
+    "draws": 39,
+    "losses": 37
+  }
+}

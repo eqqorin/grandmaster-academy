@@ -1,0 +1,50 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -33 +33,4 @@
+-pub const COUNT: usize = DANGER + 1;
++pub const THREAT: usize = DANGER + 1;
++pub const REPLY: usize = THREAT + 1;
++pub const FORK: usize = REPLY + 1;
++pub const COUNT: usize = FORK + 1;
+@@ -110,0 +114,3 @@
++    w[THREAT] = Weight::new(27, 27);
++    w[REPLY] = Weight::new(15, 15);
++    w[FORK] = Weight::new(15, 15);
+@@ -211,0 +218,4 @@
++    let mut control = p.attacks;
++    let mut twice = [0u64; 2];
++    let mut minors = [0u64; 2];
++    let mut rooks = [0u64; 2];
+@@ -218,0 +229,3 @@
++        let king_moves = attacks(K, king, occ);
++        twice[c] = king_moves & control[c];
++        control[c] |= king_moves;
+@@ -254,0 +268,8 @@
++                twice[c] |= control[c] & mask;
++                control[c] |= mask;
++                if kind == N || kind == B {
++                    minors[c] |= mask;
++                }
++                if kind == R {
++                    rooks[c] |= mask;
++                }
+@@ -284,0 +306,16 @@
++    // Reward threats by the number of distinct targets. Ignore pawn
++    // targets and sparse endings, where tempi often outweigh threats.
++    if occ.count_ones() >= 8 {
++        for c in 0..2 {
++            let other = 1 - c;
++            let them = &b.pieces[other];
++            let major = them[R] | them[Q];
++            let pieces = them[N] | them[B] | major;
++            let weak = !control[other] | (twice[c] & !twice[other] & !p.attacks[other]);
++            let loose = pieces & control[c] & weak;
++            let cheaper = (pieces & p.attacks[c]) | (major & minors[c]) | (them[Q] & rooks[c]);
++            let targets = (loose | cheaper).count_ones() as i32;
++            emit(if b.side == c { THREAT } else { REPLY }, sign(c) * targets);
++            emit(FORK, sign(c) * (targets - 1).max(0));
++        }
++    }
+@@ -343 +380 @@
+-        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || i >= RING {
++        let term = if (SHIELD_GAP..MOBILITY).contains(&i) || (RING..=DANGER).contains(&i) {

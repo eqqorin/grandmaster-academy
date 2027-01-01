@@ -1,0 +1,32 @@
+{
+  "nodes": 20000,
+  "positions": 1279,
+  "previous": 1163,
+  "guard": 1170,
+  "gained": [
+    "005f3",
+    "00Gz6",
+    "00X0Q",
+    "00hSW",
+    "00k5U",
+    "017Ou",
+    "01A5W",
+    "01WXF",
+    "03wxz",
+    "05aFa",
+    "0C79A"
+  ],
+  "lost": [
+    "01RZq",
+    "01x2C",
+    "027cG",
+    "06O8q"
+  ],
+  "gain_both": [
+    "00Gz6",
+    "00X0Q"
+  ],
+  "loss_both": [
+    "01x2C"
+  ]
+}

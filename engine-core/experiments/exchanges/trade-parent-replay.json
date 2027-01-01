@@ -1,0 +1,9 @@
+{
+  "trade-parent": {
+    "games": 64,
+    "plies": 9377,
+    "wins": 24,
+    "draws": 20,
+    "losses": 20
+  }
+}

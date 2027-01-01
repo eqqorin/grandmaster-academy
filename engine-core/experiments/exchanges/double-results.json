@@ -1,0 +1,54 @@
+[
+  {
+    "depth": 1,
+    "total": 4073,
+    "before": 2280,
+    "after": 4073,
+    "gain": 1793,
+    "loss": 0,
+    "groups": {
+      "n": {
+        "total": 1357,
+        "before": 752,
+        "after": 1357
+      },
+      "b": {
+        "total": 1355,
+        "before": 757,
+        "after": 1355
+      },
+      "r": {
+        "total": 1361,
+        "before": 771,
+        "after": 1361
+      }
+    },
+    "misses": []
+  },
+  {
+    "depth": 4,
+    "total": 4073,
+    "before": 2438,
+    "after": 4073,
+    "gain": 1635,
+    "loss": 0,
+    "groups": {
+      "n": {
+        "total": 1357,
+        "before": 788,
+        "after": 1357
+      },
+      "b": {
+        "total": 1355,
+        "before": 817,
+        "after": 1355
+      },
+      "r": {
+        "total": 1361,
+        "before": 833,
+        "after": 1361
+      }
+    },
+    "misses": []
+  }
+]

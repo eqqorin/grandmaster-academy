@@ -1,0 +1,9 @@
+{
+  "guard-deeper": {
+    "games": 128,
+    "plies": 20363,
+    "wins": 46,
+    "draws": 44,
+    "losses": 38
+  }
+}
