@@ -1,0 +1,29 @@
+{
+  "fen": "r1b2rk1/1p1p1ppp/5n2/q1N1p3/pnP5/4P3/PP2BPPP/R1BQ1RK1 w - - 2 13",
+  "free": {
+    "move": "c5d3",
+    "san": "Nd3",
+    "score": 23,
+    "depth": 26,
+    "nodes": 1000107,
+    "line": "13. Nd3 Nxd3"
+  },
+  "forced": {
+    "Nd3": {
+      "move": "c5d3",
+      "san": "Nd3",
+      "score": 22,
+      "depth": 28,
+      "nodes": 1000179,
+      "line": "13. Nd3 Nxd3 14. Qxd3 d5 15. cxd5 Qxd5 16. Qxd5 Nxd5 17. Rd1 Be6 18. Bd2 Rfc8 19. Bf3 Rc5 20. a3 Rac8 21. Rac1 f6 22. Rxc5 Rxc5 23. Rc1 Rxc1+ 24. Bxc1 Kf8 25. Kf1 Ke7 26. g3"
+    },
+    "Qd6": {
+      "move": "d1d6",
+      "san": "Qd6",
+      "score": -441,
+      "depth": 18,
+      "nodes": 1000363,
+      "line": "13. Qd6 Ne8 14. Nxb7 Bxb7 15. Qxd7 Bc6 16. Qd2 Qc5 17. Rd1 Nf6 18. f3 e4 19. Qd6 Nd7 20. fxe4 Rfe8 21. e5 Na6 22. b4 Nxb4 23. Qxc5 Nxc5 24. Ba3 Rab8"
+    }
+  }
+}

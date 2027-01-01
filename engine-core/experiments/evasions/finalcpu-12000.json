@@ -1,0 +1,14 @@
+{
+  "budget": 12000,
+  "node": "v24.24.0",
+  "previous": {
+    "count": 192,
+    "medianMs": 15.736,
+    "totalMs": 2454.55
+  },
+  "release": {
+    "count": 192,
+    "medianMs": 12.232,
+    "totalMs": 2770.14
+  }
+}

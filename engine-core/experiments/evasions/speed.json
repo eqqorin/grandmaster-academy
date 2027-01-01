@@ -1,0 +1,290 @@
+{
+  "initial": {
+    "1000": {
+      "previousMs": 321.05,
+      "candidateMs": 297.12,
+      "savedPercent": 7.45,
+      "runs": [
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 1.357,
+            "totalMs": 321.05
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.253,
+            "totalMs": 297.12
+          }
+        }
+      ]
+    },
+    "12000": {
+      "previousMs": 2783.82,
+      "candidateMs": 2780.9,
+      "savedPercent": 0.1,
+      "runs": [
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 14.122,
+            "totalMs": 2783.82
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 13.638,
+            "totalMs": 2780.9
+          }
+        }
+      ]
+    }
+  },
+  "reused": {
+    "1000": {
+      "previousMs": 608.39,
+      "candidateMs": 486.36,
+      "savedPercent": 20.06,
+      "runs": [
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 1.933,
+            "totalMs": 608.39
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.733,
+            "totalMs": 486.36
+          }
+        }
+      ]
+    },
+    "12000": {
+      "previousMs": 2815.87,
+      "candidateMs": 2878.34,
+      "savedPercent": -2.22,
+      "runs": [
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 13.506,
+            "totalMs": 2815.87
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 13.097,
+            "totalMs": 2878.34
+          }
+        }
+      ]
+    }
+  },
+  "rays": {
+    "1000": {
+      "previousMs": 2582.4,
+      "candidateMs": 1480.76,
+      "savedPercent": 42.66,
+      "runs": [
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 2.48,
+            "totalMs": 1169.28
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.975,
+            "totalMs": 572.67
+          }
+        },
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 2.669,
+            "totalMs": 922.58
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.876,
+            "totalMs": 530.59
+          }
+        },
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 1.692,
+            "totalMs": 490.54
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.296,
+            "totalMs": 377.5
+          }
+        }
+      ]
+    },
+    "12000": {
+      "previousMs": 12099.91,
+      "candidateMs": 12414.55,
+      "savedPercent": -2.6,
+      "runs": [
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 18.288,
+            "totalMs": 4106.43
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 17.136,
+            "totalMs": 4019.68
+          }
+        },
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 23.43,
+            "totalMs": 4676.97
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 22.024,
+            "totalMs": 4598.37
+          }
+        },
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 14.869,
+            "totalMs": 3316.51
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 14.141,
+            "totalMs": 3796.5
+          }
+        }
+      ]
+    }
+  },
+  "pieces": {
+    "1000": {
+      "previousMs": 1181.57,
+      "candidateMs": 952.99,
+      "savedPercent": 19.35,
+      "runs": [
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 1.33,
+            "totalMs": 347.82
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.09,
+            "totalMs": 282.21
+          }
+        },
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 1.7,
+            "totalMs": 517.17
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.426,
+            "totalMs": 394.31
+          }
+        },
+        {
+          "budget": 1000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 1.182,
+            "totalMs": 316.58
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 1.021,
+            "totalMs": 276.47
+          }
+        }
+      ]
+    },
+    "12000": {
+      "previousMs": 9566.39,
+      "candidateMs": 8625.85,
+      "savedPercent": 9.83,
+      "runs": [
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 12.843,
+            "totalMs": 3305.68
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 13.065,
+            "totalMs": 2803.31
+          }
+        },
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 14.649,
+            "totalMs": 3535.18
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 15.248,
+            "totalMs": 3339.19
+          }
+        },
+        {
+          "budget": 12000,
+          "node": "v24.24.0",
+          "previous": {
+            "count": 192,
+            "medianMs": 10.832,
+            "totalMs": 2725.53
+          },
+          "release": {
+            "count": 192,
+            "medianMs": 11.185,
+            "totalMs": 2483.35
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "final": "8/5k1p/7P/5K2/8/8/8/B7 b - - 100 134",
+  "plies": 267,
+  "decisions": [
+    {
+      "ply": 17,
+      "nodes": 15104,
+      "choices": {
+        "pins": "O-O",
+        "firstpass": "O-O",
+        "evasions": "O-O"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 19,
+      "nodes": 32000,
+      "choices": {
+        "pins": "Nd5",
+        "firstpass": "Nd5",
+        "evasions": "Nd5"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 21,
+      "nodes": 64256,
+      "choices": {
+        "pins": "Nxb4",
+        "firstpass": "Nxb4",
+        "evasions": "Nxb4"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 23,
+      "nodes": 70976,
+      "choices": {
+        "pins": "Nc5",
+        "firstpass": "Nc5",
+        "evasions": "Nc5"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 25,
+      "nodes": 66368,
+      "choices": {
+        "pins": "Nd3",
+        "firstpass": "Qd6",
+        "evasions": "Nd3"
+      },
+      "scores": {
+        "Nd3": 24,
+        "Qd6": -441
+      }
+    },
+    {
+      "ply": 27,
+      "nodes": 50048,
+      "choices": {
+        "pins": "Qxd3",
+        "firstpass": "Qxd3",
+        "evasions": "Bxd3"
+      },
+      "scores": {
+        "Qxd3": 27,
+        "Bxd3": 15
+      }
+    },
+    {
+      "ply": 29,
+      "nodes": 38976,
+      "choices": {
+        "pins": "cxd5",
+        "firstpass": "cxd5",
+        "evasions": "cxd5"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 31,
+      "nodes": 13760,
+      "choices": {
+        "pins": "Qd4",
+        "firstpass": "Qd4",
+        "evasions": "Qc2"
+      },
+      "scores": {
+        "Qc2": -4,
+        "Qd4": 25
+      }
+    },
+    {
+      "ply": 33,
+      "nodes": 66432,
+      "choices": {
+        "pins": "Qxd5",
+        "firstpass": "Qxd5",
+        "evasions": "Qxd5"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 35,
+      "nodes": 37952,
+      "choices": {
+        "pins": "Rd1",
+        "firstpass": "Bd2",
+        "evasions": "Bd2"
+      },
+      "scores": {
+        "Bd2": 21,
+        "Rd1": 19
+      }
+    },
+    {
+      "ply": 37,
+      "nodes": 33408,
+      "choices": {
+        "pins": "a3",
+        "firstpass": "a3",
+        "evasions": "a3"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 39,
+      "nodes": 33664,
+      "choices": {
+        "pins": "Bxd3",
+        "firstpass": "Bxd3",
+        "evasions": "Bxd3"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 41,
+      "nodes": 59520,
+      "choices": {
+        "pins": "Rxd3",
+        "firstpass": "Rxd3",
+        "evasions": "Rxd3"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 43,
+      "nodes": 74112,
+      "choices": {
+        "pins": "Rd4",
+        "firstpass": "Rd4",
+        "evasions": "Rd4"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 45,
+      "nodes": 13568,
+      "choices": {
+        "pins": "Bd2",
+        "firstpass": "Bd2",
+        "evasions": "Bd2"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 47,
+      "nodes": 35840,
+      "choices": {
+        "pins": "exd4",
+        "firstpass": "exd4",
+        "evasions": "exd4"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 49,
+      "nodes": 27712,
+      "choices": {
+        "pins": "Be3",
+        "firstpass": "Be3",
+        "evasions": "Be3"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 51,
+      "nodes": 38720,
+      "choices": {
+        "pins": "Rd1",
+        "firstpass": "Re1",
+        "evasions": "Rd1"
+      },
+      "scores": {
+        "Rd1": 3,
+        "Re1": 5
+      }
+    },
+    {
+      "ply": 53,
+      "nodes": 34816,
+      "choices": {
+        "pins": "h4",
+        "firstpass": "h3",
+        "evasions": "h3"
+      },
+      "scores": {
+        "h3": 1,
+        "h4": 0
+      }
+    },
+    {
+      "ply": 55,
+      "nodes": 46464,
+      "choices": {
+        "pins": "Rc1",
+        "firstpass": "Rc1",
+        "evasions": "Rc1"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 57,
+      "nodes": 41920,
+      "choices": {
+        "pins": "Rc5",
+        "firstpass": "Rc5",
+        "evasions": "Rc5"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 59,
+      "nodes": 3200,
+      "choices": {
+        "pins": "h5",
+        "firstpass": "h5",
+        "evasions": "h5"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 61,
+      "nodes": 61696,
+      "choices": {
+        "pins": "Kh2",
+        "firstpass": "Kh2",
+        "evasions": "f3"
+      },
+      "scores": {
+        "f3": 11,
+        "Kh2": 2
+      }
+    },
+    {
+      "ply": 63,
+      "nodes": 78720,
+      "choices": {
+        "pins": "Kg3",
+        "firstpass": "Kh3",
+        "evasions": "Kg3"
+      },
+      "scores": {
+        "Kg3": 0,
+        "Kh3": 2
+      }
+    },
+    {
+      "ply": 65,
+      "nodes": 83776,
+      "choices": {
+        "pins": "dxc5",
+        "firstpass": "dxc5",
+        "evasions": "dxc5"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 67,
+      "nodes": 74624,
+      "choices": {
+        "pins": "h6",
+        "firstpass": "h6",
+        "evasions": "h6"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 69,
+      "nodes": 50368,
+      "choices": {
+        "pins": "Kg4",
+        "firstpass": "Kg4",
+        "evasions": "Kg4"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 71,
+      "nodes": 103424,
+      "choices": {
+        "pins": "f3",
+        "firstpass": "f3",
+        "evasions": "f3"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 73,
+      "nodes": 44288,
+      "choices": {
+        "pins": "Bd4",
+        "firstpass": "Kh5",
+        "evasions": "Kh5"
+      },
+      "scores": {
+        "Bd4": 0,
+        "Kh5": -11
+      }
+    },
+    {
+      "ply": 75,
+      "nodes": 86976,
+      "choices": {
+        "pins": "f4",
+        "firstpass": "f4",
+        "evasions": "f4"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 77,
+      "nodes": 81536,
+      "choices": {
+        "pins": "Kxf4",
+        "firstpass": "Kxf4",
+        "evasions": "Kxf4"
+      },
+      "scores": {}
+    },
+    {
+      "ply": 79,
+      "nodes": 111680,
+      "choices": {
+        "pins": "g3",
+        "firstpass": "g3",
+        "evasions": "g3"
+      },
+      "scores": {}
+    }
+  ]
+}

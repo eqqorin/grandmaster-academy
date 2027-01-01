@@ -1,0 +1,38 @@
+[
+  {
+    "depth": 1,
+    "totals": [
+      512,
+      512
+    ],
+    "solved": [
+      512,
+      512
+    ],
+    "missCount": 0
+  },
+  {
+    "depth": 4,
+    "totals": [
+      512,
+      512
+    ],
+    "solved": [
+      512,
+      512
+    ],
+    "missCount": 0
+  },
+  {
+    "depth": 8,
+    "totals": [
+      512,
+      512
+    ],
+    "solved": [
+      512,
+      512
+    ],
+    "missCount": 0
+  }
+]

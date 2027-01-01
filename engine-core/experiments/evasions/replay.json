@@ -1,0 +1,30 @@
+{
+  "evasions-parent": {
+    "games": 48,
+    "plies": 7147,
+    "wins": 19,
+    "draws": 11,
+    "losses": 18
+  },
+  "evasions-external": {
+    "games": 16,
+    "plies": 1756,
+    "wins": 0,
+    "draws": 0,
+    "losses": 16
+  },
+  "pins-parent": {
+    "games": 64,
+    "plies": 10079,
+    "wins": 21,
+    "draws": 17,
+    "losses": 26
+  },
+  "pins-external": {
+    "games": 8,
+    "plies": 885,
+    "wins": 0,
+    "draws": 1,
+    "losses": 7
+  }
+}
