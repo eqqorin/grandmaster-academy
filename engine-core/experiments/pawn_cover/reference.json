@@ -1,0 +1,279 @@
+{
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "rows": [
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 300000,
+      "forced": null,
+      "nodes": 300180,
+      "depth": 18,
+      "cp": -261,
+      "move": "Rc8",
+      "line": "11...Rc8 12. Bc2 f6 13. exf6 Rxf6 14. Bg5 Rf7 15. h4 Qf8 16. Bxe7 Rxe7 17. Re3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 300000,
+      "forced": "g5",
+      "nodes": 300029,
+      "depth": 16,
+      "cp": -555,
+      "move": "g5",
+      "line": "11...g5 12. Bd2 g4 13. Ng5 h5 14. Nh7 f5 15. exf6 Bxf6 16. Nxf8 Qxf8 17. Qc2"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 300000,
+      "forced": "Rc8",
+      "nodes": 300362,
+      "depth": 20,
+      "cp": -256,
+      "move": "Rc8",
+      "line": "11...Rc8 12. Bc2 f5 13. exf6 Bxf6 14. Qd3 g6 15. Qd2 Bg7 16. b4 Qe7 17. h3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 300000,
+      "forced": "h6",
+      "nodes": 300266,
+      "depth": 19,
+      "cp": -371,
+      "move": "h6",
+      "line": "11...h6 12. Bc2 f6 13. exf6 Rxf6 14. Bg3 Be8 15. Ne5 h5 16. Re3 Rh6 17. Nf3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 300000,
+      "forced": "f6",
+      "nodes": 300290,
+      "depth": 20,
+      "cp": -246,
+      "move": "f6",
+      "line": "11...f6 12. exf6 Bxf6 13. Qd2 Be7 14. Bc2 Rc8 15. Re2 Qe8 16. Rae1 Qh5 17. Bd1"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 300000,
+      "forced": "f5",
+      "nodes": 300235,
+      "depth": 19,
+      "cp": -260,
+      "move": "f5",
+      "line": "11...f5 12. exf6 Bxf6 13. Qd2 Be7 14. Bc2 Rc8 15. Bg3 Qe8 16. Re3 Qh5 17. Rae1"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 300000,
+      "forced": "b5",
+      "nodes": 300114,
+      "depth": 19,
+      "cp": -308,
+      "move": "b5",
+      "line": "11...b5 12. Bc2 Na5 13. Qd3 g6 14. Bh6 Nc4 15. Bxf8 Bxf8 16. Qe2 b4 17. Bd3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 2000000,
+      "forced": null,
+      "nodes": 2000307,
+      "depth": 24,
+      "cp": -258,
+      "move": "Rc8",
+      "line": "11...Rc8 12. Bc2 f5 13. exf6 Rxf6 14. Bg5 Rf8 15. Qd3 g6 16. Bh6 Rf7 17. Re3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 2000000,
+      "forced": "g5",
+      "nodes": 2000147,
+      "depth": 22,
+      "cp": -557,
+      "move": "g5",
+      "line": "11...g5 12. Nxg5 Bxg5 13. Bxh7+ Kg7 14. Qg4 f6 15. Bc2 Rg8 16. h4 Kf8 17. hxg5"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 2000000,
+      "forced": "Rc8",
+      "nodes": 2000047,
+      "depth": 25,
+      "cp": -235,
+      "move": "Rc8",
+      "line": "11...Rc8 12. Bc2 f5 13. exf6 Bxf6 14. Qd3 g6 15. Qe3 Qe7 16. Rad1 Rf7 17. Ng5"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 2000000,
+      "forced": "h6",
+      "nodes": 2000166,
+      "depth": 25,
+      "cp": -359,
+      "move": "h6",
+      "line": "11...h6 12. Bc2 f6 13. exf6 Rxf6 14. Bg3 Be8 15. Ne5 h5 16. Re3 Rh6 17. Nf3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 2000000,
+      "forced": "f6",
+      "nodes": 2000246,
+      "depth": 22,
+      "cp": -264,
+      "move": "f6",
+      "line": "11...f6 12. exf6 Bxf6 13. Qd2 Be7 14. Bc2 Rc8 15. Bg3 Bf6 16. Qd3 g6 17. Qe3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 2000000,
+      "forced": "f5",
+      "nodes": 2000318,
+      "depth": 24,
+      "cp": -252,
+      "move": "f5",
+      "line": "11...f5 12. exf6 Bxf6 13. Qd2 Be7 14. Bc2 Rc8 15. Re2 Qe8 16. Rae1 Qh5 17. h3"
+    },
+    {
+      "after": null,
+      "fen": "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+      "requested": 2000000,
+      "forced": "b5",
+      "nodes": 2000217,
+      "depth": 23,
+      "cp": -321,
+      "move": "b5",
+      "line": "11...b5 12. Bc2 f6 13. exf6 gxf6 14. Re3 Rf7 15. Nh4 f5 16. Rg3+ Rg7 17. Rxg7+"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 300000,
+      "forced": null,
+      "nodes": 300054,
+      "depth": 18,
+      "cp": 552,
+      "move": "Bd2",
+      "line": "12. Bd2 h6 13. h4 gxh4 14. Bxh6 f5 15. exf6 Rxf6 16. Qd2 Rxf3 17. gxf3 Bd6"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 300000,
+      "forced": "Bd2",
+      "nodes": 300196,
+      "depth": 18,
+      "cp": 501,
+      "move": "Bd2",
+      "line": "12. Bd2 g4 13. Ng5 h5 14. Nh7 f5 15. exf6 Bxf6 16. Bg6 e5 17. Nxf8 Qxf8"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 300000,
+      "forced": "Be3",
+      "nodes": 300011,
+      "depth": 18,
+      "cp": 545,
+      "move": "Be3",
+      "line": "12. Be3 h6 13. h4 Kg7 14. hxg5 hxg5 15. Nxg5 Bxg5 16. Qh5 Rh8 17. Qxg5+ Kf8"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 300000,
+      "forced": "Nxg5",
+      "nodes": 300311,
+      "depth": 19,
+      "cp": 532,
+      "move": "Nxg5",
+      "line": "12. Nxg5 Bxg5 13. Bxh7+ Kg7 14. Qg4 f6 15. Bc2 Rg8 16. h4 Kf8 17. hxg5 f5"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 300000,
+      "forced": "Bg3",
+      "nodes": 300171,
+      "depth": 18,
+      "cp": 359,
+      "move": "Bg3",
+      "line": "12. Bg3 Kg7 13. Nd2 f6 14. exf6+ Rxf6 15. Nf3 Rf7 16. Ne5 Nxe5 17. Bxe5+ Kg8"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 2000000,
+      "forced": null,
+      "nodes": 2000145,
+      "depth": 22,
+      "cp": 557,
+      "move": "Bd2",
+      "line": "12. Bd2 h6 13. h4 gxh4 14. Nh2 f5 15. exf6 Rxf6 16. Qh5 Qe8 17. Qxh4 Rf7"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 2000000,
+      "forced": "Bd2",
+      "nodes": 2000502,
+      "depth": 23,
+      "cp": 541,
+      "move": "Bd2",
+      "line": "12. Bd2 h6 13. h4 gxh4 14. Nh2 f5 15. exf6 Rxf6 16. Qh5 Qe8 17. Qxh4 e5"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 2000000,
+      "forced": "Be3",
+      "nodes": 2000052,
+      "depth": 21,
+      "cp": 588,
+      "move": "Be3",
+      "line": "12. Be3 h6 13. h4 gxh4 14. Nh2 Bg5 15. f4 Be7 16. Qh5 f5 17. exf6 Rxf6"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 2000000,
+      "forced": "Nxg5",
+      "nodes": 2000090,
+      "depth": 21,
+      "cp": 580,
+      "move": "Nxg5",
+      "line": "12. Nxg5 Bxg5 13. Bxh7+ Kg7 14. Qg4 f6 15. Bc2 Rg8 16. h4 Kf8 17. hxg5 f5"
+    },
+    {
+      "after": "g5",
+      "fen": "r2q1rk1/1ppbbp1p/p1n1p3/3pP1p1/3P1B2/2PB1N2/PP3PPP/R2QR1K1 w - - 0 12",
+      "requested": 2000000,
+      "forced": "Bg3",
+      "nodes": 2000208,
+      "depth": 24,
+      "cp": 333,
+      "move": "Bg3",
+      "line": "12. Bg3 Kg7 13. Nd2 Rh8 14. Qh5 Qg8 15. f4 Kf8 16. Rf1 Ke8 17. fxg5 Bxg5"
+    }
+  ]
+}

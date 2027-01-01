@@ -261,3 +261,28 @@ fn do_not_chase_the_bishop_when_the_knight_can_sacrifice() -> Result<(), &'stati
     }
     Ok(())
 }
+
+// Bratko–Kopec positions 1 and 15. Fixtures verified against the EPD
+// published at https://www.chessprogramming.net/python-chess/.
+#[test]
+fn bk01_queen_sacrifice_for_mate_in_three() {
+    let fen = "1k1r4/pp1b1R2/3q2pp/4p3/2B5/4Q3/PPP2B2/2K5 b - - 0 1";
+    let result = assert_mate(fen, 5, 3, "d6d1");
+    assert_eq!(result.pv, ["d6d1", "c1d1", "d7g4", "d1c1", "d8d1"]);
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn bk15_sacrifice_before_taking_the_rook() -> Result<(), &'static str> {
+    use gma_engine::search::UciSession;
+    use std::sync::atomic::AtomicBool;
+    let fen = "2r3k1/1p2q1pp/2b1pr2/p1pp4/6Q1/1P1PP1R1/P1PN2PP/5RK1 w - - 0 1";
+    let r = UciSession::default().search(fen, &[], 64, 30_000, 89_792, &AtomicBool::new(false))?;
+    assert_eq!(r.best_move.as_deref(), Some("g4g7"));
+    let mut b = Board::from_fen(fen)?;
+    for token in &r.pv {
+        play(&mut b, token);
+    }
+    assert!(r.score_cp.is_some_and(|cp| cp > 0));
+    Ok(())
+}
