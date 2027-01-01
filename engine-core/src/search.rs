@@ -264,6 +264,17 @@ fn dead_position(b: &Board) -> bool {
         || (knights == 0 && (bishops & LIGHT == 0 || bishops & !LIGHT == 0))
 }
 
+fn solved_trade(b: &mut Board) -> Option<i32> {
+    if b.half != 0 || (b.occ[0] | b.occ[1]).count_ones() > 4 {
+        return None;
+    }
+    let score = crate::kpk::evaluate(b)?;
+    if b.in_check() && first_legal(b).is_none() {
+        return Some(terminal(b, 1));
+    }
+    Some(score)
+}
+
 fn first_legal(b: &mut Board) -> Option<Move> {
     let parent = *b;
     let mut first = None;
@@ -555,6 +566,14 @@ impl<'a> Search<'a> {
             } else {
                 0
             });
+        }
+        // A root capture can enter a solved ending. Check its outcome
+        // before pruning or applying a heuristic score to the new material.
+        // Keep searching for progress if the root itself was already solved.
+        if ply == 1 && !self.pawn_ending {
+            if let Some(score) = solved_trade(b) {
+                return Some(score);
+            }
         }
         if ply > 0 && self.null_floor.is_none() {
             if let Some(bound) = self.wdl.cutoff(b, key, alpha, beta) {
@@ -912,7 +931,7 @@ pub(crate) fn ranked_roots(
         } else if drawn(&child, &state.path) {
             0
         } else {
-            -crate::eval::evaluate(&child)
+            -solved_trade(&mut child).unwrap_or_else(|| crate::eval::evaluate(&child))
         };
         result.lines.push(RootLine {
             mv,
@@ -1402,6 +1421,30 @@ mod tests {
                 .score(&race)
                 .unwrap_or_else(|| crate::eval::evaluate(&race))
         );
+    }
+
+    #[test]
+    fn capture_into_solved_ending_distinguishes_two_recaptures() -> Result<(), &'static str> {
+        // Kxb5 draws with the rook pawn. axb5 wins with a b-pawn.
+        let fen = "8/8/p7/kN6/4K3/8/8/8 b - - 0 1";
+        for depth in [1, 4, 8] {
+            let result = search(fen, &[], depth, 0)?;
+            assert_eq!(result.best_move.as_deref(), Some("a6b5"));
+            let roots = search_multi_pv(fen, &[], depth, 0, 16)?;
+            for (mv, win) in [("a6b5", true), ("a5b5", false)] {
+                let line = roots
+                    .lines
+                    .iter()
+                    .find(|r| r.mv.uci() == mv)
+                    .ok_or("Missing line")?;
+                if win {
+                    assert!(line.score_cp > 0);
+                } else {
+                    assert_eq!(line.score_cp, 0);
+                }
+            }
+        }
+        Ok(())
     }
 
     #[test]

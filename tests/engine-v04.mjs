@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Chess, DEFAULT_POSITION } from '../assets/chess.mjs';
-import { initSync, perft_bench, search_position } from '../src/engine/wasm/gma_engine.js';
+import { initSync, perft_bench, search_position, ranked_variations } from '../src/engine/wasm/gma_engine.js';
 
 const binary = new URL('../src/engine/wasm/gma_engine_bg.wasm', import.meta.url);
 initSync({ module: readFileSync(binary) });
@@ -139,5 +139,15 @@ test('a repeated check still loses until a third visit is possible', () => {
     const result = inspect(game.fen(), past, 3);
     assert.equal(result.bestMove, null);
     assert.equal(result.scoreCp, 0);
+  }
+});
+
+test('choose the winning capture when both king and pawn can take a knight', () => {
+  const fen = '8/8/p7/kN6/4K3/8/8/8 b - - 0 1';
+  for (const depth of [1, 4, 8]) {
+    assert.equal(inspect(fen, [], depth, 5000).bestMove, 'a6b5');
+    const [, ...lines] = ranked_variations(fen, [], depth, 5000, 1000000).split('\n');
+    assert.ok(lines.some(s => /^cp 0 a5b5\b/.test(s)));
+    assert.ok(lines.some(s => /^cp [1-9]\d* a6b5\b/.test(s)));
   }
 });
