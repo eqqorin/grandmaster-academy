@@ -1,0 +1,926 @@
+{
+  "sha256": [
+    "63c30f6fbeec57fb9600458da979cc82d9ebaf070d120846be72004c2c699533",
+    "131f7ca237e2072d7b2eaf9167599a40c28900f73e5f4fe867d63e9e91d1e90d",
+    "89db706461f6cbde9b4e70aa6b28940ef5d10cef713d7718a2bf567ba7e40b39",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "reference_nodes": 300000,
+  "order": [
+    "previous",
+    "first",
+    "revised"
+  ],
+  "rows": [
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": "e2e4",
+      "choices": [
+        {
+          "move": "a7a5",
+          "san": "a5",
+          "score": "-56",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a7a5"
+        },
+        {
+          "move": "b8c6",
+          "san": "Nc6",
+          "score": "-56",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b8c6"
+        },
+        {
+          "move": "b8c6",
+          "san": "Nc6",
+          "score": "-56",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b8c6"
+        }
+      ],
+      "reference": {
+        "a5": {
+          "cp": -90,
+          "line": "1...a5 2. d4"
+        },
+        "Nc6": {
+          "cp": -50,
+          "line": "1...Nc6 2. d4"
+        }
+      }
+    },
+    {
+      "fen": "r3kbnr/1pp1p1pp/p1Bq4/3pNb2/2PPp3/8/PP3PPP/RNBQK2R b KQkq - 0 9",
+      "moves": "e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 c2c3 f7f6 f1b5 f6e5 g1f3 e5e4 f3e5 d8d6 c3c4 a7a6 b5c6",
+      "choices": [
+        {
+          "move": "b7c6",
+          "san": "bxc6",
+          "score": "-424",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b7c6"
+        },
+        {
+          "move": "b7c6",
+          "san": "bxc6",
+          "score": "-424",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b7c6"
+        },
+        {
+          "move": "b7c6",
+          "san": "bxc6",
+          "score": "-424",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b7c6"
+        }
+      ],
+      "reference": {
+        "bxc6": {
+          "cp": -135,
+          "line": "9...bxc6 10. Nc3 dxc4 11. Qa4 Nf6 12. Nxc4 Qe6 13. h3 Nd5 14. O-O"
+        }
+      }
+    },
+    {
+      "fen": "3r1k1r/1QN1pbb1/2N3pp/p1Pp2Pn/3Pp3/4B2q/PP3P1P/2KR2R1 b - - 1 25",
+      "moves": "e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 c2c3 f7f6 f1b5 f6e5 g1f3 e5e4 f3e5 d8d6 c3c4 a7a6 b5c6 b7c6 c4c5 d6e6 g2g4 f5g6 d1b3 g8f6 b3b7 a8c8 h1g1 a6a5 b1c3 g6f7 g4g5 f6h5 c1e3 g7g6 e5c6 e6h3 c6a7 c8d8 a7c6 d8c8 c3b5 f8g7 b5c7 e8f8 c6a7 c8d8 e1c1 h7h6 a7c6",
+      "choices": [
+        {
+          "move": "a5a4",
+          "san": "a4",
+          "score": "-88",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a5a4"
+        },
+        {
+          "move": "h3h2",
+          "san": "Qxh2",
+          "score": "-88",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h3h2"
+        },
+        {
+          "move": "d8d7",
+          "san": "Rd7",
+          "score": "-88",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d8d7"
+        }
+      ],
+      "reference": {
+        "a4": {
+          "cp": -902,
+          "line": "25...a4 26. Nxd8 Qd7 27. Nc6 hxg5 28. Qb8+ Be8 29. Ne5 Bxe5 30. dxe5"
+        },
+        "Qxh2": {
+          "cp": -1077,
+          "line": "25...Qxh2 26. Nxd8 Qh3 27. Nxf7 Kxf7 28. Qxd5+ e6 29. Qb7 Qf5 30. Nxe6+"
+        },
+        "Rd7": {
+          "cp": -4997,
+          "line": "25...Rd7 26. Qa8+ Rd8 27. Qxd8+ Be8 28. Qxe8#"
+        }
+      }
+    },
+    {
+      "fen": "r2q1rk1/4bppp/p1n1pn2/1p1p2B1/3P4/2N2Q1P/PPP1BPP1/1K1RR3 w - - 4 14",
+      "moves": "d2d4 d7d5 b1c3 g8f6 c1f4 c7c5 e2e3 c5d4 e3d4 a7a6 g1f3 c8g4 h2h3 g4f3 d1f3 b8c6 e1c1 e7e6 c1b1 f8d6 f1e2 b7b5 h1e1 e8g8 f4g5 d6e7",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+75",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "g2g4",
+          "san": "g4",
+          "score": "+75",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g2g4"
+        },
+        {
+          "move": "g2g4",
+          "san": "g4",
+          "score": "+75",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g2g4"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -270,
+          "line": "14. a3 b4 15. axb4 Rb8 16. Na2 Nxb4 17. Nxb4 Rxb4 18. Bd2 Rb7"
+        },
+        "g4": {
+          "cp": -137,
+          "line": "14. g4 Qa5"
+        }
+      }
+    },
+    {
+      "fen": "r2qkbnr/ppp1p1pp/2n5/1B1pNb2/3Pp3/2P5/PP3PPP/RNBQK2R b KQkq - 1 7",
+      "moves": "e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 c2c3 f7f6 f1b5 f6e5 g1f3 e5e4 f3e5",
+      "choices": [
+        {
+          "move": "e4e3",
+          "san": "e3",
+          "score": "-19",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "e4e3"
+        },
+        {
+          "move": "g8f6",
+          "san": "Nf6",
+          "score": "-19",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g8f6"
+        },
+        {
+          "move": "d8d6",
+          "san": "Qd6",
+          "score": "-19",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d8d6"
+        }
+      ],
+      "reference": {
+        "e3": {
+          "cp": -322,
+          "line": "7...e3 8. Bxe3 Bd7 9. Qh5+ g6 10. Nxg6 Nf6 11. Qh4 Rg8 12. Nxf8"
+        },
+        "Nf6": {
+          "cp": -305,
+          "line": "7...Nf6 8. Nxc6 bxc6 9. Bxc6+ Kf7 10. Bxa8 Qxa8 11. f3 exf3 12. Qxf3"
+        },
+        "Qd6": {
+          "cp": -188,
+          "line": "7...Qd6 8. c4"
+        }
+      }
+    },
+    {
+      "fen": "r1bqkb1r/p1pppppp/5nn1/3P4/1p2PP2/2N3P1/PPP4P/R1BQKBNR w KQkq - 0 7",
+      "moves": "d2d4 b8c6 d4d5 c6e5 g2g3 g8f6 b1c3 e5g6 f2f4 b7b5 e2e4 b5b4",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+35",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "e1f2",
+          "san": "Kf2",
+          "score": "+35",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "e1f2"
+        },
+        {
+          "move": "c3a4",
+          "san": "Na4",
+          "score": "+35",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "c3a4"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -332,
+          "line": "7. a3 bxc3 8. e5 Ng8 9. Bg2 Rb8 10. b4 e6 11. Ne2 N8e7"
+        },
+        "Kf2": {
+          "cp": -667,
+          "line": "7. Kf2 bxc3 8. f5 Ne5 9. Kg2 c6 10. Bf4 d6 11. Bxe5 dxe5"
+        },
+        "Na4": {
+          "cp": 46,
+          "line": "7. Na4 e6"
+        }
+      }
+    },
+    {
+      "fen": "r1bqkbnr/1p1npppp/p2p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+      "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 b8d7 e1g1 a7a6",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+95",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "f1e1",
+          "san": "Re1",
+          "score": "+95",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "f1e1"
+        },
+        {
+          "move": "b5d3",
+          "san": "Bd3",
+          "score": "+95",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b5d3"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -590,
+          "line": "5. a3 axb5 6. d4 cxd4 7. Nxd4 g6 8. Nxb5 Bg7 9. N1c3 Ngf6"
+        },
+        "Re1": {
+          "cp": -605,
+          "line": "5. Re1 axb5 6. d4 e5 7. dxe5 dxe5 8. Nc3 b4 9. Nb5 Ra6"
+        },
+        "Bd3": {
+          "cp": 29,
+          "line": "5. Bd3 Ngf6"
+        }
+      }
+    },
+    {
+      "fen": "r1bqkb1r/pp2pppp/2n2n2/1B1p4/3QPB2/2N5/PPP2PPP/R3K1NR b KQkq - 2 6",
+      "moves": "d2d4 g8f6 b1c3 d7d5 c1f4 c7c5 e2e4 c5d4 d1d4 b8c6 f1b5",
+      "choices": [
+        {
+          "move": "d5e4",
+          "san": "dxe4",
+          "score": "-22",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d5e4"
+        },
+        {
+          "move": "d5e4",
+          "san": "dxe4",
+          "score": "-22",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d5e4"
+        },
+        {
+          "move": "d5e4",
+          "san": "dxe4",
+          "score": "-22",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d5e4"
+        }
+      ],
+      "reference": {
+        "dxe4": {
+          "cp": -47,
+          "line": "6...dxe4 7. Qxd8+"
+        }
+      }
+    },
+    {
+      "fen": "rnb2rk1/pppnqpp1/4p2p/3pP3/3P2QP/2N5/PPP2PP1/R3KBNR w KQ - 2 9",
+      "moves": "d2d4 g8f6 b1c3 d7d5 c1g5 e7e6 e2e4 f8e7 e4e5 f6d7 h2h4 h7h6 g5e7 d8e7 d1g4 e8g8",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+40",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "f1c4",
+          "san": "Bc4",
+          "score": "+40",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "f1c4"
+        },
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+40",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -78,
+          "line": "9. a3 c5 10. f4 cxd4 11. Nb5 Nc5 12. Bd3 Nc6 13. Nf3 Bd7"
+        },
+        "Bc4": {
+          "cp": -530,
+          "line": "9. Bc4 dxc4 10. O-O-O f6 11. Nh3 fxe5 12. dxe5 Nxe5 13. Qe2 Nbc6"
+        }
+      }
+    },
+    {
+      "fen": "rn1qk1nr/pbpp1ppp/1p2p3/8/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5",
+      "moves": "d2d4 e7e6 c2c4 b7b6 g1f3 c8b7 b1c3 f8b4",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+62",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "h1g1",
+          "san": "Rg1",
+          "score": "+62",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h1g1"
+        },
+        {
+          "move": "h1g1",
+          "san": "Rg1",
+          "score": "+62",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h1g1"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -22,
+          "line": "5. a3 Bxc3+ 6. bxc3 f5 7. a4 Nf6 8. a5 O-O 9. Bg5 d6"
+        },
+        "Rg1": {
+          "cp": -47,
+          "line": "5. Rg1 Nf6"
+        }
+      }
+    },
+    {
+      "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq - 2 4",
+      "moves": "d2d4 g8f6 c2c4 e7e6 g2g3 f8b4 c1d2",
+      "choices": [
+        {
+          "move": "e6e5",
+          "san": "e5",
+          "score": "+12",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "e6e5"
+        },
+        {
+          "move": "b4d2",
+          "san": "Bxd2+",
+          "score": "+12",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b4d2"
+        },
+        {
+          "move": "b4d2",
+          "san": "Bxd2+",
+          "score": "+12",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b4d2"
+        }
+      ],
+      "reference": {
+        "e5": {
+          "cp": -746,
+          "line": "4...e5 5. Bxb4 exd4 6. Qxd4 d5 7. Ba3 Nc6 8. Qe3+ Be6 9. Nf3"
+        },
+        "Bxd2+": {
+          "cp": -32,
+          "line": "4...Bxd2+ 5. Qxd2"
+        }
+      }
+    },
+    {
+      "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR w KQ - 1 5",
+      "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "-4",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "g1h3",
+          "san": "Nh3",
+          "score": "-4",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g1h3"
+        },
+        {
+          "move": "g1h3",
+          "san": "Nh3",
+          "score": "-4",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g1h3"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": 0,
+          "line": "5. a3 Bxc3+ 6. bxc3 d6 7. Ne2 b6 8. Ng3 Bb7 9. Bd3 Bxg2"
+        },
+        "Nh3": {
+          "cp": -29,
+          "line": "5. Nh3 c5"
+        }
+      }
+    },
+    {
+      "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N1P3/1P3PPP/R1BQKBNR b KQ - 0 5",
+      "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 a2a3",
+      "choices": [
+        {
+          "move": "e6e5",
+          "san": "e5",
+          "score": "-11",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "e6e5"
+        },
+        {
+          "move": "f6g4",
+          "san": "Ng4",
+          "score": "-11",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "f6g4"
+        },
+        {
+          "move": "b4d6",
+          "san": "Bd6",
+          "score": "-11",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b4d6"
+        }
+      ],
+      "reference": {
+        "e5": {
+          "cp": -751,
+          "line": "5...e5 6. axb4 exd4 7. exd4 d5 8. Be2 dxc4 9. Nf3 Be6 10. h3"
+        },
+        "Ng4": {
+          "cp": -846,
+          "line": "5...Ng4 6. axb4 Nf6 7. Be2 Nc6 8. Qa4 Qe7 9. b5 Nb4 10. c5"
+        },
+        "Bd6": {
+          "cp": -104,
+          "line": "5...Bd6 6. g4"
+        }
+      }
+    },
+    {
+      "fen": "rnbq1rk1/1p2bppp/2p2n2/p2p2B1/3P4/2NB4/PPPQ1PPP/2KR2NR w - - 0 9",
+      "moves": "e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4d5 e6d5 c1g5 f8e7 d1d2 e8g8 e1c1 c7c6 f1d3 a7a5",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "-31",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "d3a6",
+          "san": "Ba6",
+          "score": "-31",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d3a6"
+        },
+        {
+          "move": "g1f3",
+          "san": "Nf3",
+          "score": "-31",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g1f3"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -121,
+          "line": "9. a3 b5 10. a4 Nbd7 11. Nf3 b4 12. Ne2 h6 13. Bh4 c5"
+        },
+        "Ba6": {
+          "cp": -751,
+          "line": "9. Ba6 Nxa6 10. Re1 Be6 11. h4 Nc7 12. f4 Re8 13. Nf3 b5"
+        },
+        "Nf3": {
+          "cp": -8,
+          "line": "9. Nf3 Na6 10. Rde1 Nb4 11. Ne5 Nxd3+ 12. Qxd3 Re8 13. h4 Ne4"
+        }
+      }
+    },
+    {
+      "fen": "rnbqk2r/pp1p1ppp/4pn2/2p5/1bPP4/2N5/PPQ1PPPP/R1B1KBNR w KQkq - 0 5",
+      "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 c7c5",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+16",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "d4c5",
+          "san": "dxc5",
+          "score": "+16",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d4c5"
+        },
+        {
+          "move": "d4c5",
+          "san": "dxc5",
+          "score": "+16",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d4c5"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": 1,
+          "line": "5. a3 Qa5"
+        },
+        "dxc5": {
+          "cp": 35,
+          "line": "5. dxc5 O-O 6. a3 Bxc5 7. Nf3 Nc6 8. e3 a5 9. Be2 d5"
+        }
+      }
+    },
+    {
+      "fen": "r1bqkb1r/pp3ppp/2n2n2/1Bpp4/8/1P2PN2/PB1P1PPP/RN1QK2R b KQkq - 1 7",
+      "moves": "g1f3 g8f6 b2b3 d7d5 c1b2 e7e6 e2e3 c7c5 c2c4 b8c6 c4d5 e6d5 f1b5",
+      "choices": [
+        {
+          "move": "c5c4",
+          "san": "c4",
+          "score": "+28",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "c5c4"
+        },
+        {
+          "move": "h8g8",
+          "san": "Rg8",
+          "score": "+28",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h8g8"
+        },
+        {
+          "move": "h8g8",
+          "san": "Rg8",
+          "score": "+28",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h8g8"
+        }
+      ],
+      "reference": {
+        "c4": {
+          "cp": -163,
+          "line": "7...c4 8. bxc4 dxc4 9. Bxc4 Be7 10. O-O Bf5 11. d3 O-O 12. e4"
+        },
+        "Rg8": {
+          "cp": -153,
+          "line": "7...Rg8 8. Nc3"
+        }
+      }
+    },
+    {
+      "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP2NPPP/R1BQKB1R b KQ - 2 5",
+      "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 g1e2",
+      "choices": [
+        {
+          "move": "e6e5",
+          "san": "e5",
+          "score": "0",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "e6e5"
+        },
+        {
+          "move": "f6g4",
+          "san": "Ng4",
+          "score": "0",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "f6g4"
+        },
+        {
+          "move": "f6g4",
+          "san": "Ng4",
+          "score": "0",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "f6g4"
+        }
+      ],
+      "reference": {
+        "e5": {
+          "cp": -92,
+          "line": "5...e5 6. dxe5 Ne4 7. Bd2 Nxd2 8. Qxd2 Re8 9. a3 Bxc3 10. Nxc3"
+        },
+        "Ng4": {
+          "cp": -89,
+          "line": "5...Ng4 6. a3"
+        }
+      }
+    },
+    {
+      "fen": "r1bq1rk1/ppb1nppp/2n1p3/2ppP3/5P2/2PP1N2/PP2B1PP/RNBQ1RK1 w - - 1 9",
+      "moves": "e2e4 c7c5 f1e2 b8c6 d2d3 e7e6 f2f4 d7d5 g1f3 f8d6 e1g1 g8e7 e4e5 d6c7 c2c3 e8g8",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "-56",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "b1d2",
+          "san": "Nbd2",
+          "score": "-56",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b1d2"
+        },
+        {
+          "move": "b1d2",
+          "san": "Nbd2",
+          "score": "-56",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "b1d2"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -82,
+          "line": "9. a3 f6 10. exf6 Rxf6 11. g3 Nf5 12. a4 Bd7 13. Na3 h6"
+        },
+        "Nbd2": {
+          "cp": -13,
+          "line": "9. Nbd2 a5"
+        }
+      }
+    },
+    {
+      "fen": "rn1qkbnr/pp1bpppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+      "moves": "e2e4 c7c5 g1f3 d7d6 f1b5 c8d7 a2a4",
+      "choices": [
+        {
+          "move": "c5c4",
+          "san": "c4",
+          "score": "-67",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "c5c4"
+        },
+        {
+          "move": "d7b5",
+          "san": "Bxb5",
+          "score": "-67",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d7b5"
+        },
+        {
+          "move": "d7b5",
+          "san": "Bxb5",
+          "score": "-67",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "d7b5"
+        }
+      ],
+      "reference": {
+        "c4": {
+          "cp": -313,
+          "line": "4...c4 5. Bxc4 Nf6 6. Nc3 g6 7. d4 Bg7 8. h3 O-O 9. O-O"
+        },
+        "Bxb5": {
+          "cp": -72,
+          "line": "4...Bxb5 5. axb5"
+        }
+      }
+    },
+    {
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bP5/2NP1N2/PP2PPPP/R1BQKB1R w KQkq - 1 5",
+      "moves": "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 d2d3 f8b4",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "-16",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "h1g1",
+          "san": "Rg1",
+          "score": "-16",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h1g1"
+        },
+        {
+          "move": "h1g1",
+          "san": "Rg1",
+          "score": "-16",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h1g1"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -31,
+          "line": "5. a3 Bxc3+"
+        },
+        "Rg1": {
+          "cp": -109,
+          "line": "5. Rg1 e4"
+        }
+      }
+    },
+    {
+      "fen": "r4rk1/2q3pp/bnpb4/p2p1p1Q/3Pp3/1PN1P2P/P1B2PP1/R1B1R1K1 w - - 0 17",
+      "moves": "d2d4 c7c6 c2c4 g8f6 b1c3 d7d5 h2h3 a7a6 c4c5 e7e5 e2e3 d8c7 f1d3 b8d7 g1e2 a6a5 e2g3 e5e4 d3c2 b7b6 c5b6 d7b6 e1g1 f8d6 g3h5 f6h5 d1h5 c8a6 f1e1 e8g8 b2b3 f7f5",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "+31",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "h5g4",
+          "san": "Qg4",
+          "score": "+31",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "h5g4"
+        },
+        {
+          "move": "c3d1",
+          "san": "Nd1",
+          "score": "+31",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "c3d1"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -384,
+          "line": "17. a3 Rf6 18. Bd1 Rh6 19. Qg5 Qf7 20. a4 Bb4 21. Bd2 Nd7"
+        },
+        "Qg4": {
+          "cp": -1178,
+          "line": "17. Qg4 fxg4 18. Bxe4 Bh2+ 19. Kh1 Rxf2 20. Ba3 Qg3 21. Nd1 Rf6"
+        },
+        "Nd1": {
+          "cp": -761,
+          "line": "17. Nd1 Bb4 18. Rf1 Bxf1 19. a3 Bxg2 20. Kxg2 Bd6 21. Nc3 Rf6"
+        }
+      }
+    },
+    {
+      "fen": "r1b1kb1r/2q2ppp/1np2n2/p2p4/3P4/2N1Pp1P/PPB1N1P1/R1BQ1RK1 w kq - 0 13",
+      "moves": "d2d4 c7c6 c2c4 g8f6 b1c3 d7d5 h2h3 a7a6 c4c5 e7e5 e2e3 d8c7 f1d3 b8d7 g1e2 a6a5 e1g1 e5e4 d3c2 b7b6 c5b6 d7b6 f2f3 e4f3",
+      "choices": [
+        {
+          "move": "a2a3",
+          "san": "a3",
+          "score": "-115",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "a2a3"
+        },
+        {
+          "move": "g2f3",
+          "san": "gxf3",
+          "score": "-115",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g2f3"
+        },
+        {
+          "move": "g2f3",
+          "san": "gxf3",
+          "score": "-115",
+          "nodes": 1,
+          "depth": 0,
+          "pv": "g2f3"
+        }
+      ],
+      "reference": {
+        "a3": {
+          "cp": -684,
+          "line": "13. a3 fxe2 14. Nxe2 Be7 15. e4 dxe4 16. Bf4 Qd8 17. Be5 Nbd5"
+        },
+        "gxf3": {
+          "cp": -111,
+          "line": "13. gxf3 Be7 14. Rf2 Nh5 15. Kh1 Qd7 16. Qg1 Qxh3+ 17. Qh2 Qxh2+"
+        }
+      }
+    }
+  ]
+}

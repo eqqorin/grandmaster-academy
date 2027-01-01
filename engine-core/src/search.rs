@@ -389,6 +389,26 @@ fn dead_position(b: &Board) -> bool {
         || (knights == 0 && (bishops & LIGHT == 0 || bishops & !LIGHT == 0))
 }
 
+fn opens_back_rank(b: &Board, child: &Board, mv: Move) -> bool {
+    use crate::attacks::slides;
+    let home = 0xffu64 << (56 * b.side);
+    let king = b.pieces[b.side][K];
+    if mv.kind == K || home & king == 0 || home & (1 << mv.from) == 0 {
+        return false;
+    }
+    let square = king.trailing_zeros() as usize;
+    let old = slides(square, b.occupied(), 0..2) & !b.occupied();
+    let mut opened = slides(square, child.occupied(), 0..2) & !child.occupied() & !old;
+    while opened != 0 {
+        let target = crate::movegen::pop(&mut opened);
+        let attackers = child.attackers_to(target);
+        if attackers[Q] | attackers[R] != 0 {
+            return !child.in_check();
+        }
+    }
+    false
+}
+
 fn first_legal(b: &mut Board) -> Option<Move> {
     let parent = *b;
     let mut first = None;
@@ -765,7 +785,14 @@ impl<'a> Search<'a> {
             }
             let us = &child.pieces[b.side];
             let mut exposed = us[N] | us[B] | us[R] | us[Q] | (1 << mv.to);
-            let mut loss = 0;
+            // A retreat can expose a line check on the home rank even
+            // when the moving piece itself is safe. Treat this as a risk,
+            // not a proof of mate, and keep checking counterplay available.
+            let mut loss = if opens_back_rank(b, &child, mv) {
+                VALUE[P]
+            } else {
+                0
+            };
             while exposed != 0 {
                 let sq = crate::movegen::pop(&mut exposed);
                 loss = loss.max(child.see(sq));

@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {Chess} from '../../../assets/chess.mjs';
 
+const final = process.argv[3]==='final';
 const text = name => readFileSync(new URL(name,import.meta.url),'utf8').trim();
 const json = name => JSON.parse(text(name+'.json'));
 const base = json('baseline'), timed = json('duel'), roots = json('positions');
@@ -54,13 +55,39 @@ function line(fen,info,san) {
 
 for (const r of base.cases) {
   for (const step of r.searches) {
-    verify('default',r,step.budget,step.new);
+    if (!final || step.budget>1) verify('default',r,step.budget,step.new);
     if (step.budget>1) assert.deepEqual(step.old,step.new);
     else assert.equal(step.new.depth,0);
   }
 }
-const clocks=json('short_clock');
-assert.deepEqual(clocks.sha256,base.sha256);
+const confirmed=final?json('confirm'):null;
+if (final) {
+  const steps=json('fallback');
+  assert.deepEqual(steps.sha256.slice(0,2),base.sha256);
+  assert.equal(steps.sha256.at(-1),reference);
+  assert.equal(confirmed.sha256.at(-1),reference);
+  assert.deepEqual(confirmed.settings,timed.settings);
+  assert.equal(steps.rows.length,22);
+  assert.equal(confirmed.rows.length,22);
+  let better=0,worse=0,same=0;
+  for (const [i,r] of steps.rows.entries()) {
+    const entry=confirmed.rows[i];
+    assert.equal(i,entry.index);
+    const source=i<6?base.cases[i]:roots[i+42];
+    assert.deepEqual([r.fen,r.moves],[source.fen,source.moves]);
+    for (const label of ['default','trial']) verify(label,r,1,entry.final);
+    for (const choice of r.choices) line(r.fen,r.reference[choice.san],choice.san);
+    line(r.fen,entry.reference,entry.final.san);
+    if (i>=6) {
+      const gain=entry.reference.cp-r.reference[r.choices[0].san].cp;
+      if (gain>0) better++; else if (gain<0) worse++; else same++;
+    }
+  }
+  assert.equal(confirmed.rows[2].final.san,'Rc8');
+  console.log({better,worse,same});
+}
+const clocks=json(final?'repeat_clock':'short_clock');
+assert.deepEqual(clocks.sha256,final?[prior,confirmed.sha256[0]]:base.sha256);
 assert.deepEqual(clocks.fens,base.cases.map(r=>r.fen));
 for (const g of clocks.groups) {
   assert.equal(g.rows.length,72);
@@ -108,9 +135,13 @@ for (const rows of [independent.records,emergency.rows]) {
 }
 console.log({searches});
 let plies=0;
-for (const name of ['pairs','duel']) {
+for (const name of final?['repeat']:['pairs','duel']) {
   const report=json(name), pairs=name==='pairs';
   if (pairs) assert.deepEqual(report.sha256,[candidate,control]);
+  if (final) {
+    assert.deepEqual(report.sha256,confirmed.sha256);
+    assert.deepEqual(report.settings,timed.settings);
+  }
   const games=pairs?report.rows.flatMap(r=>r.games):report.games;
   const records=text(name+'.pgn').split(/\n\s*\n(?=\[Event )/);
   assert.equal(records.length,pairs?32:4);
@@ -131,7 +162,7 @@ for (const name of ['pairs','duel']) {
       assert.equal(tags.NodesPerMove,'10000');
       assert(g.search.every(([n])=>n>0&&n<=10000));
     } else {
-      assert.equal(tags.MillisecondsPerMove,'250');
+      assert.equal(tags.MillisecondsPerMove,final?'150':'250');
       assert.equal(g.white,i%2);
       assert.equal(g.version,(i===0||i===3)?'default':'trial');
     }
