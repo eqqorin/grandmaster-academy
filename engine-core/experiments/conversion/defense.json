@@ -1,0 +1,31 @@
+{
+  "ply": 44,
+  "fen": "3rr1k1/1p3ppp/1qp1nn2/p1b1N3/P1B1P3/2P3PP/1PQBR1K1/R7 b - - 0 22",
+  "best": {
+    "move": "c5d6",
+    "san": "Bd6",
+    "score": -58,
+    "depth": 21,
+    "nodes": 2000569,
+    "line": "22...Bd6 23. Nd3"
+  },
+  "forced": {
+    "c5d6": {
+      "move": "c5d6",
+      "san": "Bd6",
+      "score": -70,
+      "depth": 22,
+      "nodes": 2000186,
+      "line": "22...Bd6 23. Nd3"
+    },
+    "h7h6": {
+      "move": "h7h6",
+      "san": "h6",
+      "score": -165,
+      "depth": 22,
+      "nodes": 2000446,
+      "line": "22...h6 23. Rf1"
+    }
+  },
+  "delta": 95
+}

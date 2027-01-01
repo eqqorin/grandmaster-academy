@@ -1,0 +1,512 @@
+[
+  {
+    "ply": 18,
+    "choice": {
+      "move": "d5e4",
+      "san": "Qxe4",
+      "score": 16,
+      "depth": 15,
+      "nodes": 150095,
+      "line": "9...Qxe4 10. Nf3"
+    },
+    "played": {
+      "move": "d5e4",
+      "san": "Qxe4",
+      "score": 16,
+      "depth": 15,
+      "nodes": 150095,
+      "line": "9...Qxe4 10. Nf3"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 20,
+    "choice": {
+      "move": "c8e6",
+      "san": "Be6",
+      "score": 23,
+      "depth": 15,
+      "nodes": 150096,
+      "line": "10...Be6 11. Bb5+"
+    },
+    "played": {
+      "move": "b8c6",
+      "san": "Nc6",
+      "score": 14,
+      "depth": 17,
+      "nodes": 150147,
+      "line": "10...Nc6 11. Bd3 Qd5 12. Be4 Qd6 13. g3 Bg4 14. Bf4 Qd7 15. Qb3 O-O-O 16. Rac1 Bd6 17. Bxc6 bxc6"
+    },
+    "gain": 9
+  },
+  {
+    "ply": 22,
+    "choice": {
+      "move": "e4d5",
+      "san": "Qd5",
+      "score": 23,
+      "depth": 14,
+      "nodes": 150183,
+      "line": "11...Qd5 12. Be4"
+    },
+    "played": {
+      "move": "e4d5",
+      "san": "Qd5",
+      "score": 23,
+      "depth": 14,
+      "nodes": 150183,
+      "line": "11...Qd5 12. Be4"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 24,
+    "choice": {
+      "move": "d5d6",
+      "san": "Qd6",
+      "score": 10,
+      "depth": 18,
+      "nodes": 150157,
+      "line": "12...Qd6 13. Bg5 Be7 14. Bxc6+ bxc6 15. Bxe7 Qxe7 16. Re1 Be6 17. Qa4 O-O 18. Qxc6 Qb4 19. b3 h6 20. Qc5 Qxc5 21. dxc5 Rfd8"
+    },
+    "played": {
+      "move": "d5d6",
+      "san": "Qd6",
+      "score": 10,
+      "depth": 18,
+      "nodes": 150157,
+      "line": "12...Qd6 13. Bg5 Be7 14. Bxc6+ bxc6 15. Bxe7 Qxe7 16. Re1 Be6 17. Qa4 O-O 18. Qxc6 Qb4 19. b3 h6 20. Qc5 Qxc5 21. dxc5 Rfd8"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 26,
+    "choice": {
+      "move": "c8e6",
+      "san": "Be6",
+      "score": 25,
+      "depth": 15,
+      "nodes": 150044,
+      "line": "13...Be6 14. Bg5"
+    },
+    "played": {
+      "move": "c8e6",
+      "san": "Be6",
+      "score": 25,
+      "depth": 15,
+      "nodes": 150044,
+      "line": "13...Be6 14. Bg5"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 28,
+    "choice": {
+      "move": "e8c8",
+      "san": "O-O-O",
+      "score": -1,
+      "depth": 18,
+      "nodes": 150032,
+      "line": "14...O-O-O 15. Bg5"
+    },
+    "played": {
+      "move": "e8c8",
+      "san": "O-O-O",
+      "score": -1,
+      "depth": 18,
+      "nodes": 150032,
+      "line": "14...O-O-O 15. Bg5"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 30,
+    "choice": {
+      "move": "d6c6",
+      "san": "Qxc6",
+      "score": 31,
+      "depth": 17,
+      "nodes": 150025,
+      "line": "15...Qxc6 16. Qxa7"
+    },
+    "played": {
+      "move": "d6c6",
+      "san": "Qxc6",
+      "score": 31,
+      "depth": 17,
+      "nodes": 150025,
+      "line": "15...Qxc6 16. Qxa7"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 32,
+    "choice": {
+      "move": "f8d6",
+      "san": "Bd6",
+      "score": 37,
+      "depth": 16,
+      "nodes": 150012,
+      "line": "16...Bd6 17. Bg5 Rde8 18. Be7 Kd7 19. Bxd6 cxd6 20. Qa5 Ra8 21. Qg5 Qd5 22. Qxg7 Rhg8 23. Qf6"
+    },
+    "played": {
+      "move": "f8d6",
+      "san": "Bd6",
+      "score": 37,
+      "depth": 16,
+      "nodes": 150012,
+      "line": "16...Bd6 17. Bg5 Rde8 18. Be7 Kd7 19. Bxd6 cxd6 20. Qa5 Ra8 21. Qg5 Qd5 22. Qxg7 Rhg8 23. Qf6"
+    },
+    "gain": 0,
+    "deeper": [
+      {
+        "move": "b7b6",
+        "san": "b6",
+        "score": 32,
+        "depth": 22,
+        "nodes": 800421,
+        "line": "16...b6 17. Bf4"
+      },
+      {
+        "move": "c6a6",
+        "san": "Qa6",
+        "score": 38,
+        "depth": 21,
+        "nodes": 800105,
+        "line": "16...Qa6 17. Qxa6"
+      },
+      {
+        "move": "f8d6",
+        "san": "Bd6",
+        "score": 34,
+        "depth": 22,
+        "nodes": 800155,
+        "line": "16...Bd6 17. Bg5 Rde8 18. Be7 Kd7 19. Bxd6 cxd6 20. Qa5 Ra8 21. Qd2 h6 22. a3 Rac8 23. Re2 Qd5 24. Rae1 g5 25. Qd3 Rhe8 26. Nd2"
+      }
+    ]
+  },
+  {
+    "ply": 34,
+    "choice": {
+      "move": "d8e8",
+      "san": "Rde8",
+      "score": 27,
+      "depth": 16,
+      "nodes": 150009,
+      "line": "17...Rde8 18. Be7"
+    },
+    "played": {
+      "move": "d8e8",
+      "san": "Rde8",
+      "score": 27,
+      "depth": 16,
+      "nodes": 150009,
+      "line": "17...Rde8 18. Be7"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 36,
+    "choice": {
+      "move": "c6b5",
+      "san": "Qb5",
+      "score": 27,
+      "depth": 16,
+      "nodes": 150046,
+      "line": "18...Qb5 19. Bxd6"
+    },
+    "played": {
+      "move": "d6f4",
+      "san": "Bf4",
+      "score": 8,
+      "depth": 18,
+      "nodes": 150025,
+      "line": "18...Bf4 19. g3"
+    },
+    "gain": 19
+  },
+  {
+    "ply": 38,
+    "choice": {
+      "move": "e6g4",
+      "san": "Bg4",
+      "score": 15,
+      "depth": 18,
+      "nodes": 150099,
+      "line": "19...Bg4 20. d5"
+    },
+    "played": {
+      "move": "e6d5",
+      "san": "Bd5",
+      "score": -39,
+      "depth": 16,
+      "nodes": 150132,
+      "line": "19...Bd5 20. Rac1"
+    },
+    "gain": 54,
+    "deeper": [
+      {
+        "move": "e6d5",
+        "san": "Bd5",
+        "score": -38,
+        "depth": 20,
+        "nodes": 800144,
+        "line": "19...Bd5 20. Rac1"
+      },
+      {
+        "move": "e6g4",
+        "san": "Bg4",
+        "score": 19,
+        "depth": 23,
+        "nodes": 800382,
+        "line": "19...Bg4 20. d5"
+      },
+      {
+        "move": "f4d6",
+        "san": "Bd6",
+        "score": -85,
+        "depth": 20,
+        "nodes": 800354,
+        "line": "19...Bd6 20. Rac1 Qd5 21. Bxd6 Qxd6 22. Qa8+ Kd7 23. Qxb7 f6 24. b3 Bd5 25. Qb5+ c6 26. Qb7+ Qc7 27. Qxc7+ Kxc7 28. Rxe8 Rxe8 29. Re1 Rc8"
+      }
+    ]
+  },
+  {
+    "ply": 40,
+    "choice": {
+      "move": "d5f3",
+      "san": "Bxf3",
+      "score": 0,
+      "depth": 26,
+      "nodes": 150102,
+      "line": "20...Bxf3 21. Rac1 Qh6 22. Qa8+ Kd7 23. Qa5 Qxh2+ 24. Kxf3 Qh3+ 25. Kf2 Qh2+"
+    },
+    "played": {
+      "move": "d5f3",
+      "san": "Bxf3",
+      "score": 0,
+      "depth": 26,
+      "nodes": 150102,
+      "line": "20...Bxf3 21. Rac1 Qh6 22. Qa8+ Kd7 23. Qa5 Qxh2+ 24. Kxf3 Qh3+ 25. Kf2 Qh2+"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 42,
+    "choice": {
+      "move": "c6h6",
+      "san": "Qh6",
+      "score": 0,
+      "depth": 32,
+      "nodes": 150127,
+      "line": "21...Qh6 22. Qa8+ Kd7 23. Qa5 Qxh2+ 24. Kxf3 Qh3+ 25. Kf2 Qh2+"
+    },
+    "played": {
+      "move": "c6h6",
+      "san": "Qh6",
+      "score": 0,
+      "depth": 32,
+      "nodes": 150127,
+      "line": "21...Qh6 22. Qa8+ Kd7 23. Qa5 Qxh2+ 24. Kxf3 Qh3+ 25. Kf2 Qh2+"
+    },
+    "gain": 0,
+    "deeper": [
+      {
+        "move": "c6b5",
+        "san": "Qb5",
+        "score": -534,
+        "depth": 20,
+        "nodes": 800103,
+        "line": "21...Qb5 22. Kxf3 g5 23. Qc5 Qd7 24. Kf2 Kb8 25. d5 b6 26. Qa3 Qxd5 27. Qc3 Qd7 28. Bxg5 Rxe1 29. Rxe1 Rg8 30. Bh4 h5 31. Bg3 Qh3 32. Re7 h4 33. Qxc7+ Ka8"
+      },
+      {
+        "move": "c6g6",
+        "san": "Qg6",
+        "score": -638,
+        "depth": 18,
+        "nodes": 800374,
+        "line": "21...Qg6 22. Kxf3 Qd3+ 23. Re3 Qb5 24. Qa8+ Kd7 25. Qa3 Qh5+ 26. Kg2 Qd5+ 27. Kg1 Qxd4 28. Re1 h5 29. Bc5 Rxe3 30. Qxe3 Qxe3+ 31. Rxe3 Re8"
+      },
+      {
+        "move": "c6h6",
+        "san": "Qh6",
+        "score": 0,
+        "depth": 41,
+        "nodes": 800099,
+        "line": "21...Qh6 22. Qa8+ Kd7 23. Qa5 Qxh2+ 24. Kxf3 Qh3+ 25. Kf2 Qh2+"
+      }
+    ]
+  },
+  {
+    "ply": 44,
+    "choice": {
+      "move": "h6h3",
+      "san": "Qh3+",
+      "score": 0,
+      "depth": 36,
+      "nodes": 150086,
+      "line": "22...Qh3+ 23. Kf2 Qxh2+ 24. Kf3 Qh3+ 25. Kf2"
+    },
+    "played": {
+      "move": "h6h3",
+      "san": "Qh3+",
+      "score": 0,
+      "depth": 36,
+      "nodes": 150086,
+      "line": "22...Qh3+ 23. Kf2 Qxh2+ 24. Kf3 Qh3+ 25. Kf2"
+    },
+    "gain": 0,
+    "deeper": [
+      {
+        "move": "c7c6",
+        "san": "c6",
+        "score": -786,
+        "depth": 26,
+        "nodes": 800162,
+        "line": "22...c6 23. Qa8+ Kc7 24. Qa5+ Kc8 25. Qf5+ Kb8 26. d5 g6 27. Qe5+ Kc8 28. Kg2 Qh5 29. Qxh5 gxh5 30. dxc6 bxc6 31. Kf3 Kb7"
+      },
+      {
+        "move": "h6h3",
+        "san": "Qh3+",
+        "score": 0,
+        "depth": 45,
+        "nodes": 800081,
+        "line": "22...Qh3+ 23. Kf2 Qxh2+ 24. Kf3 Qh3+ 25. Kf2"
+      },
+      {
+        "move": "h6h5",
+        "san": "Qh5+",
+        "score": -735,
+        "depth": 24,
+        "nodes": 800434,
+        "line": "22...Qh5+ 23. Kg3 Qb5 24. d5 Kd7 25. Qe3 Qa6 26. Qe5 Qg6+ 27. Kf3 Rc8 28. d6 c6 29. Qc5 Qd3+ 30. Qe3 Qxe3+ 31. Rxe3 h6"
+      }
+    ]
+  },
+  {
+    "ply": 46,
+    "choice": {
+      "move": "h3h2",
+      "san": "Qxh2+",
+      "score": 0,
+      "depth": 40,
+      "nodes": 150169,
+      "line": "23...Qxh2+ 24. Kf3 Qh3+ 25. Kf2"
+    },
+    "played": {
+      "move": "h3h2",
+      "san": "Qxh2+",
+      "score": 0,
+      "depth": 40,
+      "nodes": 150169,
+      "line": "23...Qxh2+ 24. Kf3 Qh3+ 25. Kf2"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 48,
+    "choice": {
+      "move": "h2h3",
+      "san": "Qh3+",
+      "score": 0,
+      "depth": 31,
+      "nodes": 150009,
+      "line": "24...Qh3+ 25. Kf2 Qh2+ 26. Kf1 Qxf4+ 27. Kg2 Rxe7 28. Qa8+ Kd7 29. Rxe7+ Kxe7 30. Re1+ Kf6 31. Qxh8 Qg4+ 32. Kf1 Qf3+ 33. Kg1 Qg3+ 34. Kf1"
+    },
+    "played": {
+      "move": "h2h3",
+      "san": "Qh3+",
+      "score": 0,
+      "depth": 31,
+      "nodes": 150009,
+      "line": "24...Qh3+ 25. Kf2 Qh2+ 26. Kf1 Qxf4+ 27. Kg2 Rxe7 28. Qa8+ Kd7 29. Rxe7+ Kxe7 30. Re1+ Kf6 31. Qxh8 Qg4+ 32. Kf1 Qf3+ 33. Kg1 Qg3+ 34. Kf1"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 50,
+    "choice": {
+      "move": "h3h2",
+      "san": "Qh2+",
+      "score": 0,
+      "depth": 41,
+      "nodes": 150084,
+      "line": "25...Qh2+ 26. Kf3 Qh3+ 27. Kf2"
+    },
+    "played": {
+      "move": "h3h2",
+      "san": "Qh2+",
+      "score": 0,
+      "depth": 41,
+      "nodes": 150084,
+      "line": "25...Qh2+ 26. Kf3 Qh3+ 27. Kf2"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 52,
+    "choice": {
+      "move": "h2h3",
+      "san": "Qh3+",
+      "score": 0,
+      "depth": 45,
+      "nodes": 150069,
+      "line": "26...Qh3+ 27. Kf2"
+    },
+    "played": {
+      "move": "h2h3",
+      "san": "Qh3+",
+      "score": 0,
+      "depth": 45,
+      "nodes": 150069,
+      "line": "26...Qh3+ 27. Kf2"
+    },
+    "gain": 0
+  },
+  {
+    "ply": 54,
+    "choice": {
+      "move": "h3h2",
+      "san": "Qh2+",
+      "score": 0,
+      "depth": 45,
+      "nodes": 150082,
+      "line": "27...Qh2+"
+    },
+    "played": {
+      "move": "h3h2",
+      "san": "Qh2+",
+      "score": 0,
+      "depth": 45,
+      "nodes": 150082,
+      "line": "27...Qh2+"
+    },
+    "gain": 0,
+    "deeper": [
+      {
+        "move": "c7c6",
+        "san": "c6",
+        "score": -508,
+        "depth": 19,
+        "nodes": 800207,
+        "line": "27...c6 28. Re3 Qh2+ 29. Kf3 Qh3+ 30. Ke2 Qg2+ 31. Kd3 Qxb2 32. Rce1 Kd7 33. Qa5 Qb5+ 34. Qxb5 cxb5 35. Bb4 Rxe3+ 36. Rxe3 h5 37. d5 h4 38. Rh3 b6 39. a3 f6"
+      },
+      {
+        "move": "e8e7",
+        "san": "Rxe7",
+        "score": -547,
+        "depth": 17,
+        "nodes": 800109,
+        "line": "27...Rxe7 28. Rxe7 Qh4+ 29. Kf3 Qxe7 30. Qa8+ Kd7 31. Qxh8 f5 32. Kf2 Qh4+ 33. Ke2 Qg4+ 34. Kd3 Qf3+ 35. Kc2 Qe4+ 36. Kb3 Qe6+ 37. Rc4 Qe1"
+      },
+      {
+        "move": "h3h2",
+        "san": "Qh2+",
+        "score": 0,
+        "depth": 245,
+        "nodes": 245,
+        "line": "27...Qh2+"
+      }
+    ]
+  }
+]

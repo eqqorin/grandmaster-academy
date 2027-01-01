@@ -1,0 +1,4 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -319 +318,0 @@
+-                + 9 * (them[P] & hanging).count_ones() as i32

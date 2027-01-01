@@ -1,0 +1,543 @@
+{
+  "games": 630,
+  "plies": 91381,
+  "versus_stockfish": {
+    "history": {
+      "losses": 43,
+      "draws": 1
+    },
+    "pressure": {
+      "losses": 16
+    },
+    "combined": {
+      "losses": 16
+    },
+    "revised": {
+      "losses": 9,
+      "draws": 1
+    }
+  },
+  "matches": {
+    "history-parent": {
+      "games": 64,
+      "plies": 9517,
+      "white": {
+        "losses": 11,
+        "wins": 13,
+        "draws": 8
+      },
+      "black": {
+        "wins": 12,
+        "draws": 8,
+        "losses": 12
+      },
+      "results": {
+        "losses": 23,
+        "wins": 25,
+        "draws": 16
+      },
+      "termination": {
+        "CHECKMATE": 48,
+        "INSUFFICIENT_MATERIAL": 5,
+        "THREEFOLD_REPETITION": 10,
+        "STALEMATE": 1
+      },
+      "reference_ms": null,
+      "timing": [
+        {
+          "turns": 4247,
+          "median_ms": 32.61,
+          "max_ms": 635.1,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        },
+        {
+          "turns": 4246,
+          "median_ms": 33.4,
+          "max_ms": 546.39,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "0717da80f225cdee7b4e7fc007082d58c908c41cb7960cf7e96b38f1b12eb9b0"
+    },
+    "history-external": {
+      "games": 16,
+      "plies": 1627,
+      "white": {
+        "losses": 8
+      },
+      "black": {
+        "losses": 7,
+        "draws": 1
+      },
+      "results": {
+        "losses": 15,
+        "draws": 1
+      },
+      "termination": {
+        "CHECKMATE": 15,
+        "THREEFOLD_REPETITION": 1
+      },
+      "reference_ms": 150,
+      "timing": [
+        {
+          "turns": 682,
+          "median_ms": 147.84,
+          "max_ms": 389.63,
+          "twice_budget": 6,
+          "minimum_depth": 2,
+          "zero_depth": 0
+        },
+        {
+          "turns": 689,
+          "median_ms": 155.74,
+          "max_ms": 338.32,
+          "twice_budget": 3,
+          "minimum_depth": 7,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "340ea22130218ef5cea5a1a1a528c5c26a9db8bcbf06069a874ce18912daeac1"
+    },
+    "pressure-parent": {
+      "games": 128,
+      "plies": 17898,
+      "white": {
+        "draws": 24,
+        "wins": 23,
+        "losses": 17
+      },
+      "black": {
+        "wins": 28,
+        "losses": 19,
+        "draws": 17
+      },
+      "results": {
+        "draws": 41,
+        "wins": 51,
+        "losses": 36
+      },
+      "termination": {
+        "THREEFOLD_REPETITION": 28,
+        "CHECKMATE": 87,
+        "INSUFFICIENT_MATERIAL": 10,
+        "FIFTY_MOVES": 2,
+        "STALEMATE": 1
+      },
+      "reference_ms": null,
+      "timing": [
+        {
+          "turns": 7930,
+          "median_ms": 43.85,
+          "max_ms": 764.4,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        },
+        {
+          "turns": 7920,
+          "median_ms": 42.84,
+          "max_ms": 782.0,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "0a3cbcd31f408bdf6fdcfa5330df68582173967dcb79f77c86a09893db27ced6"
+    },
+    "pressure-check": {
+      "games": 128,
+      "plies": 19530,
+      "white": {
+        "draws": 17,
+        "wins": 32,
+        "losses": 15
+      },
+      "black": {
+        "wins": 22,
+        "draws": 21,
+        "losses": 21
+      },
+      "results": {
+        "draws": 38,
+        "wins": 54,
+        "losses": 36
+      },
+      "termination": {
+        "INSUFFICIENT_MATERIAL": 16,
+        "CHECKMATE": 90,
+        "THREEFOLD_REPETITION": 18,
+        "FIFTY_MOVES": 4
+      },
+      "reference_ms": null,
+      "timing": [
+        {
+          "turns": 8742,
+          "median_ms": 35.33,
+          "max_ms": 763.04,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        },
+        {
+          "turns": 8740,
+          "median_ms": 35.27,
+          "max_ms": 788.21,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "7546531b2146c18a1a9800e837383597072dae9334228780ee58307c27873531"
+    },
+    "pressure-external": {
+      "games": 16,
+      "plies": 1772,
+      "white": {
+        "losses": 8
+      },
+      "black": {
+        "losses": 8
+      },
+      "results": {
+        "losses": 16
+      },
+      "termination": {
+        "CHECKMATE": 16
+      },
+      "reference_ms": 150,
+      "timing": [
+        {
+          "turns": 754,
+          "median_ms": 148.23,
+          "max_ms": 684.39,
+          "twice_budget": 13,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        },
+        {
+          "turns": 762,
+          "median_ms": 155.57,
+          "max_ms": 485.7,
+          "twice_budget": 13,
+          "minimum_depth": 6,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "7f4611fde604e2aa7019c19531690da09996f1c4f0bd428a8edcc9482af6de76"
+    },
+    "history-fresh": {
+      "games": 24,
+      "plies": 2894,
+      "white": {
+        "losses": 12
+      },
+      "black": {
+        "losses": 12
+      },
+      "results": {
+        "losses": 24
+      },
+      "termination": {
+        "CHECKMATE": 24
+      },
+      "reference_ms": 250,
+      "timing": [
+        {
+          "turns": 1249,
+          "median_ms": 243.55,
+          "max_ms": 668.71,
+          "twice_budget": 1,
+          "minimum_depth": 2,
+          "zero_depth": 0
+        },
+        {
+          "turns": 1261,
+          "median_ms": 256.63,
+          "max_ms": 636.15,
+          "twice_budget": 9,
+          "minimum_depth": 6,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "2ebab3986114638faa6c6ae7c41d03e5f5b8a4f368b1a1ef2a334a2a1e055f32"
+    },
+    "revised-external": {
+      "games": 8,
+      "plies": 1015,
+      "white": {
+        "losses": 4
+      },
+      "black": {
+        "losses": 3,
+        "draws": 1
+      },
+      "results": {
+        "losses": 7,
+        "draws": 1
+      },
+      "termination": {
+        "CHECKMATE": 7,
+        "THREEFOLD_REPETITION": 1
+      },
+      "reference_ms": 150,
+      "timing": [
+        {
+          "turns": 442,
+          "median_ms": 146.38,
+          "max_ms": 396.47,
+          "twice_budget": 3,
+          "minimum_depth": 2,
+          "zero_depth": 0
+        },
+        {
+          "turns": 445,
+          "median_ms": 153.32,
+          "max_ms": 441.44,
+          "twice_budget": 4,
+          "minimum_depth": 9,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "b8c98cf283ee80f8c6581ba3bed05db439fc8d826628cebd808caaf860edff50"
+    },
+    "revised-repeat": {
+      "games": 2,
+      "plies": 279,
+      "white": {
+        "losses": 1
+      },
+      "black": {
+        "losses": 1
+      },
+      "results": {
+        "losses": 2
+      },
+      "termination": {
+        "CHECKMATE": 2
+      },
+      "reference_ms": 300,
+      "timing": [
+        {
+          "turns": 123,
+          "median_ms": 291.66,
+          "max_ms": 346.87,
+          "twice_budget": 0,
+          "minimum_depth": 2,
+          "zero_depth": 0
+        },
+        {
+          "turns": 124,
+          "median_ms": 305.63,
+          "max_ms": 480.68,
+          "twice_budget": 0,
+          "minimum_depth": 12,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "c80669f244011b2c9f518507ace093ca6d481e351144f14d4f3d1f7b172e90ed"
+    },
+    "history-repeat": {
+      "games": 2,
+      "plies": 199,
+      "white": {
+        "losses": 1
+      },
+      "black": {
+        "losses": 1
+      },
+      "results": {
+        "losses": 2
+      },
+      "termination": {
+        "CHECKMATE": 2
+      },
+      "reference_ms": 300,
+      "timing": [
+        {
+          "turns": 83,
+          "median_ms": 292.06,
+          "max_ms": 385.54,
+          "twice_budget": 0,
+          "minimum_depth": 2,
+          "zero_depth": 0
+        },
+        {
+          "turns": 84,
+          "median_ms": 306.14,
+          "max_ms": 457.05,
+          "twice_budget": 0,
+          "minimum_depth": 11,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "671171999de33e4f448e7daf20eb8e1cd1dc4c216bd0b75daf73a9853d951767"
+    },
+    "start": {
+      "games": 2,
+      "plies": 207,
+      "white": {
+        "losses": 1
+      },
+      "black": {
+        "losses": 1
+      },
+      "results": {
+        "losses": 2
+      },
+      "termination": {
+        "CHECKMATE": 2
+      },
+      "reference_ms": 1000,
+      "timing": [
+        {
+          "turns": 103,
+          "median_ms": 965.38,
+          "max_ms": 1223.51,
+          "twice_budget": 0,
+          "minimum_depth": 2,
+          "zero_depth": 0
+        },
+        {
+          "turns": 104,
+          "median_ms": 1005.99,
+          "max_ms": 1093.58,
+          "twice_budget": 0,
+          "minimum_depth": 14,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "b89f719c9d8d30a4c680e58829e97bfd1bbed57c876bd8a1e86e972772db5383"
+    },
+    "combined-parent": {
+      "games": 96,
+      "plies": 14398,
+      "white": {
+        "draws": 19,
+        "losses": 9,
+        "wins": 20
+      },
+      "black": {
+        "wins": 18,
+        "losses": 14,
+        "draws": 16
+      },
+      "results": {
+        "draws": 35,
+        "losses": 23,
+        "wins": 38
+      },
+      "termination": {
+        "THREEFOLD_REPETITION": 20,
+        "CHECKMATE": 61,
+        "FIFTY_MOVES": 2,
+        "INSUFFICIENT_MATERIAL": 12,
+        "STALEMATE": 1
+      },
+      "reference_ms": null,
+      "timing": [
+        {
+          "turns": 6438,
+          "median_ms": 79.94,
+          "max_ms": 1179.03,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        },
+        {
+          "turns": 6424,
+          "median_ms": 80.09,
+          "max_ms": 1154.75,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "a297f6e4de80dc50ebf1a5d4659b86592b88d87b436377141d27b997d420dd17"
+    },
+    "combined-external": {
+      "games": 16,
+      "plies": 1728,
+      "white": {
+        "losses": 8
+      },
+      "black": {
+        "losses": 8
+      },
+      "results": {
+        "losses": 16
+      },
+      "termination": {
+        "CHECKMATE": 16
+      },
+      "reference_ms": 200,
+      "timing": [
+        {
+          "turns": 732,
+          "median_ms": 196.78,
+          "max_ms": 721.26,
+          "twice_budget": 5,
+          "minimum_depth": 0,
+          "zero_depth": 1
+        },
+        {
+          "turns": 740,
+          "median_ms": 207.68,
+          "max_ms": 511.5,
+          "twice_budget": 4,
+          "minimum_depth": 8,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "4be682c2b94169a8c815e9a6d2307385720683a7cb6ed44d528c9109f84b9ea8"
+    },
+    "revised-parent": {
+      "games": 128,
+      "plies": 20317,
+      "white": {
+        "wins": 23,
+        "losses": 21,
+        "draws": 20
+      },
+      "black": {
+        "losses": 21,
+        "wins": 24,
+        "draws": 19
+      },
+      "results": {
+        "wins": 47,
+        "losses": 42,
+        "draws": 39
+      },
+      "termination": {
+        "CHECKMATE": 89,
+        "THREEFOLD_REPETITION": 17,
+        "FIFTY_MOVES": 8,
+        "INSUFFICIENT_MATERIAL": 14
+      },
+      "reference_ms": null,
+      "timing": [
+        {
+          "turns": 9136,
+          "median_ms": 41.2,
+          "max_ms": 1254.59,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        },
+        {
+          "turns": 9133,
+          "median_ms": 39.94,
+          "max_ms": 1227.55,
+          "twice_budget": null,
+          "minimum_depth": 1,
+          "zero_depth": 0
+        }
+      ],
+      "sha256": "b27d5be52cf147edbf04baf7a1121a54b0e426b1207982fd20c7c15f0bd6e114"
+    }
+  }
+}

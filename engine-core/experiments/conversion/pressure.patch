@@ -1,0 +1,78 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -209 +209 @@
+-fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> i32 {
++fn activity(b: &Board, p: Pawns, emit: &mut impl FnMut(usize, i32)) -> (i32, Weight) {
+@@ -211,0 +212,5 @@
++    let mut control = p.attacks;
++    let mut twice = [0u64; 2];
++    let mut minors = [0u64; 2];
++    let mut heavy = [0u64; 2];
++    let mut rings = [0u64; 2];
+@@ -219,0 +225,4 @@
++        let king_moves = attacks(K, king, occ);
++        rings[c] = king_moves;
++        twice[c] = king_moves & control[c];
++        control[c] |= king_moves;
+@@ -254,0 +264,8 @@
++                twice[c] |= control[c] & mask;
++                control[c] |= mask;
++                if kind == N || kind == B {
++                    minors[c] |= mask;
++                }
++                if kind == R {
++                    heavy[c] |= mask;
++                }
+@@ -285 +302,37 @@
+-    phase.min(MAX_PHASE)
++    let mut extra = Weight::default();
++    if occ.count_ones() >= 8 {
++        for c in 0..2 {
++            let their = 1 - c;
++            let s = sign(c);
++            let us = &b.pieces[c];
++            let them = &b.pieces[their];
++            let minor = them[N] | them[B];
++            let major = them[R] | them[Q];
++            let weak = !control[their] | (twice[c] & !twice[their] & !p.attacks[their]);
++            let hanging = control[c] & weak;
++            let loose = (minor | major) & hanging;
++            let risk =
++                ((minor | major) & p.attacks[c]) | (major & minors[c]) | (them[Q] & heavy[c]);
++            let target = loose | risk;
++            let danger = if b.side == c { 27 } else { 15 };
++            let threats = danger * target.count_ones() as i32
++                + 9 * (them[P] & hanging).count_ones() as i32
++                + 15 * target.count_ones().saturating_sub(1) as i32;
++            let zone = rings[their] & twice[c] & !p.attacks[their] & !twice[their];
++            let bonus = if us[Q] != 0 { 17 } else { 6 };
++            let pressure = bonus * zone.count_ones() as i32;
++            let advanced = p.passers[c]
++                & (if c == 0 {
++                    0x00ffff0000000000
++                } else {
++                    0x0000000000ffff00
++                });
++            let supported = advanced & control[c] & !control[their];
++            let fast = forward(supported, c) & !occ & (!control[their] | twice[c]);
++            let passed = 28 * fast.count_ones() as i32
++                - 22 * (advanced & !control[c] & control[their]).count_ones() as i32;
++            extra.mg += s * (threats + pressure + passed);
++            extra.eg += s * (threats + passed);
++        }
++    }
++    (phase.min(MAX_PHASE), extra)
+@@ -321 +374,2 @@
+-        let phase = activity(b, entry.info, &mut |i, n| score.add(PARAMS.weights[i], n));
++        let (phase, extra) = activity(b, entry.info, &mut |i, n| score.add(PARAMS.weights[i], n));
++        score.add(extra, 1);
+@@ -331 +385,2 @@
+-    let phase = activity(b, pawns, &mut emit);
++    let (phase, extra) = activity(b, pawns, &mut emit);
++    score.add(extra, 1);
+@@ -355 +410 @@
+-    let phase = activity(b, pawns, &mut emit);
++    let (phase, _) = activity(b, pawns, &mut emit);
+@@ -365 +420 @@
+-    let phase = activity(b, pawns, &mut emit);
++    let (phase, _) = activity(b, pawns, &mut emit);

@@ -1,0 +1,44 @@
+{
+  "nodes": 20000,
+  "positions": 1279,
+  "history": 1163,
+  "revised": 1172,
+  "gained": [
+    "003aS",
+    "005f3",
+    "00Gz6",
+    "00X0Q",
+    "00YhY",
+    "00k5U",
+    "019Ma",
+    "01A5W",
+    "01WXF",
+    "01jGY",
+    "02uIX",
+    "04kbx",
+    "04vCK",
+    "06K84",
+    "0AOZj",
+    "0C79A",
+    "0I6iW"
+  ],
+  "lost": [
+    "00WoW",
+    "00fJC",
+    "01RZq",
+    "01W7X",
+    "01x2C",
+    "027cG",
+    "04ktP",
+    "06O8q"
+  ],
+  "gain_both": [
+    "00X0Q",
+    "01A5W",
+    "01jGY",
+    "02uIX",
+    "04kbx",
+    "0C79A"
+  ],
+  "loss_both": []
+}
