@@ -100,3 +100,18 @@ test('private search memory is isolated across requests and generation wrap', ()
     }
   }
 });
+
+test('two pawns against a bare king preserve sole wins and drawing captures', () => {
+  for (const [fen, expected] of [
+    ['8/8/8/8/k7/P7/2P5/7K w - - 0 1', 'c2c4'],
+    ['8/k7/7p/2K1p3/8/8/8/8 b - - 0 1', 'h6h5'],
+    ['5K2/8/8/8/8/5P2/P3k3/8 b - - 0 1', 'e2f3'],
+    ['8/8/8/p3p3/3K4/8/7k/8 w - - 0 1', 'd4e5'],
+  ]) {
+    for (const depth of [1, 4, 8]) {
+      const result = inspect(fen, [], depth);
+      assert.equal(result.bestMove, expected);
+      assert.equal(result.mateIn, null);
+    }
+  }
+});
