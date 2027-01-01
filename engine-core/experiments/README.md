@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Testing the mate search in games](rim/README.md)
+
+The combined mate search scored eight wins, eight draws and eight losses against its control. It lost all 16 games to native Stockfish 19. The [branch archive](rim/all-external.json) has **0 wins, 3 draws and 837 losses** across 420 pairs. The [puzzle count](invasion/count.json) stays at 50,736,034. Keep the default and test the quiescence change separately. The next unused [opening](invasion/development.pgn) is offset 20.
+
 ### [Quiet attacks and forced finishes](invasion/README.md)
 
 The ordering trial scored 12 wins, 15 draws and 13 losses internally and lost all 24 games against full native Stockfish 19. The [branch archive](invasion/all-external.json) covers **0 wins, 3 draws and 821 losses** from 412 pairs. A separate mate search gained 103 of 795 archived finishes at 1,024 nodes. The [ledger](invasion/count.json) adds 251 verified problems, for **50,736,034 distinct synthetic exercises**. Keep the default. Start the [next book](invasion/development.pgn) at offset zero.

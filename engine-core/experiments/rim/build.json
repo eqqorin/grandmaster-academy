@@ -1,0 +1,8 @@
+{
+  "tests": 78,
+  "clippy_warnings": 0,
+  "parity": 1279,
+  "perft4": 197281,
+  "wasm": "a01f696ccb709851438dfa23de49be70ab2c13a42e8916f8e36baaffce76bc33",
+  "native": "3d0e0e5f15368bb484fd7b035a18c1efe1895b34baea4f0b7cf9b6de3125e31a"
+}

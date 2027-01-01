@@ -1,0 +1,24 @@
+{
+  "rim-external": {
+    "pgn": "a63e13ca3d1022957c2858c1873fa80c9be80d658676f9232898afc7f4436ec0",
+    "games": 16,
+    "plies": 1502,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "rim-parent": {
+    "pgn": "86e595a30f7c089c06a2af11af237c7c1dad4b7176e53acf6c0c57609fdd456c",
+    "games": 24,
+    "plies": 3929,
+    "totals": [
+      8,
+      8,
+      8
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}
