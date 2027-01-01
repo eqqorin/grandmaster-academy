@@ -1,0 +1,378 @@
+{
+  "fresh": {
+    "direct": {
+      "mean_gap": 16.71875,
+      "median_gap": 2.5,
+      "at_least_80": 3
+    },
+    "net": {
+      "mean_gap": 11.625,
+      "median_gap": 4.5,
+      "at_least_80": 1
+    },
+    "net_gain": {
+      "n": 32,
+      "mean": 5.09375,
+      "median": 0.0,
+      "better": 9,
+      "same": 17,
+      "worse": 6
+    }
+  },
+  "previous_errors": {
+    "net": {
+      "n": 24,
+      "mean": 31.125,
+      "median": 0.0,
+      "better": 8,
+      "same": 16,
+      "worse": 0,
+      "matched_first_choice": 2,
+      "changes": [
+        {
+          "round": 138,
+          "side": "black",
+          "difference": 66,
+          "before": "Qh4",
+          "after": "Nf6",
+          "reference": "Bg6"
+        },
+        {
+          "round": 139,
+          "side": "white",
+          "difference": 61,
+          "before": "Rd1",
+          "after": "h3",
+          "reference": "f4"
+        },
+        {
+          "round": 139,
+          "side": "black",
+          "difference": 21,
+          "before": "b4",
+          "after": "a6",
+          "reference": "a6"
+        },
+        {
+          "round": 140,
+          "side": "black",
+          "difference": 0,
+          "before": "Rxf7",
+          "after": "Rxf7",
+          "reference": "Nd5"
+        },
+        {
+          "round": 140,
+          "side": "white",
+          "difference": 88,
+          "before": "Bf4",
+          "after": "b3",
+          "reference": "b3"
+        },
+        {
+          "round": 141,
+          "side": "black",
+          "difference": 221,
+          "before": "Bxf3",
+          "after": "Qf4",
+          "reference": "O-O-O"
+        },
+        {
+          "round": 144,
+          "side": "black",
+          "difference": 0,
+          "before": "O-O-O",
+          "after": "O-O-O",
+          "reference": "Ne7"
+        },
+        {
+          "round": 144,
+          "side": "white",
+          "difference": 0,
+          "before": "e3",
+          "after": "e3",
+          "reference": "Bg5"
+        },
+        {
+          "round": 65,
+          "side": "black",
+          "difference": 182,
+          "before": "Bb7",
+          "after": "Bc7",
+          "reference": "Qh4"
+        },
+        {
+          "round": 66,
+          "side": "white",
+          "difference": 74,
+          "before": "O-O",
+          "after": "Nf3",
+          "reference": "c4"
+        },
+        {
+          "round": 68,
+          "side": "white",
+          "difference": 34,
+          "before": "Nf3",
+          "after": "e4",
+          "reference": "Nb3"
+        }
+      ]
+    },
+    "lite": {
+      "n": 24,
+      "mean": 33.125,
+      "median": 0.0,
+      "better": 9,
+      "same": 15,
+      "worse": 0,
+      "matched_first_choice": 3,
+      "changes": [
+        {
+          "round": 138,
+          "side": "black",
+          "difference": 81,
+          "before": "Qh4",
+          "after": "Rc8",
+          "reference": "Bg6"
+        },
+        {
+          "round": 138,
+          "side": "white",
+          "difference": 21,
+          "before": "a4",
+          "after": "c4",
+          "reference": "dxc5"
+        },
+        {
+          "round": 139,
+          "side": "black",
+          "difference": 21,
+          "before": "b4",
+          "after": "a6",
+          "reference": "a6"
+        },
+        {
+          "round": 140,
+          "side": "black",
+          "difference": 0,
+          "before": "Rxf7",
+          "after": "Rxf7",
+          "reference": "Nd5"
+        },
+        {
+          "round": 140,
+          "side": "white",
+          "difference": 0,
+          "before": "Bf4",
+          "after": "Bf4",
+          "reference": "b3"
+        },
+        {
+          "round": 141,
+          "side": "black",
+          "difference": 247,
+          "before": "Bxf3",
+          "after": "Qa3",
+          "reference": "O-O-O"
+        },
+        {
+          "round": 144,
+          "side": "black",
+          "difference": 0,
+          "before": "O-O-O",
+          "after": "O-O-O",
+          "reference": "Ne7"
+        },
+        {
+          "round": 144,
+          "side": "white",
+          "difference": 0,
+          "before": "e3",
+          "after": "e3",
+          "reference": "Bg5"
+        },
+        {
+          "round": 66,
+          "side": "black",
+          "difference": 103,
+          "before": "Re8",
+          "after": "Rd8",
+          "reference": "Rd8"
+        },
+        {
+          "round": 67,
+          "side": "white",
+          "difference": 95,
+          "before": "h7+",
+          "after": "Qc2",
+          "reference": "Qf5"
+        },
+        {
+          "round": 67,
+          "side": "black",
+          "difference": 41,
+          "before": "Bc6",
+          "after": "Rc8",
+          "reference": "d4"
+        },
+        {
+          "round": 68,
+          "side": "black",
+          "difference": 152,
+          "before": "Nxd5",
+          "after": "dxc3",
+          "reference": "dxc3"
+        },
+        {
+          "round": 68,
+          "side": "white",
+          "difference": 34,
+          "before": "Nf3",
+          "after": "e4",
+          "reference": "Nb3"
+        }
+      ]
+    }
+  },
+  "tactics": {
+    "direct": {
+      "total": 1149,
+      "quiet": 207
+    },
+    "net": {
+      "total": 1145,
+      "quiet": 205,
+      "gained": [
+        "00FGc",
+        "00Gz6",
+        "00XXM",
+        "00k5U",
+        "017Vq",
+        "01A5W",
+        "01hL1",
+        "01zRs",
+        "06K84",
+        "08OPe",
+        "0A5s6",
+        "0AXg1"
+      ],
+      "lost": [
+        "00gpa",
+        "00p5I",
+        "01RZq",
+        "01WXF",
+        "01o5f",
+        "01we5",
+        "02nDq",
+        "03tkj",
+        "041sJ",
+        "04RyU",
+        "05gRn",
+        "06O8q",
+        "09KIV",
+        "0AaTE",
+        "0AlyW",
+        "0BNSS"
+      ]
+    },
+    "lite": {
+      "total": 1142,
+      "quiet": 205,
+      "gained": [
+        "00Gz6",
+        "00XXM",
+        "017Vq",
+        "01A5W",
+        "01hL1",
+        "0A5s6",
+        "0AXg1"
+      ],
+      "lost": [
+        "00gpa",
+        "00isY",
+        "00p5I",
+        "019PB",
+        "01WXF",
+        "03tkj",
+        "04aTA",
+        "05gRn",
+        "06O8q",
+        "06dkb",
+        "08YDd",
+        "0AaTE",
+        "0BNSS",
+        "0VkoT"
+      ]
+    }
+  },
+  "deeper": {
+    "direct": {
+      "total": 1198,
+      "quiet": 237
+    },
+    "net": {
+      "total": 1198,
+      "quiet": 239,
+      "gained": [
+        "008LT",
+        "00iQC",
+        "00vf5",
+        "0199s",
+        "03wfZ",
+        "04F9F",
+        "04TQD",
+        "06O8q",
+        "06fZA"
+      ],
+      "lost": [
+        "004Op",
+        "00QyM",
+        "00eYd",
+        "00p5I",
+        "01we5",
+        "01zRs",
+        "02nDq",
+        "05aFa",
+        "0AlyW"
+      ]
+    }
+  },
+  "pairs": {
+    "net-parent": {
+      "pairs": 48,
+      "points": 57.0,
+      "fraction": 0.59375,
+      "one_sided_hoeffding_lower": 0.41709908854979716,
+      "two_sided_sign_flip_p": 0.04377710074186325
+    },
+    "net-clock": {
+      "pairs": 36,
+      "points": 37.5,
+      "fraction": 0.5208333333333334,
+      "one_sided_hoeffding_lower": 0.3168544307765987,
+      "two_sided_sign_flip_p": 0.8089550733566284
+    },
+    "net-replication": {
+      "pairs": 192,
+      "points": 223.5,
+      "fraction": 0.58203125,
+      "one_sided_hoeffding_lower": 0.4937057942748986,
+      "two_sided_sign_flip_p": 0.00011485571885852449
+    },
+    "lite-parent": {
+      "pairs": 48,
+      "points": 53.5,
+      "fraction": 0.5572916666666666,
+      "one_sided_hoeffding_lower": 0.3806407552164638,
+      "two_sided_sign_flip_p": 0.22350630350410938
+    },
+    "lite-clock": {
+      "pairs": 24,
+      "points": 27.5,
+      "fraction": 0.5729166666666666,
+      "one_sided_hoeffding_lower": 0.3230945518882211,
+      "two_sided_sign_flip_p": 0.36572265625
+    }
+  }
+}

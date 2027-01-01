@@ -1,0 +1,56 @@
+{
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "wasm-bindgen": "wasm-bindgen 0.2.100",
+  "node": "v24.24.0",
+  "net": {
+    "tests": 72,
+    "per_suite": [
+      47,
+      0,
+      4,
+      2,
+      1,
+      7,
+      8,
+      3,
+      0
+    ],
+    "clippy": "passed with warnings denied",
+    "parity": "1279 positions matched at 10000 nodes. Perft 4 passed.",
+    "compared_with": "net"
+  },
+  "lite": {
+    "tests": 72,
+    "per_suite": [
+      47,
+      0,
+      4,
+      2,
+      1,
+      7,
+      8,
+      3,
+      0
+    ],
+    "clippy": "passed with warnings denied",
+    "parity": "1279 positions matched at 10000 nodes. Perft 4 passed.",
+    "compared_with": "lite"
+  },
+  "packed": {
+    "tests": 73,
+    "per_suite": [
+      48,
+      0,
+      4,
+      2,
+      1,
+      7,
+      8,
+      3,
+      0
+    ],
+    "clippy": "passed with warnings denied",
+    "parity": "1279 positions matched at 10000 nodes. Perft 4 passed.",
+    "compared_with": "net"
+  }
+}

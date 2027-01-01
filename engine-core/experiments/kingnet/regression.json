@@ -1,0 +1,15 @@
+{
+  "binary": "afbcf4d55c1878392469da19a5869f127f1e19594755bb9a5120c19c3000c4df",
+  "budget": 644160,
+  "position": "r1bq2k1/nppprp1p/p5p1/3Pb1B1/4N3/3Q4/PP3PPP/RN3RK1 b - - 3 15",
+  "target": "d7d6",
+  "chosen": {
+    "move": "e5b2",
+    "san": "Bxb2",
+    "score": -11,
+    "depth": 12,
+    "nodes": 644160,
+    "line": "15...Bxb2 16. d6 cxd6 17. Nbc3 Bxa1 18. Rxa1 h6 19. Bxe7 Qxe7 20. Nd5 Qe5 21. Rc1"
+  },
+  "matched": false
+}

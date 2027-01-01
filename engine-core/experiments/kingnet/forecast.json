@@ -1,0 +1,25 @@
+{
+  "forecast": "15...Bxb2 16. d6 cxd6 17. Nbc3 Bxa1 18. Rxa1 h6 19. Bxe7 Qxe7 20. Nd5 Qe5 21. Rc1",
+  "matched_plies": 11,
+  "actual_last": "a1e1",
+  "actual_fen": "r1b3k1/np1p1p2/p2p2pp/3Nq3/4N3/3Q4/P4PPP/4R1K1 b - - 3 21",
+  "actual_black": {
+    "move": "g8g7",
+    "san": "Kg7",
+    "score": -953,
+    "depth": 22,
+    "nodes": 1500006,
+    "line": "21...Kg7 22. f4 Nb5 23. fxe5 dxe5 24. Qf1 f5 25. Rc1 d6 26. Nc7 fxe4 27. Nxa8 Bd7 28. h3 Bf5 29. g4 Be6 30. a4"
+  },
+  "expected_cp": -11,
+  "forced_root_cp": -650,
+  "fen": "r1b3k1/np1p1p2/p2p2pp/3Nq3/4N3/3Q4/P4PPP/2R3K1 b - - 3 21",
+  "leaf_black": {
+    "move": "b7b5",
+    "san": "b5",
+    "score": -719,
+    "depth": 23,
+    "nodes": 1500091,
+    "line": "21...b5 22. Nef6+ Kg7 23. Ng4 Qg5 24. Qc3+ f6 25. Ngxf6 Qe5 26. Qd2 Bb7 27. Re1 Bxd5 28. Rxe5 dxe5 29. Nxd5 Rc8 30. h4"
+  }
+}

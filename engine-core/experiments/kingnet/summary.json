@@ -1,0 +1,82 @@
+{
+  "total_games": 746,
+  "plies_including_openings": 108984,
+  "stockfish": {
+    "wins": 0,
+    "draws": 0,
+    "losses": 50
+  },
+  "replication_fixed_nodes_passed": false,
+  "replays": {
+    "net-parent": {
+      "games": 96,
+      "plies": 14022,
+      "wins": 46,
+      "draws": 22,
+      "losses": 28
+    },
+    "net-clock": {
+      "games": 72,
+      "plies": 11067,
+      "wins": 27,
+      "draws": 21,
+      "losses": 24
+    },
+    "net-replication": {
+      "games": 384,
+      "plies": 57023,
+      "wins": 168,
+      "draws": 111,
+      "losses": 105
+    },
+    "net-external": {
+      "games": 16,
+      "plies": 2044,
+      "wins": 0,
+      "draws": 0,
+      "losses": 16
+    },
+    "net-longer": {
+      "games": 8,
+      "plies": 852,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8
+    },
+    "lite-parent": {
+      "games": 96,
+      "plies": 14793,
+      "wins": 39,
+      "draws": 29,
+      "losses": 28
+    },
+    "lite-clock": {
+      "games": 48,
+      "plies": 6534,
+      "wins": 20,
+      "draws": 15,
+      "losses": 13
+    },
+    "lite-external": {
+      "games": 16,
+      "plies": 1560,
+      "wins": 0,
+      "draws": 0,
+      "losses": 16
+    },
+    "lite-longer": {
+      "games": 8,
+      "plies": 944,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8
+    },
+    "start": {
+      "games": 2,
+      "plies": 145,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2
+    }
+  }
+}

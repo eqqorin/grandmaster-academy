@@ -1,0 +1,245 @@
+[
+  {
+    "tag": "net-clock",
+    "model": "direct",
+    "round": 95,
+    "ply": 131,
+    "fen": "8/1B6/2pb4/B1n5/5kP1/1PP5/5pK1/8 w - - 1 66",
+    "requested_ms": 60,
+    "actual_ms": 90.92,
+    "original": "g2f2",
+    "repeats": [
+      {
+        "move": "b7c6",
+        "nodes": 58816,
+        "depth": 11
+      },
+      {
+        "move": "b7c6",
+        "nodes": 67200,
+        "depth": 11
+      },
+      {
+        "move": "b7c6",
+        "nodes": 27712,
+        "depth": 10
+      }
+    ]
+  },
+  {
+    "tag": "net-clock",
+    "model": "net",
+    "round": 120,
+    "ply": 20,
+    "fen": "r1b1kb1r/pp2pp1p/1qn2np1/8/2Q2B2/P1N5/1P2PPPP/3RKBNR b Kkq - 0 10",
+    "requested_ms": 60,
+    "actual_ms": 114.45,
+    "original": "b6b2",
+    "repeats": [
+      {
+        "move": "c8e6",
+        "nodes": 25600,
+        "depth": 7
+      },
+      {
+        "move": "c8e6",
+        "nodes": 19520,
+        "depth": 7
+      },
+      {
+        "move": "c8e6",
+        "nodes": 26048,
+        "depth": 7
+      }
+    ]
+  },
+  {
+    "tag": "net-clock",
+    "model": "direct",
+    "round": 124,
+    "ply": 148,
+    "fen": "8/6k1/R7/7P/5K2/p3P3/r7/8 b - - 4 74",
+    "requested_ms": 60,
+    "actual_ms": 277.5,
+    "original": "a2f2",
+    "repeats": [
+      {
+        "move": "g7h7",
+        "nodes": 58688,
+        "depth": 8
+      },
+      {
+        "move": "g7h7",
+        "nodes": 79104,
+        "depth": 8
+      },
+      {
+        "move": "g7h7",
+        "nodes": 42880,
+        "depth": 8
+      }
+    ]
+  },
+  {
+    "tag": "net-clock",
+    "model": "net",
+    "round": 125,
+    "ply": 114,
+    "fen": "7q/8/6K1/3q4/8/6k1/8/8 b - - 3 57",
+    "requested_ms": 60,
+    "actual_ms": 152.36,
+    "original": "h8h5",
+    "repeats": [
+      {
+        "move": "d5h5",
+        "nodes": 85,
+        "depth": 1
+      },
+      {
+        "move": "d5h5",
+        "nodes": 85,
+        "depth": 1
+      },
+      {
+        "move": "d5h5",
+        "nodes": 85,
+        "depth": 1
+      }
+    ]
+  },
+  {
+    "tag": "lite-clock",
+    "model": "direct",
+    "round": 62,
+    "ply": 110,
+    "fen": "6k1/2R5/7p/5p1r/6p1/4PPP1/6K1/8 b - - 0 55",
+    "requested_ms": 50,
+    "actual_ms": 81.46,
+    "original": "g4f3",
+    "repeats": [
+      {
+        "move": "g4f3",
+        "nodes": 63616,
+        "depth": 8
+      },
+      {
+        "move": "g4f3",
+        "nodes": 47296,
+        "depth": 8
+      },
+      {
+        "move": "g4f3",
+        "nodes": 67456,
+        "depth": 8
+      }
+    ]
+  },
+  {
+    "tag": "lite-clock",
+    "model": "direct",
+    "round": 63,
+    "ply": 33,
+    "fen": "r3r1k1/1p3p1p/2pp4/p1b1p3/2P1Ppb1/2NP3P/PP3PP1/2R2RK1 w - - 0 17",
+    "requested_ms": 50,
+    "actual_ms": 62.44,
+    "original": "h3g4",
+    "repeats": [
+      {
+        "move": "h3g4",
+        "nodes": 44736,
+        "depth": 9
+      },
+      {
+        "move": "h3g4",
+        "nodes": 32256,
+        "depth": 9
+      },
+      {
+        "move": "h3g4",
+        "nodes": 12672,
+        "depth": 8
+      }
+    ]
+  },
+  {
+    "tag": "lite-clock",
+    "model": "lite",
+    "round": 67,
+    "ply": 114,
+    "fen": "8/8/3p1K2/4p3/2k1Qp2/rp5P/3r2P1/8 b - - 3 57",
+    "requested_ms": 50,
+    "actual_ms": 81.75,
+    "original": "c4c3",
+    "repeats": [
+      {
+        "move": "c4c3",
+        "nodes": 50816,
+        "depth": 7
+      },
+      {
+        "move": "c4c3",
+        "nodes": 43584,
+        "depth": 6
+      },
+      {
+        "move": "c4c3",
+        "nodes": 48960,
+        "depth": 6
+      }
+    ]
+  },
+  {
+    "tag": "lite-clock",
+    "model": "direct",
+    "round": 70,
+    "ply": 37,
+    "fen": "r1bq1rk1/1p2p1b1/2p3pp/p2nBp2/P2PR1P1/1QP2N1P/1P3PB1/5RK1 w - - 0 19",
+    "requested_ms": 50,
+    "actual_ms": 52.12,
+    "original": "e4e1",
+    "repeats": [
+      {
+        "move": "g4f5",
+        "nodes": 13696,
+        "depth": 6
+      },
+      {
+        "move": "g4f5",
+        "nodes": 43392,
+        "depth": 9
+      },
+      {
+        "move": "g4f5",
+        "nodes": 50240,
+        "depth": 9
+      }
+    ]
+  },
+  {
+    "tag": "lite-clock",
+    "model": "lite",
+    "round": 83,
+    "ply": 41,
+    "fen": "1B2r1k1/1p3pbp/p5p1/3b4/8/Q5Pq/PPPRBP1n/4K2R w K - 0 21",
+    "requested_ms": 50,
+    "actual_ms": 52.01,
+    "original": "d2d5",
+    "repeats": [
+      {
+        "move": "d2d5",
+        "nodes": 36096,
+        "depth": 8
+      },
+      {
+        "move": "d2d5",
+        "nodes": 26176,
+        "depth": 7
+      },
+      {
+        "move": "d2d5",
+        "nodes": 16896,
+        "depth": 7
+      }
+    ]
+  }
+]

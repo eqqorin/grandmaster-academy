@@ -1,0 +1,89 @@
+{
+  "net": [
+    {
+      "after": 16,
+      "games": 24,
+      "median_cp": -120.5,
+      "at_least_equal_material": 19,
+      "behind_150_or_more": 11,
+      "both": 9,
+      "early_end": 0
+    },
+    {
+      "after": 20,
+      "games": 24,
+      "median_cp": -330.5,
+      "at_least_equal_material": 12,
+      "behind_150_or_more": 17,
+      "both": 9,
+      "early_end": 0
+    },
+    {
+      "after": 24,
+      "games": 24,
+      "median_cp": -496.0,
+      "at_least_equal_material": 10,
+      "behind_150_or_more": 21,
+      "both": 8,
+      "early_end": 0
+    }
+  ],
+  "lite": [
+    {
+      "after": 16,
+      "games": 24,
+      "median_cp": -167.5,
+      "at_least_equal_material": 19,
+      "behind_150_or_more": 12,
+      "both": 8,
+      "early_end": 0
+    },
+    {
+      "after": 20,
+      "games": 24,
+      "median_cp": -386.5,
+      "at_least_equal_material": 17,
+      "behind_150_or_more": 21,
+      "both": 15,
+      "early_end": 0
+    },
+    {
+      "after": 24,
+      "games": 24,
+      "median_cp": -527.5,
+      "at_least_equal_material": 11,
+      "behind_150_or_more": 21,
+      "both": 9,
+      "early_end": 1
+    }
+  ],
+  "all": [
+    {
+      "after": 16,
+      "games": 48,
+      "median_cp": -132.0,
+      "at_least_equal_material": 38,
+      "behind_150_or_more": 23,
+      "both": 17,
+      "early_end": 0
+    },
+    {
+      "after": 20,
+      "games": 48,
+      "median_cp": -361.0,
+      "at_least_equal_material": 29,
+      "behind_150_or_more": 38,
+      "both": 24,
+      "early_end": 0
+    },
+    {
+      "after": 24,
+      "games": 48,
+      "median_cp": -516.5,
+      "at_least_equal_material": 21,
+      "behind_150_or_more": 42,
+      "both": 17,
+      "early_end": 1
+    }
+  ]
+}

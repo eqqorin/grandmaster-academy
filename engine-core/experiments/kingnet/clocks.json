@@ -1,0 +1,229 @@
+{
+  "net-clock": {
+    "games": 72,
+    "score": 37.5,
+    "zero_search": [
+      {
+        "round": 95,
+        "white_index": 1,
+        "engine_index": 1,
+        "ply": 131,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 90.92
+      },
+      {
+        "round": 120,
+        "white_index": 1,
+        "engine_index": 0,
+        "ply": 20,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 114.45
+      },
+      {
+        "round": 124,
+        "white_index": 0,
+        "engine_index": 1,
+        "ply": 148,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 277.5
+      },
+      {
+        "round": 125,
+        "white_index": 1,
+        "engine_index": 0,
+        "ply": 114,
+        "nodes": 64,
+        "depth": 0,
+        "ms": 152.36
+      }
+    ],
+    "sensitivity_only": {
+      "complete_pairs_without_zero_search": 32,
+      "points": 33.0
+    },
+    "requested_ms": 60,
+    "ms_summary": [
+      {
+        "median": 61.83,
+        "p95": 87.272,
+        "maximum": 293.41,
+        "over_two_budgets": 54
+      },
+      {
+        "median": 61.885000000000005,
+        "p95": 89.00750000000001,
+        "maximum": 543.27,
+        "over_two_budgets": 82
+      }
+    ]
+  },
+  "net-external": {
+    "games": 16,
+    "score": 0.0,
+    "zero_search": [],
+    "sensitivity_only": {
+      "complete_pairs_without_zero_search": 8,
+      "points": 0
+    },
+    "requested_ms": 150,
+    "ms_summary": [
+      {
+        "median": 152.1,
+        "p95": 192.321,
+        "maximum": 352.06,
+        "over_two_budgets": 1
+      },
+      {
+        "median": 160.27499999999998,
+        "p95": 211.87150000000003,
+        "maximum": 620.26,
+        "over_two_budgets": 5
+      }
+    ]
+  },
+  "net-longer": {
+    "games": 8,
+    "score": 0.0,
+    "zero_search": [],
+    "sensitivity_only": {
+      "complete_pairs_without_zero_search": 4,
+      "points": 0
+    },
+    "requested_ms": 350,
+    "ms_summary": [
+      {
+        "median": 337.01,
+        "p95": 370.889,
+        "maximum": 480.79,
+        "over_two_budgets": 0
+      },
+      {
+        "median": 355.32,
+        "p95": 379.08050000000003,
+        "maximum": 552.81,
+        "over_two_budgets": 0
+      }
+    ]
+  },
+  "lite-clock": {
+    "games": 48,
+    "score": 27.5,
+    "zero_search": [
+      {
+        "round": 62,
+        "white_index": 0,
+        "engine_index": 1,
+        "ply": 110,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 81.46
+      },
+      {
+        "round": 63,
+        "white_index": 1,
+        "engine_index": 1,
+        "ply": 33,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 62.44
+      },
+      {
+        "round": 67,
+        "white_index": 1,
+        "engine_index": 0,
+        "ply": 114,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 81.75
+      },
+      {
+        "round": 70,
+        "white_index": 1,
+        "engine_index": 1,
+        "ply": 37,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 52.12
+      },
+      {
+        "round": 83,
+        "white_index": 0,
+        "engine_index": 0,
+        "ply": 41,
+        "nodes": 0,
+        "depth": 0,
+        "ms": 52.01
+      }
+    ],
+    "sensitivity_only": {
+      "complete_pairs_without_zero_search": 19,
+      "points": 22.5
+    },
+    "requested_ms": 50,
+    "ms_summary": [
+      {
+        "median": 53.8,
+        "p95": 78.357,
+        "maximum": 265.98,
+        "over_two_budgets": 43
+      },
+      {
+        "median": 53.79,
+        "p95": 79.1195,
+        "maximum": 219.46,
+        "over_two_budgets": 46
+      }
+    ]
+  },
+  "lite-external": {
+    "games": 16,
+    "score": 0.0,
+    "zero_search": [],
+    "sensitivity_only": {
+      "complete_pairs_without_zero_search": 8,
+      "points": 0
+    },
+    "requested_ms": 150,
+    "ms_summary": [
+      {
+        "median": 147.78,
+        "p95": 174.184,
+        "maximum": 249.08,
+        "over_two_budgets": 0
+      },
+      {
+        "median": 155.655,
+        "p95": 183.09500000000003,
+        "maximum": 254.7,
+        "over_two_budgets": 0
+      }
+    ]
+  },
+  "lite-longer": {
+    "games": 8,
+    "score": 0.0,
+    "zero_search": [],
+    "sensitivity_only": {
+      "complete_pairs_without_zero_search": 4,
+      "points": 0
+    },
+    "requested_ms": 350,
+    "ms_summary": [
+      {
+        "median": 338.1,
+        "p95": 363.2875,
+        "maximum": 495.07,
+        "over_two_budgets": 0
+      },
+      {
+        "median": 355.765,
+        "p95": 382.09799999999996,
+        "maximum": 449.08,
+        "over_two_budgets": 0
+      }
+    ]
+  }
+}

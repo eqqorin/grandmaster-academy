@@ -1,0 +1,13 @@
+# Pressure and king safety
+
+Fit a small signed correction on prior Crownforge games labelled offline. Group the split by opening and keep the test groups out of fitting. Reject signs of tactical or throughput regressions and compare against the actual 368 binary. No player data, teacher process or teacher library goes into the app.
+
+Seed 15239419. Reserve offsets 0–31 for fresh positions, 32–79 for 48 paired matches at 12,000 nodes, 80–87 for a full-strength Stockfish 19 comparison at 150 ms, 88–91 at 350 ms. Reserve 92–127 for confirmation or follow-up, with any reuse identified. Play both colors. Testing against a weaker setting or in a deliberately won start cannot count towards a win. Keep research candidates separate from production until verified.
+
+Before the first 48 pairs finished, after seeing the first 20 pairs, assign the remaining 36 fresh openings (92–127) to a one-core wall-clock comparison of the same frozen network against 368 at 60 ms per move. Treat the aggregate fixed-node results as screening only. Test an additional lightweight correction separately if needed. No tuning against timed results.
+
+Second experiment. Fit a cheap correction using only geometric attacks, pawn structure and pieces under pressure. Penalize overreactions to large and noisy labels. Use the same training split, report the validation and test figures for development only. Assess strength independently on seed 286337515 after excluding all known books including the first study. Assign 0–47 to a 48-pair fixed-node comparison, 48–55 to eight pairs at 150 ms against full Stockfish, 56–59 to four pairs at 350 ms and 60–83 to a 24-pair timed comparison with the parent at 50 ms. Do not pool these results with those of the neural evaluator.
+
+Independent replication of the frozen neural binary afbcf4d5 only. The development screen finished 46/22/28 and 8 timed pairs had been observed. No reselection based on the smaller evaluator or later results. Use 192 new paired starts, seed 827246, unchanged 12,000 nodes, and the 368 baseline. The predeclared one-sided 95% Hoeffding lower bound for this replication alone must exceed 50% for this screen to pass (minimum 226 of 384 points). Also check the complete 1,279 position set at 60,000 nodes for both players. Retain all unfavorable results, including the 10,000-node regression. Equal-node performance cannot by itself establish equal-time strength.
+
+Also retest the frozen neural build from the standard initial board against Stockfish 19, two seconds per move on CPU 8, White then Black. No opening book, ponder or adjudication. The standard board is a shared control, separate from all balanced book samples.

@@ -1,0 +1,44 @@
+{
+  "net": {
+    "verified": 35487,
+    "mirrors": 315,
+    "test": {
+      "count": 3607,
+      "mae": 113.05655669531467,
+      "rmse": 162.9521044846445
+    },
+    "near_equal": {
+      "count": 2215,
+      "mae": 57.99503386004515,
+      "rmse": 79.05404077864175
+    }
+  },
+  "lite": {
+    "verified": 35487,
+    "mirrors": 315,
+    "test": {
+      "count": 3607,
+      "mae": 113.33795397837538,
+      "rmse": 166.900017549591
+    },
+    "near_equal": {
+      "count": 2215,
+      "mae": 52.929571106094805,
+      "rmse": 73.87918671891501
+    }
+  },
+  "openings": {
+    "development.pgn": {
+      "count": 128,
+      "exact_or_mirrored_position_overlap": 0
+    },
+    "followup.pgn": {
+      "count": 84,
+      "exact_or_mirrored_position_overlap": 0
+    },
+    "replication.pgn": {
+      "count": 192,
+      "exact_or_mirrored_position_overlap": 0
+    }
+  }
+}

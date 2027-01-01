@@ -1,0 +1,148 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -7,0 +8,2 @@
++mod kingnet;
++
+@@ -33 +35,2 @@
+-pub const COUNT: usize = DANGER + 1;
++pub const PRESSURE: usize = DANGER + 1;
++pub const COUNT: usize = PRESSURE + 1;
+@@ -110,0 +114 @@
++    w[PRESSURE] = Weight::new(1, 0);
+@@ -211,0 +216,2 @@
++    let enabled = b.pieces[0][Q] != 0 && b.pieces[1][Q] != 0;
++    let mut control = [kingnet::Control::default(); 2];
+@@ -216,0 +223,4 @@
++        if enabled {
++            control[c].add(P, p.attacks[c], 0);
++            control[c].add(K, attacks(K, king, occ), 0);
++        }
+@@ -254,0 +265,3 @@
++                if enabled {
++                    control[c].add(kind, mask, ring);
++                }
+@@ -283,0 +297,4 @@
++    }
++    if enabled {
++        let features = [0, 1].map(|c| kingnet::inputs(b, c, &control));
++        emit(PRESSURE, kingnet::score(features));
+--- /dev/null
++++ b/src/eval/kingnet.rs
+@@ -0,0 +1,117 @@
++//! Shared pressure features. Masks are geometric control, including
++//! defended friendly pieces. The caller already computes the slider rays.
++use super::*;
++
++#[derive(Default, Clone, Copy)]
++pub(super) struct Control {
++    all: u64,
++    twice: u64,
++    by: [u64; 6],
++    attackers: i16,
++}
++impl Control {
++    #[inline(always)]
++    pub(super) fn add(&mut self, kind: usize, mask: u64, ring: u64) {
++        self.twice |= self.all & mask;
++        self.all |= mask;
++        self.by[kind] |= mask;
++        self.attackers += i16::from(mask & ring != 0);
++    }
++}
++
++#[inline]
++pub(super) fn inputs(b: &Board, c: usize, map: &[Control; 2]) -> [i16; 24] {
++    let a = &map[c];
++    let d = &map[1 - c];
++    let us = &b.pieces[c];
++    let them = &b.pieces[1 - c];
++    let king = them[K].trailing_zeros() as usize;
++    let occ = b.occ[0] | b.occ[1];
++    let ring = d.by[K];
++    let zone = ring | forward(ring, 1 - c);
++    let undef = !d.all;
++    let weak = undef | (!d.twice & (ring | d.by[Q]));
++    let safe = (undef | (weak & a.twice)) & !b.occ[c];
++    let diagonal = attacks(B, king, occ);
++    let straight = attacks(R, king, occ);
++    let qcheck = a.by[Q] & (diagonal | straight);
++    let other = (a.by[N] & attacks(N, king, occ)) | (a.by[B] & diagonal) | (a.by[R] & straight);
++    let minor = a.by[N] | a.by[B];
++    let targets = them[N] | them[B] | them[R] | them[Q];
++    let count = |mask: u64| mask.count_ones() as i16;
++    let half = if c == 0 {
++        0xffffffff00000000
++    } else {
++        0xffffffff
++    };
++    [
++        i16::from(c == b.side),
++        a.attackers,
++        count(ring & a.all),
++        count(zone & a.twice),
++        count(weak & zone & a.all),
++        count(zone & them[P]),
++        count(zone & a.by[P]),
++        count((diagonal | straight) & !occ),
++        count(qcheck & safe),
++        count(other & safe),
++        count(qcheck & ring & safe),
++        count(ring & !b.occ[1 - c] & !a.all),
++        count(a.all & undef & them[P]),
++        count(a.all & undef & targets),
++        count(a.by[P] & targets),
++        count(minor & (them[R] | them[Q])),
++        count(a.by[R] & them[Q]),
++        count(a.twice & !d.twice & targets),
++        count(targets & undef),
++        count(us[P] & a.by[P]),
++        count(half & a.all & !d.by[P]),
++        count(half & a.twice & !d.by[P]),
++        count(half & (us[N] | us[B] | us[R] | us[Q])),
++        count(half & us[P]),
++    ]
++}
++
++pub(super) fn score(features: [[i16; 24]; 2]) -> i32 {
++    const W: [[i16; 8]; 23] = [
++        [6, 34, 16, -19, 130, 30, -9, 18],
++        [35, -50, -34, 27, 3, -57, -13, 13],
++        [11, -52, -69, -145, 38, -24, 29, -34],
++        [8, 1, 7, -56, -48, 49, 43, -25],
++        [44, -5, 52, 3, -27, -27, -17, 19],
++        [33, 60, -20, 25, 8, 24, 24, 5],
++        [0, -6, 35, -11, -1, 9, 10, 13],
++        [-85, -75, -43, 34, 79, 55, 35, -8],
++        [-146, -7, 29, -89, 15, 1, -13, -40],
++        [-2, -21, -14, 10, -8, -8, -1, -27],
++        [32, -49, -19, -26, 18, -10, -14, -21],
++        [30, 8, -3, -23, 49, 41, 109, -73],
++        [-9, -43, -53, 26, 65, 97, 80, -192],
++        [-44, 38, 100, 83, 34, -5, 187, -187],
++        [-109, -104, 99, 0, 17, 45, 32, -147],
++        [-40, -46, 63, 80, 31, 5, 17, -110],
++        [-37, -73, 17, 111, 65, 118, 133, 93],
++        [-37, 55, -31, -15, 0, 4, 12, -27],
++        [-72, -20, 14, 9, -1, -76, 15, 5],
++        [13, 9, 10, -1, 18, -1, -9, -2],
++        [-26, 56, -6, 15, 22, 9, 0, -23],
++        [25, 41, -46, 15, -44, 67, -40, -32],
++        [0, -49, 30, -61, -8, -65, -22, 3],
++    ];
++    const BIAS: [i32; 8] = [-61, 13, -235, 163, -154, 131, 54, 176];
++    const OUT: [i32; 8] = [-869, -834, 905, 881, 775, 869, 968, -1336];
++    let values = features.map(|x| {
++        let mut acc = BIAS;
++        for i in 0..23 {
++            for j in 0..8 {
++                acc[j] += i32::from(x[i + 1]) * i32::from(W[i][j]);
++            }
++        }
++        let mut value = 0;
++        for j in 0..8 {
++            value += acc[j].clamp(0, 1024) * OUT[j];
++        }
++        value
++    });
++    ((values[0] - values[1]) / 4096).clamp(-110, 110)
++}
