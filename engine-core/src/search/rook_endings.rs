@@ -9,6 +9,12 @@ pub(super) fn applies(b: &Board) -> bool {
     a[N] | a[B] | a[Q] | d[N] | d[B] | d[Q] == 0
 }
 
+/// A pawn two pushes from promotion, from its own side of the board.
+#[inline(always)]
+pub(super) const fn on_sixth(b: &Board) -> bool {
+    (b.pieces[0][P] & (0xff << 40)) | (b.pieces[1][P] & (0xff << 16)) != 0
+}
+
 /// An ordering hint only. The rook may itself be attacked or pinned.
 /// Captures, hash moves and killers are handled by the caller.
 #[inline(always)]
@@ -53,12 +59,12 @@ fn urgent_race(child: &Board) -> bool {
 /// leaves a piece, so it cannot qualify. Use the existing check extension
 /// budget to bound total extra depth on a line.
 #[inline(always)]
-pub(super) fn extra_plies(child: &Board, had_rook: bool, used: u8) -> u8 {
+pub(super) fn extra_plies(child: &Board, race: bool, used: u8) -> u8 {
     let [a, d] = &child.pieces;
     let pawns = a[P] | d[P];
     if pawns != 0 && child.occupied() == (pawns | a[K] | d[K]) {
         let available = MAX_EXTENSIONS.saturating_sub(used);
-        let desired = if available > 2 && had_rook && urgent_race(child) {
+        let desired = if available > 2 && race && urgent_race(child) {
             4
         } else {
             2
@@ -103,6 +109,19 @@ mod tests {
             "4k3/8/8/8/3Q4/8/8/R5K1 w - -",
         ] {
             assert!(!applies(&Board::from_fen(fen)?));
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn sixth_rank_is_relative_to_pawn_color() -> Result<(), &'static str> {
+        for (fen, expected) in [
+            ("k7/8/P7/8/8/8/8/5RK1 w - -", true),
+            ("k7/8/8/8/8/7p/8/5RK1 w - -", true),
+            ("k7/8/p7/8/8/7P/8/5RK1 w - -", false),
+            ("k7/8/8/P7/7p/8/8/5RK1 w - -", false),
+        ] {
+            assert_eq!(on_sixth(&Board::from_fen(fen)?), expected, "{fen}");
         }
         Ok(())
     }

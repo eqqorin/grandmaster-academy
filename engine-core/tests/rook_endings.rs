@@ -45,3 +45,20 @@ fn hold_with_check_instead_of_losing_the_pawn_race() -> Result<(), &'static str>
     }
     Ok(())
 }
+
+#[test]
+fn preserve_rook_activity_after_king_maneuver() -> Result<(), &'static str> {
+    // 53.e5? Rxf5 gives away White's advantage. Rd7 keeps both passers.
+    // Reproduce 52.Kc2 Kg7. These are both reversible plies since the
+    // capture, exactly the history the UCI driver passes to search.
+    let history = [
+        "5k2/2R2p2/5r2/2P2P2/4P1pP/2P5/1K6/8 w - - 0 52",
+        "5k2/2R2p2/5r2/2P2P2/4P1pP/2P5/2K5/8 b - - 1 52",
+    ];
+    let fen = "8/2R2pk1/5r2/2P2P2/4P1pP/2P5/2K5/8 w - - 2 53";
+    let result =
+        UciSession::default().search(fen, &history, 64, 10_000, 20_000, &AtomicBool::new(false))?;
+    assert!(result.nodes <= 20_000);
+    assert_eq!(result.best_move.as_deref(), Some("c7d7"));
+    Ok(())
+}

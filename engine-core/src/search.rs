@@ -229,6 +229,9 @@ struct Search<'a> {
     // the root. Speculative liquidation in a middlegame can otherwise
     // displace a full iteration of the main search.
     rook_root: bool,
+    // A speculative push to the sixth rank should not take search time
+    // away from active rook moves in the position we actually have.
+    pawn_race_root: bool,
     table: Table,
     #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
     prior: Option<Table>,
@@ -434,6 +437,7 @@ impl<'a> Search<'a> {
             corrections: Default::default(),
             pawn_ending: false,
             rook_root: false,
+            pawn_race_root: false,
             table,
             #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
             prior: None,
@@ -452,6 +456,7 @@ impl<'a> Search<'a> {
     fn init_evaluation(&mut self, b: &Board) {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
+        self.pawn_race_root = self.rook_root && rook_endings::on_sixth(b);
         #[cfg(gma_residual)]
         self.nnue.init_correction(b, MAX_PLY);
         let net = crate::nnue::embedded();
@@ -875,7 +880,7 @@ impl<'a> Search<'a> {
         let mut legal = 0usize;
         let mut quiet_checks = None;
         let rooks = self.rook_root && rook_endings::applies(b);
-        let had_rook = rooks && (b.pieces[0][R] | b.pieces[1][R]) != 0;
+        let race = self.pawn_race_root && (b.pieces[0][R] | b.pieces[1][R]) != 0;
         let verify = b.legality_sources(check);
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
@@ -903,7 +908,7 @@ impl<'a> Search<'a> {
             }
             legal += 1;
             let extra = if rooks && !candidate.quiet() {
-                rook_endings::extra_plies(b, had_rook, self.extensions)
+                rook_endings::extra_plies(b, race, self.extensions)
             } else {
                 0
             };
