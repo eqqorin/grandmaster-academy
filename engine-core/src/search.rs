@@ -635,14 +635,14 @@ impl<'a> Search<'a> {
     }
 
     #[inline(always)]
-    fn extend_discovery(&self, mv: Move) -> bool {
+    fn extend_discovery(&self, child: &Board, mv: Move, quiet: bool, depth: u8) -> bool {
+        // Keep the first three iterations cheap. The normal check extension
+        // still applies. Never stack two discovery bonuses on the same move.
         #[cfg(feature = "quiet-discoveries")]
-        return self.discoveries.contains(mv);
-        #[cfg(not(feature = "quiet-discoveries"))]
-        {
-            let _ = mv;
-            false
+        if self.discoveries.contains(mv) {
+            return true;
         }
+        depth >= 4 && quiet && forks::discovered_attack(child, mv)
     }
 
     // Evaluate every legal root with a full search window. A PVS fail-low
@@ -668,7 +668,7 @@ impl<'a> Search<'a> {
                 let extension = if chase || (quiet && coordination::rescue(b, mv, forked)) {
                     2
                 } else {
-                    u8::from(self.extend_discovery(mv))
+                    u8::from(self.extend_discovery(b, mv, quiet, depth + extra))
                 };
                 self.extensions += extension;
                 let child = self.negamax(b, depth - 1 + extra + extension, 1, -INF, INF);
@@ -1155,7 +1155,7 @@ impl<'a> Search<'a> {
             let extra = if pin || outside || rescue || (chase && ply <= 2) {
                 // See the defense and the follow-up. Share the line cap with checks.
                 (MAX_EXTENSIONS - self.extensions).min(2)
-            } else if ply == 0 && self.extend_discovery(mv) {
+            } else if ply == 0 && self.extend_discovery(b, mv, candidate.quiet(), depth) {
                 // Resolve the follow-up beyond the ordinary check extension.
                 u8::from(self.extensions < MAX_EXTENSIONS)
             } else if rooks && !candidate.quiet() {

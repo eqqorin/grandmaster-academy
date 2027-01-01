@@ -13,6 +13,26 @@ pub(super) fn checking_fork(b: &Board, mv: Move) -> bool {
     attacked & enemy[K] != 0 && attacked & (enemy[R] | enemy[Q]) != 0
 }
 
+/// Called after a legal quiet knight move. A stationary slider must
+/// check the king, and the knight must attack another non-pawn piece.
+/// The extra search determines whether the defender can save both.
+#[inline(always)]
+pub(super) fn discovered_attack(child: &Board, mv: Move) -> bool {
+    if mv.kind != N {
+        return false;
+    }
+    let them = &child.pieces[child.side];
+    let king = them[K].trailing_zeros() as usize;
+    if crate::attacks::KING_LINES[king] & (1 << mv.from) == 0
+        || attacks(N, mv.to, 0) & (them[N] | them[B] | them[R] | them[Q]) == 0
+    {
+        return false;
+    }
+    let us = &child.pieces[1 - child.side];
+    let occ = child.occupied();
+    attacks(R, king, occ) & (us[R] | us[Q]) != 0 || attacks(B, king, occ) & (us[B] | us[Q]) != 0
+}
+
 #[cfg(feature = "fork-frontier")]
 pub(super) fn append(b: &Board, moves: &mut Buffer<Candidate, MAX_MOVES>) {
     use crate::movegen::pop;

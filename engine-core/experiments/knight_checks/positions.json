@@ -1,0 +1,434 @@
+[
+  {
+    "source": "experiments/forcing/fresh.pgn",
+    "game": 1,
+    "moves": "d2d4 b8c6 g1f3 g8f6 e2e3 d7d5 f1e2 c8g4 c2c3 g4h5 d1b3 c6a5 b3a3 c7c6 a3a4 a7a6 b1d2 e7e6 e1g1 b7b5 a4d1 f8d6 b2b4 a5c4 d2c4 b5c4 c1b2 d8c7 a1c1 a6a5 a2a3 h5g6 f3e5 d6e5 d4e5 c7e5 d1d4 e5d4 e3d4 e8d7 e2f3 a5b4 c3b4 g6d3 f1d1 f6e8 d1e1 e8d6 f3h5 h8b8 e1e5 g7g6 h5d1 d6b5 a3a4 b5d6 b2a3 d6f5 a3b2 b8b4 b2c3 b4b8 g2g3 h7h5 g1h1 f7f6 e5e1 f5d6 f2f3 g6g5 h2h3 g5g4 h1g1 g4f3 d1f3 b8b3 f3d1 b3a3 c3b4 a3a2 d1h5 d6e4 h5g4 a2a4 b4c3 a4a2 g4f3 e4g5 f3g4 a8g8 e1e3 f6f5 h3h4 g5e4 g4h5 e4g3 h5f7 g8g4 f7e6 d7c7 e3d3",
+    "fen": "8/2k5/2p1B3/3p1p2/2pP2rP/2BR2n1/r7/2R3K1 b - - 0 51",
+    "choices": [
+      "g3e2",
+      "g3e4"
+    ]
+  },
+  {
+    "source": "experiments/search/allsearch.pgn",
+    "game": 6,
+    "moves": "c2c4 e7e5 a2a3 g7g6 b1c3 f8g7 g2g3 g8e7 f1g2 e8g8 d2d3 d7d6 e2e3 c7c6 d3d4 e5d4 e3d4 f8e8 g1f3",
+    "fen": "rnbqr1k1/pp2npbp/2pp2p1/8/2PP4/P1N2NP1/1P3PBP/R1BQK2R b KQ - 2 10",
+    "choices": [
+      "e7d5"
+    ]
+  },
+  {
+    "source": "experiments/scouts/scout-external.pgn",
+    "game": 1,
+    "moves": "c2c3 e7e5 c3c4 b8c6 b1c3 g8e7 g2g3 d7d6 d2d3 g7g6 c1d2 f8g7 f1g2 a8b8 a1c1 h7h6 g1f3 e8g8 e1g1 c8e6 e2e4 f7f5 c3d5 f5f4 g3f4 e6g4 h2h3 g4f3 d1f3 e5f4 f3g4 e7d5 c4d5 c6e5 g4e6 g8h7 d2a5 f4f3 c1c7 d8g5 e6g4 e5g4 g2f3 f8f3 c7g7 h7g7 h3h4",
+    "fen": "1r6/pp4k1/3p2pp/B2P2q1/4P1nP/3P1r2/PP3P2/5RK1 b - - 0 24",
+    "choices": [
+      "g4e3",
+      "g4h2"
+    ]
+  },
+  {
+    "source": "experiments/development/extended.pgn",
+    "game": 57,
+    "moves": "e2e4 c7c5 b1c3 g8f6 g1e2 d7d5 e4e5 f6e4 e2f4 e4c3 b2c3 b8c6 f1b5 g7g5 f4h3 h8g8 d1h5 h7h6 a1b1 c8f5 c1a3 f5c2 b1c1 c2g6 h5e2 c5c4 e1g1 g6d3 e2g4 d3f1 c1f1 d8b6 f1b1 e7e6 a3f8 e8f8 g4d1 c6e5 d1h5 a7a6 h5h6 f8e7 d2d4 e5d3 a2a4 a6b5 h3g5 a8a4 g5h7 a4a2 b1f1 b5b4 h6f6 e7e8 c3b4 b6b4 h7g5 b4e7 f6e7 e8e7 h2h4 g8h8 g2g3 c4c3 h4h5 c3c2 g3g4 h8c8 h5h6 c2c1q f1c1 c8c1 g1g2 d3f2 g2g3 c1g1 g3h2",
+    "fen": "8/1p2kp2/4p2P/3p2N1/3P2P1/8/r4n1K/6r1 b - - 3 39",
+    "choices": [
+      "f2e4",
+      "f2h3"
+    ]
+  },
+  {
+    "source": "experiments/tempo/pairs.pgn",
+    "game": 29,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 c6d4 f3d4 e5d4 e1g1 c7c6 b5d3 d7d5 e4d5 d8d5 c2c4 d5g5 f1e1 f8e7 d1b3 g8f6 b3b4 c6c5 b4b5 f6d7 b5a4 a7a6 d3c2 h8f8 d2d3 g5f5 b1d2 h7h6 d2e4 f5e5 c1d2 a8b8 e4g3 e5f6 g3e4 f6e5 e4g3 e5f6 g3h5 f6g6 h5f4 g6d6 f4d5 b7b5 d5e7 b5a4",
+    "fen": "1rb1kr2/3nNpp1/p2q3p/2p5/p1Pp4/3P4/PPBB1PPP/R3R1K1 w - - 0 26",
+    "choices": [
+      "e7c6",
+      "e7f5",
+      "e7g6"
+    ]
+  },
+  {
+    "source": "experiments/minor_endings/changes.pgn",
+    "game": 17,
+    "moves": "c2c3 b8c6 d2d4 a7a6 c1f4 f7f5 e2e4 d7d6 f1d3 e7e5 f4d2 g8f6 e4f5 c6e7 d1a4 c7c6 a4c2 e5e4 d3e4 f6e4 c2e4 c8f5 e4e3 d8b6 b2b3 d6d5 g1f3 a6a5 e1g1 a5a4 b1a3 a4b3 a2b3 b6b3 f3h4 f5e4 f2f3 a8a3 a1a3 b3a3 f3e4 d5e4 e3e4 a3a5 h4f3 a5d5 e4f4 d5f5 f4g3 f5c8 f3g5 h7h6 g5f7 e7f5 g3g6 f5e7 f1e1 c8f5",
+    "fen": "4kb1r/1p2nNp1/2p3Qp/5q2/3P4/2P5/3B2PP/4R1K1 w k - 6 30",
+    "choices": [
+      "f7d6"
+    ]
+  },
+  {
+    "source": "experiments/scouts/scout-default.pgn",
+    "game": 28,
+    "moves": "c2c3 b8c6 c3c4 e7e5 b1c3 f8c5 g1f3 c5b6 a2a3 g8f6 d2d3 d7d6 g2g3 h7h6 b2b4 c8e6 f1g2 a7a5 b4b5 c6e7 e1g1 e8g8 c1b2 c7c6 e2e3 e7g6 a1c1 a8c8 b5c6 b7c6 d1c2 f8e8 c3e4 f6e4 d3e4 d8f6 c1d1 f6e7 c2a4 e8d8 a4c2 c8b8 f1e1 b6c5 e1e2 b8b2 c2b2 e6c4 e2c2 d6d5 e4d5 c6d5 c2c4 d5c4 d1d8 e7d8 f3e5 c5a3 b2a3 d8d1 g2f1 g6e5 a3c5 e5f3 g1g2 f3e1 g2g1 d1g4 h2h3 e1f3 g1g2 g4e4 c5c4",
+    "fen": "6k1/5pp1/7p/p7/2Q1q3/4PnPP/5PK1/5B2 b - - 0 37",
+    "choices": [
+      "f3d2",
+      "f3e5",
+      "f3h2"
+    ]
+  },
+  {
+    "source": "experiments/forks/ordering-external.pgn",
+    "game": 3,
+    "moves": "d2d4 d7d5 e2e3 b8c6 g1f3 e7e6 f1d3 f8d6 c2c4 g8f6 e1g1 d5c4 d3e2 a7a6 a2a4 b7b6 f3d2 c6a5 b1a3 c4c3 b2c3 c8b7 d2c4 d6a3 c4a5 b7g2 g1g2 a3c1 a5c6 d8d5 e2f3 d5g5 g2h1 c1b2 a1a2 b2c3 a2c2 f6d5 f1g1 g5h4 f3d5 e6d5 c2c3 e8f8 c6e5 h4f2 c3c7 f2e3 c7f7 f8e8 g1e1 e3h3 f7g7 a8c8",
+    "fen": "2r1k2r/6Rp/pp6/3pN3/P2P4/7q/7P/3QR2K w - - 1 28",
+    "choices": [
+      "e5f7",
+      "e5g6"
+    ]
+  },
+  {
+    "source": "experiments/pawn_center/followup.pgn",
+    "game": 19,
+    "moves": "c2c3 d7d5 g1f3 c8f5 d2d3 b8d7 b1d2 f5g6 g2g3 e7e5 f1g2 c7c6 d1c2 f8d6 d2b3 g8f6 c1e3 f6g4 e3g5 f7f6 g5d2 d8b6 e1g1 f6f5 h2h3 e5e4 f3d4 g4f6 d3e4 f6e4 d4e6 e4g3 e6g7 e8e7 b3d4 e7f6 f2g3 f6g7 f1f5 d6g3 d2e3 g7g8 f5g5 g3e5 g5g6 h7g6 c2g6 e5g7 d4f5 b6e3 f5e3 d7f8 g6g5 f8e6 g5f5 a8e8 f5g6 e6c7 e3f5 h8h7 f5d6 e8e2 a1f1 g8h8 f1f7 e2e1 g2f1 c7e6 g6g3 e1a1 f7b7 h7h5 g3g4 h5h7 d6f7 h8g8 g4e6 g7d4 c3d4 a1f1 g1f1 g8f8 e6d6 f8g7",
+    "fen": "8/pR3Nkr/2pQ4/3p4/3P4/7P/PP6/5K2 w - - 3 43",
+    "choices": [
+      "f7g5"
+    ]
+  },
+  {
+    "source": "experiments/tempo/pairs.pgn",
+    "game": 23,
+    "moves": "e2e4 c7c5 c2c3 d7d5 e4d5 d8d5 d2d4 c5d4 c3d4 d5e6 c1e3 e6b6 d1c2 b8c6 d4d5 c6b4 c2b3 b6a5 b1c3 g8f6 g1f3 f6d5 c3d5",
+    "fen": "r1b1kb1r/pp2pppp/8/q2N4/1n6/1Q2BN2/PP3PPP/R3KB1R b KQkq - 0 12",
+    "choices": [
+      "b4c2"
+    ]
+  },
+  {
+    "source": "experiments/development/normal.pgn",
+    "game": 1,
+    "moves": "d2d4 g8f6 b1c3 d7d5 g1f3 e7e6 c1g5 f8e7 e2e3 b8d7 f1d3 c7c5 e1g1 a7a6 a1c1 b7b5 f3e5 h7h6 g5f6 e7f6 f2f4 c5d4 e3d4 d8b6 g1h1 b6d4 d3b5 d4d1 b5d7 c8d7 f1d1 a8b8 b2b3 b8b4 d1e1 b4f4 c3d5 e6d5",
+    "fen": "4k2r/3b1pp1/p4b1p/3pN3/5r2/1P6/P1P3PP/2R1R2K w k - 0 20",
+    "choices": [
+      "e5d3",
+      "e5g4",
+      "e5g6"
+    ]
+  },
+  {
+    "source": "experiments/forcing/repeat.pgn",
+    "game": 20,
+    "moves": "c2c3 d7d5 d1c2 c7c6 d2d4 g7g6 b1d2 c8f5 c2d1 f8g7 a2a4 d8c7 d2f3 f5g4 g2g3 c6c5 d4c5 b8d7 h2h3 g4e6 c1f4 c7c5 f3d4 c5b6 a1b1 d7c5 f1g2 g8f6 a4a5 b6a6 b2b4 c5e4 d1a4 e6d7 b4b5 b7b6 b5a6 d7a4 a5b6 a7b6 b1b6 f6d7 b6b7 e4c3 f4e3 e7e5 d4b3 d5d4 b7d7 a8a6 e3d4 a4b3 d7a7 a6a7 d4a7 e5e4 h3h4 e8g8 h4h5 f8d8 f2f4 d8d7 a7e3 d7d1 e1f2 d1a1 g1h3 a1h1 g2h1 c3d1 f2e1 d1e3 h1e4 g6h5 h3g5 h7h6 g5h3 f7f5 e4c6 b3c4 e1f2 g7d4 c6e8 e3g4 f2f1 g4e3 f1e1 d4c3 e1f2 e3g4 f2f1 h5h4 g3h4 g4e3 f1f2 e3c2 e8a4 c3d4 f2g3 c2e3 h3g1 e3d5 g1f3 d4e3 a4d7 e3f4 g3g2 d5e3 g2f2 e3d1 f2e1 d1e3 e1f2 e3d1 f2e1 d1c3 f3d4 f4e5 d4f5 c4e2 f5h6 g8g7 h6g4 e5f4 d7f5 e2c4 h4h5 c3b5 h5h6 f4h6 g4h6 g7h6 e1d2 b5d6 d2c3 h6g5 f5e4 g5f4 e4g6 f4e5 c3d2 e5f4 d2c2 f4g3 c2d1 c4d5 g6h7 d6c4 d1e2 g3g2 h7d3 d5f3 e2e1 c4e5 e1d2 g2f2 d2c3 f2e3 d3c2 f3h1 c2a4 h1d5 a4b3 d5e4 b3e6 e5d3 e6c8 d3f4 c3b4 e3f3 c8a6 f3g3 a6b5 e4f3 b4a5 f3e4 a5a6 f4d5 a6b7",
+    "fen": "8/1K6/8/1B1n4/4b3/6k1/8/8 b - - 47 90",
+    "choices": [
+      "d5c3",
+      "d5c7"
+    ]
+  },
+  {
+    "source": "experiments/shelter/shelter-default.pgn",
+    "game": 42,
+    "moves": "g1f3 c7c5 e2e3 e7e6 e3e4 a7a6 d2d4 d7d5 e4d5 e6d5 f1e2 g8f6 c1f4 c5d4 f3d4 f8d6 f4d6 d8d6 b1c3 e8g8 d1d3 b8c6 d4c6 b7c6 d3g3 d6g3 h2g3 d5d4 c3a4 f8e8 a1d1 c8g4 f2f3 g4f5 d1d4 f5c2 a4c5 f6d5 c5e4 c2e4 d4e4 e8e4 f3e4 d5f6 e4e5 f6d5 e1d2 a8d8 h1c1",
+    "fen": "3r2k1/5ppp/p1p5/3nP3/8/6P1/PP1KB1P1/2R5 b - - 4 25",
+    "choices": [
+      "d5c3",
+      "d5f4"
+    ]
+  },
+  {
+    "source": "experiments/coordination/shorter-external.pgn",
+    "game": 11,
+    "moves": "g1f3 d7d5 h2h3 g8f6 e2e3 c8f5 c2c4 c7c6 f3h4 f5e4 d1b3 g7g5 h4f3 b8d7 b3d1 d5c4 f1c4 e4f3 g2f3 d7e5 c4e2 e5d3 e2d3 d8d3 d1b3 a8d8 b3d3 d8d3 e1e2 d3d6 d2d4 d6d8 b1a3 e7e6 a3c4 c6c5 d4c5 f8c5 c1d2 h8f8 h3h4 g5g4 f3g4 f6g4 d2c3 b7b5 c4a5 b5b4 c3e1 d8c8 a1c1 e8d7 h1g1 h7h5 e1d2 c5e7 a5c4 c8c7 f2f3 g4h6 e3e4 f8c8 c4e5 d7d6 c1c7 c8c7 d2f4 c7c2 e2d1 b4b3 a2b3 c2f2",
+    "fen": "8/p3bp2/3kp2n/4N2p/4PB1P/1P3P2/1P3r2/3K2R1 w - - 1 37",
+    "choices": [
+      "e5c6",
+      "e5d3",
+      "e5g4",
+      "e5g6"
+    ]
+  },
+  {
+    "source": "experiments/scouts/scout-external.pgn",
+    "game": 6,
+    "moves": "e2e4 d7d5 e4e5 d5d4 f1b5 c8d7 d1e2 a7a6 b5c4 e7e6 a2a4 b8c6 h2h4 c6a5 d2d3 c7c5 b1d2 g8e7 g1f3 e7g6 c4a2 g6f4 e2e4 f4g6 h4h5 g6e7 e4g4 e7f5 d2e4 h7h6 e1g1 a5c6 g4h3 c6b4 g2g4 b4c2 g4f5 e6f5 e4d6 f8d6 e5d6 f5f4 h3h2 c2a1 f1e1 d7e6 a2e6 e8g8 e6f5 d8d6 c1f4 d6f6 h2h3 a1c2 f4e5 f6b6 e1e4 f7f6 f5e6 g8h8 e5f4 b6b2 f3h4 b2b1 g1h2 f8e8 h4g6 h8h7 h3f5 e8e6",
+    "fen": "r7/1p4pk/p3rpNp/2p2Q1P/P2pRB2/3P4/2n2P1K/1q6 w - - 0 36",
+    "choices": [
+      "g6f8"
+    ]
+  },
+  {
+    "source": "experiments/approach/approach-default.pgn",
+    "game": 11,
+    "moves": "g1f3 c7c5 b1c3 d7d5 e2e4 d5d4 f1b5 b8d7 c3d5 e7e6 d5f4 a7a6 b5d7 d8d7 e1g1 d7c7 e4e5 g7g5 f3g5 c7e5 g5h3 e5c7 d2d3 g8f6 f4h5 f6h5 d1h5 f8d6 h3g5 c7e7 g5e4 e7d8 c1g5 d6e7 g5e7 d8e7 h5e5 e8g8 e4f6 g8h8",
+    "fen": "r1b2r1k/1p2qp1p/p3pN2/2p1Q3/3p4/3P4/PPP2PPP/R4RK1 w - - 4 21",
+    "choices": [
+      "f6d5",
+      "f6d7",
+      "f6g8"
+    ]
+  },
+  {
+    "source": "experiments/forcing/repeat.pgn",
+    "game": 52,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 d7d6 e1g1 c8g4 h2h3 g4h5 a4c6 b7c6 d2d3 g8e7 b1c3 h7h6 c1e3 h5g6 d3d4 e5d4 d1d4 a8b8 b2b4 g6h5 f3d2 a6a5 a2a3 e7g6 g2g4 d8h4 g4h5 g6e5 d4a7 b8c8 g1h2 e5g4 h2g2 g4e3 a7e3 h4h5 e3e2 h5e2 c3e2 f8e7 b4a5 e7f6 c2c3 c8a8 d2c4 e8g8 f1d1 c6c5 a1b1 f8e8 g2f3 a8a7 d1d5 g7g6 d5d1 g8h7 a3a4 h7g7 d1d5 g7h7 b1b2 h7g7 d5d1 f6g5 d1b1 f7f5 e4f5 d6d5 c4e3 a7a5 b2b7 g5e3 f2e3 g6f5 b7c7 g7f8 e2f4 d5d4 c3d4 c5d4 e3d4 a5a4 f4g6 f8g8 g6e7 g8f7 e7f5 f7f6 f3f4 a4a6 f5h6 e8h8 h6g4 f6e6 b1e1 e6d5 c7d7 d5c4 g4e5 c4b3 d7b7 b3c3 b7c7 c3b3 e1e3 b3b2 e5d3 b2b3",
+    "fen": "7r/2R5/r7/8/3P1K2/1k1NR2P/8/8 w - - 17 58",
+    "choices": [
+      "d3b4",
+      "d3c5"
+    ]
+  },
+  {
+    "source": "experiments/development/internal.pgn",
+    "game": 13,
+    "moves": "e2e4 e7e5 g1f3 b8c6 b1c3 d7d6 f1e2 c6d4 h2h3 c7c6 e2d3 g8f6 e1g1 g7g5 f3d4 e5d4 c3e2 d6d5 e4e5 f6d7 e5e6 d7e5 e2d4 e5d3 c2d3 d8f6 e6f7 f6f7 d1f3 f7f3 f1e1 f8e7 d4f3 h7h6 f3d4 e8f7 b2b3 h8e8 c1b2 a7a5 a1c1 a5a4 d4f3 c8f5 f3e5 f7f8 b2d4 a4b3 a2b3 a8a2 g2g4 f5h7 e5d7 f8f7 c1d1 a2a3 d1b1 a3a2 d7e5 f7g8 b1b2 a2b2 d4b2 e7d6 g1g2 e8a8 e1a1 a8f8 e5d7 f8d8 d7f6 g8g7",
+    "fen": "3r4/1p4kb/2pb1N1p/3p2p1/6P1/1P1P3P/1B1P1PK1/R7 w - - 9 37",
+    "choices": [
+      "f6e4",
+      "f6e8"
+    ]
+  },
+  {
+    "source": "experiments/expansion/trendguard-controlnative.pgn",
+    "game": 11,
+    "moves": "g1f3 d7d5 c2c3 b8c6 b2b4 a7a6 d2d3 f7f6 g2g3 g7g6 f1g2 f8g7 d1b3 e7e5 a2a4 g8h6 e1g1 c8e6 e2e4 e8g8 f3e1 c6e7 a4a5 h6f7 e1f3 d8d6 c3c4 d5e4 d3e4 a8d8 c1e3 d6d3 b3d3 d8d3 b1d2 f8d8 b4b5 f7d6 b5a6 b7a6 c4c5 d6b5 a1c1 b5c3 f1e1 f6f5 f3g5 f5f4 g5e6 f4e3 f2e3 d8b8 d2b1 c3b5 g2f1 d3b3 f1c4 b3b4",
+    "fen": "1r4k1/2p1n1bp/p3N1p1/PnP1p3/1rB1P3/4P1P1/7P/1NR1R1K1 w - - 7 30",
+    "choices": [
+      "e6d4"
+    ]
+  },
+  {
+    "source": "experiments/opening_decisions/reference.pgn",
+    "game": 2,
+    "moves": "e2e4 d7d5 e4d5 c7c6 d5c6 b8c6 f1c4 e7e5 d2d3 g8f6 g1f3 c8f5 e1g1 f8d6 c1g5 h7h6 g5h4 a7a6 c4d5 e8g8 f1e1 a8b8 b1d2 g7g5 d5c6 g5h4 f3h4 f5e6 c6e4 f6e4 d2e4 d8h4 e4d6 f8d8 d6e4 b8c8 g2g3 h4e7 d1h5 g8h7 h5e5 c8c2 e4f6 h7h8 f6h5 f7f6 e5f4 d8d6 f4h6 h8g8 h5f6 g8f7 f6e4 d6d5 h2h4 a6a5 e1e3 a5a4 a1e1 d5f5 g3g4 f5a5 h6h7 f7e8 h7h8 e8d7 e4f6 d7c7 f6e8 c7b8",
+    "fen": "1k2N2Q/1p2q3/4b3/r7/p5PP/3PR3/PPr2P2/4R1K1 w - - 9 36",
+    "choices": [
+      "e8c7",
+      "e8g7"
+    ]
+  },
+  {
+    "source": "experiments/pawn_center/followup.pgn",
+    "game": 25,
+    "moves": "e2e4 e7e5 d2d4 e5d4 c2c3 d7d5 g1e2 c7c5 c3d4 d5e4 b1c3 g8f6 c1e3 c5d4 d1d4 d8a5 e3d2 f8c5 c3e4 c5d4 d2a5 d4b2 e4d6 e8e7 a1d1 b8c6 a5c7 e7e6 e2f4 e6d7",
+    "fen": "r1b4r/ppBk1ppp/2nN1n2/8/5N2/8/Pb3PPP/3RKB1R w K - 8 16",
+    "choices": [
+      "d6c4",
+      "d6e4",
+      "d6e8"
+    ]
+  },
+  {
+    "source": "experiments/threats/protected-default.pgn",
+    "game": 12,
+    "moves": "c2c3 g8f6 g1f3 c7c5 e2e3 a7a6 g2g3 e7e6 d2d4 b7b6 b2b3 f8e7 d1e2 c8b7 a2a4 h7h6 d4c5 e7c5 f1g2 d7d5 e1g1 e8g8 a4a5 b8c6 a5b6 d8b6 b1d2 a6a5 c1b2 a8d8 h2h3 e6e5 c3c4 e5e4 f3h4 d5d4 d2e4 f6e4 g2e4 d4e3 b2a3 e3f2 f1f2 c5a3 a1a3 c6d4 e2g4 h6h5 e4h7 g8h7 g4h5 h7g8 a3a5 b6b3 h5g4 b3b1 f2f1 b1b6 a5d5 b7d5 c4d5",
+    "fen": "3r1rk1/5pp1/1q6/3P4/3n2QN/6PP/8/5RK1 b - - 0 31",
+    "choices": [
+      "d4f3",
+      "d4f5"
+    ]
+  },
+  {
+    "source": "experiments/rook_endings/prior.pgn",
+    "game": 3,
+    "moves": "d2d4 g8f6 g1f3 g7g6 c1g5 f8g7 b1d2 d7d6 c2c3 h7h6 g5h4 e8g8 e2e4 b8c6 h4g3 e7e6 f1d3 f6h5 d2c4 h5g3 h2g3 d6d5 c4e3 f8e8 e4e5 c8d7 a2a4 a8c8 a1c1 a7a5 d1b3 b7b6 c1d1 d8e7 e3g4 h6h5 g4e3 c8d8 b3c2 g7h6 e1g1 h6e3 f2e3 d7c8 e3e4 d5e4 d3e4 c8b7 c2e2 g8g7 e2c4 e7d7 f3g5 c6e5 d4e5 d7d1 e4b7 d1g4 f1f7 g7g8 f7g7 g8g7 c4c7 g7h6 g5f7 h6h7 f7d8 h7h6 d8f7 h6g7",
+    "fen": "4r3/1BQ2Nk1/1p2p1p1/p3P2p/P5q1/2P3P1/1P4P1/6K1 w - - 3 36",
+    "choices": [
+      "f7d6",
+      "f7h6"
+    ]
+  },
+  {
+    "source": "experiments/approach/approach-external.pgn",
+    "game": 6,
+    "moves": "c2c3 e7e5 d2d4 e5d4 c3d4 c7c6 b1d2 h7h6 g1h3 b8a6 e2e3 a6c7 h3f4 d7d5 d2f3 g8f6 f1d3 c7e6 e1g1 f8d6 f3e5 e8g8 f4e2 e6g5 f2f3 f8e8 c1d2 d6e5 d4e5 f6d7 d3c2 d8b6 f3f4 g5e4 c2e4 d5e4 e2g3 d7c5 d2c3 e8d8 c3d4 b6b5 f4f5 c5d3 e5e6 f7e6 d4g7 e6f5 g7h6 f5f4 f1f4 b5b2 a1b1 b2a2 f4f1 a2d5 b1b7 c8d7 g3h5 d3f2 d1a1 d5f7 h5f6 g8h8 f1f2 d8f8",
+    "fen": "r4r1k/pR1b1q2/2p2N1B/8/4p3/4P3/5RPP/Q5K1 w - - 1 34",
+    "choices": [
+      "f6h7"
+    ]
+  },
+  {
+    "source": "experiments/bitboards/prior.pgn",
+    "game": 6,
+    "moves": "e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 g1f3 d7d6 d2d4 c5d4 c3d4 b8c6 f1c4 e7e6 e1g1 d6e5 d4e5 f8c5 c1g5 d8d7 b1c3 d5c3 b2c3 h7h6 g5f4 g7g5 f4g3 d7d1 f1d1 c8d7 c4e2 c6e7 a1b1 b7b6 f3d2 d7a4 d2e4 a4d1 e4f6 e8f8 b1d1 f8g7 d1d7 h8d8 d7c7 d8d2 e2f3 a8d8 g1f1 d2a2 f6d7 a2a1 f1e2 e7f5 d7c5 b6c5 f3h5 a1a2 e2f3 d8d3 f3g4 a2a4 f2f4 f5e3 g4h3 a4f4 g3f4",
+    "fen": "8/p1R2pk1/4p2p/2p1P1pB/5B2/2Prn2K/6PP/8 b - - 0 34",
+    "choices": [
+      "e3d5"
+    ]
+  },
+  {
+    "source": "experiments/forks/quick-long.pgn",
+    "game": 2,
+    "moves": "e2e4 g8f6 d2d3 c7c5 f1e2 b8c6 c1e3 g7g6 b1c3 b7b6 e3g5 c6d4 g5f6 e7f6 g1f3 c8b7 e1g1 f8d6 f3d4 c5d4 c3b5 d6c5 c2c3 d4c3 b5c3 c5d6 d3d4 e8g8 a2a3 f8e8 d1d3 a7a5 d3e3 a8c8 e2b5 f6f5 e4e5 f7f6 a1d1 f6e5 d4e5 e8e5 e3d3 e5e6 g2g3 d8c7 b5a4 g8h8 a4b3 d6e5 b3e6 d7e6 d3d7 c7c6 d7c6 b7c6 d1d3 e5c7 f1c1 h8g7 c3e2 c7e5 d3d2 b6b5 d2c2 c8d8 c2c6 e5b2 c1b1 d8d2 e2c3 b5b4 a3b4 a5b4 c3d1 b2d4 c6e6 b4b3 g1f1 g7f7 e6e1 b3b2 e1e2 d2d3 d1b2 d3b3 b1d1 b3b4 b2d3 b4a4 d3b2 a4b4 b2d3 b4a4 d3f4 h7h6 d1c1 a4a1 c1a1 d4a1 f4d5 a1f6 e2a2 f6d4 f1e2 d4e5 e2d3 f7e6 d3c4 h6h5 a2a6 e6f7 f2f4 e5g7 a6a7 f7g8 d5e7 g8h7 h2h4 g7f8 c4d5 f8g7 d5e6 g7d4",
+    "fen": "8/R3N2k/4K1p1/5p1p/3b1P1P/6P1/8/8 w - - 5 63",
+    "choices": [
+      "e7c6"
+    ]
+  },
+  {
+    "source": "experiments/forcing/fresh.pgn",
+    "game": 2,
+    "moves": "d2d4 b8c6 g1f3 g8f6 e2e3 d7d5 f1e2 c8g4 c2c3 g4h5 d1b3 c6a5 b3a3 c7c6 a3a4 a7a6 b1d2 e7e6 e1g1 b7b5 a4d1 f8d6 b2b4 a5c4 d2c4 b5c4 c1b2 d8c7 a1c1 a6a5 a2a3 h5g6 f3e5 d6e5 d4e5 c7e5 d1d4 e5d4 e3d4 e8d7 e2f3 a5b4 c3b4 g6d3 f1d1 f6e8 d1e1 e8d6 f3h5 h8b8 e1e5 g7g6 h5d1 d6b5 a3a4 b5d6 b2a3 d6f5 a3b2 b8b4 b2c3 b4b8 g2g3 h7h5 g1h1 f7f6 e5e1 f5d6 f2f3 g6g5 h2h3 g5g4 h1g1 g4f3 d1f3 b8b3 f3d1 b3a3 c3b4 a3a2 d1h5 d6e4 h5g4 a2a4 b4c3 a4a2 g4f3 e4g5 f3g4 a8g8 e1e3 f6f5 h3h4 g5e4 g4h5 e4g3 h5f7 g8g4 f7e6 d7c7 e3d3 c4d3 e6d5",
+    "fen": "8/2k5/2p5/3B1p2/3P2rP/2Bp2n1/r7/2R3K1 b - - 0 52",
+    "choices": [
+      "g3e2",
+      "g3e4"
+    ]
+  },
+  {
+    "source": "experiments/pawn_center/followup.pgn",
+    "game": 26,
+    "moves": "e2e4 e7e5 d2d4 e5d4 c2c3 d7d5 g1e2 c7c5 c3d4 d5e4 b1c3 g8f6 c1e3 c5d4 d1d4 d8a5 e3d2 f8c5 c3e4 c5d4 d2a5 d4b2 e4d6 e8e7 a1d1 b8c6 a5c7 e7e6 e2f4 e6d7 d6b5 c6d4 d1d2 h8e8 f1e2 a7a6 b5d4 b2c3",
+    "fen": "r1b1r3/1pBk1ppp/p4n2/8/3N1N2/2b5/P2RBPPP/4K2R w K - 1 20",
+    "choices": [
+      "d4b5"
+    ]
+  },
+  {
+    "source": "experiments/search/bridge-time.pgn",
+    "game": 19,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 d7d6 e1g1 c8g4 h2h3 g4h5 a4c6 b7c6 d2d3 g8e7 b1c3 h7h6 c1e3 h5g6 d3d4 e5d4 d1d4 a8b8 b2b4 g6h5 f3d2 a6a5 a2a3 e7g6 g2g4 d8h4 g4h5 g6e5 d4a7 b8c8 g1h2 e5g4 h2g2 g4e3 a7e3 h4h5 e3e2 h5e2 c3e2 f8e7 b4a5 e7f6 c2c3 c8a8 d2c4 e8g8 f1d1 c6c5 a1b1 f8e8 g2f3 a8a7 d1d5 g7g6 d5d1 g8h7 a3a4 h7g7 d1d5 g7h7 b1b2 h7g7 d5d1 f6g5 d1b1 f7f5 e4f5 d6d5 c4e3 a7a5 b2b7 g5e3 f2e3 g6f5 b7c7 g7f8 e2f4 d5d4 c3d4 c5d4 e3d4 a5a4 f4g6 f8g8 g6e7 g8f7 e7f5 f7f6 f5h6 a4a3 f3f4 f6e6 b1b6 e6d5 h3h4 a3a1 c7d7 d5c4 b6c6 c4d3 f4g5 a1g1 g5f6 g1f1 f6g6 f1g1 g6h7 e8e2 h6f5 e2b2 d7f7 d3e4 h4h5 g1g5 c6e6 e4d3 h5h6 b2f2 e6e5 f2e2 e5e2 d3e2 d4d5 g5g1 d5d6 g1d1 d6d7 d1d2 h7g7 e2f2 h6h7 d2e2",
+    "fen": "8/3P1RKP/8/5N2/8/8/4rk2/8 w - - 1 70",
+    "choices": [
+      "f5d4",
+      "f5g3"
+    ]
+  },
+  {
+    "source": "experiments/forcing/normal.pgn",
+    "game": 2,
+    "moves": "e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 g1f3 c6b4 b1a3 b4c6 c2c3 e7e6 a3c2 g8e7 c2e3 f5e4 h2h4 h7h6 f1d3 e4d3 d1d3 d8d7 h4h5 a7a5 c1d2 a5a4 e1g1 a8d8 f3h4 a4a3 b2b4 c6a7 f2f4 d7b5 d3c2 b5e2 f1f3 b7b5 a1e1 e2e1 d2e1 a7c6 f4f5 e6f5 e5e6 f7e6 c2e2 e6e5 e2b5 f5f4 e3g4 e5d4 h4g6 d8b8 b5a4 d4c3 e1c3 b8b6 g6h8 d5d4 c3d2 g7g5 g4f6 e8d8 f3a3 f8g7 h8f7 d8c8 a4a8 b6b8 a8a6 b8b7 f6e8 g7e5 f7e5 c6e5 a6e6 c8b8 e6e7 e5c6 e7f8 b8c8",
+    "fen": "2k1NQ2/1rp5/2n4p/6pP/1P1p1p2/R7/P2B2P1/6K1 w - - 3 42",
+    "choices": [
+      "e8d6"
+    ]
+  },
+  {
+    "source": "experiments/expansion/screen.pgn",
+    "game": 6,
+    "moves": "e2e4 e7e6 d2d3 d7d5 b1d2 g8f6 g1f3 c7c5 g2g3 b8c6 f1g2 f8e7 e1g1 e8g8 f1e1 b7b5 a2a4 b5b4 c2c4 b4c3 b2c3 d5e4 d3e4 c8a6 e4e5 f6d5 d1c2 d8b8 c1b2 b8c7 a1d1 d5b6 c3c4 a8b8 a4a5 b6c4 d2c4 a6c4 e1e3 c4b5 b2c3 f8d8 e3e1 h7h6 h2h3 c6a5 f3h2 d8d1 e1d1 a5c4 h2f3 b8d8 d1d8 c7d8 c2b1 b5c6 b1c2 d8b8 c2d3 c4b6 f3g5 h6g5 g2c6 b8d8 d3e2 b6d5 c3d2 d5b4 c6a4 d8d4 a4b5 a7a6 b5c4 b4c6 d2e3 d4a1 g1h2 a6a5 f2f4 g5f4 e3f4 g7g5 f4e3 a1e5 e2d3 c6d4 e3d2 a5a4 d2a5 e7f6 a5d2 e5d6 d2a5 d6c6 d3f1 d4f3 h2h1",
+    "fen": "6k1/5p2/2q1pb2/B1p3p1/p1B5/5nPP/8/5Q1K b - - 9 49",
+    "choices": [
+      "f3d2",
+      "f3e5",
+      "f3h2"
+    ]
+  },
+  {
+    "source": "experiments/forcing/repeat.pgn",
+    "game": 29,
+    "moves": "g1f3 c7c5 b1c3 d7d5 e2e4 d5d4 f1b5 b8d7 c3d5 e7e6 d5f4 a7a6 b5d7 d8d7 e1g1 d7c7 e4e5 g7g5 f3g5 c7e5 g5h3 e5c7 d2d3 g8f6 f4h5 f6h5 d1h5 f8d6 h3g5 c7e7 g5e4 e7d8 c1g5 d6e7 g5e7 d8e7 h5e5 e8g8 e4f6 g8h8 a1e1 a6a5 e5g5 e6e5 e1e5 e7e5 g5e5 a8a6",
+    "fen": "2b2r1k/1p3p1p/r4N2/p1p1Q3/3p4/3P4/PPP2PPP/5RK1 w - - 1 25",
+    "choices": [
+      "f6d7"
+    ]
+  },
+  {
+    "source": "experiments/minor_endings/changes.pgn",
+    "game": 11,
+    "moves": "d2d4 c7c6 g1f3 d7d5 e2e3 c8f5 c2c4 a7a6 d1b3 d8c7 f3h4 f5e6 h4f3 e6f5 b1c3 e7e6 c1d2 d5c4 f1c4 b7b5 c4e2 g8f6 f3h4 f5g6 h4g6 h7g6 e2f3 h8h2 h1h2 c7h2 a1c1 b5b4 c3a4 f6d5 g2g3 a6a5 e1e2 h2h3 e3e4 d5c7 c1h1 c7b5 d2e3 h3h1 f3h1 a8a7 d4d5 a7e7 e2f1 c6d5 e4d5 b8d7 b3c4 b5d6 c4c6 f7f6 d5e6 e7e6 a4c5 e6e7 c6a8 e8f7 h1d5 e7e6 c5e6 d6b7",
+    "fen": "Q4b2/1n1n1kp1/4Npp1/p2B4/1p6/4B1P1/PP3P2/5K2 w - - 1 34",
+    "choices": [
+      "e6c5",
+      "e6d8"
+    ]
+  },
+  {
+    "source": "experiments/forcing/repeat.pgn",
+    "game": 53,
+    "moves": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 d7d6 e1g1 c8g4 h2h3 g4h5 a4c6 b7c6 d2d3 g8e7 b1c3 h7h6 c1e3 h5g6 d3d4 e5d4 d1d4 a8b8 b2b4 g6h5 f3d2 a6a5 a2a3 e7g6 g2g4 d8h4 g4h5 g6e5 d4a7 b8c8 g1h2 e5g4 h2g2 g4e3 a7e3 h4h5 e3e2 h5e2 c3e2 f8e7 b4a5 e7f6 c2c3 c8a8 d2c4 e8g8 f1d1 c6c5 a1b1 f8e8 g2f3 a8a7 d1d5 g7g6 d5d1 g8h7 a3a4 h7g7 d1d5 g7h7 b1b2 h7g7 d5d1 f6g5 d1b1 f7f5 e4f5 d6d5 c4e3 a7a5 b2b7 g5e3 f2e3 g6f5 b7c7 g7f8 e2f4 d5d4 c3d4 c5d4 e3d4 a5a4 f4g6 f8g8 g6e7 g8f7 b1e1 a4d4",
+    "fen": "4r3/2R1Nk2/7p/5p2/3r4/5K1P/8/4R3 w - - 0 48",
+    "choices": [
+      "e7c6"
+    ]
+  },
+  {
+    "source": "experiments/scouts/scout-external.pgn",
+    "game": 10,
+    "moves": "d2d4 d7d5 c2c3 c8f5 g1f3 a7a6 d1b3 b7b6 c1f4 g8f6 b1a3 b8c6 b3d1 f6h5 f4e3 d8d6 g2g3 a8d8 f1g2 b6b5 e1g1 h7h6 a3c2 d6d7 f3e5 c6e5 d4e5 f5h3 g2h3 d7h3 c2d4 e7e6 a2a4 c7c5 d4c6 d8c8 a4b5 a6b5 d1b3 b5b4 b3a4 c8c7 a4a8 e8d7 c6b8 d7d8",
+    "fen": "QN1k1b1r/2r2pp1/4p2p/2ppP2n/1p6/2P1B1Pq/1P2PP1P/R4RK1 w - - 6 24",
+    "choices": [
+      "b8a6",
+      "b8d7"
+    ]
+  },
+  {
+    "source": "experiments/repetitions/visit-default.pgn",
+    "game": 48,
+    "moves": "c2c3 d7d5 f2f4 c8g4 d2d3 b8c6 d1a4 a7a5 d3d4 e7e6 g1f3 g4f3 e2f3 h7h5 a4b3 d8b8 f4f5 a5a4 b3c2 e6f5 f1d3 g7g6 e1g1 g8e7 f1e1 b8d8 c1g5 f8g7 d3b5 f7f6 g5f4 h5h4 b5a4 h4h3 g2g3 d8d7 b1d2 h8f8 a1d1 g6g5 f4e3 f5f4 g3f4 d7f5 c2f5 e7f5 e3f2 f5e7 a4b3 e8c8 f4g5 f6g5 f2e3 g7h6 b3c2 e7f5 e3f2 h6g7 c2d3 f8f6 d3f1 d8h8 f1d3 h8d8 d3f1 d8h8 d2b3 f5e7 f1e2 h8e8 b3c5 e7f5 e2f1 e8h8 f1d3 f5h4 f2h4 g5h4 g1f2 h8f8 d3e2 g7h6 b2b3 f8f7 e1g1 f7f8 g1g4 f8e8 g4h4 b7b6 e2a6 c8d8 c5d3 f6g6 f3f4 g6g2 f2f3 e8e6 d3f2 g2h2 h4h3 h6f4 h3h2 f4h2 f2g4 h2d6 d1h1 c6e7 h1h8 d8d7 h8h7 c7c6 a6d3 e6e1 g4f6 d7e6 h7h6 e7f5",
+    "fen": "8/8/1ppbkN1R/3p1n2/3P4/1PPB1K2/P7/4r3 w - - 6 60",
+    "choices": [
+      "f6e4",
+      "f6e8"
+    ]
+  },
+  {
+    "source": "experiments/pawn_center/internal.pgn",
+    "game": 10,
+    "moves": "e2e4 e7e5 f1c4 d7d6 g1f3 c8g4 b1c3 g8f6 d2d4 g4f3 g2f3 e5d4 d1d4 b8c6 c4b5 d8d7 b5c6 d7c6 c1e3 f8e7 a1d1 e8g8 h1g1 g8h8 c3d5 c6d7 e3h6 g7h6 d5f6 d7e6",
+    "fen": "r4r1k/ppp1bp1p/3pqN1p/8/3QP3/5P2/PPP2P1P/3RK1R1 w - - 1 16",
+    "choices": [
+      "f6d5",
+      "f6d7",
+      "f6g8"
+    ]
+  },
+  {
+    "source": "experiments/scouts/scout-external.pgn",
+    "game": 7,
+    "moves": "c2c3 d7d5 g1f3 c8f5 d2d3 b8d7 b1d2 f5g6 g2g3 e7e5 d1b3 g8f6 b3b7 f8e7 f3h4 a8b8 b7c6 e8g8 h4g6 h7g6 c6a4 d7c5 a4c2 e7d6 f1g2 f8e8 e1g1 b8c8 e2e4 c7c6 a2a3 a7a5 b2b4 c5e6 d2f3 d8c7 f1d1 d5e4 d3e4 c8a8 c1e3 a5b4 a3b4 a8a1 d1a1 f6g4 e3c1 g4f6 g2h3 c6c5 b4b5 c7b7 h3e6 e8e6 f3g5 e6e8 a1a6 e8d8 c2a4 d6b8 a6c6 b8d6 a4c4 d6f8 c1e3 d8d7 e3c5 f6h7 g5f3 f8c5 c4c5 d7d1 g1g2 d1d8 c5c4 b7d7 c6c7 d7e6 c4e6 f7e6 b5b6 d8d1 c7c8 g8f7 b6b7 d1b1 b7b8q b1b8 f3e5 f7f6 e5g4 f6e7 c8b8 h7f6 b8b7 e7d8 g4e5 f6e4 b7d7 d8e8 c3c4 e8f8 d7c7 f8g8 c7c8 g8h7 c4c5 g6g5 c5c6 e4c3 c8h8 h7h8 c6c7 h8h7 c7c8q c3d5 c8e6 d5f6 g2f1 g5g4 f1g2 h7h8 e5g6 h8h7 g6e7 h7h8 e6f5 f6g8 e7g6 h8h7",
+    "fen": "6n1/6pk/6N1/5Q2/6p1/6P1/5PKP/8 w - - 10 66",
+    "choices": [
+      "g6e7"
+    ]
+  },
+  {
+    "source": "experiments/forcing/repeat.pgn",
+    "game": 28,
+    "moves": "g1f3 c7c5 b1c3 d7d5 e2e4 d5d4 f1b5 b8d7 c3d5 e7e6 d5f4 a7a6 b5d7 d8d7 e1g1 d7c7 e4e5 g7g5 f3g5 c7e5 g5h3 e5c7 d2d3 g8f6 f4h5 f6h5 d1h5 f8d6 h3g5 c7e7 g5e4 e7d8 c1g5 d6e7 g5e7 d8e7 h5e5 e8g8 e4f6 g8h8 a1e1 a6a5 c2c3 f8g8",
+    "fen": "r1b3rk/1p2qp1p/4pN2/p1p1Q3/3p4/2PP4/PP3PPP/4RRK1 w - - 1 23",
+    "choices": [
+      "f6d5"
+    ]
+  },
+  {
+    "source": "experiments/forcing/fresh.pgn",
+    "game": 12,
+    "moves": "c2c3 b8c6 e2e4 e7e5 d2d4 d8h4 d1c2 e5d4 f1d3 h4g4 f2f3 g4h5 c1f4 f8c5 h2h4 c5b6 g1e2 d4c3 b1c3 c6b4 c2d2 h5c5 e2c1 g8f6 a2a3 b4d3 c1d3 c5e7 a3a4 a7a5 h4h5 d7d5 e1c1 d5e4 d3e5 e4f3 e5c4 f3g2 h1e1 c8e6 c4b6 c7b6 d2g2 h8g8 f4d6 e7d7 g2g3 a8c8 c1b1 f6h5 g3e5 h5f6 c3b5 c8c6 d6a3 e8d8 d1d7 f6d7 e1d1 f7f6 e5b8 c6c8 b8b7 e6f5 b1a1 f5g4 b7b6 d8e8 b5d6 e8f8 d6c8 f8e8 c8d6 e8e7 d1e1 d7e5",
+    "fen": "6r1/4k1pp/1Q1N1p2/p3n3/P5b1/B7/1P6/K3R3 w - - 5 39",
+    "choices": [
+      "d6c4",
+      "d6f7"
+    ]
+  },
+  {
+    "source": "experiments/threats/protected-default.pgn",
+    "game": 11,
+    "moves": "c2c3 g8f6 g1f3 c7c5 e2e3 a7a6 g2g3 e7e6 d2d4 b7b6 b2b3 f8e7 d1e2 c8b7 a2a4 h7h6 d4c5 e7c5 f1g2 d7d5 e1g1 e8g8 a4a5 b8c6 a5b6 d8b6 b1d2 a6a5 c1b2 a8d8 h2h3 e6e5 c3c4 e5e4 f3h4 d5d4 d2e4 f6e4 g2e4 d4e3 b2a3 e3f2 f1f2 c5a3 a1a3 c6d4 e2g4 h6h5 e4h7 g8h7 g4h5 h7g8 a3a5 b6b3 h5g4 b3b1 f2f1 b1b6 a5d5",
+    "fen": "3r1rk1/1b3pp1/1q6/3R4/2Pn2QN/6PP/8/5RK1 b - - 5 30",
+    "choices": [
+      "d4f3",
+      "d4f5"
+    ]
+  },
+  {
+    "source": "experiments/passers/passers-external.pgn",
+    "game": 4,
+    "moves": "c2c3 g8f6 g1f3 d7d5 d2d4 a7a6 a2a3 d8d6 f3e5 c8e6 d1b3 d6b6 b3a4 c7c6 a4c2 c6c5 c1e3 b8d7 d4c5 d7c5 b1d2 b6c7 d2f3 g7g6 h2h3 e6f5 e5d3 e7e5 e1c1 f6d7 c1b1 a8c8 g2g4 f5e4 f1g2 d5d4 e3d2 f8e7 h1e1 e8g8 h3h4 d7b6 d2h6 f8d8 h4h5 d4c3 h5g6 h7g6 c2c3 c5d3 e2d3 c7c3 b2c3 b6a4 b1a1 e4f3 g2f3 c8c3 h6c1 e7c5 a1b1 d8d6 b1a1 c5d4 a1a2 d6b6 e1e2 c3c5 c1e3 a4c3 a2a1 c5b5 e2e1",
+    "fen": "6k1/1p3p2/pr4p1/1r2p3/3b2P1/P1nPBB2/5P2/K2RR3 b - - 15 37",
+    "choices": [
+      "c3d5"
+    ]
+  },
+  {
+    "source": "experiments/approach/approach-default.pgn",
+    "game": 41,
+    "moves": "d2d4 d7d5 e2e3 g8f6 a2a3 c8f5 f1d3 e7e6 g1f3 c7c6 h2h3 f6e4 b1d2 f8d6 c2c4 b8d7 d1e2 d7f6 c4c5 d6c7 g2g4 f5g6 h1f1 h7h6 f3e5 h8f8 e5g6 f7g6 b2b4 a7a5 b4a5 f8f7 a5a6 b7a6 d2e4 f6e4 e2c2 c7a5 e1e2 e4c3 e2e1",
+    "fen": "r2qk3/5rp1/p1p1p1pp/b1Pp4/3P2P1/P1nBP2P/2Q2P2/R1B1KR2 b q - 5 21",
+    "choices": [
+      "c3a2",
+      "c3e2"
+    ]
+  },
+  {
+    "source": "experiments/pawn_center/unseeded.pgn",
+    "game": 1,
+    "moves": "d2d4 d7d5 b1c3 g8f6 c1f4 c7c5 e2e3 c5d4 e3d4 a7a6 g1f3 c8g4 h2h3 g4f3 d1f3 b8c6 e1c1 e7e6 c1b1 f8d6 f1e2 b7b5 h1e1 e8g8 f4g5 d6e7 a2a3 d8a5 f3g3 f8c8 g5h6 e7f8 e2f3 b5b4 a3b4 a5b4 c3e2 a8b8 b2b3 c6a5 h6d2 b4c4 e2c3 a5b3 g3b8 c8b8 d2f4",
+    "fen": "1r3bk1/5ppp/p3pn2/3p4/2qP1B2/1nN2B1P/2P2PP1/1K1RR3 b - - 1 24",
+    "choices": [
+      "b3d2"
+    ]
+  }
+]

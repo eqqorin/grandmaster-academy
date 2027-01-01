@@ -183,9 +183,12 @@ fn discover_check_and_attack_the_knight_on_f5() -> Result<(), &'static str> {
     use std::sync::atomic::AtomicBool;
 
     // Puzzle 02nDq. Both Ng3+ and Nf4+ reveal the rook on e1, but
-    // only Ng3+ also attacks f5. At 10k the opening trial missed it.
+    // only Ng3+ also attacks f5. Check both sides of the old depth transition.
     let fen = "r3k2r/ppnq2pp/2pb1p2/3p1n2/3P4/P2Q1N2/1PPBNPPP/R3R1K1 w kq - 3 14";
-    let r = UciSession::default().search(fen, &[], 64, 30000, 20000, &AtomicBool::new(false))?;
-    assert_eq!(r.best_move.as_deref(), Some("e2g3"));
+    for nodes in [2_000, 5_000, 10_000, 20_000] {
+        let r =
+            UciSession::default().search(fen, &[], 64, 30000, nodes, &AtomicBool::new(false))?;
+        assert_eq!(r.best_move.as_deref(), Some("e2g3"), "limit {nodes}");
+    }
     Ok(())
 }
