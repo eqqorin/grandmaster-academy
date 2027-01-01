@@ -15,6 +15,8 @@ use std::sync::{
 };
 
 mod back_rank;
+#[cfg(feature = "opening-balance")]
+mod balance;
 mod blockade;
 mod blockade_race;
 #[cfg(feature = "opening-center")]
@@ -253,6 +255,8 @@ struct Search<'a> {
     opening_root: bool,
     #[cfg(feature = "opening-center")]
     center_root: bool,
+    #[cfg(feature = "opening-balance")]
+    balance_root: bool,
     #[cfg(feature = "quiet-discoveries")]
     discoveries: discovery::Targets,
     #[cfg(feature = "king-defense")]
@@ -494,6 +498,8 @@ impl<'a> Search<'a> {
             opening_root: false,
             #[cfg(feature = "opening-center")]
             center_root: false,
+            #[cfg(feature = "opening-balance")]
+            balance_root: false,
             #[cfg(feature = "quiet-discoveries")]
             discoveries: Default::default(),
             #[cfg(feature = "king-defense")]
@@ -531,6 +537,10 @@ impl<'a> Search<'a> {
         #[cfg(feature = "opening-center")]
         {
             self.center_root = center::applies(b);
+        }
+        #[cfg(feature = "opening-balance")]
+        {
+            self.balance_root = balance::applies(b);
         }
         #[cfg(feature = "king-defense")]
         {
@@ -598,6 +608,10 @@ impl<'a> Search<'a> {
                 #[cfg(feature = "opening-center")]
                 if self.center_root {
                     base += center::adjustment(b);
+                }
+                #[cfg(feature = "opening-balance")]
+                if self.balance_root {
+                    base += balance::adjustment(b);
                 }
                 #[cfg(feature = "king-defense")]
                 if self.defense_root {
