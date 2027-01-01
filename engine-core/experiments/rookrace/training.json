@@ -1,0 +1,41 @@
+{
+  "teacher": "4361a2af539e0c19c1d7bbb3a97ae636774294bcde33d031b5f9f14b4f0575d0",
+  "seed": 391024,
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "records": 1475900,
+  "king_pawn_groups": 81664,
+  "splits": {
+    "train": {
+      "groups": 65484,
+      "positions": 1183530,
+      "loss_draw_win": [
+        96242,
+        145988,
+        941300
+      ]
+    },
+    "validation": {
+      "groups": 8160,
+      "positions": 147498,
+      "loss_draw_win": [
+        12031,
+        17960,
+        117507
+      ]
+    },
+    "test": {
+      "groups": 8020,
+      "positions": 144872,
+      "loss_draw_win": [
+        11559,
+        17627,
+        115686
+      ]
+    }
+  },
+  "leaves": 512,
+  "depth": 16,
+  "weights": "58f63bab34e79402d54001853b8daa5fe58006ad360782709127d79265999b4c",
+  "predictions": "10a1af57329612fc52469af2e3c5c94d596891d32dc223977a001a81796fdb20"
+}

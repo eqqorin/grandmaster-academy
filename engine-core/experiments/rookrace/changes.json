@@ -1,0 +1,40 @@
+{
+  "eligible": true,
+  "rank": [
+    0,
+    0,
+    0
+  ],
+  "changes": {
+    "10000": {
+      "before": 1154,
+      "after": 1154,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    },
+    "20000": {
+      "before": 1167,
+      "after": 1167,
+      "fixed": [],
+      "lost": [],
+      "other": [
+        "02waj"
+      ]
+    },
+    "500": {
+      "before": 12,
+      "after": 12,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    },
+    "4000": {
+      "before": 80,
+      "after": 80,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    }
+  }
+}

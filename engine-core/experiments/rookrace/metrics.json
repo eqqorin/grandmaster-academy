@@ -1,0 +1,63 @@
+{
+  "parent": "0faa2b18b0bfa319a4e66f5e5c0aa82f933403db5c15f61205e4920f33760683",
+  "trial": "c868358c237ed0bde4290d62ccd52d9af545b19047cdd0d30d365d0090514cdf",
+  "independent_samples": 5852,
+  "validation": {
+    "groups": 8160,
+    "exact": 147498,
+    "errors": {
+      "all": {
+        "positions": 147498,
+        "parent_mae": 151.8350621703345,
+        "trial_mae": 46.8059295719264,
+        "lower": 139855,
+        "higher": 5574
+      },
+      "draws": {
+        "positions": 17960,
+        "parent_mae": 380.1880289532294,
+        "trial_mae": 124.12048997772828,
+        "lower": 17628,
+        "higher": 325
+      },
+      "decisive": {
+        "positions": 129538,
+        "parent_mae": 120.1747054918248,
+        "trial_mae": 36.086530593339404,
+        "lower": 122227,
+        "higher": 5249
+      }
+    }
+  },
+  "test": {
+    "groups": 8020,
+    "exact": 144872,
+    "errors": {
+      "all": {
+        "positions": 144872,
+        "parent_mae": 150.55171461704126,
+        "trial_mae": 46.53664614280192,
+        "lower": 137337,
+        "higher": 5487
+      },
+      "draws": {
+        "positions": 17627,
+        "parent_mae": 378.83774890792535,
+        "trial_mae": 125.57417598003063,
+        "lower": 17249,
+        "higher": 368
+      },
+      "decisive": {
+        "positions": 127245,
+        "parent_mae": 118.92769853432355,
+        "trial_mae": 35.5877323273999,
+        "lower": 120088,
+        "higher": 5119
+      }
+    }
+  },
+  "regression": [
+    382,
+    96
+  ]
+}
