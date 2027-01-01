@@ -29,11 +29,11 @@ impl Board {
                 P => PAWNS[1 - side][sq],
                 N => KNIGHTS[sq],
                 B => {
-                    diag = slides(sq, live, 4..8);
+                    diag = bishop_attacks(sq, live);
                     diag
                 }
                 R => {
-                    straight = slides(sq, live, 0..4);
+                    straight = rook_attacks(sq, live);
                     straight
                 }
                 Q => diag | straight,
@@ -56,8 +56,8 @@ impl Board {
                         | KNIGHTS[king] & them[N]
                         | KINGS[king] & them[K])
                     != 0
-                    || next & slides(king, occ, 0..4) & (them[R] | them[Q]) != 0
-                    || next & slides(king, occ, 4..8) & (them[B] | them[Q]) != 0
+                    || next & rook_attacks(king, occ) & (them[R] | them[Q]) != 0
+                    || next & bishop_attacks(king, occ) & (them[B] | them[Q]) != 0
                 {
                     continue;
                 }

@@ -1,7 +1,7 @@
 mod swaps;
 pub(crate) use crate::attacks::attacks;
 use crate::{
-    attacks::{slides, KINGS, KING_LINES, KNIGHTS, PAWNS},
+    attacks::{bishop_attacks, rook_attacks, KINGS, KING_LINES, KNIGHTS, PAWNS},
     board::*,
     Move,
 };
@@ -24,8 +24,8 @@ impl QuietChecks {
     pub(crate) fn new(b: &Board) -> Self {
         let king = b.pieces[1 - b.side][K].trailing_zeros() as usize;
         let occ = b.occupied();
-        let diagonal = slides(king, occ, 4..8);
-        let straight = slides(king, occ, 0..4);
+        let diagonal = bishop_attacks(king, occ);
+        let straight = rook_attacks(king, occ);
         Self {
             direct: [
                 PAWNS[1 - b.side][king],
@@ -50,8 +50,8 @@ impl Board {
     pub(crate) fn attackers_to(&self, sq: usize) -> [u64; 6] {
         let p = &self.pieces[self.side];
         let occ = self.occupied();
-        let diagonal = slides(sq, occ, 4..8);
-        let straight = slides(sq, occ, 0..4);
+        let diagonal = bishop_attacks(sq, occ);
+        let straight = rook_attacks(sq, occ);
         [
             PAWNS[1 - self.side][sq] & p[P],
             KNIGHTS[sq] & p[N],
@@ -68,8 +68,8 @@ impl Board {
         PAWNS[1 - by][i] & p[P] != 0
             || KNIGHTS[i] & p[N] != 0
             || KINGS[i] & p[K] != 0
-            || slides(i, occ, 0..4) & (p[R] | p[Q]) != 0
-            || slides(i, occ, 4..8) & (p[B] | p[Q]) != 0
+            || rook_attacks(i, occ) & (p[R] | p[Q]) != 0
+            || bishop_attacks(i, occ) & (p[B] | p[Q]) != 0
     }
     pub(crate) fn checked(&self, c: usize) -> bool {
         self.attacked(self.pieces[c][K].trailing_zeros() as usize, 1 - c)
@@ -133,8 +133,8 @@ impl Board {
         let king = self.pieces[self.side][K].trailing_zeros() as usize;
         let them = &self.pieces[1 - self.side];
         let occ = self.occupied();
-        let diagonal = slides(king, occ, 4..8);
-        let straight = slides(king, occ, 0..4);
+        let diagonal = bishop_attacks(king, occ);
+        let straight = rook_attacks(king, occ);
         let bishops = diagonal & (them[B] | them[Q]);
         let rooks = straight & (them[R] | them[Q]);
         let checkers = bishops
@@ -150,9 +150,9 @@ impl Board {
         // Collinear, mutually visible sliders share exactly the squares
         // between them when intersecting attacks of the same ray type.
         if bishops != 0 {
-            checkers | (diagonal & slides(from, occ, 4..8))
+            checkers | (diagonal & bishop_attacks(from, occ))
         } else if rooks != 0 {
-            checkers | (straight & slides(from, occ, 0..4))
+            checkers | (straight & rook_attacks(from, occ))
         } else {
             checkers
         }

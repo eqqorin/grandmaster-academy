@@ -390,15 +390,15 @@ fn dead_position(b: &Board) -> bool {
 }
 
 fn opens_back_rank(b: &Board, child: &Board, mv: Move) -> bool {
-    use crate::attacks::slides;
+    use crate::attacks::rank_attacks;
     let home = 0xffu64 << (56 * b.side);
     let king = b.pieces[b.side][K];
     if mv.kind == K || home & king == 0 || home & (1 << mv.from) == 0 {
         return false;
     }
     let square = king.trailing_zeros() as usize;
-    let old = slides(square, b.occupied(), 0..2) & !b.occupied();
-    let mut opened = slides(square, child.occupied(), 0..2) & !child.occupied() & !old;
+    let old = rank_attacks(square, b.occupied()) & !b.occupied();
+    let mut opened = rank_attacks(square, child.occupied()) & !child.occupied() & !old;
     while opened != 0 {
         let target = crate::movegen::pop(&mut opened);
         let attackers = child.attackers_to(target);

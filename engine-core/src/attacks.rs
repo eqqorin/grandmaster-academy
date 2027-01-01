@@ -49,7 +49,60 @@ const fn jumps(ds: &[(i32, i32)]) -> [u64; 64] {
 pub(crate) static PAWNS: [[u64; 64]; 2] = [jumps(&[(1, 1), (-1, 1)]), jumps(&[(1, -1), (-1, -1)])];
 pub(crate) static KINGS: [u64; 64] = jumps(&DIR);
 pub(crate) static KNIGHTS: [u64; 64] = jumps(&KNIGHT);
-static RAYS: [[u64; 64]; 8] = rays();
+/// One complete line split around its origin. Store all four lines for
+/// the same square together so a queen lookup reads 64 contiguous bytes.
+#[derive(Copy, Clone)]
+struct Line {
+    lower: u64,
+    upper: u64,
+}
+
+const fn ray(origin: usize, direction: usize) -> u64 {
+    let mut mask = 0;
+    let mut sq = origin;
+    while let Some(next) = step(sq, DIR[direction]) {
+        mask |= 1u64 << next;
+        sq = next;
+    }
+    mask
+}
+
+impl Line {
+    const fn new(sq: usize, lower: usize, upper: usize) -> Self {
+        Self {
+            lower: ray(sq, lower),
+            upper: ray(sq, upper),
+        }
+    }
+
+    /// Obstruction difference. Subtract the nearest lower blocker from
+    /// the upper blockers. The bits that flip span both nearest blockers,
+    /// inclusive. Bit zero is a sentinel when there's no lower blocker.
+    /// Wrapping through zero covers the far edge when the upper ray is clear.
+    #[inline(always)]
+    fn attacks(self, occ: u64) -> u64 {
+        let low = (1u64 << 63) >> ((occ & self.lower) | 1).leading_zeros();
+        let high = occ & self.upper;
+        (high ^ high.wrapping_sub(low)) & (self.lower | self.upper)
+    }
+}
+
+const fn lines() -> [[Line; 4]; 64] {
+    let mut table = [[Line { lower: 0, upper: 0 }; 4]; 64];
+    let mut i = 0;
+    while i < 64 {
+        table[i] = [
+            Line::new(i, 1, 0), // rank
+            Line::new(i, 3, 2), // file
+            Line::new(i, 7, 4), // a1-h8
+            Line::new(i, 6, 5), // a8-h1
+        ];
+        i += 1;
+    }
+    table
+}
+
+static LINES: [[Line; 4]; 64] = lines();
 
 /// Squares from which a departing piece could expose a sliding attack.
 /// Occupancy deliberately does not narrow this conservative mask.
@@ -60,8 +113,9 @@ const fn king_lines() -> [u64; 64] {
     let mut i = 0;
     while i < 64 {
         let mut d = 0;
-        while d < 8 {
-            masks[i] |= RAYS[d][i];
+        while d < 4 {
+            let line = LINES[i][d];
+            masks[i] |= line.lower | line.upper;
             d += 1;
         }
         i += 1;
@@ -69,50 +123,29 @@ const fn king_lines() -> [u64; 64] {
     masks
 }
 
-const fn rays() -> [[u64; 64]; 8] {
-    let mut rays = [[0; 64]; 8];
-    let mut d = 0;
-    while d < 8 {
-        let mut i = 0;
-        while i < 64 {
-            let mut j = i;
-            while let Some(k) = step(j, DIR[d]) {
-                rays[d][i] |= 1 << k;
-                j = k
-            }
-            i += 1;
-        }
-        d += 1;
-    }
-    rays
+#[inline(always)]
+pub(crate) fn rank_attacks(i: usize, occ: u64) -> u64 {
+    LINES[i][0].attacks(occ)
 }
-#[inline]
-pub(crate) fn slides(i: usize, occ: u64, dirs: std::ops::Range<usize>) -> u64 {
-    let mut mask = 0;
-    for d in dirs {
-        let ray = RAYS[d][i];
-        let blockers = ray & occ;
-        mask |= if blockers == 0 {
-            ray
-        } else {
-            let nearest = if matches!(d, 0 | 2 | 4 | 5) {
-                blockers.trailing_zeros()
-            } else {
-                63 - blockers.leading_zeros()
-            };
-            ray ^ RAYS[d][nearest as usize]
-        }
-    }
-    mask
+
+#[inline(always)]
+pub(crate) fn rook_attacks(i: usize, occ: u64) -> u64 {
+    rank_attacks(i, occ) | LINES[i][1].attacks(occ)
 }
+
+#[inline(always)]
+pub(crate) fn bishop_attacks(i: usize, occ: u64) -> u64 {
+    LINES[i][2].attacks(occ) | LINES[i][3].attacks(occ)
+}
+
 /// Non-pawn attack mask, including the first blocker.
 #[inline(always)]
 pub(crate) fn attacks(kind: usize, from: usize, occ: u64) -> u64 {
     match kind {
         N => KNIGHTS[from],
-        B => slides(from, occ, 4..8),
-        R => slides(from, occ, 0..4),
-        Q => slides(from, occ, 0..8),
+        B => bishop_attacks(from, occ),
+        R => rook_attacks(from, occ),
+        Q => rook_attacks(from, occ) | bishop_attacks(from, occ),
         _ => KINGS[from],
     }
 }
@@ -157,9 +190,18 @@ mod attack_tests {
                     mask
                 };
                 let rays = walk(0);
+                let rank = 0xff << (from & 56);
                 let mut subset = 0u64;
                 loop {
-                    assert_eq!(attacks(kind, from, subset), walk(subset));
+                    let expected = walk(subset);
+                    // Test both an empty origin and an occupied origin, with
+                    // every square outside this set of lines also occupied.
+                    for occupied in [subset, subset | !rays] {
+                        assert_eq!(attacks(kind, from, occupied), expected);
+                        if kind == R {
+                            assert_eq!(rank_attacks(from, occupied), expected & rank);
+                        }
+                    }
                     subset = subset.wrapping_sub(rays) & rays;
                     if subset == 0 {
                         break;

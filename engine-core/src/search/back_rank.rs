@@ -3,7 +3,7 @@
 //! legality and the outcome. These masks do not assign a material score.
 use super::{Board, Move, B, K, N, Q, R};
 use crate::{
-    attacks::slides,
+    attacks::rank_attacks,
     movegen::{attacks, pop},
 };
 
@@ -47,13 +47,13 @@ impl Pressure {
         let occ = b.occupied();
         // A defending rook behind the minor can itself be lost if the
         // minor steps aside. Keep pawns and other pieces as real blockers.
-        let mut aligned = minors & slides(king, occ & !them[R], 0..2);
+        let mut aligned = minors & rank_attacks(king, occ & !them[R]);
         let mut pressure = Self::default();
         while aligned != 0 {
             let sq = pop(&mut aligned);
             let lower = (1u64 << sq) - 1;
             let outside = if sq < king { lower } else { !lower };
-            let ray = slides(sq, occ, 0..2) & outside;
+            let ray = rank_attacks(sq, occ) & outside;
             if ray & us[R] != 0 {
                 pressure.targets |= 1 << sq;
             } else {
