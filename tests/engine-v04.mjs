@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Chess, DEFAULT_POSITION } from '../assets/chess.mjs';
-import { initSync, perft_bench, search_position, ranked_variations } from '../src/engine/wasm/gma_engine.js';
+import { initSync, perft_bench, search_position, ranked_variations, search_worker } from '../src/engine/wasm/gma_engine.js';
 
 const binary = new URL('../src/engine/wasm/gma_engine_bg.wasm', import.meta.url);
 initSync({ module: readFileSync(binary) });
@@ -171,5 +171,43 @@ test('lone rook and queen respect the last move before a draw', () => {
     assert.equal(full.pv.length, plies);
     fields[4] = String(101 - plies);
     assert.equal(inspect(fields.join(' '), [], 4).scoreCp, 0);
+  }
+});
+
+test('an interrupted worker takes mate or prevents an immediate loss', () => {
+  const win = '6k1/5ppp/8/8/8/8/2P2PPP/R1qB2K1 w - - 99 60';
+  const defend = '5k2/pp3pp1/7p/8/3nP3/2rq1P2/3N2PP/4K2R w - - 0 30';
+  for (const nodes of [0, 1]) {
+    const go = (fen, history = []) =>
+      search_worker(fen, history, 8, 10000, nodes, 0, false, '', undefined, false, 0);
+    const mate = go(win);
+    assert.equal(mate.depth, 0);
+    assert.equal(mate.nodes, nodes);
+    assert.equal(mate.mateIn, 1);
+    assert.equal(mate.scoreCp, null);
+    assert.deepEqual(mate.pv, ['a1a8']);
+    const board = new Chess(win);
+    board.move(mate.bestMove);
+    assert.ok(board.isCheckmate());
+    const save = go(defend);
+    assert.equal(save.bestMove, 'e1f2');
+    assert.equal(save.nodes, nodes);
+    assert.equal(save.depth, 0);
+    const defense = new Chess(defend);
+    defense.move(save.bestMove);
+    assert.ok(defense.moves().every(s => !s.endsWith('#')));
+    const cycle = new Chess(win.replace('99 60', '91 56'));
+    const past = [];
+    for (let i = 0; i < 2; i++) {
+      for (const move of ['a1b1', 'c1d2', 'b1a1', 'd2c1']) {
+        past.push(cycle.fen());
+        cycle.move(move);
+      }
+    }
+    assert.equal(cycle.fen(), win);
+    assert.ok(cycle.isThreefoldRepetition());
+    const repeat = go(win, past);
+    assert.equal(repeat.bestMove, null);
+    assert.equal(repeat.scoreCp, 0);
   }
 });

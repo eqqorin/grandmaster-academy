@@ -1148,22 +1148,18 @@ pub(crate) fn worker_search(
     state.wdl = WdlCache::parse(worker.wdl);
     state.init_evaluation(&b);
     let mut completed = 0;
-    let mut pv: Vec<String> = emergency::select(&mut b)
-        .map(|m| m.uci())
-        .into_iter()
-        .collect();
-    let mut score = if pv.is_empty() {
-        terminal(&b, 0)
-    } else {
-        state.evaluate(&b)
-    };
-    if pv.is_empty() || drawn(&b, &state.path) {
-        if !pv.is_empty() {
-            score = 0;
-            pv.clear();
-        }
+    // Avoid scoring every root twice on a normal search. Only the main
+    // worker needs an emergency move, and only if no iteration completed.
+    let mut pv = Vec::new();
+    let mut score;
+    if first_legal(&mut b).is_none() {
+        score = terminal(&b, 0);
+        state.nodes = u64::from(limit > 0 && state.table.claim_nodes() > 0);
+    } else if drawn(&b, &state.path) {
+        score = 0;
         state.nodes = u64::from(limit > 0 && state.table.claim_nodes() > 0);
     } else {
+        score = state.evaluate(&b);
         for iteration in 1..=max_depth {
             let depth = (iteration + worker.id % 2).min(MAX_DEPTH);
             if clock::now() >= state.deadline {
@@ -1195,6 +1191,14 @@ pub(crate) fn worker_search(
             }
             if score.abs() >= MATE_BOUND && MATE_SCORE - score.abs() <= i32::from(depth) {
                 break;
+            }
+        }
+        if worker.id == 0 && completed == 0 {
+            if let Some((mv, mate)) = emergency::select(&mut b, &state.path) {
+                pv.push(mv.uci());
+                if mate {
+                    score = MATE_SCORE - 1;
+                }
             }
         }
     }
@@ -1281,6 +1285,31 @@ mod tests {
         assert_eq!(search_budget(10), 10);
         assert_eq!(search_budget(650), 618);
         assert_eq!(search_budget(10_000), 9960);
+    }
+
+    #[test]
+    fn emergency_mate_respects_limits_and_repetition() -> Result<(), &'static str> {
+        let fen = "6k1/5ppp/8/8/8/8/2P2PPP/R1qB2K1 w - - 99 60";
+        for nodes in [0, 1] {
+            let r = bounded_search(fen, &[], 8, 1000, nodes, None, PlayOptions::default())?;
+            assert_eq!((r.nodes, r.depth), (nodes, 0));
+            assert_eq!(r.pv, ["a1a8"]);
+            assert_eq!(r.score_cp, None);
+            assert_eq!(r.mate_in, Some(1));
+        }
+        let history = [
+            "6k1/5ppp/8/8/8/8/2P2PPP/R1qB2K1 w - - 91 56",
+            "6k1/5ppp/8/8/8/8/2P2PPP/1RqB2K1 b - - 92 56",
+            "6k1/5ppp/8/8/8/8/2Pq1PPP/1R1B2K1 w - - 93 57",
+            "6k1/5ppp/8/8/8/8/2Pq1PPP/R2B2K1 b - - 94 57",
+            "6k1/5ppp/8/8/8/8/2P2PPP/R1qB2K1 w - - 95 58",
+            "6k1/5ppp/8/8/8/8/2P2PPP/1RqB2K1 b - - 96 58",
+            "6k1/5ppp/8/8/8/8/2Pq1PPP/1R1B2K1 w - - 97 59",
+            "6k1/5ppp/8/8/8/8/2Pq1PPP/R2B2K1 b - - 98 59",
+        ];
+        let r = bounded_search(fen, &history, 8, 1000, 0, None, PlayOptions::default())?;
+        assert_eq!((r.score_cp, r.best_move), (Some(0), None));
+        Ok(())
     }
 
     #[test]
