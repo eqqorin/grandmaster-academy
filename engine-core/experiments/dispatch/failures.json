@@ -1,0 +1,26 @@
+[
+  {
+    "round": 1,
+    "ply": 91,
+    "nodes": 0,
+    "depth": 0,
+    "elapsed_ms": 377.7,
+    "fen": "2r3k1/p5pp/R3p3/1P1qPp2/3r4/2p2NPP/2Q2PK1/8 w - - 0 46",
+    "played": "Rxa7",
+    "original": "g4",
+    "expired": "Rxa7",
+    "reproduced": true,
+    "moves": [
+      "Rd6",
+      "Rd6",
+      "Rd6"
+    ],
+    "reference": "Rxe6",
+    "scores": {
+      "Rd6": -746,
+      "Rxa7": -933,
+      "Rxe6": -861,
+      "g4": -1304
+    }
+  }
+]

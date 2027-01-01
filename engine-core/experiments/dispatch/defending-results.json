@@ -1,0 +1,109 @@
+{
+  "benchmark": {
+    "10000": {
+      "before": 1154,
+      "after": 1154,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    },
+    "20000": {
+      "before": 1167,
+      "after": 1167,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    }
+  },
+  "drills_unchanged": true,
+  "delays": [
+    {
+      "round": 6,
+      "budget": 43840,
+      "used": 43840,
+      "depth": 5,
+      "prior": "Rh7",
+      "now": "Rh7",
+      "safe": false,
+      "estimated": -1854,
+      "forced": -4998
+    },
+    {
+      "round": 6,
+      "budget": 150000,
+      "used": 50123,
+      "depth": 6,
+      "prior": "Ra7",
+      "now": "Ra7",
+      "safe": true,
+      "estimated": -4997,
+      "forced": -4997
+    },
+    {
+      "round": 6,
+      "budget": 600000,
+      "used": 50123,
+      "depth": 6,
+      "prior": "Ra7",
+      "now": "Ra7",
+      "safe": true,
+      "estimated": -4997,
+      "forced": -4997
+    },
+    {
+      "round": 6,
+      "budget": 2400000,
+      "used": 50123,
+      "depth": 6,
+      "prior": "Ra7",
+      "now": "Ra7",
+      "safe": true,
+      "estimated": -4997,
+      "forced": -4997
+    },
+    {
+      "round": 8,
+      "budget": 27535,
+      "used": 27535,
+      "depth": 7,
+      "prior": "Bf1",
+      "now": "Bg6",
+      "safe": true,
+      "estimated": -1262,
+      "forced": -4996
+    },
+    {
+      "round": 8,
+      "budget": 150000,
+      "used": 150000,
+      "depth": 7,
+      "prior": "Bf1",
+      "now": "Bg6",
+      "safe": true,
+      "estimated": -1262,
+      "forced": -4996
+    },
+    {
+      "round": 8,
+      "budget": 600000,
+      "used": 442127,
+      "depth": 8,
+      "prior": "Bf1",
+      "now": "Bg6",
+      "safe": true,
+      "estimated": -4996,
+      "forced": -4996
+    },
+    {
+      "round": 8,
+      "budget": 2400000,
+      "used": 442127,
+      "depth": 8,
+      "prior": "Bf1",
+      "now": "Bg6",
+      "safe": true,
+      "estimated": -4996,
+      "forced": -4996
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "d0748d289f6cc82f0209f184ec4b7535dcf4f3a5c29e6b15f532c4b46f9b1974",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "source": "38449acb0a50dd95d92651d05524e11bc318ef7b5db9fe6dc35355e4514f5069",
+  "rows": [
+    {
+      "event": {
+        "round": 1,
+        "ply": 21,
+        "fen": "r1b2rk1/pp3ppp/4pn2/n1qp4/8/2P2NP1/P1QPPPBP/RN2K2R w KQ - 2 11",
+        "trial": "d4",
+        "reference": "O-O"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240016,
+        "depth": 18,
+        "choice": "O-O",
+        "score": -34,
+        "pv": "11. O-O Bd7"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "d4",
+            "score": -29,
+            "pv": "11. d4 Qc7 12. Nbd2 b6 13. Ne5 Ba6 14. Rc1 Nc4"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "d4",
+            "score": -37,
+            "pv": "11. d4 Qc7 12. Nbd2 b6 13. O-O Bb7 14. Rfe1 Rad8"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "d4",
+            "score": -45,
+            "pv": "11. d4 Qc7 12. O-O Nc4 13. Nbd2 Nxd2 14. Nxd2 Bd7"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "O-O",
+            "score": -39,
+            "pv": "11. O-O b6 12. d4 Qc7 13. Nbd2 Bb7 14. Rfe1 Rac8"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240000,
+          "depth": 19,
+          "choice": "O-O",
+          "score": -27,
+          "pv": "11. O-O Bd7"
+        },
+        {
+          "requested": 240000,
+          "used": 240162,
+          "depth": 19,
+          "choice": "d4",
+          "score": -65,
+          "pv": "11. d4 Qe7"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 2,
+        "ply": 17,
+        "fen": "r3kbnr/2pbqppp/2p5/p3p3/Q3P3/2P1B3/PP3PPP/RN2K1NR w KQkq - 2 9",
+        "trial": "Nf3",
+        "reference": "Nd2"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240192,
+        "depth": 16,
+        "choice": "Nf3",
+        "score": -5,
+        "pv": "9. Nf3 Qe6"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Nd2",
+            "score": -1,
+            "pv": "9. Nd2 Nf6 10. Rd1 c5 11. Qc2 Ng4 12. Nf1 Nxe3"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 13,
+            "choice": "Nd2",
+            "score": 30,
+            "pv": "9. Nd2 Nf6 10. Rd1 c5 11. Qc2 a4 12. Ngf3 a3"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Nf3",
+            "score": 39,
+            "pv": "9. Nf3 c5 10. Qc2 Nf6 11. O-O O-O-O 12. Rd1 Bc6"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "Nf3",
+            "score": 44,
+            "pv": "9. Nf3 c5 10. Qc2 Nf6 11. O-O Rd8 12. Nbd2 Bb5"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240273,
+          "depth": 19,
+          "choice": "Nd2",
+          "score": -10,
+          "pv": "9. Nd2 Nf6 10. h3 Qe6 11. Ne2 c5 12. Qc2 Bd6"
+        },
+        {
+          "requested": 240000,
+          "used": 240175,
+          "depth": 17,
+          "choice": "Nf3",
+          "score": -9,
+          "pv": "9. Nf3 Qe6 10. Qc2 Ne7 11. h4 a4 12. Nbd2 h6"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 3,
+        "ply": 17,
+        "fen": "r1bqkb1r/p2n1ppp/4p3/1pppP3/Bn6/P1P3Q1/1P1P1PPP/RNB1K1NR w KQkq - 0 9",
+        "trial": "axb4",
+        "reference": "Bd1"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240025,
+        "depth": 15,
+        "choice": "axb4",
+        "score": -42,
+        "pv": "9. axb4 bxa4"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 11,
+            "choice": "axb4",
+            "score": 11,
+            "pv": "9. axb4 bxa4 10. d4 cxb4 11. cxb4 Bxb4+ 12. Nc3 Bxc3+"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 13,
+            "choice": "axb4",
+            "score": 35,
+            "pv": "9. axb4 bxa4 10. d4 cxb4 11. cxb4 Rb8 12. Rxa4 Rxb4"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "axb4",
+            "score": 3,
+            "pv": "9. axb4 bxa4 10. Rxa4 cxb4 11. d4 a5 12. cxb4 Bxb4+"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 13,
+            "choice": "axb4",
+            "score": 21,
+            "pv": "9. axb4 bxa4 10. d4 cxb4 11. cxb4 Qb6 12. Nf3 Qxb4+"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240032,
+          "depth": 17,
+          "choice": "Bd1",
+          "score": -33,
+          "pv": "9. Bd1 Nc6"
+        },
+        {
+          "requested": 240000,
+          "used": 240233,
+          "depth": 17,
+          "choice": "axb4",
+          "score": -81,
+          "pv": "9. axb4 bxa4"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 4,
+        "ply": 17,
+        "fen": "r1b1kb1r/1pq2ppp/p1n2n2/2ppp3/P2P4/2PBPN1P/1P1N1PP1/R1BQK2R w KQkq - 0 9",
+        "trial": "Nxe5",
+        "reference": "dxe5"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240107,
+        "depth": 19,
+        "choice": "dxe5",
+        "score": 10,
+        "pv": "9. dxe5 Nxe5"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Nxe5",
+            "score": 13,
+            "pv": "9. Nxe5 Nxe5 10. dxe5 Qxe5 11. Nf3 Qc7 12. a5 c4"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 13,
+            "choice": "Nxe5",
+            "score": 17,
+            "pv": "9. Nxe5 Nxe5 10. dxe5 Qxe5 11. a5 Qc7 12. O-O c4"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 11,
+            "choice": "Nxe5",
+            "score": 36,
+            "pv": "9. Nxe5 Nxe5 10. dxe5 Qxe5 11. O-O Be7 12. Nf3 Qc7"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 13,
+            "choice": "Nxe5",
+            "score": 24,
+            "pv": "9. Nxe5 Nxe5 10. dxe5 Qxe5 11. O-O c4 12. Bc2 Be7"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240068,
+          "depth": 20,
+          "choice": "Nxe5",
+          "score": 18,
+          "pv": "9. Nxe5 Nxe5 10. dxe5 Qxe5 11. c4 Be7 12. Qc2 O-O"
+        },
+        {
+          "requested": 240000,
+          "used": 240294,
+          "depth": 19,
+          "choice": "dxe5",
+          "score": 24,
+          "pv": "9. dxe5 Nxe5 10. Nxe5 Qxe5 11. c4 Be7 12. Nf3 Qh5"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 5,
+        "ply": 17,
+        "fen": "rnbqk2r/1p1pbppp/2p2n2/p7/2PP4/2N5/PP2QPPP/R1B1KBNR w KQkq - 3 9",
+        "trial": "Nf3",
+        "reference": "Qc2"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240332,
+        "depth": 19,
+        "choice": "Qc2",
+        "score": -1,
+        "pv": "9. Qc2 d5"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 9,
+            "choice": "Bf4",
+            "score": 10,
+            "pv": "9. Bf4 d5 10. Nf3 dxc4 11. Qxc4 O-O 12. Bd3 Be6"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 11,
+            "choice": "d5",
+            "score": 14,
+            "pv": "9. d5 d6 10. Nf3 O-O 11. Be3 Ng4 12. Bf4 Re8"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Nf3",
+            "score": -16,
+            "pv": "9. Nf3 O-O 10. Qc2 d5 11. cxd5 cxd5 12. Bd3 Nc6"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "Nf3",
+            "score": -13,
+            "pv": "9. Nf3 O-O 10. Qc2 d5 11. cxd5 cxd5 12. Bb5 Na6"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240048,
+          "depth": 18,
+          "choice": "Bf4",
+          "score": -45,
+          "pv": "9. Bf4 d5"
+        },
+        {
+          "requested": 240000,
+          "used": 240217,
+          "depth": 21,
+          "choice": "Nf3",
+          "score": -2,
+          "pv": "9. Nf3 O-O"
+        },
+        {
+          "requested": 240000,
+          "used": 240190,
+          "depth": 20,
+          "choice": "Qc2",
+          "score": 3,
+          "pv": "9. Qc2 d5 10. cxd5 Nxd5 11. a3 Nxc3 12. bxc3 Qd5"
+        },
+        {
+          "requested": 240000,
+          "used": 240062,
+          "depth": 19,
+          "choice": "d5",
+          "score": -43,
+          "pv": "9. d5 O-O 10. Nf3 b5 11. cxb5 cxb5 12. Qd1 b4"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 6,
+        "ply": 17,
+        "fen": "r1b1kb1r/pp2pp1p/1qn4p/2ppP3/3P4/2P2P2/PP1NN1PP/R2QKB1R w KQkq - 3 9",
+        "trial": "Qb3",
+        "reference": "dxc5"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240275,
+        "depth": 19,
+        "choice": "dxc5",
+        "score": 25,
+        "pv": "9. dxc5 Qxb2"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Qb3",
+            "score": -15,
+            "pv": "9. Qb3 Bg7 10. Qxd5 Be6 11. Qe4 Rd8 12. Nf4 Qxb2"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 11,
+            "choice": "Qb3",
+            "score": -15,
+            "pv": "9. Qb3 Bg7 10. Qxd5 Be6 11. Qe4 Rd8 12. Nf4 Qxb2"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 9,
+            "choice": "Qb3",
+            "score": -12,
+            "pv": "9. Qb3 Be6 10. Qxb6 axb6 11. dxc5 bxc5 12. Nf4 Nxe5"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 11,
+            "choice": "Qb3",
+            "score": -16,
+            "pv": "9. Qb3 Be6 10. Qxb6 axb6 11. dxc5 bxc5 12. Nf4 Bg7"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240154,
+          "depth": 19,
+          "choice": "Qb3",
+          "score": -5,
+          "pv": "9. Qb3 cxd4"
+        },
+        {
+          "requested": 240000,
+          "used": 240104,
+          "depth": 16,
+          "choice": "dxc5",
+          "score": 22,
+          "pv": "9. dxc5 Qxb2"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 7,
+        "ply": 17,
+        "fen": "r1bqk2r/ppp2pbp/2n2np1/4p3/Q1pP4/P1N1P2P/1P2BPP1/R1B1K1NR w KQkq - 0 9",
+        "trial": "Nf3",
+        "reference": "dxe5"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240221,
+        "depth": 17,
+        "choice": "dxe5",
+        "score": -18,
+        "pv": "9. dxe5 Nd5"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 9,
+            "choice": "Nf3",
+            "score": -5,
+            "pv": "9. Nf3 exd4 10. exd4 O-O 11. Be3 Bd7 12. Qxc4 Be6"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "Nf3",
+            "score": -3,
+            "pv": "9. Nf3 exd4 10. Nxd4 Bd7 11. Qxc4 O-O 12. Nxc6 Bxc6"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Nf3",
+            "score": -14,
+            "pv": "9. Nf3 exd4 10. Nxd4 Bd7 11. Qxc4 Nxd4 12. Qxd4 O-O"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "Nf3",
+            "score": -21,
+            "pv": "9. Nf3 exd4 10. Nxd4 Bd7 11. Qxc4 Nxd4 12. Qxd4 O-O"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240063,
+          "depth": 19,
+          "choice": "Nf3",
+          "score": -41,
+          "pv": "9. Nf3 exd4 10. exd4 O-O 11. Be3 Ne7 12. Bxc4 Nfd5"
+        },
+        {
+          "requested": 240000,
+          "used": 240257,
+          "depth": 18,
+          "choice": "dxe5",
+          "score": -8,
+          "pv": "9. dxe5 Nd7"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 8,
+        "ply": 17,
+        "fen": "r1bqk2r/1p2ppbp/p1n2np1/2p3B1/8/2P1PN2/PP1NBPPP/R2QK2R w KQkq - 2 9",
+        "trial": "Nb3",
+        "reference": "Qc2"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240088,
+        "depth": 18,
+        "choice": "Bxf6",
+        "score": 32,
+        "pv": "9. Bxf6 Bxf6"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Bxf6",
+            "score": 34,
+            "pv": "9. Bxf6 Bxf6 10. Ne4 O-O 11. Nxc5 b5 12. O-O Qc7"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 10,
+            "choice": "Bxf6",
+            "score": 34,
+            "pv": "9. Bxf6 Bxf6 10. Ne4 O-O 11. Nxc5 b5 12. O-O Qc7"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Bxf6",
+            "score": 3,
+            "pv": "9. Bxf6 exf6 10. Ne4 O-O 11. Qxd8 Rxd8 12. Rd1 Bf5"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "Nb3",
+            "score": 22,
+            "pv": "9. Nb3 Qb6 10. Bxf6 Bxf6 11. Qd5 c4 12. Qc5 Qc7"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240348,
+          "depth": 17,
+          "choice": "Bxf6",
+          "score": 24,
+          "pv": "9. Bxf6 Bxf6"
+        },
+        {
+          "requested": 240000,
+          "used": 240095,
+          "depth": 18,
+          "choice": "Nb3",
+          "score": 9,
+          "pv": "9. Nb3 Ne4"
+        },
+        {
+          "requested": 240000,
+          "used": 240019,
+          "depth": 17,
+          "choice": "Qc2",
+          "score": 1,
+          "pv": "9. Qc2 h6 10. Bh4 O-O 11. O-O Bf5 12. e4 Be6"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 9,
+        "ply": 20,
+        "fen": "r1bq1rk1/pp2bppp/2n5/2pn4/3P4/2N2NP1/PP3PBP/R1BQ1RK1 b - - 0 10",
+        "trial": "Bg4",
+        "reference": "Be6"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240082,
+        "depth": 18,
+        "choice": "Be6",
+        "score": 2,
+        "pv": "10...Be6 11. Nxd5"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 9,
+            "choice": "cxd4",
+            "score": 7,
+            "pv": "10...cxd4 11. Nxd4 Nxc3 12. bxc3 Nxd4 13. cxd4 Qb6 14. Re1"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "Be6",
+            "score": 19,
+            "pv": "10...Be6 11. Re1 cxd4 12. Nxd4 Nxc3 13. bxc3 Nxd4 14. cxd4"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Be6",
+            "score": 5,
+            "pv": "10...Be6 11. Nxd5 Bxd5 12. dxc5 Bxc5 13. Bg5 Qa5 14. Rc1"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "Be6",
+            "score": 6,
+            "pv": "10...Be6 11. Re1 Rc8 12. Nxd5 Bxd5 13. Bh3 f5 14. Bf4"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240200,
+          "depth": 20,
+          "choice": "Be6",
+          "score": 8,
+          "pv": "10...Be6 11. Nxd5 Bxd5 12. dxc5 Bxc5 13. a3 Re8 14. b4"
+        },
+        {
+          "requested": 240000,
+          "used": 240089,
+          "depth": 19,
+          "choice": "Bg4",
+          "score": -5,
+          "pv": "10...Bg4 11. Qb3 Ndb4 12. dxc5 Bxc5 13. Bg5 Qd3 14. Na4"
+        },
+        {
+          "requested": 240000,
+          "used": 240080,
+          "depth": 19,
+          "choice": "cxd4",
+          "score": -20,
+          "pv": "10...cxd4 11. Nxd4"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 10,
+        "ply": 18,
+        "fen": "r1b2rk1/ppq1pp1p/2np1npb/2p5/2P5/PPN1PN2/3PBPPP/R1BQ1RK1 b - - 2 9",
+        "trial": "Bf5",
+        "reference": "Rd8"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240249,
+        "depth": 18,
+        "choice": "e5",
+        "score": -34,
+        "pv": "9...e5 10. d3"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 9,
+            "choice": "e5",
+            "score": -22,
+            "pv": "9...e5 10. Nd5 Qd8 11. d3 Bg7 12. e4 h6 13. Be3"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 11,
+            "choice": "e5",
+            "score": -18,
+            "pv": "9...e5 10. d4 e4 11. Nd2 cxd4 12. Ndxe4 Nxe4 13. Nxe4"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "Bf5",
+            "score": -2,
+            "pv": "9...Bf5 10. d4 Bg7 11. Nh4 Bd7 12. Nd5 Qd8 13. Nf3"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 11,
+            "choice": "Bg7",
+            "score": -6,
+            "pv": "9...Bg7 10. Bb2 a6 11. d4 cxd4 12. exd4 Bf5 13. Nd5"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240119,
+          "depth": 18,
+          "choice": "Bf5",
+          "score": -53,
+          "pv": "9...Bf5 10. d4 e6 11. Bb2 Bg7 12. h3 Ne4 13. Nb5"
+        },
+        {
+          "requested": 240000,
+          "used": 240181,
+          "depth": 18,
+          "choice": "Bg7",
+          "score": -23,
+          "pv": "9...Bg7 10. Bb2"
+        },
+        {
+          "requested": 240000,
+          "used": 240160,
+          "depth": 18,
+          "choice": "Rd8",
+          "score": -78,
+          "pv": "9...Rd8 10. d4"
+        },
+        {
+          "requested": 240000,
+          "used": 240209,
+          "depth": 17,
+          "choice": "e5",
+          "score": -37,
+          "pv": "9...e5 10. d3"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 11,
+        "ply": 18,
+        "fen": "r1b1k2r/pppnqppp/3b1n2/4p3/2N1P3/3BB3/PPP2PPP/RN1Q1RK1 b kq - 10 9",
+        "trial": "Nc5",
+        "reference": "Bc5"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240066,
+        "depth": 18,
+        "choice": "Bc5",
+        "score": -19,
+        "pv": "9...Bc5 10. Qf3"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 11,
+            "choice": "Nc5",
+            "score": -32,
+            "pv": "9...Nc5 10. Nxd6+ cxd6 11. Nc3 O-O 12. Bxc5 dxc5 13. Re1"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "O-O",
+            "score": -36,
+            "pv": "9...O-O 10. Nxd6 Qxd6 11. Nc3 Nc5 12. Nb5 Qc6 13. Bxc5"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 10,
+            "choice": "O-O",
+            "score": -43,
+            "pv": "9...O-O 10. Nxd6 Qxd6 11. Nc3 Nc5 12. Nb5 Qe7 13. Bxc5"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 12,
+            "choice": "O-O",
+            "score": -43,
+            "pv": "9...O-O 10. Nc3 Nc5 11. Bg5 c6 12. Qf3 Nxd3 13. Bxf6"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240010,
+          "depth": 20,
+          "choice": "Bc5",
+          "score": -17,
+          "pv": "9...Bc5 10. Qf3 O-O 11. Rd1 Nb6 12. Bxc5 Qxc5 13. Qe3"
+        },
+        {
+          "requested": 240000,
+          "used": 240117,
+          "depth": 19,
+          "choice": "Nc5",
+          "score": -44,
+          "pv": "9...Nc5 10. Nxd6+ Qxd6 11. Bb5+ Bd7 12. Bxd7+ Ncxd7 13. f3"
+        },
+        {
+          "requested": 240000,
+          "used": 240196,
+          "depth": 20,
+          "choice": "O-O",
+          "score": -83,
+          "pv": "9...O-O 10. Nxd6 Qxd6 11. f3 Nc5 12. Bc4 Qe7 13. Qd2"
+        }
+      ]
+    },
+    {
+      "event": {
+        "round": 12,
+        "ply": 17,
+        "fen": "r2qk2r/ppp2ppp/2n5/3pP3/1bP3b1/4PN2/PP1N1PPP/R2QKB1R w KQkq - 1 9",
+        "trial": "Be2",
+        "reference": "a3"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240009,
+        "depth": 20,
+        "choice": "a3",
+        "score": 29,
+        "pv": "9. a3 Bxd2+"
+      },
+      "probes": [
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 8,
+            "choice": "Be2",
+            "score": -39,
+            "pv": "9. Be2 dxc4 10. O-O c3 11. bxc3 Bxc3 12. Rc1 Bxd2"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 10,
+            "choice": "a3",
+            "score": -29,
+            "pv": "9. a3 Bxd2+ 10. Qxd2 Bxf3 11. gxf3 dxc4 12. Qc3 Qd5"
+          }
+        ],
+        [
+          {
+            "requested": 150000,
+            "used": 150000,
+            "depth": 9,
+            "choice": "Be2",
+            "score": 7,
+            "pv": "9. Be2 Bxf3 10. Bxf3 Nxe5 11. cxd5 c6 12. dxc6 Nxf3+"
+          },
+          {
+            "requested": 600000,
+            "used": 600000,
+            "depth": 10,
+            "choice": "a3",
+            "score": -43,
+            "pv": "9. a3 Bxd2+ 10. Qxd2 Bxf3 11. gxf3 Nxe5 12. Qxd5 Qxd5"
+          }
+        ]
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240019,
+          "depth": 20,
+          "choice": "Be2",
+          "score": 15,
+          "pv": "9. Be2 dxc4"
+        },
+        {
+          "requested": 240000,
+          "used": 240115,
+          "depth": 19,
+          "choice": "a3",
+          "score": 24,
+          "pv": "9. a3 Bxd2+"
+        }
+      ]
+    }
+  ]
+}
