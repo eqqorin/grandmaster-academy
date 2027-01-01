@@ -82,3 +82,21 @@ test('one-ply pawn endings preserve the only win and the only drawing defense', 
     assert.equal(result.mateIn, null);
   }
 });
+
+test('private search memory is isolated across requests and generation wrap', () => {
+  const signature = () => {
+    const {bestMove, depth, nodes, pv, scoreCp, mateIn} =
+      search_position(DEFAULT_POSITION, [], 3, 0);
+    assert.equal(depth, 3);
+    return {bestMove, depth, nodes, pv, scoreCp, mateIn};
+  };
+  const fresh = signature();
+  const checked = '7k/8/8/3pP3/4K3/8/8/8 w - d6 0 1';
+  for (let i = 1; i <= 512; i++) {
+    if (i % 64 === 0 || i === 1) {
+      assert.deepEqual(signature(), fresh);
+    } else {
+      assert.equal(search_position(checked, [], 1, 0).depth, 1);
+    }
+  }
+});

@@ -351,14 +351,8 @@ impl<'a> Search<'a> {
             if let Some(model) = net {
                 // Seed quiet ordering once, without injecting the starter
                 // model's noisy material estimates into leaf scores.
-                let mut board = *b;
-                board.legal_moves(|mv| {
-                    if mv.promote == 0 && victim(b, mv).is_none() {
-                        let mut child = *b;
-                        let _ = child.make_move(mv);
-                        self.history[b.side][mv.code() as usize] =
-                            -model.evaluate(&child).clamp(-80, 80);
-                    }
+                model.quiet_scores(b, |mv, score| {
+                    self.history[b.side][mv.code() as usize] = -score.clamp(-80, 80);
                 });
             }
         } else {
@@ -632,9 +626,14 @@ impl<'a> Search<'a> {
         self.frames[ply].quiets.clear();
         let mut legal = 0usize;
         let mut quiet_checks = None;
+        let risk = b.possible_pins(check);
+        let evasions = if check { b.evasion_targets() } else { u64::MAX };
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
             let mv = candidate.mv;
+            if mv.kind != K && evasions & (1 << mv.to) == 0 {
+                continue;
+            }
             let advanced = mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 });
             let trim = selective
                 && depth <= 3
@@ -652,7 +651,9 @@ impl<'a> Search<'a> {
                 continue;
             }
             let undo = self.nnue.make_move(b, mv);
-            if b.checked(1 - b.side) || (trim && !b.in_check()) {
+            if ((mv.kind == K || risk & (1 << mv.from) != 0) && b.checked(1 - b.side))
+                || (trim && !b.in_check())
+            {
                 self.nnue.unmake_move(b, undo);
                 continue;
             }
@@ -746,13 +747,18 @@ impl<'a> Search<'a> {
         }
         // In check all evasions (including quiet interpositions) are mandatory.
         self.order(b, ply, 0, !check);
+        let risk = b.possible_pins(check);
+        let evasions = if check { b.evasion_targets() } else { u64::MAX };
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
             let mv = candidate.mv;
+            if mv.kind != K && evasions & (1 << mv.to) == 0 {
+                continue;
+            }
             let undo = self.nnue.make_move(b, mv);
             // SEE measures material only. Preserve checking sacrifices,
             // promotions and all check evasions.
-            if b.checked(1 - b.side)
+            if ((mv.kind == K || risk & (1 << mv.from) != 0) && b.checked(1 - b.side))
                 || (!check && candidate.losing && mv.promote == 0 && !b.in_check())
             {
                 self.nnue.unmake_move(b, undo);

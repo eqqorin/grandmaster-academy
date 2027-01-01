@@ -1,3 +1,4 @@
+mod evasions;
 mod swaps;
 use crate::{board::*, Move};
 
@@ -64,6 +65,20 @@ static RAYS: [[u64; 64]; 8] = {
         d += 1;
     }
     rays
+};
+// Squares that cannot be pinned to a king on i by a sliding piece.
+static OFF_RAYS: [u64; 64] = {
+    let mut result = [u64::MAX; 64];
+    let mut i = 0;
+    while i < 64 {
+        let mut dir = 0;
+        while dir < 8 {
+            result[i] &= !RAYS[dir][i];
+            dir += 1;
+        }
+        i += 1;
+    }
+    result
 };
 // Opposite rays share one subtraction.
 // The first set bit on the high ray stops the borrow from the low ray.
@@ -203,14 +218,7 @@ impl Board {
         } else {
             empty << 8
         };
-        let mut pawns = available & us[P];
-        if pawns == 0 {
-            return false;
-        }
-        for ray in &RAYS {
-            pawns &= !ray[k];
-        }
-        pawns != 0
+        available & us[P] & OFF_RAYS[k] != 0
     }
 
     pub(crate) fn generate(&self, tactical: bool, mut emit: impl FnMut(Move)) {
