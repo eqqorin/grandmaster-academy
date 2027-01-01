@@ -14,9 +14,9 @@ from confirm import normal
 from replay import record, run, validate_search
 
 
-def internal(prior,trial):
+def internal(prior,trial,sample):
     cfg = Namespace(binaries=[trial,prior],full_reference=False,limit=chess.engine.Limit(nodes=10000))
-    starts = [(i,board(r)) for i,r in enumerate(json.loads((HERE/'positions.json').read_text())) if i>=48]
+    starts = [(i,board(r)) for i,r in enumerate(json.loads((HERE/sample).read_text())) if i>=48]
     if len(starts)!=16:
         raise ValueError('Unexpected opening count')
     pgn,rows = [],[]
@@ -50,13 +50,13 @@ if __name__ == '__main__':
     prior,trial,sf = [Path(p).resolve() for p in sys.argv[2:]]
     if digest(sf) != STOCKFISH or digest(prior)==digest(trial):
         raise ValueError('Unexpected binaries')
-    if mode=='internal':
-        pgn,data = internal(prior,trial)
+    if mode in ('internal','followup'):
+        pgn,data = internal(prior,trial,'positions.json' if mode=='internal' else 'extra.json')
         paths = [trial,prior]
-    elif mode=='training':
+    elif mode in ('training','retry'):
         pgn,data = training(prior,trial,sf)
         paths = [prior,trial,sf]
-    elif mode=='normal':
+    elif mode in ('normal','unseeded'):
         pgn,games,settings = normal(trial,sf)
         data = dict(games=games,settings=settings)
         paths = [trial,sf]

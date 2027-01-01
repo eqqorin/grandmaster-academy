@@ -548,3 +548,47 @@ fn central_pawn_search_restores_both_drivers_without_allocating() -> Result<(), 
     }
     Ok(())
 }
+
+#[cfg(feature = "opening-center")]
+#[test]
+fn bishop_chase_extends_and_restores_the_line_on_cancellation() -> Result<(), &'static str> {
+    let (mut board, path, _) = position(
+        "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR w KQkq - 0 5",
+        &[],
+    )?;
+    let initial = board;
+    for multi in [false, true] {
+        let mut roots = Roots::new(&mut board);
+        let idx = roots
+            .moves
+            .iter()
+            .position(|mv| mv.matches_uci("g2g4"))
+            .ok_or("missing chase")?;
+        roots.moves.swap(0, idx);
+        let mut search = Search::new(path.clone(), f64::INFINITY, 1, None, Table::new());
+        search.init_evaluation(&board);
+        without_allocating(|| search.order(&board, 0, 0, false));
+        let chase = search.frames[0]
+            .moves
+            .iter()
+            .find(|item| item.mv().matches_uci("g2g4"))
+            .ok_or("missing ordered move")?;
+        assert_ne!(chase.flags & Candidate::CHASE, 0);
+        assert_eq!(chase.priority, 350_000);
+        for budget in [1, 100_000] {
+            search.limit = search.nodes + budget;
+            let result = without_allocating(|| {
+                if multi {
+                    search.root_iteration(&mut board, 2, &mut roots)
+                } else {
+                    search.iteration(&mut board, 2, 0).map(|_| ())
+                }
+            });
+            assert_eq!(result.is_some(), budget > 1);
+            assert_eq!(board, initial);
+            assert_eq!(search.path, path);
+            assert_eq!(search.extensions, 0);
+        }
+    }
+    Ok(())
+}

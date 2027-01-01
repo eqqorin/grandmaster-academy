@@ -105,6 +105,8 @@ struct Candidate {
 impl Candidate {
     const QUIET: u8 = 1;
     const LOSING: u8 = 2;
+    #[cfg(feature = "opening-center")]
+    const CHASE: u8 = 4;
 
     #[inline(always)]
     fn new(mv: Move, priority: i32, quiet: bool, losing: bool) -> Self {
@@ -605,12 +607,17 @@ impl<'a> Search<'a> {
         let result = (|| {
             for (&mv, line) in roots.moves.iter().zip(&mut roots.lines) {
                 let quiet = b.occupied() & (1 << mv.to) == 0;
+                #[cfg(feature = "opening-center")]
+                let chase =
+                    self.center_root && quiet && center::chase(b, mv) && victim(b, mv).is_none();
+                #[cfg(not(feature = "opening-center"))]
+                let chase = false;
                 let undo = self.nnue.make_move(b, mv);
                 #[cfg(feature = "reply-ordering")]
                 {
                     self.frames[1].previous = Some(reply_context(mv));
                 }
-                let extension = if quiet && coordination::rescue(b, mv, forked) {
+                let extension = if chase || (quiet && coordination::rescue(b, mv, forked)) {
                     2
                 } else {
                     u8::from(self.extend_discovery(mv))
@@ -668,6 +675,10 @@ impl<'a> Search<'a> {
             debug_assert!(!captures_only || !quiet);
             let code = mv.code();
             let exchange = captured.map_or(0, |v| b.exchange(mv, v));
+            #[cfg(feature = "opening-center")]
+            let chase = self.center_root && quiet && center::chase(b, mv);
+            #[cfg(not(feature = "opening-center"))]
+            let chase = false;
             // A shallow iteration can overvalue delaying a promotion when
             // quiescence adds it beyond the horizon. Search safe queen
             // promotions first at the root so equal scores prefer converting now.
@@ -685,7 +696,7 @@ impl<'a> Search<'a> {
                 band + exchange * 32 + (v * 8 + K - mv.kind) as i32
             } else if mv.promote != 0 {
                 400_000 + mv.promote as i32
-            } else if cfg!(feature = "fork-ordering") && forks::checking_fork(b, mv) {
+            } else if chase || (cfg!(feature = "fork-ordering") && forks::checking_fork(b, mv)) {
                 350_000
             } else if frame.killers[0] == code {
                 300_000
@@ -705,9 +716,13 @@ impl<'a> Search<'a> {
                 };
                 self.history[b.side][code as usize] + bonus + rook_bonus
             };
-            frame
-                .moves
-                .push(Candidate::new(mv, priority, quiet, exchange < 0));
+            let entry = Candidate::new(mv, priority, quiet, exchange < 0);
+            #[cfg(feature = "opening-center")]
+            let entry = Candidate {
+                flags: entry.flags | (u8::from(chase) * Candidate::CHASE),
+                ..entry
+            };
+            frame.moves.push(entry);
         });
         frame.moves.sort_unstable_by_key(|m| -m.priority);
     }
@@ -1008,11 +1023,15 @@ impl<'a> Search<'a> {
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
             let mv = candidate.mv();
+            #[cfg(feature = "opening-center")]
+            let chase = candidate.flags & Candidate::CHASE != 0;
+            #[cfg(not(feature = "opening-center"))]
+            let chase = false;
             let pin = candidate.quiet() && pressure.is_some_and(|p| p.threatens(b, mv));
             let forcing =
                 pin || (mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 }));
             #[cfg(feature = "opening-center")]
-            let forcing = forcing || (self.center_root && center::pawn_tempo(b, mv));
+            let forcing = forcing || chase || (self.center_root && center::pawn_tempo(b, mv));
             let trim = selective
                 && depth <= 3
                 && best > -MATE_BOUND
@@ -1038,7 +1057,9 @@ impl<'a> Search<'a> {
                 && self.extensions < MAX_EXTENSIONS
                 && blockade_race::urgent(b, mv, self.root_minors);
             let rescue = forked != 0 && candidate.quiet() && coordination::rescue(b, mv, forked);
-            let extra = if pin || outside || rescue {
+            // A bishop chase gets the extra reply and follow-up only in
+            // the first three plies. Deeper threats retain full depth.
+            let extra = if pin || outside || rescue || (chase && ply <= 2) {
                 // See the defense and the follow-up. Share the line cap with checks.
                 (MAX_EXTENSIONS - self.extensions).min(2)
             } else if ply == 0 && self.extend_discovery(mv) {

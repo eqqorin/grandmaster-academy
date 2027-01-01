@@ -20,11 +20,11 @@ def grade(engine, b, row, budget):
     return values
 
 
-def heldout(paths,ref):
+def heldout(paths,ref,sample):
     if digest(ref)!=STOCKFISH:
         raise ValueError('Expected Stockfish 19')
     records = []
-    rows = json.loads((HERE/'positions.json').read_text())
+    rows = json.loads((HERE/sample).read_text())
     with ExitStack() as stack:
         a,c,sf = [stack.enter_context(chess.engine.SimpleEngine.popen_uci(str(p.resolve()),timeout=120))
                   for p in [*paths,ref]]
@@ -49,10 +49,10 @@ def heldout(paths,ref):
 if __name__ == '__main__':
     group = sys.argv[1]
     paths = list(map(Path,sys.argv[2:4]))
-    if group=='heldout':
-        report = heldout(paths,Path(sys.argv[4]))
+    if group in ('heldout','extra-review'):
+        report = heldout(paths,Path(sys.argv[4]),'positions.json' if group=='heldout' else 'extra.json')
     else:
-        report = compare(paths,int(group),selector=applies,subset='center')
+        report = compare(paths,int(group.removeprefix('final-')),selector=applies,subset='center')
         if report['other']['signatures_changed'] or sum(report[k]['count'] for k in ['center','other'])!=1279:
             raise ValueError('Search changed outside the stated root condition or incomplete sample')
     (HERE/(group+'.json')).write_text(json.dumps(report,indent=2)+'\n')

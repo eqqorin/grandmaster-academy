@@ -41,9 +41,17 @@ pub(super) fn adjustment(b: &Board) -> i32 {
     space(b, b.side) - space(b, 1 - b.side)
 }
 
-/// Keep central pawn pushes that attack a minor piece out of the
-/// late-move reduction and shallow quiet-pruning paths. The ordinary
-/// legality and cutoff checks still apply. Captures already bypass both.
+/// A second pawn on the same wing can help box a bishop in. The mask
+/// index selects files a/b for queenside pushes and g/h for kingside
+/// pushes. This is a depth hint, not proof that the bishop is trapped.
+#[inline(always)]
+pub(super) fn chase(b: &Board, mv: Move) -> bool {
+    const FLANKS: [u64; 2] = [0x0000_0003_0300_0000, 0x0000_00c0_c000_0000];
+    mv.kind == P
+        && b.pieces[b.side][P] & FLANKS[(mv.to >> 2) & 1] & !(1 << mv.from) != 0
+        && PAWNS[b.side][mv.to] & b.pieces[1 - b.side][B] != 0
+}
+
 #[inline(always)]
 pub(super) fn pawn_tempo(b: &Board, mv: Move) -> bool {
     let them = &b.pieces[1 - b.side];
@@ -128,6 +136,31 @@ mod tests {
             });
             let mv = chosen.ok_or("expected legal move")?;
             assert_eq!(pawn_tempo(&b, mv), expected, "{fen}");
+        }
+        Ok(())
+    }
+    #[test]
+    fn a_bishop_chase_needs_a_second_pawn_on_the_same_wing() -> Result<(), &'static str> {
+        for (fen, token, expected) in [
+            ("4k3/8/8/5b2/7P/8/6P1/4K3 w - - 0 1", "g2g4", true),
+            ("4k3/8/8/5b2/P7/8/6P1/4K3 w - - 0 1", "g2g4", false),
+            ("4k3/8/8/5n2/7P/8/6P1/4K3 w - - 0 1", "g2g4", false),
+            ("4k3/8/5b2/8/6P1/8/8/4K3 w - - 0 1", "g4g5", false),
+            ("4k3/1p6/8/p7/2B5/8/8/4K3 b - - 0 1", "b7b5", true),
+            ("4k3/1p6/8/7p/2B5/8/8/4K3 b - - 0 1", "b7b5", false),
+        ] {
+            let mut b = Board::from_fen(fen)?;
+            let mut chosen = None;
+            b.legal_moves(|mv| {
+                if mv.matches_uci(token) {
+                    chosen = Some(mv);
+                }
+            });
+            assert_eq!(
+                chase(&b, chosen.ok_or("expected legal move")?),
+                expected,
+                "{fen}"
+            );
         }
         Ok(())
     }
