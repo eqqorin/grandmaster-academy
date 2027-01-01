@@ -10,6 +10,7 @@ mod native {
         io::{self, BufRead, Write},
         sync::{
             atomic::{AtomicBool, Ordering},
+            mpsc::{sync_channel, Receiver, SyncSender},
             Arc,
         },
         thread::{self, JoinHandle},
@@ -94,71 +95,131 @@ mod native {
         }
     }
 
-    struct Job {
-        cancel: Arc<AtomicBool>,
-        worker: JoinHandle<UciSession>,
-        infinite: bool,
+    struct Request {
+        pos: Position,
+        bounds: Limits,
+        start: Instant,
+        new_game: bool,
     }
 
-    impl Job {
-        fn start(pos: Position, bounds: Limits, mut game: UciSession) -> Self {
-            let cancel = Arc::new(AtomicBool::new(false));
-            let stop = Arc::clone(&cancel);
-            let infinite = bounds.infinite;
-            let start = Instant::now();
-            let worker = thread::spawn(move || {
-                let history: Vec<_> = pos.history.iter().map(String::as_str).collect();
-                let ms = bounds
-                    .milliseconds
-                    .saturating_sub(start.elapsed().as_millis() as u32);
-                let result = game.search(&pos.fen, &history, bounds.depth, ms, bounds.nodes, &stop);
-                let elapsed = start.elapsed().as_millis();
-                // An infinite search must wait for stop even after a forced mate.
-                while infinite && !stop.load(Ordering::Acquire) {
-                    thread::park();
-                }
-                match result {
-                    Ok(r) => {
-                        let score = match r.mate_in {
-                            Some(m) => format!("mate {m}"),
-                            None => format!("cp {}", r.score_cp.unwrap_or_default()),
-                        };
-                        let line = if r.pv.is_empty() {
-                            String::new()
-                        } else {
-                            format!(" pv {}", r.pv.join(" "))
-                        };
-                        println!(
-                            "info depth {} score {} nodes {} nps {} time {}{}",
-                            r.depth, score, r.nodes, r.nps, elapsed, line
-                        );
-                        println!("bestmove {}", r.best_move.as_deref().unwrap_or("0000"));
+    // Only one request is outstanding. A completion is consumed before the
+    // shared cancellation flag can be reset for a subsequent go.
+    struct Worker {
+        requests: SyncSender<Request>,
+        complete: Receiver<()>,
+        thread: JoinHandle<()>,
+        stop: Arc<AtomicBool>,
+        active: Option<bool>,
+    }
+
+    fn disconnected() -> io::Error {
+        io::Error::other("UCI search worker stopped")
+    }
+
+    impl Worker {
+        fn new() -> io::Result<Self> {
+            let (requests, incoming) = sync_channel::<Request>(1);
+            let (done, complete) = sync_channel(1);
+            let stop = Arc::new(AtomicBool::new(false));
+            let cancel = Arc::clone(&stop);
+            let thread = thread::Builder::new()
+                .name("crownforge".into())
+                .spawn(move || {
+                    let mut game = UciSession::default();
+                    game.new_game();
+                    if done.send(()).is_err() {
+                        return;
                     }
-                    Err(err) => println!("info string {err}\nbestmove 0000"),
-                }
-                let _ = io::stdout().flush();
-                game
-            });
-            Self {
-                cancel,
-                worker,
-                infinite,
-            }
+                    while let Ok(request) = incoming.recv() {
+                        if request.new_game {
+                            game.new_game();
+                        }
+                        Self::search(request, &mut game, &cancel);
+                        if done.send(()).is_err() {
+                            break;
+                        }
+                    }
+                })?;
+            complete.recv().map_err(|_| disconnected())?;
+            Ok(Self {
+                requests,
+                complete,
+                thread,
+                stop,
+                active: None,
+            })
         }
 
-        fn finish(self, interrupt: bool) -> UciSession {
-            if interrupt || self.infinite {
-                self.cancel.store(true, Ordering::Release);
-                self.worker.thread().unpark();
+        fn start(&mut self, pos: &Position, bounds: Limits, new_game: bool) -> io::Result<()> {
+            debug_assert!(self.active.is_none());
+            let start = Instant::now();
+            self.stop.store(false, Ordering::Release);
+            let infinite = bounds.infinite;
+            self.requests
+                .send(Request {
+                    pos: pos.clone(),
+                    bounds,
+                    start,
+                    new_game,
+                })
+                .map_err(|_| disconnected())?;
+            self.active = Some(infinite);
+            Ok(())
+        }
+
+        fn search(request: Request, game: &mut UciSession, stop: &AtomicBool) {
+            let Request {
+                pos, bounds, start, ..
+            } = request;
+            let infinite = bounds.infinite;
+            let history: Vec<_> = pos.history.iter().map(String::as_str).collect();
+            let ms = bounds
+                .milliseconds
+                .saturating_sub(start.elapsed().as_millis() as u32);
+            let result = game.search(&pos.fen, &history, bounds.depth, ms, bounds.nodes, stop);
+            let elapsed = start.elapsed().as_millis();
+            // An infinite search must wait for stop even after a forced mate.
+            while infinite && !stop.load(Ordering::Acquire) {
+                thread::park();
             }
-            self.worker.join().unwrap_or_default()
+            match result {
+                Ok(r) => {
+                    let score = match r.mate_in {
+                        Some(m) => format!("mate {m}"),
+                        None => format!("cp {}", r.score_cp.unwrap_or_default()),
+                    };
+                    let line = if r.pv.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" pv {}", r.pv.join(" "))
+                    };
+                    println!(
+                        "info depth {} score {} nodes {} nps {} time {}{}",
+                        r.depth, score, r.nodes, r.nps, elapsed, line
+                    );
+                    println!("bestmove {}", r.best_move.as_deref().unwrap_or("0000"));
+                }
+                Err(err) => println!("info string {err}\nbestmove 0000"),
+            }
+            let _ = io::stdout().flush();
+        }
+
+        fn finish(&mut self, interrupt: bool) -> io::Result<()> {
+            if let Some(infinite) = self.active.take() {
+                if interrupt || infinite {
+                    self.stop.store(true, Ordering::Release);
+                    self.thread.thread().unpark();
+                }
+                self.complete.recv().map_err(|_| disconnected())?;
+            }
+            Ok(())
         }
     }
 
     pub fn run() -> io::Result<()> {
         let mut current = position(&["startpos"]).map_err(io::Error::other)?;
-        let mut job: Option<Job> = None;
-        let mut game = UciSession::default();
+        let mut worker = Worker::new()?;
+        let mut reset = false;
         for line in io::stdin().lock().lines() {
             let line = line?;
             let words: Vec<_> = line.split_ascii_whitespace().collect();
@@ -166,16 +227,14 @@ mod native {
                 continue;
             };
             if matches!(command, "ucinewgame" | "go" | "stop" | "quit" | "position") {
-                if let Some(active) = job.take() {
-                    game = active.finish(true);
-                }
+                worker.finish(true)?;
             }
             match command {
                 "uci" => println!("id name {ENGINE_ID}\nid author GM Academy\nuciok"),
                 "isready" => println!("readyok"),
                 "ucinewgame" => {
                     current = position(&["startpos"]).map_err(io::Error::other)?;
-                    game = UciSession::default();
+                    reset = true;
                 }
                 "position" => match position(args) {
                     Ok(new) => current = new,
@@ -183,22 +242,17 @@ mod native {
                 },
                 "go" => {
                     let white = current.fen.split_ascii_whitespace().nth(1) == Some("w");
-                    job = Some(Job::start(
-                        current.clone(),
-                        limits(args, white),
-                        std::mem::take(&mut game),
-                    ));
+                    worker.start(&current, limits(args, white), std::mem::take(&mut reset))?;
                 }
-                "quit" => return Ok(()),
+                "quit" => break,
                 _ => {}
             }
             io::stdout().flush()?;
         }
         // A finite search also works with piped input ending at 'go'.
-        if let Some(active) = job {
-            active.finish(false);
-        }
-        Ok(())
+        worker.finish(false)?;
+        drop(worker.requests);
+        worker.thread.join().map_err(|_| disconnected())
     }
 
     #[cfg(test)]

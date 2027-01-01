@@ -174,7 +174,7 @@ pub(crate) struct WorkerConfig<'a> {
     pub id: u8,
     pub shared: bool,
     pub wdl: &'a str,
-    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    #[cfg(not(target_arch = "wasm32"))]
     session: Option<&'a mut UciSession>,
 }
 
@@ -725,6 +725,17 @@ impl<'a> Search<'a> {
             frame.moves.push(entry);
         });
         frame.moves.sort_unstable_by_key(|m| -m.priority);
+    }
+
+    // When no iteration finished, use the normal root order (including SEE
+    // and promotions) without starting a new search or claiming any nodes.
+    fn emergency_move(&mut self, b: &Board) -> Option<Move> {
+        self.order(b, 0, 0, false);
+        self.frames[0].moves.iter().map(|c| c.mv()).find(|&mv| {
+            let mut child = *b;
+            let _ = child.make_move(mv);
+            !child.checked(b.side)
+        })
     }
 
     fn order_evasions(&mut self, b: &Board, ply: usize, hash_move: u16) {
@@ -1506,12 +1517,25 @@ pub fn play(
 #[cfg(not(target_arch = "wasm32"))]
 #[derive(Default)]
 pub struct UciSession {
+    // Always empty of entries when parked, even after cancellation.
+    spare: Option<Table>,
     #[cfg(feature = "uci-hints")]
     previous: Option<Table>,
 }
 
 #[cfg(not(target_arch = "wasm32"))]
 impl UciSession {
+    /// Initialize the network and worker storage before acknowledging readiness.
+    pub fn new_game(&mut self) {
+        let _ = crate::nnue::embedded();
+        LazyLock::force(&REDUCTIONS);
+        self.spare.get_or_insert_with(Table::new);
+        #[cfg(feature = "uci-hints")]
+        {
+            self.previous = None;
+        }
+    }
+
     pub fn search(
         &mut self,
         fen: &str,
@@ -1521,25 +1545,20 @@ impl UciSession {
         nodes: u64,
         stop: &AtomicBool,
     ) -> Result<SearchResult, &'static str> {
-        #[cfg(feature = "uci-hints")]
-        {
-            let worker = WorkerConfig {
-                session: Some(self),
-                ..Default::default()
-            };
-            worker_search(
-                fen,
-                history,
-                depth,
-                ms,
-                nodes,
-                Some(stop),
-                PlayOptions::default(),
-                worker,
-            )
-        }
-        #[cfg(not(feature = "uci-hints"))]
-        search_until(fen, history, depth, ms, nodes, stop)
+        let worker = WorkerConfig {
+            session: Some(self),
+            ..Default::default()
+        };
+        worker_search(
+            fen,
+            history,
+            depth,
+            ms,
+            nodes,
+            Some(stop),
+            PlayOptions::default(),
+            worker,
+        )
     }
 }
 
@@ -1637,9 +1656,14 @@ pub(crate) fn worker_search(
         Table::new()
     };
     #[cfg(not(target_arch = "wasm32"))]
+    let mut session = worker.session;
+    #[cfg(not(target_arch = "wasm32"))]
     let table = {
         debug_assert!(!worker.shared);
-        Table::new()
+        session
+            .as_mut()
+            .and_then(|s| s.spare.take())
+            .unwrap_or_else(Table::new)
     };
     let mut state = Search::new(
         path,
@@ -1648,8 +1672,6 @@ pub(crate) fn worker_search(
         stop,
         table,
     );
-    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
-    let mut session = worker.session;
     #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
     if let Some(memory) = session.as_mut() {
         state.prior = memory.previous.take();
@@ -1723,14 +1745,31 @@ pub(crate) fn worker_search(
     }
     if worker.id != 0 {
         pv.clear();
+    } else if completed == 0 && !pv.is_empty() {
+        if let Some(mv) = state.emergency_move(&b) {
+            pv[0] = mv;
+        }
     }
     let pv: Vec<String> = pv.iter().map(|m| m.uci()).collect();
     let elapsed = (clock::now() - start).max(0.001);
     let mate = score.abs() >= MATE_BOUND;
-    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    #[cfg(not(target_arch = "wasm32"))]
     if let Some(memory) = session {
+        #[cfg(feature = "uci-hints")]
         if completed != 0 {
             memory.previous = Some(state.table);
+            if let Some(mut prior) = state.prior {
+                prior.clear();
+                memory.spare = Some(prior);
+            }
+        } else {
+            state.table.clear();
+            memory.spare = Some(state.table);
+        }
+        #[cfg(not(feature = "uci-hints"))]
+        {
+            state.table.clear();
+            memory.spare = Some(state.table);
         }
     }
     Ok(SearchResult {

@@ -592,3 +592,26 @@ fn bishop_chase_extends_and_restores_the_line_on_cancellation() -> Result<(), &'
     }
     Ok(())
 }
+
+#[test]
+fn emergency_order_and_table_clear_are_allocation_free() -> Result<(), &'static str> {
+    let fen = "4k3/8/8/8/8/5q2/P5P1/4K3 w - - 0 1";
+    let (b, history, _) = position(fen, &[])?;
+    let mut search = Search::new(history, 0.0, 0, None, Table::new());
+    search.init_evaluation(&b);
+    let key = b.zobrist_key();
+    search.table.store(TTEntry {
+        zobrist_key: key,
+        depth: 6,
+        ..Default::default()
+    });
+    let mv = without_allocating(|| {
+        search.table.clear();
+        search.emergency_move(&b)
+    })
+    .ok_or("no emergency move")?;
+    assert!(mv.matches_uci("g2f3"));
+    assert!(search.table.probe(key).is_none());
+    assert_eq!(search.nodes, 0);
+    Ok(())
+}

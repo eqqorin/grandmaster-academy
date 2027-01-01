@@ -147,6 +147,13 @@ impl TranspositionTable {
         Self::Local((0..COUNT).map(|_| Slot::empty()).collect())
     }
 
+    /// Only a native worker with exclusive ownership can recycle local storage.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) fn clear(&mut self) {
+        let Self::Local(slots) = self;
+        slots.fill_with(Slot::empty);
+    }
+
     pub(crate) fn probe(&self, key: u64) -> Option<TTEntry> {
         let data = match self {
             Self::Local(slots) => slots[key as usize & (COUNT - 1)].probe(key),

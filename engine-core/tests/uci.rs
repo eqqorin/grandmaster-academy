@@ -54,3 +54,27 @@ fn ready_and_stop_during_search_then_reuse() {
     assert_eq!(out.matches("bestmove ").count(), 2, "{out}");
     assert!(out.ends_with("bestmove 0000\n"), "{out}");
 }
+
+#[test]
+fn repeated_interrupts_and_new_games_return_one_move_each() -> Result<(), &'static str> {
+    let mut commands = "uci\nisready\n".to_owned();
+    for _ in 0..16 {
+        commands.push_str("position startpos\ngo infinite\nisready\nstop\nucinewgame\n");
+    }
+    commands.push_str("position fen 7k/8/5K2/8/8/8/8/5Q2 w - - 0 1 moves f1g1 h8h7\ngo depth 3\n");
+    let out = run(&commands);
+    assert_eq!(out.matches("readyok").count(), 17);
+    assert_eq!(out.matches("bestmove ").count(), 17);
+    assert!(out.ends_with("bestmove g1g7\n"));
+    for line in out
+        .lines()
+        .filter_map(|line| line.strip_prefix("bestmove "))
+        .take(16)
+    {
+        let mut legal = false;
+        Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")?
+            .legal_moves(|mv| legal |= mv.matches_uci(line));
+        assert!(legal);
+    }
+    Ok(())
+}
