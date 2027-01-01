@@ -165,8 +165,7 @@ struct Search<'a> {
     evaluator: Evaluator,
     #[cfg(feature = "correction-history")]
     corrections: correction::Correction,
-    // Exact distances are comparable within this ending. Keep them out of
-    // heuristic comparisons between unrelated, unsolved pawn races.
+    // Keep solved scores local to roots with one or two pawns against a king.
     pawn_ending: bool,
     table: Table,
     #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]

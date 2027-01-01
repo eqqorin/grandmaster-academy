@@ -1,4 +1,4 @@
-//! Three-piece pawn endings. Bytes are generated from legal transitions at
+//! One or two pawns against a bare king. Bytes are generated from legal transitions at
 //! build time. No runtime initialization, network access or external files.
 use crate::{
     board::{K, P},
@@ -7,9 +7,39 @@ use crate::{
 
 static DISTANCE: &[u8; 24 * 2 * 4096] = include_bytes!(concat!(env!("OUT_DIR"), "/kpk.bin"));
 
+static TWO: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/kppk.bin"));
+
+fn two_pawns(b: &Board, pawns: u64, strong: usize) -> i32 {
+    let flip = 56 * strong;
+    let a = pawns.trailing_zeros() as usize ^ flip;
+    let c = (63 - pawns.leading_zeros() as usize) ^ flip;
+    let high = a.max(c) - 8;
+    let pair = high * (high - 1) / 2 + a.min(c) - 8;
+    let us = b.pieces[strong][K].trailing_zeros() as usize ^ flip;
+    let them = b.pieces[1 - strong][K].trailing_zeros() as usize ^ flip;
+    let defending = b.side != strong;
+    let pos = (pair * 128 + 64 * usize::from(defending) + us) * 2;
+    let row = usize::from(u16::from_le_bytes([TWO[pos], TWO[pos + 1]]));
+    let entry = TWO[1128 * 128 * 2 + 32 * row + them / 2];
+    let distance = (entry >> (4 * (them % 2))) & 15;
+    if distance == 0 || b.half.saturating_add(u32::from(distance)) > 100 {
+        return 0;
+    }
+    let score = 410 + 5 * (a / 8 + c / 8) as i32 - i32::from(distance);
+    if defending {
+        -score
+    } else {
+        score
+    }
+}
+
 pub(crate) fn evaluate(b: &Board) -> Option<i32> {
     let pawns = b.pieces[0][P] | b.pieces[1][P];
-    if pawns == 0 || (b.occ[0] | b.occ[1]).count_ones() != 3 {
+    let count = (b.occ[0] | b.occ[1]).count_ones();
+    if count == 4 && pawns.count_ones() == 2 && (b.pieces[0][P] == 0 || b.pieces[1][P] == 0) {
+        return Some(two_pawns(b, pawns, usize::from(b.pieces[0][P] == 0)));
+    }
+    if pawns == 0 || count != 3 {
         return None;
     }
     let strong = usize::from(b.pieces[0][P] == 0);
@@ -50,7 +80,29 @@ mod tests {
         assert!(score("7k/3P4/8/3K4/8/8/8/8 w - - 99 70") > 0);
         assert_eq!(score("k7/P7/2K5/8/8/8/8/8 w - -"), 0);
         assert_eq!(score("1k6/1P6/8/8/8/8/8/7K w - -"), 0);
-        assert!(evaluate(&Board::from_fen("1k6/1P6/8/8/8/8/7P/7K w - -").unwrap()).is_none());
+        // The distant second pawn wins even though the b-pawn is blocked.
+        assert!(score("1k6/1P6/8/8/8/8/7P/7K w - -") > 0);
+    }
+
+    #[test]
+    fn two_pawn_promotion_and_captures() -> Result<(), &'static str> {
+        // A defending king can blockade both pawns or catch a promotion.
+        assert_eq!(score("1k6/1P6/2K5/1P6/8/8/8/8 w - -"), 0);
+        assert_eq!(score("8/8/8/8/8/P4k2/P7/K7 w - -"), 0);
+        let win = score("8/8/8/8/8/8/PP6/K1k5 w - - 99 70");
+        assert!(win > 0);
+        assert_eq!(win, score("k1K5/pp6/8/8/8/8/8/8 b - - 99 70"));
+        // At the longest delay, one halfmove changes the outcome.
+        assert!(score("8/1P6/Pk6/8/8/8/8/K7 b - - 85 70") < 0);
+        assert_eq!(score("8/1P6/Pk6/8/8/8/8/K7 b - - 86 70"), 0);
+        for fen in [
+            "1k6/1P6/8/8/8/7p/8/7K w - -",
+            "1k6/1P6/8/8/8/8/7R/7K w - -",
+            "1k6/1P6/8/8/8/8/6PP/7K w - -",
+        ] {
+            assert!(evaluate(&Board::from_fen(fen)?).is_none());
+        }
+        Ok(())
     }
 
     #[test]
