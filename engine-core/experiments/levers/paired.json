@@ -1,0 +1,101 @@
+{
+  "levers-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 12,
+    "sign_two_sided": 0.00048828125,
+    "total_points": 0.0,
+    "played_both_colors": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      9,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "levers-default": {
+    "won": 10,
+    "drawn": 3,
+    "lost": 7,
+    "sign_two_sided": 0.629058837890625,
+    "total_points": 24.0,
+    "played_both_colors": [
+      [
+        4,
+        6,
+        10
+      ],
+      [
+        6,
+        6,
+        8
+      ]
+    ],
+    "all_pairs": [
+      1,
+      6,
+      3,
+      4,
+      6
+    ],
+    "fully_searched_pairs": [
+      1,
+      6,
+      3,
+      4,
+      6
+    ]
+  },
+  "levers-parent": {
+    "won": 3,
+    "drawn": 12,
+    "lost": 5,
+    "sign_two_sided": 0.7265625,
+    "total_points": 18.5,
+    "played_both_colors": [
+      [
+        10,
+        3,
+        7
+      ],
+      [
+        7,
+        6,
+        7
+      ]
+    ],
+    "all_pairs": [
+      1,
+      4,
+      12,
+      3,
+      0
+    ],
+    "fully_searched_pairs": [
+      1,
+      4,
+      12,
+      3,
+      0
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Follow-up on pawn contact
+
+This diagnostic follows the [archived reference variations](path.json). It is excluded from the frozen rescue match. Its base is the prior defensive build, isolating a search-only evaluation term without either new ordering change. The case after 18...Nf6 19.f5 motivates a specific question. Does scoring the potential to open pawn cover improve defense against a kingside attack?
+
+Freeze the constants in [contact.rs](contact.rs) before running the follow-up. A queen, a rook, an enemy king on a flank near home, a storming pawn attacking its shelter, and support by a pawn or a rook from behind are all required. Limit the penalty to 80 centipawns at full phase and taper toward the endgame. No lookups of earlier moves. Test blocked rook rays, both colors, missing support, missing contact, and absent queen. Run the earlier legal move, mate, perft and tactical tests without changes.
+
+Repeat all seven historical cases at 150k, 600k and 2.4M nodes. Compare independent child searches from the parent and follow-up after both ...Nf6 and ...b5, and compare the 150k responses at all 34 later positions across both investigated reference lines and their alternatives. Retain extra Stockfish forced choices at the same 2.4M budget and check all PV moves. Recheck the 1,279 ordinary and 80 rook exercises. These are repeated development tests, with no increase in the unique count. No strength claim or promotion.

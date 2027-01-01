@@ -1,0 +1,29 @@
+{
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "4de52adacbd800e8e6b2e77e7a7fb47b6e974b5754b3042c796ca27b911bc97f",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "22be726c03b2812f66fd335c676f096ad7a3cad8bd0ba632cb0f14ebd0f583d0"
+  ],
+  "book": "dd131edfac9d79a7c4aec7d96d3d69151eeee32515cdd825a81b5c9e87668c76",
+  "prior": "5236cd6a110fe4419b0f53e93ec46fc6e3fd162ed49bfbd8a6566be33fdc8456",
+  "sources": {
+    "contact.sh": "ec5f8cb06ead7fe880560f5b1a4dd95f1f2e20de5b53b28d349d1cd442eab3e7",
+    "contact.rs": "539eeb04047e33a6cc208472746890fe1c9d05bb64b39b11f448781073b0ef34",
+    "contact.py": "4d542e64cf2d17bf02e91cabd43f0f5f125f36b05eb7348ff10e25dc41c33242",
+    "CONTACT.md": "c68929a62fbe6563eb6a4fe58dd8db887afbcbdaa741c89796ffb489cac050ea",
+    "contact-results.json": "517bee9be2327e0787e7f94a5e099f53f4c7aa5071ea6a612714bf3266b00f83",
+    "bench-contact.json": "99a2e08e7a315d6afdeabb370d7d31dc435eda2af7248ac6f16fe030f0e137d9",
+    "contact.json": "e6a254791ff7407ae521875ec1f9f985f74e3855f392b9ef4a4dcd2bd499ddc1",
+    "contrast.json": "b32ab06de6aaf222bdea5660a47784a08cdad53e02c4aabd52b9173f757accfe",
+    "evaluation.json": "0e430f9ab2817cdcf94a4ac7541f7ef74c2d971a0232a223a7d81394e8a9fa3a",
+    "paired_results.py": "e0af73d1e7b9c4c17df912b6f29fa72a251725dd2b10e9feffe502a4a86fbff4",
+    "census.py": "947845e96c74e68d3408b9f421e215b90aa860353b0f48212ef6ae6bed6daf72",
+    "cumulative.json": "58f02e8d5820c79c6059c5b7d62aa0d9dc2b56e97ab24caaca04fdc6dbf1f0ac",
+    "storm/run.py": "1403b5fa2b38f0447dab4532f8fe0d0c7dc8776d7183a06a11fe05f9b0942f5a",
+    "storm/parity.txt": "4d46d7f315910530f60032df4d4fc12ef01ae2e02f8efb68a7aadf190fb0718c",
+    "../../scripts/gauntlet.py": "98e1977feab82bbc4b293dd0af1a3f8e39b4fb654f2f6b33014c97a897683d2c",
+    "../../scripts/browser_parity.mjs": "dd861f94c49e08f9305df9cbb9d4b3ddbc5148e403ba49c1c292254c5df5cf25"
+  },
+  "wasm": "b34bc4915b927848a352aa415da6f99e9c04e9f8b5ab1e7819acb4e875b43f72"
+}

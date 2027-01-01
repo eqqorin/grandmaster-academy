@@ -13,11 +13,13 @@ const schedule = new Map([
   ['--escapes', ['../escapes/', 'escape', 200, 56, 'screen.json', 16, 20]],
   ['--dispatch', ['../dispatch/', 'dispatch', 0, 36, 'screen.json', 12]],
   ['--levers', ['../levers/', 'levers', 36, 52, 'screen.json', 12, 20]],
+  ['--storm', ['../levers/storm/', 'storm', 88, 52, 'screen.json', 12, 20]],
 ]);
 const choice = process.argv[2];
 assert(schedule.has(choice) && process.argv.length <= 3);
 export const [directory, prefix, offset, count, testsFile, externalPairs = 8, parentPairs = 0] = schedule.get(choice);
-export const bookFile = ['--dispatch','--levers'].includes(choice) ? '../escapes/development.pgn'
+export const bookFile = choice === '--storm' ? '../../escapes/development.pgn'
+  : ['--dispatch','--levers'].includes(choice) ? '../escapes/development.pgn'
   : choice ? '../continuation/development.pgn' : 'development.pgn';
 export const bookCount = choice ? 256 : 32;
 const root = new URL(directory, import.meta.url);

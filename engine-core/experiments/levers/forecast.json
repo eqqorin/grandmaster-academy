@@ -1,0 +1,80 @@
+{
+  "turns": 1039,
+  "no_prior_search": 3,
+  "reproduced": 1036,
+  "reply_match": 499,
+  "available": 498,
+  "available_nonzero": 496,
+  "same_as_next_search": 361,
+  "stalls": [
+    {
+      "round": 37,
+      "ply": 112,
+      "history": [
+        "g7f6",
+        "a6f6",
+        "e3c1"
+      ],
+      "prior": [
+        223360,
+        11
+      ],
+      "current": [
+        0,
+        0
+      ],
+      "replay": [
+        "g7f6",
+        "g5f6",
+        "e7d7"
+      ],
+      "usable": false
+    },
+    {
+      "round": 38,
+      "ply": 52,
+      "history": [
+        "f6c3",
+        "a1b1",
+        "c3e1"
+      ],
+      "prior": [
+        39424,
+        8
+      ],
+      "current": [
+        0,
+        0
+      ],
+      "replay": [
+        "f6c3",
+        "a1b1",
+        "b2a3"
+      ],
+      "usable": true
+    },
+    {
+      "round": 44,
+      "ply": 24,
+      "history": [
+        "e8g8",
+        "f3g5",
+        "a7a5"
+      ],
+      "prior": [
+        22464,
+        6
+      ],
+      "current": [
+        0,
+        0
+      ],
+      "replay": [
+        "e8g8",
+        "f3g5",
+        "d8c8"
+      ],
+      "usable": true
+    }
+  ]
+}

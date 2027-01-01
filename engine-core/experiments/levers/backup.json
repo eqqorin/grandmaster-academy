@@ -1,0 +1,46 @@
+{
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "forecast": "4e5764c3e000b9e8862510d19cf315d68f18720b2ce3179b1dac95d97be3b47e",
+  "rows": [
+    {
+      "fen": "r4rk1/1p3ppp/p3p2P/8/4NQ2/2b3P1/Pq3PK1/1R2R3 b - - 1 26",
+      "played": {
+        "requested": 240000,
+        "used": 240104,
+        "depth": 16,
+        "choice": "Bxe1",
+        "score": -956,
+        "pv": "26...Bxe1 27. Rxb2 Bc3 28. Nxc3 gxh6 29. Rxb7 Rac8 30. Nb1"
+      },
+      "candidate": {
+        "requested": 240000,
+        "used": 240019,
+        "depth": 14,
+        "choice": "Qa3",
+        "score": -626,
+        "pv": "26...Qa3 27. Re3 f5 28. Nxc3 b5 29. hxg7 Rf7 30. Rh1"
+      },
+      "difference": 330
+    },
+    {
+      "fen": "r2q1rk1/ppp1n1bp/3p2p1/3PpbNn/2P5/P1N5/1P3PPP/R1BQKB1R b KQ - 4 12",
+      "played": {
+        "requested": 240000,
+        "used": 240238,
+        "depth": 17,
+        "choice": "a5",
+        "score": -191,
+        "pv": "12...a5 13. g4 h6 14. Nh3 Bd7 15. gxh5 Nf5 16. Rg1"
+      },
+      "candidate": {
+        "requested": 240000,
+        "used": 240043,
+        "depth": 16,
+        "choice": "Qc8",
+        "score": -57,
+        "pv": "12...Qc8 13. h3 h6 14. Nge4 Qd7 15. Bd3 c6 16. g4"
+      },
+      "difference": 134
+    }
+  ]
+}
