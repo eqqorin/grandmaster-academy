@@ -1,0 +1,30 @@
+{
+  "baseline": "5b2405dbe70ef0dd001c97330124ef9dbb4878db2d8e5e1d13eaaecf47f3763e",
+  "book": "a156c4256eb1d9977ace6216ef8970c92f15865e08cc9532bfb27f514a9b76ea",
+  "by_split": {
+    "test": 2674,
+    "train": 18503,
+    "validation": 2312
+  },
+  "distinct_canonical_endpoints": 46960,
+  "endpoints_with_moves": 17982,
+  "excluded": {
+    "teacher": 4041
+  },
+  "groups": {
+    "test": 82,
+    "train": 617,
+    "validation": 69
+  },
+  "labels": "9cb55d5a54bde5f35bc3eb63dead055f84f978ab2fe048d9da8813d826112cb3",
+  "new_puzzles": 0,
+  "nodes": 436144,
+  "original": 27530,
+  "pairs": 23489,
+  "plan": "d5470a4dfe93ee7901ce6144d3b5841fd55bad8c7b43b769659a774a09f66cb1",
+  "repeated_endpoints": 18,
+  "reserved_intersections": 0,
+  "retained": "6a249e19cfcd1d1f49d2a38bc78aba385679e4f72dde4b2f25095c72dd977545",
+  "split_collisions": 0,
+  "traced": 55060
+}
