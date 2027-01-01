@@ -1,0 +1,211 @@
+{
+  "pilot": "9eda5aaedf8811a5cc7708576f85559137d3e6ee182314ee4f70615a27b05d5c",
+  "sample": "cc02f5577ec6c653e1c7583c350db5e714b5f62ffc756c94d9c5cd37fb4c1bcd",
+  "openings": {
+    "rows": 184,
+    "changed": 6,
+    "deeper": 6,
+    "shallower": 5
+  },
+  "defenses": {
+    "rows": 2084,
+    "changed": 1,
+    "deeper": 11,
+    "shallower": 1,
+    "parent": 1968,
+    "history": 1969,
+    "gains": 1,
+    "losses": 0
+  },
+  "by_class": {
+    "b-2-capture": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 128,
+      "history": 128,
+      "gains": 0,
+      "losses": 0
+    },
+    "b-2-king": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 1,
+      "shallower": 0,
+      "parent": 126,
+      "history": 126,
+      "gains": 0,
+      "losses": 0
+    },
+    "b-2-quiet": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 127,
+      "history": 127,
+      "gains": 0,
+      "losses": 0
+    },
+    "b-4-capture": {
+      "rows": 26,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 26,
+      "history": 26,
+      "gains": 0,
+      "losses": 0
+    },
+    "b-4-king": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 128,
+      "history": 128,
+      "gains": 0,
+      "losses": 0
+    },
+    "b-4-quiet": {
+      "rows": 94,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 94,
+      "history": 94,
+      "gains": 0,
+      "losses": 0
+    },
+    "n-2-capture": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 1,
+      "shallower": 0,
+      "parent": 128,
+      "history": 128,
+      "gains": 0,
+      "losses": 0
+    },
+    "n-2-king": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 126,
+      "history": 126,
+      "gains": 0,
+      "losses": 0
+    },
+    "n-2-quiet": {
+      "rows": 128,
+      "changed": 1,
+      "deeper": 3,
+      "shallower": 0,
+      "parent": 126,
+      "history": 127,
+      "gains": 1,
+      "losses": 0
+    },
+    "n-4-capture": {
+      "rows": 44,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 44,
+      "history": 44,
+      "gains": 0,
+      "losses": 0
+    },
+    "n-4-king": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 124,
+      "history": 124,
+      "gains": 0,
+      "losses": 0
+    },
+    "n-4-quiet": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 127,
+      "history": 127,
+      "gains": 0,
+      "losses": 0
+    },
+    "r-2-capture": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 1,
+      "shallower": 0,
+      "parent": 123,
+      "history": 123,
+      "gains": 0,
+      "losses": 0
+    },
+    "r-2-king": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 2,
+      "shallower": 0,
+      "parent": 91,
+      "history": 91,
+      "gains": 0,
+      "losses": 0
+    },
+    "r-2-quiet": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 1,
+      "shallower": 0,
+      "parent": 119,
+      "history": 119,
+      "gains": 0,
+      "losses": 0
+    },
+    "r-4-capture": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 0,
+      "parent": 128,
+      "history": 128,
+      "gains": 0,
+      "losses": 0
+    },
+    "r-4-king": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 0,
+      "shallower": 1,
+      "parent": 92,
+      "history": 92,
+      "gains": 0,
+      "losses": 0
+    },
+    "r-4-quiet": {
+      "rows": 128,
+      "changed": 0,
+      "deeper": 2,
+      "shallower": 0,
+      "parent": 111,
+      "history": 111,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "examples": {
+    "n-2-quiet-gain": {
+      "key": "012a361b2d161625020d",
+      "fen": "8/6P1/2P2k2/8/3K4/6n1/8/8 b - - 0 1",
+      "best": "Nf5+",
+      "parent": "Kxg7",
+      "history": "Nf5+"
+    }
+  }
+}
