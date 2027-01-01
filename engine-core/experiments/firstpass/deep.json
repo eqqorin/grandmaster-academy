@@ -1,0 +1,110 @@
+[
+  {
+    "case": {
+      "rd": 14,
+      "ply": 18,
+      "played": "Na6",
+      "fen": "rn1q1rk1/pp2bppp/3p1n2/2pP1b2/2P1p2P/2N1P3/PPQ1NPP1/R1B1KB1R b KQ - 2 9",
+      "game_search": [
+        84160,
+        8
+      ]
+    },
+    "cf": {
+      "requested": 2400000,
+      "used": 2400000,
+      "depth": 13,
+      "choice": "Nbd7",
+      "score": -22,
+      "pv": "9...Nbd7 10. Ng3 Bg4 11. Ncxe4 Nxe4 12. Nxe4 Ne5 13. h5"
+    },
+    "sf": {
+      "requested": 2400000,
+      "used": 2400091,
+      "depth": 23,
+      "choice": "h5",
+      "score": 26,
+      "pv": "9...h5 10. Ng3"
+    },
+    "forced": [
+      {
+        "requested": 2400000,
+        "used": 2400157,
+        "depth": 27,
+        "choice": "Bg4",
+        "score": -162,
+        "pv": "9...Bg4 10. Nxe4 Nxe4 11. Qxe4 Bc8 12. Qc2 Nd7 13. Nc3"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400135,
+        "depth": 25,
+        "choice": "Na6",
+        "score": -86,
+        "pv": "9...Na6 10. a3"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400109,
+        "depth": 24,
+        "choice": "Nbd7",
+        "score": -79,
+        "pv": "9...Nbd7 10. Ng3"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400066,
+        "depth": 22,
+        "choice": "h5",
+        "score": 21,
+        "pv": "9...h5 10. Ng3"
+      }
+    ]
+  },
+  {
+    "case": {
+      "rd": 18,
+      "ply": 19,
+      "played": "Qb3",
+      "fen": "rn2kb1r/p4ppp/1pp3b1/q1PpB3/3Pn1P1/2N4P/PPQ1PP2/R3KBNR w KQkq - 1 10",
+      "game_search": [
+        142784,
+        10
+      ]
+    },
+    "cf": {
+      "requested": 2400000,
+      "used": 2400000,
+      "depth": 13,
+      "choice": "Qb3",
+      "score": -5,
+      "pv": "10. Qb3 Nd7 11. Nf3 Nxc3 12. Qxc3 Qxc3+ 13. bxc3 bxc5"
+    },
+    "sf": {
+      "requested": 2400000,
+      "used": 2400625,
+      "depth": 27,
+      "choice": "Qa4",
+      "score": 2,
+      "pv": "10. Qa4 Qxa4"
+    },
+    "forced": [
+      {
+        "requested": 2400000,
+        "used": 2400283,
+        "depth": 27,
+        "choice": "Qa4",
+        "score": 12,
+        "pv": "10. Qa4 Qxa4"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400595,
+        "depth": 25,
+        "choice": "Qb3",
+        "score": -17,
+        "pv": "10. Qb3 f6"
+      }
+    ]
+  }
+]

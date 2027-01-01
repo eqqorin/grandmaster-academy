@@ -1,0 +1,84 @@
+{
+  "games": "4f2533d75eae14c52db8b43da38803f4c7d8821c0a37ff78116e69a777b8dc38",
+  "engines": [
+    "cb3f694b75a9e115d4d54703e8099f19d4252f6bc2e4aac69fd85dc69225dbc5",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "budgets": [
+    "played",
+    12000,
+    150000,
+    600000
+  ],
+  "stats": [
+    {
+      "match": 17,
+      "median": 0.0,
+      "sum_gap": 747,
+      "at_least_75": 2,
+      "negative": 7,
+      "max": 131
+    },
+    {
+      "match": 19,
+      "median": 3.5,
+      "sum_gap": 1005,
+      "at_least_75": 3,
+      "negative": 3,
+      "max": 131
+    },
+    {
+      "match": 19,
+      "median": 0.0,
+      "sum_gap": 1026,
+      "at_least_75": 4,
+      "negative": 5,
+      "max": 188
+    },
+    {
+      "match": 21,
+      "median": 0.0,
+      "sum_gap": 772,
+      "at_least_75": 2,
+      "negative": 4,
+      "max": 188
+    }
+  ],
+  "persistent": [
+    {
+      "round": 14,
+      "ply": 18,
+      "reference": "h5",
+      "choices": [
+        "Na6",
+        "Na6",
+        "Bg4",
+        "Bg4"
+      ],
+      "gaps": [
+        131,
+        131,
+        188,
+        188
+      ]
+    },
+    {
+      "round": 18,
+      "ply": 19,
+      "reference": "Qa4",
+      "choices": [
+        "Qb3",
+        "Qb3",
+        "Qb3",
+        "Qb3"
+      ],
+      "gaps": [
+        89,
+        89,
+        89,
+        89
+      ]
+    }
+  ],
+  "recovered": []
+}

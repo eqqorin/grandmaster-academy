@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [First completed search and emergency choices](firstpass/README.md)
+
+The [new fallback](firstpass/answers.json) solved 650,181 more of 6,845,368 new positions. The total is **32,629,816 distinct verified synthetic puzzles**. All 1,045 Crownforge turns completed a search. Native Stockfish 19 won all 24 games. The [full development record](firstpass/all-external.json) has **0 wins, 2 draws and 582 losses** across 292 paired openings. The next unused [opening offset](rookrace/development.pgn) is 24. No promotion or deployment.
+
 ### [Sliding attack match](rookrace/lanes/README.md)
 
 The isolated speed build lost all 24 games against native Stockfish 19. Both engines preferred 19.h4 in a [recheck](rookrace/lanes/delay.json) of one stalled 19.f3. The [latest full record](rookrace/lanes/all-external.json) has **0 wins, 2 draws and 558 losses** over 280 paired openings. There are **25,784,448 distinct synthetic puzzles**. The next unused offset in the [new book](rookrace/development.pgn) is 12. No promotion or deployment.

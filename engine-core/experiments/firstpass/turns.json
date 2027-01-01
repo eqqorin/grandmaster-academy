@@ -1,0 +1,77 @@
+{
+  "log": "061d74d5eb216f3cf8d9ff2afd868fcc784d541360fb8f2a7e9ce3b3599ec56c",
+  "order": [
+    "gma-engine-v1.1-smp-tb",
+    "Stockfish 19"
+  ],
+  "all": [
+    {
+      "depth": {
+        "n": 1045,
+        "low": 1,
+        "median": 9,
+        "high": 64
+      },
+      "nodes": {
+        "n": 1045,
+        "low": 29,
+        "median": 151936,
+        "high": 564288
+      },
+      "sum_nodes": 164194152
+    },
+    {
+      "depth": {
+        "n": 1057,
+        "low": 9,
+        "median": 15,
+        "high": 245
+      },
+      "nodes": {
+        "n": 1057,
+        "low": 678,
+        "median": 66108,
+        "high": 506939
+      },
+      "sum_nodes": 80614627
+    }
+  ],
+  "first_ten": [
+    {
+      "depth": {
+        "n": 240,
+        "low": 1,
+        "median": 9.0,
+        "high": 12
+      },
+      "nodes": {
+        "n": 240,
+        "low": 192,
+        "median": 132320.0,
+        "high": 241664
+      },
+      "sum_nodes": 30405952
+    },
+    {
+      "depth": {
+        "n": 240,
+        "low": 11,
+        "median": 15.0,
+        "high": 21
+      },
+      "nodes": {
+        "n": 240,
+        "low": 6674,
+        "median": 56032.0,
+        "high": 100489
+      },
+      "sum_nodes": 13211752
+    }
+  ],
+  "outside_ms_slow": {
+    "n": 20,
+    "low": 125.5872,
+    "median": 243.84715,
+    "high": 359.0285
+  }
+}
