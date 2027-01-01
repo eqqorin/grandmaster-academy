@@ -1,0 +1,35 @@
+{
+  "pawnnet-external": {
+    "pgn": "d1f25d6d356d484515f642fd89789e45c884823ce20279cdbe9f5b46b2e7e337",
+    "games": 24,
+    "plies": 2346,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "pawnnet-default": {
+    "pgn": "65b4d936a36a5069bd8a9baefcc561c5676fe9bb505739876e9406d0c307263e",
+    "games": 40,
+    "plies": 6008,
+    "totals": [
+      9,
+      10,
+      21
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "pawnnet-parent": {
+    "pgn": "6dc52faee79e79b852d2882f088d8724d86d04c8aaf20c406d017661de96a790",
+    "games": 40,
+    "plies": 5436,
+    "totals": [
+      12,
+      11,
+      17
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "source": "833c5df2422aac2b516887c5ec1b8f658ff1b2b873fca6143b2b69529038fae3",
+  "engine": "adbbfc84e3a0e1a2359d91c35c884fa59152fb1164bcfafd580213a4e4c7dbea",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "rows": [
+    {
+      "item": {
+        "round": 151,
+        "ply": 69,
+        "nodes": 0,
+        "depth": 0,
+        "elapsed_ms": 513.01,
+        "played": "hxg4",
+        "fen": "7r/4b1k1/8/r3p3/2p1ppq1/P1Pb3P/5PP1/R1B1R1K1 w - - 0 35",
+        "prior": [
+          30208,
+          9
+        ]
+      },
+      "initial": {
+        "requested": 30208,
+        "used": 30208,
+        "depth": 9,
+        "choice": "Qg4+",
+        "score": -408,
+        "pv": "34. Qg4+ Qxg4 35. hxg4 Kg6 36. a4 Kg5 37. Ba3 Bxa3"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240065,
+        "depth": 22,
+        "choice": "hxg4",
+        "score": -943,
+        "pv": "35. hxg4 Ra6 36. Re3 fxe3 37. Bxe3 Kg6 38. a4 Bg5"
+      },
+      "trials": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "hxg4",
+          "score": -408,
+          "pv": "35. hxg4 Kg6 36. a4 Kg5 37. Ba3 Bxa3 38. Rxa3 Kxg4"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "hxg4",
+          "score": -468,
+          "pv": "35. hxg4 Rh4 36. g5 Bxg5 37. Bd2 Kf6 38. a4 Kg6"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 12,
+          "choice": "hxg4",
+          "score": -470,
+          "pv": "35. hxg4 Rh4 36. g5 Bxg5 37. Ra2 Rb5 38. a4 Rb3"
+        }
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240095,
+          "depth": 19,
+          "choice": "hxg4",
+          "score": -876,
+          "pv": "35. hxg4 Raa8 36. Bxf4 exf4 37. Rad1 Ra7 38. a4 Rh7"
+        }
+      ]
+    }
+  ]
+}

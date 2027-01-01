@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [King and pawn network](pawnnet/README.md)
+
+The [trained network](pawnnet/fit.json) scored 22½/40 against the defensive parent and 26/40 against standard Crownforge. Neither paired result establishes an improvement. Native Stockfish 19 won all 24 games. The [development record](pawnnet/cumulative.json) stands at **0 wins, 2 draws and 510 losses** across 256 paired openings. One zero-node move failed the reliability check. [Separated pawns](pawnnet/keys.json) add 1,519,696 distinct exercises for a cumulative **22,855,144**. Next unused development offset 192. No release or live changes.
+
 ### [Quiet defenses and king safety](levers/README.md)
 
 The [new endgames](levers/keys.json) bring the total to **21,335,448 distinct synthetic exercises**. A rescue rule and a separate [pawn contact evaluation](levers/storm/README.md) each scored 18½/40 against the immediate parent. Both lost all 24 games against full native Stockfish 19. The [combined record](levers/storm/cumulative.json) stands at **0 wins, 2 draws and 486 losses** across 244 paired openings. Five more zero-node decisions failed reliability. A [separate emergency response](levers/driver.json) supplied legal backups in two of the three original stalls. It has no match result. Next unused development offset 140. No promotion or deployment.
