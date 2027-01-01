@@ -18,9 +18,12 @@ jobs:
           python3 -m pip install chess==1.11.2 zstandard==0.23.0
           cargo build --release --manifest-path engine-core/Cargo.toml --bin uci
           mkdir -p study
-          curl --fail --location --retry 3 https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-ubuntu-24.04-avx2.tar -o "$RUNNER_TEMP/sf.tar"
-          tar -xf "$RUNNER_TEMP/sf.tar" -C "$RUNNER_TEMP" stockfish/stockfish-ubuntu-24.04-avx2
-          install -m 755 "$RUNNER_TEMP/stockfish/stockfish-ubuntu-24.04-avx2" study/stockfish
+          url=$(curl -fsSL --retry 3 https://api.github.com/repos/official-stockfish/Stockfish/releases/tags/sf_19 | jq -er '[.assets[] | select(.name|test("ubuntu.*(avx2|sse41|sse4.1).*tar$")) | .browser_download_url] | sort | first')
+          echo "$url"
+          curl -fsSL --retry 3 "$url" -o "$RUNNER_TEMP/sf.tar"
+          mkdir "$RUNNER_TEMP/sf"
+          tar -xf "$RUNNER_TEMP/sf.tar" -C "$RUNNER_TEMP/sf"
+          install -m 755 "$(find "$RUNNER_TEMP/sf" -type f -name 'stockfish*' -size +5M -print -quit)" study/stockfish
           python3 -u engine-core/scripts/human_games.py
       - uses: actions/upload-artifact@v4
         if: always()
