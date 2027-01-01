@@ -1,0 +1,51 @@
+[Event "Crownforge from move one"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Crownforge default"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[ReplayedPlies "0"]
+[MillisecondsPerMove "150"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nc3 d6 3. Nf3 e5 4. Bc4 Be7 5. O-O Nf6 6. d3 Nc6 7. h3 O-O 8. a4 Be6 9. Bxe6 fxe6 10. a5 h6 11. a6 b6 12. Bd2 Qd7 13. Nb5 Rf7 14. c3 Raf8 15. Qc2 Nh5 16. Rae1 Rxf3 17. gxf3 Bg5 18. Bxg5 hxg5 19. Qa4 Ne7 20. d4 exd4 21. cxd4 e5 22. dxc5 Nf4 23. h4 Qh3 24. Qc4+ Kh7 25. Qg8+ Nxg8 26. b4 Qg2# 0-1
+
+[Event "Crownforge from move one"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "Crownforge trial"]
+[Result "1-0"]
+[ReplayedPlies "0"]
+[MillisecondsPerMove "150"]
+[Termination "CHECKMATE"]
+
+1. e4 d5 2. exd5 c6 3. dxc6 Nxc6 4. Bc4 e5 5. d3 Nf6 6. Nf3 Be7 7. O-O a6 8. Re1 O-O 9. h3 Bd6 10. Bg5 h6 11. Bh4 Bc7 12. Nc3 g5 13. Nxg5 hxg5 14. Bxg5 Qd6 15. Bxf6 Qxf6 16. Nd5 Qd8 17. Qh5 Re8 18. Re3 e4 19. Nxc7 Qxc7 20. Qg6+ Kf8 21. Qh6+ Ke7 22. Bxf7 Bd7 23. Bxe8 Rxe8 24. Qh4+ Kd6 25. Qf4+ Ne5 26. d4 Qxc2 27. dxe5+ Rxe5 28. Rc3 Qe2 29. Qf6+ Kd5 30. Rac1 b6 31. Qxb6 Qxf2+ 32. Kxf2 e3+ 33. Rxe3 Rf5+ 34. Kg1 Rf1+ 35. Rxf1 Bxh3 36. Rd3+ Kc4 37. Rd4# 1-0
+
+[Event "Crownforge from move one"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[ReplayedPlies "0"]
+[MillisecondsPerMove "150"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nc3 d6 3. Nf3 e5 4. Bc4 Be7 5. d3 Nc6 6. Nd5 Nf6 7. c3 Nxd5 8. exd5 Nb8 9. O-O O-O 10. a4 Bg4 11. Be3 Nd7 12. h3 Bh5 13. a5 f5 14. Kh2 e4 15. dxe4 fxe4 16. g4 Bxg4 17. hxg4 exf3 18. a6 Bg5 19. axb7 Bxe3 20. Kh3 Rb8 21. fxe3 Ne5 22. Ba6 Qg5 23. Ra4 h5 24. Qd2 c4 25. Qf2 hxg4+ 26. Kh2 Rf6 27. Kg1 g3 28. Qxf3 Rxf3 29. Rxf3 Nxf3+ 30. Kg2 Ne1+ 31. Kg1 Qxe3+ 32. Kh1 g2+ 33. Kh2 g1=Q# 0-1
+
+[Event "Crownforge from move one"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Stockfish 19"]
+[Black "Crownforge default"]
+[Result "1-0"]
+[ReplayedPlies "0"]
+[MillisecondsPerMove "150"]
+[Termination "CHECKMATE"]
+
+1. e4 d5 2. exd5 c6 3. dxc6 Nxc6 4. Bc4 e5 5. d3 Bd6 6. Nf3 Nf6 7. O-O O-O 8. Re1 Bg4 9. a4 Nd4 10. Nbd2 Rc8 11. h3 Bh5 12. g4 Bg6 13. Nh4 Re8 14. Nxg6 hxg6 15. c3 Ne6 16. Qf3 Ng5 17. Qg2 e4 18. h4 Ne6 19. Nxe4 Nxe4 20. Rxe4 Qxh4 21. Kf1 b6 22. Bd2 Qe7 23. Rae1 Qf6 24. Ba6 Rc7 25. g5 Qf5 26. Rh4 Rce7 27. Bb5 a6 28. Qh1 f6 29. Bxe8 Rxe8 30. Rh8+ Kf7 31. Rxe8 Kxe8 32. Qe4 Qh3+ 33. Ke2 Qh5+ 34. f3 Kd7 35. Kd1 Nxg5 36. Qb7+ Bc7 37. Qd5+ Bd6 38. Bxg5 Qxg5 39. Qxg5 fxg5 40. d4 Bg3 41. Re4 b5 42. axb5 axb5 43. Kd2 Bf4+ 44. Kd3 Bg3 45. b3 Bf4 46. c4 bxc4+ 47. bxc4 Bg3 48. c5 Bf2 49. Kc4 Bh4 50. d5 g4 51. fxg4 Kc7 52. Kb5 Bf6 53. d6+ Kd7 54. Ra4 Ke6 55. Kc6 Kf7 56. Ra8 Ke6 57. Re8+ Kf7 58. d7 g5 59. Kb7 Kg6 60. c6 Kh6 61. c7 Kh7 62. c8=Q g6 63. d8=Q Bxd8 64. Qxd8 Kg7 65. Qe7+ Kh6 66. Rh8# 1-0

@@ -1,0 +1,58 @@
+{
+  "sha256": [
+    "63c30f6fbeec57fb9600458da979cc82d9ebaf070d120846be72004c2c699533",
+    "780257b77d523a6aa700a3e13df869cec8f660a6b59ace21c582ffc3756c5bf2",
+    "68a161d6ddc11f4f690012029d213b9b60f4d650243ad749c72dc87dff6b3207",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "reference_nodes": 300000,
+  "records": [
+    {
+      "game": 3,
+      "ply": 23,
+      "elapsed_ms": 421.24,
+      "nodes": 0,
+      "fen": "r2q1rk1/pp1nbppp/3p4/2pPp3/P1B3b1/2PPBN2/1P3PPP/R2Q1RK1 w - - 3 12",
+      "moves": "e2e4 c7c5 b1c3 d7d6 g1f3 e7e5 f1c4 f8e7 d2d3 b8c6 c3d5 g8f6 c2c3 f6d5 e4d5 c6b8 e1g1 e8g8 a2a4 c8g4 c1e3 b8d7",
+      "played": "h3",
+      "previous": {
+        "move": "b2b3",
+        "san": "b3",
+        "score": "+47",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "b2b3"
+      },
+      "fallback": {
+        "move": "h2h3",
+        "san": "h3",
+        "score": "+47",
+        "nodes": 1,
+        "depth": 0,
+        "pv": "h2h3"
+      },
+      "best": "h3",
+      "unrestricted_cp": -80,
+      "forced": {
+        "h3": {
+          "cp": -75,
+          "line": "12. h3 Bh5"
+        },
+        "b3": {
+          "cp": -223,
+          "line": "12. b3 f5"
+        }
+      }
+    }
+  ]
+}

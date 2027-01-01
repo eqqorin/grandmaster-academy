@@ -196,3 +196,21 @@ for (const name of final?['repeat']:['pairs','duel']) {
   console.log(name,games.length,points);
 }
 console.log({plies});
+
+if (final) {
+  const report=json('observed'), games=json('repeat').games;
+  assert.deepEqual(report.sha256,[prior,...confirmed.sha256]);
+  assert.deepEqual(report.settings,timed.settings);
+  const empty=games.flatMap((g,i)=>g.search.flatMap(([n,d],j)=>
+    !d && j%2===g.white?[[i+1,j+1,n]]:[]));
+  assert.deepEqual(report.records.map(r=>[r.game,r.ply,r.nodes]),empty);
+  for (const r of report.records) {
+    const g=games[r.game-1], tokens=g.moves.split(' ');
+    assert.equal(r.moves,tokens.slice(0,r.ply-1).join(' '));
+    assert.equal(position(r)[0].move(tokens[r.ply-1]).san,r.played);
+    verify(g.version,r,1,r.fallback);
+    if (!r.nodes) assert.equal(r.played,r.fallback.san);
+    for (const [san,v] of Object.entries(r.forced)) line(r.fen,v,san);
+  }
+  console.log({totalSearches:searches,observed:report.records.length});
+}
