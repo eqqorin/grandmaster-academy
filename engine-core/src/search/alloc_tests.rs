@@ -771,3 +771,113 @@ fn opening_extension_unwinds_on_interruption() -> Result<(), &'static str> {
     }
     Ok(())
 }
+
+#[test]
+fn cover_only_extends_a_losing_minor_capture_on_the_advanced_pawn() -> Result<(), &'static str> {
+    fn find(b: &mut Board, token: &str) -> Result<Move, &'static str> {
+        let mut found = None;
+        b.legal_moves(|m| {
+            if m.matches_uci(token) {
+                found = Some(m);
+            }
+        });
+        found.ok_or("expected legal move")
+    }
+    for (fen, advance, reply, expected) in [
+        // White and Black defending. A castle on either wing can matter.
+        ("4k2q/8/1n6/8/8/8/2P1B3/2K5 w - - 0 1", "c2c4", "b6c4", true),
+        ("2b1k2q/8/8/8/8/8/4B1P1/6K1 w - - 0 1", "g2g4", "c8g4", true),
+        (
+            "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+            "g7g5",
+            "f3g5",
+            true,
+        ),
+        // No queen, profitable capture, different file, one-step, heavy attacker.
+        ("4k3/8/1n6/8/8/8/2P1B3/2K5 w - - 0 1", "c2c4", "b6c4", false),
+        ("4k2q/8/1n6/8/8/8/2P5/2K5 w - - 0 1", "c2c4", "b6c4", false),
+        (
+            "4k2q/8/1n6/8/8/8/2P1B3/1K6 w - - 0 1",
+            "c2c4",
+            "b6c4",
+            false,
+        ),
+        ("4k2q/8/8/1n6/8/8/1BP5/2K5 w - - 0 1", "c2c3", "b5c3", false),
+        (
+            "2r1k2q/8/8/8/8/8/2P1B3/2K5 w - - 0 1",
+            "c2c4",
+            "c8c4",
+            false,
+        ),
+    ] {
+        let mut b = Board::from_fen(fen)?;
+        let probe = without_allocating(|| cover::Cover::new(&b));
+        let mv = find(&mut b, advance)?;
+        let _ = b.make_move(mv);
+        let capture = find(&mut b, reply)?;
+        let exchange = b.exchange(capture, P);
+        let candidate = Candidate::new(capture, 0, false, exchange < 0);
+        assert_eq!(
+            without_allocating(|| probe.sacrifice(&b, candidate)),
+            expected,
+            "{fen} {exchange}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn cover_reply_restores_interrupted_and_complete_searches() -> Result<(), &'static str> {
+    let (root, path, _) = position(
+        "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
+        &[],
+    )?;
+    for multi in [false, true] {
+        for limit in [3, 300_000] {
+            let mut b = root;
+            let mut roots = Roots::new(&mut b);
+            let index = roots
+                .moves
+                .iter()
+                .position(|m| m.matches_uci("g7g5"))
+                .ok_or("missing pawn advance")?;
+            roots.moves.swap(0, index);
+            let push = roots.moves[0];
+            let mut child = b;
+            let _ = child.make_move(push);
+            let mut take = None;
+            child.legal_moves(|m| {
+                if m.matches_uci("f3g5") {
+                    take = Some(m)
+                }
+            });
+            let capture = take.ok_or("missing knight capture")?;
+            let mut search = Search::new(path.clone(), f64::INFINITY, limit, None, Table::new());
+            search.init_evaluation(&b);
+            // Put the advance and the sacrificial response first, so the
+            // short run is interrupted while the extension is active.
+            for (position, m) in [(b, push), (child, capture)] {
+                search.table.store(TTEntry {
+                    zobrist_key: position.key,
+                    best_move: m.code(),
+                    halfmove: position.half as u8,
+                    depth: 0,
+                    score: 0,
+                    flag: Flag::Exact,
+                });
+            }
+            let result = without_allocating(|| {
+                if multi {
+                    search.root_iteration(&mut b, 3, &mut roots)
+                } else {
+                    search.iteration(&mut b, 3, 0).map(|_| ())
+                }
+            });
+            assert_eq!(result.is_some(), limit > 3);
+            assert_eq!(search.extensions, 0);
+            assert_eq!(search.path, path);
+            assert_eq!(b, root);
+        }
+    }
+    Ok(())
+}

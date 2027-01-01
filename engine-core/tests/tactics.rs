@@ -200,11 +200,11 @@ fn keep_the_castled_king_covered_after_bf4() -> Result<(), &'static str> {
     use std::sync::atomic::AtomicBool;
 
     // Knight-check match 2, after 11.Bf4. The last irreversible move
-    // was 10...a6. At the game budget (89,792 nodes), 11...g5 still
-    // looks safe. Protect the recovery at larger budgets.
+    // was 10...a6. The previous search returned 11...g5 at 89,792 nodes.
+    // 12.Nxg5 Bxg5 13.Bxh7+ opens the king. Keep the rook defense.
     let history = ["r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P4/2PB1N2/PP1B1PPP/R2QR1K1 w - - 0 11"];
     let fen = "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11";
-    for limit in [200_000, 1_000_000] {
+    for limit in [10_000, 50_000, 89_792, 100_000, 200_000, 1_000_000] {
         let r = UciSession::default().search(
             fen,
             &history,
@@ -215,10 +215,49 @@ fn keep_the_castled_king_covered_after_bf4() -> Result<(), &'static str> {
         )?;
         assert_eq!(r.nodes, limit);
         let mv = r.best_move.as_deref().ok_or("expected a defense")?;
-        assert_ne!(mv, "g7g5", "limit {limit}");
-        if limit == 1_000_000 {
-            assert_eq!(mv, "a8c8");
-        }
+        assert_eq!(mv, "a8c8", "limit {limit}");
+    }
+    Ok(())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn do_not_chase_the_bishop_when_the_knight_can_sacrifice() -> Result<(), &'static str> {
+    use gma_engine::search::UciSession;
+    use std::sync::atomic::AtomicBool;
+
+    // Two separate archived games. Replay the reversible history instead
+    // of creating a fresh position with an empty repetition table.
+    for (fen, history, expected) in [
+        (
+            "2rq1rk1/p2nbppp/bpp1p3/8/2PPQB2/1P3NP1/P4PBP/R4RK1 b - - 2 13",
+            &[
+                "r2q1rk1/p2nbppp/bpp1p3/8/2PPQ3/1P3NP1/P4PBP/R1B2RK1 b - - 0 12",
+                "2rq1rk1/p2nbppp/bpp1p3/8/2PPQ3/1P3NP1/P4PBP/R1B2RK1 w - - 1 13",
+            ][..],
+            "d7f6",
+        ),
+        (
+            "r2q1rk1/pb1nbpp1/1pp1p2p/8/3P1B2/2P2N2/PPQ1BPPP/R4RK1 b - - 4 13",
+            &[
+                "r1bqk2r/p2nbpp1/1pp1p2p/8/3PQ3/2P2N2/PP2BPPP/R1B2RK1 b kq - 0 11",
+                "r2qk2r/pb1nbpp1/1pp1p2p/8/3PQ3/2P2N2/PP2BPPP/R1B2RK1 w kq - 1 12",
+                "r2qk2r/pb1nbpp1/1pp1p2p/8/3PQB2/2P2N2/PP2BPPP/R4RK1 b kq - 2 12",
+                "r2q1rk1/pb1nbpp1/1pp1p2p/8/3PQB2/2P2N2/PP2BPPP/R4RK1 w - - 3 13",
+            ][..],
+            "a8c8",
+        ),
+    ] {
+        let r = UciSession::default().search(
+            fen,
+            history,
+            64,
+            30_000,
+            89_792,
+            &AtomicBool::new(false),
+        )?;
+        assert_eq!(r.nodes, 89_792);
+        assert_eq!(r.best_move.as_deref(), Some(expected), "{fen}");
     }
     Ok(())
 }

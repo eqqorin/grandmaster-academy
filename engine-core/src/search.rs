@@ -24,6 +24,7 @@ mod center;
 mod coordination;
 #[cfg(feature = "correction-history")]
 mod correction;
+mod cover;
 #[cfg(feature = "king-defense")]
 mod defense;
 #[cfg(feature = "opening-development")]
@@ -248,6 +249,7 @@ struct Search<'a> {
     // displace a full iteration of the main search.
     rook_root: bool,
     back_rank_root: bool,
+    cover: cover::Cover,
     blockade_root: bool,
     root_minors: u32,
     queen_defender: Option<usize>,
@@ -476,6 +478,7 @@ impl<'a> Search<'a> {
             pawn_ending: false,
             rook_root: false,
             back_rank_root: false,
+            cover: cover::Cover::default(),
             blockade_root: false,
             root_minors: 0,
             queen_defender: None,
@@ -533,6 +536,7 @@ impl<'a> Search<'a> {
         }
         self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
+        self.cover = cover::Cover::new(b);
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
         self.pawn_race_root = self.rook_root && rook_endings::on_sixth(b);
         #[cfg(gma_residual)]
@@ -1110,6 +1114,7 @@ impl<'a> Search<'a> {
             let chase = candidate.flags & Candidate::CHASE != 0;
             #[cfg(not(feature = "opening-center"))]
             let chase = false;
+            let sacrifice = ply == 1 && self.cover.sacrifice(b, candidate);
             let pin = candidate.quiet() && pressure.is_some_and(|p| p.threatens(b, mv));
             let forcing =
                 pin || (mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 }));
@@ -1145,7 +1150,9 @@ impl<'a> Search<'a> {
             let extra = if pin || outside || rescue || (chase && ply <= 2) {
                 // See the defense and the follow-up. Share the line cap with checks.
                 (MAX_EXTENSIONS - self.extensions).min(2)
-            } else if ply == 0 && self.extend_discovery(b, mv, candidate.quiet(), depth) {
+            } else if sacrifice
+                || (ply == 0 && self.extend_discovery(b, mv, candidate.quiet(), depth))
+            {
                 // Resolve the follow-up beyond the ordinary check extension.
                 u8::from(self.extensions < MAX_EXTENSIONS)
             } else if rooks && !candidate.quiet() {
