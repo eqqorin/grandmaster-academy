@@ -1,0 +1,27 @@
+{
+  "sha256": [
+    "9a46928c2e5f053afaed58f13d1c788335bce293d2226fbdc3a513055ebb3225",
+    "ca58a65d1e5ed5bb84990222912915ff9829cc1dd8efa3d4db5509e87f771075"
+  ],
+  "nodes": 10000,
+  "targeted": {
+    "count": 6,
+    "hits": [
+      5,
+      5
+    ],
+    "signatures_changed": 3,
+    "gained": [],
+    "lost": []
+  },
+  "other": {
+    "count": 1273,
+    "hits": [
+      1150,
+      1150
+    ],
+    "signatures_changed": 0,
+    "gained": [],
+    "lost": []
+  }
+}

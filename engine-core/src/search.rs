@@ -17,6 +17,7 @@ use std::sync::{
 mod back_rank;
 mod blockade;
 mod blockade_race;
+mod coordination;
 #[cfg(feature = "correction-history")]
 mod correction;
 mod forks;
@@ -237,6 +238,7 @@ struct Search<'a> {
     back_rank_root: bool,
     blockade_root: bool,
     root_minors: u32,
+    queen_defender: Option<usize>,
     minor_root: bool,
     // A speculative push to the sixth rank should not take search time
     // away from active rook moves in the position we actually have.
@@ -449,6 +451,7 @@ impl<'a> Search<'a> {
             back_rank_root: false,
             blockade_root: false,
             root_minors: 0,
+            queen_defender: None,
             minor_root: false,
             pawn_race_root: false,
             table,
@@ -470,6 +473,7 @@ impl<'a> Search<'a> {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
         self.blockade_root = blockade::applies(b);
         self.root_minors = blockade_race::minors(b);
+        self.queen_defender = coordination::defending_side(b);
         self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
@@ -522,6 +526,9 @@ impl<'a> Search<'a> {
             .or_else(|| self.nnue.score(b))
             .unwrap_or_else(|| {
                 let mut base = self.evaluator.search_score(b);
+                if let Some(side) = self.queen_defender {
+                    base += coordination::king_pressure(b, side);
+                }
                 if self.minor_root {
                     base += minor_endings::adjustment(b);
                 }
@@ -543,16 +550,25 @@ impl<'a> Search<'a> {
     // is a bound, not a score suitable for sampling. Publish only a complete set.
     fn root_iteration(&mut self, b: &mut Board, depth: u8, roots: &mut Roots) -> Option<()> {
         let extra = u8::from(b.in_check());
+        let forked = coordination::fork(b);
         self.path.push(b.repetition_key());
         self.extensions += extra;
         let result = (|| {
             for (&mv, line) in roots.moves.iter().zip(&mut roots.lines) {
+                let quiet = b.occupied() & (1 << mv.to) == 0;
                 let undo = self.nnue.make_move(b, mv);
                 #[cfg(feature = "reply-ordering")]
                 {
                     self.frames[1].previous = Some(reply_context(mv));
                 }
-                let child = self.negamax(b, depth - 1 + extra, 1, -INF, INF);
+                let rescue = if quiet && coordination::rescue(b, mv, forked) {
+                    2
+                } else {
+                    0
+                };
+                self.extensions += rescue;
+                let child = self.negamax(b, depth - 1 + extra + rescue, 1, -INF, INF);
+                self.extensions -= rescue;
                 self.nnue.unmake_move(b, undo);
                 let score = -child?;
                 line.mv = mv;
@@ -915,6 +931,7 @@ impl<'a> Search<'a> {
         } else {
             None
         };
+        let forked = if ply == 0 { coordination::fork(b) } else { 0 };
         let race = self.pawn_race_root && (b.pieces[0][R] | b.pieces[1][R]) != 0;
         let verify = b.legality_sources(check);
         for i in 0..self.frames[ply].moves.len() {
@@ -947,7 +964,8 @@ impl<'a> Search<'a> {
             let outside = self.blockade_root
                 && self.extensions < MAX_EXTENSIONS
                 && blockade_race::urgent(b, mv, self.root_minors);
-            let extra = if pin || outside {
+            let rescue = forked != 0 && candidate.quiet() && coordination::rescue(b, mv, forked);
+            let extra = if pin || outside || rescue {
                 // See the defense and the follow-up. Share the line cap with checks.
                 (MAX_EXTENSIONS - self.extensions).min(2)
             } else if rooks && !candidate.quiet() {

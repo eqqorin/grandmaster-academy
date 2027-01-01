@@ -346,3 +346,37 @@ fn second_visit_uses_the_hash_move_but_neither_reads_nor_stores_a_bound() -> Res
     }
     Ok(())
 }
+
+#[test]
+fn queen_fork_restores_single_and_multi_pv_on_interrupt() -> Result<(), &'static str> {
+    let (mut b, keys, _) = position("8/2N2k1p/2p5/2B1qp2/8/6RP/5PPK/8 w - - 4 46", &[])?;
+    let initial = b;
+    let mut roots = Roots::new(&mut b);
+    // Put the defensive move first so the node limit interrupts its extension.
+    let index = roots
+        .moves
+        .iter()
+        .position(|m| m.matches_uci("c7a6"))
+        .ok_or("Missing rescue")?;
+    roots.moves.swap(0, index);
+    let mut state = Search::new(keys, f64::INFINITY, 1, None, Table::new());
+    state.init_evaluation(&b);
+    assert_eq!(state.queen_defender, Some(0));
+    for multi in [true, false] {
+        for budget in [1, 40_000] {
+            state.limit = state.nodes + budget;
+            let result = without_allocating(|| {
+                if multi {
+                    state.root_iteration(&mut b, 2, &mut roots)
+                } else {
+                    state.iteration(&mut b, 3, 0).map(|_| ())
+                }
+            });
+            assert_eq!(result.is_some(), budget > 1);
+            assert_eq!(b, initial);
+            assert!(state.path.is_empty());
+            assert_eq!(state.extensions, 0);
+        }
+    }
+    Ok(())
+}
