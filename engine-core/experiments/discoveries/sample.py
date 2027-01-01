@@ -25,12 +25,18 @@ def discoveries(board):
 
 
 def applies(board):
-    return any(discoveries(board))
+    return any(board.piece_type_at(m.from_square) in (chess.BISHOP, chess.KNIGHT)
+               for m in discoveries(board))
 
 
-def sample():
+def sample(fresh=False):
     rows = []
     seen = set()
+    if fresh:
+        original = json.loads((HERE / 'archive.json').read_text())['groups']['discoveries']
+        seen.update(' '.join(row['fen'].split()[:4]) for row in original)
+        examples = json.loads((HERE.parent / 'development/original.json').read_text())
+        seen.update(' '.join(row['fen'].split()[:4]) for row in examples['records'])
     for path in sorted(HERE.parent.glob('*/*.pgn')):
         if path.parent in (HERE, HERE.parent / 'development') or path == HERE.parent / 'queen_forks/normal.pgn':
             continue
@@ -38,7 +44,10 @@ def sample():
             number = 0
             while game := chess.pgn.read_game(stream):
                 number += 1
-                if not any(game.headers[color].startswith('Stockfish 19') for color in ('White', 'Black')):
+                if fresh:
+                    if any('stockfish' in game.headers[c].lower() for c in ('White', 'Black')):
+                        continue
+                elif not any(game.headers[color].startswith('Stockfish 19') for color in ('White', 'Black')):
                     continue
                 b = game.board()
                 if game.errors or b.fen() != chess.STARTING_FEN:
@@ -51,7 +60,7 @@ def sample():
                             chess.BB_FILE_ATTACKS[king][0]) & sliders:
                         key = ' '.join(b.fen().split()[:4])
                         if key not in seen and (moves := list(discoveries(b))) and b.legal_moves.count() > 1:
-                            if not b.is_game_over() and not b.is_repetition(3):
+                            if (not fresh or applies(b)) and not b.is_game_over() and not b.is_repetition(3):
                                 seen.add(key)
                                 rows.append(dict(source=str(path.relative_to(CORE)), game=number,
                                                  ply=b.ply(), fen=b.fen(),
@@ -65,8 +74,8 @@ def sample():
 
 if __name__ == '__main__':
     group = sys.argv[1]
-    if group == 'sample':
-        data = sample()
+    if group in ('sample', 'fresh'):
+        data = sample(group == 'fresh')
     else:
         paths = list(map(Path, sys.argv[2:4]))
         if group == 'archive':

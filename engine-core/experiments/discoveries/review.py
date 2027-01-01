@@ -6,8 +6,8 @@ from pathlib import Path
 import sys
 
 import chess.engine
-from games import HERE, STOCKFISH, digest, history
-from sample import discoveries
+from games import HERE, STOCKFISH, digest, history, samples
+from sample import applies, discoveries
 from audit import analyze, configure, signature
 
 
@@ -52,12 +52,18 @@ def recheck(job):
 if __name__ == '__main__':
     prior, trial, ref = map(Path, sys.argv[1:4])
     hashes = list(map(digest, (prior, trial, ref)))
-    archive = json.loads((HERE / 'archive.json').read_text())
-    if hashes != archive['sha256'] or hashes[2] != STOCKFISH:
+    if hashes[2] != STOCKFISH:
         raise ValueError('Expected original binaries')
     example = training()
     jobs = [('training', example)]
-    for i, row in enumerate(archive['groups']['discoveries']):
+    seen = set()
+    for i, row in enumerate(samples(hashes)):
+        key = ' '.join(row['fen'].split()[:4])
+        if key in seen or row['fen'] == example['fen']:
+            raise ValueError('Repeated position')
+        seen.add(key)
+        if not applies(history(row, 'moves')) and (row['changed'] or i >= 64):
+            raise ValueError('Unexpected change or ineligible fresh position')
         if row['prior']['move'] != row['trial']['move']:
             jobs.append((i, row))
     with ThreadPoolExecutor(3) as pool:

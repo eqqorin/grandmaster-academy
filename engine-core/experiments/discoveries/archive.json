@@ -1,7 +1,7 @@
 {
   "sha256": [
     "fb8d1f3b6dfbcc22c1f4280c10f4fac24e9a78a6fb22c3779eafaa8f81ff91e1",
-    "dd80381e0b88b9866c7b90957f54db26b44788dcd2da54d829da4ffcceee2771",
+    "68af4710c4a56e9ed9255e06e2c61ad24905a0750626a854e42e0f783a913723",
     "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
   ],
   "nodes": 20000,
@@ -26,20 +26,16 @@
         "discoveries": [
           "d5+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "d4d5",
           "san": "d5+",
-          "score": "+269",
-          "reference_cp": 749,
-          "line": "33. d5+ f6 34. Ng4 Rf4 35. dxc6 bxc6 36. Qxc6 g5"
+          "score": "+269"
         },
         "trial": {
-          "move": "e3d1",
-          "san": "Nd1",
-          "score": "+187",
-          "reference_cp": 482,
-          "line": "33. Nd1 Re2 34. d5+ Kg8 35. dxc6 bxc6 36. Qxc6 Rxa5"
+          "move": "d4d5",
+          "san": "d5+",
+          "score": "+269"
         }
       },
       {
@@ -77,20 +73,16 @@
         "discoveries": [
           "c7+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "g7b7",
           "san": "Rb7",
-          "score": "#+2",
-          "reference_cp": 4998,
-          "line": "46. Rb7 Ka5 47. Qa8#"
+          "score": "#+2"
         },
         "trial": {
-          "move": "c6c7",
-          "san": "c7+",
-          "score": "+3257",
-          "reference_cp": 4996,
-          "line": "46. c7+ Kb3 47. Qe2 Ka4 48. Rg3 Ka5 49. Ra3#"
+          "move": "g7b7",
+          "san": "Rb7",
+          "score": "#+2"
         }
       },
       {
@@ -115,20 +107,16 @@
           "Re2+",
           "Re1+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "e7c7",
           "san": "Rc7+",
-          "score": "#+3",
-          "reference_cp": 4997,
-          "line": "47. Rc7+ Ke8 48. Be6 b4 49. Rc8#"
+          "score": "#+3"
         },
         "trial": {
-          "move": "e7h7",
-          "san": "Rh7+",
-          "score": "#+3",
-          "reference_cp": 4997,
-          "line": "47. Rh7+ Ke8 48. Be6 a2 49. Rh8#"
+          "move": "e7c7",
+          "san": "Rc7+",
+          "score": "#+3"
         }
       },
       {
@@ -165,7 +153,7 @@
         "discoveries": [
           "f3+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "g2g1q",
           "san": "g1=Q+",
@@ -356,7 +344,7 @@
           "R5g3+",
           "R5g2+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "g5g7",
           "san": "Rg7+",
@@ -469,7 +457,7 @@
           "Kd2+",
           "Kf1+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "f5c8",
           "san": "Bxc8",
@@ -478,7 +466,7 @@
         "trial": {
           "move": "f5c8",
           "san": "Bxc8",
-          "score": "+431"
+          "score": "+438"
         }
       },
       {
@@ -768,7 +756,7 @@
           "b6+",
           "b5+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "a7a8",
           "san": "Ra8",
@@ -777,7 +765,7 @@
         "trial": {
           "move": "a7a8",
           "san": "Ra8",
-          "score": "-1310"
+          "score": "-1865"
         }
       },
       {
@@ -789,20 +777,16 @@
         "discoveries": [
           "d6+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "e4f5",
           "san": "exf5",
-          "score": "+104",
-          "reference_cp": -973,
-          "line": "19. exf5 Rxf5 20. Nh4 Bxd1 21. Nxf5 Bf3+ 22. Kg1 Qxf5"
+          "score": "+104"
         },
         "trial": {
-          "move": "d5d6",
-          "san": "d6+",
-          "score": "+92",
-          "reference_cp": -566,
-          "line": "19. d6+ Kh8 20. Bd5 c6 21. d7 Rd8 22. Rh1 cxd5"
+          "move": "e4f5",
+          "san": "exf5",
+          "score": "+104"
         }
       },
       {
@@ -847,7 +831,7 @@
           "Re3+",
           "Re1+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "f4f3",
           "san": "f3",
@@ -874,7 +858,7 @@
           "Rd5+",
           "Rc5+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "f5f8",
           "san": "Rf8+",
@@ -921,20 +905,16 @@
         "discoveries": [
           "c4+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "b6c7",
           "san": "Qc7",
-          "score": "+58",
-          "reference_cp": -84,
-          "line": "15...Qc7 16. Qe1 Bd7 17. Qg3 d4 18. Rae1 Rae8 19. Qh3"
+          "score": "+58"
         },
         "trial": {
-          "move": "b6c6",
-          "san": "Qc6",
-          "score": "+48",
-          "reference_cp": -85,
-          "line": "15...Qc6 16. h4 Bd7 17. g4 f6 18. exf6 Bxf6 19. Nxf6+"
+          "move": "b6c7",
+          "san": "Qc7",
+          "score": "+58"
         }
       },
       {
@@ -1138,7 +1118,7 @@
           "Rd2+",
           "Rf1+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "g1g3",
           "san": "Qg3+",
@@ -1159,7 +1139,7 @@
         "discoveries": [
           "f7+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "f6f7",
           "san": "f7+",
@@ -1168,7 +1148,7 @@
         "trial": {
           "move": "f6f7",
           "san": "f7+",
-          "score": "+963"
+          "score": "+854"
         }
       },
       {
@@ -1181,20 +1161,16 @@
           "Kf7+",
           "Ke7+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "c7b7",
           "san": "Rb7",
-          "score": "+626",
-          "reference_cp": 4988,
-          "line": "97. Rb7 Rc5 98. Rb3 Kh5 99. Re5+ Rxe5 100. Kxe5 Kg4"
+          "score": "+626"
         },
         "trial": {
-          "move": "e6b6",
-          "san": "Rb6",
-          "score": "+652",
-          "reference_cp": 468,
-          "line": "97. Rb6 Kh5 98. Rb4 Ra6+ 99. Kf5 Ra5+ 100. Kf4 Ra6"
+          "move": "c7b7",
+          "san": "Rb7",
+          "score": "+626"
         }
       },
       {
@@ -1335,7 +1311,7 @@
           "Kf7+",
           "Kg5+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "h6h5",
           "san": "Rh5",
@@ -1344,7 +1320,7 @@
         "trial": {
           "move": "h6h5",
           "san": "Rh5",
-          "score": "+792"
+          "score": "+791"
         }
       },
       {
@@ -1367,7 +1343,7 @@
           "Ra4+",
           "R4e3+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "e2f2",
           "san": "Rf2#",
@@ -1400,7 +1376,7 @@
           "Re2+",
           "Re1+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "e4e2",
           "san": "Re2+",
@@ -1421,20 +1397,16 @@
         "discoveries": [
           "f4+"
         ],
-        "changed": true,
+        "changed": false,
         "prior": {
           "move": "c5c1",
           "san": "Rc1",
-          "score": "+172",
-          "reference_cp": 454,
-          "line": "36...Rc1 37. h5 gxh5 38. Kxf5 b4 39. f4 Rf1 40. Ke5"
+          "score": "+172"
         },
         "trial": {
-          "move": "c5c4",
-          "san": "Rc4",
-          "score": "+188",
-          "reference_cp": 466,
-          "line": "36...Rc4 37. h5 Rg4+ 38. Kf6 gxh5 39. f3 Rg8 40. f4"
+          "move": "c5c1",
+          "san": "Rc1",
+          "score": "+172"
         }
       },
       {
