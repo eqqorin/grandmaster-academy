@@ -1,0 +1,656 @@
+[
+  {
+    "binary": "fc7d35e1ca3ddb4f20bec3cfe6803e3b390c38a5387908993268966f1490761c",
+    "engine": "firstpass",
+    "source": "a81daf26f5ab6bebc52068582416df631ec494b6cf6afc7c2bd9c948d011159c",
+    "rows": [
+      {
+        "game": 1,
+        "can_castle": false,
+        "nodes": 61440,
+        "move": "Qd4",
+        "depth": 8,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 11,
+          "choice": "Kh1",
+          "score": -43,
+          "pv": "18. Kh1 Qc7 19. f5 Bd6 20. Bg5 Be5 21. Bd2 Bb7"
+        },
+        "plain": {
+          "requested": 61440,
+          "used": 61440,
+          "depth": 8,
+          "choice": "Bxc4",
+          "score": -40,
+          "pv": "18. Bxc4 Bf5 19. Rb3 Qc7 20. Bd3 Qc5+ 21. Rf2 Ng4"
+        },
+        "reply": {
+          "requested": 61440,
+          "used": 61440,
+          "depth": 8,
+          "choice": "Bxc4",
+          "score": -40,
+          "pv": "18. Bxc4 Bf5 19. Rb3 Qc7 20. Bd3 Qc5+ 21. Rf2 Ng4"
+        }
+      },
+      {
+        "game": 3,
+        "can_castle": true,
+        "nodes": 92096,
+        "move": "O-O",
+        "depth": 8,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "O-O",
+          "score": -19,
+          "pv": "17...O-O 18. Ne5 Nc6 19. Qf2 Nh7 20. Nxc6 Bxc6 21. Qxh4"
+        },
+        "plain": {
+          "requested": 92096,
+          "used": 92096,
+          "depth": 8,
+          "choice": "Rc8",
+          "score": 13,
+          "pv": "17...Rc8 18. Ne5 O-O 19. Qf2 c5 20. dxc5 Nd7 21. Bd2"
+        },
+        "reply": {
+          "requested": 92096,
+          "used": 92096,
+          "depth": 8,
+          "choice": "Rc8",
+          "score": 13,
+          "pv": "17...Rc8 18. Ne5 O-O 19. Qf2 c5 20. dxc5 Nd7 21. Bd2"
+        }
+      },
+      {
+        "game": 4,
+        "can_castle": false,
+        "nodes": 146816,
+        "move": "Bh6",
+        "depth": 10,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Be5",
+          "score": -49,
+          "pv": "17. Be5 hxg3 18. hxg3 f6 19. Bd4 Nxg3 20. Ba7 Rc8"
+        },
+        "plain": {
+          "requested": 146816,
+          "used": 146816,
+          "depth": 10,
+          "choice": "Bh6",
+          "score": -31,
+          "pv": "17. Bh6 hxg3 18. hxg3 Nxg3 19. Nf1 Nxf1 20. Bxf8 Bxf8"
+        },
+        "reply": {
+          "requested": 146816,
+          "used": 146816,
+          "depth": 10,
+          "choice": "Bh6",
+          "score": -31,
+          "pv": "17. Bh6 hxg3 18. hxg3 Nxg3 19. Nf1 Nxf1 20. Bxf8 Bxf8"
+        }
+      },
+      {
+        "game": 9,
+        "can_castle": true,
+        "nodes": 70208,
+        "move": "Nb5",
+        "depth": 7,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Qxd7+",
+          "score": -25,
+          "pv": "16. Qxd7+ Kxd7 17. O-O Rxc7 18. Rfe1 Kc8 19. Nd5 Rd7"
+        },
+        "plain": {
+          "requested": 70208,
+          "used": 70208,
+          "depth": 8,
+          "choice": "Qxd7+",
+          "score": 1,
+          "pv": "16. Qxd7+ Kxd7 17. Rd1+ Kxc7 18. O-O Kb7 19. Rd7+ Rc7"
+        },
+        "reply": {
+          "requested": 70208,
+          "used": 70208,
+          "depth": 8,
+          "choice": "Qxd7+",
+          "score": 1,
+          "pv": "16. Qxd7+ Kxd7 17. Rd1+ Kxc7 18. O-O Kb7 19. Rd7+ Rc7"
+        }
+      },
+      {
+        "game": 10,
+        "can_castle": false,
+        "nodes": 149824,
+        "move": "Nec6",
+        "depth": 9,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Nec6",
+          "score": -16,
+          "pv": "18...Nec6 19. Qc5 Qc8 20. Bxc6 Nxc6 21. Rxd8+ Qxd8 22. Rd1"
+        },
+        "plain": {
+          "requested": 149824,
+          "used": 149824,
+          "depth": 8,
+          "choice": "Nec6",
+          "score": 27,
+          "pv": "18...Nec6 19. Qc4 a6 20. Ne4 Be7 21. Bg2 b5 22. Qd3"
+        },
+        "reply": {
+          "requested": 149824,
+          "used": 149824,
+          "depth": 8,
+          "choice": "Nec6",
+          "score": 27,
+          "pv": "18...Nec6 19. Qc4 a6 20. Ne4 Be7 21. Bg2 b5 22. Qd3"
+        }
+      },
+      {
+        "game": 11,
+        "can_castle": true,
+        "nodes": 89024,
+        "move": "O-O-O",
+        "depth": 8,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Nxe3",
+          "score": -43,
+          "pv": "11...Nxe3 12. Qxe3 d4 13. Rxd4 Bh6 14. Rxd7 Bxe3 15. Rxb7"
+        },
+        "plain": {
+          "requested": 89024,
+          "used": 89024,
+          "depth": 7,
+          "choice": "O-O-O",
+          "score": -30,
+          "pv": "11...O-O-O 12. cxd5 Bxd5 13. e6 Qc6 14. Rxd5 Qxd5 15. Qxd5"
+        },
+        "plain_trace": "33d333aac243313c6cdcdc8840587ddb385870f7bb95f9ef432362ac7a56bb22",
+        "reply_deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nxe3",
+          "score": -51,
+          "pv": "11...Nxe3 12. fxe3 O-O-O 13. cxd5 Bxd5 14. Bc4 Bxc4 15. Qxc4+"
+        },
+        "reply": {
+          "requested": 89024,
+          "used": 89024,
+          "depth": 7,
+          "choice": "O-O-O",
+          "score": -33,
+          "pv": "11...O-O-O 12. Bd4 Bg7 13. Qc3 dxc4 14. Bxc4 Bxc4 15. Qxc4+"
+        },
+        "reply_trace": "630ffe3d8cdea2801bf5d5de4c63421997e853aec4177eb1fe9d70196fa5e7d4"
+      },
+      {
+        "game": 12,
+        "can_castle": false,
+        "nodes": 141952,
+        "move": "Rxc6",
+        "depth": 11,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Rxc6",
+          "score": -35,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rd1 Qxa2 18. Rc7 Rac8"
+        },
+        "plain": {
+          "requested": 141952,
+          "used": 141952,
+          "depth": 10,
+          "choice": "Rxc6",
+          "score": 1,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rxe6 fxe6 18. Qxe6+ Kh8"
+        },
+        "reply": {
+          "requested": 141952,
+          "used": 141952,
+          "depth": 10,
+          "choice": "Rxc6",
+          "score": 1,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rxe6 fxe6 18. Qxe6+ Kh8"
+        }
+      },
+      {
+        "game": 17,
+        "can_castle": false,
+        "nodes": 135424,
+        "move": "Rxa7",
+        "depth": 9,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 11,
+          "choice": "f3",
+          "score": 47,
+          "pv": "16. f3 Bf5 17. Rxa7 Bb1 18. g4 Rbc8 19. Be2 Qf6"
+        },
+        "plain": {
+          "requested": 135424,
+          "used": 135424,
+          "depth": 8,
+          "choice": "Rxa7",
+          "score": 88,
+          "pv": "16. Rxa7 Bf5 17. Re7 Be4 18. f3 Qd6 19. Ra7 Qc5"
+        },
+        "reply": {
+          "requested": 135424,
+          "used": 135424,
+          "depth": 8,
+          "choice": "Rxa7",
+          "score": 88,
+          "pv": "16. Rxa7 Bf5 17. Re7 Be4 18. f3 Qd6 19. Ra7 Qc5"
+        }
+      },
+      {
+        "game": 18,
+        "can_castle": false,
+        "nodes": 175808,
+        "move": "Rab8",
+        "depth": 10,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "c6",
+          "score": 0,
+          "pv": "18...c6 19. dxc6 Rac8 20. Bf4 Nh5 21. Be3 Rxc6 22. Rhe1"
+        },
+        "plain": {
+          "requested": 175808,
+          "used": 175808,
+          "depth": 10,
+          "choice": "c6",
+          "score": 1,
+          "pv": "18...c6 19. dxc6 Rac8 20. Bf4 Rxc6 21. Rhe1 Rd8+ 22. Kc3"
+        },
+        "reply": {
+          "requested": 175808,
+          "used": 175808,
+          "depth": 10,
+          "choice": "c6",
+          "score": 1,
+          "pv": "18...c6 19. dxc6 Rac8 20. Bf4 Rxc6 21. Rhe1 Rd8+ 22. Kc3"
+        }
+      },
+      {
+        "game": 20,
+        "can_castle": false,
+        "nodes": 169472,
+        "move": "cxd6",
+        "depth": 10,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "cxd6",
+          "score": -38,
+          "pv": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Rd1 a5"
+        },
+        "plain": {
+          "requested": 169472,
+          "used": 169472,
+          "depth": 10,
+          "choice": "Ng5",
+          "score": 4,
+          "pv": "14. Ng5 Bh2+ 15. Kxh2 Qxg5 16. Kg1 Qxh6 17. Nc3 g3"
+        },
+        "reply": {
+          "requested": 169472,
+          "used": 169472,
+          "depth": 10,
+          "choice": "Ng5",
+          "score": 4,
+          "pv": "14. Ng5 Bh2+ 15. Kxh2 Qxg5 16. Kg1 Qxh6 17. Nc3 g3"
+        }
+      }
+    ]
+  },
+  {
+    "binary": "098e7d79cfd41cbb42e1d0cc8caec742e291cbbd0ab4704958d6bc961b8a2967",
+    "engine": "quietpairs",
+    "source": "a81daf26f5ab6bebc52068582416df631ec494b6cf6afc7c2bd9c948d011159c",
+    "rows": [
+      {
+        "game": 1,
+        "can_castle": false,
+        "nodes": 61440,
+        "move": "Qd4",
+        "depth": 8,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Be3",
+          "score": -20,
+          "pv": "18. Be3 Bxa3 19. Bb6 Qe7 20. Bxc4 Bc5+ 21. Kh1 Bf5"
+        },
+        "plain": {
+          "requested": 61440,
+          "used": 61440,
+          "depth": 8,
+          "choice": "Qd4",
+          "score": 14,
+          "pv": "18. Qd4 Qa5 19. Kh1 Bc5 20. Qxc4 Bf5 21. Bd3 Bg6"
+        },
+        "reply": {
+          "requested": 61440,
+          "used": 61440,
+          "depth": 8,
+          "choice": "Qd4",
+          "score": 14,
+          "pv": "18. Qd4 Qa5 19. Kh1 Bc5 20. Qxc4 Bf5 21. Bd3 Bg6"
+        }
+      },
+      {
+        "game": 3,
+        "can_castle": true,
+        "nodes": 92096,
+        "move": "O-O",
+        "depth": 8,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "O-O",
+          "score": 36,
+          "pv": "17...O-O 18. Be3 Qe8 19. Ne5 Nh7 20. Nxh7 Kxh7 21. Bf2"
+        },
+        "plain": {
+          "requested": 92096,
+          "used": 92096,
+          "depth": 8,
+          "choice": "O-O",
+          "score": 97,
+          "pv": "17...O-O 18. Ne5 Rc8 19. c4 dxc4 20. Bxb7 Rb8 21. Bg2"
+        },
+        "reply": {
+          "requested": 92096,
+          "used": 92096,
+          "depth": 8,
+          "choice": "Rf8",
+          "score": 71,
+          "pv": "17...Rf8 18. Nxh4 Qd7 19. Nxe6 fxe6 20. Nxg6 Nxg6 21. Qxg6+"
+        }
+      },
+      {
+        "game": 4,
+        "can_castle": false,
+        "nodes": 146816,
+        "move": "Bh6",
+        "depth": 10,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Be5",
+          "score": -40,
+          "pv": "17. Be5 hxg3 18. hxg3 f6 19. Bf4 Nxf4 20. gxf4 Kg7"
+        },
+        "plain": {
+          "requested": 146816,
+          "used": 146816,
+          "depth": 10,
+          "choice": "Bh6",
+          "score": -34,
+          "pv": "17. Bh6 hxg3 18. hxg3 Nxg3 19. Bxf8 Bxf8 20. d4 c6"
+        },
+        "reply": {
+          "requested": 146816,
+          "used": 146816,
+          "depth": 10,
+          "choice": "Bh6",
+          "score": -34,
+          "pv": "17. Bh6 hxg3 18. hxg3 Nxg3 19. Bxf8 Bxf8 20. d4 c6"
+        }
+      },
+      {
+        "game": 9,
+        "can_castle": true,
+        "nodes": 70208,
+        "move": "Nb5",
+        "depth": 7,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Qxd7+",
+          "score": -9,
+          "pv": "16. Qxd7+ Kxd7 17. O-O Rxc7 18. Rfe1 Rd8 19. Rad1+ Kc8"
+        },
+        "plain": {
+          "requested": 70208,
+          "used": 70208,
+          "depth": 7,
+          "choice": "Nb5",
+          "score": 77,
+          "pv": "16. Nb5 Kf8 17. Qa5 Bf4 18. Rd1 Bxc7 19. Rxd7 Bxa5+"
+        },
+        "reply": {
+          "requested": 70208,
+          "used": 70208,
+          "depth": 7,
+          "choice": "Nb5",
+          "score": 77,
+          "pv": "16. Nb5 Kf8 17. Qa5 Bf4 18. Rd1 Bxc7 19. Rxd7 Bxa5+"
+        }
+      },
+      {
+        "game": 10,
+        "can_castle": false,
+        "nodes": 149824,
+        "move": "Nec6",
+        "depth": 9,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nec6",
+          "score": -14,
+          "pv": "18...Nec6 19. Qc5 Bg7 20. Bxg7 Kxg7 21. Bxc6 Qc7 22. Qxe5+"
+        },
+        "plain": {
+          "requested": 149824,
+          "used": 149824,
+          "depth": 9,
+          "choice": "Nec6",
+          "score": 21,
+          "pv": "18...Nec6 19. Qc5 Re8 20. Bxc6 bxc6 21. g5 Qf5+ 22. Ne4"
+        },
+        "reply": {
+          "requested": 149824,
+          "used": 149824,
+          "depth": 9,
+          "choice": "Nec6",
+          "score": 21,
+          "pv": "18...Nec6 19. Qc5 Re8 20. Bxc6 bxc6 21. g5 Qf5+ 22. Ne4"
+        }
+      },
+      {
+        "game": 11,
+        "can_castle": true,
+        "nodes": 89024,
+        "move": "O-O-O",
+        "depth": 8,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nxe3",
+          "score": -92,
+          "pv": "11...Nxe3 12. Qxe3 d4 13. Rxd4 Bh6 14. Rxd7 Bxe3 15. Rxb7"
+        },
+        "plain": {
+          "requested": 89024,
+          "used": 89024,
+          "depth": 8,
+          "choice": "O-O-O",
+          "score": -96,
+          "pv": "11...O-O-O 12. cxd5 Bxd5 13. Bc4 Nxe3 14. Qxe3 Qc6 15. Bb5"
+        },
+        "plain_trace": "73c7de9f2f35aec6aa892e6e0eb0e45a2202e25ec8660ac31ffa5454aeb0738a",
+        "reply_deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nxe3",
+          "score": -92,
+          "pv": "11...Nxe3 12. Qxe3 a6 13. Be2 h5 14. O-O Bh6 15. Qb3"
+        },
+        "reply": {
+          "requested": 89024,
+          "used": 89024,
+          "depth": 7,
+          "choice": "O-O-O",
+          "score": -74,
+          "pv": "11...O-O-O 12. cxd5 Bxd5 13. Bc4 Nxe3 14. Qxe3 Qe6"
+        },
+        "reply_trace": "fad428b2b725bae0e6ad684c887a4614e891c3a13bb7f1ad2184ee3a19e71fb0"
+      },
+      {
+        "game": 12,
+        "can_castle": false,
+        "nodes": 141952,
+        "move": "Rxc6",
+        "depth": 11,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Rxc6",
+          "score": -20,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Nb5 Rac8 18. Ra6 Bc4"
+        },
+        "plain": {
+          "requested": 141952,
+          "used": 141952,
+          "depth": 11,
+          "choice": "Rxc6",
+          "score": 2,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rd1 Rad8 18. Nb5 Qxa2"
+        },
+        "reply": {
+          "requested": 141952,
+          "used": 141952,
+          "depth": 11,
+          "choice": "Rxc6",
+          "score": 2,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rd1 Rad8 18. Nb5 Qxa2"
+        }
+      },
+      {
+        "game": 17,
+        "can_castle": false,
+        "nodes": 135424,
+        "move": "Rxa7",
+        "depth": 9,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Rxa7",
+          "score": 75,
+          "pv": "16. Rxa7 d4 17. Rc7 d3 18. f3 Qd6 19. Rc1 Ba6"
+        },
+        "plain": {
+          "requested": 135424,
+          "used": 135424,
+          "depth": 9,
+          "choice": "Rxa7",
+          "score": 94,
+          "pv": "16. Rxa7 d4 17. f3 d3 18. Rc7 Qd6 19. Rc1 Bf5"
+        },
+        "reply": {
+          "requested": 135424,
+          "used": 135424,
+          "depth": 9,
+          "choice": "Rxa7",
+          "score": 94,
+          "pv": "16. Rxa7 d4 17. f3 d3 18. Rc7 Qd6 19. Rc1 Bf5"
+        }
+      },
+      {
+        "game": 18,
+        "can_castle": false,
+        "nodes": 175808,
+        "move": "Rab8",
+        "depth": 10,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "c6",
+          "score": -34,
+          "pv": "18...c6 19. dxc6 Rac8 20. Bg5 Rxc6 21. Rhe1 Rce6 22. Rxe6"
+        },
+        "plain": {
+          "requested": 175808,
+          "used": 175808,
+          "depth": 10,
+          "choice": "Rab8",
+          "score": -22,
+          "pv": "18...Rab8 19. Bd2 Rb6 20. Rhe1 Rxe1 21. Rxe1 Rb3+ 22. Bc3"
+        },
+        "reply": {
+          "requested": 175808,
+          "used": 175808,
+          "depth": 10,
+          "choice": "Rab8",
+          "score": -22,
+          "pv": "18...Rab8 19. Bd2 Rb6 20. Rhe1 Rxe1 21. Rxe1 Rb3+ 22. Bc3"
+        }
+      },
+      {
+        "game": 20,
+        "can_castle": false,
+        "nodes": 169472,
+        "move": "cxd6",
+        "depth": 10,
+        "deep": {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Ng5",
+          "score": -59,
+          "pv": "14. Ng5 Qxg5 15. cxd6 Qxh6 16. Bxe4 fxe4 17. Na3 e5"
+        },
+        "plain": {
+          "requested": 169472,
+          "used": 169472,
+          "depth": 10,
+          "choice": "cxd6",
+          "score": -16,
+          "pv": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Nd2 Nxd2"
+        },
+        "reply": {
+          "requested": 169472,
+          "used": 169472,
+          "depth": 10,
+          "choice": "cxd6",
+          "score": -16,
+          "pv": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Nd2 Nxd2"
+        }
+      }
+    ]
+  }
+]

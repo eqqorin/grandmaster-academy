@@ -1,0 +1,60 @@
+[
+  {
+    "game": 1,
+    "lines": [
+      {
+        "requested": 2400000,
+        "used": 2400040,
+        "depth": 19,
+        "choice": "Bxc4",
+        "score": -500,
+        "pv": "18. Bxc4 Qc7 19. Qd3 Bf5 20. Qxf5 Qxc4 21. Bb2 Rab8"
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "lines": [
+      {
+        "requested": 2400000,
+        "used": 2400456,
+        "depth": 23,
+        "choice": "Rf8",
+        "score": -319,
+        "pv": "17...Rf8 18. Ne5"
+      }
+    ]
+  },
+  {
+    "game": 4,
+    "lines": []
+  },
+  {
+    "game": 9,
+    "lines": []
+  },
+  {
+    "game": 10,
+    "lines": []
+  },
+  {
+    "game": 11,
+    "lines": []
+  },
+  {
+    "game": 12,
+    "lines": []
+  },
+  {
+    "game": 17,
+    "lines": []
+  },
+  {
+    "game": 18,
+    "lines": []
+  },
+  {
+    "game": 20,
+    "lines": []
+  }
+]
