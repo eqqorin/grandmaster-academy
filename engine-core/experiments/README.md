@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Revisiting a costly quiet move](rootcost/README.md)
+
+Move ordering changed 26 of 96 development decisions. The candidate scored 19/40 against firstpass and lost all 24 games to native Stockfish 19. The [archive](rootcost/all-external.json) has **0 wins, 2 draws and 702 losses** across 352 pairs. Keep the current control. Still 32,629,816 distinct synthetic puzzles. Next opening offset 184.
+
 ### [Calibrating the ends of forcing lines](leaves/README.md)
 
 The retuned evaluator reduced held-out scoring loss by 2.1%. It scored 18.5/40 against firstpass and lost all 24 games to native Stockfish 19. Keep the control. The [verified record](leaves/all-external.json) spans 340 pairs with **0 wins, 2 draws and 678 losses**. The count of 32,629,816 distinct synthetic puzzles is unchanged. Next opening offset 152.
