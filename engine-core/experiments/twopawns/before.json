@@ -1,0 +1,3814 @@
+[
+  {
+    "depth": 1,
+    "totals": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "solved": [
+      186,
+      215,
+      171,
+      216
+    ],
+    "nodes": 14484,
+    "missCount": 236,
+    "misses": [
+      {
+        "fen": "8/k7/7p/2K1p3/8/8/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "e5e4",
+        "score": 124,
+        "line": [
+          "e5e4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/k7/P7/2P5/7K w - - 0 1",
+        "expected": "c2c4",
+        "played": "h1g2",
+        "score": 71,
+        "line": [
+          "h1g2",
+          "a4a3"
+        ]
+      },
+      {
+        "fen": "8/8/4P1k1/8/7P/8/8/3K4 b - - 0 1",
+        "expected": "g6f6",
+        "played": "g6f5",
+        "score": -234,
+        "line": [
+          "g6f5"
+        ]
+      },
+      {
+        "fen": "8/8/4p3/8/8/5p1K/8/k7 w - - 0 1",
+        "expected": "h3g3",
+        "played": "h3g4",
+        "score": -203,
+        "line": [
+          "h3g4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4k3/4P3/7P/K7 w - - 0 1",
+        "expected": "h2h4",
+        "played": "a1b2",
+        "score": 40,
+        "line": [
+          "a1b2",
+          "e4e3"
+        ]
+      },
+      {
+        "fen": "8/K7/6k1/4P3/4P3/8/8/8 w - - 0 1",
+        "expected": "a7b6",
+        "played": "e5e6",
+        "score": 215,
+        "line": [
+          "e5e6"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/7k/5P1P/K7/8 w - - 0 1",
+        "expected": "f3f4",
+        "played": "a2b3",
+        "score": 66,
+        "line": [
+          "a2b3",
+          "h4h3"
+        ]
+      },
+      {
+        "fen": "5k2/8/6K1/8/8/7P/7P/8 b - - 0 1",
+        "expected": "f8g8",
+        "played": "f8e7",
+        "score": -167,
+        "line": [
+          "f8e7"
+        ]
+      },
+      {
+        "fen": "8/8/4k1P1/8/8/7P/8/5K2 w - - 0 1",
+        "expected": "h3h4",
+        "played": "g6g7",
+        "score": 369,
+        "line": [
+          "g6g7"
+        ]
+      },
+      {
+        "fen": "8/6p1/5k2/6pK/8/8/8/8 b - - 0 1",
+        "expected": "g5g4",
+        "played": "g7g6",
+        "score": 151,
+        "line": [
+          "g7g6",
+          "h5g4"
+        ]
+      },
+      {
+        "fen": "3K4/8/8/8/4P3/3k4/3P4/8 w - - 0 1",
+        "expected": "e4e5",
+        "played": "d8d7",
+        "score": 85,
+        "line": [
+          "d8d7",
+          "d3e4"
+        ]
+      },
+      {
+        "fen": "8/8/3P4/6k1/8/P7/8/1K6 b - - 0 1",
+        "expected": "g5f6",
+        "played": "g5f4",
+        "score": -206,
+        "line": [
+          "g5f4"
+        ]
+      },
+      {
+        "fen": "8/8/8/1kP4K/8/8/1P6/8 w - - 0 1",
+        "expected": "b2b4",
+        "played": "h5g6",
+        "score": 115,
+        "line": [
+          "h5g6",
+          "b5c5"
+        ]
+      },
+      {
+        "fen": "5k2/8/6P1/4P3/8/8/8/K7 b - - 0 1",
+        "expected": "f8g7",
+        "played": "f8e7",
+        "score": -231,
+        "line": [
+          "f8e7"
+        ]
+      },
+      {
+        "fen": "6k1/8/7p/7K/5p2/8/8/8 b - - 0 1",
+        "expected": "f4f3",
+        "played": "g8g7",
+        "score": 159,
+        "line": [
+          "g8g7"
+        ]
+      },
+      {
+        "fen": "8/8/4K3/4pp2/2k5/8/8/8 w - - 0 1",
+        "expected": "e6e5",
+        "played": "e6f5",
+        "score": -77,
+        "line": [
+          "e6f5"
+        ]
+      },
+      {
+        "fen": "8/8/7p/7k/4K2p/8/8/8 b - - 0 1",
+        "expected": "h5g4",
+        "played": "h4h3",
+        "score": 223,
+        "line": [
+          "h4h3"
+        ]
+      },
+      {
+        "fen": "8/8/8/2k1P3/8/7P/5K2/8 b - - 0 1",
+        "expected": "c5d5",
+        "played": "c5d4",
+        "score": -152,
+        "line": [
+          "c5d4"
+        ]
+      },
+      {
+        "fen": "8/2p5/8/K1p3k1/8/8/8/8 b - - 0 1",
+        "expected": "c7c6",
+        "played": "c5c4",
+        "score": 207,
+        "line": [
+          "c5c4"
+        ]
+      },
+      {
+        "fen": "8/8/pK6/3p3k/8/8/8/8 w - - 0 1",
+        "expected": "b6c5",
+        "played": "b6a6",
+        "score": -65,
+        "line": [
+          "b6a6"
+        ]
+      },
+      {
+        "fen": "8/6k1/8/1pK5/4p3/8/8/8 w - - 0 1",
+        "expected": "c5d4",
+        "played": "c5b5",
+        "score": -69,
+        "line": [
+          "c5b5"
+        ]
+      },
+      {
+        "fen": "8/8/8/5Pk1/8/6P1/8/1K6 w - - 0 1",
+        "expected": "g3g4",
+        "played": "b1c2",
+        "score": 61,
+        "line": [
+          "b1c2",
+          "g5f5"
+        ]
+      },
+      {
+        "fen": "8/7p/1k5K/5p2/8/8/8/8 b - - 0 1",
+        "expected": "f5f4",
+        "played": "b6c5",
+        "score": 95,
+        "line": [
+          "b6c5",
+          "h6h7"
+        ]
+      },
+      {
+        "fen": "2k5/8/7p/8/5p2/7K/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "f4f3",
+        "score": 234,
+        "line": [
+          "f4f3"
+        ]
+      },
+      {
+        "fen": "6K1/3k4/1P6/8/8/P7/8/8 w - - 0 1",
+        "expected": "a3a4",
+        "played": "b6b7",
+        "score": 423,
+        "line": [
+          "b6b7"
+        ]
+      },
+      {
+        "fen": "8/8/8/4k3/1p6/1p6/8/3K4 b - - 0 1",
+        "expected": "e5d4",
+        "played": "b3b2",
+        "score": 442,
+        "line": [
+          "b3b2"
+        ]
+      },
+      {
+        "fen": "8/7K/8/2P5/2P3k1/8/8/8 b - - 0 1",
+        "expected": "g4f5",
+        "played": "g4f3",
+        "score": -145,
+        "line": [
+          "g4f3"
+        ]
+      },
+      {
+        "fen": "8/5p2/6Kp/8/8/8/3k4/8 w - - 0 1",
+        "expected": "g6h6",
+        "played": "g6f7",
+        "score": -71,
+        "line": [
+          "g6f7",
+          "h6h5"
+        ]
+      },
+      {
+        "fen": "1K4k1/8/8/5P2/8/7P/8/8 w - - 0 1",
+        "expected": "h3h4",
+        "played": "f5f6",
+        "score": 249,
+        "line": [
+          "f5f6"
+        ]
+      },
+      {
+        "fen": "8/8/8/7p/5K1p/3k4/8/8 b - - 0 1",
+        "expected": "d3e2",
+        "played": "h4h3",
+        "score": 260,
+        "line": [
+          "h4h3"
+        ]
+      },
+      {
+        "fen": "8/8/1P1k4/8/8/P7/7K/8 w - - 0 1",
+        "expected": "a3a4",
+        "played": "b6b7",
+        "score": 388,
+        "line": [
+          "b6b7"
+        ]
+      },
+      {
+        "fen": "8/8/5p2/5p2/8/8/k7/5K2 b - - 0 1",
+        "expected": "a2b3",
+        "played": "a2b2",
+        "score": 182,
+        "line": [
+          "a2b2"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/1kP5/7K/1P6/8 w - - 0 1",
+        "expected": "b2b3",
+        "played": "h3g4",
+        "score": 77,
+        "line": [
+          "h3g4",
+          "b4c4"
+        ]
+      },
+      {
+        "fen": "8/1p6/3p3k/2K5/8/8/8/8 w - - 0 1",
+        "expected": "c5d6",
+        "played": "c5b6",
+        "score": -80,
+        "line": [
+          "c5b6",
+          "h6g5",
+          "b6b7"
+        ]
+      },
+      {
+        "fen": "8/8/8/4P1k1/2P5/8/8/7K w - - 0 1",
+        "expected": "c4c5",
+        "played": "e5e6",
+        "score": 208,
+        "line": [
+          "e5e6"
+        ]
+      },
+      {
+        "fen": "8/2Pk4/8/8/2P5/3K4/8/8 w - - 0 1",
+        "expected": "d3d4",
+        "played": "c4c5",
+        "score": 142,
+        "line": [
+          "c4c5",
+          "d7c7"
+        ]
+      },
+      {
+        "fen": "8/2K3p1/6p1/8/8/k7/8/8 b - - 0 1",
+        "expected": "g6g5",
+        "played": "a3b4",
+        "score": 161,
+        "line": [
+          "a3b4"
+        ]
+      },
+      {
+        "fen": "8/8/6K1/3PP3/3k4/8/8/8 b - - 0 1",
+        "expected": "d4e5",
+        "played": "d4d5",
+        "score": -122,
+        "line": [
+          "d4d5"
+        ]
+      },
+      {
+        "fen": "5k2/8/7p/8/3p4/1K6/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "d4d3",
+        "score": 249,
+        "line": [
+          "d4d3"
+        ]
+      },
+      {
+        "fen": "8/7K/8/8/3k1P2/8/3P4/8 b - - 0 1",
+        "expected": "d4e4",
+        "played": "d4d3",
+        "score": -159,
+        "line": [
+          "d4d3"
+        ]
+      },
+      {
+        "fen": "8/8/8/1p3K2/1p6/8/8/6k1 w - - 0 1",
+        "expected": "f5e4",
+        "played": "f5f6",
+        "score": -161,
+        "line": [
+          "f5f6"
+        ]
+      },
+      {
+        "fen": "5k2/8/8/7p/3pK3/8/8/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "f8e7",
+        "score": 82,
+        "line": [
+          "f8e7",
+          "e4d4"
+        ]
+      },
+      {
+        "fen": "4k3/8/8/7p/4p3/8/4K3/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "e8e7",
+        "score": 194,
+        "line": [
+          "e8e7"
+        ]
+      },
+      {
+        "fen": "8/8/8/7k/5P2/8/1K5P/8 w - - 0 1",
+        "expected": "h2h3",
+        "played": "b2c3",
+        "score": 184,
+        "line": [
+          "b2c3"
+        ]
+      },
+      {
+        "fen": "8/8/5p2/3p4/1K6/8/k7/8 b - - 0 1",
+        "expected": "f6f5",
+        "played": "a2b2",
+        "score": 189,
+        "line": [
+          "a2b2"
+        ]
+      },
+      {
+        "fen": "8/6k1/8/5P2/7P/8/8/7K w - - 0 1",
+        "expected": "h4h5",
+        "played": "h1g2",
+        "score": 204,
+        "line": [
+          "h1g2"
+        ]
+      },
+      {
+        "fen": "8/8/k1P5/8/8/1K6/P7/8 w - - 0 1",
+        "expected": "b3c4",
+        "played": "c6c7",
+        "score": 413,
+        "line": [
+          "c6c7"
+        ]
+      },
+      {
+        "fen": "8/4p3/4p3/8/8/8/6K1/1k6 b - - 0 1",
+        "expected": "b1c2",
+        "played": "b1b2",
+        "score": 193,
+        "line": [
+          "b1b2"
+        ]
+      },
+      {
+        "fen": "8/8/k5p1/8/8/3p1K2/8/8 w - - 0 1",
+        "expected": "f3e3",
+        "played": "f3e4",
+        "score": -227,
+        "line": [
+          "f3e4"
+        ]
+      },
+      {
+        "fen": "8/2Pk4/8/8/5P2/K7/8/8 w - - 0 1",
+        "expected": "a3b4",
+        "played": "c7c8q",
+        "score": 93,
+        "line": [
+          "c7c8q",
+          "d7c8"
+        ]
+      },
+      {
+        "fen": "8/6p1/6K1/5p2/8/8/7k/8 b - - 0 1",
+        "expected": "f5f4",
+        "played": "h2g3",
+        "score": 97,
+        "line": [
+          "h2g3",
+          "g6f5"
+        ]
+      },
+      {
+        "fen": "8/6p1/6K1/7p/2k5/8/8/8 w - - 0 1",
+        "expected": "g6h5",
+        "played": "g6g7",
+        "score": -93,
+        "line": [
+          "g6g7"
+        ]
+      },
+      {
+        "fen": "3k4/8/2K5/8/8/P7/P7/8 w - - 0 1",
+        "expected": "c6b7",
+        "played": "a3a4",
+        "score": 218,
+        "line": [
+          "a3a4"
+        ]
+      },
+      {
+        "fen": "8/8/7p/8/8/1K1p4/8/1k6 w - - 0 1",
+        "expected": "b3c3",
+        "played": "b3c4",
+        "score": -210,
+        "line": [
+          "b3c4"
+        ]
+      },
+      {
+        "fen": "1k6/7p/8/2K4p/8/8/8/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "b8c7",
+        "score": 124,
+        "line": [
+          "b8c7"
+        ]
+      },
+      {
+        "fen": "8/8/3k4/8/2P5/8/P6K/8 w - - 0 1",
+        "expected": "a2a4",
+        "played": "h2g3",
+        "score": 173,
+        "line": [
+          "h2g3"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/1P6/3k4/1P6/2K5 b - - 0 1",
+        "expected": "d3c4",
+        "played": "d3d4",
+        "score": -123,
+        "line": [
+          "d3d4"
+        ]
+      },
+      {
+        "fen": "8/8/1P1k3K/8/8/8/2P5/8 w - - 0 1",
+        "expected": "c2c4",
+        "played": "b6b7",
+        "score": 425,
+        "line": [
+          "b6b7"
+        ]
+      },
+      {
+        "fen": "8/8/2Kp2p1/8/8/k7/8/8 b - - 0 1",
+        "expected": "g6g5",
+        "played": "a3b4",
+        "score": 93,
+        "line": [
+          "a3b4",
+          "c6d6"
+        ]
+      },
+      {
+        "fen": "k7/8/5p2/8/6K1/4p3/8/8 w - - 0 1",
+        "expected": "g4f3",
+        "played": "g4f5",
+        "score": -176,
+        "line": [
+          "g4f5"
+        ]
+      },
+      {
+        "fen": "2K5/8/8/1kP5/8/4P3/8/8 w - - 0 1",
+        "expected": "c8d7",
+        "played": "c8b7",
+        "score": 83,
+        "line": [
+          "c8b7",
+          "b5c5"
+        ]
+      },
+      {
+        "fen": "8/8/p7/3p4/8/3K4/8/6k1 b - - 0 1",
+        "expected": "a6a5",
+        "played": "g1f2",
+        "score": 194,
+        "line": [
+          "g1f2"
+        ]
+      },
+      {
+        "fen": "8/6p1/1k6/6K1/4p3/8/8/8 w - - 0 1",
+        "expected": "g5f4",
+        "played": "g5g6",
+        "score": -125,
+        "line": [
+          "g5g6"
+        ]
+      },
+      {
+        "fen": "1k6/7p/8/1K1p4/8/8/8/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "b8c7",
+        "score": 140,
+        "line": [
+          "b8c7"
+        ]
+      },
+      {
+        "fen": "8/8/7P/4k3/7K/7P/8/8 b - - 0 1",
+        "expected": "e5f6",
+        "played": "e5f4",
+        "score": -217,
+        "line": [
+          "e5f4"
+        ]
+      },
+      {
+        "fen": "8/1p6/8/8/6k1/2p5/K7/8 b - - 0 1",
+        "expected": "b7b5",
+        "played": "c3c2",
+        "score": 477,
+        "line": [
+          "c3c2"
+        ]
+      },
+      {
+        "fen": "1k6/2p5/4K3/2p5/8/8/8/8 w - - 0 1",
+        "expected": "e6d5",
+        "played": "e6f6",
+        "score": -80,
+        "line": [
+          "e6f6"
+        ]
+      },
+      {
+        "fen": "8/8/4P1k1/8/8/8/5P2/2K5 b - - 0 1",
+        "expected": "g6f6",
+        "played": "g6f5",
+        "score": -236,
+        "line": [
+          "g6f5"
+        ]
+      },
+      {
+        "fen": "8/p7/8/2p1K1k1/8/8/8/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "c5c4",
+        "score": 197,
+        "line": [
+          "c5c4"
+        ]
+      },
+      {
+        "fen": "8/4Pk2/8/8/P7/8/2K5/8 w - - 0 1",
+        "expected": "a4a5",
+        "played": "e7e8q",
+        "score": 132,
+        "line": [
+          "e7e8q",
+          "f7e8"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/2k1P3/8/K6P/8 w - - 0 1",
+        "expected": "h2h4",
+        "played": "e4e5",
+        "score": 122,
+        "line": [
+          "e4e5"
+        ]
+      },
+      {
+        "fen": "4k3/p7/p7/8/6K1/8/8/8 b - - 0 1",
+        "expected": "a6a5",
+        "played": "e8e7",
+        "score": 174,
+        "line": [
+          "e8e7"
+        ]
+      },
+      {
+        "fen": "3k4/3P4/8/8/8/1P6/8/2K5 w - - 0 1",
+        "expected": "c1b2",
+        "played": "c1d2",
+        "score": 94,
+        "line": [
+          "c1d2",
+          "d8d7"
+        ]
+      },
+      {
+        "fen": "8/8/P7/3k4/P7/8/5K2/8 b - - 0 1",
+        "expected": "d5c6",
+        "played": "d5d4",
+        "score": -263,
+        "line": [
+          "d5d4"
+        ]
+      },
+      {
+        "fen": "7k/8/p7/8/8/1p1K4/8/8 w - - 0 1",
+        "expected": "d3c3",
+        "played": "d3e4",
+        "score": -261,
+        "line": [
+          "d3e4"
+        ]
+      },
+      {
+        "fen": "8/8/6p1/k7/5pK1/8/8/8 b - - 0 1",
+        "expected": "g6g5",
+        "played": "a5b4",
+        "score": 85,
+        "line": [
+          "a5b4",
+          "g4f4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4P3/3k3K/3P4/8 w - - 0 1",
+        "expected": "e4e5",
+        "played": "h3g4",
+        "score": 77,
+        "line": [
+          "h3g4",
+          "d3e4"
+        ]
+      },
+      {
+        "fen": "3k4/8/3p4/8/2pK4/8/8/8 b - - 0 1",
+        "expected": "d6d5",
+        "played": "d8e7",
+        "score": 81,
+        "line": [
+          "d8e7",
+          "d4c4"
+        ]
+      },
+      {
+        "fen": "5K2/8/8/4P3/6k1/1P6/8/8 b - - 0 1",
+        "expected": "g4f5",
+        "played": "g4f3",
+        "score": -166,
+        "line": [
+          "g4f3"
+        ]
+      },
+      {
+        "fen": "8/8/8/K7/3Pk3/8/4P3/8 w - - 0 1",
+        "expected": "e2e3",
+        "played": "a5b5",
+        "score": 92,
+        "line": [
+          "a5b5",
+          "e4d4"
+        ]
+      },
+      {
+        "fen": "8/8/k5p1/6K1/7p/8/8/8 w - - 0 1",
+        "expected": "g5h4",
+        "played": "g5g6",
+        "score": -58,
+        "line": [
+          "g5g6"
+        ]
+      },
+      {
+        "fen": "8/8/6p1/2p5/8/3K4/8/k7 b - - 0 1",
+        "expected": "g6g5",
+        "played": "a1b2",
+        "score": 172,
+        "line": [
+          "a1b2"
+        ]
+      },
+      {
+        "fen": "8/6p1/4pK2/8/8/8/8/7k w - - 0 1",
+        "expected": "f6e6",
+        "played": "f6g7",
+        "score": -87,
+        "line": [
+          "f6g7",
+          "h1g2"
+        ]
+      },
+      {
+        "fen": "8/1p6/7k/8/8/K1p5/8/8 b - - 0 1",
+        "expected": "b7b5",
+        "played": "c3c2",
+        "score": 428,
+        "line": [
+          "c3c2"
+        ]
+      },
+      {
+        "fen": "8/3k4/8/4P3/8/8/P7/K7 w - - 0 1",
+        "expected": "a2a4",
+        "played": "a1b2",
+        "score": 169,
+        "line": [
+          "a1b2"
+        ]
+      },
+      {
+        "fen": "8/6p1/8/K7/2p5/8/8/k7 w - - 0 1",
+        "expected": "a5b4",
+        "played": "a5b5",
+        "score": -107,
+        "line": [
+          "a5b5"
+        ]
+      },
+      {
+        "fen": "8/8/1p6/8/8/p6k/2K5/8 b - - 0 1",
+        "expected": "b6b5",
+        "played": "a3a2",
+        "score": 455,
+        "line": [
+          "a3a2"
+        ]
+      },
+      {
+        "fen": "3k4/p7/8/8/8/1p6/8/2K5 w - - 0 1",
+        "expected": "c1b2",
+        "played": "c1d2",
+        "score": -319,
+        "line": [
+          "c1d2"
+        ]
+      },
+      {
+        "fen": "1k6/1P6/8/8/1PK5/8/8/8 w - - 0 1",
+        "expected": "c4c5",
+        "played": "b4b5",
+        "score": 168,
+        "line": [
+          "b4b5",
+          "b8b7"
+        ]
+      },
+      {
+        "fen": "3K4/8/8/8/P7/1k6/1P6/8 w - - 0 1",
+        "expected": "a4a5",
+        "played": "d8d7",
+        "score": 106,
+        "line": [
+          "d8d7",
+          "b3b2"
+        ]
+      },
+      {
+        "fen": "8/6p1/8/1k6/8/5p2/8/6K1 b - - 0 1",
+        "expected": "g7g5",
+        "played": "b5c4",
+        "score": 341,
+        "line": [
+          "b5c4"
+        ]
+      },
+      {
+        "fen": "8/8/7p/3p4/5K2/8/8/k7 b - - 0 1",
+        "expected": "h6h5",
+        "played": "a1b2",
+        "score": 159,
+        "line": [
+          "a1b2"
+        ]
+      },
+      {
+        "fen": "6k1/8/p7/8/8/5p2/5K2/8 b - - 0 1",
+        "expected": "a6a5",
+        "played": "g8f7",
+        "score": 73,
+        "line": [
+          "g8f7",
+          "f2f3"
+        ]
+      },
+      {
+        "fen": "7K/8/8/8/2k1P3/8/2P5/8 b - - 0 1",
+        "expected": "c4d4",
+        "played": "c4c3",
+        "score": -122,
+        "line": [
+          "c4c3"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4k1K1/P3P3/8/8 w - - 0 1",
+        "expected": "a3a4",
+        "played": "g4g5",
+        "score": 97,
+        "line": [
+          "g4g5",
+          "e4e3"
+        ]
+      },
+      {
+        "fen": "8/6p1/8/k3p3/8/4K3/8/8 b - - 0 1",
+        "expected": "g7g5",
+        "played": "a5b4",
+        "score": 171,
+        "line": [
+          "a5b4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4P1k1/K7/7P/8 b - - 0 1",
+        "expected": "g4f4",
+        "played": "g4f3",
+        "score": -99,
+        "line": [
+          "g4f3"
+        ]
+      },
+      {
+        "fen": "8/k4K1p/7p/8/8/8/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "a7b6",
+        "score": 96,
+        "line": [
+          "a7b6"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/8/P1Pk4/8/7K w - - 0 1",
+        "expected": "a3a4",
+        "played": "h1g2",
+        "score": 57,
+        "line": [
+          "h1g2",
+          "d3c3"
+        ]
+      },
+      {
+        "fen": "8/p7/8/8/8/1p4k1/3K4/8 w - - 0 1",
+        "expected": "d2c3",
+        "played": "d2e3",
+        "score": -364,
+        "line": [
+          "d2e3"
+        ]
+      },
+      {
+        "fen": "8/7p/8/1k6/8/4K1p1/8/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "g3g2",
+        "score": 383,
+        "line": [
+          "g3g2"
+        ]
+      },
+      {
+        "fen": "7k/p7/8/2K5/4p3/8/8/8 w - - 0 1",
+        "expected": "c5d4",
+        "played": "c5d5",
+        "score": -123,
+        "line": [
+          "c5d5"
+        ]
+      },
+      {
+        "fen": "8/6K1/4k3/2P5/P7/8/8/8 b - - 0 1",
+        "expected": "e6d5",
+        "played": "e6e5",
+        "score": -219,
+        "line": [
+          "e6e5"
+        ]
+      },
+      {
+        "fen": "8/3p4/8/1K1p4/8/8/8/1k6 b - - 0 1",
+        "expected": "d7d6",
+        "played": "b1b2",
+        "score": 156,
+        "line": [
+          "b1b2"
+        ]
+      },
+      {
+        "fen": "8/8/3p4/7k/1K1p4/8/8/8 b - - 0 1",
+        "expected": "d6d5",
+        "played": "d4d3",
+        "score": 246,
+        "line": [
+          "d4d3"
+        ]
+      },
+      {
+        "fen": "k7/6p1/8/8/8/3p4/1K6/8 b - - 0 1",
+        "expected": "a8b7",
+        "played": "d3d2",
+        "score": 320,
+        "line": [
+          "d3d2"
+        ]
+      },
+      {
+        "fen": "3k4/8/1K6/8/P7/P7/8/8 w - - 0 1",
+        "expected": "b6b7",
+        "played": "a4a5",
+        "score": 233,
+        "line": [
+          "a4a5"
+        ]
+      },
+      {
+        "fen": "8/7p/8/5p1K/8/8/1k6/8 b - - 0 1",
+        "expected": "h7h6",
+        "played": "f5f4",
+        "score": 199,
+        "line": [
+          "f5f4"
+        ]
+      },
+      {
+        "fen": "8/8/p2p4/1K6/8/8/8/6k1 w - - 0 1",
+        "expected": "b5a6",
+        "played": "b5c6",
+        "score": -114,
+        "line": [
+          "b5c6",
+          "g1f2",
+          "c6d6"
+        ]
+      },
+      {
+        "fen": "8/8/7p/8/8/4K1p1/8/3k4 b - - 0 1",
+        "expected": "h6h5",
+        "played": "g3g2",
+        "score": 371,
+        "line": [
+          "g3g2"
+        ]
+      },
+      {
+        "fen": "8/8/k1P4K/8/8/1P6/8/8 w - - 0 1",
+        "expected": "b3b4",
+        "played": "c6c7",
+        "score": 452,
+        "line": [
+          "c6c7"
+        ]
+      },
+      {
+        "fen": "6k1/8/8/p1p5/K7/8/8/8 b - - 0 1",
+        "expected": "c5c4",
+        "played": "g8f7",
+        "score": 96,
+        "line": [
+          "g8f7",
+          "a4a5"
+        ]
+      },
+      {
+        "fen": "8/8/8/5k2/3P4/K6P/8/8 b - - 0 1",
+        "expected": "f5e4",
+        "played": "f5f4",
+        "score": -113,
+        "line": [
+          "f5f4"
+        ]
+      },
+      {
+        "fen": "8/8/2p5/2p1K1k1/8/8/8/8 b - - 0 1",
+        "expected": "g5g6",
+        "played": "c5c4",
+        "score": 159,
+        "line": [
+          "c5c4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/6k1/4P2P/8/6K1 b - - 0 1",
+        "expected": "g4h3",
+        "played": "g4f3",
+        "score": -42,
+        "line": [
+          "g4f3",
+          "h3h4",
+          "f3e3"
+        ]
+      },
+      {
+        "fen": "8/1p6/8/3p4/8/4K2k/8/8 b - - 0 1",
+        "expected": "b7b5",
+        "played": "h3g3",
+        "score": 199,
+        "line": [
+          "h3g3"
+        ]
+      },
+      {
+        "fen": "8/8/2k5/4P3/4P3/8/8/6K1 b - - 0 1",
+        "expected": "c6d7",
+        "played": "c6c5",
+        "score": -109,
+        "line": [
+          "c6c5"
+        ]
+      },
+      {
+        "fen": "8/2k4K/8/3P4/P7/8/8/8 w - - 0 1",
+        "expected": "a4a5",
+        "played": "h7g6",
+        "score": 263,
+        "line": [
+          "h7g6"
+        ]
+      },
+      {
+        "fen": "2k5/8/6p1/4p3/2K5/8/8/8 b - - 0 1",
+        "expected": "g6g5",
+        "played": "c8d7",
+        "score": 164,
+        "line": [
+          "c8d7"
+        ]
+      },
+      {
+        "fen": "4K3/8/8/6P1/4k3/8/6P1/8 b - - 0 1",
+        "expected": "e4f5",
+        "played": "e4f4",
+        "score": -144,
+        "line": [
+          "e4f4"
+        ]
+      },
+      {
+        "fen": "8/8/3P4/k2P4/8/8/4K3/8 b - - 0 1",
+        "expected": "a5b6",
+        "played": "a5b4",
+        "score": -249,
+        "line": [
+          "a5b4"
+        ]
+      },
+      {
+        "fen": "8/8/p7/2p5/8/2K5/6k1/8 b - - 0 1",
+        "expected": "a6a5",
+        "played": "g2f3",
+        "score": 215,
+        "line": [
+          "g2f3"
+        ]
+      },
+      {
+        "fen": "8/1p6/8/8/8/p1K5/8/7k w - - 0 1",
+        "expected": "c3b3",
+        "played": "c3d4",
+        "score": -291,
+        "line": [
+          "c3d4"
+        ]
+      },
+      {
+        "fen": "8/8/k1P5/8/P7/8/5K2/8 b - - 0 1",
+        "expected": "a6b6",
+        "played": "a6a5",
+        "score": -311,
+        "line": [
+          "a6a5"
+        ]
+      },
+      {
+        "fen": "8/2p5/4p3/4K3/8/8/8/4k3 b - - 0 1",
+        "expected": "c7c5",
+        "played": "e1f2",
+        "score": 110,
+        "line": [
+          "e1f2",
+          "e5e6"
+        ]
+      },
+      {
+        "fen": "8/2p4k/8/2K5/4p3/8/8/8 w - - 0 1",
+        "expected": "c5d4",
+        "played": "c5c6",
+        "score": -132,
+        "line": [
+          "c5c6"
+        ]
+      },
+      {
+        "fen": "8/8/k1P5/8/P7/4K3/8/8 b - - 0 1",
+        "expected": "a6b6",
+        "played": "a6a5",
+        "score": -336,
+        "line": [
+          "a6a5"
+        ]
+      },
+      {
+        "fen": "K1k5/8/8/P7/P7/8/8/8 b - - 0 1",
+        "expected": "c8c7",
+        "played": "c8d7",
+        "score": -127,
+        "line": [
+          "c8d7"
+        ]
+      },
+      {
+        "fen": "8/K7/8/8/4P3/4k3/4P3/8 w - - 0 1",
+        "expected": "e4e5",
+        "played": "a7b6",
+        "score": 86,
+        "line": [
+          "a7b6",
+          "e3e2"
+        ]
+      },
+      {
+        "fen": "8/5k2/8/4P3/K6P/8/8/8 w - - 0 1",
+        "expected": "h4h5",
+        "played": "a4b5",
+        "score": 220,
+        "line": [
+          "a4b5"
+        ]
+      },
+      {
+        "fen": "8/k7/8/5p2/2p5/K7/8/8 b - - 0 1",
+        "expected": "f5f4",
+        "played": "c4c3",
+        "score": 276,
+        "line": [
+          "c4c3"
+        ]
+      },
+      {
+        "fen": "k7/p7/p5K1/8/8/8/8/8 b - - 0 1",
+        "expected": "a6a5",
+        "played": "a8b7",
+        "score": 110,
+        "line": [
+          "a8b7"
+        ]
+      },
+      {
+        "fen": "8/8/2P5/k7/5P2/8/8/1K6 b - - 0 1",
+        "expected": "a5b6",
+        "played": "a5b4",
+        "score": -228,
+        "line": [
+          "a5b4"
+        ]
+      },
+      {
+        "fen": "8/8/k7/3p4/pK6/8/8/8 b - - 0 1",
+        "expected": "a6b6",
+        "played": "d5d4",
+        "score": 108,
+        "line": [
+          "d5d4",
+          "b4a4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4kP2/P7/8/2K5 w - - 0 1",
+        "expected": "a3a4",
+        "played": "c1d2",
+        "score": 71,
+        "line": [
+          "c1d2",
+          "e4f4"
+        ]
+      },
+      {
+        "fen": "6K1/8/8/8/1k6/P7/2P5/8 b - - 0 1",
+        "expected": "b4a3",
+        "played": "b4c3",
+        "score": -115,
+        "line": [
+          "b4c3",
+          "g8f7",
+          "c3c2"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/k1p5/2p5/8/1K6 b - - 0 1",
+        "expected": "a4b3",
+        "played": "a4b4",
+        "score": 348,
+        "line": [
+          "a4b4"
+        ]
+      },
+      {
+        "fen": "8/2p5/p7/1K6/8/8/8/2k5 w - - 0 1",
+        "expected": "b5a6",
+        "played": "b5c6",
+        "score": -94,
+        "line": [
+          "b5c6",
+          "c1b2",
+          "c6c7"
+        ]
+      },
+      {
+        "fen": "8/8/8/2p2k2/8/2p5/4K3/8 b - - 0 1",
+        "expected": "f5e4",
+        "played": "c3c2",
+        "score": 371,
+        "line": [
+          "c3c2"
+        ]
+      },
+      {
+        "fen": "K7/2k5/3P4/8/8/8/1P6/8 b - - 0 1",
+        "expected": "c7d6",
+        "played": "c7c6",
+        "score": -59,
+        "line": [
+          "c7c6",
+          "a8a7",
+          "c6d6"
+        ]
+      },
+      {
+        "fen": "8/5k2/8/8/7p/5K1p/8/8 w - - 0 1",
+        "expected": "f3f2",
+        "played": "f3e4",
+        "score": -257,
+        "line": [
+          "f3e4"
+        ]
+      },
+      {
+        "fen": "2k5/8/7p/1Kp5/8/8/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "c8d7",
+        "score": 68,
+        "line": [
+          "c8d7",
+          "b5c5"
+        ]
+      },
+      {
+        "fen": "8/8/4k2K/8/4P3/2P5/8/8 w - - 0 1",
+        "expected": "c3c4",
+        "played": "h6g6",
+        "score": 188,
+        "line": [
+          "h6g6"
+        ]
+      },
+      {
+        "fen": "8/7p/8/8/5p2/7K/8/1k6 b - - 0 1",
+        "expected": "h7h5",
+        "played": "f4f3",
+        "score": 224,
+        "line": [
+          "f4f3"
+        ]
+      },
+      {
+        "fen": "8/8/3P4/3P2k1/8/8/8/1K6 b - - 0 1",
+        "expected": "g5f6",
+        "played": "g5f4",
+        "score": -184,
+        "line": [
+          "g5f4"
+        ]
+      },
+      {
+        "fen": "8/p7/5k2/8/5K2/2p5/8/8 w - - 0 1",
+        "expected": "f4e3",
+        "played": "f4e4",
+        "score": -291,
+        "line": [
+          "f4e4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/7P/4k2P/K7/8 w - - 0 1",
+        "expected": "h4h5",
+        "played": "a2b3",
+        "score": 126,
+        "line": [
+          "a2b3"
+        ]
+      },
+      {
+        "fen": "8/8/8/5P2/7k/7P/5K2/8 b - - 0 1",
+        "expected": "h4g5",
+        "played": "h4h3",
+        "score": -93,
+        "line": [
+          "h4h3"
+        ]
+      },
+      {
+        "fen": "7k/7p/8/8/8/8/1Kp5/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "h8g7",
+        "score": 68,
+        "line": [
+          "h8g7",
+          "b2c2"
+        ]
+      },
+      {
+        "fen": "8/5k2/8/8/5K1p/7p/8/8 w - - 0 1",
+        "expected": "f4f3",
+        "played": "f4f5",
+        "score": -251,
+        "line": [
+          "f4f5"
+        ]
+      },
+      {
+        "fen": "2k5/3p4/8/8/8/3p1K2/8/8 w - - 0 1",
+        "expected": "f3e3",
+        "played": "f3e4",
+        "score": -210,
+        "line": [
+          "f3e4"
+        ]
+      },
+      {
+        "fen": "1K6/8/8/8/1k6/7P/7P/8 w - - 0 1",
+        "expected": "h3h4",
+        "played": "b8b7",
+        "score": 132,
+        "line": [
+          "b8b7"
+        ]
+      },
+      {
+        "fen": "8/5K2/4pp2/2k5/8/8/8/8 w - - 0 1",
+        "expected": "f7e6",
+        "played": "f7f6",
+        "score": -63,
+        "line": [
+          "f7f6"
+        ]
+      },
+      {
+        "fen": "8/7p/k7/8/8/3p4/1K6/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "d3d2",
+        "score": 351,
+        "line": [
+          "d3d2"
+        ]
+      },
+      {
+        "fen": "8/6p1/8/8/2k5/7p/5K2/8 w - - 0 1",
+        "expected": "f2g3",
+        "played": "f2e3",
+        "score": -317,
+        "line": [
+          "f2e3"
+        ]
+      },
+      {
+        "fen": "8/k7/6p1/3p1K2/8/8/8/8 w - - 0 1",
+        "expected": "f5e5",
+        "played": "f5g6",
+        "score": -39,
+        "line": [
+          "f5g6",
+          "a7b6"
+        ]
+      },
+      {
+        "fen": "7K/8/8/8/8/5P2/4kP2/8 w - - 0 1",
+        "expected": "f3f4",
+        "played": "h8g7",
+        "score": 46,
+        "line": [
+          "h8g7",
+          "e2f3"
+        ]
+      },
+      {
+        "fen": "8/8/4P3/6k1/6P1/2K5/8/8 b - - 0 1",
+        "expected": "g5f6",
+        "played": "g5g4",
+        "score": -161,
+        "line": [
+          "g5g4"
+        ]
+      },
+      {
+        "fen": "k7/7p/7K/7p/8/8/8/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "a8b7",
+        "score": 57,
+        "line": [
+          "a8b7",
+          "h6h5"
+        ]
+      },
+      {
+        "fen": "7K/8/8/4k3/P3P3/8/8/8 w - - 0 1",
+        "expected": "a4a5",
+        "played": "h8g7",
+        "score": 103,
+        "line": [
+          "h8g7",
+          "e5e4"
+        ]
+      },
+      {
+        "fen": "1K2k3/8/8/4P3/8/8/7P/8 w - - 0 1",
+        "expected": "h2h4",
+        "played": "e5e6",
+        "score": 246,
+        "line": [
+          "e5e6"
+        ]
+      },
+      {
+        "fen": "1k6/8/1P6/8/8/8/P1K5/8 w - - 0 1",
+        "expected": "a2a4",
+        "played": "c2d3",
+        "score": 406,
+        "line": [
+          "c2d3"
+        ]
+      },
+      {
+        "fen": "8/p7/7k/8/8/8/5pK1/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "f2f1q",
+        "score": 108,
+        "line": [
+          "f2f1q",
+          "g2f1"
+        ]
+      },
+      {
+        "fen": "6K1/8/8/3k4/1P1P4/8/8/8 w - - 0 1",
+        "expected": "b4b5",
+        "played": "g8f7",
+        "score": 113,
+        "line": [
+          "g8f7",
+          "d5d4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/7P/2k4P/8/4K3 w - - 0 1",
+        "expected": "h4h5",
+        "played": "e1e2",
+        "score": 140,
+        "line": [
+          "e1e2"
+        ]
+      },
+      {
+        "fen": "3k4/8/4P3/8/8/P7/8/4K3 w - - 0 1",
+        "expected": "a3a4",
+        "played": "e1e2",
+        "score": 292,
+        "line": [
+          "e1e2"
+        ]
+      },
+      {
+        "fen": "2k5/7p/8/8/8/8/2pK4/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "c8d7",
+        "score": 92,
+        "line": [
+          "c8d7",
+          "d2c2"
+        ]
+      },
+      {
+        "fen": "5k2/7K/3P4/8/8/3P4/8/8 w - - 0 1",
+        "expected": "h7g6",
+        "played": "d6d7",
+        "score": 373,
+        "line": [
+          "d6d7"
+        ]
+      },
+      {
+        "fen": "1K6/8/4k3/8/4P3/6P1/8/8 w - - 0 1",
+        "expected": "g3g4",
+        "played": "b8b7",
+        "score": 166,
+        "line": [
+          "b8b7"
+        ]
+      },
+      {
+        "fen": "8/6p1/6K1/7p/8/8/8/3k4 b - - 0 1",
+        "expected": "h5h4",
+        "played": "d1d2",
+        "score": 86,
+        "line": [
+          "d1d2",
+          "g6g7"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/2k2K2/2P5/P7/8 w - - 0 1",
+        "expected": "a2a4",
+        "played": "f4f5",
+        "score": 107,
+        "line": [
+          "f4f5",
+          "c4c3"
+        ]
+      },
+      {
+        "fen": "7K/8/8/8/8/1P1kP3/8/8 w - - 0 1",
+        "expected": "b3b4",
+        "played": "h8g7",
+        "score": 97,
+        "line": [
+          "h8g7",
+          "d3e3"
+        ]
+      },
+      {
+        "fen": "5K2/8/8/2k1P3/8/1P6/8/8 b - - 0 1",
+        "expected": "c5d5",
+        "played": "c5b4",
+        "score": -173,
+        "line": [
+          "c5b4"
+        ]
+      },
+      {
+        "fen": "8/2p5/2p5/8/8/3K4/1k6/8 b - - 0 1",
+        "expected": "b2b3",
+        "played": "c6c5",
+        "score": 159,
+        "line": [
+          "c6c5"
+        ]
+      },
+      {
+        "fen": "8/8/8/1k2P3/8/8/7P/K7 w - - 0 1",
+        "expected": "h2h4",
+        "played": "e5e6",
+        "score": 198,
+        "line": [
+          "e5e6"
+        ]
+      },
+      {
+        "fen": "4k3/p7/8/8/8/5p2/5K2/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "e8e7",
+        "score": 95,
+        "line": [
+          "e8e7",
+          "f2f3"
+        ]
+      },
+      {
+        "fen": "8/8/8/2P1k3/P7/8/6K1/8 b - - 0 1",
+        "expected": "e5d5",
+        "played": "e5f4",
+        "score": -179,
+        "line": [
+          "e5f4"
+        ]
+      },
+      {
+        "fen": "2k5/8/8/3Kp1p1/8/8/8/8 b - - 0 1",
+        "expected": "g5g4",
+        "played": "c8d7",
+        "score": 83,
+        "line": [
+          "c8d7",
+          "d5e5"
+        ]
+      },
+      {
+        "fen": "3K4/8/8/8/PkP5/8/8/8 w - - 0 1",
+        "expected": "d8c7",
+        "played": "d8d7",
+        "score": 99,
+        "line": [
+          "d8d7",
+          "b4c4"
+        ]
+      },
+      {
+        "fen": "4K3/8/8/8/1Pk5/8/2P5/8 w - - 0 1",
+        "expected": "c2c3",
+        "played": "e8f7",
+        "score": 108,
+        "line": [
+          "e8f7",
+          "c4b4"
+        ]
+      },
+      {
+        "fen": "3k4/8/4p3/8/1K2p3/8/8/8 w - - 0 1",
+        "expected": "b4c3",
+        "played": "b4c5",
+        "score": -132,
+        "line": [
+          "b4c5"
+        ]
+      },
+      {
+        "fen": "7K/8/4P1k1/8/8/3P4/8/8 w - - 0 1",
+        "expected": "d3d4",
+        "played": "e6e7",
+        "score": 379,
+        "line": [
+          "e6e7"
+        ]
+      },
+      {
+        "fen": "8/6p1/8/6p1/8/8/7K/5k2 b - - 0 1",
+        "expected": "f1f2",
+        "played": "g5g4",
+        "score": 228,
+        "line": [
+          "g5g4"
+        ]
+      },
+      {
+        "fen": "6K1/8/3k4/8/4P3/8/P7/8 w - - 0 1",
+        "expected": "a2a4",
+        "played": "g8f7",
+        "score": 200,
+        "line": [
+          "g8f7"
+        ]
+      },
+      {
+        "fen": "8/8/8/k2p4/8/Kp6/8/8 b - - 0 1",
+        "expected": "b3b2",
+        "played": "d5d4",
+        "score": 94,
+        "line": [
+          "d5d4",
+          "a3b3"
+        ]
+      },
+      {
+        "fen": "8/2pK3k/2p5/8/8/8/8/8 b - - 0 1",
+        "expected": "c6c5",
+        "played": "h7g6",
+        "score": 60,
+        "line": [
+          "h7g6",
+          "d7c6"
+        ]
+      },
+      {
+        "fen": "8/8/8/3k4/5p2/5p2/3K4/8 w - - 0 1",
+        "expected": "d2e1",
+        "played": "d2d3",
+        "score": -245,
+        "line": [
+          "d2d3"
+        ]
+      },
+      {
+        "fen": "4k3/8/8/2P5/6K1/8/2P5/8 b - - 0 1",
+        "expected": "e8d7",
+        "played": "e8e7",
+        "score": -185,
+        "line": [
+          "e8e7"
+        ]
+      },
+      {
+        "fen": "8/k7/8/5p2/5K2/7p/8/8 w - - 0 1",
+        "expected": "f4g3",
+        "played": "f4f5",
+        "score": -138,
+        "line": [
+          "f4f5"
+        ]
+      },
+      {
+        "fen": "8/4k3/8/8/4p3/6p1/8/5K2 w - - 0 1",
+        "expected": "f1g2",
+        "played": "f1e2",
+        "score": -304,
+        "line": [
+          "f1e2"
+        ]
+      },
+      {
+        "fen": "8/8/2p5/8/8/1p5k/8/2K5 w - - 0 1",
+        "expected": "c1b2",
+        "played": "c1d2",
+        "score": -327,
+        "line": [
+          "c1d2"
+        ]
+      },
+      {
+        "fen": "8/8/8/3P4/5k2/8/3P4/K7 b - - 0 1",
+        "expected": "f4e5",
+        "played": "f4f3",
+        "score": -80,
+        "line": [
+          "f4f3"
+        ]
+      },
+      {
+        "fen": "8/p7/3p4/3K4/6k1/8/8/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "g4f3",
+        "score": 127,
+        "line": [
+          "g4f3",
+          "d5d6"
+        ]
+      },
+      {
+        "fen": "1K6/8/8/8/3P1k2/8/3P4/8 w - - 0 1",
+        "expected": "d2d3",
+        "played": "b8b7",
+        "score": 145,
+        "line": [
+          "b8b7"
+        ]
+      },
+      {
+        "fen": "2K5/8/8/8/8/3Pk1P1/8/8 w - - 0 1",
+        "expected": "g3g4",
+        "played": "c8b7",
+        "score": 88,
+        "line": [
+          "c8b7",
+          "e3d3"
+        ]
+      },
+      {
+        "fen": "8/8/1k1P4/8/8/3K3P/8/8 b - - 0 1",
+        "expected": "b6c6",
+        "played": "b6c5",
+        "score": -266,
+        "line": [
+          "b6c5"
+        ]
+      },
+      {
+        "fen": "8/p7/4K3/p6k/8/8/8/8 b - - 0 1",
+        "expected": "a5a4",
+        "played": "h5g4",
+        "score": 190,
+        "line": [
+          "h5g4"
+        ]
+      },
+      {
+        "fen": "8/8/2p1pK2/8/8/8/8/1k6 b - - 0 1",
+        "expected": "c6c5",
+        "played": "b1b2",
+        "score": 78,
+        "line": [
+          "b1b2",
+          "f6e6"
+        ]
+      },
+      {
+        "fen": "8/1k6/7p/8/8/3p4/8/2K5 b - - 0 1",
+        "expected": "h6h5",
+        "played": "b7c6",
+        "score": 306,
+        "line": [
+          "b7c6"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4Pk2/8/5P2/3K4 w - - 0 1",
+        "expected": "f2f3",
+        "played": "d1e2",
+        "score": 72,
+        "line": [
+          "d1e2",
+          "f4e4"
+        ]
+      },
+      {
+        "fen": "4k3/8/8/7p/5p2/8/6K1/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "e8e7",
+        "score": 228,
+        "line": [
+          "e8e7"
+        ]
+      },
+      {
+        "fen": "8/8/8/p7/2p1K3/8/8/5k2 w - - 0 1",
+        "expected": "e4d4",
+        "played": "e4f5",
+        "score": -205,
+        "line": [
+          "e4f5"
+        ]
+      },
+      {
+        "fen": "8/1p6/3p4/3K4/6k1/8/8/8 b - - 0 1",
+        "expected": "b7b5",
+        "played": "g4f3",
+        "score": 122,
+        "line": [
+          "g4f3",
+          "d5d6"
+        ]
+      },
+      {
+        "fen": "8/8/3k1P2/7P/8/8/8/1K6 w - - 0 1",
+        "expected": "h5h6",
+        "played": "f6f7",
+        "score": 334,
+        "line": [
+          "f6f7"
+        ]
+      },
+      {
+        "fen": "6k1/8/5p2/8/3K1p2/8/8/8 b - - 0 1",
+        "expected": "f6f5",
+        "played": "f4f3",
+        "score": 180,
+        "line": [
+          "f4f3"
+        ]
+      },
+      {
+        "fen": "8/8/5k2/3P4/8/3P4/6K1/8 w - - 0 1",
+        "expected": "d3d4",
+        "played": "d5d6",
+        "score": 226,
+        "line": [
+          "d5d6"
+        ]
+      },
+      {
+        "fen": "8/4K2p/1k5p/8/8/8/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "b6c5",
+        "score": 141,
+        "line": [
+          "b6c5"
+        ]
+      },
+      {
+        "fen": "8/1k6/8/8/3K3p/5p2/8/8 w - - 0 1",
+        "expected": "d4e3",
+        "played": "d4e4",
+        "score": -250,
+        "line": [
+          "d4e4"
+        ]
+      },
+      {
+        "fen": "4k3/p7/8/8/5pK1/8/8/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "e8e7",
+        "score": 88,
+        "line": [
+          "e8e7",
+          "g4f4"
+        ]
+      },
+      {
+        "fen": "7k/8/1p6/8/K7/2p5/8/8 w - - 0 1",
+        "expected": "a4b3",
+        "played": "a4b5",
+        "score": -238,
+        "line": [
+          "a4b5"
+        ]
+      },
+      {
+        "fen": "8/2K5/4k1P1/8/8/8/7P/8 b - - 0 1",
+        "expected": "e6f6",
+        "played": "e6e5",
+        "score": -292,
+        "line": [
+          "e6e5"
+        ]
+      },
+      {
+        "fen": "k7/7p/8/5p2/8/4K3/8/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "a8b7",
+        "score": 122,
+        "line": [
+          "a8b7"
+        ]
+      },
+      {
+        "fen": "8/8/2P1k3/2P5/6K1/8/8/8 b - - 0 1",
+        "expected": "e6e7",
+        "played": "e6e5",
+        "score": -265,
+        "line": [
+          "e6e5"
+        ]
+      },
+      {
+        "fen": "k7/8/1P6/8/8/P7/1K6/8 w - - 0 1",
+        "expected": "a3a4",
+        "played": "b2c3",
+        "score": 409,
+        "line": [
+          "b2c3"
+        ]
+      },
+      {
+        "fen": "8/p4K2/p7/8/8/8/8/6k1 w - - 0 1",
+        "expected": "f7e6",
+        "played": "f7f6",
+        "score": -128,
+        "line": [
+          "f7f6"
+        ]
+      },
+      {
+        "fen": "8/8/2P5/k7/8/1P6/8/2K5 b - - 0 1",
+        "expected": "a5b6",
+        "played": "a5b4",
+        "score": -261,
+        "line": [
+          "a5b4"
+        ]
+      },
+      {
+        "fen": "3k4/8/7p/8/8/8/1Kp5/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "c2c1q",
+        "score": 95,
+        "line": [
+          "c2c1q",
+          "b2c1"
+        ]
+      },
+      {
+        "fen": "8/7K/8/8/P7/4k3/P7/8 w - - 0 1",
+        "expected": "a4a5",
+        "played": "h7g6",
+        "score": 208,
+        "line": [
+          "h7g6"
+        ]
+      },
+      {
+        "fen": "8/8/4P3/6k1/6P1/8/8/6K1 b - - 0 1",
+        "expected": "g5f6",
+        "played": "g5g4",
+        "score": -120,
+        "line": [
+          "g5g4"
+        ]
+      },
+      {
+        "fen": "8/6kP/8/5P2/8/6K1/8/8 w - - 0 1",
+        "expected": "g3f4",
+        "played": "f5f6",
+        "score": 206,
+        "line": [
+          "f5f6",
+          "g7h7"
+        ]
+      },
+      {
+        "fen": "1k6/8/8/p7/8/4pK2/8/8 b - - 0 1",
+        "expected": "a5a4",
+        "played": "b8c7",
+        "score": 81,
+        "line": [
+          "b8c7",
+          "f3e3"
+        ]
+      },
+      {
+        "fen": "8/8/7p/1Kp5/8/8/8/k7 b - - 0 1",
+        "expected": "h6h5",
+        "played": "a1b2",
+        "score": 72,
+        "line": [
+          "a1b2",
+          "b5c5"
+        ]
+      },
+      {
+        "fen": "8/8/8/7p/4p3/6K1/k7/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "e4e3",
+        "score": 249,
+        "line": [
+          "e4e3"
+        ]
+      },
+      {
+        "fen": "6K1/k7/2P5/8/8/8/1P6/8 w - - 0 1",
+        "expected": "b2b4",
+        "played": "c6c7",
+        "score": 455,
+        "line": [
+          "c6c7"
+        ]
+      },
+      {
+        "fen": "4k3/2K5/5P2/8/8/8/7P/8 w - - 0 1",
+        "expected": "c7d6",
+        "played": "h2h4",
+        "score": 307,
+        "line": [
+          "h2h4"
+        ]
+      },
+      {
+        "fen": "4k3/6K1/8/2P5/8/2P5/8/8 w - - 0 1",
+        "expected": "g7f6",
+        "played": "c5c6",
+        "score": 315,
+        "line": [
+          "c5c6"
+        ]
+      },
+      {
+        "fen": "8/8/3p4/8/3p4/8/4K3/1k6 b - - 0 1",
+        "expected": "b1c2",
+        "played": "b1b2",
+        "score": 178,
+        "line": [
+          "b1b2"
+        ]
+      },
+      {
+        "fen": "8/8/8/K2P4/5k2/8/3P4/8 b - - 0 1",
+        "expected": "f4e5",
+        "played": "f4f3",
+        "score": -131,
+        "line": [
+          "f4f3"
+        ]
+      },
+      {
+        "fen": "3k4/6p1/8/6p1/4K3/8/8/8 b - - 0 1",
+        "expected": "g7g6",
+        "played": "g5g4",
+        "score": 150,
+        "line": [
+          "g5g4"
+        ]
+      },
+      {
+        "fen": "8/8/p7/8/8/3p4/8/5K1k b - - 0 1",
+        "expected": "a6a5",
+        "played": "d3d2",
+        "score": 370,
+        "line": [
+          "d3d2"
+        ]
+      },
+      {
+        "fen": "8/8/2k1P3/8/8/8/6P1/1K6 b - - 0 1",
+        "expected": "c6d6",
+        "played": "c6d5",
+        "score": -198,
+        "line": [
+          "c6d5"
+        ]
+      },
+      {
+        "fen": "8/1k6/7p/8/8/6p1/8/6K1 b - - 0 1",
+        "expected": "h6h5",
+        "played": "b7c6",
+        "score": 350,
+        "line": [
+          "b7c6"
+        ]
+      },
+      {
+        "fen": "8/8/2p5/8/2p2K2/8/8/6k1 b - - 0 1",
+        "expected": "g1f2",
+        "played": "c4c3",
+        "score": 245,
+        "line": [
+          "c4c3"
+        ]
+      },
+      {
+        "fen": "8/7k/8/7p/8/3pK3/8/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "h7g6",
+        "score": 78,
+        "line": [
+          "h7g6",
+          "e3d3"
+        ]
+      },
+      {
+        "fen": "8/8/2k5/4P3/8/P7/8/3K4 w - - 0 1",
+        "expected": "a3a4",
+        "played": "e5e6",
+        "score": 245,
+        "line": [
+          "e5e6"
+        ]
+      },
+      {
+        "fen": "5k2/5P2/8/8/8/8/P7/1K6 w - - 0 1",
+        "expected": "a2a4",
+        "played": "b1c2",
+        "score": 97,
+        "line": [
+          "b1c2",
+          "f8f7"
+        ]
+      }
+    ]
+  },
+  {
+    "depth": 4,
+    "totals": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "solved": [
+      223,
+      249,
+      222,
+      242
+    ],
+    "nodes": 374526,
+    "missCount": 88,
+    "misses": [
+      {
+        "fen": "8/8/8/8/k7/P7/2P5/7K w - - 0 1",
+        "expected": "c2c4",
+        "played": "h1g2",
+        "score": 86,
+        "line": [
+          "h1g2",
+          "a4a3",
+          "g2f3",
+          "a3b4"
+        ]
+      },
+      {
+        "fen": "8/8/4p2p/5K2/8/8/1k6/8 w - - 0 1",
+        "expected": "f5e6",
+        "played": "f5g6",
+        "score": -75,
+        "line": [
+          "f5g6",
+          "e6e5",
+          "g6h6",
+          "e5e4",
+          "h6g6"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4k3/4P3/7P/K7 w - - 0 1",
+        "expected": "h2h4",
+        "played": "a1b2",
+        "score": 43,
+        "line": [
+          "a1b2",
+          "e4e3",
+          "b2c3",
+          "e3f3"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/7k/5P1P/K7/8 w - - 0 1",
+        "expected": "f3f4",
+        "played": "a2b3",
+        "score": 55,
+        "line": [
+          "a2b3",
+          "h4g3",
+          "b3c4",
+          "g3f3"
+        ]
+      },
+      {
+        "fen": "5k2/8/6K1/8/8/7P/7P/8 b - - 0 1",
+        "expected": "f8g8",
+        "played": "f8e7",
+        "score": -200,
+        "line": [
+          "f8e7",
+          "h3h4",
+          "e7e6",
+          "h4h5"
+        ]
+      },
+      {
+        "fen": "8/8/8/p2p4/3K4/8/8/7k w - - 0 1",
+        "expected": "d4d5",
+        "played": "d4c3",
+        "score": -132,
+        "line": [
+          "d4c3",
+          "h1g2",
+          "c3d4",
+          "a5a4",
+          "d4d5"
+        ]
+      },
+      {
+        "fen": "8/8/7p/7k/4K2p/8/8/8 b - - 0 1",
+        "expected": "h5g4",
+        "played": "h4h3",
+        "score": 386,
+        "line": [
+          "h4h3",
+          "e4f3",
+          "h3h2",
+          "f3g2"
+        ]
+      },
+      {
+        "fen": "8/2p5/8/K1p3k1/8/8/8/8 b - - 0 1",
+        "expected": "c7c6",
+        "played": "g5f4",
+        "score": 113,
+        "line": [
+          "g5f4",
+          "a5b5",
+          "f4f3",
+          "b5c5"
+        ]
+      },
+      {
+        "fen": "8/7K/8/2P5/2P3k1/8/8/8 b - - 0 1",
+        "expected": "g4f5",
+        "played": "g4g3",
+        "score": -328,
+        "line": [
+          "g4g3",
+          "c5c6",
+          "g3f3",
+          "c6c7"
+        ]
+      },
+      {
+        "fen": "1K4k1/8/8/5P2/8/7P/8/8 w - - 0 1",
+        "expected": "h3h4",
+        "played": "b8b7",
+        "score": 185,
+        "line": [
+          "b8b7",
+          "g8f7",
+          "h3h4",
+          "f7f6"
+        ]
+      },
+      {
+        "fen": "8/8/8/7p/5K1p/3k4/8/8 b - - 0 1",
+        "expected": "d3e2",
+        "played": "d3d4",
+        "score": 228,
+        "line": [
+          "d3d4",
+          "f4g5",
+          "h4h3",
+          "g5h5"
+        ]
+      },
+      {
+        "fen": "8/8/5p2/5p2/8/8/k7/5K2 b - - 0 1",
+        "expected": "a2b3",
+        "played": "a2b2",
+        "score": 153,
+        "line": [
+          "a2b2",
+          "f1e2",
+          "f5f4",
+          "e2f3"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/1kP5/7K/1P6/8 w - - 0 1",
+        "expected": "b2b3",
+        "played": "h3g4",
+        "score": 92,
+        "line": [
+          "h3g4",
+          "b4c4",
+          "g4f5",
+          "c4b3"
+        ]
+      },
+      {
+        "fen": "8/2Pk4/8/8/2P5/3K4/8/8 w - - 0 1",
+        "expected": "d3d4",
+        "played": "c7c8q",
+        "score": 131,
+        "line": [
+          "c7c8q",
+          "d7c8",
+          "c4c5",
+          "c8d7",
+          "d3e4"
+        ]
+      },
+      {
+        "fen": "5k2/8/7p/8/3p4/1K6/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "f8e7",
+        "score": 82,
+        "line": [
+          "f8e7",
+          "b3c4",
+          "h6h5",
+          "c4d4"
+        ]
+      },
+      {
+        "fen": "8/8/5pKp/2k5/8/8/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "f6f5",
+        "score": 68,
+        "line": [
+          "f6f5",
+          "g6f5",
+          "h6h5",
+          "f5f6"
+        ]
+      },
+      {
+        "fen": "8/8/8/1p3K2/1p6/8/8/6k1 w - - 0 1",
+        "expected": "f5e4",
+        "played": "f5e5",
+        "score": -348,
+        "line": [
+          "f5e5",
+          "b4b3",
+          "e5f6",
+          "b3b2"
+        ]
+      },
+      {
+        "fen": "8/8/5p2/3p4/1K6/8/k7/8 b - - 0 1",
+        "expected": "f6f5",
+        "played": "a2b2",
+        "score": 78,
+        "line": [
+          "a2b2",
+          "b4c5",
+          "b2c3",
+          "c5d5"
+        ]
+      },
+      {
+        "fen": "8/4p3/4p3/8/8/8/6K1/1k6 b - - 0 1",
+        "expected": "b1c2",
+        "played": "b1b2",
+        "score": 161,
+        "line": [
+          "b1b2",
+          "g2f3",
+          "b2c3",
+          "f3e4"
+        ]
+      },
+      {
+        "fen": "8/5k2/8/8/3p2p1/3K4/8/8 w - - 0 1",
+        "expected": "d3d4",
+        "played": "d3e4",
+        "score": -201,
+        "line": [
+          "d3e4",
+          "f7e6",
+          "e4d4",
+          "g4g3"
+        ]
+      },
+      {
+        "fen": "8/2Pk4/8/8/5P2/K7/8/8 w - - 0 1",
+        "expected": "a3b4",
+        "played": "c7c8q",
+        "score": 141,
+        "line": [
+          "c7c8q",
+          "d7c8",
+          "f4f5",
+          "c8d7",
+          "f5f6"
+        ]
+      },
+      {
+        "fen": "3k4/8/2K5/8/8/P7/P7/8 w - - 0 1",
+        "expected": "c6b7",
+        "played": "a3a4",
+        "score": 214,
+        "line": [
+          "a3a4",
+          "d8e7",
+          "a4a5",
+          "e7e6"
+        ]
+      },
+      {
+        "fen": "8/8/3k4/8/2P5/8/P6K/8 w - - 0 1",
+        "expected": "a2a4",
+        "played": "h2g3",
+        "score": 96,
+        "line": [
+          "h2g3",
+          "d6c5",
+          "g3f4",
+          "c5c4"
+        ]
+      },
+      {
+        "fen": "4k3/8/8/8/2p2p2/5K2/8/8 w - - 0 1",
+        "expected": "f3f4",
+        "played": "f3e4",
+        "score": -166,
+        "line": [
+          "f3e4",
+          "e8e7",
+          "e4d4",
+          "f4f3",
+          "d4c4"
+        ]
+      },
+      {
+        "fen": "1k6/7p/8/1K1p4/8/8/8/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "b8c7",
+        "score": 63,
+        "line": [
+          "b8c7",
+          "b5c5",
+          "h7h5",
+          "c5d5"
+        ]
+      },
+      {
+        "fen": "8/4Pk2/8/8/P7/8/2K5/8 w - - 0 1",
+        "expected": "a4a5",
+        "played": "e7e8q",
+        "score": 198,
+        "line": [
+          "e7e8q",
+          "f7e8",
+          "a4a5",
+          "e8e7",
+          "a5a6"
+        ]
+      },
+      {
+        "fen": "8/4k3/8/8/2p2p2/2K5/8/8 w - - 0 1",
+        "expected": "c3c4",
+        "played": "c3d4",
+        "score": -203,
+        "line": [
+          "c3d4",
+          "f4f3",
+          "d4e3",
+          "c4c3",
+          "e3f3"
+        ]
+      },
+      {
+        "fen": "4k3/p7/p7/8/6K1/8/8/8 b - - 0 1",
+        "expected": "a6a5",
+        "played": "e8e7",
+        "score": 154,
+        "line": [
+          "e8e7",
+          "g4f5",
+          "a6a5",
+          "f5g6"
+        ]
+      },
+      {
+        "fen": "3k4/3P4/8/8/8/1P6/8/2K5 w - - 0 1",
+        "expected": "c1b2",
+        "played": "c1d2",
+        "score": 94,
+        "line": [
+          "c1d2",
+          "d8d7",
+          "d2e3",
+          "d7e6"
+        ]
+      },
+      {
+        "fen": "8/8/8/K7/3Pk3/8/4P3/8 w - - 0 1",
+        "expected": "e2e3",
+        "played": "d4d5",
+        "score": 92,
+        "line": [
+          "d4d5",
+          "e4d5",
+          "a5b5",
+          "d5d4"
+        ]
+      },
+      {
+        "fen": "8/6p1/4pK2/8/8/8/8/7k w - - 0 1",
+        "expected": "f6e6",
+        "played": "f6g7",
+        "score": -41,
+        "line": [
+          "f6g7",
+          "e6e5",
+          "g7f6",
+          "e5e4",
+          "f6g6"
+        ]
+      },
+      {
+        "fen": "5K2/8/8/8/3P4/1k6/P7/8 b - - 0 1",
+        "expected": "b3c4",
+        "played": "b3b4",
+        "score": -117,
+        "line": [
+          "b3b4",
+          "a2a3",
+          "b4b5",
+          "f8f7",
+          "b5c4",
+          "a3a4",
+          "c4d4"
+        ]
+      },
+      {
+        "fen": "8/3k4/8/4P3/8/8/P7/K7 w - - 0 1",
+        "expected": "a2a4",
+        "played": "a1b2",
+        "score": 81,
+        "line": [
+          "a1b2",
+          "d7e6",
+          "b2c3",
+          "e6e5"
+        ]
+      },
+      {
+        "fen": "8/8/8/2P1kP2/8/8/8/1K6 w - - 0 1",
+        "expected": "c5c6",
+        "played": "b1c2",
+        "score": 150,
+        "line": [
+          "b1c2",
+          "e5d5",
+          "f5f6",
+          "d5c5"
+        ]
+      },
+      {
+        "fen": "1k6/1P6/8/8/1PK5/8/8/8 w - - 0 1",
+        "expected": "c4c5",
+        "played": "b4b5",
+        "score": 156,
+        "line": [
+          "b4b5",
+          "b8b7",
+          "c4c5",
+          "b7c7"
+        ]
+      },
+      {
+        "fen": "8/8/7p/3p4/5K2/8/8/k7 b - - 0 1",
+        "expected": "h6h5",
+        "played": "a1b2",
+        "score": 82,
+        "line": [
+          "a1b2",
+          "f4e5",
+          "h6h5",
+          "e5d5"
+        ]
+      },
+      {
+        "fen": "6k1/8/p7/8/8/5p2/5K2/8 b - - 0 1",
+        "expected": "a6a5",
+        "played": "g8f7",
+        "score": 87,
+        "line": [
+          "g8f7",
+          "f2f3",
+          "f7e6",
+          "f3e4"
+        ]
+      },
+      {
+        "fen": "8/6k1/8/5K2/3p2p1/8/8/8 w - - 0 1",
+        "expected": "f5g4",
+        "played": "f5e4",
+        "score": -194,
+        "line": [
+          "f5e4",
+          "g7f6",
+          "e4d4",
+          "g4g3"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4P1k1/K7/7P/8 b - - 0 1",
+        "expected": "g4f4",
+        "played": "g4g5",
+        "score": -75,
+        "line": [
+          "g4g5",
+          "a3b4",
+          "g5f4",
+          "b4c5",
+          "f4e4"
+        ]
+      },
+      {
+        "fen": "8/k4K1p/7p/8/8/8/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "a7b6",
+        "score": 78,
+        "line": [
+          "a7b6",
+          "f7g7",
+          "h6h5",
+          "g7h7"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/8/P1Pk4/8/7K w - - 0 1",
+        "expected": "a3a4",
+        "played": "h1g2",
+        "score": 80,
+        "line": [
+          "h1g2",
+          "d3c3",
+          "g2f3",
+          "c3d4"
+        ]
+      },
+      {
+        "fen": "5K2/8/8/8/8/4kP2/1P6/8 b - - 0 1",
+        "expected": "e3f3",
+        "played": "e3f4",
+        "score": -95,
+        "line": [
+          "e3f4",
+          "f8f7",
+          "f4f3",
+          "b2b4"
+        ]
+      },
+      {
+        "fen": "8/8/8/p3p3/3K4/8/7k/8 w - - 0 1",
+        "expected": "d4e5",
+        "played": "d4c4",
+        "score": -154,
+        "line": [
+          "d4c4",
+          "h2g3",
+          "c4b5",
+          "e5e4",
+          "b5a5"
+        ]
+      },
+      {
+        "fen": "8/3p4/8/1K1p4/8/8/8/1k6 b - - 0 1",
+        "expected": "d7d6",
+        "played": "b1b2",
+        "score": 90,
+        "line": [
+          "b1b2",
+          "b5c5",
+          "b2c3",
+          "c5d5"
+        ]
+      },
+      {
+        "fen": "8/K7/8/8/3kP3/8/5P2/8 w - - 0 1",
+        "expected": "f2f3",
+        "played": "e4e5",
+        "score": 68,
+        "line": [
+          "e4e5",
+          "d4e5",
+          "a7b6",
+          "e5f4"
+        ]
+      },
+      {
+        "fen": "k7/6p1/8/8/8/3p4/1K6/8 b - - 0 1",
+        "expected": "a8b7",
+        "played": "d3d2",
+        "score": 80,
+        "line": [
+          "d3d2",
+          "b2c2",
+          "d2d1q",
+          "c2d1",
+          "a8b7"
+        ]
+      },
+      {
+        "fen": "3k4/8/1K6/8/P7/P7/8/8 w - - 0 1",
+        "expected": "b6b7",
+        "played": "a4a5",
+        "score": 277,
+        "line": [
+          "a4a5",
+          "d8e7",
+          "a5a6",
+          "e7e6"
+        ]
+      },
+      {
+        "fen": "8/7p/8/5p1K/8/8/1k6/8 b - - 0 1",
+        "expected": "h7h6",
+        "played": "f5f4",
+        "score": 115,
+        "line": [
+          "f5f4",
+          "h5g4",
+          "h7h5",
+          "g4f4",
+          "h5h4"
+        ]
+      },
+      {
+        "fen": "8/8/2p5/2p1K1k1/8/8/8/8 b - - 0 1",
+        "expected": "g5g6",
+        "played": "g5g4",
+        "score": 120,
+        "line": [
+          "g5g4",
+          "e5d6",
+          "c5c4",
+          "d6c6"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/6k1/4P2P/8/6K1 b - - 0 1",
+        "expected": "g4h3",
+        "played": "g4f3",
+        "score": -59,
+        "line": [
+          "g4f3",
+          "g1h2",
+          "f3e3",
+          "h2g3",
+          "e3d4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/2Pk4/8/1P6/7K w - - 0 1",
+        "expected": "b2b3",
+        "played": "h1g2",
+        "score": 75,
+        "line": [
+          "h1g2",
+          "d4c4",
+          "g2f3",
+          "c4b3"
+        ]
+      },
+      {
+        "fen": "7k/8/8/8/4p1Kp/8/8/8 w - - 0 1",
+        "expected": "g4h4",
+        "played": "g4f4",
+        "score": -166,
+        "line": [
+          "g4f4",
+          "h8g7",
+          "f4e4",
+          "h4h3"
+        ]
+      },
+      {
+        "fen": "8/2p5/4p3/4K3/8/8/8/4k3 b - - 0 1",
+        "expected": "c7c5",
+        "played": "e1f2",
+        "score": 92,
+        "line": [
+          "e1f2",
+          "e5e6",
+          "f2f3",
+          "e6f6"
+        ]
+      },
+      {
+        "fen": "8/3p4/5p2/5K2/8/8/8/5k2 w - - 0 1",
+        "expected": "f5f6",
+        "played": "f5g6",
+        "score": -94,
+        "line": [
+          "f5g6",
+          "f1f2",
+          "g6f6",
+          "f2f3"
+        ]
+      },
+      {
+        "fen": "K1k5/8/8/P7/P7/8/8/8 b - - 0 1",
+        "expected": "c8c7",
+        "played": "c8d7",
+        "score": -286,
+        "line": [
+          "c8d7",
+          "a8b7",
+          "d7e6",
+          "a5a6"
+        ]
+      },
+      {
+        "fen": "2k5/6p1/8/3K2p1/8/8/8/8 w - - 0 1",
+        "expected": "d5e4",
+        "played": "d5e5",
+        "score": -90,
+        "line": [
+          "d5e5",
+          "c8d7",
+          "e5f5",
+          "g5g4",
+          "f5g4"
+        ]
+      },
+      {
+        "fen": "k7/p7/p5K1/8/8/8/8/8 b - - 0 1",
+        "expected": "a6a5",
+        "played": "a8b7",
+        "score": 135,
+        "line": [
+          "a8b7",
+          "g6f5",
+          "b7c6",
+          "f5f6"
+        ]
+      },
+      {
+        "fen": "8/8/k7/3p4/pK6/8/8/8 b - - 0 1",
+        "expected": "a6b6",
+        "played": "d5d4",
+        "score": 171,
+        "line": [
+          "d5d4",
+          "b4c4",
+          "a4a3",
+          "c4d4"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4kP2/P7/8/2K5 w - - 0 1",
+        "expected": "a3a4",
+        "played": "c1d2",
+        "score": 74,
+        "line": [
+          "c1d2",
+          "e4f4",
+          "a3a4",
+          "f4f3"
+        ]
+      },
+      {
+        "fen": "2k5/8/7p/1Kp5/8/8/8/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "c8d7",
+        "score": 78,
+        "line": [
+          "c8d7",
+          "b5c5",
+          "h6h5",
+          "c5d5"
+        ]
+      },
+      {
+        "fen": "7k/7p/8/8/8/8/1Kp5/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "c2c1q",
+        "score": 80,
+        "line": [
+          "c2c1q",
+          "b2c1",
+          "h8g7",
+          "c1d2",
+          "g7f6"
+        ]
+      },
+      {
+        "fen": "1K6/8/8/8/1k6/7P/7P/8 w - - 0 1",
+        "expected": "h3h4",
+        "played": "b8b7",
+        "score": 140,
+        "line": [
+          "b8b7",
+          "b4c4",
+          "h3h4",
+          "c4d4"
+        ]
+      },
+      {
+        "fen": "8/7p/k7/8/8/3p4/1K6/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "d3d2",
+        "score": 85,
+        "line": [
+          "d3d2",
+          "b2c2",
+          "d2d1q",
+          "c2d1",
+          "a6b6"
+        ]
+      },
+      {
+        "fen": "8/p7/7k/8/8/8/5pK1/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "f2f1q",
+        "score": 116,
+        "line": [
+          "f2f1q",
+          "g2f1",
+          "h6g5",
+          "f1e2",
+          "g5f4"
+        ]
+      },
+      {
+        "fen": "3k4/8/4P3/8/8/P7/8/4K3 w - - 0 1",
+        "expected": "a3a4",
+        "played": "e1e2",
+        "score": 97,
+        "line": [
+          "e1e2",
+          "d8e7",
+          "a3a4",
+          "e7e6"
+        ]
+      },
+      {
+        "fen": "2k5/7p/8/8/8/8/2pK4/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "c2c1q",
+        "score": 92,
+        "line": [
+          "c2c1q",
+          "d2c1",
+          "c8d7",
+          "c1d2",
+          "h7h5"
+        ]
+      },
+      {
+        "fen": "1K6/8/4k3/8/4P3/6P1/8/8 w - - 0 1",
+        "expected": "g3g4",
+        "played": "b8b7",
+        "score": 87,
+        "line": [
+          "b8b7",
+          "e6e5",
+          "g3g4",
+          "e5e4"
+        ]
+      },
+      {
+        "fen": "7K/8/8/8/8/1P1kP3/8/8 w - - 0 1",
+        "expected": "b3b4",
+        "played": "h8g7",
+        "score": 94,
+        "line": [
+          "h8g7",
+          "d3e3",
+          "g7f6",
+          "e3f3"
+        ]
+      },
+      {
+        "fen": "8/8/8/1k2P3/8/8/7P/K7 w - - 0 1",
+        "expected": "h2h4",
+        "played": "e5e6",
+        "score": 294,
+        "line": [
+          "e5e6",
+          "b5c6",
+          "e6e7",
+          "c6d7"
+        ]
+      },
+      {
+        "fen": "4k3/p7/8/8/8/5p2/5K2/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "e8e7",
+        "score": 93,
+        "line": [
+          "e8e7",
+          "f2f3",
+          "a7a5",
+          "f3e4"
+        ]
+      },
+      {
+        "fen": "3K4/8/8/8/PkP5/8/8/8 w - - 0 1",
+        "expected": "d8c7",
+        "played": "d8e7",
+        "score": 113,
+        "line": [
+          "d8e7",
+          "b4a4",
+          "e7f6",
+          "a4b4"
+        ]
+      },
+      {
+        "fen": "4K3/8/8/8/1Pk5/8/2P5/8 w - - 0 1",
+        "expected": "c2c3",
+        "played": "b4b5",
+        "score": 106,
+        "line": [
+          "b4b5",
+          "c4b5",
+          "e8f7",
+          "b5c4"
+        ]
+      },
+      {
+        "fen": "3k4/8/4p3/8/1K2p3/8/8/8 w - - 0 1",
+        "expected": "b4c3",
+        "played": "b4c4",
+        "score": -139,
+        "line": [
+          "b4c4",
+          "e6e5",
+          "c4d5",
+          "e4e3",
+          "d5e5"
+        ]
+      },
+      {
+        "fen": "8/8/8/k2p4/8/Kp6/8/8 b - - 0 1",
+        "expected": "b3b2",
+        "played": "d5d4",
+        "score": 148,
+        "line": [
+          "d5d4",
+          "a3b3",
+          "d4d3",
+          "b3c4"
+        ]
+      },
+      {
+        "fen": "1K6/8/8/8/3P1k2/8/3P4/8 w - - 0 1",
+        "expected": "d2d3",
+        "played": "b8b7",
+        "score": 90,
+        "line": [
+          "b8b7",
+          "f4e4",
+          "b7c6",
+          "e4d4"
+        ]
+      },
+      {
+        "fen": "2K5/8/8/8/8/3Pk1P1/8/8 w - - 0 1",
+        "expected": "g3g4",
+        "played": "c8b7",
+        "score": 79,
+        "line": [
+          "c8b7",
+          "e3f3",
+          "g3g4",
+          "f3g4"
+        ]
+      },
+      {
+        "fen": "8/8/2p1pK2/8/8/8/8/1k6 b - - 0 1",
+        "expected": "c6c5",
+        "played": "b1b2",
+        "score": 62,
+        "line": [
+          "b1b2",
+          "f6e6",
+          "c6c5",
+          "e6f6"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4Pk2/8/5P2/3K4 w - - 0 1",
+        "expected": "f2f3",
+        "played": "e4e5",
+        "score": 65,
+        "line": [
+          "e4e5",
+          "f4e5",
+          "d1e2",
+          "e5f4"
+        ]
+      },
+      {
+        "fen": "4k3/p7/8/8/5pK1/8/8/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "e8e7",
+        "score": 93,
+        "line": [
+          "e8e7",
+          "g4f4",
+          "e7e6",
+          "f4e4"
+        ]
+      },
+      {
+        "fen": "k7/7p/8/5p2/8/4K3/8/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "a8b7",
+        "score": 55,
+        "line": [
+          "a8b7",
+          "e3f4",
+          "b7c6",
+          "f4f5"
+        ]
+      },
+      {
+        "fen": "3k4/8/7p/8/8/8/1Kp5/8 b - - 0 1",
+        "expected": "h6h5",
+        "played": "c2c1q",
+        "score": 97,
+        "line": [
+          "c2c1q",
+          "b2c1",
+          "h6h5",
+          "c1d2",
+          "h5h4"
+        ]
+      },
+      {
+        "fen": "8/6kP/8/5P2/8/6K1/8/8 w - - 0 1",
+        "expected": "g3f4",
+        "played": "h7h8q",
+        "score": 228,
+        "line": [
+          "h7h8q",
+          "g7h8",
+          "f5f6",
+          "h8g8",
+          "g3f4"
+        ]
+      },
+      {
+        "fen": "8/8/7p/1Kp5/8/8/8/k7 b - - 0 1",
+        "expected": "h6h5",
+        "played": "a1b2",
+        "score": 82,
+        "line": [
+          "a1b2",
+          "b5c5",
+          "h6h5",
+          "c5d5"
+        ]
+      },
+      {
+        "fen": "4k3/6K1/8/2P5/8/2P5/8/8 w - - 0 1",
+        "expected": "g7f6",
+        "played": "c5c6",
+        "score": 298,
+        "line": [
+          "c5c6",
+          "e8d8",
+          "g7f6",
+          "d8c7"
+        ]
+      },
+      {
+        "fen": "8/8/p7/8/8/3p4/8/5K1k b - - 0 1",
+        "expected": "a6a5",
+        "played": "h1h2",
+        "score": 293,
+        "line": [
+          "h1h2",
+          "f1e1",
+          "h2g3",
+          "e1d2"
+        ]
+      },
+      {
+        "fen": "8/8/2p5/8/2p2K2/8/8/6k1 b - - 0 1",
+        "expected": "g1f2",
+        "played": "c4c3",
+        "score": 350,
+        "line": [
+          "c4c3",
+          "f4e3",
+          "c3c2",
+          "e3d2"
+        ]
+      },
+      {
+        "fen": "8/2k5/4K3/3p3p/8/8/8/8 w - - 0 1",
+        "expected": "e6d5",
+        "played": "e6f5",
+        "score": -127,
+        "line": [
+          "e6f5",
+          "c7d6",
+          "f5g5",
+          "d5d4",
+          "g5h5"
+        ]
+      },
+      {
+        "fen": "5k2/5P2/8/8/8/8/P7/1K6 w - - 0 1",
+        "expected": "a2a4",
+        "played": "b1c2",
+        "score": 95,
+        "line": [
+          "b1c2",
+          "f8f7",
+          "c2d3",
+          "f7e6"
+        ]
+      }
+    ]
+  },
+  {
+    "depth": 8,
+    "totals": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "solved": [
+      248,
+      249,
+      246,
+      252
+    ],
+    "nodes": 5911781,
+    "missCount": 29,
+    "misses": [
+      {
+        "fen": "5K2/8/8/8/8/5P2/P3k3/8 b - - 0 1",
+        "expected": "e2f3",
+        "played": "e2d3",
+        "score": -196,
+        "line": [
+          "e2d3",
+          "a2a4",
+          "d3c4",
+          "f3f4",
+          "c4b4",
+          "f4f5",
+          "b4a4",
+          "f5f6"
+        ]
+      },
+      {
+        "fen": "5k2/8/6K1/8/8/7P/7P/8 b - - 0 1",
+        "expected": "f8g8",
+        "played": "f8e7",
+        "score": -363,
+        "line": [
+          "f8e7",
+          "h3h4",
+          "e7f8",
+          "h4h5",
+          "f8g8",
+          "h5h6",
+          "g8h8",
+          "h2h4"
+        ]
+      },
+      {
+        "fen": "8/2Pk4/8/8/2P5/3K4/8/8 w - - 0 1",
+        "expected": "d3d4",
+        "played": "d3e4",
+        "score": 216,
+        "line": [
+          "d3e4",
+          "d7c7",
+          "e4d5",
+          "c7d7",
+          "c4c5",
+          "d7e7",
+          "c5c6",
+          "e7f6"
+        ]
+      },
+      {
+        "fen": "8/4k3/8/3P4/8/7P/8/6K1 b - - 0 1",
+        "expected": "e7d6",
+        "played": "e7f6",
+        "score": -178,
+        "line": [
+          "e7f6",
+          "h3h4",
+          "f6e7",
+          "h4h5",
+          "e7f6",
+          "g1f2",
+          "f6e5",
+          "h5h6",
+          "e5d5"
+        ]
+      },
+      {
+        "fen": "3k4/8/2K5/8/8/P7/P7/8 w - - 0 1",
+        "expected": "c6b7",
+        "played": "a3a4",
+        "score": 351,
+        "line": [
+          "a3a4",
+          "d8c8",
+          "a4a5",
+          "c8b8",
+          "a5a6",
+          "b8a8",
+          "c6b6",
+          "a8b8"
+        ]
+      },
+      {
+        "fen": "3k4/8/4P3/8/8/6P1/8/1K6 w - - 0 1",
+        "expected": "b1c2",
+        "played": "g3g4",
+        "score": 98,
+        "line": [
+          "g3g4",
+          "d8e7",
+          "b1c2",
+          "e7e6",
+          "c2d3",
+          "e6f6",
+          "d3e4",
+          "f6g5"
+        ]
+      },
+      {
+        "fen": "3k4/3P4/8/8/8/1P6/8/2K5 w - - 0 1",
+        "expected": "c1b2",
+        "played": "b3b4",
+        "score": 102,
+        "line": [
+          "b3b4",
+          "d8d7",
+          "c1d2",
+          "d7c6",
+          "d2d3",
+          "c6b5",
+          "d3c3",
+          "b5c6"
+        ]
+      },
+      {
+        "fen": "8/8/6p1/2p5/8/3K4/8/k7 b - - 0 1",
+        "expected": "g6g5",
+        "played": "a1b2",
+        "score": 192,
+        "line": [
+          "a1b2",
+          "d3c4",
+          "g6g5",
+          "c4c5",
+          "g5g4",
+          "c5d5",
+          "g4g3",
+          "d5e4"
+        ]
+      },
+      {
+        "fen": "1k6/1P6/8/8/1PK5/8/8/8 w - - 0 1",
+        "expected": "c4c5",
+        "played": "b4b5",
+        "score": 273,
+        "line": [
+          "b4b5",
+          "b8b7",
+          "c4c5",
+          "b7c7",
+          "b5b6",
+          "c7b7",
+          "c5b5",
+          "b7c8",
+          "b5c5"
+        ]
+      },
+      {
+        "fen": "8/8/7p/3p4/5K2/8/8/k7 b - - 0 1",
+        "expected": "h6h5",
+        "played": "a1b2",
+        "score": 188,
+        "line": [
+          "a1b2",
+          "f4e5",
+          "h6h5",
+          "e5d5",
+          "h5h4",
+          "d5e4",
+          "h4h3",
+          "e4f5"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4P1k1/K7/7P/8 b - - 0 1",
+        "expected": "g4f4",
+        "played": "g4g5",
+        "score": -152,
+        "line": [
+          "g4g5",
+          "e4e5",
+          "g5f5",
+          "h2h4",
+          "f5e5",
+          "h4h5",
+          "e5f4",
+          "h5h6"
+        ]
+      },
+      {
+        "fen": "5K2/8/8/8/8/4kP2/1P6/8 b - - 0 1",
+        "expected": "e3f3",
+        "played": "e3f4",
+        "score": -131,
+        "line": [
+          "e3f4",
+          "b2b4",
+          "f4e5",
+          "b4b5",
+          "e5d5",
+          "f8f7",
+          "d5c5",
+          "f7f6",
+          "c5b5"
+        ]
+      },
+      {
+        "fen": "8/8/8/p3p3/3K4/8/7k/8 w - - 0 1",
+        "expected": "d4e5",
+        "played": "d4c4",
+        "score": -238,
+        "line": [
+          "d4c4",
+          "h2g3",
+          "c4d5",
+          "a5a4",
+          "d5c4",
+          "e5e4",
+          "c4b4",
+          "e4e3",
+          "b4a4"
+        ]
+      },
+      {
+        "fen": "8/8/4k3/8/5P2/1P6/8/6K1 b - - 0 1",
+        "expected": "e6f5",
+        "played": "e6d5",
+        "score": -172,
+        "line": [
+          "e6d5",
+          "g1g2",
+          "d5d4",
+          "g2f3",
+          "d4c3",
+          "f4f5",
+          "c3b3",
+          "f5f6"
+        ]
+      },
+      {
+        "fen": "k7/6p1/8/8/8/3p4/1K6/8 b - - 0 1",
+        "expected": "a8b7",
+        "played": "g7g5",
+        "score": 250,
+        "line": [
+          "g7g5",
+          "b2c3",
+          "g5g4",
+          "c3d3",
+          "g4g3",
+          "d3e2",
+          "g3g2",
+          "e2f2"
+        ]
+      },
+      {
+        "fen": "3k4/8/1K6/8/P7/P7/8/8 w - - 0 1",
+        "expected": "b6b7",
+        "played": "a4a5",
+        "score": 371,
+        "line": [
+          "a4a5",
+          "d8c8",
+          "a5a6",
+          "c8b8",
+          "a3a4",
+          "b8a8",
+          "a4a5",
+          "a8b8"
+        ]
+      },
+      {
+        "fen": "2k5/K7/8/8/8/6P1/6P1/8 w - - 0 1",
+        "expected": "a7b6",
+        "played": "g3g4",
+        "score": 189,
+        "line": [
+          "g3g4",
+          "c8d8",
+          "g4g5",
+          "d8e7",
+          "a7b6",
+          "e7f7",
+          "b6c5",
+          "f7e6"
+        ]
+      },
+      {
+        "fen": "8/k5p1/8/8/8/2pK4/8/8 b - - 0 1",
+        "expected": "a7b6",
+        "played": "g7g5",
+        "score": 276,
+        "line": [
+          "g7g5",
+          "d3c3",
+          "g5g4",
+          "c3d4",
+          "g4g3",
+          "d4e3",
+          "g3g2",
+          "e3f2"
+        ]
+      },
+      {
+        "fen": "7k/7p/8/8/8/8/1Kp5/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "c2c1q",
+        "score": 253,
+        "line": [
+          "c2c1q",
+          "b2c1",
+          "h7h5",
+          "c1c2",
+          "h5h4",
+          "c2d3",
+          "h4h3",
+          "d3e4",
+          "h3h2"
+        ]
+      },
+      {
+        "fen": "8/2p5/8/8/8/pK6/8/6k1 b - - 0 1",
+        "expected": "g1f2",
+        "played": "a3a2",
+        "score": 110,
+        "line": [
+          "a3a2",
+          "b3a2",
+          "g1f2",
+          "a2b3",
+          "f2g3",
+          "b3c4",
+          "g3f3",
+          "c4d5"
+        ]
+      },
+      {
+        "fen": "8/p7/7k/8/8/8/5pK1/8 b - - 0 1",
+        "expected": "a7a5",
+        "played": "f2f1q",
+        "score": 284,
+        "line": [
+          "f2f1q",
+          "g2f1",
+          "a7a5",
+          "f1f2",
+          "a5a4",
+          "f2e3",
+          "a4a3",
+          "e3e4",
+          "a3a2"
+        ]
+      },
+      {
+        "fen": "8/8/p7/4Kp2/8/8/8/6k1 w - - 0 1",
+        "expected": "e5f5",
+        "played": "e5d4",
+        "score": -207,
+        "line": [
+          "e5d4",
+          "g1f2",
+          "d4c5",
+          "f5f4",
+          "c5b4",
+          "f4f3",
+          "b4a5",
+          "f2g3",
+          "a5a6"
+        ]
+      },
+      {
+        "fen": "2k5/7p/8/8/8/8/2pK4/8 b - - 0 1",
+        "expected": "h7h5",
+        "played": "c2c1q",
+        "score": 275,
+        "line": [
+          "c2c1q",
+          "d2c1",
+          "h7h5",
+          "c1d2",
+          "h5h4",
+          "d2d3",
+          "h4h3",
+          "d3e4",
+          "h3h2"
+        ]
+      },
+      {
+        "fen": "5k2/8/p7/5p2/5K2/8/8/8 w - - 0 1",
+        "expected": "f4f5",
+        "played": "f4e5",
+        "score": -189,
+        "line": [
+          "f4e5",
+          "a6a5",
+          "e5d4",
+          "f8f7",
+          "d4e5",
+          "f7g6",
+          "e5f4",
+          "a5a4"
+        ]
+      },
+      {
+        "fen": "8/8/8/k2p4/8/Kp6/8/8 b - - 0 1",
+        "expected": "b3b2",
+        "played": "d5d4",
+        "score": 182,
+        "line": [
+          "d5d4",
+          "a3b3",
+          "a5b5",
+          "b3c2",
+          "b5c4",
+          "c2c1",
+          "d4d3",
+          "c1d2"
+        ]
+      },
+      {
+        "fen": "8/8/8/5k2/4P1P1/8/5K2/8 b - - 0 1",
+        "expected": "f5f4",
+        "played": "f5g4",
+        "score": -115,
+        "line": [
+          "f5g4",
+          "f2e3",
+          "g4g5",
+          "e4e5",
+          "g5f5",
+          "e3d4",
+          "f5e6",
+          "d4e4",
+          "e6e7"
+        ]
+      },
+      {
+        "fen": "8/6kP/8/5P2/8/6K1/8/8 w - - 0 1",
+        "expected": "g3f4",
+        "played": "f5f6",
+        "score": 239,
+        "line": [
+          "f5f6",
+          "g7h7",
+          "g3f4",
+          "h7g6",
+          "f4e5",
+          "g6f7",
+          "e5f5",
+          "f7f8",
+          "f5g6"
+        ]
+      },
+      {
+        "fen": "8/8/8/7p/4p3/6K1/k7/8 b - - 0 1",
+        "expected": "h5h4",
+        "played": "e4e3",
+        "score": 328,
+        "line": [
+          "e4e3",
+          "g3f3",
+          "h5h4",
+          "f3e3",
+          "h4h3",
+          "e3f3",
+          "h3h2",
+          "f3g2"
+        ]
+      },
+      {
+        "fen": "3k4/7p/8/8/3p4/8/4K3/8 w - - 0 1",
+        "expected": "e2d3",
+        "played": "e2f3",
+        "score": -194,
+        "line": [
+          "e2f3",
+          "h7h5",
+          "f3f4",
+          "h5h4",
+          "f4f3",
+          "d8e7",
+          "f3e4",
+          "h4h3",
+          "e4d4"
+        ]
+      }
+    ]
+  }
+]

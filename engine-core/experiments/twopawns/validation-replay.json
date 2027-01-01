@@ -1,0 +1,9 @@
+{
+  "castle-validation": {
+    "games": 192,
+    "plies": 28035,
+    "wins": 74,
+    "draws": 61,
+    "losses": 57
+  }
+}

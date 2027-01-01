@@ -1,0 +1,30 @@
+{
+  "castle-parent": {
+    "games": 24,
+    "plies": 3380,
+    "wins": 10,
+    "draws": 9,
+    "losses": 5
+  },
+  "castle-external": {
+    "games": 8,
+    "plies": 894,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8
+  },
+  "pawns-parent": {
+    "games": 32,
+    "plies": 3814,
+    "wins": 11,
+    "draws": 10,
+    "losses": 11
+  },
+  "pawns-external": {
+    "games": 16,
+    "plies": 1668,
+    "wins": 0,
+    "draws": 0,
+    "losses": 16
+  }
+}

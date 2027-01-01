@@ -1,0 +1,200 @@
+[
+  {
+    "round": 170,
+    "side": "black",
+    "fen": "r2qr1k1/1p2bp1p/3pn1pB/p1pN4/8/2PP1Q1P/PP3PP1/R4RK1 b - - 1 16",
+    "budget": 66688,
+    "played": "a4",
+    "trial": "a4",
+    "cp": -302,
+    "trial_cp": -302,
+    "line": "16...a4 17. Rfe1 a3 18. Rab1 b5 19. b4 Bg5 20. Bxg5 Qxg5 21. bxc5 Nxc5 22. Rxe8+ Rxe8 23. Rxb5"
+  },
+  {
+    "round": 170,
+    "side": "white",
+    "fen": "1r3rk1/p4pbp/3pp1p1/q7/2n5/5B1P/PPP2PP1/R1BQ1RK1 w - - 0 18",
+    "budget": 13504,
+    "played": "Rb1",
+    "trial": "Rb1",
+    "cp": -355,
+    "trial_cp": -355,
+    "line": "18. Rb1 Qxa2 19. Bf4 e5 20. Ra1 Qxb2"
+  },
+  {
+    "round": 171,
+    "side": "white",
+    "fen": "rnbq1rk1/4bppp/1p2pn2/p1pp4/3P4/PPP1PN2/2Q1BPPP/RNB2RK1 w - - 0 10",
+    "budget": 72512,
+    "played": "Ne5",
+    "trial": "Ne5",
+    "cp": -18,
+    "trial_cp": -18,
+    "line": "10. Ne5 Bb7 11. Bb2 Nc6 12. Nd2 cxd4 13. exd4 a4 14. bxa4 Nxe5 15. dxe5"
+  },
+  {
+    "round": 171,
+    "side": "black",
+    "fen": "r2r2k1/2qn1ppp/1p1bpn2/2p1N3/pP1P1P2/P1N1P3/1B2Q1PP/R4RK1 b - - 1 18",
+    "budget": 14784,
+    "played": "cxd4",
+    "trial": "cxd4",
+    "cp": -540,
+    "trial_cp": -540,
+    "line": "18...cxd4 19. Nb5 d3 20. Nxd3 Qc6 21. Nxd6 Qxd6"
+  },
+  {
+    "round": 172,
+    "side": "black",
+    "fen": "r1b2rk1/pp3ppp/2p1p3/1qb4n/2NB4/2P5/PPQ1PPPP/R3KB1R b KQ - 3 12",
+    "budget": 52288,
+    "played": "Nf4",
+    "trial": "Bxd4",
+    "cp": -259,
+    "trial_cp": -23,
+    "line": "12...Bxd4 13. cxd4 Qb4+ 14. Qc3 Qxc3+ 15. bxc3 Nf6 16. Ne5 Ne4 17. Rc1 Rd8"
+  },
+  {
+    "round": 172,
+    "side": "white",
+    "fen": "rnb2rk1/ppq2p1p/4p1p1/3p3n/1P1B4/2P1P3/P4PPP/RN1QKB1R w KQ - 0 13",
+    "budget": 78720,
+    "played": "Be2",
+    "trial": "Be2",
+    "cp": -94,
+    "trial_cp": -94,
+    "line": "13. Be2 Ng7 14. O-O Nc6 15. Bc5 Rd8 16. Na3 a6 17. Rc1"
+  },
+  {
+    "round": 173,
+    "side": "white",
+    "fen": "r1b1r1k1/1p3ppp/p1n1pn2/8/PBB5/8/1P3PPP/RN1R2K1 w - - 1 15",
+    "budget": 59520,
+    "played": "Bd6",
+    "trial": "Bd6",
+    "cp": -73,
+    "trial_cp": -73,
+    "line": "15. Bd6 Ne4 16. Bc7 e5 17. Nd2 Bf5 18. Nxe4 Bxe4"
+  },
+  {
+    "round": 173,
+    "side": "black",
+    "fen": "r4rk1/1pq1bppp/p1n2n2/N3pb2/2N5/2B1P3/PP2BPPP/2RQ1RK1 b - - 11 16",
+    "budget": 32256,
+    "played": "Bb4",
+    "trial": "Bb4",
+    "cp": -278,
+    "trial_cp": -278,
+    "line": "16...Bb4 17. Bxb4 Nxb4 18. Nd6 Qxa5 19. Nxf5 Qxa2"
+  },
+  {
+    "round": 174,
+    "side": "black",
+    "fen": "3rrbk1/1pqb1pp1/p4n1p/P1Ppp3/1PP5/4PN1P/1BQN1PP1/R4RK1 b - - 2 17",
+    "budget": 20352,
+    "played": "g6",
+    "trial": "g6",
+    "cp": -338,
+    "trial_cp": -338,
+    "line": "17...g6 18. Rad1 Bf5 19. Qc3 dxc4 20. Nxc4"
+  },
+  {
+    "round": 174,
+    "side": "white",
+    "fen": "1rbq1rk1/3n1ppp/p1Bbp3/N1pp4/2PP2n1/1P2PP2/2QB2P1/RN3R1K w - - 1 19",
+    "budget": 30528,
+    "played": "Kg1",
+    "trial": "Kg1",
+    "cp": -4995,
+    "trial_cp": -4995,
+    "line": "19. Kg1 Nh2 20. Rd1 Qg5 21. Kh1"
+  },
+  {
+    "round": 175,
+    "side": "white",
+    "fen": "2r2rk1/pp2Qp1p/6p1/8/8/P1b2N1P/1qbBPPP1/3RKB1R w - - 2 18",
+    "budget": 20672,
+    "played": "e4",
+    "trial": "e4",
+    "cp": -956,
+    "trial_cp": -956,
+    "line": "18. e4 Bxd1 19. Kxd1 Rfd8 20. Qg5 Bxd2 21. Nxd2 Qxa3"
+  },
+  {
+    "round": 175,
+    "side": "black",
+    "fen": "3r1rk1/1p2ppbp/1qpnb1p1/p2p4/PP1P1B1N/1QPBP2P/5PP1/2R1K2R b - - 1 20",
+    "budget": 22016,
+    "played": "Rfe8",
+    "trial": "Rfe8",
+    "cp": 1,
+    "trial_cp": 1,
+    "line": "20...Rfe8 21. Nf3 Ne4 22. Be5 Bxe5 23. Nxe5"
+  },
+  {
+    "round": 176,
+    "side": "black",
+    "fen": "r1b1k2r/pp3ppp/2n1pn2/2qp4/6P1/2P1P3/PP1NBPP1/R2QK1NR b KQkq - 0 10",
+    "budget": 64448,
+    "played": "Qb6",
+    "trial": "O-O",
+    "cp": -73,
+    "trial_cp": -51,
+    "line": "10...O-O 11. g5 Ne4 12. Ngf3 Rd8 13. Qa4 Nxd2 14. Nxd2"
+  },
+  {
+    "round": 176,
+    "side": "white",
+    "fen": "r1br2k1/pp2qp1p/2n2np1/3pp3/8/1NP1PNP1/PP1QBPP1/3RK2R w K - 4 15",
+    "budget": 46016,
+    "played": "Rh6",
+    "trial": "Ng5",
+    "cp": -285,
+    "trial_cp": -165,
+    "line": "15. Ng5 Bf5 16. Bb5 Ne4 17. Nxe4 Bxe4 18. O-O"
+  },
+  {
+    "round": 177,
+    "side": "white",
+    "fen": "r5nr/pppkb1pp/5p2/8/2nBN3/2P5/P3KPPP/1R4NR w - - 0 15",
+    "budget": 55616,
+    "played": "Rxb7",
+    "trial": "Rxb7",
+    "cp": -566,
+    "trial_cp": -566,
+    "line": "15. Rxb7 Kc6 16. Rb3 Kd5 17. Kd3 c5 18. Rb5 Rc8"
+  },
+  {
+    "round": 177,
+    "side": "black",
+    "fen": "r3k1r1/ppp1bp1p/2b4p/4P3/3N4/2P1P3/PP1N2PP/R3K2R b KQ - 0 14",
+    "budget": 27456,
+    "played": "Bh4+",
+    "trial": "Bh4+",
+    "cp": -4,
+    "trial_cp": -4,
+    "line": "14...Bh4+ 15. Ke2 Rxg2+ 16. Kd3 Rd8 17. Rhg1 Rxh2 18. Rg8+ Kd7 19. Rxd8+ Bxd8 20. Nxc6 Kxc6"
+  },
+  {
+    "round": "start",
+    "side": "white",
+    "fen": "1rb1k1nr/p3p2p/5pp1/q2B4/3Q4/8/PPP2PPP/R3R1K1 w k - 1 16",
+    "budget": 658944,
+    "played": "Bxg8",
+    "trial": "Bxg8",
+    "cp": -290,
+    "trial_cp": -290,
+    "line": "16. Bxg8 Rxg8 17. Qxf6 Rb7 18. Rad1 Rf8 19. Qg7 e6 20. Rxe6+ Bxe6 21. Qxb7"
+  },
+  {
+    "round": "start",
+    "side": "black",
+    "fen": "r1bq1rk1/p4ppp/2pb1n2/8/3Q4/2N1BN2/PPP2PPP/R3K2R b KQ - 1 10",
+    "budget": 629696,
+    "played": "Qe7",
+    "trial": "c5",
+    "cp": -230,
+    "trial_cp": -84,
+    "line": "10...c5 11. Qd3 Be7 12. O-O-O Qxd3 13. Rxd3 Be6 14. Re1 Bc4 15. Rdd1 Rad8"
+  }
+]

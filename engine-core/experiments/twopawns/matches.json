@@ -1,0 +1,304 @@
+{
+  "castle-parent": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "d324bd59c4f04023844e0dca70b20e442539fbce1e3334607ef26a81274a9940",
+      "0e290c13d1d8721ae91fe31b64af6b3a62a6fc84e1bafe7518781ab7b5d15dea"
+    ],
+    "reference": null,
+    "book": "a156c4256eb1d9977ace6216ef8970c92f15865e08cc9532bfb27f514a9b76ea",
+    "offset": 213,
+    "opening_pairs": 12,
+    "jobs": 3,
+    "requested_ms": null,
+    "nodes_per_move": 12000,
+    "median_elapsed_ms": [
+      32.045,
+      31.795
+    ],
+    "score_percent": 60.417,
+    "pairs_ahead": 7,
+    "pairs_tied": 2,
+    "pairs_behind": 3,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 10,
+    "draws": 9,
+    "losses": 5,
+    "points": 14.5,
+    "pair_histogram": [
+      1,
+      2,
+      2,
+      5,
+      2
+    ],
+    "mean_depth": [
+      6.31,
+      6.22
+    ],
+    "log_sha256": "87da41ee06f11563f041a4e3e852d455dad41165a592e8d018767384be449f31",
+    "pgn_sha256": "2a96a34022e4a996cb8e4008b6c6abaaceca4ad0179e42cfafb881f37ea5e5b7",
+    "turns": [
+      1498,
+      1498
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "median_nodes": [
+      12000.0,
+      12000.0
+    ],
+    "median_depth": [
+      6.0,
+      6.0
+    ]
+  },
+  "castle-external": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "d324bd59c4f04023844e0dca70b20e442539fbce1e3334607ef26a81274a9940",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "a156c4256eb1d9977ace6216ef8970c92f15865e08cc9532bfb27f514a9b76ea",
+    "offset": 225,
+    "opening_pairs": 4,
+    "jobs": 1,
+    "requested_ms": 150,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      146.52,
+      153.51
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 4,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "points": 0.0,
+    "pair_histogram": [
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      8.48,
+      30.18
+    ],
+    "log_sha256": "01e77fa44971abf4a5a0ca084fd038c4a53b3eb099c3ddf09652e86e02bcb475",
+    "pgn_sha256": "6def7452b33631c2dbd3d1ffd4cbb75336d0076c26fbf810487e3aa2ab1a131a",
+    "turns": [
+      381,
+      385
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "median_nodes": [
+      107200,
+      42985
+    ],
+    "median_depth": [
+      9,
+      15
+    ]
+  },
+  "pawns-parent": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "f9010a88285350d551fc2548413106ec15c658cdcfdb731fe1fdb28d4f39eca9",
+      "0e290c13d1d8721ae91fe31b64af6b3a62a6fc84e1bafe7518781ab7b5d15dea"
+    ],
+    "reference": null,
+    "book": "a156c4256eb1d9977ace6216ef8970c92f15865e08cc9532bfb27f514a9b76ea",
+    "offset": 229,
+    "opening_pairs": 16,
+    "jobs": 3,
+    "requested_ms": null,
+    "nodes_per_move": 12000,
+    "median_elapsed_ms": [
+      25.22,
+      25.02
+    ],
+    "score_percent": 50.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 16,
+    "pairs_behind": 0,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 11,
+    "draws": 10,
+    "losses": 11,
+    "points": 16.0,
+    "pair_histogram": [
+      0,
+      0,
+      16,
+      0,
+      0
+    ],
+    "mean_depth": [
+      6.07,
+      6.07
+    ],
+    "log_sha256": "ed077afba47aaa6cb65c8c1edf9247d3bca46ffa8d9b156024834f6bc805994d",
+    "pgn_sha256": "489a6112454d827e68b26ca466cc60559b9ab338aa82562b6fd6625c559b881c",
+    "turns": [
+      1651,
+      1651
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "median_nodes": [
+      12000,
+      12000
+    ],
+    "median_depth": [
+      6,
+      6
+    ]
+  },
+  "pawns-external": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "f9010a88285350d551fc2548413106ec15c658cdcfdb731fe1fdb28d4f39eca9",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "a156c4256eb1d9977ace6216ef8970c92f15865e08cc9532bfb27f514a9b76ea",
+    "offset": 245,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": 150,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      147.04,
+      154.29
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 8,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 16,
+    "points": 0.0,
+    "pair_histogram": [
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      8.43,
+      29.1
+    ],
+    "log_sha256": "4d031d15df6b39ab58c80f48a673ee0187107b4464c267d719304a4c420a0795",
+    "pgn_sha256": "2e1b723206a8ad24103e622c29a9b76d729c8438ea6653705330b091e23c0be1",
+    "turns": [
+      702,
+      710
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "median_nodes": [
+      90784.0,
+      36371.0
+    ],
+    "median_depth": [
+      9.0,
+      15.0
+    ]
+  }
+}

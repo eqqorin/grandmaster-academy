@@ -1,0 +1,28 @@
+{
+  "color": "white",
+  "digest": "5507d8b40abbc86037563ff71444584ad453b8a78774aa786230b52bb6dba293",
+  "modules": [
+    "597f5f89a032f31853acb88d7af511e423bf2ab2cd1f6e40678bea2a47579f22",
+    "a94e30e928578723708e798d6648e0f39501115300319568b70e17749dee28db"
+  ],
+  "stats": [
+    {
+      "kind": "win",
+      "count": 55984,
+      "previous": 40158,
+      "release": 55984,
+      "gains": 15826,
+      "losses": 0,
+      "misses": []
+    },
+    {
+      "kind": "draw",
+      "count": 162706,
+      "previous": 140288,
+      "release": 162706,
+      "gains": 22418,
+      "losses": 0,
+      "misses": []
+    }
+  ]
+}
