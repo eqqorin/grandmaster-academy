@@ -109,11 +109,10 @@ impl Network {
 
     #[inline]
     fn change(&self, acc: &mut Accumulator, color: usize, kind: usize, sq: usize, add: bool) {
-        for pov in 0..2 {
+        for (pov, dest) in acc.0.iter_mut().enumerate() {
             let index = ((color ^ pov) * 6 + kind) * 64 + (sq ^ (pov * 56));
             let row = &self.ft[index];
             // Fixed trip counts let LLVM vectorize the add/sub loops on simd128.
-            let dest = &mut acc.0[pov];
             if add {
                 for i in 0..WIDTH {
                     dest[i] += row[i];

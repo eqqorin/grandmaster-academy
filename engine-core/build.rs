@@ -1,6 +1,11 @@
 use std::{env, fs, path::PathBuf};
 
+mod kpk_gen;
+
 fn main() {
+    println!("cargo:rerun-if-changed=kpk_gen.rs");
+    let output = PathBuf::from(env::var_os("OUT_DIR").expect("Cargo build directory"));
+    fs::write(output.join("kpk.bin"), kpk_gen::solve()).expect("write KPK distances");
     println!("cargo:rustc-check-cfg=cfg(gma_sidecar)");
     println!("cargo:rustc-check-cfg=cfg(gma_starter_net)");
     println!("cargo:rerun-if-env-changed=GMA_NNUE_FILE");
