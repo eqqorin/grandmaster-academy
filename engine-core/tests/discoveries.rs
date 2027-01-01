@@ -3,6 +3,7 @@
 use gma_engine::{search::UciSession, Board};
 use std::sync::atomic::AtomicBool;
 
+#[cfg(feature = "quiet-discoveries")]
 #[test]
 fn choose_the_discovered_check_that_preserves_material() -> Result<(), &'static str> {
     // After 11...Nxd5 the two checking captures from e3 have very different continuations.
@@ -69,6 +70,7 @@ fn retain_the_mating_route_in_the_rook_ending() -> Result<(), &'static str> {
     )
 }
 
+#[cfg(feature = "quiet-discoveries")]
 #[test]
 fn hold_the_bishop_ending_by_repetition() -> Result<(), &'static str> {
     replay(

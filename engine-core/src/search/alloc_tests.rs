@@ -403,6 +403,7 @@ fn opening_search_restores_state_without_allocating() -> Result<(), &'static str
     Ok(())
 }
 
+#[cfg(feature = "quiet-discoveries")]
 #[test]
 fn interrupted_discovery_restores_single_and_multi_pv_without_allocating(
 ) -> Result<(), &'static str> {

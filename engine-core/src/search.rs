@@ -570,7 +570,7 @@ impl<'a> Search<'a> {
         self.extensions += extra;
         let result = (|| {
             for (&mv, line) in roots.moves.iter().zip(&mut roots.lines) {
-                let quiet = mv.promote == 0 && victim(b, mv).is_none();
+                let quiet = b.occupied() & (1 << mv.to) == 0;
                 let undo = self.nnue.make_move(b, mv);
                 #[cfg(feature = "reply-ordering")]
                 {
@@ -579,7 +579,13 @@ impl<'a> Search<'a> {
                 let extension = if quiet && coordination::rescue(b, mv, forked) {
                     2
                 } else {
-                    u8::from(quiet && discovery::after_quiet(b, mv))
+                    // Only bishops and knights qualify, so an empty target
+                    // cannot be a promotion or en passant for a qualifying move.
+                    u8::from(
+                        cfg!(feature = "quiet-discoveries")
+                            && quiet
+                            && discovery::after_quiet(b, mv),
+                    )
                 };
                 self.extensions += extension;
                 let child = self.negamax(b, depth - 1 + extra + extension, 1, -INF, INF);
@@ -983,7 +989,11 @@ impl<'a> Search<'a> {
             let extra = if pin || outside || rescue {
                 // See the defense and the follow-up. Share the line cap with checks.
                 (MAX_EXTENSIONS - self.extensions).min(2)
-            } else if ply == 0 && candidate.quiet() && discovery::after_quiet(b, mv) {
+            } else if cfg!(feature = "quiet-discoveries")
+                && ply == 0
+                && candidate.quiet()
+                && discovery::after_quiet(b, mv)
+            {
                 // Resolve the follow-up beyond the ordinary check extension.
                 u8::from(self.extensions < MAX_EXTENSIONS)
             } else if rooks && !candidate.quiet() {
