@@ -74,10 +74,12 @@ impl Board {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::buffer::{Buffer, MAX_MOVES};
     use crate::search::victim;
 
     #[test]
-    fn swaps_match_full_board_recaptures() {
+    fn swaps_match_full_board_recaptures() -> Result<(), &'static str> {
+        let mut moves = Buffer::<Move, MAX_MOVES>::new(Move::EMPTY);
         let mut random = 317u64;
         let mut total = 0;
         for fen in [
@@ -89,7 +91,7 @@ mod tests {
             "3rk3/3q4/3r4/3p4/4P3/3R4/3Q4/3RK3 w - -",
         ] {
             for _ in 0..24 {
-                let mut board = Board::from_fen(fen).unwrap();
+                let mut board = Board::from_fen(fen)?;
                 for _ in 0..100 {
                     board.pseudo_moves(|mv| {
                         if let Some(taken) = victim(&board, mv) {
@@ -107,7 +109,7 @@ mod tests {
                             total += 1;
                         }
                     });
-                    let mut moves = Vec::new();
+                    moves.clear();
                     board.legal_moves(|m| moves.push(m));
                     if moves.is_empty() {
                         break;
@@ -118,5 +120,6 @@ mod tests {
             }
         }
         assert!(total > 10000, "{total}");
+        Ok(())
     }
 }

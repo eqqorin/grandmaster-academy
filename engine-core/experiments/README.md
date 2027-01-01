@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Sliding attacks and opening decisions](tempo/README.md)
+
+The faster attack calculation preserved 1,279 full search results. The separate, optional opening adjustment scored [18/32 in paired games](tempo/pairs.pgn) but missed a winning discovered check at 10,000 nodes. Across both builds, Stockfish 19 won all eight games from the initial position.
+
 ### [Pawn cover for a king in the center](shelter/README.md)
 
 The [latest trial](shelter/matches.json) scored 26/48 against default and lost all 16 games to full native Stockfish 19. Across builds the [368 verified games](shelter/series.json) include 0 wins, 2 draws and 366 losses. A [quiet mate](shelter/mate.json) was gained but the change failed a new [queen sacrifice test](shelter/sacrifice.py). No deployment. The distinct synthetic total remains [16,667,618](races/WIDE.md). The next unused offset is 168.

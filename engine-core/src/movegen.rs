@@ -270,7 +270,7 @@ mod quiet_tests {
     use crate::search::victim;
 
     #[test]
-    fn prefilter_keeps_all_legal_quiet_checks() {
+    fn prefilter_keeps_all_legal_quiet_checks() -> Result<(), &'static str> {
         let mut count = 0;
         let mut skipped = 0;
         let mut check = |b: &Board| {
@@ -298,7 +298,7 @@ mod quiet_tests {
             "r3k2r/8/8/3pP3/8/8/8/R3K2R b KQkq -",
             "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
         ] {
-            let mut b = Board::from_fen(fen).unwrap();
+            let mut b = Board::from_fen(fen)?;
             check(&b);
             b.children(|_, one| {
                 check(one);
@@ -306,6 +306,7 @@ mod quiet_tests {
             });
         }
         assert!(count > 100 && skipped > 1000);
+        Ok(())
     }
 }
 

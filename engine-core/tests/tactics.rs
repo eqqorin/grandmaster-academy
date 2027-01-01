@@ -175,3 +175,17 @@ fn philidors_legacy_sacrifices_the_queen_for_smothered_mate() {
         play(&mut b, mv);
     }
 }
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn discover_check_and_attack_the_knight_on_f5() -> Result<(), &'static str> {
+    use gma_engine::search::UciSession;
+    use std::sync::atomic::AtomicBool;
+
+    // Puzzle 02nDq. Both Ng3+ and Nf4+ reveal the rook on e1, but
+    // only Ng3+ also attacks f5. At 10k the opening trial missed it.
+    let fen = "r3k2r/ppnq2pp/2pb1p2/3p1n2/3P4/P2Q1N2/1PPBNPPP/R3R1K1 w kq - 3 14";
+    let r = UciSession::default().search(fen, &[], 64, 30000, 20000, &AtomicBool::new(false))?;
+    assert_eq!(r.best_move.as_deref(), Some("e2g3"));
+    Ok(())
+}
