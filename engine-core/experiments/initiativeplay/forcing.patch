@@ -1,0 +1,116 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -147,0 +148,4 @@
++    // Only the first quiescence layer may expand non-capturing threats.
++    in_quiescence: bool,
++    #[cfg(test)]
++    q_root_targets: u64,
+@@ -166,0 +171,16 @@
++// A pawn or knight attack on two more valuable or unprotected targets.
++fn creates_fork(b: &Board, mv: Move) -> bool {
++    let enemy = &b.pieces[1 - b.side];
++    let hits = match mv.kind {
++        N => crate::movegen::attacks(N, mv.to, 0) & (enemy[B] | enemy[R] | enemy[Q]),
++        P => {
++            let pawn = 1u64 << mv.to;
++            let rank = if b.side == 0 { pawn << 8 } else { pawn >> 8 };
++            let mask = ((rank & 0xfefefefefefefefe) >> 1) | ((rank & 0x7f7f7f7f7f7f7f7f) << 1);
++            mask & (enemy[N] | enemy[B] | enemy[R] | enemy[Q])
++        }
++        _ => return false,
++    };
++    hits.count_ones() > 1
++}
++
+@@ -364,0 +385,3 @@
++            in_quiescence: false,
++            #[cfg(test)]
++            q_root_targets: 0,
+@@ -591 +614,5 @@
+-            self.qsearch(b, ply, alpha, beta)
++            let nested = self.in_quiescence;
++            self.in_quiescence = true;
++            let result = self.qsearch(b, ply, alpha, beta, !nested);
++            self.in_quiescence = nested;
++            result
+@@ -778 +805,8 @@
+-    fn qsearch(&mut self, b: &mut Board, ply: usize, mut alpha: i32, beta: i32) -> Option<i32> {
++    fn qsearch(
++        &mut self,
++        b: &mut Board,
++        ply: usize,
++        mut alpha: i32,
++        beta: i32,
++        frontier: bool,
++    ) -> Option<i32> {
+@@ -810,0 +845,4 @@
++            #[cfg(test)]
++            if ply == 0 {
++                self.q_root_targets |= 1u64 << mv.to;
++            }
+@@ -822,0 +861,34 @@
++        // A nominally quiet final move can overlook a forcing check or
++        // a direct double attack. Extend only from an open PV window.
++        // Stop after one non-capture. All subsequent checks still get
++        // their normal legal evasions.
++        if frontier && !check && beta > alpha + 1 && best + 260 >= alpha {
++            let hints = crate::movegen::QuietChecks::new(b);
++            let parent = *b;
++            let mut interrupted = false;
++            parent.pseudo_moves(|mv| {
++                if interrupted || alpha >= beta || mv.promote != 0 || victim(&parent, mv).is_some()
++                {
++                    return;
++                }
++                if !hints.possible(mv) && !creates_fork(&parent, mv) {
++                    return;
++                }
++                let undo = self.nnue.make_move(b, mv);
++                if !b.checked(1 - b.side) && (b.in_check() || creates_fork(&parent, mv)) {
++                    match self.negamax(b, 0, ply + 1, -beta, -alpha) {
++                        Some(child) if -child > best => {
++                            best = -child;
++                            self.set_pv(ply, mv);
++                            alpha = alpha.max(best);
++                        }
++                        None => interrupted = true,
++                        _ => {}
++                    }
++                }
++                self.nnue.unmake_move(b, undo);
++            });
++            if interrupted {
++                return None;
++            }
++        }
+@@ -1320,0 +1393,13 @@
++            // Inspect the capture branch directly. Quiet checking lines are
++            // separate and also contribute to the total node count.
++            let mut frontier = fresh();
++            let saved = b;
++            assert!(frontier.negamax(&mut b, 0, 0, -INF, INF).is_some());
++            assert_eq!(b, saved);
++            assert_eq!(
++                frontier.q_root_targets,
++                if expected_nodes == 1 { 0 } else { 1u64 << 35 }
++            );
++            // Keep the original node-count assertions inside quiescence,
++            // where only captures and mandatory evasions can be visited.
++            state.in_quiescence = true;
+@@ -1485,0 +1571,16 @@
++    }
++
++    #[test]
++    fn horizon_can_find_a_quiet_mate_and_restore_the_board() -> Result<(), &'static str> {
++        let mut b = Board::from_fen("7k/8/5KQ1/8/8/8/8/8 w - - 0 1")?;
++        let saved = b;
++        let mut state = fresh();
++        assert_eq!(state.negamax(&mut b, 0, 0, -INF, INF), Some(MATE_SCORE - 1));
++        assert_eq!(b, saved);
++        assert!(!state.in_quiescence && state.path.is_empty());
++        let mut limited = fresh();
++        limited.limit = 1;
++        assert_eq!(limited.negamax(&mut b, 0, 0, -INF, INF), None);
++        assert_eq!(b, saved);
++        assert!(!limited.in_quiescence && limited.path.is_empty());
++        Ok(())

@@ -1,0 +1,40 @@
+[
+  {
+    "sha": "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+    "original_nodes": 39744,
+    "results": [
+      {
+        "move": "b4b7",
+        "san": "Rb7",
+        "score": 100,
+        "depth": 6,
+        "nodes": 12000,
+        "line": "32. Rb7 Rc8 33. Rd7 Bxc5 34. dxc5 Rxc5"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 101,
+        "depth": 8,
+        "nodes": 39744,
+        "line": "32. Ra4 Nb5 33. Bb4 Rb8 34. Ne4 Rd8 35. Bxd6 Nxd6 36. Nxd6 Rxd6"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 78,
+        "depth": 12,
+        "nodes": 300000,
+        "line": "32. Ra4 Nb5 33. Ne4 Nxc3 34. Nxc3 Rb8 35. Ra7 Rb4 36. d5 Rb2 37. Ne4 Rb1+ 38. Kg2"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 102,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "32. Ra4 Nb5 33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Rb8 36. Ra2 Bxc5 37. dxc5 Rb4 38. Be5 Rb1+ 39. Kg2"
+      }
+    ]
+  }
+]

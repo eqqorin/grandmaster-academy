@@ -1,0 +1,207 @@
+{
+  "counts": {
+    "controls": 192,
+    "fresh": {
+      "games": 138,
+      "wins": 0,
+      "draws": 1,
+      "losses": 137
+    },
+    "targeted": {
+      "games": 28,
+      "wins": 0,
+      "draws": 0,
+      "losses": 28
+    },
+    "diagnostic": {
+      "games": 12,
+      "wins": 0,
+      "draws": 1,
+      "losses": 11
+    }
+  },
+  "groups": {
+    "initial_and_balanced": {
+      "games": 130,
+      "wins": 0,
+      "draws": 1,
+      "losses": 129
+    },
+    "additional_fresh": {
+      "games": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8
+    },
+    "historical_openings": {
+      "games": 18,
+      "wins": 0,
+      "draws": 0,
+      "losses": 18
+    },
+    "repeated_draw_opening": {
+      "games": 10,
+      "wins": 0,
+      "draws": 0,
+      "losses": 10
+    },
+    "historical_continuations": {
+      "games": 8,
+      "wins": 0,
+      "draws": 1,
+      "losses": 7
+    },
+    "move41_continuations": {
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4
+    }
+  },
+  "replay": {
+    "games": 370,
+    "all_plies": 48722,
+    "engine_plies": 42210,
+    "distinct_full_lines": 366
+  },
+  "fresh_incomplete_searches": [
+    {
+      "series": "blitz-a",
+      "white": 1,
+      "ply": 110,
+      "side": 0,
+      "nodes": 0,
+      "depth": 0,
+      "ms": 250.12
+    },
+    {
+      "series": "forcing-fast",
+      "white": 0,
+      "ply": 29,
+      "side": 0,
+      "nodes": 64,
+      "depth": 0,
+      "ms": 206.37
+    }
+  ],
+  "selective_tactics": {
+    "total": 1149,
+    "gained": [
+      "0C79A"
+    ],
+    "lost": [
+      "01SN2"
+    ]
+  },
+  "selective_new": {
+    "hashes": [
+      "56facacbd16387e8cd88fe649ab12c8a00bb71d1b08179e85d0eb68ba6e4620e",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "nodes_per_move": null,
+    "requested_ms": 500,
+    "games": 8,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "points": 0.0,
+    "terminations": {
+      "CHECKMATE": 8
+    },
+    "clocks": [
+      {
+        "turns": 305,
+        "median_ms": 485.02,
+        "at_least_twice_budget": 0,
+        "zero_nodes": 0,
+        "zero_depth": 0,
+        "median_depth": 9,
+        "median_nodes": 166784
+      },
+      {
+        "turns": 309,
+        "median_ms": 510.4,
+        "at_least_twice_budget": 0,
+        "zero_nodes": 0,
+        "zero_depth": 0,
+        "median_depth": 15,
+        "median_nodes": 63997
+      }
+    ],
+    "independent_replay": {
+      "selective-a": {
+        "games": 2,
+        "plies": 183,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2
+      },
+      "selective-b": {
+        "games": 2,
+        "plies": 169,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2
+      },
+      "selective-c": {
+        "games": 2,
+        "plies": 211,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2
+      },
+      "selective-d": {
+        "games": 2,
+        "plies": 179,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2
+      }
+    }
+  },
+  "selective_retest": {
+    "hashes": [
+      "56facacbd16387e8cd88fe649ab12c8a00bb71d1b08179e85d0eb68ba6e4620e",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "nodes_per_move": null,
+    "requested_ms": 1000,
+    "games": 2,
+    "wins": 0,
+    "draws": 0,
+    "losses": 2,
+    "points": 0.0,
+    "terminations": {
+      "CHECKMATE": 2
+    },
+    "clocks": [
+      {
+        "turns": 105,
+        "median_ms": 965.3,
+        "at_least_twice_budget": 0,
+        "zero_nodes": 0,
+        "zero_depth": 0,
+        "median_depth": 11,
+        "median_nodes": 666944
+      },
+      {
+        "turns": 106,
+        "median_ms": 1004.515,
+        "at_least_twice_budget": 0,
+        "zero_nodes": 0,
+        "zero_depth": 0,
+        "median_depth": 20.0,
+        "median_nodes": 308411.0
+      }
+    ],
+    "independent_replay": {
+      "selective-retry": {
+        "games": 2,
+        "plies": 243,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2
+      }
+    }
+  }
+}

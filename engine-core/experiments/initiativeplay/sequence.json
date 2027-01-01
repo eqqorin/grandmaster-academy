@@ -1,0 +1,298 @@
+{
+  "direct": [
+    {
+      "budget": "original",
+      "nodes": [
+        279296,
+        193920
+      ],
+      "first": {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 279296,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      "second": {
+        "move": "c3b4",
+        "san": "Bb4",
+        "score": 88,
+        "depth": 10,
+        "nodes": 193920,
+        "line": "33. Bb4 Rc8 34. c3 e5 35. Ne4 Bxb4 36. Rxb4 Nxc3 37. Nxc3 Rxc3 38. dxe5"
+      },
+      "both": false
+    },
+    {
+      "budget": "300k",
+      "nodes": [
+        300000,
+        300000
+      ],
+      "first": {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      "second": {
+        "move": "c3b2",
+        "san": "Bb2",
+        "score": 111,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "33. Bb2 Rb8 34. c4 Nc7 35. Bc3 Rb1+ 36. Kg2 e5 37. Ra7 Bxc5 38. dxc5 Ne6"
+      },
+      "both": false
+    },
+    {
+      "budget": "1200k",
+      "nodes": [
+        1200000,
+        1200000
+      ],
+      "first": {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 102,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "32. Ra4 Nb5 33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Rb8 36. Ra2 Bxc5 37. dxc5 Rb4 38. Be5 Rb1+ 39. Kg2"
+      },
+      "second": {
+        "move": "c3b2",
+        "san": "Bb2",
+        "score": 101,
+        "depth": 13,
+        "nodes": 1200000,
+        "line": "33. Bb2 Rb8 34. c4 Nc7 35. Bc3 e5 36. Kg2 exd4 37. Bxd4 Bxc5 38. Bxc5 Ne6 39. Bb4"
+      },
+      "both": true
+    }
+  ],
+  "net": [
+    {
+      "budget": "original",
+      "nodes": [
+        279296,
+        193920
+      ],
+      "first": {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 279296,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      "second": {
+        "move": "c3b4",
+        "san": "Bb4",
+        "score": 88,
+        "depth": 10,
+        "nodes": 193920,
+        "line": "33. Bb4 Rc8 34. c3 e5 35. Ne4 Bxb4 36. Rxb4 Nxc3 37. Nxc3 Rxc3 38. dxe5"
+      },
+      "both": false
+    },
+    {
+      "budget": "300k",
+      "nodes": [
+        300000,
+        300000
+      ],
+      "first": {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      "second": {
+        "move": "c3b2",
+        "san": "Bb2",
+        "score": 111,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "33. Bb2 Rb8 34. c4 Nc7 35. Bc3 Rb1+ 36. Kg2 e5 37. Ra7 Bxc5 38. dxc5 Ne6"
+      },
+      "both": false
+    },
+    {
+      "budget": "1200k",
+      "nodes": [
+        1200000,
+        1200000
+      ],
+      "first": {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 102,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "32. Ra4 Nb5 33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Rb8 36. Ra2 Bxc5 37. dxc5 Rb4 38. Be5 Rb1+ 39. Kg2"
+      },
+      "second": {
+        "move": "c3b2",
+        "san": "Bb2",
+        "score": 101,
+        "depth": 13,
+        "nodes": 1200000,
+        "line": "33. Bb2 Rb8 34. c4 Nc7 35. Bc3 e5 36. Kg2 exd4 37. Bxd4 Bxc5 38. Bxc5 Ne6 39. Bb4"
+      },
+      "both": true
+    }
+  ],
+  "activity": [
+    {
+      "budget": "original",
+      "nodes": [
+        279296,
+        193920
+      ],
+      "first": {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 279296,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      "second": {
+        "move": "c3b4",
+        "san": "Bb4",
+        "score": 88,
+        "depth": 10,
+        "nodes": 193920,
+        "line": "33. Bb4 Rc8 34. c3 e5 35. Ne4 Bxb4 36. Rxb4 Nxc3 37. Nxc3 Rxc3 38. dxe5"
+      },
+      "both": false
+    },
+    {
+      "budget": "300k",
+      "nodes": [
+        300000,
+        300000
+      ],
+      "first": {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      "second": {
+        "move": "c3b2",
+        "san": "Bb2",
+        "score": 111,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "33. Bb2 Rb8 34. c4 Nc7 35. Bc3 Rb1+ 36. Kg2 e5 37. Ra7 Bxc5 38. dxc5 Ne6"
+      },
+      "both": false
+    },
+    {
+      "budget": "1200k",
+      "nodes": [
+        1200000,
+        1200000
+      ],
+      "first": {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 102,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "32. Ra4 Nb5 33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Rb8 36. Ra2 Bxc5 37. dxc5 Rb4 38. Be5 Rb1+ 39. Kg2"
+      },
+      "second": {
+        "move": "c3b2",
+        "san": "Bb2",
+        "score": 101,
+        "depth": 13,
+        "nodes": 1200000,
+        "line": "33. Bb2 Rb8 34. c4 Nc7 35. Bc3 e5 36. Kg2 exd4 37. Bxd4 Bxc5 38. Bxc5 Ne6 39. Bb4"
+      },
+      "both": true
+    }
+  ],
+  "forcing": [
+    {
+      "budget": "original",
+      "nodes": [
+        279296,
+        193920
+      ],
+      "first": {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 78,
+        "depth": 12,
+        "nodes": 279296,
+        "line": "32. Ra4 Nb5 33. Ne4 Nxc3 34. Nxc3 Rb8 35. Ra7 Rb4 36. d5 Rb2 37. Ne4 Rb1+ 38. Kg2"
+      },
+      "second": {
+        "move": "c5e4",
+        "san": "Ne4",
+        "score": 91,
+        "depth": 11,
+        "nodes": 193920,
+        "line": "33. Ne4 Nxc3 34. Nxc3 Rb8 35. Ne4 Bc7 36. Ra7 Bb6 37. Rd7 Rd8 38. Rxd8+ Bxd8"
+      },
+      "both": false
+    },
+    {
+      "budget": "300k",
+      "nodes": [
+        300000,
+        300000
+      ],
+      "first": {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 78,
+        "depth": 12,
+        "nodes": 300000,
+        "line": "32. Ra4 Nb5 33. Ne4 Nxc3 34. Nxc3 Rb8 35. Ra7 Rb4 36. d5 Rb2 37. Ne4 Rb1+ 38. Kg2"
+      },
+      "second": {
+        "move": "c5e4",
+        "san": "Ne4",
+        "score": 91,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "33. Ne4 Nxc3 34. Nxc3 Rb8 35. Ne4 Bc7 36. Ra7 Bb6 37. Rd7 Rd8 38. Rxd8+ Bxd8"
+      },
+      "both": false
+    },
+    {
+      "budget": "1200k",
+      "nodes": [
+        1200000,
+        1200000
+      ],
+      "first": {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 102,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "32. Ra4 Nb5 33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Rb8 36. Ra2 Bxc5 37. dxc5 Rb4 38. Be5 Rb1+ 39. Kg2"
+      },
+      "second": {
+        "move": "c3b2",
+        "san": "Bb2",
+        "score": 108,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Ne8 36. Kg2 Nf6 37. Kf3 Kh7 38. Bc3 Kg6 39. Rb5 Ra8"
+      },
+      "both": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "sha": "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0",
+    "original_nodes": 39744,
+    "results": [
+      {
+        "move": "b4b7",
+        "san": "Rb7",
+        "score": 100,
+        "depth": 6,
+        "nodes": 12000,
+        "line": "32. Rb7 Rc8 33. Rd7 Bxc5 34. dxc5 Rxc5"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 101,
+        "depth": 8,
+        "nodes": 39744,
+        "line": "32. Ra4 Nb5 33. Bb4 Rb8 34. Ne4 Rd8 35. Bxd6 Nxd6 36. Nxd6 Rxd6"
+      },
+      {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 102,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "32. Ra4 Nb5 33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Rb8 36. Ra2 Bxc5 37. dxc5 Rb4 38. Be5 Rb1+ 39. Kg2"
+      }
+    ]
+  },
+  {
+    "sha": "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+    "original_nodes": 39744,
+    "results": [
+      {
+        "move": "b4b7",
+        "san": "Rb7",
+        "score": 100,
+        "depth": 6,
+        "nodes": 12000,
+        "line": "32. Rb7 Rc8 33. Rd7 Bxc5 34. dxc5 Rxc5"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 101,
+        "depth": 8,
+        "nodes": 39744,
+        "line": "32. Ra4 Nb5 33. Bb4 Rb8 34. Ne4 Rd8 35. Bxd6 Nxd6 36. Nxd6 Rxd6"
+      },
+      {
+        "move": "b4b2",
+        "san": "Rb2",
+        "score": 75,
+        "depth": 11,
+        "nodes": 300000,
+        "line": "32. Rb2 Rc8 33. Bb4 Nc4 34. Rb1 e5 35. c3 Kh7 36. Rd1 Kg6 37. Re1"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 102,
+        "depth": 14,
+        "nodes": 1200000,
+        "line": "32. Ra4 Nb5 33. Bb2 Rc8 34. Ra5 Nc7 35. c4 Rb8 36. Ra2 Bxc5 37. dxc5 Rb4 38. Be5 Rb1+ 39. Kg2"
+      }
+    ]
+  },
+  {
+    "sha": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "original_nodes": 39744,
+    "results": [
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 183,
+        "depth": 23,
+        "nodes": 3000125,
+        "line": "32. Ra4 Nb5"
+      },
+      {
+        "move": "b4b6",
+        "san": "Rb6",
+        "score": 54,
+        "depth": 25,
+        "nodes": 3000677,
+        "line": "32. Rb6 Rd8"
+      },
+      {
+        "move": "b4a4",
+        "san": "Ra4",
+        "score": 185,
+        "depth": 24,
+        "nodes": 3000296,
+        "line": "32. Ra4 Nb5"
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "wasm": "b69524e2a5c02f8eea04e6b3a2900c2ead01fed1d784af1e31c2dc641515763c",
+  "activity_wasm": "f4005717d8ed4217067d5e7b8ae28993c24de8aef207d99b3e6acf5e4410c650",
+  "activity_tests": 73,
+  "forcing_wasm": "8a2dccc3b1a4513ab30f7c7fcaf7f12798c36226c3bc80e1ba171368605a7d20",
+  "forcing_tests": 73
+}

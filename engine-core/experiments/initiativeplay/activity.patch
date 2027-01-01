@@ -1,0 +1,125 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -7,0 +8,2 @@
++mod activity;
++
+@@ -33 +35,2 @@
+-pub const COUNT: usize = DANGER + 1;
++pub const ACTIVITY: usize = DANGER + 1;
++pub const COUNT: usize = ACTIVITY + 1;
+@@ -110,0 +114 @@
++    w[ACTIVITY] = Weight::new(1, 0);
+@@ -211,0 +216,2 @@
++    let active = b.pieces[0][Q] != 0 && b.pieces[1][Q] != 0;
++    let mut map = [activity::Map::default(); 2];
+@@ -216,0 +223,3 @@
++        if active {
++            map[c].seed(p.attacks[c], attacks(K, king, occ));
++        }
+@@ -255 +264,5 @@
+-                mobility += (mask & safe).count_ones() as i32;
++                let choices = (mask & safe).count_ones() as i32;
++                mobility += choices;
++                if active {
++                    map[c].add(kind, mask, choices);
++                }
+@@ -283,0 +297,3 @@
++    }
++    if active {
++        emit(ACTIVITY, activity::correction(b, p, &map));
+--- /dev/null
++++ b/src/eval/activity.rs
+@@ -0,0 +1,93 @@
++//! Midgame activity and threats. Reuse the rays from the mobility calculation.
++use super::*;
++
++#[derive(Default, Clone, Copy)]
++pub(super) struct Map {
++    all: u64,
++    twice: u64,
++    knights: u64,
++    bishops: u64,
++    rooks: u64,
++    queen: u64,
++    constrained: i32,
++}
++
++impl Map {
++    #[inline(always)]
++    pub(super) fn seed(&mut self, pawns: u64, king: u64) {
++        self.all = pawns | king;
++        self.twice = pawns & king;
++    }
++
++    #[inline(always)]
++    pub(super) fn add(&mut self, kind: usize, mask: u64, choices: i32) {
++        self.twice |= self.all & mask;
++        self.all |= mask;
++        match kind {
++            N => self.knights |= mask,
++            B => self.bishops |= mask,
++            R => self.rooks |= mask,
++            _ => self.queen |= mask,
++        }
++        // A bishop looking into its own pawns and a hemmed-in rook
++        // cannot readily reinforce a hot sector.
++        if kind != Q && choices < 3 {
++            self.constrained += [0, 6, 7, 4][kind] * (3 - choices);
++        }
++    }
++}
++
++#[inline]
++fn side(b: &Board, c: usize, p: Pawns, map: &[Map; 2]) -> i32 {
++    let a = &map[c];
++    let d = &map[1 - c];
++    let them = &b.pieces[1 - c];
++    let occ = b.occ[0] | b.occ[1];
++    let king = them[K].trailing_zeros() as usize;
++    let ring = attacks(K, king, occ);
++    let targets = them[N] | them[B] | them[R] | them[Q];
++    let weak = !d.all | (a.twice & !d.twice & !p.attacks[1 - c]);
++    let safe = weak & !b.occ[c];
++    let count = |m: u64| m.count_ones() as i32;
++    let minors = a.knights | a.bishops;
++    let cheap = (p.attacks[c] & targets) | (minors & (them[R] | them[Q])) | (a.rooks & them[Q]);
++    let loose = a.all & weak & !cheap;
++    let knight = a.knights & attacks(N, king, occ) & safe;
++    let queen = a.queen & (attacks(B, king, occ) | attacks(R, king, occ)) & safe;
++    let contact = queen & ring;
++    let defended_entry = a.twice & ring & !d.twice & !p.attacks[1 - c];
++    26 * count(cheap)
++        + 20 * count(loose & targets)
++        + 14 * count(loose & them[P])
++        + 16 * count(knight).min(2)
++        + 10 * count(queen).min(3)
++        + 18 * count(contact).min(1)
++        + 8 * count(defended_entry)
++        - a.constrained
++}
++
++#[inline]
++pub(super) fn correction(b: &Board, p: Pawns, map: &[Map; 2]) -> i32 {
++    (side(b, 0, p, map) - side(b, 1, p, map)).clamp(-105, 105)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn threats_are_signed_and_do_not_leak_into_pawn_endings() -> Result<(), &'static str> {
++        let w = Board::from_fen("6k1/2q5/8/3N4/8/8/4Q3/6K1 w - - 0 1")?;
++        let b = Board::from_fen("6k1/4q3/8/8/3n4/8/2Q5/6K1 b - - 0 1")?;
++        let wp = coefficients(&w).0[ACTIVITY];
++        assert!(wp > 0);
++        assert_eq!(wp, -coefficients(&b).0[ACTIVITY]);
++        assert_eq!(evaluate(&w), evaluate(&b));
++        let ending = Board::from_fen("6k1/8/8/8/4P3/8/8/6K1 w - - 0 1")?;
++        assert_eq!(coefficients(&ending).0[ACTIVITY], 0);
++        let mut ev = Evaluator::default();
++        for pos in [w, b, ending, w] {
++            assert_eq!(ev.evaluate(&pos), evaluate(&pos));
++        }
++        Ok(())
++    }
++}

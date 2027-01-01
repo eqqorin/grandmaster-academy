@@ -1,0 +1,19 @@
+{
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "direct": "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0",
+  "suite": "44d5aa58df7550ca2b8d3b7919846c2d575ae37a2ac051d185eb7e9bd9e1e955",
+  "activity": "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+  "forcing": "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+  "selected": "activity",
+  "challenge": "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+  "screen": {
+    "activity": [
+      30.0,
+      1146
+    ],
+    "forcing": [
+      29.0,
+      1142
+    ]
+  }
+}

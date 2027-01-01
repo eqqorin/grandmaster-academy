@@ -1,0 +1,1083 @@
+{
+  "controls": {
+    "activity": {
+      "hashes": [
+        "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+        "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0"
+      ],
+      "nodes_per_move": 12000,
+      "requested_ms": null,
+      "games": 64,
+      "wins": 20,
+      "draws": 20,
+      "losses": 24,
+      "points": 30.0,
+      "terminations": {
+        "THREEFOLD_REPETITION": 14,
+        "CHECKMATE": 44,
+        "INSUFFICIENT_MATERIAL": 6
+      },
+      "clocks": [
+        {
+          "turns": 4567,
+          "median_ms": 37.68,
+          "at_least_twice_budget": null,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 6,
+          "median_nodes": 12000
+        },
+        {
+          "turns": 4569,
+          "median_ms": 37.92,
+          "at_least_twice_budget": null,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 6,
+          "median_nodes": 12000
+        }
+      ],
+      "independent_replay": {
+        "activity-parent": {
+          "games": 64,
+          "plies": 10160,
+          "wins": 20,
+          "draws": 20,
+          "losses": 24
+        }
+      },
+      "two_sided_sign_flip_p": 0.63128662109375,
+      "pairs_ahead": 9,
+      "pairs_even": 12,
+      "pairs_behind": 11
+    },
+    "forcing": {
+      "hashes": [
+        "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+        "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0"
+      ],
+      "nodes_per_move": 12000,
+      "requested_ms": null,
+      "games": 64,
+      "wins": 18,
+      "draws": 22,
+      "losses": 24,
+      "points": 29.0,
+      "terminations": {
+        "FIFTY_MOVES": 5,
+        "CHECKMATE": 42,
+        "INSUFFICIENT_MATERIAL": 6,
+        "THREEFOLD_REPETITION": 11
+      },
+      "clocks": [
+        {
+          "turns": 4539,
+          "median_ms": 26.26,
+          "at_least_twice_budget": null,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 6,
+          "median_nodes": 12000
+        },
+        {
+          "turns": 4544,
+          "median_ms": 25.6,
+          "at_least_twice_budget": null,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 6.0,
+          "median_nodes": 12000.0
+        }
+      ],
+      "independent_replay": {
+        "forcing-parent": {
+          "games": 64,
+          "plies": 10107,
+          "wins": 18,
+          "draws": 22,
+          "losses": 24
+        }
+      },
+      "two_sided_sign_flip_p": 0.42254638671875,
+      "pairs_ahead": 7,
+      "pairs_even": 12,
+      "pairs_behind": 13
+    },
+    "timed": {
+      "hashes": [
+        "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+        "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 100,
+      "games": 64,
+      "wins": 25,
+      "draws": 20,
+      "losses": 19,
+      "points": 35.0,
+      "terminations": {
+        "CHECKMATE": 44,
+        "THREEFOLD_REPETITION": 13,
+        "INSUFFICIENT_MATERIAL": 6,
+        "FIFTY_MOVES": 1
+      },
+      "clocks": [
+        {
+          "turns": 3941,
+          "median_ms": 102.57,
+          "at_least_twice_budget": 105,
+          "zero_nodes": 4,
+          "zero_depth": 4,
+          "median_depth": 7,
+          "median_nodes": 35648
+        },
+        {
+          "turns": 3937,
+          "median_ms": 102.51,
+          "at_least_twice_budget": 83,
+          "zero_nodes": 5,
+          "zero_depth": 5,
+          "median_depth": 8,
+          "median_nodes": 35968
+        }
+      ],
+      "independent_replay": {
+        "clock-0": {
+          "games": 16,
+          "plies": 2139,
+          "wins": 7,
+          "draws": 5,
+          "losses": 4
+        },
+        "clock-1": {
+          "games": 16,
+          "plies": 2146,
+          "wins": 6,
+          "draws": 4,
+          "losses": 6
+        },
+        "clock-2": {
+          "games": 16,
+          "plies": 2314,
+          "wins": 5,
+          "draws": 8,
+          "losses": 3
+        },
+        "clock-3": {
+          "games": 16,
+          "plies": 2303,
+          "wins": 7,
+          "draws": 3,
+          "losses": 6
+        }
+      },
+      "two_sided_sign_flip_p": 0.39656829833984375,
+      "pairs_ahead": 11,
+      "pairs_even": 13,
+      "pairs_behind": 8
+    }
+  },
+  "paired": {
+    "activity150": {
+      "hashes": [
+        "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 150,
+      "games": 64,
+      "wins": 0,
+      "draws": 0,
+      "losses": 64,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 64
+      },
+      "clocks": [
+        {
+          "turns": 2850,
+          "median_ms": 148.22,
+          "at_least_twice_budget": 22,
+          "zero_nodes": 1,
+          "zero_depth": 1,
+          "median_depth": 8.0,
+          "median_nodes": 65440.0
+        },
+        {
+          "turns": 2882,
+          "median_ms": 156.385,
+          "at_least_twice_budget": 36,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 15.0,
+          "median_nodes": 28110.5
+        }
+      ],
+      "independent_replay": {
+        "activity-fast": {
+          "games": 16,
+          "plies": 1846,
+          "wins": 0,
+          "draws": 0,
+          "losses": 16
+        },
+        "activity-rapid": {
+          "games": 16,
+          "plies": 1666,
+          "wins": 0,
+          "draws": 0,
+          "losses": 16
+        },
+        "blitz-a": {
+          "games": 16,
+          "plies": 1874,
+          "wins": 0,
+          "draws": 0,
+          "losses": 16
+        },
+        "blitz-b": {
+          "games": 16,
+          "plies": 1370,
+          "wins": 0,
+          "draws": 0,
+          "losses": 16
+        }
+      }
+    },
+    "activity250": {
+      "hashes": [
+        "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 250,
+      "games": 12,
+      "wins": 0,
+      "draws": 0,
+      "losses": 12,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 12
+      },
+      "clocks": [
+        {
+          "turns": 447,
+          "median_ms": 250.03,
+          "at_least_twice_budget": 1,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 8,
+          "median_nodes": 53184
+        },
+        {
+          "turns": 453,
+          "median_ms": 264.02,
+          "at_least_twice_budget": 9,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 14,
+          "median_nodes": 22593
+        }
+      ],
+      "independent_replay": {
+        "quarter": {
+          "games": 12,
+          "plies": 1092,
+          "wins": 0,
+          "draws": 0,
+          "losses": 12
+        }
+      }
+    },
+    "activity500": {
+      "hashes": [
+        "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 500,
+      "games": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 8
+      },
+      "clocks": [
+        {
+          "turns": 418,
+          "median_ms": 479.93,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 10.0,
+          "median_nodes": 269376.0
+        },
+        {
+          "turns": 422,
+          "median_ms": 504.735,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 16.0,
+          "median_nodes": 117552.0
+        }
+      ],
+      "independent_replay": {
+        "activity-deep": {
+          "games": 4,
+          "plies": 530,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4
+        },
+        "activity-long": {
+          "games": 4,
+          "plies": 438,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4
+        }
+      }
+    },
+    "activity1000": {
+      "hashes": [
+        "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 1000,
+      "games": 4,
+      "wins": 0,
+      "draws": 1,
+      "losses": 3,
+      "points": 0.5,
+      "terminations": {
+        "CHECKMATE": 3,
+        "FIFTY_MOVES": 1
+      },
+      "clocks": [
+        {
+          "turns": 272,
+          "median_ms": 973.7149999999999,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 10.0,
+          "median_nodes": 305312.0
+        },
+        {
+          "turns": 274,
+          "median_ms": 1019.685,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 17.0,
+          "median_nodes": 114582.0
+        }
+      ],
+      "independent_replay": {
+        "second-a": {
+          "games": 2,
+          "plies": 221,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "second-b": {
+          "games": 2,
+          "plies": 389,
+          "wins": 0,
+          "draws": 1,
+          "losses": 1
+        }
+      }
+    },
+    "forcing150": {
+      "hashes": [
+        "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 150,
+      "games": 32,
+      "wins": 0,
+      "draws": 0,
+      "losses": 32,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 32
+      },
+      "clocks": [
+        {
+          "turns": 1381,
+          "median_ms": 151.28,
+          "at_least_twice_budget": 22,
+          "zero_nodes": 0,
+          "zero_depth": 1,
+          "median_depth": 8,
+          "median_nodes": 45120
+        },
+        {
+          "turns": 1397,
+          "median_ms": 160.53,
+          "at_least_twice_budget": 25,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 14,
+          "median_nodes": 16479
+        }
+      ],
+      "independent_replay": {
+        "forcing-fast": {
+          "games": 16,
+          "plies": 1650,
+          "wins": 0,
+          "draws": 0,
+          "losses": 16
+        },
+        "forcing-rapid": {
+          "games": 16,
+          "plies": 1640,
+          "wins": 0,
+          "draws": 0,
+          "losses": 16
+        }
+      }
+    },
+    "forcing500": {
+      "hashes": [
+        "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 500,
+      "games": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 8
+      },
+      "clocks": [
+        {
+          "turns": 380,
+          "median_ms": 485.16999999999996,
+          "at_least_twice_budget": 1,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 9.0,
+          "median_nodes": 156448.0
+        },
+        {
+          "turns": 384,
+          "median_ms": 510.825,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 15.0,
+          "median_nodes": 63120.5
+        }
+      ],
+      "independent_replay": {
+        "forcing-long": {
+          "games": 4,
+          "plies": 420,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4
+        },
+        "forcing-deep": {
+          "games": 4,
+          "plies": 472,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4
+        }
+      }
+    }
+  },
+  "initial": {
+    "log_sha256": "c0c7a7ea21a5ef84bd228b89fb24d0c30a433554d9480c2b508dcc82dc0361df",
+    "pgn_sha256": "188e542e3c61a543cc6ad73e1e8e735bde666e8153771b83a1d3b5aa6309740f",
+    "wins": 0,
+    "draws": 0,
+    "losses": 2,
+    "clocks": [
+      {
+        "turns": 103,
+        "median_ms": 1970.92,
+        "max_ms": 2111.47,
+        "median_depth": 11,
+        "zero_depth": 0
+      },
+      {
+        "turns": 104,
+        "median_ms": 2011.53,
+        "max_ms": 2469.71,
+        "median_depth": 18.0,
+        "zero_depth": 0
+      }
+    ]
+  },
+  "rematches": {
+    "direct": {
+      "hashes": [
+        "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 150,
+      "games": 6,
+      "wins": 0,
+      "draws": 0,
+      "losses": 6,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 6
+      },
+      "clocks": [
+        {
+          "turns": 392,
+          "median_ms": 150.885,
+          "at_least_twice_budget": 3,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 8.0,
+          "median_nodes": 51392.0
+        },
+        {
+          "turns": 395,
+          "median_ms": 159.66,
+          "at_least_twice_budget": 2,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 14,
+          "median_nodes": 21545
+        }
+      ],
+      "independent_replay": {
+        "retry-direct": {
+          "games": 6,
+          "plies": 883,
+          "wins": 0,
+          "draws": 0,
+          "losses": 6
+        }
+      }
+    },
+    "net": {
+      "hashes": [
+        "afbcf4d55c1878392469da19a5869f127f1e19594755bb9a5120c19c3000c4df",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 150,
+      "games": 6,
+      "wins": 0,
+      "draws": 0,
+      "losses": 6,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 6
+      },
+      "clocks": [
+        {
+          "turns": 286,
+          "median_ms": 149.615,
+          "at_least_twice_budget": 6,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 8.0,
+          "median_nodes": 57664.0
+        },
+        {
+          "turns": 289,
+          "median_ms": 157.16,
+          "at_least_twice_budget": 5,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 14,
+          "median_nodes": 23927
+        }
+      ],
+      "independent_replay": {
+        "retry-net": {
+          "games": 6,
+          "plies": 671,
+          "wins": 0,
+          "draws": 0,
+          "losses": 6
+        }
+      }
+    },
+    "forcing": {
+      "hashes": [
+        "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 150,
+      "games": 6,
+      "wins": 0,
+      "draws": 0,
+      "losses": 6,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 6
+      },
+      "clocks": [
+        {
+          "turns": 260,
+          "median_ms": 151.95,
+          "at_least_twice_budget": 6,
+          "zero_nodes": 1,
+          "zero_depth": 1,
+          "median_depth": 7.0,
+          "median_nodes": 39232.0
+        },
+        {
+          "turns": 263,
+          "median_ms": 162.2,
+          "at_least_twice_budget": 5,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 14,
+          "median_nodes": 16595
+        }
+      ],
+      "independent_replay": {
+        "retry-forcing": {
+          "games": 6,
+          "plies": 619,
+          "wins": 0,
+          "draws": 0,
+          "losses": 6
+        }
+      }
+    }
+  },
+  "round160": {
+    "activity": {
+      "hashes": [
+        "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 500,
+      "games": 2,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 2
+      },
+      "clocks": [
+        {
+          "turns": 121,
+          "median_ms": 480.15,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 10,
+          "median_nodes": 313600
+        },
+        {
+          "turns": 122,
+          "median_ms": 506.055,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 17.0,
+          "median_nodes": 142803.5
+        }
+      ],
+      "independent_replay": {
+        "round-activity": {
+          "games": 2,
+          "plies": 275,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    },
+    "direct": {
+      "hashes": [
+        "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 500,
+      "games": 2,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 2
+      },
+      "clocks": [
+        {
+          "turns": 49,
+          "median_ms": 481.02,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 9,
+          "median_nodes": 206336
+        },
+        {
+          "turns": 50,
+          "median_ms": 506.265,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 17.5,
+          "median_nodes": 93760.0
+        }
+      ],
+      "independent_replay": {
+        "round-direct": {
+          "games": 2,
+          "plies": 131,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    },
+    "net": {
+      "hashes": [
+        "afbcf4d55c1878392469da19a5869f127f1e19594755bb9a5120c19c3000c4df",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 500,
+      "games": 2,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 2
+      },
+      "clocks": [
+        {
+          "turns": 73,
+          "median_ms": 481.95,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 9,
+          "median_nodes": 168448
+        },
+        {
+          "turns": 74,
+          "median_ms": 509.59000000000003,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 17.0,
+          "median_nodes": 90530.0
+        }
+      ],
+      "independent_replay": {
+        "round-net": {
+          "games": 2,
+          "plies": 179,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    },
+    "forcing": {
+      "hashes": [
+        "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "nodes_per_move": null,
+      "requested_ms": 500,
+      "games": 2,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "points": 0.0,
+      "terminations": {
+        "CHECKMATE": 2
+      },
+      "clocks": [
+        {
+          "turns": 80,
+          "median_ms": 484.355,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 9.0,
+          "median_nodes": 167336.5
+        },
+        {
+          "turns": 81,
+          "median_ms": 510.65,
+          "at_least_twice_budget": 0,
+          "zero_nodes": 0,
+          "zero_depth": 0,
+          "median_depth": 16,
+          "median_nodes": 71704
+        }
+      ],
+      "independent_replay": {
+        "round-forcing": {
+          "games": 2,
+          "plies": 193,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    }
+  },
+  "tactics": {
+    "direct": {
+      "total": 1149,
+      "quiet": 207
+    },
+    "activity": {
+      "total": 1146,
+      "quiet": 208,
+      "gained": [
+        "00XXM",
+        "017Vq",
+        "01A5W",
+        "08OPe",
+        "0A5s6",
+        "0AXg1",
+        "0SL13"
+      ],
+      "lost": [
+        "00isY",
+        "01WXF",
+        "05gRn",
+        "06O8q",
+        "06dkb",
+        "08YDd",
+        "09KIV",
+        "0AaTE",
+        "0BNSS",
+        "0VkoT"
+      ]
+    },
+    "forcing": {
+      "total": 1142,
+      "quiet": 204,
+      "gained": [
+        "00Gz6",
+        "017Vq",
+        "01mvn",
+        "06K84",
+        "08OPe",
+        "0C79A"
+      ],
+      "lost": [
+        "003aS",
+        "00WoW",
+        "00p5I",
+        "019Qi",
+        "01SN2",
+        "01W7X",
+        "02GAF",
+        "041sJ",
+        "04B7R",
+        "04JfE",
+        "05gRn",
+        "0BNSS",
+        "0ZyGw"
+      ]
+    }
+  },
+  "previous": {
+    "direct": {
+      "vs_direct": {
+        "n": 24,
+        "mean": 0,
+        "median": 0.0,
+        "better": 0,
+        "same": 24,
+        "worse": 0
+      },
+      "first_choices": 0,
+      "cases": [
+        {
+          "round": 140,
+          "side": "black",
+          "target": "Nd5",
+          "choice": "Rxf7",
+          "difference": 0
+        },
+        {
+          "round": 144,
+          "side": "black",
+          "target": "Ne7",
+          "choice": "O-O-O",
+          "difference": 0
+        }
+      ]
+    },
+    "activity": {
+      "vs_direct": {
+        "n": 24,
+        "mean": 48.208333333333336,
+        "median": 0.0,
+        "better": 11,
+        "same": 12,
+        "worse": 1
+      },
+      "first_choices": 4,
+      "cases": [
+        {
+          "round": 139,
+          "side": "black",
+          "target": "a6",
+          "choice": "a6",
+          "difference": 21
+        },
+        {
+          "round": 140,
+          "side": "black",
+          "target": "Nd5",
+          "choice": "Rxf7",
+          "difference": 0
+        },
+        {
+          "round": 140,
+          "side": "white",
+          "target": "b3",
+          "choice": "b3",
+          "difference": 88
+        },
+        {
+          "round": 141,
+          "side": "black",
+          "target": "O-O-O",
+          "choice": "Qa3",
+          "difference": 247
+        },
+        {
+          "round": 142,
+          "side": "black",
+          "target": "Bxe3",
+          "choice": "Bxe3",
+          "difference": 254
+        },
+        {
+          "round": 142,
+          "side": "white",
+          "target": "Qe2",
+          "choice": "Bb2",
+          "difference": 41
+        },
+        {
+          "round": 144,
+          "side": "black",
+          "target": "Ne7",
+          "choice": "Nb4",
+          "difference": 203
+        },
+        {
+          "round": 144,
+          "side": "white",
+          "target": "Bg5",
+          "choice": "Nc3",
+          "difference": 17
+        },
+        {
+          "round": 65,
+          "side": "white",
+          "target": "Ng5",
+          "choice": "Qh5",
+          "difference": -45
+        },
+        {
+          "round": 66,
+          "side": "white",
+          "target": "c4",
+          "choice": "a4",
+          "difference": 104
+        },
+        {
+          "round": 67,
+          "side": "black",
+          "target": "d4",
+          "choice": "Rc8",
+          "difference": 41
+        },
+        {
+          "round": 68,
+          "side": "black",
+          "target": "dxc3",
+          "choice": "dxc3",
+          "difference": 152
+        },
+        {
+          "round": 68,
+          "side": "white",
+          "target": "Nb3",
+          "choice": "e4",
+          "difference": 34
+        }
+      ]
+    },
+    "forcing": {
+      "vs_direct": {
+        "n": 24,
+        "mean": 13.416666666666666,
+        "median": 0.0,
+        "better": 3,
+        "same": 21,
+        "worse": 0
+      },
+      "first_choices": 2,
+      "cases": [
+        {
+          "round": 139,
+          "side": "black",
+          "target": "a6",
+          "choice": "a6",
+          "difference": 21
+        },
+        {
+          "round": 140,
+          "side": "black",
+          "target": "Nd5",
+          "choice": "Rxf7",
+          "difference": 0
+        },
+        {
+          "round": 143,
+          "side": "black",
+          "target": "Rdc8",
+          "choice": "Bg4",
+          "difference": 16
+        },
+        {
+          "round": 144,
+          "side": "black",
+          "target": "Ne7",
+          "choice": "O-O-O",
+          "difference": 0
+        },
+        {
+          "round": 67,
+          "side": "white",
+          "target": "Qf5",
+          "choice": "Qf5",
+          "difference": 285
+        }
+      ]
+    }
+  }
+}

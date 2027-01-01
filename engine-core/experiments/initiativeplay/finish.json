@@ -1,0 +1,54 @@
+{
+  "activity-continue-1000": {
+    "model": "activity",
+    "ms": 1000,
+    "history": "g1f3 d7d5 c2c3 g8f6 d2d4 c7c6 d1b3 a7a5 a2a4 d8c7 c1g5 h7h6 g5f6 g7f6 b1d2 e7e5 e2e4 c8e6 e4d5 c6d5 c3c4 d5c4 f1c4 e6c4 b3c4 c7c4 d2c4 b8c6 d4e5 f6e5 e1g1 f7f6 a1d1 f8b4 c4b6 a8d8 d1d8 c6d8 f1d1 e8f7 b6d5 d8c6 d5b4 a5b4 d1d7 f7e6 d7b7 h8d8 g2g4 d8d1 g1g2 d1b1 b7c7 e6d5 c7d7 d5c5 f3d2 b1b2 d2e4 c5b6 e4f6 b4b3 d7d5 c6d4 d5e5 b2d2 f6e4 d2c2 a4a5 b6c7 e5e7 c7c6 a5a6 d4b5 e7e6 c6c7 e6e5 b5d4 a6a7 c2a2",
+    "log_sha256": "736c6530461d207f1f9cf298fcb5fef1d6d1e4e358f2a88178e5cb369babdcff",
+    "pgn_sha256": "58c347fc4b2ca4c48f77cce3c76bbf7faa5076042666acaaa8256f34f94c569c",
+    "wins": 0,
+    "draws": 0,
+    "losses": 2,
+    "clocks": [
+      {
+        "turns": 56,
+        "median_ms": 965.54,
+        "max_ms": 1126.5,
+        "median_depth": 10.0,
+        "zero_depth": 0
+      },
+      {
+        "turns": 57,
+        "median_ms": 1004.19,
+        "max_ms": 1121.76,
+        "median_depth": 23,
+        "zero_depth": 0
+      }
+    ]
+  },
+  "forcing-continue-1000": {
+    "model": "forcing",
+    "ms": 1000,
+    "history": "g1f3 d7d5 c2c3 g8f6 d2d4 c7c6 d1b3 a7a5 a2a4 d8c7 c1g5 h7h6 g5f6 g7f6 b1d2 e7e5 e2e4 c8e6 e4d5 c6d5 c3c4 d5c4 f1c4 e6c4 b3c4 c7c4 d2c4 b8c6 d4e5 f6e5 e1g1 f7f6 a1d1 f8b4 c4b6 a8d8 d1d8 c6d8 f1d1 e8f7 b6d5 d8c6 d5b4 a5b4 d1d7 f7e6 d7b7 h8d8 g2g4 d8d1 g1g2 d1b1 b7c7 e6d5 c7d7 d5c5 f3d2 b1b2 d2e4 c5b6 e4f6 b4b3 d7d5 c6d4 d5e5 b2d2 f6e4 d2c2 a4a5 b6c7 e5e7 c7c6 a5a6 d4b5 e7e6 c6c7 e6e5 b5d4 a6a7 c2a2",
+    "log_sha256": "2fcc5116d55323edd9a67598c8d700e661cd15dd057833e5868dde4f37f39e48",
+    "pgn_sha256": "ef7db8b4968be395a2ac55888d0e95835dec7688f5aa80a73d41f241eaca42de",
+    "wins": 0,
+    "draws": 0,
+    "losses": 2,
+    "clocks": [
+      {
+        "turns": 94,
+        "median_ms": 969.01,
+        "max_ms": 1241.76,
+        "median_depth": 9.0,
+        "zero_depth": 0
+      },
+      {
+        "turns": 95,
+        "median_ms": 1010.61,
+        "max_ms": 1208.14,
+        "median_depth": 17,
+        "zero_depth": 0
+      }
+    ]
+  }
+}

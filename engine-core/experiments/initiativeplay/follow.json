@@ -1,0 +1,59 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 8,
+  "wins": 0,
+  "draws": 0,
+  "losses": 8,
+  "matches": [
+    {
+      "pgn": "round-activity.pgn",
+      "pgn_sha256": "f3812b4d822027bb8202e6aa5a20a67bcac57e971f36f6896d7df7662790364b",
+      "candidate": "45bf09bfb1d7ede7c213ec82360697cce71974fa012efcd89688f5d8588ce0c9",
+      "requested_ms": 500,
+      "pairs": 1,
+      "wins": [],
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "pgn": "round-direct.pgn",
+      "pgn_sha256": "db0f0de21a9f89f4a4b013a6fc4f30d96b21f3f216e7aa9ec864ecab3eba3664",
+      "candidate": "0d31a955ef3eef86b901d88be2484e6e7a0257c2072c5cb9543b112b6d4c10f0",
+      "requested_ms": 500,
+      "pairs": 1,
+      "wins": [],
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "pgn": "round-net.pgn",
+      "pgn_sha256": "5581a6e484558cabf5d423be706ea1f58771c4f0f1580117bd4bb6fd195fc4ab",
+      "candidate": "afbcf4d55c1878392469da19a5869f127f1e19594755bb9a5120c19c3000c4df",
+      "requested_ms": 500,
+      "pairs": 1,
+      "wins": [],
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "pgn": "round-forcing.pgn",
+      "pgn_sha256": "c3e810549601c7c7723bccfe0dd66ded104eca34915c5c6c588279436e0ca967",
+      "candidate": "fb7af883a9313bb2a6ea53a95d78bb487aaf32e6421bf426424a22146b58bab5",
+      "requested_ms": 500,
+      "pairs": 1,
+      "wins": [],
+      "draws": 0,
+      "losses": 2
+    }
+  ]
+}

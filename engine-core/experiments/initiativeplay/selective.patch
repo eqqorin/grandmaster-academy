@@ -1,0 +1,39 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -149,0 +150 @@
++    race: bool,
+@@ -385,0 +387 @@
++            race: false,
+@@ -406,0 +409,5 @@
++        // In pawn races a single forcing tempo can change who promotes.
++        // Decide once at the root and keep the policy stable down the tree.
++        self.race = (b.pieces[0][Q] | b.pieces[1][Q]) == 0
++            && (b.pieces[0][P] & 0x00ffff0000000000) != 0
++            && (b.pieces[1][P] & 0x0000000000ffff00) != 0;
+@@ -616 +623 @@
+-            let result = self.qsearch(b, ply, alpha, beta, !nested);
++            let result = self.qsearch(b, ply, alpha, beta, self.race && !nested);
+@@ -1395,0 +1403 @@
++            frontier.race = true;
+@@ -1573,0 +1582,17 @@
++    fn forcing_requires_two_advanced_sides_and_no_queen() -> Result<(), &'static str> {
++        let mut state = fresh();
++        for (fen, wanted) in [
++            ("4k2r/8/2P5/8/8/6p1/8/R3K3 w - - 0 1", true),
++            ("4k2r/2P5/8/8/8/8/6p1/R3K3 b - - 0 1", true),
++            ("4k2r/8/2P5/8/6p1/8/8/R3K3 w - - 0 1", false),
++            ("4k2r/8/8/2P5/8/6p1/8/R3K3 w - - 0 1", false),
++            ("4k2q/8/2P5/8/8/6p1/8/R3K3 w - - 0 1", false),
++        ] {
++            let b = Board::from_fen(fen)?;
++            state.init_evaluation(&b);
++            assert_eq!(state.race, wanted);
++        }
++        Ok(())
++    }
++
++    #[test]
+@@ -1577,0 +1603 @@
++        state.race = true;
+@@ -1581,0 +1608 @@
++        limited.race = true;

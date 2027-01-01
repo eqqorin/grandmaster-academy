@@ -1,0 +1,90 @@
+{
+  "fresh": {
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "games": 8,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "matches": [
+      {
+        "pgn": "selective-a.pgn",
+        "pgn_sha256": "0ac64a3c4cb30e7e108ce587a64902683e93a3583bd2eed5cfcaf301d6c9dd89",
+        "candidate": "56facacbd16387e8cd88fe649ab12c8a00bb71d1b08179e85d0eb68ba6e4620e",
+        "requested_ms": 500,
+        "pairs": 1,
+        "wins": [],
+        "draws": 0,
+        "losses": 2
+      },
+      {
+        "pgn": "selective-b.pgn",
+        "pgn_sha256": "13b2e8f569322eb377116c79f5aab80f3028b622d2a9f5daeecb200b6f59af71",
+        "candidate": "56facacbd16387e8cd88fe649ab12c8a00bb71d1b08179e85d0eb68ba6e4620e",
+        "requested_ms": 500,
+        "pairs": 1,
+        "wins": [],
+        "draws": 0,
+        "losses": 2
+      },
+      {
+        "pgn": "selective-c.pgn",
+        "pgn_sha256": "d9362a41ee7b0bc749188599a4e1808000b7cbbaa4484683138e157d09f9f2b6",
+        "candidate": "56facacbd16387e8cd88fe649ab12c8a00bb71d1b08179e85d0eb68ba6e4620e",
+        "requested_ms": 500,
+        "pairs": 1,
+        "wins": [],
+        "draws": 0,
+        "losses": 2
+      },
+      {
+        "pgn": "selective-d.pgn",
+        "pgn_sha256": "d4bf0761364cadfa5cffe81091f441e0d8332c27f4e2aa634140203b6a92674b",
+        "candidate": "56facacbd16387e8cd88fe649ab12c8a00bb71d1b08179e85d0eb68ba6e4620e",
+        "requested_ms": 500,
+        "pairs": 1,
+        "wins": [],
+        "draws": 0,
+        "losses": 2
+      }
+    ]
+  },
+  "round160": {
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "games": 2,
+    "wins": 0,
+    "draws": 0,
+    "losses": 2,
+    "matches": [
+      {
+        "pgn": "selective-retry.pgn",
+        "pgn_sha256": "bed7506431728c9848eeec65324b0b520a0a1b6b7d599bea4d607d433f247855",
+        "candidate": "56facacbd16387e8cd88fe649ab12c8a00bb71d1b08179e85d0eb68ba6e4620e",
+        "requested_ms": 1000,
+        "pairs": 1,
+        "wins": [],
+        "draws": 0,
+        "losses": 2
+      }
+    ]
+  }
+}

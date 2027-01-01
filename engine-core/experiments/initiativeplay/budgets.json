@@ -1,0 +1,173 @@
+{
+  "continuation_nodes": 182016,
+  "trials": [
+    {
+      "move": "e5e7",
+      "san": "Re7+",
+      "score": 197,
+      "depth": 9,
+      "nodes": 100000,
+      "line": "41. Re7+ Kb6 42. Nd6 Kc5 43. Nc8 Nc6 44. Rb7 Nxa7 45. Rxa7 b2 46. Rc7+ Kd4"
+    },
+    {
+      "move": "e5e7",
+      "san": "Re7+",
+      "score": 197,
+      "depth": 9,
+      "nodes": 150000,
+      "line": "41. Re7+ Kb6 42. Nd6 Kc5 43. Nc8 Nc6 44. Rb7 Nxa7 45. Rxa7 b2 46. Rc7+ Kd4"
+    },
+    {
+      "move": "e5e7",
+      "san": "Re7+",
+      "score": 197,
+      "depth": 9,
+      "nodes": 182016,
+      "line": "41. Re7+ Kb6 42. Nd6 Kc5 43. Nc8 Nc6 44. Rb7 Nxa7 45. Rxa7 b2 46. Rc7+ Kd4"
+    },
+    {
+      "move": "e5e7",
+      "san": "Re7+",
+      "score": 197,
+      "depth": 9,
+      "nodes": 200000,
+      "line": "41. Re7+ Kb6 42. Nd6 Kc5 43. Nc8 Nc6 44. Rb7 Nxa7 45. Rxa7 b2 46. Rc7+ Kd4"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 189,
+      "depth": 10,
+      "nodes": 250000,
+      "line": "41. Rd5 Nc6 42. Rb5 Rxa7 43. Rxb3 Ra1 44. Kg3 Rg1+ 45. Kh3 Nd4 46. Rb4"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 189,
+      "depth": 10,
+      "nodes": 300000,
+      "line": "41. Rd5 Nc6 42. Rb5 Rxa7 43. Rxb3 Ra1 44. Kg3 Rg1+ 45. Kh3 Nd4 46. Rb4"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 189,
+      "depth": 10,
+      "nodes": 344576,
+      "line": "41. Rd5 Nc6 42. Rb5 Rxa7 43. Rxb3 Ra1 44. Kg3 Rg1+ 45. Kh3 Nd4 46. Rb4"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 189,
+      "depth": 10,
+      "nodes": 350000,
+      "line": "41. Rd5 Nc6 42. Rb5 Rxa7 43. Rxb3 Ra1 44. Kg3 Rg1+ 45. Kh3 Nd4 46. Rb4"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 400000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 450000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 500000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 550000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 600000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 650000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 700000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 750000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 800000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 850000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 900000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 950000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    },
+    {
+      "move": "e5d5",
+      "san": "Rd5",
+      "score": 192,
+      "depth": 11,
+      "nodes": 1000000,
+      "line": "41. Rd5 Nc6 42. Nc3 Ra1 43. Rb5 Nxa7 44. Rxb3 Nc6 45. Nb5+ Kd7 46. Rd3+ Ke7 47. Kg3"
+    }
+  ]
+}
