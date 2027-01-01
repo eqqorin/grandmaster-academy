@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Quiet defenses and king safety](levers/README.md)
+
+The [new endgames](levers/keys.json) bring the total to **21,335,448 distinct synthetic exercises**. A rescue rule and a separate [pawn contact evaluation](levers/storm/README.md) each scored 18½/40 against the immediate parent. Both lost all 24 games against full native Stockfish 19. The [combined record](levers/storm/cumulative.json) stands at **0 wins, 2 draws and 486 losses** across 244 paired openings. Five more zero-node decisions failed reliability. A [separate emergency response](levers/driver.json) supplied legal backups in two of the three original stalls. It has no match result. Next unused development offset 140. No promotion or deployment.
+
 ### [Native startup and short mate defense](dispatch/README.md)
 
 Reusing the worker and cleared storage cut median startup by 27.8% in the planned comparison. One move still [failed the reliability check](dispatch/series.json). The trial scored 27½/48 against default and lost all 24 games against full native Stockfish 19. The [440 games across builds](dispatch/cumulative.json) include 0 wins, 2 draws and 438 losses. Two [early decisions](dispatch/costly.json) remained over a pawn behind at 2.4 million nodes. A [postgame change](dispatch/defending-results.json) found a longer mate defense and preserved the ordinary benchmark answers. No deployment. The [full emergency-move check](dispatch/grid.json) reused 3,950,382 positions. The distinct synthetic total remains 20,618,080. The next unused offset in [the current book](escapes/development.pgn) is 36.

@@ -1,0 +1,38 @@
+{
+  "tests": 76,
+  "clippy": true,
+  "base": "60553b291741e86ab871891f868eb0829162b34a8684f77ba3dca0fd3e9affe5",
+  "files": {
+    "target/release/uci": "029ff061c761aff9a73fcb7410b2fc7228a7849d6a22298203c5cddffa290094",
+    "src/bin/uci.rs": "63123218dca804d2221fdb2377536262774bda7e05ebae5f6610fb241ec0bebc",
+    "src/bin/continuation.inc": "4d9547604f94c57d8bfaa1211be718f5023900a56023b2e32ef97aa5900c7db0",
+    "src/bin/continuations.tsv": "49a22bd1598ab2c334b95e33dca5eccc98f477be3b9cc7141074835fe32faad8"
+  },
+  "simulated": 1039,
+  "matched": 498,
+  "stalls": [
+    [
+      "e3c1",
+      "-"
+    ],
+    [
+      "c3e1",
+      "b2a3"
+    ],
+    [
+      "a7a5",
+      "d8c8"
+    ]
+  ],
+  "bench": "d85e0cf29d366d5eb98a0babb15bedfb648bae3d3c1f1d4332cea28afadad5ea",
+  "same_answers": true,
+  "sources": {
+    "driver.sh": "703d758068bb313e025153eb3419d673f40ec9e3cae87805727dbe26436399df",
+    "driver.py": "89f4c475297e260dcaff99cf084862c4d65ccec23a201da8d7ecb7c98f7c5c6f",
+    "continuation.rs": "99f29ed542100d6e90cc108244c78d08d72e4ac4c2f0aabf5b2e49d16bd19787",
+    "continuation.tests": "a8b90906ef02788df2f4b0888cc54cac16484dff64d3f02577c919b75c44aaab",
+    "prior.json": "7bdbd2d80546b15327826eff5a707ed274a3f7a5a095b80127358f86140f62d1",
+    "forecast.json": "4e5764c3e000b9e8862510d19cf315d68f18720b2ce3179b1dac95d97be3b47e",
+    "driver_check.py": "c567be6e3d7e60d74714c49bb58c120b35ec1055db8b576fa29b0a20441e2b73"
+  }
+}

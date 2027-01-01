@@ -1,0 +1,101 @@
+{
+  "storm-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 12,
+    "sign_two_sided": 0.00048828125,
+    "total_points": 0.0,
+    "played_both_colors": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      10,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "storm-default": {
+    "won": 10,
+    "drawn": 4,
+    "lost": 6,
+    "sign_two_sided": 0.454498291015625,
+    "total_points": 23.0,
+    "played_both_colors": [
+      [
+        5,
+        8,
+        7
+      ],
+      [
+        4,
+        8,
+        8
+      ]
+    ],
+    "all_pairs": [
+      1,
+      5,
+      4,
+      7,
+      3
+    ],
+    "fully_searched_pairs": [
+      1,
+      5,
+      4,
+      7,
+      3
+    ]
+  },
+  "storm-parent": {
+    "won": 1,
+    "drawn": 16,
+    "lost": 3,
+    "sign_two_sided": 0.625,
+    "total_points": 18.5,
+    "played_both_colors": [
+      [
+        5,
+        8,
+        7
+      ],
+      [
+        10,
+        5,
+        5
+      ]
+    ],
+    "all_pairs": [
+      1,
+      2,
+      16,
+      1,
+      0
+    ],
+    "fully_searched_pairs": [
+      1,
+      2,
+      16,
+      1,
+      0
+    ]
+  }
+}

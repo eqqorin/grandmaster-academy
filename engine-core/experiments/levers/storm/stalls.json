@@ -1,0 +1,52 @@
+[
+  {
+    "round": 92,
+    "ply": 128,
+    "nodes": 0,
+    "depth": 0,
+    "elapsed_ms": 429.68,
+    "played": "Ba1",
+    "fen": "8/1R6/P5p1/8/3b1KP1/7k/8/8 b - - 20 64",
+    "prior": [
+      160512,
+      17
+    ],
+    "possible": null,
+    "retries": [
+      "Kh2",
+      "Kg2",
+      "Kg2"
+    ],
+    "reference": "Kg2",
+    "scores": {
+      "Ba1": -4991,
+      "Kg2": -971,
+      "Kh2": -4994
+    }
+  },
+  {
+    "round": 94,
+    "ply": 82,
+    "nodes": 0,
+    "depth": 0,
+    "elapsed_ms": 238.45,
+    "played": "gxf5",
+    "fen": "3r2k1/2P2p1p/1P4p1/5P2/3r4/6P1/2R3K1/1R6 b - - 0 41",
+    "prior": [
+      51392,
+      6
+    ],
+    "possible": null,
+    "retries": [
+      "Kg7",
+      "R4d7",
+      "R4d7"
+    ],
+    "reference": "Kg7",
+    "scores": {
+      "Kg7": -1054,
+      "R4d7": -1167,
+      "gxf5": -1232
+    }
+  }
+]
