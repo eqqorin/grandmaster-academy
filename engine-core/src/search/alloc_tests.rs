@@ -403,6 +403,35 @@ fn opening_search_restores_state_without_allocating() -> Result<(), &'static str
     Ok(())
 }
 
+#[test]
+fn root_check_targets_are_legal_quiet_and_allocation_free() -> Result<(), &'static str> {
+    for (fen, count) in [
+        // The knight has seven quiet discoveries and one checking capture.
+        ("7k/8/8/8/3N4/5p2/8/B5K1 w - - 0 1", 7),
+        // Direct rook check, promotion check, and checking capture from a second piece.
+        ("7k/8/8/8/3N4/8/8/B4RK1 w - - 0 1", 0),
+        ("7k/P7/8/8/3N4/8/8/B5K1 w - - 0 1", 0),
+        ("5r1k/8/8/8/3N4/8/8/B4RK1 w - - 0 1", 0),
+        // The rook cannot leave the first rank because it is pinned to its king.
+        ("7k/8/8/8/3N4/8/8/B2r1RK1 w - - 0 1", 8),
+        ("b5k1/8/8/3n4/8/8/8/7K b - - 0 1", 8),
+    ] {
+        let mut board = Board::from_fen(fen)?;
+        let initial = board;
+        let targets = without_allocating(|| discovery::Targets::new(&initial));
+        let mut total = 0;
+        board.legal_moves(|mv| {
+            if targets.contains(mv) {
+                assert_eq!(mv.kind, N);
+                assert!(victim(&initial, mv).is_none());
+                total += 1;
+            }
+        });
+        assert_eq!(total, count, "{fen}");
+    }
+    Ok(())
+}
+
 #[cfg(feature = "quiet-discoveries")]
 #[test]
 fn interrupted_discovery_restores_single_and_multi_pv_without_allocating(

@@ -2,9 +2,61 @@
 //! Identify the stationary checker on the board *after* the legal move.
 use super::{Board, Move, B, K, N, Q, R};
 use crate::attacks::{attacks, KING_LINES};
+use crate::movegen::QuietChecks;
+
+/// An extra ply for one family of discoveries can crowd out a competing
+/// check from a different piece. Resolve this once per root, before either
+/// search driver starts iterating. A zero destination mask disables it.
+#[derive(Default)]
+pub(super) struct Targets {
+    from: usize,
+    destinations: u64,
+}
+
+impl Targets {
+    pub(super) fn new(root: &Board) -> Self {
+        let us = &root.pieces[root.side];
+        let king = root.pieces[1 - root.side][K].trailing_zeros() as usize;
+        if (us[N] | us[B]) & KING_LINES[king] == 0 || us[B] | us[R] | us[Q] == 0 {
+            return Self::default();
+        }
+
+        let mut sources = 0u64;
+        let mut destinations = 0u64;
+        let checks = QuietChecks::new(root);
+        let mut board = *root;
+        board.legal_moves(|mv| {
+            // Promotion may check as a different piece.
+            if sources.count_ones() > 1 || (mv.promote == 0 && !checks.possible(mv)) {
+                return;
+            }
+            let mut child = *root;
+            let _ = child.make_move(mv);
+            if child.in_check() {
+                sources |= 1 << mv.from;
+                if root.occupied() & (1 << mv.to) == 0 && after_quiet(&child, mv) {
+                    destinations |= 1 << mv.to;
+                }
+            }
+        });
+        if sources.is_power_of_two() {
+            Self {
+                from: sources.trailing_zeros() as usize,
+                destinations,
+            }
+        } else {
+            Self::default()
+        }
+    }
+
+    #[inline(always)]
+    pub(super) fn contains(&self, mv: Move) -> bool {
+        self.from == mv.from && self.destinations & (1 << mv.to) != 0
+    }
+}
 
 #[inline(always)]
-pub(super) fn after_quiet(child: &Board, mv: Move) -> bool {
+fn after_quiet(child: &Board, mv: Move) -> bool {
     // Reserve the extra ply for minor pieces. Extending king moves
     // and pawn breaks can displace a full iteration in sparse endings.
     if !matches!(mv.kind, B | N) {

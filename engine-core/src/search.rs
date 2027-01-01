@@ -22,6 +22,7 @@ mod coordination;
 mod correction;
 #[cfg(feature = "opening-development")]
 mod development;
+#[cfg(any(test, feature = "quiet-discoveries"))]
 mod discovery;
 mod forks;
 mod minor_endings;
@@ -244,6 +245,8 @@ struct Search<'a> {
     queen_defender: Option<usize>,
     #[cfg(feature = "opening-development")]
     opening_root: bool,
+    #[cfg(feature = "quiet-discoveries")]
+    discoveries: discovery::Targets,
     minor_root: bool,
     // A speculative push to the sixth rank should not take search time
     // away from active rook moves in the position we actually have.
@@ -459,6 +462,8 @@ impl<'a> Search<'a> {
             queen_defender: None,
             #[cfg(feature = "opening-development")]
             opening_root: false,
+            #[cfg(feature = "quiet-discoveries")]
+            discoveries: Default::default(),
             minor_root: false,
             pawn_race_root: false,
             table,
@@ -484,6 +489,10 @@ impl<'a> Search<'a> {
         #[cfg(feature = "opening-development")]
         {
             self.opening_root = development::applies(b);
+        }
+        #[cfg(feature = "quiet-discoveries")]
+        {
+            self.discoveries = discovery::Targets::new(b);
         }
         self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
@@ -561,6 +570,17 @@ impl<'a> Search<'a> {
             })
     }
 
+    #[inline(always)]
+    fn extend_discovery(&self, mv: Move) -> bool {
+        #[cfg(feature = "quiet-discoveries")]
+        return self.discoveries.contains(mv);
+        #[cfg(not(feature = "quiet-discoveries"))]
+        {
+            let _ = mv;
+            false
+        }
+    }
+
     // Evaluate every legal root with a full search window. A PVS fail-low
     // is a bound, not a score suitable for sampling. Publish only a complete set.
     fn root_iteration(&mut self, b: &mut Board, depth: u8, roots: &mut Roots) -> Option<()> {
@@ -579,13 +599,7 @@ impl<'a> Search<'a> {
                 let extension = if quiet && coordination::rescue(b, mv, forked) {
                     2
                 } else {
-                    // Only bishops and knights qualify, so an empty target
-                    // cannot be a promotion or en passant for a qualifying move.
-                    u8::from(
-                        cfg!(feature = "quiet-discoveries")
-                            && quiet
-                            && discovery::after_quiet(b, mv),
-                    )
+                    u8::from(self.extend_discovery(mv))
                 };
                 self.extensions += extension;
                 let child = self.negamax(b, depth - 1 + extra + extension, 1, -INF, INF);
@@ -989,11 +1003,7 @@ impl<'a> Search<'a> {
             let extra = if pin || outside || rescue {
                 // See the defense and the follow-up. Share the line cap with checks.
                 (MAX_EXTENSIONS - self.extensions).min(2)
-            } else if cfg!(feature = "quiet-discoveries")
-                && ply == 0
-                && candidate.quiet()
-                && discovery::after_quiet(b, mv)
-            {
+            } else if ply == 0 && self.extend_discovery(mv) {
                 // Resolve the follow-up beyond the ordinary check extension.
                 u8::from(self.extensions < MAX_EXTENSIONS)
             } else if rooks && !candidate.quiet() {

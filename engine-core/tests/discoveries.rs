@@ -79,3 +79,23 @@ fn hold_the_bishop_ending_by_repetition() -> Result<(), &'static str> {
         "d4f6",
     )
 }
+
+#[cfg(feature = "quiet-discoveries")]
+#[test]
+fn preserve_the_knight_sacrifice_when_several_pieces_can_check() -> Result<(), &'static str> {
+    replay(
+        "8/2R2Qpk/1p5p/1P1r4/3P4/P3P2n/1B2Kbq1/2R5 b - - 0 37",
+        [],
+        "h3f4",
+    )
+}
+
+#[cfg(feature = "quiet-discoveries")]
+#[test]
+fn keep_the_queen_follow_up_when_only_the_knight_can_uncover_check() -> Result<(), &'static str> {
+    replay(
+        "r1b2r1k/1p2qp1p/4pN2/p1p1Q3/3p4/3P4/PPP2PPP/4RRK1 w - - 0 22",
+        [],
+        "e5g5",
+    )
+}
