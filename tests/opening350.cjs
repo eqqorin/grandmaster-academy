@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
 module.exports=async function checkOpening(page,fit){
+  const {Chess}=await import('../assets/chess.mjs');
   for(const [width,height] of [[390,844],[1440,900]]){
     await page.setViewportSize({width,height});
     await page.evaluate(()=>page('explorer'));
@@ -21,7 +22,16 @@ module.exports=async function checkOpening(page,fit){
     assert.equal(await page.locator('#fen66').inputValue(),fen);
     assert.deepEqual(await page.locator('#moves66 button:not(.branch66)').allTextContents(),sequence);
     await page.locator('#prev66').click();
-    assert.notEqual(await page.locator('#fen66').inputValue(),fen);
+    const previous=await page.locator('#fen66').inputValue();
+    assert.notEqual(previous,fen);
+    // The new analysis replaces the loading message above the return button.
+    // Check the completed result for this position before clicking below it.
+    const line=page.locator('#analysisBoard #insight66 button.engineLine123').first();
+    await line.waitFor({state:'visible'});
+    const move=await line.getAttribute('data-move');
+    const legal=new Chess(previous).moves({verbose:true});
+    assert.ok(legal.some(candidate=>candidate.lan===move),'Illegal Crownforge suggestion '+move);
+    assert.equal(await page.locator('#fen66').inputValue(),previous);
     await page.getByRole('button',{name:'Back to explorer'}).click();
     await page.locator('#explorer #board66').waitFor();
     assert.equal(await page.locator('#fen66').inputValue(),fen);
