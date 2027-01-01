@@ -1,0 +1,311 @@
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "64"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. c3 Nf6 2. e3 e5 3. d4 exd4 4. exd4 c6 5. Nf3 d5 6. Bd3 Be7 7. h3 Ne4 8. Bf4 Bd6 9. Bxd6 Qxd6 10. O-O O-O 11. Qc2 Bf5 12. Nh4 Be6 13. Bxe4 dxe4 14. Qxe4 g6 15. Nd2 Bd5 16. Qg4 Nd7 17. Nf5 Qe6 18. Ne3 Rad8 19. Qh4 Qf6 20. Qg3 Rfe8 21. a4 a6 22. a5 Qe6 23. Rae1 Nf6 24. Ng4 Qxe1 25. Nxf6+ Kg7 26. Rxe1 Rxe1+ 27. Kh2 Kxf6 28. c4 Kg7 29. cxd5 Rxd5 30. Qc3 Re2 31. Nc4 Rxf2 32. Ne3 Rb5 { Engine play begins here. Earlier moves reproduce the original game. } 33. d5+ Kg8 34. b4 cxd5 35. Qd4 Re2 36. Nxd5 h5 37. Nc3 Ree5 38. Nxb5 Rxb5 39. Kg3 Rg5+ 40. Kf2 Rb5 41. Ke2 Kh7 42. h4 Kg8 43. Kf3 Kh7 44. Kg3 Kg8 45. Kf3 Kf8 46. Ke3 Kg8 47. Qd6 Kg7 48. Kd3 Kg8 49. Ke3 Kg7 50. Kf3 Kg8 51. Qb8+ Kg7 52. Qd6 Rf5+ 53. Ke2 Rb5 54. Ke3 Kg8 55. Qd4 Kf8 56. Kd2 Ke7 57. Kd3 Kf8 58. Qd7 Kg7 59. Kc4 Kf8 60. Qd8+ Kg7 61. Qd4+ Kh7 62. Qd8 Kg7 63. Qc7 Kf8 64. Qd6+ Kg8 65. Qb8+ Kg7 66. Kc3 Kf6 67. Qd6+ Kg7 68. Qd4+ Kg8 69. Qd8+ Kg7 70. Qc7 Kg8 71. Qd6 Kg7 72. Qd4+ Kg8 73. Kc4 Kf8 74. Kd3 Kg8 75. Qd8+ Kg7 76. Qd4+ Kf8 77. Qd6+ Kg7 78. Ke3 Rf5 79. Qd7 Rb5 80. Qd4+ Kf8 81. Kf3 Kg8 82. Ke2 Kf8 83. Kd3 Ke7 84. Qe4+ Kd6 85. Qe8 Kc7 86. Qxf7+ Kb8 87. Qxg6 Ka7 88. Qd6 Rf5 89. Kc3 Ka8 90. Qd8+ Ka7 91. Qd6 Ka8 92. Qd8+ Ka7 93. Qd3 Rf8 94. Qd5 Ka8 95. Qxh5 Rg8 96. g4 Rc8+ 97. Kd3 Rf8 98. Qe5 Rg8 99. g5 Rd8+ 100. Ke3 Rd1 101. Ke2 Rh1 102. g6 Rxh4 103. g7 Rg4 104. Qe8+ Ka7 105. g8=Q Rxg8 106. Qxg8 b5 107. Qg7+ Kb8 108. Qd7 Ka8 109. Qc6+ Kb8 110. Qb6+ Kc8 111. Qxa6+ Kc7 112. Qb6+ Kc8 113. Qc6+ Kd8 114. a6 Ke7 115. a7 Kf7 116. a8=Q Kg7 117. Qa7+ Kh8 118. Qca8# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[ReplayedPlies "64"]
+[NodesPerMove "20000"]
+[Termination "FIFTY_MOVES"]
+
+1. c3 Nf6 2. e3 e5 3. d4 exd4 4. exd4 c6 5. Nf3 d5 6. Bd3 Be7 7. h3 Ne4 8. Bf4 Bd6 9. Bxd6 Qxd6 10. O-O O-O 11. Qc2 Bf5 12. Nh4 Be6 13. Bxe4 dxe4 14. Qxe4 g6 15. Nd2 Bd5 16. Qg4 Nd7 17. Nf5 Qe6 18. Ne3 Rad8 19. Qh4 Qf6 20. Qg3 Rfe8 21. a4 a6 22. a5 Qe6 23. Rae1 Nf6 24. Ng4 Qxe1 25. Nxf6+ Kg7 26. Rxe1 Rxe1+ 27. Kh2 Kxf6 28. c4 Kg7 29. cxd5 Rxd5 30. Qc3 Re2 31. Nc4 Rxf2 32. Ne3 Rb5 { Engine play begins here. Earlier moves reproduce the original game. } 33. Nd1 Re2 34. d5+ Kg8 35. Qd3 Re5 36. dxc6 bxc6 37. Qd7 h5 38. Qxc6 Rxa5 39. Qc7 Rac5 40. Qb6 Rb5 41. Qxa6 Rb8 42. Qd6 Reb5 43. Qf6 Rb4 44. Qe5 R4b5 45. Qc7 Rxb2 46. Nxb2 Rxb2 47. Qd8+ Kh7 48. Qf6 Rb7 49. Kg3 Kg8 50. Kf4 Rb5 51. Qd8+ Kg7 52. Qd4+ Kg8 53. h4 Rf5+ 54. Ke4 Rf1 55. Qd8+ Kg7 56. Ke3 Re1+ 57. Kf2 Re4 58. Kf3 Rg4 59. Qe7 Kg8 60. Qe8+ Kg7 61. Qe5+ Kg8 62. Qe8+ Kg7 63. Qe5+ Kh7 64. Qf6 Kg8 65. Qd8+ Kg7 66. Qe7 Kg8 67. Qd6 Kg7 68. g3 Rc4 69. Qe5+ Kg8 70. Qe8+ Kg7 71. Ke2 Rg4 72. Qe5+ Kh7 73. Qd5 Kg8 74. Qe5 Rc4 75. Kd3 Rg4 76. Qd6 Kg7 77. Qe5+ Kg8 78. Kc3 Kh7 79. Qc7 Kg7 80. Qe5+ Kh7 81. Kb3 Kg8 82. Qd6 Re4 83. Qd8+ Kg7 84. Qd3 Rg4 85. Qc3+ Kh7 86. Qc7 Kg7 87. Qe5+ Kg8 88. Qe8+ Kg7 89. Qe1 Kh6 90. Qe5 Kh7 91. Kc3 Kg8 92. Kb3 Kf8 93. Kc3 Kg8 94. Kc2 Rc4+ 95. Kd1 Rg4 96. Ke2 Kf8 97. Qd6+ Kg7 98. Qe5+ Kg8 99. Qb8+ Kg7 100. Kd3 Ra4 101. Qe5+ Kf8 102. Qb8+ Ke7 103. Qb7+ Kf8 104. Qb2 Rg4 105. Qh8+ Ke7 106. Qe5+ Kf8 107. Qc7 Kg8 108. Qe5 Kh7 109. Qd6 Kg7 110. Qb8 Ra4 111. Qe5+ Kf8 112. Qh8+ Ke7 113. Qb2 Rg4 114. Qe5+ Kf8 115. Qc7 Kg7 116. Qd8 Rb4 117. g4 Rxg4 118. Qe7 Ra4 119. Ke3 Rc4 120. Qe5+ Kf8 121. Qf6 Ra4 122. Qh8+ Ke7 123. Qe5+ Kf8 124. Qf6 Rg4 125. Kd3 Ke8 126. Kc3 Kf8 127. Kd3 Ra4 128. Qh8+ Ke7 129. Qe5+ Kf8 130. Qf6 Rg4 131. Qb6 Kg8 132. Qb8+ Kg7 133. Qe5+ Kf8 134. Qc5+ Kg7 135. Qe7 Ra4 136. Qe5+ Kf8 137. Qc5+ Kg8 138. Qc8+ Kg7 139. Qc3+ Kg8 140. Qf6 Rg4 141. Ke2 Rc4 142. Kd2 Re4 143. Kc3 Rg4 144. Qd8+ Kg7 145. Qe7 Kg8 146. Kd2 Kg7 147. Qe5+ Kf8 148. Qf6 Re4 149. Kd3 Ra4 150. Kd2 Rg4 151. Qh8+ Ke7 152. Qe5+ Kf8 153. Qc5+ Kg7 154. Qc3+ Kg8 155. Qf6 Kf8 156. Kc3 Ke8 157. Kb3 Kf8 158. Qh8+ Ke7 159. Qe5+ Kf8 160. Qd6+ Kg7 161. Qe5+ Kf8 162. Qf6 Re4 163. Kc3 Kg8 164. Kd2 Kf8 165. Qb6 Kg8 166. Qf6 Rg4 167. Qb6 Re4 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "90"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. c3 Nc6 2. d4 a6 3. Bf4 f5 4. e4 d6 5. Bd3 e5 6. Bd2 Nf6 7. exf5 Ne7 8. Qa4+ c6 9. Qc2 e4 10. Bxe4 Nxe4 11. Qxe4 Bxf5 12. Qe3 Qb6 13. b3 d5 14. Nf3 a5 15. O-O a4 16. Na3 axb3 17. axb3 Qxb3 18. Nh4 Be4 19. f3 Rxa3 20. Rxa3 Qxa3 21. fxe4 dxe4 22. Qxe4 Qa5 23. Nf3 Qd5 24. Qf4 Qf5 25. Qg3 Qc8 26. Ng5 h6 27. Nf7 Nf5 28. Qg6 Ne7 29. Qe4 Rg8 30. Nd6+ Kd7 31. Nxc8 Nxc8 32. Rf7+ Be7 33. Qh7 Re8 34. Rxg7 b5 35. Qf5+ Kd8 36. Bxh6 Nd6 37. Qe6 b4 38. Bg5 Nc8 39. cxb4 Kc7 40. h3 Kb6 41. d5 Bxb4 42. Qxe8 Ne7 43. Bxe7 Bc5+ 44. Bxc5+ Kb5 45. dxc6 Ka4 { Engine play begins here. Earlier moves reproduce the original game. } 46. Rb7 Ka5 47. Qa8# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "90"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. c3 Nc6 2. d4 a6 3. Bf4 f5 4. e4 d6 5. Bd3 e5 6. Bd2 Nf6 7. exf5 Ne7 8. Qa4+ c6 9. Qc2 e4 10. Bxe4 Nxe4 11. Qxe4 Bxf5 12. Qe3 Qb6 13. b3 d5 14. Nf3 a5 15. O-O a4 16. Na3 axb3 17. axb3 Qxb3 18. Nh4 Be4 19. f3 Rxa3 20. Rxa3 Qxa3 21. fxe4 dxe4 22. Qxe4 Qa5 23. Nf3 Qd5 24. Qf4 Qf5 25. Qg3 Qc8 26. Ng5 h6 27. Nf7 Nf5 28. Qg6 Ne7 29. Qe4 Rg8 30. Nd6+ Kd7 31. Nxc8 Nxc8 32. Rf7+ Be7 33. Qh7 Re8 34. Rxg7 b5 35. Qf5+ Kd8 36. Bxh6 Nd6 37. Qe6 b4 38. Bg5 Nc8 39. cxb4 Kc7 40. h3 Kb6 41. d5 Bxb4 42. Qxe8 Ne7 43. Bxe7 Bc5+ 44. Bxc5+ Kb5 45. dxc6 Ka4 { Engine play begins here. Earlier moves reproduce the original game. } 46. c7+ Kb3 47. c8=Q Kc2 48. Bd4+ Kd1 49. Qh5+ Kd2 50. Qc3# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "92"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. c3 Nf6 3. e5 Nd5 4. Nf3 d6 5. d4 cxd4 6. cxd4 Nc6 7. Bc4 e6 8. O-O dxe5 9. dxe5 Bc5 10. a3 O-O 11. Nbd2 Qc7 12. b4 Nc3 13. Qc2 Nd4 14. Qxc3 Ne2+ 15. Bxe2 Bxf2+ 16. Rxf2 Qxc3 17. Rb1 a5 18. b5 Qc2 19. Bb2 Bd7 20. Bd1 Qc5 21. a4 Qe3 22. Nc4 Qf4 23. Nfd2 Qh6 24. Bb3 Rfd8 25. Re1 Bxb5 26. axb5 a4 27. Ba2 Rd3 28. Ne4 a3 29. Ba1 Rad8 30. Ncd6 Rf8 31. Rfe2 Qh5 32. Nf2 Rxd6 33. exd6 Qxb5 34. Be5 Rd8 35. Bg3 Qc5 36. Kh1 b5 37. Ne4 Qc8 38. Ng5 Qc3 39. Nxe6 fxe6 40. Rxe6 Kf8 41. Rf1+ Qf6 42. Rfxf6+ gxf6 43. Re7 h5 44. h4 f5 45. Be5 Rxd6 46. Bxd6 f4 { Engine play begins here. Earlier moves reproduce the original game. } 47. Rc7+ Ke8 48. Be6 a2 49. Rc8# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "92"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. c3 Nf6 3. e5 Nd5 4. Nf3 d6 5. d4 cxd4 6. cxd4 Nc6 7. Bc4 e6 8. O-O dxe5 9. dxe5 Bc5 10. a3 O-O 11. Nbd2 Qc7 12. b4 Nc3 13. Qc2 Nd4 14. Qxc3 Ne2+ 15. Bxe2 Bxf2+ 16. Rxf2 Qxc3 17. Rb1 a5 18. b5 Qc2 19. Bb2 Bd7 20. Bd1 Qc5 21. a4 Qe3 22. Nc4 Qf4 23. Nfd2 Qh6 24. Bb3 Rfd8 25. Re1 Bxb5 26. axb5 a4 27. Ba2 Rd3 28. Ne4 a3 29. Ba1 Rad8 30. Ncd6 Rf8 31. Rfe2 Qh5 32. Nf2 Rxd6 33. exd6 Qxb5 34. Be5 Rd8 35. Bg3 Qc5 36. Kh1 b5 37. Ne4 Qc8 38. Ng5 Qc3 39. Nxe6 fxe6 40. Rxe6 Kf8 41. Rf1+ Qf6 42. Rfxf6+ gxf6 43. Re7 h5 44. h4 f5 45. Be5 Rxd6 46. Bxd6 f4 { Engine play begins here. Earlier moves reproduce the original game. } 47. Rh7+ Ke8 48. Be6 a2 49. Rh8# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Stockfish 19"]
+[Black "Crownforge prior"]
+[Result "0-1"]
+[ReplayedPlies "139"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. Nf3 c5 2. e4 e6 3. c3 Be7 4. e5 Nc6 5. Bb5 Qc7 6. Bxc6 Qxc6 7. d4 Qa6 8. Ng5 d5 9. exd6 Qxd6 10. O-O Nf6 11. dxc5 Qxc5 12. Be3 Qc7 13. Nd2 O-O 14. Qe2 e5 15. Rad1 h6 16. Nge4 Nxe4 17. Nxe4 f5 18. Bc5 fxe4 19. Bxe7 Qxe7 20. Qxe4 Bf5 21. Qd5+ Kh7 22. Qd6 Qxd6 23. Rxd6 Rad8 24. Rfd1 Rde8 25. R6d5 Be4 26. Rd6 Bc6 27. Re1 Rf4 28. Re3 Ref8 29. Rd2 e4 30. c4 a5 31. a3 a4 32. Ree2 e3 33. Rxe3 Rxc4 34. f3 Rc1+ 35. Kf2 Re8 36. Red3 Ree1 37. Rd4 b6 38. h4 h5 39. Rf4 Re5 40. Rf8 Re6 41. Rc8 Kg6 42. Rb8 b5 43. Rh8 Rce1 44. Rf8 Rc1 45. Kg3 Rce1 46. Rc8 Rc1 47. Rdd8 Rc2 48. Rc7 Kh7 49. Rf8 Ree2 50. Kf4 Rxg2 51. Rcc8 Rc4+ 52. Ke3 Rxb2 53. Rcd8 Rb3+ 54. Ke2 Rxa3 55. f4 Rc2+ 56. Kd1 Be4 57. Rd2 Ra1+ 58. Ke2 Rc3 59. Re8 Bf3+ 60. Kf2 Bc6 61. Rf8 a3 62. Rf7 b4 63. Rf5 Bf3 64. Rf7 b3 65. Rf5 b2 66. Rb5 b1=Q 67. Rxb1 Rxb1 68. f5 Rb2 69. Rc2 Rbxc2+ 70. Kg3 { Engine play begins here. Earlier moves reproduce the original game. } 70... a2 71. f6 Bd5+ 72. Kf4 gxf6 73. Kf5 Rf2# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "Stockfish 19"]
+[Black "Crownforge trial"]
+[Result "0-1"]
+[ReplayedPlies "139"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. Nf3 c5 2. e4 e6 3. c3 Be7 4. e5 Nc6 5. Bb5 Qc7 6. Bxc6 Qxc6 7. d4 Qa6 8. Ng5 d5 9. exd6 Qxd6 10. O-O Nf6 11. dxc5 Qxc5 12. Be3 Qc7 13. Nd2 O-O 14. Qe2 e5 15. Rad1 h6 16. Nge4 Nxe4 17. Nxe4 f5 18. Bc5 fxe4 19. Bxe7 Qxe7 20. Qxe4 Bf5 21. Qd5+ Kh7 22. Qd6 Qxd6 23. Rxd6 Rad8 24. Rfd1 Rde8 25. R6d5 Be4 26. Rd6 Bc6 27. Re1 Rf4 28. Re3 Ref8 29. Rd2 e4 30. c4 a5 31. a3 a4 32. Ree2 e3 33. Rxe3 Rxc4 34. f3 Rc1+ 35. Kf2 Re8 36. Red3 Ree1 37. Rd4 b6 38. h4 h5 39. Rf4 Re5 40. Rf8 Re6 41. Rc8 Kg6 42. Rb8 b5 43. Rh8 Rce1 44. Rf8 Rc1 45. Kg3 Rce1 46. Rc8 Rc1 47. Rdd8 Rc2 48. Rc7 Kh7 49. Rf8 Ree2 50. Kf4 Rxg2 51. Rcc8 Rc4+ 52. Ke3 Rxb2 53. Rcd8 Rb3+ 54. Ke2 Rxa3 55. f4 Rc2+ 56. Kd1 Be4 57. Rd2 Ra1+ 58. Ke2 Rc3 59. Re8 Bf3+ 60. Kf2 Bc6 61. Rf8 a3 62. Rf7 b4 63. Rf5 Bf3 64. Rf7 b3 65. Rf5 b2 66. Rb5 b1=Q 67. Rxb1 Rxb1 68. f5 Rb2 69. Rc2 Rbxc2+ 70. Kg3 { Engine play begins here. Earlier moves reproduce the original game. } 70... Bc6+ 71. Kf4 a2 72. Ke5 Rc5+ 73. Kd6 Rd5+ 74. Kc7 a1=Q 75. f6 Bb7+ 76. Kb8 Qa8# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "Stockfish 19"]
+[Black "Crownforge prior"]
+[Result "0-1"]
+[ReplayedPlies "121"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. c3 Nc6 2. d4 a6 3. Bf4 f5 4. e4 d6 5. Bd3 e5 6. Bd2 Nf6 7. exf5 Ne7 8. Qa4+ c6 9. Qc2 e4 10. Bxe4 Nxe4 11. Qxe4 Bxf5 12. Qe2 Qd7 13. Nf3 O-O-O 14. O-O h6 15. Nh4 Bh7 16. Re1 g5 17. Nf3 Rg8 18. Na3 Nd5 19. c4 Nf4 20. Bxf4 gxf4 21. Rad1 Qg7 22. g3 h5 23. d5 c5 24. Qe6+ Rd7 25. b3 Kc7 26. Qh3 Rf7 27. Qxh5 Rf5 28. Qh3 fxg3 29. Re8 Rxf3 30. hxg3 Rf5 31. Qh4 Rg5 32. Rde1 Bf5 33. Qf4 Bd7 34. Ra8 Rh8 35. Nc2 Qh6 36. Kf1 Qh3+ 37. Ke2 Rf5 38. Qe4 Re5 39. Qxe5 dxe5 40. Ne3 Qh5+ 41. g4 Bxg4+ 42. Kd2 Bh6 43. Rxh8 Bxe3+ 44. fxe3 Qxh8 45. Rf1 Qh6 46. Rf2 Bd7 47. a3 b5 48. Re2 bxc4 49. bxc4 Qh1 50. Re1 Qg2+ 51. Re2 Qf1 52. d6+ Kxd6 53. Re1 Qxc4 54. Rc1 Qa2+ 55. Rc2 Qxa3 56. Ke2 Bg4+ 57. Kf2 Qb3 58. Rd2+ Ke7 59. Kg2 Qxe3 60. Rb2 Bf3+ 61. Kh3 { Engine play begins here. Earlier moves reproduce the original game. } 61... Be2+ 62. Kg2 Qf3+ 63. Kh2 Qf2+ 64. Kh3 Bf1+ 65. Kg4 Qxb2 66. Kf5 Bd3+ 67. Kg4 Qe2+ 68. Kh4 Bf5 69. Kg3 c4 70. Kh4 Qg4# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "Stockfish 19"]
+[Black "Crownforge trial"]
+[Result "0-1"]
+[ReplayedPlies "121"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. c3 Nc6 2. d4 a6 3. Bf4 f5 4. e4 d6 5. Bd3 e5 6. Bd2 Nf6 7. exf5 Ne7 8. Qa4+ c6 9. Qc2 e4 10. Bxe4 Nxe4 11. Qxe4 Bxf5 12. Qe2 Qd7 13. Nf3 O-O-O 14. O-O h6 15. Nh4 Bh7 16. Re1 g5 17. Nf3 Rg8 18. Na3 Nd5 19. c4 Nf4 20. Bxf4 gxf4 21. Rad1 Qg7 22. g3 h5 23. d5 c5 24. Qe6+ Rd7 25. b3 Kc7 26. Qh3 Rf7 27. Qxh5 Rf5 28. Qh3 fxg3 29. Re8 Rxf3 30. hxg3 Rf5 31. Qh4 Rg5 32. Rde1 Bf5 33. Qf4 Bd7 34. Ra8 Rh8 35. Nc2 Qh6 36. Kf1 Qh3+ 37. Ke2 Rf5 38. Qe4 Re5 39. Qxe5 dxe5 40. Ne3 Qh5+ 41. g4 Bxg4+ 42. Kd2 Bh6 43. Rxh8 Bxe3+ 44. fxe3 Qxh8 45. Rf1 Qh6 46. Rf2 Bd7 47. a3 b5 48. Re2 bxc4 49. bxc4 Qh1 50. Re1 Qg2+ 51. Re2 Qf1 52. d6+ Kxd6 53. Re1 Qxc4 54. Rc1 Qa2+ 55. Rc2 Qxa3 56. Ke2 Bg4+ 57. Kf2 Qb3 58. Rd2+ Ke7 59. Kg2 Qxe3 60. Rb2 Bf3+ 61. Kh3 { Engine play begins here. Earlier moves reproduce the original game. } 61... Bd5+ 62. Kh4 Qd4+ 63. Kh3 Qxb2 64. Kh4 Qf2+ 65. Kg5 Qf4+ 66. Kg6 Qf6+ 67. Kh7 Be4+ 68. Kg8 Qf8# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[ReplayedPlies "112"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. Re1 e5 6. Bxc6 dxc6 7. d3 f6 8. Be3 b6 9. a3 Nh6 10. h3 Nf7 11. b4 cxb4 12. axb4 O-O 13. d4 f5 14. exf5 gxf5 15. dxe5 Qxd1 16. Rxd1 Nxe5 17. Nxe5 Bxe5 18. c3 Be6 19. Re1 Bf7 20. Ra3 Bc7 21. Nd2 a5 22. bxa5 Rxa5 23. Rxa5 bxa5 24. Ra1 Rb8 25. Bd4 Rb2 26. Nf3 Bb3 27. Re1 a4 28. c4 Rc2 29. Ng5 Kf8 30. Ne6+ Kf7 31. Nxc7 Bxc4 32. Ra1 Bb3 33. Kh2 Ke7 34. Kg3 Kd6 35. Ne8+ Kd5 36. Be3 Kc4 37. Nd6+ Kb4 38. Nxf5 a3 39. Nd4 Rc3 40. Nxb3 Kxb3 41. Kf4 a2 42. Rd1 c5 43. Ke4 Rc4+ 44. Kd5 Rc2 45. Bxc5 Rd2+ 46. Rxd2 a1=Q 47. f3 Qa8+ 48. Ke5 Qe8+ 49. Kf4 Qg6 50. Be3 Qh6+ 51. Ke4 Qe6+ 52. Kf4 Kc3 53. g4 Qh6+ 54. g5 Qxh3 55. Rd8 h6 56. Bd4+ Kd2 { Engine play begins here. Earlier moves reproduce the original game. } 57. Bg7+ Ke2 58. Bxh6 Qxf3+ 59. Ke5 Qe3+ 60. Kf6 Qb6+ 61. Ke7 Kf2 62. Bg7 Qc5+ 63. Kf6 Qb6+ 64. Ke7 Qc7+ 65. Rd7 Qc5+ 66. Kf6 Qc6+ 67. Ke7 Kf3 68. Bf6 Kg4 69. Rd4+ Kh5 70. Rd7 Kg6 71. Kd8 Kf5 72. Re7 Qa4 73. Kc8 Qc6+ 74. Kb8 Qb6+ 75. Kc8 Qb5 76. Rd7 Ke6 77. Re7+ Kd6 78. Rc7 Qe8+ 79. Kb7 Qb5+ 80. Kc8 Qf5+ 81. Kd8 Qa5 82. Be7+ Ke6 83. g6 Qa8+ 84. Rc8 Qa4 85. Rc7 Qa8+ 86. Rc8 Qd5+ 87. Kc7 Qd7+ 88. Kb8 Qxe7 89. Rc7 Qe8+ 90. Kb7 Kd6 91. g7 Qb5+ 92. Kc8 Qa5 93. Rd7+ Kc6 94. Rb7 Qa8+ 95. Rb8 Qa7 96. Rb7 Qxb7+ 97. Kd8 Qd7# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[ReplayedPlies "112"]
+[NodesPerMove "20000"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. Re1 e5 6. Bxc6 dxc6 7. d3 f6 8. Be3 b6 9. a3 Nh6 10. h3 Nf7 11. b4 cxb4 12. axb4 O-O 13. d4 f5 14. exf5 gxf5 15. dxe5 Qxd1 16. Rxd1 Nxe5 17. Nxe5 Bxe5 18. c3 Be6 19. Re1 Bf7 20. Ra3 Bc7 21. Nd2 a5 22. bxa5 Rxa5 23. Rxa5 bxa5 24. Ra1 Rb8 25. Bd4 Rb2 26. Nf3 Bb3 27. Re1 a4 28. c4 Rc2 29. Ng5 Kf8 30. Ne6+ Kf7 31. Nxc7 Bxc4 32. Ra1 Bb3 33. Kh2 Ke7 34. Kg3 Kd6 35. Ne8+ Kd5 36. Be3 Kc4 37. Nd6+ Kb4 38. Nxf5 a3 39. Nd4 Rc3 40. Nxb3 Kxb3 41. Kf4 a2 42. Rd1 c5 43. Ke4 Rc4+ 44. Kd5 Rc2 45. Bxc5 Rd2+ 46. Rxd2 a1=Q 47. f3 Qa8+ 48. Ke5 Qe8+ 49. Kf4 Qg6 50. Be3 Qh6+ 51. Ke4 Qe6+ 52. Kf4 Kc3 53. g4 Qh6+ 54. g5 Qxh3 55. Rd8 h6 56. Bd4+ Kd2 { Engine play begins here. Earlier moves reproduce the original game. } 57. Bf6+ Ke2 58. Re8+ Kf2 59. Bd4+ Kg2 60. Re2+ Kf1 61. Rf2+ Ke1 62. gxh6 Qd7 63. Be3 Qd6+ 64. Ke4 Qe7+ 65. Kd3 Qa3+ 66. Kd4 Qb4+ 67. Ke5 Qb5+ 68. Kd4 Qb4+ 69. Ke5 Qe7+ 70. Kd4 Qa7+ 71. Ke4 Qb7+ 72. Kf4 Qc7+ 73. Kg4 Qf7 74. Kg3 Qg6+ 75. Kh4 Qd3 76. Bb6 Kd1 77. Rg2 Qxf3 78. Rf2 Qh1+ 79. Kg5 Qd5+ 80. Kg6 Qg8+ 81. Kf6 Qb8 82. Be3 Qd6+ 83. Kf5 Qd3+ 84. Kf4 Ke1 85. Rd2 Qc3 86. Ke4 Qc4+ 87. Ke5 Qb5+ 88. Rd5 Qe8+ 89. Kd4 Ke2 90. Re5 Qg6 91. Kd5 Qf7+ 92. Kd6 Kd3 93. Re7 Qf6+ 94. Kd7 Qf5+ 95. Ke8 Qg6+ 96. Kd8 Qg8+ 97. Kc7 Qc4+ 98. Kd6 Qb4+ 99. Kd7 Qb5+ 100. Kc8 Qc4+ 101. Kd8 Qg8+ 102. Kc7 Qc4+ 103. Kd6 Qb4+ 104. Kd7 Qb5+ 105. Kd8 Qb8+ 106. Kd7 Qb5+ 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[ReplayedPlies "36"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Nc3 d6 6. Na4 O-O 7. Nxc5 dxc5 8. a4 Qd6 9. O-O Bg4 10. h3 Bh5 11. Be3 Nd4 12. g4 Nxg4 13. hxg4 Bxg4 14. Bxd4 cxd4 15. Kg2 Qf6 16. c3 Rae8 17. cxd4 Qf4 18. d5 f5 { Engine play begins here. Earlier moves reproduce the original game. } 19. exf5 Rxf5 20. d6+ Kh8 21. Bd5 e4 22. Bxe4 Rxe4 23. Kg1 Bxf3 24. Qxf3 Qxf3 25. Rae1 Rg4+ 26. Kh2 Rh5# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[ReplayedPlies "36"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Nc3 d6 6. Na4 O-O 7. Nxc5 dxc5 8. a4 Qd6 9. O-O Bg4 10. h3 Bh5 11. Be3 Nd4 12. g4 Nxg4 13. hxg4 Bxg4 14. Bxd4 cxd4 15. Kg2 Qf6 16. c3 Rae8 17. cxd4 Qf4 18. d5 f5 { Engine play begins here. Earlier moves reproduce the original game. } 19. d6+ Kh8 20. Bd5 c6 21. d7 Rd8 22. Bxc6 bxc6 23. Ra3 Rxd7 24. exf5 Qxf5 25. d4 e4 26. Nh4 Qh5 27. f3 exf3+ 28. Kg3 Be6 29. Nxf3 Qg4+ 30. Kf2 Rxd4 31. Qa1 Bd5 32. Rg1 Rxf3+ 33. Rxf3 Qxf3+ 34. Ke1 Qe3+ 35. Kf1 Rf4# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "Stockfish 19"]
+[Black "Crownforge prior"]
+[Result "1-0"]
+[ReplayedPlies "29"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Be2 e6 3. Nc3 Nf6 4. f4 Nc6 5. a4 h6 6. d3 Be7 7. Bd2 d5 8. Bf3 Nd4 9. e5 Nd7 10. Nce2 Nxf3+ 11. Nxf3 Nf8 12. O-O Ng6 13. Ng3 O-O 14. Nh5 Qb6 15. a5 { Engine play begins here. Earlier moves reproduce the original game. } 15... Qc7 16. Qe1 Bd7 17. Qg3 Bb5 18. Qh3 Rae8 19. g4 d4 20. f5 Nxe5 21. f6 gxf6 22. Nxe5 fxe5 23. Nf6+ Bxf6 24. Rxf6 Rd8 25. Qxh6 Bxd3 26. cxd3 Rfe8 27. Qg5+ Kf8 28. Rh6 f5 29. Qf6+ Qf7 30. Rh8# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "Stockfish 19"]
+[Black "Crownforge trial"]
+[Result "1-0"]
+[ReplayedPlies "29"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Be2 e6 3. Nc3 Nf6 4. f4 Nc6 5. a4 h6 6. d3 Be7 7. Bd2 d5 8. Bf3 Nd4 9. e5 Nd7 10. Nce2 Nxf3+ 11. Nxf3 Nf8 12. O-O Ng6 13. Ng3 O-O 14. Nh5 Qb6 15. a5 { Engine play begins here. Earlier moves reproduce the original game. } 15... Qc6 16. Qe1 Bd7 17. Qg3 Rae8 18. Rae1 Qb5 19. f5 exf5 20. e6 Bxe6 21. Rxe6 Qxb2 22. Rxg6 fxg6 23. Qxg6 Bf6 24. Bxh6 Re2 25. Ng5 Qd4+ 26. Kh1 Bxg5 27. Bxg7 Rf7 28. Bxd4+ Kf8 29. Bg7+ Ke8 30. Qxg5 Rxc2 31. Bf6 Kf8 32. Qxf5 Rxf6 33. Qxf6+ Ke8 34. Qe6+ Kd8 35. Rf8+ Kc7 36. Rc8# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[ReplayedPlies "192"]
+[NodesPerMove "20000"]
+[Termination "FIFTY_MOVES"]
+
+1. e4 d5 2. d3 Nc6 3. Nf3 e6 4. e5 d4 5. g3 Nge7 6. Nbd2 a5 7. c3 b6 8. Qc2 Ba6 9. a3 Qd7 10. h4 Rd8 11. c4 Ng6 12. b4 axb4 13. axb4 Nxb4 14. Qb3 c5 15. h5 Ne7 16. Ne4 Qb7 17. Bg2 Nec6 18. h6 Na5 19. Qb1 Qc7 20. Nd6+ Rxd6 21. exd6 Qxd6 22. Bf4 Qe7 23. O-O gxh6 24. Re1 Bg7 25. Nh4 O-O 26. Nf5 Qf6 27. Nxg7 Qxg7 28. Bd2 Rb8 29. Bxb4 cxb4 30. Qxb4 Qf8 31. Qxf8+ Kxf8 32. Reb1 Bxc4 33. dxc4 Nxc4 34. Rb4 b5 35. Bf1 Rc8 36. Rxb5 Nd2 37. Rd1 Nxf1 38. Kxf1 Rc4 39. Re5 Ke7 40. Re4 Rc7 41. Rh4 e5 42. Rxh6 Rc2 43. Rxh7 Kf6 44. Rh8 Rb2 45. Kg2 Rc2 46. Kf3 e4+ 47. Kxe4 Rxf2 48. Rxd4 Kg7 49. Rdd8 Rb2 50. Rb8 Ra2 51. Ra8 Rc2 52. Rhc8 Re2+ 53. Kf5 Rf2+ 54. Kg5 f6+ 55. Kg4 Rf1 56. Rc7+ Kg6 57. Rg8+ Kh6 58. Rd8 Kg6 59. Rd6 Re1 60. Rdd7 Re4+ 61. Kf3 Ra4 62. Rh7 Ra3+ 63. Ke4 Ra4+ 64. Kf3 Ra3+ 65. Ke4 Ra4+ 66. Kd5 Ra5+ 67. Kc6 Ra1 68. Ra7 Rc1+ 69. Kd6 Rd1+ 70. Ke6 Re1+ 71. Kd6 Rd1+ 72. Kc6 Rc1+ 73. Kb5 Rb1+ 74. Kc4 Kf5 75. Rhg7 Ke4 76. Rh7 Rb6 77. Rad7 Kf3 78. Rd3+ Kg2 79. g4 Rb8 80. Rd6 Rg8 81. Kd3 Kg3 82. Rxf6 Kxg4 83. Ke2 Kg5 84. Rff7 Re8+ 85. Kf3 Rc8 86. Ke4 Rc4+ 87. Kd3 Rh4 88. Rhg7+ Kh6 89. Rc7 Ra4 90. Rge7 Ra3+ 91. Ke4 Ra6 92. Kf5 Ra5+ 93. Kf6 Ra6+ 94. Ke5 Ra5+ 95. Kf6 Ra6+ 96. Re6 Ra5 { Engine play begins here. Earlier moves reproduce the original game. } 97. Rb7 Kh5 98. Re4 Ra6+ 99. Kf7 Ra5 100. Re8 Kg5 101. Rc7 Rf5+ 102. Ke6 Rf1 103. Rg8+ Kh6 104. Kd5 Rd1+ 105. Ke5 Re1+ 106. Kf4 Rd1 107. Rgg7 Rf1+ 108. Ke4 Re1+ 109. Kf4 Rf1+ 110. Ke4 Re1+ 111. Kf3 Rf1+ 112. Ke3 Rb1 113. Kd4 Rb6 114. Ke5 Rb5+ 115. Kf6 Rb6+ 116. Kf5 Rb5+ 117. Kf4 Rb4+ 118. Kf5 Rb5+ 119. Kf6 Rb6+ 120. Ke5 Rb5+ 121. Kd6 Rb6+ 122. Kd5 Rb1 123. Rgf7 Rd1+ 124. Ke4 Kg6 125. Rg7+ Kh6 126. Ke5 Re1+ 127. Kd4 Rd1+ 128. Ke5 Re1+ 129. Kd4 Rd1+ 130. Ke3 Re1+ 131. Kf3 Ra1 132. Ke4 Rb1 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[ReplayedPlies "192"]
+[NodesPerMove "20000"]
+[Termination "INSUFFICIENT_MATERIAL"]
+
+1. e4 d5 2. d3 Nc6 3. Nf3 e6 4. e5 d4 5. g3 Nge7 6. Nbd2 a5 7. c3 b6 8. Qc2 Ba6 9. a3 Qd7 10. h4 Rd8 11. c4 Ng6 12. b4 axb4 13. axb4 Nxb4 14. Qb3 c5 15. h5 Ne7 16. Ne4 Qb7 17. Bg2 Nec6 18. h6 Na5 19. Qb1 Qc7 20. Nd6+ Rxd6 21. exd6 Qxd6 22. Bf4 Qe7 23. O-O gxh6 24. Re1 Bg7 25. Nh4 O-O 26. Nf5 Qf6 27. Nxg7 Qxg7 28. Bd2 Rb8 29. Bxb4 cxb4 30. Qxb4 Qf8 31. Qxf8+ Kxf8 32. Reb1 Bxc4 33. dxc4 Nxc4 34. Rb4 b5 35. Bf1 Rc8 36. Rxb5 Nd2 37. Rd1 Nxf1 38. Kxf1 Rc4 39. Re5 Ke7 40. Re4 Rc7 41. Rh4 e5 42. Rxh6 Rc2 43. Rxh7 Kf6 44. Rh8 Rb2 45. Kg2 Rc2 46. Kf3 e4+ 47. Kxe4 Rxf2 48. Rxd4 Kg7 49. Rdd8 Rb2 50. Rb8 Ra2 51. Ra8 Rc2 52. Rhc8 Re2+ 53. Kf5 Rf2+ 54. Kg5 f6+ 55. Kg4 Rf1 56. Rc7+ Kg6 57. Rg8+ Kh6 58. Rd8 Kg6 59. Rd6 Re1 60. Rdd7 Re4+ 61. Kf3 Ra4 62. Rh7 Ra3+ 63. Ke4 Ra4+ 64. Kf3 Ra3+ 65. Ke4 Ra4+ 66. Kd5 Ra5+ 67. Kc6 Ra1 68. Ra7 Rc1+ 69. Kd6 Rd1+ 70. Ke6 Re1+ 71. Kd6 Rd1+ 72. Kc6 Rc1+ 73. Kb5 Rb1+ 74. Kc4 Kf5 75. Rhg7 Ke4 76. Rh7 Rb6 77. Rad7 Kf3 78. Rd3+ Kg2 79. g4 Rb8 80. Rd6 Rg8 81. Kd3 Kg3 82. Rxf6 Kxg4 83. Ke2 Kg5 84. Rff7 Re8+ 85. Kf3 Rc8 86. Ke4 Rc4+ 87. Kd3 Rh4 88. Rhg7+ Kh6 89. Rc7 Ra4 90. Rge7 Ra3+ 91. Ke4 Ra6 92. Kf5 Ra5+ 93. Kf6 Ra6+ 94. Ke5 Ra5+ 95. Kf6 Ra6+ 96. Re6 Ra5 { Engine play begins here. Earlier moves reproduce the original game. } 97. Rb6 Kh5 98. Rb4 Ra6+ 99. Kf5 Ra5+ 100. Kf6 Ra6+ 101. Kf5 Ra5+ 102. Kf4 Ra6 103. Rh7+ Kg6 104. Rbb7 Ra4+ 105. Ke5 Ra5+ 106. Ke6 Ra6+ 107. Kd5 Ra3 108. Rhg7+ Kh6 109. Rh7+ Kg6 110. Rhg7+ Kh6 111. Ke4 Ra4+ 112. Ke5 Ra5+ 113. Kf6 Ra6+ 114. Kf5 Ra5+ 115. Kf6 Ra6+ 116. Kf5 Ra5+ 117. Kf4 Ra1 118. Rgc7 Ra4+ 119. Kf5 Ra5+ 120. Kg4 Ra4+ 121. Kg3 Ra3+ 122. Kf4 Ra4+ 123. Kf5 Ra5+ 124. Ke4 Ra4+ 125. Ke5 Ra5+ 126. Ke4 Ra4+ 127. Ke5 Ra5+ 128. Kf6 Ra6+ 129. Kf7 Rg6 130. Rb6 Rxb6 131. Ke7 Rb1 132. Kf6 Rf1+ 133. Ke5 Kg6 134. Kd5 Ra1 135. Rb7 Kf6 136. Rd7 Rd1+ 137. Kc6 Rxd7 138. Kxd7 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "56"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. c3 Nc6 2. d4 a6 3. Bf4 f5 4. e4 d6 5. Bd3 e5 6. Bd2 Nf6 7. exf5 Ne7 8. Qa4+ c6 9. Qc2 e4 10. Bxe4 Nxe4 11. Qxe4 Bxf5 12. Qe3 Qb6 13. b3 d5 14. Nf3 a5 15. O-O a4 16. Na3 axb3 17. axb3 Qxb3 18. Nh4 Be4 19. f3 Rxa3 20. Rxa3 Qxa3 21. fxe4 dxe4 22. Qxe4 Qa5 23. Nf3 Qd5 24. Qf4 Qf5 25. Qg3 Qc8 26. Ng5 h6 27. Nf7 Nf5 28. Qg6 Ne7 { Engine play begins here. Earlier moves reproduce the original game. } 29. Qe4 Rg8 30. Nd6+ Kd7 31. Nxc8 Nxc8 32. Rf7+ Be7 33. Qh7 Re8 34. Rxg7 b5 35. Qf5+ Kd8 36. Bxh6 Nd6 37. Qe6 b4 38. Bg5 Nc8 39. cxb4 Kc7 40. h3 Kb6 41. d5 Bxb4 42. Qxe8 Ne7 43. Bxe7 Bc5+ 44. Bxc5+ Kb5 45. dxc6 Ka4 46. Rb7 Ka5 47. Qa8# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "56"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. c3 Nc6 2. d4 a6 3. Bf4 f5 4. e4 d6 5. Bd3 e5 6. Bd2 Nf6 7. exf5 Ne7 8. Qa4+ c6 9. Qc2 e4 10. Bxe4 Nxe4 11. Qxe4 Bxf5 12. Qe3 Qb6 13. b3 d5 14. Nf3 a5 15. O-O a4 16. Na3 axb3 17. axb3 Qxb3 18. Nh4 Be4 19. f3 Rxa3 20. Rxa3 Qxa3 21. fxe4 dxe4 22. Qxe4 Qa5 23. Nf3 Qd5 24. Qf4 Qf5 25. Qg3 Qc8 26. Ng5 h6 27. Nf7 Nf5 28. Qg6 Ne7 { Engine play begins here. Earlier moves reproduce the original game. } 29. Re1 Qf5 30. Qxf5 g6 31. Qxg6 Rh7 32. Ng5+ Kd8 33. Ne6+ Kd7 34. Nxf8+ Kd8 35. Qxh7 Kc8 36. Qxe7 c5 37. Qxc5+ Kd8 38. Bxh6 b6 39. Bg5# 1-0
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "Stockfish 19"]
+[Black "Crownforge prior"]
+[Result "1/2-1/2"]
+[ReplayedPlies "71"]
+[NodesPerMove "20000"]
+[Termination "FIFTY_MOVES"]
+
+1. e4 c6 2. Nf3 d5 3. d3 dxe4 4. dxe4 Qxd1+ 5. Kxd1 Bg4 6. Be2 Nd7 7. Ne1 Bxe2+ 8. Kxe2 e6 9. Be3 f5 10. exf5 exf5 11. Nd2 Ngf6 12. Nd3 Nd5 13. Nc4 Nxe3 14. Nxe3 g6 15. Rhe1 O-O-O 16. h3 Bg7 17. Nc4 Nf6 18. Nc5 Rd5 19. Nb3 Ne4 20. Rad1 Rxd1 21. Rxd1 b5 22. Nd6+ Nxd6 23. Rxd6 Re8+ 24. Kf3 Kc7 25. Rd1 Bxb2 26. Nc5 Re7 27. Nd3 Bd4 28. Nf4 Bc5 29. Rd2 a5 30. h4 Re4 31. Re2 Ra4 32. c3 Rc4 33. Ne6+ Kb6 34. Nxc5 Rxc3+ 35. Kf4 Rxc5 36. Kg5 { Engine play begins here. Earlier moves reproduce the original game. } 36... Rc1 37. Kh6 Rh1 38. Kxh7 Rxh4+ 39. Kxg6 Rg4+ 40. Kxf5 Rxg2 41. a4 b4 42. Ke4 Rh2 43. Rd2 c5 44. Rd6+ Kc7 45. Ra6 b3 46. Rxa5 b2 47. Rxc5+ Kd7 48. Rb5 Rxf2 49. Rb4 Kc6 50. a5 Rg2 51. Kd3 Kc5 52. Rb8 Rg3+ 53. Kc2 Ra3 54. Kxb2 Rxa5 55. Rh8 Kd4 56. Kb3 Rd5 57. Rh7 Ke3 58. Kc4 Rd2 59. Rh8 Kf3 60. Rb8 Kf2 61. Rf8+ Kg2 62. Kc3 Rd7 63. Rf6 Kg3 64. Kb3 Rd4 65. Rf7 Rd2 66. Re7 Rf2 67. Rh7 Rd2 68. Rh8 Kf3 69. Rh4 Rd7 70. Rb4 Re7 71. Ka3 Ra7+ 72. Kb3 Ra1 73. Kc4 Rc1+ 74. Kd5 Rd1+ 75. Kc6 Rc1+ 76. Kd6 Rd1+ 77. Ke6 Re1+ 78. Kf7 Re2 79. Rb8 Rc2 80. Kg6 Rg2+ 81. Kh5 Kf4 82. Ra8 Ke5 83. Kh4 Kf4 84. Kh5 Ke5 85. Kh4 Rc2 86. Kg3 Ke4 87. Ra4+ Ke5 88. Kf3 Ke6 89. Kg4 Ke5 90. Kf3 Rc3+ 91. Kf2 Ke6 92. Ke2 Rc2+ 93. Kd3 Rb2 94. Rd4 Rg2 95. Re4+ Kf5 96. Ra4 Rh2 97. Ra7 Kf4 98. Rf7+ Kg3 99. Rg7+ Kf3 100. Ra7 Rb2 101. Rf7+ Kg3 102. Rd7 Rb3+ 103. Ke2 Rb2+ 104. Kd1 Rd2+ 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "Stockfish 19"]
+[Black "Crownforge trial"]
+[Result "1/2-1/2"]
+[ReplayedPlies "71"]
+[NodesPerMove "20000"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. e4 c6 2. Nf3 d5 3. d3 dxe4 4. dxe4 Qxd1+ 5. Kxd1 Bg4 6. Be2 Nd7 7. Ne1 Bxe2+ 8. Kxe2 e6 9. Be3 f5 10. exf5 exf5 11. Nd2 Ngf6 12. Nd3 Nd5 13. Nc4 Nxe3 14. Nxe3 g6 15. Rhe1 O-O-O 16. h3 Bg7 17. Nc4 Nf6 18. Nc5 Rd5 19. Nb3 Ne4 20. Rad1 Rxd1 21. Rxd1 b5 22. Nd6+ Nxd6 23. Rxd6 Re8+ 24. Kf3 Kc7 25. Rd1 Bxb2 26. Nc5 Re7 27. Nd3 Bd4 28. Nf4 Bc5 29. Rd2 a5 30. h4 Re4 31. Re2 Ra4 32. c3 Rc4 33. Ne6+ Kb6 34. Nxc5 Rxc3+ 35. Kf4 Rxc5 36. Kg5 { Engine play begins here. Earlier moves reproduce the original game. } 36... Rc4 37. h5 Rg4+ 38. Kf6 Rxg2 39. h6 f4 40. Kg7 f3 41. Rd2 g5 42. Kxh7 g4 43. Rd4 Rxf2 44. Kg6 g3 45. Rg4 Rh2 46. Rxg3 Rg2 47. Rg5 f2 48. Rxg2 f1=Q 49. Rg5 Qd3+ 50. Rf5 Qg3+ 51. Rg5 Qd6+ 52. Kg7 Qd7+ 53. Kg6 Qe6+ 54. Kg7 Qd7+ 55. Kg6 Qe6+ 56. Kg7 Qe7+ 57. Kg6 Qe4+ 58. Kg7 Qd4+ 59. Kg6 Qe4+ 60. Kg7 Qd4+ 61. Kg6 Qd6+ 62. Kg7 Qd2 63. Rg6 Qd4+ 64. Rf6 Qg1+ 65. Rg6 Qd4+ 66. Rf6 Qg1+ 67. Rg6 Qe3 68. h7 Qe7+ 69. Kg8 Qd8+ 70. Kg7 Qc7+ 71. Kg8 Qd8+ 72. Kg7 Qd7+ 73. Kg8 Qc8+ 74. Kg7 Qd7+ 75. Kg8 Qc8+ 76. Kg7 Qc7+ 77. Kg8 Qb8+ 78. Kg7 Qe5+ 79. Kg8 Qd5+ 80. Kg7 Qd4+ 81. Kg8 Qd5+ 82. Kg7 Qe5+ 83. Kg8 Qe8+ 84. Kg7 Qe7+ 85. Kg8 Qe4 86. Kf7 Qf4+ 87. Kg7 Qd4+ 88. Kg8 Qd3 89. Kf7 Qc3 90. Kg8 Qc2 91. Kg7 Qb2+ 92. Rf6 Qg2+ 93. Rg6 Qb2+ 94. Rf6 Qg2+ 95. Rg6 Qb2+ 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[ReplayedPlies "144"]
+[NodesPerMove "20000"]
+[Termination "FIFTY_MOVES"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. Re1 e5 6. Bxc6 dxc6 7. d3 f6 8. Be3 b6 9. a3 Nh6 10. h3 Nf7 11. b4 cxb4 12. axb4 O-O 13. d4 f5 14. exf5 gxf5 15. dxe5 Qxd1 16. Rxd1 Nxe5 17. Nxe5 Bxe5 18. c3 Be6 19. Re1 Bf7 20. Ra3 Bc7 21. Nd2 a5 22. bxa5 Rxa5 23. Rxa5 bxa5 24. Ra1 Rb8 25. Bd4 Rb2 26. Nf3 Bb3 27. Re1 a4 28. c4 Rc2 29. Ng5 Kf8 30. Ne6+ Kf7 31. Nxc7 Bxc4 32. Ra1 Bb3 33. Kh2 Ke7 34. Kg3 Kd6 35. Ne8+ Kd5 36. Be3 Kc4 37. Nd6+ Kb4 38. Nxf5 a3 39. Nd4 Rc3 40. Nxb3 Kxb3 41. Kf4 a2 42. Rd1 c5 43. Ke4 Rc4+ 44. Kd5 Rc2 45. Bxc5 Rd2+ 46. Rxd2 a1=Q 47. f3 Qa8+ 48. Ke5 Qa5 49. Rd3+ Kc4 50. Rd4+ Kb3 51. Kd5 Qd8+ 52. Kc6 Qe8+ 53. Kc7 Qf7+ 54. Rd7 Qf5 55. Bd6 Qc2+ 56. Kb7 Qxg2 57. Rxh7 Ka2 58. Bc5 Qg8 59. Rd7 Qb3+ 60. Kc7 Qxf3 61. Kb6 Qb3+ 62. Kc6 Qe6+ 63. Bd6 Qe4+ 64. Kb6 Qd5 65. Ra7+ Kb3 66. Bc5 Qe6+ 67. Kb5 Qe8+ 68. Kb6 Qe6+ 69. Kb5 Qe8+ 70. Kb6 Kc4 71. Rc7 Qe6+ 72. Ka7 Qxh3 { Engine play begins here. Earlier moves reproduce the original game. } 73. Bf2+ Kb5 74. Bd4 Qa3+ 75. Kb8 Qg3 76. Kb7 Qg2+ 77. Ka7 Qa2+ 78. Kb8 Qg8+ 79. Ka7 Qd8 80. Be5 Ka4 81. Rc4+ Kb5 82. Rc7 Qf8 83. Rb7+ Kc5 84. Rd7 Qf5 85. Re7 Qg5 86. Rc7+ Kd5 87. Bc3 Kd6 88. Kb6 Qe3+ 89. Kb7 Qe4+ 90. Kb8 Qe8+ 91. Kb7 Qb5+ 92. Kc8 Qa4 93. Kb7 Qb3+ 94. Kc8 Qa4 95. Kb7 Qb3+ 96. Kc8 Qb6 97. Rd7+ Ke6 98. Rc7 Kd6 99. Rd7+ Ke6 100. Rc7 Qb5 101. Be1 Qa4 102. Kb8 Qb5+ 103. Kc8 Qd5 104. Kb8 Qb3+ 105. Rb7 Qe3 106. Bb4 Kf5 107. Bd6 Qe8+ 108. Kc7 Kg5 109. Rb8 Qf7+ 110. Kc6 Qc4+ 111. Kd7 Qg4+ 112. Kc6 Qa4+ 113. Kd5 Qa2+ 114. Kc6 Qc4+ 115. Kb7 Kf5 116. Rf8+ Ke6 117. Rd8 Qb5+ 118. Kc7 Qa5+ 119. Kc8 Qb6 120. Re8+ Kf6 121. Be5+ Kf7 122. Kd7 Qb1 1/2-1/2
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[ReplayedPlies "144"]
+[NodesPerMove "20000"]
+[Termination "FIFTY_MOVES"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. Re1 e5 6. Bxc6 dxc6 7. d3 f6 8. Be3 b6 9. a3 Nh6 10. h3 Nf7 11. b4 cxb4 12. axb4 O-O 13. d4 f5 14. exf5 gxf5 15. dxe5 Qxd1 16. Rxd1 Nxe5 17. Nxe5 Bxe5 18. c3 Be6 19. Re1 Bf7 20. Ra3 Bc7 21. Nd2 a5 22. bxa5 Rxa5 23. Rxa5 bxa5 24. Ra1 Rb8 25. Bd4 Rb2 26. Nf3 Bb3 27. Re1 a4 28. c4 Rc2 29. Ng5 Kf8 30. Ne6+ Kf7 31. Nxc7 Bxc4 32. Ra1 Bb3 33. Kh2 Ke7 34. Kg3 Kd6 35. Ne8+ Kd5 36. Be3 Kc4 37. Nd6+ Kb4 38. Nxf5 a3 39. Nd4 Rc3 40. Nxb3 Kxb3 41. Kf4 a2 42. Rd1 c5 43. Ke4 Rc4+ 44. Kd5 Rc2 45. Bxc5 Rd2+ 46. Rxd2 a1=Q 47. f3 Qa8+ 48. Ke5 Qa5 49. Rd3+ Kc4 50. Rd4+ Kb3 51. Kd5 Qd8+ 52. Kc6 Qe8+ 53. Kc7 Qf7+ 54. Rd7 Qf5 55. Bd6 Qc2+ 56. Kb7 Qxg2 57. Rxh7 Ka2 58. Bc5 Qg8 59. Rd7 Qb3+ 60. Kc7 Qxf3 61. Kb6 Qb3+ 62. Kc6 Qe6+ 63. Bd6 Qe4+ 64. Kb6 Qd5 65. Ra7+ Kb3 66. Bc5 Qe6+ 67. Kb5 Qe8+ 68. Kb6 Qe6+ 69. Kb5 Qe8+ 70. Kb6 Kc4 71. Rc7 Qe6+ 72. Ka7 Qxh3 { Engine play begins here. Earlier moves reproduce the original game. } 73. Bd6+ Kd5 74. Bb4 Qe3+ 75. Bc5 Qe2 76. Kb7 Kc4 77. Bd6+ Kb3 78. Kb6 Qe6 79. Kc6 Kb2 80. Rb7+ Kc3 81. Ra7 Kc2 82. Re7 Qf6 83. Re2+ Kd3 84. Re7 Kd4 85. Kd7 Qf5+ 86. Kc6 Qc8+ 87. Kb6 Qd8+ 88. Kc6 Qc8+ 89. Kb6 Kd5 90. Bc7 Qg4 91. Re5+ Kd4 92. Re7 Qg6+ 93. Ka7 Kc5 94. Ba5 Kb5 95. Bc7 Qg2 96. Bf4 Qf2+ 97. Be3 Qa2+ 98. Kb7 Qd5+ 99. Kc8 Qa8+ 100. Kd7 Qc6+ 101. Kd8 Kb4 102. Bd4 Qd5+ 103. Rd7 Qe6 104. Rb7+ Kc4 105. Rd7 Kb4 106. Rb7+ Kc4 107. Rd7 Kb5 108. Rb7+ Ka4 109. Ra7+ Kb3 110. Rb7+ Kc2 111. Rc7+ Kd3 112. Rd7 Kc4 113. Kc8 Kb5 114. Kd8 Qc6 115. Ke7 Qe4+ 116. Kd8 Kc6 117. Rc7+ Kb5 118. Bf6 Qf3 119. Ke7 Qf5 120. Rd7 Qc5+ 121. Kf7 Kc6 122. Bd4 Qc4+ 1/2-1/2

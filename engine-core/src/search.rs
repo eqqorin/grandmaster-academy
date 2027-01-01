@@ -22,6 +22,7 @@ mod coordination;
 mod correction;
 #[cfg(feature = "opening-development")]
 mod development;
+mod discovery;
 mod forks;
 mod minor_endings;
 mod repetition;
@@ -569,20 +570,20 @@ impl<'a> Search<'a> {
         self.extensions += extra;
         let result = (|| {
             for (&mv, line) in roots.moves.iter().zip(&mut roots.lines) {
-                let quiet = b.occupied() & (1 << mv.to) == 0;
+                let quiet = mv.promote == 0 && victim(b, mv).is_none();
                 let undo = self.nnue.make_move(b, mv);
                 #[cfg(feature = "reply-ordering")]
                 {
                     self.frames[1].previous = Some(reply_context(mv));
                 }
-                let rescue = if quiet && coordination::rescue(b, mv, forked) {
+                let extension = if quiet && coordination::rescue(b, mv, forked) {
                     2
                 } else {
-                    0
+                    u8::from(quiet && discovery::after_quiet(b, mv))
                 };
-                self.extensions += rescue;
-                let child = self.negamax(b, depth - 1 + extra + rescue, 1, -INF, INF);
-                self.extensions -= rescue;
+                self.extensions += extension;
+                let child = self.negamax(b, depth - 1 + extra + extension, 1, -INF, INF);
+                self.extensions -= extension;
                 self.nnue.unmake_move(b, undo);
                 let score = -child?;
                 line.mv = mv;
@@ -982,6 +983,9 @@ impl<'a> Search<'a> {
             let extra = if pin || outside || rescue {
                 // See the defense and the follow-up. Share the line cap with checks.
                 (MAX_EXTENSIONS - self.extensions).min(2)
+            } else if ply == 0 && candidate.quiet() && discovery::after_quiet(b, mv) {
+                // Resolve the follow-up beyond the ordinary check extension.
+                u8::from(self.extensions < MAX_EXTENSIONS)
             } else if rooks && !candidate.quiet() {
                 rook_endings::extra_plies(b, race, self.extensions)
             } else {

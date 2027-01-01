@@ -402,3 +402,46 @@ fn opening_search_restores_state_without_allocating() -> Result<(), &'static str
     }
     Ok(())
 }
+
+#[test]
+fn interrupted_discovery_restores_single_and_multi_pv_without_allocating(
+) -> Result<(), &'static str> {
+    let (mut board, path, _) = position("7k/8/8/8/3N4/8/8/B5K1 w - - 0 1", &[])?;
+    let initial = board;
+    let mut roots = Roots::new(&mut board);
+    let index = roots
+        .moves
+        .iter()
+        .position(|m| m.matches_uci("d4f5"))
+        .ok_or("missing discovery")?;
+    roots.moves.swap(0, index);
+    for multi in [false, true] {
+        let mut search = Search::new(path.clone(), f64::INFINITY, 1, None, Table::new());
+        search.init_evaluation(&board);
+        // Make both drivers enter the discovered check first. One node
+        // interrupts the line before the defending side can finish.
+        search.table.store(TTEntry {
+            zobrist_key: board.key,
+            best_move: roots.moves[0].code(),
+            halfmove: 0,
+            depth: 1,
+            score: 0,
+            flag: Flag::Exact,
+        });
+        for allowance in [1, 50_000] {
+            search.limit = search.nodes + allowance;
+            let result = without_allocating(|| {
+                if multi {
+                    search.root_iteration(&mut board, 2, &mut roots)
+                } else {
+                    search.iteration(&mut board, 2, 0).map(|_| ())
+                }
+            });
+            assert_eq!(result.is_some(), allowance > 1);
+            assert_eq!(board, initial);
+            assert_eq!(search.path, path);
+            assert_eq!(search.extensions, 0);
+        }
+    }
+    Ok(())
+}
