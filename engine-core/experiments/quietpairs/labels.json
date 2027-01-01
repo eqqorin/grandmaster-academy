@@ -1,0 +1,30 @@
+{
+  "scores": [
+    "87e7429cf91ef3f8caf24099342696c0af7b4622b4b73968c1b44e444a33b82d",
+    "3f3b3fdcc06d45ed22b9e5c5075bc917f702af274a62faaf11d2e72cce00751d",
+    "542789b4eacb6fcc2a0031cdf7e94e1a4038deb98b66449ff3e892e9151e1633",
+    "1da33dcf07a022910359df3241bcb654019bca96de9e8e1b02183db99b7972ec",
+    "2c136f41c21aaf4d14b1f170a7cf6cdb4fc63f20b39ea67642cf33e742a90079",
+    "5d6614661b5628e7729ea778dca6ed73d82c50d444ab402952f43327404e779c"
+  ],
+  "kept": "4f34e8a6f0921f1d5791e47dfe740eeecee3745441d4e2d7267c8a4a21f42806",
+  "pairs": 8971,
+  "splits": {
+    "train": 7070,
+    "test": 1037,
+    "validation": 864
+  },
+  "groups": {
+    "train": 617,
+    "test": 82,
+    "validation": 69
+  },
+  "rejected": {
+    "noisy": 14518,
+    "outside": 4041
+  },
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "requested": 2600,
+  "hash_mb": 1,
+  "nodes": 143228653
+}

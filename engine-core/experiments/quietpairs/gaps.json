@@ -1,0 +1,702 @@
+{
+  "extra": 21,
+  "results": [
+    {
+      "nodes": 12000,
+      "old": {
+        "match": 19,
+        "sum_gap": 1005,
+        "at_least_75": 3,
+        "max_gap": 131
+      },
+      "trial": {
+        "match": 18,
+        "sum_gap": 828,
+        "at_least_75": 1,
+        "max_gap": 131
+      },
+      "improved": 11,
+      "worse": 9,
+      "changes": [
+        {
+          "rd": 13,
+          "ply": 17,
+          "reference": "Bd3",
+          "old": "Bd3",
+          "trial": "Ne2",
+          "old_gap": 0,
+          "trial_gap": 28,
+          "gain": -28
+        },
+        {
+          "rd": 13,
+          "ply": 18,
+          "reference": "Be7",
+          "old": "Nb4",
+          "trial": "Nd7",
+          "old_gap": 62,
+          "trial_gap": -4,
+          "gain": 66
+        },
+        {
+          "rd": 13,
+          "ply": 20,
+          "reference": "Nd7",
+          "old": "Nb4",
+          "trial": "Nd7",
+          "old_gap": 35,
+          "trial_gap": 0,
+          "gain": 35
+        },
+        {
+          "rd": 14,
+          "ply": 20,
+          "reference": "Bg6",
+          "old": "h6",
+          "trial": "h5",
+          "old_gap": 9,
+          "trial_gap": -6,
+          "gain": 15
+        },
+        {
+          "rd": 14,
+          "ply": 17,
+          "reference": "Nge2",
+          "old": "f3",
+          "trial": "Nge2",
+          "old_gap": 97,
+          "trial_gap": 0,
+          "gain": 97
+        },
+        {
+          "rd": 15,
+          "ply": 17,
+          "reference": "Nbd2",
+          "old": "Bxf6",
+          "trial": "exd5",
+          "old_gap": 21,
+          "trial_gap": 64,
+          "gain": -43
+        },
+        {
+          "rd": 15,
+          "ply": 19,
+          "reference": "Nbd2",
+          "old": "Nbd2",
+          "trial": "Bxf6",
+          "old_gap": 0,
+          "trial_gap": 20,
+          "gain": -20
+        },
+        {
+          "rd": 16,
+          "ply": 19,
+          "reference": "Rb1",
+          "old": "Be3",
+          "trial": "Nd5",
+          "old_gap": 7,
+          "trial_gap": 13,
+          "gain": -6
+        },
+        {
+          "rd": 17,
+          "ply": 19,
+          "reference": "Nh4",
+          "old": "Nh4",
+          "trial": "O-O",
+          "old_gap": 0,
+          "trial_gap": 11,
+          "gain": -11
+        },
+        {
+          "rd": 17,
+          "ply": 18,
+          "reference": "O-O",
+          "old": "O-O",
+          "trial": "Nbd7",
+          "old_gap": 0,
+          "trial_gap": 2,
+          "gain": -2
+        },
+        {
+          "rd": 18,
+          "ply": 19,
+          "reference": "Qa4",
+          "old": "Qb3",
+          "trial": "Qa4",
+          "old_gap": 89,
+          "trial_gap": 0,
+          "gain": 89
+        },
+        {
+          "rd": 19,
+          "ply": 19,
+          "reference": "Ne5",
+          "old": "h4",
+          "trial": "e3",
+          "old_gap": 43,
+          "trial_gap": 7,
+          "gain": 36
+        },
+        {
+          "rd": 20,
+          "ply": 18,
+          "reference": "Bd6",
+          "old": "Be7",
+          "trial": "Bd6",
+          "old_gap": 17,
+          "trial_gap": 0,
+          "gain": 17
+        },
+        {
+          "rd": 20,
+          "ply": 20,
+          "reference": "Bd6",
+          "old": "O-O",
+          "trial": "Bd7",
+          "old_gap": -10,
+          "trial_gap": 46,
+          "gain": -56
+        },
+        {
+          "rd": 20,
+          "ply": 19,
+          "reference": "a3",
+          "old": "a3",
+          "trial": "Re1",
+          "old_gap": 0,
+          "trial_gap": -8,
+          "gain": 8
+        },
+        {
+          "rd": 21,
+          "ply": 17,
+          "reference": "Bf3",
+          "old": "Nf3",
+          "trial": "Bxc4",
+          "old_gap": 0,
+          "trial_gap": 28,
+          "gain": -28
+        },
+        {
+          "rd": 21,
+          "ply": 19,
+          "reference": "Qxc4",
+          "old": "O-O",
+          "trial": "Nc3",
+          "old_gap": 2,
+          "trial_gap": 31,
+          "gain": -29
+        },
+        {
+          "rd": 22,
+          "ply": 17,
+          "reference": "Ba2",
+          "old": "Bd3",
+          "trial": "Bb3",
+          "old_gap": 17,
+          "trial_gap": 16,
+          "gain": 1
+        },
+        {
+          "rd": 22,
+          "ply": 19,
+          "reference": "O-O",
+          "old": "O-O",
+          "trial": "Nf3",
+          "old_gap": 0,
+          "trial_gap": -4,
+          "gain": 4
+        },
+        {
+          "rd": 23,
+          "ply": 17,
+          "reference": "d4",
+          "old": "Qd1",
+          "trial": "d4",
+          "old_gap": 32,
+          "trial_gap": 0,
+          "gain": 32
+        }
+      ]
+    },
+    {
+      "nodes": 150000,
+      "old": {
+        "match": 19,
+        "sum_gap": 1026,
+        "at_least_75": 4,
+        "max_gap": 188
+      },
+      "trial": {
+        "match": 19,
+        "sum_gap": 969,
+        "at_least_75": 3,
+        "max_gap": 148
+      },
+      "improved": 12,
+      "worse": 9,
+      "changes": [
+        {
+          "rd": 13,
+          "ply": 18,
+          "reference": "Be7",
+          "old": "Be7",
+          "trial": "Nd7",
+          "old_gap": 0,
+          "trial_gap": -4,
+          "gain": 4
+        },
+        {
+          "rd": 13,
+          "ply": 20,
+          "reference": "Nd7",
+          "old": "Nb4",
+          "trial": "Nd7",
+          "old_gap": 35,
+          "trial_gap": 0,
+          "gain": 35
+        },
+        {
+          "rd": 14,
+          "ply": 18,
+          "reference": "h5",
+          "old": "Bg4",
+          "trial": "Nbd7",
+          "old_gap": 188,
+          "trial_gap": 105,
+          "gain": 83
+        },
+        {
+          "rd": 14,
+          "ply": 20,
+          "reference": "Bg6",
+          "old": "Qa5",
+          "trial": "Bg4",
+          "old_gap": 118,
+          "trial_gap": 65,
+          "gain": 53
+        },
+        {
+          "rd": 15,
+          "ply": 17,
+          "reference": "Nbd2",
+          "old": "exd5",
+          "trial": "Bxf6",
+          "old_gap": 64,
+          "trial_gap": 21,
+          "gain": 43
+        },
+        {
+          "rd": 15,
+          "ply": 19,
+          "reference": "Nbd2",
+          "old": "Bxf6",
+          "trial": "Nbd2",
+          "old_gap": 20,
+          "trial_gap": 0,
+          "gain": 20
+        },
+        {
+          "rd": 15,
+          "ply": 18,
+          "reference": "Be6",
+          "old": "O-O",
+          "trial": "Be6",
+          "old_gap": 48,
+          "trial_gap": 0,
+          "gain": 48
+        },
+        {
+          "rd": 16,
+          "ply": 19,
+          "reference": "Rb1",
+          "old": "Rc1",
+          "trial": "Bg5",
+          "old_gap": 1,
+          "trial_gap": 16,
+          "gain": -15
+        },
+        {
+          "rd": 17,
+          "ply": 19,
+          "reference": "Nh4",
+          "old": "a3",
+          "trial": "Nh4",
+          "old_gap": 5,
+          "trial_gap": 0,
+          "gain": 5
+        },
+        {
+          "rd": 17,
+          "ply": 18,
+          "reference": "O-O",
+          "old": "O-O",
+          "trial": "Nbd7",
+          "old_gap": 0,
+          "trial_gap": 2,
+          "gain": -2
+        },
+        {
+          "rd": 18,
+          "ply": 17,
+          "reference": "g4",
+          "old": "g4",
+          "trial": "Qb3",
+          "old_gap": 0,
+          "trial_gap": 148,
+          "gain": -148
+        },
+        {
+          "rd": 19,
+          "ply": 20,
+          "reference": "a6",
+          "old": "Bg7",
+          "trial": "Qe7",
+          "old_gap": 45,
+          "trial_gap": 42,
+          "gain": 3
+        },
+        {
+          "rd": 20,
+          "ply": 18,
+          "reference": "Bd6",
+          "old": "Be7",
+          "trial": "Bd6",
+          "old_gap": 17,
+          "trial_gap": 0,
+          "gain": 17
+        },
+        {
+          "rd": 20,
+          "ply": 17,
+          "reference": "c3",
+          "old": "Nc3",
+          "trial": "Re1",
+          "old_gap": 12,
+          "trial_gap": -6,
+          "gain": 18
+        },
+        {
+          "rd": 20,
+          "ply": 19,
+          "reference": "a3",
+          "old": "Be3",
+          "trial": "Ne2",
+          "old_gap": -4,
+          "trial_gap": 6,
+          "gain": -10
+        },
+        {
+          "rd": 21,
+          "ply": 17,
+          "reference": "Bf3",
+          "old": "Nf3",
+          "trial": "Nc3",
+          "old_gap": 0,
+          "trial_gap": 23,
+          "gain": -23
+        },
+        {
+          "rd": 21,
+          "ply": 19,
+          "reference": "Qxc4",
+          "old": "Qxc4",
+          "trial": "Nc3",
+          "old_gap": 0,
+          "trial_gap": 31,
+          "gain": -31
+        },
+        {
+          "rd": 21,
+          "ply": 20,
+          "reference": "Qc8",
+          "old": "Qb8",
+          "trial": "Bd5",
+          "old_gap": 17,
+          "trial_gap": 60,
+          "gain": -43
+        },
+        {
+          "rd": 22,
+          "ply": 19,
+          "reference": "O-O",
+          "old": "Nf3",
+          "trial": "Nc3",
+          "old_gap": -4,
+          "trial_gap": -3,
+          "gain": -1
+        },
+        {
+          "rd": 23,
+          "ply": 19,
+          "reference": "h4",
+          "old": "dxe5",
+          "trial": "Bg2",
+          "old_gap": 88,
+          "trial_gap": 52,
+          "gain": 36
+        },
+        {
+          "rd": 24,
+          "ply": 17,
+          "reference": "d4",
+          "old": "d4",
+          "trial": "Be2",
+          "old_gap": 0,
+          "trial_gap": 35,
+          "gain": -35
+        }
+      ]
+    },
+    {
+      "nodes": 600000,
+      "old": {
+        "match": 21,
+        "sum_gap": 772,
+        "at_least_75": 2,
+        "max_gap": 188
+      },
+      "trial": {
+        "match": 21,
+        "sum_gap": 950,
+        "at_least_75": 4,
+        "max_gap": 148
+      },
+      "improved": 11,
+      "worse": 12,
+      "changes": [
+        {
+          "rd": 13,
+          "ply": 18,
+          "reference": "Be7",
+          "old": "Be7",
+          "trial": "Nd7",
+          "old_gap": 0,
+          "trial_gap": -4,
+          "gain": 4
+        },
+        {
+          "rd": 13,
+          "ply": 20,
+          "reference": "Nd7",
+          "old": "Nb4",
+          "trial": "Nd7",
+          "old_gap": 35,
+          "trial_gap": 0,
+          "gain": 35
+        },
+        {
+          "rd": 14,
+          "ply": 18,
+          "reference": "h5",
+          "old": "Bg4",
+          "trial": "Nbd7",
+          "old_gap": 188,
+          "trial_gap": 105,
+          "gain": 83
+        },
+        {
+          "rd": 14,
+          "ply": 20,
+          "reference": "Bg6",
+          "old": "h6",
+          "trial": "Bg4",
+          "old_gap": 9,
+          "trial_gap": 65,
+          "gain": -56
+        },
+        {
+          "rd": 15,
+          "ply": 17,
+          "reference": "Nbd2",
+          "old": "Bxf6",
+          "trial": "Nbd2",
+          "old_gap": 21,
+          "trial_gap": 0,
+          "gain": 21
+        },
+        {
+          "rd": 15,
+          "ply": 18,
+          "reference": "Be6",
+          "old": "O-O",
+          "trial": "Be6",
+          "old_gap": 48,
+          "trial_gap": 0,
+          "gain": 48
+        },
+        {
+          "rd": 16,
+          "ply": 20,
+          "reference": "a5",
+          "old": "O-O",
+          "trial": "a5",
+          "old_gap": 30,
+          "trial_gap": 0,
+          "gain": 30
+        },
+        {
+          "rd": 16,
+          "ply": 19,
+          "reference": "Rb1",
+          "old": "Rc1",
+          "trial": "Rb1",
+          "old_gap": 1,
+          "trial_gap": 0,
+          "gain": 1
+        },
+        {
+          "rd": 17,
+          "ply": 17,
+          "reference": "O-O",
+          "old": "O-O",
+          "trial": "Nc3",
+          "old_gap": 0,
+          "trial_gap": 44,
+          "gain": -44
+        },
+        {
+          "rd": 17,
+          "ply": 19,
+          "reference": "Nh4",
+          "old": "Nh4",
+          "trial": "a3",
+          "old_gap": 0,
+          "trial_gap": 5,
+          "gain": -5
+        },
+        {
+          "rd": 17,
+          "ply": 18,
+          "reference": "O-O",
+          "old": "O-O",
+          "trial": "Nbd7",
+          "old_gap": 0,
+          "trial_gap": 2,
+          "gain": -2
+        },
+        {
+          "rd": 18,
+          "ply": 17,
+          "reference": "g4",
+          "old": "g4",
+          "trial": "Qb3",
+          "old_gap": 0,
+          "trial_gap": 148,
+          "gain": -148
+        },
+        {
+          "rd": 19,
+          "ply": 18,
+          "reference": "Ngf6",
+          "old": "Bg7",
+          "trial": "Ngf6",
+          "old_gap": 43,
+          "trial_gap": 0,
+          "gain": 43
+        },
+        {
+          "rd": 19,
+          "ply": 20,
+          "reference": "a6",
+          "old": "Bg7",
+          "trial": "Qe7",
+          "old_gap": 45,
+          "trial_gap": 42,
+          "gain": 3
+        },
+        {
+          "rd": 20,
+          "ply": 20,
+          "reference": "Bd6",
+          "old": "Bd6",
+          "trial": "O-O",
+          "old_gap": 0,
+          "trial_gap": -10,
+          "gain": 10
+        },
+        {
+          "rd": 20,
+          "ply": 17,
+          "reference": "c3",
+          "old": "a3",
+          "trial": "c4",
+          "old_gap": 0,
+          "trial_gap": 19,
+          "gain": -19
+        },
+        {
+          "rd": 20,
+          "ply": 19,
+          "reference": "a3",
+          "old": "Be3",
+          "trial": "Ne2",
+          "old_gap": -4,
+          "trial_gap": 6,
+          "gain": -10
+        },
+        {
+          "rd": 21,
+          "ply": 17,
+          "reference": "Bf3",
+          "old": "Nf3",
+          "trial": "Qxc4",
+          "old_gap": 0,
+          "trial_gap": 9,
+          "gain": -9
+        },
+        {
+          "rd": 21,
+          "ply": 19,
+          "reference": "Qxc4",
+          "old": "O-O",
+          "trial": "Nc3",
+          "old_gap": 2,
+          "trial_gap": 31,
+          "gain": -29
+        },
+        {
+          "rd": 21,
+          "ply": 18,
+          "reference": "c5",
+          "old": "Bd6",
+          "trial": "c5",
+          "old_gap": 6,
+          "trial_gap": 0,
+          "gain": 6
+        },
+        {
+          "rd": 21,
+          "ply": 20,
+          "reference": "Qc8",
+          "old": "Qb8",
+          "trial": "Bxf3",
+          "old_gap": 17,
+          "trial_gap": 18,
+          "gain": -1
+        },
+        {
+          "rd": 23,
+          "ply": 19,
+          "reference": "h4",
+          "old": "Be3",
+          "trial": "dxe5",
+          "old_gap": -16,
+          "trial_gap": 88,
+          "gain": -104
+        },
+        {
+          "rd": 24,
+          "ply": 17,
+          "reference": "d4",
+          "old": "d4",
+          "trial": "Be2",
+          "old_gap": 0,
+          "trial_gap": 35,
+          "gain": -35
+        }
+      ]
+    }
+  ]
+}

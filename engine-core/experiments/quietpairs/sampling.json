@@ -1,0 +1,21 @@
+{
+  "manifest": "769df43d6e83347de8306a73140d90c587af6299d2a1441887392a3a651a16b4",
+  "files": 56,
+  "read": 1904,
+  "unique": 1729,
+  "excluded": 0,
+  "excluded_groups": 12,
+  "decisions": 27530,
+  "distinct_children": 55060,
+  "splits": {
+    "train": 21718,
+    "test": 3104,
+    "validation": 2708
+  },
+  "groups": {
+    "train": 617,
+    "test": 82,
+    "validation": 69
+  },
+  "sha256": "a6f47eba501a6e752740369fed0c70b5511aa831397574d4aae605964ebb24e8"
+}

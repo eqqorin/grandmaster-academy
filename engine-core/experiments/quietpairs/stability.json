@@ -1,0 +1,47 @@
+{
+  "budget": 150000,
+  "n": 242,
+  "positions": 484,
+  "max_abs": 949,
+  "quick_vs_long": {
+    "pairs": 242,
+    "loss": 12164.935950413223,
+    "absolute_mae": 42.74586776859504,
+    "absolute_rmse": 70.2451874766974,
+    "difference_rmse": 85.03263836184821,
+    "clear": 170,
+    "correct": 152,
+    "reversed": 17,
+    "tied": 1
+  },
+  "old": {
+    "pairs": 242,
+    "loss": 66491.11983471074,
+    "absolute_mae": 149.80165289256198,
+    "absolute_rmse": 207.73239500348592,
+    "difference_rmse": 152.7690148584668,
+    "clear": 170,
+    "correct": 125,
+    "reversed": 44,
+    "tied": 1
+  },
+  "trial": {
+    "pairs": 242,
+    "loss": 59050.67768595041,
+    "absolute_mae": 138.25619834710744,
+    "absolute_rmse": 192.12736822179892,
+    "difference_rmse": 148.7876072329806,
+    "clear": 170,
+    "correct": 124,
+    "reversed": 45,
+    "tied": 1
+  },
+  "opening_groups": 82,
+  "improved": 56,
+  "worsened": 26,
+  "mean_delta": -7549.996951219512,
+  "interval95": [
+    -10527.641158536586,
+    -4728.078760162605
+  ]
+}
