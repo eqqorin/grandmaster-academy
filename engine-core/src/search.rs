@@ -17,6 +17,7 @@ use std::sync::{
 #[cfg(feature = "correction-history")]
 mod correction;
 mod forks;
+mod rook_endings;
 #[cfg(feature = "trend-pruning")]
 mod trend;
 
@@ -556,6 +557,7 @@ impl<'a> Search<'a> {
     }
 
     fn order(&mut self, b: &Board, ply: usize, hash_move: u16, captures_only: bool) {
+        let rooks = !captures_only && rook_endings::applies(b);
         let frame = &mut self.frames[ply];
         frame.moves.clear();
         #[cfg(feature = "reply-ordering")]
@@ -594,7 +596,14 @@ impl<'a> Search<'a> {
                 let bonus = if code == counter { 8000 } else { 0 };
                 #[cfg(not(feature = "reply-ordering"))]
                 let bonus = 0;
-                self.history[b.side][code as usize] + bonus
+                // Preserve learned ordering within this band and still prefer
+                // hash moves, profitable captures and promotions.
+                let rook_bonus = if rooks && rook_endings::forcing(b, mv) {
+                    350_000
+                } else {
+                    0
+                };
+                self.history[b.side][code as usize] + bonus + rook_bonus
             };
             frame
                 .moves
@@ -859,6 +868,7 @@ impl<'a> Search<'a> {
         self.frames[ply].quiets.clear();
         let mut legal = 0usize;
         let mut quiet_checks = None;
+        let rooks = rook_endings::applies(b);
         let verify = b.legality_sources(check);
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
@@ -885,7 +895,13 @@ impl<'a> Search<'a> {
                 continue;
             }
             legal += 1;
-            let next = depth - 1;
+            let extra = if rooks && !candidate.quiet() {
+                rook_endings::extra_plies(b, self.extensions)
+            } else {
+                0
+            };
+            self.extensions += extra;
+            let next = depth - 1 + extra;
             #[cfg(feature = "reply-ordering")]
             {
                 self.frames[ply + 1].previous = Some(reply_context(mv));
@@ -935,6 +951,7 @@ impl<'a> Search<'a> {
                 }
                 Some(value)
             })();
+            self.extensions -= extra;
             self.nnue.unmake_move(b, undo);
             let score = result?;
             if score > best {

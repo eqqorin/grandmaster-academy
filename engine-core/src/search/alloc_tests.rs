@@ -140,3 +140,23 @@ fn order_preserves_piece_kind_promotion_and_capture_flags() -> Result<(), &'stat
     }
     Ok(())
 }
+
+#[test]
+fn rook_exchange_restores_budget_on_interrupt_without_allocating() -> Result<(), &'static str> {
+    let mut board = Board::from_fen("4k3/p7/8/8/8/2r5/1P6/4K3 w - -")?;
+    let root = board;
+    let mut state = Search::new(Vec::new(), f64::INFINITY, 1, None, Table::new());
+    state.init_evaluation(&board);
+    let attempt = without_allocating(|| state.negamax(&mut board, 1, 0, -INF, INF));
+    assert_eq!(attempt, None);
+    assert!(state.frames[0].moves[0].mv().matches_uci("b2c3"));
+    assert_eq!(state.extensions, 0);
+    assert_eq!(board, root);
+    state.limit = 20_000;
+    let retry = without_allocating(|| state.negamax(&mut board, 1, 0, -INF, INF));
+    assert!(retry.is_some());
+    assert_eq!(state.extensions, 0);
+    assert_eq!(board, root);
+    assert!(state.frames[0].pv.len() >= 3);
+    Ok(())
+}

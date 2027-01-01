@@ -1,0 +1,33 @@
+//! Regression positions drawn from the bitboard comparison. Rebuild the
+//! default engine when comparing exact tactical choices across changes.
+#![cfg(not(target_arch = "wasm32"))]
+use gma_engine::search::UciSession;
+use std::sync::atomic::AtomicBool;
+
+#[test]
+fn finds_rook_tactics_at_both_node_budgets() -> Result<(), &'static str> {
+    for (fen, target) in [
+        ("8/1p6/p1p3r1/1kP5/6R1/5P1P/5K2/8 b - - 1 54", "g6g4"),
+        ("7R/8/4p3/ppk1r3/6P1/1P6/1KP5/8 w - - 0 35", "h8h5"),
+        ("8/1R6/2r1k3/p1P2p2/1P6/1K6/3R4/r7 w - - 0 49", "d2e2"),
+        ("8/RR4pk/6r1/7p/P4P1P/4PKP1/1pr5/8 b - - 1 50", "c2c7"),
+    ] {
+        for nodes in [10_000, 20_000] {
+            let result = UciSession::default().search(
+                fen,
+                &[],
+                64,
+                10_000,
+                nodes,
+                &AtomicBool::new(false),
+            )?;
+            assert!(result.nodes <= nodes);
+            assert_eq!(
+                result.best_move.as_deref(),
+                Some(target),
+                "{fen} at {nodes} nodes"
+            );
+        }
+    }
+    Ok(())
+}
