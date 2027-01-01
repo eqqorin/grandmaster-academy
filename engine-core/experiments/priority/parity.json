@@ -1,0 +1,10 @@
+{
+  "probe": "e621edc3d92d8671fb379138f0abda0ada1367c4a2bf02b85c39f132af5a00ec",
+  "positions": 33320,
+  "moves": 1071954,
+  "weights": "f83b8a4c5388e79b629a844a7eb9490e1374aaa2722c1d15d2bcab9ea6ab98d4",
+  "bytes": 4354456,
+  "sha256": "7b03ca882e5f90f737f30531d1b1f77c297cafce1135f4551e0e9da8a144846d",
+  "min": -576,
+  "max": 374
+}

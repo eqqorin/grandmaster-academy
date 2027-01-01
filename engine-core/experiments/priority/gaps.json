@@ -1,0 +1,329 @@
+{
+  "extra": 1,
+  "summary": {
+    "logged": {
+      "changed": 4,
+      "excluded": [],
+      "improved": 2,
+      "worse": 2,
+      "tied": 6,
+      "parent": 1429,
+      "trial": 1222
+    },
+    "deep": {
+      "changed": 4,
+      "excluded": [],
+      "improved": 1,
+      "worse": 3,
+      "tied": 6,
+      "parent": 610,
+      "trial": 899
+    }
+  },
+  "rows": {
+    "logged": [
+      {
+        "game": 1,
+        "nodes": 61440,
+        "reference": "f5",
+        "parent": "Bxc4",
+        "trial": "Qd4",
+        "scores": [
+          -216,
+          -500,
+          -432
+        ],
+        "old_gap": 284,
+        "new_gap": 216,
+        "gain": 68
+      },
+      {
+        "game": 3,
+        "nodes": 92096,
+        "reference": "Ne4",
+        "parent": "Rc8",
+        "trial": "Rc8",
+        "scores": [
+          -162,
+          -283,
+          -283
+        ],
+        "old_gap": 121,
+        "new_gap": 121,
+        "gain": 0
+      },
+      {
+        "game": 4,
+        "nodes": 146816,
+        "reference": "Be5",
+        "parent": "Bh6",
+        "trial": "Bh6",
+        "scores": [
+          -185,
+          -293,
+          -293
+        ],
+        "old_gap": 108,
+        "new_gap": 108,
+        "gain": 0
+      },
+      {
+        "game": 9,
+        "nodes": 70208,
+        "reference": "Qxc4",
+        "parent": "Qxd7+",
+        "trial": "Qxd7+",
+        "scores": [
+          -33,
+          -55,
+          -55
+        ],
+        "old_gap": 22,
+        "new_gap": 22,
+        "gain": 0
+      },
+      {
+        "game": 10,
+        "nodes": 149824,
+        "reference": "Re8",
+        "parent": "Nec6",
+        "trial": "Nec6",
+        "scores": [
+          -433,
+          -479,
+          -479
+        ],
+        "old_gap": 46,
+        "new_gap": 46,
+        "gain": 0
+      },
+      {
+        "game": 11,
+        "nodes": 89024,
+        "reference": "Nxe3",
+        "parent": "O-O-O",
+        "trial": "Nxe3",
+        "scores": [
+          -119,
+          -485,
+          -119
+        ],
+        "old_gap": 366,
+        "new_gap": 0,
+        "gain": 366
+      },
+      {
+        "game": 12,
+        "nodes": 141952,
+        "reference": "Nc4",
+        "parent": "Rxc6",
+        "trial": "Rxc6",
+        "scores": [
+          -33,
+          -188,
+          -188
+        ],
+        "old_gap": 155,
+        "new_gap": 155,
+        "gain": 0
+      },
+      {
+        "game": 17,
+        "nodes": 135424,
+        "reference": "f3",
+        "parent": "Rxa7",
+        "trial": "Rxa7",
+        "scores": [
+          5,
+          -142,
+          -142
+        ],
+        "old_gap": 147,
+        "new_gap": 147,
+        "gain": 0
+      },
+      {
+        "game": 18,
+        "nodes": 175808,
+        "reference": "c6",
+        "parent": "c6",
+        "trial": "Rab8",
+        "scores": [
+          -64,
+          -64,
+          -249
+        ],
+        "old_gap": 0,
+        "new_gap": 185,
+        "gain": -185
+      },
+      {
+        "game": 20,
+        "nodes": 169472,
+        "reference": "Bxe4",
+        "parent": "Ng5",
+        "trial": "cxd6",
+        "scores": [
+          -511,
+          -691,
+          -733
+        ],
+        "old_gap": 180,
+        "new_gap": 222,
+        "gain": -42
+      }
+    ],
+    "deep": [
+      {
+        "game": 1,
+        "nodes": 2400000,
+        "reference": "f5",
+        "parent": "Kh1",
+        "trial": "Qd4",
+        "scores": [
+          -216,
+          -282,
+          -432
+        ],
+        "old_gap": 66,
+        "new_gap": 216,
+        "gain": -150
+      },
+      {
+        "game": 3,
+        "nodes": 2400000,
+        "reference": "Ne4",
+        "parent": "O-O",
+        "trial": "O-O",
+        "scores": [
+          -162,
+          -261,
+          -261
+        ],
+        "old_gap": 99,
+        "new_gap": 99,
+        "gain": 0
+      },
+      {
+        "game": 4,
+        "nodes": 2400000,
+        "reference": "Be5",
+        "parent": "Be5",
+        "trial": "Bh6",
+        "scores": [
+          -185,
+          -185,
+          -293
+        ],
+        "old_gap": 0,
+        "new_gap": 108,
+        "gain": -108
+      },
+      {
+        "game": 9,
+        "nodes": 2400000,
+        "reference": "Qxc4",
+        "parent": "Qxd7+",
+        "trial": "Qxd7+",
+        "scores": [
+          -33,
+          -55,
+          -55
+        ],
+        "old_gap": 22,
+        "new_gap": 22,
+        "gain": 0
+      },
+      {
+        "game": 10,
+        "nodes": 2400000,
+        "reference": "Re8",
+        "parent": "Nec6",
+        "trial": "Nec6",
+        "scores": [
+          -433,
+          -479,
+          -479
+        ],
+        "old_gap": 46,
+        "new_gap": 46,
+        "gain": 0
+      },
+      {
+        "game": 11,
+        "nodes": 2400000,
+        "reference": "Nxe3",
+        "parent": "Nxe3",
+        "trial": "Nxe3",
+        "scores": [
+          -119,
+          -119,
+          -119
+        ],
+        "old_gap": 0,
+        "new_gap": 0,
+        "gain": 0
+      },
+      {
+        "game": 12,
+        "nodes": 2400000,
+        "reference": "Nc4",
+        "parent": "Rxc6",
+        "trial": "Rxc6",
+        "scores": [
+          -33,
+          -188,
+          -188
+        ],
+        "old_gap": 155,
+        "new_gap": 155,
+        "gain": 0
+      },
+      {
+        "game": 17,
+        "nodes": 2400000,
+        "reference": "f3",
+        "parent": "f3",
+        "trial": "h4",
+        "scores": [
+          5,
+          5,
+          -68
+        ],
+        "old_gap": 0,
+        "new_gap": 73,
+        "gain": -73
+      },
+      {
+        "game": 18,
+        "nodes": 2400000,
+        "reference": "c6",
+        "parent": "c6",
+        "trial": "c6",
+        "scores": [
+          -64,
+          -64,
+          -64
+        ],
+        "old_gap": 0,
+        "new_gap": 0,
+        "gain": 0
+      },
+      {
+        "game": 20,
+        "nodes": 2400000,
+        "reference": "Bxe4",
+        "parent": "cxd6",
+        "trial": "Ng5",
+        "scores": [
+          -511,
+          -733,
+          -691
+        ],
+        "old_gap": 222,
+        "new_gap": 180,
+        "gain": 42
+      }
+    ]
+  }
+}

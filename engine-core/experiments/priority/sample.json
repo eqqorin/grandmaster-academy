@@ -1,0 +1,38 @@
+{
+  "labels": "9cb55d5a54bde5f35bc3eb63dead055f84f978ab2fe048d9da8813d826112cb3",
+  "decisions": "a6f47eba501a6e752740369fed0c70b5511aa831397574d4aae605964ebb24e8",
+  "unique_children": 55060,
+  "placements": 82590,
+  "retained": {
+    "train": 26302,
+    "test": 3799,
+    "validation": 3219
+  },
+  "rejected": {
+    "capture_or_promotion": 17238,
+    "outside": 4502
+  },
+  "choices": {
+    "train": 848629,
+    "test": 121092,
+    "validation": 102233
+  },
+  "groups": {
+    "train": 617,
+    "test": 82,
+    "validation": 69
+  },
+  "total": 33320,
+  "total_moves": 1071954,
+  "overlap": {
+    "book": "a156c4256eb1d9977ace6216ef8970c92f15865e08cc9532bfb27f514a9b76ea",
+    "openings": 32,
+    "overlaps": []
+  },
+  "width": 1298,
+  "files": {
+    "inputs.jsonl": "9726d8a6e379a815547ee1151d1dab884f090b852d6f1e586526b672a7d0fbc5",
+    "features.npy": "d816fdb97c6fe07474d9ba97dc7750779394b776989c6260cbc7b8f0a6403841",
+    "moves.npy": "9c7b7f430452e2236dbe30969a40b0ce267f47de64eae42c042f1da371dfe260"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "selection": "c4fb80a1f0475ce8657fd78ef658e084f138766f8aac83f95dcba0ef633ab04c",
+  "scores": {
+    "train": {
+      "uniform": {
+        "count": 26302,
+        "choices": 848629,
+        "loss": 3.449194133560988,
+        "rank": 16.632404379895064,
+        "top": 0.03265910273843097,
+        "unique_top": 0,
+        "saturated": 0
+      },
+      "policy": {
+        "count": 26302,
+        "choices": 848629,
+        "loss": 2.9196335985865747,
+        "rank": 8.065983575393506,
+        "top": 0.16941677438978026,
+        "unique_top": 4420,
+        "saturated": 6177
+      }
+    },
+    "validation": {
+      "uniform": {
+        "count": 3219,
+        "choices": 102233,
+        "loss": 3.431190292099002,
+        "rank": 16.379621000310657,
+        "top": 0.03334385847248191,
+        "unique_top": 0,
+        "saturated": 0
+      },
+      "policy": {
+        "count": 3219,
+        "choices": 102233,
+        "loss": 2.9346960821277683,
+        "rank": 8.234544889717304,
+        "top": 0.1750543647095371,
+        "unique_top": 559,
+        "saturated": 701
+      }
+    },
+    "test": {
+      "uniform": {
+        "count": 3799,
+        "choices": 121092,
+        "loss": 3.4370647345238585,
+        "rank": 16.437351934719665,
+        "top": 0.03306774866563232,
+        "unique_top": 0,
+        "saturated": 0
+      },
+      "policy": {
+        "count": 3799,
+        "choices": 121092,
+        "loss": 2.969401044669,
+        "rank": 8.59344564359042,
+        "top": 0.15833113977362465,
+        "unique_top": 594,
+        "saturated": 801
+      }
+    }
+  },
+  "bootstrap": {
+    "groups": 82,
+    "better": 81,
+    "worse": 1,
+    "delta": -0.4718355690248438,
+    "interval95": [
+      -0.517681356533075,
+      -0.4261430497605958
+    ]
+  },
+  "min_weight": -391,
+  "max_weight": 346
+}
