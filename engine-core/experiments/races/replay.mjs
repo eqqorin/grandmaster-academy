@@ -1,7 +1,7 @@
 // Replay the sparse endgame or middlegame matches with the website's chess library independently of python-chess.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {prefix as tag, offset, count, bookFile, bookCount, testsFile, read} from './source.mjs';
+import {prefix as tag, offset, count, externalPairs, parentPairs, bookFile, bookCount, testsFile, read} from './source.mjs';
 import {Chess} from '../../../assets/chess.mjs';
 
 const digest = data => createHash('sha256').update(data).digest('hex');
@@ -18,12 +18,15 @@ const audit = {};
 for (const base of ['./']) {
   const manifest = JSON.parse(read(base + 'matches.json'));
   for (const [name, entry] of Object.entries(manifest)) {
-    assert.equal(name,tag + (entry.reference ? '-external' : '-default'));
-    assert.equal(entry.offset,offset + (entry.reference ? 0 : 8));
-    assert.equal(entry.opening_pairs,entry.reference ? 8 : count-8);
-    assert.deepEqual(entry.hashes,[tests.engines[1],entry.reference ? proof.sha256 : tests.engines[0]]);
+    const parent = parentPairs > 0 && name === tag + '-parent';
+    const defaultPairs = count - externalPairs - parentPairs;
+    assert.equal(name,tag + (entry.reference ? '-external' : parent ? '-parent' : '-default'));
+    assert.equal(entry.offset,offset + (entry.reference ? 0 : externalPairs + (parent ? defaultPairs : 0)));
+    assert.equal(entry.opening_pairs,entry.reference ? externalPairs : parent ? parentPairs : defaultPairs);
+    const opponent = parent ? tests.engines[3] : tests.engines[0];
+    assert.deepEqual(entry.hashes,[tests.engines[1],entry.reference ? proof.sha256 : opponent]);
     if(entry.reference){
-      assert.equal(proof.games,16);
+      assert.equal(proof.games,2*externalPairs);
       if (testsFile==='screen.json') assert.equal(proof.sha256,tests.engines[2]);
       assert.equal(proof.matches[0].pgn_sha256,entry.pgn_sha256);
       assert.equal(proof.wins,entry.wins);

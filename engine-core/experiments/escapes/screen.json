@@ -1,0 +1,67 @@
+{
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "49467fc804b64f31027bdb5e6a83f55dd89501778829fcd3d266cffcf46622a7",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "aa34b196866f36ee7e0155b8b0683ecbb0083474ab07a85cc2cdf9cd99ae5d96"
+  ],
+  "selected": "both",
+  "tests": {
+    "order": {
+      "passed": 67,
+      "search": "c1e7e6cdab5fcaa5fbaa2e6d3a589da0970700bfce0995d1643f1aee5134d12a",
+      "evaluation": "e9ca6552b8c56f512d9b44a437292a8d0ac4fd4f7a4adbca35f04486dbb5438e"
+    },
+    "value": {
+      "passed": 67,
+      "search": "3c1f1d3c911b1159ccd98f768fb76f5e17c07de3f44fafe464df2f038cf22df9",
+      "evaluation": "71605171c9cd7d749ff1e8a341e6e3f9eea541660f714ebdfbd281d5cc3a391b"
+    },
+    "both": {
+      "passed": 67,
+      "search": "c1e7e6cdab5fcaa5fbaa2e6d3a589da0970700bfce0995d1643f1aee5134d12a",
+      "evaluation": "71605171c9cd7d749ff1e8a341e6e3f9eea541660f714ebdfbd281d5cc3a391b"
+    }
+  },
+  "wasm": "901bf14df3eb5e1f46d280ccb4849dddfcd1fff26818aa3114bac5a494dab967",
+  "sources": {
+    "PLAN.md": "9d783075be5d0691e8046b71843f48402c2737bc89b30b843bdc1552a5b9af7e",
+    "compose.py": "c4de8daad154c8577bc7e3c99b6f445408df88e96d39ad72da52cb37f1d9fb04",
+    "keys.py": "721b624fd193ed03098d4652157e72f7d5d9aeefe854dcca7239a23863302dc0",
+    "keys.json": "ad8f6b8bdab8a57c50ec1b4ce5698e8eeed866c421e233af7f26758c6e0b40a9",
+    "escapes.rs": "182180913151593ce4513e03a62b5dd1ee06e37c4a04cf71931f106b535744e1",
+    "prepare.py": "51666102d994db2ad938de5be4796e70b6c19b05af2854408b9ba548654ef5f5",
+    "build.sh": "13f3a0299635cea0ce2c9ebb302a41719927a3f50c369108ad21d69220a04cce",
+    "decisions.py": "da09400a7d5f5b3f7210fe303e4f2d99a21b510b5c0feaf41bf79793cc079978",
+    "geometry.json": "5a31b1580006423e9feaa5dc8a8bf697d4c45aec020310d42dfde3b69741f9c4",
+    "trials.py": "2b033af7fc7af64f6ea50b8400b6b888c1c535b653ddd6a83c60e97652e9b250",
+    "rank.py": "ab22873a72e3396ca9b7c7215712091bd588de413811ad5c1dbb5f1edf98e2e7",
+    "comparison.json": "8ea149c50477317db311b36184a285baf70d931591eeff707331d97c072b318f",
+    "browser.sh": "4e50e7b02e370bc618c3d451da0f2a8e80911424d2f1ce249216cd3853e54863",
+    "manifest.py": "2321b127aee3bc44388fb75cafc0b7487158d91e7a830defaa768b92adb0f8b6",
+    "parity.txt": "4d46d7f315910530f60032df4d4fc12ef01ae2e02f8efb68a7aadf190fb0718c",
+    "revalue.py": "37fb29590e599c7fef7a9a22dd2860abd6beea5e0a0c42451f4db18b0af15efa",
+    "costs.json": "90f75d38dc25f826b778f792a19eaed91995ccf3ca3419b272b812f6b6b77101",
+    "review.json": "3f92d87781cbc6b83fd81cc50c33653dc288b42b3bcbc47957049a76e26372b8",
+    "outcomes.py": "8eec20380357de2d85958ccaef11b8ba9cffd0b047cab1886ee434b7122c4b1a",
+    "outcomes.json": "9c09a0171e63682ebb6014451d31f7a68e2b0e2f59639d53b8cb5ad5aefbe1a4",
+    "../races/replay.mjs": "e55a028a04b7510d385591fdf94abad988cad2aa8a5c2ccac3ebd8335cb6e2c6",
+    "../races/source.mjs": "90496ef90b07940196ef9baa1c201cb32dd43568affedac27291386ca51224a0",
+    "../races/tactics.mjs": "31d8aef338598bfd2cee6495528dfbe0bda91ab169f657199acf0488f3965856",
+    "../lifts/bench-default.json": "4c57b126e9f6699fe020fce891cdd8756064af87ae74fcff0421d4a921df1138",
+    "../lifts/bench-combined.json": "2d511019618f37b7a707226f7b55b886e574fc6ae5d38e437f9a4681d6cec7ab",
+    "early-default.json": "a6b7b2a91918f78369eaaff9db9e26b0bb91bb3a61fc3be1827ea65f07fed6fa",
+    "exact-default.json": "2d0853afc8ae01d3de883b2c327c2ccba9e6a69d972007c9f3fd642938d8e8c4",
+    "early-combined.json": "8ab2df0806598d664f2752f1ace5f9a0dd82ac898772a6e9678dafb31ad3ba75",
+    "exact-combined.json": "1de0851301f677ad95ec7321d040698dd8de11006af65437ec9d7cf8ce0cf28a",
+    "early-order.json": "ad26fd01e79cb60dab414ec57d323ccc1fd663a28fe193ba869f789e0eecba55",
+    "exact-order.json": "63af4bd2fe2334fcf7d1c8f973fd0064ecb4a7b256a5a0b4dcf2acaa3abb3222",
+    "bench-order.json": "25c361b9e8aac2f652c77eb0f92bc6c14bbc4b0dac3e2200aeb0ca496c30896a",
+    "early-value.json": "98a2f1b4c40742616f4599e87954a62fa50fd772022a638e7e19f1da53c40e40",
+    "exact-value.json": "cf1e1aab8a42ea348c5b13eb0c360c84487736484717b12f3bf5e0c25c10069b",
+    "bench-value.json": "a57a37062ca65d8b3d8e75f3063ccc7ae647ecd040077ee72264cc070d3c0cb0",
+    "early-both.json": "ffe53dbda16355f8e256c711374d13581cdfac4843869d912dbc8fa5776092bb",
+    "exact-both.json": "7b6971b1e4f6eab12ca7f326a22532754e7b06526056674510696759cd3c0309",
+    "bench-both.json": "9e1f90ef003f6c041ad717620408d2d90e98a96a2261dfedff504aaeaf636785"
+  }
+}

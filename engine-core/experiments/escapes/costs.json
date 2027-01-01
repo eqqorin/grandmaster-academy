@@ -1,0 +1,1808 @@
+{
+  "selected": "both",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "records": [
+    {
+      "test": {
+        "id": "005f3",
+        "fen": "r5k1/2p1pp2/pp4p1/1q5r/5P2/2QP2R1/PP6/1K4R1 w - - 1 33",
+        "theme": "sacrifice",
+        "solution": "Rxg6+",
+        "previous": "Rg5",
+        "trial": "Rxg6+",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240049,
+          "depth": 17,
+          "choice": "Rg5",
+          "score": -487,
+          "pv": "33. Rg5 Rxg5 34. Rxg5 Qa4 35. f5 Qd1+ 36. Qc1 Qxc1+"
+        },
+        {
+          "requested": 240000,
+          "used": 240291,
+          "depth": 14,
+          "choice": "Rxg6+",
+          "score": 860,
+          "pv": "33. Rxg6+ fxg6 34. Rxg6+ Kf8 35. Qg7+ Ke8 36. Qg8+ Kd7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00G81",
+        "fen": "3r4/5k2/p4Pp1/2K3Pp/2R5/P7/8/8 b - - 0 51",
+        "theme": "rookEndgame",
+        "solution": "Rc8+",
+        "previous": "Rd3",
+        "trial": "Rc8+",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240230,
+          "depth": 30,
+          "choice": "Rd3",
+          "score": 0,
+          "pv": "51...Rd3 52. Rb4 Rg3 53. Rb7+ Kf8 54. Kd6 Rxg5 55. Ke6"
+        },
+        {
+          "requested": 240000,
+          "used": 240150,
+          "depth": 24,
+          "choice": "Rc8+",
+          "score": 858,
+          "pv": "51...Rc8+ 52. Kd4 Rxc4+ 53. Kxc4 h4 54. Kc5 h3 55. Kb6"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00Gz6",
+        "fen": "r7/p4kp1/1p4p1/2qNn3/Q7/4PP2/PP3K2/6R1 w - - 1 26",
+        "theme": "pin",
+        "solution": "Qf4+",
+        "previous": "Rd1",
+        "trial": "Qf4+",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240244,
+          "depth": 17,
+          "choice": "Rd1",
+          "score": 41,
+          "pv": "26. Rd1 Rd8"
+        },
+        {
+          "requested": 240000,
+          "used": 240147,
+          "depth": 18,
+          "choice": "Qf4+",
+          "score": 609,
+          "pv": "26. Qf4+ Ke6 27. Qe4 Rf8 28. Rxg6+ Kd7 29. Rxg7+ Kd6"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00UQj",
+        "fen": "6r1/pp1qbpk1/8/2pPp1r1/2P1Pp2/P1N2QpR/3B2K1/R7 b - - 1 31",
+        "theme": "sacrifice",
+        "solution": "Qxh3+",
+        "previous": "Qxh3+",
+        "trial": "Rh8",
+        "groups": [
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240026,
+          "depth": 28,
+          "choice": "Qxh3+",
+          "score": 711,
+          "pv": "31...Qxh3+ 32. Kxh3 g2 33. Kh2 Rh8+ 34. Qh3 Rxh3+ 35. Kxh3"
+        },
+        {
+          "requested": 240000,
+          "used": 240179,
+          "depth": 18,
+          "choice": "Rh8",
+          "score": -167,
+          "pv": "31...Rh8 32. Rxh8"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00WoW",
+        "fen": "8/4kppR/r1p1p2p/p3P2P/4P1P1/1pP2P2/3K2B1/8 b - - 1 29",
+        "theme": "sacrifice",
+        "solution": "a4",
+        "previous": "a4",
+        "trial": "b2",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240046,
+          "depth": 17,
+          "choice": "a4",
+          "score": 533,
+          "pv": "29...a4 30. g5 a3 31. g6 a2 32. Rxg7 a1=Q 33. Rxf7+"
+        },
+        {
+          "requested": 240000,
+          "used": 240152,
+          "depth": 19,
+          "choice": "b2",
+          "score": 2,
+          "pv": "29...b2 30. Kc2"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00X0Q",
+        "fen": "6R1/8/8/2P5/1K6/3r4/PP3kp1/8 b - - 0 52",
+        "theme": "rookEndgame",
+        "solution": "Rg3",
+        "previous": "g1=Q",
+        "trial": "Rg3",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240154,
+          "depth": 14,
+          "choice": "g1=Q",
+          "score": -470,
+          "pv": "52...g1=Q 53. Rxg1 Kxg1 54. Kb5 Rd2 55. b4 Rxa2 56. c6"
+        },
+        {
+          "requested": 240000,
+          "used": 240265,
+          "depth": 23,
+          "choice": "Rg3",
+          "score": 596,
+          "pv": "52...Rg3 53. Rxg3 Kxg3 54. Kb5 g1=Q 55. c6 Qa7 56. Kc4"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00XXM",
+        "fen": "3r2r1/Qpqkbp2/p1p1p2p/3nP3/8/2P1NP1N/PP6/1K1R3R w - - 4 26",
+        "theme": "pin",
+        "solution": "c4",
+        "previous": "Nf2",
+        "trial": "c4",
+        "groups": [
+          [
+            "default",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240021,
+          "depth": 18,
+          "choice": "Nf2",
+          "score": -96,
+          "pv": "26. Nf2 b5 27. Qxc7+ Kxc7 28. Neg4 Bg5 29. Ne4 Bf4"
+        },
+        {
+          "requested": 240000,
+          "used": 240082,
+          "depth": 18,
+          "choice": "c4",
+          "score": 347,
+          "pv": "26. c4 b6 27. Qxc7+ Kxc7 28. cxd5 cxd5 29. Nf4 Rg5"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00aG8",
+        "fen": "1r3k2/p4ppp/2r5/5N2/P2P4/8/2P2PPP/3Q2K1 b - - 4 23",
+        "theme": "pin",
+        "solution": "Rcb6",
+        "previous": "Rcb6",
+        "trial": "Rb2",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240191,
+          "depth": 16,
+          "choice": "Rcb6",
+          "score": 195,
+          "pv": "23...Rcb6 24. Kf1"
+        },
+        {
+          "requested": 240000,
+          "used": 240320,
+          "depth": 18,
+          "choice": "Rb2",
+          "score": -675,
+          "pv": "23...Rb2 24. h4 g6 25. Ne3 Rcb6 26. Kh2 Ra6 27. Qd3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00fJC",
+        "fen": "3r4/6p1/5p1p/r1kp4/Pp3q2/2pR3P/2Q2PP1/3R2K1 w - - 5 40",
+        "theme": "sacrifice",
+        "solution": "Rxc3+",
+        "previous": "Rxc3+",
+        "trial": "Rg3",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240200,
+          "depth": 13,
+          "choice": "Rxc3+",
+          "score": 619,
+          "pv": "40. Rxc3+ Kb6"
+        },
+        {
+          "requested": 240000,
+          "used": 240137,
+          "depth": 15,
+          "choice": "Rg3",
+          "score": -335,
+          "pv": "40. Rg3 Qc7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00gpa",
+        "fen": "r1br2k1/qp3pp1/p3p2p/8/8/P5P1/1PBB2P1/2RQ3K w - - 1 22",
+        "theme": "sacrifice",
+        "solution": "Be3",
+        "previous": "Be3",
+        "trial": "Qe1",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240080,
+          "depth": 16,
+          "choice": "Be3",
+          "score": 341,
+          "pv": "22. Be3 Rxd1+ 23. Rxd1 Kf8 24. Bxa7 Rxa7 25. Rd8+ Ke7"
+        },
+        {
+          "requested": 240000,
+          "used": 240012,
+          "depth": 17,
+          "choice": "Qe1",
+          "score": -581,
+          "pv": "22. Qe1 Qd4 23. Bb4 Bd7 24. Rd1 Qg4 25. Qd2 Rdc8"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00hCU",
+        "fen": "r1b2r2/1p5k/2Pp2pp/p2Bb3/2Pp1p2/P2P2Pq/3B1P1P/1R1QR1K1 b - - 0 26",
+        "theme": "sacrifice",
+        "solution": "fxg3",
+        "previous": "bxc6",
+        "trial": "fxg3",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240294,
+          "depth": 16,
+          "choice": "bxc6",
+          "score": -90,
+          "pv": "26...bxc6 27. Bg2"
+        },
+        {
+          "requested": 240000,
+          "used": 240287,
+          "depth": 16,
+          "choice": "fxg3",
+          "score": 564,
+          "pv": "26...fxg3 27. fxg3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "00k5U",
+        "fen": "6k1/pp6/3br2p/6pq/3R2RP/1P6/P1P2KQ1/8 b - - 0 30",
+        "theme": "pin",
+        "solution": "Qf7+",
+        "previous": "Bc5",
+        "trial": "Qf7+",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240124,
+          "depth": 18,
+          "choice": "Bc5",
+          "score": -2,
+          "pv": "30...Bc5 31. Qf3"
+        },
+        {
+          "requested": 240000,
+          "used": 240232,
+          "depth": 22,
+          "choice": "Qf7+",
+          "score": 698,
+          "pv": "30...Qf7+ 31. Qf3 Rf6 32. Rgf4 Bxf4 33. Kg2 Be5 34. Rd8+"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "0125B",
+        "fen": "8/1p6/1P3r2/1Rp3K1/3p4/4k3/8/8 w - - 0 45",
+        "theme": "rookEndgame",
+        "solution": "Kxf6",
+        "previous": "Kxf6",
+        "trial": "Rb3+",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240189,
+          "depth": 16,
+          "choice": "Kxf6",
+          "score": 504,
+          "pv": "45. Kxf6 c4"
+        },
+        {
+          "requested": 240000,
+          "used": 240172,
+          "depth": 17,
+          "choice": "Rb3+",
+          "score": -435,
+          "pv": "45. Rb3+ d3 46. Kxf6 c4 47. Ra3 Ke2 48. Ra7 d2"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "017Vq",
+        "fen": "5q1k/pr4pp/2p4B/4Q3/7P/2P5/P1PK4/4R3 b - - 6 30",
+        "theme": "pin",
+        "solution": "Rd7+",
+        "previous": "Qf2+",
+        "trial": "Rd7+",
+        "groups": [
+          [
+            "default",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240117,
+          "depth": 16,
+          "choice": "Qf2+",
+          "score": -625,
+          "pv": "30...Qf2+ 31. Kc1 Qf8 32. Qe8 Kg8 33. Bd2 Qxe8 34. Rxe8+"
+        },
+        {
+          "requested": 240000,
+          "used": 240066,
+          "depth": 16,
+          "choice": "Rd7+",
+          "score": 401,
+          "pv": "30...Rd7+ 31. Ke2 Re7 32. Qxe7 Qxe7+ 33. Kd1 Qd7+ 34. Bd2"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01A5W",
+        "fen": "4r1k1/pp3p2/3p1Ppq/5P2/8/6RP/PP2rQ2/6RK w - - 3 40",
+        "theme": "sacrifice",
+        "solution": "Rxg6+",
+        "previous": "Qxa7",
+        "trial": "Rxg6+",
+        "groups": [
+          [
+            "default",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240044,
+          "depth": 17,
+          "choice": "Qxa7",
+          "score": -470,
+          "pv": "40. Qxa7 Qd2 41. Rf1 Re1 42. Rf3 Qd5 43. Qf2 Rxf1+"
+        },
+        {
+          "requested": 240000,
+          "used": 240003,
+          "depth": 20,
+          "choice": "Rxg6+",
+          "score": 342,
+          "pv": "40. Rxg6+ fxg6"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01BG7",
+        "fen": "r4nk1/2q2p1p/6p1/1p4Q1/2pPp1N1/p1P3R1/6PP/6K1 w - - 0 26",
+        "theme": "pin",
+        "solution": "Nh6+",
+        "previous": "Nh6+",
+        "trial": "Qf6",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240177,
+          "depth": 15,
+          "choice": "Nh6+",
+          "score": 376,
+          "pv": "26. Nh6+ Kg7"
+        },
+        {
+          "requested": 240000,
+          "used": 240242,
+          "depth": 18,
+          "choice": "Qf6",
+          "score": 0,
+          "pv": "26. Qf6 h5 27. Nh6+ Kh7 28. Nxf7 Kg8 29. Rxg6+ Nxg6"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01H6V",
+        "fen": "8/RR4pk/6r1/7p/P4P1P/4PKP1/1pr5/8 b - - 1 50",
+        "theme": "rookEndgame",
+        "solution": "Rc7",
+        "previous": "Rc7",
+        "trial": "Kh6",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240237,
+          "depth": 17,
+          "choice": "Rc7",
+          "score": 504,
+          "pv": "50...Rc7 51. e4 b1=Q 52. Rxb1 Rxa7 53. Rb5 Rh6 54. a5"
+        },
+        {
+          "requested": 240000,
+          "used": 240239,
+          "depth": 17,
+          "choice": "Kh6",
+          "score": -517,
+          "pv": "50...Kh6 51. Rb8 Rf6 52. Ra5 Rd6 53. Rab5 Rd1 54. Rxb2"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01RZq",
+        "fen": "6k1/5p1q/8/4rRB1/6Q1/8/6PK/r7 w - - 10 39",
+        "theme": "discoveredAttack",
+        "solution": "Bh4+",
+        "previous": "Bh4+",
+        "trial": "Bh6+",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240089,
+          "depth": 17,
+          "choice": "Bh4+",
+          "score": 482,
+          "pv": "39. Bh4+ Qg7 40. Qxg7+ Kxg7 41. Rxe5 Ra4 42. Bf2 f6"
+        },
+        {
+          "requested": 240000,
+          "used": 240231,
+          "depth": 21,
+          "choice": "Bh6+",
+          "score": 0,
+          "pv": "39. Bh6+ Kh8 40. Rxe5 Qxh6+ 41. Rh5 Ra6 42. Kg1 Kh7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01W7X",
+        "fen": "8/1R6/2r1k3/p1P2p2/1P6/1K6/3R4/r7 w - - 0 49",
+        "theme": "rookEndgame",
+        "solution": "Re2+",
+        "previous": "Re2+",
+        "trial": "Kc4",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240043,
+          "depth": 17,
+          "choice": "Re2+",
+          "score": 489,
+          "pv": "49. Re2+ Kf6 50. Rb6 Rb1+ 51. Rb2 a4+ 52. Kxa4 Rxb2"
+        },
+        {
+          "requested": 240000,
+          "used": 240205,
+          "depth": 24,
+          "choice": "Kc4",
+          "score": 0,
+          "pv": "49. Kc4 axb4 50. Re2+ Kf6 51. Kd5 Rc8 52. Rb6+ Kf7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01WXF",
+        "fen": "r1b2rk1/p4qbp/1pR2pp1/8/2pBPP2/1P3Q1P/P1B3P1/5RK1 b - - 1 23",
+        "theme": "fork",
+        "solution": "Qd7",
+        "previous": "Be6",
+        "trial": "Qd7",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240009,
+          "depth": 17,
+          "choice": "Be6",
+          "score": -30,
+          "pv": "23...Be6 24. bxc4"
+        },
+        {
+          "requested": 240000,
+          "used": 240058,
+          "depth": 18,
+          "choice": "Qd7",
+          "score": 464,
+          "pv": "23...Qd7 24. Rxc4 b5 25. Bc5 bxc4 26. Bxf8 Bxf8 27. f5"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01hL1",
+        "fen": "3qr1k1/1b3pp1/p2p1b2/1p6/1P2PB2/P1pP1PQ1/B5PP/4R1K1 b - - 1 21",
+        "theme": "skewer",
+        "solution": "Bh4",
+        "previous": "c2",
+        "trial": "Bh4",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240103,
+          "depth": 17,
+          "choice": "c2",
+          "score": 44,
+          "pv": "21...c2 22. Rc1"
+        },
+        {
+          "requested": 240000,
+          "used": 240010,
+          "depth": 19,
+          "choice": "Bh4",
+          "score": 689,
+          "pv": "21...Bh4 22. Qg4 Bxe1 23. Be3 Bd2 24. Bd4 Bh6 25. Bxc3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01mvn",
+        "fen": "8/8/5k2/3R2p1/4K3/5P2/8/r7 b - - 3 57",
+        "theme": "rookEndgame",
+        "solution": "Re1+",
+        "previous": "Ra4+",
+        "trial": "Re1+",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240309,
+          "depth": 20,
+          "choice": "Ra4+",
+          "score": 0,
+          "pv": "57...Ra4+ 58. Ke3 Ra3+ 59. Kf2 Kg6 60. Kg1 Rc3 61. Kh1"
+        },
+        {
+          "requested": 240000,
+          "used": 240153,
+          "depth": 27,
+          "choice": "Re1+",
+          "score": 613,
+          "pv": "57...Re1+ 58. Kd4 Rd1+ 59. Ke4 Rxd5 60. Kxd5 Kf5 61. Kc5"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01mvn",
+        "fen": "8/8/5k2/3R2p1/4K3/5P2/8/r7 b - - 3 57",
+        "theme": "rookEndgame",
+        "solution": "Re1+",
+        "previous": "Re1+",
+        "trial": "Ra4+",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240153,
+          "depth": 27,
+          "choice": "Re1+",
+          "score": 613,
+          "pv": "57...Re1+ 58. Kd4 Rd1+ 59. Ke4 Rxd5 60. Kxd5 Kf5 61. Kc5"
+        },
+        {
+          "requested": 240000,
+          "used": 240309,
+          "depth": 20,
+          "choice": "Ra4+",
+          "score": 0,
+          "pv": "57...Ra4+ 58. Ke3 Ra3+ 59. Kf2 Kg6 60. Kg1 Rc3 61. Kh1"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01we5",
+        "fen": "8/8/6k1/2P3P1/p2K1P2/6rp/8/3R4 b - - 0 46",
+        "theme": "rookEndgame",
+        "solution": "a3",
+        "previous": "a3",
+        "trial": "h2",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240236,
+          "depth": 17,
+          "choice": "a3",
+          "score": 127,
+          "pv": "46...a3 47. c6"
+        },
+        {
+          "requested": 240000,
+          "used": 240292,
+          "depth": 24,
+          "choice": "h2",
+          "score": 0,
+          "pv": "46...h2 47. Rh1 Rg2 48. c6 Rc2 49. Ke5 a3 50. Kd6"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "01zRs",
+        "fen": "r4rk1/ppp3p1/7p/n2p1p2/3q2P1/P5P1/1PQN2P1/1B2RK1R b - - 0 19",
+        "theme": "discoveredAttack",
+        "solution": "fxg4+",
+        "previous": "Nc4",
+        "trial": "fxg4+",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240099,
+          "depth": 18,
+          "choice": "Nc4",
+          "score": -50,
+          "pv": "19...Nc4 20. Nf3 Ne3+ 21. Rxe3 Qxe3 22. gxf5 Rf6 23. Qd1"
+        },
+        {
+          "requested": 240000,
+          "used": 240066,
+          "depth": 17,
+          "choice": "fxg4+",
+          "score": 303,
+          "pv": "19...fxg4+ 20. Nf3 Qc4+ 21. Kf2 Qxc2+ 22. Bxc2 gxf3 23. gxf3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "027cG",
+        "fen": "7r/5p2/3kp1p1/K2pR1P1/3P1P1r/2P5/1P3R2/8 b - - 0 50",
+        "theme": "rookEndgame",
+        "solution": "Rh1",
+        "previous": "Rh1",
+        "trial": "Ra8+",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240230,
+          "depth": 17,
+          "choice": "Rh1",
+          "score": 562,
+          "pv": "50...Rh1 51. c4"
+        },
+        {
+          "requested": 240000,
+          "used": 240154,
+          "depth": 25,
+          "choice": "Ra8+",
+          "score": 0,
+          "pv": "50...Ra8+ 51. Kb4 Rh1 52. Kb3 Rc1 53. Rg2 Kd7 54. Re3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "02nDq",
+        "fen": "r3k2r/ppnq2pp/2pb1p2/3p1n2/3P4/P2Q1N2/1PPBNPPP/R3R1K1 w kq - 3 14",
+        "theme": "discoveredAttack",
+        "solution": "Ng3+",
+        "previous": "c4",
+        "trial": "Ng3+",
+        "groups": [
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240054,
+          "depth": 20,
+          "choice": "c4",
+          "score": -19,
+          "pv": "14. c4 dxc4"
+        },
+        {
+          "requested": 240000,
+          "used": 240260,
+          "depth": 15,
+          "choice": "Ng3+",
+          "score": 650,
+          "pv": "14. Ng3+ Ne7 15. Nf5 a5 16. Bf4 Bxf4 17. Rxe7+ Qxe7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "02uIX",
+        "fen": "2r5/8/p7/3R2pk/PP3pp1/8/1P3PKP/8 b - - 0 34",
+        "theme": "rookEndgame",
+        "solution": "f3+",
+        "previous": "Rc4",
+        "trial": "f3+",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240019,
+          "depth": 21,
+          "choice": "Rc4",
+          "score": 0,
+          "pv": "34...Rc4 35. Rd8 Rc1 36. Rh8+ Kg6 37. h3 gxh3+ 38. Rxh3"
+        },
+        {
+          "requested": 240000,
+          "used": 240179,
+          "depth": 15,
+          "choice": "f3+",
+          "score": 670,
+          "pv": "34...f3+ 35. Kg3 Rc1 36. h3 Rg1+ 37. Kh2 Rg2+ 38. Kh1"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "04TQD",
+        "fen": "3r1rk1/pp2qp2/2p1p1pQ/8/8/1P4R1/6PP/5R1K w - - 0 30",
+        "theme": "skewer",
+        "solution": "Rh3",
+        "previous": "Rg4",
+        "trial": "Rh3",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240199,
+          "depth": 17,
+          "choice": "Rg4",
+          "score": -553,
+          "pv": "30. Rg4 Qf6 31. Kg1 Qg7 32. Qe3 a6 33. Qb6 Rd7"
+        },
+        {
+          "requested": 240000,
+          "used": 240206,
+          "depth": 26,
+          "choice": "Rh3",
+          "score": 758,
+          "pv": "30. Rh3 f6 31. Qh8+ Kf7 32. Rh7+ Ke8 33. Rxe7+ Kxe7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "04TQD",
+        "fen": "3r1rk1/pp2qp2/2p1p1pQ/8/8/1P4R1/6PP/5R1K w - - 0 30",
+        "theme": "skewer",
+        "solution": "Rh3",
+        "previous": "Rgf3",
+        "trial": "Rh3",
+        "groups": [
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240274,
+          "depth": 27,
+          "choice": "Rgf3",
+          "score": 0,
+          "pv": "30. Rgf3 Rd5 31. Rh3 Rh5 32. Rxh5 gxh5 33. Rf3 h4"
+        },
+        {
+          "requested": 240000,
+          "used": 240206,
+          "depth": 26,
+          "choice": "Rh3",
+          "score": 758,
+          "pv": "30. Rh3 f6 31. Qh8+ Kf7 32. Rh7+ Ke8 33. Rxe7+ Kxe7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "04kbx",
+        "fen": "8/8/5Kp1/7p/3k2rP/4R1P1/8/8 w - - 3 51",
+        "theme": "rookEndgame",
+        "solution": "Ra3",
+        "previous": "Rf3",
+        "trial": "Ra3",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240151,
+          "depth": 14,
+          "choice": "Rf3",
+          "score": 1,
+          "pv": "51. Rf3 Kd5"
+        },
+        {
+          "requested": 240000,
+          "used": 240260,
+          "depth": 18,
+          "choice": "Ra3",
+          "score": 474,
+          "pv": "51. Ra3 Ke4 52. Rb3 Kd5 53. Rb5+ Ke4 54. Rg5 Kf3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "05gRn",
+        "fen": "8/p1p1Q1pk/K7/3r4/8/p3R1P1/1q6/8 w - - 0 42",
+        "theme": "fork",
+        "solution": "Qh4+",
+        "previous": "Qe4+",
+        "trial": "Qh4+",
+        "groups": [
+          [
+            "default",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240040,
+          "depth": 16,
+          "choice": "Qe4+",
+          "score": -318,
+          "pv": "42. Qe4+ g6"
+        },
+        {
+          "requested": 240000,
+          "used": 240132,
+          "depth": 18,
+          "choice": "Qh4+",
+          "score": 397,
+          "pv": "42. Qh4+ Kg8"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "061yF",
+        "fen": "7r/5pk1/p1p3p1/q2pP3/Nr1RbP2/1P4p1/P1PQ2B1/2R3K1 b - - 1 30",
+        "theme": "skewer",
+        "solution": "Bxg2",
+        "previous": "Rh2",
+        "trial": "Bxg2",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240089,
+          "depth": 16,
+          "choice": "Rh2",
+          "score": -323,
+          "pv": "30...Rh2 31. Rxe4"
+        },
+        {
+          "requested": 240000,
+          "used": 240241,
+          "depth": 19,
+          "choice": "Bxg2",
+          "score": 686,
+          "pv": "30...Bxg2 31. Kxg2 Rh2+ 32. Kxg3 Rxd2 33. Rxd2 Rxa4 34. Rd3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "06K84",
+        "fen": "3k1b1r/2q2ppp/p3p3/n3P1N1/Q1BP2b1/4P3/Pr4PP/2R1K2R w K - 0 16",
+        "theme": "fork",
+        "solution": "O-O",
+        "previous": "Nxf7+",
+        "trial": "O-O",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240092,
+          "depth": 17,
+          "choice": "Nxf7+",
+          "score": 32,
+          "pv": "16. Nxf7+ Qxf7"
+        },
+        {
+          "requested": 240000,
+          "used": 240108,
+          "depth": 17,
+          "choice": "O-O",
+          "score": 700,
+          "pv": "16. O-O Nxc4 17. Nxf7+ Ke7 18. Rxc4 Qb7 19. d5 exd5"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "06O8q",
+        "fen": "2r3k1/1p2q3/p1b1p1p1/3rN3/Pn1P2Q1/8/1P3PP1/R4RK1 w - - 0 24",
+        "theme": "sacrifice",
+        "solution": "Qxg6+",
+        "previous": "Qxg6+",
+        "trial": "Nxg6",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240083,
+          "depth": 15,
+          "choice": "Qxg6+",
+          "score": 699,
+          "pv": "24. Qxg6+ Kf8"
+        },
+        {
+          "requested": 240000,
+          "used": 240296,
+          "depth": 19,
+          "choice": "Nxg6",
+          "score": 4,
+          "pv": "24. Nxg6 Qg5"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "06dkb",
+        "fen": "4r2k/6p1/1Q5p/5p2/8/r6q/5P1P/1R4RK w - - 0 31",
+        "theme": "sacrifice",
+        "solution": "Rxg7",
+        "previous": "Qg6",
+        "trial": "Rxg7",
+        "groups": [
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240215,
+          "depth": 18,
+          "choice": "Qg6",
+          "score": -6,
+          "pv": "31. Qg6 Qf3+"
+        },
+        {
+          "requested": 240000,
+          "used": 240051,
+          "depth": 17,
+          "choice": "Rxg7",
+          "score": 587,
+          "pv": "31. Rxg7 Kxg7"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "06dkb",
+        "fen": "4r2k/6p1/1Q5p/5p2/8/r6q/5P1P/1R4RK w - - 0 31",
+        "theme": "sacrifice",
+        "solution": "Rxg7",
+        "previous": "Rxg7",
+        "trial": "Qg6",
+        "groups": [
+          [
+            "default",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240051,
+          "depth": 17,
+          "choice": "Rxg7",
+          "score": 587,
+          "pv": "31. Rxg7 Kxg7"
+        },
+        {
+          "requested": 240000,
+          "used": 240215,
+          "depth": 18,
+          "choice": "Qg6",
+          "score": -6,
+          "pv": "31. Qg6 Qf3+"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "07dIM",
+        "fen": "8/3Q3p/5kp1/5p2/pP1b3P/2q3P1/5PBK/8 w - - 6 45",
+        "theme": "skewer",
+        "solution": "Bd5",
+        "previous": "Qd8+",
+        "trial": "Bd5",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240156,
+          "depth": 30,
+          "choice": "Qd8+",
+          "score": 0,
+          "pv": "45. Qd8+ Kg7 46. Qe7+ Kh6 47. Qg5+ Kg7"
+        },
+        {
+          "requested": 240000,
+          "used": 240114,
+          "depth": 25,
+          "choice": "Bd5",
+          "score": 834,
+          "pv": "45. Bd5 Bxf2 46. Qf7+ Ke5 47. Qg7+ Kxd5 48. Qxc3 Bd4"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "08OPe",
+        "fen": "r2q1k2/pppb2bQ/1n1p2p1/3P4/2P3P1/2Nr4/PP6/2KR3R w - - 0 22",
+        "theme": "pin",
+        "solution": "Rdf1+",
+        "previous": "Rhf1+",
+        "trial": "Rdf1+",
+        "groups": [
+          [
+            "default",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240051,
+          "depth": 14,
+          "choice": "Rhf1+",
+          "score": -468,
+          "pv": "22. Rhf1+ Bf5 23. Ne4 Rxd1+ 24. Kxd1 Nxc4 25. Qh3 Nxb2+"
+        },
+        {
+          "requested": 240000,
+          "used": 240141,
+          "depth": 28,
+          "choice": "Rdf1+",
+          "score": 679,
+          "pv": "22. Rdf1+ Bf5 23. Qxg6 Qf6 24. Rxf5 Rf3 25. Qxf6+ Bxf6"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "08aqk",
+        "fen": "1k4r1/pp6/6q1/4P3/2Pp4/1P3RP1/P3R2r/4KQ2 b - - 7 36",
+        "theme": "skewer",
+        "solution": "Rh1",
+        "previous": "Rh1",
+        "trial": "Qb1+",
+        "groups": [
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240036,
+          "depth": 23,
+          "choice": "Rh1",
+          "score": 713,
+          "pv": "36...Rh1 37. Qxh1 Qb1+ 38. Kd2 Qxh1 39. Ref2 Qb1 40. Rf8+"
+        },
+        {
+          "requested": 240000,
+          "used": 240023,
+          "depth": 27,
+          "choice": "Qb1+",
+          "score": 0,
+          "pv": "36...Qb1+ 37. Kd2 Qxa2+ 38. Kd1 Qb1+ 39. Kd2"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "09KIV",
+        "fen": "r4b2/2q2k2/2p2pR1/3p1P1p/3pn2P/Pp6/1P2Q1B1/1NK3R1 b - - 1 31",
+        "theme": "sacrifice",
+        "solution": "Qf4+",
+        "previous": "Qf4+",
+        "trial": "Bh6+",
+        "groups": [
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240126,
+          "depth": 16,
+          "choice": "Qf4+",
+          "score": 261,
+          "pv": "31...Qf4+ 32. Nd2"
+        },
+        {
+          "requested": 240000,
+          "used": 240195,
+          "depth": 16,
+          "choice": "Bh6+",
+          "score": -630,
+          "pv": "31...Bh6+ 32. Rxh6 Qh2 33. Rh1 Qf4+ 34. Nd2 Qxh6 35. Bxe4"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "0A5s6",
+        "fen": "5rk1/p1p2ppp/1r3q2/3p4/B2Pb3/2Q1P3/PP3PPP/R4RK1 b - - 2 17",
+        "theme": "mateIn3",
+        "solution": "Qf3",
+        "previous": "Qg5",
+        "trial": "Qf3",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240029,
+          "depth": 17,
+          "choice": "Qg5",
+          "score": -200,
+          "pv": "17...Qg5 18. f3 Bf5 19. Rae1 Qg6 20. Rf2 c6 21. Rfe2"
+        },
+        {
+          "requested": 240000,
+          "used": 31535,
+          "depth": 245,
+          "choice": "Qf3",
+          "score": 4997,
+          "pv": "17...Qf3 18. gxf3 Rg6+ 19. Kh1 Bxf3#"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "0AXg1",
+        "fen": "2k4r/ppqnbb2/2p2n2/6B1/2P5/1QN4P/PP2B1P1/R4RK1 b - - 0 21",
+        "theme": "fork",
+        "solution": "Rxh3",
+        "previous": "Bc5+",
+        "trial": "Rxh3",
+        "groups": [
+          [
+            "default",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240121,
+          "depth": 15,
+          "choice": "Bc5+",
+          "score": -459,
+          "pv": "21...Bc5+ 22. Kh1"
+        },
+        {
+          "requested": 240000,
+          "used": 240249,
+          "depth": 17,
+          "choice": "Rxh3",
+          "score": 600,
+          "pv": "21...Rxh3 22. Rf5 Qh2+ 23. Kf1 Rg3 24. Bf3 Rxf3+ 25. gxf3"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "0AaTE",
+        "fen": "3q2k1/p1r3pp/4p3/2rpQp2/8/2p3RP/P4PP1/1R4K1 w - - 0 33",
+        "theme": "fork",
+        "solution": "Rb8",
+        "previous": "Rb8",
+        "trial": "Qxe6+",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "default",
+            20000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240145,
+          "depth": 29,
+          "choice": "Rb8",
+          "score": 851,
+          "pv": "33. Rb8 Qxb8 34. Rxg7+ Rxg7 35. Qxb8+ Kf7 36. Qxa7+ Ke8"
+        },
+        {
+          "requested": 240000,
+          "used": 240155,
+          "depth": 16,
+          "choice": "Qxe6+",
+          "score": -462,
+          "pv": "33. Qxe6+ Kh8"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "0BNSS",
+        "fen": "2r2qr1/1pp1k3/p3P3/Pb2pP1p/2N3n1/1PP4p/2B1Q3/4RR1K w - - 2 35",
+        "theme": "discoveredAttack",
+        "solution": "f6+",
+        "previous": "f6+",
+        "trial": "Be4",
+        "groups": [
+          [
+            "default",
+            10000
+          ],
+          [
+            "combined",
+            10000
+          ],
+          [
+            "combined",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240242,
+          "depth": 17,
+          "choice": "f6+",
+          "score": 376,
+          "pv": "35. f6+ Nxf6 36. Qxe5 b6 37. axb6 cxb6 38. Qd6+ Ke8"
+        },
+        {
+          "requested": 240000,
+          "used": 240222,
+          "depth": 16,
+          "choice": "Be4",
+          "score": -52,
+          "pv": "35. Be4 Qf6"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "0C79A",
+        "fen": "4k3/1R4p1/6Pp/3pK2P/3Pp3/5p2/5r2/8 w - - 2 47",
+        "theme": "mateIn3",
+        "solution": "Kd6",
+        "previous": "Rxg7",
+        "trial": "Kd6",
+        "groups": [
+          [
+            "default",
+            20000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240080,
+          "depth": 33,
+          "choice": "Rxg7",
+          "score": 0,
+          "pv": "47. Rxg7 Rf1 48. Ke6 Kf8 49. Rf7+ Kg8 50. Kf6 Ra1"
+        },
+        {
+          "requested": 240000,
+          "used": 16071,
+          "depth": 245,
+          "choice": "Kd6",
+          "score": 4997,
+          "pv": "47. Kd6 Rb2 48. Rxb2 f2 49. Rb8#"
+        }
+      ]
+    },
+    {
+      "test": {
+        "id": "0MioD",
+        "fen": "3r1rk1/2p4p/p1qp2p1/1p6/6Q1/1PbBP3/P1P2PP1/3K3R w - - 0 20",
+        "theme": "discoveredAttack",
+        "solution": "Rxh7",
+        "previous": "Qe6+",
+        "trial": "Rxh7",
+        "groups": [
+          [
+            "combined",
+            10000
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240085,
+          "depth": 18,
+          "choice": "Qe6+",
+          "score": -570,
+          "pv": "20. Qe6+ Rf7 21. Rxh7 Qd7 22. Qxg6+ Rg7 23. Rxg7+ Qxg7"
+        },
+        {
+          "requested": 240000,
+          "used": 240206,
+          "depth": 18,
+          "choice": "Rxh7",
+          "score": 570,
+          "pv": "20. Rxh7 d5"
+        }
+      ]
+    }
+  ]
+}

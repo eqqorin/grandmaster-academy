@@ -1,0 +1,30 @@
+{
+  "searches": 89,
+  "comparisons": 47,
+  "results": {
+    "default-20000": {
+      "reference_agrees": 26,
+      "gained": 15,
+      "lost": 11,
+      "tied": 0
+    },
+    "combined-20000": {
+      "reference_agrees": 26,
+      "gained": 12,
+      "lost": 14,
+      "tied": 0
+    },
+    "default-10000": {
+      "reference_agrees": 25,
+      "gained": 15,
+      "lost": 10,
+      "tied": 0
+    },
+    "combined-10000": {
+      "reference_agrees": 21,
+      "gained": 12,
+      "lost": 9,
+      "tied": 0
+    }
+  }
+}

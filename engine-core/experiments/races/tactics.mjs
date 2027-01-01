@@ -2,7 +2,7 @@
 // Entries are from the candidate's perspective. A longer survival need not save a game.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {prefix, read} from './source.mjs';
+import {prefix, externalPairs, read} from './source.mjs';
 import {Chess} from '../../../assets/chess.mjs';
 
 const tag = prefix + '-external';
@@ -93,5 +93,5 @@ assert.equal(digest(textPGN),match.pgn_sha256);
 const records=textPGN.trim().split(/\n\s*\n(?=\[Event )/g).map(p=>checkGame(p,match));
 const turns=records.reduce((v,r)=>v+r.count,0);
 assert.equal(turns,match.turns[0]);
-assert.equal(records.length,16);
+assert.equal(records.length,2*externalPairs);
 console.log(JSON.stringify({source:match.pgn_sha256,turns,records},null,2));
