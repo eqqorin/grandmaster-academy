@@ -149,7 +149,7 @@ struct Search<'a> {
     null_floor: Option<usize>,
     nnue: crate::nnue::Stack<'a>,
     evaluator: Evaluator,
-    // Keep solved scores local to a three-piece pawn root.
+    // Keep solved scores local to roots with one or two pawns against a king.
     pawn_ending: bool,
     table: Table,
     thread_id: u8,
