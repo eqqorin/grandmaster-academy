@@ -1,0 +1,602 @@
+{
+  "selected": "rescue",
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "60553b291741e86ab871891f868eb0829162b34a8684f77ba3dca0fd3e9affe5",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "22be726c03b2812f66fd335c676f096ad7a3cad8bd0ba632cb0f14ebd0f583d0"
+  ],
+  "book": "dd131edfac9d79a7c4aec7d96d3d69151eeee32515cdd825a81b5c9e87668c76",
+  "old_series": "447ce026b7c4a310ae2c6db1bdf29000c22f97602534829857a82adb7b703fab",
+  "sources": {
+    "PLAN.md": "0af583e7ceda5e454ca24a0f8dba070e1430e5075a7a61018d33b0fbb76fc6e4",
+    "breaks.rs": "72ba0528c3868b48da73b5e0cd5f882ec74a291444687ca74400a3f92868645c",
+    "rescue.tests": "e88c415c7924937fed8c019bc9f54ad9faa94fc9c370603ed00d34d2f5b0bb16",
+    "build.sh": "af1a826acb4349067f37af9ad9485cbfa6ecebe6f30440588578edf133e32a46",
+    "construct.py": "3d40fe2e329310aa6cbdff2a0a2b7719bc737ddeedfd3589d2bb3f51badefcef",
+    "branches_cf.py": "a44a553c53325f3194c89ef7ae4545be831bc8258b75f88c9c07b72ddbbdc6bf",
+    "selection.py": "94dc8adb64bca389d48be4f9f22b1363b4d715682dac58d3f2009479f523e7ee",
+    "parent.json": "cdaf090379c7bb32bdc30c6cfec00f7782fd6e00f6aafa63dde933bd10e428e7",
+    "checks.json": "593608f8381e4bf5007c67aa88432b221c45d8e1766b9c02330182fbdf8a7fbf",
+    "../lifts/screen.py": "82abd27a40a26cf5f02b7fdbe51af9c0a767b46a7f0d930610acb2a7f1b4b963",
+    "../dispatch/defending-bench.json": "0a03d1d6bb1fe7123b7071af798de91d078a12fd4bfbf1fdcc223253b2a3189a",
+    "../dispatch/large.json": "8f4e54889fde162e3f7418c61858685b01d3b87f19bebd2ed595071a556588fa",
+    "../dispatch/series.json": "447ce026b7c4a310ae2c6db1bdf29000c22f97602534829857a82adb7b703fab",
+    "../dispatch/verified.json": "956b2c22c22c3df54f77b054a9f0ebff66a687880774ca28618ddd28d9e913a7",
+    "../escapes/book-check.json": "39e0e950897b676af95ff1da17418cc82a05a4cfc8b3365c952ad29d24f8365f",
+    "../../scripts/gauntlet.py": "98e1977feab82bbc4b293dd0af1a3f8e39b4fb654f2f6b33014c97a897683d2c",
+    "../../scripts/browser_parity.mjs": "dd861f94c49e08f9305df9cbb9d4b3ddbc5148e403ba49c1c292254c5df5cf25",
+    "rescue.json": "a889109a5c8944fbf122d01c12145b51985172d9eb71ce4d87bdd986e208109e",
+    "bench-rescue.json": "2d44c352596733b3e48e2f7491775b7eb1dcd09a1d0fc2a63572a811fa04222d",
+    "break.json": "ec5be8a92267ac00c8629d9e8b381d8011d1798a96656ab1c7597b935ec70eb5",
+    "bench-break.json": "0c092c122817c5088126784ebb643610a2c0323895f74e2016cb9b6001ed28f6",
+    "both.json": "78e13650a306ed28346d8ea69e3ab95c31986cfdf1167b09efde0b44fae87b06",
+    "bench-both.json": "6dffc0efed2a27b8883f10e49ff1d9a9591357d6d1cbed93e11fe804c7ba5e2b"
+  },
+  "parent": [
+    {
+      "game": 4,
+      "reference": "Nf3",
+      "choices": [
+        "Rfd1",
+        "h4",
+        "h4"
+      ],
+      "forced": {
+        "Nf3": [
+          0,
+          12,
+          11
+        ],
+        "Rfd1": [
+          -22,
+          -17,
+          -19
+        ],
+        "h4": [
+          31,
+          34,
+          33
+        ]
+      }
+    },
+    {
+      "game": 5,
+      "reference": "Ne2",
+      "choices": [
+        "Nf3",
+        "d4",
+        "d4"
+      ],
+      "forced": {
+        "Ne2": [
+          -11,
+          13,
+          -1
+        ],
+        "Nf3": [
+          -10,
+          -10,
+          -36
+        ],
+        "d4": [
+          2,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "game": 6,
+      "reference": "g6",
+      "choices": [
+        "g6",
+        "g6",
+        "g6"
+      ],
+      "forced": {
+        "Rd8": [
+          44,
+          21,
+          5
+        ],
+        "g6": [
+          92,
+          77,
+          73
+        ]
+      }
+    },
+    {
+      "game": 14,
+      "reference": "Qe7",
+      "choices": [
+        "Qd8",
+        "Qe7",
+        "Qe7"
+      ],
+      "forced": {
+        "Qd8": [
+          -29,
+          -12,
+          -34
+        ],
+        "Qe7": [
+          0,
+          3,
+          5
+        ],
+        "Qg3": [
+          84,
+          49,
+          -311
+        ]
+      }
+    },
+    {
+      "game": 19,
+      "reference": "b5",
+      "choices": [
+        "Nf6",
+        "Nf6",
+        "Nf6"
+      ],
+      "forced": {
+        "Nf6": [
+          -5,
+          -52,
+          -54
+        ],
+        "b5": [
+          -83,
+          -71,
+          -77
+        ]
+      }
+    },
+    {
+      "game": 21,
+      "reference": "Bf1",
+      "choices": [
+        "Rad1",
+        "Rad1",
+        "Nf5"
+      ],
+      "forced": {
+        "Bf1": [
+          -95,
+          -60,
+          -78
+        ],
+        "Nf5": [
+          -12,
+          -25,
+          -28
+        ],
+        "Rad1": [
+          -22,
+          -39,
+          -54
+        ]
+      }
+    },
+    {
+      "game": 22,
+      "reference": "a6",
+      "choices": [
+        "b6",
+        "a6",
+        "a6"
+      ],
+      "forced": {
+        "Rfd8": [
+          -85,
+          -70,
+          -92
+        ],
+        "a6": [
+          -56,
+          -62,
+          -62
+        ],
+        "b6": [
+          -31,
+          -40,
+          -44
+        ]
+      }
+    }
+  ],
+  "variants": {
+    "rescue": {
+      "engine": "60553b291741e86ab871891f868eb0829162b34a8684f77ba3dca0fd3e9affe5",
+      "lines": [
+        {
+          "game": 4,
+          "reference": "Nf3",
+          "choices": [
+            "Rfd1",
+            "Nf3",
+            "Nf3"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 5,
+          "reference": "Ne2",
+          "choices": [
+            "Rxa4",
+            "d4",
+            "d4"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 6,
+          "reference": "g6",
+          "choices": [
+            "g6",
+            "g6",
+            "g6"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 14,
+          "reference": "Qe7",
+          "choices": [
+            "Qg3",
+            "Qh6",
+            "Qe7"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 19,
+          "reference": "b5",
+          "choices": [
+            "Nf6",
+            "Nf6",
+            "Bg7"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 21,
+          "reference": "Bf1",
+          "choices": [
+            "Nf5",
+            "Nf5",
+            "Nf5"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 22,
+          "reference": "a6",
+          "choices": [
+            "a6",
+            "b6",
+            "b6"
+          ],
+          "forced": {}
+        }
+      ],
+      "eligible": true,
+      "rank": [
+        -1,
+        0,
+        -3
+      ],
+      "changes": {
+        "10000": {
+          "before": 1154,
+          "after": 1153,
+          "fixed": [
+            "03wxz"
+          ],
+          "lost": [
+            "019PB",
+            "0UY2K"
+          ],
+          "other": []
+        },
+        "20000": {
+          "before": 1167,
+          "after": 1167,
+          "fixed": [
+            "09KIV"
+          ],
+          "lost": [
+            "0ASzV"
+          ],
+          "other": [
+            "00FGc",
+            "03wxz"
+          ]
+        },
+        "500": {
+          "before": 12,
+          "after": 12,
+          "fixed": [],
+          "lost": [],
+          "other": []
+        },
+        "4000": {
+          "before": 80,
+          "after": 80,
+          "fixed": [],
+          "lost": [],
+          "other": []
+        }
+      }
+    },
+    "break": {
+      "engine": "be65d855ce45a16f3849400143fa3e91e0651ebe433b867a0e6149b7ee44b761",
+      "lines": [
+        {
+          "game": 4,
+          "reference": "Nf3",
+          "choices": [
+            "Rfd1",
+            "h4",
+            "Nf3"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 5,
+          "reference": "Ne2",
+          "choices": [
+            "d4",
+            "d4",
+            "d4"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 6,
+          "reference": "g6",
+          "choices": [
+            "g6",
+            "g6",
+            "g6"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 14,
+          "reference": "Qe7",
+          "choices": [
+            "Qg3",
+            "Qg3",
+            "Qe7"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 19,
+          "reference": "b5",
+          "choices": [
+            "Nf6",
+            "Nf6",
+            "Nf6"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 21,
+          "reference": "Bf1",
+          "choices": [
+            "Rad1",
+            "Rad1",
+            "Nf5"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 22,
+          "reference": "a6",
+          "choices": [
+            "b6",
+            "a6",
+            "a6"
+          ],
+          "forced": {}
+        }
+      ],
+      "eligible": true,
+      "rank": [
+        -3,
+        0,
+        -5
+      ],
+      "changes": {
+        "10000": {
+          "before": 1154,
+          "after": 1152,
+          "fixed": [
+            "01QV2"
+          ],
+          "lost": [
+            "0048h",
+            "00UI2",
+            "03td2"
+          ],
+          "other": [
+            "03Mp8"
+          ]
+        },
+        "20000": {
+          "before": 1167,
+          "after": 1166,
+          "fixed": [
+            "015JV"
+          ],
+          "lost": [
+            "00G1l",
+            "020IV"
+          ],
+          "other": [
+            "00TuA",
+            "00UQj",
+            "027cG",
+            "0I0gA",
+            "0I6iW"
+          ]
+        },
+        "500": {
+          "before": 12,
+          "after": 12,
+          "fixed": [],
+          "lost": [],
+          "other": []
+        },
+        "4000": {
+          "before": 80,
+          "after": 80,
+          "fixed": [],
+          "lost": [],
+          "other": []
+        }
+      }
+    },
+    "both": {
+      "engine": "c01e8281e2442eb021b1ed41b48fa4812d6e27ed0a528be4ed6f5188e7b3bf6b",
+      "lines": [
+        {
+          "game": 4,
+          "reference": "Nf3",
+          "choices": [
+            "Rfd1",
+            "Nf3",
+            "Nf3"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 5,
+          "reference": "Ne2",
+          "choices": [
+            "d4",
+            "d4",
+            "d4"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 6,
+          "reference": "g6",
+          "choices": [
+            "g6",
+            "g6",
+            "g6"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 14,
+          "reference": "Qe7",
+          "choices": [
+            "Qg3",
+            "Qg3",
+            "Qe7"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 19,
+          "reference": "b5",
+          "choices": [
+            "Nb6",
+            "Bg7",
+            "Bg7"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 21,
+          "reference": "Bf1",
+          "choices": [
+            "Nf5",
+            "Nf5",
+            "Nf5"
+          ],
+          "forced": {}
+        },
+        {
+          "game": 22,
+          "reference": "a6",
+          "choices": [
+            "b6",
+            "a6",
+            "Rc6"
+          ],
+          "forced": {}
+        }
+      ],
+      "eligible": true,
+      "rank": [
+        -3,
+        0,
+        -8
+      ],
+      "changes": {
+        "10000": {
+          "before": 1154,
+          "after": 1151,
+          "fixed": [
+            "01QV2",
+            "03wxz"
+          ],
+          "lost": [
+            "0048h",
+            "00UI2",
+            "019PB",
+            "03td2",
+            "0UY2K"
+          ],
+          "other": [
+            "03Mp8"
+          ]
+        },
+        "20000": {
+          "before": 1167,
+          "after": 1167,
+          "fixed": [
+            "015JV",
+            "03wxz",
+            "09KIV"
+          ],
+          "lost": [
+            "00G1l",
+            "020IV",
+            "0ASzV"
+          ],
+          "other": [
+            "00FGc",
+            "00TuA",
+            "00UQj",
+            "027cG",
+            "0I0gA",
+            "0I6iW"
+          ]
+        },
+        "500": {
+          "before": 12,
+          "after": 12,
+          "fixed": [],
+          "lost": [],
+          "other": []
+        },
+        "4000": {
+          "before": 80,
+          "after": 80,
+          "fixed": [],
+          "lost": [],
+          "other": []
+        }
+      }
+    }
+  }
+}

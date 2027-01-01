@@ -1,0 +1,270 @@
+{
+  "engine": "60553b291741e86ab871891f868eb0829162b34a8684f77ba3dca0fd3e9affe5",
+  "source": "8f4e54889fde162e3f7418c61858685b01d3b87f19bebd2ed595071a556588fa",
+  "rows": [
+    {
+      "game": 4,
+      "fen": "r4rk1/3b1pp1/2pR1nqp/p3p1N1/Q3P3/2P1B2P/PP3PP1/5RK1 w - - 0 18",
+      "moves": [
+        "Nf3",
+        "Rfd1",
+        "h4"
+      ],
+      "reference": "Nf3",
+      "actual": "Rfd1",
+      "root": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "Rfd1",
+          "score": 23,
+          "pv": "18. Rfd1 hxg5 19. Rxd7 Nxd7 20. Rxd7 Rfb8 21. Qa3 Rd8"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "Nf3",
+          "score": 20,
+          "pv": "18. Nf3 Bxh3 19. Ne1 Bc8 20. f3 Rb8 21. b3 Bb7"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nf3",
+          "score": 29,
+          "pv": "18. Nf3 Bxh3 19. Ne1 Qxe4 20. Qxe4 Nxe4 21. Rxc6 Rfc8"
+        }
+      ],
+      "children": {}
+    },
+    {
+      "game": 5,
+      "fen": "r1bqkb1r/p2n1ppp/4p3/2ppP3/pP6/2P3Q1/1P1P1PPP/RNB1K1NR w KQkq - 0 10",
+      "moves": [
+        "Ne2",
+        "Nf3",
+        "d4"
+      ],
+      "reference": "Ne2",
+      "actual": "Nf3",
+      "root": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "Rxa4",
+          "score": -11,
+          "pv": "10. Rxa4 cxb4 11. d4 Qb6 12. Ra1 Ba6 13. cxb4 Bxb4+"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 12,
+          "choice": "d4",
+          "score": 17,
+          "pv": "10. d4 cxb4 11. cxb4 Qb6 12. Nf3 Qxb4+ 13. Nc3 Ba6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "d4",
+          "score": 0,
+          "pv": "10. d4 cxb4 11. cxb4 Qb6 12. Nf3 Qxb4+ 13. Nc3 Ba6"
+        }
+      ],
+      "children": {}
+    },
+    {
+      "game": 6,
+      "fen": "r3kb1r/1bqn1ppp/p1n1p3/1p1pP3/8/PNPp1NQ1/1P3PPP/R1BBR1K1 b kq - 3 17",
+      "moves": [
+        "Rd8",
+        "g6"
+      ],
+      "reference": "g6",
+      "actual": "Rd8",
+      "root": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 8,
+          "choice": "g6",
+          "score": 81,
+          "pv": "17...g6 18. Bf4 Bg7 19. Nbd4 O-O 20. Nxc6 Bxc6 21. Bb3"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "g6",
+          "score": 92,
+          "pv": "17...g6 18. Bf4 Bg7 19. a4 O-O 20. Nbd4 Qb6 21. Nxc6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "g6",
+          "score": 82,
+          "pv": "17...g6 18. Bf4 Bg7 19. a4 bxa4 20. Nbd4 Nc5 21. Bxa4"
+        }
+      ],
+      "children": {}
+    },
+    {
+      "game": 14,
+      "fen": "r1b2rk1/ppp2pbp/2n3p1/4P3/Q1p2P1q/P1P1PN1P/4B1P1/R1B2K1R b - - 4 13",
+      "moves": [
+        "Qd8",
+        "Qe7",
+        "Qg3"
+      ],
+      "reference": "Qe7",
+      "actual": "Qg3",
+      "root": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 7,
+          "choice": "Qg3",
+          "score": 100,
+          "pv": "13...Qg3 14. Bxc4 Bf5 15. Kg1 Rad8 16. e4 Be6 17. Bxe6"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 10,
+          "choice": "Qh6",
+          "score": -5,
+          "pv": "13...Qh6 14. Rb1 Rb8 15. Bxc4 Bd7 16. Qd1 Bf5 17. Rb5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 11,
+          "choice": "Qe7",
+          "score": 5,
+          "pv": "13...Qe7 14. Kg1 a6 15. Bxc4 Be6 16. Bxe6 Qxe6 17. Rb1"
+        }
+      ],
+      "children": {}
+    },
+    {
+      "game": 19,
+      "fen": "r1b2rk1/ppqnpp1p/3p2p1/2pP4/2PbPP2/PP1B4/R2N2PP/2BQ1R1K b - - 4 18",
+      "moves": [
+        "Nf6",
+        "b5"
+      ],
+      "reference": "b5",
+      "actual": "Nf6",
+      "root": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "Nf6",
+          "score": -6,
+          "pv": "18...Nf6 19. Nf3 Bg4 20. Re2 Rad8 21. Bb2 Bxf3 22. Rxf3"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 12,
+          "choice": "Nf6",
+          "score": -48,
+          "pv": "18...Nf6 19. f5 Bc3 20. Nf3 Ng4 21. Re2 Bd7 22. h3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Bg7",
+          "score": -46,
+          "pv": "18...Bg7 19. Nf3 b6 20. Bb2 Bh6 21. f5 Nf6 22. Bc1"
+        }
+      ],
+      "children": {}
+    },
+    {
+      "game": 21,
+      "fen": "3r1rk1/1pp2ppp/1n2b3/p1q1p1Q1/P3Pn2/2NBN3/1PP2PPP/R3R1K1 w - - 6 18",
+      "moves": [
+        "Bf1",
+        "Nf5",
+        "Rad1"
+      ],
+      "reference": "Bf1",
+      "actual": "Rad1",
+      "root": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "Nf5",
+          "score": -10,
+          "pv": "18. Nf5 Bxf5 19. exf5 f6 20. Qg3 Rd4 21. Rad1 Nxd3"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 12,
+          "choice": "Nf5",
+          "score": -28,
+          "pv": "18. Nf5 Bxf5 19. exf5 f6 20. Qg3 Rd4 21. Qf3 Nxd3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nf5",
+          "score": -33,
+          "pv": "18. Nf5 Bxf5 19. exf5 f6 20. Qg3 Qb4 21. Be4 c6"
+        }
+      ],
+      "children": {}
+    },
+    {
+      "game": 22,
+      "fen": "2r2rk1/pp2qppp/3pbn2/4p3/2P1P3/1PNQBP2/P5PP/R4RK1 b - - 0 15",
+      "moves": [
+        "Rfd8",
+        "a6",
+        "b6"
+      ],
+      "reference": "a6",
+      "actual": "Rfd8",
+      "root": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "a6",
+          "score": -58,
+          "pv": "15...a6 16. Rad1 Rc6 17. Rf2 Rd8 18. a4 Rcc8 19. Bb6"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "b6",
+          "score": -50,
+          "pv": "15...b6 16. a4 Rcd8 17. a5 Nd7 18. b4 bxa5 19. Rxa5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "b6",
+          "score": -55,
+          "pv": "15...b6 16. a4 Rfd8 17. a5 Nd7 18. axb6 Nc5 19. Rxa7"
+        }
+      ],
+      "children": {}
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "summary": {
+    "parent": [
+      {
+        "nodes": 150000,
+        "match": 1,
+        "gap_sum": 791,
+        "large": 4
+      },
+      {
+        "nodes": 600000,
+        "match": 3,
+        "gap_sum": 307,
+        "large": 2
+      },
+      {
+        "nodes": 2400000,
+        "match": 3,
+        "gap_sum": 262,
+        "large": 2
+      }
+    ],
+    "rescue": [
+      {
+        "nodes": 150000,
+        "match": 2,
+        "gap_sum": 942,
+        "large": 4
+      },
+      {
+        "nodes": 600000,
+        "match": 2,
+        "gap_sum": 410,
+        "large": 3
+      },
+      {
+        "nodes": 2400000,
+        "match": 3,
+        "gap_sum": 244,
+        "large": 1
+      }
+    ],
+    "break": [
+      {
+        "nodes": 150000,
+        "match": 1,
+        "gap_sum": 1039,
+        "large": 4
+      },
+      {
+        "nodes": 600000,
+        "match": 2,
+        "gap_sum": 832,
+        "large": 3
+      },
+      {
+        "nodes": 2400000,
+        "match": 4,
+        "gap_sum": 243,
+        "large": 2
+      }
+    ],
+    "both": [
+      {
+        "nodes": 150000,
+        "match": 1,
+        "gap_sum": 1024,
+        "large": 4
+      },
+      {
+        "nodes": 600000,
+        "match": 3,
+        "gap_sum": 709,
+        "large": 2
+      },
+      {
+        "nodes": 2400000,
+        "match": 3,
+        "gap_sum": 268,
+        "large": 1
+      }
+    ]
+  },
+  "rows": [
+    {
+      "game": 4,
+      "reference": "Nf3",
+      "scores": {
+        "Nf3": -34,
+        "Rfd1": -200,
+        "h4": -53
+      },
+      "moves": {
+        "parent": [
+          "Rfd1",
+          "h4",
+          "h4"
+        ],
+        "rescue": [
+          "Rfd1",
+          "Nf3",
+          "Nf3"
+        ],
+        "break": [
+          "Rfd1",
+          "h4",
+          "Nf3"
+        ],
+        "both": [
+          "Rfd1",
+          "Nf3",
+          "Nf3"
+        ]
+      },
+      "gaps": {
+        "parent": [
+          166,
+          19,
+          19
+        ],
+        "rescue": [
+          166,
+          0,
+          0
+        ],
+        "break": [
+          166,
+          19,
+          0
+        ],
+        "both": [
+          166,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "game": 5,
+      "reference": "Ne2",
+      "scores": {
+        "Ne2": -80,
+        "Nf3": -330,
+        "d4": -92,
+        "Rxa4": -100
+      },
+      "moves": {
+        "parent": [
+          "Nf3",
+          "d4",
+          "d4"
+        ],
+        "rescue": [
+          "Rxa4",
+          "d4",
+          "d4"
+        ],
+        "break": [
+          "d4",
+          "d4",
+          "d4"
+        ],
+        "both": [
+          "d4",
+          "d4",
+          "d4"
+        ]
+      },
+      "gaps": {
+        "parent": [
+          250,
+          12,
+          12
+        ],
+        "rescue": [
+          20,
+          12,
+          12
+        ],
+        "break": [
+          12,
+          12,
+          12
+        ],
+        "both": [
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "game": 6,
+      "reference": "g6",
+      "scores": {
+        "Rd8": -138,
+        "g6": 11
+      },
+      "moves": {
+        "parent": [
+          "g6",
+          "g6",
+          "g6"
+        ],
+        "rescue": [
+          "g6",
+          "g6",
+          "g6"
+        ],
+        "break": [
+          "g6",
+          "g6",
+          "g6"
+        ],
+        "both": [
+          "g6",
+          "g6",
+          "g6"
+        ]
+      },
+      "gaps": {
+        "parent": [
+          0,
+          0,
+          0
+        ],
+        "rescue": [
+          0,
+          0,
+          0
+        ],
+        "break": [
+          0,
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "game": 14,
+      "reference": "Qe7",
+      "scores": {
+        "Qd8": -163,
+        "Qe7": -124,
+        "Qg3": -649,
+        "Qh6": -231
+      },
+      "moves": {
+        "parent": [
+          "Qd8",
+          "Qe7",
+          "Qe7"
+        ],
+        "rescue": [
+          "Qg3",
+          "Qh6",
+          "Qe7"
+        ],
+        "break": [
+          "Qg3",
+          "Qg3",
+          "Qe7"
+        ],
+        "both": [
+          "Qg3",
+          "Qg3",
+          "Qe7"
+        ]
+      },
+      "gaps": {
+        "parent": [
+          39,
+          0,
+          0
+        ],
+        "rescue": [
+          525,
+          107,
+          0
+        ],
+        "break": [
+          525,
+          525,
+          0
+        ],
+        "both": [
+          525,
+          525,
+          0
+        ]
+      }
+    },
+    {
+      "game": 19,
+      "reference": "b5",
+      "scores": {
+        "Nf6": -255,
+        "b5": -138,
+        "Bg7": -196,
+        "Nb6": -285
+      },
+      "moves": {
+        "parent": [
+          "Nf6",
+          "Nf6",
+          "Nf6"
+        ],
+        "rescue": [
+          "Nf6",
+          "Nf6",
+          "Bg7"
+        ],
+        "break": [
+          "Nf6",
+          "Nf6",
+          "Nf6"
+        ],
+        "both": [
+          "Nb6",
+          "Bg7",
+          "Bg7"
+        ]
+      },
+      "gaps": {
+        "parent": [
+          117,
+          117,
+          117
+        ],
+        "rescue": [
+          117,
+          117,
+          58
+        ],
+        "break": [
+          117,
+          117,
+          117
+        ],
+        "both": [
+          147,
+          58,
+          58
+        ]
+      }
+    },
+    {
+      "game": 21,
+      "reference": "Bf1",
+      "scores": {
+        "Bf1": -36,
+        "Nf5": -150,
+        "Rad1": -195
+      },
+      "moves": {
+        "parent": [
+          "Rad1",
+          "Rad1",
+          "Nf5"
+        ],
+        "rescue": [
+          "Nf5",
+          "Nf5",
+          "Nf5"
+        ],
+        "break": [
+          "Rad1",
+          "Rad1",
+          "Nf5"
+        ],
+        "both": [
+          "Nf5",
+          "Nf5",
+          "Nf5"
+        ]
+      },
+      "gaps": {
+        "parent": [
+          159,
+          159,
+          114
+        ],
+        "rescue": [
+          114,
+          114,
+          114
+        ],
+        "break": [
+          159,
+          159,
+          114
+        ],
+        "both": [
+          114,
+          114,
+          114
+        ]
+      }
+    },
+    {
+      "game": 22,
+      "reference": "a6",
+      "scores": {
+        "Rfd8": -380,
+        "a6": -147,
+        "b6": -207,
+        "Rc6": -231
+      },
+      "moves": {
+        "parent": [
+          "b6",
+          "a6",
+          "a6"
+        ],
+        "rescue": [
+          "a6",
+          "b6",
+          "b6"
+        ],
+        "break": [
+          "b6",
+          "a6",
+          "a6"
+        ],
+        "both": [
+          "b6",
+          "a6",
+          "Rc6"
+        ]
+      },
+      "gaps": {
+        "parent": [
+          60,
+          0,
+          0
+        ],
+        "rescue": [
+          0,
+          60,
+          60
+        ],
+        "break": [
+          60,
+          0,
+          0
+        ],
+        "both": [
+          60,
+          0,
+          84
+        ]
+      }
+    }
+  ]
+}

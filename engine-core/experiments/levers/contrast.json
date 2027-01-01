@@ -1,0 +1,823 @@
+{
+  "engine": "22be726c03b2812f66fd335c676f096ad7a3cad8bd0ba632cb0f14ebd0f583d0",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "source": "8f4e54889fde162e3f7418c61858685b01d3b87f19bebd2ed595071a556588fa",
+  "rows": [
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "Nf6",
+      "ply": 36,
+      "fen": "r1b2rk1/ppq1pp1p/3p1np1/2pP4/2PbPP2/PP1B4/R2N2PP/2BQ1R1K w - - 5 19",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Nf3",
+        "score": 5,
+        "pv": "19. Nf3 Bg4 20. Re2 Bxf3 21. Rxf3 Rad8 22. h3 e5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150132,
+        "depth": 16,
+        "choice": "f5",
+        "score": 240,
+        "pv": "19. f5 Nd7 20. Nf3 Bg7 21. Raf2 Ne5 22. Nxe5 Bxe5"
+      }
+    },
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "f5",
+      "ply": 37,
+      "fen": "r1b2rk1/ppq1pp1p/3p1np1/2pP1P2/2PbP3/PP1B4/R2N2PP/2BQ1R1K b - - 0 19",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Nd7",
+        "score": -42,
+        "pv": "19...Nd7 20. Nf3 Bg7 21. Bg5 Nf6 22. fxg6 hxg6 23. Raf2"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150003,
+        "depth": 17,
+        "choice": "Nd7",
+        "score": -226,
+        "pv": "19...Nd7 20. Nf3 Bg7 21. Raf2 Qd8 22. Qe2 Ne5 23. g4"
+      }
+    },
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "Nd7",
+      "ply": 38,
+      "fen": "r1b2rk1/ppqnpp1p/3p2p1/2pP1P2/2PbP3/PP1B4/R2N2PP/2BQ1R1K w - - 1 20",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Nf3",
+        "score": 78,
+        "pv": "20. Nf3 Bf6 21. Raf2 Re8 22. Bg5 a5 23. h3 Bg7"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150071,
+        "depth": 15,
+        "choice": "Nf3",
+        "score": 217,
+        "pv": "20. Nf3 Bg7"
+      }
+    },
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "Nf3",
+      "ply": 39,
+      "fen": "r1b2rk1/ppqnpp1p/3p2p1/2pP1P2/2PbP3/PP1B1N2/R5PP/2BQ1R1K b - - 2 20",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Bc3",
+        "score": -81,
+        "pv": "20...Bc3 21. Raf2 Rd8 22. Bd2 Bg7 23. h3 Re8 24. Be3"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150001,
+        "depth": 17,
+        "choice": "Bg7",
+        "score": -236,
+        "pv": "20...Bg7 21. Qe1 Qb6 22. Bc2 a5 23. a4 Ne5 24. Qh4"
+      }
+    },
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "Bg7",
+      "ply": 40,
+      "fen": "r1b2rk1/ppqnppbp/3p2p1/2pP1P2/2P1P3/PP1B1N2/R5PP/2BQ1R1K w - - 3 21",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Raf2",
+        "score": 69,
+        "pv": "21. Raf2 Nf6 22. h3 Nh5 23. Kh2 Bd7 24. Bg5 Rae8"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150095,
+        "depth": 16,
+        "choice": "Raf2",
+        "score": 218,
+        "pv": "21. Raf2 b5"
+      }
+    },
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "h4",
+      "ply": 41,
+      "fen": "r1b2rk1/ppqnppbp/3p2p1/2pP1P2/2P1P2P/PP1B1N2/R5P1/2BQ1R1K b - - 0 21",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Nf6",
+        "score": -24,
+        "pv": "21...Nf6 22. Re2 Bd7 23. Bb2 Rad8 24. Ree1 Nxe4 25. Rxe4"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150066,
+        "depth": 17,
+        "choice": "b5",
+        "score": -232,
+        "pv": "21...b5 22. h5"
+      }
+    },
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "Ne5",
+      "ply": 42,
+      "fen": "r1b2rk1/ppq1ppbp/3p2p1/2pPnP2/2P1P2P/PP1B1N2/R5P1/2BQ1R1K w - - 1 22",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 12,
+        "choice": "Nxe5",
+        "score": 102,
+        "pv": "22. Nxe5 Bxe5 23. Bh6 Bd7 24. fxg6 hxg6 25. Bxf8 Rxf8"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 17,
+        "choice": "h5",
+        "score": 285,
+        "pv": "22. h5 Bd7 23. g4 Qa5 24. Bd2 Qd8 25. Bf4 a5"
+      }
+    },
+    {
+      "game": 19,
+      "first": "Nf6",
+      "last": "h5",
+      "ply": 43,
+      "fen": "r1b2rk1/ppq1ppbp/3p2p1/2pPnP1P/2P1P3/PP1B1N2/R5P1/2BQ1R1K b - - 0 22",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Nxd3",
+        "score": -42,
+        "pv": "22...Nxd3 23. Qxd3 Bd7 24. h6 Bf6 25. Bb2 Rae8 26. Bxf6"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150011,
+        "depth": 16,
+        "choice": "Qa5",
+        "score": -245,
+        "pv": "22...Qa5 23. Nxe5"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "b5",
+      "ply": 36,
+      "fen": "r1b2rk1/p1qnpp1p/3p2p1/1ppP4/2PbPP2/PP1B4/R2N2PP/2BQ1R1K w - - 0 19",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 11,
+        "choice": "cxb5",
+        "score": 83,
+        "pv": "19. cxb5 a6 20. Nf3 Bg7 21. Raf2 Nf6 22. Re1 axb5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150035,
+        "depth": 16,
+        "choice": "cxb5",
+        "score": 131,
+        "pv": "19. cxb5 a6"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "cxb5",
+      "ply": 37,
+      "fen": "r1b2rk1/p1qnpp1p/3p2p1/1PpP4/3bPP2/PP1B4/R2N2PP/2BQ1R1K b - - 0 19",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 11,
+        "choice": "a6",
+        "score": -71,
+        "pv": "19...a6 20. Nf3 Bg7 21. Raf2 axb5 22. Bxb5 Bb7 23. f5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150096,
+        "depth": 16,
+        "choice": "a6",
+        "score": -144,
+        "pv": "19...a6 20. h3"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "a6",
+      "ply": 38,
+      "fen": "r1b2rk1/2qnpp1p/p2p2p1/1PpP4/3bPP2/PP1B4/R2N2PP/2BQ1R1K w - - 0 20",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Nf3",
+        "score": 74,
+        "pv": "20. Nf3 Bg7 21. a4 axb5 22. Bxb5 Ba6 23. Bxa6 Rxa6"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150050,
+        "depth": 16,
+        "choice": "h3",
+        "score": 137,
+        "pv": "20. h3 axb5 21. Bxb5 Ba6 22. Bxa6 Rxa6 23. a4 Qb7"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "a4",
+      "ply": 39,
+      "fen": "r1b2rk1/2qnpp1p/p2p2p1/1PpP4/P2bPP2/1P1B4/R2N2PP/2BQ1R1K b - - 0 20",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "axb5",
+        "score": -75,
+        "pv": "20...axb5 21. Bxb5 Nf6 22. Rc2 Qb6 23. Bb2 Bg4 24. Qa1"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150083,
+        "depth": 18,
+        "choice": "axb5",
+        "score": -134,
+        "pv": "20...axb5 21. Bxb5 Ba6 22. Bxa6 Rxa6 23. h3 Qb7 24. Qe2"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "axb5",
+      "ply": 40,
+      "fen": "r1b2rk1/2qnpp1p/3p2p1/1ppP4/P2bPP2/1P1B4/R2N2PP/2BQ1R1K w - - 0 21",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 11,
+        "choice": "Bxb5",
+        "score": 77,
+        "pv": "21. Bxb5 Bg7 22. Nf3 Nf6 23. Re2 e6 24. Bb2 exd5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150190,
+        "depth": 18,
+        "choice": "Bxb5",
+        "score": 126,
+        "pv": "21. Bxb5 Ba6 22. Bxa6 Rxa6 23. h3 Qb7 24. Kh2 f5"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "Bxb5",
+      "ply": 41,
+      "fen": "r1b2rk1/2qnpp1p/3p2p1/1BpP4/P2bPP2/1P6/R2N2PP/2BQ1R1K b - - 0 21",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Bg7",
+        "score": -70,
+        "pv": "21...Bg7 22. Nf3 Nf6 23. Re2 e6 24. dxe6 Bxe6 25. Bb2"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150003,
+        "depth": 17,
+        "choice": "Ba6",
+        "score": -132,
+        "pv": "21...Ba6 22. Bxa6 Rxa6 23. h3 Qb7 24. Qe2 Raa8 25. Kh2"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "Ba6",
+      "ply": 42,
+      "fen": "r4rk1/2qnpp1p/b2p2p1/1BpP4/P2bPP2/1P6/R2N2PP/2BQ1R1K w - - 1 22",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 12,
+        "choice": "Bxa6",
+        "score": 102,
+        "pv": "22. Bxa6 Rxa6 23. Bb2 Raa8 24. Nc4 Rab8 25. Qd3 Rfd8"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150058,
+        "depth": 16,
+        "choice": "Bxa6",
+        "score": 142,
+        "pv": "22. Bxa6 Rxa6"
+      }
+    },
+    {
+      "game": 19,
+      "first": "b5",
+      "last": "Bxa6",
+      "ply": 43,
+      "fen": "r4rk1/2qnpp1p/B2p2p1/2pP4/P2bPP2/1P6/R2N2PP/2BQ1R1K b - - 0 22",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 11,
+        "choice": "Rxa6",
+        "score": -106,
+        "pv": "22...Rxa6 23. Bb2 Rb8 24. Nc4 Ra7 25. Re1 Rab7 26. Bxd4"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150228,
+        "depth": 16,
+        "choice": "Rxa6",
+        "score": -124,
+        "pv": "22...Rxa6 23. h3"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "Bf1",
+      "ply": 35,
+      "fen": "3r1rk1/1pp2ppp/1n2b3/p1q1p1Q1/P3Pn2/2N1N3/1PP2PPP/R3RBK1 b - - 7 18",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 8,
+        "choice": "h6",
+        "score": 95,
+        "pv": "18...h6 19. Qg3 Qb4 20. Rad1 Qxb2 21. Rxd8 Rxd8 22. Nf5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150029,
+        "depth": 16,
+        "choice": "f6",
+        "score": 43,
+        "pv": "18...f6 19. Qg3 Qb4 20. Qf3 Bf7 21. Nf5 Rd2 22. g3"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "f6",
+      "ply": 36,
+      "fen": "3r1rk1/1pp3pp/1n2bp2/p1q1p1Q1/P3Pn2/2N1N3/1PP2PPP/R3RBK1 w - - 0 19",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Qg3",
+        "score": -108,
+        "pv": "19. Qg3 Qb4 20. Reb1 g6 21. h3 Rd2 22. Rd1 Qxb2"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150086,
+        "depth": 16,
+        "choice": "Qg3",
+        "score": -49,
+        "pv": "19. Qg3 Qb4 20. h4 Rf7 21. Nf5 Bxf5 22. exf5 Qxb2"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "Qg3",
+      "ply": 37,
+      "fen": "3r1rk1/1pp3pp/1n2bp2/p1q1p3/P3Pn2/2N1N1Q1/1PP2PPP/R3RBK1 b - - 1 19",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Qb4",
+        "score": 76,
+        "pv": "19...Qb4 20. Nb5 c6 21. Nc7 Qxb2 22. Nxe6 Nxe6 23. Nc4"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150096,
+        "depth": 16,
+        "choice": "Qb4",
+        "score": 45,
+        "pv": "19...Qb4 20. Qf3"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "Kh8",
+      "ply": 38,
+      "fen": "3r1r1k/1pp3pp/1n2bp2/p1q1p3/P3Pn2/2N1N1Q1/1PP2PPP/R3RBK1 w - - 2 20",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Ne2",
+        "score": -37,
+        "pv": "20. Ne2 Ng6 21. Nc3 Qb4 22. Nb5 Rf7 23. Nf5 Rd2"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150224,
+        "depth": 15,
+        "choice": "Qf3",
+        "score": -52,
+        "pv": "20. Qf3 Bg8 21. h4 Ne6 22. h5 h6 23. Qg4 Rd4"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "Nf5",
+      "ply": 39,
+      "fen": "3r1r1k/1pp3pp/1n2bp2/p1q1pN2/P3Pn2/2N3Q1/1PP2PPP/R3RBK1 b - - 3 20",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "g6",
+        "score": 88,
+        "pv": "20...g6 21. Qe3 Qb4 22. g3 gxf5 23. gxf4 Qxb2 24. fxe5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150129,
+        "depth": 16,
+        "choice": "g6",
+        "score": 52,
+        "pv": "20...g6 21. Ne3 Qb4 22. Qf3 Bg8 23. Red1 Qxb2 24. Nb5"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "g6",
+      "ply": 40,
+      "fen": "3r1r1k/1pp4p/1n2bpp1/p1q1pN2/P3Pn2/2N3Q1/1PP2PPP/R3RBK1 w - - 0 21",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Qe3",
+        "score": -77,
+        "pv": "21. Qe3 Qb4 22. g3 Qxb2 23. gxf4 exf4 24. Qf3 gxf5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150027,
+        "depth": 17,
+        "choice": "Qe3",
+        "score": -38,
+        "pv": "21. Qe3 Qb4 22. Nh4 Nc4 23. Bxc4 Bxc4 24. b3 Be6"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "Qe3",
+      "ply": 41,
+      "fen": "3r1r1k/1pp4p/1n2bpp1/p1q1pN2/P3Pn2/2N1Q3/1PP2PPP/R3RBK1 b - - 1 21",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Qb4",
+        "score": 62,
+        "pv": "21...Qb4 22. Nh6 Qxb2 23. g3 Kg7 24. gxf4 exf4 25. Qf3"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150072,
+        "depth": 17,
+        "choice": "Qb4",
+        "score": 45,
+        "pv": "21...Qb4 22. Nh4"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Bf1",
+      "last": "Qb4",
+      "ply": 42,
+      "fen": "3r1r1k/1pp4p/1n2bpp1/p3pN2/Pq2Pn2/2N1Q3/1PP2PPP/R3RBK1 w - - 2 22",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "g3",
+        "score": -62,
+        "pv": "22. g3 Qxb2 23. Nh6 Kg7 24. gxf4 exf4 25. Qf3 Kxh6"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150005,
+        "depth": 15,
+        "choice": "Nh4",
+        "score": -52,
+        "pv": "22. Nh4 Nc4"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "Nf5",
+      "ply": 35,
+      "fen": "3r1rk1/1pp2ppp/1n2b3/p1q1pNQ1/P3Pn2/2NB4/1PP2PPP/R3R1K1 b - - 7 18",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "Bxf5",
+        "score": 12,
+        "pv": "18...Bxf5 19. exf5 f6 20. Qg3 Qb4 21. Rab1 Nxd3 22. cxd3"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150023,
+        "depth": 16,
+        "choice": "Bxf5",
+        "score": 150,
+        "pv": "18...Bxf5 19. exf5"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "Bxf5",
+      "ply": 36,
+      "fen": "3r1rk1/1pp2ppp/1n6/p1q1pbQ1/P3Pn2/2NB4/1PP2PPP/R3R1K1 w - - 0 19",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Qxf5",
+        "score": -43,
+        "pv": "19. Qxf5 f6 20. Rad1 Qb4 21. Ne2 g6 22. Qg4 f5"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150076,
+        "depth": 15,
+        "choice": "exf5",
+        "score": -139,
+        "pv": "19. exf5 f6"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "exf5",
+      "ply": 37,
+      "fen": "3r1rk1/1pp2ppp/1n6/p1q1pPQ1/P4n2/2NB4/1PP2PPP/R3R1K1 b - - 0 19",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "f6",
+        "score": 66,
+        "pv": "19...f6 20. Qg3 Qb4 21. Rad1 Nxd3 22. cxd3 Qxb2 23. Rc1"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150058,
+        "depth": 16,
+        "choice": "f6",
+        "score": 151,
+        "pv": "19...f6 20. Qg3"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "f6",
+      "ply": 38,
+      "fen": "3r1rk1/1pp3pp/1n3p2/p1q1pPQ1/P4n2/2NB4/1PP2PPP/R3R1K1 w - - 0 20",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Qg3",
+        "score": -33,
+        "pv": "20. Qg3 Qb4 21. Be4 c6 22. b3 Rd2 23. Rad1 Rfd8"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150190,
+        "depth": 14,
+        "choice": "Qg3",
+        "score": -158,
+        "pv": "20. Qg3 Nxd3"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "Qg3",
+      "ply": 39,
+      "fen": "3r1rk1/1pp3pp/1n3p2/p1q1pP2/P4n2/2NB2Q1/1PP2PPP/R3R1K1 b - - 1 20",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 8,
+        "choice": "Qb4",
+        "score": 33,
+        "pv": "20...Qb4 21. Be4 c6 22. b3 Rd2 23. Rad1 Rfd8 24. Rxd2"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150080,
+        "depth": 16,
+        "choice": "Nxd3",
+        "score": 150,
+        "pv": "20...Nxd3 21. cxd3 c6 22. h3 Qb4 23. Qf3 Rd7 24. Red1"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "Nxd3",
+      "ply": 40,
+      "fen": "3r1rk1/1pp3pp/1n3p2/p1q1pP2/P7/2Nn2Q1/1PP2PPP/R3R1K1 w - - 0 21",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 10,
+        "choice": "cxd3",
+        "score": -38,
+        "pv": "21. cxd3 Nd5 22. Nxd5 Qxd5 23. Rec1 c6 24. Rc3 Qd4"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150165,
+        "depth": 15,
+        "choice": "cxd3",
+        "score": -139,
+        "pv": "21. cxd3 Nd5"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "cxd3",
+      "ply": 41,
+      "fen": "3r1rk1/1pp3pp/1n3p2/p1q1pP2/P7/2NP2Q1/1P3PPP/R3R1K1 b - - 0 21",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Qd4",
+        "score": 45,
+        "pv": "21...Qd4 22. Rad1 Nxa4 23. Nxa4 Qxa4 24. Rc1 Qb4 25. Re4"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150114,
+        "depth": 15,
+        "choice": "Qb4",
+        "score": 137,
+        "pv": "21...Qb4 22. Ne4"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Nf5",
+      "last": "c6",
+      "ply": 42,
+      "fen": "3r1rk1/1p4pp/1np2p2/p1q1pP2/P7/2NP2Q1/1P3PPP/R3R1K1 w - - 0 22",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Re4",
+        "score": -38,
+        "pv": "22. Re4 Nd5 23. Rg4 Rf7 24. Rc4 Nxc3 25. Rxc3 Qd4"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150150,
+        "depth": 13,
+        "choice": "Ne4",
+        "score": -168,
+        "pv": "22. Ne4 Qb4"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Rad1",
+      "last": "Rad1",
+      "ply": 35,
+      "fen": "3r1rk1/1pp2ppp/1n2b3/p1q1p1Q1/P3Pn2/2NBN3/1PP2PPP/3RR1K1 b - - 7 18",
+      "sign": -1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 8,
+        "choice": "h6",
+        "score": 22,
+        "pv": "18...h6 19. Qg3 Qb4 20. Nf5 Bxf5 21. exf5 Qxb2 22. f6"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150017,
+        "depth": 15,
+        "choice": "f6",
+        "score": 189,
+        "pv": "18...f6 19. Qg3"
+      }
+    },
+    {
+      "game": 21,
+      "first": "Rad1",
+      "last": "f6",
+      "ply": 36,
+      "fen": "3r1rk1/1pp3pp/1n2bp2/p1q1p1Q1/P3Pn2/2NBN3/1PP2PPP/3RR1K1 w - - 0 19",
+      "sign": 1,
+      "trial": {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 9,
+        "choice": "Qg3",
+        "score": -42,
+        "pv": "19. Qg3 Nxd3 20. cxd3 Qb4 21. Ncd5 Nxd5 22. exd5 Bd7"
+      },
+      "reference": {
+        "requested": 150000,
+        "used": 150161,
+        "depth": 15,
+        "choice": "Qg3",
+        "score": -180,
+        "pv": "19. Qg3 Nxd3"
+      }
+    }
+  ]
+}
