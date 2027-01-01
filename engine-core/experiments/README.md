@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Quiet move evaluation](quietpairs/README.md)
+
+Reject the fitted weights. Held-out scoring loss fell 11.76%, but the candidate scored 12.5/40 against its predecessor. Native Stockfish 19 won all 24 games by checkmate. The [full record](quietpairs/all-external.json) has **0 wins, 2 draws and 606 losses** over 304 paired openings. Training examples added no new puzzles. The verified total stays at **32,629,816**. The next unused [opening offset](rookrace/development.pgn) is 56. Keep firstpass as the research baseline. No deployment.
+
 ### [First completed search and emergency choices](firstpass/README.md)
 
 The [new fallback](firstpass/answers.json) solved 650,181 more of 6,845,368 new positions. The total is **32,629,816 distinct verified synthetic puzzles**. All 1,045 Crownforge turns completed a search. Native Stockfish 19 won all 24 games. The [full development record](firstpass/all-external.json) has **0 wins, 2 draws and 582 losses** across 292 paired openings. The next unused [opening offset](rookrace/development.pgn) is 24. No promotion or deployment.

@@ -1,0 +1,24 @@
+{
+  "quietpairs-external": {
+    "pgn": "822daea9d0b87ff758f7315d186ec55eeebf2f384834bdb98f0d50339afdef27",
+    "games": 24,
+    "plies": 2422,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "quietpairs-parent": {
+    "pgn": "1bf5fd3b9b7604cb5344f693dc06d4d92a5943198844b4caffa74bed586e0a34",
+    "games": 40,
+    "plies": 6030,
+    "totals": [
+      23,
+      9,
+      8
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "previous": "3d91054f91442caba4942ab2be6528525a936d3e50d05eaa8ddd5297d2af86c1",
+  "cache": "57cd7c173db8f502caa90bc28fca9eb10fa3db72141971ee9b78c797e636fc52",
+  "budget": 2400000,
+  "results": [
+    {
+      "rd": 14,
+      "ply": 18,
+      "reference": "h5",
+      "old": "Nbd7",
+      "trial": "Nbd7",
+      "old_gap": 100,
+      "trial_gap": 100,
+      "previous_gain": 83,
+      "rechecked": 83,
+      "gain": 0,
+      "scores": {
+        "Bg4": -162,
+        "Nbd7": -79,
+        "h5": 21
+      }
+    },
+    {
+      "rd": 18,
+      "ply": 17,
+      "reference": "g4",
+      "old": "g4",
+      "trial": "Qb3",
+      "old_gap": 0,
+      "trial_gap": 156,
+      "previous_gain": -148,
+      "rechecked": -156,
+      "gain": -156,
+      "scores": {
+        "Qb3": -138,
+        "g4": 18
+      }
+    },
+    {
+      "rd": 23,
+      "ply": 19,
+      "reference": "Be3",
+      "old": "Be3",
+      "trial": "Qd1",
+      "old_gap": 0,
+      "trial_gap": 49,
+      "previous_gain": -104,
+      "rechecked": -117,
+      "gain": -49,
+      "scores": {
+        "Be3": 4,
+        "Qd1": -45,
+        "dxe5": -113,
+        "h4": -32
+      }
+    }
+  ]
+}
