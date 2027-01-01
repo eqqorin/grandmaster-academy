@@ -5,11 +5,13 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {Chess} from '../../../assets/chess.mjs';
 
-const read = name => readFileSync(new URL('./restricted/' + name, import.meta.url), 'utf8');
+// Fresh trials reuse the same 20 archived starting positions and evaluations.
+const recorded = name => readFileSync(new URL('./restricted/' + name, import.meta.url), 'utf8');
+const read = name => process.argv[3] ? readFileSync(resolve(process.argv[3], name), 'utf8') : recorded(name);
 const [header, ...pairs] = read('endgames.jsonl').trim().split('\n').map(row => JSON.parse(row));
 const totals = pairs.pop();
 const games = read('endgames.pgn').trim().split(/\n\s*\n(?=\[Event )/g);
-const estimates = JSON.parse(read('starts.json')).starts;
+const estimates = JSON.parse(recorded('starts.json')).starts;
 assert.equal(games.length, 40);
 assert.equal(pairs.length, 20);
 assert.equal(estimates.length, 20);

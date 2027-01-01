@@ -875,6 +875,7 @@ impl<'a> Search<'a> {
         let mut legal = 0usize;
         let mut quiet_checks = None;
         let rooks = self.rook_root && rook_endings::applies(b);
+        let had_rook = rooks && (b.pieces[0][R] | b.pieces[1][R]) != 0;
         let verify = b.legality_sources(check);
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
@@ -902,7 +903,7 @@ impl<'a> Search<'a> {
             }
             legal += 1;
             let extra = if rooks && !candidate.quiet() {
-                rook_endings::extra_plies(b, self.extensions)
+                rook_endings::extra_plies(b, had_rook, self.extensions)
             } else {
                 0
             };

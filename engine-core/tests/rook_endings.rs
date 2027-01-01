@@ -31,3 +31,17 @@ fn finds_rook_tactics_at_both_node_budgets() -> Result<(), &'static str> {
     }
     Ok(())
 }
+
+#[test]
+fn hold_with_check_instead_of_losing_the_pawn_race() -> Result<(), &'static str> {
+    // After 34.Rxc6? bxc6 35.g6 Ke6, the black king catches the g-pawn
+    // and the c-pawn promotes. 34.Rd7+! keeps the rook and counterplay.
+    let fen = "8/1pR5/2r5/3k2Pp/7P/P1p1P1K1/5P2/8 w - - 3 34";
+    for nodes in [10_000, 20_000] {
+        let result =
+            UciSession::default().search(fen, &[], 64, 10_000, nodes, &AtomicBool::new(false))?;
+        assert!(result.nodes <= nodes);
+        assert_eq!(result.best_move.as_deref(), Some("c7d7"), "{nodes} nodes");
+    }
+    Ok(())
+}

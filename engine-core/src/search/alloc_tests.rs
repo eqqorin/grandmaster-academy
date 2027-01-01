@@ -179,3 +179,17 @@ fn rook_ordering_cannot_leak_from_a_mixed_material_root() -> Result<(), &'static
     }
     Ok(())
 }
+
+#[test]
+fn last_rook_race_uses_no_heap_and_restores_budget() -> Result<(), &'static str> {
+    let mut board = Board::from_fen("8/1p6/2R5/3k2Pp/7P/P1p1P1K1/5P2/8 b - - 0 34")?;
+    let root = board;
+    let mut state = Search::new(Vec::new(), f64::INFINITY, 20_000, None, Table::new());
+    state.init_evaluation(&board);
+    let result = without_allocating(|| state.negamax(&mut board, 1, 0, -INF, INF));
+    assert!(result.is_some());
+    assert!(state.frames[0].moves[0].mv().matches_uci("b7c6"));
+    assert_eq!(state.extensions, 0);
+    assert_eq!(board, root);
+    Ok(())
+}
