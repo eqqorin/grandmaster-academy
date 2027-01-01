@@ -380,3 +380,24 @@ fn queen_fork_restores_single_and_multi_pv_on_interrupt() -> Result<(), &'static
     }
     Ok(())
 }
+
+#[test]
+fn opening_search_restores_state_without_allocating() -> Result<(), &'static str> {
+    let (mut board, history, _) = position(
+        "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+        &[],
+    )?;
+    let initial = board;
+    let mut search = Search::new(history, f64::INFINITY, 1, None, Table::new());
+    search.init_evaluation(&board);
+    assert!(search.opening_root);
+    for limit in [1, 20_000] {
+        search.limit = limit;
+        let result = without_allocating(|| search.iteration(&mut board, 3, 0));
+        assert_eq!(result.is_some(), limit > 1);
+        assert_eq!(board, initial);
+        assert!(search.path.is_empty());
+        assert_eq!(search.extensions, 0);
+    }
+    Ok(())
+}

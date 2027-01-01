@@ -20,6 +20,7 @@ mod blockade_race;
 mod coordination;
 #[cfg(feature = "correction-history")]
 mod correction;
+mod development;
 mod forks;
 mod minor_endings;
 mod repetition;
@@ -239,6 +240,7 @@ struct Search<'a> {
     blockade_root: bool,
     root_minors: u32,
     queen_defender: Option<usize>,
+    opening_root: bool,
     minor_root: bool,
     // A speculative push to the sixth rank should not take search time
     // away from active rook moves in the position we actually have.
@@ -452,6 +454,7 @@ impl<'a> Search<'a> {
             blockade_root: false,
             root_minors: 0,
             queen_defender: None,
+            opening_root: false,
             minor_root: false,
             pawn_race_root: false,
             table,
@@ -474,6 +477,7 @@ impl<'a> Search<'a> {
         self.blockade_root = blockade::applies(b);
         self.root_minors = blockade_race::minors(b);
         self.queen_defender = coordination::defending_side(b);
+        self.opening_root = development::applies(b);
         self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
@@ -528,6 +532,9 @@ impl<'a> Search<'a> {
                 let mut base = self.evaluator.search_score(b);
                 if let Some(side) = self.queen_defender {
                     base += coordination::king_pressure(b, side);
+                }
+                if self.opening_root {
+                    base += development::adjustment(b);
                 }
                 if self.minor_root {
                     base += minor_endings::adjustment(b);
