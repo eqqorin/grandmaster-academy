@@ -160,3 +160,22 @@ fn rook_exchange_restores_budget_on_interrupt_without_allocating() -> Result<(),
     assert!(state.frames[0].pv.len() >= 3);
     Ok(())
 }
+
+#[test]
+fn rook_ordering_cannot_leak_from_a_mixed_material_root() -> Result<(), &'static str> {
+    // This position can arise when White captures the knight on c3.
+    let parent = Board::from_fen("4k3/8/8/3r4/8/2n5/1P6/R5K1 w - -")?;
+    let ending = Board::from_fen("4k3/8/8/3r4/8/2P5/8/R5K1 b - -")?;
+    let mut state = Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None, Table::new());
+    for (root, enabled) in [(parent, false), (ending, true)] {
+        state.init_evaluation(&root);
+        without_allocating(|| state.order(&ending, 1, 0, false));
+        let rook = state.frames[1]
+            .moves
+            .iter()
+            .find(|c| c.mv().matches_uci("d5a5"))
+            .ok_or("Missing rook attack")?;
+        assert_eq!(rook.priority > 200_000, enabled);
+    }
+    Ok(())
+}

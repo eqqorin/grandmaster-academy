@@ -225,6 +225,10 @@ struct Search<'a> {
     // Exact distances are comparable within this ending. Keep them out of
     // heuristic comparisons between unrelated, unsolved pawn races.
     pawn_ending: bool,
+    // Reserve the rook search budget for positions already reduced at
+    // the root. Speculative liquidation in a middlegame can otherwise
+    // displace a full iteration of the main search.
+    rook_root: bool,
     table: Table,
     #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
     prior: Option<Table>,
@@ -429,6 +433,7 @@ impl<'a> Search<'a> {
             #[cfg(feature = "correction-history")]
             corrections: Default::default(),
             pawn_ending: false,
+            rook_root: false,
             table,
             #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
             prior: None,
@@ -446,6 +451,7 @@ impl<'a> Search<'a> {
 
     fn init_evaluation(&mut self, b: &Board) {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
+        self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
         #[cfg(gma_residual)]
         self.nnue.init_correction(b, MAX_PLY);
         let net = crate::nnue::embedded();
@@ -557,7 +563,7 @@ impl<'a> Search<'a> {
     }
 
     fn order(&mut self, b: &Board, ply: usize, hash_move: u16, captures_only: bool) {
-        let rooks = !captures_only && rook_endings::applies(b);
+        let rooks = self.rook_root && !captures_only && rook_endings::applies(b);
         let frame = &mut self.frames[ply];
         frame.moves.clear();
         #[cfg(feature = "reply-ordering")]
@@ -868,7 +874,7 @@ impl<'a> Search<'a> {
         self.frames[ply].quiets.clear();
         let mut legal = 0usize;
         let mut quiet_checks = None;
-        let rooks = rook_endings::applies(b);
+        let rooks = self.rook_root && rook_endings::applies(b);
         let verify = b.legality_sources(check);
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
