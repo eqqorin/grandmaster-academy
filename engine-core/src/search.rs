@@ -80,6 +80,33 @@ struct Candidate {
     losing: bool,
 }
 
+#[inline]
+fn capture_priority(mv: Move, v: usize, exchange: i32) -> i32 {
+    // SEE first, then MVV-LVA. Defer losing captures until after quiets.
+    let band = match exchange.cmp(&0) {
+        std::cmp::Ordering::Greater => 600_000,
+        std::cmp::Ordering::Equal => 500_000,
+        std::cmp::Ordering::Less => -100_000,
+    };
+    band + exchange * 32 + (v * 8 + K - mv.kind) as i32
+}
+
+impl Frame {
+    fn finish_order(&mut self, b: &Board) {
+        for candidate in &mut self.moves {
+            if candidate.priority == i32::MIN {
+                let mv = candidate.mv;
+                if let Some(v) = victim(b, mv) {
+                    let exchange = b.exchange(mv, v);
+                    candidate.priority = capture_priority(mv, v, exchange);
+                    candidate.losing = exchange < 0;
+                }
+            }
+        }
+        self.moves.sort_unstable_by_key(|m| -m.priority);
+    }
+}
+
 #[derive(Default)]
 struct Frame {
     moves: Vec<Candidate>,
@@ -487,13 +514,7 @@ impl<'a> Search<'a> {
             } else if code == hash_move {
                 1_000_000
             } else if let Some(v) = captured {
-                // SEE first, then MVV-LVA. Defer losing captures until after quiets.
-                let band = match exchange.cmp(&0) {
-                    std::cmp::Ordering::Greater => 600_000,
-                    std::cmp::Ordering::Equal => 500_000,
-                    std::cmp::Ordering::Less => -100_000,
-                };
-                band + exchange * 32 + (v * 8 + K - mv.kind) as i32
+                capture_priority(mv, v, exchange)
             } else if mv.promote != 0 {
                 400_000 + mv.promote as i32
             } else if frame.killers[0] == code {
@@ -511,6 +532,48 @@ impl<'a> Search<'a> {
             });
         });
         frame.moves.sort_unstable_by_key(|m| -m.priority);
+    }
+
+    // Generate in the usual order. Snapshot the quiet scores before any
+    // child can change history, but postpone exchanges and sorting until
+    // the hash move fails to cut off. Never play a move from the table
+    // without finding it in this board's generator.
+    fn stage_hash(&mut self, b: &Board, ply: usize, hash_move: u16) -> Option<Candidate> {
+        let frame = &mut self.frames[ply];
+        frame.moves.clear();
+        let mut first = None;
+        b.pseudo_moves(|mv| {
+            let code = mv.code();
+            let capture =
+                b.occ[1 - b.side] & (1 << mv.to) != 0 || (mv.kind == P && b.ep == Some(mv.to));
+            let priority = if code == hash_move {
+                1_000_000
+            } else if capture {
+                i32::MIN
+            } else if mv.promote != 0 {
+                400_000 + mv.promote as i32
+            } else if frame.killers[0] == code {
+                300_000
+            } else if frame.killers[1] == code {
+                200_000
+            } else {
+                self.history[b.side][code as usize]
+            };
+            let candidate = Candidate {
+                mv,
+                priority,
+                quiet: !capture && mv.promote == 0,
+                losing: false,
+            };
+            if code == hash_move {
+                first = Some(candidate);
+            }
+            frame.moves.push(candidate);
+        });
+        if first.is_none() {
+            frame.finish_order(b);
+        }
+        first
     }
 
     fn cutoff(&mut self, side: usize, ply: usize, mv: Move, depth: u8) {
@@ -705,7 +768,12 @@ impl<'a> Search<'a> {
         }
         let original_alpha = alpha;
         let previous_repetitions = self.repetitions;
-        self.order(b, ply, hash_move, false);
+        let first = if hash_move != 0 && ply != 0 {
+            self.stage_hash(b, ply, hash_move)
+        } else {
+            self.order(b, ply, hash_move, false);
+            None
+        };
         let mut best = -INF;
         let mut best_move = 0;
         self.frames[ply].quiets.clear();
@@ -714,7 +782,14 @@ impl<'a> Search<'a> {
         let risk = b.possible_pins(check);
         let evasions = if check { b.evasion_targets() } else { u64::MAX };
         for i in 0..self.frames[ply].moves.len() {
-            let candidate = self.frames[ply].moves[i];
+            let candidate = match (i, first) {
+                (0, Some(pick)) => pick,
+                (1, Some(_)) => {
+                    self.frames[ply].finish_order(b);
+                    self.frames[ply].moves[i]
+                }
+                _ => self.frames[ply].moves[i],
+            };
             let mv = candidate.mv;
             if mv.kind != K && evasions & (1 << mv.to) == 0 {
                 continue;
@@ -1355,6 +1430,45 @@ mod tests {
         b.half = 1;
         assert_eq!(state.wdl.cutoff(&b, b.key, 0, 1), None);
     }
+    #[test]
+    fn staged_order_preserves_initial_priorities() -> Result<(), &'static str> {
+        let mut s = fresh();
+        for fen in [
+            "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -",
+            "r3k2r/8/8/3pP3/8/8/8/R3K2R w KQkq d6",
+            "1r4k1/P7/8/8/8/8/6p1/4K2R w K -",
+            "3rk3/3q4/3r4/3p4/3P4/3R4/3Q4/3RK3 b - -",
+        ] {
+            let b = Board::from_fen(fen)?;
+            let mut codes = vec![u16::MAX];
+            b.pseudo_moves(|mv| codes.push(mv.code()));
+            for code in codes {
+                s.history[b.side][1] = 17;
+                s.order(&b, 1, code, false);
+                let expected = s.frames[1].moves.clone();
+                let first = s.stage_hash(&b, 1, code);
+                assert_eq!(first.is_some(), code != u16::MAX);
+                if let Some(pick) = first {
+                    assert_eq!(pick.mv.code(), expected[0].mv.code());
+                    // A descendant updates ordering scores during search.
+                    s.history[b.side][1] = -30;
+                    s.frames[1].finish_order(&b);
+                }
+                assert_eq!(s.frames[1].moves.len(), expected.len());
+                for (a, b) in s.frames[1].moves.iter().zip(expected) {
+                    assert_eq!(
+                        (a.mv.code(), a.priority, a.quiet),
+                        (b.mv.code(), b.priority, b.quiet)
+                    );
+                    if a.mv.code() != code {
+                        assert_eq!(a.losing, b.losing);
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
     fn fresh() -> Search<'static> {
         Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None, Table::new())
     }
