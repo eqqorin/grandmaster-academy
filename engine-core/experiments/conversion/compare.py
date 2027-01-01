@@ -15,13 +15,17 @@ from verify import signature
 from archive import digest
 
 
-def compare(paths, nodes):
+def rooks(board):
+    return board.rooks and not (board.queens | board.bishops | board.knights)
+
+
+def compare(paths, nodes, *, selector=rooks, subset='rooks'):
     source = CORE.parent / 'assets/problems.json'
     records = json.loads(source.read_text())
     random.Random(317).shuffle(records)
     seen = set()
     result = {k: dict(count=0, hits=[0, 0], signatures_changed=0, gained=[], lost=[])
-              for k in ('rooks', 'other')}
+              for k in (subset, 'other')}
     with ExitStack() as stack:
         engines = [stack.enter_context(chess.engine.SimpleEngine.popen_uci(str(b.resolve())))
                    for b in paths]
@@ -30,8 +34,7 @@ def compare(paths, nodes):
                 continue
             seen.add(fen)
             board = chess.Board(fen)
-            rook = board.rooks and not (board.queens | board.bishops | board.knights)
-            row = result['rooks' if rook else 'other']
+            row = result[subset if selector(board) else 'other']
             row['count'] += 1
             responses = [None, None]
             for side in (len(seen) % 2, 1 - len(seen) % 2):

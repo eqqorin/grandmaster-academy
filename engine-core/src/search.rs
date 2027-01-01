@@ -14,6 +14,7 @@ use std::sync::{
     LazyLock,
 };
 
+mod back_rank;
 #[cfg(feature = "correction-history")]
 mod correction;
 mod forks;
@@ -229,6 +230,7 @@ struct Search<'a> {
     // the root. Speculative liquidation in a middlegame can otherwise
     // displace a full iteration of the main search.
     rook_root: bool,
+    back_rank_root: bool,
     // A speculative push to the sixth rank should not take search time
     // away from active rook moves in the position we actually have.
     pawn_race_root: bool,
@@ -437,6 +439,7 @@ impl<'a> Search<'a> {
             corrections: Default::default(),
             pawn_ending: false,
             rook_root: false,
+            back_rank_root: false,
             pawn_race_root: false,
             table,
             #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
@@ -455,6 +458,7 @@ impl<'a> Search<'a> {
 
     fn init_evaluation(&mut self, b: &Board) {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
+        self.back_rank_root = back_rank::applies(b);
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
         self.pawn_race_root = self.rook_root && rook_endings::on_sixth(b);
         #[cfg(gma_residual)]
@@ -880,18 +884,25 @@ impl<'a> Search<'a> {
         let mut legal = 0usize;
         let mut quiet_checks = None;
         let rooks = self.rook_root && rook_endings::applies(b);
+        let pressure = if self.back_rank_root && self.extensions < MAX_EXTENSIONS {
+            Some(back_rank::Pressure::new(b))
+        } else {
+            None
+        };
         let race = self.pawn_race_root && (b.pieces[0][R] | b.pieces[1][R]) != 0;
         let verify = b.legality_sources(check);
         for i in 0..self.frames[ply].moves.len() {
             let candidate = self.frames[ply].moves[i];
             let mv = candidate.mv();
-            let advanced = mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 });
+            let pin = candidate.quiet() && pressure.is_some_and(|p| p.threatens(b, mv));
+            let forcing =
+                pin || (mv.kind == P && (if b.side == 0 { mv.to >= 40 } else { mv.to < 24 }));
             let trim = selective
                 && depth <= 3
                 && best > -MATE_BOUND
                 && candidate.quiet()
                 && candidate.priority < protected_priority
-                && !advanced
+                && !forcing
                 && (self.frames[ply].quiets.len() >= 3 + usize::from(depth).pow(2)
                     || estimate.is_some_and(|v| v + 140 * i32::from(depth) < alpha));
             if trim
@@ -907,7 +918,10 @@ impl<'a> Search<'a> {
                 continue;
             }
             legal += 1;
-            let extra = if rooks && !candidate.quiet() {
+            let extra = if pin {
+                // See the defense and the follow-up. Share the line cap with checks.
+                (MAX_EXTENSIONS - self.extensions).min(2)
+            } else if rooks && !candidate.quiet() {
                 rook_endings::extra_plies(b, race, self.extensions)
             } else {
                 0
@@ -928,7 +942,7 @@ impl<'a> Search<'a> {
                     && legal > 3
                     && candidate.quiet()
                     && !check
-                    && !advanced
+                    && !forcing
                     && !self.frames[ply].killers.contains(&mv.code())
                     && !b.in_check()
                 {

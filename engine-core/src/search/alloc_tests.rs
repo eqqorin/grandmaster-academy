@@ -193,3 +193,31 @@ fn last_rook_race_uses_no_heap_and_restores_budget() -> Result<(), &'static str>
     assert_eq!(board, root);
     Ok(())
 }
+
+#[test]
+fn interrupted_back_rank_search_preserves_state_without_allocating() -> Result<(), &'static str> {
+    let mut board = Board::from_fen("6k1/5b1p/1pp5/5p2/1P6/2P4P/5PP1/rN2R1K1 b - - 2 23")?;
+    let root = board;
+    let mut search = Search::new(Vec::new(), f64::INFINITY, 1, None, Table::new());
+    search.init_evaluation(&board);
+    assert!(search.back_rank_root);
+    let mut attack = None;
+    board.legal_moves(|mv| {
+        if mv.matches_uci("f7a2") {
+            attack = Some(mv);
+        }
+    });
+    let code = attack.ok_or("Missing Ba2")?.code();
+    search.history[board.side][code as usize] = 16000;
+    let interrupted = without_allocating(|| search.negamax(&mut board, 2, 0, -INF, INF));
+    assert!(interrupted.is_none());
+    assert_eq!(search.frames[0].moves[0].mv().code(), code);
+    assert_eq!(search.extensions, 0);
+    assert_eq!(board, root);
+    search.limit = 20_000;
+    let done = without_allocating(|| search.negamax(&mut board, 2, 0, -INF, INF));
+    assert!(done.is_some());
+    assert_eq!(search.extensions, 0);
+    assert_eq!(board, root);
+    Ok(())
+}
