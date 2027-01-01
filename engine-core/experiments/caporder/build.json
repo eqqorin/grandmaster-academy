@@ -1,0 +1,22 @@
+{
+  "tests": 79,
+  "test_groups": [
+    53,
+    0,
+    0,
+    4,
+    2,
+    2,
+    7,
+    8,
+    3,
+    0
+  ],
+  "clippy_warnings": 0,
+  "parity": 1279,
+  "perft4": 197281,
+  "native": "13372411464a621334f4a9cf585902d1310c58e31adaa58193c933360969a4c2",
+  "wasm": "d63cb89713d854d6e60877912473dc93de2a987bb528aa5220f14ee61fa590e4",
+  "search": "e84eb0210565cb3363ce2f2ca7a1776b2162fb7ebbf039c2164cecc2bd26f077",
+  "interior": "36baeb0d5dc49b1eebf7a2029946bcf54e33c4bdc5b3cd911b1fa4fb01848fc9"
+}

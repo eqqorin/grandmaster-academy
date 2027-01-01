@@ -1,0 +1,24 @@
+{
+  "caporder-external": {
+    "pgn": "5b56dea2843127ed296b547bc62a4615543b3cb73150bdf2e7063a946556044a",
+    "games": 16,
+    "plies": 1542,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "caporder-parent": {
+    "pgn": "4fcac578cefcc13a0e3829c209ab4f80533ea07aae7237d01f17ef090f7d4ce0",
+    "games": 32,
+    "plies": 4657,
+    "totals": [
+      16,
+      10,
+      6
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

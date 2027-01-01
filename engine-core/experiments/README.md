@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Testing capture history in games](caporder/README.md)
+
+Reject capture history for release. It scored 6 wins, 10 draws and 16 losses against the control and lost all 16 games to native Stockfish 19. The [branch recount](caporder/all-external.json) covers **0 wins, 3 draws and 869 losses** across 436 pairs. Three versions missed [12...Nd5](caporder/bishop.json) at 18,688 nodes and found it at 37,376. The [synthetic count](lantern/ledger.json) remains 50,742,947. Start the [fresh book](caporder/development.pgn) at offset zero.
+
 ### [Quiescence, capture history and the best chances in 16 games](lantern/README.md)
 
 The isolated quiescence change scored 9 wins, 5 draws and 10 losses internally. It lost all 16 games to full native Stockfish 19. The [branch archive](lantern/all-external.json) has **0 wins, 3 draws and 853 losses** across 428 pairs. Capture history gained three regular hits at 10,000 nodes and broke even at 60,000. The [ledger](lantern/ledger.json) adds 6,913 validated problems for **50,742,947 distinct synthetic exercises**. Keep the default. The next unused [opening](invasion/development.pgn) is offset 40.

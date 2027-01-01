@@ -1,0 +1,559 @@
+{
+  "seed": 594088601,
+  "width": 2,
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "prior": {
+    "book/balanced8.pgn": "e70bfe9a9d8a2eae9c6069eec4d86dbd530e5907de778884a9d1c4f047db72c8",
+    "expansion/development.pgn": "cb4a509c4a5c11656002a709fc3ff1ba82d4fba3a1f07795c56ac119d295e93c",
+    "forks/development.pgn": "98d0c6a86a6c05dcc4b593630a139539bf9cb0bc29d75a5c99326702971d52c6",
+    "threats/development.pgn": "406d0161a377084c81138f897be02b7ecbccd325afa7a556c183c742b7595a9f",
+    "quiescence/development.pgn": "3c2be4624c3a2c21da293e524eb452400493ee84afd5f7e109e2b0bfea753e17",
+    "races/development.pgn": "83107ba962d26c52ced8be622037ad893a8075d3561aff5cfa075c806d6d75bf",
+    "continuation/development.pgn": "1e0b323f8f8a4588add99f9e5097b34052fb57ea7e3996d467d34a4ef92a52e0",
+    "escapes/development.pgn": "dd131edfac9d79a7c4aec7d96d3d69151eeee32515cdd825a81b5c9e87668c76",
+    "rookrace/development.pgn": "a156c4256eb1d9977ace6216ef8970c92f15865e08cc9532bfb27f514a9b76ea",
+    "diagnosis/development.pgn": "2bb58a322103c3317e79cf1ea101ac13e15901164579f2b4b8344f7993c86596",
+    "exchanges/development.pgn": "d9884bfca9fa9a20307273d07e77d1655de5f4de4a85dcb505078ecef7f6106a",
+    "exchanges/deeper.pgn": "1c80fbcab24bc639fbd7770e4bc92ea9cdf2ad323a0d5b7a6496e448732a5827",
+    "twopawns/validation.pgn": "9ea23f96a245d5f5fcd01ff087936dea57d29265b9f7ccf7b94b65a2530e1038",
+    "conversion/development.pgn": "b3c6179954e41e5c8e1891500081e1cdaae9e3d3a2f08c6d5067bde9e2086554",
+    "conversion/deeper.pgn": "b785e6bef1aa33ace485b41c1249cce3cad125b987c3311a2256bf59f782a2a3",
+    "conversion/retest.pgn": "2d540d69139fb62bd5481f1d9c82e4a8b3c6fe1b3037842960c044e843cc4c76",
+    "rookhold/development.pgn": "e45c059f52a21cf34fe7a70fe0bb4c6336b2f03309c628aba6be0c3db676bf0a",
+    "kingnet/development.pgn": "8b176ea7111ab3893de458c948b3500ec6d6edb792108a13806378e22ae9bde7",
+    "kingnet/followup.pgn": "8da47b260518dc08c49f076a2334a0b7ababfe9cb14014b6bdbd4b65dcd0b216",
+    "kingnet/replication.pgn": "24a66c0b9d818582f1580a1c33fa3aa0b33943174d20c4f40b4c03278a1fc258",
+    "pressure/development.pgn": "3d42ce74fa0adbe03b2c540fbc47cad4363ba3521554923d288c9478df4c783a",
+    "kingflight/development.pgn": "e88a4525f90db294f01fd60834748c6e1df0452e50b4da2b4e8d70ba416b6838",
+    "invasion/development.pgn": "1a42693ba2135ef35edc779888b4ec3e2b50b2fcddb300b02c8c7ceed6604b79"
+  },
+  "sha256": "7ad7d0b3dbfbe00996fdbaba56bf385639b9fa3ee4db1fd60bd4869cd6b2a585",
+  "rejected": {
+    "initial": 143,
+    "second": 4
+  },
+  "lines": [
+    {
+      "attempt": 3,
+      "initial": 5,
+      "final": -9,
+      "depth": 15,
+      "nodes": 96072,
+      "pv": "9. d3 Nf6"
+    },
+    {
+      "attempt": 6,
+      "initial": 27,
+      "final": 11,
+      "depth": 14,
+      "nodes": 96011,
+      "pv": "9. Ba4 Bd7 10. Bb2 Nxd4 11. Bxd7+ Qxd7 12. Qxd4 Nf5"
+    },
+    {
+      "attempt": 13,
+      "initial": 14,
+      "final": 18,
+      "depth": 16,
+      "nodes": 96064,
+      "pv": "9. Be2 O-O"
+    },
+    {
+      "attempt": 16,
+      "initial": -35,
+      "final": -16,
+      "depth": 17,
+      "nodes": 96050,
+      "pv": "9. Nb5 Qb8 10. Bd3 Nf6 11. Qe2 Nb4 12. a3 Nxd3+"
+    },
+    {
+      "attempt": 17,
+      "initial": -22,
+      "final": -22,
+      "depth": 18,
+      "nodes": 96086,
+      "pv": "9. Bxe4 dxc3"
+    },
+    {
+      "attempt": 21,
+      "initial": -26,
+      "final": 18,
+      "depth": 16,
+      "nodes": 96056,
+      "pv": "9. Nxe4 cxd4"
+    },
+    {
+      "attempt": 28,
+      "initial": 9,
+      "final": -9,
+      "depth": 14,
+      "nodes": 96048,
+      "pv": "9. Nbd2 Bg7"
+    },
+    {
+      "attempt": 34,
+      "initial": 5,
+      "final": 4,
+      "depth": 16,
+      "nodes": 96089,
+      "pv": "9. O-O O-O"
+    },
+    {
+      "attempt": 35,
+      "initial": -5,
+      "final": -7,
+      "depth": 15,
+      "nodes": 96104,
+      "pv": "9. c3 Nc5"
+    },
+    {
+      "attempt": 40,
+      "initial": 9,
+      "final": 17,
+      "depth": 19,
+      "nodes": 96003,
+      "pv": "9. h4 h5 10. d3 Nf6 11. g3 O-O 12. Bg2 Qc7"
+    },
+    {
+      "attempt": 44,
+      "initial": -30,
+      "final": -12,
+      "depth": 17,
+      "nodes": 96014,
+      "pv": "9. Ngf3 dxc3"
+    },
+    {
+      "attempt": 46,
+      "initial": 21,
+      "final": 32,
+      "depth": 15,
+      "nodes": 96023,
+      "pv": "9. c4 Ne7"
+    },
+    {
+      "attempt": 49,
+      "initial": 3,
+      "final": -14,
+      "depth": 16,
+      "nodes": 96015,
+      "pv": "9. Nxf7 Rxf7 10. exf7+ Kxf7 11. c5 Bxc5 12. Bc4+ Kf8"
+    },
+    {
+      "attempt": 55,
+      "initial": 15,
+      "final": -2,
+      "depth": 14,
+      "nodes": 96015,
+      "pv": "9. Qh4 d5"
+    },
+    {
+      "attempt": 57,
+      "initial": -30,
+      "final": -27,
+      "depth": 13,
+      "nodes": 96091,
+      "pv": "9. O-O b6"
+    },
+    {
+      "attempt": 58,
+      "initial": -6,
+      "final": -11,
+      "depth": 16,
+      "nodes": 96076,
+      "pv": "9. Be2 O-O 10. Qc2 c5 11. O-O Qc7 12. b3 Rb8"
+    },
+    {
+      "attempt": 60,
+      "initial": 2,
+      "final": 5,
+      "depth": 15,
+      "nodes": 96056,
+      "pv": "9. Qd1 h6"
+    },
+    {
+      "attempt": 61,
+      "initial": -7,
+      "final": -6,
+      "depth": 15,
+      "nodes": 96051,
+      "pv": "9. Be3 Nxe3"
+    },
+    {
+      "attempt": 63,
+      "initial": 23,
+      "final": 32,
+      "depth": 17,
+      "nodes": 96064,
+      "pv": "9. f4 exd4"
+    },
+    {
+      "attempt": 67,
+      "initial": -1,
+      "final": 6,
+      "depth": 17,
+      "nodes": 96002,
+      "pv": "9. cxd5 cxd5 10. Bd3 h6 11. Bh4 Bxf3 12. gxf3 Nb6"
+    },
+    {
+      "attempt": 69,
+      "initial": 12,
+      "final": 8,
+      "depth": 17,
+      "nodes": 96127,
+      "pv": "9. Bh6 Bxh6 10. Qxh6 Nd4 11. Nxd4 cxd4 12. Nd1 Bg4"
+    },
+    {
+      "attempt": 82,
+      "initial": -7,
+      "final": -4,
+      "depth": 15,
+      "nodes": 96041,
+      "pv": "9. cxd4 cxd4 10. O-O Nxe5 11. Nxe5 Bxe5 12. Bf3 Bg7"
+    },
+    {
+      "attempt": 83,
+      "initial": -11,
+      "final": -17,
+      "depth": 16,
+      "nodes": 96076,
+      "pv": "9. Rd1 Re8"
+    },
+    {
+      "attempt": 85,
+      "initial": 26,
+      "final": 24,
+      "depth": 15,
+      "nodes": 96081,
+      "pv": "9. Bd2 Nxc3"
+    },
+    {
+      "attempt": 88,
+      "initial": -8,
+      "final": -10,
+      "depth": 16,
+      "nodes": 96010,
+      "pv": "9. h4 h5"
+    },
+    {
+      "attempt": 93,
+      "initial": -19,
+      "final": -24,
+      "depth": 17,
+      "nodes": 96043,
+      "pv": "9. d4 exd4"
+    },
+    {
+      "attempt": 95,
+      "initial": 34,
+      "final": 30,
+      "depth": 17,
+      "nodes": 96047,
+      "pv": "9. Nxd4 cxd4 10. Nd5 O-O 11. O-O Nxd5 12. Bxd5 Be6"
+    },
+    {
+      "attempt": 98,
+      "initial": 5,
+      "final": 23,
+      "depth": 17,
+      "nodes": 96027,
+      "pv": "9. e4 Bd7"
+    },
+    {
+      "attempt": 99,
+      "initial": 23,
+      "final": 20,
+      "depth": 16,
+      "nodes": 96055,
+      "pv": "9. e4 Be6 10. Be2 a5 11. bxa5 Nc5 12. Nc3 Rxa5"
+    },
+    {
+      "attempt": 100,
+      "initial": -3,
+      "final": 17,
+      "depth": 16,
+      "nodes": 96036,
+      "pv": "9. O-O Nc6"
+    },
+    {
+      "attempt": 108,
+      "initial": 27,
+      "final": -2,
+      "depth": 15,
+      "nodes": 96106,
+      "pv": "9. d5 c6"
+    },
+    {
+      "attempt": 112,
+      "initial": 32,
+      "final": 19,
+      "depth": 15,
+      "nodes": 96051,
+      "pv": "9. Qc2 Rc8"
+    },
+    {
+      "attempt": 114,
+      "initial": -4,
+      "final": -6,
+      "depth": 17,
+      "nodes": 96015,
+      "pv": "9. Qe2 Bxd3 10. Nxd3 Nxd3+ 11. Qxd3 Nf6 12. O-O-O e6"
+    },
+    {
+      "attempt": 117,
+      "initial": 7,
+      "final": 0,
+      "depth": 16,
+      "nodes": 96085,
+      "pv": "9. Bc4 e6"
+    },
+    {
+      "attempt": 124,
+      "initial": -9,
+      "final": 13,
+      "depth": 17,
+      "nodes": 96018,
+      "pv": "9. c4 dxc4 10. Bxc4 a5 11. bxa5 Qxa5+ 12. Nd2 e6"
+    },
+    {
+      "attempt": 127,
+      "initial": 28,
+      "final": 34,
+      "depth": 17,
+      "nodes": 96100,
+      "pv": "9. bxc4 Nf6"
+    },
+    {
+      "attempt": 136,
+      "initial": 25,
+      "final": 25,
+      "depth": 16,
+      "nodes": 96069,
+      "pv": "9. Nxc5 dxc5"
+    },
+    {
+      "attempt": 137,
+      "initial": 20,
+      "final": 8,
+      "depth": 15,
+      "nodes": 96135,
+      "pv": "9. O-O Bf8"
+    },
+    {
+      "attempt": 138,
+      "initial": 24,
+      "final": 28,
+      "depth": 18,
+      "nodes": 96045,
+      "pv": "9. c4 O-O"
+    },
+    {
+      "attempt": 139,
+      "initial": 21,
+      "final": 12,
+      "depth": 18,
+      "nodes": 96088,
+      "pv": "9. hxg4 Nexg4 10. Qa4+ Qd7 11. Qxd7+ Kxd7 12. Nd2 g6"
+    },
+    {
+      "attempt": 141,
+      "initial": 13,
+      "final": 4,
+      "depth": 15,
+      "nodes": 96120,
+      "pv": "9. dxc5 Qc7"
+    },
+    {
+      "attempt": 143,
+      "initial": 19,
+      "final": 23,
+      "depth": 16,
+      "nodes": 96067,
+      "pv": "9. Nhf3 Bf5 10. Bg3 O-O 11. O-O Bxg3 12. hxg3 h5"
+    },
+    {
+      "attempt": 144,
+      "initial": 22,
+      "final": 29,
+      "depth": 15,
+      "nodes": 96055,
+      "pv": "9. Nf3 Bc5"
+    },
+    {
+      "attempt": 146,
+      "initial": 2,
+      "final": 1,
+      "depth": 17,
+      "nodes": 96095,
+      "pv": "9. exd5 Bxd5"
+    },
+    {
+      "attempt": 154,
+      "initial": 11,
+      "final": 15,
+      "depth": 16,
+      "nodes": 96046,
+      "pv": "9. Bg2 d6"
+    },
+    {
+      "attempt": 157,
+      "initial": 16,
+      "final": 16,
+      "depth": 16,
+      "nodes": 96090,
+      "pv": "9. Nbd2 Bg7"
+    },
+    {
+      "attempt": 161,
+      "initial": 20,
+      "final": 9,
+      "depth": 16,
+      "nodes": 96130,
+      "pv": "9. Bg3 Nh5"
+    },
+    {
+      "attempt": 165,
+      "initial": -15,
+      "final": -9,
+      "depth": 16,
+      "nodes": 96008,
+      "pv": "9. O-O Bf6"
+    },
+    {
+      "attempt": 170,
+      "initial": 32,
+      "final": 21,
+      "depth": 16,
+      "nodes": 96080,
+      "pv": "9. Bf4 Qd8"
+    },
+    {
+      "attempt": 172,
+      "initial": -6,
+      "final": -24,
+      "depth": 11,
+      "nodes": 96105,
+      "pv": "9. Nbd2 g4"
+    },
+    {
+      "attempt": 173,
+      "initial": -14,
+      "final": -12,
+      "depth": 15,
+      "nodes": 96085,
+      "pv": "9. Qxc5 Ng6"
+    },
+    {
+      "attempt": 177,
+      "initial": 12,
+      "final": 27,
+      "depth": 16,
+      "nodes": 96078,
+      "pv": "9. e4 Nxe4"
+    },
+    {
+      "attempt": 179,
+      "initial": 1,
+      "final": 2,
+      "depth": 17,
+      "nodes": 96040,
+      "pv": "9. c4 dxc4 10. dxc4 Bd6 11. Bc3 Be5 12. Bxe5 Nxe5"
+    },
+    {
+      "attempt": 180,
+      "initial": 19,
+      "final": 5,
+      "depth": 17,
+      "nodes": 96149,
+      "pv": "9. Bg2 Bg4"
+    },
+    {
+      "attempt": 185,
+      "initial": -1,
+      "final": 23,
+      "depth": 15,
+      "nodes": 96007,
+      "pv": "9. Nc3 Be7 10. c5 Nc6 11. Rfd1 d5 12. Bb5 Qc7"
+    },
+    {
+      "attempt": 187,
+      "initial": -2,
+      "final": -3,
+      "depth": 14,
+      "nodes": 96001,
+      "pv": "9. O-O O-O"
+    },
+    {
+      "attempt": 188,
+      "initial": -19,
+      "final": -14,
+      "depth": 15,
+      "nodes": 96019,
+      "pv": "9. Ng5 Bd7"
+    },
+    {
+      "attempt": 192,
+      "initial": -31,
+      "final": -33,
+      "depth": 15,
+      "nodes": 96050,
+      "pv": "9. O-O d6"
+    },
+    {
+      "attempt": 193,
+      "initial": 16,
+      "final": 16,
+      "depth": 16,
+      "nodes": 96077,
+      "pv": "9. Bxe4 Nd7"
+    },
+    {
+      "attempt": 197,
+      "initial": -16,
+      "final": -14,
+      "depth": 17,
+      "nodes": 96025,
+      "pv": "9. Nxd4 Nxd4 10. Qxd4 Nf6 11. e4 dxe4 12. Qxd8+ Kxd8"
+    },
+    {
+      "attempt": 202,
+      "initial": -19,
+      "final": -30,
+      "depth": 16,
+      "nodes": 96073,
+      "pv": "9. Nd2 h6"
+    },
+    {
+      "attempt": 204,
+      "initial": -27,
+      "final": -24,
+      "depth": 15,
+      "nodes": 96058,
+      "pv": "9. Nc7 Ra4"
+    },
+    {
+      "attempt": 210,
+      "initial": 8,
+      "final": -8,
+      "depth": 15,
+      "nodes": 96051,
+      "pv": "9. g4 h6"
+    },
+    {
+      "attempt": 211,
+      "initial": 20,
+      "final": -10,
+      "depth": 13,
+      "nodes": 96072,
+      "pv": "9. gxh3 Nd7"
+    }
+  ]
+}

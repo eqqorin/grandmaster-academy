@@ -1,0 +1,9 @@
+{
+  "openings": 64,
+  "attempts": 211,
+  "hash": "7ad7d0b3dbfbe00996fdbaba56bf385639b9fa3ee4db1fd60bd4869cd6b2a585",
+  "minimum": -33,
+  "maximum": 34,
+  "mean": 3.375,
+  "distinct_footprints": 128
+}
