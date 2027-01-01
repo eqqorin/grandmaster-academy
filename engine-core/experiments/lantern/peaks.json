@@ -1,0 +1,204 @@
+{
+  "turns": 708,
+  "peaks": [
+    {
+      "round": 21,
+      "color": "white",
+      "ply": 17,
+      "played": "Be3",
+      "short": 14,
+      "deep": 29
+    },
+    {
+      "round": 21,
+      "color": "black",
+      "ply": 18,
+      "played": "Bg7",
+      "short": -23,
+      "deep": -34
+    },
+    {
+      "round": 22,
+      "color": "black",
+      "ply": 26,
+      "played": "Nh5",
+      "short": 10,
+      "deep": 16
+    },
+    {
+      "round": 22,
+      "color": "white",
+      "ply": 17,
+      "played": "Nxf5",
+      "short": 13,
+      "deep": -2
+    },
+    {
+      "round": 23,
+      "color": "white",
+      "ply": 17,
+      "played": "Qb5+",
+      "short": -30,
+      "deep": -28
+    },
+    {
+      "round": 23,
+      "color": "black",
+      "ply": 18,
+      "played": "Ne4",
+      "short": 23,
+      "deep": 28
+    },
+    {
+      "round": 24,
+      "color": "black",
+      "ply": 18,
+      "played": "e5",
+      "short": 6,
+      "deep": 6
+    },
+    {
+      "round": 24,
+      "color": "white",
+      "ply": 19,
+      "played": "e5",
+      "short": 25,
+      "deep": 19
+    },
+    {
+      "round": 25,
+      "color": "white",
+      "ply": 17,
+      "played": "Bxf5",
+      "short": 18,
+      "deep": -16
+    },
+    {
+      "round": 25,
+      "color": "black",
+      "ply": 20,
+      "played": "dxc4",
+      "short": 0,
+      "deep": 0
+    },
+    {
+      "round": 26,
+      "color": "black",
+      "ply": 18,
+      "played": "Bxc3+",
+      "short": 25,
+      "deep": 25
+    },
+    {
+      "round": 26,
+      "color": "white",
+      "ply": 17,
+      "played": "a3",
+      "short": -11,
+      "deep": -21
+    },
+    {
+      "round": 27,
+      "color": "white",
+      "ply": 23,
+      "played": "Qd2",
+      "short": 19,
+      "deep": -6
+    },
+    {
+      "round": 27,
+      "color": "black",
+      "ply": 24,
+      "played": "e5",
+      "short": 2,
+      "deep": 4
+    },
+    {
+      "round": 28,
+      "color": "black",
+      "ply": 18,
+      "played": "e4",
+      "short": -3,
+      "deep": -3
+    },
+    {
+      "round": 28,
+      "color": "white",
+      "ply": 17,
+      "played": "Nxc6",
+      "short": -7,
+      "deep": -2
+    }
+  ],
+  "final": [
+    {
+      "round": 21,
+      "color": "white",
+      "ply": 17,
+      "played": "Be3",
+      "short": 14,
+      "deep": 29,
+      "reference": "Re1",
+      "score": 5,
+      "control": "a4",
+      "capture": "Be3",
+      "forced": {
+        "Be3": -26,
+        "Re1": 26,
+        "a4": -19
+      },
+      "difference": 52
+    },
+    {
+      "round": 23,
+      "color": "black",
+      "ply": 18,
+      "played": "Ne4",
+      "short": 23,
+      "deep": 28,
+      "reference": "Nc6",
+      "score": 17,
+      "control": "Ne4",
+      "capture": "Ne4",
+      "forced": {
+        "Nc6": 18,
+        "Ne4": 8,
+        "O-O": 22
+      },
+      "difference": 10
+    },
+    {
+      "round": 26,
+      "color": "black",
+      "ply": 18,
+      "played": "Bxc3+",
+      "short": 25,
+      "deep": 25,
+      "reference": "Bxc3+",
+      "score": 18,
+      "control": "Bxc3+",
+      "capture": "Bxc3+",
+      "forced": {
+        "Bxc3+": 12
+      },
+      "difference": 0
+    },
+    {
+      "round": 24,
+      "color": "white",
+      "ply": 19,
+      "played": "e5",
+      "short": 25,
+      "deep": 19,
+      "reference": "Qd2",
+      "score": 28,
+      "control": "e5",
+      "capture": "e5",
+      "forced": {
+        "Qd2": 25,
+        "e5": 23
+      },
+      "difference": 2
+    }
+  ]
+}

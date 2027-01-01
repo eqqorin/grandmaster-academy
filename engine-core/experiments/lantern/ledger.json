@@ -1,0 +1,98 @@
+{
+  "generated": 1048576,
+  "screened": 391940,
+  "eligible": 6913,
+  "defenses": 15514,
+  "alternatives": 239126,
+  "prior": 50736034,
+  "unique": 50742947,
+  "keys": "621000b03af9bf5c82c3ff5921dd550ebe4faaa1186507b5da7001b40d66d7b2",
+  "engines": [
+    "20e17ac60c13145d57367ea7d0715524649a22b65ea6b13b01cbe80d68de891b",
+    "a9da0b878781e5d4d627e83545cebb1d9b47a5a618c3b413985cc7d52fe4bd99"
+  ],
+  "work": {
+    "nodes": 24397895,
+    "searches": 41478
+  },
+  "effort": [
+    {
+      "control": 1769664,
+      "trial": 1769664,
+      "less": 0,
+      "more": 0,
+      "changed_lines": 0
+    },
+    {
+      "control": 5119391,
+      "trial": 5118549,
+      "less": 539,
+      "more": 23,
+      "changed_lines": 5
+    },
+    {
+      "control": 5310840,
+      "trial": 5309787,
+      "less": 625,
+      "more": 61,
+      "changed_lines": 1
+    }
+  ],
+  "incomplete": [],
+  "false_mates": [],
+  "results": [
+    {
+      "limit": 256,
+      "move": {
+        "control": 5114,
+        "trial": 5114,
+        "gains": [],
+        "losses": []
+      },
+      "mate": {
+        "control": 225,
+        "trial": 225,
+        "gains": [],
+        "losses": []
+      }
+    },
+    {
+      "limit": 1024,
+      "move": {
+        "control": 6257,
+        "trial": 6257,
+        "gains": [
+          869369
+        ],
+        "losses": [
+          748828
+        ]
+      },
+      "mate": {
+        "control": 6178,
+        "trial": 6178,
+        "gains": [
+          869369
+        ],
+        "losses": [
+          748828
+        ]
+      }
+    },
+    {
+      "limit": 10000,
+      "move": {
+        "control": 6913,
+        "trial": 6913,
+        "gains": [],
+        "losses": []
+      },
+      "mate": {
+        "control": 6913,
+        "trial": 6913,
+        "gains": [],
+        "losses": []
+      }
+    }
+  ]
+}

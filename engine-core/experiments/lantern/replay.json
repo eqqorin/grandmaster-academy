@@ -1,0 +1,24 @@
+{
+  "lantern-external": {
+    "pgn": "8c08df6e95e51045dc210f3bbf38a8e69d2e14b553fd75b41fdabe4f58a97042",
+    "games": 16,
+    "plies": 1680,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "lantern-parent": {
+    "pgn": "b865f961bcfe17a43342f5d04c9a64a3cb6b629ae8236d6add1cf4c03cb707cf",
+    "games": 24,
+    "plies": 3720,
+    "totals": [
+      10,
+      5,
+      9
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

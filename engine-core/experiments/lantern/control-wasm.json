@@ -1,0 +1,11 @@
+{
+  "label": "control",
+  "wasm": "8fe0377a6161e9b90ce909c3b52dc4d2a8b6362fac0b8e8627b6ac83a720d589",
+  "bytes": 1770084,
+  "native": "20e17ac60c13145d57367ea7d0715524649a22b65ea6b13b01cbe80d68de891b",
+  "keys": "621000b03af9bf5c82c3ff5921dd550ebe4faaa1186507b5da7001b40d66d7b2",
+  "start": 197281,
+  "kiwipete": 4085603,
+  "positions": 6913,
+  "checked": 20739
+}

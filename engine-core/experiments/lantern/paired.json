@@ -1,0 +1,68 @@
+{
+  "lantern-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 8,
+    "sign_two_sided": 0.0078125,
+    "total_points": 0.0,
+    "played_both_colors": [
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      8,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "lantern-parent": {
+    "won": 0,
+    "drawn": 11,
+    "lost": 1,
+    "sign_two_sided": 1,
+    "total_points": 11.5,
+    "played_both_colors": [
+      [
+        4,
+        2,
+        6
+      ],
+      [
+        6,
+        3,
+        3
+      ]
+    ],
+    "all_pairs": [
+      0,
+      1,
+      11,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      0,
+      1,
+      11,
+      0,
+      0
+    ]
+  }
+}

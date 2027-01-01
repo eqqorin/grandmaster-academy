@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Quiescence, capture history and the best chances in 16 games](lantern/README.md)
+
+The isolated quiescence change scored 9 wins, 5 draws and 10 losses internally. It lost all 16 games to full native Stockfish 19. The [branch archive](lantern/all-external.json) has **0 wins, 3 draws and 853 losses** across 428 pairs. Capture history gained three regular hits at 10,000 nodes and broke even at 60,000. The [ledger](lantern/ledger.json) adds 6,913 validated problems for **50,742,947 distinct synthetic exercises**. Keep the default. The next unused [opening](invasion/development.pgn) is offset 40.
+
 ### [Testing the mate search in games](rim/README.md)
 
 The combined mate search scored eight wins, eight draws and eight losses against its control. It lost all 16 games to native Stockfish 19. The [branch archive](rim/all-external.json) has **0 wins, 3 draws and 837 losses** across 420 pairs. The [puzzle count](invasion/count.json) stays at 50,736,034. Keep the default and test the quiescence change separately. The next unused [opening](invasion/development.pgn) is offset 20.

@@ -1,0 +1,515 @@
+{
+  "builds": [
+    "20e17ac60c13145d57367ea7d0715524649a22b65ea6b13b01cbe80d68de891b",
+    "a9da0b878781e5d4d627e83545cebb1d9b47a5a618c3b413985cc7d52fe4bd99"
+  ],
+  "cap": 1200000,
+  "cases": [
+    {
+      "game": 6,
+      "fen": "r2qk2r/1pp1bp1p/2n1pp2/p7/5Pb1/1QPP1N2/PP2B1PP/R1B1K2R b KQkq - 1 10",
+      "probes": {
+        "5": [
+          [
+            3993,
+            5,
+            "b6",
+            "10...b6 11. d4 a4 12. Qc2 Bf5"
+          ],
+          [
+            4385,
+            5,
+            "b6",
+            "10...b6 11. Be3 a4 12. Qc4 Qd7"
+          ]
+        ],
+        "6": [
+          [
+            9814,
+            6,
+            "b6",
+            "10...b6 11. Qa4 Qd7 12. Be3 O-O 13. O-O"
+          ],
+          [
+            9627,
+            6,
+            "Qc8",
+            "10...Qc8 11. d4 a4 12. Qd1 O-O 13. Be3"
+          ]
+        ],
+        "7": [
+          [
+            18887,
+            7,
+            "b6",
+            "10...b6 11. Be3 Rf8 12. a4 Qd5 13. Qxd5 exd5"
+          ],
+          [
+            14197,
+            7,
+            "Qc8",
+            "10...Qc8 11. Be3 a4 12. Qc2 a3 13. Rd1 axb2 14. Qxb2"
+          ]
+        ],
+        "8": [
+          [
+            47692,
+            8,
+            "Qc8",
+            "10...Qc8 11. Be3 a4 12. Qc2 a3 13. bxa3 Rxa3 14. O-O"
+          ],
+          [
+            30920,
+            8,
+            "Qc8",
+            "10...Qc8 11. Be3 a4 12. Qc2 a3 13. Rd1 axb2 14. Qxb2"
+          ]
+        ],
+        "9": [
+          [
+            68727,
+            9,
+            "Qc8",
+            "10...Qc8 11. Be3 a4 12. Qc2 Rf8 13. O-O a3 14. Rae1 axb2 15. Qxb2"
+          ],
+          [
+            57991,
+            9,
+            "Qc8",
+            "10...Qc8 11. Be3 O-O 12. Qc2 a4 13. Rd1 e5 14. d4 Bf5"
+          ]
+        ],
+        "10": [
+          [
+            238080,
+            10,
+            "b6",
+            "10...b6 11. Qc4 Qd7 12. Be3 Rg8 13. h3 Bf5 14. Nh4 Bg6 15. Nxg6 hxg6"
+          ],
+          [
+            166604,
+            10,
+            "b6",
+            "10...b6 11. Be3 O-O 12. Rd1 a4 13. Qc2 Qd5 14. h3 Bf5 15. a3"
+          ]
+        ],
+        "11": [
+          [
+            464699,
+            11,
+            "b6",
+            "10...b6 11. Be3 a4 12. Qc4 Qd7 13. h3 Bf5 14. Nh4 Na5 15. Qd4 Qxd4 16. Bxd4"
+          ],
+          [
+            435056,
+            11,
+            "b6",
+            "10...b6 11. Be3 a4 12. Qc4 Qd7 13. O-O O-O 14. h3 Bf5 15. Rae1 a3"
+          ]
+        ]
+      }
+    },
+    {
+      "game": 9,
+      "fen": "r2qk2r/pp3ppp/1np1b2n/4P3/2P1p3/NQ6/PP1B1PPP/R3KB1R w KQkq - 1 11",
+      "probes": {
+        "5": [
+          [
+            3143,
+            5,
+            "Bxh6",
+            "11. Bxh6 gxh6 12. Rd1 Qg5 13. Qg3"
+          ],
+          [
+            3144,
+            5,
+            "Bxh6",
+            "11. Bxh6 gxh6 12. Rd1 Qg5 13. Qg3"
+          ]
+        ],
+        "6": [
+          [
+            11261,
+            6,
+            "Bxh6",
+            "11. Bxh6 gxh6 12. Qe3 Na4 13. Rb1 Qh4"
+          ],
+          [
+            10983,
+            6,
+            "Bxh6",
+            "11. Bxh6 gxh6 12. Qe3 Na4 13. Rb1 Qh4"
+          ]
+        ],
+        "7": [
+          [
+            34152,
+            7,
+            "Bf4",
+            "11. Bf4 Ng4 12. Rd1 Qc7 13. Rd6 O-O 14. Be2"
+          ],
+          [
+            41785,
+            7,
+            "Bf4",
+            "11. Bf4 Nf5 12. Qc2 e3 13. fxe3 Qh4+ 14. g3 Qd8"
+          ]
+        ],
+        "8": [
+          [
+            69242,
+            8,
+            "Bf4",
+            "11. Bf4 Ng4 12. Rd1 Qc7 13. Rd6 Rd8 14. Qc2 Bf5"
+          ],
+          [
+            58626,
+            8,
+            "Bf4",
+            "11. Bf4 Ng4 12. Rd1 Qh4 13. Qg3 Qxg3 14. hxg3 Rd8 15. Rxd8+ Kxd8"
+          ]
+        ],
+        "9": [
+          [
+            100264,
+            9,
+            "Bf4",
+            "11. Bf4 Qh4 12. g3 Qh5 13. Rd1 Ng4 14. Bg2 O-O 15. Qc3"
+          ],
+          [
+            111968,
+            9,
+            "Bf4",
+            "11. Bf4 Nf5 12. Rd1 Qe7 13. Qc2 Rd8 14. Rxd8+ Qxd8 15. Qxe4 O-O"
+          ]
+        ],
+        "10": [
+          [
+            305423,
+            10,
+            "Rd1",
+            "11. Rd1 Qc7 12. Qe3 Ng4 13. Qxe4 Qxe5 14. Qxe5 Nxe5 15. Bc3 Nbd7"
+          ],
+          [
+            265400,
+            10,
+            "Bf4",
+            "11. Bf4 Qh4 12. g3 Qh5 13. Bg2 O-O 14. h3 e3 15. Bxe3 Rad8"
+          ]
+        ],
+        "11": [
+          [
+            555614,
+            11,
+            "Rd1",
+            "11. Rd1 Qh4 12. Qg3 Qxg3 13. hxg3 Ng4 14. Be2 Nxe5 15. Bc3 f6 16. b3"
+          ],
+          [
+            600570,
+            11,
+            "Bf4",
+            "11. Bf4 O-O 12. Rd1 Qh4 13. Qg3 Nf5 14. Qxh4 Nxh4 15. Rd4 Na4 16. Nc2 Nxb2 17. Rxe4"
+          ]
+        ]
+      }
+    },
+    {
+      "game": 10,
+      "fen": "r2qk1nr/pp3ppp/1np1b3/4P3/1bP1pB2/NQ6/PP1N1PPP/R3KB1R b KQkq - 1 9",
+      "probes": {
+        "5": [
+          [
+            27643,
+            5,
+            "Qe7",
+            "9...Qe7 10. Qg3 f5 11. Bg5 Qc7"
+          ],
+          [
+            20848,
+            5,
+            "a5",
+            "9...a5 10. Nc2 Bxd2+ 11. Bxd2 a4 12. Qb4"
+          ]
+        ],
+        "6": [
+          [
+            40860,
+            6,
+            "a5",
+            "9...a5 10. Rc1 Ne7 11. Qc2 Bxa3 12. bxa3"
+          ],
+          [
+            30647,
+            6,
+            "a5",
+            "9...a5 10. Qg3 g6 11. Rd1 Qd4 12. Nc2 Qxb2 13. Nxb4 axb4 14. Nxe4 Nxc4"
+          ]
+        ],
+        "7": [
+          [
+            121243,
+            7,
+            "Qh4",
+            "9...Qh4 10. Qxb4 Qxf4 11. c5 Nd7 12. Qxb7 Rb8"
+          ],
+          [
+            42212,
+            7,
+            "a5",
+            "9...a5 10. Qg3 g6 11. Rd1 Qd4 12. Nc2 Qxb2 13. Nxb4 axb4 14. Nxe4 Nxc4"
+          ]
+        ],
+        "8": [
+          [
+            186385,
+            8,
+            "Qe7",
+            "9...Qe7 10. O-O-O Bg4 11. f3 exf3 12. Nxf3 Rd8 13. Rxd8+ Kxd8"
+          ],
+          [
+            140217,
+            8,
+            "Qh4",
+            "9...Qh4 10. Qxb4 Qxf4 11. c5 Nd7 12. Nxe4 Qxe5 13. Rd1 Bxa2"
+          ]
+        ],
+        "9": [
+          [
+            308919,
+            9,
+            "Qe7",
+            "9...Qe7 10. Rd1 Rd8 11. Nc2 Ba5 12. Be2 f6 13. Ne3 Bb4"
+          ],
+          [
+            179752,
+            9,
+            "Qh4",
+            "9...Qh4 10. Qxb4 Qxf4 11. c5 Nd7 12. Nxe4 Qxe5 13. Bd3 O-O-O"
+          ]
+        ],
+        "10": [
+          [
+            451440,
+            10,
+            "Qe7",
+            "9...Qe7 10. Nc2 Bxd2+ 11. Bxd2 Rd8 12. Qg3 f6 13. Ne3 Nd7 14. Ba5 Nb6"
+          ],
+          [
+            484869,
+            10,
+            "Qe7",
+            "9...Qe7 10. Rd1 g5 11. Bxg5 Qxg5 12. Qxb4 Qxe5 13. Nc2 Rd8 14. Be2"
+          ]
+        ]
+      }
+    },
+    {
+      "game": 19,
+      "fen": "r2r2k1/1pq2ppp/2pp1b2/4p2n/1PPPPn2/5N1P/2Q1NPP1/1RBR2K1 b - - 8 20",
+      "probes": {
+        "5": [
+          [
+            17235,
+            5,
+            "Re8",
+            "20...Re8 21. b5 Nxe2+ 22. Qxe2 Nf4 23. Bxf4 exf4 24. bxc6 bxc6"
+          ],
+          [
+            20465,
+            5,
+            "Re8",
+            "20...Re8 21. b5 Nxe2+ 22. Qxe2 Nf4 23. Bxf4 exf4 24. bxc6 bxc6"
+          ]
+        ],
+        "6": [
+          [
+            20958,
+            6,
+            "Re8",
+            "20...Re8 21. b5 Nxe2+ 22. Qxe2 Nf4 23. Bxf4 exf4 24. bxc6 bxc6"
+          ],
+          [
+            24663,
+            6,
+            "Re8",
+            "20...Re8 21. b5 Nxe2+ 22. Qxe2 Nf4 23. Bxf4 exf4 24. bxc6 bxc6"
+          ]
+        ],
+        "7": [
+          [
+            59444,
+            7,
+            "Re8",
+            "20...Re8 21. b5 Nxe2+ 22. Qxe2 Nf4 23. Bxf4 exf4 24. Ra1"
+          ],
+          [
+            73035,
+            7,
+            "Re8",
+            "20...Re8 21. b5 Nxe2+ 22. Qxe2 Nf4 23. Bxf4 exf4 24. Ra1"
+          ]
+        ],
+        "8": [
+          [
+            96059,
+            8,
+            "Re8",
+            "20...Re8 21. b5 Qe7 22. Nxf4 Nxf4 23. bxc6 bxc6 24. Bxf4 exf4"
+          ],
+          [
+            99264,
+            8,
+            "Re8",
+            "20...Re8 21. b5 b6 22. Nxf4 Nxf4 23. bxc6 Qxc6 24. Bxf4 exf4"
+          ]
+        ],
+        "9": [
+          [
+            131539,
+            9,
+            "Re8",
+            "20...Re8 21. b5 cxb5 22. Rxb5 Ra1 23. Nxf4 Nxf4 24. Bxf4 Rxd1+ 25. Qxd1 exf4"
+          ],
+          [
+            128396,
+            9,
+            "Re8",
+            "20...Re8 21. b5 cxb5 22. Rxb5 Ra1 23. Nxf4 Nxf4 24. Bxf4 Rxd1+ 25. Qxd1 exf4"
+          ]
+        ],
+        "10": [
+          [
+            166263,
+            10,
+            "Re8",
+            "20...Re8 21. b5 cxb5 22. Rxb5 Ra1 23. Nxf4 Nxf4 24. Bxf4 Rxd1+ 25. Qxd1 exf4"
+          ],
+          [
+            174256,
+            10,
+            "Re8",
+            "20...Re8 21. b5 cxb5 22. Rxb5 Ra1 23. Nxf4 Nxf4 24. Bxf4 Rxd1+ 25. Qxd1 exf4"
+          ]
+        ],
+        "11": [
+          [
+            392378,
+            11,
+            "Re8",
+            "20...Re8 21. b5 Nxe2+ 22. Qxe2 Nf4 23. Bxf4 exf4 24. Ra1 Rxa1 25. Rxa1 Qe7 26. Re1"
+          ],
+          [
+            329681,
+            11,
+            "Re8",
+            "20...Re8 21. b5 cxb5 22. Nxf4 Nxf4 23. Bxf4 exf4 24. Rxb5 Ra5 25. Rdb1 Rxb5 26. Rxb5"
+          ]
+        ]
+      }
+    },
+    {
+      "game": 23,
+      "fen": "r1bqk2r/pppp2pp/4pn2/4N1B1/4P3/2P5/P1P2PPP/R2QK2R b KQkq - 1 9",
+      "probes": {
+        "5": [
+          [
+            9038,
+            5,
+            "d5",
+            "9...d5 10. exd5 Qxd5 11. Bxf6 gxf6 12. Qxd5 exd5"
+          ],
+          [
+            8926,
+            5,
+            "d5",
+            "9...d5 10. exd5 Qxd5 11. Bxf6 gxf6 12. Qxd5 exd5"
+          ]
+        ],
+        "6": [
+          [
+            20080,
+            6,
+            "d5",
+            "9...d5 10. O-O Rf8 11. exd5 exd5 12. Re1"
+          ],
+          [
+            19773,
+            6,
+            "d5",
+            "9...d5 10. O-O Rf8 11. exd5 exd5 12. Re1"
+          ]
+        ],
+        "7": [
+          [
+            25198,
+            7,
+            "d5",
+            "9...d5 10. exd5 Qxd5 11. Bxf6 Qe4+ 12. Qe2 Qxe2+ 13. Kxe2 gxf6"
+          ],
+          [
+            24926,
+            7,
+            "d5",
+            "9...d5 10. exd5 Qxd5 11. Bxf6 Qe4+ 12. Qe2 Qxe2+ 13. Kxe2 gxf6"
+          ]
+        ],
+        "8": [
+          [
+            51506,
+            8,
+            "Rf8",
+            "9...Rf8 10. Ng4 Qe7 11. Nxf6+ gxf6 12. Bh6 Rf7 13. O-O Qd6"
+          ],
+          [
+            51177,
+            8,
+            "Rf8",
+            "9...Rf8 10. Ng4 Qe7 11. Nxf6+ gxf6 12. Bh6 Rf7 13. O-O Qd6"
+          ]
+        ],
+        "9": [
+          [
+            178207,
+            9,
+            "d6",
+            "9...d6 10. Ng4 Rf8 11. O-O Bd7 12. Nxf6+ gxf6 13. Be3 Bc6 14. Qh5+ Rf7"
+          ],
+          [
+            110047,
+            9,
+            "d6",
+            "9...d6 10. Ng4 e5 11. Nxf6+ gxf6 12. Be3 Rg8 13. O-O Bg4 14. Qd5"
+          ]
+        ],
+        "10": [
+          [
+            286924,
+            10,
+            "d5",
+            "9...d5 10. Ng4 h5 11. Nxf6+ gxf6 12. Bh4 Qe7 13. Qf3 Rf8 14. e5 fxe5 15. Qxh5+ Qf7 16. Qxe5"
+          ],
+          [
+            157515,
+            10,
+            "h6",
+            "9...h6 10. Bxf6 Qxf6 11. Qh5+ g6 12. Nxg6 Qxc3+ 13. Ke2 Rg8 14. Qxh6 Qxc2+ 15. Kf3 Qd3+ 16. Kf4"
+          ]
+        ],
+        "11": [
+          [
+            379842,
+            11,
+            "d5",
+            "9...d5 10. Ng4 h5 11. Nxf6+ gxf6 12. Bh4 Qe7 13. Qf3 Rf8 14. e5 fxe5 15. Qxh5+ Qf7 16. Qxe5"
+          ],
+          [
+            269406,
+            11,
+            "h6",
+            "9...h6 10. Ng6 Rg8 11. Bh4 Kf7 12. Ne5+ Ke8 13. Ng4 g5 14. e5 Nxg4 15. Qxg4"
+          ]
+        ]
+      }
+    }
+  ]
+}

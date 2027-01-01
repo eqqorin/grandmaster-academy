@@ -1,0 +1,113 @@
+{
+  "binary": "a9da0b878781e5d4d627e83545cebb1d9b47a5a618c3b413985cc7d52fe4bd99",
+  "source": "b7ad63c67ba1465a572d7106a7f3ef04bfbca4a5a8df015c1807ac92985c0bd5",
+  "patch": "59400bb4eaf734707c8cec0b820634df9b0b7c3c051fdb682fbbc7913dc9bd09",
+  "earlier": "433eb1b05c8260683f761a3247302d3912d39fdfaddfd500710a7131808b5aea",
+  "rows": [
+    [
+      [
+        {
+          "requested": 188288,
+          "used": 188288,
+          "depth": 10,
+          "choice": "b6",
+          "score": -43,
+          "pv": "10...b6 11. Be3 O-O 12. Rd1 a4 13. Qc2 Qd5 14. h3"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "b6",
+          "score": -38,
+          "pv": "10...b6 11. Be3 a4 12. Qc4 Qd7 13. O-O O-O 14. h3"
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "requested": 95360,
+          "used": 95360,
+          "depth": 8,
+          "choice": "Bf4",
+          "score": 31,
+          "pv": "11. Bf4 Ng4 12. Rd1 Qh4 13. Qg3 Qxg3 14. hxg3 Rd8"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 10,
+          "choice": "Bf4",
+          "score": 24,
+          "pv": "11. Bf4 Qh4 12. g3 Qh5 13. Bg2 O-O 14. h3 e3"
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "requested": 47616,
+          "used": 47616,
+          "depth": 7,
+          "choice": "a5",
+          "score": 0,
+          "pv": "9...a5 10. Qg3 g6 11. Rd1 Qd4 12. Nc2 Qxb2 13. Nxb4"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 10,
+          "choice": "Qe7",
+          "score": -11,
+          "pv": "9...Qe7 10. Rd1 g5 11. Bxg5 Qxg5 12. Qxb4 Qxe5 13. Nc2"
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "requested": 220224,
+          "used": 220224,
+          "depth": 10,
+          "choice": "Re8",
+          "score": 7,
+          "pv": "20...Re8 21. b5 cxb5 22. Rxb5 Ra1 23. Nxf4 Nxf4 24. Bxf4"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "Re8",
+          "score": 1,
+          "pv": "20...Re8 21. b5 cxb5 22. Nxf4 Nxf4 23. Bxf4 exf4 24. Rxb5"
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "requested": 147136,
+          "used": 147136,
+          "depth": 9,
+          "choice": "d6",
+          "score": -79,
+          "pv": "9...d6 10. Ng4 e5 11. Nxf6+ gxf6 12. Be3 Rg8 13. O-O"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "h6",
+          "score": -62,
+          "pv": "9...h6 10. Ng6 Rg8 11. Bh4 Kf7 12. Ne5+ Ke8 13. Ng4"
+        }
+      ],
+      []
+    ]
+  ]
+}
