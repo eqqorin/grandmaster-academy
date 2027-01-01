@@ -17,9 +17,16 @@ jobs:
       - run: |
           python3 -m pip install chess==1.11.2 zstandard==0.23.0
           cargo build --release --manifest-path engine-core/Cargo.toml --bin uci
+          mkdir -p study
+          curl --fail --location --retry 3 https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-ubuntu-24.04-avx2.tar -o "$RUNNER_TEMP/sf.tar"
+          tar -xf "$RUNNER_TEMP/sf.tar" -C "$RUNNER_TEMP" stockfish/stockfish-ubuntu-24.04-avx2
+          install -m 755 "$RUNNER_TEMP/stockfish/stockfish-ubuntu-24.04-avx2" study/stockfish
           python3 -u engine-core/scripts/human_games.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: human-games
-          path: study/
+          path: |
+            study/*.json
+            study/*.pgn
+            study/*.rs
