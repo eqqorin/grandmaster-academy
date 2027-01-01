@@ -2,6 +2,10 @@
 
 ## December 31, 2026
 
+### [Sacrifices against the king’s pawn cover](pawn_cover/README.md)
+
+Crownforge now finds 11...Rc8 at all 16 tested node limits. Restricting the extra search to an intact three-pawn shield avoided two new errors in the [7,533-position rerun](pawn_cover/intact_wide.json). The [two games from move one](pawn_cover/intact_games.pgn) still ended in losses against Stockfish 19. The [Bratko–Kopec benchmark](pawn_cover/benchmark.json) and [rechecks](pawn_cover/benchmark_review.json) identify missed pawn breaks and a knight tactic.
+
 ### [Knight discoveries and the first legal reply](knight_checks/README.md)
 
 The default build stopped generating moves once it found a legal reply in searches that only need one. It preserved all 1,279 search results. The optional opening build recovered 14.Ng3+ at 10,000 nodes. Stockfish 19 won all [four games from move one](knight_checks/repeat.pgn). The largest recorded miss was 11...g5 in game two.

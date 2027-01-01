@@ -11,7 +11,7 @@ from sample import group, board, key
 from research import read, write, configure, digest, result, grade, STOCKFISH
 
 
-def scan(pool, paths, jobs):
+def scan(pool, paths, jobs, name="wide"):
     excluded={key(chess.Board(r['fen'])) for f in ('positions','played') for r in read(f)}
     cases=[]
     for r in pool:
@@ -55,7 +55,7 @@ def scan(pool, paths, jobs):
         if changed or r['move'] in (v['move'],w['move']):
             keep.append(dict(source=r,**s))
     print(sum(v['move'] for v in counts.values()),'changed',len(keep),'retained',flush=True)
-    write('wide',dict(sha256=list(map(digest,paths)),nodes=10000,counts=counts,
+    write(name,dict(sha256=list(map(digest,paths)),nodes=10000,counts=counts,
                       full_sha256=manifest.hexdigest(),records=keep))
 
 
@@ -87,4 +87,5 @@ if __name__=='__main__':
     if sys.argv[1]=='grade':
         assess(Path(sys.argv[2]).resolve())
     else:
-        scan(json.loads(Path(sys.argv[1]).read_text()),[Path(x).resolve() for x in sys.argv[2:4]],int(sys.argv[4]))
+        scan(json.loads(Path(sys.argv[1]).read_text()),[Path(x).resolve() for x in sys.argv[2:4]],int(sys.argv[4]),
+             sys.argv[5] if len(sys.argv)>5 else 'wide')
