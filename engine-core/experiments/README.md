@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Rook endings and winning captures](rookhold/README.md)
+
+The draw trial lost all 24 games against full native Stockfish 19 and scored 20/40 against the integrated control. [42 series](rookhold/all-external.json) now cover **0 wins, 3 draws and 749 losses** across 376 paired openings. The [new defenses](rookhold/keys.json) bring the total to **50,735,783 distinct synthetic puzzles**. A separate winning-capture rule recovered seven answers in cold search. Keep both prototypes offline. Next unused offset 32 in the [new book](rookhold/development.pgn).
+
 ### [Capture ordering and promotion defense](pawnfilter/README.md)
 
 Crownforge drew [round 193](pawnfilter/pawnfilter-external.pgn#L289) against native Stockfish 19. The candidate scored 0.5/24 externally and 21.5/40 against firstpass. Keep the control. The [archive](pawnfilter/all-external.json) has **0 wins, 3 draws and 725 losses** across 364 pairs. The [new set](pawnfilter/keys.json) adds 9,417,686 verified defenses for **42,047,502 unique synthetic puzzles**. Next opening offset 216.

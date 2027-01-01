@@ -1,0 +1,81 @@
+{
+  "inputs": "79b2900ef8ec56f5c3699e22981b6f2c5de7cb21ff328206f63814718b6b9a7b",
+  "tool": "aced5a34e685f5f5ac473d60879efb87a8254a3615bc9c4f2be15a31baa89128",
+  "moves": "8a7a83038a115f42e9819c25728e612ca8534c416019c9d5e58a2e7e83636464",
+  "total": {
+    "n": 2716174,
+    "base": 884225,
+    "candidate": 890421,
+    "gain": 6196,
+    "loss": 0,
+    "changes": 6196
+  },
+  "groups": {
+    "r-2-capture": {
+      "n": 87016,
+      "base": 76022,
+      "candidate": 76022,
+      "gain": 0,
+      "loss": 0,
+      "changes": 0
+    },
+    "r-2-king": {
+      "n": 15223,
+      "base": 2955,
+      "candidate": 2955,
+      "gain": 0,
+      "loss": 0,
+      "changes": 0
+    },
+    "r-2-quiet": {
+      "n": 592852,
+      "base": 123781,
+      "candidate": 123781,
+      "gain": 0,
+      "loss": 0,
+      "changes": 0
+    },
+    "r-4-capture": {
+      "n": 561775,
+      "base": 556768,
+      "candidate": 561685,
+      "gain": 4917,
+      "loss": 0,
+      "changes": 4917
+    },
+    "r-4-king": {
+      "n": 88278,
+      "base": 6109,
+      "candidate": 7388,
+      "gain": 1279,
+      "loss": 0,
+      "changes": 1279
+    },
+    "r-4-quiet": {
+      "n": 1371030,
+      "base": 118590,
+      "candidate": 118590,
+      "gain": 0,
+      "loss": 0,
+      "changes": 0
+    }
+  },
+  "examples": {
+    "r-4-capture": {
+      "key": "0308310a04303031040a",
+      "fen": "8/rP6/8/8/8/8/P1K5/4k3 b - - 0 1",
+      "wdl": 2,
+      "best": "Rxb7",
+      "before": "Rxa2+",
+      "after": "Rxb7"
+    },
+    "r-4-king": {
+      "key": "0308321900020008040f",
+      "fen": "8/2P5/8/8/1K6/8/P7/k1r5 b - - 0 1",
+      "wdl": 2,
+      "best": "Kxa2",
+      "before": "Rxc7",
+      "after": "Kxa2"
+    }
+  }
+}

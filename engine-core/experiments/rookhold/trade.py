@@ -22,6 +22,9 @@ def flags(w):
     solver=change(solver,'!pass && state[i]==draw','!pass && state[i]==black')
     solver=change(solver,'draw flags','rook win flags')
     solver=change(solver,'if (argc!=5)','if (argc!=3)')
+    # KxQ can leave an undefended rook or a stalemated king.
+    solver=change(solver,'if (!covered && (king[b]&bit(q))) return black;',
+                  'if (!covered && (king[b]&bit(q))) return no_pawn(w,q,r);')
     (w/'generate.cpp').write_text(solver)
     audit=(HERE/'validate.cpp').read_text()
     audit=change(audit,'known+=v==2;', 'known+=v==(i%2 ? 4u : 0u);')

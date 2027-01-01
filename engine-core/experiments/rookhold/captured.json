@@ -1,0 +1,122 @@
+{
+  "keys": {
+    "total": {
+      "n": 2058,
+      "parent": 1927,
+      "capture": 1929,
+      "gain": 2,
+      "loss": 0,
+      "changes": 2
+    },
+    "changes": [
+      {
+        "key": "031d301b183535300410",
+        "fen": "8/P4r2/8/8/k2K1P2/8/8/8 b - - 0 1",
+        "group": "r-4-capture",
+        "best": "Rxa7",
+        "before": "Rd7+",
+        "after": "Rxa7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031f312f301230310412",
+        "fen": "8/kP6/7K/8/7P/2r5/8/8 b - - 0 1",
+        "group": "r-4-king",
+        "best": "Kxb7",
+        "before": "Rc2",
+        "after": "Kxb7",
+        "wdl": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "reserve": {
+    "total": {
+      "n": 768,
+      "parent": 667,
+      "capture": 669,
+      "gain": 2,
+      "loss": 0,
+      "changes": 2
+    },
+    "changes": [
+      {
+        "key": "03173125213333310415",
+        "fen": "8/1P1r4/8/1k3K2/8/7P/8/8 b - - 0 1",
+        "group": "r-4-capture",
+        "best": "Rxb7",
+        "before": "Rf7+",
+        "after": "Rxb7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031f321e292b29320414",
+        "fen": "8/2P5/1k1r4/8/6KP/8/8/8 b - - 0 1",
+        "group": "r-4-king",
+        "best": "Kxc7",
+        "before": "Rd4+",
+        "after": "Kxc7",
+        "wdl": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "fresh": {
+    "total": {
+      "n": 768,
+      "parent": 683,
+      "capture": 686,
+      "gain": 3,
+      "loss": 0,
+      "changes": 3
+    },
+    "changes": [
+      {
+        "key": "0313321c17333332040f",
+        "fen": "8/2Pr4/8/8/4K3/3P3k/8/8 b - - 0 1",
+        "group": "r-4-capture",
+        "best": "Rxc7",
+        "before": "Re7+",
+        "after": "Rxc7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031f322f2a3b2a320416",
+        "fen": "3r4/2P5/2k4K/8/7P/8/8/8 b - - 0 1",
+        "group": "r-4-king",
+        "best": "Kxc7",
+        "before": "Rd6+",
+        "after": "Kxc7",
+        "wdl": [
+          0,
+          2
+        ]
+      },
+      {
+        "key": "031f3027380c38300410",
+        "fen": "k7/P7/8/7K/7P/8/4r3/8 b - - 0 1",
+        "group": "r-4-king",
+        "best": "Kxa7",
+        "before": "Rg2",
+        "after": "Kxa7",
+        "wdl": [
+          0,
+          2
+        ]
+      }
+    ]
+  }
+}
