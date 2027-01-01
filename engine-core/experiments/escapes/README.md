@@ -95,6 +95,21 @@ A [recount of the external games](archive.json) includes 14 sets of per-move log
 
 Five of the six zero-search moves took at least twice the requested time. The other took 158.36 ms. Four events predate this trial. Timing alone does not identify the cause. Most losses occurred in games with no detected zero-search move, so a fallback fix by itself would leave a large playing strength gap.
 
+## A different move when the clock has expired
+
+This [follow-up](emergency.rs) was developed after the games. It runs only in a scratch copy. It replaces the initial root choice before the first iteration. The original quick check for legal moves deeper in the tree is unchanged. For each legal move the trial estimates material won, including promotion value, minus the opponent's potential gain from exchanges on the destination. Checks, retreats of threatened pieces and captures break ties in that order. The extra work applies at the root even if time remains. Its effect on elapsed time needs a fresh test.
+
+The [native test driver](budget.rs) calls the search with zero milliseconds, requiring a legal one-move suggestion with zero depth and nodes. It also calls the previous first-legal policy directly. All six original choices were reproduced using the recorded boards and the same reversible history as the UCI driver. Every [result](fallback-results.json) is a diagnostic. The reliability requirement still fails on zero-node responses.
+
+| Reused exercise set | Original correct | Trial correct | Newly correct | Newly wrong |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary, 1,279 positions | 94 | 517 | 450 | 27 |
+| Exact endgames, 1,810 positions | 301 | 778 | 491 | 14 |
+
+In the [six recorded cases](fallback.json), Stockfish evaluated each distinct choice at a requested 240,000 nodes with the game history restored. It favored four trial choices and scored two the same. The new choices include 14.cxd5 and 17…Nxf6 in the two most recent failures. In the two older positions with a forced mate against Crownforge, the mate scores were unchanged. All choices, including the 41 puzzle regressions, are recorded. No new games or unique exercises were added.
+
+The scratch build passed 68 Rust tests and Clippy with warnings denied. At normal budgets the recorded choices matched the combined trial across all 1,279 ordinary exercises at both 10,000 and 20,000 nodes, and on the rook drills at 500 and 4,000 nodes. WebAssembly and native agreed on all 1,279 ordinary positions at 10,000 nodes. Depth-four perft passed. The initial choice now costs more work and no new time-controlled match has tested its effect on reliability.
+
 ## Fresh development openings
 
 [256 new synthetic openings](development.pgn) passed the [two-stage screen](book.json) from 742 proposals. Each starts after 16 plies. The 24,000- and 96,000-node checks both required a White evaluation within ±35 cp. The second screen ranged from −33 to +35 cp, with a mean of +2.79 cp. The [audit](book-check.json) checks 512 distinct positions at plies eight and sixteen against seven prior books. Offsets 0–255 in this book are unused. They add zero to the exercise count. Any eventual confirmation of strength will need separate preregistration and independent replication on fresh openings.
@@ -117,6 +132,7 @@ python3 "$H/outcomes.py" "$H" "$TB" | cmp - "$H/outcomes.json"
 python3 "$H/recovery.py" "$H" "$REF" "$Y/audit"
 for f in matches verified series reliability; do cmp "$H/$f.json" "$Y/audit/$f.json"; done
 python3 "$H/archive.py" "$REF" | cmp - "$H/archive.json"
+python3 "$H/fallback.py" --audit | cmp - "$H/fallback-results.json"
 python3 "$H/expired.py" "$H" --audit | cmp - "$H/expired.json"
 node "$H/../races/replay.mjs" --escapes | cmp - "$H/replay.json"
 node "$H/../races/tactics.mjs" --escapes | cmp - "$H/tactics.json"
@@ -145,4 +161,21 @@ python3 "$H/revalue.py" "$Y" "$REF" | cmp - "$H/costs.json"
 python3 "$H/future.py" "$Y/newbook" --generate "$REF"
 cmp "$Y/newbook/development.pgn" "$H/development.pgn"
 cmp "$Y/newbook/book.json" "$H/book.json"
+```
+
+To build the emergency trial after the combined build and check both expired and regular searches, run the following in the same environment. The first command requires a fresh `$Y/emergency` directory path. The regular comparison allows only the executable digest to change.
+
+```bash
+bash "$H/emergency.sh" "$Y"
+python3 "$H/fallback.py" "$Y" "$REF" | cmp - "$H/fallback.json"
+python3 "$H/fallback.py" --audit | cmp - "$H/fallback-results.json"
+python3 "$H/../lifts/screen.py" "$Y/emergency/target/release/uci" > "$Y/bench-emergency.json"
+python3 - "$H" "$Y" <<'PY'
+from pathlib import Path
+import sys, json
+h,y=map(Path,sys.argv[1:])
+expected=json.loads((h/'bench-both.json').read_text())
+expected['engine']=json.loads((h/'fallback.json').read_text())['uci']
+assert expected == json.loads((y/'bench-emergency.json').read_text())
+PY
 ```

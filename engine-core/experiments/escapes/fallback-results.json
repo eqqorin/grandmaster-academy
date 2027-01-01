@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "log": "escape-external.jsonl",
+      "round": 209,
+      "ply": 27,
+      "old": "a3",
+      "trial": "cxd5",
+      "original_score": -179,
+      "trial_score": -32
+    },
+    {
+      "log": "escape-external.jsonl",
+      "round": 214,
+      "ply": 34,
+      "old": "b3",
+      "trial": "Nxf6",
+      "original_score": -854,
+      "trial_score": -184
+    },
+    {
+      "log": "horizon-external.jsonl",
+      "round": 103,
+      "ply": 70,
+      "old": "h5",
+      "trial": "bxc6",
+      "original_score": -767,
+      "trial_score": -641
+    },
+    {
+      "log": "horizon-external.jsonl",
+      "round": 103,
+      "ply": 88,
+      "old": "d4",
+      "trial": "Bd3",
+      "original_score": -1370,
+      "trial_score": -1361
+    },
+    {
+      "log": "visit-external.jsonl",
+      "round": 75,
+      "ply": 81,
+      "old": "c3",
+      "trial": "Nxb5",
+      "original_score": -4998,
+      "trial_score": -4998
+    },
+    {
+      "log": "scout-external.jsonl",
+      "round": 7,
+      "ply": 99,
+      "old": "g3",
+      "trial": "g3",
+      "original_score": -4993,
+      "trial_score": -4993
+    }
+  ],
+  "ordinary": {
+    "positions": 1279,
+    "original": 94,
+    "trial": 517,
+    "gained": 450,
+    "lost": 27,
+    "changed": 1043
+  },
+  "exact": {
+    "positions": 1810,
+    "original": 301,
+    "trial": 778,
+    "gained": 491,
+    "lost": 14,
+    "changed": 927
+  }
+}

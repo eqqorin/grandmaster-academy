@@ -4,7 +4,7 @@
 
 ### [Defending a threatened piece](escapes/README.md)
 
-The combined trial scored 23/40 against default Crownforge and 22½/40 against the previous trial. It lost all 32 games to native Stockfish 19. Two moves with no search [failed the reliability check](escapes/reliability.json). Both [fallback choices](escapes/expired.json) were reproduced. No deployment. The [416 games across builds](escapes/series.json) contain 0 wins, 2 draws and 414 losses. [3,950,382 new exercises](escapes/keys.json) bring the distinct synthetic total to 20,618,080. The continuation book is exhausted. The [new development book](escapes/development.pgn) starts at offset 0 and has 256 openings.
+The combined trial scored 23/40 against default Crownforge and 22½/40 against the previous trial. It lost all 32 games to native Stockfish 19. Two moves with no search [failed the reliability check](escapes/reliability.json). Both [fallback choices](escapes/expired.json) were reproduced. A [follow-up trial](escapes/fallback-results.json) improved emergency decisions with zero time but did not resolve the missed searches. No deployment. The [416 games across builds](escapes/series.json) contain 0 wins, 2 draws and 414 losses. [3,950,382 new exercises](escapes/keys.json) bring the distinct synthetic total to 20,618,080. The continuation book is exhausted. The [new development book](escapes/development.pgn) starts at offset 0 and has 256 openings.
 
 ## December 31, 2026
 
