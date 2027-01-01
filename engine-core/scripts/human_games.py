@@ -157,14 +157,16 @@ def test():
 
 if __name__ == "__main__":
     test()
-    if "--test" not in sys.argv:
+    if "--match" in sys.argv:
+        match()
+    elif "--test" not in sys.argv:
         import zstandard
         OUT.mkdir(exist_ok=True)
         if (OUT/"games.pgn").exists():
             raise FileExistsError("Archive prior games before repeating")
         with urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "GM-Academy-Crownforge-Research/1.0", "Accept-Encoding": "identity"}), timeout=90) as response:
             stream = io.BufferedReader(response)
-            print(response.status, response.headers.get("Content-Type"), stream.peek(8)[:8].hex())
+            print(response.status, response.headers.get("Content-Type"), stream.peek(8)[:8].hex(), response.url)
             if stream.peek(8).startswith(b"[Event "):
                 weights, stats, counts = train(io.TextIOWrapper(stream))
             else:
@@ -174,4 +176,5 @@ if __name__ == "__main__":
         (OUT/"training.json").write_text(json.dumps(dict(url=URL, stats=stats,
                                                        weights=weights, counts=counts)))
         build(weights)
-        match()
+        if "--train" not in sys.argv:
+            match()
