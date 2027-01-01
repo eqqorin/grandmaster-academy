@@ -89,6 +89,25 @@ impl Network {
         self.forward(&self.root(board).0[board.side])
     }
 
+    /// The starter network only seeds quiet moves at the root. Share the
+    /// parent transform while keeping siblings independent, including castles.
+    pub(crate) fn quiet_scores(&self, b: &Board, mut emit: impl FnMut(Move, i32)) {
+        let root = self.root(b);
+        b.pseudo_moves(|mv| {
+            if mv.promote != 0 || crate::search::victim(b, mv).is_some() {
+                return;
+            }
+            let mut child = *b;
+            let mut acc = root;
+            let _ = child.apply_move(mv, |color, kind, sq, add| {
+                self.change(&mut acc, color, kind, sq, add)
+            });
+            if !child.checked(b.side) {
+                emit(mv, self.forward(&acc.0[child.side]));
+            }
+        });
+    }
+
     fn root(&self, b: &Board) -> Accumulator {
         let mut acc = Accumulator([self.bias; 2]);
         for (color, side) in b.pieces.iter().enumerate() {
@@ -317,6 +336,9 @@ impl<'a> Stack<'a> {
     }
     #[inline]
     pub(crate) fn make_move(&mut self, b: &mut Board, mv: Move) -> Undo {
+        if self.net.is_none() {
+            return b.make_move(mv);
+        }
         self.push();
         b.apply_move(mv, |color, kind, sq, add| self.change(color, kind, sq, add))
     }
@@ -343,6 +365,33 @@ mod tests {
         n.hidden[0].fill(1);
         n.output[0] = 80;
         n
+    }
+
+    #[test]
+    fn quiet_root_deltas_match_all_legal_rebuilds() -> Result<(), &'static str> {
+        let net = synthetic();
+        for fen in [
+            "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+            "r3k2r/8/8/8/8/8/8/R3K2R b KQkq -",
+            "1r2k3/P7/8/3pP3/8/8/8/4K3 w - d6",
+            "4k3/8/8/8/1b6/8/8/2B1K3 w - -",
+        ] {
+            let mut board = Board::from_fen(fen)?;
+            let root = board;
+            let mut expected = vec![];
+            board.legal_moves(|mv| {
+                if mv.promote == 0 && crate::search::victim(&root, mv).is_none() {
+                    let mut child = root;
+                    let _ = child.make_move(mv);
+                    expected.push((mv.code(), net.evaluate(&child)));
+                }
+            });
+            let mut got = vec![];
+            net.quiet_scores(&board, |mv, score| got.push((mv.code(), score)));
+            assert_eq!(got, expected, "{fen}");
+            assert_eq!(board, root);
+        }
+        Ok(())
     }
 
     fn walk(b: &mut Board, stack: &mut Stack, depth: usize) {

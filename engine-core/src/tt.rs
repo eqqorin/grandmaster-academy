@@ -135,21 +135,55 @@ extern "C" {
     fn claim() -> u32;
 }
 
+// A worker can retain one allocation between requests. Taking ownership
+// keeps simultaneous and nested searches isolated. No slot locks or new
+// shared memory are required. The high byte is private to local tables.
+type Storage = (Box<[Slot]>, u8);
+thread_local! {
+    static SPARE: std::cell::Cell<Option<Storage>> = const { std::cell::Cell::new(None) };
+}
+
 pub(crate) enum TranspositionTable {
-    Local(Box<[Slot]>),
+    Local(Box<[Slot]>, u8),
     #[cfg(target_arch = "wasm32")]
     Shared,
 }
 pub(crate) use TranspositionTable as Table;
 
+impl Drop for TranspositionTable {
+    fn drop(&mut self) {
+        match self {
+            Self::Local(slots, tag) => {
+                let _ = SPARE.try_with(|spare| spare.set(Some((std::mem::take(slots), *tag))));
+            }
+            #[cfg(target_arch = "wasm32")]
+            Self::Shared => {}
+        }
+    }
+}
+
 impl TranspositionTable {
     pub(crate) fn new() -> Self {
-        Self::Local((0..COUNT).map(|_| Slot::empty()).collect())
+        if let Ok(Some((mut slots, previous))) = SPARE.try_with(std::cell::Cell::take) {
+            let tag = previous.wrapping_add(1);
+            if tag == 0 {
+                // The next tag would alias the oldest entries.
+                slots.fill_with(Slot::empty);
+            }
+            return Self::Local(slots, tag);
+        }
+        Self::Local((0..COUNT).map(|_| Slot::empty()).collect(), 0)
     }
 
     pub(crate) fn probe(&self, key: u64) -> Option<TTEntry> {
         let data = match self {
-            Self::Local(slots) => slots[key as usize & (COUNT - 1)].probe(key),
+            Self::Local(slots, tag) => {
+                let data = slots[key as usize & (COUNT - 1)].probe(key);
+                if (data >> 56) as u8 != *tag {
+                    return None;
+                }
+                data
+            }
             #[cfg(target_arch = "wasm32")]
             Self::Shared => unsafe { tt_read(key) },
         };
@@ -159,7 +193,10 @@ impl TranspositionTable {
     pub(crate) fn store(&self, entry: TTEntry) {
         let key = entry.zobrist_key;
         match self {
-            Self::Local(slots) => slots[key as usize & (COUNT - 1)].store(key, entry.pack()),
+            Self::Local(slots, tag) => {
+                let data = entry.pack() | (u64::from(*tag) << 56);
+                slots[key as usize & (COUNT - 1)].store(key, data);
+            }
             #[cfg(target_arch = "wasm32")]
             Self::Shared => unsafe { tt_write(key, entry.pack()) },
         }
@@ -167,7 +204,7 @@ impl TranspositionTable {
 
     pub(crate) fn claim_nodes(&self) -> u32 {
         match self {
-            Self::Local(_) => 64,
+            Self::Local(..) => 64,
             #[cfg(target_arch = "wasm32")]
             Self::Shared => unsafe { claim() },
         }
@@ -215,6 +252,44 @@ mod tests {
             let b = Board::from_fen(&format!("{layout} w - -")).unwrap();
             assert_ne!(a.key, b.key);
             assert_eq!(a.repetition_key() != b.repetition_key(), legal);
+        }
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn recycled_tables_isolate_searches_and_clear_on_tag_wrap() {
+        SPARE.with(|spare| spare.set(None));
+        let entry = TTEntry {
+            zobrist_key: 19,
+            depth: 23,
+            halfmove: 99,
+            ..TTEntry::default()
+        };
+        let first = Table::new();
+        first.store(entry);
+        first.store(TTEntry {
+            zobrist_key: 20,
+            ..entry
+        });
+        let Table::Local(a, _) = &first;
+        let ptr = a.as_ptr();
+        {
+            let other = Table::new();
+            assert!(other.probe(19).is_none());
+            assert!(first.probe(19).is_some());
+        }
+        drop(first);
+        for i in 1..=256 {
+            let fresh = Table::new();
+            let Table::Local(b, tag) = &fresh;
+            assert_eq!(ptr, b.as_ptr());
+            assert_eq!(*tag, i as u8);
+            assert!(fresh.probe(19).is_none() && fresh.probe(20).is_none());
+            fresh.store(TTEntry { depth: 1, ..entry });
+            assert_eq!(
+                fresh.probe(19).map(|e| (e.depth, e.halfmove)),
+                Some((1, 99))
+            );
         }
     }
 

@@ -271,11 +271,11 @@ fn activity_with(
         }
         let mut pressure = 0;
         let mut attackers = 0;
-        for kind in N..=K {
+        // Pass a constant piece type at each call. This lets the hot
+        // evaluation omit unrelated attack masks and feature branches.
+        let mut score_piece = |kind: usize| {
             let mut pieces = us[kind];
-            if kind != K {
-                emit(MATERIAL + kind, s * pieces.count_ones() as i32);
-            }
+            emit(MATERIAL + kind, s * pieces.count_ones() as i32);
             phase += PHASE[kind] * pieces.count_ones() as i32;
             let mut mobility = 0;
             let mut hits = 0;
@@ -283,9 +283,6 @@ fn activity_with(
                 let sq = pop(&mut pieces);
                 let rel = relative(sq, c);
                 emit(pst(kind, rel ^ 56), s);
-                if kind == K {
-                    continue;
-                }
                 let mask = attacks(kind, sq, occ);
                 record(c, kind, mask);
                 let destinations = (mask & safe).count_ones() as i32;
@@ -313,12 +310,15 @@ fn activity_with(
                     }
                 }
             }
-            if kind != K {
-                emit(MOBILITY + kind - N, s * mobility);
-                emit(RING + kind - N, s * hits);
-                pressure += hits * [2, 2, 3, 5][kind - N];
-            }
-        }
+            emit(MOBILITY + kind - N, s * mobility);
+            emit(RING + kind - N, s * hits);
+            pressure += hits * [2, 2, 3, 5][kind - N];
+        };
+        score_piece(N);
+        score_piece(B);
+        score_piece(R);
+        score_piece(Q);
+        emit(pst(K, relative(king, c) ^ 56), s);
         if cfg!(feature = "positional-trial") && us[Q] != 0 && attackers > 1 {
             emit(COORDINATED, s * (attackers - 1));
         }
