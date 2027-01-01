@@ -1,0 +1,24 @@
+{
+  "pawnfilter-external": {
+    "pgn": "a7c15ecac6fd64e0a025e88d5570efbbbeef09c1796c13df0fddbe4bfdb407a2",
+    "games": 24,
+    "plies": 2900,
+    "totals": [
+      23,
+      1,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "pawnfilter-parent": {
+    "pgn": "76e64f04ca41181dba6034bb8a85043e516d9de16d7b682317a12ceea0675d07",
+    "games": 40,
+    "plies": 6145,
+    "totals": [
+      11,
+      15,
+      14
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

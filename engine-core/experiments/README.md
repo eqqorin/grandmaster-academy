@@ -2,6 +2,10 @@
 
 ## January 1, 2027 (UTC)
 
+### [Capture ordering and promotion defense](pawnfilter/README.md)
+
+Crownforge drew [round 193](pawnfilter/pawnfilter-external.pgn#L289) against native Stockfish 19. The candidate scored 0.5/24 externally and 21.5/40 against firstpass. Keep the control. The [archive](pawnfilter/all-external.json) has **0 wins, 3 draws and 725 losses** across 364 pairs. The [new set](pawnfilter/keys.json) adds 9,417,686 verified defenses for **42,047,502 unique synthetic puzzles**. Next opening offset 216.
+
 ### [Revisiting a costly quiet move](rootcost/README.md)
 
 Move ordering changed 26 of 96 development decisions. The candidate scored 19/40 against firstpass and lost all 24 games to native Stockfish 19. The [archive](rootcost/all-external.json) has **0 wins, 2 draws and 702 losses** across 352 pairs. Keep the current control. Still 32,629,816 distinct synthetic puzzles. Next opening offset 184.

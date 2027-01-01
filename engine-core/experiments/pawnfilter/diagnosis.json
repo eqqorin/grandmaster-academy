@@ -1,0 +1,1258 @@
+{
+  "budgets": {
+    "12000": {
+      "rows": 768,
+      "base": 664,
+      "probe": 674,
+      "gains": 28,
+      "losses": 18,
+      "changed": 69
+    },
+    "120000": {
+      "rows": 5,
+      "base": 1,
+      "probe": 4,
+      "gains": 3,
+      "losses": 0,
+      "changed": 3
+    },
+    "600000": {
+      "rows": 5,
+      "base": 3,
+      "probe": 4,
+      "gains": 1,
+      "losses": 0,
+      "changed": 1
+    },
+    "2400000": {
+      "rows": 2,
+      "base": 1,
+      "probe": 2,
+      "gains": 1,
+      "losses": 0,
+      "changed": 1
+    },
+    "8000000": {
+      "rows": 2,
+      "base": 1,
+      "probe": 2,
+      "gains": 1,
+      "losses": 0,
+      "changed": 1
+    }
+  },
+  "classes": {
+    "r-2-capture": {
+      "rows": 128,
+      "base": 123,
+      "probe": 123,
+      "gains": 1,
+      "losses": 1,
+      "changed": 3
+    },
+    "r-2-king": {
+      "rows": 128,
+      "base": 91,
+      "probe": 90,
+      "gains": 5,
+      "losses": 6,
+      "changed": 22
+    },
+    "r-2-quiet": {
+      "rows": 128,
+      "base": 119,
+      "probe": 111,
+      "gains": 1,
+      "losses": 9,
+      "changed": 11
+    },
+    "r-4-capture": {
+      "rows": 128,
+      "base": 128,
+      "probe": 128,
+      "gains": 0,
+      "losses": 0,
+      "changed": 0
+    },
+    "r-4-king": {
+      "rows": 128,
+      "base": 92,
+      "probe": 110,
+      "gains": 19,
+      "losses": 1,
+      "changed": 29
+    },
+    "r-4-quiet": {
+      "rows": 128,
+      "base": 111,
+      "probe": 112,
+      "gains": 2,
+      "losses": 1,
+      "changed": 4
+    }
+  },
+  "review": [
+    {
+      "key": "0325333d131d1d250213",
+      "budget": 12000,
+      "best": "Rxf5+",
+      "wdl": 0,
+      "played": [
+        "Rd4",
+        "Rxf5+"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "032a34100c3636340212",
+      "budget": 12000,
+      "best": "Rxe7",
+      "wdl": 0,
+      "played": [
+        "Rxe7",
+        "Rg3+"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "03233525073b3b23020d",
+      "budget": 12000,
+      "best": "Rxd5+",
+      "wdl": 0,
+      "played": [
+        "Rf8",
+        "Kg2"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "03253601193819120216",
+      "budget": 12000,
+      "best": "Kc3",
+      "wdl": 0,
+      "played": [
+        "Rb8",
+        "Re8"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "032635252a162a330213",
+      "budget": 12000,
+      "best": "Kd7",
+      "wdl": 0,
+      "played": [
+        "Rf3+",
+        "Kd7"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "0322352c2725272e020f",
+      "budget": 12000,
+      "best": "Kg6",
+      "wdl": 0,
+      "played": [
+        "Kg6",
+        "Rf1"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "0323353d1407141b0216",
+      "budget": 12000,
+      "best": "Kd4",
+      "wdl": 0,
+      "played": [
+        "Kd4",
+        "Re1"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "032335251f381f270211",
+      "budget": 12000,
+      "best": "Kh5",
+      "wdl": 0,
+      "played": [
+        "Kg3",
+        "Rf8"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "03243128110c111a0213",
+      "budget": 12000,
+      "best": "Kc4",
+      "wdl": 0,
+      "played": [
+        "Kc4",
+        "Ra2+"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "032833291c3d1c230216",
+      "budget": 12000,
+      "best": "Kd5",
+      "wdl": 0,
+      "played": [
+        "Kf4",
+        "Rg8"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "0321322b350a353c0213",
+      "budget": 12000,
+      "best": "Ke8",
+      "wdl": 0,
+      "played": [
+        "Kg7",
+        "Ke8"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "032231100305030a020f",
+      "budget": 12000,
+      "best": "Kc2",
+      "wdl": 0,
+      "played": [
+        "Rf3+",
+        "Kc2"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "0323323e1e161e250210",
+      "budget": 12000,
+      "best": "Kf5+",
+      "wdl": 0,
+      "played": [
+        "Kh3+",
+        "Kf4+"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "0327312a093f09120212",
+      "budget": 12000,
+      "best": "Kc3",
+      "wdl": 0,
+      "played": [
+        "Rh6+",
+        "Rf8"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "0328363e0e1c0e150216",
+      "budget": 12000,
+      "best": "Kf3",
+      "wdl": 0,
+      "played": [
+        "Ra4",
+        "Rf4"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "032d36281b061b1a0215",
+      "budget": 12000,
+      "best": "Kc4",
+      "wdl": 0,
+      "played": [
+        "Rg6",
+        "Ra1+"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "032b371b0c380c150214",
+      "budget": 12000,
+      "best": "Kf3",
+      "wdl": 0,
+      "played": [
+        "Kf3",
+        "Kf2"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "032d36311f0e1f270212",
+      "budget": 12000,
+      "best": "Kh5",
+      "wdl": 0,
+      "played": [
+        "Kh3",
+        "Kh5"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "0322330e0339030c0213",
+      "budget": 12000,
+      "best": "Ke2",
+      "wdl": 0,
+      "played": [
+        "Ke2",
+        "Kc2"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "032e32170638060d0211",
+      "budget": 12000,
+      "best": "Kf2",
+      "wdl": 0,
+      "played": [
+        "Kf2",
+        "Rc8"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "032e30143a013a310212",
+      "budget": 12000,
+      "best": "Kb7",
+      "wdl": 0,
+      "played": [
+        "Re1+",
+        "Kb7"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "032f3331123d121b0216",
+      "budget": 12000,
+      "best": "Kd4",
+      "wdl": 0,
+      "played": [
+        "Kb2",
+        "Kd3"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "03253617143c14150213",
+      "budget": 12000,
+      "best": "Kf3",
+      "wdl": 0,
+      "played": [
+        "Kf2",
+        "Kf4"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "032d332a1b3e1b240214",
+      "budget": 12000,
+      "best": "Ke5",
+      "wdl": 0,
+      "played": [
+        "Rf8",
+        "Ra8"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "0323323a1d141d240215",
+      "budget": 12000,
+      "best": "Ke5",
+      "wdl": 0,
+      "played": [
+        "Rd3",
+        "Rc3"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "032c360f042525270213",
+      "budget": 12000,
+      "best": "Rh5+",
+      "wdl": 0,
+      "played": [
+        "Rh5+",
+        "Kf2"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "0326341d0d39393c0213",
+      "budget": 12000,
+      "best": "Re8",
+      "wdl": 0,
+      "played": [
+        "Re8",
+        "Rb4+"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "03243233161515130213",
+      "budget": 12000,
+      "best": "Rd3+",
+      "wdl": 0,
+      "played": [
+        "Rf7+",
+        "Rd3+"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "0326373f311111160214",
+      "budget": 12000,
+      "best": "Rg3",
+      "wdl": 0,
+      "played": [
+        "Rg3",
+        "Kc6"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "03263427201515140213",
+      "budget": 12000,
+      "best": "Re3",
+      "wdl": 0,
+      "played": [
+        "Re3",
+        "Rh3+"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "0329372a1e0e0e0a0211",
+      "budget": 12000,
+      "best": "Rc2+",
+      "wdl": 0,
+      "played": [
+        "Rc2+",
+        "Rh2"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "0325361f152222020212",
+      "budget": 12000,
+      "best": "Rc1",
+      "wdl": 0,
+      "played": [
+        "Rc1",
+        "Rc4+"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "032c30221e1515120215",
+      "budget": 12000,
+      "best": "Rc3+",
+      "wdl": 0,
+      "played": [
+        "Rc3+",
+        "Ra3"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "0321353d151b1b190216",
+      "budget": 12000,
+      "best": "Rb4",
+      "wdl": 0,
+      "played": [
+        "Rh4",
+        "Rg4"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "03203318080101030210",
+      "budget": 12000,
+      "best": "Rd1",
+      "wdl": 0,
+      "played": [
+        "Rd1",
+        "Rb8"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "0324371201212139020d",
+      "budget": 12000,
+      "best": "Rb8",
+      "wdl": 0,
+      "played": [
+        "Rb8",
+        "Rc5+"
+      ],
+      "outcomes": [
+        0,
+        -2
+      ]
+    },
+    {
+      "key": "0325322438123831040f",
+      "budget": 12000,
+      "best": "Kb7",
+      "wdl": 2,
+      "played": [
+        "Rxc7",
+        "Kb7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "03253420123f121b0415",
+      "budget": 12000,
+      "best": "Kd4",
+      "wdl": 2,
+      "played": [
+        "Kc4",
+        "Kd4"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "032135123f243f36040f",
+      "budget": 12000,
+      "best": "Kg7",
+      "wdl": 2,
+      "played": [
+        "Rf5",
+        "Kg7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0322342b360036350415",
+      "budget": 12000,
+      "best": "Kf7",
+      "wdl": 2,
+      "played": [
+        "Rd1+",
+        "Kf7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "03243734191f19220413",
+      "budget": 12000,
+      "best": "Kc5",
+      "wdl": 2,
+      "played": [
+        "Rxh7+",
+        "Kc5"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "032d371d2227222b0412",
+      "budget": 12000,
+      "best": "Kd6",
+      "wdl": 2,
+      "played": [
+        "Rxh7",
+        "Rh4+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "03273016193819220410",
+      "budget": 12000,
+      "best": "Kc5",
+      "wdl": 2,
+      "played": [
+        "Rxa7",
+        "Kc5"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "032237263c383c35040f",
+      "budget": 12000,
+      "best": "Kf7",
+      "wdl": 2,
+      "played": [
+        "Kf7",
+        "Kd7"
+      ],
+      "outcomes": [
+        2,
+        0
+      ]
+    },
+    {
+      "key": "03253038341634330415",
+      "budget": 12000,
+      "best": "Kd7",
+      "wdl": 2,
+      "played": [
+        "Rg2",
+        "Kf6"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "032533222d392d340414",
+      "budget": 12000,
+      "best": "Ke7",
+      "wdl": 2,
+      "played": [
+        "Kxf5",
+        "Ke7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "032136311c0e1c230415",
+      "budget": 12000,
+      "best": "Kd5",
+      "wdl": 2,
+      "played": [
+        "Rxg7+",
+        "Kd5"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "03233728103d10190413",
+      "budget": 12000,
+      "best": "Kb4",
+      "wdl": 2,
+      "played": [
+        "Rh8",
+        "Rb8"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "03273214302130310412",
+      "budget": 12000,
+      "best": "Kb7",
+      "wdl": 2,
+      "played": [
+        "Rc5",
+        "Kb7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0322340a053f050c0413",
+      "budget": 12000,
+      "best": "Ke2",
+      "wdl": 2,
+      "played": [
+        "Re8",
+        "Ke2"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "032531293c393c330409",
+      "budget": 12000,
+      "best": "Kd7",
+      "wdl": 2,
+      "played": [
+        "Ke7",
+        "Kd7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "03203526193819220412",
+      "budget": 12000,
+      "best": "Kc5",
+      "wdl": 2,
+      "played": [
+        "Kxa5",
+        "Rxa5+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "032d301f1435141d0411",
+      "budget": 12000,
+      "best": "Kf4",
+      "wdl": 2,
+      "played": [
+        "Rxa7",
+        "Kf4"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "032c323a241f242b0416",
+      "budget": 12000,
+      "best": "Kd6",
+      "wdl": 2,
+      "played": [
+        "Kxe6",
+        "Kd6"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "03263327163b161d040e",
+      "budget": 12000,
+      "best": "Kf4",
+      "wdl": 2,
+      "played": [
+        "Rxd7",
+        "Kf4"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "032a37233c3a3c340409",
+      "budget": 12000,
+      "best": "Ke7",
+      "wdl": 2,
+      "played": [
+        "Kf7",
+        "Ke7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0327331c293029320411",
+      "budget": 12000,
+      "best": "Kc7",
+      "wdl": 2,
+      "played": [
+        "Rxd7",
+        "Kc7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0325321c281628310413",
+      "budget": 12000,
+      "best": "Kb7",
+      "wdl": 2,
+      "played": [
+        "Rc3",
+        "Kb7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0320373f330233340416",
+      "budget": 12000,
+      "best": "Ke7",
+      "wdl": 2,
+      "played": [
+        "Ra1",
+        "Kd6"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "032132131d3c1d240414",
+      "budget": 12000,
+      "best": "Ke5",
+      "wdl": 2,
+      "played": [
+        "Ra8",
+        "Kf3"
+      ],
+      "outcomes": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "key": "0327331438393831040f",
+      "budget": 12000,
+      "best": "Kb7",
+      "wdl": 2,
+      "played": [
+        "Rd8",
+        "Kb7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0321352e223a222b0410",
+      "budget": 12000,
+      "best": "Kd6",
+      "wdl": 2,
+      "played": [
+        "Kxb5",
+        "Kb6"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "032630150f3c0f170411",
+      "budget": 12000,
+      "best": "Kh3",
+      "wdl": 2,
+      "played": [
+        "Ra8",
+        "Rf8+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "032e332a3d133d340410",
+      "budget": 12000,
+      "best": "Ke7",
+      "wdl": 2,
+      "played": [
+        "Rd2",
+        "Kg7"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "032a3519370537360411",
+      "budget": 12000,
+      "best": "Kg7",
+      "wdl": 2,
+      "played": [
+        "Rxf7",
+        "Kg7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0328350a1c2f2f3f0415",
+      "budget": 12000,
+      "best": "Rh8",
+      "wdl": 2,
+      "played": [
+        "Rh8",
+        "Rc6+"
+      ],
+      "outcomes": [
+        2,
+        0
+      ]
+    },
+    {
+      "key": "032336180b2929390416",
+      "budget": 12000,
+      "best": "Rb8",
+      "wdl": 2,
+      "played": [
+        "Rg6",
+        "Rb8"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "03273316210808380416",
+      "budget": 12000,
+      "best": "Ra8",
+      "wdl": 2,
+      "played": [
+        "Rd2",
+        "Ra3+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "032b352c2e1515140412",
+      "budget": 12000,
+      "best": "Re3+",
+      "wdl": 2,
+      "played": [
+        "Rf6+",
+        "Re3+"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0325333d131d1d250213",
+      "budget": 120000,
+      "best": "Rxf5+",
+      "wdl": 0,
+      "played": [
+        "Rd4",
+        "Rxf5+"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "0325333d131d1d250213",
+      "budget": 600000,
+      "best": "Rxf5+",
+      "wdl": 0,
+      "played": [
+        "Rd4",
+        "Rxf5+"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "0320323a101d10180213",
+      "budget": 120000,
+      "best": "Ka4",
+      "wdl": 0,
+      "played": [
+        "Ra4",
+        "Ka4"
+      ],
+      "outcomes": [
+        -2,
+        0
+      ]
+    },
+    {
+      "key": "0320323a101d10180213",
+      "budget": 600000,
+      "best": "Ka4",
+      "wdl": 0,
+      "played": [
+        "Ka4",
+        "Ka4"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "03243233161515130213",
+      "budget": 120000,
+      "best": "Rd3+",
+      "wdl": 0,
+      "played": [
+        "Rd3+",
+        "Rd3+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "03243233161515130213",
+      "budget": 600000,
+      "best": "Rd3+",
+      "wdl": 0,
+      "played": [
+        "Rd3+",
+        "Rd3+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0325322438123831040f",
+      "budget": 120000,
+      "best": "Kb7",
+      "wdl": 2,
+      "played": [
+        "Ka7",
+        "Kb7"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0325322438123831040f",
+      "budget": 600000,
+      "best": "Kb7",
+      "wdl": 2,
+      "played": [
+        "Kb7",
+        "Kb7"
+      ],
+      "outcomes": [
+        2,
+        2
+      ]
+    },
+    {
+      "key": "0322300e031d1d3d0413",
+      "budget": 120000,
+      "best": "Rf8",
+      "wdl": 2,
+      "played": [
+        "Ra4",
+        "Ra4"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0322300e031d1d3d0413",
+      "budget": 600000,
+      "best": "Rf8",
+      "wdl": 2,
+      "played": [
+        "Ra4",
+        "Ra4"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0325333d131d1d250213",
+      "budget": 2400000,
+      "best": "Rxf5+",
+      "wdl": 0,
+      "played": [
+        "Rxf5+",
+        "Rxf5+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0325333d131d1d250213",
+      "budget": 8000000,
+      "best": "Rxf5+",
+      "wdl": 0,
+      "played": [
+        "Rxf5+",
+        "Rxf5+"
+      ],
+      "outcomes": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "0322300e031d1d3d0413",
+      "budget": 2400000,
+      "best": "Rf8",
+      "wdl": 2,
+      "played": [
+        "Ra4",
+        "Rf8"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "0322300e031d1d3d0413",
+      "budget": 8000000,
+      "best": "Rf8",
+      "wdl": 2,
+      "played": [
+        "Ra4",
+        "Rf8"
+      ],
+      "outcomes": [
+        0,
+        2
+      ]
+    }
+  ]
+}
