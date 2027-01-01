@@ -1,0 +1,25 @@
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Crownforge prior"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[ReplayedPlies "94"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. Re1 e5 6. Bxc6 dxc6 7. d3 f6 8. Be3 b6 9. a3 Nh6 10. h3 Nf7 11. b4 cxb4 12. axb4 O-O 13. d4 f5 14. exf5 gxf5 15. dxe5 Qxd1 16. Rxd1 Nxe5 17. Nxe5 Bxe5 18. c3 Be6 19. Re1 Bf7 20. Ra3 Bc7 21. Nd2 a5 22. bxa5 Rxa5 23. Rxa5 bxa5 24. Ra1 Rb8 25. Bd4 Rb2 26. Nf3 Bb3 27. Re1 a4 28. c4 Rc2 29. Ng5 Kf8 30. Ne6+ Kf7 31. Nxc7 Rxc4 32. Bb2 Rc2 33. Ba3 Ra2 34. Bc5 Rc2 35. Re7+ Kg6 36. Re5 Rc1+ 37. Kh2 Rc2 38. Kg3 Bf7 39. Be7 Rd2 40. Bb4 Rd3+ 41. Re3 Rd4 42. Bc3 f4+ 43. Kf3 fxe3 44. Bxd4 exf2 45. Kxf2 a3 46. Kf3 Kg5 47. Ba7 Kf5 { Engine play begins here. Earlier moves reproduce the original game. } 48. Be3 Ke5 49. Bf4+ Kd4 50. Bg5 a2 51. Kf4 Kc5 52. Bf6 Kb6 53. Be5 a1=R 54. Bxa1 Kxc7 55. h4 Kd6 56. Be5+ Kd5 57. g4 Bg6 58. h5 Bc2 59. h6 Bg6 60. Bf6 c5 61. Bg7 Kc4 62. Be5 Kd3 63. Kg3 Ke3 64. Bf6 c4 65. Kh2 Kd2 66. Be5 c3 67. Bf4+ Kd1 68. Kg3 c2 69. Kf3 c1=Q 70. Bxc1 Kxc1 71. Ke3 Kc2 72. Kd4 Kd2 73. g5 Ke2 74. Ke5 Ke3 75. Ke6 Ke4 76. Kd6 Kd4 77. Ke6 Ke4 78. Kd6 Kf4 79. Ke7 Kxg5 80. Ke6 Kxh6 81. Kf6 Kh5 82. Ke5 Kg5 83. Kd4 Kf4 84. Kd5 h5 85. Ke6 Bf5+ 86. Kd5 h4 87. Kd6 Ke4 88. Kc5 Ke5 89. Kc6 h3 90. Kc7 h2 91. Kd8 Kd6 92. Ke8 h1=Q 93. Kf7 Qh7+ 94. Kf8 Bb1 95. Ke8 Qe7# 0-1
+
+[Event "Crownforge decision replay"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[ReplayedPlies "94"]
+[NodesPerMove "20000"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. Re1 e5 6. Bxc6 dxc6 7. d3 f6 8. Be3 b6 9. a3 Nh6 10. h3 Nf7 11. b4 cxb4 12. axb4 O-O 13. d4 f5 14. exf5 gxf5 15. dxe5 Qxd1 16. Rxd1 Nxe5 17. Nxe5 Bxe5 18. c3 Be6 19. Re1 Bf7 20. Ra3 Bc7 21. Nd2 a5 22. bxa5 Rxa5 23. Rxa5 bxa5 24. Ra1 Rb8 25. Bd4 Rb2 26. Nf3 Bb3 27. Re1 a4 28. c4 Rc2 29. Ng5 Kf8 30. Ne6+ Kf7 31. Nxc7 Rxc4 32. Bb2 Rc2 33. Ba3 Ra2 34. Bc5 Rc2 35. Re7+ Kg6 36. Re5 Rc1+ 37. Kh2 Rc2 38. Kg3 Bf7 39. Be7 Rd2 40. Bb4 Rd3+ 41. Re3 Rd4 42. Bc3 f4+ 43. Kf3 fxe3 44. Bxd4 exf2 45. Kxf2 a3 46. Kf3 Kg5 47. Ba7 Kf5 { Engine play begins here. Earlier moves reproduce the original game. } 48. Bd4 h5 49. h4 Bb3 50. Ne8 Bd1+ 51. Ke3 Kg4 52. Be5 Kf5 53. Bc3 Kg4 54. Be1 c5 55. Ke4 Bf3+ 56. gxf3+ Kh3 57. Bc3 Kxh4 58. Nf6 Kg5 59. f4+ Kg6 60. f5+ Kh6 61. Nd7 h4 62. f6 Kg6 63. Kf4 h3 64. Kg3 a2 65. Kxh3 Kf7 66. Nxc5 Kg6 67. Ne4 Kf5 68. f7 a1=R 69. f8=Q+ Kxe4 70. Bxa1 Kd5 71. Qe7 Kc6 72. Qe6+ Kb5 73. Bd4 Kb4 74. Kg3 Ka5 75. Qa2+ Kb5 76. Qb3+ Kc6 77. Qc4+ Kb7 78. Qe2 Kc7 79. Qe6 Kb7 80. Qd7+ Kb8 81. Bf2 Ka8 82. Qa7# 1-0

@@ -273,3 +273,76 @@ fn outside_passer_extension_unwinds_without_allocations() -> Result<(), &'static
     assert_eq!(board, saved);
     Ok(())
 }
+
+#[test]
+fn game_history_and_bishop_search_do_not_allocate() -> Result<(), &'static str> {
+    let history = [
+        "8/2N2b1p/2p3k1/8/3B4/p6P/5KP1/8 w - - 0 46",
+        "8/2N2b1p/2p3k1/8/3B4/p4K1P/6P1/8 b - - 1 46",
+        "8/2N2b1p/2p5/6k1/3B4/p4K1P/6P1/8 w - - 2 47",
+        "8/B1N2b1p/2p5/6k1/8/p4K1P/6P1/8 b - - 3 47",
+    ];
+    let (mut b, keys, _) = position("8/B1N2b1p/2p5/5k2/8/p4K1P/6P1/8 w - - 4 48", &history)?;
+    let initial = b;
+    let previous = keys.clone();
+    let mut state = Search::new(keys, f64::INFINITY, 1, None, Table::new());
+    state.init_evaluation(&b);
+    assert!(state.minor_root);
+    let interrupted = without_allocating(|| state.negamax(&mut b, 4, 0, -INF, INF));
+    assert!(interrupted.is_none());
+    assert_eq!(state.path, previous);
+    assert_eq!(b, initial);
+    state.limit = 20_000;
+    let result = without_allocating(|| state.negamax(&mut b, 4, 0, -INF, INF));
+    assert!(result.is_some());
+    assert_eq!(state.path, previous);
+    assert_eq!(b, initial);
+    Ok(())
+}
+
+#[test]
+fn second_visit_uses_the_hash_move_but_neither_reads_nor_stores_a_bound() -> Result<(), &'static str>
+{
+    // One circuit of Nf3 Nf6 Ng1 Ng8. At ply one of the search,
+    // the last move has returned to the starting position for the second time.
+    let history = [
+        START,
+        "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+        "rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2",
+        "rnbqkb1r/pppppppp/5n2/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 3 2",
+    ];
+    let (mut b, keys, _) = position(
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 4 3",
+        &history,
+    )?;
+    let hint = Move {
+        from: 1,
+        to: 16,
+        kind: N,
+        promote: 0,
+    };
+    for seed in [true, false] {
+        let mut state = Search::new(keys.clone(), f64::INFINITY, 20_000, None, Table::new());
+        state.init_evaluation(&b);
+        if seed {
+            state.table.store(TTEntry {
+                zobrist_key: b.key,
+                best_move: hint.code(),
+                depth: 40,
+                halfmove: 4,
+                score: 20_000,
+                flag: Flag::Exact,
+            });
+        }
+        let value = without_allocating(|| state.negamax(&mut b, 2, 1, -1000, 1000));
+        assert!(value.is_some_and(|s| s.abs() < 1000));
+        assert!(state.nodes > 1);
+        assert_eq!(state.path, keys);
+        if seed {
+            assert_eq!(state.frames[1].moves[0].mv().code(), hint.code());
+        } else {
+            assert!(state.table.probe(b.key).is_none());
+        }
+    }
+    Ok(())
+}

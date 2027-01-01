@@ -20,6 +20,8 @@ mod blockade_race;
 #[cfg(feature = "correction-history")]
 mod correction;
 mod forks;
+mod minor_endings;
+mod repetition;
 mod rook_endings;
 #[cfg(feature = "trend-pruning")]
 mod trend;
@@ -235,6 +237,7 @@ struct Search<'a> {
     back_rank_root: bool,
     blockade_root: bool,
     root_minors: u32,
+    minor_root: bool,
     // A speculative push to the sixth rank should not take search time
     // away from active rook moves in the position we actually have.
     pawn_race_root: bool,
@@ -446,6 +449,7 @@ impl<'a> Search<'a> {
             back_rank_root: false,
             blockade_root: false,
             root_minors: 0,
+            minor_root: false,
             pawn_race_root: false,
             table,
             #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
@@ -466,6 +470,7 @@ impl<'a> Search<'a> {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
         self.blockade_root = blockade::applies(b);
         self.root_minors = blockade_race::minors(b);
+        self.minor_root = minor_endings::applies(b);
         self.back_rank_root = back_rank::applies(b);
         self.rook_root = b.pieces[0][R] | b.pieces[1][R] != 0 && rook_endings::applies(b);
         self.pawn_race_root = self.rook_root && rook_endings::on_sixth(b);
@@ -517,6 +522,9 @@ impl<'a> Search<'a> {
             .or_else(|| self.nnue.score(b))
             .unwrap_or_else(|| {
                 let mut base = self.evaluator.search_score(b);
+                if self.minor_root {
+                    base += minor_endings::adjustment(b);
+                }
                 if self.blockade_root {
                     base +=
                         blockade::adjustment(b) + blockade_race::adjustment(b, self.root_minors);
@@ -694,7 +702,8 @@ impl<'a> Search<'a> {
         self.nodes += 1;
         self.frames[ply].pv.clear();
         let key = b.repetition_key();
-        if ply > 0 && self.path[self.null_floor.unwrap_or(0)..].contains(&key) {
+        let visit = repetition::visit(&self.path, ply, self.null_floor, key);
+        if ply > 0 && visit == repetition::Visit::Cutoff {
             self.repetitions += 1;
             return Some(0);
         }
@@ -727,7 +736,7 @@ impl<'a> Search<'a> {
             let extra =
                 u8::from(check && self.extensions < MAX_EXTENSIONS && drive_to_edge(b).is_none());
             self.extensions += extra;
-            let result = self.full_search(b, depth + extra, ply, alpha, beta, check);
+            let result = self.full_search(b, depth + extra, ply, (alpha, beta), check, visit);
             self.extensions -= extra;
             result
         };
@@ -740,15 +749,20 @@ impl<'a> Search<'a> {
         b: &mut Board,
         depth: u8,
         ply: usize,
-        mut alpha: i32,
-        beta: i32,
+        (mut alpha, beta): (i32, i32),
         check: bool,
+        visit: repetition::Visit,
     ) -> Option<i32> {
+        // A table key omits the count of earlier visits. Keep the move
+        // as an ordering hint, but never import or publish a score here
+        // if a further return can now give a threefold draw.
+        let cacheable = visit == repetition::Visit::Fresh;
         let pv_node = beta > alpha + 1;
         let mut hash_move = 0;
         if let Some(entry) = self.table.probe(b.key) {
             hash_move = entry.best_move;
-            if entry.depth >= depth && u32::from(entry.halfmove) == b.half && ply != 0 {
+            if cacheable && entry.depth >= depth && u32::from(entry.halfmove) == b.half && ply != 0
+            {
                 let score = relative_mate(i32::from(entry.score), -(ply as i32));
                 // Re-search interior PV hits so the caller gets a full legal line.
                 if (entry.flag != Flag::Beta && score <= alpha)
@@ -1019,7 +1033,7 @@ impl<'a> Search<'a> {
             return Some(terminal(b, ply));
         }
         // Don't store a bound derived from a draw on this particular path.
-        if self.null_floor.is_none() && previous_repetitions == self.repetitions {
+        if cacheable && self.null_floor.is_none() && previous_repetitions == self.repetitions {
             let flag = if best <= original_alpha {
                 Flag::Alpha
             } else if best >= beta {
@@ -1258,7 +1272,7 @@ pub fn search_multi_pv(
 
 pub(crate) fn drawn(root: &Board, history: &[u64]) -> bool {
     let key = root.repetition_key();
-    root.half >= 100 || dead_position(root) || history.iter().filter(|&&p| p == key).count() >= 2
+    root.half >= 100 || dead_position(root) || repetition::twice(history, key)
 }
 
 pub(crate) fn ranked_roots(
@@ -1534,7 +1548,7 @@ pub(crate) fn worker_search(
     } else {
         state.evaluate(&b)
     };
-    if pv.is_empty() || b.half >= 100 || dead_position(&b) {
+    if pv.is_empty() || drawn(&b, &state.path) {
         if !pv.is_empty() {
             score = 0;
             pv.clear();

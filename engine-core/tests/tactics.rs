@@ -92,21 +92,54 @@ fn knight_fork_wins_queen_at_depth_four() {
 }
 
 #[test]
-fn twofold_is_a_search_draw_not_an_automatic_root_draw() {
+fn only_a_third_visit_in_played_history_scores_a_draw() -> Result<(), &'static str> {
     let losing = "7k/8/8/8/8/4q3/8/K7 w - - 8 12";
     let previous = "7k/8/8/8/8/4q3/8/1K6 b - - 5 10";
-    assert!(solve(losing, 3).0.score_cp.unwrap() < -800);
-    let r = search(losing, &[previous, losing], 3, 0).unwrap();
-    assert_eq!(r.best_move.as_deref(), Some("a1b1"));
-    assert_eq!(r.score_cp, Some(0));
+    let second = search(losing, &[previous, losing], 3, 0)?;
+    assert!(second.score_cp.is_some_and(|score| score < -800));
+    let third = search(losing, &[previous, previous, losing], 3, 0)?;
+    assert_eq!(third.best_move.as_deref(), Some("a1b1"));
+    assert_eq!(third.score_cp, Some(0));
 
     let winning = "7k/8/8/8/8/8/4Q3/K7 w - - 8 12";
-    let mut repeated = Board::from_fen(winning).unwrap();
-    let best = solve(winning, 3).0.best_move.unwrap();
+    let mut repeated = Board::from_fen(winning)?;
+    let best = search(winning, &[], 3, 0)?
+        .best_move
+        .ok_or("No winning move")?;
     play(&mut repeated, &best);
-    let r = search(winning, &[&repeated.to_fen()], 3, 0).unwrap();
-    assert_ne!(r.best_move, Some(best));
-    assert!(r.score_cp.unwrap() > 800);
+    let child = repeated.to_fen();
+    let second = search(winning, &[&child], 3, 0)?;
+    assert_eq!(second.best_move.as_deref(), Some(best.as_str()));
+    assert!(second.score_cp.is_some_and(|score| score > 800));
+    let third = search(winning, &[&child, &child], 3, 0)?;
+    assert_ne!(third.best_move.as_deref(), Some(best.as_str()));
+    assert!(third.score_cp.is_some_and(|score| score > 800));
+    Ok(())
+}
+
+#[test]
+fn a_second_visit_does_not_escape_mate() -> Result<(), &'static str> {
+    // Qf5 Kg8 Qg6+ Kh8 returns to the start. White still has Qg7#.
+    let cycle = [
+        "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+        "7k/8/5K2/5Q2/8/8/8/8 b - - 1 1",
+        "6k1/8/5K2/5Q2/8/8/8/8 w - - 2 2",
+        "6k1/8/5KQ1/8/8/8/8/8 b - - 3 2",
+        "7k/8/5KQ1/8/8/8/8/8 w - - 4 3",
+        "7k/8/5K2/5Q2/8/8/8/8 b - - 5 3",
+        "6k1/8/5K2/5Q2/8/8/8/8 w - - 6 4",
+        "6k1/8/5KQ1/8/8/8/8/8 b - - 7 4",
+        "7k/8/5KQ1/8/8/8/8/8 w - - 8 5",
+    ];
+    let second = search(cycle[3], &cycle[..3], 3, 0)?;
+    assert_eq!(second.mate_in, Some(-1));
+    let third = search(cycle[7], &cycle[..7], 3, 0)?;
+    assert_eq!(third.score_cp, Some(0));
+    assert_eq!(third.best_move.as_deref(), Some("g8h8"));
+    let root = search(cycle[8], &cycle[..8], 3, 0)?;
+    assert!(root.best_move.is_none());
+    assert_eq!(root.score_cp, Some(0));
+    Ok(())
 }
 
 #[test]

@@ -1,0 +1,1613 @@
+{
+  "sha256": [
+    "ff0ada2983525c35435514cb8659ea6d0973c7f1b38beb4789c92b36d54f0886",
+    "9a46928c2e5f053afaed58f13d1c788335bce293d2226fbdc3a513055ebb3225",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "nodes": 20000,
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "groups": {
+    "history": [
+      {
+        "source": "experiments/perspectives/dual-external.pgn",
+        "game": 10,
+        "ply": 84,
+        "fen": "1r1k4/1p6/pN1Ppr2/P1K5/5Pp1/P2B2Pp/7P/4R3 w - - 3 43",
+        "returns": [
+          "d3e4"
+        ],
+        "moves": "d2d4 g8f6 c2c4 g7g6 c1g5 c7c5 d4c5 h7h6 g5h4 d8a5 d1d2 b8c6 e2e3 f6e4 d2a5 c6a5 b1a3 a7a6 f2f3 e4c5 b2b4 f8g7 a1b1 g6g5 h4f2 c5a4 b4a5 g7c3 e1d1 c3b2 b1b2 a4b2 d1d2 d7d6 e3e4 b2a4 f1d3 a4c5 d3c2 g5g4 g1e2 h8g8 f3f4 c8d7 e2c3 a8c8 h1e1 d7c6 e1e2 e8d7 c3d5 c6d5 c4d5 d7d8 a3c4 h6h5 c4b6 c8b8 e4e5 g8e8 d2c3 d8c7 f2c5 d6c5 c2e4 h5h4 e2e3 e8h8 c3c4 h4h3 g2g3 e7e6 d5d6 c7d8 a2a3 h8h6 e3e1 f7f5 e5f6 h6f6 c4c5 f6h6 e4d3 h6f6",
+        "changed": true,
+        "prior": {
+          "move": "d3c4",
+          "san": "Bc4",
+          "score": "+544",
+          "reference_cp": 925,
+          "line": "43. Bc4 Rf5+ 44. Re5 Ke8 45. Bxe6 Rf6 46. Bd5+ Kd8"
+        },
+        "trial": {
+          "move": "a3a4",
+          "san": "a4",
+          "score": "+450",
+          "reference_cp": 908,
+          "line": "43. a4 Rh6 44. Re5 Rf6 45. Bc4 Rh6 46. Bxe6 Rh7"
+        }
+      },
+      {
+        "source": "experiments/center/centralrisk-external.pgn",
+        "game": 4,
+        "ply": 51,
+        "fen": "2k1r3/B1p2p1p/1p1b2p1/6Pn/2p5/3N1K1P/PP3P2/4R3 b - - 3 26",
+        "returns": [
+          "e8f8"
+        ],
+        "moves": "c2c3 e7e5 e2e4 g8f6 g1f3 f6e4 f3e5 d7d6 f1b5 b8d7 e5d7 c8d7 b5d7 d8d7 e1g1 e8c8 d2d3 e4f6 f1e1 d6d5 c1e3 d7f5 b1d2 f5d3 d2f3 d3d1 a1d1 f6g4 e3a7 b7b6 h2h3 g4f6 f3e5 d8e8 g2g4 f8c5 g1g2 h8f8 g4g5 f6h5 e5d3 e8e1 d1e1 c5d6 g2f3 g7g6 c3c4 d5c4 d3e5 f8e8 e5d3",
+        "changed": true,
+        "prior": {
+          "move": "e8e1",
+          "san": "Rxe1",
+          "score": "+329"
+        },
+        "trial": {
+          "move": "e8e1",
+          "san": "Rxe1",
+          "score": "+321"
+        }
+      },
+      {
+        "source": "experiments/expansion/expanded-external.pgn",
+        "game": 10,
+        "ply": 39,
+        "fen": "r2r4/bpp2kp1/p3pn1p/4N3/4P3/2P2P2/PP2K1PP/R1B4R b - - 3 20",
+        "returns": [
+          "f7e7"
+        ],
+        "moves": "e2e4 d7d6 d2d4 g8f6 b1c3 e7e5 d4e5 d6e5 d1d8 e8d8 f1c4 c8e6 c4e6 f7e6 f2f3 f8c5 c3d1 b8d7 g1h3 d8e7 h3f2 h8d8 e1e2 c5d4 d1e3 d7f8 f2d3 f8g6 e3c4 a7a6 c2c3 d4a7 c4e5 g6e5 d3e5 h7h6 e5g6 e7f7 g6e5",
+        "changed": true,
+        "prior": {
+          "move": "f7e7",
+          "san": "Ke7",
+          "score": "0"
+        },
+        "trial": {
+          "move": "f7e7",
+          "san": "Ke7",
+          "score": "-90"
+        }
+      },
+      {
+        "source": "experiments/passers/passers-external.pgn",
+        "game": 2,
+        "ply": 76,
+        "fen": "r5k1/1p6/p2P3Q/2p3P1/2P1B2p/P2P3P/5P2/6K1 w - - 3 39",
+        "returns": [
+          "h6e6"
+        ],
+        "moves": "g1f3 c7c6 c2c3 d8c7 a2a3 d7d6 c3c4 c8f5 g2g3 g8f6 d2d3 g7g6 f1g2 f5c8 e2e4 c6c5 b1c3 f8g7 a1b1 b8c6 h2h3 e8g8 b2b4 a7a6 b4c5 d6c5 e1g1 f8d8 c3d5 f6d5 e4d5 c6e5 c1f4 e5f3 d1f3 c7d7 b1b6 g7d4 f1b1 h7h5 f3e2 h5h4 g3g4 d4c3 f4e5 c3a5 e2e3 a5b6 e3h6 f7f6 h6g6 g8f8 e5f4 e7e5 b1b6 d7d6 b6d6 d8d6 f4e5 f6e5 g6d6 f8f7 g4g5 f7g8 d6g6 g8f8 d5d6 e5e4 g6f6 f8g8 g2e4 c8e6 f6e6 g8h8 e6h6 h8g8",
+        "changed": true,
+        "prior": {
+          "move": "e4d5",
+          "san": "Bd5#",
+          "score": "#+1"
+        },
+        "trial": {
+          "move": "e4d5",
+          "san": "Bd5#",
+          "score": "#+1"
+        }
+      },
+      {
+        "source": "experiments/shelter/shelter-external.pgn",
+        "game": 3,
+        "ply": 98,
+        "fen": "4k3/2b4p/2q3p1/3p2QP/3P1PB1/1p2P3/1P3PK1/8 w - - 11 50",
+        "returns": [
+          "g2g1"
+        ],
+        "moves": "c2c3 e7e5 d1a4 b8c6 d2d4 a7a6 d4e5 c6e5 g1f3 e5g6 c1g5 f7f6 g5h4 g6h4 a4h4 f6f5 h4a4 g8f6 b1d2 f8e7 g2g3 e8g8 f1g2 d7d5 e1g1 c8d7 a4b3 b7b5 f3d4 c7c6 a2a4 f5f4 a4b5 a6b5 g3f4 a8a1 f1a1 d8c7 e2e3 e7d6 d4f3 d7g4 d2f1 f6e4 f3d4 e4c5 b3c2 g7g6 h2h4 c5e6 f1h2 e6d4 c3d4 g4f5 c2c1 b5b4 a1a6 f5d7 c1a1 d7c8 a6a7 c7d8 a1a4 d6b8 a7a5 b8c7 a5a8 d8d6 h2f3 c6c5 a4b5 c8d7 a8f8 g8f8 b5c5 f8e7 c5c1 d6c6 c1d2 c6b5 f3e5 b4b3 e5d7 e7d7 d2d1 d7d6 h4h5 b5c4 g2h3 d6e7 d1g4 c4c6 g4g5 e7e8 h3g4 c6c1 g1g2 c1c6",
+        "changed": true,
+        "prior": {
+          "move": "g4f3",
+          "san": "Bf3",
+          "score": "+358"
+        },
+        "trial": {
+          "move": "g4f3",
+          "san": "Bf3",
+          "score": "+334"
+        }
+      },
+      {
+        "source": "experiments/incursion/incursion-external.pgn",
+        "game": 9,
+        "ply": 101,
+        "fen": "n7/4pp1k/2P4p/7P/3KP3/4Nq2/8/8 b - - 3 51",
+        "returns": [
+          "f3f2"
+        ],
+        "moves": "d2d4 g8f6 g1f3 g7g6 b1d2 d7d5 h2h3 b8d7 c2c4 d5c4 d2c4 b7b5 c4a5 c7c5 c1d2 b5b4 d1a4 f8g7 d4c5 f6e4 d2b4 g7b2 a1b1 b2c3 b4c3 e4c3 a4d4 d8a5 d4h8 d7f8 b1b2 c3e4 b2d2 a8b8 h8a1 c8f5 a2a4 e4d2 f3d2 b8b1 a1b1 f5b1 e2e3 f8e6 f1b5 e8f8 e1e2 b1c2 h1c1 c2a4 b5a4 a5a4 c5c6 e6c7 c1c5 a4a3 c5c4 a3a5 g2g4 f8g7 h3h4 a5d5 c4c1 h7h6 c1c2 d5b5 c2c4 a7a5 e2d1 a5a4 c4c3 b5a5 c3c1 a4a3 d1e1 g7h7 h4h5 g6h5 g4h5 a3a2 c1a1 a5a3 e1e2 a3b2 a1d1 a2a1q d1a1 b2a1 e3e4 a1g7 d2c4 g7g4 e2d3 g4f3 c4e3 c7a8 d3d4 f3f2 d4d3 f2f3 d3d4",
+        "changed": true,
+        "prior": {
+          "move": "e7e5",
+          "san": "e5+",
+          "score": "+1172"
+        },
+        "trial": {
+          "move": "e7e5",
+          "san": "e5+",
+          "score": "+1122"
+        }
+      },
+      {
+        "source": "experiments/races/race-external.pgn",
+        "game": 3,
+        "ply": 76,
+        "fen": "4Rr1k/p6p/1p6/2pP2Q1/3p4/6p1/PP3N2/K7 w - - 4 39",
+        "returns": [
+          "e8e7"
+        ],
+        "moves": "c2c3 d7d5 g1f3 g8f6 d1c2 c8g4 g2g3 c7c5 c2a4 b8c6 f3e5 d8c8 d2d3 g4d7 e5d7 c8d7 f1g2 e7e5 c1g5 f8e7 b1d2 e8g8 c3c4 d5d4 g5f6 g7f6 e1c1 f6f5 g3g4 f5g4 c1b1 d7f5 h2h3 f5f2 g2d5 f2e2 d2e4 c6b4 a4d7 b4d3 d1d2 e2f3 h1g1 d3b4 d2f2 f3d3 b1a1 d3h3 d7e7 b4d5 c4d5 f7f5 e7e6 g8g7 e6e5 g7g6 f2f5 f8f5 e5e6 g6g7 e6f5 b7b6 f5f6 g7g8 e4f2 h3f1 g1f1 a8f8 f6g5 g8h8 f1e1 g4g3 e1e7 f8f7 e7e8 f7f8",
+        "changed": false,
+        "prior": {
+          "move": "e8f8",
+          "san": "Rxf8#",
+          "score": "#+1"
+        },
+        "trial": {
+          "move": "e8f8",
+          "san": "Rxf8#",
+          "score": "#+1"
+        }
+      },
+      {
+        "source": "experiments/repetitions/visit-external.pgn",
+        "game": 6,
+        "ply": 64,
+        "fen": "r5kb/1pq2p2/2n2P1p/p1p3p1/2Pp3P/PP1P1Q2/1R6/2B2RK1 w - - 3 33",
+        "returns": [
+          "f3e4"
+        ],
+        "moves": "g1f3 d7d5 h2h3 c7c5 b2b3 g8f6 e2e3 c8f5 f1b5 f5d7 b5d7 b8d7 d2d3 g7g6 b1d2 a8c8 c1b2 f8g7 c2c4 e7e6 d1e2 e8g8 e1g1 f8e8 e3e4 d5d4 e4e5 f6h5 g2g3 d8a5 d2e4 d7e5 e4d6 e5c6 d6c8 e8c8 a2a3 a5b6 a1b1 a7a6 b2c1 h7h6 g3g4 h5f6 f3d2 a6a5 f2f4 c8d8 d2e4 f6e4 e2e4 b6c7 b1b2 d8a8 f4f5 e6f5 g4f5 g6g5 f5f6 g7h8 h3h4 c7e5 e4f3 e5c7",
+        "changed": true,
+        "prior": {
+          "move": "h4g5",
+          "san": "hxg5",
+          "score": "+261"
+        },
+        "trial": {
+          "move": "h4g5",
+          "san": "hxg5",
+          "score": "+269"
+        }
+      },
+      {
+        "source": "experiments/expansion/trend-external.pgn",
+        "game": 5,
+        "ply": 71,
+        "fen": "2r1k3/1R3pp1/2n1p2p/p7/2P5/1P4PP/5PK1/8 b - - 3 36",
+        "returns": [
+          "c6e5"
+        ],
+        "moves": "e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 f1c4 e7e6 g1f3 a7a6 e1g1 b7b5 c4b3 c6a5 c1g5 f8e7 g5e7 g8e7 d1d6 c8b7 f1d1 b7c6 f3e5 d8b8 d6d4 e8g8 e5d7 c6d7 d4d7 e7c6 d7d3 a5b3 a2b3 b8b6 d3d6 f8d8 d6g3 d8d1 a1d1 a8d8 d1d6 b6c7 e4e5 b5b4 g3f4 b4c3 b2c3 a6a5 h2h3 d8c8 g1h1 c7b8 f4e4 c6e7 d6d7 e7g6 d7b7 b8e5 e4e5 g6e5 c3c4 g8f8 g2g3 f8e8 h1g2 h7h6 b7a7 e5c6 a7b7",
+        "changed": true,
+        "prior": {
+          "move": "c6d4",
+          "san": "Nd4",
+          "score": "+282"
+        },
+        "trial": {
+          "move": "c6d4",
+          "san": "Nd4",
+          "score": "+293"
+        }
+      },
+      {
+        "source": "experiments/incursion/incursion-external.pgn",
+        "game": 4,
+        "ply": 101,
+        "fen": "8/2kb4/p7/2pPp3/2P5/P3P3/3KR1q1/8 b - - 4 51",
+        "returns": [
+          "g2h1"
+        ],
+        "moves": "c2c3 b8c6 d2d4 a7a6 c1f4 f7f5 e2e4 d7d6 f1d3 e7e5 f4d2 g8f6 e4f5 c6e7 d1a4 c7c6 a4c2 e5e4 d3e4 f6e4 c2e4 c8f5 e4e2 d8d7 g1f3 e8c8 e1g1 h7h6 f3h4 f5h7 f1e1 g7g5 h4f3 h8g8 b1a3 e7d5 c3c4 d5f4 d2f4 g5f4 a1d1 d7g7 g2g3 h6h5 d4d5 c6c5 e2e6 d8d7 b2b3 c8c7 e6h3 d7f7 h3h5 f7f5 h5h3 f4g3 e1e8 f5f3 h2g3 f3f5 h3h4 f5g5 d1e1 h7f5 h4f4 f5d7 e8a8 g8h8 a3c2 g7h6 g1f1 h6h3 f1e2 g5f5 f4e4 f5e5 e4e5 d6e5 c2e3 h3h5 g3g4 d7g4 e2d2 f8h6 a8h8 h6e3 f2e3 h5h8 e1f1 h8h6 f1f2 g4d7 a2a3 b7b5 f2e2 b5c4 b3c4 h6h1 e2e1 h1g2 e1e2",
+        "changed": true,
+        "prior": {
+          "move": "g2e4",
+          "san": "Qe4",
+          "score": "+844",
+          "reference_cp": 998,
+          "line": "51...Qe4 52. d6+ Kxd6 53. Rf2 Qb1 54. Rf3 Be6 55. Rf6"
+        },
+        "trial": {
+          "move": "g2f1",
+          "san": "Qf1",
+          "score": "+890",
+          "reference_cp": 1012,
+          "line": "51...Qf1 52. d6+ Kc6 53. a4 Qb1 54. a5 Bg4 55. Rg2"
+        }
+      },
+      {
+        "source": "experiments/passers/passers-external.pgn",
+        "game": 5,
+        "ply": 65,
+        "fen": "6k1/p4p2/p1b4p/6p1/2pP1pP1/2P4Q/1Pq4P/4BK2 b - - 6 33",
+        "returns": [
+          "c2e4"
+        ],
+        "moves": "e2e4 c7c5 f1e2 e7e6 b1c3 g8f6 f2f4 b8c6 a2a4 h7h6 d2d3 f8e7 c1d2 d7d5 e2f3 c6d4 e4e5 f6d7 c3b5 d4f5 g2g4 f5h4 b5d6 e7d6 e5d6 d8f6 c2c3 e6e5 f3d5 f6d6 d1b3 e8g8 g1f3 h4f3 d5f3 e5f4 e1g1 g7g5 a1d1 d7e5 b3d5 e5f3 d5f3 c8d7 a4a5 d7c6 f3h3 f8e8 d1e1 c5c4 d3d4 a8b8 e1e8 b8e8 a5a6 b7a6 f1e1 e8e1 d2e1 d6d5 g1f1 d5e4 f1f2 e4c2 f2f1",
+        "changed": true,
+        "prior": {
+          "move": "c2b2",
+          "san": "Qxb2",
+          "score": "+450"
+        },
+        "trial": {
+          "move": "c2b2",
+          "san": "Qxb2",
+          "score": "+436"
+        }
+      },
+      {
+        "source": "experiments/residual/delta-external.pgn",
+        "game": 3,
+        "ply": 64,
+        "fen": "8/p1r2p2/R3npkp/p1p1p3/2P1P2P/1PP1N1P1/2K2P2/8 w - - 4 33",
+        "returns": [
+          "e3f5"
+        ],
+        "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 d2d3 g8f6 b1c3 d7d6 c3a4 e8g8 a4c5 d6c5 a2a4 d8d6 c1e3 f6g4 e3g5 h7h6 g5h4 c8e6 h2h3 e6c4 d3c4 g4f6 d1d6 c7d6 h4f6 g7f6 e1c1 f8d8 f3h4 g8h7 h4f5 c6d4 f5e3 a8c8 c2c3 d4e2 c1c2 e2f4 d1d2 c8c6 h3h4 c6a6 b2b3 a6c6 h1d1 h7g6 e3f5 c6c7 g2g3 f4e6 d2d6 d8d6 d1d6 b7b6 a4a5 b6a5 d6a6 e6g7 f5e3 g7e6",
+        "changed": true,
+        "prior": {
+          "move": "a6a5",
+          "san": "Rxa5",
+          "score": "+168",
+          "reference_cp": 524,
+          "line": "33. Rxa5 Rb7 34. f3 h5 35. Ra1 Rd7 36. g4 Rb7"
+        },
+        "trial": {
+          "move": "e3d5",
+          "san": "Nd5",
+          "score": "+168",
+          "reference_cp": 538,
+          "line": "33. Nd5 Rb7 34. Ne3 a4 35. Rxa4 h5 36. f3 Rc7"
+        }
+      },
+      {
+        "source": "experiments/passers/passers-external.pgn",
+        "game": 7,
+        "ply": 33,
+        "fen": "r1r3k1/pppn1ppp/8/3Pp3/2P4b/2NP1P1q/PP2QP1P/R1B3RK b - - 10 17",
+        "returns": [
+          "c8e8"
+        ],
+        "moves": "c2c3 e7e5 e2e4 d7d6 d1c2 f8e7 f1c4 g8f6 g1f3 e8g8 e1g1 d6d5 c4d5 f6d5 e4d5 e7f6 c3c4 f8e8 b1c3 c8g4 d2d3 g4f3 g2f3 d8d7 g1h1 d7h3 c2e2 b8d7 f1g1 f6h4 c3b5 e8c8 b5c3",
+        "changed": true,
+        "prior": {
+          "move": "c8d8",
+          "san": "Rd8",
+          "score": "+64",
+          "reference_cp": -125,
+          "line": "17...Rd8 18. Rg2 g6 19. Bd2 c6 20. Rag1 Rac8 21. Qe3"
+        },
+        "trial": {
+          "move": "c8e8",
+          "san": "Re8",
+          "score": "+64",
+          "reference_cp": -113,
+          "line": "17...Re8 18. Nb5"
+        }
+      },
+      {
+        "source": "experiments/threats/protected-external.pgn",
+        "game": 6,
+        "ply": 46,
+        "fen": "3r2k1/pp1bb2p/4p3/3p1p2/7p/1NP3P1/PP1Q1P1q/2KR2R1 w - - 6 24",
+        "returns": [
+          "g1h1"
+        ],
+        "moves": "d2d4 d7d5 g1f3 e7e6 c2c3 g8f6 c1f4 c7c5 d1c2 b8c6 b1d2 c5d4 f3d4 c8d7 d4f3 f8e7 e2e4 e8g8 e4e5 f6h5 f4e3 f7f5 d2b3 d8c7 f1e2 g7g6 e1c1 a8d8 h1e1 c6e5 f3e5 c7e5 e2h5 g6h5 e3h6 e5h2 h6f8 e7f8 g2g3 h5h4 c2d2 f8e7 e1h1 h2g2 h1g1 g2h2",
+        "changed": false,
+        "prior": {
+          "move": "g3h4",
+          "san": "gxh4+",
+          "score": "+32"
+        },
+        "trial": {
+          "move": "g3h4",
+          "san": "gxh4+",
+          "score": "+32"
+        }
+      },
+      {
+        "source": "experiments/coordination/coord-external.pgn",
+        "game": 9,
+        "ply": 91,
+        "fen": "8/p5p1/8/1p3k2/1P1K3b/P7/8/8 b - - 3 46",
+        "returns": [
+          "f5g6"
+        ],
+        "moves": "d2d4 c7c6 b1d2 d7d5 g1f3 g8f6 c2c4 e7e6 d1c2 b8d7 b2b3 b7b6 e2e4 d5e4 d2e4 c6c5 d4c5 d7c5 e4f6 d8f6 c1b2 f6g6 c2g6 h7g6 f1e2 c8b7 a1d1 f7f6 e1g1 f8e7 f1e1 e6e5 h2h3 a8c8 f3d2 e8f7 d2b1 h8d8 b1c3 c5e6 d1d8 c8d8 c3d5 b7d5 c4d5 d8d5 b2c3 d5c5 e1c1 e6f4 e2f1 e5e4 b3b4 c5c7 c3d2 c7c1 d2c1 f4d3 c1d2 f6f5 a2a3 f7e6 f1e2 e6d5 g2g4 e7h4 f2f3 d5d4 g4f5 e4e3 d2e3 d4e3 e2d3 e3d3 f5g6 b6b5 g1f1 d3e3 f3f4 e3f4 f1e2 f4f5 e2d3 h4f6 h3h4 f6h4 d3d4 f5g6 d4c5 g6f5 c5d4",
+        "changed": true,
+        "prior": {
+          "move": "g7g5",
+          "san": "g5",
+          "score": "+547"
+        },
+        "trial": {
+          "move": "g7g5",
+          "san": "g5",
+          "score": "+565"
+        }
+      },
+      {
+        "source": "experiments/races/race-external.pgn",
+        "game": 16,
+        "ply": 46,
+        "fen": "2Q2b2/p3kpp1/8/4p2q/4Pnp1/2P5/PP3PPr/R1BN2K1 w - - 5 24",
+        "returns": [
+          "c8b7"
+        ],
+        "moves": "e2e4 d7d5 b1c3 d5e4 g1e2 g8f6 e2g3 b8c6 g3e4 e7e5 d2d3 f6e4 d3e4 c6d4 c3d5 c8d7 c2c3 d4e6 f1e2 c7c6 d5e3 e6f4 e1g1 h7h5 e2f3 d8g5 g1h1 a8d8 d1b3 d7g4 b3b7 h8h6 f3g4 h5g4 f1d1 d8d1 e3d1 h6h2 h1g1 g5h5 b7c6 e8e7 c6b7 e7e6 b7c8 e6e7",
+        "changed": true,
+        "prior": {
+          "move": "c8b7",
+          "san": "Qb7+",
+          "score": "0",
+          "reference_cp": -845,
+          "line": "24. Qb7+ Kf6 25. Qc6+ Ne6 26. Kf1 g3 27. f3 Bc5"
+        },
+        "trial": {
+          "move": "c8c7",
+          "san": "Qc7+",
+          "score": "-147",
+          "reference_cp": -961,
+          "line": "24. Qc7+ Kf6 25. Qc6+ Ne6 26. Bg5+ Kxg5 27. Kf1 g3"
+        }
+      },
+      {
+        "source": "experiments/quiescence/horizon-external.pgn",
+        "game": 14,
+        "ply": 59,
+        "fen": "r3r1k1/1p2qpp1/2n2nbp/1BPp4/pP1N4/P3PN1P/1Q3PP1/2R1R1K1 b - - 3 30",
+        "returns": [
+          "e7c7"
+        ],
+        "moves": "d2d4 b8c6 g1f3 g8f6 e2e3 d7d5 f1e2 c8g4 c2c3 g4h5 d1b3 c6a5 b3a3 c7c6 a3a4 a7a6 a4c2 h5g6 c2d1 e7e6 b1d2 c6c5 d4c5 a5c6 b2b4 a6a5 d1b3 f8e7 a2a3 e8g8 c1b2 d8c7 e1g1 f6g4 c3c4 a5a4 b3a2 e7f6 b2f6 g4f6 a2b2 a8c8 c4d5 e6d5 a1c1 f8e8 f1e1 c7e7 e2b5 c8a8 f3d4 e7d7 h2h3 d7c7 d2f3 h7h6 b5f1 c7e7 f1b5",
+        "changed": true,
+        "prior": {
+          "move": "e7c7",
+          "san": "Qc7",
+          "score": "0"
+        },
+        "trial": {
+          "move": "e7c7",
+          "san": "Qc7",
+          "score": "-74"
+        }
+      },
+      {
+        "source": "experiments/forks/frontier-external.pgn",
+        "game": 3,
+        "ply": 13,
+        "fen": "rn2kbnr/1pq1pppp/p1p1b3/3p4/2PP4/1Q2PN2/PP3PPP/RNB1KB1R b KQkq - 5 7",
+        "returns": [
+          "e6f5"
+        ],
+        "moves": "d2d4 c7c6 g1f3 d7d5 e2e3 c8f5 c2c4 a7a6 d1b3 d8c7 f3h4 f5e6 h4f3",
+        "changed": true,
+        "prior": {
+          "move": "e6f5",
+          "san": "Bf5",
+          "score": "0",
+          "reference_cp": -32,
+          "line": "7...Bf5 8. Nc3 e6 9. Bd2 Be7 10. Rc1 Nf6 11. Nh4"
+        },
+        "trial": {
+          "move": "b7b5",
+          "san": "b5",
+          "score": "-29",
+          "reference_cp": -83,
+          "line": "7...b5 8. cxb5"
+        }
+      },
+      {
+        "source": "experiments/shelter/shelter-external.pgn",
+        "game": 4,
+        "ply": 51,
+        "fen": "2kr4/1pp2qr1/p2b4/7p/P7/2P1P1Nb/1PQ2PPP/3RR1K1 b - - 3 26",
+        "returns": [
+          "h3d7"
+        ],
+        "moves": "c2c3 e7e5 d1a4 b8c6 d2d4 a7a6 d4e5 c6e5 g1f3 e5g6 c1g5 f7f6 g5h4 g6h4 a4h4 f6f5 h4g3 d7d6 b1d2 d8e7 e2e3 g8f6 f1c4 c8d7 e1g1 g7g6 c4d3 e8c8 f1e1 f6e4 d3e4 f5e4 f3g5 h7h6 g5e4 d6d5 g3g6 d5e4 d2e4 h8h7 e4g3 h7g7 g6c2 e7f7 a1d1 f8d6 a2a4 h6h5 g3e4 d7h3 e4g3",
+        "changed": true,
+        "prior": {
+          "move": "h3g4",
+          "san": "Bg4",
+          "score": "+157"
+        },
+        "trial": {
+          "move": "h3g4",
+          "san": "Bg4",
+          "score": "+105"
+        }
+      },
+      {
+        "source": "experiments/continuation/context-external.pgn",
+        "game": 15,
+        "ply": 96,
+        "fen": "1Q6/3k4/4pbP1/7K/3nPP2/8/7P/8 w - - 9 49",
+        "returns": [
+          "b8b7"
+        ],
+        "moves": "g1f3 g8f6 e2e3 c7c6 f1e2 e7e6 c2c4 h7h6 e1g1 f8e7 b1c3 d7d5 d1c2 e8g8 a2a3 d5c4 e2c4 b7b5 c4a2 b5b4 c3e4 f6e4 c2e4 c8a6 a2b1 g7g6 f1e1 b4a3 b2b4 d8d6 c1a3 a6b5 f3e5 d6d2 b1a2 e7f6 e1d1 d2c3 e5g6 c3a3 g6f8 g8f8 a2e6 a3b2 e4h7 f7e6 h7b7 b5e2 b7a8 b2e5 a1a5 e2d1 a5e5 f6e5 a8a7 f8e8 f2f4 e5d6 a7d4 e8e7 d4d1 b8a6 d1b1 a6b4 b1h7 e7e8 h7h6 e8d7 h6h7 d6e7 g2g4 b4d5 g1f2 c6c5 h7e4 d5b4 g4g5 b4c6 f2f3 c5c4 f3g4 e7b4 e4c4 b4e7 g5g6 e7f6 e3e4 f6g7 g4h5 c6d4 c4a6 g7f6 a6b7 d7d8 b7b8 d8d7",
+        "changed": true,
+        "prior": {
+          "move": "e4e5",
+          "san": "e5",
+          "score": "+1060"
+        },
+        "trial": {
+          "move": "e4e5",
+          "san": "e5",
+          "score": "+978"
+        }
+      },
+      {
+        "source": "experiments/forks/pawnroot-external.pgn",
+        "game": 3,
+        "ply": 48,
+        "fen": "3r2k1/pp1brp1p/8/2Ppnp2/3N4/PP2P1P1/3K1PRP/R4B2 w - - 3 25",
+        "returns": [
+          "g2g1"
+        ],
+        "moves": "c2c3 e7e5 c3c4 b8c6 b1c3 f8c5 a2a3 c5d4 g1f3 g8f6 f3d4 e5d4 c3d5 d7d6 g2g3 e8g8 d2d3 f8e8 c1g5 c8g4 d1d2 g4f3 g5f6 g7f6 d2h6 e8e6 h1g1 f6f5 h6h4 c6e5 h4d8 a8d8 d5c7 e6e7 c7b5 e5d3 e1d2 d3e5 b5d4 f3c6 b2b3 d6d5 c4c5 c6d7 e2e3 e5g4 g1g2 g4e5",
+        "changed": true,
+        "prior": {
+          "move": "f1d3",
+          "san": "Bd3",
+          "score": "+154",
+          "reference_cp": 430,
+          "line": "25. Bd3 Rc8 26. b4 b6 27. cxb6 axb6 28. Rgg1 Nc4+"
+        },
+        "trial": {
+          "move": "a1c1",
+          "san": "Rc1",
+          "score": "+156",
+          "reference_cp": 404,
+          "line": "25. Rc1 Kg7 26. Bd3 Kf6 27. Rgg1 Ng4 28. Ke2 a6"
+        }
+      },
+      {
+        "source": "experiments/perspectives/mono-external.pgn",
+        "game": 12,
+        "ply": 32,
+        "fen": "Nrb2b1r/3pk2p/pp2pnp1/2p3N1/2P5/8/PP2PPPP/3RKB1R w - - 6 17",
+        "returns": [
+          "a8c7"
+        ],
+        "moves": "d2d4 g8f6 c1f4 c7c6 c2c4 f6h5 f4b8 d8a5 d1d2 a5d2 e1d2 a8b8 d2e1 b7b6 b1c3 h5f6 g1f3 c6c5 a1d1 e7e6 d4d5 g7g6 d5e6 f7e6 c3b5 a7a6 b5c7 e8e7 f3g5 b8b7 c7a8 b7b8",
+        "changed": true,
+        "prior": {
+          "move": "a8c7",
+          "san": "Nc7",
+          "score": "0"
+        },
+        "trial": {
+          "move": "a8c7",
+          "san": "Nc7",
+          "score": "-82"
+        }
+      },
+      {
+        "source": "experiments/coordination/coord-external.pgn",
+        "game": 13,
+        "ply": 121,
+        "fen": "8/8/6K1/8/8/r5p1/6kp/2R5 b - - 7 61",
+        "returns": [
+          "g2h3"
+        ],
+        "moves": "d2d4 b8c6 e2e4 e7e5 g1f3 e5d4 f1e2 d7d5 f3d4 f8b4 b1c3 d5e4 d4b5 c8d7 e1g1 g8f6 c1f4 b4a5 c3d5 e8g8 f4c7 a5c7 b5c7 f6d5 c7d5 d8g5 f2f4 e4f3 e2f3 c6e5 f3e4 f7f5 e4f3 f5f4 c2c4 e5f3 d1f3 d7g4 f3f2 f4f3 h2h4 g5h5 a1e1 g8h8 e1e7 h5g6 g1h2 b7b5 b2b3 b5c4 b3c4 a8c8 f2d4 g4h3 f1f2 h3g2 d5e3 f8g8 e3g2 f3g2 f2g2 c8c4 g2g6 c4d4 g6a6 d4h4 h2g3 h4h5 a6a7 h5g5 g3f3 h7h5 e7f7 g8c8 a7c7 c8c7 f7c7 g5a5 c7c2 h8h7 c2h2 a5a3 f3e4 h7h6 h2d2 h5h4 e4f5 a3a4 d2h2 g7g6 f5e5 h6h5 e5f6 a4a6 f6g7 g6g5 g7f7 g5g4 h2d2 h4h3 d2h2 h5h4 h2c2 a6a3 f7f6 h4g3 c2c1 h3h2 f6g6 a3a2 g6g5 g3h3 g5f6 g4g3 f6g5 a2a5 g5g6 a5a3 c1c5 h3g2 c5c1",
+        "changed": false,
+        "prior": {
+          "move": "h2h1q",
+          "san": "h1=Q",
+          "score": "+804"
+        },
+        "trial": {
+          "move": "h2h1q",
+          "san": "h1=Q",
+          "score": "+804"
+        }
+      },
+      {
+        "source": "experiments/continuation/context-external.pgn",
+        "game": 3,
+        "ply": 76,
+        "fen": "5Q2/rkq5/4R3/1P5p/8/Pp1P4/5PPP/2R3K1 w - - 4 39",
+        "returns": [
+          "e6e7"
+        ],
+        "moves": "e2e4 g8f6 d1f3 d7d5 e4d5 d8d5 f1e2 d5a5 a2a3 e7e5 b2b4 a5a4 f3d3 f8d6 b1c3 a4c6 e2f3 c6b6 g1e2 c8d7 e1g1 e8g8 c3e4 f6e4 f3e4 a7a5 e4h7 g8h8 h7e4 a5b4 d3g3 h8g8 g3h4 g7g6 d2d3 b8c6 c1g5 d7g4 g5f6 g4h5 e2g3 b4b3 g3h5 d6e7 e4c6 b6c6 f6e7 g6h5 e7f6 f8d8 h4g5 g8f8 a1e1 d8d5 g5g7 f8e8 c2c4 d5d8 e1e5 e8d7 g7f7 d7c8 f6d8 b7b5 e5e7 a8a7 f7f8 c8b7 c4b5 c6c5 d8c7 c5c7 f1c1 b7b6 e7e6 b6b7",
+        "changed": true,
+        "prior": {
+          "move": "c1c7",
+          "san": "Rxc7+",
+          "score": "#+3"
+        },
+        "trial": {
+          "move": "c1c7",
+          "san": "Rxc7+",
+          "score": "#+3"
+        }
+      },
+      {
+        "source": "experiments/perspectives/correct-external.pgn",
+        "game": 6,
+        "ply": 84,
+        "fen": "r5k1/6p1/P2n2p1/2N5/P2P2Pp/1R5P/5P2/6K1 w - - 7 43",
+        "returns": [
+          "b3b7"
+        ],
+        "moves": "g1f3 c7c6 c2c3 g8f6 e2e3 a7a5 a2a4 d7d5 d2d4 c8f5 g2g3 f5g4 f1g2 g4h5 b2b3 e7e6 d1c2 f8d6 e1g1 h5g6 c2a2 e8g8 c1a3 f6e4 f1c1 c6c5 f3e5 c5d4 c3d4 d6a3 b1a3 b8d7 e5g6 f7g6 g2e4 d5e4 a3b5 a8c8 b3b4 d8e7 b4a5 d7f6 a2a3 e7a3 b5a3 c8a8 a3c4 f6g4 c1f1 a8c8 c4d6 c8c2 d6e4 f8c8 a1b1 c8c7 e4d6 h7h6 b1b7 c7b7 d6b7 e6e5 a5a6 e5d4 e3d4 c2c8 f1b1 c8b8 b1b4 h6h5 b4b5 b8a8 b7c5 h5h4 h2h3 g4h6 g3g4 h6f7 b5b4 f7d6 b4b7 a8d8 b7b3 d8a8",
+        "changed": true,
+        "prior": {
+          "move": "b3b6",
+          "san": "Rb6",
+          "score": "+442"
+        },
+        "trial": {
+          "move": "b3b6",
+          "san": "Rb6",
+          "score": "+458"
+        }
+      },
+      {
+        "source": "experiments/perspectives/correct-external.pgn",
+        "game": 10,
+        "ply": 88,
+        "fen": "8/4r3/1n3kpp/1B2b3/pP2R2P/8/1P6/4R2K w - - 3 45",
+        "returns": [
+          "b5c6"
+        ],
+        "moves": "g1f3 c7c6 c2c3 d8c7 e2e4 d7d5 d1e2 c8g4 e2e3 g8f6 e4d5 f6d5 e3e4 f7f5 e4e5 g4f3 e5f5 f3g2 f1g2 d5f4 e1g1 g7g6 f5g5 f8g7 d2d4 f4e2 g1h1 e2c1 f1c1 e8g8 c1e1 e7e5 d4e5 f8f2 g5h4 f2f5 b1d2 f5h5 h4c4 g8h8 d2f3 b8d7 c4f7 h5f5 f7e7 g7f8 e7e6 d7c5 e6c4 a8e8 e1e3 b7b5 c4h4 f8g7 a1e1 a7a5 f3g5 h7h6 g5f3 c7f7 h4d4 c5d7 d4a7 g7e5 a7a5 h8g7 a2a4 f7c4 a5b4 c4b4 c3b4 b5a4 g2h3 f5f3 e3f3 d7b6 f3e3 g7f6 e3e4 b6d5 h3d7 e8e7 d7c6 d5b6 h2h4 e7e6 c6b5 e6e7",
+        "changed": true,
+        "prior": {
+          "move": "h1g2",
+          "san": "Kg2",
+          "score": "+180"
+        },
+        "trial": {
+          "move": "h1g2",
+          "san": "Kg2",
+          "score": "+180"
+        }
+      },
+      {
+        "source": "experiments/perspectives/mono-external.pgn",
+        "game": 11,
+        "ply": 100,
+        "fen": "4R3/3P2k1/4K1p1/2p4p/2P1N2b/8/8/8 w - - 6 51",
+        "returns": [
+          "e6d5"
+        ],
+        "moves": "d2d4 g8f6 c1f4 c7c6 c2c4 f6h5 f4b8 d8a5 d1d2 a5d2 e1d2 a8b8 d2e1 b7b6 b1c3 h5f6 e2e4 c6c5 d4d5 e7e5 g2g3 c8a6 a2a4 f8e7 g1f3 d7d6 a4a5 b6a5 a1a5 a6c8 a5a7 b8b2 f3d2 c8d7 h2h4 e8g8 g3g4 b2c2 g4g5 d7g4 c3d1 c2d2 e1d2 f6e4 d2e3 e7d8 f1h3 g4h3 h1h3 f7f5 e3e2 d8b6 a7a6 b6c7 f2f3 e4f6 g5f6 f8f6 a6a8 f6f8 a8f8 g8f8 d1c3 c7a5 c3b5 f8e7 h3h1 e7f6 b5d6 h7h5 h1a1 a5c3 a1a7 f6g6 d6b5 c3b2 d5d6 g6f6 a7e7 e5e4 f3e4 f5e4 e7e4 f6f7 d6d7 b2f6 b5d6 f7g8 e4e8 g8h7 e2f3 f6h4 f3e4 g7g6 e4d5 h7g7 d6e4 g7h6 d5e6 h6g7",
+        "changed": false,
+        "prior": {
+          "move": "e8e7",
+          "san": "Re7+",
+          "score": "+1256"
+        },
+        "trial": {
+          "move": "e8e7",
+          "san": "Re7+",
+          "score": "+1256"
+        }
+      },
+      {
+        "source": "experiments/forks/pawnroot-external.pgn",
+        "game": 4,
+        "ply": 85,
+        "fen": "8/4R1pk/p7/P2p4/2p2Bn1/3q2Pp/1P5P/4R1K1 b - - 3 43",
+        "returns": [
+          "d3f5"
+        ],
+        "moves": "c2c3 e7e5 c3c4 b8c6 b1c3 f8c5 a2a3 c5d4 g1f3 g8f6 f3d4 e5d4 c3d5 d7d6 g2g3 e8g8 d2d3 f6d5 c4d5 c6e5 f1g2 c8d7 e1g1 c7c5 a3a4 d8c8 c1f4 f8e8 a4a5 d7h3 e2e4 d4e3 f2e3 h3g2 g1g2 f7f5 e3e4 f5e4 d3e4 e5f7 d1e2 b7b5 e2b5 a8b8 b5e2 b8b4 a1e1 e8e4 e2e4 b4e4 e1e4 h7h5 f1f2 h5h4 g2g1 h4h3 e4e7 c8g4 e7e8 g8h7 e8e1 a7a6 e1e2 g4h5 e2d2 h5g6 f2f1 g6e4 d2f2 e4d5 f2d2 d5e4 g1f2 d6d5 d2e2 e4f5 e2e7 f7h6 f1e1 h6g4 f2g1 c5c4 e1c1 f5d3 c1e1",
+        "changed": true,
+        "prior": {
+          "move": "d3d4",
+          "san": "Qd4+",
+          "score": "+433"
+        },
+        "trial": {
+          "move": "d3d4",
+          "san": "Qd4+",
+          "score": "+421"
+        }
+      },
+      {
+        "source": "experiments/expansion/trend-external.pgn",
+        "game": 6,
+        "ply": 84,
+        "fen": "8/3k4/4p3/1P3p2/2N2P2/7p/P3K2P/8 w - - 5 43",
+        "returns": [
+          "e2f1"
+        ],
+        "moves": "e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 f1c4 e7e6 g1f3 a7a6 e1g1 b7b5 c4b3 c6a5 b3c2 b5b4 c3a4 c8b7 c1e3 a5c4 e3d4 b7c6 c2d3 d7d5 e4d5 c6d5 d3c4 d5c4 a4b6 c4f1 g1f1 g8f6 d1a4 f6d7 f3e5 a8a7 a1d1 f8d6 e5d7 a7d7 d4c5 e8g8 a4d7 d8d7 b6d7 d6c5 d7c5 a6a5 c5d3 f8c8 d1c1 c8c1 d3c1 g8f8 c1b3 a5a4 b3c5 a4a3 b2b3 h7h5 c5a6 g7g5 a6b4 g5g4 b4c2 h5h4 c2a3 f8e7 a3c4 h4h3 g2h3 g4h3 b3b4 e7d7 b4b5 f7f5 f2f4 d7c8 f1f2 c8c7 f2e2 c7d7",
+        "changed": false,
+        "prior": {
+          "move": "a2a4",
+          "san": "a4",
+          "score": "+604"
+        },
+        "trial": {
+          "move": "a2a4",
+          "san": "a4",
+          "score": "+604"
+        }
+      },
+      {
+        "source": "experiments/continuation/context-external.pgn",
+        "game": 12,
+        "ply": 67,
+        "fen": "8/1p2b3/4k3/4np1p/1p2p1pP/1P2P1P1/1P1BKP2/rBR5 b - - 3 34",
+        "returns": [
+          "a1a5"
+        ],
+        "moves": "d2d4 d7d5 e2e3 c8f5 c2c4 c7c6 d1b3 d8b6 c4d5 b6b3 a2b3 c6d5 f1b5 b8d7 c1d2 a7a6 b1c3 e7e6 b5e2 g8f6 g1f3 f5c2 c3b5 a8c8 a1c1 a6b5 e2d3 f8d6 c1c2 c8c2 d3c2 e8e7 e1e2 h8a8 c2b1 f6e4 h1c1 f7f5 h2h3 h7h6 d2e1 g7g5 f3d2 h6h5 d2e4 d5e4 h3h4 g5g4 e1c3 b5b4 c3e1 e6e5 e1d2 e7e6 c1d1 a8a5 g2g3 d7b8 d4e5 d6e7 d1e1 b8c6 e1c1 c6e5 c1c7 a5a1 c7c1",
+        "changed": true,
+        "prior": {
+          "move": "e7f8",
+          "san": "Bf8",
+          "score": "+77",
+          "reference_cp": 168,
+          "line": "34...Bf8 35. Bc2 Ra8 36. Rb1 Be7 37. Bd1 Ra2 38. Bc2"
+        },
+        "trial": {
+          "move": "e5f3",
+          "san": "Nf3",
+          "score": "+83",
+          "reference_cp": 160,
+          "line": "34...Nf3 35. Be1 Bf8 36. Rd1 Ne5 37. Bd2 Ra8 38. Rc1"
+        }
+      },
+      {
+        "source": "experiments/incursion/incursion-external.pgn",
+        "game": 3,
+        "ply": 56,
+        "fen": "2q1kb1r/1p2nNp1/2p3Qp/8/3P4/2P5/3B2PP/5RK1 w k - 4 29",
+        "returns": [
+          "g6g3"
+        ],
+        "moves": "c2c3 b8c6 d2d4 a7a6 c1f4 f7f5 e2e4 d7d6 f1d3 e7e5 f4d2 g8f6 e4f5 c6e7 d1a4 c7c6 a4c2 e5e4 d3e4 f6e4 c2e4 c8f5 e4e3 d8b6 b2b3 d6d5 g1f3 a6a5 e1g1 a5a4 b1a3 a4b3 a2b3 b6b3 f3h4 f5e4 f2f3 a8a3 a1a3 b3a3 f3e4 d5e4 e3e4 a3a5 h4f3 a5d5 e4f4 d5f5 f4g3 f5c8 f3g5 h7h6 g5f7 e7f5 g3g6 f5e7",
+        "changed": true,
+        "prior": {
+          "move": "f1e1",
+          "san": "Re1",
+          "score": "+631",
+          "reference_cp": 945,
+          "line": "29. Re1 Qd7 30. Nxh8+ Kd8 31. Qf7 Qf5 32. Rxe7 Qxf7"
+        },
+        "trial": {
+          "move": "g6e4",
+          "san": "Qe4",
+          "score": "+507",
+          "reference_cp": 951,
+          "line": "29. Qe4 Rg8 30. Nd6+ Kd8 31. Nxc8 Nxc8 32. Qe6 Rh8"
+        }
+      },
+      {
+        "source": "experiments/repetitions/visit-external.pgn",
+        "game": 2,
+        "ply": 50,
+        "fen": "r2kr3/3b1pp1/p1p2n1p/1pP2P2/4P3/5PB1/P3B2P/3RK2R w - - 4 26",
+        "returns": [
+          "g3h4"
+        ],
+        "moves": "d2d4 d7d5 e2e3 g8f6 c2c4 b8c6 c4d5 d8d5 g1f3 e7e5 d4e5 d5d1 e1d1 f6d7 b1c3 c6e5 c3b5 e8d8 f1e2 e5f3 g2f3 a7a6 b5c3 d7e5 f3f4 e5g4 d1e1 g4f6 e3e4 f8b4 f2f3 b4c5 f4f5 h8e8 c1g5 c7c6 a1d1 c8d7 c3a4 c5a7 b2b4 b7b5 a4c5 a7c5 b4c5 h7h6 g5h4 d8c7 h4g3 c7d8",
+        "changed": true,
+        "prior": {
+          "move": "h1g1",
+          "san": "Rg1",
+          "score": "+109"
+        },
+        "trial": {
+          "move": "h1g1",
+          "san": "Rg1",
+          "score": "+103"
+        }
+      },
+      {
+        "source": "experiments/scouts/scout-external.pgn",
+        "game": 4,
+        "ply": 52,
+        "fen": "1b1rr1k1/p4pp1/Pp5p/1N1p4/3Pn3/2P1P3/1P1B1KBq/R2QR3 w - - 7 27",
+        "returns": [
+          "f2f1"
+        ],
+        "moves": "g1f3 c7c5 b1c3 b8c6 c3e4 g8f6 e4c5 d7d5 c5b3 e7e6 e2e3 e6e5 a2a4 d8c7 h2h3 c8d7 a4a5 f8d6 c2c3 e8g8 d2d3 h7h6 f1e2 a8d8 a5a6 b7b6 e1g1 f8e8 f1e1 e5e4 f3d4 c6d4 b3d4 c7c8 c1d2 d7h3 d4b5 d6b8 d3d4 c8f5 g2h3 f5h3 f2f4 e4f3 e2f3 f6e4 f3g2 h3h2 g1f1 e4g3 f1f2 g3e4",
+        "changed": true,
+        "prior": {
+          "move": "f2f1",
+          "san": "Kf1",
+          "score": "0"
+        },
+        "trial": {
+          "move": "f2f1",
+          "san": "Kf1",
+          "score": "0"
+        }
+      },
+      {
+        "source": "experiments/shelter/shelter-external.pgn",
+        "game": 14,
+        "ply": 44,
+        "fen": "5rk1/1bq1bppp/2n1p2n/3rP3/6P1/2P2N1P/Q2N1PB1/R1B1R1K1 w - - 3 23",
+        "returns": [
+          "a2b3"
+        ],
+        "moves": "e2e4 c7c5 c2c3 e7e6 d2d3 b8c6 b1d2 g8f6 f1e2 d8c7 a2a3 d7d5 g1f3 f8e7 e1g1 b7b6 f1e1 e8g8 e2f1 d5e4 d3e4 c8b7 e4e5 f6g4 d1e2 a8d8 h2h3 g4h6 g2g4 a7a6 f1g2 b6b5 a3a4 c5c4 b2b3 c4b3 a4b5 a6b5 e2b5 d8d5 b5b3 c6a5 b3a2 a5c6",
+        "changed": true,
+        "prior": {
+          "move": "d2c4",
+          "san": "Nc4",
+          "score": "+82"
+        },
+        "trial": {
+          "move": "d2c4",
+          "san": "Nc4",
+          "score": "+50"
+        }
+      },
+      {
+        "source": "experiments/perspectives/mono-external.pgn",
+        "game": 7,
+        "ply": 90,
+        "fen": "7R/5p2/5k2/4p3/3p4/6P1/2r2PK1/3R4 w - - 5 46",
+        "returns": [
+          "g2f1"
+        ],
+        "moves": "e2e4 d7d5 d2d3 b8c6 g1f3 e7e6 e4e5 d5d4 g2g3 g8e7 b1d2 a7a5 c2c3 b7b6 d1c2 c8a6 a2a3 d8d7 h2h4 a8d8 c3c4 e7g6 b2b4 a5b4 a3b4 c6b4 c2b3 c7c5 h4h5 g6e7 d2e4 d7b7 f1g2 e7c6 h5h6 c6a5 b3b1 b7c7 e4d6 d8d6 e5d6 c7d6 c1f4 d6e7 e1g1 g7h6 f1e1 f8g7 f3h4 e8g8 h4f5 e7f6 f5g7 f6g7 f4d2 f8b8 d2b4 c5b4 b1b4 g7f8 b4f8 g8f8 e1b1 a6c4 d3c4 a5c4 b1b4 b6b5 g2f1 b8c8 b4b5 c4d2 a1d1 d2f1 g1f1 c8c4 b5e5 f8e7 e5e4 c4c7 e4h4 e6e5 h4h6 c7c2 h6h7 e7f6 h7h8 c2b2 f1g2 b2c2",
+        "changed": true,
+        "prior": {
+          "move": "h8e8",
+          "san": "Re8",
+          "score": "+394",
+          "reference_cp": 672,
+          "line": "46. Re8 Kf5 47. Ra1 d3 48. Ra5 Re2 49. Rd8 Re1"
+        },
+        "trial": {
+          "move": "g2f3",
+          "san": "Kf3",
+          "score": "+395",
+          "reference_cp": 626,
+          "line": "46. Kf3 e4+ 47. Kxe4 Rxf2 48. Rg8 Rf5 49. Rxd4 Re5+"
+        }
+      },
+      {
+        "source": "experiments/expansion/expanded-external.pgn",
+        "game": 6,
+        "ply": 46,
+        "fen": "2b2rk1/1p3pp1/2p4p/r3pP2/4P3/pPP1Q1Pq/P1B2R1P/2KR4 w - - 6 24",
+        "returns": [
+          "f2f1"
+        ],
+        "moves": "e2e4 e7e5 b1c3 g8f6 f1c4 f8c5 d2d3 h7h6 f2f4 d7d6 g1f3 a7a6 d1e2 b8c6 f4f5 c6d4 f3d4 c5d4 c3d5 f6d5 c4d5 c7c6 d5b3 d8h4 g2g3 h4h3 c2c3 d4b6 c1e3 b6e3 e2e3 a6a5 d3d4 a5a4 b3c2 a4a3 b2b3 e8g8 d4e5 d6e5 e1c1 a8a5 h1f1 a5b5 f1f2 b5a5",
+        "changed": true,
+        "prior": {
+          "move": "c1b1",
+          "san": "Kb1",
+          "score": "+14",
+          "reference_cp": 321,
+          "line": "24. Kb1 c5 25. Rd6 Kh7 26. Bd3 Qh5 27. Rd2 Qg5"
+        },
+        "trial": {
+          "move": "b3b4",
+          "san": "b4",
+          "score": "+29",
+          "reference_cp": 365,
+          "line": "24. b4 Ra8 25. Bb3 b6 26. Qxb6 Qg4 27. Qxc6 Rb8"
+        }
+      },
+      {
+        "source": "experiments/perspectives/dual-external.pgn",
+        "game": 6,
+        "ply": 50,
+        "fen": "rn1Q4/1p3pp1/pP2p1k1/3p4/8/6P1/1PP5/2B3K1 w - - 3 26",
+        "returns": [
+          "d8g8"
+        ],
+        "moves": "e2e4 d7d5 b1c3 c7c6 e4d5 c6d5 d2d4 g8f6 f1b5 c8d7 a2a4 d7b5 a4b5 d8c7 d1f3 e7e6 g2g4 h7h6 h2h4 f8d6 g4g5 f6g8 f3g2 h6g5 h4g5 h8h1 g2h1 d6b4 h1h8 b4c3 e1f1 c3d4 h8g8 e8e7 g5g6 e7f6 a1a3 d4c5 a3f3 f6g6 f3g3 c7g3 f2g3 c5g1 f1g1 a7a6 b5b6 g6f6 g8d8 f6g6",
+        "changed": false,
+        "prior": {
+          "move": "c1f4",
+          "san": "Bf4",
+          "score": "+711"
+        },
+        "trial": {
+          "move": "c1f4",
+          "san": "Bf4",
+          "score": "+711"
+        }
+      },
+      {
+        "source": "experiments/races/race-external.pgn",
+        "game": 7,
+        "ply": 74,
+        "fen": "4rb2/1pp2p1k/p5pp/P1PrP3/1P3P1P/3p1N2/3B2R1/6RK w - - 3 38",
+        "returns": [
+          "g1a1"
+        ],
+        "moves": "d2d4 g8f6 c1f4 f6h5 f4g5 h7h6 g5e3 b8c6 e3d2 h5f6 e2e3 e7e6 a2a4 d7d5 g1f3 f8d6 c2c4 e8g8 c4c5 d6e7 b2b4 a7a6 f1e2 f6e4 e1g1 e7f6 a1a3 f8e8 d1c1 c8d7 d2e1 e6e5 d4e5 c6e5 f3e5 f6e5 f2f3 e4g5 f3f4 g5h3 g2h3 e5f6 b1d2 d7h3 f1f3 h3g4 f3f2 g4e2 f2e2 d8d7 e2g2 a8d8 a4a5 d5d4 e3e4 d4d3 e4e5 f6e7 c1c4 d7d4 c4d4 d8d4 d2f3 d4d5 a3a1 g8h7 e1d2 g7g6 g1h1 e7f8 h2h4 f8e7 a1g1 e7f8",
+        "changed": true,
+        "prior": {
+          "move": "h4h5",
+          "san": "h5",
+          "score": "+228"
+        },
+        "trial": {
+          "move": "h4h5",
+          "san": "h5",
+          "score": "+275"
+        }
+      },
+      {
+        "source": "experiments/quiescence/horizon-external.pgn",
+        "game": 15,
+        "ply": 90,
+        "fen": "8/8/2kn3p/4R1p1/8/6PK/5P1P/8 w - - 4 46",
+        "returns": [
+          "e5a5"
+        ],
+        "moves": "e2e4 c7c5 f1e2 e7e6 d2d4 d7d5 b1c3 d5e4 d4c5 d8d1 e2d1 g8f6 c3b5 b8a6 b5d6 e8e7 b2b4 a6b4 a1b1 a7a5 g1e2 b4a2 c1a3 a2b4 e1g1 e7d7 d6f7 h8g8 f7d6 d7c7 c2c3 b4d3 e2d4 f8e7 d1c2 g8f8 d6c8 a8c8 d4e6 c7b8 e6f8 e7f8 b1b5 f8c5 a3c5 d3c5 b5a5 c5d3 a5a3 f6d5 c3c4 d5f4 c2d3 e4d3 g2g3 f4e2 g1g2 c8c4 a3d3 e2d4 f1d1 d4e6 d3d6 c4e4 d6d7 b7b5 d7d5 b5b4 d5b5 b8c7 d1b1 c7d6 b5b4 e4b4 b1b4 e6c5 b4h4 h7h6 h4h5 c5b7 h5b5 d6c6 b5f5 b7d6 f5a5 g7g5 g2h3 c6b6 a5e5 b6c6",
+        "changed": true,
+        "prior": {
+          "move": "e5e6",
+          "san": "Re6",
+          "score": "+416"
+        },
+        "trial": {
+          "move": "e5e6",
+          "san": "Re6",
+          "score": "+411"
+        }
+      },
+      {
+        "source": "experiments/races/race-external.pgn",
+        "game": 11,
+        "ply": 114,
+        "fen": "R7/4k1p1/4Br2/4K1p1/4P3/7P/8/8 w - - 6 58",
+        "returns": [
+          "a8a7"
+        ],
+        "moves": "g1f3 g8f6 e2e3 e7e6 c2c4 c7c6 b2b3 f8e7 f1e2 b7b6 e1g1 c8b7 b1c3 c6c5 c1a3 d7d5 c4d5 e6d5 d2d4 e8g8 a1c1 b8d7 f3e5 c5d4 a3e7 d8e7 e5d7 e7d7 d1d4 a8c8 h2h3 f8d8 c1c2 h7h6 f1c1 d7f5 b3b4 f5g5 a2a4 f6e4 a4a5 b6a5 c3e4 d5e4 d4a7 c8c2 c1c2 b7d5 a7a5 d8a8 e2a6 g8h7 c2d2 d5e6 a5g5 h6g5 a6b7 a8a1 g1h2 f7f5 d2b2 h7g6 b4b5 e6d7 b5b6 a1c1 b7d5 d7c8 g2g4 g6f6 g4f5 f6f5 b2b5 f5f6 d5e4 c1c4 b6b7 c8b7 e4b7 c4c2 h2g3 c2c7 b7d5 c7c3 d5e4 c3c1 g3f3 c1g1 b5a5 f6e7 a5a6 g1h1 e4f5 h1c1 f5g4 c1c2 e3e4 c2c3 f3e2 c3c5 e2d3 c5b5 g4e6 b5b2 f2f3 b2f2 d3d4 f2f3 d4e5 f3f6 a6a7 e7f8 a7a8 f8e7",
+        "changed": true,
+        "prior": {
+          "move": "e6c4",
+          "san": "Bc4",
+          "score": "+440",
+          "reference_cp": 626,
+          "line": "58. Bc4 Kd7 59. Ra7+ Kc6 60. Ra3 Kc5"
+        },
+        "trial": {
+          "move": "a8a7",
+          "san": "Ra7+",
+          "score": "+461",
+          "reference_cp": 778,
+          "line": "58. Ra7+ Kf8 59. Kd6 g6 60. e5 Rf3 61. Bd5 Rd3"
+        }
+      },
+      {
+        "source": "experiments/scouts/scout-external.pgn",
+        "game": 2,
+        "ply": 79,
+        "fen": "3b1rk1/8/7p/p2BQ3/2P5/4p1Pp/5P2/6K1 b - - 4 40",
+        "returns": [
+          "g8h7"
+        ],
+        "moves": "c2c3 e7e5 c3c4 b8c6 b1c3 g8e7 g2g3 d7d6 d2d3 g7g6 c1d2 f8g7 f1g2 a8b8 a1c1 h7h6 g1f3 c8g4 h2h3 g4f3 g2f3 d8d7 d1a4 h8f8 e2e3 a7a6 c3d5 e5e4 f3e4 f7f5 e4g2 g7b2 c1b1 b2g7 d5f4 b7b5 a4a6 b8b6 a6a3 b5c4 b1b6 c7b6 d3c4 c6e5 a3b3 g7f6 e1g1 g6g5 f4d5 e7d5 g2d5 d7c7 f1b1 f6d8 a2a4 g5g4 a4a5 b6a5 d2c3 g4h3 c3e5 d6e5 b3a4 e8e7 b1b7 c7b7 d5b7 f5f4 a4a3 e7f7 b7d5 f7g7 a3d6 f4e3 d6e5 g7h7 d5e4 h7g8 e4d5",
+        "changed": true,
+        "prior": {
+          "move": "g8h7",
+          "san": "Kh7",
+          "score": "0"
+        },
+        "trial": {
+          "move": "g8h7",
+          "san": "Kh7",
+          "score": "-588"
+        }
+      },
+      {
+        "source": "experiments/races/race-external.pgn",
+        "game": 13,
+        "ply": 51,
+        "fen": "7r/1p2kpp1/2p1pn2/1r1p1b1p/2pP1R1P/P1P1PBP1/1P1R2P1/4B1K1 b - - 11 26",
+        "returns": [
+          "b5b6"
+        ],
+        "moves": "g1f3 d7d5 c2c3 c7c6 a2a3 c8g4 e2e3 e7e6 d1b3 d8b6 b3b6 a7b6 d2d4 b8d7 b1d2 g4f5 f1e2 b6b5 d2f1 h7h5 f1g3 f5c2 h2h4 g8f6 c1d2 f8d6 a1c1 c2g6 e1g1 d6g3 f2g3 f6e4 d2e1 d7b6 f3e5 g6f5 c1a1 b6c4 e5c4 b5c4 f1f4 e4f6 a1d1 a8a6 e2f3 a6b6 d1d2 e8e7 d2e2 b6b5 e2d2",
+        "changed": true,
+        "prior": {
+          "move": "f6e4",
+          "san": "Ne4",
+          "score": "+72"
+        },
+        "trial": {
+          "move": "f6e4",
+          "san": "Ne4",
+          "score": "+74"
+        }
+      },
+      {
+        "source": "experiments/threats/protected-external.pgn",
+        "game": 5,
+        "ply": 79,
+        "fen": "8/p3rp2/6p1/2k4p/5P2/1B1K2P1/5P2/8 b - - 3 40",
+        "returns": [
+          "c5b4"
+        ],
+        "moves": "d2d4 d7d5 g1f3 e7e6 c2c3 g8f6 c1f4 c7c5 d1c2 b8c6 b1d2 c5d4 f3d4 c8d7 d4f3 f8e7 a2a3 f6h5 f4g3 h5g3 h2g3 d8b6 e2e3 e8c8 a1d1 h7h5 c3c4 c8b8 c4d5 e6d5 b2b4 d8c8 c2d3 e7b4 d1b1 b4d2 f3d2 b6c5 f1e2 g7g6 d3a6 c8c7 e1g1 c5c3 d2f3 d7f5 b1b5 h8d8 a6a4 d5d4 e3d4 f5c2 f1c1 c2a4 c1c3 a4b5 e2b5 c6d4 c3c7 d4f3 g2f3 b8c7 b5c4 d8d7 g1f1 c7d6 f1e2 d7e7 e2d3 d6c5 f3f4 b7b5 c4b3 b5b4 a3b4 c5b4 b3d5 b4c5 d5b3",
+        "changed": true,
+        "prior": {
+          "move": "a7a5",
+          "san": "a5",
+          "score": "+340"
+        },
+        "trial": {
+          "move": "a7a5",
+          "san": "a5",
+          "score": "+353"
+        }
+      },
+      {
+        "source": "experiments/repetitions/visit-external.pgn",
+        "game": 9,
+        "ply": 51,
+        "fen": "4rr2/pp4pk/3R3p/4p3/4b3/2P5/PP3PPP/3R2K1 b - - 6 26",
+        "returns": [
+          "e4f5"
+        ],
+        "moves": "g1f3 c7c5 e2e4 e7e6 c2c3 f8e7 e4e5 b8c6 f1b5 d8c7 b5c6 c7c6 d2d4 c6a6 f3g5 d7d5 e5d6 a6d6 e1g1 g8f6 d4c5 d6c5 c1e3 c5c7 b1d2 e8g8 d1e2 e6e5 a1d1 h7h6 g5e4 f6e4 d2e4 f7f5 e3c5 f5e4 c5e7 c7e7 e2e4 c8f5 e4d5 g8h7 d5d6 e7d6 d1d6 a8d8 f1d1 d8e8 d6d5 f5e4 d5d6",
+        "changed": true,
+        "prior": {
+          "move": "f8f4",
+          "san": "Rf4",
+          "score": "+216",
+          "reference_cp": 622,
+          "line": "26...Rf4 27. a4 Bc6 28. g3 Rff8 29. R6d3 e4 30. c4"
+        },
+        "trial": {
+          "move": "e4c6",
+          "san": "Bc6",
+          "score": "+212",
+          "reference_cp": 645,
+          "line": "26...Bc6 27. R1d2 Rf4 28. R2d3 Rf7 29. c4 Rf4 30. Rc3"
+        }
+      },
+      {
+        "source": "experiments/shelter/shelter-external.pgn",
+        "game": 5,
+        "ply": 79,
+        "fen": "6N1/p4R2/1k6/2np4/b1p5/2P1P1P1/PK3PP1/5r2 b - - 16 40",
+        "returns": [
+          "a4c6"
+        ],
+        "moves": "d2d4 g8f6 c1f4 d7d5 c2c3 e7e6 e2e3 c7c5 g1f3 f8d6 f3e5 d8c7 b1d2 b8d7 e5d7 f6d7 d1g4 d6f4 g4g7 f4e5 d4e5 c7e5 g7g3 h7h5 d2f3 e5g3 h2g3 d7f6 f3e5 e8e7 f1e2 h8g8 a1d1 c5c4 b2b3 b7b5 b3c4 b5c4 d1d2 c8b7 d2b2 a8b8 h1h4 b7a8 b2b8 g8b8 e2h5 b8b1 e1d2 f6e4 d2c2 b1a1 c2b2 a1f1 h4f4 f7f6 e5g4 f1h1 h5g6 f6f5 g6f5 e6f5 f4f5 e4c5 b2c2 a8c6 g4f6 h1a1 f6g8 e7d8 c2b2 a1f1 f5f8 d8c7 f8f7 c7b6 b2c2 c6a4 c2b2",
+        "changed": true,
+        "prior": {
+          "move": "c5d3",
+          "san": "Nd3+",
+          "score": "+167"
+        },
+        "trial": {
+          "move": "c5d3",
+          "san": "Nd3+",
+          "score": "+182"
+        }
+      },
+      {
+        "source": "experiments/coordination/proof-external.pgn",
+        "game": 12,
+        "ply": 64,
+        "fen": "4rrk1/1pp5/p6p/4n1p1/3R1p2/1PP2K2/P5PP/2R2N2 w - - 4 33",
+        "returns": [
+          "f3f2"
+        ],
+        "moves": "e2e4 e7e5 g1f3 b8c6 b1c3 f8c5 f1e2 g8f6 d2d3 d8e7 c3a4 c5b4 c2c3 b4d6 b2b3 a7a6 a4b2 d6a3 b2c4 a3c1 a1c1 d7d5 c4e3 d5e4 d3e4 f6e4 d1c2 e4f6 e1g1 e8g8 f1d1 e5e4 f3d4 c6e5 d4f5 c8f5 e3f5 e7e6 f5g3 e4e3 f2e3 e5g4 e2g4 e6e3 c2f2 e3f2 g1f2 f6g4 f2f3 g4e5 f3e3 f7f5 e3f4 a8e8 g3f1 h7h6 d1d4 g7g5 f4g3 f5f4 g3f2 e5g4 f2f3 g4e5",
+        "changed": true,
+        "prior": {
+          "move": "f3f2",
+          "san": "Kf2",
+          "score": "0"
+        },
+        "trial": {
+          "move": "f3f2",
+          "san": "Kf2",
+          "score": "-170"
+        }
+      },
+      {
+        "source": "experiments/repetitions/visit-external.pgn",
+        "game": 4,
+        "ply": 120,
+        "fen": "8/8/6Kp/1Pk2B1P/8/4b3/8/8 w - - 8 61",
+        "returns": [
+          "f5d3"
+        ],
+        "moves": "d2d4 b8c6 g1f3 g8f6 e2e3 g7g6 h2h3 e7e6 b1d2 d7d6 e3e4 e6e5 d4e5 c6e5 f3e5 d6e5 f1d3 f8g7 d2f3 d8e7 c1d2 b7b6 d1e2 e8g8 d2c3 f6d7 d3b5 a7a5 b5c6 c8a6 e2e3 a8d8 e1c1 d7c5 d1d5 a6c4 f3e5 c4d5 e4d5 f7f6 e5f3 e7e3 f2e3 f8f7 f3d4 f7e7 h1e1 f6f5 c1d2 d8f8 e1e2 g7h6 d5d6 e7e5 d6c7 f8c8 d4b5 c5e4 d2e1 e5b5 c6b5 e4c3 b2c3 c8c7 c3c4 h6f8 e3e4 f5e4 e2e4 c7e7 e4e2 e7e2 e1e2 g8f7 g2g4 f7e6 b5c6 e6e5 c6d5 e5f6 a2a4 f6e5 e2f3 h7h6 h3h4 f8e7 h4h5 g6h5 g4h5 e7h4 f3e3 e5d6 e3d4 h4f6 d4e4 f6g7 e4f5 g7c3 f5g6 c3d2 c2c3 b6b5 a4b5 d6c5 d5e4 d2e3 e4d3 a5a4 d3c2 c5c4 c2a4 c4c3 a4d1 c3b4 d1e2 b4c5 e2d3 c5d6 d3f5 d6c5",
+        "changed": true,
+        "prior": {
+          "move": "f5d7",
+          "san": "Bd7",
+          "score": "+153",
+          "reference_cp": 0,
+          "line": "61. Bd7 Bg5 62. Kf5 Bc1 63. Ke4 Kb6 64. Be8 Bd2"
+        },
+        "trial": {
+          "move": "f5d3",
+          "san": "Bd3",
+          "score": "+151",
+          "reference_cp": 0,
+          "line": "61. Bd3 Bg5 62. Kh7 Bf4 63. Kg8 Kd6 64. Be2 Kd5"
+        }
+      },
+      {
+        "source": "experiments/continuation/context-external.pgn",
+        "game": 8,
+        "ply": 59,
+        "fen": "r1r5/5pk1/4p3/p3P2p/PbB3p1/1P2Bb2/2R2P1P/2R3K1 b - - 8 30",
+        "returns": [
+          "b4a3"
+        ],
+        "moves": "g1f3 c7c5 e2e3 e7e6 c2c4 g8f6 f1e2 b8c6 b1c3 f8e7 e1g1 a7a6 a2a3 e8g8 b2b3 b7b6 d2d4 c5d4 e3d4 d7d5 c1f4 c8b7 c4d5 f6d5 c3d5 d8d5 e2c4 d5d7 f3e5 c6e5 d4e5 d7c6 d1g4 h7h5 g4g3 e7h4 g3h3 c6e4 f4e3 g7g5 h3f3 e4f3 g2f3 b7f3 e3b6 g5g4 b6e3 a6a5 f1c1 f8c8 a3a4 h4e7 c1c2 g8g7 a1c1 e7a3 c1f1 a3b4 f1c1",
+        "changed": true,
+        "prior": {
+          "move": "c8c7",
+          "san": "Rc7",
+          "score": "+29",
+          "reference_cp": 62,
+          "line": "30...Rc7 31. h3"
+        },
+        "trial": {
+          "move": "f3e4",
+          "san": "Be4",
+          "score": "+46",
+          "reference_cp": 174,
+          "line": "30...Be4 31. Bd3"
+        }
+      }
+    ],
+    "ending": [
+      {
+        "source": "experiments/coordination/proof-external.pgn",
+        "game": 5,
+        "ply": 71,
+        "fen": "2nB4/5kpp/pP3p2/N2np3/8/6KP/5PP1/8 b - - 0 36",
+        "returns": [],
+        "moves": "e2e4 d7d5 e4d5 d8d5 d2d4 d5d8 f1c4 c8f5 g1f3 e7e6 b1c3 g8f6 e1g1 c7c6 h2h3 f8e7 c1f4 e8g8 c4d3 d8a5 a2a3 f5d3 d1d3 a5a6 d3a6 b8a6 a1d1 a8c8 f1e1 f8d8 f4e5 f6d5 c3e4 c6c5 c2c4 d5b6 b2b3 c5d4 d1d4 e7a3 e4d6 a3d6 e5d6 a6b8 d4d3 b8c6 e1d1 d8d7 g1h2 c8d8 d3d2 e6e5 c4c5 b6c8 b3b4 a7a6 h2g3 f7f6 d6c7 d7d2 d1d2 d8d2 f3d2 c6b4 d2c4 b4d5 c7d8 g8f7 c4a5 b7b5 c5b6",
+        "changed": false,
+        "prior": {
+          "move": "c8b6",
+          "san": "Ncxb6",
+          "score": "+166"
+        },
+        "trial": {
+          "move": "c8b6",
+          "san": "Ncxb6",
+          "score": "+166"
+        }
+      },
+      {
+        "source": "experiments/perspectives/mono-external.pgn",
+        "game": 3,
+        "ply": 99,
+        "fen": "3k4/5K2/1Pp3p1/7p/p4P1P/P1B5/8/8 b - - 0 50",
+        "returns": [],
+        "moves": "g1f3 d7d5 c2c3 g8f6 e2e3 c7c6 d2d4 b8d7 c3c4 d8c7 a2a3 a7a6 b1c3 d7b6 b2b3 c8f5 f3h4 f5g4 d1c2 d5c4 b3c4 a8d8 h2h3 g4e6 c4c5 b6d5 c3a4 g7g6 f1d3 f8g7 a1b1 h7h6 c1d2 e8g8 e1g1 f6h7 f2f4 d5e3 d2e3 g7d4 b1e1 c7d7 d3g6 f7g6 a4b6 e6f5 c2a2 f5e6 a2b1 e6f5 b6d7 f5b1 d7f8 h7f8 e3d4 b1d3 h4f3 d3f1 e1e7 f1g2 g1g2 d8d7 e7e8 g8f7 e8b8 f7e7 d4e5 f8e6 e5d6 e7f6 g2f2 h6h5 f2e2 a6a5 e2e3 a5a4 e3e4 d7d8 b8d8 e6d8 d6e5 f6f7 f3g5 f7e8 e5c3 d8f7 g5f7 e8f7 e4e5 f7e7 h3h4 e7f7 e5d6 f7e8 d6e6 e8d8 e6f7 b7b5 c5b6",
+        "changed": true,
+        "prior": {
+          "move": "c6c5",
+          "san": "c5",
+          "score": "-590"
+        },
+        "trial": {
+          "move": "c6c5",
+          "san": "c5",
+          "score": "-606"
+        }
+      },
+      {
+        "source": "experiments/coordination/shorter-external.pgn",
+        "game": 3,
+        "ply": 60,
+        "fen": "6k1/1p3pp1/3p4/7p/2PN4/1p5P/1P3nPK/2B5 w - - 0 31",
+        "returns": [],
+        "moves": "d2d4 c7c6 e2e4 g8f6 d1e2 d7d6 e4e5 c8g4 e2e3 f6d5 e3g5 h7h5 e5d6 e7d6 f1e2 f8e7 g5d2 e8g8 g1f3 f8e8 e1g1 g4f5 e2d3 f5d3 d2d3 b8d7 c2c4 d5b4 d3b3 c6c5 b1c3 a7a5 a2a3 c5d4 f3d4 e7f6 a3b4 f6d4 c3b5 d4e5 h2h3 a5b4 a1a8 d8a8 b5c7 d7c5 b3e3 e5h2 g1h2 e8e3 c7a8 e3e2 a8c7 b4b3 c7b5 c5d3 b5d4 e2f2 f1f2 d3f2",
+        "changed": true,
+        "prior": {
+          "move": "d4b3",
+          "san": "Nxb3",
+          "score": "+194"
+        },
+        "trial": {
+          "move": "d4b3",
+          "san": "Nxb3",
+          "score": "+210"
+        }
+      },
+      {
+        "source": "experiments/center/centralrisk-external.pgn",
+        "game": 9,
+        "ply": 78,
+        "fen": "8/3n1kpp/8/2b2NP1/p6P/1p6/P3KP2/8 w - - 0 40",
+        "returns": [],
+        "moves": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 c1f4 d8b6 b1c3 e6d5 c4d5 b6b2 d1c1 b2c1 a1c1 f6h5 f4d2 d7d6 e2e4 f8e7 g1f3 e8g8 h2h3 b8d7 c3b5 a7a6 b5c3 b7b5 g2g4 h5f6 g4g5 f6h5 d2e3 f7f5 f1d3 f5e4 d3e4 d7b6 f3d2 b5b4 c3e2 c8b7 e3c5 d6c5 d5d6 b7e4 d2e4 e7d8 c1c5 b6d7 c5d5 d8b6 h1g1 a8e8 g1g4 h5f4 g4f4 f8f4 e2f4 e8e4 f4e2 a6a5 d5f5 e4e6 f5d5 b6c5 e1f1 e6d6 d5d6 c5d6 e2d4 g8f7 h3h4 d6c5 d4f5 a5a4 f1e2 b4b3",
+        "changed": true,
+        "prior": {
+          "move": "a2b3",
+          "san": "axb3",
+          "score": "-505"
+        },
+        "trial": {
+          "move": "a2b3",
+          "san": "axb3",
+          "score": "-541"
+        }
+      },
+      {
+        "source": "experiments/continuation/context-external.pgn",
+        "game": 8,
+        "ply": 152,
+        "fen": "8/8/8/6k1/8/5p2/5Kb1/8 w - - 0 77",
+        "returns": [],
+        "moves": "g1f3 c7c5 e2e3 e7e6 c2c4 g8f6 f1e2 b8c6 b1c3 f8e7 e1g1 a7a6 a2a3 e8g8 b2b3 b7b6 d2d4 c5d4 e3d4 d7d5 c1f4 c8b7 c4d5 f6d5 c3d5 d8d5 e2c4 d5d7 f3e5 c6e5 d4e5 d7c6 d1g4 h7h5 g4g3 e7h4 g3h3 c6e4 f4e3 g7g5 h3f3 e4f3 g2f3 b7f3 e3b6 g5g4 b6e3 a6a5 f1c1 f8c8 a3a4 h4e7 c1c2 g8g7 a1c1 e7a3 c1f1 a3b4 f1c1 f3e4 c4d3 c8c2 d3c2 e4d5 c2d1 b4a3 c1c7 a3b2 e3f4 a8b8 c7c5 b8a8 c5c7 b2d4 h2h3 a8h8 c7d7 d4b2 d1e2 h8c8 h3g4 h5h4 g4g5 b2c1 f4e3 c1e3 f2e3 c8c1 g1f2 h4h3 f2g3 h3h2 g3h2 c1c2 h2g3 c2e2 g3f4 e2f2 f4g4 f2b2 e3e4 d5e4 d7a7 b2b3 a7a5 b3b4 g4g3 e4d5 a5a7 b4e4 a4a5 e4e5 a5a6 d5c4 g3f4 e5a5 f4e3 c4a6 a7a8 a5e5 e3f4 e5f5 f4g4 a6b7 a8b8 b7d5 b8c8 e6e5 g4f5 d5e6 f5e5 e6c8 e5d6 g7g6 d6e7 c8e6 e7d6 g6g5 d6e5 e6h3 e5d5 f7f5 d5d4 g5f6 d4d5 f6g5 d5d4 h3g2 d4e3 f5f4 e3f2 f4f3",
+        "changed": false,
+        "prior": {
+          "move": "f2g3",
+          "san": "Kg3",
+          "score": "-1069"
+        },
+        "trial": {
+          "move": "f2g3",
+          "san": "Kg3",
+          "score": "-1069"
+        }
+      },
+      {
+        "source": "experiments/coordination/shorter-external.pgn",
+        "game": 7,
+        "ply": 89,
+        "fen": "8/5p2/1P2p1kp/P4n2/1B6/4PP1P/4K3/8 b - - 0 45",
+        "returns": [],
+        "moves": "g1f3 d7d5 e2e3 b8c6 d2d4 g8f6 f1b5 a7a6 b5a4 c8d7 h2h3 a8c8 b1d2 g7g6 c2c4 d5c4 a4c6 d7c6 d2c4 f8g7 b2b3 c6e4 c1a3 e8g8 e1g1 b7b6 a1c1 c7c5 d4c5 b6c5 d1d8 f8d8 c4b6 c8c7 a3c5 e7e6 c5d4 c7c1 f1c1 e4f3 g2f3 f6e8 d4c5 g7f6 c5b4 e8d6 g1f1 d6f5 c1c7 a6a5 b4a5 d8d1 f1e2 d1a1 c7c2 h7h6 b6d7 f6g7 a5d2 g8h7 d2e1 g6g5 d7c5 g7d4 b3b4 a1b1 a2a4 d4e5 c5d3 e5d6 c2c6 b1a1 a4a5 a1a3 b4b5 a3a2 e1d2 d6f4 d3f4 g5f4 b5b6 f4e3 f2e3 a2b2 c6c4 h7g6 c4b4 b2b4 d2b4",
+        "changed": false,
+        "prior": {
+          "move": "f5g3",
+          "san": "Ng3+",
+          "score": "-979"
+        },
+        "trial": {
+          "move": "f5g3",
+          "san": "Ng3+",
+          "score": "-979"
+        }
+      },
+      {
+        "source": "experiments/scouts/scout-external.pgn",
+        "game": 16,
+        "ply": 91,
+        "fen": "8/1p3p1p/3B3P/P2n2P1/8/1P1bk3/8/4K3 b - - 0 46",
+        "returns": [],
+        "moves": "c2c3 d7d5 f2f4 c7c5 g2g3 c8f5 f1g2 e7e6 d1b3 d8c7 d2d3 f8d6 b1a3 a7a6 b3a4 c7d7 a4d7 b8d7 e2e4 f5g6 e4d5 e6d5 g2d5 e8c8 a3c4 d7f6 d5f3 g6d3 c4d6 d8d6 c1e3 d6e6 e1d2 d3f5 g1e2 g8h6 e3c5 f5e4 e2d4 e4f3 d4e6 f3h1 e6g7 h1c6 c5d4 h8d8 a1e1 f6e8 g7e8 d8e8 e1e8 c6e8 d2d3 e8c6 c3c4 h6f5 g3g4 f5h6 g4g5 h6f5 c4c5 c6d5 b2b3 c8d7 d4e5 d7c6 e5d4 a6a5 d4f2 d5g2 f2e1 c6c5 e1a5 c5d5 d3d2 d5e4 a5c7 f5e7 c7d6 e7d5 a2a4 d5f4 h2h4 f4d5 d2e1 e4e3 h4h5 g2e4 a4a5 e4d3 h5h6",
+        "changed": true,
+        "prior": {
+          "move": "d5c3",
+          "san": "Nc3",
+          "score": "+168"
+        },
+        "trial": {
+          "move": "d5c3",
+          "san": "Nc3",
+          "score": "+184"
+        }
+      },
+      {
+        "source": "experiments/approach/approach-external.pgn",
+        "game": 16,
+        "ply": 109,
+        "fen": "8/7p/6P1/4p1b1/4P3/4kP2/6K1/8 b - - 0 55",
+        "returns": [],
+        "moves": "g1f3 g8f6 c2c4 e7e6 d2d4 f8b4 f3d2 c7c5 d4c5 b4c5 g2g3 d7d5 d2b3 c5e7 c4d5 d8d5 d1d5 f6d5 a2a3 c8d7 e2e4 d5b6 b1c3 e8g8 c1e3 b6a4 a1c1 a4b2 c3b5 b8c6 b3c5 f8d8 c5b7 c6e5 b7d8 b2d3 e1d2 d3c1 d8f7 c1b3 d2c3 g8f7 c3b3 a8b8 e3a7 b8b7 a3a4 d7b5 f1b5 b7a7 h1d1 e5f3 b5e2 f3g5 f2f3 e6e5 e2c4 f7g6 d1d3 g6f6 h2h4 g5e6 c4e6 f6e6 d3d5 e7d6 h4h5 a7f7 d5d3 f7b7 b3c2 b7b4 a4a5 b4a4 d3d5 d6c7 d5c5 e6d6 c5d5 d6c6 g3g4 a4a5 d5a5 c7a5 c2d3 c6c5 d3e3 a5c7 e3d3 c7d8 d3c3 d8g5 c3d3 c5b4 d3e2 b4c4 e2f2 c4d3 f2f1 g5f4 f1f2 d3d2 f2g1 d2e3 g4g5 f4g5 g1g2 g7g6 h5g6",
+        "changed": true,
+        "prior": {
+          "move": "h7g6",
+          "san": "hxg6",
+          "score": "+531"
+        },
+        "trial": {
+          "move": "h7g6",
+          "san": "hxg6",
+          "score": "+547"
+        }
+      },
+      {
+        "source": "experiments/forks/ordering-external.pgn",
+        "game": 6,
+        "ply": 91,
+        "fen": "K7/5ppk/2P1p3/3n3p/8/B4PP1/P6P/8 b - - 0 46",
+        "returns": [],
+        "moves": "e2e4 c7c5 b1c3 e7e6 f1e2 g8f6 g1f3 d7d5 e2b5 c8d7 e4d5 f6d5 e1g1 d7b5 c3b5 f8e7 c2c4 d5f6 d2d4 a7a6 b5c3 c5d4 f3d4 b8d7 d1e2 d8c7 b2b3 e8g8 c1b2 e7d6 d4f3 d7e5 g2g3 e5f3 e2f3 d6e5 f1e1 f6d7 b2a3 d7c5 f3e3 e5c3 e3c3 a8d8 c3e5 c7e5 e1e5 c5d7 e5e2 f8e8 a1d1 d7f6 e2d2 d8d2 d1d2 b7b5 d2d6 b5c4 b3c4 e8a8 f2f3 a6a5 g1f2 a8c8 f2e3 h7h6 c4c5 f6d5 e3d4 d5e7 d4c4 h6h5 c4b5 e7d5 b5a6 c8b8 c5c6 a5a4 a6a7 b8e8 a7b7 g8h7 d6d7 d5f6 d7d4 f6d5 d4a4 e8d8 a4a8 d8a8 b7a8",
+        "changed": true,
+        "prior": {
+          "move": "h5h4",
+          "san": "h4",
+          "score": "-266",
+          "reference_cp": -720,
+          "line": "46...h4 47. gxh4 f6 48. Bd6 g5 49. hxg5 fxg5 50. a4"
+        },
+        "trial": {
+          "move": "g7g5",
+          "san": "g5",
+          "score": "-282",
+          "reference_cp": -671,
+          "line": "46...g5 47. Bd6 f6 48. a4 e5 49. Bc5 g4 50. fxg4"
+        }
+      },
+      {
+        "source": "experiments/residual/delta-external.pgn",
+        "game": 6,
+        "ply": 72,
+        "fen": "8/5pk1/1p2bp2/1Pn5/1K1N4/P3PP1p/2B3PP/8 w - - 0 37",
+        "returns": [],
+        "moves": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 c7c5 d4c5 d8a5 c1d2 a5c5 e2e3 d7d5 a2a3 b4c3 d2c3 b8c6 b2b4 c5d6 g1f3 a7a6 a1d1 e8g8 c2b2 d6d8 f1e2 c8d7 c4d5 e6d5 c3f6 d8f6 b2f6 g7f6 d1d5 d7e6 d5c5 f8c8 e1d2 b7b6 c5c3 c8d8 d2c2 c6e5 f3d4 e6d5 h1c1 a6a5 b4b5 a8c8 f2f3 c8c3 c2c3 d8c8 c3d2 c8c1 d2c1 a5a4 c1b2 e5d7 b2c3 d7c5 e2d1 g8g7 d1c2 d5e6 c3b4 h7h5 c2a4 h5h4 a4c2 h4h3",
+        "changed": false,
+        "prior": {
+          "move": "d4e6",
+          "san": "Nxe6+",
+          "score": "+271"
+        },
+        "trial": {
+          "move": "d4e6",
+          "san": "Nxe6+",
+          "score": "+271"
+        }
+      },
+      {
+        "source": "experiments/residual/delta-external.pgn",
+        "game": 7,
+        "ply": 110,
+        "fen": "8/4k3/1K6/2P2pP1/5P2/7p/8/7B w - - 0 56",
+        "returns": [],
+        "moves": "e2e4 c7c6 b1c3 d7d5 g1f3 c8g4 h2h3 g4f3 d1f3 g8f6 f1e2 e7e6 e1g1 d5d4 c3b1 f8d6 f3b3 d8b6 d2d3 b8d7 c2c3 b6b3 a2b3 d7c5 b1d2 d4c3 b2c3 e6e5 b3b4 c5e6 d2c4 e8d7 f2f4 e6f4 c1f4 e5f4 e4e5 h8e8 c4d6 e8e5 d6e4 f6e4 d3e4 e5e4 a1d1 d7e7 e2d3 e4e3 f1f4 a8d8 f4f3 e3f3 g2f3 g7g6 g1f2 e7f6 f3f4 a7a6 h3h4 d8d5 c3c4 d5d6 f2e3 d6d8 d3c2 d8d1 c2d1 b7b6 c4c5 b6c5 b4c5 f6e6 d1b3 e6e7 b3a4 e7d7 e3d4 f7f6 a4c2 a6a5 d4c4 d7e6 c2e4 e6d7 c4b3 f6f5 e4g2 d7c7 g2h1 c7b7 b3a3 b7c7 a3a4 h7h6 a4a5 c7b7 h1f3 h6h5 f3g2 b7c7 a5a6 c7d7 a6b6 d7e7 g2c6 g6g5 h4g5 h5h4 c6h1 h4h3",
+        "changed": false,
+        "prior": {
+          "move": "c5c6",
+          "san": "c6",
+          "score": "+1389"
+        },
+        "trial": {
+          "move": "c5c6",
+          "san": "c6",
+          "score": "+1389"
+        }
+      },
+      {
+        "source": "experiments/scouts/scout-external.pgn",
+        "game": 5,
+        "ply": 118,
+        "fen": "8/8/p2kp3/1p3p2/3n2p1/1p1P2P1/3K4/1B6 w - - 0 60",
+        "returns": [],
+        "moves": "e2e4 d7d5 e4e5 d5d4 f1b5 c8d7 d1e2 a7a6 b5c4 e7e6 a2a4 b8c6 h2h4 c6a5 d2d3 c7c5 c4a2 g8e7 g1f3 e7d5 c2c3 d4c3 b1c3 d5b4 e1g1 d7c6 a2c4 f8e7 c1g5 c6f3 e2f3 e7g5 h4g5 d8g5 a1d1 a5c6 f3e4 g5e5 e4e5 c6e5 c3e4 e8e7 f2f4 e5g4 d1c1 a8c8 f1e1 h8d8 e4g5 c8c6 c1c3 h7h6 g5e4 g7g6 a4a5 g4f6 e4f6 e7f6 e1e5 g6g5 g2g3 d8d4 e5e4 c6d6 e4d4 d6d4 f4g5 h6g5 g1f2 b4c6 c3a3 d4d6 f2f3 d6d4 f3f2 f6e7 b2b3 c6e5 f2e3 e5c6 e3f2 d4d8 a3a1 d8h8 f2g1 g5g4 a1a4 e7d6 g1g2 f7f5 a4a1 c6d4 a1a2 d4f3 a2e2 h8h2 g2f1 h2e2 f1e2 f3d4 e2d2 d6e5 d2e3 d4c6 b3b4 c5b4 e3d2 e5d6 c4b3 c6a5 b3d1 a5c6 d1b3 b7b5 b3a2 c6d4 a2b1 b4b3",
+        "changed": false,
+        "prior": {
+          "move": "d2c3",
+          "san": "Kc3",
+          "score": "-684"
+        },
+        "trial": {
+          "move": "d2c3",
+          "san": "Kc3",
+          "score": "-684"
+        }
+      },
+      {
+        "source": "experiments/continuation/context-external.pgn",
+        "game": 9,
+        "ply": 83,
+        "fen": "8/6pp/2p1kp1P/1p6/p1n5/B1P3PK/1P6/8 b - - 0 42",
+        "returns": [],
+        "moves": "c2c3 e7e5 d2d4 d7d6 d4e5 d6e5 d1d8 e8d8 g2g3 d8e8 f2f4 b8c6 f4e5 c6e5 f1g2 g8f6 g1f3 e5f3 g2f3 a7a5 c1g5 f8e7 b1d2 a5a4 d2c4 a8a6 a1d1 c8e6 d1d4 c7c6 c4d6 e7d6 d4d6 e8e7 d6d2 e6a2 e1g1 h8d8 d2d8 e7d8 e2e4 d8e8 g5e3 a2c4 f1a1 f6d7 f3g4 c4e6 g4d1 b7b5 g1g2 f7f6 d1h5 e8e7 h5e2 e6b3 e2f3 d7e5 f3d1 b3d1 a1d1 e5c4 e3c5 e7e8 d1b1 a6a8 g2f2 e8f7 h2h4 c4d2 b1e1 a8e8 f2g2 e8e4 e1e4 d2e4 c5a3 e4d2 h4h5 f7e6 g2h3 d2c4 h5h6",
+        "changed": false,
+        "prior": {
+          "move": "g7h6",
+          "san": "gxh6",
+          "score": "+272"
+        },
+        "trial": {
+          "move": "g7h6",
+          "san": "gxh6",
+          "score": "+272"
+        }
+      },
+      {
+        "source": "experiments/coordination/coord-external.pgn",
+        "game": 9,
+        "ply": 70,
+        "fen": "8/p5p1/1p4p1/5P2/1P1k3b/P2npP1P/3BB3/6K1 w - - 0 36",
+        "returns": [],
+        "moves": "d2d4 c7c6 b1d2 d7d5 g1f3 g8f6 c2c4 e7e6 d1c2 b8d7 b2b3 b7b6 e2e4 d5e4 d2e4 c6c5 d4c5 d7c5 e4f6 d8f6 c1b2 f6g6 c2g6 h7g6 f1e2 c8b7 a1d1 f7f6 e1g1 f8e7 f1e1 e6e5 h2h3 a8c8 f3d2 e8f7 d2b1 h8d8 b1c3 c5e6 d1d8 c8d8 c3d5 b7d5 c4d5 d8d5 b2c3 d5c5 e1c1 e6f4 e2f1 e5e4 b3b4 c5c7 c3d2 c7c1 d2c1 f4d3 c1d2 f6f5 a2a3 f7e6 f1e2 e6d5 g2g4 e7h4 f2f3 d5d4 g4f5 e4e3",
+        "changed": true,
+        "prior": {
+          "move": "d2e3",
+          "san": "Bxe3+",
+          "score": "-208"
+        },
+        "trial": {
+          "move": "d2e3",
+          "san": "Bxe3+",
+          "score": "-224"
+        }
+      },
+      {
+        "source": "experiments/passers/passers-external.pgn",
+        "game": 11,
+        "ply": 114,
+        "fen": "5k2/1P6/4p1p1/4B2p/8/7P/5PPK/8 w - - 0 58",
+        "returns": [],
+        "moves": "d2d4 g8f6 c1f4 f6h5 f4d2 g7g6 g1f3 h5f6 e2e3 f8g7 f1e2 e8g8 a2a3 c7c6 b2b4 d7d5 c2c4 c8f5 b1c3 a7a5 e1g1 d5c4 e2c4 a5b4 a3b4 a8a1 d1a1 b7b5 c4e2 d8d6 f1c1 b8d7 a1a6 f8d8 h2h3 f6e4 c3e4 f5e4 f3g5 e4d5 e3e4 d7b8 a6a5 d5b3 c1c3 b3c4 e2c4 b5c4 g5f3 g7d4 d2f4 d6d7 f3d4 d7d4 c3c4 d4d1 g1h2 d8e8 a5a7 d1d8 c4d4 d8c8 d4d1 b8a6 a7b6 c6c5 b4b5 a6b4 f4c7 c5c4 d1d4 e7e5 d4c4 b4d3 b6c6 d3b2 c4c2 e8e6 c6d5 b2a4 c7e5 c8e8 e5a1 a4b6 d5d3 e6e4 d3c3 g8f8 c3h8 f8e7 h8f6 e7f8 f6h8 f8e7 h8f6 e7f8 f6b6 e4e6 c2c6 f8g8 c6e6 f7e6 b6c7 e8f8 a1e5 h7h5 b5b6 f8f7 c7c8 f7f8 b6b7 g8f7 c8f8 f7f8",
+        "changed": false,
+        "prior": {
+          "move": "b7b8q",
+          "san": "b8=Q+",
+          "score": "+1594"
+        },
+        "trial": {
+          "move": "b7b8q",
+          "san": "b8=Q+",
+          "score": "+1594"
+        }
+      },
+      {
+        "source": "experiments/coordination/proof-external.pgn",
+        "game": 7,
+        "ply": 72,
+        "fen": "8/p1b4p/6k1/6p1/1p1PN1P1/1P2p2P/P4P2/5K2 w - - 0 37",
+        "returns": [],
+        "moves": "c2c3 g8f6 d2d4 d7d5 c1f4 b8c6 e2e3 c8f5 f1d3 e7e6 d3f5 e6f5 d1b3 a8b8 g1e2 d8d7 e1g1 f8e7 b1d2 f6e4 d2e4 f5e4 h2h3 e8g8 c3c4 g7g5 f4h2 c6a5 b3b5 d7b5 c4b5 b8c8 a1c1 c7c6 g2g4 a5c4 e2g3 c6b5 g3f5 e7f6 c1c2 f8e8 f1c1 c8c6 b2b3 c4a5 c2c6 b7c6 h2c7 f6d8 c7a5 d8a5 c1c6 a5b6 c6d6 e8d8 d6d5 d8d5 f5e7 g8g7 e7d5 g7g6 d5c3 b5b4 c3e4 f7f5 e4g3 f5f4 g3e4 b6c7 g1f1 f4e3",
+        "changed": true,
+        "prior": {
+          "move": "f2e3",
+          "san": "fxe3",
+          "score": "+229"
+        },
+        "trial": {
+          "move": "f2e3",
+          "san": "fxe3",
+          "score": "+200"
+        }
+      },
+      {
+        "source": "experiments/perspectives/mono-external.pgn",
+        "game": 1,
+        "ply": 102,
+        "fen": "5k2/1b6/1p6/p1p1P3/P4P2/6np/1P6/2KN4 w - - 0 52",
+        "returns": [],
+        "moves": "c2c3 b8c6 e2e4 e7e5 d2d4 d8h4 d1c2 e5d4 f1d3 h4g4 f2f3 g4h5 c1f4 f8c5 h2h4 c5b6 g1e2 d4c3 b1c3 c6b4 c2d2 b4d3 d2d3 g8e7 a1d1 e8g8 f4g5 f7f6 g5e3 b6e3 d3e3 d7d6 e2f4 h5e5 e1g1 f8f7 f1f2 e7f5 e3c1 f5h4 d1d5 e5e7 d5h5 h4g6 c3d5 e7e8 c1d2 c7c6 d5c3 g6e5 d2d6 f7d7 d6e6 e8e6 f4e6 b7b6 f2c2 d7d6 e6c7 a8b8 c7e8 d6d7 f3f4 e5g6 h5f5 c8a6 e8f6 g7f6 f5f6 b8f8 f6f8 g8f8 g2g3 d7d3 g1f2 h7h5 c3e2 c6c5 e2c1 d3d4 f2e3 a6b7 e4e5 g6e7 c1e2 e7f5 e3f2 d4d1 a2a4 a7a5 e2c3 d1h1 c2d2 h1h2 f2e1 h2d2 e1d2 f5g3 d2c1 h5h4 c3d1 h4h3",
+        "changed": true,
+        "prior": {
+          "move": "d1f2",
+          "san": "Nf2",
+          "score": "-604"
+        },
+        "trial": {
+          "move": "d1f2",
+          "san": "Nf2",
+          "score": "-620"
+        }
+      },
+      {
+        "source": "experiments/passers/passers-external.pgn",
+        "game": 9,
+        "ply": 74,
+        "fen": "8/p4pk1/P7/2p1np2/2Pp3p/3P3P/5KB1/8 w - - 0 38",
+        "returns": [],
+        "moves": "c2c3 g8f6 a2a3 e7e6 g2g3 d7d5 f1g2 c7c5 d2d3 f8d6 b2b4 e8g8 b4c5 d6c7 c1g5 b7b6 g1f3 b6c5 e1g1 h7h6 g5e3 b8d7 d1c2 e6e5 h2h3 f8e8 f3h4 e5e4 b1d2 e4d3 e2d3 c7g3 f2g3 e8e3 h4f5 e3e8 a1e1 a8b8 d2f3 b8b6 c3c4 d5d4 e1e8 d8e8 f1e1 b6e6 c2f2 d7e5 e1e5 e6e5 f5d6 e8e6 f3e5 e6d6 f2e2 h6h5 a3a4 g7g6 g1f2 g8g7 e2e1 c8f5 a4a5 h5h4 g3g4 f6d7 g4f5 d7e5 e1e4 d6f6 a5a6 f6f5 e4f5 g6f5",
+        "changed": true,
+        "prior": {
+          "move": "f2e2",
+          "san": "Ke2",
+          "score": "-108"
+        },
+        "trial": {
+          "move": "f2e2",
+          "san": "Ke2",
+          "score": "-107"
+        }
+      },
+      {
+        "source": "experiments/threats/protected-external.pgn",
+        "game": 7,
+        "ply": 87,
+        "fen": "5bk1/5p2/P7/5pN1/7P/7P/5PK1/8 b - - 0 44",
+        "returns": [],
+        "moves": "g1f3 g8f6 c2c3 c7c5 d2d4 e7e6 c1g5 c5d4 c3d4 h7h6 g5f6 d8f6 d1a4 f6d8 a2a3 d8b6 a4c2 b8c6 b1c3 d7d5 e2e3 c8d7 f1d3 f8d6 e1g1 a8c8 b2b4 e8g8 c2b2 a7a6 c3a4 b6c7 a4c5 f8e8 e3e4 d5e4 d3e4 e8f8 a1d1 f8d8 c5d7 c7d7 d4d5 e6d5 e4d5 d7f5 b2b3 c8c7 f1e1 c7e7 g2g3 e7e1 d1e1 f5g6 d5c6 b7c6 b3c4 a6a5 b4a5 g6f5 c4c6 f5a5 e1e8 d6f8 e8d8 a5d8 a3a4 g7g6 g1g2 h6h5 c6b5 d8a8 a4a5 h5h4 g3h4 a8e4 h2h3 e4c2 f3g5 g8g7 b5e5 g7g8 e5d5 c2f5 d5f5 g6f5 a5a6",
+        "changed": false,
+        "prior": {
+          "move": "f8c5",
+          "san": "Bc5",
+          "score": "-280"
+        },
+        "trial": {
+          "move": "f8c5",
+          "san": "Bc5",
+          "score": "-280"
+        }
+      },
+      {
+        "source": "experiments/perspectives/correct-external.pgn",
+        "game": 9,
+        "ply": 83,
+        "fen": "8/7p/p5P1/1pk2p2/5P2/1Pb1N1K1/5P2/8 b - - 0 42",
+        "returns": [],
+        "moves": "g1f3 c7c6 c2c3 d8c7 e2e4 d7d5 d1e2 c8g4 e2e3 g8f6 e4d5 f6d5 e3e4 f7f5 e4e5 g4f3 e5c7 d5c7 g2f3 b8d7 d2d4 e7e5 f1d3 g7g6 e1g1 e8c8 c1g5 d8e8 d3c4 e5d4 c3d4 f8g7 f1d1 d7b6 c4b3 c7b5 b1c3 b5d4 g1g2 d4b3 a2b3 a7a6 g5e3 b6a8 c3a4 g7f6 g2g3 e8d8 h2h3 d8d1 a1d1 h8d8 d1d8 c8d8 a4c5 d8c8 c5d3 a8c7 f3f4 c7d5 d3e5 c8c7 e3c5 f6g7 c5d4 g7f6 d4c5 b7b6 c5d4 c6c5 d4c3 d5c3 b2c3 c5c4 e5c4 f6c3 h3h4 b6b5 c4e3 c7d6 h4h5 d6c5 h5g6",
+        "changed": false,
+        "prior": {
+          "move": "h7g6",
+          "san": "hxg6",
+          "score": "+188"
+        },
+        "trial": {
+          "move": "h7g6",
+          "san": "hxg6",
+          "score": "+188"
+        }
+      },
+      {
+        "source": "experiments/coordination/coord-external.pgn",
+        "game": 19,
+        "ply": 46,
+        "fen": "1bn3k1/5pp1/pp2p2p/8/PB1PN3/3pP2P/1P3PP1/6K1 w - - 0 24",
+        "returns": [],
+        "moves": "g1f3 d7d5 d2d4 c8f5 c1g5 c7c6 c2c4 h7h6 g5d2 b8d7 c4d5 c6d5 h2h3 e7e6 d1b3 d8b6 b3b6 d7b6 e2e3 b6c4 f1c4 d5c4 e1g1 f5d3 f1c1 f8d6 a2a4 a8c8 b1a3 g8e7 a3b5 d6b8 f3e5 a7a6 e5d3 c4d3 b5c3 e8g8 c3e4 c8c1 a1c1 b7b6 d2b4 f8c8 c1c8 e7c8",
+        "changed": true,
+        "prior": {
+          "move": "h3h4",
+          "san": "h4",
+          "score": "-62"
+        },
+        "trial": {
+          "move": "h3h4",
+          "san": "h4",
+          "score": "-53"
+        }
+      },
+      {
+        "source": "experiments/coordination/coord-external.pgn",
+        "game": 17,
+        "ply": 85,
+        "fen": "8/6pk/5p1p/3p4/3b2P1/p2P3P/5BK1/8 b - - 0 43",
+        "returns": [],
+        "moves": "e2e4 e7e5 b1c3 b8c6 g1e2 g8f6 g2g3 d7d5 e4d5 f6d5 f1g2 d5f6 e1g1 f8e7 h2h3 h7h6 d2d3 e8g8 c1e3 c6d4 g3g4 c7c6 f1e1 c8e6 a2a4 e7b4 a4a5 a7a6 d1d2 f8e8 f2f4 d4e2 e1e2 e5f4 e3f4 f6d5 f4e5 b4a5 e2e4 d5c3 e5c3 a5b6 d3d4 d8d7 a1e1 e6d5 e4e8 a8e8 e1e8 d7e8 g2d5 c6d5 d2d3 b6d8 c3b4 a6a5 b4d2 a5a4 g1h2 d8e7 h2g2 e8c6 d2e1 c6e6 e1g3 e7g5 d3f3 b7b5 g3e5 g5c1 f3f1 c1b2 f1b5 a4a3 b5b8 g8h7 b8b3 f7f6 e5g3 e6e2 g3f2 b2d4 b3d3 e2d3 c2d3",
+        "changed": false,
+        "prior": {
+          "move": "d4f2",
+          "san": "Bxf2",
+          "score": "+1124"
+        },
+        "trial": {
+          "move": "d4f2",
+          "san": "Bxf2",
+          "score": "+1124"
+        }
+      },
+      {
+        "source": "experiments/shelter/shelter-external.pgn",
+        "game": 7,
+        "ply": 112,
+        "fen": "k7/4P3/5K2/1Pp5/p1B1P3/1P6/8/8 w - - 0 57",
+        "returns": [],
+        "moves": "d2d4 d7d5 c2c3 b8d7 c1f4 g8f6 g1f3 f6h5 f4g5 h7h6 g5d2 e7e6 g2g3 c7c6 d1c2 f8d6 c3c4 d5c4 a2a4 g7g5 b1a3 d6a3 a1a3 g5g4 f3e5 d7e5 d4e5 d8d4 h2h3 g4h3 e2e3 d4c5 c2c4 c5c4 f1c4 h5g7 e3e4 c8d7 h1h3 h6h5 d2g5 c6c5 e1e2 d7c6 e2e3 h8g8 g5f6 b7b6 a3a1 a8b8 b2b3 e8d7 g3g4 g7e8 g4h5 g8g4 a1d1 d7c7 f2f3 e8f6 e5f6 g4g2 h5h6 g2g6 h6h7 b8h8 d1h1 g6f6 h1g1 f6g6 g1g6 f7g6 e3f4 c6d7 f4e5 a7a5 e5f6 e6e5 h3h6 g6g5 f6g5 d7c6 g5f6 c6d7 f6g7 h8h7 g7h7 d7c6 h7g7 c6d7 g7f7 d7c8 f7f6 c7d6 h6h7 b6b5 a4b5 c8d7 f3f4 d6c7 f4e5 c7c8 e5e6 d7e8 h7h8 c8c7 h8e8 a5a4 e8a8 c7b7 e6e7 b7a8",
+        "changed": false,
+        "prior": {
+          "move": "e7e8q",
+          "san": "e8=Q+",
+          "score": "#+4"
+        },
+        "trial": {
+          "move": "e7e8q",
+          "san": "e8=Q+",
+          "score": "#+4"
+        }
+      },
+      {
+        "source": "experiments/expansion/expanded-external.pgn",
+        "game": 10,
+        "ply": 96,
+        "fen": "5k2/1pp5/1b4K1/6B1/4P2P/pPP5/P7/8 w - - 0 49",
+        "returns": [],
+        "moves": "e2e4 d7d6 d2d4 g8f6 b1c3 e7e5 d4e5 d6e5 d1d8 e8d8 f1c4 c8e6 c4e6 f7e6 f2f3 f8c5 c3d1 b8d7 g1h3 d8e7 h3f2 h8d8 e1e2 c5d4 d1e3 d7f8 f2d3 f8g6 e3c4 a7a6 c2c3 d4a7 c4e5 g6e5 d3e5 h7h6 e5g6 e7f7 g6e5 f7e7 c1f4 f6h5 f4d2 a7c5 e5d3 c5b6 g2g4 h5f6 g4g5 f6d7 g5h6 g7h6 d2h6 d8g8 f3f4 g8g2 e2f3 g2d2 a1d1 d2c2 d1c1 c2d2 c1d1 d2c2 d1c1 c2d2 h6g5 e7f7 c1d1 d2c2 h2h4 a6a5 d1c1 c2d2 h1d1 d2d1 c1d1 a5a4 d3f2 d7f6 f2g4 f6g4 f3g4 a4a3 b2b3 f7g8 f4f5 e6f5 g4f5 a8f8 f5g6 f8f2 d1d8 f2f8 d8f8 g8f8",
+        "changed": true,
+        "prior": {
+          "move": "h4h5",
+          "san": "h5",
+          "score": "+367",
+          "reference_cp": 1125,
+          "line": "49. h5 Bc5 50. h6 Ke8 51. h7 Kd7 52. h8=Q b5"
+        },
+        "trial": {
+          "move": "e4e5",
+          "san": "e5",
+          "score": "+262",
+          "reference_cp": 950,
+          "line": "49. e5 c5 50. h5 Bc7 51. Bf6 Bxe5 52. Bxe5 c4"
+        }
+      },
+      {
+        "source": "experiments/residual/delta-external.pgn",
+        "game": 8,
+        "ply": 86,
+        "fen": "8/1p6/2p1n3/p4pk1/P1P4p/4Kp2/4B1P1/8 w - - 0 44",
+        "returns": [],
+        "moves": "e2e4 c7c6 b1c3 d7d5 g1f3 c8g4 h2h3 g4f3 d1f3 g8f6 f1e2 e7e6 e1g1 d5d4 c3b1 f8d6 b1a3 b8d7 a3c4 d6c7 a2a4 d7b6 d2d3 b6c4 d3c4 a7a5 c1f4 f6d7 f4c7 d8c7 a1d1 c7e5 f3d3 d7c5 d3d4 e5d4 d1d4 e8e7 f1d1 e6e5 d4d6 a8d8 d6d8 h8d8 d1d8 e7d8 b2b3 c5e4 e2d3 e4c5 d3h7 g7g6 h3h4 d8e7 h4h5 g6h5 g1f1 e7f6 c2c3 c5b3 f1e1 b3c5 h7c2 h5h4 e1e2 f6g5 e2f3 f7f5 c2d1 c5e4 f3e3 e4c3 d1c2 c3a2 c2d1 a2b4 d1f3 b4c2 e3d2 c2d4 d2e3 d4e6 f3e2 e5e4 f2f3 e4f3",
+        "changed": true,
+        "prior": {
+          "move": "e2f3",
+          "san": "Bxf3",
+          "score": "-235"
+        },
+        "trial": {
+          "move": "e2f3",
+          "san": "Bxf3",
+          "score": "-214"
+        }
+      },
+      {
+        "source": "experiments/approach/approach-external.pgn",
+        "game": 7,
+        "ply": 83,
+        "fen": "6k1/1p3B2/p2B3p/P7/4P3/7P/5p1K/8 b - - 0 42",
+        "returns": [],
+        "moves": "g1f3 d7d5 h2h3 e7e6 c2c4 d5c4 e2e3 a7a6 a2a4 b8c6 a4a5 g8f6 f1c4 h7h6 b1c3 f8d6 d2d4 e8g8 e3e4 d6b4 e1g1 b4c3 b2c3 f6e4 d1c2 e4d6 c4a2 a8b8 f1e1 c8d7 a2b1 f7f5 c3c4 c6e7 a1a3 d7c6 e1e6 c6e4 c2a2 e7c6 d4d5 e4f3 a3f3 c6d4 f3d3 d4e6 d5e6 d8e8 c4c5 d6e4 c1b2 e4c5 d3g3 g7g5 e6e7 f8f7 g3e3 e8d7 a2c4 d7d1 g1h2 d1d6 g2g3 c5e4 b1a2 d6e7 f2f3 b8d8 f3e4 f5f4 g3f4 g5f4 e3d3 d8d3 c4d3 e7d6 d3d6 c7d6 b2a3 f4f3 a3d6 f3f2 a2f7",
+        "changed": true,
+        "prior": {
+          "move": "g8f7",
+          "san": "Kxf7",
+          "score": "-343"
+        },
+        "trial": {
+          "move": "g8f7",
+          "san": "Kxf7",
+          "score": "-359"
+        }
+      },
+      {
+        "source": "experiments/forks/pawnroot-external.pgn",
+        "game": 3,
+        "ply": 108,
+        "fen": "2b5/4kp2/1PK5/3p1P1p/3N2p1/4P1P1/7P/8 w - - 0 55",
+        "returns": [],
+        "moves": "c2c3 e7e5 c3c4 b8c6 b1c3 f8c5 a2a3 c5d4 g1f3 g8f6 f3d4 e5d4 c3d5 d7d6 g2g3 e8g8 d2d3 f8e8 c1g5 c8g4 d1d2 g4f3 g5f6 g7f6 d2h6 e8e6 h1g1 f6f5 h6h4 c6e5 h4d8 a8d8 d5c7 e6e7 c7b5 e5d3 e1d2 d3e5 b5d4 f3c6 b2b3 d6d5 c4c5 c6d7 e2e3 e5g4 g1g2 g4e5 g2g1 e5g4 g1g2 g4e5 f1d3 e5c6 g2g1 g8g7 b3b4 g7f6 b4b5 c6e5 g1c1 d7e6 c5c6 e7c7 a1b1 d8d6 a3a4 h7h5 c6b7 c7b7 c1c5 a7a6 b1a1 a6b5 a4b5 d6b6 d3e2 e5g4 f2f3 g4e5 a1a6 f6e7 a6b6 b7b6 d2c3 b6b7 c3b4 e7f6 f3f4 e5g4 e2g4 f5g4 c5c6 f6e7 f4f5 e6d7 c6a6 e7f8 b4c5 f8g7 b5b6 g7f6 a6a7 d7c8 c5c6 b7e7 a7e7 f6e7",
+        "changed": true,
+        "prior": {
+          "move": "c6c7",
+          "san": "Kc7",
+          "score": "+360"
+        },
+        "trial": {
+          "move": "c6c7",
+          "san": "Kc7",
+          "score": "+376"
+        }
+      }
+    ]
+  }
+}
