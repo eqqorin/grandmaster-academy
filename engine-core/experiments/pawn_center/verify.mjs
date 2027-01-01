@@ -91,12 +91,43 @@ for (const [i,r] of screen.records.entries()) {
   }
 }
 console.log({mode,searches,changed,better,worse});
+if (!initial) {
+  const report = json('losses'), games = json('unseeded').games;
+  assert.deepEqual(report.sha256,[prior,trial,sf]);
+  assert.deepEqual(report.settings,reference.settings);
+  for (const r of report.decisions) {
+    const {b} = start(r);
+    assert.equal(b.history().length+1,r.ply);
+    const [label,n] = r.source.split(' ');
+    if (label==='game') {
+      const game = games[Number(n)-1], tokens = game.moves.split(' ');
+      assert.equal(r.moves,tokens.slice(0,r.ply-1).join(' '));
+      assert.equal(r.budget,game.search[r.ply-1][0]);
+      assert.equal(b.move(tokens[r.ply-1]).san,r.played);
+    } else {
+      assert.equal(label,'opening');
+      assert.equal(r.moves,sample[Number(n)].moves);
+      assert.equal(r.played,screen.records[Number(n)].trial.san);
+    }
+    assert.equal(r.sweep.find(t=>t.nodes===r.budget).trial.san,r.played);
+    for (const t of r.sweep) {
+      verify(r,t.nodes,t.trial);
+      if (!r.active) assert.deepEqual(t.default,t.trial);
+    }
+    for (const [san,value] of Object.entries(r.forced)) {
+      const line = new Chess(r.fen);
+      for (const token of value.line.replace(/\d+\.+/g,' ').trim().split(/\s+/)) line.move(token);
+      assert.equal(line.history()[0],san);
+    }
+  }
+  console.log({includingLosses:searches});
+}
 let total = 0, plies = 0;
 for (const [kind,name] of Object.entries(initial?
     {pairs:'internal',training:'training',timed:'normal'}:
-    {pairs:'followup',training:'retry',timed:'unseeded'})) {
+    {pairs:'followup',training:'retry',timed:'unseeded',repeat:'timing'})) {
   const report = json(name);
-  const pairs = kind==='pairs', timed = kind==='timed';
+  const pairs = kind==='pairs', timed = kind==='timed'||kind==='repeat';
   const pgn = text(name+'.pgn').split(/\n\s*\n(?=\[Event )/);
   const games = pairs ? report.rows.flatMap(r=>r.games) : report.games;
   assert.deepEqual(report.sha256,pairs?[trial,prior]:timed?[trial,sf]:[prior,trial,sf]);
@@ -123,7 +154,7 @@ for (const [kind,name] of Object.entries(initial?
       assert.equal(Number(tags.NodesPerMove),10000);
       assert(g.search.every(([n])=>n>0&&n<=10000));
     } else if (timed) {
-      assert.equal(tags.MillisecondsPerMove,'150');
+      assert.equal(tags.MillisecondsPerMove,kind==='repeat'?'250':'150');
       assert.equal(g.white,i);
     } else {
       assert.equal(g.first,i%2?startRow.target:startRow.played);
@@ -151,3 +182,22 @@ for (const budget of [10000,20000]) {
   assert.equal(stats.other.signatures_changed,0);
 }
 console.log({total,plies});
+
+if (!initial) {
+  const {zero_search:zero} = json('timing');
+  for (const name of ['normal','unseeded','timing']) {
+    const found = [];
+    for (const [i,g] of json(name).games.entries()) {
+      const b = new Chess();
+      for (const [j,move] of g.moves.split(' ').entries()) {
+        const [nodes,depth] = g.search[j], side = g.white ^ (j%2);
+        const empty = nodes===0 || depth===0;
+        const legal = empty ? b.moves().length : 0;
+        const {san} = b.move(move);
+        if (empty) found.push({game:i+1,ply:j+1,player:side?'reference':'trial',move:san,
+                               legal,nodes,depth,elapsed_ms:g.elapsed_ms[side][Math.floor(j/2)]});
+      }
+    }
+    assert.deepEqual(found,zero[name]);
+  }
+}

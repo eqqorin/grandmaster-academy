@@ -1,0 +1,29 @@
+{
+  "default": {
+    "passed": 124,
+    "failed": []
+  },
+  "trial": {
+    "passed": 136,
+    "failed": []
+  },
+  "all": {
+    "passed": 149,
+    "failed": [
+      "avoid_a_pawn_grab_that_leaves_the_knight_trapped",
+      "avoid_shutting_in_the_bishop_after_a_wing_pawn_push",
+      "avoid_the_bishop_tempo_after_the_d5_break",
+      "choose_the_discovered_check_that_preserves_material",
+      "clear_the_diagonal_to_the_rook",
+      "develop_the_bishop_after_the_early_check",
+      "develop_with_a_pin_instead_of_checking_with_the_queen",
+      "discover_check_while_preserving_the_bishop",
+      "finds_rook_tactics_at_both_node_budgets",
+      "keep_the_queen_follow_up_when_only_the_knight_can_uncover_check",
+      "resolve_the_center_before_white_can_push_with_tempo",
+      "retain_the_mating_route_in_the_rook_ending",
+      "retreat_instead_of_simplifying_into_a_pawn_race",
+      "stop_the_outside_pawn_after_the_rook_exchange"
+    ]
+  }
+}

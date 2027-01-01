@@ -1,0 +1,25 @@
+[Event "Crownforge from move one"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Crownforge trial"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[ReplayedPlies "0"]
+[MillisecondsPerMove "150"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. Nc3 Nf6 3. Bf4 c5 4. e3 cxd4 5. exd4 a6 6. Nf3 Bg4 7. h3 Bxf3 8. Qxf3 Nc6 9. O-O-O e6 10. Kb1 Bd6 11. Be2 b5 12. Rhe1 O-O 13. Bg5 Be7 14. a3 Qa5 15. Qg3 Rfc8 16. Bh6 Bf8 17. Bf3 b4 18. axb4 Qxb4 19. Ne2 Rab8 20. b3 Na5 21. Bd2 Qc4 22. Nc3 Nxb3 23. Qxb8 Rxb8 24. Bf4 Qxc3 25. cxb3 Qxb3+ 26. Kc1 Qb2# 0-1
+
+[Event "Crownforge from move one"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "Crownforge trial"]
+[Result "1-0"]
+[ReplayedPlies "0"]
+[MillisecondsPerMove "150"]
+[Termination "CHECKMATE"]
+
+1. e4 Nc6 2. d4 d5 3. e5 Bf5 4. c3 f6 5. Bb5 fxe5 6. Nf3 e4 7. Ne5 Qd6 8. c4 a6 9. Bxc6+ bxc6 10. c5 Qe6 11. g4 Bg6 12. Qb3 Nf6 13. Qb7 Rc8 14. Rg1 a5 15. Nc3 Bf7 16. g5 Nh5 17. Be3 g6 18. Nxc6 Qh3 19. Na7 Rd8 20. Nc6 Rc8 21. Nb5 Bg7 22. Nxc7+ Kf8 23. Na7 Rd8 24. O-O-O h6 25. Nc6 a4 26. Nxd8 Qf5 27. Nxf7 Kxf7 28. Qxd5+ Qxd5 29. Nxd5 hxg5 30. Bxg5 Rd8 31. Nc3 Rxd4 32. Rxd4 Bxd4 33. Nxe4 Be5 34. Kb1 Bxh2 35. Re1 Ng7 36. c6 Ne6 37. Be3 Nd8 38. f4 Nxc6 39. Rh1 Bxf4 40. Bxf4 Ke6 41. Nc5+ Kf5 42. Bc1 a3 43. b3 g5 44. Bxa3 g4 45. Nd3 g3 46. Ne1 e5 47. Rf1+ Kg4 48. Rf8 Kh3 49. Rh8+ Kg4 50. Bf8 Nd8 51. Rh7 Ne6 52. Be7 e4 53. Bd6 e3 54. Rh6 Ng5 55. Bb4 e2 56. Rc6 Kh3 57. Rg6 Ne4 58. Kb2 Nf2 59. Kc2 Ng4 60. Bc5 Ne5 61. Rg8 Nf7 62. a3 Ne5 63. Bd6 Nd7 64. Rxg3+ Kh4 65. Rg7 Nb6 66. Bf4 Kh3 67. Bd2 Nd5 68. Kb2 Nf6 69. Re7 Kh4 70. Re6 Nd5 71. Rh6+ Kg3 72. Rh5 Nf6 73. Rg5+ Ng4 74. a4 Kh3 75. Kc2 Nf2 76. Bb4 Ne4 77. Rd5 Ng3 78. Rd3 Kg4 79. a5 Nf5 80. a6 Kf4 81. a7 Ne3+ 82. Kb1 Ng4 83. a8=Q Nf6 84. Qc8 Kg5 85. Rg3+ Ng4 86. Qe6 Kh5 87. Qxg4+ Kh6 88. Qh3# 1-0
