@@ -17,7 +17,10 @@ impl Cover {
         let pawn = king << (8 + 40 * b.side);
         let through = king << (16 + 24 * b.side);
         let landing = king << (24 + 8 * b.side);
-        if pawn & us[P] == 0 || (through | landing) & b.occupied() != 0 {
+        // Spend the extra ply only on the first breach of an intact shield.
+        // The accepted king files have a neighbor on both sides.
+        let shield = (pawn >> 1) | pawn | (pawn << 1);
+        if shield & us[P] != shield || (through | landing) & b.occupied() != 0 {
             return Self(0);
         }
         Self(landing)

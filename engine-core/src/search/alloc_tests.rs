@@ -785,26 +785,59 @@ fn cover_only_extends_a_losing_minor_capture_on_the_advanced_pawn() -> Result<()
     }
     for (fen, advance, reply, expected) in [
         // White and Black defending. A castle on either wing can matter.
-        ("4k2q/8/1n6/8/8/8/2P1B3/2K5 w - - 0 1", "c2c4", "b6c4", true),
-        ("2b1k2q/8/8/8/8/8/4B1P1/6K1 w - - 0 1", "g2g4", "c8g4", true),
+        (
+            "4k2q/8/1n6/8/8/8/1PPPB3/2K5 w - - 0 1",
+            "c2c4",
+            "b6c4",
+            true,
+        ),
+        ("2b1k2q/8/8/8/8/8/4BPPP/6K1 w - - 0 1", "g2g4", "c8g4", true),
         (
             "r2q1rk1/1ppbbppp/p1n1p3/3pP3/3P1B2/2PB1N2/PP3PPP/R2QR1K1 b - - 1 11",
             "g7g5",
             "f3g5",
             true,
         ),
+        // A hole on either side of the front pawn disables the extension.
+        (
+            "4k2q/8/1n6/8/8/8/2PPB3/2K5 w - - 0 1",
+            "c2c4",
+            "b6c4",
+            false,
+        ),
+        (
+            "4k2q/8/1n6/8/8/8/1PP1B3/2K5 w - - 0 1",
+            "c2c4",
+            "b6c4",
+            false,
+        ),
         // No queen, profitable capture, different file, one-step, heavy attacker.
-        ("4k3/8/1n6/8/8/8/2P1B3/2K5 w - - 0 1", "c2c4", "b6c4", false),
-        ("4k2q/8/1n6/8/8/8/2P5/2K5 w - - 0 1", "c2c4", "b6c4", false),
+        (
+            "4k3/8/1n6/8/8/8/1PPPB3/2K5 w - - 0 1",
+            "c2c4",
+            "b6c4",
+            false,
+        ),
+        (
+            "4k2q/8/1n6/8/8/8/1PPP4/2K5 w - - 0 1",
+            "c2c4",
+            "b6c4",
+            false,
+        ),
         (
             "4k2q/8/1n6/8/8/8/2P1B3/1K6 w - - 0 1",
             "c2c4",
             "b6c4",
             false,
         ),
-        ("4k2q/8/8/1n6/8/8/1BP5/2K5 w - - 0 1", "c2c3", "b5c3", false),
         (
-            "2r1k2q/8/8/8/8/8/2P1B3/2K5 w - - 0 1",
+            "4k2q/8/8/1n6/8/8/1PPPN3/2K5 w - - 0 1",
+            "c2c3",
+            "b5c3",
+            false,
+        ),
+        (
+            "2r1k2q/8/8/8/8/8/1PPPB3/2K5 w - - 0 1",
             "c2c4",
             "c8c4",
             false,

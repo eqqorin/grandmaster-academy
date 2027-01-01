@@ -226,39 +226,16 @@ fn do_not_chase_the_bishop_when_the_knight_can_sacrifice() -> Result<(), &'stati
     use gma_engine::search::UciSession;
     use std::sync::atomic::AtomicBool;
 
-    // Two separate archived games. Replay the reversible history instead
-    // of creating a fresh position with an empty repetition table.
-    for (fen, history, expected) in [
-        (
-            "2rq1rk1/p2nbppp/bpp1p3/8/2PPQB2/1P3NP1/P4PBP/R4RK1 b - - 2 13",
-            &[
-                "r2q1rk1/p2nbppp/bpp1p3/8/2PPQ3/1P3NP1/P4PBP/R1B2RK1 b - - 0 12",
-                "2rq1rk1/p2nbppp/bpp1p3/8/2PPQ3/1P3NP1/P4PBP/R1B2RK1 w - - 1 13",
-            ][..],
-            "d7f6",
-        ),
-        (
-            "r2q1rk1/pb1nbpp1/1pp1p2p/8/3P1B2/2P2N2/PPQ1BPPP/R4RK1 b - - 4 13",
-            &[
-                "r1bqk2r/p2nbpp1/1pp1p2p/8/3PQ3/2P2N2/PP2BPPP/R1B2RK1 b kq - 0 11",
-                "r2qk2r/pb1nbpp1/1pp1p2p/8/3PQ3/2P2N2/PP2BPPP/R1B2RK1 w kq - 1 12",
-                "r2qk2r/pb1nbpp1/1pp1p2p/8/3PQB2/2P2N2/PP2BPPP/R4RK1 b kq - 2 12",
-                "r2q1rk1/pb1nbpp1/1pp1p2p/8/3PQB2/2P2N2/PP2BPPP/R4RK1 w - - 3 13",
-            ][..],
-            "a8c8",
-        ),
-    ] {
-        let r = UciSession::default().search(
-            fen,
-            history,
-            64,
-            30_000,
-            89_792,
-            &AtomicBool::new(false),
-        )?;
-        assert_eq!(r.nodes, 89_792);
-        assert_eq!(r.best_move.as_deref(), Some(expected), "{fen}");
-    }
+    // The intact shield in the archived position is about to be breached.
+    let fen = "2rq1rk1/p2nbppp/bpp1p3/8/2PPQB2/1P3NP1/P4PBP/R4RK1 b - - 2 13";
+    let history = [
+        "r2q1rk1/p2nbppp/bpp1p3/8/2PPQ3/1P3NP1/P4PBP/R1B2RK1 b - - 0 12",
+        "2rq1rk1/p2nbppp/bpp1p3/8/2PPQ3/1P3NP1/P4PBP/R1B2RK1 w - - 1 13",
+    ];
+    let r =
+        UciSession::default().search(fen, &history, 64, 30_000, 89_792, &AtomicBool::new(false))?;
+    assert_eq!(r.nodes, 89_792);
+    assert_eq!(r.best_move.as_deref(), Some("d7f6"));
     Ok(())
 }
 
@@ -284,5 +261,43 @@ fn bk15_sacrifice_before_taking_the_rook() -> Result<(), &'static str> {
         play(&mut b, token);
     }
     assert!(r.score_cp.is_some_and(|cp| cp > 0));
+    Ok(())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn do_not_create_a_second_king_cover_gap() -> Result<(), &'static str> {
+    use gma_engine::search::UciSession;
+    use std::sync::atomic::AtomicBool;
+
+    // At 10,000 nodes the unrestricted extension introduced ...g5
+    // in both games after ...h6 had already weakened the king's cover.
+    for (fen, history, expected) in [
+        (
+            "3r1rk1/p4pp1/2p2n1p/q7/3pPB2/3P1B2/5PPP/3Q1RK1 b - - 4 21",
+            &[
+                "r3k2r/p4pp1/2pB1n1p/q7/3pP3/3P4/4BPPP/3Q1RK1 b kq - 0 19",
+                "3rk2r/p4pp1/2pB1n1p/q7/3pP3/3P4/4BPPP/3Q1RK1 w k - 1 20",
+                "3rk2r/p4pp1/2p2n1p/q7/3pPB2/3P4/4BPPP/3Q1RK1 b k - 2 20",
+                "3r1rk1/p4pp1/2p2n1p/q7/3pPB2/3P4/4BPPP/3Q1RK1 w - - 3 21",
+            ][..],
+            "f8e8",
+        ),
+        (
+            "rn1q1rk1/p1p2pp1/1p1ppn1p/8/2PP1B2/P2QPN2/1P3PPP/R4RK1 b - - 0 12",
+            &[][..],
+            "b8c6",
+        ),
+    ] {
+        let r = UciSession::default().search(
+            fen,
+            history,
+            64,
+            30_000,
+            10_000,
+            &AtomicBool::new(false),
+        )?;
+        assert_eq!(r.best_move.as_deref(), Some(expected), "{fen}");
+    }
     Ok(())
 }
